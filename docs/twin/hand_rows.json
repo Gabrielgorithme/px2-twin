@@ -1,0 +1,2887 @@
+{
+ "task": "TWIN-12",
+ "format": "px2_hand_rows",
+ "version": 1,
+ "provenance": "geometry from CAD snapshots (file and key per input, outline scans recomputed here); loads simulated (picked build, E 35; latch cases at 517 / 600 N of string force scaled by the latched statics); methods and allowables assumed (hand formulas, AS-SIZE material table and the handoffs named per row). Nothing measured or validated.",
+ "note": "Cases *_E40x: the E 35 loads x 40/35 (assumed, as AS-SIZE and BAL-04 do). latch_517N / latch_600N are string forces on the nut (DESIGN_LOCK 2 nominal and hard limit).",
+ "loads": {
+  "midarm_N": "carriage_statics C_N (contract force midarm_on_carriage)",
+  "hand_N": "carriage_statics hand_N (contract force hand_on_lever)",
+  "slot_front_N": "|carriage_statics N1_N| (contract contact front_pin_slot normal_force_N)",
+  "slot_rear_N": "|carriage_statics N2_N| (contract contact rear_pin_slot normal_force_N)",
+  "nut_string_N": "string force on the nut (contract force string_on_nut; latch_contact F_string_N)"
+ },
+ "load_source": "px2_twin.twin.build.run_build('p2_pick') (TWIN-1B), carriage_statics hook_points + overtravel_points (string on the hooks, E 35) and latch_contact; simulated",
+ "load_cases": {
+  "full_draw_hooks_E35": {
+   "midarm_N": 548.8720895793978,
+   "hand_N": 61.869605171939654,
+   "slot_front_N": 399.6805824560835,
+   "slot_rear_N": 126.23930545399654,
+   "draw_mm": 140.99243992852348
+  },
+  "rear_stop_E35": {
+   "midarm_N": 564.5344808281249,
+   "hand_N": 53.82823877080109,
+   "slot_front_N": 419.14132289610825,
+   "slot_rear_N": 167.50562485111013,
+   "draw_mm": 143.6694399285235
+  },
+  "hand_peak_hooks_E35": {
+   "midarm_N": 381.3025970362954,
+   "hand_N": 92.35978815200241,
+   "slot_front_N": 243.87362498102812,
+   "slot_rear_N": 14.994796892924082,
+   "draw_mm": 112.69964261845188
+  },
+  "latched_build_E35": {
+   "nut_string_N": 333.9,
+   "N_ns_N": 533.7,
+   "N_st_N": 193.4
+  }
+ },
+ "K_uneven": 1.1,
+ "lever_pivot_ratio": {
+  "rho": 0.9745021037750735,
+  "C": 564.5344808281249,
+  "hand": 53.82823877080109,
+  "R": 550.1400392205766,
+  "lever_deg": 139.68853810244684
+ },
+ "geometry": {
+  "midarm_scan": {
+   "PlateMidarmV2-2": {
+    "worst": {
+     "f": 0.1663,
+     "s": 110.85,
+     "A": 52.7914,
+     "e": -9.1107,
+     "I": 310.8258,
+     "c": 5.0264
+    },
+    "least_area": {
+     "A": 36.4656,
+     "s": 120.65,
+     "f": 0.0563
+    },
+    "pin_line_mm": 125.4
+   },
+   "PlateMidarmV2_M-1": {
+    "worst": {
+     "f": 0.1662,
+     "s": 110.85,
+     "A": 52.804,
+     "e": -9.1117,
+     "I": 311.0358,
+     "c": 5.0272
+    },
+    "least_area": {
+     "A": 36.2519,
+     "s": 31.7,
+     "f": 0.0601
+    },
+    "pin_line_mm": 125.4
+   }
+  },
+  "lever_scan": {
+   "worst": {
+    "f": 1.7395,
+    "s": 96.8076,
+    "m": 119.9705,
+    "A": 53.8205,
+    "I": 265.1345,
+    "c": 3.8443
+   },
+   "least_area_inboard": {
+    "A": 21.6769,
+    "s": 42.1076
+   },
+   "s_range": [
+    42.108,
+    208.778
+   ],
+   "grip_radius": 216.778,
+   "crank_station": 86.1578,
+   "crank_offset_from_line": -6.5081,
+   "face_model_vs_slabs": [
+    {
+     "s": 43.11,
+     "I_faces": 254.1,
+     "I_slabs": 1004.5,
+     "A_faces": 25.8,
+     "A_slabs": 83.9
+    },
+    {
+     "s": 47.11,
+     "I_faces": 276.9,
+     "I_slabs": 1004.5,
+     "A_faces": 42.31,
+     "A_slabs": 83.9
+    },
+    {
+     "s": 51.11,
+     "I_faces": 376.5,
+     "I_slabs": 1004.5,
+     "A_faces": 58.82,
+     "A_slabs": 83.9
+    },
+    {
+     "s": 55.11,
+     "I_faces": 585.3,
+     "I_slabs": 1004.5,
+     "A_faces": 70.08,
+     "A_slabs": 83.9
+    },
+    {
+     "s": 59.11,
+     "I_faces": 585.3,
+     "I_slabs": 1004.5,
+     "A_faces": 70.08,
+     "A_slabs": 83.9
+    },
+    {
+     "s": 63.11,
+     "I_faces": 585.3,
+     "I_slabs": 1004.5,
+     "A_faces": 70.08,
+     "A_slabs": 83.9
+    }
+   ]
+  },
+  "trigger_pins_cad_vs_trig_hw": {
+   "nut_width": [
+    6.625,
+    6.6
+   ],
+   "sear_width": [
+    10.5,
+    10.5
+   ],
+   "trigger_width": [
+    10.5008,
+    10.5
+   ],
+   "pin_d": [
+    3.0,
+    3.0
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "midarm_shank",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm plate shank: axial + bending from the curved outline (load on the pin line, centroid offset e), worst station of a 0.05 mm scan, straight-beam theory",
+   "formula": "sigma = C / n * max_s (1/A + |e| c / I)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.08313602426352489,
+   "inputs": [
+    {
+     "name": "plates sharing C",
+     "value": 2,
+     "unit": "-",
+     "label": "assumed",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates"
+     ],
+     "note": "equal split: both plates carry the same pin line, sections equal within 0.01 mm2 (CAD-03 midarm_smallest_section.both_plates)"
+    },
+    {
+     "name": "max_s (1/A + |e| c / I)",
+     "value": 0.166272,
+     "unit": "1/mm2",
+     "label": "from CAD (scan)",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates",
+      0,
+      "y_slabs"
+     ],
+     "note": "plate PlateMidarmV2-2, station 110.85 mm from the crank pin along the pin line: A 52.79 mm2, e -9.111 mm, I 310.8 mm4, c 5.026 mm; y-slab outlines minus every through hole of the side faces; stations R3.5 (crank eye, CAD-03) to L - 4.75 (rear eye, CAD-C)"
+    }
+   ],
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (AS-SIZE material table, assumed)",
+   "material": "7075-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "Curvature of the link (curved-beam inner-fibre factor) not included; the lobe sections are deep, the correction is small at e/depth < 1 (assumed).",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 45.631,
+     "u": 0.0907,
+     "margin": 11.023
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 46.933,
+     "u": 0.0933,
+     "margin": 10.717
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 31.7,
+     "u": 0.063,
+     "margin": 15.868
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 53.638,
+     "u": 0.1066,
+     "margin": 9.378
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 36.229,
+     "u": 0.072,
+     "margin": 13.884
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "midarm_rear_eye_bearing",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm rear eye (thin zone 2.5): \u00d85 pin bearing, cos peak",
+   "formula": "sigma = C / n * (4/pi) / (d t)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.050929581789406514,
+   "inputs": [
+    {
+     "name": "plates sharing C",
+     "value": 2,
+     "unit": "-",
+     "label": "assumed",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates"
+     ],
+     "note": "equal split: both plates carry the same pin line, sections equal within 0.01 mm2 (CAD-03 midarm_smallest_section.both_plates)"
+    },
+    {
+     "name": "d pin",
+     "value": 5.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-C_carriage_pin.json",
+     "key": [
+      "plateslider_v3",
+      "rear_bore_D2_mm",
+      1
+     ],
+     "note": "5x33 dowel in line-to-line \u00d85.0 carriage plate bores (CAD-C)"
+    },
+    {
+     "name": "t thin zone",
+     "value": 2.5,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates",
+      0,
+      "side_faces_B",
+      4,
+      "level_mm"
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "side_faces_B",
+         4,
+         "level_mm"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "side_faces_B",
+         0,
+         "level_mm"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "7075-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 27.954,
+     "u": 0.0556,
+     "margin": 17.994
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 28.752,
+     "u": 0.0572,
+     "margin": 17.495
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 19.42,
+     "u": 0.0386,
+     "margin": 25.902
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 32.859,
+     "u": 0.0653,
+     "margin": 15.308
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 22.194,
+     "u": 0.0441,
+     "margin": 22.664
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "midarm_rear_eye_net",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm rear eye: net section across the \u00d85.1 bore, mean (ductile net-section yield)",
+   "formula": "sigma = C / n / ((w_near + w_far) t)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.034188034188034185,
+   "inputs": [
+    {
+     "name": "plates sharing C",
+     "value": 2,
+     "unit": "-",
+     "label": "assumed",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates"
+     ],
+     "note": "equal split: both plates carry the same pin line, sections equal within 0.01 mm2 (CAD-03 midarm_smallest_section.both_plates)"
+    },
+    {
+     "name": "w_near (least wall)",
+     "value": 2.2,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-C_carriage_pin.json",
+     "key": [
+      "midarm",
+      "wall_at_rear_bore_mm"
+     ]
+    },
+    {
+     "name": "w_far",
+     "value": 3.6500000000000004,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-01_CAD-03_edits.json",
+     "key": [
+      "midarm_smallest_section",
+      "rear_pin_eye",
+      "ligaments_across_mm",
+      1
+     ],
+     "derived": {
+      "expr": "a + b / 2 - c / 2",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-12-01_CAD-03_edits.json",
+        "key": [
+         "midarm_smallest_section",
+         "rear_pin_eye",
+         "ligaments_across_mm",
+         1
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-12-03_CAD-C_carriage_pin.json",
+        "key": [
+         "midarm",
+         "rear_bore_D3_mm",
+         0
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-12-03_CAD-C_carriage_pin.json",
+        "key": [
+         "midarm",
+         "rear_bore_D3_mm",
+         1
+        ]
+       }
+      ]
+     },
+     "note": "CAD-03 far ligament 4.65 at the \u00d83.1 bore, bore grown to \u00d85.1 (['midarm', 'rear_bore_D3_mm']); the far side outline (6.2 from the centre) lies outside the R4.75 disc CAD-C added, so it is unchanged (derived)"
+    },
+    {
+     "name": "t thin zone",
+     "value": 2.5,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates",
+      0,
+      "side_faces_B",
+      4,
+      "level_mm"
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "side_faces_B",
+         4,
+         "level_mm"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "side_faces_B",
+         0,
+         "level_mm"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (AS-SIZE material table, assumed)",
+   "material": "7075-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "Mean net-section stress; the elastic peak at the bore edge is about 2-3x (lug Kt), relevant to fatigue.",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 18.765,
+     "u": 0.0373,
+     "margin": 26.805
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 19.3,
+     "u": 0.0384,
+     "margin": 26.062
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 13.036,
+     "u": 0.0259,
+     "margin": 38.585
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 22.058,
+     "u": 0.0439,
+     "margin": 22.804
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 14.898,
+     "u": 0.0296,
+     "margin": 33.762
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "midarm_rear_eye_shear_out",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm rear eye: shear-out of the end wall, two planes of the least wall 2.2",
+   "formula": "tau = C / n / (2 a t)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.045454545454545456,
+   "inputs": [
+    {
+     "name": "plates sharing C",
+     "value": 2,
+     "unit": "-",
+     "label": "assumed",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates"
+     ],
+     "note": "equal split: both plates carry the same pin line, sections equal within 0.01 mm2 (CAD-03 midarm_smallest_section.both_plates)"
+    },
+    {
+     "name": "a end wall (least wall)",
+     "value": 2.2,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-C_carriage_pin.json",
+     "key": [
+      "midarm",
+      "wall_at_rear_bore_mm"
+     ]
+    },
+    {
+     "name": "t thin zone",
+     "value": 2.5,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates",
+      0,
+      "side_faces_B",
+      4,
+      "level_mm"
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "side_faces_B",
+         4,
+         "level_mm"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "side_faces_B",
+         0,
+         "level_mm"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "allowable": 290.231,
+   "allowable_basis": "7075-T6 shear yield 0.577 x 503 (AS-SIZE, assumed)",
+   "material": "7075-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 24.949,
+     "u": 0.086,
+     "margin": 11.633
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 25.661,
+     "u": 0.0884,
+     "margin": 11.31
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 17.332,
+     "u": 0.0597,
+     "margin": 16.745
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 29.326,
+     "u": 0.101,
+     "margin": 9.897
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 19.808,
+     "u": 0.0682,
+     "margin": 14.652
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "midarm_crank_eye_bearing",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm crank eye (full 6.45): \u00d83 crank pin bearing, cos peak",
+   "formula": "sigma = C / n * (4/pi) / (d t)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.03290024663398353,
+   "inputs": [
+    {
+     "name": "plates sharing C",
+     "value": 2,
+     "unit": "-",
+     "label": "assumed",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates"
+     ],
+     "note": "equal split: both plates carry the same pin line, sections equal within 0.01 mm2 (CAD-03 midarm_smallest_section.both_plates)"
+    },
+    {
+     "name": "d crank pin",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-02_dowels_fits.json",
+     "key": [
+      "pins",
+      "A. Arm-1/3x27 Dowel-1",
+      "pin_d_mm"
+     ]
+    },
+    {
+     "name": "t full",
+     "value": 6.45,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates",
+      0,
+      "side_faces_B",
+      3,
+      "level_mm"
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "side_faces_B",
+         3,
+         "level_mm"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "side_faces_B",
+         0,
+         "level_mm"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "7075-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 18.058,
+     "u": 0.0359,
+     "margin": 27.855
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 18.573,
+     "u": 0.0369,
+     "margin": 27.082
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 12.545,
+     "u": 0.0249,
+     "margin": 40.096
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 21.227,
+     "u": 0.0422,
+     "margin": 23.697
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 14.337,
+     "u": 0.0285,
+     "margin": 35.084
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "midarm_crank_eye_net",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm crank eye: net section through the \u00d83.1 bore normal to the pin line, mean",
+   "formula": "sigma = C / n / A_net",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.020056157240272765,
+   "inputs": [
+    {
+     "name": "plates sharing C",
+     "value": 2,
+     "unit": "-",
+     "label": "assumed",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates"
+     ],
+     "note": "equal split: both plates carry the same pin line, sections equal within 0.01 mm2 (CAD-03 midarm_smallest_section.both_plates)"
+    },
+    {
+     "name": "A_net",
+     "value": 24.93,
+     "unit": "mm2",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-01_CAD-03_edits.json",
+     "key": [
+      "midarm_smallest_section",
+      "crank_pin_eye",
+      "net_section_through_bore_normal_to_pin_line_mm2"
+     ]
+    }
+   ],
+   "allowable": 503.0,
+   "allowable_basis": "7075-T6 yield (AS-SIZE material table, assumed)",
+   "material": "7075-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "Mean net-section stress (lug Kt not applied).",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 11.008,
+     "u": 0.0219,
+     "margin": 45.693
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 11.322,
+     "u": 0.0225,
+     "margin": 44.425
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 7.647,
+     "u": 0.0152,
+     "margin": 65.773
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 12.94,
+     "u": 0.0257,
+     "margin": 38.872
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 8.74,
+     "u": 0.0174,
+     "margin": 57.552
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "midarm_crank_eye_shear_out",
+   "part": "midarm",
+   "contract_parts": [
+    "midarm"
+   ],
+   "cad_products": [
+    "^PlateMidarmV2(_M)?$"
+   ],
+   "check": "midarm crank eye: shear-out, two planes of the 1.95 ligament x 6.45",
+   "formula": "tau = C / n / (2 a t)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.019876764062810574,
+   "inputs": [
+    {
+     "name": "plates sharing C",
+     "value": 2,
+     "unit": "-",
+     "label": "assumed",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates"
+     ],
+     "note": "equal split: both plates carry the same pin line, sections equal within 0.01 mm2 (CAD-03 midarm_smallest_section.both_plates)"
+    },
+    {
+     "name": "a ligament",
+     "value": 1.95,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-01_CAD-03_edits.json",
+     "key": [
+      "midarm_smallest_section",
+      "crank_pin_eye",
+      "ligament_mm"
+     ]
+    },
+    {
+     "name": "t full",
+     "value": 6.45,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates",
+      0,
+      "side_faces_B",
+      3,
+      "level_mm"
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "side_faces_B",
+         3,
+         "level_mm"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "side_faces_B",
+         0,
+         "level_mm"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "allowable": 290.231,
+   "allowable_basis": "7075-T6 shear yield 0.577 x 503 (AS-SIZE, assumed)",
+   "material": "7075-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 10.91,
+     "u": 0.0376,
+     "margin": 26.603
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 11.221,
+     "u": 0.0387,
+     "margin": 25.865
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 7.579,
+     "u": 0.0261,
+     "margin": 38.294
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 12.824,
+     "u": 0.0442,
+     "margin": 22.632
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 8.662,
+     "u": 0.0298,
+     "margin": 33.507
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "crank_pin_bending_alloy_steel",
+   "part": "lever",
+   "contract_parts": [
+    "lever",
+    "midarm"
+   ],
+   "cad_products": [
+    "^3x27 Dowel$"
+   ],
+   "check": "crank pin \u00d83 (3x27 dowel): bending, simply supported in the lever plates, C over the midarm width (alloy steel (CAD library))",
+   "formula": "sigma = C/2 * (a - w/4) / (pi d^3 / 32)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.9006990853496893,
+   "inputs": [
+    {
+     "name": "d crank pin",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-02_dowels_fits.json",
+     "key": [
+      "pins",
+      "A. Arm-1/3x27 Dowel-1",
+      "pin_d_mm"
+     ]
+    },
+    {
+     "name": "half span a (lever plate inner face + 0.5)",
+     "value": 8.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "lever_plates_bonus",
+      "parts",
+      0,
+      "side_faces_B",
+      4,
+      "level_mm"
+     ],
+     "derived": {
+      "expr": "a + 0.5",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "lever_plates_bonus",
+         "parts",
+         0,
+         "side_faces_B",
+         4,
+         "level_mm"
+        ]
+       }
+      ]
+     },
+     "note": "support 0.5 mm into the lever bores (TRIG-HW pin convention, assumed)"
+    },
+    {
+     "name": "w midarm stack",
+     "value": 12.9,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates",
+      0,
+      "y_range_B",
+      1
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "y_range_B",
+         1
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         1,
+         "y_range_B",
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "allowable": 620.4,
+   "allowable_basis": "alloy steel (CAD library) yield (AS-SIZE table, assumed)",
+   "material": "alloy steel (CAD library)",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "Both rows active as AS-SIZE did for the 6x25 axle pin: the CAD's library steel governs until a hardened dowel is confirmed on the BOM.",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 494.369,
+     "u": 0.7969,
+     "margin": 1.255
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 508.476,
+     "u": 0.8196,
+     "margin": 1.22
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 343.439,
+     "u": 0.5536,
+     "margin": 1.806
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 581.115,
+     "u": 0.9367,
+     "margin": 1.068
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 392.502,
+     "u": 0.6327,
+     "margin": 1.581
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "crank_pin_bending_dowel",
+   "part": "lever",
+   "contract_parts": [
+    "lever",
+    "midarm"
+   ],
+   "cad_products": [
+    "^3x27 Dowel$"
+   ],
+   "check": "crank pin \u00d83 (3x27 dowel): bending, simply supported in the lever plates, C over the midarm width (hardened dowel ISO 8734)",
+   "formula": "sigma = C/2 * (a - w/4) / (pi d^3 / 32)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.9006990853496893,
+   "inputs": [
+    {
+     "name": "d crank pin",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-02_dowels_fits.json",
+     "key": [
+      "pins",
+      "A. Arm-1/3x27 Dowel-1",
+      "pin_d_mm"
+     ]
+    },
+    {
+     "name": "half span a (lever plate inner face + 0.5)",
+     "value": 8.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "lever_plates_bonus",
+      "parts",
+      0,
+      "side_faces_B",
+      4,
+      "level_mm"
+     ],
+     "derived": {
+      "expr": "a + 0.5",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "lever_plates_bonus",
+         "parts",
+         0,
+         "side_faces_B",
+         4,
+         "level_mm"
+        ]
+       }
+      ]
+     },
+     "note": "support 0.5 mm into the lever bores (TRIG-HW pin convention, assumed)"
+    },
+    {
+     "name": "w midarm stack",
+     "value": 12.9,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "midarm_plates",
+      0,
+      "y_range_B",
+      1
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         0,
+         "y_range_B",
+         1
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "midarm_plates",
+         1,
+         "y_range_B",
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "allowable": 1300.0,
+   "allowable_basis": "dowel ISO 8734 (hardened) yield (AS-SIZE table, assumed)",
+   "material": "hardened dowel ISO 8734",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "Both rows active as AS-SIZE did for the 6x25 axle pin: the CAD's library steel governs until a hardened dowel is confirmed on the BOM.",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 494.369,
+     "u": 0.3803,
+     "margin": 2.63
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 508.476,
+     "u": 0.3911,
+     "margin": 2.557
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 343.439,
+     "u": 0.2642,
+     "margin": 3.785
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 581.115,
+     "u": 0.447,
+     "margin": 2.237
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 392.502,
+     "u": 0.3019,
+     "margin": 3.312
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "lever_arm_bending",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^PlateArm(_ ?M)?$"
+   ],
+   "check": "lever plate in-plane bending from the hand force, worst section of a 0.1 mm scan normal to the pivot -> grip line (moment hand x (Rg - s) outboard of the crank pin, rising linearly from the pivot inboard)",
+   "formula": "sigma = hand / 2 * max_s m(s) c / I",
+   "load": "hand_N",
+   "n": 1.0,
+   "k": 0.8697571254607313,
+   "inputs": [
+    {
+     "name": "plates",
+     "value": 2,
+     "unit": "-",
+     "label": "assumed",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "lever_plates_bonus",
+      "parts",
+      0,
+      "side_faces_B"
+     ],
+     "note": "PlateArm and PlateArm_ M share the moment (mirror outlines)"
+    },
+    {
+     "name": "max_s m c / I",
+     "value": 1.739514,
+     "unit": "1/mm2",
+     "label": "from CAD (scan)",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "lever_plates_bonus",
+      "parts",
+      0,
+      "side_faces_B"
+     ],
+     "note": "station 96.8 mm from the pivot, m 120.0 mm, A 53.82, I 265.1, c 3.844; two layers: face y 14.5 outline minus holes x 7.0 thick (faces 4, 0) and the web outside it x 1.9"
+    },
+    {
+     "name": "grip point",
+     "value": [
+      -13.3514,
+      -4.186
+     ],
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-01_asbuilt.json",
+     "key": [
+      "lever_grip",
+      "proposed_grip_point_B"
+     ],
+     "note": "radius 216.778 from the lever pivot"
+    }
+   ],
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (AS-SIZE material table, assumed)",
+   "material": "6061-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "Inboard of the crank pin the midarm's axial component adds C / (2 A) (row lever_inboard_axial).",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 61.87,
+     "stress": 53.812,
+     "u": 0.195,
+     "margin": 5.129
+    },
+    "rear_stop_E35": {
+     "load": 53.828,
+     "stress": 46.817,
+     "u": 0.1696,
+     "margin": 5.895
+    },
+    "hand_peak_hooks_E35": {
+     "load": 92.36,
+     "stress": 80.331,
+     "u": 0.2911,
+     "margin": 3.436
+    },
+    "rear_stop_E40x": {
+     "load": 61.518,
+     "stress": 53.506,
+     "u": 0.1939,
+     "margin": 5.158
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 105.554,
+     "stress": 91.806,
+     "u": 0.3326,
+     "margin": 3.006
+    }
+   },
+   "worst_case": "hand_peak_hooks_E40x"
+  },
+  {
+   "id": "lever_inboard_axial",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^PlateArm(_ ?M)?$"
+   ],
+   "check": "lever plate between pivot and crank pin: axial bound C / (2 A_min) (the whole midarm force along the arm)",
+   "formula": "sigma = C / 2 / A_min",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.023065994655725376,
+   "inputs": [
+    {
+     "name": "A_min inboard",
+     "value": 21.6769,
+     "unit": "mm2",
+     "label": "from CAD (scan)",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "lever_plates_bonus",
+      "parts",
+      0,
+      "side_faces_B"
+     ],
+     "note": "at 42.1 mm from the pivot"
+    }
+   ],
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield (AS-SIZE material table, assumed)",
+   "material": "6061-T6",
+   "tag": "hand (assumed bound) on simulated loads",
+   "note": "Adds to lever_arm_bending at the crank-pin section.",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 12.66,
+     "u": 0.0459,
+     "margin": 21.8
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 13.022,
+     "u": 0.0472,
+     "margin": 21.196
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 8.795,
+     "u": 0.0319,
+     "margin": 31.381
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 14.882,
+     "u": 0.0539,
+     "margin": 18.546
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 10.052,
+     "u": 0.0364,
+     "margin": 27.458
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "lever_crank_bore_bearing",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^PlateArm(_ ?M)?$"
+   ],
+   "check": "lever plate crank-pin bore (7.0 thick band): \u00d83 pin bearing, cos peak",
+   "formula": "sigma = C / 2 * (4/pi) / (d t)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.030315227255599115,
+   "inputs": [
+    {
+     "name": "d crank pin",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-02_dowels_fits.json",
+     "key": [
+      "pins",
+      "A. Arm-1/3x27 Dowel-1",
+      "pin_d_mm"
+     ]
+    },
+    {
+     "name": "t",
+     "value": 7.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "lever_plates_bonus",
+      "parts",
+      0,
+      "side_faces_B",
+      0,
+      "level_mm"
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "lever_plates_bonus",
+         "parts",
+         0,
+         "side_faces_B",
+         0,
+         "level_mm"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "lever_plates_bonus",
+         "parts",
+         0,
+         "side_faces_B",
+         4,
+         "level_mm"
+        ]
+       }
+      ]
+     },
+     "note": "faces y 7.5 and 14.5 both carry the \u00d83.0 crank bore"
+    }
+   ],
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "6061-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 16.639,
+     "u": 0.0603,
+     "margin": 16.587
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 17.114,
+     "u": 0.062,
+     "margin": 16.127
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 11.559,
+     "u": 0.0419,
+     "margin": 23.877
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 19.559,
+     "u": 0.0709,
+     "margin": 14.111
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 13.211,
+     "u": 0.0479,
+     "margin": 20.892
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "lever_pivot_bore_bearing",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^PlateArm(_ ?M)?$"
+   ],
+   "check": "lever plate pivot bore (boss y 12.6..16.9): \u00d83 pin bearing, cos peak",
+   "formula": "sigma = rho C / 2 * (4/pi) / (d t)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.04809203933930361,
+   "inputs": [
+    {
+     "name": "rho = max |R_pivot| / C",
+     "value": 0.9745,
+     "unit": "-",
+     "label": "simulated",
+     "file": "px2_twin.twin.build.run_build('p2_pick')",
+     "key": [
+      "carriage_statics",
+      "hook_points + overtravel_points"
+     ],
+     "note": "at C 564.5 N, hand 53.8 N (points with C >= 0.2 C_max); R = -(C + H), H normal to the pivot -> grip line"
+    },
+    {
+     "name": "d pivot pin",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-02_dowels_fits.json",
+     "key": [
+      "pins",
+      "A. Arm-1/3x33 Dowel-1",
+      "pin_d_mm"
+     ]
+    },
+    {
+     "name": "t boss",
+     "value": 4.299999999999999,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "lever_plates_bonus",
+      "parts",
+      0,
+      "y_slabs",
+      2,
+      "y1"
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "lever_plates_bonus",
+         "parts",
+         0,
+         "y_slabs",
+         2,
+         "y1"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "lever_plates_bonus",
+         "parts",
+         0,
+         "y_slabs",
+         1,
+         "y0"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "6061-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 26.396,
+     "u": 0.0956,
+     "margin": 10.456
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 27.15,
+     "u": 0.0984,
+     "margin": 10.166
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 18.338,
+     "u": 0.0664,
+     "margin": 15.051
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 31.028,
+     "u": 0.1124,
+     "margin": 8.895
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 20.957,
+     "u": 0.0759,
+     "margin": 13.17
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "lever_pivot_pin_bending_alloy_steel",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^3x33 Dowel$"
+   ],
+   "check": "lever pivot pin \u00d83 (3x33 dowel): bending as a cantilever from the body plate stack to the lever boss mid-thickness (alloy steel (CAD library))",
+   "formula": "sigma = rho C / 2 * arm / (pi d^3 / 32)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.5055007690553468,
+   "inputs": [
+    {
+     "name": "rho = max |R_pivot| / C",
+     "value": 0.9745,
+     "unit": "-",
+     "label": "simulated",
+     "file": "px2_twin.twin.build.run_build('p2_pick')",
+     "key": [
+      "carriage_statics",
+      "hook_points + overtravel_points"
+     ],
+     "note": "at C 564.5 N, hand 53.8 N (points with C >= 0.2 C_max); R = -(C + H), H normal to the pivot -> grip line"
+    },
+    {
+     "name": "d pivot pin",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-02_dowels_fits.json",
+     "key": [
+      "pins",
+      "A. Arm-1/3x33 Dowel-1",
+      "pin_d_mm"
+     ]
+    },
+    {
+     "name": "arm",
+     "value": 2.75,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "lever_plates_bonus",
+      "parts",
+      0,
+      "y_slabs",
+      2,
+      "y1"
+     ],
+     "derived": {
+      "expr": "(a + b) / 2 - (c - 0.5)",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "lever_plates_bonus",
+         "parts",
+         0,
+         "y_slabs",
+         1,
+         "y0"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "lever_plates_bonus",
+         "parts",
+         0,
+         "y_slabs",
+         2,
+         "y1"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         2,
+         "y_range_B",
+         1
+        ]
+       }
+      ]
+     },
+     "note": "boss mid y 14.75 minus OutPlateV2 outer face y 12.5 + 0.5 (support 0.5 mm into the bore, TRIG-HW convention, assumed)"
+    }
+   ],
+   "allowable": 620.4,
+   "allowable_basis": "alloy steel (CAD library) yield (AS-SIZE table, assumed)",
+   "material": "alloy steel (CAD library)",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "Both rows active (CAD library steel governs until a hardened dowel is on the BOM).",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 277.455,
+     "u": 0.4472,
+     "margin": 2.236
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 285.373,
+     "u": 0.46,
+     "margin": 2.174
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 192.749,
+     "u": 0.3107,
+     "margin": 3.219
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 326.14,
+     "u": 0.5257,
+     "margin": 1.902
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 220.284,
+     "u": 0.3551,
+     "margin": 2.816
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "lever_pivot_pin_bending_dowel",
+   "part": "lever",
+   "contract_parts": [
+    "lever"
+   ],
+   "cad_products": [
+    "^3x33 Dowel$"
+   ],
+   "check": "lever pivot pin \u00d83 (3x33 dowel): bending as a cantilever from the body plate stack to the lever boss mid-thickness (hardened dowel ISO 8734)",
+   "formula": "sigma = rho C / 2 * arm / (pi d^3 / 32)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.5055007690553468,
+   "inputs": [
+    {
+     "name": "rho = max |R_pivot| / C",
+     "value": 0.9745,
+     "unit": "-",
+     "label": "simulated",
+     "file": "px2_twin.twin.build.run_build('p2_pick')",
+     "key": [
+      "carriage_statics",
+      "hook_points + overtravel_points"
+     ],
+     "note": "at C 564.5 N, hand 53.8 N (points with C >= 0.2 C_max); R = -(C + H), H normal to the pivot -> grip line"
+    },
+    {
+     "name": "d pivot pin",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-02_dowels_fits.json",
+     "key": [
+      "pins",
+      "A. Arm-1/3x33 Dowel-1",
+      "pin_d_mm"
+     ]
+    },
+    {
+     "name": "arm",
+     "value": 2.75,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "lever_plates_bonus",
+      "parts",
+      0,
+      "y_slabs",
+      2,
+      "y1"
+     ],
+     "derived": {
+      "expr": "(a + b) / 2 - (c - 0.5)",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "lever_plates_bonus",
+         "parts",
+         0,
+         "y_slabs",
+         1,
+         "y0"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "lever_plates_bonus",
+         "parts",
+         0,
+         "y_slabs",
+         2,
+         "y1"
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         2,
+         "y_range_B",
+         1
+        ]
+       }
+      ]
+     },
+     "note": "boss mid y 14.75 minus OutPlateV2 outer face y 12.5 + 0.5 (support 0.5 mm into the bore, TRIG-HW convention, assumed)"
+    }
+   ],
+   "allowable": 1300.0,
+   "allowable_basis": "dowel ISO 8734 (hardened) yield (AS-SIZE table, assumed)",
+   "material": "hardened dowel ISO 8734",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "Both rows active (CAD library steel governs until a hardened dowel is on the BOM).",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 277.455,
+     "u": 0.2134,
+     "margin": 4.685
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 285.373,
+     "u": 0.2195,
+     "margin": 4.555
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 192.749,
+     "u": 0.1483,
+     "margin": 6.745
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 326.14,
+     "u": 0.2509,
+     "margin": 3.986
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 220.284,
+     "u": 0.1694,
+     "margin": 5.901
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "body_plate_pivot_bore_bearing",
+   "part": "slotted_body_plates",
+   "contract_parts": [],
+   "cad_products": [
+    "^(Mirror)?SliderBody_OutPlateV2$"
+   ],
+   "check": "OutPlateV2 lever pivot bore: \u00d83 pin bearing, half the pivot reaction on the 2.0 outer plate alone, cos peak",
+   "formula": "sigma = rho C / 2 * (4/pi) / (d t_out)",
+   "load": "midarm_N",
+   "n": 1.0,
+   "k": 0.10339788457950273,
+   "inputs": [
+    {
+     "name": "rho = max |R_pivot| / C",
+     "value": 0.9745,
+     "unit": "-",
+     "label": "simulated",
+     "file": "px2_twin.twin.build.run_build('p2_pick')",
+     "key": [
+      "carriage_statics",
+      "hook_points + overtravel_points"
+     ],
+     "note": "at C 564.5 N, hand 53.8 N (points with C >= 0.2 C_max); R = -(C + H), H normal to the pivot -> grip line"
+    },
+    {
+     "name": "d pivot pin",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-02_dowels_fits.json",
+     "key": [
+      "pins",
+      "A. Arm-1/3x33 Dowel-1",
+      "pin_d_mm"
+     ]
+    },
+    {
+     "name": "t_out",
+     "value": 2.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "neighbours",
+      2,
+      "y_range_B",
+      1
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         2,
+         "y_range_B",
+         1
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         2,
+         "y_range_B",
+         0
+        ]
+       }
+      ]
+     },
+     "note": "SliderBody_OutPlateV2-1"
+    }
+   ],
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "6061-T6",
+   "tag": "hand (assumed bound) on simulated loads",
+   "note": "Upper bound: the inner plates (MidPlate2, MidPlateV2) share the load in reality.",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 548.872,
+     "stress": 56.752,
+     "u": 0.2056,
+     "margin": 4.863
+    },
+    "rear_stop_E35": {
+     "load": 564.534,
+     "stress": 58.372,
+     "u": 0.2115,
+     "margin": 4.728
+    },
+    "hand_peak_hooks_E35": {
+     "load": 381.303,
+     "stress": 39.426,
+     "u": 0.1428,
+     "margin": 7.0
+    },
+    "rear_stop_E40x": {
+     "load": 645.182,
+     "stress": 66.71,
+     "u": 0.2417,
+     "margin": 4.137
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 435.774,
+     "stress": 45.058,
+     "u": 0.1633,
+     "margin": 6.125
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "slot_flank_front",
+   "part": "slotted_body_plates",
+   "contract_parts": [],
+   "cad_products": [
+    "^(Mirror)?SliderBody_(MidPlateV2|OutPlateV2)$"
+   ],
+   "check": "front pin slot flanks (6061): W300 slider flat bearing on the four slotted plates, K uneven",
+   "formula": "p = K |N| / (2 flat (t_out + t_mid))",
+   "load": "slot_front_N",
+   "n": 1.0,
+   "k": 0.030555555555555558,
+   "inputs": [
+    {
+     "name": "K_uneven",
+     "value": 1.1,
+     "unit": "-",
+     "label": "assumed",
+     "file": "px2_twin.twin.build.run_build('p2_pick').design",
+     "key": [
+      "plates_sliders",
+      "K_uneven"
+     ],
+     "note": "the sim's own load-sharing factor (p1 = K |N1| / area)"
+    },
+    {
+     "name": "slider flat",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-01_asbuilt_2.json",
+     "key": [
+      "sliders",
+      "stadium",
+      "flat_length_mm"
+     ]
+    },
+    {
+     "name": "t_out",
+     "value": 2.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "neighbours",
+      2,
+      "y_range_B",
+      1
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         2,
+         "y_range_B",
+         1
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         2,
+         "y_range_B",
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "t_mid",
+     "value": 4.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "neighbours",
+      0,
+      "y_range_B",
+      1
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         0,
+         "y_range_B",
+         1
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         0,
+         "y_range_B",
+         0
+        ]
+       }
+      ]
+     },
+     "note": "SliderBody_MidPlateV2-1"
+    }
+   ],
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "6061-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "Same contact pressure as carriage_statics p1 / p2 (the slider side is the carriage_flank row).",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 399.681,
+     "stress": 12.212,
+     "u": 0.0442,
+     "margin": 22.6
+    },
+    "rear_stop_E35": {
+     "load": 419.141,
+     "stress": 12.807,
+     "u": 0.0464,
+     "margin": 21.551
+    },
+    "hand_peak_hooks_E35": {
+     "load": 243.874,
+     "stress": 7.452,
+     "u": 0.027,
+     "margin": 37.039
+    },
+    "rear_stop_E40x": {
+     "load": 479.019,
+     "stress": 14.637,
+     "u": 0.053,
+     "margin": 18.857
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 278.713,
+     "stress": 8.516,
+     "u": 0.0309,
+     "margin": 32.409
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "slot_flank_rear",
+   "part": "slotted_body_plates",
+   "contract_parts": [],
+   "cad_products": [
+    "^(Mirror)?SliderBody_(MidPlateV2|OutPlateV2)$"
+   ],
+   "check": "rear pin slot flanks (6061): W300 slider flat bearing on the four slotted plates, K uneven",
+   "formula": "p = K |N| / (2 flat (t_out + t_mid))",
+   "load": "slot_rear_N",
+   "n": 1.0,
+   "k": 0.030555555555555558,
+   "inputs": [
+    {
+     "name": "K_uneven",
+     "value": 1.1,
+     "unit": "-",
+     "label": "assumed",
+     "file": "px2_twin.twin.build.run_build('p2_pick').design",
+     "key": [
+      "plates_sliders",
+      "K_uneven"
+     ],
+     "note": "the sim's own load-sharing factor (p1 = K |N1| / area)"
+    },
+    {
+     "name": "slider flat",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-C_carriage_pin.json",
+     "key": [
+      "sliders_W300",
+      "4.3x0 Oblong Slider"
+     ],
+     "derived": {
+      "expr": "float(re.search(r'flat ([0-9.]+)', a).group(1))",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-12-03_CAD-C_carriage_pin.json",
+        "key": [
+         "sliders_W300",
+         "4.3x0 Oblong Slider"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "t_out",
+     "value": 2.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "neighbours",
+      2,
+      "y_range_B",
+      1
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         2,
+         "y_range_B",
+         1
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         2,
+         "y_range_B",
+         0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "t_mid",
+     "value": 4.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+     "key": [
+      "neighbours",
+      0,
+      "y_range_B",
+      1
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         0,
+         "y_range_B",
+         1
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-11-30_trigger_zone_envelope.json",
+        "key": [
+         "neighbours",
+         0,
+         "y_range_B",
+         0
+        ]
+       }
+      ]
+     },
+     "note": "SliderBody_MidPlateV2-1"
+    }
+   ],
+   "allowable": 276.0,
+   "allowable_basis": "6061-T6 yield as the bearing allowable (AS-SIZE convention, assumed)",
+   "material": "6061-T6",
+   "tag": "hand (assumed model) on simulated loads",
+   "note": "Same contact pressure as carriage_statics p1 / p2 (the slider side is the carriage_flank row).",
+   "cases": {
+    "full_draw_hooks_E35": {
+     "load": 126.239,
+     "stress": 3.857,
+     "u": 0.014,
+     "margin": 71.552
+    },
+    "rear_stop_E35": {
+     "load": 167.506,
+     "stress": 5.118,
+     "u": 0.0185,
+     "margin": 53.925
+    },
+    "hand_peak_hooks_E35": {
+     "load": 14.995,
+     "stress": 0.458,
+     "u": 0.0017,
+     "margin": 602.391
+    },
+    "rear_stop_E40x": {
+     "load": 191.435,
+     "stress": 5.849,
+     "u": 0.0212,
+     "margin": 47.184
+    },
+    "hand_peak_hooks_E40x": {
+     "load": 17.137,
+     "stress": 0.524,
+     "u": 0.0019,
+     "margin": 527.092
+    }
+   },
+   "worst_case": "rear_stop_E40x"
+  },
+  {
+   "id": "trigger_nut_pin_bending",
+   "part": "trigger_pins",
+   "contract_parts": [
+    "nut",
+    "sear",
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerPivotPin$"
+   ],
+   "check": "nut pin \u00d83 h6 through-hardened: bending, simply supported 0.5 mm into the plates, load over the part width (TRIG-HW section 5)",
+   "formula": "sigma = M / (pi d^3 / 32), M = R/2 (a - w/4), R = latched statics (TRIG-HW)",
+   "load": "nut_string_N",
+   "n": 1.0,
+   "k": 1.0165,
+   "inputs": [
+    {
+     "name": "TRIG-HW sigma at F 600 N",
+     "value": 609.9,
+     "unit": "MPa",
+     "label": "assumed (hand) on simulated statics",
+     "file": "docs/trigger_hw/trig_hw.json",
+     "key": [
+      "pins",
+      "600N",
+      "nut_pin",
+      1
+     ]
+    },
+    {
+     "name": "TRIG-HW pin force at F 600 N",
+     "value": 1375.9,
+     "unit": "N",
+     "label": "simulated (latched statics, scaled)",
+     "file": "docs/trigger_hw/trig_hw.json",
+     "key": [
+      "pins",
+      "600N",
+      "forces_N",
+      "nut_N"
+     ]
+    },
+    {
+     "name": "part width (CAD check)",
+     "value": 6.625,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-D1_nut.json",
+     "key": [
+      "nut",
+      "dimensions",
+      "D1@Boss-Extrude1",
+      "value"
+     ],
+     "note": "TRIG-HW used nut 6.6 / sear 10.5 / trigger 10.5: equal to the CAD within 0.025 mm"
+    },
+    {
+     "name": "d pin (CAD check)",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-D1_nut.json",
+     "key": [
+      "nut",
+      "checks",
+      "bore_D_mm"
+     ],
+     "note": "pin D3.000 x 24 mid-plane on Front Plane, chamfers 0.3x45 both ends (['saved_parts', 'TriggerPivotPin (new, Components)', 'geometry'])"
+    }
+   ],
+   "allowable": 1200.0,
+   "allowable_basis": "0.6 Rm, Rm 2000 at 58-62 HRC (TRIG-HW section 5, assumed)",
+   "material": "through-hardened steel pin h6",
+   "tag": "hand (assumed model) on simulated latch statics",
+   "note": "Scaled by the string force on the nut. Fatigue limit 700 MPa pulsating at the real load (TRIG-HW).",
+   "cases": {
+    "latched_build_E35": {
+     "load": 333.9,
+     "stress": 339.409,
+     "u": 0.2828,
+     "margin": 3.536
+    },
+    "latch_517N": {
+     "load": 517.0,
+     "stress": 525.53,
+     "u": 0.4379,
+     "margin": 2.283
+    },
+    "latch_600N": {
+     "load": 600.0,
+     "stress": 609.9,
+     "u": 0.5082,
+     "margin": 1.968
+    }
+   },
+   "worst_case": "latch_600N"
+  },
+  {
+   "id": "trigger_sear_pin_bending",
+   "part": "trigger_pins",
+   "contract_parts": [
+    "nut",
+    "sear",
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerPivotPin$"
+   ],
+   "check": "sear pin \u00d83 h6 through-hardened: bending, simply supported 0.5 mm into the plates, load over the part width (TRIG-HW section 5)",
+   "formula": "sigma = M / (pi d^3 / 32), M = R/2 (a - w/4), R = latched statics (TRIG-HW)",
+   "load": "nut_string_N",
+   "n": 1.0,
+   "k": 1.3909365558912385,
+   "inputs": [
+    {
+     "name": "TRIG-HW sigma at F 331 N",
+     "value": 460.4,
+     "unit": "MPa",
+     "label": "assumed (hand) on simulated statics",
+     "file": "docs/trigger_hw/trig_hw.json",
+     "key": [
+      "pins",
+      "331N",
+      "sear_pin",
+      1
+     ]
+    },
+    {
+     "name": "TRIG-HW pin force at F 331 N",
+     "value": 723.2,
+     "unit": "N",
+     "label": "simulated (latched statics, scaled)",
+     "file": "docs/trigger_hw/trig_hw.json",
+     "key": [
+      "pins",
+      "331N",
+      "forces_N",
+      "sear_N"
+     ]
+    },
+    {
+     "name": "part width (CAD check)",
+     "value": 10.5,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-D2_sear.json",
+     "key": [
+      "sear",
+      "bodies",
+      "Sear cheek -Y",
+      "box_mm",
+      5
+     ],
+     "note": "sear: both cheeks and the centre plate, z 0 .. 10.5 (the -Y cheek's box top)"
+    },
+    {
+     "name": "d pin (CAD check)",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-D1_nut.json",
+     "key": [
+      "nut",
+      "checks",
+      "bore_D_mm"
+     ],
+     "note": "pin D3.000 x 24 mid-plane on Front Plane, chamfers 0.3x45 both ends (['saved_parts', 'TriggerPivotPin (new, Components)', 'geometry'])"
+    }
+   ],
+   "allowable": 1200.0,
+   "allowable_basis": "0.6 Rm, Rm 2000 at 58-62 HRC (TRIG-HW section 5, assumed)",
+   "material": "through-hardened steel pin h6",
+   "tag": "hand (assumed model) on simulated latch statics",
+   "note": "Scaled by the string force on the nut. Fatigue limit 700 MPa pulsating at the real load (TRIG-HW).",
+   "cases": {
+    "latched_build_E35": {
+     "load": 333.9,
+     "stress": 464.434,
+     "u": 0.387,
+     "margin": 2.584
+    },
+    "latch_517N": {
+     "load": 517.0,
+     "stress": 719.114,
+     "u": 0.5993,
+     "margin": 1.669
+    },
+    "latch_600N": {
+     "load": 600.0,
+     "stress": 834.562,
+     "u": 0.6955,
+     "margin": 1.438
+    }
+   },
+   "worst_case": "latch_600N"
+  },
+  {
+   "id": "trigger_trigger_pin_bending",
+   "part": "trigger_pins",
+   "contract_parts": [
+    "nut",
+    "sear",
+    "trigger"
+   ],
+   "cad_products": [
+    "^TriggerPivotPin$"
+   ],
+   "check": "trigger pin \u00d83 h6 through-hardened: bending, simply supported 0.5 mm into the plates, load over the part width (TRIG-HW section 5)",
+   "formula": "sigma = M / (pi d^3 / 32), M = R/2 (a - w/4), R = latched statics (TRIG-HW)",
+   "load": "nut_string_N",
+   "n": 1.0,
+   "k": 0.507250755287009,
+   "inputs": [
+    {
+     "name": "TRIG-HW sigma at F 331 N",
+     "value": 167.9,
+     "unit": "MPa",
+     "label": "assumed (hand) on simulated statics",
+     "file": "docs/trigger_hw/trig_hw.json",
+     "key": [
+      "pins",
+      "331N",
+      "trigger_pin",
+      1
+     ]
+    },
+    {
+     "name": "TRIG-HW pin force at F 331 N",
+     "value": 263.8,
+     "unit": "N",
+     "label": "simulated (latched statics, scaled)",
+     "file": "docs/trigger_hw/trig_hw.json",
+     "key": [
+      "pins",
+      "331N",
+      "forces_N",
+      "trigger_N"
+     ]
+    },
+    {
+     "name": "part width (CAD check)",
+     "value": 10.5008,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-D3_trigger.json",
+     "key": [
+      "parts",
+      "TriggerLeft",
+      "box_mm",
+      5
+     ],
+     "derived": {
+      "expr": "2 * (a - b)",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-12-03_CAD-D3_trigger.json",
+        "key": [
+         "parts",
+         "TriggerLeft",
+         "box_mm",
+         5
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-12-03_CAD-D3_trigger.json",
+        "key": [
+         "parts",
+         "TriggerLeft",
+         "box_mm",
+         2
+        ]
+       }
+      ]
+     },
+     "note": "two TriggerLeft/Right halves"
+    },
+    {
+     "name": "d pin (CAD check)",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-D1_nut.json",
+     "key": [
+      "nut",
+      "checks",
+      "bore_D_mm"
+     ],
+     "note": "pin D3.000 x 24 mid-plane on Front Plane, chamfers 0.3x45 both ends (['saved_parts', 'TriggerPivotPin (new, Components)', 'geometry'])"
+    }
+   ],
+   "allowable": 1200.0,
+   "allowable_basis": "0.6 Rm, Rm 2000 at 58-62 HRC (TRIG-HW section 5, assumed)",
+   "material": "through-hardened steel pin h6",
+   "tag": "hand (assumed model) on simulated latch statics",
+   "note": "Scaled by the string force on the nut. Fatigue limit 700 MPa pulsating at the real load (TRIG-HW). The trigger pin force has a constant 54 N finger term (|N_st| + 45 x 1.2): k is the largest ratio over TRIG-HW's cases (331 N), conservative above 331 N.",
+   "cases": {
+    "latched_build_E35": {
+     "load": 333.9,
+     "stress": 169.371,
+     "u": 0.1411,
+     "margin": 7.085
+    },
+    "latch_517N": {
+     "load": 517.0,
+     "stress": 262.249,
+     "u": 0.2185,
+     "margin": 4.576
+    },
+    "latch_600N": {
+     "load": 600.0,
+     "stress": 304.35,
+     "u": 0.2536,
+     "margin": 3.943
+    }
+   },
+   "worst_case": "latch_600N"
+  },
+  {
+   "id": "trigger_sear_bore_bearing",
+   "part": "trigger_pins",
+   "contract_parts": [
+    "sear"
+   ],
+   "cad_products": [
+    "^Sear$"
+   ],
+   "check": "sear pivot bore: \u00d83 pin bearing over the part width, cos peak",
+   "formula": "sigma = (R / F) F * (4/pi) / (d w)",
+   "load": "nut_string_N",
+   "n": 1.0,
+   "k": 0.1324722657946799,
+   "inputs": [
+    {
+     "name": "R / F at F 517 N",
+     "value": 2.184912959381044,
+     "unit": "-",
+     "label": "simulated (latched statics, scaled)",
+     "file": "docs/trigger_hw/trig_hw.json",
+     "key": [
+      "pins",
+      "517N",
+      "forces_N",
+      "sear_N"
+     ],
+     "derived": {
+      "expr": "a / 517",
+      "from": [
+       {
+        "file": "docs/trigger_hw/trig_hw.json",
+        "key": [
+         "pins",
+         "517N",
+         "forces_N",
+         "sear_N"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "d pin",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-D1_nut.json",
+     "key": [
+      "nut",
+      "checks",
+      "bore_D_mm"
+     ]
+    },
+    {
+     "name": "w",
+     "value": 7.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-D2_sear.json",
+     "key": [
+      "sear",
+      "bodies",
+      "Sear centre plate",
+      "box_mm",
+      5
+     ],
+     "derived": {
+      "expr": "a - b",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-12-03_CAD-D2_sear.json",
+        "key": [
+         "sear",
+         "bodies",
+         "Sear centre plate",
+         "box_mm",
+         5
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-12-03_CAD-D2_sear.json",
+        "key": [
+         "sear",
+         "bodies",
+         "Sear centre plate",
+         "box_mm",
+         2
+        ]
+       }
+      ]
+     },
+     "note": "sear centre plate"
+    }
+   ],
+   "allowable": 655.0,
+   "allowable_basis": "4140 Q&T yield >= 655 (CAD-D decision 3, assumed)",
+   "material": "4140 (42CrMo4) Q&T",
+   "tag": "hand (assumed model) on simulated latch statics",
+   "note": "Sear: the 7.0 centre plate only (cheeks not counted).",
+   "cases": {
+    "latched_build_E35": {
+     "load": 333.9,
+     "stress": 44.232,
+     "u": 0.0675,
+     "margin": 14.808
+    },
+    "latch_517N": {
+     "load": 517.0,
+     "stress": 68.488,
+     "u": 0.1046,
+     "margin": 9.564
+    },
+    "latch_600N": {
+     "load": 600.0,
+     "stress": 79.483,
+     "u": 0.1213,
+     "margin": 8.241
+    }
+   },
+   "worst_case": "latch_600N"
+  },
+  {
+   "id": "trigger_halves_bore_bearing",
+   "part": "trigger_pins",
+   "contract_parts": [
+    "trigger"
+   ],
+   "cad_products": [
+    "^Trigger(Left|Right)$"
+   ],
+   "check": "trigger halves pivot bore: \u00d83 pin bearing over the part width, cos peak",
+   "formula": "sigma = (R / F) F * (4/pi) / (d w)",
+   "load": "nut_string_N",
+   "n": 1.0,
+   "k": 0.032211672464252654,
+   "inputs": [
+    {
+     "name": "R / F at F 331 N",
+     "value": 0.7969788519637463,
+     "unit": "-",
+     "label": "simulated (latched statics, scaled)",
+     "file": "docs/trigger_hw/trig_hw.json",
+     "key": [
+      "pins",
+      "331N",
+      "forces_N",
+      "trigger_N"
+     ],
+     "derived": {
+      "expr": "a / 331",
+      "from": [
+       {
+        "file": "docs/trigger_hw/trig_hw.json",
+        "key": [
+         "pins",
+         "331N",
+         "forces_N",
+         "trigger_N"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "d pin",
+     "value": 3.0,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-D1_nut.json",
+     "key": [
+      "nut",
+      "checks",
+      "bore_D_mm"
+     ]
+    },
+    {
+     "name": "part width (CAD check)",
+     "value": 10.5008,
+     "unit": "mm",
+     "label": "from CAD",
+     "file": "data/cad_snapshots/2026-12-03_CAD-D3_trigger.json",
+     "key": [
+      "parts",
+      "TriggerLeft",
+      "box_mm",
+      5
+     ],
+     "derived": {
+      "expr": "2 * (a - b)",
+      "from": [
+       {
+        "file": "data/cad_snapshots/2026-12-03_CAD-D3_trigger.json",
+        "key": [
+         "parts",
+         "TriggerLeft",
+         "box_mm",
+         5
+        ]
+       },
+       {
+        "file": "data/cad_snapshots/2026-12-03_CAD-D3_trigger.json",
+        "key": [
+         "parts",
+         "TriggerLeft",
+         "box_mm",
+         2
+        ]
+       }
+      ]
+     },
+     "note": "two TriggerLeft/Right halves"
+    }
+   ],
+   "allowable": 250.0,
+   "allowable_basis": "7075 bearing allowable 250 (TRIG-FIX, DESIGN_LOCK 3)",
+   "material": "7075-T6",
+   "tag": "hand (assumed model) on simulated latch statics",
+   "note": "Both 5.25 halves.",
+   "cases": {
+    "latched_build_E35": {
+     "load": 333.9,
+     "stress": 10.755,
+     "u": 0.043,
+     "margin": 23.244
+    },
+    "latch_517N": {
+     "load": 517.0,
+     "stress": 16.653,
+     "u": 0.0666,
+     "margin": 15.012
+    },
+    "latch_600N": {
+     "load": 600.0,
+     "stress": 19.327,
+     "u": 0.0773,
+     "margin": 12.935
+    }
+   },
+   "worst_case": "latch_600N"
+  }
+ ],
+ "no_model": [
+  {
+   "part": "Riser and limb pocket, limb retainers and their screws",
+   "reason": "no snapshot gives the riser pocket walls or where the retainer post (\u00d89.7, CAD-B CylLimbRetainerStock D1@Sketch2 4.85 / D4@Sketch2 30.1) is held in the riser, so the post span, the pocket bearing area and the screw group cannot be read; left out (acceptance: no dimension typed without a snapshot)"
+  },
+  {
+   "part": "Midarm tilt pins (Tilt1, Tilt2, 3x10, 3X11.9) and the lever ArmSpacer / grip",
+   "reason": "no load path is modelled through them (the midarm plates carry C on the pin line)"
+  },
+  {
+   "part": "Trigger pivot holes in the body plates",
+   "reason": "the plate stack each pivot pin is bonded into (OutPlateV2, MidPlate2, MidPlateV2 steps per pin) is not tabulated per pin in a snapshot; TRIG-HW section 5 gives <= 109 MPa at 600 N vs 250 (sear pin on the 2 mm MidPlateV2)"
+  }
+ ]
+}
