@@ -162,7 +162,8 @@ async function findMeshBase() {
       const r = await fetch(`${base}index.json`);
       if (!r.ok) continue;
       const idx = await r.json();
-      const id = params.get("mesh") || idx.default;
+      // TWIN-13: a twin build with its own CAD export (index "builds") loads that mesh set
+      const id = params.get("mesh") || (BUILD && idx.builds?.[BUILD]) || idx.default;
       if (id) return { base: `${base}${id}/`, id };
     } catch (_) {
       /* try next */
@@ -1506,6 +1507,10 @@ function namedSamples() {
 async function selftestAnimOnly() {
   const res = { mode: "anim", parts_loaded: S.parts.length, missing: S.errors.length, contract_kind: S.contract.kind };
   await selftestAnim(res);
+  // TWIN-13: which mesh set is drawn, its badge, and the pose check (sim full-draw axle vs the CAD axle)
+  res.mesh_id = S.meshId;
+  res.badge = $("mesh-badge").textContent;
+  res.pose_check = S.poseCheck ?? null;
   res.pass = res.anim.pass === true && res.missing === 0;
   $("selftest").textContent = JSON.stringify(res);
   return res;

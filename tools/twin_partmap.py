@@ -2,7 +2,9 @@
 
     python -m tools.twin_partmap --mesh px2_2026-11-15                 # write the map
     python -m tools.twin_partmap --mesh px2_2026-11-15 --check         # exit 1 if the committed map is stale
-    python -m tools.twin_partmap --mesh <id> --preset <preset>         # another export / build
+    python -m tools.twin_partmap --mesh <id> --preset <preset>         # another export / preset
+    python -m tools.twin_partmap --mesh px2_2026-12-04 --build p2_pick # an export of a twin build (TWIN-13):
+                                                                       # design and snapshot from the build
 
 Output: ``px2_twin/web/3d/twin/partmap_<mesh id>.json`` (TWIN-3; TWIN-7 applies it in the viewer).
 
@@ -62,6 +64,7 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
     # strings and cables: CAD bodies hidden, tubes drawn along the sims' polylines
     (r".", r"^LoadPrimaryString\^", "string", "string_primary"),
     (r".", r"^LoadSecondarySpring\^", "string", "cable_secondary"),
+    (r".", r"^LoadSecondaryString\^", "string", "cable_secondary"),          # name since CAD-A (2026-12-04 export)
     # limbs (deformed mesh, matched to their shape id by side and height)
     (r".", r"^25mm Limb$", "limbs", "limb"),
     # cams and the limb-tip groups (everything clamped on the tips rides the tip pose)
@@ -78,6 +81,11 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
     (r"^A\. Arm$", r"^(PlateMidarmV2|PlateMidarmV2_M|Tilt1|Tilt2|M3x8|3x10|3X11\.9)$", "midarm", None),
     # carriage
     (r"^A\. Slider$", r"^3x27 Dowel$", "carriage", "carriage_pin"),
+    # 2026-12-04 export: front pin 3x33 (2026-11-29), rear pin 5x33 (CAD-C), the sliders, spacers and closer-rod
+    # dowels on them (CAD-C, CAD-09)
+    (r"^A\. Slider$", r"^(3x33 Dowel|5x33 Dowel)$", "carriage", "carriage_pin"),
+    (r"^A\. Slider$", r"^(2x2 Oblong Slider_RearPin_D5|4\.3x0 Oblong Slider|Mirror2x1 Oblong Slider Trimmed|"
+                      r"3x7\.5 Dowel|M3 4mm Thick Spacer|M5 4mm Thick Spacer)$", "carriage", None),
     (r"^A\. Slider$", r"^M3x20 Countersunk$", "carriage", "carriage_top_screw"),
     (r"^A\. Slider$", r"^(PlateSliderV3|PlateSliderV3_M|SliderSpacer|2x2 Oblong Slider|2x1 Oblong Slider"
                       r"( Trimmed)?)$", "carriage", None),
@@ -87,6 +95,16 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
     (r"^A\. Slider$", r"^(TriggerLeft|TriggerRight)$", "trigger", "latch_outline"),
     (r"^A\. Slider$", r"^(M3x6|M3x4)$", "trigger", None),
     (r"^A\. Slider$", r"^M3x35-23$", "static", "latch_pivot_pin"),
+    # 2026-12-04 export: the final trigger (CAD-D1..D5). Pivot pins; the sear's roller set (CAD-D2); the release
+    # block, its dowel, the plunger and the trigger spring sit in the trigger halves (CAD-D3, CAD-D5); stop pins,
+    # cross-bolt safety, its bushes, the detent wire and the sear spring are body-fixed (the spring is not drawn
+    # deforming)
+    (r"^A\. Slider$", r"^TriggerPivotPin$", "static", "latch_pivot_pin"),
+    (r"^A\. Slider$", r"^SearRoller$", "sear", "latch_outline"),        # the sim's sear outline runs over its rim
+    (r"^A\. Slider$", r"^(SearRollerAxle|SearNeedle)$", "sear", None),
+    (r"^A\. Slider$", r"^TriggerReleaseBlock$", "trigger", "latch_outline"),
+    (r"^A\. Slider$", r"^(TriggerBlockDowel|TriggerPlunger|TriggerSpring)$", "trigger", None),
+    (r"^A\. Slider$", r"^(StopPin2x24|SafetyStopBolt|EccentricBush|DetentWire|SearSpring)$", "static", None),
     # body-fixed parts of the moving sub-assemblies
     (r"^A\. Slider$", r"^(SliderBody_MidPlate2|SliderBody_MidPlateV2|SliderBody_OutPlateV2|"
                       r"MirrorSliderBody_MidPlateV2|MirrorSliderBody_OutPlateV2|FrontSpacer|BoltGuide|FrontLock|"
@@ -269,12 +287,13 @@ def sha256(path: Path) -> str:
 # ---------------------------------------------------------------------------------------------------------
 # Contract reference geometry (the same fields CycleModel.parts() publishes)
 # ---------------------------------------------------------------------------------------------------------
-def reference_geometry(preset: str, snapshot: str, cam_faces: Path = CAM_FACES_DEFAULT) -> dict:
+def reference_geometry(preset: str, snapshot: str, cam_faces: Path = CAM_FACES_DEFAULT, design=None) -> dict:
+    """``design``: a DesignSpec to use instead of ``load_preset(preset)`` (a twin build's design, TWIN-13)."""
     from px2_twin.core.cad_import import load_snapshot  # noqa: PLC0415
     from px2_twin.core.engine import load_preset  # noqa: PLC0415
     from px2_twin.sims.latch_contact.sim import _resolve_latch_geometry  # noqa: PLC0415
 
-    dsg = load_preset(preset)
+    dsg = design if design is not None else load_preset(preset)
     cad = load_snapshot(snapshot)
     sear_piv, trig_piv, nut_poly, sear_poly, trig_poly = _resolve_latch_geometry(dsg, cad)
     cg = dsg.carriage
@@ -312,7 +331,9 @@ def reference_geometry(preset: str, snapshot: str, cam_faces: Path = CAM_FACES_D
     # a hole is a full circle: its faces together span 2r in x and in y (an outline arc of the same radius does not)
     ref["cam"]["holes_local"] = [[x, y, r] for (x, y, r), u in sorted(boxes.items())
                                  if u[2] - u[0] > 2 * r - 0.01 and u[3] - u[1] > 2 * r - 0.01]
-    ref["cam"]["holes_source"] = (f"{Path(cam_faces).relative_to(REPO).as_posix()}: LeftCam z-axis cylinders "
+    cf = Path(cam_faces).resolve()
+    cf_name = cf.relative_to(REPO).as_posix() if cf.is_relative_to(REPO) else cf.as_posix()
+    ref["cam"]["holes_source"] = (f"{cf_name}: LeftCam z-axis cylinders "
                                   "r 5.0 (bearing bore) and r 3.5 (post through holes)")
     return ref
 
@@ -401,7 +422,10 @@ def _carriage_pins(mesh: Mesh, cls: dict) -> tuple | None:
     pins = _pins(mesh, _role_nodes(cls, "carriage_pin"), 1)
     if len(pins) != 2:
         return None
-    pins.sort(key=lambda p: p[1][1])          # rear pin is the lower one (zR < zF)
+    # rear pin = the one further back (smaller x_B). Before TWIN-13 the rule was "the lower one (zR < zF)", true
+    # near the latch (2026-11-15 export) but not at stow, where the front pin is down on the path's arc
+    # (2026-12-04 export); both exports give the same pair with the x rule.
+    pins.sort(key=lambda p: p[1][0])
     return pins[0], pins[1]
 
 
@@ -652,14 +676,27 @@ def string_diameter(mesh: Mesh, node: str) -> dict:
 # Build the map
 # ---------------------------------------------------------------------------------------------------------
 def build_map(mesh_id: str, preset: str = "cad_baseline", table=NAME_TABLE, mesh_root: Path = MESH_DIR,
-              cam_faces: Path = CAM_FACES_DEFAULT) -> dict:
+              cam_faces: Path = CAM_FACES_DEFAULT, build: str | None = None) -> dict:
+    """``build``: a twin build (data/twin/builds/<name>.json). The reference geometry is then the build's own:
+    its design (``px2_twin.twin.build.build_design``: the preset with the final trigger) and its CAD snapshot,
+    the ones ``run_build`` simulates; the map's preset reads ``build:<name>`` like the build's run (TWIN-13).
+    Without it: the preset and the snapshot of the mesh's frame check (the behaviour before TWIN-13)."""
     mesh = Mesh(Path(mesh_root) / mesh_id)
     man = mesh.manifest
     parts = man["parts"]
     by_node = {p["node"]: p for p in parts}
     cls = classify(parts, table)
-    snapshot = Path(man.get("frame_check", {}).get("snapshot", "2026-11-29_baseline.json")).stem
-    ref = reference_geometry(preset, snapshot, cam_faces)
+    design = None
+    if build:
+        from px2_twin.twin.build import build_design, load_definition  # noqa: PLC0415
+
+        defn = load_definition(build)
+        design = build_design(defn)
+        preset = f"build:{build}"
+        snapshot = Path(str(defn["cad_snapshot"]["value"])).stem
+    else:
+        snapshot = Path(man.get("frame_check", {}).get("snapshot", "2026-11-29_baseline.json")).stem
+    ref = reference_geometry(preset, snapshot, cam_faces, design)
     members: dict[str, list[str]] = {g: [] for g in GROUPS}
     for n, c in cls.items():
         members[c["group"]].append(n)
@@ -677,6 +714,16 @@ def build_map(mesh_id: str, preset: str = "cad_baseline", table=NAME_TABLE, mesh
         d = string_diameter(mesh, n)
         strings.append({"node": n, "role": cls[n]["role"], "contract_shapes": STRING_SHAPES.get(cls[n]["role"], []),
                         **d})
+    # a cord role with no CAD body in this export (2026-12-04: LoadPrimaryString's sweep fails, CAD-A3 redraws it)
+    # still gets its tubes, with the diameter of a cord body measured in this mesh, said so
+    measured = [b for b in strings if b.get("diameter_mm")]
+    for role, shapes in STRING_SHAPES.items():
+        if strings and not any(b["role"] == role for b in strings) and measured:
+            src = measured[0]
+            strings.append({"node": None, "role": role, "contract_shapes": shapes,
+                            "diameter_mm": src["diameter_mm"],
+                            "method": f"no CAD body for this role in the export; diameter of {src['node']} "
+                                      f"({src['role']}) measured in this mesh"})
 
     counts = {g: len(members[g]) for g in GROUPS}
     listed = sum(counts.values())
@@ -747,13 +794,16 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--mesh", required=True, help="mesh set id under data/meshes/")
     ap.add_argument("--preset", default="cad_baseline", help="preset that matches the mesh (default cad_baseline)")
+    ap.add_argument("--build", default=None,
+                    help="twin build the mesh draws (e.g. p2_pick): design and snapshot from the build definition, "
+                         "preset recorded as build:<name> (replaces --preset)")
     ap.add_argument("--check", action="store_true", help="exit 1 if the committed map differs from a fresh run")
     ap.add_argument("--mesh-root", default=str(MESH_DIR))
     ap.add_argument("--out-dir", default=str(OUT_DIR))
     ap.add_argument("--cam-faces", default=str(CAM_FACES_DEFAULT),
                     help="CAD face export of the cam part (bore and post-hole centres in the cam frame)")
     a = ap.parse_args(argv)
-    fresh = build_map(a.mesh, a.preset, mesh_root=Path(a.mesh_root), cam_faces=Path(a.cam_faces))
+    fresh = build_map(a.mesh, a.preset, mesh_root=Path(a.mesh_root), cam_faces=Path(a.cam_faces), build=a.build)
     path = out_path(a.mesh, Path(a.out_dir))
     if a.check:
         if not path.exists():

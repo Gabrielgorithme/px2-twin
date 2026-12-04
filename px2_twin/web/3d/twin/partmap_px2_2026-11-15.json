@@ -947,6 +947,12 @@
   },
   {
    "assembly": ".",
+   "product": "^LoadSecondaryString\\^",
+   "group": "string",
+   "role": "cable_secondary"
+  },
+  {
+   "assembly": ".",
    "product": "^25mm Limb$",
    "group": "limbs",
    "role": "limb"
@@ -1019,6 +1025,18 @@
   },
   {
    "assembly": "^A\\. Slider$",
+   "product": "^(3x33 Dowel|5x33 Dowel)$",
+   "group": "carriage",
+   "role": "carriage_pin"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^(2x2 Oblong Slider_RearPin_D5|4\\.3x0 Oblong Slider|Mirror2x1 Oblong Slider Trimmed|3x7\\.5 Dowel|M3 4mm Thick Spacer|M5 4mm Thick Spacer)$",
+   "group": "carriage",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
    "product": "^M3x20 Countersunk$",
    "group": "carriage",
    "role": "carriage_top_screw"
@@ -1058,6 +1076,42 @@
    "product": "^M3x35-23$",
    "group": "static",
    "role": "latch_pivot_pin"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^TriggerPivotPin$",
+   "group": "static",
+   "role": "latch_pivot_pin"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^SearRoller$",
+   "group": "sear",
+   "role": "latch_outline"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^(SearRollerAxle|SearNeedle)$",
+   "group": "sear",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^TriggerReleaseBlock$",
+   "group": "trigger",
+   "role": "latch_outline"
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^(TriggerBlockDowel|TriggerPlunger|TriggerSpring)$",
+   "group": "trigger",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
+   "product": "^(StopPin2x24|SafetyStopBolt|EccentricBush|DetentWire|SearSpring)$",
+   "group": "static",
+   "role": null
   },
   {
    "assembly": "^A\\. Slider$",
