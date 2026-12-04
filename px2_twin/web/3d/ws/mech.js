@@ -1,6 +1,9 @@
 // TWIN-UI: the mechanism sections around the trigger section, each a 2D view synchronised to the master timeline.
 //   CarriageSection: the carriage in its slots (side, XZ), following the carriage; slider fill = the iglidur flank
-//                    pressure of carriage_statics at the sample over the iglidur W300 static limit.
+//                    pressure of carriage_statics at the sample over the iglidur W300 static limit. The sliders are
+//                    their CAD section (oblong, off-centre on the rear pin; twin/slider_outlines_<mesh>.json, TWIN-UI2)
+//                    and the rear slot is the as-built 6.2 mm one (CAD-C); a pressure held across carriage_statics'
+//                    table end (rear-stop over-travel) is marked held.
 //   PinSection:      the cross-section through both carriage pins (YZ): plates, iglidur sliders, dowels; fill = the
 //                    pressure now (per slider when the payload has it, else the per-pin estimate); grey labels =
 //                    slider_beam's peak per slider at full draw (its one evaluated pose; not live).
@@ -10,7 +13,7 @@
 // Geometry: GET /api/twin/mechanism_geometry (copies of the build's design and run outputs). Values: the payload
 // sample under the cursor. Nothing is computed here but placement (rotation by a pose angle) and drawing.
 import { fmt, slidersOf } from "./series.js";
-import { Section2D, K, SANS_S, loadFill } from "./sec2d.js";
+import { Section2D, K, SANS_S, loadFill, placeUV } from "./sec2d.js";
 
 const C = { string: "#d95319", cable: "#7e2f8e", force: "#1d2228", friction: "#7a828c" };
 const sc = (s, k) => s?.scalars?.[k]?.value;
@@ -19,8 +22,8 @@ const u = (eff, part) => eff?.[part]?.u;
 
 // ---------------------------------------------------------------- carriage in its slots (side section, XZ)
 export class CarriageSection extends Section2D {
-  constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.checks = []; }
-  setGeometry(M) { this.M = M; this.layout(); }
+  constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.checks = []; this.SO = null; this.str = null; }
+  setGeometry(M, SO = null, str = null) { this.M = M; this.SO = SO; this.str = str; this.layout(); }
   setChecks(checks) { this.checks = checks || []; this.draw(); }
   update(sample, eff) { this.s = sample; this.eff = eff; this.draw(); }
 
@@ -35,25 +38,27 @@ export class CarriageSection extends Section2D {
     const xR = pose.origin_B[0], zR = pose.origin_B[2];
     const xF = xR + cg.dx, zF = cg.zF;
     const hw = ps.slot_width_mm / 2;
-    this.fit({ a0: xR + cg.dx / 2 - 30, a1: xR + cg.dx / 2 + 30, b0: zR - hw - 5, b1: zF + hw + 9 }, { x: 6, y: 26, w: this.w - 12, h: this.h - 26 - 34 });
+    const SO = this.SO, rsl = SO?.slots?.rear_mid;
+    const hwR = rsl ? rsl.width_mm / 2 : hw; // as built (CAD-C, 6.2) when the CAD cut is there; else the preset's
+    this.fit({ a0: xR + cg.dx / 2 - 30, a1: xR + cg.dx / 2 + 30, b0: zR - hwR - 5, b1: zF + hw + 9 }, { x: 6, y: 26, w: this.w - 12, h: this.h - 26 - 34 });
     this.clip();
     const V = this.view;
     // plates (hatched, world-anchored), the two slots cut out (carriage_statics' slot width), rear slot end from CAD
-    this.rect(V.a0 - 1, zR - hw - 4, V.a1 + 1, zF + hw + 4, { fill: K.plate, hatch: true, stroke: null });
+    this.rect(V.a0 - 1, zR - hwR - 4, V.a1 + 1, zF + hw + 4, { fill: K.plate, hatch: true, stroke: null });
     const rs = M.slots?.plates?.["SliderBody_MidPlateV2-1"]?.rear_slot;
-    const rEnd = rs ? rs.end_arc_centres_x[0] : null;
-    const slot = (z, a0) => {
+    const rEnd = rsl ? rsl.rear_extremity_x_B + hwR : rs ? rs.end_arc_centres_x[0] : null;
+    const slot = (z, a0, h) => {
       g.fillStyle = "#ffffff";
       g.beginPath();
-      if (a0 !== null) { g.arc(this.X(a0), this.Y(z), hw * this.sc, Math.PI / 2, -Math.PI / 2); g.lineTo(this.X(V.a1 + 1), this.Y(z + hw)); g.lineTo(this.X(V.a1 + 1), this.Y(z - hw)); g.closePath(); }
-      else g.rect(this.X(V.a0 - 1), this.Y(z + hw), (V.a1 - V.a0 + 2) * this.sc, 2 * hw * this.sc);
+      if (a0 !== null) { g.arc(this.X(a0), this.Y(z), h * this.sc, Math.PI / 2, -Math.PI / 2); g.lineTo(this.X(V.a1 + 1), this.Y(z + h)); g.lineTo(this.X(V.a1 + 1), this.Y(z - h)); g.closePath(); }
+      else g.rect(this.X(V.a0 - 1), this.Y(z + h), (V.a1 - V.a0 + 2) * this.sc, 2 * h * this.sc);
       g.fill(); g.strokeStyle = K.ink; g.lineWidth = 1; g.stroke();
     };
-    slot(zR, rEnd);
-    slot(zF, null);
+    slot(zR, rEnd, hwR);
+    slot(zF, null, hw);
     // rear stop: the rear pin's centre at the stop
-    this.line(cg.rear_stop_x_B, zR - hw - 4, cg.rear_stop_x_B, zR + hw + 2, { col: "#c62828", dash: [4, 3] });
-    if (cg.rear_stop_x_B > V.a0 && cg.rear_stop_x_B < V.a1) this.text("rear stop", this.X(cg.rear_stop_x_B) - 3, this.Y(zR + hw + 2) + 10, { col: "#c62828", font: SANS_S, align: "right" });
+    this.line(cg.rear_stop_x_B, zR - hwR - 4, cg.rear_stop_x_B, zR + hwR + 2, { col: "#c62828", dash: [4, 3] });
+    if (cg.rear_stop_x_B > V.a0 && cg.rear_stop_x_B < V.a1) this.text("rear stop", this.X(cg.rear_stop_x_B) - 3, this.Y(zR + hwR + 2) + 10, { col: "#c62828", font: SANS_S, align: "right" });
     // carriage (schematic: pin and string-seat centres)
     const seat = [xR + cg.hx, cg.zs];
     this.poly([[xR, zR], [xF, zF], seat], { fill: "#dfe3e8", alpha: 0.75, stroke: K.ink2, lw: 1 });
@@ -62,13 +67,24 @@ export class CarriageSection extends Section2D {
     const pinMax = (pin) => { const v = SL.sliders.filter((c) => c.on_pin === pin).map((c) => c.p_peak_MPa); return v.length ? Math.max(...v) : undefined; };
     const p1 = SL.mode === "per-slider" ? pinMax("front_pin") : SL.pins.front;
     const p2 = SL.mode === "per-slider" ? pinMax("rear_pin") : SL.pins.rear;
-    const slider = (x, z, p) => {
+    const heldOf = (k) => (s.scalars?.[k]?.basis === "held" ? s.scalars[k].held_from : null);
+    const h1 = SL.mode === "per-pin" ? heldOf("carriage_p1_MPa") : null, h2 = SL.mode === "per-pin" ? heldOf("carriage_p2_MPa") : null;
+    const half = (pin) => (SO?.sliders?.[pin] ? SO.sliders[pin].across_flats_mm / 2 : ps.slider_across_flats_mm / 2);
+    const slider = (x, z, p, pin, held) => {
       const f = loadFill(typeof p === "number" ? p / lim.w300_static_limit_MPa : null);
-      this.rect(x - ps.slider_flat_mm / 2, z - ps.slider_across_flats_mm / 2, x + ps.slider_flat_mm / 2, z + ps.slider_across_flats_mm / 2, f ? { fill: f, lw: 1.2 } : { fill: "#f1f3f5", hatch: true, lw: 1.2 });
-      this.circle(x, z, ps.dowel_d_mm / 2, { fill: K.steel, stroke: K.ink });
+      const st = f ? { fill: f, lw: 1.2 } : { fill: "#f1f3f5", hatch: true, lw: 1.2 };
+      const so = SO?.sliders?.[pin];
+      // the CAD oblong in its slot (u along the slot: +x here); a rectangle only when the CAD cut is missing
+      if (so) this.poly(placeUV(so.outline_uv, x, z, 0), st);
+      else this.rect(x - ps.slider_flat_mm / 2, z - ps.slider_across_flats_mm / 2, x + ps.slider_flat_mm / 2, z + ps.slider_across_flats_mm / 2, st);
+      if (held !== null && so) { this.path(placeUV(so.outline_uv, x, z, 0)); g.setLineDash([3, 2]); g.strokeStyle = "#a86500"; g.lineWidth = 1.6; g.stroke(); g.setLineDash([]); }
+      this.circle(x, z, (so ? so.bore_d_mm : ps.dowel_d_mm) / 2, { fill: K.steel, stroke: K.ink });
     };
-    slider(xF, zF, p1);
-    slider(xR, zR, p2);
+    slider(xF, zF, p1, "front_pin", h1);
+    slider(xR, zR, p2, "rear_pin", h2);
+    // the string at the hooks, cut by the section: a disc of the string's diameter on the payload's string point
+    const sx = sc(s, "string_x_B"), sz = sc(s, "string_z_B");
+    if (this.str?.primary && typeof sx === "number" && typeof sz === "number" && s.string_holder === "carriage") this.circle(sx, sz, this.str.primary.d_mm / 2, { fill: C.string, stroke: K.ink, minPx: 1.5 });
     // forces of the sample (carriage_statics): slot normals and friction on the pins, midarm, string on the hooks
     const S = 0.03; // mm per N, one scale for this window
     const draws = [
@@ -82,8 +98,8 @@ export class CarriageSection extends Section2D {
       const t = this.arrowTo(f.point_B[0], f.point_B[2], f.direction_B[0], f.direction_B[2], f.value_N * S, { col, lw: lab ? 1.6 : 1 });
       if (lab) this.tag(`${lab} ${fmt(f.value_N, 0)} N`, t.x, t.y, { align: f.direction_B[0] > 0.3 ? "right" : "left" });
     }
-    if (typeof p1 === "number") this.tag(`p ${fmt(p1, 2)} MPa`, this.X(xF), this.Y(zF + ps.slider_across_flats_mm / 2) - 10, { align: "center" });
-    if (typeof p2 === "number") this.tag(`p ${fmt(p2, 2)} MPa`, this.X(xR), this.Y(zR - ps.slider_across_flats_mm / 2) + 10, { align: "right" });
+    if (typeof p1 === "number") this.tag(`p ${fmt(p1, 2)} MPa${h1 !== null ? " held" : ""}`, this.X(xF), this.Y(zF + half("front_pin")) - 10, { align: "center" });
+    if (typeof p2 === "number") this.tag(`p ${fmt(p2, 2)} MPa${h2 !== null ? " held" : ""}`, this.X(xR), this.Y(zR - half("rear_pin")) + 10, { align: "right" });
     // verdict now: the worst flank at this sample against the W300 target and static limit (a comparison, no model)
     const worst = [[p1, "front pin"], [p2, "rear pin"]].filter(([v]) => typeof v === "number").sort((a, b) => b[0] - a[0])[0];
     let vt, vc;
@@ -91,6 +107,8 @@ export class CarriageSection extends Section2D {
     else if (worst[0] > lim.w300_static_limit_MPa) { vt = `NO-GO now: ${worst[1]} flank ${fmt(worst[0], 1)} MPa, over the ${fmt(lim.w300_static_limit_MPa, 0)} MPa static limit`; vc = "#c62828"; }
     else if (worst[0] > lim.flank_pressure_target_MPa) { vt = `Over target now: ${worst[1]} flank ${fmt(worst[0], 1)} MPa (target ${fmt(lim.flank_pressure_target_MPa, 0)})`; vc = "#a86500"; }
     else { vt = `GO now: worst flank ${fmt(worst[0], 2)} MPa (${worst[1]}), target ${fmt(lim.flank_pressure_target_MPa, 0)}, limit ${fmt(lim.w300_static_limit_MPa, 0)}`; vc = "#2e7d32"; }
+    const hh = [h1, h2].filter((x) => x !== null);
+    if (worst && hh.length) vt += ` · held (s. ${Math.max(...hh) + 1})`;
     this.axisTicks(10, "x mm");
     this.unclip();
     g.font = SANS_S; const vw = g.measureText(vt).width;
@@ -102,7 +120,7 @@ export class CarriageSection extends Section2D {
     const cs = (c, lab) => (c ? `${lab} ${c.status} ${fmt(c.value, 1)}/${fmt(c.limit, 0)}` : "");
     this.footer([
       `${SL.mode === "per-slider" ? "per slider (payload)" : "per pin, uniform x1.1 (carriage_statics)"} · draw ${typeof sc(s, "draw_mm") === "number" ? fmt(sc(s, "draw_mm"), 1) : "—"} mm · arrows ${S} mm/N`,
-      `whole stroke: ${[cs(run, "draw"), cs(stop, "to rear stop")].filter(Boolean).join(" · ") || "no check"} MPa · iglidur W300`,
+      `whole stroke: ${[cs(run, "draw"), cs(stop, "to rear stop")].filter(Boolean).join(" · ") || "no check"} MPa · W300 · ${SO ? `sliders: CAD cut, rear Ø${fmt(SO.sliders?.rear_pin?.bore_d_mm, 0)} as built (p: Ø3 model)` : "sliders: preset sizes (no CAD cut)"}`,
     ]);
   }
 }
@@ -197,8 +215,8 @@ export class PinSection extends Section2D {
 
 // ---------------------------------------------------------------- left cam and limb tip in plan (XY)
 export class CamSection extends Section2D {
-  constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; }
-  setGeometry(M) { this.M = M; this.layout(); }
+  constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.str = null; }
+  setGeometry(M, SO = null, str = null) { this.M = M; this.str = str; this.layout(); }
   update(sample, eff) { this.s = sample; this.eff = eff; this.draw(); }
 
   draw() {
@@ -229,15 +247,16 @@ export class CamSection extends Section2D {
     track(M.cam.primary, C.string);
     track(M.cam.cable, C.cable);
     // legs to the tangent points (draw_force's shapes)
-    const leg = (pts, col) => {
+    // TWIN-UI2: each leg drawn at the string's diameter (string spec) on the payload path, the sims' centreline
+    const leg = (pts, col, run) => {
       if (!pts || pts.length < 2) return null;
       const a = pts[pts.length - 1], b = pts[pts.length - 2];
-      this.line(a[0], a[1], b[0], b[1], { col, lw: 2 });
+      this.line(a[0], a[1], b[0], b[1], { col, lw: run ? Math.max(1.5, run.d_mm * this.sc) : 2 });
       g.fillStyle = col; g.beginPath(); g.arc(this.X(a[0]), this.Y(a[1]), 3, 0, Math.PI * 2); g.fill();
       return a;
     };
-    const ts = leg(s.shapes?.string_primary_left?.points_B, C.string);
-    const tc = leg(s.shapes?.cable_secondary_left?.points_B, C.cable);
+    const ts = leg(s.shapes?.string_primary_left?.points_B, C.string, this.str?.primary);
+    const tc = leg(s.shapes?.cable_secondary_left?.points_B, C.cable, this.str?.cable);
     this.pivot(ax, ay);
     const tip = s.poses?.limb_tip_left;
     if (tip) this.circle(tip.origin_B[0], tip.origin_B[1], 1.5, { fill: "#ffffff" });
@@ -257,7 +276,7 @@ export class CamSection extends Section2D {
     const tipd = sc(s, "limb_tip_deg");
     this.footer([
       `cam ${fmt(pose.angle_deg, 1)}°  limb tip ${typeof tipd === "number" ? `${fmt(tipd, 2)}°` : "—"}  arrows ${S} mm/N  grid 10 mm`,
-      `plan view, left side (right mirrored); tracks: cam ${M.cam.name} as the run solved it`,
+      `plan view, left side (right mirrored); tracks: cam ${M.cam.name} as the run solved it; ${this.str?.primary ? `string Ø${fmt(this.str.primary.d_mm, 1)}, cable Ø${fmt(this.str.cable.d_mm, 1)}${this.str.primary.placeholder ? " (placeholder)" : ""}` : ""}`,
     ]);
   }
 }

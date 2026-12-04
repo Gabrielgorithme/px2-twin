@@ -9,7 +9,10 @@
 //     (station <= the contract's first point) stays where it is, the straight tip beyond the
 //     elastica end rides the limb-tip pose;
 //   - strings and cables: the CAD bodies are hidden; tubes are drawn along the contract shapes with
-//     the CAD cord diameters.
+//     the strings' real diameters (TWIN-UI2: stringRun() below, from GET /api/twin/string_spec, i.e.
+//     data/string_spec.json or its marked Ø2.0 placeholder). The CAD cord diameter is kept for reference only.
+//     The contract shapes are the sims' string centrelines (draw_force: cam pitch curves, hook arc "of the string
+//     centreline"; shot_dynamics: the nock centre), so the tube is centred on them with no offset.
 // A pose or shape the contract does not give at a sample is held from the last sample that gave it
 // (marked "held"); a part with no pose before that stays at its CAD pose. Between two samples of one
 // segment the pose is blended (origin and angle linearly) for drawing only; across a segment or a
@@ -18,6 +21,18 @@ import * as THREE from "three";
 
 export const AMBER = 0xf5a524; // the assumed colour of the overlays (overlays.js NOT_SIM_COLOUR)
 const isSim = (b) => b === "sim" || b === "derived";
+
+// TWIN-UI2: the one reader of the strings' diameters and centreline offsets on the page. spec = the answer of
+// GET /api/twin/string_spec (px2_twin/twin/string_spec.py, the one reader of data/string_spec.json); null or a failed
+// fetch gives the same clearly marked placeholder (Ø2.0, offset 1.0) the server gives while the file is absent.
+export const STRING_PLACEHOLDER_D_MM = 2.0;
+export function stringRun(spec, role) {
+  const r = spec?.runs?.[role];
+  if (r && typeof r.d_mm === "number" && r.d_mm > 0) {
+    return { d_mm: r.d_mm, offset_mm: typeof r.offset_mm === "number" ? r.offset_mm : r.d_mm / 2, placeholder: !!r.placeholder, source: spec.source };
+  }
+  return { d_mm: STRING_PLACEHOLDER_D_MM, offset_mm: STRING_PLACEHOLDER_D_MM / 2, placeholder: true, source: `placeholder Ø${STRING_PLACEHOLDER_D_MM.toFixed(1)} mm (no string spec read)` };
+}
 
 // ------------------------------------------------------------------ rigid maths
 // Matrix of a contract pose: x -> origin + R(axis, angle) x.
@@ -271,7 +286,8 @@ export class Animator {
     this.group = group;
     this.rigid = {}; // part id -> { id, plane, cad, nodes: [part], animated, reason, M, basis, held }
     this.limbs = {}; // shape id -> rig
-    this.tubes = {}; // shape id -> { mesh, line, n, diameter, basis, held }
+    this.tubes = {}; // shape id -> { mesh, line, n, diameter (string spec), cadDiameter, placeholder, basis, held }
+    this.stringSpec = null; // GET /api/twin/string_spec (TWIN-UI2); null = the marked placeholder
     this.payload = null;
     this.src = {}; // pose/shape id -> per sample: index of the sample that supplies it (hold), or -1
     this.gaps = []; // { id, kind, i0, i1, u0, u1 }: samples where the contract gives no pose / shape
@@ -417,8 +433,20 @@ export class Animator {
         line.name = `tube-dash:${sid}`;
         line.renderOrder = 5;
         this.group.add(mesh, line);
-        this.tubes[sid] = { sid, node: b.node, role: b.role, mesh, line, n: 0, diameter: b.diameter_mm, basis: null, held: false, points: null };
+        const run = stringRun(this.stringSpec, b.role);
+        this.tubes[sid] = { sid, node: b.node, role: b.role, mesh, line, n: 0, diameter: run.d_mm, cadDiameter: b.diameter_mm, placeholder: run.placeholder, basis: null, held: false, points: null };
       }
+    }
+  }
+
+  // TWIN-UI2: the strings' diameters from the string spec (stringRun); the next frame redraws the tubes with them.
+  setStringSpec(spec) {
+    this.stringSpec = spec || null;
+    for (const tb of Object.values(this.tubes)) {
+      const run = stringRun(this.stringSpec, tb.role);
+      tb.diameter = run.d_mm;
+      tb.placeholder = run.placeholder;
+      tb.n = -1; // force the geometry to be rebuilt at the new radius
     }
   }
 
