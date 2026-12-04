@@ -22,6 +22,13 @@ export const MONO = '11px Consolas, "Cascadia Mono", ui-monospace, monospace';
 // fill colour of a load / allowable value on the contour scale (null: no value -> caller draws hatched grey)
 export const loadFill = (u) => (typeof u === "number" && Number.isFinite(u) ? effortColour(u) : null);
 
+// TWIN-UI2: an outline given in a slider's own frame (u along its slot, v across; twin/slider_outlines_<mesh>.json, cut
+// from the CAD mesh) placed on its pin at (a, b) with u at angle ang (rad) in the section plane. Placement only.
+export const placeUV = (uv, a, b, ang = 0) => {
+  const c = Math.cos(ang), s = Math.sin(ang);
+  return uv.map(([u, v]) => [a + u * c - v * s, b + u * s + v * c]);
+};
+
 export class Section2D {
   constructor(host, { footer = 2, pad = 8 } = {}) {
     this.host = host;

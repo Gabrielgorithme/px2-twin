@@ -246,6 +246,15 @@ def twin_mechanism_geometry(build: str = "p2_pick"):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@app.get("/api/twin/string_spec")
+def twin_string_spec():
+    """TWIN-UI2: the strings' drawn diameters and centreline offsets (data/string_spec.json, STR-SIZE), or the marked
+    Ø2.0 placeholder while the file is absent. One reader: px2_twin.twin.string_spec."""
+    from px2_twin.twin.string_spec import string_spec
+
+    return string_spec()
+
+
 @app.get("/api/twin/audits")
 def twin_audits():
     """TWIN-UI: the run's passed audits (docs/established), for the workstation's validation matrix (read-only)."""

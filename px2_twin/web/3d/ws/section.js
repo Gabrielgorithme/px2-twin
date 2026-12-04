@@ -4,8 +4,12 @@
 // Contacts, normals and forces are the sample's contacts; a part's fill is its effort u at the sample (the payload's
 // effort block, the same colour as the 3D view); a part with no stress model is hatched grey. The layer stack
 // (y extents) is read from the CAD mesh. Nothing is computed here but placement and drawing.
+// TWIN-UI2: the carriage is drawn behind the latch (its plates sit at |y| 8.1-10, outside the y = 0 cut, so dashed):
+// the rear pin with its CAD oblong slider in the as-built rear slot, the closer rod and the hook seat, placed with the
+// sample's carriage pose, so the cocking stroke (the carriage closing the nut onto the sear) plays on the timeline. The
+// rear slider's fill is the iglidur pressure now (carriage_statics, rear pin), the same colour as the carriage section.
 import { fmt } from "./series.js";
-import { Section2D, K, SANS, SANS_S, MONO, loadFill } from "./sec2d.js";
+import { Section2D, K, SANS, SANS_S, MONO, loadFill, placeUV } from "./sec2d.js";
 
 export const ARROW = { nut_sear: "#b8860b", sear_trigger: "#0072bd" }; // the latch plot's series colours
 const FORCE_MM_PER_N = 0.02; // one scale for every arrow in this window, shown in its footer
@@ -28,10 +32,13 @@ export class TriggerSection extends Section2D {
     this.eff = null;
   }
 
-  setGeometry(geo, layers, stringDia) {
+  setGeometry(geo, layers, str, M = null, SO = null) {
     this.geo = geo;
     this.layers = layers; // [{part, label, y0, y1}]
-    this.stringDia = stringDia;
+    this.str = str; // string spec run of the primary string (animate.js stringRun): d_mm, placeholder
+    this.stringDia = str.d_mm;
+    this.M = M; // mechanism geometry (carriage frame C points, plates and sliders, limits)
+    this.SO = SO; // CAD cut of the sliders and slots (twin/slider_outlines_<mesh>.json)
     const pts = [];
     const add = (k, rel) => { const piv = geo[`${k}_pivot_B`]; for (const [x, z] of rel || []) pts.push([piv[0] + x, piv[1] + z]); };
     add("nut", geo.nut_poly_rel_B);
@@ -40,6 +47,11 @@ export class TriggerSection extends Section2D {
     const tp = geo.trigger_pivot_B;
     const xs = pts.map((p) => p[0]).concat([tp[0]]);
     const zs = pts.map((p) => p[1]).concat([tp[1]]);
+    if (M?.carriage) { // the carriage at the rear stop: rear slider tail, closer rod, slot bottom
+      const cg = M.carriage, so = SO?.sliders?.rear_pin, hwR = (SO?.slots?.rear_mid?.width_mm ?? M.plates_sliders.slot_width_mm) / 2;
+      xs.push(cg.rear_stop_x_B - (so ? so.behind_mm : 3), cg.rear_stop_x_B + (cg.closer_rod_C ? cg.closer_rod_C[0] + 2 : 4));
+      zs.push(cg.zR - hwR);
+    }
     this.wbox = { a0: Math.min(...xs) - 5, a1: Math.max(...xs) + 6, b0: Math.min(...zs) - 5, b1: Math.max(...zs) + 9 };
     this.layout();
   }
@@ -63,6 +75,7 @@ export class TriggerSection extends Section2D {
     const G = this.geo;
     const u = (part) => this.eff?.[part]?.u;
     const partStyle = (part) => { const f = loadFill(u(part)); return f ? { fill: f, alpha: 0.85 } : { hatch: true, fill: "#f1f3f5" }; };
+    const car = this.drawCarriage(s);
     // back to front by layer: trigger halves (outer plates), sear, nut (mid-plane)
     if (poses.trigger) this.poly(place(poses.trigger, G.trigger_poly_rel_B), { ...partStyle("trigger"), lw: 1.2 });
     if (poses.sear) {
@@ -102,10 +115,53 @@ export class TriggerSection extends Section2D {
     const holder = s.string_holder && typeof s.string_holder === "object" ? s.string_holder.value : s.string_holder;
     const fing = s.scalars?.trigger_finger_force_N?.value;
     this.footer([
-      `nut ${ang("nut")}  sear ${ang("sear")}  trigger ${ang("trigger")}  string held by ${holder ?? "—"}`,
-      `finger ${typeof fing === "number" ? `${fmt(fing, 1)} N (value only)` : "—"}  arrows ${FORCE_MM_PER_N} mm/N  grid 5 mm`,
+      `nut ${ang("nut")}  sear ${ang("sear")}  trigger ${ang("trigger")}  string held by ${holder ?? "—"}${car ? `  carriage x ${fmt(car.x, 1)} mm` : ""}`,
+      `finger ${typeof fing === "number" ? `${fmt(fing, 1)} N (value only)` : "—"}  arrows ${FORCE_MM_PER_N} mm/N  grid 5 mm  string Ø${fmt(this.stringDia, 1)}${this.str?.placeholder ? " placeholder" : ""}${car ? "  carriage dashed: behind the cut (|y| 3.2-10)" : ""}`,
     ]);
     if (this.layers && this.layers.length) this.drawLayers(stackW);
+  }
+
+  // TWIN-UI2: the carriage behind the latch, at the sample's carriage pose (frame C points of the build, the rear
+  // slider's CAD oblong along the rear slot). Returns {x} of the rear pin when drawn, else null.
+  drawCarriage(s) {
+    const M = this.M, pose = s.poses?.carriage;
+    if (!M?.carriage || !pose) return null;
+    const cg = M.carriage, ps = M.plates_sliders, SO = this.SO, g = this.g, V = this.view;
+    const xR = pose.origin_B[0], zR = pose.origin_B[2];
+    const rsl = SO?.slots?.rear_mid, hwR = (rsl ? rsl.width_mm : ps.slot_width_mm) / 2;
+    // rear slot of the mid plates (as built), dashed: the plates are outside the y = 0 cut
+    const x0 = rsl ? rsl.rear_extremity_x_B : null;
+    if (x0 !== null && x0 < V.a1) {
+      g.beginPath();
+      g.moveTo(this.X(V.a1 + 1), this.Y(cg.zR + hwR));
+      g.lineTo(this.X(x0 + hwR), this.Y(cg.zR + hwR));
+      g.arc(this.X(x0 + hwR), this.Y(cg.zR), hwR * this.sc, -Math.PI / 2, -3 * Math.PI / 2, true);
+      g.lineTo(this.X(V.a1 + 1), this.Y(cg.zR - hwR));
+      g.setLineDash([4, 3]); g.strokeStyle = K.ink2; g.lineWidth = 1; g.stroke(); g.setLineDash([]);
+      this.text("rear slot (plates)", this.X(x0) + 2, this.Y(cg.zR - hwR) + 11, { font: SANS_S });
+    }
+    if (xR - 6 > V.a1) return null; // the carriage is forward of this window (draw, stow, shot)
+    const pl = (rel) => placeUV(rel, xR, zR, (pose.angle_deg * Math.PI) / 180);
+    // carriage body (schematic: rear pin, front pin, hook seat, closer rod; frame C of the build)
+    const body = [[0, 0], [cg.dx, cg.zF - cg.zR], [cg.hx, cg.zs - cg.zR]];
+    this.path(pl(body)); g.globalAlpha = 0.35; g.fillStyle = "#dfe3e8"; g.fill(); g.globalAlpha = 1;
+    g.setLineDash([4, 3]); g.strokeStyle = K.ink2; g.lineWidth = 1; g.stroke(); g.setLineDash([]);
+    // rear slider: CAD oblong in the slot (u along the slot, +x), fill = rear-pin flank pressure now / W300 limit
+    const sc = s.scalars?.carriage_p2_MPa;
+    const p2 = typeof sc?.value === "number" ? sc.value : null;
+    const f = loadFill(p2 !== null ? p2 / M.limits.w300_static_limit_MPa : null);
+    const so = SO?.sliders?.rear_pin;
+    const st = f ? { fill: f, alpha: 0.9, lw: 1 } : { fill: "#f1f3f5", hatch: true, lw: 1 };
+    if (so) this.poly(placeUV(so.outline_uv, xR, zR, 0), st);
+    else this.rect(xR - ps.slider_flat_mm / 2, zR - ps.slider_across_flats_mm / 2, xR + ps.slider_flat_mm / 2, zR + ps.slider_across_flats_mm / 2, st);
+    this.circle(xR, zR, (so ? so.bore_d_mm : ps.dowel_d_mm) / 2, { fill: K.steel, stroke: K.ink });
+    if (cg.has_closer_rod && cg.closer_rod_C) {
+      const [cx, cz] = pl([cg.closer_rod_C])[0];
+      this.circle(cx, cz, ps.dowel_d_mm / 2, { fill: K.steel, stroke: K.ink });
+      this.text("closer rod", this.X(cx) + 6, this.Y(cz) - 5, { font: SANS_S });
+    }
+    this.text(`carriage${p2 !== null ? ` · rear slider p ${fmt(p2, 1)} MPa${sc.basis === "held" ? " held" : ""}` : ""}`, this.X(xR) - 8, this.Y(zR - hwR) + 22, { col: K.ink, font: SANS_S, align: "right" });
+    return { x: xR };
   }
 
   // layer stack (y), from the CAD mesh: which part sits in which plane
