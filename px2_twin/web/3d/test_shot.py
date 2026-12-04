@@ -12,8 +12,6 @@ from __future__ import annotations
 
 import json
 import re
-import socket
-import subprocess
 import sys
 import time
 import urllib.error
@@ -25,6 +23,8 @@ import pytest
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 V3D = REPO / "px2_twin" / "web" / "3d"
+sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from headless_dump import dump_dom  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 HANDOFF = REPO / "docs" / "handoffs" / "TWIN-9.md"
 
 
@@ -156,32 +156,24 @@ def _wait_twin_ready(base: str, timeout: float = 600.0) -> None:
         time.sleep(2.0)
 
 
-def run_shot_selftest(tmp_path: Path, query: str = "build=p2_pick&selftest=shot") -> dict:
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-    base = f"http://127.0.0.1:{port}"
-    srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1",
-                            "--port", str(port)], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        _wait_twin_ready(base)
-        out = subprocess.run(
-            [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
-             "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
-             f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=120000",
-             "--dump-dom", f"{base}/web/3d/index.html?{query}"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=400,
-        ).stdout
-    finally:
-        srv.terminate()
+def run_shot_selftest(tmp_path: Path, base: str, query: str = "build=p2_pick&selftest=shot") -> dict:
+    """``base``: a running app server (the folder's one server, conftest.py ``twin_server``)."""
+    _wait_twin_ready(base)
+    out = dump_dom(
+        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+         "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
+         f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=120000",
+         "--dump-dom", f"{base}/web/3d/index.html?{query}"],
+        tmp_path / "prof", timeout=400,
+    )
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)
     assert m and m.group(1).strip(), "shot self-test did not run (viewer failed to load?)"
     return json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
-def test_shot_selftest_in_headless_browser(tmp_path):
-    res = run_shot_selftest(tmp_path)
+def test_shot_selftest_in_headless_browser(tmp_path, twin_server):
+    res = run_shot_selftest(tmp_path, twin_server)
     assert res.get("error") is None, res.get("error")
     # slider to 300 gr: one API call on release, none while moving; HUD speed = the answer's v_bolt_mps
     sl = res["slider"]

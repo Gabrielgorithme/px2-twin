@@ -779,7 +779,9 @@
    "needs_sw": true,
    "deps": [
     "CAD-Z",
-    "CAD-TOOLS"
+    "CAD-TOOLS",
+    "GAB-EDITS",
+    "CAD-GAB2"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: BoltGuide walls cut below the string line (low stakes, last)",
@@ -800,7 +802,9 @@
    "deps": [
     "TWIN-13",
     "CAD-STR",
-    "SLIDE-CHK"
+    "SLIDE-CHK",
+    "GAB-EDITS",
+    "CAD-GAB2"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py tests/test_drift.py px2_twin/web/3d",
    "title": "One command to bring a SolidWorks change into the twin, two modes: cosmetic (export + mesh, refuses if a sim input changed) and sim (re-validates the named parts from a dependency registry)",
@@ -809,7 +813,9 @@
     "python -m tools.cad_sync cosmetic: export, mesh set, part map and viewer checks scripted; refuses with a plain message when a part's mass changes > 1 % or a drift-read value leaves its tolerance.",
     "data/cad_sim_deps.json covers every CAD part a sim or check uses, with its re-validation recipe or 'needs a task'.",
     "python -m tools.cad_sync sim Tensioner reproduces TENS-ROOT2's margins on today's geometry within the FE convergence; verdict table printed.",
-    "CAD read-only (file list identical), tests for the guard and the registry, docs/cad/CAD_SYNC.md how-to for Gabriel; handoff with ## Decisions."
+    "CAD read-only (file list identical), tests for the guard and the registry, docs/cad/CAD_SYNC.md how-to for Gabriel; handoff with ## Decisions.",
+    "Runs after Gabriel's touch-ups (12-04): python -m tools.cad_sync sim Tensioner gives the verdict on his reshaped Tensioner; if it fails, stop with needs_human with the numbers and the fix direction.",
+    "IgliCoating, Slider M and MidPlate were changed by Gabriel for manufacturability (cosmetic by his call): run the cosmetic guard on them; LimbClampSpacer is now black PLA (mass)."
    ]
   },
   {
@@ -823,15 +829,15 @@
     "CAD-C",
     "CAD-D4",
     "CAD-D5",
-    "CAD-SAFE",
-    "CAD-SYNC"
+    "CAD-SAFE"
    ],
    "tests": "",
-   "title": "Gabriel's two manual SolidWorks edits (then: run2.py done GAB-EDITS)",
+   "title": "Gabriel's manual SolidWorks edits and touch-ups, then CAD-SYNC brings them into the twin (then: run2.py done GAB-EDITS)",
    "spec": "DESIGN_LOCK section 6.",
    "acceptance": [
     "MirrorA.Cam: in MirrorComponent1 step 2, untick 'create opposite hand' for the fasteners and the 6x25 dowel, then repair Concentric1, 2, 4, 5, 6 and 7.",
-    "PlateMidarmV2: top-edge stow relief, 4.0 deg, >= 2.47 mm."
+    "PlateMidarmV2: top-edge stow relief, 4.0 deg, >= 2.47 mm.",
+    "Gabriel's touch-ups (12-04), before the next export to the twin: cosmetic ones (e.g. IgliCoating fillets), then python -m tools.cad_sync cosmetic; the Tensioner reshaped for looks, then python -m tools.cad_sync sim Tensioner (strength re-checked). The twin's 3D view is re-exported only then (no separate export before; Gabriel 12-04)."
    ]
   },
   {
@@ -880,13 +886,33 @@
     "CAD-FIX"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
-   "title": "Limb tip cross pin (Gabriel 12-03): load direction at the tip clamp, pin sizing, holes in limb tip and clamp, pin part in CAD",
-   "spec": "run2/specs/TIP-PIN.md. Then docs/handoffs/STR-08.md, docs/handoffs/BAL-04.md, docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md (tip clamp), docs/cad/CAD-B.md, docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 2 and 6.",
+   "title": "Limb tip cross pin, small (load reverses only in a dry fire, +30 N worst): pin sized for 150 N reversed, holes in limb tip and clamp, pin part in CAD",
+   "spec": "run2/specs/TIP-PIN.md (its 12-04 re-scope section wins). docs/tip_load/tip_axial_table.md has step 1's answer. Then docs/handoffs/STR-08.md, docs/handoffs/BAL-04.md, docs/handoffs/STR-03.md, docs/handoffs/AS-SIZE.md (tip clamp), docs/cad/CAD-B.md, docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 2 and 6.",
    "acceptance": [
     "Tip-clamp load direction in brace, full draw, through the shot and in a dry fire, from existing twin outputs (labelled simulated / assumed); whether it reverses and by how much.",
     "One cross pin per tip (bought steel dowel or ground pin) sized by hand: pin double shear at the worst reversed load, limb net section and bearing at the hole within the limb limits (0.77 % strain, STR-08), clamp holes; hole fits his Genmitsu can hold (drill undersize and ream or slip-fit dowel).",
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating sketches edited (sketch_define, design-intent dimensions), save after each feature, zero rebuild errors; nothing outside the limb tips and clamps moved (position snapshot compared); aluminium clamp machinable flat.",
     "docs/handoffs/TIP-PIN.md (load direction table, sizing, CAD change list, ## Decisions) and docs/cad/TIP-PIN.md."
+   ]
+  },
+  {
+   "id": "CAD-GAB2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "GAB-EDITS",
+    "CAD-STR",
+    "TIP-PIN"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: Gabriel's review fixes (12-04): right cam free, carriage over-travel stop, split rear pin, midarm pocket for the trigger, upper sear dowel, limb clamp screws, FrontSpacer flush, strings and dowels into their subassemblies, black PLA spacer",
+   "spec": "run2/specs/CAD-GAB2.md; docs/cad/CAD-GND/CAD-GND.md; docs/handoffs/CAD-STR.md; docs/handoffs/TIP-PIN.md; docs/cad/CAD-B.md; docs/cad/CAD-C.md; docs/handoffs/TRIG-22.md; docs/cad/CAD-SAFE.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK sections 3 and 6.",
+   "acceptance": [
+    "Each of the nine items fixed (part, sketch, dimension, before and after) or, for the rear stop, a needs_human with numbers and two options if the design itself conflicts.",
+    "Functions table before/after; Gabriel's own edits untouched; IgliCoating contact faces checked against SLIDE-CHK's inputs.",
+    "DESIGN_LOCK section 6 in full: backup zip, sketch_define, save after each part, zero rebuild errors in Load and Preload, snapshot comparison; new mates unsuppressed in Preload.",
+    "docs/cad/CAD-GAB2.md and docs/handoffs/CAD-GAB2.md with the answers for Gabriel and ## Decisions."
    ]
   },
   {
@@ -903,17 +929,94 @@
     "CAD-FIX",
     "CAD-D5",
     "CAD-SAFE",
-    "CAD-STR"
+    "CAD-STR",
+    "GAB-EDITS",
+    "CAD-GAB2"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: machinable internal corners on the sliders and plates (plate parts only, low priority, before CAD-Z)",
-   "spec": "run2/specs/CAD-R.md. Then: docs/cad/CAD-S.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6. Also: set the iglidur sliders' material to iglidur W300 (Gabriel 12-04; today 'iglidur G' in the custom DB), with W300's density from igus.",
+   "spec": "run2/specs/CAD-R.md. Then: docs/cad/CAD-S.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6. Also: set the iglidur sliders' material to iglidur W300 (Gabriel 12-04; today 'iglidur G' in the custom DB), with W300's density from igus. Gabriel 12-04: Slider M (inner corner) and MidPlate were already made machinable by him; check and leave them, don't redo.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each part, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
     "Every internal vertical corner of the in-scope plate parts (sliders and plates only) has a radius (default R1.1 for a 2 mm end mill; R0.6 strict minimum, only where the geometry needs it), in the sketch or as a Fillet feature, on features built from clean sketches: any stacked feature that split a corner is folded into its original sketch first. Corners you are unsure about are listed, not edited.",
     "No fit, clearance, slot width, pin path or validated margin changed; nothing moved in Preload or Load; volumes change only by the corner material.",
     "docs/cad/CAD-R.md lists per part the corners, radii, folds done or refused with reasons, and any of Gabriel's own parts noticed with sharp corners (not edited).",
     "CAD-D4 decision 3 moved MidPlateV2's inner-face step (SlotMaster MidRearRelief, B x -189.5 -> -188.0): checked against everything that step relieves (the carriage and its pins over the full slider travel, the rear stop on the mid sliders per CAD-C / TRIG-22 item 3, the iglidur liners), with the least clearance in every pose; any loss is reported."
+   ]
+  },
+  {
+   "id": "STR-SIZE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Strings and cables sized by an expert bowyer from Gabriel's materials (Dynaflight 97, Halo 0.030 and 0.017): strands, servings, fits, mass and EA for the twin; quick",
+   "spec": "run2/specs/STR-SIZE.md; docs/handoffs/CAD-STR.md; docs/handoffs/CAD-A3.md; docs/handoffs/BAL-04.md; docs/tip_load/; DESIGN_LOCK sections 3 (nut frozen) and 21 (dry fire).",
+   "acceptance": [
+    "One table per run (primary string, each cable, any other): governing peak load, Dynaflight 97 strands, safety factor with the bending reduction over the smallest radius it wraps, bare and served diameters, mass per length, EA with a range, centreline offset per seat.",
+    "Fit checks with pass/fail: bolt nock groove, the frozen trigger nut's string seat, cam grooves, posts; material data cited or marked typical.",
+    "data/string_spec.json written in the spec's shape; short build notes for Gabriel; handoff with ## Decisions; one session, no SolidWorks."
+   ]
+  },
+  {
+   "id": "TWIN-UI2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Workstation fixes (Gabriel 12-04): slider in the trigger section for cocking, colours kept between phases, oblong iglidur in the carriage section, strings drawn on their centreline with real diameter",
+   "spec": "run2/specs/TWIN-UI2.md; docs/twin_ui/README.md; docs/handoffs/TWIN-UI.md; docs/handoffs/TWIN-11.md; CLAUDE run note: viewer self-tests from PowerShell.",
+   "acceptance": [
+    "Each of the four fixes shown with a before/after screenshot in docs/handoffs/TWIN-UI2.md.",
+    "Strings read their diameter and centreline offset through one function from data/string_spec.json (placeholder marked if absent); no string segment drawn inside a slider or groove, or each one listed with the cause.",
+    "Viewer self-tests pass (run from PowerShell); browsers closed in a finally; no videos; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "STR-MODEL",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "STR-SIZE",
+    "GAB-EDITS",
+    "CAD-STR",
+    "CAD-GAB2"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py tests/test_drift.py tests/test_drift_classification.py px2_twin/web/3d",
+   "title": "Sized strings into the twin (centreline offset, mass, EA; sims re-run) and into the CAD (string parts at their real diameters)",
+   "spec": "run2/specs/STR-MODEL.md; data/string_spec.json; docs/handoffs/STR-SIZE.md; docs/handoffs/CAD-STR.md; DESIGN_LOCK sections 0, 6 and 21.",
+   "acceptance": [
+    "Functions list first, each with numbers before and after; centreline-vs-contact finding stated plainly with its effect on draw force, energy and bolt speed.",
+    "Presets use the sized mass and EA; every number that moved > 1 % listed; no margin fails (or needs_human).",
+    "String and cable parts rebuilt with CAD-STR's builder at the sized diameters; DESIGN_LOCK section 6 in full; interference table at brace and full draw.",
+    "docs/handoffs/STR-MODEL.md and docs/cad/STR-MODEL.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-EXP2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-Z",
+    "CAD-E",
+    "CAD-SYNC",
+    "STR-MODEL",
+    "TWIN-UI2",
+    "TIP-PIN",
+    "CAD-R",
+    "CAD-GAB2"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d/test_viewer3d.py",
+   "title": "Re-import the complete CAD into the twin after every CAD task (Gabriel 12-04): new mesh set, the workstation and 3D view open on it",
+   "spec": "Coordinator 12-04 (Gabriel: touch-ups, then all CAD tasks, then the complete CAD is re-imported). Use CAD-SYNC's command (docs/cad/CAD_SYNC.md); if it refuses because of the intended sim changes from STR-MODEL or Gabriel's Tensioner, follow docs/cad/TWIN-13_export.md by hand and say why. New mesh id px2_<date>_final (nothing overwritten); the workstation (px2_twin/web/3d/ws.html) and the old 3D view open on it by default; earlier sets stay selectable.",
+   "acceptance": [
+    "STEP exported from the saved files (Load, zero rebuild errors), CAD read-only (file list and times identical).",
+    "Mesh set built, frame check PASS, part map within 0.5 mm for animated parts or listed; strings, tip pins, the new safety and Gabriel's touch-ups visible (screenshots).",
+    "Drift report against the twin attached; viewer self-tests pass from PowerShell; handoff docs/handoffs/TWIN-EXP2.md with ## Decisions."
    ]
   },
   {
@@ -929,7 +1032,10 @@
     "CAD-TOOLS",
     "CAD-FIX",
     "CAD-SAFE",
-    "CAD-STR"
+    "CAD-STR",
+    "STR-MODEL",
+    "CAD-SYNC",
+    "CAD-GAB2"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",

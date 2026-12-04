@@ -1,0 +1,38 @@
+"""One app server for every headless-browser self-test of the 3D viewer (TWIN-11, 12-04).
+
+Each browser test used to start its own uvicorn and wait for it to warm p2_pick: six servers and six warm-ups (the
+build from its disk cache plus about 25 s of shot family each, minutes on a loaded PC) in one run of this folder,
+which pushed the targeted run past the orchestrator's 900 s. The pages ask the same server for the same builds, the
+server's answers are cached on disk anyway, and no test changes server state, so one session server is equivalent.
+The tests' pages, budgets and assertions are unchanged. The server is shut down with its whole process tree.
+"""
+
+from __future__ import annotations
+
+import socket
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from headless_dump import WARM_TIMEOUT_S, kill_tree, wait_build  # noqa: E402
+
+
+@pytest.fixture(scope="session")
+def twin_server():
+    """Base URL of a running app server whose default build (p2_pick) is warm."""
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    base = f"http://127.0.0.1:{port}"
+    srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1",
+                            "--port", str(port)], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        wait_build(base, "p2_pick", WARM_TIMEOUT_S, srv)  # the server warms p2_pick in the background at start (TWIN-6)
+        yield base
+    finally:
+        kill_tree(srv)
+

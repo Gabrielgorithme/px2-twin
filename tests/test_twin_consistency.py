@@ -147,7 +147,8 @@ SK_SCALARS = {"front_pin_x_B": "front_pin_x_B", "front_pin_z_B": "front_pin_z_B"
 SD_SCALARS = {"time_s": "time_s", "Tp_N": "Tp_N", "Ts_N": "Ts_N", "beta_mm": "beta_mm", "limb_tip_deg": "tip_deg",
               "cam_phi_deg": "cam_phi_deg", "limb_sigma_MPa": "limb_sigma_MPa", "limb_strain_pct": "limb_strain_pct",
               "v_bolt_mps": "v_bolt_mps", "bolt_x_B": "bolt_x_B", "bolt_on_string": "contact"}
-LC_SCALARS = {"latch_t_mm": "t_mm", "trigger_finger_force_N": "F_trigger_N", "trigger_breakaway_force_N": "F_trigger_N"}
+LC_SCALARS = {"latch_t_mm": "t_mm", "trigger_finger_force_N": "F_trigger_N", "trigger_breakaway_force_N": "F_trigger_N",
+              "sear_trigger_engagement_mm": "corner_true_st_mm"}  # TWIN-CHK item 7
 LATCH_SEGMENTS = ("close", "pull_away", "trigger_pull", "release")
 
 
@@ -224,8 +225,10 @@ def _check_answer(p: dict, ref: dict) -> dict:
                 check(w, v, t_sd, c, lambda r, k=SD_SCALARS[name]: r[k], "shot_dynamics")
             elif src.startswith("shot_dynamics") and name in ("string_x_B", "string_z_B"):
                 check(w, v, t_sd, c, lambda r, j=0 if name == "string_x_B" else 2: r["nock_B"][j], "shot_dynamics")
-            elif src.startswith("shot_dynamics") and name == "v_nock_mps" and ref["dry"]:
-                check(w, v, t_sd, c, lambda r: r["v_bolt_mps"], "shot_dynamics")  # dry fire: the nock's speed
+            elif src.startswith("shot_dynamics") and name == "v_nock_mps":
+                # TWIN-CHK item 5: the sim's own nock speed (shot_dynamics 1.2.1 exports v_nock_mps); it was the dry-fire
+                # timeline's v_bolt_mps, 0.0 with no bolt
+                check(w, v, t_sd, c, lambda r: r["v_nock_mps"], "shot_dynamics")
             elif src.startswith("shot_dynamics") and name == "bolt_gr":
                 fails.extend([] if v == sd["timeline_bolt_gr"] else [(w, v, sd["timeline_bolt_gr"])])
             elif src.startswith("shot_dynamics") and name in ("bolt", "string_holder"):

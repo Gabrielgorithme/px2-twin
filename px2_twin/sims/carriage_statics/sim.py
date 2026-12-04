@@ -7,7 +7,7 @@ import math
 import numpy as np
 
 from px2_twin.core.registry import SimModule
-from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec
+from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec, LimitsSpec
 from px2_twin.sims.carriage_statics.schema import CarriagePoint, CarriageStaticsOutput
 from px2_twin.sims.draw_force.schema import DrawForceOutput
 
@@ -299,6 +299,14 @@ def _rear_stop_checks(sim: str, design: DesignSpec, ov: dict) -> list[CheckResul
     wh = f["worst_hand_overtravel_N"]
     jam = bool(f["jam_overtravel"])
     ss = f["overtravel_strain_pct"]
+    # TWIN-CHK item 2: a preset whose fail limit is its full-draw strain target (the Run 2 build presets carry the
+    # lock's 0.77 % there) judges the lock at full draw only. Past full draw the row warns above that target and
+    # keeps the fail limit it had before TWIN-CHK, the schema's limb_strain_fail_pct default (1.5 %), so a large
+    # over-travel strain still FAILs. Every other preset keeps the rule unchanged.
+    lock_full_draw = math.isclose(lim.limb_strain_fail_pct, float(lim.limb_strain_target.value), abs_tol=1e-12)
+    s_warn = lim.limb_strain_warn_pct
+    s_fail = float(LimitsSpec.model_fields["limb_strain_fail_pct"].default) if lock_full_draw \
+        else lim.limb_strain_fail_pct
     return [
         CheckResult(
             id="carriage_flank_pressure_rear_stop",
@@ -360,11 +368,10 @@ def _rear_stop_checks(sim: str, design: DesignSpec, ov: dict) -> list[CheckResul
             sim=sim,
             name="Peak limb surface strain, full draw to rear stop",
             value=round(ss, 3),
-            limit=lim.limb_strain_fail_pct,
+            limit=s_fail,
             unit="%",
-            margin=round(lim.limb_strain_fail_pct - ss, 3),
-            status=("FAIL" if ss > lim.limb_strain_fail_pct
-                    else ("WARN" if ss > lim.limb_strain_warn_pct else "PASS")),
+            margin=round(s_fail - ss, 3),
+            status="FAIL" if ss > s_fail else ("WARN" if ss > s_warn else "PASS"),
             validation_level="simulated",
             fix_id="#32",
             note=(f"Bending strain, max over draw_force overtravel_points up to the rear stop string x "
@@ -374,8 +381,16 @@ def _rear_stop_checks(sim: str, design: DesignSpec, ov: dict) -> list[CheckResul
                      else "n/a")
                   + f". Solved with the string bent at y {f['overtravel_kink_y_B']} (hook plates, outer face of "
                   f"plates_sliders.plate_y_band) on the string lengths of the CAD Load pose. Geometry only, "
-                  f"independent of E. Same limits (warn {lim.limb_strain_warn_pct} / fail "
-                  f"{lim.limb_strain_fail_pct} %) and rule as draw_strain (draw_force, full draw, unchanged)."),
+                  f"independent of E."
+                  + (f" Warn {s_warn} % / fail {s_fail} %. Warn is the lock's full-draw strain limit "
+                     f"(run2/DESIGN_LOCK.md section 2, "
+                     f"limb_strain_target {lim.limb_strain_target.value} %), which the lock judges at full draw only "
+                     f"(STR-03, STR-08): past full draw this row WARNs above it. Fail is the rear-stop fail limit "
+                     f"{s_fail} %, the fail limit this row had before TWIN-CHK (schema default "
+                     f"limb_strain_fail_pct), kept so a large over-travel strain still FAILs (TWIN-CHK)."
+                     if lock_full_draw else
+                     f" Same limits (warn {lim.limb_strain_warn_pct} / fail {lim.limb_strain_fail_pct} %) and rule "
+                     f"as draw_strain (draw_force, full draw, unchanged).")),
         ),
     ]
 

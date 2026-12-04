@@ -1,0 +1,411 @@
+// TWIN-UI: the workstation windows around the 3D view. One master timeline (the viewer's cursor, S.u) drives every
+// window: viewer.js calls the frame hook after each cursor move and the payload hook after each twin answer.
+// The windows draw payload values only (rule TWIN-PLAN 3.2): curves are the payload's samples (the dense answer for
+// the traces), the cursor values are the one payload sample under the cursor, the same the read-out shows.
+import * as THREE from "three";
+import { readChannels, sampleValue, pairs, fmt, CHANNELS } from "./series.js";
+import { Plot, C } from "./plot.js";
+import { TriggerSection, ARROW } from "./section.js";
+import { CarriageSection, PinSection, CamSection, LinkageSection } from "./mech.js";
+import { renderEnergy, renderMatrix } from "./panels.js";
+import { Record } from "./record.js";
+import { effortColour, setEffortBands, OVER_LIMIT, NO_MODEL, NO_VALUE } from "../effort.js";
+
+const params = new URLSearchParams(location.search);
+const $ = (id) => document.getElementById(id);
+// one colour per entity, the same in every window
+export const COL = { F: C.blue, hand: C.green, Tp: C.orange, Ts: C.purple, strain: C.cyan, E: C.cyan, Nns: ARROW.nut_sear, Nst: ARROW.sear_trigger, finger: C.grey, v: C.blue, axle: C.blue, clamp: C.cyan, pF: C.orange, pR: C.purple, t: C.grey };
+const PHASE_LABEL = { return: "rest", catch: "catch", draw: "draw", latch: "latch", stow: "stow", trigger_pull: "trigger pull", release: "release", launch: "launch", after_shot: "after" };
+export const BANDS = 10;
+setEffortBands(BANDS); // contour-plot bands: the 3D parts, the sections and the legend share the same ten swatches
+
+const W = {
+  S: null,
+  P: null, // the viewer's payload (n 241, shapes, effort)
+  D: null, // dense answer (every native sample, no shapes): traces only
+  chs: null,
+  dch: null,
+  plots: {},
+  sec: {},
+  extra: { checks: null, audits: null, geo: null, map: null, mech: null },
+  lastIdx: null,
+  denseKey: null,
+};
+window.PX2WS = W;
+
+const rec = params.has("record");
+const present = rec ? (params.get("record") === "45" ? "45" : "") : params.get("present");
+document.body.classList.add("ws");
+if (rec) document.body.classList.add("record");
+if (present !== null) document.body.classList.add("present", present === "45" ? "present-45" : present === "shot" ? "present-shot" : present === "trigger" ? "present-trigger" : "present-169");
+
+async function getJSON(url, opts) {
+  for (let k = 0; k < 120; k++) {
+    const r = await fetch(url, opts);
+    if (r.status === 202) { await new Promise((res) => setTimeout(res, 2000)); continue; }
+    if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+    return r.json();
+  }
+  throw new Error(`${url}: still warming`);
+}
+
+function thresholds() {
+  const c = (id) => (W.extra.checks || []).find((x) => x.id === id);
+  const lim = (id, fmtv, unit) => {
+    const k = c(id);
+    return k && typeof k.limit === "number" ? { y: k.limit, label: `limit ${fmtv(k.limit)} ${unit}`, check: id } : null;
+  };
+  return {
+    hand: lim("hand_force_target", (v) => fmt(v, 0), "N"),
+    strain: lim("limb_strain_target", (v) => fmt(v, 2), "%"),
+    finger: lim("latch_trigger_pull", (v) => fmt(v, 0), "N"),
+  };
+}
+
+// ------------------------------------------------------------------ strip: time-stacked traces sharing the timeline
+function bandsOf(P) {
+  return (P.segments || []).map((s) => ({ x0: s.u0, x1: s.u1, label: s.simulated ? PHASE_LABEL[s.phase] || s.phase : "no sim", unsim: !s.simulated }))
+    .reduce((a, b) => {
+      const last = a[a.length - 1];
+      if (last && last.label === b.label && last.unsim === b.unsim) last.x1 = b.x1;
+      else a.push({ ...b });
+      return a;
+    }, []);
+}
+
+function seriesU(ch, key, opts = {}) {
+  const c = ch[key];
+  const breaks = c.idx.map((k, j) => j > 0 && k !== c.idx[j - 1] + 1);
+  return { x: c.u, y: c.y, basis: c.basis, breaks, color: COL[key], label: opts.label, width: opts.width };
+}
+
+const LANES_WS = [["F", "Draw force", "N"], ["latch", "Latch contacts", "N"], ["v", "Bolt speed", "m/s"]];
+const LANES_PRESENT = [["F", "Draw force", "N"], ["igl", "Iglidur flank pressure", "MPa"], ["latch", "Latch contact forces", "N"], ["TpTs", "String and cable tension", "N"], ["v", "Bolt speed", "m/s"]];
+const LANE_KEYS = { TpTs: [["Tp", "string Tp"], ["Ts", "cable Ts"]], latch: [["Nns", "nut on sear"], ["Nst", "sear on trigger"]], igl: [["pF", "front pin"], ["pR", "rear pin"]] };
+
+function stripLanes() {
+  const host = $("ws-strip");
+  if (!host || W.plots.strip) return;
+  const lanes = present !== null ? LANES_PRESENT : LANES_WS;
+  W.plots.strip = lanes.map(([key, title, unit], k) => {
+    const d = document.createElement("div");
+    d.className = "lane";
+    host.append(d);
+    return { key, plot: new Plot(d, { title: `${title} (${unit})`, unit: null, bandLabels: k === 0, pad: { l: 46, r: 8, t: k === 0 ? 13 : 1, b: 1 }, x: [0, 1], yTicks: 2, yTickLabels: "none", titleRange: true, inlineLegend: true, xTicks: false, legend: false }) };
+  });
+}
+
+function fillStrip() {
+  if (!W.plots.strip) return;
+  const ch = W.dch || W.chs;
+  const bands = bandsOf(W.P);
+  const T = thresholds();
+  const ev = (W.P.events || []).filter((e) => /string now held|bolt leaves/.test(e.msg));
+  const marks = ev.map((e) => ({ x: e.u, label: "" }));
+  for (const { key, plot } of W.plots.strip) {
+    const series = LANE_KEYS[key] ? LANE_KEYS[key].map(([k, lab]) => seriesU(ch, k, { label: lab })) : [seriesU(ch, key)];
+    let limits = [];
+    if (key === "hand" && T.hand) limits = [T.hand];
+    if (key === "strain" && T.strain) limits = [T.strain];
+    plot.setData({ series, limits, marks, bands });
+  }
+}
+
+// ------------------------------------------------------------------ plots on their physical axes
+function physPlots() {
+  const mk = (id, o) => { const el = $(id); if (el && !W.plots[id]) W.plots[id] = new Plot(el, o); };
+  mk("ws-p-draw", { unit: "force (N)", xLabel: "draw (mm)", yTicks: 3 });
+  mk("ws-p-hand", { unit: "force (N)", xLabel: "draw (mm)", yTicks: 3 });
+  mk("ws-p-strain", { unit: "strain (%)", xLabel: "draw (mm)", yTicks: 3 });
+  mk("ws-p-igl", { unit: "pressure (MPa)", xLabel: "draw (mm)", yTicks: 3, legend: "nw" });
+  mk("ws-p-shot", { unit: "tension (N)", xLabel: "time after release (ms)", yTicks: 3, xTickFmt: (t) => fmt(t, 0) });
+  mk("ws-p-v", { unit: "speed (m/s)", xLabel: "time after release (ms)", yTicks: 3, xTickFmt: (t) => fmt(t, 0) });
+  mk("ws-p-latch", { unit: "force (N)", xTicks: false, yTicks: 3, bandLabels: true, pad: { l: 46, r: 8, t: 14, b: 4 }, legend: "nw" });
+}
+
+function shotXY(ch, key) {
+  const p = pairs(ch, "t", key, ["launch", "after_shot"]);
+  return { x: p.x.map((s) => s * 1000), y: p.y, basis: p.basis, color: COL[key] }; // display: s -> ms
+}
+
+function fillPhys() {
+  const ch = W.dch || W.chs;
+  const T = thresholds();
+  const drawPhases = ["draw", "latch"];
+  const pd = (k) => pairs(ch, "draw", k, drawPhases);
+  if (W.plots["ws-p-draw"]) {
+    const p = pd("F");
+    W.plots["ws-p-draw"].setData({ series: [{ x: p.x, y: p.y, basis: p.basis, color: COL.F, fill: "rgba(0,114,189,0.10)" }], note: "shaded: work stored in the limbs" });
+  }
+  if (W.plots["ws-p-hand"]) {
+    const p = pd("hand");
+    W.plots["ws-p-hand"].setData({ series: [{ x: p.x, y: p.y, basis: p.basis, color: COL.hand }], limits: T.hand ? [T.hand] : [] });
+  }
+  if (W.plots["ws-p-strain"]) {
+    const p = pd("strain");
+    W.plots["ws-p-strain"].setData({ series: [{ x: p.x, y: p.y, basis: p.basis, color: COL.strain }], limits: T.strain ? [T.strain] : [] });
+  }
+  if (W.plots["ws-p-igl"]) {
+    const a = pd("pF"), b = pd("pR");
+    const M = W.extra.mech?.limits;
+    const lims = M ? [{ y: M.flank_pressure_target_MPa, label: `W300 target ${fmt(M.flank_pressure_target_MPa, 0)} MPa` }, { y: M.w300_static_limit_MPa, label: `W300 static limit ${fmt(M.w300_static_limit_MPa, 0)} MPa` }] : [];
+    W.plots["ws-p-igl"].setData({ series: [{ x: a.x, y: a.y, basis: a.basis, color: COL.pF, label: "front pin" }, { x: b.x, y: b.y, basis: b.basis, color: COL.pR, label: "rear pin" }], limits: lims });
+  }
+  const row = W.P.shot?.row;
+  const shotMarks = row ? [
+    { x: row.t_first_taut_ms, label: "taut" },
+    { x: row.t_exit_ms, label: "bolt exit", align: "right" },
+  ].filter((m) => typeof m.x === "number") : [];
+  if (W.plots["ws-p-shot"]) {
+    const a = shotXY(ch, "Tp");
+    const b = shotXY(ch, "Ts");
+    W.plots["ws-p-shot"].setData({ series: [{ ...a, label: "string Tp" }, { ...b, label: "cable Ts" }], marks: shotMarks });
+  }
+  if (W.plots["ws-p-v"]) W.plots["ws-p-v"].setData({ series: [shotXY(ch, "v")], marks: shotMarks });
+  if (W.plots["ws-p-latch"]) {
+    const seg = (W.P.segments || []).filter((s) => ["pull_away", "return_cocked", "tilt", "trigger_pull", "release"].includes(s.name));
+    const x0 = Math.min(...seg.map((s) => s.u0));
+    const x1 = Math.max(...seg.map((s) => s.u1));
+    const pl = W.plots["ws-p-latch"];
+    pl.o.bands = bandsOf(W.P).filter((b) => b.x1 > x0 && b.x0 < x1);
+    pl.setData({ x: [x0, x1], series: [seriesU(ch, "Nns", { label: "nut on sear" }), seriesU(ch, "Nst", { label: "sear on trigger" }), seriesU(ch, "finger", { label: "finger" })], limits: T.finger ? [{ ...T.finger, label: `trigger pull limit ${fmt(T.finger.y, 0)} N` }] : [] });
+  }
+}
+
+// ------------------------------------------------------------------ contour legend (banded, as in an FE post-processor)
+function renderContour(i) {
+  const el = $("ws-contour");
+  if (!el || !W.P) return;
+  const eff = W.P.effort?.samples?.[i] || {};
+  const bands = Array.from({ length: BANDS }, (_, k) => `<i style="background:${effortColour((k + 0.5) / BANDS)}"></i>`).join("");
+  const ticks = Array.from({ length: BANDS + 1 }, (_, k) => `<span>${(k / BANDS).toFixed(1)}</span>`).join("");
+  const best = Object.entries(eff).filter(([, v]) => v && typeof v.u === "number").sort((a, b) => b[1].u - a[1].u)[0];
+  el.innerHTML = `<div class="ct">Load / allowable (u)</div>
+    <div class="cbar"><div class="cbands">${bands}</div><div class="cticks">${ticks}</div></div>
+    <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span><i class="sw" style="background:${NO_MODEL}"></i>no model</span><span><i class="sw" style="background:${NO_VALUE}"></i>no value now</span></div>
+    <div class="cmax">${best ? `max ${fmt(best[1].u, 2)} ${best[0].replace(/_/g, " ")}` : "no load value at this sample"}</div>`;
+}
+
+// ------------------------------------------------------------------ cursor: one payload sample everywhere
+function cursorAll() {
+  const S = W.S;
+  if (!W.P || !S.cur) return;
+  const i = S.cur.frame ? S.cur.frame.idx : null;
+  const u = S.u;
+  const v = (k) => (i === null ? null : sampleValue(W.P, i, k));
+  const ph = i === null ? null : W.P.samples[i].phase;
+  const dot = (x, key, txt) => {
+    const r = v(key);
+    return r ? { x, y: r.value, color: COL[key], text: txt ? `${fmt(r.value)} ${CHANNELS[key][2]}` : null } : null;
+  };
+  if (W.plots.strip) {
+    for (const { key, plot } of W.plots.strip) {
+      const keys = LANE_KEYS[key] ? LANE_KEYS[key].map(([k]) => k) : [key];
+      plot.setCursor({ x: u, dots: keys.map((k) => dot(u, k, true)).filter(Boolean) });
+    }
+  }
+  const draw = v("draw");
+  const inDraw = draw && ["draw", "latch", "stow", "trigger_pull", "release"].includes(ph);
+  const pli = W.plots["ws-p-igl"];
+  if (pli) {
+    const d = ["pF", "pR"].map((k) => { const r = v(k); return inDraw && r ? { x: draw.value, y: r.value, color: COL[k], text: `${fmt(r.value, 2)} MPa` } : null; }).filter(Boolean);
+    pli.setCursor(d.length ? { x: draw.value, dots: d } : { dim: "no carriage load in this phase" });
+  }
+  for (const [id, key] of [["ws-p-draw", "F"], ["ws-p-hand", "hand"], ["ws-p-strain", "strain"]]) {
+    const pl = W.plots[id];
+    if (!pl) continue;
+    const r = v(key);
+    if (inDraw && r) pl.setCursor({ x: draw.value, dots: [{ x: draw.value, y: r.value, color: COL[key], text: `${fmt(r.value)} ${CHANNELS[key][2]} at ${fmt(draw.value, 1)} mm` }] });
+    else pl.setCursor({ dim: ph === "launch" || ph === "after_shot" ? "shot in progress: see the time plots" : key === "hand" && inDraw ? "hand off the lever" : `no ${CHANNELS[key][3].toLowerCase()} in this phase` });
+  }
+  const t = v("t");
+  for (const [id, keys] of [["ws-p-shot", ["Tp", "Ts"]], ["ws-p-v", ["v"]]]) {
+    const pl = W.plots[id];
+    if (!pl) continue;
+    if (t) pl.setCursor({ x: t.value * 1000, dots: keys.map((k) => dot(t.value * 1000, k, true)).filter(Boolean) });
+    else pl.setCursor({ dim: "before release: the shot starts at sear release" });
+  }
+  const pl = W.plots["ws-p-latch"];
+  if (pl && pl.d) {
+    if (u >= pl.d.x0 && u <= pl.d.x1) pl.setCursor({ x: u, dots: ["Nns", "Nst", "finger"].map((k) => dot(u, k, true)).filter(Boolean) });
+    else pl.setCursor({ x: null, dim: u < pl.d.x0 ? "latch not loaded yet" : "string released: the latch carries no load" });
+  }
+  if (i !== null) {
+    const s = W.P.samples[i];
+    const eff = W.P.effort?.samples?.[i] || null;
+    for (const k of ["trigger", "carriage", "pins", "cam", "link"]) if (W.sec[k]) W.sec[k].update(s, eff);
+  }
+  if (i !== W.lastIdx) {
+    W.lastIdx = i;
+    renderReadouts(i);
+    renderContour(i);
+  }
+}
+
+// ------------------------------------------------------------------ read-outs at the cursor
+const RO = [
+  ["phase", "phase"], ["F", "draw force"], ["hand", "hand force"], ["Tp", "string Tp"], ["Ts", "cable Ts"],
+  ["strain", "limb strain"], ["E", "stored"], ["pF", "iglidur front"], ["Nns", "nut on sear"], ["Nst", "sear on trigger"],
+  ["t", "since release"], ["v", "bolt speed"],
+];
+function renderReadouts(i) {
+  const el = $("ws-readouts");
+  if (!el || i === null) return;
+  const s = W.P.samples[i];
+  el.innerHTML = RO.map(([k, lab]) => {
+    if (k === "phase") return `<div class="ro ph"><span class="k">${lab}</span><span class="v">${PHASE_LABEL[s.phase] || s.phase}</span><span class="u">${s.simulated ? "simulated" : "not simulated"}</span></div>`;
+    const r = sampleValue(W.P, i, k);
+    let val = r ? r.value : null;
+    let unit = CHANNELS[k][2];
+    if (k === "t" && r) { val = r.value * 1000; unit = "ms"; } // display: s -> ms
+    const held = r && r.basis !== "sim";
+    return `<div class="ro${held ? " held" : ""}${r ? "" : " none"}" title="${r ? `${CHANNELS[k][3]} · ${r.source} · ${r.provenance} · basis ${r.basis}` : "not in this sample"}"><span class="k">${lab}</span><span class="v" style="--c:${COL[k] || "transparent"}">${r ? fmt(val, k === "strain" ? 3 : null) : "—"}</span><span class="u">${unit}${held ? ` · ${r.basis}` : ""}</span></div>`;
+  }).join("");
+}
+
+// ------------------------------------------------------------------ header and static panels
+function renderHead() {
+  const el = $("ws-headline");
+  if (!el || !W.P) return;
+  const ch = W.extra.checks || [];
+  const n = (st) => ch.filter((c) => c.status === st).length;
+  const row = W.P.shot?.row;
+  const nSims = Object.keys(W.P.validation?.sims || {}).length;
+  el.innerHTML = `
+   <div class="hl"><span class="k">shot energy</span><span class="v">${fmt(W.P.shot?.E_shot_J, 2)}</span><span class="u">J</span></div>
+   <div class="hl"><span class="k">${W.P.shot?.mode === "dry_fire" ? "dry fire" : `bolt speed, ${fmt(W.P.shot?.bolt_gr, 0)} gr`}</span><span class="v">${row ? fmt(row.v_bolt_mps, 1) : "—"}</span><span class="u">m/s</span></div>
+   <div class="hl"><span class="k">checks passed</span><span class="v">${n("PASS")}<small>/${ch.length}</small></span><span class="u">${n("WARN")} warn · ${n("FAIL")} fail</span></div>
+   <div class="hl"><span class="k">simulations</span><span class="v">${nSims}</span><span class="u">coupled</span></div>
+   <div class="hl"><span class="k">measured</span><span class="v">0</span><span class="u">bench tests pending</span></div>`;
+}
+
+function renderStatic() {
+  if (!W.P) return;
+  renderHead();
+  const en = $("ws-energy");
+  if (en) renderEnergy(en, W.P, W.extra.checks);
+  const mx = $("ws-matrix");
+  if (mx && W.extra.map) renderMatrix(mx, W.extra.map, W.P, W.extra.checks, W.extra.audits);
+  const sb = (W.P.point_results || []).find((x) => x.sim === "slider_beam");
+  if (W.sec.pins) W.sec.pins.setPoint(sb || null);
+  if (W.sec.link && W.extra.mech) W.sec.link.setGeometry(W.extra.mech, W.P);
+  if (W.sec.carriage) W.sec.carriage.setChecks(W.extra.checks);
+}
+
+// ------------------------------------------------------------------ layers of the trigger parts (CAD mesh y extents)
+function trigLayers() {
+  const S = W.S;
+  const pm = S.partmap?.parts;
+  if (!pm) return null;
+  const out = [];
+  for (const k of ["trigger", "sear", "nut"]) {
+    for (const node of pm[k]?.nodes || []) {
+      const p = S.byNode[node];
+      // the plates the section draws, and the sear roller; hardware (screws, needles, dowels, springs) stays out
+      if (!p || !p.info?.bbox_B || !/^(Trigger(Left|Right)|Sear|SearRoller|NutV2?)$/.test(p.product)) continue;
+      const b = p.info.bbox_B;
+      out.push({ part: k, label: p.product, y0: b[0][1], y1: b[1][1] });
+    }
+  }
+  return out.sort((a, b) => a.y0 - b.y0);
+}
+
+// ------------------------------------------------------------------ calm viewport: a light vertical gradient behind the model
+function lightViewport() {
+  const S = W.S;
+  if (!S.looks) return;
+  const c = document.createElement("canvas");
+  c.width = 4; c.height = 256;
+  const g = c.getContext("2d");
+  const gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, "#fbfcfd");
+  gr.addColorStop(1, "#dde1e6");
+  g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  S.looks.bg = { realistic: tex, engineering: tex };
+  if (window.PX2V.setLook) window.PX2V.setLook(S.look);
+}
+
+// ------------------------------------------------------------------ wiring
+async function onPayload(P) {
+  W.P = P;
+  W.chs = readChannels(P);
+  W.lastIdx = null;
+  stripLanes();
+  physPlots();
+  fillStrip();
+  fillPhys();
+  renderStatic();
+  const req = P.twin_request || {};
+  const key = JSON.stringify([req.build, req.bolt_gr, req.dry_fire, req.ea_kN]);
+  if (key !== W.denseKey && !params.has("nodense")) {
+    W.denseKey = key;
+    W.dch = null;
+    try {
+      const D = await getJSON("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ build: req.build, bolt_gr: req.bolt_gr, dry_fire: req.dry_fire, ea_kN: req.ea_kN, n: null, include_shapes: false }) });
+      if (W.denseKey !== key) return;
+      W.D = D;
+      W.dch = readChannels(D);
+      W.D.samples = null; // keep only the channels
+      fillStrip();
+      fillPhys();
+      cursorAll();
+      document.body.dataset.wsDense = "1";
+    } catch (err) {
+      console.warn(`TWIN-UI dense traces: ${err}`);
+    }
+  }
+}
+
+async function boot() {
+  for (let k = 0; k < 400 && !(window.PX2V && window.PX2V.S && window.PX2V.S.hooks); k++) await new Promise((r) => setTimeout(r, 25));
+  const S = window.PX2V.S;
+  W.S = S;
+  const build = params.get("build") || "p2_pick";
+  const mk = (id, Cls) => { const el = $(id); return el ? new Cls(el) : null; };
+  W.sec.trigger = mk("ws-section", TriggerSection);
+  W.sec.carriage = mk("ws-m-carriage", CarriageSection);
+  W.sec.pins = mk("ws-m-pins", PinSection);
+  W.sec.cam = mk("ws-m-cam", CamSection);
+  W.sec.link = mk("ws-m-link", LinkageSection);
+  S.hooks.payload.push((p) => { onPayload(p); });
+  S.hooks.frame.push(() => cursorAll());
+  const q = `build=${encodeURIComponent(build)}`;
+  const [map, audits, info, geo, mech] = await Promise.all([getJSON("/web/3d/ws/subsystems.json"), getJSON("/api/twin/audits"),
+    getJSON(`/api/twin/run_info?${q}`), getJSON(`/api/twin/latch_geometry?${q}`), getJSON(`/api/twin/mechanism_geometry?${q}`)]);
+  Object.assign(W.extra, { map, audits, checks: info.checks, geo, mech });
+  for (let k = 0; k < 600 && !S.payload; k++) await new Promise((r) => setTimeout(r, 50));
+  for (let k = 0; k < 600 && !(window.PX2V && window.PX2V.ready); k++) await new Promise((r) => setTimeout(r, 50));
+  lightViewport();
+  if (W.sec.trigger) {
+    W.sec.trigger.layersNote = `CAD mesh ${S.meshId || ""}`;
+    W.sec.trigger.setGeometry(geo, trigLayers(), S.partmap?.string?.diameter_mm || 2.996);
+  }
+  for (const k of ["carriage", "pins", "cam"]) if (W.sec[k]) W.sec[k].setGeometry(mech);
+  if (S.payload && W.P !== S.payload) await onPayload(S.payload);
+  else { fillStrip(); fillPhys(); renderStatic(); }
+  cursorAll();
+  // the strip lanes are a scrub surface too
+  const strip = $("ws-strip");
+  if (strip) {
+    let down = false;
+    const toU = (e) => {
+      const lane = W.plots.strip?.[0]?.plot;
+      if (!lane) return;
+      const r = strip.getBoundingClientRect();
+      const uu = Math.max(0, Math.min(1, (e.clientX - r.left - lane.o.pad.l) / (r.width - lane.o.pad.l - lane.o.pad.r)));
+      window.PX2V.setU(uu);
+    };
+    strip.addEventListener("pointerdown", (e) => { down = true; strip.setPointerCapture(e.pointerId); toU(e); });
+    strip.addEventListener("pointermove", (e) => { if (down) toU(e); });
+    strip.addEventListener("pointerup", () => { down = false; });
+  }
+  if (rec) {
+    W.record = new Record(W);
+    W.record.at(0);
+    if (!params.has("grab")) setTimeout(() => W.record.play(), 1500);
+  }
+  document.body.dataset.wsReady = "1";
+}
+boot().catch((err) => { console.error(`TWIN-UI boot: ${err && err.stack ? err.stack : err}`); document.body.dataset.wsReady = "error"; });

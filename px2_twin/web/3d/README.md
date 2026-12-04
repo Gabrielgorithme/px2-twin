@@ -1,10 +1,12 @@
-# PX2 3D viewer (VIS-01 skeleton, TWIN-2 contract v1 reader and playback, TWIN-7 moving parts, TWIN-9 shot mode, TWIN-10 effort colours)
+# PX2 3D viewer (VIS-01 skeleton, TWIN-2 contract v1 reader and playback, TWIN-7 moving parts, TWIN-9 shot mode, TWIN-10 effort colours, TWIN-11 polish and phone layout)
 
 Served by the existing local app (`px2-twin serve`, FastAPI mount `/web`). Open
 `http://127.0.0.1:<port>/web/3d/index.html`, or the **3D** button in the main app
-(`/#3d`, the viewer runs in an iframe with `embed=1` on the run the 2D panels show: same preset
-and same sidebar overrides; it reloads when "Run Twin" is pressed while it is open, and the bar
-says `preset X + N overrides`).
+(`/#3d`, the viewer runs in an iframe with `embed=1`). TWIN-11: on the app's default run (preset
+`frozen_2026_11_29`, no sidebar override) the button opens the twin build `p2_pick` (`&build=p2_pick`, shot mode);
+once the 2D run has another preset or an override, it shows that run as before (same preset and same sidebar
+overrides; it reloads when "Run Twin" is pressed while it is open, and the bar says `preset X + N overrides`).
+How to start, rebuild the meshes and the part map, add an effort row or a build: `docs/twin/HOWTO.md`.
 No network access: three.js r170 and its addons are vendored in `vendor/three/` (see `VENDOR.md`).
 
 ## Files
@@ -13,6 +15,7 @@ No network access: three.js r170 and its addons are vendored in `vendor/three/` 
 |---|---|
 | `index.html` | layout, import map onto `vendor/three/` |
 | `viewer.js` | scene, part tree, orbit, picking/selection, timeline, read-outs, force hover/pin, badges, notes, self-test |
+| `polish.js` | TWIN-11: camera presets and eased moves, follow the bolt, lights, ground and soft shadow, first-load card and errors in plain words, panels and drawers, frame-time meter |
 | `looks.js` | realistic (PBR: brushed aluminium, steel, GFRP, Dyneema, iglidur, TPU) and engineering (flat colour per material class + edges) |
 | `overlays.js` | overlay registry and the default overlays (below) |
 | `cycle.js` | contract v1 reader (`readV1`, `V1_READS` field list), the VIS-01 draft adapter (fallback), timeline lookup |
@@ -49,7 +52,8 @@ files once. `python -m tools.mesh_pipeline` rewrites both places; `--check-mirro
 | `overrides` | URL-encoded JSON of parameter overrides, passed to `POST /api/run` as is and named in the bar and the Notes |
 | `aa` | `0` switches MSAA off (software WebGL) |
 | `look` | `realistic` \| `engineering` |
-| `view` | `iso`, `side`, `top`, `front`, `rear` |
+| `view` | `iso`, `side`, `top`, `front`, `rear` (fixed views, no move); without it the page opens on the **Hero** preset (TWIN-11) |
+| `shadows` | `0` switches the soft ground shadow off (it is off by itself on a software rasteriser) |
 | `zoom`, `pad` | frame the camera on a node (`NutV2#1`) with padding in mm |
 | `hide` | comma-separated product or assembly names to hide |
 | `sel` | select a node |
@@ -58,7 +62,7 @@ files once. `python -m tools.mesh_pipeline` rewrites both places; `--check-mirro
 | `contract` | `draft`: use the VIS-01 draft adapter instead of contract v1 |
 | `mesh` | mesh set id (default: newest in `meshes/index.json`) |
 | `embed` | iframe mode used by the main app |
-| `selftest` | runs the in-page self-test and writes JSON into `<pre id="selftest">`; `selftest=anim` runs only the TWIN-7 block |
+| `selftest` | runs the in-page self-test and writes JSON into `<pre id="selftest">`; `selftest=anim` runs only the TWIN-7 block; `shot`, `effort`, `polish` (TWIN-9, 10, 11) |
 | `anim_samples` | comma-separated sample indices at which the TWIN-7 self-test reports every rigid part's matrix |
 
 `window.PX2V` exposes the state (`S`), `select`, `setView`, `pickAt`, `setU` for the checks, and (TWIN-2)
@@ -120,6 +124,41 @@ view, which stays the page's default without parameters (the 2D app, `?preset=`,
   arithmetic is the display conversions in `DISPLAY` (s → ms, fraction → %), listed in `docs/handoffs/TWIN-9.md`.
 - Self-test: `?build=p2_pick&selftest=shot` (`test_shot.py`); screenshots: `render_checks.py --only 15`
   (`docs/show/checks/15a…15l`).
+
+## Polish and phone layout (TWIN-11)
+
+`polish.js`, with small hooks in `viewer.js`. Drawing and layout only: it reads no payload number.
+
+- **Camera presets** (header): Hero (three-quarter from the front left), Side, Top, Trigger (box of NutV2, Sear and
+  TriggerLeft as drawn now, so it follows the moving parts), Cam (LeftCam). Moves ease in and out (cubic, 750 ms); a
+  drag during a move cancels it. The fit accounts for the screen's aspect (a tall phone screen fits the width).
+  **Fit sel.** moves onto the selected part keeping the view direction. **follow bolt** (shot mode): the orbit target
+  rides on the bolt's middle at every sample (eased onto it the first time); the camera keeps its offset, so orbit
+  and zoom still work; where the payload has no bolt the camera holds.
+- **Lights and ground**: key light with a soft shadow (PCF, 2048 px map, 1024 on a phone) on a ground plane under the
+  model, hemisphere, fill and a rim light; ACES tone mapping in the realistic look as before. No shadow on a software
+  rasteriser (`isSoftwareRenderer`) or with `?shadows=0`. Arrows and string tubes have more facets (20 / 28 / 16).
+- **Timeline**: one colour per phase (top edge of the band, dot on the chip); "assumed" and "no simulation" bands keep
+  their amber and hatching; the TWIN-9 event marks are unchanged.
+- **First load**: a card over the view lists each step (CAD parts with a MB bar, the build warming with the server's
+  progress text, the timeline); it closes when the page is ready. **Errors in plain words** (`plainError`): server not
+  answering, mesh set missing, unknown build, still warming after 5 min, a refused request, a sim error, no WebGL;
+  each with what to do and the raw error under "details". Shot API errors in the shot bar use the same words.
+- **Panels**: **☰ Parts** and **Panels ☰** collapse the side panels on a desktop. **Under 768 px** (a phone) the page
+  is one column: the panels are drawers over the view (one at a time, closed by the scrim, the same button or Escape),
+  the header scrolls sideways, the timeline takes the width, the HUD read-outs fold (folded at start), no MSAA,
+  pixel ratio capped at 2, larger touch targets on touch screens. Touch orbit is OrbitControls' own (one finger
+  orbits, two zoom and pan); a tap selects.
+- **Frame time**: `PX2V.frameTime(n, moving)` renders n frames (after 10 warm-up frames), each followed by a one-pixel
+  read-back that waits for the GPU; `moving` steps the cursor one sample per frame (every part re-placed, read-outs
+  rebuilt). Results in `docs/handoffs/TWIN-11.md`.
+- **Hooks for TWIN-UI** (the coordinator moved layout, HUD, phone layout and lighting to TWIN-UI, 12-04; the parts of
+  them above stay as they are, not extended): `PX2V.setCameraPreset(name, ms)` (a `CAM_PRESETS` key; returns a promise
+  resolved when the camera is there; trigger cut-away included), `PX2V.followBolt(on)`, `PX2V.frameTime(n, moving)`,
+  the `LoadCard` class (`step(key, text)`, `bar(frac)`, `done()`, `error(err, where)`) and `plainError(err)` in
+  `polish.js`; `CameraRig` and `measureFrameTime` are independent of the page and can be imported as they are.
+- Self-test `?build=p2_pick&selftest=polish` (`test_twin11.py`, desktop and 390 x 844); render step 17 (screenshots
+  in `docs/show/twin/`).
 
 ## Cycle contract v1 (TWIN-2)
 
@@ -244,7 +283,15 @@ python -m px2_twin.web.3d.checks.render_checks       # starts its own server; --
 python -m px2_twin.web.3d.checks.render_checks --backend d3d11   # same steps on the PC's GPU
 python -m px2_twin.web.3d.checks.render_checks --only 14         # TWIN-7 step only -> render_checks_14.json
 python -m pytest -q px2_twin/web/3d/test_animate.py              # TWIN-7: page vs place_rigid, limbs, tubes
+python -m px2_twin.web.3d.checks.render_checks --backend d3d11 --size 390x844   # TWIN-11: every step on a phone-sized page
+python -m px2_twin.web.3d.checks.render_checks --only 17 --shots17 docs/show/twin  # TWIN-11 step, screenshots for docs/show/twin
 ```
+
+TWIN-11 brought the old steps back to green: steps 5 to 8 compare the draft reader's frames with `/api/run`'s raw sim
+samples, so they load their pages with `contract=draft` (the v1 page is checked against its payload by step 10's
+self-test); step 3 clicks a pixel of the cam that no force arrow covers (a click on an arrow pins it, TWIN-2), as
+the in-page self-test does. `--size 390x844` emulates a phone (mobile, touch, 3x screen); a click on a control in a
+closed drawer opens the drawer first, as a user would.
 
 Step 14 (TWIN-7) saves `14a_brace` … `14e_stowed` (the page's `namedSamples()`), checks that the lever
 matrix differs between every pair of states, that 4 tubes are shown and the CAD string bodies hidden, plays
@@ -258,7 +305,7 @@ click and key events: orbit drag, click-pick, look buttons, overlay checkboxes, 
 if any of them is dead. `render_checks.py` does the same from outside with CDP mouse input and
 saves the screenshots. It was written for the draft (it reads `S.run.sims` and draft scalar names
 such as `N_nut_sear_N`, `hook_N`): those steps fail on the v1 page until the script is moved to v1
-or loads its pages with `contract=draft`. TWIN-2 did not change it (not in its file list).
+or loads its pages with `contract=draft`. TWIN-2 did not change it (not in its file list); TWIN-11 did (above).
 
 A headless Edge with a new profile signs in with the Windows account and, 10 to 25 s after
 start, opens tabs of its own (sync dialog, a synced extension's page). The viewer's tab is then

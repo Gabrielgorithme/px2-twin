@@ -93,7 +93,8 @@ export class LookManager {
     }
     const realistic = look === "realistic";
     this.scene.environment = realistic ? this.envTex : null;
-    this.scene.background = new THREE.Color(realistic ? 0x15181c : 0xf4f5f7);
+    const bg = (this.bg || {})[realistic ? "realistic" : "engineering"]; // TWIN-UI: optional page override
+    this.scene.background = bg ? (bg.isTexture ? bg : new THREE.Color(bg)) : new THREE.Color(realistic ? 0x15181c : 0xf4f5f7);
     this.renderer.toneMapping = realistic ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
     this.renderer.toneMappingExposure = realistic ? 0.75 : 1.0;
     this.edgeGroup.visible = !realistic;

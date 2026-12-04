@@ -16,11 +16,14 @@
 </head>
 <body>
 <header class="bar">
+  <button type="button" id="btn-left" class="drawer-btn" aria-controls="left-panel" aria-expanded="true" title="parts tree (show / hide)">☰ Parts</button>
   <h1>PX2 3D twin</h1>
+  <span class="badges">
   <span id="geom-badge" class="badge">CAD: loading…</span>
   <span id="mesh-badge" class="badge">geometry: loading…</span>
   <span id="run-badge" class="badge">Sims: loading…</span>
   <span id="nv-badge" class="badge">…</span>
+  </span>
   <label class="bsel" title="twin build (TWIN-9 shot mode)">Build <select id="build-3d"></select></label>
   <label class="psel">Preset <select id="preset-3d"></select></label>
   <span class="spacer"></span>
@@ -28,18 +31,21 @@
     <button type="button" data-look="realistic">Realistic</button>
     <button type="button" data-look="engineering">Engineering</button>
   </div>
-  <div class="seg" role="group" aria-label="View">
-    <button type="button" data-view="iso">Iso</button>
-    <button type="button" data-view="top">Top XY</button>
-    <button type="button" data-view="side">Side XZ</button>
-    <button type="button" data-view="front">Front YZ</button>
-    <button type="button" id="btn-fit-sel">Fit selection</button>
+  <div class="seg cams" role="group" aria-label="Camera" id="cam-presets">
+    <button type="button" data-cam="hero">Hero</button>
+    <button type="button" data-cam="side">Side</button>
+    <button type="button" data-cam="top">Top</button>
+    <button type="button" data-cam="trigger">Trigger</button>
+    <button type="button" data-cam="cam">Cam</button>
+    <button type="button" id="btn-fit-sel" title="frame the selected part">Fit sel.</button>
   </div>
-  <a class="link" href="/" target="_top">2D panels</a>
+  <label class="follow" title="the camera rides with the bolt during the shot (orbit and zoom still work)"><input type="checkbox" id="follow-bolt"> follow bolt</label>
+  <a class="link" href="/panels" target="_top">2D panels</a>
+  <button type="button" id="btn-right" class="drawer-btn" aria-controls="right-panel" aria-expanded="true" title="selection, overlays, effort, forces, notes (show / hide)">Panels ☰</button>
 </header>
 
 <div class="main">
-  <aside class="left">
+  <aside class="left" id="left-panel">
     <h2>Parts <span class="muted">(CAD tree)</span></h2>
     <input id="tree-filter" type="search" placeholder="filter parts">
     <div id="tree"></div>
@@ -50,10 +56,12 @@
     <div id="labels"></div>
     <div id="checks-panel" class="floating"></div>
     <div id="force-tip" hidden></div>
-    <div id="hud" class="floating"><div id="shot-clock" class="clock"></div><div id="hud-body"></div></div>
+    <div id="hud" class="floating"><button type="button" class="fold" title="fold / unfold the read-outs">read-outs</button><div id="shot-clock" class="clock"></div><div id="hud-body"></div></div>
+    <div id="load-card" role="status" aria-live="polite"></div>
+    <div id="cutaway" hidden></div>
   </section>
 
-  <aside class="right">
+  <aside class="right" id="right-panel">
     <h2>Selection</h2>
     <div id="part-info"><span class="muted">Click a part in the view or the tree.</span></div>
     <h2>Overlays</h2>
@@ -95,6 +103,7 @@
   <div id="tl-readout"></div>
   <div id="anim-status" class="muted"></div>
 </footer>
+<div id="scrim" hidden></div>
 <pre id="selftest" hidden></pre>
 
 <script type="module" src="/web/3d/viewer.js"></script>

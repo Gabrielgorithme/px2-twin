@@ -1,0 +1,36 @@
+family built 4.5 s; bodies {'cam_kg': 0.01733954, 'cam_I_axle_kgm2': 6.556898e-06, 'cam_com_m': (-0.006422939999999999, 0.00137997), 'tip_rest_kg': 0.043892867, 'tip_rest_com_m': (3.1447603444689777e-07, -0.005184287606238895), 'limb_tip_rigid_kg': 0.02748064127613788, 'limb_tip_rigid_com_m': (-0.015, -0.0077599999999999995)}
+static (draw_force, per cam = both limbs): N = f.t(tip), <0 into the cap
+    stroke      0.000- 7.117 ms: N_max    -52.6 at 1.634 (beta 69.66, shear -205.5, Tp 0.0) N_min   -899.2 at 7.117; reversed 0.000 ms
+    stop        7.118- 7.599 ms: N_max   -840.0 at 7.118 (beta -0.01, shear -458.8, Tp 420.3) N_min  -1305.8 at 7.599; reversed 0.000 ms
+    after_stop  7.600- 7.825 ms: N_max  -1031.9 at 7.825 (beta -1.99, shear -475.5, Tp 523.4) N_min  -1319.3 at 7.643; reversed 0.000 ms
+154 gr             N_max    -52.6 N at 1.634 ms (beta 69.66, s 135.7) | N_min  -1319.3 at 7.643 | release -63.0 end -1031.9 at 7.82 ms beta_end -1.99 beta_min -2.69 | reverses False (0.000 ms) | parts@max {'strings': -70.6034187468201, 'cam_inertia': 7.208155281582229, 'rest_inertia': 10.79095347289936} | v 50.32 | resid 0.0001 J | 1.8 s
+    stroke      0.000- 7.636 ms: N_max    -51.5 at 1.816 (beta 68.92, shear -203.3, Tp 0.0) N_min   -736.3 at 7.636; reversed 0.000 ms
+    stop        7.637- 8.111 ms: N_max   -691.1 at 7.638 (beta -0.01, shear -383.4, Tp 345.0) N_min   -849.7 at 8.111; reversed 0.000 ms
+    after_stop  8.112- 8.496 ms: N_max   -412.3 at 8.496 (beta -0.52, shear -218.4, Tp 206.7) N_min   -865.3 at 8.182; reversed 0.000 ms
+250 gr             N_max    -51.5 N at 1.816 ms (beta 68.92, s 134.9) | N_min   -865.3 at 8.182 | release -63.0 end -412.3 at 8.50 ms beta_end -0.52 beta_min -1.75 | reverses False (0.000 ms) | parts@max {'strings': -69.9529774112062, 'cam_inertia': 7.6242875328293565, 'rest_inertia': 10.875522378508663} | v 41.22 | resid 0.0002 J | 1.5 s
+    stroke      0.000- 8.414 ms: N_max    -51.0 at 2.019 (beta 68.26, shear -202.0, Tp 0.0) N_min   -517.3 at 8.040; reversed 0.000 ms
+    stop        8.415- 8.880 ms: N_max   -491.3 at 8.417 (beta -0.01, shear -282.2, Tp 244.0) N_min   -502.9 at 8.880; reversed 0.000 ms
+    after_stop  8.881-11.870 ms: N_max    -10.1 at 9.500 (beta 0.65, shear -49.5, Tp 0.0) N_min   -526.1 at 8.996; reversed 0.000 ms
+400 gr             N_max    -10.1 N at 9.500 ms (beta 0.65, s -9.6) | N_min   -526.1 at 8.996 | release -63.0 end -13.8 at 11.87 ms beta_end 5.59 beta_min -0.99 | reverses False (0.000 ms) | parts@max {'strings': -16.180173047187296, 'cam_inertia': 4.392974407831389, 'rest_inertia': 1.6738278254807977} | v 33.28 | resid 0.0002 J | 1.8 s
+    stroke      0.000- 6.225 ms: N_max      7.4 at 5.179 (beta 21.77, shear -66.9, Tp 7.5) N_min   -623.9 at 6.219; reversed 0.404 ms
+    stop        6.226- 6.681 ms: N_max   -641.5 at 6.226 (beta -0.01, shear -335.1, Tp 323.2) N_min  -3320.9 at 6.565; reversed 0.000 ms
+dry fire           N_max      7.4 N at 5.179 ms (beta 21.77, s 74.3) | N_min  -3320.9 at 6.565 | release -63.0 end -2898.5 at 6.68 ms beta_end -6.29 beta_min -6.29 | reverses True (0.404 ms) | parts@max {'strings': -48.31218406383041, 'cam_inertia': 29.31750158940517, 'rest_inertia': 26.36783602590787} | v 123.60 | resid 0.0006 J | 1.6 s
+    stroke      0.000- 7.094 ms: N_max     -2.4 at 4.556 (beta 39.74, shear -119.4, Tp 0.0) N_min   -508.0 at 7.094; reversed 0.000 ms
+    stop        7.095- 8.134 ms: N_max   -463.9 at 7.095 (beta -0.00, shear -308.1, Tp 228.4) N_min  -1009.5 at 8.028; reversed 0.000 ms
+154 gr, EA 75      N_max     -2.4 N at 4.556 ms (beta 39.74, s 98.7) | N_min  -1009.5 at 8.028 | release -371.3 end -988.4 at 8.13 ms beta_end -8.97 beta_min -8.97 | reverses False (0.000 ms) | parts@max {'strings': -46.35773871182914, 'cam_inertia': 24.899270239450633, 'rest_inertia': 19.050773943390567} | v 44.15 | resid 0.0645 J | 1.0 s
+    stroke      0.000- 7.230 ms: N_max    -23.1 at 3.456 (beta 53.00, shear -164.3, Tp 0.0) N_min  -1109.7 at 7.229; reversed 0.000 ms
+    stop        7.231- 7.460 ms: N_max  -1078.3 at 7.232 (beta -0.01, shear -543.4, Tp 545.2) N_min  -1188.7 at 7.460; reversed 0.000 ms
+    after_stop  7.461-10.453 ms: N_max     -8.7 at 7.819 (beta 0.81, shear -47.8, Tp 0.0) N_min  -1276.7 at 7.529; reversed 0.000 ms
+154 gr, EA 1200    N_max     -8.7 N at 7.819 ms (beta 0.81, s -10.7) | N_min  -1276.7 at 7.529 | release -63.6 end -16.1 at 10.45 ms beta_end 9.92 beta_min -0.63 | reverses False (0.000 ms) | parts@max {'strings': -16.136838480397635, 'cam_inertia': 4.9012938325289035, 'rest_inertia': 2.561541495940407} | v 52.87 | resid 0.0002 J | 1.5 s
+    stroke      0.000- 6.322 ms: N_max     30.5 at 5.957 (beta 8.03, shear -25.9, Tp 0.0) N_min   -371.3 at 0.000; reversed 1.367 ms
+    stop        6.323- 7.434 ms: N_max   -300.6 at 6.323 (beta -0.02, shear -179.9, Tp 148.8) N_min  -3335.4 at 7.126; reversed 0.000 ms
+    after_stop  7.435-39.999 ms: N_max   4167.2 at 32.561 (beta 5.27, shear 26347.8, Tp 988.6) N_min  -1540.7 at 7.448; reversed 1.558 ms
+dry fire, EA 75    N_max   4167.2 N at 32.561 ms (beta 5.27, s -294.9) | N_min  -3335.4 at 7.126 | release -371.3 end -3.4 at 40.00 ms beta_end 5.35 beta_min -14.39 | reverses True (2.925 ms) | parts@max {'strings': 6844.774937931287, 'cam_inertia': -2148.0447878614377, 'rest_inertia': -529.5144963915809} | v 94.62 | resid 0.5128 J | 11.7 s
+    stroke      0.000- 6.203 ms: N_max      7.6 at 5.156 (beta 21.77, shear -67.2, Tp 7.5) N_min  -1453.4 at 6.203; reversed 0.405 ms
+    stop        6.204- 6.422 ms: N_max  -1440.2 at 6.204 (beta -0.00, shear -653.6, Tp 741.0) N_min  -6924.5 at 6.408; reversed 0.000 ms
+    after_stop  6.423- 6.425 ms: N_max  -6831.9 at 6.425 (beta -2.91, shear -2846.0, Tp 3492.0) N_min  -6852.7 at 6.423; reversed 0.000 ms
+dry fire, EA 1200  N_max      7.6 N at 5.156 ms (beta 21.77, s 74.6) | N_min  -6924.5 at 6.408 | release -63.6 end -6831.9 at 6.43 ms beta_end -2.91 beta_min -2.91 | reverses True (0.405 ms) | parts@max {'strings': -48.478010135367725, 'cam_inertia': 29.53646771626486, 'rest_inertia': 26.567390484521052} | v 151.95 | resid 0.0001 J | 2.2 s
+    stroke      0.000- 6.225 ms: N_max      7.4 at 5.179 (beta 21.77, shear -66.9, Tp 7.5) N_min   -623.9 at 6.219; reversed 0.404 ms
+    stop        6.226- 6.681 ms: N_max   -641.5 at 6.226 (beta -0.01, shear -335.1, Tp 323.2) N_min  -3320.9 at 6.565; reversed 0.000 ms
+dry fire, dt 0.125 N_max      7.4 N at 5.179 ms (beta 21.77, s 74.3) | N_min  -3320.9 at 6.565 | release -63.0 end -2898.5 at 6.68 ms beta_end -6.29 beta_min -6.29 | reverses True (0.404 ms) | parts@max {'strings': -48.312181987896764, 'cam_inertia': 29.317501397868558, 'rest_inertia': 26.367835561965215} | v 123.60 | resid 0.0006 J | 4.4 s
+done 36.9 s

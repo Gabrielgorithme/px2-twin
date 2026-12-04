@@ -6,6 +6,9 @@ One command, no manual step:
     python -m tools.mesh_pipeline --step <file>   # any other export
     python -m tools.mesh_pipeline --mirror-only   # only refresh the copy the web app serves
     python -m tools.mesh_pipeline --check-mirror  # exit 1 if the served copy differs from data/meshes
+    python -m tools.mesh_pipeline --step <file> --id <id> --snapshot <json> --build p2_pick
+                                                  # a later export for a twin build (TWIN-13): the index keeps
+                                                  # its default and maps the build to this mesh set
 
 Output, in ``data/meshes/<id>/``:
   * ``px2.glb``    one node per component occurrence, named ``<CAD product name>#<occurrence>``,
@@ -62,6 +65,9 @@ MATERIAL_RULES: list[tuple[str, str, str | None]] = [
     (r"String\^|Spring\^", "dyneema", "Dyneema (UHMWPE fibre)"),
     (r"Limb$|25mm Limb", "gfrp", "GFRP UD glass-epoxy (bow limb)"),
     (r"LimbCushion", "tpu", "TPU 95A"),
+    # trigger small parts (CAD-D5, docs/cad/CAD-D5.md section 3: Alloy Steel; EccentricBush 7075-T6)
+    (r"^(StopPin2x24|SafetyStopBolt|DetentWire|TriggerPlunger|TriggerSpring|SearSpring)$", "steel", None),
+    (r"^EccentricBush$", "aluminium", None),
     (r"^Sear", "steel", None),  # preset latch.sear_material_name = 4140 steel
     (r"IgliCoating|Oblong Slider", "iglidur", "iglidur G"),
     (r"^(Mirror)?M\d|Dowel|^(Mirror)?\d+[xX]\d|Washer|Nut$|Nut_|^M\d Nut", "steel", None),
@@ -119,10 +125,15 @@ def parse_step_structure(step_path: Path) -> dict:
         return products[pdf_to_product[pd_to_pdf[pd]]]
 
     occ = {k: {"parent": pd_name(p), "product": pd_name(c)} for k, (p, c) in nauo.items()}
+    # the top product: a parent that is nobody's child. SolidWorks names it after the export file
+    # (PX2 for PX2.STEP, PX2_2026-12-04 for PX2_2026-12-04.STEP); the mesh calls it PX2 either way.
+    children = {o["product"] for o in occ.values()}
+    roots = sorted({o["parent"] for o in occ.values()} - children)
     header_time = re.search(r"FILE_NAME\s*\(\s*'[^']*'\s*,\s*'([^']*)'", text)
     return {
         "occurrences": occ,
         "n_products": len(products),
+        "roots": roots,
         "header_time": header_time.group(1) if header_time else None,
     }
 
@@ -175,6 +186,7 @@ def convert(step: Path, mesh_id: str, out_root: Path, tol_linear: float, tol_ang
     out_dir.mkdir(parents=True, exist_ok=True)
     structure = parse_step_structure(step)
     occ = structure["occurrences"]
+    roots = set(structure.get("roots", []))
 
     with tempfile.TemporaryDirectory() as td:
         raw = Path(td) / "raw.glb"
@@ -200,6 +212,8 @@ def convert(step: Path, mesh_id: str, out_root: Path, tol_linear: float, tol_ang
         info = occ.get(node)
         product = info["product"] if info else gname
         parent_product = info["parent"] if info else "PX2"
+        if parent_product in roots:
+            parent_product = "PX2"  # the assembly world (frame B), whatever the export file is called
         counter[product] += 1
         name = f"{product}#{counter[product]}"
         mesh = src.geometry[gname].copy()
@@ -246,6 +260,7 @@ def convert(step: Path, mesh_id: str, out_root: Path, tol_linear: float, tol_ang
             "sha256": sha256(step),
             "step_header_time": structure["header_time"],
             "n_products": structure["n_products"],
+            "root_product": structure["roots"][0] if len(structure["roots"]) == 1 else structure["roots"],
         },
         "frame": "B",
         "units": "mm",
@@ -260,12 +275,18 @@ def convert(step: Path, mesh_id: str, out_root: Path, tol_linear: float, tol_ang
         "n_faces": int(sum(p["faces"] for p in parts)),
         "parts": parts,
     }
-    (out_dir / "parts.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    with open(out_dir / "parts.json", "w", encoding="utf-8", newline="\n") as f:  # LF (the 11-15 set is CRLF)
+        f.write(json.dumps(manifest, indent=1))
     return out_dir
 
 
-def mirror(mesh_id: str | None) -> list[str]:
-    """Copy data/meshes/<id>/ to the web-served folder and write its index."""
+def mirror(mesh_id: str | None, build: str | None = None) -> list[str]:
+    """Copy data/meshes/<id>/ to the web-served folder and write its index.
+
+    Index: ``default`` (the mesh set of the preset view), ``ids`` and, when a twin build has its own export,
+    ``builds`` {build name: mesh id} (TWIN-13; the viewer's ``?build=`` mode loads that set). Without ``build``
+    the given mesh becomes the default (the behaviour before TWIN-13); with it, the default is kept and the
+    build is mapped to the mesh. An existing ``builds`` map is kept either way."""
     ids = sorted(p.name for p in MESH_DIR.iterdir() if (p / "parts.json").exists()) if MESH_DIR.exists() else []
     if mesh_id and mesh_id not in ids:
         raise FileNotFoundError(f"data/meshes/{mesh_id} does not exist")
@@ -275,9 +296,19 @@ def mirror(mesh_id: str | None) -> list[str]:
         dst.mkdir(exist_ok=True)
         for f in ("px2.glb", "parts.json"):
             shutil.copy2(MESH_DIR / i / f, dst / f)
-    default = mesh_id or (ids[-1] if ids else None)
-    (WEB_MIRROR_DIR / "index.json").write_text(json.dumps({"default": default, "ids": ids}, indent=1),
-                                               encoding="utf-8")
+    idx_path = WEB_MIRROR_DIR / "index.json"
+    old = json.loads(idx_path.read_text(encoding="utf-8")) if idx_path.exists() else {}
+    builds = {b: m for b, m in (old.get("builds") or {}).items() if m in ids}
+    if build:
+        builds[build] = mesh_id
+        default = old.get("default") if old.get("default") in ids else mesh_id
+    else:
+        default = mesh_id or (old.get("default") if old.get("default") in ids else (ids[-1] if ids else None))
+    idx = {"default": default, "ids": ids}
+    if builds:
+        idx["builds"] = dict(sorted(builds.items()))
+    with open(idx_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(idx, indent=1))
     return ids
 
 
@@ -295,7 +326,8 @@ def mirror_differences() -> list[str]:
         bad.append("index.json")
     else:
         j = json.loads(idx.read_text(encoding="utf-8"))
-        if j.get("ids") != ids or j.get("default") not in ids:
+        if (j.get("ids") != ids or j.get("default") not in ids
+                or any(m not in ids for m in (j.get("builds") or {}).values())):
             bad.append("index.json")
     return bad
 
@@ -316,6 +348,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--snapshot", type=Path, default=SNAPSHOT_DEFAULT)
     ap.add_argument("--mirror-only", action="store_true", help="only refresh px2_twin/web/3d/meshes/")
     ap.add_argument("--check-mirror", action="store_true", help="compare the served copy with data/meshes")
+    ap.add_argument("--build", default=None,
+                    help="twin build this export draws (e.g. p2_pick): the index maps it to this mesh set and "
+                         "keeps its default")
     a = ap.parse_args(argv)
 
     if a.check_mirror:
@@ -324,7 +359,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if bad else 0
 
     if a.mirror_only:
-        ids = mirror(a.id)
+        ids = mirror(a.id, a.build)
         print(f"mirrored {ids} -> {WEB_MIRROR_DIR}")
         return 0
 
@@ -342,7 +377,7 @@ def main(argv: list[str] | None = None) -> int:
     if unassigned:
         print(f"material class unassigned: {unassigned}")
     if a.out.resolve() == MESH_DIR.resolve():
-        mirror(mesh_id)
+        mirror(mesh_id, a.build)
     return 0 if man["frame_check"]["status"] == "PASS" else 1
 
 

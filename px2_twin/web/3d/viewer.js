@@ -16,6 +16,7 @@ import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
 import { ShotMode, SHOT_PHASES, REF_BOLTS_GR } from "./shot.js";
 import { hudData, renderHud, shotPoint, HUD_ROWS, DISPLAY, fmtHud } from "./hud.js";
+import { CameraRig, CAM_PRESETS, cutawayNodes, stageLights, LoadCard, plainError, wirePanels, measureFrameTime, isSmallScreen, isSoftwareRenderer, PIXEL_RATIO_CAP } from "./polish.js";
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -70,13 +71,38 @@ const S = {
   forceFamiliesOff: new Set(), // TWIN-10: force families switched off (overlays.js FORCE_FAMILIES)
   extraForces: [], // TWIN-10: latch-contact arrows and the arrows placed for value-only forces, this sample
   consoleErrors,
+  // TWIN-UI: listeners of the workstation windows (ws/): payload(p) after a twin answer is applied, frame(S) after
+  // every cursor move. They draw only; they never change S.
+  hooks: { payload: [], frame: [] },
 };
 window.PX2V = { S, ready: false };
+const runHooks = (kind, arg) => {
+  for (const f of S.hooks[kind]) {
+    try {
+      f(arg);
+    } catch (err) {
+      console.error(`TWIN-UI ${kind} hook: ${err && err.stack ? err.stack : err}`);
+    }
+  }
+};
 
 // ---------------------------------------------------------------- renderer, camera, controls
 const host = $("view");
-const renderer = new THREE.WebGLRenderer({ antialias: params.get("aa") !== "0", preserveDrawingBuffer: true }); // ?aa=0: no MSAA (software WebGL on a loaded PC)
-renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+// TWIN-11: first-load progress and errors in plain words (polish.js)
+const loadCard = new LoadCard($("load-card"));
+loadCard.step("start", "Starting 3D drawing");
+// ?aa=0: no MSAA (software WebGL on a loaded PC). TWIN-11: no MSAA on a small screen (under 768 px), pixel
+// ratio capped at 2 (a phone's 3x screen draws at 2x).
+const SMALL = isSmallScreen();
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: params.get("aa") !== "0" && !SMALL, preserveDrawingBuffer: true });
+} catch (err) {
+  loadCard.error(new Error(`WebGL: ${err.message || err}`), "starting 3D drawing");
+  document.body.dataset.ready = "error";
+  throw err;
+}
+renderer.setPixelRatio(Math.min(PIXEL_RATIO_CAP, window.devicePixelRatio || 1));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 host.appendChild(renderer.domElement);
 
@@ -87,17 +113,14 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = false;
 controls.screenSpacePanning = true;
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2));
-const key = new THREE.DirectionalLight(0xffffff, 1.6);
-key.position.set(200, -300, 400);
-scene.add(key);
-const fill = new THREE.DirectionalLight(0xffffff, 0.6);
-fill.position.set(-400, 300, 100);
-scene.add(fill);
+// TWIN-11: key light with a soft shadow on the ground, fill, rim (polish.js stageLights). No shadow on a
+// software rasteriser (SwiftShader: every frame would cost a second pass on the CPU) or with ?shadows=0.
+const stage = stageLights(scene, renderer, { shadows: params.get("shadows") !== "0" && !isSoftwareRenderer(renderer), small: SMALL });
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 const looks = new LookManager(scene, renderer);
 looks.setEnvironment(pmrem.fromScene(new RoomEnvironment(), 0.04).texture);
+S.looks = looks; // TWIN-UI: the workstation page sets its own viewport background through LookManager.bg
 
 const overlays = new OverlayRegistry(scene, $("labels"));
 registerDefaultOverlays(overlays);
@@ -148,7 +171,9 @@ function setView(name, target = null) {
   const box = target || bbox;
   const c = box.getCenter(new THREE.Vector3());
   const r = box.getSize(new THREE.Vector3()).length() / 2;
-  const dist = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.9;
+  // TWIN-11: on a screen taller than wide the horizontal angle is the smaller one (unchanged on a desktop)
+  const vfov = THREE.MathUtils.degToRad(camera.fov / 2);
+  const dist = r / Math.sin(Math.min(vfov, Math.atan(Math.tan(vfov) * Math.min(1, camera.aspect)))) * 0.9;
 
   camera.position.copy(c).addScaledVector(dir, dist);
   controls.target.copy(c);
@@ -156,8 +181,60 @@ function setView(name, target = null) {
   camera.far = dist * 20;
   camera.updateProjectionMatrix();
   controls.update();
+  camera.updateMatrixWorld(); // TWIN-11: the camera's matrices now, not at the next render (project / pick between frames)
   S.view = name;
+  if (rig) rig.preset = null;
   draw();
+}
+
+// TWIN-11: camera presets with eased moves, and follow the bolt (polish.js CameraRig)
+const boxOfNodes = (nodes) => {
+  const b = new THREE.Box3();
+  for (const n of nodes) if (S.byNode[n]?.mesh.visible) b.expandByObject(S.byNode[n].mesh);
+  return b;
+};
+const rig = new CameraRig({ camera, controls, draw, getBox: () => bbox, boxOf: boxOfNodes });
+function camPreset(name, ms) {
+  document.querySelectorAll("[data-cam]").forEach((b) => b.classList.toggle("on", b.dataset.cam === name));
+  S.view = name;
+  setCutaway(name);
+  return rig.fly(name, ms);
+}
+// A close-up with `cutaway` hides the parts between the camera and its focus (named in a chip over the view); any
+// other preset, or "show all", puts back exactly the parts it hid.
+function setCutaway(name) {
+  for (const n of S.cutaway?.nodes || []) if (S.byNode[n]) setPartVisible(S.byNode[n], true);
+  S.cutaway = null;
+  const P = CAM_PRESETS[name];
+  if (P?.cutaway) {
+    const focus = boxOfNodes(P.nodes).expandByScalar(P.pad || 0);
+    const boxes = S.parts.filter((p) => p.mesh.visible && !P.nodes.includes(p.node)).map((p) => ({ node: p.node, box: new THREE.Box3().setFromObject(p.mesh) }));
+    const nodes = cutawayNodes(focus, boxes, P.cutaway);
+    for (const n of nodes) setPartVisible(S.byNode[n], false);
+    S.cutaway = { preset: name, side: P.cutaway, nodes };
+  }
+  const chip = $("cutaway");
+  if (chip) {
+    chip.hidden = !S.cutaway;
+    if (S.cutaway) {
+      chip.innerHTML = `Cut-away: ${S.cutaway.nodes.length} parts on the ${S.cutaway.side === "-y" ? "right (−Y)" : S.cutaway.side} side hidden <button type="button">show all</button>`;
+      chip.title = S.cutaway.nodes.join(", ");
+      chip.querySelector("button").addEventListener("click", () => {
+        setCutaway(null);
+        draw();
+      });
+    }
+  }
+  document.querySelectorAll("#tree li[data-node]").forEach((li) => {
+    const cb = li.querySelector("input");
+    if (cb && S.byNode[li.dataset.node]) cb.checked = S.byNode[li.dataset.node].mesh.visible;
+  });
+}
+// the bolt's middle, as drawn now (null: no bolt in this sample)
+function boltPoint() {
+  const b = S.shot?.bolt;
+  if (!b || !S.shot.boltVisible) return null;
+  return new THREE.Vector3(b.design.length_mm / 2, 0, 0).applyMatrix4(b.group.matrix).toArray();
 }
 
 // ---------------------------------------------------------------- geometry
@@ -167,7 +244,8 @@ async function findMeshBase() {
       const r = await fetch(`${base}index.json`);
       if (!r.ok) continue;
       const idx = await r.json();
-      const id = params.get("mesh") || idx.default;
+      // TWIN-13: a twin build with its own CAD export (index "builds") loads that mesh set
+      const id = params.get("mesh") || (BUILD && idx.builds?.[BUILD]) || idx.default;
       if (id) return { base: `${base}${id}/`, id };
     } catch (_) {
       /* try next */
@@ -181,7 +259,14 @@ async function loadGeometry() {
   S.meshBase = base;
   S.meshId = id;
   S.manifest = await (await fetch(`${base}parts.json`)).json();
-  const gltf = await new GLTFLoader().loadAsync(`${base}px2.glb`);
+  loadCard.step("mesh", `Loading the CAD parts (${S.manifest.n_parts} parts, mesh set ${id})`);
+  const gltf = await new GLTFLoader().loadAsync(`${base}px2.glb`, (e) => {
+    if (e.total) {
+      loadCard.step("mesh", `Loading the CAD parts: ${(e.loaded / 1e6).toFixed(1)} of ${(e.total / 1e6).toFixed(1)} MB`);
+      loadCard.bar(e.loaded / e.total);
+    }
+  });
+  loadCard.bar(null);
   const byName = {};
   gltf.scene.traverse((o) => {
     if (o.isMesh) byName[o.name] = o;
@@ -211,6 +296,8 @@ async function loadGeometry() {
     S.byNode[info.node] = p;
   }
   bbox = new THREE.Box3().setFromObject(partsRoot);
+  for (const p of S.parts) p.mesh.castShadow = true;
+  stage.fit(bbox, bbox.min.z - 2);
   looks.buildEdges(S.parts);
   await loadPartMap(id);
   $("geom-badge").textContent = `CAD: ${S.manifest.source.file} (${S.manifest.source.step_header_time?.slice(0, 10) ?? "?"}) · ${S.parts.length} parts · frame ${S.manifest.frame} ${S.manifest.frame_check.status}`;
@@ -576,7 +663,10 @@ function computeExtraForces() {
       const pose = P.poses.trigger;
       const r = noteRadius(f.note, "finger");
       const cad = S.partmap?.parts?.trigger?.cad_pose?.origin_B;
-      if (!pose || !r || !cad || !anim?.rigid?.trigger?.animated) continue;
+      // TWIN-13: a trigger the part map leaves static (2026-12-04 export, TWIN-13 handoff section 4) keeps its
+      // identity matrix, so the arrow sits on the blade as drawn, at the CAD pose, instead of being dropped
+      if (!pose || !r || !cad || !anim?.rigid?.trigger) continue;
+      const trigStatic = !anim.rigid.trigger.animated;
       const fc = fingerPointCad(cad, r);
       if (!fc) continue;
       const at = fc.p.clone().applyMatrix4(anim.rigid.trigger.M);
@@ -586,7 +676,7 @@ function computeExtraForces() {
       const dir = new THREE.Vector3(...pose.axis_B).cross(rad);
       if (dir.x > 0) dir.negate(); // the finger pulls the blade rearward
       out.push({ key: f.key, family: "finger", on: "trigger", at_B: at.toArray(), dir_B: dir.toArray(), N: f.N, prov: f.prov, basis: f.basis, placed: true,
-        label: lbl(`finger radius ${r} mm on the blade's front edge, normal to the radius, pulling rearward`) });
+        label: lbl(`finger radius ${r} mm on the blade's front edge, normal to the radius, pulling rearward${trigStatic ? "; trigger not animated: on the blade at its CAD pose" : ""}`) });
     }
   }
   return out;
@@ -694,6 +784,7 @@ function setLook(look) {
   }
   document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", b.dataset.look === S.look));
   document.body.dataset.look = S.look;
+  stage.setLook(S.look);
   if (S.contract) {
     overlays.update(overlayCtx()); // overlay colours follow the look (scale bar)
     buildOverlayToggles();
@@ -920,6 +1011,7 @@ function setU(u) {
     renderAnimStatus();
   }
   if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none)
+  if (rig.follow) rig.onBolt(boltPoint()); // TWIN-11: the camera rides with the bolt (holds where there is none)
   $("tl-cursor").style.left = `${S.u * 100}%`;
   S.extraForces = computeExtraForces();
   overlays.update(overlayCtx());
@@ -937,6 +1029,7 @@ function setU(u) {
     if (S.effortOn) refreshEffort();
   }
   renderLegend();
+  runHooks("frame", S);
   draw();
 }
 
@@ -1056,7 +1149,9 @@ async function loadBuild() {
   const wait = (t) => {
     $("run-badge").textContent = `Twin: ${t}`;
     $("run-badge").className = "badge warn";
+    if (!document.body.dataset.ready) loadCard.step("warm", `The server is preparing build ${BUILD} (first start about a minute, then seconds): ${t.replace(/^build \S+ warming: /, "")}`);
   };
+  loadCard.step("info", `Asking the server for build ${BUILD}`);
   const shot = new ShotMode({ build: BUILD, scene, onPayload: applyPayload, onWait: wait, draw });
   S.shot = shot;
   S.overrides = {};
@@ -1072,6 +1167,7 @@ async function loadBuild() {
     build: info,
   };
   S.request = { build: BUILD, ...TWIN_REQUEST };
+  loadCard.step("timeline", `Computing the timeline of ${BUILD}: 250 gr bolt, string EA 300 kN`);
   await shot.request(); // the first shot setting: 250 gr, EA 300 kN
   if (!S.payload) throw new Error(`twin timeline of ${BUILD} not loaded: ${shot.error || "no answer"}`);
   try {
@@ -1111,6 +1207,7 @@ async function fillBuildSelect(shot) {
     if (!sel.value) return;
     const q = new URLSearchParams();
     q.set("build", sel.value);
+    if (params.has("embed")) q.set("embed", params.get("embed")); // TWIN-11: stay embedded in the main app
     location.search = q.toString();
   });
 }
@@ -1124,6 +1221,7 @@ function applyPayload(p) {
   S._cockSign = undefined;
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
   if (S.anim) S.anim.usePayload(p);
+  runHooks("payload", p);
   if (timelineWired) {
     renderBands();
     setU(S.u);
@@ -1160,6 +1258,7 @@ async function loadPresetRun() {
     }
   }
   S.overrides = overrides;
+  loadCard.step("run", `Running the simulations for preset ${preset}${Object.keys(overrides).length ? ` + ${Object.keys(overrides).length} override(s)` : ""} (first run about 10 s)`);
   // /api/run gives the checks, the design (limb width note) and the draft fallback; the cycle
   // contract v1 is asked for the same preset and overrides (the engine caches the run).
   const r = await fetch("/api/run", {
@@ -1185,6 +1284,7 @@ async function loadPresetRun() {
   }
   const cad = cadFromMesh();
   S.request = { preset, overrides, ...V1_READS.request };
+  loadCard.step("timeline", "Building the cycle timeline (241 samples)");
   const got = await loadCycle(S.run, cad, { preset, overrides }, params.get("contract") === "draft" ? "draft" : "v1");
   S.contract = got.contract;
   S.payload = got.payload;
@@ -1709,6 +1809,10 @@ function namedSamples() {
 async function selftestAnimOnly() {
   const res = { mode: "anim", parts_loaded: S.parts.length, missing: S.errors.length, contract_kind: S.contract.kind };
   await selftestAnim(res);
+  // TWIN-13: which mesh set is drawn, its badge, and the pose check (sim full-draw axle vs the CAD axle)
+  res.mesh_id = S.meshId;
+  res.badge = $("mesh-badge").textContent;
+  res.pose_check = S.poseCheck ?? null;
   res.pass = res.anim.pass === true && res.missing === 0;
   $("selftest").textContent = JSON.stringify(res);
   return res;
@@ -2420,18 +2524,122 @@ async function selftestEffort() {
   return res;
 }
 
+// TWIN-11 self-test (?build=p2_pick&selftest=polish): camera presets and their eased moves, follow the bolt, phase
+// colours and event marks, errors in plain words, the small-screen settings and the drawers. Drawing and layout only.
+async function selftestPolish() {
+  const res = { small: SMALL, viewport: [innerWidth, innerHeight] };
+  try {
+    const gl = renderer.getContext();
+    res.msaa = gl.getContextAttributes().antialias;
+    res.pixel_ratio = renderer.getPixelRatio();
+    res.device_pixel_ratio = window.devicePixelRatio;
+    res.view_css = [host.clientWidth, host.clientHeight];
+    res.scroll_w = document.documentElement.scrollWidth;
+    res.touch_action = getComputedStyle(renderer.domElement).touchAction;
+    res.load_card = { hidden: $("load-card").hidden, state: $("load-card").dataset.state, steps: loadCard.steps.length };
+    // presets: each lands on its own pose; close-ups are centred on their parts as drawn now
+    res.presets = {};
+    for (const name of Object.keys(CAM_PRESETS)) {
+      await camPreset(name, 0);
+      const want = rig.poseOf(name);
+      const P = CAM_PRESETS[name];
+      const c = P.nodes ? boxOfNodes(P.nodes).getCenter(new THREE.Vector3()) : bbox.getCenter(new THREE.Vector3());
+      res.presets[name] = { d_pos: camera.position.distanceTo(want.pos), d_target_centre: controls.target.distanceTo(c), on: document.querySelector(`[data-cam="${name}"]`)?.classList.contains("on") };
+    }
+    // the trigger close-up's cut-away hides only parts wholly on the -Y side, never its own parts; the next preset
+    // puts every one of them back
+    const vis0 = S.parts.filter((p) => p.mesh.visible).length;
+    await camPreset("trigger", 0);
+    const cut = S.cutaway ? [...S.cutaway.nodes] : [];
+    const cutBoxes = cut.map((n) => new THREE.Box3().setFromObject(S.byNode[n].mesh));
+    res.cutaway = { n: cut.length, hidden: cut.every((n) => !S.byNode[n].mesh.visible), own_visible: CAM_PRESETS.trigger.nodes.every((n) => S.byNode[n].mesh.visible),
+      max_y: cutBoxes.length ? Math.max(...cutBoxes.map((b) => b.max.y)) : null, chip: !$("cutaway").hidden };
+    await camPreset("hero", 0);
+    res.cutaway.restored = cut.every((n) => S.byNode[n].mesh.visible) && S.parts.filter((p) => p.mesh.visible).length === vis0 && $("cutaway").hidden;
+    // the eased move: driven at chosen times, the camera is part way along the ease, then exactly there
+    await camPreset("hero", 0);
+    const from = camera.position.clone();
+    const go = camPreset("side", 1000);
+    const m = rig.move;
+    const ease = [];
+    for (const f of [0.25, 0.5, 0.75]) {
+      rig.step(m.t0 + f * 1000);
+      ease.push({ t: f, at: +(camera.position.distanceTo(from) / m.p1.distanceTo(from)).toFixed(6) });
+    }
+    rig.step(m.t0 + 1000);
+    await go;
+    res.ease = { samples: ease, end_d: camera.position.distanceTo(rig.poseOf("side").pos) };
+    // follow the bolt through the launch: the orbit target is on the bolt's middle at every sample
+    await camPreset("hero", 0);
+    $("follow-bolt").click();
+    const launch = S.payload.samples.map((x, i) => [x.phase, i]).filter((x) => x[0] === "launch").map((x) => x[1]);
+    res.follow = [];
+    for (const i of launch) {
+      setSample(i);
+      if (rig.move) rig.step(rig.move.t0 + rig.move.ms); // finish the centring move at once (no wall clock here)
+      const b = boltPoint();
+      res.follow.push(b ? controls.target.distanceTo(new THREE.Vector3(...b)) : null);
+    }
+    $("follow-bolt").click();
+    res.follow_max = Math.max(...res.follow.filter((x) => x !== null));
+    res.follow_n = res.follow.filter((x) => x !== null).length;
+    // timeline: one colour per phase, the event marks
+    const bands = [...document.querySelectorAll("#tl-bands .band")];
+    res.phase_colours = bands.map((b) => getComputedStyle(b).getPropertyValue("--ph").trim());
+    res.event_marks = [...document.querySelectorAll("#tl-bands .ev-mark")].map((e) => e.dataset.ev);
+    // errors in plain words
+    const cases = { server: "TypeError: Failed to fetch", mesh: "No mesh set served. Run: python -m tools.mesh_pipeline --mirror-only",
+      warm: "/api/twin/timeline: still warming after 300 s", build: "/api/twin/run_info?build=x failed: 400 {\"detail\":\"unknown build 'x'\"}",
+      sim: "/api/twin/timeline failed: 500 boom", webgl: "WebGL: Error creating WebGL context." };
+    res.plain = Object.fromEntries(Object.entries(cases).map(([k, msg]) => [k, plainError(new Error(msg)).kind === k]));
+    // panels: the buttons open and close them (desktop: collapse; small screen: drawers over the view)
+    const side = (k) => (SMALL ? document.body.classList.contains(`open-${k}`) : !document.body.classList.contains(`hide-${k}`));
+    const before = { left: side("left"), right: side("right") };
+    $("btn-right").click();
+    const mid = { left: side("left"), right: side("right"), scrim: !$("scrim").hidden };
+    $("btn-right").click();
+    res.panels = { before, after_click: mid, after_second_click: { left: side("left"), right: side("right") } };
+    res.hud_folded = $("hud").classList.contains("folded");
+    res.console_errors = consoleErrors.slice();
+    const close = (x) => x !== null && x < 1e-6;
+    res.presets_ok = Object.values(res.presets).every((x) => x.d_pos < 1e-6 && x.d_target_centre < 1e-6 && x.on) &&
+      res.cutaway.n > 0 && res.cutaway.hidden && res.cutaway.own_visible && res.cutaway.max_y <= 0.5 && res.cutaway.chip && res.cutaway.restored;
+    res.ease_ok = ease.every((e) => Math.abs(e.at - +((e.t < 0.5 ? 4 * e.t ** 3 : 1 - Math.pow(-2 * e.t + 2, 3) / 2)).toFixed(6)) < 2e-6) && res.ease.end_d < 1e-6;
+    res.follow_ok = res.follow_n >= 5 && res.follow.filter((x) => x !== null).every(close);
+    res.timeline_ok = res.phase_colours.length === 9 && new Set(res.phase_colours).size === 9 && !res.phase_colours.includes("") && res.event_marks.length >= 5;
+    res.plain_ok = Object.values(res.plain).every(Boolean);
+    res.small_ok = SMALL
+      ? res.msaa === false && res.pixel_ratio <= 2 && res.hud_folded && before.left === false && before.right === false && mid.right && mid.scrim && !res.panels.after_second_click.right && res.view_css[1] >= 0.35 * innerHeight
+      : res.pixel_ratio <= 2 && before.left && before.right && !mid.right && res.panels.after_second_click.right;
+    res.layout_ok = res.scroll_w <= innerWidth && res.touch_action === "none" && res.load_card.hidden && res.load_card.state === "done" && res.load_card.steps >= 3;
+    res.pass = res.presets_ok && res.ease_ok && res.follow_ok && res.timeline_ok && res.plain_ok && res.small_ok && res.layout_ok && res.console_errors.length === 0;
+  } catch (e) {
+    res.error = String(e && e.stack ? e.stack : e);
+    res.pass = false;
+  }
+  const pre = $("selftest");
+  pre.textContent = JSON.stringify(res);
+  return res;
+}
+
 const poseMatrixOf = (pose) => {
   const m = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...pose.axis_B).normalize(), THREE.MathUtils.degToRad(pose.angle_deg));
   return m.setPosition(pose.origin_B[0], pose.origin_B[1], pose.origin_B[2]);
 };
 
 // ---------------------------------------------------------------- boot
+let bootStage = "loading the CAD parts";
 async function boot() {
   try {
     await loadGeometry();
+    bootStage = "building the part tree";
     buildTree();
-    setView(params.get("view") || "iso");
+    // TWIN-11: without ?view= the page opens on the hero preset (fits a phone screen too); ?view= as before
+    if (params.has("view")) setView(params.get("view"));
+    else camPreset("hero", 0);
+    bootStage = BUILD ? `loading build ${BUILD}` : "running the simulations";
     await loadRun();
+    bootStage = "drawing the first sample";
     wireForceScale();
     buildTimelineUI();
     if (S.shot) {
@@ -2440,8 +2648,15 @@ async function boot() {
     }
     document.querySelectorAll("[data-look]").forEach((b) => b.addEventListener("click", () => setLook(b.dataset.look)));
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+    document.querySelectorAll("[data-cam]").forEach((b) => b.addEventListener("click", () => camPreset(b.dataset.cam)));
+    $("follow-bolt").addEventListener("change", (e) => {
+      rig.setFollow(e.target.checked);
+      if (e.target.checked) rig.onBolt(boltPoint());
+    });
+    wirePanels({ onResize: resize });
+    // TWIN-11: an eased move onto the selected part, keeping the direction the camera looks from
     $("btn-fit-sel").addEventListener("click", () => {
-      if (S.selected) setView(S.view || "iso", new THREE.Box3().setFromObject(S.byNode[S.selected].mesh));
+      if (S.selected) rig.flyToBox(new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(10));
     });
     // URL state, so a headless browser can reproduce any screen
     if (params.has("ov")) {
@@ -2461,17 +2676,32 @@ async function boot() {
     if (params.has("sel")) select(params.get("sel"));
     else select(null);
     if (params.has("zoom")) setView(params.get("view") || "iso", new THREE.Box3().setFromObject(S.byNode[params.get("zoom")].mesh).expandByScalar(Number(params.get("pad") || 20)));
+    loadCard.done();
     if (params.has("selftest")) {
       const m = params.get("selftest");
-      await (m === "anim" ? selftestAnimOnly() : m === "shot" ? selftestShot() : m === "effort" ? selftestEffort() : selftest());
+      await (m === "anim" ? selftestAnimOnly() : m === "shot" ? selftestShot() : m === "effort" ? selftestEffort() : m === "polish" ? selftestPolish() : selftest());
     }
     drawNow();
     window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),
-      fitSelected: (view = "iso", pad = 20) => S.selected && setView(view, new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(pad)) };
+      fitSelected: (view = "iso", pad = 20) => S.selected && setView(view, new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(pad)),
+      // TWIN-11
+      // building blocks for TWIN-UI: setCameraPreset(name, ms) -> Promise; followBolt(on) -> on
+      setCameraPreset: (name, ms) => camPreset(name, ms),
+      followBolt: (on) => {
+        $("follow-bolt").checked = !!on;
+        rig.setFollow(!!on);
+        if (on) rig.onBolt(boltPoint());
+        return rig.follow;
+      },
+      camPreset, rig, CAM_PRESETS, pickForceAt, boltPoint, stage: { shadows: stage.shadows }, loadMs: loadCard.ms, loadSteps: loadCard.steps.map((x) => x.text), small: SMALL,
+      // moving: the cursor steps through the cycle, one sample per frame (every part re-placed); false: camera still
+      frameTime: (n = 120, moving = true) => measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} }),
+      plainError: (m) => plainError(new Error(m)) };
     document.body.dataset.ready = "1";
   } catch (err) {
     console.error(err);
     $("notes").innerHTML = `<div class="err">${err.message}</div>`;
+    loadCard.error(err, bootStage);
     document.body.dataset.ready = "error";
     window.PX2V = { S, ready: false, error: String(err) };
   }
