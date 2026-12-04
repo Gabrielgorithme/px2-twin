@@ -1,0 +1,262 @@
+/* TWIN-UI3-A "One canvas": the 3D assembly fills the page; the 2D sections and the curves float over it as quiet,
+   semi-transparent panels, tied to their parts by a hairline leader; one slim timeline at the bottom.
+   Loaded after viewer.css and ws/ws.css (both shared, untouched): everything here is scoped to body.va.
+
+   Design rules (docs/handoffs/TWIN-UI3-A.md):
+   - type: 13 px is the smallest HTML text (labels, units, captions); 13 px semibold panel titles; 20 px read-out
+     values; 26 px headline values. One sans (Segoe UI) and one tabular mono (Consolas) for numbers. Units muted.
+   - spacing: an 8 px grid (8 / 16 / 24); panels 8 px apart, 16 px from the screen edge.
+   - colour: ink #1d2228, muted #5a636e, hairline rgba(29,34,40,.14), panel rgba(251,252,253,.86), accent #0067b8
+     for state only. Colour in the figures is the shared code's (load / allowable, series, limits). No shadow, glow,
+     neon or gradient of our own (the viewport's light grey ramp is the shared workstation's). */
+
+body.ws.va {
+  --ink: #1d2228; --mut: #5a636e; --hair: rgba(29,34,40,.14); --pan: rgba(251,252,253,.86); --pan2: rgba(251,252,253,.94);
+  --acc: #0067b8; --mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  --topH: 64px; --tlH: 52px; --edge: 16px; --gap: 8px;
+  --lw: 440px; --rw: 380px;      /* rail widths; a.js keeps them in step with what is open */
+  display: block; height: 100vh; overflow: hidden; margin: 0; font: 13px/1.35 "Segoe UI", system-ui, sans-serif; color: var(--ink);
+  background: #e9ecef;
+}
+@media (min-width: 1700px) { body.ws.va { --lw: 470px; --rw: 400px; } }
+
+/* ---------------------------------------------------------------- the canvas */
+body.va .va-stage { position: fixed; inset: 0; z-index: 0; background: transparent; border: 0; display: block; }
+body.va .va-stage > .wb { position: absolute; inset: 0; }
+body.va #va-leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+body.va #va-leaders line { stroke: #0067b8; stroke-width: 1; opacity: .28; }
+body.va #va-leaders circle { fill: #fff; stroke: #0067b8; stroke-width: 1.2; opacity: .55; }
+body.va #va-leaders .hot line { opacity: .85; stroke-width: 1.4; }
+body.va #va-leaders .hot circle { opacity: 1; stroke-width: 2; }
+body.va #cutaway { top: calc(var(--topH) + 8px); right: calc(var(--rw) + var(--edge) * 2); left: auto; transform: none; font-size: 13px; z-index: 3; }
+body.va #cutaway button { font-size: 13px; }
+body.va #force-tip { font-size: 13px; }
+body.va .ov-label { font-size: 13px; }
+
+/* ---------------------------------------------------------------- top: no bar, the items float */
+body.va .va-top { position: fixed; left: var(--edge); right: var(--edge); top: 0; height: var(--topH); z-index: 10;
+  display: flex; align-items: center; gap: 24px; pointer-events: none; }
+body.va .va-top > * { pointer-events: auto; }
+body.va .va-id { display: flex; align-items: baseline; gap: 10px; }
+body.va .va-name { font-size: 20px; font-weight: 700; letter-spacing: .04em; cursor: help; }
+body.va .va-build select { font: 13px "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--pan); border: 1px solid var(--hair);
+  border-radius: 3px; padding: 3px 6px; max-width: 220px; }
+body.va .seg { border: 1px solid var(--hair); border-radius: 3px; background: var(--pan); display: inline-flex; }
+body.va .seg button, body.va .va-ib, body.va .tl-controls button, body.va #shot-bar .sb-group button {
+  font: 13px "Segoe UI", system-ui, sans-serif; color: var(--ink); background: transparent; border: 0; padding: 5px 11px; cursor: pointer; border-radius: 0; }
+body.va .seg button + button { border-left: 1px solid var(--hair); }
+body.va .seg button:hover, body.va .va-ib:hover, body.va .tl-controls button:hover { background: rgba(0,103,184,.08); }
+body.va .seg button.on, body.va .va-ib.on { background: rgba(0,103,184,.12); color: #00315c; box-shadow: inset 0 -2px 0 var(--acc); }
+body.va .va-ib { border: 1px solid var(--hair); border-radius: 3px; background: var(--pan); }
+body.va .va-btns { display: flex; gap: 8px; margin-left: 0; }
+
+/* the five headline numbers: big value, small unit, no boxes; click opens the panel behind each */
+body.va .va-head { margin-left: auto; border: 0; display: flex; gap: 22px; background: none; }
+body.va .va-head .hl { border: 0; padding: 0; display: grid; grid-template-columns: auto auto; column-gap: 5px; align-items: baseline; cursor: pointer; }
+body.va .va-head .hl .k { grid-column: 1 / -1; font-size: 13px; color: var(--mut); white-space: nowrap; }
+body.va .va-head .hl .v { font: 600 26px/1.05 var(--mono); }
+body.va .va-head .hl .v small { font-size: 15px; color: var(--mut); font-weight: 400; }
+body.va .va-head .hl .u { font-size: 13px; color: var(--mut); white-space: nowrap; }
+body.va .va-head .hl:hover .v { color: var(--acc); }
+
+/* More: a quiet popover */
+body.va .va-pop { position: fixed; right: var(--edge); top: var(--topH); z-index: 30; width: 560px; max-height: calc(100vh - var(--topH) - var(--tlH) - 24px);
+  overflow: auto; background: var(--pan2); border: 1px solid var(--hair); border-radius: 3px; padding: 8px 16px 12px; }
+body.va .va-pg { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--hair); }
+body.va .va-pg:last-child { border-bottom: 0; }
+body.va .va-pk { color: var(--mut); }
+body.va .va-pop .psel { display: inline; }
+body.va .va-pop select { font: 13px "Segoe UI", system-ui, sans-serif; }
+body.va .va-badges { display: flex; flex-wrap: wrap; gap: 4px; overflow: visible; }
+body.va .va-badges .badge { font-size: 13px; max-width: 100%; white-space: normal; }
+body.va .va-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+body.va .va-lk { font: 13px "Segoe UI", system-ui, sans-serif; background: none; border: 0; padding: 0; color: var(--acc); cursor: pointer; }
+body.va .follow { font-size: 13px; }
+
+/* ---------------------------------------------------------------- floating panels */
+body.va .va-rail { position: fixed; top: calc(var(--topH) + 4px); bottom: calc(var(--tlH) + 16px); z-index: 5; display: flex; flex-direction: column; gap: var(--gap); }
+body.va .va-left { left: var(--edge); width: var(--lw); }
+body.va .va-right { right: var(--edge); width: var(--rw); }
+body.va .va-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); flex: 1.05 1 0; min-height: 0; }
+body.va .va-p { background: var(--pan); border: 1px solid var(--hair); border-radius: 3px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+body.va .va-left > .va-p { flex: 1 1 0; }
+body.va .va-left > .va-tall { flex: 1.6 1 0; }
+body.va .va-right > .va-p { flex: 1 1 0; }
+body.va .va-p > .wt { background: none; border: 0; padding: 6px 10px 0; font: 600 13px "Segoe UI", system-ui, sans-serif; color: var(--ink);
+  display: flex; align-items: baseline; gap: 8px; cursor: zoom-in; user-select: none; white-space: nowrap; }
+body.va .va-p > .wt .ws-src { font-weight: 400; font-size: 13px; color: var(--mut); margin: 0; opacity: 0; transition: opacity .15s; overflow: hidden; text-overflow: ellipsis; }
+body.va .va-p:hover > .wt .ws-src, body.va .va-p.va-focused > .wt .ws-src { opacity: 1; }
+body.va .va-p > .wt .va-x { margin-left: auto; font-weight: 400; color: var(--mut); border: 0; background: none; cursor: pointer; font-size: 13px; padding: 0 2px; }
+body.va .va-p:hover { border-color: rgba(0,103,184,.35); }
+body.va .va-p > .wb { flex: 1; min-height: 0; position: relative; }
+
+/* focus: one panel opens large on its own side; the 3D re-centres in what is left; the opposite rail stays */
+body.va.va-focus-l .va-left .va-p:not(.va-focused), body.va.va-focus-l .va-pair:not(:has(.va-focused)),
+body.va.va-focus-r .va-right .va-p:not(.va-focused) { display: none; }
+body.va.va-focus .va-pair:has(.va-focused) { display: block; flex: 1 1 0; }
+body.va.va-focus .va-pair .va-focused { height: 100%; }
+body.va .va-p.va-focused { flex: 1 1 0; background: var(--pan2); border-color: rgba(0,103,184,.45); }
+body.va .va-p.va-focused > .wt { cursor: zoom-out; font-size: 15px; padding: 8px 12px 0; }
+body.va.va-focus-l { --lw: min(940px, 50vw); }
+body.va.va-focus-r { --rw: min(900px, 48vw); }
+
+/* panels on demand (energy split, validation) */
+body.va .va-modal { position: fixed; z-index: 20; left: calc(var(--lw) + var(--edge) * 2); right: calc(var(--rw) + var(--edge) * 2);
+  top: calc(var(--topH) + 8px); max-height: calc(100vh - var(--topH) - var(--tlH) - 40px); overflow: auto; background: var(--pan2); padding-bottom: 8px; }
+body.va .va-modal[hidden] { display: none; }
+body.va .va-modal .wshead:first-child { background: none; border: 0; padding: 8px 12px 4px; font: 600 15px "Segoe UI", system-ui, sans-serif; white-space: normal; }
+body.va .va-modal .wshead .muted { font-weight: 400; font-size: 13px; }
+body.va .va-modal > *:not(.wshead) { margin-left: 12px; margin-right: 12px; }
+body.va .va-modal .etab, body.va .va-modal .xtab, body.va .va-modal .mtab { font-size: 13px; }
+body.va .va-modal .xtab th, body.va .va-modal .mtab th, body.va .va-modal .escale, body.va .va-modal .xnote, body.va .va-modal .mst,
+body.va .va-modal .wsst, body.va .va-modal .wsprov, body.va .va-modal .mtab .open, body.va .va-modal .wshead.sub0 { font-size: 13px; }
+body.va .va-modal .ebar { height: 16px; }
+body.va .va-close { position: sticky; top: 0; float: right; margin: 6px 8px 0 0; font: 13px "Segoe UI", system-ui, sans-serif; background: none; border: 0; color: var(--mut); cursor: pointer; z-index: 1; }
+
+/* ---------------------------------------------------------------- quiet overlays of the 3D view */
+body.va .va-contour { position: fixed; z-index: 4; left: calc(var(--lw) + var(--edge) * 2); top: calc(var(--topH) + 8px); background: none; border: 0; padding: 0; font-size: 13px; }
+body.va .va-contour .ct { font-size: 13px; font-weight: 600; }
+body.va .va-contour .cbands i { width: 12px; height: 12px; }
+body.va .va-contour .cticks { font-size: 13px; margin: -7px 0; }
+body.va .va-contour .cbar { grid-template-columns: 14px auto; }
+body.va .va-contour .cx, body.va .va-contour .cmax { font-size: 13px; }
+body.va .va-contour .cmax { max-width: 280px; }
+
+body.va .va-ro { position: fixed; z-index: 4; left: calc(var(--lw) + var(--edge) * 2); right: calc(var(--rw) + var(--edge) * 2); bottom: calc(var(--tlH) + 16px);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px; background: none; border: 0; pointer-events: auto; }
+body.va .va-ro .ro { border: 0; padding: 0; min-width: 0; cursor: default; }
+body.va .va-ro .ro .k { font-size: 13px; color: var(--mut); }
+body.va .va-ro .ro .v { font: 600 20px/1.15 var(--mono); border-left: 3px solid var(--c, transparent); padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.va .va-ro .ro .u { font-size: 13px; color: var(--mut); padding-left: 9px; }
+body.va .va-ro .ro.ph .v { font: 600 20px/1.15 "Segoe UI", system-ui, sans-serif; border-left: 0; padding-left: 0; }
+body.va .va-ro .ro.ph .u { padding-left: 0; }
+body.va .va-ro .ro.none .v { color: #a4abb4; font-weight: 400; }
+body.va .va-ro .ro.held .v { color: #4b535d; font-weight: 400; }
+body.va.va-focus .va-ro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body.va .va-ro .ro.ph .v { font-size: 18px; }
+@media (max-width: 1500px) { body.va .va-ro { grid-template-columns: repeat(4, minmax(0, 1fr)); } body.va .va-ro .ro:nth-child(n+9) { display: none; } }
+
+/* drawers (parts tree, inspector) */
+body.va .va-drawer { position: fixed; top: calc(var(--topH) + 4px); bottom: calc(var(--tlH) + 16px); width: 340px; z-index: 25; background: var(--pan2);
+  border: 1px solid var(--hair); border-radius: 3px; padding: 4px 12px; overflow: auto; font-size: 13px; }
+body.va #drawer-left { left: var(--edge); }
+body.va #drawer-right { right: var(--edge); }
+body.va .va-drawer h2 { font-size: 13px; font-weight: 600; color: var(--mut); text-transform: none; letter-spacing: 0; }
+body.va .va-drawer * { font-size: 13px; }
+
+/* ---------------------------------------------------------------- the one slim timeline */
+body.va .va-tl { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; display: block; padding: 0 var(--edge) 6px; background: var(--pan2); border-top: 1px solid var(--hair); }
+body.va .va-tl .ws-tl-row { display: grid; grid-template-columns: 236px minmax(0, 1fr) 92px; align-items: center; height: var(--tlH); gap: 0; }
+body.va .tl-controls { gap: 4px; }
+body.va .tl-controls button { border: 1px solid var(--hair); border-radius: 3px; background: #fff; }
+body.va #tl-play { min-width: 58px; font-weight: 600; }
+body.va .tl-controls select { font: 13px "Segoe UI", system-ui, sans-serif; background: #fff; color: var(--ink); border: 1px solid var(--hair); }
+body.va .tl-loop { font-size: 13px; }
+body.va .tl-track { height: 36px; margin: 0 12px 0 46px; }
+body.va .band { font-size: 13px; background: rgba(244,246,248,.9); }
+/* the track stays one quiet row: sample counts and event names show while the pointer is on it */
+body.va .band small, body.va .ev-mark span { display: none; }
+body.va .tl-track:hover .band small, body.va .tl-track:hover .ev-mark span { display: block; font-size: 13px; }
+body.va .tl-track:hover .ev-mark span { background: rgba(255,255,255,.95); }
+body.va .nosim-seg { font-size: 13px; align-items: center; }
+body.va .ev-mark { height: 40px; top: -4px; }
+body.va .ws-shot-toggle { display: inline-block; justify-self: end; }
+
+body.va .va-tray { display: none; position: absolute; left: 0; right: 0; bottom: 100%; background: var(--pan2); border-top: 1px solid var(--hair); padding: 8px var(--edge) 8px; }
+body.va.shot-open .va-tray { display: block; }
+body.va .va-tray .ws-strip-row { padding-left: 236px; padding-right: 104px; }
+body.va .va-tray .ws-shot-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding-top: 8px; font-size: 13px; }
+body.va #shot-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; }
+body.va #shot-bar select, body.va #shot-bar output { font: 13px "Segoe UI", system-ui, sans-serif; }
+body.va #shot-bar .sb-group { border: 1px solid var(--hair); border-radius: 3px; background: #fff; }
+body.va #shot-bar .sb-group button + button { border-left: 1px solid var(--hair); }
+body.va #tl-chips button { font-size: 13px; border-radius: 3px; padding: 2px 9px; }
+body.va .ws-raw, body.va .ws-raw summary { font-size: 13px; }
+body.va .refs button { font-size: 13px; }
+
+/* the phone tabs live only on a phone */
+body.va .va-tabs { display: none; }
+
+/* 3D only */
+body.va.va-bare .va-rail, body.va.va-bare .va-ro, body.va.va-bare #va-leaders { display: none; }
+body.va.va-bare { --lw: 0px; --rw: 0px; }
+
+/* ---------------------------------------------------------------- presentation and record (?present, ?record) */
+body.va.present .va-btns, body.va.present .va-cams, body.va.present .va-build, body.va.present .tl-controls,
+body.va.present .ws-shot-toggle, body.va.present .va-tray { display: none !important; }
+body.va.present .va-tl .ws-tl-row { grid-template-columns: minmax(0, 1fr); }
+body.va.present-169 #w-link, body.va.present-169 #w-cam, body.va.present-169 #w-hand, body.va.present-169 #w-strain { display: none; }
+body.va.present-trigger { --lw: min(880px, 46vw); }
+body.va.present-trigger .va-left .va-p:not(#w-sec), body.va.present-trigger .va-pair { display: none; }
+body.va.present-trigger .va-right .va-p:not(#w-latch) { display: none; }
+body.va.present-shot .va-left { display: none; }
+body.va.present-shot { --lw: 0px; --rw: min(760px, 42vw); }
+body.va.present-shot .va-right .va-p:not(#w-shot):not(#w-v) { display: none; }
+body.va.present-shot #ws-energy { display: flex; left: var(--edge); right: auto; width: 640px; top: auto; bottom: calc(var(--tlH) + 120px); }
+body.va.present-45 .va-right { display: none; }
+body.va.present-45 { --rw: 0px; }
+body.va.present-45 .va-head .hl:nth-child(n+4) { display: none; }
+body.va.focus-matrix #ws-matrix { display: flex; }
+body.va .ws-caption { left: calc(var(--lw) + var(--edge) * 2); right: calc(var(--rw) + var(--edge) * 2); bottom: calc(var(--tlH) + 120px); }
+
+/* ---------------------------------------------------------------- phone (up to 767 px): the 3D on top, one group of panels below */
+@media (max-width: 767px) {
+  html.va-html, body.ws.va { height: auto; overflow: auto; }
+  body.ws.va { --topH: auto; --edge: 8px; --lw: 0px; --rw: 0px; display: block; padding-bottom: calc(var(--tlH) + 8px); }
+  body.va .va-top { position: relative; height: auto; flex-wrap: wrap; gap: 8px; padding: 8px 0 6px; left: 0; right: 0; margin: 0 8px; pointer-events: auto; }
+  body.va .va-id { flex: 1; }
+  body.va .va-top { gap: 6px; padding: 6px 0 4px; }
+  body.va .va-name { font-size: 18px; }
+  body.va .va-build select { max-width: 150px; }
+  body.va .va-cams { order: 3; width: 100%; overflow-x: auto; }
+  body.va .va-cams button { flex: 1; padding: 6px 2px; }
+  body.va .va-btns { gap: 6px; }
+  body.va .va-ib { padding: 6px 8px; }
+  body.va .va-head { order: 4; width: 100%; margin: 0; gap: 0; display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 6px; }
+  body.va .va-head .hl .v { font-size: 20px; }
+  body.va .va-head .hl .k { font-size: 13px; }
+  body.va .va-head .hl:nth-child(4), body.va .va-head .hl:nth-child(5) { display: none; }
+  body.va .va-head .hl .u { display: none; }
+  body.va #w-view.va-stage { position: relative; height: 36vh; min-height: 250px; inset: auto; }
+  body.ws.va { display: flex; flex-direction: column; }
+  body.va .va-top { order: 1; } body.va .va-stage { order: 2; } body.va .va-ro { order: 3; } body.va .va-tabs { order: 4; }
+  body.va .va-rail, body.va .va-modal { order: 5; }
+  body.va .va-contour { position: absolute; top: 8px; left: 8px; transform: scale(.62); transform-origin: top left; }
+  body.va .va-contour .cmax { display: none; }
+  body.va .va-ro { position: static; display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 6px 8px; gap: 14px; scrollbar-width: none; }
+  body.va .va-ro .ro { flex: 0 0 auto; }
+  body.va .va-ro .ro:nth-child(n+9) { display: block; }
+  body.va .va-ro .ro .v { font-size: 18px; }
+  body.va .va-ro .ro .u { display: none; }
+  body.va .va-tabs { display: flex; position: sticky; top: 0; z-index: 9; background: var(--pan2); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  body.va .va-tabs button { flex: 1; font: 13px "Segoe UI", system-ui, sans-serif; padding: 10px 2px; border: 0; background: none; color: var(--ink); }
+  body.va .va-tabs button.on { box-shadow: inset 0 -2px 0 var(--acc); font-weight: 600; }
+  body.va .va-rail, body.va .va-modal { position: static; width: auto; display: none; padding: 8px; max-height: none; }
+  body.va.tab-sec .va-left, body.va.tab-curves .va-right { display: flex; }
+  body.va.tab-energy #ws-energy, body.va.tab-matrix #ws-matrix { display: flex; margin: 8px; }
+  body.va .va-rail .va-p { flex: none; height: 270px; }
+  body.va .va-left > .va-tall { height: 340px; }
+  body.va .va-pair { display: block; flex: none; }
+  body.va .va-pair .va-p { height: 250px; margin-bottom: 8px; }
+  body.va .va-right .va-p { height: 200px; }
+  body.va .va-p > .wt .ws-src { opacity: 1; }
+  body.va .va-ro .ro .k { white-space: nowrap; }
+  body.va .va-modal .mtab { table-layout: auto; }
+  body.va .va-modal { overflow-x: auto; }
+  body.va #va-leaders { display: none; }
+  body.va .va-tl { position: fixed; padding: 0 8px 4px; }
+  body.va .va-tl .ws-tl-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  body.va .tl-controls #tl-speed, body.va .tl-controls .tl-loop, body.va .tl-controls #tl-prev, body.va .tl-controls #tl-next { display: none; }
+  body.va .tl-track { margin: 0 8px; }
+  body.va .band, body.va .nosim-seg { font-size: 0; }
+  body.va .ev-mark { display: none; }
+  body.va .va-tray { max-height: 55vh; overflow: auto; }
+  body.va .va-tray .ws-strip-row { display: none; }
+  body.va .va-pop { left: 8px; right: 8px; width: auto; top: 56px; }
+  body.va .va-pg { grid-template-columns: 1fr; gap: 4px; }
+  body.va .va-drawer { left: 8px !important; right: 8px !important; width: auto; top: 56px; }
+  body.va.va-focus .va-p.va-focused { position: fixed; inset: 0; z-index: 40; height: auto !important; border-radius: 0; }
+  body.va.va-focus .va-rail .va-p:not(.va-focused) { display: flex; }
+  body.va.va-focus .va-pair:not(:has(.va-focused)) { display: block; }
+  body.va #cutaway { left: 8px; right: auto; top: 8px; white-space: normal; }
+}
