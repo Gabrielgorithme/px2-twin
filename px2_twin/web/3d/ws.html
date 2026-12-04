@@ -37,6 +37,14 @@
         <button type="button" data-view="side">Side</button>
         <button type="button" id="btn-fit-sel">Fit</button>
       </div>
+      <div class="seg" role="group" aria-label="Camera presets" id="cam-presets">
+        <button type="button" data-cam="hero">Hero</button>
+        <button type="button" data-cam="side">Side</button>
+        <button type="button" data-cam="top">Top</button>
+        <button type="button" data-cam="trigger" title="cut-away close-up on the latch: right-side parts in front hidden">Trigger</button>
+        <button type="button" data-cam="cam">Cam</button>
+      </div>
+      <label class="follow" title="the camera rides with the bolt during the shot (orbit and zoom still work)"><input type="checkbox" id="follow-bolt"> follow bolt</label>
     </div>
     <div class="tcap">View</div>
   </div>
@@ -86,6 +94,8 @@
         <div id="labels"></div>
         <div id="checks-panel" class="floating"></div>
         <div id="force-tip" hidden></div>
+        <div id="cutaway" hidden></div>
+        <div id="load-card" hidden></div>
         <div id="hud" class="floating"><div id="shot-clock" class="clock"></div><div id="hud-body"></div></div>
         <div class="ws-contour" id="ws-contour"></div>
         <div class="ws-caption" id="ws-caption" hidden></div>
@@ -153,6 +163,7 @@
     <details class="ws-raw"><summary>raw sample</summary><div id="tl-readout"></div><div id="anim-status" class="muted"></div></details>
   </div>
 </footer>
+<div id="scrim" hidden></div>
 <pre id="selftest" hidden></pre>
 
 <script type="module" src="/web/3d/viewer.js"></script>

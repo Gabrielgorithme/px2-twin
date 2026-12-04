@@ -281,3 +281,12 @@ body.ws.record .ws-raw, body.ws.record #tl-chips { display: none; }
   .win-energy, .win-matrix { height: auto !important; }
 }
 .ws-shot-toggle { display: none; }
+
+/* TWIN-11 controls on the workstation: cut-away chip, first-load card, follow bolt (light style) */
+body.ws #cutaway { top: 8px; bottom: auto; background: #fff; color: var(--fg); border: 1px solid var(--line); border-left: 3px solid #b8860b;
+  border-radius: 0; padding: 3px 8px; }
+body.ws #cutaway button { color: var(--fg); border: 1px solid var(--line); border-radius: 0; background: #f4f6f8; }
+body.ws #load-card { background: rgba(244,246,248,.85); }
+body.ws #load-card .lc-card { border-radius: 0; box-shadow: none; }
+body.ws .follow { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; }
+body.ws.record #cutaway { display: none; }

@@ -301,7 +301,8 @@ function trigLayers() {
   for (const k of ["trigger", "sear", "nut"]) {
     for (const node of pm[k]?.nodes || []) {
       const p = S.byNode[node];
-      if (!p || !p.info?.bbox_B || /^M3x/.test(p.product)) continue;
+      // the plates the section draws, and the sear roller; hardware (screws, needles, dowels, springs) stays out
+      if (!p || !p.info?.bbox_B || !/^(Trigger(Left|Right)|Sear|SearRoller|NutV2?)$/.test(p.product)) continue;
       const b = p.info.bbox_B;
       out.push({ part: k, label: p.product, y0: b[0][1], y1: b[1][1] });
     }

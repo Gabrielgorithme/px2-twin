@@ -24,8 +24,8 @@ export class Record {
       [4, 15, draw[0], draw[1], "hero", "draw"],
       [15, 19, latch[0], stow ? stow[1] : latch[1], "hero", "latch"],
       [19, 22, stow ? stow[1] : latch[1], pull[0], "trigger", "push"],
-      [22, 27, pull[0], rel[1], "trigger", "pull"],
-      [27, 36, launch[0], after[1], "shot", "shot"],
+      [22, 27, pull[0], pull[1], "trigger", "pull"],
+      [27, 36, rel[0], after[1], "shot", "shot"],
       [36, 45, after[1], after[1], "shot", "matrix"],
     ];
     this.T = 45;
@@ -35,7 +35,7 @@ export class Record {
   // camera poses: the TWIN-11 presets when the viewer has them (hero, trigger cut-away), otherwise fixed framings
   cameraPoses() {
     const V = this.V;
-    const rig = V.cameraRig || V.S?.rig || null;
+    const rig = V.rig || V.cameraRig || V.S?.rig || null;
     const get = (name, fb) => {
       try {
         if (rig && rig.poseOf) {
@@ -91,7 +91,8 @@ export class Record {
     const sh = this.shots[k < 0 ? this.shots.length - 1 : k];
     const [t0, t1, u0, u1, cam, key] = sh;
     const f = Math.max(0, Math.min(1, (t - t0) / (t1 - t0)));
-    const sec = key === "pull";
+    // with the viewer's cut-away the pull starts on the 3D close-up and finishes in the section; without it, in the section
+    const sec = key === "pull" && (!V.setCameraPreset || f > 0.5);
     if (sec !== !!this.secOn) {
       this.secOn = sec;
       document.body.classList.toggle("focus-sec", sec);
