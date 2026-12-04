@@ -1,0 +1,50 @@
+{
+ "version": "2026-12-04_TWIN-13_export",
+ "task": "TWIN-13",
+ "date": "2026-12-04",
+ "frame": "B",
+ "units": "mm",
+ "provenance": "measured from CAD (SolidWorks 2025 API, PX2.SLDASM Load configuration, opened read-only from disk, closed without saving)",
+ "purpose": "frame-check reference for tools/mesh_pipeline.py --snapshot on STEP/PX2_2026-12-04.STEP. Not a full CadSnapshot: the sims keep their own snapshot (2026-11-29_baseline for cad_baseline and p2_pick).",
+ "load_pose": {
+  "axle_B": [
+   -65.0866,
+   84.963
+  ],
+  "axle_z_B": 23.317,
+  "source": "A. Cam-1/6X25-1 cylinder axis (r 3.0): origin (-65.08656, 84.96299, 35.81721) mm, axis (0, 0, -1); dowel 25 long, so its centre z = 35.817 - 12.5"
+ },
+ "mirror_axle_B": [
+  -65.0866,
+  -84.963
+ ],
+ "mirror_axle_source": "MirrorA. Cam-3/Mirror6X25-1 cylinder axis, same z",
+ "left_cam_transform": {
+  "rows_R_then_T_m": [
+   -0.9955759815407397,
+   0.09395991153785563,
+   -1.7293993663023422e-06,
+   -0.09395991153771381,
+   -0.9955759815422418,
+   -1.6321628092730354e-07,
+   -1.7370842589024528e-06,
+   2.383516982006136e-15,
+   0.9999999999984912,
+   -0.0650865418253136,
+   0.08496299343548781,
+   0.023317207290825388
+  ],
+  "note": "A. Cam-1/LeftCam-1 Transform2.ArrayData[:12] (row-vector convention, metres), for reference"
+ },
+ "agrees_with": {
+  "CAD-A2 Load axle_B_from_CAD": [
+   -65.0865,
+   84.963
+  ],
+  "CAD-A2 Load axle_B_pick_simulated": [
+   -65.0811,
+   84.9657
+  ],
+  "file": "data/cad_snapshots/2026-12-03_CAD-A2_limbs.json poses.Load"
+ }
+}

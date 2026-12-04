@@ -793,6 +793,26 @@
    "audit_model": "claude-sonnet-5-5"
   },
   {
+   "id": "CAD-SYNC",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "TWIN-13",
+    "CAD-STR",
+    "SLIDE-CHK"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_partmap.py tests/test_drift.py px2_twin/web/3d",
+   "title": "One command to bring a SolidWorks change into the twin, two modes: cosmetic (export + mesh, refuses if a sim input changed) and sim (re-validates the named parts from a dependency registry)",
+   "spec": "run2/specs/CAD-SYNC.md; docs/cad/TWIN-13_export.md; docs/handoffs/TWIN-13.md; tools/drift.py; tools/mesh_pipeline.py; tools/twin_partmap.py; docs/tens_root/ and docs/handoffs/TENS-ROOT2.md; DESIGN_LOCK sections 0 and 6.",
+   "acceptance": [
+    "python -m tools.cad_sync cosmetic: export, mesh set, part map and viewer checks scripted; refuses with a plain message when a part's mass changes > 1 % or a drift-read value leaves its tolerance.",
+    "data/cad_sim_deps.json covers every CAD part a sim or check uses, with its re-validation recipe or 'needs a task'.",
+    "python -m tools.cad_sync sim Tensioner reproduces TENS-ROOT2's margins on today's geometry within the FE convergence; verdict table printed.",
+    "CAD read-only (file list identical), tests for the guard and the registry, docs/cad/CAD_SYNC.md how-to for Gabriel; handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-EDITS",
    "tier": 1,
    "mode": "manual",
@@ -803,7 +823,8 @@
     "CAD-C",
     "CAD-D4",
     "CAD-D5",
-    "CAD-SAFE"
+    "CAD-SAFE",
+    "CAD-SYNC"
    ],
    "tests": "",
    "title": "Gabriel's two manual SolidWorks edits (then: run2.py done GAB-EDITS)",
@@ -886,7 +907,7 @@
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: machinable internal corners on the sliders and plates (plate parts only, low priority, before CAD-Z)",
-   "spec": "run2/specs/CAD-R.md. Then: docs/cad/CAD-S.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6.",
+   "spec": "run2/specs/CAD-R.md. Then: docs/cad/CAD-S.md; docs/cad/sketch_method/METHOD.md; DESIGN_LOCK section 6. Also: set the iglidur sliders' material to iglidur W300 (Gabriel 12-04; today 'iglidur G' in the custom DB), with W300's density from igus.",
    "acceptance": [
     "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each part, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
     "Every internal vertical corner of the in-scope plate parts (sliders and plates only) has a radius (default R1.1 for a 2 mm end mill; R0.6 strict minimum, only where the geometry needs it), in the sketch or as a Fillet feature, on features built from clean sketches: any stacked feature that split a corner is folded into its original sketch first. Corners you are unsure about are listed, not edited.",
@@ -1202,6 +1223,24 @@
     "Cycle contract changes additive (1.2.x); existing consumers and tests pass.",
     "Nothing marked validated; the audit register matches docs/established honestly.",
     "docs/handoffs/TWIN-CHK.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "SLIDE-CHK",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-CHK"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py px2_twin/web/3d",
+   "title": "iglidur W300 sliders: per-slider flank pressure along the whole stroke on the drawn Ø5 rear pin, pv, cross-checked against Gabriel's slider bench page and slider_beam",
+   "spec": "run2/specs/SLIDE-CHK.md; docs/reference/PX2_Slider_and_Lever_Bench.html; docs/handoffs/CAD-C.md; the carriage_statics and slider_beam sims and their handoffs; DESIGN_LOCK sections 0, 4 and 6.",
+   "acceptance": [
+    "Per-slider flank pressure for all 8 sliders at every draw sample in the cycle payload (additive), on the CAD's Ø5 / 6.2 rear pin.",
+    "pv against W300's igus limit with its source, or plainly marked assumed where the speed isn't modelled.",
+    "Cross-check table: twin vs the bench page's engine and vs slider_beam at full draw, with differences.",
+    "docs/handoffs/SLIDE-CHK.md with ## Decisions; the CAD material change (iglidur G -> W300) listed for CAD-R."
    ]
   },
   {
