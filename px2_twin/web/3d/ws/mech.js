@@ -120,7 +120,7 @@ export class CarriageSection extends Section2D {
     const cs = (c, lab) => (c ? `${lab} ${c.status} ${fmt(c.value, 1)}/${fmt(c.limit, 0)}` : "");
     this.footer([
       `${SL.mode === "per-slider" ? "per slider (payload)" : "per pin, uniform x1.1 (carriage_statics)"} · draw ${typeof sc(s, "draw_mm") === "number" ? fmt(sc(s, "draw_mm"), 1) : "—"} mm · arrows ${S} mm/N`,
-      `whole stroke: ${[cs(run, "draw"), cs(stop, "to rear stop")].filter(Boolean).join(" · ") || "no check"} MPa · iglidur W300 · ${SO ? `sliders: CAD cut (${SO.mesh}), rear Ø${fmt(SO.sliders?.rear_pin?.bore_d_mm, 1)} as built; p: carriage_statics (Ø3 rear model)` : "sliders: preset flat x across flats (no CAD cut)"}`,
+      `whole stroke: ${[cs(run, "draw"), cs(stop, "to rear stop")].filter(Boolean).join(" · ") || "no check"} MPa · W300 · ${SO ? `sliders: CAD cut, rear Ø${fmt(SO.sliders?.rear_pin?.bore_d_mm, 0)} as built (p: Ø3 model)` : "sliders: preset sizes (no CAD cut)"}`,
     ]);
   }
 }

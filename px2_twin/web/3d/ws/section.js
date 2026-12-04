@@ -115,14 +115,14 @@ export class TriggerSection extends Section2D {
     const holder = s.string_holder && typeof s.string_holder === "object" ? s.string_holder.value : s.string_holder;
     const fing = s.scalars?.trigger_finger_force_N?.value;
     this.footer([
-      `nut ${ang("nut")}  sear ${ang("sear")}  trigger ${ang("trigger")}  string held by ${holder ?? "—"}${car ? `  carriage x ${fmt(car.x, 1)} mm` : ""}`,
+      `nut ${ang("nut")}  sear ${ang("sear")}  trigger ${ang("trigger")}  string held by ${holder ?? "—"}${car ? `  carriage x ${fmt(car.x, 1)} mm${car.p !== null ? `, rear slider ${fmt(car.p, 1)} MPa${car.held ? " held" : ""}` : ""}` : ""}`,
       `finger ${typeof fing === "number" ? `${fmt(fing, 1)} N (value only)` : "—"}  arrows ${FORCE_MM_PER_N} mm/N  grid 5 mm  string Ø${fmt(this.stringDia, 1)}${this.str?.placeholder ? " placeholder" : ""}${car ? "  carriage dashed: behind the cut (|y| 3.2-10)" : ""}`,
     ]);
     if (this.layers && this.layers.length) this.drawLayers(stackW);
   }
 
   // TWIN-UI2: the carriage behind the latch, at the sample's carriage pose (frame C points of the build, the rear
-  // slider's CAD oblong along the rear slot). Returns {x} of the rear pin when drawn, else null.
+  // slider's CAD oblong along the rear slot). Returns {x, p, held} of the rear pin and its slider when drawn, else null.
   drawCarriage(s) {
     const M = this.M, pose = s.poses?.carriage;
     if (!M?.carriage || !pose) return null;
@@ -160,8 +160,7 @@ export class TriggerSection extends Section2D {
       this.circle(cx, cz, ps.dowel_d_mm / 2, { fill: K.steel, stroke: K.ink });
       this.text("closer rod", this.X(cx) + 6, this.Y(cz) - 5, { font: SANS_S });
     }
-    this.text(`carriage${p2 !== null ? ` · rear slider p ${fmt(p2, 1)} MPa${sc.basis === "held" ? " held" : ""}` : ""}`, this.X(xR) - 8, this.Y(zR - hwR) + 22, { col: K.ink, font: SANS_S, align: "right" });
-    return { x: xR };
+    return { x: xR, p: p2, held: sc?.basis === "held" };
   }
 
   // layer stack (y), from the CAD mesh: which part sits in which plane
