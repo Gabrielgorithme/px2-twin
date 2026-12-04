@@ -1,0 +1,275 @@
+"""TWIN-6: the twin service behind /api/twin/* (docs/handoffs/TWIN-6.md, TWIN-PLAN section 7).
+
+One shot setting = (build, bolt mass or dry fire, string EA, sample count). The answer is the cycle timeline of the
+build's cached ``run_build`` result with the launch and after_shot phases of that shot, plus the shot row, the build
+definition and its notes, and where the answer came from (cache hit or computed, seconds).
+
+No physics here (TWIN-PLAN 3.2 rule 1). Per build the service holds:
+- the ``TwinResult`` of ``run_build`` (disk cache of TWIN-1, scratch/twin_cache/);
+- the shot's static family, built once by ``shot_dynamics.sim.family_setup`` with the inputs ``run_build`` gave the
+  sim, and its ``Fields`` per EA (the stretch table is built once and reused).
+A shot setting is then:
+- the build's own shot_dynamics output, untouched, when the run already holds that timeline (its EA and its
+  timeline bolt, or its dry fire): the answer is exactly ``CycleModel.from_result(run_build(...))``;
+- otherwise ``shot_dynamics.sim.rerun_shot`` (``simulate`` on the cached fields, one bolt, the dry fire per EA once),
+  put in place of the run's shot_dynamics output; the loading phases are the run's, unchanged.
+The cycle timeline is always ``CycleModel(...).timeline(n)`` (the adapter). Answers are cached in memory and on disk
+(scratch/twin_cache/answers/), keyed by the build's run_build cache key and the request. Solves are serialised by
+one lock; a cached answer is read without it.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import threading
+import time
+from pathlib import Path
+from typing import Any
+
+from px2_twin.twin.build import CACHE_DIR, _v, build_design, cache_key, cam_polylines, list_builds, load_definition, run_build
+
+SERVICE_VERSION = "1.0.0"  # TWIN-6
+DEFAULT_BUILD = "p2_pick"
+BOLT_GR_MIN, BOLT_GR_MAX = 100, 600  # TWIN-PLAN 7 TWIN-6: 100 to 600 gr, step 1 gr
+EA_KN_ALLOWED = (75.0, 300.0, 1200.0)  # BAL-04's string EA band (assumed): 75 / 300 (nominal) / 1200 kN
+ANSWER_DIR = CACHE_DIR / "answers"
+
+
+class NotReady(Exception):
+    """The build is still warming; ``progress`` says how far."""
+
+    def __init__(self, build: str, progress: str) -> None:
+        super().__init__(progress)
+        self.build, self.progress = build, progress
+
+
+class _Build:
+    """What one warmed build holds in memory."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+        self.defn: dict[str, Any] = {}
+        self.key = ""
+        self.res: Any = None
+        self.cad: Any = None
+        self.setup: Any = None
+        self.engine: Any = None
+        self.fields: dict[float, Any] = {}
+        self.dry: dict[float, Any] = {}  # dry-fire ShotResult per EA (N)
+        self.validation: dict[str, Any] | None = None
+
+
+def validate_request(bolt_gr: float | None, dry_fire: bool, ea_kN: float | None, defn: dict[str, Any]) -> tuple[float | None, float]:
+    """(bolt_gr or None for the dry fire, ea_kN) checked against the limits; ValueError otherwise."""
+    ea = float(_v(defn, "ea_kN")) if ea_kN is None else float(ea_kN)
+    if ea not in EA_KN_ALLOWED:
+        raise ValueError(f"ea_kN must be one of {EA_KN_ALLOWED} (BAL-04 band), got {ea_kN}")
+    if dry_fire:
+        return None, ea
+    if bolt_gr is None:
+        raise ValueError("bolt_gr is required unless dry_fire is true")
+    g = float(bolt_gr)
+    if not (BOLT_GR_MIN <= g <= BOLT_GR_MAX) or g != round(g):
+        raise ValueError(f"bolt_gr must be a whole number of grains from {BOLT_GR_MIN} to {BOLT_GR_MAX}, got {bolt_gr}")
+    return g, ea
+
+
+class TwinService:
+    """Builds, shot settings and their caches. One instance per server (``SERVICE``)."""
+
+    def __init__(self, answer_dir: Path = ANSWER_DIR, disk_cache: bool = True) -> None:
+        self.answer_dir = Path(answer_dir)
+        self.disk_cache = disk_cache
+        self._solve = threading.Lock()  # one solve at a time
+        self._state = threading.Lock()  # guards the dicts below
+        self._builds: dict[str, _Build] = {}
+        self._progress: dict[str, str] = {}
+        self._errors: dict[str, str] = {}
+        self._threads: dict[str, threading.Thread] = {}
+        self._answers: dict[str, str] = {}  # request key -> answer JSON without the "cache" field
+
+    # ---- builds ---------------------------------------------------------
+
+    def builds(self) -> dict[str, Any]:
+        out = []
+        for name in list_builds():
+            d = load_definition(name)
+            out.append({"name": name, "label": d.get("label"), "note": d.get("note"), "notes": list(d.get("notes", [])),
+                        "definition_file": f"data/twin/builds/{name}.json", "definition": d,
+                        "state": self.state(name), "progress": self._progress.get(name),
+                        "error": self._errors.get(name)})
+        return {"default": DEFAULT_BUILD, "builds": out,
+                "limits": {"bolt_gr": [BOLT_GR_MIN, BOLT_GR_MAX], "bolt_gr_step": 1, "ea_kN": list(EA_KN_ALLOWED)},
+                "service_version": SERVICE_VERSION}
+
+    def state(self, name: str) -> str:
+        if name in self._builds:
+            return "ready"
+        if name in self._errors:
+            return "error"
+        if name in self._threads and self._threads[name].is_alive():
+            return "warming"
+        return "cold"
+
+    def warm(self, name: str = DEFAULT_BUILD) -> _Build:
+        """Load the build (run_build, disk-cached) and its shot family; blocking. Idempotent."""
+        if name in self._builds:
+            return self._builds[name]
+        with self._solve:
+            if name in self._builds:
+                return self._builds[name]
+            from px2_twin.core.cad_import import load_snapshot
+            from px2_twin.core.engine import TwinEngine
+            from px2_twin.sims.shot_dynamics.sim import family_setup
+
+            t0 = time.perf_counter()
+            b = _Build(name)
+            b.defn = load_definition(name)
+            b.engine = TwinEngine()
+            b.cad = load_snapshot(_v(b.defn, "cad_snapshot"))
+            b.key = cache_key(name, b.defn, b.engine)
+            self._progress[name] = "1/3 running the build (run_build: about 70 s cold, a few s from its disk cache)"
+            b.res = run_build(name, engine=b.engine)
+            self._progress[name] = (f"2/3 building the shot's static family (about 25 s; build loaded in "
+                                    f"{time.perf_counter() - t0:.1f} s)")
+            # the inputs run_build gives shot_dynamics (build.py _run_uncached), so the family is the run's own
+            design = build_design(b.defn)
+            b.setup = family_setup(design, b.cad, float(_v(b.defn, "nock_kink_y")), float(_v(b.defn, "length_kink_y")),
+                                   None, cam_polylines(b.defn, design))
+            self._progress[name] = "3/3 string stretch table and validation"
+            self._fields(b, float(b.res.sims["shot_dynamics"]["ea_N"]))
+            b.validation = b.engine.validation(cad=b.cad).model_dump()
+            with self._state:
+                self._builds[name] = b
+                self._progress[name] = f"ready in {time.perf_counter() - t0:.1f} s"
+            return b
+
+    def warm_in_background(self, name: str = DEFAULT_BUILD) -> None:
+        with self._state:
+            if name in self._builds or (name in self._threads and self._threads[name].is_alive()):
+                return
+            self._errors.pop(name, None)
+            self._progress[name] = "0/3 queued"
+
+            def go() -> None:
+                try:
+                    self.warm(name)
+                except Exception as exc:  # reported by state()/builds(), the request gets a 500 with it
+                    self._errors[name] = f"{type(exc).__name__}: {exc}"
+
+            t = threading.Thread(target=go, name=f"twin-warm-{name}", daemon=True)
+            self._threads[name] = t
+            t.start()
+
+    def _ready(self, name: str) -> _Build:
+        if name not in list_builds():
+            raise FileNotFoundError(f"unknown build {name!r}; known: {list_builds()}")
+        if name in self._builds:
+            return self._builds[name]
+        if name in self._errors:
+            raise RuntimeError(f"build {name} failed to warm: {self._errors[name]}")
+        self.warm_in_background(name)
+        raise NotReady(name, self._progress.get(name, "warming"))
+
+    def _fields(self, b: _Build, ea_n: float) -> Any:
+        if ea_n not in b.fields:
+            b.fields[ea_n] = b.setup.fields(ea_n)
+        return b.fields[ea_n]
+
+    # ---- one shot setting -----------------------------------------------
+
+    def shot_output(self, name: str, bolt_gr: float | None, ea_kN: float) -> dict[str, Any]:
+        """The shot_dynamics output dict of this setting (see the module doc). Call under the solve lock."""
+        from px2_twin.sims.shot_dynamics.sim import rerun_shot
+
+        b = self._builds[name]
+        sd = b.res.sims["shot_dynamics"]
+        ea_n = ea_kN * 1e3
+        if ea_n == float(sd["ea_N"]) and (bolt_gr is None or bolt_gr == float(sd["timeline_bolt_gr"])):
+            return sd
+        f = self._fields(b, ea_n)
+        same_ea = ea_n == float(sd["ea_N"])  # then the run's own dry fire is that setting's: kept as it is
+        out, dry = rerun_shot(sd, f, bolt_gr, b.res.sims.get("shot_energy"), dry=b.dry.get(ea_n), with_dry=not same_ea)
+        if dry is not None:
+            b.dry[ea_n] = dry
+        return out
+
+    def cycle_model(self, name: str, bolt_gr: float | None, ea_kN: float) -> Any:
+        from px2_twin.core.cycle_adapters import CycleModel
+
+        b = self._builds[name]
+        sims = dict(b.res.sims)
+        sims["shot_dynamics"] = self.shot_output(name, bolt_gr, ea_kN)
+        res = b.res.model_copy(update={"sims": sims})
+        return CycleModel.from_result(res, cad=b.cad, engine=b.engine,
+                                      shot="dry_fire" if bolt_gr is None else "timeline")
+
+    def _request_key(self, b: _Build, bolt_gr: float | None, ea_kN: float, n: int | None, include_shapes: bool) -> str:
+        from px2_twin.sims.shot_dynamics.sim import SIM as SHOT_SIM
+        from px2_twin.core.cycle import CONTRACT_VERSION
+
+        req = {"service": SERVICE_VERSION, "build_key": b.key, "contract": CONTRACT_VERSION,
+               "shot_sim": SHOT_SIM.version, "bolt_gr": bolt_gr, "ea_kN": ea_kN, "n": n, "shapes": include_shapes}
+        return hashlib.sha256(json.dumps(req, sort_keys=True).encode("utf-8")).hexdigest()[:32]
+
+    def timeline(self, build: str = DEFAULT_BUILD, bolt_gr: float | None = None, dry_fire: bool = False,
+                 ea_kN: float | None = None, n: int | None = 241, include_shapes: bool = True) -> str:
+        """The answer as a JSON string. Raises NotReady while the build warms, ValueError on a bad request."""
+        t0 = time.perf_counter()
+        if build not in list_builds():
+            raise FileNotFoundError(f"unknown build {build!r}; known: {list_builds()}")
+        defn = load_definition(build)
+        if bolt_gr is None and not dry_fire:
+            from px2_twin.sims.shot_dynamics.sim import TIMELINE_BOLT_GR
+
+            bolt_gr = TIMELINE_BOLT_GR
+        g, ea = validate_request(bolt_gr, dry_fire, ea_kN, defn)
+        if n is not None:
+            n = max(2, int(n))
+        b = self._ready(build)
+        key = self._request_key(b, g, ea, n, include_shapes)
+        body, status = self._answers.get(key), "hit (memory)"
+        path = self.answer_dir / f"{build}_{key}.json"
+        if body is None and self.disk_cache and path.exists():
+            body, status = path.read_text(encoding="utf-8"), "hit (disk)"
+            self._answers[key] = body
+        if body is None:
+            with self._solve:
+                body = self._answers.get(key)
+                if body is None:
+                    body = self._compute(b, g, ea, n, include_shapes)
+                    self._answers[key] = body
+                    if self.disk_cache:
+                        self.answer_dir.mkdir(parents=True, exist_ok=True)
+                        tmp = path.with_suffix(".tmp")
+                        tmp.write_text(body, encoding="utf-8", newline="\n")
+                        tmp.replace(path)
+                    status = "computed"
+        cache = {"status": status, "seconds": round(time.perf_counter() - t0, 3), "key": key}
+        return body[:-1] + ',"cache":' + json.dumps(cache) + "}"
+
+    def _compute(self, b: _Build, bolt_gr: float | None, ea_kN: float, n: int | None, include_shapes: bool) -> str:
+        cm = self.cycle_model(b.name, bolt_gr, ea_kN)
+        tl = cm.timeline(n=n, include_shapes=include_shapes)
+        tl.validation = b.validation
+        body = tl.model_dump(mode="json")
+        sd = cm.shot.out
+        body["shot"] = {
+            "mode": "dry_fire" if bolt_gr is None else "bolt", "bolt_gr": bolt_gr, "ea_kN": ea_kN,
+            "row": cm.shot.row, "E_shot_J": sd["E_shot_J"], "E_shot_basis": sd["E_shot_basis"],
+            "latched_string_x_B": sd["latched_string_x_B"], "dt_us": sd["dt_us"],
+            "source": ("shot_dynamics: the build's own run" if sd is b.res.sims["shot_dynamics"] else
+                       "shot_dynamics.sim.rerun_shot: simulate() on the build's cached family and fields at this EA"),
+            "provenance": sd["provenance"],
+        }
+        bs = b.res.summary.get("build", {})
+        body["build"] = {"name": b.name, "label": b.defn.get("label"), "definition_file": bs.get("definition"),
+                         "definition": b.defn, "notes": list(b.defn.get("notes", [])), "cache_key": b.key,
+                         "provenance": bs.get("provenance")}
+        body["twin_request"] = {"build": b.name, "bolt_gr": bolt_gr, "dry_fire": bolt_gr is None, "ea_kN": ea_kN,
+                                "n": n, "include_shapes": include_shapes, "service_version": SERVICE_VERSION}
+        return json.dumps(body, separators=(",", ":"), allow_nan=False)
+
+
+SERVICE = TwinService()
