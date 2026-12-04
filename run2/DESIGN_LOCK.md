@@ -51,6 +51,7 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
   - the route (which nut outline) is fixed in the same sitting, from TRIG-14's tables.
 - **Oil:** allowed on the sear–trigger contact. **Rejected on the nut–sear contact.**
 - **Materials:** nut 7075-T6, sear 4140 steel, triggers as the twin advises. The CAD still assigns 6061-T6 to all of them; the CAD task corrects that.
+- **Trigger nut FROZEN (Gabriel ordered it from PCBWay, 12-04 ~09:45):** `NutV2.SLDPRT` as of 2026-12-03 20:25 (SHA-256 9614f194...), quote pack `OneDrive\PX2\Quotes\TriggerNut\` (STEP 26183262..., drawing rev B), D2 at 58-61 HRC, bore Ø3.02 ±0.01. It is the fixed reference: **no task changes the nut's geometry, material or bore.** If anything later doesn't fit or fails at the nut (latch, sear, midarm, trigger halves, safety, pins), the fix goes on the other parts; a nut change needs Gabriel (it means a new paid order). Agents that touch the latch area check against this nut and say so in their handoff.
 
 ## 4. Carriage pin (CAD-16 → TRIG-22)
 - The Ø3 rear pin is overstressed: 524–1104 MPa at 517 N and 626–1318 MPa at the rear stop, against 500 (`simulated` loads, limit `assumed`).
