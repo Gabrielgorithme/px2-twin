@@ -118,20 +118,36 @@ def _r(v: float | None, n: int = 1):
     return None if v is None else round(v, n)
 
 
-def extend(sim: str, design: DesignSpec, cad: CadSnapshot, cs: CarriageStaticsOutput) -> tuple[dict, list]:
+def rear_pin_design(design: DesignSpec, rear_pin: dict | None) -> DesignSpec:
+    """The design the rear-pin model runs on: the preset, with `rear_pin`'s plates_sliders overrides (TWIN-1B)."""
+    if not rear_pin:
+        return design
+    from px2_twin.core.engine import apply_overrides
+
+    return apply_overrides(design, {f"plates_sliders.{k}": float(v) for k, v in rear_pin.items()})
+
+
+def extend(sim: str, design: DesignSpec, cad: CadSnapshot, cs: CarriageStaticsOutput,
+           rear_pin: dict | None = None) -> tuple[dict, list]:
     """Added output fields and the rows they support (beam_*_path, beam_*_hooks, rear_pin_bending_stiff / _loose).
 
     SliderBeamSim.run appends the rows to its checks after the three original rows (run2/DESIGN_LOCK.md section 5,
-    Gabriel 2026-12-02 08:30)."""
+    Gabriel 2026-12-02 08:30). rear_pin (TWIN-1B): plates_sliders overrides for the rear-pin model only (the
+    beam_* rows keep the preset's single dowel); None = unchanged."""
     lim = design.limits
     lists = path_lists(cs)
     arrays = {k: PathArrays(v) for k, v in lists.items()}
     pm = beam_path_max(design, cad, lists, arrays)
-    model = RearPinModel(design, supports=BOUNDS)
-    rp = (rear_pin_on_path(design, model, lists["hooks_to_rear_stop"], "hooks_to_rear_stop", cs,
+    rd = rear_pin_design(design, rear_pin)
+    model = RearPinModel(rd, supports=BOUNDS)
+    rp = (rear_pin_on_path(rd, model, lists["hooks_to_rear_stop"], "hooks_to_rear_stop", cs,
                            arrays["hooks_to_rear_stop"]) if "hooks_to_rear_stop" in lists else None)
-    rpp = (rear_pin_on_path(design, model, lists["points"], "points", cs, arrays["points"])
+    rpp = (rear_pin_on_path(rd, model, lists["points"], "points", cs, arrays["points"])
            if "points" in lists else None)
+    pin_txt = ("" if not rear_pin else
+               f"TWIN-1B: rear pin geometry from the build, not the preset: "
+               + ", ".join(f"{k} {v:g}" for k, v in rear_pin.items()) + " (front pin and beam_* rows: preset "
+               f"dowel {design.plates_sliders.dowel_d_mm:g}). ")
     rows: list[CheckResult] = []
     by = {m.path: m for m in pm}
     for path, tag, label in (("points", "path", "every point of carriage_statics `points` (CAD Load kink curve)"),
@@ -185,6 +201,7 @@ def extend(sim: str, design: DesignSpec, cad: CadSnapshot, cs: CarriageStaticsOu
                 note=(f"Plates {txt}. Max over the cocking path on the hooks {_where(bd.at)}, at y {bd.y_mm:.3f}; "
                       f"x plane alone {bd.sigma_x_MPa:.1f} MPa; full draw {_r(bd.sigma_full_draw_MPa)} MPa, rear "
                       f"stop {_r(bd.sigma_rear_stop_MPa)} MPa. Same limit and rule as beam_dowel_bending; the "
-                      f"limit is the twin's and the dowel material is not in the CAD (assumed). " + REAR_PIN_NOTE),
+                      f"limit is the twin's and the dowel material is not in the CAD (assumed). " + pin_txt
+                      + REAR_PIN_NOTE),
             ))
     return dict(path_max=pm, rear_pin=rp, rear_pin_points=rpp), rows

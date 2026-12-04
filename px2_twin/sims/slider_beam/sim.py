@@ -168,7 +168,9 @@ class SliderBeamSim(SimModule):
     name = "slider_beam"
     label = "Dowel & Flank Beam-on-Springs (Y)"
     plane = "Y"
-    version = "1.2.0"  # TRIG-22: path maxima and the rear pin in both planes (rows after the original three)
+    # TRIG-22 1.2.0: path maxima and the rear pin in both planes (rows after the original three).
+    # TWIN-1B 1.3.0: optional run(..., rear_pin=) geometry for the rear pin rows only; default output unchanged.
+    version = "1.3.0"
     requires = ["carriage_statics"]
     design_sections = ("carriage", "plates_sliders", "lever", "limits", "solver")
     OutputModel = SliderBeamOutput
@@ -188,7 +190,12 @@ class SliderBeamSim(SimModule):
         design: DesignSpec,
         cad: CadSnapshot,
         upstream: dict,
+        rear_pin: dict | None = None,
     ) -> tuple[SliderBeamOutput, list[CheckResult]]:
+        """rear_pin (TWIN-1B): plates_sliders overrides for the rear pin alone (e.g. CAD-C's Ø5: dowel_d_mm 5.0,
+        slider_bore_mm 5.0, slider_across_flats_mm 6.1, slot_width_mm 6.2), used only by the rear-pin model of
+        trig22.extend (rows rear_pin_bending_*). The front pin and the original rows keep the preset's single
+        dowel. None = the preset's dowel for both pins (default, unchanged)."""
         cs: CarriageStaticsOutput = upstream["carriage_statics"]
         worst_pt = max(cs.points, key=lambda p: max(abs(p.N1_N), abs(p.N2_N)))
 
@@ -292,7 +299,7 @@ class SliderBeamSim(SimModule):
         # (path maxima, rear pin stiff/loose) join the scorecard after them (run2/DESIGN_LOCK.md section 5).
         from px2_twin.sims.slider_beam.trig22 import extend
 
-        extra, rows = extend(self.name, design, cad, cs)
+        extra, rows = extend(self.name, design, cad, cs, rear_pin=rear_pin)
         out = out.model_copy(update=extra)
         checks += rows
         return out, checks

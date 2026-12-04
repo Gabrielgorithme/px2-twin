@@ -43,7 +43,8 @@ from px2_twin.core.targets import target_checks
 REPO = Path(__file__).resolve().parents[2]
 BUILDS_DIR = REPO / "data" / "twin" / "builds"
 CACHE_DIR = REPO / "scratch" / "twin_cache"
-BUILD_VERSION = "1.0.0"  # TWIN-1
+BUILD_VERSION = "1.1.0"  # TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps
+DATA_SUFFIXES = ("_latch_spec", "_lever_profile")  # data files next to the definitions, not builds
 
 
 def _sha(obj: Any) -> str:
@@ -51,7 +52,7 @@ def _sha(obj: Any) -> str:
 
 
 def list_builds() -> list[str]:
-    return sorted(p.stem for p in BUILDS_DIR.glob("*.json") if not p.stem.endswith("_latch_spec"))
+    return sorted(p.stem for p in BUILDS_DIR.glob("*.json") if not p.stem.endswith(DATA_SUFFIXES))
 
 
 def load_definition(name: str) -> dict[str, Any]:
@@ -83,6 +84,8 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
             setattr(d.latch, k, getattr(base.latch, k))
         for k in lt.get("copy_solver_fields", []):
             setattr(d.solver, k, getattr(base.solver, k))
+        for k, v in ((lt.get("solver_steps") or {}).get("value") or {}).items():
+            setattr(d.solver, k, float(v))  # TWIN-1B: the latch solver steps the build runs at
         sp = _spec_path(defn)
         if sp is not None:
             d.latch.profile_spec_file = str(sp)
@@ -92,6 +95,35 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
             if k in lt:
                 setattr(d.latch, k, lt[k])
     return DesignSpec.model_validate(d.model_dump())
+
+
+def _repo_path(f: str) -> Path:
+    p = Path(f)
+    return p if p.is_absolute() else REPO / p
+
+
+def lever_profile(defn: dict[str, Any]) -> dict[str, Any] | None:
+    """The stowed lever as drawn (stow_kinematics' lever_top_profile), from the file the definition names."""
+    f = (defn.get("lever") or {}).get("top_profile_file")
+    if not f:
+        return None
+    d = json.loads(_repo_path(f).read_text(encoding="utf-8"))
+    return {"points_B": d["points_B"], "source": f"{f} ({d.get('source', '')})"}
+
+
+def nut_sear_contact_limit(defn: dict[str, Any]) -> dict[str, Any] | None:
+    """latch_contact's nut-sear contact limit: the option the definition selects, with its basis."""
+    c = (defn.get("latch") or {}).get("nut_sear_contact_limit")
+    if not c:
+        return None
+    opt = c["options"][c["selected"]]
+    return {"value": float(opt["value"]), "basis": f"{c['selected']}: {opt['source']}"}
+
+
+def rear_pin(defn: dict[str, Any]) -> dict[str, float] | None:
+    """slider_beam's rear-pin geometry (plates_sliders overrides for the rear-pin model only)."""
+    rp = defn.get("rear_pin")
+    return None if not rp else {k: float(v) for k, v in rp["value"].items()}
 
 
 def cam_polylines(defn: dict[str, Any], design: DesignSpec):
@@ -112,6 +144,8 @@ def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
     return _sha({
         "build": name, "build_version": BUILD_VERSION, "definition": defn,
         "latch_spec": hashlib.sha256(sp.read_bytes()).hexdigest() if sp else None,
+        "lever_profile": (hashlib.sha256(_repo_path(defn["lever"]["top_profile_file"]).read_bytes()).hexdigest()
+                          if (defn.get("lever") or {}).get("top_profile_file") else None),
         "base_preset": (hashlib.sha256((PRESETS_DIR / f"{defn['latch']['base']}.json").read_bytes()).hexdigest()
                         if (defn.get("latch") or {}).get("base") else None),
         "preset": hashlib.sha256(preset.read_bytes()).hexdigest(),
@@ -150,6 +184,14 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
     all_checks: list[CheckResult] = []
     timings_ms: dict[str, float] = {}
     extra: dict[str, Any] = {}
+    # TWIN-1B: the drawn design's inputs a preset cannot hold, each passed only when the definition names it
+    extra_kw: dict[str, dict[str, Any]] = {}
+    if rear_pin(defn):
+        extra_kw["slider_beam"] = {"rear_pin": rear_pin(defn)}
+    if nut_sear_contact_limit(defn):
+        extra_kw["latch_contact"] = {"nut_sear_contact_limit": nut_sear_contact_limit(defn)}
+    if lever_profile(defn):
+        extra_kw["stow_kinematics"] = {"lever_top_profile": lever_profile(defn)}
     for sim_name in order:
         sim = engine.sims[sim_name]
         upstream = {d: outputs[d] for d in sim.requires}
@@ -168,6 +210,8 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
                                   bolts_gr=tuple(float(g) for g in _v(defn, "bolts_gr")),
                                   ea_n=float(_v(defn, "ea_kN")) * 1e3, nut_kink=float(_v(defn, "nut_kink_y")),
                                   cam_polylines=polys)
+        elif sim_name in extra_kw:
+            out, checks = sim.run(design, cad, upstream, **extra_kw[sim_name])
         else:
             out, checks = sim.run(design, cad, upstream)
         timings_ms[sim_name] = round((time.perf_counter() - t0) * 1000.0, 2)
@@ -190,7 +234,8 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         "definition": f"data/twin/builds/{name}.json",
         "sim_versions": {n: engine.sims[n].version for n in order},
         "inputs": {k: defn[k] for k in ("preset", "cad_snapshot", "cam", "length_kink_y", "nock_kink_y", "nut_kink_y",
-                                         "latched_x_B", "hook_kink_y", "bolts_gr", "ea_kN") if k in defn},
+                                         "latched_x_B", "hook_kink_y", "bolts_gr", "ea_kN", "rear_pin", "lever")
+                   if k in defn},
         "latch": {k: v for k, v in (defn.get("latch") or {}).items()},
         "stored_energy_J": float(df.stored_energy_J),
         "peak_full_nut_kink_N": float(df.peak_hook_N),
