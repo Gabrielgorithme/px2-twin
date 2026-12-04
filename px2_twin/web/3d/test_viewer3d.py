@@ -22,6 +22,8 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from headless_dump import dump_dom, kill_tree  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from tools import mesh_pipeline as mp  # noqa: E402
 
@@ -239,16 +241,16 @@ def test_viewer_selftest_in_headless_browser(tmp_path):
                 if time.time() - t0 > 60:
                     raise
                 time.sleep(0.3)
-        out = subprocess.run(
+        out = dump_dom(
             [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
              # no account sign-in, sync or extensions in the throw-away profile (render_checks.py docstring)
              "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
              f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=60000",
              "--dump-dom", f"http://127.0.0.1:{port}/web/3d/index.html?selftest=1&overrides={OVERRIDE_Q}"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240,
-        ).stdout
+            tmp_path / "prof", timeout=240,
+        )
     finally:
-        srv.terminate()
+        kill_tree(srv)
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)
     assert m and m.group(1).strip(), "self-test did not run (viewer failed to load?)"
     res = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&"))

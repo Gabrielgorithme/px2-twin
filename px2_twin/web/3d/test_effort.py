@@ -28,6 +28,8 @@ REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 V3D = REPO / "px2_twin" / "web" / "3d"
 sys.path.insert(0, str(V3D))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from headless_dump import dump_dom, kill_tree  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from test_shot import BROWSER  # noqa: E402  (same browsers as TWIN-9)
 
@@ -52,15 +54,15 @@ def run_effort_selftest(tmp_path: Path, build: str) -> dict:
             if time.time() - t0 > 600:
                 raise TimeoutError(f"{build} did not warm")
             time.sleep(2.0)
-        out = subprocess.run(
+        out = dump_dom(
             [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
              "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
              f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=180000",
              "--dump-dom", f"{base}/web/3d/index.html?build={build}&selftest=effort"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=500,
-        ).stdout
+            tmp_path / "prof", timeout=500,
+        )
     finally:
-        srv.terminate()
+        kill_tree(srv)
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)
     assert m and m.group(1).strip(), "effort self-test did not run (viewer failed to load?)"
     return json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))

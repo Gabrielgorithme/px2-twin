@@ -91,6 +91,28 @@ with CPU load 49–65 % from other work on the PC. **Measured**, one run each.
 - Real playback at 1x moves about 0.6 sample per frame and blends in between, so it sits between the two rows.
 - The phone row is the PC's GPU at phone size, not a phone.
 
+## Browser and server shutdown (added by the coordinator, 12-04)
+
+On Windows the `msedge.exe` that `Popen` starts hands over to a browser process that outlives it. `terminate()`
+therefore left the browser, its GPU process and its renderers running (6.5 GB of headless Edge on 12-04).
+`subprocess.run(..., timeout=)` could also hang: the children keep the output pipe open.
+
+- `checks/browser_life.py` is copied byte for byte from TWIN-UI (commit 7f7ff9af, same name, so the merge stays
+  clean). It finds every process by its own `--user-data-dir`, so it never touches the user's Edge or another
+  script's browser.
+- `checks/headless_dump.py` (new) has `dump_dom(args, profile, timeout)` for the `--dump-dom` self-tests and
+  `kill_profile(profile)`. In a `finally`, it waits up to 3 s and then kills what is left of that profile.
+  - Used by `test_viewer3d.py`, `test_animate.py`, `test_shot.py`, `test_effort.py` and `test_twin11.py`.
+  - The tests' assertions are unchanged.
+- `render_checks.py` exit (`finally`): sends `Browser.close` over CDP, waits up to 5 s, then kills what is left of
+  the run's profile. The counts are in the result JSON (`browser_procs_killed`, `browser_procs_left`).
+- The test servers leaked the same way: the venv's `python.exe` is a launcher that starts a base-python child, and
+  `srv.terminate()` stops only the launcher (two orphaned uvicorn, 0.9 GB, 12-04).
+  - `headless_dump.kill_tree(proc)` kills the process and all its children, recursively.
+  - It is called in the `finally` of the five test files and of `render_checks.py` (`server_procs_killed` in the
+    JSON).
+  - It does nothing if the process already exited, since Windows may have reused its pid.
+
 ## Decisions
 
 1. **The 3D button opens `p2_pick` on the app's default run; another preset or an override still shows that run.**
@@ -110,6 +132,9 @@ with CPU load 49–65 % from other work on the PC. **Measured**, one run each.
 4. **Shadows off on a software rasteriser.** On SwiftShader a second pass costs about a second per frame on the
    CPU. The shadow is decoration, and the tests run there.
 5. **Scope narrowed by the coordinator (12-04).** Layout, HUD, phone and lighting were kept as built, not extended.
+6. **Browser and server clean-up reuses TWIN-UI's `browser_life.py` unchanged.** The `--dump-dom` helper is a separate module, so
+   the two branches never edit the same file. Alternative: add the helper to `browser_life.py`, which would conflict
+   at merge.
 
 ## Still missing / for TWIN-UI
 

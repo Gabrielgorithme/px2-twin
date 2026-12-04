@@ -869,14 +869,23 @@ def main(argv=None) -> int:
         results["error"] = repr(exc)
         print("ERROR", repr(exc))
     finally:
-        if browser:
-            browser.terminate()
+        if browser:  # Browser.close over CDP, then kill every process of this run's profile (the msedge.exe that
+            # Popen started hands over to a browser that outlives it; terminate() alone leaked whole browsers)
             try:
-                browser.wait(10)
+                ver = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{dport}/json/version", timeout=2).read())
+                bc = CDP(ver["webSocketDebuggerUrl"])
+                bc.ws.settimeout(3)
+                bc.call("Browser.close")
             except Exception:
+                pass
+            from headless_dump import alive, kill_profile
+            results["browser_procs_killed"] = kill_profile(prof, wait_s=5.0)
+            if browser.poll() is None:
                 browser.kill()
-        if server:
-            server.terminate()
+            results["browser_procs_left"] = len(alive(prof))
+        if server:  # the venv's python.exe is a launcher: kill the server's whole process tree
+            from headless_dump import kill_tree
+            results["server_procs_killed"] = kill_tree(server)
         for _ in range(10):  # the browser's child processes release the profile a moment after it exits
             shutil.rmtree(prof, ignore_errors=True)
             if not Path(prof).exists():

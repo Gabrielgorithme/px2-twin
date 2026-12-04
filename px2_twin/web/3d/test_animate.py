@@ -25,6 +25,8 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from headless_dump import dump_dom, kill_tree  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from px2_twin.core.cycle import RigidPose, place_rigid  # noqa: E402
 
@@ -164,15 +166,15 @@ def page_run(tmp_path_factory):
         gap = [i for i, s in enumerate(payload["samples"]) if "cam_left" not in s["poses"]]
         picks = sorted(set(range(0, n, 12)) | {n - 1} | set(gap[:1] + gap[len(gap) // 2:len(gap) // 2 + 1] + gap[-1:]))
         prof = tmp_path_factory.mktemp("prof")
-        out = subprocess.run(
+        out = dump_dom(
             [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-sync",
              "--disable-extensions", "--disable-features=msImplicitSignin", f"--user-data-dir={prof}",
              "--window-size=1400,900", "--virtual-time-budget=60000", "--dump-dom",
              f"{base}/web/3d/index.html?selftest=anim&anim_samples={','.join(map(str, picks))}"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=400,
-        ).stdout
+            prof, timeout=400,
+        )
     finally:
-        srv.terminate()
+        kill_tree(srv)
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)
     assert m and m.group(1).strip(), "self-test did not run (viewer failed to load?)"
     res = json.loads(m.group(1).replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))

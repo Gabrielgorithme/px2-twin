@@ -28,6 +28,8 @@ REPO = Path(__file__).resolve().parents[3]
 V3D = REPO / "px2_twin" / "web" / "3d"
 WEB = REPO / "px2_twin" / "web"
 sys.path.insert(0, str(V3D))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
+from headless_dump import dump_dom, kill_tree  # noqa: E402  (browser and server shut down with their whole process trees, TWIN-11)
 
 from test_shot import BROWSER  # noqa: E402  (same browsers as TWIN-9)
 
@@ -121,17 +123,17 @@ def server():
             time.sleep(2.0)
         yield base
     finally:
-        srv.terminate()
+        kill_tree(srv)
 
 
 def page_selftest(base: str, tmp_path: Path, query: str, size: tuple[int, int], budget_ms: int = 180000) -> dict:
-    out = subprocess.run(
+    out = dump_dom(
         [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
          "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
          f"--user-data-dir={tmp_path / 'prof'}", f"--window-size={size[0]},{size[1]}", f"--virtual-time-budget={budget_ms}",
          "--dump-dom", f"{base}/web/3d/index.html?{query}"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600,
-    ).stdout
+        tmp_path / "prof", timeout=600,
+    )
     m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)
     assert m and m.group(1).strip(), f"self-test did not run at {size} (viewer failed to load?)"
     return json.loads(m.group(1).replace("&quot;", '"').replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
