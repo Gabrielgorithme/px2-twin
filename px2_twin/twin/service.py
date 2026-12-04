@@ -135,6 +135,63 @@ class TwinService:
             },
         }
 
+    def latch_geometry(self, name: str = DEFAULT_BUILD) -> dict[str, Any]:
+        """TWIN-UI: the latch sim's own 2D geometry of this build (frame B, XZ), for the workstation's trigger section:
+        nut, sear and trigger outlines about their pivots, and the sear rings the nut meets (forked sear), which the
+        cycle contract does not carry. Copies of run_build's latch_contact output; raises NotReady while warming."""
+        b = self._ready(name)
+        lc = b.res.sims.get("latch_contact") or {}
+        keys = ("nut_pivot_B", "sear_pivot_B", "trigger_pivot_B", "nut_poly_rel_B", "sear_poly_rel_B",
+                "trigger_poly_rel_B", "sear_vs_nut_rings_rel_B", "nut_width_mm", "latched_N_ns_N", "latched_N_st_N",
+                "nut_sear_hertz_MPa", "sear_break_deg", "min_push_deg", "min_push_limit_deg", "peak_trigger_pull_N",
+                "corner_R1_latch_mm", "corner_R3_latch_mm", "corner_R4_mm")
+        return {"build": b.name, "cache_key": b.key, "frame": "B, XZ plane (x, z) in mm; poly_rel_B about the pivot at "
+                "pose angle 0, placed by the cycle contract's pose (rotation from +X toward +Z)",
+                "source": "latch_contact output of run_build (copied, not recomputed)", "provenance": "simulated",
+                **{k: lc.get(k) for k in keys}}
+
+    def mechanism_geometry(self, name: str = DEFAULT_BUILD) -> dict[str, Any]:
+        """TWIN-UI: the 2D inputs the workstation's mechanism sections draw from (frame B, mm). Copies only: the
+        build's design (carriage pins, plates and sliders, lever, the limits the carriage checks use), the build
+        definition's rear-pin override, the plate slots as the CAD read them, the cam tracks the run solved with
+        (cam frame) and slider_beam's path maxima and rear-pin result. Nothing recomputed; raises NotReady while
+        warming."""
+        b = self._ready(name)
+        design = build_design(b.defn)
+        lim = design.limits
+        cam = None
+        polys = cam_polylines(b.defn, design)
+        if polys is not None:
+            def pts(poly, keep=360):
+                arr = poly[0] if isinstance(poly, tuple) else poly
+                step = max(1, len(arr) // keep)
+                return [[round(float(q[0]), 3), round(float(q[1]), 3)] for q in arr[::step]]
+            cam = {"name": _v(b.defn, "cam"), "primary": pts(polys[0]), "cable": pts(polys[1]),
+                   "frame": "cam frame (mm), origin on the axle; plan view XY: point_B = axle_B + R(cam_phi) * p, "
+                            "R rotating from +X toward +Y (draw_force / string_opt _to_cam inverse); left cam, the "
+                            "right cam is its mirror in y (symmetry assumed)",
+                   "source": b.defn["cam"].get("builder"), "provenance": b.defn["cam"].get("provenance")}
+        sb = b.res.sims.get("slider_beam") or {}
+        slots = None
+        snap = Path(__file__).resolve().parents[2] / "data" / "cad_snapshots" / "2026-12-01_asbuilt_2.json"
+        if snap.exists():
+            sp = json.loads(snap.read_text(encoding="utf-8")).get("slots_all_plates") or {}
+            slots = {"plates": sp.get("plates"), "source": "data/cad_snapshots/2026-12-01_asbuilt_2.json "
+                     "slots_all_plates", "provenance": "from CAD", "note": "12-01 read; CAD-C (12-03) widened "
+                     "the rear slot to 6.2 for the D5 rear pin (build definition rear_pin)"}
+        return {"build": b.name, "cache_key": b.key, "frame": "B (x forward, y left, z up), mm",
+                "carriage": design.carriage.model_dump(), "plates_sliders": design.plates_sliders.model_dump(),
+                "lever": design.lever.model_dump(),
+                "limits": {"w300_static_limit_MPa": lim.w300_static_limit_MPa,
+                           "flank_pressure_target_MPa": lim.flank_pressure_target_MPa,
+                           "pin_bending_limit_MPa": lim.pin_bending_limit_MPa,
+                           "provenance": "assumed (preset limits)"},
+                "rear_pin": b.defn.get("rear_pin"), "slots": slots, "cam": cam,
+                "slider_beam": {k: sb.get(k) for k in ("path_max", "rear_pin", "rear_pin_points",
+                                                       "worst_flank_peak_MPa", "evaluated_draw_mm")},
+                "source": "build_design(definition) and run_build outputs (copied, not recomputed)",
+                "provenance": "design inputs assumed or from CAD as tagged; slider_beam simulated"}
+
     def state(self, name: str) -> str:
         if name in self._builds:
             return "ready"

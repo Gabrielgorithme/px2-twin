@@ -1,0 +1,293 @@
+/* TWIN-UI workstation. Classic engineering-software look, flat and light: white figure windows with a title bar on a
+   light grey desk, boxed axes, a tool strip, a banded contour legend. No gradients, bevels, glow or gloss. Colour
+   carries meaning only (load / allowable, which series, limits, status); numbers in a tabular monospace. */
+body.ws {
+  --bg: #e9ecef; --panel: #ffffff; --panel2: #f5f6f8; --line: #c5cad1; --line2: #dde1e6; --fg: #1d2228; --muted: #5a636e;
+  --title: #eef0f3; --limit: #c62828; --good: #2e7d32; --warn: #a86500; --crit: #c62828; --acc: #0067b8; --cursor: #1d2228;
+  --mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  background: var(--bg); color: var(--fg); font-size: 12px;
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); height: 100vh; overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+body.ws .muted { color: var(--muted); }
+body.ws .mono, body.ws .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------ title bar and tool strip */
+.wsbar { display: flex; align-items: center; gap: 16px; padding: 5px 12px; background: var(--panel); border-bottom: 1px solid var(--line); min-height: 44px; }
+.ws-title .t1 { font-size: 15px; font-weight: 600; }
+.ws-title .t1 span { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+.ws-title .t2 { font-size: 11px; color: var(--muted); }
+.ws-headline { display: flex; gap: 0; margin-left: auto; border: 1px solid var(--line2); }
+.hl { display: grid; grid-template-columns: auto auto; column-gap: 4px; padding: 2px 9px; border-right: 1px solid var(--line2); align-items: baseline; }
+.hl:last-child { border-right: 0; }
+.hl .k { grid-column: 1 / -1; font-size: 10px; color: var(--muted); }
+.hl .v { font-family: var(--mono); font-size: 16px; font-weight: 600; }
+.hl .v small { font-size: 11px; color: var(--muted); font-weight: 400; }
+.hl .u { font-size: 10.5px; color: var(--muted); }
+
+.toolstrip { overflow: hidden; display: flex; align-items: stretch; background: var(--panel2); border-bottom: 1px solid var(--line); padding: 3px 6px 0; gap: 0; }
+.tgroup { display: flex; flex-direction: column; padding: 0 10px; border-right: 1px solid var(--line2); }
+.tgroup:last-child { border-right: 0; }
+.tg-status { flex: 1; min-width: 0; }
+.trow { display: flex; align-items: center; gap: 8px; min-height: 26px; flex-wrap: nowrap; }
+.tcap { font-size: 10px; color: var(--muted); text-align: center; padding: 1px 0 2px; }
+body.ws .seg { border: 1px solid var(--line); border-radius: 2px; background: var(--panel); }
+body.ws .seg button, body.ws .tl-controls button, body.ws #shot-bar .sb-group button, body.ws .drawer-btn {
+  background: var(--panel); color: var(--fg); border: 0; border-right: 1px solid var(--line2); padding: 3px 10px; font: inherit; cursor: pointer; border-radius: 0; }
+body.ws .seg button:hover, body.ws .drawer-btn:hover, body.ws #shot-bar .sb-group button:hover, body.ws .tl-controls button:hover { background: #e6effa; }
+body.ws .seg button.on, body.ws .drawer-btn.on { background: #d6e6f7; color: #00315c; box-shadow: inset 0 -2px 0 var(--acc); }
+body.ws .drawer-btn { border: 1px solid var(--line); border-radius: 2px; }
+body.ws select, body.ws input[type="search"], body.ws #shot-bar select, body.ws .tl-controls select { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 2px; font: inherit; padding: 1px 3px; }
+body.ws .link { color: var(--acc); }
+body.ws .ws-status { gap: 4px; overflow: hidden; }
+body.ws .badge { background: var(--panel); border: 1px solid var(--line2); color: var(--fg); border-radius: 2px; font-size: 10.5px; padding: 1px 6px; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
+body.ws .badge.ok { border-color: #9fcfa6; background: #eef7ef; }
+body.ws .badge.warn, body.ws .badge.assumed { border-color: #e2c27d; background: #fdf6e7; color: #6b4300; }
+body.ws .badge.fail, body.ws .badge.nv { border-color: #e3a3a3; background: #fcefef; color: #8e1b1b; font-weight: 600; }
+body.ws .badge.aud { background: #f1f3f5; color: var(--fg); }
+body.ws .psel { display: none; }
+
+/* ------------------------------------------------------------ desk grid and figure windows */
+.wsgrid { display: grid; grid-template-columns: 400px minmax(0, 1fr) 540px; gap: 6px; padding: 6px; min-height: 0; overflow: hidden; position: relative; }
+.col { display: grid; gap: 6px; min-height: 0; min-width: 0; }
+.col-plots { grid-template-rows: repeat(7, minmax(0, 1fr)); }
+.col-center { grid-template-rows: minmax(0, 1fr) 286px; }
+.col-side { grid-template-rows: 272px 190px minmax(0, 1fr) auto; }
+.mech-row { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6px; min-height: 0; }
+.win { background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+.win > .wt, .win > .wshead:first-child { flex: none; background: var(--title); border-bottom: 1px solid var(--line2); padding: 2px 8px; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wt .ws-src, .wshead .muted { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 10.5px; }
+.wb { flex: 1; min-height: 0; position: relative; }
+.plotbox { position: relative; }
+.wsplot canvas, .wssec canvas { position: absolute; left: 0; top: 0; }
+.wssec { position: relative; }
+
+/* 3D view window */
+.win-view .ws-view { position: relative; overflow: hidden; }
+body.ws .floating { background: rgba(255,255,255,.95); border: 1px solid var(--line); color: var(--fg); border-radius: 2px; }
+body.ws #hud, body.ws #checks-panel { display: none; }
+body.ws.open-right #checks-panel { display: block; }
+body.ws .ov-label { background: rgba(255,255,255,.9); color: var(--fg); border: 1px solid var(--line2); }
+body.ws .ov-label.axis { background: transparent; border: 0; color: #333; }
+body.ws #force-tip { background: #fff; color: var(--fg); border: 1px solid var(--line); border-left: 3px solid var(--limit); }
+.ws-contour { position: absolute; left: 8px; top: 8px; background: rgba(255,255,255,.94); border: 1px solid var(--line); padding: 5px 8px 6px; font-size: 10.5px; pointer-events: none; }
+.ws-contour .ct { font-weight: 600; font-size: 11px; margin-bottom: 3px; }
+.ws-contour .cbar { display: grid; grid-template-columns: 14px auto; column-gap: 6px; }
+.ws-contour .cbands { display: flex; flex-direction: column-reverse; border: 1px solid #333; }
+.ws-contour .cbands i { display: block; width: 12px; height: 13px; }
+.ws-contour .cticks { display: flex; flex-direction: column-reverse; justify-content: space-between; font-family: var(--mono); font-size: 10px; line-height: 1; margin: -5px 0; }
+.ws-contour .cx { margin-top: 5px; display: grid; gap: 2px; }
+.ws-contour .cx span { display: flex; gap: 5px; align-items: center; }
+.ws-contour .sw { width: 12px; height: 10px; border: 1px solid #333; display: inline-block; }
+.ws-contour .cmax { margin-top: 5px; font-family: var(--mono); font-size: 10.5px; }
+.ws-readouts { position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: rgba(255,255,255,.95); border-top: 1px solid var(--line); }
+.ro { flex: 1; padding: 3px 8px 3px; border-right: 1px solid var(--line2); min-width: 0; }
+.ro:last-child { border-right: 0; }
+.ro .k { display: block; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ro .v { display: block; font-family: var(--mono); font-size: 15px; font-weight: 600; border-left: 3px solid var(--c, transparent); padding-left: 5px; }
+.ro .u { display: block; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.ro.ph .v { border-left: 0; padding-left: 0; font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; }
+.ro.none .v { color: #a4abb4; }
+.ro.held .v { color: #4b535d; font-weight: 400; }
+
+/* drawers (parts tree, inspector) over the desk */
+body.ws .drawer { position: absolute; top: 6px; bottom: 6px; width: 320px; z-index: 20; display: none; background: var(--panel); border: 1px solid var(--line); overflow: auto; padding: 4px 10px; }
+body.ws #drawer-left { left: 6px; }
+body.ws #drawer-right { right: 6px; }
+body.ws.open-left #drawer-left, body.ws.open-right #drawer-right { display: block; }
+body.ws h2 { color: var(--muted); }
+body.ws #notes div { color: var(--fg); }
+body.ws .pi-name { color: var(--acc); }
+
+/* ------------------------------------------------------------ energy and validation windows */
+.win-energy, .win-matrix { overflow: hidden; }
+.win-energy > *:not(.wshead), .win-matrix > *:not(.wshead) { margin-left: 8px; margin-right: 8px; }
+.ebar { display: flex; height: 12px; margin-top: 6px; border: 1px solid #333; gap: 0; }
+.ebar .seg { display: block; border-right: 1px solid #fff; }
+.ebar .seg:last-child { border-right: 0; }
+.escale { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 1px; }
+.egrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 10px; margin-top: 3px; }
+.etab, .xtab, .mtab { border-collapse: collapse; width: 100%; font-size: 11px; }
+.etab td, .xtab td, .xtab th { padding: 1px 4px 1px 0; white-space: nowrap; }
+.etab .sw { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border: 1px solid #555; vertical-align: -1px; }
+.etab tr.tot td { border-top: 1px solid var(--line); font-weight: 600; }
+.xtab th { font-weight: 400; color: var(--muted); font-size: 10px; text-align: right; }
+.xtab th:first-child { text-align: left; }
+.num { text-align: right; }
+.wshead.sub0 { font-weight: 600; font-size: 11px; margin: 0 0 2px; background: none; border: 0; padding: 0; }
+.xnote { font-size: 10.5px; color: var(--muted); margin-top: 3px; white-space: normal; line-height: 1.35; }
+.wsst { font-size: 9.5px; padding: 0 4px; border: 1px solid; border-radius: 2px; margin-left: 3px; }
+.wsst-pass { color: var(--good); border-color: #9fcfa6; background: #eef7ef; }
+.wsst-warn { color: var(--warn); border-color: #e2c27d; background: #fdf6e7; }
+.wsst-fail { color: var(--crit); border-color: #e3a3a3; background: #fcefef; }
+.wsprov { font-size: 9.5px; padding: 0 4px; border: 1px solid var(--line2); border-radius: 2px; color: var(--muted); margin-left: 3px; font-family: "Segoe UI", sans-serif; }
+.wsprov-assumed { color: #6b4300; border-color: #e2c27d; background: #fdf6e7; }
+.mtab { margin-top: 3px; table-layout: fixed; }
+.mtab th:nth-child(1) { width: 31%; } .mtab th:nth-child(2) { width: 15%; } .mtab th:nth-child(3) { width: 8%; }
+.mtab th:nth-child(4) { width: 11%; } .mtab th:nth-child(5) { width: 9%; }
+.mtab td { overflow: hidden; text-overflow: ellipsis; }
+.mtab th { font-weight: 400; color: var(--muted); font-size: 10px; text-align: left; border-bottom: 1px solid var(--line); padding: 1px 4px 1px 0; white-space: nowrap; }
+.mtab th.r { text-align: right; }
+.mtab td { padding: 2px 4px 2px 0; border-bottom: 1px solid var(--line2); white-space: nowrap; }
+.mtab td:first-child { font-weight: 600; }
+
+.mtab .pc { color: var(--fg); }
+.mtab .wc { color: var(--warn); }
+.mtab .fc { color: var(--crit); font-weight: 600; }
+.mtab .near { color: var(--warn); font-weight: 600; }
+.mtab .over { color: var(--crit); font-weight: 700; }
+.mtab .stale { color: var(--warn); }
+.mst { font-size: 10px; padding: 0 5px; border: 1px solid var(--line2); border-radius: 2px; }
+.mst::before { content: "\25CF "; font-size: 8px; vertical-align: 1px; }
+.mst-audited::before { color: var(--good); } .mst-open::before { color: var(--warn); } .mst-fail::before { color: var(--crit); } .mst-none::before { color: #9aa1aa; }
+.mst-audited { border-color: #9fcfa6; } .mst-open { border-color: #e2c27d; } .mst-fail { border-color: #e3a3a3; }
+.mtab .open { color: var(--muted); font-size: 10.5px; }
+
+/* ------------------------------------------------------------ footer: time-stacked traces, timeline, shot controls */
+body.ws .ws-timeline { display: grid; grid-template-columns: 1fr; gap: 3px; padding: 4px 6px 5px; background: var(--panel); border-top: 1px solid var(--line); }
+.ws-strip-row { padding-left: 214px; }
+.ws-strip { display: grid; grid-auto-rows: 30px; }
+.ws-strip .lane:first-child { height: 42px; }
+.ws-strip .lane { position: relative; }
+.ws-tl-row { display: grid; grid-template-columns: 214px 1fr; gap: 0; align-items: center; }
+body.ws .tl-controls button { border: 1px solid var(--line); margin-right: -1px; }
+body.ws .tl-track { height: 30px; margin-left: 46px; margin-right: 8px; }
+body.ws .band { background: #f4f6f8; border: 1px solid var(--line2); color: var(--fg); font-size: 10.5px; }
+body.ws .band small { color: var(--muted); }
+body.ws .band.cur { background: #d6e6f7; color: #00315c; }
+body.ws .band.empty { background: repeating-linear-gradient(45deg, #f1f3f5, #f1f3f5 4px, #e3e6ea 4px, #e3e6ea 8px); color: var(--muted); }
+body.ws .band.assumed { background: #fdf6e7; border-color: #e2c27d; }
+body.ws .band.assumed small { color: #6b4300; }
+body.ws .nosim-seg { background: repeating-linear-gradient(45deg, rgba(241,243,245,.9), rgba(241,243,245,.9) 4px, rgba(227,230,234,.9) 4px, rgba(227,230,234,.9) 8px); border-color: #c9a35a; color: #6b4300; }
+body.ws #tl-cursor { background: var(--cursor); width: 1px; }
+body.ws .ev-mark { border-left-color: #6d7d8c; }
+body.ws .ev-mark span { background: rgba(255,255,255,.9); color: #3c4651; }
+body.ws .seam-tick { background: var(--limit); }
+.ws-shot-row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+body.ws #shot-bar { gap: 4px 12px; }
+body.ws #shot-bar .sb-group { display: inline-flex; border: 1px solid var(--line); }
+body.ws #shot-bar .sb-group button:last-child { border-right: 0; }
+body.ws .refs button, body.ws #tl-chips button { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 2px; }
+body.ws #tl-chips button.cur { background: #d6e6f7; color: #00315c; border-color: var(--acc); }
+body.ws #tl-chips button.nosim { border-style: dashed; color: var(--muted); }
+body.ws #bolt-gr-out.unsent { color: var(--warn); }
+.ws-raw { font-size: 11px; color: var(--muted); }
+.ws-raw[open] { position: fixed; right: 8px; bottom: 90px; width: 620px; max-height: 50vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); padding: 6px; z-index: 30; }
+
+/* ------------------------------------------------------------ presentation mode (16:9 and the 4:5 crop) */
+body.ws.present .toolstrip, body.ws.present .ws-shot-row, body.ws.present .tl-controls { display: none; }
+body.ws.present .ws-tl-row { grid-template-columns: minmax(0, 1fr); }
+body.ws.present .ws-strip-row { padding-left: 0; }
+body.ws.present .tl-track { margin-left: 46px; }
+body.ws.present .ws-strip { grid-auto-rows: 28px; }
+
+body.ws.present { grid-template-rows: auto minmax(0, 1fr) auto; }
+/* 16:9 presentation: the 3D view large, the trigger section and the shot beside it, the mechanism sections below */
+body.ws.present-169 .wsgrid { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr) 270px;
+  grid-template-areas: "view view view sec" "view view view shot" "carr pins energy energy"; }
+body.ws.present-169 .col, body.ws.present-169 .mech-row { display: contents; }
+body.ws.present-169 #w-view { grid-area: view; } body.ws.present-169 #w-sec { grid-area: sec; } body.ws.present-169 #w-shot { grid-area: shot; }
+body.ws.present-169 #w-carr { grid-area: carr; } body.ws.present-169 #w-pins { grid-area: pins; } body.ws.present-169 #w-cam { display: none; }
+body.ws.present-169 #ws-energy { grid-area: energy; }
+body.ws.present-169 #w-draw, body.ws.present-169 #w-hand, body.ws.present-169 #w-strain, body.ws.present-169 #w-latch,
+body.ws.present-169 #w-v, body.ws.present-169 #w-link, body.ws.present-169 #w-igl { display: none; }
+body.ws.present #ws-matrix { display: none; }
+body.ws.present.focus-matrix #ws-matrix { display: flex; }
+
+/* 16:9 shot view (?present=shot): the 3D view, string and cable tension, bolt speed, the energy split and the table */
+body.ws.present-shot .wsgrid { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 280px;
+  grid-template-areas: "view view view shot" "view view view v" "energy energy matrix matrix"; }
+body.ws.present-shot .col, body.ws.present-shot .mech-row { display: contents; }
+body.ws.present-shot #w-view { grid-area: view; } body.ws.present-shot #w-shot { grid-area: shot; } body.ws.present-shot #w-v { grid-area: v; }
+body.ws.present-shot #ws-energy { grid-area: energy; } body.ws.present-shot #ws-matrix { grid-area: matrix; display: flex; }
+body.ws.present-shot #w-draw, body.ws.present-shot #w-hand, body.ws.present-shot #w-strain, body.ws.present-shot #w-latch,
+body.ws.present-shot #w-igl, body.ws.present-shot #w-sec, body.ws.present-shot #w-link, body.ws.present-shot #w-carr,
+body.ws.present-shot #w-pins, body.ws.present-shot #w-cam { display: none; }
+
+/* 16:9 trigger view (?present=trigger): the trigger section large, the 3D view, the latch forces */
+body.ws.present-trigger .wsgrid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: "sec view" "sec latch"; }
+body.ws.present-trigger .ws-contour { transform: scale(.8); transform-origin: top left; }
+body.ws.present-trigger .col, body.ws.present-trigger .mech-row { display: contents; }
+body.ws.present-trigger #w-sec { grid-area: sec; } body.ws.present-trigger #w-view { grid-area: view; }
+body.ws.present-trigger #w-latch { grid-area: latch; }
+body.ws.present-trigger #w-draw, body.ws.present-trigger #w-hand, body.ws.present-trigger #w-strain, body.ws.present-trigger #w-igl,
+body.ws.present-trigger #w-shot, body.ws.present-trigger #w-v, body.ws.present-trigger #w-link, body.ws.present-trigger #w-carr,
+body.ws.present-trigger #w-pins, body.ws.present-trigger #w-cam, body.ws.present-trigger #ws-energy { display: none; }
+body.ws.present-trigger .ws-readouts .ro:is(:nth-child(2), :nth-child(3), :nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8), :nth-child(12)) { display: none; }
+
+/* 4:5 crop (1080 x 1350): the 3D view, the trigger and carriage sections, the traces */
+body.ws.present-45 .wsgrid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) 290px 240px;
+  grid-template-areas: "view view" "sec carr" "pins cam"; }
+body.ws.present-45 .col, body.ws.present-45 .mech-row { display: contents; }
+body.ws.present-45 #w-view { grid-area: view; } body.ws.present-45 #w-sec { grid-area: sec; }
+body.ws.present-45 #w-carr { grid-area: carr; } body.ws.present-45 #w-pins { grid-area: pins; } body.ws.present-45 #w-cam { grid-area: cam; }
+body.ws.present-45 #w-draw, body.ws.present-45 #w-hand, body.ws.present-45 #w-strain, body.ws.present-45 #w-latch,
+body.ws.present-45 #w-shot, body.ws.present-45 #w-v, body.ws.present-45 #w-igl, body.ws.present-45 #w-link, body.ws.present-45 #ws-energy,
+body.ws.present-45 #ws-matrix { display: none; }
+body.ws.present-45 .ws-headline .hl:nth-child(4), body.ws.present-45 .ws-headline .hl:nth-child(5) { display: none; }
+body.ws.present-45 .ws-title .t2 { display: none; }
+body.ws.present-45 .ws-readouts .ro:nth-child(n+8) { display: none; }
+
+/* record mode: a large caption for muted viewing on a phone, and the closing focus on the validation table */
+.ws-caption { position: absolute; left: 16px; right: 16px; bottom: 66px; z-index: 6; pointer-events: none; }
+.ws-caption .c1 { display: inline-block; background: rgba(255,255,255,.95); border: 1px solid var(--line); border-left: 4px solid var(--acc);
+  padding: 6px 12px; font-size: 26px; font-weight: 600; line-height: 1.2; }
+.ws-caption .c2 { display: inline-block; margin-top: 4px; background: rgba(255,255,255,.95); border: 1px solid var(--line); padding: 3px 12px;
+  font-size: 17px; color: var(--fg); font-family: var(--mono); }
+body.ws.present-45 .ws-caption .c1 { font-size: 30px; }
+body.ws.present-45 .ws-caption .c2 { font-size: 19px; }
+body.ws.focus-matrix #ws-matrix { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1.45); width: 760px; z-index: 40;
+  box-shadow: 0 0 0 4000px rgba(233,236,239,.82); }
+body.ws.focus-sec #w-sec { position: fixed; left: 50%; top: 47%; transform: translate(-50%, -50%); width: 1240px; height: 760px; z-index: 40;
+  display: flex; box-shadow: 0 0 0 4000px rgba(233,236,239,.82); }
+body.ws.present-45.focus-sec #w-sec { width: 1000px; height: 880px; top: 45%; }
+body.ws.focus-sec .ws-caption, body.ws.focus-matrix .ws-caption { position: fixed; z-index: 41; bottom: 28px; }
+body.ws.present-45.focus-matrix #ws-matrix { display: flex; transform: translate(-50%, -50%) scale(1.3); width: 760px; }
+body.ws.record .ws-raw, body.ws.record #tl-chips { display: none; }
+
+/* phone (portrait, up to 767 px): one column, scrolling; the 3D view first, then the windows */
+@media (max-width: 767px) {
+  body.ws { display: block; height: auto; overflow: auto; }
+  .wsbar { flex-wrap: wrap; gap: 6px; }
+  .ws-headline { margin-left: 0; width: 100%; overflow-x: auto; }
+  .toolstrip { flex-wrap: wrap; }
+  .tg-status { display: none; }
+  .wsgrid { display: flex; flex-direction: column; padding: 4px; }
+  .col-center { order: 1; } .col-side { order: 2; } .col-plots { order: 3; }
+  .ws-shot-row { display: none; }
+  body.ws.shot-open .ws-shot-row { display: block; max-height: 45vh; overflow: auto; }
+  .ws-shot-toggle { display: inline-block !important; }
+  .col, .mech-row { display: block; }
+  .win { margin-bottom: 6px; }
+  .col-plots .win, .mech-row .win, .col-side .win { height: 240px; }
+  #w-view { height: 62vh; }
+  #w-sec { height: 300px !important; }
+  .ws-readouts { flex-wrap: wrap; }
+  .ro { flex: 0 0 25%; padding: 1px 6px; }
+  .ro .v { font-size: 13px; } .ro .u { display: none; }
+  .ws-readouts .ro:nth-child(n+9) { display: none; }
+  .ws-headline .hl { padding: 2px 6px; flex: 1 1 30%; }
+  .ws-headline .hl .v { font-size: 14px; } .ws-headline .hl .v small, .ws-headline .hl .u { font-size: 9.5px; }
+  .ws-headline .hl:nth-child(4) { display: none; }
+  .ws-title .t2 { font-size: 11px; }
+  .ws-strip-row { padding-left: 0; }
+  .ws-tl-row { grid-template-columns: 1fr; }
+  body.ws .tl-track { margin-left: 46px; margin-top: 16px; }
+  body.ws .ws-tl-row { row-gap: 2px; }
+  body.ws .ws-timeline { position: sticky; bottom: 0; z-index: 10; }
+  .ws-strip { display: none; }
+  .ws-contour { transform: scale(.68); transform-origin: top left; }
+  .col-plots { display: grid; grid-template-rows: none; }
+  .win-energy, .win-matrix { height: auto !important; }
+}
+.ws-shot-toggle { display: none; }
+
+/* TWIN-11 controls on the workstation: cut-away chip, first-load card, follow bolt (light style) */
+body.ws #cutaway { top: 8px; bottom: auto; background: #fff; color: var(--fg); border: 1px solid var(--line); border-left: 3px solid #b8860b;
+  border-radius: 0; padding: 3px 8px; }
+body.ws #cutaway button { color: var(--fg); border: 1px solid var(--line); border-radius: 0; background: #f4f6f8; }
+body.ws #load-card { background: rgba(244,246,248,.85); }
+body.ws #load-card .lc-card { border-radius: 0; box-shadow: none; }
+body.ws .follow { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; }
+body.ws.record #cutaway, body.ws.present #cutaway { display: none; }

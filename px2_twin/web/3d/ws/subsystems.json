@@ -1,0 +1,12 @@
+{
+ "note": "TWIN-UI validation matrix: which sims, checks, effort parts and passed audits belong to each subsystem. Presentation mapping only; every status shown is read at run time from the twin answer (validation, effort), GET /api/twin/run_info (checks) and GET /api/twin/audits (docs/established). Nothing here is a result.",
+ "subsystems": [
+  {"id": "limbs", "label": "Limbs", "detail": "4 split E-glass limbs, 30 x 5", "sims": ["draw_force"], "check_sims": ["draw_force"], "check_ids": ["limb_strain_target", "draw_strain_rear_stop"], "effort": ["limbs", "limb_root", "limb_tips"], "audits": ["STR-14", "STR-03", "STR-08"], "no_model": []},
+  {"id": "cams", "label": "Cams and axle", "detail": "cam D, 7075-T6, HK0608 needles", "sims": ["draw_force", "shot_dynamics"], "check_sims": [], "check_ids": [], "effort": ["cams", "axle_pin", "cam_sleeve"], "audits": ["AS-SIZE", "AS-SIZE-FE", "CAD-FIX", "TWIN-1C"], "no_model": []},
+  {"id": "strings", "label": "String and cables", "detail": "primary string, 2 cables, cable anchors", "sims": ["draw_force", "shot_dynamics"], "check_sims": [], "check_ids": ["draw_brace_tension", "draw_brace_cable_tension"], "effort": ["string", "cable_anchor"], "audits": ["TENS-OPT", "TENS-ROOT2", "BAL-04"], "no_model": ["Tensioner"]},
+  {"id": "cocking", "label": "Cocking: lever, midarm, carriage", "detail": "crank 140 deg, hook-held draw", "sims": ["carriage_statics", "stow_kinematics", "slider_beam"], "check_sims": ["carriage_statics", "stow_kinematics", "slider_beam"], "check_ids": ["hand_force_target", "lever_rear_stop_angle"], "effort": ["carriage", "lever", "midarm", "slotted_body_plates"], "audits": ["TRIG-22", "CAD-C", "TWIN-12"], "no_model": ["Midarm", "Lever", "Slotted body plates"]},
+  {"id": "trigger", "label": "Trigger group", "detail": "rolling nut (D2 steel), sear, trigger", "sims": ["latch_contact"], "check_sims": ["latch_contact"], "check_ids": [], "effort": ["nut", "trigger", "trigger_pins"], "audits": ["TRIG-CHK1", "TRIG-CHK2", "TRIG-NUT", "TRIG-HW"], "no_model": ["Trigger plates", "Sear roller"]},
+  {"id": "shot", "label": "Shot and bolt", "detail": "time-domain launch, energy balance, bolt fit", "sims": ["shot_dynamics", "shot_energy", "bolt"], "check_sims": ["shot_dynamics", "shot_energy", "bolt"], "check_ids": [], "effort": [], "audits": ["BAL-04", "TWIN-5"], "no_model": []},
+  {"id": "riser", "label": "Riser and limb pocket", "detail": "two halves, limb retainers", "sims": [], "check_sims": [], "check_ids": [], "effort": [], "audits": [], "no_model": ["Riser"]}
+ ]
+}
