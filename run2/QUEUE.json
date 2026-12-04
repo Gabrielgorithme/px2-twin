@@ -793,6 +793,26 @@
    "audit_model": "claude-sonnet-5-5"
   },
   {
+   "id": "CAD-SYNC",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "TWIN-13",
+    "CAD-STR",
+    "SLIDE-CHK"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_partmap.py tests/test_drift.py px2_twin/web/3d",
+   "title": "One command to bring a SolidWorks change into the twin, two modes: cosmetic (export + mesh, refuses if a sim input changed) and sim (re-validates the named parts from a dependency registry)",
+   "spec": "run2/specs/CAD-SYNC.md; docs/cad/TWIN-13_export.md; docs/handoffs/TWIN-13.md; tools/drift.py; tools/mesh_pipeline.py; tools/twin_partmap.py; docs/tens_root/ and docs/handoffs/TENS-ROOT2.md; DESIGN_LOCK sections 0 and 6.",
+   "acceptance": [
+    "python -m tools.cad_sync cosmetic: export, mesh set, part map and viewer checks scripted; refuses with a plain message when a part's mass changes > 1 % or a drift-read value leaves its tolerance.",
+    "data/cad_sim_deps.json covers every CAD part a sim or check uses, with its re-validation recipe or 'needs a task'.",
+    "python -m tools.cad_sync sim Tensioner reproduces TENS-ROOT2's margins on today's geometry within the FE convergence; verdict table printed.",
+    "CAD read-only (file list identical), tests for the guard and the registry, docs/cad/CAD_SYNC.md how-to for Gabriel; handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-EDITS",
    "tier": 1,
    "mode": "manual",
@@ -803,7 +823,8 @@
     "CAD-C",
     "CAD-D4",
     "CAD-D5",
-    "CAD-SAFE"
+    "CAD-SAFE",
+    "CAD-SYNC"
    ],
    "tests": "",
    "title": "Gabriel's two manual SolidWorks edits (then: run2.py done GAB-EDITS)",
