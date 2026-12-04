@@ -48,7 +48,8 @@ class StowKinematicsSim(SimModule):
     name = "stow_kinematics"
     label = "Stow Arc, Closer Branch & Plate Sweep (XZ)"
     plane = "XZ"
-    version = "1.0.0"
+    # TWIN-1B 1.1.0: optional run(..., lever_top_profile=) for stow_lever_floor; default output unchanged.
+    version = "1.1.0"
     requires = ["draw_force"]
     design_sections = ("carriage", "plates_sliders", "lever", "stow", "limits", "solver")
     OutputModel = StowKinematicsOutput
@@ -65,7 +66,13 @@ class StowKinematicsSim(SimModule):
         design: DesignSpec,
         cad: CadSnapshot,
         upstream: dict,
+        lever_top_profile: dict | None = None,
     ) -> tuple[StowKinematicsOutput, list[CheckResult]]:
+        """lever_top_profile (TWIN-1B): the stowed lever as drawn, {"points_B": [[x, z_top], ...] with x rising,
+        "source": text}: the lever's top z at each x, from its tip (last x) rearward. stow_lever_floor then
+        compares the front slot bottom at each sample with the lever top at that sample's x, instead of the
+        lever-space rule's flat top (stow.lever_top_z_B up to stow.lever_tip_x_B). Same slot-bottom model, same
+        rule (slot bottom >= lever top). None = the rule's box (default, unchanged)."""
         df: DrawForceOutput = upstream["draw_force"]
         cg = design.carriage
         ps = design.plates_sliders
@@ -215,6 +222,34 @@ class StowKinematicsSim(SimModule):
             samples=samples,
         )
 
+        floor_raw = slot_bottom_min_under_lever  # unrounded, as the margin and status always used it
+        floor_limit = sw.lever_top_z_B
+        floor_note = (f"CAD note: actual stowed lever reaches x={sw.cad_lever_tip_x_B}, top z={sw.cad_lever_top_z_B}; "
+                      f"reshaped in CAD Step 7.")
+        if lever_top_profile is not None:
+            lp = np.asarray(lever_top_profile["points_B"], dtype=float)
+            if lp.ndim != 2 or lp.shape[1] != 2 or len(lp) < 2 or np.any(np.diff(lp[:, 0]) <= 0.0):
+                raise ValueError("lever_top_profile points_B: [[x, z], ...] with x strictly rising, >= 2 points")
+            best = None
+            for s_ in samples:
+                if s_.front_pin_x_B > lp[-1, 0]:
+                    continue  # ahead of the lever tip
+                top = float(np.interp(s_.front_pin_x_B, lp[:, 0], lp[:, 1]))
+                bot = s_.front_pin_z_B - ps.slot_width_mm / 2.0 - 1.5
+                if best is None or bot - top < best[0]:
+                    best = (bot - top, bot, top, s_)
+            if best is None:
+                floor_raw, floor_limit = 999.0, float(lp[-1, 1])
+                floor_note = (f"Lever as drawn (TWIN-1B, {lever_top_profile.get('source', '')}): no front-pin "
+                              f"position behind its tip x {lp[-1, 0]:.3f}.")
+            else:
+                _, bot, top, s_ = best
+                floor_raw, floor_limit = bot, round(top, 3)
+                floor_note = (f"Lever as drawn (TWIN-1B, {lever_top_profile.get('source', '')}): least slot-bottom "
+                              f"to lever-top gap at front pin ({s_.front_pin_x_B:.3f}, {s_.front_pin_z_B:.3f}), "
+                              f"progress {s_.progress:.3f}: slot bottom {bot:.3f} vs lever top {top:.3f} at that x. "
+                              f"Rule box (lever top {sw.lever_top_z_B} up to x {sw.lever_tip_x_B}): slot bottom "
+                              f"{slot_bottom_min_under_lever:.2f}. Slot bottom = pin z - slot/2 - 1.5 mm wall.")
         lim = design.limits
         checks = [
             CheckResult(
@@ -257,14 +292,14 @@ class StowKinematicsSim(SimModule):
                 id="stow_lever_floor",
                 sim=self.name,
                 name="Front slot bottom vs stowed lever tip",
-                value=round(slot_bottom_min_under_lever, 2),
-                limit=sw.lever_top_z_B,
+                value=round(floor_raw, 2),
+                limit=floor_limit,
                 unit="mm",
-                margin=round(slot_bottom_min_under_lever - sw.lever_top_z_B, 2),
-                status="PASS" if slot_bottom_min_under_lever >= sw.lever_top_z_B else "FAIL",
+                margin=round(floor_raw - floor_limit, 2),
+                status="PASS" if floor_raw >= floor_limit else "FAIL",
                 validation_level="simulated",
                 fix_id="#1",
-                note=f"CAD note: actual stowed lever reaches x={sw.cad_lever_tip_x_B}, top z={sw.cad_lever_top_z_B}; reshaped in CAD Step 7.",
+                note=floor_note,
             ),
         ]
         return out, checks

@@ -2967,6 +2967,10 @@ def _corner_check(sim_name: str, corner: dict[str, Any], corner_all: dict[str, A
 
 # Convergence (R14): discrete outcomes must be identical; the half-step sear-break interval must nest
 # inside the full-step one; continuous results must agree within these resolution tolerances.
+# latch_nut_sear_stress default limit: a 7075-T6 nut (the value every preset ran with). A build with another nut
+# passes its own (run(..., nut_sear_contact_limit=)), TWIN-1B.
+NUT_SEAR_LIMIT_7075_MPA = 450.0
+
 CONV_TOL = {
     "thLatched": 0.02,          # deg
     "N_ns": 0.01,               # relative
@@ -3042,7 +3046,8 @@ class LatchContactSim(SimModule):
     name = "latch_contact"
     label = "Nut Latch & Closer Bushing (XZ)"
     plane = "XZ"
-    version = "2.2.0"
+    # TWIN-1B 2.3.0: optional run(..., nut_sear_contact_limit=) for latch_nut_sear_stress; default 450 MPa unchanged.
+    version = "2.3.0"
     requires = ["draw_force", "stow_kinematics"]
     design_sections = ("carriage", "plates_sliders", "latch", "limits", "solver")
     OutputModel = LatchContactOutput
@@ -3075,9 +3080,15 @@ class LatchContactSim(SimModule):
         design: DesignSpec,
         cad: CadSnapshot,
         upstream: dict,
+        nut_sear_contact_limit: dict | None = None,
     ) -> tuple[LatchContactOutput, list[CheckResult]]:
+        """nut_sear_contact_limit (TWIN-1B): {"value": MPa, "basis": text} for the latch_nut_sear_stress row, from a
+        build whose nut is not 7075 (the one-piece hardened steel nut: R9a 3000 MPa, TRIG-NUT). None = 450 MPa, the
+        7075 nut's value (default, unchanged)."""
         df: DrawForceOutput = upstream["draw_force"]
         _stow: StowKinematicsOutput = upstream["stow_kinematics"]
+        ns_lim = NUT_SEAR_LIMIT_7075_MPA if nut_sear_contact_limit is None else float(nut_sear_contact_limit["value"])
+        ns_basis = (None if nut_sear_contact_limit is None else str(nut_sear_contact_limit.get("basis", "")))
         f_string = float(df.points[-1].hook_N) if df.points else float(df.peak_hook_N)
 
         cfg = _build_latch_cfg(design, cad)
@@ -3220,7 +3231,7 @@ class LatchContactSim(SimModule):
         cad_nut_z = cad.latch.nut_pivot_cad_B[1]
         f_trig = out.peak_trigger_pull_N
         trig_status = "PASS" if 5.0 <= f_trig <= 45.0 else ("FAIL" if f_trig > 70.0 or f_trig <= 0.0 else "WARN")
-        stress_status = "PASS" if hertz_mpa <= 450.0 else "WARN"
+        stress_status = "PASS" if hertz_mpa <= ns_lim else "WARN"
         self_hold_status = (
             "FAIL"
             if out.mu_min_self_hold >= _mu_st(design.latch.mu, design.latch)
@@ -3279,15 +3290,17 @@ class LatchContactSim(SimModule):
                 sim=self.name,
                 name="Nut/sear Hertzian contact stress",
                 value=round(hertz_mpa, 1),
-                limit=450.0,
+                limit=ns_lim,
                 unit="MPa",
-                margin=round(450.0 - hertz_mpa, 1),
+                margin=round(ns_lim - hertz_mpa, 1),
                 status=stress_status,
                 validation_level="assumed",
                 fix_id="#31",
                 note=(
                     f"Hand formula, ASSUMED crown r={r_c} mm: N_ns={n_ns:.0f} N on w_nut={w_nut:.1f} mm "
                     f"({line_load:.0f} N/mm). Meaningless if the contact sits on a corner (see latch_corner_contact)."
+                    + (f" Limit {ns_lim:g} MPa from the build: {ns_basis} (the 7075 nut's {NUT_SEAR_LIMIT_7075_MPA:g} "
+                       f"MPa stays the default)." if ns_basis is not None else "")
                 ),
             ),
             CheckResult(
