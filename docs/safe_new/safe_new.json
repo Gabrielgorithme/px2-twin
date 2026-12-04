@@ -1,0 +1,236 @@
+{
+ "provenance": "outlines and clearances: design values from CAD (12-04 STEP, 11-30 lever mesh); latch angles and N_st: simulated (TRIG-HW hw_twin.json); stresses, wire, push force: assumed (hand); nothing measured",
+ "design_A": {
+  "Q": [
+   -209.5,
+   4.5
+  ],
+  "d": 4.0,
+  "dn": 2.6,
+  "slot_w": 3.0,
+  "gap": 0.08,
+  "rest_lo": -1.6,
+  "rest_hi": 0.1,
+  "travel_lo": -1.6,
+  "travel_hi": 22.6,
+  "wall": 2.0,
+  "tooth_top": 7.7,
+  "tooth_x": [
+   -213.0,
+   -206.5
+  ],
+  "shift": 3.0,
+  "len": 32.0,
+  "neck_from_pY": [
+   11.95,
+   23.05
+  ],
+  "shoulder": 0.404,
+  "interlock_deg": 15.3
+ },
+ "option_A": {
+  "Q_B": [
+   -209.5,
+   4.5
+  ],
+  "r_from_trigger_pivot": 6.564,
+  "phi_deg": -13.211,
+  "plate_walls_mm": {
+   "SliderBody_OutPlateV2": {
+    "edge": 2.5,
+    "nearest_hole": 3.061
+   },
+   "SliderBody_MidPlateV2": {
+    "edge": 2.5,
+    "nearest_hole": 3.061
+   },
+   "SliderBody_MidPlate2": {
+    "edge": 2.5,
+    "nearest_hole": 3.061
+   },
+   "SliderBody_OutPlateV2_inner": {
+    "edge": 2.5,
+    "nearest_hole": 3.061
+   },
+   "SliderBody_MidPlateV2_inner": "no material at Q (MidPlateV2's trigger window, y 3.5-5.5)",
+   "SliderBody_MidPlate2_inner": {
+    "edge": 2.5,
+    "nearest_hole": 3.061
+   }
+  },
+  "lever": {
+   "bolt_to_stowed_outline": 5.034,
+   "bolt_to_swept_footprint": 5.034,
+   "swept_alpha_deg": [
+    7.0,
+    139.7
+   ]
+  },
+  "other_outside_parts": {
+   "bolt_top_to_tensioner_wing_z12.9": 6.4,
+   "bolt_to_handle_front_x": 9.39
+  },
+  "bolt_clearances": {
+   "sear_and_roller_sweep": 3.06,
+   "nut_sweep": 16.133,
+   "PIN_C": 7.86,
+   "PIN_D": 4.649,
+   "SEAR_STOP": 10.715,
+   "NUT_STOP": 21.264
+  },
+  "added_trigger_material": {
+   "area_mm2_TL": -10.805,
+   "area_mm2_TR": -6.178,
+   "clear_sear_and_roller_sweep": 2.588,
+   "clear_nut_sweep": 14.256,
+   "clear_sear_spring_coil": 1.055,
+   "clear_sear_spring_leg_S1": 2.48,
+   "clear_PIN_C": 4.761,
+   "clear_PIN_D": 2.755,
+   "clear_SEAR_STOP": 8.171,
+   "clear_NUT_STOP": 18.841,
+   "whole_new_TL_vs_pins_min": 2.201
+  },
+  "safe_engages_at_rest_deg": {
+   "-1.60": true,
+   "-1.00": true,
+   "+0.00": true,
+   "+0.05": true,
+   "+0.10": true
+  },
+  "safe_block_abs_deg_nominal": 1.034,
+  "safe_block_abs_deg_worst": [
+   0.161,
+   1.907
+  ],
+  "safe_margin_to_break_min_deg": 0.893,
+  "fire_neck_free_TL_TR_deg": [
+   null,
+   null
+  ],
+  "fire_neck_free_back_to_deg": [
+   null,
+   null
+  ],
+  "safe_cannot_engage_when_trigger_at_deg": {
+   "2.00": true,
+   "5.00": true,
+   "10.00": true,
+   "15.30": true,
+   "18.00": true,
+   "20.51": true,
+   "22.09": true
+  },
+  "machining": {
+   "TL_keyhole_not_reached_by_R1.1_mm2": 0.529,
+   "TR_slot_not_reached_by_R1.1_mm2": 0.528,
+   "note": "residue only at the slot's open mouth where the cut leaves the part (no corner there)"
+  }
+ },
+ "loads_A": {
+  "yank_150N": {
+   "bolt_force_N": 734.952,
+   "neck_root_nominal_MPa": 772.985,
+   "neck_root_peak_Kt1.55_MPa": 1198.127,
+   "full_section_MPa": 239.141,
+   "neck_shear_MPa": 138.427,
+   "bearing_TriggerLeft_MPa": 79.886,
+   "bearing_MidPlateV2_2mm_MPa": 78.259,
+   "jaw_base_tension_MPa": 34.998,
+   "plate_shear_out_MPa": 62.607
+  },
+  "cap_45N": {
+   "bolt_force_N": 220.486,
+   "neck_root_nominal_MPa": 231.896,
+   "neck_root_peak_Kt1.55_MPa": 359.438,
+   "full_section_MPa": 71.742,
+   "neck_shear_MPa": 41.528,
+   "bearing_TriggerLeft_MPa": 23.966,
+   "bearing_MidPlateV2_2mm_MPa": 23.478,
+   "jaw_base_tension_MPa": 10.499,
+   "plate_shear_out_MPa": 18.782
+  },
+  "allowables": {
+   "bolt_Rm_hardened": 2000.0,
+   "7075_bearing": 250.0,
+   "7075_Sy": 503.0,
+   "6061_shear_yield": 160.0
+  },
+  "engaged_mm": 2.3
+ },
+ "front_arm_section_A": {
+  "TriggerLeft": {
+   "z_material": [
+    -10.836,
+    2.243
+   ],
+   "height": 13.079
+  },
+  "TriggerRight": {
+   "z_material": [
+    -10.836,
+    2.823
+   ],
+   "height": 13.659
+  },
+  "N_st_N": 379.2,
+  "arm_mm": 11.42,
+  "M_Nmm": 4330.464,
+  "sigma_MPa": 14.126,
+  "Sy_7075": 503.0
+ },
+ "detent_A": {
+  "wire_d": 0.8,
+  "free_leg_L": 12.0,
+  "k_N_per_mm": 7.191,
+  "preload_mm": 0.5,
+  "lift_to_pop_mm": 0.334,
+  "wire_force_seated_N": 3.595,
+  "wire_force_pop_N": 5.999,
+  "wire_sigma_MPa": 1432.24,
+  "sigma_over_Rm": 0.597,
+  "push_force_N": 9.017,
+  "travel_mm": 3.0,
+  "wire_centre_from_bolt_axis": 2.066
+ },
+ "detent_A_as_CAD-D5_wire_0.5_leg_4.9": {
+  "wire_d": 0.5,
+  "free_leg_L": 4.9,
+  "k_N_per_mm": 16.116,
+  "preload_mm": 0.41,
+  "lift_to_pop_mm": 0.196,
+  "wire_force_seated_N": 6.607,
+  "wire_force_pop_N": 9.773,
+  "wire_sigma_MPa": 3902.374,
+  "sigma_over_Rm": 1.567,
+  "push_force_N": 14.689,
+  "travel_mm": 3.0,
+  "wire_centre_from_bolt_axis": 2.054
+ },
+ "option_B": {
+  "flats_across": 2.8,
+  "Z_mm3": 4.374,
+  "bolt_force_150N": 734.952,
+  "sigma_150N_MPa": 325.575,
+  "bearing_both_halves_MPa": 17.499,
+  "lever": "thumb lever at |y| 18-20 (outboard of the crank plates' 16.9), 90 deg swing forward <-> down; the Tensioner wing (z >= 12.9) bars an upward swing",
+  "new_parts": [
+   "shaft (turned, 2 flats, clip groove, hardened)",
+   "thumb lever (7075 flat, D-hole + M2 set screw)",
+   "E-clip DIN 6799 for \u00d83.2 groove",
+   "ball-spring detent in the lever (2 notches 90 deg)"
+  ]
+ },
+ "option_C": {
+  "plunger_force_150N": 585.474,
+  "plunger_stress_MPa": 82.828,
+  "wall_to_M4_cross_screw_at_x-222.9": -0.01,
+  "parts_changed": [
+   "Tensioner rear block + plate (bore \u00d83, TENS-ROOT2 part)",
+   "HandleMiddle / TopHandle (slider guide)",
+   "M4x30 cross screw moved (wall 0 today)",
+   "new slider, plunger, spring, detent"
+  ],
+  "travel_mm": 2.9
+ }
+}
