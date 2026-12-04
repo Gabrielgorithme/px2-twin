@@ -1166,12 +1166,12 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-R",
+    "CAD-D5",
     "TWIN-3"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d/test_viewer3d.py",
    "title": "SolidWorks (read-only, small): export the current assembly in the Load configuration to a dated STEP, rebuild the mesh set and the part map for the viewer",
-   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-13' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: DESIGN_LOCK section 6; tools/mesh_pipeline.py; px2_twin/web/3d/README.md ('Geometry', 'Mesh set').",
+   "spec": "docs/handoffs/TWIN-PLAN.md section 7 'TWIN-13' (read sections 3.2 and 3.3 first: the correctness rules and the consistency tests); DESIGN_LOCK sections 0 and 1. Then: DESIGN_LOCK section 6; tools/mesh_pipeline.py; px2_twin/web/3d/README.md ('Geometry', 'Mesh set'). Coordinator 12-04 (Gabriel: the next SolidWorks turns go to the twin): TWIN-13 now runs right after CAD-D5 and TWIN-1C, before CAD-A3 and CAD-R; it exports the geometry as it is now (strings and cable anchors are redrawn later by CAD-A3). The how-to (docs/cad/TWIN-13_export.md) is re-run after CAD-Z for the final pack.",
    "acceptance": [
     "PX2.SLDASM opened, Load configuration, zero rebuild errors, Save As STEP to OneDrive PX2 STEP\\PX2_<date>.STEP (new file; nothing overwritten); no part, sketch, mate or configuration edited or saved; folder modification times before and after in the handoff.",
     "python -m tools.mesh_pipeline on that file: frame check PASS; python -m tools.twin_partmap on the new mesh id: every animated part within 0.5 mm or listed with the reason; the 2026-11-15 mesh set stays selectable.",
