@@ -1166,6 +1166,24 @@
    ]
   },
   {
+   "id": "TWIN-UI",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-11"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Twin interface redesign by a design-director agent (Gabriel's brief, 12-04): one master timeline driving every synchronised window, live trigger section, cross-checks and validation matrix, presentation and record modes",
+   "spec": "run2/specs/TWIN-UI.md (Gabriel's brief, verbatim); px2_twin/web/3d/README.md; docs/handoffs/TWIN-PLAN.md; the TWIN-* handoffs.",
+   "acceptance": [
+    "Design checkpoint: one or two directions as rendered screenshots of the real interface with real data, approved by Gabriel before the build-out.",
+    "Every window synchronised to one master timeline; smooth scrubbing with every window open (frame time measured).",
+    "No invented data: every number, curve and vector traced to a simulation or the CAD in the README; simulations, solver results and CAD unchanged; editing functions kept.",
+    "Presentation mode (16:9 and 4:5), record mode (30-60 s scripted path), three hero stills, README with each window's source and validation status."
+   ]
+  },
+  {
    "id": "TWIN-12",
    "tier": 3,
    "mode": "auto",
