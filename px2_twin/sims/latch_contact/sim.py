@@ -3047,7 +3047,7 @@ class LatchContactSim(SimModule):
     label = "Nut Latch & Closer Bushing (XZ)"
     plane = "XZ"
     # TWIN-1B 2.3.0: optional run(..., nut_sear_contact_limit=) for latch_nut_sear_stress; default 450 MPa unchanged.
-    version = "2.3.0"
+    version = "2.4.0"  # STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
     requires = ["draw_force", "stow_kinematics"]
     design_sections = ("carriage", "plates_sliders", "latch", "limits", "solver")
     OutputModel = LatchContactOutput
@@ -3081,8 +3081,11 @@ class LatchContactSim(SimModule):
         cad: CadSnapshot,
         upstream: dict,
         nut_sear_contact_limit: dict | None = None,
+        f_string_N: float | None = None,
     ) -> tuple[LatchContactOutput, list[CheckResult]]:
-        """nut_sear_contact_limit (TWIN-1B): {"value": MPa, "basis": text} for the latch_nut_sear_stress row, from a
+        """f_string_N (STR-SEAT): the string force the nut holds, from a build that solves it on the nut seat at the
+        latched x (px2_twin.core.string_seat). None = draw_force points[-1].hook_N, the full-draw force on the
+        `points` holder (default, unchanged). nut_sear_contact_limit (TWIN-1B): {"value": MPa, "basis": text} for the latch_nut_sear_stress row, from a
         build whose nut is not 7075 (the one-piece hardened steel nut: R9a 3000 MPa, TRIG-NUT). None = 450 MPa, the
         7075 nut's value (default, unchanged)."""
         df: DrawForceOutput = upstream["draw_force"]
@@ -3090,6 +3093,8 @@ class LatchContactSim(SimModule):
         ns_lim = NUT_SEAR_LIMIT_7075_MPA if nut_sear_contact_limit is None else float(nut_sear_contact_limit["value"])
         ns_basis = (None if nut_sear_contact_limit is None else str(nut_sear_contact_limit.get("basis", "")))
         f_string = float(df.points[-1].hook_N) if df.points else float(df.peak_hook_N)
+        if f_string_N is not None:
+            f_string = float(f_string_N)
 
         cfg = _build_latch_cfg(design, cad)
         sim = _LatchSim(cfg)

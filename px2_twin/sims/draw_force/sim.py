@@ -212,7 +212,7 @@ class DrawForceSim(SimModule):
     name = "draw_force"
     label = "Limbs, Cams & Strings (XY)"
     plane = "XY"
-    version = "1.4.0"  # STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
+    version = "1.5.0"  # STR-SEAT: seat arc radius per holder (kink_r, points_seat, hook_seat arguments, px2_twin.core.string_seat); defaults bit-identical; kink_r_mm fields added. 1.4.0 STR-14 (merge): cam_polylines argument (cam proposals), default unchanged; bypasses the memo. 1.3.0 STR-12 rework: hook_points (whole draw on the hooks, additive; all other outputs unchanged). 1.2.0 STR-11: length_kink_y (string path) argument, default unchanged. 1.1.1 STR-06: ripped_one_edge section (I from core.sections); brace-tension checks labelled simulated. 1.1.0 STR-09: over-travel, membrane strain, kink y
     requires = []
     design_sections = ("limbs_strings", "limits", "solver", "carriage", "plates_sliders")
     OutputModel = DrawForceOutput
@@ -254,6 +254,9 @@ class DrawForceSim(SimModule):
         probe_string_xs: list[float] | None = None,
         kink_y: float | None = None,
         length_kink_y: float | None = None,
+        kink_r: float | None = None,
+        points_seat: tuple[float, float] | None = None,
+        hook_seat: tuple[float, float] | None = None,
     ):
         """STR-10: run with the two-support root and/or the CAD tip grip (options; None = the default model,
         identical to run()). Returns (out, checks, probes, extras). extras is None without the root option;
@@ -262,11 +265,13 @@ class DrawForceSim(SimModule):
         M3x6 head). See px2_twin/sims/draw_force/root.py. kink_y and length_kink_y (STR-11) as in
         solve_at_string_x."""
         return self._solve(design, cad, probe_string_xs=probe_string_xs, kink_y=kink_y,
-                           length_kink_y=length_kink_y, root=root, tip=tip)
+                           length_kink_y=length_kink_y, root=root, tip=tip, kink_r=kink_r, points_seat=points_seat,
+                           hook_seat=hook_seat)
 
     def solve_at_string_x(
         self, design: DesignSpec, cad: CadSnapshot, string_xs: list[float], kink_y: float | None = None,
-        length_kink_y: float | None = None, cam_polylines=None,
+        length_kink_y: float | None = None, cam_polylines=None, kink_r: float | None = None,
+        points_seat: tuple[float, float] | None = None, hook_seat: tuple[float, float] | None = None,
     ) -> tuple[DrawForceOutput, list[DrawPoint | None]]:
         """Run the sim, then solve the whole system exactly at each requested string x (STR-09).
 
@@ -287,16 +292,26 @@ class DrawForceSim(SimModule):
         or by px2_twin.sims.string_opt.cam_variants. String lengths are then measured on those tracks at the
         CAD Load pose. None = the snapshot's cam (default, bit-identical). Used for cam PROPOSALS only.
 
+        STR-SEAT (px2_twin.core.string_seat): a seat is (kink_y, kink_r), the centre y and the radius of the arc of
+        the string centreline where it leaves its holder. kink_r goes with kink_y (None = the snapshot's
+        hook_pin_r_mm). points_seat puts `points` (and the probes) on that seat while the hook-held lists are still
+        solved; hook_seat is the seat of hook_points and overtravel_points (None = outer face of
+        plates_sliders.plate_y_band with hook_pin_r_mm, as before). Both None = bit-identical to before. The string
+        lengths always stay those of the length path (length_kink_y with hook_pin_r_mm).
+
         Each probe is marched from the nearest solved point of the sweep. A probe that does not
         converge, or lies outside [over-travel end, brace], returns None.
         """
         out, _, probes, _ = self._solve(design, cad, probe_string_xs=list(string_xs), kink_y=kink_y,
-                                        length_kink_y=length_kink_y, cam_polylines=cam_polylines)
+                                        length_kink_y=length_kink_y, cam_polylines=cam_polylines, kink_r=kink_r,
+                                        points_seat=points_seat, hook_seat=hook_seat)
         return out, probes
 
     def _solve(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
                kink_y: float | None = None, length_kink_y: float | None = None,
-               root: RootOption | None = None, tip: TipGrip | None = None, cam_polylines=None):
+               root: RootOption | None = None, tip: TipGrip | None = None, cam_polylines=None,
+               kink_r: float | None = None, points_seat: tuple[float, float] | None = None,
+               hook_seat: tuple[float, float] | None = None):
         """Memoised front of _solve_raw (STR-12 rework 3: the merge's full suite timed out after hook_points
         doubled the cost of a run). The solve is deterministic in (design, cad, arguments), so a repeat within
         the process returns deep copies of the first result: bit-identical, and nothing a caller mutates leaks
@@ -305,16 +320,23 @@ class DrawForceSim(SimModule):
         module-level name of this module and every attribute of DrawForceSim is the object it was at import:
         string_opt.mesh_track swaps _build_cam_polylines, which no content key sees, so then no memo at all."""
         if root is not None or tip is not None or cam_polylines is not None or not _module_pristine():
-            return self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, root, tip, cam_polylines)
+            return self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, root, tip, cam_polylines,
+                                   kink_r, points_seat, hook_seat)
+        seats = (kink_r, points_seat, hook_seat)
         key = hashlib.sha256("".join((
             design.model_dump_json(), cad.model_dump_json(),
             repr(None if probe_string_xs is None else [float(v) for v in probe_string_xs]),
             repr(None if kink_y is None else float(kink_y)),
             repr(None if length_kink_y is None else float(length_kink_y)),
+            "" if seats == (None, None, None) else repr((
+                None if kink_r is None else float(kink_r),
+                None if points_seat is None else tuple(float(v) for v in points_seat),
+                None if hook_seat is None else tuple(float(v) for v in hook_seat))),
         )).encode("utf-8")).hexdigest()
         hit = _SOLVE_MEMO.get(key)
         if hit is None:
-            hit = self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, None, None)
+            hit = self._solve_raw(design, cad, probe_string_xs, kink_y, length_kink_y, None, None, None,
+                                  kink_r, points_seat, hook_seat)
             _SOLVE_MEMO[key] = hit
             while len(_SOLVE_MEMO) > _SOLVE_MEMO_MAX:
                 _SOLVE_MEMO.popitem(last=False)
@@ -326,7 +348,9 @@ class DrawForceSim(SimModule):
 
     def _solve_raw(self, design: DesignSpec, cad: CadSnapshot, probe_string_xs: list[float] | None = None,
                    kink_y: float | None = None, length_kink_y: float | None = None,
-                   root: RootOption | None = None, tip: TipGrip | None = None, cam_polylines=None):
+                   root: RootOption | None = None, tip: TipGrip | None = None, cam_polylines=None,
+                   kink_r: float | None = None, points_seat: tuple[float, float] | None = None,
+                   hook_seat: tuple[float, float] | None = None):
         warnings.filterwarnings("ignore")
         ls = design.limbs_strings
         sv = design.solver
@@ -484,13 +508,19 @@ class DrawForceSim(SimModule):
         # STR-09 rework (audit STR-09.1): where the string bends along y depends on what holds it.
         # pin_y (snapshot hook_pin_y_B) is the CAD Load kink; lp0 is measured there (STR-11: at ky_len).
         ky_sweep = ky_len if kink_y is None else float(kink_y)
+        # STR-SEAT: the arc radius of each holder. r_sweep goes with ky_sweep (points, probes); pin_r stays the
+        # length path's. points_seat moves `points` to a seat without turning off the hook-held lists.
+        r_sweep = pin_r if kink_r is None or kink_y is None else float(kink_r)
+        if kink_y is None and points_seat is not None:
+            ky_sweep, r_sweep = float(points_seat[0]), float(points_seat[1])
 
-        def eqs(x_vec, pin_x: float | None, lp: float, ls_len: float, post: np.ndarray, ky: float = pin_y):
+        def eqs(x_vec, pin_x: float | None, lp: float, ls_len: float, post: np.ndarray, ky: float = pin_y,
+                r: float = pin_r):
             m0, fx, fy, phi, tp = x_vec
             f_vec = np.array([fx, fy], dtype=float)
             axle, mres, _ = shoot_limb(m0, f_vec)
             try:
-                pr = _primary_wrap(p1, s1, tau1, ky, pin_r, axle, phi, pin_x)
+                pr = _primary_wrap(p1, s1, tau1, ky, r, axle, phi, pin_x)
                 sc = _secondary_wrap(p2, s2, tau2, post, axle, phi)
             except Exception:
                 return [1e3] * 5
@@ -502,12 +532,12 @@ class DrawForceSim(SimModule):
             fs = tp * pr["u"] + ts * sc["u"]
             return [mres / 1e3, fx - fs[0], fy - fs[1], pr["L"] - lp, sc["L"] - ls_len]
 
-        def eval_state(x_vec, pin_x: float | None, post: np.ndarray, ky: float = pin_y) -> dict:
+        def eval_state(x_vec, pin_x: float | None, post: np.ndarray, ky: float = pin_y, r: float = pin_r) -> dict:
             m0, fx, fy, phi, tp = x_vec
             f_vec = np.array([fx, fy], dtype=float)
             axle, _, traj = shoot_limb(m0, f_vec, record=True)
             s_arr, xs_arr, ys_arr, ths_arr, m_arr = traj[:5]
-            pr = _primary_wrap(p1, s1, tau1, ky, pin_r, axle, phi, pin_x)
+            pr = _primary_wrap(p1, s1, tau1, ky, r, axle, phi, pin_x)
             sc = _secondary_wrap(p2, s2, tau2, post, axle, phi)
             dp = _lever_arm(axle, pr["t"], pr["u"])
             ds = _lever_arm(axle, sc["t"], sc["u"])
@@ -554,24 +584,31 @@ class DrawForceSim(SimModule):
                 axial_clamp=float(n_ax[0]),
                 strain_total_pct=strain_total_pct,
                 kink_y=float(ky),
+                kink_r=float(r),
             )
 
         def converged(info, ier) -> bool:
             return ier == 1 and float(np.abs(info["fvec"]).max()) < 1e-5
 
-        def to_kink(x_state, pin_x_: float, ky_from: float, ky_to: float):
-            """Same string, same string x: move the bend point along y in steps of at most 0.5 mm."""
-            n = max(1, int(math.ceil(abs(ky_to - ky_from) / 0.5)))
+        def to_kink(x_state, pin_x_: float, ky_from: float, ky_to: float, r_from: float = pin_r,
+                    r_to: float | None = None):
+            """Same string, same string x: move the bend point along y in steps of at most 0.5 mm (STR-SEAT: and
+            its arc radius; pin_x_ is the arc centre x for r_from, the string x pin_x_ - r_from is kept)."""
+            r_to = r_from if r_to is None else r_to
+            sx_ = pin_x_ - r_from
+            px_ = lambda r_k: pin_x_ if r_k == r_from else sx_ + r_k  # noqa: E731  exact when r is unchanged
+            n = max(1, int(math.ceil(max(abs(ky_to - ky_from), abs(r_to - r_from)) / 0.5)))
             for k in range(1, n + 1):
                 ky_k = ky_from + (ky_to - ky_from) * k / n if k < n else ky_to
-                xn, info, ier, _ = fsolve(eqs, x_state, args=(pin_x_, lp_tgt, ls_tgt, post_tgt, ky_k),
+                r_k = r_from + (r_to - r_from) * k / n if k < n else r_to
+                xn, info, ier, _ = fsolve(eqs, x_state, args=(px_(r_k), lp_tgt, ls_tgt, post_tgt, ky_k, r_k),
                                           full_output=True)
                 if not converged(info, ier):
                     return None
                 x_state = xn
             return x_state
 
-        def march(x_state, s_from: float, s_to: float, ky: float):
+        def march(x_state, s_from: float, s_to: float, ky: float, r: float = pin_r):
             """Continuation in string x from a solved state, in draw steps (halved on failure)."""
             h = float(sv.draw_step_mm)
             h_min = h / 8.0
@@ -579,7 +616,7 @@ class DrawForceSim(SimModule):
             while abs(s_to - s_cur) > 1e-12:
                 d = s_to - s_cur
                 s_tgt = s_to if abs(d) <= h else s_cur + math.copysign(h, d)
-                xn, info, ier, _ = fsolve(eqs, x_state, args=(s_tgt + pin_r, lp_tgt, ls_tgt, post_tgt, ky),
+                xn, info, ier, _ = fsolve(eqs, x_state, args=(s_tgt + r, lp_tgt, ls_tgt, post_tgt, ky, r),
                                           full_output=True)
                 if not converged(info, ier):
                     if h > h_min * 1.05:
@@ -592,8 +629,8 @@ class DrawForceSim(SimModule):
 
         extras_by_id: dict[int, dict] = {}
 
-        def make_point(st: dict, pin_x: float, brace_x: float) -> DrawPoint:
-            string_x = pin_x - pin_r
+        def make_point(st: dict, pin_x: float, brace_x: float, r: float = pin_r) -> DrawPoint:
+            string_x = pin_x - r
             pt = _make_point(st, pin_x, string_x, brace_x)
             if st.get("root") is not None:
                 extras_by_id[id(pt)] = st["root"]
@@ -625,6 +662,7 @@ class DrawForceSim(SimModule):
                 axial_clamp_N=st["axial_clamp"],
                 strain_total_pct=st["strain_total_pct"],
                 kink_y_B=st.get("kink_y"),
+                kink_r_mm=st.get("kink_r"),
             )
 
         # 1. Solve Load point + continuation to target (delta_Lp, delta_Ls, secondary_post_B)
@@ -640,8 +678,8 @@ class DrawForceSim(SimModule):
             ls_k = ls0 + ls.delta_Ls_mm * frac
             post_k = post0 + (post_tgt - post0) * frac
             x_cur = fsolve(eqs, x_cur, args=(load_pin_x, lp_k, ls_k, post_k, ky_len))
-        if kink_y is not None:
-            x_cur = to_kink(x_cur, float(load_pin_x), ky_len, ky_sweep)
+        if kink_y is not None or points_seat is not None:
+            x_cur = to_kink(x_cur, float(load_pin_x), ky_len, ky_sweep, pin_r, r_sweep)
             if x_cur is None:
                 raise RuntimeError(f"draw_force: no solution with the string bent at y {ky_sweep:.3f} at full draw")
 
@@ -708,14 +746,14 @@ class DrawForceSim(SimModule):
 
         # 3. Sweep from full draw (load_pin_x) forward toward brace
         pts_raw: list[DrawPoint] = []
-        pin_x = float(load_pin_x)
+        pin_x = float(load_pin_x) if r_sweep == pin_r else float(load_pin_x) - pin_r + r_sweep  # full-draw string x on the sweep's holder (STR-SEAT)
         step = float(sv.draw_step_mm)
         min_step = step / 8.0
         max_iters = max(400, int(250.0 / min_step) + 50)
         x_solve = x_cur
         solved_x: list[tuple[float, np.ndarray]] = []  # (string x, solver state) of every solved point
         for _ in range(max_iters):
-            xn, info, ier, _ = fsolve(eqs, x_solve, args=(pin_x, lp_tgt, ls_tgt, post_tgt, ky_sweep),
+            xn, info, ier, _ = fsolve(eqs, x_solve, args=(pin_x, lp_tgt, ls_tgt, post_tgt, ky_sweep, r_sweep),
                                       full_output=True)
             if not (ier == 1 and float(np.abs(info["fvec"]).max()) < 1e-5):
                 if step > min_step * 1.05:
@@ -724,9 +762,9 @@ class DrawForceSim(SimModule):
                     continue
                 break
             x_solve = xn
-            st = eval_state(x_solve, pin_x, post_tgt, ky_sweep)
-            string_x = pin_x - pin_r
-            pts_raw.append(make_point(st, pin_x, brace_x))
+            st = eval_state(x_solve, pin_x, post_tgt, ky_sweep, r_sweep)
+            string_x = pin_x - r_sweep
+            pts_raw.append(make_point(st, pin_x, brace_x, r_sweep))
             solved_x.append((float(string_x), np.array(x_solve, dtype=float)))
             if float(st["primary"]["u"][0]) > -0.02 or string_x >= brace_x:
                 break
@@ -781,7 +819,13 @@ class DrawForceSim(SimModule):
         ov_end = float(min(cg.rear_stop_x_B + cg.hx, cg.rear_stop_x_B + seat_dx))
         band = design.plates_sliders.plate_y_band
         ky_ov = float(max(abs(band[0]), abs(band[1]))) if kink_y is None else ky_sweep
+        r_ov = pin_r if kink_y is None else r_sweep
+        if kink_y is None and hook_seat is not None:  # STR-SEAT: the sliders seat
+            ky_ov, r_ov = float(hook_seat[0]), float(hook_seat[1])
+        same_ov = (ky_ov, r_ov) == (ky_sweep, r_sweep)
         full_string_x = float(load_pin_x) - pin_r
+        px_sw = float(load_pin_x) if r_sweep == pin_r else full_string_x + r_sweep  # full-draw arc x, sweep holder
+        px_ov = float(load_pin_x) if r_ov == pin_r else full_string_x + r_ov  # full-draw arc x, hook holder
         ov_pts: list[DrawPoint] = []
         ov_note = ""
         x_o = solved_x[0][1] if solved_x and abs(solved_x[0][0] - full_string_x) < 1e-9 else None
@@ -792,13 +836,13 @@ class DrawForceSim(SimModule):
             ov_note = (f"no over-travel: rear stop {cg.rear_stop_x_B:.3f} + seat puts the string at {ov_end:.3f}, "
                        f"not behind full draw {full_string_x:.3f}")
             x_o = None
-        elif ky_ov != ky_sweep:
-            x_o = to_kink(x_o, float(load_pin_x), ky_sweep, ky_ov)
+        elif not same_ov:
+            x_o = to_kink(x_o, px_sw, ky_sweep, ky_ov, r_sweep, r_ov)
             if x_o is None:
                 ov_note = f"no solution with the string bent at y {ky_ov:.3f} at full draw; no over-travel solved"
             else:
-                st = eval_state(x_o, float(load_pin_x), post_tgt, ky_ov)
-                pt = unwrap_to(make_point(st, float(load_pin_x), brace_x), ref_phi)
+                st = eval_state(x_o, px_ov, post_tgt, ky_ov, r_ov)
+                pt = unwrap_to(make_point(st, px_ov, brace_x, r_ov), ref_phi)
                 ref_phi = pt.phi_deg
                 ov_pts.append(pt)
         if x_o is not None:
@@ -807,7 +851,7 @@ class DrawForceSim(SimModule):
             h_min = h / 8.0
             while s_cur > ov_end + 1e-9:
                 s_tgt = max(ov_end, s_cur - h)
-                xn, info, ier, _ = fsolve(eqs, x_o, args=(s_tgt + pin_r, lp_tgt, ls_tgt, post_tgt, ky_ov),
+                xn, info, ier, _ = fsolve(eqs, x_o, args=(s_tgt + r_ov, lp_tgt, ls_tgt, post_tgt, ky_ov, r_ov),
                                           full_output=True)
                 if not converged(info, ier):
                     if h > h_min * 1.05:
@@ -816,11 +860,11 @@ class DrawForceSim(SimModule):
                     ov_note = f"over-travel stopped: no converged solution past string x {s_cur:.3f}"
                     break
                 x_o = xn
-                st = eval_state(x_o, s_tgt + pin_r, post_tgt, ky_ov)
-                pt = unwrap_to(make_point(st, s_tgt + pin_r, brace_x), ref_phi)
+                st = eval_state(x_o, s_tgt + r_ov, post_tgt, ky_ov, r_ov)
+                pt = unwrap_to(make_point(st, s_tgt + r_ov, brace_x, r_ov), ref_phi)
                 ref_phi = pt.phi_deg
                 ov_pts.append(pt)
-                if ky_ov == ky_sweep:
+                if same_ov:
                     solved_x.append((float(s_tgt), np.array(x_o, dtype=float)))
                 s_cur = s_tgt
             if not ov_note:
@@ -841,24 +885,25 @@ class DrawForceSim(SimModule):
         elif not solved_x or abs(solved_x[0][0] - full_string_x) > 1e-9:
             hook_note = "not solved: full draw did not converge"
         else:
-            x_h = to_kink(np.array(solved_x[0][1], dtype=float), float(load_pin_x), ky_sweep, ky_ov)
+            x_h = to_kink(np.array(solved_x[0][1], dtype=float), px_sw, ky_sweep, ky_ov, r_sweep, r_ov)
             hook_note = ""
             if x_h is None:
                 hook_note = f"not solved: no solution with the string bent at y {ky_ov:.3f} at full draw"
             s_prev = full_string_x
             for p in (reversed(pts_sorted) if x_h is not None else []):  # full draw -> brace
                 sx = float(p.string_x_B)
+                px_h = float(p.pin_x_B) if r_ov == r_sweep else sx + r_ov  # exact when the radius is unchanged
                 if abs(sx - s_prev) > 1e-12:
-                    xn, info, ier, _ = fsolve(eqs, x_h, args=(p.pin_x_B, lp_tgt, ls_tgt, post_tgt, ky_ov),
+                    xn, info, ier, _ = fsolve(eqs, x_h, args=(px_h, lp_tgt, ls_tgt, post_tgt, ky_ov, r_ov),
                                               full_output=True)
                     if not converged(info, ier):
-                        xn = march(x_h, s_prev, sx, ky_ov)
+                        xn = march(x_h, s_prev, sx, ky_ov, r_ov)
                     if xn is None:
                         hook_note = f"stopped: no converged solution forward of string x {s_prev:.3f}"
                         break
                     x_h = xn
-                st = eval_state(x_h, p.pin_x_B, post_tgt, ky_ov)
-                hook_pts.append(make_point(st, p.pin_x_B, brace_x))
+                st = eval_state(x_h, px_h, post_tgt, ky_ov, r_ov)
+                hook_pts.append(make_point(st, px_h, brace_x, r_ov))
                 s_prev = sx
             hook_pts = sorted(hook_pts, key=lambda r: r.draw_mm)
             ref = {round(p.string_x_B, 9): p.phi_deg for p in pts_sorted}
@@ -869,20 +914,20 @@ class DrawForceSim(SimModule):
 
         # 5. STR-09: exact probes at requested string positions, on the holder of the sweep (ky_sweep)
         probes: list[DrawPoint | None] = []
-        same_holder = pts_sorted + (ov_pts if ky_ov == ky_sweep else [])
+        same_holder = pts_sorted + (ov_pts if same_ov else [])
         for sx in probe_string_xs or []:
             sx = float(sx)
             if not solved_x or sx < ov_end - 1e-9 or sx > brace_x:
                 probes.append(None)
                 continue
             j = int(np.argmin([abs(sx - s0) for s0, _ in solved_x]))
-            xn = march(solved_x[j][1], solved_x[j][0], sx, ky_sweep)
+            xn = march(solved_x[j][1], solved_x[j][0], sx, ky_sweep, r_sweep)
             if xn is None:
                 probes.append(None)
                 continue
-            st = eval_state(xn, sx + pin_r, post_tgt, ky_sweep)
+            st = eval_state(xn, sx + r_sweep, post_tgt, ky_sweep, r_sweep)
             k = int(np.argmin([abs(sx - p.string_x_B) for p in same_holder]))
-            probes.append(unwrap_to(make_point(st, sx + pin_r, brace_x), same_holder[k].phi_deg))
+            probes.append(unwrap_to(make_point(st, sx + r_sweep, brace_x, r_sweep), same_holder[k].phi_deg))
 
         # Downsample cam polylines for UI rendering (~150 points max)
         stride1 = max(1, len(p1) // 120)
@@ -921,6 +966,8 @@ class DrawForceSim(SimModule):
             hook_points=hook_pts,
             hook_note=hook_note,
             hook_kink_y_B=ky_ov if hook_pts else None,
+            kink_r_mm=r_sweep,
+            overtravel_kink_r_mm=r_ov,
         )
 
         lim = design.limits
