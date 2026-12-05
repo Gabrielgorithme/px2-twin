@@ -1024,11 +1024,12 @@
     "GAB-EDITS",
     "CAD-STR",
     "CAD-GAB2",
-    "CAD-GAB2C"
+    "CAD-GAB2C",
+    "STR-SEAT"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py tests/test_drift.py tests/test_drift_classification.py px2_twin/web/3d",
    "title": "Sized strings into the twin (centreline offset, mass, EA; sims re-run) and into the CAD (string parts at their real diameters)",
-   "spec": "run2/specs/STR-MODEL.md; data/string_spec.json; docs/handoffs/STR-SIZE.md; docs/handoffs/CAD-STR.md; DESIGN_LOCK sections 0, 6 and 21.",
+   "spec": "run2/specs/STR-MODEL.md; data/string_spec.json; docs/handoffs/STR-SIZE.md; docs/handoffs/CAD-STR.md; DESIGN_LOCK sections 0, 6 and 21. run2/specs/STR-SEAT.md and docs/handoffs/STR-SEAT.md: use STR-SEAT's seat function (sliders while cocking, nut once latched); don't model the seat again.",
    "acceptance": [
     "Functions list first, each with numbers before and after; centreline-vs-contact finding stated plainly with its effect on draw force, energy and bolt speed.",
     "Presets use the sized mass and EA; every number that moved > 1 % listed; no margin fails (or needs_human).",
@@ -1554,6 +1555,73 @@
     "A table: part, section, AS-SIZE value, FE value, ratio, margins before and after, verdict.",
     "Any part that fails is stated plainly at the top with its fix direction and a follow-up list; nothing redesigned here.",
     "The handoff was written early and kept current; no FE run above about 3 GB."
+   ]
+  },
+  {
+   "id": "STR-SEAT",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py tests/test_drift.py tests/test_drift_classification.py px2_twin/sims/string_opt px2_twin/sims/latch_contact px2_twin/web/3d",
+   "title": "String seat: wide carriage sliders while cocking (rear stop) vs the narrow frozen nut once latched; sims, sizing margins and the twin's string animation (Gabriel 12-05)",
+   "spec": "run2/specs/STR-SEAT.md; data/string_spec.json; docs/handoffs/STR-SIZE.md; docs/handoffs/SLIDE-CHK.md; docs/handoffs/CAD-GAB2.md; px2_twin/sims/string_opt/positions.py; DESIGN_LOCK sections 3 (nut frozen), 4 and 21 (dry fire).",
+   "acceptance": [
+    "Functions list first; what each sim assumes for the seat today, stated plainly.",
+    "One seat function (sliders or nut by carriage pose and phase) used by the sims and the twin; sims re-run; every number that moved > 1 % listed in a before/after table (string and cable peaks, draw force, limb strain, nut/latch at handover, carriage pins and iglidur at the rear stop, energy and bolt speed).",
+    "Margins re-checked (STR-SIZE normal and dry fire, limbs, latch, pins, iglidur); a failing margin stops with needs_human and a proposed fix (not the nut).",
+    "Twin: per-sample seat channel; the string drawn on the sliders while cocking, handed to the nut, resting on the nut after; screenshots; handoff with a plain 3-5 line summary for Gabriel and ## Decisions. No SolidWorks."
+   ]
+  },
+  {
+   "id": "TWIN-UI4-A",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-UI3-A"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Workstation: variation A becomes the main page; trigger section shows the iglidur closer, cam view never blank in the latch, real cam outline, the old 2D top view replaces the pins view (Gabriel 12-05)",
+   "spec": "run2/specs/TWIN-UI4.md (TWIN-UI4-A and the shared rules); docs/handoffs/TWIN-UI3-A.md; docs/handoffs/CAD-GAB2.md (item 3); docs/twin_ui/README.md.",
+   "acceptance": [
+    "\"/\" opens ws_v/a with build p2_pick; ws.html and /panels still reachable; tests updated.",
+    "Each of items 2-5 shown with before/after screenshots; pins-view numbers still reachable (say where).",
+    "Viewer self-tests run from PowerShell pass; browsers closed in a finally; no videos; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-UI4-B",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-UI3-A"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Workstation look: dark mode, no-value parts in the 0.0 purple with a small cue, effort colours off with realistic materials (limbs black) (Gabriel 12-05)",
+   "spec": "run2/specs/TWIN-UI4.md (TWIN-UI4-B and the shared rules); docs/handoffs/TWIN-UI3-A.md; the CAD materials in the mesh export's parts.json.",
+   "acceptance": [
+    "Dark mode toggle remembered; no-value parts purple with one stated cue and a legend line; effort-off render with real materials, limbs black.",
+    "Before/after screenshots (light, dark, effort off, phone); usable on a 375 px phone.",
+    "Viewer self-tests run from PowerShell pass; browsers closed in a finally; no videos; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-UI4-C",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-UI3-A"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Workstation motion: the trigger moves in the main 3D view, HandleSwivel swivels to clear the arm while cocking (Gabriel 12-05)",
+   "spec": "run2/specs/TWIN-UI4.md (TWIN-UI4-C and the shared rules); docs/handoffs/TWIN-UI3-A.md; px2_twin/core/targets.py and schema.py (HandleSwivel pivot); the mesh export's parts.json.",
+   "acceptance": [
+    "Trigger pose in 3D driven by the same channel as the trigger section; screenshots at Safe, Fire and release.",
+    "HandleSwivel rotates about its pivot bolt to clear the arm, with the rule and its source stated (sim or display rule); any arm/swivel collision in the export reported with its pose.",
+    "Viewer self-tests run from PowerShell pass; browsers closed in a finally; no videos; handoff with ## Decisions."
    ]
   }
  ]
