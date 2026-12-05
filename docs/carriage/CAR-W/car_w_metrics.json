@@ -1,0 +1,1154 @@
+{
+ "task": "CAR-W",
+ "frames": "C (carriage: x fwd, z up, rear pin (0,0)); B (body). y = |y_B|, +y part",
+ "design": {
+  "tooth_inner_y": 3.9,
+  "edge_round_R": 1.5,
+  "kink_y": 4.4,
+  "tooth_outer_y": 5.9,
+  "tooth_front_x_C": 1.8,
+  "head_bottom_z_C": 17.6,
+  "window_z_C": [
+   17.6,
+   21.2
+  ],
+  "post_x_C": 12.5,
+  "window_corner_R": 1.8,
+  "head_front_x_C": 9.45,
+  "lane_y": [
+   8.1,
+   10.0
+  ],
+  "rub_clearance": 0.5,
+  "front_top": [
+   [
+    5.53,
+    26.89
+   ],
+   [
+    12.0,
+    26.89
+   ],
+   [
+    14.0,
+    26.2
+   ],
+   [
+    18.4,
+    17.0
+   ]
+  ],
+  "kink_equivalent_twin": 5.05
+ },
+ "plate_now": {
+  "source": "mesh px2_2026-12-04, PlateSliderV3#1 section at |y| 9.05, fitted to CAD-11's C points (CAD)",
+  "fit_residual_mm": 0.0246,
+  "rear_bore_d": 4.98,
+  "area_mm2": 360.567,
+  "bounds_C": [
+   -4.737,
+   -4.766,
+   23.976,
+   26.887
+  ],
+  "load_pose_B": {
+   "rear_pin": [
+    -19.133,
+    6.013
+   ],
+   "tilt_deg": -55.169
+  }
+ },
+ "cad_stow": {
+  "front_pin_load_B": [
+   1.296,
+   -4.139
+  ],
+  "front_arc_centre_x_B": -15.192,
+  "note": "CAD Load pose = stowed. The twin's stow_kinematics puts the arc centre at x -19.85 (catch = brace - hx); the CAD's is used for every stow and tuck-in check here.",
+  "end_pose_check": {
+   "rear_pin_x_B": -19.153,
+   "tilt_deg": -55.19,
+   "cad_rear_pin_x_B": -19.133,
+   "cad_tilt_deg": -55.169
+  }
+ },
+ "seat": {
+  "cord_centre_C": [
+   -2.7851,
+   19.3888
+  ],
+  "cord_centre_z_B": 25.389,
+  "lower_arc_bottom_z_C": 17.889,
+  "raise_vs_plate_notch_bottom_mm": 0.731,
+  "wall_x_C_at_seat_height": -1.285,
+  "turning_round": {
+   "centre_x_C": 0.215,
+   "centre_y": 4.4,
+   "R": 1.5
+  },
+  "label": "design; channel and wall = CAD-11 channel, lower arc raised along its axis to the CAD-09 no-sliding seat"
+ },
+ "lane": {
+  "area_before_mm2": 360.57,
+  "area_after_mm2": 360.52,
+  "front_extension_added_mm2": 52.51,
+  "relief_removed_mm2": 4.428,
+  "window_C": {
+   "x": [
+    "open rear",
+    12.5
+   ],
+   "z": [
+    17.6,
+    21.2
+   ],
+   "front_corner_R": 1.8
+  }
+ },
+ "legs": {
+  "source": "draw_legs_kink.json (twin draw_force, p2_pick E 35, kink 4.4; simulated leg directions)",
+  "n_samples": 284,
+  "uy_range": [
+   0.3432,
+   0.9998
+  ],
+  "rear_stop_uy": 0.3432,
+  "full_draw_uy": 0.3581,
+  "max_wrap_on_round_deg": 69.9,
+  "lane_rearmost_x_C_in_cord_band": 11.782,
+  "lateral_clearance_there_min_mm": 0.224,
+  "worst_at": {
+   "phase": "overtravel",
+   "string_x_B": -186.32
+  },
+  "note": "The cord leaves the R1.5 round tangentially; the tooth's flat outer face (|y| 5.90) continues that round convexly, so the cord never comes back onto it. In the cord band the plate lane exists only at the post (x >= post_x): the clearance above is the cord's inner surface beyond the lane's outer face (|y| 10.0) there; the cord's outer side is free (nothing outboard of the lane above z_C 17.0)."
+ },
+ "string_effect": {
+  "label": "simulated (twin draw_force, p2_pick, E 35)",
+  "table": {
+   "full_draw": {
+    "string_x_B": -183.643,
+    "Tp_N": {
+     "today (plates, kink 10.0)": 195.204,
+     "CAR-W (kink 5.0 equivalent)": 183.136,
+     "string on the nut (kink 3.5236)": 179.774
+    },
+    "Ts_N": {
+     "today (plates, kink 10.0)": 541.764,
+     "CAR-W (kink 5.0 equivalent)": 510.352,
+     "string on the nut (kink 3.5236)": 501.462
+    },
+    "hook_N": {
+     "today (plates, kink 10.0)": 370.726,
+     "CAR-W (kink 5.0 equivalent)": 341.985,
+     "string on the nut (kink 3.5236)": 333.872
+    },
+    "strain_total_pct": {
+     "today (plates, kink 10.0)": 0.80037,
+     "CAR-W (kink 5.0 equivalent)": 0.77692,
+     "string on the nut (kink 3.5236)": 0.77
+    },
+    "share_of_carriage_to_nut_jump_removed_Tp": 0.782
+   },
+   "rear_stop": {
+    "string_x_B": -186.32,
+    "Tp_N": {
+     "today (plates, kink 10.0)": 203.287,
+     "CAR-W (kink 5.0 equivalent)": 190.352,
+     "string on the nut (kink 3.5236)": 186.759
+    },
+    "Ts_N": {
+     "today (plates, kink 10.0)": 560.095,
+     "CAR-W (kink 5.0 equivalent)": 527.612,
+     "string on the nut (kink 3.5236)": 518.413
+    },
+    "hook_N": {
+     "today (plates, kink 10.0)": 388.021,
+     "CAR-W (kink 5.0 equivalent)": 357.579,
+     "string on the nut (kink 3.5236)": 349.008
+    },
+    "strain_total_pct": {
+     "today (plates, kink 10.0)": 0.81937,
+     "CAR-W (kink 5.0 equivalent)": 0.79549,
+     "string on the nut (kink 3.5236)": 0.78844
+    },
+    "share_of_carriage_to_nut_jump_removed_Tp": 0.783
+   }
+  },
+  "brace_x_B": -42.650560071476534,
+  "equivalent_kink": {
+   "uy_rear_stop": 0.3432,
+   "dL_per_side_mm_vs_today": -3.256,
+   "k_eq": 5.042,
+   "used": 5.05,
+   "sensitivity_k_eq_cord_max": 5.042,
+   "note": "same-length kink of the twin's R1.5 construction; the cord radius cancels to first order (both seats wrap the same cord)"
+  }
+ },
+ "stroke": {
+  "head_bottom_to_body_top_mm": 0.6,
+  "tooth_to_boltguide_mm": 0.5,
+  "tooth_to_nut_mm": [
+   0.575,
+   0.6
+  ],
+  "nut_angles": "the nut swings in x-z only and stays within |y| 3.325 at every angle (open 40-60 deg near the rear stop, latched): the head is at |y| >= 3.90",
+  "cord_to_window_bottom_mm": 0.364,
+  "cord_to_window_top_mm": 0.386,
+  "cord_to_spacer_mm": 0.586,
+  "cord_vs_boltguide_walls_mm": {
+   "today (notch bottom seat)": -1.997,
+   "CAR-W seat": -1.278,
+   "note": "negative = the cord crosses below the BoltGuide wall tops (z_C 19.33); BAL-05 cuts them, DESIGN_LOCK 6"
+  }
+ },
+ "rear_stop_midplate2": {
+  "before_overlap_mm2_xz": 1.453,
+  "after_min_dist_mm": 0.5,
+  "boss_dist_before_mm": 0.478,
+  "label": "CAD (mesh sections at |y| 9.05), rear stop pin B -183.52"
+ },
+ "tuck_in": {
+  "label": "CAD geometry (mesh) and CAD stow kinematics; design clearances 0.3 (MidPlateV2) and 0.5 (FrontSpacer)",
+  "MidPlateV2_groove_mm2_by_y": {
+   "3.95": 51.7,
+   "4.5": 51.7,
+   "5.0": 51.7,
+   "5.5": 51.7,
+   "5.85": 51.7,
+   "6.0": 2.06,
+   "6.5": 2.06,
+   "7.0": 2.06,
+   "7.45": 2.06
+  },
+  "MidPlateV2_groove_inner_layer_B": {
+   "area_mm2": 51.7,
+   "bounds": [
+    -24.13,
+    10.04,
+    4.56,
+    23.0
+   ]
+  },
+  "MidPlateV2_groove_outer_layer_B": {
+   "area_mm2": 2.06,
+   "bounds": [
+    -9.73,
+    10.04,
+    4.56,
+    23.0
+   ]
+  },
+  "FrontSpacer_pocket_B": {
+   "area_mm2": 34.09,
+   "bounds": [
+    6.4,
+    1.51,
+    10.85,
+    17.23
+   ]
+  },
+  "FrontSpacer_pocket_to_screw_holes_mm": [
+   1.15,
+   1.33
+  ],
+  "FrontSpacer_pocket_depth_x_mm": 4.45,
+  "head_outer_vs_FrontSpacer_y7.8_mm2": 0.0,
+  "head_outer_vs_IgliCoating_-y_mm2": 2.06,
+  "stowed_top_z_B": {
+   "before (plate)": 22.79,
+   "after (head)": 22.79,
+   "after (lane)": 22.79,
+   "stow zone limit (twin stow.zmax)": 23.0
+  },
+  "MidPlateV2_bridge_FE": {
+   "as drawn": {
+    "vm_peak_MPa": 275.1,
+    "ratio_to_as_drawn": 1.0,
+    "SF_on_240": 0.9,
+    "strip_end_dz_um": 204.097
+   },
+   "A (tooth |y| 3.9-5.9, cut from the inner face)": {
+    "vm_peak_MPa": 738.4,
+    "ratio_to_as_drawn": 2.68,
+    "SF_on_240": 0.3,
+    "strip_end_dz_um": 297.842
+   },
+   "A15 (tooth |y| 3.9-5.4, cut from the inner face)": {
+    "vm_peak_MPa": 598.1,
+    "ratio_to_as_drawn": 2.17,
+    "SF_on_240": 0.4,
+    "strip_end_dz_um": 246.81
+   },
+   "C (tooth |y| 6.2-7.2, cut from the outer face)": {
+    "vm_peak_MPa": 376.6,
+    "ratio_to_as_drawn": 1.37,
+    "SF_on_240": 0.6,
+    "strip_end_dz_um": 224.792
+   }
+  }
+ },
+ "strength": {
+  "leg_u_rear_stop": [
+   0.9393,
+   0.3432
+  ],
+  "material": "7075-T6 (CAD-14), Sy 455 min (assumed)",
+  "cases": {
+   "E40 rear stop (nominal peak)": {
+    "Tp_N": 217.5,
+    "Fx_per_side_N": 204.3,
+    "Fy_inward_per_side_N": 142.9,
+    "S1_tooth_root": {
+     "h_mm": 1.811,
+     "b_y_mm": 2.0,
+     "L_eff_mm": 3.31,
+     "sigma_MPa": 215.6,
+     "tau_MPa": 56.5,
+     "von_mises_MPa": 236.7,
+     "SF_on_455": 1.92
+    },
+    "S4_post_base": {
+     "length_mm": 6.34,
+     "von_mises_MPa": 52.6
+    },
+    "S3_chord_at_post_nominal": {
+     "height_mm": 5.69,
+     "M_Nmm": 951.0,
+     "sigma_MPa": 111.7
+    },
+    "S5_spacer_joint": {
+     "Mz_per_side_Nmm": 1572.0,
+     "pivot_on_rear_edge": {
+      "spacer_compression_N": 454.0,
+      "screw_tension_N": 311.0
+     },
+     "preload_for_no_gapping_N": 1186.0,
+     "M3_preload_assumed_N": 1650.0,
+     "M3_preload_basis": "M3 class 8.8 at 1.0 N m, T = 0.2 d P (assumed)"
+    },
+    "cord_on_round": {
+     "D_over_d": 1.583,
+     "bend_eff": 0.603,
+     "realised_N": 2513.0,
+     "SF": 11.55,
+     "contact_p_MPa": 28.7,
+     "wrap_deg": 69.9,
+     "rule": "STR-SIZE: n x 556 N x 0.75 x (1 - 0.5/sqrt(D/d)), D = 2R, d = bare bundle (typical)"
+    }
+   },
+   "600 N on the hooks (overload, STR-09/STR-16 reading)": {
+    "Tp_N": 319.4,
+    "Fx_per_side_N": 300.0,
+    "Fy_inward_per_side_N": 209.8,
+    "S1_tooth_root": {
+     "h_mm": 1.811,
+     "b_y_mm": 2.0,
+     "L_eff_mm": 3.31,
+     "sigma_MPa": 316.5,
+     "tau_MPa": 82.9,
+     "von_mises_MPa": 347.6,
+     "SF_on_455": 1.31
+    },
+    "S4_post_base": {
+     "length_mm": 6.34,
+     "von_mises_MPa": 77.3
+    },
+    "S3_chord_at_post_nominal": {
+     "height_mm": 5.69,
+     "M_Nmm": 1397.0,
+     "sigma_MPa": 164.0
+    },
+    "S5_spacer_joint": {
+     "Mz_per_side_Nmm": 2308.0,
+     "pivot_on_rear_edge": {
+      "spacer_compression_N": 667.0,
+      "screw_tension_N": 457.0
+     },
+     "preload_for_no_gapping_N": 1741.0,
+     "M3_preload_assumed_N": 1650.0,
+     "M3_preload_basis": "M3 class 8.8 at 1.0 N m, T = 0.2 d P (assumed)"
+    },
+    "cord_on_round": {
+     "D_over_d": 1.583,
+     "bend_eff": 0.603,
+     "realised_N": 2513.0,
+     "SF": 7.87,
+     "contact_p_MPa": 42.1,
+     "wrap_deg": 69.9,
+     "rule": "STR-SIZE: n x 556 N x 0.75 x (1 - 0.5/sqrt(D/d)), D = 2R, d = bare bundle (typical)"
+    }
+   }
+  },
+  "today_for_comparison": {
+   "per_side_Fx_N_E40": 221.7,
+   "cord_SF_E40_sharp_edge": 8.97
+  },
+  "S3_lane_FE": {
+   "E40_rear_stop": {
+    "vm_corner_MPa": 266.4,
+    "p1_corner_MPa": 142.2,
+    "SF_static_on_455": 1.71,
+    "fatigue_1e5_R0_machined_SF_SWT": 2.134,
+    "fatigue_1e5_R0_machined_SF_Goodman": 2.195,
+    "vm_elsewhere_MPa": 160.8,
+    "elsewhere_at_C": [
+     8.88,
+     21.2,
+     0.0
+    ]
+   },
+   "600N_hooks": {
+    "vm_corner_MPa": 391.1,
+    "SF_static_on_455": 1.16
+   },
+   "mesh_change_pct": -1.7,
+   "corner_at_C": [
+    11.16,
+    21.13,
+    0.0
+   ]
+  }
+ },
+ "outlines_C": {
+  "lane_after": [
+   [
+    -3.665,
+    22.196
+   ],
+   [
+    -3.954,
+    22.329
+   ],
+   [
+    -4.142,
+    22.518
+   ],
+   [
+    -4.251,
+    22.733
+   ],
+   [
+    -4.289,
+    22.932
+   ],
+   [
+    -4.277,
+    23.14
+   ],
+   [
+    -4.212,
+    23.339
+   ],
+   [
+    -4.035,
+    23.577
+   ],
+   [
+    -3.801,
+    23.738
+   ],
+   [
+    4.787,
+    26.725
+   ],
+   [
+    5.359,
+    26.863
+   ],
+   [
+    5.53,
+    26.89
+   ],
+   [
+    12.0,
+    26.89
+   ],
+   [
+    14.0,
+    26.2
+   ],
+   [
+    18.4,
+    17.0
+   ],
+   [
+    18.168,
+    16.71
+   ],
+   [
+    22.008,
+    14.447
+   ],
+   [
+    22.687,
+    13.943
+   ],
+   [
+    23.244,
+    13.309
+   ],
+   [
+    23.656,
+    12.571
+   ],
+   [
+    23.904,
+    11.763
+   ],
+   [
+    23.976,
+    10.921
+   ],
+   [
+    23.87,
+    10.082
+   ],
+   [
+    23.59,
+    9.285
+   ],
+   [
+    23.149,
+    8.564
+   ],
+   [
+    22.566,
+    7.952
+   ],
+   [
+    21.868,
+    7.476
+   ],
+   [
+    21.085,
+    7.158
+   ],
+   [
+    20.253,
+    7.011
+   ],
+   [
+    19.409,
+    7.042
+   ],
+   [
+    18.59,
+    7.25
+   ],
+   [
+    17.832,
+    7.625
+   ],
+   [
+    9.973,
+    12.617
+   ],
+   [
+    4.696,
+    1.683
+   ],
+   [
+    4.622,
+    1.472
+   ],
+   [
+    4.597,
+    1.25
+   ],
+   [
+    4.738,
+    0.068
+   ],
+   [
+    4.657,
+    -0.895
+   ],
+   [
+    4.383,
+    -1.823
+   ],
+   [
+    3.927,
+    -2.675
+   ],
+   [
+    3.308,
+    -3.417
+   ],
+   [
+    2.551,
+    -4.019
+   ],
+   [
+    1.688,
+    -4.455
+   ],
+   [
+    0.755,
+    -4.707
+   ],
+   [
+    -0.21,
+    -4.766
+   ],
+   [
+    -1.167,
+    -4.627
+   ],
+   [
+    -2.076,
+    -4.298
+   ],
+   [
+    -2.899,
+    -3.791
+   ],
+   [
+    -3.603,
+    -3.128
+   ],
+   [
+    -4.158,
+    -2.337
+   ],
+   [
+    -4.53,
+    -1.475
+   ],
+   [
+    -4.723,
+    -0.488
+   ],
+   [
+    -4.734,
+    0.361
+   ],
+   [
+    -4.573,
+    1.258
+   ],
+   [
+    -4.229,
+    2.132
+   ],
+   [
+    -4.021,
+    2.494
+   ],
+   [
+    -3.492,
+    3.194
+   ],
+   [
+    -3.012,
+    3.646
+   ],
+   [
+    -2.834,
+    3.792
+   ],
+   [
+    -1.938,
+    4.334
+   ],
+   [
+    -0.916,
+    4.686
+   ],
+   [
+    1.012,
+    8.025
+   ],
+   [
+    1.367,
+    8.848
+   ],
+   [
+    1.529,
+    9.768
+   ],
+   [
+    1.78,
+    10.091
+   ],
+   [
+    1.938,
+    10.44
+   ],
+   [
+    2.016,
+    10.814
+   ],
+   [
+    2.012,
+    11.197
+   ],
+   [
+    1.924,
+    11.57
+   ],
+   [
+    1.757,
+    11.914
+   ],
+   [
+    1.839,
+    12.683
+   ],
+   [
+    1.75,
+    13.45
+   ],
+   [
+    1.494,
+    14.179
+   ],
+   [
+    1.085,
+    14.834
+   ],
+   [
+    0.542,
+    15.382
+   ],
+   [
+    0.243,
+    15.599
+   ],
+   [
+    -0.446,
+    15.947
+   ],
+   [
+    -1.195,
+    16.135
+   ],
+   [
+    -2.696,
+    16.287
+   ],
+   [
+    -2.823,
+    16.763
+   ],
+   [
+    -2.767,
+    16.925
+   ],
+   [
+    -2.671,
+    17.031
+   ],
+   [
+    -2.273,
+    17.088
+   ],
+   [
+    -1.911,
+    17.233
+   ],
+   [
+    -1.74,
+    17.341
+   ],
+   [
+    -1.462,
+    17.6
+   ],
+   [
+    10.7,
+    17.6
+   ],
+   [
+    11.051,
+    17.635
+   ],
+   [
+    11.389,
+    17.737
+   ],
+   [
+    11.7,
+    17.903
+   ],
+   [
+    12.091,
+    18.258
+   ],
+   [
+    12.287,
+    18.551
+   ],
+   [
+    12.422,
+    18.877
+   ],
+   [
+    12.491,
+    19.224
+   ],
+   [
+    12.491,
+    19.576
+   ],
+   [
+    12.363,
+    20.089
+   ],
+   [
+    12.091,
+    20.542
+   ],
+   [
+    11.842,
+    20.791
+   ],
+   [
+    11.549,
+    20.987
+   ],
+   [
+    11.051,
+    21.165
+   ],
+   [
+    10.7,
+    21.2
+   ],
+   [
+    -1.535,
+    21.2
+   ],
+   [
+    -1.582,
+    21.353
+   ],
+   [
+    -1.774,
+    21.68
+   ],
+   [
+    -2.038,
+    21.953
+   ],
+   [
+    -2.357,
+    22.157
+   ],
+   [
+    -2.675,
+    22.271
+   ],
+   [
+    -3.009,
+    22.317
+   ],
+   [
+    -3.345,
+    22.292
+   ],
+   [
+    -3.665,
+    22.196
+   ]
+  ],
+  "head_inner_xz": [
+   [
+    1.8,
+    17.6
+   ],
+   [
+    -2.785,
+    17.6
+   ],
+   [
+    -2.785,
+    17.889
+   ],
+   [
+    -2.306,
+    17.967
+   ],
+   [
+    -1.914,
+    18.167
+   ],
+   [
+    -1.744,
+    18.308
+   ],
+   [
+    -1.554,
+    18.532
+   ],
+   [
+    -1.358,
+    18.927
+   ],
+   [
+    -1.295,
+    19.214
+   ],
+   [
+    -1.29,
+    19.508
+   ],
+   [
+    -1.605,
+    21.21
+   ],
+   [
+    -1.538,
+    21.21
+   ],
+   [
+    -1.582,
+    21.353
+   ],
+   [
+    -1.774,
+    21.68
+   ],
+   [
+    -2.038,
+    21.953
+   ],
+   [
+    -2.357,
+    22.157
+   ],
+   [
+    -2.675,
+    22.271
+   ],
+   [
+    -3.009,
+    22.317
+   ],
+   [
+    -3.345,
+    22.292
+   ],
+   [
+    -3.665,
+    22.196
+   ],
+   [
+    -3.911,
+    22.295
+   ],
+   [
+    -4.042,
+    22.399
+   ],
+   [
+    -4.186,
+    22.586
+   ],
+   [
+    -4.289,
+    22.932
+   ],
+   [
+    -4.277,
+    23.14
+   ],
+   [
+    -4.233,
+    23.288
+   ],
+   [
+    -4.105,
+    23.507
+   ],
+   [
+    -3.967,
+    23.641
+   ],
+   [
+    -3.801,
+    23.738
+   ],
+   [
+    4.787,
+    26.725
+   ],
+   [
+    5.359,
+    26.863
+   ],
+   [
+    5.946,
+    26.887
+   ],
+   [
+    6.527,
+    26.796
+   ],
+   [
+    7.079,
+    26.594
+   ],
+   [
+    7.626,
+    26.253
+   ],
+   [
+    8.087,
+    25.803
+   ],
+   [
+    8.442,
+    25.265
+   ],
+   [
+    8.674,
+    24.664
+   ],
+   [
+    9.419,
+    21.868
+   ],
+   [
+    9.45,
+    21.85
+   ],
+   [
+    9.45,
+    21.2
+   ],
+   [
+    1.8,
+    21.2
+   ],
+   [
+    1.8,
+    17.6
+   ]
+  ],
+  "head_outer_xz": [
+   [
+    -3.345,
+    22.292
+   ],
+   [
+    -3.665,
+    22.196
+   ],
+   [
+    -3.769,
+    22.223
+   ],
+   [
+    -4.042,
+    22.399
+   ],
+   [
+    -4.186,
+    22.586
+   ],
+   [
+    -4.289,
+    22.932
+   ],
+   [
+    -4.277,
+    23.14
+   ],
+   [
+    -4.212,
+    23.339
+   ],
+   [
+    -4.035,
+    23.577
+   ],
+   [
+    -3.801,
+    23.738
+   ],
+   [
+    4.787,
+    26.725
+   ],
+   [
+    5.359,
+    26.863
+   ],
+   [
+    5.946,
+    26.887
+   ],
+   [
+    6.527,
+    26.796
+   ],
+   [
+    7.079,
+    26.594
+   ],
+   [
+    7.626,
+    26.253
+   ],
+   [
+    8.087,
+    25.803
+   ],
+   [
+    8.442,
+    25.265
+   ],
+   [
+    8.674,
+    24.664
+   ],
+   [
+    9.419,
+    21.868
+   ],
+   [
+    9.45,
+    21.85
+   ],
+   [
+    9.45,
+    21.2
+   ],
+   [
+    -1.535,
+    21.2
+   ],
+   [
+    -1.582,
+    21.353
+   ],
+   [
+    -1.774,
+    21.68
+   ],
+   [
+    -2.038,
+    21.953
+   ],
+   [
+    -2.357,
+    22.157
+   ],
+   [
+    -2.675,
+    22.271
+   ],
+   [
+    -3.009,
+    22.317
+   ],
+   [
+    -3.345,
+    22.292
+   ]
+  ]
+ }
+}

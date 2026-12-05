@@ -1,0 +1,106 @@
+{
+ "task": "CAR-W",
+ "model": "The string now bears on the tooth (|y| 3.9-5.9), which hangs from the head (|y| 3.9-8.1). The head is joined to the\nplate lane above the string window (z_C >= 21.2, x_C -4.2..9.45). The lane carries the seat's forward force round the\nwindow to the lower plate through a short chord (x_C 9.45-12.5) and the front post (x_C >= 12.5): the chord-post\ncorner is the critical spot. The inward force goes to the SliderSpacer (compression) and the in-plan couple to the\nclamped head-spacer-head joint (car_w_study S5), so the lane gets the in-plane load only.",
+ "cases_Fx_N": {
+  "E40 rear stop": 204.3,
+  "600 N on the hooks": 300.0
+ },
+ "levels": {
+  "0.4": {
+   "n_tets": 16656,
+   "vm_corner_peak_MPa": 270.9,
+   "at": [
+    11.18,
+    21.13,
+    0.0
+   ],
+   "p1_corner_peak_MPa": 138.6,
+   "vm_elsewhere_peak_MPa": 170.1,
+   "elsewhere_at": [
+    5.8,
+    22.35,
+    0.0
+   ],
+   "head_junction_dx_um": 34.07,
+   "load_split_N": {
+    "upper": -232.0,
+    "lower": 436.3,
+    "z_up": 26.38,
+    "z_lo": 23.11
+   }
+  },
+  "0.25": {
+   "n_tets": 26352,
+   "vm_corner_peak_MPa": 266.4,
+   "at": [
+    11.16,
+    21.13,
+    0.0
+   ],
+   "p1_corner_peak_MPa": 142.2,
+   "vm_elsewhere_peak_MPa": 160.8,
+   "elsewhere_at": [
+    8.88,
+    21.2,
+    0.0
+   ],
+   "head_junction_dx_um": 34.24,
+   "load_split_N": {
+    "upper": -212.1,
+    "lower": 416.4,
+    "z_up": 26.24,
+    "z_lo": 22.88
+   }
+  }
+ },
+ "summary": {
+  "E40_rear_stop": {
+   "vm_corner_MPa": 266.4,
+   "p1_corner_MPa": 142.2,
+   "SF_static_on_455": 1.71,
+   "fatigue_1e5_R0_machined_SF_SWT": 2.134,
+   "fatigue_1e5_R0_machined_SF_Goodman": 2.195,
+   "vm_elsewhere_MPa": 160.8,
+   "elsewhere_at_C": [
+    8.88,
+    21.2,
+    0.0
+   ]
+  },
+  "600N_hooks": {
+   "vm_corner_MPa": 391.1,
+   "SF_static_on_455": 1.16
+  },
+  "mesh_change_pct": -1.7,
+  "corner_at_C": [
+   11.16,
+   21.13,
+   0.0
+  ]
+ },
+ "fatigue_detail": {
+  "smooth": {
+   "sigma_ar_MPa": 255.9,
+   "smax_allow_SWT_MPa": 361.9,
+   "smax_allow_Goodman_MPa": 353.6,
+   "SF_SWT": 2.545,
+   "SF_Goodman": 2.487
+  },
+  "machined_ka": {
+   "sigma_ar_MPa": 214.6,
+   "smax_allow_SWT_MPa": 303.4,
+   "smax_allow_Goodman_MPa": 312.1,
+   "SF_SWT": 2.134,
+   "SF_Goodman": 2.195
+  },
+  "ka": 0.838,
+  "peak_max_principal_MPa": 142.2,
+  "src": "Dowling, Mechanical Behavior of Materials, Table 9.1 (7075-T6); Marin ka (Shigley, machined); SWT and Goodman mean-stress corrections"
+ },
+ "labels": {
+  "stress": "simulated (linear-elastic TET10)",
+  "load": "simulated Tp; E 40 scaling and 600 N assumed",
+  "material": "assumed",
+  "geometry": "design"
+ }
+}
