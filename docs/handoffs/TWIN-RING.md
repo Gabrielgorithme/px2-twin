@@ -125,7 +125,7 @@ and does not hold on the load after it.
 - `px2_twin/sims/shot_dynamics/ringdown.py` (new), `losses.py` (opt-in `record_history`, `guard_from_exit`,
   `settle_frac`/`settle_quiet_ms`; every default run unchanged, BAL-11's tests pass), `sim.py` (`timeline(...,
   indices=)`, default unchanged).
-- `px2_twin/core/cycle_adapters.py` (ring_down segment, marker), `core/cycle.py` (comment), `twin/service.py`,
+- `px2_twin/core/cycle_adapters.py` (ring_down segment, marker), `core/cycle.py` (comment), `twin/service.py`, `twin/ring.py`,
   `api/server.py` (`ringdown` flag; ring table cached in `scratch/twin_cache/`).
 - Viewer: `web/3d/cycle.js`, `shot.js`, `viewer.js`, `viewer.css`, `ws/workstation.js`.
 - Tests: `px2_twin/sims/shot_dynamics/test_ringdown.py`, `tests/test_twin_ring.py` (incl. the extrapolated-geometry marker).
@@ -166,3 +166,11 @@ and does not hold on the load after it.
 11. **Mark extrapolation per sample by beta** (below BAL-03.1's audited -1.6 mm), not per case. Alternative: flag the
     whole dry-fire segment. Per sample is the same answer for the dry fire (all flagged) and stays true if a bolt
     ring-down ever goes that deep; it is a new optional scalar, on request only, so the contract stays 1.2.0.
+12. **The service reaches the ring-down sim through `px2_twin/twin/ring.py`** (merge rework). service.py may call the
+    sims only through `shot_dynamics.sim`'s four entry points (TWIN-PLAN 3.2.1, `px2_twin/twin/test_service.py`);
+    the first version imported `shot_dynamics.ringdown` there and failed that test at merge. Alternatives: add the
+    ring-down to the test's allowed list (a test edit, not authorised) or fold it into `sim.rerun_shot` (changes that
+    function's meaning). The bridge module plays the role build.py plays for run_build; same calls, same cache file,
+    nothing computed changes. The other merge failure, `tests/test_golden.py` slider_beam 133.75 ms > 100 ms, is a
+    timing threshold: the sim is not touched here, it measured 48-88 ms on this branch and on branch+main alike and
+    the same test passed on a rerun of the merged tree; left as is.

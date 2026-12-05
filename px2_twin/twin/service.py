@@ -297,36 +297,23 @@ class TwinService:
         """TWIN-RING: shot_dynamics.ringdown for this setting (``sd``: its shot_dynamics output), cached per setting.
         The stretch table is BAL-11's ring-down table on the build's own family, built once and kept on disk next to
         the run_build cache. Call under the solve lock."""
-        from px2_twin.sims.shot_dynamics.ringdown import ring_fields, ringdown
+        from px2_twin.twin.ring import ring_run
 
         b = self._builds[name]
         key = (bolt_gr, ea_kN)
         if key not in b.ring:
             self._ring_table(b)
-            ea_n = ea_kN * 1e3
-            if ea_n not in b.ring_fields:
-                b.ring_fields[ea_n] = ring_fields(b.setup, ea_n, b.ring_table)
-            b.ring[key] = ringdown(b.ring_fields[ea_n], b.setup, sd, bolt_gr)
+            b.ring[key] = ring_run(b.setup, ea_kN * 1e3, b.ring_table, b.ring_fields, sd, bolt_gr)
         return b.ring[key]
 
     def _ring_table(self, b: _Build) -> dict:
         """TWIN-RING: BAL-11's ring-down stretch table on the build's family (about 45 s), kept on disk next to the
         run_build cache (scratch/twin_cache/), loaded from there when present."""
-        import pickle
-
-        from px2_twin.sims.shot_dynamics.ringdown import VERSION, ring_table
+        from px2_twin.twin.ring import RING_VERSION, load_ring_table
 
         if b.ring_table is None:
-            path = CACHE_DIR / f"{b.name}_{b.key}_ring_table_{VERSION}.pkl"
-            if self.disk_cache and path.exists():
-                b.ring_table = pickle.loads(path.read_bytes())
-            else:
-                b.ring_table = ring_table(b.setup)
-                if self.disk_cache:
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    tmp = path.with_suffix(".tmp")
-                    tmp.write_bytes(pickle.dumps(b.ring_table))
-                    tmp.replace(path)
+            path = CACHE_DIR / f"{b.name}_{b.key}_ring_table_{RING_VERSION}.pkl"
+            b.ring_table = load_ring_table(b.setup, path if self.disk_cache else None)
         return b.ring_table
 
     def cycle_model(self, name: str, bolt_gr: float | None, ea_kN: float, ringdown: bool = False) -> Any:
@@ -355,7 +342,7 @@ class TwinService:
         req = {"service": SERVICE_VERSION, "build_key": b.key, "contract": CONTRACT_VERSION,
                "shot_sim": SHOT_SIM.version, "bolt_gr": bolt_gr, "ea_kN": ea_kN, "n": n, "shapes": include_shapes}
         if ringdown:  # TWIN-RING: only then, so that every earlier answer keeps its key
-            from px2_twin.sims.shot_dynamics.ringdown import VERSION as RING_VERSION
+            from px2_twin.twin.ring import RING_VERSION
 
             req["ringdown"] = RING_VERSION
         return hashlib.sha256(json.dumps(req, sort_keys=True).encode("utf-8")).hexdigest()[:32]
