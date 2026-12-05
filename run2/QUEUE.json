@@ -1061,8 +1061,28 @@
    "spec": "Coordinator 12-04 (Gabriel: touch-ups, then all CAD tasks, then the complete CAD is re-imported). Use CAD-SYNC's command (docs/cad/CAD_SYNC.md); if it refuses because of the intended sim changes from STR-MODEL or Gabriel's Tensioner, follow docs/cad/TWIN-13_export.md by hand and say why. New mesh id px2_<date>_final (nothing overwritten); the workstation (px2_twin/web/3d/ws.html) and the old 3D view open on it by default; earlier sets stay selectable.",
    "acceptance": [
     "STEP exported from the saved files (Load, zero rebuild errors), CAD read-only (file list and times identical).",
-    "Mesh set built, frame check PASS, part map within 0.5 mm for animated parts or listed; strings, tip pins, the new safety and Gabriel's touch-ups visible (screenshots).",
+    "Mesh set built, frame check PASS, part map within 0.5 mm for animated parts or listed; strings, tip pins, the new safety and Gabriel's touch-ups present (checked in the part map, no screenshots).",
     "Drift report against the twin attached; viewer self-tests pass from PowerShell; handoff docs/handoffs/TWIN-EXP2.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-SNAP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-EXP2",
+    "STR-SEAT",
+    "STR-MODEL",
+    "CAD-CARW"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_animate.py",
+   "title": "Twin: the string's hand-over from the carriage to the nut, animated properly on the new CAD (Gabriel 12-05: today's snap onto the nut is really bad)",
+   "spec": "Gabriel 12-05: 'On the twin string animation there's an attempt at making it snap to the nut when cocking forward and it locks in, but it's really bad. Should be checked out once the new CAD is re-imported.' Runs on TWIN-EXP2's new mesh set (the CAR-W carriage, STR-MODEL's served strings). Work with numbers, not screenshots (Gabriel 12-05: save tokens and time). 1) Build a small reusable checker (tools/twin_string_check.py plus a one-paragraph how-to in its docstring): it gets, per sample, the string points the viewer actually draws (one headless run of the drawing function, or the same function called from Node, exported once to JSON) and the theoretical contact from STR-SEAT's seat function, and checks numerically for every sample from the end of the draw through the rear stop, carriage forward, latch and stow: the jump of each contact point between samples, the gap or penetration to the nut and slider meshes (signed distance), and the deviation from the theoretical contact. It prints about 10 lines (worst frames and values against thresholds you state) and writes the full table to a file. 2) Run it on today's animation to find what is wrong, fix the string drawing and the hand-over channel so every check passes (on the sliders while cocking, taken by the nut as the carriage goes forward, resting in the nut seat; continuous, no penetration). The seat function is the truth; if it is itself wrong, say so with numbers instead of patching the drawing. 3) No pictures: Gabriel checks the result in the twin himself. docs/handoffs/TWIN-SNAP.md with the checker's before/after summary and ## Decisions. Change only the string drawing and the hand-over channel; the rest of the viewer stays.",
+   "acceptance": [
+    "Reusable checker tools/twin_string_check.py: per-sample drawn string vs theoretical contact, sample-to-sample jump, signed distance to nut and slider meshes; ~10-line summary, full table to a file; a test for it.",
+    "Before/after checker summaries: after the fix, every sample passes (no jump above the stated threshold, no penetration, deviation from STR-SEAT's seat within the stated tolerance).",
+    "No pictures (Gabriel looks in the twin); docs/handoffs/TWIN-SNAP.md with ## Decisions; viewer self-tests pass from PowerShell."
    ]
   },
   {
@@ -1724,11 +1744,11 @@
    "deps": [],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/test_effort.py",
    "title": "Twin 3D view: thin part outlines so neighbouring parts of the same colour can be told apart (Gabriel 12-05); dark theme applied to every sub-window",
-   "spec": "Gabriel 12-05 14:20: 'parts should have outlines so we can see them apart even if they're the same color'. Add thin, quiet outlines to the 3D view's parts (feature edges by angle threshold, or a screen-space outline pass; pick one and say why): visible between touching parts of the same colour, in the effort colours, the realistic-materials render and dark mode (TWIN-UI4-B), not noisy on curved surfaces, cheap enough for a phone (measure the frame time before/after). A toggle is fine but on by default. Don't touch the no-value hatch (effort.js, TWIN-HATCH runs in parallel) or the string drawing (STR-SEAT). Viewer self-tests from PowerShell, browsers closed in a finally, no videos; before/after screenshots in docs/twin_ui/edges/; docs/handoffs/TWIN-EDGE.md with ## Decisions. Also (Gabriel 12-05): the dark theme makes EVERYTHING dark. Today the sub-windows stay white in dark mode: the 2D sections (Trigger section, Carriage, Top view, Cam, Linkage) and the chart panels on the right (Draw force, Hand force, Iglidur, Limb strain, Latch contacts, String and cable, Bolt speed), their canvases, legends, labels, grids and pop-out views. In dark mode they get a dark background with light text and lines, hatching and part colours still readable (check contrast), and the effort colour scale unchanged; the light theme stays exactly as it is. Find where each panel draws its background (CSS and canvas fill colours, e.g. looks.js, polish.js, ws/sec2d.js) and make them read one theme setting, not per-panel colours. Screenshots of both themes in the handoff.",
+   "spec": "Gabriel 12-05 14:20: 'parts should have outlines so we can see them apart even if they're the same color'. Add thin, quiet outlines to the 3D view's parts (feature edges by angle threshold, or a screen-space outline pass; pick one and say why): visible between touching parts of the same colour, in the effort colours, the realistic-materials render and dark mode (TWIN-UI4-B), not noisy on curved surfaces, cheap enough for a phone (measure the frame time before/after). A toggle is fine but on by default. Don't touch the no-value hatch (effort.js, TWIN-HATCH runs in parallel) or the string drawing (STR-SEAT). Viewer self-tests from PowerShell, browsers closed in a finally, no videos; at most one screenshot for your own check, none for Gabriel (he looks in the twin); docs/handoffs/TWIN-EDGE.md with ## Decisions. Also (Gabriel 12-05): the dark theme makes EVERYTHING dark. Today the sub-windows stay white in dark mode: the 2D sections (Trigger section, Carriage, Top view, Cam, Linkage) and the chart panels on the right (Draw force, Hand force, Iglidur, Limb strain, Latch contacts, String and cable, Bolt speed), their canvases, legends, labels, grids and pop-out views. In dark mode they get a dark background with light text and lines, hatching and part colours still readable (check contrast), and the effort colour scale unchanged; the light theme stays exactly as it is. Find where each panel draws its background (CSS and canvas fill colours, e.g. looks.js, polish.js, ws/sec2d.js) and make them read one theme setting, not per-panel colours. Check contrast with numbers (colours read from the page), no screenshots: Gabriel looks in the twin.",
    "acceptance": [
     "Outlines on by default, visible between same-colour neighbours in effort, materials and dark modes; method stated with the reason.",
-    "Frame time before/after measured (desktop and a 375 px phone emulation); screenshots before/after.",
-    "Dark theme: every sub-window (2D sections, chart panels, legends, pop-outs) dark with readable text, hatching and colours; light theme unchanged; screenshots of both.",
+    "Frame time before/after measured (desktop and a 375 px phone emulation); no screenshots for Gabriel.",
+    "Dark theme: every sub-window (2D sections, chart panels, legends, pop-outs) dark with readable text, hatching and colours; light theme unchanged; contrast checked by numbers, no screenshots.",
     "Viewer self-tests pass (PowerShell); nothing outside the outline code changed; handoff with ## Decisions."
    ],
    "model": "claude-sonnet-5-5"
