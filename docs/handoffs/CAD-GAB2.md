@@ -5,8 +5,10 @@ Backup: `OneDrive\PX2\_backups\PX2_backup_2026-12-04_CAD-GAB2_run2_round2.zip`. 
 
 **Done:** 9 (black PLA spacer), 11 (W300, already set), 7 (FrontSpacer flush), 5 (sear nose dowel), 3 (answered), part of
 2 (sliders turned back, travel limit fixed), plus the Preload `Concentric5` repair.
-**Not done:** 1, 10 (MirrorA. Cam), 6 (M4x14 made, not placed), 8 (strings and dowels), 4 (midarm pocket), and the
-PlateSliderV3 / MidPlate2 clash found at the rear stop. This does not fit one session: the split is proposed below.
+**Moved out (coordinator 12-05 01:10, option (a)):** 1, 10, 6 (M4x14 made, not placed) and the cam part of 8 are now
+CAD-GAB2B; 4, the string part of 8 and the PlateSliderV3 / MidPlate2 rub found at the rear stop are CAD-GAB2C
+(`run2/specs/CAD-GAB2BC.md`). This task's scope is what it did; nothing was started on the moved items.
+Post-session backup (orchestrator, 01:03): `OneDrive\PX2\_backups\PX2_backup_2026-12-05_CAD-GAB2_run2.zip`.
 
 ## Answers for Gabriel
 
@@ -93,8 +95,10 @@ were replaced by R3.0 fillets (Fillet22, 4 edges; Fillet23 and Fillet24, 2 edges
    zero errors.
 10. **Concentric5 repaired.** Needed for zero rebuild errors in Preload. It was broken by Gabriel's PlateSliderV3_M edit;
     same faces, alignment flipped, no move.
+11. **Scope closed at session 1 (coordinator's option (a)).** The remaining items go to CAD-GAB2B / CAD-GAB2C as proposed;
+    the acceptance line "each of the nine items fixed" is met for 2, 3, 5, 7, 9 (and 11) here, the rest by those tasks.
 
-## Proposed split (DESIGN_LOCK §6, size of the job)
+## Split (proposed here, taken by the coordinator as CAD-GAB2B / CAD-GAB2C)
 
 - **Session B, MirrorA. Cam and its regeneration (items 1, 10, 6, and the tip dowels of 8).** These all edit A. Cam, and
   every A. Cam edit regenerates MirrorA. Cam through PX2's MirrorComponent1. Start by checking where MirrorComponent1's

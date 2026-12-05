@@ -6,8 +6,9 @@ state this session edited). Snapshot: `data/cad_snapshots/2026-12-05_CAD-GAB2_re
 `C:\PX2work\cad_scratch\cad_gab2\` (`pos0.json` start poses, `session_reads.json`, `rearstop_pose.json`).
 Geometry is `from CAD` (nominal, SolidWorks 33.5). Frame B; plate/slot-master sketch x = xs, B x = xs − 235.8867.
 
-This session did items 3, 5, 7, 9 and 11, and part of item 2. Items 1, 4, 6, 8 and 10 are not done (see the handoff for
-the proposed split).
+This task did items 2, 3, 5, 7, 9 and 11 (item 2: sliders and travel limit; the stop itself is the iglidur cushion by
+design). Items 1, 6, 10 and the cam part of 8 moved to CAD-GAB2B; item 4, the string part of 8 and the PlateSliderV3 /
+MidPlate2 rub moved to CAD-GAB2C (coordinator 12-05 01:10, `run2/specs/CAD-GAB2BC.md`).
 
 ## Per item
 
@@ -16,13 +17,13 @@ the proposed split).
 | 9 | LimbClampSpacer black PLA | `Materials\PX2 Materials.sldmat`: new class "3D-printing plastics (PX2)", material **PLA black (3D printed)** (1240 kg/m³, E 3.5 GPa, ν 0.36, 50 MPa, black satin plastic shader; typical FDM values, `assumed`). LimbClampSpacer Default: material | 6061-T6 (SS) 1.696 g → PLA 0.779 g (628.235 mm³). MirrorLimbClampSpacer follows (0.779 g) | done |
 | 11 | iglidur W300 on sliders and IgliCoating | already **iglidur W300 (PX2 Materials)** on 2x2 (Default and RearPin_D5), 4.3x0, 2x1, 2x1 Trimmed, Mirror2x1 Trimmed and IgliCoating; DB density 1240 kg/m³ = igus 1.24 g/cm³ | no change needed | done (found done) |
 | 7 | FrontSpacer flush | `SliderBody_SlotMaster` sketch `FrontBlock` (the master that drives FrontSpacer, FrontLock and a cut in IgliCoating): `D2` R 4.8 → 5.0, `D3` R 2.8 → 3.0, `D7` 7.8 → 8.0 (top), `D8` 11.6 → 11.8 (front), `D9` 22.792254 → 23.032121 (lower slope end) | The block outline is now the plate's `FrontOutline` on the front (xs 249.887, B +14.0), the top (ys 23.0) and the lower slope; it was a 0.2 offset of it. FrontSpacer 534.231 → 558.220 mm³, FrontLock 1246.540 → 1302.514 mm³, IgliCoating 1287.744 unchanged. Sketch fully defined, `sketch_audit` empty on the master, FrontSpacer and FrontLock. `inventory_diff`: convex R4.8 / R2.8 faces became R5.0 / R3.0 (intended). `flat_mill_check` best axis z: 0 FAIL. No interference with the plates, SliderSpacer or screws | done |
-| 2 | Carriage over-travel | see section 2 below | sliders turned back, travel limit re-made; a PlateSliderV3 / MidPlate2 clash found at the stop | part done |
+| 2 | Carriage over-travel | see section 2 below | sliders turned back, travel limit re-made; a PlateSliderV3 / MidPlate2 clash found at the stop (→ CAD-GAB2C) | done |
 | 3 | Top rear pin split | the closer rod: `3x7.5 Dowel-1` / `-2` | unchanged, by design (section 3) | answered |
 | 5 | Upper sear dowel | A. Slider: new `3x10 Dowel-1` (Fasteners\3mm\3x10 Dowel, Ø3 × 10, TRIG-03's nose dowel), Concentric (rotation locked) to the Sear-1 nose hole B(−192.134, 15.191), `Coincident158` Top Plane ↔ "Sear mid plane" | dowel |y| ≤ 5.0 in the 1.75 cheeks (|y| 3.5…5.25). No interference with Sear, NutV2 (the catch line contact, by design), TriggerLeft/Right, the MidPlateV2 pair, SearRoller. A. Slider zero errors | done |
-| 6 | M4x14 on the limb clamps | new file `Fasteners\M4\M4x14.SLDPRT` (copy of M4x12, `D2@Sketch1` 12 → 14, Alloy Steel, clean) | made, **not placed**: the swap regenerates MirrorA. Cam (items 1 and 10) | open |
-| 1, 10 | MirrorA. Cam | – | not touched | open |
-| 4 | Midarm pocket | – | not touched | open |
-| 8 | Strings and dowels into subassemblies | – | not touched (the 3x10 tip dowels and the six string parts are still at the PX2 top level) | open |
+| 6 | M4x14 on the limb clamps | new file `Fasteners\M4\M4x14.SLDPRT` (copy of M4x12, `D2@Sketch1` 12 → 14, Alloy Steel, clean) | made, **not placed**: the swap regenerates MirrorA. Cam (items 1 and 10) | → CAD-GAB2B |
+| 1, 10 | MirrorA. Cam | – | not touched | → CAD-GAB2B |
+| 4 | Midarm pocket | – | not touched | → CAD-GAB2C |
+| 8 | Strings and dowels into subassemblies | – | not touched (the 3x10 tip dowels and the six string parts are still at the PX2 top level) | → CAD-GAB2B (dowels) / CAD-GAB2C (strings) |
 | – | PX2 `Concentric5` (Preload) | PlateMidarmV2_M-1 eye ↔ PlateSliderV3_M-2 Ø5 bore | broken (48) at the start of the task: Gabriel's PlateSliderV3_M edit (new Mirror1 / Body-Delete) renumbered the bore. Re-pointed to the same Ø5 bore, alignment flipped; error 0; nothing moved in Preload | done (needed for zero rebuild errors) |
 
 ## 2. Rear stop
