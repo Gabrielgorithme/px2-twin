@@ -1,0 +1,987 @@
+{
+ "task": "CAD-CARW",
+ "date": "2026-12-05",
+ "frame": "B (PX2 world, Load); C = carriage: x_C = x_B - x_pin, z_C = z_B - 6.0 on the upright stroke",
+ "labels": "from CAD (SolidWorks 33.5, nominal geometry); poses set as component transforms (not a mate solve)",
+ "parts": {
+  "PlateSliderV3": {
+   "vol": 959.966,
+   "mass_g": 2.698,
+   "clean": true,
+   "underdef": [],
+   "best_axis": "z",
+   "fails": {
+    "x": 13,
+    "y": 13,
+    "z": 1
+   },
+   "items": [
+    [
+     "WARN",
+     "internal corner R1.0 < R1.1 (needs a mill of \u00d82 or less)",
+     1.0
+    ],
+    [
+     "FAIL",
+     "concave R1.0 round not along the tool axis ('circle between two walls'",
+     1.0
+    ]
+   ]
+  },
+  "PlateSliderV3_M": {
+   "vol": 913.031,
+   "mass_g": 2.566,
+   "clean": true,
+   "underdef": [],
+   "best_axis": "z",
+   "fails": {
+    "x": 13,
+    "y": 13,
+    "z": 1
+   },
+   "items": [
+    [
+     "WARN",
+     "internal corner R1.0 < R1.1 (needs a mill of \u00d82 or less)",
+     1.0
+    ],
+    [
+     "FAIL",
+     "concave R1.0 round not along the tool axis ('circle between two walls'",
+     1.0
+    ]
+   ]
+  },
+  "SliderSpacer": {
+   "vol": 177.654,
+   "mass_g": 0.499,
+   "clean": true,
+   "underdef": [],
+   "best_axis": "x",
+   "fails": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "items": []
+  },
+  "sketch1_dims": {
+   "D10": 0.4,
+   "D13": 0.8,
+   "D19": 4.7,
+   "D36": 1.2287,
+   "D37": 1.6912
+  },
+  "tooth_dims": {
+   "D1": 8.0,
+   "D2": 2.785,
+   "D3": 1.789,
+   "D4": 2.785
+  }
+ },
+ "gabriel_tooth_1945": {
+  "tooth_front_x_C": 8.0,
+  "tooth_bottom_z_C": 17.6,
+  "tooth_top_z_C": 21.2,
+  "Fillet_CARW_ToothFront_R": 1.1,
+  "Chamfer1": "about 2 x 2 mm on the tooth front-bottom edge",
+  "Fillet8_R": 0.5
+ },
+ "midplate2_gap_mm": {
+  "-183.52": 0.5493,
+  "-183.4": 0.5798,
+  "-183.3": 0.6068,
+  "-183.0": 0.6979,
+  "-182.0": 1.1041,
+  "-180.843": 1.7381
+ },
+ "walls_mm": {
+  "plate_rear_bore_d4.98_min": 2.21,
+  "midplate2_nut_pivot_R1.5_to_R3.5": 2.0
+ },
+ "stroke_check": {
+  "stowed": {
+   "dist": {
+    "PlateSliderV3-4 / SliderBody_MidPlate2-1": 158.8585,
+    "PlateSliderV3_M-2 / SliderBody_MidPlate2-2": 158.8585,
+    "PlateSliderV3-4 / NutV2-1": 156.1584,
+    "PlateSliderV3_M-2 / NutV2-1": 156.1584,
+    "SliderSpacer-1 / NutV2-1": 180.4829,
+    "PlateSliderV3-4 / BoltGuide-1": 9.9974,
+    "SliderSpacer-1 / BoltGuide-1": 17.9311,
+    "PlateSliderV3-4 / SliderBody_MidPlateV2-1": 0.0,
+    "PlateSliderV3_M-2 / MirrorSliderBody_MidPlateV2-2": 0.0
+   },
+   "interf": [
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     2.2192
+    ],
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     2.6681
+    ],
+    [
+     [
+      "2x2 Oblong Slider-2",
+      "SliderBody_OutPlateV2-1"
+     ],
+     0.0031
+    ],
+    [
+     [
+      "2x2 Oblong Slider-4",
+      "MirrorSliderBody_OutPlateV2-2"
+     ],
+     0.0031
+    ],
+    [
+     [
+      "4.3x0 Oblong Slider-2",
+      "SliderBody_MidPlateV2-1"
+     ],
+     0.0062
+    ],
+    [
+     [
+      "4.3x0 Oblong Slider-3",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     0.0062
+    ],
+    [
+     [
+      "FrontSpacer-1",
+      "PlateSliderV3-4"
+     ],
+     46.1798
+    ],
+    [
+     [
+      "FrontSpacer-2",
+      "PlateSliderV3_M-2"
+     ],
+     46.1798
+    ],
+    [
+     [
+      "IgliCoating-5",
+      "PlateSliderV3-4"
+     ],
+     0.3842
+    ],
+    [
+     [
+      "IgliCoating-7",
+      "PlateSliderV3_M-2"
+     ],
+     0.3842
+    ],
+    [
+     [
+      "M2.5x16-1",
+      "PlateSliderV3-4"
+     ],
+     7.5581
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     2.2192
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     2.6681
+    ],
+    [
+     [
+      "MirrorSliderBody_MidPlateV2-2",
+      "PlateSliderV3_M-2"
+     ],
+     46.9566
+    ],
+    [
+     [
+      "PlateSliderV3-4",
+      "SliderBody_MidPlateV2-1"
+     ],
+     46.9562
+    ]
+   ]
+  },
+  "catch": {
+   "dist": {
+    "PlateSliderV3-4 / SliderBody_MidPlate2-1": 138.2281,
+    "PlateSliderV3_M-2 / SliderBody_MidPlate2-2": 138.2281,
+    "PlateSliderV3-4 / NutV2-1": 135.257,
+    "PlateSliderV3_M-2 / NutV2-1": 135.257,
+    "SliderSpacer-1 / NutV2-1": 142.0509,
+    "PlateSliderV3-4 / BoltGuide-1": 0.5,
+    "SliderSpacer-1 / BoltGuide-1": 1.991,
+    "PlateSliderV3-4 / SliderBody_MidPlateV2-1": 0.6,
+    "PlateSliderV3_M-2 / MirrorSliderBody_MidPlateV2-2": 0.6
+   },
+   "interf": [
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     7.9065
+    ],
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     7.9158
+    ],
+    [
+     [
+      "M2.5x16-1",
+      "PlateSliderV3-4"
+     ],
+     7.5581
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     7.9065
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     7.9158
+    ]
+   ]
+  },
+  "mid": {
+   "dist": {
+    "PlateSliderV3-4 / SliderBody_MidPlate2-1": 66.7064,
+    "PlateSliderV3_M-2 / SliderBody_MidPlate2-2": 66.7064,
+    "PlateSliderV3-4 / NutV2-1": 63.5247,
+    "PlateSliderV3_M-2 / NutV2-1": 63.5247,
+    "SliderSpacer-1 / NutV2-1": 70.4128,
+    "PlateSliderV3-4 / BoltGuide-1": 0.5,
+    "SliderSpacer-1 / BoltGuide-1": 2.2206,
+    "PlateSliderV3-4 / SliderBody_MidPlateV2-1": 0.6,
+    "PlateSliderV3_M-2 / MirrorSliderBody_MidPlateV2-2": 0.6
+   },
+   "interf": [
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     7.9148
+    ],
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     7.9158
+    ],
+    [
+     [
+      "M2.5x16-1",
+      "PlateSliderV3-4"
+     ],
+     7.5581
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     7.9148
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     7.9158
+    ]
+   ]
+  },
+  "full_draw": {
+   "dist": {
+    "PlateSliderV3-4 / SliderBody_MidPlate2-1": 1.6881,
+    "PlateSliderV3_M-2 / SliderBody_MidPlate2-2": 1.6881,
+    "PlateSliderV3-4 / NutV2-1": 0.5875,
+    "PlateSliderV3_M-2 / NutV2-1": 0.5875,
+    "SliderSpacer-1 / NutV2-1": 3.1049,
+    "PlateSliderV3-4 / BoltGuide-1": 1.2528,
+    "SliderSpacer-1 / BoltGuide-1": 3.1285,
+    "PlateSliderV3-4 / SliderBody_MidPlateV2-1": 0.6,
+    "PlateSliderV3_M-2 / MirrorSliderBody_MidPlateV2-2": 0.6
+   },
+   "interf": [
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     7.9148
+    ],
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     7.9158
+    ],
+    [
+     [
+      "M2.5x16-1",
+      "PlateSliderV3-4"
+     ],
+     7.5581
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     7.9148
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     7.9158
+    ]
+   ]
+  },
+  "rear_stop_-0.5": {
+   "dist": {
+    "PlateSliderV3-4 / SliderBody_MidPlate2-1": 0.6413,
+    "PlateSliderV3_M-2 / SliderBody_MidPlate2-2": 0.6413,
+    "PlateSliderV3-4 / NutV2-1": 0.5875,
+    "PlateSliderV3_M-2 / NutV2-1": 0.5875,
+    "SliderSpacer-1 / NutV2-1": 1.3326,
+    "PlateSliderV3-4 / BoltGuide-1": 2.9066,
+    "SliderSpacer-1 / BoltGuide-1": 3.8549,
+    "PlateSliderV3-4 / SliderBody_MidPlateV2-1": 0.6,
+    "PlateSliderV3_M-2 / MirrorSliderBody_MidPlateV2-2": 0.6
+   },
+   "interf": [
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "NutV2-1"
+     ],
+     0.0477
+    ],
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     7.9148
+    ],
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     7.9158
+    ],
+    [
+     [
+      "M2.5x16-1",
+      "PlateSliderV3-4"
+     ],
+     7.5581
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     7.9148
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     7.9158
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "NutV2-1"
+     ],
+     0.0477
+    ]
+   ]
+  },
+  "rear_stop": {
+   "dist": {
+    "PlateSliderV3-4 / SliderBody_MidPlate2-1": 0.4994,
+    "PlateSliderV3_M-2 / SliderBody_MidPlate2-2": 0.4994,
+    "PlateSliderV3-4 / NutV2-1": 0.5875,
+    "PlateSliderV3_M-2 / NutV2-1": 0.5875,
+    "SliderSpacer-1 / NutV2-1": 0.9508,
+    "PlateSliderV3-4 / BoltGuide-1": 3.2003,
+    "SliderSpacer-1 / BoltGuide-1": 4.0785,
+    "PlateSliderV3-4 / SliderBody_MidPlateV2-1": 0.6,
+    "PlateSliderV3_M-2 / MirrorSliderBody_MidPlateV2-2": 0.6
+   },
+   "interf": [
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "NutV2-1"
+     ],
+     0.7111
+    ],
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     7.9179
+    ],
+    [
+     [
+      "2x1 Oblong Slider Trimmed-1",
+      "SliderBody_MidPlateV2-1"
+     ],
+     7.9189
+    ],
+    [
+     [
+      "2x2 Oblong Slider-1",
+      "SliderBody_OutPlateV2-1"
+     ],
+     0.0003
+    ],
+    [
+     [
+      "2x2 Oblong Slider-3",
+      "MirrorSliderBody_OutPlateV2-2"
+     ],
+     0.0003
+    ],
+    [
+     [
+      "4.3x0 Oblong Slider-2",
+      "SliderBody_MidPlateV2-1"
+     ],
+     0.001
+    ],
+    [
+     [
+      "4.3x0 Oblong Slider-3",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     0.001
+    ],
+    [
+     [
+      "M2.5x16-1",
+      "PlateSliderV3-4"
+     ],
+     7.5581
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     7.9179
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "MirrorSliderBody_MidPlateV2-2"
+     ],
+     7.9189
+    ],
+    [
+     [
+      "Mirror2x1 Oblong Slider Trimmed-2",
+      "NutV2-1"
+     ],
+     0.7111
+    ]
+   ]
+  }
+ },
+ "nut_angles": {
+  "-180.843_0": {
+   "vol": {},
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 3.105,
+    "M2.5x16-1": 4.798
+   }
+  },
+  "-180.843_10": {
+   "vol": {},
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 2.227,
+    "M2.5x16-1": 3.867
+   }
+  },
+  "-180.843_20": {
+   "vol": {
+    "Mirror2x1 Oblong Slider Trimmed-2": 0.5119,
+    "2x1 Oblong Slider Trimmed-1": 0.5119
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 2.346,
+    "M2.5x16-1": 3.893
+   }
+  },
+  "-180.843_30": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 2.7445,
+    "Mirror2x1 Oblong Slider Trimmed-2": 2.7445
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.602,
+    "PlateSliderV3_M-2": 0.602,
+    "SliderSpacer-1": 3.506,
+    "M2.5x16-1": 5.0
+   }
+  },
+  "-180.843_40": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 5.2738,
+    "Mirror2x1 Oblong Slider Trimmed-2": 5.2738,
+    "3x7.5 Dowel-1": 1.3271,
+    "3x7.5 Dowel-2": 1.3271
+   },
+   "dist": {
+    "PlateSliderV3-4": 1.854,
+    "PlateSliderV3_M-2": 1.854,
+    "SliderSpacer-1": 5.275,
+    "M2.5x16-1": 6.752
+   }
+  },
+  "-180.843_50": {
+   "vol": {
+    "Mirror2x1 Oblong Slider Trimmed-2": 6.0927,
+    "2x1 Oblong Slider Trimmed-1": 6.0927,
+    "3x7.5 Dowel-2": 4.3933,
+    "3x7.5 Dowel-1": 4.3933
+   },
+   "dist": {
+    "PlateSliderV3-4": 2.717,
+    "PlateSliderV3_M-2": 2.717,
+    "SliderSpacer-1": 7.154,
+    "M2.5x16-1": 8.628
+   }
+  },
+  "-180.843_60": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 6.1452,
+    "Mirror2x1 Oblong Slider Trimmed-2": 6.1452,
+    "3x7.5 Dowel-2": 3.6395,
+    "3x7.5 Dowel-1": 3.6395
+   },
+   "dist": {
+    "PlateSliderV3-4": 2.539,
+    "PlateSliderV3_M-2": 2.539,
+    "SliderSpacer-1": 9.147,
+    "M2.5x16-1": 10.61
+   }
+  },
+  "-179.02_0": {
+   "vol": {},
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 4.686,
+    "M2.5x16-1": 6.401
+   }
+  },
+  "-179.02_10": {
+   "vol": {},
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 3.659,
+    "M2.5x16-1": 5.347
+   }
+  },
+  "-179.02_20": {
+   "vol": {},
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 3.316,
+    "M2.5x16-1": 4.921
+   }
+  },
+  "-179.02_30": {
+   "vol": {
+    "Mirror2x1 Oblong Slider Trimmed-2": 0.0113,
+    "2x1 Oblong Slider Trimmed-1": 0.0113
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.602,
+    "PlateSliderV3_M-2": 0.602,
+    "SliderSpacer-1": 3.995,
+    "M2.5x16-1": 5.532
+   }
+  },
+  "-179.02_40": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 1.8752,
+    "Mirror2x1 Oblong Slider Trimmed-2": 1.8752
+   },
+   "dist": {
+    "PlateSliderV3-4": 1.854,
+    "PlateSliderV3_M-2": 1.854,
+    "SliderSpacer-1": 5.449,
+    "M2.5x16-1": 6.949
+   }
+  },
+  "-179.02_50": {
+   "vol": {
+    "Mirror2x1 Oblong Slider Trimmed-2": 4.6999,
+    "2x1 Oblong Slider Trimmed-1": 4.6998,
+    "3x7.5 Dowel-1": 1.0168,
+    "3x7.5 Dowel-2": 1.0168
+   },
+   "dist": {
+    "PlateSliderV3-4": 3.484,
+    "PlateSliderV3_M-2": 3.484,
+    "SliderSpacer-1": 7.284,
+    "M2.5x16-1": 8.778
+   }
+  },
+  "-179.02_60": {
+   "vol": {
+    "Mirror2x1 Oblong Slider Trimmed-2": 3.1611,
+    "2x1 Oblong Slider Trimmed-1": 3.1611,
+    "3x7.5 Dowel-2": 2.9496,
+    "3x7.5 Dowel-1": 2.9496
+   },
+   "dist": {
+    "PlateSliderV3-4": 3.443,
+    "PlateSliderV3_M-2": 3.443,
+    "SliderSpacer-1": 9.206,
+    "M2.5x16-1": 10.678
+   }
+  },
+  "-183.02_0": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 1.2158,
+    "Mirror2x1 Oblong Slider Trimmed-2": 1.2158
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 1.333,
+    "M2.5x16-1": 2.991
+   }
+  },
+  "-183.02_10": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 3.059,
+    "Mirror2x1 Oblong Slider Trimmed-2": 3.059
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 0.914,
+    "M2.5x16-1": 2.468
+   }
+  },
+  "-183.02_20": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 4.9325,
+    "Mirror2x1 Oblong Slider Trimmed-2": 4.9325,
+    "3x7.5 Dowel-1": 0.7439,
+    "3x7.5 Dowel-2": 0.7439
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 1.811,
+    "M2.5x16-1": 3.292
+   }
+  },
+  "-183.02_30": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 6.4712,
+    "Mirror2x1 Oblong Slider Trimmed-2": 6.4712,
+    "3x7.5 Dowel-1": 2.8116,
+    "3x7.5 Dowel-2": 2.8116
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.682,
+    "PlateSliderV3_M-2": 0.682,
+    "SliderSpacer-1": 3.523,
+    "M2.5x16-1": 4.986
+   }
+  },
+  "-183.02_40": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 8.9501,
+    "Mirror2x1 Oblong Slider Trimmed-2": 8.9501,
+    "3x7.5 Dowel-1": 5.1634,
+    "3x7.5 Dowel-2": 5.1634
+   },
+   "dist": {
+    "PlateSliderV3-4": 2.209,
+    "PlateSliderV3_M-2": 2.209,
+    "SliderSpacer-1": 5.397,
+    "M2.5x16-1": 6.859
+   }
+  },
+  "-183.02_50": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 11.4636,
+    "Mirror2x1 Oblong Slider Trimmed-2": 11.4636,
+    "3x7.5 Dowel-2": 5.3497,
+    "3x7.5 Dowel-1": 5.3497
+   },
+   "dist": {
+    "PlateSliderV3-4": 2.225,
+    "PlateSliderV3_M-2": 2.225,
+    "SliderSpacer-1": 7.386,
+    "M2.5x16-1": 8.846
+   }
+  },
+  "-183.02_60": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 10.4492,
+    "Mirror2x1 Oblong Slider Trimmed-2": 10.4491,
+    "3x7.5 Dowel-2": 2.4604,
+    "3x7.5 Dowel-1": 2.4604
+   },
+   "dist": {
+    "PlateSliderV3-4": 2.396,
+    "PlateSliderV3_M-2": 2.396,
+    "SliderSpacer-1": 8.547,
+    "M2.5x16-1": 10.004
+   }
+  },
+  "-183.52_0": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 2.4036,
+    "Mirror2x1 Oblong Slider Trimmed-2": 2.4036
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 0.951,
+    "M2.5x16-1": 2.6
+   }
+  },
+  "-183.52_10": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 4.2671,
+    "Mirror2x1 Oblong Slider Trimmed-2": 4.2671,
+    "3x7.5 Dowel-1": 0.1798,
+    "3x7.5 Dowel-2": 0.1798
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 0.714,
+    "M2.5x16-1": 2.246
+   }
+  },
+  "-183.52_20": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 5.6159,
+    "Mirror2x1 Oblong Slider Trimmed-2": 5.6159,
+    "3x7.5 Dowel-1": 1.6446,
+    "3x7.5 Dowel-2": 1.6446
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.587,
+    "PlateSliderV3_M-2": 0.588,
+    "SliderSpacer-1": 1.808,
+    "M2.5x16-1": 3.279
+   }
+  },
+  "-183.52_30": {
+   "vol": {
+    "2x1 Oblong Slider Trimmed-1": 7.2753,
+    "Mirror2x1 Oblong Slider Trimmed-2": 7.2753,
+    "3x7.5 Dowel-1": 3.7895,
+    "3x7.5 Dowel-2": 3.7895
+   },
+   "dist": {
+    "PlateSliderV3-4": 0.834,
+    "PlateSliderV3_M-2": 0.834,
+    "SliderSpacer-1": 3.598,
+    "M2.5x16-1": 5.061
+   }
+  },
+  "-183.52_40": {
+   "vol": {
+    "Mirror2x1 Oblong Slider Trimmed-2": 10.1168,
+    "2x1 Oblong Slider Trimmed-1": 10.1168,
+    "3x7.5 Dowel-1": 5.6882,
+    "3x7.5 Dowel-2": 5.6882
+   },
+   "dist": {
+    "PlateSliderV3-4": 2.2,
+    "PlateSliderV3_M-2": 2.2,
+    "SliderSpacer-1": 5.494,
+    "M2.5x16-1": 6.953
+   }
+  },
+  "-183.52_50": {
+   "vol": {
+    "Mirror2x1 Oblong Slider Trimmed-2": 12.4999,
+    "2x1 Oblong Slider Trimmed-1": 12.4999,
+    "3x7.5 Dowel-1": 5.375,
+    "3x7.5 Dowel-2": 5.375
+   },
+   "dist": {
+    "PlateSliderV3-4": 2.225,
+    "PlateSliderV3_M-2": 2.225,
+    "SliderSpacer-1": 7.498,
+    "M2.5x16-1": 8.956
+   }
+  },
+  "-183.52_60": {
+   "vol": {
+    "Mirror2x1 Oblong Slider Trimmed-2": 10.4602,
+    "2x1 Oblong Slider Trimmed-1": 10.4601,
+    "3x7.5 Dowel-2": 2.8386,
+    "3x7.5 Dowel-1": 2.8386
+   },
+   "dist": {
+    "PlateSliderV3-4": 2.396,
+    "PlateSliderV3_M-2": 2.396,
+    "SliderSpacer-1": 8.257,
+    "M2.5x16-1": 9.741
+   }
+  }
+ },
+ "stow_groove_for_gabriel_tooth": {
+  "clearance_mm": 0.3,
+  "per_y": {
+   "3.95": {
+    "overlap_mm2": 59.732,
+    "groove_mm2": 66.138,
+    "bounds_B": [
+     -24.31,
+     10.04,
+     4.61,
+     23.0
+    ]
+   },
+   "4.5": {
+    "overlap_mm2": 59.732,
+    "groove_mm2": 66.138,
+    "bounds_B": [
+     -24.31,
+     10.04,
+     4.61,
+     23.0
+    ]
+   },
+   "5.0": {
+    "overlap_mm2": 59.732,
+    "groove_mm2": 66.138,
+    "bounds_B": [
+     -24.31,
+     10.04,
+     4.61,
+     23.0
+    ]
+   },
+   "5.5": {
+    "overlap_mm2": 59.731,
+    "groove_mm2": 66.137,
+    "bounds_B": [
+     -24.31,
+     10.04,
+     4.61,
+     23.0
+    ]
+   },
+   "5.85": {
+    "overlap_mm2": 59.731,
+    "groove_mm2": 66.137,
+    "bounds_B": [
+     -24.31,
+     10.04,
+     4.61,
+     23.0
+    ]
+   },
+   "6.2": {
+    "overlap_mm2": 1.428,
+    "groove_mm2": 5.806,
+    "bounds_B": [
+     -10.41,
+     10.04,
+     4.61,
+     23.0
+    ]
+   },
+   "6.6": {
+    "overlap_mm2": 0.871,
+    "groove_mm2": 2.314,
+    "bounds_B": [
+     -9.84,
+     10.04,
+     4.61,
+     23.0
+    ]
+   },
+   "7.0": {
+    "overlap_mm2": 0.793,
+    "groove_mm2": 2.068,
+    "bounds_B": [
+     -9.73,
+     10.04,
+     4.61,
+     23.0
+    ]
+   },
+   "7.45": {
+    "overlap_mm2": 0.793,
+    "groove_mm2": 2.068,
+    "bounds_B": [
+     -9.73,
+     10.04,
+     4.61,
+     23.0
+    ]
+   }
+  },
+  "groove_union_mm2": 66.14,
+  "groove_bounds_B": [
+   -24.31,
+   10.04,
+   4.61,
+   23.0
+  ]
+ }
+}
