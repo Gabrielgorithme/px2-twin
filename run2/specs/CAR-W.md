@@ -9,7 +9,7 @@ Why: while cocking, the string rides on the carriage, which is much wider than t
 
 Two tasks:
 - **CAR-W:** the design study, with no SolidWorks.
-- **CAD-CARW:** draws the chosen design in SolidWorks.
+- **CAD-CARW:** draws it in SolidWorks.
 
 ## CAR-W: design study (no SolidWorks)
 1. **List the carriage's functions first** (rule 8a). Write each one with its numbers today. They include at least:
@@ -21,23 +21,21 @@ Two tasks:
    - the lever and arm link;
    - clearances to the nut (open 40–60° near the rear stop), sear, midarm, MidPlate2 and the bolt path.
 2. **Measure today's geometry** from the current CAD export and docs (meshes, parts.json, docs/cad/*, CAD-GAB2): how far the string-contact edges sit from the nut's seat on each side (Gabriel says about 4 mm), and the stack of plates across the width.
-3. **Design the inward seat.** The string should bear on the carriage as close to the nut's seat as the clearances allow. State the target gap to the nut per side and why. Compare at least these options; for each give what changes physically, the material, how it is made, and the numbers:
-   - **(a) Gabriel's direction:** PlateSlider (and its mirror) carries an inward return above the plates, made from thicker stock and machined from one side. That is 2.5D: pocketed down to plate thickness, a full-height rib left at the top, lying flat, tool along the thickness, every internal corner ≥ R1.1 (R0.6 strict minimum), no undercut and no second set-up (rule 22a). Say how much stock it takes and how long the pocketing runs on Gabriel's Genmitsu.
-   - **(b) The simple option:** a separate seat block on each side, cut 2D from plate and fixed to PlateSlider (dowels or screws), which keeps the plates 2D.
-   - **(c) Anything better you find.**
-
-   Pick by the decision rule: the most viable option that undoes the least already-validated work. Gabriel stated (a), so choose another only if it is clearly better, and say why.
-4. **Check the chosen design:**
-   - strength of the inward seat at the peak string load (the highest of STR-SIZE, SLIDE-CHK and STR-SEAT if it is ready), dry fire included (DESIGN_LOCK §21);
+3. **Design the inward seat: Gabriel's design.** PlateSlider (and its mirror) "bends" inward towards the nut above the plates, so the string bears on the carriage as close to the nut's seat as the clearances allow. State the target gap to the nut per side and why.
+   - **Gabriel 12-05 10:05: don't work out how it is machined.** He handles the making himself. Design a PlateSlider that works: geometry, strength, clearances, every function kept. No set-up, fixturing, tooling or machining-time analysis, and rule 22a does not limit this part. Give internal corners a sensible radius, and note any feature you think is hard to make in one line, without designing around it.
+   - Give the material and thickness you assume. Today's is 6061-T6 plate; a stronger alloy is fine if the numbers need it, with the reason.
+   - Only if this direction cannot work (a clearance or strength that no geometry meets), say why with numbers and propose the nearest alternative, for example a separate seat block fixed to PlateSlider. Don't develop alternatives otherwise.
+4. **Check the design:**
+   - strength of the inward return at the peak string load (bending at its root) at the peak string load (the highest of STR-SIZE, SLIDE-CHK and STR-SEAT if it is ready), dry fire included (DESIGN_LOCK §21);
    - bearing on the string contact edge, with a radius the served string accepts (STR-SIZE gives the served diameter);
    - clearance over the whole stroke, rear stop included: to the nut at every angle it takes, the closer bushings, the sear, the midarm and MidPlate2. This includes the 0.47 mm plate rub found by CAD-GAB2: fold that fix into this design.
 5. **Front tuck-in (secondary):** say which grooves or slots must change so the carriage tucks in cleanly at the front with the new seat. Give the geometry change, or stop at a clear description if it would hold up the main design.
 6. **Output:**
-   - `docs/handoffs/CAR-W.md`: the functions table before and after, the options compared, the pick, the checks, and `## Decisions`, with 3–5 plain lines for Gabriel at the top;
+   - `docs/handoffs/CAR-W.md`: the functions table before and after, the design, the checks, and `## Decisions`, with 3–5 plain lines for Gabriel at the top;
    - `docs/cad/CAR-W_design.md`: a dimensioned description that CAD-CARW can draw (sketch planes, design-intent dimensions, which features change on which parts).
 
 ## CAD-CARW: draw it in SolidWorks (after CAR-W, CAD-GAB2B, STR-SEAT)
-- Draw CAR-W's pick on PlateSlider, its mirror and any new part, following DESIGN_LOCK §6 in full: a backup zip first; edit the originating sketches, don't stack new features on top; fully defined sketches with design-intent dimensions (sketch tool); save after each feature; zero rebuild errors.
+- Draw CAR-W's design on PlateSlider, its mirror and any new part, following DESIGN_LOCK §6 in full: a backup zip first; edit the originating sketches, don't stack new features on top; fully defined sketches with design-intent dimensions (sketch tool); save after each feature; zero rebuild errors.
 - New mates unsuppressed in Preload, and the frame stays grounded (CAD-GND).
 - **Moved here from CAD-GAB2C:**
   - The carriage side plates clear MidPlate2 by ≥ 0.5 mm over the whole stroke, with ≥ 2.0 mm of wall around the nut pivot.

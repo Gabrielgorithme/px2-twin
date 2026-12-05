@@ -785,7 +785,8 @@
     "CAD-TOOLS",
     "GAB-EDITS",
     "CAD-GAB2",
-    "CAD-GAB2C"
+    "CAD-GAB2C",
+    "CAD-CARW"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: BoltGuide walls cut below the string line (low stakes, last)",
@@ -809,7 +810,8 @@
     "SLIDE-CHK",
     "GAB-EDITS",
     "CAD-GAB2",
-    "CAD-GAB2C"
+    "CAD-GAB2C",
+    "CAD-CARW"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py tests/test_drift.py px2_twin/web/3d",
    "title": "One command to bring a SolidWorks change into the twin, two modes: cosmetic (export + mesh, refuses if a sim input changed) and sim (re-validates the named parts from a dependency registry)",
@@ -946,11 +948,10 @@
     "CAD-GAB2B"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
-   "title": "SolidWorks: Gabriel's review, carriage and midarm (split from CAD-GAB2): midarm pocket over the trigger travel, carriage plates clear MidPlate2 (0.5 mm, 2.0 mm wall at the nut pivot), string parts into their subassembly",
+   "title": "SolidWorks: Gabriel's review, midarm (split from CAD-GAB2): midarm pocket over the trigger travel, string parts into their subassembly (plate rub and travel check moved to CAD-CARW)",
    "spec": "run2/specs/CAD-GAB2BC.md (CAD-GAB2C); run2/specs/CAD-GAB2.md items 4 and 8; docs/cad/CAD-GAB2.md; docs/handoffs/CAD-GAB2.md; docs/cad/CAD-SAFE.md; DESIGN_LOCK sections 3 and 6.",
    "acceptance": [
     "Midarm pocket clear of the trigger over its full travel (clearance stated, interference check), machinable.",
-    "PlateSliderV3 and its mirror clear MidPlate2 by >= 0.5 mm up to the rear stop with >= 2.0 mm wall around the nut pivot; which part changed and why; machinable.",
     "String and cable parts live in their subassembly with Load/Preload behaviour kept; old virtual strings removed from the assembly (no file deleted).",
     "DESIGN_LOCK section 6 in full; snapshot comparison; docs/cad/CAD-GAB2C.md and handoff with ## Decisions."
    ]
@@ -1025,7 +1026,8 @@
     "CAD-STR",
     "CAD-GAB2",
     "CAD-GAB2C",
-    "STR-SEAT"
+    "STR-SEAT",
+    "CAD-CARW"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py tests/test_drift.py tests/test_drift_classification.py px2_twin/web/3d",
    "title": "Sized strings into the twin (centreline offset, mass, EA; sims re-run) and into the CAD (string parts at their real diameters)",
@@ -1051,7 +1053,8 @@
     "TIP-PIN",
     "CAD-R",
     "CAD-GAB2",
-    "CAD-GAB2C"
+    "CAD-GAB2C",
+    "CAD-CARW"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d/test_viewer3d.py",
    "title": "Re-import the complete CAD into the twin after every CAD task (Gabriel 12-04): new mesh set, the workstation and 3D view open on it",
@@ -1133,7 +1136,8 @@
     "STR-MODEL",
     "CAD-SYNC",
     "CAD-GAB2",
-    "CAD-GAB2C"
+    "CAD-GAB2C",
+    "CAD-CARW"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
@@ -1622,6 +1626,42 @@
     "Trigger pose in 3D driven by the same channel as the trigger section; screenshots at Safe, Fire and release.",
     "HandleSwivel rotates about its pivot bolt to clear the arm, with the rule and its source stated (sim or display rule); any arm/swivel collision in the export reported with its pose.",
     "Viewer self-tests run from PowerShell pass; browsers closed in a finally; no videos; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "CAR-W",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Carriage string seats brought in next to the nut (Gabriel 12-05): PlateSlider bent inward above the plates to almost meet the nut; strength, clearances, every function kept (making is Gabriel's); front tuck-in grooves (secondary)",
+   "spec": "run2/specs/CAR-W.md (CAR-W); docs/handoffs/CAD-GAB2.md; docs/cad/CAD-GAB2.md; docs/handoffs/STR-SIZE.md; docs/handoffs/SLIDE-CHK.md; docs/handoffs/STR-SEAT.md if present; DESIGN_LOCK sections 0, 3, 4 and 21; CLAUDE rule 22a (machining).",
+   "acceptance": [
+    "Carriage functions listed with numbers today; each kept, numbers before and after.",
+    "Gabriel's design: PlateSlider and mirror bent inward towards the nut, target gap per side stated; no machining analysis (Gabriel makes it); an alternative only if this direction cannot work, with numbers.",
+    "Checks: inward return strength at peak string load and dry fire, contact radius for the served string, clearance over the whole stroke and nut angles (MidPlate2 rub folded in).",
+    "docs/handoffs/CAR-W.md (plain summary for Gabriel, ## Decisions) and docs/cad/CAR-W_design.md drawable by CAD-CARW; front tuck-in groove change described. No SolidWorks."
+   ]
+  },
+  {
+   "id": "CAD-CARW",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAR-W",
+    "CAD-GAB2B",
+    "STR-SEAT"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: draw CAR-W's carriage plates (PlateSlider and mirror), plates clear MidPlate2, carriage travel check by UI drag, then the front tuck-in grooves",
+   "spec": "run2/specs/CAR-W.md (CAD-CARW); docs/cad/CAR-W_design.md; docs/handoffs/CAR-W.md; docs/handoffs/CAD-GAB2.md; DESIGN_LOCK section 6 in full.",
+   "acceptance": [
+    "DESIGN_LOCK section 6 in full (backup zip, originating sketches edited, fully defined design-intent sketches, save after each feature, zero rebuild errors); new mates unsuppressed in Preload; frame still grounded.",
+    "Carriage plates clear MidPlate2 >= 0.5 mm over the stroke, >= 2.0 mm wall at the nut pivot; travel stops at pin B -183.52 with zero iglidur/plate interference, checked by UI drag.",
+    "Interference table at stowed, catch, mid-stroke, full draw, rear stop and the nut's angles; front tuck-in grooves done or split off with a reason.",
+    "docs/cad/CAD-CARW.md and docs/handoffs/CAD-CARW.md with ## Decisions."
    ]
   }
  ]
