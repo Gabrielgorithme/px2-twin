@@ -1711,6 +1711,23 @@
     "Viewer self-tests pass (PowerShell); nothing outside the outline code changed; handoff with ## Decisions."
    ],
    "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "FE-CCX",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tools/fe",
+   "title": "CalculiX as the project's reference FE solver, run on Winder: a reusable tool and how-to, then 2-3 past in-house FE studies cross-checked (Gabriel 12-05)",
+   "model": "claude-fable-5-2",
+   "spec": "Gabriel 12-05: Abaqus Student is capped at 1000 nodes, so the project adopts CalculiX (free, Abaqus-style input, real contact and plasticity) for FE, run on the second PC 'Winder' (i7-8750H 6 cores, 16 GB, idle) so heavy FE no longer competes with SolidWorks on msi. Installed and checked by the coordinator: C:\\PX2work\\tools_ext\\README.md (sources, hashes, the cantilever check: C3D10 tip deflection -0.76 % vs beam theory with shear; gmsh->C3D10 node order: swap gmsh's last two mid-edge nodes). On msi: C:\\PX2work\\tools_ext\\prepomax\\PrePoMax v3.0.0\\Solver\\ccx_dynamic.exe (MKL PARDISO). On Winder: C:\\PX2work\\tools_ext\\ccx_solver\\ccx_dynamic.exe; reach it with `ssh -F C:/PX2work/run2_state/winder/ssh_config winder` and `scp -F ...` (never print or copy the private key; work only under C:\\PX2work on Winder; Winder has no px2 venv: send it .inp files and run ccx there, keep Python on msi). 1) Build tools/fe/ (in git): gmsh geometry/mesh -> .inp (C3D10, node and element sets, material, BCs, loads, surface-to-surface contact with friction, optional elastic-plastic material), run locally or on Winder (one function, a `where` argument, Winder by default; copy in, run, copy back, clean up), read .dat/.frd (displacements, stresses, von Mises, contact pressure) into numpy; peak memory and time printed. Tests: the cantilever, a plate with a hole (Kirsch, Kt 3.0 within 3 %) and a Hertz-type contact (two cylinders or a pin in a bore, peak pressure within 10 % of the closed form) pass on both machines. 2) docs/fe/CALCULIX.md: a short how-to for future agents (when to use it, a 20-line example, mesh convergence and contact settings, what to report), and add one line pointing to it in run2/DESIGN_LOCK.md section 6 or a new short section (coordinator-approved). 3) Cross-check with CalculiX 2-3 past in-house FE studies (pick from STR-16 plate_notch_round, TENS-ROOT root_fe, AS-SIZE-FE clamp_fe, the cam post FE): same geometry, loads and supports, plus real contact where they approximated it; a table of peak stresses in-house vs CalculiX and what explains each difference; say plainly whether any margin changes sign. Don't change any design or sizing yourself: report. docs/handoffs/FE-CCX.md with a 3-5 line plain summary for Gabriel and ## Decisions.",
+   "acceptance": [
+    "tools/fe/ runs CalculiX on msi or Winder from Python; tests (cantilever, Kirsch, contact) pass against closed forms on both machines.",
+    "docs/fe/CALCULIX.md how-to for agents; one pointer line added to DESIGN_LOCK.",
+    "2-3 past in-house FE studies cross-checked with a table of peaks and the reasons for each difference; any margin that changes sign stated plainly (report only, no design change).",
+    "docs/handoffs/FE-CCX.md with a plain summary and ## Decisions; private key never printed; on Winder only C:\\PX2work touched."
+   ]
   }
  ]
 }
