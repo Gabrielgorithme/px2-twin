@@ -292,6 +292,7 @@ export class Animator {
     this.src = {}; // pose/shape id -> per sample: index of the sample that supplies it (hold), or -1
     this.gaps = []; // { id, kind, i0, i1, u0, u1 }: samples where the contract gives no pose / shape
     this.state = { idx: null, held: [], notSim: [], cadPose: [] };
+    this.rules = {}; // TWIN-UI4-C: parts turned by a stated display rule (not a sim): id -> { nodes, pivot, table, M, deg }
     this.tubeRadial = 16;
     this.look = "realistic";
     for (const [id, p] of Object.entries(map.parts)) {
@@ -484,7 +485,8 @@ export class Animator {
     const notSim = [];
     const cadPose = [];
     for (const r of Object.values(this.rigid)) {
-      if (!r.animated) {
+      r.angle = null;
+      if (!r.animated && !r.display) {
         r.M.identity();
         r.basis = "static";
         this.applyRigid(r);
@@ -510,9 +512,11 @@ export class Animator {
       r.basis = r.held ? "held" : pose.basis;
       if (r.held) held.push(r.id);
       else if (!isSim(pose.basis)) notSim.push(`${r.id} (${pose.basis})`);
-      r.M.copy(deltaMatrix(pose, r.cad));
+      r.angle = pose.angle_deg; // the drawn (blended) contract angle, read by the display rules below
+      r.M.copy(deltaMatrix(pose, r.display ? r.display.cad : r.cad));
       this.applyRigid(r);
     }
+    for (const d of Object.values(this.rules)) this.applyRule(d);
     for (const lb of Object.values(this.limbs)) {
       const got = this.shape(lb.sid, i);
       if (!got) {
@@ -651,8 +655,10 @@ export class Animator {
     for (const r of Object.values(this.rigid)) {
       r.M.identity();
       r.basis = "cad";
+      r.angle = null;
       this.applyRigid(r);
     }
+    for (const d of Object.values(this.rules)) this.applyRule(d);
     for (const lb of Object.values(this.limbs)) this.restoreLimb(lb);
     for (const tb of Object.values(this.tubes)) tb.mesh.visible = tb.line.visible = false;
     this.state = { idx: null, held: [], notSim: [], cadPose: Object.keys(this.rigid) };
@@ -671,18 +677,67 @@ export class Animator {
     }
   }
 
+  // ---------------------------------------------------------------- TWIN-UI4-C display drivers
+  // A part the map leaves static because its CAD outline differs from the sim's (the trigger of the 2026-12-04
+  // export, TWIN-13 section 4) is still turned by its own contract pose (the same payload channel the trigger
+  // section draws) about the contract pivot. refAngleDeg is the contract angle at which the CAD body is drawn as
+  // exported. Marked "sim angle" everywhere: the pose is simulated, the outline is the CAD's.
+  driveBySimAngle(id, refAngleDeg, note) {
+    const r = this.rigid[id];
+    if (!r || r.animated) return false;
+    r.display = { kind: "sim_angle", ref_angle_deg: refAngleDeg, cad: { ...r.cad, angle_deg: refAngleDeg }, note };
+    return true;
+  }
+
+  // A part no sim poses, turned about its pivot by a stated rule of another part's drawn angle (rule: the JSON of
+  // checks/swivel_clearance.py, a table driver angle -> part angle, interpolated). Not a simulation: marked
+  // "display rule" with its rule text. Static (identity) wherever the driver has no pose.
+  addRule(rule) {
+    const nodes = (rule.nodes || []).map((n) => this.byNode[n]).filter(Boolean);
+    const T = [...(rule.table || [])].sort((a, b) => a.lever_deg - b.lever_deg);
+    if (!nodes.length || T.length < 2 || !this.rigid[rule.driver_part || "lever"]) return false;
+    for (const q of nodes) q.mesh.matrixAutoUpdate = false;
+    const d = { id: rule.part, nodes, rule, driver: rule.driver_part || "lever", x: T.map((t) => t.lever_deg), y: T.map((t) => t.swivel_deg),
+      pivot: rule.pivot, M: new THREE.Matrix4(), deg: null, driverDeg: null };
+    this.rules[d.id] = d;
+    return true;
+  }
+
+  ruleAngle(d, a) {
+    const { x, y } = d;
+    if (a <= x[0]) return y[0];
+    if (a >= x[x.length - 1]) return y[y.length - 1];
+    let k = 0;
+    while (k < x.length - 2 && x[k + 1] < a) k++;
+    return y[k] + ((y[k + 1] - y[k]) * (a - x[k])) / (x[k + 1] - x[k]);
+  }
+
+  applyRule(d) {
+    const a = this.rigid[d.driver]?.angle;
+    d.driverDeg = typeof a === "number" ? a : null;
+    d.deg = d.driverDeg === null ? null : this.ruleAngle(d, d.driverDeg);
+    if (d.deg === null) d.M.identity();
+    else d.M.copy(poseMatrix({ ...d.pivot, angle_deg: d.deg }).multiply(poseMatrix({ ...d.pivot, angle_deg: 0 }).invert()));
+    this.applyRigid(d);
+  }
+
   // Matrix applied to a rigid part's nodes (row-major, 16 numbers), null for parts that bend.
   partMatrix(id) {
-    const r = this.rigid[id];
+    const r = this.rigid[id] || this.rules[id];
     if (!r) return null;
     return new THREE.Matrix4().copy(r.M).transpose().elements.slice();
   }
 
-  // What each CAD node does: "rigid:<part>", "static: not animated (<reason>)", "bends:<shape>",
-  // "tube:<shapes>" (CAD body hidden), or "static".
+  // What each CAD node does: "rigid:<part>", "static: not animated (<reason>)", "display" (sim angle on the CAD body),
+  // "rule" (a stated display rule, not a sim), "bends:<shape>", "tube:<shapes>" (CAD body hidden), or "static".
   nodeRoles() {
     const out = {};
-    for (const r of Object.values(this.rigid)) for (const p of r.nodes) out[p.node] = r.animated ? { kind: "rigid", part: r.id } : { kind: "static_na", part: r.id, reason: r.reason };
+    for (const r of Object.values(this.rigid)) {
+      for (const p of r.nodes) {
+        out[p.node] = r.animated ? { kind: "rigid", part: r.id } : r.display ? { kind: "display", part: r.id, reason: r.display.note } : { kind: "static_na", part: r.id, reason: r.reason };
+      }
+    }
+    for (const d of Object.values(this.rules)) for (const p of d.nodes) out[p.node] = { kind: "rule", part: d.id, reason: d.rule.rule };
     for (const lb of Object.values(this.limbs)) out[lb.node] = { kind: "bends", part: lb.sid };
     for (const tb of Object.values(this.tubes)) {
       const o = out[tb.node] || { kind: "tube", part: [] };
