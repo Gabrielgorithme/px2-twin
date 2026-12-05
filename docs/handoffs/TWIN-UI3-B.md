@@ -119,6 +119,9 @@ are untouched.
 ## Tests (12-05, from PowerShell)
 
 `python -m pytest tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d`: see the
-result block of this task. `stills_b.py` self-check: 3/3 shots pass (no missing id, no tile wider than the screen,
+result block of this task. Rerun 12-05 after the orchestrator timed out: 77 passed in 20 min 29 s (measured, this PC). This page's own
+three tests take 0.13 s together. The time is the shared headless-browser self-tests already on main (test_shot 141 s,
+test_twin11 at 390 px 133 s, test_effort strbal 129 s, viewer3d 113 s, build warm-ups 101 to 122 s). This task adds no
+browser test, and it may not edit those shared tests. `stills_b.py` self-check: 3/3 shots pass (no missing id, no tile wider than the screen,
 no console error, every tile has a headline). The `--modes` run gave 5/5 for present, present=shot, present=trigger,
 present=45 and the record tour at t = 25 s. 0 capture browsers left alive afterwards.
