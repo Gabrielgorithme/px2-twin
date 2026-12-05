@@ -1,0 +1,184 @@
+{
+ "task": "CAR-W",
+ "model": "Replaces tooth_fe.py (archived): that model extruded the x-z outline in layers and cut the tooth out by element\nremoval, so the tooth root was a sharp, stair-stepped corner; its peak moved 41 % between two meshes (singular).\nHere the tooth root carries the fillets the design calls for (docs/cad/CAR-W_design.md), so the peak converges.",
+ "Tp_N_E40": 217.5,
+ "Fx_N": 204.3,
+ "Fy_N": 142.9,
+ "overload_factor_600N_hooks": 1.468,
+ "cases": {
+  "tooth to x 1.8, R1.0 / R1.1": {
+   "case": {
+    "x_front": 1.8,
+    "r_side": 1.0,
+    "r_front": 1.1
+   },
+   "levels": {
+    "0.28": {
+     "n_tets": 13556,
+     "n_dof": 60876,
+     "load_area_mm2": 5.65,
+     "f_sum_N": [
+      204.3,
+      -142.9,
+      0.0
+     ],
+     "vm_peak_MPa": 262.5,
+     "vm_at_C_y": [
+      -0.8,
+      5.72,
+      20.75
+     ],
+     "p1_peak_MPa": 294.5,
+     "p1_at_C_y": [
+      -0.8,
+      5.72,
+      20.75
+     ],
+     "vm_band_max_MPa": 238.2,
+     "tooth_dx_um": 11.22,
+     "tooth_dy_um": 14.88,
+     "peak_rss_GB": 0.68
+    },
+    "0.2": {
+     "n_tets": 31750,
+     "n_dof": 136707,
+     "load_area_mm2": 5.58,
+     "f_sum_N": [
+      204.3,
+      -142.9,
+      0.0
+     ],
+     "vm_peak_MPa": 268.6,
+     "vm_at_C_y": [
+      -0.91,
+      5.53,
+      20.61
+     ],
+     "p1_peak_MPa": 296.8,
+     "p1_at_C_y": [
+      -0.91,
+      5.53,
+      20.61
+     ],
+     "vm_band_max_MPa": 242.6,
+     "tooth_dx_um": 11.05,
+     "tooth_dy_um": 14.69,
+     "peak_rss_GB": 1.84
+    }
+   }
+  },
+  "tooth to x 4.0, R1.0 / R1.1": {
+   "case": {
+    "x_front": 4.0,
+    "r_side": 1.0,
+    "r_front": 1.1
+   },
+   "levels": {
+    "0.28": {
+     "n_tets": 18881,
+     "n_dof": 83604,
+     "load_area_mm2": 5.65,
+     "f_sum_N": [
+      204.3,
+      -142.9,
+      0.0
+     ],
+     "vm_peak_MPa": 182.6,
+     "vm_at_C_y": [
+      -0.58,
+      5.83,
+      20.71
+     ],
+     "p1_peak_MPa": 204.9,
+     "p1_at_C_y": [
+      -0.69,
+      5.75,
+      20.67
+     ],
+     "vm_band_max_MPa": 161.2,
+     "tooth_dx_um": 6.47,
+     "tooth_dy_um": 12.11,
+     "peak_rss_GB": 1.84
+    },
+    "0.2": {
+     "n_tets": 46074,
+     "n_dof": 196539,
+     "load_area_mm2": 5.58,
+     "f_sum_N": [
+      204.3,
+      -142.9,
+      0.0
+     ],
+     "vm_peak_MPa": 186.4,
+     "vm_at_C_y": [
+      -0.74,
+      5.79,
+      20.78
+     ],
+     "p1_peak_MPa": 206.6,
+     "p1_at_C_y": [
+      -0.74,
+      5.79,
+      20.78
+     ],
+     "vm_band_max_MPa": 174.4,
+     "tooth_dx_um": 6.43,
+     "tooth_dy_um": 11.97,
+     "peak_rss_GB": 2.84
+    }
+   }
+  }
+ },
+ "summary": {
+  "tooth to x 1.8, R1.0 / R1.1": {
+   "E40_rear_stop": {
+    "vm_MPa": 268.6,
+    "p1_MPa": 296.8,
+    "at_C_y": [
+     -0.91,
+     5.53,
+     20.61
+    ],
+    "SF_static_on_455": 1.69,
+    "fatigue_1e5_R0_machined_SF_SWT": 1.022
+   },
+   "600N_hooks": {
+    "vm_MPa": 394.4,
+    "SF_static_on_455": 1.15
+   },
+   "mesh_change_pct": 2.3,
+   "tooth_deflection_um": [
+    11.05,
+    14.69
+   ]
+  },
+  "tooth to x 4.0, R1.0 / R1.1": {
+   "E40_rear_stop": {
+    "vm_MPa": 186.4,
+    "p1_MPa": 206.6,
+    "at_C_y": [
+     -0.74,
+     5.79,
+     20.78
+    ],
+    "SF_static_on_455": 2.44,
+    "fatigue_1e5_R0_machined_SF_SWT": 1.469
+   },
+   "600N_hooks": {
+    "vm_MPa": 273.7,
+    "SF_static_on_455": 1.66
+   },
+   "mesh_change_pct": 2.1,
+   "tooth_deflection_um": [
+    6.43,
+    11.97
+   ]
+  }
+ },
+ "labels": {
+  "stress": "simulated (linear-elastic TET10)",
+  "load": "simulated Tp and leg direction; E 40 scaling, 600 N case and contact band assumed",
+  "material": "assumed",
+  "geometry": "design (simplified head)"
+ }
+}

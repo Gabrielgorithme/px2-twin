@@ -57,7 +57,9 @@ D = {
     "edge_round_R": 1.50,       # vertical round where the string turns (tooth outer-rear edge)
     "kink_y": 4.40,             # centre of that round = where the string turns (the twin's kink y)
     "tooth_outer_y": 5.90,      # = kink_y + R: tooth outer face, straight along x
-    "tooth_front_x_C": 1.80,    # the tooth (below the head) ends just past the round
+    "tooth_front_x_C": 4.00,    # tooth front face (was 1.80): longer root, peak 269 -> 186 MPa (tooth_fe3d.py)
+    "tooth_root_fillet_R": 1.0,  # tooth outer face, round and seat wall -> head underside (floor fillet)
+    "tooth_front_corner_R": 1.1, # tooth front face -> head underside (x-z profile corner)
     "head_bottom_z_C": 17.60,   # 0.60 above the body top (z_B 23.60)
     "window_z_C": (17.60, 21.20),   # string-leg window through the plate lane, under the head
     "post_x_C": 12.50,          # rear face of the post (window front)
@@ -66,6 +68,7 @@ D = {
     "lane_y": (8.10, 10.00),
     "rub_clearance": 0.50,      # plate lane to MidPlate2 at the rear stop
     "front_top": [(5.53, 26.89), (12.0, 26.89), (14.0, 26.2), (18.4, 17.0)],  # new upper-front outline of the lane
+    "m3_hole_new_C": (5.6361, 24.00),   # moved up 0.41 from CAD-11's (5.6361, 23.5916): ligament to the window ceiling 0.79 -> 1.20 (clearance d 3.2)
     "kink_equivalent_twin": 5.05,    # the twin's kink (R1.5 construction) with the same string length: equivalent_kink()
 }
 
@@ -410,6 +413,12 @@ def main(argv=None):
     lf = HERE / "lane_fe_metrics.json"
     if lf.exists():
         res["strength"]["S3_lane_FE"] = json.loads(lf.read_text(encoding="utf-8")).get("summary")
+    tf = HERE / "tooth_fe3d_metrics.json"
+    if tf.exists():
+        res["strength"]["S1_tooth_FE"] = json.loads(tf.read_text(encoding="utf-8")).get("summary")
+    bl = HERE / "bridge_load_metrics.json"
+    if bl.exists():
+        res["tuck_in"]["MidPlateV2_bridge_load"] = json.loads(bl.read_text(encoding="utf-8")).get("runs")
     bf = HERE / "midplate_bridge_metrics.json"
     if bf.exists():
         res["tuck_in"]["MidPlateV2_bridge_FE"] = json.loads(bf.read_text(encoding="utf-8")).get("summary")

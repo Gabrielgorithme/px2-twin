@@ -1,0 +1,29 @@
+{
+ "task": "CAR-W",
+ "model": "    python docs/carriage/CAR-W/bridge_load.py      # -> bridge_load_metrics.json",
+ "share_MidPlateV2": 0.408,
+ "runs": {
+  "today (kink 10.0)": {
+   "V_total_N": 82.3,
+   "string_x_B": -155.643,
+   "front_pin_x_B": -132.84,
+   "N1_N": 280.2,
+   "F_N": 262.2,
+   "V_per_side_N": 41.1,
+   "V_MidPlateV2_N": 16.8
+  },
+  "CAR-W (kink 5.05 equivalent)": {
+   "V_total_N": 76.0,
+   "string_x_B": -156.143,
+   "front_pin_x_B": -133.34,
+   "N1_N": 261.3,
+   "F_N": 244.5,
+   "V_per_side_N": 38.0,
+   "V_MidPlateV2_N": 15.5
+  }
+ },
+ "labels": {
+  "N1": "simulated (carriage_statics, E 40 scaling assumed)",
+  "support and share": "assumed"
+ }
+}
