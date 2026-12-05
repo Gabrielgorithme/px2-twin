@@ -258,3 +258,9 @@ At the rear-stop samples the viewer shows the string shape held from the last sa
    sliders it is 232 N, and its margins re-checked above still hold. STR-MODEL reads this handoff.
 9. **The bolt sim's and positions.py's nut kinks are left.** They are a release-slack check and a STR-09 report, not
    the seat's loads (ideas).
+10. **The seat channel and the seat drawing appear only on builds whose sims ran on the seats** (p2_pick,
+    p2_pick_strbal: draw_force `points` solved on the nut seat, kink 2.8125 / r 1.836). The engine's frozen presets keep
+    the legacy hook-pin drawing (y 5.352) and carry no seat channel (`CycleModel._on_seats`).
+    - Why: their draw_force still bends the string at the legacy holders (decision 2), so a seat there would draw a
+      geometry their numbers do not use. `tests/test_cycle_contract.py` checks exactly that drawing on the frozen preset.
+    - Alternative: draw the seat on every build. Rejected: it broke that audited test and misstated the presets.
