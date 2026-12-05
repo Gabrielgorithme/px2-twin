@@ -78,7 +78,8 @@ function thresholds() {
 
 // ------------------------------------------------------------------ strip: time-stacked traces sharing the timeline
 function bandsOf(P) {
-  return (P.segments || []).map((s) => ({ x0: s.u0, x1: s.u1, label: s.simulated ? PHASE_LABEL[s.phase] || s.phase : "no sim", unsim: !s.simulated }))
+  // TWIN-RING: the ring-down past BAL-03's audited end gets its own band label
+  return (P.segments || []).map((s) => ({ x0: s.u0, x1: s.u1, label: s.simulated ? (s.name === "ring_down" ? "ring-down" : PHASE_LABEL[s.phase] || s.phase) : "no sim", unsim: !s.simulated }))
     .reduce((a, b) => {
       const last = a[a.length - 1];
       if (last && last.label === b.label && last.unsim === b.unsim) last.x1 = b.x1;
@@ -363,7 +364,7 @@ async function onPayload(P) {
     W.denseKey = key;
     W.dch = null;
     try {
-      const D = await getJSON("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ build: req.build, bolt_gr: req.bolt_gr, dry_fire: req.dry_fire, ea_kN: req.ea_kN, n: null, include_shapes: false }) });
+      const D = await getJSON("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ build: req.build, bolt_gr: req.bolt_gr, dry_fire: req.dry_fire, ea_kN: req.ea_kN, n: null, include_shapes: false, ringdown: !!req.ringdown }) });
       if (W.denseKey !== key) return;
       W.D = D;
       W.dch = readChannels(D);

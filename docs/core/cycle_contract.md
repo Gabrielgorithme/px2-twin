@@ -203,3 +203,17 @@ Added `CycleTimeline.validation` (default `null`): the audit status of every sim
 ### 1.2.0 (TWIN-5, 2026-12-04)
 
 Additive. `CycleModel.from_result(..., shot=None | "timeline" | "dry_fire")` and `POST /api/cycle` `"shot"`: launch and after_shot from shot_dynamics' timeline (rule 0, `time_s`), the bolt pose and scalars, the dry-fire mode; forces `string_tension_`, `cable_tension_`, `pin_load_`, `tip_on_limb_<side>` in loading and in the shot; the release → launch seams; a `point_results` entry for the shot's exact run maxima. shot_dynamics 1.2.0 exports, additively, what its loads already used per timeline sample (`u_primary_xy`, `u_secondary_xy`, tangent points, limb stress and strain) and `dry_fire_timeline`; with those fields removed its output is byte-identical to 1.1.0 (tested). Default `shot=None`: the timeline before launch is unchanged sample for sample (tested against a hash of the 1.1.0 code's samples, the new force ids removed), launch and after_shot as in 1.1.0.
+
+### TWIN-RING (2026-12-05, opt-in, version kept at 1.2.0)
+
+Only when asked (`POST /api/twin/timeline` with `"ringdown": true`; in Python, a shot_dynamics output carrying
+`ringdown` / `dry_fire_ringdown` from `px2_twin.sims.shot_dynamics.ringdown`): a segment **`after_shot.ring_down`**
+(`time_s`, simulated, sources `shot_dynamics`) at the end of the cycle, after BAL-03's after_shot (bolt) or in place of
+the unsimulated after_shot placeholder (dry fire). Its samples are the shot run on past BAL-03's audited end (its
+`t_end`, or the dry fire's brace crossing) with BAL-03's equations, until the limb tip and the nock settle or the model
+leaves its valid range (`shot.ringdown.stop_reason`). Every such sample carries the scalar **`past_audited_end`**
+(`true`, with the audited end in its `source`) and a note; it has no bolt pose (the bolt is in free flight). The segment
+takes its u from after_shot's span only (`RING_SHARE` 0.8 of it with a bolt, all of it in a dry fire), so every sample
+before it keeps its u; at n 241 that is about 10 samples, the native answer (`n: null`) has them all. Without the request nothing changes, byte for byte, so the version stays 1.2.0 as for TWIN-CHK and
+SLIDE-CHK's optional additions: a v1 reader that ignores unknown segment names and scalars reads it unchanged.
+See `docs/handoffs/TWIN-RING.md`.

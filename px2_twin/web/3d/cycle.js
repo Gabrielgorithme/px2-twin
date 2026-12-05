@@ -534,6 +534,9 @@ export function readV1(p, run) {
       p.samples.some((s) => (s.phase === "launch" || s.phase === "after_shot") && s.simulated === true)
         ? "launch and after_shot: shot_dynamics timeline samples in physical time (contract 1.2.0), re-indexed, never recomputed; held parts (carriage, lever, nut …) are marked held."
         : "launch and after_shot: no simulation in this payload (no shot asked for); the values shown there are held.",
+      ...((p.segments || []).some((g) => g.name === "ring_down")
+        ? ["after_shot.ring_down (TWIN-RING): the shot run on past BAL-03's audited end until the bow and string settle or the model's valid end; simulated, not audited; each such sample carries scalars.past_audited_end."]
+        : []),
       "u is a presentation scale, not time: all modelled phases are quasi-static.",
       "Between two samples of one segment the drawing is blended for smooth motion; every number shown is one payload sample (the nearest).",
       "The CAD meshes are static in the exported Load pose (TWIN-7 moves them).",
@@ -588,6 +591,8 @@ export async function fetchTwin(url, init, onWait = () => {}, fetchFn = fetch, m
 }
 
 export const TWIN_REQUEST = { n: V1_READS.request.n, include_shapes: V1_READS.request.include_shapes };
+// TWIN-RING: the viewer asks for the after-shot ring-down (segment after_shot.ring_down, past BAL-03's audited end)
+export const TWIN_RINGDOWN = true;
 
 export function loadTwinTimeline(req, onWait, fetchFn = fetch) {
   return fetchTwin("/api/twin/timeline", {
