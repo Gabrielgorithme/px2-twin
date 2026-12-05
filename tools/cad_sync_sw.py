@@ -1,0 +1,325 @@
+"""CAD-SYNC, the SolidWorks side: read-only export and per-part read of PX2, over COM from a terminal (pywin32).
+
+Everything here only reads the CAD. Documents are opened from disk, rebuilt in memory (`EditRebuild3`, never
+`ForceRebuild3`, which moves mechanisms), exported as a *copy* (`SaveAs3` with the Copy option: the document keeps its
+path) and closed without saving (`CloseAllDocuments(True)`). The caller checks the CAD file list before and after.
+
+Same calls as GG-SolidWorks-MCP's helpers (TWIN-13's how-to), written for late-bound pywin32 so the command runs from
+PowerShell with SolidWorks open: out-parameters are passed as by-reference VARIANTs.
+
+Units: the SolidWorks API is in metres and kilograms; everything this module returns is in mm, g, mm^3.
+"""
+from __future__ import annotations
+
+import math
+import os
+import time
+from pathlib import Path
+
+PX2_DIR = Path(os.environ.get("PX2_ONEDRIVE", r"C:\Users\gabri\OneDrive\PX2"))
+PX2_ASM = PX2_DIR / "Assemblies" / "PX2.SLDASM"
+CAD_FOLDERS = ("Assemblies", "Components", "Fasteners", "Bearings")
+
+SW_DOC_PART, SW_DOC_ASM = 1, 2
+OPEN_SILENT, OPEN_READONLY = 1, 2
+SAVE_SILENT, SAVE_COPY = 1, 2
+SW_STEP_AP = 75  # swUserPreferenceIntegerValue_e.swStepAP
+
+
+def cad_file_list(root: Path = PX2_DIR) -> dict[str, list]:
+    """Every SolidWorks file of the CAD (lock files excluded): relative path -> [size, mtime_ns]. The check that the
+    run left the CAD untouched is this listing, identical before and after."""
+    out = {}
+    for f in CAD_FOLDERS:
+        for p in sorted((root / f).rglob("*")):
+            if p.is_file() and p.suffix.upper().startswith(".SLD") and not p.name.startswith("~$"):
+                st = p.stat()
+                out[str(p.relative_to(root)).replace("\\", "/")] = [st.st_size, st.st_mtime_ns]
+    return out
+
+
+TLB = ("{83A33D31-27C5-11CE-BFD4-00400513BB57}", 0, 33, 0)  # SolidWorks 2025 type library
+_MOD = None
+
+
+def cast(obj, iface: str):
+    """The early-bound wrapper `iface` on a COM object (the API returns most objects untyped)."""
+    if obj is None:
+        return None
+    return getattr(_MOD, iface)(getattr(obj, "_oleobj_", obj))
+
+
+def connect():
+    """The running SolidWorks (never starts one: DESIGN_LOCK 6 says who may start it). Early-bound through the
+    SolidWorks type library (gencache): out-parameters are left out of the call and come back in a tuple."""
+    global _MOD
+    import pythoncom
+    import win32com.client
+    from win32com.client import gencache
+    pythoncom.CoInitialize()
+    _MOD = gencache.EnsureModule(*TLB)
+    try:
+        sw = win32com.client.GetActiveObject("SldWorks.Application")
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError("SolidWorks is not running (or not reachable over COM). Open SolidWorks, then rerun.") from exc
+    return cast(sw, "ISldWorks")
+
+
+def open_documents(sw) -> list[dict]:
+    """The documents open in the session, with their unsaved flag."""
+    out = []
+    for d in sw.GetDocuments() or ():
+        d = cast(d, "IModelDoc2")
+        out.append(dict(path=d.GetPathName(), title=d.GetTitle(), dirty=bool(d.GetSaveFlag())))
+    return out
+
+
+def open_px2(sw, config: str = "Load", path: Path = PX2_ASM):
+    """PX2 from disk in `config`, rebuilt (EditRebuild3). Returns (doc, open_errors, open_warnings, rebuild_ok)."""
+    doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_ASM, OPEN_SILENT, config, 0, 0)
+    if doc is None:
+        raise RuntimeError(f"SolidWorks could not open {path} (error code {err})")
+    doc = cast(doc, "IModelDoc2")
+    sw.ActivateDoc3(doc.GetTitle(), False, 0, 0)
+    cm = cast(doc.ConfigurationManager, "IConfigurationManager")
+    if cast(cm.ActiveConfiguration, "IConfiguration").Name != config:
+        doc.ShowConfiguration2(config)
+    ok = bool(doc.EditRebuild3())
+    return doc, int(err), int(warn), ok
+
+
+def open_part(sw, path: Path):
+    doc, err, warn = sw.OpenDoc6(str(path), SW_DOC_PART, OPEN_SILENT | OPEN_READONLY, "", 0, 0)
+    if doc is None:
+        raise RuntimeError(f"SolidWorks could not open {path} (error code {err})")
+    return cast(doc, "IModelDoc2")
+
+
+def import_step(sw, path: Path):
+    """A STEP file opened as a new, unsaved part in memory (to read an older export with the same reader)."""
+    doc, err = sw.LoadFile4(str(Path(path).resolve()), "r", None, 0)
+    if doc is None:
+        raise RuntimeError(f"SolidWorks could not import {path} (error code {err})")
+    return cast(doc, "IModelDoc2")
+
+
+def read_part_doc(doc, cfg: str = "Default", deep: bool = True) -> dict:
+    """One part document read like read_parts reads each part of the assembly."""
+    rec = dict(material=_material(doc, cfg))
+    rec.update(_mass_props(doc))
+    rec["box_mm"] = _box(doc)
+    if deep:
+        rec["cylinders"] = _cylinders(doc)
+    return rec
+
+
+def close_doc(sw, doc):
+    """Close one document (and, for an assembly, what it loaded) without saving."""
+    sw.CloseDoc(doc.GetTitle())
+
+
+def whats_wrong(doc) -> list[dict]:
+    """What's Wrong after the rebuild: [{feature, code, kind}] (kind error / warning)."""
+    ext = cast(doc.Extension, "IModelDocExtension")
+    if not ext.GetWhatsWrongCount():
+        return []
+    _, feats, codes, warns = ext.GetWhatsWrong()
+    out = []
+    for i, ft in enumerate(feats or ()):
+        ft = cast(ft, "IFeature")
+        out.append(dict(feature=str(ft.Name) if ft is not None else "?",
+                        code=int(codes[i]) if codes and i < len(codes) else None,
+                        kind="warning" if (warns and i < len(warns) and warns[i]) else "error"))
+    return out
+
+
+def export_step(sw, doc, path: Path) -> bool:
+    """A STEP AP214 copy of `doc` (never overwrites). The document keeps its own path."""
+    path = Path(path).resolve()  # SolidWorks resolves a relative name against its own folder
+    if path.exists():
+        raise FileExistsError(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    old = sw.GetUserPreferenceIntegerValue(SW_STEP_AP)
+    sw.SetUserPreferenceIntegerValue(SW_STEP_AP, 214)
+    try:
+        ext = cast(doc.Extension, "IModelDocExtension")
+        ok, err, warn = ext.SaveAs3(str(path), 0, SAVE_SILENT | SAVE_COPY, None, None, 0, 0)
+    finally:
+        sw.SetUserPreferenceIntegerValue(SW_STEP_AP, old)
+    return bool(ok) and path.exists()
+
+
+def _mass_props(doc) -> dict:
+    mp = cast(cast(doc.Extension, "IModelDocExtension").CreateMassProperty2(), "IMassProperty2")
+    mp.UseSystemUnits = True
+    mp.Recalculate()
+    com = mp.CenterOfMass
+    return dict(mass_g=round(mp.Mass * 1e3, 6), volume_mm3=round(mp.Volume * 1e9, 4),
+                density_g_cm3=round(mp.Density / 1e3, 6) if mp.Density else None,
+                com_mm=[round(v * 1e3, 5) for v in com])
+
+
+def _material(doc, cfg: str):
+    try:
+        r = cast(doc, "IPartDoc").GetMaterialPropertyName2(cfg)
+    except Exception:  # noqa: BLE001
+        return None
+    name = r[0] if isinstance(r, tuple) else r
+    return name or None
+
+
+def _bodies(doc):
+    try:
+        return [cast(b, "IBody2") for b in (cast(doc, "IPartDoc").GetBodies2(0, True) or ())]
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def _cylinders(doc, r_min_mm: float = 0.9, span_min_deg: float = 170.0) -> list[list[float]]:
+    """Bores, slot ends and pivots: cylindrical faces of radius >= r_min spanning >= span_min_deg about their axis
+    (fillets, which span less, are left out: rounding a corner is not a moved bore). Part frame,
+    [r, ox, oy, oz, ax, ay, az] in mm, the origin projected to the point of the axis closest to the part origin, axis
+    sign normalised. A bore split in two half faces counts as its halves (each spans 180 deg)."""
+    import math
+    out = []
+    for b in _bodies(doc):
+        for f in b.GetFaces() or ():
+            f = cast(f, "IFace2")
+            s = cast(f.GetSurface(), "ISurface")
+            if not s.IsCylinder():
+                continue
+            try:
+                uv = f.GetUVBounds()
+                span = math.degrees(abs(uv[1] - uv[0]))
+            except Exception:  # noqa: BLE001
+                span = 360.0
+            if span < span_min_deg - 1e-6:
+                continue
+            p = s.CylinderParams  # origin xyz, axis xyz, radius (m)
+            r = p[6] * 1e3
+            if r < r_min_mm:
+                continue
+            o = [v * 1e3 for v in p[0:3]]
+            a = list(p[3:6])
+            n = sum(v * v for v in a) ** 0.5
+            a = [v / n for v in a]
+            k = max(range(3), key=lambda i: abs(a[i]))
+            if a[k] < 0:
+                a = [-v for v in a]
+            t = sum(o[i] * a[i] for i in range(3))
+            o = [o[i] - t * a[i] for i in range(3)]
+            out.append([round(r, 4)] + [round(v, 4) for v in o] + [round(v, 5) for v in a])
+    uniq = []  # one row per distinct cylinder (a bore split in two faces counts once)
+    for c in sorted(out):
+        if not uniq or any(abs(c[i] - uniq[-1][i]) > 1e-3 for i in range(7)):
+            uniq.append(c)
+    return uniq
+
+
+def _box(doc) -> list[list[float]] | None:
+    """Union of the solid bodies' boxes, part frame, mm (IBody2.GetBodyBox: tight on native and imported bodies alike;
+    IPartDoc.GetPartBox is loose on imported B-spline faces)."""
+    lo, hi = [math.inf] * 3, [-math.inf] * 3
+    for b in _bodies(doc):
+        try:
+            bb = b.GetBodyBox()
+        except Exception:  # noqa: BLE001
+            continue
+        for i in range(3):
+            lo[i], hi[i] = min(lo[i], bb[i] * 1e3), max(hi[i], bb[3 + i] * 1e3)
+    if lo[0] == math.inf:
+        return None
+    return [[round(v, 4) for v in lo], [round(v, 4) for v in hi]]
+
+
+def _dims(doc, names: list[str]) -> dict:
+    out = {}
+    for n in names:
+        try:
+            d = cast(doc.Parameter(n), "IDimension")
+            out[n] = None if d is None else round(d.SystemValue * (57.29577951308232 if d.GetType() == 1 else 1e3), 6)
+        except Exception:  # noqa: BLE001
+            out[n] = None
+    return out
+
+
+def _transform(comp) -> list[float] | None:
+    """Component placement in the assembly (frame B in Load): 3x3 rotation row-major then the origin in mm."""
+    try:
+        a = list(cast(comp.Transform2, "IMathTransform").ArrayData)
+    except Exception:  # noqa: BLE001
+        return None
+    return [round(v, 8) for v in a[0:9]] + [round(v * 1e3, 5) for v in a[9:12]]
+
+
+def read_parts(asm_doc, deep: dict[str, dict] | None = None, log=print) -> dict:
+    """Every part of the assembly (resolved, not suppressed), once per file and configuration:
+    material, mass, volume, density, centre of mass and box (part frame); and the Load-pose placement of each
+    instance. For the parts named in `deep` ({product: {"dims": [...]}}), also the cylinders (bores, slot ends,
+    pivots) and the named sketch dimensions, which is what the cosmetic guard compares for drift-read values."""
+    deep = deep or {}
+    comps = cast(asm_doc, "IAssemblyDoc").GetComponents(False) or ()
+    parts, instances = {}, {}
+    t0 = time.time()
+    for c in comps:
+        c = cast(c, "IComponent2")
+        try:
+            if c.IsSuppressed():
+                continue
+            md = cast(c.GetModelDoc2(), "IModelDoc2")
+        except Exception:  # noqa: BLE001
+            continue
+        if md is None or md.GetType() != SW_DOC_PART:
+            continue
+        path = md.GetPathName()
+        product = Path(path).stem
+        cfg = c.ReferencedConfiguration
+        key = product if cfg in ("Default", "", None) else f"{product}@{cfg}"
+        instances.setdefault(key, []).append(dict(name=c.Name2, transform=_transform(c)))
+        if key in parts:
+            continue
+        rel = str(path)
+        if rel.lower().startswith(str(PX2_DIR).lower()):
+            rel = str(Path(path).relative_to(PX2_DIR)).replace("\\", "/")
+        rec = dict(file=rel, config=cfg, material=_material(md, cfg))
+        try:
+            cm = cast(md.ConfigurationManager, "IConfigurationManager")
+            if cfg and cast(cm.ActiveConfiguration, "IConfiguration").Name != cfg:
+                md.ShowConfiguration2(cfg)
+        except Exception:  # noqa: BLE001
+            pass
+        t1 = time.time()
+        rec.update(_mass_props(md))
+        rec["box_mm"] = _box(md)
+        spec = deep.get(key) or deep.get(product)
+        if spec is not None:
+            rec["cylinders"] = _cylinders(md)
+            if spec.get("dims"):
+                rec["dims"] = _dims(md, spec["dims"])
+        rec["read_s"] = round(time.time() - t1, 2)
+        parts[key] = rec
+    for k, v in instances.items():
+        parts[k]["instances"] = sorted(v, key=lambda r: r["name"])
+    log(f"  read {len(parts)} parts ({sum(len(v) for v in instances.values())} instances) in {time.time() - t0:.0f} s")
+    return parts
+
+
+def axle_reference(asm_doc) -> dict | None:
+    """The cam axle dowel's axis in the Load pose (TWIN-13 step 3): A. Cam-1/6X25-1, its r 3.0 cylinder, in mm."""
+    for c in cast(asm_doc, "IAssemblyDoc").GetComponents(False) or ():
+        c = cast(c, "IComponent2")
+        if not c.Name2.endswith("6X25-1") or "Mirror" in c.Name2 or c.IsSuppressed():
+            continue
+        md = cast(c.GetModelDoc2(), "IModelDoc2")
+        R = list(cast(c.Transform2, "IMathTransform").ArrayData)
+        for b in _bodies(md):
+            for f in b.GetFaces() or ():
+                s = cast(cast(f, "IFace2").GetSurface(), "ISurface")
+                if not (s.IsCylinder() and abs(s.CylinderParams[6] - 0.003) < 1e-5):
+                    continue
+                p = s.CylinderParams  # SolidWorks transforms act on row vectors: p' = p R + t
+                o = [sum(p[j] * R[3 * j + i] for j in range(3)) + R[9 + i] for i in range(3)]
+                a = [sum(p[3 + j] * R[3 * j + i] for j in range(3)) for i in range(3)]
+                return dict(component=c.Name2, origin_B_mm=[round(v * 1e3, 4) for v in o],
+                            axis=[round(v, 6) for v in a], axle_B=[round(o[0] * 1e3, 4), round(o[1] * 1e3, 4)])
+    return None

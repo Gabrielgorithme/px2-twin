@@ -1,0 +1,224 @@
+"""CAD-SYNC: the cosmetic guard (a changed sim input is refused, a cosmetic change passes) and the dependency
+registry (data/cad_sim_deps.json: every part a sim or check uses, with its re-validation recipe)."""
+from __future__ import annotations
+
+import copy
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+from tools import cad_sync as C  # noqa: E402
+
+REG = C.load_registry()
+
+
+def _part(mass=44.25, material="7075-T6 (SN)", cyl=None, box=None, T=None, dims=None, name="A. Handles-1/Tensioner-1"):
+    T = T or [1, 0, 0, 0, 1, 0, 0, 0, 1, -247.487, -0.05, 23.0]
+    p = dict(file="Components/X.SLDPRT", config="Default", material=material, mass_g=mass, volume_mm3=mass / 2.81e-3,
+             com_mm=[32.5, -5.4, 0.0], box_mm=box or [[-3.2, -10.1, -47.49], [64.96, 0.0, 47.49]],
+             cylinders=cyl if cyl is not None else [[3.05, 57.5, 0.0, -38.4, 0.0, 1.0, 0.0],
+                                                     [2.04, 21.1, -5.33, 0.0, 0.0, 0.0, 1.0]],
+             instances=[dict(name=name, transform=T)])
+    if dims is not None:
+        p["dims"] = dims
+    return p
+
+
+def _ref(parts):
+    return dict(parts=copy.deepcopy(parts))
+
+
+# ------------------------------------------------------------------------------------------------- guard
+def test_unchanged_cad_passes():
+    parts = {"Tensioner": _part()}
+    g = C.guard(parts, _ref(parts), REG)
+    assert g["verdict"] == "PASS" and not g["findings"]
+
+
+def test_fake_changed_part_is_refused_in_plain_words():
+    ref = {"Tensioner": _part(44.25)}
+    new = {"Tensioner": _part(46.10)}
+    g = C.guard(new, _ref(ref), REG)
+    assert g["verdict"] == "REFUSE"
+    f = [x for x in g["findings"] if x["refuse"]][0]
+    assert f["kind"] == "mass" and f["part"] == "Tensioner"
+    assert "44.250 g -> 46.100 g" in f["message"] and "+4.18 %" in f["message"]
+    assert "python -m tools.cad_sync sim Tensioner" in f["message"]
+    assert any("TENS-ROOT2" in s for s in f["sims"])
+
+
+def test_mass_within_one_percent_passes_and_is_reported():
+    g = C.guard({"Tensioner": _part(44.25 * 1.009)}, _ref({"Tensioner": _part(44.25)}), REG)
+    assert g["verdict"] == "PASS"
+    assert [f["kind"] for f in g["findings"]] == ["mass_small"]
+
+
+def test_material_change_is_refused():
+    ref = {"LimbClampSpacer": _part(1.696, "6061-T6 (SS)", cyl=[], name="A. Cam-1/LimbClampSpacer-1")}
+    new = {"LimbClampSpacer": _part(0.779, "PLA black", cyl=[], name="A. Cam-1/LimbClampSpacer-1")}
+    g = C.guard(new, _ref(ref), REG)
+    assert g["verdict"] == "REFUSE" and g["findings"][0]["kind"] == "material"
+    assert "sim LimbClampSpacer" in g["findings"][0]["message"]
+
+
+def test_moved_bore_is_a_drift_read_value_out_of_tolerance():
+    ref = {"Tensioner": _part()}
+    moved = _part(cyl=[[3.05, 57.5, 0.0, -38.42, 0.0, 1.0, 0.0], [2.04, 21.1, -5.33, 0.0, 0.0, 0.0, 1.0]])
+    g = C.guard({"Tensioner": moved}, _ref(ref), REG)
+    assert g["verdict"] == "REFUSE" and g["findings"][0]["kind"] == "cylinders"
+    # within drift's LEN_TOL (0.01 mm): passes
+    near = _part(cyl=[[3.05, 57.5, 0.0, -38.405, 0.0, 1.0, 0.0], [2.04, 21.1, -5.33, 0.0, 0.0, 0.0, 1.0]])
+    assert C.guard({"Tensioner": near}, _ref(ref), REG)["verdict"] == "PASS"
+
+
+def test_new_fillet_is_cosmetic():
+    ref = {"Tensioner": _part()}
+    more = _part(cyl=_part()["cylinders"] + [[3.0, 10.0, -2.0, 4.0, 0.0, 1.0, 0.0]])
+    assert C.guard({"Tensioner": more}, _ref(ref), REG)["verdict"] == "PASS"
+
+
+def test_plate_level_moved_is_refused_and_names_the_drift_keys():
+    T = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, 0.0]
+    ref = {"SliderBody_MidPlateV2": _part(10.0, "7075-T6 (SN)", cyl=[], box=[[-265.67, 3.5, -10.65], [14.0, 7.5, 23.0]],
+                                          T=T, name="A. Slider-1/SliderBody_MidPlateV2-1")}
+    new = copy.deepcopy(ref)
+    new["SliderBody_MidPlateV2"]["box_mm"] = [[-265.67, 3.5, -10.65], [14.0, 7.5, 23.05]]
+    g = C.guard(new, _ref(ref), REG)
+    assert g["verdict"] == "REFUSE"
+    f = g["findings"][0]
+    assert f["kind"] == "box" and "zmax 23.000 -> 23.050" in f["after"] and "plates_top_z" in f["message"]
+    # a change along x (not an axis drift reads from this part) passes
+    new2 = copy.deepcopy(ref)
+    new2["SliderBody_MidPlateV2"]["box_mm"] = [[-263.0, 3.5, -10.65], [14.0, 7.5, 23.0]]
+    assert C.guard(new2, _ref(ref), REG)["verdict"] == "PASS"
+
+
+def test_moved_instance_and_changed_dimension_are_refused():
+    ref = {"PlateArm": _part(5.0, "7075-T6 (SN)", cyl=[], dims={"D6@Sketch1": 25.0}, name="A. Arm-1/PlateArm-1")}
+    new = copy.deepcopy(ref)
+    new["PlateArm"]["dims"]["D6@Sketch1"] = 25.5
+    g = C.guard(new, _ref(ref), REG)
+    assert g["verdict"] == "REFUSE" and g["findings"][0]["kind"] == "dim" and "crank_R" in g["findings"][0]["message"]
+    new = copy.deepcopy(ref)
+    new["PlateArm"]["instances"][0]["transform"][9] += 0.02
+    g = C.guard(new, _ref(ref), REG)
+    assert g["verdict"] == "REFUSE" and "position" in {f["kind"] for f in g["findings"] if f["refuse"]}
+
+
+def test_unregistered_new_part_is_refused_known_new_part_is_not():
+    ref = {"Tensioner": _part()}
+    new = dict(ref, Gizmo=_part(1.0, cyl=[], name="A. Slider-1/Gizmo-1"))
+    g = C.guard(new, _ref(ref), REG)
+    assert g["verdict"] == "REFUSE" and "Not in data/cad_sim_deps.json" in g["findings"][0]["message"]
+    nsu = REG["no_sim_use"]["parts"]
+    if nsu:
+        new = dict(ref, **{nsu[0]: _part(1.0, cyl=[], name=f"X-1/{nsu[0]}-1")})
+        assert C.guard(new, _ref(ref), REG)["verdict"] == "PASS"
+
+
+def test_accept_takes_only_parts_no_sim_reads():
+    ref = {"IgliCoating": _part(3.0, "iglidur W300", cyl=[], name="A. Slider-1/IgliCoating-1"),
+           "Tensioner": _part()}
+    new = copy.deepcopy(ref)
+    new["IgliCoating"]["mass_g"] = 2.8
+    new["Tensioner"]["mass_g"] = 46.1
+    g = C.guard(new, _ref(ref), REG, accept=("IgliCoating", "Tensioner"))
+    refused = {f["part"] for f in g["findings"] if f["refuse"]}
+    assert refused == {"Tensioner"}
+
+
+def test_new_rebuild_error_is_detected():
+    known = C.KNOWN_ISSUES_TWIN13
+    assert C.new_issues([dict(feature="LoadPrimaryString^PX2-1", kind="error")], known) == []
+    assert C.new_issues([dict(feature="Fillet7", kind="error")], known)
+    assert C.new_issues([dict(feature="Fillet7", kind="warning")], known) == []
+
+
+def test_world_box_is_exact_for_square_placements_only():
+    box = [[0, 0, 0], [1, 2, 3]]
+    T = [0, 1, 0, -1, 0, 0, 0, 0, 1, 10, 20, 30]  # part x -> B y, part y -> B -x
+    assert C._world_box(box, T) == [[8, 20, 30], [10, 21, 33]]
+    assert C._world_box(box, [0.6, 0.8, 0, -0.8, 0.6, 0, 0, 0, 1, 0, 0, 0]) is None
+
+
+# ---------------------------------------------------------------------------------------------- registry
+def test_registry_entries_are_complete():
+    kinds = {"auto", "none", "needs a task"}
+    probes = {"cylinders", "box", "position", "dims"}
+    seen = set()
+    for name, e in REG["parts"].items():
+        assert e["used_by"], name
+        assert set(e["probes"]) <= probes, name
+        if "box" in e["probes"]:
+            assert set(e["box_axes"]) <= set("xyz") and e["box_axes"], name
+        if "dims" in e["probes"]:
+            assert e["dims"], name
+        r = e["recipe"]
+        assert r["kind"] in kinds, name
+        if r["kind"] == "auto":
+            assert r["run"] in C.RECIPES and r["how"], name
+        elif r["kind"] == "needs a task":
+            assert r["todo"], name
+        else:
+            assert r["why"], name
+        for p in [name] + e.get("also", []):
+            assert p not in seen, f"{p} listed twice"
+            seen.add(p)
+    for p in REG["no_sim_use"]["parts"]:
+        assert p not in seen, f"{p} is in both lists"
+
+
+def test_registry_drift_keys_are_real_drift_readings():
+    from px2_twin.core.drift import read_cad
+    known = set(read_cad().keys())
+    for name, e in REG["parts"].items():
+        unknown = [k for k in e.get("drift_keys", []) if k not in known]
+        assert not unknown, f"{name}: {unknown} are not values drift reads"
+
+
+def test_the_parts_the_spec_names_have_their_recipes():
+    assert REG["parts"]["Tensioner"]["recipe"]["run"] == "tensioner_fe"
+    assert REG["parts"]["IgliCoating"]["recipe"]["kind"] == "none"
+    assert C.registry_entry(REG, "PlateSliderV3_M")[0] == "PlateSliderV3"
+    assert C.registry_entry(REG, "MirrorSliderBody_MidPlateV2")[0] == "SliderBody_MidPlateV2"
+    assert C.registry_entry(REG, "LimbClampSpacer")[1]["recipe"]["run"] == "tip_mass"
+
+
+def test_registry_covers_every_part_of_the_newest_cad_read():
+    recs = sorted(C.RECORDS.glob("*.json"))
+    if not recs:
+        pytest.skip("no CAD read recorded yet")
+    rec = json.loads(recs[-1].read_text(encoding="utf-8"))
+    assert C.coverage(REG, rec["parts"])["missing"] == []
+
+
+def test_reference_holds_every_part_of_the_newest_read():
+    if not C.REFERENCE.exists():
+        pytest.skip("no reference yet")
+    ref = json.loads(C.REFERENCE.read_text(encoding="utf-8"))
+    recs = sorted(C.RECORDS.glob("*.json"))
+    rec = json.loads(recs[-1].read_text(encoding="utf-8"))
+    assert set(rec["parts"]) <= set(ref["parts"])
+    for k, v in ref["parts"].items():
+        assert v.get("source"), k
+
+
+# -------------------------------------------------------------------------------------- FE geometry path
+def test_step_part_lands_in_frame_b():
+    gmsh = pytest.importorskip("gmsh")
+    step = REPO / "data" / "cad_exports" / "2026-12-05_CAD-SYNC_raw" / "Tensioner_2026-12-04_CAD-A3.step"
+    if not step.exists():
+        pytest.skip("CAD-A3 Tensioner STEP not in the checkout")
+    sys.path.insert(0, str(REPO / "docs" / "tens_root"))
+    import sync_fe
+    box, vol = sync_fe.placed_half(step)
+    # the half part: rear face x -250.687 (HandleMiddle face), plate z 12.9..23.0, mirror plane y -0.05
+    assert box[0] == pytest.approx(-250.687, abs=0.01) and box[3] == pytest.approx(-182.53, abs=0.01)
+    assert box[1] == pytest.approx(-0.05, abs=2e-3) and box[4] == pytest.approx(47.44, abs=0.01)
+    assert box[2] == pytest.approx(12.9, abs=0.01) and box[5] == pytest.approx(23.0, abs=0.01)
+    assert vol == pytest.approx(15747.1 / 2, rel=2e-3)

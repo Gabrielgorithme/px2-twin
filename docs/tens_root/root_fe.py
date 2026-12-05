@@ -317,7 +317,10 @@ def run(job):
             knobs.append(list(c["knob"]))
     kw = dict(h_far=job.get("h_far", 1.6), h_root=job["h_root"], balls=[tuple(b) for b in job.get("balls", [])],
               knob=knobs, h_bear=job.get("h_bear", 0.8))
-    if "occ" in job["geometry"]:
+    if "step" in job["geometry"]:  # CAD-SYNC: the part as drawn, from its STEP export (sync_fe.py)
+        import sync_fe
+        mesh = sync_fe.mesh_step(job["geometry"]["step"], **kw)
+    elif "occ" in job["geometry"]:
         mesh = mesh_occ(job["geometry"]["occ"], **kw)
     else:
         mesh = mesh_from_manifold(geom.build(job["geometry"]), **kw)
