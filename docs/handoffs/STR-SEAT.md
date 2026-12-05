@@ -2,7 +2,8 @@
 
 **For Gabriel, in plain words.** You were right. While you cock, the string sits on the two carriage side plates,
 20 mm apart. Once the nut holds it, it sits on the nut, 6.6 mm wide. On the plates the string is pulled about 18 %
-harder: 387 N at the rear stop against 328 N on the nut. The limbs bend a little more too (0.81 % against 0.76 %). The
+harder: the string pushes 387 N on the plates at the rear stop (203 N of tension in each half), against 328 N
+on the nut once latched. The limbs bend a little more too (0.81 % against 0.76 %). The
 sims already had this for the carriage loads. Now one function decides the seat, and the twin draws the string on the
 plates, the hand-over, and the string resting on the nut. Using the real served string instead of the CAD's 3 mm
 cylinder moves the numbers by less than 1 %. No margin fails. The string sizing had taken the lower nut figure for the
@@ -143,7 +144,7 @@ shows that switch.
 
 | margin | limit | after | margin | change |
 |---|---|---|---|---|
-| Nut / latch, peak string at the nut (DESIGN_LOCK 2, at E 40) | ≤ 600 N (517 nominal) | hand-over 329.6 × 40/35 = **376.7 N**. The rear stop never loads the nut: the carriage holds the string there | 223 N (37 %) | was 381.6 (full-draw force) |
+| Nut / latch, peak string force (DESIGN_LOCK 2: at E 40, judged at full draw and at the rear stop) | ≤ 600 N (517 nominal) | rear stop on the sliders 387.4 × 40/35 = **442.8 N** (governs; full draw on the nut 331.1 × 40/35 = 378.4 N). Information: the nut itself peaks on the hand-over, 329.6 × 40/35 = 376.7 N | **157 N (26 %) to 600; 74 N (14 %) to 517** | was 381.6 (full-draw force only) |
 | Latch nut-sear contact | 3000 MPa | 1402.6 | 1597 MPa | −0.83 % |
 | Trigger pull | 15-45 N | 11.5 N (latch sim's model, `simulated`; TRIG-CHK1's 36-39 N are the governing pulls) | within the cap | −1.1 % |
 | **Limbs**, full draw on the nut (DESIGN_LOCK 2, `draw_strain`) | 0.77 % | 0.761 % | 0.009 % | −0.33 % |
@@ -264,3 +265,9 @@ At the rear-stop samples the viewer shows the string shape held from the last sa
     - Why: their draw_force still bends the string at the legacy holders (decision 2), so a seat there would draw a
       geometry their numbers do not use. `tests/test_cycle_contract.py` checks exactly that drawing on the frozen preset.
     - Alternative: draw the seat on every build. Rejected: it broke that audited test and misstated the presets.
+11. **The nut-limit row is judged on the lock's basis: the rear stop on the sliders, 442.8 N at E 40.**
+    - Why: DESIGN_LOCK 2 judges the 600 N (517 nominal) string limit at full draw and at the rear stop. The rear stop
+      loads the carriage, not the nut, but the lock's basis is kept as the conservative figure: 387.4 × 40/35 =
+      442.8 N, margin 157 N (26 %) to 600 and 74 N (14 %) to 517. Pass.
+    - Alternative: judge on the hand-over peak the nut actually sees (376.7 N). Kept as information only; changing the
+      basis of a hard limit is Gabriel's call, and the lock's basis passes anyway.
