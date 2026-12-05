@@ -217,3 +217,31 @@ takes its u from after_shot's span only (`RING_SHARE` 0.8 of it with a bolt, all
 before it keeps its u; at n 241 that is about 10 samples, the native answer (`n: null`) has them all. Without the request nothing changes, byte for byte, so the version stays 1.2.0 as for TWIN-CHK and
 SLIDE-CHK's optional additions: a v1 reader that ignores unknown segment names and scalars reads it unchanged.
 See `docs/handoffs/TWIN-RING.md`.
+
+### TWIN-SMOOTH (2026-12-05, opt-in, version kept at 1.2.0)
+
+Only when asked (`POST /api/twin/timeline` with `"smooth": true`; in Python `CycleModel(..., shot=..., smooth=True)`;
+needs a shot): a display layer, `px2_twin/core/cycle_smooth.py`, so the cycle plays without jumps between stages. No
+physics is added; every drawn item it writes has basis `held` or `adapter` (provenance `assumed`) and says so in its
+`source`:
+
+- **release**: latch_contact's nut, sear and trigger frames as before; the string, cams, limbs, their scalars and forces
+  held at the latched state (the first release frame), since latch_contact's quasi-static string travel is the stroke
+  shot_dynamics plays from rest in launch. From latch_contact's frame where the string is free to the end of release,
+  the drawing (poses, shapes) is blended to shot_dynamics' t = 0 state. Those samples carry the scalar
+  **`blend_window`** (weight 0..1) and a note; the values shown stay the sample's own (held).
+- **the bolt**: a pose `bolt` (nock end at the string point, along +X) from the first stow.tilt sample whose
+  `carriage_to_string_clearance_mm` is at least the shaft radius (2.5 mm, BAL-08 Ø5) through trigger_pull and release
+  (basis adapter / held); in `after_shot.ring_down` the ring-down run's own `bolt_x_B` (basis sim) instead of
+  `missing: bolt`.
+- **loop back**: return.rest is blended from the last shot sample (u 1) to the rest state over its dwell
+  (`blend_window` on its samples), so the cycle closes without a snap.
+- **dense shot**: with `n`, shot_dynamics' own samples are added inside launch, after_shot and ring_down, thinned so that
+  a straight line between kept samples stays within 1 mm of every native sample (`cycle_smooth.thin_keys`): about 370
+  samples instead of 241 with a bolt (the ring-down is otherwise about 10 samples 17 ms apart, aliased).
+- **seams**: release → launch and the loop back (into return.rest) get `kind: "blended"` with a note; the replayed-travel
+  marking is not used (the travel is no longer drawn twice).
+
+Without the request nothing changes, byte for byte. The viewer (`cycle.js` frameAtV1) also blends the drawing across
+segment boundaries now (drawing only; numbers stay the nearest sample's). Check: `python -m tools.twin_motion_check`.
+See `docs/handoffs/TWIN-SMOOTH.md`.

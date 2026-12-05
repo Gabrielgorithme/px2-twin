@@ -11,7 +11,7 @@ import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, ENGINEERING, realAppearance } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
 import { EffortView, effortColour, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio } from "./effort.js";
-import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN } from "./cycle.js";
+import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
 import { ShotMode, SHOT_PHASES, REF_BOLTS_GR } from "./shot.js";
@@ -2124,11 +2124,11 @@ async function selftestAnim(res) {
       const gapEdge = !!src && (src[i] !== i || src[j] !== j);
       const topo = d[i] === Infinity; // the contract shape changes its point count (string holder change)
       const segChange = P.samples[i].segment !== P.samples[j].segment || P.samples[i].phase !== P.samples[j].phase;
-      // Inside one segment the two samples are blended while playing: a large step there is the
-      // contract's own motion between two samples (a fast snap), drawn smoothly. At a segment
-      // boundary nothing is blended: the step must be a reported seam or a hold edge.
+      // Two consecutive samples are blended while playing (TWIN-SMOOTH: across a segment boundary too): a large step
+      // there is the contract's own motion between two samples, drawn smoothly. Only the loop back (last -> first
+      // sample) is not blended: a step there must be a reported seam or a hold edge.
       jumps.push({ id, i, j, d_mm: d[i] === Infinity ? "points" : +d[i].toFixed(3), around_mm: +Math.max(prev, next).toFixed(3), seg_change: segChange,
-        why: seam.length ? `seam: ${seam.map((x) => `${x.quantity} ${x.delta.toFixed(3)} ${x.unit}`).join("; ")}` : gapEdge ? "gap edge: the contract gives no pose here, the last one is held" : topo ? "shape point count changes (string holder)" : !segChange ? "contract step inside one segment (blended in playback)" : null });
+        why: seam.length ? `seam: ${seam.map((x) => `${x.quantity} ${x.delta.toFixed(3)} ${x.unit}`).join("; ")}` : gapEdge ? "gap edge: the contract gives no pose here, the last one is held" : topo ? "shape point count changes (string holder)" : j !== 0 ? (segChange ? "contract step across a stage change (blended in playback)" : "contract step inside one segment (blended in playback)") : null });
     }
   }
   a.jumps = jumps;
@@ -2281,6 +2281,50 @@ async function selftestMotion() {
   document.body.dataset.selftest = "1";
 }
 
+// ---------------------------------------------------------------- TWIN-SMOOTH self-test (?build=p2_pick&selftest=smooth)
+// The answer the page plays is the smooth one; the bolt is drawn at the payload's pose on the rail in the trigger pull
+// and in flight at the end of the ring-down, not in the draw; halfway across a stage change (release -> launch) the
+// drawing is blended (cam angle and bolt between the two samples). Numbers only, no picture.
+async function selftestSmooth() {
+  const res = { mode: "smooth", build: BUILD };
+  const err0 = consoleErrors.length;
+  try {
+    const P = S.payload;
+    const sh = S.shot;
+    res.requested = P?.twin_request?.smooth === true;
+    const first = (ph) => P.samples.findIndex((s) => s.phase === ph);
+    const at = (i) => {
+      setSample(i);
+      drawNow();
+      const m = sh?.bolt?.group.matrix.elements;
+      return { i, phase: P.samples[i].phase, segment: P.samples[i].segment, visible: !!sh?.boltVisible, pos: m ? [m[12], m[13], m[14]] : null, pose: P.samples[i].poses.bolt?.origin_B || null };
+    };
+    const ring = P.samples.map((s, i) => [s, i]).filter(([s]) => s.segment === "ring_down").map(([, i]) => i);
+    res.bolt = [at(first("trigger_pull")), at(ring[ring.length - 1]), at(first("draw"))];
+    res.bolt_ok = res.bolt[0].visible && res.bolt[1].visible && !res.bolt[2].visible &&
+      res.bolt.slice(0, 2).every((b) => b.pose && b.pos && b.pos.every((v, k) => Math.abs(v - b.pose[k]) < 1e-9));
+    const iL = first("launch");
+    const iRel = iL - 1;
+    setU((P.samples[iRel].u + P.samples[iL].u) / 2);
+    drawNow();
+    const between = (x) => x[1] !== null && x[1] >= Math.min(x[0], x[2]) - 1e-9 && x[1] <= Math.max(x[0], x[2]) + 1e-9;
+    res.cross = {
+      i: [iRel, iL], blend: !!S.cur.blend, t: S.cur.blend?.t ?? null,
+      cam_deg: [P.samples[iRel].poses.cam_left.angle_deg, S.anim?.rigid?.cam_left?.angle ?? null, P.samples[iL].poses.cam_left.angle_deg],
+      bolt_x: [P.samples[iRel].poses.bolt?.origin_B[0] ?? null, sh?.bolt?.group.matrix.elements[12] ?? null, P.samples[iL].poses.bolt?.origin_B[0] ?? null],
+    };
+    res.cross_ok = res.cross.blend && res.cross.t > 0.3 && res.cross.t < 0.7 && between(res.cross.cam_deg) && between(res.cross.bolt_x);
+    res.console_errors = consoleErrors.slice(err0);
+    res.pass = res.requested && res.bolt_ok && res.cross_ok && res.console_errors.length === 0;
+  } catch (err) {
+    res.error = String(err && err.stack ? err.stack : err);
+    res.pass = false;
+  }
+  $("selftest").textContent = JSON.stringify(res);
+  document.body.dataset.selftest = "1";
+  return res;
+}
+
 // ---------------------------------------------------------------- TWIN-9 self-test: shot mode (?build=..&selftest=shot)
 // The reference for every comparison is the API answer fetched again by the test itself (same request),
 // independent of the page's reader and HUD.
@@ -2302,7 +2346,7 @@ async function selftestShot() {
     return f0(url, init);
   };
   const answer = async (req) =>
-    (await f0("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...req, ...TWIN_REQUEST, ringdown: TWIN_RINGDOWN }) })).json();
+    (await f0("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...req, ...TWIN_REQUEST, ringdown: TWIN_RINGDOWN, smooth: TWIN_SMOOTH }) })).json();
   const td = (key, k) => document.querySelectorAll(`#hud-body tr[data-hud="${key}"] td`)[k];
   try {
     res.start = { bolt_gr: S.payload.shot.bolt_gr, ea_kN: S.payload.shot.ea_kN, mode: S.payload.shot.mode, api_calls: sh.apiCalls };
@@ -2497,7 +2541,7 @@ async function selftestEffort() {
   const err0 = consoleErrors.length;
   const f0 = window.fetch;
   const answer = async (req) =>
-    (await f0("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...req, ...TWIN_REQUEST, effort: true, ringdown: TWIN_RINGDOWN }) })).json();
+    (await f0("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...req, ...TWIN_REQUEST, effort: true, ringdown: TWIN_RINGDOWN, smooth: TWIN_SMOOTH }) })).json();
   const settle = () => new Promise((r) => setTimeout(r, 0));
   // the timeline sample a peak is placed at (a point result's u is the nearest sample's, TWIN-8)
   const nearestSample = (samples, u) => samples.reduce((b, x, i) => (Math.abs(x.u - u) < Math.abs(samples[b].u - u) ? i : b), 0);
@@ -2861,7 +2905,7 @@ async function boot() {
     loadCard.done();
     if (params.has("selftest")) {
       const m = params.get("selftest");
-      if (m !== "motion") await (m === "anim" ? selftestAnimOnly() : m === "shot" ? selftestShot() : m === "effort" ? selftestEffort() : m === "polish" ? selftestPolish() : selftest());
+      if (m !== "motion") await (m === "anim" ? selftestAnimOnly() : m === "shot" ? selftestShot() : m === "smooth" ? selftestSmooth() : m === "effort" ? selftestEffort() : m === "polish" ? selftestPolish() : selftest());
     }
     drawNow();
     window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),

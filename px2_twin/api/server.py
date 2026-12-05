@@ -194,6 +194,8 @@ class TwinTimelineRequest(BaseModel):
     effort: bool = False  # TWIN-8: add the effort block (per-sample effort per part, rows, peaks, no-model list)
     # TWIN-RING: add the shot's aftermath run on past BAL-03's end (segment after_shot.ring_down); off: as before
     ringdown: bool = False
+    # TWIN-SMOOTH: display layer with no jumps between stages, the bolt on the rail and in flight; off: as before
+    smooth: bool = False
 
 
 @app.get("/api/twin/builds")
@@ -273,7 +275,8 @@ def twin_timeline(req: TwinTimelineRequest):
 
     try:
         body = SERVICE.timeline(build=req.build, bolt_gr=req.bolt_gr, dry_fire=req.dry_fire, ea_kN=req.ea_kN,
-                                n=req.n, include_shapes=req.include_shapes, effort=req.effort, ringdown=req.ringdown)
+                                n=req.n, include_shapes=req.include_shapes, effort=req.effort, ringdown=req.ringdown,
+                                smooth=req.smooth)
     except NotReady as exc:
         return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
                                                       "progress": exc.progress, "retry_after_s": 2})

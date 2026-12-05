@@ -105,6 +105,34 @@ export class Playback {
 
 const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
 
+// TWIN-SMOOTH: two polylines with different point counts (the string changing holder) are blended on the union of
+// their normalised arc-length breakpoints, so each keeps all its own vertices at its end (t 0 / t 1). Same rule as
+// px2_twin/core/cycle_smooth.py blend_polyline.
+function arcNorm(pts) {
+  const s = [0];
+  for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]));
+  const L = s[s.length - 1];
+  return s.map((v, i) => (L > 0 ? v / L : i / Math.max(1, pts.length - 1)));
+}
+
+function atArc(pts, sn, x) {
+  for (let k = 0; k < pts.length - 1; k++) {
+    if (x <= sn[k + 1] || k === pts.length - 2) {
+      const d = sn[k + 1] - sn[k];
+      return lerp(pts[k], pts[k + 1], d > 0 ? Math.min(1, Math.max(0, (x - sn[k]) / d)) : 0);
+    }
+  }
+  return pts[pts.length - 1];
+}
+
+export function blendPolyline(la, lb, t) {
+  if (la.length === lb.length) return la.map((p, i) => lerp(p, lb[i], t));
+  const sa = arcNorm(la);
+  const sb = arcNorm(lb);
+  const us = [...new Set([...sa, ...sb].map((x) => Math.round(x * 1e12) / 1e12))].sort((x, y) => x - y);
+  return us.map((x) => lerp(atArc(la, sa, x), atArc(lb, sb, x), t));
+}
+
 function lerpDir(p, q, t) {
   const v = lerp(p, q, t);
   const n = Math.hypot(v[0], v[1], v[2]);
@@ -125,7 +153,7 @@ export function blendFrame(near, a, b, t) {
   for (const [k, pl] of Object.entries(near.polylines || {})) {
     const la = a.polylines?.[k];
     const lb = b.polylines?.[k];
-    polylines[k] = la && lb && la.length === lb.length ? la.map((p, i) => lerp(p, lb[i], t)) : pl;
+    polylines[k] = la && lb && la.length >= 2 && lb.length >= 2 ? blendPolyline(la, lb, t) : pl;
   }
   const byKey = (arr) => Object.fromEntries((arr || []).map((f) => [f.key, f]));
   const fa = byKey(a.forces);

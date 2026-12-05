@@ -316,7 +316,8 @@ class TwinService:
             b.ring_table = load_ring_table(b.setup, path if self.disk_cache else None)
         return b.ring_table
 
-    def cycle_model(self, name: str, bolt_gr: float | None, ea_kN: float, ringdown: bool = False) -> Any:
+    def cycle_model(self, name: str, bolt_gr: float | None, ea_kN: float, ringdown: bool = False,
+                    smooth: bool = False) -> Any:
         """ringdown (TWIN-RING): the shot output carries the run past BAL-03's end (``ringdown`` for a bolt,
         ``dry_fire_ringdown`` for the dry fire), which the adapter plays as the segment after_shot.ring_down."""
         from px2_twin.core.cycle_adapters import CycleModel
@@ -330,12 +331,13 @@ class TwinService:
             sd["dry_fire_ringdown" if bolt_gr is None else "ringdown"] = self.ring_output(name, bolt_gr, ea_kN, sd)
         sims["shot_dynamics"] = sd
         res = b.res.model_copy(update={"sims": sims})
-        cm = CycleModel.from_result(res, cad=b.cad, engine=b.engine, shot="dry_fire" if bolt_gr is None else "timeline")
+        cm = CycleModel.from_result(res, cad=b.cad, engine=b.engine, shot="dry_fire" if bolt_gr is None else "timeline",
+                                  smooth=smooth)
         cm.shot_is_build_run = own
         return cm
 
     def _request_key(self, b: _Build, bolt_gr: float | None, ea_kN: float, n: int | None, include_shapes: bool,
-                     ringdown: bool = False) -> str:
+                     ringdown: bool = False, smooth: bool = False) -> str:
         from px2_twin.sims.shot_dynamics.sim import SIM as SHOT_SIM
         from px2_twin.core.cycle import CONTRACT_VERSION
 
@@ -345,11 +347,15 @@ class TwinService:
             from px2_twin.twin.ring import RING_VERSION
 
             req["ringdown"] = RING_VERSION
+        if smooth:  # TWIN-SMOOTH: likewise, only then
+            from px2_twin.core.cycle_smooth import VERSION as SMOOTH_VERSION
+
+            req["smooth"] = SMOOTH_VERSION
         return hashlib.sha256(json.dumps(req, sort_keys=True).encode("utf-8")).hexdigest()[:32]
 
     def timeline(self, build: str = DEFAULT_BUILD, bolt_gr: float | None = None, dry_fire: bool = False,
                  ea_kN: float | None = None, n: int | None = 241, include_shapes: bool = True,
-                 effort: bool = False, ringdown: bool = False) -> str:
+                 effort: bool = False, ringdown: bool = False, smooth: bool = False) -> str:
         """The answer as a JSON string. Raises NotReady while the build warms, ValueError on a bad request.
 
         ``effort`` (TWIN-8, default off = TWIN-6's answer unchanged): add the ``effort`` block of
@@ -367,7 +373,7 @@ class TwinService:
         if n is not None:
             n = max(2, int(n))
         b = self._ready(build)
-        key = self._request_key(b, g, ea, n, include_shapes, ringdown)
+        key = self._request_key(b, g, ea, n, include_shapes, ringdown, smooth)
         body, status = self._answers.get(key), "hit (memory)"
         path = self.answer_dir / f"{build}_{key}.json"
         if body is None and self.disk_cache and path.exists():
@@ -377,7 +383,7 @@ class TwinService:
             with self._solve:
                 body = self._answers.get(key)
                 if body is None:
-                    body = self._compute(b, g, ea, n, include_shapes, ringdown)
+                    body = self._compute(b, g, ea, n, include_shapes, ringdown, smooth)
                     self._answers[key] = body
                     if self.disk_cache:
                         self.answer_dir.mkdir(parents=True, exist_ok=True)
@@ -397,8 +403,8 @@ class TwinService:
         return body[:-1] + ',"cache":' + json.dumps(cache) + "}"
 
     def _compute(self, b: _Build, bolt_gr: float | None, ea_kN: float, n: int | None, include_shapes: bool,
-                 ringdown: bool = False) -> str:
-        cm = self.cycle_model(b.name, bolt_gr, ea_kN, ringdown)
+                 ringdown: bool = False, smooth: bool = False) -> str:
+        cm = self.cycle_model(b.name, bolt_gr, ea_kN, ringdown, smooth)
         tl = cm.timeline(n=n, include_shapes=include_shapes)
         tl.validation = b.validation
         body = tl.model_dump(mode="json")
@@ -421,6 +427,8 @@ class TwinService:
                                 "n": n, "include_shapes": include_shapes, "service_version": SERVICE_VERSION}
         if ringdown:
             body["twin_request"]["ringdown"] = True
+        if smooth:
+            body["twin_request"]["smooth"] = True
         return json.dumps(body, separators=(",", ":"), allow_nan=False)
 
 

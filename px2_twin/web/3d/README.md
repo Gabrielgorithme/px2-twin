@@ -62,7 +62,7 @@ files once. `python -m tools.mesh_pipeline` rewrites both places; `--check-mirro
 | `contract` | `draft`: use the VIS-01 draft adapter instead of contract v1 |
 | `mesh` | mesh set id (default: newest in `meshes/index.json`) |
 | `embed` | iframe mode used by the main app |
-| `selftest` | runs the in-page self-test and writes JSON into `<pre id="selftest">`; `selftest=anim` runs only the TWIN-7 block; `shot`, `effort`, `polish` (TWIN-9, 10, 11) |
+| `selftest` | runs the in-page self-test and writes JSON into `<pre id="selftest">`; `selftest=anim` runs only the TWIN-7 block; `shot`, `effort`, `polish` (TWIN-9, 10, 11); `smooth` (TWIN-SMOOTH: the smooth answer is played, the bolt on the rail and in flight, the drawing blended across a stage change) |
 | `anim_samples` | comma-separated sample indices at which the TWIN-7 self-test reports every rigid part's matrix |
 
 `window.PX2V` exposes the state (`S`), `select`, `setView`, `pickAt`, `setU` for the checks, and (TWIN-2)
@@ -183,7 +183,7 @@ list on the payload the viewer loads by default.
 | `forces` with point and direction | 3D arrows (`forces` overlay) |
 | `hand_on_lever`, `trigger_finger` (value only in the contract) | read-out only, "no arrow: value only" |
 | `contacts` (active, with a point) | `contacts` overlay |
-| `seams` | red ticks on the timeline, tooltip with every jump (kept, never smoothed) |
+| `seams` | red ticks on the timeline, tooltip with every jump (kept, never smoothed: the values; TWIN-SMOOTH blends only the drawing across them, marked `blend_window` where two models meet) |
 | `missing`, `notes` | collapsible list under the read-out |
 | `validation` | audit badges per sim: audited only if status `audited` and audit and chain current; otherwise `not audited · not validated` |
 
