@@ -1679,6 +1679,38 @@
    ],
    "model": "claude-haiku-5-5",
    "audit_model": "claude-haiku-5-5"
+  },
+  {
+   "id": "TWIN-RING",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d px2_twin/sims/shot_dynamics tests/test_drift.py",
+   "title": "Twin: the shot's aftermath simulated further in time (limbs, cams, string and cables ringing down after the bolt leaves, dry fire too) and shown on the timeline (Gabriel 12-05)",
+   "spec": "Gabriel 12-05 14:20: 'the sims should go further in time to show shot aftermath'. Today the after_shot segment ends at shot_dynamics' t_end, the stop (px2_twin/core/cycle_adapters.py ~line 801: 'Ring-down past t_end is not simulated'), and dry fire has no after_shot at all. BAL-11's losses module (px2_twin/sims/shot_dynamics/losses.py, t_after_ms, energy residual tracked, stop_outside_tables) already runs past BAL-03's end: use it. 1) List what the twin shows today after the shot, with numbers (t_end, samples, channels). 2) Extend the run until the system settles (state your criterion, e.g. limb tip and string amplitude below a stated fraction of their first swing) or the model leaves its valid range, whichever comes first, for the normal shot and the dry fire; say plainly which comes first and why. 3) Feed it into the cycle payload as after_shot samples (same contract; bump the minor version if a field is added) so the timeline, the 3D view and the sections play it; mark samples past BAL-03's validated end as such (provenance), never as validated. 4) Peaks: if any load in the new window exceeds what BAL-04 / AS-SIZE sized the parts for, report it with the part and margin; that is a finding, not a fix (needs_human only if a margin fails). Don't change the launch or the existing peaks. Read docs/handoffs/BAL-04.md, BAL-11 (docs/handoffs or ops/reports), TWIN-5's contract notes in cycle.py. Viewer self-tests from PowerShell, browsers closed in a finally, no videos. docs/handoffs/TWIN-RING.md with a 3-5 line plain summary for Gabriel and ## Decisions.",
+   "acceptance": [
+    "After-shot extended for the normal shot and the dry fire to a stated settle criterion or the model's valid end, with the reason; samples past the validated end marked.",
+    "The timeline, 3D view and sections play the new window; payload contract kept (version bumped if a field is added).",
+    "Any new-window load above what the parts were sized for is reported with part and margin; existing peaks and the launch unchanged.",
+    "Viewer self-tests pass (PowerShell); handoff with a plain summary and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-EDGE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "title": "Twin 3D view: thin part outlines so neighbouring parts of the same colour can be told apart (Gabriel 12-05)",
+   "spec": "Gabriel 12-05 14:20: 'parts should have outlines so we can see them apart even if they're the same color'. Add thin, quiet outlines to the 3D view's parts (feature edges by angle threshold, or a screen-space outline pass; pick one and say why): visible between touching parts of the same colour, in the effort colours, the realistic-materials render and dark mode (TWIN-UI4-B), not noisy on curved surfaces, cheap enough for a phone (measure the frame time before/after). A toggle is fine but on by default. Don't touch the no-value hatch (effort.js, TWIN-HATCH runs in parallel) or the string drawing (STR-SEAT). Viewer self-tests from PowerShell, browsers closed in a finally, no videos; before/after screenshots in docs/twin_ui/edges/; docs/handoffs/TWIN-EDGE.md with ## Decisions.",
+   "acceptance": [
+    "Outlines on by default, visible between same-colour neighbours in effort, materials and dark modes; method stated with the reason.",
+    "Frame time before/after measured (desktop and a 375 px phone emulation); screenshots before/after.",
+    "Viewer self-tests pass (PowerShell); nothing outside the outline code changed; handoff with ## Decisions."
+   ],
+   "model": "claude-sonnet-5-5"
   }
  ]
 }
