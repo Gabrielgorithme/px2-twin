@@ -1,0 +1,271 @@
+{
+ "task": "CAD-GAB2 (session 1 of a proposed split)",
+ "date": "2026-12-05",
+ "source": "SolidWorks 33.5 via GG-SolidWorks-MCP, OneDrive PX2; backup PX2_backup_2026-12-04_CAD-GAB2_run2_round2.zip (made before any edit, no CAD file newer at start)",
+ "units": "mm, mm3, g, deg; frame B (Load world); plate/slot-master sketch x = xs, B x = xs - 235.8867, B z = ys",
+ "label": "from CAD (nominal geometry, SolidWorks reads); no physical measurement",
+ "materials": {
+  "PX2 Materials.sldmat": "added 'PLA black (3D printed)' (matid 6, class '3D-printing plastics (PX2)'): density 1240 kg/m3, E 3.5 GPa, nu 0.36, tensile 50 MPa, shader black satin finish plastic (assumed typical FDM PLA)",
+  "LimbClampSpacer": {
+   "before": "6061-T6 (SS)",
+   "after": "PLA black (3D printed)",
+   "mass_g": [
+    1.696,
+    0.779
+   ],
+   "volume_mm3": 628.235
+  },
+  "MirrorLimbClampSpacer": {
+   "after": "PLA black (3D printed) (follows its parent)",
+   "mass_g": 0.779
+  },
+  "iglidur W300 (item 11)": "already set before this task on 2x2 Oblong Slider (Default, RearPin_D5), 4.3x0, 2x1, 2x1 Trimmed, Mirror2x1 Trimmed and IgliCoating; W300 density in the DB 1240 kg/m3 (igus 1.24 g/cm3); no change"
+ },
+ "front_spacer_flush": {
+  "master": "SliderBody_SlotMaster, sketch FrontBlock (drives FrontSpacer, FrontLock, and a cut in IgliCoating)",
+  "dimensions_before_after": {
+   "D2 (R top-front)": [
+    4.8,
+    5.0
+   ],
+   "D3 (R bottom-front)": [
+    2.8,
+    3.0
+   ],
+   "D7 (Arc3 centre to top line)": [
+    7.8,
+    8.0
+   ],
+   "D8 (Arc3 centre to front line)": [
+    11.6,
+    11.8
+   ],
+   "D9 (Arc3 centre to lower-slope end, vertical)": [
+    22.792254,
+    23.032121
+   ]
+  },
+  "result": "FrontBlock outline = the plate FrontOutline on the front (xs 249.887 = B +14.0), top (ys 23.0) and lower slope; sketch fully defined",
+  "volumes_mm3": {
+   "FrontSpacer": [
+    534.231,
+    558.22
+   ],
+   "FrontLock": [
+    1246.54,
+    1302.514
+   ],
+   "IgliCoating": [
+    1287.744,
+    1287.744
+   ]
+  },
+  "inventory_diff": "FrontSpacer, FrontLock: convex R4.8 and R2.8 faces replaced by R5.0 and R3.0 (intended); IgliCoating clean"
+ },
+ "iglicoating_vs_slide_chk": {
+  "compared": "IgliCoating now vs the copy in PX2_backup_2026-12-04_CAD-GND.zip (before Gabriel's 20:07 edit)",
+  "volume_mm3": [
+   1295.024,
+   1287.744
+  ],
+  "bodies": [
+   1,
+   2
+  ],
+  "unchanged": "straight slot flanks (6.2 rear, 4.2 front), slot end radii R2.1 / R3.1, R6.0, R19.166 outer flank of the front curve",
+  "changed": [
+   "inner flank R14.9 of the front pin's curved slot: arc length 22.12 -> 17.93 (ends in a new R0.5 corner at its rear end)",
+   "R16.933 transition removed, R14.167 shortened",
+   "outer outline corners R0.5 / R1.0 / R1.1 added (manufacturability)",
+   "front end 1.8 shorter (y 243.887 -> 242.087 in part) and a 3.8 long front piece split off as a second body"
+  ],
+  "slide_chk_inputs": "SLIDE-CHK reads slider flats 3.0, bores 5.0 / across flats 6.1 / 4.1 and the 6.2 / 4.2 slots; none of these changed"
+ },
+ "rear_stop": {
+  "design_stop": "4.3x0 Oblong Slider noses (rear pin, MidPlateV2 layer) on the MidPlateV2 slot end, rear pin at B -183.52 (CAD-C, twin rear_stop_x_B)",
+  "found": [
+   "the four rear-pin sliders (4.3x0 -2/-3, 2x2 -2/-4) were turned end for end in PX2's flexible solve: arc centres at pin -2.5 / +0.5 instead of CAD-C's -0.5 / +2.5 (A. Slider's own document still had CAD-C's)",
+   "RearPin_TravelLimit measured an unsigned distance from the rear end of the local path line (PinPathsLocal Line4, xs 52.367 -> 217.707): 0..165.34 let the pin pass the rear stop and continue backwards"
+  ],
+  "fixed": [
+   "sliders turned back (180 deg about the pin): arcs at pin -0.5 / +2.5 in Load and Preload",
+   "RearPin_TravelLimit re-created: 2x2 Oblong Slider-2 Point1 to the front end of Line4 (xs 217.707), limit 0.900..165.340 (rear pin B -183.52 at 165.340; stow at 1.000 stays held by the front path end)"
+  ],
+  "at_twin_rear_stop_pin_B_-183.52": {
+   "4.3x0 nose to MidPlateV2 slot end": "contact, 0.0003 mm3 (the designed stop)",
+   "2x2 nose to OutPlateV2 slot end": 0.3,
+   "4.3x0 flange to NutV2 (nut latched)": 1.887,
+   "5x33 dowel to NutV2 (nut latched)": 2.547,
+   "PlateSliderV3 / _M to SliderBody_MidPlate2": "INTERFERENCE 2.7335 mm3 per side (bar edge and its R1.0 blend into the boss vs MidPlate2's 60 deg face / R3.5 recess next to the nut pivot boss); first contact at rear pin B -183.048, 0.472 before the slider stop"
+  },
+  "nut_sweep_rear_stop": [
+   [
+    -60,
+    2.433,
+    2.433,
+    3.022,
+    4.787
+   ],
+   [
+    -50,
+    2.43,
+    2.43,
+    3.103,
+    4.787
+   ],
+   [
+    -40,
+    2.337,
+    2.337,
+    3.026,
+    4.787
+   ],
+   [
+    -30,
+    2.151,
+    2.151,
+    2.875,
+    4.787
+   ],
+   [
+    -20,
+    1.907,
+    1.907,
+    2.607,
+    4.787
+   ],
+   [
+    -10,
+    1.89,
+    1.89,
+    2.549,
+    4.787
+   ],
+   [
+    0,
+    1.887,
+    1.887,
+    2.547,
+    4.787
+   ],
+   [
+    10,
+    1.243,
+    1.243,
+    2.141,
+    4.787
+   ],
+   [
+    20,
+    0.491,
+    0.491,
+    1.31,
+    4.787
+   ],
+   [
+    30,
+    -1000.0,
+    -1000.0,
+    0.597,
+    4.787
+   ],
+   [
+    40,
+    -1000.0,
+    -1000.0,
+    -1000.0,
+    4.787
+   ],
+   [
+    50,
+    -1000.0,
+    -1000.0,
+    -1000.0,
+    4.787
+   ],
+   [
+    60,
+    -1000.0,
+    -1000.0,
+    -1000.0,
+    4.787
+   ]
+  ],
+  "nut_sweep_note": "(nut angle deg from the latched pose about the pivot B(-185.987, 16.0), positive = top of the nut backwards; min distance mm to 4.3x0-2, 4.3x0-3, 5x33 dowel, PlateSliderV3; -1000 = touching or overlapping)"
+ },
+ "closer_rod_split": {
+  "parts": "3x7.5 Dowel-1 (y 2.5..10.0) and -2 (y -10.0..-2.5), each in its PlateSliderV3 plate and its trimmed iglidur closer bushing (2x1 Oblong Slider Trimmed, |y| 2.5..7.5)",
+  "ray_sweep": "a virtual Ø3 rod across |y| < 2.5 swept over the straight stroke (rear stop to 158 mm forward, 2 mm steps, 9 rays): no static A. Slider part crosses it; NutV2 crosses it only when open 40..60 deg (top forward), at rod B x -178.2..-173.7 (rear 4.5 mm of the stroke)",
+  "verdict": "by design: the gap is the open nut's swing zone where the bushings close it"
+ },
+ "sear_nose_dowel": {
+  "part": "Fasteners/3mm/3x10 Dowel.SLDPRT (Ø3 x 10, Alloy Steel; ISO 8734 hardened per DESIGN_LOCK 4)",
+  "instance": "A. Slider-1/3x10 Dowel-1",
+  "mates": "Concentric (lock rotation) to Sear-1 nose hole Ø3 at B(-192.134, 15.191); Coincident158 Top Plane to 'Sear mid plane'",
+  "span_y": [
+   -5.0,
+   5.0
+  ],
+  "sear_cheeks_y": "3.5..5.25 each side",
+  "interference": "none with Sear, NutV2 (line contact, as designed), TriggerLeft/Right, MidPlateV2 pair, SearRoller"
+ },
+ "concentric5_preload": "PX2 Concentric5 (PlateMidarmV2_M-1 eye to PlateSliderV3_M-2 Ø5 bore, active in Preload only) was broken (48) since Gabriel's PlateSliderV3_M edit; re-pointed to the same Ø5 bore, alignment flipped, error 0, nothing moved in Preload",
+ "m4x14": {
+  "file": "Fasteners/M4/M4x14.SLDPRT (copy of M4x12, D2@Sketch1 12 -> 14, Alloy Steel)",
+  "placed": false,
+  "engagement": "stack 3.0 + 5.10 + 2.0 = 10.1, modelled washer 0.75, modelled nut 3.01: tip 3.15 past the washer, 0.14 proud of the modelled nut; ISO 7089 washer 0.8 and ISO 4032 nut 2.9..3.2: tip 0.1 short of to 0.2 proud of the nut face, i.e. full nut engagement within one thread"
+ },
+ "positions_compared": {
+  "method": "every resolved component transform, PX2 Load and Preload, EditRebuild3, tol 1e-7 m; start = saved file at task start",
+  "Load": "changed: the four rear sliders (by design) and the new nose dowel; A. Arm 3.3e-6 m (solver), MirrorM4x12 instance renumbering (known)",
+  "Preload": "saved PX2 (00:20) identical to the start except the four sliders and 1.4e-5 m on the free-rolling sear needles; after the A. Slider save every Preload re-solve turns A. Cam (known under-defined in Preload, CAD-GND) by up to 2.1e-4 in the transform (PX2 not re-saved for that reason)"
+ },
+ "rebuild": {
+  "start": {
+   "Load": [
+    [],
+    [
+     "MirrorA. Cam-3"
+    ]
+   ],
+   "Preload": [
+    [
+     [
+      "Concentric5",
+      "MateConcentric",
+      false,
+      48,
+      false
+     ]
+    ],
+    [
+     "MirrorA. Cam-3",
+     "Concentric5"
+    ]
+   ]
+  },
+  "end": {
+   "Load": [
+    [],
+    [
+     "MirrorA. Cam-3"
+    ]
+   ],
+   "Preload": [
+    [],
+    [
+     "MirrorA. Cam-3"
+    ]
+   ]
+  },
+  "note": "end = reopened from disk; the MirrorA. Cam-3 warning is item 10 (open)"
+ },
+ "not_done_this_session": [
+  "1 right cam free",
+  "4 midarm pocket",
+  "6 M4x14 swap (part made, not placed)",
+  "8 strings and dowels into subassemblies",
+  "10 MirrorA. Cam yellow mates",
+  "2 PlateSliderV3 / MidPlate2 clash at the rear stop"
+ ]
+}
