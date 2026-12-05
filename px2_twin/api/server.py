@@ -192,6 +192,8 @@ class TwinTimelineRequest(BaseModel):
     n: int | None = 241  # timeline samples, uniform in u; None -> every native sim sample
     include_shapes: bool = True
     effort: bool = False  # TWIN-8: add the effort block (per-sample effort per part, rows, peaks, no-model list)
+    # TWIN-RING: add the shot's aftermath run on past BAL-03's end (segment after_shot.ring_down); off: as before
+    ringdown: bool = False
 
 
 @app.get("/api/twin/builds")
@@ -271,7 +273,7 @@ def twin_timeline(req: TwinTimelineRequest):
 
     try:
         body = SERVICE.timeline(build=req.build, bolt_gr=req.bolt_gr, dry_fire=req.dry_fire, ea_kN=req.ea_kN,
-                                n=req.n, include_shapes=req.include_shapes, effort=req.effort)
+                                n=req.n, include_shapes=req.include_shapes, effort=req.effort, ringdown=req.ringdown)
     except NotReady as exc:
         return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
                                                       "progress": exc.progress, "retry_after_s": 2})

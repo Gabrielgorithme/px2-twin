@@ -25,7 +25,8 @@ from pydantic import BaseModel, Field
 
 from px2_twin.core.schema import Provenance
 
-CONTRACT_VERSION = "1.2.0"  # TWIN-CHK added optional fields only (Seam.kind; scalars v_nock_mps in every shot sample,
+CONTRACT_VERSION = "1.2.0"  # TWIN-RING: opt-in segment after_shot.ring_down and scalar past_audited_end, only when the
+# shot output carries a ring-down (POST /api/twin/timeline "ringdown": true): absent otherwise, version kept. TWIN-CHK added optional fields only (Seam.kind; scalars v_nock_mps in every shot sample,
 # sear_trigger_engagement_mm / nut_sear_engagement_mm; parts[sear].geometry_ref.sear_vs_nut_rings_rel_B): absent = older
 # payload, so the version stays 1.2.0 for existing consumers. SLIDE-CHK added optional fields only (CycleSample.line_contacts:
 # the 8 iglidur sliders at every sample with carriage forces; LineContact.pv_MPa_mps, wall, net_N): version kept. 1.2.0 (TWIN-5): the shot (launch, after_shot, dry fire), bolt pose, tension and load arrows. 1.1.0 (CORE-05): CycleTimeline.validation

@@ -136,8 +136,10 @@ def _row(r: ShotResult, bal02: dict[float, float], e_ratio: float | None) -> Sho
     )
 
 
-def timeline(f: Any, r: ShotResult, z_string: float | None, step_us: float = TIMELINE_STEP_US) -> list[TimelineSample]:
-    """Decimated samples of a shot's history (recorded every 10 us) for the cycle contract."""
+def timeline(f: Any, r: ShotResult, z_string: float | None, step_us: float = TIMELINE_STEP_US,
+             indices: list[int] | None = None) -> list[TimelineSample]:
+    """Decimated samples of a shot's history (recorded every 10 us) for the cycle contract. ``indices`` (TWIN-RING):
+    the history records to sample instead of every ``step_us`` (None, the default: unchanged)."""
     fam = f.fam
     h = r.history
     n = len(h["t_s"])
@@ -151,7 +153,8 @@ def timeline(f: Any, r: ShotResult, z_string: float | None, step_us: float = TIM
     ix = f.ix
     z = float(z_string) if z_string is not None else float("nan")
     out = []
-    for i in list(range(0, n, every)) + ([n - 1] if (n - 1) % every else []):
+    picks = list(indices) if indices is not None else list(range(0, n, every)) + ([n - 1] if (n - 1) % every else [])
+    for i in picks:
         b = h["beta_mm"][i]
         row = f.bow(b)
         j = int(np.clip(np.searchsorted(beta_f, max(b, 0.0)) - 1, 0, len(beta_f) - 2))

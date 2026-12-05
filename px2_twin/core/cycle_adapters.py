@@ -357,6 +357,9 @@ class ShotTracks:
     ``launch``: release (t = 0) to the bolt's departure, the samples with time_s <= t_exit (the row's t_exit_ms,
     the last separation). ``after_shot``: the samples after it, to the end of the sim's run. Dry fire: the sim
     stops at the nock's brace crossing, so every sample is launch and after_shot has none.
+    ``ring_keys`` (TWIN-RING): when the output carries the run past BAL-03's end (``ringdown`` for the timeline bolt,
+    ``dry_fire_ringdown``), its samples, all after BAL-03's audited end, appended to the same track; ``ring`` its
+    summary. Empty / None otherwise (as before).
     """
 
     mode: str
@@ -367,6 +370,8 @@ class ShotTracks:
     row: dict[str, Any]
     bolt_gr: float | None
     out: dict[str, Any]
+    ring_keys: list[float] = field(default_factory=list)
+    ring: dict[str, Any] | None = None
 
 
 def adapt_shot_dynamics(sd: dict[str, Any], mode: str = "timeline") -> ShotTracks:
@@ -388,9 +393,18 @@ def adapt_shot_dynamics(sd: dict[str, Any], mode: str = "timeline") -> ShotTrack
     if any(b <= a for a, b in zip(keys, keys[1:])):
         raise ValueError("shot_dynamics timeline is not strictly ascending in time_s")
     t_exit = float(row["t_exit_ms"]) * 1e-3
-    return ShotTracks(mode=mode, track=Track("shot_dynamics", keys, samples),
-                      launch_keys=[k for k in keys if k <= t_exit], after_keys=[k for k in keys if k > t_exit],
-                      t_exit_s=t_exit, row=row, bolt_gr=gr, out=sd)
+    launch_keys, after_keys = [k for k in keys if k <= t_exit], [k for k in keys if k > t_exit]
+    ring = sd.get("dry_fire_ringdown" if mode == "dry_fire" else "ringdown")
+    ring_keys: list[float] = []
+    if ring and ring["samples"]:  # a ring-down with no sample past BAL-03's end adds nothing but its summary
+        rs = list(ring["samples"])
+        ring_keys = [float(r["time_s"]) for r in rs]
+        if not ring_keys or ring_keys[0] <= keys[-1] or any(b <= a for a, b in zip(ring_keys, ring_keys[1:])):
+            raise ValueError("shot_dynamics ring-down samples must follow the timeline, strictly ascending in time_s")
+        samples, keys = samples + rs, keys + ring_keys
+    return ShotTracks(mode=mode, track=Track("shot_dynamics", keys, samples), launch_keys=launch_keys,
+                      after_keys=after_keys, t_exit_s=t_exit, row=row, bolt_gr=gr, out=sd, ring_keys=ring_keys,
+                      ring=(ring["summary"] if ring else None))
 
 
 ADAPTERS: dict[str, Callable[[dict[str, Any]], Any]] = {
@@ -453,6 +467,12 @@ DEFAULT_SPANS: list[tuple[str, str, float]] = [
     ("launch", "launch", 0.05),
     ("after_shot", "after_shot", 0.05),
 ]
+
+
+# TWIN-RING: share of after_shot's u span that after_shot.ring_down takes with a bolt (presentation only, as
+# DEFAULT_SPANS). Taken from after_shot alone so that no sample before it moves in u: BAL-03's after_shot (0.4 ms)
+# keeps a fifth, the ring-down (~140 ms) the rest
+RING_SHARE = 0.8
 
 
 @dataclass
@@ -550,7 +570,7 @@ class CycleModel:
         if shot is not None and "shot_dynamics" not in sims:
             raise ValueError("shot mode needs the shot_dynamics sim in the run")
         self.shot = adapt_shot_dynamics(sims["shot_dynamics"], shot) if shot is not None else None
-        self.segs = self._build_segments(spans or DEFAULT_SPANS)
+        self.segs = self._build_segments(self._ring_spans(spans or DEFAULT_SPANS))
 
     @classmethod
     def from_result(cls, res: Any, cad: CadSnapshot | None = None, engine: Any = None,
@@ -571,6 +591,23 @@ class CycleModel:
                    input_provenance=inputs, shot=shot)
 
     # ---- segments -------------------------------------------------------
+
+    def _ring_spans(self, spans: list[tuple[str, str, float]]) -> list[tuple[str, str, float]]:
+        """TWIN-RING: with a ring-down in the shot, the segment after_shot.ring_down is added at the end and takes its
+        u from after_shot's own span only (bolt: RING_SHARE of it, BAL-03's after_shot keeps the rest; dry fire: all of
+        it, in place of the unsimulated placeholder), so that every segment before it keeps its u exactly. Without one
+        the spans are as given."""
+        if self.shot is None or not self.shot.ring_keys or any(n == "ring_down" for _, n, _ in spans):
+            return list(spans)
+        out: list[tuple[str, str, float]] = []
+        for p, n, w in spans:
+            if (p, n) != ("after_shot", "after_shot"):
+                out.append((p, n, w))
+            elif self.shot.mode == "dry_fire":
+                out.append(("after_shot", "ring_down", w))
+            else:
+                out += [(p, n, w * (1.0 - RING_SHARE)), ("after_shot", "ring_down", w * RING_SHARE)]
+        return out
 
     def _build_segments(self, spans: list[tuple[str, str, float]]) -> list[_Seg]:
         dsg = self.design
@@ -741,6 +778,30 @@ class CycleModel:
             st.notes.append(f"nut, sear, trigger: last latch_contact fire frame, {HELD_NOTE}")
             return st
 
+        def s_ring(c: float) -> _State:
+            # TWIN-RING: the run past BAL-03's end; same reading as s_shot, marked past the audited end
+            st = s_shot(c)
+            rg = shot.ring
+            if c <= rg["audited_end_ms"] * 1e-3:  # the segment's start: BAL-03's own last sample
+                return st
+            st.extra["past_audited_end"] = Scalar(
+                value=True, source=(f"shot_dynamics ringdown: past BAL-03's audited end ({rg['audited_end_what']}, "
+                                    f"t {rg['audited_end_ms']:.4f} ms)"))
+            st.notes.append(f"past BAL-03's audited end (t {rg['audited_end_ms']:.4f} ms): {rg['model']}; "
+                            f"{rg['provenance']}")
+            # Gabriel 12-05: a sample whose bow sits past the audited past-brace poses is extrapolated geometry
+            b_aud = float(rg.get("beta_audited_mm", -1.6))
+            if float(st.shot["beta_mm"]) < b_aud:
+                st.extra["extrapolated_geometry"] = Scalar(
+                    value=True, source=(f"shot_dynamics ringdown: beta {float(st.shot['beta_mm']):.2f} mm, past the "
+                                        f"past-brace poses audited to beta {b_aud:g} mm (BAL-03.1): linear "
+                                        f"extrapolation"))
+                st.notes.append(f"extrapolated geometry: beta {float(st.shot['beta_mm']):.2f} mm is past the audited "
+                                f"{b_aud:g} mm (BAL-03.1)")
+            if rg.get("open_finding"):
+                st.notes.append(rg["open_finding"])
+            return st
+
         draw_keys = sorted(
             {float(r["xR_B"]) for r in cs.rows if x_entry <= r["xR_B"] <= x_catch}
             | {float(r["string_x_B"] - cg.hx) for r in self.df.by_string.rows
@@ -818,6 +879,16 @@ class CycleModel:
                             "the stop past brace has BAL-04's peak values only (shot_dynamics dry_fire row), "
                             "no timeline"),
                     "Dry fire past the brace crossing. Not simulated as a timeline (BAL-04 peaks only).")
+        if shot is not None and shot.ring_keys:
+            rg, rk = shot.ring, shot.ring_keys
+            t0 = (shot.after_keys or shot.launch_keys)[-1]
+            settled = (f"settled at {rg['settled_t_ms']:.1f} ms" if rg["settled"] else "not settled")
+            table[("after_shot", "ring_down")] = (
+                "time_s", "s", t0, rk[-1], ["shot_dynamics"], True, rk, s_ring,
+                f"Past BAL-03's audited end ({rg['audited_end_what']}, t {rg['audited_end_ms']:.4f} ms) to "
+                f"{rg['run_end_ms']:.2f} ms: limbs, cams, string and cables ringing down, simulated, not audited. "
+                f"Ended by {rg['stop_reason_text']}; {settled}. {rg['model']}."
+                + (f" {rg['open_finding'][0].upper()}{rg['open_finding'][1:]}." if rg.get("open_finding") else ""))
         total = sum(w for _, _, w in spans)
         u = 0.0
         segs: list[_Seg] = []
@@ -989,11 +1060,16 @@ class CycleModel:
 
         # String (nock point in XZ) and the draw_force state at that string position
         sh = st.shot
-        if sh is not None and self.shot.mode == "timeline":
+        ring_free = sh is not None and "past_audited_end" in st.extra  # TWIN-RING: the bolt has flown off
+        if sh is not None and self.shot.mode == "timeline" and not ring_free:
             self._bolt_state(s, sh)
         else:
             S["bolt"] = Scalar(value=None, source="none", provenance="assumed", basis="adapter")
-            if sh is not None:
+            if ring_free and self.shot.mode == "timeline":
+                s.missing.append(Missing(item="bolt", reason="past BAL-03's end the bolt is in free flight, off the "
+                                         "crossbow; the ring-down follows the bow and the string only",
+                                         owner="shot_dynamics"))
+            elif sh is not None:
                 s.missing.append(Missing(item="bolt", reason="dry fire: no bolt on the string", owner="shot_dynamics"))
             else:
                 s.missing.append(Missing(item="bolt", reason="no bolt model yet", owner="BAL-03/BAL-05"))

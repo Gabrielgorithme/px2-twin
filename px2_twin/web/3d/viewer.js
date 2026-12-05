@@ -11,7 +11,7 @@ import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, ENGINEERING, realAppearance } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
 import { EffortView, effortColour, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio } from "./effort.js";
-import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST } from "./cycle.js";
+import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
 import { ShotMode, SHOT_PHASES, REF_BOLTS_GR } from "./shot.js";
@@ -2302,7 +2302,7 @@ async function selftestShot() {
     return f0(url, init);
   };
   const answer = async (req) =>
-    (await f0("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...req, ...TWIN_REQUEST }) })).json();
+    (await f0("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...req, ...TWIN_REQUEST, ringdown: TWIN_RINGDOWN }) })).json();
   const td = (key, k) => document.querySelectorAll(`#hud-body tr[data-hud="${key}"] td`)[k];
   try {
     res.start = { bolt_gr: S.payload.shot.bolt_gr, ea_kN: S.payload.shot.ea_kN, mode: S.payload.shot.mode, api_calls: sh.apiCalls };
@@ -2497,7 +2497,7 @@ async function selftestEffort() {
   const err0 = consoleErrors.length;
   const f0 = window.fetch;
   const answer = async (req) =>
-    (await f0("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...req, ...TWIN_REQUEST, effort: true }) })).json();
+    (await f0("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...req, ...TWIN_REQUEST, effort: true, ringdown: TWIN_RINGDOWN }) })).json();
   const settle = () => new Promise((r) => setTimeout(r, 0));
   // the timeline sample a peak is placed at (a point result's u is the nearest sample's, TWIN-8)
   const nearestSample = (samples, u) => samples.reduce((b, x, i) => (Math.abs(x.u - u) < Math.abs(samples[b].u - u) ? i : b), 0);

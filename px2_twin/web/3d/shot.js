@@ -11,7 +11,7 @@
 // No number here is computed from other numbers (TWIN-PLAN 3.2-1): see docs/handoffs/TWIN-9.md.
 
 import * as THREE from "three";
-import { loadTwinTimeline, fetchTwin } from "./cycle.js";
+import { loadTwinTimeline, fetchTwin, TWIN_RINGDOWN } from "./cycle.js";
 import { provChip } from "./overlays.js";
 import { shotPoint } from "./hud.js";
 import { plainError } from "./polish.js";
@@ -76,7 +76,8 @@ export class ShotMode {
     let p;
     try {
       this.apiCalls++;
-      p = await loadTwinTimeline({ build: req.build, bolt_gr: req.dry_fire ? null : req.bolt_gr, dry_fire: req.dry_fire, ea_kN: req.ea_kN }, (t) => this.onWait(t));
+      // TWIN-RING: the shot's aftermath past BAL-03's end (after_shot.ring_down) is asked for with every setting
+      p = await loadTwinTimeline({ build: req.build, bolt_gr: req.dry_fire ? null : req.bolt_gr, dry_fire: req.dry_fire, ea_kN: req.ea_kN, ringdown: TWIN_RINGDOWN }, (t) => this.onWait(t));
       this.payload = p;
       this.error = null;
       this.useTimes(p);
@@ -320,7 +321,11 @@ export class ShotMode {
     const t = sample.scalars?.time_s;
     if (isShot(sample.phase) && t && typeof t.value === "number") {
       el.className = "clock shot";
-      el.innerHTML = `SHOT · <b>slow motion 1/${this.slowmo}</b> · t = <b class="t-ms">${(t.value * 1e3).toFixed(3)} ms</b> since release ${provChip(t.provenance)}`;
+      // TWIN-RING: samples of the run past BAL-03's end carry the payload's own marker (scalar past_audited_end)
+      const past = sample.scalars?.past_audited_end?.value === true ? ` · <span class="past-end" title="${esc(sample.scalars.past_audited_end.source)}">ring-down, past BAL-03's audited end: simulated, not audited</span>` : "";
+      // Gabriel 12-05: samples on extrapolated past-brace geometry (dry fire) are flagged; finding open until DRY-PAST
+      const extra = sample.scalars?.extrapolated_geometry?.value === true ? ` · <span class="past-end" title="${esc(sample.scalars.extrapolated_geometry.source)}">extrapolated geometry, open finding (DRY-PAST)</span>` : "";
+      el.innerHTML = `SHOT · <b>slow motion 1/${this.slowmo}</b> · t = <b class="t-ms">${(t.value * 1e3).toFixed(3)} ms</b> since release ${provChip(t.provenance)}${past}${extra}`;
     } else if (isShot(sample.phase)) {
       el.className = "clock nosim";
       el.innerHTML = `${sample.phase}: no simulated time here (${esc(sample.segment)}) · display pace`;

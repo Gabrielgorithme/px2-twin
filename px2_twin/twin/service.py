@@ -58,6 +58,10 @@ class _Build:
         self.engine: Any = None
         self.fields: dict[float, Any] = {}
         self.dry: dict[float, Any] = {}  # dry-fire ShotResult per EA (N)
+        # TWIN-RING: BAL-11's ring-down stretch table (built once, disk-cached), its Fields per EA, the runs per setting
+        self.ring_table: dict | None = None
+        self.ring_fields: dict[float, Any] = {}
+        self.ring: dict[tuple[float | None, float], dict[str, Any]] = {}
         self.validation: dict[str, Any] | None = None
 
 
@@ -229,8 +233,10 @@ class TwinService:
             design = build_design(b.defn)
             b.setup = family_setup(design, b.cad, float(_v(b.defn, "nock_kink_y")), float(_v(b.defn, "length_kink_y")),
                                    cam_mass_overrides(b.defn, design, b.cad), cam_polylines(b.defn, design))
-            self._progress[name] = "3/3 string stretch table and validation"
+            self._progress[name] = ("3/3 string stretch tables (the after-shot ring-down's: about 45 s the first time, "
+                                    "then from disk) and validation")
             self._fields(b, float(b.res.sims["shot_dynamics"]["ea_N"]))
+            self._ring_table(b)  # TWIN-RING
             b.validation = b.engine.validation(cad=b.cad).model_dump()
             with self._state:
                 self._builds[name] = b
@@ -287,27 +293,63 @@ class TwinService:
             b.dry[ea_n] = dry
         return out
 
-    def cycle_model(self, name: str, bolt_gr: float | None, ea_kN: float) -> Any:
+    def ring_output(self, name: str, bolt_gr: float | None, ea_kN: float, sd: dict[str, Any]) -> dict[str, Any]:
+        """TWIN-RING: shot_dynamics.ringdown for this setting (``sd``: its shot_dynamics output), cached per setting.
+        The stretch table is BAL-11's ring-down table on the build's own family, built once and kept on disk next to
+        the run_build cache. Call under the solve lock."""
+        from px2_twin.twin.ring import ring_run
+
+        b = self._builds[name]
+        key = (bolt_gr, ea_kN)
+        if key not in b.ring:
+            self._ring_table(b)
+            b.ring[key] = ring_run(b.setup, ea_kN * 1e3, b.ring_table, b.ring_fields, sd, bolt_gr)
+        return b.ring[key]
+
+    def _ring_table(self, b: _Build) -> dict:
+        """TWIN-RING: BAL-11's ring-down stretch table on the build's family (about 45 s), kept on disk next to the
+        run_build cache (scratch/twin_cache/), loaded from there when present."""
+        from px2_twin.twin.ring import RING_VERSION, load_ring_table
+
+        if b.ring_table is None:
+            path = CACHE_DIR / f"{b.name}_{b.key}_ring_table_{RING_VERSION}.pkl"
+            b.ring_table = load_ring_table(b.setup, path if self.disk_cache else None)
+        return b.ring_table
+
+    def cycle_model(self, name: str, bolt_gr: float | None, ea_kN: float, ringdown: bool = False) -> Any:
+        """ringdown (TWIN-RING): the shot output carries the run past BAL-03's end (``ringdown`` for a bolt,
+        ``dry_fire_ringdown`` for the dry fire), which the adapter plays as the segment after_shot.ring_down."""
         from px2_twin.core.cycle_adapters import CycleModel
 
         b = self._builds[name]
         sims = dict(b.res.sims)
-        sims["shot_dynamics"] = self.shot_output(name, bolt_gr, ea_kN)
+        sd = self.shot_output(name, bolt_gr, ea_kN)
+        own = sd is b.res.sims["shot_dynamics"]
+        if ringdown:
+            sd = dict(sd)
+            sd["dry_fire_ringdown" if bolt_gr is None else "ringdown"] = self.ring_output(name, bolt_gr, ea_kN, sd)
+        sims["shot_dynamics"] = sd
         res = b.res.model_copy(update={"sims": sims})
-        return CycleModel.from_result(res, cad=b.cad, engine=b.engine,
-                                      shot="dry_fire" if bolt_gr is None else "timeline")
+        cm = CycleModel.from_result(res, cad=b.cad, engine=b.engine, shot="dry_fire" if bolt_gr is None else "timeline")
+        cm.shot_is_build_run = own
+        return cm
 
-    def _request_key(self, b: _Build, bolt_gr: float | None, ea_kN: float, n: int | None, include_shapes: bool) -> str:
+    def _request_key(self, b: _Build, bolt_gr: float | None, ea_kN: float, n: int | None, include_shapes: bool,
+                     ringdown: bool = False) -> str:
         from px2_twin.sims.shot_dynamics.sim import SIM as SHOT_SIM
         from px2_twin.core.cycle import CONTRACT_VERSION
 
         req = {"service": SERVICE_VERSION, "build_key": b.key, "contract": CONTRACT_VERSION,
                "shot_sim": SHOT_SIM.version, "bolt_gr": bolt_gr, "ea_kN": ea_kN, "n": n, "shapes": include_shapes}
+        if ringdown:  # TWIN-RING: only then, so that every earlier answer keeps its key
+            from px2_twin.twin.ring import RING_VERSION
+
+            req["ringdown"] = RING_VERSION
         return hashlib.sha256(json.dumps(req, sort_keys=True).encode("utf-8")).hexdigest()[:32]
 
     def timeline(self, build: str = DEFAULT_BUILD, bolt_gr: float | None = None, dry_fire: bool = False,
                  ea_kN: float | None = None, n: int | None = 241, include_shapes: bool = True,
-                 effort: bool = False) -> str:
+                 effort: bool = False, ringdown: bool = False) -> str:
         """The answer as a JSON string. Raises NotReady while the build warms, ValueError on a bad request.
 
         ``effort`` (TWIN-8, default off = TWIN-6's answer unchanged): add the ``effort`` block of
@@ -325,7 +367,7 @@ class TwinService:
         if n is not None:
             n = max(2, int(n))
         b = self._ready(build)
-        key = self._request_key(b, g, ea, n, include_shapes)
+        key = self._request_key(b, g, ea, n, include_shapes, ringdown)
         body, status = self._answers.get(key), "hit (memory)"
         path = self.answer_dir / f"{build}_{key}.json"
         if body is None and self.disk_cache and path.exists():
@@ -335,7 +377,7 @@ class TwinService:
             with self._solve:
                 body = self._answers.get(key)
                 if body is None:
-                    body = self._compute(b, g, ea, n, include_shapes)
+                    body = self._compute(b, g, ea, n, include_shapes, ringdown)
                     self._answers[key] = body
                     if self.disk_cache:
                         self.answer_dir.mkdir(parents=True, exist_ok=True)
@@ -354,8 +396,9 @@ class TwinService:
         cache = {"status": status, "seconds": round(time.perf_counter() - t0, 3), "key": key}
         return body[:-1] + ',"cache":' + json.dumps(cache) + "}"
 
-    def _compute(self, b: _Build, bolt_gr: float | None, ea_kN: float, n: int | None, include_shapes: bool) -> str:
-        cm = self.cycle_model(b.name, bolt_gr, ea_kN)
+    def _compute(self, b: _Build, bolt_gr: float | None, ea_kN: float, n: int | None, include_shapes: bool,
+                 ringdown: bool = False) -> str:
+        cm = self.cycle_model(b.name, bolt_gr, ea_kN, ringdown)
         tl = cm.timeline(n=n, include_shapes=include_shapes)
         tl.validation = b.validation
         body = tl.model_dump(mode="json")
@@ -364,16 +407,20 @@ class TwinService:
             "mode": "dry_fire" if bolt_gr is None else "bolt", "bolt_gr": bolt_gr, "ea_kN": ea_kN,
             "row": cm.shot.row, "E_shot_J": sd["E_shot_J"], "E_shot_basis": sd["E_shot_basis"],
             "latched_string_x_B": sd["latched_string_x_B"], "dt_us": sd["dt_us"],
-            "source": ("shot_dynamics: the build's own run" if sd is b.res.sims["shot_dynamics"] else
+            "source": ("shot_dynamics: the build's own run" if cm.shot_is_build_run else
                        "shot_dynamics.sim.rerun_shot: simulate() on the build's cached family and fields at this EA"),
             "provenance": sd["provenance"],
         }
+        if ringdown:
+            body["shot"]["ringdown"] = cm.shot.ring
         bs = b.res.summary.get("build", {})
         body["build"] = {"name": b.name, "label": b.defn.get("label"), "definition_file": bs.get("definition"),
                          "definition": b.defn, "notes": list(b.defn.get("notes", [])), "cache_key": b.key,
                          "provenance": bs.get("provenance")}
         body["twin_request"] = {"build": b.name, "bolt_gr": bolt_gr, "dry_fire": bolt_gr is None, "ea_kN": ea_kN,
                                 "n": n, "include_shapes": include_shapes, "service_version": SERVICE_VERSION}
+        if ringdown:
+            body["twin_request"]["ringdown"] = True
         return json.dumps(body, separators=(",", ":"), allow_nan=False)
 
 

@@ -115,6 +115,21 @@ class LossOptions:
     # centred slopes; residual <= 4.4 mJ there), so their numbers are unchanged. The ring-down runs use it: with the
     # default grid their residual crept to 0.1 % of E by 80-90 ms, the string segments being the only source.
     seg_hermite: bool = False
+    # TWIN-RING: record BAL-03's history columns (model.simulate's ``history`` keys) every 10 us, so that the run can
+    # feed shot_dynamics' ``timeline``. Default off: nothing computed changes either way.
+    record_history: bool = False
+    # TWIN-RING: the guards above (tables, uncomputed cells, energy residual) stop the run from the shot's exit on (the
+    # bolt's departure, or the nock's brace crossing in a dry fire), not only from BAL-03's end; a state already
+    # flagged before the exit is checked again after it. Default off: every existing run is unchanged.
+    guard_from_exit: bool = False
+    # TWIN-RING settle test (None: off). Counted from the exit: the limb tip (cam axle) displacement from its brace
+    # position and the nock's displacement from brace (|s|) each have a running first swing (their largest value since
+    # the exit); the run is settled once both stay below settle_frac of it for settle_quiet_ms, and stops there (past
+    # BAL-03's end only).
+    settle_frac: float | None = None
+    settle_quiet_ms: float = 20.0
+    # TWIN-RING: the integration step past BAL-03's end (us); None: the run's dt_us throughout (every earlier run)
+    dt_after_us: float | None = None
 
     def label(self) -> str:
         return (f"modes {self.n_modes} (el {self.n_elem}), string seg {self.string_segments}"
@@ -312,6 +327,9 @@ class LossResult:
     seg_tension_abs_max_slack_N: float | None = None  # largest |lowest segment tension| while the mean is slack
     residual_after_stop_max_J: float = 0.0
     flags: dict[str, Any] = field(default_factory=dict)
+    # TWIN-RING (opts.record_history): model.simulate's history columns, every 10 us, to the run's end
+    history: dict[str, list[float]] = field(default_factory=dict)
+    t_stop_ms: float | None = None  # BAL-03's end in this run (its stop rule); None when the run ended before it
 
 
 def _interp_rows(beta_grid: np.ndarray, rows: np.ndarray, b: float, slope_past: bool = False) -> np.ndarray:
@@ -704,6 +722,7 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
     n_max = int((t_max_ms + opts.t_after_ms) * 1e-3 / dt)
     strain_n = max(1, int(round(opts.strain_every_us / dt_us)))
     rec_n = max(1, int(round(10.0 / dt_us)))
+    step0 = 0  # TWIN-RING (dt_after_us): the step from which rec_n and strain_n count; 0 = every run before it
     strain_hist: list[tuple[float, list[float]]] = []
     t_stop = None
     peaks = {k_: 0.0 for k_ in ("Tp", "Ts", "pin", "clamp")}
@@ -766,6 +785,23 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
     ring_last_big = None
     seg_min = math.inf  # lowest segment tension before t_stop (N), and with the mean tension slack
     seg_abs_slack = 0.0
+    guard_exit = bool(opts.guard_from_exit)
+
+    def exited() -> bool:
+        # the bolt has left (and is not back on the string), or the dry-fire nock has crossed brace
+        return (mb > 0.0 and not contact and t_last_sep is not None) or (mb == 0.0 and nock_brace_v is not None)
+
+    settle_on = opts.settle_frac is not None
+    I_AXX, I_AXY = ix["axx"], ix["axy"]
+    row0 = tab.at(0.0)
+    ax0, ay0 = row0[I_AXX], row0[I_AXY]  # the cam axle (limb tip) at brace
+    sw_tip = sw_nock = 0.0
+    t_sw0 = t_big = None
+    hist: dict[str, list[float]] | None = None
+    if opts.record_history:
+        hist = {k_: [] for k_ in ("t_s", "s_mm", "bolt_s_mm", "v_nock_mps", "v_bolt_mps", "beta_mm", "Tp_N", "Ts_N",
+                                  "cam_x_N", "cam_y_N", "pin_x_N", "pin_y_N", "pin_N", "clamp_x_N", "clamp_y_N",
+                                  "clamp_N", "delta_mm", "contact", "E_residual_J")}
     step = 0
     while step < n_max:
         k1, info = deriv(y, contact, True)
@@ -794,14 +830,23 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
                 seg_min = min(seg_min, info["t_min_seg"])
                 if info["ten"] <= 0.0:
                     seg_abs_slack = max(seg_abs_slack, abs(info["t_min_seg"]))
-        if step % rec_n == 0:
+        if (step - step0) % rec_n == 0:
             resid = total_energy(y, info, contact, vbolt) + loss + chatter + fric_free + clip - e0
-            if t_stop is None:
+            if hist is not None:
+                for k_, v_ in (("t_s", t), ("s_mm", y[0]), ("bolt_s_mm", y[0] if contact else xbolt),
+                               ("v_nock_mps", -y[1]), ("v_bolt_mps", -(y[1] if contact else vbolt)), ("beta_mm", y[2]),
+                               ("Tp_N", info["ten"]), ("Ts_N", ld[2]), ("cam_x_N", ld[0]), ("cam_y_N", ld[1]),
+                               ("pin_x_N", ld[3]), ("pin_y_N", ld[4]), ("pin_N", q["pin"]), ("clamp_x_N", ld[5]),
+                               ("clamp_y_N", ld[6]), ("clamp_N", q["clamp"]), ("delta_mm", info["delta"]),
+                               ("contact", 1.0 if contact else 0.0), ("E_residual_J", resid)):
+                    hist[k_].append(float(v_))
+            if t_stop is None and not (guard_exit and exited()):
                 resid_max = max(resid_max, abs(resid))
             else:
                 resid_after = max(resid_after, abs(resid))
                 if abs(resid) > tol:
                     flags["residual_exceeded_t_ms"] = t * 1e3
+                    flags["stop_reason"] = "residual"
                     break
         if y[0] < s_lo:
             s_lo = y[0]
@@ -810,19 +855,44 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
         if (y[0] < s_min_tab or y[2] < b_min_tab) and flags["left_tables_t_ms"] is None:
             flags["left_tables_t_ms"] = t * 1e3
             flags["left_tables_by"] = "s" if y[0] < s_min_tab else "beta"
-            if t_stop is not None and opts.stop_outside_tables:
+            if (t_stop is not None or (guard_exit and exited())) and opts.stop_outside_tables:
+                flags["stop_reason"] = "left_tables"
                 break
+        elif guard_exit and opts.stop_outside_tables and (y[0] < s_min_tab or y[2] < b_min_tab) and exited():
+            flags["left_tables_after_exit_t_ms"] = t * 1e3
+            flags["stop_reason"] = "left_tables"
+            break
         # audit BAL-11.2 F1: a state in a grid cell whose corners the wrap routine did not compute (skipped by the
         # band or filled by extrapolation along s) is on extrapolated geometry: flagged, and stopped past BAL-03's end
-        if w_mask is not None and step % rec_n == 0 and flags["extrapolated_t_ms"] is None:
+        if w_mask is not None and (step - step0) % rec_n == 0 and (flags["extrapolated_t_ms"] is None
+                                                         or (guard_exit and exited())):
             i_ = min(max(bisect_right(w_beta, y[2]) - 1, 0), len(w_beta) - 2)
             j_ = min(max(bisect_right(w_s, y[0]) - 1, 0), len(w_s) - 2)
             if not (w_mask[i_][j_] and w_mask[i_ + 1][j_] and w_mask[i_][j_ + 1] and w_mask[i_ + 1][j_ + 1]):
-                flags["extrapolated_t_ms"] = t * 1e3
-                flags["extrapolated_at"] = (float(y[0]), float(y[2]))
-                if t_stop is not None and opts.stop_outside_tables:
+                if flags["extrapolated_t_ms"] is None:
+                    flags["extrapolated_t_ms"] = t * 1e3
+                    flags["extrapolated_at"] = (float(y[0]), float(y[2]))
+                if (t_stop is not None or (guard_exit and exited())) and opts.stop_outside_tables:
+                    flags["stop_reason"] = "extrapolated"
                     break
-        if step % strain_n == 0:
+        if settle_on and (step - step0) % rec_n == 0:
+            if exited():
+                row_ = info["row"]
+                amp_tip = math.hypot(row_[I_AXX] - ax0, row_[I_AXY] - ay0)
+                amp_nock = abs(y[0])
+                if amp_tip > sw_tip:
+                    sw_tip = amp_tip
+                if amp_nock > sw_nock:
+                    sw_nock = amp_nock
+                if t_sw0 is None:
+                    t_sw0 = t
+                if amp_tip > opts.settle_frac * sw_tip or amp_nock > opts.settle_frac * sw_nock:
+                    t_big = t
+                if t_stop is not None and t_big is not None and t - t_big >= opts.settle_quiet_ms * 1e-3:
+                    flags["settled_t_ms"] = t_big * 1e3
+                    flags["stop_reason"] = "settled"
+                    break
+        if (step - step0) % strain_n == 0:
             eps_now = strain_now(y)
             strain_hist.append((t, eps_now.tolist(), 1.0 if (contact or mb == 0.0) else 0.0))
             if (mb > 0.0 and (contact or t_last_sep is None)) or (mb == 0.0 and nock_brace_v is None):
@@ -894,6 +964,13 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
                 resid_max = max(resid_max, abs(resid))
                 if opts.t_after_ms <= 0.0:
                     break
+                if opts.dt_after_us is not None:
+                    # TWIN-RING: a larger step past BAL-03's end; the records stay 10 us apart from here
+                    dt = float(opts.dt_after_us) * 1e-6
+                    rec_n = max(1, int(round(10.0 / opts.dt_after_us)))
+                    strain_n = max(1, int(round(opts.strain_every_us / opts.dt_after_us)))
+                    step0 = step
+                    n_max = step + int(opts.t_after_ms * 1e-3 / dt) + 2
         if t_stop is not None and t - t_stop >= opts.t_after_ms * 1e-3:
             break
     _, info = deriv(y, contact, True)
@@ -918,6 +995,15 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
     ts_ = np.array([h[0] for h in strain_hist])
     ss_ = np.array([h[1] for h in strain_hist])
     strain_out = strain_summary(ts_, ss_, t_dep, lms.x_nodes_m)
+    if settle_on:
+        flags.update(first_swing_tip_mm=sw_tip, first_swing_nock_mm=sw_nock,
+                     settle_count_from_ms=(t_sw0 * 1e3 if t_sw0 is not None else None))
+    if "stop_reason" not in flags:
+        flags["stop_reason"] = ("rung_down" if flags["rung_down_t_ms"] is not None else
+                                "bal03_end" if (t_stop is not None and opts.t_after_ms <= 0.0) else
+                                "cap" if t_stop is not None else "before_bal03_end")
+    if not (guard_exit or settle_on or opts.record_history):
+        flags.pop("stop_reason")  # TWIN-RING's key: the flags of every earlier run stay as they were
     strain_out.update({"run_end_ms": t * 1e3, "rung_down": flags["rung_down_t_ms"] is not None,
                        "left_tables_t_ms": flags["left_tables_t_ms"],
                        "residual_exceeded_t_ms": flags["residual_exceeded_t_ms"],
@@ -935,6 +1021,7 @@ def simulate_losses(f: Fields, setup: Any, opts: LossOptions, m_bolt_g: float, e
         flags=dict(flags, s_min_mm=s_lo, beta_min_mm=b_lo, s_table_min_mm=s_min_tab, beta_table_min_mm=b_min_tab),
         t_end_ms=t * 1e3, nock_speed_brace_mps=nock_brace_v,
         modes_hz=(lm.freq_hz.tolist() if lm is not None else []),
+        history=hist or {}, t_stop_ms=(t_stop * 1e3 if t_stop is not None else None),
     )
 
 
