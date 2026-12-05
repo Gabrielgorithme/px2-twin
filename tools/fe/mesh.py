@@ -55,21 +55,35 @@ def _build_geometry(gmsh, g: dict) -> None:
     elif "py" in g:
         py_callable(g["py"])(gmsh, **g.get("args", {}))
     elif "part" in g:
-        from .twin import part_brep
-        occ.importShapes(str(part_brep(g["part"], g.get("mesh_set"))))
+        from .twin import build_part_geometry
+        build_part_geometry(gmsh, g)
+        return
     else:
         raise FEError(f"bad geometry: unknown kind {sorted(g)}; use step, part, box, extrude or py")
     occ.synchronize()
 
 
 def build_mesh(c: dict, h: float | None, balls: list[dict]) -> tuple[Mesh, float]:
-    """Mesh the case's geometry. balls: [{"at": [x,y,z], "r": mm, "h": mm}] local sizes. Returns (mesh, global h)."""
+    """Mesh the case's geometry. balls: [{"at": [x,y,z], "r": mm, "h": mm}] local sizes. Returns (mesh, global h).
+    gmsh's 3D step sometimes fails without an error on thin webs (no tetrahedra): one retry, single-threaded, with
+    every size 3 % smaller."""
+    tries = [(4, 1.0), (1, 0.97), (1, 0.93)]
+    for i, (threads, k) in enumerate(tries):
+        try:
+            return _build_mesh(c, h, balls, threads, k)
+        except FEError as e:
+            if i == len(tries) - 1 or not ("no tetrahedra" in str(e) or "could not mesh" in str(e)):
+                raise
+
+
+def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: float) -> tuple[Mesh, float]:
     import gmsh
 
+    balls = [dict(b, h=b["h"] * k) for b in balls]
     gmsh.initialize(interruptible=False)
     try:
         gmsh.option.setNumber("General.Terminal", 0)
-        gmsh.option.setNumber("General.NumThreads", 4)
+        gmsh.option.setNumber("General.NumThreads", threads)
         try:
             _build_geometry(gmsh, c["geometry"])
         except FEError:
@@ -98,16 +112,26 @@ def build_mesh(c: dict, h: float | None, balls: list[dict]) -> tuple[Mesh, float
             fm = f.add("Min")
             f.setNumbers(fm, "FieldsList", ids)
             f.setAsBackgroundMesh(fm)
-        gmsh.option.setNumber("Mesh.MeshSizeMax", h)
-        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", c.get("curvature", 12))
+        gmsh.option.setNumber("Mesh.MeshSizeMax", h * k)
+        # curvature sizing reads every facet of a twin part as a curve (5x the nodes): off for parts
+        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0 if "part" in c["geometry"] else c.get("curvature", 12))
         gmsh.option.setNumber("Mesh.MeshSizeMin", min([h / 10.0] + [b["h"] * 0.7 for b in balls]))
         gmsh.option.setNumber("Mesh.ElementOrder", 2)
-        gmsh.option.setNumber("Mesh.HighOrderOptimize", 2)
+        if "part" in c["geometry"]:
+            # a twin part is a faceted STL: straight mid-edge nodes (no curvature to follow), and gmsh's high-order
+            # optimiser aborts the process ("Failed to reach critical value ... ScaledJac") on reparametrised facets
+            gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
+            gmsh.option.setNumber("Mesh.HighOrderOptimize", 0)
+        else:
+            gmsh.option.setNumber("Mesh.HighOrderOptimize", 2)
         gmsh.option.setNumber("Mesh.Algorithm3D", c.get("algo3d", 1))
+        stop = _memory_watchdog(h)
         try:
             gmsh.model.mesh.generate(3)
         except Exception as e:  # noqa: BLE001
+            stop.set()
             raise FEError(f"bad geometry: gmsh could not mesh it at h {h:.3g} mm ({str(e).splitlines()[0][:120]})") from None
+        stop.set()
         tags, xyz, _ = gmsh.model.mesh.getNodes()
         els, body = [], []
         for bi, v in enumerate(vols):
@@ -129,6 +153,30 @@ def build_mesh(c: dict, h: float | None, balls: list[dict]) -> tuple[Mesh, float
     nodes = xyz.reshape(-1, 3)[pos]
     tets = np.searchsorted(used, els)[:, [0, 1, 2, 3, 4, 5, 6, 7, 9, 8]].astype(np.int32)  # gmsh -> C3D10
     return finish(nodes, tets, body), h
+
+
+def _memory_watchdog(h: float):
+    """gmsh cannot be interrupted from Python: if this process passes PX2_FE_MEM_GB (default 2.8 GB, the PC's
+    3 GB-per-script rule) while meshing, print one line and end the process."""
+    import os
+    import sys
+    import threading
+
+    import psutil
+    cap = float(os.environ.get("PX2_FE_MEM_GB", "2.8"))
+    stop = threading.Event()
+
+    def watch():
+        p = psutil.Process()
+        while not stop.wait(0.25):
+            if p.memory_info().rss / 2**30 > cap:
+                sys.stderr.write(f"FE error: meshing passed {cap:g} GB (h {h:.3g} mm): coarsen h, the refine sizes or "
+                                 "the 'fields', or raise PX2_FE_MEM_GB\n")
+                sys.stderr.flush()
+                os._exit(3)
+
+    threading.Thread(target=watch, daemon=True).start()
+    return stop
 
 
 def finish(nodes, tets, body) -> Mesh:
@@ -174,7 +222,10 @@ def face_mask(mesh: Mesh, sel) -> np.ndarray:
     """Boundary faces whose six nodes all satisfy the selector (plus its body / normal keys)."""
     if isinstance(sel, list):
         return np.any([face_mask(mesh, s) for s in sel], axis=0)
-    m = node_mask(mesh.nodes, sel)[mesh.bfaces].all(1)
+    if sel.get("centroid"):   # a face is in when its centre is (a patch smaller than the elements)
+        m = node_mask(mesh.bf_centroid, sel)
+    else:
+        m = node_mask(mesh.nodes, sel)[mesh.bfaces].all(1)
     if "body" in sel:
         m &= mesh.body[mesh.bf_elem] == sel["body"]
     if "normal" in sel:

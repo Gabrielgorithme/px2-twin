@@ -1,0 +1,62 @@
+# CalculiX through tools/fe: the project's FE solver (FE-CCX, 12-05)
+
+**When:** every new FE study (stress, contact, plasticity). In-house Python FE only for quick estimates.
+CalculiX 2.22 (C3D10, real surface-to-surface contact with friction, elastic-plastic), meshed with gmsh on msi and
+solved on **Winder by default** (6 cores, idle; msi keeps SolidWorks). Units mm, N, MPa. Checks that pass on both
+machines (`tools/fe/test_fe.py`): cantilever tip −0.76 % vs Timoshenko, Kirsch Kt 3.047 (3.03 finite width, +0.5 %),
+Hertz line contact peak pressure −3.6 %.
+
+## The calls (read this, not the code)
+
+**1. Solve: one call from a case to results.** Prints about ten lines (peak von Mises and where, u, convergence,
+reactions, contact, time, memory), keeps the logs in a file it names, caches by input hash (an unchanged case returns at once).
+```python
+from tools import fe
+case = dict(name="clamp_brace",                                    # letters, digits, _ and - only
+            geometry={"part": "SliderBody_MidPlateV2#1"},           # or "x.step", {"box": [...]}, {"py": "mod:fn"}
+            material="6061-T6",                                     # or a list per body, or {"E":..,"nu":..,"Sy":..}
+            fix=[fe.fix(fe.cyl([-229.9, 0, 6.0], [0, 1, 0], 1.513, tol=0.03))],            # held hole
+            loads=[fe.force({"box": [[-110, 3, 14], [-106, 8, 16]], "normal": [0, 0, 1], "centroid": True},
+                            [-17.0, 0, -91.5])],                    # N, spread over the faces
+            peak_in={"box": [[-26, 3, 6], [8, 8, 23.6]]})           # where to read the peak (optional)
+r = fe.solve(case)                       # where="winder" (default) or "local"; background=True for long solves
+r.peak_vm, r.u, r.peak_at, r.converged   # numbers; r.fields() for arrays (nodes, tets, disp, stress, vm, cpress)
+```
+Selectors: `fe.plane("x", 0)`, `fe.box(lo, hi)`, `fe.cyl(point, axis, r)`, `fe.ball(c, r)`; keys `body=`, `normal=`,
+`tol=`, `centroid=True` (patch smaller than the elements); keys in one dict are ANDed, a list is ORed.
+Loads: `fe.force`, `fe.pressure`, `fe.bearing` (pin/cord cosine law). Contact: `contacts=[fe.contact(slave, master, mu=0.2)]`.
+Plasticity: material `{"E":..., "nu":..., "Sy":..., "plastic": [[stress, plastic strain], ...]}`. Supports a displacement:
+`fe.fix(sel, "y", value=-0.01)`.
+
+**2. CLI, the same:** `python -m tools.fe solve case.json` (or `module:function` returning the case);
+`--where local`, `--background`, `--no-cache`. Errors are one line on stderr, exit 2.
+
+**3. Look up a twin part:** `python -m tools.fe describe` (all node names), `describe SliderBody_MidPlateV2#1`
+(frame-B box, closed or not). Twin parts are meshed from the twin's GLB (frame B, export pose); `"minus": [stl]` cuts a solid
+out (a groove not in the CAD yet). Faceted, so mid-nodes are straight and curvature sizing is off.
+
+**4. Stress onto the twin (for the stress-texture view):**
+`fe.map_to_twin(r, "SliderBody_MidPlateV2#1", load_case="L1 cocking", load="F 171 N at E40", source="MID-BR")`
+→ `data/fe_fields/<part>/<case>.vm.f16`, `.u.f16` (one float16 per GLB vertex, GLB order) and `.json` (part, mesh set,
+load, allowable, units, `scales_linearly`, and the mapping check: peak within one element, matching points within 5 %).
+CLI: `python -m tools.fe map case.json --part NODE --load-case NAME --load "TEXT" --source STUDY`.
+
+## Defaults, settings and what to report
+- Mesh: h = diagonal/25 unless given; `refine=[{"at", "r", "h"}]` local sizes; `fields=["gmsh MathEval expr"]`.
+  **Two-density check built in** (`converge=True`): after the first solve it refines a ball at the peak (h/4 there,
+  then half again) and reports the change; over 5 % = "NOT converged" (a sharp corner is singular: report the
+  converged value one element away, or model the real radius). `h_peak=` sets the finest size.
+- The peak is read away from clamped faces (one element) and inside `peak_in`. Allowable: `allowable=` or the material's Sy.
+- Contact: slave = the convex/finer side; penalty k = 20 × E (printed penetration should be ≪ the contact width); limit
+  contact surfaces to where they can touch (whole-part contact surfaces cost 10× in time). Nonlinear cases are flagged
+  "NOT linear": re-run per load, never scale.
+- Report: peak, where, u and margin, the convergence line, the supports and loads you assumed, `simulated`.
+- Memory: meshing stops itself past 2.8 GB (`PX2_FE_MEM_GB`); ccx memory is printed. Cache: `C:\PX2work\fe_cache\<key>`.
+
+## Winder safety (incident 12-05)
+An unescaped `"\f"` in a hand-typed Python string (`"...C:\PX2work\fe_jobs\dbg1"`) became a form feed, which cmd
+reads as a space: `rmdir /s /q C:\PX2work<FF>e_jobs\dbg1` deleted **all of C:\PX2work on Winder** (the coordinator
+reinstalled the solver). Since then every remote delete goes through `tools/fe/ccx.py: remote_rmdir`, which refuses
+anything but `C:\PX2work\fe_jobs\<letters, digits, _ ->` before a command is built (tested with the `\f` path). **Never
+send your own delete or `cmd /c cd X && ...` to Winder** (`&&` runs in the outer shell, in the home folder); use
+`fe.solve(where="winder")`, which copies in, runs, copies back and cleans up its own job folder.

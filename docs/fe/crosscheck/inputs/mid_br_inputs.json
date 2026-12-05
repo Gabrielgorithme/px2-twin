@@ -1,0 +1,151 @@
+{
+ "source": "MID-BR bridge_study.py (in-house 2D, not merged at FE-CCX time; read from its worktree)",
+ "loads": {
+  "L1 cocking @ -130.14": {
+   "string_x_B": -130.143,
+   "F_E40_N": 140.70857142857145,
+   "N1_N": 150.32328416916684,
+   "N2_N": 11.730726892674477,
+   "xF": -107.343,
+   "xR": -127.343,
+   "f_front": [
+    -15.032328416916684,
+    -75.16164208458342
+   ],
+   "f_rear": [
+    -1.1730726892674477,
+    -5.865363446337239
+   ],
+   "flank_front": "front_low",
+   "flank_rear": "rear_low"
+  },
+  "L1 cocking @ -138.64": {
+   "string_x_B": -138.643,
+   "F_E40_N": 171.4434285714286,
+   "N1_N": 183.07599612699565,
+   "N2_N": 17.862399307136325,
+   "xF": -115.84299999999999,
+   "xR": -135.843,
+   "f_front": [
+    -18.307599612699565,
+    -91.53799806349782
+   ],
+   "f_rear": [
+    -1.7862399307136325,
+    -8.931199653568163
+   ],
+   "flank_front": "front_low",
+   "flank_rear": "rear_low"
+  },
+  "L1 let-down @ -130.14": {
+   "string_x_B": -130.143,
+   "F_E40_N": 140.70857142857145,
+   "N1_N": 125.5668673168506,
+   "N2_N": -21.358982609849953,
+   "xF": -107.343,
+   "xR": -127.343,
+   "f_front": [
+    12.556686731685062,
+    -62.7834336584253
+   ],
+   "f_rear": [
+    2.1358982609849955,
+    10.679491304924976
+   ],
+   "flank_front": "front_low",
+   "flank_rear": "rear_up"
+  },
+  "L1 let-down @ -138.64": {
+   "string_x_B": -138.643,
+   "F_E40_N": 171.4434285714286,
+   "N1_N": 153.03638409996654,
+   "N2_N": -23.8438367752056,
+   "xF": -115.84299999999999,
+   "xR": -135.843,
+   "f_front": [
+    15.303638409996655,
+    -76.51819204998327
+   ],
+   "f_rear": [
+    2.38438367752056,
+    11.9219183876028
+   ],
+   "flank_front": "front_low",
+   "flank_rear": "rear_up"
+  }
+ },
+ "rear_hole_radii": [
+  1.5131662990738342,
+  1.5131662990738342,
+  1.5341266083737812,
+  1.5131602392861283
+ ],
+ "groove_area_inner_mm2": 66.14,
+ "groove_area_outer_mm2": 2.31,
+ "two_d_reference": {
+  "as drawn | Mid alone, front free (bound) | h0 0.35": {
+   "bridge_vm": 104.89,
+   "at": [
+    -0.32,
+    12.06
+   ],
+   "string_x_B": -138.64
+  },
+  "groove 66.1 | Mid alone, front free (bound) | h0 0.35": {
+   "bridge_vm": 264.17,
+   "at": [
+    1.24,
+    13.16
+   ],
+   "string_x_B": -138.64
+  },
+  "as drawn | Mid + OutPlateV2 tied at the front screws | h0 0.35": {
+   "bridge_vm": 37.42,
+   "at": [
+    -3.09,
+    14.85
+   ],
+   "string_x_B": -138.64
+  },
+  "groove 66.1 | Mid + OutPlateV2 tied at the front screws | h0 0.35": {
+   "bridge_vm": 90.27,
+   "at": [
+    -7.78,
+    17.71
+   ],
+   "string_x_B": -138.64
+  },
+  "as drawn | Mid alone, front free (bound) | h0 0.2": {
+   "bridge_vm": 107.61,
+   "at": [
+    -0.39,
+    12.15
+   ],
+   "string_x_B": -138.64
+  },
+  "groove 66.1 | Mid alone, front free (bound) | h0 0.2": {
+   "bridge_vm": 297.87,
+   "at": [
+    1.25,
+    13.14
+   ],
+   "string_x_B": -138.64
+  },
+  "as drawn | Mid + OutPlateV2 tied at the front screws | h0 0.2": {
+   "bridge_vm": 39.46,
+   "at": [
+    -3.07,
+    14.83
+   ],
+   "string_x_B": -138.64
+  },
+  "groove 66.1 | Mid + OutPlateV2 tied at the front screws | h0 0.2": {
+   "bridge_vm": 105.0,
+   "at": [
+    -7.82,
+    17.67
+   ],
+   "string_x_B": -130.14
+  }
+ }
+}

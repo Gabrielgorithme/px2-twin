@@ -1,0 +1,67 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.0",
+ "part": "SliderBody_MidPlateV2#1",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 2684,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "b85461bc3d4298758ac78dea85920878674e3feb8ac4e897d94445029a372633",
+ "load_case": "L1_cocking_string_x_-138.64_as_drawn",
+ "load_applied": "carriage pins on MidPlateV2 (share 1.0 bound, front free): front [-18.307599612699565, -91.53799806349782] N at x -115.84, rear [-1.7862399307136325, -8.931199653568163] N at x -135.84 (x, z frame B); string 171.4 N at E40, string_x_B -138.64",
+ "allowable_MPa": 276.0,
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "L1_cocking_string_x_-138_64_as_drawn.vm.f16",
+  "u": "L1_cocking_string_x_-138_64_as_drawn.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "linear elastic, no contact: every value scales with the load",
+ "governing_peak": {
+  "fe_vm_MPa": 111.29,
+  "fe_at_B": [
+   -0.345,
+   4.158,
+   12.098
+  ],
+  "twin_vm_MPa": 109.37,
+  "twin_u": 0.3963,
+  "twin_at_B": [
+   -0.345,
+   3.5,
+   12.098
+  ],
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 253.9,
+  "at_B": [
+   -181.042,
+   7.5,
+   15.428
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-CCX cross-check of MID-BR (docs/fe/crosscheck/mid_br.py)",
+ "fe_case": "midbr_asdrawn_m138p64",
+ "fe_key": "55b969003c77bda8",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.658,
+  "peak_gap_mm": 0.0,
+  "element_size_at_peak_mm": 0.166,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -1.73,
+  "peak_value_within_5pct": true,
+  "n_matching_points": 225,
+  "max_rel_diff_pct": 3.16,
+  "p95_rel_diff_pct": 0.0,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.16
+ }
+}

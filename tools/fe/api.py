@@ -44,7 +44,8 @@ def _summary(r: dict) -> str:
     else:
         L.append(" utilisation: no allowable given (set 'allowable' or a material with Sy)")
     L.append(f" convergence: {r['convergence']}")
-    L.append(f" max |disp| : {r['max_disp']:.4g} mm; applied force sum {_v(r['applied'])} N; reactions {_v(r['reaction'])} N")
+    rs = "; ".join(f"fix {k[3:]} {_v(v)}" for k, v in list(r["reactions"].items())[:4])
+    L.append(f" max |disp| : {r['max_disp']:.4g} mm; applied {_v(r['applied'])} N; reactions per fix (N): {rs}")
     if r.get("peak_cpress") is not None:
         L.append(f" contact    : peak pressure {r['peak_cpress']:.1f} MPa, max penetration {r['max_penetration']:.2g} mm")
     L.append(" scaling    : " + ("linear: stresses scale with the load" if r["linear"] else "NOT linear (contact, plasticity or large displacement): re-run for another load"))
@@ -127,7 +128,7 @@ def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = F
     """
     t0 = time.time()
     c = normalise(case)
-    key = cache_key(c)
+    key = cache_key(c, where)
     d = settings()["cache"] / key
     rj = d / "result.json"
     if cache and rj.exists():
@@ -137,7 +138,7 @@ def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = F
         return r
     d.mkdir(parents=True, exist_ok=True)
     pj = d / "progress.json"
-    if pj.exists():
+    if pj.exists() and not os.environ.get("PX2_FE_CHILD"):
         try:
             pr = json.loads(pj.read_text(encoding="utf-8"))
             import psutil
@@ -154,6 +155,7 @@ def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = F
         with open(d / "background.out", "w") as out:
             p = subprocess.Popen([sys.executable, "-m", "tools.fe", "run", str(d / "case.json"), "--where", where,
                                   "--timeout", str(timeout_s)], cwd=str(REPO), stdout=out, stderr=subprocess.STDOUT,
+                                 env=dict(os.environ, PX2_FE_CHILD="1"),
                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         _progress(d, status="running", stage="starting")
         pr = json.loads(pj.read_text(encoding="utf-8"))

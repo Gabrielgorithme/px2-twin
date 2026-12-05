@@ -116,6 +116,7 @@ $env:OMP_NUM_THREADS='{threads}'
 $d='{dir}'
 $sw=[Diagnostics.Stopwatch]::StartNew()
 $p=Start-Process -FilePath '{ccx}' -ArgumentList '{job}' -WorkingDirectory $d -NoNewWindow -PassThru -RedirectStandardOutput "$d\{job}.log" -RedirectStandardError "$d\{job}.err"
+$null=$p.Handle
 $pk=0
 while(-not $p.HasExited){{ try{{ $p.Refresh(); if($p.PeakWorkingSet64 -gt $pk){{$pk=$p.PeakWorkingSet64}} }}catch{{}}
   if($sw.Elapsed.TotalSeconds -gt {timeout}){{ $p.Kill(); Write-Output 'CCX_TIMEOUT'; exit 3 }}
@@ -123,6 +124,32 @@ while(-not $p.HasExited){{ try{{ $p.Refresh(); if($p.PeakWorkingSet64 -gt $pk){{
 $p.WaitForExit()
 Write-Output ("CCX_DONE {{0}} {{1}} {{2}}" -f $p.ExitCode,$pk,[int]($sw.Elapsed.TotalMilliseconds))
 """
+
+
+def _run_local(exe: str, d: Path, job: str, threads: int, timeout_s: float) -> str:
+    """Run ccx here; returns the same CCX_DONE / CCX_TIMEOUT line as the Winder script (exit, peak bytes, ms)."""
+    import os
+
+    import psutil
+    t0 = time.time()
+    with open(d / f"{job}.log", "w") as lo, open(d / f"{job}.err", "w") as le:
+        p = subprocess.Popen([exe, job], cwd=str(d), stdout=lo, stderr=le, env=dict(os.environ, OMP_NUM_THREADS=str(threads)),
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        pk = 0
+        try:
+            ps = psutil.Process(p.pid)
+            while p.poll() is None:
+                try:
+                    pk = max(pk, ps.memory_info().peak_wset if hasattr(ps.memory_info(), "peak_wset") else ps.memory_info().rss)
+                except psutil.Error:
+                    pass
+                if time.time() - t0 > timeout_s:
+                    p.kill()
+                    return "CCX_TIMEOUT"
+                time.sleep(0.1)
+        except psutil.Error:
+            p.wait()
+    return f"CCX_DONE {p.returncode} {pk} {int((time.time() - t0) * 1000)}"
 
 
 def _ps(script: str) -> list[str]:
@@ -142,12 +169,35 @@ def _ssh(args: list[str], timeout: float) -> subprocess.CompletedProcess:
     return r
 
 
-def _scp(src: str, dst: str, timeout: float) -> None:
+def _scp(src: str, dst: str, timeout: float, cwd: Path) -> None:
+    """Copy with scp. The local side is a bare file name in cwd: a drive letter ("C:") would read as a host name."""
     s = settings()
-    r = subprocess.run(["scp", "-q", "-F", s["ssh_config"], "-o", "BatchMode=yes", "-o", "ConnectTimeout=12", src, dst],
-                       capture_output=True, text=True, timeout=timeout)
+    try:
+        r = subprocess.run(["scp", "-q", "-F", s["ssh_config"], "-o", "BatchMode=yes", "-o", "ConnectTimeout=12", src, dst],
+                           capture_output=True, text=True, timeout=timeout, cwd=str(cwd))
+    except subprocess.TimeoutExpired:
+        raise FEError("Winder: the file copy timed out (check the network, or pass where='local')") from None
     if r.returncode != 0:
-        raise FEError("Winder unreachable (scp failed): check it is switched on and on the network, or pass where='local'")
+        why = next((ln for ln in r.stderr.splitlines() if ln.strip() and "key" not in ln.lower()), "no message")[:120]
+        raise FEError(f"Winder: file copy failed ({why}); check Winder is on, or pass where='local'")
+
+
+_JOB_DIR = re.compile(r"C:\\PX2work\\fe_jobs\\[A-Za-z0-9_\-]+")
+
+
+def _check_job_dir(rd: str) -> str:
+    r"""The only folder tools/fe ever creates or removes on Winder: one job folder C:\PX2work\fe_jobs\<name> (letters,
+    digits, _ and - only): no space, dot or control character that cmd could split into a second path (a form feed
+    from an unescaped "\f" once turned "rmdir /s /q C:\PX2work\fe_jobs\x" into "rmdir /s /q C:\PX2work")."""
+    if not _JOB_DIR.fullmatch(rd):
+        raise FEError(f"refusing to touch {rd!r} on Winder: only C:/PX2work/fe_jobs/<job> folders")
+    return rd
+
+
+def remote_rmdir(rd: str) -> None:
+    """The one remote delete in tools/fe: removes a job folder C:\\PX2work\\fe_jobs\\<job> on Winder, nothing else
+    (the path is checked by _check_job_dir before any command is built, and passed quoted)."""
+    _ssh([f'cmd /c rmdir /s /q "{_check_job_dir(rd)}"'], 60)
 
 
 def winder_ok() -> bool:
@@ -165,25 +215,27 @@ def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0) -> dict
     if where == "local":
         if not Path(s["ccx_local"]).exists():
             raise FEError(f"CalculiX not found at {s['ccx_local']} (set PX2_CCX, or pass where='winder')")
-        r = subprocess.run(_ps(_PS.format(threads=s["threads_local"], dir=str(d), ccx=s["ccx_local"], job=job,
-                                          timeout=int(timeout_s))), capture_output=True, text=True)
-        out = r.stdout
+        out, r = _run_local(s["ccx_local"], d, job, s["threads_local"], timeout_s), None
     elif where == "winder":
         rd = s["winder_jobs"] + "\\" + f"{job}_{int(time.time() * 1000) % 10**9}"
         if not rd.lower().startswith("c:\\px2work\\"):
             raise FEError("refusing to work outside C:\\PX2work on Winder")
-        r = _ssh(["cmd", "/c", f"mkdir {rd}"], 40)
+        _check_job_dir(rd)
+        r = _ssh([f'cmd /c mkdir "{rd}"'], 40)
         if r.returncode != 0:
             raise FEError(f"Winder: could not create the job folder ({r.stderr.strip()[:100]})")
         try:
             host = s["ssh_host"]
-            _scp(str(inp), f"{host}:{rd.replace(chr(92), '/')}/", 600)
+            _scp(inp.name, f"{host}:{rd.replace(chr(92), '/')}/", 600, d)
             r = _ssh(_ps(_PS.format(threads=s["threads_winder"], dir=rd, ccx=s["ccx_winder"], job=job,
                                     timeout=int(timeout_s))), timeout_s + 60)
             out = r.stdout
-            _ssh(["cmd", "/c", f"cd /d {rd} && tar -czf out.tgz --exclude=*.inp --exclude=out.tgz ."], 600)
+            # one quoted command: "cmd /c cd X && tar" would run tar in the outer shell (the home folder)
+            r2 = _ssh([f'tar -czf "{rd}\\out.tgz" -C "{rd}" --exclude=*.inp --exclude=out.tgz .'], 600)
+            if r2.returncode != 0:
+                raise FEError(f"Winder: could not pack the results ({r2.stderr.strip()[:100]})")
             tgz = d / f"{job}_out.tgz"
-            _scp(f"{host}:{rd.replace(chr(92), '/')}/out.tgz", str(tgz), 1800)
+            _scp(f"{host}:{rd.replace(chr(92), '/')}/out.tgz", tgz.name, 1800, d)
             with tarfile.open(tgz) as t:
                 for m in t.getmembers():
                     nm = m.name[2:] if m.name.startswith("./") else m.name
@@ -192,7 +244,7 @@ def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0) -> dict
             tgz.unlink()
         finally:
             try:
-                _ssh(["cmd", "/c", f"rmdir /s /q {rd}"], 60)
+                remote_rmdir(rd)
             except FEError:
                 pass
     else:
@@ -203,7 +255,8 @@ def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0) -> dict
         raise FEError(f"the solve ran past {timeout_s:.0f} s and was stopped (coarsen the mesh or raise timeout_s); log: {log}")
     m = re.search(r"CCX_DONE (-?\d+) (\d+) (\d+)", out)
     if not m:
-        raise FEError(f"CalculiX did not start on {where} ({(r.stderr or out).strip().splitlines()[-1][:140] if (r.stderr or out).strip() else 'no output'})")
+        msg = ((r.stderr if r is not None else "") or out or "").strip()
+        raise FEError(f"CalculiX did not start on {where} ({msg.splitlines()[-1][:140] if msg else 'no output'})")
     err = next((ln.strip() for ln in text.splitlines() if "*ERROR" in ln), None)
     if "nonpositive jacobian" in text:
         raise FEError(f"bad mesh: an element is inside-out (nonpositive jacobian); change h slightly; log: {log}")

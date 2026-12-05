@@ -9,6 +9,7 @@ import hashlib
 import importlib
 import json
 import os
+import re
 from pathlib import Path
 
 VERSION = "1.0"  # part of the cache key: bump when a change in tools/fe changes results
@@ -64,7 +65,7 @@ def ball(centre, r: float, **kw) -> dict:
 
 
 # extra selector keys, passed as keywords: body=<volume index>, normal=[nx, ny, nz] (outward normal within 60 deg),
-# tol=<mm> (default 1e-3).
+# tol=<mm> (default 1e-3), centroid=True (a face is in when its centre is: for a patch smaller than the elements).
 
 
 def fix(on, dofs: str = "xyz", value: float = 0.0) -> dict:
@@ -111,6 +112,8 @@ def normalise(case: dict) -> dict:
     c = {**DEFAULTS, **case}
     if isinstance(c["geometry"], (str, Path)):
         c["geometry"] = {"step": str(c["geometry"])}
+    if not re.fullmatch(r"[A-Za-z0-9_\-]{1,60}", str(c["name"])):
+        raise FEError(f"case name {c['name']!r}: use letters, digits, _ and - only (it names files here and on Winder)")
     if not c["fix"]:
         raise FEError("the case has no 'fix': hold the part somewhere (fe.fix(selector, 'xyz'))")
     return json.loads(json.dumps(c))  # tuples -> lists, checks it is JSON-able
@@ -159,11 +162,14 @@ def geometry_fingerprint(g: dict) -> str:
         f = py_callable(g["py"])
         return _file_hash(Path(importlib.import_module(f.__module__).__file__))
     if "part" in g:
-        from .twin import mesh_set_info
-        return mesh_set_info(g.get("mesh_set"))["glb_sha256"]
+        from .twin import _sha, mesh_set_info
+        return "|".join([mesh_set_info(g.get("mesh_set"))["glb_sha256"]] + [_sha(Path(p)) for p in g.get("minus", [])])
     return ""
 
 
-def cache_key(c: dict) -> str:
-    blob = json.dumps([VERSION, c, geometry_fingerprint(c["geometry"])], sort_keys=True)
+def cache_key(c: dict, where: str = "winder") -> str:
+    """Hash of everything a result depends on, plus the machine when it is not Winder (the default), so a local
+    run is a real local run and not Winder's cached result."""
+    parts = [VERSION, c, geometry_fingerprint(c["geometry"])] + ([where] if where != "winder" else [])
+    blob = json.dumps(parts, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
