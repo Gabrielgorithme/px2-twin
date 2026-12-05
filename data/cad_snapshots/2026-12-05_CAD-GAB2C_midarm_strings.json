@@ -1,0 +1,145 @@
+{
+ "task": "CAD-GAB2C",
+ "date": "2026-12-05",
+ "source": "SolidWorks 33.5 via GG-SolidWorks-MCP, OneDrive PX2. Round 1 backup PX2_backup_2026-12-05_CAD-GAB2C_run2.zip (12:55, before any edit); round 2 backup PX2_backup_2026-12-05_CAD-GAB2C_run2_round2.zip (14:49, holds round 1's saved pocket and A. Strings)",
+ "units": "mm, mm2, mm3, deg, MPa; world = PX2 frame B; midarm sketch frame = PlateMidarmV2 Sketch1 (TriggerPocketSketch uses the same plane and axes)",
+ "label": "from CAD (nominal geometry, SolidWorks reads); clearances simulated (layered y-section sweep of tessellated CAD bodies); stress = TWIN-12 hand model (assumed) on TWIN-12's simulated 645 N",
+ "midarm_pocket": {
+  "parts": [
+   "Components/PlateMidarmV2.SLDPRT",
+   "Components/PlateMidarmV2_M.SLDPRT (derived: Stock + Mirror1, follows)"
+  ],
+  "features": "TriggerPocketSketch + TriggerPocket (blind cut 5.5 from the inner face, the face that already carried the old notch recess; floor = Boss-Extrude2 layer 0.96); round 1 added them, round 2 edited the sketch",
+  "sketch_dims": {
+   "D1_R": 21.5,
+   "D2_R": 5.5,
+   "D3_R": 14.1,
+   "D4": 23.0,
+   "D5_h_eye_to_scallop_centre": 6.4,
+   "D6_v_eye_to_scallop_centre": 23.36,
+   "D7_eye_to_Line3": 8.5,
+   "D8_Line5": 6.0,
+   "D9_eye_centre_to_scallop_top": 12.1,
+   "D10_corner_R": 1.5
+  },
+  "round2_edits": [
+   "coincident Arc3.start-on-plate-edge removed; scallop top Line7 dimensioned 12.1 from the eye centre (was 14.842, the edge intersection): y 40.074 -> 42.816",
+   "sketch fillet R1.5 at Line7/Arc3 (internal pocket corner)",
+   "D3 R14.0 -> R14.1 (0.457 -> 0.525 mm at the rear stop)"
+  ],
+  "volume_mm3": {
+   "PlateMidarmV2": {
+    "before_task": 9174.558,
+    "round1": 8140.052,
+    "final": 8121.641
+   },
+   "PlateMidarmV2_M": {
+    "before_task_tessellated": 8983,
+    "round1": 7946.96,
+    "final": 7928.549
+   }
+  },
+  "mass_g": {
+   "PlateMidarmV2": {
+    "before_task": 25.781,
+    "final": 22.822
+   },
+   "PlateMidarmV2_M": {
+    "final": 22.279
+   }
+  },
+  "sketch_state": "TriggerPocketSketch fully defined; Sketch6, Sketch3, Sketch11 under-defined before the task (backup copy), not edited",
+  "flat_mill_check": "best axis z on both plates; items on z identical to the pre-task parts (V2: FAIL Fillet7 R1.5, FAIL Fillet10 R0.6, WARN Fillet_EyeJunction R1.0; _M: the same three via Mirror1 plus one R0.6); TriggerPocket adds none",
+  "inventory_diff": "round 2: none for the corner edit; 'concave R14.000 faces 1 -> 0' for R14 -> R14.1 (intended)",
+  "clearance_sweep": {
+   "method": "27 y-bands (every planar level of the trigger and midarm parts), xz sections of the CAD tessellation; trigger group (TriggerLeft/Right, release block, block dowel, M3x4, M3x6) turned about the pivot B(-215.887, 6.0); midarm placed by the linkage (crank R 86.4, midarm L 125.4) for each rear-pin x; static group SafetyBolt, SafetyStopBolt, TriggerPivotPin-3, EccentricBush-1/-2, TriggerPlunger",
+   "travel": "rear pin B x -176 .. -183.52 (rear stop) in 0.25 steps, -182.5 .. -183.52 in 0.1; trigger 0 (rest) .. 20.51 deg (overtravel stop) in 0.25-0.5 steps plus 1.074 (Safe blocked)",
+   "min_mm": 0.525,
+   "min_at": "rear stop B x -183.52, trigger at rest, PlateMidarmV2-2 band y 2.875, sketch (33.0, 8.5) on the lower notch arc",
+   "scallop_top_mm_after_fix": "> 0.525 (was 0.457 at sketch (6.33, 41.98) with R14, and 0.0 at the trigger's rest with round 1's top line)",
+   "static_parts_min_mm": "> 9 (sweep cap)",
+   "before_task": "old midarm overlapped TriggerLeft by 67 mm2 per 1.25 mm band at the rear stop, trigger at rest",
+   "sensitivity": {
+    "trigger_overpush_22.3deg_at_-183.5": 0.478,
+    "carriage_past_stop_mm_to_contact": 0.28,
+    "carriage_past_stop": {
+     "0.08": 0.34,
+     "0.18": 0.108,
+     "0.28": 0.0
+    },
+    "gradient": "about 1.2 mm of clearance per mm of rear-pin travel at the stop, 2.3 just past it"
+   },
+   "solidworks_interference_saved_Load_pose": "PX2 Load (stow): midarm pair vs 14 trigger-area parts: none; only TriggerLeft/M3x6 8.10 and TriggerLeft/M3x4 7.02 mm3 (modelled threads, as CAD-SAFE)"
+  },
+  "strength": {
+   "model": "docs/twin/hand_rows.py midarm_scan (TWIN-12), 645 N shared by two plates, 7075-T6 Sy 503 assumed",
+   "worst_f_per_mm2": {
+    "before_task": 0.16727,
+    "final_V2": 0.31561,
+    "final_M": 0.31454
+   },
+   "worst_station_mm_from_crank_pin": {
+    "before_task": 110.9,
+    "final": 105.05
+   },
+   "sigma_MPa_at_645N": {
+    "before_task": 53.9,
+    "final": 101.8
+   },
+   "u_vs_Sy": 0.2
+  }
+ },
+ "strings": {
+  "subassembly": "Assemblies/A. Strings.SLDASM (made in round 1, 14:19), configurations Load and Preload",
+  "children": {
+   "Load": [
+    "LoadPrimaryString_ext-1",
+    "LoadCableP_ext-1",
+    "LoadCableM_ext-1"
+   ],
+   "Preload": [
+    "PreloadPrimaryString_ext-1",
+    "PreloadCableP_ext-1",
+    "PreloadCableM_ext-1"
+   ],
+   "note": "each part fixed at identity in A. Strings, resolved in its configuration, suppressed in the other"
+  },
+  "px2": "A. Strings-1 fixed at the PX2 origin; PX2 Load uses A. Strings Load, PX2 Preload uses A. Strings Preload",
+  "virtual_strings": "LoadPrimaryString^PX2, LoadSecondaryString^PX2, PreloadPrimaryString^PX2, PreloadSecondaryString^PX2 removed from PX2 (virtual parts, no file); the six *_ext.SLDPRT files in Components/Strings unchanged",
+  "positions": "the six string parts at the same transforms as at the PX2 top level before the move (Load identity; Preload x +231.72384, PX2's shifted Preload world), tol 1e-7"
+ },
+ "positions_compared": {
+  "reference": "round 1's pre-move read (cad_scratch pos0.json) vs PX2 reopened from disk",
+  "Load": "string parts identical; A. Arm <= 1.3e-3 mm, A. Slider <= 2.2e-4 mm; fasteners spin about their own axes (free); sear needles roll",
+  "Preload": "string parts identical; A. Cam (left) turned 1.0e-3 rad, <= 0.05 mm at the clamps (known under-defined in Preload, CAD-GND); a config switch in memory turns it 3.1 deg more, so PX2 was not re-saved in round 2"
+ },
+ "rebuild": {
+  "PX2_reopened_from_disk": {
+   "Load": {
+    "whats_wrong": 0,
+    "mate_errors": 0,
+    "mates": 31
+   },
+   "Preload": {
+    "whats_wrong": 0,
+    "mate_errors": 0,
+    "mates": 31
+   }
+  },
+  "parts": "PlateMidarmV2, PlateMidarmV2_M: zero errors"
+ },
+ "files_saved": {
+  "round1": [
+   "Components/PlateMidarmV2.SLDPRT",
+   "Components/PlateMidarmV2_M.SLDPRT",
+   "Assemblies/A. Strings.SLDASM",
+   "Assemblies/PX2.SLDASM"
+  ],
+  "round2": [
+   "Components/PlateMidarmV2.SLDPRT",
+   "Components/PlateMidarmV2_M.SLDPRT"
+  ]
+ },
+ "files_deleted": [],
+ "step": "no STEP of the midarm plates exists in OneDrive/PX2/STEP; none exported"
+}

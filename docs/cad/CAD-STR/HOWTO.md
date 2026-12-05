@@ -12,8 +12,11 @@ any other part. They don't follow a cam, limb, knob or pose change on their own.
 Each part: one plane per cord plane (offset from the part's XY plane), one 2D sketch per path (`Path_*`: true lines and
 arcs, tangent at every joint, fully defined), and one sweep per path (`Cord_*`: SolidWorks circular profile Ø3.0, bodies
 not merged). The part origin is PX2's origin in the configuration it is used in. Load is frame B; Preload is
-B + (−231.72384, 0, 0) in x, because PX2's Preload world is shifted. In PX2 each part is fixed at the identity transform,
-resolved in its own configuration and suppressed in the other. The old in-context virtual strings stay suppressed in both.
+B + (−231.72384, 0, 0) in x, because PX2's Preload world is shifted. **Where they live (CAD-GAB2C, 12-05):** in the
+subassembly `Assemblies\A. Strings.SLDASM` (configurations Load and Preload), not at the PX2 top level. In A. Strings each
+part is fixed at the identity transform, resolved in its own configuration and suppressed in the other; PX2 holds one
+component `A. Strings-1`, fixed at the origin, using A. Strings' Load configuration in PX2 Load and Preload in Preload.
+The old in-context virtual strings (`*String^PX2`) were removed from PX2 (they were virtual parts, no file).
 
 ## 1. Update the inputs (Python, no SolidWorks)
 
@@ -41,17 +44,17 @@ print(r["check"], r["saved"], r["define"]["ok"])      # Path_* sketch, sketch_de
 
 - `check`: each `Path_*` length read back from the sketch against the JSON (`diff_mm` must be 0.0000), `part_check` clean,
   3 bodies, nothing under-defined.
-- The sweeps and the PX2 component are kept, so PX2 needs no new insertion or mate. Open PX2, rebuild Load and Preload, and save PX2.
+- The sweeps and the A. Strings components are kept, so nothing needs a new insertion or mate. Open PX2, rebuild Load and Preload, and save A. Strings and PX2.
 - If the number of cord planes changes (it doesn't for a pose, knob or cam change), build a new part with
-  `build_string_part(name)` (it refuses to overwrite an existing file). Then replace the component in PX2.
+  `build_string_part(name)` (it refuses to overwrite an existing file). Then replace the component in A. Strings.
 - Paths: `OUT_DIR` and `GEOM_JSON` at the top of `sw_build_strings.py`. Set `GEOM_JSON` to try a different geometry
   on a copy (`rebuild_string_part(name, path=copy)`). CAD-STR tested this on a scratch copy of `LoadCableP_ext`
   with the knobs at (a): the span redrew from 151.941 to 154.859 mm, and the part was clean and fully defined.
 
 ## 3. Check in PX2 (read-only)
 
-- Configuration states: `<Pose>*_ext-1` resolved and fixed in their configuration and suppressed in the other; the four
-  `*String^PX2-1` virtual parts suppressed in both.
+- Configuration states: `A. Strings-1/<Pose>*_ext-1` resolved and fixed in their configuration and suppressed in the
+  other; no `*String^PX2` virtual part left in PX2.
 - Interference of the three strings against the leaf parts within 2 mm (CAD-STR's numbers, snapshot
   `data/cad_snapshots/2026-12-04_CAD-STR_string_parts.json`):
   - primary on each cam 0.16–0.19 mm³: the cord on the groove bottom along the wrap, z 24.4–26.4;
@@ -60,5 +63,6 @@ print(r["check"], r["saved"], r["define"]["ok"])      # Path_* sketch, sketch_de
   - nothing else.
 - Positions of every other component unchanged (1e-7 m). Note: `MirrorA. Cam-3`'s mirror regenerates its four mirrored
   M4x12 under new instance numbers on a forced rebuild, at the same place.
-- `asm_check` / `snapshot_all` stop on PX2 because of the virtual strings' InPlace mates (no `IMate2`). Read the
-  transforms per configuration instead (`components()` + `Transform2`).
+- With the virtual strings and their InPlace mates gone, `asm_check` runs on PX2 (it did before CAD-GAB2C only by
+  reading transforms per configuration). Switching to Preload re-solves the left `A. Cam` in memory (under-defined in
+  Preload): don't save PX2 after a check that only switched configurations.
