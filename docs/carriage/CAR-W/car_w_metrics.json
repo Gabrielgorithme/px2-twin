@@ -40,8 +40,8 @@
     17.0
    ]
   ],
-  "m3_hole_new_C": [
-   5.6361,
+  "joint_screw_hole_C": [
+   6.0,
    24.0
   ],
   "kink_equivalent_twin": 5.05
@@ -351,8 +351,7 @@
       "screw_tension_N": 311.0
      },
      "preload_for_no_gapping_N": 1186.0,
-     "M3_preload_assumed_N": 1650.0,
-     "M3_preload_basis": "M3 class 8.8 at 1.0 N m, T = 0.2 d P (assumed)"
+     "note": "first-pass rectangle estimate; superseded by spacer_joint.py (real spacer outline, M2.5 joint, friction band)"
     },
     "cord_on_round": {
      "D_over_d": 1.583,
@@ -393,8 +392,7 @@
       "screw_tension_N": 457.0
      },
      "preload_for_no_gapping_N": 1741.0,
-     "M3_preload_assumed_N": 1650.0,
-     "M3_preload_basis": "M3 class 8.8 at 1.0 N m, T = 0.2 d P (assumed)"
+     "note": "first-pass rectangle estimate; superseded by spacer_joint.py (real spacer outline, M2.5 joint, friction band)"
     },
     "cord_on_round": {
      "D_over_d": 1.583,

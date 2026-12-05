@@ -1,7 +1,7 @@
 # CAR-W design: carriage string seats next to the nut (for CAD-CARW to draw)
 
 Study: `docs/carriage/CAR-W/` (`car_w_study.py` → `car_w_metrics.json`, figure `car_w_design.png`; FE `tooth_fe3d.py`,
-`lane_fe.py`, `midplate_bridge_fe.py`, load `bridge_load.py`). Handoff and checks: `docs/handoffs/CAR-W.md`.
+`lane_fe.py`, `midplate_bridge_fe.py`, load `bridge_load.py`, screw joint `spacer_joint.py`). Handoff and checks: `docs/handoffs/CAR-W.md`.
 Labels: CAD = read from the 2026-12-04 export (`data/meshes/px2_2026-12-04/px2.glb`) and CAD-11's C points; design =
 chosen here. No SolidWorks was touched.
 
@@ -16,8 +16,8 @@ chosen here. No SolidWorks was touched.
 | part | change |
 |---|---|
 | `PlateSliderV3` and `_M` | one part from **6.10 mm stock, \|y\| 3.90–10.00**: the old 1.90 plate ("lane", \|y\| 8.10–10.00) plus a **head** (\|y\| 3.90–8.10) above the string window and a **tooth** (\|y\| 3.90–5.90) under the head that the string wraps |
-| `SliderSpacer` | narrowed: \|y\| ≤ 3.90 instead of ≤ 8.10 (7.80 wide instead of 16.20); same x-z outline; its M3 hole follows the plate's (below) |
-| M3 screw head–spacer–head | **M3x20 unchanged** (6.10 + 7.80 + 6.10 = 20.0, as 1.90 + 16.20 + 1.90 today); class 12.9, 1.3 N·m (decision D5) |
+| `SliderSpacer` | narrowed: \|y\| ≤ 3.90 instead of ≤ 8.10 (7.80 wide instead of 16.20); same x-z outline; its hole becomes Ø2.7 at the new screw position (section 2a) |
+| screw head–spacer–head | **M3x20 countersunk replaced by M2.5x16 ISO 4762 class 12.9** in a counterbore (section 2a, decision D5): no M3 head fits the 5.69 mm band above the string window |
 | `SliderBody_MidPlateV2` and mirror | tuck-in groove needed for stowing (section 5): **draw only after the bridge follow-up** |
 | `FrontSpacer` (both) | tuck-in pocket for the lane's new front corner (section 5) |
 | everything else | unchanged: pins, bores, sliders, closer rod and bushings, slots, MidPlate2, nut, BoltGuide |
@@ -40,9 +40,25 @@ Sketch on the plate's existing face sketch (edit the originating sketch, DESIGN_
 - x-z outline: the old plate's outline **above z_C 21.20**, from the rear hook (−4.29, 22.93) over the top to
   x_C 9.45, closed by the straight underside z_C 21.20 (`outlines_C.head_outer_xz`).
 - Underside z_C 21.20 = window top: the head sits over the string window, the string passes under it.
-- **M3 hole** through head and lane at **C (5.636, 24.00)** (moved up 0.41 from CAD-11's 23.592): ligament to the
-  window ceiling 0.79 → 1.20 mm with a Ø3.2 clearance hole (1.20 to the top edge too). The `SliderSpacer` hole moves
-  the same 0.41 (spacer walls 1.03 bottom, 1.26 top).
+- The screw hole is in section 2a (it replaces CAD-11's M3 hole at (5.636, 23.592) and its countersink).
+
+## 2a. Head–spacer–head screw (replaces the M3x20 countersunk)
+Why: the hole sits between the window ceiling (z_C 21.2) and the top edge (26.89): a 5.69 mm band. The CAD's
+countersink (Ø6.0 at the outer face of `PlateSliderV3_M`, 1.5 deep) breaks into the window and through the top edge
+(wall −0.20), and no M3 head (Ø ≥ 5.5) fits flush or counterbored. A head standing proud of the outer face is not
+possible either: in the stow swing the outer face passes 0.06 mm from IgliCoating and OutPlateV2 starts 0.5 outboard
+(`spacer_joint_metrics.json → options_fit`).
+- **Screw: M2.5x16 ISO 4762 socket head cap screw, class 12.9.** Thread and head oiled at assembly; **0.57 N·m**.
+- **Axis at C (6.00, 24.00)**, along y (0.36 forward of CAD-11's M3; reason in the handoff, D5).
+- `PlateSliderV3_M`: **Ø2.7 through**, and a **Ø4.8 counterbore 2.6 deep** from its outer face (|y| 10.0 → floor at
+  |y| 7.40). The head's top sits at |y| 9.90, 0.10 below the face. Walls left by the counterbore: 0.40 to the window
+  ceiling and 0.49 to the top edge in the lane (|y| 8.1–10); ≥ 0.33 to the head's sloping top edge in |y| 7.4–8.1.
+  The head bears on the floor ring (Ø3.1–4.18), which is 0.64 from the nearest edge. Below the floor the Ø2.7 hole
+  leaves ≥ 1.38.
+- `SliderSpacer`: hole **Ø2.7** at the same x-z (walls ≥ 1.17; the head's bearing ring lies 0.43 inside its outline).
+- `PlateSliderV3`: **M2.5 tapped through** (tap drill Ø2.05). Engagement 4.7 mm; the screw tip stops at |y| 8.6, inside
+  the part.
+- The counterbore floor corner may be sharp (it carries the head, not the plate's load path).
 
 ## 3. Tooth (|y| 3.90–5.90, 2.00 thick, hangs from the head)
 - x-z: from the seat channel to **x_C 4.00** (front face), z_C **17.60** (bottom) to 21.20 (head underside).
@@ -89,5 +105,7 @@ the MidPlateV2 layer (|y| 3.50–7.50). Stowed top stays z_B 22.79 (limit 23.0):
 - Interference 0 over the stroke (stowed, catch, mid-stroke, full draw, rear stop B −183.52) and at nut angles 0–60°:
   tooth/head vs NutV2 ≥ 0.57 (|y|), vs BoltGuide ≥ 0.50, vs MidPlate2 ≥ 0.50 at the stop, head bottom vs body top 0.60.
 - Wall around the Ø5 rear bore ≥ 2.0 (design 2.22).
+- Screw joint (section 2a): counterbore walls ≥ 0.40 (lane) and ≥ 0.33 (head); screw head below the outer face
+  (|y| ≤ 10.0); SliderSpacer hole walls ≥ 1.1.
 - Mass: each plate gains the head and tooth, about 272 mm³ (0.76 g in 7075, density 2.81 `assumed`); the spacer
   loses about 260 mm³ in total.

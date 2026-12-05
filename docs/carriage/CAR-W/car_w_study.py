@@ -68,7 +68,8 @@ D = {
     "lane_y": (8.10, 10.00),
     "rub_clearance": 0.50,      # plate lane to MidPlate2 at the rear stop
     "front_top": [(5.53, 26.89), (12.0, 26.89), (14.0, 26.2), (18.4, 17.0)],  # new upper-front outline of the lane
-    "m3_hole_new_C": (5.6361, 24.00),   # moved up 0.41 from CAD-11's (5.6361, 23.5916): ligament to the window ceiling 0.79 -> 1.20 (clearance d 3.2)
+    "joint_screw_hole_C": (6.00, 24.00),   # M2.5 ISO 4762 12.9 in a d 4.8 x 2.6 counterbore (spacer_joint.py; the M3
+                                           # countersink d 6.0 does not fit the 5.69 band above the window)
     "kink_equivalent_twin": 5.05,    # the twin's kink (R1.5 construction) with the same string length: equivalent_kink()
 }
 
@@ -394,8 +395,8 @@ def main(argv=None):
                                 "pivot_on_rear_edge": {"spacer_compression_N": round(Mz / (5.64 - 2.18), 0),
                                                        "screw_tension_N": round(Mz / (5.64 - 2.18) - Fy, 0)},
                                 "preload_for_no_gapping_N": round(max(Mz / (Lsp / 6.0) - Fy, 0.0), 0),
-                                "M3_preload_assumed_N": 1650.0,
-                                "M3_preload_basis": "M3 class 8.8 at 1.0 N m, T = 0.2 d P (assumed)"}
+                                "note": "first-pass rectangle estimate; superseded by spacer_joint.py (real spacer "
+                                        "outline, M2.5 joint, friction band)"}
         # cord on the R1.5 round
         Dd = 2 * D["edge_round_R"] / CORD_BARE_D
         eff = 0.5 if Dd < 1 else 1 - 0.5 / math.sqrt(Dd)
