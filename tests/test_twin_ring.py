@@ -94,3 +94,24 @@ def test_summary_states_the_end_and_its_reason(answers):
         assert s["criterion"].startswith("settled when") and s["run_end_ms"] > s["audited_end_ms"]
         assert s["seam_vs_bal03"]["Tp_N"] < 0.5
         assert set(s["peaks_after_audited_end"]) == {"Tp_N", "Ts_N", "pin_N", "clamp_N"}
+
+
+@pytest.mark.parametrize("mode", ["bolt", "dry"])
+def test_extrapolated_geometry_marked(answers, mode):
+    """Gabriel 12-05: ring-down samples whose bow sits past the past-brace poses audited by BAL-03.1 (beta -1.6 mm)
+    carry scalars.extrapolated_geometry; the dry fire's are all there and carry the open finding (DRY-PAST)."""
+    p, _ = answers[mode]
+    rg = p["shot"]["ringdown"]
+    assert rg["beta_audited_mm"] == -1.6
+    for s in p["samples"]:
+        if s["segment"] != "ring_down" or "past_audited_end" not in s["scalars"]:
+            assert "extrapolated_geometry" not in s["scalars"]
+            continue
+        flagged = "extrapolated_geometry" in s["scalars"]
+        assert flagged == (s["scalars"]["beta_mm"]["value"] < -1.6)
+        if mode == "dry":
+            assert flagged and any("DRY-PAST" in n for n in s["notes"])
+    if mode == "dry":
+        assert "DRY-PAST" in rg["open_finding"] and "DRY-PAST" in p["segments"][-1]["description"]
+    else:
+        assert rg["open_finding"] is None

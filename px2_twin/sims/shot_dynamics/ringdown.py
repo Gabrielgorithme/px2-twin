@@ -31,7 +31,7 @@ import numpy as np
 from px2_twin.sims.shot_dynamics.losses import LossOptions, simulate_losses
 from px2_twin.sims.shot_dynamics.model import RAIL_MU_NOMINAL, ZETA_NOMINAL, Fields, build_wrap_table, family_beta
 
-VERSION = "1.0.0"  # TWIN-RING
+VERSION = "1.1.0"  # TWIN-RING (1.1.0: extrapolated-geometry marker and the dry fire's open finding, Gabriel 12-05)
 RING_S_MIN_MM = -150.0  # BAL-11's ring-down table (losses_study.S_MIN_RING): nock up to 150 mm forward of brace
 SETTLE_FRAC = 0.05  # settled: limb tip and nock below 5 % of their first swing ...
 SETTLE_QUIET_MS = 20.0  # ... for 20 ms (longer than the slowest swing seen, the nock's ~10-15 ms bounce)
@@ -63,6 +63,14 @@ REASONS = {
 }
 NO_WINDOW = (" The state had already left the model's valid range before BAL-03's own end (a dry fire on a stiff string "
              "goes past the end of the past-brace poses before the nock crosses brace): there is no window to add.")
+
+
+# BAL-03.1: past brace the cam and limb-tip poses are a linear extrapolation, audited to this beta only (mm)
+BETA_AUDITED_MM = -1.6
+# Gabriel 12-05, decision (a): the dry-fire load past the brace crossing stays an open finding until DRY-PAST
+DRY_OPEN_FINDING = ("open finding (TWIN-RING, Gabriel 12-05): in a dry fire the string loads after the brace crossing "
+                    "reach about 1.94x what the cams were sized for, on extrapolated past-brace geometry; not resized: "
+                    "task DRY-PAST rebuilds the past-brace geometry and re-runs the dry fire")
 
 
 def ring_table(setup: Any) -> dict:
@@ -182,5 +190,7 @@ def ringdown(f: Fields, setup: Any, base: dict[str, Any], bolt_gr: float | None,
         "provenance": ("simulated on assumed inputs, past BAL-03's audited end: no audit covers these samples; past "
                        "brace (beta < 0) the cam and limb-tip poses are BAL-03's linear extrapolation (audited to "
                        "beta -1.6 mm only)"),
+        "beta_audited_mm": BETA_AUDITED_MM,
+        "open_finding": DRY_OPEN_FINDING if dry else None,
     }
     return {"samples": samples, "summary": summary}

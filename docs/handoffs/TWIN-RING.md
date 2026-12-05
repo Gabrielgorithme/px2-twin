@@ -13,7 +13,9 @@ inputs (masses, string EA, damping, rail friction, limb E 35 GPa). Nothing here 
 - But in those 0.22 ms the string keeps loading: about 1.7 kN on each string half, 1.94 times the dry-fire load the
   cams were sized for. On that number the cam's string post, its cable boss and the Tensioner ear would bend
   permanently in a dry fire, even with the nominal string. The geometry it rests on is extrapolated, so it needs
-  checking before anything is changed: your call (decision card in the result).
+  checking before anything is changed. Your decision (12-05, option a): nothing is resized; this stays an **open
+  finding** until task **DRY-PAST** rebuilds the past-brace geometry and re-runs the dry fire. In the twin every
+  dry-fire ring-down sample is flagged "extrapolated geometry, open finding (DRY-PAST)".
 
 ## 1. What the twin showed after the shot before this task
 
@@ -73,6 +75,11 @@ Tolerance 15.07 mJ (0.1 % of E 15.07 J). Samples: 50 us for 2 ms past the end, t
   fire), so every sample before it keeps its u and its values: at n 241 about 10 ring-down samples; the native answer
   (`n: null`, the workstation's sections and plots) carries them all. Contract kept at 1.2.0
   (no schema field; segment and scalar only on request), documented in `docs/core/cycle_contract.md`.
+- **Extrapolated geometry marked** (Gabriel 12-05): a ring-down sample whose bow sits past the past-brace poses
+  BAL-03.1 audited (beta below -1.6 mm) carries scalar **`extrapolated_geometry: true`** (its source gives the beta)
+  and a note. Every dry-fire ring-down sample has it (beta -3.06 to -5.9 mm), plus the open-finding note naming
+  DRY-PAST, also in the segment's description and in `shot.ringdown.open_finding` (null with a bolt). The shot clock
+  shows "extrapolated geometry, open finding (DRY-PAST)". Ring-down cache version 1.1.0 so no stale answer is served.
 - Viewer: the 3D view, the shot mode and the workstation (sections and time plots) ask for the ring-down; the shot
   clock shows "ring-down, past BAL-03's audited end: simulated, not audited" on those samples; the workstation's
   phase strip labels the band "ring-down".
@@ -88,7 +95,7 @@ stress for that case (its section 2 table) times (new load / the same run's BAL-
 | 250 gr | Tp 417, Ts 827, axle 1088, clamp 909 (0.95x) | below sizing |
 | 400 gr | Tp 282, Ts 575, axle 756, clamp 642 (**1.066x** its own peak) | above the 400 gr case's own peak, far below the 154 gr loads that size the parts: lowest margin 3.14 (cam post root) |
 | 154 gr, EA 1200 | Tp 697.5 (1.044x the 154 gr EA 300 peak the parts were sized on) | cam post root 394 MPa, **margin 1.28** (sized 1.33): passes |
-| **dry fire, EA 300** | **Tp 1676, Ts 3302, axle 4350, clamp 3606 (1.94x)** at 6.56-6.57 ms, beta -5.9 mm | **fails** (below) |
+| **dry fire, EA 300** | **Tp 1676, Ts 3302, axle 4350, clamp 3606 (1.94x)** at 6.56-6.57 ms, beta -5.9 mm | **fails** (below); **open finding, DRY-PAST** |
 | dry fire, EA 75 | Tp 439, Ts 884 (1.22x its own crossing value, 0.51x the EA 300 sizing load) | passes |
 | dry fire, EA 1200 | Tp 3539, Ts 6890 (1.83x) | AS-SIZE already fails here (capability EA 320); now worse |
 
@@ -121,7 +128,7 @@ and does not hold on the load after it.
 - `px2_twin/core/cycle_adapters.py` (ring_down segment, marker), `core/cycle.py` (comment), `twin/service.py`,
   `api/server.py` (`ringdown` flag; ring table cached in `scratch/twin_cache/`).
 - Viewer: `web/3d/cycle.js`, `shot.js`, `viewer.js`, `viewer.css`, `ws/workstation.js`.
-- Tests: `px2_twin/sims/shot_dynamics/test_ringdown.py`, `tests/test_twin_ring.py`.
+- Tests: `px2_twin/sims/shot_dynamics/test_ringdown.py`, `tests/test_twin_ring.py` (incl. the extrapolated-geometry marker).
 - Study: `docs/twin/TWIN-RING/ring_study.py` and `ring_study.json` (about 5 min).
 
 ## Decisions
@@ -153,4 +160,9 @@ and does not hold on the load after it.
 9. **Margins by linear scaling of AS-SIZE's stresses** with the new load over the same run's BAL-03 peak. Alternative:
    re-running AS-SIZE's FE at the new loads; not done, since the loads themselves rest on extrapolated geometry and
    decide whether a resize is needed at all (decision card).
-10. **needs_human** on the dry fire, as the task asks when a margin fails; the twin work itself is complete.
+10. **needs_human** on the dry fire, as the task asks when a margin fails. Gabriel chose (a) on 12-05: confirm
+    before resizing. No part changed; the finding stays open, pointing to DRY-PAST (rebuild the past-brace geometry,
+    re-run the dry fire).
+11. **Mark extrapolation per sample by beta** (below BAL-03.1's audited -1.6 mm), not per case. Alternative: flag the
+    whole dry-fire segment. Per sample is the same answer for the dry fire (all flagged) and stays true if a bolt
+    ring-down ever goes that deep; it is a new optional scalar, on request only, so the contract stays 1.2.0.

@@ -785,6 +785,17 @@ class CycleModel:
                                     f"t {rg['audited_end_ms']:.4f} ms)"))
             st.notes.append(f"past BAL-03's audited end (t {rg['audited_end_ms']:.4f} ms): {rg['model']}; "
                             f"{rg['provenance']}")
+            # Gabriel 12-05: a sample whose bow sits past the audited past-brace poses is extrapolated geometry
+            b_aud = float(rg.get("beta_audited_mm", -1.6))
+            if float(st.shot["beta_mm"]) < b_aud:
+                st.extra["extrapolated_geometry"] = Scalar(
+                    value=True, source=(f"shot_dynamics ringdown: beta {float(st.shot['beta_mm']):.2f} mm, past the "
+                                        f"past-brace poses audited to beta {b_aud:g} mm (BAL-03.1): linear "
+                                        f"extrapolation"))
+                st.notes.append(f"extrapolated geometry: beta {float(st.shot['beta_mm']):.2f} mm is past the audited "
+                                f"{b_aud:g} mm (BAL-03.1)")
+            if rg.get("open_finding"):
+                st.notes.append(rg["open_finding"])
             return st
 
         draw_keys = sorted(
@@ -872,7 +883,8 @@ class CycleModel:
                 "time_s", "s", t0, rk[-1], ["shot_dynamics"], True, rk, s_ring,
                 f"Past BAL-03's audited end ({rg['audited_end_what']}, t {rg['audited_end_ms']:.4f} ms) to "
                 f"{rg['run_end_ms']:.2f} ms: limbs, cams, string and cables ringing down, simulated, not audited. "
-                f"Ended by {rg['stop_reason_text']}; {settled}. {rg['model']}.")
+                f"Ended by {rg['stop_reason_text']}; {settled}. {rg['model']}."
+                + (f" {rg['open_finding'][0].upper()}{rg['open_finding'][1:]}." if rg.get("open_finding") else ""))
         total = sum(w for _, _, w in spans)
         u = 0.0
         segs: list[_Seg] = []

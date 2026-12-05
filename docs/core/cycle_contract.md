@@ -212,7 +212,7 @@ Only when asked (`POST /api/twin/timeline` with `"ringdown": true`; in Python, a
 the unsimulated after_shot placeholder (dry fire). Its samples are the shot run on past BAL-03's audited end (its
 `t_end`, or the dry fire's brace crossing) with BAL-03's equations, until the limb tip and the nock settle or the model
 leaves its valid range (`shot.ringdown.stop_reason`). Every such sample carries the scalar **`past_audited_end`**
-(`true`, with the audited end in its `source`) and a note; it has no bolt pose (the bolt is in free flight). The segment
+(`true`, with the audited end in its `source`) and a note; it has no bolt pose (the bolt is in free flight). A sample whose `beta_mm` is below -1.6 mm (the past-brace poses BAL-03.1 audited) also carries **`extrapolated_geometry`** (`true`, the beta in its `source`); the dry fire's also carry the open-finding note (DRY-PAST, `shot.ringdown.open_finding`). The segment
 takes its u from after_shot's span only (`RING_SHARE` 0.8 of it with a bolt, all of it in a dry fire), so every sample
 before it keeps its u; at n 241 that is about 10 samples, the native answer (`n: null`) has them all. Without the request nothing changes, byte for byte, so the version stays 1.2.0 as for TWIN-CHK and
 SLIDE-CHK's optional additions: a v1 reader that ignores unknown segment names and scalars reads it unchanged.

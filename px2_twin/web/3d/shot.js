@@ -323,7 +323,9 @@ export class ShotMode {
       el.className = "clock shot";
       // TWIN-RING: samples of the run past BAL-03's end carry the payload's own marker (scalar past_audited_end)
       const past = sample.scalars?.past_audited_end?.value === true ? ` · <span class="past-end" title="${esc(sample.scalars.past_audited_end.source)}">ring-down, past BAL-03's audited end: simulated, not audited</span>` : "";
-      el.innerHTML = `SHOT · <b>slow motion 1/${this.slowmo}</b> · t = <b class="t-ms">${(t.value * 1e3).toFixed(3)} ms</b> since release ${provChip(t.provenance)}${past}`;
+      // Gabriel 12-05: samples on extrapolated past-brace geometry (dry fire) are flagged; finding open until DRY-PAST
+      const extra = sample.scalars?.extrapolated_geometry?.value === true ? ` · <span class="past-end" title="${esc(sample.scalars.extrapolated_geometry.source)}">extrapolated geometry, open finding (DRY-PAST)</span>` : "";
+      el.innerHTML = `SHOT · <b>slow motion 1/${this.slowmo}</b> · t = <b class="t-ms">${(t.value * 1e3).toFixed(3)} ms</b> since release ${provChip(t.provenance)}${past}${extra}`;
     } else if (isShot(sample.phase)) {
       el.className = "clock nosim";
       el.innerHTML = `${sample.phase}: no simulated time here (${esc(sample.segment)}) · display pace`;
