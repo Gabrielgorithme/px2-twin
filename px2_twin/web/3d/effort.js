@@ -22,8 +22,42 @@ export const EFFORT_STOPS = [
   [0.6, "#22a884"], [0.7, "#44bf70"], [0.8, "#7ad151"], [0.9, "#bddf26"], [1.0, "#fde725"],
 ];
 export const OVER_LIMIT = "#e8112d"; // u > 1.0: stress above the allowable
-export const NO_MODEL = "#8a8f98"; // no effort row for this part
-export const NO_VALUE = "#c9ccd2"; // a modelled part with no value at this sample (phase or load absent)
+// TWIN-UI4-B (Gabriel 12-05): a part with no sim value takes the scale's 0.0 colour (the viridis purple), with ONE cue
+// that sets it apart from a real 0.0: a fine diagonal hatch (light stripes over the purple), in 3D (screen-space, so
+// it stays fine at any zoom), on the tree tags and in the legends. Was grey (#8a8f98 no model, #c9ccd2 no value here).
+// The words still tell the two kinds apart ("no model" / "no value here"); the colour and the hatch are the same.
+export const NO_MODEL = EFFORT_STOPS[0][1]; // no effort row for this part
+export const NO_VALUE = EFFORT_STOPS[0][1]; // a modelled part with no value at this sample (phase or load absent)
+export const NO_SIM_HATCH_RGB = "#d9cfe6"; // the stripe colour
+const NO_SIM_HATCH_LIN = "0.6939, 0.6240, 0.7913"; // the same in linear RGB (the shader's colour space)
+// CSS of a hatched no-value swatch (legends, tags): the same purple, the same stripes as the 3D parts
+export const NO_SIM_CSS = `${NO_VALUE} repeating-linear-gradient(135deg, ${NO_SIM_HATCH_RGB} 0 1.5px, transparent 1.5px 5px)`;
+export const NO_SIM_LEGEND = "hatched purple = no sim value (not a 0.0)";
+
+// The 3D cue: a screen-space 45 degree hatch, switched per material by userData.hatch.value (0 / 1). One shader for
+// every effort material (same cache key), so switching the cue never recompiles. Works on the standard (realistic)
+// and Lambert (engineering) materials: both have the color_fragment chunk.
+let HATCH_PX = 1; // the renderer's pixel ratio: gl_FragCoord counts device pixels
+export function setHatchPixelRatio(r) { HATCH_PX = r > 0 ? r : 1; }
+export function addHatch(m) {
+  const u = { value: 0 };
+  const px = { value: 1 };
+  m.userData.hatch = u;
+  m.userData.hatchPx = px;
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uHatch = u;
+    sh.uniforms.uHatchPx = px;
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform float uHatch;\nuniform float uHatchPx;")
+      .replace("#include <color_fragment>", `#include <color_fragment>
+  if (uHatch > 0.5) {
+    float hk = mod(gl_FragCoord.x - gl_FragCoord.y, 7.0 * uHatchPx);
+    if (hk < 1.6 * uHatchPx) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${NO_SIM_HATCH_LIN}), 0.6);
+  }`);
+  };
+  m.customProgramCacheKey = () => "px2-hatch";
+  return m;
+}
 export const LEGEND_TICKS = [0, 0.5, 1.0];
 export const MODES = { now: "now (this sample)", peak: "peak of this shot" };
 
@@ -191,9 +225,13 @@ export class EffortView {
           ? new THREE.MeshLambertMaterial({ side: THREE.DoubleSide })
           : new THREE.MeshStandardMaterial({ metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide });
         m.userData = { look, effort: true };
+        addHatch(m);
         this.mats.set(key, m);
       }
       m.color.set(st.colour);
+      m.userData.hatch.value = st.kind === "value" ? 0 : 1; // TWIN-UI4-B: the no-value cue
+      m.userData.hatchPx.value = HATCH_PX;
+      m.userData.hatched = st.kind !== "value";
       if (m.emissive) {
         m.emissive.set(p.node === selected ? 0xff6a00 : 0x000000);
         m.emissiveIntensity = p.node === selected ? 0.45 : 0;
@@ -214,7 +252,7 @@ export class EffortView {
     parts.sort((a, b) => (b.e?.u ?? -1) - (a.e?.u ?? -1));
     const list = parts.map(({ part, e }) => {
       const u = e?.u;
-      const col = typeof u === "number" ? effortColour(u) : NO_VALUE;
+      const col = typeof u === "number" ? effortColour(u) : NO_SIM_CSS;
       const at = this.mode === "peak" && e?.at ? ` · at ${e.at.kind === "sample" ? `sample ${e.at.index + 1} (${e.at.phase})` : `${e.at.sim} run maxima (${e.at.phase})`}` : "";
       return `<li data-part="${part}" data-u="${typeof u === "number" ? u : ""}"><i class="sw" style="background:${col}"></i><b>${part}</b> <span class="v">${fmtU(u)}</span>` +
         ` <span class="muted">${typeof u === "number" ? esc(e.row) : `no value here (${esc(e?.why || "")})`}${typeof e?.held_from === "number" ? ` · held from sample ${e.held_from + 1} (outside the sim's table)` : ""}${at}</span></li>`;
@@ -225,8 +263,9 @@ export class EffortView {
       `<div class="ef-ticks">${ticks}</div>` +
       `<div class="ef-cap">stress / allowable</div>` +
       `<div class="ef-sw"><span><i class="sw" data-colour="${OVER_LIMIT}" style="background:${OVER_LIMIT}"></i> above 1.0 (over the allowable)</span>` +
-      ` <span><i class="sw" data-colour="${NO_MODEL}" style="background:${NO_MODEL}"></i> no model</span>` +
-      ` <span><i class="sw" data-colour="${NO_VALUE}" style="background:${NO_VALUE}"></i> no value at this sample</span></div>` +
+      ` <span><i class="sw" data-colour="${NO_MODEL}" style="background:${NO_SIM_CSS}"></i> no model</span>` +
+      ` <span><i class="sw" data-colour="${NO_VALUE}" style="background:${NO_SIM_CSS}"></i> no value at this sample</span></div>` +
+      `<div class="ef-nosim">${NO_SIM_LEGEND}</div>` +
       `<div class="muted">Colour of a part = its largest row's u ${this.mode === "now" ? "at the sample under the cursor" : "over this answer (loading and this shot; the shot at its run maxima)"}. ` +
       `Payload field <span class="mono">effort.${this.mode === "now" ? "samples[i]" : "peaks"}</span>; nothing computed in the page.` +
       (gov ? ` Governing over the answer: <b>${esc(gov.part)}</b> u ${fmtU(gov.u)} (${esc(gov.row)}).` : "") + `</div>` +

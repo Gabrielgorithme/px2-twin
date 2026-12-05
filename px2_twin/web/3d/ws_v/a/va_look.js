@@ -1,0 +1,167 @@
+// TWIN-UI4-B: the look toggles of the one-canvas workstation (Gabriel 12-05). Imported by a.js; page-local.
+//   - Theme: Light / Dark. Dark is an engineering-software dark grey (no neon, no glow): the chrome, the panels and
+//     the 3D viewport go dark; the 2D figures inside the panels stay light "paper" (their colours carry data and are
+//     drawn by the shared plot / section code with fixed light backgrounds).
+//   - Colour: Effort / Materials. Materials switches the effort colours off and shows the realistic look, whose
+//     materials come from the CAD (looks.js REAL_MATERIALS: 6061 / 7075 aluminium, alloy steel, iglidur W300, black
+//     PLA, limbs black). It is the same switch as the Inspect drawer's "Effort colours" overlay, kept in step.
+// Both choices are remembered in localStorage ("px2.va.theme", "px2.va.colour"). ?theme=dark|light and
+// ?colour=effort|materials override them for one visit (screenshots, links) without being remembered.
+import * as THREE from "three";
+
+const KEY_THEME = "px2.va.theme";
+const KEY_COLOUR = "px2.va.colour";
+const params = new URLSearchParams(location.search);
+const body = document.body;
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: not remembered */ } },
+};
+
+export const look = { theme: "light", colour: "effort", lightBg: null, darkBg: null };
+
+function gradientTex(top, bottom) {
+  const c = document.createElement("canvas");
+  c.width = 4; c.height = 256;
+  const g = c.getContext("2d");
+  const gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, top);
+  gr.addColorStop(1, bottom);
+  g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function seg(label, key, opts, current, onPick) {
+  const row = document.createElement("div");
+  row.className = "va-pg";
+  row.innerHTML = `<div class="va-pk">${label}</div><div class="seg" role="group" aria-label="${label}" id="va-${key}">` +
+    opts.map(([v, t, tip]) => `<button type="button" data-${key}="${v}" title="${tip}">${t}</button>`).join("") + "</div>";
+  row.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => onPick(b.dataset[key], true)));
+  return row;
+}
+function mark(key, v) {
+  document.querySelectorAll(`#va-${key} button`).forEach((b) => b.classList.toggle("on", b.dataset[key] === v));
+}
+
+export function setTheme(t, remember = false) {
+  look.theme = t === "dark" ? "dark" : "light";
+  body.classList.toggle("va-dark", look.theme === "dark");
+  document.documentElement.style.colorScheme = look.theme;
+  mark("theme", look.theme);
+  if (remember) store.set(KEY_THEME, look.theme);
+  const V = window.PX2V;
+  const L = V?.S?.looks;
+  if (L) {
+    if (!look.lightBg) look.lightBg = L.bg || null; // the workstation's light ramp (ws/workstation.js lightViewport)
+    if (!look.darkBg) { const d = gradientTex("#2a2f36", "#121519"); look.darkBg = { realistic: d, engineering: d }; }
+    L.bg = look.theme === "dark" ? look.darkBg : look.lightBg;
+    V.setLook?.(V.S.look);
+    V.requestDraw?.();
+  }
+}
+
+export function setColour(c, remember = false) {
+  look.colour = c === "materials" ? "materials" : "effort";
+  body.classList.toggle("va-mat", look.colour === "materials");
+  mark("colour", look.colour);
+  if (remember) store.set(KEY_COLOUR, look.colour);
+  const V = window.PX2V;
+  if (!V?.overlays) return;
+  V.overlays.setEnabled("stress", look.colour === "effort");
+  // a render with the real materials: the realistic look (the engineering look is flat colour by class)
+  if (look.colour === "materials" && V.S.look !== "realistic") V.setLook("realistic");
+}
+
+// the Inspect drawer's overlay checkbox is the same switch: follow it
+function follow() {
+  const V = window.PX2V;
+  const on = !!V?.overlays?.state?.stress?.enabled;
+  const want = on ? "effort" : "materials";
+  if (want !== look.colour) { look.colour = want; body.classList.toggle("va-mat", want === "materials"); mark("colour", want); store.set(KEY_COLOUR, want); }
+}
+
+// before the viewer is ready: the theme class at once (no light flash), the rows in More
+export function initLookUi() {
+  const pop = document.getElementById("va-more");
+  const first = pop?.querySelector(".va-pg");
+  const rows = [
+    seg("Theme", "theme", [["light", "Light", "light theme"], ["dark", "Dark", "dark theme (remembered)"]], look.theme, setTheme),
+    seg("Colour", "colour", [["effort", "Effort", "parts coloured by load / allowable (stress / allowable)"],
+      ["materials", "Materials", "effort colours off: the real CAD materials (limbs black), for a render"]], look.colour, setColour),
+  ];
+  if (pop) for (const r of rows) pop.insertBefore(r, first);
+  const t = params.get("theme") || store.get(KEY_THEME) || "light";
+  setTheme(t, false);
+  mark("colour", look.colour);
+}
+
+// after the viewer and the workstation are ready
+export function bootLook() {
+  setTheme(look.theme, false); // the 3D background, now that the viewer exists
+  const c = params.get("colour") || store.get(KEY_COLOUR) || "effort";
+  setColour(c, false);
+  document.getElementById("overlay-toggles")?.addEventListener("change", () => setTimeout(follow, 0));
+}
+
+// ------------------------------------------------------------------ ?lookcheck=1|2: what test_va_look.py reads
+// 1: switch to Dark, check the no-value cue on the effort colours, then switch to Materials and check the real
+//    materials (limbs black, every part a CAD appearance). 2 (a second visit, same browser profile, no parameter):
+//    both choices were remembered.
+export async function lookCheck(mode) {
+  const V = window.PX2V;
+  const S = V.S;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const lum = (c) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; // linear
+  const res = { mode };
+  if (mode === "2") {
+    res.dark = body.classList.contains("va-dark");
+    res.materials = look.colour === "materials" && !S.effortOn;
+    res.pass = res.dark && res.materials;
+  } else {
+    document.querySelector('#va-theme [data-theme="dark"]').click();
+    document.querySelector('#va-colour [data-colour="effort"]').click();
+    await wait(300);
+    V.setSample?.(100);
+    await wait(300);
+    res.dark = body.classList.contains("va-dark") && store.get(KEY_THEME) === "dark";
+    const bg = S.looks.bg?.realistic;
+    res.dark_bg = !!bg && bg === look.darkBg.realistic;
+    // no-value cue: every part without a value is hatched, in the 0.0 colour; every part with a value is not
+    const st = S.effort.state;
+    const rows = S.parts.map((p) => ({ node: p.node, kind: st[p.node]?.kind, colour: p.mesh.material.userData.colour, hatched: p.mesh.material.userData.hatched, h: p.mesh.material.userData.hatch?.value }));
+    const nv = rows.filter((r) => r.kind && r.kind !== "value");
+    const val = rows.filter((r) => r.kind === "value");
+    res.effort_on = S.effortOn;
+    res.n_novalue = nv.length;
+    res.n_value = val.length;
+    res.novalue_purple_hatched = nv.length > 0 && nv.every((r) => r.colour === "#440154" && r.hatched === true && r.h === 1);
+    res.value_not_hatched = val.length > 0 && val.every((r) => r.hatched === false && r.h === 0);
+    const leg = document.querySelector("#ws-contour .nosim");
+    res.legend_line = leg ? leg.textContent.trim() : null;
+    res.legend_swatch_hatched = !!leg && /repeating-linear-gradient/.test(leg.querySelector("i")?.style.background || "");
+    // materials: the effort colours off, the realistic look, each CAD part in its CAD material's appearance
+    document.querySelector('#va-colour [data-colour="materials"]').click();
+    await wait(300);
+    res.materials_on = !S.effortOn && S.look === "realistic" && store.get(KEY_COLOUR) === "materials";
+    const real = S.parts.map((p) => ({ product: p.product, key: p.mesh.material.userData.real, l: lum(p.mesh.material.color) }));
+    res.unassigned = real.filter((r) => !r.key || r.key === "unassigned").map((r) => r.product);
+    const limbs = real.filter((r) => /Limb$/.test(r.product));
+    res.limbs = limbs.map((r) => [r.key, Number(r.l.toFixed(4))]);
+    res.limbs_black = limbs.length >= 2 && limbs.every((r) => r.key === "limb" && r.l < 0.01);
+    const keyOf = (rx) => [...new Set(real.filter((r) => rx.test(r.product)).map((r) => r.key))];
+    res.keys = { cam: keyOf(/^(Mirror)?LeftCam$/), midarm: keyOf(/^PlateMidarmV2/), handle: keyOf(/^HandleLeft$/), nut: keyOf(/^NutV2$/),
+      spacer: keyOf(/LimbClampSpacer/), slider: keyOf(/Oblong Slider/), dowel: keyOf(/Dowel/), screw: keyOf(/^M\dx/) };
+    res.legend_hidden = getComputedStyle(document.getElementById("ws-contour")).display === "none";
+    res.pass = res.dark && res.dark_bg && res.effort_on && res.novalue_purple_hatched && res.value_not_hatched && !!res.legend_line &&
+      res.legend_swatch_hatched && res.materials_on && !res.unassigned.length && res.limbs_black && res.legend_hidden &&
+      res.keys.cam.join() === "al7075" && res.keys.midarm.join() === "al7075" && res.keys.handle.join() === "al6061" &&
+      res.keys.nut.join() === "toolsteel" && res.keys.spacer.join() === "pla" && res.keys.slider.join() === "iglidur" &&
+      res.keys.dowel.join() === "dowel" && res.keys.screw.join() === "screw";
+  }
+  let pre = document.getElementById("va-look-check");
+  if (!pre) { pre = document.createElement("pre"); pre.id = "va-look-check"; pre.hidden = true; body.append(pre); }
+  pre.textContent = JSON.stringify(res);
+}

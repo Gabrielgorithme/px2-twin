@@ -249,11 +249,12 @@ stress and no utilisation.
   Mode **now**: `effort.samples[i][part].u` at the sample under the cursor. Mode **peak of this shot**:
   `effort.peaks[part].u`, the largest u over the answer (loading samples and the shot's run maxima). Scale: viridis,
   11 stops over 0..1 (`EFFORT_STOPS`, linear in sRGB between them); above 1.0 one red (`OVER_LIMIT`) the scale never
-  reaches; **grey `NO_MODEL`** with a "no model" tag for a part no active row covers; **light grey `NO_VALUE`**
-  ("no value here") for a modelled part with no row valid in this phase or no driving load at this sample. Engineering
+  reaches; `NO_MODEL` ("no model" tag: no active row covers the part) and `NO_VALUE` ("no value here": no row valid
+  in this phase or no driving load at this sample) are both **the scale's 0.0 purple with a fine diagonal hatch**
+  (TWIN-UI4-B, Gabriel 12-05; grey before), the hatch telling them from a real 0.0. Engineering
   look: flat colour; realistic: the PBR material tinted. The part tree tags every part (`u 0.80`, `no model`, ...).
 - **Legend** (right panel, "Effort"): the colour bar, ticks 0 / 0.5 / 1.0, "stress / allowable", the over-limit and the
-  two grey swatches, the mode switch, and every effort part's u now (or at its peak), largest first.
+  two hatched no-value swatches and the line "hatched purple = no sim value (not a 0.0)", the mode switch, and every effort part's u now (or at its peak), largest first.
 - **Part panel** (click a part): its effort parts' rows: check, load now (or at the peak), stress / allowable = u,
   source file (source key and allowable basis on hover), tag; reference rows listed, marked as not colouring; the
   scaling note of TWIN-PLAN section 5. Row values are `effort.sample_rows[i]` (now) or, at the part's peak, the shot's

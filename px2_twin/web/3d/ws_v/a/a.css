@@ -260,3 +260,57 @@ body.va .ws-caption { left: calc(var(--lw) + var(--edge) * 2); right: calc(var(-
   body.va.va-focus .va-pair:not(:has(.va-focused)) { display: block; }
   body.va #cutaway { left: 8px; right: auto; top: 8px; white-space: normal; }
 }
+
+/* ---------------------------------------------------------------- TWIN-UI4-B: dark theme (More → Theme; remembered)
+   Engineering-software dark grey, no neon, no glow: the same structure and the same 13 px floor, the ink and panels
+   inverted, a calmer accent (#4d9de0). The 3D viewport takes a dark ramp (va_look.js). The 2D figures inside the
+   panels keep their light paper: their colours carry data and are the shared plot / section code's. */
+body.ws.va.va-dark {
+  --ink: #e3e7ec; --mut: #9aa4b0; --hair: rgba(227,231,236,.14); --pan: rgba(27,31,36,.86); --pan2: rgba(27,31,36,.96); --acc: #4d9de0;
+  --bg: #15181c; --panel: #1f2329; --panel2: #1b1f24; --line: #39414b; --line2: #2e353e; --fg: #e3e7ec; --muted: #9aa4b0;
+  --title: #23282e; --cursor: #e3e7ec;
+  background: #15181c; color: var(--ink);
+}
+body.va.va-dark .va-build select, body.va.va-dark select, body.va.va-dark input[type="search"] { background: #1f2329; color: var(--ink); border-color: var(--line); }
+body.va.va-dark .seg button.on, body.va.va-dark .va-ib.on { background: rgba(77,157,224,.18); color: #d6ebfc; box-shadow: inset 0 -2px 0 var(--acc); }
+body.va.va-dark .seg button:hover, body.va.va-dark .va-ib:hover, body.va.va-dark .tl-controls button:hover { background: rgba(77,157,224,.12); }
+body.va.va-dark .tl-controls button, body.va.va-dark #shot-bar .sb-group, body.va.va-dark .tl-controls select { background: #1f2329; color: var(--ink); border-color: var(--line); }
+body.va.va-dark .band { background: rgba(38,43,50,.92); border-color: var(--line2); color: var(--ink); }
+body.va.va-dark .band.cur { background: rgba(77,157,224,.28); color: #e9f4fd; }
+body.va.va-dark .band.empty, body.va.va-dark .nosim-seg { background: repeating-linear-gradient(45deg, #23282e, #23282e 4px, #2c323a 4px, #2c323a 8px); color: var(--muted); }
+body.va.va-dark .band.assumed { background: #3a3020; border-color: #7a6232; }
+body.va.va-dark .band.assumed small, body.va.va-dark .nosim-seg { color: #e0c27e; }
+body.va.va-dark .ev-mark { border-left-color: #8793a0; }
+body.va.va-dark .tl-track:hover .ev-mark span, body.va.va-dark .ev-mark span { background: rgba(27,31,36,.95); color: var(--ink); }
+body.va.va-dark #tl-chips button, body.va.va-dark .refs button { background: #1f2329; color: var(--ink); border-color: var(--line); }
+body.va.va-dark #tl-chips button.cur { background: rgba(77,157,224,.28); color: #e9f4fd; }
+body.va.va-dark .badge { background: #1f2329; color: var(--ink); border-color: var(--line); }
+body.va.va-dark .badge.ok, body.va.va-dark .wsst-pass { background: #1d3323; border-color: #3f7a4b; color: #a9dcb2; }
+body.va.va-dark .badge.warn, body.va.va-dark .badge.assumed, body.va.va-dark .wsst-warn, body.va.va-dark .wsprov-assumed { background: #3a3020; border-color: #7a6232; color: #ecd08f; }
+body.va.va-dark .badge.fail, body.va.va-dark .badge.nv, body.va.va-dark .wsst-fail { background: #3b2224; border-color: #8a4247; color: #f2b3b6; }
+body.va.va-dark .badge.aud { background: #23282e; }
+body.va.va-dark .floating, body.va.va-dark #force-tip, body.va.va-dark #cutaway, body.va.va-dark .ws-raw[open] { background: rgba(27,31,36,.96); color: var(--ink); border-color: var(--line); }
+body.va.va-dark #cutaway button { background: #23282e; color: var(--ink); border-color: var(--line); }
+body.va.va-dark .ov-label { background: rgba(27,31,36,.9); color: var(--ink); border-color: var(--line); }
+body.va.va-dark .ov-label.axis { background: transparent; color: #c9d0d8; }
+body.va.va-dark #load-card { background: rgba(21,24,28,.85); color: var(--ink); }
+body.va.va-dark .ws-caption .c1, body.va.va-dark .ws-caption .c2 { background: rgba(27,31,36,.95); color: var(--ink); border-color: var(--line); }
+body.va.va-dark .va-ro .ro.none .v { color: #6f7883; }
+body.va.va-dark .va-ro .ro.held .v { color: #b5bdc7; }
+body.va.va-dark #va-leaders line { stroke: #7fb8ea; opacity: .4; }
+body.va.va-dark #va-leaders circle { fill: #1b1f24; stroke: #7fb8ea; }
+body.va.va-dark #va-leaders .hot line { opacity: .9; }
+body.va.va-dark .va-p:hover { border-color: rgba(77,157,224,.45); }
+body.va.va-dark .va-p.va-focused { border-color: rgba(77,157,224,.6); }
+body.va.va-dark .va-p > .wb { background: #fff; } /* the figure paper, so a half-drawn canvas never flashes dark */
+body.va.va-dark .va-drawer, body.va.va-dark .va-pop { color: var(--ink); }
+body.va.va-dark a.link, body.va.va-dark .va-lk { color: #7fb8ea; }
+body.va.va-dark table th { color: var(--muted); }
+body.va.va-dark .va-modal tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+
+/* ---------------------------------------------------------------- TWIN-UI4-B: no sim value cue in the contour legend */
+body.va .va-contour .cx .nosim { white-space: nowrap; }
+
+/* TWIN-UI4-B: Colour = Materials (effort colours off): the load / allowable legend has nothing to explain */
+body.va.va-mat .va-contour { display: none; }
+@media (max-width: 767px) { body.va .va-contour .cx .nosim { white-space: normal; max-width: 190px; } }
