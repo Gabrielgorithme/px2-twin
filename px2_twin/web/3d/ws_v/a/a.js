@@ -10,6 +10,7 @@
 //   - More, drawers, the energy and validation panels, the timeline tray, the phone tabs
 //   - ?vacheck=1 writes a JSON self-check into #va-check (read by test_ws_v_a.py)
 import * as THREE from "three";
+import { initLookUi, bootLook, lookCheck } from "./va_look.js"; // TWIN-UI4-B: theme and effort / materials toggles
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -219,8 +220,10 @@ function tick() {
 }
 
 // ------------------------------------------------------------------ boot
+initLookUi();
 async function boot() {
   for (let k = 0; k < 1200 && !(window.PX2V?.ready && body.dataset.wsReady === "1"); k++) await new Promise((r) => setTimeout(r, 50));
+  bootLook();
   relayout();
   requestAnimationFrame(tick);
   if (params.has("focus")) {
@@ -230,6 +233,7 @@ async function boot() {
   if (params.has("tab")) setTab(params.get("tab"));
   body.dataset.vaReady = "1";
   if (params.has("vacheck")) await selfCheck();
+  if (params.has("lookcheck")) await lookCheck(params.get("lookcheck")); // TWIN-UI4-B
 }
 
 // ------------------------------------------------------------------ ?vacheck=1: what the test reads

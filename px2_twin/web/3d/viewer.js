@@ -8,9 +8,9 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/OrbitControls.js";
 import { GLTFLoader } from "three/addons/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
-import { LookManager, REALISTIC, ENGINEERING } from "./looks.js";
+import { LookManager, ENGINEERING, realAppearance } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
-import { EffortView, effortColour, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE } from "./effort.js";
+import { EffortView, effortColour, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio } from "./effort.js";
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
@@ -103,6 +103,7 @@ try {
   throw err;
 }
 renderer.setPixelRatio(Math.min(PIXEL_RATIO_CAP, window.devicePixelRatio || 1));
+setHatchPixelRatio(renderer.getPixelRatio()); // TWIN-UI4-B: the no-value hatch is ~2 css px stripes at any ratio
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 host.appendChild(renderer.domElement);
 
@@ -511,7 +512,7 @@ function select(node) {
     const p = S.byNode[S.selected].info;
     const b = p.bbox_B;
     const sz = [0, 1, 2].map((k) => (b[1][k] - b[0][k]).toFixed(2));
-    const r = REALISTIC[p.material_class] || REALISTIC.unassigned;
+    const r = realAppearance(p.product, p.material_class); // TWIN-UI4-B: the CAD material's appearance
     info.innerHTML = `
       <div class="pi-name">${p.node}</div>
       <table>
@@ -523,7 +524,7 @@ function select(node) {
         <tr><th>Material</th><td>${p.material_class}${p.sldmat_material ? ` (${p.sldmat_material})` : ""} ${provChip(p.material_provenance)}</td></tr>
         <tr><th>Look</th><td class="muted">${S.look === "engineering"
           ? `engineering: flat #${(ENGINEERING[p.material_class] ?? ENGINEERING.unassigned).toString(16).padStart(6, "0")} by material class (display choice)`
-          : r.source}</td></tr>
+          : `realistic: ${r.cad} · ${r.source}`}</td></tr>
         <tr><th>Faces</th><td>${p.faces}</td></tr>
       </table><div id="effort-panel">${effortPanel()}</div>`;
   }
@@ -563,7 +564,7 @@ function markEffortTree() {
     m.className = `efmark ${x.kind}`;
     m.textContent = x.tag;
     m.dataset.u = x.kind === "value" ? String(x.u) : "";
-    m.style.background = x.colour;
+    m.style.background = x.kind === "value" ? x.colour : NO_SIM_CSS; // TWIN-UI4-B: no value = hatched 0.0 purple
     m.style.color = x.kind === "value" && x.u > 0.45 && x.u <= 1 ? "#111" : "#fff";
     m.title = x.kind === "value" ? `${x.part} · ${x.row}` : x.kind === "none" ? `modelled (${x.parts.join(", ")}), no value here: ${x.why}` : `no model${x.group ? `: ${x.group}` : ""}`;
   });

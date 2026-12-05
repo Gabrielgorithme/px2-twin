@@ -9,7 +9,7 @@ import { TriggerSection, ARROW } from "./section.js";
 import { CarriageSection, PinSection, CamSection, LinkageSection } from "./mech.js";
 import { renderEnergy, renderMatrix } from "./panels.js";
 import { Record } from "./record.js";
-import { effortColour, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_MODEL, NO_VALUE } from "../effort.js";
+import { effortColour, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND } from "../effort.js";
 import { stringRun } from "../animate.js";
 
 const params = new URLSearchParams(location.search);
@@ -197,7 +197,7 @@ function renderContour(i) {
   const best = Object.entries(eff).filter(([, v]) => v && typeof v.u === "number").sort((a, b) => b[1].u - a[1].u)[0];
   el.innerHTML = `<div class="ct">Load / allowable (u)</div>
     <div class="cbar"><div class="cbands">${bands}</div><div class="cticks">${ticks}</div></div>
-    <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span><i class="sw" style="background:${NO_MODEL}"></i>no model</span><span><i class="sw" style="background:${NO_VALUE}"></i>no value now</span></div>
+    <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span class="nosim" title="no model, or no value at this sample: the part's tag and panel say which"><i class="sw" style="background:${NO_SIM_CSS}"></i>${NO_SIM_LEGEND}</span></div>
     <div class="cmax">${best ? `max ${fmt(best[1].u, 2)} ${best[0].replace(/_/g, " ")}${typeof best[1].held_from === "number" ? " (held)" : ""}` : "no load value at this sample"}</div>
     `;  // held line removed from the legend (Gabriel 12-04); a part's own readout still says when it is held
 }
