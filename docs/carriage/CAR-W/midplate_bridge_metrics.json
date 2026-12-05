@@ -1,0 +1,147 @@
+{
+ "task": "CAR-W",
+ "what": "    python docs/carriage/CAR-W/midplate_bridge_fe.py      # -> midplate_bridge_metrics.json",
+ "load_N": 41.0,
+ "x_cut_B": -16.0,
+ "groove_xz_mm2": 45.33,
+ "groove_bounds_B": [
+  -16.0,
+  14.71,
+  -0.97,
+  23.0
+ ],
+ "levels": {
+  "0.8": {
+   "as drawn": {
+    "n_tets": 38610,
+    "n_dof": 175644,
+    "vm_bridge_peak_MPa": 261.6,
+    "at": [
+     1.55,
+     12.91,
+     3.4
+    ],
+    "strip_cut_face_dz_um": 177.291,
+    "removed_tets": 0
+   },
+   "A (tooth |y| 3.9-5.9, cut from the inner face)": {
+    "n_tets": 33248,
+    "n_dof": 154053,
+    "vm_bridge_peak_MPa": 704.5,
+    "at": [
+     -3.02,
+     14.98,
+     2.8
+    ],
+    "strip_cut_face_dz_um": 267.831,
+    "removed_tets": 5362
+   },
+   "A15 (tooth |y| 3.9-5.4, cut from the inner face)": {
+    "n_tets": 34525,
+    "n_dof": 159483,
+    "vm_bridge_peak_MPa": 532.7,
+    "at": [
+     -1.43,
+     16.4,
+     2.0
+    ],
+    "strip_cut_face_dz_um": 219.346,
+    "removed_tets": 4085
+   },
+   "C (tooth |y| 6.2-7.2, cut from the outer face)": {
+    "n_tets": 35546,
+    "n_dof": 163278,
+    "vm_bridge_peak_MPa": 338.6,
+    "at": [
+     -2.96,
+     14.73,
+     2.4
+    ],
+    "strip_cut_face_dz_um": 198.272,
+    "removed_tets": 3064
+   }
+  },
+  "0.55": {
+   "as drawn": {
+    "n_tets": 96630,
+    "n_dof": 426762,
+    "vm_bridge_peak_MPa": 275.1,
+    "at": [
+     -0.34,
+     12.09,
+     0.4
+    ],
+    "strip_cut_face_dz_um": 204.097,
+    "removed_tets": 0
+   },
+   "A (tooth |y| 3.9-5.9, cut from the inner face)": {
+    "n_tets": 81769,
+    "n_dof": 367374,
+    "vm_bridge_peak_MPa": 738.4,
+    "at": [
+     -3.05,
+     14.82,
+     2.8
+    ],
+    "strip_cut_face_dz_um": 297.842,
+    "removed_tets": 14861
+   },
+   "A15 (tooth |y| 3.9-5.4, cut from the inner face)": {
+    "n_tets": 85307,
+    "n_dof": 382257,
+    "vm_bridge_peak_MPa": 598.1,
+    "at": [
+     -2.8,
+     14.94,
+     2.0
+    ],
+    "strip_cut_face_dz_um": 246.81,
+    "removed_tets": 11323
+   },
+   "C (tooth |y| 6.2-7.2, cut from the outer face)": {
+    "n_tets": 88138,
+    "n_dof": 392790,
+    "vm_bridge_peak_MPa": 376.6,
+    "at": [
+     -0.98,
+     16.1,
+     2.4
+    ],
+    "strip_cut_face_dz_um": 224.792,
+    "removed_tets": 8492
+   }
+  }
+ },
+ "summary": {
+  "as drawn": {
+   "vm_peak_MPa": 275.1,
+   "ratio_to_as_drawn": 1.0,
+   "SF_on_240": 0.9,
+   "strip_end_dz_um": 204.097
+  },
+  "A (tooth |y| 3.9-5.9, cut from the inner face)": {
+   "vm_peak_MPa": 738.4,
+   "ratio_to_as_drawn": 2.68,
+   "SF_on_240": 0.3,
+   "strip_end_dz_um": 297.842
+  },
+  "A15 (tooth |y| 3.9-5.4, cut from the inner face)": {
+   "vm_peak_MPa": 598.1,
+   "ratio_to_as_drawn": 2.17,
+   "SF_on_240": 0.4,
+   "strip_end_dz_um": 246.81
+  },
+  "C (tooth |y| 6.2-7.2, cut from the outer face)": {
+   "vm_peak_MPa": 376.6,
+   "ratio_to_as_drawn": 1.37,
+   "SF_on_240": 0.6,
+   "strip_end_dz_um": 224.792
+  }
+ },
+ "labels": {
+  "stress": "simulated (linear-elastic TET10)",
+  "load": "simulated N1 with assumed split and support",
+  "material": "assumed",
+  "geometry": "CAD (mesh) + design groove"
+ }
+}

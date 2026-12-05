@@ -1,0 +1,412 @@
+{
+ "task": "CAR-W",
+ "labels": {
+  "geometry": "CAD (mesh) and design",
+  "loads": "simulated (car_w_metrics.json)",
+  "fastener data, friction, bearing allowable": "assumed"
+ },
+ "band_at_CAD_hole_C": {
+  "x": 5.636,
+  "window_ceiling_z": 21.2,
+  "top_edge_z": 26.89
+ },
+ "spacer_C": {
+  "area_mm2": 28.38,
+  "bounds": [
+   2.146,
+   21.397,
+   9.248,
+   26.884
+  ],
+  "CAD_hole": [
+   5.589,
+   23.552,
+   2.988
+  ]
+ },
+ "options_fit": {
+  "M3x20 countersunk as CAD (countersink d 6.0 at the outer face, 1.5 deep)": {
+   "hole_C": [
+    5.6361,
+    24.0
+   ],
+   "wall_lane_at_face_mm": -0.2,
+   "wall_lane_d3.2_mm": 1.2,
+   "verdict": "breaks into the string window and through the top edge; the 90 deg cone pushes outward on knife edges"
+  },
+  "M3 cap or low head (d 5.5) in a counterbore d 5.8": {
+   "best_wall_mm": -0.06,
+   "verdict": "no wall: the band (5.69) is narrower than the counterbore"
+  },
+  "M3 low head DIN 7984 (d 5.5, k 2.0) standing on the outer face": {
+   "sweep_hits_by_abs_y": {
+    "10.02": [
+     [
+      "IgliCoating#1",
+      0.062,
+      0.0
+     ]
+    ],
+    "10.1": [
+     [
+      "IgliCoating#1",
+      0.062,
+      0.0
+     ]
+    ],
+    "10.2": [
+     [
+      "IgliCoating#1",
+      0.062,
+      0.0
+     ]
+    ],
+    "10.3": [
+     [
+      "IgliCoating#1",
+      0.062,
+      0.0
+     ]
+    ],
+    "10.4": [
+     [
+      "IgliCoating#1",
+      0.062,
+      0.0
+     ]
+    ],
+    "10.5": [
+     [
+      "IgliCoating#1",
+      0.062,
+      0.0
+     ],
+     [
+      "SliderBody_OutPlateV2#1",
+      0.0,
+      72.52
+     ]
+    ],
+    "10.6": [
+     [
+      "SliderBody_OutPlateV2#1",
+      0.0,
+      72.52
+     ],
+     [
+      "MirrorSliderBody_OutPlateV2#1",
+      0.0,
+      72.52
+     ]
+    ],
+    "11.0": [
+     [
+      "SliderBody_OutPlateV2#1",
+      0.0,
+      72.52
+     ],
+     [
+      "MirrorSliderBody_OutPlateV2#1",
+      0.0,
+      72.52
+     ]
+    ],
+    "12.0": [
+     [
+      "SliderBody_OutPlateV2#1",
+      0.0,
+      72.52
+     ],
+     [
+      "MirrorSliderBody_OutPlateV2#1",
+      0.0,
+      72.52
+     ]
+    ]
+   },
+   "verdict": "the plate's outer face runs 0.0-0.1 mm from IgliCoating and about 0.5 from OutPlateV2 in the stow swing: a head standing 2.0 proud cuts both (no room for any proud head)"
+  },
+  "M2.5 countersunk ISO 14581 (d 4.7, countersink d 5.0)": {
+   "wall_at_face_mm": 0.345,
+   "verdict": "0.35 at the face, and the cone's wedge load (radial = axial for 90 deg) bends those edges: rejected"
+  },
+  "CHOSEN: M2.5 ISO 4762 12.9 in a counterbore d 4.8 x 2.6": {
+   "hole_C": [
+    6.0,
+    24.0
+   ],
+   "lane_layer_|y|8.1-10_counterbore_wall_mm": 0.4,
+   "head_layer_|y|7.4-8.1_counterbore_wall_mm": 0.334,
+   "head_floor_bearing_ring_d4.18_to_head_edge_mm": 0.644,
+   "head_layer_|y|3.9-7.4_hole_d2.7_wall_mm": 1.384,
+   "spacer_hole_d2.7_wall_mm": 1.167,
+   "spacer_bearing_ring_d4.18_inside_spacer_mm": 0.427,
+   "screw_head_top_|y|": 9.9,
+   "thread_engagement_mm": 4.7,
+   "screw_tip_|y|": 8.6
+  }
+ },
+ "x_scan_z24.045": [
+  {
+   "x_C": 5.6,
+   "wall_lane": 0.4,
+   "wall_head_slice": 0.4,
+   "floor_ring_to_head_edge": 0.71,
+   "spacer_hole_wall": 1.25,
+   "preload_needed_E40_N": 1709.0,
+   "preload_needed_600N_N": 2509.0,
+   "eccentricity_over_kern": -0.126
+  },
+  {
+   "x_C": 5.7,
+   "wall_lane": 0.4,
+   "wall_head_slice": 0.4,
+   "floor_ring_to_head_edge": 0.71,
+   "spacer_hole_wall": 1.244,
+   "preload_needed_E40_N": 1495.0,
+   "preload_needed_600N_N": 2195.0,
+   "eccentricity_over_kern": 0.005
+  },
+  {
+   "x_C": 5.8,
+   "wall_lane": 0.4,
+   "wall_head_slice": 0.4,
+   "floor_ring_to_head_edge": 0.71,
+   "spacer_hole_wall": 1.221,
+   "preload_needed_E40_N": 1330.0,
+   "preload_needed_600N_N": 1953.0,
+   "eccentricity_over_kern": 0.135
+  },
+  {
+   "x_C": 5.9,
+   "wall_lane": 0.4,
+   "wall_head_slice": 0.4,
+   "floor_ring_to_head_edge": 0.71,
+   "spacer_hole_wall": 1.199,
+   "preload_needed_E40_N": 1200.0,
+   "preload_needed_600N_N": 1762.0,
+   "eccentricity_over_kern": 0.263
+  },
+  {
+   "x_C": 6.0,
+   "wall_lane": 0.4,
+   "wall_head_slice": 0.334,
+   "floor_ring_to_head_edge": 0.644,
+   "spacer_hole_wall": 1.167,
+   "preload_needed_E40_N": 1094.0,
+   "preload_needed_600N_N": 1606.0,
+   "eccentricity_over_kern": 0.391
+  },
+  {
+   "x_C": 6.1,
+   "wall_lane": 0.4,
+   "wall_head_slice": 0.24,
+   "floor_ring_to_head_edge": 0.55,
+   "spacer_hole_wall": 1.134,
+   "preload_needed_E40_N": 1006.0,
+   "preload_needed_600N_N": 1477.0,
+   "eccentricity_over_kern": 0.519
+  },
+  {
+   "x_C": 6.2,
+   "wall_lane": 0.4,
+   "wall_head_slice": 0.147,
+   "floor_ring_to_head_edge": 0.457,
+   "spacer_hole_wall": 1.101,
+   "preload_needed_E40_N": 932.0,
+   "preload_needed_600N_N": 1369.0,
+   "eccentricity_over_kern": 0.649
+  },
+  {
+   "x_C": 6.3,
+   "wall_lane": 0.4,
+   "wall_head_slice": 0.054,
+   "floor_ring_to_head_edge": 0.364,
+   "spacer_hole_wall": 1.068,
+   "preload_needed_E40_N": 869.0,
+   "preload_needed_600N_N": 1276.0,
+   "eccentricity_over_kern": 0.78
+  },
+  {
+   "x_C": 6.4,
+   "wall_lane": 0.4,
+   "wall_head_slice": -0.04,
+   "floor_ring_to_head_edge": 0.27,
+   "spacer_hole_wall": 0.999,
+   "preload_needed_E40_N": 815.0,
+   "preload_needed_600N_N": 1197.0,
+   "eccentricity_over_kern": 0.914
+  },
+  {
+   "x_C": 6.5,
+   "wall_lane": 0.4,
+   "wall_head_slice": -0.133,
+   "floor_ring_to_head_edge": 0.177,
+   "spacer_hole_wall": 0.906,
+   "preload_needed_E40_N": 768.0,
+   "preload_needed_600N_N": 1127.0,
+   "eccentricity_over_kern": 1.051
+  },
+  {
+   "x_C": 6.6,
+   "wall_lane": 0.4,
+   "wall_head_slice": -0.226,
+   "floor_ring_to_head_edge": 0.084,
+   "spacer_hole_wall": 0.813,
+   "preload_needed_E40_N": 726.0,
+   "preload_needed_600N_N": 1067.0,
+   "eccentricity_over_kern": 1.193
+  }
+ ],
+ "joint": {
+  "torque_N_m": 0.57,
+  "friction_range": [
+   0.1,
+   0.14
+  ],
+  "head_bearing_area_mm2": 6.18,
+  "preload_N": {
+   "min (mu 0.14)": 1123.0,
+   "max (mu 0.10)": 1490.0,
+   "nominal (T = 0.2 d F)": 1140.0,
+   "dry thread (mu 0.16), for reference": 1000.0
+  },
+  "screw_vm_at_tightening_max_MPa": 529.0,
+  "screw_vm_over_Rp": 0.48,
+  "head_bearing_at_max_preload_MPa": 241.3,
+  "bearing_allowable_MPa": 250.0,
+  "thread_strip_capacity_N": 5845.0,
+  "spacer_compression_at_max_preload_MPa": 65.8,
+  "cases": {
+   "E40 rear stop (nominal peak)": {
+    "Fx_N": 204.3,
+    "Fy_N": 142.9,
+    "no_gap": {
+     "A_mm2": 22.66,
+     "xc": 5.619,
+     "I_mm4": 76.6,
+     "front_x": 9.25,
+     "preload_needed_N": 1094.0,
+     "rear_edge_closed_under_preload": true,
+     "eccentricity_over_kern": 0.391
+    },
+    "margin_min_preload_over_needed": 1.03,
+    "margin_if_dry_mu_0.16": 0.91,
+    "mu 0.10 (max preload)": {
+     "preload_N": 1490.0,
+     "interface_closed": true,
+     "screw_force_N": 1536.0,
+     "screw_force_basis": "F_V + n Phi F_A (closed)",
+     "screw_sigma_over_Rp": 0.41,
+     "head_bearing_MPa": 248.8
+    },
+    "mu 0.14 (min preload)": {
+     "preload_N": 1123.0,
+     "interface_closed": true,
+     "screw_force_N": 1170.0,
+     "screw_force_basis": "F_V + n Phi F_A (closed)",
+     "screw_sigma_over_Rp": 0.31,
+     "head_bearing_MPa": 189.4
+    }
+   },
+   "600 N on the hooks (overload, STR-09/STR-16 reading)": {
+    "Fx_N": 300.0,
+    "Fy_N": 209.8,
+    "no_gap": {
+     "A_mm2": 22.66,
+     "xc": 5.619,
+     "I_mm4": 76.6,
+     "front_x": 9.25,
+     "preload_needed_N": 1606.0,
+     "rear_edge_closed_under_preload": true,
+     "eccentricity_over_kern": 0.391
+    },
+    "margin_min_preload_over_needed": 0.7,
+    "margin_if_dry_mu_0.16": 0.62,
+    "mu 0.10 (max preload)": {
+     "preload_N": 1490.0,
+     "interface_closed": false,
+     "screw_force_N": 1947.0,
+     "screw_force_basis": "upper bound F_V + F_A (fully open)",
+     "screw_sigma_over_Rp": 0.52,
+     "head_bearing_MPa": 315.3
+    },
+    "mu 0.14 (min preload)": {
+     "preload_N": 1123.0,
+     "interface_closed": false,
+     "screw_force_N": 1580.0,
+     "screw_force_basis": "upper bound F_V + F_A (fully open)",
+     "screw_sigma_over_Rp": 0.42,
+     "head_bearing_MPa": 255.9
+    }
+   }
+  },
+  "CAD_M3_position_for_comparison": {
+   "E40 rear stop (nominal peak)": 1498.0,
+   "600 N on the hooks (overload, STR-09/STR-16 reading)": 2200.0
+  },
+  "first_pass_rectangle_estimate": {
+   "E40 rear stop (nominal peak)": 1186.0,
+   "600 N on the hooks (overload, STR-09/STR-16 reading)": 1741.0
+  }
+ },
+ "section_through_counterbore": {
+  "x_C": 6.0,
+  "area_mm2": 12.73,
+  "z_centroid": 24.112,
+  "I_mm4": 63.4,
+  "cases": {
+   "E40 rear stop (nominal peak)": {
+    "N_N": 204.3,
+    "M_Nmm": 965.0,
+    "sigma_nominal_MPa": 60.3
+   },
+   "600 N on the hooks (overload, STR-09/STR-16 reading)": {
+    "N_N": 300.0,
+    "M_Nmm": 1417.0,
+    "sigma_nominal_MPa": 88.6
+   }
+  },
+  "for_comparison": {
+   "lane_only_with_CAD_hole_area_mm2 (lane FE model)": 5.11,
+   "chord_at_post_nominal_MPa (S3, E40)": 111.7
+  },
+  "head_to_lane_front_patch": {
+   "x_range": [
+    8.4,
+    9.45
+   ],
+   "area_mm2": 2.6,
+   "cases": {
+    "E40 rear stop (nominal peak)": {
+     "tau_mean_MPa": 78.4,
+     "tau_x2_peak_MPa": 156.9,
+     "SF_on_shear_yield_0.58Sy": 1.68
+    },
+    "600 N on the hooks (overload, STR-09/STR-16 reading)": {
+     "tau_mean_MPa": 115.2,
+     "tau_x2_peak_MPa": 230.4,
+     "SF_on_shear_yield_0.58Sy": 1.15
+    }
+   },
+   "note": "peak taken as 2 x mean (assumed); the first pass spread the same force over x -4.2..9.45"
+  }
+ },
+ "chosen": {
+  "screw": "M2.5x16 ISO 4762 socket head cap screw, class 12.9, black oxide, thread and head oiled",
+  "hole_C": [
+   6.0,
+   24.0
+  ],
+  "cbore_d": 4.8,
+  "cbore_depth": 2.6,
+  "clear_d": 2.7,
+  "tap": "M2.5 through PlateSliderV3 (tap drill 2.05)",
+  "torque_Nmm": 570.0,
+  "mu": [
+   0.1,
+   0.14
+  ],
+  "phi_n": 0.15
+ }
+}

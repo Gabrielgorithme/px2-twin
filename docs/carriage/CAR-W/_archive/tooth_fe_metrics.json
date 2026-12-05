@@ -1,0 +1,72 @@
+{
+ "task": "CAR-W",
+ "model": "    python docs/carriage/CAR-W/tooth_fe.py      # -> tooth_fe_metrics.json",
+ "Tp_N_E40": 217.5,
+ "Fx_N": 204.3,
+ "Fy_N": 142.9,
+ "levels": {
+  "0.5": {
+   "n_tets": 13385,
+   "n_rear_faces": 99,
+   "vm_peak_MPa": 883.6,
+   "vm_at": [
+    -0.11,
+    21.0,
+    6.0
+   ],
+   "p1_peak_MPa": 868.6,
+   "p1_at": [
+    -0.11,
+    21.0,
+    6.0
+   ],
+   "vm_patch_max_MPa": 247.6,
+   "tooth_dx_um": 16.15,
+   "peak_rss_GB": 1.07
+  },
+  "0.35": {
+   "n_tets": 24758,
+   "n_rear_faces": 175,
+   "vm_peak_MPa": 523.0,
+   "vm_at": [
+    -0.06,
+    21.0,
+    6.0
+   ],
+   "p1_peak_MPa": 593.3,
+   "p1_at": [
+    -0.06,
+    21.0,
+    6.0
+   ],
+   "vm_patch_max_MPa": 458.7,
+   "tooth_dx_um": 15.41,
+   "peak_rss_GB": 2.03
+  }
+ },
+ "summary": {
+  "E40_rear_stop": {
+   "vm_MPa": 523.0,
+   "p1_MPa": 593.3,
+   "at_C_y": [
+    -0.06,
+    21.0,
+    6.0
+   ],
+   "SF_static_on_455": 0.87,
+   "fatigue_1e5_R0_machined_SF_SWT": 0.511
+  },
+  "600N_hooks": {
+   "vm_MPa": 767.9,
+   "SF_static_on_455": 0.59
+  },
+  "mesh_change_pct": -40.8,
+  "tooth_deflection_um": 15.41
+ },
+ "labels": {
+  "stress": "simulated (linear-elastic TET10)",
+  "load": "simulated Tp; E 40 scaling, 600 N, contact band assumed",
+  "material": "assumed",
+  "geometry": "design"
+ }
+}
