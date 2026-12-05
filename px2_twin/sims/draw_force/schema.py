@@ -32,6 +32,7 @@ class DrawPoint(BaseModel):
     strain_total_pct: float | None = None  # max over s of |M| t/2/(EI) + |N|/(EA), E-free
     # STR-09 rework: y of the centre of the string's kink arc at this point, i.e. what holds the string
     kink_y_B: float | None = None
+    kink_r_mm: float | None = None  # STR-SEAT: radius of that kink arc (string centreline)
 
 
 class BraceState(BaseModel):
@@ -95,3 +96,7 @@ class DrawForceOutput(BaseModel):
     hook_points: list[DrawPoint] = []
     hook_note: str = ""
     hook_kink_y_B: float | None = None
+    # STR-SEAT (px2_twin.core.string_seat): arc radius of the string centreline at the holder of `points` and of the
+    # hook-held lists (hook_points, overtravel_points). None in outputs from before STR-SEAT (= hook_pin_r_mm).
+    kink_r_mm: float | None = None
+    overtravel_kink_r_mm: float | None = None

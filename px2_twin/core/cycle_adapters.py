@@ -37,6 +37,7 @@ from px2_twin.core.cycle import (
     provenance_of,
 )
 from px2_twin.core.schema import CadSnapshot, DesignSpec
+from px2_twin.core.string_seat import Seat, seat, seat_for
 
 # ---------------------------------------------------------------------------
 # Interpolation on native tracks
@@ -117,6 +118,8 @@ class DrawForceTracks:
     full_draw_string_x_B: float
     cam_primary_local_xy: list[list[float]]
     cam_secondary_local_xy: list[list[float]]
+    kink_y_B: float | None = None  # STR-SEAT: where `points` bend (their holder), for the string-shape note
+    kink_r_mm: float | None = None
 
 
 def adapt_draw_force(df: dict[str, Any]) -> DrawForceTracks:
@@ -143,6 +146,7 @@ def adapt_draw_force(df: dict[str, Any]) -> DrawForceTracks:
         full_draw_string_x_B=float(min(r["string_x_B"] for r in rows)),
         cam_primary_local_xy=df.get("cam_primary_local_xy", []),
         cam_secondary_local_xy=df.get("cam_secondary_local_xy", []),
+        kink_y_B=df.get("kink_y_B"), kink_r_mm=df.get("kink_r_mm"),
     )
 
 
@@ -995,6 +999,11 @@ class CycleModel:
                 s.missing.append(Missing(item="bolt", reason="no bolt model yet", owner="BAL-03/BAL-05"))
         spv = _pv(st.string_basis)
         row = st.cs_row
+        # STR-SEAT: what holds the string in this sample (px2_twin.core.string_seat), its width and kink
+        seat = (seat_for(m.phase, st.holder)
+                if self._on_seats() and st.string is not None and st.shot is None else None)
+        if self._on_seats():
+            self._seat_channel(s, seat, st.string_src or "none", spv)
         if st.string is not None:
             sx, sz = float(st.string[0]), float(st.string[1])
             S["string_x_B"] = Scalar(value=sx, unit="mm", source=st.string_src, **spv)
@@ -1020,7 +1029,7 @@ class CycleModel:
                                "string (basis held, provenance assumed); nothing holds the nock. BAL-03 replaces this")
             if sh is None:
                 dr = self._draw_state(s, sx, sz, holder, draw_basis,
-                                      hooks_from_draw_force=row is None and st.hooks_placed)
+                                      hooks_from_draw_force=row is None and st.hooks_placed, seat=seat)
             if dr is not None and hooked:
                 hook.normal_force_N = float(dr["hook_N"])
                 hook.normal_B = (1.0, 0.0, 0.0)  # force on the carriage (bodies[0]): the string pulls it forward
@@ -1092,6 +1101,34 @@ class CycleModel:
             self._slider_contacts(s, float(row["xR_B"]))
         return s
 
+    def _on_seats(self) -> bool:
+        """STR-SEAT: True when this build's draw_force `points` were solved on the nut seat of
+        px2_twin.core.string_seat (a build definition with a ``string_seat`` entry, e.g. p2_pick). The engine's frozen
+        presets keep their legacy holders (STR-SEAT decision 2), so their samples keep the legacy hook-pin drawing and
+        carry no seat channel: a seat there would claim a geometry their sims did not use."""
+        ky, kr = self.df.kink_y_B, self.df.kink_r_mm
+        if ky is None or kr is None:
+            return False
+        nk = seat("nut").kink
+        return abs(float(ky) - nk[0]) < 1e-9 and abs(float(kr) - nk[1]) < 1e-9
+
+    def _seat_channel(self, s: CycleSample, seat: Seat | None, src: str, spv: dict[str, str]) -> None:
+        """STR-SEAT: the per-sample seat channel. string_seat is "sliders", "nut" or None (brace, free, shot)."""
+        S = s.scalars
+        what = ("px2_twin.core.string_seat.seat_for(phase, holder): sliders while the carriage holds the string, the "
+                f"nut once latch_contact hands it over; holder from {src}")
+        # basis derived: the adapter decides it from the sim's holder through the seat function (no sim outputs it)
+        S["string_seat"] = Scalar(value=None if seat is None else seat.name, source=what,
+                                  **_pv("derived", spv["provenance"]))
+        if seat is None:
+            return
+        geo = {"basis": "derived", "provenance": "assumed"}
+        g = f"string_seat {seat.name}: {seat.source}"
+        S["string_seat_width_mm"] = Scalar(value=seat.width_mm, unit="mm", source=g, **geo)
+        S["string_seat_edge_y_B"] = Scalar(value=seat.edge_y_B, unit="mm", source=g, **geo)
+        S["string_seat_kink_y_B"] = Scalar(value=seat.kink_y_B, unit="mm", source=g, **geo)
+        S["string_seat_kink_r_mm"] = Scalar(value=seat.kink_r_mm, unit="mm", source=g, **geo)
+
     def _slider_contacts(self, s: CycleSample, x_r: float) -> None:
         """SLIDE-CHK: the 8 slider flanks at rear-pin x x_r (slider_beam per_slider on carriage_statics `points`)."""
         pt = self.ps
@@ -1108,8 +1145,11 @@ class CycleModel:
                 pv_MPa_mps=pm * pt.speed_mps, wall="upper" if net >= 0.0 else "lower", net_N=net, source=pt.source))
 
     def _draw_state(self, s: CycleSample, sx: float, sz: float, holder: str | None, basis: str = "sim",
-                    hooks_from_draw_force: bool = True) -> dict[str, Any] | None:
-        """Cams, limb tips, limbs, string legs and draw forces from draw_force at string position sx."""
+                    hooks_from_draw_force: bool = True, seat: Seat | None = None) -> dict[str, Any] | None:
+        """Cams, limb tips, limbs, string legs and draw forces from draw_force at string position sx.
+
+        STR-SEAT: the string is drawn on the seat's kink arc (`seat`, px2_twin.core.string_seat). The values stay those
+        of draw_force `points` at this string x, as before (see the shape's note)."""
         df, cad, dsg = self.df, self.cad, self.design
         tr = df.by_string
         S, P, Sh = s.scalars, s.poses, s.shapes
@@ -1174,7 +1214,27 @@ class CycleModel:
         # Primary string in two halves from the nock centre (y = 0) to each cam tangent point. The left
         # half is draw_force's; the right half is its mirror. Polylines built here from sim points.
         up = r.get("u_primary")
-        if holder == "carriage" and up is not None:
+        if seat is not None and holder in ("carriage", "nut") and up is not None:
+            # STR-SEAT: the served cord's centreline on its seat (px2_twin.core.string_seat): centre run at x = string
+            # x out to the seat's kink, an arc of the seat's kink radius about (string x + r, +-kink y) round the
+            # edge where the cord leaves the sliders or the nut, then the leg to the cam tangent point (the sim's
+            # u_primary and tangent point of `points` at this string x).
+            ky, kr = float(seat.kink_y_B), float(seat.kink_r_mm)
+            un = math.hypot(up[0], up[1]) or 1.0
+            a_end = math.atan2(-up[0] / un, up[1] / un)  # direction arc centre -> tangent point (u[1], -u[0])
+            arc = []
+            n_arc = 6
+            for i in range(n_arc + 1):
+                a = math.pi + (a_end - math.pi) * i / n_arc
+                arc.append((sx + kr + kr * math.cos(a), ky + kr * math.sin(a)))
+            half = [*arc, (ptx, pty)]
+            snote = (f"on the {seat.name} seat (string_seat: edge |y| {seat.edge_y_B:g}, {seat.width_mm:g} mm wide; "
+                     f"centreline arc r {kr:g} about y {ky:g}, served cord): centre run, {n_arc}-step arc, straight legs "
+                     f"to the cam tangent points; cam wrap not drawn. Legs and values: draw_force `points`, solved with "
+                     f"the string bent at y {df.kink_y_B} (arc r {df.kink_r_mm if df.kink_r_mm is not None else pin_r}); "
+                     "on the sliders the hook-held values are draw_force hook_points / overtravel_points (not shown "
+                     "per sample)")
+        elif holder == "carriage" and up is not None:
             # draw_force's model: centre run at x = string x between the two hook pins, then an arc on
             # each pin (centre (string x + r, +-pin_y), radius r) up to the tangent point of the leg.
             un = math.hypot(up[0], up[1]) or 1.0

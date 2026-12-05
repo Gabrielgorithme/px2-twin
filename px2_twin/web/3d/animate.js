@@ -545,7 +545,7 @@ export class Animator {
       tb.basis = tb.held ? "held" : got.shape.basis;
       if (tb.held) held.push(tb.sid);
       else if (!isSim(tb.basis)) notSim.push(`${tb.sid} (${tb.basis})`);
-      this.drawTube(tb, pts);
+      this.drawTube(tb, pts, this.payload.samples[got.from]);
     }
     this.state = { idx: i, held, notSim, cadPose };
     return this.state;
@@ -622,7 +622,22 @@ export class Animator {
     }
   }
 
-  drawTube(tb, pts) {
+  // STR-SEAT: `sample` is the cycle sample the shape comes from. Its seat channel (string_seat: "sliders" while the
+  // carriage holds the string, "nut" once latched, null at brace / free / in the shot; string_seat_width_mm and the
+  // kink of the served cord's centreline) is kept on the primary string's tube. The shape itself is already drawn on
+  // that seat (core/cycle_adapters.py: centre run, arc round the plates' outer edges or the nut's roll-out, legs).
+  drawTube(tb, pts, sample = null) {
+    const sc = sample?.scalars || {};
+    const seat = tb.role === "string_primary" ? sc.string_seat?.value ?? null : null;
+    tb.seat = seat ? {
+      name: seat,
+      width_mm: sc.string_seat_width_mm?.value ?? null,
+      edge_y_B: sc.string_seat_edge_y_B?.value ?? null,
+      kink_y_B: sc.string_seat_kink_y_B?.value ?? null,
+      kink_r_mm: sc.string_seat_kink_r_mm?.value ?? null,
+      held: sample ? tb.held : false,
+    } : null;
+    tb.mesh.userData.seat = tb.seat;
     const n = pts.length;
     if (n < 2) {
       tb.mesh.visible = tb.line.visible = false;

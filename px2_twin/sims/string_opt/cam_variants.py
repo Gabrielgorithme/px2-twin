@@ -322,19 +322,22 @@ def _u_prim(st):  # BraceState has no u_primary: direction from the leaving poin
     return p / np.linalg.norm(p)
 
 
-def hand_on_hooks(d: DesignSpec, cad: CadSnapshot, polys, ky: float, length_kink_y: float | None = LENGTH_KINK_Y) -> dict:
+def hand_on_hooks(d: DesignSpec, cad: CadSnapshot, polys, ky: float, length_kink_y: float | None = LENGTH_KINK_Y,
+                  kink_r: float | None = None) -> dict:
     """Hand force at the grip over the whole cocking travel with the string on the hook plates, bent at y `ky`.
 
     The same string (length measured on the CAD path, LENGTH_KINK_Y) solved with the whole draw and the
     over-travel on the hooks (draw_force solve_at_string_x with kink_y), then carriage_statics: its own run over
     brace -> full draw, and its point solver (`_solve_point`) from full draw to the rear stop (rear pin
     carriage.rear_stop_x_B, seat carriage.hx) on draw_force's over-travel. This is STR-12's hook-held hand force
-    (branch task/STR-12, not merged) computed with main's carriage_statics; both lists are on one holder."""
+    (branch task/STR-12, not merged) computed with main's carriage_statics; both lists are on one holder. kink_r
+    (STR-SEAT): the arc radius of the string centreline at the hooks (None = hook_pin_r_mm, as before)."""
     from px2_twin.sims.carriage_statics.sim import SIM as CARRIAGE_SIM
     from px2_twin.sims.carriage_statics.sim import _solve_point
 
     try:
-        out, _ = DRAW_SIM.solve_at_string_x(d, cad, [], kink_y=ky, length_kink_y=length_kink_y, cam_polylines=polys)
+        out, _ = DRAW_SIM.solve_at_string_x(d, cad, [], kink_y=ky, length_kink_y=length_kink_y, cam_polylines=polys,
+                                            kink_r=kink_r)
         cs, _ = CARRIAGE_SIM.run(d, cad, {"draw_force": out})
     except Exception as exc:
         return dict(ok=False, error=str(exc)[:200])

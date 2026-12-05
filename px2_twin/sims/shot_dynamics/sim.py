@@ -239,7 +239,7 @@ class ShotDynamicsSim(SimModule):
     name = "shot_dynamics"
     label = "Shot dynamics, time domain (0D + timeline)"
     plane = "XY"
-    version = "1.2.1"  # TWIN-CHK: additive timeline field v_nock_mps (the model's own history column); nothing computed changes. 1.2.0 TWIN-5: additive timeline fields (load directions, tangent points, limb strain) and dry_fire_timeline; nothing computed changes. 1.1.0 TWIN-1: optional cam_polylines argument (a proposed cam, e.g. STR-03's cam D), passed to its own draw_force solves (family and nut probe); default None unchanged. 1.0.0 BAL-03
+    version = "1.3.0"  # STR-SEAT: optional nut_kink_r (the nut seat's arc radius) for the nut-held energy probe; default None unchanged. 1.2.1 TWIN-CHK: additive timeline field v_nock_mps (the model's own history column); nothing computed changes. 1.2.0 TWIN-5: additive timeline fields (load directions, tangent points, limb strain) and dry_fire_timeline; nothing computed changes. 1.1.0 TWIN-1: optional cam_polylines argument (a proposed cam, e.g. STR-03's cam D), passed to its own draw_force solves (family and nut probe); default None unchanged. 1.0.0 BAL-03
     requires = ["draw_force", "latch_contact", "shot_energy"]
     design_sections = ("limbs_strings", "solver", "latch")
     # CORE-03: the engine passes this package's calibration items (BAL-01 mass items, the shape
@@ -250,6 +250,7 @@ class ShotDynamicsSim(SimModule):
     def run(self, design: DesignSpec, cad: CadSnapshot, upstream: dict, calibration: dict | None = None,
             nock_kink_y: float | None = None, length_kink_y: float | None = None, bolts_gr: tuple = BOLTS_GR,
             ea_n: float = EA_NOMINAL_N, dt_us: float = DT_US_NOMINAL, nut_kink: float | None = None,
+            nut_kink_r: float | None = None,
             e_shot_j: float | None = None, cam_polylines=None) -> tuple[ShotDynamicsOutput, list[CheckResult]]:
         """cam_polylines (TWIN-1): other cam pitch curves, as draw_force.solve_at_string_x takes them, used by this
         sim's own draw_force solves (the nock-path family and the nut-held probe) and as the family's primary track,
@@ -280,6 +281,8 @@ class ShotDynamicsSim(SimModule):
             nut_ky, nut_src = nut_kink_y(design)
         else:
             nut_ky, nut_src = float(nut_kink), "given by the caller"
+        if nut_kink_r is not None:  # STR-SEAT: the nut seat's arc radius (px2_twin.core.string_seat)
+            nut_src += f"; kink arc radius {float(nut_kink_r):.4f} (string_seat nut: R0.5 roll-out + served offset)"
         e_shot, basis, nut_held = None, "", False
         if e_shot_j is not None:
             e_shot, basis = float(e_shot_j), "given by the caller"
@@ -287,7 +290,7 @@ class ShotDynamicsSim(SimModule):
             from px2_twin.sims.draw_force.sim import SIM as DRAW_SIM
 
             dfn, probes = DRAW_SIM.solve_at_string_x(design, cad, [x_l], kink_y=nut_ky, length_kink_y=length_kink_y,
-                                                     cam_polylines=cam_polylines)
+                                                     cam_polylines=cam_polylines, kink_r=nut_kink_r)
             if probes and probes[0] is not None:
                 e_shot = float(probes[0].U_J) - float(dfn.brace.U_J)
                 nut_held = True

@@ -15,6 +15,13 @@ What each sim gets beyond ``run(design, cad, upstream)``:
   there; the latch sim's own latched x is reported beside it as a seam);
 - every other sim: ``run(design, cad, upstream)`` with draw_force's cam-D output upstream (none re-solves
   draw_force on its own; checked for TWIN-1).
+STR-SEAT: a definition with a ``string_seat`` entry puts draw_force on px2_twin.core.string_seat's two seats: `points`
+and the latched probe on the frozen nut, hook_points and overtravel_points on the carriage sliders (the served cord of
+STR-SIZE, not the CAD's Ø3 cylinder). Everything downstream (carriage_statics, slider_beam, latch_contact, the cycle)
+reads those lists. ``string_seat.shot_nut`` "seat" puts shot_dynamics' nut-held energy on the nut seat too; "nut_kink_y"
+keeps the definition's nut_kink_y (BAL-04's 3.5236). The summary keys STR-03 named (stored_energy_J,
+peak_full_nut_kink_N, latched, hooks, rear_stop_N) stay STR-03's reproduction, solved on STR-03's own holders (length
+kink, hook_kink_y, Ø3 cord radius) in a second draw_force call; the seat's numbers are in ``summary['build']['seat']``.
 Besides the DAG, the hook-held cocking (STR-03's hand force, string on the hook plates) is solved with
 ``string_opt.cam_variants.hand_on_hooks`` and reported in ``summary['build']['hooks']``.
 
@@ -49,7 +56,7 @@ BUILDS_DIR = REPO / "data" / "twin" / "builds"
 # outlives a code change, an edit without a version bump would be answered from the old result).
 CACHE_ENV = "PX2_TWIN_CACHE_DIR"
 CACHE_DIR = Path(os.environ.get(CACHE_ENV) or REPO / "scratch" / "twin_cache")
-BUILD_VERSION = "1.3.0"  # TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
+BUILD_VERSION = "1.4.0"  # STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile")  # data files next to the definitions, not builds
 
 
@@ -101,6 +108,21 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
             if k in lt:
                 setattr(d.latch, k, lt[k])
     return DesignSpec.model_validate(d.model_dump())
+
+
+def string_seats(defn: dict[str, Any]) -> dict[str, Any] | None:
+    """STR-SEAT: the two seats of px2_twin.core.string_seat when the definition asks for them, else None."""
+    ss = defn.get("string_seat")
+    if not ss:
+        return None
+    from px2_twin.core.string_seat import seat
+
+    shot_nut = ss.get("shot_nut", "seat")
+    if shot_nut not in ("seat", "nut_kink_y"):
+        raise ValueError(f"string_seat.shot_nut {shot_nut!r}: 'seat' or 'nut_kink_y'")
+    # CAR-W: a redesigned carriage's seat width drops in here (sliders_edge_y_B, sliders_edge_r_mm; None = the CAD's)
+    sl = seat("sliders", ss.get("sliders_edge_y_B"), ss.get("sliders_edge_r_mm"))
+    return {"nut": seat("nut"), "sliders": sl, "shot_nut": shot_nut}
 
 
 def _repo_path(f: str) -> Path:
@@ -234,24 +256,38 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         extra_kw["stow_kinematics"] = {"lever_top_profile": lever_profile(defn)}
     # TWIN-1C: the drawn cam's mass record, as shot_dynamics' moving-mass overrides (its calibration argument)
     cam_ov = cam_mass_overrides(defn, design, cad)
+    seats = string_seats(defn)
+    seat_kw: dict[str, Any] = {}
+    if seats:
+        seat_kw = {"points_seat": seats["nut"].kink, "hook_seat": seats["sliders"].kink}
     for sim_name in order:
         sim = engine.sims[sim_name]
         upstream = {d: outputs[d] for d in sim.requires}
         t0 = time.perf_counter()
         if sim_name == "draw_force":
             out, checks, probes, _ = sim._solve(design, cad, probe_string_xs=[x_lat], length_kink_y=lky,
-                                                cam_polylines=polys)
+                                                cam_polylines=polys, **seat_kw)
             p = probes[0] if probes else None
-            extra["latched_probe"] = None if p is None else {
-                "string_x_B": x_lat, "hook_N": float(p.hook_N), "Tp_N": float(p.Tp_N), "Ts_N": float(p.Ts_N),
-                "dU_J": float(p.U_J) - float(out.brace.U_J), "strain_total_pct": p.strain_total_pct}
+            extra["latched_probe"] = _probe_dict(x_lat, p, out)
+            if seats:  # STR-03's holders, for the summary keys STR-03 named (its reproduction)
+                ref, _, rprobes, _ = sim._solve(design, cad, probe_string_xs=[x_lat], length_kink_y=lky,
+                                                cam_polylines=polys)
+                extra["str03_ref"] = (ref, _probe_dict(x_lat, rprobes[0] if rprobes else None, ref))
         elif sim_name == "shot_dynamics":
             up = dict(upstream)
             up["latch_contact"] = _latched_shim(x_lat, upstream.get("latch_contact"))
+            nut_kw: dict[str, Any] = {"nut_kink": float(_v(defn, "nut_kink_y"))}
+            if seats and seats["shot_nut"] == "seat":
+                nut_kw = {"nut_kink": seats["nut"].kink_y_B, "nut_kink_r": seats["nut"].kink_r_mm}
             out, checks = sim.run(design, cad, up, nock_kink_y=float(_v(defn, "nock_kink_y")), length_kink_y=lky,
                                   bolts_gr=tuple(float(g) for g in _v(defn, "bolts_gr")),
-                                  ea_n=float(_v(defn, "ea_kN")) * 1e3, nut_kink=float(_v(defn, "nut_kink_y")),
-                                  cam_polylines=polys, calibration=cam_ov)
+                                  ea_n=float(_v(defn, "ea_kN")) * 1e3, cam_polylines=polys, calibration=cam_ov,
+                                  **nut_kw)
+        elif sim_name == "latch_contact" and seats and extra.get("latched_probe"):
+            # STR-SEAT: the nut holds the string at the latched x on the nut seat, not at full draw (the carriage
+            # holds it there); latch_contact gets that force
+            kw = dict(extra_kw.get(sim_name, {}))
+            out, checks = sim.run(design, cad, upstream, f_string_N=extra["latched_probe"]["hook_N"], **kw)
         elif sim_name in extra_kw:
             out, checks = sim.run(design, cad, upstream, **extra_kw[sim_name])
         else:
@@ -269,7 +305,8 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
 
     sims_dump = {n: outputs[n].model_dump() for n in order}
     summary = _build_summary(sims_dump, all_checks)
-    df = outputs["draw_force"]
+    df_seat = outputs["draw_force"]
+    df, latched = extra["str03_ref"] if seats else (df_seat, extra.get("latched_probe"))
     lc_x = _latch_x_of(outputs.get("latch_contact"))
     summary["build"] = {
         "name": name, "build_version": BUILD_VERSION, "label": defn.get("label"),
@@ -277,13 +314,14 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         "sim_versions": {n: engine.sims[n].version for n in order},
         "inputs": {k: defn[k] for k in ("preset", "cad_snapshot", "cam", "length_kink_y", "nock_kink_y", "nut_kink_y",
                                          "latched_x_B", "hook_kink_y", "bolts_gr", "ea_kN", "rear_pin", "lever",
-                                         "cam_mass_properties")
+                                         "cam_mass_properties", "string_seat")
                    if k in defn},
         "latch": {k: v for k, v in (defn.get("latch") or {}).items()},
         "stored_energy_J": float(df.stored_energy_J),
         "peak_full_nut_kink_N": float(df.peak_hook_N),
         "rear_stop_N": max((float(p.hook_N) for p in df.overtravel_points), default=None),
-        "latched": extra.get("latched_probe"),
+        "latched": latched,
+        "seat": _seat_summary(seats, df_seat, extra.get("latched_probe"), outputs) if seats else None,
         "shot_mass_overrides": cam_ov,
         "hooks": hooks,
         "latched_x_definition_B": x_lat,
@@ -295,6 +333,44 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
     return TwinResult(preset_name=f"build:{name}", design=design, cad_version=cad.version, sims=sims_dump,
                       checks=all_checks, summary=summary, timings_ms=timings_ms,
                       cache_hits={n: False for n in order})
+
+
+def _probe_dict(x: float, p: Any, out: Any) -> dict[str, Any] | None:
+    return None if p is None else {
+        "string_x_B": x, "hook_N": float(p.hook_N), "Tp_N": float(p.Tp_N), "Ts_N": float(p.Ts_N),
+        "dU_J": float(p.U_J) - float(out.brace.U_J), "strain_total_pct": p.strain_total_pct}
+
+
+def _seat_summary(seats: dict[str, Any], df: Any, latched: dict[str, Any] | None, outputs: dict[str, Any]) -> dict:
+    """STR-SEAT: the build's numbers on px2_twin.core.string_seat's seats (all simulated on assumed inputs)."""
+    hp = sorted(df.hook_points, key=lambda p: p.draw_mm)
+    ov = sorted(df.overtravel_points, key=lambda p: -p.string_x_B)
+    rs = ov[-1] if ov else None
+    cs = outputs.get("carriage_statics")
+    cs = cs.model_dump() if hasattr(cs, "model_dump") else (cs or {})
+    sliders = hp + ov
+    return {
+        "seats": {k: seats[k].as_dict() for k in ("sliders", "nut")},
+        "shot_nut": seats["shot_nut"],
+        "nut": {"stored_energy_J": float(df.stored_energy_J), "full_draw_N": float(df.peak_hook_N),
+                "latched": latched, "kink": list(seats["nut"].kink)},
+        "sliders": {
+            "kink": list(seats["sliders"].kink),
+            "full_draw_N": float(hp[-1].hook_N) if hp else None,
+            "rear_stop_N": float(rs.hook_N) if rs else None,
+            "rear_stop_string_x_B": float(rs.string_x_B) if rs else None,
+            "rear_stop_Tp_N": float(rs.Tp_N) if rs else None,
+            "rear_stop_Ts_N": float(rs.Ts_N) if rs else None,
+            "rear_stop_strain_pct": float(rs.strain_pct) if rs else None,
+            "rear_stop_strain_total_pct": float(rs.strain_total_pct) if rs else None,
+            "peak_N": max((float(p.hook_N) for p in sliders), default=None),
+            "peak_Tp_N": max((float(p.Tp_N) for p in sliders), default=None),
+            "peak_Ts_N": max((float(p.Ts_N) for p in sliders), default=None),
+            "hand_peak_N": cs.get("hand_peak_whole_travel_N"),
+        },
+        "provenance": "simulated (draw_force on the seats of px2_twin.core.string_seat; limb E and the served offset "
+                      "assumed)",
+    }
 
 
 def run_build(name: str = "p2_pick", use_cache: bool = True, engine: TwinEngine | None = None) -> TwinResult:
@@ -329,6 +405,14 @@ def main() -> None:
     b, s = r.summary["build"], r.summary
     sd = r.sims.get("shot_dynamics", {})
     print(f"build {a.name}: {time.time() - t:.1f} s, cached {all(r.cache_hits.values())}")
+    st = b.get("seat")
+    if st:
+        n, sl = st["nut"], st["sliders"]
+        print(f"  seats (STR-SEAT): nut {n['kink']} stored {n['stored_energy_J']:.3f} J, full draw {n['full_draw_N']:.1f} N, "
+              f"latched {(n['latched'] or {}).get('hook_N', float('nan')):.1f} N; sliders {sl['kink']} full draw "
+              f"{sl['full_draw_N']:.1f} N, rear stop {sl['rear_stop_N']:.1f} N (Tp {sl['rear_stop_Tp_N']:.1f}, Ts "
+              f"{sl['rear_stop_Ts_N']:.1f}), hand {sl['hand_peak_N']} N (E 35, simulated)")
+        print("  STR-03 reproduction (its own holders):")
     print(f"  stored {b['stored_energy_J']:.3f} J, full draw {b['peak_full_nut_kink_N']:.1f} N, latched "
           f"{(b['latched'] or {}).get('hook_N', float('nan')):.1f} N, hooks {b['hooks'].get('F_full_N', float('nan')):.1f} N, "
           f"rear stop {b['rear_stop_N']:.1f} N, hand {b['hooks'].get('hand_peak_N', float('nan')):.1f} N (E 35, simulated)")

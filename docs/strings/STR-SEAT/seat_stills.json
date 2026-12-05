@@ -1,0 +1,74 @@
+[
+ {
+  "still": "seat_1_cocking_on_sliders_plan.png",
+  "sample": 96,
+  "u": 0.4,
+  "phase": "latch",
+  "segment": "close",
+  "string_seat": "sliders",
+  "width_mm": 20,
+  "string_force_N": 248.8112970058799,
+  "tube_seat": {
+   "name": "sliders",
+   "width_mm": 20,
+   "edge_y_B": 10,
+   "kink_y_B": 10,
+   "kink_r_mm": 1.336,
+   "held": false
+  }
+ },
+ {
+  "still": "seat_2_near_full_draw_on_sliders_plan.png",
+  "sample": 110,
+  "u": 0.46,
+  "phase": "latch",
+  "segment": "close",
+  "string_seat": "sliders",
+  "width_mm": 20,
+  "string_force_N": 329.107542623578,
+  "tube_seat": {
+   "name": "sliders",
+   "width_mm": 20,
+   "edge_y_B": 10,
+   "kink_y_B": 10,
+   "kink_r_mm": 1.336,
+   "held": false
+  }
+ },
+ {
+  "still": "seat_3_handed_to_nut_plan.png",
+  "sample": 128,
+  "u": 0.533,
+  "phase": "latch",
+  "segment": "pull_away",
+  "string_seat": "nut",
+  "width_mm": 6.625,
+  "string_force_N": 329.35637417810153,
+  "tube_seat": {
+   "name": "nut",
+   "width_mm": 6.625,
+   "edge_y_B": 3.3125,
+   "kink_y_B": 2.8125,
+   "kink_r_mm": 1.836,
+   "held": false
+  }
+ },
+ {
+  "still": "seat_4_resting_on_nut_plan.png",
+  "sample": 168,
+  "u": 0.7,
+  "phase": "stow",
+  "segment": "tilt",
+  "string_seat": "nut",
+  "width_mm": 6.625,
+  "string_force_N": 326.8712940730738,
+  "tube_seat": {
+   "name": "nut",
+   "width_mm": 6.625,
+   "edge_y_B": 3.3125,
+   "kink_y_B": 2.8125,
+   "kink_r_mm": 1.836,
+   "held": false
+  }
+ }
+]
