@@ -781,23 +781,23 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-Z",
-    "CAD-TOOLS",
-    "GAB-EDITS",
+    "BOLT-G",
+    "CAD-CARW",
     "CAD-GAB2",
     "CAD-GAB2C",
-    "CAD-CARW"
+    "CAD-TOOLS",
+    "CAD-Z",
+    "GAB-EDITS"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
-   "title": "SolidWorks: BoltGuide walls cut below the string line (low stakes, last)",
-   "spec": "ops/reports/BAL-05.md.",
+   "title": "SolidWorks: draw BOLT-G's redesigned BoltGuide (Gabriel 12-05: redesign, not just the wall cut)",
+   "spec": "run2/specs/BOLT-G.md (CAD-E); docs/cad/BOLT-G_design.md; docs/handoffs/BOLT-G.md (Gabriel's pick if noted); DESIGN_LOCK section 6 in full.",
    "acceptance": [
-    "DESIGN_LOCK section 6 applies in full: backup zip first, originating features only, save after each feature, zero rebuild errors at the end, or restore and hand Gabriel the geometry.",
-    "BoltGuide walls cut below the string line as ops/reports/BAL-05.md describes.",
-    "This is an afterthought: if it does not go through in one short session, restore the part and stop with needs_human. Nothing waits for it."
-   ],
-   "model": "claude-sonnet-5-5",
-   "audit_model": "claude-sonnet-5-5"
+    "DESIGN_LOCK section 6 in full (backup zip, originating sketches edited, fully defined design-intent sketches, save after each feature, zero rebuild errors); new mates unsuppressed in Preload and Load; frame still grounded.",
+    "BOLT-G's recommended design (or Gabriel's pick) drawn on the BoltGuide, BoltSpring and any new part.",
+    "Interference table: string and cables at latch, mid-shot and stowed; carriage over its stroke; nut at its angles; bolt seated. Zero interference with the bolt seated and the string latched.",
+    "docs/cad/CAD-E.md and docs/handoffs/CAD-E.md with ## Decisions."
+   ]
   },
   {
    "id": "CAD-SYNC",
@@ -1644,6 +1644,25 @@
     "Checks: inward return strength at peak string load and dry fire, contact radius for the served string, clearance over the whole stroke and nut angles (MidPlate2 rub folded in).",
     "docs/handoffs/CAR-W.md (plain summary for Gabriel, ## Decisions) and docs/cad/CAR-W_design.md drawable by CAD-CARW; front tuck-in groove change described. No SolidWorks."
    ]
+  },
+  {
+   "id": "BOLT-G",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAR-W"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/bolt/test_rail.py",
+   "title": "BoltGuide redesigned from its functions (Gabriel 12-05): two options side by side (recommended and simple), rail model re-run, clear of the string, carriage and nut; renders, no SolidWorks",
+   "spec": "run2/specs/BOLT-G.md (BOLT-G); ops/reports/BAL-05.md; docs/ballistics/bolt_rail.md; px2_twin/sims/bolt/rail.py and rail_study.py; docs/handoffs/CAR-W.md; docs/handoffs/STR-SEAT.md if present; DESIGN_LOCK sections 0, 6 and 21; CLAUDE rule 22a (machining).",
+   "acceptance": [
+    "BoltGuide functions listed with numbers today (why each feature is there); each kept in both options, numbers before and after.",
+    "Two options: recommended and simple/cheap, each with geometry, material, fixing and effort; machinability checked (rule 22a) or a bought/printed part with the reason.",
+    "Checks for both: BAL-05 rail model re-run (lift, exit angle, friction, both slack bounds), bolt held before the shot, no contact with string/cables over shot, latch and cocking, clear of carriage, nut, safety and frame, strength where loaded.",
+    "docs/handoffs/BOLT-G.md (plain summary for Gabriel, renders PNG only, ## Decisions) and docs/cad/BOLT-G_design.md drawable by CAD-E. No SolidWorks."
+   ],
+   "model": "claude-opus-5-5"
   },
   {
    "id": "CAD-CARW",
