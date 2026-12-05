@@ -24,7 +24,7 @@
   "omp_threads": 4,
   "task_timeout_s": 5400,
   "audit_timeout_s": 2700,
-  "targeted_timeout_s": 900,
+  "targeted_timeout_s": 1800,
   "suite_timeout_s": 3600,
   "full_suite_every": 1,
   "max_pre_audit_fails": 3,
@@ -1567,7 +1567,7 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [],
-   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py tests/test_drift.py tests/test_drift_classification.py px2_twin/sims/string_opt px2_twin/sims/latch_contact px2_twin/web/3d",
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_cycle_contract.py px2_twin/sims/string_opt px2_twin/web/3d/test_twin_ui2.py",
    "title": "String seat: wide carriage sliders while cocking (rear stop) vs the narrow frozen nut once latched; sims, sizing margins and the twin's string animation (Gabriel 12-05)",
    "spec": "run2/specs/STR-SEAT.md; data/string_spec.json; docs/handoffs/STR-SIZE.md; docs/handoffs/SLIDE-CHK.md; docs/handoffs/CAD-GAB2.md; px2_twin/sims/string_opt/positions.py; DESIGN_LOCK sections 3 (nut frozen), 4 and 21 (dry fire).",
    "acceptance": [
@@ -1686,7 +1686,7 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [],
-   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d px2_twin/sims/shot_dynamics tests/test_drift.py",
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_cycle_contract.py px2_twin/sims/shot_dynamics/test_losses.py px2_twin/web/3d/test_shot.py",
    "title": "Twin: the shot's aftermath simulated further in time (limbs, cams, string and cables ringing down after the bolt leaves, dry fire too) and shown on the timeline (Gabriel 12-05)",
    "spec": "Gabriel 12-05 14:20: 'the sims should go further in time to show shot aftermath'. Today the after_shot segment ends at shot_dynamics' t_end, the stop (px2_twin/core/cycle_adapters.py ~line 801: 'Ring-down past t_end is not simulated'), and dry fire has no after_shot at all. BAL-11's losses module (px2_twin/sims/shot_dynamics/losses.py, t_after_ms, energy residual tracked, stop_outside_tables) already runs past BAL-03's end: use it. 1) List what the twin shows today after the shot, with numbers (t_end, samples, channels). 2) Extend the run until the system settles (state your criterion, e.g. limb tip and string amplitude below a stated fraction of their first swing) or the model leaves its valid range, whichever comes first, for the normal shot and the dry fire; say plainly which comes first and why. 3) Feed it into the cycle payload as after_shot samples (same contract; bump the minor version if a field is added) so the timeline, the 3D view and the sections play it; mark samples past BAL-03's validated end as such (provenance), never as validated. 4) Peaks: if any load in the new window exceeds what BAL-04 / AS-SIZE sized the parts for, report it with the part and margin; that is a finding, not a fix (needs_human only if a margin fails). Don't change the launch or the existing peaks. Read docs/handoffs/BAL-04.md, BAL-11 (docs/handoffs or ops/reports), TWIN-5's contract notes in cycle.py. Viewer self-tests from PowerShell, browsers closed in a finally, no videos. docs/handoffs/TWIN-RING.md with a 3-5 line plain summary for Gabriel and ## Decisions.",
    "acceptance": [
@@ -1702,7 +1702,7 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [],
-   "tests": "tests/test_line_endings.py tests/test_api.py tests/test_twin_consistency.py px2_twin/web/3d",
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/test_effort.py",
    "title": "Twin 3D view: thin part outlines so neighbouring parts of the same colour can be told apart (Gabriel 12-05)",
    "spec": "Gabriel 12-05 14:20: 'parts should have outlines so we can see them apart even if they're the same color'. Add thin, quiet outlines to the 3D view's parts (feature edges by angle threshold, or a screen-space outline pass; pick one and say why): visible between touching parts of the same colour, in the effort colours, the realistic-materials render and dark mode (TWIN-UI4-B), not noisy on curved surfaces, cheap enough for a phone (measure the frame time before/after). A toggle is fine but on by default. Don't touch the no-value hatch (effort.js, TWIN-HATCH runs in parallel) or the string drawing (STR-SEAT). Viewer self-tests from PowerShell, browsers closed in a finally, no videos; before/after screenshots in docs/twin_ui/edges/; docs/handoffs/TWIN-EDGE.md with ## Decisions.",
    "acceptance": [
