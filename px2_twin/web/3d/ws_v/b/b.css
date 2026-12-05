@@ -1,0 +1,214 @@
+/* TWIN-UI3-B "instrument grid". Loaded after viewer.css and ws/ws.css (shared, read-only) and overrides their layout.
+   Rules: one 8 px spacing step; tiles all the same size (the 3D view takes two by two); every tile = a 13 px label,
+   one big number (30 px, tabular mono) with its unit small, then its graphic. Hairlines, no shadows, no gradients;
+   colour only where it means something (series, limits, status, the load bands). Minimum text 13 px. */
+body.ws.vb {
+  --bg: #eceef1; --panel: #ffffff; --line: #d3d8de; --line2: #e4e7eb; --fg: #1b2026; --muted: #5d6672; --acc: #0067b8;
+  --gap: 8px; --th: 64px;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; overflow: hidden;
+  font: 13px/1.35 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--fg);
+}
+body.ws.vb button, body.ws.vb select, body.ws.vb input, body.ws.vb summary { font-size: 13px; }
+
+/* ------------------------------------------------------------ top bar: name, build, five headline figures, menus */
+.vb-top { display: flex; align-items: center; gap: 24px; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); min-height: 48px; position: relative; z-index: 30; }
+.vb-brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.vb-brand b { font-size: 18px; letter-spacing: .04em; }
+.vb-brand span { color: var(--muted); font-size: 14px; }
+.vb-build select { border: 1px solid var(--line); background: var(--panel); padding: 3px 6px; border-radius: 2px; max-width: 220px; }
+body.ws.vb .ws-headline { border: 0; gap: 28px; margin-left: auto; }
+body.ws.vb .hl { display: flex; align-items: baseline; gap: 5px; padding: 0; border: 0; position: relative; }
+body.ws.vb .hl .k { order: 3; font-size: 13px; color: var(--muted); grid-column: auto; }
+body.ws.vb .hl .v { font-size: 22px; font-weight: 600; line-height: 1.1; }
+body.ws.vb .hl .v small { font-size: 13px; }
+body.ws.vb .hl .u { font-size: 13px; color: var(--muted); }
+body.ws.vb .hl:nth-child(3) .u, body.ws.vb .hl:nth-child(5) .u { display: none; } /* "n warn · n fail" (Validation tile), "bench tests pending" */
+.vb-tools { display: flex; gap: 8px; align-items: center; }
+
+/* menus (details/summary): closed = one word; open = a light card under it */
+.pop { position: relative; }
+.pop > summary { list-style: none; cursor: pointer; padding: 4px 10px; border: 1px solid var(--line); border-radius: 2px; background: var(--panel); user-select: none; white-space: nowrap; }
+.pop > summary::-webkit-details-marker { display: none; }
+.pop > summary::after { content: " \25BE"; color: var(--muted); font-size: 11px; }
+.pop[open] > summary, body.ws.vb .drawer-btn.on, .ws-shot-toggle.on { background: #e3edf8; border-color: #9fbfe0; color: #00315c; box-shadow: none; }
+.pop-body { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; min-width: 260px; max-width: 460px; display: grid; gap: 8px; }
+.pop-k { font-size: 13px; color: var(--muted); }
+.pop-body .t2 { font-size: 13px; line-height: 1.4; }
+body.ws.vb .vb-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+body.ws.vb .badge { font-size: 13px; max-width: 420px; white-space: normal; padding: 2px 8px; }
+.pop-list { min-width: 200px; gap: 0; padding: 6px 0; }
+.pop-list a { padding: 6px 14px; color: var(--fg); text-decoration: none; }
+.pop-list a:hover { background: #eef3f9; }
+body.ws.vb .drawer-btn { padding: 4px 10px; border: 1px solid var(--line); background: var(--panel); }
+body.ws.vb .follow { font-size: 13px; }
+
+/* ------------------------------------------------------------ the grid: 4 x 3 equal tiles, the 3D view 2 x 2 */
+.vb-grid { display: grid; gap: var(--gap); padding: var(--gap); min-height: 0; position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "view view trig carr" "view view cam link" "now draw shot energy"; }
+#t-view { grid-area: view; } #t-trig { grid-area: trig; } #t-carr { grid-area: carr; } #t-cam { grid-area: cam; }
+#t-link { grid-area: link; } #t-now { grid-area: now; } #t-draw { grid-area: draw; } #t-shot { grid-area: shot; } #t-energy { grid-area: energy; }
+
+.tile { background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.th { flex: none; height: var(--th); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 8px 12px 0 14px; box-sizing: border-box; }
+.th-l { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.th-k { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.th-big { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; min-width: 0; }
+.th-big b { font-family: var(--mono); font-size: 30px; font-weight: 600; line-height: 1.05; letter-spacing: -.01em; }
+.th-big i { font-style: normal; font-size: 13px; color: var(--muted); }
+.th-big small { font-size: 13px; color: var(--muted); margin-left: 6px; overflow: hidden; text-overflow: ellipsis; }
+#t-view .th-big b { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; }
+.tile.nv .th-big b { color: #a4abb4; }
+.tile.held .th-big b { color: #4b535d; font-weight: 400; }
+.tile.held .th-big small { color: #8a5a00; }
+.th-r { display: flex; align-items: center; gap: 6px; flex: none; }
+.tabs { display: flex; gap: 2px; }
+.tabs button { border: 0; background: none; color: var(--muted); padding: 3px 8px; cursor: pointer; border-radius: 2px; }
+.tabs button:hover { background: #f0f2f5; color: var(--fg); }
+.tabs button.on { color: var(--fg); box-shadow: inset 0 -2px 0 var(--acc); border-radius: 0; }
+.th-x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; padding: 3px 5px; }
+.th-x:hover { color: var(--fg); background: #f0f2f5; }
+#t-view .th-r .seg { border: 1px solid var(--line); }
+#t-view .th-r .seg button { padding: 3px 9px; }
+.pop-r .pop-body { right: 0; }
+.pop-body .seg { display: inline-flex; width: max-content; }
+
+/* the windows inside a tile: no title bar (the tile label carries it), only the active page shows */
+.tile > .win { border: 0; flex: 1; min-height: 0; display: none; }
+.tile > .win.on { display: flex; }
+.tile > .win > .wt { display: none; }
+body.ws.vb .win-energy, body.ws.vb .win-matrix { overflow: auto; padding: 0 6px 8px; }
+body.ws.vb:not(.present) .win-energy > .wshead:first-child, body.ws.vb:not(.present) .win-matrix > .wshead:first-child { display: none; } /* = the tile label */
+
+/* panels: 13 px tables */
+body.ws.vb .etab, body.ws.vb .xtab, body.ws.vb .mtab { font-size: 13px; }
+body.ws.vb .xtab th, body.ws.vb .mtab th, body.ws.vb .escale, body.ws.vb .xnote, body.ws.vb .mtab .open { font-size: 13px; }
+body.ws.vb .wshead.sub0 { font-size: 13px; margin-top: 10px; }
+body.ws.vb .wsst, body.ws.vb .wsprov, body.ws.vb .mst { font-size: 12px; }
+body.ws.vb .mtab { table-layout: auto; }
+body.ws.vb .mtab td { white-space: normal; }
+body.ws.vb .egrid { grid-template-columns: 1fr; gap: 6px; }
+
+/* 3D view tile */
+#t-view > .win { border: 0; }
+body.ws.vb .ws-contour { left: 12px; top: 6px; border: 0; background: rgba(255,255,255,.82); padding: 6px 8px; font-size: 13px; }
+body.ws.vb .ws-contour .ct { font-size: 13px; font-weight: 400; color: var(--muted); }
+body.ws.vb .ws-contour .cbands i { height: 13px; width: 10px; }
+body.ws.vb .ws-contour .cbar { grid-template-columns: 12px auto; }
+body.ws.vb .ws-contour .cticks { font-size: 12px; margin: -6px 0; }
+body.ws.vb .ws-contour .cx, body.ws.vb .ws-contour .cmax { font-size: 13px; }
+body.ws.vb .ws-contour .cmax { max-width: 230px; white-space: normal; }
+
+/* read-outs tile: the twelve values at the cursor, 4 x 3 */
+#w-now .wb { overflow: auto; }
+#w-now .ws-readouts { position: static; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: none; border: 0; padding: 0 6px 6px; }
+#w-now .ro { border: 0; border-top: 1px solid var(--line2); padding: 6px 8px; }
+#w-now .ro .k, #w-now .ro .u { font-size: 13px; }
+#w-now .ro .v { font-size: 18px; padding-left: 6px; border-left-width: 3px; }
+#w-now .ro.ph { display: none; } /* the phase is the 3D tile's headline */
+
+/* ------------------------------------------------------------ focus: one tile across three columns, 3D view beside it */
+.vb-grid[data-focus] > .tile { display: none; }
+.vb-grid[data-focus] { grid-template-areas: "f f f view" "f f f view" "f f f now"; }
+#vb-grid[data-focus] > .tile.is-focus { display: flex; grid-area: f; }
+.vb-grid[data-focus] > #t-view, .vb-grid[data-focus] > #t-now { display: flex; }
+.vb-grid[data-focus="t-view"] { grid-template-areas: "view view view trig" "view view view carr" "view view view now"; }
+.vb-grid[data-focus="t-view"] > #t-view { grid-area: view; }
+.vb-grid[data-focus="t-view"] > #t-trig, .vb-grid[data-focus="t-view"] > #t-carr { display: flex; }
+.vb-grid[data-focus="t-now"] { grid-template-areas: "f f f view" "f f f view" "f f f view"; }
+#vb-grid[data-focus="t-now"] > #t-now { grid-area: f; }
+.vb-grid[data-focus] #t-view .th-r .seg { display: none; }
+.vb-grid[data-focus="t-view"] #t-view .th-r .seg { display: inline-flex; }
+.tile.is-focus .th-big b { font-size: 36px; }
+
+/* ------------------------------------------------------------ drawers (parts tree, inspector) over the grid */
+body.ws.vb .drawer { position: absolute; top: var(--gap); bottom: var(--gap); width: 340px; z-index: 25; display: none; background: var(--panel); border: 1px solid var(--line); overflow: auto; padding: 6px 14px; font-size: 13px; }
+body.ws.vb #drawer-left { left: var(--gap); }
+body.ws.vb #drawer-right { right: var(--gap); }
+body.ws.vb.open-left #drawer-left, body.ws.vb.open-right #drawer-right { display: block; }
+body.ws.vb .drawer h2 { font-size: 13px; font-weight: 600; }
+
+/* ------------------------------------------------------------ footer: three traces, the timeline, the shot panel */
+body.ws.vb .vb-foot { position: relative; padding: 6px var(--gap) 8px; gap: 4px; border-top: 1px solid var(--line); }
+body.ws.vb .ws-strip-row { padding-left: 330px; }
+body.ws.vb .ws-tl-row { grid-template-columns: 330px 1fr; }
+body.ws.vb .tl-track { height: 40px; }
+body.ws.vb .tl-controls { white-space: nowrap; }
+body.ws.vb .tl-controls { gap: 0; }
+body.ws.vb .tl-controls button, body.ws.vb .tl-controls select { padding: 4px 10px; }
+body.ws.vb .tl-loop { margin: 0 10px; font-size: 13px; }
+body.ws.vb .ws-shot-toggle { display: inline-block; border: 1px solid var(--line); }
+body.ws.vb .band { font-size: 12px; }
+body.ws.vb .ws-shot-row { display: none; position: absolute; left: var(--gap); bottom: calc(100% + 6px); z-index: 40; max-width: min(1100px, calc(100vw - 32px));
+  background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; gap: 10px 16px; font-size: 13px; }
+body.ws.vb.shot-open .ws-shot-row { display: flex; flex-wrap: wrap; }
+body.ws.vb #shot-bar { display: flex; font-size: 13px; }
+body.ws.vb #tl-chips button { font-size: 13px; padding: 2px 9px; }
+body.ws.vb .ws-raw { font-size: 13px; }
+body.ws.vb .ws-raw[open] { right: 16px; bottom: 140px; }
+
+/* ------------------------------------------------------------ presentation and record (?present, ?record): the windows
+   leave their tiles and take ws.html's presentation areas (ws.css places them by id) */
+body.ws.vb.present .vb-top .vb-tools, body.ws.vb.present .vb-build { display: none; }
+body.ws.vb.present .tile { display: contents; }
+body.ws.vb.present .tile > .th { display: none; }
+body.ws.vb.present .tile > .win { border: 1px solid var(--line); }
+body.ws.vb.present .tile > .win > .wt { display: block; font-size: 13px; }
+body.ws.vb.present .tile > .win:not(.on) { display: flex; }
+body.ws.vb.present #w-now { display: none !important; }
+body.ws.vb.present .ws-strip-row { padding-left: 0; }
+body.ws.vb.present .ws-tl-row { grid-template-columns: minmax(0, 1fr); }
+body.ws.vb.present-169 .vb-grid { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr) 270px;
+  grid-template-areas: "view view view sec" "view view view shot" "carr pins energy energy"; }
+body.ws.vb.present-shot .vb-grid { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 280px;
+  grid-template-areas: "view view view shot" "view view view v" "energy energy matrix matrix"; }
+body.ws.vb.present-trigger .vb-grid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: "sec view" "sec latch"; }
+body.ws.vb.present-45 .vb-grid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) 290px 240px;
+  grid-template-areas: "view view" "sec carr" "pins cam"; }
+body.ws.vb.present-45 .ws-headline .hl:nth-child(n+4) { display: none; }
+
+/* ------------------------------------------------------------ phone (portrait, up to 767 px): one column, the 3D view
+   first, tiles below, the timeline pinned at the bottom; traces and enlarge buttons off */
+@media (max-width: 767px) {
+  body.ws.vb { display: block; height: auto; overflow: auto; --th: 58px; }
+  .vb-top { flex-wrap: wrap; gap: 8px 12px; padding: 8px 10px; }
+  body.ws.vb .ev-mark span { display: none; }
+  .vb-build { flex: 1; } .vb-build select { width: 100%; max-width: none; }
+  body.ws.vb .ws-headline { order: 5; width: 100%; margin: 0; gap: 0; display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; }
+  body.ws.vb .hl { flex-direction: column; gap: 0; align-items: flex-start; }
+  body.ws.vb .hl .k { order: 0; font-size: 12px; }
+  body.ws.vb .hl .v { font-size: 18px; }
+  body.ws.vb .hl .u, body.ws.vb .hl:nth-child(n+4) { display: none; }
+  .vb-tools { margin-left: auto; gap: 6px; }
+  .vb-tools .drawer-btn[data-drawer="left"] { display: none; }
+  .pop-body { position: fixed; left: 10px; right: 10px; top: 104px; max-width: none; min-width: 0; }
+  .vb-grid { display: flex; flex-direction: column; padding: 6px; gap: 6px; }
+  .tile { height: 330px; flex: none; }
+  #t-view { height: 62vh; min-height: 360px; }
+  #t-now { height: auto; }
+  #t-energy { height: 420px; }
+  .th { padding: 6px 8px 0 10px; }
+  .th-big b { font-size: 24px; }
+  .th-x { display: none; }
+  #pop-view .seg { flex-wrap: wrap; }
+  .tabs button { padding: 4px 6px; }
+  body.ws.vb .tile > .win { margin: 0; height: auto !important; }
+  body.ws.vb #w-sec { height: auto !important; }
+  body.ws.vb #w-view { height: auto; }
+  #w-now .ws-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.ws.vb #w-now .ro { flex: none; padding: 5px 6px; }
+  body.ws.vb #w-now .ro .v { font-size: 15px; }
+  body.ws.vb #w-now .ro .u { display: block; }
+  body.ws.vb #w-now .ws-readouts .ro:nth-child(n+9) { display: block; }
+  body.ws.vb .ws-contour { transform: scale(.75); }
+  body.ws.vb .drawer { position: fixed; top: 60px; bottom: 80px; left: 6px !important; right: 6px !important; width: auto; }
+  body.ws.vb .vb-foot { position: sticky; bottom: 0; z-index: 20; padding: 6px; }
+  body.ws.vb .ws-strip-row { display: none; }
+  body.ws.vb .ws-tl-row { grid-template-columns: 1fr; row-gap: 4px; }
+  body.ws.vb .tl-track { margin: 14px 8px 0 8px; }
+  body.ws.vb .tl-controls { flex-wrap: wrap; }
+  body.ws.vb #tl-speed { max-width: 90px; }
+  body.ws.vb.shot-open .ws-shot-row { display: flex; left: 6px; right: 6px; max-height: 55vh; overflow: auto; }
+  body.ws.vb .ws-raw[open] { left: 6px; right: 6px; width: auto; bottom: 120px; }
+}
