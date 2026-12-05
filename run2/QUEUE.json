@@ -784,7 +784,8 @@
     "CAD-Z",
     "CAD-TOOLS",
     "GAB-EDITS",
-    "CAD-GAB2"
+    "CAD-GAB2",
+    "CAD-GAB2C"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: BoltGuide walls cut below the string line (low stakes, last)",
@@ -807,7 +808,8 @@
     "CAD-STR",
     "SLIDE-CHK",
     "GAB-EDITS",
-    "CAD-GAB2"
+    "CAD-GAB2",
+    "CAD-GAB2C"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py tests/test_drift.py px2_twin/web/3d",
    "title": "One command to bring a SolidWorks change into the twin, two modes: cosmetic (export + mesh, refuses if a sim input changed) and sim (re-validates the named parts from a dependency registry)",
@@ -919,6 +921,41 @@
    ]
   },
   {
+   "id": "CAD-GAB2B",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-GAB2"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: Gabriel's review, cam part (split from CAD-GAB2): right cam held, MirrorA. Cam yellow mates fixed at the source, M4x14 on all four clamp screws, tip dowels into the cam assembly",
+   "spec": "run2/specs/CAD-GAB2BC.md (CAD-GAB2B); run2/specs/CAD-GAB2.md items 1, 6, 8 and 10; docs/cad/CAD-GAB2.md; docs/handoffs/CAD-GAB2.md; DESIGN_LOCK section 6.",
+   "acceptance": [
+    "Right cam held in Load and Preload; zero yellow mates in MirrorA. Cam after closing and reopening PX2 twice.",
+    "M4x14 on all four clamp screws with the thread engagement stated; TIP-PIN's dowels live in the cam assembly, mirror included.",
+    "DESIGN_LOCK section 6 in full; snapshot comparison; docs/cad/CAD-GAB2B.md and handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "CAD-GAB2C",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-GAB2B"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: Gabriel's review, carriage and midarm (split from CAD-GAB2): midarm pocket over the trigger travel, carriage plates clear MidPlate2 (0.5 mm, 2.0 mm wall at the nut pivot), string parts into their subassembly",
+   "spec": "run2/specs/CAD-GAB2BC.md (CAD-GAB2C); run2/specs/CAD-GAB2.md items 4 and 8; docs/cad/CAD-GAB2.md; docs/handoffs/CAD-GAB2.md; docs/cad/CAD-SAFE.md; DESIGN_LOCK sections 3 and 6.",
+   "acceptance": [
+    "Midarm pocket clear of the trigger over its full travel (clearance stated, interference check), machinable.",
+    "PlateSliderV3 and its mirror clear MidPlate2 by >= 0.5 mm up to the rear stop with >= 2.0 mm wall around the nut pivot; which part changed and why; machinable.",
+    "String and cable parts live in their subassembly with Load/Preload behaviour kept; old virtual strings removed from the assembly (no file deleted).",
+    "DESIGN_LOCK section 6 in full; snapshot comparison; docs/cad/CAD-GAB2C.md and handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-R",
    "tier": 2,
    "mode": "auto",
@@ -986,7 +1023,8 @@
     "STR-SIZE",
     "GAB-EDITS",
     "CAD-STR",
-    "CAD-GAB2"
+    "CAD-GAB2",
+    "CAD-GAB2C"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py tests/test_drift.py tests/test_drift_classification.py px2_twin/web/3d",
    "title": "Sized strings into the twin (centreline offset, mass, EA; sims re-run) and into the CAD (string parts at their real diameters)",
@@ -1011,7 +1049,8 @@
     "TWIN-UI2",
     "TIP-PIN",
     "CAD-R",
-    "CAD-GAB2"
+    "CAD-GAB2",
+    "CAD-GAB2C"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d/test_viewer3d.py",
    "title": "Re-import the complete CAD into the twin after every CAD task (Gabriel 12-04): new mesh set, the workstation and 3D view open on it",
@@ -1092,7 +1131,8 @@
     "CAD-STR",
     "STR-MODEL",
     "CAD-SYNC",
-    "CAD-GAB2"
+    "CAD-GAB2",
+    "CAD-GAB2C"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
