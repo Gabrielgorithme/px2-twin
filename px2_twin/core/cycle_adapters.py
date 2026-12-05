@@ -37,7 +37,7 @@ from px2_twin.core.cycle import (
     provenance_of,
 )
 from px2_twin.core.schema import CadSnapshot, DesignSpec
-from px2_twin.core.string_seat import Seat, seat_for
+from px2_twin.core.string_seat import Seat, seat, seat_for
 
 # ---------------------------------------------------------------------------
 # Interpolation on native tracks
@@ -1000,8 +1000,10 @@ class CycleModel:
         spv = _pv(st.string_basis)
         row = st.cs_row
         # STR-SEAT: what holds the string in this sample (px2_twin.core.string_seat), its width and kink
-        seat = seat_for(m.phase, st.holder) if st.string is not None and st.shot is None else None
-        self._seat_channel(s, seat, st.string_src or "none", spv)
+        seat = (seat_for(m.phase, st.holder)
+                if self._on_seats() and st.string is not None and st.shot is None else None)
+        if self._on_seats():
+            self._seat_channel(s, seat, st.string_src or "none", spv)
         if st.string is not None:
             sx, sz = float(st.string[0]), float(st.string[1])
             S["string_x_B"] = Scalar(value=sx, unit="mm", source=st.string_src, **spv)
@@ -1098,6 +1100,17 @@ class CycleModel:
                                       "opposing the rearward draw motion"))
             self._slider_contacts(s, float(row["xR_B"]))
         return s
+
+    def _on_seats(self) -> bool:
+        """STR-SEAT: True when this build's draw_force `points` were solved on the nut seat of
+        px2_twin.core.string_seat (a build definition with a ``string_seat`` entry, e.g. p2_pick). The engine's frozen
+        presets keep their legacy holders (STR-SEAT decision 2), so their samples keep the legacy hook-pin drawing and
+        carry no seat channel: a seat there would claim a geometry their sims did not use."""
+        ky, kr = self.df.kink_y_B, self.df.kink_r_mm
+        if ky is None or kr is None:
+            return False
+        nk = seat("nut").kink
+        return abs(float(ky) - nk[0]) < 1e-9 and abs(float(kr) - nk[1]) < 1e-9
 
     def _seat_channel(self, s: CycleSample, seat: Seat | None, src: str, spv: dict[str, str]) -> None:
         """STR-SEAT: the per-sample seat channel. string_seat is "sliders", "nut" or None (brace, free, shot)."""
