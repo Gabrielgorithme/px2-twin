@@ -178,7 +178,7 @@ i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; ver
 .ef-panel .ef-head { margin: 2px 0 4px; }
 .ef-tag { padding: 0 5px; border-radius: 3px; color: #111; font-weight: 600; }
 /* TWIN-UI4-B: no sim value = the scale's 0.0 purple, hatched (effort.js NO_SIM_CSS) */
-.ef-tag.nm, .ef-tag.nv { color: #fff; background: #440154 repeating-linear-gradient(135deg, #d9cfe6 0 1.5px, transparent 1.5px 5px); }
+.ef-tag.nm, .ef-tag.nv { color: #fff; background: #440154 repeating-linear-gradient(135deg, #776384 0 1.5px, transparent 1.5px 5px); }
 .ef-nosim { margin: 2px 0 4px; }
 .ef-part { margin: 4px 0; }
 .ef-ph { margin: 3px 0 2px; }
