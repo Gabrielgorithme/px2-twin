@@ -69,7 +69,9 @@ Tolerance 15.07 mJ (0.1 % of E 15.07 J). Samples: 50 us for 2 ms past the end, t
 - Every ring-down sample is marked: scalar **`past_audited_end: true`** (its source names BAL-03's audited end), a
   note "past BAL-03's audited end ... simulated, not audited", values still `simulated` (never "validated"). BAL-03's
   own samples are not marked. The bolt is not drawn there (free flight off the crossbow; `missing` says so).
-- The segment takes 0.25 of the presentation scale u (n 241: about 48 samples over the 145 ms). Contract kept at 1.2.0
+- The segment takes its u from after_shot's own span only (`RING_SHARE` 0.8 of its 0.05 with a bolt, all of it in a dry
+  fire), so every sample before it keeps its u and its values: at n 241 about 10 ring-down samples; the native answer
+  (`n: null`, the workstation's sections and plots) carries them all. Contract kept at 1.2.0
   (no schema field; segment and scalar only on request), documented in `docs/core/cycle_contract.md`.
 - Viewer: the 3D view, the shot mode and the workstation (sections and time plots) ask for the ring-down; the shot
   clock shows "ring-down, past BAL-03's audited end: simulated, not audited" on those samples; the workstation's
@@ -139,9 +141,11 @@ and does not hold on the load after it.
 5. **Contract version kept at 1.2.0.** No schema field is added; the new segment name and scalar appear only on
    request, as TWIN-CHK and SLIDE-CHK's optional additions did. Alternative: 1.3.0, which every default answer would
    carry for nothing.
-6. **Own segment `after_shot.ring_down` with 0.25 of u.** Alternative: share after_shot's 0.05 (12 samples at n 241
-   over 145 ms, aliasing a ~6 ms bow swing). Cost: with the ring-down asked for, the other phases take a smaller share
-   of u (presentation only, not contract).
+6. **Own segment `after_shot.ring_down`, its u taken from after_shot's span only** (0.8 of it with a bolt). Alternative,
+   tried first: 0.25 of the whole u, about 48 samples at n 241. Rejected: it re-grids every earlier phase, which moved
+   sample-based effort peaks (limbs 0.9910 -> 0.9907, from pull_away to a close sample in the rear-stop range gap) and
+   broke the effort self-test; the acceptance keeps the existing peaks. Cost: a coarse ring-down at n 241 (about 10
+   samples over 140 ms) in the 3D view; the workstation (native answer) plays every sample.
 7. **Samples 50 us for 2 ms past the end, then 200 us**; exact peaks in the summary over every 10 us record. Keeps the
    native answer (workstation) at 29 MB for 250 gr instead of ~70 MB at 50 us.
 8. **No bolt in the ring-down**: after BAL-03's end the bolt is in free flight off the crossbow and the rail friction
