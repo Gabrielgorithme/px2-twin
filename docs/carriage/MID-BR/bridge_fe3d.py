@@ -206,9 +206,12 @@ def run_level(ip, g, geo, h0, split, grooved):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--share", type=float, default=1.0)
+    ap.add_argument("--only", choices=["as drawn", "groove 66.1"], default=None)
     a = ap.parse_args(argv)
     res = {"task": "MID-BR", "doc": __doc__.split("\n\n")[2], "share_MidPlateV2": a.share, "cases": {}}
-    for gname, grooved in (("as drawn", False), ("groove 66.1", True)):
+    for gname, grooved in (("groove 66.1", True), ("as drawn", False)):
+        if a.only and gname != a.only:
+            continue
         ip, pk2, p, g, geo = two_d_field(a.share, grooved)
         case = {"load_point": dict(string_x_B=round(p["string_x_B"], 2), F_E40_N=round(p["F_N"], 1),
                                    N1_N=round(p["N1_N"], 1), N2_N=round(p["N2_N"], 1)),
@@ -226,7 +229,8 @@ def main(argv=None):
     res["labels"] = {"stress": "simulated (linear-elastic TET10 submodel)", "boundary": "simulated 2D field, assumed y "
                      "restraint", "loads": "simulated (twin carriage statics, E 40 scaled, assumed share)"}
     res["peak_memory"] = fe2d.peak_memory_GB()
-    OUT.write_text(json.dumps(res, indent=1), encoding="utf-8", newline=chr(10))
+    out = OUT if not a.only else OUT.with_name(OUT.stem + "_" + a.only.split()[0] + ".json")
+    out.write_text(json.dumps(res, indent=1), encoding="utf-8", newline=chr(10))
     print(json.dumps(res, indent=1))
 
 

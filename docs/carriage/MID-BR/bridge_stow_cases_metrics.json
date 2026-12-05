@@ -1,0 +1,154 @@
+{
+ "task": "MID-BR",
+ "doc": "    python docs/carriage/MID-BR/bridge_stow_cases.py      # -> bridge_stow_cases_metrics.json",
+ "levels": {
+  "0.35": {
+   "as drawn": {
+    "L4 arc flank 25 deg, per N": {
+     "vm": 1.389,
+     "p1": 1.193,
+     "at": [
+      -6.3,
+      16.97
+     ]
+    },
+    "L4 arc flank 40 deg, per N": {
+     "vm": 1.492,
+     "p1": 1.243,
+     "at": [
+      -3.09,
+      14.85
+     ]
+    },
+    "L4 arc flank 55 deg, per N": {
+     "vm": 0.889,
+     "p1": 0.64,
+     "at": [
+      4.73,
+      10.78
+     ]
+    },
+    "L3 stack front 1 N down, per N": {
+     "vm": 1.261,
+     "p1": 1.261,
+     "at": [
+      -4.64,
+      15.98
+     ]
+    }
+   },
+   "groove 66.1": {
+    "L4 arc flank 25 deg, per N": {
+     "vm": 3.535,
+     "p1": 3.106,
+     "at": [
+      -7.72,
+      17.63
+     ]
+    },
+    "L4 arc flank 40 deg, per N": {
+     "vm": 3.648,
+     "p1": 3.216,
+     "at": [
+      2.54,
+      11.15
+     ]
+    },
+    "L4 arc flank 55 deg, per N": {
+     "vm": 2.239,
+     "p1": 1.624,
+     "at": [
+      3.97,
+      10.23
+     ]
+    },
+    "L3 stack front 1 N down, per N": {
+     "vm": 3.222,
+     "p1": 3.225,
+     "at": [
+      -7.78,
+      17.71
+     ]
+    }
+   }
+  },
+  "0.2": {
+   "as drawn": {
+    "L4 arc flank 25 deg, per N": {
+     "vm": 1.394,
+     "p1": 1.192,
+     "at": [
+      -6.23,
+      16.93
+     ]
+    },
+    "L4 arc flank 40 deg, per N": {
+     "vm": 1.557,
+     "p1": 1.261,
+     "at": [
+      -3.07,
+      14.83
+     ]
+    },
+    "L4 arc flank 55 deg, per N": {
+     "vm": 0.95,
+     "p1": 0.655,
+     "at": [
+      4.61,
+      10.74
+     ]
+    },
+    "L3 stack front 1 N down, per N": {
+     "vm": 1.338,
+     "p1": 1.342,
+     "at": [
+      -4.68,
+      16.01
+     ]
+    }
+   },
+   "groove 66.1": {
+    "L4 arc flank 25 deg, per N": {
+     "vm": 4.185,
+     "p1": 3.484,
+     "at": [
+      -7.82,
+      17.67
+     ]
+    },
+    "L4 arc flank 40 deg, per N": {
+     "vm": 4.13,
+     "p1": 3.371,
+     "at": [
+      2.62,
+      11.11
+     ]
+    },
+    "L4 arc flank 55 deg, per N": {
+     "vm": 2.239,
+     "p1": 2.007,
+     "at": [
+      4.34,
+      10.57
+     ]
+    },
+    "L3 stack front 1 N down, per N": {
+     "vm": 3.84,
+     "p1": 3.851,
+     "at": [
+      -7.82,
+      17.67
+     ]
+    }
+   }
+  }
+ },
+ "peak_memory": {
+  "peak_commit_GB": 0.86,
+  "peak_working_set_GB": 0.58
+ },
+ "labels": {
+  "stress": "simulated (plane-stress LST membrane, per N)",
+  "supports": "assumed (rear holes held, front screws tied)"
+ }
+}
