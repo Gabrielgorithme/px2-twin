@@ -1,0 +1,340 @@
+// TWIN-UI3-A "One canvas": page wiring only. The 3D view (viewer.js) and every window (ws/workstation.js) are the
+// shared modules, loaded unchanged: this file moves nothing but the layout. It computes no number: the leaders and
+// the camera's re-centring read the viewer's own camera, meshes and part map.
+//
+//   - focus: a panel's title opens it large on its own side; the trigger and cam sections also move the 3D camera to
+//     the viewer's matching preset (Trigger cut-away, Cam), and the camera goes back to Hero on close
+//   - the camera frames the free area between the rails (projection centre shifted, an instance patch of the
+//     viewer's camera, page-local), so the assembly is not hidden behind the panels
+//   - leaders: a hairline from each section to its part in 3D (all curves on hover)
+//   - More, drawers, the energy and validation panels, the timeline tray, the phone tabs
+//   - ?vacheck=1 writes a JSON self-check into #va-check (read by test_ws_v_a.py)
+import * as THREE from "three";
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const body = document.body;
+const phone = () => window.matchMedia("(max-width: 767px)").matches;
+const FOCUS_CAM = { "w-sec": "trigger", "w-cam": "cam" };
+
+// ------------------------------------------------------------------ small UI: More, drawers, tray, panels on demand
+function toggleMore(open) {
+  const pop = $("va-more");
+  const on = open ?? pop.hidden;
+  pop.hidden = !on;
+  $("va-more-btn").classList.toggle("on", on);
+  $("va-more-btn").setAttribute("aria-expanded", String(on));
+}
+$("va-more-btn").addEventListener("click", (e) => { e.stopPropagation(); toggleMore(); });
+document.addEventListener("click", (e) => { if (!$("va-more").hidden && !e.target.closest("#va-more")) toggleMore(false); });
+
+document.querySelectorAll(".drawer-btn").forEach((b) => b.addEventListener("click", () => {
+  const side = b.dataset.drawer;
+  const on = !body.classList.contains(`open-${side}`);
+  body.classList.toggle(`open-${side}`, on);
+  b.classList.toggle("on", on);
+}));
+
+$("ws-shot-toggle").addEventListener("click", () => {
+  const on = body.classList.toggle("shot-open");
+  $("ws-shot-toggle").classList.toggle("on", on);
+  $("ws-shot-toggle").setAttribute("aria-expanded", String(on));
+  $("ws-shot-toggle").textContent = on ? "Shot ▾" : "Shot ▴";
+});
+
+function showModal(key, on) {
+  const el = key === "energy" ? $("ws-energy") : $("ws-matrix");
+  const other = key === "energy" ? $("ws-matrix") : $("ws-energy");
+  const show = on ?? el.hidden;
+  if (show) other.hidden = true;
+  el.hidden = !show;
+  if (show) addClose(el, () => showModal(key, false));
+}
+function addClose(el, fn) {
+  if (el.querySelector(":scope > .va-close")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "va-close"; b.textContent = "Close"; b.addEventListener("click", fn);
+  el.prepend(b);
+}
+// the windows re-render their innerHTML on every answer: keep the close button
+for (const id of ["ws-energy", "ws-matrix"]) {
+  new MutationObserver(() => { const el = $(id); if (!el.hidden && !phone()) addClose(el, () => { el.hidden = true; }); }).observe($(id), { childList: true });
+}
+document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { toggleMore(false); showModal(b.dataset.open, true); }));
+$("va-hide-panels").addEventListener("click", () => {
+  const on = body.classList.toggle("va-bare");
+  $("va-hide-panels").textContent = on ? "Show panels" : "Hide panels (3D only)";
+  toggleMore(false);
+  relayout();
+});
+
+// headline numbers: shot energy and bolt speed open the energy split, checks open the validation status
+$("ws-headline").addEventListener("click", (e) => {
+  const hl = e.target.closest(".hl");
+  if (!hl) return;
+  const k = [...hl.parentElement.children].indexOf(hl);
+  if (phone()) { setTab(k <= 1 ? "energy" : "matrix"); $("va-tabs").scrollIntoView({ behavior: "smooth" }); return; }
+  showModal(k <= 1 ? "energy" : "matrix");
+});
+
+// ------------------------------------------------------------------ phone tabs
+function setTab(t) {
+  for (const k of ["sec", "curves", "energy", "matrix"]) body.classList.toggle(`tab-${k}`, k === t);
+  document.querySelectorAll("#va-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
+  if (phone()) { $("ws-energy").hidden = t !== "energy"; $("ws-matrix").hidden = t !== "matrix"; }
+}
+document.querySelectorAll("#va-tabs button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+setTab("sec");
+
+// ------------------------------------------------------------------ focus
+const panels = [...document.querySelectorAll(".va-rail .va-p")];
+for (const p of panels) {
+  const wt = p.querySelector(":scope > .wt");
+  if (p.dataset.src) wt.title = `source: ${p.dataset.src} · click to ${"open large / close"}`;
+  const x = document.createElement("button");
+  x.type = "button"; x.className = "va-x"; x.textContent = "⤢"; x.setAttribute("aria-label", "open large");
+  wt.append(x);
+  wt.addEventListener("click", () => focusPanel(body.classList.contains("va-focus") && p.classList.contains("va-focused") ? null : p));
+  p.addEventListener("mouseenter", () => { hot = p.id; drawLeaders(true); });
+  p.addEventListener("mouseleave", () => { hot = null; drawLeaders(true); });
+}
+let focusCam = null;
+function camBtn(name) { return document.querySelector(`#cam-presets [data-cam="${name}"]`); }
+function focusPanel(p) {
+  for (const q of panels) { q.classList.remove("va-focused"); const x = q.querySelector(".va-x"); if (x) x.textContent = "⤢"; }
+  body.classList.remove("va-focus", "va-focus-l", "va-focus-r");
+  if (p) {
+    p.classList.add("va-focused");
+    p.querySelector(".va-x").textContent = "✕";
+    body.classList.add("va-focus", p.closest(".va-left") ? "va-focus-l" : "va-focus-r");
+    const cam = FOCUS_CAM[p.id];
+    if (cam && !phone()) { camBtn(cam)?.click(); focusCam = cam; }
+    else if (focusCam) { camBtn("hero")?.click(); focusCam = null; }
+  } else if (focusCam) { camBtn("hero")?.click(); focusCam = null; }
+  relayout();
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (body.classList.contains("va-focus")) focusPanel(null);
+  else { $("ws-energy").hidden = true; $("ws-matrix").hidden = true; toggleMore(false); }
+});
+
+// ------------------------------------------------------------------ camera: frame the free area between the rails
+function freeRect() {
+  const W = window.innerWidth, H = window.innerHeight;
+  if (phone()) return { x: 0, y: 0, w: W, h: H, W, H, full: true };
+  const cs = getComputedStyle(body);
+  const px = (v) => parseFloat(cs.getPropertyValue(v)) || 0;
+  const edge = px("--edge");
+  const lr = $("va-left").getBoundingClientRect(), rr = $("va-right").getBoundingClientRect();
+  const visL = getComputedStyle($("va-left")).display !== "none" && lr.width > 0;
+  const visR = getComputedStyle($("va-right")).display !== "none" && rr.width > 0;
+  const x0 = visL ? lr.right + edge : 0;
+  const x1 = visR ? rr.left - edge : W;
+  const top = $("va-left").getBoundingClientRect().top || px("--topH");
+  const ro = $("ws-readouts").getBoundingClientRect();
+  const y1 = ro.height > 0 && ro.top > top ? ro.top - 8 : H - px("--tlH");
+  return { x: x0, y: top, w: Math.max(120, x1 - x0), h: Math.max(120, y1 - top), W, H };
+}
+let FR = null;
+function patchCamera() {
+  const V = window.PX2V;
+  const cam = V?.camera;
+  if (!cam || cam.__va) return !!cam;
+  const orig = cam.updateProjectionMatrix.bind(cam);
+  cam.updateProjectionMatrix = function () {
+    const host = $("view");
+    const W = host.clientWidth || window.innerWidth, H = host.clientHeight || window.innerHeight;
+    const f = FR;
+    if (f && !f.full && W > 0 && H > 0) {
+      // the free area is the camera's "full image"; the canvas is a window onto it (three.js view offset)
+      this.aspect = f.w / f.h;
+      this.view = { enabled: true, fullWidth: f.w, fullHeight: f.h, offsetX: -f.x, offsetY: -f.y, width: W, height: H };
+    } else {
+      this.aspect = W / H;
+      this.view = null;
+    }
+    orig();
+  };
+  cam.__va = true;
+  return true;
+}
+function relayoutNow() {
+  FR = freeRect();
+  if (patchCamera()) { window.PX2V.camera.updateProjectionMatrix(); window.PX2V.requestDraw?.(); }
+  drawLeaders(true);
+}
+function relayout() {
+  relayoutNow();
+  requestAnimationFrame(relayoutNow); // once more after the browser has laid out a class change
+}
+window.addEventListener("resize", relayout);
+
+// ------------------------------------------------------------------ leaders: panel to part
+let hot = null;
+let lastSig = "";
+const box = new THREE.Box3();
+const v3 = new THREE.Vector3();
+function anchorPoint(keys) {
+  const S = window.PX2V?.S;
+  const pm = S?.partmap?.parts;
+  if (!pm) return null;
+  box.makeEmpty();
+  for (const k of keys) for (const n of pm[k]?.nodes || []) { const p = S.byNode[n]; if (p?.mesh?.visible) box.expandByObject(p.mesh); }
+  if (box.isEmpty()) return null;
+  box.getCenter(v3).project(window.PX2V.camera);
+  if (v3.z > 1 || v3.z < -1) return null;
+  const host = $("view").getBoundingClientRect();
+  return { x: host.left + (v3.x + 1) / 2 * host.width, y: host.top + (1 - v3.y) / 2 * host.height };
+}
+function drawLeaders(force) {
+  const svg = $("va-leaders");
+  const V = window.PX2V;
+  if (!svg || !V?.ready || phone() || body.classList.contains("va-bare") || body.classList.contains("present")) { if (svg) svg.innerHTML = ""; return; }
+  const c = V.camera;
+  const sig = [...c.matrixWorld.elements, ...c.projectionMatrix.elements.slice(0, 9), V.S.u, hot, body.className, innerWidth, innerHeight].join(",");
+  if (!force && sig === lastSig) return;
+  lastSig = sig;
+  const out = [];
+  for (const p of panels) {
+    const keys = (p.dataset.anchor || "").split(",").filter(Boolean);
+    if (!keys.length) continue;
+    const r = p.getBoundingClientRect();
+    if (!r.width || getComputedStyle(p).display === "none") continue;
+    const left = !!p.closest(".va-left");
+    const always = left || p.classList.contains("va-focused");
+    if (!always && hot !== p.id) continue;
+    const a = anchorPoint(keys);
+    if (!a) continue;
+    const x0 = left ? r.right : r.left;
+    const y0 = r.top + Math.min(16, r.height / 2);
+    const cls = hot === p.id || p.classList.contains("va-focused") ? "hot" : "";
+    out.push(`<g class="${cls}" data-p="${p.id}"><line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${a.x.toFixed(1)}" y2="${a.y.toFixed(1)}"/><circle cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="3.5"/></g>`);
+  }
+  svg.innerHTML = out.join("");
+}
+function tick() {
+  drawLeaders(false);
+  requestAnimationFrame(tick);
+}
+
+// ------------------------------------------------------------------ boot
+async function boot() {
+  for (let k = 0; k < 1200 && !(window.PX2V?.ready && body.dataset.wsReady === "1"); k++) await new Promise((r) => setTimeout(r, 50));
+  relayout();
+  requestAnimationFrame(tick);
+  if (params.has("focus")) {
+    const p = $(params.get("focus"));
+    if (p && p.classList.contains("va-p")) focusPanel(p);
+  }
+  if (params.has("tab")) setTab(params.get("tab"));
+  body.dataset.vaReady = "1";
+  if (params.has("vacheck")) await selfCheck();
+}
+
+// ------------------------------------------------------------------ ?vacheck=1: what the test reads
+async function selfCheck() {
+  const res = { ws_ready: body.dataset.wsReady, viewer_ready: !!window.PX2V?.ready };
+  // timers, not animation frames: a --dump-dom browser runs on virtual time and may never paint a frame
+  const frame = () => new Promise((r) => setTimeout(() => { relayoutNow(); r(); }, 120));
+  await frame();
+  // every function of the workstation: its control is in the page (ids of ws.html)
+  const IDS = ["view", "build-3d", "preset-3d", "cam-presets", "btn-fit-sel", "follow-bolt", "tree", "tree-filter", "part-info", "effort-legend",
+    "overlay-toggles", "force-scale", "force-families", "notes", "geom-badge", "mesh-badge", "run-badge", "nv-badge", "ws-headline",
+    "ws-section", "ws-m-carriage", "ws-m-pins", "ws-m-cam", "ws-m-link", "ws-p-draw", "ws-p-hand", "ws-p-igl", "ws-p-strain", "ws-p-latch",
+    "ws-p-shot", "ws-p-v", "ws-energy", "ws-matrix", "ws-contour", "ws-readouts", "ws-strip", "tl-prev", "tl-play", "tl-next", "tl-speed",
+    "tl-loop", "tl-slider", "tl-bands", "tl-chips", "tl-readout", "btn-load", "btn-shoot", "btn-load-shoot", "slowmo", "bolt-gr", "dry-fire",
+    "ea-kn", "ws-caption", "cutaway", "selftest"];
+  res.missing_ids = IDS.filter((id) => !$(id));
+  res.has_looks = document.querySelectorAll("button[data-look]").length === 2 && document.querySelectorAll("button[data-view]").length === 3;
+  // 2D and 3D together by default: the canvas and the sections are on screen, side by side
+  const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 40 && r.height > 40 && getComputedStyle(el).display !== "none"; };
+  const canv = $("view").querySelector("canvas");
+  res.view_css = canv ? [canv.clientWidth, canv.clientHeight] : null;
+  res.inner = [document.documentElement.clientWidth, document.documentElement.clientHeight]; // without a scrollbar
+  res.phone = phone();
+  res.sections_visible = ["w-sec", "w-carr", "w-pins", "w-cam", "w-link"].filter((id) => vis($(id))).length;
+  res.curves_visible = ["w-draw", "w-hand", "w-igl", "w-strain", "w-latch", "w-shot", "w-v"].filter((id) => vis($(id))).length;
+  // the windows drew something: count non-blank pixels of each panel's canvases
+  const inked = (id) => {
+    let n = 0;
+    for (const c of $(id).querySelectorAll("canvas")) {
+      try {
+        const g = c.getContext("2d");
+        if (!g || !c.width || !c.height) continue;
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        for (let i = 3; i < d.length; i += 4 * 7) if (d[i] > 0) n++;
+      } catch { /* a WebGL canvas */ }
+    }
+    return n;
+  };
+  res.inked = Object.fromEntries(["ws-section", "ws-m-carriage", "ws-m-pins", "ws-m-cam", "ws-m-link", "ws-p-draw", "ws-p-hand", "ws-p-igl", "ws-p-strain", "ws-p-latch", "ws-p-shot", "ws-p-v"]
+    .filter((id) => vis($(id))).map((id) => [id, inked(id)])); // the phone shows one group at a time
+  res.readouts = $("ws-readouts").querySelectorAll(".ro").length;
+  res.headline = $("ws-headline").querySelectorAll(".hl").length;
+  // smallest HTML text on the main screen (canvas figure text is the shared plot code's, not counted)
+  let minPx = 99, minWhere = "";
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    if (!t.textContent.trim()) continue;
+    const el = t.parentElement;
+    if (!el || el.closest("[hidden], .va-pop, .va-drawer, .va-tray, #va-check, #selftest, script, style, #labels, #load-card, #ws-caption")) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) continue;
+    const s = getComputedStyle(el);
+    if (s.display === "none" || s.visibility === "hidden" || s.opacity === "0") continue;
+    let hiddenAnc = false;
+    for (let a = el; a && a !== body; a = a.parentElement) { const sa = getComputedStyle(a); if (sa.display === "none" || sa.visibility === "hidden" || sa.opacity === "0") { hiddenAnc = true; break; } }
+    if (hiddenAnc) continue;
+    const fs = parseFloat(s.fontSize);
+    if (fs === 0) continue; // text hidden on purpose (the phone's band names)
+    if (fs < minPx) { minPx = fs; minWhere = `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}.${el.className}: ${t.textContent.trim().slice(0, 30)}`; }
+  }
+  res.min_text_px = minPx;
+  res.min_text_where = minWhere;
+  // nothing floats on top of another floating thing on the main screen
+  const rects = ["va-left", "va-right", "ws-readouts"].map((id) => [id, $(id).getBoundingClientRect()]).filter(([, r]) => r.width > 0);
+  const ov = [];
+  for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+    const [a, ra] = rects[i], [b, rb] = rects[j];
+    if (ra.left < rb.right - 1 && rb.left < ra.right - 1 && ra.top < rb.bottom - 1 && rb.top < ra.bottom - 1) ov.push(`${a}/${b}`);
+  }
+  res.overlaps = ov;
+  res.free = FR ? [Math.round(FR.x), Math.round(FR.y), Math.round(FR.w), Math.round(FR.h)] : null;
+  res.view_offset = !!window.PX2V.camera.view?.enabled;
+  res.leaders = $("va-leaders").querySelectorAll("line").length;
+  // the cursor still drives the windows: move it and see the trigger section redraw
+  const before = inked("ws-section");
+  const u0 = window.PX2V.S.u;
+  window.PX2V.setU(0.62);
+  await frame();
+  res.scrub_moved = Math.abs(window.PX2V.S.u - u0) > 1e-6;
+  res.scrub_section_inked = inked("ws-section") > 0 && before > 0;
+  // focus the trigger section: it opens large, the camera goes to the Trigger preset, Escape closes it
+  if (!phone()) {
+    const w0 = $("w-sec").getBoundingClientRect().width;
+    $("w-sec").querySelector(".wt").click();
+    await new Promise((r) => setTimeout(r, 400));
+    await frame();
+    res.focus_width = [Math.round(w0), Math.round($("w-sec").getBoundingClientRect().width)];
+    res.focus_cam_on = camBtn("trigger")?.classList.contains("on") ?? null;
+    res.focus_others_hidden = ["w-carr", "w-pins", "w-cam", "w-link"].every((id) => !vis($(id)));
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    await frame();
+    res.unfocus_ok = !body.classList.contains("va-focus") && vis($("w-carr"));
+  }
+  // the headline's checks open the validation status
+  if (!phone()) {
+    const hls = $("ws-headline").querySelectorAll(".hl");
+    if (hls[2]) hls[2].click();
+    res.matrix_opens = !$("ws-matrix").hidden && $("ws-matrix").querySelectorAll("tr").length > 2;
+    $("ws-matrix").hidden = true;
+  }
+  res.pass = !res.missing_ids.length && res.has_looks && res.viewer_ready && res.ws_ready === "1" && res.min_text_px >= 13
+    && res.sections_visible === 5 && Object.keys(res.inked).length >= 5 && Object.values(res.inked).every((n) => n > 0) && res.readouts >= 12 && res.headline === 5
+    && res.scrub_moved && (phone() || (res.curves_visible === 7 && !res.overlaps.length && res.view_offset && res.leaders >= 3
+      && res.focus_width[1] > res.focus_width[0] * 1.5 && res.focus_cam_on && res.focus_others_hidden && res.unfocus_ok && res.matrix_opens));
+  $("va-check").textContent = JSON.stringify(res);
+}
+
+boot().catch((err) => { console.error(`TWIN-UI3-A: ${err && err.stack ? err.stack : err}`); body.dataset.vaReady = "error"; });

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PX2 twin · one canvas</title>
+<link rel="stylesheet" href="/web/3d/viewer.css">
+<link rel="stylesheet" href="/web/3d/ws/ws.css">
+<link rel="stylesheet" href="/web/3d/ws_v/a/a.css">
+<script>/* TWIN-UI3-A: default build p2_pick (as ws.html); runs before the module scripts read the URL. */
+if (!new URLSearchParams(location.search).has("build")) { const u = new URL(location.href); u.searchParams.set("build", "p2_pick"); history.replaceState(null, "", u); }
+document.documentElement.classList.add("va-html");</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/web/3d/vendor/three/three.module.min.js",
+    "three/addons/": "/web/3d/vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body class="va">
+<!-- the canvas: the 3D assembly fills the page; everything else floats over it -->
+<main class="va-stage" id="w-view">
+  <div class="wb ws-view">
+    <div id="view"></div>
+    <div id="labels"></div>
+    <svg id="va-leaders" aria-hidden="true"></svg>
+    <div id="checks-panel" class="floating"></div>
+    <div id="force-tip" hidden></div>
+    <div id="cutaway" hidden></div>
+    <div id="load-card" hidden></div>
+    <div id="hud" class="floating"><div id="shot-clock" class="clock"></div><div id="hud-body"></div></div>
+    <div class="ws-caption" id="ws-caption" hidden></div>
+    <div class="ws-contour va-contour" id="ws-contour"></div>
+  </div>
+</main>
+
+<!-- top: name and build, camera, the five headline numbers, three quiet buttons -->
+<header class="va-top">
+  <div class="va-id">
+    <span class="va-name" title="PX2 Digital Twin, reverse-draw compound crossbow · frame B, mm, N · simulated on assumed inputs, nothing measured yet">PX2</span>
+    <label class="va-build" title="build"><select id="build-3d" aria-label="build"></select></label>
+  </div>
+  <div class="va-cams seg" role="group" aria-label="Camera presets" id="cam-presets">
+    <button type="button" data-cam="hero">Hero</button>
+    <button type="button" data-cam="side">Side</button>
+    <button type="button" data-cam="top">Top</button>
+    <button type="button" data-cam="trigger" title="cut-away close-up on the latch: right-side parts in front hidden">Trigger</button>
+    <button type="button" data-cam="cam">Cam</button>
+    <button type="button" id="btn-fit-sel" title="fit the view to the selection (or the whole assembly)">Fit</button>
+  </div>
+  <div id="ws-headline" class="ws-headline va-head" title="click a number for its panel"></div>
+  <div class="va-btns">
+    <button type="button" class="va-ib drawer-btn" data-drawer="left" title="parts (CAD tree)">Parts</button>
+    <button type="button" class="va-ib drawer-btn" data-drawer="right" title="selection, load colour, overlays, force arrows, notes">Inspect</button>
+    <button type="button" class="va-ib" id="va-more-btn" aria-expanded="false" title="look, views, presets, sources, modes">More</button>
+  </div>
+</header>
+
+<!-- More: everything of the old tool strip that is set once, not watched -->
+<div class="va-pop" id="va-more" hidden>
+  <div class="va-pg"><div class="va-pk">Look</div>
+    <div class="seg" role="group" aria-label="Look"><button type="button" data-look="realistic">Realistic</button><button type="button" data-look="engineering">Engineering</button></div></div>
+  <div class="va-pg"><div class="va-pk">Orthographic</div>
+    <div class="seg" role="group" aria-label="View"><button type="button" data-view="iso">Iso</button><button type="button" data-view="top">Top</button><button type="button" data-view="side">Side</button></div></div>
+  <div class="va-pg"><div class="va-pk">Camera</div>
+    <label class="follow" title="the camera rides with the bolt during the shot (orbit and zoom still work)"><input type="checkbox" id="follow-bolt"> follow the bolt</label></div>
+  <div class="va-pg"><div class="va-pk">Preset</div><label class="psel"><select id="preset-3d" aria-label="preset"></select></label></div>
+  <div class="va-pg"><div class="va-pk">Sources</div>
+    <div class="va-badges ws-status"><span id="geom-badge" class="badge">CAD: loading…</span><span id="mesh-badge" class="badge">geometry: loading…</span><span id="run-badge" class="badge">Sims: loading…</span><span id="nv-badge" class="badge">…</span></div></div>
+  <div class="va-pg"><div class="va-pk">Panels</div>
+    <div class="va-links"><button type="button" class="va-lk" data-open="energy">Shot energy split</button><button type="button" class="va-lk" data-open="matrix">Validation status</button><button type="button" class="va-lk" id="va-hide-panels">Hide panels (3D only)</button></div></div>
+  <div class="va-pg"><div class="va-pk">Modes</div>
+    <div class="va-links"><a class="link" href="?build=p2_pick&amp;present=">Presentation 16:9</a><a class="link" href="?build=p2_pick&amp;present=trigger">Trigger</a><a class="link" href="?build=p2_pick&amp;present=shot">Shot</a><a class="link" href="?build=p2_pick&amp;present=45">4:5</a><a class="link" href="?build=p2_pick&amp;record">Record tour</a><a class="link" href="/web/3d/ws.html?build=p2_pick">Classic workstation</a><a class="link" href="/panels" target="_top">2D panels</a></div></div>
+</div>
+
+<!-- left rail: the mechanism in 2D, anchored to its parts in 3D by a leader -->
+<aside class="va-rail va-left" id="va-left" aria-label="sections">
+  <section class="win va-p va-tall" id="w-sec" data-anchor="nut,sear,trigger" data-src="latch_contact outlines"><header class="wt">Trigger section<span class="ws-src">XZ at y = 0</span></header><div class="wb" id="ws-section"></div></section>
+  <section class="win va-p" id="w-carr" data-anchor="carriage" data-src="carriage_statics"><header class="wt">Carriage<span class="ws-src">side section</span></header><div class="wb" id="ws-m-carriage"></div></section>
+  <div class="va-pair">
+    <section class="win va-p" id="w-pins" data-anchor="carriage" data-src="slider_beam + carriage_statics"><header class="wt">Pins<span class="ws-src">W300 sliders</span></header><div class="wb" id="ws-m-pins"></div></section>
+    <section class="win va-p" id="w-cam" data-anchor="cam_left" data-src="draw_force"><header class="wt">Cam<span class="ws-src">plan</span></header><div class="wb" id="ws-m-cam"></div></section>
+  </div>
+  <section class="win va-p" id="w-link" data-anchor="lever,midarm" data-src="carriage_statics"><header class="wt">Linkage<span class="ws-src">side</span></header><div class="wb" id="ws-m-link"></div></section>
+</aside>
+
+<!-- right rail: the curves, small multiples -->
+<aside class="va-rail va-right" id="va-right" aria-label="curves">
+  <section class="win va-p va-c" id="w-draw" data-anchor="limb_tip_left" data-src="draw_force"><header class="wt">Draw force<span class="ws-src">N vs draw mm</span></header><div class="wb plotbox" id="ws-p-draw"></div></section>
+  <section class="win va-p va-c" id="w-hand" data-anchor="lever" data-src="carriage_statics"><header class="wt">Hand force<span class="ws-src">N vs draw mm</span></header><div class="wb plotbox" id="ws-p-hand"></div></section>
+  <section class="win va-p va-c" id="w-igl" data-anchor="carriage" data-src="carriage_statics, per pin"><header class="wt">Iglidur W300<span class="ws-src">MPa vs draw mm</span></header><div class="wb plotbox" id="ws-p-igl"></div></section>
+  <section class="win va-p va-c" id="w-strain" data-anchor="limb_tip_left" data-src="draw_force"><header class="wt">Limb strain<span class="ws-src">% vs draw mm</span></header><div class="wb plotbox" id="ws-p-strain"></div></section>
+  <section class="win va-p va-c" id="w-latch" data-anchor="nut,sear" data-src="latch_contact"><header class="wt">Latch contacts<span class="ws-src">N, trigger pull</span></header><div class="wb plotbox" id="ws-p-latch"></div></section>
+  <section class="win va-p va-c" id="w-shot" data-anchor="" data-src="shot_dynamics"><header class="wt">String and cable<span class="ws-src">N vs ms</span></header><div class="wb plotbox" id="ws-p-shot"></div></section>
+  <section class="win va-p va-c" id="w-v" data-anchor="" data-src="shot_dynamics"><header class="wt">Bolt speed<span class="ws-src">m/s vs ms</span></header><div class="wb plotbox" id="ws-p-v"></div></section>
+</aside>
+
+<!-- the numbers under the cursor, quiet over the 3D view -->
+<div id="ws-readouts" class="ws-readouts va-ro"></div>
+
+<!-- panels on demand: energy split and validation status (the headline numbers open them) -->
+<section class="win va-p va-modal win-energy" id="ws-energy" data-src="shot_energy, shot_dynamics" hidden></section>
+<section class="win va-p va-modal win-matrix" id="ws-matrix" data-src="run_info checks, audits, subsystem map" hidden></section>
+
+<!-- inspector and parts drawers (the viewer fills them) -->
+<aside class="left drawer va-drawer" id="drawer-left">
+  <h2>Parts <span class="muted">(CAD tree)</span></h2>
+  <input id="tree-filter" type="search" placeholder="filter parts">
+  <div id="tree"></div>
+</aside>
+<aside class="right drawer va-drawer" id="drawer-right">
+  <h2>Selection</h2>
+  <div id="part-info"><span class="muted">Click a part in the view or the tree.</span></div>
+  <h2>Load colour</h2>
+  <div id="effort-legend"></div>
+  <h2>Overlays</h2>
+  <div id="overlay-toggles"></div>
+  <h2>Force arrows</h2>
+  <label class="fsel">Scale <select id="force-scale" title="one scale for every arrow"></select></label>
+  <div id="force-families"></div>
+  <div id="force-legend" class="muted"></div>
+  <h2>Notes</h2>
+  <div id="notes"></div>
+</aside>
+
+<!-- the one slim timeline; the shot controls, phase chips, traces and raw sample open above it -->
+<footer class="timeline ws-timeline va-tl">
+  <div class="va-tray" id="va-tray">
+    <div class="ws-strip-row"><div id="ws-strip" class="ws-strip"></div></div>
+    <div class="ws-shot-row">
+      <div id="shot-bar" role="group" aria-label="shot">
+        <span class="sb-group"><button type="button" id="btn-load" title="play the loading phases (not to time scale)">Load</button><button type="button" id="btn-shoot" title="trigger pull, release, then the shot in slow motion">Shoot</button><button type="button" id="btn-load-shoot">Load and shoot</button></span>
+        <label title="the shot (launch, after-shot) plays in physical time slowed by this factor">Slow motion <select id="slowmo"></select></label>
+        <label class="bolt-sl" title="bolt mass: the API re-runs the shot when the slider is released">Bolt <input id="bolt-gr" type="range" min="100" max="600" step="1" list="bolt-marks"><datalist id="bolt-marks"></datalist><output id="bolt-gr-out"></output></label>
+        <span id="bolt-refs" class="refs" title="reference bolts"></span>
+        <label class="dry" title="no bolt on the string"><input type="checkbox" id="dry-fire"> dry fire</label>
+        <label title="string stiffness EA (assumed band)">String EA <select id="ea-kn"></select><span id="ea-prov"></span></label>
+        <span id="shot-status"></span>
+      </div>
+      <div id="tl-chips" role="group" aria-label="phases"></div>
+      <details class="ws-raw"><summary>raw sample</summary><div id="tl-readout"></div><div id="anim-status" class="muted"></div></details>
+    </div>
+  </div>
+  <div class="ws-tl-row">
+    <div class="tl-controls">
+      <button type="button" id="tl-prev" title="previous sample" aria-label="previous sample">◀</button>
+      <button type="button" id="tl-play">Play</button>
+      <button type="button" id="tl-next" title="next sample" aria-label="next sample">▶</button>
+      <select id="tl-speed" title="playback speed (u is a presentation scale, not time)"></select>
+      <label class="tl-loop" title="loop the cycle"><input type="checkbox" id="tl-loop" checked> loop</label>
+    </div>
+    <div class="tl-track">
+      <div id="tl-bands"></div>
+      <div id="tl-cursor"></div>
+      <input id="tl-slider" type="range" min="0" max="1" step="any" value="0" aria-label="cycle">
+    </div>
+    <button type="button" class="va-ib ws-shot-toggle" id="ws-shot-toggle" aria-expanded="false" title="shot controls, phases, cycle traces, raw sample">Shot ▴</button>
+  </div>
+</footer>
+
+<!-- phone: which group of panels shows under the 3D view -->
+<nav class="va-tabs" id="va-tabs" aria-label="panels">
+  <button type="button" data-tab="sec" class="on">Sections</button>
+  <button type="button" data-tab="curves">Curves</button>
+  <button type="button" data-tab="energy">Energy</button>
+  <button type="button" data-tab="matrix">Checks</button>
+</nav>
+
+<div id="scrim" hidden></div>
+<pre id="selftest" hidden></pre>
+<pre id="va-check" hidden></pre>
+
+<script type="module" src="/web/3d/viewer.js"></script>
+<script type="module" src="/web/3d/ws/workstation.js"></script>
+<script type="module" src="/web/3d/ws_v/a/a.js"></script>
+</body>
+</html>
