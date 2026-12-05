@@ -500,7 +500,9 @@ def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, ti
         cmd += ["--add-dir", cad_dir]
     logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}.json")
     t0 = time.time()
-    rc, out, err, flag = run_proc(cmd, cwd, timeout_s, compute_env(settings))
+    # Gabriel 12-05: no agent session goes past ~400k context; compact as if the window were 400k.
+    env = dict(compute_env(settings), CLAUDE_CODE_AUTO_COMPACT_WINDOW=str(settings.get("compact_window") or 400000))
+    rc, out, err, flag = run_proc(cmd, cwd, timeout_s, env)
     with open(logf, "w", encoding="utf-8", newline="\n") as f:
         f.write(out if out.strip() else json.dumps({"rc": rc, "flag": flag, "stderr": err[-4000:]}))
     meta, text = parse_claude_json(out)
