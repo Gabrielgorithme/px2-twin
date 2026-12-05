@@ -1663,6 +1663,22 @@
     "Interference table at stowed, catch, mid-stroke, full draw, rear stop and the nut's angles; front tuck-in grooves done or split off with a reason.",
     "docs/cad/CAD-CARW.md and docs/handoffs/CAD-CARW.md with ## Decisions."
    ]
+  },
+  {
+   "id": "TWIN-HATCH",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d",
+   "title": "Quick fix (Gabriel 12-05): the stripes on no-value (purple) parts in the 3D view much more subtle",
+   "spec": "Gabriel 12-05 14:10: make the stripes on the purple no-value parts way more subtle. The hatch is in px2_twin/web/3d/effort.js line ~55: `if (hk < 1.6 * uHatchPx) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(NO_SIM_HATCH_LIN), 0.6);` (TWIN-UI4-B; docs/handoffs/TWIN-UI4-B.md 'No-value cue'). Lower the mix strength a lot (about 0.6 -> 0.15-0.2) and keep the stripe width (or slightly thinner); the stripes must still be visible up close, so a no-value part can be told from a real 0.0. Update the legend swatch in viewer.js (~line 621, NO_SIM_CSS) to match. Keep va_look.js's self-check passing (it checks hatched === true, not the strength). Change nothing else. Viewer self-tests run from PowerShell; close any browser in a finally; one before/after screenshot in docs/twin_ui/hatch/; docs/handoffs/TWIN-HATCH.md short, with ## Decisions.",
+   "acceptance": [
+    "Hatch mix strength lowered a lot (stated before/after), stripes still visible up close; legend swatch matches.",
+    "Viewer self-tests pass (run from PowerShell); one before/after screenshot; nothing else changed."
+   ],
+   "model": "claude-haiku-5-5",
+   "audit_model": "claude-haiku-5-5"
   }
  ]
 }
