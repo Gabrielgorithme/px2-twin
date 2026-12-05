@@ -63,7 +63,9 @@ Frame B, mm, N. No SolidWorks, no CAD edit, the nut untouched.
   frozen preset and a kink run.
 - Through those lists: carriage_statics, slider_beam, and latch_contact (new optional `f_string_N`: the nut-held force
   at the latched x).
-- shot_dynamics' nut-held energy (`nut_kink_r`).
+- shot_dynamics' nut-held energy (`nut_kink_r`), when a definition sets `shot_nut: "seat"`. Neither build does
+  (decision 12): both shots keep BAL-04's nut kink, and the seat's nut-held energy is in
+  `summary['build']['seat']['nut']['latched']['dU_J']`.
 - The twin cycle: per-sample seat channel `string_seat`, `string_seat_width_mm`, `string_seat_edge_y_B`,
   `string_seat_kink_y_B`, `string_seat_kink_r_mm`, and the string shape drawn on the seat's arc.
 - `animate.js` `drawTube` records the seat on the primary string's tube.
@@ -105,6 +107,11 @@ string, nut, shot. A 1.0 mm gap or an R1.0 edge moves its rows by under 1 % (`sc
 | shot peaks 400 gr: Tp / Ts / axle, N | 264.7 / 542.8 / 710.8 | 268.4 / 547.3 / 716.8 | **+1.38** / +0.84 / +0.85 % | = | |
 | dry fire: nock v / Tp / Ts / axle | 123.60 m/s / 861.9 / 1704.5 / 2230.5 N | 123.24 / 859.0 / 1698.9 / 2223.3 | −0.29 to −0.33 % | = | |
 
+**Shot rows** (energy at the shot, bolt speeds, shot peaks, dry fire): the "after" column is the shot run with its
+nut-held energy on the nut seat (`string_seat.shot_nut: "seat"`). The twin's `p2_pick` shot keeps BAL-04's nut kink
+(decision 12), so its shot still shows the "before" column (15.068 J, 50.32 / 41.22 / 33.28 m/s). On the nut seat the
+energy is 14.941 J (simulated), the same number the build reports as `summary['build']['seat']['nut']['latched']['dU_J']`.
+
 **Twin samples:** the twin's per-sample values are still draw_force `points` (on the nut seat in p2_pick), so they
 moved like the nut rows above (−0.83 %). For example the latched sample (pull-away end, x −182.863) went from 329.6 to
 326.9 N. While cocking they are the nut-seat curve, not the sliders: 172.5 → 171.0 N at the end of the draw segment,
@@ -114,7 +121,8 @@ where the sliders give 191.1 N (+11.8 %). The rear-stop samples still carry no s
 **Moved by more than 1 %:**
 - latch_contact's force and its contact forces and trigger pull (−1.1 to −1.7 %). It now gets the nut-held force at
   the latched x, not the full-draw force.
-- The 400 gr shot's Tp peak (+1.38 %). Its peak is the stop peak after departure, and it does not scale with energy.
+- The 400 gr shot's Tp peak (+1.38 %), with the shot on the nut seat. Its peak is the stop peak after departure, and it
+  does not scale with energy. The twin's shot keeps the before value (decision 12).
 - STR-SIZE's static primary input (+9 %, §6).
 
 Everything else moved under 1 %.
@@ -231,7 +239,7 @@ At the rear-stop samples the viewer shows the string shape held from the last sa
    - Why: the presets are frozen reference rows with byte-identity tests, and the difference is under 1 %. The twin
      (p2_pick) is the Prototype 2 and gets the seats.
 3. **Both p2_pick and p2_pick_strbal put their sims on the seats.** The STR-03 summary keys are solved separately on
-   STR-03's holders, and strbal's shot keeps BAL-04's nut kink.
+   STR-03's holders, and both shots keep BAL-04's nut kink (decision 12).
    - Alternative: seats in p2_pick only. That breaks TWIN-1C's audited invariant "p2_pick differs from strbal only in
      the shot", and I may not edit that test.
    - Why: this keeps that invariant, keeps STR-03 / BAL-04 reproduced, and the STR-03 summary keys are the "before"
@@ -271,3 +279,13 @@ At the rear-stop samples the viewer shows the string shape held from the last sa
       442.8 N, margin 157 N (26 %) to 600 and 74 N (14 %) to 517. Pass.
     - Alternative: judge on the hand-over peak the nut actually sees (376.7 N). Kept as information only; changing the
       basis of a hard limit is Gabriel's call, and the lock's basis passes anyway.
+12. **Both shots keep BAL-04's nut kink (3.5236); p2_pick no longer puts its shot on the nut seat.** (Rework after the
+    merge run.)
+    - Why: with `p2_pick` on the seat and `p2_pick_strbal` on BAL-04's kink, the two shots differed in energy (14.941 vs
+      15.068 J). That broke TWIN-1C's audited test "p2_pick differs from strbal only in the cam" at merge, and I may not
+      edit it. Putting strbal's shot on the seat too would break the BAL-04 reproduction (−0.84 % against 1e-3).
+    - The seat's effect on the shot is −0.84 % energy and −0.3 % bolt speed, under the 1 % line of this task. It is
+      stated in §4 and in the build's seat summary (nut-held dU 14.941 J). The before values are the higher loads, so
+      the margins in §6 hold on either.
+    - Alternative: a second shot run per build on the seat. Rejected: about a minute per uncached build for a change
+      under 1 %. A definition can still ask for it with `shot_nut: "seat"`.
