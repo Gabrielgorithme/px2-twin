@@ -328,7 +328,48 @@ async function loadPartMap(id) {
     S.stringSpec = null;
   }
   S.anim.setStringSpec(S.stringSpec);
+  await useDisplayDrivers(id);
   if (S.anim.missingNodes.length) S.errors.push(`part map nodes missing in the mesh: ${S.anim.missingNodes.join(", ")}`);
+}
+
+// TWIN-UI4-C: motion the part map leaves out.
+//   - Trigger: a map that leaves it static (2026-12-04 export: its CAD outline differs from the sim's profile by up to
+//     1.57 mm outside the latch zone, TWIN-13 section 4) still turns it, by the payload's poses.trigger (the channel the
+//     trigger section draws) about the contract pivot. Reference: the CAD body is drawn as exported at contract angle
+//     0 deg, the latched rest angle at which TWIN-13 measured the latch zone (x > -205) within 0.48 mm of the sim
+//     outline. Marked "sim angle": the angle is simulated, the outline is the CAD's.
+//   - HandleSwivel: no sim poses it (a free hinge on its M4x30 pivot bolt in CAD). It turns rearward by the display
+//     rule of twin/swivel_rule_<mesh>.json (checks/swivel_clearance.py: the smallest turn that keeps the arm 2 mm
+//     clear, up to its stop), driven by the drawn lever angle. Marked "display rule". A clash the rule cannot avoid is
+//     reported with its lever angle in the animation status line.
+const TRIGGER_REF_DEG = 0;
+async function useDisplayDrivers(id) {
+  const tr = S.partmap.parts?.trigger;
+  if (tr && tr.animated !== true) {
+    S.anim.driveBySimAngle("trigger", TRIGGER_REF_DEG,
+      `turned by the simulated trigger angle (payload poses.trigger, the trigger section's channel) about the trigger pivot; CAD body as exported at ${TRIGGER_REF_DEG} deg. ` +
+      `Its outline is the CAD's, not the sim profile (they differ by up to ${tr.residual_mm ?? 1.57} mm outside the latch zone, TWIN-13). Part map: ${tr.reason || "animated: false"}`);
+  }
+  S.swivelRule = null;
+  try {
+    const r = await fetch(`/web/3d/twin/swivel_rule_${id}.json`);
+    if (r.ok) {
+      const rule = await r.json();
+      if (S.anim.addRule(rule)) S.swivelRule = rule;
+    }
+  } catch (_) {
+    S.swivelRule = null;
+  }
+}
+
+// TWIN-UI4-C: the swivel's state now, and the CAD clash it cannot avoid (rule file, measured on the CAD export).
+function swivelNow() {
+  const d = S.anim?.rules?.[S.swivelRule?.part];
+  if (!d) return null;
+  const R = S.swivelRule;
+  const on = R.clash_onset_lever_deg;
+  const clash = d.driverDeg !== null && typeof on === "number" && d.driverDeg < on;
+  return { part: d.id, lever_deg: d.driverDeg, swivel_deg: d.deg, clash, onset_deg: on, rear: R.clash_at_rear_stop };
 }
 
 // TWIN-UI2: the drawn string diameters and where they come from (placeholder marked).
@@ -377,6 +418,12 @@ function markTree() {
     if (r.kind === "static_na") {
       m.textContent = "not animated";
       m.title = `stays at its CAD pose: ${r.reason || "listed animated: false in the part map"}`;
+    } else if (r.kind === "display") {
+      m.textContent = "sim angle";
+      m.title = r.reason;
+    } else if (r.kind === "rule") {
+      m.textContent = "display rule";
+      m.title = `not a simulation: ${r.reason}`;
     } else if (r.kind === "rigid") {
       m.textContent = r.part;
       m.title = `moves with the contract pose of ${r.part}`;
@@ -407,9 +454,16 @@ function renderAnimStatus() {
     return;
   }
   const nR = Object.values(S.anim.rigid).filter((r) => r.animated).length;
-  const na = Object.values(S.anim.rigid).filter((r) => !r.animated).map((r) => r.id);
+  const na = Object.values(S.anim.rigid).filter((r) => !r.animated && !r.display).map((r) => r.id);
+  const disp = Object.values(S.anim.rigid).filter((r) => !r.animated && r.display).map((r) => r.id);
   const parts = [`Moving: ${nR} rigid parts, ${Object.keys(S.anim.limbs).length} bent limbs, ${Object.keys(S.anim.tubes).length} string tubes`];
   if (na.length) parts.push(`not animated: ${na.join(", ")}`);
+  if (disp.length) parts.push(`sim angle on the CAD body: ${disp.join(", ")}`);
+  const sw = swivelNow();
+  if (sw) {
+    parts.push(`HandleSwivel by display rule (not a sim): ${sw.swivel_deg === null ? "at its CAD pose" : `${sw.swivel_deg.toFixed(1)}° at lever ${sw.lever_deg.toFixed(1)}°`} ${provChip("assumed")}`);
+    if (sw.clash) parts.push(`<span class="held">CAD clash: the arm plates cut the HandleSwivel boss at its pivot from lever ${sw.onset_deg}° (${sw.rear ? `${sw.rear.arm_interference_mm3} mm³ at ${sw.rear.lever_deg}°, ` : ""}whatever the swivel angle)</span>`);
+  }
   if (st.notSim.length) parts.push(`drawn by assumption: ${st.notSim.join(", ")} ${provChip("assumed")}`);
   if (st.held.length) parts.push(`<span class="held">held (no pose in the contract here, last one shown): ${st.held.join(", ")}</span> ${provChip("assumed")}`);
   if (st.cadPose.length) parts.push(`at CAD pose (none yet): ${st.cadPose.join(", ")}`);
@@ -684,7 +738,7 @@ function computeExtraForces() {
       // TWIN-13: a trigger the part map leaves static (2026-12-04 export, TWIN-13 handoff section 4) keeps its
       // identity matrix, so the arrow sits on the blade as drawn, at the CAD pose, instead of being dropped
       if (!pose || !r || !cad || !anim?.rigid?.trigger) continue;
-      const trigStatic = !anim.rigid.trigger.animated;
+      const trigStatic = !anim.rigid.trigger.animated && !anim.rigid.trigger.display;
       const fc = fingerPointCad(cad, r);
       if (!fc) continue;
       const at = fc.p.clone().applyMatrix4(anim.rigid.trigger.M);
@@ -2018,7 +2072,8 @@ async function selftestAnim(res) {
   a.static_part.restored = !partMatrix("nut").every((v, k) => Math.abs(v - ident[k]) < 1e-12);
   a.static_ok = a.static_part.matrix_identity && a.static_part.mesh_identity && a.static_part.mark === "not animated" && a.static_part.status && a.static_part.restored;
   a.na_in_map = Object.entries(S.partmap.parts).filter(([, p]) => p.animated !== true).map(([k]) => k);
-  a.na_marked = a.na_in_map.every((id) => A.rigid[id].nodes.every((q) => document.querySelector(`#tree li[data-node="${q.node}"] .amark`)?.textContent === "not animated"));
+  // TWIN-UI4-C: a map-static part that is turned by its sim angle on the CAD body (the trigger) is marked "sim angle"
+  a.na_marked = a.na_in_map.every((id) => A.rigid[id].nodes.every((q) => document.querySelector(`#tree li[data-node="${q.node}"] .amark`)?.textContent === (A.rigid[id].display ? "sim angle" : "not animated")));
 
   // 7. the whole cycle, sample by sample: a part that jumps must be on a reported seam or a gap edge
   const probes = {};
@@ -2115,6 +2170,114 @@ async function selftestAnim(res) {
     a.limbs.length === 4 && Object.values(a.limb).every((l) => l.root_static_max_mm <= 0.05 && l.full_draw_midsurface_max_mm <= 0.5 && l.n_root_vertices > 0) &&
     a.cad_string_hidden && a.tubes_ok && a.status_marks_mirrored && a.badge_ok && a.static_ok && a.na_marked &&
     a.unexplained_jumps.length === 0 && a.blend_ok && a.console_errors.length === 0;
+}
+
+// ---------------------------------------------------------------- TWIN-UI4-C self-test: motion (?build=p2_pick&selftest=motion)
+// The trigger and HandleSwivel in the main 3D view. Runs after the page is ready (on a workstation page, after its
+// windows are wired) so it can read the trigger section's own sample.
+//   - trigger: at every sample the angle of the matrix on its nodes (+ its reference angle) is the payload's
+//     poses.trigger angle (held as the animator holds it), about the fixed contract pivot; at Safe (last sample before
+//     the pull), Fire (first release sample: the break) and release (last release sample) it is also the angle of the
+//     sample the trigger section draws;
+//   - swivel: at every sample its angle is the rule's interpolation of the drawn lever angle, about its pivot bolt,
+//     within [stop, 0], monotone in the lever angle; past the rule's clash onset the status line names the clash.
+// angle of M about pose's axis, and how far M takes pose's origin from `to` (the pivot it must land on)
+function rotAbout(M, pose, to = pose.origin_B) {
+  const e = M.elements;
+  const s = -Math.sign(pose.axis_B[1]); // axis -Y: +angle turns +x toward +z
+  const o = new THREE.Vector3(...pose.origin_B).applyMatrix4(M);
+  return { deg: THREE.MathUtils.radToDeg(s * Math.atan2(e[2], e[0])), pivot_err: o.distanceTo(new THREE.Vector3(...to)) };
+}
+
+function motionState() {
+  const A = S.anim;
+  if (!A) return null;
+  const t = A.rigid.trigger;
+  const out = { idx: sampleIndex(), u: S.u };
+  if (t) {
+    const ref = t.display ? t.display.ref_angle_deg : t.cad.angle_deg;
+    const now = out.idx === null ? null : A.pose("trigger", out.idx)?.pose; // the CAD pin lands on the contract pivot
+    const r = rotAbout(t.M, t.cad, now && (t.animated || t.display) ? now.origin_B : t.cad.origin_B);
+    out.trigger = { kind: t.animated ? "rigid" : t.display ? "sim_angle" : "static", angle_deg: t.angle, drawn_deg: t.animated || t.display ? r.deg + ref : null, pivot_err_mm: r.pivot_err, basis: t.basis, held: t.held };
+  }
+  const sw = swivelNow();
+  if (sw) {
+    const d = A.rules[sw.part];
+    const r = rotAbout(d.M, d.pivot);
+    out.swivel = { ...sw, drawn_deg: r.deg, pivot_err_mm: r.pivot_err };
+  }
+  return out;
+}
+
+async function selftestMotion() {
+  const res = { mode: "motion", build: BUILD, mesh: S.meshId };
+  const err0 = consoleErrors.length;
+  try {
+    const P = S.payload;
+    const A = S.anim;
+    const hasWs = !!document.getElementById("ws-section");
+    for (let k = 0; hasWs && k < 1200 && document.body.dataset.wsReady !== "1"; k++) await new Promise((r) => setTimeout(r, 50));
+    res.workstation = hasWs ? document.body.dataset.wsReady : "none";
+    const N = P.samples.length;
+    const firstOf = (ph) => P.samples.findIndex((x) => x.phase === ph);
+    const lastOf = (ph) => P.samples.reduce((j, x, i) => (x.phase === ph ? i : j), -1);
+    let rear = 0;
+    P.samples.forEach((x, i) => { if ((x.poses?.lever?.angle_deg ?? 0) < (P.samples[rear].poses?.lever?.angle_deg ?? 0)) rear = i; });
+    const named = { safe: firstOf("trigger_pull") - 1, fire: firstOf("release"), release: lastOf("release"), rear_stop: rear };
+    res.named = named;
+    res.trigger_kind = A.rigid.trigger.animated ? "rigid" : A.rigid.trigger.display ? "sim_angle" : "static";
+    res.trigger_mark = document.querySelector(`#tree li[data-node="${A.rigid.trigger.nodes[0]?.node}"] .amark`)?.textContent ?? null;
+    let dTrig = 0, dPiv = 0, dSw = 0, dSwPiv = 0, swMin = 0, swMax = -1e9, mono = true;
+    const pairs = [];
+    for (let i = 0; i < N; i++) {
+      setSample(i);
+      const m = motionState();
+      const want = A.pose("trigger", i)?.pose?.angle_deg ?? null;
+      if (want !== null) {
+        dTrig = Math.max(dTrig, Math.abs(m.trigger.drawn_deg - want));
+        dPiv = Math.max(dPiv, m.trigger.pivot_err_mm);
+      }
+      if (m.swivel && m.swivel.lever_deg !== null) {
+        dSw = Math.max(dSw, Math.abs(m.swivel.drawn_deg - A.ruleAngle(A.rules[m.swivel.part], m.swivel.lever_deg)));
+        dSwPiv = Math.max(dSwPiv, m.swivel.pivot_err_mm);
+        swMin = Math.min(swMin, m.swivel.swivel_deg);
+        swMax = Math.max(swMax, m.swivel.swivel_deg);
+        pairs.push([m.swivel.lever_deg, m.swivel.swivel_deg]);
+      }
+    }
+    pairs.sort((a, b) => a[0] - b[0]);
+    for (let k = 1; k < pairs.length; k++) if (pairs[k][1] < pairs[k - 1][1] - 1e-9) mono = false;
+    res.trigger_max_diff_deg = dTrig;
+    res.trigger_pivot_err_mm = dPiv;
+    res.swivel_max_diff_deg = dSw;
+    res.swivel_pivot_err_mm = dSwPiv;
+    res.swivel_range_deg = [swMin, swMax];
+    res.swivel_stop_deg = S.swivelRule?.travel_deg?.rearward_stop ?? null;
+    res.swivel_monotone = mono;
+    res.at = {};
+    for (const [k, i] of Object.entries(named)) {
+      setSample(i);
+      const m = motionState();
+      const secAng = window.PX2WS?.sec?.trigger?.sample?.poses?.trigger?.angle_deg ?? null;
+      res.at[k] = { i, phase: `${P.samples[i].phase}.${P.samples[i].segment}`, trigger_payload_deg: P.samples[i].poses?.trigger?.angle_deg ?? null, trigger_3d_deg: m.trigger.drawn_deg,
+        trigger_section_deg: secAng, trigger_mark: res.trigger_mark, lever_deg: m.swivel?.lever_deg ?? null, swivel_deg: m.swivel?.swivel_deg ?? null, clash: m.swivel?.clash ?? null,
+        status: $("anim-status")?.innerText ?? "" };
+    }
+    const at = Object.values(res.at);
+    res.section_agrees = !hasWs || at.every((x) => x.trigger_section_deg !== null && Math.abs(x.trigger_section_deg - x.trigger_3d_deg) < 1e-9);
+    res.trigger_moves = new Set([res.at.safe, res.at.fire, res.at.release].map((x) => x.trigger_3d_deg.toFixed(3))).size === 3;
+    res.clash_reported = !!(res.at.rear_stop.clash && /CAD clash/.test(res.at.rear_stop.status)) && !/CAD clash/.test(res.at.safe.status);
+    res.swivel_marked = document.querySelector(`#tree li[data-node="${S.swivelRule?.part}"] .amark`)?.textContent === "display rule";
+    res.console_errors = consoleErrors.slice(err0);
+    res.pass = res.trigger_kind !== "static" && dTrig < 1e-6 && dPiv < 1e-6 && res.trigger_moves && res.section_agrees &&
+      !!S.swivelRule && dSw < 1e-6 && dSwPiv < 1e-6 && mono && swMax <= 1e-9 && swMin >= res.swivel_stop_deg - 1e-9 && swMin < -10 &&
+      res.clash_reported && res.swivel_marked && res.console_errors.length === 0;
+  } catch (err) {
+    res.error = String(err && err.stack ? err.stack : err);
+    res.pass = false;
+  }
+  $("selftest").textContent = JSON.stringify(res);
+  document.body.dataset.selftest = "1";
 }
 
 // ---------------------------------------------------------------- TWIN-9 self-test: shot mode (?build=..&selftest=shot)
@@ -2697,7 +2860,7 @@ async function boot() {
     loadCard.done();
     if (params.has("selftest")) {
       const m = params.get("selftest");
-      await (m === "anim" ? selftestAnimOnly() : m === "shot" ? selftestShot() : m === "effort" ? selftestEffort() : m === "polish" ? selftestPolish() : selftest());
+      if (m !== "motion") await (m === "anim" ? selftestAnimOnly() : m === "shot" ? selftestShot() : m === "effort" ? selftestEffort() : m === "polish" ? selftestPolish() : selftest());
     }
     drawNow();
     window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),
@@ -2714,8 +2877,11 @@ async function boot() {
       camPreset, rig, CAM_PRESETS, pickForceAt, boltPoint, stage: { shadows: stage.shadows }, loadMs: loadCard.ms, loadSteps: loadCard.steps.map((x) => x.text), small: SMALL,
       // moving: the cursor steps through the cycle, one sample per frame (every part re-placed); false: camera still
       frameTime: (n = 120, moving = true) => measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} }),
-      plainError: (m) => plainError(new Error(m)) };
+      plainError: (m) => plainError(new Error(m)),
+      // TWIN-UI4-C: what the trigger and the HandleSwivel do at the cursor
+      motion: () => motionState() };
     document.body.dataset.ready = "1";
+    if (params.get("selftest") === "motion") await selftestMotion();
   } catch (err) {
     console.error(err);
     $("notes").innerHTML = `<div class="err">${err.message}</div>`;
