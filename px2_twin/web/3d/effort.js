@@ -34,7 +34,7 @@ export const NO_SIM_HATCH_MIX = 0.2; // share of the stripe colour on a hatched 
 export const NO_SIM_HATCH_RGB = "#776384"; // the stripe as it lands on the purple: NO_SIM_HATCH_MIX of #d9cfe6, mixed in linear RGB
 const NO_SIM_HATCH_LIN = "0.6939, 0.6240, 0.7913"; // the stripe colour #d9cfe6 in linear RGB (the shader's colour space)
 // CSS of a hatched no-value swatch (legends, tags): the same purple, the same stripes as the 3D parts
-export const NO_SIM_CSS = `${NO_VALUE} repeating-linear-gradient(135deg, ${NO_SIM_HATCH_RGB} 0 1.5px, transparent 1.5px 5px)`;
+export const NO_SIM_CSS = `${NO_VALUE} repeating-linear-gradient(135deg, ${NO_SIM_HATCH_RGB} 0 1px, transparent 1px 6px)`;
 export const NO_SIM_LEGEND = "hatched purple = no sim value (not a 0.0)";
 
 // The 3D cue: a screen-space 45 degree hatch, switched per material by userData.hatch.value (0 / 1). One shader for
@@ -55,7 +55,7 @@ export function addHatch(m) {
       .replace("#include <color_fragment>", `#include <color_fragment>
   if (uHatch > 0.5) {
     float hk = mod(gl_FragCoord.x - gl_FragCoord.y, 7.0 * uHatchPx);
-    if (hk < 1.6 * uHatchPx) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${NO_SIM_HATCH_LIN}), ${NO_SIM_HATCH_MIX});
+    if (hk < 0.9 * uHatchPx) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${NO_SIM_HATCH_LIN}), ${NO_SIM_HATCH_MIX});
   }`);
   };
   m.customProgramCacheKey = () => "px2-hatch";
