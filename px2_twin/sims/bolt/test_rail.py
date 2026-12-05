@@ -260,3 +260,41 @@ def test_slack_window_is_explicit_and_both_bounds_are_stated():
     assert 9.0 < hold0.fz_face_max_N and sub30.fz_face_max_N < 0.5
     with pytest.raises(ValueError):
         pitch_run(body, sh, zs, 0.0, tro, None, 0.0, 1.0, slack="maybe", **kw)
+
+
+def test_preloaded_hold_down_bears_over_the_shaft_and_lets_go_past_the_step():
+    """BOLT-G: a hold-down preloaded against a stop 0.15 over the tang top, 1 mm ahead of the tang-shaft step, bears
+    with P0 + k * 0.35 on the shaft and nothing once the step has passed (it rests on its stop over the tang)."""
+    from px2_twin.sims.bolt.guide_g import hold_down
+    b = bolts_from(load_designs())[1]
+    body = bolt_body(b)
+    tro = Trough(-1000.0, 1000.0, 0.0, 0.0)
+    sh = _hist(20.0, m=body.mass_g * 1e-3)
+    axis = 0.5 * b.od
+    sp = hold_down(tro, 0.0, b.od, b.h, 0.2, p0=1.5, k=0.1, dx=b.lt + 1.0, gap=0.15)
+    assert math.isclose(sp.z_eff, axis + 0.5 * b.h + 0.15, abs_tol=1e-9) and sp.preload_N == 1.5
+    r = pitch_run(body, sh, lambda x: axis, 0.0, tro, sp, 0.2, 0.0, record_every=1)
+    assert math.isclose(r.spring_peak_N, 1.5 + 0.1 * 0.35, rel_tol=0.02), r.spring_peak_N
+    tr = np.array(r.hist["travel_mm"]); fs = np.array(r.hist["spring_N"])
+    assert fs[tr > 1.05].max() == 0.0 and fs[tr < 0.9].min() > 1.4
+    # the default (preload 0) is BAL-05's linear hump
+    sp0 = replace(sp, preload_N=0.0, k_N_per_mm=5.0)
+    r0 = pitch_run(body, sh, lambda x: axis, 0.0, tro, sp0, 0.2, 0.0)
+    assert math.isclose(r0.spring_peak_N, 5.0 * 0.35, rel_tol=0.02)
+
+
+def test_guide_options_clear_the_string_and_keep_the_floor():
+    """BOLT-G profiles: zone A lid 0.30 -> 0.15 over the floor, zone B at the wall height, floor line unchanged, and
+    a Ø3 string at the plane z 25.389 clears zone A by >= 0.25 everywhere."""
+    from px2_twin.sims.bolt.guide_g import D_FRONT, D_REAR, WALL_H, ZONE_B_X, profile
+    g = {"bottom_z0": 23.55429, "bottom_slope": 0.0030428, "rear_x": -172.146, "front_x": -15.993}
+    for opt in ("S", "R"):
+        pf = profile(opt, g)
+        assert math.isclose(pf.lid(g["rear_x"]), D_REAR) and math.isclose(pf.lid(ZONE_B_X - 1e-9), D_FRONT, abs_tol=1e-6)
+        assert pf.lid(-20.0) == WALL_H
+        assert math.isclose(float(pf.top_z(-100.0, 0.0)), pf.floor(-100.0), abs_tol=1e-12)
+        worst = min(25.389 - pf.z_needed(x, y) for x in np.arange(-172.0, ZONE_B_X, 2.0) for y in np.arange(-4.8, 4.81, 0.4))
+        assert worst >= 0.25, (opt, worst)
+        assert 25.389 - pf.z_needed(-20.0, 3.0) < 0.0  # zone B is in the string plane: only the dry-fire reach keeps it clear
+    today = profile("today", g)
+    assert 25.389 - today.z_needed(-100.0, 3.0) < -1.0

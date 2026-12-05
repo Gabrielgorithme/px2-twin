@@ -200,11 +200,16 @@ class Trough:
 
 @dataclass
 class Spring:
-    """BoltSpring hump over the bolt: contact at x_h with the bolt top; force k (z_top - z_eff) when positive."""
+    """BoltSpring hump over the bolt: contact at x_h with the bolt top; force k (z_top - z_eff) when positive.
+
+    preload_N (BOLT-G): a hold-down preloaded against a fixed stop at z_eff (the BoltHold arm): force
+    preload_N + k (z_top - z_eff) while the bolt top is above the stop, 0 once it is below (the arm rests on its stop).
+    0 (default) is BAL-05's linear hump."""
     x_h: float
     z_eff: float
     k_N_per_mm: float
     mu: float = 0.0
+    preload_N: float = 0.0
 
 
 @dataclass
@@ -460,7 +465,7 @@ def pitch_run(body: BoltBody, sh: ShotHistory, zs: Callable[[float], float], x_r
                 z_top = z_c + (xi_h - xg) * s + top * c
                 pen = z_top - spring.z_eff
                 if pen > 0.0:
-                    Fsp = spring.k_N_per_mm * pen
+                    Fsp = spring.preload_N + spring.k_N_per_mm * pen
                     fx = -spring.mu * Fsp * math.tanh(v / v_eps)
                     rx, rz = (spring.x_h - x_c) * 1e-3, (z_top - z_c) * 1e-3
                     Fz -= Fsp
