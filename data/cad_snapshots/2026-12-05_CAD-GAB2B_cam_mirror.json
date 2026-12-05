@@ -1,0 +1,90 @@
+{
+ "task": "CAD-GAB2B",
+ "date": "2026-12-05",
+ "source": "SolidWorks 33.5 via GG-SolidWorks-MCP, OneDrive PX2; backup PX2_backup_2026-12-05_CAD-GAB2B_run2.zip (09:01, testzip OK, no CAD file newer at start)",
+ "units": "mm, mm3, deg; world = PX2 assembly frame (mirror plane y = 0); A. Cam frame for clamp-stack stations (y along the clamp screws)",
+ "label": "from CAD (nominal geometry, SolidWorks reads); no physical measurement",
+ "yellow_mates_root_cause": {
+  "mates": "MirrorA. Cam Coincident (MirrorLeftCam mid plane to the assembly Front plane, seed Coincident6) and Distance (MirrorLeftCam to MirrorExtLimbClamp 0.4, seed Distance1), error 46",
+  "cause": "MirrorM3x8 Countersunk-1 was Fixed in MirrorA. Cam (free in the seed). Its cone-to-cone coincident to MirrorExtLimbClamp-1 then fully located the clamp, so the cam's two axial mates over-defined it",
+  "why_it_came_back": "PX2's MirrorComponent1 regenerated MirrorA. Cam's mate set on every open (mate and instance names renumbered each time: Coincident57 -> Coincident33, MirrorM4x12-13 -> -25); the Fixed flag lives in the mirror file and survived, so the conflict was rebuilt on every open",
+  "fix": [
+   "MirrorM3x8 Countersunk-1 unfixed in MirrorA. Cam",
+   "MirrorComponent1 dissolved (IAssemblyDoc.DissolveComponentPattern): MirrorA. Cam-3 is now an ordinary flexible component of MirrorA. Cam.SLDASM, held by its own mates to the right limbs"
+  ],
+  "why_dissolve": "any change to A. Cam's component set makes MirrorComponent1 regenerate the whole mirror from its stale definition (all 25 children opposite-hand, file locations empty): tested 09:10, it rebuilt MirrorA. Cam with no mates, re-saved 5 mirror parts and created 4 new SDSliderTest\\Mirror*.SLDPRT files. Reverted: 5 parts restored byte-for-byte from the backup zip, the 4 new files moved to SDSliderTest\\_archive\\CAD-GAB2B_regen_*.SLDPRT"
+ },
+ "right_cam_hold": {
+  "Load": {
+   "AngleRightCam": "MirrorLeftCam-1 13.83 mm2 flat to 25mm Limb-3 face, 318.021 deg (= 360 - 41.979, the mirror of Angle1 41.979 deg), suppressed in Preload",
+   "RightClamp_Coincident17/24, RightClamp_Concentric30": "mirrors of Coincident17, Coincident24, Concentric30: MirrorLimbClamp-1 to 25mm Limb-3, suppressed in Preload"
+  },
+  "Preload": {
+   "AnglePreloadRightCam": "MirrorLeftCam-1 to 25mm Limb Preload-2, 229.412 deg (= 360 - 130.588), suppressed in Load",
+   "RightClamp_Concentric10, RightClamp_Coincident18": "mirrors of Concentric10, Coincident18 to 25mm Limb Preload-2, suppressed in Load"
+  },
+  "constraint_status": "MirrorLeftCam-1 fully defined (3) in Load and Preload; LeftCam-1 3 in Load (Preload reads 5 / A. Cam under-defined there, pre-existing, CAD-GND)",
+  "right_limb_asymmetry": "25mm Limb-3 is 0.0092 / 0.0996 mm off the exact mirror of Limb-1 (Preload-2 vs Preload-1: 0.0178 / 0.0984), so the right cam assembly sits 0.10 mm (Load) / 0.11 mm and 0.055 deg (Preload) off the exact mirror of the left"
+ },
+ "m4x14": {
+  "placed": "A. Cam M4x14-1..4 (replaced M4x18 -1..4, mates kept); MirrorA. Cam M4x14-25..28 (replaced MirrorM4x12, plain part, turned 180 deg, all four mated: clamp hole R2.05 concentric + head seat coincident; -26/-27/-28 were Fixed)",
+  "stack_A_Cam_y": {
+   "head_top": -1.8,
+   "head_seat": 2.2,
+   "clamp_outer_face": 12.3,
+   "washer": [
+    12.3,
+    13.05
+   ],
+   "nut_bearing_to_top_face": [
+    13.05,
+    15.8
+   ],
+   "nut_hex_rim_top": 15.93,
+   "screw_tip": 16.2
+  },
+  "grip": "3.0 + 5.10 + 2.0 = 10.1",
+  "model_engagement": "full nut height (2.75 between nut faces), tip 0.40 past the nut face",
+  "iso_engagement": "ISO 4762 M4x14 fully threaded (b 20 > l); ISO 7089 washer 0.7..0.9, ISO 4032 nut m 2.9..3.2: engaged length = min(m, 14 - 10.1 - h) = 3.0..3.2 nominal (4.3..4.6 pitches of 0.7), 2.65 at the worst length tolerance js15 -0.35 with a 0.9 washer (assumed tolerances)",
+  "before": "left M4x18: tip 4.4 past the nut; right M4x12: tip at y 14.2, 1.15 mm into the nut",
+  "interference": "each screw: nut 10.356 mm3 (modelled thread overlap) and washer 3.010 mm3 (M4 Washer part bore 3.3, pre-existing), nothing else; same on both sides"
+ },
+ "tip_dowels": {
+  "A. Cam": "3x10 Dowel-1 on LimbClamp-1 (hole x 0, z 21.6), 3x10 Dowel-2 on LimbClamp-2 (z -21.6): Concentric to the R1.5 hole + Coincident end face to the clamp face y 2.2; span y 2.2..12.2 (same as TIP-PIN's top-level dowels)",
+  "MirrorA. Cam": "3x10 Dowel-1 on MirrorLimbClamp-1 (z -21.6), 3x10 Dowel-2 on MirrorLimbClamp1-3 (z 21.6), same mates",
+  "PX2": "top-level 3x10 Dowel-1..4 and their 8 mates (Concentric25..28, Coincident19..22) deleted from the assembly (no file); Concentric30 (Load, 25mm Limb-1 R1.6 hole) re-pointed from the dowel to the LimbClamp-1 R1.5 dowel hole (same axis)",
+  "interference": "dowels: none (limb hole R1.6, clamp hole R1.5)"
+ },
+ "positions_compared": {
+  "method": "every resolved component transform, PX2 Load and Preload, EditRebuild3, tol 1e-7; start = files as found (check0) vs after the second final reopen",
+  "Load": "MirrorA. Cam-3 and its 21 parts: 0.10 mm translation, rotation identical (own limb, see asymmetry); free fastener spin about own axis (A. Cam nuts/washers/countersunks, A. Handles M4x30/M6x16: translation 0); A. Slider sear needles orbiting their axle up to 2.7 mm (free rolling, pre-existing); left cam unchanged",
+  "Preload": "MirrorA. Cam-3 0.19 mm max / 0.11 mm at the cam, 0.0019 in the transform; left A. Cam-1 parts 0.044 mm max, LeftCam tilt 0.00093 -> 0.00004 (under-defined in Preload, pre-existing, CAD-GND); A. Arm 1e-6 m; needles 3.0 mm (free)",
+  "reopen": "reopen 1 vs reopen 2, and final A vs final B: identical (tol 1e-7) in Load and Preload"
+ },
+ "rebuild": {
+  "start": {
+   "Load": "What's Wrong: MirrorA. Cam-3 warning; MirrorA. Cam: Coincident58 and Distance8 error 46",
+   "Preload": "same"
+  },
+  "end": "after closing and reopening PX2 twice: What's Wrong empty, 0 mate errors at PX2 top level, in A. Cam (23 mates) and MirrorA. Cam (29 mates) in Load and Preload; no file written by an open"
+ },
+ "files_saved": [
+  "Assemblies/A. Cam.SLDASM",
+  "Assemblies/MirrorA. Cam.SLDASM",
+  "Assemblies/PX2.SLDASM"
+ ],
+ "files_restored_from_backup": [
+  "Bearings/Mirror6X25.SLDPRT",
+  "Fasteners/M3/MirrorM3x8 Countersunk.SLDPRT",
+  "Fasteners/M4/MirrorM4 Nut.SLDPRT",
+  "Fasteners/M4/MirrorM4 Washer.SLDPRT",
+  "Fasteners/M4/MirrorM4x12.SLDPRT"
+ ],
+ "files_archived": [
+  "SDSliderTest/_archive/CAD-GAB2B_regen_MirrorExtLimbClamp.SLDPRT",
+  "SDSliderTest/_archive/CAD-GAB2B_regen_MirrorLeftCam.SLDPRT",
+  "SDSliderTest/_archive/CAD-GAB2B_regen_MirrorLimbClamp.SLDPRT",
+  "SDSliderTest/_archive/CAD-GAB2B_regen_MirrorLimbClampSpacer.SLDPRT"
+ ],
+ "parts_geometry_changed": []
+}
