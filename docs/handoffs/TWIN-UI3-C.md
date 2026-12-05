@@ -104,6 +104,10 @@ copied: `viewer.js` and `ws/workstation.js` are imported unchanged, and they fin
   `slider_ok` and `dry_ok` because the workstation posts its dense timeline too (2 posts where `index.html` expects
   1), not because of the layout. The moved controls answer: bolt 300 gr gives 38.02 m/s, dry fire shows its chip, and
   the checks panel opens.
+- **Viewer self-tests from PowerShell (rerun 12-05):** the targeted run passed, 74 of 74, in 22 min on a PC loaded by
+  the parallel UI3 tasks. It includes the headless viewer, shot, effort and polish self-tests, at desktop size and at
+  390 px. The slowest were `test_api_routes` at 220 s and `test_viewer_selftest_in_headless_browser` at 218 s. Both
+  predate this task and neither loads `ws_v/c/`. That is why the earlier attempt went past the orchestrator's limit.
 - **Present modes.** `present=shot`, `present=trigger`, `present=45` (1080 × 1350) and `record` at t = 40 s were
   rendered and looked at (scratch, not kept).
 
