@@ -59,6 +59,7 @@ def test_builds_use_the_seat_function():
     from px2_twin.twin.build import load_definition, string_seats
 
     pick, strbal = string_seats(load_definition("p2_pick")), string_seats(load_definition("p2_pick_strbal"))
-    assert pick["shot_nut"] == "seat" and strbal["shot_nut"] == "nut_kink_y"  # strbal still reproduces BAL-04's shot
+    # STR-SEAT decision 12: both shots keep BAL-04's nut kink (TWIN-1C: p2_pick differs from strbal only in the cam)
+    assert pick["shot_nut"] == "nut_kink_y" and strbal["shot_nut"] == "nut_kink_y"
     for s in (pick, strbal):
         assert s["nut"] == SS.seat("nut") and s["sliders"] == SS.seat("sliders")
