@@ -1,0 +1,63 @@
+BOLT-G guide study, preset frozen_2026_11_29. Frame B, mm, N, J, deg. simulated on assumed inputs.
+Chain: latched string x -183.135, tang rear face -181.635, E_shot 19.567 J; floor z 23.5543 + 0.003043 x, guide x -172.15..-15.99.
+
+## 1. String clearance to the guide (string centre z minus the lowest centre z that clears; Ø3 CAD string)
+today shot (free string at the nock, walls not lifting it): -1.375 at travel 142.992, (-40.086300558911255, 3.445088111989062); cocking and brace (cord z 25.3888, x <= -41.15): -1.371 at (-41.59631660708095, -3.4000000000000004); string at the plane over zone A: -1.422 at (-25.59631660708095, -3.4000000000000004)
+S     shot (free string at the nock, walls not lifting it): +0.290 at travel 142.992, (-40.08795709130854, 3.345101833428368); cocking and brace (cord z 25.3888, x <= -41.15): +0.293 at (-41.59631660708095, -3.3000000000000003); string at the plane over zone A: +0.261 at (-25.59631660708095, -3.3000000000000003)
+R     shot (free string at the nock, walls not lifting it): +0.290 at travel 142.992, (-40.08795709130854, 3.345101833428368); cocking and brace (cord z 25.3888, x <= -41.15): +0.293 at (-41.59631660708095, -3.3000000000000003); string at the plane over zone A: +0.261 at (-25.59631660708095, -3.3000000000000003)
+zone B start x -24.0 vs the dry-fire string front at the nock (x -27.137 + 1.5): 1.64 mm
+
+## 4. Guide bar between the tabs (6061-T6 E 69 GPa; tabs at x -167.10 / -35.67, simply supported)
+today section at x -100: A 22.14 mm2, I 23.94 mm4
+S     section at x -100: A 18.94 mm2, I 12.27 mm4
+R     section at x -100: A 18.97 mm2, I 12.33 mm4
+
+## 2. Rail re-run, options S and R (same floor line, no wall under the string, BoltHold foot P0 1.5 N, 0.11 N/mm, 19.0 mm ahead of the rear face, stop 0.15 over the tang)
+bolt  mu  slack  v0 (frictionless)  v  dv  | front lift  rear lift  theta exit  theta guide (rate)  W floor+foot  N floor peak (travel)  foot peak  tang root
+B154  0.1  hold   58.404   58.391  -0.012  |  0.267   0.017  +0.498  +0.509 (+218/s)     9.1 mJ   3.82 (0.0)  1.54  51
+B154  0.1  rest   58.404   58.363  -0.041  |  0.144   0.002  +0.255  +0.263 (+146/s)    28.3 mJ   5.76 (140.4)  1.54  51
+B154  0.2  hold   58.404   58.379  -0.024  |  0.266   0.017  +0.497  +0.508 (+214/s)    18.2 mJ   3.81 (0.0)  1.54  51
+B154  0.2  rest   58.404   58.321  -0.083  |  0.143   0.002  +0.254  +0.261 (+143/s)    57.1 mJ   5.75 (140.4)  1.54  51
+B154  0.3  hold   58.404   58.367  -0.036  |  0.266   0.017  +0.496  +0.507 (+212/s)    27.3 mJ   3.80 (0.0)  1.54  51
+B154  0.3  rest   58.404   58.279  -0.124  |  0.142   0.002  +0.252  +0.259 (+141/s)    85.6 mJ   5.73 (140.4)  1.54  51
+B250  0.1  hold   47.438   47.426  -0.012  |  0.239   0.009  +0.437  +0.446 (+163/s)    10.2 mJ   4.32 (0.0)  1.54  70
+B250  0.1  rest   47.438   47.408  -0.030  |  0.131   0.001  +0.221  +0.227 (+95/s)    25.5 mJ   4.32 (0.0)  1.54  70
+B250  0.2  hold   47.438   47.415  -0.023  |  0.239   0.009  +0.436  +0.445 (+161/s)    20.3 mJ   4.31 (0.0)  1.54  70
+B250  0.2  rest   47.438   47.377  -0.061  |  0.130   0.001  +0.220  +0.226 (+93/s)    51.3 mJ   4.31 (0.0)  1.54  70
+B250  0.3  hold   47.438   47.403  -0.035  |  0.238   0.009  +0.435  +0.444 (+160/s)    30.3 mJ   4.30 (0.0)  1.54  70
+B250  0.3  rest   47.438   47.347  -0.091  |  0.129   0.001  +0.218  +0.224 (+92/s)    76.8 mJ   4.30 (0.0)  1.54  70
+B400  0.1  hold   38.056   38.043  -0.012  |  0.305   0.006  +0.548  +0.560 (+166/s)    12.8 mJ   5.22 (0.0)  1.54  92
+B400  0.1  rest   38.056   38.033  -0.023  |  0.175   0.000  +0.286  +0.293 (+90/s)    23.8 mJ   5.22 (0.0)  1.54  92
+B400  0.2  hold   38.056   38.031  -0.025  |  0.305   0.006  +0.547  +0.559 (+164/s)    25.6 mJ   5.21 (0.0)  1.54  92
+B400  0.2  rest   38.056   38.009  -0.046  |  0.174   0.000  +0.284  +0.290 (+89/s)    47.7 mJ   5.21 (0.0)  1.54  92
+B400  0.3  hold   38.056   38.019  -0.037  |  0.304   0.006  +0.545  +0.557 (+163/s)    38.3 mJ   5.20 (0.0)  1.54  92
+B400  0.3  rest   38.056   37.986  -0.069  |  0.173   0.000  +0.282  +0.288 (+88/s)    71.3 mJ   5.20 (0.0)  1.54  92
+floor force peak 5.76 N at x -23.2 (B154 mu 0.1 rest): sag today 2.24 um, S 4.37 um, R 4.35 um; mid-span sag per N: today 28.6, S 55.9, R 55.6 um/N
+
+## 3. Sensitivity, B250, mu 0.2 (both bounds): front lift / rear lift / theta exit / dv
+base                                                           hold  0.239 /  0.009 / +0.436 / -0.023 (v 47.415, foot peak 1.54 N)
+base                                                           rest  0.130 /  0.001 / +0.220 / -0.061 (v 47.377, foot peak 1.54 N)
+no hold-down                                                   hold  0.239 /  0.009 / +0.437 / -0.023 (v 47.415, foot peak 0.00 N)
+no hold-down                                                   rest  0.131 /  0.000 / +0.221 / -0.060 (v 47.378, foot peak 0.00 N)
+P0 0.75 N                                                      hold  0.239 /  0.009 / +0.436 / -0.023 (v 47.415, foot peak 0.79 N)
+P0 0.75 N                                                      rest  0.130 /  0.000 / +0.220 / -0.060 (v 47.378, foot peak 0.79 N)
+P0 3.0 N                                                       hold  0.238 /  0.009 / +0.435 / -0.024 (v 47.414, foot peak 3.04 N)
+P0 3.0 N                                                       rest  0.129 /  0.004 / +0.219 / -0.061 (v 47.377, foot peak 3.04 N)
+foot over the tang (dx 17.5, stop 0.15 under the tang top: bears 0.15) hold  0.297 /  0.011 / +0.520 / -0.031 (v 47.407, foot peak 1.52 N)
+foot over the tang (dx 17.5, stop 0.15 under the tang top: bears 0.15) rest  0.189 /  0.001 / +0.303 / -0.069 (v 47.369, foot peak 1.52 N)
+foot dx 21                                                     hold  0.234 /  0.009 / +0.430 / -0.024 (v 47.414, foot peak 1.54 N)
+foot dx 21                                                     rest  0.125 /  0.001 / +0.214 / -0.061 (v 47.377, foot peak 1.54 N)
+stop gap 0.05                                                  hold  0.239 /  0.009 / +0.436 / -0.023 (v 47.415, foot peak 1.55 N)
+stop gap 0.05                                                  rest  0.130 /  0.001 / +0.220 / -0.061 (v 47.377, foot peak 1.55 N)
+stop gap 0.30                                                  hold  0.239 /  0.009 / +0.436 / -0.023 (v 47.415, foot peak 1.52 N)
+stop gap 0.30                                                  rest  0.130 /  0.001 / +0.220 / -0.061 (v 47.377, foot peak 1.52 N)
+string-face mu 0.02                                            hold  0.239 /  0.005 / +0.437 / -0.023 (v 47.415, foot peak 1.54 N)
+string-face mu 0.02                                            rest  0.130 /  0.001 / +0.220 / -0.055 (v 47.382, foot peak 1.54 N)
+string-face mu 0.3                                             hold  0.239 /  0.009 / +0.436 / -0.023 (v 47.415, foot peak 1.54 N)
+string-face mu 0.3                                             rest  0.130 /  0.001 / +0.220 / -0.061 (v 47.377, foot peak 1.54 N)
+string EA 150 kN                                               hold  0.232 /  0.009 / +0.424 / -0.021 (v 46.415, foot peak 1.54 N)
+string EA 150 kN                                               rest  0.119 /  0.000 / +0.199 / -0.060 (v 46.376, foot peak 1.54 N)
+string EA 600 kN                                               hold  0.242 /  0.008 / +0.442 / -0.025 (v 47.915, foot peak 1.54 N)
+string EA 600 kN                                               rest  0.134 /  0.001 / +0.230 / -0.061 (v 47.879, foot peak 1.54 N)
+
+run time 379 s

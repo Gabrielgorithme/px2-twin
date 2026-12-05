@@ -1,0 +1,74 @@
+{
+ "provenance": "geometry from CAD (spacer, nut, floor line) and BOLT-G design values (assumed); forces simulated by hand",
+ "foot": {
+  "x_B": -162.635,
+  "pad_bottom_z_on_stop": 27.709424222,
+  "tang_top_z": 27.559424222,
+  "shaft_top_z": 28.059424222,
+  "lift_by_shaft_mm": 0.3500000000000014,
+  "span_x": [
+   -169.46821646511927,
+   -155.8017835348807
+  ],
+  "rise_to_body_mm": 5.590575777999998
+ },
+ "arm_lever_mm": 44.05923621617562,
+ "spacer_pass": {
+  "largest_turn_deg": {
+   "turn_deg": 6.849999999999984,
+   "pin_x": -168.02
+  },
+  "foot_lift_mm": 5.254964885456682,
+  "foot_force_N": 2.078046137400235,
+  "push_on_carriage_N_45deg_mu0.2": 3.117069206100352,
+  "arm_body_contacts_at_pin_x": [],
+  "n_body_contacts": 0
+ },
+ "arm_down_clearance_mm": {
+  "spacer_rear_stop": 0.41624590454259186,
+  "spacer_full_draw": 0.41624590454259186,
+  "nut_swept_circle": 10.490555704593923,
+  "free_string_top": 0.8204242219999998,
+  "carriage_string_top": 0.8204242219999998,
+  "tang_top_after_step": 0.15
+ },
+ "hertz_pad_R3_on_shaft": {
+  "B154 7075": {
+   "F_N": 1.5385000000000002,
+   "p0_MPa": 400.51713484786626,
+   "tau_max_MPa": 124.16031180283854
+  },
+  "B250 Ti-6Al-4V": {
+   "F_N": 1.5385000000000002,
+   "p0_MPa": 459.9203742356078,
+   "tau_max_MPa": 142.57531601303842
+  },
+  "B400 steel": {
+   "F_N": 1.5385000000000002,
+   "p0_MPa": 518.0723362206952,
+   "tau_max_MPa": 160.60242422841552
+  }
+ },
+ "torsion_spring": {
+  "torque_on_stop_Nmm": 66.08885432426342,
+  "torque_at_lift_Nmm": 91.55712563582829,
+  "rate_Nmm_per_deg": 3.72686774435188
+ },
+ "arm_bending_MPa": 20.346027919072952,
+ "today_boltspring_vs_spacer": {
+  "rear_stop_mm2": 16.918210404398454,
+  "full_draw_mm2": 17.41155505938419,
+  "spacer_rear_stop_bounds_B": [
+   -181.3739392068777,
+   27.396851212395056,
+   -174.2721752196393,
+   32.883754095457405
+  ],
+  "boltspring_bounds_B": [
+   -226.14311425724017,
+   23.00009200683557,
+   -169.90731807504238,
+   32.96505279869203
+  ]
+ }
+}
