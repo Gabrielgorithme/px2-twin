@@ -791,10 +791,10 @@
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: draw BOLT-G's redesigned BoltGuide (Gabriel 12-05: redesign, not just the wall cut)",
-   "spec": "run2/specs/BOLT-G.md (CAD-E); docs/cad/BOLT-G_design.md; docs/handoffs/BOLT-G.md (Gabriel's pick if noted); DESIGN_LOCK section 6 in full.",
+   "spec": "run2/specs/BOLT-G.md (CAD-E); docs/cad/BOLT-G_design.md; docs/handoffs/BOLT-G.md (Gabriel's pick if noted); DESIGN_LOCK section 6 in full. Gabriel picked option R (12-05 21:00): the new one-set-up guide with the R3.0 trough, square lugs and dog-bone reliefs in MidPlateV2's pockets, plus the BoltHold arm replacing the BoltSpring. MidPlateV2 was changed by CAD-STOW before you (bridge and stow groove): reload it and add the dog-bones by editing its pocket sketch, without touching CAD-STOW's features.",
    "acceptance": [
     "DESIGN_LOCK section 6 in full (backup zip, originating sketches edited, fully defined design-intent sketches, save after each feature, zero rebuild errors); new mates unsuppressed in Preload and Load; frame still grounded.",
-    "BOLT-G's recommended design (or Gabriel's pick) drawn on the BoltGuide, BoltSpring and any new part.",
+    "BOLT-G's option R (Gabriel's pick) drawn: new BoltGuide, BoltHold arm and bracket, dog-bone reliefs in MidPlateV2's pockets (CAD-STOW's bridge and groove untouched); BoltSpring suppressed.",
     "Interference table: string and cables at latch, mid-shot and stowed; carriage over its stroke; nut at its angles; bolt seated. Zero interference with the bolt seated and the string latched.",
     "docs/cad/CAD-E.md and docs/handoffs/CAD-E.md with ## Decisions."
    ]
@@ -1045,16 +1045,17 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-Z",
+    "CAD-CARW",
     "CAD-E",
-    "CAD-SYNC",
-    "STR-MODEL",
-    "TWIN-UI2",
-    "TIP-PIN",
-    "CAD-R",
     "CAD-GAB2",
     "CAD-GAB2C",
-    "CAD-CARW"
+    "CAD-R",
+    "CAD-STOW",
+    "CAD-SYNC",
+    "CAD-Z",
+    "STR-MODEL",
+    "TIP-PIN",
+    "TWIN-UI2"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d/test_viewer3d.py",
    "title": "Re-import the complete CAD into the twin after every CAD task (Gabriel 12-04): new mesh set, the workstation and 3D view open on it",
@@ -1071,16 +1072,17 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "TWIN-EXP2",
-    "STR-SEAT",
+    "CAD-CARW",
     "STR-MODEL",
-    "CAD-CARW"
+    "STR-SEAT",
+    "TWIN-EXP2",
+    "TWIN-SMOOTH"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_animate.py",
    "title": "Twin: the string's hand-over from the carriage to the nut, animated properly on the new CAD (Gabriel 12-05: today's snap onto the nut is really bad)",
-   "spec": "Gabriel 12-05: 'On the twin string animation there's an attempt at making it snap to the nut when cocking forward and it locks in, but it's really bad. Should be checked out once the new CAD is re-imported.' Runs on TWIN-EXP2's new mesh set (the CAR-W carriage, STR-MODEL's served strings). Work with numbers, not screenshots (Gabriel 12-05: save tokens and time). 1) Build a small reusable checker (tools/twin_string_check.py plus a one-paragraph how-to in its docstring): it gets, per sample, the string points the viewer actually draws (one headless run of the drawing function, or the same function called from Node, exported once to JSON) and the theoretical contact from STR-SEAT's seat function, and checks numerically for every sample from the end of the draw through the rear stop, carriage forward, latch and stow: the jump of each contact point between samples, the gap or penetration to the nut and slider meshes (signed distance), and the deviation from the theoretical contact. It prints about 10 lines (worst frames and values against thresholds you state) and writes the full table to a file. 2) Run it on today's animation to find what is wrong, fix the string drawing and the hand-over channel so every check passes (on the sliders while cocking, taken by the nut as the carriage goes forward, resting in the nut seat; continuous, no penetration). The seat function is the truth; if it is itself wrong, say so with numbers instead of patching the drawing. 3) No pictures: Gabriel checks the result in the twin himself. docs/handoffs/TWIN-SNAP.md with the checker's before/after summary and ## Decisions. Change only the string drawing and the hand-over channel; the rest of the viewer stays.",
+   "spec": "Gabriel 12-05: 'On the twin string animation there's an attempt at making it snap to the nut when cocking forward and it locks in, but it's really bad. Should be checked out once the new CAD is re-imported.' Runs on TWIN-EXP2's new mesh set (the CAR-W carriage, STR-MODEL's served strings). Work with numbers, not screenshots (Gabriel 12-05: save tokens and time). 1) Extend TWIN-SMOOTH's checker (tools/twin_motion_check.py) rather than writing a new one: it gets, per sample, the string points the viewer actually draws (one headless run of the drawing function, or the same function called from Node, exported once to JSON) and the theoretical contact from STR-SEAT's seat function, and checks numerically for every sample from the end of the draw through the rear stop, carriage forward, latch and stow: the jump of each contact point between samples, the gap or penetration to the nut and slider meshes (signed distance), and the deviation from the theoretical contact. It prints about 10 lines (worst frames and values against thresholds you state) and writes the full table to a file. 2) Run it on today's animation to find what is wrong, fix the string drawing and the hand-over channel so every check passes (on the sliders while cocking, taken by the nut as the carriage goes forward, resting in the nut seat; continuous, no penetration). The seat function is the truth; if it is itself wrong, say so with numbers instead of patching the drawing. 3) No pictures: Gabriel checks the result in the twin himself. docs/handoffs/TWIN-SNAP.md with the checker's before/after summary and ## Decisions. Change only the string drawing and the hand-over channel; the rest of the viewer stays.",
    "acceptance": [
-    "Reusable checker tools/twin_string_check.py: per-sample drawn string vs theoretical contact, sample-to-sample jump, signed distance to nut and slider meshes; ~10-line summary, full table to a file; a test for it.",
+    "TWIN-SMOOTH's tools/twin_motion_check.py extended: per-sample drawn string vs theoretical contact, sample-to-sample jump, signed distance to nut and slider meshes; ~10-line summary, full table to a file; a test for it.",
     "Before/after checker summaries: after the fix, every sample passes (no jump above the stated threshold, no penetration, deviation from STR-SEAT's seat within the stated tolerance).",
     "No pictures (Gabriel looks in the twin); docs/handoffs/TWIN-SNAP.md with ## Decisions; viewer self-tests pass from PowerShell."
    ]
@@ -1145,20 +1147,21 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "GAB-EDITS",
     "BAL-04",
-    "CAD-R",
-    "TIP-PIN",
-    "CAD-TOOLS",
+    "CAD-CARW",
     "CAD-FIX",
-    "CAD-SAFE",
-    "CAD-STR",
-    "STR-MODEL",
-    "CAD-SYNC",
     "CAD-GAB2",
     "CAD-GAB2C",
-    "CAD-CARW",
-    "DRY-PAST"
+    "CAD-R",
+    "CAD-SAFE",
+    "CAD-STOW",
+    "CAD-STR",
+    "CAD-SYNC",
+    "CAD-TOOLS",
+    "DRY-PAST",
+    "GAB-EDITS",
+    "STR-MODEL",
+    "TIP-PIN"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
@@ -1705,6 +1708,40 @@
    ]
   },
   {
+   "id": "MID-BR",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-CARW"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "MidPlateV2 front bridge that takes the stow groove for the new carriage tooth (CAR-W D4, CAD-CARW D4): compare fixes, pick the least disruptive; no SolidWorks",
+   "spec": "Coordinator 12-05. The new carriage (CAR-W, drawn by CAD-CARW, with Gabriel's longer tooth: front x_C 8.0, Chamfer1, Fillet8) can't fold away at the front until MidPlateV2 has a groove the tooth swings through: sized by CAD-CARW at 66.1 mm2 with 0.3 mm clearance (B x -24.3...+10.0, z 4.6...23.0; CAR-W's was 58.2 mm2). That groove crosses MidPlateV2's only front bridge, which CAR-W found already over 6061's 240 MPa with the smaller groove (279 MPa at MidPlateV2's 15.5 N share, SF 0.86; docs/handoffs/CAR-W.md section 3 and D4; docs/handoffs/CAD-CARW.md D4). Stowing is a function to keep (rule 8a). 1) List MidPlateV2's functions and the bridge's load cases (front pin reaction over the stroke, dry fire, stowed handling), with numbers. 2) Compare explicitly, with numbers for each: (a) MidPlateV2 in 7075-T6 (static and fatigue over the shots, machining unchanged); (b) a re-shaped bridge (a taller or wider section where the front slot and the groove allow); (c) a better-founded load share (the pin across MidPlateV2 and OutPlateV2, FE), which may show the 15.5 N share is too high or too low; (d) CAR-W's fallback, the tooth outboard at |y| 6.2-7.2, only if (a)-(c) can't work. Combine (a)+(b) if needed. Use the larger 66.1 mm2 groove. 3) Pick the one that keeps every function and undoes the least drawn work; give the bridge SF static and in fatigue (target as for the other plates), and the FrontSpacer pocket CAR-W described. Machinability per rule 22a (MidPlateV2 is a flat plate Gabriel machines). 4) docs/handoffs/MID-BR.md (plain lines for Gabriel at the top, comparison table, ## Decisions) and docs/cad/MID-BR_design.md drawable by CAD-STOW (sketch, dimensions, material). No pictures.",
+   "acceptance": [
+    "MidPlateV2 functions and bridge load cases listed with numbers; the 66.1 mm2 groove used.",
+    "Options (a) 7075, (b) re-shaped bridge, (c) load share by FE compared with static and fatigue numbers; (d) only if needed; pick justified as least disruptive with every function kept; machinability checked.",
+    "docs/handoffs/MID-BR.md with ## Decisions and docs/cad/MID-BR_design.md drawable by CAD-STOW. No SolidWorks, no pictures."
+   ]
+  },
+  {
+   "id": "CAD-STOW",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "MID-BR",
+    "CAD-CARW"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: MidPlateV2 bridge fix and stow groove, FrontSpacer pocket, so the new carriage folds away at the front (MID-BR's design)",
+   "spec": "Draw docs/cad/MID-BR_design.md: MidPlateV2's bridge fix (material and/or section) and the stow groove sized by CAD-CARW for Gabriel's tooth (docs/handoffs/CAD-CARW.md D4: 66.1 mm2, 0.3 mm clearance), on MidPlateV2 and its mirror, and the FrontSpacer pocket (CAR-W). DESIGN_LOCK section 6 in full: backup zip first, edit the originating sketches, fully defined design-intent sketches (sketch tool), save after each feature, zero rebuild errors. Check the stow sweep (stowed tilt, every angle of the swing): the tooth, head and closer bushings clear MidPlateV2 and FrontSpacer by >= 0.3 mm, stowed top within its limit; interference volume 0 in the stowed pose. Don't change PlateSliderV3 or Gabriel's tooth. Write docs/cad/CAD-STOW.md and docs/handoffs/CAD-STOW.md with ## Decisions.",
+   "acceptance": [
+    "DESIGN_LOCK section 6 in full; MID-BR's bridge fix, the groove and the FrontSpacer pocket drawn on both sides; PlateSliderV3 and Gabriel's tooth unchanged.",
+    "Stow sweep clear by >= 0.3 mm at every angle, interference 0 stowed, stowed top within its limit; table in docs/cad/CAD-STOW.md; handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "TWIN-HATCH",
    "tier": 1,
    "mode": "auto",
@@ -1734,6 +1771,25 @@
     "The timeline, 3D view and sections play the new window; payload contract kept (version bumped if a field is added).",
     "Any new-window load above what the parts were sized for is reported with part and margin; existing peaks and the launch unchanged.",
     "Viewer self-tests pass (PowerShell); handoff with a plain summary and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-SMOOTH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-RING",
+    "STR-SEAT"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_shot.py px2_twin/web/3d/test_motion.py",
+   "title": "Twin animation: no jumps between stages (string, release, launch into ringing); the bolt seen on the rail before the shot and in flight after it leaves (Gabriel 12-05)",
+   "spec": "Gabriel 12-05, after watching the twin: 'there are some jumps across stages, it should be smoothened, for the string but also at shooting and the transition to ringing. The bolt should also appear a bit before the crossbow shoots so we can see it before it launches. The bolt shouldn't disappear right after leaving.' Work with numbers, not pictures (worker CLAUDE.md: Gabriel looks in the twin himself). 1) Build a reusable checker, tools/twin_motion_check.py (how-to in its docstring, a test for it): from the same timeline the viewer plays (the twin API / cycle data, one export to JSON if the drawing runs in JS), per sample, the pose of every moving part, the string and cable points and the bolt; it measures the jump between consecutive samples (distance, and against the motion's own speed around it) and lists every jump above a threshold you state, with the stage boundary it sits on (return, catch, draw, latch, no simulation, stow, trigger pull, release, launch, after-shot and back to the start of the loop). About 10 lines printed, the full table to a file. 2) Fix the jumps: the string at every stage change, the release and launch, launch into the after-shot ringing (TWIN-RING), and the loop back. Where two sims disagree at a boundary, fix the mismatch at its source if it is a small bookkeeping error (a frame, an offset, a different seat); where it is real (two models), blend over a short window, mark the window in the data, and say so in the handoff. Don't invent motion that hides a real problem. 3) The bolt: visible on the rail, nocked on the string, from the stow (loaded) through the trigger pull, so it is seen before it launches; after it leaves, it keeps flying along its computed path (speed and direction from the shot sim) for the rest of the after-shot, until it is well clear of the crossbow, instead of vanishing. 4) Re-run the checker: no jump above the threshold, the bolt present from stow to the end of the after-shot. docs/handoffs/TWIN-SMOOTH.md with the checker's before/after summary and ## Decisions. Files: the timeline/animation code (cycle.js, shot.js, playback.js, animate.js, px2_twin/core/cycle_adapters.py and what they read). Don't touch the theme, colours, outlines or the stripes (TWIN-EDGE owns them).",
+   "acceptance": [
+    "Reusable checker tools/twin_motion_check.py with a test: per-sample jumps of every moving part, string/cable and bolt, by stage boundary; ~10-line summary, full table to a file.",
+    "Before/after summaries: after the fix no jump above the stated threshold at any stage change (string, release, launch into ringing, loop back); real model mismatches blended over a marked window and listed.",
+    "Bolt on the rail and nocked from stow through trigger pull; after launch it keeps flying along its computed path to the end of the after-shot.",
+    "docs/handoffs/TWIN-SMOOTH.md with ## Decisions; no pictures; viewer self-tests pass from PowerShell."
    ]
   },
   {
@@ -1786,6 +1842,26 @@
     "Dry fire re-run on it: peak Tp/Ts with time and place; margins for the cam post, H1 boss, Tensioner ear and the rest of the load path.",
     "Plain verdict on the 1.95x; failing margins get a smallest-resize recommendation per part, no CAD change.",
     "docs/handoffs/DRY-PAST.md with a plain summary and ## Decisions."
+   ]
+  },
+  {
+   "id": "STR-HAND",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-SNAP",
+    "TWIN-EXP2",
+    "CAD-CARW",
+    "STR-MODEL"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Sim: the string's hand-over from the carriage teeth to the nut as a continuous contact phase (nut catching while the teeth still touch), latch sim and twin on it (Gabriel 12-05; detailed, last)",
+   "spec": "Gabriel 12-05: 'the source of the bad string behaviour at cocking is that the sim should be more detailed: it probably just switches instantly from the slider teeth position to the nut position, but in reality there is a transition phase where the nut starts catching while the string still contacts the sliders, so the string shape is more intricate. This cannot be fixed in the UI only. A costly, detail-oriented task, added last.' What exists: STR-SEAT (docs/handoffs/STR-SEAT.md \u00a75) solved the hand-over loads in draw_force with a corner model (nut 0 to 329.6 N over 16.5 mm of forward carriage travel), but latch_contact still switches holder in one frame and the twin draws that switch; TWIN-SNAP smoothed the drawing on the new CAD. 1) List the functions and numbers first (rule 8a): every sim and channel that uses the holder (latch_contact, draw_force hand-over, the seat function, the twin's string and seat channels, the latch and nut checks). 2) Model the phase in full on the as-built geometry (TWIN-EXP2's export: CAR-W's teeth with Gabriel's tooth edit, the nut's seat and its closing rotation, STR-MODEL's served string): from the nut first touching the string while it closes, through the contact set sliders only -> sliders and nut -> nut only as the carriage goes forward, to the latched pose. Per pose: which supports touch, the string's 3D path over them (wrap on the teeth's R1.5 rounds and the nut edge, served section), tension, the force on each support, and the nut's closing torque or any tendency to push the nut open. Converge it (pose step, contact tolerance) and cross-check its end points against STR-SEAT's \u00a75 table and the latched state. 3) Put latch_contact and the seat function on it (one model, no second copy), add the per-sample contact set and support forces to the twin channel, and make the twin's string drawing follow it. Run TWIN-SMOOTH's tools/twin_motion_check.py: no jump, no penetration, drawing = model. 4) Re-check what the new numbers touch (nut and latch loads, sear, carriage pins and iglidur, string sizing); a margin may drop and still pass with the reason; a failure stops with needs_human and the smallest fix proposed (the nut is frozen and ordered). 5) docs/handoffs/STR-HAND.md: plain lines for Gabriel at the top, the before/after table, the checks, ## Decisions. No pictures.",
+   "acceptance": [
+    "Functions listed; continuous hand-over phase modelled on the as-built geometry and served string (contact set, 3D path, tension, per-support forces, nut torque per pose), converged and cross-checked against STR-SEAT \u00a75 and the latched state.",
+    "latch_contact and the seat function use this one model; twin channel carries the contact set and support forces; string drawing follows it; twin_motion_check passes (no jump, no penetration, drawing = model).",
+    "Margins re-checked with before/after numbers; docs/handoffs/STR-HAND.md with ## Decisions; no pictures."
    ]
   }
  ]
