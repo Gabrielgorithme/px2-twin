@@ -76,7 +76,12 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "push": False, "audit_dir": "", "facts_dir": "", "handoff_dir": "docs/handoffs",
             "cad_dir": r"C:\Users\gabri\OneDrive\PX2", "cad_backup_dir": r"C:\Users\gabri\OneDrive\PX2\_backups",
             "cad_backup_folders": ["Assemblies", "Bearings", "Components", "Fasteners", "Materials"],
-            "protected_paths": ["run2/", "CLAUDE.md", ".gitattributes", "ops/"]}
+            "protected_paths": ["run2/", "CLAUDE.md", ".gitattributes", "ops/"],
+            # Light merge (see light_merge_plan): a train whose branches change only paths matching these globs runs
+            # LIGHT_MERGE_* tests instead of the full suite. "**" crosses folders, "*" does not; "new:" matches only a
+            # file the branch adds. Existing snapshots are not light: the sims read them by name (2026-12-01_asbuilt.json
+            # ...), so editing one can change any result. [] turns light merges off.
+            "light_merge_paths": ["docs/**/*.md", "data/cad_snapshots/classification.json", "new:data/cad_snapshots/**"]}
 
 
 def now_iso() -> str:
@@ -906,6 +911,135 @@ def push(settings: dict, *refs: str) -> None:
             say(f"push {' '.join(refs)} failed (work is safe locally): {out[-200:]}")
 
 
+# ---------------------------------------------------------------- light merge
+# A SolidWorks task only adds paperwork to git (a new snapshot, its line in classification.json, a CAD note and a
+# handoff), yet the full suite (about an hour and 10 GB on the loaded PC) ran on each of them. When every branch of a
+# train changes only `light_merge_paths`, the merge runs instead: the tasks' own `tests`, LIGHT_MERGE_ALWAYS, the
+# LIGHT_MERGE_READERS of the folders changed, and every test file that names a changed file (its file name appears in
+# the test's text: docs/handoffs/AS-SIZE.md is parsed by test_effort.py and test_twin_consistency.py, TWIN-9.md by
+# test_shot.py ...). The lists below are the tests that read those folders as a whole (glob, listing, every file),
+# which the name search cannot find. Add a test here when it starts reading one of these folders that way.
+LIGHT_MERGE_ALWAYS = [
+    "tests/test_line_endings.py",       # LF endings of every committed file, the paperwork included
+    "tests/test_twin_ui.py",            # /api/twin/audits parses every docs/established/*.md, and the merge itself
+                                        # writes docs/established/<task>.md (facts_dir) for each task of the train
+]
+LIGHT_MERGE_READERS = {
+    "data/cad_snapshots/**": [
+        "tests/test_drift.py",                              # read_cad() over the folder; unknown snapshot files fail it
+        "tests/test_drift_classification.py",               # every snapshot needs its classification.json entry
+        "px2_twin/sims/latch_contact/test_twin_fixes.py",   # globs every snapshot, regenerates any latch profile spec
+        "tests/test_validation.py",                         # CAD_INPUTS globs (trigger_v3_*.json) fingerprint the sims
+    ],
+    "docs/core/*.md": ["tests/test_core_line_endings.py"],  # globs docs/core/*.md
+}
+LIGHT_MERGE_TEST_ROOTS = ("px2_twin", "tests")      # pyproject.toml testpaths: where test files naming a file are found
+
+
+def glob_regex(pattern: str) -> re.Pattern:
+    """A path glob as a regex: "**" is any number of folders (none included), "*" and "?" stay inside one folder."""
+    parts, rx = pattern.strip("/").split("/"), ""
+    for k, part in enumerate(parts):
+        last = k == len(parts) - 1
+        if part == "**":
+            rx += ".*" if last else "(?:[^/]+/)*"
+        else:
+            rx += "".join("[^/]*" if c == "*" else "[^/]" if c == "?" else re.escape(c) for c in part) + ("" if last else "/")
+    return re.compile(rx + r"\Z")
+
+
+def light_paths_setting(settings: dict) -> list[str]:
+    pats = settings.get("light_merge_paths") or []
+    return [pats] if isinstance(pats, str) else [p for p in pats if isinstance(p, str) and p.strip()]
+
+
+def light_path_ok(patterns: list[str], status: str, path: str) -> bool:
+    """Does one changed file (git --name-status letter, path) match a light pattern? "new:" patterns want an add."""
+    for p in patterns:
+        new_only = p.startswith("new:")
+        if (not new_only or status == "A") and glob_regex(p[4:] if new_only else p).match(path):
+            return True
+    return False
+
+
+def branch_changes(branch: str) -> list[tuple[str, str]]:
+    """(status letter, path) of every file the branch changes since its merge base with main. --no-renames: a
+    rename is a delete plus an add, so a file moved out of a heavy path is seen as leaving it."""
+    rc, out = git_out(MAIN, "diff", "--name-status", "--no-renames", f"main...{branch}")
+    if rc != 0:
+        return [("?", f"(git diff failed: {out[-200:]})")]
+    rows = []
+    for line in out.splitlines():
+        bits = line.split("\t")
+        if len(bits) >= 2:
+            rows.append((bits[0][:1], bits[-1]))
+    return rows
+
+
+def light_merge_decision(patterns: list[str], changes: dict[str, list[tuple[str, str]]]) -> tuple[bool, str]:
+    """(light, why) for a train: {task id: its (status, path) changes}. Light only when the setting is on and every
+    file of every task matches it; `why` names the first file that does not, for the log."""
+    if not patterns:
+        return False, "light merge off (light_merge_paths is empty)"
+    for tid, rows in changes.items():
+        if not rows:
+            return False, f"{tid} changes no file"
+        for status, path in rows:
+            if not light_path_ok(patterns, status, path):
+                kind = {"A": "adds", "D": "deletes"}.get(status, "changes")
+                return False, f"{tid} {kind} {path}, not a light path"
+    n = sum(len(r) for r in changes.values())
+    return True, f"only light paths changed ({n} file(s): {', '.join(sorted({p for r in changes.values() for _, p in r})[:4])}" \
+                 + (" ..." if n > 4 else "") + ")"
+
+
+def light_merge_tests(cwd: str, tasks: list[dict], paths: list[str]) -> list[str]:
+    """The test list of a light merge, in `cwd` (the merge worktree): the tasks' own tests, LIGHT_MERGE_ALWAYS, the
+    folder readers of the changed paths, then every test file whose text names a changed file. Fixed entries that
+    do not exist in `cwd` are left out (pytest would fail on a missing file); the tasks' own entries are kept as
+    written, as their targeted run already used them."""
+    out: list[str] = []
+
+    def add(f: str, must_exist: bool = True) -> None:
+        if f not in out and (not must_exist or os.path.exists(os.path.join(cwd, *f.split("/")))):
+            out.append(f)
+    for t in tasks:
+        for f in (t.get("tests") or "").split():
+            add(f, must_exist=False)
+    for f in LIGHT_MERGE_ALWAYS:
+        add(f)
+    for pat, readers in LIGHT_MERGE_READERS.items():
+        if any(glob_regex(pat).match(p) for p in paths):
+            for f in readers:
+                add(f)
+    names = sorted({p.rsplit("/", 1)[-1] for p in paths if p})
+    for root in LIGHT_MERGE_TEST_ROOTS:
+        for d, subs, files in os.walk(os.path.join(cwd, root)):
+            subs[:] = sorted(s for s in subs if s not in ("__pycache__", "node_modules") and not s.startswith("."))
+            for fn in sorted(files):
+                if not (fn.startswith("test_") and fn.endswith(".py")):
+                    continue
+                fp = os.path.join(d, fn)
+                rel = os.path.relpath(fp, cwd).replace("\\", "/")
+                if rel in out:
+                    continue
+                try:
+                    with open(fp, encoding="utf-8", errors="replace") as f:
+                        text = f.read()
+                except OSError:
+                    continue
+                if any(n in text for n in names):
+                    out.append(rel)
+    return out
+
+
+def light_merge_plan(settings: dict, st: dict, tasks: list[dict]) -> tuple[bool, str, list[str]]:
+    """(light, why, changed paths) for the tasks of a train, from each branch's own diff against main."""
+    changes = {t["id"]: branch_changes(st["tasks"][t["id"]]["branch"]) for t in tasks}
+    light, why = light_merge_decision(light_paths_setting(settings), changes)
+    return light, why, sorted({p for rows in changes.values() for _, p in rows})
+
+
 # ---------------------------------------------------------------- merge
 def merge_task(settings: dict, st: dict, task: dict) -> None:
     """Merge and test in the merge worktree; `main` then fast-forwards to the tested commit or does not move.
@@ -1072,11 +1206,26 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         say(f"merge train: {', '.join(ids)} merged together, one test run for all")
     need_full = any(t["tier"] == 3 for t, _ in cars) or st["merges_since_full"] + len(cars) >= settings["full_suite_every"]
     res, suite_s, tail, failed_files = "pass", 0.0, "", []
+    light = False
     if need_full:
-        MERGE_NOW["phase"] = "full suite"
-        res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"], failed_files)
+        # Light merge: the train only adds docs and CAD paperwork, so the tests that read those replace the full suite.
+        # Same verdicts as the full suite: a failure goes to rework (or, in a train, to the search for the culprit,
+        # which with no failing file list falls back to the first task alone), a timeout is not judged.
+        light, why, paths = light_merge_plan(settings, st, [t for t, _ in cars])
+        if light:
+            tl = light_merge_tests(MERGE_WT, [t for t, _ in cars], paths)
+            head = f"light merge of {', '.join(ids)}: {why}; {len(tl)} test file(s) instead of the full suite"
+            say(head + ": " + " ".join(tl))
+            MERGE_NOW["phase"] = "light merge tests"
+            res, suite_s, tail = run_tests(settings, MERGE_WT, " ".join(tl), settings["suite_timeout_s"])
+            tail = f"{tail}\n{head}: {res} in {suite_s:.0f} s"     # the summary goes last, as in the full suite's text
+        else:
+            say(f"full suite for {', '.join(ids)}: {why}")
+            MERGE_NOW["phase"] = "full suite"
+            res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"], failed_files)
+    what = "light merge tests" if light else "full suite"
     if res == "fail" and len(cars) == 1:
-        merge_failed(st, ids[0], "full suite", tail)
+        merge_failed(st, ids[0], what, tail)
         return settled + ids
     if res == "fail":
         MERGE_NOW["phase"] = "finding the task that broke the suite"
@@ -1086,7 +1235,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             return settled + merge_train(settings, st, [cars[0][0]])
         ahead = ids[:ids.index(bad["id"])]
         say(f"merge train: the suite fails because of {bad['id']}; it goes back to rework, the others are tested again without it")
-        merge_failed(st, bad["id"], "full suite", tail,
+        merge_failed(st, bad["id"], what, tail,
                      (f"(Merge train: the failing test files pass on main with {', '.join(ahead)} and fail once your branch "
                       f"is added. {', '.join(ahead)} went ahead of you and may be on main by now: run `git merge main` on "
                       "your branch first.)\n" if ahead else
@@ -1107,8 +1256,9 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
                             retry_after=time.time() + settings["merge_retry_wait_s"], rework_notes=f"main not fast-forwarded: {out[-400:]}")
         return settled + ids
     with STATE_LOCK:
-        st["merges_since_full"] = 0 if need_full else st["merges_since_full"] + len(cars)
-        if need_full:
+        full_ran = need_full and not light     # a light merge is not a full suite: main is not marked green by it
+        st["merges_since_full"] = 0 if full_ran else st["merges_since_full"] + len(cars)
+        if full_ran:
             st["green_sha"] = sha
         for k in ids:
             st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())

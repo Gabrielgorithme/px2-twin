@@ -904,6 +904,129 @@ def T45_the_number_of_shards_follows_free_memory_and_idle_cores():
     assert re.search(r"full suite in [23] parallel shards .*of at most 3, decided by [^)]+\)", card), card       # never below suite_shards here
 
 
+def recorder(c: Ctx, rel: str, extra: str = "") -> None:
+    """A passing test file that leaves its own name in <root>/test_runs.txt each time it runs in the merge worktree.
+    `extra` is added to its text (a file name it 'reads', or a failing check)."""
+    open(os.path.join(c.main, *rel.split("/")), "w", newline="\n").write(
+        "import os\ndef test_rec():\n    if os.path.basename(os.getcwd()) == 'merge':\n"
+        f"        open(os.path.join(os.environ['PX2_ROOT'], 'test_runs.txt'), 'a').write('{rel}\\n')\n{extra}")
+
+
+def test_runs(c: Ctx) -> list[str]:
+    p = os.path.join(c.root, "test_runs.txt")
+    return open(p).read().split() if os.path.exists(p) else []
+
+
+def light_setup(c: Ctx, readers: dict[str, str]) -> None:
+    """The real light-merge readers as recorders, a test that reads nothing of it, a classification.json to edit,
+    and a slow full suite that counts its runs (suite_runs)."""
+    os.makedirs(os.path.join(c.main, "data", "cad_snapshots"))
+    open(os.path.join(c.main, "data", "cad_snapshots", "classification.json"), "w", newline="\n").write("{}\n")
+    for rel in ("tests/test_line_endings.py", "tests/test_drift.py", "tests/test_unrelated.py"):
+        recorder(c, rel)
+    for rel, extra in readers.items():
+        recorder(c, rel, extra)
+    slow_suite(c, 6)
+
+
+@test
+def T46_a_docs_and_snapshot_only_branch_takes_the_light_path():
+    c = Ctx("t46", [task("A", 3)], {"A.builder": [W("docs/handoffs/A.md", "docs/cad/A.md", "data/cad_snapshots/2026_A.json",
+                                                    "data/cad_snapshots/classification.json")]})
+    light_setup(c, {"tests/test_reads_handoff.py": "# parses docs/handoffs/A.md\n"})
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done"}, (c.st(), out[-600:])
+    assert {"docs/handoffs/A.md", "data/cad_snapshots/2026_A.json"} <= c.on_main(), c.on_main()
+    assert suite_runs(c) == 0, "the full suite ran for a docs + new snapshot branch"
+    assert "light merge of A: only light paths changed (4 file(s)" in out, out[-900:]
+    ran = test_runs(c)
+    assert {"tests/test_line_endings.py", "tests/test_drift.py", "tests/test_reads_handoff.py"} <= set(ran), ran
+    assert "tests/test_unrelated.py" not in ran, ("a test that reads none of the changed files ran", ran)
+    assert c.state()["A"]["suite_s"] > 0, "the light tests' time is not recorded like the suite's"
+
+
+@test
+def T47_a_failing_light_test_sends_the_task_to_rework_like_the_full_suite():
+    c = Ctx("t47", [task("BAD", 3)], {"BAD.builder": [W("docs/handoffs/BAD.md"), W("docs/handoffs/BAD.md", "docs/cad/BAD.md")]})
+    light_setup(c, {"tests/test_reads_bad.py": "def test_no_bad_handoff():\n    assert not os.path.exists('docs/handoffs/BAD.md')\n"})
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"BAD": "needs_human"}, (c.st(), out[-600:])
+    assert len(c.calls("BAD", "builder")) == 2, "the first light failure did not send BAD back to its builder"
+    s = c.state()["BAD"]
+    card = s["decision_card"]
+    assert "tests fail after merging with main, twice" in card["question"], card
+    assert "test_no_bad_handoff" in card["recommendation"] and "light merge of BAD" in card["recommendation"], card
+    assert suite_runs(c) == 0 and "docs/handoffs/BAD.md" not in c.on_main(), (suite_runs(c), c.on_main())
+
+
+@test
+def T48_which_changes_are_light():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run2_under_test", os.path.join(KIT, "run2.py"))
+    r2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r2)
+    pats = r2.DEFAULTS["light_merge_paths"]
+    dec = lambda changes, p=pats: r2.light_merge_decision(p, changes)
+    cad = [("A", "data/cad_snapshots/2026-12-05_CAD-GAB2B_cam_mirror.json"), ("M", "data/cad_snapshots/classification.json"),
+           ("A", "docs/cad/CAD-GAB2B.md"), ("M", "docs/handoffs/CAD-GAB2B.md"), ("D", "docs/old.md")]
+    assert dec({"CAD": cad})[0], dec({"CAD": cad})
+    # (2) anything else goes to the full suite, and the reason names the file
+    for row in [("M", "x.py"), ("A", "px2_twin/core/new.py"), ("M", "px2_twin/web/3d/README.md"), ("M", "data/presets/p.json"),
+                ("M", "run2/run2.py"), ("A", "docs/core/tool.py"), ("M", "docs/trigger_v3/spec.json"),
+                ("M", "data/cad_snapshots/2026-12-01_asbuilt.json"), ("D", "data/cad_snapshots/old.json"),
+                ("A", "data/cad_exports/x/mass_properties.json"), ("M", "README.md"), ("A", "docsx/a.md")]:
+        light, why = dec({"CAD": cad, "T": [("A", "docs/handoffs/T.md"), row]})
+        assert not light and why == f"T {dict(A='adds', D='deletes').get(row[0], 'changes')} {row[1]}, not a light path", (row, why)
+    # (3) a train is light only when every task is
+    light, why = dec({"A": cad, "B": [("M", "b.py")]})
+    assert not light and why.startswith("B changes b.py"), why
+    assert dec({"A": cad, "C": [("A", "docs/handoffs/C.md")]})[0]
+    assert not dec({"A": cad, "E": []})[0], "a task with no file is not light"
+    # (4) an empty setting turns it off
+    for off in ([], None, ""):
+        light, why = r2.light_merge_decision(r2.light_paths_setting({"light_merge_paths": off}), {"CAD": cad})
+        assert not light and "off" in why, (off, why)
+    g = r2.glob_regex("docs/**/*.md")
+    assert g.match("docs/x.md") and g.match("docs/a/b/x.md") and not g.match("docs/x.mdx") and not g.match("docsx/a.md")
+    assert not r2.glob_regex("docs/*.md").match("docs/a/x.md") and r2.glob_regex("data/cad_snapshots/**").match("data/cad_snapshots/a/b.json")
+    # the test list: the tasks' own tests, the fixed ones that exist, the folder readers, the tests that name a file
+    d = tempfile.mkdtemp(prefix="t48_", dir=BASE)
+    for rel, text in {"tests/test_line_endings.py": "", "tests/test_drift.py": "", "tests/test_core_line_endings.py": "",
+                      "tests/test_named.py": "x = 'docs/handoffs/AS-SIZE.md'\n", "tests/test_other.py": "",
+                      "px2_twin/sims/s/test_sim.py": "p = 'AS-SIZE.md'\n", "px2_twin/sims/s/helper.py": "'AS-SIZE.md'\n"}.items():
+        os.makedirs(os.path.dirname(os.path.join(d, rel)), exist_ok=True)
+        open(os.path.join(d, rel), "w").write(text)
+    tl = r2.light_merge_tests(d, [{"tests": "tests/test_own.py tests/test_drift.py"}],
+                              ["docs/handoffs/AS-SIZE.md", "data/cad_snapshots/new.json"])
+    assert tl == ["tests/test_own.py", "tests/test_drift.py", "tests/test_line_endings.py",
+                  "px2_twin/sims/s/test_sim.py", "tests/test_named.py"], tl
+    assert "tests/test_core_line_endings.py" in r2.light_merge_tests(d, [], ["docs/core/x.md"])
+
+
+@test
+def T49_a_train_with_one_heavy_branch_runs_the_full_suite():
+    c = Ctx("t49", [task("X", tests=""), task("A", tests=""), task("B", tests="")],
+            {"X.builder": [W("x.txt")], "A.builder": [dict(W("docs/handoffs/A.md"), sleep=3)],
+             "B.builder": [dict(W("b.py"), sleep=3)]})
+    slow_suite(c)
+    rc, out = c.run("run", "--workers", "3", "--skip-preflight", timeout=300)
+    assert c.st() == {"X": "done", "A": "done", "B": "done"}, (c.st(), out[-600:])
+    assert "merge train: A, B merged together" in out or "merge train: B, A merged together" in out, out[-900:]
+    assert "full suite for X: X adds x.txt, not a light path" in out, out[-900:]
+    assert re.search(r"full suite for (A, B|B, A): B adds b\.py, not a light path", out), out[-900:]
+    assert "light merge" not in out and suite_runs(c) == 2, (suite_runs(c), out[-900:])
+
+
+@test
+def T50_an_empty_light_merge_paths_turns_it_off():
+    c = Ctx("t50", [task("A", 3)], {"A.builder": [W("docs/handoffs/A.md")]}, light_merge_paths=[])
+    light_setup(c, {})
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done"}, (c.st(), out[-600:])
+    assert suite_runs(c) == 1 and "full suite for A: light merge off (light_merge_paths is empty)" in out, (suite_runs(c), out[-900:])
+    assert "tests/test_unrelated.py" in test_runs(c), "the full suite did not run every test file"
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
