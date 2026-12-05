@@ -68,8 +68,9 @@ class SweepRequest(BaseModel):
 
 @app.get("/")
 def index():
-    """The front page is the TWIN-UI workstation (Gabriel, 12-04); the 2D panels moved to /panels."""
-    return RedirectResponse(url="/web/3d/ws.html")
+    """The front page is the workstation, variation A "one canvas" on build p2_pick (TWIN-UI4-A, Gabriel 12-05).
+    The classic workstation stays at /web/3d/ws.html and the 2D panels at /panels."""
+    return RedirectResponse(url="/web/3d/ws_v/a/index.html?build=p2_pick")
 
 
 @app.get("/panels")

@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { readChannels, sampleValue, pairs, fmt, CHANNELS } from "./series.js";
 import { Plot, C } from "./plot.js";
 import { TriggerSection, ARROW } from "./section.js";
-import { CarriageSection, PinSection, CamSection, LinkageSection } from "./mech.js";
+import { CarriageSection, PinSection, CamSection, LinkageSection, PlanAndPins } from "./mech.js";
 import { renderEnergy, renderMatrix } from "./panels.js";
 import { Record } from "./record.js";
 import { effortColour, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_MODEL, NO_VALUE } from "../effort.js";
@@ -249,7 +249,7 @@ function cursorAll() {
   if (i !== null) {
     const s = shownSample(i);
     const eff = effAt(i);
-    for (const k of ["trigger", "carriage", "pins", "cam", "link"]) if (W.sec[k]) W.sec[k].update(s, eff);
+    for (const k of ["trigger", "carriage", "pins", "cam", "link"]) if (W.sec[k]) W.sec[k].update(s, eff, i);
   }
   if (i !== W.lastIdx) {
     W.lastIdx = i;
@@ -306,6 +306,9 @@ function renderStatic() {
   if (W.sec.pins) W.sec.pins.setPoint(sb || null);
   if (W.sec.link && W.extra.mech) W.sec.link.setGeometry(W.extra.mech, W.P);
   if (W.sec.carriage) W.sec.carriage.setChecks(W.extra.checks);
+  // TWIN-UI4-A: the plan views hold the nearest cam pose where a sample has none; the trigger section draws the
+  // carriage's closer bushing from the payload's carriage outline
+  for (const k of ["cam", "pins", "trigger"]) if (W.sec[k]?.setPayload) W.sec[k].setPayload(W.P, effAt);
 }
 
 // ------------------------------------------------------------------ layers of the trigger parts (CAD mesh y extents)
@@ -383,7 +386,8 @@ async function boot() {
   const mk = (id, Cls) => { const el = $(id); return el ? new Cls(el) : null; };
   W.sec.trigger = mk("ws-section", TriggerSection);
   W.sec.carriage = mk("ws-m-carriage", CarriageSection);
-  W.sec.pins = mk("ws-m-pins", PinSection);
+  // TWIN-UI4-A: a page that asks for it (data-plan="top") gets the top view there, the pins view one click away
+  W.sec.pins = mk("ws-m-pins", $("ws-m-pins")?.dataset.plan === "top" ? PlanAndPins : PinSection);
   W.sec.cam = mk("ws-m-cam", CamSection);
   W.sec.link = mk("ws-m-link", LinkageSection);
   S.hooks.payload.push((p) => { onPayload(p); });
@@ -409,7 +413,15 @@ async function boot() {
     W.sec.trigger.layersNote = `CAD mesh ${S.meshId || ""}`;
     W.sec.trigger.setGeometry(geo, trigLayers(), str.primary, mech, so);
   }
-  for (const k of ["carriage", "pins", "cam"]) if (W.sec[k]) W.sec[k].setGeometry(mech, so, str);
+  // TWIN-UI4-A: the cam's CAD outline (mesh cut, checks/cam_outline.py) for the cam view and the top view
+  let co = null;
+  try {
+    co = await getJSON(`/web/3d/twin/cam_outline_${S.meshId}.json`);
+  } catch (err) {
+    console.warn(`TWIN-UI4-A: no cam outline for mesh ${S.meshId} (${err}); the cam views draw the run's tracks only`);
+  }
+  W.extra.camOutline = co;
+  for (const k of ["carriage", "pins", "cam"]) if (W.sec[k]) W.sec[k].setGeometry(mech, so, str, co);
   if (S.payload && W.P !== S.payload) await onPayload(S.payload);
   else { fillStrip(); fillPhys(); renderStatic(); }
   cursorAll();

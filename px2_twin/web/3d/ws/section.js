@@ -8,6 +8,7 @@
 // the rear pin with its CAD oblong slider in the as-built rear slot, the closer rod and the hook seat, placed with the
 // sample's carriage pose, so the cocking stroke (the carriage closing the nut onto the sear) plays on the timeline. The
 // rear slider's fill is the iglidur pressure now (carriage_statics, rear pin), the same colour as the carriage section.
+// TWIN-UI4-A: on the closer rod, the trimmed iglidur closer bushing that pushes the nut shut (latch_contact's outline).
 import { fmt } from "./series.js";
 import { Section2D, K, SANS, SANS_S, MONO, loadFill, placeUV } from "./sec2d.js";
 
@@ -30,6 +31,24 @@ export class TriggerSection extends Section2D {
     this.layers = null;
     this.sample = null;
     this.eff = null;
+    this.bush = null;
+  }
+
+  // TWIN-UI4-A: the trimmed iglidur closer bushing (the part that pushes the nut shut), as latch_contact models it:
+  // the payload's carriage outlines in frame C (parts.carriage.geometry_ref.bushings_C), the one on the closer rod
+  setPayload(P) {
+    const parts = P?.parts;
+    const car = Array.isArray(parts) ? parts.find((p) => p.id === "carriage") : parts?.carriage;
+    const B = car?.geometry_ref?.bushings_C;
+    const rod = this.M?.carriage?.closer_rod_C;
+    this.bush = null;
+    if (Array.isArray(B) && B.length && rod) {
+      const ctr = (poly) => poly.reduce((a, p) => [a[0] + p[0] / poly.length, a[1] + p[1] / poly.length], [0, 0]);
+      const d = (poly) => { const c = ctr(poly); return Math.hypot(c[0] - rod[0], c[1] - rod[1]); };
+      const best = B.slice().sort((a, b) => d(a) - d(b))[0];
+      if (d(best) < 3) this.bush = best;
+    }
+    this.draw();
   }
 
   setGeometry(geo, layers, str, M = null, SO = null) {
@@ -157,8 +176,17 @@ export class TriggerSection extends Section2D {
     this.circle(xR, zR, (so ? so.bore_d_mm : ps.dowel_d_mm) / 2, { fill: K.steel, stroke: K.ink });
     if (cg.has_closer_rod && cg.closer_rod_C) {
       const [cx, cz] = pl([cg.closer_rod_C])[0];
+      // TWIN-UI4-A: the trimmed iglidur bushing on the split closer rod (two, one each side of the nut, CAD-GAB2 item 3);
+      // its flat faces the nut. No stress model: hatched, with an iglidur outline
+      if (this.bush) {
+        this.poly(pl(this.bush), { fill: "#f4ecd2", hatch: "#c9b37a", stroke: "#7a5d12", lw: 1.4 });
+        const bp = pl(this.bush);
+        const xl = Math.min(...bp.map((p) => p[0])), zb = Math.min(...bp.map((p) => p[1]));
+        this.text("closer bushing, iglidur", this.X(xl), this.Y(zb) + 12, { font: SANS_S, col: "#7a5d12" });
+        this.text("x2, either side of the nut", this.X(xl), this.Y(zb) + 24, { font: SANS_S, col: "#7a5d12" });
+      }
       this.circle(cx, cz, ps.dowel_d_mm / 2, { fill: K.steel, stroke: K.ink });
-      this.text("closer rod", this.X(cx) + 6, this.Y(cz) - 5, { font: SANS_S });
+      if (!this.bush) this.text("closer rod", this.X(cx) + 6, this.Y(cz) - 5, { font: SANS_S });
     }
     return { x: xR, p: p2, held: sc?.basis === "held" };
   }

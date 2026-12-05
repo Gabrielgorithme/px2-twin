@@ -7,8 +7,14 @@
 //   PinSection:      the cross-section through both carriage pins (YZ): plates, iglidur sliders, dowels; fill = the
 //                    pressure now (per slider when the payload has it, else the per-pin estimate); grey labels =
 //                    slider_beam's peak per slider at full draw (its one evaluated pose; not live).
-//   CamSection:      the left cam and limb tip in plan (XY): cam tracks turned by the sample's cam angle, string and
-//                    cable legs to their tangent points, the limb's centreline coloured by its effort.
+//   CamSection:      the left cam and limb tip in plan (XY): the cam's CAD outline (rim, groove bottom, holes and
+//                    post hole; twin/cam_outline_<mesh>.json, TWIN-UI4-A) and the build's tracks, turned by the sample's
+//                    cam angle, string and cable legs to their tangent points, the limb's centreline coloured by its
+//                    effort. Where a sample has no cam pose (the rear-stop over-travel, past draw_force's table end) the
+//                    nearest sample's pose is drawn and marked held (TWIN-UI4-A): the view is never blank in the cycle.
+//   TopSection:      TWIN-UI4-A, the old 2D panels' top view in the workstation: both limbs, both cams (CAD outline)
+//                    and the strings in plan (XY), the carriage pins across the rail. It takes the pins view's place;
+//                    the pins view (PinSection) stays one click away in the same panel (PlanAndPins).
 //   LinkageSection:  the cocking linkage (side, XZ): lever crank, midarm, carriage pins in the slot, rear stop.
 // Geometry: GET /api/twin/mechanism_geometry (copies of the build's design and run outputs). Values: the payload
 // sample under the cursor. Nothing is computed here but placement (rotation by a pose angle) and drawing.
@@ -19,6 +25,49 @@ const C = { string: "#d95319", cable: "#7e2f8e", force: "#1d2228", friction: "#7
 const sc = (s, k) => s?.scalars?.[k]?.value;
 const force = (s, id) => (s?.forces || []).find((f) => f.id === id);
 const u = (eff, part) => eff?.[part]?.u;
+
+// TWIN-UI4-A: the sample a plan view draws the cams from at payload index i: the sample itself when it has the cam
+// pose, else the nearest sample that has one (held). Placement only: a pose of the payload, never a new one.
+export function camSampleAt(P, i, s) {
+  if (s?.poses?.cam_left || !P?.samples || typeof i !== "number") return { s, j: i, held: false };
+  const n = P.samples.length;
+  for (let d = 1; d < n; d++) {
+    for (const j of [i - d, i + d]) if (j >= 0 && j < n && P.samples[j].poses?.cam_left) return { s: P.samples[j], j, held: true };
+  }
+  return { s, j: i, held: false };
+}
+
+// TWIN-UI4-A: one cam in plan from its CAD outline (cam frame, twin/cam_outline_<mesh>.json): the cable layer below,
+// the string layer above; rim filled, groove bottom dashed, holes cut; the build's tracks (mechanism geometry, the
+// sims' cam) as thin lines on top. mirror: the right cam (the left one mirrored in y, placed with its own pose).
+// Without the CAD outline: the tracks only, as before.
+export function drawCamPlan(sec, CO, M, pose, { mirror = false, fill = "#dfe3e8", tracks = true, lw = 1 } = {}) {
+  const g = sec.g;
+  const [ax, ay] = pose.origin_B;
+  const phi = (pose.angle_deg * Math.PI) / 180;
+  const c = Math.cos(phi), s = Math.sin(phi), m = mirror ? -1 : 1;
+  const toB = ([p, q]) => [ax + p * c - m * q * s, ay + p * s + m * q * c];
+  if (CO?.layers) {
+    for (const k of ["cable", "string"]) {
+      const L = CO.layers[k];
+      if (!L) continue;
+      g.beginPath();
+      for (const loop of [...L.rim, ...L.holes.map((h) => h.loop)]) {
+        loop.forEach((p, n) => { const [x, y] = toB(p); if (n) g.lineTo(sec.X(x), sec.Y(y)); else g.moveTo(sec.X(x), sec.Y(y)); });
+        g.closePath();
+      }
+      g.fillStyle = k === "string" ? fill : "#eef0f3"; g.globalAlpha = k === "string" ? 0.92 : 1; g.fill("evenodd"); g.globalAlpha = 1;
+      g.strokeStyle = K.ink; g.lineWidth = lw; g.stroke();
+      for (const loop of L.groove_bottom) { sec.path(loop.map(toB)); g.setLineDash([3, 2]); g.strokeStyle = K.ink2; g.lineWidth = 0.8; g.stroke(); g.setLineDash([]); }
+    }
+  }
+  if (tracks && M?.cam) {
+    for (const [pts, col] of [[M.cam.primary, C.string], [M.cam.cable, C.cable]]) {
+      sec.path(pts.map(toB), false); g.strokeStyle = col; g.lineWidth = CO?.layers ? 1.2 : 1.8; g.stroke();
+    }
+  }
+  return toB;
+}
 
 // ---------------------------------------------------------------- carriage in its slots (side section, XZ)
 export class CarriageSection extends Section2D {
@@ -215,9 +264,16 @@ export class PinSection extends Section2D {
 
 // ---------------------------------------------------------------- left cam and limb tip in plan (XY)
 export class CamSection extends Section2D {
-  constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.str = null; }
-  setGeometry(M, SO = null, str = null) { this.M = M; this.str = str; this.layout(); }
-  update(sample, eff) { this.s = sample; this.eff = eff; this.draw(); }
+  constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.str = null; this.CO = null; this.P = null; this.effAt = null; }
+  setGeometry(M, SO = null, str = null, CO = null) { this.M = M; this.str = str; this.CO = CO; this.layout(); }
+  setPayload(P, effAt) { this.P = P; this.effAt = effAt; }
+  update(sample, eff, i) {
+    // TWIN-UI4-A: no cam pose at this sample -> the nearest sample's (held), with its own shapes, values and effort
+    const h = camSampleAt(this.P, i, sample);
+    this.s = h.s; this.held = h.held ? h.j : null;
+    this.eff = h.held && this.effAt ? this.effAt(h.j) : eff;
+    this.draw();
+  }
 
   draw() {
     const g = this.begin();
@@ -225,11 +281,8 @@ export class CamSection extends Section2D {
     const M = this.M, s = this.s;
     if (!M || !s || !M.cam) { this.text("cam section: waiting for the cam tracks", 10, 20); return; }
     const pose = s.poses?.cam_left;
-    if (!pose) { this.text("not simulated here: no cam pose at this sample", 10, 20); return; }
+    if (!pose) { this.text("no cam pose in this answer", 10, 20); return; }
     const [ax, ay] = pose.origin_B;
-    const phi = (pose.angle_deg * Math.PI) / 180;
-    const cph = Math.cos(phi), sph = Math.sin(phi);
-    const toB = ([p, q]) => [ax + p * cph - q * sph, ay + p * sph + q * cph];
     this.fit({ a0: ax - 46, a1: ax + 30, b0: ay - 40, b1: ay + 30 }, { x: 6, y: 6, w: this.w - 12, h: this.h - 6 - 34 });
     this.clip();
     this.grid(10);
@@ -242,10 +295,10 @@ export class CamSection extends Section2D {
       this.path(limb.map((p) => [p[0], p[1]]), false);
       g.strokeStyle = f; g.lineWidth = Math.max(2, 5 * this.sc); g.stroke();
     }
-    // cam tracks turned by the cam angle (cam frame -> B)
-    const track = (pts, col) => { this.path(pts.map(toB), false); g.strokeStyle = col; g.lineWidth = 1.8; g.stroke(); };
-    track(M.cam.primary, C.string);
-    track(M.cam.cable, C.cable);
+    // the cam: CAD outline and the build's tracks, turned by the cam angle (cam frame -> B)
+    const toB = drawCamPlan(this, this.CO, M, pose);
+    const post = this.CO?.layers?.string?.holes?.find((h) => Math.hypot(h.centre[0], h.centre[1]) > 10 && h.r_equiv_mm < 4.5);
+    if (post) { const [px, py] = toB(post.centre); this.text("post hole", this.X(px) + 7, this.Y(py) - 7, { col: K.ink2, font: SANS_S }); }
     // legs to the tangent points (draw_force's shapes)
     // TWIN-UI2: each leg drawn at the string's diameter (string spec) on the payload path, the sims' centreline
     const leg = (pts, col, run) => {
@@ -273,10 +326,12 @@ export class CamSection extends Section2D {
     this.text(`limbs u ${typeof u(this.eff, "limbs") === "number" ? fmt(u(this.eff, "limbs"), 2) : "—"}`, this.X(ax - 44), this.Y(ay - 36), { col: K.ink, font: SANS_S });
     this.scaleBar(10, { top: true });
     this.unclip();
+    if (this.held !== null) heldBadge(this, this.held);
     const tipd = sc(s, "limb_tip_deg");
+    const CO = this.CO;
     this.footer([
-      `cam ${fmt(pose.angle_deg, 1)}°  limb tip ${typeof tipd === "number" ? `${fmt(tipd, 2)}°` : "—"}  arrows ${S} mm/N  grid 10 mm`,
-      `plan view, left side (right mirrored); tracks: cam ${M.cam.name} as the run solved it; ${this.str?.primary ? `string Ø${fmt(this.str.primary.d_mm, 1)}, cable Ø${fmt(this.str.cable.d_mm, 1)}${this.str.primary.placeholder ? " (placeholder)" : ""}` : ""}`,
+      `cam ${fmt(pose.angle_deg, 1)}°${this.held !== null ? ` held (s. ${this.held + 1})` : ""}  limb tip ${typeof tipd === "number" ? `${fmt(tipd, 2)}°` : "—"}  arrows ${S} mm/N  grid 10 mm`,
+      `plan, left (right mirrored); ${CO ? `outline: CAD ${CO.node} (mesh cut), dashed = groove bottom; ` : ""}lines: cam ${M.cam.name} tracks as the run solved them; ${this.str?.primary ? `string Ø${fmt(this.str.primary.d_mm, 1)}, cable Ø${fmt(this.str.cable.d_mm, 1)}${this.str.primary.placeholder ? " (placeholder)" : ""}` : ""}`,
     ]);
   }
 }
@@ -344,4 +399,141 @@ export class LinkageSection extends Section2D {
       `crank R ${fmt(lv.crank_radius_mm, 1)}, midarm ${fmt(lv.midarm_length_mm, 1)}, grip R ${fmt(lv.grip_radius_mm, 1)} mm; fill = effort u`,
     ]);
   }
+}
+
+// TWIN-UI4-A: the mark of a held drawing (a pose of another sample), amber like the other held values
+function heldBadge(sec, j, what = "cams") {
+  const g = sec.g;
+  const t = `held: ${what} at s. ${j + 1}, the nearest with a cam pose (none here)`;
+  g.font = SANS_S;
+  const w = g.measureText(t).width;
+  g.fillStyle = "rgba(255,255,255,0.95)"; g.fillRect(8, 8, w + 14, 17);
+  g.fillStyle = "#a86500"; g.fillRect(8, 8, 3, 17);
+  sec.text(t, 15, 20, { col: "#a86500", font: SANS_S });
+}
+
+// ---------------------------------------------------------------- TWIN-UI4-A: the whole bow from above (XY)
+// The old 2D panels' top view (web/panels/top_xy.js) brought into the workstation on the payload: both limbs (upper
+// limb, effort fill), both cams (CAD outline and the build's tracks, the right one mirrored and placed with its own
+// pose), the string and the cable of each side (the payload's paths at the string spec's diameter), the carriage pins
+// across the rail. Fixed window over the whole cycle. Placement and drawing only.
+export class TopSection extends Section2D {
+  constructor(host) { super(host, { footer: 2 }); this.M = null; this.CO = null; this.P = null; this.s = null; this.cur = null; this.held = null; this.wbox = null; }
+  setGeometry(M, SO = null, str = null, CO = null) { this.M = M; this.str = str; this.CO = CO; this.layout(); }
+  setPayload(P, effAt) {
+    this.P = P; this.effAt = effAt;
+    const xs = [], ys = [];
+    let r = 0;
+    for (const L of Object.values(this.CO?.layers || {})) for (const loop of L.rim) for (const [p, q] of loop) r = Math.max(r, Math.hypot(p, q));
+    r = r || 35;
+    for (const s of P?.samples || []) {
+      for (const [k, sh] of Object.entries(s.shapes || {})) {
+        if (!/^(limb_|string_primary_|cable_secondary_)/.test(k)) continue;
+        for (const p of sh.points_B) { xs.push(p[0]); ys.push(p[1]); }
+      }
+      for (const k of ["cam_left", "cam_right"]) { const o = s.poses?.[k]?.origin_B; if (o) { xs.push(o[0] - r, o[0] + r); ys.push(o[1] - r, o[1] + r); } }
+    }
+    this.wbox = xs.length ? { a0: Math.min(...xs) - 6, a1: Math.max(...xs) + 6, b0: Math.min(...ys) - 6, b1: Math.max(...ys) + 6 } : null;
+    this.layout();
+  }
+  update(sample, eff, i) {
+    const h = camSampleAt(this.P, i, sample);
+    this.cur = sample; this.s = h.s; this.held = h.held ? h.j : null;
+    this.eff = h.held && this.effAt ? this.effAt(h.j) : eff;
+    this.effNow = eff;
+    this.draw();
+  }
+
+  draw() {
+    const g = this.begin();
+    if (!g) return;
+    const M = this.M, s = this.s;
+    if (!M || !s || !this.wbox) { this.text("top view: waiting for the payload", 10, 20); return; }
+    this.fit(this.wbox, { x: 6, y: 6, w: this.w - 12, h: this.h - 6 - 34 });
+    this.clip();
+    this.grid(20);
+    const V = this.view;
+    this.line(V.a0, 0, V.a1, 0, { col: K.frame, dash: [6, 4] });
+    const fLimb = loadFill(u(this.eff, "limbs")) || K.noModel;
+    const strW = (run) => Math.max(1.2, (run?.d_mm || 1.5) * this.sc);
+    for (const side of ["left", "right"]) {
+      const limb = s.shapes?.[`limb_${side}_upper`]?.points_B;
+      if (limb && limb.length > 1) {
+        this.path(limb.map((p) => [p[0], p[1]]), false);
+        g.lineCap = "butt"; g.strokeStyle = K.ink; g.lineWidth = Math.max(3, 5 * this.sc + 2); g.stroke();
+        this.path(limb.map((p) => [p[0], p[1]]), false);
+        g.strokeStyle = fLimb; g.lineWidth = Math.max(2, 5 * this.sc); g.stroke();
+      }
+      const pose = s.poses?.[`cam_${side}`];
+      if (pose) { drawCamPlan(this, this.CO, M, pose, { mirror: side === "right", lw: 0.8 }); this.pivot(pose.origin_B[0], pose.origin_B[1]); }
+      for (const [k, col, run] of [[`cable_secondary_${side}`, C.cable, this.str?.cable], [`string_primary_${side}`, C.string, this.str?.primary]]) {
+        const pts = s.shapes?.[k]?.points_B;
+        if (!pts || pts.length < 2) continue;
+        this.path(pts.map((p) => [p[0], p[1]]), false);
+        g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = col; g.lineWidth = strW(run); g.stroke();
+      }
+      const tip = s.poses?.[`limb_tip_${side}`];
+      if (tip) this.circle(tip.origin_B[0], tip.origin_B[1], 1.5, { fill: "#ffffff" });
+    }
+    // the carriage pins across the rail, at this sample's carriage (not held): steel bars over the plates' width
+    const cp = this.cur?.poses?.carriage, ps = M.plates_sliders;
+    if (cp && ps) {
+      const yOut = Math.max(ps.out_bore_outer_y_mm, ps.out_inner_y_mm + ps.t_out_mm);
+      for (const x of [cp.origin_B[0], cp.origin_B[0] + M.carriage.dx]) this.rect(x - ps.dowel_d_mm / 2, -yOut, x + ps.dowel_d_mm / 2, yOut, { fill: K.steel, stroke: K.ink, lw: 0.8 });
+    }
+    this.scaleBar(50);
+    this.unclip();
+    if (this.held !== null) heldBadge(this, this.held, "limbs, cams and strings");
+    const SL = slidersOf(this.cur);
+    const pins = SL.mode === "per-slider"
+      ? (() => { const mx = (pin) => Math.max(...SL.sliders.filter((c) => c.on_pin === pin).map((c) => c.p_peak_MPa)); return `pins front ${fmt(mx("front_pin"), 1)} · rear ${fmt(mx("rear_pin"), 1)} MPa`; })()
+      : SL.mode === "per-pin" ? `pins front ${fmt(SL.pins.front, 1)} · rear ${fmt(SL.pins.rear, 1)} MPa` : "pins unloaded";
+    const tipd = sc(s, "limb_tip_deg"), Tp = sc(s, "Tp_N"), Ts = sc(s, "Ts_N"), fa = force(s, "pin_load_left");
+    const v = (x, d, unit) => (typeof x === "number" ? `${fmt(x, d)} ${unit}` : "—");
+    this.footer([
+      `string Tp ${v(Tp, 0, "N")}  cable Ts ${v(Ts, 0, "N")}  axle ${v(fa?.value_N, 0, "N")}  limb tip ${v(tipd, 2, "°")}  limbs u ${typeof u(this.eff, "limbs") === "number" ? fmt(u(this.eff, "limbs"), 2) : "—"}${this.held !== null ? `  held (s. ${this.held + 1})` : ""}`,
+      `${pins} (Pin loads ▸) · cam ${fmt(s.poses?.cam_left?.angle_deg, 1)}° · from above, x forward →, right side mirrored · ${this.CO ? "cams: CAD outline + run tracks" : "cams: run tracks"} · grid 20 mm`,
+    ]);
+  }
+}
+
+// TWIN-UI4-A: the top view in the pins view's panel, the pins view one click away (button "Pin loads" / "Top view").
+// Both are the same classes as everywhere; the panel only shows one at a time.
+export class PlanAndPins {
+  constructor(host) {
+    this.host = host;
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+    const mk = () => { const d = document.createElement("div"); d.style.cssText = "position:absolute;left:0;top:0;right:0;bottom:0"; host.append(d); return d; };
+    this.topHost = mk();
+    this.pinHost = mk();
+    this.top = new TopSection(this.topHost);
+    this.pins = new PinSection(this.pinHost);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "va-swap";
+    b.style.cssText = "position:absolute;left:12px;top:12px;z-index:2;font:13px 'Segoe UI',system-ui,sans-serif;color:#1d2228;background:rgba(251,252,253,.92);border:1px solid rgba(29,34,40,.22);border-radius:3px;padding:1px 8px;cursor:pointer";
+    b.addEventListener("click", (e) => { e.stopPropagation(); this.show(this.mode === "top" ? "pins" : "top"); });
+    host.append(b);
+    this.btn = b;
+    this.show("top");
+  }
+  show(mode) {
+    this.mode = mode;
+    this.topHost.style.display = mode === "top" ? "" : "none";
+    this.pinHost.style.display = mode === "pins" ? "" : "none";
+    this.btn.textContent = mode === "top" ? "Pin loads" : "Top view";
+    this.btn.title = mode === "top" ? "the pins view: iglidur slider pressures per slider, slot normals (slider_beam + carriage_statics)" : "back to the top view";
+    this.host.dataset.plan = mode;
+    const t = this.host.closest?.(".win")?.querySelector?.(".wt");
+    if (t && t.firstChild && t.firstChild.nodeType === 3) {
+      const src = t.querySelector(".ws-src");
+      if (src && this.srcTop === undefined) this.srcTop = src.textContent;
+      t.firstChild.nodeValue = mode === "top" ? "Top view" : "Pin loads";
+      if (src) src.textContent = mode === "top" ? this.srcTop : "W300 sliders, section through the pins";
+    }
+  }
+  setGeometry(M, SO, str, CO) { this.top.setGeometry(M, SO, str, CO); this.pins.setGeometry(M); }
+  setPoint(pr) { this.pins.setPoint(pr); }
+  setPayload(P, effAt) { this.top.setPayload(P, effAt); }
+  update(s, eff, i) { this.top.update(s, eff, i); this.pins.update(s); }
 }
