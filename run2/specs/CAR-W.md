@@ -46,5 +46,6 @@ Two tasks:
 
     If it still can, shorten the path or the limit; add no new stop feature.
 - **Then the grooves** for the front tuck-in, as CAR-W describes. If that doesn't fit in this session, say so and leave it for a follow-up task. The main change must not wait on it.
+- **Gabriel 12-05 19:45: he enlarges the tooth front fillet and lengthens the tooth himself in SolidWorks** (the running session paused for it). Take his tooth and fillet as given: don't change them, include them in the clearance and interference checks, and report any clearance they reduce.
 - Interference table over the stroke (stowed, catch, mid-stroke, full draw, rear stop) and at the nut's angles.
 - Write `docs/cad/CAD-CARW.md` and `docs/handoffs/CAD-CARW.md` with `## Decisions`.
