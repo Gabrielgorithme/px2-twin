@@ -11,17 +11,18 @@ With the string held at two points a distance w apart, the path between the cams
 ## What to do
 1. **List the functions first** (Gabriel's rule 8a). Each one stays, with numbers before and after.
 2. **Find out what the sims assume today.** Look at every place where the string seat enters: `px2_twin/sims/string_opt/positions.py` (`NUT_FROZEN_HALF_WIDTH`, `kink_y`), the draw and latch sims, the presets, STR-SIZE (`data/string_spec.json`, `docs/handoffs/STR-SIZE.md`). Say plainly which sims use which seat (point, nut width, slider width) and at which poses.
-3. **Get the real geometry** from the current CAD export and data, not from memory: the string contact width on the carriage sliders (where the string actually touches, including the centreline offset STR-SIZE gives), the nut's string seat, and the carriage's travel to the rear stop and back to latched. Read-only. No SolidWorks: use the exported meshes, parts.json and the CAD handoffs (CAD-GAB2 for the rear stop).
-4. **Model it in one place.** Write one function for the seat (sliders or nut, by carriage pose and phase) that the sims and the twin both read. Re-run the sims that change.
-5. **Report the effect** in a before/after table:
+3. **Use the real string, not the CAD's.** The CAD strings are a placeholder 3 mm cylinder (STR-MODEL corrects them later). Take the string from STR-SIZE (`data/string_spec.json`, `docs/handoffs/STR-SIZE.md`): the primary string is 10 strands of Dynaflight 97 with Halo .017 serving, and its served diameter and centreline offset are given per seat. Use the served section where the string touches each seat (sliders, nut, cam grooves). Gabriel asked for this explicitly (12-05).
+4. **Get the real geometry** from the current CAD export and data, not from memory: the string contact width on the carriage sliders (where the string actually touches, including the centreline offset STR-SIZE gives), the nut's string seat, and the carriage's travel to the rear stop and back to latched. Read-only. No SolidWorks: use the exported meshes, parts.json and the CAD handoffs (CAD-GAB2 for the rear stop).
+5. **Model it in one place.** Write one function for the seat (sliders or nut, by carriage pose and phase) that the sims and the twin both read. Re-run the sims that change.
+6. **Report the effect** in a before/after table:
    - string and cable peak tension and where it happens;
    - draw force curve (peak and at the latch);
    - limb strain peak;
    - nut and latch load at handover;
    - carriage pin and iglidur loads at the rear stop;
    - stored energy and bolt speed at the shot.
-6. **Re-check the margins** that use those peaks: STR-SIZE's safety factors (normal and dry fire, DESIGN_LOCK §21), the limbs, the latch and nut, the carriage pins and the iglidur cushion (SLIDE-CHK). A margin may drop and still pass: say how much and why. If a margin fails, stop with needs_human. Propose the smallest design change that fixes it, but don't make it. The nut is ordered and frozen, so the change can't be to the nut.
-7. **Twin:** add a per-sample channel for the seat (sliders or nut, and its width). Make the twin's string drawing read it, so the 3D view and the sections show the string on the sliders while cocking, the hand-over to the nut, and the string resting on the nut once the carriage goes forward. Change only the string-drawing function (TWIN-UI2 made it one function); the TWIN-UI4 tasks run in parallel and own the rest of the viewer.
+7. **Re-check the margins** that use those peaks: STR-SIZE's safety factors (normal and dry fire, DESIGN_LOCK §21), the limbs, the latch and nut, the carriage pins and the iglidur cushion (SLIDE-CHK). A margin may drop and still pass: say how much and why. If a margin fails, stop with needs_human. Propose the smallest design change that fixes it, but don't make it. The nut is ordered and frozen, so the change can't be to the nut.
+8. **Twin:** add a per-sample channel for the seat (sliders or nut, and its width). Make the twin's string drawing read it, so the 3D view and the sections show the string on the sliders while cocking, the hand-over to the nut, and the string resting on the nut once the carriage goes forward. Change only the string-drawing function (TWIN-UI2 made it one function); the TWIN-UI4 tasks run in parallel and own the rest of the viewer.
 
 ## Rules
 - No SolidWorks, no CAD edit. STR-MODEL will later rebuild the string parts and read your seat function.
