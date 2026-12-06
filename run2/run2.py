@@ -24,6 +24,7 @@ Rules this file enforces (audit RUN2_KIT_AUDIT.md, B1-B8):
 from __future__ import annotations
 
 import argparse
+import ast
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import datetime as dt
 import json
@@ -61,6 +62,7 @@ MERGE_WAIT: dict[str, dict] = {}    # audited tasks whose thread waits for the m
 MERGE_WAIT_LOCK = threading.Lock()
 MERGE_NOW: dict = {}                # the train in the merge worktree right now, for live.json
 TEST_LOCK = threading.Lock()
+TARGETED_LOCK = threading.Lock()
 RATE_LIMIT_LOCK = threading.Lock()
 RATE_LIMIT_UNTIL = 0.0
 READY = ("todo", "rework", "needs_audit", "merge_queue", "merge_retry")
@@ -81,7 +83,21 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # LIGHT_MERGE_* tests instead of the full suite. "**" crosses folders, "*" does not; "new:" matches only a
             # file the branch adds. Existing snapshots are not light: the sims read them by name (2026-12-01_asbuilt.json
             # ...), so editing one can change any result. [] turns light merges off.
-            "light_merge_paths": ["docs/**/*.md", "data/cad_snapshots/classification.json", "new:data/cad_snapshots/**"]}
+            "light_merge_paths": ["docs/**/*.md", "data/cad_snapshots/classification.json", "new:data/cad_snapshots/**"],
+            # FASTMERGE 2 (all default to legacy behaviour so existing configs and tests stay unchanged; enabled in QUEUE.json)
+            "tier3_always_full": True,
+            "merge_affected_only": False,
+            "browser_gate": False,
+            "browser_test_paths": ["px2_twin/web/3d/**"],
+            "browser_trigger_paths": ["px2_twin/web/**", "px2_twin/api/**", "px2_twin/twin/**", "px2_twin/effort/**",
+                                      "px2_twin/core/cycle*", "data/twin/**"],
+            "browser_flake_retries": 0,
+            "targeted_allow_parallel": False,
+            "targeted_parallel_max_files": 5,
+            "targeted_parallel_commit_gb": 5.0,
+            "suite_persist_builds": False,
+            "suite_build_cache_max": 20,
+            "suite_browser_one_shard": True}
 
 
 def now_iso() -> str:
@@ -564,22 +580,62 @@ def session(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_
             return "stopped", {}, text
 
 
+BROWSER_FLAKE_MARKERS = ("did not run", "viewer failed to load", "TimeoutExpired", "timed out")
+
+
+def pattern_list(val: object) -> list[str]:
+    return [val] if isinstance(val, str) and val.strip() else [p for p in (val or []) if isinstance(p, str) and p.strip()]
+
+
+def matches_any(patterns: list[str], path: str) -> bool:
+    norm = path.replace("\\", "/")
+    return any(glob_regex(p).match(norm) for p in patterns)
+
+
+def can_run_targeted_parallel(settings: dict, tlist: list[str]) -> bool:
+    """Allow small non-browser targeted test runs to bypass TEST_LOCK when enough commit memory is free."""
+    if not settings.get("targeted_allow_parallel"):
+        return False
+    max_files = int(settings.get("targeted_parallel_max_files") or 5)
+    if not tlist or len(tlist) > max_files:
+        return False
+    bpats = pattern_list(settings.get("browser_test_paths"))
+    for f in tlist:
+        norm = f.replace("\\", "/")
+        if not norm.endswith(".py") or (bpats and matches_any(bpats, norm)):
+            return False
+    mem = free_memory_gb()
+    if mem is not None and mem[1] < float(settings.get("targeted_parallel_commit_gb") or 5.0):
+        return False
+    return True
+
+
 def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
-              failed_files: list[str] | None = None) -> tuple[str, float, str]:
-    """tests=None runs the full suite. Returns (pass / fail / timeout / stopped, seconds, tail of the output).
-    `failed_files`, when given, receives the test files with a failing test (sharded full suite only: it is what
-    the merge train reruns to find which task broke the suite)."""
+              failed_files: list[str] | None = None, only_files: list[str] | None = None,
+              exclude_pats: list[str] | None = None) -> tuple[str, float, str]:
+    """tests=None runs the full suite (or `only_files` / minus `exclude_pats`). Returns (pass / fail / timeout / stopped,
+    seconds, tail of the output). `failed_files`, when given, receives the test files with a failing test (sharded
+    suite only: it is what the merge train reruns to find which task broke the suite)."""
     tlist = tests.split() if tests else []
-    if tests is not None and not tlist:
+    if tests is not None and only_files is None and not tlist:
         return "pass", 0.0, "no targeted tests"
+    if only_files is not None and not only_files:
+        return "pass", 0.0, "no affected tests"
     t0 = time.time()
-    with TEST_LOCK:
+    use_targeted_lock = (tests is not None and only_files is None and not exclude_pats
+                         and can_run_targeted_parallel(settings, tlist))
+    lock = TARGETED_LOCK if use_targeted_lock else TEST_LOCK
+    with lock:
         t1 = time.time()
-        if tests is None and (int(settings.get("suite_shards") or 1) > 1 or int(settings.get("suite_shards_max") or 0) > 1):
-            done = run_suite_sharded(settings, cwd, timeout_s, failed_files)
+        sharded = (int(settings.get("suite_shards") or 1) > 1 or int(settings.get("suite_shards_max") or 0) > 1
+                   or only_files is not None or bool(exclude_pats))
+        if tests is None and sharded:
+            done = run_suite_sharded(settings, cwd, timeout_s, failed_files,
+                                     only_files=only_files, exclude_pats=exclude_pats)
             if done is not None:
                 return done[0], round(time.time() - t0, 1), done[1]
-        rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *tlist], cwd,
+        cmd_files = only_files if only_files is not None else tlist
+        rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *cmd_files], cwd,
                                       max(t1 + timeout_s - time.time(), 1), compute_env(settings))
     res = flag if flag != "ok" else ("pass" if rc == 0 else "fail")
     return res, round(time.time() - t0, 1), (out + err)[-1500:]
@@ -601,19 +657,31 @@ def load_suite_times() -> dict[str, float]:
     return {}
 
 
-def plan_shards(counts: dict[str, int], times: dict[str, float], n: int) -> list[list[str]]:
+def plan_shards(counts: dict[str, int], times: dict[str, float], n: int,
+                group_pats: list[str] | None = None) -> list[list[str]]:
     """Longest file first onto the least loaded shard. A file never measured weighs its test count times the mean
-    seconds per test of the measured ones. Each shard keeps pytest's own file order."""
+    seconds per test of the measured ones. Each shard keeps pytest's own file order. When `group_pats` matches
+    multiple files alongside other files, keep those files together on one shard (e.g. one browser uvicorn server)."""
     known = [f for f in counts if f in times]
     per_test = sum(times[f] for f in known) / max(sum(counts[f] for f in known), 1) if known else 1.0
     weight = {f: max(times.get(f, counts[f] * per_test), 0.05) for f in counts}     # 0.05 s: a file is never free
     order = {f: i for i, f in enumerate(counts)}
-    shards: list[list[str]] = [[] for _ in range(min(n, len(counts)))]
+    grouped = [f for f in counts if group_pats and matches_any(group_pats, f)]
+    others = [f for f in counts if f not in grouped]
+    if len(grouped) >= 2 and others and n >= 2:
+        items: list[tuple[float, int, list[str]]] = [
+            (sum(weight[f] for f in grouped), min(order[f] for f in grouped), grouped)
+        ] + [(weight[f], order[f], [f]) for f in others]
+    else:
+        eff_n = min(n, 2) if (len(grouped) >= 2 and not others) else n
+        items = [(weight[f], order[f], [f]) for f in counts]
+        n = eff_n
+    shards: list[list[str]] = [[] for _ in range(min(n, len(items)))]
     load = [0.0] * len(shards)
-    for f in sorted(counts, key=lambda f: (-weight[f], order[f])):
+    for w, _, files in sorted(items, key=lambda x: (-x[0], x[1])):
         i = load.index(min(load))
-        shards[i].append(f)
-        load[i] += weight[f]
+        shards[i].extend(files)
+        load[i] += w
     return [sorted(s, key=order.get) for s in shards if s]
 
 
@@ -695,11 +763,41 @@ def pick_shards(settings: dict, mem: tuple[float, float] | None, idle: float | N
                + (f", {idle:.1f} idle cores" if idle is not None else "") + f": {n} of at most {max(top, base)}, decided by {by}")
 
 
-def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: list[str] | None = None) -> tuple[str, str] | None:
-    """The full suite split by test file over `suite_shards` pytest processes running at once, so it uses idle cores.
-    Same verdict as one process: any shard failing fails the suite, any shard timing out times it out (a real failure
-    wins over a timeout: it is the more useful verdict). None means "run it the old way": the collection was not clean
-    (pytest then reports the error itself, exactly as before) or there is nothing to split.
+def prune_build_cache(bdir: str, keep: int) -> None:
+    """Keep the newest `keep` *.json entries in the persistent build cache and drop stale temp/claim files."""
+    if not os.path.isdir(bdir):
+        return
+    now = time.time()
+    jsons = []
+    for fn in os.listdir(bdir):
+        fp = os.path.join(bdir, fn)
+        if not os.path.isfile(fp):
+            continue
+        try:
+            mt = os.path.getmtime(fp)
+            if fn.endswith(".json"):
+                jsons.append((mt, fp))
+            elif (fn.endswith(".tmp") or fn.endswith(".claim")) and now - mt > 3600:
+                os.remove(fp)
+        except OSError:
+            pass
+    if keep >= 0 and len(jsons) > keep:
+        jsons.sort(key=lambda x: x[0], reverse=True)
+        for _, fp in jsons[keep:]:
+            try:
+                os.remove(fp)
+            except OSError:
+                pass
+
+
+def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: list[str] | None = None,
+                      only_files: list[str] | None = None,
+                      exclude_pats: list[str] | None = None) -> tuple[str, str] | None:
+    """The full suite (or `only_files` / minus `exclude_pats`) split by test file over `suite_shards` pytest processes
+    running at once, so it uses idle cores. Same verdict as one process: any shard failing fails the suite, any
+    shard timing out times it out (a real failure wins over a timeout: it is the more useful verdict). None means
+    "run it the old way": the collection was not clean (pytest then reports the error itself, exactly as before) or
+    there is nothing to split.
     Each shard gets omp_threads / shards BLAS threads (`suite_shard_threads` overrides), so N shards do not
     oversubscribe the cores, and no pytest cache, so shards never write the same file.
     With `suite_shards_max` the number of shards follows free memory and idle cores (pick_shards); `timeout_s` is
@@ -710,31 +808,47 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     if n < base:        # fewer processes than planned: the same work takes longer, it is not a hang
         timeout_s = timeout_s * base / n
     deadline = time.time() + timeout_s
-    rc, out, err, flag = run_proc([py, "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider"], cwd,
-                                  max(deadline - time.time(), 1), compute_env(settings))
+    collect_cmd = [py, "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider", *(only_files or [])]
+    rc, out, err, flag = run_proc(collect_cmd, cwd, max(deadline - time.time(), 1), compute_env(settings))
     if flag != "ok":
         return flag, f"full suite: test collection {flag}\n" + (out + err)[-1200:]
     counts: dict[str, int] = {}
     for line in out.splitlines():
         m = re.match(r"^(\S.*?\.py): (\d+)$", line.strip())
         if m:
-            counts[m.group(1)] = counts.get(m.group(1), 0) + int(m.group(2))
-    if rc != 0 or not counts or (len(counts) < 2 and not adaptive):
+            f = m.group(1).replace("\\", "/")
+            counts[f] = counts.get(f, 0) + int(m.group(2))
+    if rc != 0 or not counts:
         return None
-    shards = plan_shards(counts, load_suite_times(), n)
+    if exclude_pats:
+        counts = {f: c for f, c in counts.items() if not matches_any(exclude_pats, f)}
+        if not counts:
+            return "pass", "0 test file(s) after exclusions"
+    if only_files is None and not exclude_pats and len(counts) < 2 and not adaptive:
+        return None
+    bpats = pattern_list(settings.get("browser_test_paths"))
+    group_pats = bpats if settings.get("suite_browser_one_shard", True) else None
+    shards = plan_shards(counts, load_suite_times(), n, group_pats=group_pats)
     threads = int(settings.get("suite_shard_threads") or max(1, int(settings["omp_threads"]) // len(shards)))
     env = compute_env(dict(settings, omp_threads=threads))
     xdir = tempfile.mkdtemp(prefix="run2_suite_")
-    # This run's own, empty twin caches, shared by its shards and removed after it. `suite_twin_cache`: an engine
-    # node is computed once per suite instead of once per test file (px2_twin/core/node_cache.py).
-    # `suite_fresh_builds`: run_build results are computed by the code under test, never read from the worktree's
-    # scratch/twin_cache, which outlives code changes (its key holds version strings, not the code).
-    cdir = tempfile.mkdtemp(prefix="run2_twin_") if settings.get("suite_twin_cache") or settings.get("suite_fresh_builds") else ""
-    for on, var, sub in ((settings.get("suite_twin_cache"), "PX2_TWIN_NODE_CACHE", "nodes"),
-                         (settings.get("suite_fresh_builds"), "PX2_TWIN_CACHE_DIR", "builds")):
-        if on:
-            env[var] = os.path.join(cdir, sub)
-            os.makedirs(env[var])
+    # Engine node sharing (node_cache.py) is per-suite and discarded afterwards; build cache can persist in
+    # run2_state/twin_build_cache because build.py's cache_key hashes all core/twin/sims/effort Python files.
+    persist_builds = bool(settings.get("suite_persist_builds")) and bool(settings.get("suite_fresh_builds"))
+    twin_node_on = bool(settings.get("suite_twin_cache"))
+    temp_builds = bool(settings.get("suite_fresh_builds")) and not persist_builds
+    cdir = tempfile.mkdtemp(prefix="run2_twin_") if (twin_node_on or temp_builds) else ""
+    bdir = ""
+    if twin_node_on:
+        env["PX2_TWIN_NODE_CACHE"] = os.path.join(cdir, "nodes")
+        os.makedirs(env["PX2_TWIN_NODE_CACHE"])
+    if persist_builds:
+        bdir = os.path.join(STATE, "twin_build_cache")
+        os.makedirs(bdir, exist_ok=True)
+        env["PX2_TWIN_CACHE_DIR"] = bdir
+    elif temp_builds:
+        env["PX2_TWIN_CACHE_DIR"] = os.path.join(cdir, "builds")
+        os.makedirs(env["PX2_TWIN_CACHE_DIR"])
     results: list[tuple[str, float, str]] = [("stopped", 0.0, "")] * len(shards)
 
     def one(i: int) -> None:
@@ -751,12 +865,39 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
         w.join()
     verdicts = [r[0] for r in results]
     res = next((v for v in ("stopped", "fail", "timeout") if v in verdicts), "pass")
-    bad_files = record_suite_times(xdir, len(shards), counts)
+    is_partial = only_files is not None or bool(exclude_pats)
+    bad_files = record_suite_times(xdir, len(shards), counts, prune=not is_partial)
+    retry_note, retry_tail = "", ""
+    retries = int(settings.get("browser_flake_retries") or 0)
+    if res == "fail" and retries > 0 and bad_files and bpats and all(matches_any(bpats, f) for f in bad_files):
+        fail_text = "\n".join(results[i][2] for i, r in enumerate(results) if r[0] == "fail")
+        if any(m in fail_text for m in BROWSER_FLAKE_MARKERS):
+            orig_bad = list(bad_files)
+            for att in range(retries):
+                rem = deadline - time.time()
+                if rem <= 5:
+                    break
+                rc_r, o_r, e_r, fl_r = run_proc([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", *orig_bad],
+                                                cwd, rem, env)
+                if fl_r == "ok" and rc_r == 0:
+                    res = "pass"
+                    bad_files = []
+                    retry_note = f"; retried {len(orig_bad)} browser flake file(s) -> pass"
+                    say(f"browser flake retry ({att + 1}/{retries}) passed for {', '.join(orig_bad)}")
+                    break
+                retry_tail = f"--- browser flake retry {att + 1}/{retries} ({fl_r}, rc={rc_r}; {', '.join(orig_bad)}) ---\n" \
+                             + (o_r + e_r)[-800:].rstrip()
+                if fl_r == "stopped":
+                    res = "stopped"
+                    break
     if cdir:
         shutil.rmtree(cdir, ignore_errors=True)     # a temp folder this function made: nothing of the project
+    if bdir:
+        prune_build_cache(bdir, int(settings.get("suite_build_cache_max") or 20))
     if failed_files is not None:
         failed_files.extend(bad_files)
-    head = f"full suite in {len(shards)} parallel shards ({threads} BLAS thread(s) each{'; ' + why if why else ''}): " + ", ".join(
+    label = "affected suite" if only_files is not None else ("full suite (browser gated)" if exclude_pats else "full suite")
+    head = f"{label} in {len(shards)} parallel shards ({threads} BLAS thread(s) each{'; ' + why if why else ''}{retry_note}): " + ", ".join(
         f"#{i + 1} {r[0]} {r[1]:.0f} s" for i, r in enumerate(results))
     bad = [i for i, r in enumerate(results) if r[0] != "pass"] or [len(shards) - 1]
     room = max(1500 // len(bad), 500)
@@ -764,10 +905,12 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     for i in bad:
         files = ", ".join(shards[i][:6]) + (" ..." if len(shards[i]) > 6 else "")
         parts.append(f"--- shard #{i + 1} ({results[i][0]}; {files}) ---\n" + results[i][2][-room:].rstrip())
+    if retry_tail:
+        parts.append(retry_tail)
     return res, "\n".join(parts + [head])      # the summary goes last: readers keep the end of this text
 
 
-def record_suite_times(xdir: str, n: int, counts: dict[str, int]) -> list[str]:
+def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = True) -> list[str]:
     """Seconds per test file from the shards' JUnit reports, kept for the next split. Best effort: never fails a run.
     Returns the test files with a failed or errored test (pytest's order), for the merge train."""
     import xml.etree.ElementTree as ET
@@ -794,7 +937,7 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int]) -> list[str]:
         pass
     if not secs:
         return bad
-    times = {k: v for k, v in load_suite_times().items() if k in counts}
+    times = {k: v for k, v in load_suite_times().items() if (not prune or k in counts)}
     times.update({k: round(v, 2) for k, v in secs.items() if k in counts})
     try:
         tmp = suite_times_path() + ".tmp"
@@ -933,6 +1076,11 @@ LIGHT_MERGE_READERS = {
         "px2_twin/sims/latch_contact/test_twin_fixes.py",   # globs every snapshot, regenerates any latch profile spec
         "tests/test_validation.py",                         # CAD_INPUTS globs (trigger_v3_*.json) fingerprint the sims
     ],
+    "data/cad_exports/**": [
+        "tests/test_validation.py",
+        "px2_twin/sims/shot_energy/test_masses.py",
+        "px2_twin/sims/string_opt/test_cam_variants.py",
+    ],
     "docs/core/*.md": ["tests/test_core_line_endings.py"],  # globs docs/core/*.md
 }
 LIGHT_MERGE_TEST_ROOTS = ("px2_twin", "tests")      # pyproject.toml testpaths: where test files naming a file are found
@@ -995,6 +1143,35 @@ def light_merge_decision(patterns: list[str], changes: dict[str, list[tuple[str,
                  + (" ..." if n > 4 else "") + ")"
 
 
+def find_test_files_naming(cwd: str, names: list[str], skip: set[str] | None = None) -> list[str]:
+    """Return test_*.py files under LIGHT_MERGE_TEST_ROOTS whose text mentions any basename in `names`."""
+    out: list[str] = []
+    if not names:
+        return out
+    seen = skip or set()
+    for root in LIGHT_MERGE_TEST_ROOTS:
+        rpath = os.path.join(cwd, root)
+        if not os.path.isdir(rpath):
+            continue
+        for d, subs, files in os.walk(rpath):
+            subs[:] = sorted(s for s in subs if s not in ("__pycache__", "node_modules") and not s.startswith("."))
+            for fn in sorted(files):
+                if not (fn.startswith("test_") and fn.endswith(".py")):
+                    continue
+                fp = os.path.join(d, fn)
+                rel = os.path.relpath(fp, cwd).replace("\\", "/")
+                if rel in seen or rel in out:
+                    continue
+                try:
+                    with open(fp, encoding="utf-8", errors="replace") as f:
+                        text = f.read()
+                except OSError:
+                    continue
+                if any(n in text for n in names):
+                    out.append(rel)
+    return out
+
+
 def light_merge_tests(cwd: str, tasks: list[dict], paths: list[str]) -> list[str]:
     """The test list of a light merge, in `cwd` (the merge worktree): the tasks' own tests, LIGHT_MERGE_ALWAYS, the
     folder readers of the changed paths, then every test file whose text names a changed file. Fixed entries that
@@ -1015,24 +1192,180 @@ def light_merge_tests(cwd: str, tasks: list[dict], paths: list[str]) -> list[str
             for f in readers:
                 add(f)
     names = sorted({p.rsplit("/", 1)[-1] for p in paths if p})
-    for root in LIGHT_MERGE_TEST_ROOTS:
-        for d, subs, files in os.walk(os.path.join(cwd, root)):
+    out.extend(find_test_files_naming(cwd, names, set(out)))
+    return out
+
+
+def browser_needed(settings: dict, paths: list[str]) -> bool:
+    """True when any changed path can affect the 3D viewer / browser self-tests."""
+    pats = pattern_list(settings.get("browser_trigger_paths")) + pattern_list(settings.get("browser_test_paths"))
+    return bool(pats) and any(matches_any(pats, p) for p in paths)
+
+
+def _py_imports(path: str) -> list[tuple[int, str, list[str]]]:
+    """Return (level, module, imported_names) for imports in a Python file."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            tree = ast.parse(f.read())
+    except (OSError, SyntaxError):
+        return []
+    out: list[tuple[int, str, list[str]]] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                out.append((0, a.name, []))
+        elif isinstance(node, ast.ImportFrom):
+            out.append((node.level or 0, node.module or "", [a.name for a in node.names]))
+    return out
+
+
+def _resolve_import_targets(rel: str, level: int, mod: str, names: list[str], mod_to_file: dict[str, str]) -> set[str]:
+    targets: set[str] = set()
+    if level > 0:
+        parts = rel.split("/")[:-1]
+        if level - 1 <= len(parts):
+            base_parts = parts[:len(parts) - (level - 1)]
+            base = ".".join(base_parts)
+            full = f"{base}.{mod}" if (base and mod) else (base or mod)
+        else:
+            full = mod
+    else:
+        full = mod
+    candidates = [full] + [f"{full}.{n}" for n in names if full and n != "*"]
+    for c in candidates:
+        cur = c
+        while cur:
+            if cur in mod_to_file:
+                targets.add(mod_to_file[cur])
+                break
+            if "." not in cur:
+                break
+            cur = cur.rsplit(".", 1)[0]
+    return targets
+
+
+AFFECTED_FULL_CORE = ("px2_twin/core/engine.py", "px2_twin/core/registry.py",
+                      "px2_twin/core/schema.py", "px2_twin/core/paths.py")
+AFFECTED_DYNAMIC_RULES = [
+    ("px2_twin/web/3d/**", ["px2_twin/web/3d/**/test_*.py"]),
+    ("px2_twin/api/**", ["tests/test_api.py", "tests/test_twin_api.py", "tests/test_twin_ui.py",
+                          "tests/test_cycle_contract.py", "px2_twin/web/3d/**/test_*.py"]),
+    ("px2_twin/twin/**", ["px2_twin/twin/**/test_*.py", "tests/test_twin_*.py",
+                           "tests/test_cycle_contract.py", "tests/test_api.py", "px2_twin/web/3d/**/test_*.py"]),
+    ("px2_twin/effort/**", ["px2_twin/effort/**/test_*.py", "tests/test_twin_consistency.py",
+                             "px2_twin/web/3d/test_effort.py"]),
+    ("px2_twin/core/cycle*", ["tests/test_cycle_contract.py", "tests/test_twin_*.py", "px2_twin/web/3d/**/test_*.py"]),
+    ("px2_twin/core/validation.py", ["tests/test_validation*.py"]),
+    ("data/twin/**", ["px2_twin/twin/**/test_*.py", "tests/test_twin_*.py",
+                       "tests/test_cycle_contract.py", "px2_twin/web/3d/**/test_*.py"]),
+]
+
+
+def affected_merge_tests(cwd: str, tasks: list[dict], changes: dict[str, list[tuple[str, str]]],
+                         settings: dict) -> tuple[list[str] | None, str]:
+    """Select only test files affected by `changes` (AST reverse-imports + folder rules + filename scan).
+    Returns (None, reason) when a global/core file changed and the full suite should run instead."""
+    all_rows = [(st_l, p.replace("\\", "/")) for rows in changes.values() for st_l, p in rows]
+    if not all_rows:
+        return None, "no changed files detected"
+    for st_l, p in all_rows:
+        if p in ("conftest.py", "pyproject.toml"):
+            return None, f"{p} affects all tests"
+        if p.startswith(AFFECTED_FULL_CORE):
+            return None, f"{p} is core twin infrastructure"
+        if p.startswith("data/presets/"):
+            return None, f"{p} changes a preset"
+        if p.startswith("data/cad_snapshots/") and p != "data/cad_snapshots/classification.json" and st_l != "A":
+            return None, f"{p} modifies/deletes a CAD snapshot"
+        if p.split("/")[0] not in ("docs", "data", "px2_twin", "tests", "tools"):
+            return None, f"{p} is outside mapped folders"
+
+    changed_paths = sorted({p for _, p in all_rows})
+    task_own: list[str] = []
+    out: list[str] = []
+
+    def add(f: str, must_exist: bool = True) -> None:
+        if f not in out and (not must_exist or os.path.exists(os.path.join(cwd, *f.split("/")))):
+            out.append(f)
+
+    for t in tasks:
+        for f in (t.get("tests") or "").split():
+            if f not in task_own:
+                task_own.append(f)
+            add(f, must_exist=False)
+    for f in LIGHT_MERGE_ALWAYS:
+        add(f)
+    for pat, readers in LIGHT_MERGE_READERS.items():
+        if any(glob_regex(pat).match(p) for p in changed_paths):
+            for f in readers:
+                add(f)
+    for st_l, p in all_rows:
+        fn = p.rsplit("/", 1)[-1]
+        if st_l != "D" and p.startswith(("px2_twin/", "tests/")) and fn.startswith("test_") and fn.endswith(".py"):
+            add(p)
+
+    data_docs_names = sorted({p.rsplit("/", 1)[-1] for p in changed_paths if p.startswith(("docs/", "data/", "tools/"))})
+    for f in find_test_files_naming(cwd, data_docs_names, set(out)):
+        add(f)
+
+    mod_to_file: dict[str, str] = {}
+    all_py: list[str] = []
+    all_tests: list[str] = []
+    for root in ("px2_twin", "tools", "tests"):
+        rpath = os.path.join(cwd, root)
+        if not os.path.isdir(rpath):
+            continue
+        for d, subs, files in os.walk(rpath):
             subs[:] = sorted(s for s in subs if s not in ("__pycache__", "node_modules") and not s.startswith("."))
             for fn in sorted(files):
-                if not (fn.startswith("test_") and fn.endswith(".py")):
+                if not fn.endswith(".py"):
                     continue
-                fp = os.path.join(d, fn)
-                rel = os.path.relpath(fp, cwd).replace("\\", "/")
-                if rel in out:
-                    continue
-                try:
-                    with open(fp, encoding="utf-8", errors="replace") as f:
-                        text = f.read()
-                except OSError:
-                    continue
-                if any(n in text for n in names):
-                    out.append(rel)
-    return out
+                rel = os.path.relpath(os.path.join(d, fn), cwd).replace("\\", "/")
+                if root in ("px2_twin", "tools"):
+                    all_py.append(rel)
+                    parts = rel[:-3].split("/")
+                    if parts[-1] == "__init__":
+                        parts = parts[:-1]
+                    if parts:
+                        mod_to_file[".".join(parts)] = rel
+                if root in ("px2_twin", "tests") and fn.startswith("test_"):
+                    all_tests.append(rel)
+
+    reverse_deps: dict[str, set[str]] = {}
+    for rel in all_py + [t for t in all_tests if t.startswith("tests/")]:
+        for lvl, mod, names in _py_imports(os.path.join(cwd, *rel.split("/"))):
+            for tgt in _resolve_import_targets(rel, lvl, mod, names, mod_to_file):
+                reverse_deps.setdefault(tgt, set()).add(rel)
+
+    impacted_py = {p for p in changed_paths if p.endswith(".py") and p.startswith(("px2_twin/", "tools/"))}
+    seen_py: set[str] = set()
+    stack = list(impacted_py)
+    while stack:
+        cur = stack.pop()
+        if cur in seen_py:
+            continue
+        seen_py.add(cur)
+        for imp in reverse_deps.get(cur, ()):
+            if imp not in seen_py:
+                stack.append(imp)
+    changed_py_dirs = {p.rsplit("/", 1)[0] for p in impacted_py if "/" in p}
+    for tf in all_tests:
+        tdir = tf.rsplit("/", 1)[0] if "/" in tf else ""
+        if tf in seen_py or any(tdir == d or tdir.startswith(d + "/") for d in changed_py_dirs if d.startswith("px2_twin/")):
+            add(tf)
+
+    for src_pat, test_pats in AFFECTED_DYNAMIC_RULES:
+        if any(glob_regex(src_pat).match(p) for p in changed_paths):
+            for tp in test_pats:
+                rx = glob_regex(tp)
+                for tf in all_tests:
+                    if rx.match(tf):
+                        add(tf)
+
+    bpats = pattern_list(settings.get("browser_test_paths"))
+    if settings.get("browser_gate") and bpats and not browser_needed(settings, changed_paths):
+        out = [f for f in out if f in task_own or not matches_any(bpats, f)]
+    return out, f"affected tests ({len(out)} file(s) for {len(changed_paths)} changed file(s))"
 
 
 def light_merge_plan(settings: dict, st: dict, tasks: list[dict]) -> tuple[bool, str, list[str]]:
@@ -1206,14 +1539,19 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
     sha = cars[-1][1]
     if len(cars) > 1:
         say(f"merge train: {', '.join(ids)} merged together, one test run for all")
-    need_full = any(t["tier"] == 3 for t, _ in cars) or st["merges_since_full"] + len(cars) >= settings["full_suite_every"]
+    periodic_full = st["merges_since_full"] + len(cars) >= settings["full_suite_every"]
+    tier3_full = bool(settings.get("tier3_always_full", True)) and any(t["tier"] == 3 for t, _ in cars)
+    need_full = tier3_full or periodic_full
+    affected_on = bool(settings.get("merge_affected_only"))
     res, suite_s, tail, failed_files = "pass", 0.0, "", []
-    light = False
-    if need_full:
+    light, affected_ran, browser_skipped, complete_full = False, False, False, False
+    if need_full or affected_on:
         # Light merge: the train only adds docs and CAD paperwork, so the tests that read those replace the full suite.
         # Same verdicts as the full suite: a failure goes to rework (or, in a train, to the search for the culprit,
         # which with no failing file list falls back to the first task alone), a timeout is not judged.
-        light, why, paths = light_merge_plan(settings, st, [t for t, _ in cars])
+        changes = {t["id"]: branch_changes(st["tasks"][t["id"]]["branch"]) for t, _ in cars}
+        light, why = light_merge_decision(light_paths_setting(settings), changes)
+        paths = sorted({p for rows in changes.values() for _, p in rows})
         if light:
             tl = light_merge_tests(MERGE_WT, [t for t, _ in cars], paths)
             head = f"light merge of {', '.join(ids)}: {why}; {len(tl)} test file(s) instead of the full suite"
@@ -1222,10 +1560,32 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             res, suite_s, tail = run_tests(settings, MERGE_WT, " ".join(tl), settings["suite_timeout_s"])
             tail = f"{tail}\n{head}: {res} in {suite_s:.0f} s"     # the summary goes last, as in the full suite's text
         else:
-            say(f"full suite for {', '.join(ids)}: {why}")
-            MERGE_NOW["phase"] = "full suite"
-            res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"], failed_files)
-    what = "light merge tests" if light else "full suite"
+            tl_aff, aff_why = (None, "")
+            if affected_on and not need_full:
+                tl_aff, aff_why = affected_merge_tests(MERGE_WT, [t for t, _ in cars], changes, settings)
+            if tl_aff is not None:
+                affected_ran = True
+                rem_full = max(int(settings["full_suite_every"]) - (st["merges_since_full"] + len(cars)), 0)
+                head = f"affected merge of {', '.join(ids)}: {aff_why}; full suite in {rem_full} merge(s)"
+                say(head + ": " + " ".join(tl_aff[:12]) + (" ..." if len(tl_aff) > 12 else ""))
+                MERGE_NOW["phase"] = "affected tests"
+                res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"],
+                                               failed_files, only_files=tl_aff)
+                tail = f"{tail}\n{head}: {res} in {suite_s:.0f} s"
+            else:
+                bpats = pattern_list(settings.get("browser_test_paths"))
+                skip_browser = (bool(settings.get("browser_gate")) and not periodic_full
+                                and bool(bpats) and not browser_needed(settings, paths))
+                exclude_pats = bpats if skip_browser else None
+                browser_skipped = skip_browser
+                complete_full = not skip_browser
+                reason = aff_why if (affected_on and not need_full and aff_why) else why
+                gate_note = " (browser tests gated)" if skip_browser else ""
+                say(f"full suite for {', '.join(ids)}{gate_note}: {reason}")
+                MERGE_NOW["phase"] = "full suite"
+                res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"],
+                                               failed_files, exclude_pats=exclude_pats)
+    what = "light merge tests" if light else ("affected tests" if affected_ran else "full suite")
     if res == "fail" and len(cars) == 1:
         merge_failed(st, ids[0], what, tail)
         return settled + ids
@@ -1258,9 +1618,8 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
                             retry_after=time.time() + settings["merge_retry_wait_s"], rework_notes=f"main not fast-forwarded: {out[-400:]}")
         return settled + ids
     with STATE_LOCK:
-        full_ran = need_full and not light     # a light merge is not a full suite: main is not marked green by it
-        st["merges_since_full"] = 0 if full_ran else st["merges_since_full"] + len(cars)
-        if full_ran:
+        st["merges_since_full"] = 0 if complete_full else st["merges_since_full"] + len(cars)
+        if complete_full:
             st["green_sha"] = sha
         for k in ids:
             st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())

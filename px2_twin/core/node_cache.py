@@ -34,7 +34,7 @@ ENV = "PX2_TWIN_NODE_CACHE"
 WAIT_S = 300.0  # how long to wait for another process that is computing the same node before computing it too
 _enabled = True
 # A test file with any of these in its text may change a sim's internals: its tests get no shared node.
-PATCH_WORDS = re.compile(r"monkeypatch|mock|setattr\(|importlib\.reload|sys\.modules")
+PATCH_WORDS = re.compile(r"monkeypatch|mock|setattr\(|importlib\.reload|sys\.modules|sys\.path\.insert[^\n]*docs")
 _patches: dict[str, bool] = {}
 
 
@@ -61,10 +61,15 @@ def folder() -> Path | None:
 
 
 def shareable(sim: Any) -> bool:
-    """Only the sim instance its own package registers: not a subclass, a wrapper or a test's stand-in."""
-    mod = type(sim).__module__
+    """Only the unpatched sim instance its own package registers: not a subclass, a wrapper, a test's stand-in,
+    or a sim whose class or instance `run` method has been replaced."""
+    cls = type(sim)
+    mod = cls.__module__
+    cls_run = getattr(cls, "run", None)
     return (mod.startswith("px2_twin.sims.") and getattr(sys.modules.get(mod), "SIM", None) is sim
-            and "run" not in vars(sim))
+            and "run" not in vars(sim)
+            and getattr(cls_run, "__module__", None) == mod
+            and getattr(cls_run, "__qualname__", None) == f"{cls.__qualname__}.run")
 
 
 def claim_or_wait(path: Path, wait_s: float = WAIT_S) -> bool:

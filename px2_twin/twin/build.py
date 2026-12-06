@@ -197,12 +197,36 @@ def cam_polylines(defn: dict[str, Any], design: DesignSpec):
     return cam_polylines_d(design.solver.cam_polyline_step_mm)
 
 
+_CODE_FINGERPRINT: str | None = None
+
+
+def _code_fingerprint() -> str:
+    """SHA-256 over all .py files in core/twin/sims/effort so persistent build caches invalidate on code edits."""
+    global _CODE_FINGERPRINT
+    if _CODE_FINGERPRINT is None:
+        h = hashlib.sha256()
+        for sub in ("core", "twin", "sims", "effort"):
+            base = REPO / "px2_twin" / sub
+            if not base.exists():
+                continue
+            for p in sorted(base.rglob("*.py")):
+                if "__pycache__" in p.parts:
+                    continue
+                h.update(p.relative_to(REPO).as_posix().encode("utf-8"))
+                h.update(b"\0")
+                h.update(p.read_bytes())
+                h.update(b"\0")
+        _CODE_FINGERPRINT = h.hexdigest()
+    return _CODE_FINGERPRINT
+
+
 def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
     sp = _spec_path(defn)
     preset = PRESETS_DIR / f"{_v(defn, 'preset')}.json"
     snap = load_snapshot(_v(defn, "cad_snapshot"))
     return _sha({
         "build": name, "build_version": BUILD_VERSION, "definition": defn,
+        "code": _code_fingerprint(),
         "latch_spec": hashlib.sha256(sp.read_bytes()).hexdigest() if sp else None,
         "cam_mass_record": (hashlib.sha256(_repo_path(defn["cam_mass_properties"]["file"]).read_bytes()).hexdigest()
                             if (defn.get("cam_mass_properties") or {}).get("file") else None),
@@ -380,16 +404,25 @@ def run_build(name: str = "p2_pick", use_cache: bool = True, engine: TwinEngine 
     cad = load_snapshot(_v(defn, "cad_snapshot"))
     key = cache_key(name, defn, engine)
     path = CACHE_DIR / f"{name}_{key[:24]}.json"
-    if use_cache and os.environ.get(CACHE_ENV) and CACHE_DIR.is_dir():
+    claiming = bool(use_cache and os.environ.get(CACHE_ENV) and CACHE_DIR.is_dir())
+    if claiming:
         node_cache.claim_or_wait(path)      # suite run: another test process may be computing this build right now
     if use_cache and path.exists():
         res = TwinResult.model_validate_json(path.read_text(encoding="utf-8"))
         res.cache_hits = {n: True for n in res.cache_hits}
         return res
-    res = _run_uncached(name, defn, engine, cad)
+    try:
+        res = _run_uncached(name, defn, engine, cad)
+    except BaseException:
+        if claiming:
+            try:
+                path.with_name(path.name + ".claim").unlink()
+            except OSError:
+                pass
+        raise
     if use_cache:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".tmp")
+        tmp = path.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_text(res.model_dump_json(), encoding="utf-8", newline="\n")
         tmp.replace(path)
     return res
