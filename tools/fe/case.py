@@ -100,6 +100,12 @@ def contact(slave, master, mu: float = 0.0, k: float | None = None) -> dict:
     return {"slave": slave, "master": master, "mu": float(mu), "k": k}
 
 
+def tie(a, b, dofs: str = "xyz") -> dict:
+    """Tie two face sets (on different bodies) by their mean displacement: mean u over a = mean u over b, per dof.
+    A screw through a spacer between two plates, a pin joint: it passes force, not moment, between the sets."""
+    return {"a": a, "b": b, "dofs": dofs}
+
+
 DEFAULTS = dict(
     name="case", material="7075-T6", fix=[], loads=[], contacts=[], h=None, h_peak=None, refine=[], fields=[],
     curvature=12, peak_in=None, clamp_skip=None, allowable=None, converge=True, tol_pct=5.0, nlgeom=False,
@@ -108,7 +114,7 @@ DEFAULTS = dict(
 
 
 def normalise(case: dict) -> dict:
-    unknown = set(case) - set(DEFAULTS) - {"geometry"}
+    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties"}   # "ties" only when given: older cache keys stay valid
     if unknown:
         raise FEError(f"unknown case key(s) {sorted(unknown)}; allowed: geometry, {', '.join(sorted(DEFAULTS))}")
     if "geometry" not in case:
@@ -167,7 +173,8 @@ def geometry_fingerprint(g: dict) -> str:
         return _file_hash(Path(importlib.import_module(f.__module__).__file__))
     if "part" in g:
         from .twin import _sha, mesh_set_info
-        return "|".join([mesh_set_info(g.get("mesh_set"))["glb_sha256"]] + [_sha(Path(p)) for p in g.get("minus", [])])
+        minus = list(g.get("minus", [])) + [p for a in g.get("also", []) for p in a.get("minus", [])]
+        return "|".join([mesh_set_info(g.get("mesh_set"))["glb_sha256"]] + [_sha(Path(p)) for p in minus])
     return ""
 
 

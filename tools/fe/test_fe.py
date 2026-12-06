@@ -69,6 +69,17 @@ def test_hertz_contact(where):
     assert r["max_penetration"] < 0.01 * cf["a"](2 * F / cf["t"])
 
 
+@pytest.mark.parametrize("where", ["local", "winder"])
+def test_tie_two_bars(where):
+    c, cf = cases.tied_bars()
+    r = fe.solve(c, where=_where(where), quiet=True)
+    f = r.fields()
+    X = f["nodes"]
+    for y0 in (0.0, 20.0):                              # both ends move together: each bar carries half the force
+        end = (np.abs(X[:, 0] - 100.0) < 1e-6) & (X[:, 1] >= y0 - 1e-6) & (X[:, 1] <= y0 + 10.0 + 1e-6)
+        assert abs(float(f["disp"][end, 0].mean()) / cf["ux"] - 1) < 0.02
+
+
 # ------------------------------------------------------------------ agent-friendliness
 def test_cache_returns_at_once(capsys):
     c, _ = cases.cantilever()

@@ -4,13 +4,15 @@
     kirsch:     quarter of a 100 x 200 x 1 plate with a d 10 hole in tension; Kt = 3.03 (d/W 0.1, Heywood), 3.0 at d/W 0.
     hertz:      steel cylinder R 10 pressed on a steel block, plane strain (half model); peak pressure vs Hertz
                 p0 = sqrt(P' E* / (pi R)) at the line load P' read from the reaction.
+    tie:        two parallel steel bars 100 x 10 x 10, both clamped at x 0, their free ends tied (fe.tie), 1000 N
+                along x on one end: each bar carries half, end displacement F L / (2 E A).
 """
 
 from __future__ import annotations
 
 import math
 
-from .case import MATERIALS, box, contact, cyl, fix, force, plane, pressure
+from .case import MATERIALS, box, contact, cyl, fix, force, plane, pressure, tie
 
 
 def cantilever():
@@ -90,3 +92,21 @@ def lame(p=100.0):
                 loads=[pressure(cyl([0, 0, 0], [0, 0, 1], ri, tol=0.02), p)])
     C2 = p / (k * (1 / ro**2 + (1 - 2 * nu) / ri**2))
     return case, dict(ri=ri, ro=ro, ur_inner=C2 * (1 / ri - ri / ro**2))
+
+
+def two_bars_geo(gmsh, L=100.0, b=10.0, gap=10.0):
+    occ = gmsh.model.occ
+    occ.addBox(0, 0, 0, L, b, b)                          # body 0
+    occ.addBox(0, b + gap, 0, L, b, b)                    # body 1
+    occ.synchronize()
+
+
+def tied_bars():
+    E = MATERIALS["steel"]["E"]
+    L, b, F = 100.0, 10.0, 1000.0
+    end0 = plane("x", L, body=0)
+    end1 = plane("x", L, body=1)
+    case = dict(name="check_tie", geometry={"py": "tools.fe.cases:two_bars_geo"}, material="steel", h=2.5,
+                fix=[fix(plane("x", 0))], loads=[force(end0, [F, 0, 0])], ties=[tie(end0, end1)],
+                converge=False, allowable=500.0)
+    return case, dict(ux=F * L / (2 * E * b * b))

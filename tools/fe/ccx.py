@@ -68,6 +68,17 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             else:
                 moving.append(f"FIX{i},{DOF[d]},{DOF[d]},{fx['value']:.9g}\n")
 
+    for i, t in enumerate(c.get("ties", [])):
+        na = np.unique(mesh.bfaces[faces_or_fail(mesh, t["a"], f"tie {i} a")]) + 1
+        nb = np.unique(mesh.bfaces[faces_or_fail(mesh, t["b"], f"tie {i} b")]) + 1
+        if np.intersect1d(na, nb).size:
+            raise FEError(f"tie {i}: the two face sets share nodes; select faces on different bodies (body=0, body=1)")
+        for d in t["dofs"]:
+            terms = [(n, 1.0 / len(na)) for n in na] + [(n, -1.0 / len(nb)) for n in nb]
+            b.write(f"*EQUATION\n{len(terms)}\n")
+            for j in range(0, len(terms), 4):   # four terms (node, dof, coefficient) per line
+                b.write(",".join(f"{n},{DOF[d]},{w:.12g}" for n, w in terms[j:j + 4]) + "\n")
+
     b.write("*STEP, INC=1000" + (", NLGEOM" if c["nlgeom"] else "") + "\n*STATIC, SOLVER=PARDISO\n")
     if nonlinear:
         b.write(f"{c['first_inc']:.6g},1.0\n")

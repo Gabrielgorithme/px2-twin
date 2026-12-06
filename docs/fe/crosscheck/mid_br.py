@@ -2,6 +2,7 @@
 
     python docs/fe/crosscheck/mid_br.py extract   # MID-BR's load point, hole radii, groove prism -> inputs/ (once)
     python docs/fe/crosscheck/mid_br.py run       # tools/fe on Winder -> mid_br_results.json
+    python docs/fe/crosscheck/mid_br.py pick      # MID-BR's merged pick (two plates tied) -> mid_br_pick_results.json
 
 Same plate (the twin's SliderBody_MidPlateV2#1, frame B, |y| 3.5-7.5), same supports (the four rear holes held),
 same load (MID-BR's governing L1 cocking point, MidPlateV2 share 1.0, the "Mid alone, front free" bound: pin forces
@@ -134,6 +135,61 @@ def run(where="winder"):
     print(json.dumps({k: (v["peak_vm_MPa"], v["at_B"], v["convergence"]) for k, v in res["cases"].items()}, indent=1))
 
 
+OUT_PICK = HERE / "mid_br_pick_results.json"
+OUT_PART = "SliderBody_OutPlateV2#1"
+FRONT_HOLES = [((10.28, 18.0), 1.6), ((9.5, 0.97), 1.6)]
+
+
+def pick_case(front_y_held: bool, h_peak=None) -> dict:
+    """MID-BR's pick (merged 12-06, D1): MidPlateV2 in 7075-T6 with the 66.1 groove (untrimmed: the basis of its design
+    values), tied to OutPlateV2 (6061-T6) at the two front screws (mean ring displacement, as its 2D tie), rear holes
+    of both plates held, governing L1 point string_x -130.14 (140.7 N at E40), share 1.0 on MidPlateV2.
+    front_y_held: the front screw rings also held in y (MID-BR's 3D submodel: front block clamped in the stack)."""
+    from tools import fe
+    I = json.loads((INP / "mid_br_inputs.json").read_text(encoding="utf-8"))
+    p = I["loads"]["L1 cocking @ -130.14"]
+    rear = [fe.cyl([cx, 0, cz], [0, 1, 0], r, tol=0.03) for (cx, cz), r in zip(REAR_HOLES, I["rear_hole_radii"])]
+    fr = lambda body: [fe.cyl([cx, 0, cz], [0, 1, 0], r, tol=0.04, body=body) for (cx, cz), r in FRONT_HOLES]  # noqa: E731
+    groove = str((INP / "groove_66p1_prism.stl").relative_to(REPO)).replace("\\", "/")
+    fix = [fe.fix(rear)] + ([fe.fix(fr(0) + fr(1), "y")] if front_y_held else [])
+    (x0, x1), (z0, z1) = WINDOW["x"], WINDOW["z"]
+    return dict(
+        name="midbr_pick_" + ("fronty" if front_y_held else "tieonly"),
+        geometry={"part": PART, "minus": [groove], "also": [{"part": OUT_PART}]},
+        material=["7075-T6", "6061-T6"], allowable=455.0, h=2.5, h_peak=h_peak,
+        refine=[dict(at=[-8.0, 5.5, 15.0], r=14.0, h=0.6),
+                dict(at=[p["xF"], 5.5, Z_FLANK[p["flank_front"]]], r=2.5, h=0.5),
+                dict(at=[p["xR"], 5.5, Z_FLANK[p["flank_rear"]]], r=2.5, h=0.5)]
+        + [dict(at=[cx, y, cz], r=2.0, h=0.4) for (cx, cz), _ in FRONT_HOLES for y in (5.5, 11.5)],
+        fix=fix,
+        ties=[fe.tie(a, b) for a, b in zip(fr(0), fr(1))],
+        loads=[fe.force(dict(flank(p["xF"], p["flank_front"]), body=0), [p["f_front"][0], 0.0, p["f_front"][1]]),
+               fe.force(dict(flank(p["xR"], p["flank_rear"]), body=0), [p["f_rear"][0], 0.0, p["f_rear"][1]])],
+        peak_in={"box": [[x0, 3.0, z0], [x1, 8.0, z1]], "body": 0})
+
+
+def pick(where="winder"):
+    from tools import fe
+    res = {"what": pick_case.__doc__, "midbr_3d": {"h 0.40": 95.7, "h 0.30": 113.8, "at h 0.30": [-7.74, 17.74, 4.85],
+                                                    "design (x1.3)": 147.9, "2D h0 0.2": 105.0}, "cases": {}}
+    for fy in (True, False):
+        c = pick_case(fy)
+        r = fe.solve(c, where=where)
+        f = r.fields()
+        X, vm, body = f["nodes"], f["vm"], None
+        res["cases"][c["name"]] = dict(
+            key=r["key"], peak_vm_MPa=round(r["peak_vm"], 1), at_B=[round(v, 2) for v in r["peak_at"]],
+            u_455=round(r["u"], 3), convergence=r["convergence"], change_pct=r["change_pct"],
+            h_at_peak=round(r["h_at_peak"], 3), peaks_by_pass=r["peaks_by_pass"], n_nodes=r["n_nodes"],
+            reactions=r["reactions"], applied=r["applied"], solve_s=round(r["solve_s"], 1), mem_GB=round(r["mem_GB"], 2),
+            max_disp_mm=round(float(np.abs(f["disp"]).max()), 4))
+    res["labels"] = {"stress": "simulated (CalculiX C3D10, linear elastic)", "loads": "simulated (MID-BR / twin carriage "
+                     "statics, E 40), share 1.0 assumed bound", "supports": "assumed as MID-BR (rear holes held, front "
+                     "screws a mean-displacement tie; front y held or not)"}
+    OUT_PICK.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    print(json.dumps({k: (v["peak_vm_MPa"], v["at_B"], v["peaks_by_pass"]) for k, v in res["cases"].items()}, indent=1))
+
+
 def export(where="winder"):
     """The demo field for the stress-texture view: MidPlateV2 as drawn at MID-BR's governing L1 point."""
     from tools import fe
@@ -150,4 +206,5 @@ def export(where="winder"):
 
 if __name__ == "__main__":
     {"extract": extract, "run": lambda: run(sys.argv[2] if len(sys.argv) > 2 else "winder"),
+     "pick": lambda: pick(sys.argv[2] if len(sys.argv) > 2 else "winder"),
      "export": lambda: export(sys.argv[2] if len(sys.argv) > 2 else "winder")}[sys.argv[1]]()

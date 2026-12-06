@@ -93,12 +93,30 @@ def part_stl(part: str, mesh_set: str | None = None, minus: list | None = None) 
 def build_part_geometry(gmsh, g: dict) -> None:
     """gmsh volume from the part's STL (classify, reparametrise, one volume). Discrete geometry: no booleans."""
     import math
-    gmsh.merge(str(part_stl(g["part"], g.get("mesh_set"), g.get("minus"))))
+
+    import trimesh
+    parts = [g] + [dict(a, mesh_set=a.get("mesh_set", g.get("mesh_set"))) for a in g.get("also", [])]
+    boxes = []
+    for p in parts:   # "also": more twin parts, one body each (body 1, 2, ... in this order); they must not overlap
+        stl = part_stl(p["part"], p.get("mesh_set"), p.get("minus"))
+        boxes.append(trimesh.load(str(stl), force="mesh").bounds)
+        gmsh.merge(str(stl))
     gmsh.model.mesh.classifySurfaces(math.radians(g.get("angle_deg", 40)), True, True, math.pi)
     gmsh.model.mesh.createGeometry()
-    s = gmsh.model.getEntities(2)
-    loop = gmsh.model.geo.addSurfaceLoop([t for _, t in s])
-    gmsh.model.geo.addVolume([loop])
+    s = [t for _, t in gmsh.model.getEntities(2)]
+    if len(parts) == 1:
+        groups = [s]
+    else:
+        groups = [[] for _ in parts]
+        for t in s:
+            b = np.array(gmsh.model.getBoundingBox(2, t))
+            inside = [i for i, bb in enumerate(boxes) if np.all(b[:3] >= bb[0] - 1e-3) and np.all(b[3:] <= bb[1] + 1e-3)]
+            if len(inside) != 1:
+                raise FEError(f"bad geometry: the parts {[p['part'] for p in parts]} overlap in their boxes; "
+                              "give them as one STEP instead")
+            groups[inside[0]].append(t)
+    for grp in groups:
+        gmsh.model.geo.addVolume([gmsh.model.geo.addSurfaceLoop(grp)])
     gmsh.model.geo.synchronize()
 
 

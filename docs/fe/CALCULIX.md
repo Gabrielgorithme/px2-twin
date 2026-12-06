@@ -4,7 +4,7 @@
 CalculiX 2.22 (C3D10, real surface-to-surface contact with friction, elastic-plastic), meshed with gmsh on msi and
 solved on **Winder by default** (6 cores, idle; msi keeps SolidWorks). Units mm, N, MPa. Checks that pass on both
 machines (`tools/fe/test_fe.py`): cantilever tip −0.76 % vs Timoshenko, Kirsch Kt 3.047 (3.03 finite width, +0.5 %),
-Hertz line contact peak pressure −3.6 %.
+Hertz line contact peak pressure −3.6 %, two tied bars sharing a load (`fe.tie`) within 2 %.
 
 ## The calls (read this, not the code)
 
@@ -25,6 +25,8 @@ r.peak_vm, r.u, r.peak_at, r.converged   # numbers; r.fields() for arrays (nodes
 Selectors: `fe.plane("x", 0)`, `fe.box(lo, hi)`, `fe.cyl(point, axis, r)`, `fe.ball(c, r)`; keys `body=`, `normal=`,
 `tol=`, `centroid=True` (patch smaller than the elements); keys in one dict are ANDed, a list is ORed.
 Loads: `fe.force`, `fe.pressure`, `fe.bearing` (pin/cord cosine law). Contact: `contacts=[fe.contact(slave, master, mu=0.2)]`.
+Two parts: `geometry={"part": A, "also": [{"part": B}]}` (bodies 0, 1; select with `body=`); a screw between them:
+`ties=[fe.tie(fe.cyl(c, ax, r, body=0), fe.cyl(c, ax, r, body=1))]` (mean displacement equal: force, no moment).
 Plasticity: material `{"E":..., "nu":..., "Sy":..., "plastic": [[stress, plastic strain], ...]}`. Supports a displacement:
 `fe.fix(sel, "y", value=-0.01)`. Holds in cylindrical axes: `fe.fix(bore, "x", cyl=[point, axis])` ("x" radial, "y"
 tangential, "z" axial): a rigid frictionless **two-way** pin. One-way contact with a real pin is the honest model, but
