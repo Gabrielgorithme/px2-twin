@@ -4,7 +4,7 @@ For whoever audits or launches this before the run. Originally written 2026-12-0
 
 ## What it is
 
-One Python process (`run2.py`, stdlib only, ~1,070 lines) on one PC. It starts headless `claude -p` sessions, one per piece of work, and does everything else itself in code: branches, serialized tests, CAD backups, audits' bookkeeping, merges, retries, circuit breakers, reports. There is no supervisor agent, no lanes, no request files, no board in git.
+One Python process (`run2.py`, stdlib only, about 2,400 lines) on one PC. It starts headless agent sessions, one per piece of work (`claude -p`, or the Antigravity CLI `agy -p` with `agent_backend: "agy"`: `run2/AGY_PORT.md`), and does everything else itself in code: branches, serialized tests, CAD backups, audits' bookkeeping, merges, retries, circuit breakers, reports. There is no supervisor agent, no lanes, no request files, no board in git.
 
 | Piece | Role |
 |---|---|
@@ -13,7 +13,7 @@ One Python process (`run2.py`, stdlib only, ~1,070 lines) on one PC. It starts h
 | `DESIGN_LOCK.md` | Gabriel's decisions and the hard limits. The only place they live. |
 | `CLAUDE_RUN2.md` | Becomes the repository's `CLAUDE.md`: rules every session reads (subagents restricted to heavy read-only `ops/` searches). |
 | `prompts\builder.md`, `auditor.md` | One prompt per role, filled per task (`auditor.md` inspects `git diff main...HEAD` and `before_tip..HEAD` delta, skips redundant `{TESTS}` re-runs). |
-| `selftest.py` | 40 end-to-end tests of `run2.py` with a stand-in for `claude`. |
+| `selftest.py` | End-to-end tests of `run2.py` with stand-ins for `claude`, `agy` and the Antigravity app (T01-T55 on coord/agy, 12-06; the merge-speed tests add more). |
 
 On disk at run time: `C:\PX2work\main` (the clone; `main` checked out), `C:\PX2work\wt2\w1`, `w2` (builder worktrees), `wt2\merge` (merge worktree), `wt2\hand_<ID>` (Gabriel's own tasks), `C:\PX2work\run2_state\` (state, logs, metrics, inbox, `STATUS.md`, `NEEDS_GABRIEL.md`; outside git).
 
@@ -34,7 +34,7 @@ any step can end in needs_human (parked, with a card); merge_retry = tests timed
 - **Light merge (`light_merge_paths`, default `["docs/**/*.md", "data/cad_snapshots/classification.json", "new:data/cad_snapshots/**"]`; `[]` = off):** when every branch of a train changes only files matching these globs (`**` crosses folders, `*` does not, `new:` = only files the branch adds), the full suite is replaced by: the tasks' own `tests`, `LIGHT_MERGE_ALWAYS` (`tests/test_line_endings.py`, `tests/test_twin_ui.py`), the `LIGHT_MERGE_READERS` of the folders changed (snapshot folder readers: `test_drift`, `test_drift_classification`, `test_twin_fixes`, `test_validation`), and every test file under `px2_twin/` or `tests/` whose text names a changed file. Built for SolidWorks tasks, whose branches only add a snapshot, its `classification.json` line and the docs. Editing an existing snapshot is never light (the sims read them by name). One train with any other path runs the full suite, exactly as before. The log says which path was taken and why (`light merge of ...` / `full suite for ...`); a failing light test sends the task to rework like the full suite ("light merge tests"). A light merge does not mark `main` green (`green_sha`), so the preflight still asks for a full suite. A test that starts reading one of these folders as a whole (glob, listing) must be added to `LIGHT_MERGE_READERS` in `run2.py`.
 - **Shards by free memory (`suite_shards_max`, default 0 = fixed `suite_shards`):** when set, each full suite picks its number of processes. Free commit is the hard limit (MemoryError comes from it) and the only thing that takes the number below `suite_shards`: one shard per `suite_shard_commit_gb` (2) above `suite_commit_reserve_gb` (6). Free RAM (`suite_shard_ram_gb` (1) a shard above `suite_ram_reserve_gb` (1)) and idle cores are soft and only limit going above `suite_shards`, up to `suite_shards_max`: n = max(min(suite_shards, commit), min(max, commit, RAM, cores)), at least 1. The summary line gives the numbers and which limit decided. Fewer shards than `suite_shards` stretches `suite_timeout_s` in proportion.
 - **Twin caches per suite run (`suite_twin_cache` and `suite_fresh_builds`, default true):** each full suite gets its own empty temp folder for engine nodes (`PX2_TWIN_NODE_CACHE`, `px2_twin/core/node_cache.py`: `suite_twin_cache`) and for `run_build` results (`PX2_TWIN_CACHE_DIR`: `suite_fresh_builds`), shared by its shards and removed at the end: the same solve is computed once per suite, and never read from a result an older version of the code left in `scratch/twin_cache`. Test files that patch anything (`monkeypatch`, `mock`, `setattr`) never use the shared nodes (root `conftest.py`). Details and measurements: `docs/run2/FASTMERGE.md`.
-- **Gabriel's own tasks & re-runs:** `hand <ID>` gives him a worktree, `submit <ID>` sends his branch through the same audit and merge, `done <ID>` closes `mode: manual` tasks, `unblock <ID>` resumes parked tasks (returning audit outages to `needs_audit`), and `reopen <ID>` resets a finished task if upstream assumptions change.
+- **Gabriel's own tasks & re-runs:** `hand <ID>` gives him a worktree, `submit <ID>` sends his branch through the same audit and merge, `done <ID>` marks any task done without merging anything (for `mode: manual` tasks, or work already on `main`), `unblock <ID>` resumes parked tasks (returning audit outages to `needs_audit`), and `reopen <ID>` resets a finished task if upstream assumptions change.
 - **SolidWorks tasks** (`needs_sw`) run only when started with `--cad`, one at a time, and are the only sessions given `--add-dir` to `C:\Users\gabri\OneDrive\PX2`. `run2.py` automatically zips CAD folders + root `.SLDASM`/`.SLDPRT`/`.SLDDRW` files to `_backups\` before every `needs_sw` builder, and **halts all remaining `needs_sw` tasks** if any CAD task parks (`needs_human`). `CAD-Z` depends on `GAB-EDITS` and `BAL-04`; `CAD-E` runs last after `CAD-Z`.
 
 ## Changing the plan while the run is live (coord/flex, 12-03)
@@ -61,13 +61,14 @@ No restart is needed to change the queue or to take a task by hand:
 | Merge retries for a timeout or a `main` that will not fast-forward | 4, 10 minutes apart |
 | Crash / non-limit dead sessions: retried with a doubling wait, never counted as a verdict | 6 |
 | Usage / rate-limit outages: shared cooldown across workers, never counted as crash or verdict | up to 5 hours (`18000 s`) |
-| Global circuit breakers (`QUEUE.json` `settings`) | `max_cost_usd: 400.0`, `max_denials_abort: 3` consecutive sessions with permission denials |
+| Global circuit breakers (`QUEUE.json` `settings`) | `max_cost_usd` (700 in QUEUE.json; code default 0 = off; summed over all of `metrics.jsonl`, all runs; agy sessions record cost 0), `max_denials_abort: 3` consecutive sessions with permission denials |
 
 ## Who decides what
 
 - **Scope:** only Gabriel adds or drops a task. A builder that finds its task no longer needed reports `not_needed` and the task parks.
 - **Rules:** a branch that changes `run2/`, `CLAUDE.md`, `.gitattributes`, or `ops/` is not merged. One test edit is authorised, in `DESIGN_LOCK.md` section 5.
-- **Models:** default is `settings.model` (`claude-opus-5-5`). Tier 2 tasks `CAD-16`, `TRIG-23`, `BAL-04`, and `CAD-E` use `claude-sonnet-5-5` for their first build and first audit; any rework or round 2 automatically escalates to `claude-opus-5-5`.
+- **Models:** default is `settings.model` (`claude-opus-5-5`). A task may name a cheaper `model` / `audit_model` (e.g. `claude-sonnet-5-5`) for its first build and first audit; any rework or round 2 runs on the default. On `agent_backend: "agy"` these names are mapped by `agy_cli_models` (Gabriel 12-06: Opus -> `gemini-pro-orchestrator-neon`, Sonnet -> `gemini-4-hydrogen-high`); the names in the queue stay, so switching back is one setting.
+- **Unused setting:** `handoff_dir` is read by nothing (handoffs are always `docs/handoffs/<ID>.md`).
 
 ## What the self-test proves (Windows 11, Python 3.12, `px2-twin` venv: 40 / 40 on 2026-12-03, coord/flex)
 

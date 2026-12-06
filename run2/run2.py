@@ -32,11 +32,13 @@ import os
 import re
 import shutil
 import signal
+import sqlite3
 import subprocess
 import sys
 import tempfile
 import threading
 import time
+import urllib.request
 import zipfile
 
 sys.dont_write_bytecode = True
@@ -97,7 +99,26 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "targeted_parallel_commit_gb": 5.0,
             "suite_persist_builds": False,
             "suite_build_cache_max": 20,
-            "suite_browser_one_shard": True}
+            "suite_browser_one_shard": True,
+            # Worker backend (run2/AGY_PORT.md): "claude" runs `claude -p`; "antigravity" starts a Gemini agent with
+            # Antigravity's `agentapi new-conversation` and polls the language server until the agent is idle.
+            "agent_backend": "claude",
+            "agy_exe": [r"C:\Users\gabri\AppData\Local\Programs\antigravity\resources\bin\language_server.exe", "agentapi"],
+            "agy_home": "",                 # "" = ~/.gemini/antigravity (daemon/hub_*.json, conversations/*.db)
+            "agy_project_id": "",           # Antigravity project for the conversations ("" = none: no workspace)
+            "agy_models": {"default": "pro"},   # run2 model name (or "default") -> flash_lite | flash | pro | model id
+            "agy_shell_only": True,         # worktree outside the agent's workspace: every read and edit by run_command
+            "agy_poll_s": 10, "agy_idle_grace_s": 90, "agy_idle_settle_s": 180, "agy_approval_wait_s": 120,
+            "agy_max_nudges": 3,
+            "agy_rpc_fail_max": 30,
+            # "agy": the Antigravity CLI in print mode, like `claude -p` (recommended over "antigravity", AGY_PORT.md)
+            "agy_cli_exe": r"%LOCALAPPDATA%\agy\bin\agy.exe",
+            "agy_cli_args": ["--output-format", "json"],
+            "agy_cli_models": {"default": "gemini-4-hydrogen-high"},
+            # needs_sw sessions only: `--settings` for that session (JSON object or string), e.g. an allow-rule for the
+            # SolidWorks MCP server, which headless agy otherwise refuses ({"permissions": {"allow": ["mcp(...)"]}}).
+            # "" = none: CAD tasks then end on the refused MCP call. Needs Gabriel's OK (AGY_PORT.md section 4).
+            "agy_cli_sw_settings": ""}
 
 
 def now_iso() -> str:
@@ -488,7 +509,8 @@ def pick_model(settings: dict, task: dict, role: str, first: bool) -> str:
 
 def is_rate_limit(text: str) -> bool:
     low = (text or "").lower()
-    return any(k in low for k in ("usage limit", "rate limit", "hit your limit", "limit reached", "429", "overloaded_error"))
+    return any(k in low for k in ("usage limit", "rate limit", "hit your limit", "limit reached", "429", "overloaded_error",
+                                  "resource_exhausted", "resource exhausted", "quota"))
 
 
 def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
@@ -532,6 +554,448 @@ def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, ti
     return rc, meta, (text or err), flag
 
 
+# ---------------------------------------------------------------- Antigravity backend (run2/AGY_PORT.md)
+# A worker is a Gemini conversation in the Antigravity language server (the desktop app must be running). Start:
+# `agentapi new-conversation` (returns at once with a conversation id). Progress: ConversationService/GetConversation
+# over the server's local HTTP+JSON API (runState RUNNING / IDLE). Answer: the result file the preamble asks for,
+# else the agent's last reply read from conversations/<id>.db. Stop: LanguageServerService/CancelCascadeInvocation.
+AGY_STEP_WAITING, AGY_STEP_TOOL, AGY_STEP_REPLY = 9, 132, 15     # observed in conversations/<id>.db (AGY_PORT.md)
+
+
+def agy_home(settings: dict) -> str:
+    return settings.get("agy_home") or os.path.join(os.path.expanduser("~"), ".gemini", "antigravity")
+
+
+def agy_rpc(addr: str, token: str, method: str, body: dict, timeout: float = 20) -> dict:
+    req = urllib.request.Request(f"http://{addr}/{method}", data=json.dumps(body).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json", "Connect-Protocol-Version": "1",
+                                          "x-antigravity-csrf-token": token})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # 127.0.0.1: never through a proxy
+    with opener.open(req, timeout=timeout) as r:
+        raw = r.read()
+    return json.loads(raw.decode("utf-8") or "{}") if raw else {}
+
+
+def agy_daemon(settings: dict) -> tuple[str, str]:
+    """(address, csrf token) of the running language server: the newest daemon/hub_*.json that answers, else the
+    ANTIGRAVITY_LS_ADDRESS / ANTIGRAVITY_CSRF_TOKEN of the environment. ("", "") when none answers."""
+    d = os.path.join(agy_home(settings), "daemon")
+    hubs = []
+    if os.path.isdir(d):
+        hubs = sorted((os.path.join(d, f) for f in os.listdir(d) if f.startswith("hub_") and f.endswith(".json")),
+                      key=os.path.getmtime, reverse=True)
+    cands = []
+    for h in hubs[:8]:
+        try:
+            j = json.load(open(h, encoding="utf-8"))
+            cands.append((f"127.0.0.1:{int(j['httpPort'])}", str(j["csrfToken"])))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    if os.environ.get("ANTIGRAVITY_LS_ADDRESS") and os.environ.get("ANTIGRAVITY_CSRF_TOKEN"):
+        cands.append((os.environ["ANTIGRAVITY_LS_ADDRESS"], os.environ["ANTIGRAVITY_CSRF_TOKEN"]))
+    for addr, tok in cands:
+        try:
+            agy_rpc(addr, tok, "product.v1.ConversationService/ListConversations", {"pageSize": 1}, timeout=5)
+            return addr, tok
+        except Exception:
+            continue
+    return "", ""
+
+
+def pb_fields(b: bytes, path: str = "", depth: int = 0) -> list[tuple[str, object]]:
+    """Every field of a protobuf message without its schema: [(path such as '/20/1', int or str)]. A length-delimited
+    field is read as a sub-message when it parses as one, else as UTF-8 text (bytes that are neither are skipped)."""
+    out: list[tuple[str, object]] = []
+    i, n = 0, len(b)
+
+    def varint(j: int) -> tuple[int, int]:
+        r = sh = 0
+        while True:
+            c = b[j]
+            j += 1
+            r |= (c & 0x7F) << sh
+            sh += 7
+            if c < 0x80:
+                return r, j
+    while i < n:
+        key, i = varint(i)
+        f, wt = key >> 3, key & 7
+        if f == 0:
+            raise ValueError("field 0")
+        p = f"{path}/{f}"
+        if wt == 0:
+            v, i = varint(i)
+            out.append((p, v))
+        elif wt == 1:
+            i += 8
+        elif wt == 5:
+            i += 4
+        elif wt == 2:
+            ln, i = varint(i)
+            if i + ln > n:
+                raise ValueError("length")
+            sub = b[i:i + ln]
+            i += ln
+            try:
+                if depth >= 14 or ln < 2:
+                    raise ValueError("leaf")
+                out.extend(pb_fields(sub, p, depth + 1))
+            except (ValueError, IndexError):
+                try:
+                    out.append((p, sub.decode("utf-8")))
+                except UnicodeDecodeError:
+                    pass
+        else:
+            raise ValueError("wire type")
+    if i != n:
+        raise ValueError("overrun")
+    return out
+
+
+def pb_get(fields: list[tuple[str, object]], path: str) -> list:
+    return [v for p, v in fields if p == path]
+
+
+def agy_read(settings: dict, cid: str) -> dict:
+    """What the conversation's database shows: steps [{idx, type, status, tool, args, text}], error strings, token
+    sums. Read-only; {} when the file is missing or busy (the next poll reads it again)."""
+    db = os.path.join(agy_home(settings), "conversations", f"{cid}.db")
+    if not os.path.exists(db):
+        return {}
+    out: dict = {"steps": [], "errors": [], "tok_in": 0, "tok_out": 0, "tok_cache_r": 0}
+    try:
+        con = sqlite3.connect("file:" + db.replace("\\", "/") + "?mode=ro", uri=True, timeout=5)
+        try:
+            for idx, typ, status, payload, err in con.execute(
+                    "select idx, step_type, status, step_payload, error_details from steps order by idx"):
+                try:
+                    f = pb_fields(payload or b"")
+                except (ValueError, IndexError):
+                    f = []
+                tool = (pb_get(f, "/5/4/2") or [""])[0]
+                text = (pb_get(f, "/20/1") or [""])[0] if typ == AGY_STEP_REPLY else ""
+                out["steps"].append({"idx": idx, "type": typ, "status": status, "tool": str(tool),
+                                     "args": str((pb_get(f, "/5/4/3") or [""])[0])[:300], "text": str(text),
+                                     "why": str((pb_get(f, "/5/34/5") or [""])[0])[:200]})
+                if err:
+                    try:
+                        es = [str(v) for _, v in pb_fields(err) if isinstance(v, str) and len(v) > 3]
+                    except (ValueError, IndexError):
+                        es = [err.decode("utf-8", "replace")]
+                    out["errors"].append(f"step {idx}: " + " | ".join(es)[:1500])
+            for (data,) in con.execute("select data from gen_metadata order by idx"):
+                try:
+                    f = pb_fields(data or b"")
+                except (ValueError, IndexError):
+                    continue
+                for key, path in (("tok_in", "/1/4/2"), ("tok_out", "/1/4/3"), ("tok_cache_r", "/1/4/5")):
+                    out[key] += sum(v for v in pb_get(f, path) if isinstance(v, int))
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {}
+    return out
+
+
+def agy_model(settings: dict, model: str) -> str:
+    m = settings.get("agy_models") or {}
+    return m.get(model) or m.get("default") or "flash"
+
+
+def agy_preamble(settings: dict, cwd: str, resf: str, tag: str) -> str:
+    lines = [
+        "# Rules for this Antigravity worker session (run2 orchestrator; they come before the task below)",
+        "- You are a headless worker. No human watches this conversation: nobody will answer a question or approve "
+        "anything. Never ask, never wait for a confirmation; decide as the task's rules say and carry on.",
+        f"- Your working directory for the whole task is `{cwd}` (a git worktree, Windows, PowerShell). Begin every "
+        f"shell command with `Set-Location '{cwd}';` or use absolute paths. \"Your current directory\" below means it.",
+        "- Project rules: read `CLAUDE.md` in that folder before anything else. It was written for Claude workers and "
+        "applies to you in full; skip only what names tools you do not have (SendMessage, ListAgents, subagents, MCP).",
+    ]
+    if settings.get("agy_shell_only", True):
+        lines.append(
+            "- That folder is outside your Antigravity workspace, so your file tools (view_file, read_file, write_file, "
+            "replace_file_content, multi_replace_file_content, list_dir, grep_search, find_by_name) would hang forever "
+            "waiting for an approval nobody will give. Do every read, search and edit with run_command and "
+            "BypassSandbox set to true: `Get-Content -Raw -Encoding utf8`, `git grep`, `git diff`, and small Python "
+            f"scripts run with `{settings.get('python') or 'python'}` for edits (write files as UTF-8 with LF line "
+            "endings: open(path, 'w', encoding='utf-8', newline='\\n')). Never write outside the worktree except the "
+            "result file below.")
+    lines.append(
+        "- Keep each shell command short and plain: one or two actions, no `||`, no long `;` chains, no pipes into "
+        "formatting cmdlets. A command Antigravity's safety check cannot judge waits for a human approval, and here "
+        "that means it is cancelled after two minutes. Put anything longer in a small Python script and run that.")
+    lines += [
+        f"- Last step, mandatory: write your final answer, including the fenced ```{tag}``` JSON block the task asks "
+        f"for, to the result file below (UTF-8; a short Python script is the safest way), then end your turn with "
+        f"the same block in your reply. Without that file the orchestrator records the session as having no result.",
+        f"RESULT_FILE: {resf}",
+    ]
+    return "\n".join(lines) + "\n\n---\n\n"
+
+
+def agy_cancel(addr: str, token: str, cid: str) -> None:
+    try:
+        agy_rpc(addr, token, "exa.language_server_pb.LanguageServerService/CancelCascadeInvocation",
+                {"cascadeId": cid, "killBackgroundTasks": True}, timeout=20)
+    except Exception:
+        pass
+
+
+def agy_state(addr: str, token: str, cid: str) -> str:
+    c = agy_rpc(addr, token, "product.v1.ConversationService/GetConversation", {"conversationId": cid})
+    return str((c.get("state") or {}).get("runState") or "")
+
+
+def invoke_agy(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
+               model: str = "", needs_sw: bool = False, tag: str = "run2_result") -> tuple[int, dict, str, str]:
+    """Same contract as invoke_claude: (rc, meta, text, flag), flag in ok / timeout / stopped."""
+    stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    adir = os.path.join(STATE, "agy")
+    os.makedirs(adir, exist_ok=True)
+    resf = os.path.join(adir, f"{stamp}_{tid}_{role}_result.md")
+    logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}.json")
+    alias = agy_model(settings, model or settings.get("model") or "")
+    t0 = time.time()
+    rec: dict = {"backend": "antigravity", "model": alias, "result_file": resf, "nudges": 0}
+
+    def finish(rc: int, meta: dict, text: str, flag: str) -> tuple[int, dict, str, str]:
+        rec.update(rc=rc, flag=flag, wall_s=round(time.time() - t0, 1), text_tail=(text or "")[-4000:])
+        with open(logf, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(rec, indent=1))
+        append_line("metrics.jsonl", json.dumps({
+            "t": now_iso(), "role": role, "task": tid, "model": "agy:" + alias, "wall_s": rec["wall_s"], "api_s": 0.0,
+            "cost_usd": 0.0, "turns": meta.get("num_turns") or 0, "tok_cache_r": meta.get("tok_cache_r") or 0,
+            "tok_out": meta.get("tok_out") or 0, "denials": 0, "rc": rc, "flag": flag, "is_error": bool(meta.get("is_error"))}))
+        return rc, meta, text, flag
+
+    addr, token = agy_daemon(settings)
+    if not addr:
+        return finish(127, {"is_error": True}, "antigravity: no language server answers (is the Antigravity app running?)", "ok")
+    exe = settings.get("agy_exe") or ["agentapi"]
+    exe = [exe] if isinstance(exe, str) else list(exe)
+    env = dict(compute_env(settings), ANTIGRAVITY_LS_ADDRESS=addr, ANTIGRAVITY_CSRF_TOKEN=token)
+    if settings.get("agy_project_id"):
+        env["ANTIGRAVITY_PROJECT_ID"] = str(settings["agy_project_id"])
+    body = prompt
+    if len(prompt) > 20000:          # the whole command line must stay under Windows' 32k characters
+        pfile = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}_prompt.md")
+        with open(pfile, "w", encoding="utf-8", newline="\n") as pf:
+            pf.write(prompt)
+        body = f"Read and follow every instruction in {pfile} (read it whole: Get-Content -Raw -Encoding utf8)."
+    full = agy_preamble(settings, cwd, resf, tag) + body
+    rc, out, err, flag = run_proc(exe + ["new-conversation", f"--model={alias}", f"--title=run2 {tid} {role}", full],
+                                  cwd, 120, env)
+    try:
+        cid = json.loads(out)["response"]["newConversation"]["conversationId"]
+    except (ValueError, KeyError, TypeError):
+        return finish(rc or 1, {"is_error": True}, f"antigravity: new-conversation failed (rc={rc}): {(out + err)[-1500:]}", flag)
+    rec["conversation_id"] = cid
+    say(f"{tid} {role}: antigravity conversation {cid} ({alias})")
+    poll = max(float(settings.get("agy_poll_s") or 10), 0.2)
+    seen_running, t_sent, rpc_fail, waits, flag, blocked = False, time.time(), 0, {}, "ok", ""
+    idle_since, idle_steps = None, -1
+    while True:
+        if time.time() - t0 > timeout_s:
+            flag = "timeout"
+            break
+        if os.path.exists(STOP_NOW):
+            flag = "stopped"
+            break
+        try:
+            state = agy_state(addr, token, cid)
+            rpc_fail = 0
+        except Exception as e:
+            rpc_fail += 1
+            if rpc_fail >= int(settings.get("agy_rpc_fail_max") or 30):
+                return finish(1, {"is_error": True, "conversation_id": cid}, f"antigravity: language server lost: {e}", "ok")
+            state = ""
+        info = agy_read(settings, cid)
+        if state == "RUN_STATE_RUNNING":
+            seen_running, idle_since = True, None
+        elif state == "RUN_STATE_IDLE" and os.path.exists(resf):
+            break
+        elif state == "RUN_STATE_IDLE" and (seen_running or time.time() - t_sent > float(settings.get("agy_idle_grace_s") or 90)):
+            # An idle turn without the result file is not the end yet: a turn also goes idle while it waits for a
+            # background command (e2e 12-06: "Waiting for the pytest run (task-29)"), and the command's completion
+            # starts a new turn. Done when it stays idle, with no new step, for agy_idle_settle_s.
+            n_steps = len(info.get("steps", []))
+            if idle_since is None or n_steps != idle_steps:
+                idle_since, idle_steps = time.time(), n_steps
+            elif time.time() - idle_since >= float(settings.get("agy_idle_settle_s") or 0):
+                break
+        for s in info.get("steps", []):
+            if s["status"] == AGY_STEP_WAITING:
+                waits.setdefault(s["idx"], (time.time(), s["tool"], s["args"], s.get("why", "")))
+        stuck = [v for k, v in waits.items() if time.time() - v[0] > float(settings.get("agy_approval_wait_s") or 120)]
+        if stuck:
+            blocked = f"{stuck[0][1]} {stuck[0][2]}"
+            agy_cancel(addr, token, cid)
+            if rec["nudges"] >= int(settings.get("agy_max_nudges") or 0):
+                flag = "blocked"
+                break
+            rec["nudges"] += 1
+            rec.setdefault("approvals", []).append(f"{blocked[:300]} -- {stuck[0][3]}")
+            say(f"{tid} {role}: antigravity tool call waits for an approval ({blocked[:120]}); cancelled, nudge {rec['nudges']}")
+            if stuck[0][1] == "run_command":
+                how = ("Antigravity's safety check could not judge that command, so it waited for a human. Split it into "
+                       "short plain commands, one action each (no `||`, no long `;` chains, no pipes into formatting "
+                       "cmdlets); for anything longer write a small Python script and run it")
+            else:
+                how = ("Redo that step with run_command and BypassSandbox set to true (Get-Content, git grep, a Python "
+                       "script for edits), never with the file tools")
+            msg = (f"Your tool call `{blocked[:200]}` was waiting for a human approval that will never come, so it was "
+                   f"cancelled. {how}. Then carry on with the task from where you were.")
+            time.sleep(3)
+            run_proc(exe + ["send-message", cid, msg], cwd, 120, env)
+            seen_running, t_sent, waits, idle_since = False, time.time(), {}, None
+        end = time.time() + poll
+        while time.time() < end and not os.path.exists(STOP_NOW):
+            time.sleep(min(1.0, max(0.0, end - time.time())))
+    if flag != "ok":
+        agy_cancel(addr, token, cid)
+    info = agy_read(settings, cid)
+    steps = info.get("steps", [])
+    replies = [s["text"] for s in steps if s["type"] == AGY_STEP_REPLY and s["text"]]
+    filetext = ""
+    if os.path.exists(resf):
+        try:
+            filetext = open(resf, encoding="utf-8-sig", errors="replace").read()
+        except OSError:
+            filetext = ""
+    text = "\n\n".join(x for x in ((replies[-1] if replies else ""), filetext) if x)
+    if filetext and not parse_block(text, tag):         # a bare JSON object in the file: fence it
+        try:
+            if isinstance(json.loads(filetext), dict):
+                text += f"\n```{tag}\n{filetext.strip()}\n```"
+        except ValueError:
+            pass
+    meta = {"conversation_id": cid, "num_turns": len(replies), "tok_in": info.get("tok_in", 0),
+            "tok_out": info.get("tok_out", 0), "tok_cache_r": info.get("tok_cache_r", 0), "total_cost_usd": 0.0}
+    rec.update(steps=len(steps), errors=info.get("errors", [])[-5:], blocked=blocked)
+    if flag == "blocked":
+        meta["is_error"] = True
+        return finish(1, meta, f"antigravity: blocked waiting for a human approval on {blocked}\n{text}"[-3000:], "ok")
+    if flag == "ok" and not text and info.get("errors"):
+        meta["is_error"] = True
+        return finish(1, meta, "antigravity error: " + " || ".join(info["errors"][-3:]), "ok")
+    return finish(0 if flag == "ok" else (124 if flag == "timeout" else 125), meta, text, flag)
+
+
+AGY_CLI_PREAMBLE = (
+    "# Rules for this headless worker session (run2 orchestrator; they come before the task below)\n"
+    "- No human watches this session: nobody will answer a question or approve anything. Never ask, never wait for a "
+    "confirmation; decide as the task's rules say and carry on. A tool call that needs an approval is refused and "
+    "ENDS your session at once, with the work unfinished: never set BypassSandbox, and keep each shell command short "
+    "and plain (one or two actions; put anything longer in a small Python script and run it).\n"
+    "- The task's git worktree is `{cwd}` (Windows, PowerShell); \"your current directory\" below means it. Your "
+    "shell may start elsewhere: begin every command with `Set-Location '{cwd}';` or use absolute paths. Commands "
+    "run in a sandbox that reaches the worktree, its git folder, the project's Python and a temp folder: that is "
+    "all the task needs.\n"
+    "- Read `CLAUDE.md` in the worktree before anything else: it was written for Claude workers and applies to you in "
+    "full; skip only what names tools you do not have (SendMessage, ListAgents, subagents, MCP servers).\n"
+    "- Write files as UTF-8 with LF line endings. End your final reply with the fenced JSON block the task asks for.\n"
+    "\n---\n\n")
+
+
+def agy_cli_dirs(settings: dict, cwd: str, tmp: str, needs_sw: bool = False) -> list[str]:
+    """Folders the agent's sandboxed shell must reach besides the worktree: the venv and its base Python, the git
+    folder shared by the worktrees (commits), a private temp folder, any `agy_cli_add_dirs`, and the CAD folder for a
+    needs_sw task only (as `--add-dir` for claude). The worktree goes last."""
+    out = [os.path.expandvars(d) for d in settings.get("agy_cli_add_dirs") or []]
+    if needs_sw and settings.get("cad_dir"):
+        out.append(settings["cad_dir"])
+    py = settings.get("python") or ""
+    if py and os.path.isfile(py):
+        venv = os.path.dirname(os.path.dirname(py))
+        out.append(venv)
+        try:
+            for line in open(os.path.join(venv, "pyvenv.cfg"), encoding="utf-8"):
+                k, _, v = line.partition("=")
+                if k.strip() == "home" and v.strip():
+                    out.append(v.strip())
+        except OSError:
+            pass
+    rc, gd = git_out(cwd, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    if rc == 0 and gd:
+        out.append(os.path.normpath(gd.splitlines()[-1]))
+    out += [tmp, cwd]
+    seen, res = set(), []
+    for d in out:
+        k = os.path.normcase(os.path.normpath(d))
+        if d and k not in seen and os.path.isdir(d):
+            seen.add(k)
+            res.append(os.path.normpath(d))
+    return res
+
+
+def invoke_agy_cli(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
+                   model: str = "", needs_sw: bool = False) -> tuple[int, dict, str, str]:
+    """`agy -p <prompt> --output-format json` in the worktree: same contract as invoke_claude."""
+    exe = settings.get("agy_cli_exe") or "agy"
+    if isinstance(exe, str):
+        found = shutil.which(os.path.expandvars(exe))
+        if not found:
+            return 127, {}, f"agy executable not found ({exe})", "ok"
+        exe = [found]
+    stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    body = prompt
+    if len(prompt) > 20000:
+        pfile = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}_prompt.md")
+        with open(pfile, "w", encoding="utf-8", newline="\n") as pf:
+            pf.write(prompt)
+        body = f"Read and follow every instruction in {pfile}"
+    m = settings.get("agy_cli_models") or {}
+    alias = m.get(model or settings.get("model") or "") or m.get("default") or ""
+    tmp = os.path.join(STATE, "agy_tmp", f"{tid}_{role}")
+    os.makedirs(tmp, exist_ok=True)
+    cmd = list(exe) + ["-p", AGY_CLI_PREAMBLE.replace("{cwd}", cwd) + body] + list(settings.get("agy_cli_args", []))
+    if alias:
+        cmd += ["--model", alias]
+    for d in agy_cli_dirs(settings, cwd, tmp, needs_sw):
+        cmd += ["--add-dir", d]
+    sws = settings.get("agy_cli_sw_settings") or ""
+    if needs_sw and sws:
+        cmd += ["--settings", sws if isinstance(sws, str) else json.dumps(sws)]
+    logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}.json")
+    t0 = time.time()
+    rc, out, err, flag = run_proc(cmd, cwd, timeout_s, dict(compute_env(settings), TMP=tmp, TEMP=tmp))
+    with open(logf, "w", encoding="utf-8", newline="\n") as f:
+        f.write(out if out.strip() else json.dumps({"rc": rc, "flag": flag, "stderr": err[-4000:]}))
+    try:
+        data = json.loads(out)
+        data = data if isinstance(data, dict) else {}
+    except ValueError:
+        data = {}
+    ok = str(data.get("status") or "") == "SUCCESS"
+    text = str(data.get("response") or "") if ok else (str(data.get("error") or "") + "\n" + err).strip()
+    u = data.get("usage") or {}
+    denied = [str(d.get("action") or d) if isinstance(d, dict) else str(d) for d in (data.get("denied_actions") or [])]
+    meta = {"is_error": bool(data) and not ok, "num_turns": data.get("num_turns") or 0, "total_cost_usd": 0.0,
+            "conversation_id": data.get("conversation_id") or "", "usage": u, "permission_denials": denied}
+    if denied:      # a refused approval ends the agy turn: say so, the rework or the coordinator needs it
+        text += "\n\n[agy] the session ended on refused tool calls: " + ", ".join(denied)
+    append_line("metrics.jsonl", json.dumps({
+        "t": now_iso(), "role": role, "task": tid, "model": "agy:" + alias, "wall_s": round(time.time() - t0, 1),
+        "api_s": round(float(data.get("duration_seconds") or 0.0), 1), "cost_usd": 0.0, "turns": meta["num_turns"],
+        "tok_cache_r": u.get("cache_read_tokens") or 0, "tok_out": u.get("output_tokens") or 0, "denials": len(denied),
+        "rc": rc, "flag": flag, "is_error": meta["is_error"]}))
+    if flag == "ok" and rc == 0 and not data:
+        meta["is_error"] = True
+        text = f"agy printed no JSON: {(out + err)[-1500:]}"
+    return rc, meta, (text or err), flag
+
+
+def invoke_agent(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
+                 model: str = "", needs_sw: bool = False, tag: str = "run2_result") -> tuple[int, dict, str, str]:
+    backend = settings.get("agent_backend") or "claude"
+    if backend == "antigravity":
+        return invoke_agy(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw, tag=tag)
+    if backend == "agy":
+        return invoke_agy_cli(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw)
+    return invoke_claude(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw)
+
+
 def session(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int, tag: str,
             model: str = "", needs_sw: bool = False) -> tuple[str, dict, str]:
     """One piece of agent work. A session that dies (usage limit, crash, network) is not a verdict: it is retried
@@ -546,7 +1010,7 @@ def session(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_
             say(f"{tid} {role}: waiting {int(wait_rl)} s for shared rate-limit cooldown")
             if not nap(wait_rl):
                 return "stopped", {}, ""
-        rc, meta, text, flag = invoke_claude(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw)
+        rc, meta, text, flag = invoke_agent(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw, tag=tag)
         blk = parse_block(text, tag)
         if flag != "ok":
             return flag, blk, text
