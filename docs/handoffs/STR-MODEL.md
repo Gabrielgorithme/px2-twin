@@ -1,4 +1,4 @@
-# STR-MODEL: the sized strings in the twin (done) and in the CAD (started, stopped by SolidWorks)
+# STR-MODEL: the sized strings in the twin (done); the CAD half moved to STR-MODEL-CAD
 
 **For Gabriel, in plain words.** The twin never drew the string on the contact surface: it always used the string's
 centre line, but for the 3 mm placeholder cord. Your real cords are thinner (primary 2.67 mm where served, cable 2.24 mm
@@ -171,6 +171,12 @@ The twin part (sections 1–5) is complete and its targeted tests pass. The new 
 `data/cad_snapshots/classification.json`, so `test_drift` passes (before, the unclassified snapshot made the CLI exit with 3).
 What is left is the CAD work only (`docs/cad/STR-MODEL.md` "To finish"): five part redraws, the Preload placement,
 the PX2 rebuild and the interference table. That is about one session once SolidWorks has been restarted.
+
+## 8. Split (coordinator 12-06 07:50, option a)
+
+STR-MODEL is submitted as the twin half only (`p2_sized`, sections 1–5). The CAD half (the other five string and
+cable parts at the sized diameters, the Preload placement, the PX2 rebuild and the interference table) is task
+STR-MODEL-CAD; its steps are in `docs/cad/STR-MODEL.md` "To finish". The CAD was not touched in this round.
 
 ## Decisions
 

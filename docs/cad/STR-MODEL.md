@@ -1,4 +1,4 @@
-# STR-MODEL CAD change log: string parts at the sized cords' diameters (partial)
+# STR-MODEL CAD change log: string parts at the sized cords' diameters (partial; finished by STR-MODEL-CAD)
 
 Backup: `OneDrive\PX2\_backups\PX2_backup_2026-12-06_STR-MODEL_run2.zip` (05:21, before the first edit). Snapshot:
 `data/cad_snapshots/2026-12-06_STR-MODEL_strings.json`. Tool: `docs/cad/CAD-STR/` (`HOWTO.md` updated).
@@ -55,9 +55,13 @@ is the coordinator's, and no second copy may be started, so no CAD edit was made
 `2026-12-06_STR-MODEL_strings.json` was added to `data/cad_snapshots/classification.json` ("not read yet"), so that
 `tools/drift.py` no longer stops on it (exit 3).
 
-## To finish (next session)
+## To finish (task STR-MODEL-CAD)
 
-1. Coordinator: SolidWorks is busy on job 8 (PID 17156); restart it if it doesn't come back.
+Coordinator 12-06 07:50: the task is split. STR-MODEL is the twin half only; these steps move to STR-MODEL-CAD
+(needs_sw). SolidWorks was force-restarted at 07:45, after STR-MODEL's last CAD action.
+
+1. Before any edit: new backup zip, `sw_ping`, and check LoadPrimaryString_ext still has its 7 zone bodies (the
+   force-restart came after its save, so it should; PreloadPrimaryString_ext was never saved and is still Ø3).
 2. `resize_string_part` on PreloadPrimaryString_ext and the four cable parts, one call each, saved after each. If
    PreloadPrimaryString hangs again, run it with `_define` skipped and define afterwards to find the culprit.
 3. A. Strings, configuration Preload: set the three Preload parts' transforms to identity, keep them fixed; rebuild,
@@ -65,3 +69,18 @@ is the coordinator's, and no second copy may be started, so no CAD edit was made
 4. PX2: rebuild Load and Preload (zero errors apart from the known `MirrorA. Cam-3` warning), `nothing_moved`, save.
 5. Interference and clearance table of each string against the cam grooves, posts, NutV2, sliders, BoltGuide and
    knobs, in Load (full draw) and Preload (brace). List any contact that is not a designed seat.
+
+## Decisions
+
+1. **Path radius = groove bottom + the seat's cord centreline offset** (`string_paths.SIZED`), the same offsets as the
+   twin (`px2_twin/core/string_model.py`, `data/string_spec.json`). Alternative: keep the Ø3 paths and only thin the
+   sweep profiles. Rejected: the cords would float off their seats by 0.16 to 0.55 mm and the CAD would disagree with
+   the twin's lever arms (R10.621).
+2. **One sweep body per build zone on the primary** (end serving, bare, centre serving, eyes), not one body at a mean
+   diameter. The zones are what is built (STR-SIZE) and their clearances differ (bare Ø1.895 against served Ø2.673).
+3. **Parts redrawn in place** (`resize_string_part`: same files, same sketch names, diameters and paths changed), not
+   rebuilt from scratch. It keeps every reference A. Strings and PX2 hold to the parts.
+4. **`PRELOAD_DX = 0`; Preload parts to be fixed at identity in A. Strings, not mated** (CAD-GND frame B; CAD-STR
+   decision 6: a fix has no mate to break). Not applied yet (step 3 above).
+5. **SolidWorks not killed in this task** (DESIGN_LOCK §6: a frozen SolidWorks is the coordinator's). The CAD half
+   was split off to STR-MODEL-CAD (coordinator 12-06 07:50, option a) rather than held open.
