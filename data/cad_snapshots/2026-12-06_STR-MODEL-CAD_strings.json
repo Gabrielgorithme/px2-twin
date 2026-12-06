@@ -1,0 +1,160 @@
+{
+ "task": "STR-MODEL-CAD",
+ "date": "2026-12-06",
+ "status": "partial (SolidWorks hung in job 15 on PreloadCableM_ext)",
+ "label": "from CAD (cad_read via GG-SolidWorks-MCP); geometry assumed (STR-SIZE sized cords)",
+ "source": "docs/cad/CAD-STR/string_geometry.py + sw_build_strings.resize_string_part; docs/cad/STR-MODEL-CAD.md",
+ "backup": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-06_STR-MODEL-CAD_run2.zip",
+ "backup_check": {
+  "files": 218,
+  "testzip": null,
+  "mtime": "2026-12-06 23:18:46"
+ },
+ "verified_saved_parts": {
+  "LoadPrimaryString_ext": {
+   "saved_by": "STR-MODEL (2026-12-06 06:01:39), re-verified read-only in STR-MODEL-CAD",
+   "part_check": {
+    "clean": true,
+    "bodies": 7,
+    "volume_mm3": 2800.816,
+    "dirty": false,
+    "rebuild_errors": 0
+   },
+   "sketches_read_back_mm": {
+    "Path_EndMinus": {"n": 8, "len_mm": 139.0, "diff_mm": 0.0},
+    "Path_BareMinus": {"n": 1, "len_mm": 75.2503, "diff_mm": 0.0},
+    "Path_Main": {"n": 5, "len_mm": 100.0, "diff_mm": 0.0},
+    "Path_BarePlus": {"n": 1, "len_mm": 75.2503, "diff_mm": 0.0},
+    "Path_EndPlus": {"n": 8, "len_mm": 139.0, "diff_mm": 0.0},
+    "Path_EyePlus": {"n": 3, "len_mm": 36.2444, "diff_mm": 0.0},
+    "Path_EyeMinus": {"n": 3, "len_mm": 36.2444, "diff_mm": 0.0}
+   },
+   "under_defined_sketches": [],
+   "sweep_diameters_mm": {
+    "Cord_EndMinus": 2.673,
+    "Cord_BareMinus": 1.895,
+    "Cord_Main": 2.673,
+    "Cord_BarePlus": 1.895,
+    "Cord_EndPlus": 2.673,
+    "Cord_EyePlus": 2.117,
+    "Cord_EyeMinus": 2.117
+   }
+  },
+  "LoadCableP_ext": {
+   "saved_mtime": "2026-12-06 23:36:06",
+   "saved": {"ok": true, "errors": 0, "warnings": 0, "mtime_changed": true, "dirty": false},
+   "part_check": {
+    "clean": true,
+    "bodies": 3,
+    "volume_mm3": 1212.346,
+    "rebuild_errors": 0
+   },
+   "sketches_read_back_mm": {
+    "Path_Span": {"n": 3, "len_mm": 151.0952, "diff_mm": 0.0},
+    "Path_EyeH1": {"n": 3, "len_mm": 53.245, "diff_mm": 0.0},
+    "Path_EyeKnob": {"n": 3, "len_mm": 55.5957, "diff_mm": 0.0}
+   },
+   "under_defined_sketches": [],
+   "sweep_diameters_mm": {
+    "Cord_Span": [3.0, 2.243],
+    "Cord_EyeH1": [3.0, 2.363],
+    "Cord_EyeKnob": [3.0, 2.957]
+   },
+   "inventory_diff": [
+    "body 0: convex R1.500 faces 3 -> 0",
+    "body 1: convex R1.500 faces 3 -> 0",
+    "body 2: plane faces 2 -> 0",
+    "body 2: convex R1.500 faces 3 -> 0"
+   ]
+  },
+  "LoadCableM_ext": {
+   "saved_mtime": "2026-12-06 23:43:11",
+   "saved": {"ok": true, "errors": 0, "warnings": 0, "mtime_changed": true, "dirty": false},
+   "part_check": {
+    "clean": true,
+    "bodies": 3,
+    "volume_mm3": 1212.18,
+    "rebuild_errors": 0
+   },
+   "sketches_read_back_mm": {
+    "Path_Span": {"n": 3, "len_mm": 151.0532, "diff_mm": 0.0},
+    "Path_EyeH1": {"n": 3, "len_mm": 53.245, "diff_mm": 0.0},
+    "Path_EyeKnob": {"n": 3, "len_mm": 55.5957, "diff_mm": 0.0}
+   },
+   "under_defined_sketches": [],
+   "sweep_diameters_mm": {
+    "Cord_Span": [3.0, 2.243],
+    "Cord_EyeH1": [3.0, 2.363],
+    "Cord_EyeKnob": [3.0, 2.957]
+   },
+   "inventory_diff": [
+    "body 0: convex R1.500 faces 3 -> 0",
+    "body 1: convex R1.500 faces 3 -> 0",
+    "body 2: plane faces 2 -> 0",
+    "body 2: convex R1.500 faces 3 -> 0"
+   ]
+  },
+  "PreloadCableP_ext": {
+   "saved_mtime": "2026-12-06 23:46:07",
+   "saved": {"ok": true, "errors": 0, "warnings": 0, "mtime_changed": true, "dirty": false},
+   "part_check": {
+    "clean": true,
+    "bodies": 3,
+    "volume_mm3": 1204.349,
+    "rebuild_errors": 0
+   },
+   "sketches_read_back_mm": {
+    "Path_Span": {"n": 3, "len_mm": 149.0714, "diff_mm": 0.0},
+    "Path_EyeH1": {"n": 3, "len_mm": 53.245, "diff_mm": 0.0},
+    "Path_EyeKnob": {"n": 3, "len_mm": 55.5957, "diff_mm": 0.0}
+   },
+   "under_defined_sketches": [],
+   "sweep_diameters_mm": {
+    "Cord_Span": [3.0, 2.243],
+    "Cord_EyeH1": [3.0, 2.363],
+    "Cord_EyeKnob": [3.0, 2.957]
+   },
+   "inventory_diff": [
+    "body 0: plane faces 2 -> 0",
+    "body 0: convex R1.500 faces 3 -> 0",
+    "body 1: convex R1.500 faces 3 -> 0",
+    "body 2: convex R1.500 faces 3 -> 0"
+   ]
+  }
+ },
+ "pending_parts": [
+  "PreloadCableM_ext (hung inside resize_string_part in SolidWorks MCP job 15 > 1008 s; untouched on disk, mtime 2026-12-04 13:33:24)",
+  "PreloadPrimaryString_ext (not started; untouched on disk, mtime 2026-12-04 13:32:44)"
+ ],
+ "assemblies_baseline": {
+  "A. Strings.SLDASM": {
+   "edited": false,
+   "configs": ["Load", "Preload"],
+   "Load": {
+    "LoadPrimaryString_ext-1": {"sup": 2, "fixed": true, "t_m": [0.0, 0.0, 0.0]},
+    "LoadCableP_ext-1": {"sup": 2, "fixed": true, "t_m": [0.0, 0.0, 0.0]},
+    "LoadCableM_ext-1": {"sup": 2, "fixed": true, "t_m": [0.0, 0.0, 0.0]}
+   },
+   "Preload": {
+    "PreloadPrimaryString_ext-1": {"sup": 2, "fixed": true, "t_m": [0.231724, 0.0, 0.0]},
+    "PreloadCableP_ext-1": {"sup": 2, "fixed": true, "t_m": [0.231724, 0.0, 0.0]},
+    "PreloadCableM_ext-1": {"sup": 2, "fixed": true, "t_m": [0.231724, 0.0, 0.0]}
+   }
+  },
+  "PX2.SLDASM": {
+   "edited": false,
+   "component_count": 253,
+   "Load": {
+    "whats_wrong": [],
+    "LeftCam-1": {"axle_mm": [-65.0911, 84.9132, 23.4003], "phi_deg": 174.60854},
+    "MirrorLeftCam-1": {"axle_mm": [-65.0911, -85.0132, 23.4003], "phi_deg": -174.60854}
+   },
+   "Preload": {
+    "whats_wrong": [],
+    "LeftCam-1": {"axle_mm": [-70.2127, 123.8092, 22.1794], "phi_deg": -80.56054, "note": "known in-memory config-switch drift of under-defined left A. Cam"},
+    "MirrorLeftCam-1": {"axle_mm": [-70.5063, -125.5361, 23.357], "phi_deg": 81.25861}
+   }
+  }
+ },
+ "step_files_string_or_cable": []
+}
