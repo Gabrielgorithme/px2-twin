@@ -251,6 +251,7 @@ export class FEStressView {
     this.byId = {};
     this.feParts = null;
     this._fePartsSrc = null;
+    this.bound.clear();
     for (const f of cat?.fields || []) {
       (this.byPart[f.part] ||= []).push(f);
       this.byId[f.id] = f;
@@ -296,6 +297,7 @@ export class FEStressView {
     else list.push(summary);
     this.feParts = null;
     this._fePartsSrc = null;
+    this.bound.delete(summary.part);
     const rec = this._buildRecord(meta, u, flags, bases);
     this.data.set(summary.id, rec);
     return rec;

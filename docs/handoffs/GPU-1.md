@@ -25,7 +25,7 @@
 - Browser & GPU driver: headless Microsoft Edge with Vulkan SwiftShader (`ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`, WebGL2).
 - Not verified on: phone hardware or integrated/desktop physical GPU (NVIDIA/Intel/AMD) directly on this branch (desktop RTX 3060 reference numbers are recorded in `docs/fe/twin_gpu/fe_gpu_reference.js`).
 
-### Reference self-test (`docs/fe/twin_gpu/fe_gpu_reference.js` in headless SwiftShader)
+### Reference self-test (`docs/fe/twin_gpu/fe_gpu_reference.js` in headless SwiftShader — `measured`)
 - `webgl2`: `true`, `n`: `2684` vertices (`SliderBody_MidPlateV2#1`)
 - `linear` vertex probe: `max_abs_err = 1.82e-7`, `points_drawn = 2684`, `nc_flag_v5 = 1`, `nc_other = 0`
 - `superposition` vertex probe: `max_abs_err = 5.86e-7`, `u_max_ref = 2.444`, `points_drawn = 2684`
@@ -36,7 +36,7 @@
 - `uploads_over_300_renders`: `bufferData: 0`, `bufferSubData: 0`, `texImage2D: 0`, `texSubImage2D: 0`, `texStorage2D: 0`, `compileShader: 0`
 - `ms_per_render`: `0.061`, `shader_errors_total`: `0`, `errs`: `[]`
 
-### Full `?fecheck=1` verification (headless SwiftShader, `1576x908`)
+### Full `?fecheck=1` verification (headless SwiftShader, `1576x908` — `measured`; MidPlateV2 field values `simulated`)
 - **Vertex probe (`SliderBody_MidPlateV2#1`, `2684` vertices):**
   - Baked (`scale = 1.0`): `points_drawn = 2684 / 2684`, `max_abs_err = 1.192e-7`
   - Live draw (`sample_idx = 29`, `scale = 0.008684`, `ratio_drift`): `points_drawn = 2684 / 2684`, `max_abs_err = 1.192e-7`
@@ -60,7 +60,7 @@
 - **Guards & existing checks:**
   - `past_yield`: peak `u = 1.5 > 1.0`, `not_converged` vertex 0 flag = `1`, `nonlinear_peak_diff = 1.49e-8`, `superposition`: `scale = 1`, `peak_diff = 1.49e-8`, reason `"multi-load field: shown at its baked load (live view not built yet)"`, `stale`: kind `"stale"` keeping effort material, `legend_ok = true`, `mirror_painted = true`, `cam_keeps_effort = true`, `outlines_ok = true`, `console_errors = []`.
 
-### Before and after `paint()` medians (real wall-clock `performance.now()` in headless Edge SwiftShader)
+### Before and after `paint()` medians (real wall-clock `performance.now()` in headless Edge SwiftShader — `measured`)
 
 | Benchmark | Before (CPU colour loop) | After (GPU shaders, batched median) | Target |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@
 | Synthetic set (`20` parts, `114964` verts) | `14.9 ms` (`18.52 ms` mean) | `0.07 ms` (`0.1 ms` unbatched 0.1 ms timer floor) | `< 0.2 ms` total |
 
 ## Decisions
-1. **Decided:** Copy `FE_VERT_PARS`, `FE_VERT_MAIN`, `FE_FRAG_PARS`, `FE_FRAG_MAIN`, `FE_KMAX`, `makeLut`, `feUniforms`, `patchFe`, and `basisTexture` verbatim from `docs/fe/twin_gpu/fe_gpu_reference.js` with zero edits.
+1. **Decided:** Copy `FE_VERT_PARS`, `FE_VERT_MAIN`, `FE_FRAG_PARS`, `FE_FRAG_MAIN`, `FE_KMAX`, `makeLut`, `feUniforms`, `patchFe`, and `basisTexture` verbatim from `docs/fe/twin_gpu/fe_gpu_reference.js` (shader text and math 100% verbatim; two minimal wiring adaptations only: lazy singleton caching `_lut` in `makeLut()` per spec item 2, and a default `R = window.PX2V.S.looks.renderer` parameter on exported `vertexProbe`/`rampProbe` in `fe_check.js`).
    - *Alternatives:* Rewrite or tune the shader text (e.g. changing LUT size or clamping logic) for `fe_stress.js`.
    - *Why:* The reference self-test in SwiftShader verified `1.82e-7` vertex accuracy, `<= 1/255` ramp error (`0/255` banded), `[255, 0, 255]` not-converged colour, zero shader compile errors across `MeshStandardMaterial` and `MeshLambertMaterial`, and zero buffer/texture uploads over 300 renders.
 2. **Decided:** Keep `uToLinearRGB` exported in `fe_stress.js` while removing all `color` buffer writes from `FEStressView`.
