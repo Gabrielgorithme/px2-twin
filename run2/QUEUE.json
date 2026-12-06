@@ -2242,6 +2242,46 @@
     "Options listed with what each would give in seconds, one recommendation, what a follow-up task would touch; nothing built.",
     "No change to the solver, the service, the API or the page; ## Decisions."
    ]
+  },
+  {
+   "id": "FE-BOW",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-CCX",
+    "FE-TEX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tests/test_fe_bow.py",
+   "title": "Bow FE in CalculiX on Winder: Tensioner (real radii, latched / 154 gr shot / dry fire) and LimbClamp (with anti-tipping support check + sharp corner flagged), fields for the twin (Gabriel 12-06)",
+   "spec": "run2/specs/FE-BOW.md; docs/fe/CALCULIX.md; docs/handoffs/TENS-ROOT2.md; docs/handoffs/AS-SIZE-FE.md; docs/handoffs/BAL-04.md; docs/handoffs/DRY-PAST.md; docs/handoffs/FE-CCX.md; docs/handoffs/FE-TEX.md; px2_twin/effort/rows.json",
+   "acceptance": [
+    "Tensioner (docs/fe/inputs/Tensioner.step) and LimbClamp (docs/fe/inputs/LimbClamp.step) solved on Winder (where='winder') with equilibrium within 1 % and two-density convergence (sharp unrounded corners listed under not_converged, never quoted as stresses).",
+    "LimbClamp tests realistic anti-tipping support (split face / limb seat / bolt constraint, labelled assumed) alongside the rigid-pin baseline, reporting max displacement and blind-end bore corner behaviour.",
+    "Spot-by-spot table against px2_twin/effort/rows.json with named allowables; any gap over 15 % explained; no CAD edits.",
+    "Fields for Tensioner#1 and all 4 LimbClamp nodes in data/fe_fields/ (format v1.1 with scaling) registered in data/fe_fields/manifest.json; python -m tools.fe export-all idempotent from cache.",
+    "docs/handoffs/FE-BOW.md with plain summary and ## Decisions; tests/test_fe_bow.py checks committed results without solving."
+   ]
+  },
+  {
+   "id": "FE-COCK",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-CCX",
+    "FE-TEX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tests/test_fe_cock.py",
+   "title": "Cocking & lever FE in CalculiX on Winder: OutPlateV2, PlateSliderV3, SliderSpacer, PlateArm, PlateMidarmV2 at governing cocking loads, compared against effort rows, fields for the twin (Gabriel 12-06)",
+   "spec": "run2/specs/FE-COCK.md; docs/fe/CALCULIX.md; docs/handoffs/CAR-W.md; docs/handoffs/MID-BR.md; docs/handoffs/TWIN-12.md; docs/handoffs/FE-CCX.md; docs/handoffs/FE-TEX.md; px2_twin/effort/rows.json; px2_twin/effort/rows_hand.json",
+   "acceptance": [
+    "OutPlateV2 (docs/fe/inputs/SliderBody_OutPlateV2.step), PlateSliderV3, SliderSpacer, PlateArm (twin closed GLBs or STEP), and PlateMidarmV2 (extracted from PX2_2026-12-05_b.STEP) solved on Winder (where='winder') at carriage_statics governing loads, equilibrium within 1 % and two-density convergence (sharp corners listed in not_converged).",
+    "Mirror symmetry verified where mirrored maps (mirror_y=True) are used; left vs right checked explicitly.",
+    "Spot-by-spot table against px2_twin/effort/rows.json and rows_hand.json with named allowables; any gap over 15 % explained; no CAD edits.",
+    "Fields in data/fe_fields/ (format v1.1 with linear scaling mapped to effort_timeline channels) registered in data/fe_fields/manifest.json; python -m tools.fe export-all idempotent from cache.",
+    "docs/handoffs/FE-COCK.md with plain summary and ## Decisions; tests/test_fe_cock.py checks committed results without solving."
+   ]
   }
  ]
 }
