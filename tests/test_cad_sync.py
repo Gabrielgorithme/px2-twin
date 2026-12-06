@@ -222,6 +222,84 @@ def test_step_part_lands_in_frame_b():
     assert box[1] == pytest.approx(-0.05, abs=2e-3) and box[4] == pytest.approx(47.44, abs=0.01)
     assert box[2] == pytest.approx(12.9, abs=0.01) and box[5] == pytest.approx(23.0, abs=0.01)
     assert vol == pytest.approx(15747.1 / 2, rel=2e-3)
+    import os
+    import subprocess
+    probe = "import os; print(os.environ.get('PATH', '')); print(os.environ.get('PYTHONPATH', '<unset>'))"
+    out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True).stdout
+    path, pypath = out.splitlines()[:2]
+    assert path == os.environ.get("PATH", "")
+    assert pypath == os.environ.get("PYTHONPATH", "<unset>")
+
+
+def test_placed_half_restores_process_env_after_gmsh(monkeypatch):
+    import ctypes
+    import os
+    import subprocess
+    import types
+
+    sys.path.insert(0, str(REPO / "docs" / "tens_root"))
+    import sync_fe
+
+    env0 = dict(os.environ)
+    state = {"initialized": False, "fail_import": False}
+
+    def initialize():
+        state["initialized"] = True
+        if os.name == "nt":
+            setenv = ctypes.windll.kernel32.SetEnvironmentVariableW
+            setenv(ctypes.c_wchar_p("PATH"), ctypes.c_wchar_p(r"C:\nonexistent_gmsh_dir"))
+            setenv(ctypes.c_wchar_p("PYTHONPATH"), ctypes.c_wchar_p(r"C:\fake_gmsh_py"))
+        else:
+            os.putenv("PATH", "/nonexistent_gmsh_dir")
+            os.putenv("PYTHONPATH", "/fake_gmsh_py")
+
+    def finalize():
+        state["initialized"] = False
+
+    def import_shapes(_path):
+        if state["fail_import"]:
+            raise RuntimeError("boom")
+        return [(3, 1)]
+
+    fake = types.ModuleType("gmsh")
+    fake.initialize = initialize
+    fake.isInitialized = lambda: state["initialized"]
+    fake.finalize = finalize
+    fake.option = types.SimpleNamespace(setNumber=lambda *_a: None)
+    fake.model = types.SimpleNamespace(
+        add=lambda *_a: None,
+        getEntities=lambda *_a: [(3, 1)],
+        occ=types.SimpleNamespace(
+            importShapes=import_shapes,
+            rotate=lambda *_a: None,
+            translate=lambda *_a: None,
+            synchronize=lambda: None,
+            getBoundingBox=lambda *_a: (0.0, 0.0, 0.0, 1.0, 2.0, 3.0),
+            addBox=lambda *_a: 2,
+            intersect=lambda *_a: ([(3, 1)], []),
+            getMass=lambda *_a: 6.0,
+        ),
+    )
+    monkeypatch.setitem(sys.modules, "gmsh", fake)
+    probe = "import os; print(os.environ.get('PATH', '')); print(os.environ.get('PYTHONPATH', '<unset>'))"
+    try:
+        box, vol = sync_fe.placed_half("dummy.step")
+        assert box == [0.0, 0.0, 0.0, 1.0, 2.0, 3.0] and vol == 6.0 and not state["initialized"]
+        out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True).stdout
+        path, pypath = out.splitlines()[:2]
+        assert path == os.environ.get("PATH", "")
+        assert pypath == os.environ.get("PYTHONPATH", "<unset>")
+
+        state["fail_import"] = True
+        with pytest.raises(RuntimeError, match="boom"):
+            sync_fe.placed_half("dummy.step")
+        assert not state["initialized"]
+        out2 = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True).stdout
+        path2, pypath2 = out2.splitlines()[:2]
+        assert path2 == os.environ.get("PATH", "")
+        assert pypath2 == os.environ.get("PYTHONPATH", "<unset>")
+    finally:
+        sync_fe._restore_process_env(env0)
 
 
 def test_material_change_of_a_clamped_spacer_leaves_a_todo():

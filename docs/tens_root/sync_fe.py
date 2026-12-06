@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -66,18 +67,48 @@ def cases():
     return out
 
 
+def _restore_process_env(saved: dict) -> None:
+    """Put the OS-level process environment back to `saved` (a copy of os.environ taken before gmsh.initialize).
+
+    On Windows gmsh.initialize rewrites the Win32 process PATH and adds PYTHONPATH behind os.environ's back;
+    later CreateProcess calls (e.g. powershell.exe or git in test_px2ops_identity) then fail with WinError 2.
+    Same workaround as px2_twin/sims/carriage_statics/plate_notch_round.py (commit a5bcb6b9).
+    """
+    if os.name == "nt":
+        import ctypes
+
+        setenv = ctypes.windll.kernel32.SetEnvironmentVariableW
+        for k, v in saved.items():
+            setenv(ctypes.c_wchar_p(k), ctypes.c_wchar_p(v))
+            os.putenv(k, v)
+        for k in ("PYTHONPATH", "PYTHONHOME"):
+            if k not in saved:
+                setenv(ctypes.c_wchar_p(k), ctypes.c_wchar_p(None))
+                if hasattr(os, "unsetenv"):
+                    os.unsetenv(k)
+        return
+    for k, v in saved.items():
+        os.putenv(k, v)
+    for k in ("PYTHONPATH", "PYTHONHOME"):
+        if k not in saved:
+            os.unsetenv(k)
+
+
 def placed_half(step):
     """(bounding box, volume) of the half part placed in frame B, mm (a check of the transform; no mesh)."""
     import gmsh
+    env0 = dict(os.environ)
     gmsh.initialize()
-    gmsh.option.setNumber("General.Terminal", 0)
     try:
+        gmsh.option.setNumber("General.Terminal", 0)
         _place(step)
         ents = gmsh.model.getEntities(3)
         box = gmsh.model.occ.getBoundingBox(3, ents[0][1])
         return [round(v, 4) for v in box], sum(gmsh.model.occ.getMass(3, t) for _, t in ents)
     finally:
-        gmsh.finalize()
+        if gmsh.isInitialized():
+            gmsh.finalize()
+        _restore_process_env(env0)
 
 
 def _place(step):
@@ -103,14 +134,20 @@ def mesh_step(step, h_far=1.6, h_root=0.6, balls=(), h_bear=0.8, knob=None, grad
     """The STEP part, placed in frame B and cut at the mirror plane (B y >= -0.05), meshed with root_fe's size field."""
     import gmsh
     import root_fe
+    env0 = dict(os.environ)
     gmsh.initialize()
-    gmsh.option.setNumber("General.Terminal", 0)
-    cut = _place(step)
-    info_vol = sum(gmsh.model.occ.getMass(3, t) for _, t in cut)
-    out = root_fe._field_generate(h_far, h_root, balls, h_bear, knob, grad)
-    out.info["geometry_path"] = f"step {Path(step).name}"
-    out.info["half_volume_mm3"] = round(info_vol, 3)
-    return out
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        cut = _place(step)
+        info_vol = sum(gmsh.model.occ.getMass(3, t) for _, t in cut)
+        out = root_fe._field_generate(h_far, h_root, balls, h_bear, knob, grad)
+        out.info["geometry_path"] = f"step {Path(step).name}"
+        out.info["half_volume_mm3"] = round(info_vol, 3)
+        return out
+    finally:
+        if gmsh.isInitialized():
+            gmsh.finalize()
+        _restore_process_env(env0)
 
 
 def records(path):
