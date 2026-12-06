@@ -118,7 +118,11 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # needs_sw sessions only: `--settings` for that session (JSON object or string), e.g. an allow-rule for the
             # SolidWorks MCP server, which headless agy otherwise refuses ({"permissions": {"allow": ["mcp(...)"]}}).
             # "" = none: CAD tasks then end on the refused MCP call. Needs Gabriel's OK (AGY_PORT.md section 4).
-            "agy_cli_sw_settings": ""}
+            "agy_cli_sw_settings": "",
+            "sw_auto_restart": False,
+            "sw_exe": r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe",
+            "sw_python": r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe",
+            "sw_start_timeout_s": 240}
 
 
 def now_iso() -> str:
@@ -1507,6 +1511,51 @@ def backup_cad(settings: dict, tid: str) -> tuple[bool, str]:
         return False, repr(exc)
 
 
+def ensure_solidworks(settings: dict) -> tuple[bool, str]:
+    """Ensure SolidWorks is open and answering COM before a needs_sw builder runs.
+
+    Never force-kills SolidWorks when a dialog (#32770) is open.
+    """
+    sw_py = settings.get("sw_python") or r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe"
+    sw_exe = settings.get("sw_exe") or r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe"
+    probe = [sw_py, "-c", "import win32com.client; print(win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber())"]
+    try:
+        p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
+        if p.returncode == 0 and p.stdout.strip():
+            return True, p.stdout.strip()
+    except Exception:
+        pass
+    sw_win = os.path.join(STATE, "sw_windows.ps1")
+    if os.path.isfile(sw_win):
+        try:
+            w = subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", sw_win],
+                               capture_output=True, text=True, timeout=15)
+            if "[#32770]" in (w.stdout or ""):
+                return False, "SolidWorks has a dialog open:\n" + w.stdout.strip()
+        except Exception:
+            pass
+    if not os.path.isfile(sw_exe):
+        return False, f"SolidWorks executable not found: {sw_exe}"
+    say("SolidWorks not answering COM: restarting SLDWORKS.exe...")
+    subprocess.run(["taskkill", "/IM", "SLDWORKS.exe", "/F"], capture_output=True)
+    time.sleep(3)
+    flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    subprocess.Popen([sw_exe], creationflags=flags)
+    deadline = time.time() + float(settings.get("sw_start_timeout_s", 240))
+    while time.time() < deadline:
+        if os.path.exists(STOP_NOW):
+            return False, "Interrupted by STOP_NOW while waiting for SolidWorks"
+        try:
+            p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
+            if p.returncode == 0 and p.stdout.strip():
+                say(f"SolidWorks COM ready (rev {p.stdout.strip()})")
+                return True, p.stdout.strip()
+        except Exception:
+            pass
+        time.sleep(5)
+    return False, "SolidWorks did not register COM within timeout"
+
+
 def protected_touched(settings: dict, branch: str) -> list[str]:
     _, out = git_out(MAIN, "diff", "--name-only", f"main...{branch}")
     prot = tuple(settings["protected_paths"])
@@ -2129,6 +2178,10 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
         if not ok_b:
             return park(st, tid, f"{tid}: CAD backup failed before starting", b_msg, park_from=prev)
         cad_zip = b_msg
+        if settings.get("sw_auto_restart"):
+            ok_sw, sw_msg = ensure_solidworks(settings)
+            if not ok_sw:
+                return park(st, tid, f"{tid}: SolidWorks unavailable", sw_msg, park_from=prev)
     ok, msg = prepare_worktree(wt, ts["branch"], task.get("seed", ""))
     if not ok:
         return park(st, tid, "Worktree error", msg, park_from=prev)
