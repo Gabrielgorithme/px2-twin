@@ -57,6 +57,8 @@ CLI: `python -m tools.fe map case.json --part NODE --load-case NAME --load "TEXT
   contact surfaces to where they can touch (whole-part contact surfaces cost 10× in time). Nonlinear cases are flagged
   "NOT linear": re-run per load, never scale.
 - Report: peak, where, u and margin, the convergence line, the supports and loads you assumed, `simulated`.
+- Meshing failures it catches (one line, then a retry): a body left without elements, a flat element ("near (x, y, z)": a
+  sliver facet of a cut twin part; add `refine=[{"at": that point, "r": 3, "h": 0.3}]`).
 - Memory: meshing stops itself past 2.8 GB (`PX2_FE_MEM_GB`); ccx memory is printed. Cache: `C:\PX2work\fe_cache\<key>`.
 
 ## Winder safety (incident 12-05)

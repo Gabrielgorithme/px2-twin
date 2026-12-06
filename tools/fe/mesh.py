@@ -143,6 +143,9 @@ def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: fl
                     body.append(np.full(len(e), bi))
         if not els:
             raise FEError("bad geometry: gmsh made no tetrahedra (is the solid closed?)")
+        empty = sorted(set(range(len(vols))) - {int(b[0]) for b in body})
+        if empty:   # one body of several can fail silently while the others mesh (FE-CCX, two plates, 12-06)
+            raise FEError(f"bad geometry: gmsh made no tetrahedra in body {empty} (thin web or too fine a local size)")
     finally:
         gmsh.finalize()
     els = np.vstack(els)
@@ -152,6 +155,12 @@ def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: fl
     pos = order[np.searchsorted(tags[order], used)]
     nodes = xyz.reshape(-1, 3)[pos]
     tets = np.searchsorted(used, els)[:, [0, 1, 2, 3, 4, 5, 6, 7, 9, 8]].astype(np.int32)  # gmsh -> C3D10
+    c = nodes[tets[:, :4]]
+    vol = np.einsum("ij,ij->i", c[:, 1] - c[:, 0], np.cross(c[:, 2] - c[:, 0], c[:, 3] - c[:, 0])) / 6.0
+    flat = vol <= 1e-9 * h**3
+    if flat.any():   # a sliver of a faceted twin part (degenerate STL facets): ccx stops on it ("nonpositive jacobian")
+        raise FEError(f"bad geometry: gmsh could not mesh it cleanly: {int(flat.sum())} flat element(s) near "
+                      f"{np.round(c[flat][0].mean(0), 2).tolist()}")
     return finish(nodes, tets, body), h
 
 

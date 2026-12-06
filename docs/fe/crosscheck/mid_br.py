@@ -137,32 +137,35 @@ def run(where="winder"):
 
 OUT_PICK = HERE / "mid_br_pick_results.json"
 OUT_PART = "SliderBody_OutPlateV2#1"
-FRONT_HOLES = [((10.28, 18.0), 1.6), ((9.5, 0.97), 1.6)]
+FRONT_HOLES = [((10.28, 18.0), 1.55), ((9.5, 0.97), 1.55)]   # polygon 1.58-1.62; straight mid-edge nodes on coarse chords lie lower
 
 
-def pick_case(front_y_held: bool, h_peak=None) -> dict:
+def pick_case(front_y_held: bool, drawn: bool = False, h_peak=None) -> dict:
     """MID-BR's pick (merged 12-06, D1): MidPlateV2 in 7075-T6 with the 66.1 groove (untrimmed: the basis of its design
     values), tied to OutPlateV2 (6061-T6) at the two front screws (mean ring displacement, as its 2D tie), rear holes
     of both plates held, governing L1 point string_x -130.14 (140.7 N at E40), share 1.0 on MidPlateV2.
-    front_y_held: the front screw rings also held in y (MID-BR's 3D submodel: front block clamped in the stack)."""
+    front_y_held: the front screw rings also held in y (MID-BR's 3D submodel: front block clamped in the stack).
+    drawn: the groove as MID-BR drew it for CAD (groove_outline.json: sweep + fin trim + R1.1, 68.41 + 2.83 mm2)."""
     from tools import fe
     I = json.loads((INP / "mid_br_inputs.json").read_text(encoding="utf-8"))
     p = I["loads"]["L1 cocking @ -130.14"]
     rear = [fe.cyl([cx, 0, cz], [0, 1, 0], r, tol=0.03) for (cx, cz), r in zip(REAR_HOLES, I["rear_hole_radii"])]
-    fr = lambda body: [fe.cyl([cx, 0, cz], [0, 1, 0], r, tol=0.04, body=body) for (cx, cz), r in FRONT_HOLES]  # noqa: E731
-    groove = str((INP / "groove_66p1_prism.stl").relative_to(REPO)).replace("\\", "/")
+    fr = lambda body: [fe.cyl([cx, 0, cz], [0, 1, 0], r, tol=0.15, body=body, centroid=True) for (cx, cz), r in FRONT_HOLES]  # noqa: E731
+    groove = str((INP / ("groove_drawn_68p41_prism.stl" if drawn else "groove_66p1_prism.stl")).relative_to(REPO)).replace("\\", "/")
     fix = [fe.fix(rear)] + ([fe.fix(fr(0) + fr(1), "y")] if front_y_held else [])
     (x0, x1), (z0, z1) = WINDOW["x"], WINDOW["z"]
     return dict(
-        name="midbr_pick_" + ("fronty" if front_y_held else "tieonly"),
+        name="midbr_pick_" + ("drawn_" if drawn else "") + ("fronty" if front_y_held else "tieonly"),
         geometry={"part": PART, "minus": [groove], "also": [{"part": OUT_PART}]},
         material=["7075-T6", "6061-T6"], allowable=455.0, h=2.5, h_peak=h_peak,
         refine=[dict(at=[-8.0, 5.5, 15.0], r=14.0, h=0.6),
                 dict(at=[p["xF"], 5.5, Z_FLANK[p["flank_front"]]], r=2.5, h=0.5),
                 dict(at=[p["xR"], 5.5, Z_FLANK[p["flank_rear"]]], r=2.5, h=0.5)]
-        + [dict(at=[cx, y, cz], r=2.0, h=0.4) for (cx, cz), _ in FRONT_HOLES for y in (5.5, 11.5)],
+        + [dict(at=[cx, y, cz], r=2.0, h=0.4) for (cx, cz), _ in FRONT_HOLES for y in (5.5, 11.5)]
+        # drawn groove: the boolean leaves sliver facets on the inner face; at (-165.7, 3.5, 23) gmsh made a flat tet
+        + ([dict(at=[-167.0, 3.5, 23.0], r=3.0, h=0.3)] if drawn else []),
         fix=fix,
-        ties=[fe.tie(a, b) for a, b in zip(fr(0), fr(1))],
+        ties=[fe.tie(a, b, "xz" if front_y_held else "xyz") for a, b in zip(fr(0), fr(1))],
         loads=[fe.force(dict(flank(p["xF"], p["flank_front"]), body=0), [p["f_front"][0], 0.0, p["f_front"][1]]),
                fe.force(dict(flank(p["xR"], p["flank_rear"]), body=0), [p["f_rear"][0], 0.0, p["f_rear"][1]])],
         peak_in={"box": [[x0, 3.0, z0], [x1, 8.0, z1]], "body": 0})
@@ -172,8 +175,8 @@ def pick(where="winder"):
     from tools import fe
     res = {"what": pick_case.__doc__, "midbr_3d": {"h 0.40": 95.7, "h 0.30": 113.8, "at h 0.30": [-7.74, 17.74, 4.85],
                                                     "design (x1.3)": 147.9, "2D h0 0.2": 105.0}, "cases": {}}
-    for fy in (True, False):
-        c = pick_case(fy)
+    for drawn, fy in ((False, True), (False, False), (True, True), (True, False)):
+        c = pick_case(fy, drawn)
         r = fe.solve(c, where=where)
         f = r.fields()
         X, vm, body = f["nodes"], f["vm"], None
@@ -188,6 +191,51 @@ def pick(where="winder"):
                      "screws a mean-displacement tie; front y held or not)"}
     OUT_PICK.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps({k: (v["peak_vm_MPa"], v["at_B"], v["peaks_by_pass"]) for k, v in res["cases"].items()}, indent=1))
+
+
+def away():
+    """Peak von Mises in the bridge window at distances >= d from the (singular) peak point, finest pass."""
+    from tools import fe
+    res = json.loads(OUT_PICK.read_text(encoding="utf-8"))
+    (x0, x1), (z0, z1) = WINDOW["x"], WINDOW["z"]
+    for name, v in res["cases"].items():
+        f = fe.load(v["key"]).fields()
+        X, vm = f["nodes"], f["vm"]
+        w = (X[:, 0] >= x0) & (X[:, 0] <= x1) & (X[:, 2] >= z0) & (X[:, 2] <= z1) & (X[:, 1] > 3.0) & (X[:, 1] < 8.0)
+        dist = np.linalg.norm(X - np.array(v["at_B"]), axis=1)
+        v["vm_beyond_mm"] = {}
+        for d in (0.1, 0.2, 0.5, 1.0, 2.0):
+            k = w & (dist >= d)
+            i = np.nonzero(k)[0][np.argmax(vm[k])]
+            v["vm_beyond_mm"][str(d)] = [round(float(vm[i]), 1), [round(float(t), 2) for t in X[i]]]
+    OUT_PICK.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    print(json.dumps({k: v["vm_beyond_mm"] for k, v in res["cases"].items()}, indent=1))
+
+
+def edge_check(where="winder"):
+    """Drawn groove, tie only: the groove floor's sharp edge away from the reported peak, refined by hand at two
+    densities (the tool's convergence passes only refine at the peak)."""
+    from tools import fe
+    res = json.loads(OUT_PICK.read_text(encoding="utf-8"))
+    spots = [[-11.08, 6.2, 19.1], [-4.47, 6.2, 15.86]]
+    out = {}
+    for hh in (0.15, 0.075):
+        c = pick_case(False, True)
+        c["name"] += f"_edge{int(hh * 1000)}"
+        c["converge"] = False
+        c["refine"] = c["refine"] + [dict(at=s_, r=1.0, h=hh) for s_ in spots]
+        r = fe.solve(c, where=where, quiet=True)
+        f = r.fields()
+        X, vm = f["nodes"], f["vm"]
+        out[str(hh)] = {}
+        for s_ in spots:
+            k = np.linalg.norm(X - np.array(s_), axis=1) < 1.0
+            i = np.nonzero(k)[0][np.argmax(vm[k])]
+            out[str(hh)][str(s_)] = [round(float(vm[i]), 1), [round(float(t), 2) for t in X[i]]]
+        out[str(hh)]["peak"] = [round(r["peak_vm"], 1), [round(t, 2) for t in r["peak_at"]]]
+    res["groove_edge_check"] = out
+    OUT_PICK.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    print(json.dumps(out, indent=1))
 
 
 def export(where="winder"):
@@ -206,5 +254,5 @@ def export(where="winder"):
 
 if __name__ == "__main__":
     {"extract": extract, "run": lambda: run(sys.argv[2] if len(sys.argv) > 2 else "winder"),
-     "pick": lambda: pick(sys.argv[2] if len(sys.argv) > 2 else "winder"),
+     "pick": lambda: pick(sys.argv[2] if len(sys.argv) > 2 else "winder"), "away": away, "edge": edge_check,
      "export": lambda: export(sys.argv[2] if len(sys.argv) > 2 else "winder")}[sys.argv[1]]()
