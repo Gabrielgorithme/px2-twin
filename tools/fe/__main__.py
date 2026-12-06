@@ -26,7 +26,8 @@ def load_case(spec: str) -> dict:
             raise FEError(f"case file not found: {p}")
         return json.loads(p.read_text(encoding="utf-8"))
     if ":" in spec:
-        return py_callable(spec)()
+        c = py_callable(spec)()
+        return c[0] if isinstance(c, tuple) else c     # tools.fe.cases return (case, closed form)
     raise FEError(f"CASE must be a .json file or module:function, not '{spec}'")
 
 

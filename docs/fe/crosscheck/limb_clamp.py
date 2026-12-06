@@ -68,7 +68,9 @@ def case(h_wall=0.6) -> dict:
         fix=[fe.fix({"plane": ["z", Z_PIN[0]], "body": 1}), fe.fix({"plane": ["z", Z_PIN[1]], "body": 1}),
              fe.fix({"ball": [19.5, -7.5, -17.0, 0.8], "body": 0}, "z"), fe.fix({"ball": [10.0, 0.0, 22.58, 0.8], "body": 0}, "x")],
         loads=[fe.force(exit_, [0, -Re * F, 0]), fe.force(far_t, [0, -Rf * F, 0]), fe.force(floor, [-n * F, 0, 0])],
-        contacts=[fe.contact(bore, pin_s, mu=0.0)],
+        # one increment (frictionless, linear elastic: the path does not matter); penalty 5 x E (penetration ~1 um at
+        # 300 MPa); with 20 x E and 4 increments ccx chattered (4 <-> 115 000 contact elements per iteration)
+        contacts=[fe.contact(bore, pin_s, mu=0.0, k=5 * 71700.0)], first_inc=1.0,
         peak_in={"box": [[4.0, -5.6, -9.0], [20.0, -2.5, 14.8]]}, allowable=[503.0, 1300.0], clamp_skip=0.0)
 
 
