@@ -2131,7 +2131,7 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "PERF-1"
+    "PERF-3"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_twin11.py px2_twin/web/3d/test_viewer3d.py",
    "title": "Twin speed: force arrows, labels and static overlays reused instead of rebuilt on every step",
@@ -2150,7 +2150,7 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "PERF-2"
+    "PERF-1"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_twin11.py px2_twin/web/3d/ws_v/a/test_va_edge.py",
    "title": "Twin speed: shadow pass only when something moved, small parts cast no shadow, drawing-buffer copy only for checks, stills and recording",
@@ -2189,7 +2189,7 @@
    "needs_sw": false,
    "deps": [
     "PERF-3",
-    "GPU-3"
+    "FE-DMESH"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py",
    "title": "Twin speed: one regression gate on counters, and real frame rates measured on the PC's graphics card and (one link, one tap) on the phone",
