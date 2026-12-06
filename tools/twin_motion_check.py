@@ -28,6 +28,9 @@ Threshold (stated, TWIN-SMOOTH)
 How to use
     python -m tools.twin_motion_check                       # p2_pick, 250 gr, EA 300 (the viewer's default shot)
     python -m tools.twin_motion_check --dry-fire
+    python -m tools.twin_motion_check --no-smooth           # the raw answer (``"smooth": false``), the "before" state
+    ``--smooth`` (default on) asks the in-process answer with ``"smooth": true``, as the 3D viewer does (cycle.js
+    TWIN_SMOOTH); ``--no-smooth`` checks the answer without TWIN-SMOOTH's display blends. Ignored with ``--payload``.
     python -m tools.twin_motion_check --payload answer.json --out audit_out/twin_motion/x.json
     About 10 lines are printed (jumps by stage boundary, worst ones, bolt presence, marked blend windows); the full
     per-step table (every item, every step: step mm, neighbours, speed ratio, boundary, snap, blend window) goes to
@@ -279,7 +282,8 @@ def _payload(args: argparse.Namespace) -> dict:
     sv = TwinService()
     sv.warm(args.build)
     body = sv.timeline(args.build, bolt_gr=None if args.dry_fire else args.bolt_gr, dry_fire=args.dry_fire,
-                       ea_kN=args.ea_kN, n=241, include_shapes=True, ringdown=True)
+                       ea_kN=args.ea_kN, n=241, include_shapes=True, ringdown=True,
+                       smooth=args.smooth)
     return json.loads(body)
 
 
@@ -290,6 +294,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bolt-gr", type=float, default=250.0)
     ap.add_argument("--ea-kN", type=float, default=300.0)
     ap.add_argument("--dry-fire", action="store_true")
+    ap.add_argument("--smooth", action=argparse.BooleanOptionalAction, default=True,
+                    help="ask the answer with smooth: true, as the viewer does (default on; --no-smooth = raw answer)")
     ap.add_argument("--mesh", default=None)
     ap.add_argument("--out", default=None)
     ap.add_argument("--save-payload", default=None, help="also write the answer checked to this file")

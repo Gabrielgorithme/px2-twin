@@ -173,7 +173,7 @@ drawn blended over one sample (0.08 s at 1x).
 6. **Bolt after it leaves: the ring-down run's own `bolt_x_B`** (shot_dynamics: the free bolt keeps the model's rail
    friction, 41.22 -> 40.89 m/s over 137 ms), at the nock's z, no gravity or drag added. Gravity would drop it 2.9 mm
    by 1 m from the crossbow (24 ms), invisible on the view; adding it would be motion no sim computes. It is drawn to
-   the end of the after-shot (x 6.9 m at 145 ms); "follow the bolt" (opt-in camera) will follow it that far.
+   the end of the after-shot (x 6.9 m at t = 177 ms after release, `time_s` of the last ring-down sample); "follow the bolt" (opt-in camera) will follow it that far.
 7. **Ring-down sampled from the sim's own samples, thinned to 1 mm** (straight line between kept samples within 1 mm of
    every native sample on nock x/z, beta, cam and tip angle x 40 mm). Alternatives: more uniform samples (n up, every
    payload bigger) or a larger u share for the ring-down (moves the u of every sample before it, breaks TWIN-RING's
@@ -183,3 +183,9 @@ drawn blended over one sample (0.08 s at 1x).
    (a turning point between two samples makes the neighbouring step slow) though the drawing follows the sim within
    1 mm there; two each side does not, and still finds an isolated step (tested). The verdict at stage changes does not
    move between 0.25 and 1 mm or between 2x and 3x (section 2).
+9. **Merge failure on `test_effort_selftest_p2_pick_strbal` = the headless-Edge load flake, no code changed for it.**
+   It failed once in the single-shard merge suite (7228 s, loaded PC) with "self-test did not run". After merging main
+   (CAD-CARW) into this branch, `python -m pytest px2_twin/web/3d/test_effort.py -q -rA` from PowerShell: 6 passed
+   (both browser self-tests, p2_pick_strbal and p2_pick) in 116 s; an earlier run of the two self-tests alone: 2 passed
+   in 295 s. Audit notes handled: `tools/twin_motion_check.py --smooth` (default on, `--no-smooth` = raw answer) and the
+   after-shot end time corrected to 177 ms after release (was mislabelled 145 ms).
