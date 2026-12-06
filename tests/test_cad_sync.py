@@ -234,3 +234,31 @@ def test_material_change_of_a_clamped_spacer_leaves_a_todo():
     pla = {"LimbClampSpacer": dict(copy.deepcopy(sp), material="PLA black (3D printed)", mass_g=0.779)}
     assert not C.material_changed(dict(parts=same), ref, REG, "LimbClampSpacer")
     assert C.material_changed(dict(parts=pla), ref, REG, "LimbClampSpacer")
+
+
+def test_part_box_uses_exact_extreme_points_not_the_loose_body_box():
+    """2026-12-05: IBody2.GetBodyBox read SliderBody_MidPlateV2 inside PX2 as x -60..60 (a false 'plate moved'
+    refusal); the box comes from GetExtremePoint, GetBodyBox only when that fails."""
+    from tools import cad_sync_sw as S
+
+    class Body:
+        def __init__(self, lo, hi, extreme=True):
+            self.lo, self.hi, self.extreme = lo, hi, extreme
+
+        def GetExtremePoint(self, x, y, z):
+            if not self.extreme:
+                raise RuntimeError
+            d = (x, y, z)
+            return (True,) + tuple((self.hi if d[i] > 0 else self.lo)[i] if d[i] else 0.0 for i in range(3))
+
+        def GetBodyBox(self):
+            return [-0.06, -0.0926, -0.06, 0.06, 0.25, 0.06]
+
+    orig = S._bodies
+    try:
+        S._bodies = lambda doc: [Body((-0.023, -0.0298, 0.0), (0.0106, 0.2499, 0.004))]
+        assert S._box(None) == [[-23.0, -29.8, 0.0], [10.6, 249.9, 4.0]]
+        S._bodies = lambda doc: [Body((0, 0, 0), (0, 0, 0), extreme=False)]
+        assert S._box(None) == [[-60.0, -92.6, -60.0], [60.0, 250.0, 60.0]]
+    finally:
+        S._bodies = orig

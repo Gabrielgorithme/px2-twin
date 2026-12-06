@@ -217,16 +217,28 @@ def _cylinders(doc, r_min_mm: float = 0.9, span_min_deg: float = 170.0) -> list[
 
 
 def _box(doc) -> list[list[float]] | None:
-    """Union of the solid bodies' boxes, part frame, mm (IBody2.GetBodyBox: tight on native and imported bodies alike;
-    IPartDoc.GetPartBox is loose on imported B-spline faces)."""
+    """Union of the solid bodies' extents, part frame, mm, from IBody2.GetExtremePoint along +-x, +-y, +-z (exact).
+    IBody2.GetBodyBox is not: on 2026-12-05 it read SliderBody_MidPlateV2 inside PX2 as x -60..60, y from -92.6
+    (the part is x -23..10.6, y -29.8..249.9, volume unchanged), and IPartDoc.GetPartBox is loose on imported B-spline
+    faces. GetBodyBox stays the fallback when GetExtremePoint fails."""
     lo, hi = [math.inf] * 3, [-math.inf] * 3
     for b in _bodies(doc):
-        try:
-            bb = b.GetBodyBox()
-        except Exception:  # noqa: BLE001
-            continue
         for i in range(3):
-            lo[i], hi[i] = min(lo[i], bb[i] * 1e3), max(hi[i], bb[3 + i] * 1e3)
+            for s in (-1, 1):
+                d = [0, 0, 0]
+                d[i] = s
+                try:
+                    ok, *pt = b.GetExtremePoint(*d)
+                except Exception:  # noqa: BLE001
+                    ok = False
+                if not ok:
+                    try:
+                        bb = b.GetBodyBox()
+                        pt = bb[0:3] if s < 0 else bb[3:6]
+                    except Exception:  # noqa: BLE001
+                        continue
+                v = pt[i] * 1e3
+                lo[i], hi[i] = min(lo[i], v), max(hi[i], v)
     if lo[0] == math.inf:
         return None
     return [[round(v, 4) for v in lo], [round(v, 4) for v in hi]]
