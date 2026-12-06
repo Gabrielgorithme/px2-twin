@@ -42,7 +42,11 @@ the real geometry must say whether these margins are real.
    groove fillets, mass and inertia that feed the shot), then the smallest change that passes with each function kept
    (numbers before/after), as DRY-PAST §5 did, checked by FE. Gabriel decides the dry-fire resize.
 6. Write fields for the twin: `map_to_twin` per case, both cams (the mirror by reflection, checked), field contract
-   v1.1 (`not_converged`, `case_group`, `allowable_name`).
+   v1.1 (`not_converged`, `case_group`, `allowable_name`, `"scaling"`), and register all cam fields in
+   `data/fe_fields/manifest.json` so `python -m tools.fe export-all` rebuilds them cleanly from the FE cache. Linear
+   elastic cases populate `"scaling"` (`"mode": "linear"` with governing load channel & `ratio_check`, or
+   `"mode": "superposition"` unit-load `Tp`/`Ts` basis if `Ts/Tp` shifts >15% across bolt weights/phases); plastic
+   dry-fire cases use `"mode": "none"`.
 
 ### Time and memory
 ≤ 3 GB per script, FE on Winder (`where="winder"`), linear cases solved once and scaled only if flagged linear;
@@ -52,8 +56,9 @@ session; the cache makes reruns free.
 ### Output
 `docs/handoffs/FE-CAM.md`: plain summary for Gabriel (does the cam yield in a normal shot? in a dry fire?), the
 comparison table, ## Decisions. Scripts and results in `docs/fe/cam/`. Fields in `data/fe_fields/LeftCam/` and
-`MirrorLeftCam/`. New `tests/test_fe_cam.py`: checks the committed results (no solve): every reported peak converged
-or listed as not converging, equilibrium within 1 %, labels, field `glb_sha256` = the loaded mesh set.
+`MirrorLeftCam/`, registered in `data/fe_fields/manifest.json`. New `tests/test_fe_cam.py`: checks the committed
+results (no solve): every reported peak converged or listed as not converging, equilibrium within 1 %, labels, field
+`glb_sha256` = the loaded mesh set.
 
 ## Shared field contract
 `tools/fe.map_to_twin` writes `data/fe_fields/<part>/<case>.json` + `.vm.f16` + `.u.f16` (one value per GLB vertex, GLB
@@ -65,5 +70,8 @@ primitive order, frame B, `glb_sha256`, `governing_peak`, `allowable_MPa`, label
 - `"case_group"`: `"latched" | "shot_peak" | "dry_fire"` so the viewer can pick the case for the twin's phase.
 - `"allowable_name"`: e.g. `"7075-T6 Sy 503 MPa (rows.json)"`. The allowable is the one the effort rows use for that
   part (`px2_twin/effort/rows.json`, `rows_hand.json`), named.
-- Fields belong to one mesh set (`px2_2026-12-04` today). When TWIN-EXP2 re-exports, `map_to_twin` is re-run from the
-  FE cache; a field whose `glb_sha256` no longer matches is shown as stale, never painted on the wrong vertices.
+- `"scaling"`: `"linear"` (`channel`, `ref_load_N`, `ratio_check`, `valid_u_max`), `"superposition"` (unit-load basis),
+  or `"none"` (nonlinear contact/plastic — never scaled in the twin).
+- Repeatable export: register every study in `data/fe_fields/manifest.json` so `python -m tools.fe export-all` rebuilds
+  all fields from the FE cache in seconds whenever `TWIN-EXP2` / `CAD-SYNC` updates meshes; a field whose `glb_sha256`
+  no longer matches is shown as stale, never painted on the wrong vertices.

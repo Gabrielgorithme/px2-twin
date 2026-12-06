@@ -36,8 +36,10 @@ contact on the real radii has never been done.
    release block as aluminium; they are hardened steel: use steel and say so.
 6. Any failing spot: no CAD change; list the latch's functions first (hold 600 N, release at a 15-45 N pull, safety,
    stops, the frozen nut's interfaces), then the smallest change on the **other** parts with numbers before/after.
-7. Fields for the twin (format v1.1): nut, sear, the three pins, both trigger halves, release block, per load case
-   (`case_group` `latched`).
+7. Fields for the twin (format v1.1, registered in `data/fe_fields/manifest.json` so `python -m tools.fe export-all`
+   rebuilds them cleanly): nut, sear, the three pins, both trigger halves, release block, per load case
+   (`case_group` `latched`). Contact sub-models use `"scaling": {"mode": "none", ...}` (never scaled); linear elastic
+   sub-models use `"scaling": {"mode": "linear", ...}` on the governing nut/sear load channel.
 
 ### Time and memory
 As FE-CAM: ≤ 3 GB per script, Winder, contact cases re-run per load (never scaled), handoff after the first
@@ -45,9 +47,9 @@ sub-model, at most about 12 solves per session.
 
 ### Output
 `docs/handoffs/FE-TRIG.md` (plain summary: does the latch hold 600 N with margin on the real 3D parts?), the table,
-## Decisions; scripts and results in `docs/fe/trig/`; fields in `data/fe_fields/<part>/`; new `tests/test_fe_trig.py`
-checks the committed results without solving (convergence or not-converging list, equilibrium, the nut STEP's SHA
-equals the ordered file's).
+## Decisions; scripts and results in `docs/fe/trig/`; fields in `data/fe_fields/<part>/` registered in
+`data/fe_fields/manifest.json`; new `tests/test_fe_trig.py` checks the committed results without solving (convergence or
+not-converging list, equilibrium, the nut STEP's SHA equals the ordered file's).
 
 ## Shared field contract
 `tools/fe.map_to_twin` writes `data/fe_fields/<part>/<case>.json` + `.vm.f16` + `.u.f16` (one value per GLB vertex, GLB
@@ -59,5 +61,8 @@ primitive order, frame B, `glb_sha256`, `governing_peak`, `allowable_MPa`, label
 - `"case_group"`: `"latched" | "shot_peak" | "dry_fire"` so the viewer can pick the case for the twin's phase.
 - `"allowable_name"`: e.g. `"7075-T6 Sy 503 MPa (rows.json)"`. The allowable is the one the effort rows use for that
   part (`px2_twin/effort/rows.json`, `rows_hand.json`), named.
-- Fields belong to one mesh set (`px2_2026-12-04` today). When TWIN-EXP2 re-exports, `map_to_twin` is re-run from the
-  FE cache; a field whose `glb_sha256` no longer matches is shown as stale, never painted on the wrong vertices.
+- `"scaling"`: `"linear"` (`channel`, `ref_load_N`, `ratio_check`, `valid_u_max`), `"superposition"` (unit-load basis),
+  or `"none"` (nonlinear contact/plastic — never scaled in the twin).
+- Repeatable export: register every study in `data/fe_fields/manifest.json` so `python -m tools.fe export-all` rebuilds
+  all fields from the FE cache in seconds whenever `TWIN-EXP2` / `CAD-SYNC` updates meshes; a field whose `glb_sha256`
+  no longer matches is shown as stale, never painted on the wrong vertices.
