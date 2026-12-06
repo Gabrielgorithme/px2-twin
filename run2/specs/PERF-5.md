@@ -10,7 +10,9 @@ browser draws in software on a busy PC, so its times cannot be a gate; counters 
 
 ### Work
 1. Join the synthetic set of `ws_v/a/fe_check.js` (GPU-1) to the harness as scenario D of `ws_v/a/perf_check.js`
-   (import the generator, do not copy it).
+   (import the generator, do not copy it). Scenario E is Gabriel's goal, "about 15 FE parts live":
+   `scaleTest15` of `fe_check.js` (FE-DMESH) with the real FE materials, 15 parts of 40,000 vertices, 12
+   single-load and 3 multi-load, three load cases each (plan section 9 has the coordinator's numbers for it).
 2. `test_perf.py`, the gate. Hard limits, all counters, read from one headless run:
    - one "frame" hook run per `setU`;
    - zero GL uploads attributable to FE per sample (FE on against FE off, same sweep), scenarios C and D;
@@ -18,6 +20,8 @@ browser draws in software on a busy PC, so its times cannot be a gate; counters 
    - zero mutation records in the hidden panels; at most three per step in the contour legend;
    - zero shadow-map renders while orbiting a still sample;
    - at most 4 FE shader programs; no program compiled after warm-up;
+   - scenario E: zero uploads and zero compiles in the steady frames, load-case switches included;
+   - zero requests to `/api/fe_fields/scale` when a setting changes (FE-LIVE);
    - draw calls per frame at most the value recorded now plus 5 %.
    Same-run ratios (median of 30 after warm-up): FE on at most 1.15 x FE off; scenario D at most 1.3 x scenario C.
    Absolute times are written to the report, never asserted.
@@ -33,7 +37,9 @@ browser draws in software on a busy PC, so its times cannot be a gate; counters 
      name, the detail level in use. A "Copy" button puts the JSON on the clipboard. This is how the phone gets
      measured: Gabriel opens one link and taps one button.
 4. Run `perf_real.py` once on the PC and put the table in the handoff, against the plan's targets (section 7):
-   95th-percentile frame time at most 16.7 ms on the desktop graphics card in scenario D.
+   95th-percentile frame time at most 16.7 ms on the desktop graphics card in scenarios D and E. Report also the
+   time from changing to a setting seen before until the new picture is drawn (six tries, median), next to the
+   coordinator's "before" of about 800 ms.
 
 ### Do not
 - Assert a time in milliseconds anywhere in the suite.

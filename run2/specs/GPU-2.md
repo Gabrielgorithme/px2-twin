@@ -30,16 +30,19 @@ Copy them.
 3. Additive field metadata written by the exporter: `"tensor_order": ["xx","yy","zz","xy","yz","zx"]`,
    `"tensor_units": "MPa"`. Export self-check: von Mises of the reference combination of the exported tensors
    equals the exported `vm` within 0.5 % at every vertex (catches a wrong grouping or a missed mirror).
-4. The catalogue lists each basis file's URL. A compact scale answer when the request says `"compact": true`: per
-   field `scale[]`, `weights[][]`, `status_code[]`, `u_peak_live[]`, `live_load_N[]` and one table
-   `status_texts` shared by all fields. The old answer stays the default.
+4. The catalogue lists each basis file's URL (with FE-LIVE's `?k=`). The compact answer is no longer this task's:
+   FE-LIVE put the scales inside the shot answer as a lossless transpose of what `evaluate_field_scale` returns,
+   computed once per setting. So the true peak of step 1 reaches the page with no further change; check it does
+   (`weights` arrives as a column, `u_peak_live` is the new number).
+   Call `peak_u` **once per field with the weight rows of all samples** (one call: about 80 ms for 241 samples x
+   50,000 vertices), not once per sample; `compute_fe_scales` prepares it and hands each sample its number.
 
 ### Work, viewer (`fe_stress.js`, `ws_v/a/fe_check.js`)
 5. On arrival of a superposition field: fetch the basis files, pack the raw half-float bits with `basisTexture`
    (see the comment in the reference on copying bits instead of converting), keep the decoded tensors of up to 256
    evenly spaced vertices for the outline contrast and the tests.
 6. `paint()`: mode 2 as in plan appendix A.3; remove GPU-1's guard. "Baked (1.0x)" still uses mode 1 and `.u.f16`.
-7. Use the compact answer (`loadScales` asks for it; keep reading the old form if the server sends it).
+7. (Done by FE-LIVE: the page already reads the scales from the shot answer. Nothing to do here.)
 
 ### Do not
 - Compute a stress, a peak or a status in page code. The page shows `u_peak_live` and the status the server sent.
@@ -54,8 +57,8 @@ Copy them.
   with a zero weight.
 - A changed ratio changes the picture: two probe vertices whose order of `u` swaps between two weight sets.
 - No upload per sample (GL counters), at most 4 FE shader programs in total.
-- Compact answer: same numbers as the old form for every field and sample (test), and its size for the synthetic
-  30-field case reported.
+- The `fe_scales` block of the shot answer expands to the same numbers as the old endpoint for a multi-load field
+  (extend `tests/test_fe_live.py`); a second request of the same setting calls `peak_u` zero times (counted).
 - `test_fe_tex.py` and `px2_twin/twin/test_effort_timeline.py` pass.
 
 ### Output

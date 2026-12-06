@@ -265,10 +265,14 @@ Order and parallelism (files chosen so parallel tasks do not touch the same file
 ```
 viewer line (viewer.js, looks.js, effort.js, workstation.js, overlays.js, polish.js, server.py):
   PERF-W2D -> PERF-0 -> PERF-1 -> PERF-2 -> PERF-3   (-> PERF-4 only on measured need, not queued)
-FE line (fe_stress.js, fe_check.js, test_fe_tex.py, fe_fields.py, tools/fe/twin.py):
-  GPU-1 -> FE-DMESH -> GPU-2 -> GPU-3
+FE line (fe_stress.js, fe_check.js, test_fe_tex.py, fe_fields.py, service.py, cycle.js, tools/fe/twin.py):
+  GPU-1 -> FE-LIVE -> FE-DMESH -> GPU-2 -> GPU-3
 last: PERF-5 (after PERF-3 and GPU-3)
+beside both, measure only: SOLVE-PROF
 ```
+
+FE-LIVE (added 12-06 evening, section 9) puts the FE scales inside the shot answer and sends an answer seen before
+as kept bytes. It edits one line of `viewer.js` (line 1332), the only crossing between the two lines.
 
 The two lines run side by side: one task of each line at a time, never two tasks of the same line. FE-DMESH comes
 before GPU-2 because every FE part needs a true picture now, while multi-load fields do not exist yet (GPU-1's guard
@@ -506,12 +510,50 @@ SwiftShader on a busy PC, the suite already times out under load).
 | Frame time, playback, desktop GPU, synthetic 20 parts | unknown | p95 <= 16.7 ms (60 fps) | reported (PERF-5) |
 | Frame time, playback, integrated GPU and phone | unknown | p95 <= 33 ms (30 fps) | reported (PERF-5) |
 | FE on vs off, same headless run | unknown | <= 1.15 x | ratio gate |
+| 15 FE parts, 40,000 vertices each: cost of a sample change | 53.6 ms + 7.2 MB re-sent (measured, today's method) | 0 uploads, frame <= 5 ms on the desktop card (measured: about 2 ms) | hard (uploads), reported (ms) |
+| Setting seen before: wait until the page has shot answer and FE scales | about 800 ms (525 + 71 + 207, measured) | one request, at least 3 x faster in the same run | ratio gate (FE-LIVE) |
+| Setting never solved | 9 to 10 s (measured, busy PC) | not in this plan: SOLVE-PROF measures and proposes | none yet |
 
 ## 8. Choices left open
 
 1. **Legend-true colours** (GPU-3 c): a look decision for Gabriel, default unchanged.
 2. **PERF-4** is queued only on evidence.
 3. **Phone detail level** for FE parts (`lite` proposed): to be confirmed by the phone numbers of PERF-5.
+
+## 9. Fifteen FE parts shown live (Gabriel's goal, 12-06 evening): the budget, measured
+
+Gabriel: "The goal is to have like 15 FEA parts displaying live." The coordinator ran the design at that size on
+the live page (RTX 3060 Laptop, 1920 x 1080, 4x MSAA, two FE workers busy). 15 parts on FE surfaces are 600,000
+vertices and 1.19 million triangles, with three load cases each.
+
+**Drawing is solved by the design as it stands.**
+
+| Quantity | Today's method on the same parts | The plan's method |
+|---|---|---|
+| Cost of a sample change | 53.6 ms on the CPU + 7.2 MB re-sent (single-load only) | one number per part: below the timer's resolution, 0 bytes |
+| One frame, 15 parts (12 single-load, 3 multi-load) | n/a | 1.7 to 2.5 ms median, 3.3 to 4.9 ms 95th percentile |
+| One frame, all 15 multi-load with 8 bases | n/a | 3.2 ms |
+| One frame, 30 parts | n/a | 2.1 to 2.8 ms |
+| One frame, 15 parts at `lite` (10,000 vertices) | n/a | 1.3 to 2.0 ms |
+| Shadow-style depth pass, 15 fine parts | n/a | 0.9 ms |
+| Changing load case (latched to shot) | n/a | 0 uploads after the first visit; first visit 80 kB per part once |
+| Graphics memory | 14 MB + 7 MB of colours | 22 MB with three cases per part |
+
+**What the size exposed, and where each is fixed.**
+
+| Finding (measured) | Fix | Task |
+|---|---|---|
+| A setting seen before takes about 800 ms to arrive: the server compresses 9.9 MB again at every request (400 ms), parses its own answer again for the FE scales (135 ms), in two requests | scales inside the shot answer, computed once; the answer kept compressed | FE-LIVE |
+| FE scale answer for 15 fields: 914 kB | lossless transpose: 140 kB, 19 kB on the wire | FE-LIVE |
+| Three load cases per part would mean three copies of each mesh (1 MB each) and a geometry swap at every phase change | mesh files named by content and shared; a case is one 80 kB value array; the switch is an attribute swap | FE-DMESH |
+| A click would test 1.19 million triangles: 26 to 39 ms | pick on the CAD mesh: 1 to 2 ms, same hit point | FE-DMESH |
+| 15 parts are about 90 files asked for again at every reload; 23 MB at `full` | content keys in the URLs (never asked twice); 16-bit triangles (halves them); `lite` downloads a prefix | FE-LIVE, FE-DMESH |
+| A never-solved setting takes 9 to 10 s in the solver | not known yet where the time goes | SOLVE-PROF (measure only) |
+
+Not measured: an integrated graphics chip and the phone (PERF-5's "Measure" button), and the real FE shader on
+15 real fields (they do not exist yet: the 15-part test uses generated fields).
+
+Code written and run for this section: `docs/fe/twin_gpu/fe_live_reference.py` and `fe_live_reference.js`.
 
 ---
 
