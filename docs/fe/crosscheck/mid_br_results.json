@@ -1,0 +1,308 @@
+{
+ "what": "    python docs/fe/crosscheck/mid_br.py extract   # MID-BR's load point, hole radii, groove prism -> inputs/ (once)\n    python docs/fe/crosscheck/mid_br.py run       # tools/fe on Winder -> mid_br_results.json",
+ "two_d_reference": {
+  "as drawn | Mid alone, front free (bound) | h0 0.35": {
+   "bridge_vm": 104.89,
+   "at": [
+    -0.32,
+    12.06
+   ],
+   "string_x_B": -138.64
+  },
+  "groove 66.1 | Mid alone, front free (bound) | h0 0.35": {
+   "bridge_vm": 264.17,
+   "at": [
+    1.24,
+    13.16
+   ],
+   "string_x_B": -138.64
+  },
+  "as drawn | Mid + OutPlateV2 tied at the front screws | h0 0.35": {
+   "bridge_vm": 37.42,
+   "at": [
+    -3.09,
+    14.85
+   ],
+   "string_x_B": -138.64
+  },
+  "groove 66.1 | Mid + OutPlateV2 tied at the front screws | h0 0.35": {
+   "bridge_vm": 90.27,
+   "at": [
+    -7.78,
+    17.71
+   ],
+   "string_x_B": -138.64
+  },
+  "as drawn | Mid alone, front free (bound) | h0 0.2": {
+   "bridge_vm": 107.61,
+   "at": [
+    -0.39,
+    12.15
+   ],
+   "string_x_B": -138.64
+  },
+  "groove 66.1 | Mid alone, front free (bound) | h0 0.2": {
+   "bridge_vm": 297.87,
+   "at": [
+    1.25,
+    13.14
+   ],
+   "string_x_B": -138.64
+  },
+  "as drawn | Mid + OutPlateV2 tied at the front screws | h0 0.2": {
+   "bridge_vm": 39.46,
+   "at": [
+    -3.07,
+    14.83
+   ],
+   "string_x_B": -138.64
+  },
+  "groove 66.1 | Mid + OutPlateV2 tied at the front screws | h0 0.2": {
+   "bridge_vm": 105.0,
+   "at": [
+    -7.82,
+    17.67
+   ],
+   "string_x_B": -130.14
+  }
+ },
+ "cases": {
+  "as drawn | L1 cocking @ -130.14": {
+   "case": "midbr_asdrawn_m130p14",
+   "key": "a1c13faeb28921f8",
+   "peak_vm_MPa": 110.9,
+   "at_B": [
+    -0.34,
+    6.69,
+    12.1
+   ],
+   "u_6061": 0.402,
+   "convergence": "+5.4 % from local h 0.28 to 0.14 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "change_pct": 5.425118946141639,
+   "h_at_peak": 0.153,
+   "peaks_by_pass": [
+    {
+     "vm": 102.79745911407377,
+     "at": [
+      -0.34452974796295166,
+      7.214285697255817,
+      12.098052024841309
+     ],
+     "nodes": 77457
+    },
+    {
+     "vm": 104.8368923064039,
+     "at": [
+      -0.34452974796295166,
+      6.2798745235691955,
+      12.098052024841309
+     ],
+     "nodes": 78268
+    },
+    {
+     "vm": 110.85067317896127,
+     "at": [
+      -0.34452974796295166,
+      6.690010425857269,
+      12.098052024841309
+     ],
+     "nodes": 87148
+    }
+   ],
+   "n_nodes": 87148,
+   "reactions": {
+    "FIX0": [
+     16.2054,
+     2.773198e-10,
+     81.02701
+    ]
+   },
+   "applied": [
+    -16.205401106184116,
+    0.0,
+    -81.02700553092066
+   ],
+   "solve_s": 29.0,
+   "mem_GB": 1.39
+  },
+  "groove 66.1 | L1 cocking @ -130.14": {
+   "case": "midbr_groove_m130p14",
+   "key": "ac3e9fb4196bc98e",
+   "peak_vm_MPa": 309.8,
+   "at_B": [
+    0.87,
+    6.2,
+    10.42
+   ],
+   "u_6061": 1.122,
+   "convergence": "+23.2 % from local h 0.196 to 0.0982 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "change_pct": 23.194544370153267,
+   "h_at_peak": 0.086,
+   "peaks_by_pass": [
+    {
+     "vm": 173.18482800880685,
+     "at": [
+      0.9965538641196312,
+      6.199999809265137,
+      10.48864306623836
+     ],
+     "nodes": 76419
+    },
+    {
+     "vm": 237.9183632782892,
+     "at": [
+      0.821501738760991,
+      6.199999809265137,
+      10.495924628053732
+     ],
+     "nodes": 81738
+    },
+    {
+     "vm": 309.7675306099398,
+     "at": [
+      0.8689292073249817,
+      6.199999809265137,
+      10.419995307922363
+     ],
+     "nodes": 87630
+    }
+   ],
+   "n_nodes": 87630,
+   "reactions": {
+    "FIX0": [
+     16.2054,
+     -8.336786e-08,
+     81.02693
+    ]
+   },
+   "applied": [
+    -16.20540110618413,
+    0.0,
+    -81.02700553092065
+   ],
+   "solve_s": 39.6,
+   "mem_GB": 1.31
+  },
+  "as drawn | L1 cocking @ -138.64": {
+   "case": "midbr_asdrawn_m138p64",
+   "key": "55b969003c77bda8",
+   "peak_vm_MPa": 111.3,
+   "at_B": [
+    -0.34,
+    4.16,
+    12.1
+   ],
+   "u_6061": 0.403,
+   "convergence": "+3.5 % from local h 0.297 to 0.148 mm -> converged",
+   "change_pct": 3.473578931318488,
+   "h_at_peak": 0.166,
+   "peaks_by_pass": [
+    {
+     "vm": 104.3405858184446,
+     "at": [
+      -0.34452974796295166,
+      3.7857140643256058,
+      12.098052024841309
+     ],
+     "nodes": 77386
+    },
+    {
+     "vm": 107.42428433082597,
+     "at": [
+      -0.34452974796295166,
+      3.9154319785337623,
+      12.098052024841309
+     ],
+     "nodes": 78459
+    },
+    {
+     "vm": 111.29003141470488,
+     "at": [
+      -0.34452974796295166,
+      4.158021789385751,
+      12.098052024841309
+     ],
+     "nodes": 83039
+    }
+   ],
+   "n_nodes": 83039,
+   "reactions": {
+    "FIX0": [
+     20.09384,
+     1.522083e-08,
+     100.4692
+    ]
+   },
+   "applied": [
+    -20.0938395434132,
+    0.0,
+    -100.46919771706602
+   ],
+   "solve_s": 45.9,
+   "mem_GB": 1.28
+  },
+  "groove 66.1 | L1 cocking @ -138.64": {
+   "case": "midbr_groove_m138p64",
+   "key": "82a36840515b1bd2",
+   "peak_vm_MPa": 349.9,
+   "at_B": [
+    3.15,
+    6.2,
+    10.51
+   ],
+   "u_6061": 1.268,
+   "convergence": "+33.6 % from local h 0.195 to 0.0976 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak; the peak moved 2.32 mm",
+   "change_pct": 33.63236185164619,
+   "h_at_peak": 0.031,
+   "peaks_by_pass": [
+    {
+     "vm": 212.29283331101877,
+     "at": [
+      0.8689292073249817,
+      6.199999809265137,
+      10.419995307922363
+     ],
+     "nodes": 80444
+    },
+    {
+     "vm": 232.25024041135026,
+     "at": [
+      0.8209569850029186,
+      6.199999809265137,
+      10.496667877786724
+     ],
+     "nodes": 77694
+    },
+    {
+     "vm": 349.94501370109555,
+     "at": [
+      3.145776858778164,
+      6.199999809265137,
+      10.51030264952817
+     ],
+     "nodes": 86914
+    }
+   ],
+   "n_nodes": 86914,
+   "reactions": {
+    "FIX0": [
+     20.09384,
+     -4.817802e-08,
+     100.4692
+    ]
+   },
+   "applied": [
+    -20.093839543413196,
+    0.0,
+    -100.46919771706594
+   ],
+   "solve_s": 45.3,
+   "mem_GB": 1.28
+  }
+ },
+ "labels": {
+  "stress": "simulated (CalculiX C3D10, linear elastic)",
+  "loads": "simulated (MID-BR / twin carriage statics, E 40), share 1.0 assumed bound",
+  "supports": "assumed (rear holes held), as MID-BR"
+ }
+}

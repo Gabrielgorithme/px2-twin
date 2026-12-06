@@ -10,9 +10,14 @@ any other part. They don't follow a cam, limb, knob or pose change on their own.
 | `LoadCableM_ext` / `PreloadCableM_ext` | Load / Preload | -y cable, to CableKnob-2 and MirrorLeftCam |
 
 Each part: one plane per cord plane (offset from the part's XY plane), one 2D sketch per path (`Path_*`: true lines and
-arcs, tangent at every joint, fully defined), and one sweep per path (`Cord_*`: SolidWorks circular profile Ø3.0, bodies
-not merged). The part origin is PX2's origin in the configuration it is used in. Load is frame B; Preload is
-B + (−231.72384, 0, 0) in x, because PX2's Preload world is shifted. **Where they live (CAD-GAB2C, 12-05):** in the
+arcs, tangent at every joint, fully defined), and one sweep per path (`Cord_*`: SolidWorks circular profile at the zone's
+diameter, bodies not merged). **STR-MODEL (12-06):** the cords are STR-SIZE's sized cords (`string_paths.SIZED`): every
+path radius is the seat's groove bottom plus the cord's centreline offset (`data/string_spec.json`), the Load nut bend is
+the served cord round the NutV2 R0.5 roll-out, and the primary's main path is cut into its build zones (`Path_EndMinus`
+139 served Ø2.673, `Path_BareMinus` bare Ø1.895, `Path_Main` centre 100 served Ø2.673, `Path_BarePlus`, `Path_EndPlus`;
+eyes Ø2.117); cables: body Ø2.243 bare, H1 eye Ø2.363, knob eye Ø2.957. `resize_string_part(name)` redraws a part in
+place and adds a zone sketch and sweep the part does not have yet. The part origin is PX2's origin, which is frame B
+in both configurations since CAD-GND (12-04): `PRELOAD_DX = 0` (was −231.72384 while PX2's Preload world was shifted). **Where they live (CAD-GAB2C, 12-05):** in the
 subassembly `Assemblies\A. Strings.SLDASM` (configurations Load and Preload), not at the PX2 top level. In A. Strings each
 part is fixed at the identity transform, resolved in its own configuration and suppressed in the other; PX2 holds one
 component `A. Strings-1`, fixed at the origin, using A. Strings' Load configuration in PX2 Load and Preload in Preload.

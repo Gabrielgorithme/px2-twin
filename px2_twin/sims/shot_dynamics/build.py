@@ -64,7 +64,8 @@ def merged_points(df_out: Any) -> dict:
 
 
 def solve_family(design: DesignSpec, cad: CadSnapshot, kink_y: float | None, length_kink_y: float | None = None,
-                 mass_overrides: dict[str, dict] | None = None, df_out: Any = None, source: str = "") -> Setup:
+                 mass_overrides: dict[str, dict] | None = None, df_out: Any = None, source: str = "",
+                 kink_r: float | None = None) -> Setup:
     """Static family on the holder at ``kink_y`` (None = the snapshot's hook_pin_y_B, draw_force's points).
 
     df_out: an already solved draw_force output on that holder (the engine's, when kink_y is None and the
@@ -78,11 +79,11 @@ def solve_family(design: DesignSpec, cad: CadSnapshot, kink_y: float | None, len
     if df_out is None:
         # kink always explicit: with kink_y None draw_force solves its over-travel on another holder (the nut), and
         # points and over-travel would then be merged from two holders (Uc residual 1.5 J, found by the study)
-        df_out, _ = DRAW_SIM.solve_at_string_x(design, cad, [], kink_y=ky, length_kink_y=length_kink_y)
+        df_out, _ = DRAW_SIM.solve_at_string_x(design, cad, [], kink_y=ky, length_kink_y=length_kink_y, kink_r=kink_r)
     od = merged_points(df_out)
     post = design.limbs_strings.secondary_post_B
     vm = virtual_mass(od, mm, post, cad.limb.free_length_mm, ky)
-    fam = build_family(od, vm, post, ky, cad.hook_pin_r_mm, source=source,
+    fam = build_family(od, vm, post, ky, float(cad.hook_pin_r_mm) if kink_r is None else float(kink_r), source=source,
                        bodies=rigid_bodies(mm, cad.limb.axle_offset_local))
     # the bow mass referred to beta from the kinematics (audit BAL-03.2 F2), on the same points and masses
     fam.mu_beta_terms = referred_bow_mass_beta(fam, family_beta(fam), mm, cad.limb.free_length_mm)

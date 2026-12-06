@@ -56,7 +56,7 @@ BUILDS_DIR = REPO / "data" / "twin" / "builds"
 # outlives a code change, an edit without a version bump would be answered from the old result).
 CACHE_ENV = "PX2_TWIN_CACHE_DIR"
 CACHE_DIR = Path(os.environ.get(CACHE_ENV) or REPO / "scratch" / "twin_cache")
-BUILD_VERSION = "1.4.0"  # STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
+BUILD_VERSION = "1.5.0"  # STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile")  # data files next to the definitions, not builds
 
 
@@ -107,7 +107,52 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
         for k in ("mu_st", "nut_material_E_MPa", "nut_material_name", "sear_material_name", "nut_yield_MPa"):
             if k in lt:
                 setattr(d.latch, k, lt[k])
-    return DesignSpec.model_validate(d.model_dump())
+    sm = string_model(defn)
+    if sm is not None and "carriage" in sm["parts"]:  # STR-MODEL: the sized primary sits (1.5 - 1.336) cos 10.18 deg further forward in the notch
+        d.carriage.hx = float(d.carriage.hx) + sm["carriage_hx_shift_mm"]
+    out = DesignSpec.model_validate(d.model_dump())
+    if sm is not None and "cam" in sm["parts"] and "lengths" in sm["parts"]:
+        lc = string_lengths(defn, out)
+        out.limbs_strings.delta_Lp_mm = float(out.limbs_strings.delta_Lp_mm) + lc["delta_Lp_correction_mm"]
+        out.limbs_strings.delta_Ls_mm = float(out.limbs_strings.delta_Ls_mm) + lc["delta_Ls_correction_mm"]
+    return out
+
+
+def string_lengths(defn: dict[str, Any], design: DesignSpec) -> dict[str, float]:
+    """STR-MODEL: the sized strings at STR-SIZE's build lengths (matched at the reference build's brace), as delta
+    corrections; px2_twin.core.string_model.length_corrections. ``design`` is the definition's design before them."""
+    from px2_twin.core.string_model import cam_d_polylines, length_corrections
+    from px2_twin.sims.string_opt.build_pick import cam_polylines_d
+
+    step = design.solver.cam_polyline_step_mm
+    return length_corrections(design, load_snapshot(_v(defn, "cad_snapshot")), cam_polylines_d(step),
+                              cam_d_polylines(step), float(_v(defn, "length_kink_y")))
+
+
+def string_model(defn: dict[str, Any]) -> dict[str, Any] | None:
+    """STR-MODEL: px2_twin.core.string_model's inputs when the definition has a ``string_model`` entry, else None."""
+    sm = defn.get("string_model")
+    if not sm:
+        return None
+    from px2_twin.core.string_model import model
+
+    parts = tuple(sm.get("parts", STRING_MODEL_PARTS))
+    bad = set(parts) - set(STRING_MODEL_PARTS)
+    if bad:
+        raise ValueError(f"string_model.parts {sorted(bad)}: one of {STRING_MODEL_PARTS}")
+    return {**model(), "parts": list(parts)}
+
+
+STRING_MODEL_PARTS = ("cam", "lengths", "nock", "carriage", "mass")  # default all; fewer only for the one-at-a-time study
+
+
+def nock_kink(defn: dict[str, Any]) -> tuple[float, float | None]:
+    """(nock kink y, kink arc radius or None = the snapshot's): STR-MODEL's sized cord round the nock's R1.25 rear
+    round when the definition has a string_model, else the definition's nock_kink_y on the snapshot radius."""
+    sm = string_model(defn)
+    if sm is not None and "nock" in sm["parts"]:
+        return float(sm["nock_kink"][0]), float(sm["nock_kink"][1])
+    return float(_v(defn, "nock_kink_y")), None
 
 
 def string_seats(defn: dict[str, Any]) -> dict[str, Any] | None:
@@ -162,9 +207,14 @@ def cam_mass_overrides(defn: dict[str, Any], design: DesignSpec, cad: CadSnapsho
     model's cam frame, origin on the axle) come from the record; ``tip_assembly_total`` is the export's total with
     the export's cam replaced by this one, so ``tip_rest_mass`` (the rest of A. Cam) stays the export's. None when
     the definition names no record (the frozen cam of the CAD-01 export, as STR-03 / BAL-04 used it)."""
+    sm_ov = None
+    if "mass" in (string_model(defn) or {}).get("parts", ()):  # STR-MODEL: the sized cords' mass per length
+        from px2_twin.core.string_model import mass_overrides
+
+        sm_ov = mass_overrides()
     c = defn.get("cam_mass_properties")
     if not c:
-        return None
+        return sm_ov
     from px2_twin.sims.shot_energy.masses import load_mass_model
 
     rec = json.loads(_repo_path(c["file"]).read_text(encoding="utf-8"))
@@ -175,6 +225,7 @@ def cam_mass_overrides(defn: dict[str, Any], design: DesignSpec, cad: CadSnapsho
     src = f"{c['file']} {c['component']} ({rec['components'][c['component']]['material']}): {c['source']}"
     prov = c.get("provenance", "assumed")
     return {
+        **(sm_ov or {}),
         "cam_mass": {"value": m, "provenance": prov, "source": src},
         "cam_I_axle": {"value": float(part["I_axle_gmm2"]), "provenance": prov,
                        "source": src + "; inertia about the part z axis through the origin (the axle bore)"},
@@ -192,9 +243,36 @@ def cam_polylines(defn: dict[str, Any], design: DesignSpec):
         return None
     if cam.get("value") != "D":
         raise ValueError(f"cam {cam.get('value')!r}: only STR-14's cam D has a builder")
+    if "cam" in (string_model(defn) or {}).get("parts", ()):  # STR-MODEL: the same tracks on the sized cords' centrelines
+        from px2_twin.core.string_model import cam_d_polylines
+
+        return cam_d_polylines(design.solver.cam_polyline_step_mm)
     from px2_twin.sims.string_opt.build_pick import cam_polylines_d
 
     return cam_polylines_d(design.solver.cam_polyline_step_mm)
+
+
+_CODE_FINGERPRINT: str | None = None
+
+
+def _code_fingerprint() -> str:
+    """SHA-256 over all .py files in core/twin/sims/effort so persistent build caches invalidate on code edits."""
+    global _CODE_FINGERPRINT
+    if _CODE_FINGERPRINT is None:
+        h = hashlib.sha256()
+        for sub in ("core", "twin", "sims", "effort"):
+            base = REPO / "px2_twin" / sub
+            if not base.exists():
+                continue
+            for p in sorted(base.rglob("*.py")):
+                if "__pycache__" in p.parts:
+                    continue
+                h.update(p.relative_to(REPO).as_posix().encode("utf-8"))
+                h.update(b"\0")
+                h.update(p.read_bytes())
+                h.update(b"\0")
+        _CODE_FINGERPRINT = h.hexdigest()
+    return _CODE_FINGERPRINT
 
 
 def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
@@ -203,6 +281,7 @@ def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
     snap = load_snapshot(_v(defn, "cad_snapshot"))
     return _sha({
         "build": name, "build_version": BUILD_VERSION, "definition": defn,
+        "code": _code_fingerprint(),
         "latch_spec": hashlib.sha256(sp.read_bytes()).hexdigest() if sp else None,
         "cam_mass_record": (hashlib.sha256(_repo_path(defn["cam_mass_properties"]["file"]).read_bytes()).hexdigest()
                             if (defn.get("cam_mass_properties") or {}).get("file") else None),
@@ -213,6 +292,8 @@ def cache_key(name: str, defn: dict[str, Any], engine: TwinEngine) -> str:
         "preset": hashlib.sha256(preset.read_bytes()).hexdigest(),
         "cad": _sha(snap.model_dump()),
         "sims": {n: s.version for n, s in sorted(engine.sims.items())},
+        "string_spec": (hashlib.sha256((REPO / "data" / "string_spec.json").read_bytes()).hexdigest()
+                        if defn.get("string_model") else None),
     })
 
 
@@ -279,7 +360,10 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
             nut_kw: dict[str, Any] = {"nut_kink": float(_v(defn, "nut_kink_y"))}
             if seats and seats["shot_nut"] == "seat":
                 nut_kw = {"nut_kink": seats["nut"].kink_y_B, "nut_kink_r": seats["nut"].kink_r_mm}
-            out, checks = sim.run(design, cad, up, nock_kink_y=float(_v(defn, "nock_kink_y")), length_kink_y=lky,
+            nky, nkr = nock_kink(defn)
+            if nkr is not None:
+                nut_kw["nock_kink_r"] = nkr
+            out, checks = sim.run(design, cad, up, nock_kink_y=nky, length_kink_y=lky,
                                   bolts_gr=tuple(float(g) for g in _v(defn, "bolts_gr")),
                                   ea_n=float(_v(defn, "ea_kN")) * 1e3, cam_polylines=polys, calibration=cam_ov,
                                   **nut_kw)
@@ -303,7 +387,7 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
     hooks = hand_on_hooks(design, cad, polys, float(_v(defn, "hook_kink_y")), length_kink_y=lky)
     timings_ms["hooks (string_opt.cam_variants.hand_on_hooks)"] = round((time.perf_counter() - t0) * 1000.0, 2)
 
-    sims_dump = {n: outputs[n].model_dump() for n in order}
+    sims_dump = {n: outputs[n].model_dump(mode="json") for n in order}
     summary = _build_summary(sims_dump, all_checks)
     df_seat = outputs["draw_force"]
     df, latched = extra["str03_ref"] if seats else (df_seat, extra.get("latched_probe"))
@@ -314,7 +398,7 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         "sim_versions": {n: engine.sims[n].version for n in order},
         "inputs": {k: defn[k] for k in ("preset", "cad_snapshot", "cam", "length_kink_y", "nock_kink_y", "nut_kink_y",
                                          "latched_x_B", "hook_kink_y", "bolts_gr", "ea_kN", "rear_pin", "lever",
-                                         "cam_mass_properties", "string_seat")
+                                         "cam_mass_properties", "string_seat", "string_model")
                    if k in defn},
         "latch": {k: v for k, v in (defn.get("latch") or {}).items()},
         "stored_energy_J": float(df.stored_energy_J),
@@ -323,6 +407,9 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         "latched": latched,
         "seat": _seat_summary(seats, df_seat, extra.get("latched_probe"), outputs) if seats else None,
         "shot_mass_overrides": cam_ov,
+        "string_model": (None if string_model(defn) is None else
+                         {**string_model(defn), "lengths": (string_lengths(defn, build_design({**defn, "string_model": None}))
+                                                            if "lengths" in string_model(defn)["parts"] else None)}),
         "hooks": hooks,
         "latched_x_definition_B": x_lat,
         "latched_x_latch_sim_B": lc_x,
@@ -380,16 +467,25 @@ def run_build(name: str = "p2_pick", use_cache: bool = True, engine: TwinEngine 
     cad = load_snapshot(_v(defn, "cad_snapshot"))
     key = cache_key(name, defn, engine)
     path = CACHE_DIR / f"{name}_{key[:24]}.json"
-    if use_cache and os.environ.get(CACHE_ENV) and CACHE_DIR.is_dir():
+    claiming = bool(use_cache and os.environ.get(CACHE_ENV) and CACHE_DIR.is_dir())
+    if claiming:
         node_cache.claim_or_wait(path)      # suite run: another test process may be computing this build right now
     if use_cache and path.exists():
         res = TwinResult.model_validate_json(path.read_text(encoding="utf-8"))
         res.cache_hits = {n: True for n in res.cache_hits}
         return res
-    res = _run_uncached(name, defn, engine, cad)
+    try:
+        res = _run_uncached(name, defn, engine, cad)
+    except BaseException:
+        if claiming:
+            try:
+                path.with_name(path.name + ".claim").unlink()
+            except OSError:
+                pass
+        raise
     if use_cache:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".tmp")
+        tmp = path.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_text(res.model_dump_json(), encoding="utf-8", newline="\n")
         tmp.replace(path)
     return res

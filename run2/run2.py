@@ -24,6 +24,7 @@ Rules this file enforces (audit RUN2_KIT_AUDIT.md, B1-B8):
 from __future__ import annotations
 
 import argparse
+import ast
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import datetime as dt
 import json
@@ -31,11 +32,13 @@ import os
 import re
 import shutil
 import signal
+import sqlite3
 import subprocess
 import sys
 import tempfile
 import threading
 import time
+import urllib.request
 import zipfile
 
 sys.dont_write_bytecode = True
@@ -61,6 +64,7 @@ MERGE_WAIT: dict[str, dict] = {}    # audited tasks whose thread waits for the m
 MERGE_WAIT_LOCK = threading.Lock()
 MERGE_NOW: dict = {}                # the train in the merge worktree right now, for live.json
 TEST_LOCK = threading.Lock()
+TARGETED_LOCK = threading.Lock()
 RATE_LIMIT_LOCK = threading.Lock()
 RATE_LIMIT_UNTIL = 0.0
 READY = ("todo", "rework", "needs_audit", "merge_queue", "merge_retry")
@@ -81,7 +85,45 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # LIGHT_MERGE_* tests instead of the full suite. "**" crosses folders, "*" does not; "new:" matches only a
             # file the branch adds. Existing snapshots are not light: the sims read them by name (2026-12-01_asbuilt.json
             # ...), so editing one can change any result. [] turns light merges off.
-            "light_merge_paths": ["docs/**/*.md", "data/cad_snapshots/classification.json", "new:data/cad_snapshots/**"]}
+            "light_merge_paths": ["docs/**/*.md", "data/cad_snapshots/classification.json", "new:data/cad_snapshots/**"],
+            # FASTMERGE 2 (all default to legacy behaviour so existing configs and tests stay unchanged; enabled in QUEUE.json)
+            "tier3_always_full": True,
+            "merge_affected_only": False,
+            "browser_gate": False,
+            "browser_test_paths": ["px2_twin/web/3d/**"],
+            "browser_trigger_paths": ["px2_twin/web/**", "px2_twin/api/**", "px2_twin/twin/**", "px2_twin/effort/**",
+                                      "px2_twin/core/cycle*", "data/twin/**"],
+            "browser_flake_retries": 0,
+            "targeted_allow_parallel": False,
+            "targeted_parallel_max_files": 5,
+            "targeted_parallel_commit_gb": 5.0,
+            "suite_persist_builds": False,
+            "suite_build_cache_max": 20,
+            "suite_browser_one_shard": True,
+            # Worker backend (run2/AGY_PORT.md): "claude" runs `claude -p`; "antigravity" starts a Gemini agent with
+            # Antigravity's `agentapi new-conversation` and polls the language server until the agent is idle.
+            "agent_backend": "claude",
+            "agy_exe": [r"C:\Users\gabri\AppData\Local\Programs\antigravity\resources\bin\language_server.exe", "agentapi"],
+            "agy_home": "",                 # "" = ~/.gemini/antigravity (daemon/hub_*.json, conversations/*.db)
+            "agy_project_id": "",           # Antigravity project for the conversations ("" = none: no workspace)
+            "agy_models": {"default": "pro"},   # run2 model name (or "default") -> flash_lite | flash | pro | model id
+            "agy_shell_only": True,         # worktree outside the agent's workspace: every read and edit by run_command
+            "agy_poll_s": 10, "agy_idle_grace_s": 90, "agy_idle_settle_s": 180, "agy_approval_wait_s": 120,
+            "agy_max_nudges": 3,
+            "agy_rpc_fail_max": 30,
+            # "agy": the Antigravity CLI in print mode, like `claude -p` (recommended over "antigravity", AGY_PORT.md)
+            "agy_cli_exe": r"%LOCALAPPDATA%\agy\bin\agy.exe",
+            "agy_cli_args": ["--output-format", "json"],
+            "agy_cli_models": {"default": "gemini-4-hydrogen-high"},
+            # needs_sw sessions only: `--settings` for that session (JSON object or string), e.g. an allow-rule for the
+            # SolidWorks MCP server, which headless agy otherwise refuses ({"permissions": {"allow": ["mcp(...)"]}}).
+            # "" = none: CAD tasks then end on the refused MCP call. Needs Gabriel's OK (AGY_PORT.md section 4).
+            "agy_cli_sw_settings": "",
+            "sw_auto_restart": False,
+            "sw_exe": r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe",
+            "sw_python": r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe",
+            "sw_start_timeout_s": 240,
+            "sw_max_mem_gb": 6.0}
 
 
 def now_iso() -> str:
@@ -472,7 +514,8 @@ def pick_model(settings: dict, task: dict, role: str, first: bool) -> str:
 
 def is_rate_limit(text: str) -> bool:
     low = (text or "").lower()
-    return any(k in low for k in ("usage limit", "rate limit", "hit your limit", "limit reached", "429", "overloaded_error"))
+    return any(k in low for k in ("usage limit", "rate limit", "hit your limit", "limit reached", "429", "overloaded_error",
+                                  "resource_exhausted", "resource exhausted", "quota"))
 
 
 def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
@@ -516,6 +559,448 @@ def invoke_claude(settings: dict, role: str, tid: str, prompt: str, cwd: str, ti
     return rc, meta, (text or err), flag
 
 
+# ---------------------------------------------------------------- Antigravity backend (run2/AGY_PORT.md)
+# A worker is a Gemini conversation in the Antigravity language server (the desktop app must be running). Start:
+# `agentapi new-conversation` (returns at once with a conversation id). Progress: ConversationService/GetConversation
+# over the server's local HTTP+JSON API (runState RUNNING / IDLE). Answer: the result file the preamble asks for,
+# else the agent's last reply read from conversations/<id>.db. Stop: LanguageServerService/CancelCascadeInvocation.
+AGY_STEP_WAITING, AGY_STEP_TOOL, AGY_STEP_REPLY = 9, 132, 15     # observed in conversations/<id>.db (AGY_PORT.md)
+
+
+def agy_home(settings: dict) -> str:
+    return settings.get("agy_home") or os.path.join(os.path.expanduser("~"), ".gemini", "antigravity")
+
+
+def agy_rpc(addr: str, token: str, method: str, body: dict, timeout: float = 20) -> dict:
+    req = urllib.request.Request(f"http://{addr}/{method}", data=json.dumps(body).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json", "Connect-Protocol-Version": "1",
+                                          "x-antigravity-csrf-token": token})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # 127.0.0.1: never through a proxy
+    with opener.open(req, timeout=timeout) as r:
+        raw = r.read()
+    return json.loads(raw.decode("utf-8") or "{}") if raw else {}
+
+
+def agy_daemon(settings: dict) -> tuple[str, str]:
+    """(address, csrf token) of the running language server: the newest daemon/hub_*.json that answers, else the
+    ANTIGRAVITY_LS_ADDRESS / ANTIGRAVITY_CSRF_TOKEN of the environment. ("", "") when none answers."""
+    d = os.path.join(agy_home(settings), "daemon")
+    hubs = []
+    if os.path.isdir(d):
+        hubs = sorted((os.path.join(d, f) for f in os.listdir(d) if f.startswith("hub_") and f.endswith(".json")),
+                      key=os.path.getmtime, reverse=True)
+    cands = []
+    for h in hubs[:8]:
+        try:
+            j = json.load(open(h, encoding="utf-8"))
+            cands.append((f"127.0.0.1:{int(j['httpPort'])}", str(j["csrfToken"])))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    if os.environ.get("ANTIGRAVITY_LS_ADDRESS") and os.environ.get("ANTIGRAVITY_CSRF_TOKEN"):
+        cands.append((os.environ["ANTIGRAVITY_LS_ADDRESS"], os.environ["ANTIGRAVITY_CSRF_TOKEN"]))
+    for addr, tok in cands:
+        try:
+            agy_rpc(addr, tok, "product.v1.ConversationService/ListConversations", {"pageSize": 1}, timeout=5)
+            return addr, tok
+        except Exception:
+            continue
+    return "", ""
+
+
+def pb_fields(b: bytes, path: str = "", depth: int = 0) -> list[tuple[str, object]]:
+    """Every field of a protobuf message without its schema: [(path such as '/20/1', int or str)]. A length-delimited
+    field is read as a sub-message when it parses as one, else as UTF-8 text (bytes that are neither are skipped)."""
+    out: list[tuple[str, object]] = []
+    i, n = 0, len(b)
+
+    def varint(j: int) -> tuple[int, int]:
+        r = sh = 0
+        while True:
+            c = b[j]
+            j += 1
+            r |= (c & 0x7F) << sh
+            sh += 7
+            if c < 0x80:
+                return r, j
+    while i < n:
+        key, i = varint(i)
+        f, wt = key >> 3, key & 7
+        if f == 0:
+            raise ValueError("field 0")
+        p = f"{path}/{f}"
+        if wt == 0:
+            v, i = varint(i)
+            out.append((p, v))
+        elif wt == 1:
+            i += 8
+        elif wt == 5:
+            i += 4
+        elif wt == 2:
+            ln, i = varint(i)
+            if i + ln > n:
+                raise ValueError("length")
+            sub = b[i:i + ln]
+            i += ln
+            try:
+                if depth >= 14 or ln < 2:
+                    raise ValueError("leaf")
+                out.extend(pb_fields(sub, p, depth + 1))
+            except (ValueError, IndexError):
+                try:
+                    out.append((p, sub.decode("utf-8")))
+                except UnicodeDecodeError:
+                    pass
+        else:
+            raise ValueError("wire type")
+    if i != n:
+        raise ValueError("overrun")
+    return out
+
+
+def pb_get(fields: list[tuple[str, object]], path: str) -> list:
+    return [v for p, v in fields if p == path]
+
+
+def agy_read(settings: dict, cid: str) -> dict:
+    """What the conversation's database shows: steps [{idx, type, status, tool, args, text}], error strings, token
+    sums. Read-only; {} when the file is missing or busy (the next poll reads it again)."""
+    db = os.path.join(agy_home(settings), "conversations", f"{cid}.db")
+    if not os.path.exists(db):
+        return {}
+    out: dict = {"steps": [], "errors": [], "tok_in": 0, "tok_out": 0, "tok_cache_r": 0}
+    try:
+        con = sqlite3.connect("file:" + db.replace("\\", "/") + "?mode=ro", uri=True, timeout=5)
+        try:
+            for idx, typ, status, payload, err in con.execute(
+                    "select idx, step_type, status, step_payload, error_details from steps order by idx"):
+                try:
+                    f = pb_fields(payload or b"")
+                except (ValueError, IndexError):
+                    f = []
+                tool = (pb_get(f, "/5/4/2") or [""])[0]
+                text = (pb_get(f, "/20/1") or [""])[0] if typ == AGY_STEP_REPLY else ""
+                out["steps"].append({"idx": idx, "type": typ, "status": status, "tool": str(tool),
+                                     "args": str((pb_get(f, "/5/4/3") or [""])[0])[:300], "text": str(text),
+                                     "why": str((pb_get(f, "/5/34/5") or [""])[0])[:200]})
+                if err:
+                    try:
+                        es = [str(v) for _, v in pb_fields(err) if isinstance(v, str) and len(v) > 3]
+                    except (ValueError, IndexError):
+                        es = [err.decode("utf-8", "replace")]
+                    out["errors"].append(f"step {idx}: " + " | ".join(es)[:1500])
+            for (data,) in con.execute("select data from gen_metadata order by idx"):
+                try:
+                    f = pb_fields(data or b"")
+                except (ValueError, IndexError):
+                    continue
+                for key, path in (("tok_in", "/1/4/2"), ("tok_out", "/1/4/3"), ("tok_cache_r", "/1/4/5")):
+                    out[key] += sum(v for v in pb_get(f, path) if isinstance(v, int))
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {}
+    return out
+
+
+def agy_model(settings: dict, model: str) -> str:
+    m = settings.get("agy_models") or {}
+    return m.get(model) or m.get("default") or "flash"
+
+
+def agy_preamble(settings: dict, cwd: str, resf: str, tag: str) -> str:
+    lines = [
+        "# Rules for this Antigravity worker session (run2 orchestrator; they come before the task below)",
+        "- You are a headless worker. No human watches this conversation: nobody will answer a question or approve "
+        "anything. Never ask, never wait for a confirmation; decide as the task's rules say and carry on.",
+        f"- Your working directory for the whole task is `{cwd}` (a git worktree, Windows, PowerShell). Begin every "
+        f"shell command with `Set-Location '{cwd}';` or use absolute paths. \"Your current directory\" below means it.",
+        "- Project rules: read `CLAUDE.md` in that folder before anything else. It was written for Claude workers and "
+        "applies to you in full; skip only what names tools you do not have (SendMessage, ListAgents, subagents, MCP).",
+    ]
+    if settings.get("agy_shell_only", True):
+        lines.append(
+            "- That folder is outside your Antigravity workspace, so your file tools (view_file, read_file, write_file, "
+            "replace_file_content, multi_replace_file_content, list_dir, grep_search, find_by_name) would hang forever "
+            "waiting for an approval nobody will give. Do every read, search and edit with run_command and "
+            "BypassSandbox set to true: `Get-Content -Raw -Encoding utf8`, `git grep`, `git diff`, and small Python "
+            f"scripts run with `{settings.get('python') or 'python'}` for edits (write files as UTF-8 with LF line "
+            "endings: open(path, 'w', encoding='utf-8', newline='\\n')). Never write outside the worktree except the "
+            "result file below.")
+    lines.append(
+        "- Keep each shell command short and plain: one or two actions, no `||`, no long `;` chains, no pipes into "
+        "formatting cmdlets. A command Antigravity's safety check cannot judge waits for a human approval, and here "
+        "that means it is cancelled after two minutes. Put anything longer in a small Python script and run that.")
+    lines += [
+        f"- Last step, mandatory: write your final answer, including the fenced ```{tag}``` JSON block the task asks "
+        f"for, to the result file below (UTF-8; a short Python script is the safest way), then end your turn with "
+        f"the same block in your reply. Without that file the orchestrator records the session as having no result.",
+        f"RESULT_FILE: {resf}",
+    ]
+    return "\n".join(lines) + "\n\n---\n\n"
+
+
+def agy_cancel(addr: str, token: str, cid: str) -> None:
+    try:
+        agy_rpc(addr, token, "exa.language_server_pb.LanguageServerService/CancelCascadeInvocation",
+                {"cascadeId": cid, "killBackgroundTasks": True}, timeout=20)
+    except Exception:
+        pass
+
+
+def agy_state(addr: str, token: str, cid: str) -> str:
+    c = agy_rpc(addr, token, "product.v1.ConversationService/GetConversation", {"conversationId": cid})
+    return str((c.get("state") or {}).get("runState") or "")
+
+
+def invoke_agy(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
+               model: str = "", needs_sw: bool = False, tag: str = "run2_result") -> tuple[int, dict, str, str]:
+    """Same contract as invoke_claude: (rc, meta, text, flag), flag in ok / timeout / stopped."""
+    stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    adir = os.path.join(STATE, "agy")
+    os.makedirs(adir, exist_ok=True)
+    resf = os.path.join(adir, f"{stamp}_{tid}_{role}_result.md")
+    logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}.json")
+    alias = agy_model(settings, model or settings.get("model") or "")
+    t0 = time.time()
+    rec: dict = {"backend": "antigravity", "model": alias, "result_file": resf, "nudges": 0}
+
+    def finish(rc: int, meta: dict, text: str, flag: str) -> tuple[int, dict, str, str]:
+        rec.update(rc=rc, flag=flag, wall_s=round(time.time() - t0, 1), text_tail=(text or "")[-4000:])
+        with open(logf, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(rec, indent=1))
+        append_line("metrics.jsonl", json.dumps({
+            "t": now_iso(), "role": role, "task": tid, "model": "agy:" + alias, "wall_s": rec["wall_s"], "api_s": 0.0,
+            "cost_usd": 0.0, "turns": meta.get("num_turns") or 0, "tok_cache_r": meta.get("tok_cache_r") or 0,
+            "tok_out": meta.get("tok_out") or 0, "denials": 0, "rc": rc, "flag": flag, "is_error": bool(meta.get("is_error"))}))
+        return rc, meta, text, flag
+
+    addr, token = agy_daemon(settings)
+    if not addr:
+        return finish(127, {"is_error": True}, "antigravity: no language server answers (is the Antigravity app running?)", "ok")
+    exe = settings.get("agy_exe") or ["agentapi"]
+    exe = [exe] if isinstance(exe, str) else list(exe)
+    env = dict(compute_env(settings), ANTIGRAVITY_LS_ADDRESS=addr, ANTIGRAVITY_CSRF_TOKEN=token)
+    if settings.get("agy_project_id"):
+        env["ANTIGRAVITY_PROJECT_ID"] = str(settings["agy_project_id"])
+    body = prompt
+    if len(prompt) > 20000:          # the whole command line must stay under Windows' 32k characters
+        pfile = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}_prompt.md")
+        with open(pfile, "w", encoding="utf-8", newline="\n") as pf:
+            pf.write(prompt)
+        body = f"Read and follow every instruction in {pfile} (read it whole: Get-Content -Raw -Encoding utf8)."
+    full = agy_preamble(settings, cwd, resf, tag) + body
+    rc, out, err, flag = run_proc(exe + ["new-conversation", f"--model={alias}", f"--title=run2 {tid} {role}", full],
+                                  cwd, 120, env)
+    try:
+        cid = json.loads(out)["response"]["newConversation"]["conversationId"]
+    except (ValueError, KeyError, TypeError):
+        return finish(rc or 1, {"is_error": True}, f"antigravity: new-conversation failed (rc={rc}): {(out + err)[-1500:]}", flag)
+    rec["conversation_id"] = cid
+    say(f"{tid} {role}: antigravity conversation {cid} ({alias})")
+    poll = max(float(settings.get("agy_poll_s") or 10), 0.2)
+    seen_running, t_sent, rpc_fail, waits, flag, blocked = False, time.time(), 0, {}, "ok", ""
+    idle_since, idle_steps = None, -1
+    while True:
+        if time.time() - t0 > timeout_s:
+            flag = "timeout"
+            break
+        if os.path.exists(STOP_NOW):
+            flag = "stopped"
+            break
+        try:
+            state = agy_state(addr, token, cid)
+            rpc_fail = 0
+        except Exception as e:
+            rpc_fail += 1
+            if rpc_fail >= int(settings.get("agy_rpc_fail_max") or 30):
+                return finish(1, {"is_error": True, "conversation_id": cid}, f"antigravity: language server lost: {e}", "ok")
+            state = ""
+        info = agy_read(settings, cid)
+        if state == "RUN_STATE_RUNNING":
+            seen_running, idle_since = True, None
+        elif state == "RUN_STATE_IDLE" and os.path.exists(resf):
+            break
+        elif state == "RUN_STATE_IDLE" and (seen_running or time.time() - t_sent > float(settings.get("agy_idle_grace_s") or 90)):
+            # An idle turn without the result file is not the end yet: a turn also goes idle while it waits for a
+            # background command (e2e 12-06: "Waiting for the pytest run (task-29)"), and the command's completion
+            # starts a new turn. Done when it stays idle, with no new step, for agy_idle_settle_s.
+            n_steps = len(info.get("steps", []))
+            if idle_since is None or n_steps != idle_steps:
+                idle_since, idle_steps = time.time(), n_steps
+            elif time.time() - idle_since >= float(settings.get("agy_idle_settle_s") or 0):
+                break
+        for s in info.get("steps", []):
+            if s["status"] == AGY_STEP_WAITING:
+                waits.setdefault(s["idx"], (time.time(), s["tool"], s["args"], s.get("why", "")))
+        stuck = [v for k, v in waits.items() if time.time() - v[0] > float(settings.get("agy_approval_wait_s") or 120)]
+        if stuck:
+            blocked = f"{stuck[0][1]} {stuck[0][2]}"
+            agy_cancel(addr, token, cid)
+            if rec["nudges"] >= int(settings.get("agy_max_nudges") or 0):
+                flag = "blocked"
+                break
+            rec["nudges"] += 1
+            rec.setdefault("approvals", []).append(f"{blocked[:300]} -- {stuck[0][3]}")
+            say(f"{tid} {role}: antigravity tool call waits for an approval ({blocked[:120]}); cancelled, nudge {rec['nudges']}")
+            if stuck[0][1] == "run_command":
+                how = ("Antigravity's safety check could not judge that command, so it waited for a human. Split it into "
+                       "short plain commands, one action each (no `||`, no long `;` chains, no pipes into formatting "
+                       "cmdlets); for anything longer write a small Python script and run it")
+            else:
+                how = ("Redo that step with run_command and BypassSandbox set to true (Get-Content, git grep, a Python "
+                       "script for edits), never with the file tools")
+            msg = (f"Your tool call `{blocked[:200]}` was waiting for a human approval that will never come, so it was "
+                   f"cancelled. {how}. Then carry on with the task from where you were.")
+            time.sleep(3)
+            run_proc(exe + ["send-message", cid, msg], cwd, 120, env)
+            seen_running, t_sent, waits, idle_since = False, time.time(), {}, None
+        end = time.time() + poll
+        while time.time() < end and not os.path.exists(STOP_NOW):
+            time.sleep(min(1.0, max(0.0, end - time.time())))
+    if flag != "ok":
+        agy_cancel(addr, token, cid)
+    info = agy_read(settings, cid)
+    steps = info.get("steps", [])
+    replies = [s["text"] for s in steps if s["type"] == AGY_STEP_REPLY and s["text"]]
+    filetext = ""
+    if os.path.exists(resf):
+        try:
+            filetext = open(resf, encoding="utf-8-sig", errors="replace").read()
+        except OSError:
+            filetext = ""
+    text = "\n\n".join(x for x in ((replies[-1] if replies else ""), filetext) if x)
+    if filetext and not parse_block(text, tag):         # a bare JSON object in the file: fence it
+        try:
+            if isinstance(json.loads(filetext), dict):
+                text += f"\n```{tag}\n{filetext.strip()}\n```"
+        except ValueError:
+            pass
+    meta = {"conversation_id": cid, "num_turns": len(replies), "tok_in": info.get("tok_in", 0),
+            "tok_out": info.get("tok_out", 0), "tok_cache_r": info.get("tok_cache_r", 0), "total_cost_usd": 0.0}
+    rec.update(steps=len(steps), errors=info.get("errors", [])[-5:], blocked=blocked)
+    if flag == "blocked":
+        meta["is_error"] = True
+        return finish(1, meta, f"antigravity: blocked waiting for a human approval on {blocked}\n{text}"[-3000:], "ok")
+    if flag == "ok" and not text and info.get("errors"):
+        meta["is_error"] = True
+        return finish(1, meta, "antigravity error: " + " || ".join(info["errors"][-3:]), "ok")
+    return finish(0 if flag == "ok" else (124 if flag == "timeout" else 125), meta, text, flag)
+
+
+AGY_CLI_PREAMBLE = (
+    "# Rules for this headless worker session (run2 orchestrator; they come before the task below)\n"
+    "- No human watches this session: nobody will answer a question or approve anything. Never ask, never wait for a "
+    "confirmation; decide as the task's rules say and carry on. A tool call that needs an approval is refused and "
+    "ENDS your session at once, with the work unfinished: never set BypassSandbox, and keep each shell command short "
+    "and plain (one or two actions; put anything longer in a small Python script and run it).\n"
+    "- The task's git worktree is `{cwd}` (Windows, PowerShell); \"your current directory\" below means it. Your "
+    "shell may start elsewhere: begin every command with `Set-Location '{cwd}';` or use absolute paths. Commands "
+    "run in a sandbox that reaches the worktree, its git folder, the project's Python and a temp folder: that is "
+    "all the task needs.\n"
+    "- Read `CLAUDE.md` in the worktree before anything else: it was written for Claude workers and applies to you in "
+    "full; skip only what names tools you do not have (SendMessage, ListAgents, subagents, MCP servers).\n"
+    "- Write files as UTF-8 with LF line endings. End your final reply with the fenced JSON block the task asks for.\n"
+    "\n---\n\n")
+
+
+def agy_cli_dirs(settings: dict, cwd: str, tmp: str, needs_sw: bool = False) -> list[str]:
+    """Folders the agent's sandboxed shell must reach besides the worktree: the venv and its base Python, the git
+    folder shared by the worktrees (commits), a private temp folder, any `agy_cli_add_dirs`, and the CAD folder for a
+    needs_sw task only (as `--add-dir` for claude). The worktree goes last."""
+    out = [os.path.expandvars(d) for d in settings.get("agy_cli_add_dirs") or []]
+    if needs_sw and settings.get("cad_dir"):
+        out.append(settings["cad_dir"])
+    py = settings.get("python") or ""
+    if py and os.path.isfile(py):
+        venv = os.path.dirname(os.path.dirname(py))
+        out.append(venv)
+        try:
+            for line in open(os.path.join(venv, "pyvenv.cfg"), encoding="utf-8"):
+                k, _, v = line.partition("=")
+                if k.strip() == "home" and v.strip():
+                    out.append(v.strip())
+        except OSError:
+            pass
+    rc, gd = git_out(cwd, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    if rc == 0 and gd:
+        out.append(os.path.normpath(gd.splitlines()[-1]))
+    out += [tmp, cwd]
+    seen, res = set(), []
+    for d in out:
+        k = os.path.normcase(os.path.normpath(d))
+        if d and k not in seen and os.path.isdir(d):
+            seen.add(k)
+            res.append(os.path.normpath(d))
+    return res
+
+
+def invoke_agy_cli(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
+                   model: str = "", needs_sw: bool = False) -> tuple[int, dict, str, str]:
+    """`agy -p <prompt> --output-format json` in the worktree: same contract as invoke_claude."""
+    exe = settings.get("agy_cli_exe") or "agy"
+    if isinstance(exe, str):
+        found = shutil.which(os.path.expandvars(exe))
+        if not found:
+            return 127, {}, f"agy executable not found ({exe})", "ok"
+        exe = [found]
+    stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    body = prompt
+    if len(prompt) > 20000:
+        pfile = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}_prompt.md")
+        with open(pfile, "w", encoding="utf-8", newline="\n") as pf:
+            pf.write(prompt)
+        body = f"Read and follow every instruction in {pfile}"
+    m = settings.get("agy_cli_models") or {}
+    alias = m.get(model or settings.get("model") or "") or m.get("default") or ""
+    tmp = os.path.join(STATE, "agy_tmp", f"{tid}_{role}")
+    os.makedirs(tmp, exist_ok=True)
+    cmd = list(exe) + ["-p", AGY_CLI_PREAMBLE.replace("{cwd}", cwd) + body] + list(settings.get("agy_cli_args", []))
+    if alias:
+        cmd += ["--model", alias]
+    for d in agy_cli_dirs(settings, cwd, tmp, needs_sw):
+        cmd += ["--add-dir", d]
+    sws = settings.get("agy_cli_sw_settings") or ""
+    if needs_sw and sws:
+        cmd += ["--settings", sws if isinstance(sws, str) else json.dumps(sws)]
+    logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}.json")
+    t0 = time.time()
+    rc, out, err, flag = run_proc(cmd, cwd, timeout_s, dict(compute_env(settings), TMP=tmp, TEMP=tmp))
+    with open(logf, "w", encoding="utf-8", newline="\n") as f:
+        f.write(out if out.strip() else json.dumps({"rc": rc, "flag": flag, "stderr": err[-4000:]}))
+    try:
+        data = json.loads(out)
+        data = data if isinstance(data, dict) else {}
+    except ValueError:
+        data = {}
+    ok = str(data.get("status") or "") == "SUCCESS"
+    text = str(data.get("response") or "") if ok else (str(data.get("error") or "") + "\n" + err).strip()
+    u = data.get("usage") or {}
+    denied = [str(d.get("action") or d) if isinstance(d, dict) else str(d) for d in (data.get("denied_actions") or [])]
+    meta = {"is_error": bool(data) and not ok, "num_turns": data.get("num_turns") or 0, "total_cost_usd": 0.0,
+            "conversation_id": data.get("conversation_id") or "", "usage": u, "permission_denials": denied}
+    if denied:      # a refused approval ends the agy turn: say so, the rework or the coordinator needs it
+        text += "\n\n[agy] the session ended on refused tool calls: " + ", ".join(denied)
+    append_line("metrics.jsonl", json.dumps({
+        "t": now_iso(), "role": role, "task": tid, "model": "agy:" + alias, "wall_s": round(time.time() - t0, 1),
+        "api_s": round(float(data.get("duration_seconds") or 0.0), 1), "cost_usd": 0.0, "turns": meta["num_turns"],
+        "tok_cache_r": u.get("cache_read_tokens") or 0, "tok_out": u.get("output_tokens") or 0, "denials": len(denied),
+        "rc": rc, "flag": flag, "is_error": meta["is_error"]}))
+    if flag == "ok" and rc == 0 and not data:
+        meta["is_error"] = True
+        text = f"agy printed no JSON: {(out + err)[-1500:]}"
+    return rc, meta, (text or err), flag
+
+
+def invoke_agent(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
+                 model: str = "", needs_sw: bool = False, tag: str = "run2_result") -> tuple[int, dict, str, str]:
+    backend = settings.get("agent_backend") or "claude"
+    if backend == "antigravity":
+        return invoke_agy(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw, tag=tag)
+    if backend == "agy":
+        return invoke_agy_cli(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw)
+    return invoke_claude(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw)
+
+
 def session(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int, tag: str,
             model: str = "", needs_sw: bool = False) -> tuple[str, dict, str]:
     """One piece of agent work. A session that dies (usage limit, crash, network) is not a verdict: it is retried
@@ -530,7 +1015,7 @@ def session(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_
             say(f"{tid} {role}: waiting {int(wait_rl)} s for shared rate-limit cooldown")
             if not nap(wait_rl):
                 return "stopped", {}, ""
-        rc, meta, text, flag = invoke_claude(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw)
+        rc, meta, text, flag = invoke_agent(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw, tag=tag)
         blk = parse_block(text, tag)
         if flag != "ok":
             return flag, blk, text
@@ -564,22 +1049,62 @@ def session(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_
             return "stopped", {}, text
 
 
+BROWSER_FLAKE_MARKERS = ("did not run", "viewer failed to load", "TimeoutExpired", "timed out")
+
+
+def pattern_list(val: object) -> list[str]:
+    return [val] if isinstance(val, str) and val.strip() else [p for p in (val or []) if isinstance(p, str) and p.strip()]
+
+
+def matches_any(patterns: list[str], path: str) -> bool:
+    norm = path.replace("\\", "/")
+    return any(glob_regex(p).match(norm) for p in patterns)
+
+
+def can_run_targeted_parallel(settings: dict, tlist: list[str]) -> bool:
+    """Allow small non-browser targeted test runs to bypass TEST_LOCK when enough commit memory is free."""
+    if not settings.get("targeted_allow_parallel"):
+        return False
+    max_files = int(settings.get("targeted_parallel_max_files") or 5)
+    if not tlist or len(tlist) > max_files:
+        return False
+    bpats = pattern_list(settings.get("browser_test_paths"))
+    for f in tlist:
+        norm = f.replace("\\", "/")
+        if not norm.endswith(".py") or (bpats and matches_any(bpats, norm)):
+            return False
+    mem = free_memory_gb()
+    if mem is not None and mem[1] < float(settings.get("targeted_parallel_commit_gb") or 5.0):
+        return False
+    return True
+
+
 def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
-              failed_files: list[str] | None = None) -> tuple[str, float, str]:
-    """tests=None runs the full suite. Returns (pass / fail / timeout / stopped, seconds, tail of the output).
-    `failed_files`, when given, receives the test files with a failing test (sharded full suite only: it is what
-    the merge train reruns to find which task broke the suite)."""
+              failed_files: list[str] | None = None, only_files: list[str] | None = None,
+              exclude_pats: list[str] | None = None) -> tuple[str, float, str]:
+    """tests=None runs the full suite (or `only_files` / minus `exclude_pats`). Returns (pass / fail / timeout / stopped,
+    seconds, tail of the output). `failed_files`, when given, receives the test files with a failing test (sharded
+    suite only: it is what the merge train reruns to find which task broke the suite)."""
     tlist = tests.split() if tests else []
-    if tests is not None and not tlist:
+    if tests is not None and only_files is None and not tlist:
         return "pass", 0.0, "no targeted tests"
+    if only_files is not None and not only_files:
+        return "pass", 0.0, "no affected tests"
     t0 = time.time()
-    with TEST_LOCK:
+    use_targeted_lock = (tests is not None and only_files is None and not exclude_pats
+                         and can_run_targeted_parallel(settings, tlist))
+    lock = TARGETED_LOCK if use_targeted_lock else TEST_LOCK
+    with lock:
         t1 = time.time()
-        if tests is None and (int(settings.get("suite_shards") or 1) > 1 or int(settings.get("suite_shards_max") or 0) > 1):
-            done = run_suite_sharded(settings, cwd, timeout_s, failed_files)
+        sharded = (int(settings.get("suite_shards") or 1) > 1 or int(settings.get("suite_shards_max") or 0) > 1
+                   or only_files is not None or bool(exclude_pats))
+        if tests is None and sharded:
+            done = run_suite_sharded(settings, cwd, timeout_s, failed_files,
+                                     only_files=only_files, exclude_pats=exclude_pats)
             if done is not None:
                 return done[0], round(time.time() - t0, 1), done[1]
-        rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *tlist], cwd,
+        cmd_files = only_files if only_files is not None else tlist
+        rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *cmd_files], cwd,
                                       max(t1 + timeout_s - time.time(), 1), compute_env(settings))
     res = flag if flag != "ok" else ("pass" if rc == 0 else "fail")
     return res, round(time.time() - t0, 1), (out + err)[-1500:]
@@ -601,19 +1126,31 @@ def load_suite_times() -> dict[str, float]:
     return {}
 
 
-def plan_shards(counts: dict[str, int], times: dict[str, float], n: int) -> list[list[str]]:
+def plan_shards(counts: dict[str, int], times: dict[str, float], n: int,
+                group_pats: list[str] | None = None) -> list[list[str]]:
     """Longest file first onto the least loaded shard. A file never measured weighs its test count times the mean
-    seconds per test of the measured ones. Each shard keeps pytest's own file order."""
+    seconds per test of the measured ones. Each shard keeps pytest's own file order. When `group_pats` matches
+    multiple files alongside other files, keep those files together on one shard (e.g. one browser uvicorn server)."""
     known = [f for f in counts if f in times]
     per_test = sum(times[f] for f in known) / max(sum(counts[f] for f in known), 1) if known else 1.0
     weight = {f: max(times.get(f, counts[f] * per_test), 0.05) for f in counts}     # 0.05 s: a file is never free
     order = {f: i for i, f in enumerate(counts)}
-    shards: list[list[str]] = [[] for _ in range(min(n, len(counts)))]
+    grouped = [f for f in counts if group_pats and matches_any(group_pats, f)]
+    others = [f for f in counts if f not in grouped]
+    if len(grouped) >= 2 and others and n >= 2:
+        items: list[tuple[float, int, list[str]]] = [
+            (sum(weight[f] for f in grouped), min(order[f] for f in grouped), grouped)
+        ] + [(weight[f], order[f], [f]) for f in others]
+    else:
+        eff_n = min(n, 2) if (len(grouped) >= 2 and not others) else n
+        items = [(weight[f], order[f], [f]) for f in counts]
+        n = eff_n
+    shards: list[list[str]] = [[] for _ in range(min(n, len(items)))]
     load = [0.0] * len(shards)
-    for f in sorted(counts, key=lambda f: (-weight[f], order[f])):
+    for w, _, files in sorted(items, key=lambda x: (-x[0], x[1])):
         i = load.index(min(load))
-        shards[i].append(f)
-        load[i] += weight[f]
+        shards[i].extend(files)
+        load[i] += w
     return [sorted(s, key=order.get) for s in shards if s]
 
 
@@ -695,11 +1232,41 @@ def pick_shards(settings: dict, mem: tuple[float, float] | None, idle: float | N
                + (f", {idle:.1f} idle cores" if idle is not None else "") + f": {n} of at most {max(top, base)}, decided by {by}")
 
 
-def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: list[str] | None = None) -> tuple[str, str] | None:
-    """The full suite split by test file over `suite_shards` pytest processes running at once, so it uses idle cores.
-    Same verdict as one process: any shard failing fails the suite, any shard timing out times it out (a real failure
-    wins over a timeout: it is the more useful verdict). None means "run it the old way": the collection was not clean
-    (pytest then reports the error itself, exactly as before) or there is nothing to split.
+def prune_build_cache(bdir: str, keep: int) -> None:
+    """Keep the newest `keep` *.json entries in the persistent build cache and drop stale temp/claim files."""
+    if not os.path.isdir(bdir):
+        return
+    now = time.time()
+    jsons = []
+    for fn in os.listdir(bdir):
+        fp = os.path.join(bdir, fn)
+        if not os.path.isfile(fp):
+            continue
+        try:
+            mt = os.path.getmtime(fp)
+            if fn.endswith(".json"):
+                jsons.append((mt, fp))
+            elif (fn.endswith(".tmp") or fn.endswith(".claim")) and now - mt > 3600:
+                os.remove(fp)
+        except OSError:
+            pass
+    if keep >= 0 and len(jsons) > keep:
+        jsons.sort(key=lambda x: x[0], reverse=True)
+        for _, fp in jsons[keep:]:
+            try:
+                os.remove(fp)
+            except OSError:
+                pass
+
+
+def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: list[str] | None = None,
+                      only_files: list[str] | None = None,
+                      exclude_pats: list[str] | None = None) -> tuple[str, str] | None:
+    """The full suite (or `only_files` / minus `exclude_pats`) split by test file over `suite_shards` pytest processes
+    running at once, so it uses idle cores. Same verdict as one process: any shard failing fails the suite, any
+    shard timing out times it out (a real failure wins over a timeout: it is the more useful verdict). None means
+    "run it the old way": the collection was not clean (pytest then reports the error itself, exactly as before) or
+    there is nothing to split.
     Each shard gets omp_threads / shards BLAS threads (`suite_shard_threads` overrides), so N shards do not
     oversubscribe the cores, and no pytest cache, so shards never write the same file.
     With `suite_shards_max` the number of shards follows free memory and idle cores (pick_shards); `timeout_s` is
@@ -710,31 +1277,47 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     if n < base:        # fewer processes than planned: the same work takes longer, it is not a hang
         timeout_s = timeout_s * base / n
     deadline = time.time() + timeout_s
-    rc, out, err, flag = run_proc([py, "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider"], cwd,
-                                  max(deadline - time.time(), 1), compute_env(settings))
+    collect_cmd = [py, "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider", *(only_files or [])]
+    rc, out, err, flag = run_proc(collect_cmd, cwd, max(deadline - time.time(), 1), compute_env(settings))
     if flag != "ok":
         return flag, f"full suite: test collection {flag}\n" + (out + err)[-1200:]
     counts: dict[str, int] = {}
     for line in out.splitlines():
         m = re.match(r"^(\S.*?\.py): (\d+)$", line.strip())
         if m:
-            counts[m.group(1)] = counts.get(m.group(1), 0) + int(m.group(2))
-    if rc != 0 or not counts or (len(counts) < 2 and not adaptive):
+            f = m.group(1).replace("\\", "/")
+            counts[f] = counts.get(f, 0) + int(m.group(2))
+    if rc != 0 or not counts:
         return None
-    shards = plan_shards(counts, load_suite_times(), n)
+    if exclude_pats:
+        counts = {f: c for f, c in counts.items() if not matches_any(exclude_pats, f)}
+        if not counts:
+            return "pass", "0 test file(s) after exclusions"
+    if only_files is None and not exclude_pats and len(counts) < 2 and not adaptive:
+        return None
+    bpats = pattern_list(settings.get("browser_test_paths"))
+    group_pats = bpats if settings.get("suite_browser_one_shard", True) else None
+    shards = plan_shards(counts, load_suite_times(), n, group_pats=group_pats)
     threads = int(settings.get("suite_shard_threads") or max(1, int(settings["omp_threads"]) // len(shards)))
     env = compute_env(dict(settings, omp_threads=threads))
     xdir = tempfile.mkdtemp(prefix="run2_suite_")
-    # This run's own, empty twin caches, shared by its shards and removed after it. `suite_twin_cache`: an engine
-    # node is computed once per suite instead of once per test file (px2_twin/core/node_cache.py).
-    # `suite_fresh_builds`: run_build results are computed by the code under test, never read from the worktree's
-    # scratch/twin_cache, which outlives code changes (its key holds version strings, not the code).
-    cdir = tempfile.mkdtemp(prefix="run2_twin_") if settings.get("suite_twin_cache") or settings.get("suite_fresh_builds") else ""
-    for on, var, sub in ((settings.get("suite_twin_cache"), "PX2_TWIN_NODE_CACHE", "nodes"),
-                         (settings.get("suite_fresh_builds"), "PX2_TWIN_CACHE_DIR", "builds")):
-        if on:
-            env[var] = os.path.join(cdir, sub)
-            os.makedirs(env[var])
+    # Engine node sharing (node_cache.py) is per-suite and discarded afterwards; build cache can persist in
+    # run2_state/twin_build_cache because build.py's cache_key hashes all core/twin/sims/effort Python files.
+    persist_builds = bool(settings.get("suite_persist_builds")) and bool(settings.get("suite_fresh_builds"))
+    twin_node_on = bool(settings.get("suite_twin_cache"))
+    temp_builds = bool(settings.get("suite_fresh_builds")) and not persist_builds
+    cdir = tempfile.mkdtemp(prefix="run2_twin_") if (twin_node_on or temp_builds) else ""
+    bdir = ""
+    if twin_node_on:
+        env["PX2_TWIN_NODE_CACHE"] = os.path.join(cdir, "nodes")
+        os.makedirs(env["PX2_TWIN_NODE_CACHE"])
+    if persist_builds:
+        bdir = os.path.join(STATE, "twin_build_cache")
+        os.makedirs(bdir, exist_ok=True)
+        env["PX2_TWIN_CACHE_DIR"] = bdir
+    elif temp_builds:
+        env["PX2_TWIN_CACHE_DIR"] = os.path.join(cdir, "builds")
+        os.makedirs(env["PX2_TWIN_CACHE_DIR"])
     results: list[tuple[str, float, str]] = [("stopped", 0.0, "")] * len(shards)
 
     def one(i: int) -> None:
@@ -751,12 +1334,39 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
         w.join()
     verdicts = [r[0] for r in results]
     res = next((v for v in ("stopped", "fail", "timeout") if v in verdicts), "pass")
-    bad_files = record_suite_times(xdir, len(shards), counts)
+    is_partial = only_files is not None or bool(exclude_pats)
+    bad_files = record_suite_times(xdir, len(shards), counts, prune=not is_partial)
+    retry_note, retry_tail = "", ""
+    retries = int(settings.get("browser_flake_retries") or 0)
+    if res == "fail" and retries > 0 and bad_files and bpats and all(matches_any(bpats, f) for f in bad_files):
+        fail_text = "\n".join(results[i][2] for i, r in enumerate(results) if r[0] == "fail")
+        if any(m in fail_text for m in BROWSER_FLAKE_MARKERS):
+            orig_bad = list(bad_files)
+            for att in range(retries):
+                rem = deadline - time.time()
+                if rem <= 5:
+                    break
+                rc_r, o_r, e_r, fl_r = run_proc([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", *orig_bad],
+                                                cwd, rem, env)
+                if fl_r == "ok" and rc_r == 0:
+                    res = "pass"
+                    bad_files = []
+                    retry_note = f"; retried {len(orig_bad)} browser flake file(s) -> pass"
+                    say(f"browser flake retry ({att + 1}/{retries}) passed for {', '.join(orig_bad)}")
+                    break
+                retry_tail = f"--- browser flake retry {att + 1}/{retries} ({fl_r}, rc={rc_r}; {', '.join(orig_bad)}) ---\n" \
+                             + (o_r + e_r)[-800:].rstrip()
+                if fl_r == "stopped":
+                    res = "stopped"
+                    break
     if cdir:
         shutil.rmtree(cdir, ignore_errors=True)     # a temp folder this function made: nothing of the project
+    if bdir:
+        prune_build_cache(bdir, int(settings.get("suite_build_cache_max") or 20))
     if failed_files is not None:
         failed_files.extend(bad_files)
-    head = f"full suite in {len(shards)} parallel shards ({threads} BLAS thread(s) each{'; ' + why if why else ''}): " + ", ".join(
+    label = "affected suite" if only_files is not None else ("full suite (browser gated)" if exclude_pats else "full suite")
+    head = f"{label} in {len(shards)} parallel shards ({threads} BLAS thread(s) each{'; ' + why if why else ''}{retry_note}): " + ", ".join(
         f"#{i + 1} {r[0]} {r[1]:.0f} s" for i, r in enumerate(results))
     bad = [i for i, r in enumerate(results) if r[0] != "pass"] or [len(shards) - 1]
     room = max(1500 // len(bad), 500)
@@ -764,10 +1374,12 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     for i in bad:
         files = ", ".join(shards[i][:6]) + (" ..." if len(shards[i]) > 6 else "")
         parts.append(f"--- shard #{i + 1} ({results[i][0]}; {files}) ---\n" + results[i][2][-room:].rstrip())
+    if retry_tail:
+        parts.append(retry_tail)
     return res, "\n".join(parts + [head])      # the summary goes last: readers keep the end of this text
 
 
-def record_suite_times(xdir: str, n: int, counts: dict[str, int]) -> list[str]:
+def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = True) -> list[str]:
     """Seconds per test file from the shards' JUnit reports, kept for the next split. Best effort: never fails a run.
     Returns the test files with a failed or errored test (pytest's order), for the merge train."""
     import xml.etree.ElementTree as ET
@@ -794,7 +1406,7 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int]) -> list[str]:
         pass
     if not secs:
         return bad
-    times = {k: v for k, v in load_suite_times().items() if k in counts}
+    times = {k: v for k, v in load_suite_times().items() if (not prune or k in counts)}
     times.update({k: round(v, 2) for k, v in secs.items() if k in counts})
     try:
         tmp = suite_times_path() + ".tmp"
@@ -900,6 +1512,132 @@ def backup_cad(settings: dict, tid: str) -> tuple[bool, str]:
         return False, repr(exc)
 
 
+def sw_private_mem_gb() -> float:
+    """Total private memory (GB) of SLDWORKS processes on Windows, or 0.0 when stopped/unreadable."""
+    if os.name != "nt":
+        return 0.0
+    cmd = (
+        "$s=(Get-Process SLDWORKS -ErrorAction SilentlyContinue "
+        "| Measure-Object PrivateMemorySize64 -Sum).Sum; [double]$s"
+    )
+    try:
+        p = subprocess.run(["powershell", "-NoProfile", "-Command", cmd], capture_output=True, text=True, timeout=10)
+        raw = (p.stdout or "").strip().replace(",", ".")
+        return float(raw) / (1024**3) if raw else 0.0
+    except Exception:
+        return 0.0
+
+
+def cad_lock_files(cad_dir: str) -> list[str]:
+    """Return up to 20 SolidWorks ~$* lock file paths under cad_dir."""
+    locks: list[str] = []
+    if not cad_dir or not os.path.isdir(cad_dir):
+        return locks
+    for root, _, files in os.walk(cad_dir):
+        for fn in files:
+            if fn.startswith("~$"):
+                locks.append(os.path.join(root, fn))
+                if len(locks) >= 20:
+                    return locks
+    return locks
+
+
+def ensure_solidworks(settings: dict) -> tuple[bool, str]:
+    """Ensure SolidWorks is open, answering COM, and within sw_max_mem_gb before a needs_sw build or audit.
+
+    Never force-kills SolidWorks when a dialog (#32770) or unsaved dirty document is open.
+    """
+    sw_py = settings.get("sw_python") or r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe"
+    sw_exe = settings.get("sw_exe") or r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe"
+    max_gb = float(settings.get("sw_max_mem_gb") or 0)
+    probe = [sw_py, "-c", "import win32com.client; print(win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber())"]
+    com_rev = ""
+    try:
+        p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
+        if p.returncode == 0 and p.stdout.strip():
+            com_rev = p.stdout.strip()
+    except Exception:
+        pass
+
+    sw_win = os.path.join(STATE, "sw_windows.ps1")
+
+    def has_dialog() -> str:
+        if os.path.isfile(sw_win):
+            try:
+                w = subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", sw_win],
+                                   capture_output=True, text=True, timeout=15)
+                if "[#32770]" in (w.stdout or ""):
+                    return (w.stdout or "").strip()
+            except Exception:
+                pass
+        return ""
+
+    if com_rev:
+        mem_gb = sw_private_mem_gb() if max_gb > 0 else 0.0
+        if max_gb <= 0 or mem_gb <= max_gb:
+            return True, com_rev
+        dlg = has_dialog()
+        if dlg:
+            return False, "SolidWorks has a dialog open:\n" + dlg
+        clean_code = (
+            "import sys, win32com.client\n"
+            "sw = win32com.client.GetActiveObject('SldWorks.Application')\n"
+            "docs = sw.GetDocuments() or []\n"
+            "dirty = []\n"
+            "for d in docs:\n"
+            "    try:\n"
+            "        if d.GetSaveFlag(): dirty.append(d.GetPathName() or d.GetTitle())\n"
+            "    except Exception:\n"
+            "        dirty.append('<unknown>')\n"
+            "if dirty:\n"
+            "    print('DIRTY:' + '; '.join(dirty)); sys.exit(2)\n"
+            "sw.CloseAllDocuments(True); sw.ExitApp(); print('EXITED_CLEAN')\n"
+        )
+        try:
+            cp = subprocess.run([sw_py, "-c", clean_code], capture_output=True, text=True, timeout=15)
+            out_cp = ((cp.stdout or "") + (cp.stderr or "")).strip()
+        except Exception as exc:
+            cp = None
+            out_cp = repr(exc)
+        if cp is not None and (cp.returncode == 2 or "DIRTY:" in out_cp):
+            return False, f"SolidWorks at {mem_gb:.1f} GB (> {max_gb:.1f} GB) with unsaved dirty doc(s): {out_cp[:300]}"
+        if not os.path.isfile(sw_exe):
+            return False, f"SolidWorks executable not found: {sw_exe}"
+        say(f"SolidWorks private memory {mem_gb:.1f} GB > {max_gb:.1f} GB limit: restarting SLDWORKS.exe...")
+        for _ in range(8):
+            if sw_private_mem_gb() == 0.0:
+                break
+            time.sleep(1)
+    else:
+        dlg = has_dialog()
+        if dlg:
+            return False, "SolidWorks has a dialog open:\n" + dlg
+        if not os.path.isfile(sw_exe):
+            return False, f"SolidWorks executable not found: {sw_exe}"
+        locks = cad_lock_files(settings.get("cad_dir") or "")
+        if locks:
+            say(f"Warning: stale CAD lock file(s) present while COM is dead: {locks[:5]}")
+        say("SolidWorks not answering COM: restarting SLDWORKS.exe...")
+
+    subprocess.run(["taskkill", "/IM", "SLDWORKS.exe", "/F"], capture_output=True)
+    time.sleep(3)
+    flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    subprocess.Popen([sw_exe], creationflags=flags)
+    deadline = time.time() + float(settings.get("sw_start_timeout_s", 240))
+    while time.time() < deadline:
+        if os.path.exists(STOP_NOW):
+            return False, "Interrupted by STOP_NOW while waiting for SolidWorks"
+        try:
+            p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
+            if p.returncode == 0 and p.stdout.strip():
+                say(f"SolidWorks COM ready (rev {p.stdout.strip()})")
+                return True, p.stdout.strip()
+        except Exception:
+            pass
+        time.sleep(5)
+    return False, "SolidWorks did not register COM within timeout"
+
+
 def protected_touched(settings: dict, branch: str) -> list[str]:
     _, out = git_out(MAIN, "diff", "--name-only", f"main...{branch}")
     prot = tuple(settings["protected_paths"])
@@ -932,6 +1670,11 @@ LIGHT_MERGE_READERS = {
         "tests/test_drift_classification.py",               # every snapshot needs its classification.json entry
         "px2_twin/sims/latch_contact/test_twin_fixes.py",   # globs every snapshot, regenerates any latch profile spec
         "tests/test_validation.py",                         # CAD_INPUTS globs (trigger_v3_*.json) fingerprint the sims
+    ],
+    "data/cad_exports/**": [
+        "tests/test_validation.py",
+        "px2_twin/sims/shot_energy/test_masses.py",
+        "px2_twin/sims/string_opt/test_cam_variants.py",
     ],
     "docs/core/*.md": ["tests/test_core_line_endings.py"],  # globs docs/core/*.md
 }
@@ -995,6 +1738,35 @@ def light_merge_decision(patterns: list[str], changes: dict[str, list[tuple[str,
                  + (" ..." if n > 4 else "") + ")"
 
 
+def find_test_files_naming(cwd: str, names: list[str], skip: set[str] | None = None) -> list[str]:
+    """Return test_*.py files under LIGHT_MERGE_TEST_ROOTS whose text mentions any basename in `names`."""
+    out: list[str] = []
+    if not names:
+        return out
+    seen = skip or set()
+    for root in LIGHT_MERGE_TEST_ROOTS:
+        rpath = os.path.join(cwd, root)
+        if not os.path.isdir(rpath):
+            continue
+        for d, subs, files in os.walk(rpath):
+            subs[:] = sorted(s for s in subs if s not in ("__pycache__", "node_modules") and not s.startswith("."))
+            for fn in sorted(files):
+                if not (fn.startswith("test_") and fn.endswith(".py")):
+                    continue
+                fp = os.path.join(d, fn)
+                rel = os.path.relpath(fp, cwd).replace("\\", "/")
+                if rel in seen or rel in out:
+                    continue
+                try:
+                    with open(fp, encoding="utf-8", errors="replace") as f:
+                        text = f.read()
+                except OSError:
+                    continue
+                if any(n in text for n in names):
+                    out.append(rel)
+    return out
+
+
 def light_merge_tests(cwd: str, tasks: list[dict], paths: list[str]) -> list[str]:
     """The test list of a light merge, in `cwd` (the merge worktree): the tasks' own tests, LIGHT_MERGE_ALWAYS, the
     folder readers of the changed paths, then every test file whose text names a changed file. Fixed entries that
@@ -1015,24 +1787,180 @@ def light_merge_tests(cwd: str, tasks: list[dict], paths: list[str]) -> list[str
             for f in readers:
                 add(f)
     names = sorted({p.rsplit("/", 1)[-1] for p in paths if p})
-    for root in LIGHT_MERGE_TEST_ROOTS:
-        for d, subs, files in os.walk(os.path.join(cwd, root)):
+    out.extend(find_test_files_naming(cwd, names, set(out)))
+    return out
+
+
+def browser_needed(settings: dict, paths: list[str]) -> bool:
+    """True when any changed path can affect the 3D viewer / browser self-tests."""
+    pats = pattern_list(settings.get("browser_trigger_paths")) + pattern_list(settings.get("browser_test_paths"))
+    return bool(pats) and any(matches_any(pats, p) for p in paths)
+
+
+def _py_imports(path: str) -> list[tuple[int, str, list[str]]]:
+    """Return (level, module, imported_names) for imports in a Python file."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            tree = ast.parse(f.read())
+    except (OSError, SyntaxError):
+        return []
+    out: list[tuple[int, str, list[str]]] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                out.append((0, a.name, []))
+        elif isinstance(node, ast.ImportFrom):
+            out.append((node.level or 0, node.module or "", [a.name for a in node.names]))
+    return out
+
+
+def _resolve_import_targets(rel: str, level: int, mod: str, names: list[str], mod_to_file: dict[str, str]) -> set[str]:
+    targets: set[str] = set()
+    if level > 0:
+        parts = rel.split("/")[:-1]
+        if level - 1 <= len(parts):
+            base_parts = parts[:len(parts) - (level - 1)]
+            base = ".".join(base_parts)
+            full = f"{base}.{mod}" if (base and mod) else (base or mod)
+        else:
+            full = mod
+    else:
+        full = mod
+    candidates = [full] + [f"{full}.{n}" for n in names if full and n != "*"]
+    for c in candidates:
+        cur = c
+        while cur:
+            if cur in mod_to_file:
+                targets.add(mod_to_file[cur])
+                break
+            if "." not in cur:
+                break
+            cur = cur.rsplit(".", 1)[0]
+    return targets
+
+
+AFFECTED_FULL_CORE = ("px2_twin/core/engine.py", "px2_twin/core/registry.py",
+                      "px2_twin/core/schema.py", "px2_twin/core/paths.py")
+AFFECTED_DYNAMIC_RULES = [
+    ("px2_twin/web/3d/**", ["px2_twin/web/3d/**/test_*.py"]),
+    ("px2_twin/api/**", ["tests/test_api.py", "tests/test_twin_api.py", "tests/test_twin_ui.py",
+                          "tests/test_cycle_contract.py", "px2_twin/web/3d/**/test_*.py"]),
+    ("px2_twin/twin/**", ["px2_twin/twin/**/test_*.py", "tests/test_twin_*.py",
+                           "tests/test_cycle_contract.py", "tests/test_api.py", "px2_twin/web/3d/**/test_*.py"]),
+    ("px2_twin/effort/**", ["px2_twin/effort/**/test_*.py", "tests/test_twin_consistency.py",
+                             "px2_twin/web/3d/test_effort.py"]),
+    ("px2_twin/core/cycle*", ["tests/test_cycle_contract.py", "tests/test_twin_*.py", "px2_twin/web/3d/**/test_*.py"]),
+    ("px2_twin/core/validation.py", ["tests/test_validation*.py"]),
+    ("data/twin/**", ["px2_twin/twin/**/test_*.py", "tests/test_twin_*.py",
+                       "tests/test_cycle_contract.py", "px2_twin/web/3d/**/test_*.py"]),
+]
+
+
+def affected_merge_tests(cwd: str, tasks: list[dict], changes: dict[str, list[tuple[str, str]]],
+                         settings: dict) -> tuple[list[str] | None, str]:
+    """Select only test files affected by `changes` (AST reverse-imports + folder rules + filename scan).
+    Returns (None, reason) when a global/core file changed and the full suite should run instead."""
+    all_rows = [(st_l, p.replace("\\", "/")) for rows in changes.values() for st_l, p in rows]
+    if not all_rows:
+        return None, "no changed files detected"
+    for st_l, p in all_rows:
+        if p in ("conftest.py", "pyproject.toml"):
+            return None, f"{p} affects all tests"
+        if p.startswith(AFFECTED_FULL_CORE):
+            return None, f"{p} is core twin infrastructure"
+        if p.startswith("data/presets/"):
+            return None, f"{p} changes a preset"
+        if p.startswith("data/cad_snapshots/") and p != "data/cad_snapshots/classification.json" and st_l != "A":
+            return None, f"{p} modifies/deletes a CAD snapshot"
+        if p.split("/")[0] not in ("docs", "data", "px2_twin", "tests", "tools"):
+            return None, f"{p} is outside mapped folders"
+
+    changed_paths = sorted({p for _, p in all_rows})
+    task_own: list[str] = []
+    out: list[str] = []
+
+    def add(f: str, must_exist: bool = True) -> None:
+        if f not in out and (not must_exist or os.path.exists(os.path.join(cwd, *f.split("/")))):
+            out.append(f)
+
+    for t in tasks:
+        for f in (t.get("tests") or "").split():
+            if f not in task_own:
+                task_own.append(f)
+            add(f, must_exist=False)
+    for f in LIGHT_MERGE_ALWAYS:
+        add(f)
+    for pat, readers in LIGHT_MERGE_READERS.items():
+        if any(glob_regex(pat).match(p) for p in changed_paths):
+            for f in readers:
+                add(f)
+    for st_l, p in all_rows:
+        fn = p.rsplit("/", 1)[-1]
+        if st_l != "D" and p.startswith(("px2_twin/", "tests/")) and fn.startswith("test_") and fn.endswith(".py"):
+            add(p)
+
+    data_docs_names = sorted({p.rsplit("/", 1)[-1] for p in changed_paths if p.startswith(("docs/", "data/", "tools/"))})
+    for f in find_test_files_naming(cwd, data_docs_names, set(out)):
+        add(f)
+
+    mod_to_file: dict[str, str] = {}
+    all_py: list[str] = []
+    all_tests: list[str] = []
+    for root in ("px2_twin", "tools", "tests"):
+        rpath = os.path.join(cwd, root)
+        if not os.path.isdir(rpath):
+            continue
+        for d, subs, files in os.walk(rpath):
             subs[:] = sorted(s for s in subs if s not in ("__pycache__", "node_modules") and not s.startswith("."))
             for fn in sorted(files):
-                if not (fn.startswith("test_") and fn.endswith(".py")):
+                if not fn.endswith(".py"):
                     continue
-                fp = os.path.join(d, fn)
-                rel = os.path.relpath(fp, cwd).replace("\\", "/")
-                if rel in out:
-                    continue
-                try:
-                    with open(fp, encoding="utf-8", errors="replace") as f:
-                        text = f.read()
-                except OSError:
-                    continue
-                if any(n in text for n in names):
-                    out.append(rel)
-    return out
+                rel = os.path.relpath(os.path.join(d, fn), cwd).replace("\\", "/")
+                if root in ("px2_twin", "tools"):
+                    all_py.append(rel)
+                    parts = rel[:-3].split("/")
+                    if parts[-1] == "__init__":
+                        parts = parts[:-1]
+                    if parts:
+                        mod_to_file[".".join(parts)] = rel
+                if root in ("px2_twin", "tests") and fn.startswith("test_"):
+                    all_tests.append(rel)
+
+    reverse_deps: dict[str, set[str]] = {}
+    for rel in all_py + [t for t in all_tests if t.startswith("tests/")]:
+        for lvl, mod, names in _py_imports(os.path.join(cwd, *rel.split("/"))):
+            for tgt in _resolve_import_targets(rel, lvl, mod, names, mod_to_file):
+                reverse_deps.setdefault(tgt, set()).add(rel)
+
+    impacted_py = {p for p in changed_paths if p.endswith(".py") and p.startswith(("px2_twin/", "tools/"))}
+    seen_py: set[str] = set()
+    stack = list(impacted_py)
+    while stack:
+        cur = stack.pop()
+        if cur in seen_py:
+            continue
+        seen_py.add(cur)
+        for imp in reverse_deps.get(cur, ()):
+            if imp not in seen_py:
+                stack.append(imp)
+    changed_py_dirs = {p.rsplit("/", 1)[0] for p in impacted_py if "/" in p}
+    for tf in all_tests:
+        tdir = tf.rsplit("/", 1)[0] if "/" in tf else ""
+        if tf in seen_py or any(tdir == d or tdir.startswith(d + "/") for d in changed_py_dirs if d.startswith("px2_twin/")):
+            add(tf)
+
+    for src_pat, test_pats in AFFECTED_DYNAMIC_RULES:
+        if any(glob_regex(src_pat).match(p) for p in changed_paths):
+            for tp in test_pats:
+                rx = glob_regex(tp)
+                for tf in all_tests:
+                    if rx.match(tf):
+                        add(tf)
+
+    bpats = pattern_list(settings.get("browser_test_paths"))
+    if settings.get("browser_gate") and bpats and not browser_needed(settings, changed_paths):
+        out = [f for f in out if f in task_own or not matches_any(bpats, f)]
+    return out, f"affected tests ({len(out)} file(s) for {len(changed_paths)} changed file(s))"
 
 
 def light_merge_plan(settings: dict, st: dict, tasks: list[dict]) -> tuple[bool, str, list[str]]:
@@ -1206,14 +2134,19 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
     sha = cars[-1][1]
     if len(cars) > 1:
         say(f"merge train: {', '.join(ids)} merged together, one test run for all")
-    need_full = any(t["tier"] == 3 for t, _ in cars) or st["merges_since_full"] + len(cars) >= settings["full_suite_every"]
+    periodic_full = st["merges_since_full"] + len(cars) >= settings["full_suite_every"]
+    tier3_full = bool(settings.get("tier3_always_full", True)) and any(t["tier"] == 3 for t, _ in cars)
+    need_full = tier3_full or periodic_full
+    affected_on = bool(settings.get("merge_affected_only"))
     res, suite_s, tail, failed_files = "pass", 0.0, "", []
-    light = False
-    if need_full:
+    light, affected_ran, browser_skipped, complete_full = False, False, False, False
+    if need_full or affected_on:
         # Light merge: the train only adds docs and CAD paperwork, so the tests that read those replace the full suite.
         # Same verdicts as the full suite: a failure goes to rework (or, in a train, to the search for the culprit,
         # which with no failing file list falls back to the first task alone), a timeout is not judged.
-        light, why, paths = light_merge_plan(settings, st, [t for t, _ in cars])
+        changes = {t["id"]: branch_changes(st["tasks"][t["id"]]["branch"]) for t, _ in cars}
+        light, why = light_merge_decision(light_paths_setting(settings), changes)
+        paths = sorted({p for rows in changes.values() for _, p in rows})
         if light:
             tl = light_merge_tests(MERGE_WT, [t for t, _ in cars], paths)
             head = f"light merge of {', '.join(ids)}: {why}; {len(tl)} test file(s) instead of the full suite"
@@ -1222,10 +2155,32 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             res, suite_s, tail = run_tests(settings, MERGE_WT, " ".join(tl), settings["suite_timeout_s"])
             tail = f"{tail}\n{head}: {res} in {suite_s:.0f} s"     # the summary goes last, as in the full suite's text
         else:
-            say(f"full suite for {', '.join(ids)}: {why}")
-            MERGE_NOW["phase"] = "full suite"
-            res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"], failed_files)
-    what = "light merge tests" if light else "full suite"
+            tl_aff, aff_why = (None, "")
+            if affected_on and not need_full:
+                tl_aff, aff_why = affected_merge_tests(MERGE_WT, [t for t, _ in cars], changes, settings)
+            if tl_aff is not None:
+                affected_ran = True
+                rem_full = max(int(settings["full_suite_every"]) - (st["merges_since_full"] + len(cars)), 0)
+                head = f"affected merge of {', '.join(ids)}: {aff_why}; full suite in {rem_full} merge(s)"
+                say(head + ": " + " ".join(tl_aff[:12]) + (" ..." if len(tl_aff) > 12 else ""))
+                MERGE_NOW["phase"] = "affected tests"
+                res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"],
+                                               failed_files, only_files=tl_aff)
+                tail = f"{tail}\n{head}: {res} in {suite_s:.0f} s"
+            else:
+                bpats = pattern_list(settings.get("browser_test_paths"))
+                skip_browser = (bool(settings.get("browser_gate")) and not periodic_full
+                                and bool(bpats) and not browser_needed(settings, paths))
+                exclude_pats = bpats if skip_browser else None
+                browser_skipped = skip_browser
+                complete_full = not skip_browser
+                reason = aff_why if (affected_on and not need_full and aff_why) else why
+                gate_note = " (browser tests gated)" if skip_browser else ""
+                say(f"full suite for {', '.join(ids)}{gate_note}: {reason}")
+                MERGE_NOW["phase"] = "full suite"
+                res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"],
+                                               failed_files, exclude_pats=exclude_pats)
+    what = "light merge tests" if light else ("affected tests" if affected_ran else "full suite")
     if res == "fail" and len(cars) == 1:
         merge_failed(st, ids[0], what, tail)
         return settled + ids
@@ -1258,9 +2213,8 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
                             retry_after=time.time() + settings["merge_retry_wait_s"], rework_notes=f"main not fast-forwarded: {out[-400:]}")
         return settled + ids
     with STATE_LOCK:
-        full_ran = need_full and not light     # a light merge is not a full suite: main is not marked green by it
-        st["merges_since_full"] = 0 if full_ran else st["merges_since_full"] + len(cars)
-        if full_ran:
+        st["merges_since_full"] = 0 if complete_full else st["merges_since_full"] + len(cars)
+        if complete_full:
             st["green_sha"] = sha
         for k in ids:
             st["tasks"][k].update(status="done", suite_s=suite_s, rework_notes="", audit_text="", park_from="", updated=now_iso())
@@ -1306,6 +2260,10 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
         if not ok_b:
             return park(st, tid, f"{tid}: CAD backup failed before starting", b_msg, park_from=prev)
         cad_zip = b_msg
+        if settings.get("sw_auto_restart"):
+            ok_sw, sw_msg = ensure_solidworks(settings)
+            if not ok_sw:
+                return park(st, tid, f"{tid}: SolidWorks unavailable", sw_msg, park_from=prev)
     ok, msg = prepare_worktree(wt, ts["branch"], task.get("seed", ""))
     if not ok:
         return park(st, tid, "Worktree error", msg, park_from=prev)
@@ -1369,6 +2327,10 @@ def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     ok, msg = prepare_worktree(wt, ts["branch"], task.get("seed", ""))     # always: never audit whatever happens to be there
     if not ok:
         return park(st, tid, "Worktree error", msg, park_from="needs_audit")
+    if task.get("needs_sw") and settings.get("sw_auto_restart"):
+        ok_sw, sw_msg = ensure_solidworks(settings)
+        if not ok_sw:
+            return park(st, tid, f"{tid}: SolidWorks unavailable before audit", sw_msg, park_from="needs_audit")
     rnd = ts["audits"] + 1
     tip = git_out(wt, "rev-parse", "HEAD")[1]
     update_task(st, tid, status="auditing")

@@ -21,3 +21,5 @@ Today a CAD change reaches the twin's 3D view only through TWIN-13's manual how-
 
 ## Rules
 Read-only on the CAD (never save; `CloseAllDocuments(True)` after; the file-list check). NutV2 is frozen. SolidWorks one job at a time, the CAD toolbox, the three crash lessons (DESIGN_LOCK §6). FE runs under about 3 GB each. `docs/handoffs/CAD-SYNC.md` with `## Decisions`.
+
+Note (2026-12-06): the last merge failure was test_px2ops_identity[powershell] FileNotFoundError — the merge runner's PATH, fixed in the launch. Re-check the branch against today's main, rerun your targeted tests, and change nothing else.

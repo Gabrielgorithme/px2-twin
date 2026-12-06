@@ -2,6 +2,7 @@
 // with two layers: the static curves (drawn once per answer) and the cursor (redrawn on every timeline move, so
 // scrubbing stays cheap). One y axis per plot, never two.
 import { niceTicks, fmt } from "./series.js";
+import { themedContext, onTheme } from "./theme.js"; // TWIN-EDGE: one paint theme
 
 export const THEME = {
   ink: "#1d2228",
@@ -37,6 +38,7 @@ export class Plot {
     this.marks = [];
     this.cursor = null;
     new ResizeObserver(() => this.layout()).observe(host);
+    onTheme(() => this.layout());
   }
 
   setData({ series = [], limits = [], marks = [], bands = null, x = undefined, y = undefined, note = null }) {
@@ -98,7 +100,7 @@ export class Plot {
   Y(y) { const p = this.o.pad; return this.h - p.b - ((y - this.d.y0) / (this.d.y1 - this.d.y0)) * (this.h - p.t - p.b); }
 
   drawBase() {
-    const g = this.base.getContext("2d");
+    const g = themedContext(this.base.getContext("2d"));
     const K = THEME;
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     g.clearRect(0, 0, this.w, this.h);
@@ -274,7 +276,7 @@ export class Plot {
   }
 
   drawCursor() {
-    const g = this.top.getContext("2d");
+    const g = themedContext(this.top.getContext("2d"));
     if (!this.dpr) return;
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     g.clearRect(0, 0, this.w, this.h);

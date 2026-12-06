@@ -1027,6 +1027,451 @@ def T50_an_empty_light_merge_paths_turns_it_off():
     assert "tests/test_unrelated.py" in test_runs(c), "the full suite did not run every test file"
 
 
+@test
+def T51_broader_light_merge_handles_docs_fe_fields_and_cad_exports():
+    pats = ["docs/**", "data/cad_snapshots/classification.json", "new:data/cad_snapshots/**",
+            "new:data/fe_fields/**", "new:data/cad_exports/**"]
+    c = Ctx("t51", [task("A", 3)],
+            {"A.builder": [W("docs/carriage/MID-BR/bridge.py", "docs/ballistics/out.json",
+                             "data/fe_fields/Slider/L1.json", "data/cad_exports/exp1/mass.json")]},
+            light_merge_paths=pats)
+    light_setup(c, {"tests/test_validation.py": ""})
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done"}, (c.st(), out[-600:])
+    assert suite_runs(c) == 0, "the full suite ran for docs + new fe_fields/cad_exports"
+    assert "light merge of A:" in out, out[-900:]
+    ran = set(test_runs(c))
+    assert {"tests/test_line_endings.py", "tests/test_validation.py"} <= ran, ran
+    assert "tests/test_unrelated.py" not in ran, ran
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run2_t51", os.path.join(KIT, "run2.py"))
+    r2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r2)
+    assert r2.light_merge_decision(pats, {"X": [("A", "data/fe_fields/a/b.json")]})[0]
+    assert not r2.light_merge_decision(pats, {"X": [("M", "data/fe_fields/a/b.json")]})[0]
+    assert not r2.light_merge_decision(pats, {"X": [("M", "data/cad_exports/a/b.step")]})[0]
+
+
+@test
+def T52_affected_merge_runs_only_impacted_tests_and_periodic_full_suite():
+    c = Ctx("t52",
+            [task("A", 3), task("B", 3, deps=("A",)), task("C", 3, deps=("B",))],
+            {"A.builder": [W("px2_twin/sims/bolt/rail.py")],
+             "B.builder": [W("px2_twin/sims/shot/sim.py")],
+             "C.builder": [W("px2_twin/sims/bolt/rail.py")]},
+            merge_affected_only=True, tier3_always_full=False, full_suite_every=3, light_merge_paths=[], suite_shards=2)
+    for d_rel in ("px2_twin/sims/bolt", "px2_twin/sims/shot"):
+        os.makedirs(os.path.join(c.main, *d_rel.split("/")), exist_ok=True)
+    open(os.path.join(c.main, "px2_twin", "__init__.py"), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "sims", "__init__.py"), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "sims", "bolt", "__init__.py"), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "sims", "shot", "__init__.py"), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "sims", "bolt", "rail.py"), "w").write("X = 1\n")
+    open(os.path.join(c.main, "px2_twin", "sims", "shot", "sim.py"), "w").write("Y = 1\n")
+    recorder(c, "tests/test_line_endings.py")
+    recorder(c, "tests/test_unrelated.py")
+    recorder(c, "px2_twin/sims/bolt/test_rail.py", "if False:\n    from px2_twin.sims.bolt import rail\n")
+    recorder(c, "px2_twin/sims/shot/test_sim.py", "if False:\n    from px2_twin.sims.shot import sim\n")
+    slow_suite(c, 2)
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "sim packages")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done", "B": "done", "C": "done"}, (c.st(), out[-800:])
+    assert suite_runs(c) == 1, f"expected full suite only on 3rd merge, got {suite_runs(c)}"
+    assert "affected merge of A:" in out and "affected merge of B:" in out, out[-1200:]
+    ran = test_runs(c)
+    assert ran.count("tests/test_unrelated.py") == 1, ran
+    assert ran.count("px2_twin/sims/bolt/test_rail.py") == 2, ran
+    assert ran.count("px2_twin/sims/shot/test_sim.py") == 2, ran
+    times = json.loads(c.text("suite_durations.json") or "{}")
+    assert "tests/test_unrelated.py" in times, times
+
+
+@test
+def T53_browser_gate_skips_browser_tests_on_sim_change_and_runs_on_ui_change():
+    c = Ctx("t53",
+            [task("CORE", 3), task("UI", 3, deps=("CORE",))],
+            {"CORE.builder": [W("px2_twin/core/engine.py")],
+             "UI.builder": [W("px2_twin/web/3d/view.js")]},
+            merge_affected_only=True, tier3_always_full=False, full_suite_every=5, browser_gate=True,
+            light_merge_paths=[], suite_shards=2)
+    for d_rel in ("px2_twin/core", "px2_twin/web/3d"):
+        os.makedirs(os.path.join(c.main, *d_rel.split("/")), exist_ok=True)
+    open(os.path.join(c.main, "px2_twin", "__init__.py"), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "core", "engine.py"), "w").write("E = 1\n")
+    open(os.path.join(c.main, "px2_twin", "web", "3d", "view.js"), "w").write("// v1\n")
+    recorder(c, "tests/test_line_endings.py")
+    recorder(c, "px2_twin/web/3d/test_effort.py")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "core + web3d")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"CORE": "done", "UI": "done"}, (c.st(), out[-800:])
+    assert "browser tests gated" in out, out[-1200:]
+    ran = test_runs(c)
+    assert ran.count("px2_twin/web/3d/test_effort.py") == 1, ("expected browser test only on UI merge", ran)
+    assert ran.count("tests/test_line_endings.py") == 2, ran
+
+
+@test
+def T54_browser_flake_retry_recovers_one_load_flake_but_fails_real_bug():
+    c = Ctx("t54",
+            [task("FLAKE", 3, tests=""), task("REAL", 3, tests="", deps=("FLAKE",))],
+            {"FLAKE.builder": [W("px2_twin/web/3d/ok.js")],
+             "REAL.builder": [W("px2_twin/web/3d/bad.txt"), W("px2_twin/web/3d/bad.txt")]},
+            merge_affected_only=True, tier3_always_full=False, full_suite_every=5, browser_gate=True,
+            browser_flake_retries=1, light_merge_paths=[], suite_shards=2)
+    os.makedirs(os.path.join(c.main, "px2_twin", "web", "3d"), exist_ok=True)
+    open(os.path.join(c.main, "px2_twin", "web", "3d", "test_effort.py"), "w", newline="\n").write(
+        "import os\n"
+        "def test_viewer():\n"
+        "    if os.path.exists('px2_twin/web/3d/bad.txt'):\n"
+        "        assert False, 'real geometry regression'\n"
+        "    if os.path.basename(os.getcwd()) == 'merge':\n"
+        "        flag = os.path.join(os.environ['PX2_ROOT'], 'flaked_once.txt')\n"
+        "        if not os.path.exists(flag):\n"
+        "            open(flag, 'w').write('1')\n"
+        "            assert False, 'effort self-test did not run (viewer failed to load?)'\n"
+    )
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "browser flake test")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"FLAKE": "done", "REAL": "needs_human"}, (c.st(), out[-800:])
+    assert "browser flake retry" in out, out[-1200:]
+    assert len(c.calls("FLAKE", "builder")) == 1
+    assert "real geometry regression" in c.state()["REAL"]["decision_card"]["recommendation"]
+
+
+@test
+def T55_browser_tests_grouped_onto_one_shard():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run2_t55", os.path.join(KIT, "run2.py"))
+    r2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r2)
+    counts = {
+        "px2_twin/web/3d/test_effort.py": 1,
+        "px2_twin/web/3d/test_shot.py": 1,
+        "px2_twin/web/3d/test_twin11.py": 1,
+        "tests/test_a.py": 1, "tests/test_b.py": 1, "tests/test_c.py": 1, "tests/test_d.py": 1,
+    }
+    times = {
+        "px2_twin/web/3d/test_effort.py": 100.0,
+        "px2_twin/web/3d/test_shot.py": 80.0,
+        "px2_twin/web/3d/test_twin11.py": 70.0,
+        "tests/test_a.py": 150.0, "tests/test_b.py": 140.0, "tests/test_c.py": 130.0, "tests/test_d.py": 120.0,
+    }
+    shards = r2.plan_shards(counts, times, 3, group_pats=["px2_twin/web/3d/**"])
+    assert len(shards) == 3, shards
+    web_shards = [i for i, s in enumerate(shards) if any(f.startswith("px2_twin/web/3d/") for f in s)]
+    assert len(web_shards) == 1, f"browser tests split across shards: {shards}"
+
+
+@test
+def T56_targeted_parallel_does_not_wait_behind_running_merge_suite():
+    c = Ctx("t56",
+            [task("A", 2, tests=""), task("B", 2, tests="tests/test_fast.py")],
+            {"A.builder": [W("a.txt")], "B.builder": [dict(W("b.txt"), sleep=2)]},
+            targeted_allow_parallel=True, targeted_parallel_commit_gb=0.0, suite_shards=1)
+    open(os.path.join(c.main, "tests", "test_slow_merge.py"), "w", newline="\n").write(
+        "import os, time\n"
+        "def test_slow_at_merge():\n"
+        "    if os.path.basename(os.getcwd()) == 'merge':\n"
+        "        open(os.path.join(os.environ['PX2_ROOT'], 'ev.txt'), 'a').write('merge_start\\n')\n"
+        "        time.sleep(15)\n"
+        "        open(os.path.join(os.environ['PX2_ROOT'], 'ev.txt'), 'a').write('merge_end\\n')\n"
+    )
+    open(os.path.join(c.main, "tests", "test_fast.py"), "w", newline="\n").write(
+        "import os\n"
+        "def test_fast():\n"
+        "    if os.path.basename(os.getcwd()) != 'merge':\n"
+        "        open(os.path.join(os.environ['PX2_ROOT'], 'ev.txt'), 'a').write('targ_done\\n')\n"
+    )
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "parallel targeted test")
+    rc, out = c.run("run", "--workers", "2", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done", "B": "done"}, (c.st(), out[-600:])
+    ev = open(os.path.join(c.root, "ev.txt")).read().splitlines()
+    assert "targ_done" in ev and "merge_end" in ev, ev
+    assert ev.index("targ_done") < ev.index("merge_end"), f"targeted test waited for merge suite: {ev}"
+
+
+@test
+def T57_persistent_build_cache_reused_across_merges_and_pruned():
+    c = Ctx("t57",
+            [task("A", 2, tests=""), task("B", 2, tests="", deps=("A",))],
+            {"A.builder": [W("a.txt")], "B.builder": [W("b.txt")]},
+            suite_persist_builds=True, suite_fresh_builds=True, suite_build_cache_max=2, suite_shards=2)
+    open(os.path.join(c.main, "tests", "test_cache_probe.py"), "w", newline="\n").write(
+        "import os\n"
+        "def test_probe():\n"
+        "    if os.path.basename(os.getcwd()) != 'merge':\n"
+        "        return\n"
+        "    d = os.environ['PX2_TWIN_CACHE_DIR']\n"
+        "    prev = sorted(f for f in os.listdir(d) if f.endswith('.json'))\n"
+        "    open(os.path.join(os.environ['PX2_ROOT'], 'seen_cache.txt'), 'a').write(f'{len(prev)}\\n')\n"
+        "    for i in range(2):\n"
+        "        open(os.path.join(d, f'item_{len(prev)}_{i}.json'), 'w').write('{}')\n"
+    )
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "build cache probe")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done", "B": "done"}, (c.st(), out[-600:])
+    bdir = os.path.join(c.root, "run2_state", "twin_build_cache")
+    assert os.path.isdir(bdir)
+    kept = [f for f in os.listdir(bdir) if f.endswith(".json")]
+    assert len(kept) == 2, f"expected cache pruned to 2 files, got {kept}"
+    seen = [int(x) for x in open(os.path.join(c.root, "seen_cache.txt")).read().split()]
+    assert seen == [0, 2], f"expected 0 cached on 1st merge and 2 on 2nd merge, got {seen}"
+
+
+# Antigravity backend (AGY_PORT.md): a stand-in for `agentapi` that runs the `claude` stand-in above on the task part
+# of the prompt and writes its answer to the RESULT_FILE the preamble names, plus a stand-in language server that
+# answers every ConversationService / LanguageServerService call with an idle conversation.
+FAKE_AGY = r'''
+import json, os, re, subprocess, sys
+a = sys.argv[1:]
+if a[0] == "send-message":
+    print(json.dumps({"response": {"sendMessage": {"recipientId": a[-2]}}})); sys.exit(0)
+full, model = a[-1], [x for x in a if x.startswith("--model=")][0].split("=", 1)[1]
+pre, prompt = full.split("\n---\n\n", 1)
+resf = re.search(r"^RESULT_FILE: (.+)$", pre, re.M).group(1).strip()
+with open(os.environ["FAKE_AGY_LOG"], "a") as f:
+    f.write(json.dumps({"model": model, "cwd": os.getcwd(), "reads_claude_md": "CLAUDE.md" in pre,
+                        "shell_only": "BypassSandbox" in pre, "has_ids": bool(os.environ.get("ANTIGRAVITY_CSRF_TOKEN"))}) + "\n")
+p = subprocess.run([sys.executable, os.environ["FAKE_CLAUDE"], "-p", prompt, "--model", model], capture_output=True, text=True)
+if p.returncode:
+    print(p.stderr, file=sys.stderr); sys.exit(p.returncode)
+text = json.loads(p.stdout)["result"]
+if "```" in text:
+    open(resf, "w", encoding="utf-8").write(text)
+print(json.dumps({"response": {"newConversation": {"prompt": "...", "conversationId": "fake-%d" % os.getpid()}}}))
+'''
+AGY_SERVER: list = []
+
+
+def agy_settings(name: str) -> dict:
+    """Settings that point a Ctx at the Antigravity stand-ins (one stand-in language server for the whole selftest)."""
+    import http.server
+    import threading
+    if not AGY_SERVER:
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                ok = self.headers.get("x-antigravity-csrf-token") == "tok"
+                body = json.dumps({"state": {"runState": "RUN_STATE_IDLE"}} if ok else {"code": "unauthenticated"}).encode()
+                self.send_response(200 if ok else 401)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *a):
+                pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        AGY_SERVER.append(srv)
+    home = os.path.join(BASE, name, "agy_home")
+    os.makedirs(os.path.join(home, "daemon"))
+    json.dump({"pid": 1, "httpPort": AGY_SERVER[0].server_address[1], "csrfToken": "tok"},
+              open(os.path.join(home, "daemon", "hub_1.json"), "w"))
+    fake = os.path.join(BASE, name + "_fake_agy.py")
+    open(fake, "w", encoding="utf-8").write(FAKE_AGY)
+    return {"agent_backend": "antigravity", "agy_exe": [PY, fake], "agy_home": home, "agy_poll_s": 0.2,
+            "agy_idle_grace_s": 1, "agy_idle_settle_s": 1, "agy_models": {"default": "pro", "cheap": "flash"}}
+
+
+def agy_env(c: Ctx) -> None:
+    os.environ["FAKE_CLAUDE"] = os.path.join(c.root, "fake_claude.py")
+    os.environ["FAKE_AGY_LOG"] = os.path.join(c.root, "agy_calls.jsonl")
+
+
+@test
+def T58_antigravity_backend_builds_audits_and_merges():
+    c = Ctx("t58", [task("A", model="cheap")], {"A.builder": [W("a.txt")]}, **agy_settings("t58"))
+    agy_env(c)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.st() == {"A": "done"} and "a.txt" in c.on_main(), (c.st(), out[-900:])
+    assert [x["model"] for x in c.calls("A")] == ["flash", "pro"], "run2 model names were not mapped (agy_models)"
+    rows = [json.loads(l) for l in open(os.environ["FAKE_AGY_LOG"])]
+    assert all(r["reads_claude_md"] and r["shell_only"] and r["has_ids"] for r in rows), rows
+    assert all(os.path.normcase(r["cwd"]).startswith(os.path.normcase(os.path.join(c.root, "wt2"))) for r in rows), rows
+    m = [json.loads(l) for l in open(os.path.join(c.root, "run2_state", "metrics.jsonl"))]
+    assert [x["model"] for x in m] == ["agy:flash", "agy:pro"] and all(x["cost_usd"] == 0.0 for x in m), m
+    logs = os.listdir(os.path.join(c.root, "run2_state", "agy"))
+    assert len([f for f in logs if f.endswith("_result.md")]) == 2, logs
+
+
+@test
+def T59_antigravity_rate_limit_and_missing_result_follow_the_claude_rules():
+    c = Ctx("t59", [task("A")], {"A.builder": [{"rc": 1, "stderr": "RESOURCE_EXHAUSTED: quota"}, {"noblock": True},
+                                               W("a.txt")]}, **agy_settings("t59"))
+    agy_env(c)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.st() == {"A": "done"}, (c.st(), out[-900:])
+    assert "rate/usage limit hit" in out, out[-900:]
+    assert len(c.calls("A", "builder")) == 3, c.calls("A", "builder")
+
+
+@test
+def T60_no_language_server_is_an_infra_failure_not_a_verdict():
+    s = agy_settings("t60")
+    os.remove(os.path.join(s["agy_home"], "daemon", "hub_1.json"))
+    c = Ctx("t60", [task("A")], {"A.builder": [W("a.txt")]}, infra_retries=1, **s)
+    agy_env(c)
+    saved = {k: os.environ.pop(k) for k in ("ANTIGRAVITY_LS_ADDRESS", "ANTIGRAVITY_CSRF_TOKEN") if k in os.environ}
+    try:
+        rc, out = c.run("run", "--workers", "1", "--skip-preflight")
+    finally:
+        os.environ.update(saved)
+    assert c.st() == {"A": "needs_human"} and not c.calls("A"), (c.st(), out[-900:])
+    assert "no language server answers" in out, out[-900:]
+
+
+FAKE_AGY_CLI = r'''
+import json, os, subprocess, sys
+a = sys.argv[1:]
+full, model = a[a.index("-p") + 1], a[a.index("--model") + 1]
+pre, prompt = full.split("\n---\n\n", 1)
+with open(os.environ["FAKE_AGY_LOG"], "a") as f:
+    f.write(json.dumps({"model": model, "cwd": os.getcwd(), "reads_claude_md": "CLAUDE.md" in pre, "json": "json" in a,
+                        "dirs": [a[i + 1] for i, x in enumerate(a) if x == "--add-dir"],
+                        "temp": os.environ.get("TEMP", ""), "cwd_named": os.getcwd() in pre,
+                        "settings": a[a.index("--settings") + 1] if "--settings" in a else None,
+                        "head": prompt.splitlines()[0][:120] if prompt else ""}) + "\n")
+p = subprocess.run([sys.executable, os.environ["FAKE_CLAUDE"], "-p", prompt, "--model", model], capture_output=True, text=True)
+if p.returncode:
+    print(json.dumps({"conversation_id": "", "status": "ERROR", "response": "", "error": p.stderr.strip(), "num_turns": 0,
+                      "usage": {}, "finished_reason": "error"}))
+    sys.exit(1)
+print(json.dumps({"conversation_id": "c1", "status": "SUCCESS", "response": json.loads(p.stdout)["result"],
+                  "duration_seconds": 1.0, "num_turns": 3, "usage": {"input_tokens": 10, "output_tokens": 5}}))
+'''
+
+
+@test
+def T61_agy_cli_backend_builds_audits_and_merges_and_waits_out_a_quota():
+    fake = os.path.join(BASE, "t61_fake_agy_cli.py")
+    open(fake, "w", encoding="utf-8").write(FAKE_AGY_CLI)
+    c = Ctx("t61", [task("A", model="cheap")], {"A.builder": [{"rc": 1, "stderr": "RESOURCE_EXHAUSTED: quota"}, W("a.txt")]},
+            agent_backend="agy", agy_cli_exe=[PY, fake], agy_cli_models={"default": "hi", "cheap": "lo"})
+    agy_env(c)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.st() == {"A": "done"} and "a.txt" in c.on_main(), (c.st(), out[-900:])
+    assert "rate/usage limit hit" in out, out[-900:]
+    assert [x["model"] for x in c.calls("A")] == ["lo", "lo", "hi"], c.calls("A")
+    rows = [json.loads(l) for l in open(os.environ["FAKE_AGY_LOG"])]
+    assert all(r["reads_claude_md"] and r["json"] and r["cwd_named"] for r in rows), rows
+    assert all(os.path.normcase(r["cwd"]).startswith(os.path.normcase(os.path.join(c.root, "wt2"))) for r in rows), rows
+    for r in rows:      # the sandbox must reach the worktree (last), the shared git folder and the private temp folder
+        nd = [os.path.normcase(d) for d in r["dirs"]]
+        assert nd[-1] == os.path.normcase(os.path.normpath(r["cwd"])), r
+        assert os.path.normcase(os.path.join(c.main, ".git")) in nd and os.path.normcase(r["temp"]) in nd, r
+
+
+@test
+def T62_agy_cli_gives_the_cad_folder_and_sw_settings_to_solidworks_tasks_only():
+    fake = os.path.join(BASE, "t62_fake_agy_cli.py")
+    open(fake, "w", encoding="utf-8").write(FAKE_AGY_CLI)
+    cad = os.path.join(BASE, "t62_cad")
+    os.makedirs(cad, exist_ok=True)
+    sws = '{"permissions": {"allow": ["mcp(solidworks-2025)"]}}'
+    c = Ctx("t62", [task("SW", needs_sw=True), task("N")], {"SW.builder": [W("sw.txt")], "N.builder": [W("n.txt")]},
+            agent_backend="agy", agy_cli_exe=[PY, fake], agy_cli_models={"default": "hi"}, cad_dir=cad,
+            agy_cli_sw_settings=sws)
+    agy_env(c)
+    rc, out = c.run("run", "--workers", "1", "--cad", "--skip-preflight")
+    assert c.st() == {"SW": "done", "N": "done"}, (c.st(), out[-900:])
+    rows = [json.loads(l) for l in open(os.environ["FAKE_AGY_LOG"])]
+    sw_rows = [r for r in rows if "SW" in r["head"].split()]
+    n_rows = [r for r in rows if "N" in r["head"].split()]
+    assert sw_rows and n_rows, [r["head"] for r in rows]
+    for r in sw_rows:   # builder and auditor of the SolidWorks task: CAD folder before the worktree, the session settings
+        nd = [os.path.normcase(d) for d in r["dirs"]]
+        assert os.path.normcase(cad) in nd[:-1] and nd[-1] == os.path.normcase(os.path.normpath(r["cwd"])), r
+        assert r["settings"] == sws, r
+    for r in n_rows:    # any other task: neither
+        assert os.path.normcase(cad) not in [os.path.normcase(d) for d in r["dirs"]] and r["settings"] is None, r
+
+
+@test
+def T63_ensure_solidworks_restarts_above_mem_limit():
+    import importlib.util
+    from types import SimpleNamespace
+
+    spec = importlib.util.spec_from_file_location("run2_under_test", os.path.join(KIT, "run2.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    orig_mem = mod.sw_private_mem_gb
+    orig_run = mod.subprocess.run
+    orig_popen = mod.subprocess.Popen
+    orig_isfile = mod.os.path.isfile
+    orig_sleep = mod.time.sleep
+
+    try:
+        # Case a: COM responds & mem <= limit -> returns True without taskkill or Popen
+        calls = []
+        mod.sw_private_mem_gb = lambda: 2.5
+        mod.os.path.isfile = lambda p: True
+        mod.time.sleep = lambda _s: None
+
+        def run_a(cmd, **_kw):
+            calls.append(cmd)
+            return SimpleNamespace(returncode=0, stdout="33.0\n", stderr="")
+
+        popen_calls = []
+        mod.subprocess.run = run_a
+        mod.subprocess.Popen = lambda cmd, **_kw: popen_calls.append(cmd)
+        ok, msg = mod.ensure_solidworks({"sw_exe": "fake_sw.exe", "sw_python": "fake_py.exe", "sw_max_mem_gb": 6.0})
+        assert ok and msg == "33.0" and not popen_calls and len(calls) == 1, (ok, msg, popen_calls, calls)
+
+        # Case b: COM responds & mem > limit & dirty doc -> returns False without taskkill or Popen
+        calls.clear()
+        popen_calls.clear()
+        mod.sw_private_mem_gb = lambda: 7.5
+
+        def run_b(cmd, **_kw):
+            calls.append(cmd)
+            joined = " ".join(str(x) for x in cmd)
+            if "RevisionNumber" in joined:
+                return SimpleNamespace(returncode=0, stdout="33.0\n", stderr="")
+            if "sw_windows.ps1" in joined:
+                return SimpleNamespace(returncode=0, stdout="SLDWORKS 1: responding True\n", stderr="")
+            if "GetSaveFlag" in joined:
+                return SimpleNamespace(returncode=2, stdout="DIRTY:NutV2.SLDPRT\n", stderr="")
+            raise AssertionError(f"Unexpected cmd in dirty case: {cmd}")
+
+        mod.subprocess.run = run_b
+        ok, msg = mod.ensure_solidworks({"sw_exe": "fake_sw.exe", "sw_python": "fake_py.exe", "sw_max_mem_gb": 6.0})
+        assert (not ok) and "unsaved dirty" in msg and not popen_calls, (ok, msg, popen_calls)
+
+        # Case c: COM responds & mem > limit & clean docs -> closes clean, relaunches, waits COM -> True
+        calls.clear()
+        popen_calls.clear()
+        mem_seq = iter([7.5, 0.0])
+        rev_seq = iter(["33.0\n", "33.0\n"])
+        mod.sw_private_mem_gb = lambda: next(mem_seq, 0.0)
+
+        def run_c(cmd, **_kw):
+            calls.append(cmd)
+            joined = " ".join(str(x) for x in cmd)
+            if "RevisionNumber" in joined:
+                return SimpleNamespace(returncode=0, stdout=next(rev_seq, "33.0\n"), stderr="")
+            if "sw_windows.ps1" in joined:
+                return SimpleNamespace(returncode=0, stdout="SLDWORKS 1: responding True\n", stderr="")
+            if "GetSaveFlag" in joined:
+                return SimpleNamespace(returncode=0, stdout="EXITED_CLEAN\n", stderr="")
+            if "taskkill" in joined:
+                return SimpleNamespace(returncode=0, stdout="", stderr="")
+            raise AssertionError(f"Unexpected cmd in clean restart case: {cmd}")
+
+        mod.subprocess.run = run_c
+        ok, msg = mod.ensure_solidworks({"sw_exe": "fake_sw.exe", "sw_python": "fake_py.exe", "sw_max_mem_gb": 6.0, "sw_start_timeout_s": 10})
+        assert ok and msg == "33.0", (ok, msg)
+        assert any("GetSaveFlag" in " ".join(str(x) for x in c) for c in calls), calls
+        assert popen_calls == [["fake_sw.exe"]], popen_calls
+    finally:
+        mod.sw_private_mem_gb = orig_mem
+        mod.subprocess.run = orig_run
+        mod.subprocess.Popen = orig_popen
+        mod.os.path.isfile = orig_isfile
+        mod.time.sleep = orig_sleep
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []

@@ -17,7 +17,7 @@ import { shotPoint } from "./hud.js";
 import { plainError } from "./polish.js";
 
 export const REF_BOLTS_GR = [154, 250, 400]; // DESIGN_LOCK section 2: always side by side
-export const EA_KN = [75, 300, 1200]; // BAL-04's string EA band (assumed), the API's allowed values
+export const EA_KN = [75, 300, 1200]; // BAL-04's string EA band (assumed); a build's run_info may add its own (STR-MODEL)
 export const SLOWMO = [100, 200, 400, 1000, 2000]; // shown as 1/x
 export const DEFAULT_SLOWMO = 400;
 export const SHOT_PHASES = ["launch", "after_shot"];
@@ -51,6 +51,12 @@ export class ShotMode {
   // ---------------------------------------------------------------- data
   async loadInfo() {
     this.info = await fetchTwin(`/api/twin/run_info?build=${encodeURIComponent(this.build)}`, undefined, this.onWait);
+    // STR-MODEL: a build on the sized strings answers at its own EA (222.5 kN, band 158.9-270.2) besides BAL-04's
+    const ea = this.info?.ea_kN;
+    if (ea && Array.isArray(ea.allowed) && ea.allowed.includes(ea.default)) {
+      this.eaOptions = ea.allowed;
+      this.req.ea_kN = ea.default;
+    }
     return this.info;
   }
 
@@ -269,7 +275,7 @@ export class ShotMode {
     dry.checked = this.req.dry_fire;
     dry.addEventListener("change", () => this.request({ dry_fire: dry.checked }));
     const ea = $("ea-kn");
-    ea.innerHTML = EA_KN.map((x) => `<option value="${x}" ${x === this.req.ea_kN ? "selected" : ""}>${x} kN</option>`).join("");
+    ea.innerHTML = (this.eaOptions || EA_KN).map((x) => `<option value="${x}" ${x === this.req.ea_kN ? "selected" : ""}>${x} kN</option>`).join("");
     ea.addEventListener("change", () => this.request({ ea_kN: Number(ea.value) }));
     $("ea-prov").innerHTML = `${provChip("assumed")}`;
     const go = (k) => {

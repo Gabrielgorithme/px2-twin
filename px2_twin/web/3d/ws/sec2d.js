@@ -3,6 +3,7 @@
 // area, a footer for the values at the cursor. Placement and drawing only: every number comes from the payload or
 // the build's geometry routes.
 import { effortColour, NO_MODEL } from "../effort.js";
+import { themedContext, onTheme, isDark, isThemed } from "./theme.js"; // TWIN-EDGE: one paint theme
 
 export const K = {
   ink: "#1d2228",
@@ -38,6 +39,7 @@ export class Section2D {
     this.footerLines = footer;
     this.pad = pad;
     new ResizeObserver(() => this.layout()).observe(host);
+    onTheme(() => this.layout());
   }
 
   layout() {
@@ -57,7 +59,7 @@ export class Section2D {
 
   // start a frame: returns the 2D context, or null when the canvas has no size yet
   begin() {
-    const g = this.cv.getContext("2d");
+    const g = themedContext(this.cv.getContext("2d"));
     if (!this.dpr) return null;
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     g.clearRect(0, 0, this.w, this.h);
@@ -127,7 +129,8 @@ export class Section2D {
     if (!pts || pts.length < 2) return;
     const g = this.g;
     this.path(pts);
-    if (fill) { g.globalAlpha = alpha; g.fillStyle = fill; g.fill(); g.globalAlpha = 1; }
+    // dark: an effort colour is drawn opaque, so a part is the legend's colour and not a blend with the dark paper
+    if (fill) { g.globalAlpha = isDark() && !isThemed(fill) ? 1 : alpha; g.fillStyle = fill; g.fill(); g.globalAlpha = 1; }
     if (hatch) { this.path(pts); this.hatchPath(typeof hatch === "string" ? hatch : K.plateHatch); this.path(pts); }
     if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); }
   }

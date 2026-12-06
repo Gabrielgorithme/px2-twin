@@ -178,18 +178,22 @@ def timeline(f: Any, r: ShotResult, z_string: float | None, step_us: float = TIM
 
 
 def family_setup(design: DesignSpec, cad: CadSnapshot, nock_kink_y: float, length_kink_y: float | None = None,
-                 calibration: dict | None = None, cam_polylines=None) -> Any:
-    """The nock-path static family (build.Setup) exactly as ``ShotDynamicsSim.run`` builds it (run calls this)."""
+                 calibration: dict | None = None, cam_polylines=None, nock_kink_r: float | None = None) -> Any:
+    """The nock-path static family (build.Setup) exactly as ``ShotDynamicsSim.run`` builds it (run calls this).
+
+    nock_kink_r (STR-MODEL): radius of the string centreline's arc round the nock (None = the snapshot's
+    hook_pin_r_mm, unchanged)."""
     cal = dict(calibration or {})
     if cam_polylines is None:
         return solve_family(design, cad, nock_kink_y, length_kink_y, mass_overrides=cal or None,
-                            source=f"draw_force.solve_at_string_x kink_y={nock_kink_y}")
+                            source=f"draw_force.solve_at_string_x kink_y={nock_kink_y}", kink_r=nock_kink_r)
     from px2_twin.sims.draw_force.sim import SIM as DRAW_SIM
 
     dff, _ = DRAW_SIM.solve_at_string_x(design, cad, [], kink_y=nock_kink_y, length_kink_y=length_kink_y,
-                                        cam_polylines=cam_polylines)
+                                        cam_polylines=cam_polylines, kink_r=nock_kink_r)
     setup = solve_family(design, cad, nock_kink_y, length_kink_y, mass_overrides=cal or None, df_out=dff,
-                         source=f"draw_force.solve_at_string_x kink_y={nock_kink_y}, cam_polylines given")
+                         source=f"draw_force.solve_at_string_x kink_y={nock_kink_y}, cam_polylines given",
+                         kink_r=nock_kink_r)
     setup.cam_polyline = cam_polylines[0]
     return setup
 
@@ -242,7 +246,7 @@ class ShotDynamicsSim(SimModule):
     name = "shot_dynamics"
     label = "Shot dynamics, time domain (0D + timeline)"
     plane = "XY"
-    version = "1.3.0"  # STR-SEAT: optional nut_kink_r (the nut seat's arc radius) for the nut-held energy probe; default None unchanged. 1.2.1 TWIN-CHK: additive timeline field v_nock_mps (the model's own history column); nothing computed changes. 1.2.0 TWIN-5: additive timeline fields (load directions, tangent points, limb strain) and dry_fire_timeline; nothing computed changes. 1.1.0 TWIN-1: optional cam_polylines argument (a proposed cam, e.g. STR-03's cam D), passed to its own draw_force solves (family and nut probe); default None unchanged. 1.0.0 BAL-03
+    version = "1.4.0"  # STR-MODEL: optional nock_kink_r (sized cord round the nock's rear round); default None unchanged. 1.3.0 STR-SEAT: optional nut_kink_r (the nut seat's arc radius) for the nut-held energy probe; default None unchanged. 1.2.1 TWIN-CHK: additive timeline field v_nock_mps (the model's own history column); nothing computed changes. 1.2.0 TWIN-5: additive timeline fields (load directions, tangent points, limb strain) and dry_fire_timeline; nothing computed changes. 1.1.0 TWIN-1: optional cam_polylines argument (a proposed cam, e.g. STR-03's cam D), passed to its own draw_force solves (family and nut probe); default None unchanged. 1.0.0 BAL-03
     requires = ["draw_force", "latch_contact", "shot_energy"]
     design_sections = ("limbs_strings", "solver", "latch")
     # CORE-03: the engine passes this package's calibration items (BAL-01 mass items, the shape
@@ -254,7 +258,7 @@ class ShotDynamicsSim(SimModule):
             nock_kink_y: float | None = None, length_kink_y: float | None = None, bolts_gr: tuple = BOLTS_GR,
             ea_n: float = EA_NOMINAL_N, dt_us: float = DT_US_NOMINAL, nut_kink: float | None = None,
             nut_kink_r: float | None = None,
-            e_shot_j: float | None = None, cam_polylines=None) -> tuple[ShotDynamicsOutput, list[CheckResult]]:
+            e_shot_j: float | None = None, cam_polylines=None, nock_kink_r: float | None = None) -> tuple[ShotDynamicsOutput, list[CheckResult]]:
         """cam_polylines (TWIN-1): other cam pitch curves, as draw_force.solve_at_string_x takes them, used by this
         sim's own draw_force solves (the nock-path family and the nut-held probe) and as the family's primary track,
         as shot_dynamics.after_shot_pick does for the STR-03 pick. None = the snapshot's cam (default, unchanged).
@@ -267,7 +271,9 @@ class ShotDynamicsSim(SimModule):
         else:
             k_src = "given by the caller"
         cal = dict(calibration or {})
-        setup = family_setup(design, cad, nock_kink_y, length_kink_y, cal, cam_polylines)
+        setup = family_setup(design, cad, nock_kink_y, length_kink_y, cal, cam_polylines, nock_kink_r)
+        if nock_kink_r is not None:
+            k_src += f"; kink arc radius {float(nock_kink_r):.4f} (STR-MODEL: nock rear round R1.25 + served offset)"
         fam = setup.family
         f = setup.fields(ea_n)
         x_lo, x_hi = fam.x_brace - float(fam.s[-1]), fam.x_brace

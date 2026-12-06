@@ -1,0 +1,261 @@
+"""FE-TEX tests: read-only FE field endpoint + path guard, manifest export-all idempotency,
+live linear parameter scaling + nonlinear/past-yield/ratio-drift guards, and one browser self-test.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pytest
+from fastapi.testclient import TestClient
+
+REPO = Path(__file__).resolve().parents[3]
+V3D = Path(__file__).resolve().parent
+sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(V3D / "checks"))
+from headless_dump import dump_dom  # noqa: E402
+
+BROWSERS = [
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+]
+BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
+
+
+def test_fe_tex_files_lf_and_no_external_urls():
+    pat = re.compile(r"(?:src|href|from|import|fetch)\s*[=(]?\s*[\"'`]\s*(?:https?:)?//", re.I)
+    files = [
+        V3D / "fe_stress.js", V3D / "looks.js", V3D / "overlays.js", V3D / "viewer.js",
+        V3D / "ws" / "workstation.js", V3D / "ws_v" / "a" / "va_look.js",
+        V3D / "ws_v" / "a" / "a.js", V3D / "ws_v" / "a" / "a.css", V3D / "ws_v" / "a" / "fe_check.js",
+        REPO / "px2_twin" / "twin" / "fe_fields.py",
+    ]
+    for p in files:
+        b = p.read_bytes()
+        assert b"\r\n" not in b, f"CRLF in {p}"
+        if p.suffix in (".js", ".css"):
+            assert not pat.search(b.decode("utf-8")), f"external URL in {p}"
+
+
+def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
+    from px2_twin.api.server import app
+    from px2_twin.twin.fe_fields import discover_fe_fields
+
+    client = TestClient(app)
+    r = client.get("/api/fe_fields")
+    assert r.status_code == 200
+    cat = r.json()
+    ids = {f["id"] for f in cat["fields"]}
+    assert "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075" in ids
+    assert "MirrorSliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075" in ids
+    for f in cat["fields"]:
+        assert f["stale"] is False
+        rm = client.get(f["urls"]["meta"])
+        ru = client.get(f["urls"]["u"])
+        rvm = client.get(f["urls"]["vm"])
+        assert rm.status_code == 200 and ru.status_code == 200 and rvm.status_code == 200
+        meta = rm.json()
+        assert meta["version"] == "1.1" and meta["allowable_MPa"] == 455.0
+        assert len(ru.content) == len(rvm.content) == meta["n_vertices"] * 2
+
+    # Auto-discovery of a future study (e.g. FE-CAM) + _archive skip + stale glb_sha256 detection
+    cam_dir = tmp_path / "LeftCam"
+    cam_dir.mkdir()
+    (tmp_path / "LeftCam" / "_archive").mkdir()
+    (tmp_path / "LeftCam" / "_archive" / "old.json").write_text(
+        json.dumps({"format": "px2.fe_field", "part": "LeftCam#1"}), encoding="utf-8", newline="\n"
+    )
+    (cam_dir / "shot_peak_cam.json").write_text(
+        json.dumps({
+            "format": "px2.fe_field", "version": "1.1", "part": "LeftCam#1",
+            "mesh_set": cat["mesh_set"], "glb_sha256": "0000deadbeef",
+            "n_vertices": 10, "load_case": "shot_peak_cam", "case_group": "shot_peak",
+            "allowable_MPa": 503.0, "allowable_name": "7075-T6 Sy 503 MPa",
+            "scales_linearly": True, "files": {"vm": "shot_peak_cam.vm.f16", "u": "shot_peak_cam.u.f16"},
+        }),
+        encoding="utf-8", newline="\n",
+    )
+    d = discover_fe_fields(base_dir=tmp_path)
+    assert [f["id"] for f in d["fields"]] == ["LeftCam/shot_peak_cam"]
+    assert d["fields"][0]["stale"] is True
+
+
+@pytest.mark.parametrize("bad_rel", [
+    "../presets/cad_baseline.json",
+    "%2e%2e/presets/cad_baseline.json",
+    "SliderBody_MidPlateV2/../../presets/cad_baseline.json",
+    "..\\..\\CLAUDE.md",
+    "/etc/passwd",
+    "C:/PX2work/wt2/w3/CLAUDE.md",
+    "SliderBody_MidPlateV2/_archive/L1_cocking_string_x_-138_64_as_drawn.json",
+    "manifest.exe",
+    "a\x00b.json",
+    "a%00b.json",
+])
+def test_fe_fields_refuses_paths_outside_data_fe_fields(bad_rel):
+    from px2_twin.api.server import app
+    from px2_twin.twin.fe_fields import resolve_fe_field_path
+
+    if "%" not in bad_rel:
+        with pytest.raises(PermissionError):
+            resolve_fe_field_path(bad_rel)
+    if "\x00" not in bad_rel:
+        client = TestClient(app)
+        r = client.get(f"/api/fe_fields/{bad_rel}")
+        assert r.status_code in (403, 404)
+
+
+def test_export_all_idempotent_and_never_solves(tmp_path, monkeypatch):
+    from tools import fe
+    from tools.fe import api as fe_api
+
+    def fail_solve(*_a, **_kw):
+        raise AssertionError("export-all must never invoke fe.solve")
+
+    monkeypatch.setattr(fe_api, "solve", fail_solve)
+    r1 = fe.export_all(out_root=tmp_path, quiet=True)
+    assert len(r1["exported"]) == 2 and r1["skipped"] == []
+    m1 = (tmp_path / "SliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.json")
+    u1 = (tmp_path / "SliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.u.f16")
+    m2 = (tmp_path / "MirrorSliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.json")
+    assert m1.exists() and u1.exists() and m2.exists()
+    meta1 = json.loads(m1.read_text(encoding="utf-8"))
+    meta2 = json.loads(m2.read_text(encoding="utf-8"))
+    assert meta1["version"] == "1.1" and meta1["allowable_MPa"] == 455.0
+    assert meta1["case_group"] == "latched"
+    assert meta1["scaling"]["mode"] == "linear" and meta1["scaling"]["channel"] == "slot_front_N"
+    assert meta2["part"] == "MirrorSliderBody_MidPlateV2#1"
+    assert abs(meta2["governing_peak"]["twin_vm_MPa"] - meta1["governing_peak"]["twin_vm_MPa"]) < 0.2
+
+    mtime_before = u1.stat().st_mtime_ns
+    t0 = time.perf_counter()
+    r2 = fe.export_all(out_root=tmp_path, quiet=True)
+    dt = time.perf_counter() - t0
+    assert r2["exported"] == [] and len(r2["skipped"]) == 2
+    assert u1.stat().st_mtime_ns == mtime_before
+    assert dt < 2.0
+
+
+def test_live_scaling_and_honesty_guards(tmp_path):
+    from px2_twin.api.server import app
+    from px2_twin.twin.fe_fields import compute_fe_scales, evaluate_field_scale
+    from px2_twin.twin.service import SERVICE
+
+    SERVICE.warm("p2_pick")
+    client = TestClient(app)
+
+    # 1. Real endpoint on MidPlateV2 across p2_pick timeline
+    rs = client.post("/api/fe_fields/scale", json={"build": "p2_pick", "bolt_gr": 250, "ea_kN": 300, "n": 241})
+    assert rs.status_code == 200
+    sc = rs.json()
+    mid = sc["fields"]["SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075"]
+    assert mid["peak"]["status"] in ("scaled", "ratio_drift")
+    assert mid["peak"]["live_load_N"] > 150.0
+    assert abs(mid["peak"]["scale"] - mid["peak"]["live_load_N"] / mid["peak"]["ref_load_N"]) < 1e-5
+    assert any(s["status"] == "no_load" for s in mid["samples"])  # shot/stow phases have no slot_front_N
+
+    # 2. Synthetic linear (Tp_N), nonlinear (mode: none), past-yield, superposition, and v1.0 fields on 154 vs 250 vs dry fire
+    for case_name, meta in [
+        ("cam_lin", {
+            "format": "px2.fe_field", "version": "1.1", "part": "LeftCam#1", "mesh_set": sc["mesh_set"],
+            "glb_sha256": sc["glb_sha256"], "n_vertices": 4, "load_case": "cam_lin", "case_group": "shot_peak",
+            "allowable_MPa": 503.0, "scales_linearly": True,
+            "governing_peak": {"twin_u": 0.45},
+            "scaling": {"mode": "linear", "channel": "Tp_N", "ref_load_N": 400.0, "valid_u_max": 1.0},
+        }),
+        ("clamp_nl", {
+            "format": "px2.fe_field", "version": "1.1", "part": "LimbClamp#1", "mesh_set": sc["mesh_set"],
+            "glb_sha256": sc["glb_sha256"], "n_vertices": 4, "load_case": "clamp_nl", "case_group": "shot_peak",
+            "allowable_MPa": 503.0, "scales_linearly": False,
+            "governing_peak": {"twin_u": 0.69},
+            "scaling": {"mode": "none", "channel": "clamp_N", "ref_load_N": 1000.0, "note": "contact nonlinear"},
+        }),
+        ("cam_sup", {
+            "format": "px2.fe_field", "version": "1.1", "part": "MirrorLeftCam#1", "mesh_set": sc["mesh_set"],
+            "glb_sha256": sc["glb_sha256"], "n_vertices": 4, "load_case": "cam_sup", "case_group": "shot_peak",
+            "allowable_MPa": 503.0, "scales_linearly": True,
+            "governing_peak": {"twin_u": 0.30},
+            "scaling": {"mode": "superposition", "basis": [
+                {"channel": "Tp_N", "ref_load_N": 400.0},
+                {"channel": "Ts_N", "ref_load_N": 800.0},
+            ], "valid_u_max": 1.0},
+        }),
+        ("legacy_v10", {
+            "format": "px2.fe_field", "version": "1.0", "part": "Sear#1", "mesh_set": sc["mesh_set"],
+            "glb_sha256": sc["glb_sha256"], "n_vertices": 4, "load_case": "legacy_v10",
+            "allowable_MPa": 655.0, "scales_linearly": True, "governing_peak": {"twin_u": 0.25},
+        }),
+    ]:
+        pdir = tmp_path / meta["part"].split("#")[0]
+        pdir.mkdir(exist_ok=True)
+        (pdir / f"{case_name}.json").write_text(json.dumps(meta), encoding="utf-8", newline="\n")
+        (pdir / f"{case_name}.u.f16").write_bytes(np.zeros(4, dtype="<f2").tobytes())
+        (pdir / f"{case_name}.vm.f16").write_bytes(np.zeros(4, dtype="<f2").tobytes())
+
+    tl_154 = json.loads(SERVICE.timeline("p2_pick", bolt_gr=154, ea_kN=300, n=241))
+    tl_250 = json.loads(SERVICE.timeline("p2_pick", bolt_gr=250, ea_kN=300, n=241))
+    tl_dry = json.loads(SERVICE.timeline("p2_pick", dry_fire=True, ea_kN=1200, n=241))
+
+    s154 = compute_fe_scales(tl_154, include_samples=False, base_dir=tmp_path)["fields"]
+    s250 = compute_fe_scales(tl_250, include_samples=False, base_dir=tmp_path)["fields"]
+    sdry = compute_fe_scales(tl_dry, include_samples=False, base_dir=tmp_path)["fields"]
+
+    # Exact linear proportion to F_live / ref_load_N, and 154 gr != 250 gr
+    p154 = s154["LeftCam/cam_lin"]["peak"]
+    p250 = s250["LeftCam/cam_lin"]["peak"]
+    pdry = sdry["LeftCam/cam_lin"]["peak"]
+    assert p154["live_load_N"] > p250["live_load_N"]
+    assert abs(p154["scale"] - p154["live_load_N"] / 400.0) < 1e-5
+    assert abs(p250["scale"] - p250["live_load_N"] / 400.0) < 1e-5
+    assert pdry["status"] == "past_yield" and "linear extrapolation past yield" in pdry["reason"]
+
+    # Nonlinear field never scaled across 154 / 250 / dry_fire
+    for res in (s154, s250, sdry):
+        nl = res["LimbClamp/clamp_nl"]["peak"]
+        assert nl["scale"] == 1.0 and nl["status"] == "not_scalable"
+        assert "nonlinear — not scaled" in nl["reason"]
+
+    # Superposition + v1.0 readability
+    assert len(s154["MirrorLeftCam/cam_sup"]["peak"]["weights"]) == 2
+    assert s154["Sear/legacy_v10"]["peak"]["scale"] == 1.0
+
+    # Ratio drift guard unit check
+    drift = evaluate_field_scale(
+        {"scales_linearly": True, "governing_peak": {"twin_u": 0.2},
+         "scaling": {"mode": "linear", "channel": "slot_front_N", "ref_load_N": 150.0,
+                     "ratio_check": {"other_channel": "slot_rear_N", "ref_ratio": 0.08, "tol": 0.15}}},
+        {"slot_front_N": {"value": 180.0}, "slot_rear_N": {"value": 45.0}},
+    )
+    assert drift["status"] == "ratio_drift" and "approximate (load ratio shifted)" in drift["reason"]
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
+def test_fe_tex_browser_selftest(tmp_path, twin_server):
+    out = dump_dom(
+        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+         "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
+         f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1600,1000", "--virtual-time-budget=90000",
+         "--dump-dom", f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&fecheck=1"],
+        tmp_path / "prof", timeout=300,
+    )
+    m = re.search(r'<pre id="va-fe-check"[^>]*>(.*?)</pre>', out, re.S)
+    assert m and m.group(1).strip(), "FE-TEX browser self-test did not run"
+    res = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
+    print("va-fe-check:", json.dumps(res, indent=1))
+    assert res["pass"] is True, res
+    assert res["baked_readback_ok"] is True
+    assert res["legend_ok"] is True
+    assert res["mirror_painted"] is True
+    assert res["cam_keeps_effort"] is True
+    assert res["outlines_ok"] is True
+    assert res["live_ok"] is True
+    assert res["guards_ok"] is True
+    assert res["frame_time_off"]["median_ms"] >= 0 and res["frame_time_off"]["draw_calls"] > 0
+    assert res["frame_time_on"]["median_ms"] >= 0 and res["frame_time_on"]["draw_calls"] > 0
+    assert res["console_errors"] == []
