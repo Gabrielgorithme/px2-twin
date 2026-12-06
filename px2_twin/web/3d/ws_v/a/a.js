@@ -252,6 +252,7 @@ async function boot() {
   if (params.has("edgecheck")) await edgeCheck(); // TWIN-EDGE
   if (params.has("fecheck")) await feCheck(); // FE-TEX
   if (params.has("w2dcheck")) await w2dCheck(); // PERF-W2D
+  if (params.has("perfcheck")) await perfCheck(); // PERF-0
 }
 
 // ------------------------------------------------------------------ TWIN-EDGE: ?themecheck=1 and ?edgecheck=1 (test_va_theme.py, test_va_edge.py)
@@ -291,6 +292,12 @@ async function feCheck() {
 async function w2dCheck() {
   const { runW2dCheck } = await import("./w2d_check.js");
   putCheck("va-w2d-check", await runW2dCheck());
+}
+
+// ------------------------------------------------------------------ PERF-0: ?perfcheck=1 (test_perf.py)
+async function perfCheck() {
+  const { runPerfCheck } = await import("./perf_check.js");
+  putCheck("va-perf-check", await runPerfCheck());
 }
 
 // ------------------------------------------------------------------ ?vacheck=1: what the test reads

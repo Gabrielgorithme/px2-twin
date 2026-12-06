@@ -18,6 +18,7 @@ import { Animator } from "./animate.js";
 import { ShotMode, SHOT_PHASES, REF_BOLTS_GR } from "./shot.js";
 import { hudData, renderHud, shotPoint, HUD_ROWS, DISPLAY, fmtHud } from "./hud.js";
 import { CameraRig, CAM_PRESETS, cutawayNodes, stageLights, LoadCard, plainError, wirePanels, measureFrameTime, isSmallScreen, isSoftwareRenderer, PIXEL_RATIO_CAP } from "./polish.js";
+import { perf } from "./perf.js";
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -80,12 +81,16 @@ const S = {
 };
 window.PX2V = { S, ready: false };
 const runHooks = (kind, arg) => {
-  for (const f of S.hooks[kind]) {
-    try {
-      f(arg);
-    } catch (err) {
-      console.error(`TWIN-UI ${kind} hook: ${err && err.stack ? err.stack : err}`);
-    }
+  perf.count(`hook:${kind}`);
+  for (let i = 0; i < S.hooks[kind].length; i++) {
+    const f = S.hooks[kind][i];
+    perf.time(`hook:${kind}:${i}`, () => {
+      try {
+        f(arg);
+      } catch (err) {
+        console.error(`TWIN-UI ${kind} hook: ${err && err.stack ? err.stack : err}`);
+      }
+    });
   }
 };
 
@@ -151,9 +156,9 @@ new ResizeObserver(resize).observe(host);
 let drawQueued = false;
 function drawNow() {
   drawQueued = false;
-  looks.syncOutlines(S.parts); // TWIN-EDGE
-  renderer.render(scene, camera);
-  overlays.positionLabels(camera, host.clientWidth, host.clientHeight);
+  perf.time("draw.syncOutlines", () => looks.syncOutlines(S.parts)); // TWIN-EDGE
+  perf.time("draw.render", () => renderer.render(scene, camera));
+  perf.time("draw.positionLabels", () => overlays.positionLabels(camera, host.clientWidth, host.clientHeight));
   S.rendered = (S.rendered || 0) + 1;
 }
 function draw() {
@@ -595,13 +600,14 @@ function select(node) {
 // The look's materials first, then (overlay on, answer with effort) every CAD part painted by effort.js,
 // then (FE stress overlay on) parts with an exported FE field painted per vertex by fe_stress.js.
 function applyAppearance() {
-  looks.apply(S.look, S.parts, S.selected);
+  perf.count("looks.apply");
+  perf.time("appearance.looks", () => looks.apply(S.look, S.parts, S.selected));
   const i = S.cur?.frame ? S.cur.frameIndex : null;
-  if (S.effortOn && S.payload?.effort && i !== null) S.effort.paint(S.parts, S.look, S.selected, i);
+  if (S.effortOn && S.payload?.effort && i !== null) perf.time("appearance.effort", () => S.effort.paint(S.parts, S.look, S.selected, i));
   else S.effort.state = {};
-  if (S.feStressOn && S.feStress?.hasFields()) S.feStress.paint(S.parts, S.look, S.selected, i ?? 0, S.payload);
+  if (S.feStressOn && S.feStress?.hasFields()) perf.time("appearance.feStress", () => S.feStress.paint(S.parts, S.look, S.selected, i ?? 0, S.payload));
   else if (S.feStress) S.feStress.state = {};
-  markEffortTree();
+  perf.time("appearance.markEffortTree", () => markEffortTree());
 }
 
 function effortPanel() {
@@ -678,9 +684,9 @@ function setFeScaleMode(mode) {
 // Repaint, legend and the selection's panel (sample, mode, overlay or answer changed).
 function refreshEffort({ hooks = true } = {}) {
   applyAppearance();
-  renderEffortLegend();
+  perf.time("appearance.legend", () => renderEffortLegend());
   const el = $("effort-panel");
-  if (el) el.innerHTML = effortPanel();
+  if (el) perf.time("appearance.panel", () => { el.innerHTML = effortPanel(); });
   if (hooks) {
     runHooks("frame", S);
     draw();
@@ -1116,31 +1122,39 @@ function setU(u) {
   const { band, frame } = S.cur;
   const bl = S.cur.blend;
   S.drawFrame = frame && bl ? blendFrame(frame, bl.a, bl.b, bl.t) : frame;
-  if (S.anim) {
-    if (S.contract.kind === "v1" && frame) S.anim.update(S.cur, S.drawFrame);
-    else S.anim.reset();
-    renderAnimStatus();
-  }
-  if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none)
-  if (rig.follow) rig.onBolt(boltPoint()); // TWIN-11: the camera rides with the bolt (holds where there is none)
+  perf.time("setU.anim", () => {
+    if (S.anim) {
+      if (S.contract.kind === "v1" && frame) S.anim.update(S.cur, S.drawFrame);
+      else S.anim.reset();
+      renderAnimStatus();
+    }
+  });
+  perf.time("setU.boltCam", () => {
+    if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none)
+    if (rig.follow) rig.onBolt(boltPoint()); // TWIN-11: the camera rides with the bolt (holds where there is none)
+  });
   $("tl-cursor").style.left = `${S.u * 100}%`;
-  S.extraForces = computeExtraForces();
-  overlays.update(overlayCtx());
+  perf.time("setU.overlays", () => {
+    S.extraForces = computeExtraForces();
+    overlays.update(overlayCtx());
+  });
   const idx = frame ? S.cur.frameIndex : `none:${band.key}`;
   if (idx !== S.lastIdx) {
     // the read-out changes only when the sample under the cursor changes
     S.lastIdx = idx;
-    document.querySelectorAll("#tl-bands .band").forEach((d) => d.classList.toggle("cur", d.dataset.phase === band.key));
-    document.querySelectorAll("#tl-chips button").forEach((d) => d.classList.toggle("cur", d.dataset.phase === band.key));
-    if (S.contract.kind === "v1" && frame) renderReadoutV1(band, frame);
-    else renderReadoutDraft(band, frame);
-    if (S.shot && frame) renderShotHud(frame.idx);
-    buildOverlayToggles();
-    renderForceFamilies();
-    if (S.effortOn || S.feStressOn) refreshEffort({ hooks: !!S._legacyDoubleHook });
+    perf.time("setU.readout", () => {
+      document.querySelectorAll("#tl-bands .band").forEach((d) => d.classList.toggle("cur", d.dataset.phase === band.key));
+      document.querySelectorAll("#tl-chips button").forEach((d) => d.classList.toggle("cur", d.dataset.phase === band.key));
+      if (S.contract.kind === "v1" && frame) renderReadoutV1(band, frame);
+      else renderReadoutDraft(band, frame);
+      if (S.shot && frame) renderShotHud(frame.idx);
+      buildOverlayToggles();
+      renderForceFamilies();
+    });
+    if (S.effortOn || S.feStressOn) perf.time("setU.refreshEffort", () => refreshEffort({ hooks: !!S._legacyDoubleHook }));
   }
-  renderLegend();
-  runHooks("frame", S);
+  perf.time("setU.renderLegend", () => renderLegend());
+  perf.time("setU.hooks", () => runHooks("frame", S));
   draw();
 }
 
