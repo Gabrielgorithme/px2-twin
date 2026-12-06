@@ -10,5 +10,8 @@ Copied 2026-12-06 from OneDrive PX2 exports so FE workers can mesh real-radius C
 | `3x10 Dowel.step` | `C:\Users\gabri\OneDrive\PX2\STEP\3x10 Dowel.step` | 2026-12-04T18:42:07+01:00 | 9380 | `d3ab1bbf8f4aa3e67145c39cf86ee73bdae7240923025e9d68a6791a50e27351` |
 | `StopPin2x24.step` | `C:\Users\gabri\OneDrive\PX2\STEP\StopPin2x24.step` | 2026-12-04T07:41:31+01:00 | 16798 | `3ea6454d200057bfddba341dfbab31a4800ce433564819d64f4fcf5a3b0f641b` |
 | `PX2_TriggerNut_D2-steel.step` | `C:\Users\gabri\OneDrive\PX2\Quotes\TriggerNut\PX2_TriggerNut_D2-steel.step` | 2026-12-03T20:18:23+01:00 | 167640 | `26183262b974b765f7555e08bdeffcbc21c23fff48278a43d63b650b4b55c45b` |
+| `Tensioner.step` | `C:\Users\gabri\OneDrive\PX2\STEP\Tensioner.step` | 2026-12-04T12:27:30+01:00 | 585087 | `971adccaf176f8f104c05701a08250a453a36ffc22f6c6acd58e97da0b25739d` |
+| `LimbClamp.step` | `C:\Users\gabri\OneDrive\PX2\STEP\LimbClamp.step` | 2026-12-04T18:42:05+01:00 | 148444 | `0e186be827545b568a801890266ef3242ddf10e0070cb199ce4b2a53b49d45e4` |
+| `SliderBody_OutPlateV2.step` | `C:\Users\gabri\OneDrive\PX2\STEP\SliderBody_OutPlateV2.step` | 2026-12-04T17:48:01+01:00 | 197376 | `ca9d3f90935e0a0ccd1e2bd40cdb689821b81d05292f67cb55815e8a1fc61b58` |
 
 Note: Sear, pivot pins, and release block have no separate per-part STEP; extract from `C:\Users\gabri\OneDrive\PX2\STEP\PX2_2026-12-05_b.STEP` (in `agy_cli_add_dirs`) or build from `data/cad_snapshots/`.

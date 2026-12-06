@@ -122,7 +122,8 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "sw_auto_restart": False,
             "sw_exe": r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe",
             "sw_python": r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe",
-            "sw_start_timeout_s": 240}
+            "sw_start_timeout_s": 240,
+            "sw_max_mem_gb": 6.0}
 
 
 def now_iso() -> str:
@@ -1511,32 +1512,113 @@ def backup_cad(settings: dict, tid: str) -> tuple[bool, str]:
         return False, repr(exc)
 
 
-def ensure_solidworks(settings: dict) -> tuple[bool, str]:
-    """Ensure SolidWorks is open and answering COM before a needs_sw builder runs.
+def sw_private_mem_gb() -> float:
+    """Total private memory (GB) of SLDWORKS processes on Windows, or 0.0 when stopped/unreadable."""
+    if os.name != "nt":
+        return 0.0
+    cmd = (
+        "$s=(Get-Process SLDWORKS -ErrorAction SilentlyContinue "
+        "| Measure-Object PrivateMemorySize64 -Sum).Sum; [double]$s"
+    )
+    try:
+        p = subprocess.run(["powershell", "-NoProfile", "-Command", cmd], capture_output=True, text=True, timeout=10)
+        raw = (p.stdout or "").strip().replace(",", ".")
+        return float(raw) / (1024**3) if raw else 0.0
+    except Exception:
+        return 0.0
 
-    Never force-kills SolidWorks when a dialog (#32770) is open.
+
+def cad_lock_files(cad_dir: str) -> list[str]:
+    """Return up to 20 SolidWorks ~$* lock file paths under cad_dir."""
+    locks: list[str] = []
+    if not cad_dir or not os.path.isdir(cad_dir):
+        return locks
+    for root, _, files in os.walk(cad_dir):
+        for fn in files:
+            if fn.startswith("~$"):
+                locks.append(os.path.join(root, fn))
+                if len(locks) >= 20:
+                    return locks
+    return locks
+
+
+def ensure_solidworks(settings: dict) -> tuple[bool, str]:
+    """Ensure SolidWorks is open, answering COM, and within sw_max_mem_gb before a needs_sw build or audit.
+
+    Never force-kills SolidWorks when a dialog (#32770) or unsaved dirty document is open.
     """
     sw_py = settings.get("sw_python") or r"C:\Users\gabri\Documents\GitHub\GG-SolidWorks-MCP\sw2025\.venv\Scripts\python.exe"
     sw_exe = settings.get("sw_exe") or r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe"
+    max_gb = float(settings.get("sw_max_mem_gb") or 0)
     probe = [sw_py, "-c", "import win32com.client; print(win32com.client.GetActiveObject('SldWorks.Application').RevisionNumber())"]
+    com_rev = ""
     try:
         p = subprocess.run(probe, capture_output=True, text=True, timeout=15)
         if p.returncode == 0 and p.stdout.strip():
-            return True, p.stdout.strip()
+            com_rev = p.stdout.strip()
     except Exception:
         pass
+
     sw_win = os.path.join(STATE, "sw_windows.ps1")
-    if os.path.isfile(sw_win):
+
+    def has_dialog() -> str:
+        if os.path.isfile(sw_win):
+            try:
+                w = subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", sw_win],
+                                   capture_output=True, text=True, timeout=15)
+                if "[#32770]" in (w.stdout or ""):
+                    return (w.stdout or "").strip()
+            except Exception:
+                pass
+        return ""
+
+    if com_rev:
+        mem_gb = sw_private_mem_gb() if max_gb > 0 else 0.0
+        if max_gb <= 0 or mem_gb <= max_gb:
+            return True, com_rev
+        dlg = has_dialog()
+        if dlg:
+            return False, "SolidWorks has a dialog open:\n" + dlg
+        clean_code = (
+            "import sys, win32com.client\n"
+            "sw = win32com.client.GetActiveObject('SldWorks.Application')\n"
+            "docs = sw.GetDocuments() or []\n"
+            "dirty = []\n"
+            "for d in docs:\n"
+            "    try:\n"
+            "        if d.GetSaveFlag(): dirty.append(d.GetPathName() or d.GetTitle())\n"
+            "    except Exception:\n"
+            "        dirty.append('<unknown>')\n"
+            "if dirty:\n"
+            "    print('DIRTY:' + '; '.join(dirty)); sys.exit(2)\n"
+            "sw.CloseAllDocuments(True); sw.ExitApp(); print('EXITED_CLEAN')\n"
+        )
         try:
-            w = subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File", sw_win],
-                               capture_output=True, text=True, timeout=15)
-            if "[#32770]" in (w.stdout or ""):
-                return False, "SolidWorks has a dialog open:\n" + w.stdout.strip()
-        except Exception:
-            pass
-    if not os.path.isfile(sw_exe):
-        return False, f"SolidWorks executable not found: {sw_exe}"
-    say("SolidWorks not answering COM: restarting SLDWORKS.exe...")
+            cp = subprocess.run([sw_py, "-c", clean_code], capture_output=True, text=True, timeout=15)
+            out_cp = ((cp.stdout or "") + (cp.stderr or "")).strip()
+        except Exception as exc:
+            cp = None
+            out_cp = repr(exc)
+        if cp is not None and (cp.returncode == 2 or "DIRTY:" in out_cp):
+            return False, f"SolidWorks at {mem_gb:.1f} GB (> {max_gb:.1f} GB) with unsaved dirty doc(s): {out_cp[:300]}"
+        if not os.path.isfile(sw_exe):
+            return False, f"SolidWorks executable not found: {sw_exe}"
+        say(f"SolidWorks private memory {mem_gb:.1f} GB > {max_gb:.1f} GB limit: restarting SLDWORKS.exe...")
+        for _ in range(8):
+            if sw_private_mem_gb() == 0.0:
+                break
+            time.sleep(1)
+    else:
+        dlg = has_dialog()
+        if dlg:
+            return False, "SolidWorks has a dialog open:\n" + dlg
+        if not os.path.isfile(sw_exe):
+            return False, f"SolidWorks executable not found: {sw_exe}"
+        locks = cad_lock_files(settings.get("cad_dir") or "")
+        if locks:
+            say(f"Warning: stale CAD lock file(s) present while COM is dead: {locks[:5]}")
+        say("SolidWorks not answering COM: restarting SLDWORKS.exe...")
+
     subprocess.run(["taskkill", "/IM", "SLDWORKS.exe", "/F"], capture_output=True)
     time.sleep(3)
     flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
@@ -2245,6 +2327,10 @@ def audit_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     ok, msg = prepare_worktree(wt, ts["branch"], task.get("seed", ""))     # always: never audit whatever happens to be there
     if not ok:
         return park(st, tid, "Worktree error", msg, park_from="needs_audit")
+    if task.get("needs_sw") and settings.get("sw_auto_restart"):
+        ok_sw, sw_msg = ensure_solidworks(settings)
+        if not ok_sw:
+            return park(st, tid, f"{tid}: SolidWorks unavailable before audit", sw_msg, park_from="needs_audit")
     rnd = ts["audits"] + 1
     tip = git_out(wt, "rev-parse", "HEAD")[1]
     update_task(st, tid, status="auditing")
