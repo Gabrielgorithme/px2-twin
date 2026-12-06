@@ -1,16 +1,18 @@
 // TWIN-UI4-B: the look toggles of the one-canvas workstation (Gabriel 12-05). Imported by a.js; page-local.
-//   - Theme: Light / Dark. Dark is an engineering-software dark grey (no neon, no glow): the chrome, the panels and
-//     the 3D viewport go dark; the 2D figures inside the panels stay light "paper" (their colours carry data and are
-//     drawn by the shared plot / section code with fixed light backgrounds).
+//   - Theme: Light / Dark. Dark is an engineering-software dark grey (no neon, no glow): the chrome, the panels, the
+//     3D viewport and (TWIN-EDGE, Gabriel 12-05) every 2D figure go dark; the figures read one paint theme
+//     (ws/theme.js), the effort colours stay the legend's.
 //   - Colour: Effort / Materials. Materials switches the effort colours off and shows the realistic look, whose
 //     materials come from the CAD (looks.js REAL_MATERIALS: 6061 / 7075 aluminium, alloy steel, iglidur W300, black
 //     PLA, limbs black). It is the same switch as the Inspect drawer's "Effort colours" overlay, kept in step.
 // Both choices are remembered in localStorage ("px2.va.theme", "px2.va.colour"). ?theme=dark|light and
 // ?colour=effort|materials override them for one visit (screenshots, links) without being remembered.
 import * as THREE from "three";
+import { setPaintTheme } from "../../ws/theme.js"; // TWIN-EDGE: the 2D figures read this one setting
 
 const KEY_THEME = "px2.va.theme";
 const KEY_COLOUR = "px2.va.colour";
+const KEY_OUTLINES = "px2.va.outlines"; // TWIN-EDGE
 const params = new URLSearchParams(location.search);
 const body = document.body;
 
@@ -19,7 +21,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: not remembered */ } },
 };
 
-export const look = { theme: "light", colour: "effort", lightBg: null, darkBg: null };
+export const look = { theme: "light", colour: "effort", outlines: "on", lightBg: null, darkBg: null };
 
 function gradientTex(top, bottom) {
   const c = document.createElement("canvas");
@@ -50,6 +52,7 @@ export function setTheme(t, remember = false) {
   look.theme = t === "dark" ? "dark" : "light";
   body.classList.toggle("va-dark", look.theme === "dark");
   document.documentElement.style.colorScheme = look.theme;
+  setPaintTheme(look.theme === "dark"); // TWIN-EDGE: sections, plots and their legends redraw in the same theme
   mark("theme", look.theme);
   if (remember) store.set(KEY_THEME, look.theme);
   const V = window.PX2V;
@@ -75,6 +78,17 @@ export function setColour(c, remember = false) {
   if (look.colour === "materials" && V.S.look !== "realistic") V.setLook("realistic");
 }
 
+// TWIN-EDGE: thin part outlines (looks.js), on by default
+export function setOutlines(v, remember = false) {
+  look.outlines = v === "off" || v === "0" ? "off" : "on";
+  mark("outlines", look.outlines);
+  if (remember) store.set(KEY_OUTLINES, look.outlines);
+  const V = window.PX2V;
+  if (!V?.S?.looks) return;
+  V.S.looks.setOutlines(look.outlines === "on");
+  V.requestDraw?.();
+}
+
 // the Inspect drawer's overlay checkbox is the same switch: follow it
 function follow() {
   const V = window.PX2V;
@@ -91,6 +105,7 @@ export function initLookUi() {
     seg("Theme", "theme", [["light", "Light", "light theme"], ["dark", "Dark", "dark theme (remembered)"]], look.theme, setTheme),
     seg("Colour", "colour", [["effort", "Effort", "parts coloured by load / allowable (stress / allowable)"],
       ["materials", "Materials", "effort colours off: the real CAD materials (limbs black), for a render"]], look.colour, setColour),
+    seg("Outlines", "outlines", [["on", "On", "thin part outlines, to tell touching parts apart"], ["off", "Off", "no outlines"]], look.outlines, setOutlines),
   ];
   if (pop) for (const r of rows) pop.insertBefore(r, first);
   const t = params.get("theme") || store.get(KEY_THEME) || "light";
@@ -103,6 +118,7 @@ export function bootLook() {
   setTheme(look.theme, false); // the 3D background, now that the viewer exists
   const c = params.get("colour") || store.get(KEY_COLOUR) || "effort";
   setColour(c, false);
+  setOutlines(params.get("outlines") || store.get(KEY_OUTLINES) || "on", false);
   document.getElementById("overlay-toggles")?.addEventListener("change", () => setTimeout(follow, 0));
 }
 

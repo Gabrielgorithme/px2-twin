@@ -596,7 +596,6 @@ export class Animator {
     g.computeBoundingBox();
     lb.part.mesh.matrix.identity();
     lb.part.mesh.matrixWorld.identity();
-    lb.edgesStale = true;
   }
 
   restoreLimb(lb) {
@@ -607,19 +606,6 @@ export class Animator {
     lb.part.mesh.geometry.computeBoundingSphere();
     lb.basis = "cad";
     lb.held = false;
-    lb.edgesStale = true;
-  }
-
-  // Edges of a bent limb (engineering look only): rebuilt from the deformed geometry.
-  refreshEdges(visible) {
-    if (!visible) return;
-    for (const lb of Object.values(this.limbs)) {
-      if (!lb.edgesStale || !lb.part.edges) continue;
-      lb.part.edges.geometry.dispose();
-      lb.part.edges.geometry = new THREE.EdgesGeometry(lb.part.mesh.geometry, 28);
-      lb.part.edges.matrix.identity();
-      lb.edgesStale = false;
-    }
   }
 
   // STR-SEAT: `sample` is the cycle sample the shape comes from. Its seat channel (string_seat: "sliders" while the

@@ -120,6 +120,7 @@ const stage = stageLights(scene, renderer, { shadows: params.get("shadows") !== 
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 const looks = new LookManager(scene, renderer);
+looks.setOutlines(params.get("outlines") !== "0"); // TWIN-EDGE
 looks.setEnvironment(pmrem.fromScene(new RoomEnvironment(), 0.04).texture);
 S.looks = looks; // TWIN-UI: the workstation page sets its own viewport background through LookManager.bg
 
@@ -147,6 +148,7 @@ new ResizeObserver(resize).observe(host);
 let drawQueued = false;
 function drawNow() {
   drawQueued = false;
+  looks.syncOutlines(S.parts); // TWIN-EDGE
   renderer.render(scene, camera);
   overlays.positionLabels(camera, host.clientWidth, host.clientHeight);
   S.rendered = (S.rendered || 0) + 1;
@@ -547,7 +549,6 @@ function buildTree() {
 
 function setPartVisible(p, on) {
   p.mesh.visible = on;
-  if (p.edges) p.edges.visible = on && S.look === "engineering";
 }
 
 function select(node) {
@@ -592,7 +593,6 @@ function applyAppearance() {
   const i = S.cur?.frame ? S.cur.frameIndex : null;
   if (S.effortOn && S.payload?.effort && i !== null) S.effort.paint(S.parts, S.look, S.selected, i);
   else S.effort.state = {};
-  for (const p of S.parts) if (p.hiddenFor && p.edges) p.edges.visible = false;
   markEffortTree();
 }
 
@@ -851,10 +851,7 @@ function pickAt(clientX, clientY) {
 function setLook(look) {
   S.look = look === "engineering" ? "engineering" : "realistic";
   applyAppearance();
-  if (S.anim) {
-    S.anim.setLook(S.look);
-    S.anim.refreshEdges(S.look === "engineering");
-  }
+  if (S.anim) S.anim.setLook(S.look);
   document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", b.dataset.look === S.look));
   document.body.dataset.look = S.look;
   stage.setLook(S.look);
@@ -1080,7 +1077,6 @@ function setU(u) {
   if (S.anim) {
     if (S.contract.kind === "v1" && frame) S.anim.update(S.cur, S.drawFrame);
     else S.anim.reset();
-    S.anim.refreshEdges(S.look === "engineering");
     renderAnimStatus();
   }
   if (S.shot) S.shot.updateBolt(S.cur); // TWIN-9: the bolt at the payload's pose (hidden where it has none)
