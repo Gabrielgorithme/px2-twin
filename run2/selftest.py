@@ -1027,6 +1027,197 @@ def T50_an_empty_light_merge_paths_turns_it_off():
     assert "tests/test_unrelated.py" in test_runs(c), "the full suite did not run every test file"
 
 
+@test
+def T51_broader_light_merge_handles_docs_fe_fields_and_cad_exports():
+    pats = ["docs/**", "data/cad_snapshots/classification.json", "new:data/cad_snapshots/**",
+            "new:data/fe_fields/**", "new:data/cad_exports/**"]
+    c = Ctx("t51", [task("A", 3)],
+            {"A.builder": [W("docs/carriage/MID-BR/bridge.py", "docs/ballistics/out.json",
+                             "data/fe_fields/Slider/L1.json", "data/cad_exports/exp1/mass.json")]},
+            light_merge_paths=pats)
+    light_setup(c, {"tests/test_validation.py": ""})
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done"}, (c.st(), out[-600:])
+    assert suite_runs(c) == 0, "the full suite ran for docs + new fe_fields/cad_exports"
+    assert "light merge of A:" in out, out[-900:]
+    ran = set(test_runs(c))
+    assert {"tests/test_line_endings.py", "tests/test_validation.py"} <= ran, ran
+    assert "tests/test_unrelated.py" not in ran, ran
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run2_t51", os.path.join(KIT, "run2.py"))
+    r2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r2)
+    assert r2.light_merge_decision(pats, {"X": [("A", "data/fe_fields/a/b.json")]})[0]
+    assert not r2.light_merge_decision(pats, {"X": [("M", "data/fe_fields/a/b.json")]})[0]
+    assert not r2.light_merge_decision(pats, {"X": [("M", "data/cad_exports/a/b.step")]})[0]
+
+
+@test
+def T52_affected_merge_runs_only_impacted_tests_and_periodic_full_suite():
+    c = Ctx("t52",
+            [task("A", 3), task("B", 3, deps=("A",)), task("C", 3, deps=("B",))],
+            {"A.builder": [W("px2_twin/sims/bolt/rail.py")],
+             "B.builder": [W("px2_twin/sims/shot/sim.py")],
+             "C.builder": [W("px2_twin/sims/bolt/rail.py")]},
+            merge_affected_only=True, tier3_always_full=False, full_suite_every=3, light_merge_paths=[], suite_shards=2)
+    for d_rel in ("px2_twin/sims/bolt", "px2_twin/sims/shot"):
+        os.makedirs(os.path.join(c.main, *d_rel.split("/")), exist_ok=True)
+    open(os.path.join(c.main, "px2_twin", "__init__.py"), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "sims", "__init__.py"), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "sims", "bolt", "__init__.py"), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "sims", "shot", "__init__.py"), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "sims", "bolt", "rail.py"), "w").write("X = 1\n")
+    open(os.path.join(c.main, "px2_twin", "sims", "shot", "sim.py"), "w").write("Y = 1\n")
+    recorder(c, "tests/test_line_endings.py")
+    recorder(c, "tests/test_unrelated.py")
+    recorder(c, "px2_twin/sims/bolt/test_rail.py", "if False:\n    from px2_twin.sims.bolt import rail\n")
+    recorder(c, "px2_twin/sims/shot/test_sim.py", "if False:\n    from px2_twin.sims.shot import sim\n")
+    slow_suite(c, 2)
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "sim packages")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done", "B": "done", "C": "done"}, (c.st(), out[-800:])
+    assert suite_runs(c) == 1, f"expected full suite only on 3rd merge, got {suite_runs(c)}"
+    assert "affected merge of A:" in out and "affected merge of B:" in out, out[-1200:]
+    ran = test_runs(c)
+    assert ran.count("tests/test_unrelated.py") == 1, ran
+    assert ran.count("px2_twin/sims/bolt/test_rail.py") == 2, ran
+    assert ran.count("px2_twin/sims/shot/test_sim.py") == 2, ran
+    times = json.loads(c.text("suite_durations.json") or "{}")
+    assert "tests/test_unrelated.py" in times, times
+
+
+@test
+def T53_browser_gate_skips_browser_tests_on_sim_change_and_runs_on_ui_change():
+    c = Ctx("t53",
+            [task("CORE", 3), task("UI", 3, deps=("CORE",))],
+            {"CORE.builder": [W("px2_twin/core/engine.py")],
+             "UI.builder": [W("px2_twin/web/3d/view.js")]},
+            merge_affected_only=True, tier3_always_full=False, full_suite_every=5, browser_gate=True,
+            light_merge_paths=[], suite_shards=2)
+    for d_rel in ("px2_twin/core", "px2_twin/web/3d"):
+        os.makedirs(os.path.join(c.main, *d_rel.split("/")), exist_ok=True)
+    open(os.path.join(c.main, "px2_twin", "__init__.py"), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "core", "engine.py"), "w").write("E = 1\n")
+    open(os.path.join(c.main, "px2_twin", "web", "3d", "view.js"), "w").write("// v1\n")
+    recorder(c, "tests/test_line_endings.py")
+    recorder(c, "px2_twin/web/3d/test_effort.py")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "core + web3d")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"CORE": "done", "UI": "done"}, (c.st(), out[-800:])
+    assert "browser tests gated" in out, out[-1200:]
+    ran = test_runs(c)
+    assert ran.count("px2_twin/web/3d/test_effort.py") == 1, ("expected browser test only on UI merge", ran)
+    assert ran.count("tests/test_line_endings.py") == 2, ran
+
+
+@test
+def T54_browser_flake_retry_recovers_one_load_flake_but_fails_real_bug():
+    c = Ctx("t54",
+            [task("FLAKE", 3, tests=""), task("REAL", 3, tests="", deps=("FLAKE",))],
+            {"FLAKE.builder": [W("px2_twin/web/3d/ok.js")],
+             "REAL.builder": [W("px2_twin/web/3d/bad.txt"), W("px2_twin/web/3d/bad.txt")]},
+            merge_affected_only=True, tier3_always_full=False, full_suite_every=5, browser_gate=True,
+            browser_flake_retries=1, light_merge_paths=[], suite_shards=2)
+    os.makedirs(os.path.join(c.main, "px2_twin", "web", "3d"), exist_ok=True)
+    open(os.path.join(c.main, "px2_twin", "web", "3d", "test_effort.py"), "w", newline="\n").write(
+        "import os\n"
+        "def test_viewer():\n"
+        "    if os.path.exists('px2_twin/web/3d/bad.txt'):\n"
+        "        assert False, 'real geometry regression'\n"
+        "    if os.path.basename(os.getcwd()) == 'merge':\n"
+        "        flag = os.path.join(os.environ['PX2_ROOT'], 'flaked_once.txt')\n"
+        "        if not os.path.exists(flag):\n"
+        "            open(flag, 'w').write('1')\n"
+        "            assert False, 'effort self-test did not run (viewer failed to load?)'\n"
+    )
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "browser flake test")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"FLAKE": "done", "REAL": "needs_human"}, (c.st(), out[-800:])
+    assert "browser flake retry" in out, out[-1200:]
+    assert len(c.calls("FLAKE", "builder")) == 1
+    assert "real geometry regression" in c.state()["REAL"]["decision_card"]["recommendation"]
+
+
+@test
+def T55_browser_tests_grouped_onto_one_shard():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run2_t55", os.path.join(KIT, "run2.py"))
+    r2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r2)
+    counts = {
+        "px2_twin/web/3d/test_effort.py": 1,
+        "px2_twin/web/3d/test_shot.py": 1,
+        "px2_twin/web/3d/test_twin11.py": 1,
+        "tests/test_a.py": 1, "tests/test_b.py": 1, "tests/test_c.py": 1, "tests/test_d.py": 1,
+    }
+    times = {
+        "px2_twin/web/3d/test_effort.py": 100.0,
+        "px2_twin/web/3d/test_shot.py": 80.0,
+        "px2_twin/web/3d/test_twin11.py": 70.0,
+        "tests/test_a.py": 150.0, "tests/test_b.py": 140.0, "tests/test_c.py": 130.0, "tests/test_d.py": 120.0,
+    }
+    shards = r2.plan_shards(counts, times, 3, group_pats=["px2_twin/web/3d/**"])
+    assert len(shards) == 3, shards
+    web_shards = [i for i, s in enumerate(shards) if any(f.startswith("px2_twin/web/3d/") for f in s)]
+    assert len(web_shards) == 1, f"browser tests split across shards: {shards}"
+
+
+@test
+def T56_targeted_parallel_does_not_wait_behind_running_merge_suite():
+    c = Ctx("t56",
+            [task("A", 2, tests=""), task("B", 2, tests="tests/test_fast.py")],
+            {"A.builder": [W("a.txt")], "B.builder": [dict(W("b.txt"), sleep=2)]},
+            targeted_allow_parallel=True, targeted_parallel_commit_gb=0.0, suite_shards=1)
+    open(os.path.join(c.main, "tests", "test_slow_merge.py"), "w", newline="\n").write(
+        "import os, time\n"
+        "def test_slow_at_merge():\n"
+        "    if os.path.basename(os.getcwd()) == 'merge':\n"
+        "        open(os.path.join(os.environ['PX2_ROOT'], 'ev.txt'), 'a').write('merge_start\\n')\n"
+        "        time.sleep(15)\n"
+        "        open(os.path.join(os.environ['PX2_ROOT'], 'ev.txt'), 'a').write('merge_end\\n')\n"
+    )
+    open(os.path.join(c.main, "tests", "test_fast.py"), "w", newline="\n").write(
+        "import os\n"
+        "def test_fast():\n"
+        "    if os.path.basename(os.getcwd()) != 'merge':\n"
+        "        open(os.path.join(os.environ['PX2_ROOT'], 'ev.txt'), 'a').write('targ_done\\n')\n"
+    )
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "parallel targeted test")
+    rc, out = c.run("run", "--workers", "2", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done", "B": "done"}, (c.st(), out[-600:])
+    ev = open(os.path.join(c.root, "ev.txt")).read().splitlines()
+    assert "targ_done" in ev and "merge_end" in ev, ev
+    assert ev.index("targ_done") < ev.index("merge_end"), f"targeted test waited for merge suite: {ev}"
+
+
+@test
+def T57_persistent_build_cache_reused_across_merges_and_pruned():
+    c = Ctx("t57",
+            [task("A", 2, tests=""), task("B", 2, tests="", deps=("A",))],
+            {"A.builder": [W("a.txt")], "B.builder": [W("b.txt")]},
+            suite_persist_builds=True, suite_fresh_builds=True, suite_build_cache_max=2, suite_shards=2)
+    open(os.path.join(c.main, "tests", "test_cache_probe.py"), "w", newline="\n").write(
+        "import os\n"
+        "def test_probe():\n"
+        "    if os.path.basename(os.getcwd()) != 'merge':\n"
+        "        return\n"
+        "    d = os.environ['PX2_TWIN_CACHE_DIR']\n"
+        "    prev = sorted(f for f in os.listdir(d) if f.endswith('.json'))\n"
+        "    open(os.path.join(os.environ['PX2_ROOT'], 'seen_cache.txt'), 'a').write(f'{len(prev)}\\n')\n"
+        "    for i in range(2):\n"
+        "        open(os.path.join(d, f'item_{len(prev)}_{i}.json'), 'w').write('{}')\n"
+    )
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "build cache probe")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done", "B": "done"}, (c.st(), out[-600:])
+    bdir = os.path.join(c.root, "run2_state", "twin_build_cache")
+    assert os.path.isdir(bdir)
+    kept = [f for f in os.listdir(bdir) if f.endswith(".json")]
+    assert len(kept) == 2, f"expected cache pruned to 2 files, got {kept}"
+    seen = [int(x) for x in open(os.path.join(c.root, "seen_cache.txt")).read().split()]
+    assert seen == [0, 2], f"expected 0 cached on 1st merge and 2 on 2nd merge, got {seen}"
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []

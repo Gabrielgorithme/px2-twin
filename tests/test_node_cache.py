@@ -147,13 +147,39 @@ def test_two_processes_asking_for_the_same_node_compute_it_once(tmp_path):
 
 def test_files_that_patch_are_recognised(tmp_path):
     words = ["def test_a(monkey" + "patch):\n    pass\n", "from unittest import mo" + "ck\n",
-             "def test_a():\n    set" + "attr(S, 'STEP', 1)\n", "import importlib\nimportlib.re" + "load(S)\n"]
+             "def test_a():\n    set" + "attr(S, 'STEP', 1)\n", "import importlib\nimportlib.re" + "load(S)\n",
+             "sys.path.insert(0, str(ROOT / 'do" + "cs' / 'trigger_v3'))\n"]
     for i, text in enumerate(words):
         p = tmp_path / f"test_p{i}.py"
         p.write_text(text, encoding="utf-8", newline="\n")
         assert node_cache.file_patches(str(p)), text
     clean = tmp_path / "test_clean.py"
-    clean.write_text("def test_a():\n    assert True\n", encoding="utf-8", newline="\n")
+    clean.write_text("import sys\nsys.path.insert(0, str(REPO))\ndef test_a():\n    assert True\n",
+                     encoding="utf-8", newline="\n")
     assert not node_cache.file_patches(str(clean))
     assert node_cache.file_patches(str(tmp_path / "absent.py"))  # unreadable: no sharing
     assert not node_cache.file_patches(__file__), "this file must stay free of the patch words"
+
+
+def test_class_patched_sim_is_not_shared(inputs, tmp_path):
+    """Class-level sim.run replacement (e.g. study helpers) bypasses node_cache and runs the wrapper."""
+    real = TwinEngine().sims["draw_force"]
+    cls = type(real)
+    orig_run = cls.run
+    calls = 0
+
+    def wrapper(self, design, cad, upstream, **kw):
+        nonlocal calls
+        calls += 1
+        return orig_run(self, design, cad, upstream, **kw)
+
+    with shared_folder(tmp_path):
+        TwinEngine().run(inputs[0], cad=inputs[1], targets=TARGETS)  # warm the cache with the unpatched sim
+        cls.run = wrapper
+        try:
+            assert not node_cache.shareable(real)
+            TwinEngine().run(inputs[0], cad=inputs[1], targets=TARGETS)
+            assert calls == 1
+        finally:
+            cls.run = orig_run
+        assert node_cache.shareable(real)
