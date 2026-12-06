@@ -68,22 +68,27 @@ def _trig_transform() -> list[float]:
             0.0, 0.0, 0.0, 1.0]
 
 
-def _dowel_transform(tilt_mrad: float = 0.0) -> list[float]:
+def _dowel_transform(tilt_mrad: float = 0.0, s_shift: float = 0.0) -> list[float]:
     """Place 3x10 Dowel.step (z in [-5, 5]) at NOSE_DOWEL_B along +y_B.
 
+    s_shift > 0 translates the dowel by -s_shift * T_NS_XZ along the catch face (outboard toward the catch edge).
     For nonzero tilt_mrad, tilt in the (y_B, n_ns) plane about y = +3.3125 (the +y edge of the nut catch face)
     so the +y end remains at zero gap while the -y end opens by 6.625 * tilt_mrad * 1e-3 mm.
     """
     nx, nz = N_NS_XZ
     n_norm = math.hypot(nx, nz)
     nx, nz = nx / n_norm, nz / n_norm
+    tx, tz = T_NS_XZ
+    t_norm = math.hypot(tx, tz)
+    tx, tz = tx / t_norm, tz / t_norm
     # Base orientation: x_B = x0 + x_p, y_B = z_p, z_B = z0 - y_p
     R0 = np.array([
         [1.0, 0.0, 0.0],
         [0.0, 0.0, 1.0],
         [0.0, -1.0, 0.0],
     ])
-    x0, z0 = NOSE_DOWEL_B
+    x0 = NOSE_DOWEL_B[0] - s_shift * tx
+    z0 = NOSE_DOWEL_B[1] - s_shift * tz
     p0 = np.array([x0, 0.0, z0])
     if abs(tilt_mrad) < 1e-12:
         T = np.eye(4)
@@ -115,9 +120,9 @@ def add_nut(gmsh):
     return e
 
 
-def add_nose_dowel(gmsh, tilt_mrad: float = 0.0):
+def add_nose_dowel(gmsh, tilt_mrad: float = 0.0, s_shift: float = 0.0):
     e = gmsh.model.occ.importShapes(str(DOWEL_STEP))
-    gmsh.model.occ.affineTransform(e, _dowel_transform(tilt_mrad))
+    gmsh.model.occ.affineTransform(e, _dowel_transform(tilt_mrad, s_shift=s_shift))
     return e
 
 
@@ -334,22 +339,11 @@ def add_contact_nose_block(gmsh, edge_break: float = 0.10):
         eb = edge_break
         for y_sign in (-1.0, 1.0):
             y_face = y_sign * 3.3125
-            # Triangle in (y, n) extruded along t
-            # At y_face: n from -eb to +0.2; inward eb: n = 0
-            q_pts = [
-                occ.addPoint(float(c_xz[0] + (s0 - 0.5) * t[0]), float(y_face + y_sign * 0.1), float(c_xz[1] + (s0 - 0.5) * t[1])),
-                occ.addPoint(float(c_xz[0] + (s0 - 0.5) * t[0] + 0.2 * n[0]), float(y_face + y_sign * 0.1), float(c_xz[1] + (s0 - 0.5) * t[1] + 0.2 * n[1])),
-                occ.addPoint(float(c_xz[0] + (s0 - 0.5) * t[0] - eb * n[0]), float(y_face), float(c_xz[1] + (s0 - 0.5) * t[1] - eb * n[1])),
-                occ.addPoint(float(c_xz[0] + (s0 - 0.5) * t[0] + 0.2 * n[0]), float(y_face - y_sign * eb), float(c_xz[1] + (s0 - 0.5) * t[1] + 0.2 * n[1])),
-            ]
-            # Wait: simplest chamfer cut is triangle (y_face, n=0), (y_face, n=-eb), (y_face - y_sign*eb, n=0) extended slightly outward
             tri = [
                 occ.addPoint(float(c_xz[0] + (s0 - 0.5) * t[0] + 0.1 * n[0]), float(y_face + y_sign * 0.1), float(c_xz[1] + (s0 - 0.5) * t[1] + 0.1 * n[1])),
-                occ.addPoint(float(c_xz[0] + (s0 - 0.5) * t[0] - eb * n[0]), float(y_face + y_sign * 0.1), float(c_xz[1] + (s0 - 0.5) * t[1] - eb * n[1])),
+                occ.addPoint(float(c_xz[0] + (s0 - 0.5) * t[0] - (eb + 0.1) * n[0]), float(y_face + y_sign * 0.1), float(c_xz[1] + (s0 - 0.5) * t[1] - (eb + 0.1) * n[1])),
                 occ.addPoint(float(c_xz[0] + (s0 - 0.5) * t[0] + 0.1 * n[0]), float(y_face - y_sign * (eb + 0.1)), float(c_xz[1] + (s0 - 0.5) * t[1] + 0.1 * n[1])),
             ]
-            # Wait: line from (y_face, -eb) to (y_face - y_sign*eb, 0) has slope |dn/dy| = 1!
-            # Check point (y_face - y_sign*eb, n=0): lies on line between (y_face, -eb) and (y_face - y_sign*(eb+0.1), +0.1)!
             tlines = [occ.addLine(tri[i], tri[(i + 1) % 3]) for i in range(3)]
             tface = occ.addPlaneSurface([occ.addWire(tlines)])
             L_ext = s1 - s0 + 1.0
@@ -445,4 +439,7 @@ def verify_geometry() -> dict:
 
 
 if __name__ == "__main__":
+    import sys
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
     print(json.dumps(verify_geometry(), indent=1))

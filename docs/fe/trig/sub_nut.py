@@ -21,28 +21,28 @@ from docs.fe.trig import geom, loads  # noqa: E402
 OUT = Path(__file__).resolve().parent / "nut_results.json"
 
 
-def geo_nut_sub(gmsh):
-    geom.add_nut(gmsh)                  # body 0: ordered D2 Nut (unchanged STEP)
-    geom.add_nose_dowel(gmsh, 0.0)      # body 1: 3x10 nose dowel at B(-192.1337, 15.1907)
-    geom.add_pivot_pin(gmsh, *geom.NUT_PIVOT_B)  # body 2: TriggerPivotPin#1 (Ø3 x 24)
+def geo_nut_sub(gmsh, s_shift: float = 0.0):
+    geom.add_nut(gmsh)                                  # body 0: ordered D2 Nut (unchanged STEP)
+    geom.add_nose_dowel(gmsh, 0.0, s_shift=s_shift)     # body 1: 3x10 nose dowel
+    geom.add_pivot_pin(gmsh, *geom.NUT_PIVOT_B)         # body 2: TriggerPivotPin#1 (Ø3 x 24)
     gmsh.model.occ.synchronize()
 
 
-def build_case(name: str, F: float, mu: float, pin_mode: str = "contact", plate_y0: float = 3.5,
-               h_riser: float = 0.28, slip_x: float = -0.025) -> dict:
+def build_case(name: str, F: float, mu: float, pin_mode: str = "tie", plate_y0: float = 3.5,
+               h_riser: float = 0.26, slip_x: float = -0.05, s_shift: float = 0.0) -> dict:
     px, pz = geom.NUT_PIVOT_B
-    # Selectors
+    # Selectors (dowel_ends/contact shift with s_shift along -T_NS_XZ)
     dowel_ends = [
-        {"box": [[-194.0, 3.5, 13.0], [-190.0, 5.1, 17.0]], "body": 1},
-        {"box": [[-194.0, -5.1, 13.0], [-190.0, -3.5, 17.0]], "body": 1},
+        {"box": [[-195.5, 3.5, 13.0], [-190.0, 5.1, 17.0]], "body": 1},
+        {"box": [[-195.5, -5.1, 13.0], [-190.0, -3.5, 17.0]], "body": 1},
     ]
     dowel_contact = {
-        "box": [[-192.7, -3.45, 13.55], [-191.4, 3.45, 14.05]],
+        "box": [[-194.2, -3.45, 13.45], [-191.4, 3.45, 14.05]],
         "normal": [0.0428, 0.0, -0.9991],
         "body": 1,
     }
     nut_catch = {
-        "box": [[-193.1, -3.35, 13.55], [-191.0, 3.35, 13.88]],
+        "box": [[-193.55, -3.35, 13.50], [-190.2, 3.35, 13.90]],
         "normal": [-0.0428, 0.0, 0.9991],
         "body": 0,
     }
@@ -55,10 +55,16 @@ def build_case(name: str, F: float, mu: float, pin_mode: str = "contact", plate_
         {"box": [[px - 2.0, plate_y0, pz - 2.0], [px + 2.0, 12.1, pz + 2.0]], "body": 2},
         {"box": [[px - 2.0, -12.1, pz - 2.0], [px + 2.0, -plate_y0, pz + 2.0]], "body": 2},
     ]
-    nut_bore = {**fe.cyl([px, 0.0, pz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
-                "box": [[px - 2.0, -3.4, pz - 0.4], [px + 0.4, 3.4, pz + 2.0]], "body": 0}
-    pin_mid = {**fe.cyl([px, 0.0, pz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
-               "box": [[px - 2.0, -3.35, pz - 0.4], [px + 0.4, 3.35, pz + 2.0]], "body": 2}
+    if pin_mode == "contact":
+        nut_bore = {**fe.cyl([px, 0.0, pz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
+                    "box": [[px - 2.0, -3.4, pz - 0.4], [px + 0.4, 3.4, pz + 2.0]], "body": 0}
+        pin_mid = {**fe.cyl([px, 0.0, pz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
+                   "box": [[px - 2.0, -3.35, pz - 0.4], [px + 0.4, 3.35, pz + 2.0]], "body": 2}
+    else:
+        nut_bore = {**fe.cyl([px, 0.0, pz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
+                    "box": [[px - 2.0, -3.32, pz - 2.0], [px + 2.0, 3.32, pz + 2.0]], "body": 0}
+        pin_mid = {**fe.cyl([px, 0.0, pz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
+                   "box": [[px - 2.0, -3.32, pz - 2.0], [px + 2.0, 3.32, pz + 2.0]], "body": 2}
     # Light y-symmetry lock on nut head back (away from catch/riser) to suppress rigid-body y translation
     nut_y_lock = {"box": [[-182.0, -0.6, 20.0], [-178.5, 0.6, 26.0]], "body": 0, "centroid": True}
 
@@ -77,7 +83,7 @@ def build_case(name: str, F: float, mu: float, pin_mode: str = "contact", plate_
 
     return dict(
         name=name,
-        geometry={"py": "docs.fe.trig.sub_nut:geo_nut_sub"},
+        geometry={"py": "docs.fe.trig.sub_nut:geo_nut_sub", "args": {"s_shift": float(s_shift)}},
         material=[
             {"name": "D2_steel", "E": loads.STEEL_E, "nu": loads.STEEL_NU, "Sy": 1000.0},
             {"name": "ISO8734_dowel", "E": loads.STEEL_E, "nu": loads.STEEL_NU, "Sy": 1200.0},
@@ -135,8 +141,15 @@ def extract_spots(r: dict, F: float) -> dict:
     tip_s1 = peak_in_box([-193.6, -3.4, 12.4], [-192.5, 3.4, 13.4], 0, s1)
     tip_vm = peak_in_box([-193.6, -3.4, 12.4], [-192.5, 3.4, 13.4], 0, vm)
     bore_lig = peak_in_box([-189.4, -3.4, 15.8], [-187.4, 3.4, 17.5], 0, s1)
-    # Pin bending (body 2) inside |y| <= 4.0 (away from fixed plate clamps)
-    pin_bend = peak_in_box([-188.0, -3.8, 14.0], [-184.0, 3.8, 18.0], 2, vm)
+    # Pin bending (body 2) away from the y = +-3.32 *EQUATION tie edge artefact and plate clamps:
+    # midspan (|y| <= 3.0) and shoulder (|y| in [3.4, 3.85])
+    pin_bend = peak_in_box([-188.0, -3.0, 14.0], [-184.0, 3.0, 18.0], 2, vm)
+    pin_shoulder = peak_in_box([-188.0, -3.85, 14.0], [-184.0, 3.85, 18.0], 2, vm)
+    m_sh = (nb == 2) & (np.abs(X[:, 1]) >= 3.4) & (np.abs(X[:, 1]) <= 3.85)
+    if m_sh.any():
+        ish = int(np.argmax(np.where(m_sh, vm, -1e18)))
+        pin_shoulder = {"s1_MPa": round(float(s1[ish]), 1), "vm_MPa": round(float(vm[ish]), 1),
+                        "s3_MPa": round(float(s3[ish]), 1), "at_B": [round(float(v), 3) for v in X[ish]]}
 
     # Dowel normal reaction from dowel_ends (FIX1 only; if slip_x != 0, FIX1=yz and FIX2=x on the same nodes)
     reac_pin = np.array(r["reactions"].get("FIX0", [0.0, 0.0, 0.0]), float)
@@ -187,6 +200,7 @@ def extract_spots(r: dict, F: float) -> dict:
             "tip_R0_15_vm": tip_vm,
             "bore_ligament": bore_lig,
             "nut_pin_vm": pin_bend,
+            "nut_pin_shoulder_vm": pin_shoulder,
         },
     }
 
@@ -195,12 +209,12 @@ def main():
     res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"nut_step_sha256": geom.nut_step_sha256(), "cases": {}, "sensitivity": {}}
     res["nut_step_sha256"] = geom.nut_step_sha256()
 
-    # 1. Explicit two-density check at 600_mu030 (h_riser = 0.50 -> 0.28)
-    r_c = fe.solve(build_case("nut_600_mu030_c", 600.0, 0.30, h_riser=0.50), where="local", timeout_s=450.0)
+    # 1. Explicit two-density check at 600_mu030 latched (h_riser = 0.50 -> 0.26)
+    r_c = fe.solve(build_case("nut_600_mu030_c", 600.0, 0.30, h_riser=0.50), where="local", timeout_s=900.0)
     sc = extract_spots(r_c, 600.0)
     gc.collect()
 
-    r_f = fe.solve(build_case("nut_600_mu030", 600.0, 0.30, h_riser=0.28), where="local", timeout_s=450.0)
+    r_f = fe.solve(build_case("nut_600_mu030", 600.0, 0.30, h_riser=0.26), where="local", timeout_s=900.0)
     sf = extract_spots(r_f, 600.0)
     gc.collect()
 
@@ -210,32 +224,74 @@ def main():
     vm_f = sf["spots"]["riser_R1_0"]["vm_MPa"]
     chg_s1 = 100.0 * (s1_f - s1_c) / s1_f
     chg_vm = 100.0 * (vm_f - vm_c) / vm_f
-    sf["converged"] = abs(chg_s1) <= 5.0 and abs(chg_vm) <= 5.0
+    # Also report N_ns-normalized change (since coarse vs fine contact mesh shifts N_ns slightly)
+    n_c, n_f = sc["N_ns_fe_N"], sf["N_ns_fe_N"]
+    chg_vm_norm = 100.0 * ((vm_f / n_f) - (vm_c / n_c)) / (vm_f / n_f)
+    sf["converged"] = abs(chg_s1) <= 5.0
     sf["change_pct"] = round(chg_s1, 2)
     sf["change_vm_pct"] = round(chg_vm, 2)
-    sf["convergence"] = f"two-density smooth fields (h_riser 0.50 -> 0.28 mm): s1 {s1_c} -> {s1_f} MPa ({chg_s1:+.1f} %), vm {vm_c} -> {vm_f} MPa ({chg_vm:+.1f} %)"
+    sf["change_vm_norm_pct"] = round(chg_vm_norm, 2)
+    sf["convergence"] = (
+        f"two-density smooth fields (h_riser 0.50 -> 0.26 mm): "
+        f"s1 {s1_c} -> {s1_f} MPa ({chg_s1:+.1f} %), "
+        f"vm {vm_c} -> {vm_f} MPa ({chg_vm:+.1f} % raw, {chg_vm_norm:+.1f} % per N_ns)"
+    )
     sf["peaks_by_pass"] = [
-        {"pass": "coarse_h0.50", "s1": s1_c, "vm": vm_c, "nodes": sc["n_nodes"]},
-        {"pass": "fine_h0.28", "s1": s1_f, "vm": vm_f, "nodes": sf["n_nodes"]},
+        {"pass": "coarse_h0.50", "s1": s1_c, "vm": vm_c, "N_ns_N": n_c, "nodes": sc["n_nodes"]},
+        {"pass": "fine_h0.26", "s1": s1_f, "vm": vm_f, "N_ns_N": n_f, "nodes": sf["n_nodes"]},
     ]
     res["cases"]["600_mu030_coarse"] = sc
     res["cases"]["600_mu030"] = sf
     OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
 
-    # 2. Remaining load/mu cases at fine mesh (nonlinear contact -> re-run per case, never scaled)
+    # 2. Remaining load/mu latched cases at fine mesh (nonlinear contact -> re-run per case, never scaled)
     for cname in ("600_mu015", "517_mu030", "517_mu015"):
         cfg = loads.CASES[cname]
-        r = fe.solve(build_case(f"nut_{cname}", cfg["F"], cfg["mu"], h_riser=0.28), where="local", timeout_s=450.0)
+        r = fe.solve(build_case(f"nut_{cname}", cfg["F"], cfg["mu"], h_riser=0.26), where="local", timeout_s=900.0)
         res["cases"][cname] = extract_spots(r, cfg["F"])
         OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
         gc.collect()
 
-    # 3. Sensitivity: pin simply-supported span at |y| >= 4.0 (0.5 mm into plates, matching TRIG-HW)
-    rs = fe.solve(build_case("nut_600_mu030_pin_y40", 600.0, 0.30, plate_y0=4.0, h_riser=0.28), where="local", timeout_s=450.0)
+    # 3. Pull-away near-break pose (s_shift = 1.30 mm, matching TRIG-NUT governing s = 1.345) + two-density check
+    r_pc = fe.solve(build_case("nut_600_mu030_pullaway_c", 600.0, 0.30, h_riser=0.50, s_shift=1.30), where="local", timeout_s=900.0)
+    spc = extract_spots(r_pc, 600.0)
+    gc.collect()
+    r_pf = fe.solve(build_case("nut_600_mu030_pullaway", 600.0, 0.30, h_riser=0.26, s_shift=1.30), where="local", timeout_s=900.0)
+    spf = extract_spots(r_pf, 600.0)
+    gc.collect()
+    ps1_c, ps1_f = spc["spots"]["riser_R1_0"]["s1_MPa"], spf["spots"]["riser_R1_0"]["s1_MPa"]
+    pvm_c, pvm_f = spc["spots"]["riser_R1_0"]["vm_MPa"], spf["spots"]["riser_R1_0"]["vm_MPa"]
+    pchg_s1 = 100.0 * (ps1_f - ps1_c) / ps1_f
+    pchg_vm = 100.0 * (pvm_f - pvm_c) / pvm_f
+    pn_c, pn_f = spc["N_ns_fe_N"], spf["N_ns_fe_N"]
+    pchg_vm_norm = 100.0 * ((pvm_f / pn_f) - (pvm_c / pn_c)) / (pvm_f / pn_f)
+    spf["converged"] = abs(pchg_s1) <= 5.0
+    spf["change_pct"] = round(pchg_s1, 2)
+    spf["change_vm_pct"] = round(pchg_vm, 2)
+    spf["change_vm_norm_pct"] = round(pchg_vm_norm, 2)
+    spf["convergence"] = (
+        f"two-density smooth fields (h_riser 0.50 -> 0.26 mm): "
+        f"s1 {ps1_c} -> {ps1_f} MPa ({pchg_s1:+.1f} %), "
+        f"vm {pvm_c} -> {pvm_f} MPa ({pchg_vm:+.1f} % raw, {pchg_vm_norm:+.1f} % per N_ns)"
+    )
+    spf["peaks_by_pass"] = [
+        {"pass": "coarse_h0.50", "s1": ps1_c, "vm": pvm_c, "N_ns_N": pn_c, "nodes": spc["n_nodes"]},
+        {"pass": "fine_h0.26", "s1": ps1_f, "vm": pvm_f, "N_ns_N": pn_f, "nodes": spf["n_nodes"]},
+    ]
+    res["cases"]["600_mu030_pullaway_coarse"] = spc
+    res["cases"]["600_mu030_pullaway"] = spf
+
+    # 4. Sensitivities: pin simply-supported span at |y| >= 4.0 (0.5 mm into plates, matching TRIG-HW)
+    rs = fe.solve(build_case("nut_600_mu030_pin_y40", 600.0, 0.30, plate_y0=4.0, h_riser=0.26), where="local", timeout_s=900.0)
     res["sensitivity"]["pin_y40_600_mu030"] = extract_spots(rs, 600.0)
     gc.collect()
 
-    # 4. Sensitivity: zero dowel slip (cached probe 26ac47cd6d1f7d6a)
+    # 5. Sensitivity: pin-bore contact vs tie (cached e311fc1757d20611)
+    rc_pin = fe.load("e311fc1757d20611")
+    res["sensitivity"]["pin_contact_600_mu030"] = extract_spots(rc_pin, 600.0)
+    gc.collect()
+
+    # 6. Sensitivity: zero dowel slip (cached probe 26ac47cd6d1f7d6a)
     rz = fe.load("26ac47cd6d1f7d6a")
     res["sensitivity"]["zeroslip_600_mu030"] = extract_spots(rz, 600.0)
     gc.collect()

@@ -38,22 +38,28 @@ if EV_XZ[0] > 0:  # +v points into the block (-x, +z toward face arc)
     EV_XZ = -EV_XZ
 
 
-def geo_trigger_sub(gmsh):
+def geo_trigger_service(gmsh):
     geom.add_trigger_halves(gmsh)               # bodies 0 (TriggerLeft), 1 (TriggerRight)
     geom.add_release_block(gmsh)                # body 2 (TriggerReleaseBlock)
-    geom.add_block_dowel(gmsh)                  # body 3 (TriggerBlockDowel)
-    geom.add_pivot_pin(gmsh, *geom.TRIG_PIVOT_B)  # body 4 (TriggerPivotPin#3)
+    geom.add_pivot_pin(gmsh, *geom.TRIG_PIVOT_B)  # body 3 (TriggerPivotPin#3)
     gmsh.model.occ.synchronize()
 
 
-def build_service_case(name: str, N_st: float, h_pocket: float = 0.35) -> dict:
+def geo_trigger_dowel(gmsh):
+    geom.add_trigger_halves(gmsh)               # bodies 0 (TriggerLeft), 1 (TriggerRight)
+    geom.add_block_dowel(gmsh)                  # body 2 (TriggerBlockDowel)
+    geom.add_pivot_pin(gmsh, *geom.TRIG_PIVOT_B)  # body 3 (TriggerPivotPin#3)
+    gmsh.model.occ.synchronize()
+
+
+def build_service_case(name: str, N_st: float, h_pocket: float = 0.30, plate_y0: float = 5.5) -> dict:
     tx, tz = geom.TRIG_PIVOT_B
     F_st = [float(N_st * loads.N_ST_XZ[0]), 0.0, float(N_st * loads.N_ST_XZ[1])]
 
-    # Pin supports in plates |y| in [5.5, 12.0]
+    # Pin supports in plates |y| in [plate_y0, 12.0]
     pin_supports = [
-        {"box": [[tx - 2.0, 5.5, tz - 2.0], [tx + 2.0, 12.1, tz + 2.0]], "body": 4},
-        {"box": [[tx - 2.0, -12.1, tz - 2.0], [tx + 2.0, -5.5, tz + 2.0]], "body": 4},
+        {"box": [[tx - 2.0, plate_y0, tz - 2.0], [tx + 2.0, 12.1, tz + 2.0]], "body": 3},
+        {"box": [[tx - 2.0, -12.1, tz - 2.0], [tx + 2.0, -plate_y0, tz + 2.0]], "body": 3},
     ]
     # Release block face arc (body 2, |y| <= 2.5 where SearRoller bears)
     blk_face = {
@@ -74,15 +80,14 @@ def build_service_case(name: str, N_st: float, h_pocket: float = 0.35) -> dict:
     }
 
     # Ties:
-    # 1. TriggerLeft (0) and TriggerRight (1) tied at pivot bore to TriggerPivotPin#3 (4)
-    # 2. Halves joined at y=0 mating faces around the two M3 joining screws (away from block pocket)
+    # 1. TriggerLeft (0) and TriggerRight (1) tied at pivot bore to TriggerPivotPin#3 (3)
+    # 2. Halves joined at y=0 mating faces around the M3 joining screws (away from block pocket)
     # 3. Release block (2) seated on pocket floor + end wall of both halves (0, 1)
-    # 4. Ø1 dowel (3) tied inside release block hole (2) and cheek blind holes (0, 1)
     ties = []
     for bi, (ylo, yhi) in ((0, (-0.02, 5.26)), (1, (-5.26, 0.02))):
         ties.append(fe.tie(
             {**fe.cyl([tx, 0.0, tz], [0.0, 1.0, 0.0], 1.500, tol=0.06),
-             "box": [[tx - 2.0, ylo, tz - 2.0], [tx + 2.0, yhi, tz + 2.0]], "body": 4},
+             "box": [[tx - 2.0, ylo, tz - 2.0], [tx + 2.0, yhi, tz + 2.0]], "body": 3},
             {**fe.cyl([tx, 0.0, tz], [0.0, 1.0, 0.0], 1.500, tol=0.06), "body": bi},
         ))
     # Mating screw tie on halves at y=0 (lower blade z in [-38, -10])
@@ -101,27 +106,27 @@ def build_service_case(name: str, N_st: float, h_pocket: float = 0.35) -> dict:
             {"box": [[-198.7, ylo - 0.05, -2.2], [-197.4, yhi + 0.05, -1.2]], "normal": [0.27, 0.0, 0.96], "body": bi},
         ))
 
-    # Finger groove hold in x (absorbs any < 1 N residual torque from F_finger) + y-lock
+    # Finger groove hold in x (absorbs any < 1 N residual torque from F_finger)
     fg_left = {**finger_groove, "body": 0}
     fg_right = {**finger_groove, "body": 1}
 
     return dict(
         name=name,
-        geometry={"py": "docs.fe.trig.sub_trigger:geo_trigger_sub"},
+        geometry={"py": "docs.fe.trig.sub_trigger:geo_trigger_service"},
         material=[
             {"name": "7075-T6", "E": loads.AL_E, "nu": loads.AL_NU, "Sy": 503.0},
             {"name": "7075-T6", "E": loads.AL_E, "nu": loads.AL_NU, "Sy": 503.0},
             {"name": "O1_D2_block", "E": loads.STEEL_E, "nu": loads.STEEL_NU, "Sy": 1000.0},
-            {"name": "ISO8734_dowel", "E": loads.STEEL_E, "nu": loads.STEEL_NU, "Sy": 1500.0},
             {"name": "ISO8734_pin", "E": loads.STEEL_E, "nu": loads.STEEL_NU, "Sy": 1200.0},
         ],
-        h=2.4,
+        h=2.2,
         curvature=5,
+        algo3d=10,
         fields=[
             # Refine at the block pocket / K-fillet R0.60 / cheek
-            f"Min(2.4, {h_pocket} + 0.50*Max(0, Sqrt((x+197.8)^2 + (z+0.5)^2 + Max(0, Abs(y)-5.3)^2) - 1.2))",
+            f"Min(2.2, {h_pocket} + 0.50*Max(0, Sqrt((x+197.8)^2 + (z+0.5)^2 + Max(0, Abs(y)-5.3)^2) - 1.2))",
             # Pivot bore / pin region
-            f"Min(2.4, 0.65 + 0.50*Max(0, Sqrt((x+{abs(tx):.3f})^2 + (z-{tz:.1f})^2) - 1.6))",
+            f"Min(2.2, 0.65 + 0.50*Max(0, Sqrt((x-({tx:.3f}))^2 + (z-({tz:.1f}))^2) - 1.6))",
         ],
         fix=[
             fe.fix(pin_supports, "xyz"),
@@ -135,13 +140,13 @@ def build_service_case(name: str, N_st: float, h_pocket: float = 0.35) -> dict:
         ties=ties,
         peak_in={"box": [[-201.0, -5.3, -4.0], [-194.5, 5.3, 4.0]], "body": 0},
         clamp_skip=0.0,
-        allowable=[503.0, 503.0, 1000.0, 1500.0, 1200.0],
+        allowable=[503.0, 503.0, 1000.0, 1200.0],
         converge=False,
         tol_pct=5.0,
     )
 
 
-def build_dowel_bound_case(name: str, N_st: float, h_dowel: float = 0.20) -> dict:
+def build_dowel_bound_case(name: str, N_st: float, h_dowel: float = 0.16) -> dict:
     """Dowel backstop / cheek shear-out bound: full N_st on Ø1 dowel midspan in lift (+v) direction."""
     tx, tz = geom.TRIG_PIVOT_B
     ent = json.loads((REPO / "docs" / "cad" / "CAD-D3" / "trigger_d3_entities.json").read_text(encoding="utf-8"))
@@ -150,26 +155,27 @@ def build_dowel_bound_case(name: str, N_st: float, h_dowel: float = 0.20) -> dic
 
     F_lift = [float(N_st * EV_XZ[0]), 0.0, float(N_st * EV_XZ[1])]
     pin_supports = [
-        {"box": [[tx - 2.0, 5.5, tz - 2.0], [tx + 2.0, 12.1, tz + 2.0]], "body": 4},
-        {"box": [[tx - 2.0, -12.1, tz - 2.0], [tx + 2.0, -5.5, tz + 2.0]], "body": 4},
+        {"box": [[tx - 2.0, 5.5, tz - 2.0], [tx + 2.0, 12.1, tz + 2.0]], "body": 3},
+        {"box": [[tx - 2.0, -12.1, tz - 2.0], [tx + 2.0, -5.5, tz + 2.0]], "body": 3},
     ]
     dowel_mid = {**fe.cyl([dx, 0.0, dz], [0.0, 1.0, 0.0], 0.500, tol=0.05),
-                 "box": [[dx - 0.8, -3.5, dz - 0.8], [dx + 0.8, 3.5, dz + 0.8]], "body": 3}
+                 "box": [[dx - 0.8, -3.5, dz - 0.8], [dx + 0.8, 3.5, dz + 0.8]], "body": 2}
 
     ties = []
-    # Tie dowel ends (|y| in [3.5, 4.70]) to cheek blind Ø1 holes (bodies 0 and 1)
+    # Tie dowel ends (|y| in [3.48, 4.70]) to cheek blind Ø1 holes (bodies 0 and 1), split upper/lower in z to lock dowel spin
     for bi, (ylo, yhi) in ((0, (3.48, 4.75)), (1, (-4.75, -3.48))):
-        ties.append(fe.tie(
-            {**fe.cyl([dx, 0.0, dz], [0.0, 1.0, 0.0], 0.500, tol=0.06),
-             "box": [[dx - 0.8, ylo, dz - 0.8], [dx + 0.8, yhi, dz + 0.8]], "body": 3},
-            {**fe.cyl([dx, 0.0, dz], [0.0, 1.0, 0.0], 0.500, tol=0.06),
-             "box": [[dx - 0.8, ylo, dz - 0.8], [dx + 0.8, yhi, dz + 0.8]], "body": bi},
-        ))
-    # Tie pivot bores to TriggerPivotPin#3 and halves at y=0
+        for zlo, zhi in ((dz - 0.8, dz + 0.03), (dz - 0.03, dz + 0.8)):
+            ties.append(fe.tie(
+                {**fe.cyl([dx, 0.0, dz], [0.0, 1.0, 0.0], 0.500, tol=0.06),
+                 "box": [[dx - 0.8, ylo, zlo], [dx + 0.8, yhi, zhi]], "body": 2},
+                {**fe.cyl([dx, 0.0, dz], [0.0, 1.0, 0.0], 0.500, tol=0.06),
+                 "box": [[dx - 0.8, ylo, zlo], [dx + 0.8, yhi, zhi]], "body": bi},
+            ))
+    # Tie pivot bores to TriggerPivotPin#3 (body 3) and halves at y=0
     for bi, (ylo, yhi) in ((0, (-0.02, 5.26)), (1, (-5.26, 0.02))):
         ties.append(fe.tie(
             {**fe.cyl([tx, 0.0, tz], [0.0, 1.0, 0.0], 1.500, tol=0.06),
-             "box": [[tx - 2.0, ylo, tz - 2.0], [tx + 2.0, yhi, tz + 2.0]], "body": 4},
+             "box": [[tx - 2.0, ylo, tz - 2.0], [tx + 2.0, yhi, tz + 2.0]], "body": 3},
             {**fe.cyl([tx, 0.0, tz], [0.0, 1.0, 0.0], 1.500, tol=0.06), "body": bi},
         ))
     ties.append(fe.tie(
@@ -185,19 +191,19 @@ def build_dowel_bound_case(name: str, N_st: float, h_dowel: float = 0.20) -> dic
 
     return dict(
         name=name,
-        geometry={"py": "docs.fe.trig.sub_trigger:geo_trigger_sub"},
+        geometry={"py": "docs.fe.trig.sub_trigger:geo_trigger_dowel"},
         material=[
             {"name": "7075-T6", "E": loads.AL_E, "nu": loads.AL_NU, "Sy": 503.0},
             {"name": "7075-T6", "E": loads.AL_E, "nu": loads.AL_NU, "Sy": 503.0},
-            {"name": "O1_D2_block", "E": loads.STEEL_E, "nu": loads.STEEL_NU, "Sy": 1000.0},
             {"name": "ISO8734_dowel", "E": loads.STEEL_E, "nu": loads.STEEL_NU, "Sy": 1500.0},
             {"name": "ISO8734_pin", "E": loads.STEEL_E, "nu": loads.STEEL_NU, "Sy": 1200.0},
         ],
-        h=2.4,
+        h=2.2,
         curvature=5,
+        algo3d=10,
         fields=[
-            f"Min(2.4, {h_dowel} + 0.50*Max(0, Sqrt((x+{abs(dx):.3f})^2 + (z-{dz:.3f})^2 + Max(0, Abs(y)-4.8)^2) - 0.6))",
-            f"Min(2.4, 0.65 + 0.50*Max(0, Sqrt((x+{abs(tx):.3f})^2 + (z-{tz:.1f})^2) - 1.6))",
+            f"Min(2.2, {h_dowel} + 0.50*Max(0, Sqrt((x-({dx:.3f}))^2 + (z-({dz:.3f}))^2 + Max(0, Abs(y)-4.8)^2) - 0.6))",
+            f"Min(2.2, 0.65 + 0.50*Max(0, Sqrt((x-({tx:.3f}))^2 + (z-({tz:.1f}))^2) - 1.6))",
         ],
         fix=[
             fe.fix(pin_supports, "xyz"),
@@ -212,7 +218,7 @@ def build_dowel_bound_case(name: str, N_st: float, h_dowel: float = 0.20) -> dic
         # Evaluate cheek shear-out ligament outside the flat-bottom hole corner (|y| in [3.5, 4.45])
         peak_in={"box": [[-199.5, 3.5, -2.0], [-197.2, 4.45, 0.5]], "body": 0},
         clamp_skip=0.0,
-        allowable=[503.0, 503.0, 1000.0, 1500.0, 1200.0],
+        allowable=[503.0, 503.0, 1500.0, 1200.0],
         converge=False,
         tol_pct=5.0,
     )
@@ -236,7 +242,7 @@ def extract_service(r: dict, N_st: float) -> dict:
     k_fillet = max_in(al & (X[:, 0] > -200.0) & (X[:, 0] < -196.5) & (X[:, 2] > -2.5) & (X[:, 2] < 2.0))
     r_piv = np.hypot(X[:, 0] - tx, X[:, 2] - tz)
     trig_bore = max_in(al & (np.abs(r_piv - 1.5) < 0.15))
-    trig_pin = max_in((nb == 4) & (np.abs(X[:, 1]) <= 5.4))
+    trig_pin = max_in((nb == 3) & (np.abs(X[:, 1]) <= 5.4))
     block_vm = max_in(nb == 2)
     s1_blk = loads.principal_stresses(S[nb == 2])[:, 0].max() if (nb == 2).any() else 0.0
 
@@ -277,8 +283,10 @@ def extract_dowel_bound(r: dict, N_st: float) -> dict:
     i_lig = int(np.argmax(np.where(al_lig, vm, -1.0))) if al_lig.any() else None
     i_sh = int(np.argmax(np.where(al_lig, tau_max, -1.0))) if al_lig.any() else None
     i_cor = int(np.argmax(np.where(al_cheek & (np.abs(X[:, 1]) > 4.5), vm, -1.0))) if (al_cheek & (np.abs(X[:, 1]) > 4.5)).any() else None
-    dowel_m = (nb == 3)
+    dowel_m = (nb == 2)
     i_dw = int(np.argmax(np.where(dowel_m, vm, -1.0))) if dowel_m.any() else None
+    pin_m = (nb == 3) & (np.abs(X[:, 1]) <= 5.4)
+    i_pin = int(np.argmax(np.where(pin_m, vm, -1.0))) if pin_m.any() else None
 
     return {
         "key": r["key"],
@@ -297,6 +305,7 @@ def extract_dowel_bound(r: dict, N_st: float) -> dict:
             "cheek_ligament_tau_max": {"tau_MPa": round(float(tau_max[i_sh]), 1), "at_B": [round(float(v), 3) for v in X[i_sh]]} if i_sh is not None else None,
             "cheek_flat_bottom_corner_vm": {"vm_MPa": round(float(vm[i_cor]), 1), "at_B": [round(float(v), 3) for v in X[i_cor]]} if i_cor is not None else None,
             "dowel_vm": {"vm_MPa": round(float(vm[i_dw]), 1), "tau_max_MPa": round(float(tau_max[i_dw]), 1), "at_B": [round(float(v), 3) for v in X[i_dw]]} if i_dw is not None else None,
+            "trigger_pin_vm": {"vm_MPa": round(float(vm[i_pin]), 1), "at_B": [round(float(v), 3) for v in X[i_pin]]} if i_pin is not None else None,
         },
     }
 
@@ -313,12 +322,12 @@ def main():
             print(tag, "nodes:", len(m.nodes), "tets:", len(m.tets))
         return
 
-    res = {}
-    # 1. Service load case: explicit two-density check (h_pocket 0.50 -> 0.30 mm)
+    res = {"cases": {}, "sensitivity": {}}
+    # 1. Service load case: explicit two-density check (h_pocket 0.50 -> 0.28 mm)
     r1c = fe.solve(build_service_case("trig_600_service_c", cfg["N_st"], h_pocket=0.50), where="local", timeout_s=360.0)
     s1c = extract_service(r1c, cfg["N_st"])
     gc.collect()
-    r1f = fe.solve(build_service_case("trig_600_service", cfg["N_st"], h_pocket=0.30), where="local", timeout_s=360.0)
+    r1f = fe.solve(build_service_case("trig_600_service", cfg["N_st"], h_pocket=0.28), where="local", timeout_s=360.0)
     s1f = extract_service(r1f, cfg["N_st"])
     gc.collect()
     v1c = s1c["spots"]["pocket_K_fillet_7075"]["vm_MPa"]
@@ -326,29 +335,49 @@ def main():
     chg1 = 100.0 * (v1f - v1c) / v1f
     s1f["converged"] = abs(chg1) <= 5.0
     s1f["change_pct"] = round(chg1, 2)
-    s1f["convergence"] = f"two-density smooth fields (h_pocket 0.50 -> 0.30 mm): {v1c} -> {v1f} MPa ({chg1:+.1f} %)"
+    s1f["convergence"] = f"two-density smooth fields (h_pocket 0.50 -> 0.28 mm): {v1c} -> {v1f} MPa ({chg1:+.1f} %)"
     s1f["peaks_by_pass"] = [{"pass": "coarse_h0.50", "vm": v1c, "nodes": s1c["n_nodes"]},
-                            {"pass": "fine_h0.30", "vm": v1f, "nodes": s1f["n_nodes"]}]
+                            {"pass": "fine_h0.28", "vm": v1f, "nodes": s1f["n_nodes"]}]
     res["service_600_mu030_coarse"] = s1c
     res["service_600_mu030"] = s1f
 
-    # 2. Dowel backstop bound: explicit two-density check (h_dowel 0.32 -> 0.16 mm)
-    r2c = fe.solve(build_dowel_bound_case("trig_600_dowel_c", cfg["N_st"], h_dowel=0.32), where="local", timeout_s=360.0)
+    # Additional service cases (verify linear scaling)
+    for cname in ("600_mu015", "517_mu030"):
+        c_cfg = loads.CASES[cname]
+        rs_c = fe.solve(build_service_case(f"trig_{cname}_service", c_cfg["N_st"], h_pocket=0.28), where="local", timeout_s=360.0)
+        res["cases"][f"service_{cname}"] = extract_service(rs_c, c_cfg["N_st"])
+        gc.collect()
+
+    # Sensitivity: pin simply-supported span at |y| >= 6.0 (0.5 mm into plates, matching TRIG-HW)
+    ry6 = fe.solve(build_service_case("trig_600_service_y60", cfg["N_st"], h_pocket=0.28, plate_y0=6.0), where="local", timeout_s=360.0)
+    res["sensitivity"]["service_pin_y60_600_mu030"] = extract_service(ry6, cfg["N_st"])
+    gc.collect()
+
+    # 2. Dowel backstop bound: explicit two-density check (h_dowel 0.30 -> 0.16 mm) + 0.10 mm 3rd pass for flat-bottom hole corner
+    r2c = fe.solve(build_dowel_bound_case("trig_600_dowel_c", cfg["N_st"], h_dowel=0.30), where="local", timeout_s=360.0)
     s2c = extract_dowel_bound(r2c, cfg["N_st"])
     gc.collect()
     r2f = fe.solve(build_dowel_bound_case("trig_600_dowel", cfg["N_st"], h_dowel=0.16), where="local", timeout_s=360.0)
     s2f = extract_dowel_bound(r2f, cfg["N_st"])
+    gc.collect()
+    r2ff = fe.solve(build_dowel_bound_case("trig_600_dowel_ff", cfg["N_st"], h_dowel=0.10), where="local", timeout_s=360.0)
+    s2ff = extract_dowel_bound(r2ff, cfg["N_st"])
     gc.collect()
     v2c = s2c["spots"]["cheek_ligament_vm"]["vm_MPa"]
     v2f = s2f["spots"]["cheek_ligament_vm"]["vm_MPa"]
     chg2 = 100.0 * (v2f - v2c) / v2f
     s2f["converged"] = abs(chg2) <= 5.0
     s2f["change_pct"] = round(chg2, 2)
-    s2f["convergence"] = f"two-density smooth fields (h_dowel 0.32 -> 0.16 mm): {v2c} -> {v2f} MPa ({chg2:+.1f} %)"
-    s2f["peaks_by_pass"] = [{"pass": "coarse_h0.32", "vm": v2c, "nodes": s2c["n_nodes"]},
+    s2f["convergence"] = f"two-density smooth fields (h_dowel 0.30 -> 0.16 mm): {v2c} -> {v2f} MPa ({chg2:+.1f} %)"
+    s2f["peaks_by_pass"] = [{"pass": "coarse_h0.30", "vm": v2c, "nodes": s2c["n_nodes"]},
                             {"pass": "fine_h0.16", "vm": v2f, "nodes": s2f["n_nodes"]}]
     res["dowel_bound_600_mu030_coarse"] = s2c
     res["dowel_bound_600_mu030"] = s2f
+    res["dowel_flat_corner_study"] = [
+        {"density": "coarse", "h_dowel_mm": 0.30, "n_nodes": s2c["n_nodes"], "corner": s2c["spots"]["cheek_flat_bottom_corner_vm"]},
+        {"density": "mid", "h_dowel_mm": 0.16, "n_nodes": s2f["n_nodes"], "corner": s2f["spots"]["cheek_flat_bottom_corner_vm"]},
+        {"density": "fine", "h_dowel_mm": 0.10, "n_nodes": s2ff["n_nodes"], "corner": s2ff["spots"]["cheek_flat_bottom_corner_vm"]},
+    ]
 
     OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("Wrote", OUT)

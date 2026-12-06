@@ -264,21 +264,27 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     # within one element (the texture can only show a peak at a vertex), and its value is within 5 % of the FE peak.
     # check 2: values at twin vertices that coincide with FE nodes (< 0.01 mm) equal the FE nodal values (5 %).
     used = np.unique(tets)
-    p_fe = np.asarray(result["peak_at"], float).copy()
-    if mirror_y:
-        p_fe[1] *= -1.0
+    if int(body) == int(result.get("peak_body", 0)):
+        fe_peak_vm = float(result["peak_vm"])
+        p_fe = np.asarray(result["peak_at"], float).copy()
+        if mirror_y:
+            p_fe[1] *= -1.0
+    else:
+        i_body = used[int(np.argmax(vm[used]))]
+        fe_peak_vm = float(vm[i_body])
+        p_fe = nodes[i_body].copy()
     dv = np.linalg.norm(X - p_fe, axis=1)
     local = dv < 3.0
     if not local.any():
         raise FEError(f"no vertex of '{part}' within 3 mm of the FE peak {p_fe.round(2).tolist()}: the solve is not on this part")
     ipk = int(np.argmax(np.where(local, vmv, -1.0)))
     peak_gap = float(dv[ipk] - dv.min())          # 0 when the highest local vertex is the nearest one
-    peak_rel = float(vmv[ipk] / result["peak_vm"] - 1.0)
+    peak_rel = float(vmv[ipk] / fe_peak_vm - 1.0)
     ig = int(np.argmax(vmv))
     from scipy.spatial import cKDTree
     d_nn, i_nn = cKDTree(nodes[used]).query(X)
     near = d_nn < 1e-3        # coinciding: twin vertex and FE node within 1 micron
-    hi = vmv > 0.2 * result["peak_vm"]
+    hi = vmv > 0.2 * fe_peak_vm
     pick = near & hi
     rel = np.abs(vmv[pick] - vm[used][i_nn[pick]]) / vm[used][i_nn[pick]] if pick.any() else np.array([np.nan])
     d = Path(out_dir) if out_dir else FIELDS / _safe(part)
@@ -321,7 +327,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                        "NOT linear (contact, plasticity or large displacement): valid at this load only")),
         scaling=norm_scaling,
         not_converged=nc_list,
-        governing_peak=dict(fe_vm_MPa=round(float(result["peak_vm"]), 2), fe_at_B=[round(float(v), 3) for v in p_fe],
+        governing_peak=dict(fe_vm_MPa=round(fe_peak_vm, 2), fe_at_B=[round(float(v), 3) for v in p_fe],
                             twin_vm_MPa=round(float(vmv[ipk]), 2), twin_u=round(float(uv[ipk]), 4),
                             twin_at_B=[round(float(v), 3) for v in X[ipk]], note="the peak the solve reports (inside its "
                             "peak_in window, away from held faces); colour scales should use it"),

@@ -33,9 +33,12 @@ def geo_sear_sub(gmsh):
 
 
 def sear_balanced_forces(N_ns: float, N_st: float) -> tuple[np.ndarray, np.ndarray, float]:
-    """Compute exact moment-balanced (F_ns_on_dowel, F_st_on_axle, T_ns) about SEAR_PIVOT_B."""
-    r_ns = loads.CONTACT_NS_B - loads.SEAR_PIVOT_B
-    r_st = loads.CONTACT_ST_B - loads.SEAR_PIVOT_B
+    """Compute exact moment-balanced (F_ns_on_dowel, F_st_on_axle, T_ns) about SEAR_PIVOT_B.
+
+    fe.bearing acts radially through the cylinder axes NOSE_DOWEL_B and SEAR_AXLE_B.
+    """
+    r_ns = np.array(geom.NOSE_DOWEL_B) - loads.SEAR_PIVOT_B
+    r_st = np.array(geom.SEAR_AXLE_B) - loads.SEAR_PIVOT_B
     F_st = np.array([-N_st * loads.N_ST_XZ[0], 0.0, -N_st * loads.N_ST_XZ[1]])
     M_st = r_st[0] * F_st[2] - r_st[1] * F_st[0]
     m_n = r_ns[0] * loads.N_NS_XZ[1] - r_ns[1] * loads.N_NS_XZ[0]
@@ -67,19 +70,21 @@ def build_case(name: str, N_ns: float, N_st: float, plate_y0: float = 5.5,
 
     ties = []
     for y_lo, y_hi in ((3.5, 5.26), (-5.26, -3.5)):
-        ties.append(fe.tie(
-            {**fe.cyl([nx, 0.0, nz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
-             "box": [[nx - 2.0, y_lo, nz - 2.0], [nx + 2.0, y_hi, nz + 2.0]], "body": 1},
-            {**fe.cyl([nx, 0.0, nz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
-             "box": [[nx - 2.0, y_lo, nz - 2.0], [nx + 2.0, y_hi, nz + 2.0]], "body": 0},
-        ))
+        for z_lo, z_hi in ((nz - 2.0, nz + 0.05), (nz - 0.05, nz + 2.0)):
+            ties.append(fe.tie(
+                {**fe.cyl([nx, 0.0, nz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
+                 "box": [[nx - 2.0, y_lo, z_lo], [nx + 2.0, y_hi, z_hi]], "body": 1},
+                {**fe.cyl([nx, 0.0, nz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
+                 "box": [[nx - 2.0, y_lo, z_lo], [nx + 2.0, y_hi, z_hi]], "body": 0},
+            ))
     for y_lo, y_hi in ((2.58, 3.52), (-3.52, -2.58)):
-        ties.append(fe.tie(
-            {**fe.cyl([ax, 0.0, az], [0.0, 1.0, 0.0], 1.000, tol=0.05),
-             "box": [[ax - 1.5, y_lo, az - 1.5], [ax + 1.5, y_hi, az + 1.5]], "body": 3},
-            {**fe.cyl([ax, 0.0, az], [0.0, 1.0, 0.0], 1.000, tol=0.05),
-             "box": [[ax - 1.5, y_lo, az - 1.5], [ax + 1.5, y_hi, az + 1.5]], "body": 0},
-        ))
+        for z_lo, z_hi in ((az - 1.5, az + 0.05), (az - 0.05, az + 1.5)):
+            ties.append(fe.tie(
+                {**fe.cyl([ax, 0.0, az], [0.0, 1.0, 0.0], 1.000, tol=0.05),
+                 "box": [[ax - 1.5, y_lo, z_lo], [ax + 1.5, y_hi, z_hi]], "body": 3},
+                {**fe.cyl([ax, 0.0, az], [0.0, 1.0, 0.0], 1.000, tol=0.05),
+                 "box": [[ax - 1.5, y_lo, z_lo], [ax + 1.5, y_hi, z_hi]], "body": 0},
+            ))
 
     contacts = []
     if pin_mode == "contact":
@@ -235,7 +240,15 @@ def main():
         {"density": "fine", "h_fork_mm": 0.11, "n_nodes": sf["n_nodes"], "corner": sf["spots"]["sear_fork_slot_sharp_corner"]},
     ]
 
-    # 2. Sensitivity: pin simply-supported span at |y| >= 6.0 (0.5 mm into plates, matching TRIG-HW)
+    # 2. Additional latched load cases at mid mesh (verify linear scaling)
+    for cname in ("600_mu015", "517_mu030"):
+        c_cfg = loads.CASES[cname]
+        r_ex = fe.solve(build_case(f"sear_{cname}", c_cfg["N_ns"], c_cfg["N_st"], h_lock=0.28, h_fork=0.22),
+                        where="local", timeout_s=300.0)
+        res["cases"][cname] = extract_spots(r_ex, c_cfg["N_ns"], c_cfg["N_st"])
+        gc.collect()
+
+    # 3. Sensitivity: pin simply-supported span at |y| >= 6.0 (0.5 mm into plates, matching TRIG-HW)
     rs = fe.solve(build_case("sear_600_y60", cfg["N_ns"], cfg["N_st"], plate_y0=6.0, h_lock=0.28, h_fork=0.22),
                   where="local", timeout_s=300.0)
     res["sensitivity"]["pin_y60_600_mu030"] = extract_spots(rs, cfg["N_ns"], cfg["N_st"])

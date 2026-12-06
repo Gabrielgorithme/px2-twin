@@ -61,8 +61,16 @@ def build_case(name: str, tilt_mrad: float, mu: float, delta_z: float, h_c: floa
         h=0.90,
         curvature=6,
         fields=[
-            # Tight refinement strictly along the contact line (-192.068, y, 13.692) for |y| <= 3.35
-            f"Min(0.90, {h_c} + 0.55*Max(0, Sqrt((x+192.068)^2 + (z-13.692)^2 + Max(0, Abs(y)-3.35)^2) - 0.06))",
+            # Tight refinement strictly along the contact line (-192.068, y, 13.692);
+            # for nonzero tilt, focus the finest h_c on the loaded +y end (y in [1.2, 3.35]).
+            *(
+                [f"Min(0.90, {h_c} + 0.55*Max(0, Sqrt((x+192.068)^2 + (z-13.692)^2 + Max(0, Abs(y)-3.35)^2) - 0.06))"]
+                if tilt_mrad == 0.0 else
+                [
+                    f"Min(0.90, {h_c} + 0.55*Max(0, Sqrt((x+192.068)^2 + (z-13.692)^2 + Max(0, Max(1.2-y, y-3.35))^2) - 0.06))",
+                    "Min(0.90, 0.15 + 0.55*Max(0, Sqrt((x+192.068)^2 + (z-13.692)^2 + Max(0, Abs(y)-3.35)^2) - 0.08))",
+                ]
+            ),
         ],
         fix=[
             fe.fix(blk_base, "xyz"),
@@ -85,6 +93,9 @@ def summarize(r: dict, target_N: float, tilt_mrad: float, mu: float) -> dict:
     nb = np.zeros(len(X), int)
     nb[f["tets"].ravel()] = np.repeat(f["body"], 10)
     reac_blk = np.array(r["reactions"]["FIX0"], float)
+    reac_dowel = np.array(r["reactions"]["FIX1"], float)  # FIX1/2/3 share the exact dowel_ends node set
+    net = reac_blk + reac_dowel
+    eq_err_pct = 100.0 * float(np.linalg.norm(net)) / max(float(np.linalg.norm(reac_blk)), 1.0)
     N_fe = abs(float(reac_blk[0] * loads.N_NS_XZ[0] + reac_blk[2] * loads.N_NS_XZ[1]))
 
     on = np.isfinite(cp) & (cp > 1.0)
@@ -119,6 +130,12 @@ def summarize(r: dict, target_N: float, tilt_mrad: float, mu: float) -> dict:
         "mem_GB": round(r["mem_GB"], 3),
         "solve_s": round(r["solve_s"], 1),
         "max_disp_mm": round(r["max_disp"], 5),
+        "equilibrium": {
+            "reaction_blk_N": [round(float(x), 2) for x in reac_blk],
+            "reaction_dowel_N": [round(float(x), 2) for x in reac_dowel],
+            "net_residual_N": [round(float(x), 3) for x in net],
+            "rel_error_pct": round(eq_err_pct, 4),
+        },
         "max_penetration_mm": round(float(r["max_penetration"]), 5) if r.get("max_penetration") is not None else None,
         "contact_y_span_mm": y_active,
         "contact_x_width_mm": round(x_span, 4),
@@ -136,16 +153,27 @@ def summarize(r: dict, target_N: float, tilt_mrad: float, mu: float) -> dict:
 
 def solve_to_target_N(base_name: str, target_N: float, tilt_mrad: float, mu: float,
                       h_c: float, delta_guess: float) -> dict:
-    """Solve once at delta_guess, then calibrate delta_z linearly/secant once if |N_fe - target_N| > 3%."""
+    """Solve once at delta_guess, then calibrate delta_z until |N_fe - target_N| <= 2.5%."""
     c1 = build_case(f"{base_name}_g", tilt_mrad, mu, delta_guess, h_c=h_c)
     r1 = fe.solve(c1, where="local", timeout_s=300.0)
     s1 = summarize(r1, target_N, tilt_mrad, mu)
-    if abs(s1["N_ns_fe_N"] - target_N) / target_N <= 0.06:
+    if abs(s1["N_ns_fe_N"] - target_N) / target_N <= 0.025:
         return s1
     delta2 = delta_guess * (target_N / max(s1["N_ns_fe_N"], 50.0)) ** 0.85
     c2 = build_case(base_name, tilt_mrad, mu, round(delta2, 5), h_c=h_c)
     r2 = fe.solve(c2, where="local", timeout_s=300.0)
-    return summarize(r2, target_N, tilt_mrad, mu)
+    s2 = summarize(r2, target_N, tilt_mrad, mu)
+    if abs(s2["N_ns_fe_N"] - target_N) / target_N <= 0.03:
+        return s2
+    # Secant refinement if still off by > 3%
+    n1, n2 = s1["N_ns_fe_N"], s2["N_ns_fe_N"]
+    if abs(n2 - n1) > 1.0:
+        delta3 = delta2 + (target_N - n2) * (delta2 - delta_guess) / (n2 - n1)
+        delta3 = max(0.002, min(0.10, delta3))
+        c3 = build_case(f"{base_name}_s", tilt_mrad, mu, round(delta3, 5), h_c=h_c)
+        r3 = fe.solve(c3, where="local", timeout_s=300.0)
+        return summarize(r3, target_N, tilt_mrad, mu)
+    return s2
 
 
 def main():
@@ -153,40 +181,47 @@ def main():
     if mode == "mesh":
         from tools.fe.case import normalise
         from tools.fe.mesh import build_mesh
-        for tag, hc in (("c", 0.06), ("f", 0.035)):
-            c = normalise(build_case(f"m_{tag}", 0.0, 0.30, 0.02, h_c=hc))
+        for tag, tilt, hc in (("0_c", 0.0, 0.065), ("0_f", 0.0, 0.040), ("1p3_c", 1.3, 0.060), ("1p3_f", 1.3, 0.035)):
+            c = normalise(build_case(f"m_{tag}", tilt, 0.30, 0.02, h_c=hc))
             m, _ = build_mesh(c, c["h"], c["refine"])
-            print(f"h_c={hc}: nodes={len(m.nodes)}, tets={len(m.tets)}")
+            print(f"{tag} h_c={hc}: nodes={len(m.nodes)}, tets={len(m.tets)}")
         return
 
     res = {"allowable_MPa": 3000.0, "cases": {}}
-    # 1. Two-density convergence check at 600 N mu 0.30, 0 mrad: h_c = 0.06 vs 0.035
-    res["cases"]["600_mu030_0mrad_coarse"] = solve_to_target_N("ct_600_mu030_0_c", 1012.4, 0.0, 0.30, 0.06, 0.020)
+    # 1. Two-density convergence check at 600 N mu 0.30, 0 mrad: h_c = 0.065 -> 0.040
+    res["cases"]["600_mu030_0mrad_coarse"] = solve_to_target_N("ct_600_mu030_0_c", 1012.4, 0.0, 0.30, 0.065, 0.017)
     gc.collect()
-    d_fine = 0.020 * (1012.4 / res["cases"]["600_mu030_0mrad_coarse"]["N_ns_fe_N"]) ** 0.85
-    res["cases"]["600_mu030_0mrad_fine"] = solve_to_target_N("ct_600_mu030_0_f", 1012.4, 0.0, 0.30, 0.035, d_fine)
-    gc.collect()
-
-    # 2. 600 N mu 0.15 (0 mrad) and 517 N mu 0.30 (0 mrad)
-    res["cases"]["600_mu015_0mrad"] = solve_to_target_N("ct_600_mu015_0", 959.3, 0.0, 0.15, 0.035, d_fine * 0.95)
-    gc.collect()
-    res["cases"]["517_mu030_0mrad"] = solve_to_target_N("ct_517_mu030_0", 872.3, 0.0, 0.30, 0.035, d_fine * 0.88)
+    d_fine = 0.017 * (1012.4 / res["cases"]["600_mu030_0mrad_coarse"]["N_ns_fe_N"]) ** 0.85
+    res["cases"]["600_mu030_0mrad_fine"] = solve_to_target_N("ct_600_mu030_0_f", 1012.4, 0.0, 0.30, 0.040, d_fine)
     gc.collect()
 
-    # 3. Tilt sensitivity at 600 N mu 0.30: 0.69 mrad (TRIG-HW real chain) and 1.3 mrad (TRIG-FIX/effort chain)
-    res["cases"]["600_mu030_0p69mrad"] = solve_to_target_N("ct_600_mu030_0p69", 1012.4, 0.69, 0.30, 0.035, d_fine * 1.05)
+    # 2. 600 N mu 0.15, 517 N mu 0.30, 517 N mu 0.15 (0 mrad)
+    res["cases"]["600_mu015_0mrad"] = solve_to_target_N("ct_600_mu015_0", 959.3, 0.0, 0.15, 0.040, d_fine * 0.95)
     gc.collect()
-    res["cases"]["600_mu030_1p3mrad"] = solve_to_target_N("ct_600_mu030_1p3", 1012.4, 1.30, 0.30, 0.035, d_fine * 1.12)
+    res["cases"]["517_mu030_0mrad"] = solve_to_target_N("ct_517_mu030_0", 872.3, 0.0, 0.30, 0.040, d_fine * 0.88)
     gc.collect()
-    res["cases"]["517_mu030_1p3mrad"] = solve_to_target_N("ct_517_mu030_1p3", 872.3, 1.30, 0.30, 0.035, d_fine * 1.00)
+    res["cases"]["517_mu015_0mrad"] = solve_to_target_N("ct_517_mu015_0", 826.6, 0.0, 0.15, 0.040, d_fine * 0.84)
     gc.collect()
 
-    p_c = res["cases"]["600_mu030_0mrad_coarse"]["peak_cpress_mid_at_target_N_MPa"]
-    p_f = res["cases"]["600_mu030_0mrad_fine"]["peak_cpress_mid_at_target_N_MPa"]
+    # 3. Tilt sensitivity at 600 N mu 0.30: 0.69 mrad (TRIG-HW chain) and 1.3 mrad (TRIG-FIX chain, two-density)
+    res["cases"]["600_mu030_0p69mrad"] = solve_to_target_N("ct_600_mu030_0p69", 1012.4, 0.69, 0.30, 0.035, d_fine * 1.10)
+    gc.collect()
+    res["cases"]["600_mu030_1p3mrad_coarse"] = solve_to_target_N("ct_600_mu030_1p3_c", 1012.4, 1.30, 0.30, 0.060, d_fine * 1.18)
+    gc.collect()
+    res["cases"]["600_mu030_1p3mrad"] = solve_to_target_N("ct_600_mu030_1p3", 1012.4, 1.30, 0.30, 0.035, d_fine * 1.18)
+    gc.collect()
+    res["cases"]["517_mu030_1p3mrad"] = solve_to_target_N("ct_517_mu030_1p3", 872.3, 1.30, 0.30, 0.035, d_fine * 1.05)
+    gc.collect()
+
+    p_c = res["cases"]["600_mu030_0mrad_coarse"]["peak_cpress_mid_MPa"]
+    p_f = res["cases"]["600_mu030_0mrad_fine"]["peak_cpress_mid_MPa"]
     res["convergence_mid_pct"] = round(100.0 * (p_f - p_c) / p_f, 2) if p_f else None
-    pf_c = res["cases"]["600_mu030_0mrad_coarse"]["peak_cpress_at_target_N_MPa"]
-    pf_f = res["cases"]["600_mu030_0mrad_fine"]["peak_cpress_at_target_N_MPa"]
+    pf_c = res["cases"]["600_mu030_0mrad_coarse"]["peak_cpress_full_MPa"]
+    pf_f = res["cases"]["600_mu030_0mrad_fine"]["peak_cpress_full_MPa"]
     res["convergence_full_pct"] = round(100.0 * (pf_f - pf_c) / pf_f, 2) if pf_f else None
+    pt_c = res["cases"]["600_mu030_1p3mrad_coarse"]["peak_cpress_full_MPa"]
+    pt_f = res["cases"]["600_mu030_1p3mrad"]["peak_cpress_full_MPa"]
+    res["convergence_1p3_pct"] = round(100.0 * (pt_f - pt_c) / pt_f, 2) if pt_f else None
 
     OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("Wrote", OUT)
