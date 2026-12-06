@@ -1993,6 +1993,193 @@
     "Spot-by-spot table against the existing rows with named allowables; gaps over 15 % explained; any failure: functions listed first, smallest change on parts other than the nut, no CAD change.",
     "Fields in data/fe_fields (format v1.1); docs/handoffs/FE-TRIG.md with a plain summary and ## Decisions; tests/test_fe_trig.py checks the committed results without solving."
    ]
+  },
+  {
+   "id": "PERF-0",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-TEX"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_twin11.py",
+   "title": "Twin speed: measure where the frame time goes (timers and counters in the page, baseline numbers), no behaviour change (Gabriel 12-06)",
+   "spec": "run2/specs/PERF-0.md; run2/specs/TWIN-GPU.md; docs/handoffs/FE-TEX.md",
+   "acceptance": [
+    "perf.js gives stage timers, hook / DOM-mutation / GL-upload counters and a report; with the flag off it costs one boolean test per call.",
+    "viewer.js only gains timer marks: same order of calls, same output (existing viewer tests pass unchanged).",
+    "?perfcheck=1 runs colours off / effort / FE on plus an orbit, 60 steps each, at desktop size and 375 px, and reports per-stage times, counters and renderer.info.",
+    "test_perf.py asserts the report's shape only (no time limit); browser closed in a finally.",
+    "docs/handoffs/PERF-0.md ranks the stages per scenario, splits the draw calls (meshes, outlines, shadow pass) and says what this changes in the TWIN-GPU plan; docs/handoffs/perf_baseline.json committed.",
+    "fe_stress.js, ws_v/a/fe_check.js and test_fe_tex.py untouched (GPU-1 runs in parallel)."
+   ]
+  },
+  {
+   "id": "GPU-1",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-TEX"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/ws_v/a/test_va_edge.py px2_twin/web/3d/test_effort.py",
+   "title": "Twin FE stress colours computed on the graphics card for single-load fields: values sent once per field, one number per part per sample, bands drawn per pixel (Gabriel 12-06)",
+   "spec": "run2/specs/GPU-1.md; run2/specs/TWIN-GPU.md; docs/fe/twin_gpu/fe_gpu_reference.js; docs/handoffs/FE-TEX.md; docs/handoffs/TWIN-EDGE.md",
+   "acceptance": [
+    "The reference self-test (docs/fe/twin_gpu/fe_gpu_reference.js) is run in the headless test browser first and its numbers are in the handoff.",
+    "Shader text, patchFe, makeLut and the two probes are taken from the reference file; any changed line is justified with the self-test numbers.",
+    "Vertex probe: graphics-card u equals u_baked * scale at every vertex of the demo part within 1e-4 at three scales; ramp probe equals effortColour within 1/255 (continuous and 10 bands), red above 1.0, magenta for not-converged.",
+    "60 sample steps with FE on make no more bufferData / bufferSubData / texImage2D calls than with FE off; at most 2 new shader programs.",
+    "paint() median under 0.05 ms per FE part on the demo field and under 0.2 ms in total on the synthetic set (20+ parts, 100k+ vertices), next to the 'before' numbers measured first.",
+    "Outline contrast from the histogram within 0.02 of the exact mean at five scales; every earlier FE-TEX check kept (legend, mirror part, stale, nonlinear, past yield).",
+    "A multi-load (superposition) field is shown at its baked load with a plain status, never scaled by one number.",
+    "viewer.js, looks.js, effort.js, workstation.js, overlays.js untouched; docs/handoffs/GPU-1.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "PERF-1",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "PERF-0"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_twin11.py px2_twin/web/3d/ws_v/a/test_ws_v_a.py px2_twin/web/3d/test_effort.py",
+   "title": "Twin speed: stop redoing unchanged work on every sample (one hook run, no 214-part material reset, hidden panels left alone, contour legend updated in place, cache headers)",
+   "spec": "run2/specs/PERF-1.md; run2/specs/TWIN-GPU.md; docs/handoffs/PERF-0.md",
+   "acceptance": [
+    "Exactly one 'frame' hook run per setU in every scenario (counter).",
+    "60 sample steps with the drawers closed: zero DOM mutations in #tree, #effort-legend, #effort-panel, at most three per step in #ws-contour, zero looks.apply calls (counters).",
+    "Opening a drawer after those steps shows exactly what a full repaint shows for that sample (compared in the test).",
+    "With a part selected, 60 steps create no new material.",
+    "/web answers carry Cache-Control: no-cache and a repeat request with the ETag answers 304 (test).",
+    "Script time per step in the effort scenario at least 30 % below the PERF-0 baseline, both numbers in the handoff.",
+    "fe_stress.js, fe_check.js, test_fe_tex.py, overlays.js untouched; docs/handoffs/PERF-1.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-DMESH",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "GPU-1",
+    "FE-CAM",
+    "FE-TRIG"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py tests/test_fe_dmesh.py px2_twin/web/3d/ws_v/a/test_va_edge.py",
+   "title": "Twin FE stress drawn on the FE mesh's own surface instead of the coarse CAD mesh, so the picture between edges is real (exporter + viewer, two detail levels)",
+   "spec": "run2/specs/FE-DMESH.md; run2/specs/TWIN-GPU.md; docs/fe/twin_gpu/fe_backend_reference.py; docs/fe/twin_gpu/fe_gpu_reference.js; docs/fe/CALCULIX.md; docs/handoffs/GPU-1.md",
+   "acceptance": [
+    "export-all writes, per study and part, the FE boundary surface (fe_surface of the reference file) at 'full' and 'lite' with the node values themselves, additive files; v1.1 files unchanged; a second run writes nothing (test).",
+    "Export self-checks fail loudly: surface closed, area within 0.5 % of the twin part, every display vertex within 0.1 mm of the twin part's surface.",
+    "Demo part: longest display edge under 2.5 mm (CAD mesh today: 80 % of the surface in triangles with an edge over 10 mm); display values equal the FE node values after float16 (test).",
+    "Viewer draws the display mesh for FE parts while FE colours are on (full on desktop, lite on a small screen or software renderer), the twin mesh otherwise; outlines unchanged; a bending part is refused with a plain status.",
+    "GPU-1's vertex probe passes on the display geometry at both levels; sample step with the display mesh at most 1.15 x without (same run).",
+    "A field folder without display-mesh files loads and draws as before.",
+    "docs/handoffs/FE-DMESH.md (counts and self-check numbers per part, ## Decisions); display-mesh files documented in docs/fe/CALCULIX.md."
+   ]
+  },
+  {
+   "id": "GPU-2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-DMESH",
+    "FE-CAM",
+    "FE-TRIG"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/twin/test_effort_timeline.py tests/test_fe_superposition.py",
+   "title": "Twin multi-load FE fields (several forces whose ratio changes): live picture from weighted basis tensors on the graphics card, and the true live peak from the backend",
+   "spec": "run2/specs/GPU-2.md; run2/specs/TWIN-GPU.md; docs/fe/twin_gpu/fe_backend_reference.py; docs/fe/twin_gpu/fe_gpu_reference.js; docs/fe/CALCULIX.md; docs/handoffs/GPU-1.md; docs/handoffs/FE-DMESH.md",
+   "acceptance": [
+    "Backend u_peak_live and past_yield for superposition fields come from the exact peak (gram / peak_u of the reference file), equal to a brute-force numpy peak within 1e-5 on a generated field (test); the u_ref * max(weights) shortcut is gone.",
+    "Weights keep their sign only for basis entries marked signed; a reversed load on an unsigned basis is flagged with a plain reason (test).",
+    "Exporter writes tensor_order and tensor_units; export self-check: von Mises of the reference combination equals the exported vm within 0.5 % at every vertex.",
+    "Viewer: graphics-card u equals the CPU reference at every vertex within 2e-3 for three weight sets (vertex probe), the reference combination also equals .u.f16; a changed ratio changes the picture (two probe vertices swap order).",
+    "No upload per sample; at most 4 FE shader programs; GPU-1's baked-only guard removed.",
+    "Compact scale answer on request, same numbers as the old form (test); the page computes no stress, peak or status.",
+    "docs/handoffs/GPU-2.md with ## Decisions; signed flag, tensor order and compact answer in docs/fe/CALCULIX.md."
+   ]
+  },
+  {
+   "id": "PERF-2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "PERF-1"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_twin11.py px2_twin/web/3d/test_viewer3d.py",
+   "title": "Twin speed: force arrows, labels and static overlays reused instead of rebuilt on every step",
+   "spec": "run2/specs/PERF-2.md; run2/specs/TWIN-GPU.md; docs/handoffs/PERF-0.md; docs/handoffs/PERF-1.md",
+   "acceptance": [
+    "200 setU steps with every force overlay on: geometry count, material count and label elements constant after warm-up (counters).",
+    "At five samples every arrow's origin, direction and length and every label text equal the old code's values (recorded first, tolerance 1e-6).",
+    "Static overlays (grid, axes) are built once; toggling an overlay off and on restores it; picking still works.",
+    "Overlay stage time at least 70 % below the PERF-0 baseline, both numbers in the handoff.",
+    "Nothing drawn today disappears; fe_stress.js and the renderer set-up untouched; docs/handoffs/PERF-2.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "PERF-3",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "PERF-2"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_twin11.py px2_twin/web/3d/ws_v/a/test_va_edge.py",
+   "title": "Twin speed: shadow pass only when something moved, small parts cast no shadow, drawing-buffer copy only for checks, stills and recording",
+   "spec": "run2/specs/PERF-3.md; run2/specs/TWIN-GPU.md; docs/handoffs/PERF-0.md; docs/handoffs/PERF-2.md",
+   "acceptance": [
+    "Orbiting a still sample renders the shadow map zero times; draw calls per frame drop by the shadow pass (number from PERF-0's split).",
+    "A sample change that moves a part, and hiding / showing a part, update the shadow (ground pixel checks).",
+    "preserveDrawingBuffer is false without flags and true with the check / still / record flags; every reader of the canvas is listed with how it still works, and each capture script is run once.",
+    "Parts with a bounding sphere under 4 mm cast no shadow; count and the five largest named in the handoff.",
+    "All viewer self-checks pass; step time table before / after at desktop size and 375 px; docs/handoffs/PERF-3.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "GPU-3",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "GPU-2"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/ws_v/a/test_va_look.py",
+   "title": "Twin FE picture polish: support artefacts faded (held faces flagged by the exporter), smooth band edges, optional legend-true colours (off by default)",
+   "spec": "run2/specs/GPU-3.md; run2/specs/TWIN-GPU.md; docs/fe/twin_gpu/fe_gpu_reference.js; docs/fe/CALCULIX.md; docs/handoffs/GPU-2.md",
+   "acceptance": [
+    "Exporter writes bc_regions from the solve's own held node sets (twin and display vertices); fields without it load as before.",
+    "Held vertices are faded, never hidden, behind a 'Fade support artefacts' toggle (default on, remembered); legend line and part panel name them; the legend peak stays governing_peak.",
+    "Band-edge smoothing changes no pixel further than one pixel from an edge (ramp probe) and is off under the check flag.",
+    "Legend-true option: with it on, the screen pixel at the governing-peak vertex equals its legend swatch within 2/255 in both looks; with it off the picture is unchanged (pixel hash). Default off.",
+    "No upload and no new shader program per sample; docs/handoffs/GPU-3.md with ## Decisions; bc_regions in docs/fe/CALCULIX.md."
+   ]
+  },
+  {
+   "id": "PERF-5",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "PERF-3",
+    "GPU-3"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py",
+   "title": "Twin speed: one regression gate on counters, and real frame rates measured on the PC's graphics card and (one link, one tap) on the phone",
+   "spec": "run2/specs/PERF-5.md; run2/specs/TWIN-GPU.md; docs/handoffs/PERF-3.md; docs/handoffs/GPU-3.md",
+   "acceptance": [
+    "test_perf.py gates on counters only (hook runs, FE uploads, overlay allocations, hidden-panel mutations, shadow renders while orbiting, shader programs, draw calls) and on same-run ratios; no time in ms is asserted; limits live in docs/handoffs/perf_baseline.json with a reason each.",
+    "Breaking each counter on purpose makes the gate fail with a message naming it (trials listed in the handoff, all reverted).",
+    "The gate passes three times in a row while another worker is busy.",
+    "checks/perf_real.py (PowerShell, visible browser, not in the merge suite) plays 10 s per scenario and writes frame-time percentiles; it leaves no browser process.",
+    "?perf=1 adds a Measure entry that shows the same table on screen with a Copy button (for the phone); hidden without the flag.",
+    "docs/handoffs/PERF-5.md: the PC's real numbers against the plan's targets, the phone link, what is still unknown, and whether PERF-4 (merged outlines) is worth queueing; ## Decisions."
+   ]
   }
  ]
 }
