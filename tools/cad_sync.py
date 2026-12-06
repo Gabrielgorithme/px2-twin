@@ -432,7 +432,16 @@ def recipe_tip_mass(rec: dict, ref: dict, args) -> list[dict]:
     return rows
 
 
-RECIPES = {"tensioner_fe": recipe_tensioner_fe, "cam_mass": recipe_cam_mass, "tip_mass": recipe_tip_mass}
+def material_changed(rec: dict, ref: dict, reg: dict, name: str) -> bool:
+    """True when any CAD part of registry entry `name` has another material than in the reference."""
+    for k, p in rec["parts"].items():
+        q = ref.get("parts", {}).get(k)
+        if q is not None and registry_entry(reg, k)[0] == name and q.get("material") != p.get("material"):
+            return True
+    return False
+
+
+RECIPES = {"tensioner_fe":recipe_tensioner_fe, "cam_mass": recipe_cam_mass, "tip_mass": recipe_tip_mass}
 
 
 def print_verdict(rows: list[dict]) -> None:
@@ -614,6 +623,9 @@ def run_sync(args, mode: str) -> int:
             r = e["recipe"]
             if r["kind"] == "auto":
                 got = RECIPES[r["run"]](rec, ref, args)
+                if r.get("todo_on_material") and material_changed(rec, ref, reg, name):
+                    got.append(dict(part=name, check="material change: what the mass check does not cover", before="-",
+                                    after="-", margin=None, verdict="TO DO", note="needs a task: " + r["todo_on_material"]))
                 rows += got
                 if all(x["verdict"] in ("PASS", "INFO") for x in got) and not args.record_only:
                     acc = accept_parts(ref, rec, [name], f"cad_sync sim {name} ({r['run']} PASS)", reg)

@@ -153,7 +153,8 @@
    "recipe": {
     "kind": "auto",
     "run": "tip_mass",
-    "how": "sum the CAD masses of the A. Cam / MirrorA. Cam parts (cam, clamps, spacers, axle, hardware) and compare with the twin's tip_assembly_total (moving_masses_v1.json, 63 g per side, assumed); the box probe checks the 5.10 spacing"
+    "how": "sum the CAD masses of the A. Cam / MirrorA. Cam parts (cam, clamps, spacers, axle, hardware) and compare with the twin's tip_assembly_total (moving_masses_v1.json, 63 g per side, assumed); the box probe checks the 5.10 spacing",
+    "todo_on_material": "the spacer sits in the M4 clamp stack (two M4x14 through its 5.1 thickness, about 62 mm2 of face per screw): its material carries the screw preload, and no model checks it. With a printed PLA spacer (strength 50 MPa, assumed, CAD-GAB2) a usual M4 8.8 preload of about 3.7 kN (assumed) presses it at about 60 MPa: check the preload the clamp keeps once the PLA creeps, or the torque it allows"
    }
   },
   "25mm Limb": {

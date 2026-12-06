@@ -222,3 +222,15 @@ def test_step_part_lands_in_frame_b():
     assert box[1] == pytest.approx(-0.05, abs=2e-3) and box[4] == pytest.approx(47.44, abs=0.01)
     assert box[2] == pytest.approx(12.9, abs=0.01) and box[5] == pytest.approx(23.0, abs=0.01)
     assert vol == pytest.approx(15747.1 / 2, rel=2e-3)
+
+
+def test_material_change_of_a_clamped_spacer_leaves_a_todo():
+    """LimbClampSpacer -> PLA: the tip-mass recipe can pass, but the clamp stack's preload is not checked by any
+    model, so the material change must add a TO DO row (and the reference is not updated)."""
+    assert REG["parts"]["LimbClampSpacer"]["recipe"].get("todo_on_material")
+    sp = _part(mass=1.696, material="6061-T6 (SS)", name="A. Cam-1/LimbClampSpacer-1")
+    ref = _ref({"LimbClampSpacer": sp})
+    same = {"LimbClampSpacer": copy.deepcopy(sp)}
+    pla = {"LimbClampSpacer": dict(copy.deepcopy(sp), material="PLA black (3D printed)", mass_g=0.779)}
+    assert not C.material_changed(dict(parts=same), ref, REG, "LimbClampSpacer")
+    assert C.material_changed(dict(parts=pla), ref, REG, "LimbClampSpacer")
