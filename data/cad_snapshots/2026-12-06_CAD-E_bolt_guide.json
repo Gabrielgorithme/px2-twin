@@ -1,0 +1,880 @@
+{
+ "task": "CAD-E",
+ "date": "2026-12-06",
+ "frame": "B (x forward, y left, z up), mm, mm3, g, deg",
+ "label": "cad_read (SolidWorks 33.5 rebuild & InterferenceDetectionManager on live parts/PX2) and simulated (guide_g.py / hold_arm_check.py on drawn CAD coordinates)",
+ "backups": [
+  "C:\\Users\\gabri\\OneDrive\\PX2\\_backups\\PX2_backup_2026-12-06_CAD-E_run2.zip",
+  "C:\\Users\\gabri\\OneDrive\\PX2\\_backups\\PX2_backup_2026-12-06_CAD-E_run2_round2.zip"
+ ],
+ "parts": {
+  "SliderBody_MidPlateV2.SLDPRT": {
+   "volume_mm3": 12688.921,
+   "mass_g": 35.656,
+   "material": "7075-T6, Plate (SS)",
+   "clean": true,
+   "underdefined_sketches": [],
+   "inventory_diff_vs_bak": {
+    "clean": false,
+    "items": [
+     "body 0: cylinder faces 64 -> 62",
+     "body 0: concave R0.750 faces 4 -> 0",
+     "body 0: concave R1.575 faces 2 -> 0"
+    ]
+   },
+   "flat_mill_check": {
+    "tool_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "counts": {
+     "WARN": 4,
+     "FAIL": 1
+    },
+    "items": [
+     {
+      "level": "WARN",
+      "what": "internal corner R0.9 < R1.1 (needs a mill of \u00d81.8 or less)",
+      "feature": "Cut-Extrude12",
+      "at_mm": [
+       -20.812,
+       198.648,
+       3.7
+      ],
+      "radius_mm": 0.9
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.9 < R1.1 (needs a mill of \u00d81.8 or less)",
+      "feature": "Cut-Extrude12",
+      "at_mm": [
+       -20.828,
+       201.798,
+       3.7
+      ],
+      "radius_mm": 0.9
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.9 < R1.1 (needs a mill of \u00d81.8 or less)",
+      "feature": "Cut-Extrude12",
+      "at_mm": [
+       -20.392,
+       67.22,
+       3.7
+      ],
+      "radius_mm": 0.9
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.9 < R1.1 (needs a mill of \u00d81.8 or less)",
+      "feature": "Cut-Extrude12",
+      "at_mm": [
+       -20.408,
+       70.37,
+       3.7
+      ],
+      "radius_mm": 0.9
+     },
+     {
+      "level": "FAIL",
+      "what": "sharp internal corner along the tool axis (walls at 100\u00b0), length 2.70 mm",
+      "feature": "Cut-Slots/Cut-StowGroove",
+      "at_mm": [
+       -18.793,
+       224.438,
+       1.3
+      ],
+      "radius_mm": 0.0
+     }
+    ]
+   },
+   "step_file": "SliderBody_MidPlateV2.step",
+   "step_bytes": 311183
+  },
+  "MirrorSliderBody_MidPlateV2.SLDPRT": {
+   "volume_mm3": 12688.921,
+   "mass_g": 35.656,
+   "material": "7075-T6, Plate (SS)",
+   "clean": true,
+   "underdefined_sketches": [],
+   "inventory_diff_vs_bak": {
+    "clean": false,
+    "items": [
+     "body 0: cylinder faces 64 -> 62",
+     "body 0: concave R0.750 faces 4 -> 0",
+     "body 0: concave R1.575 faces 2 -> 0"
+    ]
+   },
+   "flat_mill_check": {
+    "tool_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "counts": {
+     "WARN": 4,
+     "FAIL": 1
+    },
+    "items": [
+     {
+      "level": "WARN",
+      "what": "internal corner R0.9 < R1.1 (needs a mill of \u00d81.8 or less)",
+      "feature": "SliderBody_MidPlateV2_Mirrored",
+      "at_mm": [
+       -20.812,
+       198.648,
+       -3.7
+      ],
+      "radius_mm": 0.9
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.9 < R1.1 (needs a mill of \u00d81.8 or less)",
+      "feature": "SliderBody_MidPlateV2_Mirrored",
+      "at_mm": [
+       -20.828,
+       201.798,
+       -3.7
+      ],
+      "radius_mm": 0.9
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.9 < R1.1 (needs a mill of \u00d81.8 or less)",
+      "feature": "SliderBody_MidPlateV2_Mirrored",
+      "at_mm": [
+       -20.392,
+       67.22,
+       -3.7
+      ],
+      "radius_mm": 0.9
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.9 < R1.1 (needs a mill of \u00d81.8 or less)",
+      "feature": "SliderBody_MidPlateV2_Mirrored",
+      "at_mm": [
+       -20.408,
+       70.37,
+       -3.7
+      ],
+      "radius_mm": 0.9
+     },
+     {
+      "level": "FAIL",
+      "what": "sharp internal corner along the tool axis (walls at 90\u00b0), length 2.00 mm",
+      "feature": "SliderBody_MidPlateV2_Mirrored",
+      "at_mm": [
+       0.0,
+       47.887,
+       -1.0
+      ],
+      "radius_mm": 0.0
+     }
+    ]
+   },
+   "step_file": "MirrorSliderBody_MidPlateV2.step",
+   "step_bytes": 311402
+  },
+  "BoltGuide.SLDPRT": {
+   "volume_mm3": 3062.345,
+   "mass_g": 8.268,
+   "material": "6061-T6 (SS)",
+   "clean": true,
+   "underdefined_sketches": [],
+   "inventory_diff_vs_bak": {
+    "clean": false,
+    "items": [
+     "Chamfer1: dist_mm 0.5 -> 0.3",
+     "Chamfer Chamfer2 disappeared (1 edges, 6.0 mm)",
+     "Fillet Fillet3 disappeared (0 edges, 10.0 mm)",
+     "Fillet Fillet4 disappeared (0 edges, 1.0 mm)",
+     "Fillet Fillet1 disappeared (6 edges, 0.3 mm)",
+     "body 0: cylinder faces 24 -> 9",
+     "body 0: sphere faces 2 -> 0",
+     "body 0: blend faces 2 -> 0",
+     "body 0: concave R3.300 faces 2 -> 0",
+     "body 0: convex R0.300 faces 4 -> 0",
+     "body 0: convex R0.600 faces 8 -> 0",
+     "body 0: convex R1.525 faces 8 -> 0",
+     "body 0: convex R5.000 faces 2 -> 0"
+    ]
+   },
+   "flat_mill_check": {
+    "tool_axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "counts": {
+     "FAIL": 2,
+     "WARN": 8
+    },
+    "items": [
+     {
+      "level": "FAIL",
+      "what": "concave R3.0 round not along the tool axis ('circle between two walls'): not cuttable by a flat end mill in this set-up",
+      "feature": "Boss-Extrude1",
+      "at_mm": [
+       79.05,
+       0.0,
+       0.0
+      ],
+      "radius_mm": 3.0
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.6 < R1.1 (needs a mill of \u00d81.2 or less)",
+      "feature": "Cut-LugReliefs",
+      "at_mm": [
+       135.303,
+       -2.8,
+       -1.258
+      ],
+      "radius_mm": 0.6
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.6 < R1.1 (needs a mill of \u00d81.2 or less)",
+      "feature": "Cut-LugReliefs",
+      "at_mm": [
+       139.553,
+       -2.8,
+       -1.26
+      ],
+      "radius_mm": 0.6
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.6 < R1.1 (needs a mill of \u00d81.2 or less)",
+      "feature": "Cut-LugReliefs",
+      "at_mm": [
+       3.875,
+       -2.8,
+       -1.191
+      ],
+      "radius_mm": 0.6
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.6 < R1.1 (needs a mill of \u00d81.2 or less)",
+      "feature": "Cut-LugReliefs",
+      "at_mm": [
+       8.125,
+       -2.8,
+       -1.193
+      ],
+      "radius_mm": 0.6
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.6 < R1.1 (needs a mill of \u00d81.2 or less)",
+      "feature": "Cut-LugReliefs",
+      "at_mm": [
+       3.875,
+       2.8,
+       -1.191
+      ],
+      "radius_mm": 0.6
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.6 < R1.1 (needs a mill of \u00d81.2 or less)",
+      "feature": "Cut-LugReliefs",
+      "at_mm": [
+       139.553,
+       2.8,
+       -1.26
+      ],
+      "radius_mm": 0.6
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.6 < R1.1 (needs a mill of \u00d81.2 or less)",
+      "feature": "Cut-LugReliefs",
+      "at_mm": [
+       8.125,
+       2.8,
+       -1.193
+      ],
+      "radius_mm": 0.6
+     },
+     {
+      "level": "WARN",
+      "what": "internal corner R0.6 < R1.1 (needs a mill of \u00d81.2 or less)",
+      "feature": "Cut-LugReliefs",
+      "at_mm": [
+       135.303,
+       2.8,
+       -1.258
+      ],
+      "radius_mm": 0.6
+     },
+     {
+      "level": "FAIL",
+      "what": "sharp internal corner along the tool axis (walls at 90\u00b0), length 1.33 mm",
+      "feature": "Boss-Extrude1/Cut-ZoneA",
+      "at_mm": [
+       149.101,
+       3.4,
+       -0.815
+      ],
+      "radius_mm": 0.0
+     }
+    ]
+   },
+   "step_file": "BoltGuide.step",
+   "step_bytes": 115894
+  },
+  "BoltHoldArm.SLDPRT": {
+   "volume_mm3": 636.601,
+   "mass_g": 1.789,
+   "material": "7075-T6, Plate (SS)",
+   "clean": true,
+   "underdefined_sketches": [],
+   "inventory_diff_vs_bak": null,
+   "flat_mill_check": {
+    "tool_axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "counts": {
+     "INFO": 1
+    },
+    "items": [
+     {
+      "level": "INFO",
+      "what": "hole \u00d81.6 along (-0.0, -0.0, 1.0): second set-up or side drilling",
+      "feature": "Cut-M2TapHole",
+      "at_mm": [
+       -2.2,
+       0.0,
+       -0.616
+      ],
+      "radius_mm": 0.8
+     }
+    ]
+   },
+   "step_file": "BoltHoldArm.step",
+   "step_bytes": 86643
+  },
+  "BoltHoldBracket.SLDPRT": {
+   "volume_mm3": 1220.054,
+   "mass_g": 3.27,
+   "material": "5052-H32",
+   "clean": true,
+   "underdefined_sketches": [],
+   "inventory_diff_vs_bak": null,
+   "flat_mill_check": {
+    "tool_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "counts": {
+     "INFO": 6,
+     "FAIL": 1
+    },
+    "items": [
+     {
+      "level": "INFO",
+      "what": "hole \u00d83.1 along (0.0, 0.0, -1.0): second set-up or side drilling",
+      "feature": "Cut-MountHoles",
+      "at_mm": [
+       7.11,
+       -5.0,
+       0.425
+      ],
+      "radius_mm": 1.55
+     },
+     {
+      "level": "INFO",
+      "what": "hole \u00d83.1 along (0.0, 0.0, -1.0): second set-up or side drilling",
+      "feature": "Cut-MountHoles",
+      "at_mm": [
+       7.11,
+       5.0,
+       0.425
+      ],
+      "radius_mm": 1.55
+     },
+     {
+      "level": "INFO",
+      "what": "hole \u00d83.1 along (0.0, 0.0, -1.0): second set-up or side drilling",
+      "feature": "Cut-MountHoles",
+      "at_mm": [
+       -1.55,
+       0.0,
+       0.425
+      ],
+      "radius_mm": 1.55
+     },
+     {
+      "level": "INFO",
+      "what": "hole \u00d82 along (-0.0, 1.0, -0.0): second set-up or side drilling",
+      "feature": "Cut-EarHoles",
+      "at_mm": [
+       15.147,
+       -6.25,
+       13.5
+      ],
+      "radius_mm": 1.0
+     },
+     {
+      "level": "INFO",
+      "what": "hole \u00d82 along (-0.0, 1.0, -0.0): second set-up or side drilling",
+      "feature": "Cut-EarHoles",
+      "at_mm": [
+       12.147,
+       -6.25,
+       16.0
+      ],
+      "radius_mm": 1.0
+     },
+     {
+      "level": "INFO",
+      "what": "hole \u00d81.2 along (-0.0, 1.0, -0.0): second set-up or side drilling",
+      "feature": "Cut-EarHoles",
+      "at_mm": [
+       15.147,
+       -6.25,
+       9.1
+      ],
+      "radius_mm": 0.6
+     },
+     {
+      "level": "FAIL",
+      "what": "sharp internal corner along the tool axis (walls at 90\u00b0), length 2.25 mm",
+      "feature": "Boss-EarBend/Boss-EarUpper",
+      "at_mm": [
+       13.625,
+       -5.0,
+       9.0
+      ],
+      "radius_mm": 0.0
+     }
+    ]
+   },
+   "step_file": "BoltHoldBracket.step",
+   "step_bytes": 84915
+  },
+  "BoltHoldSpring.SLDPRT": {
+   "volume_mm3": 32.514,
+   "mass_g": 0.25,
+   "material": "Alloy Steel",
+   "clean": true,
+   "underdefined_sketches": [],
+   "inventory_diff_vs_bak": null,
+   "flat_mill_check": null,
+   "step_file": "BoltHoldSpring.step",
+   "step_bytes": 157377
+  },
+  "2x10 Dowel.SLDPRT": {
+   "volume_mm3": 30.556,
+   "mass_g": 0.235,
+   "material": "Alloy Steel",
+   "clean": true,
+   "underdefined_sketches": [],
+   "inventory_diff_vs_bak": null,
+   "flat_mill_check": null,
+   "step_file": "2x10 Dowel.step",
+   "step_bytes": 28285
+  }
+ },
+ "midplate_dogbone_walls_mm": {
+  "rear_pocket_min_wall_to_cut_slots_x_m19p1": 1.033,
+  "front_pocket_min_wall_to_cut_slots_x_m19p1": 1.453,
+  "limit_mm": 0.9,
+  "cad_stow_features_untouched": true
+ },
+ "boltguide_drawn_frame_B": {
+  "bbox_mm": [
+   -172.149,
+   -3.9,
+   20.384,
+   -15.996,
+   3.9,
+   25.343
+  ],
+  "floor_law": "z_B = 23.6140 + 0.003196 * x_B",
+  "zoneA_x_range_mm": [
+   -172.144,
+   -24.004
+  ],
+  "zoneA_top_z_B_mm": [
+   23.364,
+   23.687
+  ],
+  "zoneB_x_range_mm": [
+   -24.004,
+   -16.01
+  ],
+  "zoneB_top_z_B_mm": 25.343,
+  "trough_R_mm": 3.0,
+  "rear_arc_R_mm": 4.68,
+  "rear_bottom_side_B_mm": [
+   -172.135,
+   3.4,
+   20.384
+  ],
+  "rear_bottom_center_B_mm": [
+   -170.671,
+   0.0,
+   20.389
+  ]
+ },
+ "assemblies": {
+  "A. Handles": {
+   "whats_wrong": [],
+   "bolt_spring_suppressed": true,
+   "stop_dowel_standardized_to": "2x10 Dowel-2 (2x8 Dowel.SLDPRT left on disk)",
+   "interferences_cad_e": [
+    {
+     "volume_mm3": 3.2191,
+     "components": [
+      "BoltHoldArm-1",
+      "M2x4 SetScrew-1"
+     ],
+     "note": "standard M2x0.4 thread overlap in \u00d81.6 tap drill"
+    }
+   ]
+  },
+  "A. Slider": {
+   "whats_wrong": [],
+   "boltguide_mates": [
+    "Coincident19",
+    "Coincident_BG_Floor",
+    "Distance_BG_X"
+   ],
+   "boltguide_interferences": []
+  },
+  "PX2": {
+   "Load": {
+    "whats_wrong": [],
+    "mate_errors": [],
+    "fixed_components": [
+     "A. Strings-1",
+     "A. Strings-1/LoadPrimaryString_ext-1",
+     "A. Strings-1/LoadCableM_ext-1",
+     "A. Strings-1/LoadCableP_ext-1"
+    ],
+    "cad_e_interferences": [
+     [
+      3.2191,
+      [
+       "A. Handles-1/BoltHoldArm-1",
+       "A. Handles-1/M2x4 SetScrew-1"
+      ]
+     ]
+    ],
+    "key_boxes_mm": {
+     "A. Strings-1/LoadPrimaryString_ext-1": [
+      -184.847,
+      -118.584,
+      24.081,
+      -31.398,
+      118.584,
+      26.754
+     ],
+     "A. Strings-1/LoadCableM_ext-1": [
+      -199.496,
+      -97.463,
+      18.5,
+      -49.512,
+      -29.599,
+      22.717
+     ],
+     "A. Strings-1/LoadCableP_ext-1": [
+      -199.496,
+      29.499,
+      18.5,
+      -49.512,
+      97.463,
+      22.717
+     ],
+     "A. Slider-1/BoltGuide-1": [
+      -172.149,
+      -3.9,
+      20.384,
+      -15.996,
+      3.9,
+      25.343
+     ],
+     "A. Slider-1/PlateSliderV3-4": [
+      -26.016,
+      3.852,
+      -11.738,
+      12.847,
+      10.128,
+      24.44
+     ],
+     "A. Slider-1/SliderSpacer-1": [
+      0.81,
+      -3.9,
+      10.725,
+      7.082,
+      3.9,
+      18.988
+     ],
+     "A. Slider-1/NutV2-1": [
+      -193.693,
+      -3.43,
+      8.996,
+      -179.052,
+      3.43,
+      27.889
+     ],
+     "A. Slider-1/PlateSliderV3_M-2": [
+      -26.016,
+      -10.128,
+      -11.738,
+      12.847,
+      -3.852,
+      24.44
+     ],
+     "A. Slider-1/SafetyBolt-1": [
+      -211.497,
+      -14.5,
+      2.5,
+      -207.497,
+      17.5,
+      6.5
+     ],
+     "A. Handles-1/BoltHoldBracket-1": [
+      -226.147,
+      -10.05,
+      23.0,
+      -202.997,
+      9.95,
+      40.5
+     ],
+     "A. Handles-1/2x10 Dowel-1": [
+      -207.384,
+      -7.55,
+      34.116,
+      -204.616,
+      2.45,
+      36.884
+     ],
+     "A. Handles-1/2x10 Dowel-2": [
+      -210.0,
+      -7.55,
+      37.0,
+      -208.0,
+      2.45,
+      39.0
+     ],
+     "A. Handles-1/DIN6799_EClip_2mm-1": [
+      -208.5,
+      1.65,
+      33.452,
+      -203.5,
+      2.05,
+      38.0
+     ],
+     "A. Handles-1/BoltHoldArm-1": [
+      -211.0,
+      -1.55,
+      27.709,
+      -154.8,
+      1.45,
+      37.7
+     ],
+     "A. Handles-1/M2x4 SetScrew-1": [
+      -210.307,
+      -1.357,
+      33.0,
+      -207.693,
+      1.257,
+      37.0
+     ],
+     "A. Handles-1/BoltHoldSpring-1": [
+      -208.761,
+      -6.05,
+      31.0,
+      -195.5,
+      -0.05,
+      38.261
+     ]
+    }
+   },
+   "Preload": {
+    "whats_wrong": [],
+    "mate_errors": [],
+    "fixed_components": [
+     "A. Strings-1",
+     "A. Strings-1/PreloadPrimaryString_ext-1",
+     "A. Strings-1/PreloadCableM_ext-1",
+     "A. Strings-1/PreloadCableP_ext-1"
+    ],
+    "cad_e_interferences": [
+     [
+      3.2191,
+      [
+       "A. Handles-1/BoltHoldArm-1",
+       "A. Handles-1/M2x4 SetScrew-1"
+      ]
+     ]
+    ],
+    "key_boxes_mm": {
+     "A. Handles-1/2x10 Dowel-1": [
+      -207.384,
+      -7.55,
+      34.116,
+      -204.616,
+      2.45,
+      36.884
+     ],
+     "A. Handles-1/M2x4 SetScrew-1": [
+      -210.307,
+      -1.357,
+      33.0,
+      -207.693,
+      1.257,
+      37.0
+     ],
+     "A. Handles-1/BoltHoldBracket-1": [
+      -226.147,
+      -10.05,
+      23.0,
+      -202.997,
+      9.95,
+      40.5
+     ],
+     "A. Handles-1/BoltHoldArm-1": [
+      -211.0,
+      -1.55,
+      27.709,
+      -154.8,
+      1.45,
+      37.7
+     ],
+     "A. Handles-1/BoltHoldSpring-1": [
+      -208.761,
+      -6.05,
+      31.0,
+      -195.5,
+      -0.05,
+      38.261
+     ],
+     "A. Handles-1/DIN6799_EClip_2mm-1": [
+      -208.5,
+      1.65,
+      33.452,
+      -203.5,
+      2.05,
+      38.0
+     ],
+     "A. Handles-1/2x10 Dowel-2": [
+      -210.0,
+      -7.55,
+      37.0,
+      -208.0,
+      2.45,
+      39.0
+     ],
+     "A. Slider-1/SafetyBolt-1": [
+      -211.497,
+      -14.5,
+      2.5,
+      -207.497,
+      17.5,
+      6.5
+     ],
+     "A. Slider-1/NutV2-1": [
+      -193.693,
+      -3.43,
+      8.996,
+      -179.052,
+      3.43,
+      27.889
+     ],
+     "A. Slider-1/PlateSliderV3_M-2": [
+      -26.016,
+      -10.128,
+      -11.738,
+      12.847,
+      -3.852,
+      24.44
+     ],
+     "A. Slider-1/SliderSpacer-1": [
+      0.81,
+      -3.9,
+      10.725,
+      7.082,
+      3.9,
+      18.988
+     ],
+     "A. Slider-1/PlateSliderV3-4": [
+      -26.016,
+      3.852,
+      -11.738,
+      12.847,
+      10.128,
+      24.44
+     ],
+     "A. Slider-1/BoltGuide-1": [
+      -172.149,
+      -3.9,
+      20.384,
+      -15.996,
+      3.9,
+      25.343
+     ],
+     "A. Strings-1/PreloadPrimaryString_ext-1": [
+      -104.451,
+      -160.3,
+      23.95,
+      -41.154,
+      160.3,
+      26.95
+     ],
+     "A. Strings-1/PreloadCableM_ext-1": [
+      -199.496,
+      -146.19,
+      18.5,
+      -41.154,
+      -29.599,
+      22.75
+     ],
+     "A. Strings-1/PreloadCableP_ext-1": [
+      -199.496,
+      29.499,
+      18.5,
+      -41.154,
+      146.19,
+      22.75
+     ]
+    }
+   },
+   "frame_load_vs_preload_max_shift_mm": 0.00010000000000287557
+  }
+ },
+ "clearances_mm": {
+  "guide_vs_load_primary_string_latched_served_2p673mm": 0.402,
+  "guide_vs_preload_primary_string_brace_3p0mm": 0.3,
+  "guide_vs_shot_string_nominal_3p0mm_sim": 0.237,
+  "guide_vs_shot_string_served_2p673mm_sim": 0.4,
+  "guide_vs_cocking_brace_3p0mm_sim": 0.24,
+  "guide_vs_cables_Load_Preload_z_min_gap": 4.95,
+  "guide_zoneB_vs_dry_fire_string_front_x": 1.636,
+  "guide_zoneB_vs_spacer_stow_swing_z": 0.487,
+  "guide_side_walls_vs_carriage_heads_stroke_y": 0.5,
+  "guide_side_walls_vs_carriage_heads_stowed_Load_y": 0.452,
+  "guide_rear_bottom_side_vs_NutV2_swept_circle": 1.093,
+  "guide_rear_bottom_center_vs_NutV2_swept_circle": 2.496,
+  "arm_vs_load_primary_string_z": 0.955,
+  "arm_vs_preload_primary_string_z": 0.759,
+  "arm_vs_NutV2_swept_circle": 10.491,
+  "arm_vs_SliderSpacer_rear_stop_and_full_draw": 0.416,
+  "arm_carriage_stroke_max_turn_deg": 6.85,
+  "arm_carriage_stroke_body_hits": 0,
+  "spring_coil_OD_vs_stop_dowel_radial": 0.155,
+  "bolt_B250_seated_tang_gap_arm_on_stop": 0.118,
+  "bolt_B250_seated_shaft_lift_on_arm": 0.385,
+  "bolt_B250_zoneB_lateral_play": 0.46
+ }
+}
