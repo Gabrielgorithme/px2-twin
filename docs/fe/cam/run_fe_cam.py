@@ -1,6 +1,6 @@
 """FE-CAM study runner: CalculiX C3D10 FE on LeftCam.step (real radii) in frame B.
 
-Runs locally via tools/fe (CalculiX 2.22 PARDISO, straight-edged C3D10 to avoid gmsh ScaledJac failure
+Runs on Winder via tools/fe (CalculiX 2.22 PARDISO, straight-edged C3D10 to avoid gmsh ScaledJac failure
 on complex STEP tangent fillets) and saves all structured results to docs/fe/cam/results.json.
 """
 
@@ -386,7 +386,7 @@ def solve_and_pack(name: str, lc: dict, *, material="7075-T6", converge: bool = 
         f_h1_h=f_h1_h,
         mesh_threads=mesh_threads,
     )
-    r = fe.solve(c, where="local")
+    r = fe.solve(c, where="winder", timeout_s=1800)
     eq = check_equilibrium(r, tf)
     sp = extract_spots(r, post_r_pad=post_r_pad, h1_r_pad=h1_r_pad, post_r=post_r, h1_r=h1_r)
     fld = r.fields()
@@ -428,7 +428,7 @@ def run_probe(lcs: dict) -> dict:
     for mode in ("full_wrapped", "post_only"):
         fix_m = "pin_midz" if mode == "full_wrapped" else "clamped_bore"
         c, tf = make_case(f"cam_154_sens_{mode}", lc_154, load_mode=mode, fix_mode=fix_m, converge=False)
-        r = fe.solve(c, where="local")
+        r = fe.solve(c, where="winder", timeout_s=1800)
         sens[mode] = {
             "fe_key": r["key"],
             "mem_GB": round(float(r["mem_GB"]), 2),
@@ -440,7 +440,7 @@ def run_probe(lcs: dict) -> dict:
     sc_vals = []
     for tag, ch in [("coarse", 0.50), ("mid", 0.25), ("fine", 0.125)]:
         c, tf = make_case(f"cam_sharp_{tag}", lc_lat, corner_h=ch, converge=False)
-        r = fe.solve(c, where="local")
+        r = fe.solve(c, where="winder", timeout_s=1800)
         sp = extract_spots(r)
         sc_vals.append({
             "pass": tag,
@@ -551,7 +551,7 @@ def compute_p2_pick_bridge(cases_out: dict, lcs: dict) -> dict:
     }
 
 
-def _geom_mass_izz(geom_args: dict | None = None, use_fix_geom: bool = False) -> dict:
+def _geom_mass_izz(geom_args: dict | None = None, use_fix_geom: bool = False, builder_fn=None) -> dict:
     """Measure exact OCC volume, 7075-T6 mass (2.81 g/cm3), and approximate I_zz about Ø10 axle."""
     import gmsh
     from docs.fe.cam.cam_geom import build_leftcam_B
@@ -561,7 +561,7 @@ def _geom_mass_izz(geom_args: dict | None = None, use_fix_geom: bool = False) ->
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     try:
-        builder = build_leftcam_fix_B if use_fix_geom else build_leftcam_B
+        builder = builder_fn or (build_leftcam_fix_B if use_fix_geom else build_leftcam_B)
         builder(gmsh, **(geom_args or {}))
         vols = gmsh.model.getEntities(3)
         vol = float(sum(gmsh.model.occ.getMass(3, v[1]) for v in vols))
@@ -697,17 +697,20 @@ def run_fixes(lcs: dict) -> dict:
     fix_a1["mass_props"] = _geom_mass_izz(ga_a1, use_fix_geom=True)
     fixes["candidates"]["fixA_154_E40_h1r055"] = fix_a1
 
-    # Fix B: DRY-PAST (b) EA 300 dry fire — primary post R4.0->R5.2 solid + R0.28 root; H1 boss R8.0->R10.2 + R0.55 root (keeps Ø6.97 & Ø10 bores)
+    # Fix B: DRY-PAST (b) EA 300 dry fire — primary post R4.0->R5.2 solid + smooth tangent lug + R0.28 root; H1 boss R8.0->R10.2 + R0.55 root (keeps Ø6.97 & Ø10 bores)
+    from docs.fe.cam.cam_fixb_geom import build_leftcam_fixB_clean_B
+
+    fixb_py = "docs.fe.cam.cam_fixb_geom:build_leftcam_fixB_clean_B"
     ga_b = {"post_new_r": 5.2, "post_root_r": 0.28, "h1_new_r": 10.2, "h1_root_r": 0.55}
     _, fix_b = solve_and_pack(
-        "cam_fixB_dry_EA300_r52_h102",
+        "cam_fixB_dry_EA300_r52_h102_clean",
         lcs["dry_fire_EA300_b"],
         converge=True,
         h_peak=0.05,
         peak_which="both",
-        post_pt_part=[10.80, 3.60, 0.35],
+        post_pt_part=[11.20, 3.50, 0.35],
         h1_pt_part=[-8.35, 10.95, -0.10],
-        geom_py=fix_py,
+        geom_py=fixb_py,
         geom_args=ga_b,
         tight_groove=True,
         h_root_post=0.08,
@@ -716,7 +719,7 @@ def run_fixes(lcs: dict) -> dict:
         f_h1_h=1.05,
         mesh_threads=1,
     )
-    fix_b["mass_props"] = _geom_mass_izz(ga_b, use_fix_geom=True)
+    fix_b["mass_props"] = _geom_mass_izz(ga_b, builder_fn=build_leftcam_fixB_clean_B)
     fixes["candidates"]["fixB_dry_EA300_r52_h102"] = fix_b
 
     res["smallest_fixes"] = fixes
