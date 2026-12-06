@@ -295,7 +295,7 @@ body.va.va-dark .ov-label { background: rgba(27,31,36,.9); color: var(--ink); bo
 body.va.va-dark .ov-label.axis { background: transparent; color: #c9d0d8; }
 body.va.va-dark #load-card { background: rgba(21,24,28,.85); color: var(--ink); }
 body.va.va-dark .ws-caption .c1, body.va.va-dark .ws-caption .c2 { background: rgba(27,31,36,.95); color: var(--ink); border-color: var(--line); }
-body.va.va-dark .va-ro .ro.none .v { color: #8b95a1; }
+body.va.va-dark .va-ro .ro.none .v { color: #9aa4b0; }
 body.va.va-dark .va-ro .ro.held .v { color: #b5bdc7; }
 body.va.va-dark #va-leaders line { stroke: #7fb8ea; opacity: .4; }
 body.va.va-dark #va-leaders circle { fill: #1b1f24; stroke: #7fb8ea; }
@@ -326,3 +326,5 @@ body.va.va-dark .ebar .seg, body.va.va-dark .etab .sw { filter: brightness(1.3) 
 body.va.va-dark .etab .sw { border-color: #8b96a3; }
 body.va.va-dark .ws-contour .cbands, body.va.va-dark .ws-contour .sw { border-color: #8b96a3; }
 body.va.va-dark .band small { color: var(--muted); }
+body.va.va-dark .ef-row b.u[style] { color: #ff6b6b !important; }
+body.va.va-dark #force-legend span[style*="#0a84ff"] { color: #4aa8f0 !important; }

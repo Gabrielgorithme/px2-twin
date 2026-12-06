@@ -15,27 +15,54 @@ const over = (top, below) => top.c.map((v, i) => v * top.a + below[i] * (1 - top
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const VIEWPORT_LIGHTEST = hex("#2a2f36"); // the dark 3D ramp's lightest stop: the worst backdrop of a text with none of its own
 
+function scan(ctx, w, h) {
+  const d = ctx.getImageData(0, 0, w, h).data;
+  const hist = new Map();
+  let light = 0, white = 0, n = 0;
+  for (let i = 0; i < d.length; i += 4 * 3) {
+    if (!d[i + 3]) continue;
+    n++;
+    const key = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
+    hist.set(key, (hist.get(key) || 0) + 1);
+    const L = lum([d[i], d[i + 1], d[i + 2]]);
+    if (L > 0.5) light++;
+    if (L > 0.85) white++;
+  }
+  if (!n) return null;
+  const top = [...hist.entries()].sort((a, b) => b[1] - a[1])[0];
+  const paperRgb = [top[0] >> 16, (top[0] >> 8) & 255, top[0] & 255];
+  return { paper: `#${top[0].toString(16).padStart(6, "0")}`, paper_lum: +lum(paperRgb).toFixed(4), paper_share: +(top[1] / n).toFixed(2),
+    light_px_pct: +((100 * light) / n).toFixed(2), white_px_pct: +((100 * white) / n).toFixed(2) };
+}
+
 function canvases() {
   const out = {};
   for (const id of ["ws-section", "ws-m-carriage", "ws-m-pins", "ws-m-cam", "ws-m-link", "ws-p-draw", "ws-p-hand", "ws-p-igl", "ws-p-strain", "ws-p-latch", "ws-p-shot", "ws-p-v", "ws-strip"]) {
     const el = document.getElementById(id);
     if (!el || !el.getBoundingClientRect().width) continue;
-    for (const [k, c] of [...el.querySelectorAll("canvas")].entries()) {
-      if (!c.width) continue;
-      const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
-      const hist = new Map();
-      let light = 0, n = 0;
-      for (let i = 0; i < d.length; i += 4 * 3) {
-        if (!d[i + 3]) continue;
-        n++;
-        const key = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
-        hist.set(key, (hist.get(key) || 0) + 1);
-        if (lum([d[i], d[i + 1], d[i + 2]]) > 0.5) light++;
+    const plots = el.classList.contains("wsplot") ? [el] : [...el.querySelectorAll(".wsplot")];
+    if (plots.length) {
+      for (const [k, pl] of plots.entries()) {
+        const [base, top] = pl.querySelectorAll("canvas");
+        if (!base || !base.width || !base.height) continue;
+        const sc = document.createElement("canvas");
+        sc.width = base.width; sc.height = base.height;
+        const sg = sc.getContext("2d");
+        sg.drawImage(base, 0, 0);
+        const hasTop = !!(top && top.width && top.height);
+        if (hasTop) sg.drawImage(top, 0, 0, base.width, base.height);
+        const m = scan(sg, base.width, base.height);
+        if (!m) continue;
+        const topScan = hasTop ? scan(top.getContext("2d"), top.width, top.height) : null;
+        m.top_white_px_pct = topScan ? topScan.white_px_pct : 0;
+        out[`${id}#${k}`] = m;
       }
-      if (!n) continue;
-      const top = [...hist.entries()].sort((a, b) => b[1] - a[1])[0];
-      const paperRgb = [top[0] >> 16, (top[0] >> 8) & 255, top[0] & 255];
-      out[`${id}#${k}`] = { paper: `#${top[0].toString(16).padStart(6, "0")}`, paper_lum: +lum(paperRgb).toFixed(4), paper_share: +(top[1] / n).toFixed(2), light_px_pct: +((100 * light) / n).toFixed(2) };
+    } else {
+      for (const [k, c] of [...el.querySelectorAll("canvas")].entries()) {
+        if (!c.width || !c.height) continue;
+        const m = scan(c.getContext("2d"), c.width, c.height);
+        if (m) out[`${id}#${k}`] = m;
+      }
     }
   }
   return out;
@@ -152,8 +179,8 @@ export async function measureTheme({ body, phone }) {
   // colours no entry maps must all be effort colours (data): the 10 contour bands, the scale stops, over-limit, no-model
   const data = new Set([...Array.from({ length: 10 }, (_, k) => effortColour((k + 0.5) / 10)), ...EFFORT_STOPS.map((s) => s[1]), OVER_LIMIT, NO_MODEL].map((c) => c.toLowerCase()));
   res.unmapped = [...seen].filter((c) => !data.has(c));
-  const bad = Object.entries(res.canvases_after).filter(([, v]) => v.paper_lum > 0.05 || v.light_px_pct > 25);
-  res.canvas_offenders = bad.map(([k, v]) => `${k} paper ${v.paper} lum ${v.paper_lum} light ${v.light_px_pct}%`);
+  const bad = Object.entries(res.canvases_after).filter(([, v]) => v.paper_lum > 0.05 || v.light_px_pct > 25 || (v.top_white_px_pct || 0) > 0);
+  res.canvas_offenders = bad.map(([k, v]) => `${k} paper ${v.paper} lum ${v.paper_lum} light ${v.light_px_pct}% top_white ${v.top_white_px_pct || 0}%`);
   res.pass = !res.unmapped.length && !res.dom.offenders.length && !res.dom.light.length && !res.canvas_offenders.length && res.effort.unchanged && !res.effort.collide.length
     && res.paint.min_text >= 4.5 && res.paint.min_series >= 3 && res.paint.hatch_on_plate >= res.paint.hatch_on_plate_light;
   return res;

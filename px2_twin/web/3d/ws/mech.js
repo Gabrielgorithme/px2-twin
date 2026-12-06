@@ -521,6 +521,7 @@ export class PlanAndPins {
     this.mode = mode;
     this.topHost.style.display = mode === "top" ? "" : "none";
     this.pinHost.style.display = mode === "pins" ? "" : "none";
+    (mode === "top" ? this.top : this.pins).layout();
     this.btn.textContent = mode === "top" ? "Pin loads" : "Top view";
     this.btn.title = mode === "top" ? "the pins view: iglidur slider pressures per slider, slot normals (slider_beam + carriage_statics)" : "back to the top view";
     this.host.dataset.plan = mode;

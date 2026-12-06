@@ -48,7 +48,9 @@ def test_light_colours_are_kept_and_dark_map_is_complete():
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-check")
 def test_dark_everything(tmp_path, twin_server):
     r = _run(tmp_path, twin_server, "themecheck=1", "va-theme-check")
-    assert r["canvas_offenders"] == [] and r["dom"]["offenders"] == [] and r["dom"]["light"] == [], r["canvases_after"]
+    assert r["canvas_offenders"] == [] and r["dom"]["offenders"] == [] and r["dom"]["light"] == [], {
+        "canvas": r["canvas_offenders"], "dom": r["dom"]["offenders"], "light": r["dom"]["light"], "canvases": r["canvases_after"]
+    }
     assert r["unmapped"] == [] and r["effort"]["unchanged"] and r["effort"]["collide"] == [], r
     assert r["paint"]["min_text"] >= 4.5 and r["paint"]["min_series"] >= 3, r["paint"]
     assert r["paint"]["hatch_on_plate"] >= r["paint"]["hatch_on_plate_light"], r["paint"]

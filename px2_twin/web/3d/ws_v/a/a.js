@@ -101,6 +101,19 @@ for (const p of panels) {
 }
 let focusCam = null;
 function camBtn(name) { return document.querySelector(`#cam-presets [data-cam="${name}"]`); }
+function layoutFigures() {
+  const ws = window.PX2WS;
+  if (!ws) return;
+  for (const p of Object.values(ws.plots || {})) {
+    if (Array.isArray(p)) { for (const x of p) x?.plot?.layout?.(); }
+    else p?.layout?.();
+  }
+  for (const s of Object.values(ws.sec || {})) {
+    if (!s) continue;
+    if (typeof s.layout === "function") s.layout();
+    else { s.top?.layout?.(); s.pins?.layout?.(); }
+  }
+}
 function focusPanel(p) {
   for (const q of panels) { q.classList.remove("va-focused"); const x = q.querySelector(".va-x"); if (x) x.textContent = "⤢"; }
   body.classList.remove("va-focus", "va-focus-l", "va-focus-r");
@@ -113,6 +126,7 @@ function focusPanel(p) {
     else if (focusCam) { camBtn("hero")?.click(); focusCam = null; }
   } else if (focusCam) { camBtn("hero")?.click(); focusCam = null; }
   relayout();
+  layoutFigures();
 }
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;

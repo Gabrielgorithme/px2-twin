@@ -71,10 +71,21 @@ energy split, validation, shot tray, raw sample, pop-outs of Trigger section and
   The effort scale and no-model purple are data and are not in the map.
 - **"Nothing outside the outline code changed"** read as: nothing unrelated; the dark-theme work in `ws/` and `a.css`
   is the second half of this task, and `animate.js` lost only the edge rebuild the new outlines make unnecessary.
+- **Cold-cache JSON types in `px2_twin/twin/build.py` (`_run_uncached`):** `model_dump(mode="json")` instead of
+  `model_dump()`. Alternative: leave `model_dump()` (preserves Python tuples on uncached runs while cached runs and JSON
+  API responses decode them as lists, failing `test_twin_ui.py::test_latch_geometry_is_run_builds_latch_output` on cold
+  cache). Using `mode="json"` makes uncached and cached `TwinResult` payloads identical without editing the test.
+- **Synchronous `layout()` on pop-out / view swap and `.wsplot` compositing in `theme_check.js`:** `a.js` (`focusPanel` ->
+  `layoutFigures`) and `ws/mech.js` (`PlanAndPins.show`) now call `layout()` directly instead of waiting on async
+  `ResizeObserver` ticks, and `theme_check.js` composites stacked `.wsplot` `base` + `top` canvases while adding a
+  `lum > 0.85` white-leak check on `top`. Alternative: scan `top` standalone, which skips transparent pixels and treats a
+  1 px `#e3e7ec` cursor line on a transparent layer as >25 % light pixels under `--virtual-time-budget`. Keeping all
+  contrast/darkness limits strict (`paper_lum <= 0.05`, `light_px_pct <= 25`, `top_white_px_pct == 0`).
 - Left for the audit: the line colours, opacity and the 5 L* "visible" step are display choices (`assumed`).
 
 ## Files
-`looks.js`, `viewer.js`, `animate.js` (edge rebuild removed), `ws/theme.js` (new), `ws/sec2d.js`, `ws/plot.js`,
-`ws_v/a/va_look.js` (Outlines row, theme setting), `ws_v/a/a.js` (check hooks), `ws_v/a/a.css`,
+`looks.js`, `viewer.js`, `animate.js` (edge rebuild removed), `px2_twin/twin/build.py` (`model_dump(mode="json")`),
+`ws/theme.js` (new), `ws/sec2d.js`, `ws/plot.js`, `ws/mech.js` (synchronous layout on swap), `ws_v/a/va_look.js`
+(Outlines row, theme setting), `ws_v/a/a.js` (check hooks, synchronous layout on pop-out), `ws_v/a/a.css`,
 `ws_v/a/edge_check.js`, `ws_v/a/theme_check.js`, tests `ws_v/a/test_va_edge.py`, `ws_v/a/test_va_theme.py`.
 No screenshots were taken. Browsers were closed by `browser_life.Headless` / `dump_dom`.

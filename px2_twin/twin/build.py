@@ -303,7 +303,7 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
     hooks = hand_on_hooks(design, cad, polys, float(_v(defn, "hook_kink_y")), length_kink_y=lky)
     timings_ms["hooks (string_opt.cam_variants.hand_on_hooks)"] = round((time.perf_counter() - t0) * 1000.0, 2)
 
-    sims_dump = {n: outputs[n].model_dump() for n in order}
+    sims_dump = {n: outputs[n].model_dump(mode="json") for n in order}
     summary = _build_summary(sims_dump, all_checks)
     df_seat = outputs["draw_force"]
     df, latched = extra["str03_ref"] if seats else (df_seat, extra.get("latched_probe"))
