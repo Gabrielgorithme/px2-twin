@@ -93,7 +93,11 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "agy_models": {"default": "pro"},   # run2 model name (or "default") -> flash_lite | flash | pro | model id
             "agy_shell_only": True,         # worktree outside the agent's workspace: every read and edit by run_command
             "agy_poll_s": 10, "agy_idle_grace_s": 90, "agy_approval_wait_s": 120, "agy_max_nudges": 3,
-            "agy_rpc_fail_max": 30}
+            "agy_rpc_fail_max": 30,
+            # "agy": the Antigravity CLI in print mode, like `claude -p` (recommended over "antigravity", AGY_PORT.md)
+            "agy_cli_exe": r"%LOCALAPPDATA%\agy\bin\agy.exe",
+            "agy_cli_args": ["--output-format", "json"],
+            "agy_cli_models": {"default": "gemini-4-hydrogen-high"}}
 
 
 def now_iso() -> str:
@@ -650,7 +654,8 @@ def agy_read(settings: dict, cid: str) -> dict:
                 tool = (pb_get(f, "/5/4/2") or [""])[0]
                 text = (pb_get(f, "/20/1") or [""])[0] if typ == AGY_STEP_REPLY else ""
                 out["steps"].append({"idx": idx, "type": typ, "status": status, "tool": str(tool),
-                                     "args": str((pb_get(f, "/5/4/3") or [""])[0])[:300], "text": str(text)})
+                                     "args": str((pb_get(f, "/5/4/3") or [""])[0])[:300], "text": str(text),
+                                     "why": str((pb_get(f, "/5/34/5") or [""])[0])[:200]})
                 if err:
                     try:
                         es = [str(v) for _, v in pb_fields(err) if isinstance(v, str) and len(v) > 3]
@@ -695,6 +700,10 @@ def agy_preamble(settings: dict, cwd: str, resf: str, tag: str) -> str:
             f"scripts run with `{settings.get('python') or 'python'}` for edits (write files as UTF-8 with LF line "
             "endings: open(path, 'w', encoding='utf-8', newline='\\n')). Never write outside the worktree except the "
             "result file below.")
+    lines.append(
+        "- Keep each shell command short and plain: one or two actions, no `||`, no long `;` chains, no pipes into "
+        "formatting cmdlets. A command Antigravity's safety check cannot judge waits for a human approval, and here "
+        "that means it is cancelled after two minutes. Put anything longer in a small Python script and run that.")
     lines += [
         f"- Last step, mandatory: write your final answer, including the fenced ```{tag}``` JSON block the task asks "
         f"for, to the result file below (UTF-8; a short Python script is the safest way), then end your turn with "
@@ -787,7 +796,7 @@ def invoke_agy(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeo
         info = agy_read(settings, cid)
         for s in info.get("steps", []):
             if s["status"] == AGY_STEP_WAITING:
-                waits.setdefault(s["idx"], (time.time(), s["tool"], s["args"]))
+                waits.setdefault(s["idx"], (time.time(), s["tool"], s["args"], s.get("why", "")))
         stuck = [v for k, v in waits.items() if time.time() - v[0] > float(settings.get("agy_approval_wait_s") or 120)]
         if stuck:
             blocked = f"{stuck[0][1]} {stuck[0][2]}"
@@ -796,10 +805,17 @@ def invoke_agy(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeo
                 flag = "blocked"
                 break
             rec["nudges"] += 1
+            rec.setdefault("approvals", []).append(f"{blocked[:300]} -- {stuck[0][3]}")
             say(f"{tid} {role}: antigravity tool call waits for an approval ({blocked[:120]}); cancelled, nudge {rec['nudges']}")
+            if stuck[0][1] == "run_command":
+                how = ("Antigravity's safety check could not judge that command, so it waited for a human. Split it into "
+                       "short plain commands, one action each (no `||`, no long `;` chains, no pipes into formatting "
+                       "cmdlets); for anything longer write a small Python script and run it")
+            else:
+                how = ("Redo that step with run_command and BypassSandbox set to true (Get-Content, git grep, a Python "
+                       "script for edits), never with the file tools")
             msg = (f"Your tool call `{blocked[:200]}` was waiting for a human approval that will never come, so it was "
-                   f"cancelled. Redo that step with run_command and BypassSandbox set to true (Get-Content, git grep, a "
-                   f"Python script for edits), never with the file tools, and carry on with the task from where you were.")
+                   f"cancelled. {how}. Then carry on with the task from where you were.")
             time.sleep(3)
             run_proc(exe + ["send-message", cid, msg], cwd, 120, env)
             seen_running, t_sent, waits = False, time.time(), {}
@@ -836,10 +852,72 @@ def invoke_agy(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeo
     return finish(0 if flag == "ok" else (124 if flag == "timeout" else 125), meta, text, flag)
 
 
+AGY_CLI_PREAMBLE = (
+    "# Rules for this headless worker session (run2 orchestrator; they come before the task below)\n"
+    "- No human watches this session: nobody will answer a question or approve anything. Never ask, never wait for a "
+    "confirmation; decide as the task's rules say and carry on. A tool call that needs an approval is refused: do "
+    "that step another way.\n"
+    "- Your current directory is the git worktree of the task (Windows, PowerShell). Read `CLAUDE.md` there before "
+    "anything else: it was written for Claude workers and applies to you in full; skip only what names tools you do "
+    "not have (SendMessage, ListAgents, subagents, MCP servers).\n"
+    "- Write files as UTF-8 with LF line endings. End your final reply with the fenced JSON block the task asks for.\n"
+    "\n---\n\n")
+
+
+def invoke_agy_cli(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
+                   model: str = "", needs_sw: bool = False) -> tuple[int, dict, str, str]:
+    """`agy -p <prompt> --output-format json` in the worktree: same contract as invoke_claude."""
+    exe = settings.get("agy_cli_exe") or "agy"
+    if isinstance(exe, str):
+        found = shutil.which(os.path.expandvars(exe))
+        if not found:
+            return 127, {}, f"agy executable not found ({exe})", "ok"
+        exe = [found]
+    stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    body = prompt
+    if len(prompt) > 20000:
+        pfile = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}_prompt.md")
+        with open(pfile, "w", encoding="utf-8", newline="\n") as pf:
+            pf.write(prompt)
+        body = f"Read and follow every instruction in {pfile}"
+    m = settings.get("agy_cli_models") or {}
+    alias = m.get(model or settings.get("model") or "") or m.get("default") or ""
+    cmd = list(exe) + ["-p", AGY_CLI_PREAMBLE + body] + list(settings.get("agy_cli_args", []))
+    if alias:
+        cmd += ["--model", alias]
+    logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}.json")
+    t0 = time.time()
+    rc, out, err, flag = run_proc(cmd, cwd, timeout_s, compute_env(settings))
+    with open(logf, "w", encoding="utf-8", newline="\n") as f:
+        f.write(out if out.strip() else json.dumps({"rc": rc, "flag": flag, "stderr": err[-4000:]}))
+    try:
+        data = json.loads(out)
+        data = data if isinstance(data, dict) else {}
+    except ValueError:
+        data = {}
+    ok = str(data.get("status") or "") == "SUCCESS"
+    text = str(data.get("response") or "") if ok else (str(data.get("error") or "") + "\n" + err).strip()
+    u = data.get("usage") or {}
+    meta = {"is_error": bool(data) and not ok, "num_turns": data.get("num_turns") or 0, "total_cost_usd": 0.0,
+            "conversation_id": data.get("conversation_id") or "", "usage": u}
+    append_line("metrics.jsonl", json.dumps({
+        "t": now_iso(), "role": role, "task": tid, "model": "agy:" + alias, "wall_s": round(time.time() - t0, 1),
+        "api_s": round(float(data.get("duration_seconds") or 0.0), 1), "cost_usd": 0.0, "turns": meta["num_turns"],
+        "tok_cache_r": u.get("cache_read_tokens") or 0, "tok_out": u.get("output_tokens") or 0, "denials": 0,
+        "rc": rc, "flag": flag, "is_error": meta["is_error"]}))
+    if flag == "ok" and rc == 0 and not data:
+        meta["is_error"] = True
+        text = f"agy printed no JSON: {(out + err)[-1500:]}"
+    return rc, meta, (text or err), flag
+
+
 def invoke_agent(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
                  model: str = "", needs_sw: bool = False, tag: str = "run2_result") -> tuple[int, dict, str, str]:
-    if (settings.get("agent_backend") or "claude") == "antigravity":
+    backend = settings.get("agent_backend") or "claude"
+    if backend == "antigravity":
         return invoke_agy(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw, tag=tag)
+    if backend == "agy":
+        return invoke_agy_cli(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw)
     return invoke_claude(settings, role, tid, prompt, cwd, timeout_s, model, needs_sw=needs_sw)
 
 

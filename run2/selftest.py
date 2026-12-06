@@ -1130,6 +1130,39 @@ def T53_no_language_server_is_an_infra_failure_not_a_verdict():
     assert "no language server answers" in out, out[-900:]
 
 
+FAKE_AGY_CLI = r'''
+import json, os, subprocess, sys
+a = sys.argv[1:]
+full, model = a[a.index("-p") + 1], a[a.index("--model") + 1]
+pre, prompt = full.split("\n---\n\n", 1)
+with open(os.environ["FAKE_AGY_LOG"], "a") as f:
+    f.write(json.dumps({"model": model, "cwd": os.getcwd(), "reads_claude_md": "CLAUDE.md" in pre, "json": "json" in a}) + "\n")
+p = subprocess.run([sys.executable, os.environ["FAKE_CLAUDE"], "-p", prompt, "--model", model], capture_output=True, text=True)
+if p.returncode:
+    print(json.dumps({"conversation_id": "", "status": "ERROR", "response": "", "error": p.stderr.strip(), "num_turns": 0,
+                      "usage": {}, "finished_reason": "error"}))
+    sys.exit(1)
+print(json.dumps({"conversation_id": "c1", "status": "SUCCESS", "response": json.loads(p.stdout)["result"],
+                  "duration_seconds": 1.0, "num_turns": 3, "usage": {"input_tokens": 10, "output_tokens": 5}}))
+'''
+
+
+@test
+def T54_agy_cli_backend_builds_audits_and_merges_and_waits_out_a_quota():
+    fake = os.path.join(BASE, "t54_fake_agy_cli.py")
+    open(fake, "w", encoding="utf-8").write(FAKE_AGY_CLI)
+    c = Ctx("t54", [task("A", model="cheap")], {"A.builder": [{"rc": 1, "stderr": "RESOURCE_EXHAUSTED: quota"}, W("a.txt")]},
+            agent_backend="agy", agy_cli_exe=[PY, fake], agy_cli_models={"default": "hi", "cheap": "lo"})
+    agy_env(c)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.st() == {"A": "done"} and "a.txt" in c.on_main(), (c.st(), out[-900:])
+    assert "rate/usage limit hit" in out, out[-900:]
+    assert [x["model"] for x in c.calls("A")] == ["lo", "lo", "hi"], c.calls("A")
+    rows = [json.loads(l) for l in open(os.environ["FAKE_AGY_LOG"])]
+    assert all(r["reads_claude_md"] and r["json"] for r in rows), rows
+    assert all(os.path.normcase(r["cwd"]).startswith(os.path.normcase(os.path.join(c.root, "wt2"))) for r in rows), rows
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
