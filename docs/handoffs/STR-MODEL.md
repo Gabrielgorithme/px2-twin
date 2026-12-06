@@ -164,6 +164,14 @@ per half. That is a tuning idea, not done here.
   - the PX2 rebuild;
   - **the interference table at brace and full draw.**
 
+## 7. Round 2: still blocked by SolidWorks
+
+SolidWorks was still frozen in round 2 (PID 17156, not responding, sw_ping fails). Nothing was changed in the CAD.
+The twin part (sections 1–5) is complete and its targeted tests pass. The new CAD snapshot is now classified in
+`data/cad_snapshots/classification.json`, so `test_drift` passes (before, the unclassified snapshot made the CLI exit with 3).
+What is left is the CAD work only (`docs/cad/STR-MODEL.md` "To finish"): five part redraws, the Preload placement,
+the PX2 rebuild and the interference table. That is about one session once SolidWorks has been restarted.
+
 ## Decisions
 
 1. **The sized strings go in a new build `p2_sized`; `p2_pick` and `p2_pick_strbal` stay as they are.** Alternative:
@@ -187,3 +195,8 @@ per half. That is a tuning idea, not done here.
    (CAD-STR decision 6: a fix has no mate to break). Not applied yet (section 6).
 9. **SolidWorks not killed.** DESIGN_LOCK §6 says a frozen SolidWorks is the coordinator's, and the stop rule says stop
    when it stops answering.
+10. **Round 2: the task is split rather than started again.** The twin half is finished and tested. The CAD half
+   (STR-MODEL-CAD) waits for a restarted SolidWorks. Alternative: keep the whole task open. Rejected: the twin
+   results (`p2_sized`) don't depend on the CAD, and the CAD doesn't change them.
+11. **The new snapshot is classified as "not read yet"**, the same way as CAD-STR's. A snapshot under
+   `data/cad_snapshots/` must have a classification entry, and this one feeds nothing in the twin.

@@ -46,6 +46,15 @@ on the cams and knobs (≤ 0.19 mm³) are expected to fall to touching or zero. 
 0.16 (primary end serving) to 0.55 mm (bare primary). The open one is the Preload primary on the BoltGuide walls,
 2.02 mm³ per side with Ø3 (BAL-05's cut, BOLT-G's redesign). It shrinks with the 1.895 bare cord but is not measured.
 
+## Round 2 (12-06, morning)
+
+Backup for this round: `OneDrive\PX2\_backups\PX2_backup_2026-12-06_STR-MODEL_run2_round2.zip` (06:51). SolidWorks
+was still frozen when the round started: the same SLDWORKS.exe (PID 17156, started 12-05 21:32), `Responding = False`,
+and `sw_ping` failed ("System call failed", not in the running object table). DESIGN_LOCK §6: a frozen SolidWorks
+is the coordinator's, and no second copy may be started, so no CAD edit was made in round 2. The snapshot
+`2026-12-06_STR-MODEL_strings.json` was added to `data/cad_snapshots/classification.json` ("not read yet"), so that
+`tools/drift.py` no longer stops on it (exit 3).
+
 ## To finish (next session)
 
 1. Coordinator: SolidWorks is busy on job 8 (PID 17156); restart it if it doesn't come back.
