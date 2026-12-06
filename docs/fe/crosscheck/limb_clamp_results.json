@@ -1,0 +1,122 @@
+{
+ "what": "    python docs/fe/crosscheck/limb_clamp.py [winder|local] [contact|rigid]\n        # -> limb_clamp_results.json (contact) | limb_clamp_rigidpin_results.json (rigid, like for like)\n    python docs/fe/crosscheck/limb_clamp.py winder contact df934c7a4909dbdc   # post-process the cached solve only\n                                       (this file's edits change the py geometry's fingerprint, not the geometry)",
+ "load": "brace, 154 gr E40 (c): clamp 1985.0 N",
+ "key": "df934c7a4909dbdc",
+ "n_nodes": 155587,
+ "convergence": "-1.6 % from local h 0.2 to 0.1 mm -> converged",
+ "peaks_by_pass": [
+  {
+   "vm": 316.19878307300615,
+   "at": [
+    11.940797347766253,
+    -5.429670140926525,
+    -9.000000000000005
+   ],
+   "nodes": 139203
+  },
+  {
+   "vm": 559.9229900293076,
+   "at": [
+    11.968871671127747,
+    -5.4534440257997,
+    -9.000000000000005
+   ],
+   "nodes": 142434
+  },
+  {
+   "vm": 551.101427492254,
+   "at": [
+    12.259564139838668,
+    -5.544420201501482,
+    -9.000884304325789
+   ],
+   "nodes": 155587
+  }
+ ],
+ "regions": {
+  "half-bore blind-end corner (tension-wall region)": {
+   "ccx_MPa": 533.5,
+   "at": [
+    12.09,
+    -5.44,
+    -9.0
+   ],
+   "in_house_MPa": 347.5,
+   "diff_pct": 53.5,
+   "margin_ccx": 0.94,
+   "margin_in_house": 1.45
+  },
+  "tension wall as a plate": {
+   "ccx_MPa": 231.2,
+   "at": [
+    18.32,
+    -5.58,
+    -6.64
+   ],
+   "in_house_MPa": 176.8,
+   "diff_pct": 30.8,
+   "margin_ccx": 2.18,
+   "margin_in_house": 2.85
+  },
+  "tab and wall root": {
+   "ccx_MPa": 51437.1,
+   "at": [
+    19.6,
+    -7.5,
+    -16.31
+   ],
+   "in_house_MPa": 258.0,
+   "diff_pct": 19836.9,
+   "margin_ccx": 0.01,
+   "margin_in_house": 1.95
+  },
+  "pin end edge (rigid pin, excluded there)": {
+   "ccx_MPa": 2487.9,
+   "at": [
+    12.27,
+    -5.75,
+    -9.16
+   ],
+   "in_house_MPa": 793.2,
+   "diff_pct": 213.6,
+   "margin_ccx": 0.2,
+   "margin_in_house": 0.63
+  }
+ },
+ "peak_contact_MPa": 12307.7001953125,
+ "contact_arc_deg": [
+  15.1,
+  142.6
+ ],
+ "max_penetration_mm": 0.034331198781728745,
+ "max_disp_clamp_mm": 44.8153,
+ "reactions": {
+  "FIX0": [
+   1.8429,
+   1.860135,
+   3.048677
+  ],
+  "FIX1": [
+   488.3183,
+   718.7421,
+   -3.042542
+  ],
+  "FIX2": [
+   -6.689538e-12,
+   2.172218e-10,
+   -0.006134188
+  ],
+  "FIX3": [
+   192.3232,
+   -1.194538e-10,
+   1.338121e-10
+  ]
+ },
+ "solve_s": 2054.2,
+ "mem_GB": 4.62,
+ "labels": {
+  "stress": "simulated (CalculiX C3D10, contact)",
+  "loads": "simulated (STR-08 tip resultant, E40 (c))"
+ },
+ "model": "steel pin, frictionless one-way surface-to-surface contact"
+}
