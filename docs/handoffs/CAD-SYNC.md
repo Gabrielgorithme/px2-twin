@@ -1,6 +1,7 @@
 # CAD-SYNC handoff: one command to bring a SolidWorks change into the twin (cosmetic / sim)
 
-**Status: the tool works; Gabriel's reshaped Tensioner FAILS its re-validation (needs his call).**
+**Status: tool task done (ready for audit). Open finding: Gabriel's 12-04 reshaped Tensioner fails its re-validation; he decides
+(coordinator 12-06 02:10: his part is not edited; recommendation = the fix direction below).**
 
 ## What exists
 
@@ -44,7 +45,10 @@ rebuilt from the same STEP with 0 differences, viewer self-test draws it, badge 
   1.21). Wing rows within ±6 % of TENS-ROOT2; root rows 4-15 % lower because the CAD's root is not the model's
   (peak at x -218.9 on the drawn root fillet vs TENS-ROOT2's) - all >= 1.10, so the drawn part was valid.
 
-**`sim Tensioner` on Gabriel's 12-04 reshape (Tensioner_2026-12-05_sim.step, today's part, 43.690 g): FAIL**
+**Open finding: `sim Tensioner` on Gabriel's 12-04 reshape (Tensioner_2026-12-05_sim.step, today's part, 43.690 g): FAIL**
+
+In short: root peaks 580-623 MPa, margin 0.81-0.87, not converging (+31..36 % per halving) at the chamfer/fillet
+edge. That is a sharp re-entrant edge, not a real stress value. CAD-A3's shape gives margin 1.13 (converged).
 
 | case | root MPa (L2) | last halving | margin 7075 | TENS-ROOT2 | wing margin |
 |---|---|---|---|---|---|
@@ -80,3 +84,11 @@ where it crosses that fillet, or blend chamfer and fillet with R >= 1 mm), then 
    model of PLA under bolt preload exists; inventing one is outside this task).
 6. Gabriel called IgliCoating / MidPlate / Slider M edits cosmetic; the guard agrees for IgliCoating and both
    MidPlateV2 plates. "Slider M" (PlateSliderV3_M) reads unchanged (2.566 g, no finding).
+7. **Gabriel's Tensioner is not edited; the twin stays on the last validated Tensioner (CAD-A3) until he decides**
+   (coordinator 12-06 02:10). `data/cad_sync/reference.json` keeps CAD-A3's Tensioner (44.249 g, 15746.94 mm3), and
+   nothing was accepted from the 12-04 reshape. Alternatives: fix the chamfer myself (his experimental part, his call)
+   or accept the reshape (it fails). Note for the 3D view: the committed mesh set px2_2026-12-04 (TWIN-13 export,
+   12-04 10:28) predates CAD-A3's Tensioner (mesh box y +/-35.2 mm, front end x -180.7, vs CAD-A3 +/-47.5 and
+   -182.5). That is a visual difference only (no sim reads the mesh), and it is left as is. The next
+   `cad_sync cosmetic` export after Gabriel's decision brings the view up to date. Rebuilding a mesh set now from
+   the CAD-A3 STEP copy would mix two dates in one set.
