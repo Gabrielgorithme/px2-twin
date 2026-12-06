@@ -96,8 +96,10 @@
   "agy_cli_add_dirs": [
    "C:\\PX2work\\tools_ext",
    "C:\\PX2work\\fe_cache",
-   "C:\\PX2work\\run2_state\\winder"
-  ]
+   "C:\\PX2work\\run2_state\\winder",
+   "C:\\Users\\gabri\\OneDrive\\PX2\\STEP"
+  ],
+  "sw_auto_restart": true
  },
  "tasks": [
   {
@@ -1929,6 +1931,64 @@
     "Functions listed; continuous hand-over phase modelled on the as-built geometry and served string (contact set, 3D path, tension, per-support forces, nut torque per pose), converged and cross-checked against STR-SEAT \u00a75 and the latched state.",
     "latch_contact and the seat function use this one model; twin channel carries the contact set and support forces; string drawing follows it; twin_motion_check passes (no jump, no penetration, drawing = model).",
     "Margins re-checked with before/after numbers; docs/handoffs/STR-HAND.md with ## Decisions; no pictures."
+   ]
+  },
+  {
+   "id": "FE-TEX",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-CCX",
+    "TWIN-EDGE"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/twin/test_effort_timeline.py",
+   "title": "Twin 3D view: parts coloured per point by FE stress / allowable from data/fe_fields, with legend and toggle (Gabriel 12-06)",
+   "spec": "run2/specs/FE-TEX.md; docs/fe/CALCULIX.md; docs/handoffs/FE-CCX.md; docs/handoffs/TWIN-EDGE.md; px2_twin/web/3d/effort.js; DESIGN_LOCK section 0",
+   "acceptance": [
+    "A read-only endpoint serves data/fe_fields (list and one field); paths outside data/fe_fields refused (test).",
+    "FE stress colour mode with legend (case, allowable, load, 'simulated') and toggle; same colour scale as effort; not_converged vertices marked, never coloured as a value; parts without a field keep their colour.",
+    "Case follows the twin phase (latched / shot peak / dry fire) with a manual override; a field whose glb_sha256 does not match the loaded mesh is shown as stale.",
+    "MidPlateV2 demo field re-exported with 7075-T6 455 MPa and MID-BR's pick case; colours read back from the scene match the stored u (numbers, no screenshots); frame time on/off measured.",
+    "docs/handoffs/FE-TEX.md with ## Decisions; field format v1.1 in docs/fe/CALCULIX.md; new test file px2_twin/web/3d/test_fe_tex.py (fast checks; at most one browser self-test)."
+   ]
+  },
+  {
+   "id": "FE-CAM",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-CCX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tests/test_fe_cam.py",
+   "title": "Cam FE in CalculiX on the real radii: full draw latched, 154 gr shot peak, dry fire (DRY-PAST ~1.76 kN per string half); compare with the sizing rows, fields for the twin (Gabriel 12-06)",
+   "spec": "run2/specs/FE-CAM.md; docs/fe/CALCULIX.md; docs/handoffs/DRY-PAST.md; docs/handoffs/AS-SIZE-FE.md; docs/handoffs/BAL-04.md; px2_twin/effort/rows.json; DESIGN_LOCK sections 0 and 2",
+   "acceptance": [
+    "One cam meshed from its real-radius geometry (STEP or py, checked against the CAD volume 6170.655 mm3); mirror relation checked; three cases (latched E35/E40, 154 gr shot peak E35/E40, dry fire DRY-PAST (b) EA 300 and EA 1200) with loads from the existing sims and equilibrium checked.",
+    "Every reported peak passes the two-density check; sharp inside corners listed as not converging with their values, never quoted as stresses.",
+    "Spot-by-spot table against the existing rows (FE, in-house, ratio, margin); every gap over 15 % explained.",
+    "Any failing spot: the cam's functions listed first, then the smallest change that keeps each one, with numbers before/after; no CAD change.",
+    "Fields for both cams in data/fe_fields (format v1.1); docs/handoffs/FE-CAM.md with a plain summary and ## Decisions; tests/test_fe_cam.py checks the committed results without solving."
+   ]
+  },
+  {
+   "id": "FE-TRIG",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-CCX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tests/test_fe_trig.py",
+   "title": "Latch FE in CalculiX on the real radii: frozen D2 nut, sear with its nose dowel, three pivot pins, trigger halves, nut-sear contact at 517 / 600 N; compare with the sizing rows, fields for the twin (Gabriel 12-06)",
+   "spec": "run2/specs/FE-TRIG.md; docs/fe/CALCULIX.md; docs/handoffs/TRIG-FIX.md; docs/handoffs/TRIG-CHK1.md; docs/handoffs/TRIG-HW.md; docs/handoffs/TRIG-NUT.md; px2_twin/effort/rows.json; px2_twin/effort/rows_hand.json; DESIGN_LOCK sections 0 and 3",
+   "acceptance": [
+    "Nut (ordered STEP, unchanged), sear with nose dowel, three pivot pins, trigger halves and release block meshed on real radii in sub-models under 3 GB; loads from the latch sim at 517 and 600 N, mu 0.15 and 0.30; equilibrium and max displacement checked.",
+    "Nut-sear real contact: FE contact pressure against the Hertz values, plus tilt sensitivity at 0.69 and 1.3 mrad, against the 3000 MPa contact allowable.",
+    "Every reported peak passes the two-density check; sharp inside corners listed as not converging, never quoted as stresses.",
+    "Spot-by-spot table against the existing rows with named allowables; gaps over 15 % explained; any failure: functions listed first, smallest change on parts other than the nut, no CAD change.",
+    "Fields in data/fe_fields (format v1.1); docs/handoffs/FE-TRIG.md with a plain summary and ## Decisions; tests/test_fe_trig.py checks the committed results without solving."
    ]
   }
  ]
