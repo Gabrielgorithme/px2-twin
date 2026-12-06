@@ -836,7 +836,6 @@
     "CAD-GAB2",
     "CAD-GAB2C",
     "CAD-TOOLS",
-    "CAD-Z",
     "GAB-EDITS"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
@@ -1229,7 +1228,8 @@
     "GAB-EDITS",
     "STR-MODEL",
     "TIP-PIN",
-    "STR-MODEL-CAD"
+    "STR-MODEL-CAD",
+    "CAD-E"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
@@ -1943,14 +1943,15 @@
     "TWIN-EDGE"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/twin/test_effort_timeline.py",
-   "title": "Twin 3D view: parts coloured per point by FE stress / allowable from data/fe_fields, with legend and toggle (Gabriel 12-06)",
+   "title": "Twin 3D view: repeatable FE-to-twin export (manifest + export-all), live linear parameter scaling from pre-baked FE, and per-point stress colours with legend and toggle (Gabriel 12-06)",
    "spec": "run2/specs/FE-TEX.md; docs/fe/CALCULIX.md; docs/handoffs/FE-CCX.md; docs/handoffs/TWIN-EDGE.md; px2_twin/web/3d/effort.js; DESIGN_LOCK section 0",
    "acceptance": [
-    "A read-only endpoint serves data/fe_fields (list and one field); paths outside data/fe_fields refused (test).",
-    "FE stress colour mode with legend (case, allowable, load, 'simulated') and toggle; same colour scale as effort; not_converged vertices marked, never coloured as a value; parts without a field keep their colour.",
-    "Case follows the twin phase (latched / shot peak / dry fire) with a manual override; a field whose glb_sha256 does not match the loaded mesh is shown as stale.",
-    "MidPlateV2 demo field re-exported with 7075-T6 455 MPa and MID-BR's pick case; colours read back from the scene match the stored u (numbers, no screenshots); frame time on/off measured.",
-    "docs/handoffs/FE-TEX.md with ## Decisions; field format v1.1 in docs/fe/CALCULIX.md; new test file px2_twin/web/3d/test_fe_tex.py (fast checks; at most one browser self-test)."
+    "A read-only endpoint serves data/fe_fields (list and one field, auto-discovering parts/cases); paths outside data/fe_fields refused (test).",
+    "Repeatable FE-to-twin pipeline: declarative data/fe_fields/manifest.json + python -m tools.fe export-all maps registered studies from FE cache onto active twin meshes without re-solving, idempotent/incremental on rerun (test).",
+    "Live parameter extrapolation (px2.fe_field v1.1 scaling block): backend computes live scalar/superposition factors from twin parameters (bolt mass, dry fire, string EA); viewer scales pre-baked linear fields live (<1 ms) with 'nonlinear - not scaled' and 'linear extrapolation past yield' guards (test).",
+    "FE stress colour mode with legend (case, allowable, baked vs live load, scaling status, 'simulated') and toggle; EFFORT_STOPS/OVER_LIMIT scale; not_converged vertices marked, never coloured as a value; parts without a field keep their colour; glb_sha256 mismatch shown as stale.",
+    "MidPlateV2 demo field re-exported with 7075-T6 455 MPa and MID-BR's pick case via manifest/export-all; colours read back from scene match stored/scaled u (numbers, no screenshots); frame time on/off measured.",
+    "docs/handoffs/FE-TEX.md with ## Decisions; field format v1.1 (including scaling) and export-all in docs/fe/CALCULIX.md; px2_twin/web/3d/test_fe_tex.py covers endpoint, export-all idempotency, scaling + nonlinear/past-yield guards, and at most one browser self-test."
    ]
   },
   {
@@ -1959,7 +1960,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "FE-CCX"
+    "FE-CCX",
+    "FE-TEX"
    ],
    "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tests/test_fe_cam.py",
    "title": "Cam FE in CalculiX on the real radii: full draw latched, 154 gr shot peak, dry fire (DRY-PAST ~1.76 kN per string half); compare with the sizing rows, fields for the twin (Gabriel 12-06)",
@@ -1978,7 +1980,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "FE-CCX"
+    "FE-CCX",
+    "FE-TEX"
    ],
    "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tests/test_fe_trig.py",
    "title": "Latch FE in CalculiX on the real radii: frozen D2 nut, sear with its nose dowel, three pivot pins, trigger halves, nut-sear contact at 517 / 600 N; compare with the sizing rows, fields for the twin (Gabriel 12-06)",
