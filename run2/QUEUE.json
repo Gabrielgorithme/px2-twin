@@ -99,7 +99,8 @@
    "C:\\PX2work\\run2_state\\winder",
    "C:\\Users\\gabri\\OneDrive\\PX2\\STEP"
   ],
-  "sw_auto_restart": true
+  "sw_auto_restart": true,
+  "sw_max_mem_gb": 6.0
  },
  "tasks": [
   {
