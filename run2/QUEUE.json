@@ -49,7 +49,16 @@
   "suite_shards": 3,
   "suite_shards_max": 5,
   "merge_train_max": 4,
-  "suite_twin_cache": false
+  "suite_twin_cache": false,
+  "protected_paths": [
+   "run2/",
+   "CLAUDE.md",
+   ".gitattributes",
+   "ops/",
+   "AGENTS.md",
+   "GEMINI.md",
+   ".agents/"
+  ]
  },
  "tasks": [
   {
@@ -1019,7 +1028,7 @@
    "id": "STR-MODEL",
    "tier": 3,
    "mode": "auto",
-   "needs_sw": true,
+   "needs_sw": false,
    "deps": [
     "STR-SIZE",
     "GAB-EDITS",
@@ -1031,12 +1040,28 @@
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py tests/test_drift.py tests/test_drift_classification.py px2_twin/web/3d",
    "title": "Sized strings into the twin (centreline offset, mass, EA; sims re-run) and into the CAD (string parts at their real diameters)",
-   "spec": "run2/specs/STR-MODEL.md; data/string_spec.json; docs/handoffs/STR-SIZE.md; docs/handoffs/CAD-STR.md; DESIGN_LOCK sections 0, 6 and 21. run2/specs/STR-SEAT.md and docs/handoffs/STR-SEAT.md: use STR-SEAT's seat function (sliders while cocking, nut once latched); don't model the seat again.",
+   "spec": "run2/specs/STR-MODEL.md; data/string_spec.json; docs/handoffs/STR-SIZE.md; docs/handoffs/CAD-STR.md; DESIGN_LOCK sections 0, 6 and 21. run2/specs/STR-SEAT.md and docs/handoffs/STR-SEAT.md: use STR-SEAT's seat function (sliders while cocking, nut once latched); don't model the seat again. COORDINATOR 12-06 07:50: split (your card, option a). STR-MODEL is the twin half only: merge it as it is (p2_sized, tests pass). The CAD half (string and cable parts at the sized diameters, interference table) moves to STR-MODEL-CAD. Keep your 'To finish' steps in docs/cad/STR-MODEL.md so that task can follow them.",
    "acceptance": [
     "Functions list first, each with numbers before and after; centreline-vs-contact finding stated plainly with its effect on draw force, energy and bolt speed.",
     "Presets use the sized mass and EA; every number that moved > 1 % listed; no margin fails (or needs_human).",
-    "String and cable parts rebuilt with CAD-STR's builder at the sized diameters; DESIGN_LOCK section 6 in full; interference table at brace and full draw.",
     "docs/handoffs/STR-MODEL.md and docs/cad/STR-MODEL.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "STR-MODEL-CAD",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "STR-MODEL"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "Sized strings into the CAD: redraw the string and cable parts at STR-SIZE's diameters (STR-MODEL's CAD half)",
+   "spec": "Split from STR-MODEL on 12-06 (SolidWorks was frozen all night, so its CAD half was not done). Follow docs/cad/STR-MODEL.md, section 'To finish': redraw PreloadPrimaryString_ext (1 of 6 parts was done before the freeze; check it, SolidWorks was force-restarted at 07:45 with that part unsaved) and the four cable parts with resize_string_part (CAD-STR's builder), place the Preload strings at identity in A. Strings, rebuild and save PX2, then the interference table at brace and full draw. DESIGN_LOCK sections 0 and 6 in full (backup zip first, edit originating sketches, fully defined design-intent sketches, save after each feature, zero rebuild errors). Data: data/string_spec.json, docs/handoffs/STR-SIZE.md, docs/handoffs/CAD-STR.md, docs/handoffs/STR-MODEL.md. Only the string and cable parts change; nothing else in the CAD.",
+   "acceptance": [
+    "All 6 string and cable parts at the sized diameters, rebuilt with CAD-STR's builder; DESIGN_LOCK section 6 in full.",
+    "Interference table at brace and full draw: strings and cables against every part they pass, zero interference or each one explained.",
+    "docs/cad/STR-MODEL-CAD.md and docs/handoffs/STR-MODEL-CAD.md with ## Decisions."
    ]
   },
   {
@@ -1055,7 +1080,8 @@
     "CAD-Z",
     "STR-MODEL",
     "TIP-PIN",
-    "TWIN-UI2"
+    "TWIN-UI2",
+    "STR-MODEL-CAD"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d/test_viewer3d.py",
    "title": "Re-import the complete CAD into the twin after every CAD task (Gabriel 12-04): new mesh set, the workstation and 3D view open on it",
@@ -1161,7 +1187,8 @@
     "DRY-PAST",
     "GAB-EDITS",
     "STR-MODEL",
-    "TIP-PIN"
+    "TIP-PIN",
+    "STR-MODEL-CAD"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
