@@ -117,13 +117,12 @@ def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: fl
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0 if "part" in c["geometry"] else c.get("curvature", 12))
         gmsh.option.setNumber("Mesh.MeshSizeMin", min([h / 10.0] + [b["h"] * 0.7 for b in balls]))
         gmsh.option.setNumber("Mesh.ElementOrder", 2)
-        if "part" in c["geometry"]:
-            # a twin part is a faceted STL: straight mid-edge nodes (no curvature to follow), and gmsh's high-order
-            # optimiser aborts the process ("Failed to reach critical value ... ScaledJac") on reparametrised facets
-            gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
-            gmsh.option.setNumber("Mesh.HighOrderOptimize", 0)
-        else:
-            gmsh.option.setNumber("Mesh.HighOrderOptimize", 2)
+        sol = c.get("second_order_linear", 1 if "part" in c["geometry"] else 0)
+        hoo = c.get("high_order_optimize", 0 if "part" in c["geometry"] else 2)
+        if sol:
+            # straight mid-edge nodes (avoid curved-element inversions on faceted STLs or complex STEP tangent fillets)
+            gmsh.option.setNumber("Mesh.SecondOrderLinear", int(sol))
+        gmsh.option.setNumber("Mesh.HighOrderOptimize", int(hoo))
         gmsh.option.setNumber("Mesh.Algorithm3D", c.get("algo3d", 1))
         stop = _memory_watchdog(h)
         try:

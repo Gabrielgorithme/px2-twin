@@ -114,7 +114,7 @@ DEFAULTS = dict(
 
 
 def normalise(case: dict) -> dict:
-    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties"}   # "ties" only when given: older cache keys stay valid
+    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "second_order_linear", "high_order_optimize"}   # optional keys left out of DEFAULTS so older cache keys stay valid
     if unknown:
         raise FEError(f"unknown case key(s) {sorted(unknown)}; allowed: geometry, {', '.join(sorted(DEFAULTS))}")
     if "geometry" not in case:
