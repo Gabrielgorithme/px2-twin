@@ -92,7 +92,8 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "agy_project_id": "",           # Antigravity project for the conversations ("" = none: no workspace)
             "agy_models": {"default": "pro"},   # run2 model name (or "default") -> flash_lite | flash | pro | model id
             "agy_shell_only": True,         # worktree outside the agent's workspace: every read and edit by run_command
-            "agy_poll_s": 10, "agy_idle_grace_s": 90, "agy_approval_wait_s": 120, "agy_max_nudges": 3,
+            "agy_poll_s": 10, "agy_idle_grace_s": 90, "agy_idle_settle_s": 180, "agy_approval_wait_s": 120,
+            "agy_max_nudges": 3,
             "agy_rpc_fail_max": 30,
             # "agy": the Antigravity CLI in print mode, like `claude -p` (recommended over "antigravity", AGY_PORT.md)
             "agy_cli_exe": r"%LOCALAPPDATA%\agy\bin\agy.exe",
@@ -773,6 +774,7 @@ def invoke_agy(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeo
     say(f"{tid} {role}: antigravity conversation {cid} ({alias})")
     poll = max(float(settings.get("agy_poll_s") or 10), 0.2)
     seen_running, t_sent, rpc_fail, waits, flag, blocked = False, time.time(), 0, {}, "ok", ""
+    idle_since, idle_steps = None, -1
     while True:
         if time.time() - t0 > timeout_s:
             flag = "timeout"
@@ -788,12 +790,20 @@ def invoke_agy(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeo
             if rpc_fail >= int(settings.get("agy_rpc_fail_max") or 30):
                 return finish(1, {"is_error": True, "conversation_id": cid}, f"antigravity: language server lost: {e}", "ok")
             state = ""
-        if state == "RUN_STATE_RUNNING":
-            seen_running = True
-        elif state == "RUN_STATE_IDLE" and (seen_running or os.path.exists(resf)
-                                            or time.time() - t_sent > float(settings.get("agy_idle_grace_s") or 90)):
-            break
         info = agy_read(settings, cid)
+        if state == "RUN_STATE_RUNNING":
+            seen_running, idle_since = True, None
+        elif state == "RUN_STATE_IDLE" and os.path.exists(resf):
+            break
+        elif state == "RUN_STATE_IDLE" and (seen_running or time.time() - t_sent > float(settings.get("agy_idle_grace_s") or 90)):
+            # An idle turn without the result file is not the end yet: a turn also goes idle while it waits for a
+            # background command (e2e 12-06: "Waiting for the pytest run (task-29)"), and the command's completion
+            # starts a new turn. Done when it stays idle, with no new step, for agy_idle_settle_s.
+            n_steps = len(info.get("steps", []))
+            if idle_since is None or n_steps != idle_steps:
+                idle_since, idle_steps = time.time(), n_steps
+            elif time.time() - idle_since >= float(settings.get("agy_idle_settle_s") or 0):
+                break
         for s in info.get("steps", []):
             if s["status"] == AGY_STEP_WAITING:
                 waits.setdefault(s["idx"], (time.time(), s["tool"], s["args"], s.get("why", "")))
@@ -818,7 +828,7 @@ def invoke_agy(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeo
                    f"cancelled. {how}. Then carry on with the task from where you were.")
             time.sleep(3)
             run_proc(exe + ["send-message", cid, msg], cwd, 120, env)
-            seen_running, t_sent, waits = False, time.time(), {}
+            seen_running, t_sent, waits, idle_since = False, time.time(), {}, None
         end = time.time() + poll
         while time.time() < end and not os.path.exists(STOP_NOW):
             time.sleep(min(1.0, max(0.0, end - time.time())))

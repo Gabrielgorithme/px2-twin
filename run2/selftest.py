@@ -1080,7 +1080,7 @@ def agy_settings(name: str) -> dict:
     fake = os.path.join(BASE, name + "_fake_agy.py")
     open(fake, "w", encoding="utf-8").write(FAKE_AGY)
     return {"agent_backend": "antigravity", "agy_exe": [PY, fake], "agy_home": home, "agy_poll_s": 0.2,
-            "agy_idle_grace_s": 1, "agy_models": {"default": "pro", "cheap": "flash"}}
+            "agy_idle_grace_s": 1, "agy_idle_settle_s": 1, "agy_models": {"default": "pro", "cheap": "flash"}}
 
 
 def agy_env(c: Ctx) -> None:
