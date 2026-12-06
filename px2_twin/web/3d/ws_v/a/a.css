@@ -328,3 +328,15 @@ body.va.va-dark .ws-contour .cbands, body.va.va-dark .ws-contour .sw { border-co
 body.va.va-dark .band small { color: var(--muted); }
 body.va.va-dark .ef-row b.u[style] { color: #ff6b6b !important; }
 body.va.va-dark #force-legend span[style*="#0a84ff"] { color: #4aa8f0 !important; }
+
+/* ---------------------------------------------------------------- FE-TEX: FE stress colour legend & controls */
+body.va .va-contour .fe-cmax { max-width: 340px; line-height: 1.35; }
+body.va .va-contour .fe-ctrl { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 4px; font-size: 13px; align-items: center; }
+body.va .va-contour .fe-ctrl select { font: 13px "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--pan2); border: 1px solid var(--hair); border-radius: 3px; padding: 1px 4px; max-width: 210px; }
+body.va .va-contour .fe-status { font-size: 13px; }
+body.va .fe-leg, body.va .fe-panel { font-size: 13px; line-height: 1.35; margin-bottom: 8px; }
+body.va .fe-ctrl { margin: 4px 0; }
+body.va .fe-meta > div, body.va .fe-panel > div { margin: 2px 0; }
+body.va .fe-nc-box { margin-top: 4px; padding: 4px 6px; border: 1px solid var(--hair); border-radius: 3px; }
+body.va .fe-nc-box ul { margin: 3px 0 0 16px; padding: 0; }
+body.va.va-dark .va-contour .fe-ctrl select { background: #1f2329; color: var(--ink); border-color: var(--line); }

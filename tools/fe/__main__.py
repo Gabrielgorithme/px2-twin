@@ -2,6 +2,7 @@
 
     python -m tools.fe solve CASE [--where winder|local] [--no-cache] [--background]
     python -m tools.fe map CASE --part NODE --load-case NAME --load "TEXT" [--source STUDY]
+    python -m tools.fe export-all [--mesh-set NAME] [--manifest PATH] [--force]
     python -m tools.fe describe [NODE]
     python -m tools.fe winder
 
@@ -49,6 +50,10 @@ def main(argv=None) -> int:
             s.add_argument("--allowable", type=float, default=None)
     d = sub.add_parser("describe")
     d.add_argument("part", nargs="?")
+    ea = sub.add_parser("export-all")
+    ea.add_argument("--mesh-set", default=None)
+    ea.add_argument("--manifest", default=None)
+    ea.add_argument("--force", action="store_true")
     sub.add_parser("winder")
     a = ap.parse_args(argv)
     from . import api, twin
@@ -56,6 +61,9 @@ def main(argv=None) -> int:
     try:
         if a.cmd == "describe":
             print(twin.describe(a.part))
+        elif a.cmd == "export-all":
+            res = twin.export_all(manifest_path=a.manifest, mesh_set=a.mesh_set, force=a.force)
+            print(f"export-all [{res['mesh_set']}]: {len(res['exported'])} exported, {len(res['skipped'])} skipped")
         elif a.cmd == "winder":
             print("Winder reachable" if winder_ok() else "Winder unreachable: check it is on and on the network")
         else:

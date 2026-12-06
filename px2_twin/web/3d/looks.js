@@ -220,8 +220,10 @@ export class LookManager {
       if (!e) continue;
       e.visible = p.mesh.visible && !p.hiddenFor;
       e.matrix.copy(p.mesh.matrix); // partsRoot is the identity
+      const uLum = p.mesh.material.userData?.outlineLum;
       const c = p.mesh.material.color;
-      e.material = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b < EDGE_SPLIT_LUM ? this.edgeMat.onDark : this.edgeMat.onLight;
+      const lum = typeof uLum === "number" ? uLum : 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+      e.material = lum < EDGE_SPLIT_LUM ? this.edgeMat.onDark : this.edgeMat.onLight;
     }
   }
 

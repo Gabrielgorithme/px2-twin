@@ -250,6 +250,7 @@ async function boot() {
   if (params.has("lookcheck")) await lookCheck(params.get("lookcheck")); // TWIN-UI4-B
   if (params.has("themecheck")) await themeCheck(); // TWIN-EDGE
   if (params.has("edgecheck")) await edgeCheck(); // TWIN-EDGE
+  if (params.has("fecheck")) await feCheck(); // FE-TEX
 }
 
 // ------------------------------------------------------------------ TWIN-EDGE: ?themecheck=1 and ?edgecheck=1 (test_va_theme.py, test_va_edge.py)
@@ -277,6 +278,12 @@ async function edgeCheck() {
     out[`${theme}/${colour}`] = measureOutlines();
   }
   putCheck("va-edge-check", out);
+}
+
+// ------------------------------------------------------------------ FE-TEX: ?fecheck=1 (test_fe_tex.py)
+async function feCheck() {
+  const { runFeCheck } = await import("./fe_check.js");
+  putCheck("va-fe-check", await runFeCheck());
 }
 
 // ------------------------------------------------------------------ ?vacheck=1: what the test reads

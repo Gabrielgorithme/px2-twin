@@ -23,6 +23,9 @@ from .case import REPO, FEError, settings
 
 WEB3D = REPO / "px2_twin" / "web" / "3d"
 FIELDS = REPO / "data" / "fe_fields"
+MANIFEST = FIELDS / "manifest.json"
+VALID_CASE_GROUPS = ("latched", "shot_peak", "dry_fire")
+VALID_SCALING_MODES = ("linear", "superposition", "none")
 
 
 def mesh_set_info(mesh_set: str | None = None) -> dict:
@@ -193,13 +196,54 @@ def interpolate(nodes, tets, values, X, k: int = 24):
     return out, dist
 
 
+def _normalise_scaling(result: dict, scaling: dict | None) -> dict | None:
+    if not result["linear"]:
+        note = (scaling or {}).get("note") or "nonlinear contact/plastic — baked at ref load"
+        out = {"mode": "none", "note": note}
+        if scaling and scaling.get("ref_load_N") is not None:
+            out["ref_load_N"] = float(scaling["ref_load_N"])
+        if scaling and scaling.get("channel") is not None:
+            out["channel"] = scaling["channel"]
+        return out
+    if scaling is None:
+        return None
+    mode = scaling.get("mode")
+    if mode not in VALID_SCALING_MODES:
+        raise FEError(f"scaling.mode must be one of {VALID_SCALING_MODES}, got {mode!r}")
+    return dict(scaling)
+
+
+def _resolve_not_converged(X: np.ndarray, not_converged: list[dict] | None, mirror_y: bool) -> list[dict]:
+    out = []
+    for item in not_converged or []:
+        entry = dict(item)
+        at_b = entry.get("at_B")
+        if at_b is not None:
+            pt = [float(at_b[0]), -float(at_b[1]) if mirror_y else float(at_b[1]), float(at_b[2])]
+            entry["at_B"] = [round(v, 3) for v in pt]
+            if not entry.get("vertices") and entry.get("radius_mm") is not None:
+                r = float(entry["radius_mm"])
+                entry["vertices"] = [int(i) for i in np.nonzero(np.linalg.norm(X - np.asarray(pt, float), axis=1) <= r)[0]]
+        entry["vertices"] = [int(i) for i in (entry.get("vertices") or [])]
+        out.append(entry)
+    return out
+
+
 def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | None = None, body: int = 0,
-                allowable: float | None = None, source: str = "", out_dir: Path | None = None, quiet: bool = False) -> dict:
+                allowable: float | None = None, source: str = "", out_dir: Path | None = None, quiet: bool = False,
+                case_group: str | None = None, allowable_name: str | None = None, scaling: dict | None = None,
+                not_converged: list[dict] | None = None, mirror_y: bool = False) -> dict:
     """Map a solve's von Mises and u = vM / allowable onto the twin part's mesh vertices; write
-    data/fe_fields/<part>/<load_case>.{vm,u}.f16 and .json. The FE geometry must be in frame B at the part's export
-    pose (geometry {"part": ...} is). Returns the JSON dict plus the mapping check."""
+    data/fe_fields/<part>/<load_case>.{vm,u}.f16 and .json (px2.fe_field v1.1). The FE geometry must be in frame B at
+    the part's export pose (geometry {"part": ...} is). mirror_y mirrors FE coordinates across y = 0 for mirrored twin
+    parts. Returns the JSON dict plus the mapping check."""
+    if case_group is not None and case_group not in VALID_CASE_GROUPS:
+        raise FEError(f"case_group must be one of {VALID_CASE_GROUPS}, got {case_group!r}")
     f = result.fields()
-    nodes, tets, vm = f["nodes"], f["tets"], f["vm"].astype(float)
+    nodes = np.array(f["nodes"], dtype=float, copy=True)
+    if mirror_y:
+        nodes[:, 1] *= -1.0
+    tets, vm = f["tets"], f["vm"].astype(float)
     sel = f["body"] == body
     tets = tets[sel]
     ms = mesh_set_info(mesh_set)
@@ -220,7 +264,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     # within one element (the texture can only show a peak at a vertex), and its value is within 5 % of the FE peak.
     # check 2: values at twin vertices that coincide with FE nodes (< 0.01 mm) equal the FE nodal values (5 %).
     used = np.unique(tets)
-    p_fe = np.asarray(result["peak_at"], float)
+    p_fe = np.asarray(result["peak_at"], float).copy()
+    if mirror_y:
+        p_fe[1] *= -1.0
     dv = np.linalg.norm(X - p_fe, axis=1)
     local = dv < 3.0
     if not local.any():
@@ -240,15 +286,41 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     name = re.sub(r"[^\w\-]+", "_", load_case).strip("_")
     (d / f"{name}.vm.f16").write_bytes(vmv.astype("<f2").tobytes())
     (d / f"{name}.u.f16").write_bytes(uv.astype("<f2").tobytes())
+    norm_scaling = _normalise_scaling(result, scaling)
+    scales_lin = bool(result["linear"]) and (norm_scaling is None or norm_scaling.get("mode") != "none")
+    nc_list = _resolve_not_converged(X, not_converged, mirror_y)
+    # Optional superposition basis stress tensors (N, 6) in MPa, exported alongside .vm/.u when basis entries give fe_key
+    if norm_scaling and norm_scaling.get("mode") == "superposition":
+        from . import api
+        basis_out = []
+        for idx_b, b_ent in enumerate(norm_scaling.get("basis", [])):
+            b_copy = dict(b_ent)
+            if b_copy.get("fe_key") and not b_copy.get("tensor_f16"):
+                rb = api.load(b_copy["fe_key"])
+                fb = rb.fields()
+                bnodes = np.array(fb["nodes"], dtype=float, copy=True)
+                if mirror_y:
+                    bnodes[:, 1] *= -1.0
+                btets = fb["tets"][fb["body"] == int(b_copy.get("body", body))]
+                bstress, _ = interpolate(bnodes, btets, fb["stress"].astype(float), X)
+                tname = f"{name}_basis_{idx_b}.stress.f16"
+                (d / tname).write_bytes(bstress.astype("<f2").tobytes())
+                b_copy["tensor_f16"] = tname
+            basis_out.append(b_copy)
+        norm_scaling["basis"] = basis_out
     meta = dict(
-        format="px2.fe_field", version="1.0", part=part, mesh_set=ms["id"], glb_sha256=ms["glb_sha256"],
+        format="px2.fe_field", version="1.1", part=part, mesh_set=ms["id"], glb_sha256=ms["glb_sha256"],
         n_vertices=int(len(X)), vertex_order="GLB primitive order (trimesh process=False), frame B",
         vertices_sha256=hashlib.sha256(np.round(X, 3).astype("<f4").tobytes()).hexdigest(),
-        load_case=load_case, load_applied=load, allowable_MPa=float(al), units={"vm": "MPa", "u": "vm / allowable"},
+        load_case=load_case, case_group=case_group, load_applied=load, allowable_MPa=float(al),
+        allowable_name=allowable_name, units={"vm": "MPa", "u": "vm / allowable"},
         files={"vm": f"{name}.vm.f16", "u": f"{name}.u.f16"}, dtype="float16 little-endian, one per vertex",
-        scales_linearly=bool(result["linear"]),
-        scaling_note=("linear elastic, no contact: every value scales with the load" if result["linear"] else
-                      "NOT linear (contact, plasticity or large displacement): valid at this load only"),
+        scales_linearly=scales_lin,
+        scaling_note=(norm_scaling.get("note") if norm_scaling and norm_scaling.get("note") else
+                      ("linear elastic, no contact: every value scales with the load" if scales_lin else
+                       "NOT linear (contact, plasticity or large displacement): valid at this load only")),
+        scaling=norm_scaling,
+        not_converged=nc_list,
         governing_peak=dict(fe_vm_MPa=round(float(result["peak_vm"]), 2), fe_at_B=[round(float(v), 3) for v in p_fe],
                             twin_vm_MPa=round(float(vmv[ipk]), 2), twin_u=round(float(uv[ipk]), 4),
                             twin_at_B=[round(float(v), 3) for v in X[ipk]], note="the peak the solve reports (inside its "
@@ -274,3 +346,73 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
               f"{c['n_matching_points']} matching points within {c['max_rel_diff_pct']:.2f} %; "
               + ("scales linearly" if meta["scales_linearly"] else "NOT linear"))
     return meta
+
+
+def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, expected_scaling: dict | None) -> bool:
+    jp = out_dir / f"{name}.json"
+    if not (jp.exists() and (out_dir / f"{name}.vm.f16").exists() and (out_dir / f"{name}.u.f16").exists()):
+        return False
+    try:
+        meta = json.loads(jp.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return False
+    if (meta.get("version") != "1.1" or meta.get("glb_sha256") != ms["glb_sha256"]
+            or meta.get("mesh_set") != ms["id"] or meta.get("part") != part
+            or meta.get("fe_key") != entry["fe_key"]
+            or meta.get("load_case") != entry["load_case"]
+            or meta.get("load_applied") != entry["load"]
+            or meta.get("case_group") != entry.get("case_group")
+            or meta.get("allowable_name") != entry.get("allowable_name")):
+        return False
+    if entry.get("allowable_MPa") is not None and float(meta.get("allowable_MPa", 0)) != float(entry["allowable_MPa"]):
+        return False
+    if expected_scaling is not None and meta.get("scaling") != expected_scaling:
+        return False
+    return True
+
+
+def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, out_root: Path | None = None,
+               force: bool = False, quiet: bool = False) -> dict:
+    """Map every registered study in data/fe_fields/manifest.json from the FE cache onto the active twin mesh set.
+    Incremental and idempotent: skips fields whose glb_sha256, FE cache key and v1.1 metadata already match."""
+    from . import api
+    mp = Path(manifest_path) if manifest_path else MANIFEST
+    if not mp.exists():
+        raise FEError(f"FE manifest not found: {mp}")
+    man = json.loads(mp.read_text(encoding="utf-8"))
+    ms = mesh_set_info(mesh_set)
+    root = Path(out_root) if out_root else FIELDS
+    loaded: dict[str, dict] = {}
+    exported, skipped = [], []
+    for entry in man.get("entries", []):
+        targets = [(entry["part"], False)] + [(p, True) for p in entry.get("mirror_parts", [])]
+        name = re.sub(r"[^\w\-]+", "_", entry["load_case"]).strip("_")
+        for part, mirror_y in targets:
+            out_dir = root / _safe(part)
+            # Only check expected_scaling directly when not nonlinear-overridden; if result cached in memory check with it
+            if not force and _is_up_to_date(out_dir, name, part, ms, entry, entry.get("scaling")):
+                skipped.append(f"{_safe(part)}/{name}")
+                if not quiet:
+                    print(f"skip (up to date): {_safe(part)}/{name} [{ms['id']}]")
+                continue
+            key = entry["fe_key"]
+            if key not in loaded:
+                loaded[key] = api.load(key)
+            r = loaded[key]
+            norm_scaling = _normalise_scaling(r, entry.get("scaling"))
+            if not force and _is_up_to_date(out_dir, name, part, ms, entry, norm_scaling):
+                skipped.append(f"{_safe(part)}/{name}")
+                if not quiet:
+                    print(f"skip (up to date): {_safe(part)}/{name} [{ms['id']}]")
+                continue
+            map_to_twin(
+                r, part, load_case=entry["load_case"], load=entry["load"], mesh_set=ms["id"],
+                body=int(entry.get("body", 0)), allowable=entry.get("allowable_MPa"),
+                source=entry.get("source", ""), out_dir=out_dir, quiet=quiet,
+                case_group=entry.get("case_group"), allowable_name=entry.get("allowable_name"),
+                scaling=entry.get("scaling"), not_converged=entry.get("not_converged"),
+                mirror_y=mirror_y,
+            )
+            exported.append(f"{_safe(part)}/{name}")
+    return {"mesh_set": ms["id"], "glb_sha256": ms["glb_sha256"], "exported": exported, "skipped": skipped,
+            "total": len(exported) + len(skipped)}

@@ -30,6 +30,7 @@ const W = {
   sec: {},
   extra: { checks: null, audits: null, geo: null, map: null, mech: null },
   lastIdx: null,
+  lastContourSig: null,
   denseKey: null,
   held: null, // TWIN-UI2: effort and iglidur pressures held across a sim's table end (effort.js holdRangeGaps)
 };
@@ -191,6 +192,12 @@ function fillPhys() {
 function renderContour(i) {
   const el = $("ws-contour");
   if (!el || !W.P) return;
+  if (W.S?.feStressOn && W.S?.feStress?.hasFields()) {
+    el.innerHTML = W.S.feStress.contourHtml(i, W.P);
+    el.querySelector(".fe-case-select")?.addEventListener("change", (e) => window.PX2V?.setFeCase?.(e.target.value));
+    el.querySelector(".fe-scale-mode")?.addEventListener("change", (e) => window.PX2V?.setFeScaleMode?.(e.target.value));
+    return;
+  }
   const eff = effAt(i) || {};
   const nHeld = Object.values(eff).filter((v) => v && typeof v.held_from === "number").length;
   const bands = Array.from({ length: BANDS }, (_, k) => `<i style="background:${effortColour((k + 0.5) / BANDS)}"></i>`).join("");
@@ -255,6 +262,11 @@ function cursorAll() {
   if (i !== W.lastIdx) {
     W.lastIdx = i;
     renderReadouts(i);
+  }
+  const fe = W.S?.feStress;
+  const cSig = `${i}|${!!W.S?.feStressOn}|${fe?.caseOverride}|${fe?.scaleMode}|${!!fe?.scales}|${fe?.data?.size ?? 0}|${fe?.lastPaintMs ?? 0}`;
+  if (cSig !== W.lastContourSig) {
+    W.lastContourSig = cSig;
     renderContour(i);
   }
 }

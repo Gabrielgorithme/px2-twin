@@ -67,13 +67,15 @@ export function setTheme(t, remember = false) {
 }
 
 export function setColour(c, remember = false) {
-  look.colour = c === "materials" ? "materials" : "effort";
+  look.colour = c === "materials" ? "materials" : c === "fe" ? "fe" : "effort";
   body.classList.toggle("va-mat", look.colour === "materials");
+  body.classList.toggle("va-fe", look.colour === "fe");
   mark("colour", look.colour);
   if (remember) store.set(KEY_COLOUR, look.colour);
   const V = window.PX2V;
   if (!V?.overlays) return;
-  V.overlays.setEnabled("stress", look.colour === "effort");
+  V.overlays.setEnabled("stress", look.colour === "effort" || look.colour === "fe");
+  if (V.overlays.state.fe_stress) V.overlays.setEnabled("fe_stress", look.colour === "fe");
   // a render with the real materials: the realistic look (the engineering look is flat colour by class)
   if (look.colour === "materials" && V.S.look !== "realistic") V.setLook("realistic");
 }
@@ -92,9 +94,16 @@ export function setOutlines(v, remember = false) {
 // the Inspect drawer's overlay checkbox is the same switch: follow it
 function follow() {
   const V = window.PX2V;
+  const feOn = !!V?.overlays?.state?.fe_stress?.enabled && !!V?.overlays?.state?.fe_stress?.ok;
   const on = !!V?.overlays?.state?.stress?.enabled;
-  const want = on ? "effort" : "materials";
-  if (want !== look.colour) { look.colour = want; body.classList.toggle("va-mat", want === "materials"); mark("colour", want); store.set(KEY_COLOUR, want); }
+  const want = feOn ? "fe" : on ? "effort" : "materials";
+  if (want !== look.colour) {
+    look.colour = want;
+    body.classList.toggle("va-mat", want === "materials");
+    body.classList.toggle("va-fe", want === "fe");
+    mark("colour", want);
+    store.set(KEY_COLOUR, want);
+  }
 }
 
 // before the viewer is ready: the theme class at once (no light flash), the rows in More
@@ -104,6 +113,7 @@ export function initLookUi() {
   const rows = [
     seg("Theme", "theme", [["light", "Light", "light theme"], ["dark", "Dark", "dark theme (remembered)"]], look.theme, setTheme),
     seg("Colour", "colour", [["effort", "Effort", "parts coloured by load / allowable (stress / allowable)"],
+      ["fe", "FE stress", "per-vertex 3D FE stress / allowable (CalculiX); parts without a field keep effort colour"],
       ["materials", "Materials", "effort colours off: the real CAD materials (limbs black), for a render"]], look.colour, setColour),
     seg("Outlines", "outlines", [["on", "On", "thin part outlines, to tell touching parts apart"], ["off", "Off", "no outlines"]], look.outlines, setOutlines),
   ];
@@ -116,7 +126,7 @@ export function initLookUi() {
 // after the viewer and the workstation are ready
 export function bootLook() {
   setTheme(look.theme, false); // the 3D background, now that the viewer exists
-  const c = params.get("colour") || store.get(KEY_COLOUR) || "effort";
+  const c = params.get("fe") === "1" ? "fe" : params.get("colour") || store.get(KEY_COLOUR) || "effort";
   setColour(c, false);
   setOutlines(params.get("outlines") || store.get(KEY_OUTLINES) || "on", false);
   document.getElementById("overlay-toggles")?.addEventListener("change", () => setTimeout(follow, 0));

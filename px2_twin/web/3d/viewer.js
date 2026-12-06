@@ -11,6 +11,7 @@ import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, ENGINEERING, realAppearance } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
 import { EffortView, effortColour, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio } from "./effort.js";
+import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
@@ -68,6 +69,8 @@ const S = {
   hud: null, // HUD data of the sample shown (hud.js), build mode only
   effort: new EffortView(), // TWIN-10: effort colours (effort.js), from the twin answer's effort block
   effortOn: false, // the "stress" overlay is on and the answer has an effort block
+  feStress: null, // FE-TEX: per-vertex FE stress colours (fe_stress.js)
+  feStressOn: false, // the "fe_stress" overlay is on and fields exist
   forceFamiliesOff: new Set(), // TWIN-10: force families switched off (overlays.js FORCE_FAMILIES)
   extraForces: [], // TWIN-10: latch-contact arrows and the arrows placed for value-only forces, this sample
   consoleErrors,
@@ -302,6 +305,8 @@ async function loadGeometry() {
   for (const p of S.parts) p.mesh.castShadow = true;
   stage.fit(bbox, bbox.min.z - 2);
   looks.buildEdges(S.parts);
+  S.feStress = new FEStressView({ onReady: () => refreshEffort() });
+  await S.feStress.loadCatalog(id, BUILD);
   await loadPartMap(id);
   $("geom-badge").textContent = `CAD: ${S.manifest.source.file} (${S.manifest.source.step_header_time?.slice(0, 10) ?? "?"}) · ${S.parts.length} parts · frame ${S.manifest.frame} ${S.manifest.frame_check.status}`;
   $("geom-badge").className = `badge ${S.manifest.frame_check.status === "PASS" ? "ok" : "fail"}`;
@@ -586,19 +591,29 @@ function select(node) {
   draw();
 }
 
-// ---------------------------------------------------------------- TWIN-10: effort colours
-// The look's materials first, then (overlay on, answer with effort) every CAD part painted by effort.js.
+// ---------------------------------------------------------------- TWIN-10: effort colours + FE-TEX per-vertex stress
+// The look's materials first, then (overlay on, answer with effort) every CAD part painted by effort.js,
+// then (FE stress overlay on) parts with an exported FE field painted per vertex by fe_stress.js.
 function applyAppearance() {
   looks.apply(S.look, S.parts, S.selected);
   const i = S.cur?.frame ? S.cur.frameIndex : null;
   if (S.effortOn && S.payload?.effort && i !== null) S.effort.paint(S.parts, S.look, S.selected, i);
   else S.effort.state = {};
+  if (S.feStressOn && S.feStress?.hasFields()) S.feStress.paint(S.parts, S.look, S.selected, i ?? 0, S.payload);
+  else if (S.feStress) S.feStress.state = {};
   markEffortTree();
 }
 
 function effortPanel() {
-  if (!S.effortOn || !S.payload?.effort || !S.selected || !S.cur?.frame) return "";
-  return `<h3>Effort</h3>${S.effort.panelHtml(S.selected, S.cur.frameIndex)}`;
+  const i = S.cur?.frame ? S.cur.frameIndex : 0;
+  let html = "";
+  if (S.feStressOn && S.feStress?.hasFields() && S.selected) {
+    html += `<h3>FE stress (3D)</h3>${S.feStress.panelHtml(S.selected, i, S.payload)}`;
+  }
+  if (S.effortOn && S.payload?.effort && S.selected && S.cur?.frame) {
+    html += `<h3>Effort</h3>${S.effort.panelHtml(S.selected, S.cur.frameIndex)}`;
+  }
+  return html;
 }
 
 // Part tree tags: "u 0.80", "no value here" or "no model" next to every CAD part while the colours are on.
@@ -627,21 +642,36 @@ function markEffortTree() {
 function renderEffortLegend() {
   const el = $("effort-legend");
   if (!el) return;
-  if (!S.payload?.effort) {
-    el.innerHTML = `<span class="muted">${S.contract?.kind === "v1" && !S.shot ? "Effort colours need a twin build (Build selector, or ?build=p2_pick): the preset contract carries no effort." : "No effort block in this answer."}</span>`;
-    return;
-  }
-  if (!S.effortOn) {
-    el.innerHTML = `<span class="muted">Effort colours are off (overlay "Effort colours").</span>`;
-    return;
-  }
   const i = S.cur?.frame ? S.cur.frameIndex : 0;
-  el.innerHTML = S.effort.legendHtml(i);
+  const feHtml = S.feStressOn && S.feStress?.hasFields() ? S.feStress.legendHtml(i, S.payload) : "";
+  let effHtml = "";
+  if (!S.payload?.effort) {
+    effHtml = `<span class="muted">${S.contract?.kind === "v1" && !S.shot ? "Effort colours need a twin build (Build selector, or ?build=p2_pick): the preset contract carries no effort." : "No effort block in this answer."}</span>`;
+  } else if (!S.effortOn) {
+    effHtml = `<span class="muted">Effort colours are off (overlay "Effort colours").</span>`;
+  } else {
+    effHtml = S.effort.legendHtml(i);
+  }
+  el.innerHTML = feHtml + effHtml;
   el.querySelectorAll("input[name=ef-mode]").forEach((r) => r.addEventListener("change", () => setEffortMode(r.value)));
+  el.querySelector(".fe-case-select")?.addEventListener("change", (e) => setFeCase(e.target.value));
+  el.querySelector(".fe-scale-mode")?.addEventListener("change", (e) => setFeScaleMode(e.target.value));
 }
 
 function setEffortMode(mode) {
   S.effort.mode = mode === "peak" ? "peak" : "now";
+  refreshEffort();
+}
+
+function setFeCase(caseId) {
+  if (!S.feStress) return;
+  S.feStress.caseOverride = caseId || "auto";
+  refreshEffort();
+}
+
+function setFeScaleMode(mode) {
+  if (!S.feStress) return;
+  S.feStress.scaleMode = mode === "baked" ? "baked" : "live";
   refreshEffort();
 }
 
@@ -651,6 +681,7 @@ function refreshEffort() {
   renderEffortLegend();
   const el = $("effort-panel");
   if (el) el.innerHTML = effortPanel();
+  runHooks("frame", S);
   draw();
 }
 
@@ -659,6 +690,13 @@ function onEffortOverlay(on) {
   if (want === S.effortOn) return;
   S.effortOn = want;
   queueMicrotask(refreshEffort); // after the overlay pass that called us
+}
+
+function onFeStressOverlay(on) {
+  const want = !!on && !!S.feStress?.hasFields();
+  if (want === S.feStressOn) return;
+  S.feStressOn = want;
+  queueMicrotask(refreshEffort);
 }
 
 // ---------------------------------------------------------------- TWIN-10: arrows the frame forces do not carry
@@ -904,6 +942,8 @@ function overlayCtx() {
     onLegend: (lg) => (S.legend = lg),
     effort: !!S.payload?.effort,
     onEffort: onEffortOverlay,
+    feAvailable: !!S.feStress?.hasFields(),
+    onFeStress: onFeStressOverlay,
     forceFamiliesOff: S.forceFamiliesOff,
     extraForces: S.extraForces,
   };
@@ -1095,7 +1135,7 @@ function setU(u) {
     if (S.shot && frame) renderShotHud(frame.idx);
     buildOverlayToggles();
     renderForceFamilies();
-    if (S.effortOn) refreshEffort();
+    if (S.effortOn || S.feStressOn) refreshEffort();
   }
   renderLegend();
   runHooks("frame", S);
@@ -1289,6 +1329,7 @@ function applyPayload(p) {
   S.lastIdx = null;
   S._cockSign = undefined;
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
+  if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request);
   if (S.anim) S.anim.usePayload(p);
   runHooks("payload", p);
   if (timelineWired) {
@@ -2885,6 +2926,9 @@ async function boot() {
       const on = new Set(params.get("ov").split(",").filter(Boolean));
       for (const d of overlays.defs) overlays.state[d.key].enabled = on.has(d.key);
     }
+    if (params.get("fe") === "1" || params.get("colour") === "fe") {
+      overlays.state.fe_stress.enabled = true;
+    }
     if (params.has("hide")) {
       const hide = params.get("hide").split(",");
       S.parts.filter((p) => hide.includes(p.assembly) || hide.includes(p.product)).forEach((p) => setPartVisible(p, false));
@@ -2905,6 +2949,8 @@ async function boot() {
     }
     drawNow();
     window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),
+      feStress: S.feStress, setFeStress: (on) => overlays.setEnabled("fe_stress", !!on), setFeCase, setFeScaleMode, refreshEffort,
+      feState: () => (S.feStress ? JSON.parse(JSON.stringify(S.feStress.state)) : {}),
       fitSelected: (view = "iso", pad = 20) => S.selected && setView(view, new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(pad)),
       // TWIN-11
       // building blocks for TWIN-UI: setCameraPreset(name, ms) -> Promise; followBolt(on) -> on
