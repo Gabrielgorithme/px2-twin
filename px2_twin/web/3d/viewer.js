@@ -676,13 +676,15 @@ function setFeScaleMode(mode) {
 }
 
 // Repaint, legend and the selection's panel (sample, mode, overlay or answer changed).
-function refreshEffort() {
+function refreshEffort({ hooks = true } = {}) {
   applyAppearance();
   renderEffortLegend();
   const el = $("effort-panel");
   if (el) el.innerHTML = effortPanel();
-  runHooks("frame", S);
-  draw();
+  if (hooks) {
+    runHooks("frame", S);
+    draw();
+  }
 }
 
 function onEffortOverlay(on) {
@@ -1135,7 +1137,7 @@ function setU(u) {
     if (S.shot && frame) renderShotHud(frame.idx);
     buildOverlayToggles();
     renderForceFamilies();
-    if (S.effortOn || S.feStressOn) refreshEffort();
+    if (S.effortOn || S.feStressOn) refreshEffort({ hooks: !!S._legacyDoubleHook });
   }
   renderLegend();
   runHooks("frame", S);
