@@ -1,7 +1,7 @@
 # Spec for PERF-3: renderer set-up (shadow pass only when something moved, buffer copy only when needed)
 
 Added 2026-12-06 by the coordinator. Part of the TWIN-GPU plan (`run2/specs/TWIN-GPU.md`, read sections 1 (F5), 3
-and 5). Needs PERF-2 merged. Read `docs/handoffs/PERF-0.md` for the draw-call split.
+and 5). Needs PERF-1 merged (PERF-2 is parked since 12-06 evening; if it is released it runs after this task). Read `docs/handoffs/PERF-0.md` for the draw-call split.
 
 ### Why
 - Every part casts a shadow (`viewer.js:305`) and the shadow map is redrawn on every frame: about a third of all
@@ -42,7 +42,7 @@ and 5). Needs PERF-2 merged. Read `docs/handoffs/PERF-0.md` for the draw-call sp
 - All self-checks and the still and record tools pass or run: `test_twin11.py`, `test_viewer3d.py`,
   `ws_v/a/test_va_edge.py`, `ws_v/a/test_ws_v_a.py`, `test_fe_tex.py`, plus one run of each capture script named in
   step 3, with its output size reported.
-- Step time table before/after at the desktop size and at 375 px.
+- Step time table before/after at the desktop size.
 
 ### Output
 `docs/handoffs/PERF-3.md`: the list of canvas readers and how each works now; the shadow trigger list; the parts

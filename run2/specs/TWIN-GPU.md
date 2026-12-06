@@ -264,15 +264,26 @@ Order and parallelism (files chosen so parallel tasks do not touch the same file
 
 ```
 viewer line (viewer.js, looks.js, effort.js, workstation.js, overlays.js, polish.js, server.py):
-  PERF-W2D -> PERF-0 -> PERF-1 -> PERF-2 -> PERF-3   (-> PERF-4 only on measured need, not queued)
+  PERF-W2D -> PERF-0 -> PERF-1 -> PERF-3   (parked: PERF-2, after PERF-3 if released; PERF-4 not queued)
 FE line (fe_stress.js, fe_check.js, test_fe_tex.py, fe_fields.py, service.py, cycle.js, tools/fe/twin.py):
-  GPU-1 -> FE-LIVE -> FE-DMESH -> GPU-2 -> GPU-3
-last: PERF-5 (after PERF-3 and GPU-3)
+  GPU-1 -> FE-LIVE -> FE-DMESH   (parked: GPU-2 -> GPU-3)
+last: PERF-5 (after PERF-3 and FE-DMESH)
 beside both, measure only: SOLVE-PROF
 ```
 
 FE-LIVE (added 12-06 evening, section 9) puts the FE scales inside the shot answer and sends an answer seen before
 as kept bytes. It edits one line of `viewer.js` (line 1332), the only crossing between the two lines.
+
+**Trimmed 12-06 evening** (Gabriel asked whether every task is still needed; decided from the measurements).
+Eight tasks carry the goal of 15 FE parts shown live: PERF-W2D, PERF-0 (harness only), PERF-1, PERF-3, GPU-1,
+FE-LIVE, FE-DMESH, PERF-5 (smaller), plus SOLVE-PROF, which only measures. Three are parked, each with the fact
+that releases it:
+
+| Parked | Why it can wait | Release it when |
+|---|---|---|
+| PERF-2 (overlays reused) | 2.8 ms of a 38 to 54 ms step today | PERF-5's handoff shows the overlay stage is more than a tenth of a step |
+| GPU-2 (multi-load fields live) | no multi-load field exists; GPU-1 shows such a field at its baked load and says so | FE-CAM or a later study exports a field with `scaling.mode` `superposition` |
+| GPU-3 (FE picture polish) | readability, not speed | Gabriel asks, or a real FE picture shows its red at a support instead of at the governing peak |
 
 The two lines run side by side: one task of each line at a time, never two tasks of the same line. FE-DMESH comes
 before GPU-2 because every FE part needs a true picture now, while multi-load fields do not exist yet (GPU-1's guard

@@ -6,9 +6,10 @@ and 7 first). Gabriel's goal: the twin plays, scrubs and orbits smoothly, also w
 ### Why
 The plan's list of slow spots came from reading code. A first measurement by hand (coordinator, 12-06, table in
 `run2/specs/PERF-W2D.md`) found the main cause somewhere else, in the 2D workstation; PERF-W2D fixes that, before
-this task if the queue allowed it. This task builds the permanent measuring tool the later tasks use for their
-before/after numbers, and ranks what is left. It changes no behaviour. Compare your numbers with that first table
-(and with `docs/handoffs/PERF-W2D.md` if it exists), and say which state of the code you measured.
+this task. **Trimmed 12-06 evening:** where the time goes is known (that table, and `docs/handoffs/PERF-W2D.md`),
+so this task no longer ranks or analyses anything. It only builds the permanent measuring tool the later tasks use
+for their before/after numbers and their counters. It changes no behaviour. Say which state of the code you
+measured.
 
 ### Work
 1. New `px2_twin/web/3d/perf.js`: one exported object `perf`.
@@ -35,7 +36,7 @@ before/after numbers, and ranks what is left. It changes no behaviour. Compare y
    Per scenario report: median and p95 of the whole step, of the script part (everything but `renderer.render`), and
    of each stage; "frame" hook runs per `setU`; DOM mutation records per step for `#tree`, `#effort-legend`,
    `#effort-panel`, `#ws-contour`, `#labels`; GL upload counts per step; `renderer.info` (calls, triangles,
-   programs, geometries, textures). Run at the desktop size and at 375 px wide.
+   programs, geometries, textures). Desktop size only (the phone is measured for real in PERF-5).
 4. New `px2_twin/web/3d/test_perf.py`: file hygiene (LF, no external URL, as `test_fe_tex.py` does) and one browser
    run through `checks/headless_dump.py`. It asserts that the report has every scenario, every stage and every
    counter, and that the numbers are finite. No time limit is asserted. Browser closed in a `finally`.
@@ -51,7 +52,6 @@ before/after numbers, and ranks what is left. It changes no behaviour. Compare y
 - With `perf.on` false, `setU` makes no `performance.now()` call through `perf` (read the code path, say so).
 
 ### Output
-`docs/handoffs/PERF-0.md`: for each scenario a table of stages ranked by time; the counter baseline; the draw-call
-count split into meshes, outlines and shadow pass; then a short section "What this changes in the plan": which of
-the plan's section 3 items are confirmed large, which are small, and anything large that the plan does not list
-(the workstation redraw and `animate.js` are the suspects). `## Decisions`.
+`docs/handoffs/PERF-0.md`: one table of stages per scenario; the counter baseline; the draw-call count split into
+meshes, outlines and shadow pass (PERF-3 needs it); one line for each stage above 3 ms per step that no queued task
+covers (`animate.js` was 3.0 ms in the first measurement). No further analysis. `## Decisions`.

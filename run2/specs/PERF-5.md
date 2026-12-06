@@ -1,7 +1,8 @@
 # Spec for PERF-5: keep it fast (regression gate) and measure on the real devices
 
 Added 2026-12-06 by the coordinator. Last task of the TWIN-GPU plan (`run2/specs/TWIN-GPU.md`, read sections 5 and
-7). Needs PERF-3 and GPU-3 merged.
+7). Needs PERF-3 and FE-DMESH merged. Trimmed 12-06 evening: PERF-2, GPU-2 and GPU-3 are parked (plan section 4);
+nothing here waits for them, and their limits are not set here.
 
 ### Why
 The earlier tasks each proved their own gain. This one makes the gains stay (one gate in the test suite) and gets the
@@ -16,7 +17,8 @@ browser draws in software on a busy PC, so its times cannot be a gate; counters 
 2. `test_perf.py`, the gate. Hard limits, all counters, read from one headless run:
    - one "frame" hook run per `setU`;
    - zero GL uploads attributable to FE per sample (FE on against FE off, same sweep), scenarios C and D;
-   - zero geometry and material allocations per `setU` after warm-up, all force overlays on;
+   - (allocations per `setU` in the overlays: record the number, set no limit; that limit belongs to the parked
+     PERF-2);
    - zero mutation records in the hidden panels; at most three per step in the contour legend;
    - zero shadow-map renders while orbiting a still sample;
    - at most 4 FE shader programs; no program compiled after warm-up;
@@ -56,5 +58,6 @@ browser draws in software on a busy PC, so its times cannot be a gate; counters 
 ### Output
 `docs/handoffs/PERF-5.md`: the limits table; the PC's real numbers against the targets; the link for the phone
 measurement and where to paste its result; what is still unknown (integrated graphics chip, unless measured);
-whether PERF-4 (merged outlines, see the plan) is worth queueing, with the draw-call numbers that decide it.
+whether PERF-4 (merged outlines, see the plan) is worth queueing, with the draw-call numbers that decide it;
+whether the parked PERF-2 (overlays) is worth releasing, with the overlay stage's measured share of a step.
 `## Decisions`.
