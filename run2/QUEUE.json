@@ -2085,6 +2085,7 @@
    "needs_sw": false,
    "deps": [
     "GPU-1",
+    "FE-LIVE",
     "FE-CAM",
     "FE-TRIG"
    ],
@@ -2200,6 +2201,46 @@
     "checks/perf_real.py (PowerShell, visible browser, not in the merge suite) plays 10 s per scenario and writes frame-time percentiles; it leaves no browser process.",
     "?perf=1 adds a Measure entry that shows the same table on screen with a Copy button (for the phone); hidden without the flag.",
     "docs/handoffs/PERF-5.md: the PC's real numbers against the plan's targets, the phone link, what is still unknown, and whether PERF-4 (merged outlines) is worth queueing; ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-LIVE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "GPU-1"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_live.py tests/test_twin_api.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_shot.py",
+   "title": "Twin, 15 FE parts live: a changed setting arrives in one fast answer (FE scales inside the shot answer, computed once; an answer seen before sent as kept bytes) (Gabriel 12-06)",
+   "spec": "run2/specs/FE-LIVE.md; run2/specs/TWIN-GPU.md; docs/fe/twin_gpu/fe_live_reference.py; docs/fe/twin_gpu/fe_live_reference.js",
+   "acceptance": [
+    "The shot answer asked with fe carries fe_scales: a lossless transpose of the old scale answer (expanded, the JSON text is identical for the real fields and for a generated 15-field set covering all six statuses and a multi-load field).",
+    "Without fe and without compact, both answers are byte-for-byte what they are today; with effort and fe together the effort block is unchanged.",
+    "Second request of the same setting: zero parses of the answer body and zero compute_fe_scales calls (counted); rewriting a field file changes the block on the next request.",
+    "An answer seen before is sent as bytes compressed once: same bytes on two hits, not compressed twice on the wire (raw bytes compared), plain text for a client without gzip.",
+    "Page: zero requests to /api/fe_fields/scale after a setting change; fe.scales equals the old endpoint's answer; an old server (block removed) still works through the old request.",
+    "FE file URLs carry ?k= and are answered with an immutable cache header; the path-guard tests pass.",
+    "Same-run ratio: a revisited setting at least 3 times faster than through the old path (asserted as a ratio, milliseconds reported).",
+    "viewer.js changed on line 1332 only; looks.js, effort.js, workstation.js, overlays.js untouched; docs/handoffs/FE-LIVE.md with the before/after table and ## Decisions."
+   ]
+  },
+  {
+   "id": "SOLVE-PROF",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-TEX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_api.py",
+   "title": "Twin, 15 FE parts live: where the 9 seconds of a never-solved shot setting go (profile only, options with seconds, no behaviour change) (Gabriel 12-06)",
+   "spec": "run2/specs/SOLVE-PROF.md; run2/specs/TWIN-GPU.md",
+   "acceptance": [
+    "A hand-run profile script solves three never-cached settings with a private service and a temporary answer folder; the real answer cache is unchanged (file list before and after).",
+    "docs/handoffs/SOLVE-PROF.md: seconds per stage adding up to the wall time within 10 %, how loaded the PC was, size and time of each part of the answer.",
+    "Options listed with what each would give in seconds, one recommendation, what a follow-up task would touch; nothing built.",
+    "No change to the solver, the service, the API or the page; ## Decisions."
    ]
   }
  ]
