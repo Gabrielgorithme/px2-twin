@@ -1138,7 +1138,9 @@ pre, prompt = full.split("\n---\n\n", 1)
 with open(os.environ["FAKE_AGY_LOG"], "a") as f:
     f.write(json.dumps({"model": model, "cwd": os.getcwd(), "reads_claude_md": "CLAUDE.md" in pre, "json": "json" in a,
                         "dirs": [a[i + 1] for i, x in enumerate(a) if x == "--add-dir"],
-                        "temp": os.environ.get("TEMP", ""), "cwd_named": os.getcwd() in pre}) + "\n")
+                        "temp": os.environ.get("TEMP", ""), "cwd_named": os.getcwd() in pre,
+                        "settings": a[a.index("--settings") + 1] if "--settings" in a else None,
+                        "head": prompt.splitlines()[0][:120] if prompt else ""}) + "\n")
 p = subprocess.run([sys.executable, os.environ["FAKE_CLAUDE"], "-p", prompt, "--model", model], capture_output=True, text=True)
 if p.returncode:
     print(json.dumps({"conversation_id": "", "status": "ERROR", "response": "", "error": p.stderr.strip(), "num_turns": 0,
@@ -1167,6 +1169,31 @@ def T54_agy_cli_backend_builds_audits_and_merges_and_waits_out_a_quota():
         nd = [os.path.normcase(d) for d in r["dirs"]]
         assert nd[-1] == os.path.normcase(os.path.normpath(r["cwd"])), r
         assert os.path.normcase(os.path.join(c.main, ".git")) in nd and os.path.normcase(r["temp"]) in nd, r
+
+
+@test
+def T55_agy_cli_gives_the_cad_folder_and_sw_settings_to_solidworks_tasks_only():
+    fake = os.path.join(BASE, "t55_fake_agy_cli.py")
+    open(fake, "w", encoding="utf-8").write(FAKE_AGY_CLI)
+    cad = os.path.join(BASE, "t55_cad")
+    os.makedirs(cad, exist_ok=True)
+    sws = '{"permissions": {"allow": ["mcp(solidworks-2025)"]}}'
+    c = Ctx("t55", [task("SW", needs_sw=True), task("N")], {"SW.builder": [W("sw.txt")], "N.builder": [W("n.txt")]},
+            agent_backend="agy", agy_cli_exe=[PY, fake], agy_cli_models={"default": "hi"}, cad_dir=cad,
+            agy_cli_sw_settings=sws)
+    agy_env(c)
+    rc, out = c.run("run", "--workers", "1", "--cad", "--skip-preflight")
+    assert c.st() == {"SW": "done", "N": "done"}, (c.st(), out[-900:])
+    rows = [json.loads(l) for l in open(os.environ["FAKE_AGY_LOG"])]
+    sw_rows = [r for r in rows if "SW" in r["head"].split()]
+    n_rows = [r for r in rows if "N" in r["head"].split()]
+    assert sw_rows and n_rows, [r["head"] for r in rows]
+    for r in sw_rows:   # builder and auditor of the SolidWorks task: CAD folder before the worktree, the session settings
+        nd = [os.path.normcase(d) for d in r["dirs"]]
+        assert os.path.normcase(cad) in nd[:-1] and nd[-1] == os.path.normcase(os.path.normpath(r["cwd"])), r
+        assert r["settings"] == sws, r
+    for r in n_rows:    # any other task: neither
+        assert os.path.normcase(cad) not in [os.path.normcase(d) for d in r["dirs"]] and r["settings"] is None, r
 
 
 def main() -> int:

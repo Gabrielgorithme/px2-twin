@@ -19,9 +19,14 @@ Everything else in run2 (worktrees, targeted tests, audit rounds, merge train, s
   "usage": {"input_tokens", "output_tokens", "thinking_tokens", "cache_read_tokens", "total_tokens"},
   "denied_actions": [{"action": "read_file", "display_name": "ReadFile"}], "error", "finished_reason"}`. Exit 0 on
   success, 1 on error. It embeds its own language server: the desktop app does not need to be running.
-- Models (`agy models`): `gemini-4-hydrogen-high | -xhigh | -medium | -low` (one family, effort tiers). An unknown
-  model is refused: `status ERROR`, `invalid model selection ... not recognized`, exit 1. `agy usage` shows the
-  account quota ("Gemini Models, Weekly Limit Remaining 97%" at 09:09).
+- Models (`agy models`, re-checked 12-06 10:19 by the Gemini coordinator): Gemini 4 Neon, Carbon and Hydrogen (each
+  `-low | -medium | -high | -xhigh`), three "Orchestrator" models (`gemini-pro-orchestrator-neon`, `gemini-pro-orchestrator`
+  = Carbon, `gemini-pro-orchestrator-argon`), and Claude Opus 5.5 / Sonnet 5.5 (`claude-opus-5-5-low|medium|high`,
+  `claude-sonnet-5-5-...`). `gemini-pro-orchestrator-neon` and `gemini-4-hydrogen-high` both answered a print-mode probe
+  (12-06 10:44). An unknown
+  model is refused: `status ERROR`, `invalid model selection ... not recognized`, exit 1. `agy usage` shows two
+  separate quotas, each with a weekly and a 5-hour limit: "Gemini Models" and "Claude and GPT models" (12-06 10:19:
+  99 % / 95 % and 97 % / 94 % left).
 - `--mode auto` is refused on this account ("not available for this account; continuing in the default mode").
   The default tool policy is `request-review` (CLI log `toolPermission=request-review`): in print mode a tool call
   that needs a review is **denied and the turn is cancelled at once** (`CancelCascadeInvocation` in the CLI log);
@@ -102,6 +107,7 @@ quota wait, model map, add-dirs (worktree last, shared .git, private TEMP), work
 | `agy_cli_args` | `["--output-format", "json"]` | Keep json. Do not add `--dangerously-skip-permissions` without Gabriel (section 4). |
 | `agy_cli_models` | `{"default": "gemini-4-hydrogen-high"}` | run2 model name (settings `model`, a task's `model` / `audit_model`) → agy model id. Unmapped → `"default"`. |
 | `agy_cli_add_dirs` | `[]` | Extra folders the sandboxed shell must reach (e.g. a data folder outside the repo). |
+| `agy_cli_sw_settings` | `""` | needs_sw sessions only: passed as `--settings` (e.g. `{"permissions": {"allow": ["mcp(solidworks-2025)"]}}`). Off by default; Gabriel's OK first (gap 4). needs_sw sessions also get `--add-dir <cad_dir>`. |
 | `agy_exe`, `agy_home`, `agy_project_id`, `agy_models` (`{"default": "pro"}`), `agy_shell_only` (true) | | App backend: agentapi command, `~\.gemini\antigravity`, project, model aliases, "file tools forbidden" preamble. |
 | `agy_poll_s`, `agy_idle_grace_s`, `agy_idle_settle_s`, `agy_approval_wait_s`, `agy_max_nudges`, `agy_rpc_fail_max` | 10, 90, 180, 120, 3, 30 | App backend polling and watchdog. |
 
@@ -125,8 +131,15 @@ quota wait, model map, add-dirs (worktree last, shared .git, private TEMP), work
 3. **AGENTS.md** is auto-loaded by the CLI backend from the worktree. `main\AGENTS.md` was a stale copy of
    CLAUDE.md (12-02) when tested; the coordinator is fixing it on main. Keep AGENTS.md and CLAUDE.md in step (or make
    AGENTS.md one line: "Read CLAUDE.md; it applies to you in full").
-4. **No SolidWorks / MCP**: `needs_sw` tasks get no `--add-dir` CAD folder and no GG-SolidWorks-MCP; hold them or keep
-   them on Claude. (`agy mcp add` exists; not tried.)
+4. **SolidWorks / MCP** (probed 12-06 10:44): the CLI shares `~\.gemini\config\mcp_config.json` with the app, so
+   `solidworks-2025` (GG-SolidWorks-MCP `sw2025\server.py`, the same file Claude used) is already configured for every
+   agy session; `agy mcp add` is not needed. In print mode **every MCP call is refused** (`denied_actions: mcp`, "a tool
+   required the mcp permission that headless mode cannot prompt for ... add an allow-rule under permissions.allow in
+   settings.json, e.g. mcp(<target>)"). So non-CAD workers cannot drive SolidWorks (good), and CAD workers cannot
+   either until an allow-rule is given. run2 passes one only to needs_sw sessions: setting `agy_cli_sw_settings`
+   (a `--settings` JSON for that session, default "" = off; needs Gabriel's OK), plus `--add-dir <cad_dir>` for needs_sw
+   (selftest T55). Briefs that name Claude's tool names (`mcp__solidworks__...`) need the server's own names
+   (`sw_run_script`, `sw_ping`, ...).
 5. **Cross-session messaging**: CLI has none for a running print-mode session (`--conversation <id>` resumes a
    finished one); app has `send-message`. No `ListAgents`; `live.json` does not list conversation ids (the session
    logs have them).
@@ -164,16 +177,19 @@ tests still run in the task worktree). Task AGY-E2E: one-line docstring in `tool
   the work, ran the test, emitted a valid block → targeted tests → auditor 1 min, PASS → merged (`523782ca`).
 - Third run, fresh task AGY-E2E2 on `gemini-4-hydrogen-high`: see the result line below.
 
-AGY-E2E2 (fresh, CLI): RESULT_PLACEHOLDER
+AGY-E2E2 (fresh, CLI, `gemini-4-hydrogen-high`): not run. The port agent was stopped before it (commit bbba0645).
+The first real session on agy is watched as the third test (checklist below).
 
 ## 6. Switching the real run
 
 1. Merge `coord/agy` into main at a merge gap (soft stop first). Default stays `claude`; nothing changes until step 3.
 2. Fix `AGENTS.md` on main (coordinator, in progress): the CLI backend loads it into every worker.
-3. In `run2/QUEUE.json` settings: `"agent_backend": "agy"`, `"agy_cli_models": {"default": "gemini-4-hydrogen-high"}`
-   (map cheap first builds, e.g. a task `model` of `claude-sonnet-...`, to `gemini-4-hydrogen-medium`). Keep the
-   `claude_*` settings: switching back is one line.
-4. Hold every `needs_sw` task (`run2.py hold <ID> --note "no SolidWorks on agy"`).
+3. In `run2/QUEUE.json` settings: `"agent_backend": "agy"` and the model map (Gabriel 12-06 10:43: Opus → Neon
+   Orchestrator, Sonnet → Hydrogen; the `claude_*` settings and the tasks' Claude model names stay, so switching back
+   is one line):
+   `"agy_cli_models": {"default": "gemini-pro-orchestrator-neon", "claude-opus-5-5": "gemini-pro-orchestrator-neon",
+   "claude-sonnet-5-5": "gemini-4-hydrogen-high"}`.
+4. Hold every `needs_sw` task, or start without `--cad`, until `agy_cli_sw_settings` is approved and tested (gap 4).
 5. Nothing to change in Antigravity settings for the CLI backend. (App backend only: gap 1c.)
 
 ### First real run checklist

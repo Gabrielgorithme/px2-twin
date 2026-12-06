@@ -98,7 +98,11 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # "agy": the Antigravity CLI in print mode, like `claude -p` (recommended over "antigravity", AGY_PORT.md)
             "agy_cli_exe": r"%LOCALAPPDATA%\agy\bin\agy.exe",
             "agy_cli_args": ["--output-format", "json"],
-            "agy_cli_models": {"default": "gemini-4-hydrogen-high"}}
+            "agy_cli_models": {"default": "gemini-4-hydrogen-high"},
+            # needs_sw sessions only: `--settings` for that session (JSON object or string), e.g. an allow-rule for the
+            # SolidWorks MCP server, which headless agy otherwise refuses ({"permissions": {"allow": ["mcp(...)"]}}).
+            # "" = none: CAD tasks then end on the refused MCP call. Needs Gabriel's OK (AGY_PORT.md section 4).
+            "agy_cli_sw_settings": ""}
 
 
 def now_iso() -> str:
@@ -878,10 +882,13 @@ AGY_CLI_PREAMBLE = (
     "\n---\n\n")
 
 
-def agy_cli_dirs(settings: dict, cwd: str, tmp: str) -> list[str]:
+def agy_cli_dirs(settings: dict, cwd: str, tmp: str, needs_sw: bool = False) -> list[str]:
     """Folders the agent's sandboxed shell must reach besides the worktree: the venv and its base Python, the git
-    folder shared by the worktrees (commits), a private temp folder, any `agy_cli_add_dirs`. The worktree goes last."""
+    folder shared by the worktrees (commits), a private temp folder, any `agy_cli_add_dirs`, and the CAD folder for a
+    needs_sw task only (as `--add-dir` for claude). The worktree goes last."""
     out = [os.path.expandvars(d) for d in settings.get("agy_cli_add_dirs") or []]
+    if needs_sw and settings.get("cad_dir"):
+        out.append(settings["cad_dir"])
     py = settings.get("python") or ""
     if py and os.path.isfile(py):
         venv = os.path.dirname(os.path.dirname(py))
@@ -929,8 +936,11 @@ def invoke_agy_cli(settings: dict, role: str, tid: str, prompt: str, cwd: str, t
     cmd = list(exe) + ["-p", AGY_CLI_PREAMBLE.replace("{cwd}", cwd) + body] + list(settings.get("agy_cli_args", []))
     if alias:
         cmd += ["--model", alias]
-    for d in agy_cli_dirs(settings, cwd, tmp):
+    for d in agy_cli_dirs(settings, cwd, tmp, needs_sw):
         cmd += ["--add-dir", d]
+    sws = settings.get("agy_cli_sw_settings") or ""
+    if needs_sw and sws:
+        cmd += ["--settings", sws if isinstance(sws, str) else json.dumps(sws)]
     logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}.json")
     t0 = time.time()
     rc, out, err, flag = run_proc(cmd, cwd, timeout_s, dict(compute_env(settings), TMP=tmp, TEMP=tmp))
