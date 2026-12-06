@@ -101,6 +101,19 @@ for (const p of panels) {
 }
 let focusCam = null;
 function camBtn(name) { return document.querySelector(`#cam-presets [data-cam="${name}"]`); }
+function layoutFigures() {
+  const ws = window.PX2WS;
+  if (!ws) return;
+  for (const p of Object.values(ws.plots || {})) {
+    if (Array.isArray(p)) { for (const x of p) x?.plot?.layout?.(); }
+    else p?.layout?.();
+  }
+  for (const s of Object.values(ws.sec || {})) {
+    if (!s) continue;
+    if (typeof s.layout === "function") s.layout();
+    else { s.top?.layout?.(); s.pins?.layout?.(); }
+  }
+}
 function focusPanel(p) {
   for (const q of panels) { q.classList.remove("va-focused"); const x = q.querySelector(".va-x"); if (x) x.textContent = "⤢"; }
   body.classList.remove("va-focus", "va-focus-l", "va-focus-r");
@@ -113,6 +126,7 @@ function focusPanel(p) {
     else if (focusCam) { camBtn("hero")?.click(); focusCam = null; }
   } else if (focusCam) { camBtn("hero")?.click(); focusCam = null; }
   relayout();
+  layoutFigures();
 }
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
@@ -234,6 +248,35 @@ async function boot() {
   body.dataset.vaReady = "1";
   if (params.has("vacheck")) await selfCheck();
   if (params.has("lookcheck")) await lookCheck(params.get("lookcheck")); // TWIN-UI4-B
+  if (params.has("themecheck")) await themeCheck(); // TWIN-EDGE
+  if (params.has("edgecheck")) await edgeCheck(); // TWIN-EDGE
+}
+
+// ------------------------------------------------------------------ TWIN-EDGE: ?themecheck=1 and ?edgecheck=1 (test_va_theme.py, test_va_edge.py)
+function putCheck(id, res) {
+  let pre = document.getElementById(id);
+  if (!pre) { pre = document.createElement("pre"); pre.id = id; pre.hidden = true; body.append(pre); }
+  pre.textContent = JSON.stringify(res);
+}
+async function themeCheck() {
+  document.querySelector('#va-theme [data-theme="dark"]').click();
+  document.querySelector('#va-colour [data-colour="effort"]').click();
+  await new Promise((r) => setTimeout(r, 600));
+  const { measureTheme } = await import("./theme_check.js");
+  putCheck("va-theme-check", await measureTheme({ body, phone: phone() }));
+}
+async function edgeCheck() {
+  const { measureOutlines } = await import("./edge_check.js");
+  const out = {};
+  for (const theme of ["light", "dark"]) for (const colour of ["effort", "materials"]) {
+    document.querySelector(`#va-theme [data-theme="${theme}"]`).click();
+    document.querySelector(`#va-colour [data-colour="${colour}"]`).click();
+    window.PX2V.setSample(100);
+    await window.PX2V.setCameraPreset("hero", 0);
+    await new Promise((r) => setTimeout(r, 400));
+    out[`${theme}/${colour}`] = measureOutlines();
+  }
+  putCheck("va-edge-check", out);
 }
 
 // ------------------------------------------------------------------ ?vacheck=1: what the test reads

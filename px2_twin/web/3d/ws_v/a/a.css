@@ -295,14 +295,14 @@ body.va.va-dark .ov-label { background: rgba(27,31,36,.9); color: var(--ink); bo
 body.va.va-dark .ov-label.axis { background: transparent; color: #c9d0d8; }
 body.va.va-dark #load-card { background: rgba(21,24,28,.85); color: var(--ink); }
 body.va.va-dark .ws-caption .c1, body.va.va-dark .ws-caption .c2 { background: rgba(27,31,36,.95); color: var(--ink); border-color: var(--line); }
-body.va.va-dark .va-ro .ro.none .v { color: #6f7883; }
+body.va.va-dark .va-ro .ro.none .v { color: #9aa4b0; }
 body.va.va-dark .va-ro .ro.held .v { color: #b5bdc7; }
 body.va.va-dark #va-leaders line { stroke: #7fb8ea; opacity: .4; }
 body.va.va-dark #va-leaders circle { fill: #1b1f24; stroke: #7fb8ea; }
 body.va.va-dark #va-leaders .hot line { opacity: .9; }
 body.va.va-dark .va-p:hover { border-color: rgba(77,157,224,.45); }
 body.va.va-dark .va-p.va-focused { border-color: rgba(77,157,224,.6); }
-body.va.va-dark .va-p > .wb { background: #fff; } /* the figure paper, so a half-drawn canvas never flashes dark */
+body.va.va-dark .va-p > .wb { background: #1f2329; } /* the figure paper (ws/theme.js PAPER_DARK): the 2D figures are dark too (TWIN-EDGE) */
 body.va.va-dark .va-drawer, body.va.va-dark .va-pop { color: var(--ink); }
 body.va.va-dark a.link, body.va.va-dark .va-lk { color: #7fb8ea; }
 body.va.va-dark table th { color: var(--muted); }
@@ -314,3 +314,17 @@ body.va .va-contour .cx .nosim { white-space: nowrap; }
 /* TWIN-UI4-B: Colour = Materials (effort colours off): the load / allowable legend has nothing to explain */
 body.va.va-mat .va-contour { display: none; }
 @media (max-width: 767px) { body.va .va-contour .cx .nosim { white-space: normal; max-width: 190px; } }
+
+/* ---------------------------------------------------------------- TWIN-EDGE: the rest of the dark theme (Gabriel 12-05: everything dark)
+   The 2D figures are canvases and read ws/theme.js; here the HTML that sits with them. Verdict colours lighter for contrast. */
+body.ws.va.va-dark { --good: #6cc070; --warn: #e0a030; --crit: #ff6b6b; --limit: #ff6b6b; }
+body.va.va-dark .va-swap { background: rgba(31,35,41,.92) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+body.va.va-dark .mtab .pc { color: var(--ink); }
+body.va.va-dark .mst-audited { border-color: #3f7a4b; } body.va.va-dark .mst-open { border-color: #7a6232; } body.va.va-dark .mst-fail { border-color: #8a4247; }
+body.va.va-dark .ebar { border-color: #5b6672; } body.va.va-dark .ebar .seg { border-right-color: #1f2329; }
+body.va.va-dark .ebar .seg, body.va.va-dark .etab .sw { filter: brightness(1.3) saturate(.9); } /* the energy-split swatches keep contrast on dark */
+body.va.va-dark .etab .sw { border-color: #8b96a3; }
+body.va.va-dark .ws-contour .cbands, body.va.va-dark .ws-contour .sw { border-color: #8b96a3; }
+body.va.va-dark .band small { color: var(--muted); }
+body.va.va-dark .ef-row b.u[style] { color: #ff6b6b !important; }
+body.va.va-dark #force-legend span[style*="#0a84ff"] { color: #4aa8f0 !important; }

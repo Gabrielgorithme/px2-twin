@@ -69,7 +69,7 @@ export const realAppearance = (product, cls) => {
   return { key: k, ...(REAL_MATERIALS[k] || { ...REALISTIC.unassigned, cad: "none" }) };
 };
 
-// Engineering look: flat, light, colour by material class, feature edges on.
+// Engineering look: flat, light, colour by material class.
 export const ENGINEERING = {
   aluminium: 0xb9c3cf,
   steel: 0x7d8590,
@@ -82,6 +82,72 @@ export const ENGINEERING = {
 
 const SELECT_EMISSIVE = new THREE.Color(0xff6a00);
 
+// TWIN-EDGE (Gabriel 12-05): thin part outlines, on by default in both looks, so touching parts of one colour can be
+// told apart. Method: each part's own feature edges (faces meeting at EDGE_ANGLE_DEG or more, plus open mesh edges),
+// not a screen-space pass: two flush plates of one colour have the same depth and normal at their joint, so a
+// depth / normal pass cannot see it, and a part-id pass would draw all the geometry a second time (a phone). The lines
+// index the mesh's own position buffer: no copy, and a bent limb's edges follow it with nothing rebuilt.
+export const EDGE_ANGLE_DEG = 28; // in the gap of this export's face angles: tessellation below ~20 deg, CAD edges 35+
+// Line colour by the part's own colour (linear luminance), so it shows on black limbs and 0.0 purple as well as on
+// bare aluminium and yellow. Display choices (assumed).
+export const EDGE_SPLIT_LUM = 0.12;
+export const EDGE_ON_DARK = { color: 0xb4bdc7, opacity: 0.55 };
+export const EDGE_ON_LIGHT = { color: 0x0d1014, opacity: 0.6 };
+const EDGE_PULL = 0.999; // lines drawn 0.1 % of the view distance toward the camera (no z-fight, no screen shift)
+
+// Index pairs (into the geometry's own position attribute) of its feature edges.
+export function featureEdgeIndex(geometry, angleDeg = EDGE_ANGLE_DEG) {
+  const pos = geometry.attributes.position;
+  const idx = geometry.index;
+  const n = idx ? idx.count : pos.count;
+  const at = idx ? (k) => idx.getX(k) : (k) => k;
+  const weld = new Map();
+  const id = new Int32Array(pos.count);
+  for (let v = 0; v < pos.count; v++) {
+    const key = `${Math.round(pos.getX(v) * 1e4)},${Math.round(pos.getY(v) * 1e4)},${Math.round(pos.getZ(v) * 1e4)}`;
+    let w = weld.get(key);
+    if (w === undefined) weld.set(key, (w = weld.size));
+    id[v] = w;
+  }
+  const N = weld.size;
+  const cosT = Math.cos((angleDeg * Math.PI) / 180);
+  const open = new Map(); // edge key -> {a, b, nx, ny, nz} of its first face
+  const out = [];
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), nm = new THREE.Vector3(), e = new THREE.Vector3();
+  for (let t = 0; t + 2 < n; t += 3) {
+    const v = [at(t), at(t + 1), at(t + 2)];
+    if (id[v[0]] === id[v[1]] || id[v[1]] === id[v[2]] || id[v[0]] === id[v[2]]) continue;
+    a.fromBufferAttribute(pos, v[0]); b.fromBufferAttribute(pos, v[1]); c.fromBufferAttribute(pos, v[2]);
+    nm.subVectors(b, a).cross(e.subVectors(c, a));
+    if (nm.lengthSq() < 1e-20) continue;
+    nm.normalize();
+    for (let k = 0; k < 3; k++) {
+      const p = v[k], q = v[(k + 1) % 3];
+      const key = id[p] < id[q] ? id[p] * N + id[q] : id[q] * N + id[p];
+      const first = open.get(key);
+      if (first === undefined) open.set(key, { a: p, b: q, x: nm.x, y: nm.y, z: nm.z });
+      else if (first) {
+        const d = first.x * nm.x + first.y * nm.y + first.z * nm.z;
+        // d near -1 is a triangle wound the wrong way in the tessellation (Sear), not an edge of the part
+        if (d <= cosT && d > -0.99) out.push(first.a, first.b);
+        open.set(key, null);
+      }
+    }
+  }
+  for (const f of open.values()) if (f) out.push(f.a, f.b); // open mesh edges
+  return new Uint32Array(out);
+}
+
+function edgeMaterial({ color, opacity }) {
+  const m = new THREE.LineBasicMaterial({ color, opacity, transparent: true, depthWrite: false, toneMapped: false });
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace("#include <project_vertex>",
+      `#include <project_vertex>\n  mvPosition.xyz *= ${EDGE_PULL};\n  gl_Position = projectionMatrix * mvPosition;`);
+  };
+  m.customProgramCacheKey = () => "px2-outline";
+  return m;
+}
+
 export class LookManager {
   constructor(scene, renderer) {
     this.scene = scene;
@@ -91,7 +157,9 @@ export class LookManager {
     this.envTex = null;
     this.edgeGroup = new THREE.Group();
     this.edgeGroup.name = "edges";
-    this.edgeGroup.visible = false;
+    this.outlines = true; // TWIN-EDGE: on by default (?outlines=0, or More -> Outlines on the workstation)
+    this.edgeGroup.visible = true;
+    this.edgeMat = { onDark: edgeMaterial(EDGE_ON_DARK), onLight: edgeMaterial(EDGE_ON_LIGHT) };
     scene.add(this.edgeGroup);
   }
 
@@ -123,13 +191,37 @@ export class LookManager {
 
   buildEdges(parts) {
     for (const p of parts) {
-      const eg = new THREE.EdgesGeometry(p.mesh.geometry, 28);
-      const line = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x1b1f24 }));
+      const g = p.mesh.geometry;
+      if (!g.boundingSphere) g.computeBoundingSphere();
+      const eg = new THREE.BufferGeometry();
+      eg.setAttribute("position", g.attributes.position);
+      eg.setIndex(new THREE.BufferAttribute(featureEdgeIndex(g), 1));
+      eg.boundingSphere = g.boundingSphere; // the same object: a bent limb's recompute updates both
+      const line = new THREE.LineSegments(eg, this.edgeMat.onLight);
       line.matrixAutoUpdate = false;
       line.matrix.copy(p.mesh.matrixWorld);
       line.userData.partNode = p.node;
       p.edges = line;
       this.edgeGroup.add(line);
+    }
+  }
+
+  setOutlines(on) {
+    this.outlines = !!on;
+    this.edgeGroup.visible = this.outlines;
+  }
+
+  // Before every render: an outline shows with its part (hidden parts, cut-aways, parts replaced by a string tube) and
+  // takes the line colour that contrasts with the colour the part has now (the effort colours change per sample).
+  syncOutlines(parts) {
+    if (!this.outlines) return;
+    for (const p of parts) {
+      const e = p.edges;
+      if (!e) continue;
+      e.visible = p.mesh.visible && !p.hiddenFor;
+      e.matrix.copy(p.mesh.matrix); // partsRoot is the identity
+      const c = p.mesh.material.color;
+      e.material = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b < EDGE_SPLIT_LUM ? this.edgeMat.onDark : this.edgeMat.onLight;
     }
   }
 
@@ -153,7 +245,6 @@ export class LookManager {
     this.scene.background = bg ? (bg.isTexture ? bg : new THREE.Color(bg)) : new THREE.Color(realistic ? 0x15181c : 0xf4f5f7);
     this.renderer.toneMapping = realistic ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
     this.renderer.toneMappingExposure = realistic ? 0.75 : 1.0;
-    this.edgeGroup.visible = !realistic;
-    for (const p of parts) if (p.edges) p.edges.visible = !realistic && p.mesh.visible;
+    this.edgeGroup.visible = this.outlines;
   }
 }
