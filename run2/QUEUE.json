@@ -1995,12 +1995,33 @@
    ]
   },
   {
+   "id": "PERF-W2D",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-UI4-A"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_ws2d.py px2_twin/web/3d/ws_v/a/test_ws_v_a.py px2_twin/web/3d/test_twin_ui2.py",
+   "title": "Twin speed: the 2D workstation redraw, measured as three quarters of the lag (hatch drawn in one stroke, one hook run per step, sections redrawn only when their inputs change) (Gabriel 12-06)",
+   "spec": "run2/specs/PERF-W2D.md; run2/specs/TWIN-GPU.md",
+   "acceptance": [
+    "Section2D.hatchPath draws its lines in one path and one stroke (coordinator's trial: hook 30.3 -> 17.8 ms per step, pixels identical).",
+    "Exactly one 'frame' hook run per setU (counted); colours are still updated before the hook.",
+    "Each 2D section skips its draw when the values it reads did not change, and draws when they did (draw calls counted on chosen sample pairs); a section whose inputs cannot be listed safely is left as it is and named.",
+    "At 12 samples, after a theme switch and after a resize, every 2D canvas equals the old code's picture: zero different pixels (old code kept available under the check flag).",
+    "Hook time per step at least 60 % lower than before in the same run (ratio asserted, milliseconds reported).",
+    "fe_stress.js, fe_check.js, test_fe_tex.py untouched; docs/handoffs/PERF-W2D.md with the before/after table and ## Decisions."
+   ]
+  },
+  {
    "id": "PERF-0",
    "tier": 2,
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "FE-TEX"
+    "FE-TEX",
+    "PERF-W2D"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_twin11.py",
    "title": "Twin speed: measure where the frame time goes (timers and counters in the page, baseline numbers), no behaviour change (Gabriel 12-06)",
