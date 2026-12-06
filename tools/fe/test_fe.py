@@ -184,3 +184,86 @@ def test_cylindrical_hold_lame():
     ur = (U[:, 0] * X[:, 0] + U[:, 1] * X[:, 1]) / rad
     assert abs(float(ur[inner].mean()) / cf["ur_inner"] - 1) < 0.02
     assert float(np.abs(ur[outer]).max()) < 1e-6 * cf["ur_inner"] * 1e3   # held radially (global frd output)
+
+
+def test_winder_runner_delegation(tmp_path, monkeypatch):
+    import threading
+    monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path))
+    monkeypatch.delenv("PX2_WINDER_DIRECT", raising=False)
+    monkeypatch.setattr(ccx, "_ssh", lambda *a, **k: pytest.fail("_ssh must not be called when runner is active"))
+    qdir = tmp_path / "_winder_queue"
+    qdir.mkdir(parents=True)
+    (qdir / "runner_alive.json").write_text(json.dumps({"pid": 1, "t": time.time(), "winder_ok": True}), encoding="utf-8")
+    job_dir = tmp_path / "case1"
+    job_dir.mkdir()
+    inp = job_dir / "job1.inp"
+    inp.write_text("*HEADING\ntest\n", encoding="ascii")
+    (job_dir / "job1.frd").write_bytes(b"")
+
+    stop = threading.Event()
+    seen = []
+
+    def responder():
+        while not stop.is_set():
+            for rp in sorted(qdir.glob("req_*.json")):
+                req = json.loads(rp.read_text(encoding="utf-8"))
+                seen.append(req["op"])
+                if req["op"] == "ping":
+                    resp = {"ok": True, "winder_ok": True}
+                elif req["op"] == "solve":
+                    resp = {"ok": True, "out": "CCX_DONE 0 1073741824 2500"}
+                else:
+                    resp = {"ok": False, "error": "unexpected op"}
+                (qdir / f"resp_{req['id']}.json").write_text(json.dumps(resp), encoding="utf-8")
+                rp.unlink(missing_ok=True)
+            time.sleep(0.05)
+
+    th = threading.Thread(target=responder, daemon=True)
+    th.start()
+    try:
+        assert ccx.winder_ok() is True
+        res = ccx.run_ccx(inp, where="winder", timeout_s=30.0)
+        assert res == {"secs": 2.5, "mem_GB": 1.0, "where": "winder"}
+        assert seen == ["ping", "solve"]
+    finally:
+        stop.set()
+        th.join(timeout=2)
+
+
+def test_winder_runner_error_and_direct_flag(tmp_path, monkeypatch):
+    import threading
+    monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path))
+    qdir = tmp_path / "_winder_queue"
+    qdir.mkdir(parents=True)
+    (qdir / "runner_alive.json").write_text(json.dumps({"pid": 1, "t": time.time(), "winder_ok": True}), encoding="utf-8")
+
+    monkeypatch.setenv("PX2_WINDER_DIRECT", "1")
+    assert ccx._runner_alive() is None
+    monkeypatch.delenv("PX2_WINDER_DIRECT", raising=False)
+    assert ccx._runner_alive() is not None
+
+    job_dir = tmp_path / "case2"
+    job_dir.mkdir()
+    inp = job_dir / "job2.inp"
+    inp.write_text("*HEADING\ntest\n", encoding="ascii")
+
+    stop = threading.Event()
+
+    def responder():
+        while not stop.is_set():
+            for rp in sorted(qdir.glob("req_*.json")):
+                req = json.loads(rp.read_text(encoding="utf-8"))
+                (qdir / f"resp_{req['id']}.json").write_text(
+                    json.dumps({"ok": False, "error": "refused: test rejection"}), encoding="utf-8"
+                )
+                rp.unlink(missing_ok=True)
+            time.sleep(0.05)
+
+    th = threading.Thread(target=responder, daemon=True)
+    th.start()
+    try:
+        with pytest.raises(FEError, match="refused: test rejection"):
+            ccx.run_ccx(inp, where="winder", timeout_s=30.0)
+    finally:
+        stop.set()
+        th.join(timeout=2)

@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import base64
 import io
+import json
+import os
 import re
 import shutil
 import subprocess
 import tarfile
 import time
+import uuid
 from pathlib import Path
 
 import numpy as np
@@ -215,11 +218,102 @@ def remote_rmdir(rd: str) -> None:
     _ssh([f'cmd /c rmdir /s /q "{_check_job_dir(rd)}"'], 60)
 
 
+def _runner_dir() -> Path:
+    return Path(settings()["cache"]) / "_winder_queue"
+
+
+def _runner_alive(max_age_s: float = 25.0) -> dict | None:
+    """Return fresh heartbeat dict from desktop winder_runner, or None when inactive / bypassed."""
+    if os.environ.get("PX2_WINDER_DIRECT") == "1":
+        return None
+    p = _runner_dir() / "runner_alive.json"
+    if not p.exists():
+        return None
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if time.time() - float(d.get("t", 0.0)) <= max_age_s:
+            return d
+    except (ValueError, OSError):
+        return None
+    return None
+
+
+def _via_runner(op: str, wait_s: float, **payload) -> dict:
+    """Submit a ping/solve request to desktop winder_runner via _winder_queue and wait for its response."""
+    qdir = _runner_dir()
+    qdir.mkdir(parents=True, exist_ok=True)
+    req_id = f"{int(time.time() * 1000)}_{os.getpid()}_{uuid.uuid4().hex[:8]}"
+    req_path = qdir / f"req_{req_id}.json"
+    resp_path = qdir / f"resp_{req_id}.json"
+    tmp_path = qdir / f"req_{req_id}.json.tmp"
+    body = {"id": req_id, "op": op, **payload}
+    tmp_path.write_text(json.dumps(body), encoding="utf-8", newline="\n")
+    os.replace(tmp_path, req_path)
+    deadline = time.time() + wait_s
+    while time.time() < deadline:
+        if resp_path.exists():
+            try:
+                resp = json.loads(resp_path.read_text(encoding="utf-8"))
+                resp_path.unlink(missing_ok=True)
+                return resp
+            except (ValueError, OSError):
+                time.sleep(0.1)
+                continue
+        if _runner_alive(45.0) is None:
+            req_path.unlink(missing_ok=True)
+            raise FEError("Winder runner stopped responding (no heartbeat in _winder_queue)")
+        time.sleep(0.3)
+    req_path.unlink(missing_ok=True)
+    raise FEError(f"Winder runner timed out waiting for {op} ({wait_s:.0f} s)")
+
+
 def winder_ok() -> bool:
+    if _runner_alive() is not None:
+        try:
+            return bool(_via_runner("ping", 30.0).get("winder_ok"))
+        except (FEError, OSError):
+            return False
     try:
         return "ok" in _ssh(["cmd", "/c", "echo ok"], 25).stdout
     except (FEError, OSError):
         return False
+
+
+def _run_winder_direct(inp: Path, timeout_s: float) -> tuple[str, subprocess.CompletedProcess | None]:
+    """Run ccx directly on Winder via SSH/SCP (used outside sandbox or by winder_runner)."""
+    s = settings()
+    job, d = inp.stem, inp.parent
+    rd = s["winder_jobs"] + "\\" + f"{job}_{int(time.time() * 1000) % 10**9}"
+    if not rd.lower().startswith("c:\\px2work\\"):
+        raise FEError("refusing to work outside C:\\PX2work on Winder")
+    _check_job_dir(rd)
+    r = _ssh([f'cmd /c mkdir "{rd}"'], 40)
+    if r.returncode != 0:
+        raise FEError(f"Winder: could not create the job folder ({r.stderr.strip()[:100]})")
+    try:
+        host = s["ssh_host"]
+        _scp(inp.name, f"{host}:{rd.replace(chr(92), '/')}/", 600, d)
+        r = _ssh(_ps(_PS.format(threads=s["threads_winder"], dir=rd, ccx=s["ccx_winder"], job=job,
+                                timeout=int(timeout_s))), timeout_s + 60)
+        out = r.stdout
+        # one quoted command: "cmd /c cd X && tar" would run tar in the outer shell (the home folder)
+        r2 = _ssh([f'tar -czf "{rd}\\out.tgz" -C "{rd}" --exclude=*.inp --exclude=out.tgz .'], 600)
+        if r2.returncode != 0:
+            raise FEError(f"Winder: could not pack the results ({r2.stderr.strip()[:100]})")
+        tgz = d / f"{job}_out.tgz"
+        _scp(f"{host}:{rd.replace(chr(92), '/')}/out.tgz", tgz.name, 1800, d)
+        with tarfile.open(tgz) as t:
+            for m in t.getmembers():
+                nm = m.name[2:] if m.name.startswith("./") else m.name
+                if m.isfile() and re.fullmatch(r"[\w.\-]+", nm):
+                    (d / nm).write_bytes(t.extractfile(m).read())
+        tgz.unlink()
+    finally:
+        try:
+            remote_rmdir(rd)
+        except FEError:
+            pass
+    return out, r
 
 
 def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0) -> dict:
@@ -232,36 +326,13 @@ def run_ccx(inp: Path, where: str = "winder", timeout_s: float = 3600.0) -> dict
             raise FEError(f"CalculiX not found at {s['ccx_local']} (set PX2_CCX, or pass where='winder')")
         out, r = _run_local(s["ccx_local"], d, job, s["threads_local"], timeout_s), None
     elif where == "winder":
-        rd = s["winder_jobs"] + "\\" + f"{job}_{int(time.time() * 1000) % 10**9}"
-        if not rd.lower().startswith("c:\\px2work\\"):
-            raise FEError("refusing to work outside C:\\PX2work on Winder")
-        _check_job_dir(rd)
-        r = _ssh([f'cmd /c mkdir "{rd}"'], 40)
-        if r.returncode != 0:
-            raise FEError(f"Winder: could not create the job folder ({r.stderr.strip()[:100]})")
-        try:
-            host = s["ssh_host"]
-            _scp(inp.name, f"{host}:{rd.replace(chr(92), '/')}/", 600, d)
-            r = _ssh(_ps(_PS.format(threads=s["threads_winder"], dir=rd, ccx=s["ccx_winder"], job=job,
-                                    timeout=int(timeout_s))), timeout_s + 60)
-            out = r.stdout
-            # one quoted command: "cmd /c cd X && tar" would run tar in the outer shell (the home folder)
-            r2 = _ssh([f'tar -czf "{rd}\\out.tgz" -C "{rd}" --exclude=*.inp --exclude=out.tgz .'], 600)
-            if r2.returncode != 0:
-                raise FEError(f"Winder: could not pack the results ({r2.stderr.strip()[:100]})")
-            tgz = d / f"{job}_out.tgz"
-            _scp(f"{host}:{rd.replace(chr(92), '/')}/out.tgz", tgz.name, 1800, d)
-            with tarfile.open(tgz) as t:
-                for m in t.getmembers():
-                    nm = m.name[2:] if m.name.startswith("./") else m.name
-                    if m.isfile() and re.fullmatch(r"[\w.\-]+", nm):
-                        (d / nm).write_bytes(t.extractfile(m).read())
-            tgz.unlink()
-        finally:
-            try:
-                remote_rmdir(rd)
-            except FEError:
-                pass
+        if _runner_alive() is not None:
+            resp = _via_runner("solve", timeout_s + 120.0, inp_path=str(inp.resolve()), timeout_s=float(timeout_s))
+            if not resp.get("ok"):
+                raise FEError(resp.get("error") or "Winder runner failed")
+            out, r = resp["out"], None
+        else:
+            out, r = _run_winder_direct(inp, timeout_s)
     else:
         raise FEError(f"where must be 'winder' or 'local', not '{where}'")
     log = d / f"{job}.log"
