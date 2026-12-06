@@ -62,12 +62,16 @@ def base_fields_and_refine(
     post_pt_part: list[float] | None = None,
     h1_pt_part: list[float] | None = None,
     corner_h: float | None = None,
+    post_r: float = 4.0,
+    h1_r: float = 8.0,
+    f_post_h: float = 0.80,
+    f_h1_h: float = 0.85,
 ) -> tuple[list[str], list[dict]]:
     """Build tight gmsh size fields keeping total nodes ~80k-95k (< 2.5 GB PARDISO RAM)."""
     p1 = part_to_B(post_pt_part or POST_ROOT_PROBE_PART).tolist()
     p2 = part_to_B(h1_pt_part or H1_ROOT_PROBE_PART).tolist()
-    f_post = f"0.80 + 0.5*Max(0, Sqrt((x-({POST_C_B[0]}))^2+(y-({POST_C_B[1]}))^2+(z-({Z_B0 + 1.5}))^2)-4.2)"
-    f_h1 = f"0.85 + 0.5*Max(0, Sqrt((x-({H1_C_B[0]}))^2+(y-({H1_C_B[1]}))^2+(z-({Z_B0 - 1.5}))^2)-8.2)"
+    f_post = f"{f_post_h:.2f} + 0.5*Max(0, Sqrt((x-({POST_C_B[0]}))^2+(y-({POST_C_B[1]}))^2+(z-({Z_B0 + 1.5}))^2)-{post_r + 0.2:.2f})"
+    f_h1 = f"{f_h1_h:.2f} + 0.5*Max(0, Sqrt((x-({H1_C_B[0]}))^2+(y-({H1_C_B[1]}))^2+(z-({Z_B0 - 1.5}))^2)-{h1_r + 0.2:.2f})"
     f_r1 = f"{h_root_post} + 0.8*Max(0, Sqrt((x-({p1[0]}))^2+(y-({p1[1]}))^2+(z-({p1[2]}))^2)-0.35)"
     f_r2 = f"{h_root_h1} + 0.8*Max(0, Sqrt((x-({p2[0]}))^2+(y-({p2[1]}))^2+(z-({p2[2]}))^2)-0.50)"
     fields = [f_post, f_h1, f_r1, f_r2]
@@ -92,11 +96,12 @@ def root_peak_in(which: str = "both", post_pt_part: list[float] | None = None, h
     return [fe.ball(p1, 1.5), fe.ball(p2, 1.5)]
 
 
-def _tight_groove_loads(lc: dict) -> tuple[list[dict], np.ndarray]:
+def _tight_groove_loads(lc: dict, post_r: float = 4.0, h1_r: float = 8.0) -> tuple[list[dict], np.ndarray]:
     """Build loads with tighter z-bounds on bearing selectors ([0.64, 3.56] / [-3.56, -0.64]) for modified fix meshes."""
     from docs.fe.cam.cam_loads import (
         U_P_POST_B,
         U_S_POST_B,
+        Z_AXIS_B,
         primary_wrapped_loads,
         r11_wrapped_loads,
     )
@@ -109,9 +114,9 @@ def _tight_groove_loads(lc: dict) -> tuple[list[dict], np.ndarray]:
     u_s_free_B = vec_part_to_B(lc["u_s_part"])
     u_s_free_B /= np.linalg.norm(u_s_free_B)
     target_F_B = Tp * u_p_free_B + Ts * u_s_free_B
-    z_axis = [0.0, 0.0, 1.0]  # cam_loads Z_AXIS_B
-    post_sel = fe.cyl(POST_C_B.tolist(), z_axis, 3.22, tol=0.76, box=[[-200.0, -200.0, Z_B0 + 0.64], [200.0, 200.0, Z_B0 + 3.56]])
-    h1_sel = fe.cyl(H1_C_B.tolist(), z_axis, 7.22, tol=0.76, box=[[-200.0, -200.0, Z_B0 - 3.56], [200.0, 200.0, Z_B0 - 0.64]])
+    z_axis = Z_AXIS_B.tolist()
+    post_sel = fe.cyl(POST_C_B.tolist(), z_axis, float(post_r) - 0.78, tol=0.76, box=[[-200.0, -200.0, Z_B0 + 0.64], [200.0, 200.0, Z_B0 + 3.56]])
+    h1_sel = fe.cyl(H1_C_B.tolist(), z_axis, float(h1_r) - 0.78, tol=0.76, box=[[-200.0, -200.0, Z_B0 - 3.56], [200.0, 200.0, Z_B0 - 0.64]])
     loads = [
         fe.bearing(post_sel, (Tp * U_P_POST_B).tolist()),
         *primary_wrapped_loads(Tp, lc["t_p_part"], lc["u_p_part"]),
@@ -137,11 +142,17 @@ def make_case(
     corner_h: float | None = None,
     peak_in: dict | list | None = None,
     first_inc: float = 0.25,
+    geom_py: str = "docs.fe.cam.cam_geom:build_leftcam_B",
     geom_args: dict | None = None,
     tight_groove: bool = False,
+    post_r: float = 4.0,
+    h1_r: float = 8.0,
+    f_post_h: float = 0.80,
+    f_h1_h: float = 0.85,
+    mesh_threads: int | None = None,
 ) -> tuple[dict, np.ndarray]:
     if tight_groove:
-        loads, target_F = _tight_groove_loads(lc)
+        loads, target_F = _tight_groove_loads(lc, post_r=post_r, h1_r=h1_r)
     else:
         loads, target_F = build_loads_list(lc, mode=load_mode)
     fields, refine = base_fields_and_refine(
@@ -150,8 +161,12 @@ def make_case(
         post_pt_part=post_pt_part,
         h1_pt_part=h1_pt_part,
         corner_h=corner_h,
+        post_r=post_r,
+        h1_r=h1_r,
+        f_post_h=f_post_h,
+        f_h1_h=f_h1_h,
     )
-    geom = {"py": "docs.fe.cam.cam_geom:build_leftcam_B"}
+    geom = {"py": geom_py}
     if geom_args:
         geom["args"] = geom_args
     case = dict(
@@ -172,6 +187,8 @@ def make_case(
         tol_pct=5.0,
         first_inc=first_inc,
     )
+    if mesh_threads is not None:
+        case["mesh_threads"] = int(mesh_threads)
     return case, target_F
 
 
@@ -189,7 +206,7 @@ def _get_peeq(r: fe.Result, fld: dict) -> np.ndarray | None:
     return None
 
 
-def extract_spots(r: fe.Result, post_r_pad: float = 0.0, h1_r_pad: float = 0.0) -> dict:
+def extract_spots(r: fe.Result, post_r_pad: float = 0.0, h1_r_pad: float = 0.0, post_r: float = 4.0, h1_r: float = 8.0) -> dict:
     """Extract all 10 comparison spots + sharp-corner check + principal stresses from a solved Result."""
     fld = r.fields()
     X = B_to_part(fld["nodes"])
@@ -217,13 +234,13 @@ def extract_spots(r: fe.Result, post_r_pad: float = 0.0, h1_r_pad: float = 0.0) 
 
     d_sc = np.hypot(X[:, 0] - SHARP_CORNER_PART[0], X[:, 1] - SHARP_CORNER_PART[1])
     masks = {
-        "cam_post_root": (d_post < 4.65 + post_r_pad) & (z >= 0.28) & (z <= 0.62),
-        "cam_post_groove": (d_post < 4.02) & (z > 0.62) & (z < 3.58),
+        "cam_post_root": (d_post < post_r + 0.65 + post_r_pad) & (z >= 0.28) & (z <= 0.62),
+        "cam_post_groove": (d_post < post_r + 0.02) & (z > 0.62) & (z < 3.58),
         "cam_post_lug": (z < 0.28) & (d_ax > 5.3) & (X[:, 0] > 4.0) & (X[:, 1] > -2.0),
-        "cam_h1_boss_root": (d_h1 < 8.65 + h1_r_pad) & (z >= -0.60) & (z <= -0.005),
-        "cam_h1_groove": (d_h1 < 8.02) & (z < -0.62) & (z > -3.58),
+        "cam_h1_boss_root": (d_h1 < h1_r + 0.65 + h1_r_pad) & (z >= -0.60) & (z <= -0.005),
+        "cam_h1_groove": (d_h1 < h1_r + 0.02) & (z < -0.62) & (z > -3.58),
         "cam_h1_hole_wall": (d_h1 < H1_HOLE_R + 0.15) & (z >= -4.2) & (z <= 4.2),
-        "cam_h1_lobe": (z >= 0.005) & (d_h1 < 10.5 + h1_r_pad) & (d_h1 > 8.15) & (d_sc > 0.8),
+        "cam_h1_lobe": (z >= 0.005) & (d_h1 < h1_r + 2.5 + h1_r_pad) & (d_h1 > h1_r + 0.15) & (d_sc > 0.8),
         "cam_bore_sleeve_bearing_vm": (d_ax < 5.05) & (z >= -4.2) & (z <= 4.2),
         "cam_bore_shear_out": (d_ax >= 5.0) & (d_ax <= 9.6) & (z <= -0.6) & (X[:, 1] < 0),
         "cam_bore_hub_groove_wall": (d_ax >= 5.0) & (d_ax <= 6.2) & (z >= 0.6) & (z <= 3.6),
@@ -333,10 +350,13 @@ def compare_against_rows(spots: dict, lc: dict, effort_rows: dict[str, dict]) ->
 
 
 def solve_and_pack(name: str, lc: dict, *, material="7075-T6", converge: bool = True, h_peak: float | None = 0.035,
-                   peak_which: str = "both", first_inc: float = 0.25, geom_args: dict | None = None,
-                   post_pt_part: list[float] | None = None, h1_pt_part: list[float] | None = None,
-                   tight_groove: bool = False) -> tuple[fe.Result, dict]:
+                   peak_which: str = "both", first_inc: float = 0.25, geom_py: str = "docs.fe.cam.cam_geom:build_leftcam_B",
+                   geom_args: dict | None = None, post_pt_part: list[float] | None = None, h1_pt_part: list[float] | None = None,
+                   tight_groove: bool = False, h_root_post: float = 0.05, h_root_h1: float = 0.05,
+                   f_post_h: float = 0.80, f_h1_h: float = 0.85, mesh_threads: int | None = None) -> tuple[fe.Result, dict]:
     ga = geom_args or {}
+    post_r = float(ga.get("post_new_r") or 4.0)
+    h1_r = float(ga.get("h1_new_r") or 8.0)
     post_r_pad = float(ga.get("post_extra_r") or 0.0) + float(ga.get("post_root_r") or 0.0) + float(ga.get("post_cone_dr") or 0.0)
     h1_r_pad = (
         float(ga.get("h1_collar_r") or 0.0)
@@ -351,16 +371,24 @@ def solve_and_pack(name: str, lc: dict, *, material="7075-T6", converge: bool = 
         material=material,
         converge=converge,
         h_peak=h_peak,
+        h_root_post=h_root_post,
+        h_root_h1=h_root_h1,
         post_pt_part=post_pt_part,
         h1_pt_part=h1_pt_part,
         peak_in=root_peak_in(peak_which, post_pt_part=post_pt_part, h1_pt_part=h1_pt_part),
         first_inc=first_inc,
+        geom_py=geom_py,
         geom_args=geom_args,
         tight_groove=tight_groove,
+        post_r=post_r,
+        h1_r=h1_r,
+        f_post_h=f_post_h,
+        f_h1_h=f_h1_h,
+        mesh_threads=mesh_threads,
     )
     r = fe.solve(c, where="local")
     eq = check_equilibrium(r, tf)
-    sp = extract_spots(r, post_r_pad=post_r_pad, h1_r_pad=h1_r_pad)
+    sp = extract_spots(r, post_r_pad=post_r_pad, h1_r_pad=h1_r_pad, post_r=post_r, h1_r=h1_r)
     fld = r.fields()
     info = {
         "fe_key": r["key"],
@@ -523,16 +551,18 @@ def compute_p2_pick_bridge(cases_out: dict, lcs: dict) -> dict:
     }
 
 
-def _geom_mass_izz(geom_args: dict | None = None) -> dict:
+def _geom_mass_izz(geom_args: dict | None = None, use_fix_geom: bool = False) -> dict:
     """Measure exact OCC volume, 7075-T6 mass (2.81 g/cm3), and approximate I_zz about Ø10 axle."""
     import gmsh
     from docs.fe.cam.cam_geom import build_leftcam_B
+    from docs.fe.cam.cam_fix_geom import build_leftcam_fix_B
 
     rho_g_mm3 = 2.81e-3
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     try:
-        build_leftcam_B(gmsh, **(geom_args or {}))
+        builder = build_leftcam_fix_B if use_fix_geom else build_leftcam_B
+        builder(gmsh, **(geom_args or {}))
         vols = gmsh.model.getEntities(3)
         vol = float(sum(gmsh.model.occ.getMass(3, v[1]) for v in vols))
         # OCC getMatrix returns 3x3 inertia matrix about COM in mass=volume units; parallel-axis to axle
@@ -585,7 +615,7 @@ def run_main(lcs: dict) -> dict:
     )
     # 6. Dry fire DRY-PAST (b) EA 1200 elastic + elastic-plastic (band top)
     _, cases_out["dry_fire_EA1200_b_elastic"] = solve_and_pack(
-        "cam_dry_EA1200_b_elastic", lcs["dry_fire_EA1200_b"], converge=False, h_peak=0.035, peak_which="both"
+        "cam_dry_EA1200_b_elastic", lcs["dry_fire_EA1200_b"], converge=True, h_peak=0.035, peak_which="both"
     )
     try:
         _, cases_out["dry_fire_EA1200_b_plastic"] = solve_and_pack(
@@ -617,42 +647,77 @@ def run_main(lcs: dict) -> dict:
     return res
 
 
+def run_ea1200_converged(lcs: dict) -> dict:
+    """Run only the two-density convergence check on dry_fire_EA1200_b_elastic and update results.json."""
+    effort_rows = load_effort_rows()
+    res = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    _, info = solve_and_pack(
+        "cam_dry_EA1200_b_elastic",
+        lcs["dry_fire_EA1200_b"],
+        converge=True,
+        h_peak=0.035,
+        peak_which="both",
+        h1_pt_part=[-8.45, 13.22, -0.02],
+    )
+    res["cases"]["dry_fire_EA1200_b_elastic"] = info
+    res["comparisons_vs_rows"]["dry_fire_EA1200_b_elastic"] = compare_against_rows(
+        info["spots"], lcs["dry_fire_EA1200_b"], effort_rows
+    )
+    RESULTS_PATH.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    print(f"Updated {RESULTS_PATH} with converged dry_fire_EA1200_b_elastic", flush=True)
+    return res
+
+
 def run_fixes(lcs: dict) -> dict:
     """Verify smallest-change fixes keeping all cam functions (no CAD edit) against 154 gr E40 and EA 300 dry fire."""
     res = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
-    base_mass = _geom_mass_izz(None)
+    base_mass = _geom_mass_izz(None, use_fix_geom=False)
     fixes = {"baseline_mass": base_mass, "candidates": {}}
 
-    # Fix A: 154 gr E40 (c) — eccentric lobe-side boss web (shift=0.7, r=7.65, R0.55 root fillet -> extends to r=8.90 on lobe side, <=7.50 on back)
-    ga_a1 = {"h1_web_shift": 0.7, "h1_web_r": 7.65, "h1_web_rho": 0.55}
+    fix_py = "docs.fe.cam.cam_fix_geom:build_leftcam_fix_B"
+
+    # Fix A: 154 gr E40 (c) — H1 boss root fillet R0.2 -> R0.55 mm (no track/hole/post change)
+    ga_a1 = {"h1_root_r": 0.55}
     _, fix_a1 = solve_and_pack(
-        "cam_fixA_154_E40_web",
+        "cam_fixA_154_E40_h1r055",
         lcs["shot_154gr_E40_c"],
         converge=True,
         h_peak=0.05,
         peak_which="h1",
-        h1_pt_part=[-8.70, 12.60, -0.08],
+        h1_pt_part=[-8.30, 13.10, -0.10],
+        geom_py=fix_py,
         geom_args=ga_a1,
         tight_groove=True,
+        h_root_post=0.08,
+        h_root_h1=0.08,
+        f_post_h=0.90,
+        f_h1_h=0.90,
+        mesh_threads=1,
     )
-    fix_a1["mass_props"] = _geom_mass_izz(ga_a1)
-    fixes["candidates"]["fixA_154_E40_web"] = fix_a1
+    fix_a1["mass_props"] = _geom_mass_izz(ga_a1, use_fix_geom=True)
+    fixes["candidates"]["fixA_154_E40_h1r055"] = fix_a1
 
-    # Fix B: DRY-PAST (b) EA 300 dry fire — eccentric H1 lobe-side web (shift=1.8, r=8.2, R0.55) + post lug/cone (dr=1.2)
-    ga_b = {"h1_web_shift": 1.8, "h1_web_r": 8.2, "h1_web_rho": 0.55, "post_cone_dr": 1.2}
+    # Fix B: DRY-PAST (b) EA 300 dry fire — primary post R4.0->R5.2 solid + R0.28 root; H1 boss R8.0->R10.2 + R0.55 root (keeps Ø6.97 & Ø10 bores)
+    ga_b = {"post_new_r": 5.2, "post_root_r": 0.28, "h1_new_r": 10.2, "h1_root_r": 0.55}
     _, fix_b = solve_and_pack(
-        "cam_fixB_dry_EA300_web",
+        "cam_fixB_dry_EA300_r52_h102",
         lcs["dry_fire_EA300_b"],
         converge=True,
         h_peak=0.05,
         peak_which="both",
-        post_pt_part=[10.50, 4.00, 0.40],
-        h1_pt_part=[-8.90, 11.40, -0.08],
+        post_pt_part=[10.80, 3.60, 0.35],
+        h1_pt_part=[-8.35, 10.95, -0.10],
+        geom_py=fix_py,
         geom_args=ga_b,
         tight_groove=True,
+        h_root_post=0.08,
+        h_root_h1=0.08,
+        f_post_h=1.00,
+        f_h1_h=1.05,
+        mesh_threads=1,
     )
-    fix_b["mass_props"] = _geom_mass_izz(ga_b)
-    fixes["candidates"]["fixB_dry_EA300_web"] = fix_b
+    fix_b["mass_props"] = _geom_mass_izz(ga_b, use_fix_geom=True)
+    fixes["candidates"]["fixB_dry_EA300_r52_h102"] = fix_b
 
     res["smallest_fixes"] = fixes
     RESULTS_PATH.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
@@ -662,12 +727,14 @@ def run_fixes(lcs: dict) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["probe", "main", "fixes"], default="main")
+    ap.add_argument("--stage", choices=["probe", "main", "ea1200", "fixes"], default="main")
     args = ap.parse_args()
     lcs = get_load_cases()
     if args.stage == "probe":
         out = run_probe(lcs)
         print(json.dumps(out["sharp_corner_divergence"], indent=1), flush=True)
+    elif args.stage == "ea1200":
+        run_ea1200_converged(lcs)
     elif args.stage == "fixes":
         run_fixes(lcs)
     else:

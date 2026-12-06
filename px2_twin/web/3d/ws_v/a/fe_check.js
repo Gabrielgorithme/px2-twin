@@ -96,19 +96,21 @@ export async function runFeCheck() {
   });
   res.baked_readback_ok = res.baked_readback.every((x) => x.max_rgb_diff < 1e-4) && Math.abs(fdMid.u[iPeak] - fdMid.meta.governing_peak.twin_u) < 2e-3;
 
-  // Legend checks in baked mode
+  // Legend checks in baked mode (matches whichever active FE entry is shown in #ws-contour)
   const contourEl = document.getElementById("ws-contour");
   const contourTxt = contourEl?.innerText || "";
   const peakEl = contourEl?.querySelector(".fe-peak-u");
   const shownPeakU = peakEl?.textContent?.trim();
   const shownPeakExact = peakEl?.dataset?.u ? Number(peakEl.dataset.u) : null;
+  const activeMeta = fe.activeEntry(V.sampleIndex(), S.payload)?.summary;
+  const activeAllow = activeMeta ? `${Number(activeMeta.allowable_MPa).toFixed(0)} MPa` : "";
   res.legend = {
     shown_peak_u: shownPeakU,
     shown_peak_exact: shownPeakExact,
-    expected_peak_u: fdMid.meta.governing_peak.twin_u.toFixed(2),
-    expected_peak_exact: fdMid.meta.governing_peak.twin_u,
-    has_case: contourTxt.includes(fdMid.meta.load_case),
-    has_allowable: contourTxt.includes("455 MPa"),
+    expected_peak_u: activeMeta?.governing_peak?.twin_u?.toFixed(2),
+    expected_peak_exact: activeMeta?.governing_peak?.twin_u,
+    has_case: !!activeMeta && contourTxt.includes(activeMeta.load_case),
+    has_allowable: !!activeMeta && contourTxt.includes(activeAllow),
     has_simulated: /simulated/i.test(contourTxt),
     has_baked_vs_live: /baked/i.test(contourTxt) && /live/i.test(contourTxt),
   };
@@ -116,9 +118,11 @@ export async function runFeCheck() {
     res.legend.shown_peak_exact === res.legend.expected_peak_exact &&
     res.legend.has_case && res.legend.has_allowable && res.legend.has_simulated && res.legend.has_baked_vs_live;
 
-  // 4. Mirror part, parts without FE field, and TWIN-EDGE outlines
+  // 4. Mirror part, LeftCam FE painted, parts without FE field keeping effort colour, and TWIN-EDGE outlines
   res.mirror_painted = fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" && mirPart.mesh.material.userData?.feStress === true;
-  res.cam_keeps_effort = !camPart.mesh.material.userData?.feStress && camPart.mesh.material.userData?.effort === true;
+  res.cam_painted = fe.state["LeftCam#1"]?.kind === "fe" && camPart.mesh.material.userData?.feStress === true;
+  const noFePart = S.byNode["LimbClamp#1"] || S.parts.find((p) => !fe.byPart[p.node] && p.mesh.material.userData?.effort === true);
+  res.no_fe_keeps_effort = !!noFePart && !noFePart.mesh.material.userData?.feStress && noFePart.mesh.material.userData?.effort === true;
   res.outlines_ok = midPart.edges?.visible === true && typeof midPart.mesh.material.userData?.outlineLum === "number";
 
   // 5. Live scaling on a draw sample with live slot_front_N away from 1.0x
@@ -200,7 +204,7 @@ export async function runFeCheck() {
     res.guards.stale_state === "stale" && res.guards.stale_keeps_effort;
   res.console_errors = S.consoleErrors.slice(err0);
   res.pass = res.fe_on && res.colour_remembered === "fe" && res.baked_readback_ok && res.legend_ok &&
-    res.mirror_painted && res.cam_keeps_effort && res.outlines_ok && res.live_ok && res.guards_ok &&
+    res.mirror_painted && res.cam_painted && res.no_fe_keeps_effort && res.outlines_ok && res.live_ok && res.guards_ok &&
     typeof res.frame_time_off.median_ms === "number" && res.frame_time_off.median_ms >= 0 && res.frame_time_off.draw_calls > 0 &&
     typeof res.frame_time_on.median_ms === "number" && res.frame_time_on.median_ms >= 0 && res.frame_time_on.draw_calls > 0 &&
     res.console_errors.length === 0;

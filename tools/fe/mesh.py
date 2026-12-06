@@ -67,7 +67,8 @@ def build_mesh(c: dict, h: float | None, balls: list[dict]) -> tuple[Mesh, float
     """Mesh the case's geometry. balls: [{"at": [x,y,z], "r": mm, "h": mm}] local sizes. Returns (mesh, global h).
     gmsh's 3D step sometimes fails without an error on thin webs (no tetrahedra): one retry, single-threaded, with
     every size 3 % smaller."""
-    tries = [(4, 1.0), (1, 0.97), (1, 0.93)]
+    t0 = int(c.get("mesh_threads", 4))
+    tries = [(t0, 1.0), (1, 0.97), (1, 0.93)]
     for i, (threads, k) in enumerate(tries):
         try:
             return _build_mesh(c, h, balls, threads, k)
