@@ -1240,8 +1240,8 @@ async function loadBuild() {
     build: info,
   };
   S.request = { build: BUILD, ...TWIN_REQUEST };
-  loadCard.step("timeline", `Computing the timeline of ${BUILD}: 250 gr bolt, string EA 300 kN`);
-  await shot.request(); // the first shot setting: 250 gr, EA 300 kN
+  loadCard.step("timeline", `Computing the timeline of ${BUILD}: 250 gr bolt, string EA ${shot.req.ea_kN} kN`);
+  await shot.request(); // the first shot setting: 250 gr, the build's EA (300 kN on p2_pick, 222.5 on p2_sized)
   if (!S.payload) throw new Error(`twin timeline of ${BUILD} not loaded: ${shot.error || "no answer"}`);
   try {
     const names = (await (await fetch("/api/presets")).json()).names;

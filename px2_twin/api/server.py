@@ -188,7 +188,7 @@ class TwinTimelineRequest(BaseModel):
     build: str = "p2_pick"
     bolt_gr: float | None = None  # None: shot_dynamics' timeline bolt (250 gr); 100 to 600 gr, whole grains
     dry_fire: bool = False
-    ea_kN: float | None = None  # None: the build's EA (300 kN); one of 75 / 300 / 1200
+    ea_kN: float | None = None  # None: the build's EA (p2_pick 300 kN, p2_sized 222.5); BAL-04's 75 / 300 / 1200 or the build's own band
     n: int | None = 241  # timeline samples, uniform in u; None -> every native sim sample
     include_shapes: bool = True
     effort: bool = False  # TWIN-8: add the effort block (per-sample effort per part, rows, peaks, no-model list)

@@ -24,14 +24,40 @@ HERE = Path(__file__).resolve().parent
 
 # LeftCam pitch geometry, cam frame (mm), read from the CAD (CAD-A3, PX2 Load, converted back to the cam frame)
 R33_C, R10_C, R6_C, R8_C = (0.4394, -32.5068 + 33.0), (0.4394, -22.5068), None, (-8.1149, 21.3320)
-POST_C, POST_R = (12.5805, 8.5594), 4.0
-R11 = 11.0
-TAIL, THROAT_POST, THROAT_H1, THROAT_KNOB, KNOB_R = 19.82, 12.0, 12.0, 14.0, 7.5
+POST_C = (12.5805, 8.5594)
+TAIL, THROAT_POST, THROAT_H1, THROAT_KNOB = 19.82, 12.0, 12.0, 14.0
+
+# STR-MODEL: the cords are STR-SIZE's sized cords (data/string_spec.json), not Ø3 cords. Each path radius is the seat's
+# groove bottom + the cord's centreline offset there (the CAD-A3 values were the Ø3 pitch: bottom + 1.5).
+#   primary track (R8 hub, R6, R33, R10; served end Ø2.673): bottom = pitch - 1.5, centreline = bottom + 1.336
+#   R4.0 primary post (groove bottom R2.5; served loop leg Ø2.117): 2.5 + 1.059 = 3.559 (Ø3: 4.0)
+#   R11 cable disc (bottom R9.5; bare cable Ø2.243): 9.5 + 1.121 = 10.621 (Ø3: 11.0)
+#   H1 boss (bottom R6.5; served cam eye Ø2.363): 6.5 + 1.182 = 7.682 (Ø3: 8.0)
+#   CableKnob (floor R6; served knob eye Ø2.957): 6.0 + 1.479 = 7.479 (Ø3: 7.5)
+#   NutV2 (Load): side face |y| 3.3125 with R0.5 roll-out: centreline arc r 0.5 + 1.336 = 1.836 about y 2.8125
+#   (px2_twin/core/string_seat.py), not a corner at 3.3125 + 1.5 with an R2.0 bend; the cord centre in the r2.25 groove
+#   lies 0.164 deeper, i.e. 0.133 mm further forward (along the groove axis -> CAD-A3 cord centre direction).
+# SIZED = False reproduces CAD-A3 / CAD-STR's Ø3 paths exactly.
+SIZED = True
+_SPEC = json.loads((HERE.parents[2] / "data" / "string_spec.json").read_text(encoding="utf-8"))
+_OFF = {r["id"]: r["centreline_offset_mm"] for r in _SPEC["runs"]}
+D_PRIM = (1.5 - _OFF["primary"]["cam primary track (R8 hub, R6, R33, R10), groove 3.0 x 1.5"]) if SIZED else 0.0
+POST_R = (2.5 + _OFF["primary"]["cam R4.0 primary post, groove 3.0, bottom R2.5"]) if SIZED else 4.0
+R11 = (9.5 + _OFF["cable"]["cam R11 cable disc, groove 3.0 x 1.5"]) if SIZED else 11.0
+R_H1 = (6.5 + _OFF["cable"]["cam H1 boss R8 pitch (bottom R6.5), groove 3.0; Ø6.97 hole inside"]) if SIZED else 8.0
+KNOB_R = (6.0 + _OFF["cable"]["CableKnob groove, floor R6, z 18-22 (4.0 wide)"]) if SIZED else 7.5
+NUT_OFF = _OFF["primary"]["NutV2 string groove r2.25 (concave) / R0.5 claw roll-out"]
+NUT_SEAT = dict(edge_y=3.3125, edge_r=0.5)  # frozen NutV2 side face and roll-out (string_seat.py)
+NUT_GROOVE_AXIS_B = (-184.105, 25.083)  # NutV2 r2.25 groove axis (x, z) in B, STR-SIZE fit check / TRIG-NUT section 6
+# cord diameters drawn (STR-SIZE nominal; Ø3.0 when not SIZED)
+CORD_D = {"primary_end": 2.673, "primary_bare": 1.895, "primary_centre": 2.673, "primary_loop": 2.117,
+          "cable_body": 2.243, "cable_eye_cam": 2.363, "cable_eye_knob": 2.957} if SIZED else None
+SERVING_MM = {"centre": 100.0, "end": 139.0}  # STR-SIZE build: centre +-50, each end 139 from the eye throat
 
 # poses read from the CAD after CAD-A2 (axle B x, y; cam x-axis angle phi deg; groove planes z)
 POSES = {
     "Load": dict(axle=(-65.0865, 84.9630), phi=174.60854, z_primary=25.4172, z_cable=21.2172, z_knob=20.0,
-                 string_x=-183.643, kink_y=3.3125 + 1.5, bend_r=2.0),
+                 string_x=-183.643, kink_y=3.3125 + 1.5, bend_r=2.0),  # Ø3 nut corner (CAD-A3); SIZED: nut_seat()
     "Preload": dict(axle=(-70.5048, 125.4277), phi=278.74137, z_primary=25.4499, z_cable=21.2499, z_knob=20.0),
 }
 KNOBS = {"a": ((-188.187, 27.677), (-188.187, -27.777)), "b": ((-190.496, 38.499), (-190.496, -38.599))}
@@ -77,11 +103,38 @@ def tangent_from_point(P, C, r, ccw):
     return (C[0] + r * math.cos(a - b), C[1] + r * math.sin(a - b)) if ccw else (C[0] + r * math.cos(a + b), C[1] + r * math.sin(a + b))
 
 
+def signed_tangent(c1, r1, s1, c2, r2, s2):
+    """Line leaving circle 1 and arriving on circle 2; s = +1 when the cord wraps that circle counter-clockwise
+    (centre on the left of travel), -1 clockwise. Returns (point on 1, point on 2)."""
+    D = (c2[0] - c1[0], c2[1] - c1[1]); dist = math.hypot(*D); dr = s2 * r2 - s1 * r1
+    t = math.sqrt(dist ** 2 - dr ** 2); a = math.atan2(D[1], D[0]) - math.atan2(dr, t)
+    d = (math.cos(a), math.sin(a)); n = (-d[1], d[0])
+    return (c1[0] - s1 * r1 * n[0], c1[1] - s1 * r1 * n[1]), (c2[0] - s2 * r2 * n[0], c2[1] - s2 * r2 * n[1])
+
+
+def nut_seat(pose, c8, r8):
+    """SIZED Load nut seat: centre run at x sx, centreline arc r (R0.5 roll-out + offset) about (sx + r, 2.8125),
+    clockwise, then the tangent to the R8 hub (counter-clockwise). sx = CAD-A3's string_x moved 0.164 deeper into the
+    r2.25 groove, along the groove axis -> cord centre direction (x component). Returns (sx, ky, r, C, P1, T, theta)."""
+    gx, gz = NUT_GROOVE_AXIS_B
+    vx, vz = pose["string_x"] - gx, pose["z_primary"] - gz
+    sx = pose["string_x"] + (1.5 - NUT_OFF) * vx / math.hypot(vx, vz)
+    ky = NUT_SEAT["edge_y"] - NUT_SEAT["edge_r"]; r = NUT_SEAT["edge_r"] + NUT_OFF
+    C = (sx + r, ky)
+    P1, T = signed_tangent(C, r, -1, c8, r8, +1)
+    th = (math.pi - math.atan2(P1[1] - C[1], P1[0] - C[0])) % (2 * math.pi)  # clockwise from 180 deg
+    return sx, ky, r, C, P1, T, th
+
+
 def primary(pose_name):
     pose = POSES[pose_name]; segs = []
     out = [(k, r, c and to_b(c, pose), s and to_b(s, pose), e and to_b(e, pose)) for k, r, c, s, e in OUTLINE]
-    c8 = out[0][2]
-    if pose_name == "Load":
+    out = [(k, r - D_PRIM if r else r, c, s, e) for k, r, c, s, e in out]  # concentric: junction angles and lines kept
+    c8 = out[0][2]; r8 = 8.0 - D_PRIM
+    if pose_name == "Load" and SIZED:
+        sx, ky, rk, C, P1, T, th = nut_seat(pose, c8, r8)
+        sharp = drawn = ky + rk * th + math.dist(P1, T)
+    elif pose_name == "Load":
         K = (pose["string_x"], pose["kink_y"])
         T = min((tangent_from_point(K, c8, 8.0, True), tangent_from_point(K, c8, 8.0, False)), key=lambda q: q[1])
         d1 = (0.0, 1.0); d2 = ((T[0] - K[0]) / math.dist(K, T), (T[1] - K[1]) / math.dist(K, T))
@@ -91,16 +144,17 @@ def primary(pose_name):
         sharp = K[1] + math.dist(K, T)
         drawn = (K[1] - tcut) + rb * th + (math.dist(K, T) - tcut)
     else:  # brace: straight along y, tangent at the R8 hub's extreme x
-        T = (c8[0] + 8.0, c8[1]); segs += [("L", (T[0], 0.0), T)]
+        T = (c8[0] + r8, c8[1]); segs += [("L", (T[0], 0.0), T)]
         sharp = drawn = T[1]
-    wrap = arc_len(8.0, ang(c8, T), ang(c8, out[0][4]), True)
+    wrap = arc_len(r8, ang(c8, T), ang(c8, out[0][4]), True)
     for k, r, c, s, e in out[1:5]:
         wrap += math.dist(s, e) if k == "L" else arc_len(r, ang(c, s), ang(c, e), True)
     J = out[4][4]; c10 = out[5][2]
     # leave point on R10: tail tangent, throat at 12.0 from the post centre, tail 19.82 (solved by bisection on angle)
     post = to_b(POST_C, pose)
+    r10 = 10.0 - D_PRIM
     def f(a):
-        L = (c10[0] + 10 * math.cos(a), c10[1] + 10 * math.sin(a)); t = (-math.sin(a), math.cos(a))
+        L = (c10[0] + r10 * math.cos(a), c10[1] + r10 * math.sin(a)); t = (-math.sin(a), math.cos(a))
         Th = (L[0] + TAIL * t[0], L[1] + TAIL * t[1]); return math.dist(Th, post) - THROAT_POST, L, Th
     a0 = ang(c10, J); lo, hi = a0 + 1.2, a0 + 1.8  # the leave point lies 69-103 deg past the fixed point
     for _ in range(80):
@@ -108,7 +162,7 @@ def primary(pose_name):
         if f(lo)[0] * f(mid)[0] <= 0: hi = mid
         else: lo = mid
     _, Lv, Th = f(0.5 * (lo + hi))
-    r10 = arc_len(10.0, a0, ang(c10, Lv), True)
+    r10 = arc_len(r10, a0, ang(c10, Lv), True)
     legs = 2 * math.sqrt(THROAT_POST ** 2 - POST_R ** 2)
     eye = legs + POST_R * (math.pi + 2 * math.asin(POST_R / THROAT_POST))
     return dict(Lp_sharp=sharp + wrap, Lp_drawn=drawn + wrap, fixed_to_throat=r10 + TAIL, eye_loop=eye,
@@ -126,7 +180,7 @@ def cable(pose_name, knob, side):
     F = pick(tp(H), fang); S = pick(tp(knob), sang)
     t = math.dist(knob, S); w = R11 * abs((ang(A, F) - ang(A, S) + math.pi) % (2 * math.pi) - math.pi)
     lead = math.dist(F, H) - THROAT_H1
-    cam_eye = 2 * math.sqrt(THROAT_H1 ** 2 - 64) + 8 * (math.pi + 2 * math.asin(8 / THROAT_H1))
+    cam_eye = 2 * math.sqrt(THROAT_H1 ** 2 - R_H1 ** 2) + R_H1 * (math.pi + 2 * math.asin(R_H1 / THROAT_H1))
     knob_eye = 2 * math.sqrt(THROAT_KNOB ** 2 - KNOB_R ** 2) + KNOB_R * (math.pi + 2 * math.asin(KNOB_R / THROAT_KNOB))
     return dict(knobcentre_to_fixedpoint=t + w, knobcentre_to_cam_throat=t + w + lead, R11_wrap=w, lead=lead,
                 span_throat_to_R11=t - THROAT_KNOB, cam_eye_loop=cam_eye, knob_eye_loop=knob_eye, fixed_point=F, tangent=S)

@@ -12,6 +12,9 @@ from typing import Iterable
 
 import numpy as np
 
+# STR-MODEL note (coordinator 12-04, CAD-GND): PX2 is grounded on frame B (mate FrameB_X) and Preload now sits at
+# frame B like Load, so a Preload read of today's CAD needs no shift. This 5.24 mm offset applies only to the old Run 1
+# reads (Preload snapshots and handoff numbers taken before CAD-GND); the value is kept for them.
 P_TO_B_X_OFFSET = 5.24
 DEFAULT_NUT_ORIGIN_B = (-185.99, 17.0)
 SLOTMASTER_X_OFFSET = 235.887
