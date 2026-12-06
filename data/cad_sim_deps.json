@@ -1,0 +1,810 @@
+{
+ "about": "CAD-SYNC dependency registry: for every CAD part a simulation, sizing row or check of the twin uses, what reads it, which drift-read values come from it, what the cosmetic guard compares, and how to re-validate it after a change. Read by tools/cad_sync.py. 'recipe.kind': 'auto' = tools/cad_sync.py sim <part> re-runs it; 'none' = nothing in the twin depends on the part's shape or mass (a change is cosmetic by construction); 'needs a task' = no automatic re-validation: the printed to-do line goes to the coordinator. 'probes' = what the guard compares besides mass (cylinders: every bore, slot end and pivot of r >= 0.9 mm in the part frame; box: the part-frame bounding box; position: each instance's placement in the Load pose; dims: named SolidWorks dimensions). Parts no sim or check uses are listed in 'no_sim_use' (every part of the CAD must be in one of the two lists: tests/test_cad_sync.py).",
+ "version": 1,
+ "date": "2026-12-05",
+ "task": "CAD-SYNC",
+ "thresholds": {
+  "mass_rel": 0.01,
+  "mass_rel_note": "mass change above 1 % refuses a cosmetic update (spec CAD-SYNC mode 1 step 3)",
+  "len_tol_mm": 0.01,
+  "size_tol_mm": 0.001,
+  "tol_note": "drift's own tolerances (px2_twin/core/drift.py LEN_TOL positions, SIZE_TOL sizes); the guard imports them",
+  "com_report_mm": 0.05
+ },
+ "parts": {
+  "Tensioner": {
+   "group": "handle: secondary cable anchor plate",
+   "used_by": [
+    "TENS-ROOT2 3D FE (docs/tens_root/root_fe.py, root2.py, report2.json): root and wing at a 154 gr shot E40, rear stop, dry fire to the cam's EA limit",
+    "AS-SIZE Tensioner rows restated by TENS-ROOT2 section 7 (slot-end bearing, ligament shear-out, fatigue)",
+    "DRY-PAST dry-fire margins past the brace (scaled from TENS-ROOT2's per-kN stresses)",
+    "effort rows (px2_twin/effort/rows.json) and the twin's part map (static)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders"
+   ],
+   "material_expected": "7075-T6 (SN)",
+   "recipe": {
+    "kind": "auto",
+    "run": "tensioner_fe",
+    "how": "STEP copy of the part -> docs/tens_root/sync_fe.py: TENS-ROOT2's FE (same load and support model, same knob positions (b), C, 2 mm down the leg, L; brace and rear-stop directions) on the drawn part, L0 -> L1 -> L2 with balls at the peaks, convergence < 5 %; margins vs 7075-T6 yield 503 MPa at TENS-ROOT2's loads; PASS = every margin >= 1.0 and converged",
+    "also": "AS-SIZE slot-end bearing and shear-out are unchanged while the slot (cylinders) is unchanged: checked by the cylinder probe"
+   }
+  },
+  "CableKnob": {
+   "group": "handle: secondary cable post",
+   "used_by": [
+    "AS-SIZE-FE knob lip FE (docs/as_size_fe/)",
+    "drift post_pos / post_neg / asb_post_pos / asb_post_neg / asb_post_loop (anchor positions)",
+    "BAL-04 / STR-03 secondary cable geometry (knob at (b))"
+   ],
+   "drift_keys": [
+    "post_pos",
+    "post_neg",
+    "asb_post_pos",
+    "asb_post_neg",
+    "asb_post_loop"
+   ],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run AS-SIZE-FE's CableKnob lip FE (docs/as_size_fe/) on the new geometry and re-read the anchor positions for drift"
+   }
+  },
+  "M6x16 Countersunk": {
+   "group": "handle: knob screw",
+   "used_by": [
+    "AS-SIZE-FE hand check of the M6 countersunk 10.9 (docs/as_size_fe/hand_xcheck.json)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run AS-SIZE-FE's M6 hand check with the new screw"
+   }
+  },
+  "LeftCam": {
+   "group": "cam (left; MirrorLeftCam is its mirror)",
+   "also": [
+    "MirrorLeftCam"
+   ],
+   "used_by": [
+    "shot_dynamics / shot_energy cam mass, inertia and CoM (TWIN-1C: data/cad_exports/2026-12-04_TWIN-1C_cam/cam_mass_properties.json, read by px2_twin.twin.build p2_pick)",
+    "cam FE rows: AS-SIZE post and H1 boss (docs/as_size/), CAD-A R0.2 FE, DRY-PAST margins",
+    "the twin's part map cam fit (bore and post-hole centres, data/cad_exports/2026-12-04_TWIN-13_raw/twin13_cams_allfaces.json)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders"
+   ],
+   "material_expected": "7075-T6 (SN)",
+   "recipe": {
+    "kind": "auto",
+    "run": "cam_mass",
+    "how": "compare the CAD mass and CoM with TWIN-1C's cam_mass_properties.json (mass 1 %, CoM 0.05 mm); a mismatch or a moved bore/post (cylinder probe) -> needs a task: TWIN-1C mass read, the cam FE rows (AS-SIZE / CAD-A), the part map's cam face export (TWIN-13 step 3)"
+   }
+  },
+  "6X25": {
+   "group": "cam axle dowel (Mirror6X25 is its mirror)",
+   "also": [
+    "Mirror6X25"
+   ],
+   "used_by": [
+    "mesh_pipeline frame check (axle reference)",
+    "axle load rows (TWIN-1C / DRY-PAST axle force)",
+    "tip assembly mass (shot_energy moving_masses_v1.json)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-check the axle rows (bending, bearing) and the frame reference"
+   }
+  },
+  "LimbClamp": {
+   "group": "limb tip clamp (MirrorLimbClamp, MirrorLimbClamp1, ExtLimbClamp, MirrorExtLimbClamp: same function; the 'Lower' configurations are read as LimbClamp@Lower)",
+   "also": [
+    "MirrorLimbClamp",
+    "ExtLimbClamp",
+    "MirrorExtLimbClamp",
+    "MirrorLimbClamp1"
+   ],
+   "used_by": [
+    "AS-SIZE-FE LimbClamp FE (CAD-B STEP; docs/as_size_fe/)",
+    "STR-08 clamp exit edges R1.5 and tip end stop",
+    "TIP-PIN cross pin",
+    "tip assembly mass (shot_energy, 63 g per side assumed) and the twin's tip-grip extent (shot_energy/masses.py CAD_TIP_GRIP_PREFIXES)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "box"
+   ],
+   "box_axes": "xyz",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run AS-SIZE-FE's LimbClamp FE on the new STEP and STR-08's exit-edge check; tip assembly mass check (auto: tip_mass)"
+   }
+  },
+  "LimbClampSpacer": {
+   "group": "limb tip clamp spacer (MirrorLimbClampSpacer is its mirror)",
+   "also": [
+    "MirrorLimbClampSpacer"
+   ],
+   "used_by": [
+    "clamp stack spacing 5.10 (AS-SIZE-FE clamp FE geometry, CAD-GAB2B M4x14 stack)",
+    "tip assembly mass (shot_energy moving_masses_v1.json tip_assembly_total, 63 g per side, assumed)",
+    "effort rows (px2_twin/effort/rows.json part LimbClampSpacer)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "box"
+   ],
+   "box_axes": "xyz",
+   "recipe": {
+    "kind": "auto",
+    "run": "tip_mass",
+    "how": "sum the CAD masses of the A. Cam / MirrorA. Cam parts (cam, clamps, spacers, axle, hardware) and compare with the twin's tip_assembly_total (moving_masses_v1.json, 63 g per side, assumed); the box probe checks the 5.10 spacing",
+    "todo_on_material": "the spacer sits in the M4 clamp stack (two M4x14 through its 5.1 thickness, about 62 mm2 of face per screw): its material carries the screw preload, and no model checks it. With a printed PLA spacer (strength 50 MPa, assumed, CAD-GAB2) a usual M4 8.8 preload of about 3.7 kN (assumed) presses it at about 60 MPa: check the preload the clamp keeps once the PLA creeps, or the torque it allows"
+   }
+  },
+  "25mm Limb": {
+   "group": "limbs (25mm Limb Preload is the Preload configuration's part; the guard reads Load)",
+   "also": [
+    "25mm Limb Preload"
+   ],
+   "used_by": [
+    "limb model width / thickness / material card (drift limb_width, limb_thickness, limb_E, limb_density, pack_limb_width, asb_limb_material)",
+    "STR-03 / STR-08 limb strain (the twin's elastica, not CAD-read)",
+    "TIP-PIN hole"
+   ],
+   "drift_keys": [
+    "limb_width",
+    "limb_thickness",
+    "limb_E",
+    "limb_density",
+    "asb_limb_material",
+    "pack_limb_width",
+    "pack_limb_material",
+    "pack_limb_density",
+    "limbs_pos",
+    "limbs_neg"
+   ],
+   "probes": [
+    "box",
+    "cylinders"
+   ],
+   "box_axes": "yz",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-read the limb section and card for drift; a section change re-runs STR-03 / STR-08 strain"
+   }
+  },
+  "FrontLimbHolder": {
+   "group": "limb root (RearLimbHolder, TopCylLimbRetainer, BottomCylLimbRetainer, LimbCushion: same function)",
+   "also": [
+    "RearLimbHolder",
+    "TopCylLimbRetainer",
+    "BottomCylLimbRetainer",
+    "LimbCushion"
+   ],
+   "used_by": [
+    "STR-08 retainer crown R40 contact and root strain (docs/strings/clamp_edge.md)",
+    "the 0.85 mm root squeeze (DESIGN_LOCK 2)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "box",
+    "position"
+   ],
+   "box_axes": "xyz",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run STR-08's crown contact and root strain on the new geometry"
+   }
+  },
+  "PlateSliderV3": {
+   "group": "carriage plates / hooks (PlateSliderV3_M is its mirror, 'Slider M')",
+   "also": [
+    "PlateSliderV3_M"
+   ],
+   "used_by": [
+    "CAR-W carriage head / tooth, spacer joint (docs/carriage/CAR-W/)",
+    "STR-SEAT string seats",
+    "carriage_statics hook and pin geometry",
+    "drift asb_carriage_plate_band(_mirror), asb_carriage_plate_t, pack_carriage_plate_band(_mirror), carriage_plate_origin_y, string_seat_axis, string_seat_handoff_C"
+   ],
+   "drift_keys": [
+    "asb_carriage_plate_band",
+    "asb_carriage_plate_band_mirror",
+    "asb_carriage_plate_t",
+    "pack_carriage_plate_band",
+    "pack_carriage_plate_band_mirror",
+    "carriage_plate_origin_y",
+    "string_seat_axis",
+    "string_seat_handoff_C"
+   ],
+   "probes": [
+    "cylinders",
+    "box",
+    "position"
+   ],
+   "box_axes": "y",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run CAR-W's plate checks (docs/carriage/CAR-W/) and STR-SEAT's seat geometry on the new plates; re-read the plate band for drift"
+   }
+  },
+  "SliderSpacer": {
+   "group": "carriage head spacer",
+   "used_by": [
+    "CAR-W head-spacer-head joint (spacer_joint.py, spacer_joint_metrics.json)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "box"
+   ],
+   "box_axes": "y",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run CAR-W's spacer joint (docs/carriage/CAR-W/spacer_joint.py) with the new outline"
+   }
+  },
+  "M2.5x16": {
+   "group": "carriage head screw",
+   "used_by": [
+    "CAR-W joint preload (M2.5x16 ISO 4762 12.9)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run CAR-W's spacer joint with the new screw"
+   }
+  },
+  "4.3x0 Oblong Slider": {
+   "group": "carriage sliders, iglidur W300 (2x2, 2x2 in its RearPin_D5 configuration, 2x1, 2x1 Trimmed and mirrors: same function)",
+   "also": [
+    "2x2 Oblong Slider",
+    "2x1 Oblong Slider",
+    "2x1 Oblong Slider Trimmed",
+    "Mirror2x1 Oblong Slider Trimmed"
+   ],
+   "used_by": [
+    "SLIDE-CHK flank pressure and pv (px2_twin/sims/slider_beam/per_slider.py: flats 3.0, across flats 6.1 / 4.1, bores)",
+    "drift pack_slider_across_flats, pack_slider_y, asb_slider_y(_mirror), asb_out_bore_outer_y, asb_mid_bore_inner_y"
+   ],
+   "drift_keys": [
+    "pack_slider_across_flats",
+    "pack_slider_y",
+    "asb_slider_y",
+    "asb_slider_y_mirror",
+    "asb_out_bore_outer_y",
+    "asb_mid_bore_inner_y"
+   ],
+   "probes": [
+    "cylinders",
+    "box",
+    "position"
+   ],
+   "box_axes": "y",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run SLIDE-CHK (slider_beam.per_slider) with the new flats / bores; re-read the slider extents for drift"
+   }
+  },
+  "IgliCoating": {
+   "group": "iglidur W300 liner of the slotted plates",
+   "used_by": [
+    "drift carriage_gap / carriage_gap_mirror (its y range either side)",
+    "twin part map (static)"
+   ],
+   "drift_keys": [
+    "carriage_gap",
+    "carriage_gap_mirror"
+   ],
+   "probes": [
+    "box",
+    "position"
+   ],
+   "box_axes": "y",
+   "recipe": {
+    "kind": "none",
+    "why": "a liner with no load model (spec CAD-SYNC; CAD-GAB2: SLIDE-CHK reads the sliders and slot widths, not the coating). Its only sim input is the y range drift reads (carriage_gap), which the box and position probes check."
+   }
+  },
+  "SliderBody_MidPlateV2": {
+   "group": "slotted body plates ('MidPlate'; MirrorSliderBody_MidPlateV2, SliderBody_OutPlateV2, MirrorSliderBody_OutPlateV2, SliderBody_MidPlate2: same function; SliderBody_SlotMaster drives their slots)",
+   "also": [
+    "MirrorSliderBody_MidPlateV2",
+    "SliderBody_OutPlateV2",
+    "MirrorSliderBody_OutPlateV2",
+    "SliderBody_MidPlate2"
+   ],
+   "used_by": [
+    "stow_kinematics pin paths (rear and front slots, front curve)",
+    "slider_beam / SLIDE-CHK slot widths 6.2 / 4.2",
+    "TWIN-12 slotted body plate hand rows",
+    "drift slots:*, rear_slot_z, slot_width, rear_slot_rear_end_x, front_slot_*, front_curve_*, mid_inner_y, mid_outer_y, out_inner_y, out_outer_y, plates_top_z, body_plates_y(_mirror)"
+   ],
+   "drift_keys": [
+    "slots:SliderBody_MidPlateV2-1",
+    "slots:SliderBody_OutPlateV2-1",
+    "slots:MirrorSliderBody_MidPlateV2-2",
+    "slots:MirrorSliderBody_OutPlateV2-2",
+    "rear_slot_z",
+    "slot_width",
+    "rear_slot_rear_end_x",
+    "front_slot_z",
+    "front_slot_width",
+    "front_curve_centre",
+    "front_curve_R_in",
+    "front_curve_R_out",
+    "front_curve_R",
+    "mid_inner_y",
+    "mid_outer_y",
+    "out_inner_y",
+    "out_outer_y",
+    "plates_top_z",
+    "body_plates_y",
+    "body_plates_y_mirror"
+   ],
+   "probes": [
+    "cylinders",
+    "box",
+    "position"
+   ],
+   "box_axes": "yz",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-read the slots and plate levels for drift; a moved slot re-runs stow_kinematics, SLIDE-CHK and the plate hand rows"
+   }
+  },
+  "SliderBody_SlotMaster": {
+   "group": "master sketch part of the slotted plates (pin paths)",
+   "used_by": [
+    "drift rear_stop_x, asb_rear_path_z, asb_rear_stop_x_slot, asb_rear_stop_x_local (PinPaths sketches)",
+    "stow_kinematics rear stop"
+   ],
+   "drift_keys": [
+    "rear_stop_x",
+    "asb_rear_path_z",
+    "asb_rear_stop_x_slot",
+    "asb_rear_stop_x_local"
+   ],
+   "probes": [],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-read the pin paths for drift; a moved path or stop re-runs stow_kinematics and the rear-stop rows"
+   },
+   "note": "not a component of PX2: a master part whose sketches drive the slotted plates; the guard sees its changes through the plates (their slots: cylinder probe of SliderBody_MidPlateV2 and its siblings)"
+  },
+  "PlateArm": {
+   "group": "lever plates (PlateArm_ M is its mirror)",
+   "also": [
+    "PlateArm_ M"
+   ],
+   "used_by": [
+    "draw_force / stow_kinematics crank R (drift crank_R D6@Sketch1@PlateArm, cad00_crank_R)",
+    "lever pivot and reach (drift lever_pivot, lever_reach*, lever_tip_x, lever_top_z_front, crank_bore_d, asb_lever_reach)",
+    "TWIN-12 lever plate hand rows"
+   ],
+   "drift_keys": [
+    "crank_R",
+    "cad00_crank_R",
+    "lever_pivot",
+    "cad00_lever_pivot",
+    "lever_reach",
+    "lever_reach_tip",
+    "lever_reach_tip_mirror",
+    "lever_tip_x",
+    "lever_top_z_front",
+    "crank_bore_d",
+    "asb_lever_reach",
+    "crank_margin_cad"
+   ],
+   "probes": [
+    "cylinders",
+    "box",
+    "position",
+    "dims"
+   ],
+   "box_axes": "xz",
+   "dims": [
+    "D6@Sketch1"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-read crank R and the lever outline for drift; a change re-runs draw_force (hand force) and TWIN-12's lever rows"
+   }
+  },
+  "ArmSpacer": {
+   "group": "lever grip",
+   "used_by": [
+    "hand force arm (drift grip_armspacer_R, grip_armspacer_range; DESIGN_LOCK 2 hand force at the ArmSpacer grip)"
+   ],
+   "drift_keys": [
+    "grip_armspacer_R",
+    "grip_armspacer_range"
+   ],
+   "probes": [
+    "cylinders",
+    "box",
+    "position"
+   ],
+   "box_axes": "xz",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-read the grip radius for drift; a change re-runs draw_force's hand force (120 N limit)"
+   }
+  },
+  "PlateMidarmV2": {
+   "group": "midarm (PlateMidarmV2_M is its mirror)",
+   "also": [
+    "PlateMidarmV2_M"
+   ],
+   "used_by": [
+    "stow_kinematics midarm L (drift midarm_L D14@Sketch1@PlateMidarmV2, cad00_midarm_L)",
+    "drift midarm_attach_offset(_neg), midarm_rear_bore_d, midarm_pos_band, midarm_neg_band, asb_midarm_levels",
+    "TWIN-12 midarm shank row",
+    "CAD-GAB2C trigger pocket clearance"
+   ],
+   "drift_keys": [
+    "midarm_L",
+    "cad00_midarm_L",
+    "midarm_attach_offset",
+    "midarm_attach_offset_neg",
+    "midarm_rear_bore_d",
+    "midarm_pos_band",
+    "midarm_neg_band",
+    "asb_midarm_levels"
+   ],
+   "probes": [
+    "cylinders",
+    "box",
+    "position",
+    "dims"
+   ],
+   "box_axes": "y",
+   "dims": [
+    "D14@Sketch1"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-read midarm L and bores for drift; a change re-runs stow_kinematics and TWIN-12's midarm row"
+   }
+  },
+  "3x27 Dowel": {
+   "group": "crank pin",
+   "used_by": [
+    "TWIN-12 crank pin bending row (hardened ISO 8734)",
+    "drift crank_pin_d, cad00_crank_pin_stow"
+   ],
+   "drift_keys": [
+    "crank_pin_d",
+    "cad00_crank_pin_stow"
+   ],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run TWIN-12's crank pin row"
+   }
+  },
+  "3x33 Dowel": {
+   "group": "front carriage pin and lever pivot pin",
+   "used_by": [
+    "carriage_statics pins, TWIN-12 lever pivot pin row",
+    "drift front_pin_d, cad00_front_pin_stow, pin_spacing, carriage_dx"
+   ],
+   "drift_keys": [
+    "front_pin_d",
+    "cad00_front_pin_stow",
+    "pin_spacing",
+    "carriage_dx",
+    "front_curve_R_pin",
+    "front_curve_arc"
+   ],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run the pin rows (carriage_statics, TWIN-12)"
+   }
+  },
+  "5x33 Dowel": {
+   "group": "rear carriage pin (D5, CAD-C)",
+   "used_by": [
+    "TRIG-22 / CAD-C rear pin bending, slider_beam rear-pin rows",
+    "drift rear_pin_d, cad00_rear_pin_stow"
+   ],
+   "drift_keys": [
+    "rear_pin_d",
+    "cad00_rear_pin_stow",
+    "stow_x_saved"
+   ],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run slider_beam's rear-pin rows"
+   }
+  },
+  "3x7.5 Dowel": {
+   "group": "nut closer rods",
+   "used_by": [
+    "drift closer_rod_present, closer_rod_C",
+    "latch closing (TRIG-CHK2)"
+   ],
+   "drift_keys": [
+    "closer_rod_present",
+    "closer_rod_C"
+   ],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-check nut closing (TRIG-CHK2's closer geometry)"
+   }
+  },
+  "NutV2": {
+   "group": "trigger nut, FROZEN (DESIGN_LOCK 3: ordered from PCBWay, SHA-256 9614f194...)",
+   "used_by": [
+    "latch_contact (TRIG-FIX / TRIG-NUT spec)",
+    "drift nut_pivot, asb_nut_pivot, nut_thickness, bolt_groove_width, nut_material, pack_nut_material"
+   ],
+   "drift_keys": [
+    "nut_pivot",
+    "asb_nut_pivot",
+    "nut_thickness",
+    "bolt_groove_width",
+    "nut_material",
+    "pack_nut_material"
+   ],
+   "probes": [
+    "cylinders",
+    "box",
+    "position"
+   ],
+   "box_axes": "y",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "the nut is frozen: any change to NutV2 needs Gabriel (a new paid order), never a cosmetic update"
+   }
+  },
+  "Sear": {
+   "group": "sear (SearRoller, SearRollerAxle, SearNeedle: its roller)",
+   "also": [
+    "SearRoller",
+    "SearRollerAxle",
+    "SearNeedle"
+   ],
+   "used_by": [
+    "latch_contact sear profile (TRIG-FIX spec) and TRIG-CHK1 contact stress",
+    "drift sear_pivot, sear_material, pack_sear_material"
+   ],
+   "drift_keys": [
+    "sear_pivot",
+    "sear_material",
+    "pack_sear_material"
+   ],
+   "probes": [
+    "cylinders",
+    "box",
+    "position"
+   ],
+   "box_axes": "y",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run TRIG-CHK1's latch checks at 517 / 600 N with the new sear"
+   }
+  },
+  "TriggerLeft": {
+   "group": "trigger halves (TriggerRight, TriggerReleaseBlock, TriggerBlockDowel: the trigger)",
+   "also": [
+    "TriggerRight",
+    "TriggerReleaseBlock",
+    "TriggerBlockDowel"
+   ],
+   "used_by": [
+    "latch_contact trigger pull (TRIG-FIX profile)",
+    "TRIG-CHK1 finger groove window",
+    "SAFE-NEW safety tooth and keyhole",
+    "drift trigger_pivot, trigger_blade_R_range",
+    "the twin's part map (trigger, static: 1.566 mm residual)"
+   ],
+   "drift_keys": [
+    "trigger_pivot",
+    "trigger_blade_R_range"
+   ],
+   "probes": [
+    "cylinders",
+    "box",
+    "position"
+   ],
+   "box_axes": "xz",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run TRIG-CHK1's trigger pull and SAFE-NEW's safety checks on the new trigger"
+   }
+  },
+  "TriggerPivotPin": {
+   "group": "latch pivot pins",
+   "used_by": [
+    "latch pivots (TRIG-FIX), TWIN-12 trigger plates and pivot pin rows"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run the pivot pin rows"
+   }
+  },
+  "SafetyBolt": {
+   "group": "manual safety (SafetyDetentWire)",
+   "also": [
+    "SafetyDetentWire"
+   ],
+   "used_by": [
+    "SAFE-NEW safety and interlock angles (CAD-SAFE)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "box",
+    "position"
+   ],
+   "box_axes": "xyz",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run SAFE-NEW's safety and interlock checks"
+   }
+  },
+  "BoltGuide": {
+   "group": "bolt guide",
+   "used_by": [
+    "bolt sim / BAL-05 wall cut below the string line (string clearance at brace)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "box",
+    "position"
+   ],
+   "box_axes": "yz",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run the bolt guide string-clearance check (BAL-05 / BOLT-G)"
+   }
+  },
+  "HandleSwivel": {
+   "group": "front handle swivel",
+   "used_by": [
+    "TWIN-UI4-C swivel clearance check (px2_twin/web/3d/checks/swivel_clearance.py, on the mesh set)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "box",
+    "position"
+   ],
+   "box_axes": "xyz",
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run px2_twin/web/3d/checks/swivel_clearance.py on the new mesh set"
+   }
+  },
+  "TriggerSpring": {
+   "group": "trigger hardware (TRIG-HW): springs, stops, plunger, detent (SearSpring, StopPin2x24, EccentricBush, SafetyStopBolt, TriggerPlunger, DetentWire: same check)",
+   "also": [
+    "SearSpring",
+    "StopPin2x24",
+    "EccentricBush",
+    "SafetyStopBolt",
+    "TriggerPlunger",
+    "DetentWire"
+   ],
+   "used_by": [
+    "TRIG-HW latch with stops and springs (docs/trigger_hw/hw_twin.json: sear stop 2.03 deg, nut stop 51.6 deg, trigger spring 150.3/158.7 N mm, sear spring 28.1 N mm; break, groove pull 15.6-29.0 N, capture and release at 517/600 N)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-run TRIG-HW's latch twin (docs/trigger_hw/) with the new stop positions / spring geometry"
+   }
+  },
+  "3x10 Dowel": {
+   "group": "limb tip cross pin (TIP-PIN) and the limb clamp screws (M4x14, CAD-GAB2B)",
+   "also": [
+    "M4x14"
+   ],
+   "used_by": [
+    "TIP-PIN tip cross pin (3x10 ISO 8734) in the LimbClamp walls",
+    "CAD-GAB2B clamp stack and thread engagement of the M4x14 screws (3.0 + 5.10 + 2.0 = 10.1)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "cylinders",
+    "position"
+   ],
+   "recipe": {
+    "kind": "needs a task",
+    "todo": "re-check TIP-PIN's pin and CAD-GAB2B's screw engagement with the new hardware"
+   }
+  }
+ },
+ "no_sim_use": {
+  "about": "CAD parts no sim, sizing row or check reads (fasteners other than those above, handles, risers, spacers, detents, stop pins, strings drawn from the sims). A change to them is cosmetic for the twin; the guard still prints their mass change. Filled from the CAD read of 2026-12-05 (tools/cad_sync.py registry --missing lists any part of a newer read that is in neither list).",
+  "parts": [
+   "BoltSpring",
+   "FrontLock",
+   "FrontSpacer",
+   "HandleLeft",
+   "HandleMiddle",
+   "HandleRight",
+   "HandleStock",
+   "LoadCableM_ext",
+   "LoadCableP_ext",
+   "LoadPrimaryString_ext",
+   "M3 4mm Thick Spacer",
+   "M3 Nut",
+   "M3 Washer",
+   "M3x16",
+   "M3x25",
+   "M3x4",
+   "M3x6",
+   "M3x8",
+   "M3x8 Countersunk",
+   "M4 Nut",
+   "M4 Washer",
+   "M4x12 Countersunk",
+   "M4x18",
+   "M4x30",
+   "M4x8",
+   "M5 4mm Thick Spacer",
+   "M5x50",
+   "M6 Nut",
+   "M6 Washer",
+   "M6x16",
+   "MirrorM3x8 Countersunk",
+   "MirrorM4 Nut",
+   "MirrorM4 Washer",
+   "RiserClamp",
+   "RiserLeft",
+   "RiserRight",
+   "TopHandle"
+  ],
+  "notes": {
+   "LoadCableM_ext, LoadCableP_ext, LoadPrimaryString_ext": "CAD-STR's string and cable parts are drawn FROM the sims (string_paths.py numbers); the twin draws its strings from the sims, so they are outputs, not inputs",
+   "FrontSpacer, FrontLock": "TWIN-12: still grey in the effort view (no model)",
+   "HandleStock": "excluded from the BOM (CAD-03)",
+   "fasteners": "standard hardware with no sizing row (the sized ones, M6x16 Countersunk, M2.5x16, M4x14, are in 'parts')"
+  }
+ }
+}

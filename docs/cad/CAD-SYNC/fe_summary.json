@@ -1,0 +1,774 @@
+{
+ "about": "CAD-SYNC: the Tensioner FE runs behind the handoff, summarised into docs/cad/CAD-SYNC/fe_summary.json.",
+ "label": "simulated (linear FE, TET10; E, nu and yields assumed as TENS-ROOT2)",
+ "pipeline_check_L0": {
+  "c brace|root": {
+   "tens_root2_L0": 213.6,
+   "step_pipeline_L0": 218.4,
+   "diff_pct": 2.2,
+   "at_tens_root2": [
+    -218.27,
+    11.2,
+    18.47
+   ],
+   "at_pipeline": [
+    -218.15,
+    11.36,
+    18.47
+   ]
+  },
+  "c brace|wing": {
+   "tens_root2_L0": 241.2,
+   "step_pipeline_L0": 240.2,
+   "diff_pct": -0.4,
+   "at_tens_root2": [
+    -203.63,
+    39.76,
+    18.0
+   ],
+   "at_pipeline": [
+    -203.68,
+    39.71,
+    18.0
+   ]
+  },
+  "c rear stop|root": {
+   "tens_root2_L0": 287.6,
+   "step_pipeline_L0": 294.1,
+   "diff_pct": 2.3,
+   "at_tens_root2": [
+    -201.12,
+    12.46,
+    18.18
+   ],
+   "at_pipeline": [
+    -201.12,
+    12.46,
+    18.18
+   ]
+  },
+  "c rear stop|wing": {
+   "tens_root2_L0": 219.0,
+   "step_pipeline_L0": 217.1,
+   "diff_pct": -0.9,
+   "at_tens_root2": [
+    -203.12,
+    40.2,
+    18.0
+   ],
+   "at_pipeline": [
+    -203.18,
+    40.16,
+    18.0
+   ]
+  }
+ },
+ "n_tet_L0": {
+  "tens_root2": 59884,
+  "step_pipeline": 67284
+ },
+ "A3": {
+  "levels": [
+   {
+    "level": 0,
+    "n_tet": 56224,
+    "secs": 455.2,
+    "peak_mem_GB": 1.23
+   },
+   {
+    "level": 1,
+    "n_tet": 97840,
+    "secs": 1017.7,
+    "peak_mem_GB": 2.02
+   },
+   {
+    "level": 2,
+    "n_tet": 141315,
+    "secs": 2292.8,
+    "peak_mem_GB": 2.84
+   }
+  ],
+  "rows": [
+   {
+    "case": "b brace",
+    "part": "root",
+    "per_kN": 157.6,
+    "at": [
+     -218.86,
+     10.55,
+     17.9
+    ],
+    "change_pct": 1.0,
+    "load_N": 1708.4,
+    "MPa": 269.0,
+    "margin_7075": 1.87,
+    "margin_6061": 1.03,
+    "tens_root2": 2.16,
+    "dry_fire_MPa": 268.0,
+    "dry_fire_margin_7075": 1.88,
+    "largest_EA_kN_7075": 744.0,
+    "vs_tens_root2_pct": 15.5,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "b brace",
+    "part": "wing",
+    "per_kN": 178.2,
+    "at": [
+     -188.21,
+     34.18,
+     18.0
+    ],
+    "change_pct": -0.9,
+    "load_N": 1708.4,
+    "MPa": 304.0,
+    "margin_7075": 1.65,
+    "margin_6061": 0.91,
+    "tens_root2": 1.56,
+    "dry_fire_MPa": 303.0,
+    "dry_fire_margin_7075": 1.66,
+    "largest_EA_kN_7075": 589.0,
+    "vs_tens_root2_pct": -5.5,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "b rear stop",
+    "part": "root",
+    "per_kN": 233.3,
+    "at": [
+     -217.39,
+     12.75,
+     17.86
+    ],
+    "change_pct": 0.1,
+    "load_N": 753.3,
+    "MPa": 176.0,
+    "margin_7075": 2.86,
+    "margin_6061": 1.57,
+    "tens_root2": 3.06,
+    "vs_tens_root2_pct": 7.0,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "b rear stop",
+    "part": "wing",
+    "per_kN": 185.4,
+    "at": [
+     -214.47,
+     21.0,
+     18.0
+    ],
+    "change_pct": 3.3,
+    "load_N": 753.3,
+    "MPa": 140.0,
+    "margin_7075": 3.6,
+    "margin_6061": 1.98,
+    "tens_root2": 3.76,
+    "vs_tens_root2_pct": 4.4,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c brace",
+    "part": "root",
+    "per_kN": 234.5,
+    "at": [
+     -217.39,
+     12.75,
+     17.86
+    ],
+    "change_pct": 0.8,
+    "load_N": 1829.8,
+    "MPa": 429.0,
+    "margin_7075": 1.17,
+    "margin_6061": 0.64,
+    "tens_root2": 1.3,
+    "dry_fire_MPa": 399.0,
+    "dry_fire_margin_7075": 1.26,
+    "largest_EA_kN_7075": 378.0,
+    "vs_tens_root2_pct": 11.1,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c brace",
+    "part": "wing",
+    "per_kN": 230.3,
+    "at": [
+     -203.62,
+     39.77,
+     17.0
+    ],
+    "change_pct": -0.3,
+    "load_N": 1829.8,
+    "MPa": 421.0,
+    "margin_7075": 1.19,
+    "margin_6061": 0.65,
+    "tens_root2": 1.14,
+    "dry_fire_MPa": 391.0,
+    "dry_fire_margin_7075": 1.28,
+    "largest_EA_kN_7075": 387.0,
+    "vs_tens_root2_pct": -4.2,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c rear stop",
+    "part": "root",
+    "per_kN": 319.5,
+    "at": [
+     -217.39,
+     12.75,
+     17.86
+    ],
+    "change_pct": -0.0,
+    "load_N": 804.8,
+    "MPa": 257.0,
+    "margin_7075": 1.96,
+    "margin_6061": 1.07,
+    "tens_root2": 2.16,
+    "vs_tens_root2_pct": 10.2,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c rear stop",
+    "part": "wing",
+    "per_kN": 249.1,
+    "at": [
+     -214.47,
+     21.0,
+     18.0
+    ],
+    "change_pct": 4.0,
+    "load_N": 804.8,
+    "MPa": 200.0,
+    "margin_7075": 2.51,
+    "margin_6061": 1.38,
+    "tens_root2": 2.88,
+    "vs_tens_root2_pct": 14.7,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c leg2 brace",
+    "part": "root",
+    "per_kN": 249.1,
+    "at": [
+     -214.62,
+     20.67,
+     18.04
+    ],
+    "change_pct": 2.1,
+    "load_N": 1829.8,
+    "MPa": 456.0,
+    "margin_7075": 1.1,
+    "margin_6061": 0.61,
+    "tens_root2": 1.21,
+    "dry_fire_MPa": 423.0,
+    "dry_fire_margin_7075": 1.19,
+    "largest_EA_kN_7075": 349.0,
+    "vs_tens_root2_pct": 10.0,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c leg2 brace",
+    "part": "wing",
+    "per_kN": 243.4,
+    "at": [
+     -203.81,
+     39.55,
+     17.0
+    ],
+    "change_pct": 1.1,
+    "load_N": 1829.8,
+    "MPa": 445.0,
+    "margin_7075": 1.13,
+    "margin_6061": 0.62,
+    "tens_root2": 1.13,
+    "dry_fire_MPa": 414.0,
+    "dry_fire_margin_7075": 1.22,
+    "largest_EA_kN_7075": 360.0,
+    "vs_tens_root2_pct": 0.0,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c leg2 rear stop",
+    "part": "root",
+    "per_kN": 285.9,
+    "at": [
+     -217.39,
+     12.75,
+     17.86
+    ],
+    "change_pct": 1.2,
+    "load_N": 804.8,
+    "MPa": 230.0,
+    "margin_7075": 2.19,
+    "margin_6061": 1.2,
+    "tens_root2": 2.4,
+    "vs_tens_root2_pct": 9.6,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c leg2 rear stop",
+    "part": "wing",
+    "per_kN": 222.0,
+    "at": [
+     -214.47,
+     21.0,
+     18.0
+    ],
+    "change_pct": 3.2,
+    "load_N": 804.8,
+    "MPa": 179.0,
+    "margin_7075": 2.82,
+    "margin_6061": 1.54,
+    "tens_root2": 3.34,
+    "vs_tens_root2_pct": 18.4,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c L brace",
+    "part": "root",
+    "per_kN": 245.6,
+    "at": [
+     -217.39,
+     12.75,
+     17.86
+    ],
+    "change_pct": 0.7,
+    "load_N": 1829.8,
+    "MPa": 449.0,
+    "margin_7075": 1.12,
+    "margin_6061": 0.61,
+    "tens_root2": 1.25,
+    "dry_fire_MPa": 417.0,
+    "dry_fire_margin_7075": 1.2,
+    "largest_EA_kN_7075": 356.0,
+    "vs_tens_root2_pct": 11.6,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c L brace",
+    "part": "wing",
+    "per_kN": 216.2,
+    "at": [
+     -214.47,
+     21.0,
+     18.0
+    ],
+    "change_pct": 1.7,
+    "load_N": 1829.8,
+    "MPa": 396.0,
+    "margin_7075": 1.27,
+    "margin_6061": 0.7,
+    "tens_root2": 1.5,
+    "dry_fire_MPa": 368.0,
+    "dry_fire_margin_7075": 1.37,
+    "largest_EA_kN_7075": 423.0,
+    "vs_tens_root2_pct": 18.1,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c L rear stop",
+    "part": "root",
+    "per_kN": 297.2,
+    "at": [
+     -218.42,
+     10.56,
+     17.9
+    ],
+    "change_pct": 2.5,
+    "load_N": 804.8,
+    "MPa": 239.0,
+    "margin_7075": 2.1,
+    "margin_6061": 1.15,
+    "tens_root2": 2.42,
+    "vs_tens_root2_pct": 15.2,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c L rear stop",
+    "part": "wing",
+    "per_kN": 186.7,
+    "at": [
+     -214.47,
+     21.0,
+     18.0
+    ],
+    "change_pct": 0.4,
+    "load_N": 804.8,
+    "MPa": 150.0,
+    "margin_7075": 3.35,
+    "margin_6061": 1.84,
+    "tens_root2": 3.73,
+    "vs_tens_root2_pct": 11.3,
+    "converged": true,
+    "pass": true
+   }
+  ]
+ },
+ "Tensioner_2026-12-05_sim": {
+  "levels": [
+   {
+    "level": 0,
+    "n_tet": 54887,
+    "secs": 874.1,
+    "peak_mem_GB": 1.2
+   },
+   {
+    "level": 1,
+    "n_tet": 100707,
+    "secs": 1415.2,
+    "peak_mem_GB": 2.07
+   },
+   {
+    "level": 2,
+    "n_tet": 150057,
+    "secs": 2503.5,
+    "peak_mem_GB": 3.01
+   }
+  ],
+  "rows": [
+   {
+    "case": "b brace",
+    "part": "root",
+    "per_kN": 221.1,
+    "at": [
+     -217.67,
+     10.5,
+     17.99
+    ],
+    "change_pct": 32.0,
+    "load_N": 1708.4,
+    "MPa": 378.0,
+    "margin_7075": 1.33,
+    "margin_6061": 0.73,
+    "tens_root2": 2.16,
+    "dry_fire_MPa": 376.0,
+    "dry_fire_margin_7075": 1.34,
+    "largest_EA_kN_7075": 416.0,
+    "vs_tens_root2_pct": 62.4,
+    "converged": false,
+    "pass": true
+   },
+   {
+    "case": "b brace",
+    "part": "wing",
+    "per_kN": 176.9,
+    "at": [
+     -188.22,
+     34.17,
+     18.0
+    ],
+    "change_pct": -1.5,
+    "load_N": 1708.4,
+    "MPa": 302.0,
+    "margin_7075": 1.66,
+    "margin_6061": 0.91,
+    "tens_root2": 1.56,
+    "dry_fire_MPa": 301.0,
+    "dry_fire_margin_7075": 1.67,
+    "largest_EA_kN_7075": 596.0,
+    "vs_tens_root2_pct": -6.0,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "b rear stop",
+    "part": "root",
+    "per_kN": 308.7,
+    "at": [
+     -217.67,
+     10.5,
+     17.99
+    ],
+    "change_pct": 26.0,
+    "load_N": 753.3,
+    "MPa": 233.0,
+    "margin_7075": 2.16,
+    "margin_6061": 1.19,
+    "tens_root2": 3.06,
+    "vs_tens_root2_pct": 41.7,
+    "converged": false,
+    "pass": true
+   },
+   {
+    "case": "b rear stop",
+    "part": "wing",
+    "per_kN": 184.4,
+    "at": [
+     -214.47,
+     21.0,
+     18.0
+    ],
+    "change_pct": 0.9,
+    "load_N": 753.3,
+    "MPa": 139.0,
+    "margin_7075": 3.62,
+    "margin_6061": 1.99,
+    "tens_root2": 3.76,
+    "vs_tens_root2_pct": 3.9,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c brace",
+    "part": "root",
+    "per_kN": 318.8,
+    "at": [
+     -217.67,
+     10.5,
+     17.99
+    ],
+    "change_pct": 35.7,
+    "load_N": 1829.8,
+    "MPa": 583.0,
+    "margin_7075": 0.86,
+    "margin_6061": 0.47,
+    "tens_root2": 1.3,
+    "dry_fire_MPa": 542.0,
+    "dry_fire_margin_7075": 0.93,
+    "largest_EA_kN_7075": 219.0,
+    "vs_tens_root2_pct": 51.2,
+    "converged": false,
+    "pass": false
+   },
+   {
+    "case": "c brace",
+    "part": "wing",
+    "per_kN": 229.2,
+    "at": [
+     -203.62,
+     39.77,
+     17.0
+    ],
+    "change_pct": -1.0,
+    "load_N": 1829.8,
+    "MPa": 419.0,
+    "margin_7075": 1.2,
+    "margin_6061": 0.66,
+    "tens_root2": 1.14,
+    "dry_fire_MPa": 390.0,
+    "dry_fire_margin_7075": 1.29,
+    "largest_EA_kN_7075": 390.0,
+    "vs_tens_root2_pct": -5.0,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c rear stop",
+    "part": "root",
+    "per_kN": 386.2,
+    "at": [
+     -217.67,
+     10.5,
+     17.99
+    ],
+    "change_pct": 23.5,
+    "load_N": 804.8,
+    "MPa": 311.0,
+    "margin_7075": 1.62,
+    "margin_6061": 0.89,
+    "tens_root2": 2.16,
+    "vs_tens_root2_pct": 33.3,
+    "converged": false,
+    "pass": true
+   },
+   {
+    "case": "c rear stop",
+    "part": "wing",
+    "per_kN": 253.6,
+    "at": [
+     -214.47,
+     21.0,
+     18.0
+    ],
+    "change_pct": 1.7,
+    "load_N": 804.8,
+    "MPa": 204.0,
+    "margin_7075": 2.46,
+    "margin_6061": 1.35,
+    "tens_root2": 2.88,
+    "vs_tens_root2_pct": 17.1,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c leg2 brace",
+    "part": "root",
+    "per_kN": 340.5,
+    "at": [
+     -217.67,
+     10.5,
+     17.99
+    ],
+    "change_pct": 35.5,
+    "load_N": 1829.8,
+    "MPa": 623.0,
+    "margin_7075": 0.81,
+    "margin_6061": 0.44,
+    "tens_root2": 1.21,
+    "dry_fire_MPa": 579.0,
+    "dry_fire_margin_7075": 0.87,
+    "largest_EA_kN_7075": 187.0,
+    "vs_tens_root2_pct": 49.4,
+    "converged": false,
+    "pass": false
+   },
+   {
+    "case": "c leg2 brace",
+    "part": "wing",
+    "per_kN": 237.9,
+    "at": [
+     -203.81,
+     39.55,
+     17.0
+    ],
+    "change_pct": -0.5,
+    "load_N": 1829.8,
+    "MPa": 435.0,
+    "margin_7075": 1.16,
+    "margin_6061": 0.63,
+    "tens_root2": 1.13,
+    "dry_fire_MPa": 404.0,
+    "dry_fire_margin_7075": 1.24,
+    "largest_EA_kN_7075": 371.0,
+    "vs_tens_root2_pct": -2.6,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c leg2 rear stop",
+    "part": "root",
+    "per_kN": 364.7,
+    "at": [
+     -217.67,
+     10.5,
+     17.99
+    ],
+    "change_pct": 24.6,
+    "load_N": 804.8,
+    "MPa": 294.0,
+    "margin_7075": 1.71,
+    "margin_6061": 0.94,
+    "tens_root2": 2.4,
+    "vs_tens_root2_pct": 40.4,
+    "converged": false,
+    "pass": true
+   },
+   {
+    "case": "c leg2 rear stop",
+    "part": "wing",
+    "per_kN": 221.4,
+    "at": [
+     -214.47,
+     21.0,
+     18.0
+    ],
+    "change_pct": 0.2,
+    "load_N": 804.8,
+    "MPa": 178.0,
+    "margin_7075": 2.82,
+    "margin_6061": 1.55,
+    "tens_root2": 3.34,
+    "vs_tens_root2_pct": 18.4,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c L brace",
+    "part": "root",
+    "per_kN": 316.7,
+    "at": [
+     -217.67,
+     10.5,
+     17.99
+    ],
+    "change_pct": 30.7,
+    "load_N": 1829.8,
+    "MPa": 580.0,
+    "margin_7075": 0.87,
+    "margin_6061": 0.48,
+    "tens_root2": 1.25,
+    "dry_fire_MPa": 538.0,
+    "dry_fire_margin_7075": 0.93,
+    "largest_EA_kN_7075": 223.0,
+    "vs_tens_root2_pct": 43.7,
+    "converged": false,
+    "pass": false
+   },
+   {
+    "case": "c L brace",
+    "part": "wing",
+    "per_kN": 220.4,
+    "at": [
+     -214.47,
+     21.0,
+     18.0
+    ],
+    "change_pct": 1.8,
+    "load_N": 1829.8,
+    "MPa": 403.0,
+    "margin_7075": 1.25,
+    "margin_6061": 0.68,
+    "tens_root2": 1.5,
+    "dry_fire_MPa": 375.0,
+    "dry_fire_margin_7075": 1.34,
+    "largest_EA_kN_7075": 412.0,
+    "vs_tens_root2_pct": 20.0,
+    "converged": true,
+    "pass": true
+   },
+   {
+    "case": "c L rear stop",
+    "part": "root",
+    "per_kN": 357.0,
+    "at": [
+     -217.67,
+     10.5,
+     17.99
+    ],
+    "change_pct": 16.9,
+    "load_N": 804.8,
+    "MPa": 287.0,
+    "margin_7075": 1.75,
+    "margin_6061": 0.96,
+    "tens_root2": 2.42,
+    "vs_tens_root2_pct": 38.3,
+    "converged": false,
+    "pass": true
+   },
+   {
+    "case": "c L rear stop",
+    "part": "wing",
+    "per_kN": 192.7,
+    "at": [
+     -214.47,
+     21.0,
+     18.0
+    ],
+    "change_pct": 1.2,
+    "load_N": 804.8,
+    "MPa": 155.0,
+    "margin_7075": 3.24,
+    "margin_6061": 1.78,
+    "tens_root2": 3.73,
+    "vs_tens_root2_pct": 15.1,
+    "converged": true,
+    "pass": true
+   }
+  ]
+ }
+}
