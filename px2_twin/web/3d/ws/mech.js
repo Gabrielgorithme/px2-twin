@@ -73,8 +73,36 @@ export function drawCamPlan(sec, CO, M, pose, { mirror = false, fill = "#dfe3e8"
 export class CarriageSection extends Section2D {
   constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.checks = []; this.SO = null; this.str = null; }
   setGeometry(M, SO = null, str = null) { this.M = M; this.SO = SO; this.str = str; this.layout(); }
-  setChecks(checks) { this.checks = checks || []; this.draw(); }
-  update(sample, eff) { this.s = sample; this.eff = eff; this.draw(); }
+  setChecks(checks) { this.checks = checks || []; this.invalidate(); this.draw(); }
+
+  _sig(s) {
+    if (!this.M || !s) return `wait|${!!this.M}|${!!s}|${this.baseSig()}`;
+    const pose = s.poses?.carriage;
+    if (!pose) return `nopose|${this.baseSig()}`;
+    const SL = slidersOf(s);
+    const pinMax = (pin) => { const v = SL.sliders.filter((c) => c.on_pin === pin).map((c) => c.p_peak_MPa); return v.length ? Math.max(...v) : undefined; };
+    const p1 = SL.mode === "per-slider" ? pinMax("front_pin") : SL.pins.front;
+    const p2 = SL.mode === "per-slider" ? pinMax("rear_pin") : SL.pins.rear;
+    const heldOf = (k) => (s.scalars?.[k]?.basis === "held" ? s.scalars[k].held_from : null);
+    const h1 = SL.mode === "per-pin" ? heldOf("carriage_p1_MPa") : null;
+    const h2 = SL.mode === "per-pin" ? heldOf("carriage_p2_MPa") : null;
+    const onCar = s.string_holder === "carriage";
+    const sx = onCar ? sc(s, "string_x_B") : "", sz = onCar ? sc(s, "string_z_B") : "";
+    let fs = "";
+    for (const id of ["front_pin_slot_normal", "rear_pin_slot_normal", "front_pin_slot_friction", "rear_pin_slot_friction", "midarm_on_carriage", "string_on_hooks"]) {
+      const f = force(s, id);
+      if (f && f.point_B && f.direction_B && f.value_N > 0.5) {
+        fs += `|${id}:${f.point_B[0]},${f.point_B[2]}:${f.direction_B[0]},${f.direction_B[2]}:${f.value_N}`;
+      }
+    }
+    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[2]}|${SL.mode}|${p1 ?? ""},${p2 ?? ""}|${h1 ?? ""},${h2 ?? ""}|${onCar ? 1 : 0}:${sx ?? ""},${sz ?? ""}|${sc(s, "draw_mm") ?? ""}${fs}`;
+  }
+
+  update(sample, eff) {
+    this.s = sample; this.eff = eff;
+    if (!this.needsDraw(this._sig(sample))) return;
+    this.draw();
+  }
 
   draw() {
     const g = this.begin();
@@ -178,8 +206,27 @@ export class CarriageSection extends Section2D {
 export class PinSection extends Section2D {
   constructor(host) { super(host, { footer: 2 }); this.M = null; this.pr = null; }
   setGeometry(M) { this.M = M; this.layout(); }
-  setPoint(pr) { this.pr = pr; this.draw(); }
-  update(sample) { this.s = sample; this.draw(); }
+  setPoint(pr) { this.pr = pr; this.invalidate(); this.draw(); }
+
+  _sig(s) {
+    if (!this.M || !this.pr) return `wait|${!!this.M}|${!!this.pr}|${this.baseSig()}`;
+    const SL = slidersOf(s);
+    const slKey = SL.mode === "per-slider"
+      ? SL.sliders.map((x) => `${x.id}:${x.on_pin}:${x.y_range_B?.[0]}:${x.p_peak_MPa}`).join(";")
+      : `${SL.pins.front ?? ""},${SL.pins.rear ?? ""}`;
+    let fs = "";
+    for (const id of ["front_pin_slot_normal", "rear_pin_slot_normal"]) {
+      const fN = (s?.forces || []).find((x) => x.id === id);
+      if (fN && fN.direction_B && fN.value_N > 0.5) fs += `|${id}:${fN.direction_B[2] > 0 ? 1 : 0}:${fN.value_N}`;
+    }
+    return `${this.baseSig()}|${SL.mode}|${slKey}${fs}`;
+  }
+
+  update(sample) {
+    this.s = sample;
+    if (!this.needsDraw(this._sig(sample))) return;
+    this.draw();
+  }
 
   draw() {
     const g = this.begin();
@@ -266,12 +313,26 @@ export class PinSection extends Section2D {
 export class CamSection extends Section2D {
   constructor(host) { super(host, { footer: 2 }); this.M = null; this.s = null; this.str = null; this.CO = null; this.P = null; this.effAt = null; }
   setGeometry(M, SO = null, str = null, CO = null) { this.M = M; this.str = str; this.CO = CO; this.layout(); }
-  setPayload(P, effAt) { this.P = P; this.effAt = effAt; }
+  setPayload(P, effAt) { this.P = P; this.effAt = effAt; this.invalidate(); }
+
+  _sig(s, eff, held) {
+    if (!this.M || !s || !this.M.cam) return `wait|${!!this.M}|${!!s}|${!!this.M?.cam}|${this.baseSig()}`;
+    const pose = s.poses?.cam_left;
+    if (!pose) return `nopose|${this.baseSig()}`;
+    const pts2 = (pts) => (pts ? pts.map((p) => `${p[0]},${p[1]}`).join(";") : "");
+    const tail2 = (pts) => (pts && pts.length >= 2 ? `${pts[pts.length - 2][0]},${pts[pts.length - 2][1]};${pts[pts.length - 1][0]},${pts[pts.length - 1][1]}` : "");
+    const tip = s.poses?.limb_tip_left?.origin_B;
+    const fa = force(s, "pin_load_left");
+    const faKey = fa && fa.direction_B && fa.value_N > 0.5 ? `${fa.direction_B[0]},${fa.direction_B[1]}:${fa.value_N}` : "";
+    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[1]},${pose.angle_deg}|${held ?? ""}|${u(eff, "limbs") ?? ""}|${pts2(s.shapes?.limb_left_upper?.points_B)}|${tail2(s.shapes?.string_primary_left?.points_B)}|${tail2(s.shapes?.cable_secondary_left?.points_B)}|${tip ? `${tip[0]},${tip[1]}` : ""}|${faKey}|${sc(s, "Tp_N") ?? ""},${sc(s, "Ts_N") ?? ""},${sc(s, "limb_tip_deg") ?? ""}`;
+  }
+
   update(sample, eff, i) {
     // TWIN-UI4-A: no cam pose at this sample -> the nearest sample's (held), with its own shapes, values and effort
     const h = camSampleAt(this.P, i, sample);
     this.s = h.s; this.held = h.held ? h.j : null;
     this.eff = h.held && this.effAt ? this.effAt(h.j) : eff;
+    if (!this.needsDraw(this._sig(this.s, this.eff, this.held))) return;
     this.draw();
   }
 
@@ -352,7 +413,22 @@ export class LinkageSection extends Section2D {
     this.wbox = { a0: Math.min(...xs) - 10, a1: Math.max(...xs) + 10, b0: Math.min(...zs) - 10, b1: Math.max(...zs) + 14 };
     this.layout();
   }
-  update(sample, eff) { this.s = sample; this.eff = eff; this.draw(); }
+
+  _sig(s, eff) {
+    if (!this.M || !s || !this.wbox) return `wait|${!!this.M}|${!!s}|${!!this.wbox}|${this.baseSig()}`;
+    const J = s.poses?.midarm?.origin_B;
+    const Q = s.poses?.carriage?.origin_B;
+    const fC = force(s, "midarm_on_carriage");
+    const fKey = fC && fC.point_B && fC.direction_B && fC.value_N > 0.5 && Q
+      ? `${fC.point_B[0]},${fC.point_B[2]}:${fC.direction_B[0]},${fC.direction_B[2]}:${fC.value_N}` : "";
+    return `${this.baseSig()}|${J ? `${J[0]},${J[2]}` : ""}|${Q ? `${Q[0]},${Q[2]}` : ""}|${u(eff, "carriage") ?? ""},${u(eff, "lever") ?? ""},${u(eff, "midarm") ?? ""}|${fKey}|${sc(s, "carriage_lever_angle_deg") ?? ""},${sc(s, "carriage_hand_N") ?? ""}`;
+  }
+
+  update(sample, eff) {
+    this.s = sample; this.eff = eff;
+    if (!this.needsDraw(this._sig(sample, eff))) return;
+    this.draw();
+  }
 
   draw() {
     const g = this.begin();
@@ -436,11 +512,35 @@ export class TopSection extends Section2D {
     this.wbox = xs.length ? { a0: Math.min(...xs) - 6, a1: Math.max(...xs) + 6, b0: Math.min(...ys) - 6, b1: Math.max(...ys) + 6 } : null;
     this.layout();
   }
+  _sig(cur, s, eff, held) {
+    if (!this.M || !s || !this.wbox) return `wait|${!!this.M}|${!!s}|${!!this.wbox}|${this.baseSig()}`;
+    const pts2 = (pts) => (pts ? pts.map((p) => `${p[0]},${p[1]}`).join(";") : "");
+    let sides = "";
+    for (const side of ["left", "right"]) {
+      const cp = s.poses?.[`cam_${side}`];
+      const tip = s.poses?.[`limb_tip_${side}`]?.origin_B;
+      sides += `|${pts2(s.shapes?.[`limb_${side}_upper`]?.points_B)}|${cp ? `${cp.origin_B[0]},${cp.origin_B[1]},${cp.angle_deg}` : ""}|${pts2(s.shapes?.[`cable_secondary_${side}`]?.points_B)}|${pts2(s.shapes?.[`string_primary_${side}`]?.points_B)}|${tip ? `${tip[0]},${tip[1]}` : ""}`;
+    }
+    const car = cur?.poses?.carriage;
+    const carKey = car && this.M.plates_sliders ? `${car.origin_B[0]}` : "";
+    const SL = slidersOf(cur);
+    let pinKey = `${SL.mode}`;
+    if (SL.mode === "per-slider") {
+      const mx = (pin) => Math.max(...SL.sliders.filter((c) => c.on_pin === pin).map((c) => c.p_peak_MPa));
+      pinKey += `:${mx("front_pin")},${mx("rear_pin")}`;
+    } else if (SL.mode === "per-pin") {
+      pinKey += `:${SL.pins.front ?? ""},${SL.pins.rear ?? ""}`;
+    }
+    const fa = force(s, "pin_load_left");
+    return `${this.baseSig()}|${held ?? ""}|${u(eff, "limbs") ?? ""}${sides}|${carKey}|${pinKey}|${sc(s, "limb_tip_deg") ?? ""},${sc(s, "Tp_N") ?? ""},${sc(s, "Ts_N") ?? ""},${fa?.value_N ?? ""}`;
+  }
+
   update(sample, eff, i) {
     const h = camSampleAt(this.P, i, sample);
     this.cur = sample; this.s = h.s; this.held = h.held ? h.j : null;
     this.eff = h.held && this.effAt ? this.effAt(h.j) : eff;
     this.effNow = eff;
+    if (!this.needsDraw(this._sig(this.cur, this.s, this.eff, this.held))) return;
     this.draw();
   }
 

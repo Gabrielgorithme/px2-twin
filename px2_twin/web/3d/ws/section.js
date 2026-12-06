@@ -48,6 +48,7 @@ export class TriggerSection extends Section2D {
       const best = B.slice().sort((a, b) => d(a) - d(b))[0];
       if (d(best) < 3) this.bush = best;
     }
+    this.invalidate();
     this.draw();
   }
 
@@ -75,19 +76,59 @@ export class TriggerSection extends Section2D {
     this.layout();
   }
 
+  invalidate() { super.invalidate(); this._viewReady = false; }
+
+  _sig(s, eff) {
+    if (!this.geo || !s) return `wait|${!!this.geo}|${!!s}|${this.baseSig()}`;
+    const poses = s.poses || {};
+    const poseKey = (k) => {
+      const p = poses[k];
+      return p ? `${p.origin_B[0]},${p.origin_B[2]},${p.angle_deg}` : "";
+    };
+    const u = (part) => eff?.[part]?.u ?? "";
+    let layerU = "";
+    if (this.layers) for (const l of this.layers) layerU += `|${l.part}:${u(l.part)}`;
+    let car = "nc";
+    const cp = poses.carriage;
+    if (this.M?.carriage && cp) {
+      const xR = cp.origin_B[0];
+      if (this._viewReady && xR - 6 > this.view.a1) car = "out";
+      else {
+        const sc = s.scalars?.carriage_p2_MPa;
+        car = `${xR},${cp.origin_B[2]},${cp.angle_deg},${typeof sc?.value === "number" ? sc.value : ""},${sc?.basis === "held" ? 1 : 0}`;
+      }
+    }
+    const sx = s.scalars?.string_x_B?.value;
+    const sz = s.scalars?.string_z_B?.value;
+    const str = this._viewReady
+      ? (typeof sx === "number" && typeof sz === "number" && sx > this.view.a0 && sx < this.view.a1 ? `${sx},${sz}` : "out")
+      : `${typeof sx === "number" ? sx : ""},${typeof sz === "number" ? sz : ""}`;
+    let cts = "";
+    for (const c of s.contacts || []) {
+      if ((c.id === "nut_sear" || c.id === "sear_trigger") && c.active && c.point_B && c.normal_B && typeof c.normal_force_N === "number" && c.normal_force_N > 0) {
+        cts += `|${c.id}:${c.normal_force_N}:${c.point_B[0]},${c.point_B[2]}:${c.normal_B[0]},${c.normal_B[2]}`;
+      }
+    }
+    const holder = s.string_holder && typeof s.string_holder === "object" ? s.string_holder.value : s.string_holder;
+    const fing = s.scalars?.trigger_finger_force_N?.value;
+    return `${this.baseSig()}|${!!this.bush}|${this.layers?.length ?? 0}|${poseKey("nut")}|${poseKey("sear")}|${poseKey("trigger")}|${u("nut")}|${u("sear")}|${u("trigger")}${layerU}|${car}|${str}${cts}|${holder ?? ""}|${typeof fing === "number" ? fing : ""}`;
+  }
+
   update(sample, eff) {
     this.sample = sample;
     this.eff = eff || null;
+    if (!this.needsDraw(this._sig(sample, this.eff))) return;
     this.draw();
   }
 
   draw() {
     const g = this.begin();
     if (!g) return;
-    if (!this.geo || !this.sample) { this.text("trigger section: waiting for the latch geometry", 10, 20); return; }
+    if (!this.geo || !this.sample) { this._viewReady = false; this.text("trigger section: waiting for the latch geometry", 10, 20); return; }
     const s = this.sample;
     const stackW = this.layers ? 104 : 0;
     this.fit(this.wbox, { x: 6, y: 6, w: this.w - stackW - 12, h: this.h - 6 - 34 });
+    this._viewReady = true;
     this.clip();
     this.grid(5);
     const poses = s.poses || {};
