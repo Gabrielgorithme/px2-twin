@@ -63,8 +63,8 @@ All times `measured` with exclusive stack-based wall timers (`_StageProfiler`). 
 | `shot_rerun_other` | `sim.py:rerun_shot` | 0.038 | 0.011 | 0.008 | 0.011 (0.1 %) | 0.007 (0.1 %) |
 | `timeline_parts_points` | `cycle_adapters.py:parts`/`_point_results` | 0.093 | 0.001 | 0.001 | 0.001 (0.0 %) | 0.001 (0.0 %) |
 | `ring_fields_init` | `ringdown.py:ring_fields` (1st EA only) | 7.335 | 0.000 | 0.000 | 0.000 (0.0 %) | 0.000 (0.0 %) |
-| **Sum of stages** | | **201.778** | **20.342** | **14.484** | **20.342** | **12.798** |
-| **Total wall time** | | **206.122** | **20.343** | **14.484** | **20.343** | **12.799** |
+| **Sum of stages** | | **201.778** | **20.342** | **14.484** | **20.342**† | **12.798** |
+| **Total wall time** | | **206.122** | **20.343** | **14.484** | **20.343**† | **12.799** |
 | **Process CPU time (`cpu_s`)** | | **21.641** | **16.844** | **13.922** | **16.844** | **12.391** |
 | **CPU / Wall ratio** | | **0.105** | **0.828** | **0.961** | **0.828** | **0.968** |
 | **Unaccounted %** | `(wall - sum) / wall` | **+2.107 %** | **+0.004 %** | **+0.004 %** | **+0.004 %** | **+0.002 %** |
@@ -72,6 +72,7 @@ All times `measured` with exclusive stack-based wall timers (`_StageProfiler`). 
 | Post-solve `gzip(6)` time | (measured separately) | 0.621 s | 0.209 s | 0.454 s | 0.454 s | 0.193 s |
 
 *\*Note on `287 gr`*: first request at EA `300 kN` also paid one-time `ring_fields_init` (`7.335 s` wall under 10x CPU starvation; on `ea_change_1200` with lower starvation `ring_fields_init` was `0.368 s`), and was heavily preempted by background PC load (`cpu/wall = 0.105`).
+†*Pass A median totals*: median of the three runs' stage sums (`20.342 s`) and wall times (`20.343 s`, i.e. the `288 gr` run); the sum of the individual per-stage medians across `[287, 288, 383] gr` is `20.753 s` (`+2.0 %` vs median wall).
 
 ### Top `cProfile` Functions (>= 3 % `cumtime` or `tottime`, `291 gr`, 23.708 s wall / 22.906 s CPU)
 
@@ -146,11 +147,11 @@ All times `measured` with exclusive stack-based wall timers (`_StageProfiler`). 
 | `fe_scale_extra_req` | `n=241, shapes=False, effort=False` + `compute_fe_scales` (2 fields) | 9.466 | 6.906 | 0.716 | 357 | 4.88 | 256.2 | 0.148 |
 | `ea_change_1200` | `ea_kN=1200` cold (`full_page` flags) | 174.704 | 29.438 | 0.168 | 417 | 10.91 | 935.3 | 0.318 |
 
-*(Note: use `CPU (s)` across ablation rows because PC contention varied between runs, e.g. `cpu/wall = 0.36` on `no_shapes`/`no_smooth`.)*
+*(Note: use `CPU (s)` across ablation rows because PC contention varied between runs, e.g. `cpu/wall = 0.36` on `no_shapes`/`no_smooth`. For `fe_scale_extra_req`, `4.88 MB raw / 256.2 kB gz` is the internal `svc.timeline(include_shapes=False, effort=False)` JSON built inside `/api/fe_fields/scale`, whereas the FE scale response returned to the browser for the 2 existing fields is `126.8 kB raw / 6.7 kB gz` (`fe_scales_raw_bytes` / `fe_scales_gzip6_bytes` in `docs/handoffs/solve_profile.json`).)*
 
 ### Does the page ask for more than it shows?
 
-1. **`include_shapes` (~2.12 MB raw / 186 kB gz, ~0.1–0.2 s serialize, ~0.05 s `model_dump`)**: **Kept/needed, but inefficiently sent.** The 3D viewer actually uses `limb_*` to deform the 4 limbs (`animate.js:528`), `string_primary_*`/`cable_secondary_*` to build string tubes (`animate.js:543`), and the 2D workstation sections read them (`mech.js:290,311`). Only `carriage_bushing_0/1` (`194 kB` raw / `36 kB` gz) is unused by the 3D scene (and `limb_*` is sent 4 times instead of once + z-offsets). Also note `include_shapes=False` still builds all shapes in `CycleModel.timeline` (`cycle_adapters.py:1880`) and only strips them at the end (`cpu_s` did not drop on `no_shapes`).
+1. **`include_shapes` (~2.12 MB raw / 186 kB gz, ~0.1–0.2 s serialize, ~0.05 s `model_dump`)**: **Kept/needed, but inefficiently sent.** The 3D viewer actually uses `limb_*` to deform the 4 limbs (`animate.js:528`), `string_primary_*`/`cable_secondary_*` to build string tubes (`animate.js:543`), and the 2D workstation sections read them (`mech.js:290,311`). Only `carriage_bushing_0/1` (`194 kB` raw / `36 kB` gz) is unused by the default 3D scene (`animate.js` uses the CAD GLB; it is only drawn if the optional `simlines` debug overlay at `overlays.js:345` is turned on) (and `limb_*` is sent 4 times instead of once + z-offsets). Also note `include_shapes=False` still builds all shapes in `CycleModel.timeline` (`cycle_adapters.py:1880`) and only strips them at the end (`cpu_s` did not drop on `no_shapes`).
 2. **350–372 samples (`smooth=True`, adds ~109–120 dense shot samples)**: **Needed** (`TWIN-SMOOTH`: eliminates the 47 mm ring-down bounce aliasing) and **cheap** (`timeline_dense_shot = 0.11 s` on `311 gr`, `timeline_smooth = 0.03 s`).
 3. **`ringdown=True`**: **Needed** for the post-shot animation and workstation time plots, and **is the single largest solve cost** (`ring_simulate` = **7.14 s** on `311 gr`, **55.8 %** of total time; `no_ringdown` drops CPU from `12.39 s` to `6.73 s`).
 4. **Hidden waste (`workstation.js:379` `n=None`)**: **Yes — huge unnecessary cost.** After the main timeline arrives, the workstation immediately sends a second `POST /api/twin/timeline` with `n=None, include_shapes=False, ringdown=True`, forcing a **full re-solve of `shot_output`** (because `shot_output` isn't cached across requests with different `n`/`include_shapes`), re-running `native_samples` on **2,537 samples**, and serializing **32.38 MB raw / 1.37 MB gz** (`6.52 s` CPU, `7.22 s` wall) just to extract 1D scalar arrays (`W.D.samples = null`).
