@@ -262,3 +262,35 @@ def test_part_box_uses_exact_extreme_points_not_the_loose_body_box():
         assert S._box(None) == [[-60.0, -92.6, -60.0], [60.0, 250.0, 60.0]]
     finally:
         S._bodies = orig
+
+
+def _fe_row(**kw):
+    r = dict(case="L1", part="c leg2 brace root", tens_root2=1.4, margin_7075=1.09, MPa=460.0, at="brace root",
+             change_pct=33.0, converged=False, **{"pass": True})
+    r.update(kw)
+    return r
+
+
+def test_fewer_than_three_fe_levels_is_never_a_pass():
+    # Gabriel's reshape: margin 1.09 passes the limit, +31..36 % per halving. A 1- or 2-level run has no convergence
+    # check, so it must not read PASS (a PASS would rewrite data/cad_sync/reference.json).
+    for levels in (1, 2):
+        for conv in (True, False):
+            assert C.tensioner_row(_fe_row(converged=conv), levels)["verdict"] == "NOT CONVERGED"
+        assert C.tensioner_row(_fe_row(**{"pass": False}), levels)["verdict"] == "FAIL"
+    assert C.tensioner_row(_fe_row(converged=False), 3)["verdict"] == "NOT CONVERGED"
+    assert C.tensioner_row(_fe_row(converged=True, change_pct=2.0), 3)["verdict"] == "PASS"
+
+
+def test_short_fe_run_through_the_recipe_does_not_pass(monkeypatch):
+    import types
+    fake = types.ModuleType("sync_fe")
+    fake.run_series = lambda step, tag, levels: []
+    fake.verdict = lambda recs: dict(rows=[_fe_row(converged=True, change_pct=None)])
+    fake.print_table = lambda v, title: None
+    monkeypatch.setitem(sys.modules, "sync_fe", fake)
+    args = types.SimpleNamespace(levels=2, step_part="scratch/Tensioner.STEP")
+    rows = C.recipe_tensioner_fe({}, {}, args)
+    assert [r["verdict"] for r in rows] == ["NOT CONVERGED"]
+    # run_sync updates the reference only when every row is PASS or INFO
+    assert not all(r["verdict"] in ("PASS", "INFO") for r in rows)

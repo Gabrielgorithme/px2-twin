@@ -80,6 +80,11 @@ where it crosses that fillet, or blend chamfer and fillet with R >= 1 mm), then 
    copies, so Gabriel's 12-04 edits are judged against what TENS-ROOT2 / SLIDE-CHK checked.
 3. **`--accept` only for parts no sim reads** (recipe `none`); a sim-read part needs `sim` or `accept --by <task>`.
 4. **A non-converging peak is reported as FAIL/NOT CONVERGED, never PASS** (3 levels, < 5 % last halving).
+   Audit fix 12-06: `sim Tensioner --levels 1|2` used to count as converged; it now reads NOT CONVERGED (FAIL
+   if the margin fails), so a short run can never rewrite `data/cad_sync/reference.json`
+   (`tools/cad_sync.py` `tensioner_row`, tests `test_fewer_than_three_fe_levels_is_never_a_pass`,
+   `test_short_fe_run_through_the_recipe_does_not_pass`). Alternative: refuse `--levels < 3` outright; kept the
+   option because a 1-level run is a useful quick look, and its verdict says it is not one.
 5. **LimbClampSpacer**: the mass recipe passes; the material change leaves a TO DO line instead of a verdict (no
    model of PLA under bolt preload exists; inventing one is outside this task).
 6. Gabriel called IgliCoating / MidPlate / Slider M edits cosmetic; the guard agrees for IgliCoating and both

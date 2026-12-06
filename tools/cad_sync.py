@@ -359,6 +359,21 @@ def new_issues(ww: list[dict], known: list[dict]) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------------------------------- recipes
+MIN_FE_LEVELS = 3  # L0, L1, L2: the two-halving convergence check (CAD-SYNC Decision 4)
+
+
+def tensioner_row(r: dict, levels: int) -> dict:
+    """One verdict-table row from a sync_fe row. With fewer than MIN_FE_LEVELS levels the margin has no convergence
+    check behind it: the row is NOT CONVERGED (or FAIL), never PASS, so a short run can never update the reference."""
+    conv = bool(r.get("converged")) and levels >= MIN_FE_LEVELS
+    verdict = "FAIL" if not r["pass"] else ("PASS" if conv else "NOT CONVERGED")
+    note = f"{r['MPa']:.0f} MPa at {r['at']}, last halving {r['change_pct']} %"
+    if levels < MIN_FE_LEVELS:
+        note += f" ({levels} level(s): no convergence check, run --levels {MIN_FE_LEVELS})"
+    return dict(part="Tensioner", check=f"{r['case']}, {r['part']}", before=r["tens_root2"], after=r["margin_7075"],
+                margin=min(r["margin_7075"], r.get("dry_fire_margin_7075", 99)), verdict=verdict, note=note)
+
+
 def recipe_tensioner_fe(rec: dict, ref: dict, args) -> list[dict]:
     """TENS-ROOT2's FE on the part's STEP (docs/tens_root/sync_fe.py); rows of the verdict table."""
     sys.path.insert(0, str(REPO / "docs" / "tens_root"))
@@ -371,15 +386,7 @@ def recipe_tensioner_fe(rec: dict, ref: dict, args) -> list[dict]:
     recs = sync_fe.run_series(REPO / step, tag, args.levels)
     v = sync_fe.verdict(recs)
     sync_fe.print_table(v, f"Tensioner FE on {Path(step).name}")
-    rows = []
-    for r in v["rows"]:
-        conv = r["converged"] or args.levels < 3
-        ok = r["pass"] and conv
-        rows.append(dict(part="Tensioner", check=f"{r['case']}, {r['part']}",
-                         before=r["tens_root2"], after=r["margin_7075"],
-                         margin=min(r["margin_7075"], r.get("dry_fire_margin_7075", 99)),
-                         verdict="PASS" if ok else ("FAIL" if not r["pass"] else "NOT CONVERGED"),
-                         note=f"{r['MPa']:.0f} MPa at {r['at']}, last halving {r['change_pct']} %"))
+    rows = [tensioner_row(r, args.levels) for r in v["rows"]]
     rec.setdefault("recipes", {})["Tensioner"] = dict(fe=v, step=step)
     return rows
 
