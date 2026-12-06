@@ -38,6 +38,7 @@ from px2_twin.core.cycle import (
 )
 from px2_twin.core.schema import CadSnapshot, DesignSpec
 from px2_twin.core.string_seat import Seat, seat, seat_for
+from px2_twin.core import cycle_smooth as cs_mod
 
 # ---------------------------------------------------------------------------
 # Interpolation on native tracks
@@ -546,6 +547,7 @@ class CycleModel:
         spans: list[tuple[str, str, float]] | None = None,
         input_provenance: dict[str, str] | None = None,
         shot: str | None = None,
+        smooth: bool = False,
     ) -> None:
         # Provenance in force of the design inputs the adapter itself reads and names in a note
         # (today plates_sliders.mu). Empty = uncalibrated run: the preset's inputs, 'assumed'.
@@ -571,10 +573,14 @@ class CycleModel:
             raise ValueError("shot mode needs the shot_dynamics sim in the run")
         self.shot = adapt_shot_dynamics(sims["shot_dynamics"], shot) if shot is not None else None
         self.segs = self._build_segments(self._ring_spans(spans or DEFAULT_SPANS))
+        # TWIN-SMOOTH (opt-in, display only, px2_twin/core/cycle_smooth.py): no jumps between stages, the bolt on the
+        # rail before the shot and in flight after it. Needs a shot; off = every sample as before, byte for byte.
+        self.smooth = bool(smooth) and self.shot is not None
+        self._sm_cache: dict[str, Any] = {}
 
     @classmethod
     def from_result(cls, res: Any, cad: CadSnapshot | None = None, engine: Any = None,
-                    shot: str | None = None) -> "CycleModel":
+                    shot: str | None = None, smooth: bool = False) -> "CycleModel":
         """shot: None (default, launch and after_shot not simulated), "timeline" (shot_dynamics' timeline bolt)
         or "dry_fire" (its dry-fire timeline, no bolt)."""
         from px2_twin.core.cad_import import load_snapshot
@@ -588,7 +594,7 @@ class CycleModel:
         cal_items = (res.summary.get("calibration") or {}).get("items", {})
         inputs = {k: row["provenance"] for k, row in cal_items.items()}
         return cls(res.sims, res.design, cad, preset_name=res.preset_name, sim_versions=versions,
-                   input_provenance=inputs, shot=shot)
+                   input_provenance=inputs, shot=shot, smooth=smooth)
 
     # ---- segments -------------------------------------------------------
 
@@ -938,7 +944,10 @@ class CycleModel:
         if u is None:
             u = self._u_of(seg, c)
         st = seg.state(c)
-        return self._assemble(seg, c, u, st)
+        s = self._assemble(seg, c, u, st)
+        if self.smooth:
+            self._smooth(seg, c, s)
+        return s
 
     # ---- assembly -------------------------------------------------------
 
@@ -1061,8 +1070,12 @@ class CycleModel:
         # String (nock point in XZ) and the draw_force state at that string position
         sh = st.shot
         ring_free = sh is not None and "past_audited_end" in st.extra  # TWIN-RING: the bolt has flown off
-        if sh is not None and self.shot.mode == "timeline" and not ring_free:
+        if sh is not None and self.shot.mode == "timeline" and (not ring_free or self.smooth):
+            # TWIN-SMOOTH: in the ring-down the bolt keeps flying at the ring-down run's own bolt_x_B
             self._bolt_state(s, sh)
+            if ring_free:
+                s.notes.append("bolt in free flight off the crossbow: shot_dynamics ringdown bolt_x_B (nock end) along "
+                               "+X at the nock's z; gravity and drag not modelled (drop under 3 mm within 1 m)")
         else:
             S["bolt"] = Scalar(value=None, source="none", provenance="assumed", basis="adapter")
             if ring_free and self.shot.mode == "timeline":
@@ -1402,6 +1415,141 @@ class CycleModel:
         S["v_bolt_mps"] = Scalar(value=sh["v_bolt_mps"], unit="m/s", source=src)
         S["bolt_on_string"] = Scalar(value=sh["contact"], source=src + " (contact)")
 
+    # ---- TWIN-SMOOTH: display layer (px2_twin/core/cycle_smooth.py) ------
+
+    def _raw(self, seg: _Seg, c: float) -> CycleSample:
+        """The sample as the adapter assembles it without the display layer."""
+        flag, self.smooth = self.smooth, False
+        try:
+            return self.sample_segment(seg, c)
+        finally:
+            self.smooth = flag
+
+    def _sm_ref(self, key: str) -> Any:
+        """Reference states of the display layer, computed once: the latched state (first release frame), the shot at
+        t = 0, the last shot sample and latch_contact's frame where the nut lets the string go."""
+        if key not in self._sm_cache:
+            rel = next(g for g in self.segs if g.meta.phase == "release")
+            lau = next(g for g in self.segs if g.meta.phase == "launch")
+            if key == "rel0":
+                v: Any = self._raw(rel, rel.meta.coord_start)
+            elif key == "shot0":
+                v = self._raw(lau, lau.meta.coord_start)
+            elif key == "end":
+                last = self.segs[-1]
+                v = self._raw(last, last.meta.coord_end)
+            elif key == "c_free":
+                rows = self.lc.release.rows
+                k = next((i for i, r in enumerate(rows) if r.get("holder") == "free"), len(rows) - 1)
+                v = float(list(self.lc.release.keys)[k])
+            else:
+                raise KeyError(key)
+            self._sm_cache[key] = v
+        return self._sm_cache[key]
+
+    def _smooth(self, seg: _Seg, c: float, s: CycleSample) -> None:
+        ph, nm = seg.meta.phase, seg.meta.name
+        if ph == "release":
+            self._sm_release(seg, c, s)
+        elif (ph, nm) == ("return", "rest"):
+            self._sm_loop(c, s)
+        elif ph == "trigger_pull" or (ph, nm) == ("stow", "tilt"):
+            clr = s.scalars.get("carriage_to_string_clearance_mm")
+            if ph == "trigger_pull" or (clr is not None and float(clr.value) >= cs_mod.BOLT_SHAFT_R_MM):
+                sx, sz = s.scalars.get("string_x_B"), s.scalars.get("string_z_B")
+                if sx is not None and sz is not None:
+                    self._sm_bolt_rail(s, (float(sx.value), 0.0, float(sz.value)), "the string point of this sample")
+
+    def _sm_bolt_rail(self, s: CycleSample, origin: tuple[float, float, float], where: str,
+                      basis: str = "adapter") -> None:
+        """The bolt nocked on the string, on the rail, before the shot (no sim moves it there: a display placement)."""
+        if self.shot.mode != "timeline":
+            return  # dry fire: no bolt
+        src = (f"TWIN-SMOOTH display: the {self.shot.bolt_gr:g} gr bolt nocked on the string, on the rail (nock end at "
+               f"{where}, along +X); placed, not simulated: shot_dynamics moves it from release on")
+        s.poses["bolt"] = RigidPose(origin_B=origin, axis_B=AXIS_XZ, angle_deg=0.0, source=src, **_pv(basis))
+        s.scalars["bolt"] = Scalar(value="rigid", source=src, **_pv(basis))
+        s.scalars["bolt_gr"] = Scalar(value=self.shot.bolt_gr, unit="gr", source="shot_dynamics (timeline_bolt_gr, "
+                                      "the bolt it runs)")
+        s.missing = [m for m in s.missing if m.item != "bolt"]
+
+    def _sm_mark(self, s: CycleSample, w: float, what: str) -> None:
+        s.scalars["blend_window"] = Scalar(value=w, unit="-", source=f"TWIN-SMOOTH blend window: {what}; drawing only, "
+                                           "the values shown are this sample's own", **_pv("adapter"))
+        s.notes.append(f"TWIN-SMOOTH blend window (weight {w:.3f}): {what}")
+
+    def _sm_draw(self, s: CycleSample, a: CycleSample, b: CycleSample, w: float, src: str,
+                 poses: tuple[str, ...]) -> None:
+        """Draw state of s = a blended toward b by w (poses, the draw shapes). w 0: a's, held; w 1: b's exactly."""
+        for k in poses:
+            pa, pb = a.poses.get(k), b.poses.get(k)
+            if pa is None or pb is None:
+                continue
+            if w <= 0.0:
+                s.poses[k] = pa.model_copy(update={"source": f"{pa.source}; {src}", **_pv("held")})
+            elif w >= 1.0:
+                s.poses[k] = pb.model_copy(update={"source": f"{pb.source}; {src}", **_pv("adapter")})
+            else:
+                s.poses[k] = RigidPose(**cs_mod.blend_pose(pa, pb, w), source=src, **_pv("adapter"))
+        for k in [k for k in s.shapes if cs_mod.is_draw_shape(k)]:
+            del s.shapes[k]
+        for k, sa in a.shapes.items():
+            sb = b.shapes.get(k)
+            if not cs_mod.is_draw_shape(k) or sb is None:
+                continue
+            pts = cs_mod.blend_polyline(sa.points_B, sb.points_B, w)
+            s.shapes[k] = Shape(points_B=pts, source=src, note=(sa.note if w < 0.5 else sb.note),
+                                **_pv("held" if w <= 0.0 else "adapter"))
+
+    def _sm_release(self, seg: _Seg, c: float, s: CycleSample) -> None:
+        r0, t0 = self._sm_ref("rel0"), self._sm_ref("shot0")
+        c_free, c_end = self._sm_ref("c_free"), seg.meta.coord_end
+        w = cs_mod.smoothstep((c - c_free) / (c_end - c_free)) if c_end > c_free and c > c_free else 0.0
+        S = s.scalars
+        sim_x = S.get("string_x_B")
+        if sim_x is not None and r0.scalars.get("string_x_B") is not None and sim_x.value != r0.scalars["string_x_B"].value:
+            s.notes.append(f"latch_contact's quasi-static string x in this frame: {float(sim_x.value):.3f} mm (holder "
+                           f"{s.string_holder}); not drawn, see the TWIN-SMOOTH note")
+        s.notes.append(cs_mod.RELEASE_WHY)
+        # values of the drawn state: the latched state's, held (one sample's numbers, never blended)
+        for k in cs_mod.DRAW_SCALARS:
+            if k in r0.scalars:
+                v = r0.scalars[k]
+                S[k] = v.model_copy(update={"source": f"{v.source} (latched state, first release frame, held: "
+                                                      "TWIN-SMOOTH)", **_pv("held")})
+        s.forces = [f for f in s.forces if not f.id.startswith(cs_mod.DRAW_FORCES)] + [
+            f.model_copy(update={"source": f"{f.source} (latched state, held: TWIN-SMOOTH)", **_pv("held")})
+            for f in r0.forces if f.id.startswith(cs_mod.DRAW_FORCES)]
+        what = (f"from latch_contact's frame {c_free:g} (the nut lets the string go) to the end of release: draw_force's "
+                f"static latched state (string x {float(r0.scalars['string_x_B'].value):.3f}, z "
+                f"{float(r0.scalars['string_z_B'].value):.3f}) -> shot_dynamics at t = 0 (latched x "
+                f"{float(t0.scalars['string_x_B'].value):.3f}, z {float(t0.scalars['string_z_B'].value):.3f}): two models "
+                "of the same latched bow (kink basis, latched x and nock z)")
+        src = ("draw_force latched state (first release frame), held: TWIN-SMOOTH" if w <= 0.0 else
+               f"TWIN-SMOOTH blend {w:.3f}: draw_force latched state -> shot_dynamics t = 0")
+        self._sm_draw(s, r0, t0, w, src, cs_mod.DRAW_POSES)
+        if w > 0.0:
+            self._sm_mark(s, w, what)
+        p0 = (float(r0.scalars["string_x_B"].value), 0.0, float(r0.scalars["string_z_B"].value))
+        pb = t0.poses.get("bolt")
+        origin = tuple(cs_mod._lerp(p0, pb.origin_B, w)) if (pb is not None and w > 0.0) else p0
+        self._sm_bolt_rail(s, origin, "the drawn string point (latched, held; blended to shot_dynamics' bolt_x_B at t = 0 "
+                           "in the window)", basis="held" if w <= 0.0 else "adapter")
+
+    def _sm_loop(self, c: float, s: CycleSample) -> None:
+        """return.rest: from the last shot sample (u 1) to the rest state, over the dwell (the loop back)."""
+        e = self._sm_ref("end")
+        w = cs_mod.smoothstep(c)
+        if w >= 1.0:
+            return
+        what = (f"loop back: the last shot sample ({e.phase}.{e.segment}, t "
+                f"{float(e.scalars['time_s'].value) * 1e3:.2f} ms; nut, sear, trigger as fired) -> the rest state "
+                "(string at brace, nut open at latch_contact's start), over the rest dwell; no sim covers the reset "
+                "between two shots")
+        self._sm_draw(s, e, s.model_copy(deep=True), w, f"TWIN-SMOOTH blend {w:.3f}: {what}",
+                      cs_mod.DRAW_POSES + cs_mod.TRIGGER_POSES)
+        self._sm_mark(s, w, what)
+
     def _shot_state(self, s: CycleSample, sh: dict[str, Any]) -> None:
         """Cams, limb tips, limbs, string legs, tensions and loads from one shot_dynamics timeline row."""
         cad, dsg, sd = self.cad, self.design, self.shot
@@ -1577,8 +1725,11 @@ class CycleModel:
         r = sd.row
         return PartInfo(id="bolt", label=f"Bolt ({sd.bolt_gr:g} gr)", kind="rigid_xz",
                         reference="origin = the nock end of the bolt (shot_dynamics bolt_x_B, y 0, the nock's z); "
-                        "angle 0 = the bolt along +X from it. Pose in launch and after_shot only; no bolt geometry "
-                        "in the CAD (BAL-08)",
+                        "angle 0 = the bolt along +X from it. "
+                        + ("Pose from stow.tilt (nocked on the string on the rail, TWIN-SMOOTH display placement) "
+                           "through release, launch and after_shot, ring-down included (the run's bolt_x_B, in flight)"
+                           if self.smooth else "Pose in launch and after_shot only")
+                        + "; no bolt geometry in the CAD (BAL-08)",
                         geometry_ref={"bolt_gr": sd.bolt_gr, "bolt_g": r["bolt_g"], "t_exit_ms": r["t_exit_ms"],
                                       "v_bolt_mps": r["v_bolt_mps"]},
                         source="shot_dynamics")
@@ -1610,6 +1761,13 @@ class CycleModel:
                                         unit="mm", note=f"{sa.scalars[k].source} -> {sb.scalars[k].source}"))
         if self.shot is not None:
             self._mark_replayed_travel(out)
+        if self.smooth:
+            for sm in out:
+                if sm.between == "release.release -> launch.launch" or sm.between.endswith("-> return.rest"):
+                    sm.kind = "blended"
+                    sm.note = (f"{sm.note}. TWIN-SMOOTH: values differ here (two models / the reset between shots); "
+                               "the drawing is blended over the marked window (scalar blend_window) on the "
+                               + ("release side" if sm.between.startswith("release") else "rest dwell after the loop"))
         return out
 
     def _mark_replayed_travel(self, seams: list[Seam]) -> None:
@@ -1619,6 +1777,8 @@ class CycleModel:
         first millimetres of travel are described twice, so the string seems to jump back. Nothing is recomputed:
         the seam is marked (kind "replayed_travel") and its note splits the jump into the replayed travel and the
         two models' latched-x difference."""
+        if self.smooth:
+            return  # TWIN-SMOOTH: release is drawn at the latched state, the travel is not replayed (seam kind blended)
         rows = self.lc.release.rows
         x0 = float(rows[0]["string_B"][0])
         free = next((r for r in rows if r.get("holder") == "free"), None)
@@ -1662,6 +1822,24 @@ class CycleModel:
                            f"static state); after: shot_dynamics E_shot_J at its latched x "
                            f"{x_l:.3f}, basis: {sd['E_shot_basis']}{same_x}"))]
 
+    def _dense_shot(self, samples: list[CycleSample]) -> list[CycleSample]:
+        """TWIN-SMOOTH: shot_dynamics' own samples added inside the timed shot segments (launch, after-shot, ring-down),
+        thinned to DENSE_TOL_MM (cycle_smooth.thin_keys), merged in u order with the uniform ones."""
+        tr = self.shot.track
+        row_of = dict(zip(tr.keys, tr.rows))
+        have = {round(s.u, 9) for s in samples}
+        extra = []
+        for seg in self.segs:
+            if seg.meta.coord_name != "time_s" or not seg.meta.simulated:
+                continue
+            keys = [k for k in seg.keys if k in row_of]
+            for c in cs_mod.thin_keys(keys, [row_of[k] for k in keys]):
+                s = self.sample_segment(seg, c)
+                if round(s.u, 9) not in have and seg.meta.u0 <= s.u < seg.meta.u1:
+                    have.add(round(s.u, 9))
+                    extra.append(s)
+        return sorted(samples + extra, key=lambda s: s.u)
+
     def native_samples(self) -> list[CycleSample]:
         out: list[CycleSample] = []
         for seg in self.segs:
@@ -1677,6 +1855,8 @@ class CycleModel:
         else:
             n = max(2, int(n))
             samples = [self.sample(i / (n - 1)) for i in range(n)]
+            if self.smooth:
+                samples = self._dense_shot(samples)
         events: list[CycleEvent] = []
         prev = None
         for s in (self.native_samples() if n is not None else samples):

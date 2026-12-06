@@ -75,3 +75,76 @@ def test_motion_selftest_on_the_workstation(tmp_path, twin_server):
     assert r["clash_reported"], r["at"]["rear_stop"]
     assert r["console_errors"] == []
     assert r["pass"] is True, r
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# TWIN-SMOOTH: no jumps between stages, the bolt on the rail before the shot and in flight after it
+# ---------------------------------------------------------------------------------------------------------------------
+
+
+def _post_timeline(base: str, body: dict) -> dict:
+    import urllib.request
+
+    req = urllib.request.Request(f"{base}/api/twin/timeline", data=json.dumps(body).encode("utf-8"),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=600) as r:
+        assert r.status == 200
+        return json.loads(r.read().decode("utf-8"))
+
+
+def test_smooth_answer_has_no_jump_at_any_stage_change(twin_server):
+    """tools/twin_motion_check.py on the answer the 3D view plays (cycle.js: n 241, shapes, ring-down, smooth)."""
+    sys.path.insert(0, str(V3D.parents[2]))
+    from tools import twin_motion_check as tmc
+
+    req = {"build": "p2_pick", "n": 241, "include_shapes": True, "ringdown": True, "smooth": True}
+    for shot in ({"bolt_gr": 250, "ea_kN": 300}, {"dry_fire": True, "ea_kN": 300}):
+        p = _post_timeline(twin_server, {**req, **shot})
+        r = tmc.check(p)
+        assert r["n_at_stage_change"] == 0, [j for j in r["jumps"] if j["at_stage_change"]][:5]
+        segs = {w["segment"] for w in r["blend_windows"]}
+        assert segs == {"release", "rest"}, segs
+        assert all(0.0 <= w["weight"] <= 1.0 for w in r["blend_windows"])
+        assert any(sm.get("kind") == "blended" for sm in p["seams"])
+        b = r["bolt"]
+        if "dry_fire" in shot:
+            assert b["n_samples"] == 0  # no bolt in a dry fire
+            continue
+        assert b["first"].startswith("stow.tilt") and b["last"].startswith("after_shot.ring_down"), b
+        assert b["contiguous"] and b["last_x_B"] > 1000.0  # well clear of the crossbow (front of the body x ~0)
+        S = p["samples"]
+        tp = [s for s in S if s["phase"] in ("trigger_pull", "release")]
+        assert all("bolt" in s["poses"] and not any(m["item"] == "bolt" for m in s["missing"]) for s in tp)
+        ring = [s for s in S if s["segment"] == "ring_down"]
+        xs = [s["poses"]["bolt"]["origin_B"][0] for s in ring]
+        assert all(b2 > a for a, b2 in zip(xs, xs[1:])), "the bolt keeps flying forward"
+        assert all(s["scalars"]["bolt_x_B"]["value"] == s["poses"]["bolt"]["origin_B"][0] for s in ring)
+
+
+def test_default_answer_is_unchanged_without_smooth(twin_server):
+    p = _post_timeline(twin_server, {"build": "p2_pick", "bolt_gr": 250, "ea_kN": 300, "n": 241, "include_shapes": True,
+                                     "ringdown": True})
+    S = p["samples"]
+    assert len(S) == 241 and not any("blend_window" in s["scalars"] for s in S)
+    assert not any("bolt" in s["poses"] for s in S if s["phase"] in ("stow", "trigger_pull", "release"))
+    assert not any("bolt" in s["poses"] for s in S if s["segment"] == "ring_down")
+    assert "smooth" not in p["twin_request"]
+
+
+@pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
+def test_smooth_selftest_in_headless_browser(tmp_path, twin_server):
+    out = dump_dom(
+        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+         "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
+         f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1400,900", "--virtual-time-budget=120000",
+         "--dump-dom", f"{twin_server}/web/3d/index.html?build=p2_pick&selftest=smooth&shadows=0"],
+        tmp_path / "prof", timeout=400,
+    )
+    m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', out, re.S)
+    assert m and m.group(1).strip(), "smooth self-test did not run"
+    r = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
+    assert r.get("error") is None, r.get("error")
+    assert r["requested"] is True
+    assert r["bolt_ok"] is True, r["bolt"]
+    assert r["cross_ok"] is True, r["cross"]
+    assert r["console_errors"] == [] and r["pass"] is True, r

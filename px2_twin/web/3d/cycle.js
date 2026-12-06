@@ -590,6 +590,9 @@ export async function fetchTwin(url, init, onWait = () => {}, fetchFn = fetch, m
   }
 }
 
+// TWIN-SMOOTH: the twin answer's display layer (no jumps between stages, the bolt on the rail before the shot and in
+// flight after it; px2_twin/core/cycle_smooth.py). Opt-in on the API: every twin answer the 3D view plays asks for it.
+export const TWIN_SMOOTH = true;
 export const TWIN_REQUEST = { n: V1_READS.request.n, include_shapes: V1_READS.request.include_shapes };
 // TWIN-RING: the viewer asks for the after-shot ring-down (segment after_shot.ring_down, past BAL-03's audited end)
 export const TWIN_RINGDOWN = true;
@@ -598,7 +601,7 @@ export function loadTwinTimeline(req, onWait, fetchFn = fetch) {
   return fetchTwin("/api/twin/timeline", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...req, ...TWIN_REQUEST, effort: true }), // TWIN-10: the effort block (TWIN-8, opt-in)
+    body: JSON.stringify(Object.assign({ ...req, ...TWIN_REQUEST, effort: true }, { smooth: TWIN_SMOOTH })), // TWIN-10: the effort block (TWIN-8, opt-in); TWIN-SMOOTH
   }, onWait, fetchFn);
 }
 
@@ -665,7 +668,9 @@ function buildTimelineV1(contract) {
 }
 
 // v1 lookup. The numbers come from ONE sample: the nearest to u. `blend` gives the two samples
-// around u (same segment only) and the fraction, for drawing; it is never used for a number.
+// around u and the fraction, for drawing; it is never used for a number. TWIN-SMOOTH: across a segment boundary too
+// (before, only inside one segment: every stage change was drawn as a snap); the loop back (u 1 -> 0) is the dwell's
+// marked blend window in the answer, not a blend here.
 function frameAtV1(contract, bands, u) {
   const fr = contract.frames;
   const uu = Math.max(0, Math.min(1, u));
@@ -685,6 +690,5 @@ function frameAtV1(contract, bands, u) {
   const near = t < 0.5 ? i0 : i1;
   const frame = fr[near];
   const band = bands.find((b) => b.key === frame.phase) || bands[0];
-  const same = i1 > i0 && fr[i0].phase === fr[i1].phase && fr[i0].segment === fr[i1].segment;
-  return { band, frameIndex: near, frame, k: band.frames.indexOf(near), blend: same && t > 0 ? { a: fr[i0], b: fr[i1], t } : null };
+  return { band, frameIndex: near, frame, k: band.frames.indexOf(near), blend: i1 > i0 && t > 0 ? { a: fr[i0], b: fr[i1], t } : null };
 }
