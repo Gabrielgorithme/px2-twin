@@ -29,11 +29,29 @@ backend numbers to colours.
 
 ## 1. What the brief missed (these change the plan)
 
-**F1. Nobody has measured where the time goes.** The list above comes from reading code. Two likely large costs are
-not on it: the 2D workstation redraw inside the "frame" hook (`cursorAll()`: every plot cursor and five mechanism
-sections, `workstation.js:214-272`), and `animate.js` (limb meshes: `computeVertexNormals()` + bounding sphere per
-frame, string tubes rebuilt, `animate.js:592-650`). So the first task is a measuring harness, and its ranking may
-reorder P1.
+**F1. The main cause of today's lag is not on the brief's list (measured 12-06, after the first version of this
+plan).** Workstation page, PC's graphics card (RTX 3060), 1024 x 768, 60 sample steps, medians, two FE workers busy
+on the PC:
+
+| Per sample step | ms |
+|---|---|
+| Script in total | 38 to 54 |
+| Drawing the 3D scene (render + finish), 460 draw calls, 246,635 triangles | 10 to 12 |
+| 2D workstation hook (`cursorAll`), run twice per step | 30 to 42 |
+| ... `PinSection.draw` (both runs) | 24.7 |
+| ... of which `Section2D.hatchPath`, 32 calls | 23.2 |
+| ... the other sections, grid and plot cursors | about 12 |
+| Animation (limbs, strings, poses) | 3.0 |
+| Force overlays | 2.8 |
+| Panels, legend, tree, read-outs | about 4 |
+| Effort colours 0.5, **FE colours 0.4** (2 parts, 5,368 vertices), material reset 0.2 | about 1 |
+
+So the twin runs at 15 to 20 frames per second while the timeline moves, three quarters of that is the 2D sections,
+and half of everything is one function that strokes hatch lines one by one. Drawing the same lines in one stroke
+was tried on the live page: hook 30.3 -> 17.8 ms, pixels identical. Task **PERF-W2D** (first in the viewer line)
+fixes this. The brief's items are real but small today: the FE colour loop costs 0.4 ms now; at 75 ns per vertex it
+becomes about 60 ms per step on 20 FE parts drawn on their FE surface (800k vertices), which is why GPU-1 is still
+needed before FE-DMESH.
 
 **F2. The display mesh is far too coarse for a stress picture (measured).** The demo part
 `SliderBody_MidPlateV2#1` has 2,684 vertices and 2,532 triangles for a 280 x 34 x 4 mm plate. **80 % of its surface
@@ -246,7 +264,7 @@ Order and parallelism (files chosen so parallel tasks do not touch the same file
 
 ```
 viewer line (viewer.js, looks.js, effort.js, workstation.js, overlays.js, polish.js, server.py):
-  PERF-0 -> PERF-1 -> PERF-2 -> PERF-3            (-> PERF-4 only on measured need, not queued)
+  PERF-W2D -> PERF-0 -> PERF-1 -> PERF-2 -> PERF-3   (-> PERF-4 only on measured need, not queued)
 FE line (fe_stress.js, fe_check.js, test_fe_tex.py, fe_fields.py, tools/fe/twin.py):
   GPU-1 -> FE-DMESH -> GPU-2 -> GPU-3
 last: PERF-5 (after PERF-3 and GPU-3)
@@ -262,6 +280,16 @@ browser self-tests launched from PowerShell, handoff with `## Decisions` and the
 lists stay short (named files), per the run's rule.
 
 ### P0
+
+**PERF-W2D: the 2D workstation redraw** (added after the measurement of F1; card `run2/specs/PERF-W2D.md`)
+- Files: `ws/sec2d.js`, `ws/mech.js`, `ws/section.js`, `viewer.js` (the one-hook-run fix only), `ws_v/a/a.js` (check
+  entry), new `ws_v/a/w2d_check.js`, new `test_ws2d.py`.
+- Work: hatch lines in one stroke; one "frame" hook run per `setU`; each 2D section redraws only when the values it
+  reads changed.
+- Acceptance: zero different pixels on every 2D canvas at 12 samples, after a theme switch and a resize; one hook
+  run per step; hook time per step at least 60 % lower in the same run.
+- Expected: script per step from 38-54 ms to about 15 ms on the PC; with the 3D drawing, from 15-20 to about 35-40
+  frames per second.
 
 **PERF-0: measure first (harness + baseline)**
 - Files: new `px2_twin/web/3d/perf.js`, new `ws_v/a/perf_check.js`, new `test_perf.py`; `viewer.js` (timer marks

@@ -4,8 +4,11 @@ Added 2026-12-06 by the coordinator. Part of the TWIN-GPU plan (`run2/specs/TWIN
 and 7 first). Gabriel's goal: the twin plays, scrubs and orbits smoothly, also with FE stress colours on.
 
 ### Why
-The plan's list of slow spots comes from reading code. Nobody has measured. This task builds the measuring tool the
-later tasks use for their before/after numbers, and tells us what is really slow. It changes no behaviour.
+The plan's list of slow spots came from reading code. A first measurement by hand (coordinator, 12-06, table in
+`run2/specs/PERF-W2D.md`) found the main cause somewhere else, in the 2D workstation; PERF-W2D fixes that, before
+this task if the queue allowed it. This task builds the permanent measuring tool the later tasks use for their
+before/after numbers, and ranks what is left. It changes no behaviour. Compare your numbers with that first table
+(and with `docs/handoffs/PERF-W2D.md` if it exists), and say which state of the code you measured.
 
 ### Work
 1. New `px2_twin/web/3d/perf.js`: one exported object `perf`.

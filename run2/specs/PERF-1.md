@@ -4,14 +4,14 @@ Added 2026-12-06 by the coordinator. Part of the TWIN-GPU plan (`run2/specs/TWIN
 and 5). Needs PERF-0's harness and its handoff (`docs/handoffs/PERF-0.md`).
 
 ### Why
-Every sample change today resets the materials of all 214 parts, rebuilds three hidden panels and the contour legend,
-and redraws the 2D workstation twice. None of it depends on what changed. Read PERF-0's ranking first: if it shows a
-large cost that is not below, add it to your handoff as a proposed task; do not widen this one.
+Every sample change today resets the materials of all 214 parts and rebuilds three hidden panels and the contour
+legend. None of it depends on what changed. Measured before any fix (coordinator, 12-06): panels and read-outs about
+4 ms per step, effort colours 0.5 ms, the material reset 0.2 ms; so the gain here is the panels, a few ms, on top of
+PERF-W2D's. Read PERF-0's ranking first: if it shows a large cost that is not below, add it to your handoff as a
+proposed task; do not widen this one.
 
 ### Work
-1. **Double redraw** (`viewer.js:1138-1141`, `:679-686`): `refreshEffort({ hooks = true } = {})`; `setU()` calls
-   `refreshEffort({ hooks: false })` and keeps its own single `runHooks("frame", S)` after it. Every other caller
-   of `refreshEffort` keeps the hooks.
+1. **Double redraw**: already fixed by PERF-W2D (one hook run per `setU`). Keep its counter check passing.
 2. **Appearance signature** (`viewer.js:597-605`): build a string from the look, the selected part, effort on and its
    mode, FE on with its case and scaling mode, a counter that goes up at each new answer, a counter that goes up
    when FE field data arrives, and the page background override.
@@ -54,8 +54,8 @@ large cost that is not below, add it to your handoff as a proposed task; do not 
 - With a part selected, 60 steps create no new material (a counter in `LookManager`).
 - `GET /web/3d/viewer.js` has `Cache-Control: no-cache`; a second request with `If-None-Match` answers 304
   (server test).
-- Script time per step in scenario B (effort colours) at least 30 % below `perf_baseline.json`, measured in the same
-  session as a fresh baseline run of the old commit if the PC's load differs; the number is reported either way.
+- The harness stages this task targets (panels, legend, tree, `refreshEffort`) together at least 60 % below
+  `perf_baseline.json`; the whole script time per step is reported, not asserted.
 - `test_twin11.py`, `ws_v/a/test_ws_v_a.py`, `test_effort.py`, `test_fe_tex.py` pass.
 
 ### Output
