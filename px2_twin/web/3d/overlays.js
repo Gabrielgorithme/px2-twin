@@ -411,4 +411,17 @@ export function registerDefaultOverlays(reg) {
     update: () => {},
     onToggle: (on, ctx) => ctx.onEffort?.(on),
   });
+
+  // FE-TEX: per-vertex 3D FE stress colour mode (data/fe_fields). Parts without a field keep their effort or material colour.
+  reg.register({
+    key: "fe_stress",
+    label: "FE stress (3D per-vertex)",
+    defaultOn: false,
+    available: (ctx) =>
+      ctx.feAvailable
+        ? { ok: true }
+        : { ok: false, reason: "no FE fields discovered under data/fe_fields/" },
+    update: () => {},
+    onToggle: (on, ctx) => ctx.onFeStress?.(on),
+  });
 }

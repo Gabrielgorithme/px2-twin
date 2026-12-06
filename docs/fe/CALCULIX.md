@@ -14,7 +14,7 @@ reactions, contact, time, memory), keeps the logs in a file it names, caches by 
 from tools import fe
 case = dict(name="clamp_brace",                                    # letters, digits, _ and - only
             geometry={"part": "SliderBody_MidPlateV2#1"},           # or "x.step", {"box": [...]}, {"py": "mod:fn"}
-            material="6061-T6",                                     # or a list per body, or {"E":..,"nu":..,"Sy":..}
+            material="7075-T6",                                     # or a list per body, or {"E":..,"nu":..,"Sy":..}
             fix=[fe.fix(fe.cyl([-229.9, 0, 6.0], [0, 1, 0], 1.513, tol=0.03))],            # held hole
             loads=[fe.force({"box": [[-110, 3, 14], [-106, 8, 16]], "normal": [0, 0, 1], "centroid": True},
                             [-17.0, 0, -91.5])],                    # N, spread over the faces
@@ -42,10 +42,25 @@ module's source, so editing that file re-solves).
 out (a groove not in the CAD yet). Faceted, so mid-nodes are straight and curvature sizing is off.
 
 **4. Stress onto the twin (for the stress-texture view):**
-`fe.map_to_twin(r, "SliderBody_MidPlateV2#1", load_case="L1 cocking", load="F 171 N at E40", source="MID-BR")`
-→ `data/fe_fields/<part>/<case>.vm.f16`, `.u.f16` (one float16 per GLB vertex, GLB order) and `.json` (part, mesh set,
-load, allowable, units, `scales_linearly`, and the mapping check: peak within one element, matching points within 5 %).
+`fe.map_to_twin(r, "SliderBody_MidPlateV2#1", load_case="L1_cocking_MID_BR_pick_7075", load="...", source="MID-BR")`
+→ `data/fe_fields/<part>/<case>.vm.f16`, `.u.f16` (one float16 per GLB vertex, GLB order) and `.json` (`px2.fe_field` v1.1).
 CLI: `python -m tools.fe map case.json --part NODE --load-case NAME --load "TEXT" --source STUDY`.
+
+**5. Repeatable manifest export (`export-all`):**
+Register studies in `data/fe_fields/manifest.json` (`format: "px2.fe_manifest"`, `entries: [{part, mirror_parts, fe_key, body, load_case, case_group, load, allowable_MPa, allowable_name, source, scaling, not_converged}]`) and run:
+`python -m tools.fe export-all [--mesh-set NAME] [--manifest PATH] [--force]`
+Maps every registered study (and any `mirror_parts` mirrored across `y = 0`) from `C:\PX2work\fe_cache\<key>` onto the active twin mesh set without invoking `fe.solve()`. Incremental and idempotent: skips fields whose `version == "1.1"`, `glb_sha256`, `fe_key`, allowable, and `scaling` already match.
+
+### Field format `px2.fe_field` v1.1 (backward-compatible with v1.0)
+Additive fields on top of v1.0 (`part`, `mesh_set`, `glb_sha256`, `n_vertices`, `allowable_MPa`, `scales_linearly`, `governing_peak`, `part_max`, `check`, `label: "simulated"`):
+- `case_group`: `"latched" | "shot_peak" | "dry_fire"` so the viewer auto-selects the case for the active twin phase.
+- `allowable_name`: e.g. `"7075-T6 Sy 455 MPa (MID-BR D1)"`.
+- `not_converged`: list of singular/mesh-divergent regions `[{"where": ..., "at_B": [x,y,z], "radius_mm": r, "vertices": [i,...], "values_MPa": [...], "note": ...}]`; if `vertices` is omitted, `map_to_twin` fills vertex indices within `radius_mm` of `at_B`. The viewer marks these vertices in magenta (`#ff00ff`) and never colours them as a stress value.
+- `scaling`:
+  - `{"mode": "linear", "channel": "<load key>", "ref_load_N": float, "ref_source": str, "ratio_check": {"other_channel": str, "ref_ratio": float, "tol": float} | null, "valid_u_max": float, "note": str}`
+  - `{"mode": "superposition", "basis": [{"channel": str, "ref_load_N": float, "fe_key": str, "tensor_f16": str}], ...}`
+  - `{"mode": "none", "note": "nonlinear contact/plastic — baked at ref load"}` (enforced automatically whenever `result["linear"]` is false).
+- Staleness: if `glb_sha256` does not match the active `px2.glb`, the API marks `stale: true` and the viewer refuses to paint it onto the mesh.
 
 ## Defaults, settings and what to report
 - Mesh: h = diagonal/25 unless given; `refine=[{"at", "r", "h"}]` local sizes; `fields=["gmsh MathEval expr"]`.

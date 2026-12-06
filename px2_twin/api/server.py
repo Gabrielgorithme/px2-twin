@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import os
 from contextlib import asynccontextmanager
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.responses import RedirectResponse
@@ -285,3 +286,70 @@ def twin_timeline(req: TwinTimelineRequest):
     except RuntimeError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
     return Response(content=body, media_type="application/json")
+
+
+# ---- FE-TEX: read-only FE fields + live linear parameter scaling ---------------------------------------------------
+
+
+class FEScaleRequest(BaseModel):
+    build: str = "p2_pick"
+    bolt_gr: float | None = None
+    dry_fire: bool = False
+    ea_kN: float | None = None
+    n: int | None = 241
+    ringdown: bool = False
+    smooth: bool = False
+    sample_index: int | None = None
+    include_samples: bool = True
+    mesh_set: str | None = None
+
+
+@app.get("/api/fe_fields")
+def fe_fields_list(mesh_set: str | None = None, build: str | None = None):
+    """Auto-discover all exported FE field cases under data/fe_fields/."""
+    from px2_twin.twin.fe_fields import discover_fe_fields
+
+    return discover_fe_fields(mesh_set=mesh_set, build=build)
+
+
+@app.post("/api/fe_fields/scale")
+def fe_fields_scale(req: FEScaleRequest):
+    """Compute live scaling factors for all registered FE fields from the current twin build/parameters."""
+    from px2_twin.twin.fe_fields import compute_fe_scales
+    from px2_twin.twin.service import NotReady, SERVICE
+
+    try:
+        body = SERVICE.timeline(
+            build=req.build, bolt_gr=req.bolt_gr, dry_fire=req.dry_fire, ea_kN=req.ea_kN,
+            n=req.n, include_shapes=False, effort=False, ringdown=req.ringdown, smooth=req.smooth,
+        )
+    except NotReady as exc:
+        return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
+                                                      "progress": exc.progress, "retry_after_s": 2})
+    except (FileNotFoundError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    payload = json.loads(body)
+    return compute_fe_scales(
+        payload, sample_index=req.sample_index, include_samples=req.include_samples,
+        mesh_set=req.mesh_set, build=req.build,
+    )
+
+
+@app.get("/api/fe_fields/{rel_path:path}")
+def fe_field_file(rel_path: str, request: Request):
+    """Serve one read-only file (.json, .vm.f16, .u.f16) strictly under data/fe_fields/."""
+    from px2_twin.twin.fe_fields import resolve_fe_field_path
+
+    raw_url = request.url.path
+    if ".." in raw_url or "%2e" in raw_url.lower() or "\\" in raw_url or "%5c" in raw_url.lower():
+        raise HTTPException(status_code=403, detail="Path outside data/fe_fields refused")
+    try:
+        target = resolve_fe_field_path(rel_path)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    media = "application/json" if target.suffix.lower() == ".json" else "application/octet-stream"
+    return FileResponse(str(target), media_type=media)
