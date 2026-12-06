@@ -1027,6 +1027,109 @@ def T50_an_empty_light_merge_paths_turns_it_off():
     assert "tests/test_unrelated.py" in test_runs(c), "the full suite did not run every test file"
 
 
+# Antigravity backend (AGY_PORT.md): a stand-in for `agentapi` that runs the `claude` stand-in above on the task part
+# of the prompt and writes its answer to the RESULT_FILE the preamble names, plus a stand-in language server that
+# answers every ConversationService / LanguageServerService call with an idle conversation.
+FAKE_AGY = r'''
+import json, os, re, subprocess, sys
+a = sys.argv[1:]
+if a[0] == "send-message":
+    print(json.dumps({"response": {"sendMessage": {"recipientId": a[-2]}}})); sys.exit(0)
+full, model = a[-1], [x for x in a if x.startswith("--model=")][0].split("=", 1)[1]
+pre, prompt = full.split("\n---\n\n", 1)
+resf = re.search(r"^RESULT_FILE: (.+)$", pre, re.M).group(1).strip()
+with open(os.environ["FAKE_AGY_LOG"], "a") as f:
+    f.write(json.dumps({"model": model, "cwd": os.getcwd(), "reads_claude_md": "CLAUDE.md" in pre,
+                        "shell_only": "BypassSandbox" in pre, "has_ids": bool(os.environ.get("ANTIGRAVITY_CSRF_TOKEN"))}) + "\n")
+p = subprocess.run([sys.executable, os.environ["FAKE_CLAUDE"], "-p", prompt, "--model", model], capture_output=True, text=True)
+if p.returncode:
+    print(p.stderr, file=sys.stderr); sys.exit(p.returncode)
+text = json.loads(p.stdout)["result"]
+if "```" in text:
+    open(resf, "w", encoding="utf-8").write(text)
+print(json.dumps({"response": {"newConversation": {"prompt": "...", "conversationId": "fake-%d" % os.getpid()}}}))
+'''
+AGY_SERVER: list = []
+
+
+def agy_settings(name: str) -> dict:
+    """Settings that point a Ctx at the Antigravity stand-ins (one stand-in language server for the whole selftest)."""
+    import http.server
+    import threading
+    if not AGY_SERVER:
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                ok = self.headers.get("x-antigravity-csrf-token") == "tok"
+                body = json.dumps({"state": {"runState": "RUN_STATE_IDLE"}} if ok else {"code": "unauthenticated"}).encode()
+                self.send_response(200 if ok else 401)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *a):
+                pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        AGY_SERVER.append(srv)
+    home = os.path.join(BASE, name, "agy_home")
+    os.makedirs(os.path.join(home, "daemon"))
+    json.dump({"pid": 1, "httpPort": AGY_SERVER[0].server_address[1], "csrfToken": "tok"},
+              open(os.path.join(home, "daemon", "hub_1.json"), "w"))
+    fake = os.path.join(BASE, name + "_fake_agy.py")
+    open(fake, "w", encoding="utf-8").write(FAKE_AGY)
+    return {"agent_backend": "antigravity", "agy_exe": [PY, fake], "agy_home": home, "agy_poll_s": 0.2,
+            "agy_idle_grace_s": 1, "agy_models": {"default": "pro", "cheap": "flash"}}
+
+
+def agy_env(c: Ctx) -> None:
+    os.environ["FAKE_CLAUDE"] = os.path.join(c.root, "fake_claude.py")
+    os.environ["FAKE_AGY_LOG"] = os.path.join(c.root, "agy_calls.jsonl")
+
+
+@test
+def T51_antigravity_backend_builds_audits_and_merges():
+    c = Ctx("t51", [task("A", model="cheap")], {"A.builder": [W("a.txt")]}, **agy_settings("t51"))
+    agy_env(c)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.st() == {"A": "done"} and "a.txt" in c.on_main(), (c.st(), out[-900:])
+    assert [x["model"] for x in c.calls("A")] == ["flash", "pro"], "run2 model names were not mapped (agy_models)"
+    rows = [json.loads(l) for l in open(os.environ["FAKE_AGY_LOG"])]
+    assert all(r["reads_claude_md"] and r["shell_only"] and r["has_ids"] for r in rows), rows
+    assert all(os.path.normcase(r["cwd"]).startswith(os.path.normcase(os.path.join(c.root, "wt2"))) for r in rows), rows
+    m = [json.loads(l) for l in open(os.path.join(c.root, "run2_state", "metrics.jsonl"))]
+    assert [x["model"] for x in m] == ["agy:flash", "agy:pro"] and all(x["cost_usd"] == 0.0 for x in m), m
+    logs = os.listdir(os.path.join(c.root, "run2_state", "agy"))
+    assert len([f for f in logs if f.endswith("_result.md")]) == 2, logs
+
+
+@test
+def T52_antigravity_rate_limit_and_missing_result_follow_the_claude_rules():
+    c = Ctx("t52", [task("A")], {"A.builder": [{"rc": 1, "stderr": "RESOURCE_EXHAUSTED: quota"}, {"noblock": True},
+                                               W("a.txt")]}, **agy_settings("t52"))
+    agy_env(c)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.st() == {"A": "done"}, (c.st(), out[-900:])
+    assert "rate/usage limit hit" in out, out[-900:]
+    assert len(c.calls("A", "builder")) == 3, c.calls("A", "builder")
+
+
+@test
+def T53_no_language_server_is_an_infra_failure_not_a_verdict():
+    s = agy_settings("t53")
+    os.remove(os.path.join(s["agy_home"], "daemon", "hub_1.json"))
+    c = Ctx("t53", [task("A")], {"A.builder": [W("a.txt")]}, infra_retries=1, **s)
+    agy_env(c)
+    saved = {k: os.environ.pop(k) for k in ("ANTIGRAVITY_LS_ADDRESS", "ANTIGRAVITY_CSRF_TOKEN") if k in os.environ}
+    try:
+        rc, out = c.run("run", "--workers", "1", "--skip-preflight")
+    finally:
+        os.environ.update(saved)
+    assert c.st() == {"A": "needs_human"} and not c.calls("A"), (c.st(), out[-900:])
+    assert "no language server answers" in out, out[-900:]
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
