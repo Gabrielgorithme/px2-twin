@@ -791,10 +791,10 @@
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: draw BOLT-G's redesigned BoltGuide (Gabriel 12-05: redesign, not just the wall cut)",
-   "spec": "run2/specs/BOLT-G.md (CAD-E); docs/cad/BOLT-G_design.md; docs/handoffs/BOLT-G.md (Gabriel's pick if noted); DESIGN_LOCK section 6 in full.",
+   "spec": "run2/specs/BOLT-G.md (CAD-E); docs/cad/BOLT-G_design.md; docs/handoffs/BOLT-G.md (Gabriel's pick if noted); DESIGN_LOCK section 6 in full. Gabriel picked option R (12-05 21:00): the new one-set-up guide with the R3.0 trough, square lugs and dog-bone reliefs in MidPlateV2's pockets, plus the BoltHold arm replacing the BoltSpring. MidPlateV2 was changed by CAD-STOW before you (bridge and stow groove): reload it and add the dog-bones by editing its pocket sketch, without touching CAD-STOW's features.",
    "acceptance": [
     "DESIGN_LOCK section 6 in full (backup zip, originating sketches edited, fully defined design-intent sketches, save after each feature, zero rebuild errors); new mates unsuppressed in Preload and Load; frame still grounded.",
-    "BOLT-G's recommended design (or Gabriel's pick) drawn on the BoltGuide, BoltSpring and any new part.",
+    "BOLT-G's option R (Gabriel's pick) drawn: new BoltGuide, BoltHold arm and bracket, dog-bone reliefs in MidPlateV2's pockets (CAD-STOW's bridge and groove untouched); BoltSpring suppressed.",
     "Interference table: string and cables at latch, mid-shot and stowed; carriage over its stroke; nut at its angles; bolt seated. Zero interference with the bolt seated and the string latched.",
     "docs/cad/CAD-E.md and docs/handoffs/CAD-E.md with ## Decisions."
    ]
@@ -1045,16 +1045,17 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-Z",
+    "CAD-CARW",
     "CAD-E",
-    "CAD-SYNC",
-    "STR-MODEL",
-    "TWIN-UI2",
-    "TIP-PIN",
-    "CAD-R",
     "CAD-GAB2",
     "CAD-GAB2C",
-    "CAD-CARW"
+    "CAD-R",
+    "CAD-STOW",
+    "CAD-SYNC",
+    "CAD-Z",
+    "STR-MODEL",
+    "TIP-PIN",
+    "TWIN-UI2"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_partmap.py px2_twin/web/3d/test_viewer3d.py",
    "title": "Re-import the complete CAD into the twin after every CAD task (Gabriel 12-04): new mesh set, the workstation and 3D view open on it",
@@ -1071,16 +1072,17 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "TWIN-EXP2",
-    "STR-SEAT",
+    "CAD-CARW",
     "STR-MODEL",
-    "CAD-CARW"
+    "STR-SEAT",
+    "TWIN-EXP2",
+    "TWIN-SMOOTH"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_animate.py",
    "title": "Twin: the string's hand-over from the carriage to the nut, animated properly on the new CAD (Gabriel 12-05: today's snap onto the nut is really bad)",
-   "spec": "Gabriel 12-05: 'On the twin string animation there's an attempt at making it snap to the nut when cocking forward and it locks in, but it's really bad. Should be checked out once the new CAD is re-imported.' Runs on TWIN-EXP2's new mesh set (the CAR-W carriage, STR-MODEL's served strings). Work with numbers, not screenshots (Gabriel 12-05: save tokens and time). 1) Build a small reusable checker (tools/twin_string_check.py plus a one-paragraph how-to in its docstring): it gets, per sample, the string points the viewer actually draws (one headless run of the drawing function, or the same function called from Node, exported once to JSON) and the theoretical contact from STR-SEAT's seat function, and checks numerically for every sample from the end of the draw through the rear stop, carriage forward, latch and stow: the jump of each contact point between samples, the gap or penetration to the nut and slider meshes (signed distance), and the deviation from the theoretical contact. It prints about 10 lines (worst frames and values against thresholds you state) and writes the full table to a file. 2) Run it on today's animation to find what is wrong, fix the string drawing and the hand-over channel so every check passes (on the sliders while cocking, taken by the nut as the carriage goes forward, resting in the nut seat; continuous, no penetration). The seat function is the truth; if it is itself wrong, say so with numbers instead of patching the drawing. 3) No pictures: Gabriel checks the result in the twin himself. docs/handoffs/TWIN-SNAP.md with the checker's before/after summary and ## Decisions. Change only the string drawing and the hand-over channel; the rest of the viewer stays.",
+   "spec": "Gabriel 12-05: 'On the twin string animation there's an attempt at making it snap to the nut when cocking forward and it locks in, but it's really bad. Should be checked out once the new CAD is re-imported.' Runs on TWIN-EXP2's new mesh set (the CAR-W carriage, STR-MODEL's served strings). Work with numbers, not screenshots (Gabriel 12-05: save tokens and time). 1) Extend TWIN-SMOOTH's checker (tools/twin_motion_check.py) rather than writing a new one: it gets, per sample, the string points the viewer actually draws (one headless run of the drawing function, or the same function called from Node, exported once to JSON) and the theoretical contact from STR-SEAT's seat function, and checks numerically for every sample from the end of the draw through the rear stop, carriage forward, latch and stow: the jump of each contact point between samples, the gap or penetration to the nut and slider meshes (signed distance), and the deviation from the theoretical contact. It prints about 10 lines (worst frames and values against thresholds you state) and writes the full table to a file. 2) Run it on today's animation to find what is wrong, fix the string drawing and the hand-over channel so every check passes (on the sliders while cocking, taken by the nut as the carriage goes forward, resting in the nut seat; continuous, no penetration). The seat function is the truth; if it is itself wrong, say so with numbers instead of patching the drawing. 3) No pictures: Gabriel checks the result in the twin himself. docs/handoffs/TWIN-SNAP.md with the checker's before/after summary and ## Decisions. Change only the string drawing and the hand-over channel; the rest of the viewer stays.",
    "acceptance": [
-    "Reusable checker tools/twin_string_check.py: per-sample drawn string vs theoretical contact, sample-to-sample jump, signed distance to nut and slider meshes; ~10-line summary, full table to a file; a test for it.",
+    "TWIN-SMOOTH's tools/twin_motion_check.py extended: per-sample drawn string vs theoretical contact, sample-to-sample jump, signed distance to nut and slider meshes; ~10-line summary, full table to a file; a test for it.",
     "Before/after checker summaries: after the fix, every sample passes (no jump above the stated threshold, no penetration, deviation from STR-SEAT's seat within the stated tolerance).",
     "No pictures (Gabriel looks in the twin); docs/handoffs/TWIN-SNAP.md with ## Decisions; viewer self-tests pass from PowerShell."
    ]
@@ -1145,20 +1147,21 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "GAB-EDITS",
     "BAL-04",
-    "CAD-R",
-    "TIP-PIN",
-    "CAD-TOOLS",
+    "CAD-CARW",
     "CAD-FIX",
-    "CAD-SAFE",
-    "CAD-STR",
-    "STR-MODEL",
-    "CAD-SYNC",
     "CAD-GAB2",
     "CAD-GAB2C",
-    "CAD-CARW",
-    "DRY-PAST"
+    "CAD-R",
+    "CAD-SAFE",
+    "CAD-STOW",
+    "CAD-STR",
+    "CAD-SYNC",
+    "CAD-TOOLS",
+    "DRY-PAST",
+    "GAB-EDITS",
+    "STR-MODEL",
+    "TIP-PIN"
    ],
    "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "SolidWorks: verify the assembly and export the Prototype 2 pack",
@@ -1705,6 +1708,40 @@
    ]
   },
   {
+   "id": "MID-BR",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-CARW"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "MidPlateV2 front bridge that takes the stow groove for the new carriage tooth (CAR-W D4, CAD-CARW D4): compare fixes, pick the least disruptive; no SolidWorks",
+   "spec": "Coordinator 12-05. The new carriage (CAR-W, drawn by CAD-CARW, with Gabriel's longer tooth: front x_C 8.0, Chamfer1, Fillet8) can't fold away at the front until MidPlateV2 has a groove the tooth swings through: sized by CAD-CARW at 66.1 mm2 with 0.3 mm clearance (B x -24.3...+10.0, z 4.6...23.0; CAR-W's was 58.2 mm2). That groove crosses MidPlateV2's only front bridge, which CAR-W found already over 6061's 240 MPa with the smaller groove (279 MPa at MidPlateV2's 15.5 N share, SF 0.86; docs/handoffs/CAR-W.md section 3 and D4; docs/handoffs/CAD-CARW.md D4). Stowing is a function to keep (rule 8a). 1) List MidPlateV2's functions and the bridge's load cases (front pin reaction over the stroke, dry fire, stowed handling), with numbers. 2) Compare explicitly, with numbers for each: (a) MidPlateV2 in 7075-T6 (static and fatigue over the shots, machining unchanged); (b) a re-shaped bridge (a taller or wider section where the front slot and the groove allow); (c) a better-founded load share (the pin across MidPlateV2 and OutPlateV2, FE), which may show the 15.5 N share is too high or too low; (d) CAR-W's fallback, the tooth outboard at |y| 6.2-7.2, only if (a)-(c) can't work. Combine (a)+(b) if needed. Use the larger 66.1 mm2 groove. 3) Pick the one that keeps every function and undoes the least drawn work; give the bridge SF static and in fatigue (target as for the other plates), and the FrontSpacer pocket CAR-W described. Machinability per rule 22a (MidPlateV2 is a flat plate Gabriel machines). 4) docs/handoffs/MID-BR.md (plain lines for Gabriel at the top, comparison table, ## Decisions) and docs/cad/MID-BR_design.md drawable by CAD-STOW (sketch, dimensions, material). No pictures.",
+   "acceptance": [
+    "MidPlateV2 functions and bridge load cases listed with numbers; the 66.1 mm2 groove used.",
+    "Options (a) 7075, (b) re-shaped bridge, (c) load share by FE compared with static and fatigue numbers; (d) only if needed; pick justified as least disruptive with every function kept; machinability checked.",
+    "docs/handoffs/MID-BR.md with ## Decisions and docs/cad/MID-BR_design.md drawable by CAD-STOW. No SolidWorks, no pictures."
+   ]
+  },
+  {
+   "id": "CAD-STOW",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "MID-BR",
+    "CAD-CARW"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "SolidWorks: MidPlateV2 bridge fix and stow groove, FrontSpacer pocket, so the new carriage folds away at the front (MID-BR's design)",
+   "spec": "Draw docs/cad/MID-BR_design.md: MidPlateV2's bridge fix (material and/or section) and the stow groove sized by CAD-CARW for Gabriel's tooth (docs/handoffs/CAD-CARW.md D4: 66.1 mm2, 0.3 mm clearance), on MidPlateV2 and its mirror, and the FrontSpacer pocket (CAR-W). DESIGN_LOCK section 6 in full: backup zip first, edit the originating sketches, fully defined design-intent sketches (sketch tool), save after each feature, zero rebuild errors. Check the stow sweep (stowed tilt, every angle of the swing): the tooth, head and closer bushings clear MidPlateV2 and FrontSpacer by >= 0.3 mm, stowed top within its limit; interference volume 0 in the stowed pose. Don't change PlateSliderV3 or Gabriel's tooth. Write docs/cad/CAD-STOW.md and docs/handoffs/CAD-STOW.md with ## Decisions.",
+   "acceptance": [
+    "DESIGN_LOCK section 6 in full; MID-BR's bridge fix, the groove and the FrontSpacer pocket drawn on both sides; PlateSliderV3 and Gabriel's tooth unchanged.",
+    "Stow sweep clear by >= 0.3 mm at every angle, interference 0 stowed, stowed top within its limit; table in docs/cad/CAD-STOW.md; handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "TWIN-HATCH",
    "tier": 1,
    "mode": "auto",
@@ -1737,6 +1774,25 @@
    ]
   },
   {
+   "id": "TWIN-SMOOTH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-RING",
+    "STR-SEAT"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_shot.py px2_twin/web/3d/test_motion.py",
+   "title": "Twin animation: no jumps between stages (string, release, launch into ringing); the bolt seen on the rail before the shot and in flight after it leaves (Gabriel 12-05)",
+   "spec": "Gabriel 12-05, after watching the twin: 'there are some jumps across stages, it should be smoothened, for the string but also at shooting and the transition to ringing. The bolt should also appear a bit before the crossbow shoots so we can see it before it launches. The bolt shouldn't disappear right after leaving.' Work with numbers, not pictures (worker CLAUDE.md: Gabriel looks in the twin himself). 1) Build a reusable checker, tools/twin_motion_check.py (how-to in its docstring, a test for it): from the same timeline the viewer plays (the twin API / cycle data, one export to JSON if the drawing runs in JS), per sample, the pose of every moving part, the string and cable points and the bolt; it measures the jump between consecutive samples (distance, and against the motion's own speed around it) and lists every jump above a threshold you state, with the stage boundary it sits on (return, catch, draw, latch, no simulation, stow, trigger pull, release, launch, after-shot and back to the start of the loop). About 10 lines printed, the full table to a file. 2) Fix the jumps: the string at every stage change, the release and launch, launch into the after-shot ringing (TWIN-RING), and the loop back. Where two sims disagree at a boundary, fix the mismatch at its source if it is a small bookkeeping error (a frame, an offset, a different seat); where it is real (two models), blend over a short window, mark the window in the data, and say so in the handoff. Don't invent motion that hides a real problem. 3) The bolt: visible on the rail, nocked on the string, from the stow (loaded) through the trigger pull, so it is seen before it launches; after it leaves, it keeps flying along its computed path (speed and direction from the shot sim) for the rest of the after-shot, until it is well clear of the crossbow, instead of vanishing. 4) Re-run the checker: no jump above the threshold, the bolt present from stow to the end of the after-shot. docs/handoffs/TWIN-SMOOTH.md with the checker's before/after summary and ## Decisions. Files: the timeline/animation code (cycle.js, shot.js, playback.js, animate.js, px2_twin/core/cycle_adapters.py and what they read). Don't touch the theme, colours, outlines or the stripes (TWIN-EDGE owns them).",
+   "acceptance": [
+    "Reusable checker tools/twin_motion_check.py with a test: per-sample jumps of every moving part, string/cable and bolt, by stage boundary; ~10-line summary, full table to a file.",
+    "Before/after summaries: after the fix no jump above the stated threshold at any stage change (string, release, launch into ringing, loop back); real model mismatches blended over a marked window and listed.",
+    "Bolt on the rail and nocked from stow through trigger pull; after launch it keeps flying along its computed path to the end of the after-shot.",
+    "docs/handoffs/TWIN-SMOOTH.md with ## Decisions; no pictures; viewer self-tests pass from PowerShell."
+   ]
+  },
+  {
    "id": "TWIN-EDGE",
    "tier": 2,
    "mode": "auto",
@@ -1761,14 +1817,15 @@
    "deps": [],
    "tests": "tests/test_line_endings.py tools/fe",
    "title": "CalculiX as the project's reference FE solver, run on Winder: a reusable tool and how-to, then 2-3 past in-house FE studies cross-checked (Gabriel 12-05); per-vertex stress export onto the twin's parts for a later stress-texture view",
-   "model": "claude-fable-5-2",
-   "spec": "Gabriel 12-05: Abaqus Student is capped at 1000 nodes, so the project adopts CalculiX (free, Abaqus-style input, real contact and plasticity) for FE, run on the second PC 'Winder' (i7-8750H 6 cores, 16 GB, idle) so heavy FE no longer competes with SolidWorks on msi. Installed and checked by the coordinator: C:\\PX2work\\tools_ext\\README.md (sources, hashes, the cantilever check: C3D10 tip deflection -0.76 % vs beam theory with shear; gmsh->C3D10 node order: swap gmsh's last two mid-edge nodes). On msi: C:\\PX2work\\tools_ext\\prepomax\\PrePoMax v3.0.0\\Solver\\ccx_dynamic.exe (MKL PARDISO). On Winder: C:\\PX2work\\tools_ext\\ccx_solver\\ccx_dynamic.exe; reach it with `ssh -F C:/PX2work/run2_state/winder/ssh_config winder` and `scp -F ...` (never print or copy the private key; work only under C:\\PX2work on Winder; Winder has no px2 venv: send it .inp files and run ccx there, keep Python on msi). 1) Build tools/fe/ (in git): gmsh geometry/mesh -> .inp (C3D10, node and element sets, material, BCs, loads, surface-to-surface contact with friction, optional elastic-plastic material), run locally or on Winder (one function, a `where` argument, Winder by default; copy in, run, copy back, clean up), read .dat/.frd (displacements, stresses, von Mises, contact pressure) into numpy; peak memory and time printed. Tests: the cantilever, a plate with a hole (Kirsch, Kt 3.0 within 3 %) and a Hertz-type contact (two cylinders or a pin in a bore, peak pressure within 10 % of the closed form) pass on both machines. 2) docs/fe/CALCULIX.md: a short how-to for future agents (when to use it, a 20-line example, mesh convergence and contact settings, what to report), and add one line pointing to it in run2/DESIGN_LOCK.md section 6 or a new short section (coordinator-approved). 3) Cross-check with CalculiX 2-3 past in-house FE studies (pick from STR-16 plate_notch_round, TENS-ROOT root_fe, AS-SIZE-FE clamp_fe, the cam post FE): same geometry, loads and supports, plus real contact where they approximated it; a table of peak stresses in-house vs CalculiX and what explains each difference; say plainly whether any margin changes sign. Don't change any design or sizing yourself: report. docs/handoffs/FE-CCX.md with a 3-5 line plain summary for Gabriel and ## Decisions. 4) Stress on the twin's parts (Gabriel 12-05: a later task will paint FE stress live on the 3D parts instead of one colour per part; prepare for it now, no viewer change): add to tools/fe a function that maps a solve's results onto a twin part's mesh vertices (px2_twin/web/3d/meshes/<set>/, placed with parts.json and px2_twin/web/3d/twin/partmap_*.json) and saves them compactly under data/fe_fields/<part>/ (per-vertex von Mises and u = stress / allowable, float16 binary plus a small JSON: part, mesh set, load case, load applied, allowable, units, source study). State per field whether it may be scaled linearly with load (linear elastic, no contact change) or not (contact, plasticity). Export one cross-checked study's part as a demo and check the mapping: the peak lands within one element of the FE peak, values at matching points within 5 %. 5) Built for agents who come later (Gabriel 12-05: they must not waste tokens or time): one call from a part and load case to results (a Python function and a CLI), with sensible defaults (mesh size refined at the peak, two-density convergence check built in, Winder by default); it prints a short summary only (peak von Mises, u, where, convergence, time, memory: about 10 lines), never solver logs or arrays, and keeps the full logs in a file it names; it caches meshes and results by a hash of the inputs so an unchanged case returns at once; it fails with one plain line saying what to fix (Winder unreachable, bad geometry, no convergence); long solves can run in the background with a progress file. docs/fe/CALCULIX.md stays short (one page: the 3-4 calls an agent needs, with one example each), so an agent reads it once and doesn't explore the code.",
+   "model": "claude-opus-5-5",
+   "spec": "Gabriel 12-05: Abaqus Student is capped at 1000 nodes, so the project adopts CalculiX (free, Abaqus-style input, real contact and plasticity) for FE, run on the second PC 'Winder' (i7-8750H 6 cores, 16 GB, idle) so heavy FE no longer competes with SolidWorks on msi. Installed and checked by the coordinator: C:\\PX2work\\tools_ext\\README.md (sources, hashes, the cantilever check: C3D10 tip deflection -0.76 % vs beam theory with shear; gmsh->C3D10 node order: swap gmsh's last two mid-edge nodes). On msi: C:\\PX2work\\tools_ext\\prepomax\\PrePoMax v3.0.0\\Solver\\ccx_dynamic.exe (MKL PARDISO). On Winder: C:\\PX2work\\tools_ext\\ccx_solver\\ccx_dynamic.exe; reach it with `ssh -F C:/PX2work/run2_state/winder/ssh_config winder` and `scp -F ...` (never print or copy the private key; work only under C:\\PX2work on Winder; Winder has no px2 venv: send it .inp files and run ccx there, keep Python on msi). 1) Build tools/fe/ (in git): gmsh geometry/mesh -> .inp (C3D10, node and element sets, material, BCs, loads, surface-to-surface contact with friction, optional elastic-plastic material), run locally or on Winder (one function, a `where` argument, Winder by default; copy in, run, copy back, clean up), read .dat/.frd (displacements, stresses, von Mises, contact pressure) into numpy; peak memory and time printed. Tests: the cantilever, a plate with a hole (Kirsch, Kt 3.0 within 3 %) and a Hertz-type contact (two cylinders or a pin in a bore, peak pressure within 10 % of the closed form) pass on both machines. 2) docs/fe/CALCULIX.md: a short how-to for future agents (when to use it, a 20-line example, mesh convergence and contact settings, what to report), and add one line pointing to it in run2/DESIGN_LOCK.md section 6 or a new short section (coordinator-approved). 3) Cross-check with CalculiX 2-3 past in-house FE studies (pick from STR-16 plate_notch_round, TENS-ROOT root_fe, AS-SIZE-FE clamp_fe, the cam post FE): same geometry, loads and supports, plus real contact where they approximated it; a table of peak stresses in-house vs CalculiX and what explains each difference; say plainly whether any margin changes sign. Don't change any design or sizing yourself: report. docs/handoffs/FE-CCX.md with a 3-5 line plain summary for Gabriel and ## Decisions. 4) Stress on the twin's parts (Gabriel 12-05: a later task will paint FE stress live on the 3D parts instead of one colour per part; prepare for it now, no viewer change): add to tools/fe a function that maps a solve's results onto a twin part's mesh vertices (px2_twin/web/3d/meshes/<set>/, placed with parts.json and px2_twin/web/3d/twin/partmap_*.json) and saves them compactly under data/fe_fields/<part>/ (per-vertex von Mises and u = stress / allowable, float16 binary plus a small JSON: part, mesh set, load case, load applied, allowable, units, source study). State per field whether it may be scaled linearly with load (linear elastic, no contact change) or not (contact, plasticity). Export one cross-checked study's part as a demo and check the mapping: the peak lands within one element of the FE peak, values at matching points within 5 %. 5) Built for agents who come later (Gabriel 12-05: they must not waste tokens or time): one call from a part and load case to results (a Python function and a CLI), with sensible defaults (mesh size refined at the peak, two-density convergence check built in, Winder by default); it prints a short summary only (peak von Mises, u, where, convergence, time, memory: about 10 lines), never solver logs or arrays, and keeps the full logs in a file it names; it caches meshes and results by a hash of the inputs so an unchanged case returns at once; it fails with one plain line saying what to fix (Winder unreachable, bad geometry, no convergence); long solves can run in the background with a progress file. docs/fe/CALCULIX.md stays short (one page: the 3-4 calls an agent needs, with one example each), so an agent reads it once and doesn't explore the code. 6) Gabriel 12-05: one FE tool for every component. Include MID-BR's MidPlateV2 bridge (docs/carriage/MID-BR/, in-house sparse FE) among the cross-checked studies; if MID-BR has merged, re-run its chosen bridge case with tools/fe on Winder and state whether its pick still holds. Add one line to the worker CLAUDE.md: new FE studies use tools/fe (CalculiX, Winder by default); in-house Python FE only for quick estimates. COORDINATOR 12-05 23:55: (a) An earlier FE-CCX session (on Fable, stopped for the switch to Opus) left tools/fe/ (__init__, api, case, ccx, mesh; commit 241012eb on this branch). Build on it; rewrite a file only if it is broken, and say why. (b) Incident: at 23:51 a remote cleanup string with an unescaped \\f wiped C:\\PX2work on Winder. The coordinator has restored tools_ext\\ccx_solver and ccx_check (the beam check matches msi). Every remote delete in tools/fe goes through one guarded function that refuses anything outside C:\\PX2work\\fe_jobs\\<job>, with a test for it (a path containing \\f included). Write the incident and the guard in CALCULIX.md and in ## Decisions. Never restore or clean up anything else on Winder.",
    "acceptance": [
     "tools/fe/ runs CalculiX on msi or Winder from Python; tests (cantilever, Kirsch, contact) pass against closed forms on both machines.",
     "docs/fe/CALCULIX.md how-to for agents; one pointer line added to DESIGN_LOCK.",
     "2-3 past in-house FE studies cross-checked with a table of peaks and the reasons for each difference; any margin that changes sign stated plainly (report only, no design change).",
     "tools/fe maps results onto the twin's part meshes and writes data/fe_fields/<part>/ (per-vertex von Mises and u, linear-scaling flag); one demo part exported and its mapping checked (peak within one element, values within 5 %). No viewer change.",
     "Agent-friendly: one call (function and CLI) from part and load case to results with defaults; about 10-line summary, logs to a file; results cached by input hash (a repeat returns at once, shown in a test); one-line errors; CALCULIX.md one page with the 3-4 calls.",
+    "MID-BR's bridge among the cross-checked studies (its pick confirmed or not, with numbers); worker CLAUDE.md line: new FE studies use tools/fe.",
     "docs/handoffs/FE-CCX.md with a plain summary and ## Decisions; private key never printed; on Winder only C:\\PX2work touched."
    ]
   },
@@ -1786,6 +1843,26 @@
     "Dry fire re-run on it: peak Tp/Ts with time and place; margins for the cam post, H1 boss, Tensioner ear and the rest of the load path.",
     "Plain verdict on the 1.95x; failing margins get a smallest-resize recommendation per part, no CAD change.",
     "docs/handoffs/DRY-PAST.md with a plain summary and ## Decisions."
+   ]
+  },
+  {
+   "id": "STR-HAND",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-SNAP",
+    "TWIN-EXP2",
+    "CAD-CARW",
+    "STR-MODEL"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Sim: the string's hand-over from the carriage teeth to the nut as a continuous contact phase (nut catching while the teeth still touch), latch sim and twin on it (Gabriel 12-05; detailed, last)",
+   "spec": "Gabriel 12-05: 'the source of the bad string behaviour at cocking is that the sim should be more detailed: it probably just switches instantly from the slider teeth position to the nut position, but in reality there is a transition phase where the nut starts catching while the string still contacts the sliders, so the string shape is more intricate. This cannot be fixed in the UI only. A costly, detail-oriented task, added last.' What exists: STR-SEAT (docs/handoffs/STR-SEAT.md \u00a75) solved the hand-over loads in draw_force with a corner model (nut 0 to 329.6 N over 16.5 mm of forward carriage travel), but latch_contact still switches holder in one frame and the twin draws that switch; TWIN-SNAP smoothed the drawing on the new CAD. 1) List the functions and numbers first (rule 8a): every sim and channel that uses the holder (latch_contact, draw_force hand-over, the seat function, the twin's string and seat channels, the latch and nut checks). 2) Model the phase in full on the as-built geometry (TWIN-EXP2's export: CAR-W's teeth with Gabriel's tooth edit, the nut's seat and its closing rotation, STR-MODEL's served string): from the nut first touching the string while it closes, through the contact set sliders only -> sliders and nut -> nut only as the carriage goes forward, to the latched pose. Per pose: which supports touch, the string's 3D path over them (wrap on the teeth's R1.5 rounds and the nut edge, served section), tension, the force on each support, and the nut's closing torque or any tendency to push the nut open. Converge it (pose step, contact tolerance) and cross-check its end points against STR-SEAT's \u00a75 table and the latched state. 3) Put latch_contact and the seat function on it (one model, no second copy), add the per-sample contact set and support forces to the twin channel, and make the twin's string drawing follow it. Run TWIN-SMOOTH's tools/twin_motion_check.py: no jump, no penetration, drawing = model. 4) Re-check what the new numbers touch (nut and latch loads, sear, carriage pins and iglidur, string sizing); a margin may drop and still pass with the reason; a failure stops with needs_human and the smallest fix proposed (the nut is frozen and ordered). 5) docs/handoffs/STR-HAND.md: plain lines for Gabriel at the top, the before/after table, the checks, ## Decisions. No pictures.",
+   "acceptance": [
+    "Functions listed; continuous hand-over phase modelled on the as-built geometry and served string (contact set, 3D path, tension, per-support forces, nut torque per pose), converged and cross-checked against STR-SEAT \u00a75 and the latched state.",
+    "latch_contact and the seat function use this one model; twin channel carries the contact set and support forces; string drawing follows it; twin_motion_check passes (no jump, no penetration, drawing = model).",
+    "Margins re-checked with before/after numbers; docs/handoffs/STR-HAND.md with ## Decisions; no pictures."
    ]
   }
  ]

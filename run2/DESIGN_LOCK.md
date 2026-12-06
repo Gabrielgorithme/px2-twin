@@ -26,6 +26,7 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 
 ## 2. Build: limbs, cams, strings (STR-14 → STR-03)
 - **Limb strain 0.77 % at full draw** (10⁵ cycles, factor 10 on life). Never relaxed. If no build reaches the energy floor at 0.77 %, stop with the best numbers; Gabriel decides.
+  - **Gabriel 12-05: the brief peak while cocking is accepted.** With the string on the carriage the limbs go above 0.77 % on every cocking (STR-SEAT: 0.81 % at the rear stop today, 0.781 % with CAR-W's carriage; WARN in TWIN-CHK, FAIL above 1.5 %). His words: 'probably in the tens of thousands of shots, I don't care'. The 0.77 % rule stays on the latched/full-draw state on the nut; the cocking peak is reported, not a failure, and not escalated again unless it rises above today's 0.81 %.
 - **The cam is no longer frozen for the build pick** (Gabriel, 12-02 08:30). The build is picked on STR-14's optimised cam; the frozen cam stays as the comparison row. Frozen-cam reference at 0.77 %: 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`).
 - **Energy:** more than 11 J at the bolt is the floor. Efficiency first.
 - **Hard limit at the nut: peak string force ≤ 600 N at E 40 GPa**, 517 N nominal, judged at full draw and at the rear stop. The latch is sized for 517 / 600 N and that is never relaxed.
