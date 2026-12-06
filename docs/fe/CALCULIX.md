@@ -26,7 +26,11 @@ Selectors: `fe.plane("x", 0)`, `fe.box(lo, hi)`, `fe.cyl(point, axis, r)`, `fe.b
 `tol=`, `centroid=True` (patch smaller than the elements); keys in one dict are ANDed, a list is ORed.
 Loads: `fe.force`, `fe.pressure`, `fe.bearing` (pin/cord cosine law). Contact: `contacts=[fe.contact(slave, master, mu=0.2)]`.
 Plasticity: material `{"E":..., "nu":..., "Sy":..., "plastic": [[stress, plastic strain], ...]}`. Supports a displacement:
-`fe.fix(sel, "y", value=-0.01)`.
+`fe.fix(sel, "y", value=-0.01)`. Holds in cylindrical axes: `fe.fix(bore, "x", cyl=[point, axis])` ("x" radial, "y"
+tangential, "z" axial): a rigid frictionless **two-way** pin. One-way contact with a real pin is the honest model, but
+then check `max |disp|` in the summary: a part held only by one-way contact can tip (LimbClamp, 12-06: 44.8 mm).
+A finished solve by its key, without re-solving: `fe.load("df934c7a4909dbdc")` (a `py` geometry's key includes its
+module's source, so editing that file re-solves).
 
 **2. CLI, the same:** `python -m tools.fe solve case.json` (or `module:function` returning the case);
 `--where local`, `--background`, `--no-cache`. Errors are one line on stderr, exit 2.

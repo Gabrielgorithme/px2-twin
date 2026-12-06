@@ -66,3 +66,27 @@ def hertz(delta=0.012, h_c=0.06, t=0.4):
     Es = st["E"] / (2 * (1 - st["nu"] ** 2))
     return case, dict(R=R, t=t, E_star=Es, p0=lambda P_per_mm: math.sqrt(P_per_mm * Es / (math.pi * R)),
                       a=lambda P_per_mm: math.sqrt(4 * P_per_mm * R / (math.pi * Es)))
+
+
+def lame_geo(gmsh, ri=5.0, ro=10.0, t=1.0):
+    occ = gmsh.model.occ
+    occ.cut([(3, occ.addCylinder(0, 0, 0, 0, 0, t, ro))], [(3, occ.addCylinder(0, 0, -1, 0, 0, t + 2, ri))])
+    occ.synchronize()
+
+
+def lame(p=100.0):
+    """Thick tube ri 5, ro 10, plane strain, internal pressure p, outer face held radially only (fix(..., cyl=...)):
+    the check of the cylindrical holds. u_r(ri) = C2 (1/ri - ri/ro^2), C2 = p / (k (1/ro^2 + (1 - 2 nu)/ri^2))."""
+    ri, ro, t = 5.0, 10.0, 1.0
+    st = MATERIALS["steel"]
+    E, nu = st["E"], st["nu"]
+    k = E / ((1 + nu) * (1 - 2 * nu))
+    ax = [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0]]
+    outer = cyl([0, 0, 0], [0, 0, 1], ro, tol=0.02)
+    case = dict(name="check_lame", geometry={"py": "tools.fe.cases:lame_geo"}, material="steel", h=0.6, curvature=0,
+                converge=False, allowable=1000.0,
+                fix=[fix(outer, "x", cyl=ax), fix({**outer, "box": [[9.5, -0.5, -1], [10.5, 0.5, 2]], "centroid": True}, "y", cyl=ax),
+                     fix(plane("z", 0), "z"), fix(plane("z", t), "z")],
+                loads=[pressure(cyl([0, 0, 0], [0, 0, 1], ri, tol=0.02), p)])
+    C2 = p / (k * (1 / ro**2 + (1 - 2 * nu) / ri**2))
+    return case, dict(ri=ri, ro=ro, ur_inner=C2 * (1 / ri - ri / ro**2))

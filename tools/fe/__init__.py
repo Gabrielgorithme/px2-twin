@@ -7,10 +7,10 @@ How-to: docs/fe/CALCULIX.md. Units mm, N, MPa.
                   "fix": [fe.fix(fe.plane("x", 0))], "loads": [fe.force(fe.plane("x", 100), [0, 0, -100])]})
 """
 
-from .api import Result, solve
+from .api import Result, load, solve
 from .case import MATERIALS, FEError, ball, bearing, box, contact, cyl, fix, force, plane, pressure
 from .ccx import winder_ok
 from .twin import describe, map_to_twin
 
-__all__ = ["solve", "Result", "FEError", "MATERIALS", "plane", "box", "cyl", "ball", "fix", "force", "pressure",
+__all__ = ["solve", "load", "Result", "FEError", "MATERIALS", "plane", "box", "cyl", "ball", "fix", "force", "pressure",
            "bearing", "contact", "map_to_twin", "describe", "winder_ok"]

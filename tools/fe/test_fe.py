@@ -159,3 +159,17 @@ def test_fe_field_demo_export():
         c = m["check"]
         assert c["peak_within_one_element"] and c["peak_value_within_5pct"]
         assert c["n_matching_points"] >= 20 and c["max_rel_diff_pct"] <= 5.0
+
+
+def test_cylindrical_hold_lame():
+    """fe.fix(..., cyl=[point, axis]): radial-only hold (*TRANSFORM, TYPE=C) on a thick tube's outer face, internal
+    pressure: the inner radial displacement matches Lame (plane strain, u_r(ro) = 0). Local (small, ~seconds)."""
+    c, cf = cases.lame()
+    r = fe.solve(c, where="local", quiet=True)
+    f = r.fields()
+    X, U = f["nodes"], f["disp"]
+    rad = np.hypot(X[:, 0], X[:, 1])
+    inner, outer = np.abs(rad - cf["ri"]) < 1e-3, np.abs(rad - cf["ro"]) < 1e-3
+    ur = (U[:, 0] * X[:, 0] + U[:, 1] * X[:, 1]) / rad
+    assert abs(float(ur[inner].mean()) / cf["ur_inner"] - 1) < 0.02
+    assert float(np.abs(ur[outer]).max()) < 1e-6 * cf["ur_inner"] * 1e3   # held radially (global frd output)

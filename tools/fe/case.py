@@ -68,10 +68,14 @@ def ball(centre, r: float, **kw) -> dict:
 # tol=<mm> (default 1e-3), centroid=True (a face is in when its centre is: for a patch smaller than the elements).
 
 
-def fix(on, dofs: str = "xyz", value: float = 0.0) -> dict:
+def fix(on, dofs: str = "xyz", value: float = 0.0, cyl=None) -> dict:
     """Hold the faces: dofs "xyz" (clamp), or one or two letters (a symmetry plane, a sliding support). A non-zero
-    value is a prescribed displacement (mm)."""
-    return {"on": on, "dofs": dofs, "value": float(value)}
+    value is a prescribed displacement (mm). cyl=[point, axis]: dofs in cylindrical axes about that line, "x" radial,
+    "y" tangential, "z" axial (fix(bore, "x", cyl=...) = a rigid frictionless pin, two-way)."""
+    d = {"on": on, "dofs": dofs, "value": float(value)}
+    if cyl is not None:
+        d["cyl"] = [list(map(float, cyl[0])), list(map(float, cyl[1]))]
+    return d
 
 
 def force(on, F) -> dict:

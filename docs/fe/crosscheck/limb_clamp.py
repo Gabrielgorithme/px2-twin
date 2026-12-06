@@ -1,6 +1,9 @@
 """FE-CCX cross-check 2: AS-SIZE-FE's LimbClamp (in-house 3D TET10, rigid spring pin) re-run with CalculiX and a real pin.
 
-    python docs/fe/crosscheck/limb_clamp.py [winder|local]     # -> limb_clamp_results.json
+    python docs/fe/crosscheck/limb_clamp.py [winder|local] [contact|rigid]
+        # -> limb_clamp_results.json (contact) | limb_clamp_rigidpin_results.json (rigid, like for like)
+    python docs/fe/crosscheck/limb_clamp.py winder contact df934c7a4909dbdc   # post-process the cached solve only
+                                       (this file's edits change the py geometry's fingerprint, not the geometry)
 
 Same STEP (inputs/LimbClamp.step = OneDrive/PX2/STEP/LimbClamp.step, part frame of docs/as_size_fe/clamp_fe.py), same
 fused LimbClampSpacer box, same loads (STR-08 tip resultant at brace, 154 gr E40: clamp 1985 N; exit force on the
@@ -40,6 +43,25 @@ def geo(gmsh, pin=True):
     if pin:
         occ.addCylinder(PIN[0], PIN[1], Z_PIN[0], 0, 0, Z_PIN[1] - Z_PIN[0], PIN[2])
     occ.synchronize()
+
+
+def geo_nopin(gmsh):
+    geo(gmsh, pin=False)
+
+
+def case_rigid(h_wall=0.6) -> dict:
+    """Like for like with AS-SIZE-FE L2: no pin body; the half-bore's loaded arc (0..135 deg from +x) over the pin's
+    length (z -17..-9.1) held radially only (*TRANSFORM, cylindrical): a rigid frictionless two-way pin, as its springs."""
+    from tools import fe
+    c = case(h_wall)
+    arc = {**fe.cyl([PIN[0], PIN[1], 0], [0, 0, 1], PIN[2], tol=0.03),
+           "box": [[PIN[0] - 0.7072 * PIN[2] - 0.01, PIN[1] - 0.01, -17.01], [20, 0, -9.1]]}
+    c.update(name="xc_limbclamp_rigidpin", geometry={"py": "docs.fe.crosscheck.limb_clamp:geo_nopin"},
+             material="7075-T6", contacts=[], allowable=503.0,
+             fix=[fe.fix(arc, "x", cyl=[[PIN[0], PIN[1], 0.0], [0, 0, 1]]),
+                  fe.fix(fe.ball([19.5, -7.5, -17.0], 0.8), "z"), fe.fix(fe.ball([10.0, 0.0, 22.58], 0.8), "x")])
+    c.pop("first_inc", None)
+    return c
 
 
 def split():
@@ -82,13 +104,15 @@ REGIONS = {
 }
 
 
-def run(where="winder"):
+def run(where="winder", which="contact", key=None):
     from tools import fe
-    r = fe.solve(case(), where=where)
+    rigid = which == "rigid"
+    r = fe.load(key) if key else fe.solve(case_rigid() if rigid else case(), where=where)
     f = r.fields()
     X, vm = f["nodes"], f["vm"]
     nb = np.zeros(len(X), int)
     nb[f["tets"].ravel()] = np.repeat(f["body"], 10)
+    disp = np.linalg.norm(f["disp"][nb == 0], axis=1)
     reg = {}
     for k, fn in REGIONS.items():
         m = fn(X) & (nb == 0)
@@ -106,11 +130,14 @@ def run(where="winder"):
     out = dict(what=__doc__.split("\n\n")[1], load=f"brace, 154 gr E40 (c): clamp {CLAMP_N} N", key=r["key"],
                n_nodes=r["n_nodes"], convergence=r["convergence"], peaks_by_pass=r["peaks_by_pass"], regions=reg,
                peak_contact_MPa=r.get("peak_cpress"), contact_arc_deg=arc, max_penetration_mm=r.get("max_penetration"),
-               reactions=r["reactions"], solve_s=round(r["solve_s"], 1), mem_GB=round(r["mem_GB"], 2),
+               max_disp_clamp_mm=round(float(disp.max()), 4), reactions=r["reactions"], solve_s=round(r["solve_s"], 1), mem_GB=round(r["mem_GB"], 2),
                labels={"stress": "simulated (CalculiX C3D10, contact)", "loads": "simulated (STR-08 tip resultant, E40 (c))"})
-    OUT.write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
+    out["model"] = ("rigid frictionless two-way pin on the loaded arc (as AS-SIZE-FE's springs)" if rigid else
+                    "steel pin, frictionless one-way surface-to-surface contact")
+    (HERE / "limb_clamp_rigidpin_results.json" if rigid else OUT).write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps(reg, indent=1), "\ncontact arc", arc, "peak p", r.get("peak_cpress"))
 
 
 if __name__ == "__main__":
-    run(sys.argv[1] if len(sys.argv) > 1 else "winder")
+    a = sys.argv[1:] + [None] * 3
+    run(a[0] or "winder", a[1] or "contact", a[2])

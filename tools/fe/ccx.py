@@ -58,6 +58,10 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
         nid = np.unique(mesh.bfaces[faces_or_fail(mesh, fx["on"], f"fix {i}")]) + 1
         b.write(f"*NSET, NSET=FIX{i}\n" + "\n".join(",".join(map(str, nid[j:j + 12])) for j in range(0, len(nid), 12)) + "\n")
         fix_sets.append(f"FIX{i}")
+        if fx.get("cyl"):
+            a = np.asarray(fx["cyl"][0], float)
+            bpt = a + np.asarray(fx["cyl"][1], float) / np.linalg.norm(fx["cyl"][1])
+            b.write(f"*TRANSFORM, NSET=FIX{i}, TYPE=C\n" + ",".join(f"{v:.9g}" for v in (*a, *bpt)) + "\n")
         for d in fx["dofs"]:
             if fx.get("value", 0.0) == 0.0:
                 b.write(f"*BOUNDARY\nFIX{i},{DOF[d]},{DOF[d]}\n")

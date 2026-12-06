@@ -118,6 +118,16 @@ def _peak(c, P, h0):
                 allowable=float(a) if a else None, u=float(vm[i] / a) if a else None, skip=float(skip))
 
 
+def load(key: str) -> Result:
+    """A finished solve from the cache by its key (printed in the summary), without re-solving: for a case whose
+    inputs changed only in ways that do not matter (a py geometry's module edited elsewhere)."""
+    d = settings()["cache"] / key
+    rj = d / "result.json"
+    if not rj.exists():
+        raise FEError(f"no finished result in the cache under key {key} ({d})")
+    return Result(json.loads(rj.read_text(encoding="utf-8")), cached=True, dir=str(d))
+
+
 def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = False, background: bool = False,
           timeout_s: float = 3600.0) -> Result:
     """One call from a case to its results. Prints about ten lines (unless quiet) and returns a Result.
