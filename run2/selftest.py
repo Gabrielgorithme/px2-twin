@@ -1136,7 +1136,9 @@ a = sys.argv[1:]
 full, model = a[a.index("-p") + 1], a[a.index("--model") + 1]
 pre, prompt = full.split("\n---\n\n", 1)
 with open(os.environ["FAKE_AGY_LOG"], "a") as f:
-    f.write(json.dumps({"model": model, "cwd": os.getcwd(), "reads_claude_md": "CLAUDE.md" in pre, "json": "json" in a}) + "\n")
+    f.write(json.dumps({"model": model, "cwd": os.getcwd(), "reads_claude_md": "CLAUDE.md" in pre, "json": "json" in a,
+                        "dirs": [a[i + 1] for i, x in enumerate(a) if x == "--add-dir"],
+                        "temp": os.environ.get("TEMP", ""), "cwd_named": os.getcwd() in pre}) + "\n")
 p = subprocess.run([sys.executable, os.environ["FAKE_CLAUDE"], "-p", prompt, "--model", model], capture_output=True, text=True)
 if p.returncode:
     print(json.dumps({"conversation_id": "", "status": "ERROR", "response": "", "error": p.stderr.strip(), "num_turns": 0,
@@ -1159,8 +1161,12 @@ def T54_agy_cli_backend_builds_audits_and_merges_and_waits_out_a_quota():
     assert "rate/usage limit hit" in out, out[-900:]
     assert [x["model"] for x in c.calls("A")] == ["lo", "lo", "hi"], c.calls("A")
     rows = [json.loads(l) for l in open(os.environ["FAKE_AGY_LOG"])]
-    assert all(r["reads_claude_md"] and r["json"] for r in rows), rows
+    assert all(r["reads_claude_md"] and r["json"] and r["cwd_named"] for r in rows), rows
     assert all(os.path.normcase(r["cwd"]).startswith(os.path.normcase(os.path.join(c.root, "wt2"))) for r in rows), rows
+    for r in rows:      # the sandbox must reach the worktree (last), the shared git folder and the private temp folder
+        nd = [os.path.normcase(d) for d in r["dirs"]]
+        assert nd[-1] == os.path.normcase(os.path.normpath(r["cwd"])), r
+        assert os.path.normcase(os.path.join(c.main, ".git")) in nd and os.path.normcase(r["temp"]) in nd, r
 
 
 def main() -> int:

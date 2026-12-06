@@ -855,13 +855,45 @@ def invoke_agy(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeo
 AGY_CLI_PREAMBLE = (
     "# Rules for this headless worker session (run2 orchestrator; they come before the task below)\n"
     "- No human watches this session: nobody will answer a question or approve anything. Never ask, never wait for a "
-    "confirmation; decide as the task's rules say and carry on. A tool call that needs an approval is refused: do "
-    "that step another way.\n"
-    "- Your current directory is the git worktree of the task (Windows, PowerShell). Read `CLAUDE.md` there before "
-    "anything else: it was written for Claude workers and applies to you in full; skip only what names tools you do "
-    "not have (SendMessage, ListAgents, subagents, MCP servers).\n"
+    "confirmation; decide as the task's rules say and carry on. A tool call that needs an approval is refused and "
+    "ENDS your session at once, with the work unfinished: never set BypassSandbox, and keep each shell command short "
+    "and plain (one or two actions; put anything longer in a small Python script and run it).\n"
+    "- The task's git worktree is `{cwd}` (Windows, PowerShell); \"your current directory\" below means it. Your "
+    "shell may start elsewhere: begin every command with `Set-Location '{cwd}';` or use absolute paths. Commands "
+    "run in a sandbox that reaches the worktree, its git folder, the project's Python and a temp folder: that is "
+    "all the task needs.\n"
+    "- Read `CLAUDE.md` in the worktree before anything else: it was written for Claude workers and applies to you in "
+    "full; skip only what names tools you do not have (SendMessage, ListAgents, subagents, MCP servers).\n"
     "- Write files as UTF-8 with LF line endings. End your final reply with the fenced JSON block the task asks for.\n"
     "\n---\n\n")
+
+
+def agy_cli_dirs(settings: dict, cwd: str, tmp: str) -> list[str]:
+    """Folders the agent's sandboxed shell must reach besides the worktree: the venv and its base Python, the git
+    folder shared by the worktrees (commits), a private temp folder, any `agy_cli_add_dirs`. The worktree goes last."""
+    out = [os.path.expandvars(d) for d in settings.get("agy_cli_add_dirs") or []]
+    py = settings.get("python") or ""
+    if py and os.path.isfile(py):
+        venv = os.path.dirname(os.path.dirname(py))
+        out.append(venv)
+        try:
+            for line in open(os.path.join(venv, "pyvenv.cfg"), encoding="utf-8"):
+                k, _, v = line.partition("=")
+                if k.strip() == "home" and v.strip():
+                    out.append(v.strip())
+        except OSError:
+            pass
+    rc, gd = git_out(cwd, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    if rc == 0 and gd:
+        out.append(os.path.normpath(gd.splitlines()[-1]))
+    out += [tmp, cwd]
+    seen, res = set(), []
+    for d in out:
+        k = os.path.normcase(os.path.normpath(d))
+        if d and k not in seen and os.path.isdir(d):
+            seen.add(k)
+            res.append(os.path.normpath(d))
+    return res
 
 
 def invoke_agy_cli(settings: dict, role: str, tid: str, prompt: str, cwd: str, timeout_s: int,
@@ -882,12 +914,16 @@ def invoke_agy_cli(settings: dict, role: str, tid: str, prompt: str, cwd: str, t
         body = f"Read and follow every instruction in {pfile}"
     m = settings.get("agy_cli_models") or {}
     alias = m.get(model or settings.get("model") or "") or m.get("default") or ""
-    cmd = list(exe) + ["-p", AGY_CLI_PREAMBLE + body] + list(settings.get("agy_cli_args", []))
+    tmp = os.path.join(STATE, "agy_tmp", f"{tid}_{role}")
+    os.makedirs(tmp, exist_ok=True)
+    cmd = list(exe) + ["-p", AGY_CLI_PREAMBLE.replace("{cwd}", cwd) + body] + list(settings.get("agy_cli_args", []))
     if alias:
         cmd += ["--model", alias]
+    for d in agy_cli_dirs(settings, cwd, tmp):
+        cmd += ["--add-dir", d]
     logf = os.path.join(STATE, "logs", f"{stamp}_{tid}_{role}.json")
     t0 = time.time()
-    rc, out, err, flag = run_proc(cmd, cwd, timeout_s, compute_env(settings))
+    rc, out, err, flag = run_proc(cmd, cwd, timeout_s, dict(compute_env(settings), TMP=tmp, TEMP=tmp))
     with open(logf, "w", encoding="utf-8", newline="\n") as f:
         f.write(out if out.strip() else json.dumps({"rc": rc, "flag": flag, "stderr": err[-4000:]}))
     try:
@@ -898,12 +934,15 @@ def invoke_agy_cli(settings: dict, role: str, tid: str, prompt: str, cwd: str, t
     ok = str(data.get("status") or "") == "SUCCESS"
     text = str(data.get("response") or "") if ok else (str(data.get("error") or "") + "\n" + err).strip()
     u = data.get("usage") or {}
+    denied = [str(d.get("action") or d) if isinstance(d, dict) else str(d) for d in (data.get("denied_actions") or [])]
     meta = {"is_error": bool(data) and not ok, "num_turns": data.get("num_turns") or 0, "total_cost_usd": 0.0,
-            "conversation_id": data.get("conversation_id") or "", "usage": u}
+            "conversation_id": data.get("conversation_id") or "", "usage": u, "permission_denials": denied}
+    if denied:      # a refused approval ends the agy turn: say so, the rework or the coordinator needs it
+        text += "\n\n[agy] the session ended on refused tool calls: " + ", ".join(denied)
     append_line("metrics.jsonl", json.dumps({
         "t": now_iso(), "role": role, "task": tid, "model": "agy:" + alias, "wall_s": round(time.time() - t0, 1),
         "api_s": round(float(data.get("duration_seconds") or 0.0), 1), "cost_usd": 0.0, "turns": meta["num_turns"],
-        "tok_cache_r": u.get("cache_read_tokens") or 0, "tok_out": u.get("output_tokens") or 0, "denials": 0,
+        "tok_cache_r": u.get("cache_read_tokens") or 0, "tok_out": u.get("output_tokens") or 0, "denials": len(denied),
         "rc": rc, "flag": flag, "is_error": meta["is_error"]}))
     if flag == "ok" and rc == 0 and not data:
         meta["is_error"] = True
