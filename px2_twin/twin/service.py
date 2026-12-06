@@ -27,7 +27,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from px2_twin.twin.build import (CACHE_DIR, _v, build_design, cache_key, cam_mass_overrides, cam_polylines, list_builds,
+from px2_twin.twin.build import (CACHE_DIR, _v, build_design, cache_key, cam_mass_overrides, cam_polylines, list_builds, nock_kink,
                                  load_definition, run_build)
 
 SERVICE_VERSION = "1.0.0"  # TWIN-6 (TWIN-8 adds the opt-in effort block; the answer without it is unchanged)
@@ -65,11 +65,20 @@ class _Build:
         self.validation: dict[str, Any] | None = None
 
 
+def ea_allowed(defn: dict[str, Any]) -> tuple[float, ...]:
+    """The EA values a build answers: BAL-04's band, plus the build's own nominal and band (STR-MODEL: a build on
+    the sized cords carries STR-SIZE's 222.5 kN, 158.9-270.2)."""
+    ea = defn.get("ea_kN") or {}
+    own = [ea.get("value")] + list(ea.get("band") or [])
+    return tuple(sorted(set(EA_KN_ALLOWED) | {float(v) for v in own if v is not None}))
+
+
 def validate_request(bolt_gr: float | None, dry_fire: bool, ea_kN: float | None, defn: dict[str, Any]) -> tuple[float | None, float]:
     """(bolt_gr or None for the dry fire, ea_kN) checked against the limits; ValueError otherwise."""
     ea = float(_v(defn, "ea_kN")) if ea_kN is None else float(ea_kN)
-    if ea not in EA_KN_ALLOWED:
-        raise ValueError(f"ea_kN must be one of {EA_KN_ALLOWED} (BAL-04 band), got {ea_kN}")
+    allowed = ea_allowed(defn)
+    if ea not in allowed:
+        raise ValueError(f"ea_kN must be one of {allowed} (BAL-04 band and the build's own), got {ea_kN}")
     if dry_fire:
         return None, ea
     if bolt_gr is None:
@@ -103,6 +112,7 @@ class TwinService:
             d = load_definition(name)
             out.append({"name": name, "label": d.get("label"), "note": d.get("note"), "notes": list(d.get("notes", [])),
                         "definition_file": f"data/twin/builds/{name}.json", "definition": d,
+                        "ea_kN": {"default": float(_v(d, "ea_kN")), "allowed": list(ea_allowed(d))},
                         "state": self.state(name), "progress": self._progress.get(name),
                         "error": self._errors.get(name)})
         return {"default": DEFAULT_BUILD, "builds": out,
@@ -128,6 +138,9 @@ class TwinService:
                              "bolts (154 / 250 / 400 gr) and dry fire, string EA of the build; a bolt mass, dry fire "
                              "or EA chosen in the viewer re-runs the shot only and does not re-evaluate these checks"),
             "design_limb_width_mm": b.res.design.limbs_strings.limb_width_mm,
+            # STR-MODEL: the EA this build answers by default and the values it accepts (BAL-04's band + its own)
+            "ea_kN": {"default": float(_v(b.defn, "ea_kN")), "allowed": list(ea_allowed(b.defn)),
+                      "source": (b.defn.get("ea_kN") or {}).get("source")},
             "bolt": {
                 "source": "bolt sim (BAL-08): sims.bolt of run_build, dimensions from its design file",
                 "design_file": design_file.relative_to(PROJECT_DIR).as_posix(),
@@ -231,8 +244,10 @@ class TwinService:
                                     f"{time.perf_counter() - t0:.1f} s)")
             # the inputs run_build gives shot_dynamics (build.py _run_uncached), so the family is the run's own
             design = build_design(b.defn)
-            b.setup = family_setup(design, b.cad, float(_v(b.defn, "nock_kink_y")), float(_v(b.defn, "length_kink_y")),
-                                   cam_mass_overrides(b.defn, design, b.cad), cam_polylines(b.defn, design))
+            nky, nkr = nock_kink(b.defn)  # STR-MODEL: the sized cord round the nock when the build has a string_model
+            b.setup = family_setup(design, b.cad, nky, float(_v(b.defn, "length_kink_y")),
+                                   cam_mass_overrides(b.defn, design, b.cad), cam_polylines(b.defn, design),
+                                   nock_kink_r=nkr)
             self._progress[name] = ("3/3 string stretch tables (the after-shot ring-down's: about 45 s the first time, "
                                     "then from disk) and validation")
             self._fields(b, float(b.res.sims["shot_dynamics"]["ea_N"]))

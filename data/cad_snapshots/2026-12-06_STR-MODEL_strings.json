@@ -1,0 +1,235 @@
+{
+ "task": "STR-MODEL",
+ "date": "2026-12-06",
+ "label": "from CAD (LoadPrimaryString_ext read back after the edit); geometry assumed (STR-SIZE sized cords)",
+ "source": "docs/cad/CAD-STR/string_geometry.py + sw_build_strings.resize_string_part; docs/cad/STR-MODEL.md",
+ "backup": "OneDrive/PX2/_backups/PX2_backup_2026-12-06_STR-MODEL_run2.zip",
+ "edited": {
+  "LoadPrimaryString_ext": {
+   "saved": true,
+   "part_check": {
+    "clean": true,
+    "bodies": 7,
+    "volume_mm3": 2800.816,
+    "rebuild_errors": 0
+   },
+   "sketches_read_back_mm": {
+    "Path_EndMinus": 139.0,
+    "Path_BareMinus": 75.2503,
+    "Path_Main": 100.0,
+    "Path_BarePlus": 75.2503,
+    "Path_EndPlus": 139.0,
+    "Path_EyePlus": 36.2444,
+    "Path_EyeMinus": 36.2444
+   },
+   "diff_vs_json_mm": 0.0,
+   "all_sketches_fully_defined": true,
+   "sweep_diameters_mm": {
+    "Cord_EndMinus": 2.673,
+    "Cord_BareMinus": 1.895,
+    "Cord_Main": 2.673,
+    "Cord_BarePlus": 1.895,
+    "Cord_EndPlus": 2.673,
+    "Cord_EyePlus": 2.117,
+    "Cord_EyeMinus": 2.117
+   },
+   "inventory_diff": [
+    "solid bodies 3 -> 7 (zones)",
+    "convex R1.500 faces -> 0 (Ø3 -> zone diameters)",
+    "cylinder / torus face counts (split zones)"
+   ]
+  }
+ },
+ "not_edited": {
+  "parts": [
+   "PreloadPrimaryString_ext (resize started; SolidWorks stopped answering during it, not saved)",
+   "LoadCableP_ext",
+   "LoadCableM_ext",
+   "PreloadCableP_ext",
+   "PreloadCableM_ext"
+  ],
+  "A. Strings": "Preload parts still fixed at x +231.7239 (to set to identity once their geometry is in B, PRELOAD_DX = 0)"
+ },
+ "geometry_json": {
+  "LoadPrimaryString_ext": [
+   {
+    "name": "Path_EndMinus",
+    "d_mm": 2.673,
+    "len_mm": 139.0
+   },
+   {
+    "name": "Path_BareMinus",
+    "d_mm": 1.895,
+    "len_mm": 75.2503
+   },
+   {
+    "name": "Path_Main",
+    "d_mm": 2.673,
+    "len_mm": 100.0
+   },
+   {
+    "name": "Path_BarePlus",
+    "d_mm": 1.895,
+    "len_mm": 75.2503
+   },
+   {
+    "name": "Path_EndPlus",
+    "d_mm": 2.673,
+    "len_mm": 139.0
+   },
+   {
+    "name": "Path_EyePlus",
+    "d_mm": 2.117,
+    "len_mm": 36.2444
+   },
+   {
+    "name": "Path_EyeMinus",
+    "d_mm": 2.117,
+    "len_mm": 36.2444
+   }
+  ],
+  "LoadCableP_ext": [
+   {
+    "name": "Path_Span",
+    "d_mm": 2.243,
+    "len_mm": 151.0952
+   },
+   {
+    "name": "Path_EyeH1",
+    "d_mm": 2.363,
+    "len_mm": 53.245
+   },
+   {
+    "name": "Path_EyeKnob",
+    "d_mm": 2.957,
+    "len_mm": 55.5957
+   }
+  ],
+  "LoadCableM_ext": [
+   {
+    "name": "Path_Span",
+    "d_mm": 2.243,
+    "len_mm": 151.0532
+   },
+   {
+    "name": "Path_EyeH1",
+    "d_mm": 2.363,
+    "len_mm": 53.245
+   },
+   {
+    "name": "Path_EyeKnob",
+    "d_mm": 2.957,
+    "len_mm": 55.5957
+   }
+  ],
+  "PreloadPrimaryString_ext": [
+   {
+    "name": "Path_EndMinus",
+    "d_mm": 2.673,
+    "len_mm": 139.0
+   },
+   {
+    "name": "Path_BareMinus",
+    "d_mm": 1.895,
+    "len_mm": 75.6274
+   },
+   {
+    "name": "Path_Main",
+    "d_mm": 2.673,
+    "len_mm": 100.0
+   },
+   {
+    "name": "Path_BarePlus",
+    "d_mm": 1.895,
+    "len_mm": 75.6274
+   },
+   {
+    "name": "Path_EndPlus",
+    "d_mm": 2.673,
+    "len_mm": 139.0
+   },
+   {
+    "name": "Path_EyePlus",
+    "d_mm": 2.117,
+    "len_mm": 36.2444
+   },
+   {
+    "name": "Path_EyeMinus",
+    "d_mm": 2.117,
+    "len_mm": 36.2444
+   }
+  ],
+  "PreloadCableP_ext": [
+   {
+    "name": "Path_Span",
+    "d_mm": 2.243,
+    "len_mm": 149.0714
+   },
+   {
+    "name": "Path_EyeH1",
+    "d_mm": 2.363,
+    "len_mm": 53.245
+   },
+   {
+    "name": "Path_EyeKnob",
+    "d_mm": 2.957,
+    "len_mm": 55.5957
+   }
+  ],
+  "PreloadCableM_ext": [
+   {
+    "name": "Path_Span",
+    "d_mm": 2.243,
+    "len_mm": 149.0071
+   },
+   {
+    "name": "Path_EyeH1",
+    "d_mm": 2.363,
+    "len_mm": 53.245
+   },
+   {
+    "name": "Path_EyeKnob",
+    "d_mm": 2.957,
+    "len_mm": 55.5957
+   }
+  ]
+ },
+ "lengths": {
+  "LoadPrimaryString_ext": {
+   "Lp_half": 229.64821281671442,
+   "fixed_to_throat": 34.602058627737165,
+   "eye_loop": 36.24441819171686,
+   "finished_with_eyes": 600.9893792723368
+  },
+  "LoadCableP_ext": {
+   "knob_centre_to_fixed_point": 156.8937223583524,
+   "knob_centre_to_H1_throat": 165.09521203139383,
+   "H1_eye_loop": 53.244984355611955,
+   "knob_eye_loop": 55.59574619139446
+  },
+  "LoadCableM_ext": {
+   "knob_centre_to_fixed_point": 156.85167414316453,
+   "knob_centre_to_H1_throat": 165.05316381620597,
+   "H1_eye_loop": 53.244984355611955,
+   "knob_eye_loop": 55.59574619139446
+  },
+  "PreloadPrimaryString_ext": {
+   "Lp_half": 230.02534142860463,
+   "fixed_to_throat": 34.6020586277372,
+   "eye_loop": 36.24441819171677,
+   "finished_with_eyes": 601.7436364961173
+  },
+  "PreloadCableP_ext": {
+   "knob_centre_to_fixed_point": 154.86993784059064,
+   "knob_centre_to_H1_throat": 163.07142751363207,
+   "H1_eye_loop": 53.24498435561193,
+   "knob_eye_loop": 55.59574619139446
+  },
+  "PreloadCableM_ext": {
+   "knob_centre_to_fixed_point": 154.80563570923005,
+   "knob_centre_to_H1_throat": 163.00712538227148,
+   "H1_eye_loop": 53.24498435561193,
+   "knob_eye_loop": 55.595746191394454
+  }
+ }
+}

@@ -115,13 +115,13 @@ def _draw_sketch(d, plane, name, segs):
     return f
 
 
-def _sweep(d, path_feat, name):
+def _sweep(d, path_feat, name, dia_mm=None):
     fm = d.FeatureManager
     d.ClearSelection2(True)
     path_feat.Select2(False, 4)  # the path goes in by selection mark 4 (data.Path is refused on this install)
     data = cast(fm.CreateDefinition(17), "ISweepFeatureData")  # swFmSweep
     data.CircularProfile = True
-    data.CircularProfileDiameter = CORD_D * 1e-3
+    data.CircularProfileDiameter = (CORD_D if dia_mm is None else dia_mm) * 1e-3
     data.Merge = False
     f = fm.CreateFeature(data)
     if f is None:
@@ -246,6 +246,86 @@ def rebuild_string_part(name, path=None, save=True):
             d.SketchManager.InsertSketch(True)
             rep["sketches"][sk["name"]] = {"segs": len(sk["segs"]), "len_mm": sk["len"]}
         rep["define"] = _define(d)
+        d.ForceRebuild3(False)
+    rep["check"] = measure(d, spec)
+    if save:
+        rep["saved"] = save_verified(d)
+    return rep
+
+
+def _sweep_diameter(d, f, dia_mm):
+    """Set an existing circular-profile sweep's diameter (mm); returns (before_mm, after_mm)."""
+    data = cast(f.GetDefinition(), "ISweepFeatureData")
+    data.AccessSelections(d, None)
+    before = data.CircularProfileDiameter * 1e3
+    if abs(before - dia_mm) > 1e-9:
+        data.CircularProfileDiameter = dia_mm * 1e-3
+        assert f.ModifyDefinition(data, d, None), ("sweep edit refused", f.Name)
+    else:
+        data.ReleaseSelectionAccess()
+    after = cast(f.GetDefinition(), "ISweepFeatureData").CircularProfileDiameter * 1e3
+    return round(before, 4), round(after, 4)
+
+
+def resize_string_part(name, path=None, save=True):
+    """STR-MODEL: regenerate an existing string part in place on the sized cords (string_geometry.json with a
+    diameter "d" per sketch). Existing path sketches are cleared and redrawn (as rebuild_string_part); a sketch the
+    part does not have yet (the primary's zones Path_EndMinus / BareMinus / BarePlus / EndPlus) is drawn on its
+    cord plane and gets its own sweep Cord_<zone>; every sweep then takes its zone's diameter. Planes, existing
+    sketches, sweeps and the A. Strings component are kept, so no assembly edit is needed for the geometry."""
+    spec = _load(name)
+    path = path or _os.path.join(OUT_DIR, name + ".SLDPRT")
+    d = open_doc(path)
+    d = activate(d)
+    rep = {"part": name, "path": path, "sketches": {}, "sweeps": {}}
+    with quiet():
+        zs = []
+        for sk in spec["sketches"]:
+            z = round(sk["z"], 4)
+            if z not in zs:
+                zs.append(z)
+        planes = [f for f in _features(d) if f.GetTypeName2() == "RefPlane" and f.Name.startswith("Plane_z")]
+        assert len(planes) == len(zs), ("plane count changed", [p.Name for p in planes], zs)
+        pmap = {}
+        for pf, z in zip(sorted(planes, key=lambda f: _plane_z(f)), sorted(zs)):
+            if abs(_plane_z(pf) - z * 1e-3) > 1e-10:
+                data = cast(pf.GetDefinition(), "IRefPlaneFeatureData")
+                data.AccessSelections(d, None)
+                data.Distance = z * 1e-3
+                assert pf.ModifyDefinition(data, d, None), ("plane edit refused", pf.Name)
+            pf.Name = "Plane_z%.4f" % z
+            pmap[z] = pf
+        new = []
+        for sk in spec["sketches"]:
+            f = _feat(d, sk["name"])
+            if f is None:
+                _draw_sketch(d, pmap[round(sk["z"], 4)], sk["name"], sk["segs"])
+                new.append(sk["name"])
+                rep["sketches"][sk["name"]] = {"segs": len(sk["segs"]), "len_mm": sk["len"], "new": True}
+                continue
+            d.ClearSelection2(True)
+            f.Select2(False, 0)
+            d.EditSketch()
+            s = cast(d.SketchManager.ActiveSketch, "ISketch")
+            d.ClearSelection2(True)
+            for e in (s.GetSketchSegments() or []):
+                cast(e, "ISketchSegment").Select4(True, None)
+            d.EditDelete()
+            for pt in (s.GetSketchPoints2() or []):
+                cast(pt, "ISketchPoint").Select4(True, None)
+            d.EditDelete()
+            _draw_into(d, _plane_z(pmap[round(sk["z"], 4)]), sk["segs"])
+            d.SketchManager.InsertSketch(True)
+            rep["sketches"][sk["name"]] = {"segs": len(sk["segs"]), "len_mm": sk["len"]}
+        rep["define"] = _define(d)
+        for sk in spec["sketches"]:
+            cname = "Cord_" + sk["name"].replace("Path_", "")
+            cf = _feat(d, cname)
+            if cf is None:
+                _sweep(d, _feat(d, sk["name"]), cname, sk["d"])
+                rep["sweeps"][cname] = {"new": True, "d_mm": sk["d"]}
+            else:
+                rep["sweeps"][cname] = {"d_mm": _sweep_diameter(d, cf, sk["d"])}
         d.ForceRebuild3(False)
     rep["check"] = measure(d, spec)
     if save:

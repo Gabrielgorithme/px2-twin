@@ -25,7 +25,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "CAD-A3"))
 import string_paths as sp  # noqa: E402
 
-PRELOAD_DX = -231.72384  # PX2 Preload world x = B x + this (LeftCam origin -302.22864 vs axle -70.5048), cad_read
+# CAD-GND (12-04): PX2 is grounded on frame B (mate FrameB_X) and Preload now sits at frame B like Load, so the
+# Preload parts are drawn in B too (was -231.72384: LeftCam origin -302.22864 vs axle -70.5048, cad_read, CAD-STR).
+PRELOAD_DX = 0.0
 ang = sp.ang
 
 
@@ -80,10 +82,10 @@ def ccw_tangent(c1, r1, c2, r2):
     return (c1[0] - r1 * n[0], c1[1] - r1 * n[1]), (c2[0] - r2 * n[0], c2[1] - r2 * n[1])
 
 
-def leave_point(c10, post, a0):
+def leave_point(c10, post, a0, r10=10.0):
     """string_paths.primary's leave point on R10 (tail tangent, 19.82 long, throat 12.0 from the post centre)."""
     def f(a):
-        Lp = (c10[0] + 10 * math.cos(a), c10[1] + 10 * math.sin(a)); t = (-math.sin(a), math.cos(a))
+        Lp = (c10[0] + r10 * math.cos(a), c10[1] + r10 * math.sin(a)); t = (-math.sin(a), math.cos(a))
         Th = (Lp[0] + sp.TAIL * t[0], Lp[1] + sp.TAIL * t[1])
         return math.dist(Th, post) - sp.THROAT_POST, Lp, Th
     lo, hi = a0 + 1.2, a0 + 1.8
@@ -102,8 +104,13 @@ def primary_half(pose_name):
     pose = sp.POSES[pose_name]
     out = [(k, r, c and sp.to_b(c, pose), s and sp.to_b(s, pose), e and sp.to_b(e, pose)) for k, r, c, s, e in sp.OUTLINE]
     c8 = out[0][2]
+    dp = sp.D_PRIM  # STR-MODEL: every track radius on the sized cord's centreline (string_paths.py)
+    r8, r6, r33, r10 = 8.0 - dp, 6.0 - dp, 33.0 - dp, 10.0 - dp
     segs = []
-    if pose_name == "Load":
+    if pose_name == "Load" and sp.SIZED:
+        sx, ky, rk, C, P1, T, th = sp.nut_seat(pose, c8, r8)
+        segs += [L((sx, 0.0), (sx, ky)), A(C, rk, (sx, ky), P1, False), L(P1, T)]
+    elif pose_name == "Load":
         K = (pose["string_x"], pose["kink_y"])
         T = min((sp.tangent_from_point(K, c8, 8.0, True), sp.tangent_from_point(K, c8, 8.0, False)), key=lambda q: q[1])
         d2 = unit(K, T)
@@ -113,19 +120,19 @@ def primary_half(pose_name):
         cb = (P1[0] + (-rb if turn_ccw else rb), P1[1])
         segs += [L((K[0], 0.0), P1), A(cb, rb, P1, P2, turn_ccw), L(P2, T)]
     else:
-        T = (c8[0] + 8.0, c8[1])
+        T = (c8[0] + r8, c8[1])
         segs += [L((T[0], 0.0), T)]
     # the pitch outline rebuilt exactly from its centres and radii (string_paths' junction points are 4-decimal CAD
     # reads, 1e-5 rad off tangent): R8 -> common tangent -> R6 -> common tangent -> R33 -> R10 (internally tangent)
     c6, c33, c10 = out[2][2], out[4][2], out[5][2]
-    a1, b1 = ccw_tangent(c8, 8.0, c6, 6.0)
-    a2, b2 = ccw_tangent(c6, 6.0, c33, 33.0)
+    a1, b1 = ccw_tangent(c8, r8, c6, r6)
+    a2, b2 = ccw_tangent(c6, r6, c33, r33)
     # R10 internally tangent to R33: its centre exactly 33 - 10 from R33's (the 4-decimal reads give 23.000045)
-    u = unit(c33, c10); J = (c33[0] + 33.0 * u[0], c33[1] + 33.0 * u[1]); c10 = (c33[0] + 23.0 * u[0], c33[1] + 23.0 * u[1])
-    segs += [A(c8, 8.0, T, a1, True), L(a1, b1), A(c6, 6.0, b1, a2, True), L(a2, b2), A(c33, 33.0, b2, J, True)]
+    u = unit(c33, c10); J = (c33[0] + r33 * u[0], c33[1] + r33 * u[1]); c10 = (c33[0] + 23.0 * u[0], c33[1] + 23.0 * u[1])
+    segs += [A(c8, r8, T, a1, True), L(a1, b1), A(c6, r6, b1, a2, True), L(a2, b2), A(c33, r33, b2, J, True)]
     res = sp.primary(pose_name)
-    Lv, Th = leave_point(c10, sp.to_b(sp.POST_C, pose), ang(c10, J))
-    segs += [A(c10, 10.0, J, Lv, True), L(Lv, Th)]
+    Lv, Th = leave_point(c10, sp.to_b(sp.POST_C, pose), ang(c10, J), r10)
+    segs += [A(c10, r10, J, Lv, True), L(Lv, Th)]
     post = sp.to_b(sp.POST_C, pose)
     # the eye wraps the post in the sense the tail arrives with (cord comes in along the tail and goes round)
     tail = unit(Lv, Th)
@@ -141,9 +148,16 @@ def primary_part(pose_name):
     main = neg[:-1] + [L(c_neg["p0"], c_pos["p1"])] + half[1:]
     eye_m = [mirror_y(s) for s in eye_p]
     z = sp.POSES[pose_name]["z_primary"]
-    return {"sketches": [{"name": "Path_Main", "z": z, "segs": main},
-                         {"name": "Path_EyePlus", "z": z, "segs": eye_p},
-                         {"name": "Path_EyeMinus", "z": z, "segs": eye_m}],
+    if not sp.SIZED:
+        return {"sketches": [{"name": "Path_Main", "z": z, "segs": main},
+                             {"name": "Path_EyePlus", "z": z, "segs": eye_p},
+                             {"name": "Path_EyeMinus", "z": z, "segs": eye_m}],
+                "check": {"Lp_drawn_half": res["Lp_drawn"], "fixed_to_throat": res["fixed_to_throat"],
+                          "eye_loop": res["eye_loop"]}}
+    sk = [{"name": n, "z": z, "segs": g, "d": sp.CORD_D[k], "zone": k} for n, k, g in zone_primary(main)]
+    sk += [{"name": "Path_EyePlus", "z": z, "segs": eye_p, "d": sp.CORD_D["primary_loop"], "zone": "primary_loop"},
+           {"name": "Path_EyeMinus", "z": z, "segs": eye_m, "d": sp.CORD_D["primary_loop"], "zone": "primary_loop"}]
+    return {"sketches": sk,
             "check": {"Lp_drawn_half": res["Lp_drawn"], "fixed_to_throat": res["fixed_to_throat"],
                       "eye_loop": res["eye_loop"]}}
 
@@ -162,12 +176,51 @@ def cable_part(pose_name, knob, side):
     h_ccw = (lead[0] * (H[1] - Ht[1]) - lead[1] * (H[0] - Ht[0])) > 0
     k_in = unit(S, Kt)
     k_ccw = (k_in[0] * (knob[1] - Kt[1]) - k_in[1] * (knob[0] - Kt[0])) > 0
-    return {"sketches": [{"name": "Path_Span", "z": pose["z_cable"], "segs": span},
-                         {"name": "Path_EyeH1", "z": pose["z_cable"], "segs": eye(Ht, H, 8.0, h_ccw)},
-                         {"name": "Path_EyeKnob", "z": pose["z_knob"], "segs": eye(Kt, knob, sp.KNOB_R, k_ccw)}],
+    dd = sp.CORD_D or {}
+    return {"sketches": [{"name": "Path_Span", "z": pose["z_cable"], "segs": span, "d": dd.get("cable_body", 3.0), "zone": "cable_body"},
+                         {"name": "Path_EyeH1", "z": pose["z_cable"], "segs": eye(Ht, H, sp.R_H1, h_ccw),
+                          "d": dd.get("cable_eye_cam", 3.0), "zone": "cable_eye_cam"},
+                         {"name": "Path_EyeKnob", "z": pose["z_knob"], "segs": eye(Kt, knob, sp.KNOB_R, k_ccw),
+                          "d": dd.get("cable_eye_knob", 3.0), "zone": "cable_eye_knob"}],
             "check": {"knobcentre_to_fixedpoint": res["knobcentre_to_fixedpoint"],
                       "knobcentre_to_cam_throat": res["knobcentre_to_cam_throat"],
                       "cam_eye_loop": res["cam_eye_loop"], "knob_eye_loop": res["knob_eye_loop"]}}
+
+
+def split_at(segs, at):
+    """Split a chain at arc length `at` (mm from its start): (before, after), the cut segment split in two."""
+    run = 0.0
+    for i, g in enumerate(segs):
+        lg = seg_len(g)
+        if run + lg >= at - 1e-12:
+            f = (at - run) / lg
+            if g["k"] == "L":
+                q = [g["p0"][0] + f * (g["p1"][0] - g["p0"][0]), g["p0"][1] + f * (g["p1"][1] - g["p0"][1])]
+                a, b = L(g["p0"], q), L(q, g["p1"])
+            else:
+                a0 = ang(g["c"], g["p0"]); da = lg / g["r"] * f * (1 if g["ccw"] else -1)
+                q = [g["c"][0] + g["r"] * math.cos(a0 + da), g["c"][1] + g["r"] * math.sin(a0 + da)]
+                a, b = A(g["c"], g["r"], g["p0"], q, g["ccw"]), A(g["c"], g["r"], q, g["p1"], g["ccw"])
+            return segs[:i] + [a], [b] + segs[i + 1:]
+        run += lg
+    raise ValueError("split beyond the chain")
+
+
+def zone_primary(main):
+    """STR-MODEL: the primary's main chain (throat -y -> centre -> throat +y) cut into its build zones (STR-SIZE):
+    end serving 139 from each throat, centre serving +-50 about the centre plane, bare between. Same chain, five
+    sketches, one diameter each."""
+    tot = sum(seg_len(g) for g in main)
+    e, c = sp.SERVING_MM["end"], sp.SERVING_MM["centre"] / 2.0
+    cuts = [e, tot / 2.0 - c, tot / 2.0 + c, tot - e]
+    zones, rest, done = [], main, 0.0
+    for at in cuts:
+        a, rest = split_at(rest, at - done)
+        zones.append(a); done = at
+    zones.append(rest)
+    names = ["Path_EndMinus", "Path_BareMinus", "Path_Main", "Path_BarePlus", "Path_EndPlus"]
+    kinds = ["primary_end", "primary_bare", "primary_centre", "primary_bare", "primary_end"]
+    return list(zip(names, kinds, zones))
 
 
 def check_chain(segs, tol=1e-9):
@@ -226,12 +279,17 @@ def lengths(parts):
     for name, p in parts.items():
         sk = {s["name"]: s for s in p["sketches"]}
         if "Primary" in name:
-            main = sk["Path_Main"]["segs"]; n = len(main)
+            if "Path_EndMinus" in sk:  # SIZED: the five zones rejoined into the main chain
+                main = [g for z in ("Path_EndMinus", "Path_BareMinus", "Path_Main", "Path_BarePlus", "Path_EndPlus")
+                        for g in sk[z]["segs"]]
+            else:
+                main = sk["Path_Main"]["segs"]
+            n = len(main)
             half = main[n // 2:]  # centre line is main[n//2]; half of it belongs to each side
             c = half[0]
             lp = math.dist([c["p0"][0], 0.0], c["p1"]) + sum(seg_len(s) for s in half[1:-2])
             out[name] = {"Lp_half": lp, "fixed_to_throat": seg_len(half[-2]) + seg_len(half[-1]),
-                         "eye_loop": sk["Path_EyePlus"]["len"], "finished_with_eyes": sk["Path_Main"]["len"]
+                         "eye_loop": sk["Path_EyePlus"]["len"], "finished_with_eyes": sum(seg_len(g) for g in main)
                          + sk["Path_EyePlus"]["len"] + sk["Path_EyeMinus"]["len"]}
         else:
             span = sk["Path_Span"]["segs"]

@@ -7,7 +7,7 @@ This package unifies every PX2 engineering simulation in one canonical coordinat
    - `+X`: forward (shooting direction; cams ~ `-69`, body front ~ `+0.1`, nut ~ `-186`, limb clamp ~ `-286`)
    - `+Y`: lateral (`+Y` = `LeftCam` / `Limb-1` side)
    - `+Z`: up (`rear slot z = 6.0`, `front slot z = 17.0`, `string centre z = 25.5`, `plates top z = 23.0`)
-   - Never mix `P` (Preload, `x_B = x_P + 5.24`), `N` (nut latch, `x_B = -185.99 - x_N`, `z_B = 17.0 + y_N`), or `C` (carriage local) inside sim outputs. Convert at boundaries using `px2_twin.core.frames`.
+   - Never mix `P` (Preload, `x_B = x_P + 5.24` — applies only to old Run 1 reads before CAD-GND; since CAD-GND on 2026-12-04 PX2's Preload world sits at frame `B` like Load, offset 0, while `P_TO_B_X_OFFSET = 5.24` stays in `frames.py` for old snapshots), `N` (nut latch, `x_B = -185.99 - x_N`, `z_B = 17.0 + y_N`), or `C` (carriage local) inside sim outputs. Convert at boundaries using `px2_twin.core.frames`.
 2. **Three-Layer State Separation:**
    - `CadSnapshot` (`data/cad_snapshots/`): read-only geometry exported from SolidWorks. CAD agents drop new versioned JSON snapshots here and never edit sim code.
    - `DesignSpec` (`data/presets/`): tunable engineering parameters & design limits.
