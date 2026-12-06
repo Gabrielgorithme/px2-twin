@@ -1387,6 +1387,91 @@ def T62_agy_cli_gives_the_cad_folder_and_sw_settings_to_solidworks_tasks_only():
         assert os.path.normcase(cad) not in [os.path.normcase(d) for d in r["dirs"]] and r["settings"] is None, r
 
 
+@test
+def T63_ensure_solidworks_restarts_above_mem_limit():
+    import importlib.util
+    from types import SimpleNamespace
+
+    spec = importlib.util.spec_from_file_location("run2_under_test", os.path.join(KIT, "run2.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    orig_mem = mod.sw_private_mem_gb
+    orig_run = mod.subprocess.run
+    orig_popen = mod.subprocess.Popen
+    orig_isfile = mod.os.path.isfile
+    orig_sleep = mod.time.sleep
+
+    try:
+        # Case a: COM responds & mem <= limit -> returns True without taskkill or Popen
+        calls = []
+        mod.sw_private_mem_gb = lambda: 2.5
+        mod.os.path.isfile = lambda p: True
+        mod.time.sleep = lambda _s: None
+
+        def run_a(cmd, **_kw):
+            calls.append(cmd)
+            return SimpleNamespace(returncode=0, stdout="33.0\n", stderr="")
+
+        popen_calls = []
+        mod.subprocess.run = run_a
+        mod.subprocess.Popen = lambda cmd, **_kw: popen_calls.append(cmd)
+        ok, msg = mod.ensure_solidworks({"sw_exe": "fake_sw.exe", "sw_python": "fake_py.exe", "sw_max_mem_gb": 6.0})
+        assert ok and msg == "33.0" and not popen_calls and len(calls) == 1, (ok, msg, popen_calls, calls)
+
+        # Case b: COM responds & mem > limit & dirty doc -> returns False without taskkill or Popen
+        calls.clear()
+        popen_calls.clear()
+        mod.sw_private_mem_gb = lambda: 7.5
+
+        def run_b(cmd, **_kw):
+            calls.append(cmd)
+            joined = " ".join(str(x) for x in cmd)
+            if "RevisionNumber" in joined:
+                return SimpleNamespace(returncode=0, stdout="33.0\n", stderr="")
+            if "sw_windows.ps1" in joined:
+                return SimpleNamespace(returncode=0, stdout="SLDWORKS 1: responding True\n", stderr="")
+            if "GetSaveFlag" in joined:
+                return SimpleNamespace(returncode=2, stdout="DIRTY:NutV2.SLDPRT\n", stderr="")
+            raise AssertionError(f"Unexpected cmd in dirty case: {cmd}")
+
+        mod.subprocess.run = run_b
+        ok, msg = mod.ensure_solidworks({"sw_exe": "fake_sw.exe", "sw_python": "fake_py.exe", "sw_max_mem_gb": 6.0})
+        assert (not ok) and "unsaved dirty" in msg and not popen_calls, (ok, msg, popen_calls)
+
+        # Case c: COM responds & mem > limit & clean docs -> closes clean, relaunches, waits COM -> True
+        calls.clear()
+        popen_calls.clear()
+        mem_seq = iter([7.5, 0.0])
+        rev_seq = iter(["33.0\n", "33.0\n"])
+        mod.sw_private_mem_gb = lambda: next(mem_seq, 0.0)
+
+        def run_c(cmd, **_kw):
+            calls.append(cmd)
+            joined = " ".join(str(x) for x in cmd)
+            if "RevisionNumber" in joined:
+                return SimpleNamespace(returncode=0, stdout=next(rev_seq, "33.0\n"), stderr="")
+            if "sw_windows.ps1" in joined:
+                return SimpleNamespace(returncode=0, stdout="SLDWORKS 1: responding True\n", stderr="")
+            if "GetSaveFlag" in joined:
+                return SimpleNamespace(returncode=0, stdout="EXITED_CLEAN\n", stderr="")
+            if "taskkill" in joined:
+                return SimpleNamespace(returncode=0, stdout="", stderr="")
+            raise AssertionError(f"Unexpected cmd in clean restart case: {cmd}")
+
+        mod.subprocess.run = run_c
+        ok, msg = mod.ensure_solidworks({"sw_exe": "fake_sw.exe", "sw_python": "fake_py.exe", "sw_max_mem_gb": 6.0, "sw_start_timeout_s": 10})
+        assert ok and msg == "33.0", (ok, msg)
+        assert any("GetSaveFlag" in " ".join(str(x) for x in c) for c in calls), calls
+        assert popen_calls == [["fake_sw.exe"]], popen_calls
+    finally:
+        mod.sw_private_mem_gb = orig_mem
+        mod.subprocess.run = orig_run
+        mod.subprocess.Popen = orig_popen
+        mod.os.path.isfile = orig_isfile
+        mod.time.sleep = orig_sleep
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []

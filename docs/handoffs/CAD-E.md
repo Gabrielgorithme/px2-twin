@@ -1,0 +1,33 @@
+# CAD-E handoff: BoltGuide option R and BoltHold arm drawn in SolidWorks
+
+- **What was built:** BOLT-G's option **R** (`docs/cad/BOLT-G_design.md`, `docs/handoffs/BOLT-G.md`) in SolidWorks (`C:\Users\gabri\OneDrive\PX2`):
+  - `BoltGuide.SLDPRT` (`6061-T6`, `8.268 g`, `cad_read`): R3.00 ball-nose trough (`23.614 + 0.003196 x_B`), zone A top cut `0.30→0.15 mm` above trough floor up to `B x = -24.004 mm`, zone B cradle `1.78 mm` above floor (`B z = 25.343`) with `0.3×45°` front edge break, square lugs (`3.05×0.50`) with 8× `R0.6` dog-bone reliefs, and vertical `R4.68` rear arc cut (`Cut-RearArc`), single set-up along Z.
+  - `SliderBody_MidPlateV2.SLDPRT` & `MirrorSliderBody_MidPlateV2.SLDPRT` (`7075-T6`, `35.656 g`, `cad_read`): `Sketch18` (`Cut-Extrude12`) pocket corners replaced with 4× `Ø1.8` (`R0.90`) dog-bone reliefs (`1.033 mm` rear / `1.453 mm` front wall to `Cut-Slots`, ≥ `0.9 mm`). CAD-STOW's bridge and stow groove features are untouched (`inventory_diff` shows only the pocket corner cylinder face change `64 → 62`).
+  - `BoltHoldArm.SLDPRT` (`7075-T6`, `1.789 g`), `BoltHoldBracket.SLDPRT` (`5052-H32`, `3.270 g`), `BoltHoldSpring.SLDPRT` (`Alloy Steel`, `0.250 g`), `2x10 Dowel.SLDPRT` (`Alloy Steel`, `0.235 g`), `M2x4 SetScrew.SLDPRT`, and `DIN6799_EClip_2mm.SLDPRT`: mated in `A. Handles.SLDASM`; `BoltSpring-1` suppressed in `A. Handles` and `PX2` (`Load` & `Preload`).
+- **Verification (`cad_read` / `simulated`):**
+  - All 7 modified/new `.SLDPRT` files rebuild cleanly (`sketch_audit == []`, `part_check.clean == True`); all 7 STEP files exported after the final saves.
+  - `A. Handles`, `A. Slider`, and `PX2` (`Load` and `Preload`) rebuild with zero errors (`whats_wrong == []`), zero mate errors, all new mates unsuppressed in both `Load` and `Preload`, and frame grounded (`0.0001 mm` Load vs Preload frame shift).
+  - `InterferenceDetectionManager` in `PX2` (`Load` & `Preload`) gives **`0.0000 mm³`** interference on every CAD-E part against strings, cables, `MidPlateV2`, `NutV2`, carriage, and safety (except the expected `3.2191 mm³` thread engagement of `M2x4 SetScrew-1` in `BoltHoldArm-1`'s `Ø1.6` tap drill).
+  - Clearances: `BoltGuide` clears `LoadPrimaryString_ext` (`Ø2.673`, `Load`) by `+0.402 mm` (`cad_read`), `PreloadPrimaryString_ext` (`Ø3.0`, `Preload`) by `+0.300 mm` (`cad_read`), mid-shot path by `+0.237 mm` (`Ø3.0`) / `+0.400 mm` (`Ø2.673`) (`simulated`), `NutV2` swept circle by `≥ 1.093 mm` (`cad_read`), carriage heads by `0.500 mm` over stroke / `0.452 mm` stowed (`cad_read`), stow swing by `0.487 mm` (`simulated`/`cad_read`); `BoltHoldArm` clears `SliderSpacer` by `0.416 mm` (`simulated`) and `NutV2` by `10.491 mm` (`cad_read`); seated B250 bolt has `0.118 mm` tang gap on stop and lifts the foot `0.385 mm` on the shaft (`cad_read`).
+- **Details & full tables:** `docs/cad/CAD-E.md` and `data/cad_snapshots/2026-12-06_CAD-E_bolt_guide.json`.
+
+## Decisions
+
+- **D1. `BoltHoldBracket` ear placed at `y_part = -7.5..-5.0` (`B y = -7.55..-5.05`, 3.50 mm gap to arm), `Boss-EarUpper` extrusion aligned flush.**
+  - *Alternatives:* `BOLT-G_design.md` §3.2 placed the ear at `y = -6.0..-3.5` (2.0 mm gap to the arm at `y = -1.5`). Round 1 also accidentally extruded `Boss-EarUpper` to `y = -5.0..-2.5`.
+  - *Why:* 3 coils of Ø1.0 mm wire require ~3.0 mm axial space (`2.89 mm` as drawn for 1.75 turns at 1.08 mm pitch), so a 2.0 mm gap physically interferes (`3.13 mm³`). Moving the ear to `y_part = -7.5..-5.0` and aligning `Boss-EarUpper` (`FromOffsetDistance = 7.5 mm`) leaves `0.31 mm` clearance to the ear and `0.30 mm` clearance to the arm with `0.0000 mm³` interference.
+- **D2. Standardized both pivot and stop pins to grooved ISO 8734 `2x10 Dowel.SLDPRT` (Ø1.48 × 0.44 mm groove at `y = 9.18..9.62`), replacing `2x8 Dowel-1` in `A. Handles`.**
+  - *Alternatives:* Keeping `2x8 Dowel` for the stop pin (leaves 1.0 mm of arm overhanging without bearing) and leaving `2x10 Dowel` ungrooved (`DIN6799_EClip_2mm` inner bore is Ø1.50 mm, interfering with an ungrooved Ø2.0 pin).
+  - *Why:* Both pins span the shifted ear (`B y = -7.55..-5.05`) and full arm (`-1.55..+1.45`), while the Ø1.48 × 0.44 mm groove gives `0.01 mm` radial and `0.02 mm` axial clearance to the Ø1.50 E-clip (`0.0000 mm³` interference). `2x8 Dowel.SLDPRT` is left untouched on disk (never deleted).
+- **D3. Shifted stop dowel & arm M2 tapped hole 0.5 mm rearward to `B x = -209.0` (arm tail `-211.0`, ear upper back `x_part = 10.25` / `B x = -210.90`).**
+  - *Alternatives:* `BOLT-G_design.md` §3.1 placed the stop at `B x = -208.5` (leaving 0.20 mm wall to the Ø2 pivot hole at `-206.0`), while Round 1 moved it to `-209.5` (ear back `9.15` overhung the M3×8 screw at `8.660`, blocking straight vertical hex-key access).
+  - *Why:* `B x = -209.0` keeps `1.20 mm` ligaments on both sides of the M2 hole in the arm, `0.90 mm` solid wall behind the stop dowel in the ear, and `0.44 mm` clear vertical drop for a 2.0 mm hex key into the `-y` M3×8 screw.
+- **D4. Changed `BoltHoldBracket` `Cut-MountHoles` from Through-All to Blind `2.6 mm`.**
+  - *Alternatives:* Leaving `Cut-MountHoles` Through-All (drills a semicircular notch through `Boss-EarUpper` at `z = 9..17.5`, failing `flat_mill_check`).
+  - *Why:* The base plate is `2.5 mm` thick; Blind `2.6 mm` cuts all 3 M3 mounting holes cleanly without touching the vertical ear.
+- **D5. Kept `BoltGuide` `Sketch1`'s `D3 = 2.68` / `D4 = 1.78` bar heights and added `Cut-RearArc` (`R4.68` vertical through-cut).**
+  - *Alternatives:* Adjusting `Sketch1` floor offset to match the `2026-11-30_v1` mesh-fit (`23.5543`) or omitting the `R4.68` rear arc.
+  - *Why:* Keeping `Sketch1` preserves the original bolt axis and MidPlateV2 pocket seating (`Coincident_BG_Floor`) while still giving `+0.402 mm` (`Load`), `+0.300 mm` (`Preload`), and `+0.237 mm` (`Ø3.0` shot) / `+0.400 mm` (`Ø2.673` served) clearance; `Cut-RearArc` (`R4.68`) matches `BOLT-G_design.md` §1 in a single Z set-up (`1.093 mm` clearance to `NutV2` swept circle).
+- **D6. Reduced `BoltHoldSpring` mean diameter from `Ø5.0 mm` to `Ø4.5 mm` (`OD 5.5 mm`, `ID 3.5 mm`).**
+  - *Alternatives:* Keeping `mean Ø5.0` (`R_out = 3.00 mm`, which interferes by `0.0168 mm³` / `0.095 mm` with the stop dowel whose nearest surface is `2.905 mm` from the pivot) or moving the stop dowel upward (would alter `BoltHoldBracket`, `BoltHoldArm`, and `M2x4 SetScrew`).
+  - *Why:* Reducing spring mean diameter to `4.5 mm` (`R_out = 2.75 mm`, `0.155 mm` clearance to the stop dowel) touches only `BoltHoldSpring.SLDPRT` (`0.0000 mm³` interference), leaves `0.75 mm` radial clearance over the Ø2 pin, and keeps wire stress well within music-wire limits (~1.1 GPa vs ~2.2 GPa UTS, `assumed`).
