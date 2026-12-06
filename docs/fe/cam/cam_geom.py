@@ -85,6 +85,11 @@ def build_leftcam_B(
     h1_root_r: float | None = None,
     post_extra_r: float | None = None,
     h1_collar_r: float | None = None,
+    h1_cone_dr: float | None = None,
+    post_cone_dr: float | None = None,
+    h1_web_shift: float | None = None,
+    h1_web_r: float | None = None,
+    h1_web_rho: float | None = None,
 ) -> None:
     """Import LeftCam.step and transform into frame B (Load pose).
 
@@ -99,6 +104,27 @@ def build_leftcam_B(
         vols = gmsh.model.getEntities(3)
 
     add_parts = []
+    if h1_web_shift is not None and h1_web_r is not None and h1_web_r > 0:
+        # Eccentric lobe-side boss web along cable load direction U_S_POST_PART (stays strictly inside R8 on +y back)
+        u_s = H1_FIXED_PT_PART - H1_C_PART
+        u_s = u_s / np.linalg.norm(u_s)
+        c_w = H1_C_PART + float(h1_web_shift) * u_s
+        rho_w = float(h1_web_rho or 0.0)
+        z_bot = -0.55
+        web_cyl = occ.addCylinder(float(c_w[0]), float(c_w[1]), z_bot, 0.0, 0.0, 0.57, float(h1_web_r))
+        add_parts.append((3, web_cyl))
+        if rho_w > 0:
+            ring_w = _fillet_ring_occ(occ, float(c_w[0]), float(c_w[1]), 0.0, float(h1_web_r), rho_w, -1.0)
+            clip_w = occ.addCylinder(float(c_w[0]), float(c_w[1]), z_bot, 0.0, 0.0, 0.57, float(h1_web_r) + rho_w + 0.5)
+            ring_w, _ = occ.intersect(ring_w, [(3, clip_w)])
+            add_parts.extend(ring_w)
+
+    if post_cone_dr is not None and post_cone_dr > 0:
+        # Thicken lug/pillar (z=-4.2..0.30) + smooth conical root transition up to z=0.56 (strictly below z=0.60 groove)
+        c_lug = occ.addCylinder(POST_C_PART[0], POST_C_PART[1], -4.2, 0.0, 0.0, 4.50, POST_R + post_cone_dr)
+        cone_p = occ.addCone(POST_C_PART[0], POST_C_PART[1], 0.30, 0.0, 0.0, 0.26, POST_R + post_cone_dr, POST_R)
+        add_parts.extend([(3, c_lug), (3, cone_p)])
+
     if post_extra_r is not None and post_extra_r > 0:
         # Solid cylinder thickening on the post below the groove and through the root/pillar
         c_post = occ.addCylinder(POST_C_PART[0], POST_C_PART[1], -4.2, 0, 0, 4.8, POST_R + post_extra_r)

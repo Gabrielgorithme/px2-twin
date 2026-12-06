@@ -31,6 +31,131 @@
     "note": "Linear elastic MidPlateV2 bridge; scales with front pin slot normal |N1| (carriage_statics); ratio_check watches N2/N1 drift."
    },
    "not_converged": []
+  },
+  {
+   "part": "LeftCam#1",
+   "mirror_parts": [
+    "MirrorLeftCam#1"
+   ],
+   "fe_key": "aaf8c882fe0ec4c3",
+   "body": 0,
+   "load_case": "latched_E35_p2_sized",
+   "case_group": "latched",
+   "load": "p2_sized latched full draw (E 35 GPa, EA 222.5 kN): Tp 170.6 N wrapped primary track + post bearing, Ts 490.0 N wrapped R11 cable groove + H1 boss bearing, axle 659.6 N pin reaction",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_latched_E35_p2_sized)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 490.01177269329844,
+    "ref_source": "p2_sized latched full draw (E 35 GPa)",
+    "ratio_check": {
+     "other_channel": "Tp_N",
+     "ref_ratio": 0.3482550956955919,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "Linear elastic LeftCam (7075-T6); scales with Ts_N at latched wrap direction; ratio_check watches Tp/Ts drift."
+   },
+   "not_converged": [
+    {
+     "where": "z=0 R11 hub step sharp inside corner",
+     "at_B": [
+      -63.051,
+      73.702,
+      23.317
+     ],
+     "radius_mm": 1.0,
+     "values_MPa": [
+      345.64,
+      481.92,
+      685.91
+     ],
+     "note": "sharp inside corner at z=0 R11 hub step (no CAD fillet): value grows with mesh refinement (h 0.50 -> 0.25 -> 0.125 mm)"
+    }
+   ]
+  },
+  {
+   "part": "LeftCam#1",
+   "mirror_parts": [
+    "MirrorLeftCam#1"
+   ],
+   "fe_key": "884117a1f7a848d0",
+   "body": 0,
+   "load_case": "shot_154gr_E35_p2_sized",
+   "case_group": "shot_peak",
+   "load": "STR-MODEL p2_sized 154 gr shot peak (E 35 GPa, EA 222.5 kN): Tp 617.0 N wrapped primary track + post bearing, Ts 1245.0 N wrapped R11 cable groove + H1 boss bearing, axle 1633.0 N (1729.8 N string resultant)",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_shot_154gr_E35_p2_sized)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 1245.0,
+    "ref_source": "STR-MODEL p2_sized 154 gr shot peak (E 35 GPa)",
+    "ratio_check": {
+     "other_channel": "Tp_N",
+     "ref_ratio": 0.4955823293172691,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "Linear elastic LeftCam (7075-T6); scales with Ts_N at brace/shot-peak wrap direction; ratio_check watches Tp/Ts drift."
+   },
+   "not_converged": [
+    {
+     "where": "z=0 R11 hub step sharp inside corner",
+     "at_B": [
+      -63.051,
+      73.702,
+      23.317
+     ],
+     "radius_mm": 1.0,
+     "values_MPa": [
+      345.64,
+      481.92,
+      685.91
+     ],
+     "note": "sharp inside corner at z=0 R11 hub step (no CAD fillet): 3-density latched probe [345.64, 481.92, 685.91] MPa grows with refinement (640.1 MPa at base mesh in 154 gr E35)"
+    }
+   ]
+  },
+  {
+   "part": "LeftCam#1",
+   "mirror_parts": [
+    "MirrorLeftCam#1"
+   ],
+   "fe_key": "d20b1d424f541577",
+   "body": 0,
+   "load_case": "dry_fire_EA300_b_plastic",
+   "case_group": "dry_fire",
+   "load": "DRY-PAST (b) EA 300 kN dry fire (E 35 GPa, 7075-T6 elastic-plastic): Tp 1756.7 N, Ts 3442.8 N, axle 4504.8 N (4856.7 N string resultant)",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_dry_EA300_b_plastic)",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 3442.7968748487046,
+    "note": "elastic-plastic 7075-T6 dry fire (DRY-PAST b, EA 300 kN) — baked at ref load"
+   },
+   "not_converged": [
+    {
+     "where": "z=0 R11 hub step sharp inside corner",
+     "at_B": [
+      -63.051,
+      73.702,
+      23.317
+     ],
+     "radius_mm": 1.0,
+     "values_MPa": [
+      345.64,
+      481.92,
+      685.91
+     ],
+     "note": "sharp inside corner at z=0 R11 hub step (no CAD fillet): 3-density elastic probe [345.64, 481.92, 685.91] MPa grows with refinement (yielded to 593.3 MPa in plastic EA 300)"
+    }
+   ]
   }
  ]
 }
