@@ -84,7 +84,12 @@
   "agy_cli_sw_settings": {
    "permissions": {
     "allow": [
-     "mcp(solidworks-2025)"
+     "mcp(solidworks-2025/sw_ping)",
+     "mcp(solidworks-2025/sw_run_script)",
+     "mcp(solidworks-2025/sw_job_result)",
+     "mcp(solidworks-2025/sw_tree)",
+     "mcp(solidworks-2025/sw_screenshot)",
+     "mcp(solidworks-2025/sw_api_lookup)"
     ]
    }
   },
