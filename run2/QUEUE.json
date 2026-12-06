@@ -74,6 +74,24 @@
    "AGENTS.md",
    "GEMINI.md",
    ".agents/"
+  ],
+  "agent_backend": "agy",
+  "agy_cli_models": {
+   "default": "gemini-pro-orchestrator-neon",
+   "claude-opus-5-5": "gemini-pro-orchestrator-neon",
+   "claude-sonnet-5-5": "gemini-4-hydrogen-high"
+  },
+  "agy_cli_sw_settings": {
+   "permissions": {
+    "allow": [
+     "mcp(solidworks-2025)"
+    ]
+   }
+  },
+  "agy_cli_add_dirs": [
+   "C:\\PX2work\\tools_ext",
+   "C:\\PX2work\\fe_cache",
+   "C:\\PX2work\\run2_state\\winder"
   ]
  },
  "tasks": [
@@ -838,7 +856,7 @@
     "CAD-GAB2C",
     "CAD-CARW"
    ],
-   "tests": "tests/test_line_endings.py tests/test_twin_partmap.py tests/test_drift.py px2_twin/web/3d",
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_twin_partmap.py tests/test_drift.py",
    "title": "One command to bring a SolidWorks change into the twin, two modes: cosmetic (export + mesh, refuses if a sim input changed) and sim (re-validates the named parts from a dependency registry)",
    "spec": "run2/specs/CAD-SYNC.md; docs/cad/TWIN-13_export.md; docs/handoffs/TWIN-13.md; tools/drift.py; tools/mesh_pipeline.py; tools/twin_partmap.py; docs/tens_root/ and docs/handoffs/TENS-ROOT2.md; DESIGN_LOCK sections 0 and 6.",
    "acceptance": [
@@ -1054,7 +1072,7 @@
     "STR-SEAT",
     "CAD-CARW"
    ],
-   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_api.py tests/test_drift.py tests/test_drift_classification.py px2_twin/web/3d",
+   "tests": "tests/test_line_endings.py tests/test_string_model.py tests/test_twin_consistency.py tests/test_api.py px2_twin/web/3d/test_shot.py",
    "title": "Sized strings into the twin (centreline offset, mass, EA; sims re-run) and into the CAD (string parts at their real diameters)",
    "spec": "run2/specs/STR-MODEL.md; data/string_spec.json; docs/handoffs/STR-SIZE.md; docs/handoffs/CAD-STR.md; DESIGN_LOCK sections 0, 6 and 21. run2/specs/STR-SEAT.md and docs/handoffs/STR-SEAT.md: use STR-SEAT's seat function (sliders while cocking, nut once latched); don't model the seat again. COORDINATOR 12-06 07:50: split (your card, option a). STR-MODEL is the twin half only: merge it as it is (p2_sized, tests pass). The CAD half (string and cable parts at the sized diameters, interference table) moves to STR-MODEL-CAD. Keep your 'To finish' steps in docs/cad/STR-MODEL.md so that task can follow them.",
    "acceptance": [
