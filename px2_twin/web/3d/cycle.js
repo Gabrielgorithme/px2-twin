@@ -601,7 +601,7 @@ export function loadTwinTimeline(req, onWait, fetchFn = fetch) {
   return fetchTwin("/api/twin/timeline", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(Object.assign({ ...req, ...TWIN_REQUEST, effort: true, fe: true }, { smooth: TWIN_SMOOTH })), // TWIN-10: the effort block (TWIN-8, opt-in); TWIN-SMOOTH; FE-LIVE
+    body: JSON.stringify(Object.assign({ ...req, ...TWIN_REQUEST, effort: true }, { smooth: TWIN_SMOOTH, fe: true })), // TWIN-10: the effort block (TWIN-8, opt-in); TWIN-SMOOTH; FE-LIVE
   }, onWait, fetchFn);
 }
 
