@@ -773,28 +773,9 @@ async function measureInterleavedBCD(V, renderer, gl, steps30, synSetup) {
     V.draw();
   };
 
-  // Warm up B (effort), C (real FE), and D (synthetic FE) across all phases & both looks
-  synFe.restoreAll();
-  S.feStress = origFe;
-  S._feReadyGen = (S._feReadyGen || 0) + 1;
-  document.querySelector('#va-colour [data-colour="effort"]')?.click();
-  await wait(80);
-  warmMode();
-  const progBeforeFe = renderer.info.programs.length;
-
-  await preloadAllFeFields(origFe, S, renderer);
-  document.querySelector('#va-colour [data-colour="fe"]')?.click();
-  V.refreshEffort();
-  await waitFeReady(S);
-  warmMode();
-  const feShaderPrograms = renderer.info.programs.length - progBeforeFe;
-  const feActive = S.feStress?.state["SliderBody_MidPlateV2#1"]?.kind === "fe";
-
-  synSetup.activate();
-  await waitFeReady(S);
-  warmMode();
-  const synActive = synSetup.syn.items.every((it) => S.feStress?.state[it.part.node]?.kind === "fe");
-
+  let feShaderPrograms = 0;
+  let feActive = false;
+  let synActive = false;
   const accs = { effort: makeAcc(), fe_stress: makeAcc(), fe_synthetic: makeAcc() };
 
   const runChunk = (chunk, acc) => {
@@ -862,8 +843,31 @@ async function measureInterleavedBCD(V, renderer, gl, steps30, synSetup) {
     };
   };
 
-  renderer.setSize(800, 500, false);
   try {
+    // Warm up B (effort), C (real FE), and D (synthetic FE) across all phases & both looks at 320x200
+    renderer.setSize(320, 200, false);
+    synFe.restoreAll();
+    S.feStress = origFe;
+    S._feReadyGen = (S._feReadyGen || 0) + 1;
+    document.querySelector('#va-colour [data-colour="effort"]')?.click();
+    await wait(80);
+    warmMode();
+    const progBeforeFe = renderer.info.programs.length;
+
+    await preloadAllFeFields(origFe, S, renderer);
+    document.querySelector('#va-colour [data-colour="fe"]')?.click();
+    V.refreshEffort();
+    await waitFeReady(S);
+    warmMode();
+    feActive = S.feStress?.state["SliderBody_MidPlateV2#1"]?.kind === "fe";
+
+    synSetup.activate();
+    await waitFeReady(S);
+    warmMode();
+    feShaderPrograms = renderer.info.programs.length - progBeforeFe;
+    synActive = synSetup.syn.items.every((it) => S.feStress?.state[it.part.node]?.kind === "fe");
+
+    renderer.setSize(800, 500, false);
     const orders = [
       ["effort", "fe_stress", "fe_synthetic"],
       ["fe_stress", "fe_synthetic", "effort"],

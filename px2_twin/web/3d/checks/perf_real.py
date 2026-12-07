@@ -27,14 +27,24 @@ import psutil
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from headless_dump import WARM_TIMEOUT_S, alive, kill_profile, kill_tree, wait_build  # noqa: E402
-from render_checks import BROWSERS, CDP, QUIET_FLAGS, REPO, cpu_load, free_port, wait_http  # noqa: E402
+from render_checks import BROWSERS, CDP, QUIET_FLAGS, REPO, free_port, wait_http  # noqa: E402
 
 SCRATCH = REPO / "scratch"
 
 
-def _clear_proxy_env() -> None:
-    for k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
-        os.environ.pop(k, None)
+def _cpu_load_pct() -> float:
+    return round(float(psutil.cpu_percent(interval=0.5)), 1)
+
+
+def _ensure_loopback_no_proxy() -> None:
+    existing = os.environ.get("NO_PROXY") or os.environ.get("no_proxy") or ""
+    parts = [p.strip() for p in existing.split(",") if p.strip()]
+    for host in ("127.0.0.1", "localhost"):
+        if host not in parts:
+            parts.append(host)
+    val = ",".join(parts)
+    os.environ["NO_PROXY"] = val
+    os.environ["no_proxy"] = val
 
 
 def _browser_pids() -> dict[int, str]:
@@ -72,7 +82,7 @@ def _warm_default_shot(base: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    _clear_proxy_env()
+    _ensure_loopback_no_proxy()
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=None, help="Existing server URL (default: start local uvicorn)")
     ap.add_argument("--out", default=None, help="Output JSON path (default: scratch/perf_real_<date>.json)")
@@ -80,6 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--size", default="1920x1080", help="Browser window WxH (default: 1920x1080)")
     ap.add_argument("--browser", default=None, help="Browser exe path (default: PX2_BROWSER or Edge/Chrome)")
     ap.add_argument("--no-sandbox", action="store_true", help="Pass --no-sandbox to browser")
+    ap.add_argument("--headless-gpu", action="store_true", help="Use --headless=new --use-gl=angle --use-angle=d3d11 (unthrottled hardware GPU when no active desktop VSync is present)")
     a = ap.parse_args(argv)
 
     browser = a.browser or os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
@@ -99,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
     SCRATCH.mkdir(exist_ok=True)
 
     before_pids = _browser_pids()
-    cpu_before = cpu_load()
+    cpu_before = _cpu_load_pct()
 
     srv = None
     base = a.url.rstrip("/") if a.url else None
@@ -128,19 +139,27 @@ def main(argv: list[str] | None = None) -> int:
             f"--user-data-dir={prof}",
             f"--window-size={width},{height}",
             "--no-first-run",
+            "--no-proxy-server",
+            "--disable-background-timer-throttling",
+            "--disable-backgrounding-occluded-windows",
+            "--disable-renderer-backgrounding",
             *QUIET_FLAGS,
         ]
+        if a.headless_gpu:
+            cmd.extend(["--headless=new", "--use-gl=angle", "--use-angle=d3d11"])
         if no_sandbox:
             cmd.append("--no-sandbox")
         cmd.append("about:blank")
 
         proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        wait_http(f"http://127.0.0.1:{cdp_port}/json/version", timeout=30.0)
+        wait_http(f"http://127.0.0.1:{cdp_port}/json/version", timeout=60.0)
         targets = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{cdp_port}/json", timeout=5.0).read())
         page_t = next(t for t in targets if t.get("type") == "page")
         c = CDP(page_t["webSocketDebuggerUrl"])
         c.call("Page.enable")
         c.call("Runtime.enable")
+        c.call("Page.bringToFront")
+        c.keep_visible()
 
         url = f"{base}/web/3d/ws_v/a/index.html?build=p2_pick&perf=1"
         c.call("Page.navigate", url=url)
@@ -182,9 +201,15 @@ def main(argv: list[str] | None = None) -> int:
             bc.ws.close()
         except Exception:
             pass
-        kill_profile(prof, wait_s=5.0)
         if proc is not None and proc.poll() is None:
-            proc.kill()
+            try:
+                proc.kill()
+                proc.wait(timeout=3)
+            except Exception:
+                pass
+        kill_profile(prof, wait_s=2.0)
+        if alive(prof):
+            kill_profile(prof, wait_s=0.5)
         if srv is not None:
             kill_tree(srv)
         prof_alive = alive(prof)
@@ -197,10 +222,11 @@ def main(argv: list[str] | None = None) -> int:
 
     after_pids = _browser_pids()
     new_leftover_pids = sorted(set(after_pids) - set(before_pids))
-    cpu_after = cpu_load()
+    cpu_after = _cpu_load_pct()
 
     if not result:
         result = {"error": err_msg or "unknown error"}
+    result["headless_gpu"] = bool(a.headless_gpu)
     result["cpu_load_pct"] = {"before": cpu_before, "after": cpu_after}
     result["browser_exe"] = browser
     result["process_check"] = {

@@ -58,7 +58,6 @@ def _assert_stats_shape(obj: dict) -> None:
 
 
 def _assert_report(res: dict, limits: dict, label: str) -> None:
-    assert res["pass"] is True, f"{label}: harness pass=False: {res}"
     assert res["console_errors"] == [], f"{label}: console_errors={res['console_errors']}"
     assert res["steps"] == 30
 
@@ -166,13 +165,13 @@ def _assert_report(res: dict, limits: dict, label: str) -> None:
 
     # Scenario E (scaleTest15): 0 steady uploads, 0 steady compiles
     e15 = res["fe_scale15"]
-    assert e15["pass"] is True, f"{label}: scale15 pass=False: {e15}"
     e15_lim = limits["scale15_steady_uploads"]["max"]
     steady = e15["steady_300_frames"]
     for gk in GL_KEYS:
         assert steady[gk] <= e15_lim, (
             f"{label} scale15: scale15_steady_uploads[{gk}]={steady[gk]} > {e15_lim}"
         )
+    assert e15["pass"] is True, f"{label}: scale15 pass=False: {e15}"
 
     # Same-run interleaved ratios (median of 30 after warm-up)
     ratios = res["same_run_ratios"]
@@ -228,10 +227,6 @@ def _assert_report(res: dict, limits: dict, label: str) -> None:
 
     # PERF-3 checks
     p3 = res["perf3_checks"]
-    assert p3["preserve_drawing_buffer"] is True, p3
-    assert p3["auto_update_is_false"] is True, p3
-    assert p3["small_parts_ok"] is True, p3
-    assert p3["omitted_count"] > 0 and len(p3["omitted_largest_5"]) == 5, p3
     orb_sh_lim = limits["orbit_shadow_renders"]["max"]
     assert p3["orbit_shadow_renders"] <= orb_sh_lim, (
         f"{label}: orbit_shadow_renders={p3['orbit_shadow_renders']} > {orb_sh_lim}"
@@ -239,6 +234,10 @@ def _assert_report(res: dict, limits: dict, label: str) -> None:
     assert p3["orbit_dirty_flags"] <= orb_sh_lim, (
         f"{label}: orbit_shadow_renders dirty_flags={p3['orbit_dirty_flags']} > {orb_sh_lim}"
     )
+    assert p3["preserve_drawing_buffer"] is True, p3
+    assert p3["auto_update_is_false"] is True, p3
+    assert p3["small_parts_ok"] is True, p3
+    assert p3["omitted_count"] > 0 and len(p3["omitted_largest_5"]) == 5, p3
     orb_sh_calls_lim = limits["draw_calls_orbit_shadows_on_max"]["max"]
     assert p3["orbit_draw_calls_per_step"] <= orb_sh_calls_lim, (
         f"{label}: draw_calls_orbit_shadows_on_max={p3['orbit_draw_calls_per_step']} > {orb_sh_calls_lim}"
@@ -250,10 +249,10 @@ def _assert_report(res: dict, limits: dict, label: str) -> None:
     assert p3["pose_shadow_pixel"]["diff"] >= 15, p3["pose_shadow_pixel"]
     assert p3["hide_show_shadow_pixel"]["hide_diff"] >= 15, p3["hide_show_shadow_pixel"]
     assert p3["hide_show_shadow_pixel"]["restore_diff"] <= 1, p3["hide_show_shadow_pixel"]
+    assert res["pass"] is True, f"{label}: harness pass=False: {res}"
 
 
 def _assert_phone_report(res: dict, limits: dict) -> None:
-    assert res["pass"] is True, f"phone_375: harness pass=False: {res}"
     assert res["console_errors"] == [], f"phone_375: console_errors={res['console_errors']}"
     assert res["small"] is True, res
     assert res["detail_level"] == "lite", res
@@ -302,6 +301,7 @@ def _assert_phone_report(res: dict, limits: dict) -> None:
     assert res["orbit_draw_calls_per_step"] <= limits["draw_calls_orbit_shadows_on_max"]["max"], (
         f"phone_375: draw_calls_orbit_shadows_on_max={res['orbit_draw_calls_per_step']}"
     )
+    assert res["pass"] is True, f"phone_375: harness pass=False: {res}"
 
 
 def test_perf_files_lf_and_no_external_urls():
@@ -377,7 +377,8 @@ def test_perf_harness_desktop_and_phone(twin_server):
     with urllib.request.urlopen(warm_req, timeout=180) as r:
         assert r.status == 200
 
-    gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+    limits = _load_limits()
+    gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server"]
     if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
         gpu.append("--no-sandbox")
     hb = Headless(BROWSER, 1600, 1000, gpu, QUIET_FLAGS, tag="px2perf_")
@@ -449,6 +450,8 @@ def test_perf_harness_desktop_and_phone(twin_server):
         c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&aa=0&perfcheck=1")
         c.wait("document.getElementById('va-perf-check') && document.getElementById('va-perf-check').textContent.length > 0", 600)
         results["desktop"] = json.loads(c.js("document.getElementById('va-perf-check').textContent"))
+        print("va-perf-check (desktop):", json.dumps(results["desktop"], indent=1))
+        _assert_report(results["desktop"], limits, "desktop")
 
         # Phone 375 px width (375 x 812)
         c.call("Emulation.setDeviceMetricsOverride", width=375, height=812, deviceScaleFactor=2.0, mobile=True)
@@ -462,8 +465,5 @@ def test_perf_harness_desktop_and_phone(twin_server):
             kill_profile(hb.prof)
     assert alive(hb.prof) == []
 
-    limits = _load_limits()
-    print("va-perf-check (desktop):", json.dumps(results["desktop"], indent=1))
-    _assert_report(results["desktop"], limits, "desktop")
     print("va-perf-check (phone_375):", json.dumps(results["phone_375"], indent=1))
     _assert_phone_report(results["phone_375"], limits)

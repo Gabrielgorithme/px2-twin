@@ -84,7 +84,10 @@ async function measurePlaybackWindow(V, renderer, durationMs, warmupMs) {
   const rep = perf.report();
   const st = stats(intervals);
   const frames = intervals.length || 1;
-  const avgStage = (name) => +(rep.stages[name]?.total_ms ? rep.stages[name].total_ms / frames : 0).toFixed(3);
+  const avgStage = (name) => {
+    const s = rep.stages[name];
+    return s?.total_ms ? +(s.total_ms / Math.max(1, s.calls || frames)).toFixed(3) : 0;
+  };
   const medCalls = callsArr.length ? [...callsArr].sort((a, b) => a - b)[Math.floor(callsArr.length / 2)] : renderer.info.render.calls;
   const medTris = trisArr.length ? [...trisArr].sort((a, b) => a - b)[Math.floor(trisArr.length / 2)] : renderer.info.render.triangles;
 
@@ -100,6 +103,8 @@ async function measurePlaybackWindow(V, renderer, durationMs, warmupMs) {
   return {
     frames: intervals.length,
     elapsed_s: +(elapsedMs / 1000).toFixed(2),
+    visibility_state: document.visibilityState,
+    raf_throttled_1hz: st.median_ms >= 900 && st.p95_ms <= 1150,
     ...st,
     fps_median: st.median_ms > 0 ? +(1000 / st.median_ms).toFixed(1) : 0,
     fps_actual: elapsedMs > 0 ? +((intervals.length * 1000) / elapsedMs).toFixed(1) : 0,
