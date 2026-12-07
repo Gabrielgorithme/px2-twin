@@ -61,7 +61,11 @@ def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
         rvm = client.get(f["urls"]["vm"])
         assert rm.status_code == 200 and ru.status_code == 200 and rvm.status_code == 200
         meta = rm.json()
-        assert meta["version"] == "1.1" and meta["allowable_MPa"] == 455.0
+        assert meta["version"] == "1.1" and meta["allowable_MPa"] > 0
+        if "MidPlateV2" in f["part"]:
+            assert meta["allowable_MPa"] == 455.0
+        elif "Tensioner" in f["part"] or "LimbClamp" in f["part"]:
+            assert meta["allowable_MPa"] == 503.0
         assert len(ru.content) == len(rvm.content) == meta["n_vertices"] * 2
 
     # Auto-discovery of a future study (e.g. FE-CAM) + _archive skip + stale glb_sha256 detection
@@ -119,8 +123,10 @@ def test_export_all_idempotent_and_never_solves(tmp_path, monkeypatch):
         raise AssertionError("export-all must never invoke fe.solve")
 
     monkeypatch.setattr(fe_api, "solve", fail_solve)
+    man = json.loads((REPO / "data" / "fe_fields" / "manifest.json").read_text(encoding="utf-8"))
+    expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in man.get("entries", []))
     r1 = fe.export_all(out_root=tmp_path, quiet=True)
-    assert len(r1["exported"]) == 2 and r1["skipped"] == []
+    assert len(r1["exported"]) == expected_n >= 2 and r1["skipped"] == []
     m1 = (tmp_path / "SliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.json")
     u1 = (tmp_path / "SliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.u.f16")
     m2 = (tmp_path / "MirrorSliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.json")
@@ -137,7 +143,7 @@ def test_export_all_idempotent_and_never_solves(tmp_path, monkeypatch):
     t0 = time.perf_counter()
     r2 = fe.export_all(out_root=tmp_path, quiet=True)
     dt = time.perf_counter() - t0
-    assert r2["exported"] == [] and len(r2["skipped"]) == 2
+    assert r2["exported"] == [] and len(r2["skipped"]) == expected_n
     assert u1.stat().st_mtime_ns == mtime_before
     assert dt < 2.0
 

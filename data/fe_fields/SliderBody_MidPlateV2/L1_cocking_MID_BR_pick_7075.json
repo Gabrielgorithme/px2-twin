@@ -75,6 +75,7 @@
   "peak_value_diff_pct": -2.55,
   "peak_value_within_5pct": true,
   "n_matching_points": 219,
+  "n_surface_points": 2531,
   "max_rel_diff_pct": 3.16,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,

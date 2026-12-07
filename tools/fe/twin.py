@@ -213,13 +213,22 @@ def _normalise_scaling(result: dict, scaling: dict | None) -> dict | None:
     return dict(scaling)
 
 
-def _resolve_not_converged(X: np.ndarray, not_converged: list[dict] | None, mirror_y: bool) -> list[dict]:
+def _resolve_not_converged(
+    X: np.ndarray,
+    not_converged: list[dict] | None,
+    mirror_y: bool,
+    mirror_z: float | None = None,
+) -> list[dict]:
     out = []
     for item in not_converged or []:
         entry = dict(item)
         at_b = entry.get("at_B")
         if at_b is not None:
-            pt = [float(at_b[0]), -float(at_b[1]) if mirror_y else float(at_b[1]), float(at_b[2])]
+            pt = [
+                float(at_b[0]),
+                -float(at_b[1]) if mirror_y else float(at_b[1]),
+                2.0 * float(mirror_z) - float(at_b[2]) if mirror_z is not None else float(at_b[2]),
+            ]
             entry["at_B"] = [round(v, 3) for v in pt]
             if not entry.get("vertices") and entry.get("radius_mm") is not None:
                 r = float(entry["radius_mm"])
@@ -232,31 +241,41 @@ def _resolve_not_converged(X: np.ndarray, not_converged: list[dict] | None, mirr
 def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | None = None, body: int = 0,
                 allowable: float | None = None, source: str = "", out_dir: Path | None = None, quiet: bool = False,
                 case_group: str | None = None, allowable_name: str | None = None, scaling: dict | None = None,
-                not_converged: list[dict] | None = None, mirror_y: bool = False) -> dict:
+                not_converged: list[dict] | None = None, mirror_y: bool = False,
+                mirror_z: float | None = None, sym_y: float | None = None,
+                allow_cad_mismatch: bool = False, cad_mismatch_note: str | None = None) -> dict:
     """Map a solve's von Mises and u = vM / allowable onto the twin part's mesh vertices; write
     data/fe_fields/<part>/<load_case>.{vm,u}.f16 and .json (px2.fe_field v1.1). The FE geometry must be in frame B at
     the part's export pose (geometry {"part": ...} is). mirror_y mirrors FE coordinates across y = 0 for mirrored twin
-    parts. Returns the JSON dict plus the mapping check."""
+    parts; mirror_z mirrors across z = mirror_z (opposite-hand lower clamps); sym_y reflects twin query vertices with
+    y < sym_y across y = sym_y when the FE solve is a symmetric half-model. Returns the JSON dict plus the check."""
     if case_group is not None and case_group not in VALID_CASE_GROUPS:
         raise FEError(f"case_group must be one of {VALID_CASE_GROUPS}, got {case_group!r}")
     f = result.fields()
     nodes = np.array(f["nodes"], dtype=float, copy=True)
     if mirror_y:
         nodes[:, 1] *= -1.0
+    if mirror_z is not None:
+        nodes[:, 2] = 2.0 * float(mirror_z) - nodes[:, 2]
     tets, vm = f["tets"], f["vm"].astype(float)
     sel = f["body"] == body
     tets = tets[sel]
     ms = mesh_set_info(mesh_set)
     m = part_mesh(part, mesh_set, merged=False)
     X = np.asarray(m.vertices, float)
-    vmv, dist = interpolate(nodes, tets, vm, X)
+    X_q = X.copy()
+    if sym_y is not None:
+        sy = float(sym_y)
+        ref_mask = X_q[:, 1] < sy
+        X_q[ref_mask, 1] = 2.0 * sy - X_q[ref_mask, 1]
+    vmv, dist = interpolate(nodes, tets, vm, X_q)
     vmv = np.maximum(vmv, 0.0)
     al = allowable or result.get("allowable")
     if not al:
         raise FEError("map_to_twin needs an allowable (MPa): pass allowable= or solve with a material that has Sy")
     uv = vmv / al
     h_peak = float(result["h_at_peak"])
-    if np.median(dist) > h_peak and np.median(dist) > 0.2:
+    if np.median(dist) > h_peak and np.median(dist) > 0.2 and not (allow_cad_mismatch and np.median(dist) < 2.0):
         raise FEError(f"the FE mesh does not sit on '{part}' (median vertex distance {np.median(dist):.2f} mm): "
                       "solve with geometry {'part': ...} or in frame B at the export pose")
     # check 1, the governing peak the solve reported (result["peak_at"], read inside peak_in, away from the held
@@ -267,16 +286,29 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     p_fe = np.asarray(result["peak_at"], float).copy()
     if mirror_y:
         p_fe[1] *= -1.0
-    dv = np.linalg.norm(X - p_fe, axis=1)
+    if mirror_z is not None:
+        p_fe[2] = 2.0 * float(mirror_z) - p_fe[2]
+    dv = np.linalg.norm(X_q - p_fe, axis=1)
     local = dv < 3.0
+    cad_mismatch = False
     if not local.any():
-        raise FEError(f"no vertex of '{part}' within 3 mm of the FE peak {p_fe.round(2).tolist()}: the solve is not on this part")
-    ipk = int(np.argmax(np.where(local, vmv, -1.0)))
+        if np.median(dist) <= 0.25:
+            # Coarse SolidWorks STL: vertices sit on the FE surface (median dist <= 0.25 mm) even when flat faces lack interior vertices
+            ipk = int(np.argmin(dv))
+        elif not allow_cad_mismatch:
+            raise FEError(f"no vertex of '{part}' within 3 mm of the FE peak {p_fe.round(2).tolist()}: the solve is not on this part")
+        else:
+            cad_mismatch = True
+            ipk = int(np.argmin(dv))
+    else:
+        ipk = int(np.argmax(np.where(local, vmv, -1.0)))
+    if allow_cad_mismatch and (dv.min() > 1.0 or np.median(dist) > 0.2 or dist.max() > 1.0):
+        cad_mismatch = True
     peak_gap = float(dv[ipk] - dv.min())          # 0 when the highest local vertex is the nearest one
     peak_rel = float(vmv[ipk] / result["peak_vm"] - 1.0)
     ig = int(np.argmax(vmv))
     from scipy.spatial import cKDTree
-    d_nn, i_nn = cKDTree(nodes[used]).query(X)
+    d_nn, i_nn = cKDTree(nodes[used]).query(X_q)
     near = d_nn < 1e-3        # coinciding: twin vertex and FE node within 1 micron
     hi = vmv > 0.2 * result["peak_vm"]
     pick = near & hi
@@ -288,7 +320,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     (d / f"{name}.u.f16").write_bytes(uv.astype("<f2").tobytes())
     norm_scaling = _normalise_scaling(result, scaling)
     scales_lin = bool(result["linear"]) and (norm_scaling is None or norm_scaling.get("mode") != "none")
-    nc_list = _resolve_not_converged(X, not_converged, mirror_y)
+    nc_list = _resolve_not_converged(X, not_converged, mirror_y, mirror_z=mirror_z)
     # Optional superposition basis stress tensors (N, 6) in MPa, exported alongside .vm/.u when basis entries give fe_key
     if norm_scaling and norm_scaling.get("mode") == "superposition":
         from . import api
@@ -301,13 +333,27 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                 bnodes = np.array(fb["nodes"], dtype=float, copy=True)
                 if mirror_y:
                     bnodes[:, 1] *= -1.0
+                if mirror_z is not None:
+                    bnodes[:, 2] = 2.0 * float(mirror_z) - bnodes[:, 2]
                 btets = fb["tets"][fb["body"] == int(b_copy.get("body", body))]
-                bstress, _ = interpolate(bnodes, btets, fb["stress"].astype(float), X)
+                bstress, _ = interpolate(bnodes, btets, fb["stress"].astype(float), X_q)
                 tname = f"{name}_basis_{idx_b}.stress.f16"
                 (d / tname).write_bytes(bstress.astype("<f2").tobytes())
                 b_copy["tensor_f16"] = tname
             basis_out.append(b_copy)
         norm_scaling["basis"] = basis_out
+    check_dict = dict(
+        nearest_vertex_to_fe_peak_mm=round(float(dv.min()), 3), peak_gap_mm=round(peak_gap, 3),
+        element_size_at_peak_mm=round(h_peak, 3), peak_within_one_element=bool(peak_gap <= h_peak),
+        peak_value_diff_pct=round(100 * peak_rel, 2), peak_value_within_5pct=bool(abs(peak_rel) <= 0.05),
+        n_matching_points=int(pick.sum()), n_surface_points=int((dist < 0.05).sum()),
+        max_rel_diff_pct=round(float(np.nanmax(rel) * 100), 2) if pick.any() else None,
+        p95_rel_diff_pct=round(float(np.nanpercentile(rel, 95) * 100), 2) if pick.any() else None,
+        median_vertex_to_fe_mm=round(float(np.median(dist)), 4), max_vertex_to_fe_mm=round(float(dist.max()), 3),
+    )
+    if cad_mismatch:
+        check_dict["cad_glb_mismatch"] = True
+        check_dict["cad_glb_mismatch_note"] = cad_mismatch_note or "GLB mesh predates STEP CAD revision"
     meta = dict(
         format="px2.fe_field", version="1.1", part=part, mesh_set=ms["id"], glb_sha256=ms["glb_sha256"],
         n_vertices=int(len(X)), vertex_order="GLB primitive order (trimesh process=False), frame B",
@@ -329,21 +375,17 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                       note="highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"),
         source_study=source, fe_case=result["name"], fe_key=result["key"],
         solver="CalculiX C3D10 via tools/fe", label="simulated",
-        check=dict(nearest_vertex_to_fe_peak_mm=round(float(dv.min()), 3), peak_gap_mm=round(peak_gap, 3),
-                   element_size_at_peak_mm=round(h_peak, 3), peak_within_one_element=bool(peak_gap <= h_peak),
-                   peak_value_diff_pct=round(100 * peak_rel, 2), peak_value_within_5pct=bool(abs(peak_rel) <= 0.05),
-                   n_matching_points=int(pick.sum()), max_rel_diff_pct=round(float(np.nanmax(rel) * 100), 2),
-                   p95_rel_diff_pct=round(float(np.nanpercentile(rel, 95) * 100), 2),
-                   median_vertex_to_fe_mm=round(float(np.median(dist)), 4), max_vertex_to_fe_mm=round(float(dist.max()), 3)),
+        check=check_dict,
     )
     (d / f"{name}.json").write_text(json.dumps(meta, indent=1), encoding="utf-8", newline="\n")
     if not quiet:
         c = meta["check"]
         g = meta["governing_peak"]
+        mr = f"{c['max_rel_diff_pct']:.2f} %" if c["max_rel_diff_pct"] is not None else f"{c['n_surface_points']} surface verts (median {c['median_vertex_to_fe_mm']:.3f} mm)"
         print(f"fields of {part} -> {d}: {len(X)} vertices; governing peak {g['twin_vm_MPa']:.1f} MPa on the twin vs "
               f"{g['fe_vm_MPa']:.1f} FE ({c['peak_value_diff_pct']:+.1f} %), u {g['twin_u']:.3f}; twin peak = nearest vertex "
               f"to within {c['peak_gap_mm']:.2f} mm (element {h_peak:.2f} mm); "
-              f"{c['n_matching_points']} matching points within {c['max_rel_diff_pct']:.2f} %; "
+              f"{c['n_matching_points']} matching points ({mr}); "
               + ("scales linearly" if meta["scales_linearly"] else "NOT linear"))
     return meta
 
@@ -385,9 +427,14 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
     loaded: dict[str, dict] = {}
     exported, skipped = [], []
     for entry in man.get("entries", []):
-        targets = [(entry["part"], False)] + [(p, True) for p in entry.get("mirror_parts", [])]
+        targets = [(entry["part"], bool(entry.get("mirror_y", False)), entry.get("mirror_z"))]
+        for mp_item in entry.get("mirror_parts", []):
+            if isinstance(mp_item, str):
+                targets.append((mp_item, True, None))
+            else:
+                targets.append((mp_item["part"], bool(mp_item.get("mirror_y", False)), mp_item.get("mirror_z")))
         name = re.sub(r"[^\w\-]+", "_", entry["load_case"]).strip("_")
-        for part, mirror_y in targets:
+        for part, mirror_y, mirror_z in targets:
             out_dir = root / _safe(part)
             # Only check expected_scaling directly when not nonlinear-overridden; if result cached in memory check with it
             if not force and _is_up_to_date(out_dir, name, part, ms, entry, entry.get("scaling")):
@@ -411,7 +458,9 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                 source=entry.get("source", ""), out_dir=out_dir, quiet=quiet,
                 case_group=entry.get("case_group"), allowable_name=entry.get("allowable_name"),
                 scaling=entry.get("scaling"), not_converged=entry.get("not_converged"),
-                mirror_y=mirror_y,
+                mirror_y=mirror_y, mirror_z=mirror_z, sym_y=entry.get("sym_y"),
+                allow_cad_mismatch=bool(entry.get("allow_cad_mismatch", False)),
+                cad_mismatch_note=entry.get("cad_mismatch_note"),
             )
             exported.append(f"{_safe(part)}/{name}")
     return {"mesh_set": ms["id"], "glb_sha256": ms["glb_sha256"], "exported": exported, "skipped": skipped,

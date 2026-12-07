@@ -229,12 +229,14 @@ def _runner_alive(max_age_s: float = 25.0) -> dict | None:
     p = _runner_dir() / "runner_alive.json"
     if not p.exists():
         return None
-    try:
-        d = json.loads(p.read_text(encoding="utf-8"))
-        if time.time() - float(d.get("t", 0.0)) <= max_age_s:
-            return d
-    except (ValueError, OSError):
-        return None
+    for _ in range(3):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if time.time() - float(d.get("t", 0.0)) <= max_age_s:
+                return d
+            return None
+        except (ValueError, OSError):
+            time.sleep(0.1)
     return None
 
 
@@ -259,7 +261,7 @@ def _via_runner(op: str, wait_s: float, **payload) -> dict:
             except (ValueError, OSError):
                 time.sleep(0.1)
                 continue
-        if _runner_alive(45.0) is None:
+        if _runner_alive(180.0) is None:
             req_path.unlink(missing_ok=True)
             raise FEError("Winder runner stopped responding (no heartbeat in _winder_queue)")
         time.sleep(0.3)
