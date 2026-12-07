@@ -7,10 +7,34 @@ How-to: docs/fe/CALCULIX.md. Units mm, N, MPa.
                   "fix": [fe.fix(fe.plane("x", 0))], "loads": [fe.force(fe.plane("x", 100), [0, 0, -100])]})
 """
 
-from .api import Result, load, solve
-from .case import MATERIALS, FEError, ball, bearing, box, contact, cyl, fix, force, plane, pressure, tie
+from .api import Result, build_reaction_audit, check_convergence, checkpoint_solve, load, solve
+from .case import (
+    MATERIALS,
+    FEError,
+    ball,
+    bearing,
+    box,
+    case_key,
+    contact,
+    cyl,
+    fix,
+    force,
+    is_cached,
+    plane,
+    point,
+    pressure,
+    stabilize,
+    stabilize_321,
+    tie,
+)
 from .ccx import winder_ok
-from .twin import describe, export_all, map_to_twin
+from .twin import describe, export_all, map_to_twin, mask_not_converged
 
-__all__ = ["solve", "load", "Result", "FEError", "MATERIALS", "plane", "box", "cyl", "ball", "fix", "force", "pressure",
-           "bearing", "contact", "tie", "map_to_twin", "export_all", "describe", "winder_ok"]
+__all__ = [
+    "solve", "load", "Result", "FEError", "MATERIALS",
+    "plane", "box", "cyl", "ball", "point",
+    "fix", "stabilize", "stabilize_321",
+    "force", "pressure", "bearing", "contact", "tie",
+    "case_key", "is_cached", "check_convergence", "checkpoint_solve", "build_reaction_audit",
+    "map_to_twin", "export_all", "describe", "mask_not_converged", "winder_ok",
+]

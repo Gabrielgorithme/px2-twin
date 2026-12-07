@@ -213,20 +213,133 @@ def _normalise_scaling(result: dict, scaling: dict | None) -> dict | None:
     return dict(scaling)
 
 
-def _resolve_not_converged(X: np.ndarray, not_converged: list[dict] | None, mirror_y: bool) -> list[dict]:
-    out = []
-    for item in not_converged or []:
+def mask_not_converged(X: np.ndarray, not_converged: list[dict] | None, mirror_y: bool = False,
+                       part: str = "") -> tuple[list[dict], np.ndarray]:
+    """Resolve and validate not_converged singular/sharp-corner regions on vertex array X (N, 3) in frame B.
+    Supports explicit 'vertices' indices and/or ('at_B', 'radius_mm') balls (mirroring y -> -y when mirror_y=True).
+    Returns (resolved_entries, boolean_vertex_mask)."""
+    pts = np.asarray(X, dtype=float)
+    n_v = len(pts)
+    mask = np.zeros(n_v, dtype=bool)
+    out: list[dict] = []
+    label_part = part or "mesh"
+    for idx, item in enumerate(not_converged or []):
+        if not isinstance(item, dict):
+            raise FEError(f"not_converged[{idx}] must be a dict, got {type(item).__name__}")
         entry = dict(item)
         at_b = entry.get("at_B")
+        rad_raw = entry.get("radius_mm")
+        if mirror_y:
+            if entry.get("mirror_vertices") is not None:
+                explicit_v = entry.get("mirror_vertices")
+            elif at_b is not None and rad_raw is not None:
+                explicit_v = None
+            elif entry.get("vertices") is not None:
+                raise FEError(
+                    f"not_converged[{idx}] on mirrored part '{label_part}' requires ('at_B' and 'radius_mm') "
+                    "or 'mirror_vertices', not unmirrored vertex indices"
+                )
+            else:
+                explicit_v = None
+        else:
+            explicit_v = entry.get("vertices")
+
+        v_set: set[int] = set()
+        if explicit_v is not None:
+            for vi in explicit_v:
+                iv = int(vi)
+                if iv < 0 or iv >= n_v:
+                    raise FEError(f"not_converged[{idx}] vertex index {iv} out of range 0..{n_v - 1} for '{label_part}'")
+                v_set.add(iv)
+
         if at_b is not None:
+            if len(at_b) != 3:
+                raise FEError(f"not_converged[{idx}] at_B must have 3 coordinates [x, y, z], got {at_b!r}")
             pt = [float(at_b[0]), -float(at_b[1]) if mirror_y else float(at_b[1]), float(at_b[2])]
             entry["at_B"] = [round(v, 3) for v in pt]
-            if not entry.get("vertices") and entry.get("radius_mm") is not None:
-                r = float(entry["radius_mm"])
-                entry["vertices"] = [int(i) for i in np.nonzero(np.linalg.norm(X - np.asarray(pt, float), axis=1) <= r)[0]]
-        entry["vertices"] = [int(i) for i in (entry.get("vertices") or [])]
+            if rad_raw is not None:
+                r = float(rad_raw)
+                if r <= 0.0:
+                    raise FEError(f"not_converged[{idx}] radius_mm must be > 0, got {rad_raw!r}")
+                entry["radius_mm"] = r
+                in_ball = np.nonzero(np.linalg.norm(pts - np.asarray(pt, dtype=float), axis=1) <= r)[0]
+                if len(in_ball) == 0 and not v_set:
+                    w_lbl = entry.get("where") or entry["at_B"]
+                    raise FEError(
+                        f"not_converged region '{w_lbl}': no vertex of '{label_part}' within {r:g} mm of {entry['at_B']} "
+                        "(check frame-B coordinates or raise radius_mm)"
+                    )
+                v_set.update(int(i) for i in in_ball)
+        elif explicit_v is None:
+            raise FEError(f"not_converged[{idx}] must specify ('at_B' and 'radius_mm') or 'vertices'")
+
+        if not v_set:
+            raise FEError(f"not_converged[{idx}] matched zero vertices on '{label_part}'")
+        verts_sorted = sorted(v_set)
+        entry["vertices"] = verts_sorted
+        entry.pop("mirror_vertices", None)
+        mask[verts_sorted] = True
         out.append(entry)
-    return out
+
+    if n_v > 0 and mask.all():
+        raise FEError(f"not_converged masks all {n_v} vertices of '{label_part}': no unmasked vertices remain")
+    return out, mask
+
+
+def _resolve_not_converged(X: np.ndarray, not_converged: list[dict] | None, mirror_y: bool) -> list[dict]:
+    return mask_not_converged(X, not_converged, mirror_y=mirror_y)[0]
+
+
+def _unmasked_fe_governing_peak(result: dict, f: dict, nodes: np.ndarray, tets: np.ndarray, vm: np.ndarray,
+                                used: np.ndarray, nc_fe_mask: np.ndarray, mirror_y: bool) -> tuple[np.ndarray, float, float]:
+    """Recompute the FE governing peak (p_fe, fe_peak_vm, h_at_peak) on body outside nc_fe_mask when result['peak_at']
+    itself falls inside a registered not_converged singular region."""
+    from scipy.spatial import cKDTree
+
+    from .mesh import FACES, node_mask
+
+    fe_ok = np.isfinite(vm[used]) & (~nc_fe_mask)
+    skip = float(result.get("clamp_skip") or 0.0)
+
+    # Recover case peak_in (if any) from log.txt line 2 when present
+    saved_case = None
+    if result.get("dir"):
+        lg = Path(result["dir"]) / "log.txt"
+        if lg.is_file():
+            try:
+                lines = lg.read_text(encoding="utf-8", errors="replace").splitlines()
+                if len(lines) >= 2 and lines[1].startswith("{"):
+                    saved_case = json.loads(lines[1])
+            except (ValueError, OSError):
+                saved_case = None
+
+    if saved_case and saved_case.get("peak_in"):
+        pts_unmirrored = nodes[used].copy()
+        if mirror_y:
+            pts_unmirrored[:, 1] *= -1.0
+        fe_ok &= node_mask(pts_unmirrored, saved_case["peak_in"])
+
+    if skip > 0.0 and "disp" in f:
+        allf = tets[:, FACES].reshape(-1, 6)
+        key = np.sort(allf[:, :3], axis=1)
+        _, first, cnt = np.unique(key, axis=0, return_index=True, return_counts=True)
+        bf = allf[np.sort(first[cnt == 1])]
+        if len(bf):
+            zero_dofs = (np.abs(f["disp"][bf]) <= 1e-11).all(axis=1).sum(axis=1)
+            clamped_bf = bf[zero_dofs >= 2]
+            if len(clamped_bf):
+                clamp_pts = nodes[np.unique(clamped_bf)]
+                fe_ok &= cKDTree(clamp_pts).query(nodes[used])[0] > skip
+
+    if not fe_ok.any():
+        raise FEError("not_converged and clamp_skip leave no unmasked FE nodes on the target body to read a governing peak")
+
+    k_gov = int(np.argmax(np.where(fe_ok, vm[used], -1.0)))
+    i_gov = int(used[k_gov])
+    el = np.nonzero((tets == i_gov).any(1))[0][:40]
+    c = nodes[tets[el][:, :4]]
+    h_loc = float(np.mean([np.linalg.norm(c[:, i] - c[:, j], axis=1).mean() for i in range(4) for j in range(i)]))
+    return nodes[i_gov].copy(), float(vm[i_gov]), h_loc
 
 
 def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | None = None, body: int = 0,
@@ -255,32 +368,69 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     if not al:
         raise FEError("map_to_twin needs an allowable (MPa): pass allowable= or solve with a material that has Sy")
     uv = vmv / al
-    h_peak = float(result["h_at_peak"])
-    if np.median(dist) > h_peak and np.median(dist) > 0.2:
+    h_peak0 = float(result["h_at_peak"])
+    if np.median(dist) > h_peak0 and np.median(dist) > 0.2:
         raise FEError(f"the FE mesh does not sit on '{part}' (median vertex distance {np.median(dist):.2f} mm): "
                       "solve with geometry {'part': ...} or in frame B at the export pose")
-    # check 1, the governing peak the solve reported (result["peak_at"], read inside peak_in, away from the held
-    # faces): among the twin vertices within 3 mm of it, the highest one is the vertex nearest to the FE peak, to
-    # within one element (the texture can only show a peak at a vertex), and its value is within 5 % of the FE peak.
-    # check 2: values at twin vertices that coincide with FE nodes (< 0.01 mm) equal the FE nodal values (5 %).
+
+    from scipy.spatial import cKDTree
+
+    nc_input = not_converged if not_converged is not None else result.get("not_converged")
+    nc_list, nc_vert_mask = mask_not_converged(X, nc_input, mirror_y=mirror_y, part=part)
+    valid_v = ~nc_vert_mask
+
+    # Build matching not_converged mask on the FE body nodes so both FE peak and twin vertices exclude singular regions
     used = np.unique(tets)
+    X_fe = nodes[used]
+    nc_fe_mask = np.zeros(len(used), dtype=bool)
     p_fe = np.asarray(result["peak_at"], float).copy()
     if mirror_y:
         p_fe[1] *= -1.0
+    fe_peak_vm = float(result["peak_vm"])
+    h_peak = h_peak0
+    fe_peak_masked = False
+    for ent in nc_list:
+        if ent.get("at_B") is not None and ent.get("radius_mm") is not None:
+            pt_nc = np.asarray(ent["at_B"], dtype=float)
+            r_nc = float(ent["radius_mm"])
+            nc_fe_mask |= np.linalg.norm(X_fe - pt_nc, axis=1) <= r_nc
+            if float(np.linalg.norm(p_fe - pt_nc)) <= r_nc:
+                fe_peak_masked = True
+        elif ent.get("vertices"):
+            xv = X[ent["vertices"]]
+            tol_v = max(0.5 * h_peak0, 1e-2)
+            nc_fe_mask |= cKDTree(xv).query(X_fe)[0] <= tol_v
+            if float(cKDTree(xv).query(p_fe)[0]) <= tol_v:
+                fe_peak_masked = True
+    if not fe_peak_masked and nc_vert_mask.any():
+        nearest_twin = int(np.argmin(np.linalg.norm(X - p_fe, axis=1)))
+        if nc_vert_mask[nearest_twin] and float(np.linalg.norm(X[nearest_twin] - p_fe)) <= h_peak0:
+            fe_peak_masked = True
+
+    if fe_peak_masked:
+        p_fe, fe_peak_vm, h_peak = _unmasked_fe_governing_peak(
+            result, f, nodes, tets, vm, used, nc_fe_mask, mirror_y=mirror_y,
+        )
+
+    # check 1, the governing peak (outside any registered not_converged singular regions and away from held faces):
+    # among the unmasked twin vertices within 3 mm of it, the highest one is the vertex nearest to the FE peak, to
+    # within one element (strict peak_gap <= h_peak, zero fallback hacks), and its value is within 5 % of the FE peak.
+    # check 2: values at unmasked twin vertices coinciding with FE nodes (< 0.001 mm) equal the FE nodal values (5 %).
     dv = np.linalg.norm(X - p_fe, axis=1)
-    local = dv < 3.0
+    local = (dv < 3.0) & valid_v
     if not local.any():
-        raise FEError(f"no vertex of '{part}' within 3 mm of the FE peak {p_fe.round(2).tolist()}: the solve is not on this part")
+        raise FEError(f"no unmasked vertex of '{part}' within 3 mm of the FE peak {p_fe.round(2).tolist()}: the solve is not on this part")
     ipk = int(np.argmax(np.where(local, vmv, -1.0)))
-    peak_gap = float(dv[ipk] - dv.min())          # 0 when the highest local vertex is the nearest one
-    peak_rel = float(vmv[ipk] / result["peak_vm"] - 1.0)
+    dv_min = float(dv[valid_v].min())
+    peak_gap = float(dv[ipk] - dv_min)            # 0 when the highest local unmasked vertex is the nearest one
+    peak_rel = float(vmv[ipk] / fe_peak_vm - 1.0) if fe_peak_vm > 0.0 else 0.0
     ig = int(np.argmax(vmv))
-    from scipy.spatial import cKDTree
-    d_nn, i_nn = cKDTree(nodes[used]).query(X)
+    fe_valid_nodes = used[~nc_fe_mask] if (~nc_fe_mask).any() else used
+    d_nn, i_nn = cKDTree(nodes[fe_valid_nodes]).query(X)
     near = d_nn < 1e-3        # coinciding: twin vertex and FE node within 1 micron
-    hi = vmv > 0.2 * result["peak_vm"]
-    pick = near & hi
-    rel = np.abs(vmv[pick] - vm[used][i_nn[pick]]) / vm[used][i_nn[pick]] if pick.any() else np.array([np.nan])
+    hi = vmv > 0.2 * fe_peak_vm
+    pick = near & hi & valid_v
+    rel = np.abs(vmv[pick] - vm[fe_valid_nodes][i_nn[pick]]) / vm[fe_valid_nodes][i_nn[pick]] if pick.any() else np.array([np.nan])
     d = Path(out_dir) if out_dir else FIELDS / _safe(part)
     d.mkdir(parents=True, exist_ok=True)
     name = re.sub(r"[^\w\-]+", "_", load_case).strip("_")
@@ -288,7 +438,6 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     (d / f"{name}.u.f16").write_bytes(uv.astype("<f2").tobytes())
     norm_scaling = _normalise_scaling(result, scaling)
     scales_lin = bool(result["linear"]) and (norm_scaling is None or norm_scaling.get("mode") != "none")
-    nc_list = _resolve_not_converged(X, not_converged, mirror_y)
     # Optional superposition basis stress tensors (N, 6) in MPa, exported alongside .vm/.u when basis entries give fe_key
     if norm_scaling and norm_scaling.get("mode") == "superposition":
         from . import api
@@ -321,21 +470,28 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                        "NOT linear (contact, plasticity or large displacement): valid at this load only")),
         scaling=norm_scaling,
         not_converged=nc_list,
-        governing_peak=dict(fe_vm_MPa=round(float(result["peak_vm"]), 2), fe_at_B=[round(float(v), 3) for v in p_fe],
+        governing_peak=dict(fe_vm_MPa=round(float(fe_peak_vm), 2), fe_at_B=[round(float(v), 3) for v in p_fe],
                             twin_vm_MPa=round(float(vmv[ipk]), 2), twin_u=round(float(uv[ipk]), 4),
                             twin_at_B=[round(float(v), 3) for v in X[ipk]], note="the peak the solve reports (inside its "
-                            "peak_in window, away from held faces); colour scales should use it"),
+                            "peak_in window, away from held faces and not_converged singularities); colour scales should use it"),
         part_max=dict(vm_MPa=round(float(vmv[ig]), 2), at_B=[round(float(v), 3) for v in X[ig]],
                       note="highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"),
         source_study=source, fe_case=result["name"], fe_key=result["key"],
         solver="CalculiX C3D10 via tools/fe", label="simulated",
-        check=dict(nearest_vertex_to_fe_peak_mm=round(float(dv.min()), 3), peak_gap_mm=round(peak_gap, 3),
+        check=dict(nearest_vertex_to_fe_peak_mm=round(float(dv_min), 3), peak_gap_mm=round(peak_gap, 3),
                    element_size_at_peak_mm=round(h_peak, 3), peak_within_one_element=bool(peak_gap <= h_peak),
                    peak_value_diff_pct=round(100 * peak_rel, 2), peak_value_within_5pct=bool(abs(peak_rel) <= 0.05),
                    n_matching_points=int(pick.sum()), max_rel_diff_pct=round(float(np.nanmax(rel) * 100), 2),
                    p95_rel_diff_pct=round(float(np.nanpercentile(rel, 95) * 100), 2),
                    median_vertex_to_fe_mm=round(float(np.median(dist)), 4), max_vertex_to_fe_mm=round(float(dist.max()), 3)),
     )
+    if nc_list:
+        ig_unmasked = int(np.argmax(np.where(valid_v, vmv, -1.0)))
+        meta["unmasked_part_max"] = dict(
+            vm_MPa=round(float(vmv[ig_unmasked]), 2),
+            at_B=[round(float(v), 3) for v in X[ig_unmasked]],
+            n_masked_vertices=int(nc_vert_mask.sum()),
+        )
     (d / f"{name}.json").write_text(json.dumps(meta, indent=1), encoding="utf-8", newline="\n")
     if not quiet:
         c = meta["check"]
@@ -348,7 +504,34 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     return meta
 
 
-def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, expected_scaling: dict | None) -> bool:
+def _nc_matches(meta_nc: list[dict], entry_nc: list[dict], mirror_y: bool) -> bool:
+    if len(meta_nc) != len(entry_nc):
+        return False
+    for m_nc, e_nc in zip(meta_nc, entry_nc):
+        if not isinstance(m_nc, dict) or not isinstance(e_nc, dict):
+            return False
+        for k in ("where", "note", "values_MPa"):
+            if k in e_nc and m_nc.get(k) != e_nc.get(k):
+                return False
+        if e_nc.get("radius_mm") is not None:
+            if m_nc.get("radius_mm") is None or abs(float(m_nc["radius_mm"]) - float(e_nc["radius_mm"])) > 1e-6:
+                return False
+        if e_nc.get("at_B") is not None:
+            eb = e_nc["at_B"]
+            exp_at = [round(float(eb[0]), 3), round(-float(eb[1]) if mirror_y else float(eb[1]), 3), round(float(eb[2]), 3)]
+            if m_nc.get("at_B") != exp_at:
+                return False
+        if not mirror_y and e_nc.get("vertices") is not None and e_nc.get("at_B") is None:
+            if m_nc.get("vertices") != sorted({int(v) for v in e_nc["vertices"]}):
+                return False
+        if mirror_y and e_nc.get("mirror_vertices") is not None:
+            if m_nc.get("vertices") != sorted({int(v) for v in e_nc["mirror_vertices"]}):
+                return False
+    return True
+
+
+def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, expected_scaling: dict | None,
+                   mirror_y: bool = False) -> bool:
     jp = out_dir / f"{name}.json"
     if not (jp.exists() and (out_dir / f"{name}.vm.f16").exists() and (out_dir / f"{name}.u.f16").exists()):
         return False
@@ -367,6 +550,8 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
     if entry.get("allowable_MPa") is not None and float(meta.get("allowable_MPa", 0)) != float(entry["allowable_MPa"]):
         return False
     if expected_scaling is not None and meta.get("scaling") != expected_scaling:
+        return False
+    if not _nc_matches(meta.get("not_converged") or [], entry.get("not_converged") or [], mirror_y):
         return False
     return True
 
@@ -390,7 +575,7 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
         for part, mirror_y in targets:
             out_dir = root / _safe(part)
             # Only check expected_scaling directly when not nonlinear-overridden; if result cached in memory check with it
-            if not force and _is_up_to_date(out_dir, name, part, ms, entry, entry.get("scaling")):
+            if not force and _is_up_to_date(out_dir, name, part, ms, entry, entry.get("scaling"), mirror_y=mirror_y):
                 skipped.append(f"{_safe(part)}/{name}")
                 if not quiet:
                     print(f"skip (up to date): {_safe(part)}/{name} [{ms['id']}]")
@@ -400,7 +585,7 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                 loaded[key] = api.load(key)
             r = loaded[key]
             norm_scaling = _normalise_scaling(r, entry.get("scaling"))
-            if not force and _is_up_to_date(out_dir, name, part, ms, entry, norm_scaling):
+            if not force and _is_up_to_date(out_dir, name, part, ms, entry, norm_scaling, mirror_y=mirror_y):
                 skipped.append(f"{_safe(part)}/{name}")
                 if not quiet:
                     print(f"skip (up to date): {_safe(part)}/{name} [{ms['id']}]")
