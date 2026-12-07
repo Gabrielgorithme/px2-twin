@@ -1345,7 +1345,7 @@ function applyPayload(p) {
   S.lastIdx = null;
   S._cockSign = undefined;
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
-  if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request);
+  if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request, p.fe_scales);
   if (S.anim) S.anim.usePayload(p);
   runHooks("payload", p);
   if (timelineWired) {

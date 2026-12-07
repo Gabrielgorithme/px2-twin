@@ -18,13 +18,10 @@ REPO = Path(__file__).resolve().parents[3]
 V3D = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(V3D / "checks"))
-from headless_dump import dump_dom  # noqa: E402
+from browser_life import Headless  # noqa: E402
+from headless_dump import alive, kill_profile  # noqa: E402
+from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
-BROWSERS = [
-    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-]
 BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
 
 
@@ -247,17 +244,23 @@ def test_live_scaling_and_honesty_guards(tmp_path):
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
-def test_fe_tex_browser_selftest(tmp_path, twin_server):
-    out = dump_dom(
-        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
-         "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
-         f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1600,1000", "--virtual-time-budget=90000",
-         "--dump-dom", f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&fecheck=1"],
-        tmp_path / "prof", timeout=300,
-    )
-    m = re.search(r'<pre id="va-fe-check"[^>]*>(.*?)</pre>', out, re.S)
-    assert m and m.group(1).strip(), "FE-TEX browser self-test did not run"
-    res = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
+def test_fe_tex_browser_selftest(twin_server):
+    gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+    hb = Headless(BROWSER, 1600, 1000, gpu, QUIET_FLAGS, tag="px2fe_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&fecheck=1")
+        c.wait("document.getElementById('va-fe-check') && document.getElementById('va-fe-check').textContent.length > 0", 300)
+        res = json.loads(c.js("document.getElementById('va-fe-check').textContent"))
+    finally:
+        try:
+            hb.close()
+        finally:
+            kill_profile(hb.prof)
+    assert alive(hb.prof) == []
     print("va-fe-check:", json.dumps(res, indent=1))
     assert res["pass"] is True, res
     assert res["vertex_probe_ok"] is True
