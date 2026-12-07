@@ -94,6 +94,14 @@ def bearing(on, F) -> dict:
     return {"on": on, "bearing": list(map(float, F))}
 
 
+def rot_inertia(origin, axis, torque_Nmm: float, body: int | None = None) -> dict:
+    """D'Alembert angular-acceleration body force yielding zero net force and exact torque_Nmm about axis."""
+    d: dict = {"origin": list(map(float, origin)), "axis": list(map(float, axis)), "torque_Nmm": float(torque_Nmm)}
+    if body is not None:
+        d["body"] = int(body)
+    return {"rot_inertia": d}
+
+
 def contact(slave, master, mu: float = 0.0, k: float | None = None) -> dict:
     """Surface-to-surface contact. slave: the finer or softer or convex side. mu: friction. k: contact stiffness
     MPa/mm (default 20 x the softer E; raise it if the penetration printed is not small)."""

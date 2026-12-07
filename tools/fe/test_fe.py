@@ -186,6 +186,22 @@ def test_cylindrical_hold_lame():
     assert float(np.abs(ur[outer]).max()) < 1e-6 * cf["ur_inner"] * 1e3   # held radially (global frd output)
 
 
+def test_rot_inertia_zero_force_exact_torque():
+    """fe.rot_inertia produces zero net force and exact torque about any axis on a C3D10 mesh."""
+    from tools.fe import mesh as fe_mesh
+
+    c = dict(name="rot_unit", geometry={"box": [0, 0, 0, 12, 8, 5]}, h=3.0)
+    m, _ = fe_mesh.build_mesh(c, 3.0, [])
+    origin = [2.0, -3.0, 1.0]
+    axis = [0.0, 0.0, 1.0]
+    spec = fe.rot_inertia(origin, axis, -1234.5)["rot_inertia"]
+    ids, f = ccx._rot_inertia_nodal(m, spec)
+    net_F = f.sum(0)
+    net_M = np.cross(m.nodes[ids] - np.array(origin), f).sum(0)
+    assert np.linalg.norm(net_F) < 1e-10
+    assert abs(float(net_M[2]) - (-1234.5)) < 1e-9
+
+
 def test_winder_runner_delegation(tmp_path, monkeypatch):
     import threading
     monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path))

@@ -22,6 +22,51 @@ from .mesh import Mesh, faces_or_fail, traction_nodal
 DOF = {"x": 1, "y": 2, "z": 3}
 
 
+def _rot_inertia_nodal(mesh: Mesh, spec: dict) -> tuple[np.ndarray, np.ndarray]:
+    """Consistent C3D10 nodal forces for D'Alembert rotational acceleration about COM yielding exact torque_Nmm."""
+    el_mask = (mesh.body == int(spec["body"])) if spec.get("body") is not None else np.ones(len(mesh.tets), dtype=bool)
+    tets = mesh.tets[el_mask]
+    v = mesh.nodes[tets[:, :4]]  # (M, 4, 3)
+    vol = np.abs(np.einsum("ij,ij->i", v[:, 1] - v[:, 0], np.cross(v[:, 2] - v[:, 0], v[:, 3] - v[:, 0]))) / 6.0
+    v_tot = float(vol.sum())
+    if v_tot <= 0.0:
+        raise FEError("rot_inertia: selected body has zero volume")
+    x_com = (vol[:, None] * v.mean(1)).sum(0) / v_tot
+    ax = np.asarray(spec["axis"], float)
+    ax = ax / np.linalg.norm(ax)
+
+    # 5-point degree-3 quadrature on barycentric coordinates (exact for C3D10 linear-position x quadratic-shape integrand)
+    qp = [
+        (np.array([0.25, 0.25, 0.25, 0.25]), -0.8),
+        (np.array([0.5, 1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0]), 0.45),
+        (np.array([1.0 / 6.0, 0.5, 1.0 / 6.0, 1.0 / 6.0]), 0.45),
+        (np.array([1.0 / 6.0, 1.0 / 6.0, 0.5, 1.0 / 6.0]), 0.45),
+        (np.array([1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0, 0.5]), 0.45),
+    ]
+    I_vol = 0.0
+    fe_nodal = np.zeros((len(tets), 10, 3), dtype=float)
+    edge_pairs = ((0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3))
+    for L, w in qp:
+        xq = np.einsum("k,mkj->mj", L, v)  # (M, 3)
+        rq = xq - x_com
+        r_perp = rq - np.outer(rq @ ax, ax)
+        I_vol += float((vol * w * np.sum(r_perp**2, axis=1)).sum())
+        N = np.empty(10, dtype=float)
+        N[:4] = L * (2.0 * L - 1.0)
+        for k, (a_i, b_i) in enumerate(edge_pairs, start=4):
+            N[k] = 4.0 * L[a_i] * L[b_i]
+        a_cross_r = np.cross(ax, rq)  # (M, 3)
+        fe_nodal += (vol * w)[:, None, None] * N[None, :, None] * a_cross_r[:, None, :]
+
+    scale = float(spec["torque_Nmm"]) / I_vol
+    fe_nodal *= scale
+    out = np.zeros((len(mesh.nodes), 3), dtype=float)
+    np.add.at(out, tets.ravel(), fe_nodal.reshape(-1, 3))
+    nz = np.any(np.abs(out) > 1e-12, axis=1)
+    ids = np.nonzero(nz)[0]
+    return ids, out[ids]
+
+
 # ------------------------------------------------------------------------------------------------ input file
 def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     """Write the .inp. Returns {"nonlinear": bool, "fix_sets": [...], "applied": [Fx, Fy, Fz] of the CLOADs}."""
@@ -90,6 +135,11 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     applied = np.zeros(3)
     cl, dl = [], []
     for i, ld in enumerate(c["loads"]):
+        if "rot_inertia" in ld:
+            ids, f = _rot_inertia_nodal(mesh, ld["rot_inertia"])
+            applied += f.sum(0)
+            cl += [f"{n + 1},{d + 1},{v:.9g}\n" for n, row in zip(ids, f) for d, v in enumerate(row) if abs(v) > 1e-12]
+            continue
         fidx = faces_or_fail(mesh, ld["on"], f"load {i}")
         if "pressure" in ld:
             dl += [f"{e + 1},P{f},{ld['pressure']:.9g}\n" for e, f in zip(mesh.bf_elem[fidx], mesh.bf_face[fidx])]

@@ -26,6 +26,9 @@ from docs.fe.cam.cam_geom import (  # noqa: E402
     H1_C_PART,
     H1_HOLE_R,
     POST_C_PART,
+    R_PART_TO_B,
+    T_PART_TO_B,
+    Z_AXIS_B,
     check_geometry_and_mirror,
     part_to_B,
 )
@@ -40,10 +43,9 @@ from docs.fe.cam.cam_loads import (  # noqa: E402
 
 OUT_DIR = Path(__file__).resolve().parent
 RESULTS_PATH = OUT_DIR / "results.json"
+PROBE_PATH = OUT_DIR / "probe_cache.json"
 
-# R0.2 root centres on the loaded sides (part frame)
-POST_ROOT_PROBE_PART = [11.18, 4.66, 0.315]
-H1_ROOT_PROBE_PART = [-9.10, 13.28, -0.02]
+# Key feature locations (part frame)
 SHARP_CORNER_PART = [-3.085, 11.020, 0.000]
 
 # 7075-T6 piecewise linear plasticity (assumed: Sy 503 MPa, UTS ~572 MPa at 8% plastic strain)
@@ -56,74 +58,120 @@ PLASTIC_7075 = {
 }
 
 
+def _part_xy_exprs() -> tuple[str, str]:
+    """Return analytic frame-B gmsh MathEval expressions for part-frame (x_part, y_part)."""
+    tx, ty = float(T_PART_TO_B[0]), float(T_PART_TO_B[1])
+    r00, r01 = float(R_PART_TO_B[0, 0]), float(R_PART_TO_B[0, 1])
+    r10, r11 = float(R_PART_TO_B[1, 0]), float(R_PART_TO_B[1, 1])
+    xp = f"((x-({tx:.8f}))*({r00:.10f})+(y-({ty:.8f}))*({r01:.10f}))"
+    yp = f"((x-({tx:.8f}))*({r10:.10f})+(y-({ty:.8f}))*({r11:.10f}))"
+    return xp, yp
+
+
+def _toroidal_arc_field(
+    c_B: np.ndarray,
+    r_fil: float,
+    z_fil_B: float,
+    xp_lo: float,
+    xp_hi: float,
+    yp_hi: float,
+    h_in: float,
+    slope: float = 1.30,
+    pad: float = 0.14,
+) -> str:
+    """Smooth MathEval tube refining an entire toroidal fillet arc band [xp_lo, xp_hi], y_part <= yp_hi."""
+    xp, yp = _part_xy_exprs()
+    dr = f"(Sqrt((x-({c_B[0]:.6f}))^2+(y-({c_B[1]:.6f}))^2)-{r_fil:.4f})"
+    dz = f"(z-({z_fil_B:.6f}))"
+    dx_lo = f"Max(0,({xp_lo:.4f})-{xp})"
+    dx_hi = f"Max(0,{xp}-({xp_hi:.4f}))"
+    dy_hi = f"Max(0,{yp}-({yp_hi:.4f}))"
+    d = f"Sqrt({dr}^2+{dz}^2+{dx_lo}^2+{dx_hi}^2+{dy_hi}^2)"
+    return f"{h_in:.4f}+{slope:.3f}*Max(0,{d}-{pad:.4f})"
+
+
 def base_fields_and_refine(
-    h_root_post: float = 0.05,
-    h_root_h1: float = 0.05,
-    post_pt_part: list[float] | None = None,
-    h1_pt_part: list[float] | None = None,
+    h_root_post: float = 0.045,
+    h_root_h1: float = 0.045,
     corner_h: float | None = None,
     post_r: float = 4.0,
     h1_r: float = 8.0,
-    f_post_h: float = 0.80,
-    f_h1_h: float = 0.85,
+    post_root_r: float = 0.2,
+    h1_root_r: float = 0.2,
+    f_post_h: float = 1.05,
+    f_h1_h: float = 1.10,
 ) -> tuple[list[str], list[dict]]:
-    """Build tight gmsh size fields keeping total nodes ~80k-95k (< 2.5 GB PARDISO RAM)."""
-    p1 = part_to_B(post_pt_part or POST_ROOT_PROBE_PART).tolist()
-    p2 = part_to_B(h1_pt_part or H1_ROOT_PROBE_PART).tolist()
-    f_post = f"{f_post_h:.2f} + 0.5*Max(0, Sqrt((x-({POST_C_B[0]}))^2+(y-({POST_C_B[1]}))^2+(z-({Z_B0 + 1.5}))^2)-{post_r + 0.2:.2f})"
-    f_h1 = f"{f_h1_h:.2f} + 0.5*Max(0, Sqrt((x-({H1_C_B[0]}))^2+(y-({H1_C_B[1]}))^2+(z-({Z_B0 - 1.5}))^2)-{h1_r + 0.2:.2f})"
-    f_r1 = f"{h_root_post} + 0.8*Max(0, Sqrt((x-({p1[0]}))^2+(y-({p1[1]}))^2+(z-({p1[2]}))^2)-0.35)"
-    f_r2 = f"{h_root_h1} + 0.8*Max(0, Sqrt((x-({p2[0]}))^2+(y-({p2[1]}))^2+(z-({p2[2]}))^2)-0.50)"
-    fields = [f_post, f_h1, f_r1, f_r2]
-    refine = [
-        {"at": p1, "r": 0.25, "h": h_root_post},
-        {"at": p2, "r": 0.35, "h": h_root_h1},
-    ]
+    """Build full-arc toroidal MathEval size fields keeping Pass A ~70k-82k nodes (< 2.0 GB PARDISO RAM)."""
+    f_post = f"{f_post_h:.2f}+0.5*Max(0,Sqrt((x-({POST_C_B[0]:.6f}))^2+(y-({POST_C_B[1]:.6f}))^2+(z-({Z_B0 + 1.5:.6f}))^2)-{post_r + 0.2:.2f})"
+    f_h1 = f"{f_h1_h:.2f}+0.5*Max(0,Sqrt((x-({H1_C_B[0]:.6f}))^2+(y-({H1_C_B[1]:.6f}))^2+(z-({Z_B0 - 1.5:.6f}))^2)-{h1_r + 0.2:.2f})"
+
+    # Full loaded primary post root fillet arc
+    post_xp_lo, post_xp_hi, post_yp_hi = (7.5, 16.0, 6.5) if post_r > 4.2 else (9.5, 14.5, 6.2)
+    f_post_arc = _toroidal_arc_field(
+        POST_C_B,
+        post_r + 0.293 * post_root_r,
+        Z_B0 + 0.30 + 0.293 * post_root_r,
+        post_xp_lo,
+        post_xp_hi,
+        post_yp_hi,
+        h_in=h_root_post,
+        slope=1.30,
+        pad=max(0.14, 0.40 * post_root_r),
+    )
+
+    # Full loaded H1 boss root fillet arc (x=-10.8..-4.2 for R8; -12.0..-3.5 for R10.2; excludes z=0 R11 sharp corner)
+    h1_xp_lo, h1_xp_hi, h1_yp_hi = (-12.0, -3.5, 15.0) if h1_r > 8.5 else (-10.8, -4.2, 16.0)
+    f_h1_arc = _toroidal_arc_field(
+        H1_C_B,
+        h1_r + 0.293 * h1_root_r,
+        Z_B0 - 0.293 * h1_root_r,
+        h1_xp_lo,
+        h1_xp_hi,
+        h1_yp_hi,
+        h_in=h_root_h1,
+        slope=1.30,
+        pad=max(0.14, 0.40 * h1_root_r),
+    )
+
+    fields = [f_post, f_h1, f_post_arc, f_h1_arc]
+    # Tiny anchor ball guarantees tools/fe MeshSizeMin drops to 0.7 * min(h_root)
+    p_anchor = part_to_B([H1_C_PART[0], H1_C_PART[1] - (h1_r + 0.30 * h1_root_r), -0.30 * h1_root_r]).tolist()
+    refine = [{"at": p_anchor, "r": 0.08, "h": min(h_root_post, h_root_h1)}]
     if corner_h is not None:
         pc = part_to_B(SHARP_CORNER_PART).tolist()
-        fields.append(f"{corner_h} + 0.7*Max(0, Sqrt((x-({pc[0]}))^2+(y-({pc[1]}))^2+(z-({pc[2]}))^2)-0.4)")
+        fields.append(f"{corner_h}+0.7*Max(0,Sqrt((x-({pc[0]:.6f}))^2+(y-({pc[1]:.6f}))^2+(z-({pc[2]:.6f}))^2)-0.4)")
         refine.append({"at": pc, "r": 0.35, "h": corner_h})
     return fields, refine
 
 
-def root_peak_in(which: str = "both", post_pt_part: list[float] | None = None, h1_pt_part: list[float] | None = None) -> list[dict] | dict:
-    p1 = part_to_B(post_pt_part or POST_ROOT_PROBE_PART).tolist()
-    p2 = part_to_B(h1_pt_part or H1_ROOT_PROBE_PART).tolist()
-    if which == "post":
-        return fe.ball(p1, 1.5)
-    if which == "h1":
-        return fe.ball(p2, 1.5)
-    return [fe.ball(p1, 1.5), fe.ball(p2, 1.5)]
-
-
-def _tight_groove_loads(lc: dict, post_r: float = 4.0, h1_r: float = 8.0) -> tuple[list[dict], np.ndarray]:
-    """Build loads with tighter z-bounds on bearing selectors ([0.64, 3.56] / [-3.56, -0.64]) for modified fix meshes."""
-    from docs.fe.cam.cam_loads import (
-        U_P_POST_B,
-        U_S_POST_B,
-        Z_AXIS_B,
-        primary_wrapped_loads,
-        r11_wrapped_loads,
+def root_peak_in(
+    which: str = "both",
+    *,
+    post_r: float = 4.0,
+    h1_r: float = 8.0,
+    post_root_pad: float = 0.0,
+    h1_root_pad: float = 0.0,
+) -> list[dict] | dict:
+    """Full-arc root band selectors for unbiased peak tracking (excludes z=0 R11 sharp corner)."""
+    post_sel = fe.cyl(
+        POST_C_B.tolist(),
+        Z_AXIS_B.tolist(),
+        post_r + 0.15 + 0.5 * post_root_pad,
+        tol=0.50 + 0.5 * post_root_pad,
+        box=[[-200.0, -200.0, Z_B0 + 0.28], [200.0, 200.0, Z_B0 + 0.62]],
     )
-    from docs.fe.cam.cam_geom import vec_part_to_B
-
-    Tp = float(lc["Tp_N"])
-    Ts = float(lc["Ts_N"])
-    u_p_free_B = vec_part_to_B(lc["u_p_part"])
-    u_p_free_B /= np.linalg.norm(u_p_free_B)
-    u_s_free_B = vec_part_to_B(lc["u_s_part"])
-    u_s_free_B /= np.linalg.norm(u_s_free_B)
-    target_F_B = Tp * u_p_free_B + Ts * u_s_free_B
-    z_axis = Z_AXIS_B.tolist()
-    post_sel = fe.cyl(POST_C_B.tolist(), z_axis, float(post_r) - 0.78, tol=0.76, box=[[-200.0, -200.0, Z_B0 + 0.64], [200.0, 200.0, Z_B0 + 3.56]])
-    h1_sel = fe.cyl(H1_C_B.tolist(), z_axis, float(h1_r) - 0.78, tol=0.76, box=[[-200.0, -200.0, Z_B0 - 3.56], [200.0, 200.0, Z_B0 - 0.64]])
-    loads = [
-        fe.bearing(post_sel, (Tp * U_P_POST_B).tolist()),
-        *primary_wrapped_loads(Tp, lc["t_p_part"], lc["u_p_part"]),
-        fe.bearing(h1_sel, (Ts * U_S_POST_B).tolist()),
-        *r11_wrapped_loads(Ts, lc["a_s_deg"]),
-    ]
-    return loads, target_F_B
+    h1_sel = fe.cyl(
+        H1_C_B.tolist(),
+        Z_AXIS_B.tolist(),
+        h1_r + 0.15 + 0.5 * h1_root_pad,
+        tol=0.50 + 0.5 * h1_root_pad,
+        box=[[-200.0, -200.0, Z_B0 - 0.62], [200.0, 200.0, Z_B0 - 0.005]],
+    )
+    if which == "post":
+        return post_sel
+    if which == "h1":
+        return h1_sel
+    return [post_sel, h1_sel]
 
 
 def make_case(
@@ -131,38 +179,41 @@ def make_case(
     lc: dict,
     *,
     load_mode: str = "full_wrapped",
-    fix_mode: str = "pin_midz",
+    fix_mode: str = "frictionless_pin",
+    include_rot_inertia: bool | None = None,
     material: str | dict = "7075-T6",
     converge: bool = True,
-    h_peak: float | None = 0.035,
-    h_root_post: float = 0.05,
-    h_root_h1: float = 0.05,
-    post_pt_part: list[float] | None = None,
-    h1_pt_part: list[float] | None = None,
+    h_peak: float | None = 0.028,
+    h_root_post: float = 0.045,
+    h_root_h1: float = 0.045,
     corner_h: float | None = None,
     peak_in: dict | list | None = None,
     first_inc: float = 0.25,
     geom_py: str = "docs.fe.cam.cam_geom:build_leftcam_B",
     geom_args: dict | None = None,
-    tight_groove: bool = False,
     post_r: float = 4.0,
     h1_r: float = 8.0,
-    f_post_h: float = 0.80,
-    f_h1_h: float = 0.85,
-    mesh_threads: int | None = None,
+    post_root_r: float = 0.2,
+    h1_root_r: float = 0.2,
+    f_post_h: float = 1.05,
+    f_h1_h: float = 1.10,
+    mesh_threads: int | None = 1,
 ) -> tuple[dict, np.ndarray]:
-    if tight_groove:
-        loads, target_F = _tight_groove_loads(lc, post_r=post_r, h1_r=h1_r)
-    else:
-        loads, target_F = build_loads_list(lc, mode=load_mode)
+    loads, target_F = build_loads_list(
+        lc,
+        mode=load_mode,
+        include_rot_inertia=include_rot_inertia,
+        post_r=post_r,
+        h1_r=h1_r,
+    )
     fields, refine = base_fields_and_refine(
         h_root_post=h_root_post,
         h_root_h1=h_root_h1,
-        post_pt_part=post_pt_part,
-        h1_pt_part=h1_pt_part,
         corner_h=corner_h,
         post_r=post_r,
         h1_r=h1_r,
+        post_root_r=post_root_r,
+        h1_root_r=h1_root_r,
         f_post_h=f_post_h,
         f_h1_h=f_h1_h,
     )
@@ -173,7 +224,7 @@ def make_case(
         name=name,
         geometry=geom,
         material=material,
-        h=2.4,
+        h=2.5,
         h_peak=h_peak,
         curvature=0,
         second_order_linear=1,
@@ -287,17 +338,88 @@ def extract_spots(r: fe.Result, post_r_pad: float = 0.0, h1_r_pad: float = 0.0, 
     return spots
 
 
-def check_equilibrium(r: fe.Result, target_F: np.ndarray) -> dict:
+def check_equilibrium(r: fe.Result, target_F: np.ndarray, lc: dict, loads: list[dict], fix_mode: str = "frictionless_pin") -> dict:
+    """Verify 3D force AND moment equilibrium directly from the solved .inp CLOADs and CalculiX reactions."""
     app = np.array(r["applied"], float)
-    reac = np.array(r["reactions"]["FIX0"], float)
-    net = app + reac
+    reac_dict = r["reactions"]
+    if fix_mode == "bonded_tangential_bore":
+        # FIX0 and FIX1 share the same full_bore node set, so FIX0's *NODE PRINT RF already totals the bore reaction
+        reac_tot = np.array(reac_dict.get("FIX0", [0.0, 0.0, 0.0]), float)
+    else:
+        reac_tot = np.sum([np.array(v, float) for v in reac_dict.values()], axis=0)
+    net_F = app + reac_tot
     mag = float(np.linalg.norm(target_F))
+
+    # Parse final-pass .inp for exact applied nodal moments and anti-rotation patch position
+    inp_path = Path(r["dir"]) / f"{r['name']}.inp"
+    nodes: dict[int, np.ndarray] = {}
+    fix1_nids: list[int] = []
+    M_total = np.zeros(3, dtype=float)
+    mode = None
+    for ln in inp_path.read_text(encoding="ascii").splitlines():
+        if ln.startswith("*"):
+            if ln.startswith("*NODE,"):
+                mode = "N"
+            elif ln.startswith("*NSET, NSET=FIX1"):
+                mode = "F1"
+            elif ln.startswith("*CLOAD"):
+                mode = "C"
+            else:
+                mode = None
+            continue
+        if mode == "N":
+            p = ln.split(",")
+            nodes[int(p[0])] = np.array([float(p[1]), float(p[2]), float(p[3])], dtype=float)
+        elif mode == "F1":
+            fix1_nids.extend(int(tok) for tok in ln.split(",") if tok.strip())
+        elif mode == "C":
+            p = ln.split(",")
+            nid, dof, val = int(p[0]), int(p[1]), float(p[2])
+            fv = np.zeros(3, dtype=float)
+            fv[dof - 1] = val
+            M_total += np.cross(nodes[nid] - AXLE_B, fv)
+
+    applied_total_mz = float(M_total @ Z_AXIS_B)
+    inertia_mz = 0.0
+    for ld in loads:
+        if "rot_inertia" in ld:
+            inertia_mz += float(ld["rot_inertia"]["torque_Nmm"])
+    applied_strings_mz = applied_total_mz - inertia_mz
+
+    phys_mp = float(lc.get("physical_Mp_Nmm", 0.0))
+    phys_ms = float(lc.get("physical_Ms_Nmm", 0.0))
+    phys_mz = float(lc.get("physical_Mz_Nmm", phys_mp + phys_ms))
+    ref_m_scale = max(abs(phys_mp), abs(phys_ms), 1.0)
+    strings_mz_err_pct = 100.0 * abs(applied_strings_mz - phys_mz) / ref_m_scale
+
+    rf_fix0 = np.array(reac_dict.get("FIX0", [0.0, 0.0, 0.0]), float)
+    rf_fix1 = np.array(reac_dict.get("FIX1", [0.0, 0.0, 0.0]), float)
+    antirot_mz = 0.0
+    if fix_mode == "frictionless_pin" and fix1_nids and "FIX1" in reac_dict:
+        p_fix1 = np.mean([nodes[nid] for nid in fix1_nids], axis=0)
+        antirot_mz = float(np.cross(p_fix1 - AXLE_B, rf_fix1) @ Z_AXIS_B)
+        moment_eq_err_pct = 100.0 * abs(applied_total_mz + antirot_mz) / ref_m_scale
+    else:
+        moment_eq_err_pct = None
+
     return {
+        "fix_mode": fix_mode,
         "target_F_B_N": [round(float(v), 2) for v in target_F],
         "applied_B_N": [round(float(v), 2) for v in app],
-        "reaction_FIX0_B_N": [round(float(v), 2) for v in reac],
+        "reaction_FIX0_B_N": [round(float(v), 2) for v in rf_fix0],
+        "reaction_total_B_N": [round(float(v), 2) for v in reac_tot],
         "applied_vs_target_err_pct": round(100.0 * float(np.linalg.norm(app - target_F)) / mag, 3),
-        "equilibrium_err_pct": round(100.0 * float(np.linalg.norm(net)) / mag, 3),
+        "equilibrium_err_pct": round(100.0 * float(np.linalg.norm(net_F)) / mag, 3),
+        "physical_Mp_Nmm": round(phys_mp, 2),
+        "physical_Ms_Nmm": round(phys_ms, 2),
+        "physical_target_Mz_Nmm": round(phys_mz, 2),
+        "applied_strings_Mz_Nmm": round(applied_strings_mz, 2),
+        "applied_inertia_Mz_Nmm": round(inertia_mz, 2),
+        "applied_total_Mz_Nmm": round(applied_total_mz, 2),
+        "antirot_RF_N": round(float(np.linalg.norm(rf_fix1)), 2),
+        "antirot_Mz_Nmm": round(antirot_mz, 2),
+        "strings_Mz_vs_physical_err_pct": round(strings_mz_err_pct, 3),
+        "moment_equilibrium_err_pct": round(moment_eq_err_pct, 3) if moment_eq_err_pct is not None else None,
     }
 
 
@@ -349,18 +471,60 @@ def compare_against_rows(spots: dict, lc: dict, effort_rows: dict[str, dict]) ->
     return out
 
 
-def solve_and_pack(name: str, lc: dict, *, material="7075-T6", converge: bool = True, h_peak: float | None = 0.035,
-                   peak_which: str = "both", first_inc: float = 0.25, geom_py: str = "docs.fe.cam.cam_geom:build_leftcam_B",
-                   geom_args: dict | None = None, post_pt_part: list[float] | None = None, h1_pt_part: list[float] | None = None,
-                   tight_groove: bool = False, h_root_post: float = 0.05, h_root_h1: float = 0.05,
-                   f_post_h: float = 0.80, f_h1_h: float = 0.85, mesh_threads: int | None = None) -> tuple[fe.Result, dict]:
+def _solve_resilient(case: dict, where: str = "winder", timeout_s: float = 1800.0) -> fe.Result:
+    """Solve on Winder (retrying once if queue heartbeat blips), falling back to local CalculiX if unreachable."""
+    from tools.fe import ccx
+
+    if where == "local":
+        return fe.solve(case, where="local", timeout_s=timeout_s)
+    try:
+        return fe.solve(case, where="winder", timeout_s=timeout_s)
+    except fe.FEError as e:
+        msg = str(e).lower()
+        if "stopped responding" not in msg and "timed out" not in msg and "unreachable" not in msg:
+            raise
+        time.sleep(15.0)
+        if ccx._runner_alive(45.0) is not None:
+            try:
+                return fe.solve(case, where="winder", timeout_s=timeout_s)
+            except fe.FEError as e2:
+                msg2 = str(e2).lower()
+                if "stopped responding" not in msg2 and "timed out" not in msg2 and "unreachable" not in msg2:
+                    raise
+        print(f"[FE-CAM] Winder unavailable ({e}); falling back to local CalculiX for {case['name']}", flush=True)
+        return fe.solve(case, where="local", timeout_s=timeout_s)
+
+
+def solve_and_pack(
+    name: str,
+    lc: dict,
+    *,
+    where: str = "winder",
+    load_mode: str = "full_wrapped",
+    fix_mode: str = "frictionless_pin",
+    include_rot_inertia: bool | None = None,
+    material: str | dict = "7075-T6",
+    converge: bool = True,
+    h_peak: float | None = 0.028,
+    peak_which: str = "both",
+    first_inc: float = 0.25,
+    geom_py: str = "docs.fe.cam.cam_geom:build_leftcam_B",
+    geom_args: dict | None = None,
+    h_root_post: float = 0.045,
+    h_root_h1: float = 0.045,
+    f_post_h: float = 1.05,
+    f_h1_h: float = 1.10,
+    mesh_threads: int | None = 1,
+) -> tuple[fe.Result, dict]:
     ga = geom_args or {}
     post_r = float(ga.get("post_new_r") or 4.0)
     h1_r = float(ga.get("h1_new_r") or 8.0)
-    post_r_pad = float(ga.get("post_extra_r") or 0.0) + float(ga.get("post_root_r") or 0.0) + float(ga.get("post_cone_dr") or 0.0)
+    post_root_r = float(ga.get("post_root_r") or 0.2)
+    h1_root_r = float(ga.get("h1_root_r") or 0.2)
+    post_r_pad = float(ga.get("post_extra_r") or 0.0) + max(0.0, post_root_r - 0.2) + float(ga.get("post_cone_dr") or 0.0)
     h1_r_pad = (
         float(ga.get("h1_collar_r") or 0.0)
-        + float(ga.get("h1_root_r") or 0.0)
+        + max(0.0, h1_root_r - 0.2)
         + float(ga.get("h1_cone_dr") or 0.0)
         + float(ga.get("h1_web_shift") or 0.0)
         + float(ga.get("h1_web_rho") or 0.0)
@@ -368,32 +532,41 @@ def solve_and_pack(name: str, lc: dict, *, material="7075-T6", converge: bool = 
     c, tf = make_case(
         name,
         lc,
+        load_mode=load_mode,
+        fix_mode=fix_mode,
+        include_rot_inertia=include_rot_inertia,
         material=material,
         converge=converge,
         h_peak=h_peak,
         h_root_post=h_root_post,
         h_root_h1=h_root_h1,
-        post_pt_part=post_pt_part,
-        h1_pt_part=h1_pt_part,
-        peak_in=root_peak_in(peak_which, post_pt_part=post_pt_part, h1_pt_part=h1_pt_part),
+        peak_in=root_peak_in(
+            peak_which,
+            post_r=post_r,
+            h1_r=h1_r,
+            post_root_pad=post_r_pad,
+            h1_root_pad=h1_r_pad,
+        ),
         first_inc=first_inc,
         geom_py=geom_py,
         geom_args=geom_args,
-        tight_groove=tight_groove,
         post_r=post_r,
         h1_r=h1_r,
+        post_root_r=post_root_r,
+        h1_root_r=h1_root_r,
         f_post_h=f_post_h,
         f_h1_h=f_h1_h,
         mesh_threads=mesh_threads,
     )
-    r = fe.solve(c, where="winder", timeout_s=1800)
-    eq = check_equilibrium(r, tf)
+    r = _solve_resilient(c, where=where, timeout_s=1800)
+    eq = check_equilibrium(r, tf, lc, c["loads"], fix_mode=fix_mode)
     sp = extract_spots(r, post_r_pad=post_r_pad, h1_r_pad=h1_r_pad, post_r=post_r, h1_r=h1_r)
     fld = r.fields()
     info = {
         "fe_key": r["key"],
         "name": name,
         "load_case": lc,
+        "fix_mode": fix_mode,
         "n_nodes": r["n_nodes"],
         "n_elements": r["n_elements"],
         "h_at_peak": round(float(r["h_at_peak"]), 4),
@@ -422,17 +595,30 @@ def solve_and_pack(name: str, lc: dict, *, material="7075-T6", converge: bool = 
     return r, info
 
 
-def run_probe(lcs: dict) -> dict:
+def run_probe(lcs: dict, *, where: str = "winder") -> dict:
+    """Run sharp-corner 3-density divergence check and 154 gr E35 boundary/support sensitivity probe."""
     lc_154 = lcs["shot_154gr_E35_p2_sized"]
     sens = {}
-    for mode in ("full_wrapped", "post_only"):
-        fix_m = "pin_midz" if mode == "full_wrapped" else "clamped_bore"
-        c, tf = make_case(f"cam_154_sens_{mode}", lc_154, load_mode=mode, fix_mode=fix_m, converge=False)
-        r = fe.solve(c, where="winder", timeout_s=1800)
-        sens[mode] = {
+    probe_specs = [
+        ("full_wrapped_frictionless_dalembert", "full_wrapped", "frictionless_pin", True),
+        ("full_wrapped_bonded_bore", "full_wrapped", "bonded_tangential_bore", False),
+        ("post_only_clamped", "post_only", "clamped_bore", False),
+    ]
+    for tag, lm, fm, rot_in in probe_specs:
+        c, tf = make_case(
+            f"cam_154_sens_{tag}",
+            lc_154,
+            load_mode=lm,
+            fix_mode=fm,
+            include_rot_inertia=rot_in,
+            converge=False,
+        )
+        r = _solve_resilient(c, where=where, timeout_s=1800)
+        sens[tag] = {
             "fe_key": r["key"],
+            "n_nodes": r["n_nodes"],
             "mem_GB": round(float(r["mem_GB"]), 2),
-            "equilibrium": check_equilibrium(r, tf),
+            "equilibrium": check_equilibrium(r, tf, lc_154, c["loads"], fix_mode=fm),
             "spots": extract_spots(r),
         }
 
@@ -440,7 +626,7 @@ def run_probe(lcs: dict) -> dict:
     sc_vals = []
     for tag, ch in [("coarse", 0.50), ("mid", 0.25), ("fine", 0.125)]:
         c, tf = make_case(f"cam_sharp_{tag}", lc_lat, corner_h=ch, converge=False)
-        r = fe.solve(c, where="winder", timeout_s=1800)
+        r = _solve_resilient(c, where=where, timeout_s=1800)
         sp = extract_spots(r)
         sc_vals.append({
             "pass": tag,
@@ -450,50 +636,13 @@ def run_probe(lcs: dict) -> dict:
             "at_B_mm": sp["sharp_corner_z0_step"]["at_B_mm"],
             "at_part_mm": sp["sharp_corner_z0_step"]["at_part_mm"],
             "mem_GB": round(float(r["mem_GB"]), 2),
+            "equilibrium": check_equilibrium(r, tf, lc_lat, c["loads"], fix_mode="frictionless_pin"),
             "fe_key": r["key"],
         })
-    return {"sensitivity_154gr": sens, "sharp_corner_divergence": sc_vals}
-
-
-def run_probe_cached(lcs: dict) -> dict:
-    """Load the already-completed (< 2 GB) sensitivity and sharp-corner 3-density probe solves from fe_cache."""
-    sens_keys = {
-        "full_wrapped": ("73d5138910a9a30e", lcs["shot_154gr_E35_p2_sized"], "full_wrapped"),
-        "post_only": ("64ec7fd4d069a349", lcs["shot_154gr_E35_p2_sized"], "post_only"),
-    }
-    sens = {}
-    for mode, (k, lc, lm) in sens_keys.items():
-        r = fe.load(k)
-        _, tf = build_loads_list(lc, mode=lm)
-        sens[mode] = {
-            "fe_key": r["key"],
-            "n_nodes": r["n_nodes"],
-            "mem_GB": round(float(r["mem_GB"]), 2),
-            "equilibrium": check_equilibrium(r, tf),
-            "spots": extract_spots(r),
-        }
-    sharp_keys = [
-        ("coarse", 0.50, "e6f417bee239da7f"),
-        ("mid", 0.25, "d5753f3a3b6a253e"),
-        ("fine", 0.125, "1bf75a9955f0aac3"),
-    ]
-    _, tf_lat = build_loads_list(lcs["latched_E35_p2_sized"], mode="full_wrapped")
-    sc_vals = []
-    for tag, ch, k in sharp_keys:
-        r = fe.load(k)
-        sp = extract_spots(r)
-        sc_vals.append({
-            "pass": tag,
-            "h_mm": ch,
-            "n_nodes": r["n_nodes"],
-            "vm_MPa": sp["sharp_corner_z0_step"]["vm_MPa"],
-            "at_B_mm": sp["sharp_corner_z0_step"]["at_B_mm"],
-            "at_part_mm": sp["sharp_corner_z0_step"]["at_part_mm"],
-            "mem_GB": round(float(r["mem_GB"]), 2),
-            "equilibrium": check_equilibrium(r, tf_lat),
-            "fe_key": r["key"],
-        })
-    return {"sensitivity_154gr": sens, "sharp_corner_divergence": sc_vals}
+    out = {"sensitivity_154gr": sens, "sharp_corner_divergence": sc_vals}
+    PROBE_PATH.write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
+    print(f"Wrote {PROBE_PATH}", flush=True)
+    return out
 
 
 def scale_linear_case(base_info: dict, new_name: str, new_lc: dict, factor: float) -> dict:
@@ -514,8 +663,21 @@ def scale_linear_case(base_info: dict, new_name: str, new_lc: dict, factor: floa
             if fld_k in sv:
                 sv[fld_k] = round(float(sv[fld_k]) * factor, 2)
     eq = out["equilibrium"]
-    for ek in ("target_F_B_N", "applied_B_N", "reaction_FIX0_B_N"):
-        eq[ek] = [round(float(v) * factor, 2) for v in eq[ek]]
+    for ek in ("target_F_B_N", "applied_B_N", "reaction_FIX0_B_N", "reaction_total_B_N"):
+        if ek in eq:
+            eq[ek] = [round(float(v) * factor, 2) for v in eq[ek]]
+    for mk in (
+        "physical_Mp_Nmm",
+        "physical_Ms_Nmm",
+        "physical_target_Mz_Nmm",
+        "applied_strings_Mz_Nmm",
+        "applied_inertia_Mz_Nmm",
+        "applied_total_Mz_Nmm",
+        "antirot_RF_N",
+        "antirot_Mz_Nmm",
+    ):
+        if mk in eq and eq[mk] is not None:
+            eq[mk] = round(float(eq[mk]) * factor, 2)
     return out
 
 
@@ -565,7 +727,6 @@ def _geom_mass_izz(geom_args: dict | None = None, use_fix_geom: bool = False, bu
         builder(gmsh, **(geom_args or {}))
         vols = gmsh.model.getEntities(3)
         vol = float(sum(gmsh.model.occ.getMass(3, v[1]) for v in vols))
-        # OCC getMatrix returns 3x3 inertia matrix about COM in mass=volume units; parallel-axis to axle
         com_b = np.array(gmsh.model.occ.getCenterOfMass(3, vols[0][1]), float)
         I_com = np.array(gmsh.model.occ.getMatrixOfInertia(3, vols[0][1]), float).reshape(3, 3)
         d_xy = float(np.hypot(com_b[0] - AXLE_B[0], com_b[1] - AXLE_B[1]))
@@ -580,46 +741,58 @@ def _geom_mass_izz(geom_args: dict | None = None, use_fix_geom: bool = False, bu
     }
 
 
-def run_main(lcs: dict) -> dict:
+def run_main(lcs: dict, *, where: str = "winder") -> dict:
     effort_rows = load_effort_rows()
     geom_check = check_geometry_and_mirror()
-    probe = run_probe_cached(lcs)
+    if PROBE_PATH.exists():
+        probe = json.loads(PROBE_PATH.read_text(encoding="utf-8"))
+        # Re-evaluate equilibrium cleanly from cached probe fe_keys in case check_equilibrium logic improved
+        for tag, fm, rot_in, lm in [
+            ("full_wrapped_bonded_bore", "bonded_tangential_bore", False, "full_wrapped"),
+        ]:
+            if tag in probe.get("sensitivity_154gr", {}):
+                r_p = fe.load(probe["sensitivity_154gr"][tag]["fe_key"])
+                c_p, tf_p = make_case(f"cam_154_sens_{tag}", lcs["shot_154gr_E35_p2_sized"], load_mode=lm, fix_mode=fm, include_rot_inertia=rot_in, converge=False)
+                probe["sensitivity_154gr"][tag]["equilibrium"] = check_equilibrium(r_p, tf_p, lcs["shot_154gr_E35_p2_sized"], c_p["loads"], fix_mode=fm)
+        PROBE_PATH.write_text(json.dumps(probe, indent=1), encoding="utf-8", newline="\n")
+    else:
+        probe = run_probe(lcs, where=where)
 
     cases_out = {}
     # 1. Latched full draw (p2_sized E35, converged) + linear E40
     _, cases_out["latched_E35_p2_sized"] = solve_and_pack(
-        "cam_latched_E35_p2_sized", lcs["latched_E35_p2_sized"], converge=True, h_peak=0.035, peak_which="both"
+        "cam_latched_E35_p2_sized", lcs["latched_E35_p2_sized"], where=where, converge=True, h_peak=0.028, peak_which="both"
     )
     cases_out["latched_E40_p2_sized"] = scale_linear_case(
         cases_out["latched_E35_p2_sized"], "cam_latched_E40_p2_sized", lcs["latched_E40_p2_sized"], 40.0 / 35.0
     )
     # 2. 154 gr shot peak (p2_sized E35, converged on H1 root)
     _, cases_out["shot_154gr_E35_p2_sized"] = solve_and_pack(
-        "cam_shot_154gr_E35_p2_sized", lcs["shot_154gr_E35_p2_sized"], converge=True, h_peak=0.035, peak_which="both"
+        "cam_shot_154gr_E35_p2_sized", lcs["shot_154gr_E35_p2_sized"], where=where, converge=True, h_peak=0.028, peak_which="both"
     )
     # 2b. Explicit two-density convergence check on primary post root at 154 gr E35
     _, cases_out["shot_154gr_E35_post_root_conv"] = solve_and_pack(
-        "cam_shot_154gr_E35_post_conv", lcs["shot_154gr_E35_p2_sized"], converge=True, h_peak=0.035, peak_which="post"
+        "cam_shot_154gr_E35_post_conv", lcs["shot_154gr_E35_p2_sized"], where=where, converge=True, h_peak=0.028, peak_which="post"
     )
     # 3. 154 gr shot peak (AS-SIZE-FE setting c E40, converged)
     _, cases_out["shot_154gr_E40_c"] = solve_and_pack(
-        "cam_shot_154gr_E40_c", lcs["shot_154gr_E40_c"], converge=True, h_peak=0.035, peak_which="both"
+        "cam_shot_154gr_E40_c", lcs["shot_154gr_E40_c"], where=where, converge=True, h_peak=0.028, peak_which="both"
     )
     # 4. Dry fire DRY-PAST (b) EA 300 linear elastic (converged, for direct sizing comparison)
     _, cases_out["dry_fire_EA300_b_elastic"] = solve_and_pack(
-        "cam_dry_EA300_b_elastic", lcs["dry_fire_EA300_b"], converge=True, h_peak=0.035, peak_which="both"
+        "cam_dry_EA300_b_elastic", lcs["dry_fire_EA300_b"], where=where, converge=True, h_peak=0.028, peak_which="both"
     )
     # 5. Dry fire DRY-PAST (b) EA 300 elastic-plastic (7075-T6, permanent set)
     _, cases_out["dry_fire_EA300_b_plastic"] = solve_and_pack(
-        "cam_dry_EA300_b_plastic", lcs["dry_fire_EA300_b"], material=PLASTIC_7075, converge=False, h_peak=None, peak_which="both", first_inc=0.25
+        "cam_dry_EA300_b_plastic", lcs["dry_fire_EA300_b"], where=where, material=PLASTIC_7075, converge=False, h_peak=None, peak_which="both", first_inc=0.25
     )
     # 6. Dry fire DRY-PAST (b) EA 1200 elastic + elastic-plastic (band top)
     _, cases_out["dry_fire_EA1200_b_elastic"] = solve_and_pack(
-        "cam_dry_EA1200_b_elastic", lcs["dry_fire_EA1200_b"], converge=True, h_peak=0.035, peak_which="both"
+        "cam_dry_EA1200_b_elastic", lcs["dry_fire_EA1200_b"], where=where, converge=True, h_peak=0.028, peak_which="both"
     )
     try:
         _, cases_out["dry_fire_EA1200_b_plastic"] = solve_and_pack(
-            "cam_dry_EA1200_b_plastic", lcs["dry_fire_EA1200_b"], material=PLASTIC_7075, converge=False, h_peak=None, peak_which="both", first_inc=0.10
+            "cam_dry_EA1200_b_plastic", lcs["dry_fire_EA1200_b"], where=where, material=PLASTIC_7075, converge=False, h_peak=None, peak_which="both", first_inc=0.10
         )
     except fe.FEError as e:
         cases_out["dry_fire_EA1200_b_plastic"] = {"status": "diverged_plastic_collapse", "error": str(e)}
@@ -647,28 +820,7 @@ def run_main(lcs: dict) -> dict:
     return res
 
 
-def run_ea1200_converged(lcs: dict) -> dict:
-    """Run only the two-density convergence check on dry_fire_EA1200_b_elastic and update results.json."""
-    effort_rows = load_effort_rows()
-    res = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
-    _, info = solve_and_pack(
-        "cam_dry_EA1200_b_elastic",
-        lcs["dry_fire_EA1200_b"],
-        converge=True,
-        h_peak=0.035,
-        peak_which="both",
-        h1_pt_part=[-8.45, 13.22, -0.02],
-    )
-    res["cases"]["dry_fire_EA1200_b_elastic"] = info
-    res["comparisons_vs_rows"]["dry_fire_EA1200_b_elastic"] = compare_against_rows(
-        info["spots"], lcs["dry_fire_EA1200_b"], effort_rows
-    )
-    RESULTS_PATH.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
-    print(f"Updated {RESULTS_PATH} with converged dry_fire_EA1200_b_elastic", flush=True)
-    return res
-
-
-def run_fixes(lcs: dict) -> dict:
+def run_fixes(lcs: dict, *, where: str = "winder") -> dict:
     """Verify smallest-change fixes keeping all cam functions (no CAD edit) against 154 gr E40 and EA 300 dry fire."""
     res = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
     base_mass = _geom_mass_izz(None, use_fix_geom=False)
@@ -676,28 +828,50 @@ def run_fixes(lcs: dict) -> dict:
 
     fix_py = "docs.fe.cam.cam_fix_geom:build_leftcam_fix_B"
 
-    # Fix A: 154 gr E40 (c) — H1 boss root fillet R0.2 -> R0.55 mm (no track/hole/post change)
+    # Fix A candidate 1: 154 gr E40 (c) — H1 boss root fillet R0.2 -> R0.55 mm ONLY (identical baseline post mesh & loads)
     ga_a1 = {"h1_root_r": 0.55}
     _, fix_a1 = solve_and_pack(
         "cam_fixA_154_E40_h1r055",
         lcs["shot_154gr_E40_c"],
+        where=where,
         converge=True,
-        h_peak=0.05,
-        peak_which="h1",
-        h1_pt_part=[-8.30, 13.10, -0.10],
+        h_peak=0.030,
+        peak_which="both",
         geom_py=fix_py,
         geom_args=ga_a1,
-        tight_groove=True,
-        h_root_post=0.08,
-        h_root_h1=0.08,
-        f_post_h=0.90,
-        f_h1_h=0.90,
+        h_root_post=0.045,
+        h_root_h1=0.045,
         mesh_threads=1,
     )
     fix_a1["mass_props"] = _geom_mass_izz(ga_a1, use_fix_geom=True)
     fixes["candidates"]["fixA_154_E40_h1r055"] = fix_a1
 
-    # Fix B: DRY-PAST (b) EA 300 dry fire — primary post R4.0->R5.2 solid + smooth tangent lug + R0.28 root; H1 boss R8.0->R10.2 + R0.55 root (keeps Ø6.97 & Ø10 bores)
+    # If R0.55 fillet alone exceeds 503 MPa once converged on full H1 arc, test R9.0 (or R9.4) H1 boss + R0.55 root
+    if fix_a1["spots"]["cam_h1_boss_root"]["stress_MPa"] > 503.0 or fix_a1["spots"]["cam_post_root"]["stress_MPa"] > 503.0:
+        for h1_r_try in (9.0, 9.4):
+            ga_a2 = {"h1_new_r": h1_r_try, "h1_root_r": 0.55}
+            if fix_a1["spots"]["cam_post_root"]["stress_MPa"] > 503.0:
+                ga_a2["post_root_r"] = 0.35
+            cname = f"fixA_154_E40_h1r{int(round(h1_r_try * 10))}_f055"
+            _, fix_a2 = solve_and_pack(
+                f"cam_{cname}",
+                lcs["shot_154gr_E40_c"],
+                where=where,
+                converge=True,
+                h_peak=0.030,
+                peak_which="both",
+                geom_py=fix_py,
+                geom_args=ga_a2,
+                h_root_post=0.045,
+                h_root_h1=0.045,
+                mesh_threads=1,
+            )
+            fix_a2["mass_props"] = _geom_mass_izz(ga_a2, use_fix_geom=True)
+            fixes["candidates"][cname] = fix_a2
+            if fix_a2["spots"]["cam_h1_boss_root"]["stress_MPa"] <= 503.0 and fix_a2["spots"]["cam_post_root"]["stress_MPa"] <= 503.0:
+                break
+
+    # Fix B: DRY-PAST (b) EA 300 dry fire — primary post R4.0->R5.2 solid + smooth tangent lug + R0.28 root; H1 boss R8.0->R10.2 + R0.55 root
     from docs.fe.cam.cam_fixb_geom import build_leftcam_fixB_clean_B
 
     fixb_py = "docs.fe.cam.cam_fixb_geom:build_leftcam_fixB_clean_B"
@@ -705,18 +879,16 @@ def run_fixes(lcs: dict) -> dict:
     _, fix_b = solve_and_pack(
         "cam_fixB_dry_EA300_r52_h102_clean",
         lcs["dry_fire_EA300_b"],
+        where=where,
         converge=True,
-        h_peak=0.05,
+        h_peak=0.030,
         peak_which="both",
-        post_pt_part=[11.20, 3.50, 0.35],
-        h1_pt_part=[-8.35, 10.95, -0.10],
         geom_py=fixb_py,
         geom_args=ga_b,
-        tight_groove=True,
-        h_root_post=0.08,
-        h_root_h1=0.08,
-        f_post_h=1.00,
-        f_h1_h=1.05,
+        h_root_post=0.048,
+        h_root_h1=0.048,
+        f_post_h=1.05,
+        f_h1_h=1.10,
         mesh_threads=1,
     )
     fix_b["mass_props"] = _geom_mass_izz(ga_b, builder_fn=build_leftcam_fixB_clean_B)
@@ -730,18 +902,17 @@ def run_fixes(lcs: dict) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["probe", "main", "ea1200", "fixes"], default="main")
+    ap.add_argument("--stage", choices=["probe", "main", "fixes"], default="main")
+    ap.add_argument("--where", choices=["winder", "local"], default="winder")
     args = ap.parse_args()
     lcs = get_load_cases()
     if args.stage == "probe":
-        out = run_probe(lcs)
+        out = run_probe(lcs, where=args.where)
         print(json.dumps(out["sharp_corner_divergence"], indent=1), flush=True)
-    elif args.stage == "ea1200":
-        run_ea1200_converged(lcs)
     elif args.stage == "fixes":
-        run_fixes(lcs)
+        run_fixes(lcs, where=args.where)
     else:
-        run_main(lcs)
+        run_main(lcs, where=args.where)
 
 
 if __name__ == "__main__":

@@ -8,9 +8,9 @@ How-to: docs/fe/CALCULIX.md. Units mm, N, MPa.
 """
 
 from .api import Result, load, solve
-from .case import MATERIALS, FEError, ball, bearing, box, contact, cyl, fix, force, plane, pressure, tie
+from .case import MATERIALS, FEError, ball, bearing, box, contact, cyl, fix, force, plane, pressure, rot_inertia, tie
 from .ccx import winder_ok
 from .twin import describe, export_all, map_to_twin
 
 __all__ = ["solve", "load", "Result", "FEError", "MATERIALS", "plane", "box", "cyl", "ball", "fix", "force", "pressure",
-           "bearing", "contact", "tie", "map_to_twin", "export_all", "describe", "winder_ok"]
+           "bearing", "rot_inertia", "contact", "tie", "map_to_twin", "export_all", "describe", "winder_ok"]
