@@ -10,7 +10,7 @@ Read-only verification of `C:\Users\gabri\OneDrive\PX2\Assemblies\PX2.SLDASM` (S
 - **Read-only disk check:** 166 files before, 166 after, 0 added, 0 removed, 0 modified, 0 lock files (`identical: true`).
 - **AP214 STEP export:** `C:\Users\gabri\OneDrive\PX2\STEP\PX2_2026-12-07.STEP` (17,106,764 bytes, SHA-256 `e7bc608ccaf23decde5a7e96864167d68bb9ce53c14858d5007ce480e0b12b1e`).
 - **As-built snapshot:** `data/cad_snapshots/2026-12-07_CAD-Z_asbuilt.json` (classified in `data/cad_snapshots/classification.json`).
-- **Export pack:** `data/cad_exports/2026-12-07_p2/` (`README.md`, `manifest.json`, `bom.csv`, `bom.json`, `mass_properties.json`, `mass_properties_preload.json`, `transforms.json`, `groups.json`, `checks.json`, `pose_interference.json`, `drift_report.json`, 115 `meshes/*.stl`, `raw/*.json`).
+- **Export pack:** `data/cad_exports/2026-12-07_p2/` (`README.md`, `manifest.json`, `bom.csv`, `bom.json`, `mass_properties_load.json`, `mass_properties_preload.json`, `transforms.json`, `groups.json`, `checks.json`, `pose_interference.json`, `drift_report.json`, 115 `meshes/*.stl`, `raw/*.json`).
 - **Builder scripts:** `data/cad_exports/tools/build_cadz.py`, `cadz_pose_interference.py`, `cadz_live_drift.py`.
 
 ## 2. Verification Summary (`CAD`)

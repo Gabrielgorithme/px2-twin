@@ -11,7 +11,7 @@ Inputs:
 
 Outputs (all text UTF-8 LF, every file < 50 MB):
   data/cad_exports/2026-12-07_p2/
-    raw/, meshes/, manifest.json, transforms.json, mass_properties.json,
+    raw/, meshes/, manifest.json, transforms.json, mass_properties_load.json,
     mass_properties_preload.json, groups.json, bom.csv, bom.json, checks.json
 """
 from __future__ import annotations
@@ -845,7 +845,7 @@ def main() -> None:
         },
         "components": rows,
     }
-    write_json_lf(PACK / "mass_properties.json", mp)
+    write_json_lf(PACK / "mass_properties_load.json", mp)
 
     mpp = {
         "format": "Preload configuration as solved on open, expressed in B",
@@ -1029,7 +1029,7 @@ def main() -> None:
         "frames": frames,
         "files": {
             "README.md": "Pack overview, assembly verification, BOM summary, interference, drift, TRIG-CHK1/TRIG-CHK2/BAL-04 tables, Open for Gabriel",
-            "mass_properties.json": "Load configuration, BAL layout (visible physical total + including_hidden)",
+            "mass_properties_load.json": "Load configuration, BAL layout (visible physical total + including_hidden); named mass_properties_load.json rather than mass_properties.json per TWIN-1C Decision 1 so shot_energy.masses cad_export='auto' and bolt keep reading 2026-11-30_v1",
             "mass_properties_preload.json": "Preload configuration, same layout",
             "transforms.json": "per component: Load and Preload pose in B, mesh file, group",
             "groups.json": "moving-part groups and Load joints",

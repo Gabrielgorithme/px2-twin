@@ -24,7 +24,7 @@ Read-only verification and export of `OneDrive\PX2\Assemblies\PX2.SLDASM` (Solid
 |---|---|
 | `manifest.json` | Source hashes, STEP path/SHA-256, Load/Preload world-to-B transforms, landmark residuals |
 | `bom.csv`, `bom.json` | 116 deduplicated BOM rows with SW materials, densities, volumes, masses, STEP cross-references, `DESIGN_LOCK` notes |
-| `mass_properties.json` | Load configuration (`__assembly__` + 253 component rows, BAL layout) |
+| `mass_properties_load.json` | Load configuration (`__assembly__` + 253 component rows, BAL layout; not named `mass_properties.json` per TWIN-1C Decision 1 so `shot_energy.masses` `cad_export='auto'` and `bolt` keep reading `2026-11-30_v1`) |
 | `mass_properties_preload.json` | Preload configuration as solved on open, mapped to Frame B |
 | `transforms.json` | `Load` and `Preload` poses (`p_B = p_part @ R + T`, row-major `R_rowvec`, `T_mm` in mm) |
 | `groups.json` | 21 moving-part groups, 364 mates classified into inter-group joints and intra-group mates |
