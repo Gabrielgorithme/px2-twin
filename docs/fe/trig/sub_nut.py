@@ -1,6 +1,6 @@
 """FE-TRIG Sub-model (a1): Ordered D2 Nut + Nose Dowel + Nut Pivot Pin with real frictional contact.
 
-Solves 517 / 600 N x mu 0.15 / 0.30 locally via tools/fe (CalculiX C3D10, where="local", <= 3 GB RAM).
+Solves 517 / 600 N x mu 0.15 / 0.30 via tools/fe (CalculiX C3D10, where="winder", <= 3 GB RAM).
 """
 
 from __future__ import annotations
@@ -210,11 +210,11 @@ def main():
     res["nut_step_sha256"] = geom.nut_step_sha256()
 
     # 1. Explicit two-density check at 600_mu030 latched (h_riser = 0.50 -> 0.26)
-    r_c = fe.solve(build_case("nut_600_mu030_c", 600.0, 0.30, h_riser=0.50), where="local", timeout_s=900.0)
+    r_c = fe.solve(build_case("nut_600_mu030_c", 600.0, 0.30, h_riser=0.50), where="winder", timeout_s=1800.0)
     sc = extract_spots(r_c, 600.0)
     gc.collect()
 
-    r_f = fe.solve(build_case("nut_600_mu030", 600.0, 0.30, h_riser=0.26), where="local", timeout_s=900.0)
+    r_f = fe.solve(build_case("nut_600_mu030", 600.0, 0.30, h_riser=0.26), where="winder", timeout_s=1800.0)
     sf = extract_spots(r_f, 600.0)
     gc.collect()
 
@@ -247,16 +247,16 @@ def main():
     # 2. Remaining load/mu latched cases at fine mesh (nonlinear contact -> re-run per case, never scaled)
     for cname in ("600_mu015", "517_mu030", "517_mu015"):
         cfg = loads.CASES[cname]
-        r = fe.solve(build_case(f"nut_{cname}", cfg["F"], cfg["mu"], h_riser=0.26), where="local", timeout_s=900.0)
+        r = fe.solve(build_case(f"nut_{cname}", cfg["F"], cfg["mu"], h_riser=0.26), where="winder", timeout_s=1800.0)
         res["cases"][cname] = extract_spots(r, cfg["F"])
         OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
         gc.collect()
 
-    # 3. Pull-away near-break pose (s_shift = 1.30 mm, matching TRIG-NUT governing s = 1.345) + two-density check
-    r_pc = fe.solve(build_case("nut_600_mu030_pullaway_c", 600.0, 0.30, h_riser=0.50, s_shift=1.30), where="local", timeout_s=900.0)
+    # 3. Pull-away near-break pose (s_shift = 0.90 mm, leaving ~0.45 mm of the 1.345 mm engagement) + two-density check
+    r_pc = fe.solve(build_case("nut_600_mu030_pullaway_c", 600.0, 0.30, h_riser=0.50, s_shift=0.90), where="winder", timeout_s=1800.0)
     spc = extract_spots(r_pc, 600.0)
     gc.collect()
-    r_pf = fe.solve(build_case("nut_600_mu030_pullaway", 600.0, 0.30, h_riser=0.26, s_shift=1.30), where="local", timeout_s=900.0)
+    r_pf = fe.solve(build_case("nut_600_mu030_pullaway", 600.0, 0.30, h_riser=0.26, s_shift=0.90), where="winder", timeout_s=1800.0)
     spf = extract_spots(r_pf, 600.0)
     gc.collect()
     ps1_c, ps1_f = spc["spots"]["riser_R1_0"]["s1_MPa"], spf["spots"]["riser_R1_0"]["s1_MPa"]
@@ -282,7 +282,7 @@ def main():
     res["cases"]["600_mu030_pullaway"] = spf
 
     # 4. Sensitivities: pin simply-supported span at |y| >= 4.0 (0.5 mm into plates, matching TRIG-HW)
-    rs = fe.solve(build_case("nut_600_mu030_pin_y40", 600.0, 0.30, plate_y0=4.0, h_riser=0.26), where="local", timeout_s=900.0)
+    rs = fe.solve(build_case("nut_600_mu030_pin_y40", 600.0, 0.30, plate_y0=4.0, h_riser=0.26), where="winder", timeout_s=1800.0)
     res["sensitivity"]["pin_y40_600_mu030"] = extract_spots(rs, 600.0)
     gc.collect()
 

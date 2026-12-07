@@ -1,0 +1,449 @@
+{
+ "allowable_MPa": 3000.0,
+ "cases": {
+  "600_mu030_0mrad_coarse": {
+   "key": "8438848606d579b3",
+   "tilt_mrad": 0.0,
+   "mu": 0.3,
+   "target_N_ns_N": 1012.4,
+   "N_ns_fe_N": 1016.2,
+   "n_nodes": 16414,
+   "n_elements": 9828,
+   "mem_GB": 0.892,
+   "solve_s": 300.1,
+   "max_disp_mm": 0.00823,
+   "equilibrium": {
+    "reaction_blk_N": [
+     246.17,
+     0.09,
+     1027.65
+    ],
+    "reaction_dowel_N": [
+     -246.17,
+     -0.09,
+     -1027.65
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "max_penetration_mm": 0.0011,
+   "contact_y_span_mm": [
+    -3.279,
+    3.28
+   ],
+   "contact_x_width_mm": 0.3361,
+   "peak_cpress_full_MPa": 4617.1,
+   "peak_cpress_mid_MPa": 1983.1,
+   "peak_cpress_at_B": [
+    -192.087,
+    3.25,
+    13.691
+   ],
+   "peak_cpress_at_target_N_MPa": 4608.5,
+   "peak_cpress_mid_at_target_N_MPa": 1979.4,
+   "analytic_hertz_at_N_fe_MPa": 1971.7,
+   "analytic_hertz_at_target_MPa": 1968.1,
+   "margin_vs_3000_MPa": 0.651,
+   "dowel_vm_mid_MPa": 1757.1
+  },
+  "600_mu030_0mrad_fine": {
+   "key": "0089a6c59a8e19c6",
+   "tilt_mrad": 0.0,
+   "mu": 0.3,
+   "target_N_ns_N": 1012.4,
+   "N_ns_fe_N": 1002.9,
+   "n_nodes": 20905,
+   "n_elements": 12927,
+   "mem_GB": 1.204,
+   "solve_s": 93.1,
+   "max_disp_mm": 0.00819,
+   "equilibrium": {
+    "reaction_blk_N": [
+     243.82,
+     -0.7,
+     1014.22
+    ],
+    "reaction_dowel_N": [
+     -243.82,
+     0.7,
+     -1014.22
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "max_penetration_mm": 0.00105,
+   "contact_y_span_mm": [
+    -3.287,
+    3.288
+   ],
+   "contact_x_width_mm": 0.3047,
+   "peak_cpress_full_MPa": 4416.5,
+   "peak_cpress_mid_MPa": 1900.5,
+   "peak_cpress_at_B": [
+    -192.084,
+    -3.236,
+    13.692
+   ],
+   "peak_cpress_at_target_N_MPa": 4437.4,
+   "peak_cpress_mid_at_target_N_MPa": 1909.5,
+   "analytic_hertz_at_N_fe_MPa": 1958.8,
+   "analytic_hertz_at_target_MPa": 1968.1,
+   "margin_vs_3000_MPa": 0.676,
+   "dowel_vm_mid_MPa": 1949.5
+  },
+  "600_mu015_0mrad": {
+   "key": "f61f5cf532e30704",
+   "tilt_mrad": 0.0,
+   "mu": 0.15,
+   "target_N_ns_N": 959.3,
+   "N_ns_fe_N": 943.1,
+   "n_nodes": 20989,
+   "n_elements": 12974,
+   "mem_GB": 1.226,
+   "solve_s": 94.1,
+   "max_disp_mm": 0.00794,
+   "equilibrium": {
+    "reaction_blk_N": [
+     96.61,
+     0.01,
+     948.04
+    ],
+    "reaction_dowel_N": [
+     -96.61,
+     -0.01,
+     -948.04
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "max_penetration_mm": 0.00131,
+   "contact_y_span_mm": [
+    -3.287,
+    3.288
+   ],
+   "contact_x_width_mm": 0.3015,
+   "peak_cpress_full_MPa": 5509.7,
+   "peak_cpress_mid_MPa": 1872.0,
+   "peak_cpress_at_B": [
+    -192.047,
+    -3.261,
+    13.693
+   ],
+   "peak_cpress_at_target_N_MPa": 5557.0,
+   "peak_cpress_mid_at_target_N_MPa": 1888.1,
+   "analytic_hertz_at_N_fe_MPa": 1899.5,
+   "analytic_hertz_at_target_MPa": 1915.8,
+   "margin_vs_3000_MPa": 0.54,
+   "dowel_vm_mid_MPa": 1780.2
+  },
+  "517_mu030_0mrad": {
+   "key": "632e49dbb84f51f6",
+   "tilt_mrad": 0.0,
+   "mu": 0.3,
+   "target_N_ns_N": 872.3,
+   "N_ns_fe_N": 865.7,
+   "n_nodes": 20905,
+   "n_elements": 12927,
+   "mem_GB": 1.213,
+   "solve_s": 92.7,
+   "max_disp_mm": 0.00759,
+   "equilibrium": {
+    "reaction_blk_N": [
+     214.31,
+     -0.4,
+     875.67
+    ],
+    "reaction_dowel_N": [
+     -214.31,
+     0.4,
+     -875.67
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "max_penetration_mm": 0.00113,
+   "contact_y_span_mm": [
+    -3.287,
+    3.288
+   ],
+   "contact_x_width_mm": 0.2943,
+   "peak_cpress_full_MPa": 4739.5,
+   "peak_cpress_mid_MPa": 1768.0,
+   "peak_cpress_at_B": [
+    -192.093,
+    3.243,
+    13.691
+   ],
+   "peak_cpress_at_target_N_MPa": 4757.5,
+   "peak_cpress_mid_at_target_N_MPa": 1774.7,
+   "analytic_hertz_at_N_fe_MPa": 1819.9,
+   "analytic_hertz_at_target_MPa": 1826.8,
+   "margin_vs_3000_MPa": 0.631,
+   "dowel_vm_mid_MPa": 1846.2
+  },
+  "517_mu015_0mrad": {
+   "key": "81bb38d170cf6ccb",
+   "tilt_mrad": 0.0,
+   "mu": 0.15,
+   "target_N_ns_N": 826.6,
+   "N_ns_fe_N": 818.5,
+   "n_nodes": 20916,
+   "n_elements": 12937,
+   "mem_GB": 1.215,
+   "solve_s": 94.5,
+   "max_disp_mm": 0.0074,
+   "equilibrium": {
+    "reaction_blk_N": [
+     84.72,
+     -0.15,
+     822.86
+    ],
+    "reaction_dowel_N": [
+     -84.72,
+     0.15,
+     -822.86
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "max_penetration_mm": 0.00096,
+   "contact_y_span_mm": [
+    -3.287,
+    3.288
+   ],
+   "contact_x_width_mm": 0.2943,
+   "peak_cpress_full_MPa": 4013.6,
+   "peak_cpress_mid_MPa": 1746.1,
+   "peak_cpress_at_B": [
+    -192.047,
+    -3.261,
+    13.693
+   ],
+   "peak_cpress_at_target_N_MPa": 4033.4,
+   "peak_cpress_mid_at_target_N_MPa": 1754.7,
+   "analytic_hertz_at_N_fe_MPa": 1769.6,
+   "analytic_hertz_at_target_MPa": 1778.3,
+   "margin_vs_3000_MPa": 0.744,
+   "dowel_vm_mid_MPa": 1533.7
+  },
+  "600_mu030_0p69mrad": {
+   "key": "e6699406c40207be",
+   "tilt_mrad": 0.69,
+   "mu": 0.3,
+   "target_N_ns_N": 1012.4,
+   "N_ns_fe_N": 1011.6,
+   "n_nodes": 12865,
+   "n_elements": 7703,
+   "mem_GB": 0.664,
+   "solve_s": 49.0,
+   "max_disp_mm": 0.01001,
+   "equilibrium": {
+    "reaction_blk_N": [
+     216.92,
+     28.87,
+     1021.85
+    ],
+    "reaction_dowel_N": [
+     -216.92,
+     -28.87,
+     -1021.85
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "max_penetration_mm": 0.0015,
+   "contact_y_span_mm": [
+    -3.35,
+    3.289
+   ],
+   "contact_x_width_mm": 0.3965,
+   "peak_cpress_full_MPa": 6299.1,
+   "peak_cpress_mid_MPa": 2248.2,
+   "peak_cpress_at_B": [
+    -192.128,
+    3.285,
+    13.691
+   ],
+   "peak_cpress_at_target_N_MPa": 6302.2,
+   "peak_cpress_mid_at_target_N_MPa": 2249.3,
+   "analytic_hertz_at_N_fe_MPa": 2483.6,
+   "analytic_hertz_at_target_MPa": 2484.2,
+   "margin_vs_3000_MPa": 0.476,
+   "dowel_vm_mid_MPa": 2111.7
+  },
+  "600_mu030_1p3mrad_coarse": {
+   "key": "488d9f8b30cef3bd",
+   "tilt_mrad": 1.3,
+   "mu": 0.3,
+   "target_N_ns_N": 1012.4,
+   "N_ns_fe_N": 983.1,
+   "n_nodes": 11156,
+   "n_elements": 6512,
+   "mem_GB": 0.545,
+   "solve_s": 40.1,
+   "max_disp_mm": 0.01162,
+   "equilibrium": {
+    "reaction_blk_N": [
+     191.88,
+     48.94,
+     992.17
+    ],
+    "reaction_dowel_N": [
+     -191.88,
+     -48.94,
+     -992.17
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "max_penetration_mm": 0.00175,
+   "contact_y_span_mm": [
+    -3.301,
+    3.289
+   ],
+   "contact_x_width_mm": 0.425,
+   "peak_cpress_full_MPa": 7343.7,
+   "peak_cpress_mid_MPa": 2488.3,
+   "peak_cpress_at_B": [
+    -192.05,
+    3.203,
+    13.693
+   ],
+   "peak_cpress_at_target_N_MPa": 7485.4,
+   "peak_cpress_mid_at_target_N_MPa": 2536.4,
+   "analytic_hertz_at_N_fe_MPa": 2838.4,
+   "analytic_hertz_at_target_MPa": 2861.8,
+   "margin_vs_3000_MPa": 0.401,
+   "dowel_vm_mid_MPa": 2728.0
+  },
+  "600_mu030_1p3mrad": {
+   "key": "d42183b0b84cfc7b",
+   "tilt_mrad": 1.3,
+   "mu": 0.3,
+   "target_N_ns_N": 1012.4,
+   "N_ns_fe_N": 983.0,
+   "n_nodes": 12920,
+   "n_elements": 7716,
+   "mem_GB": 0.668,
+   "solve_s": 49.9,
+   "max_disp_mm": 0.0116,
+   "equilibrium": {
+    "reaction_blk_N": [
+     193.49,
+     49.17,
+     992.15
+    ],
+    "reaction_dowel_N": [
+     -193.49,
+     -49.17,
+     -992.15
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "max_penetration_mm": 0.00177,
+   "contact_y_span_mm": [
+    -3.314,
+    3.297
+   ],
+   "contact_x_width_mm": 0.4131,
+   "peak_cpress_full_MPa": 7422.2,
+   "peak_cpress_mid_MPa": 2359.8,
+   "peak_cpress_at_B": [
+    -192.023,
+    3.24,
+    13.695
+   ],
+   "peak_cpress_at_target_N_MPa": 7565.9,
+   "peak_cpress_mid_at_target_N_MPa": 2405.5,
+   "analytic_hertz_at_N_fe_MPa": 2838.3,
+   "analytic_hertz_at_target_MPa": 2861.8,
+   "margin_vs_3000_MPa": 0.397,
+   "dowel_vm_mid_MPa": 2550.4
+  },
+  "517_mu030_1p3mrad": {
+   "key": "0f58130a3b24f265",
+   "tilt_mrad": 1.3,
+   "mu": 0.3,
+   "target_N_ns_N": 872.3,
+   "N_ns_fe_N": 824.1,
+   "n_nodes": 12909,
+   "n_elements": 7714,
+   "mem_GB": 0.649,
+   "solve_s": 48.3,
+   "max_disp_mm": 0.01078,
+   "equilibrium": {
+    "reaction_blk_N": [
+     173.08,
+     43.57,
+     832.3
+    ],
+    "reaction_dowel_N": [
+     -173.08,
+     -43.57,
+     -832.3
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "max_penetration_mm": 0.00165,
+   "contact_y_span_mm": [
+    -3.314,
+    3.297
+   ],
+   "contact_x_width_mm": 0.4131,
+   "peak_cpress_full_MPa": 6916.3,
+   "peak_cpress_mid_MPa": 2214.9,
+   "peak_cpress_at_B": [
+    -192.063,
+    3.26,
+    13.692
+   ],
+   "peak_cpress_at_target_N_MPa": 7176.3,
+   "peak_cpress_mid_at_target_N_MPa": 2298.2,
+   "analytic_hertz_at_N_fe_MPa": 2702.2,
+   "analytic_hertz_at_target_MPa": 2745.3,
+   "margin_vs_3000_MPa": 0.418,
+   "dowel_vm_mid_MPa": 2357.7
+  }
+ },
+ "convergence_mid_pct": -4.35,
+ "convergence_full_pct": -4.54,
+ "convergence_1p3_pct": 1.06
+}

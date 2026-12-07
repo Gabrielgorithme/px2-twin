@@ -1,0 +1,99 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "NutV2#1",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 1273,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "e6785b9f7ffed54523c6b50d451a1002646944a8d70743fefe9e13a28bbe105e",
+ "load_case": "L2_latched_600N_mu030_D2",
+ "case_group": "latched",
+ "load_applied": "string 600 N (+x) on groove, nose-dowel contact mu=0.30 (N_ns=1043.1 N), \u00d83 pivot pin at |y|>=3.5 mm (FE-TRIG sub_nut)",
+ "allowable_MPa": 1000.0,
+ "allowable_name": "D2 >=58 HRC Sy 1000 MPa (TRIG-NUT)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "L2_latched_600N_mu030_D2.vm.f16",
+  "u": "L2_latched_600N_mu030_D2.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": false,
+ "scaling_note": "Nonlinear surface-to-surface nut-dowel contact; re-solved at 517/600 N and mu 0.15/0.30 rather than linearly scaled.",
+ "scaling": {
+  "mode": "none",
+  "note": "Nonlinear surface-to-surface nut-dowel contact; re-solved at 517/600 N and mu 0.15/0.30 rather than linearly scaled.",
+  "ref_load_N": 600.0,
+  "channel": "nut_string_N"
+ },
+ "not_converged": [
+  {
+   "region": "Catch-face +y sharp 0.10 x 45 deg edge break",
+   "at_B": [
+    -192.07,
+    3.212,
+    13.69
+   ],
+   "radius_mm": 0.4,
+   "reason": "Sharp unrounded bevel crease concentrates contact CPRESS up to 4437-5557 MPa (0 mrad) and 7566-9120 MPa (1.3 mrad) vs 1909-2898 MPa interior Hertz (sub_contact); elastic line-end singularity.",
+   "vertices": []
+  },
+  {
+   "region": "Catch-face -y sharp 0.10 x 45 deg edge break",
+   "at_B": [
+    -192.07,
+    -3.212,
+    13.69
+   ],
+   "radius_mm": 0.4,
+   "reason": "Symmetric sharp 0.10 x 45 deg bevel crease elastic line-end singularity (sub_contact).",
+   "vertices": []
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 462.83,
+  "fe_at_B": [
+   -189.399,
+   1.295,
+   14.194
+  ],
+  "twin_vm_MPa": 369.01,
+  "twin_u": 0.369,
+  "twin_at_B": [
+   -189.405,
+   3.312,
+   14.185
+  ],
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 369.01,
+  "at_B": [
+   -189.405,
+   3.312,
+   14.185
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-TRIG 3D contact sub-model on unchanged ordered NutV2 STEP (docs/fe/trig/sub_nut.py, nut_600_mu030)",
+ "fe_case": "nut_600_mu030",
+ "fe_key": "719b569211589c03",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 2.017,
+  "peak_gap_mm": 0.0,
+  "element_size_at_peak_mm": 0.283,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -20.27,
+  "peak_value_within_5pct": false,
+  "n_matching_points": 105,
+  "max_rel_diff_pct": 1.52,
+  "p95_rel_diff_pct": 0.41,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.079
+ }
+}

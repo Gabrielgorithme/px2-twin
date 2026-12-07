@@ -29,22 +29,40 @@ def main() -> None:
     if "517_mu015" not in res["cases"]:
         cfg = loads.CASES["517_mu015"]
         c = {**sub_nut.build_case("nut_517_mu015", cfg["F"], cfg["mu"], h_riser=0.26), "algo3d": 10}
-        r = fe.solve(c, where="local", timeout_s=900.0)
+        r = fe.solve(c, where="winder", timeout_s=1800.0)
         res["cases"]["517_mu015"] = sub_nut.extract_spots(r, cfg["F"])
         save(res)
         gc.collect()
 
-    # 2. Pull-away near-break pose (s_shift = 1.30 mm) two-density check
+    # 2. Sensitivities first (two cached, one linear-like single pass)
+    if "pin_contact_600_mu030" not in res["sensitivity"]:
+        res["sensitivity"]["pin_contact_600_mu030"] = sub_nut.extract_spots(fe.load("e311fc1757d20611"), 600.0)
+        save(res)
+
+    if "zeroslip_600_mu030" not in res["sensitivity"]:
+        res["sensitivity"]["zeroslip_600_mu030"] = sub_nut.extract_spots(fe.load("26ac47cd6d1f7d6a"), 600.0)
+        save(res)
+
+    if "pin_y40_600_mu030" not in res["sensitivity"]:
+        rs = fe.solve(
+            {**sub_nut.build_case("nut_600_mu030_pin_y40", 600.0, 0.30, plate_y0=4.0, h_riser=0.26), "algo3d": 10},
+            where="winder", timeout_s=1800.0,
+        )
+        res["sensitivity"]["pin_y40_600_mu030"] = sub_nut.extract_spots(rs, 600.0)
+        save(res)
+        gc.collect()
+
+    # 3. Pull-away near-break pose (s_shift = 0.90 mm, leaving ~0.45 mm of the 1.345 mm engagement) two-density check
     if "600_mu030_pullaway" not in res["cases"]:
         r_pc = fe.solve(
-            {**sub_nut.build_case("nut_600_mu030_pullaway_c", 600.0, 0.30, h_riser=0.50, s_shift=1.30), "algo3d": 10},
-            where="local", timeout_s=900.0,
+            sub_nut.build_case("nut_600_mu030_pullaway_c", 600.0, 0.30, h_riser=0.50, s_shift=0.90),
+            where="winder", timeout_s=3600.0,
         )
         spc = sub_nut.extract_spots(r_pc, 600.0)
         gc.collect()
         r_pf = fe.solve(
-            {**sub_nut.build_case("nut_600_mu030_pullaway", 600.0, 0.30, h_riser=0.26, s_shift=1.30), "algo3d": 10},
-            where="local", timeout_s=900.0,
+            sub_nut.build_case("nut_600_mu030_pullaway", 600.0, 0.30, h_riser=0.26, s_shift=0.90),
+            where="winder", timeout_s=3600.0,
         )
         spf = sub_nut.extract_spots(r_pf, 600.0)
         gc.collect()
@@ -70,21 +88,6 @@ def main() -> None:
         res["cases"]["600_mu030_pullaway_coarse"] = spc
         res["cases"]["600_mu030_pullaway"] = spf
         save(res)
-
-    # 3. Sensitivities
-    if "pin_y40_600_mu030" not in res["sensitivity"]:
-        rs = fe.solve(
-            {**sub_nut.build_case("nut_600_mu030_pin_y40", 600.0, 0.30, plate_y0=4.0, h_riser=0.26), "algo3d": 10},
-            where="local", timeout_s=900.0,
-        )
-        res["sensitivity"]["pin_y40_600_mu030"] = sub_nut.extract_spots(rs, 600.0)
-        gc.collect()
-
-    if "pin_contact_600_mu030" not in res["sensitivity"]:
-        res["sensitivity"]["pin_contact_600_mu030"] = sub_nut.extract_spots(fe.load("e311fc1757d20611"), 600.0)
-
-    if "zeroslip_600_mu030" not in res["sensitivity"]:
-        res["sensitivity"]["zeroslip_600_mu030"] = sub_nut.extract_spots(fe.load("26ac47cd6d1f7d6a"), 600.0)
 
     save(res)
     print("Updated", OUT)

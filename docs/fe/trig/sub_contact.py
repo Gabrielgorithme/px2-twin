@@ -155,13 +155,13 @@ def solve_to_target_N(base_name: str, target_N: float, tilt_mrad: float, mu: flo
                       h_c: float, delta_guess: float) -> dict:
     """Solve once at delta_guess, then calibrate delta_z until |N_fe - target_N| <= 2.5%."""
     c1 = build_case(f"{base_name}_g", tilt_mrad, mu, delta_guess, h_c=h_c)
-    r1 = fe.solve(c1, where="local", timeout_s=300.0)
+    r1 = fe.solve(c1, where="winder", timeout_s=1800.0)
     s1 = summarize(r1, target_N, tilt_mrad, mu)
     if abs(s1["N_ns_fe_N"] - target_N) / target_N <= 0.025:
         return s1
     delta2 = delta_guess * (target_N / max(s1["N_ns_fe_N"], 50.0)) ** 0.85
     c2 = build_case(base_name, tilt_mrad, mu, round(delta2, 5), h_c=h_c)
-    r2 = fe.solve(c2, where="local", timeout_s=300.0)
+    r2 = fe.solve(c2, where="winder", timeout_s=1800.0)
     s2 = summarize(r2, target_N, tilt_mrad, mu)
     if abs(s2["N_ns_fe_N"] - target_N) / target_N <= 0.03:
         return s2
@@ -171,7 +171,7 @@ def solve_to_target_N(base_name: str, target_N: float, tilt_mrad: float, mu: flo
         delta3 = delta2 + (target_N - n2) * (delta2 - delta_guess) / (n2 - n1)
         delta3 = max(0.002, min(0.10, delta3))
         c3 = build_case(f"{base_name}_s", tilt_mrad, mu, round(delta3, 5), h_c=h_c)
-        r3 = fe.solve(c3, where="local", timeout_s=300.0)
+        r3 = fe.solve(c3, where="winder", timeout_s=1800.0)
         return summarize(r3, target_N, tilt_mrad, mu)
     return s2
 
@@ -187,31 +187,48 @@ def main():
             print(f"{tag} h_c={hc}: nodes={len(m.nodes)}, tets={len(m.tets)}")
         return
 
-    res = {"allowable_MPa": 3000.0, "cases": {}}
+    res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"allowable_MPa": 3000.0, "cases": {}}
+    res.setdefault("allowable_MPa", 3000.0)
+    res.setdefault("cases", {})
+
+    def _save():
+        OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
+
     # 1. Two-density convergence check at 600 N mu 0.30, 0 mrad: h_c = 0.065 -> 0.040
-    res["cases"]["600_mu030_0mrad_coarse"] = solve_to_target_N("ct_600_mu030_0_c", 1012.4, 0.0, 0.30, 0.065, 0.017)
-    gc.collect()
-    d_fine = 0.017 * (1012.4 / res["cases"]["600_mu030_0mrad_coarse"]["N_ns_fe_N"]) ** 0.85
-    res["cases"]["600_mu030_0mrad_fine"] = solve_to_target_N("ct_600_mu030_0_f", 1012.4, 0.0, 0.30, 0.040, d_fine)
-    gc.collect()
+    if "600_mu030_0mrad_coarse" not in res["cases"]:
+        res["cases"]["600_mu030_0mrad_coarse"] = solve_to_target_N("ct_600_mu030_0_c", 1012.4, 0.0, 0.30, 0.065, 0.0065)
+        _save()
+        gc.collect()
+    # Calibrated 0-mrad normal compression for 1012.4 N is ~0.0065 mm
+    d_fine = 0.0065 * (1012.4 / res["cases"]["600_mu030_0mrad_coarse"]["N_ns_fe_N"]) ** 0.85
+    if "600_mu030_0mrad_fine" not in res["cases"]:
+        res["cases"]["600_mu030_0mrad_fine"] = solve_to_target_N("ct_600_mu030_0_f", 1012.4, 0.0, 0.30, 0.040, d_fine)
+        _save()
+        gc.collect()
 
     # 2. 600 N mu 0.15, 517 N mu 0.30, 517 N mu 0.15 (0 mrad)
-    res["cases"]["600_mu015_0mrad"] = solve_to_target_N("ct_600_mu015_0", 959.3, 0.0, 0.15, 0.040, d_fine * 0.95)
-    gc.collect()
-    res["cases"]["517_mu030_0mrad"] = solve_to_target_N("ct_517_mu030_0", 872.3, 0.0, 0.30, 0.040, d_fine * 0.88)
-    gc.collect()
-    res["cases"]["517_mu015_0mrad"] = solve_to_target_N("ct_517_mu015_0", 826.6, 0.0, 0.15, 0.040, d_fine * 0.84)
-    gc.collect()
+    for cname, tN, mu, mult in (
+        ("600_mu015_0mrad", 959.3, 0.15, 0.95),
+        ("517_mu030_0mrad", 872.3, 0.30, 0.88),
+        ("517_mu015_0mrad", 826.6, 0.15, 0.84),
+    ):
+        if cname not in res["cases"]:
+            res["cases"][cname] = solve_to_target_N(f"ct_{cname.replace('_0mrad', '_0')}", tN, 0.0, mu, 0.040, d_fine * mult)
+            _save()
+            gc.collect()
 
     # 3. Tilt sensitivity at 600 N mu 0.30: 0.69 mrad (TRIG-HW chain) and 1.3 mrad (TRIG-FIX chain, two-density)
-    res["cases"]["600_mu030_0p69mrad"] = solve_to_target_N("ct_600_mu030_0p69", 1012.4, 0.69, 0.30, 0.035, d_fine * 1.10)
-    gc.collect()
-    res["cases"]["600_mu030_1p3mrad_coarse"] = solve_to_target_N("ct_600_mu030_1p3_c", 1012.4, 1.30, 0.30, 0.060, d_fine * 1.18)
-    gc.collect()
-    res["cases"]["600_mu030_1p3mrad"] = solve_to_target_N("ct_600_mu030_1p3", 1012.4, 1.30, 0.30, 0.035, d_fine * 1.18)
-    gc.collect()
-    res["cases"]["517_mu030_1p3mrad"] = solve_to_target_N("ct_517_mu030_1p3", 872.3, 1.30, 0.30, 0.035, d_fine * 1.05)
-    gc.collect()
+    for cname, tN, tilt, hc, mult in (
+        ("600_mu030_0p69mrad", 1012.4, 0.69, 0.035, 1.10),
+        ("600_mu030_1p3mrad_coarse", 1012.4, 1.30, 0.060, 1.18),
+        ("600_mu030_1p3mrad", 1012.4, 1.30, 0.035, 1.18),
+        ("517_mu030_1p3mrad", 872.3, 1.30, 0.035, 1.05),
+    ):
+        if cname not in res["cases"]:
+            tag = cname.replace("mrad", "").replace("_coarse", "_c")
+            res["cases"][cname] = solve_to_target_N(f"ct_{tag}", tN, tilt, 0.30, hc, d_fine * mult)
+            _save()
+            gc.collect()
 
     p_c = res["cases"]["600_mu030_0mrad_coarse"]["peak_cpress_mid_MPa"]
     p_f = res["cases"]["600_mu030_0mrad_fine"]["peak_cpress_mid_MPa"]
