@@ -51,6 +51,7 @@
    -7.5,
    12.098
   ],
+  "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
  },
  "part_max": {
@@ -70,6 +71,7 @@
  "check": {
   "nearest_vertex_to_fe_peak_mm": 0.81,
   "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0,
   "element_size_at_peak_mm": 0.153,
   "peak_within_one_element": true,
   "peak_value_diff_pct": -2.55,

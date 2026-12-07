@@ -510,6 +510,7 @@ def _clamp_regions(r) -> dict:
         "blind_end_pin_corner": (nb == 0) & (Xl[:, 2] > -9.6) & (Xl[:, 2] < -8.4) & (rp > 2.8) & (rp < 4.2),
         "tab_and_wall_root": (nb == 0) & (Xl[:, 2] <= -9.0) & (rp > 3.6),
         "end_wall_and_corners": (nb == 0) & (Xl[:, 0] < 4.0) & (Xl[:, 2] < 14.8),
+        "slot_end_wall_pure": (nb == 0) & (Xl[:, 0] < 4.0) & (Xl[:, 1] > -3.5) & (Xl[:, 2] > -12.5) & (Xl[:, 2] < 14.8),
     }
     out = {"max_disp_clamp_mm": round(float(disp_0.max()), 4)}
     for k, m in regs.items():

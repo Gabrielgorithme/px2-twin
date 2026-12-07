@@ -9,7 +9,7 @@
  "vertices_sha256": "8f969c950fe3284b7c220060fa8d32de6412ea67934d32ef6f00a8b6dc9c304c",
  "load_case": "shot_peak_154gr_E40_c_assembly",
  "case_group": "shot_peak",
- "load_applied": "clamp_N 1985.0 N total (992.5 N per clamp) at brace 154 gr E40 (c), with ExtLimbClamp M3 bolt ties, 6x25 steel pin contact, and assumed compression-wall LimbSeat (z_loc 2..14.5 mm)",
+ "load_applied": "clamp_N 1985.0 N total (992.5 N per clamp) at brace 154 gr E40 (c), self-equilibrating 3-body assembly: 6X25 steel pin contact + bolted ExtLimbClamp (two M3 ties) + split-face contact (100 % load through pin)",
  "allowable_MPa": 503.0,
  "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
  "units": {
@@ -22,29 +22,37 @@
  },
  "dtype": "float16 little-endian, one per vertex",
  "scales_linearly": false,
- "scaling_note": "Nonlinear 3-body surface-to-surface contact (pin bores + compression limb seat): valid at 1985.0 N reference clamp load only.",
+ "scaling_note": "Nonlinear 3-body surface-to-surface contact (pin bores + split face): valid at 1985.0 N reference clamp load only.",
  "scaling": {
   "mode": "none",
-  "note": "Nonlinear 3-body surface-to-surface contact (pin bores + compression limb seat): valid at 1985.0 N reference clamp load only.",
+  "note": "Nonlinear 3-body surface-to-surface contact (pin bores + split face): valid at 1985.0 N reference clamp load only.",
   "ref_load_N": 1985.0,
   "channel": "clamp_N"
  },
  "not_converged": [
   {
+   "where": "blind-end pin bore corner (z_loc = -9.1 mm)",
    "at_B": [
-    -67.63,
-    -83.2,
-    35.82
+    -67.39,
+    -83.0,
+    35.8
    ],
    "radius_mm": 1.8,
-   "reason": "sharp 90 deg blind-end pin bore corner (372.0 -> 453.3 -> 753.1 MPa from h 0.25 -> 0.14 -> 0.10 mm): singular CAD corner, masked #ff00ff and excluded from finite margins",
+   "values_MPa": [
+    628.46,
+    739.33,
+    818.27
+   ],
+   "note": "sharp 90 deg CAD corner (628.5 -> 739.3 -> 818.3 MPa from h 0.25 -> 0.14 -> 0.09 mm): singular, masked #ff00ff and excluded from finite margins",
    "vertices": [
     766,
+    768,
     769,
     770,
     771,
     772,
     775,
+    777,
     778,
     779,
     780,
@@ -54,47 +62,51 @@
   }
  ],
  "governing_peak": {
-  "fe_vm_MPa": 89.23,
+  "fe_vm_MPa": 184.61,
   "fe_at_B": [
-   -71.052,
-   -83.429,
-   37.879
+   -69.386,
+   -83.265,
+   37.912
   ],
-  "twin_vm_MPa": 22.04,
-  "twin_u": 0.0438,
+  "twin_vm_MPa": 184.57,
+  "twin_u": 0.3669,
   "twin_at_B": [
-   -68.656,
-   -85.043,
-   35.917
+   -69.385,
+   -83.275,
+   37.915
   ],
-  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
+  "sampling": "surface_point",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it",
+  "nearest_vertex_vm_MPa": 309.27,
+  "nearest_vertex_dist_mm": 2.556
  },
  "part_max": {
-  "vm_MPa": 261.32,
+  "vm_MPa": 332.79,
   "at_B": [
-   -67.883,
-   -83.81,
-   35.917
+   -62.253,
+   -83.903,
+   27.917
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "FE-BOW LimbClamp assembly contact FE (docs/fe/crosscheck/fe_bow.py, febow_clamp_assembly_e40; rigid baseline afa9a742aabc38ac)",
+ "source_study": "FE-BOW LimbClamp 3-body assembly contact FE (docs/fe/crosscheck/fe_bow.py, febow_clamp_assembly_e40; rigid baseline 4332e028aa28a700)",
  "fe_case": "febow_clamp_assembly_e40",
- "fe_key": "80431cb7ca521cf7",
+ "fe_key": "7d844d7b306c3121",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 3.491,
-  "peak_gap_mm": 0.0,
-  "element_size_at_peak_mm": 0.222,
+  "nearest_vertex_to_fe_peak_mm": 2.556,
+  "peak_gap_mm": 0.01,
+  "peak_surface_dist_mm": 0.0103,
+  "element_size_at_peak_mm": 0.24,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": -75.3,
-  "peak_value_within_5pct": false,
-  "n_matching_points": 76,
-  "n_surface_points": 1241,
-  "max_rel_diff_pct": 13.55,
-  "p95_rel_diff_pct": 2.35,
+  "peak_value_diff_pct": -0.02,
+  "peak_value_within_5pct": true,
+  "n_matching_points": 77,
+  "n_surface_points": 1424,
+  "max_rel_diff_pct": 0.0,
+  "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.264
+  "max_vertex_to_fe_mm": 0.092
  }
 }

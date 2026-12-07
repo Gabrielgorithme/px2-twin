@@ -39,21 +39,22 @@
    12.747,
    17.859
   ],
-  "twin_vm_MPa": 408.43,
-  "twin_u": 0.812,
+  "twin_vm_MPa": 405.3,
+  "twin_u": 0.8058,
   "twin_at_B": [
-   -218.764,
-   11.643,
-   17.574
+   -218.759,
+   11.65,
+   17.952
   ],
+  "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 408.43,
+  "vm_MPa": 405.3,
   "at_B": [
-   -218.764,
-   11.643,
-   17.574
+   -218.759,
+   11.65,
+   17.952
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -64,17 +65,18 @@
  "label": "simulated",
  "check": {
   "nearest_vertex_to_fe_peak_mm": 0.623,
-  "peak_gap_mm": 1.16,
+  "peak_gap_mm": 1.132,
+  "peak_surface_dist_mm": 0.049,
   "element_size_at_peak_mm": 0.154,
   "peak_within_one_element": false,
-  "peak_value_diff_pct": -6.32,
+  "peak_value_diff_pct": -7.04,
   "peak_value_within_5pct": false,
   "n_matching_points": 37,
-  "n_surface_points": 2014,
+  "n_surface_points": 1988,
   "max_rel_diff_pct": 0.02,
   "p95_rel_diff_pct": 0.02,
   "median_vertex_to_fe_mm": 0.0001,
-  "max_vertex_to_fe_mm": 7.72,
+  "max_vertex_to_fe_mm": 7.552,
   "cad_glb_mismatch": true,
   "cad_glb_mismatch_note": "px2_2026-12-04/px2.glb Tensioner#1 predates TENS-ROOT2/CAD-A3 (wing R9.45 around leg L and closed S-root); central plate aligns (median 0.073 mm) while wings differ (max 8.35 mm)."
  }

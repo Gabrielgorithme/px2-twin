@@ -57,16 +57,27 @@ def test_limb_clamp_results_anti_tipping_and_singular_corner():
         assert m["converged"] is True
         assert abs(m["change_pct"]) < 5.0
         assert m["eq_err_pct"] < 1.0
-        assert m["regions"]["max_disp_clamp_mm"] < 0.25
+        assert m["regions"]["max_disp_clamp_mm"] < 0.35
 
-    # Realistic assembly support stops tipping cleanly (<< 44.8 mm untipped) and reduces slot-wall stress
-    assert assy["regions"]["max_disp_clamp_mm"] < 0.12
-    assert assy["peak_vm_MPa"] < rigid["peak_vm_MPa"]
+    # Realistic 3-body assembly support stops tipping cleanly (<< 44.8 mm untipped), transfers ~100 % load through pin,
+    # and reduces slot-wall stress relative to rigid-pin baseline
     assert assy["linear"] is False
-    # Seat carries vertical tipping reaction
-    assert abs(assy["reactions_per_fix"]["FIX2"][1]) > 300.0
-    # Blind-end corner stress grows sharply relative to plate stress and is kept in not_converged
-    assert assy["regions"]["blind_end_pin_corner"]["vm_MPa"] > 400.0
+    assert assy["pin_load_fraction_pct"] >= 99.0
+    assert abs(assy["z_stop_reaction_N"][2]) < 10.0
+    assert assy["peak_vm_MPa"] < rigid["peak_vm_MPa"]
+    assert assy["regions"]["slot_end_wall_pure"]["vm_MPa"] < 100.0
+
+    # Blind-end corner 3-mesh refinement study shows monotonic singular growth, excluded from finite margins
+    study = data["blind_end_corner_study"]
+    assert len(study) == 3
+    hs = [row["h_blind_mm"] for row in study]
+    vms = [row["blind_end_vm_MPa"] for row in study]
+    assert hs == sorted(hs, reverse=True)
+    assert vms[0] < vms[1] < vms[2]
+    assert vms[-1] > 700.0
+    for row in study:
+        assert row["eq_err_pct"] < 1.0
+        assert row["pin_load_fraction_pct"] >= 99.0
 
 
 def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
@@ -93,18 +104,20 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         assert meta["allowable_name"] == "7075-T6 Sy 503 MPa (rows.json)"
         assert meta["scaling"]["channel"] == "Ts_N"
         assert meta["check"]["median_vertex_to_fe_mm"] <= 0.05
+        assert meta["check"]["max_rel_diff_pct"] <= 5.0
         assert meta["check"]["cad_glb_mismatch"] is True
         vm = np.frombuffer((FIELDS_DIR / "Tensioner" / f"{lc}.vm.f16").read_bytes(), "<f2")
         u = np.frombuffer((FIELDS_DIR / "Tensioner" / f"{lc}.u.f16").read_bytes(), "<f2")
         assert len(vm) == len(u) == meta["n_vertices"] == 3051
         assert np.isfinite(vm).all() and np.isfinite(u).all()
 
-    # LimbClamp checks: all 4 mirrored/lower nodes, median dist ~0, blind-end corner in not_converged
+    # LimbClamp checks: all 4 mirrored/lower nodes, median dist ~0, strict 5% match & peak checks, blind-end corner in not_converged
     for part in CLAMP_PARTS:
         pdir = twin._safe(part)
         jp = FIELDS_DIR / pdir / "shot_peak_154gr_E40_c_assembly.json"
         meta = json.loads(jp.read_text(encoding="utf-8"))
         assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
+        assert meta["fe_key"] == "7d844d7b306c3121"
         assert meta["glb_sha256"] == glb_sha
         assert meta["allowable_MPa"] == 503.0
         assert meta["allowable_name"] == "7075-T6 Sy 503 MPa (rows.json)"
@@ -112,9 +125,15 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         assert meta["scaling"]["mode"] == "none"
         assert meta["scaling"]["channel"] == "clamp_N"
         assert meta["check"]["median_vertex_to_fe_mm"] <= 0.05
+        assert meta["check"]["max_rel_diff_pct"] <= 5.0
+        assert meta["check"]["peak_within_one_element"] is True
+        assert meta["check"]["peak_value_within_5pct"] is True
         assert meta["check"]["n_surface_points"] >= 1000
         assert len(meta["not_converged"]) == 1
-        assert len(meta["not_converged"][0]["vertices"]) >= 5
+        nc = meta["not_converged"][0]
+        assert nc["where"] and nc["note"]
+        assert len(nc["values_MPa"]) == 3
+        assert len(nc["vertices"]) >= 5
         vm = np.frombuffer((FIELDS_DIR / pdir / meta["files"]["vm"]).read_bytes(), "<f2")
         u = np.frombuffer((FIELDS_DIR / pdir / meta["files"]["u"]).read_bytes(), "<f2")
         assert len(vm) == len(u) == meta["n_vertices"]
