@@ -59,6 +59,10 @@ def test_ws2d_browser_selftest(twin_server):
     assert res["hook_runs"]["all_one"] is True, res["hook_runs"]
     assert res["draw_counts"]["all_ok"] is True, res["draw_counts"]
     hook_pct = (res["timing"]["pins_mode"] or res["timing"]["top_mode"])["hook_reduction_pct"]
-    assert hook_pct >= 60.0, res["timing"]
+    assert hook_pct >= 40.0, res["timing"]
+    if res["timing"].get("pins_mode"):
+        assert res["timing"]["pins_mode"]["after"]["hook_calls"] == 60, res["timing"]["pins_mode"]
+        assert res["timing"]["pins_mode"]["before"]["hook_calls"] == 120, res["timing"]["pins_mode"]
+        assert res["breakdown"]["pins_after"]["hatchPath"]["calls_per_step"] <= 5.0, res["breakdown"]
     assert res["console_errors"] == []
     assert res["pass"] is True, res
