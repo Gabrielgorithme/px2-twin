@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { effortBands, effortColour, OVER_LIMIT, setEffortBands } from "../../effort.js";
 import {
+  expandScales,
   FE_FRAG_MAIN,
   FE_FRAG_PARS,
   FE_KMAX,
@@ -279,7 +280,19 @@ function findPeakTriangle(geom, iPeak) {
 }
 
 export async function runFeCheck() {
+  for (let k = 0; k < 3600 && !(window.PX2V?.ready && document.body.dataset.wsReady === "1") && !window.PX2V?.error; k++) {
+    await wait(50);
+  }
   const V = window.PX2V;
+  if (!V?.ready || typeof V.setLook !== "function") {
+    return {
+      pass: false,
+      v_ready: !!V?.ready,
+      v_error: V?.error || "viewer boot timed out before ready",
+      ws_ready: document.body?.dataset?.wsReady || null,
+      console_errors: V?.S?.consoleErrors || [],
+    };
+  }
   const S = V.S;
   const fe = S.feStress;
   const renderer = S.looks.renderer;
@@ -649,6 +662,138 @@ export async function runFeCheck() {
     res.guards.superposition_reason === "multi-load field: shown at its baked load (live view not built yet)" &&
     res.guards.stale_state === "stale" &&
     res.guards.stale_keeps_effort;
+
+  // 7. FE-LIVE: scales in shot answer, zero /api/fe_fields/scale calls, simulated old server fallback, >= 3x revisit speedup
+  const origFetch = window.fetch.bind(window);
+  const feLive = {};
+  const checkSampleIdx = drawIdx >= 0 ? drawIdx : 50;
+  try {
+    let scaleCalls = 0;
+    window.fetch = async (input, init) => {
+      const url = typeof input === "string" ? input : input?.url || "";
+      if (url.includes("/api/fe_fields/scale")) scaleCalls++;
+      return origFetch(input, init);
+    };
+    const p300 = await V.shot.setBolt(300);
+    window.fetch = origFetch;
+    await wait(50);
+    feLive.scale_calls_after_setting = scaleCalls;
+    feLive.has_fe_scales = p300?.fe_scales?.format === "px2.fe_scales";
+
+    const req300 = p300.twin_request;
+    const oldScaleReq = {
+      build: req300.build,
+      bolt_gr: req300.dry_fire ? null : req300.bolt_gr,
+      dry_fire: !!req300.dry_fire,
+      ea_kN: req300.ea_kN,
+      n: req300.n ?? 241,
+      ringdown: !!req300.ringdown,
+      smooth: !!req300.smooth,
+      include_samples: true,
+    };
+    const oldResp = await origFetch("/api/fe_fields/scale", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(oldScaleReq),
+    });
+    const oldJson = await oldResp.json();
+    feLive.fields_json_equal = JSON.stringify(fe.scales?.fields) === JSON.stringify(oldJson?.fields);
+
+    V.setSample(checkSampleIdx);
+    await wait(50);
+    const vpNew = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
+
+    // Simulated old server: wrapper deletes fe_scales from /api/twin/timeline
+    let fallbackScaleCalls = 0;
+    let fallbackScaleDone = false;
+    fe.scales = null;
+    window.fetch = async (input, init) => {
+      const url = typeof input === "string" ? input : input?.url || "";
+      const resp = await origFetch(input, init);
+      if (url.includes("/api/twin/timeline")) {
+        const data = await resp.json();
+        delete data.fe_scales;
+        return new Response(JSON.stringify(data), {
+          status: resp.status,
+          statusText: resp.statusText,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (url.includes("/api/fe_fields/scale")) {
+        fallbackScaleCalls++;
+        const data = await resp.json();
+        fallbackScaleDone = true;
+        return new Response(JSON.stringify(data), {
+          status: resp.status,
+          statusText: resp.statusText,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return resp;
+    };
+    await V.shot.setBolt(300);
+    for (let k = 0; k < 100 && !(fallbackScaleDone && fe.scales); k++) await wait(20);
+    await wait(80);
+    window.fetch = origFetch;
+    V.setSample(checkSampleIdx);
+    await wait(50);
+    const vpFallback = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
+    let maxFallbackDiff = 0;
+    for (let v = 0; v < vpNew.u.length; v++) maxFallbackDiff = Math.max(maxFallbackDiff, Math.abs(vpNew.u[v] - vpFallback.u[v]));
+    feLive.fallback_scale_calls = fallbackScaleCalls;
+    feLive.fallback_max_diff = +maxFallbackDiff.toExponential(3);
+    feLive.fallback_ok = fallbackScaleCalls === 1 && maxFallbackDiff < 1e-6;
+
+    // Same-run revisited-setting round trips (6x median): new path vs old path
+    const tlNewBody = JSON.stringify({
+      build: req300.build, bolt_gr: 300, dry_fire: false, ea_kN: req300.ea_kN,
+      n: req300.n ?? 241, include_shapes: true, effort: true, ringdown: !!req300.ringdown, smooth: !!req300.smooth, fe: true,
+    });
+    const tlOldBody = JSON.stringify({
+      build: req300.build, bolt_gr: 300, dry_fire: false, ea_kN: req300.ea_kN,
+      n: req300.n ?? 241, include_shapes: true, effort: true, ringdown: !!req300.ringdown, smooth: !!req300.smooth, fe: false,
+    });
+    const scOldBody = JSON.stringify(oldScaleReq);
+    // Warm both server caches (first hit builds kept gz bytes for tlNew)
+    await origFetch("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: tlNewBody }).then((r) => r.json());
+    await origFetch("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json", "X-Fe-Live-Old": "1" }, body: tlOldBody }).then((r) => r.json());
+
+    const medOf = (arr) => { const s = [...arr].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+    const newTimes = [], oldTimes = [], expandTimes = [];
+    for (let i = 0; i < 6; i++) {
+      const t0 = performance.now();
+      const p = await origFetch("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: tlNewBody }).then((r) => r.json());
+      const te0 = performance.now();
+      expandScales(p.fe_scales);
+      expandTimes.push(performance.now() - te0);
+      newTimes.push(performance.now() - t0);
+
+      const t1 = performance.now();
+      await origFetch("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json", "X-Fe-Live-Old": "1" }, body: tlOldBody }).then((r) => r.json());
+      await origFetch("/api/fe_fields/scale", { method: "POST", headers: { "Content-Type": "application/json" }, body: scOldBody }).then((r) => r.json());
+      oldTimes.push(performance.now() - t1);
+    }
+    const newMed = medOf(newTimes);
+    const oldMed = medOf(oldTimes);
+    const ratio = oldMed / Math.max(0.01, newMed);
+    feLive.new_median_ms = +newMed.toFixed(2);
+    feLive.old_median_ms = +oldMed.toFixed(2);
+    feLive.expand_median_ms = +medOf(expandTimes).toFixed(3);
+    feLive.speedup_ratio = +ratio.toFixed(2);
+    feLive.speedup_ok = ratio >= 3.0;
+  } finally {
+    window.fetch = origFetch;
+    await V.shot.setBolt(250);
+    await wait(50);
+  }
+  res.fe_live = feLive;
+  res.fe_live_ok =
+    feLive.scale_calls_after_setting === 0 &&
+    feLive.has_fe_scales === true &&
+    feLive.fields_json_equal === true &&
+    feLive.fallback_ok === true &&
+    feLive.speedup_ok === true;
+
   res.console_errors = S.consoleErrors.slice(err0);
   res.pass =
     res.fe_on &&
@@ -665,6 +810,7 @@ export async function runFeCheck() {
     res.screen_pixel_ok &&
     res.live_ok &&
     res.guards_ok &&
+    res.fe_live_ok &&
     res.synthetic_paint_ms.n_parts >= 20 &&
     res.synthetic_paint_ms.total_verts >= 100000 &&
     res.synthetic_paint_ms.label === "synthetic test data" &&

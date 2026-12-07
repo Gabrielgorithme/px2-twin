@@ -70,6 +70,14 @@ Additive fields on top of v1.0 (`part`, `mesh_set`, `glb_sha256`, `n_vertices`, 
   - `{"mode": "none", "note": "nonlinear contact/plastic — baked at ref load"}` (enforced automatically whenever `result["linear"]` is false).
 - Staleness: if `glb_sha256` does not match the active `px2.glb`, the API marks `stale: true` and the viewer refuses to paint it onto the mesh.
 
+### Live scale transport (`fe_scales`) and field file caching (`?k=`) (FE-LIVE)
+- **Where `fe_scales` travels:** `POST /api/twin/timeline` accepts `fe: bool = False` (sent `true` by the 3D viewer's `loadTwinTimeline`). When `fe` is `true`, the server evaluates `compact_scales(compute_fe_scales(parsed, build=build))` once per `(request_key, fields_signature)` from the same parsed answer as `effort`, caches it in memory (dropping it whenever `fields_signature` changes on `.json` add/remove/rewrite or mesh-set change, cached for 1 s), and splices it into the shot answer as `"fe_scales"`. On memory/disk cache hits with `Accept-Encoding: gzip`, `TwinService.timeline_gz` serves pre-compressed gzip level-6 bytes (`self._gz`) directly without re-compressing.
+- **Format (`px2.fe_scales` v1.0):** lossless column-oriented transpose of `compute_fe_scales` (`POST /api/fe_fields/scale` also returns this form when `compact: true`):
+  - `{"format": "px2.fe_scales", "version": "1.0", "mesh_set": ..., "glb_sha256": ..., "n_samples": int, "fields": {<fid>: {"peak": {...}, "samples_t": {"n": int, "keys": [...], "const": {...}, "cols": {...}, "dict": {...}}}}}`.
+  - Constant columns go in `"const"`, string columns are dictionary-indexed into `"dict"` + `"cols"`, and absent keys use the `"\u0000missing"` sentinel so `None` vs missing key and key order survive round-tripping through `expandScales` / `expand_scales`.
+  - If an older server omits `fe_scales`, `FEStressView.loadScales(req, block)` falls back to `POST /api/fe_fields/scale`.
+- **Immutable field file URLs (`?k=`):** `discover_fe_fields` (`GET /api/fe_fields`) appends `?k=<size_hex>-<mtime_ns_hex>` (file size and `mtime_ns` in hex) to each listed `meta`, `vm`, and `u` URL under `/api/fe_fields/{path}`. When `?k=` is present, `GET /api/fe_fields/{path}` responds with `Cache-Control: public, max-age=31536000, immutable`; requests without `k` omit `Cache-Control`. Rewritten files automatically receive a new `?k=` URL.
+
 ## Defaults, settings and what to report
 - Mesh: h = diagonal/25 unless given; `refine=[{"at", "r", "h"}]` local sizes; `fields=["gmsh MathEval expr"]`.
   **Two-density check built in** (`converge=True`): after the first solve it refines a ball at the peak (h/4 there,

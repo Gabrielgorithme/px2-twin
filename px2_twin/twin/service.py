@@ -29,6 +29,7 @@ from typing import Any
 
 from px2_twin.twin.build import (CACHE_DIR, _v, build_design, cache_key, cam_mass_overrides, cam_polylines, list_builds, nock_kink,
                                  load_definition, run_build)
+from px2_twin.twin.fe_fields import gz_hit_body
 
 SERVICE_VERSION = "1.0.0"  # TWIN-6 (TWIN-8 adds the opt-in effort block; the answer without it is unchanged)
 DEFAULT_BUILD = "p2_pick"
@@ -103,6 +104,10 @@ class TwinService:
         self._threads: dict[str, threading.Thread] = {}
         self._answers: dict[str, str] = {}  # request key -> answer JSON without the "cache" field
         self._efforts: dict[str, str] = {}  # request key -> effort block JSON (TWIN-8)
+        self._fe_scales: dict[str, str] = {}  # request key -> compact FE scale block JSON, for self._fe_sig
+        self._fe_sig: str | None = None       # the field-set signature those blocks belong to
+        self._gz: dict[tuple, bytes] = {}     # (request key, effort, fe signature or None) -> gz_hit_body
+        self._just_computed: dict[int, tuple[str, float]] = {}  # thread id -> (key, t0) from timeline_gz
 
     # ---- builds ---------------------------------------------------------
 
@@ -368,14 +373,10 @@ class TwinService:
             req["smooth"] = SMOOTH_VERSION
         return hashlib.sha256(json.dumps(req, sort_keys=True).encode("utf-8")).hexdigest()[:32]
 
-    def timeline(self, build: str = DEFAULT_BUILD, bolt_gr: float | None = None, dry_fire: bool = False,
-                 ea_kN: float | None = None, n: int | None = 241, include_shapes: bool = True,
-                 effort: bool = False, ringdown: bool = False, smooth: bool = False) -> str:
-        """The answer as a JSON string. Raises NotReady while the build warms, ValueError on a bad request.
-
-        ``effort`` (TWIN-8, default off = TWIN-6's answer unchanged): add the ``effort`` block of
-        ``px2_twin.twin.effort_timeline`` (per-sample effort of every part, rows, peaks, no-model list), computed from
-        this answer's own samples and point results and cached in memory with it."""
+    def _timeline_body(self, build: str = DEFAULT_BUILD, bolt_gr: float | None = None, dry_fire: bool = False,
+                       ea_kN: float | None = None, n: int | None = 241, include_shapes: bool = True,
+                       effort: bool = False, ringdown: bool = False, smooth: bool = False,
+                       fe: bool = False) -> tuple[str, str, str, tuple[str, bool, str | None], float]:
         t0 = time.perf_counter()
         if build not in list_builds():
             raise FileNotFoundError(f"unknown build {build!r}; known: {list_builds()}")
@@ -406,16 +407,73 @@ class TwinService:
                         tmp.write_text(body, encoding="utf-8", newline="\n")
                         tmp.replace(path)
                     status = "computed"
+        parsed = None
+        eff = fs = sig = None
+        if fe:
+            from px2_twin.twin.fe_fields import (FE_FIELDS_DIR, active_mesh_info, compact_scales,
+                                                 compute_fe_scales, fields_signature)
+
+            sig = fields_signature(FE_FIELDS_DIR, active_mesh_info(build=build)["glb_sha256"])
+            if sig != self._fe_sig:
+                self._fe_scales.clear()
+                self._gz = {k: v for k, v in self._gz.items() if k[2] is None}
+                self._fe_sig = sig
+            fs = self._fe_scales.get(key)
+            if fs is None:
+                parsed = json.loads(body)
+                fs = json.dumps(compact_scales(compute_fe_scales(parsed, build=build)),
+                                separators=(",", ":"), allow_nan=False)
+                self._fe_scales[key] = fs
         if effort:
             eff = self._efforts.get(key)
             if eff is None:
                 from px2_twin.twin.effort_timeline import effort_block
 
-                eff = json.dumps(effort_block(json.loads(body)), separators=(",", ":"), allow_nan=False)
+                parsed = parsed if parsed is not None else json.loads(body)
+                eff = json.dumps(effort_block(parsed), separators=(",", ":"), allow_nan=False)
                 self._efforts[key] = eff
             body = body[:-1] + ',"effort":' + eff + "}"
+        if fe:
+            body = body[:-1] + ',"fe_scales":' + fs + "}"
+        return body, status, key, (key, effort, sig), t0
+
+    def timeline(self, build: str = DEFAULT_BUILD, bolt_gr: float | None = None, dry_fire: bool = False,
+                 ea_kN: float | None = None, n: int | None = 241, include_shapes: bool = True,
+                 effort: bool = False, ringdown: bool = False, smooth: bool = False,
+                 fe: bool = False) -> str:
+        """The answer as a JSON string. Raises NotReady while the build warms, ValueError on a bad request.
+
+        ``effort`` (TWIN-8, default off = TWIN-6's answer unchanged): add the ``effort`` block of
+        ``px2_twin.twin.effort_timeline`` (per-sample effort of every part, rows, peaks, no-model list), computed from
+        this answer's own samples and point results and cached in memory with it."""
+        body, status, key, _gk, t0 = self._timeline_body(
+            build=build, bolt_gr=bolt_gr, dry_fire=dry_fire, ea_kN=ea_kN, n=n,
+            include_shapes=include_shapes, effort=effort, ringdown=ringdown, smooth=smooth, fe=fe,
+        )
+        prev = self._just_computed.pop(threading.get_ident(), None)
+        if prev is not None and prev[0] == key and status == "hit (memory)":
+            status, t0 = "computed", prev[1]
         cache = {"status": status, "seconds": round(time.perf_counter() - t0, 3), "key": key}
         return body[:-1] + ',"cache":' + json.dumps(cache) + "}"
+
+    def timeline_gz(self, build: str = DEFAULT_BUILD, bolt_gr: float | None = None, dry_fire: bool = False,
+                    ea_kN: float | None = None, n: int | None = 241, include_shapes: bool = True,
+                    effort: bool = False, ringdown: bool = False, smooth: bool = False,
+                    fe: bool = False) -> bytes | None:
+        """Kept gzip bytes for a memory or disk hit, or None on the request that computed the answer."""
+        body, status, key, gk, t0 = self._timeline_body(
+            build=build, bolt_gr=bolt_gr, dry_fire=dry_fire, ea_kN=ea_kN, n=n,
+            include_shapes=include_shapes, effort=effort, ringdown=ringdown, smooth=smooth, fe=fe,
+        )
+        tid = threading.get_ident()
+        if not status.startswith("hit"):
+            self._just_computed[tid] = (key, t0)
+            return None
+        self._just_computed.pop(tid, None)
+        gz = self._gz.get(gk)
+        if gz is None:
+            gz = self._gz[gk] = gz_hit_body(body, key)
+        return gz
 
     def _compute(self, b: _Build, bolt_gr: float | None, ea_kN: float, n: int | None, include_shapes: bool,
                  ringdown: bool = False, smooth: bool = False) -> str:

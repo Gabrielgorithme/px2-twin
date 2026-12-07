@@ -207,6 +207,32 @@ export function uToLinearRGB(u, out, idx, bands = 0) {
   out[idx + 2] = SRGB_TO_LIN[b];
 }
 
+const MISSING = "\u0000missing";
+
+export function expandRows(t) {
+  const rows = new Array(t.n);
+  for (let i = 0; i < t.n; i++) {
+    const row = {};
+    for (const k of t.keys) {
+      let v;
+      if (Object.prototype.hasOwnProperty.call(t.const, k)) v = t.const[k];
+      else {
+        v = t.cols[k][i];
+        if (t.dict[k]) v = t.dict[k][v];
+      }
+      if (v !== MISSING) row[k] = v;
+    }
+    rows[i] = row;
+  }
+  return rows;
+}
+
+export function expandScales(block) {
+  const fields = {};
+  for (const [id, e] of Object.entries(block.fields)) fields[id] = { peak: e.peak, samples: expandRows(e.samples_t) };
+  return { mesh_set: block.mesh_set, glb_sha256: block.glb_sha256, n_samples: block.n_samples, fields };
+}
+
 export class FEStressView {
   constructor({ onReady = () => {} } = {}) {
     this.onReady = onReady;
@@ -303,7 +329,13 @@ export class FEStressView {
     return rec;
   }
 
-  async loadScales(req = {}) {
+  async loadScales(req = {}, block = null) {
+    if (block && block.format === "px2.fe_scales") {
+      this.scaleReqKey = null;
+      this.scales = expandScales(block);
+      this.onReady();
+      return this.scales;
+    }
     if (!req?.build) return null;
     const body = {
       build: req.build,
