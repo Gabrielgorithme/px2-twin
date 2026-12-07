@@ -1,0 +1,376 @@
+{
+ "pack": "2026-12-07_p2",
+ "twin_build": "p2_pick (str03_pick_camD_30x5 + p2_pick_latch_spec)",
+ "counts": {
+  "match": 20,
+  "explained": 2,
+  "drift": 6
+ },
+ "rows": [
+  {
+   "field": "limbs_strings.limb_width_mm",
+   "status": "match",
+   "twin": 30.0,
+   "cad": 30.0,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "25mm Limb-1 Sketch3 (D2 + 2*D1)",
+   "note": ""
+  },
+  {
+   "field": "limbs_strings.limb_thickness_mm",
+   "status": "match",
+   "twin": 5.0,
+   "cad": 5.0,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "25mm Limb-1 Sketch3 (2*D1)",
+   "note": ""
+  },
+  {
+   "field": "limbs_strings.E_GPa",
+   "status": "explained",
+   "twin": 35.0,
+   "cad": 40.0,
+   "delta": -5.0,
+   "unit": "GPa",
+   "source": "25mm Limb material card (PX2 Materials.sldmat)",
+   "note": "Gabriel assumed 35 GPa vs SW card 40 GPa (pending physical limb E test)"
+  },
+  {
+   "field": "limbs_strings.secondary_post_B (+y)",
+   "status": "drift",
+   "twin": [
+    -188.187,
+    27.677
+   ],
+   "cad": [
+    -190.4962,
+    38.4992
+   ],
+   "delta": [
+    2.3092,
+    -10.8222
+   ],
+   "unit": "mm",
+   "source": "CableKnob-1 post axis",
+   "note": "CAD-A3 moved CableKnobs to TENS-OPT (b); twin p2_pick/str03 still holds pre-CAD-A3 anchor (-188.187, 27.677)"
+  },
+  {
+   "field": "derived:secondary_post_neg_B (-y)",
+   "status": "drift",
+   "twin": [
+    -190.4962,
+    -38.4992
+   ],
+   "cad": [
+    -190.4962,
+    -38.5992
+   ],
+   "delta": [
+    0.0,
+    0.1
+   ],
+   "unit": "mm",
+   "source": "CableKnob-1 vs CableKnob-2 post axes",
+   "note": "Pre-existing HandleMiddle 21.1 vs 21.0 mm (-0.05 mm offset -> -0.100 mm y asymmetry on CableKnob-2)"
+  },
+  {
+   "field": "carriage.zR",
+   "status": "match",
+   "twin": 6.0,
+   "cad": 6.0,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "MidPlateV2 rear slot z planes (2.9..9.1)",
+   "note": ""
+  },
+  {
+   "field": "carriage.zF",
+   "status": "match",
+   "twin": 17.0,
+   "cad": 17.0,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "MidPlateV2 front slot z planes (14.9..19.1)",
+   "note": ""
+  },
+  {
+   "field": "carriage.dx",
+   "status": "match",
+   "twin": 20.0,
+   "cad": 20.0,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "5x33 Dowel-2 to 3x33 Dowel-1 pitch",
+   "note": ""
+  },
+  {
+   "field": "carriage.rear_stop_x_B",
+   "status": "match",
+   "twin": -183.52,
+   "cad": -183.5197,
+   "delta": -0.0003,
+   "unit": "mm",
+   "source": "PinPaths-SliderBody_SlotMaster rear line p0_x",
+   "note": ""
+  },
+  {
+   "field": "carriage.closer_rod_C",
+   "status": "match",
+   "twin": [
+    5.32,
+    11.0
+   ],
+   "cad": [
+    5.3225,
+    11.0
+   ],
+   "delta": [
+    -0.0025,
+    0.0
+   ],
+   "unit": "mm",
+   "source": "3x7.5 Dowel-1 mapped to carriage frame C",
+   "note": ""
+  },
+  {
+   "field": "plates_sliders.rear_dowel_d_mm",
+   "status": "match",
+   "twin": 5.0,
+   "cad": 5.0,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "5x33 Dowel-2 (CAD-C)",
+   "note": ""
+  },
+  {
+   "field": "plates_sliders.rear_slot_width_mm",
+   "status": "match",
+   "twin": 6.2,
+   "cad": 6.2,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "MidPlateV2 rear slot (2.9..9.1 mm, D1@Slots-SliderBody_SlotMaster 6.2)",
+   "note": ""
+  },
+  {
+   "field": "plates_sliders.front_slot_width_mm",
+   "status": "match",
+   "twin": 4.2,
+   "cad": 4.2,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "MidPlateV2 front slot (14.9..19.1 mm)",
+   "note": ""
+  },
+  {
+   "field": "lever.pivot_B",
+   "status": "match",
+   "twin": [
+    -229.89,
+    6.0
+   ],
+   "cad": [
+    -229.8867,
+    6.0
+   ],
+   "delta": [
+    -0.0033,
+    0.0
+   ],
+   "unit": "mm",
+   "source": "PlateArm-1 d3.05 bore",
+   "note": ""
+  },
+  {
+   "field": "lever.crank_radius_mm",
+   "status": "match",
+   "twin": 86.4,
+   "cad": 86.4,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "D6@Sketch1@PlateArm-1",
+   "note": ""
+  },
+  {
+   "field": "lever.midarm_length_mm",
+   "status": "match",
+   "twin": 125.4,
+   "cad": 125.4,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "D14@Sketch1@PlateMidarmV2-2",
+   "note": ""
+  },
+  {
+   "field": "derived:midarm_y_extents (+y / -y)",
+   "status": "match",
+   "twin": [
+    0.0,
+    6.45
+   ],
+   "cad": [
+    -6.45,
+    0.0
+   ],
+   "delta": [
+    6.45,
+    6.45
+   ],
+   "unit": "mm",
+   "source": "PlateMidarmV2-2 vs PlateMidarmV2_M-1 bbox y",
+   "note": "Note CAD-GAB2C centred midarm or +/-y face extent"
+  },
+  {
+   "field": "stow.zmax_mm (nominal saved CAD top)",
+   "status": "match",
+   "twin": 23.0,
+   "cad": 22.8005,
+   "delta": 0.1995,
+   "unit": "mm",
+   "source": "2026-12-07_p2 stowed carriage top z_B",
+   "note": "Nominal saved CAD 22.8005 <= 23.0; Open for Gabriel: reaches 23.228 mm under +/-0.05 mm slot play (STOW-01)"
+  },
+  {
+   "field": "latch.nut_pivot_B",
+   "status": "match",
+   "twin": [
+    -185.9867,
+    16.0
+   ],
+   "cad": [
+    -185.9867,
+    16.0
+   ],
+   "delta": [
+    0.0,
+    0.0
+   ],
+   "unit": "mm",
+   "source": "NutV2-1 d3.02 bore",
+   "note": ""
+  },
+  {
+   "field": "latch.sear_pivot_B",
+   "status": "match",
+   "twin": [
+    -195.43266,
+    9.59015
+   ],
+   "cad": [
+    -195.4327,
+    9.5901
+   ],
+   "delta": [
+    4e-05,
+    5e-05
+   ],
+   "unit": "mm",
+   "source": "Sear-1 d3.0 bore (TRIG-FIX / CAD-D4)",
+   "note": ""
+  },
+  {
+   "field": "latch.trigger_pivot_B",
+   "status": "match",
+   "twin": [
+    -215.89,
+    6.0
+   ],
+   "cad": [
+    -215.8867,
+    6.0
+   ],
+   "delta": [
+    -0.0033,
+    0.0
+   ],
+   "unit": "mm",
+   "source": "TriggerLeft-1 d3.0 bore",
+   "note": ""
+  },
+  {
+   "field": "latch.nut_thickness_mm",
+   "status": "drift",
+   "twin": 6.6,
+   "cad": 6.625,
+   "delta": -0.025,
+   "unit": "mm",
+   "source": "NutV2-1 y-planes [-3.3125, +3.3125]",
+   "note": "p2_pick inherits 6.60 mm from trigger_v3_candidate; CAD NutV2 is 6.625 mm (CAD-D1 ordered band 6.60..6.65, frozen rev B)"
+  },
+  {
+   "field": "latch.bolt_groove_width_mm",
+   "status": "match",
+   "twin": 3.0,
+   "cad": 3.0,
+   "delta": 0.0,
+   "unit": "mm",
+   "source": "NutV2-1 inner groove y-planes [-1.5, +1.5]",
+   "note": ""
+  },
+  {
+   "field": "latch.nut_material_name",
+   "status": "explained",
+   "twin": "hardened tool steel, one piece, 58-61 HRC (D2 bought or O1 made)",
+   "cad": "AISI Type A2 Tool Steel",
+   "delta": null,
+   "unit": "",
+   "source": "NutV2.SLDPRT material card",
+   "note": "Gabriel ordered one-piece D2 58-61 HRC from PCBWay (frozen); SW card holds A2 tool steel"
+  },
+  {
+   "field": "latch.sear_material_name",
+   "status": "match",
+   "twin": "4140 steel",
+   "cad": "1.7225 (42CrMo4)",
+   "delta": null,
+   "unit": "",
+   "source": "Sear.SLDPRT material card",
+   "note": "1.7225 / 42CrMo4 is the DIN equivalent of AISI 4140"
+  },
+  {
+   "field": "cad_internal:pin_paths_local_stow_x_B",
+   "status": "drift",
+   "twin": -19.179735,
+   "cad": -18.179735,
+   "delta": -1.0,
+   "unit": "mm",
+   "source": "SliderBody_OutPlateV2 PinPathsLocal vs SlotMaster PinPaths",
+   "note": "Open for Gabriel: PinPathsLocal rear line extends 1.000 mm past the master (-18.1797 vs -19.1797)"
+  },
+  {
+   "field": "cad_internal:rear_pin_travel_limit_max_mm",
+   "status": "drift",
+   "twin": 164.342,
+   "cad": 165.34,
+   "delta": -0.998,
+   "unit": "mm",
+   "source": "A. Slider RearPin_TravelLimit",
+   "note": "Open for Gabriel: RearPin_TravelLimit allows 0.900..165.340 mm vs 164.342 mm master stow-to-stop span"
+  },
+  {
+   "field": "cad_internal:preload_left_cam_origin_y_z",
+   "status": "drift",
+   "twin": [
+    -65.0912,
+    85.0132,
+    23.4003
+   ],
+   "cad": [
+    -70.2161,
+    123.8282,
+    22.191
+   ],
+   "delta": [
+    5.1249,
+    -38.815,
+    1.2093
+   ],
+   "unit": "mm",
+   "source": "LeftCam-1 Preload vs mirrored Load/MirrorLeftCam",
+   "note": "Known under-defined LeftCam Preload config-switch drift in memory (delta [-0.290, +1.708, +1.166] mm vs MirrorLeftCam)"
+  }
+ ],
+ "note": "Official tools.drift still reads Run 1 snapshots (classification.json marks 2026-12-07_CAD-Z_asbuilt.json and 2026-12-07_p2 as 'not read yet'); this report compares live 2026-12-07 CAD directly against p2_pick."
+}

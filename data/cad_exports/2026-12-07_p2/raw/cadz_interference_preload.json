@@ -1,0 +1,168 @@
+{
+ "config": "Preload",
+ "count": 9,
+ "interferences": [
+  {
+   "components": [
+    "A. Cam-1/LimbClamp-2",
+    "A. Riser-1/25mm Limb Preload-3"
+   ],
+   "volume_mm3": 1152.003372,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -79.4132,
+    113.5644,
+    -12.3122,
+    -61.7954,
+    121.5046,
+    16.8924
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/BottomCylLimbRetainer-1",
+    "A. Riser-1/25mm Limb Preload-3"
+   ],
+   "volume_mm3": 94.426695,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -276.213,
+    72.1818,
+    -13.0891,
+    -265.7652,
+    77.7825,
+    16.8999
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/TopCylLimbRetainer-2",
+    "A. Riser-1/25mm Limb Preload-3"
+   ],
+   "volume_mm3": 94.41183,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -276.213,
+    72.1818,
+    -13.0891,
+    -265.7652,
+    77.7825,
+    16.8999
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/LimbCushion-2",
+    "A. Riser-1/25mm Limb Preload-3"
+   ],
+   "volume_mm3": 30.847361,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -281.1812,
+    76.5932,
+    1.115,
+    -270.1068,
+    79.7132,
+    10.5489
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/6X25-1",
+    "A. Riser-1/25mm Limb Preload-3"
+   ],
+   "volume_mm3": 15.605245,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -72.0696,
+    118.9026,
+    10.0914,
+    -67.0838,
+    120.7459,
+    15.9143
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RearLimbHolder-1",
+    "A. Riser-1/25mm Limb Preload-3"
+   ],
+   "volume_mm3": 1.431872,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -342.6558,
+    57.412,
+    14.0786,
+    -326.1494,
+    64.6223,
+    16.9707
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/3x10 Dowel-2",
+    "A. Riser-1/25mm Limb Preload-3"
+   ],
+   "volume_mm3": 1.426853,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -70.8992,
+    115.1645,
+    -0.2239,
+    -67.2527,
+    118.6604,
+    1.4723
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M3x8 Countersunk-3",
+    "A. Riser-1/25mm Limb Preload-3"
+   ],
+   "volume_mm3": 0.673015,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -77.4378,
+    118.6768,
+    12.5588,
+    -74.4723,
+    119.3831,
+    14.4735
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M3x8 Countersunk-4",
+    "A. Riser-1/25mm Limb Preload-3"
+   ],
+   "volume_mm3": 0.485805,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -64.6445,
+    120.9861,
+    12.5588,
+    -62.6293,
+    121.5046,
+    14.4735
+   ]
+  }
+ ]
+}
