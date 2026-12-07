@@ -9,7 +9,7 @@ import { TriggerSection, ARROW } from "./section.js";
 import { CarriageSection, PinSection, CamSection, LinkageSection, PlanAndPins } from "./mech.js";
 import { renderEnergy, renderMatrix } from "./panels.js";
 import { Record } from "./record.js";
-import { effortColour, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND } from "../effort.js";
+import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND } from "../effort.js";
 import { stringRun } from "../animate.js";
 
 const params = new URLSearchParams(location.search);
@@ -31,6 +31,9 @@ const W = {
   extra: { checks: null, audits: null, geo: null, map: null, mech: null },
   lastIdx: null,
   lastContourSig: null,
+  lastContourStructSig: null,
+  _contourRefs: null,
+  payloadGen: 0,
   denseKey: null,
   held: null, // TWIN-UI2: effort and iglidur pressures held across a sim's table end (effort.js holdRangeGaps)
 };
@@ -189,25 +192,103 @@ function fillPhys() {
 }
 
 // ------------------------------------------------------------------ contour legend (banded, as in an FE post-processor)
+function ensureContourDelegated(el) {
+  if (el._delegated) return;
+  el._delegated = true;
+  el.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.matches(".fe-case-select")) window.PX2V?.setFeCase?.(t.value);
+    else if (t.matches(".fe-scale-mode")) window.PX2V?.setFeScaleMode?.(t.value);
+  });
+}
+
 function renderContour(i) {
   const el = $("ws-contour");
   if (!el || !W.P) return;
-  if (W.S?.feStressOn && W.S?.feStress?.hasFields()) {
-    el.innerHTML = W.S.feStress.contourHtml(i, W.P);
-    el.querySelector(".fe-case-select")?.addEventListener("change", (e) => window.PX2V?.setFeCase?.(e.target.value));
-    el.querySelector(".fe-scale-mode")?.addEventListener("change", (e) => window.PX2V?.setFeScaleMode?.(e.target.value));
+  ensureContourDelegated(el);
+  const fe = W.S?.feStress;
+  const feOn = !!(W.S?.feStressOn && fe?.hasFields());
+  const legacy = !!W.S?._legacyAppearance;
+  if (feOn) {
+    if (legacy) {
+      el.innerHTML = fe.contourHtml(i, W.P);
+      W._contourRefs = null;
+      W.lastContourStructSig = null;
+      return;
+    }
+    const entry = fe.activeEntry(i, W.P);
+    const sum = entry?.summary;
+    const structSig = `fe|${W.payloadGen}|${fe.caseOverride}|${fe.scaleMode}|${!!fe.scales}|${fe.data?.size ?? 0}|${sum?.id || ""}|${!!sum?.stale}|${BANDS}`;
+    if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "fe") {
+      W.lastContourStructSig = structSig;
+      el.innerHTML = fe.contourHtml(i, W.P);
+      const cmax = el.querySelector(".fe-cmax");
+      const br = cmax?.querySelector("br");
+      W._contourRefs = {
+        mode: "fe",
+        peakEl: el.querySelector(".fe-peak-u"),
+        loadNode: br && br.nextSibling?.nodeType === 3 ? br.nextSibling : null,
+        statusEl: el.querySelector(".fe-status"),
+      };
+    } else {
+      const refs = W._contourRefs;
+      const sc = entry?.scaleInfo || {};
+      const peakU = typeof entry?.uLive === "number" ? entry.uLive : sum?.governing_peak?.twin_u;
+      const peakTxt = fmtU(peakU);
+      const peakAttr = typeof peakU === "number" ? String(peakU) : "";
+      if (refs.peakEl) {
+        if (refs.peakEl.textContent !== peakTxt) refs.peakEl.textContent = peakTxt;
+        if ((refs.peakEl.dataset.u || "") !== peakAttr) refs.peakEl.dataset.u = peakAttr;
+      }
+      if (refs.loadNode) {
+        const refN = sc.ref_load_N ?? sum?.scaling?.ref_load_N;
+        const liveN = sc.live_load_N;
+        const loads = refN != null
+          ? `baked ${Number(refN).toFixed(1)} N · live ${liveN != null ? `${Number(liveN).toFixed(1)} N` : "—"}`
+          : "baked reference";
+        const wantLoad = `${loads} · `;
+        if (refs.loadNode.nodeValue !== wantLoad) refs.loadNode.nodeValue = wantLoad;
+      }
+      if (refs.statusEl) {
+        const statusCls = sum?.stale || sc.status === "ratio_drift" || sc.status === "not_scalable" ? "warn" : sc.status === "past_yield" ? "fail" : "ok";
+        const statusTxt = sum?.stale ? "STALE (glb_sha256 mismatch)" : (sc.reason || "at reference load");
+        const wantCls = `badge ${statusCls} fe-status`;
+        if (refs.statusEl.className !== wantCls) refs.statusEl.className = wantCls;
+        if (refs.statusEl.textContent !== statusTxt) refs.statusEl.textContent = statusTxt;
+      }
+    }
     return;
   }
   const eff = effAt(i) || {};
-  const nHeld = Object.values(eff).filter((v) => v && typeof v.held_from === "number").length;
-  const bands = Array.from({ length: BANDS }, (_, k) => `<i style="background:${effortColour((k + 0.5) / BANDS)}"></i>`).join("");
-  const ticks = Array.from({ length: BANDS + 1 }, (_, k) => `<span>${(k / BANDS).toFixed(1)}</span>`).join("");
   const best = Object.entries(eff).filter(([, v]) => v && typeof v.u === "number").sort((a, b) => b[1].u - a[1].u)[0];
-  el.innerHTML = `<div class="ct">Load / allowable (u)</div>
+  const wantCmax = best ? `max ${fmt(best[1].u, 2)} ${best[0].replace(/_/g, " ")}${typeof best[1].held_from === "number" ? " (held)" : ""}` : "no load value at this sample";
+  if (legacy) {
+    const bands = Array.from({ length: BANDS }, (_, k) => `<i style="background:${effortColour((k + 0.5) / BANDS)}"></i>`).join("");
+    const ticks = Array.from({ length: BANDS + 1 }, (_, k) => `<span>${(k / BANDS).toFixed(1)}</span>`).join("");
+    el.innerHTML = `<div class="ct">Load / allowable (u)</div>
     <div class="cbar"><div class="cbands">${bands}</div><div class="cticks">${ticks}</div></div>
     <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span class="nosim" title="no model, or no value at this sample: the part's tag and panel say which"><i class="sw" style="background:${NO_SIM_CSS}"></i>${NO_SIM_LEGEND}</span></div>
-    <div class="cmax">${best ? `max ${fmt(best[1].u, 2)} ${best[0].replace(/_/g, " ")}${typeof best[1].held_from === "number" ? " (held)" : ""}` : "no load value at this sample"}</div>
+    <div class="cmax">${wantCmax}</div>
+    `;
+    W._contourRefs = null;
+    W.lastContourStructSig = null;
+    return;
+  }
+  const structSig = `eff|${W.payloadGen}|${BANDS}`;
+  if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "eff") {
+    W.lastContourStructSig = structSig;
+    const bands = Array.from({ length: BANDS }, (_, k) => `<i style="background:${effortColour((k + 0.5) / BANDS)}"></i>`).join("");
+    const ticks = Array.from({ length: BANDS + 1 }, (_, k) => `<span>${(k / BANDS).toFixed(1)}</span>`).join("");
+    el.innerHTML = `<div class="ct">Load / allowable (u)</div>
+    <div class="cbar"><div class="cbands">${bands}</div><div class="cticks">${ticks}</div></div>
+    <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span class="nosim" title="no model, or no value at this sample: the part's tag and panel say which"><i class="sw" style="background:${NO_SIM_CSS}"></i>${NO_SIM_LEGEND}</span></div>
+    <div class="cmax"></div>
     `;  // held line removed from the legend (Gabriel 12-04); a part's own readout still says when it is held
+    W._contourRefs = { mode: "eff", cmax: el.querySelector(".cmax") };
+  }
+  if (W._contourRefs?.cmax && W._contourRefs.cmax.textContent !== wantCmax) {
+    W._contourRefs.cmax.textContent = wantCmax;
+  }
 }
 
 // ------------------------------------------------------------------ cursor: one payload sample everywhere
@@ -264,7 +345,11 @@ function cursorAll() {
     renderReadouts(i);
   }
   const fe = W.S?.feStress;
-  const cSig = `${i}|${!!W.S?.feStressOn}|${fe?.caseOverride}|${fe?.scaleMode}|${!!fe?.scales}|${fe?.data?.size ?? 0}|${fe?.lastPaintMs ?? 0}`;
+  const feOn = !!(W.S?.feStressOn && fe?.hasFields());
+  const feStale = fe?.catalog?.fields?.some((f) => f.stale) ? 1 : 0;
+  const cSig = W.S?._legacyAppearance
+    ? `legacy|${i}|${Math.random()}`
+    : `${W.payloadGen}|${i}|${feOn ? 1 : 0}|${fe?.caseOverride || ""}|${fe?.scaleMode || ""}|${!!fe?.scales}|${fe?.data?.size ?? 0}|${feStale}|${BANDS}`;
   if (cSig !== W.lastContourSig) {
     W.lastContourSig = cSig;
     renderContour(i);
@@ -362,6 +447,9 @@ function lightViewport() {
 // ------------------------------------------------------------------ wiring
 async function onPayload(P) {
   W.P = P;
+  W.payloadGen++;
+  W.lastContourSig = null;
+  W.lastContourStructSig = null;
   W.held = holdRangeGaps(P);
   W.chs = readChannels(P);
   W.lastIdx = null;
@@ -447,7 +535,8 @@ async function boot() {
       if (!lane) return;
       const r = strip.getBoundingClientRect();
       const uu = Math.max(0, Math.min(1, (e.clientX - r.left - lane.o.pad.l) / (r.width - lane.o.pad.l - lane.o.pad.r)));
-      window.PX2V.setU(uu);
+      if (window.PX2V.queueScrubU) window.PX2V.queueScrubU(uu);
+      else window.PX2V.setU(uu);
     };
     strip.addEventListener("pointerdown", (e) => { down = true; strip.setPointerCapture(e.pointerId); toU(e); });
     strip.addEventListener("pointermove", (e) => { if (down) toU(e); });

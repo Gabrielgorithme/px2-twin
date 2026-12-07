@@ -34,8 +34,17 @@ app = FastAPI(title="PX2 Digital Twin", version="0.1.0", lifespan=_lifespan)
 ENGINE = TwinEngine()
 app.add_middleware(GZipMiddleware, minimum_size=1000)  # TWIN-6: the twin timeline is about 4.5 MB of JSON
 
+class _NoCacheStaticFiles(StaticFiles):
+    """Serve /web files with Cache-Control: no-cache so browsers revalidate ETag (304)."""
+
+    async def get_response(self, path: str, scope) -> Response:
+        resp = await super().get_response(path, scope)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+
 if WEB_DIR.exists():
-    app.mount("/web", StaticFiles(directory=str(WEB_DIR)), name="web")
+    app.mount("/web", _NoCacheStaticFiles(directory=str(WEB_DIR)), name="web")
 
 
 class RunRequest(BaseModel):
