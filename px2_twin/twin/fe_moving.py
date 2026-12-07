@@ -1,6 +1,8 @@
 """Moving-load FE fields ("influence lines") for the twin: reference encoder, decoder, and cached loader.
 
-Copied from docs/fe/twin_gpu/fe_moving_reference.py (FE-MOVE).
+Copied from docs/fe/twin_gpu/fe_moving_reference.py (FE-MOVE), extended with contiguous per-path fine windows
+(path_ranges / w_chunk) so vertices excited by overlapping paths stay within w_cap and < 50 MB while preserving
+single-window backward compatibility and the lite prefix property.
 """
 
 from __future__ import annotations
@@ -17,14 +19,24 @@ def vm6(s: np.ndarray) -> np.ndarray:
     return np.sqrt(0.5 * (d * d).sum(-1) + 3.0 * (s[..., 3:] ** 2).sum(-1))
 
 
-def encode_two_level(S: np.ndarray, ratio: int, eps: float, w_cap: int = 64) -> dict:
+def encode_two_level(
+    S: np.ndarray,
+    ratio: int,
+    eps: float,
+    w_cap: int = 64,
+    path_ranges: list[tuple[int, int]] | None = None,
+    w_chunk: int = 32,
+) -> dict:
     """S: (V, 6, nf) unit-load tensors at nf fine stations, (nf - 1) divisible by `ratio`.
 
     eps: the largest residual component (same unit as S) that may be dropped. Choose it as
     eps_u * allowable / largest_live_force with eps_u = 0.005.
-    Returns the three arrays of the file layout above plus the numbers for the .mv.json."""
+    When `path_ranges` is provided as [(start_0, len_0), ...], builds contiguous per-path fine windows
+    per vertex (splitting spans > `w_chunk` into overlapping chunks) and stores `n_win` in f4[r0, 1, 3].
+    """
     V, C, nf = S.shape
     assert C == 6 and (nf - 1) % ratio == 0, "6 components, and the last fine station must be a coarse one"
+    assert nf <= 2048, "j0 is stored in a half float"
     nc = (nf - 1) // ratio + 1
     coarse = S[:, :, ::ratio]                                            # (V, 6, nc), exact at coarse stations
     j = np.arange(nf)
@@ -32,30 +44,112 @@ def encode_two_level(S: np.ndarray, ratio: int, eps: float, w_cap: int = 64) -> 
     f = (j - a * ratio) / ratio
     R = S - ((1 - f) * coarse[:, :, a] + f * coarse[:, :, a + 1])        # what the coarse line misses
     need = np.abs(R).max(axis=1) > eps                                   # (V, nf)
-    has = need.any(axis=1)
-    first = need.argmax(axis=1)
-    last = nf - 1 - need[:, ::-1].argmax(axis=1)
-    span = np.where(has, last - first + 3, 0)                            # one station of padding on each side
-    W = int(min(max(int(span.max()), 2), nf))
-    if W > w_cap:
-        raise ValueError(f"fine window would be {W} stations (cap {w_cap}): use a smaller ratio or a larger eps")
-    rows = np.flatnonzero(has)                                           # rising vertex order
-    j0 = np.clip(first[rows] - 1, 0, nf - W)
-    win = j0[:, None] + np.arange(W)[None, :]                            # (rows, W)
-    fine = np.take_along_axis(R[rows], win[:, None, :].repeat(6, axis=1), axis=2)   # (rows, 6, W): the real residual
-    c4 = np.zeros((V, 2 * nc, 4), "<f2")
-    c4[:, :nc, :3] = coarse[:, :3].transpose(0, 2, 1)
-    c4[:, nc:, :3] = coarse[:, 3:].transpose(0, 2, 1)
-    f4 = np.zeros((len(rows), 2 * W, 4), "<f2")
-    f4[:, :W, :3] = fine[:, :3].transpose(0, 2, 1)
-    f4[:, W:, :3] = fine[:, 3:].transpose(0, 2, 1)
-    f4[:, 0, 3] = j0                                                     # exact in a half float up to 2048
-    assert nf <= 2048, "j0 is stored in a half float"
-    row = np.zeros(V, "<f4")
-    row[rows] = np.arange(len(rows)) + 1
-    return {"coarse": c4, "fine": f4, "row": row,
-            "meta": {"n_vertices": int(V), "n_fine": int(nf), "ratio": int(ratio), "n_coarse": int(nc), "window": W,
-                     "n_rows": int(len(rows)), "eps": float(eps)}}
+
+    if path_ranges is None:
+        has = need.any(axis=1)
+        first = need.argmax(axis=1)
+        last = nf - 1 - need[:, ::-1].argmax(axis=1)
+        span = np.where(has, last - first + 3, 0)                        # one station of padding on each side
+        W = int(min(max(int(span.max()) if has.any() else 2, 2), nf))
+        if W > w_cap:
+            raise ValueError(f"fine window would be {W} stations (cap {w_cap}): use a smaller ratio or a larger eps")
+        rows = np.flatnonzero(has)                                       # rising vertex order
+        j0 = np.clip(first[rows] - 1, 0, nf - W)
+        win = j0[:, None] + np.arange(W)[None, :]                        # (rows, W)
+        fine = np.take_along_axis(R[rows], win[:, None, :].repeat(6, axis=1), axis=2)
+        c4 = np.zeros((V, 2 * nc, 4), "<f2")
+        c4[:, :nc, :3] = coarse[:, :3].transpose(0, 2, 1)
+        c4[:, nc:, :3] = coarse[:, 3:].transpose(0, 2, 1)
+        f4 = np.zeros((len(rows), 2 * W, 4), "<f2")
+        if len(rows):
+            f4[:, :W, :3] = fine[:, :3].transpose(0, 2, 1)
+            f4[:, W:, :3] = fine[:, 3:].transpose(0, 2, 1)
+            f4[:, 0, 3] = j0                                             # exact in a half float up to 2048
+        row = np.zeros(V, "<f4")
+        row[rows] = np.arange(len(rows)) + 1
+        max_win = 1 if len(rows) else 0
+        n_rows_total = int(len(rows))
+    else:
+        if w_chunk < 2 or w_chunk > w_cap:
+            raise ValueError(f"w_chunk must be in [2, {w_cap}], got {w_chunk}")
+        per_path_bounds: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+        for o, n_k in path_ranges:
+            if o < 0 or n_k < 2 or o + n_k > nf:
+                raise ValueError(f"invalid path range ({o}, {n_k}) for nf={nf}")
+            nk = need[:, o:o + n_k]
+            hk = nk.any(axis=1)
+            fk = o + nk.argmax(axis=1)
+            lk = o + n_k - 1 - nk[:, ::-1].argmax(axis=1)
+            lo_k = np.maximum(o, fk - 1)
+            hi_k = np.minimum(o + n_k - 1, lk + 1)
+            per_path_bounds.append((hk, lo_k, hi_k))
+
+        row = np.zeros(V, "<f4")
+        row_v: list[int] = []
+        row_j0: list[int] = []
+        first_row_idx: list[int] = []
+        first_row_nwin: list[int] = []
+        max_span = 2
+        max_win = 0
+        for v in range(V):
+            chunks_v: list[tuple[int, int]] = []
+            for hk, lo_k, hi_k in per_path_bounds:
+                if not hk[v]:
+                    continue
+                lo, hi = int(lo_k[v]), int(hi_k[v])
+                cur = lo
+                while cur <= hi:
+                    end = min(hi, cur + w_chunk - 1)
+                    chunks_v.append((cur, end))
+                    max_span = max(max_span, end - cur + 1)
+                    if end == hi:
+                        break
+                    cur = end
+            if chunks_v:
+                r0 = len(row_v)
+                nw = len(chunks_v)
+                row[v] = float(r0 + 1)
+                first_row_idx.append(r0)
+                first_row_nwin.append(nw)
+                max_win = max(max_win, nw)
+                for cur, _end in chunks_v:
+                    row_v.append(v)
+                    row_j0.append(cur)
+
+        W = int(min(max(max_span, 2), nf))
+        if W > w_cap:
+            raise ValueError(f"fine window would be {W} stations (cap {w_cap}): use a smaller ratio or a larger eps")
+
+        c4 = np.zeros((V, 2 * nc, 4), "<f2")
+        c4[:, :nc, :3] = coarse[:, :3].transpose(0, 2, 1)
+        c4[:, nc:, :3] = coarse[:, 3:].transpose(0, 2, 1)
+        n_rows_total = len(row_v)
+        f4 = np.zeros((n_rows_total, 2 * W, 4), "<f2")
+        if n_rows_total > 0:
+            rv_arr = np.asarray(row_v, dtype=np.int64)
+            j0_arr = np.clip(np.asarray(row_j0, dtype=np.int64), 0, nf - W)
+            win = j0_arr[:, None] + np.arange(W)[None, :]
+            fine = np.take_along_axis(R[rv_arr], win[:, None, :].repeat(6, axis=1), axis=2)
+            f4[:, :W, :3] = fine[:, :3].transpose(0, 2, 1)
+            f4[:, W:, :3] = fine[:, 3:].transpose(0, 2, 1)
+            f4[:, 0, 3] = j0_arr
+            f4[np.asarray(first_row_idx, dtype=np.int64), 1, 3] = np.asarray(first_row_nwin, dtype=np.float32)
+
+    return {
+        "coarse": c4,
+        "fine": f4,
+        "row": row,
+        "meta": {
+            "n_vertices": int(V),
+            "n_fine": int(nf),
+            "ratio": int(ratio),
+            "n_coarse": int(nc),
+            "window": W,
+            "n_rows": n_rows_total,
+            "max_windows": int(max_win),
+            "eps": float(eps),
+        },
+    }
 
 
 def concat_paths(paths: list[np.ndarray], ratio: int) -> tuple[np.ndarray, list[int]]:
@@ -80,8 +174,19 @@ def concat_paths(paths: list[np.ndarray], ratio: int) -> tuple[np.ndarray, list[
     return np.concatenate(parts, axis=2), starts
 
 
+def count_rows_prefix(enc: dict, n_lite: int) -> int:
+    """Count fine rows belonging to the first `n_lite` vertices (rows are emitted contiguously in rising vertex order)."""
+    r = enc["row"][:n_lite]
+    nz = np.flatnonzero(r > 0)
+    if len(nz) == 0:
+        return 0
+    last_r0 = int(r[nz[-1]]) - 1
+    n_win = max(1, int(round(float(enc["fine"][last_r0, 1, 3])))) if len(enc["fine"]) else 0
+    return last_r0 + n_win
+
+
 def decode(enc: dict, q: float, n: int | None = None) -> np.ndarray:
-    """Unit-load tensors (n, 6) at fine station coordinate q (a float). The shader does exactly this."""
+    """Unit-load tensors (n, 6) at fine station coordinate q (a float). Matches the GPU shader."""
     m, row = enc["meta"], enc["row"]
     if "c32" not in enc:                                                 # half floats convert slowly: do it once
         enc["c32"], enc["f32"] = enc["coarse"].astype(np.float32), enc["fine"].astype(np.float32)
@@ -95,16 +200,30 @@ def decode(enc: dict, q: float, n: int | None = None) -> np.ndarray:
     c = c4[:n]
     out = np.concatenate([(1 - f) * c[:, a, :3] + f * c[:, a + 1, :3], (1 - f) * c[:, nc + a, :3] + f * c[:, nc + a + 1, :3]], axis=1)
     r = row[:n].astype(np.int64) - 1
-    v = np.flatnonzero(r >= 0)
-    if len(v):
-        rv = r[v]
-        ql = q - f4[rv, 0, 3]                                            # position inside each row's window
-        ok = (ql >= 0) & (ql <= W - 1)
-        v, rv, ql = v[ok], rv[ok], ql[ok]
-        b = np.clip(ql.astype(np.int64), 0, W - 2)
-        g = (ql - b).astype(np.float32)[:, None]
-        out[v, :3] += (1 - g) * f4[rv, b, :3] + g * f4[rv, b + 1, :3]
-        out[v, 3:] += (1 - g) * f4[rv, W + b, :3] + g * f4[rv, W + b + 1, :3]
+    v_act = np.flatnonzero(r >= 0)
+    if len(v_act) and len(f4):
+        r0 = r[v_act]
+        n_win = np.maximum(1, np.rint(f4[r0, 1, 3]).astype(np.int64))
+        max_w = int(n_win.max())
+        done = np.zeros(len(v_act), dtype=bool)
+        for k in range(max_w):
+            cand = (k < n_win) & (~done)
+            if not cand.any():
+                break
+            rk = r0[cand] + k
+            ql = q - f4[rk, 0, 3]
+            ok = (ql >= 0) & (ql <= W - 1)
+            if not ok.any():
+                continue
+            cand_idx = np.flatnonzero(cand)[ok]
+            done[cand_idx] = True
+            vk = v_act[cand_idx]
+            rk_ok = rk[ok]
+            ql_ok = ql[ok]
+            b = np.clip(ql_ok.astype(np.int64), 0, W - 2)
+            g = (ql_ok - b).astype(np.float32)[:, None]
+            out[vk, :3] += (1 - g) * f4[rk_ok, b, :3] + g * f4[rk_ok, b + 1, :3]
+            out[vk, 3:] += (1 - g) * f4[rk_ok, W + b, :3] + g * f4[rk_ok, W + b + 1, :3]
     return out
 
 
@@ -157,7 +276,11 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
     row = np.fromfile(rp, dtype="<f4")
     n_verts = int(len(row))
     coarse = np.fromfile(cp, dtype="<f2").reshape((n_verts, 2 * n_coarse, 4))
-    fine = np.fromfile(fp, dtype="<f2").reshape((n_rows, 2 * window, 4))
+    fine = (
+        np.fromfile(fp, dtype="<f2").reshape((n_rows, 2 * window, 4))
+        if n_rows > 0
+        else np.zeros((0, 2 * window, 4), dtype="<f2")
+    )
     enc = {
         "coarse": coarse,
         "fine": fine,

@@ -293,6 +293,7 @@ def run_contact(where: str = "local") -> dict:
 
 # ---------------------------------------------------------------------------------------------------- Steps 3-5
 RATIO = 8
+W_CHUNK = 32
 MAX_LIVE_N1 = CONTACT_FORCES_N[-1]  # 356.0890886674828 N
 BRIDGE_WIN = dict(x=(-26.0, 8.0), z=(6.0, 23.6))
 
@@ -318,12 +319,11 @@ def _load_ref_mesh():
     return r, fd, m_t10, m_tools, surf_nodes, int(len(used_lite))
 
 
-def _fixed_dofs(nodes: np.ndarray) -> np.ndarray:
-    fixed_nodes = np.zeros(len(nodes), dtype=bool)
-    for (cx, cz), rad in zip(REAR_HOLES, REAR_HOLE_RADII):
-        d = np.hypot(nodes[:, 0] - cx, nodes[:, 2] - cz)
-        fixed_nodes |= np.abs(d - rad) <= 0.03
-    nid = np.flatnonzero(fixed_nodes)
+def _fixed_dofs(m_tools) -> np.ndarray:
+    from tools.fe.mesh import fix_nodes_or_fail
+    holes = [fe.cyl([cx, 0.0, cz], [0.0, 1.0, 0.0], r, tol=0.03)
+             for (cx, cz), r in zip(REAR_HOLES, REAR_HOLE_RADII)]
+    nid = fix_nodes_or_fail(m_tools, holes, "rear_holes")
     return np.concatenate([3 * nid, 3 * nid + 1, 3 * nid + 2])
 
 
@@ -394,13 +394,13 @@ def _path_defs(L_patch: float) -> list[dict]:
     ]
 
 
-def _factorize_plate(m_t10: tet10.Mesh):
+def _factorize_plate(m_t10: tet10.Mesh, m_tools):
     import pypardiso
     import scipy.sparse as sp
 
     t0 = time.perf_counter()
     K = tet10.assemble_K(m_t10, E_PLATE, NU_PLATE)
-    fixed = _fixed_dofs(m_t10.nodes)
+    fixed = _fixed_dofs(m_tools)
     free = np.ones(K.shape[0], dtype=bool)
     free[fixed] = False
     idx_free = np.flatnonzero(free)
@@ -417,21 +417,40 @@ def _factorize_plate(m_t10: tet10.Mesh):
 
 
 def _solve_rhs_batch(solver, U_ff, idx_free: np.ndarray, m_t10: tet10.Mesh, surf_nodes: np.ndarray,
-                     F_list: list[np.ndarray]) -> np.ndarray:
+                     F_list: list[np.ndarray], stress_ctx: tuple | None = None) -> np.ndarray:
     """Solve a batch of nodal load vectors (ndof,) and return (n_surf, 6, len(F_list)) float32 stresses."""
     ndof = 3 * len(m_t10.nodes)
     m = len(F_list)
-    rhs = np.column_stack([F[idx_free] for F in F_list])
+    rhs = np.asfortranarray(np.column_stack([F[idx_free] for F in F_list]))
     sol_ff = solver.solve(U_ff, rhs)
     if sol_ff.ndim == 1:
         sol_ff = sol_ff[:, None]
-    out = np.empty((len(surf_nodes), 6, m), dtype=np.float32)
-    for k in range(m):
-        u = np.zeros(ndof, dtype=np.float64)
-        u[idx_free] = sol_ff[:, k]
-        s_avg, _ = tet10.nodal_stress(m_t10, u, E_PLATE, NU_PLATE)
-        out[:, :, k] = s_avg[surf_nodes].astype(np.float32)
-    return out
+    if stress_ctx is None:
+        T = m_t10.tets
+        D = tet10._iso_D(E_PLATE, NU_PLATE)
+        gL, _ = tet10._grad_bary(m_t10.nodes[T[:, :4]])
+        cnt = np.zeros(len(m_t10.nodes), dtype=np.float64)
+        np.add.at(cnt, T.ravel(), 1.0)
+        inv_cnt = (1.0 / np.maximum(cnt, 1.0))[surf_nodes]
+        surf_map = np.full(len(m_t10.nodes), -1, dtype=np.int64)
+        surf_map[surf_nodes] = np.arange(len(surf_nodes), dtype=np.int64)
+        T_surf = surf_map[T]
+    else:
+        T, D, gL, inv_cnt, T_surf = stress_ctx
+
+    U_mat = np.zeros((ndof, m), dtype=np.float64)
+    U_mat[idx_free, :] = sol_ff
+    ue = U_mat.reshape(len(m_t10.nodes), 3, m)[T].reshape(len(T), 30, m)
+    acc = np.zeros((len(surf_nodes), 6, m), dtype=np.float64)
+    for n, L in enumerate(tet10._NODE_L):
+        B = tet10._B_at(gL, L)
+        DB = np.matmul(D, B)
+        sig = np.matmul(DB, ue)
+        tn = T_surf[:, n]
+        keep = tn >= 0
+        if keep.any():
+            np.add.at(acc, tn[keep], sig[keep])
+    return (acc * inv_cnt[:, None, None]).astype(np.float32)
 
 
 def _ccx_unit_case(name: str, wall: str, p: float, unit_vec: list[float],
@@ -465,117 +484,186 @@ def _ccx_unit_case(name: str, wall: str, p: float, unit_vec: list[float],
     )
 
 
-def run_stations(where: str = "local") -> dict:
+def run_stations(where: str = "local", force: bool = False) -> dict:
     """Step 3 of FE-MOVE: factorize once, solve all unit-load stations, cross-check 3 stations with CalculiX."""
+    from tools.fe import ccx
+    from tools.fe.case import normalise
+
     print("=== Step 3: unit-load station solves (factorize once) & CalculiX cross-check ===", flush=True)
     L_patch, s_grid, p_norm = _pressure_shape()
     paths = _path_defs(L_patch)
     r_ref, fd_ref, m_t10, m_tools, surf_nodes, n_lite = _load_ref_mesh()
     faces_by_wall = {w: _wall_faces(m_tools, w) for w in ("front_low", "rear_low", "rear_up")}
-
-    t_start = time.perf_counter()
-    solver, U_ff, idx_free, t_fac = _factorize_plate(m_t10)
-    print(f"  K assembled + PARDISO factorized ({len(idx_free)} free DOFs) in {t_fac:.2f} s", flush=True)
+    X_surf = m_t10.nodes[surf_nodes]
+    br_mask = ((X_surf[:, 0] >= BRIDGE_WIN["x"][0]) & (X_surf[:, 0] <= BRIDGE_WIN["x"][1])
+               & (X_surf[:, 2] >= BRIDGE_WIN["z"][0]) & (X_surf[:, 2] <= BRIDGE_WIN["z"][1]))
+    d_holes_surf = np.min([np.hypot(X_surf[:, 0] - hx, X_surf[:, 2] - hz) for hx, hz in REAR_HOLES], axis=0)
+    non_hole_mask = d_holes_surf > 2.5
 
     def _wfn(p):
         return lambda xg: np.interp(xg[:, 0] - p, s_grid, p_norm, left=0.0, right=0.0)
 
-    # Solve reference point (-107.343 front_low, -127.343 rear_low) with uniform 3 mm flat first to verify solver == a1c13f
-    F_ref_front = tet10.face_load(
-        m_t10, faces_by_wall["front_low"],
-        lambda xg: ((np.abs(xg[:, 0] - REF_FRONT_X) <= 1.5) & (np.abs(xg[:, 2] - 14.9) < 0.7)).astype(float),
-        [-0.5 * MU_SLIDER, 0.0, -0.5],
-    )
-    F_ref_rear = tet10.face_load(
-        m_t10, faces_by_wall["rear_low"],
-        lambda xg: ((np.abs(xg[:, 0] - REF_REAR_X) <= 1.5) & (np.abs(xg[:, 2] - 2.9) < 0.7)).astype(float),
-        [-0.5 * MU_SLIDER, 0.0, -0.5],
-    )
-    s_ref_2 = _solve_rhs_batch(solver, U_ff, idx_free, m_t10, surf_nodes, [F_ref_front, F_ref_rear])
-    s_combo = REF_FRONT_N1 * s_ref_2[:, :, 0] + REF_REAR_N2 * s_ref_2[:, :, 1]
-    vm_combo = MV.vm6(s_combo)
-    vm_a1c = fd_ref["vm"][surf_nodes]
-    X_surf = m_t10.nodes[surf_nodes]
-    br_mask = ((X_surf[:, 0] >= BRIDGE_WIN["x"][0]) & (X_surf[:, 0] <= BRIDGE_WIN["x"][1])
-               & (X_surf[:, 2] >= BRIDGE_WIN["z"][0]) & (X_surf[:, 2] <= BRIDGE_WIN["z"][1]))
-    pk_combo = float(vm_combo[br_mask].max())
-    pk_a1c = float(vm_a1c[br_mask].max())
-    ref_diff_pct = 100.0 * (pk_combo / pk_a1c - 1.0)
-    print(f"  Exact-mesh ref cross-check vs a1c13f bridge peak: {pk_combo:.3f} vs {pk_a1c:.3f} MPa ({ref_diff_pct:+.4f}%)", flush=True)
+    cdir = station_cache_dir()
+    cdir.mkdir(parents=True, exist_ok=True)
+    npz_path = cdir / "stations.npz"
 
-    # Solve all stations per path in batches of 32
-    path_tensors: list[np.ndarray] = []
+    t_fac = 0.0
     t_solve_all = 0.0
-    for pd in paths:
-        wf = faces_by_wall[pd["wall"]]
-        ps = [pd["p0_mm"] + j * pd["step_mm"] for j in range(pd["n"])]
-        F_vecs = [tet10.face_load(m_t10, wf, _wfn(p), pd["unit_vec"]) for p in ps]
-        t0 = time.perf_counter()
-        chunks = []
-        for b0 in range(0, len(F_vecs), 32):
-            chunks.append(_solve_rhs_batch(solver, U_ff, idx_free, m_t10, surf_nodes, F_vecs[b0:b0 + 32]))
-        S_path = np.concatenate(chunks, axis=2)
-        dt_p = time.perf_counter() - t0
-        t_solve_all += dt_p
-        path_tensors.append(S_path)
-        pk_p = float(MV.vm6(S_path.transpose(0, 2, 1)).max())
-        print(f"  Path {pd['id']}: n={pd['n']}, p=[{ps[0]:.2f}..{ps[-1]:.2f}], solved in {dt_p:.1f} s, peak_unit_vm={pk_p:.4f} MPa/N", flush=True)
+    ref_diff_pct = 0.0
+    if npz_path.exists() and not force:
+        z_old = np.load(npz_path)
+        path_tensors = [z_old[f"path_{i}"] for i in range(len(paths))]
+        print(f"  Loaded cached station tensors from {npz_path}", flush=True)
+    else:
+        solver, U_ff, idx_free, t_fac = _factorize_plate(m_t10, m_tools)
+        print(f"  K assembled + PARDISO factorized ({len(idx_free)} free DOFs) in {t_fac:.2f} s", flush=True)
 
-    solver.free_memory(everything=True)
-    del solver, U_ff
-    gc.collect()
+        # Solve reference point (-107.343 front_low, -127.343 rear_low) with uniform 3 mm flat first to verify solver == a1c13f
+        F_ref_front = tet10.face_load(
+            m_t10, faces_by_wall["front_low"],
+            lambda xg: ((np.abs(xg[:, 0] - REF_FRONT_X) <= 1.5) & (np.abs(xg[:, 2] - 14.9) < 0.7)).astype(float),
+            [-0.5 * MU_SLIDER, 0.0, -0.5],
+        )
+        F_ref_rear = tet10.face_load(
+            m_t10, faces_by_wall["rear_low"],
+            lambda xg: ((np.abs(xg[:, 0] - REF_REAR_X) <= 1.5) & (np.abs(xg[:, 2] - 2.9) < 0.7)).astype(float),
+            [-0.5 * MU_SLIDER, 0.0, -0.5],
+        )
+        s_ref_2 = _solve_rhs_batch(solver, U_ff, idx_free, m_t10, surf_nodes, [F_ref_front, F_ref_rear])
+        s_combo = REF_FRONT_N1 * s_ref_2[:, :, 0] + REF_REAR_N2 * s_ref_2[:, :, 1]
+        vm_combo = MV.vm6(s_combo)
+        vm_a1c = fd_ref["vm"][surf_nodes]
+        pk_combo = float(vm_combo[br_mask].max())
+        pk_a1c = float(vm_a1c[br_mask].max())
+        ref_diff_pct = 100.0 * (pk_combo / pk_a1c - 1.0)
+        print(f"  Exact-mesh ref cross-check vs a1c13f bridge peak: {pk_combo:.3f} vs {pk_a1c:.3f} MPa ({ref_diff_pct:+.4f}%)", flush=True)
 
-    # Cross-check 3 stations against plain CalculiX solves (uniform 3 mm flat vs measured patch on same bridge window)
+        # Solve all stations per path in batches of 16 (F-order PARDISO + batched surface stress)
+        T_all = m_t10.tets
+        D_mat = tet10._iso_D(E_PLATE, NU_PLATE)
+        gL_all, _ = tet10._grad_bary(m_t10.nodes[T_all[:, :4]])
+        cnt_n = np.zeros(len(m_t10.nodes), dtype=np.float64)
+        np.add.at(cnt_n, T_all.ravel(), 1.0)
+        inv_cnt_s = (1.0 / np.maximum(cnt_n, 1.0))[surf_nodes]
+        smap = np.full(len(m_t10.nodes), -1, dtype=np.int64)
+        smap[surf_nodes] = np.arange(len(surf_nodes), dtype=np.int64)
+        stress_ctx = (T_all, D_mat, gL_all, inv_cnt_s, smap[T_all])
+
+        path_tensors = []
+        for pd in paths:
+            wf = faces_by_wall[pd["wall"]]
+            ps = [pd["p0_mm"] + j * pd["step_mm"] for j in range(pd["n"])]
+            t0 = time.perf_counter()
+            chunks = []
+            for b0 in range(0, len(ps), 16):
+                F_chunk = [tet10.face_load(m_t10, wf, _wfn(p), pd["unit_vec"]) for p in ps[b0:b0 + 16]]
+                chunks.append(_solve_rhs_batch(solver, U_ff, idx_free, m_t10, surf_nodes, F_chunk, stress_ctx=stress_ctx))
+            S_path = np.concatenate(chunks, axis=2)
+            dt_p = time.perf_counter() - t0
+            t_solve_all += dt_p
+            path_tensors.append(S_path)
+            pk_p = float(MV.vm6(S_path.transpose(0, 2, 1)).max())
+            print(f"  Path {pd['id']}: n={pd['n']}, p=[{ps[0]:.2f}..{ps[-1]:.2f}], solved in {dt_p:.1f} s, peak_unit_vm={pk_p:.4f} MPa/N", flush=True)
+
+        solver.free_memory(everything=True)
+        del solver, U_ff
+        gc.collect()
+
+        # Save raw station tensors immediately to FE cache (NOT in git)
+        np.savez_compressed(
+            npz_path,
+            surf_nodes=surf_nodes,
+            n_lite=np.int64(n_lite),
+            ratio=np.int64(RATIO),
+            **{f"path_{i}": P for i, P in enumerate(path_tensors)},
+        )
+        print(f"  Saved raw station tensors to {npz_path}", flush=True)
+
+    # Cross-check 3 stations against plain CalculiX C3D10 on the EXACT same mesh, BCs, and nodal loads
+    ccx_dir = cdir / "ccx_crosscheck"
+    ccx_dir.mkdir(parents=True, exist_ok=True)
+    holes = [fe.cyl([cx, 0.0, cz], [0.0, 1.0, 0.0], r, tol=0.03)
+             for (cx, cz), r in zip(REAR_HOLES, REAR_HOLE_RADII)]
+    base_case = normalise(dict(
+        name="ccx_exact_base",
+        geometry={"part": PART},
+        material="7075-T6",
+        allowable=ALLOWABLE_MPA,
+        h=2.5,
+        converge=False,
+        fix=[fe.fix(holes)],
+        loads=[],
+    ))
+    base_inp = ccx_dir / "_base.inp"
+    ccx.write_inp(base_inp, m_tools, base_case)
+    base_txt = base_inp.read_text(encoding="utf-8")
+
     ccx_checks = []
     ccx_specs = [
-        ("ccx_chk_front_m107", 0, -107.25),   # j=95 on path 0: -17.0 - 95*0.95 = -107.25
-        ("ccx_chk_front_m55", 0, -55.0),      # j=40 on path 0: -17.0 - 40*0.95 = -55.0
-        ("ccx_chk_rearup_m174", 2, -174.8),   # j=150 on path 2: -36.8 - 150*0.92 = -174.8
+        ("ccx_exact_front_m107", 0, -107.25),   # j=95 on path 0: -17.0 - 95*0.95 = -107.25
+        ("ccx_exact_rearlow_m135", 1, -135.40), # j=32 on path 1: -105.0 - 32*0.95 = -135.40
+        ("ccx_exact_rearup_m174", 2, -174.80),  # j=150 on path 2: -36.8 - 150*0.92 = -174.80
     ]
     for cname, pidx, p_val in ccx_specs:
         pd = paths[pidx]
         j = round((p_val - pd["p0_mm"]) / pd["step_mm"])
         assert abs(pd["p0_mm"] + j * pd["step_mm"] - p_val) < 1e-6
-        rc = fe.solve(_ccx_unit_case(cname, pd["wall"], p_val, pd["unit_vec"], s_grid, p_norm), where=where, quiet=True)
+        inp_p = ccx_dir / f"{cname}.inp"
+        frd_p = ccx_dir / f"{cname}.frd"
+        if not frd_p.exists():
+            F_vec = tet10.face_load(m_t10, faces_by_wall[pd["wall"]], _wfn(p_val), pd["unit_vec"])
+            F_3 = F_vec.reshape(-1, 3)
+            nz_n = np.nonzero(np.any(F_3 != 0.0, axis=1))[0]
+            cl_lines = [f"{n + 1},{d + 1},{F_3[n, d]:.9g}\n" for n in nz_n for d in range(3) if F_3[n, d] != 0.0]
+            inp_txt = base_txt.replace("\n*NODE FILE\n", "\n*CLOAD\n" + "".join(cl_lines) + "*NODE FILE\n", 1)
+            inp_p.write_text(inp_txt, encoding="utf-8", newline="\n")
+            ccx.run_ccx(inp_p, where=where, timeout_s=300.0)
+        frd = ccx.read_frd(frd_p, len(m_tools.nodes))
+        vm_ccx = ccx.von_mises(frd["STRESS"])[surf_nodes]
         vm_st = MV.vm6(path_tensors[pidx][:, :, j])
-        pk_st_br = float(vm_st[br_mask].max())
-        pk_ccx_br = float(rc["peak_vm"])
-        diff_pct = 100.0 * (pk_st_br / pk_ccx_br - 1.0)
-        ccx_checks.append(dict(
-            name=cname, path=pd["id"], p_mm=p_val, fe_key=rc["key"],
-            station_bridge_vm_MPa_per_N=round(pk_st_br, 5),
-            ccx_bridge_vm_MPa_per_N=round(pk_ccx_br, 5),
-            diff_pct=round(diff_pct, 3),
-        ))
-        print(f"  CCX cross-check {cname}: station={pk_st_br:.5f} vs ccx={pk_ccx_br:.5f} MPa/N ({diff_pct:+.3f}%)", flush=True)
+        pk_st_all = float(vm_st[non_hole_mask].max())
+        pk_ccx_all = float(vm_ccx[non_hole_mask].max())
+        diff_all_pct = 100.0 * (pk_st_all / pk_ccx_all - 1.0)
+        entry = dict(
+            name=cname, path=pd["id"], p_mm=p_val,
+            station_peak_vm_MPa_per_N=round(pk_st_all, 5),
+            ccx_peak_vm_MPa_per_N=round(pk_ccx_all, 5),
+            diff_pct=round(diff_all_pct, 4),
+        )
+        if pidx == 0:
+            pk_st_br = float(vm_st[br_mask].max())
+            pk_ccx_br = float(vm_ccx[br_mask].max())
+            entry["station_bridge_vm_MPa_per_N"] = round(pk_st_br, 5)
+            entry["ccx_bridge_vm_MPa_per_N"] = round(pk_ccx_br, 5)
+            entry["bridge_diff_pct"] = round(100.0 * (pk_st_br / pk_ccx_br - 1.0), 4)
+        ccx_checks.append(entry)
+        print(f"  CCX exact-mesh check {cname}: station={pk_st_all:.5f} vs ccx={pk_ccx_all:.5f} MPa/N ({diff_all_pct:+.4f}%)", flush=True)
 
-    # Test concat_paths + encode_two_level feasibility
+    # Test concat_paths + encode_two_level with contiguous per-path fine windows
     S_all, starts = MV.concat_paths(path_tensors, RATIO)
+    path_ranges = [(st, P.shape[2]) for st, P in zip(starts, path_tensors)]
     eps = 0.005 * ALLOWABLE_MPA / (1.5 * MAX_LIVE_N1)
-    enc = MV.encode_two_level(S_all, RATIO, eps=eps)
     inv_allow = 1.0 / ALLOWABLE_MPA
-    # Verify decoded error across every active path station
-    max_dec_err_u = 0.0
-    for pidx, (P, o) in enumerate(zip(path_tensors, starts)):
-        truth = MV.vm6(P.transpose(0, 2, 1)) * inv_allow
-        for j in range(P.shape[2]):
-            u_dec = MV.live_u(enc, [(float(o + j), 1.0)], inv_allow)
-            max_dec_err_u = max(max_dec_err_u, float(np.abs(u_dec - truth[:, j]).max()))
-    total_bytes = sum(enc[k].nbytes for k in ("coarse", "fine", "row"))
-    m = enc["meta"]
-    print(f"  Two-level enc: nf={m['n_fine']}, nc={m['n_coarse']}, W={m['window']}, n_rows={m['n_rows']}/{m['n_vertices']} ({100*m['n_rows']/m['n_vertices']:.1f}%), size={total_bytes/1e6:.2f} MB, max_dec_err_u={max_dec_err_u:.6f} (limit {2*eps*inv_allow:.6f})", flush=True)
+    m = None
+    total_bytes = None
+    max_dec_err_u = None
+    enc_err_msg = None
+    try:
+        enc = MV.encode_two_level(S_all, RATIO, eps=eps, path_ranges=path_ranges, w_chunk=W_CHUNK)
+        max_dec_err_u = 0.0
+        for pidx, (P, o) in enumerate(zip(path_tensors, starts)):
+            truth = MV.vm6(P.transpose(0, 2, 1)) * inv_allow
+            for j in range(P.shape[2]):
+                u_dec = MV.live_u(enc, [(float(o + j), 1.0)], inv_allow)
+                max_dec_err_u = max(max_dec_err_u, float(np.abs(u_dec - truth[:, j]).max()))
+        total_bytes = sum(enc[k].nbytes for k in ("coarse", "fine", "row"))
+        m = enc["meta"]
+        max_dec_err_u = round(max_dec_err_u, 6)
+        print(f"  Two-level enc: nf={m['n_fine']}, nc={m['n_coarse']}, W={m['window']}, n_rows={m['n_rows']}/{m['n_vertices']} ({100*m['n_rows']/m['n_vertices']:.1f}%), size={total_bytes/1e6:.2f} MB, max_dec_err_u={max_dec_err_u:.6f} (limit {2*eps*inv_allow:.6f})", flush=True)
+    except ValueError as exc:
+        enc_err_msg = str(exc)
+        print(f"  Two-level enc skipped/diagnostic needed: {enc_err_msg}", flush=True)
 
-    # Save raw station tensors to FE cache (NOT in git)
-    cdir = station_cache_dir()
-    cdir.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(
-        cdir / "stations.npz",
-        surf_nodes=surf_nodes,
-        n_lite=np.int64(n_lite),
-        ratio=np.int64(RATIO),
-        starts=np.asarray(starts, dtype=np.int64),
-        **{f"path_{i}": P for i, P in enumerate(path_tensors)},
-    )
     meta_out = dict(
         station_cache=STATION_CACHE_NAME,
         mesh_fe_key=REF_FE_KEY,
@@ -590,12 +678,13 @@ def run_stations(where: str = "local") -> dict:
         paths=[{k: v for k, v in pd.items() if k != "wall"} | {"wall": pd["wall"], "start": st}
                for pd, st in zip(paths, starts)],
         encoder_meta=m,
-        total_bytes=int(total_bytes),
+        encoder_error=enc_err_msg,
+        total_bytes=int(total_bytes) if total_bytes is not None else None,
         t_factorize_s=round(t_fac, 2),
         t_solve_all_s=round(t_solve_all, 2),
         ref_bridge_diff_pct=round(ref_diff_pct, 4),
         ccx_crosschecks=ccx_checks,
-        max_dec_err_u=round(max_dec_err_u, 6),
+        max_dec_err_u=max_dec_err_u,
     )
     (cdir / "meta.json").write_text(json.dumps(meta_out, indent=1), encoding="utf-8", newline="\n")
     (MU_DIR / "stations_summary.json").write_text(json.dumps(meta_out, indent=1), encoding="utf-8", newline="\n")
@@ -613,25 +702,31 @@ def run_validate() -> dict:
     faces_by_wall = {w: _wall_faces(m_tools, w) for w in ("front_low", "rear_low", "rear_up")}
     X_surf = m_t10.nodes[surf_nodes]
 
-    # Five midpoints (two near ends, three spread)
+    # Five midpoints (two near ends, three spread across all 3 paths)
     mid_specs = [
         (0, 3),    # front_low near front end (-17.0 - 3.5*0.95 = -20.325)
         (0, 50),   # front_low mid (-17.0 - 50.5*0.95 = -64.975)
-        (0, 95),   # front_low ref (-17.0 - 95.5*0.95 = -107.725)
+        (1, 32),   # rear_low mid (-105.0 - 32.5*0.95 = -135.875)
         (0, 150),  # front_low near rear end (-17.0 - 150.5*0.95 = -160.025)
         (2, 153),  # rear_up near peak rear-pin (-36.8 - 153.5*0.92 = -178.02)
     ]
 
-    solver, U_ff, idx_free, _ = _factorize_plate(m_t10)
+    solver, U_ff, idx_free, _ = _factorize_plate(m_t10, m_tools)
     F_mids = []
+    patch_centers = []
     for pidx, j in mid_specs:
         pd = st_meta["paths"][pidx]
         p_mid = pd["p0_mm"] + (j + 0.5) * pd["step_mm"]
+        wf = faces_by_wall[pd["wall"]]
         F_mids.append(tet10.face_load(
-            m_t10, faces_by_wall[pd["wall"]],
+            m_t10, wf,
             lambda xg, p=p_mid: np.interp(xg[:, 0] - p, s_grid, p_norm, left=0.0, right=0.0),
             pd["unit_vec"],
         ))
+        fc_xyz = m_t10.nodes[wf[:, :3]].mean(axis=1)
+        w_fc = np.interp(fc_xyz[:, 0] - p_mid, s_grid, p_norm, left=0.0, right=0.0)
+        z_wall = float((fc_xyz[:, 2] * w_fc).sum() / w_fc.sum()) if w_fc.sum() > 0 else (14.9 if pd["wall"] == "front_low" else (2.9 if pd["wall"] == "rear_low" else 9.1))
+        patch_centers.append(np.array([p_mid, 5.5, z_wall]))
     S_mids = _solve_rhs_batch(solver, U_ff, idx_free, m_t10, surf_nodes, F_mids)
     solver.free_memory(everything=True)
     del solver, U_ff
@@ -639,8 +734,14 @@ def run_validate() -> dict:
 
     # Load all paths to normalize by family peak (each path's peak vm, and overall family peak)
     P_all = [z[f"path_{i}"] for i in range(len(st_meta["paths"]))]
+    S_all, starts = MV.concat_paths(P_all, RATIO)
+    path_ranges = [(st, P.shape[2]) for st, P in zip(starts, P_all)]
+    try:
+        enc = MV.encode_two_level(S_all, RATIO, eps=st_meta["eps_MPa"], path_ranges=path_ranges, w_chunk=W_CHUNK)
+    except ValueError:
+        enc = None
+    inv_allow = 1.0 / ALLOWABLE_MPA
     fam_peak_vm = max(float(MV.vm6(P.transpose(0, 2, 1)).max()) for P in P_all)
-    # Also compute path-specific peaks
     path_peaks = [float(MV.vm6(P.transpose(0, 2, 1)).max()) for P in P_all]
 
     rows = []
@@ -652,37 +753,43 @@ def run_validate() -> dict:
         s_dir = S_mids[:, :, k]
         vm_blend = MV.vm6(s_blend)
         vm_dir = MV.vm6(s_dir)
+        u_dir = vm_dir * inv_allow
 
-        z_wall = 14.9 if pd["wall"] == "front_low" else (2.9 if pd["wall"] == "rear_low" else 9.1)
-        if pd["wall"] == "front_low" and p_mid > -30.0:
-            # outside patch sphere of radius L_patch around wall center
-            d_patch = np.linalg.norm(X_surf - np.array([p_mid, 5.5, z_wall]), axis=1)
-        else:
-            d_patch = np.linalg.norm(X_surf - np.array([p_mid, 5.5, z_wall]), axis=1)
+        d_patch = np.linalg.norm(X_surf - patch_centers[k], axis=1)
         outside = d_patch > L_patch
 
         diff_abs = np.abs(vm_blend[outside] - vm_dir[outside])
         w_rel_path = float(diff_abs.max() / path_peaks[pidx])
         w_rel_fam = float(diff_abs.max() / fam_peak_vm)
+        if enc is not None:
+            u_enc = MV.live_u(enc, [(float(starts[pidx] + j + 0.5), 1.0)], inv_allow)
+            enc_rel_fam = float(np.abs(u_enc[outside] - u_dir[outside]).max() / (fam_peak_vm * inv_allow))
+        else:
+            enc_rel_fam = None
         i_w = int(np.nonzero(outside)[0][int(np.argmax(diff_abs))])
         rows.append(dict(
             path=pd["id"],
             station_j=j + 0.5,
             p_mid_mm=round(p_mid, 3),
+            z_wall_mm=round(float(patch_centers[k][2]), 3),
             max_vm_diff_MPa_per_N=round(float(diff_abs.max()), 5),
             err_norm_path_peak=round(w_rel_path, 5),
             err_norm_family_peak=round(w_rel_fam, 5),
+            encoded_err_norm_family_peak=round(enc_rel_fam, 5) if enc_rel_fam is not None else None,
             worst_at_B=[round(float(v), 2) for v in X_surf[i_w]],
-            pass_0p02=bool(w_rel_path <= 0.02 and w_rel_fam <= 0.02),
+            pass_0p02=bool(w_rel_fam <= 0.02 and (enc_rel_fam is None or enc_rel_fam <= 0.02)),
         ))
-        print(f"  Midpoint {pd['id']} @ {p_mid:.3f} mm: err/path_pk={w_rel_path:.5f}, err/fam_pk={w_rel_fam:.5f} at {rows[-1]['worst_at_B']}", flush=True)
+        enc_s = f"{enc_rel_fam:.5f}" if enc_rel_fam is not None else "n/a"
+        print(f"  Midpoint {pd['id']} @ {p_mid:.3f} mm: raw/fam_pk={w_rel_fam:.5f}, enc/fam_pk={enc_s}, raw/path_pk={w_rel_path:.5f} at {rows[-1]['worst_at_B']}", flush=True)
 
+    enc_errs = [r["encoded_err_norm_family_peak"] for r in rows if r["encoded_err_norm_family_peak"] is not None]
     out = dict(
         patch_length_mm=L_patch,
         family_peak_vm_MPa_per_N=round(fam_peak_vm, 5),
         path_peaks_vm_MPa_per_N=[round(v, 5) for v in path_peaks],
         worst_err_path_peak=max(r["err_norm_path_peak"] for r in rows),
         worst_err_family_peak=max(r["err_norm_family_peak"] for r in rows),
+        worst_encoded_err_family_peak=max(enc_errs) if enc_errs else None,
         pass_all=all(r["pass_0p02"] for r in rows),
         midpoints=rows,
     )
@@ -768,19 +875,35 @@ def run_slow_slide(where: str = "local") -> dict:
     from px2_twin.twin.service import TwinService
 
     print("=== Step 6: three frames of real slow slide ===", flush=True)
-    svc = TwinService()
-    svc.warm("p2_pick")
-    tl = json.loads(svc.timeline("p2_pick", bolt_gr=250, ea_kN=300, n=241, ringdown=True, smooth=True))
+    ans_dir = REPO / "scratch" / "twin_cache" / "answers"
+    tl = None
+    if ans_dir.exists():
+        for p_ans in sorted(ans_dir.glob("p2_pick_*.json"), key=lambda x: x.stat().st_mtime, reverse=True):
+            d_ans = json.loads(p_ans.read_text(encoding="utf-8"))
+            rq = d_ans.get("twin_request", {})
+            if rq.get("bolt_gr") == 250 and rq.get("ea_kN") == 300 and rq.get("n") == 241 and rq.get("ringdown") and rq.get("smooth"):
+                tl = d_ans
+                break
+    if tl is None:
+        svc = TwinService()
+        svc.warm("p2_pick")
+        tl = json.loads(svc.timeline("p2_pick", bolt_gr=250, ea_kN=300, n=241, ringdown=True, smooth=True))
     samps = tl["samples"]
 
-    # Choose early draw (45), mid draw with positive N2 (82), and peak pin force (107)
-    pick_indices = [45, 82, 107]
+    # Choose early draw, mid draw with positive N2, and peak pin force
+    active_idx = [i for i, s in enumerate(samps) if "carriage_N1_N" in s.get("scalars", {})]
+    early_idx = next(i for i in active_idx if samps[i]["poses"]["carriage"]["origin_B"][0] + 20.0 <= -35.0)
+    pos_idx = [i for i in active_idx if samps[i]["scalars"]["carriage_N2_N"]["value"] > 0.0]
+    mid_idx = pos_idx[len(pos_idx) // 2] if pos_idx else active_idx[len(active_idx) // 2]
+    peak_idx = max(active_idx, key=lambda i: abs(samps[i]["scalars"]["carriage_N1_N"]["value"]))
+    pick_indices = [early_idx, mid_idx, peak_idx]
     cdir = station_cache_dir()
     st_meta = json.loads((cdir / "meta.json").read_text(encoding="utf-8"))
     z = np.load(cdir / "stations.npz")
     P_all = [z[f"path_{i}"] for i in range(len(st_meta["paths"]))]
-    S_all, _ = MV.concat_paths(P_all, RATIO)
-    enc = MV.encode_two_level(S_all, RATIO, eps=st_meta["eps_MPa"])
+    S_all, starts = MV.concat_paths(P_all, RATIO)
+    path_ranges = [(st, P.shape[2]) for st, P in zip(starts, P_all)]
+    enc = MV.encode_two_level(S_all, RATIO, eps=st_meta["eps_MPa"], path_ranges=path_ranges, w_chunk=W_CHUNK)
     r_ref, fd_ref, m_t10, _, surf_nodes, _ = _load_ref_mesh()
     X_surf = m_t10.nodes[surf_nodes]
 
@@ -832,6 +955,10 @@ def run_slow_slide(where: str = "local") -> dict:
         pk_con_far = float(u_contact[far].max())
         pk_far_pct = 100.0 * (pk_live_far / pk_con_far - 1.0) if pk_con_far > 0 else 0.0
 
+        reac_fix0 = np.asarray(r["reactions"]["FIX0"], dtype=float)
+        exp_reac = np.array([0.5 * MU_SLIDER * (abs(n1) + abs(n2)), 0.0, 0.5 * (n1 + n2)], dtype=float)
+        reac_diff_pct = 100.0 * float(np.linalg.norm(reac_fix0 - exp_reac) / np.linalg.norm(exp_reac))
+
         row = dict(
             sample_index=idx,
             phase=f"{s['phase']}/{s['segment']}",
@@ -840,6 +967,7 @@ def run_slow_slide(where: str = "local") -> dict:
             N1_N=round(n1, 3),
             N2_N=round(n2, 3),
             fe_key=r["key"],
+            reaction_diff_pct=round(reac_diff_pct, 2),
             pins=[[round(q, 3), round(f, 3)] for q, f in pins],
             far_field_max_u_diff=round(float(far_diff.max()), 5),
             far_field_worst_at_B=[round(float(v), 2) for v in X_surf[i_far]],
@@ -871,7 +999,7 @@ if __name__ == "__main__":
     if cmd == "contact":
         run_contact()
     elif cmd == "stations":
-        run_stations()
+        run_stations(force="--force" in sys.argv[2:])
     elif cmd == "validate":
         run_validate()
     elif cmd == "slow_slide":

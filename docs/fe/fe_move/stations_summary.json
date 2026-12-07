@@ -1,0 +1,126 @@
+{
+ "station_cache": "moving_midplate_v1",
+ "mesh_fe_key": "a1c13faeb28921f8",
+ "n_vertices": 39768,
+ "n_lite": 9924,
+ "ratio": 8,
+ "allowable_MPa": 455.0,
+ "max_live_N1": 356.0890886674828,
+ "eps_MPa": 0.004259233756198958,
+ "patch_length_mm": 2.998,
+ "starts": [
+  0,
+  168,
+  240
+ ],
+ "paths": [
+  {
+   "id": "front_pin_lower_wall",
+   "force": {
+    "scalar": "carriage_N1_N",
+    "sign": "positive"
+   },
+   "position": {
+    "coord": "rear_pin_x_B",
+    "offset_mm": 20.0
+   },
+   "unit_vec": [
+    -0.1,
+    0.0,
+    -0.5
+   ],
+   "p0_mm": -17.0,
+   "step_mm": -0.95,
+   "n": 161,
+   "wall": "front_low",
+   "start": 0
+  },
+  {
+   "id": "rear_pin_lower_wall",
+   "force": {
+    "scalar": "carriage_N2_N",
+    "sign": "positive"
+   },
+   "position": {
+    "coord": "rear_pin_x_B",
+    "offset_mm": 0.0
+   },
+   "unit_vec": [
+    -0.1,
+    0.0,
+    -0.5
+   ],
+   "p0_mm": -105.0,
+   "step_mm": -0.95,
+   "n": 65,
+   "wall": "rear_low",
+   "start": 168
+  },
+  {
+   "id": "rear_pin_upper_wall",
+   "force": {
+    "scalar": "carriage_N2_N",
+    "sign": "negative"
+   },
+   "position": {
+    "coord": "rear_pin_x_B",
+    "offset_mm": 0.0
+   },
+   "unit_vec": [
+    -0.1,
+    0.0,
+    0.5
+   ],
+   "p0_mm": -36.8,
+   "step_mm": -0.92,
+   "n": 161,
+   "wall": "rear_up",
+   "start": 240
+  }
+ ],
+ "encoder_meta": {
+  "n_vertices": 39768,
+  "n_fine": 401,
+  "ratio": 8,
+  "n_coarse": 51,
+  "window": 32,
+  "n_rows": 14137,
+  "max_windows": 8,
+  "eps": 0.004259233756198958
+ },
+ "encoder_error": null,
+ "total_bytes": 39847904,
+ "t_factorize_s": 18.01,
+ "t_solve_all_s": 621.42,
+ "ref_bridge_diff_pct": -0.0102,
+ "ccx_crosschecks": [
+  {
+   "name": "ccx_exact_front_m107",
+   "path": "front_pin_lower_wall",
+   "p_mm": -107.25,
+   "station_peak_vm_MPa_per_N": 1.63818,
+   "ccx_peak_vm_MPa_per_N": 1.63816,
+   "diff_pct": 0.0007,
+   "station_bridge_vm_MPa_per_N": 0.67654,
+   "ccx_bridge_vm_MPa_per_N": 0.67654,
+   "bridge_diff_pct": 0.001
+  },
+  {
+   "name": "ccx_exact_rearlow_m135",
+   "path": "rear_pin_lower_wall",
+   "p_mm": -135.4,
+   "station_peak_vm_MPa_per_N": 2.15837,
+   "ccx_peak_vm_MPa_per_N": 2.15835,
+   "diff_pct": 0.0009
+  },
+  {
+   "name": "ccx_exact_rearup_m174",
+   "path": "rear_pin_upper_wall",
+   "p_mm": -174.8,
+   "station_peak_vm_MPa_per_N": 0.1892,
+   "ccx_peak_vm_MPa_per_N": 0.1892,
+   "diff_pct": 0.0007
+  }
+ ],
+ "max_dec_err_u": 1.9e-05
+}
