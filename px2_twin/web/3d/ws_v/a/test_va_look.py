@@ -63,7 +63,7 @@ def test_every_cad_part_has_a_cad_appearance():
                     "Sear": "steel4140", "LimbClampSpacer": "pla", "MirrorLimbClampSpacer": "pla", "LimbCushion": "tpu",
                     "2x2 Oblong Slider": "iglidur", "IgliCoating": "iglidur", "3x27 Dowel": "dowel", "6X25": "dowel",
                     "TriggerPivotPin": "dowel", "M3x16": "screw", "M4 Nut": "zinc", "M3 Washer": "zinc",
-                    "M3 4mm Thick Spacer": "pom", "LoadSecondaryString^PX2": "dyneema"}.items():
+                    "M3 4mm Thick Spacer": "pom", "LoadPrimaryString_ext": "dyneema", "LoadCableP_ext": "dyneema", "LoadCableM_ext": "dyneema"}.items():
         assert keys.get(prod) == k, (prod, keys.get(prod), k)
 
 

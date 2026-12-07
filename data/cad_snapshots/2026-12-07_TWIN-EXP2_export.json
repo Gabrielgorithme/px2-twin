@@ -1,0 +1,45 @@
+{
+ "version": "2026-12-07_TWIN-EXP2_export",
+ "task": "TWIN-EXP2",
+ "date": "2026-12-07",
+ "frame": "B",
+ "units": "mm",
+ "provenance": "measured from CAD (SolidWorks 33.5.0 API via solidworks-2025 MCP, PX2.SLDASM Load configuration, opened read-only from disk, EditRebuild3 with zero errors/warnings, closed without saving)",
+ "purpose": "frame-check reference for tools/mesh_pipeline.py --snapshot on STEP/PX2_2026-12-07_b.STEP. Not a full CadSnapshot: the sims keep their own snapshot (2026-11-29_baseline for cad_baseline and p2_pick).",
+ "step": {
+  "file": "PX2_2026-12-07_b.STEP",
+  "path": "C:\\Users\\gabri\\OneDrive\\PX2\\STEP\\PX2_2026-12-07_b.STEP",
+  "bytes": 17106976,
+  "sha256": "4756861dda1e4d208c7dc5bbdbb9b53f0f154432461bbc2c0b75d00a242cd8ee"
+ },
+ "whats_wrong": [],
+ "load_pose": {
+  "axle_B": [
+   -65.0912,
+   84.9132
+  ],
+  "axle_component": "A. Cam-1/6X25-1",
+  "axle_origin_B_mm": [
+   -65.0912,
+   84.9132,
+   35.9003
+  ],
+  "axle_axis_B": [
+   2e-06,
+   0.0,
+   -1.0
+  ],
+  "axle_z_B": 23.4003,
+  "source": "A. Cam-1/6X25-1 cylinder axis (r 3.0): origin (-65.0912, 84.9132, 35.9003) mm, axis (2e-6, 0, -1); dowel 25 long, so centre z = 35.9003 - 12.5"
+ },
+ "left_cam_load": {
+  "component": "A. Cam-1/LeftCam-1",
+  "volume_mm3": 6170.6549,
+  "mass_g": 17.33954
+ },
+ "cad_files_read_only": {
+  "n_files": 166,
+  "identical_after": true,
+  "nut_v2_sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645"
+ }
+}

@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "MirrorSliderBody_MidPlateV2#1",
- "mesh_set": "px2_2026-12-04",
- "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
- "n_vertices": 2684,
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 3018,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "ce390cf411d9d9595fb4fb042b128fe4e5d9e839c5e0fa7fcf8e2e11400550b5",
+ "vertices_sha256": "a2e4b32b0aca3dfb10daf5d1e1483d41d19cc06c8fcd6677c20c3b6bdaec2a48",
  "load_case": "L1_cocking_MID_BR_pick_7075",
  "case_group": "latched",
  "load_applied": "carriage pins on MidPlateV2 (MID-BR pick point string_x_B -130.14, share 1.0 bound, front free): front [-15.032, -75.162] N (|N1| 150.32 N) at x -107.34, rear [-1.173, -5.865] N (|N2| 11.73 N) at x -127.34; string 140.7 N at E40",
@@ -51,7 +51,7 @@
    -7.5,
    12.098
   ],
-  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
   "vm_MPa": 221.37,
@@ -74,10 +74,10 @@
   "peak_within_one_element": true,
   "peak_value_diff_pct": -2.55,
   "peak_value_within_5pct": true,
-  "n_matching_points": 219,
-  "max_rel_diff_pct": 3.16,
+  "n_matching_points": 173,
+  "max_rel_diff_pct": 0.0,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.16
+  "max_vertex_to_fe_mm": 0.682
  }
 }
