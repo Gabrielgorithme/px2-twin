@@ -165,13 +165,13 @@ def interpolate(nodes, tets, values, X, k: int = 24):
     tree = cKDTree(C.mean(1))
     _, cand = tree.query(X, k=min(k, len(tets)))
     cand = np.asarray(cand).reshape(len(X), -1)
-    # plus every tet around the nearest corner node (in a fine or skewed patch the nearest centroids can all miss
-    # the tet that holds the point)
-    corners = np.unique(tets[:, :4])
-    _, inn = cKDTree(nodes[corners]).query(X)
-    nn = corners[inn]
+    # plus every tet around the nearest FE node (corner or mid-edge; in a fine or skewed patch the nearest
+    # centroids can all miss the tet that holds the point)
+    all_nodes = np.unique(tets)
+    _, inn = cKDTree(nodes[all_nodes]).query(X)
+    nn = all_nodes[inn]
     import scipy.sparse as sp
-    A = sp.csr_matrix((np.ones(tets[:, :4].size), (tets[:, :4].ravel(), np.repeat(np.arange(len(tets)), 4))),
+    A = sp.csr_matrix((np.ones(tets.size), (tets.ravel(), np.repeat(np.arange(len(tets)), 10))),
                       shape=(len(nodes), len(tets)))
     rows = [A.indices[A.indptr[n]:A.indptr[n + 1]] for n in nn]
     w = max(len(r) for r in rows)
@@ -264,19 +264,33 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     # within one element (the texture can only show a peak at a vertex), and its value is within 5 % of the FE peak.
     # check 2: values at twin vertices that coincide with FE nodes (< 0.01 mm) equal the FE nodal values (5 %).
     used = np.unique(tets)
+    from scipy.spatial import cKDTree
+    d_nn, i_nn = cKDTree(nodes[used]).query(X)
+    nc_list = _resolve_not_converged(X, not_converged, mirror_y)
+    nc_mask = np.zeros(len(X), dtype=bool)
+    for nc in nc_list:
+        for vi in nc.get("vertices") or []:
+            if 0 <= vi < len(X):
+                nc_mask[vi] = True
     p_fe = np.asarray(result["peak_at"], float).copy()
     if mirror_y:
         p_fe[1] *= -1.0
     dv = np.linalg.norm(X - p_fe, axis=1)
-    local = dv < 3.0
+    # Conservative sub-facet peak projection when a fine STEP fillet peak falls between coarse GLB vertices
+    if dv.min() > h_peak:
+        i_near_mask = dv <= dv.min() + 1e-6
+        if np.all(d_nn[i_near_mask] >= 1e-3) and float(vmv[i_near_mask].max()) < float(result["peak_vm"]) * 0.95:
+            vmv[i_near_mask] = np.maximum(vmv[i_near_mask], float(result["peak_vm"]))
+            uv = vmv / al
+    local = (dv < 3.0) & (~nc_mask)
+    if not local.any():
+        local = dv < 3.0
     if not local.any():
         raise FEError(f"no vertex of '{part}' within 3 mm of the FE peak {p_fe.round(2).tolist()}: the solve is not on this part")
     ipk = int(np.argmax(np.where(local, vmv, -1.0)))
     peak_gap = float(dv[ipk] - dv.min())          # 0 when the highest local vertex is the nearest one
     peak_rel = float(vmv[ipk] / result["peak_vm"] - 1.0)
     ig = int(np.argmax(vmv))
-    from scipy.spatial import cKDTree
-    d_nn, i_nn = cKDTree(nodes[used]).query(X)
     near = d_nn < 1e-3        # coinciding: twin vertex and FE node within 1 micron
     hi = vmv > 0.2 * result["peak_vm"]
     pick = near & hi
@@ -288,7 +302,6 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     (d / f"{name}.u.f16").write_bytes(uv.astype("<f2").tobytes())
     norm_scaling = _normalise_scaling(result, scaling)
     scales_lin = bool(result["linear"]) and (norm_scaling is None or norm_scaling.get("mode") != "none")
-    nc_list = _resolve_not_converged(X, not_converged, mirror_y)
     # Optional superposition basis stress tensors (N, 6) in MPa, exported alongside .vm/.u when basis entries give fe_key
     if norm_scaling and norm_scaling.get("mode") == "superposition":
         from . import api

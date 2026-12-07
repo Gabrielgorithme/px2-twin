@@ -202,6 +202,54 @@ def test_rot_inertia_zero_force_exact_torque():
     assert abs(float(net_M[2]) - (-1234.5)) < 1e-9
 
 
+def test_cylindrical_transform_cload_equilibrium(tmp_path):
+    """*CLOAD on nodes with *TRANSFORM TYPE=C transforms global forces to local (r, theta, z) cleanly."""
+    from tools.fe import case as fe_case, mesh as fe_mesh
+
+    c = fe_case.normalise(dict(
+        name="cyl_cload_eq",
+        geometry={"box": [2, -4, 0, 8, 8, 4]},
+        material="7075-T6",
+        h=3.0,
+        converge=False,
+        fix=[fe.fix(fe.plane("x", 2), "x", cyl=[[0, 0, 0], [0, 0, 1]])],
+        loads=[
+            fe.force(fe.plane("y", 4), [100.0, -50.0, 0.0]),
+            fe.rot_inertia([0, 0, 0], [0, 0, 1], 400.0),
+        ],
+    ))
+    m, _ = fe_mesh.build_mesh(c, c["h"], [])
+    inp = tmp_path / "cyl_cload_eq.inp"
+    info = ccx.write_inp(inp, m, c)
+
+    fix0_nodes, cl_loc = set(), {}
+    mode = None
+    for ln in inp.read_text(encoding="ascii").splitlines():
+        if ln.startswith("*"):
+            up = ln.upper()
+            mode = "F0" if up.startswith("*NSET, NSET=FIX0") else ("C" if up.startswith("*CLOAD") else None)
+            continue
+        if mode == "F0":
+            fix0_nodes.update(int(x) for x in ln.split(",") if x.strip())
+        elif mode == "C":
+            nid, dof, val = ln.split(",")
+            cl_loc.setdefault(int(nid), np.zeros(3))[int(dof) - 1] += float(val)
+
+    assert fix0_nodes
+    fg_sum = np.zeros(3)
+    for nid, f in cl_loc.items():
+        if nid in fix0_nodes:
+            p = m.nodes[nid - 1]
+            er = np.array([p[0], p[1], 0.0])
+            er /= np.linalg.norm(er)
+            et = np.cross([0.0, 0.0, 1.0], er)
+            fg_sum += f[0] * er + f[1] * et + f[2] * np.array([0.0, 0.0, 1.0])
+        else:
+            fg_sum += f
+    assert np.allclose(fg_sum, info["applied"], atol=1e-6)
+    assert np.allclose(info["applied"], [100.0, -50.0, 0.0], atol=1e-6)
+
+
 def test_winder_runner_delegation(tmp_path, monkeypatch):
     import threading
     monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path))

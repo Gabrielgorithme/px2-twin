@@ -102,14 +102,19 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
         b.write(f"*CONTACT PAIR, INTERACTION=SI{i}, TYPE=SURFACE TO SURFACE\nCS{i},CM{i}\n")
 
     fix_sets, moving = [], []
+    node_cyl: dict[int, tuple[np.ndarray, np.ndarray]] = {}
     for i, fx in enumerate(c["fix"]):
         nid = np.unique(mesh.bfaces[faces_or_fail(mesh, fx["on"], f"fix {i}")]) + 1
         b.write(f"*NSET, NSET=FIX{i}\n" + "\n".join(",".join(map(str, nid[j:j + 12])) for j in range(0, len(nid), 12)) + "\n")
         fix_sets.append(f"FIX{i}")
         if fx.get("cyl"):
             a = np.asarray(fx["cyl"][0], float)
-            bpt = a + np.asarray(fx["cyl"][1], float) / np.linalg.norm(fx["cyl"][1])
+            u_ax = np.asarray(fx["cyl"][1], float)
+            u_ax = u_ax / np.linalg.norm(u_ax)
+            bpt = a + u_ax
             b.write(f"*TRANSFORM, NSET=FIX{i}, TYPE=C\n" + ",".join(f"{v:.9g}" for v in (*a, *bpt)) + "\n")
+            for n0 in nid - 1:
+                node_cyl[int(n0)] = (a, u_ax)
         for d in fx["dofs"]:
             if fx.get("value", 0.0) == 0.0:
                 b.write(f"*BOUNDARY\nFIX{i},{DOF[d]},{DOF[d]}\n")
@@ -133,12 +138,13 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     if moving:
         b.write("*BOUNDARY\n" + "".join(moving))
     applied = np.zeros(3)
-    cl, dl = [], []
+    cload_global = np.zeros((len(mesh.nodes), 3), dtype=float)
+    dl = []
     for i, ld in enumerate(c["loads"]):
         if "rot_inertia" in ld:
             ids, f = _rot_inertia_nodal(mesh, ld["rot_inertia"])
             applied += f.sum(0)
-            cl += [f"{n + 1},{d + 1},{v:.9g}\n" for n, row in zip(ids, f) for d, v in enumerate(row) if abs(v) > 1e-12]
+            cload_global[ids] += f
             continue
         fidx = faces_or_fail(mesh, ld["on"], f"load {i}")
         if "pressure" in ld:
@@ -162,7 +168,26 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             raise FEError(f"load {i}: give 'force', 'pressure' or 'bearing'")
         ids, f = traction_nodal(mesh, fidx, t)
         applied += f.sum(0)
-        cl += [f"{n + 1},{d + 1},{v:.9g}\n" for n, row in zip(ids, f) for d, v in enumerate(row) if v != 0.0]
+        cload_global[ids] += f
+    cl = []
+    for n_idx in np.nonzero(np.any(np.abs(cload_global) > 1e-12, axis=1))[0]:
+        f_g = cload_global[n_idx]
+        if int(n_idx) in node_cyl:
+            a_orig, u_z = node_cyl[int(n_idx)]
+            d_pt = mesh.nodes[n_idx] - a_orig
+            r_vec = d_pt - (d_pt @ u_z) * u_z
+            rn = float(np.linalg.norm(r_vec))
+            if rn > 1e-12:
+                e_r = r_vec / rn
+                e_t = np.cross(u_z, e_r)
+                f_out = np.array([f_g @ e_r, f_g @ e_t, f_g @ u_z], dtype=float)
+            else:
+                f_out = f_g
+        else:
+            f_out = f_g
+        for d, v in enumerate(f_out):
+            if abs(v) > 1e-12:
+                cl.append(f"{n_idx + 1},{d + 1},{v:.9g}\n")
     if cl:
         b.write("*CLOAD\n" + "".join(cl))
     if dl:

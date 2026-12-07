@@ -43,7 +43,7 @@ U_S_POST_PART /= np.linalg.norm(U_S_POST_PART)
 U_S_POST_B = vec_part_to_B(U_S_POST_PART)
 
 # Minimal support patch centers away from bore & loaded roots (part frame)
-ANTIROT_PATCH_PART = [-15.0, -28.0, 0.0]   # unloaded outer R33 flat z=0 face
+ANTIROT_PATCH_PART = [-13.5, -24.5, 0.0]   # unloaded outer flat z=0 face (~3 mm clear of R33 groove)
 AXIAL_PATCH_PART = [0.0, 8.0, -4.2]       # bottom face away from bore & shear-out
 
 
