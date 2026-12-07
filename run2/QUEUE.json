@@ -2086,9 +2086,7 @@
    "needs_sw": false,
    "deps": [
     "GPU-1",
-    "FE-LIVE",
-    "FE-CAM",
-    "FE-TRIG"
+    "FE-LIVE"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py tests/test_fe_dmesh.py px2_twin/web/3d/ws_v/a/test_va_edge.py",
    "title": "Twin FE stress drawn on the FE mesh's own surface instead of the coarse CAD mesh, so the picture between edges is real (exporter + viewer, two detail levels)",
