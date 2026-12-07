@@ -59,9 +59,10 @@ def _assert_report(res: dict) -> None:
             for st_name in SETU_STAGES:
                 assert st_name in sc["stages"], (sc_name, st_name)
         if sc_name in ("effort", "fe_stress"):
-            for st_name in ("setU.refreshEffort", "appearance.looks", "appearance.markEffortTree", "appearance.legend"):
+            for st_name in ("setU.refreshEffort", "appearance.markEffortTree", "appearance.legend"):
                 assert st_name in sc["stages"], (sc_name, st_name)
             assert "appearance.effort" in sc["stages"], sc_name
+            assert sc["stages"].get("appearance.looks", {}).get("calls_per_step", 0) == 0
         if sc_name == "fe_stress":
             assert "appearance.feStress" in sc["stages"]
         for st_name, st in sc["stages"].items():
@@ -69,10 +70,17 @@ def _assert_report(res: dict) -> None:
             assert _is_finite_num(st["calls_per_step"]) and st["calls_per_step"] >= 0, (sc_name, st_name, st)
         assert _is_finite_num(sc["counts_per_step"]["hook:frame"])
         assert _is_finite_num(sc["counts_per_step"]["looks.apply"])
+        assert sc["counts_per_step"]["looks.apply"] == 0, (sc_name, sc["counts_per_step"])
         if sc_name != "orbit":
-            assert sc["counts_per_step"]["hook:frame"] >= 1
+            assert sc["counts_per_step"]["hook:frame"] == 1, (sc_name, sc["counts_per_step"])
+        else:
+            assert sc["counts_per_step"]["hook:frame"] == 0, (sc_name, sc["counts_per_step"])
         for dk in DOM_KEYS:
             assert _is_finite_num(sc["dom_mutations_per_step"][dk]) and sc["dom_mutations_per_step"][dk] >= 0
+        assert sc["dom_mutations_per_step"]["#tree"] == 0, (sc_name, sc["dom_mutations_per_step"])
+        assert sc["dom_mutations_per_step"]["#effort-legend"] == 0, (sc_name, sc["dom_mutations_per_step"])
+        assert sc["dom_mutations_per_step"]["#effort-panel"] == 0, (sc_name, sc["dom_mutations_per_step"])
+        assert sc["dom_mutations_per_step"]["#ws-contour"] <= 3, (sc_name, sc["dom_mutations_per_step"])
         for gk in GL_KEYS:
             assert _is_finite_num(sc["gl_uploads_per_step"][gk]) and sc["gl_uploads_per_step"][gk] >= 0
         for ik in INFO_KEYS:
@@ -83,12 +91,33 @@ def _assert_report(res: dict) -> None:
     assert sp["total_calls"] > 0 and sp["meshes_calls"] > 0 and sp["outlines_calls"] > 0
     assert _is_finite_num(sp["shadow_pass_calls_if_enabled"]) and sp["shadow_pass_calls_if_enabled"] >= 0
 
+    p1 = res["perf1_checks"]
+    sel = p1["selected_60_steps"]
+    assert sel["new_materials"] == 0, sel
+    assert sel["looks_apply_calls"] == 0, sel
+    assert sel["hook_frame_per_step"] == 1, sel
+    assert sel["dom_mutations"]["#tree"] == 0, sel
+    assert sel["dom_mutations"]["#effort-legend"] == 0, sel
+    assert sel["dom_mutations"]["#effort-panel"] == 0, sel
+    assert sel["dom_mutations"]["#ws-contour"] <= 3, sel
+    assert p1["drawer_open_tree_parity"]["checked"] > 100
+    assert p1["drawer_open_tree_parity"]["mismatches"] == [], p1["drawer_open_tree_parity"]
+    assert p1["drawer_open_right_parity"]["legend_match"] is True
+    assert p1["drawer_open_right_parity"]["panel_match"] is True
+    assert p1["input_burst_coalescing"]["slider_hooks"] == 1, p1["input_burst_coalescing"]
+    assert p1["input_burst_coalescing"]["slider_u_ok"] is True, p1["input_burst_coalescing"]
+    assert p1["input_burst_coalescing"]["strip_hooks"] == 1, p1["input_burst_coalescing"]
+    assert p1["paired_targeted"]["reduction_pct"] >= 60.0, p1["paired_targeted"]
+
 
 def test_perf_files_lf_and_no_external_urls():
     pat = re.compile(r"(?:src|href|from|import|fetch)\s*[=(]?\s*[\"'`]\s*(?:https?:)?//", re.I)
     files = [
         V3D / "perf.js",
         V3D / "viewer.js",
+        V3D / "looks.js",
+        V3D / "effort.js",
+        V3D / "ws" / "workstation.js",
         V3D / "ws_v" / "a" / "a.js",
         V3D / "ws_v" / "a" / "perf_check.js",
         V3D / "test_perf.py",
@@ -104,6 +133,25 @@ def test_perf_off_skips_timer_calls():
     src = (V3D / "perf.js").read_text(encoding="utf-8")
     assert "if (!perf.on) return fn();" in src
     assert "if (!perf.on) return;" in src
+
+
+def test_web_cache_headers_and_etag_304():
+    repo = V3D.parents[2]
+    if str(repo) not in sys.path:
+        sys.path.insert(0, str(repo))
+    from fastapi.testclient import TestClient
+    from px2_twin.api.server import app
+
+    client = TestClient(app)
+    r1 = client.get("/web/3d/viewer.js")
+    assert r1.status_code == 200
+    assert r1.headers.get("cache-control") == "no-cache"
+    etag = r1.headers.get("etag")
+    assert etag
+
+    r2 = client.get("/web/3d/viewer.js", headers={"If-None-Match": etag})
+    assert r2.status_code == 304
+    assert r2.headers.get("cache-control") == "no-cache"
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-check")
@@ -156,6 +204,13 @@ def test_perf_harness_desktop_and_phone(twin_server):
             kill_profile(hb.prof)
     assert alive(hb.prof) == []
 
+    base_path = V3D.parents[2] / "docs" / "handoffs" / "perf_baseline.json"
+    baseline = json.loads(base_path.read_text(encoding="utf-8")) if base_path.exists() else {}
     for label, res in results.items():
         print(f"va-perf-check ({label}):", json.dumps(res, indent=1))
         _assert_report(res)
+        if label in baseline:
+            for sc_name in ("effort", "fe_stress"):
+                b_ref = baseline[label]["scenarios"][sc_name]["stages"]["setU.refreshEffort"]["median_ms"]
+                c_ref = res["scenarios"][sc_name]["stages"]["setU.refreshEffort"]["median_ms"]
+                assert c_ref <= 0.4 * b_ref, (label, sc_name, c_ref, b_ref)

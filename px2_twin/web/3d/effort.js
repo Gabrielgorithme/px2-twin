@@ -169,6 +169,9 @@ export class EffortView {
     this.mats = new Map(); // node -> owned material of this look
     this.shownIdx = null;
     this.state = {}; // node -> what is shown (selftest)
+    this._parts = null;
+    this._look = null;
+    this._selected = null;
   }
 
   // A new answer: rows and the grey list of this answer, mapped onto the CAD parts.
@@ -214,35 +217,69 @@ export class EffortView {
     return { kind: "value", colour: effortColour(best.u), u: best.u, part: best.part, row: best.row, over: best.u > 1, held, heldFrom: held ? best.held_from : null, tag: `u ${fmtU(best.u)}${held ? " held" : ""}` };
   }
 
+  _ensureMat(node, look, selected) {
+    const key = `${node}|${look}`;
+    let m = this.mats.get(key);
+    if (!m) {
+      m = look === "engineering"
+        ? new THREE.MeshLambertMaterial({ side: THREE.DoubleSide })
+        : new THREE.MeshStandardMaterial({ metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide });
+      m.userData = { look, effort: true };
+      addHatch(m);
+      this.mats.set(key, m);
+      if (m.emissive) {
+        m.emissive.set(node === selected ? 0xff6a00 : 0x000000);
+        m.emissiveIntensity = node === selected ? 0.45 : 0;
+      }
+    }
+    return m;
+  }
+
+  _writeMat(m, st) {
+    m.color.set(st.colour);
+    m.userData.hatch.value = st.kind === "value" ? 0 : 1; // TWIN-UI4-B: the no-value cue
+    m.userData.hatchPx.value = HATCH_PX;
+    m.userData.hatched = st.kind !== "value";
+    m.userData.colour = st.colour;
+  }
+
   // Paint the CAD parts. Called after the look manager set the look's own materials (looks.apply), so switching
   // the overlay off is just looks.apply again. Engineering: flat colour; realistic: the PBR material tinted.
   paint(parts, look, selected, i) {
+    this._parts = parts;
+    this._look = look;
+    this._selected = selected;
     this.state = {};
     for (const p of parts) {
       const st = this.nodeState(p.node, i);
       this.state[p.node] = st;
-      const key = `${p.node}|${look}`;
-      let m = this.mats.get(key);
-      if (!m) {
-        m = look === "engineering"
-          ? new THREE.MeshLambertMaterial({ side: THREE.DoubleSide })
-          : new THREE.MeshStandardMaterial({ metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide });
-        m.userData = { look, effort: true };
-        addHatch(m);
-        this.mats.set(key, m);
-      }
-      m.color.set(st.colour);
-      m.userData.hatch.value = st.kind === "value" ? 0 : 1; // TWIN-UI4-B: the no-value cue
-      m.userData.hatchPx.value = HATCH_PX;
-      m.userData.hatched = st.kind !== "value";
+      const m = this._ensureMat(p.node, look, selected);
+      this._writeMat(m, st);
       if (m.emissive) {
         m.emissive.set(p.node === selected ? 0xff6a00 : 0x000000);
         m.emissiveIntensity = p.node === selected ? 0.45 : 0;
       }
-      m.userData.colour = st.colour;
       p.mesh.material = m;
     }
     this.shownIdx = i;
+  }
+
+  // Update only parts whose shown colour, kind or tag differs from the stored state; return changed node names.
+  updateSample(i) {
+    if (!this._parts || !this._look) return [];
+    const changed = [];
+    for (const p of this._parts) {
+      const st = this.nodeState(p.node, i);
+      const prev = this.state[p.node];
+      const diff = !prev || prev.colour !== st.colour || prev.kind !== st.kind || prev.tag !== st.tag;
+      this.state[p.node] = st;
+      if (!diff) continue;
+      const m = this._ensureMat(p.node, this._look, this._selected);
+      this._writeMat(m, st);
+      changed.push(p.node);
+    }
+    this.shownIdx = i;
+    return changed;
   }
 
   // Legend: colour bar from EFFORT_STOPS, ticks 0 / 0.5 / 1.0, the over-limit and grey swatches, the mode switch and
