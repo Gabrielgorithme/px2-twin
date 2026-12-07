@@ -1738,7 +1738,7 @@
      17.0
     ]
    },
-   "real_cad_count": 5,
+   "real_cad_count": 7,
    "real_cad": [
     {
      "a": "A. Arm-1/PlateArm-1",
@@ -1779,9 +1779,25 @@
      "group_b": "sear",
      "volume_mm3": 1.0458,
      "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs Sear-1 pivot boss at rear stop (CAD-D4 sear pivot z 9.59)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Slider-1/NutV2-1",
+     "group_a": "midarm",
+     "group_b": "nut",
+     "volume_mm3": 0.0529,
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs frozen NutV2-1 at rear stop (0.0529 mm3/side at th_twin=0 deg Load pose; 1.8867 mm3/side, 0.367 mm deep at true rear-stop th_twin=-4.58 deg [rot_B_CCW=+4.58 deg], blocking nut closing at th_twin~+0.84 deg)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2_M-1",
+     "b": "A. Slider-1/NutV2-1",
+     "group_a": "midarm",
+     "group_b": "nut",
+     "volume_mm3": 0.0529,
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs frozen NutV2-1 at rear stop (0.0529 mm3/side at th_twin=0 deg Load pose; 1.8867 mm3/side, 0.367 mm deep at true rear-stop th_twin=-4.58 deg [rot_B_CCW=+4.58 deg], blocking nut closing at th_twin~+0.84 deg)"
     }
    ],
-   "pose_artifact_count": 11,
+   "pose_artifact_count": 9,
    "unexpected_count": 0,
    "unexpected": [],
    "all_non_zero_count": 53,
@@ -2104,7 +2120,7 @@
      "group_a": "midarm",
      "group_b": "nut",
      "volume_mm3": 0.0529,
-     "classification": "pose_artifact_NutV2_saved_rest_pose (0.0000 mm3 at actual rear-stop -4.58 deg)"
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs frozen NutV2-1 at rear stop (0.0529 mm3/side at th_twin=0 deg Load pose; 1.8867 mm3/side, 0.367 mm deep at true rear-stop th_twin=-4.58 deg [rot_B_CCW=+4.58 deg], blocking nut closing at th_twin~+0.84 deg)"
     },
     {
      "a": "A. Arm-1/PlateMidarmV2_M-1",
@@ -2112,7 +2128,7 @@
      "group_a": "midarm",
      "group_b": "nut",
      "volume_mm3": 0.0529,
-     "classification": "pose_artifact_NutV2_saved_rest_pose (0.0000 mm3 at actual rear-stop -4.58 deg)"
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs frozen NutV2-1 at rear stop (0.0529 mm3/side at th_twin=0 deg Load pose; 1.8867 mm3/side, 0.367 mm deep at true rear-stop th_twin=-4.58 deg [rot_B_CCW=+4.58 deg], blocking nut closing at th_twin~+0.84 deg)"
     },
     {
      "a": "A. Slider-1/2x2 Oblong Slider-2",
@@ -2218,7 +2234,19 @@
     "4.3x0_vs_NutV2": 1.9037,
     "PlateArm_vs_M4x30-6": 6.5588,
     "SliderSpacer_vs_BoltHoldArm": 5.8869,
-    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3": 0.0,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3": 1.8867,
+    "PlateMidarmV2_M_vs_NutV2_at_minus4p58deg_mm3": 1.8867,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_depth_mm": 0.3674,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_bbox_B_mm": [
+     -189.7504,
+     0.0,
+     8.7487,
+     -187.3885,
+     2.5,
+     9.7298
+    ],
+    "PlateMidarmV2_vs_NutV2_blocking_th_twin_deg": 0.8356,
+    "NutV2_at_minus4p58deg_vs_sear_nose_dowel_mm3": 0.0,
     "non_manifold_min_clearance_mm": 5.8876
    }
   }

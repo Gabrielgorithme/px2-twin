@@ -506,8 +506,8 @@
    }
   },
   "rear_stop": {
-   "real_cad_count": 5,
-   "pose_artifact_count": 11,
+   "real_cad_count": 7,
+   "pose_artifact_count": 9,
    "unexpected_count": 0,
    "all_non_zero_count": 53,
    "clearances_mm": {
@@ -517,7 +517,19 @@
     "4.3x0_vs_NutV2": 1.9037,
     "PlateArm_vs_M4x30-6": 6.5588,
     "SliderSpacer_vs_BoltHoldArm": 5.8869,
-    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3": 0.0,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3": 1.8867,
+    "PlateMidarmV2_M_vs_NutV2_at_minus4p58deg_mm3": 1.8867,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_depth_mm": 0.3674,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_bbox_B_mm": [
+     -189.7504,
+     0.0,
+     8.7487,
+     -187.3885,
+     2.5,
+     9.7298
+    ],
+    "PlateMidarmV2_vs_NutV2_blocking_th_twin_deg": 0.8356,
+    "NutV2_at_minus4p58deg_vs_sear_nose_dowel_mm3": 0.0,
     "non_manifold_min_clearance_mm": 5.8876
    }
   }

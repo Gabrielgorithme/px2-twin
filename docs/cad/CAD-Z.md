@@ -4,7 +4,7 @@ Read-only verification of `C:\Users\gabri\OneDrive\PX2\Assemblies\PX2.SLDASM` (S
 
 ## 1. Integrity, Backups, and Outputs
 
-- **Backups (pre-session):** `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-07_CAD-Z_run2_round2.zip` and `PX2_backup_2026-12-07_CAD-Z_run2_round3.zip` (70,199,057 bytes).
+- **Backups (pre-session):** `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-07_CAD-Z_run2_round2.zip` through `round5.zip` (`round3.zip`: 70,199,057 bytes; zero CAD changes across rounds 2–5).
 - **Source assembly:** `PX2.SLDASM` (4,869,243 bytes, SHA-256 `4d71078e0e0f91ac2f88bae432e92f86fe5a3e929f09237b626633b14d26a8d0`).
 - **Frozen `NutV2.SLDPRT`:** SHA-256 `9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645` (unchanged).
 - **Read-only disk check:** 166 files before, 166 after, 0 added, 0 removed, 0 modified, 0 lock files (`identical: true`).
@@ -25,5 +25,5 @@ Read-only verification of `C:\Users\gabri\OneDrive\PX2\Assemblies\PX2.SLDASM` (S
   - `stowed` (`x = -19.1777`): 2 real CAD clashes (`PlateMidarmV2-2` vs `MidPlateV2-1` `25.9062 mm³`, `PlateMidarmV2_M-1` vs `MirrorMidPlateV2-2` `17.1974 mm³`) — Gabriel's deferred `DESIGN_LOCK §6` stow relief.
   - `full_draw_latched` (`x = -180.50`): 1 real CAD clash (`3x27 Dowel-1` vs `HandleLeft-1` `9.1145 mm³`).
   - `full_draw` (`x = -180.7944`): 3 real CAD clashes (`3x27 Dowel-1` vs `HandleLeft-1` `9.1145 mm³`, `PlateArm` / `_M` vs `HandleLeft/Right` `0.1380 / 0.1385 mm³`).
-  - `rear_stop` (`x = -183.5197`, crank `139.696°`): 5 real CAD clashes — **new CAD-Z finding** `PlateMidarmV2-2` & `_M-1` vs `Sear-1` R3.05 pivot boss (`1.0458 / 1.0459 mm³`, onset past `x = -183.00`), plus `PlateArm` / `_M` vs `HandleLeft/Right` (`58.5145 / 58.4736 mm³`) and `3x27 Dowel-1` vs `HandleLeft-1` (`9.1145 mm³`). `PlateMidarmV2` vs `NutV2-1` at `-4.58°` is `0.0000 mm³`.
+  - `rear_stop` (`x = -183.5197`, crank `139.696°`): **7 real CAD clashes** — **new latch-blocking clash** `PlateMidarmV2-2` & `_M-1` vs frozen `NutV2-1` (`0.0529 mm³/side` at `th_twin = 0.00°` Load; **`1.8867 mm³/side`**, `0.367 mm` deep, bbox `x [-189.75, -187.39], z [8.75, 9.73]` at true rear-stop `th_twin = -4.58°` / `rot_B_CCW = +4.58°`, blocking nut closing at `th_twin = +0.84°`, 4th `~0.7 mm` top-edge relief flagged for Gabriel's sign-off / `GAB-RELIEFS`), **new CAD-Z finding** `PlateMidarmV2-2` & `_M-1` vs `Sear-1` R3.05 pivot boss (`1.0458 / 1.0459 mm³`, onset past `x = -183.00`), plus `PlateArm` / `_M` vs `HandleLeft/Right` (`58.5145 / 58.4736 mm³`) and `3x27 Dowel-1` vs `HandleLeft-1` (`9.1145 mm³`).
 - **Live drift vs `p2_pick` (`drift_report.json`):** 20 match, 2 explained (`E_GPa` 35 vs 40, `NutV2` D2 vs A2 card), 6 drift (`secondary_post_B` CAD-A3 `(b)` move, `CableKnob-2` `-0.100 mm` HandleMiddle asymmetry, `NutV2` thickness `6.625` vs `6.60 mm`, `PinPathsLocal` `1.000 mm` overshoot, `RearPin_TravelLimit` `165.340` vs `164.342 mm`, `LeftCam-1` Preload in-memory drift `[-0.2902, +1.7079, +1.1661] mm`).

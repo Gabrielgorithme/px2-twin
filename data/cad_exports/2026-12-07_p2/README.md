@@ -14,7 +14,7 @@ Read-only verification and export of `OneDrive\PX2\Assemblies\PX2.SLDASM` (Solid
 | Source assembly | `C:\Users\gabri\OneDrive\PX2\Assemblies\PX2.SLDASM` (4,869,243 bytes, SHA-256 `4d71078e0e0f91ac2f88bae432e92f86fe5a3e929f09237b626633b14d26a8d0`) |
 | Frozen `NutV2.SLDPRT` | `C:\Users\gabri\OneDrive\PX2\Components\NutV2.SLDPRT` (SHA-256 `9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645`, unchanged) |
 | Read-only disk check | 166 files before, 166 after, 0 added, 0 removed, 0 modified, 0 lock files (`identical: true`) |
-| Backups (pre-session) | `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-07_CAD-Z_run2_round2.zip`, `round3.zip` (70,199,057 bytes), & `round4.zip` (zero CAD changes across rounds 2–4) |
+| Backups (pre-session) | `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-07_CAD-Z_run2_round2.zip`, `round3.zip` (70,199,057 bytes), `round4.zip`, & `round5.zip` (zero CAD changes across rounds 2–5) |
 | Full-assembly STEP | `C:\Users\gabri\OneDrive\PX2\STEP\PX2_2026-12-07.STEP` (AP214, 17,106,764 bytes, SHA-256 `e7bc608ccaf23decde5a7e96864167d68bb9ce53c14858d5007ce480e0b12b1e`) |
 | As-built snapshot | `data/cad_snapshots/2026-12-07_CAD-Z_asbuilt.json` |
 
@@ -95,22 +95,24 @@ Exact `manifold3d` boolean intersection of all 226 manifold visible Load meshes 
 | `mid_stroke` | -108.0000 | 71.749 | **0** | 0 | 0 | 13.0504 | PlateMidarmV2 vs Trigger `28.37`, SliderSpacer vs BoltHoldArm `49.30` |
 | `full_draw` | -180.7944 | 133.600 | **3** | 7 | 0 | 7.3116 | PlateMidarmV2 vs Trigger `1.4357`, MidPlate2 vs PlateSliderV3 `1.8380` |
 | `full_draw_latched` | -180.5000 | 133.009 | **1** | 7 | 0 | 7.4625 | PlateMidarmV2 vs Trigger `1.8671`, MidPlate2 vs PlateSliderV3 `2.0218` |
-| `rear_stop` | -183.5197 | 139.696 | **5** | 11 | 0 | 5.8876 | PlateMidarmV2 vs Trigger `0.4676`, MidPlate2 vs PlateSliderV3 `0.7436`, NutV2 at `-4.58°`: **`0.0000 mm³`** |
+| `rear_stop` | -183.5197 | 139.696 | **7** | 9 | 0 | 5.8876 | PlateMidarmV2 vs Trigger `0.4676`, MidPlate2 vs PlateSliderV3 `0.7436`, NutV2 at `-4.58°`: **CLASH `1.8867 mm³/side` (`0.367 mm` deep, blocks at `+0.84°`)** |
 
 ### Real CAD Interferences Found (`pose_interference.json`)
 
 1. **`stowed` (2 items, `25.9062` & `17.1974 mm³`):** `PlateMidarmV2-2` vs `SliderBody_MidPlateV2-1` and `PlateMidarmV2_M-1` vs `MirrorSliderBody_MidPlateV2-2` (`26.389 / 17.442 mm³` in SW static check). Expected: Gabriel's deferred `DESIGN_LOCK §6` `PlateMidarmV2` top-edge stow relief (`4.0°`, `>= 2.47 mm`) is not yet in CAD.
 2. **`full_draw_latched` (1 item, `9.1145 mm³`):** `3x27 Dowel-1` vs `HandleLeft-1`. Crank pin extends to `y = +16.5 mm` past `HandleLeft-1` inner pocket wall `y = +15.2 mm` (present through `full_draw` and `rear_stop`).
 3. **`full_draw` (3 items):** `3x27 Dowel-1` vs `HandleLeft-1` (`9.1145 mm³`), plus `PlateArm-1` vs `HandleLeft-1` (`0.1380 mm³`) and `PlateArm_ M-1` vs `HandleRight-1` (`0.1385 mm³`) — handles lack 140° crank relief (`CORE-02`).
-4. **`rear_stop` (5 items):**
+4. **`rear_stop` (7 items):**
+   - **NEW latch-blocking finding:** `PlateMidarmV2-2` vs frozen `NutV2-1` (`0.0529 mm³` at `th_twin = 0.00°` Load; **`1.8867 mm³`** at true rear-stop `th_twin = -4.58°` / `rot_B_CCW = +4.58°`) and `PlateMidarmV2_M-1` vs frozen `NutV2-1` (`0.0529 mm³` at Load; **`1.8867 mm³`** at `-4.58°`), `0.367 mm` deep, bbox `x [-189.75, -187.39], y [±0.00, ±2.50], z [8.75, 9.73]` mm — midarm top edge blocks nut closing at `th_twin = +0.84°` (`0.8356°`) so the crossbow will not latch; needs a `~0.7 mm` relief on the `PlateMidarmV2` / `_M` top edge since `NutV2` is frozen.
    - **NEW CAD-Z finding:** `PlateMidarmV2-2` vs `Sear-1` (`1.0458 mm³`) and `PlateMidarmV2_M-1` vs `Sear-1` (`1.0459 mm³`), bbox `x [-194.62, -192.93], y [±0.00, ±2.50], z [6.44, 7.86]` mm — midarm upper edge clips the `Sear-1` R3.05 pivot boss (raised to `z 9.59` in `CAD-D4`) in the final `0.5 mm` of over-travel (`0.0000 mm³` at `x = -183.00`, `1.0459 mm³` at `x = -183.52`).
    - `PlateArm-1` vs `HandleLeft-1` (`58.5145 mm³`) and `PlateArm_ M-1` vs `HandleRight-1` (`58.4736 mm³`).
    - `3x27 Dowel-1` vs `HandleLeft-1` (`9.1145 mm³`).
-   - **Verified clean:** `PlateMidarmV2` vs `NutV2-1` at its actual rear-stop angle `-4.58°` (`TRIG-CHK2`) is **`0.0000 mm³`** (the `0.0529 mm³/side` overlap at saved `+0.749°` is a pose artifact).
 
-### Accepted Exception (Gabriel Decision (a), 2026-12-07)
+### Accepted Exception (Gabriel Decision (a), 2026-12-07) & 4th Relief Pending Sign-Off
 
-Gabriel accepted the verified `2026-12-07_p2` export pack as-is with CAD kept untouched (read-only), deferring all three CAD reliefs above (`PlateMidarmV2` `~0.8 mm` sear-boss clearance at `rear_stop`, `PlateMidarmV2` `4.0° >= 2.47 mm` top-edge stow relief, and `HandleLeft`/`HandleRight` `140°` crank relief + `3x27 Dowel-1` centering) to final manual task **`GAB-RELIEFS`** after the twin is done.
+Gabriel decision (a) (`2026-12-07`) accepted the `2026-12-07_p2` export pack as-is with CAD kept untouched (read-only), deferring the original three CAD reliefs (`PlateMidarmV2` `~0.8 mm` sear-boss clearance at `rear_stop`, `PlateMidarmV2` `4.0° >= 2.47 mm` top-edge stow relief, and `HandleLeft`/`HandleRight` `140°` crank relief + `3x27 Dowel-1` centering) to final manual task **`GAB-RELIEFS`** after the twin is done.
+
+**NOT covered by decision (a) — pending Gabriel's sign-off / addition to `GAB-RELIEFS`:** the **4th latch-blocking `PlateMidarmV2` / `_M` vs frozen `NutV2-1` relief (`~0.7 mm` on the `PlateMidarmV2` / `_M` top edge)** identified after correcting the nut closing rotation sign (`+4.58°` CCW in Frame B).
 
 ### SolidWorks Static Interference Summary (`raw/cadz_interference_*.json`)
 
@@ -244,10 +246,11 @@ Static reference on the STR-03 pick (`cam D`, `30 × 5 mm` limbs, `E = 35 GPa`, 
 1. **Stowed height `23.228` against `23.0` (`STOW-01`):** Nominal saved CAD stowed carriage top is `22.8005 mm` (`<= 23.0 mm`; rear-cap no-play `22.8075 mm`), but under `±0.05 mm` slot play (`STOW-01`) the carriage top reaches **`23.228 mm`** on 3/9 corner cases and 17/121 play grid points (`+0.228 mm` above the `23.0 mm` limit).
 2. **`PinPathsLocal` `1.000 mm` past the master:** `SliderBody_OutPlateV2` `PinPathsLocal` rear-pin line extends to `x_B = -18.1797 mm`, **`1.000 mm` past** master `PinPaths-SliderBody_SlotMaster` (`-19.1797 mm`). Physical slot end caps stop the carriage at stow within `0.002 mm`; model-only mismatch.
 3. **`RearPin_TravelLimit` `165.340` against `164.342`:** `A. Slider` distance-limit mate `RearPin_TravelLimit` allows `0.900..165.340 mm` from the front end of `PinPathsLocal`, against the master stow-to-stop span of **`164.342 mm`** (`+0.998 mm`).
-4. **Real CAD interferences found by CAD-Z (accepted exception for `2026-12-07_p2` per Gabriel decision (a), 2026-12-07; deferred to final manual task `GAB-RELIEFS` after the twin is done):**
-   - **NEW:** `PlateMidarmV2` / `_M` vs `Sear-1` R3.05 pivot boss at `rear_stop` (**`1.0458 / 1.0459 mm³`** per side, bbox `x [-194.62, -192.93], y [±0..±2.5], z [6.44, 7.86]`, occurring only in the final `0.5 mm` of over-travel past `x = -183.00`). Needs a small `~0.8 mm` relief on the `PlateMidarmV2` top edge above the sear boss.
-   - **Deferred Gabriel edit (`DESIGN_LOCK §6`):** `PlateMidarmV2` / `_M` vs `MidPlateV2` / mirror at `stowed` (`25.9062 / 17.1974 mm³` mesh; `26.389 / 17.442 mm³` SW) — needs Gabriel's `4.0°`, `>= 2.47 mm` top-edge stow relief.
-   - **Known Run 1 handle / crank-pin clashes (`CORE-02`):** `PlateArm` / `_M` vs `HandleLeft/Right` (`0.138 mm³/side` at `full_draw`, `58.5 mm³/side` at `rear_stop`; handles lack 140° crank relief) and `3x27 Dowel-1` vs `HandleLeft-1` (`9.1145 mm³`, pin protrudes to `y = +16.5` past pocket wall `y = 15.2`).
+4. **Real CAD interferences found by CAD-Z (original 3 accepted under Gabriel decision (a), 2026-12-07, deferred to `GAB-RELIEFS`; 4th latch-blocking relief pending Gabriel's sign-off / addition to `GAB-RELIEFS`):**
+   - **PENDING SIGN-OFF (4th latch-blocking relief, NOT covered by decision (a)):** `PlateMidarmV2` / `_M` vs frozen `NutV2-1` at `rear_stop` (`0.0529 mm³/side` at `th_twin = 0.00°` Load; **`1.8867 mm³/side`**, `0.367 mm` deep, bbox `x [-189.75, -187.39], y [±0..±2.5], z [8.75, 9.73]` at true rear-stop `th_twin = -4.58°` / `rot_B_CCW = +4.58°`). Midarm top edge blocks nut closing at `th_twin = +0.84°` (`0.8356°`) so the crossbow will not latch; needs a **`~0.7 mm` relief on the `PlateMidarmV2` / `_M` top edge** (since `NutV2` is frozen, blendable with the adjacent `~0.8 mm` sear-boss relief).
+   - **Accepted in decision (a):** `PlateMidarmV2` / `_M` vs `Sear-1` R3.05 pivot boss at `rear_stop` (**`1.0458 / 1.0459 mm³`** per side, bbox `x [-194.62, -192.93], y [±0..±2.5], z [6.44, 7.86]`, occurring only in the final `0.5 mm` of over-travel past `x = -183.00`). Needs a small `~0.8 mm` relief on the `PlateMidarmV2` top edge above the sear boss.
+   - **Accepted in decision (a) (`DESIGN_LOCK §6`):** `PlateMidarmV2` / `_M` vs `MidPlateV2` / mirror at `stowed` (`25.9062 / 17.1974 mm³` mesh; `26.389 / 17.442 mm³` SW) — needs Gabriel's `4.0°`, `>= 2.47 mm` top-edge stow relief.
+   - **Accepted in decision (a) (`CORE-02`):** `PlateArm` / `_M` vs `HandleLeft/Right` (`0.138 mm³/side` at `full_draw`, `58.5 mm³/side` at `rear_stop`; handles lack 140° crank relief) and `3x27 Dowel-1` vs `HandleLeft-1` (`9.1145 mm³`, pin protrudes to `y = +16.5` past pocket wall `y = 15.2`).
 5. **Remaining low-priority model sync items:**
    - `LeftCam-1` in-memory `Preload` switch drift (`[-0.2902, +1.7079, +1.1661] mm` vs `MirrorLeftCam-1`, `STR-MODEL-CAD`).
    - `HandleMiddle` `21.1` vs `21.0 mm` width causing `-0.100 mm` y asymmetry on `CableKnob-2` (`y = -38.5992` vs `+38.4992`).

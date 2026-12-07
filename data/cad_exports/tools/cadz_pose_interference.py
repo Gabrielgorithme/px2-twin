@@ -147,7 +147,11 @@ def classify_pair(a: str, b: str, pose_name: str, vol: float) -> str:
     if ("PlateMidarmV2" in sa or "PlateMidarmV2" in sb) and ("Sear-1" in sa or "Sear-1" in sb):
         return "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs Sear-1 pivot boss at rear stop (CAD-D4 sear pivot z 9.59)"
     if ("PlateMidarmV2" in sa or "PlateMidarmV2" in sb) and ("NutV2-1" in sa or "NutV2-1" in sb):
-        return "pose_artifact_NutV2_saved_rest_pose (0.0000 mm3 at actual rear-stop -4.58 deg)"
+        return (
+            "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs frozen NutV2-1 at rear stop "
+            "(0.0529 mm3/side at th_twin=0 deg Load pose; 1.8867 mm3/side, 0.367 mm deep at "
+            "true rear-stop th_twin=-4.58 deg [rot_B_CCW=+4.58 deg], blocking nut closing at th_twin~+0.84 deg)"
+        )
     if "Oblong Slider" in sa and ("SliderBody_" in sb or "MirrorSliderBody_" in sb) and vol < 0.35:
         return "slot_cap_or_STL_chordal_fit (<0.35 mm3)"
     if vol < 0.01:
@@ -381,13 +385,48 @@ def main() -> None:
             clearances["closer_bushings_aligned_plus31deg_vs_MidPlateV2_mm3"] = slot_aligned
 
         if pose_name == "rear_stop":
+            # px2_twin/core/frames.py::n_to_b reflects X (x_B = ox - x_N, z_B = oz + y_N), so
+            # rot_B_CCW = -th_twin. CAD Load sits at th_twin = 0.00 deg (sear-nose dowel contact);
+            # closing to true rear-stop th_twin = -4.58 deg is rot_B_CCW = +4.58 deg.
+            nut_piv = np.array([-185.9867, 16.0])
             nut_rs = manifolds["A. Slider-1/NutV2-1"].transform(
-                rot_xz_4x3(math.radians(-5.329), np.array([-185.9867, 16.0])).tolist()
+                rot_xz_4x3(math.radians(4.58), nut_piv).tolist()
             )
-            v_nut_rs = 0.0
-            for mp_name in ("A. Arm-1/PlateMidarmV2-2", "A. Arm-1/PlateMidarmV2_M-1"):
-                v_nut_rs = max(v_nut_rs, float((pose_mf[mp_name] ^ nut_rs).volume()))
-            clearances["PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3"] = round(v_nut_rs, 4)
+            v_dowel_rs = float((nut_rs ^ manifolds["A. Slider-1/3x10 Dowel-1"]).volume())
+            assert v_dowel_rs < 1e-6, f"Sign check failed: NutV2 vs sear nose dowel = {v_dowel_rs} mm3"
+
+            inter_pos = pose_mf["A. Arm-1/PlateMidarmV2-2"] ^ nut_rs
+            inter_neg = pose_mf["A. Arm-1/PlateMidarmV2_M-1"] ^ nut_rs
+            v_pos = float(inter_pos.volume())
+            v_neg = float(inter_neg.volume())
+            bb_pos = inter_pos.bounding_box()
+
+            pts2 = np.asarray(inter_pos.to_mesh().vert_properties)[:, [0, 2]]
+            i_min = int(np.argmin(pts2[:, 0]))
+            i_max = int(np.argmax(pts2[:, 0]))
+            ch = pts2[i_max] - pts2[i_min]
+            ch_u = ch / np.linalg.norm(ch)
+            ch_n = np.array([-ch_u[1], ch_u[0]])
+            perp = (pts2 - pts2[i_min]) @ ch_n
+            perp_depth = float(perp.max() - perp.min())
+
+            lo, hi = -1.0, 0.0
+            for _ in range(25):
+                mid = 0.5 * (lo + hi)
+                nut_mid = manifolds["A. Slider-1/NutV2-1"].transform(
+                    rot_xz_4x3(math.radians(mid), nut_piv).tolist()
+                )
+                if float((pose_mf["A. Arm-1/PlateMidarmV2-2"] ^ nut_mid).volume()) > 1e-7:
+                    hi = mid
+                else:
+                    lo = mid
+
+            clearances["PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3"] = round(v_pos, 4)
+            clearances["PlateMidarmV2_M_vs_NutV2_at_minus4p58deg_mm3"] = round(v_neg, 4)
+            clearances["PlateMidarmV2_vs_NutV2_at_minus4p58deg_depth_mm"] = round(perp_depth, 4)
+            clearances["PlateMidarmV2_vs_NutV2_at_minus4p58deg_bbox_B_mm"] = [round(float(x), 4) for x in bb_pos]
+            clearances["PlateMidarmV2_vs_NutV2_blocking_th_twin_deg"] = round(-lo, 4)
+            clearances["NutV2_at_minus4p58deg_vs_sear_nose_dowel_mm3"] = round(v_dowel_rs, 4)
 
         if non_manifold and moving_names:
             from scipy.spatial import cKDTree
