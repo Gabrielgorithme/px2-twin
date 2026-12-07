@@ -196,45 +196,67 @@ def count_rows_prefix(enc: dict, n_lite: int) -> int:
     return last_r0 + n_win
 
 
+def _ensure_decode_cache(enc: dict) -> dict:
+    """Build contiguous float32 coarse table and flat row lookup once per loaded/encoded dict."""
+    if "c_t" in enc and "f32" in enc and "row_v" in enc and "j0_all" in enc:
+        return enc
+    m = enc["meta"]
+    nc = int(m["n_coarse"])
+    V = int(m["n_vertices"])
+    c4_raw = enc["coarse"]
+    c_t = np.empty((nc, V, 6), dtype=np.float32)
+    c_t[:, :, :3] = c4_raw[:, :nc, :3].transpose(1, 0, 2)
+    c_t[:, :, 3:] = c4_raw[:, nc:, :3].transpose(1, 0, 2)
+    f32 = enc["fine"].astype(np.float32)
+    if len(f32):
+        r = enc["row"].astype(np.int64) - 1
+        va = np.flatnonzero(r >= 0)
+        r0 = r[va]
+        nw = np.maximum(1, np.rint(f32[r0, 1, 3]).astype(np.int64))
+        row_v = np.repeat(va, nw)
+        j0_all = f32[:, 0, 3].copy()
+    else:
+        row_v = np.empty(0, dtype=np.int64)
+        j0_all = np.empty(0, dtype=np.float32)
+    enc["c_t"] = c_t
+    enc["f32"] = f32
+    enc["row_v"] = row_v
+    enc["j0_all"] = j0_all
+    return enc
+
+
 def decode(enc: dict, q: float, n: int | None = None) -> np.ndarray:
     """Unit-load tensors (n, 6) at fine station coordinate q (a float). Matches the GPU shader."""
-    m, row = enc["meta"], enc["row"]
-    if "c32" not in enc:                                                 # half floats convert slowly: do it once
-        enc["c32"], enc["f32"] = enc["coarse"].astype(np.float32), enc["fine"].astype(np.float32)
-    c4, f4 = enc["c32"], enc["f32"]
-    n = m["n_vertices"] if n is None else n
+    _ensure_decode_cache(enc)
+    m = enc["meta"]
+    c_t, f4, row_v, j0_all = enc["c_t"], enc["f32"], enc["row_v"], enc["j0_all"]
+    V = int(m["n_vertices"])
+    n = V if n is None else n
     nc, W, nf = m["n_coarse"], m["window"], m["n_fine"]
     q = float(min(max(q, 0.0), nf - 1))
     qc = q / m["ratio"]
     a = min(int(qc), nc - 2)
     f = np.float32(qc - a)
-    c = c4[:n]
-    out = np.concatenate([(1 - f) * c[:, a, :3] + f * c[:, a + 1, :3], (1 - f) * c[:, nc + a, :3] + f * c[:, nc + a + 1, :3]], axis=1)
-    r = row[:n].astype(np.int64) - 1
-    v_act = np.flatnonzero(r >= 0)
-    if len(v_act) and len(f4):
-        r0 = r[v_act]
-        n_win = np.maximum(1, np.rint(f4[r0, 1, 3]).astype(np.int64))
-        max_w = int(n_win.max())
-        done = np.zeros(len(v_act), dtype=bool)
-        for k in range(max_w):
-            cand = (k < n_win) & (~done)
-            if not cand.any():
-                break
-            rk = r0[cand] + k
-            ql = q - f4[rk, 0, 3]
-            ok = (ql >= 0) & (ql <= W - 1)
-            if not ok.any():
-                continue
-            cand_idx = np.flatnonzero(cand)[ok]
-            done[cand_idx] = True
-            vk = v_act[cand_idx]
-            rk_ok = rk[ok]
+    out = (np.float32(1.0) - f) * c_t[a, :n] + f * c_t[a + 1, :n]
+    if len(j0_all):
+        ql = q - j0_all
+        mask = (ql >= 0.0) & (ql <= W - 1)
+        if n < V:
+            mask &= row_v < n
+        ok = np.flatnonzero(mask)
+        if len(ok):
+            vk = row_v[ok]
+            if len(vk) > 1:
+                keep = np.empty(len(vk), dtype=bool)
+                keep[0] = True
+                keep[1:] = vk[1:] != vk[:-1]
+                ok = ok[keep]
+                vk = vk[keep]
             ql_ok = ql[ok]
             b = np.clip(ql_ok.astype(np.int64), 0, W - 2)
             g = (ql_ok - b).astype(np.float32)[:, None]
-            out[vk, :3] += (1 - g) * f4[rk_ok, b, :3] + g * f4[rk_ok, b + 1, :3]
-            out[vk, 3:] += (1 - g) * f4[rk_ok, W + b, :3] + g * f4[rk_ok, W + b + 1, :3]
+            out[vk, :3] += (1 - g) * f4[ok, b, :3] + g * f4[ok, b + 1, :3]
+            out[vk, 3:] += (1 - g) * f4[ok, W + b, :3] + g * f4[ok, W + b + 1, :3]
     return out
 
 
@@ -314,8 +336,6 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
         "coarse": coarse,
         "fine": fine,
         "row": row,
-        "c32": coarse.astype(np.float32),
-        "f32": fine.astype(np.float32),
         "meta": {
             "n_vertices": n_verts,
             "n_fine": n_fine,
@@ -326,6 +346,7 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
             "max_windows": max_windows,
         },
     }
+    _ensure_decode_cache(enc)
     if len(_ENC_CACHE) > 8:
         _ENC_CACHE.clear()
     _ENC_CACHE[key] = enc

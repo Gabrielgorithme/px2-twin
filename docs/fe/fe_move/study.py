@@ -500,8 +500,10 @@ def run_stations(where: str = "local", force: bool = False) -> dict:
     d_holes_surf = np.min([np.hypot(X_surf[:, 0] - hx, X_surf[:, 2] - hz) for hx, hz in REAR_HOLES], axis=0)
     non_hole_mask = d_holes_surf > 2.5
 
+    s_c = float((s_grid * p_norm).sum() / p_norm.sum())
+
     def _wfn(p):
-        return lambda xg: np.interp(xg[:, 0] - p, s_grid, p_norm, left=0.0, right=0.0)
+        return lambda xg: np.interp(xg[:, 0] - p + s_c, s_grid, p_norm, left=0.0, right=0.0)
 
     cdir = station_cache_dir()
     cdir.mkdir(parents=True, exist_ok=True)

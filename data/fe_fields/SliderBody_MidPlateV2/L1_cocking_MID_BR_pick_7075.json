@@ -25,19 +25,93 @@
  "display_mesh": "dmesh_944c0ad69b2c.json",
  "dtype": "float16 little-endian, one per vertex",
  "scales_linearly": true,
- "scaling_note": "Linear elastic MidPlateV2 bridge; scales with front pin slot normal |N1| (carriage_statics); ratio_check watches N2/N1 drift.",
+ "scaling_note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch).",
  "scaling": {
-  "mode": "linear",
-  "channel": "slot_front_N",
-  "ref_load_N": 150.32328416916684,
-  "ref_source": "MID-BR L1 cocking @ string_x -130.14 (E40)",
-  "ratio_check": {
-   "other_channel": "slot_rear_N",
-   "ref_ratio": 0.07803665913837059,
-   "tol": 0.15
-  },
+  "mode": "moving",
   "valid_u_max": 1.0,
-  "note": "Linear elastic MidPlateV2 bridge; scales with front pin slot normal |N1| (carriage_statics); ratio_check watches N2/N1 drift."
+  "station_cache": "moving_midplate_v1",
+  "max_live_force_N": 356.0890886674828,
+  "eps_MPa": 0.00425923,
+  "content_key": "9dc8ef79c64d",
+  "axis": {
+   "ratio": 8,
+   "n_fine": 401,
+   "n_coarse": 51,
+   "window": 32,
+   "n_rows": 18917,
+   "n_rows_lite": 4729,
+   "max_windows": 9,
+   "n_vertices": 39768,
+   "n_lite": 9924
+  },
+  "files": {
+   "coarse": "mv_9dc8ef79c64d.coarse.rgba16f",
+   "fine": "mv_9dc8ef79c64d.fine.rgba16f",
+   "row": "mv_9dc8ef79c64d.row.f32"
+  },
+  "loads": [
+   {
+    "id": "front_pin_lower_wall",
+    "force": {
+     "scalar": "carriage_N1_N",
+     "sign": "positive"
+    },
+    "position": {
+     "coord": "rear_pin_x_B",
+     "offset_mm": 20.0
+    },
+    "path": {
+     "station0": 0,
+     "n": 161,
+     "p0_mm": -18.2157,
+     "step_mm": -0.95
+    }
+   },
+   {
+    "id": "rear_pin_lower_wall",
+    "force": {
+     "scalar": "carriage_N2_N",
+     "sign": "positive"
+    },
+    "position": {
+     "coord": "rear_pin_x_B",
+     "offset_mm": 0.0
+    },
+    "path": {
+     "station0": 168,
+     "n": 65,
+     "p0_mm": -106.2157,
+     "step_mm": -0.95
+    }
+   },
+   {
+    "id": "rear_pin_upper_wall",
+    "force": {
+     "scalar": "carriage_N2_N",
+     "sign": "negative"
+    },
+    "position": {
+     "coord": "rear_pin_x_B",
+     "offset_mm": 0.0
+    },
+    "path": {
+     "station0": 240,
+     "n": 161,
+     "p0_mm": -38.0157,
+     "step_mm": -0.92
+    }
+   }
+  ],
+  "check": {
+   "max_dec_err_comp_MPa_per_N": 0.003768,
+   "max_dec_err_vm_MPa_per_N": 0.003817,
+   "limit_2eps_MPa_per_N": 0.008518,
+   "ref_peak_mv_MPa": 110.884,
+   "ref_peak_existing_MPa": 110.851,
+   "ref_peak_diff_pct": 0.0297
+  },
+  "ref_load_N": 150.32328416916684,
+  "note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch)."
  },
  "not_converged": [],
  "dmesh_not_converged": [],

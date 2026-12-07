@@ -660,6 +660,7 @@ def _export_moving_field(
         decode,
         encode_two_level,
         live_u,
+        moving_content_key,
         pack_content,
         vm6,
     )
@@ -710,7 +711,12 @@ def _export_moving_field(
         del P_all
 
         n_rows_lite = count_rows_prefix(enc, dm["n_lite"])
-        mv_key, mv_files = pack_content(enc, moving_root)
+        mv_key = moving_content_key(enc)
+        mv_files = {
+            "coarse": f"mv_{mv_key}.coarse.rgba16f",
+            "fine": f"mv_{mv_key}.fine.rgba16f",
+            "row": f"mv_{mv_key}.row.f32",
+        }
         loads_out = [
             {
                 "id": pd["id"],
@@ -752,7 +758,6 @@ def _export_moving_field(
         if not np.array_equal(cached["surf_nodes"], dm["surf_nodes"]):
             raise FEError(f"moving station cache '{sc_name}' surf_nodes mismatch for '{part}'")
         enc = cached["enc"]
-        mv_key, mv_files = pack_content(enc, moving_root)
 
     # Self-check 2: decoded field at the reference position and loads within 2% of existing governing peak
     by_id = {ld["id"]: ld for ld in cached["loads_out"]}
@@ -778,6 +783,7 @@ def _export_moving_field(
             f"moving-load export self-check 2 failed for '{part}': reference governing peak "
             f"{pk_mv:.2f} MPa vs existing {pk_dm:.2f} MPa ({ref_diff_pct:+.2f}%, limit 2%)"
         )
+    mv_key, mv_files = pack_content(enc, moving_root)
 
     out = {
         "mode": "moving",

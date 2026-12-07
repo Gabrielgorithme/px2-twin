@@ -537,16 +537,42 @@ def compute_fe_scales(
     per_point = [point_loads(pr) for pr in (payload.get("point_results") or [])]
 
     out_fields: dict[str, Any] = {}
+    mv_memo: dict[tuple, list[dict[str, Any]]] = {}
     for summary in cat["fields"]:
         part_dir = base / summary["part_dir"]
         jp = part_dir / f"{summary['case_id']}.json"
         meta = json.loads(jp.read_text(encoding="utf-8"))
         scaling = meta.get("scaling") or {}
         if isinstance(scaling, dict) and scaling.get("mode") == "moving":
-            samples_eval = [
-                evaluate_field_scale(meta, sl, sample=s, base_dir=base, part_dir=part_dir)
-                for s, sl in zip(samples, per_sample)
-            ]
+            mv_files = scaling.get("files") or {}
+            c_path, _ = _resolve_moving_file(part_dir, base, mv_files["coarse"])
+            f_path, _ = _resolve_moving_file(part_dir, base, mv_files["fine"])
+            r_path, _ = _resolve_moving_file(part_dir, base, mv_files["row"])
+            nc_src = meta.get("dmesh_not_converged")
+            if nc_src is None:
+                nc_src = meta.get("not_converged") or []
+            nc_key = tuple(sorted({int(v) for nc in nc_src for v in (nc.get("vertices") or [])}))
+            u_ref_val = float((meta.get("governing_peak") or {}).get("twin_u") or 0.0)
+            mv_key = (
+                str(c_path.resolve()),
+                str(f_path.resolve()),
+                str(r_path.resolve()),
+                float(meta["allowable_MPa"]),
+                float(scaling.get("valid_u_max", 1.0)),
+                scaling.get("ref_load_N"),
+                u_ref_val,
+                json.dumps(scaling.get("loads") or [], sort_keys=True),
+                nc_key,
+            )
+            cached_eval = mv_memo.get(mv_key)
+            if cached_eval is not None:
+                samples_eval = [dict(e) for e in cached_eval]
+            else:
+                samples_eval = [
+                    evaluate_field_scale(meta, sl, sample=s, base_dir=base, part_dir=part_dir)
+                    for s, sl in zip(samples, per_sample)
+                ]
+                mv_memo[mv_key] = samples_eval
             live_entries = [e for e in samples_eval if e.get("pins")]
             peak_entry = (
                 max(live_entries, key=lambda e: float(e.get("u_peak_live") or 0.0))
