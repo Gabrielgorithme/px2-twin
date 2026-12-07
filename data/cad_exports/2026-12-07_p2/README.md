@@ -14,7 +14,7 @@ Read-only verification and export of `OneDrive\PX2\Assemblies\PX2.SLDASM` (Solid
 | Source assembly | `C:\Users\gabri\OneDrive\PX2\Assemblies\PX2.SLDASM` (4,869,243 bytes, SHA-256 `4d71078e0e0f91ac2f88bae432e92f86fe5a3e929f09237b626633b14d26a8d0`) |
 | Frozen `NutV2.SLDPRT` | `C:\Users\gabri\OneDrive\PX2\Components\NutV2.SLDPRT` (SHA-256 `9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645`, unchanged) |
 | Read-only disk check | 166 files before, 166 after, 0 added, 0 removed, 0 modified, 0 lock files (`identical: true`) |
-| Backups (pre-session) | `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-07_CAD-Z_run2_round2.zip` & `round3.zip` (70,199,057 bytes) |
+| Backups (pre-session) | `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-07_CAD-Z_run2_round2.zip`, `round3.zip` (70,199,057 bytes), & `round4.zip` (zero CAD changes across rounds 2–4) |
 | Full-assembly STEP | `C:\Users\gabri\OneDrive\PX2\STEP\PX2_2026-12-07.STEP` (AP214, 17,106,764 bytes, SHA-256 `e7bc608ccaf23decde5a7e96864167d68bb9ce53c14858d5007ce480e0b12b1e`) |
 | As-built snapshot | `data/cad_snapshots/2026-12-07_CAD-Z_asbuilt.json` |
 
@@ -107,6 +107,10 @@ Exact `manifold3d` boolean intersection of all 226 manifold visible Load meshes 
    - `PlateArm-1` vs `HandleLeft-1` (`58.5145 mm³`) and `PlateArm_ M-1` vs `HandleRight-1` (`58.4736 mm³`).
    - `3x27 Dowel-1` vs `HandleLeft-1` (`9.1145 mm³`).
    - **Verified clean:** `PlateMidarmV2` vs `NutV2-1` at its actual rear-stop angle `-4.58°` (`TRIG-CHK2`) is **`0.0000 mm³`** (the `0.0529 mm³/side` overlap at saved `+0.749°` is a pose artifact).
+
+### Accepted Exception (Gabriel Decision (a), 2026-12-07)
+
+Gabriel accepted the verified `2026-12-07_p2` export pack as-is with CAD kept untouched (read-only), deferring all three CAD reliefs above (`PlateMidarmV2` `~0.8 mm` sear-boss clearance at `rear_stop`, `PlateMidarmV2` `4.0° >= 2.47 mm` top-edge stow relief, and `HandleLeft`/`HandleRight` `140°` crank relief + `3x27 Dowel-1` centering) to final manual task **`GAB-RELIEFS`** after the twin is done.
 
 ### SolidWorks Static Interference Summary (`raw/cadz_interference_*.json`)
 
@@ -240,7 +244,7 @@ Static reference on the STR-03 pick (`cam D`, `30 × 5 mm` limbs, `E = 35 GPa`, 
 1. **Stowed height `23.228` against `23.0` (`STOW-01`):** Nominal saved CAD stowed carriage top is `22.8005 mm` (`<= 23.0 mm`; rear-cap no-play `22.8075 mm`), but under `±0.05 mm` slot play (`STOW-01`) the carriage top reaches **`23.228 mm`** on 3/9 corner cases and 17/121 play grid points (`+0.228 mm` above the `23.0 mm` limit).
 2. **`PinPathsLocal` `1.000 mm` past the master:** `SliderBody_OutPlateV2` `PinPathsLocal` rear-pin line extends to `x_B = -18.1797 mm`, **`1.000 mm` past** master `PinPaths-SliderBody_SlotMaster` (`-19.1797 mm`). Physical slot end caps stop the carriage at stow within `0.002 mm`; model-only mismatch.
 3. **`RearPin_TravelLimit` `165.340` against `164.342`:** `A. Slider` distance-limit mate `RearPin_TravelLimit` allows `0.900..165.340 mm` from the front end of `PinPathsLocal`, against the master stow-to-stop span of **`164.342 mm`** (`+0.998 mm`).
-4. **Real CAD interferences found by CAD-Z (open before machining):**
+4. **Real CAD interferences found by CAD-Z (accepted exception for `2026-12-07_p2` per Gabriel decision (a), 2026-12-07; deferred to final manual task `GAB-RELIEFS` after the twin is done):**
    - **NEW:** `PlateMidarmV2` / `_M` vs `Sear-1` R3.05 pivot boss at `rear_stop` (**`1.0458 / 1.0459 mm³`** per side, bbox `x [-194.62, -192.93], y [±0..±2.5], z [6.44, 7.86]`, occurring only in the final `0.5 mm` of over-travel past `x = -183.00`). Needs a small `~0.8 mm` relief on the `PlateMidarmV2` top edge above the sear boss.
    - **Deferred Gabriel edit (`DESIGN_LOCK §6`):** `PlateMidarmV2` / `_M` vs `MidPlateV2` / mirror at `stowed` (`25.9062 / 17.1974 mm³` mesh; `26.389 / 17.442 mm³` SW) — needs Gabriel's `4.0°`, `>= 2.47 mm` top-edge stow relief.
    - **Known Run 1 handle / crank-pin clashes (`CORE-02`):** `PlateArm` / `_M` vs `HandleLeft/Right` (`0.138 mm³/side` at `full_draw`, `58.5 mm³/side` at `rear_stop`; handles lack 140° crank relief) and `3x27 Dowel-1` vs `HandleLeft-1` (`9.1145 mm³`, pin protrudes to `y = +16.5` past pocket wall `y = 15.2`).
