@@ -101,10 +101,20 @@ const loadCard = new LoadCard($("load-card"));
 loadCard.step("start", "Starting 3D drawing");
 // ?aa=0: no MSAA (software WebGL on a loaded PC). TWIN-11: no MSAA on a small screen (under 768 px), pixel
 // ratio capped at 2 (a phone's 3x screen draws at 2x).
+// PERF-3: preserveDrawingBuffer only when a check, still or record URL flag asks to read pixels/frames asynchronously.
 const SMALL = isSmallScreen();
+const PRESERVE_BUFFER_FLAGS = [
+  "selftest", "vacheck", "lookcheck", "themecheck", "edgecheck", "fecheck", "w2dcheck", "perfcheck", "perf",
+  "still", "record", "grab",
+];
+const PRESERVE_BUFFER = PRESERVE_BUFFER_FLAGS.some((k) => {
+  if (!params.has(k)) return false;
+  const v = params.get(k);
+  return v !== "0" && v !== "false";
+});
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ antialias: params.get("aa") !== "0" && !SMALL, preserveDrawingBuffer: true });
+  renderer = new THREE.WebGLRenderer({ antialias: params.get("aa") !== "0" && !SMALL, preserveDrawingBuffer: PRESERVE_BUFFER });
 } catch (err) {
   loadCard.error(new Error(`WebGL: ${err.message || err}`), "starting 3D drawing");
   document.body.dataset.ready = "error";
@@ -125,6 +135,10 @@ controls.screenSpacePanning = true;
 // TWIN-11: key light with a soft shadow on the ground, fill, rim (polish.js stageLights). No shadow on a
 // software rasteriser (SwiftShader: every frame would cost a second pass on the CPU) or with ?shadows=0.
 const stage = stageLights(scene, renderer, { shadows: params.get("shadows") !== "0" && !isSoftwareRenderer(renderer), small: SMALL });
+const SHADOW_MIN_RADIUS_MM = 4;
+function shadowDirty() {
+  renderer.shadowMap.needsUpdate = true;
+}
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 const looks = new LookManager(scene, renderer);
@@ -156,6 +170,17 @@ new ResizeObserver(resize).observe(host);
 let drawQueued = false;
 function drawNow() {
   drawQueued = false;
+  // PERF-3: detect geometry swaps (e.g. FE-DMESH in fe_stress.js) without editing fe_stress.js.
+  let geomChanged = false;
+  for (let k = 0; k < S.parts.length; k++) {
+    const p = S.parts[k];
+    const g = p.mesh.geometry;
+    if (p._shadowGeom !== g) {
+      p._shadowGeom = g;
+      geomChanged = true;
+    }
+  }
+  if (geomChanged) shadowDirty();
   perf.time("draw.syncOutlines", () => looks.syncOutlines(S.parts)); // TWIN-EDGE
   perf.time("draw.render", () => renderer.render(scene, camera));
   perf.time("draw.positionLabels", () => overlays.positionLabels(camera, host.clientWidth, host.clientHeight));
@@ -307,12 +332,18 @@ async function loadGeometry() {
     S.byNode[info.node] = p;
   }
   bbox = new THREE.Box3().setFromObject(partsRoot);
-  for (const p of S.parts) p.mesh.castShadow = true;
+  for (const p of S.parts) {
+    const g = p.mesh.geometry;
+    if (!g.boundingSphere) g.computeBoundingSphere();
+    p.mesh.castShadow = (g.boundingSphere?.radius ?? Infinity) >= SHADOW_MIN_RADIUS_MM;
+  }
   stage.fit(bbox, bbox.min.z - 2);
+  shadowDirty();
   looks.buildEdges(S.parts);
   S.feStress = new FEStressView({ onReady: () => { S._feReadyGen = (S._feReadyGen || 0) + 1; refreshEffort(); } });
   await S.feStress.loadCatalog(id, BUILD);
   await loadPartMap(id);
+  shadowDirty();
   $("geom-badge").textContent = `CAD: ${S.manifest.source.file} (${S.manifest.source.step_header_time?.slice(0, 10) ?? "?"}) · ${S.parts.length} parts · frame ${S.manifest.frame} ${S.manifest.frame_check.status}`;
   $("geom-badge").className = `badge ${S.manifest.frame_check.status === "PASS" ? "ok" : "fail"}`;
   $("geom-badge").title = `${S.manifest.frame_check.what}: ${S.manifest.frame_check.distance_mm} mm (tol ${S.manifest.frame_check.tolerance_mm}). Mesh set ${id}.`;
@@ -586,7 +617,10 @@ function buildTree() {
 }
 
 function setPartVisible(p, on) {
-  p.mesh.visible = on;
+  if (p.mesh.visible !== on) {
+    p.mesh.visible = on;
+    shadowDirty();
+  }
 }
 
 function select(node) {
@@ -1065,6 +1099,7 @@ function setLook(look) {
   document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", b.dataset.look === S.look));
   document.body.dataset.look = S.look;
   stage.setLook(S.look);
+  shadowDirty();
   if (S.contract) {
     overlays.update(overlayCtx()); // overlay colours follow the look (scale bar)
     buildOverlayToggles();
@@ -1351,6 +1386,7 @@ function setU(u) {
   }
   perf.time("setU.renderLegend", () => renderLegend());
   perf.time("setU.hooks", () => runHooks("frame", S));
+  shadowDirty();
   draw();
 }
 
@@ -1544,6 +1580,7 @@ function applyPayload(p) {
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
   if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request);
   if (S.anim) S.anim.usePayload(p);
+  shadowDirty();
   runHooks("payload", p);
   if (timelineWired) {
     renderBands();
@@ -3186,7 +3223,7 @@ async function boot() {
         if (on) rig.onBolt(boltPoint());
         return rig.follow;
       },
-      camPreset, rig, CAM_PRESETS, pickForceAt, boltPoint, stage: { shadows: stage.shadows }, loadMs: loadCard.ms, loadSteps: loadCard.steps.map((x) => x.text), small: SMALL,
+      camPreset, rig, CAM_PRESETS, pickForceAt, boltPoint, stage: { shadows: stage.shadows }, shadowDirty, setPartVisible, loadMs: loadCard.ms, loadSteps: loadCard.steps.map((x) => x.text), small: SMALL,
       // moving: the cursor steps through the cycle, one sample per frame (every part re-placed); false: camera still
       frameTime: (n = 120, moving = true) => measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} }),
       plainError: (m) => plainError(new Error(m)),

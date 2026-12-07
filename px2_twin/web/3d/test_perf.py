@@ -109,12 +109,27 @@ def _assert_report(res: dict) -> None:
     assert p1["input_burst_coalescing"]["strip_hooks"] == 1, p1["input_burst_coalescing"]
     assert p1["paired_targeted"]["reduction_pct"] >= 60.0, p1["paired_targeted"]
 
+    p3 = res["perf3_checks"]
+    assert p3["preserve_drawing_buffer"] is True, p3
+    assert p3["auto_update_is_false"] is True, p3
+    assert p3["small_parts_ok"] is True, p3
+    assert p3["omitted_count"] > 0 and len(p3["omitted_largest_5"]) == 5, p3
+    assert p3["orbit_shadow_renders"] == 0 and p3["orbit_dirty_flags"] == 0, p3
+    assert p3["shadow_pass_calls"] == sp["shadow_pass_calls_if_enabled"] == p3["cast_shadow_visible"], (p3, sp)
+    assert p3["orbit_draw_calls_drop"] == p3["shadow_pass_calls"] > 0, p3
+    assert p3["bolt_move_marks_dirty"] is True, p3
+    assert p3["geom_swap_marks_dirty"] is True, p3
+    assert p3["pose_shadow_pixel"]["diff"] >= 15, p3["pose_shadow_pixel"]
+    assert p3["hide_show_shadow_pixel"]["hide_diff"] >= 15, p3["hide_show_shadow_pixel"]
+    assert p3["hide_show_shadow_pixel"]["restore_diff"] <= 1, p3["hide_show_shadow_pixel"]
+
 
 def test_perf_files_lf_and_no_external_urls():
     pat = re.compile(r"(?:src|href|from|import|fetch)\s*[=(]?\s*[\"'`]\s*(?:https?:)?//", re.I)
     files = [
         V3D / "perf.js",
         V3D / "viewer.js",
+        V3D / "polish.js",
         V3D / "looks.js",
         V3D / "effort.js",
         V3D / "ws" / "workstation.js",
@@ -165,11 +180,15 @@ def test_perf_harness_desktop_and_phone(twin_server):
         c.call("Runtime.enable")
         c.keep_visible()
 
-        # Verify perf.on is false by default when perfcheck/perf flags are absent
+        # Verify perf.on is false and preserveDrawingBuffer is false by default when check/still/record flags are absent
         c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0")
         c.wait("document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready", 180)
         off_calls = c.js("""(async () => {
             const { perf } = await import('/web/3d/perf.js');
+            const r = window.PX2V.S.looks.renderer;
+            const gl = r.getContext();
+            const preserveNoFlag = gl.getContextAttributes().preserveDrawingBuffer;
+            const autoUpdate = r.shadowMap.autoUpdate;
             const origNow = performance.now.bind(performance);
             let nowCalls = 0;
             performance.now = () => { nowCalls++; return origNow(); };
@@ -178,12 +197,24 @@ def test_perf_harness_desktop_and_phone(twin_server):
                 window.PX2V.setSample(10);
                 window.PX2V.setSample(20);
                 window.PX2V.draw();
-                return { onBefore, nowCallsThroughPerf: nowCalls, report: perf.report() };
+                const px = new Uint8Array(4);
+                gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+                return {
+                    onBefore,
+                    preserveNoFlag,
+                    autoUpdate,
+                    sameTaskAlpha: px[3],
+                    nowCallsThroughPerf: nowCalls,
+                    report: perf.report(),
+                };
             } finally {
                 performance.now = origNow;
             }
         })()""")
         assert off_calls["onBefore"] is False
+        assert off_calls["preserveNoFlag"] is False
+        assert off_calls["autoUpdate"] is False
+        assert off_calls["sameTaskAlpha"] == 255
         assert off_calls["nowCallsThroughPerf"] == 0
         assert off_calls["report"] == {"stages": {}, "counts": {}}
 

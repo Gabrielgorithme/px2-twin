@@ -201,6 +201,7 @@ function measureDrawCallSplit(V, renderer) {
     if (ground) ground.visible = true;
     meshesPlusGround = snap(true);
     dirLight.castShadow = true;
+    renderer.shadowMap.needsUpdate = true;
     meshesPlusShadow = snap(true);
   }
 
@@ -210,6 +211,7 @@ function measureDrawCallSplit(V, renderer) {
   if (ground) ground.visible = keepGroundVis;
   looks.setOutlines(keepOutlines);
   renderer.info.autoReset = keepAutoReset;
+  V.shadowDirty?.();
   V.draw();
 
   const outlinesCalls = Math.max(0, withOutlines.calls - meshesOnly.calls);
@@ -228,12 +230,342 @@ function measureDrawCallSplit(V, renderer) {
     shadow_pass_calls_active: shadowPassActive,
     shadow_pass_calls_if_enabled: shadowPassIfEnabled,
     total_calls_if_shadows_enabled: meshesOnly.calls + outlinesCalls + groundCallsIfEnabled + shadowPassIfEnabled,
+    total_cad_parts: S.parts.length,
     cast_shadow_parts: S.parts.filter((p) => p.mesh.visible && p.mesh.castShadow).length,
+    omitted_small_parts: S.parts.filter((p) => !p.mesh.castShadow).length,
     visible_parts: S.parts.filter((p) => p.mesh.visible).length,
     outline_parts: S.parts.filter((p) => p.edges && p.edges.visible).length,
     triangles_total: base.triangles,
     triangles_meshes: meshesOnly.triangles,
     lines_outlines: withOutlines.lines,
+  };
+}
+
+function measurePerf3Checks(V, renderer, gl, steps60, drawIdx) {
+  const S = V.S;
+  const looks = S.looks;
+  const scene = looks.scene;
+  const cam = V.camera;
+  const target = V.controls.target;
+
+  const smallParts = [];
+  const badSmall = [];
+  const badLarge = [];
+  for (const p of S.parts) {
+    const g = p.mesh.geometry;
+    if (!g.boundingSphere) g.computeBoundingSphere();
+    const r = g.boundingSphere?.radius ?? Infinity;
+    if (r < 4) {
+      smallParts.push({ node: p.node, product: p.product, radius_mm: +r.toFixed(4), castShadow: p.mesh.castShadow });
+      if (p.mesh.castShadow !== false) badSmall.push(p.node);
+    } else if (p.mesh.castShadow !== true) {
+      badLarge.push(p.node);
+    }
+  }
+  smallParts.sort((a, b) => b.radius_mm - a.radius_mm);
+  const castShadowVisible = S.parts.filter((p) => p.mesh.visible && p.mesh.castShadow).length;
+
+  const dirLight = scene.children.find((o) => o.isDirectionalLight && o.shadow);
+  const ground = scene.getObjectByName("ground-shadow");
+  const keepShadowEnabled = renderer.shadowMap.enabled;
+  const keepAutoUpdate = renderer.shadowMap.autoUpdate;
+  const keepCast = dirLight ? dirLight.castShadow : false;
+  const keepGroundVis = ground ? ground.visible : false;
+  const keepMapW = dirLight ? dirLight.shadow.mapSize.x : 1024;
+  const keepMapH = dirLight ? dirLight.shadow.mapSize.y : 1024;
+  const keepRadius = dirLight ? dirLight.shadow.radius : 4;
+  const keepBias = dirLight ? dirLight.shadow.bias : -0.0004;
+  const keepNormalBias = dirLight ? dirLight.shadow.normalBias : 0.6;
+  const keepAutoReset = renderer.info.autoReset;
+  const keepOutlines = looks.outlines;
+  const keepLook = S.look;
+  const keepCamPos = cam.position.clone();
+  const keepTarget = target.clone();
+  const keepUp = cam.up.clone();
+  const keepNear = cam.near;
+  const keepFar = cam.far;
+  const keepVis = S.parts.map((p) => p.mesh.visible);
+
+  let shadowPassCalls = 0;
+  let mainPassCalls = 0;
+  let dirtyTotalCalls = 0;
+  let orbitDrawCallsPerStep = 0;
+  let orbitShadowRenders = 0;
+  let orbitDirtyFlags = 0;
+  let boltMoveMarksDirty = false;
+  let geomSwapMarksDirty = false;
+  let poseShadowPixel = null;
+  let hideShowShadowPixel = null;
+
+  try {
+    renderer.shadowMap.enabled = true;
+    if (dirLight) {
+      dirLight.castShadow = true;
+      if (dirLight.shadow.mapSize.x < 1024 || dirLight.shadow.mapSize.y < 1024) {
+        dirLight.shadow.mapSize.set(1024, 1024);
+        dirLight.shadow.radius = 4;
+        dirLight.shadow.bias = -0.0004;
+        dirLight.shadow.normalBias = 0.6;
+        if (dirLight.shadow.map) {
+          dirLight.shadow.map.dispose();
+          dirLight.shadow.map = null;
+        }
+      }
+    }
+    if (ground) ground.visible = true;
+
+    // 1. Orbit of a still sample (60 steps): shadow-map render count = 0, draw calls drop by shadow pass
+    V.setSample(drawIdx);
+    V.draw();
+
+    renderer.info.autoReset = true;
+    V.draw();
+    mainPassCalls = renderer.info.render.calls;
+
+    V.shadowDirty?.();
+    renderer.info.autoReset = false;
+    renderer.info.reset();
+    V.draw();
+    dirtyTotalCalls = renderer.info.render.calls;
+    shadowPassCalls = Math.max(0, dirtyTotalCalls - mainPassCalls);
+
+    const zAxis = new THREE.Vector3(0, 0, 1);
+    const off = new THREE.Vector3();
+    let orbitCallsSum = 0;
+    for (let k = 0; k < steps60.length; k++) {
+      off.subVectors(cam.position, target).applyAxisAngle(zAxis, 0.03);
+      cam.position.copy(target).add(off);
+      cam.lookAt(target);
+      cam.updateMatrixWorld();
+      if (renderer.shadowMap.needsUpdate) orbitDirtyFlags++;
+      renderer.info.autoReset = false;
+      renderer.info.reset();
+      V.draw();
+      const calls = renderer.info.render.calls;
+      orbitCallsSum += calls;
+      if (calls > mainPassCalls) orbitShadowRenders++;
+    }
+    orbitDrawCallsPerStep = +(orbitCallsSum / steps60.length).toFixed(3);
+
+    // 2. Bolt move in setU marks shadowDirty
+    const launchIndices = S.payload.samples
+      .map((s, i) => [s, i])
+      .filter(([s]) => s.phase === "launch" && s.poses?.bolt)
+      .map(([, i]) => i);
+    if (launchIndices.length >= 2) {
+      V.setSample(launchIndices[0]);
+      V.draw();
+      V.setSample(launchIndices[launchIndices.length - 1]);
+      boltMoveMarksDirty = renderer.shadowMap.needsUpdate === true;
+      V.draw();
+    }
+
+    // 3. Geometry swap watcher in drawNow (for future FE-DMESH)
+    const swapPart = S.byNode["LeftCam#1"] || S.parts.find((p) => p.mesh.visible && p.mesh.castShadow);
+    if (swapPart) {
+      V.draw();
+      renderer.info.autoReset = false;
+      renderer.info.reset();
+      V.draw();
+      const cleanCalls = renderer.info.render.calls;
+      const origGeom = swapPart.mesh.geometry;
+      const tmpGeom = origGeom.clone();
+      try {
+        swapPart.mesh.geometry = tmpGeom;
+        renderer.info.autoReset = false;
+        renderer.info.reset();
+        V.draw();
+        const swapCalls = renderer.info.render.calls;
+        geomSwapMarksDirty = swapCalls - cleanCalls === shadowPassCalls;
+      } finally {
+        swapPart.mesh.geometry = origGeom;
+        tmpGeom.dispose();
+        V.draw();
+      }
+    }
+
+    // 4. Moving sample + hide/show part update ground shadow pixels (same-task render + readPixels)
+    if (S.look !== "realistic") V.setLook("realistic");
+    looks.setOutlines(false);
+    const drawSamples = S.payload.samples
+      .map((s, i) => [s, i])
+      .filter(([s]) => s.phase === "draw")
+      .map(([, i]) => i);
+    const sampleA = drawSamples.length ? drawSamples[0] : steps60[0];
+    const sampleB = drawSamples.length ? drawSamples[drawSamples.length - 1] : steps60[steps60.length - 1];
+
+    const ray = new THREE.Raycaster();
+    const w = gl.drawingBufferWidth;
+    const h = gl.drawingBufferHeight;
+    const readGroundPixel = (pt) => {
+      const ndc = pt.clone().project(cam);
+      const pxX = Math.max(0, Math.min(w - 1, Math.floor((ndc.x * 0.5 + 0.5) * w)));
+      const pxY = Math.max(0, Math.min(h - 1, Math.floor((ndc.y * 0.5 + 0.5) * h)));
+      const buf = new Uint8Array(4);
+      gl.readPixels(pxX, pxY, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+      return { px: [pxX, pxY], rgb: [buf[0], buf[1], buf[2]] };
+    };
+    const maxRgbDiff = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
+    const isUnobstructed = (pt, meshes) => {
+      const ndc = pt.clone().project(cam);
+      if (Math.abs(ndc.x) > 0.85 || Math.abs(ndc.y) > 0.85 || ndc.z < -1 || ndc.z > 1) return false;
+      ray.setFromCamera(new THREE.Vector2(ndc.x, ndc.y), cam);
+      const hits = ray.intersectObjects(meshes, false);
+      const dGround = cam.position.distanceTo(pt);
+      return !hits.length || hits[0].distance > dGround - 1.0;
+    };
+    const buildShadowGrid = (partMesh) => {
+      const box = new THREE.Box3().setFromObject(partMesh);
+      const P = box.getCenter(new THREE.Vector3());
+      const L = dirLight.target.position.clone().sub(dirLight.position).normalize();
+      const gz = ground ? ground.position.z : (S.parts.length ? -207 : 0);
+      const t = (gz - P.z) / L.z;
+      const G = P.clone().addScaledVector(L, t);
+      cam.up.set(0, 0, 1);
+      cam.position.set(G.x - 40, G.y + 160, gz + 200);
+      target.copy(G);
+      cam.near = 10;
+      cam.far = 2000;
+      cam.updateProjectionMatrix();
+      V.controls.update();
+      cam.updateMatrixWorld();
+      const pts = [];
+      for (let dx = -60; dx <= 60; dx += 15) {
+        for (let dy = -60; dy <= 60; dy += 15) {
+          pts.push(new THREE.Vector3(G.x + dx, G.y + dy, gz));
+        }
+      }
+      return { G, pts };
+    };
+
+    const partMeshes = S.parts.map((p) => p.mesh);
+    const movePart = S.byNode["ArmSpacer#1"] || S.byNode["LeftCam#1"] || S.parts.find((p) => p.mesh.castShadow && p.mesh.visible);
+    if (movePart && dirLight && ground) {
+      V.setSample(sampleA);
+      const { pts } = buildShadowGrid(movePart.mesh);
+      const clearA = pts.filter((pt) => isUnobstructed(pt, partMeshes.filter((m) => m.visible)));
+      V.setSample(sampleB);
+      const clearBoth = clearA.filter((pt) => isUnobstructed(pt, partMeshes.filter((m) => m.visible)));
+
+      V.setSample(sampleA);
+      V.draw();
+      const readsA = clearBoth.map((pt) => readGroundPixel(pt));
+      V.setSample(sampleB);
+      V.draw();
+      const readsB = clearBoth.map((pt) => readGroundPixel(pt));
+
+      let best = { diff: -1 };
+      for (let k = 0; k < clearBoth.length; k++) {
+        const d = maxRgbDiff(readsA[k].rgb, readsB[k].rgb);
+        if (d > best.diff) {
+          best = {
+            part: movePart.node,
+            samples: [sampleA, sampleB],
+            px: readsA[k].px,
+            rgb_a: readsA[k].rgb,
+            rgb_b: readsB[k].rgb,
+            diff: d,
+          };
+        }
+      }
+      poseShadowPixel = best;
+    }
+
+    const hidePart = S.byNode["LeftCam#1"] || movePart;
+    if (hidePart && dirLight && ground) {
+      V.setSample(sampleA);
+      const { pts } = buildShadowGrid(hidePart.mesh);
+      const clearPts = pts.filter((pt) => isUnobstructed(pt, partMeshes.filter((m) => m.visible)));
+
+      V.draw();
+      const shownReads1 = clearPts.map((pt) => readGroundPixel(pt));
+
+      const cb = document.querySelector(`#tree li[data-node="${CSS.escape(hidePart.node)}"] input[type="checkbox"]`);
+      const setVis = (on) => {
+        if (cb && cb.checked !== on) cb.click();
+        else V.setPartVisible?.(hidePart, on);
+      };
+
+      setVis(false);
+      V.draw();
+      const hiddenReads = clearPts.map((pt) => readGroundPixel(pt));
+
+      setVis(true);
+      V.draw();
+      const shownReads2 = clearPts.map((pt) => readGroundPixel(pt));
+
+      let best = { hide_diff: -1 };
+      for (let k = 0; k < clearPts.length; k++) {
+        const hd = maxRgbDiff(shownReads1[k].rgb, hiddenReads[k].rgb);
+        const rd = maxRgbDiff(shownReads1[k].rgb, shownReads2[k].rgb);
+        if (hd > best.hide_diff) {
+          best = {
+            part: hidePart.node,
+            px: shownReads1[k].px,
+            rgb_shown_1: shownReads1[k].rgb,
+            rgb_hidden: hiddenReads[k].rgb,
+            rgb_shown_2: shownReads2[k].rgb,
+            hide_diff: hd,
+            restore_diff: rd,
+          };
+        }
+      }
+      hideShowShadowPixel = best;
+    }
+  } finally {
+    renderer.info.autoReset = keepAutoReset;
+    renderer.shadowMap.autoUpdate = keepAutoUpdate;
+    renderer.shadowMap.enabled = keepShadowEnabled;
+    if (dirLight) {
+      dirLight.castShadow = keepCast;
+      dirLight.shadow.mapSize.set(keepMapW, keepMapH);
+      dirLight.shadow.radius = keepRadius;
+      dirLight.shadow.bias = keepBias;
+      dirLight.shadow.normalBias = keepNormalBias;
+      if (dirLight.shadow.map && !keepShadowEnabled) {
+        dirLight.shadow.map.dispose();
+        dirLight.shadow.map = null;
+      }
+    }
+    if (ground) ground.visible = keepGroundVis;
+    S.parts.forEach((p, idx) => {
+      V.setPartVisible?.(p, keepVis[idx]);
+      const cb = document.querySelector(`#tree li[data-node="${CSS.escape(p.node)}"] input[type="checkbox"]`);
+      if (cb) cb.checked = keepVis[idx];
+    });
+    cam.position.copy(keepCamPos);
+    target.copy(keepTarget);
+    cam.up.copy(keepUp);
+    cam.near = keepNear;
+    cam.far = keepFar;
+    cam.updateProjectionMatrix();
+    V.controls.update();
+    cam.updateMatrixWorld();
+    looks.setOutlines(keepOutlines);
+    if (S.look !== keepLook) V.setLook(keepLook);
+    V.setSample(drawIdx);
+    V.shadowDirty?.();
+    V.draw();
+  }
+
+  return {
+    preserve_drawing_buffer: gl.getContextAttributes()?.preserveDrawingBuffer ?? null,
+    auto_update_is_false: keepAutoUpdate === false,
+    small_parts_ok: badSmall.length === 0 && badLarge.length === 0 && smallParts.length > 0,
+    omitted_count: smallParts.length,
+    omitted_largest_5: smallParts.slice(0, 5),
+    cast_shadow_visible: castShadowVisible,
+    main_pass_calls: mainPassCalls,
+    dirty_total_calls: dirtyTotalCalls,
+    shadow_pass_calls: shadowPassCalls,
+    orbit_draw_calls_per_step: orbitDrawCallsPerStep,
+    orbit_draw_calls_drop: +(dirtyTotalCalls - orbitDrawCallsPerStep).toFixed(3),
+    orbit_shadow_renders: orbitShadowRenders,
+    orbit_dirty_flags: orbitDirtyFlags,
+    bolt_move_marks_dirty: boltMoveMarksDirty,
+    geom_swap_marks_dirty: geomSwapMarksDirty,
+    pose_shadow_pixel: poseShadowPixel,
+    hide_show_shadow_pixel: hideShowShadowPixel,
   };
 }
 
@@ -451,6 +783,8 @@ export async function runPerfCheck() {
     },
   };
 
+  const perf3Checks = measurePerf3Checks(V, renderer, gl, steps60, drawIdx);
+
   const consoleErrors = S.consoleErrors.slice(err0);
   return {
     build: S.run?.build?.build || "p2_pick",
@@ -471,6 +805,7 @@ export async function runPerfCheck() {
     },
     draw_call_split: drawSplit,
     perf1_checks: perf1Checks,
+    perf3_checks: perf3Checks,
     console_errors: consoleErrors,
     pass: !!(
       feActive &&
@@ -494,7 +829,19 @@ export async function runPerfCheck() {
       gotPanelHtml === expPanelHtml &&
       sliderHooks === 1 &&
       sliderUOk &&
-      stripHooks === 1
+      stripHooks === 1 &&
+      perf3Checks.preserve_drawing_buffer === true &&
+      perf3Checks.auto_update_is_false &&
+      perf3Checks.small_parts_ok &&
+      perf3Checks.orbit_shadow_renders === 0 &&
+      perf3Checks.orbit_dirty_flags === 0 &&
+      perf3Checks.orbit_draw_calls_drop === perf3Checks.shadow_pass_calls &&
+      perf3Checks.shadow_pass_calls === perf3Checks.cast_shadow_visible &&
+      perf3Checks.bolt_move_marks_dirty &&
+      perf3Checks.geom_swap_marks_dirty &&
+      (perf3Checks.pose_shadow_pixel?.diff ?? 0) >= 15 &&
+      (perf3Checks.hide_show_shadow_pixel?.hide_diff ?? 0) >= 15 &&
+      (perf3Checks.hide_show_shadow_pixel?.restore_diff ?? 999) <= 1
     ) && consoleErrors.length === 0,
   };
 }
