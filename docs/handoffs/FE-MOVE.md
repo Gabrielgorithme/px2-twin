@@ -136,8 +136,9 @@ Exported with `python -m tools.fe export-all` (`px2_2026-12-04`, content key `9d
 ---
 
 ## Verification summary (`measured` / `simulated`)
-- Targeted suites (`tests/test_line_endings.py`, `tests/test_fe_move.py`, `tests/test_fe_live.py`, `px2_twin/web/3d/test_fe_tex.py`, with `-p no:faulthandler` and loopback `NO_PROXY` + headless Chrome): **`28 passed, 0 failed`** (`test_fe_tex_browser_selftest` passed all checks including `fe_live_ok = true`, `fallback_ok = true`, `speedup_ok = true`, `dmesh_ok = true`).
-- `tools/fe/test_fe.py`: `40 passed, 1 failed` (`test_fe_field_demo_export` pre-existing failure on `main` because `*/*.json` globs `FE-DMESH`'s `dmesh_*.json`).
+- Targeted suites (`tests/test_line_endings.py`, `tests/test_fe_move.py`, `tests/test_fe_live.py`, `px2_twin/web/3d/test_fe_tex.py`, with `-p no:faulthandler` and loopback `NO_PROXY` + headless Chrome): **`28 passed, 0 failed`** (`test_fe_tex_browser_selftest` passed all checks: `fe_live_ok = true`, `fallback_ok = true`, `old_median_ms = 612.8 ms`, `new_median_ms = 78.8 ms`, `speedup_ratio = 7.78x`, `dmesh_ok = true`, `console_errors = []`).
+- Moving-load backend scaling benchmark (`compute_fe_scales` on `p2_pick`, `measured`): `0.306 s` cold / `0.219 s` warm (down from `1.568 s` cold / `0.860 s` warm, and `5.13 s` before `c_t` caching); `live_u_peaks` matches `live_u` within `1.261e-7` (`0` rounded `u_peak_live` diffs across all `79` active samples).
+- `tools/fe/test_fe.py` (on `b090148a`, unchanged `tools/fe/`): `40 passed, 1 failed` (`test_fe_field_demo_export` pre-existing failure on `main` because `*/*.json` globs `FE-DMESH`'s `dmesh_*.json`).
 
 ---
 
@@ -157,6 +158,6 @@ Exported with `python -m tools.fe export-all` (`px2_2026-12-04`, content key `9d
 5. **Decided:** Store the content-addressed `mv_<key>.*` files once at `data/fe_fields/` root and reference them identically from both `SliderBody_MidPlateV2` and `MirrorSliderBody_MidPlateV2` (with `pack_content` running only after self-check 2 passes in `tools/fe/twin.py`).
    - *Alternatives:* Duplicate `42.30 MB` per plate folder.
    - *Why:* Von Mises is invariant under `y -> -y`, so both plates share one `42.30 MB` set on disk and one URL/texture cache in the browser.
-6. **Decided:** Keep `docs/fe/fe_move/slow_slide.json` as recorded without re-solving on Winder (per Gabriel's 12-07 instruction), and optimize `decode()` (`c_t` contiguous float32 cache + flat row lookup in `fe_moving.py`) plus mirror-field deduplication in `compute_fe_scales` (`fe_fields.py`).
+6. **Decided:** Keep `docs/fe/fe_move/slow_slide.json` as recorded without re-solving on Winder (per Gabriel's 12-07 instruction), and optimize `fe_moving.py` (`vm6` slice views, `j0`-sorted `searchsorted` fine-window lookup, and batched `live_u_peaks` with reusable float32 scratch buffers) plus batched moving-load evaluation and mirror-field deduplication in `compute_fe_scales` (`fe_fields.py`).
    - *Alternatives:* Re-solve Step 6 frames on Winder or raise `fe_check.js`'s `2000 ms` fallback poll timeout.
-   - *Why:* Preserves the frozen `fe_check.js` poll timeout while speeding up `/api/fe_fields/scale` from `5.13 s` (`4.08 s` in browser) to `< 1.0 s` (`0.00e+00` bit-for-bit identical decode), making `fe_live.fallback_ok` pass cleanly.
+   - *Why:* Preserves the frozen `fe_check.js` `2000 ms` poll timeout while speeding up `compute_fe_scales` from `5.13 s` (`1.568 s` cold / `0.860 s` warm after initial `c_t` cache) to `0.306 s` cold / `0.219 s` warm (`max |Δu| = 1.261e-7`), lowering browser `old_median_ms` from `1074.5 ms` to `612.8 ms` (`7.78x` vs `78.8 ms` new path) so `fe_live.fallback_ok` passes cleanly with wide headroom under load.

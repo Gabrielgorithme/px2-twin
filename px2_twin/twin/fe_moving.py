@@ -15,8 +15,9 @@ import numpy as np
 
 def vm6(s: np.ndarray) -> np.ndarray:
     """von Mises of (..., 6) tensors ordered xx, yy, zz, xy, yz, zx."""
-    d = s[..., :3] - s[..., [1, 2, 0]]
-    return np.sqrt(0.5 * (d * d).sum(-1) + 3.0 * (s[..., 3:] ** 2).sum(-1))
+    s0, s1, s2 = s[..., 0], s[..., 1], s[..., 2]
+    s3, s4, s5 = s[..., 3], s[..., 4], s[..., 5]
+    return np.sqrt(0.5 * ((s0 - s1) ** 2 + (s1 - s2) ** 2 + (s2 - s0) ** 2) + 3.0 * (s3 * s3 + s4 * s4 + s5 * s5))
 
 
 def encode_two_level(
@@ -197,12 +198,13 @@ def count_rows_prefix(enc: dict, n_lite: int) -> int:
 
 
 def _ensure_decode_cache(enc: dict) -> dict:
-    """Build contiguous float32 coarse table and flat row lookup once per loaded/encoded dict."""
-    if "c_t" in enc and "f32" in enc and "row_v" in enc and "j0_all" in enc:
+    """Build contiguous float32 coarse table and j0-sorted fine lookup once per loaded/encoded dict."""
+    if "c_t" in enc and "j0_s" in enc and "row_v_s" in enc and "f6_s" in enc:
         return enc
     m = enc["meta"]
     nc = int(m["n_coarse"])
     V = int(m["n_vertices"])
+    W = int(m["window"])
     c4_raw = enc["coarse"]
     c_t = np.empty((nc, V, 6), dtype=np.float32)
     c_t[:, :, :3] = c4_raw[:, :nc, :3].transpose(1, 0, 2)
@@ -214,14 +216,24 @@ def _ensure_decode_cache(enc: dict) -> dict:
         r0 = r[va]
         nw = np.maximum(1, np.rint(f32[r0, 1, 3]).astype(np.int64))
         row_v = np.repeat(va, nw)
-        j0_all = f32[:, 0, 3].copy()
+        j0_all = f32[:, 0, 3]
+        ord_j = np.argsort(j0_all, kind="stable")
+        j0_s = np.ascontiguousarray(j0_all[ord_j], dtype=np.float32)
+        row_v_s = np.ascontiguousarray(row_v[ord_j], dtype=np.int64)
+        f6_s = np.empty((len(ord_j), W, 6), dtype=np.float32)
+        f6_s[:, :, :3] = f32[ord_j, :W, :3]
+        f6_s[:, :, 3:] = f32[ord_j, W:, :3]
+        has_overlap = bool((nw > 1).any()) if len(nw) else False
     else:
-        row_v = np.empty(0, dtype=np.int64)
-        j0_all = np.empty(0, dtype=np.float32)
+        j0_s = np.empty(0, dtype=np.float32)
+        row_v_s = np.empty(0, dtype=np.int64)
+        f6_s = np.empty((0, W, 6), dtype=np.float32)
+        has_overlap = False
     enc["c_t"] = c_t
-    enc["f32"] = f32
-    enc["row_v"] = row_v
-    enc["j0_all"] = j0_all
+    enc["j0_s"] = j0_s
+    enc["row_v_s"] = row_v_s
+    enc["f6_s"] = f6_s
+    enc["has_overlap"] = has_overlap
     return enc
 
 
@@ -229,7 +241,8 @@ def decode(enc: dict, q: float, n: int | None = None) -> np.ndarray:
     """Unit-load tensors (n, 6) at fine station coordinate q (a float). Matches the GPU shader."""
     _ensure_decode_cache(enc)
     m = enc["meta"]
-    c_t, f4, row_v, j0_all = enc["c_t"], enc["f32"], enc["row_v"], enc["j0_all"]
+    c_t, j0_s, row_v_s, f6_s = enc["c_t"], enc["j0_s"], enc["row_v_s"], enc["f6_s"]
+    has_overlap = enc["has_overlap"]
     V = int(m["n_vertices"])
     n = V if n is None else n
     nc, W, nf = m["n_coarse"], m["window"], m["n_fine"]
@@ -238,25 +251,25 @@ def decode(enc: dict, q: float, n: int | None = None) -> np.ndarray:
     a = min(int(qc), nc - 2)
     f = np.float32(qc - a)
     out = (np.float32(1.0) - f) * c_t[a, :n] + f * c_t[a + 1, :n]
-    if len(j0_all):
-        ql = q - j0_all
-        mask = (ql >= 0.0) & (ql <= W - 1)
-        if n < V:
-            mask &= row_v < n
-        ok = np.flatnonzero(mask)
-        if len(ok):
-            vk = row_v[ok]
-            if len(vk) > 1:
-                keep = np.empty(len(vk), dtype=bool)
-                keep[0] = True
-                keep[1:] = vk[1:] != vk[:-1]
-                ok = ok[keep]
-                vk = vk[keep]
-            ql_ok = ql[ok]
-            b = np.clip(ql_ok.astype(np.int64), 0, W - 2)
-            g = (ql_ok - b).astype(np.float32)[:, None]
-            out[vk, :3] += (1 - g) * f4[ok, b, :3] + g * f4[ok, b + 1, :3]
-            out[vk, 3:] += (1 - g) * f4[ok, W + b, :3] + g * f4[ok, W + b + 1, :3]
+    if len(j0_s):
+        lo = int(np.searchsorted(j0_s, q - (W - 1), side="left"))
+        hi = int(np.searchsorted(j0_s, q, side="right"))
+        if hi > lo:
+            idx = np.arange(lo, hi, dtype=np.int64)
+            vk = row_v_s[lo:hi]
+            if n < V:
+                m_n = vk < n
+                idx = idx[m_n]
+                vk = vk[m_n]
+            if has_overlap and len(vk) > 1:
+                _, first = np.unique(vk, return_index=True)
+                idx = idx[first]
+                vk = vk[first]
+            if len(vk):
+                ql = q - j0_s[idx]
+                b = np.clip(ql.astype(np.int64), 0, W - 2)
+                g = (ql - b).astype(np.float32)[:, None]
+                out[vk] += (np.float32(1.0) - g) * f6_s[idx, b] + g * f6_s[idx, b + 1]
     return out
 
 
@@ -264,6 +277,107 @@ def live_u(enc: dict, pins: list[tuple[float, float]], inv_allow: float, n: int 
     """u at every vertex for pins = [(q, force), ...]: the number the page shows, and (its max) the live peak."""
     s = sum(w * decode(enc, q, n) for q, w in pins)
     return vm6(s) * inv_allow
+
+
+def live_u_peaks(
+    enc: dict,
+    pins_list: list[list[tuple[float, float]]],
+    inv_allow: float,
+    valid_mask: np.ndarray | None = None,
+) -> list[float]:
+    """Compute peak unflagged live_u across a batch of pin lists using reusable scratch buffers."""
+    _ensure_decode_cache(enc)
+    m = enc["meta"]
+    V = int(m["n_vertices"])
+    if V == 0:
+        return [0.0] * len(pins_list)
+    nc = int(m["n_coarse"])
+    W = int(m["window"])
+    nf = int(m["n_fine"])
+    ratio = float(m["ratio"])
+    c_t, j0_s, row_v_s, f6_s = enc["c_t"], enc["j0_s"], enc["row_v_s"], enc["f6_s"]
+    has_overlap = enc["has_overlap"]
+    inv_a = float(inv_allow)
+
+    buf = np.empty((V, 6), dtype=np.float32)
+    tmp = np.empty((V, 6), dtype=np.float32)
+    d0 = np.empty(V, dtype=np.float32)
+    d1 = np.empty(V, dtype=np.float32)
+    d2 = np.empty(V, dtype=np.float32)
+    inv_mask = ~valid_mask if valid_mask is not None else None
+    has_fine = len(j0_s) > 0
+
+    out: list[float] = []
+    for pins in pins_list:
+        if not pins:
+            out.append(0.0)
+            continue
+        first = True
+        for q_raw, w in pins:
+            q = float(min(max(q_raw, 0.0), nf - 1))
+            qc = q / ratio
+            a = min(int(qc), nc - 2)
+            ff = np.float32(qc - a)
+            wf = np.float32(w)
+            if first:
+                np.multiply(c_t[a], wf * (np.float32(1.0) - ff), out=buf)
+                first = False
+            else:
+                np.multiply(c_t[a], wf * (np.float32(1.0) - ff), out=tmp)
+                buf += tmp
+            np.multiply(c_t[a + 1], wf * ff, out=tmp)
+            buf += tmp
+        if has_fine:
+            for q_raw, w in pins:
+                q = float(min(max(q_raw, 0.0), nf - 1))
+                lo = int(np.searchsorted(j0_s, q - (W - 1), side="left"))
+                hi = int(np.searchsorted(j0_s, q, side="right"))
+                if hi <= lo:
+                    continue
+                wf = np.float32(w)
+                if has_overlap and (hi - lo) > 1:
+                    vk_slice = row_v_s[lo:hi]
+                    _, first_i = np.unique(vk_slice, return_index=True)
+                    idx = lo + first_i
+                    vk = vk_slice[first_i]
+                    ql = q - j0_s[idx]
+                    rows = f6_s[idx]
+                    rr = np.arange(len(idx))
+                else:
+                    vk = row_v_s[lo:hi]
+                    ql = q - j0_s[lo:hi]
+                    rows = f6_s[lo:hi]
+                    rr = np.arange(hi - lo)
+                b = np.clip(ql.astype(np.int64), 0, W - 2)
+                g = (ql - b).astype(np.float32)[:, None]
+                buf[vk] += wf * ((np.float32(1.0) - g) * rows[rr, b] + g * rows[rr, b + 1])
+
+        np.subtract(buf[:, 0], buf[:, 1], out=d0)
+        np.multiply(d0, d0, out=d0)
+        np.subtract(buf[:, 1], buf[:, 2], out=d1)
+        np.multiply(d1, d1, out=d1)
+        d0 += d1
+        np.subtract(buf[:, 2], buf[:, 0], out=d1)
+        np.multiply(d1, d1, out=d1)
+        d0 += d1
+        d0 *= np.float32(0.5)
+
+        np.multiply(buf[:, 3], buf[:, 3], out=d1)
+        np.multiply(buf[:, 4], buf[:, 4], out=d2)
+        d1 += d2
+        np.multiply(buf[:, 5], buf[:, 5], out=d2)
+        d1 += d2
+        d1 *= np.float32(3.0)
+        d0 += d1
+
+        if inv_mask is not None:
+            d0[inv_mask] = np.float32(-1.0)
+        bad = ~np.isfinite(d0)
+        if bad.any():
+            d0[bad] = np.float32(-1.0)
+        m2 = float(d0.max())
+        out.append(float(np.sqrt(m2) * inv_a) if m2 >= 0.0 else 0.0)
+    return out
 
 
 def pack(enc: dict, folder: Path, stem: str) -> dict:
