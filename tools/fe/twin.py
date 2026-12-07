@@ -100,9 +100,12 @@ def build_part_geometry(gmsh, g: dict) -> None:
     import trimesh
     parts = [g] + [dict(a, mesh_set=a.get("mesh_set", g.get("mesh_set"))) for a in g.get("also", [])]
     boxes = []
-    for p in parts:   # "also": more twin parts, one body each (body 1, 2, ... in this order); they must not overlap
-        stl = part_stl(p["part"], p.get("mesh_set"), p.get("minus"))
-        boxes.append(trimesh.load(str(stl), force="mesh").bounds)
+    stl_meshes = []
+    for p in parts:   # "also": more twin parts (or {"stl": path}), one body each (body 1, 2, ... in this order)
+        stl = Path(p["stl"]) if "stl" in p else part_stl(p["part"], p.get("mesh_set"), p.get("minus"))
+        sm = trimesh.load(str(stl), force="mesh")
+        boxes.append(sm.bounds)
+        stl_meshes.append(sm)
         gmsh.merge(str(stl))
     gmsh.model.mesh.classifySurfaces(math.radians(g.get("angle_deg", 40)), True, True, math.pi)
     gmsh.model.mesh.createGeometry()
@@ -110,14 +113,27 @@ def build_part_geometry(gmsh, g: dict) -> None:
     if len(parts) == 1:
         groups = [s]
     else:
+        from scipy.spatial import cKDTree
+        trees = [cKDTree(sm.vertices) for sm in stl_meshes]
         groups = [[] for _ in parts]
         for t in s:
             b = np.array(gmsh.model.getBoundingBox(2, t))
             inside = [i for i, bb in enumerate(boxes) if np.all(b[:3] >= bb[0] - 1e-3) and np.all(b[3:] <= bb[1] + 1e-3)]
-            if len(inside) != 1:
-                raise FEError(f"bad geometry: the parts {[p['part'] for p in parts]} overlap in their boxes; "
-                              "give them as one STEP instead")
-            groups[inside[0]].append(t)
+            if len(inside) == 1:
+                groups[inside[0]].append(t)
+            elif len(inside) > 1:
+                _, coords, _ = gmsh.model.mesh.getNodes(2, t, includeBoundary=True)
+                pts = coords.reshape(-1, 3)
+                if len(pts) > 64:
+                    pts = pts[::max(1, len(pts) // 64)]
+                dists = [(float(trees[i].query(pts)[0].mean()), i) for i in inside]
+                dists.sort()
+                if dists[0][0] < 1e-3 and (len(dists) == 1 or dists[1][0] > dists[0][0] + 1e-4):
+                    groups[dists[0][1]].append(t)
+                else:
+                    raise FEError(f"bad geometry: surface {t} ambiguous between bodies {[p.get('part', p.get('stl')) for p in parts]}")
+            else:
+                raise FEError(f"bad geometry: the parts {[p.get('part', p.get('stl')) for p in parts]} do not enclose surface {t}")
     for grp in groups:
         gmsh.model.geo.addVolume([gmsh.model.geo.addSurfaceLoop(grp)])
     gmsh.model.geo.synchronize()
