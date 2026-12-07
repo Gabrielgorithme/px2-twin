@@ -100,8 +100,12 @@ def summarize(r: dict, target_N: float, tilt_mrad: float, mu: float) -> dict:
 
     on = np.isfinite(cp) & (cp > 1.0)
     mid = on & (np.abs(X[:, 1]) <= 2.5)
+    y30 = on & (np.abs(X[:, 1]) <= 3.00)
+    y31 = on & (np.abs(X[:, 1]) <= 3.10)
     p_full = float(cp[on].max()) if on.any() else 0.0
     p_mid = float(cp[mid].max()) if mid.any() else 0.0
+    p_y30 = float(cp[y30].max()) if y30.any() else 0.0
+    p_y31 = float(cp[y31].max()) if y31.any() else 0.0
     if on.any():
         imax = int(np.nanargmax(np.where(on, cp, -1.0)))
         at_full = [round(float(v), 3) for v in X[imax]]
@@ -141,9 +145,13 @@ def summarize(r: dict, target_N: float, tilt_mrad: float, mu: float) -> dict:
         "contact_x_width_mm": round(x_span, 4),
         "peak_cpress_full_MPa": round(p_full, 1),
         "peak_cpress_mid_MPa": round(p_mid, 1),
+        "peak_cpress_y30_MPa": round(p_y30, 1),
+        "peak_cpress_y31_MPa": round(p_y31, 1),
         "peak_cpress_at_B": at_full,
         "peak_cpress_at_target_N_MPa": round(p_full * scale_p, 1),
         "peak_cpress_mid_at_target_N_MPa": round(p_mid * scale_p, 1),
+        "peak_cpress_y30_at_target_N_MPa": round(p_y30 * scale_p, 1),
+        "peak_cpress_y31_at_target_N_MPa": round(p_y31 * scale_p, 1),
         "analytic_hertz_at_N_fe_MPa": round(hertz_anal, 1),
         "analytic_hertz_at_target_MPa": round(hertz_target, 1),
         "margin_vs_3000_MPa": round(3000.0 / (p_full * scale_p), 3) if p_full > 0 else None,
@@ -191,54 +199,63 @@ def main():
     res.setdefault("allowable_MPa", 3000.0)
     res.setdefault("cases", {})
 
-    def _save():
-        OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
+    if mode == "reextract":
+        for cname, old in list(res["cases"].items()):
+            r = fe.load(old["key"])
+            res["cases"][cname] = summarize(r, old["target_N_ns_N"], old["tilt_mrad"], old["mu"])
+            gc.collect()
+    else:
+        def _save():
+            OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
 
-    # 1. Two-density convergence check at 600 N mu 0.30, 0 mrad: h_c = 0.065 -> 0.040
-    if "600_mu030_0mrad_coarse" not in res["cases"]:
-        res["cases"]["600_mu030_0mrad_coarse"] = solve_to_target_N("ct_600_mu030_0_c", 1012.4, 0.0, 0.30, 0.065, 0.0065)
-        _save()
-        gc.collect()
-    # Calibrated 0-mrad normal compression for 1012.4 N is ~0.0065 mm
-    d_fine = 0.0065 * (1012.4 / res["cases"]["600_mu030_0mrad_coarse"]["N_ns_fe_N"]) ** 0.85
-    if "600_mu030_0mrad_fine" not in res["cases"]:
-        res["cases"]["600_mu030_0mrad_fine"] = solve_to_target_N("ct_600_mu030_0_f", 1012.4, 0.0, 0.30, 0.040, d_fine)
-        _save()
-        gc.collect()
-
-    # 2. 600 N mu 0.15, 517 N mu 0.30, 517 N mu 0.15 (0 mrad)
-    for cname, tN, mu, mult in (
-        ("600_mu015_0mrad", 959.3, 0.15, 0.95),
-        ("517_mu030_0mrad", 872.3, 0.30, 0.88),
-        ("517_mu015_0mrad", 826.6, 0.15, 0.84),
-    ):
-        if cname not in res["cases"]:
-            res["cases"][cname] = solve_to_target_N(f"ct_{cname.replace('_0mrad', '_0')}", tN, 0.0, mu, 0.040, d_fine * mult)
+        # 1. Two-density convergence check at 600 N mu 0.30, 0 mrad: h_c = 0.065 -> 0.040
+        if "600_mu030_0mrad_coarse" not in res["cases"]:
+            res["cases"]["600_mu030_0mrad_coarse"] = solve_to_target_N("ct_600_mu030_0_c", 1012.4, 0.0, 0.30, 0.065, 0.0065)
+            _save()
+            gc.collect()
+        # Calibrated 0-mrad normal compression for 1012.4 N is ~0.0065 mm
+        d_fine = 0.0065 * (1012.4 / res["cases"]["600_mu030_0mrad_coarse"]["N_ns_fe_N"]) ** 0.85
+        if "600_mu030_0mrad_fine" not in res["cases"]:
+            res["cases"]["600_mu030_0mrad_fine"] = solve_to_target_N("ct_600_mu030_0_f", 1012.4, 0.0, 0.30, 0.040, d_fine)
             _save()
             gc.collect()
 
-    # 3. Tilt sensitivity at 600 N mu 0.30: 0.69 mrad (TRIG-HW chain) and 1.3 mrad (TRIG-FIX chain, two-density)
-    for cname, tN, tilt, hc, mult in (
-        ("600_mu030_0p69mrad", 1012.4, 0.69, 0.035, 1.10),
-        ("600_mu030_1p3mrad_coarse", 1012.4, 1.30, 0.060, 1.18),
-        ("600_mu030_1p3mrad", 1012.4, 1.30, 0.035, 1.18),
-        ("517_mu030_1p3mrad", 872.3, 1.30, 0.035, 1.05),
-    ):
-        if cname not in res["cases"]:
-            tag = cname.replace("mrad", "").replace("_coarse", "_c")
-            res["cases"][cname] = solve_to_target_N(f"ct_{tag}", tN, tilt, 0.30, hc, d_fine * mult)
-            _save()
-            gc.collect()
+        # 2. 600 N mu 0.15, 517 N mu 0.30, 517 N mu 0.15 (0 mrad)
+        for cname, tN, mu, mult in (
+            ("600_mu015_0mrad", 959.3, 0.15, 0.95),
+            ("517_mu030_0mrad", 872.3, 0.30, 0.88),
+            ("517_mu015_0mrad", 826.6, 0.15, 0.84),
+        ):
+            if cname not in res["cases"]:
+                res["cases"][cname] = solve_to_target_N(f"ct_{cname.replace('_0mrad', '_0')}", tN, 0.0, mu, 0.040, d_fine * mult)
+                _save()
+                gc.collect()
 
-    p_c = res["cases"]["600_mu030_0mrad_coarse"]["peak_cpress_mid_MPa"]
-    p_f = res["cases"]["600_mu030_0mrad_fine"]["peak_cpress_mid_MPa"]
-    res["convergence_mid_pct"] = round(100.0 * (p_f - p_c) / p_f, 2) if p_f else None
-    pf_c = res["cases"]["600_mu030_0mrad_coarse"]["peak_cpress_full_MPa"]
-    pf_f = res["cases"]["600_mu030_0mrad_fine"]["peak_cpress_full_MPa"]
-    res["convergence_full_pct"] = round(100.0 * (pf_f - pf_c) / pf_f, 2) if pf_f else None
-    pt_c = res["cases"]["600_mu030_1p3mrad_coarse"]["peak_cpress_full_MPa"]
-    pt_f = res["cases"]["600_mu030_1p3mrad"]["peak_cpress_full_MPa"]
-    res["convergence_1p3_pct"] = round(100.0 * (pt_f - pt_c) / pt_f, 2) if pt_f else None
+        # 3. Tilt sensitivity at 600 N mu 0.30: 0.69 mrad (TRIG-HW chain) and 1.3 mrad (TRIG-FIX chain, two-density)
+        for cname, tN, tilt, hc, mult in (
+            ("600_mu030_0p69mrad", 1012.4, 0.69, 0.035, 1.10),
+            ("600_mu030_1p3mrad_coarse", 1012.4, 1.30, 0.060, 1.18),
+            ("600_mu030_1p3mrad", 1012.4, 1.30, 0.035, 1.18),
+            ("517_mu030_1p3mrad", 872.3, 1.30, 0.035, 1.05),
+        ):
+            if cname not in res["cases"]:
+                tag = cname.replace("mrad", "").replace("_coarse", "_c")
+                res["cases"][cname] = solve_to_target_N(f"ct_{tag}", tN, tilt, 0.30, hc, d_fine * mult)
+                _save()
+                gc.collect()
+
+    def _pct(c_key, f_key, field):
+        pc = res["cases"][c_key][field]
+        pf = res["cases"][f_key][field]
+        return round(100.0 * (pf - pc) / pf, 2) if pf else None
+
+    res["convergence_mid_pct"] = _pct("600_mu030_0mrad_coarse", "600_mu030_0mrad_fine", "peak_cpress_mid_MPa")
+    res["convergence_full_pct"] = _pct("600_mu030_0mrad_coarse", "600_mu030_0mrad_fine", "peak_cpress_full_MPa")
+    res["convergence_1p3_pct"] = _pct("600_mu030_1p3mrad_coarse", "600_mu030_1p3mrad", "peak_cpress_full_MPa")
+    res["convergence_0mrad_y30_pct"] = _pct("600_mu030_0mrad_coarse", "600_mu030_0mrad_fine", "peak_cpress_y30_at_target_N_MPa")
+    res["convergence_0mrad_y31_pct"] = _pct("600_mu030_0mrad_coarse", "600_mu030_0mrad_fine", "peak_cpress_y31_at_target_N_MPa")
+    res["convergence_1p3mrad_y30_pct"] = _pct("600_mu030_1p3mrad_coarse", "600_mu030_1p3mrad", "peak_cpress_y30_at_target_N_MPa")
+    res["convergence_1p3mrad_y31_pct"] = _pct("600_mu030_1p3mrad_coarse", "600_mu030_1p3mrad", "peak_cpress_y31_at_target_N_MPa")
 
     OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("Wrote", OUT)

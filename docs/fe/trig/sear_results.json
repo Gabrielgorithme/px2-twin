@@ -1,124 +1,164 @@
 {
  "cases": {
   "600_mu030_coarse": {
-   "key": "896093007e9e73e7",
+   "key": "40e5146ba7b4e91e",
    "N_ns_N": 1012.4,
    "N_st_N": 380.3,
    "T_ns_balanced_N": -64.0,
-   "n_nodes": 20377,
-   "n_elements": 11309,
-   "mem_GB": 0.386,
-   "solve_s": 3.3,
-   "max_disp_mm": 0.0698,
+   "n_nodes": 18772,
+   "n_elements": 10140,
+   "mem_GB": 0.34,
+   "solve_s": 3.0,
+   "max_disp_mm": 0.066,
    "equilibrium": {
     "applied_N": [
-     -481.18,
-     0.51,
-     1095.9
+     -477.17,
+     1.31,
+     1110.41
     ],
     "reaction_N": [
-     481.18,
-     -0.51,
-     -1095.89
+     477.17,
+     -1.31,
+     -1110.41
     ],
     "net_residual_N": [
-     -0.0,
      0.0,
-     0.0
+     -0.0,
+     -0.0
     ],
     "rel_error_pct": 0.0
    },
-   "rot_lock_Rx_N": -11.57,
-   "R_pin_fe_N": 1201.6,
+   "rot_lock_Rx_N": 3.65,
+   "R_pin_fe_N": 1207.2,
    "convergence": "not checked (converge=False): one mesh only",
    "converged": null,
    "change_pct": null,
    "peaks_by_pass": [
     {
-     "vm": 376.2021389476009,
+     "vm": 433.06530179624184,
      "at": [
-      -199.82791735592974,
-      3.1380279595766902,
-      10.482895697828502
+      -197.26664598689007,
+      3.702279832874286,
+      13.158586360382213
      ],
-     "nodes": 20377
+     "nodes": 18772
     }
    ],
    "spots": {
     "sear_upper_converged": {
-     "vm_MPa": 408.0,
+     "vm_MPa": 433.1,
      "at_B": [
-      -196.913,
-      3.51,
-      13.382
+      -197.267,
+      3.702,
+      13.159
      ]
     },
     "sear_center_plate_smooth": {
-     "vm_MPa": 376.2,
+     "vm_MPa": 418.1,
      "at_B": [
-      -199.828,
-      3.138,
-      10.483
+      -199.729,
+      3.182,
+      10.242
      ]
     },
     "sear_lock_pin_step_corner": {
-     "vm_MPa": 4852.4,
+     "vm_MPa": 4967.8,
      "at_B": [
-      -199.705,
-      3.505,
-      10.347
+      -199.473,
+      -3.505,
+      10.311
      ]
     },
     "sear_bore_bearing": {
-     "vm_MPa": 183.6,
+     "vm_MPa": 210.5,
      "at_B": [
-      -193.933,
+      -194.498,
+      4.814,
+      8.417
+     ]
+    },
+    "sear_bore_center_interior": {
+     "vm_MPa": 72.0,
+     "at_B": [
+      -196.909,
+      -0.265,
+      9.326
+     ]
+    },
+    "sear_bore_cheek_interior": {
+     "vm_MPa": 210.5,
+     "at_B": [
+      -194.498,
+      4.814,
+      8.417
+     ]
+    },
+    "sear_bore_center_edge": {
+     "vm_MPa": 99.2,
+     "at_B": [
+      -195.433,
       -3.5,
-      9.586
+      11.09
+     ]
+    },
+    "sear_bore_cheek_edge": {
+     "vm_MPa": 254.7,
+     "at_B": [
+      -194.782,
+      5.25,
+      8.239
+     ]
+    },
+    "sear_bore_unmasked_max": {
+     "vm_MPa": 254.7,
+     "at_B": [
+      -194.782,
+      5.25,
+      8.239
      ]
     },
     "sear_fork_lug": {
-     "vm_MPa": 223.4,
+     "vm_MPa": 217.3,
      "at_B": [
       -201.966,
-      -2.825,
+      2.825,
       4.446
      ]
     },
     "sear_fork_slot_sharp_corner": {
-     "vm_MPa": 277.1,
+     "vm_MPa": 245.3,
      "at_B": [
-      -198.392,
-      -2.6,
-      1.58
+      -198.434,
+      2.6,
+      1.532
      ]
     },
     "sear_pin_vm": {
-     "vm_MPa": 316.1,
+     "vm_MPa": 311.0,
      "at_B": [
-      -196.257,
-      0.135,
-      8.337
+      -195.966,
+      -0.362,
+      8.188
      ]
     },
     "sear_pin_tie_edge_vm": {
-     "vm_MPa": 369.1,
+     "vm_MPa": 311.0,
      "at_B": [
-      -195.985,
-      -5.08,
-      8.195
+      -195.966,
+      -0.362,
+      8.188
      ]
     },
     "roller_axle_vm": {
-     "vm_MPa": 454.5,
+     "vm_MPa": 452.4,
      "at_B": [
       -202.864,
-      -0.009,
-      0.635
+      -0.003,
+      0.672
      ]
     },
     "nose_dowel_vm": {
-     "vm_MPa": 387.0,
+     "vm_MPa": 384.5,
      "at_B": [
       -192.276,
       0.013,
@@ -128,15 +168,196 @@
    }
   },
   "600_mu030": {
-   "key": "945f7e2847fdf781",
+   "key": "6a1c3cb035f6b4c5",
    "N_ns_N": 1012.4,
    "N_st_N": 380.3,
    "T_ns_balanced_N": -64.0,
-   "n_nodes": 39263,
-   "n_elements": 24596,
-   "mem_GB": 0.89,
-   "solve_s": 8.7,
-   "max_disp_mm": 0.0712,
+   "n_nodes": 29730,
+   "n_elements": 17707,
+   "mem_GB": 0.579,
+   "solve_s": 5.1,
+   "max_disp_mm": 0.0694,
+   "equilibrium": {
+    "applied_N": [
+     -471.75,
+     -0.12,
+     1113.46
+    ],
+    "reaction_N": [
+     471.75,
+     0.12,
+     -1113.46
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "rot_lock_Rx_N": 3.68,
+   "R_pin_fe_N": 1207.8,
+   "convergence": "two-density smooth fields (29730 mid -> 77648 fine, h_lock/h_cheek 0.28 -> 0.14 mm): upper cheek 447.6 -> 469.2 MPa (+4.60 %); center plate 299.5 -> 307.8 MPa (+2.70 %)",
+   "converged": false,
+   "change_pct": 4.6,
+   "peaks_by_pass": [
+    {
+     "pass": "coarse_h0.50",
+     "vm": 433.1,
+     "nodes": 18772
+    },
+    {
+     "pass": "mid_h0.28",
+     "vm": 447.6,
+     "nodes": 29730
+    },
+    {
+     "pass": "fine_h0.14",
+     "vm": 469.2,
+     "nodes": 77648
+    }
+   ],
+   "spots": {
+    "sear_upper_converged": {
+     "vm_MPa": 447.6,
+     "at_B": [
+      -197.092,
+      3.821,
+      13.244
+     ]
+    },
+    "sear_center_plate_smooth": {
+     "vm_MPa": 299.5,
+     "at_B": [
+      -199.473,
+      3.165,
+      10.198
+     ]
+    },
+    "sear_lock_pin_step_corner": {
+     "vm_MPa": 3630.0,
+     "at_B": [
+      -199.61,
+      3.505,
+      10.323
+     ]
+    },
+    "sear_bore_bearing": {
+     "vm_MPa": 204.8,
+     "at_B": [
+      -194.497,
+      4.809,
+      8.417
+     ]
+    },
+    "sear_bore_center_interior": {
+     "vm_MPa": 76.4,
+     "at_B": [
+      -195.67,
+      2.962,
+      8.109
+     ]
+    },
+    "sear_bore_cheek_interior": {
+     "vm_MPa": 204.8,
+     "at_B": [
+      -194.497,
+      4.809,
+      8.417
+     ]
+    },
+    "sear_bore_center_edge": {
+     "vm_MPa": 100.4,
+     "at_B": [
+      -193.97,
+      3.5,
+      9.924
+     ]
+    },
+    "sear_bore_cheek_edge": {
+     "vm_MPa": 248.1,
+     "at_B": [
+      -194.782,
+      5.25,
+      8.239
+     ]
+    },
+    "sear_bore_unmasked_max": {
+     "vm_MPa": 248.1,
+     "at_B": [
+      -194.782,
+      5.25,
+      8.239
+     ]
+    },
+    "sear_fork_lug": {
+     "vm_MPa": 221.5,
+     "at_B": [
+      -201.125,
+      -3.5,
+      1.325
+     ]
+    },
+    "sear_fork_slot_sharp_corner": {
+     "vm_MPa": 259.2,
+     "at_B": [
+      -198.383,
+      -2.6,
+      1.913
+     ]
+    },
+    "sear_pin_vm": {
+     "vm_MPa": 331.5,
+     "at_B": [
+      -195.966,
+      -0.362,
+      8.188
+     ]
+    },
+    "sear_pin_tie_edge_vm": {
+     "vm_MPa": 331.5,
+     "at_B": [
+      -195.966,
+      -0.362,
+      8.188
+     ]
+    },
+    "roller_axle_vm": {
+     "vm_MPa": 479.2,
+     "at_B": [
+      -202.864,
+      0.001,
+      0.669
+     ]
+    },
+    "nose_dowel_vm": {
+     "vm_MPa": 392.6,
+     "at_B": [
+      -192.249,
+      -0.007,
+      16.686
+     ]
+    }
+   },
+   "spot_convergence_pct": {
+    "sear_upper_converged": 4.6,
+    "sear_center_plate_smooth": 2.7,
+    "sear_fork_lug": -1.93,
+    "sear_pin_vm": -10.83,
+    "roller_axle_vm": 0.06,
+    "nose_dowel_vm": -2.08
+   }
+  },
+  "600_mu030_fine": {
+   "key": "5a4516362bb60960",
+   "N_ns_N": 1012.4,
+   "N_st_N": 380.3,
+   "T_ns_balanced_N": -64.0,
+   "n_nodes": 77648,
+   "n_elements": 52505,
+   "mem_GB": 2.149,
+   "solve_s": 23.6,
+   "max_disp_mm": 0.0644,
    "equilibrium": {
     "applied_N": [
      -476.46,
@@ -149,101 +370,135 @@
      -1112.96
     ],
     "net_residual_N": [
-     0.0,
+     -0.0,
      0.0,
      -0.0
     ],
     "rel_error_pct": 0.0
    },
-   "rot_lock_Rx_N": -34.87,
-   "R_pin_fe_N": 1224.8,
-   "convergence": "two-density smooth fields (39.3k mid -> 50.5k fine): upper cheek 431.2 -> 430.2 MPa (-0.23 %); center plate 324.8 -> 311.9 MPa",
-   "converged": true,
-   "change_pct": -0.23,
+   "rot_lock_Rx_N": 6.81,
+   "R_pin_fe_N": 1208.0,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
    "peaks_by_pass": [
     {
-     "pass": "coarse_h0.50",
-     "vm": 408.0,
-     "nodes": 20377
-    },
-    {
-     "pass": "mid_h0.28",
-     "vm": 431.2,
-     "nodes": 39263
-    },
-    {
-     "pass": "fine_h0.11fork",
-     "vm": 430.2,
-     "nodes": 50523
+     "vm": 469.20478562135315,
+     "at": [
+      -197.1247709462947,
+      -3.7253501648050396,
+      13.224990488699714
+     ],
+     "nodes": 77648
     }
    ],
    "spots": {
     "sear_upper_converged": {
-     "vm_MPa": 431.2,
+     "vm_MPa": 469.2,
      "at_B": [
-      -197.084,
-      -3.744,
-      13.249
+      -197.125,
+      -3.725,
+      13.225
      ]
     },
     "sear_center_plate_smooth": {
-     "vm_MPa": 324.8,
+     "vm_MPa": 307.8,
      "at_B": [
-      -199.733,
-      -3.176,
-      10.41
+      -199.86,
+      3.177,
+      10.239
      ]
     },
     "sear_lock_pin_step_corner": {
-     "vm_MPa": 4020.2,
+     "vm_MPa": 4528.4,
      "at_B": [
-      -199.473,
+      -200.097,
       -3.505,
-      11.811
+      10.644
      ]
     },
     "sear_bore_bearing": {
-     "vm_MPa": 107.8,
+     "vm_MPa": 210.0,
      "at_B": [
-      -194.09,
+      -194.497,
+      4.809,
+      8.417
+     ]
+    },
+    "sear_bore_center_interior": {
+     "vm_MPa": 69.6,
+     "at_B": [
+      -195.456,
+      0.437,
+      8.09
+     ]
+    },
+    "sear_bore_cheek_interior": {
+     "vm_MPa": 210.0,
+     "at_B": [
+      -194.497,
+      4.809,
+      8.417
+     ]
+    },
+    "sear_bore_center_edge": {
+     "vm_MPa": 99.9,
+     "at_B": [
+      -193.97,
       -3.5,
-      8.922
+      9.924
+     ]
+    },
+    "sear_bore_cheek_edge": {
+     "vm_MPa": 258.9,
+     "at_B": [
+      -194.26,
+      -5.25,
+      8.655
+     ]
+    },
+    "sear_bore_unmasked_max": {
+     "vm_MPa": 258.9,
+     "at_B": [
+      -194.26,
+      -5.25,
+      8.655
      ]
     },
     "sear_fork_lug": {
-     "vm_MPa": 292.0,
+     "vm_MPa": 217.3,
      "at_B": [
-      -198.18,
-      -2.778,
-      1.823
+      -198.251,
+      2.836,
+      1.742
      ]
     },
     "sear_fork_slot_sharp_corner": {
-     "vm_MPa": 336.0,
+     "vm_MPa": 263.3,
      "at_B": [
-      -198.323,
-      -2.6,
-      1.946
+      -199.301,
+      2.6,
+      2.872
      ]
     },
     "sear_pin_vm": {
-     "vm_MPa": 305.8,
+     "vm_MPa": 299.1,
      "at_B": [
-      -196.272,
-      0.216,
-      8.347
+      -196.422,
+      -0.064,
+      8.462
      ]
     },
     "sear_pin_tie_edge_vm": {
-     "vm_MPa": 421.5,
+     "vm_MPa": 307.9,
      "at_B": [
-      -196.919,
-      -5.244,
-      9.385
+      -194.368,
+      -5.337,
+      10.647
      ]
     },
     "roller_axle_vm": {
-     "vm_MPa": 475.6,
+     "vm_MPa": 479.5,
      "at_B": [
       -202.864,
       0.001,
@@ -251,7 +506,7 @@
      ]
     },
     "nose_dowel_vm": {
-     "vm_MPa": 388.4,
+     "vm_MPa": 384.6,
      "at_B": [
       -192.276,
       0.013,
@@ -261,124 +516,164 @@
    }
   },
   "600_mu015": {
-   "key": "76dd13b896023317",
+   "key": "4d1a72be2f98db77",
    "N_ns_N": 959.3,
    "N_st_N": 348.6,
    "T_ns_balanced_N": -38.38,
-   "n_nodes": 39244,
-   "n_elements": 24546,
-   "mem_GB": 0.912,
-   "solve_s": 8.9,
-   "max_disp_mm": 0.0691,
+   "n_nodes": 29709,
+   "n_elements": 17679,
+   "mem_GB": 0.583,
+   "solve_s": 5.2,
+   "max_disp_mm": 0.0646,
    "equilibrium": {
     "applied_N": [
-     -417.75,
+     -422.08,
      0.49,
-     1052.4
+     1036.76
     ],
     "reaction_N": [
-     417.75,
+     422.08,
      -0.49,
-     -1052.4
+     -1036.76
     ],
     "net_residual_N": [
-     -0.0,
+     0.0,
      0.0,
      -0.0
     ],
     "rel_error_pct": 0.0
    },
-   "rot_lock_Rx_N": -33.94,
-   "R_pin_fe_N": 1145.2,
+   "rot_lock_Rx_N": -6.28,
+   "R_pin_fe_N": 1121.8,
    "convergence": "not checked (converge=False): one mesh only",
    "converged": null,
    "change_pct": null,
    "peaks_by_pass": [
     {
-     "vm": 301.6802601892091,
+     "vm": 406.57133540991305,
      "at": [
-      -199.67494007753615,
-      3.1993433777283378,
-      10.255434398555098
+      -197.09206738040226,
+      3.820873320915756,
+      13.244173064658272
      ],
-     "nodes": 39244
+     "nodes": 29709
     }
    ],
    "spots": {
     "sear_upper_converged": {
-     "vm_MPa": 393.0,
+     "vm_MPa": 406.6,
      "at_B": [
-      -197.181,
-      3.51,
-      13.195
+      -197.092,
+      3.821,
+      13.244
      ]
     },
     "sear_center_plate_smooth": {
-     "vm_MPa": 301.7,
+     "vm_MPa": 259.3,
      "at_B": [
-      -199.675,
-      3.199,
-      10.255
+      -199.638,
+      3.172,
+      10.143
      ]
     },
     "sear_lock_pin_step_corner": {
-     "vm_MPa": 3487.5,
+     "vm_MPa": 3776.9,
      "at_B": [
-      -200.145,
-      -3.505,
-      11.395
+      -200.22,
+      3.505,
+      11.13
      ]
     },
     "sear_bore_bearing": {
-     "vm_MPa": 122.9,
+     "vm_MPa": 189.8,
      "at_B": [
-      -196.498,
-      -3.5,
-      10.646
+      -194.498,
+      4.812,
+      8.417
+     ]
+    },
+    "sear_bore_center_interior": {
+     "vm_MPa": 68.0,
+     "at_B": [
+      -195.762,
+      -2.935,
+      8.127
+     ]
+    },
+    "sear_bore_cheek_interior": {
+     "vm_MPa": 189.8,
+     "at_B": [
+      -194.498,
+      4.812,
+      8.417
+     ]
+    },
+    "sear_bore_center_edge": {
+     "vm_MPa": 85.6,
+     "at_B": [
+      -193.97,
+      3.5,
+      9.924
+     ]
+    },
+    "sear_bore_cheek_edge": {
+     "vm_MPa": 227.5,
+     "at_B": [
+      -194.782,
+      -5.25,
+      8.239
+     ]
+    },
+    "sear_bore_unmasked_max": {
+     "vm_MPa": 227.5,
+     "at_B": [
+      -194.782,
+      -5.25,
+      8.239
      ]
     },
     "sear_fork_lug": {
-     "vm_MPa": 273.3,
+     "vm_MPa": 205.0,
      "at_B": [
-      -198.165,
-      -2.742,
-      1.84
+      -198.244,
+      -2.835,
+      1.75
      ]
     },
     "sear_fork_slot_sharp_corner": {
-     "vm_MPa": 317.4,
+     "vm_MPa": 237.8,
      "at_B": [
-      -198.32,
+      -198.383,
       -2.6,
-      1.937
+      1.913
      ]
     },
     "sear_pin_vm": {
-     "vm_MPa": 313.1,
+     "vm_MPa": 328.9,
      "at_B": [
-      -196.459,
-      0.129,
-      8.496
+      -196.064,
+      -0.361,
+      8.229
      ]
     },
     "sear_pin_tie_edge_vm": {
-     "vm_MPa": 410.2,
+     "vm_MPa": 328.9,
      "at_B": [
-      -196.919,
-      5.252,
-      9.386
+      -196.064,
+      -0.361,
+      8.229
      ]
     },
     "roller_axle_vm": {
-     "vm_MPa": 436.6,
+     "vm_MPa": 416.5,
      "at_B": [
       -202.864,
-      0.001,
-      0.669
+      -0.009,
+      0.635
      ]
     },
     "nose_dowel_vm": {
-     "vm_MPa": 366.2,
+     "vm_MPa": 363.7,
      "at_B": [
       -192.276,
       0.013,
@@ -388,124 +683,164 @@
    }
   },
   "517_mu030": {
-   "key": "b643eec4c857309e",
+   "key": "d4d89d6f1896bc48",
    "N_ns_N": 872.3,
    "N_st_N": 327.5,
    "T_ns_balanced_N": -54.82,
-   "n_nodes": 39068,
-   "n_elements": 24447,
-   "mem_GB": 0.882,
-   "solve_s": 8.9,
-   "max_disp_mm": 0.0639,
+   "n_nodes": 29835,
+   "n_elements": 17704,
+   "mem_GB": 0.585,
+   "solve_s": 5.5,
+   "max_disp_mm": 0.063,
    "equilibrium": {
     "applied_N": [
-     -414.1,
-     0.44,
-     944.22
+     -410.64,
+     1.13,
+     956.72
     ],
     "reaction_N": [
-     414.1,
-     -0.44,
-     -944.22
+     410.64,
+     -1.13,
+     -956.72
     ],
     "net_residual_N": [
-     0.0,
-     0.0,
+     -0.0,
+     -0.0,
      -0.0
     ],
     "rel_error_pct": 0.0
    },
-   "rot_lock_Rx_N": -34.85,
-   "R_pin_fe_N": 1045.5,
+   "rot_lock_Rx_N": 4.89,
+   "R_pin_fe_N": 1039.2,
    "convergence": "not checked (converge=False): one mesh only",
    "converged": null,
    "change_pct": null,
    "peaks_by_pass": [
     {
-     "vm": 274.4748328411733,
+     "vm": 388.1806071952076,
      "at": [
-      -199.65450087155205,
-      -3.1636643258844517,
-      10.206232885125742
+      -197.12121824088405,
+      -3.828052729647923,
+      13.22699813825296
      ],
-     "nodes": 39068
+     "nodes": 29835
     }
    ],
    "spots": {
     "sear_upper_converged": {
-     "vm_MPa": 373.6,
+     "vm_MPa": 388.2,
      "at_B": [
-      -197.181,
-      3.51,
-      13.195
+      -197.121,
+      -3.828,
+      13.227
      ]
     },
     "sear_center_plate_smooth": {
-     "vm_MPa": 274.5,
+     "vm_MPa": 244.1,
      "at_B": [
-      -199.655,
-      -3.164,
-      10.206
+      -199.377,
+      -3.194,
+      11.864
      ]
     },
     "sear_lock_pin_step_corner": {
-     "vm_MPa": 4670.6,
+     "vm_MPa": 4551.2,
      "at_B": [
-      -199.611,
+      -200.145,
       -3.505,
-      10.324
+      11.395
      ]
     },
     "sear_bore_bearing": {
-     "vm_MPa": 91.1,
+     "vm_MPa": 180.6,
      "at_B": [
-      -194.09,
-      -3.5,
-      8.922
+      -194.497,
+      4.812,
+      8.418
+     ]
+    },
+    "sear_bore_center_interior": {
+     "vm_MPa": 76.5,
+     "at_B": [
+      -194.079,
+      3.168,
+      8.944
+     ]
+    },
+    "sear_bore_cheek_interior": {
+     "vm_MPa": 180.6,
+     "at_B": [
+      -194.497,
+      4.812,
+      8.418
+     ]
+    },
+    "sear_bore_center_edge": {
+     "vm_MPa": 86.8,
+     "at_B": [
+      -194.26,
+      3.5,
+      8.655
+     ]
+    },
+    "sear_bore_cheek_edge": {
+     "vm_MPa": 217.2,
+     "at_B": [
+      -194.782,
+      5.25,
+      8.239
+     ]
+    },
+    "sear_bore_unmasked_max": {
+     "vm_MPa": 217.2,
+     "at_B": [
+      -194.782,
+      5.25,
+      8.239
      ]
     },
     "sear_fork_lug": {
-     "vm_MPa": 260.3,
+     "vm_MPa": 187.6,
      "at_B": [
-      -198.18,
-      -2.778,
-      1.823
+      -201.968,
+      2.825,
+      4.442
      ]
     },
     "sear_fork_slot_sharp_corner": {
-     "vm_MPa": 301.3,
+     "vm_MPa": 215.5,
      "at_B": [
-      -198.323,
-      -2.6,
-      1.946
+      -198.383,
+      2.6,
+      1.913
      ]
     },
     "sear_pin_vm": {
-     "vm_MPa": 282.2,
+     "vm_MPa": 325.3,
      "at_B": [
-      -196.732,
-      -4.815,
-      8.841
+      -195.918,
+      0.276,
+      8.171
      ]
     },
     "sear_pin_tie_edge_vm": {
-     "vm_MPa": 381.1,
+     "vm_MPa": 325.3,
      "at_B": [
-      -196.875,
-      -5.305,
-      9.178
+      -195.918,
+      0.276,
+      8.171
      ]
     },
     "roller_axle_vm": {
-     "vm_MPa": 391.6,
+     "vm_MPa": 389.7,
      "at_B": [
       -202.864,
-      -0.009,
-      0.635
+      -0.003,
+      0.672
      ]
     },
     "nose_dowel_vm": {
-     "vm_MPa": 334.6,
+     "vm_MPa": 331.1,
      "at_B": [
       -192.276,
       0.013,
@@ -515,68 +850,68 @@
    }
   },
   "517_mu015": {
-   "key": "0dab7e7b2a6603c2",
+   "key": "d3846c8b56440234",
    "N_ns_N": 826.6,
    "N_st_N": 300.2,
    "T_ns_balanced_N": -32.74,
-   "n_nodes": 39244,
-   "n_elements": 24546,
-   "mem_GB": 0.911,
-   "solve_s": 10.0,
-   "max_disp_mm": 0.0595,
+   "n_nodes": 29835,
+   "n_elements": 17704,
+   "mem_GB": 0.585,
+   "solve_s": 5.1,
+   "max_disp_mm": 0.0579,
    "equilibrium": {
     "applied_N": [
-     -359.45,
-     0.43,
-     906.79
+     -360.01,
+     1.05,
+     904.78
     ],
     "reaction_N": [
-     359.45,
-     -0.43,
-     -906.79
+     360.01,
+     -1.05,
+     -904.78
     ],
     "net_residual_N": [
+     -0.0,
      0.0,
-     0.0,
-     -0.0
+     0.0
     ],
     "rel_error_pct": 0.0
    },
-   "rot_lock_Rx_N": -29.26,
-   "R_pin_fe_N": 986.6,
+   "rot_lock_Rx_N": 4.09,
+   "R_pin_fe_N": 972.3,
    "convergence": "not checked (converge=False): one mesh only",
    "converged": null,
    "change_pct": null,
    "peaks_by_pass": [
     {
-     "vm": 259.80360819574156,
+     "vm": 354.93198467547273,
      "at": [
-      -199.67494007753615,
-      3.1993433777283378,
-      10.255434398555098
+      -197.12121824088405,
+      -3.828052729647923,
+      13.22699813825296
      ],
-     "nodes": 39244
+     "nodes": 29835
     }
    ],
    "spots": {
     "sear_upper_converged": {
-     "vm_MPa": 338.5,
+     "vm_MPa": 354.9,
      "at_B": [
-      -197.181,
-      3.51,
-      13.195
+      -197.121,
+      -3.828,
+      13.227
      ]
     },
     "sear_center_plate_smooth": {
-     "vm_MPa": 259.8,
+     "vm_MPa": 223.9,
      "at_B": [
-      -199.675,
-      3.199,
-      10.255
+      -199.377,
+      -3.194,
+      11.864
      ]
     },
     "sear_lock_pin_step_corner": {
-     "vm_MPa": 3003.3,
+     "vm_MPa": 4180.0,
      "at_B": [
       -200.145,
       -3.505,
@@ -584,55 +919,95 @@
      ]
     },
     "sear_bore_bearing": {
-     "vm_MPa": 105.9,
+     "vm_MPa": 167.8,
      "at_B": [
-      -196.498,
-      -3.5,
-      10.646
+      -194.497,
+      4.812,
+      8.418
+     ]
+    },
+    "sear_bore_center_interior": {
+     "vm_MPa": 70.9,
+     "at_B": [
+      -194.079,
+      3.168,
+      8.944
+     ]
+    },
+    "sear_bore_cheek_interior": {
+     "vm_MPa": 167.8,
+     "at_B": [
+      -194.497,
+      4.812,
+      8.418
+     ]
+    },
+    "sear_bore_center_edge": {
+     "vm_MPa": 80.7,
+     "at_B": [
+      -194.26,
+      3.5,
+      8.655
+     ]
+    },
+    "sear_bore_cheek_edge": {
+     "vm_MPa": 200.5,
+     "at_B": [
+      -194.782,
+      5.25,
+      8.239
+     ]
+    },
+    "sear_bore_unmasked_max": {
+     "vm_MPa": 200.5,
+     "at_B": [
+      -194.782,
+      5.25,
+      8.239
      ]
     },
     "sear_fork_lug": {
-     "vm_MPa": 235.4,
+     "vm_MPa": 172.1,
      "at_B": [
-      -198.165,
-      -2.742,
-      1.84
+      -201.968,
+      2.825,
+      4.442
      ]
     },
     "sear_fork_slot_sharp_corner": {
-     "vm_MPa": 273.4,
+     "vm_MPa": 197.7,
      "at_B": [
-      -198.32,
-      -2.6,
-      1.937
+      -198.383,
+      2.6,
+      1.913
      ]
     },
     "sear_pin_vm": {
-     "vm_MPa": 269.6,
+     "vm_MPa": 299.7,
      "at_B": [
-      -196.459,
-      0.129,
-      8.496
+      -195.918,
+      0.276,
+      8.171
      ]
     },
     "sear_pin_tie_edge_vm": {
-     "vm_MPa": 353.3,
+     "vm_MPa": 299.7,
      "at_B": [
-      -196.919,
-      5.252,
-      9.386
+      -195.918,
+      0.276,
+      8.171
      ]
     },
     "roller_axle_vm": {
-     "vm_MPa": 375.9,
+     "vm_MPa": 357.2,
      "at_B": [
       -202.864,
-      0.001,
-      0.669
+      -0.003,
+      0.672
      ]
     },
     "nose_dowel_vm": {
-     "vm_MPa": 315.5,
+     "vm_MPa": 313.1,
      "at_B": [
       -192.276,
       0.013,
@@ -645,235 +1020,109 @@
  "fork_corner_singularity_study": [
   {
    "density": "coarse",
-   "h_fork_mm": 0.45,
-   "n_nodes": 20377,
+   "h_fork_mm": 0.44,
+   "n_nodes": 18772,
    "corner": {
-    "vm_MPa": 277.1,
+    "vm_MPa": 245.3,
     "at_B": [
-     -198.392,
-     -2.6,
-     1.58
+     -198.434,
+     2.6,
+     1.532
     ]
    }
   },
   {
    "density": "mid",
    "h_fork_mm": 0.22,
-   "n_nodes": 39263,
+   "n_nodes": 29730,
    "corner": {
-    "vm_MPa": 336.0,
+    "vm_MPa": 259.2,
     "at_B": [
-     -198.323,
+     -198.383,
      -2.6,
-     1.946
+     1.913
     ]
    }
   },
   {
    "density": "fine",
    "h_fork_mm": 0.11,
-   "n_nodes": 50523,
+   "n_nodes": 77648,
    "corner": {
-    "vm_MPa": 360.7,
+    "vm_MPa": 263.3,
     "at_B": [
-     -198.282,
-     -2.6,
-     1.939
+     -199.301,
+     2.6,
+     2.872
     ]
    }
   }
  ],
+ "pin_contact_bore_study": [],
  "sensitivity": {
-  "pin_contact_600_mu030": {
-   "key": "c5315df5e8d329ae",
-   "N_ns_N": 1012.4,
-   "N_st_N": 380.3,
-   "T_ns_balanced_N": -64.0,
-   "n_nodes": 39201,
-   "n_elements": 24546,
-   "mem_GB": 0.932,
-   "solve_s": 125.0,
-   "max_disp_mm": 0.0665,
-   "equilibrium": {
-    "applied_N": [
-     -481.18,
-     0.51,
-     1095.9
-    ],
-    "reaction_N": [
-     481.18,
-     -0.51,
-     -1095.89
-    ],
-    "net_residual_N": [
-     -0.0,
-     0.0,
-     0.0
-    ],
-    "rel_error_pct": 0.0
-   },
-   "rot_lock_Rx_N": -9.47,
-   "R_pin_fe_N": 1200.7,
-   "convergence": "not checked (converge=False): one mesh only",
-   "converged": null,
-   "change_pct": null,
-   "peaks_by_pass": [
-    {
-     "vm": 262.987194567245,
-     "at": [
-      -200.26393344326124,
-      -3.200698860570443,
-      10.957951299435514
-     ],
-     "nodes": 39201
-    }
-   ],
-   "spots": {
-    "sear_upper_converged": {
-     "vm_MPa": 672.3,
-     "at_B": [
-      -196.629,
-      -3.51,
-      8.685
-     ]
-    },
-    "sear_center_plate_smooth": {
-     "vm_MPa": 260.5,
-     "at_B": [
-      -199.993,
-      -3.196,
-      10.806
-     ]
-    },
-    "sear_lock_pin_step_corner": {
-     "vm_MPa": 3666.8,
-     "at_B": [
-      -200.072,
-      -3.505,
-      10.609
-     ]
-    },
-    "sear_bore_bearing": {
-     "vm_MPa": 295.6,
-     "at_B": [
-      -194.024,
-      -3.5,
-      10.106
-     ]
-    },
-    "sear_fork_lug": {
-     "vm_MPa": 247.7,
-     "at_B": [
-      -198.18,
-      -2.778,
-      1.823
-     ]
-    },
-    "sear_fork_slot_sharp_corner": {
-     "vm_MPa": 284.4,
-     "at_B": [
-      -198.323,
-      -2.6,
-      1.946
-     ]
-    },
-    "sear_pin_vm": {
-     "vm_MPa": 224.3,
-     "at_B": [
-      -194.619,
-      -4.719,
-      8.33
-     ]
-    },
-    "sear_pin_tie_edge_vm": {
-     "vm_MPa": 268.5,
-     "at_B": [
-      -196.875,
-      -5.305,
-      9.178
-     ]
-    },
-    "roller_axle_vm": {
-     "vm_MPa": 454.6,
-     "at_B": [
-      -202.864,
-      -0.009,
-      0.635
-     ]
-    },
-    "nose_dowel_vm": {
-     "vm_MPa": 422.1,
-     "at_B": [
-      -192.276,
-      0.013,
-      16.684
-     ]
-    }
-   }
-  },
   "pin_y60_600_mu030": {
-   "key": "610ea0e7cf49d4ce",
+   "key": "564716a3510834ca",
    "N_ns_N": 1012.4,
    "N_st_N": 380.3,
    "T_ns_balanced_N": -64.0,
-   "n_nodes": 39244,
-   "n_elements": 24546,
-   "mem_GB": 0.926,
-   "solve_s": 9.4,
-   "max_disp_mm": 0.0756,
+   "n_nodes": 29835,
+   "n_elements": 17704,
+   "mem_GB": 0.605,
+   "solve_s": 5.4,
+   "max_disp_mm": 0.0736,
    "equilibrium": {
     "applied_N": [
-     -476.46,
-     0.51,
-     1112.96
+     -477.17,
+     1.31,
+     1110.41
     ],
     "reaction_N": [
-     476.46,
-     -0.51,
-     -1112.96
+     477.17,
+     -1.31,
+     -1110.41
     ],
     "net_residual_N": [
-     -0.0,
      0.0,
+     -0.0,
      -0.0
     ],
     "rel_error_pct": 0.0
    },
-   "rot_lock_Rx_N": -35.18,
-   "R_pin_fe_N": 1224.9,
+   "rot_lock_Rx_N": 5.85,
+   "R_pin_fe_N": 1206.3,
    "convergence": "not checked (converge=False): one mesh only",
    "converged": null,
    "change_pct": null,
    "peaks_by_pass": [
     {
-     "vm": 330.610659990528,
+     "vm": 451.7457821206857,
      "at": [
-      -199.67494007753615,
-      3.1993433777283378,
-      10.255434398555098
+      -197.12121824088405,
+      -3.828052729647923,
+      13.22699813825296
      ],
-     "nodes": 39244
+     "nodes": 29835
     }
    ],
    "spots": {
     "sear_upper_converged": {
-     "vm_MPa": 431.7,
+     "vm_MPa": 451.7,
      "at_B": [
-      -197.083,
-      -3.744,
-      13.25
+      -197.121,
+      -3.828,
+      13.227
      ]
     },
     "sear_center_plate_smooth": {
-     "vm_MPa": 330.6,
+     "vm_MPa": 283.4,
      "at_B": [
-      -199.675,
-      3.199,
-      10.255
+      -199.377,
+      -3.194,
+      11.864
      ]
     },
     "sear_lock_pin_step_corner": {
-     "vm_MPa": 3776.4,
+     "vm_MPa": 5309.4,
      "at_B": [
       -200.145,
       -3.505,
@@ -881,55 +1130,95 @@
      ]
     },
     "sear_bore_bearing": {
-     "vm_MPa": 131.0,
+     "vm_MPa": 209.1,
      "at_B": [
-      -196.498,
-      -3.5,
-      10.646
+      -194.497,
+      4.812,
+      8.418
+     ]
+    },
+    "sear_bore_center_interior": {
+     "vm_MPa": 88.9,
+     "at_B": [
+      -194.079,
+      3.168,
+      8.944
+     ]
+    },
+    "sear_bore_cheek_interior": {
+     "vm_MPa": 209.1,
+     "at_B": [
+      -194.497,
+      4.812,
+      8.418
+     ]
+    },
+    "sear_bore_center_edge": {
+     "vm_MPa": 100.9,
+     "at_B": [
+      -194.26,
+      3.5,
+      8.655
+     ]
+    },
+    "sear_bore_cheek_edge": {
+     "vm_MPa": 252.8,
+     "at_B": [
+      -194.782,
+      -5.25,
+      8.239
+     ]
+    },
+    "sear_bore_unmasked_max": {
+     "vm_MPa": 252.8,
+     "at_B": [
+      -194.782,
+      -5.25,
+      8.239
      ]
     },
     "sear_fork_lug": {
-     "vm_MPa": 297.7,
+     "vm_MPa": 217.7,
      "at_B": [
-      -198.165,
-      -2.742,
-      1.84
+      -201.968,
+      -2.825,
+      4.442
      ]
     },
     "sear_fork_slot_sharp_corner": {
-     "vm_MPa": 346.8,
+     "vm_MPa": 249.8,
      "at_B": [
-      -198.32,
+      -198.383,
       -2.6,
-      1.937
+      1.913
      ]
     },
     "sear_pin_vm": {
-     "vm_MPa": 341.2,
+     "vm_MPa": 380.8,
      "at_B": [
-      -196.459,
-      0.129,
-      8.496
+      -194.855,
+      -0.333,
+      10.975
      ]
     },
     "sear_pin_tie_edge_vm": {
-     "vm_MPa": 392.7,
+     "vm_MPa": 380.8,
      "at_B": [
-      -196.652,
-      -5.369,
-      8.716
+      -194.855,
+      -0.333,
+      10.975
      ]
     },
     "roller_axle_vm": {
-     "vm_MPa": 476.2,
+     "vm_MPa": 452.5,
      "at_B": [
       -202.864,
-      0.001,
-      0.669
+      -0.003,
+      0.672
      ]
     },
     "nose_dowel_vm": {
-     "vm_MPa": 388.6,
+     "vm_MPa": 383.8,
      "at_B": [
       -192.276,
       0.013,

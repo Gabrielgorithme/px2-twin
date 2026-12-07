@@ -1,719 +1,268 @@
 {
  "cases": {
   "service_600_mu015": {
-   "key": "8bee4f90c6aacef4",
+   "key": "79edeb130761c9ff",
    "N_st_N": 348.6,
-   "n_nodes": 121919,
-   "n_elements": 69602,
-   "mem_GB": 5.211,
-   "solve_s": 93.3,
-   "max_disp_mm": 0.033,
+   "n_nodes": 110666,
+   "n_elements": 63015,
+   "mem_GB": 2.7,
+   "solve_s": 33.1,
+   "max_disp_mm": 0.0357,
    "equilibrium": {
     "applied_N": [
-     325.3,
-     -0.02,
-     -70.45
-    ],
-    "reaction_N": [
-     -329.28,
-     0.02,
-     70.45
-    ],
-    "net_residual_N": [
-     -3.987,
-     -0.0,
-     -0.0
-    ],
-    "rel_error_pct": 1.1842
-   },
-   "convergence": "not checked (converge=False): one mesh only",
-   "converged": null,
-   "change_pct": null,
-   "peaks_by_pass": [
-    {
-     "vm": 147.43199082423567,
-     "at": [
-      -200.32927896009585,
-      0.8446349163389754,
-      -3.15017809772748
-     ],
-     "nodes": 121919
-    }
-   ],
-   "spots": {
-    "neck_bend_7075": {
-     "vm_MPa": 147.4,
-     "at_B": [
-      -200.329,
-      0.845,
-      -3.15
-     ]
-    },
-    "pocket_K_fillet_7075": {
-     "vm_MPa": 111.5,
-     "at_B": [
-      -197.71,
-      -0.869,
-      -2.043
-     ]
-    },
-    "trigger_bore_bearing_7075": {
-     "vm_MPa": 14.1,
-     "at_B": [
-      -216.738,
-      2.479,
-      4.765
-     ]
-    },
-    "trigger_pin_vm": {
-     "vm_MPa": 149.6,
-     "at_B": [
-      -214.418,
-      -5.281,
-      5.696
-     ]
-    },
-    "release_block_vm": {
-     "vm_MPa": 117.5,
-     "at_B": [
-      -197.645,
-      3.5,
-      -1.781
-     ]
-    },
-    "release_block_s1_MPa": 96.1
-   }
-  },
-  "service_517_mu030": {
-   "key": "b809c9ffa8d4fe50",
-   "N_st_N": 327.5,
-   "n_nodes": 122245,
-   "n_elements": 69811,
-   "mem_GB": 5.222,
-   "solve_s": 95.2,
-   "max_disp_mm": 0.0309,
-   "equilibrium": {
-    "applied_N": [
-     305.61,
-     -0.02,
-     -66.18
-    ],
-    "reaction_N": [
-     -309.35,
-     0.02,
-     66.18
-    ],
-    "net_residual_N": [
-     -3.746,
+     319.05,
      0.0,
-     -0.0
-    ],
-    "rel_error_pct": 1.1841
-   },
-   "convergence": "not checked (converge=False): one mesh only",
-   "converged": null,
-   "change_pct": null,
-   "peaks_by_pass": [
-    {
-     "vm": 138.4989494166851,
-     "at": [
-      -200.32927896009585,
-      0.8446349163389754,
-      -3.15017809772748
-     ],
-     "nodes": 122245
-    }
-   ],
-   "spots": {
-    "neck_bend_7075": {
-     "vm_MPa": 138.5,
-     "at_B": [
-      -200.329,
-      0.845,
-      -3.15
-     ]
-    },
-    "pocket_K_fillet_7075": {
-     "vm_MPa": 104.0,
-     "at_B": [
-      -197.71,
-      -0.869,
-      -2.043
-     ]
-    },
-    "trigger_bore_bearing_7075": {
-     "vm_MPa": 13.3,
-     "at_B": [
-      -216.738,
-      2.479,
-      4.765
-     ]
-    },
-    "trigger_pin_vm": {
-     "vm_MPa": 150.4,
-     "at_B": [
-      -217.379,
-      5.252,
-      6.154
-     ]
-    },
-    "release_block_vm": {
-     "vm_MPa": 111.1,
-     "at_B": [
-      -197.645,
-      3.5,
-      -1.781
-     ]
-    },
-    "release_block_s1_MPa": 90.5
-   }
-  },
-  "service_517_mu015": {
-   "key": "f426b958fbb35554",
-   "N_st_N": 300.2,
-   "n_nodes": 121461,
-   "n_elements": 69282,
-   "mem_GB": 5.05,
-   "solve_s": 87.6,
-   "max_disp_mm": 0.0286,
-   "equilibrium": {
-    "applied_N": [
-     279.86,
-     0.01,
-     -61.65
+     -93.01
     ],
     "reaction_N": [
-     -283.29,
-     -0.01,
-     61.65
+     -319.05,
+     0.0,
+     93.01
     ],
     "net_residual_N": [
-     -3.434,
-     -0.0,
-     -0.0
+     0.0,
+     0.0,
+     0.0
     ],
-    "rel_error_pct": 1.1844
+    "rel_error_pct": 0.0
    },
+   "fix1_Rx_N": -2.162,
    "convergence": "not checked (converge=False): one mesh only",
    "converged": null,
    "change_pct": null,
    "peaks_by_pass": [
     {
-     "vm": 129.26050254944664,
+     "vm": 176.54187034688175,
      "at": [
-      -200.3356190290645,
-      -0.8446349163382301,
-      -3.1508645475779624
+      -200.10795464905573,
+      -0.6506311440463445,
+      -3.100901224677281
      ],
-     "nodes": 121461
+     "nodes": 110666
     }
    ],
    "spots": {
     "neck_bend_7075": {
-     "vm_MPa": 129.3,
+     "vm_MPa": 176.5,
      "at_B": [
-      -200.336,
-      -0.845,
-      -3.151
+      -200.108,
+      -0.651,
+      -3.101
      ]
     },
     "pocket_K_fillet_7075": {
-     "vm_MPa": 92.9,
+     "vm_MPa": 89.8,
      "at_B": [
-      -197.77,
-      0.263,
-      -2.058
+      -198.436,
+      -0.291,
+      -1.938
      ]
     },
     "trigger_bore_bearing_7075": {
-     "vm_MPa": 12.1,
+     "vm_MPa": 23.4,
      "at_B": [
-      -216.738,
-      2.479,
-      4.765
+      -216.651,
+      5.033,
+      4.709
      ]
     },
     "trigger_pin_vm": {
-     "vm_MPa": 137.4,
+     "vm_MPa": 131.9,
      "at_B": [
-      -214.418,
-      -5.281,
-      5.696
+      -214.404,
+      5.357,
+      5.77
      ]
     },
     "release_block_vm": {
-     "vm_MPa": 104.0,
+     "vm_MPa": 179.3,
      "at_B": [
-      -196.503,
-      3.5,
-      1.377
+      -197.629,
+      -0.876,
+      -1.132
      ]
     },
-    "release_block_s1_MPa": 81.6
+    "release_block_s1_MPa": 220.9
    }
   }
  },
- "sensitivity": {
-  "service_pin_y60_600_mu030": {
-   "key": "e99d4c4e59b189d2",
-   "N_st_N": 380.3,
-   "n_nodes": 121699,
-   "n_elements": 69428,
-   "mem_GB": 5.181,
-   "solve_s": 93.5,
-   "max_disp_mm": 0.0368,
-   "equilibrium": {
-    "applied_N": [
-     354.88,
-     -0.02,
-     -76.86
-    ],
-    "reaction_N": [
-     -359.23,
-     0.02,
-     76.86
-    ],
-    "net_residual_N": [
-     -4.35,
-     -0.0,
-     -0.0
-    ],
-    "rel_error_pct": 1.1842
-   },
-   "convergence": "not checked (converge=False): one mesh only",
-   "converged": null,
-   "change_pct": null,
-   "peaks_by_pass": [
-    {
-     "vm": 161.0045028478446,
-     "at": [
-      -200.32927896009585,
-      0.8446349163389754,
-      -3.15017809772748
-     ],
-     "nodes": 121699
-    }
-   ],
-   "spots": {
-    "neck_bend_7075": {
-     "vm_MPa": 161.0,
-     "at_B": [
-      -200.329,
-      0.845,
-      -3.15
-     ]
-    },
-    "pocket_K_fillet_7075": {
-     "vm_MPa": 121.2,
-     "at_B": [
-      -197.71,
-      -0.869,
-      -2.043
-     ]
-    },
-    "trigger_bore_bearing_7075": {
-     "vm_MPa": 15.4,
-     "at_B": [
-      -216.738,
-      2.479,
-      4.765
-     ]
-    },
-    "trigger_pin_vm": {
-     "vm_MPa": 88.4,
-     "at_B": [
-      -217.356,
-      5.29,
-      6.3
-     ]
-    },
-    "release_block_vm": {
-     "vm_MPa": 127.7,
-     "at_B": [
-      -196.503,
-      3.5,
-      1.377
-     ]
-    },
-    "release_block_s1_MPa": 104.3
-   }
-  }
- },
+ "sensitivity": {},
  "service_600_mu030_coarse": {
-  "key": "b378d004acde2392",
+  "key": "c34bb10aa3132dd2",
   "N_st_N": 380.3,
-  "n_nodes": 108232,
-  "n_elements": 60837,
-  "mem_GB": 3.634,
-  "solve_s": 51.1,
-  "max_disp_mm": 0.0347,
+  "n_nodes": 88592,
+  "n_elements": 49063,
+  "mem_GB": 1.787,
+  "solve_s": 18.8,
+  "max_disp_mm": 0.0369,
   "equilibrium": {
    "applied_N": [
-    355.27,
+    348.06,
     0.0,
-    -75.43
+    -101.46
    ],
    "reaction_N": [
-    -359.62,
-    -0.0,
-    75.43
+    -348.06,
+    0.0,
+    101.46
    ],
    "net_residual_N": [
-    -4.35,
+    -0.0,
     0.0,
     -0.0
    ],
-   "rel_error_pct": 1.1839
+   "rel_error_pct": 0.0
   },
+  "fix1_Rx_N": -2.907,
   "convergence": "not checked (converge=False): one mesh only",
   "converged": null,
   "change_pct": null,
   "peaks_by_pass": [
    {
-    "vm": 155.20690073347222,
+    "vm": 184.8220612020145,
     "at": [
-     -200.31423611807662,
-     -0.2821349163389064,
-     -3.148393204109243
+     -199.949380297044,
+     1.5887600805185171,
+     -3.0320414185416507
     ],
-    "nodes": 108232
+    "nodes": 88592
    }
   ],
   "spots": {
    "neck_bend_7075": {
-    "vm_MPa": 155.2,
+    "vm_MPa": 184.8,
     "at_B": [
-     -200.314,
-     -0.282,
-     -3.148
+     -199.949,
+     1.589,
+     -3.032
     ]
    },
    "pocket_K_fillet_7075": {
-    "vm_MPa": 100.2,
+    "vm_MPa": 82.2,
     "at_B": [
-     -197.707,
-     0.289,
-     -2.042
+     -198.67,
+     1.75,
+     -1.873
     ]
    },
    "trigger_bore_bearing_7075": {
-    "vm_MPa": 15.1,
+    "vm_MPa": 25.7,
     "at_B": [
-     -216.738,
-     2.479,
-     4.765
+     -216.651,
+     5.033,
+     4.709
     ]
    },
    "trigger_pin_vm": {
-    "vm_MPa": 172.5,
+    "vm_MPa": 134.8,
     "at_B": [
-     -214.418,
-     -5.281,
-     5.696
+     -217.361,
+     5.346,
+     6.276
     ]
    },
    "release_block_vm": {
-    "vm_MPa": 146.6,
+    "vm_MPa": 177.4,
     "at_B": [
-     -197.784,
-     3.5,
-     -1.86
+     -198.382,
+     0.385,
+     -1.282
     ]
    },
-   "release_block_s1_MPa": 107.0
+   "release_block_s1_MPa": 183.6
   }
  },
  "service_600_mu030": {
-  "key": "eef415dcaaa293cf",
+  "key": "af2a6570603eb246",
   "N_st_N": 380.3,
-  "n_nodes": 121913,
-  "n_elements": 69569,
-  "mem_GB": 5.201,
-  "solve_s": 92.1,
-  "max_disp_mm": 0.036,
+  "n_nodes": 110658,
+  "n_elements": 63004,
+  "mem_GB": 2.758,
+  "solve_s": 34.9,
+  "max_disp_mm": 0.039,
   "equilibrium": {
    "applied_N": [
-    354.88,
-    -0.02,
-    -76.86
+    348.06,
+    0.0,
+    -101.46
    ],
    "reaction_N": [
-    -359.23,
-    0.02,
-    76.86
+    -348.06,
+    -0.0,
+    101.46
    ],
    "net_residual_N": [
-    -4.35,
     0.0,
-    0.0
+    -0.0,
+    -0.0
    ],
-   "rel_error_pct": 1.1842
+   "rel_error_pct": 0.0
   },
-  "convergence": "two-density smooth fields (h_pocket 0.38 -> 0.28 mm, governing 7075 neck bend): 155.2 -> 161.0 MPa (+3.6 %)",
-  "converged": true,
-  "change_pct": 3.6,
+  "fix1_Rx_N": -2.362,
+  "convergence": "two-density smooth fields (h_pocket 0.44 -> 0.24 mm): neck 184.8 -> 186.1 MPa (+0.70 %); K-fillet 82.2 -> 87.0 MPa (+5.52 %); block 177.4 -> 200.0 MPa (+11.30 %)",
+  "converged": false,
+  "change_pct": 0.7,
   "peaks_by_pass": [
    {
-    "pass": "coarse_h0.38",
-    "vm": 155.2,
-    "nodes": 108232
+    "pass": "coarse_h0.44",
+    "vm": 184.8,
+    "nodes": 88592
    },
    {
-    "pass": "fine_h0.28",
-    "vm": 161.0,
-    "nodes": 121913
+    "pass": "fine_h0.24",
+    "vm": 186.1,
+    "nodes": 110658
    }
   ],
   "spots": {
    "neck_bend_7075": {
-    "vm_MPa": 161.0,
+    "vm_MPa": 186.1,
     "at_B": [
-     -200.329,
-     0.845,
-     -3.15
+     -200.257,
+     1.621,
+     -3.14
     ]
    },
    "pocket_K_fillet_7075": {
-    "vm_MPa": 122.2,
+    "vm_MPa": 87.0,
     "at_B": [
-     -197.71,
-     -0.869,
-     -2.043
+     -198.597,
+     -3.18,
+     -1.893
     ]
    },
    "trigger_bore_bearing_7075": {
-    "vm_MPa": 15.4,
+    "vm_MPa": 25.8,
     "at_B": [
-     -216.738,
-     2.479,
-     4.765
+     -216.651,
+     5.033,
+     4.709
     ]
    },
    "trigger_pin_vm": {
-    "vm_MPa": 162.9,
+    "vm_MPa": 136.0,
     "at_B": [
-     -214.418,
-     -5.281,
-     5.696
+     -217.361,
+     5.346,
+     6.276
     ]
    },
    "release_block_vm": {
-    "vm_MPa": 128.0,
+    "vm_MPa": 200.0,
     "at_B": [
-     -197.645,
-     3.5,
-     -1.781
+     -197.63,
+     -1.109,
+     -1.132
     ]
    },
-   "release_block_s1_MPa": 105.9
-  }
- },
- "dowel_bound_600_mu030_coarse": {
-  "key": "fbdbd0a6b912402e",
-  "N_st_N": 380.3,
-  "n_nodes": 98233,
-  "mem_GB": 2.309,
-  "solve_s": 29.1,
-  "max_disp_mm": 0.3573,
-  "equilibrium": {
-   "applied_N": [
-    -342.07,
-    -0.07,
-    102.38
-   ],
-   "reaction_N": [
-    347.78,
-    0.07,
-    -102.38
-   ],
-   "net_residual_N": [
-    5.709,
-    0.0,
-    -0.0
-   ],
-   "rel_error_pct": 1.5748
+   "release_block_s1_MPa": 243.6
   },
-  "convergence": "not checked (converge=False): one mesh only",
-  "converged": null,
-  "change_pct": null,
-  "peaks_by_pass": [
-   {
-    "vm": 1276.2847160180206,
-    "at": [
-     -198.52269751052793,
-     3.5447228025483053,
-     -1.0801059047678039
-    ],
-    "nodes": 98233
-   }
-  ],
-  "spots": {
-   "cheek_ligament_vm": {
-    "vm_MPa": 301.2,
-    "at_B": [
-     -197.667,
-     -3.702,
-     -0.568
-    ]
-   },
-   "cheek_ligament_tau_max": {
-    "tau_MPa": 166.4,
-    "at_B": [
-     -197.588,
-     -3.745,
-     -0.747
-    ]
-   },
-   "cheek_flat_bottom_corner_vm": {
-    "vm_MPa": 247.3,
-    "at_B": [
-     -198.544,
-     -4.509,
-     -0.681
-    ]
-   },
-   "dowel_vm": {
-    "vm_MPa": 4768.8,
-    "tau_max_MPa": 2385.1,
-    "at_B": [
-     -198.576,
-     -0.028,
-     -0.854
-    ]
-   },
-   "trigger_pin_vm": {
-    "vm_MPa": 173.4,
-    "at_B": [
-     -214.418,
-     -5.281,
-     5.696
-    ]
-   }
+  "spot_convergence_pct": {
+   "neck_bend_7075": 0.7,
+   "pocket_K_fillet_7075": 5.52,
+   "trigger_bore_bearing_7075": 0.39,
+   "trigger_pin_vm": 0.88,
+   "release_block_vm": 11.3
   }
- },
- "dowel_bound_600_mu030": {
-  "key": "8071d424c1eadffb",
-  "N_st_N": 380.3,
-  "n_nodes": 112507,
-  "mem_GB": 2.835,
-  "solve_s": 37.7,
-  "max_disp_mm": 0.3348,
-  "equilibrium": {
-   "applied_N": [
-    -342.14,
-    -0.0,
-    102.14
-   ],
-   "reaction_N": [
-    347.85,
-    0.0,
-    -102.14
-   ],
-   "net_residual_N": [
-    5.709,
-    -0.0,
-    0.0
-   ],
-   "rel_error_pct": 1.5748
-  },
-  "convergence": "two-density smooth fields (h_dowel 0.30 -> 0.18 mm): 301.2 -> 315.0 MPa (+4.4 %)",
-  "converged": true,
-  "change_pct": 4.38,
-  "peaks_by_pass": [
-   {
-    "pass": "coarse_h0.30",
-    "vm": 301.2,
-    "nodes": 98233
-   },
-   {
-    "pass": "fine_h0.18",
-    "vm": 315.0,
-    "nodes": 112507
-   }
-  ],
-  "spots": {
-   "cheek_ligament_vm": {
-    "vm_MPa": 315.0,
-    "at_B": [
-     -197.583,
-     -3.718,
-     -0.774
-    ]
-   },
-   "cheek_ligament_tau_max": {
-    "tau_MPa": 181.3,
-    "at_B": [
-     -197.583,
-     -3.718,
-     -0.774
-    ]
-   },
-   "cheek_flat_bottom_corner_vm": {
-    "vm_MPa": 256.6,
-    "at_B": [
-     -197.578,
-     -4.552,
-     -0.905
-    ]
-   },
-   "dowel_vm": {
-    "vm_MPa": 4477.5,
-    "tau_max_MPa": 2241.1,
-    "at_B": [
-     -198.573,
-     0.036,
-     -0.801
-    ]
-   },
-   "trigger_pin_vm": {
-    "vm_MPa": 172.0,
-    "at_B": [
-     -214.418,
-     -5.281,
-     5.696
-    ]
-   }
-  }
- },
- "dowel_flat_corner_study": [
-  {
-   "density": "coarse",
-   "h_dowel_mm": 0.3,
-   "n_nodes": 98233,
-   "corner": {
-    "vm_MPa": 247.3,
-    "at_B": [
-     -198.544,
-     -4.509,
-     -0.681
-    ]
-   }
-  },
-  {
-   "density": "mid",
-   "h_dowel_mm": 0.18,
-   "n_nodes": 112507,
-   "corner": {
-    "vm_MPa": 256.6,
-    "at_B": [
-     -197.578,
-     -4.552,
-     -0.905
-    ]
-   }
-  },
-  {
-   "density": "fine",
-   "h_dowel_mm": 0.14,
-   "n_nodes": 183128,
-   "corner": {
-    "vm_MPa": 250.2,
-    "at_B": [
-     -197.591,
-     -4.552,
-     -0.734
-    ]
-   }
-  }
- ]
+ }
 }

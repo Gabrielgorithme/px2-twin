@@ -284,10 +284,6 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
             if 0 <= vi < len(X):
                 nc_mask[vi] = True
     cand = local & ~nc_mask
-    if (local & nc_mask).any() and (not cand.any() or dv[cand].min() > 1.5):
-        wide = (dv < 4.0) & ~nc_mask
-        if wide.any():
-            cand = wide
     pool = cand if cand.any() else local
     ipk = int(np.argmax(np.where(pool, vmv, -1.0)))
     peak_gap = float(dv[ipk] - dv[pool].min())  # 0 when the highest local valid vertex is the nearest one

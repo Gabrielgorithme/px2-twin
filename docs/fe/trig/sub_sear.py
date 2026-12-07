@@ -51,7 +51,8 @@ def sear_balanced_forces(N_ns: float, N_st: float) -> tuple[np.ndarray, np.ndarr
 
 
 def build_case(name: str, N_ns: float, N_st: float, plate_y0: float = 5.5,
-               pin_mode: str = "tie", h_lock: float = 0.28, h_fork: float = 0.22) -> dict:
+               pin_mode: str = "tie", h_lock: float = 0.28, h_cheek: float = 0.28,
+               h_fork: float = 0.22, h_bore: float | None = None, h_global: float = 1.40) -> dict:
     sx, sz = geom.SEAR_PIVOT_B
     nx, nz = geom.NOSE_DOWEL_B
     ax, az = geom.SEAR_AXLE_B
@@ -117,6 +118,19 @@ def build_case(name: str, N_ns: float, N_st: float, plate_y0: float = 5.5,
     # Soft rotational anti-spin constraint on a single centroid patch on Sear tail lug (body 0, away from CLOADs)
     rot_lock = {"box": [[-202.8, -3.4, -1.5], [-200.8, -2.6, 0.2]], "normal": [0.0, 0.0, -1.0], "body": 0, "centroid": True}
 
+    fields = [
+        # Refine around Ø1.5 lock pin + R1.05 inside corners (centre plate & cheeks)
+        f"Min({h_global}, {h_lock} + 0.95*Max(0, Sqrt((x+{abs(geom.SEAR_LOCK_PIN_B[0]):.3f})^2 + (z-{geom.SEAR_LOCK_PIN_B[1]:.3f})^2) - 0.75))",
+        # Refine converged upper cheek region (-197.1, ±4.3, 13.2) without refining across center plate
+        f"Min({h_global}, {h_cheek} + 0.90*Max(0, Sqrt((x+197.1)^2 + (z-13.2)^2 + Max(0, Abs(Abs(y)-4.3)-0.8)^2) - 0.45))",
+        # Refine fork-slot floor region to check singularity explicitly without polluting global peak_in
+        f"Min({h_global}, {h_fork} + 0.90*Max(0, Sqrt((x+199.5)^2 + (z-3.2)^2 + Max(0, Abs(y)-2.7)^2) - 0.3))",
+    ]
+    if h_bore is not None:
+        fields.append(
+            f"Min({h_global}, {h_bore} + 0.85*Max(0, Abs(Sqrt((x+{abs(sx):.3f})^2 + (z-{sz:.3f})^2) - 1.5) + Max(0, Abs(y)-5.25)))"
+        )
+
     return dict(
         name=name,
         geometry={"py": "docs.fe.trig.sub_sear:geo_sear_sub"},
@@ -126,14 +140,9 @@ def build_case(name: str, N_ns: float, N_st: float, plate_y0: float = 5.5,
             {"name": "ISO8734_pin", "E": loads.STEEL_E, "nu": loads.STEEL_NU, "Sy": 1200.0},
             {"name": "ISO8734_axle", "E": loads.STEEL_E, "nu": loads.STEEL_NU, "Sy": 1000.0},
         ],
-        h=1.40,
+        h=h_global,
         curvature=7,
-        fields=[
-            # Refine around Ø1.5 lock pin + R1.05 inside corners (centre plate & cheeks)
-            f"Min(1.40, {h_lock} + 0.45*Max(0, Sqrt((x+{abs(geom.SEAR_LOCK_PIN_B[0]):.3f})^2 + (z-{geom.SEAR_LOCK_PIN_B[1]:.3f})^2) - 1.0))",
-            # Refine fork-slot floor region to check singularity explicitly without polluting global peak_in
-            f"Min(1.40, {h_fork} + 0.45*Max(0, Sqrt((x+199.5)^2 + (z-3.2)^2 + Max(0, Abs(y)-2.7)^2) - 0.4))",
-        ],
+        fields=fields,
         fix=[fe.fix(pin_supports, "xyz"), fe.fix(rot_lock, "x"), *extra_fix],
         loads=[
             fe.bearing(dowel_mid, F_ns.tolist()),
@@ -141,8 +150,8 @@ def build_case(name: str, N_ns: float, N_st: float, plate_y0: float = 5.5,
         ],
         contacts=contacts,
         ties=ties,
-        # Peak_in stays inside the centre plate away from the |y|=3.50 lock-pin step & fork-slot floor corners
-        peak_in={"box": [[-204.0, -3.2, 4.8], [-188.5, 3.2, 18.6]], "body": 0},
+        # Target converged upper cheek peak, excluding Ø1.5 lock-pin step, pivot bore, and nose dowel bore
+        peak_in={"box": [[-198.4, -5.3, 12.2], [-195.8, 5.3, 14.5]], "body": 0},
         clamp_skip=0.0,
         allowable=[655.0, 1200.0, 1200.0, 1000.0],
         converge=False,
@@ -166,21 +175,27 @@ def extract_spots(r: dict, N_ns: float, N_st: float) -> dict:
 
     # Sear regions (body 0)
     b0 = (nb == 0)
+    r_piv = np.hypot(X[:, 0] - sx, X[:, 2] - sz)
     lx, lz = geom.SEAR_LOCK_PIN_B
     dist_lock = np.hypot(X[:, 0] - lx, X[:, 2] - lz)
     lock_step_mask = (np.abs(np.abs(X[:, 1]) - 3.505) < 0.35) & (dist_lock < 1.3)
     sear_lock_step = max_in(b0 & lock_step_mask)
-    sear_upper = max_in(b0 & (X[:, 2] >= 4.8) & ~lock_step_mask)
-    # Center-plate smooth peak inside peak_in (|y| <= 3.2, away from |y|=3.50 lock-pin step & fork corners)
-    sear_center_plate = max_in(b0 & (X[:, 2] >= 4.8) & (np.abs(X[:, 1]) <= 3.2))
+    sear_upper = max_in(b0 & (X[:, 2] >= 4.8) & ~lock_step_mask & (r_piv > 1.70))
+    # Center-plate smooth peak (|y| <= 3.2, away from |y|=3.50 lock-pin step & fork corners)
+    sear_center_plate = max_in(b0 & (X[:, 2] >= 4.8) & (np.abs(X[:, 1]) <= 3.2) & (r_piv > 1.70))
     # Fork-slot sharp floor corners: around y = +-2.6, 2.8..4.2 mm from axle towards pivot
     dist_ax = np.hypot(X[:, 0] - ax, X[:, 2] - az)
     fork_corner = max_in(b0 & (np.abs(np.abs(X[:, 1]) - 2.6) < 0.35) & (dist_ax >= 2.8) & (dist_ax <= 4.2) & (X[:, 2] < 4.8))
     # Fork wall outer lug (excluding the y = +-2.6 sharp slot floor crease)
     fork_lug = max_in(b0 & (X[:, 2] < 4.8) & (np.abs(X[:, 1]) > 2.68))
-    # Sear pivot bore bearing (body 0 centre plate |y| <= 3.5)
-    r_piv = np.hypot(X[:, 0] - sx, X[:, 2] - sz)
-    sear_bore = max_in(b0 & (np.abs(X[:, 1]) <= 3.5) & (np.abs(r_piv - 1.5) < 0.15))
+    # Sear pivot bore bearing: interior vs sharp 90-deg plate edges (|y|=3.50, 3.51, 5.25)
+    bore_all = b0 & (np.abs(r_piv - 1.5) < 0.15)
+    sear_bore_center_int = max_in(bore_all & (np.abs(X[:, 1]) <= 3.30))
+    sear_bore_cheek_int = max_in(bore_all & (np.abs(X[:, 1]) >= 3.70) & (np.abs(X[:, 1]) <= 5.05))
+    sear_bore_center_edge = max_in(bore_all & (np.abs(X[:, 1]) > 3.30) & (np.abs(X[:, 1]) <= 3.505))
+    sear_bore_cheek_edge = max_in(bore_all & (((np.abs(X[:, 1]) > 3.505) & (np.abs(X[:, 1]) < 3.70)) | (np.abs(X[:, 1]) > 5.05)))
+    sear_bore = max_in(bore_all & ((np.abs(X[:, 1]) <= 3.30) | ((np.abs(X[:, 1]) >= 3.70) & (np.abs(X[:, 1]) <= 5.05))))
+    sear_bore_unmasked = max_in(bore_all)
     # Sear pin bending mid-span (body 2, inside |y| <= 4.9 away from y=+-5.25 tie edge) and full span |y| <= 5.4
     sear_pin = max_in((nb == 2) & (np.abs(X[:, 1]) <= 4.9))
     sear_pin_tie_edge = max_in((nb == 2) & (np.abs(X[:, 1]) <= 5.4))
@@ -212,6 +227,11 @@ def extract_spots(r: dict, N_ns: float, N_st: float) -> dict:
             "sear_center_plate_smooth": sear_center_plate,
             "sear_lock_pin_step_corner": sear_lock_step,
             "sear_bore_bearing": sear_bore,
+            "sear_bore_center_interior": sear_bore_center_int,
+            "sear_bore_cheek_interior": sear_bore_cheek_int,
+            "sear_bore_center_edge": sear_bore_center_edge,
+            "sear_bore_cheek_edge": sear_bore_cheek_edge,
+            "sear_bore_unmasked_max": sear_bore_unmasked,
             "sear_fork_lug": fork_lug,
             "sear_fork_slot_sharp_corner": fork_corner,
             "sear_pin_vm": sear_pin,
@@ -223,81 +243,139 @@ def extract_spots(r: dict, N_ns: float, N_st: float) -> dict:
 
 
 def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "all"
     cfg = loads.CASES["600_mu030"]
-    res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"cases": {}, "fork_corner_singularity_study": [], "sensitivity": {}}
-    res.setdefault("cases", {})
-    res.setdefault("fork_corner_singularity_study", [])
-    res.setdefault("sensitivity", {})
+    if mode == "mesh":
+        from tools.fe.case import normalise
+        from tools.fe.mesh import build_mesh
+        for tag, kw in (
+            ("coarse", dict(h_lock=0.48, h_cheek=0.50, h_fork=0.44)),
+            ("mid", dict(h_lock=0.28, h_cheek=0.28, h_fork=0.22)),
+            ("fine", dict(h_lock=0.14, h_cheek=0.14, h_fork=0.11, h_global=1.50)),
+            ("pin_c", dict(pin_mode="contact", h_lock=0.48, h_cheek=0.48, h_fork=0.48, h_bore=0.48, h_global=1.50)),
+            ("pin_f", dict(pin_mode="contact", h_lock=0.48, h_cheek=0.48, h_fork=0.48, h_bore=0.24, h_global=1.50)),
+        ):
+            c = normalise(build_case(f"m_{tag}", cfg["N_ns"], cfg["N_st"], **kw))
+            m, _ = build_mesh(c, c["h"], c["refine"])
+            print(f"{tag}: nodes={len(m.nodes)}, tets={len(m.tets)}")
+        return
+
+    res = {"cases": {}, "fork_corner_singularity_study": [], "pin_contact_bore_study": [], "sensitivity": {}}
 
     def _save():
         OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
 
-    # 1. Explicit two-density check at 600_mu030 (coarse -> mid) + 3rd fine pass for fork-slot corner
-    if "600_mu030" not in res["cases"] or not res["fork_corner_singularity_study"]:
-        rc = fe.solve(build_case("sear_600_coarse", cfg["N_ns"], cfg["N_st"], h_lock=0.50, h_fork=0.45), where="winder", timeout_s=1800.0)
-        sc = extract_spots(rc, cfg["N_ns"], cfg["N_st"])
-        gc.collect()
+    # 1. Explicit three-density check at 600_mu030 (truly halving h_lock, h_cheek, and h_fork)
+    rc = fe.solve(build_case("sear_600_coarse", cfg["N_ns"], cfg["N_st"], h_lock=0.48, h_cheek=0.50, h_fork=0.44), where="winder", timeout_s=1800.0)
+    sc = extract_spots(rc, cfg["N_ns"], cfg["N_st"])
+    gc.collect()
 
-        rm = fe.solve(build_case("sear_600_mu030", cfg["N_ns"], cfg["N_st"], h_lock=0.28, h_fork=0.22), where="winder", timeout_s=1800.0)
-        sm = extract_spots(rm, cfg["N_ns"], cfg["N_st"])
-        gc.collect()
+    rm = fe.solve(build_case("sear_600_mu030", cfg["N_ns"], cfg["N_st"], h_lock=0.28, h_cheek=0.28, h_fork=0.22), where="winder", timeout_s=1800.0)
+    sm = extract_spots(rm, cfg["N_ns"], cfg["N_st"])
+    gc.collect()
 
-        rf = fe.solve(build_case("sear_600_finefork", cfg["N_ns"], cfg["N_st"], h_lock=0.28, h_fork=0.11), where="winder", timeout_s=1800.0)
-        sf = extract_spots(rf, cfg["N_ns"], cfg["N_st"])
-        gc.collect()
+    rf = fe.solve(build_case("sear_600_fine", cfg["N_ns"], cfg["N_st"], h_lock=0.14, h_cheek=0.14, h_fork=0.11, h_global=1.50), where="winder", timeout_s=1800.0)
+    sf = extract_spots(rf, cfg["N_ns"], cfg["N_st"])
+    gc.collect()
 
-        vm_m = sm["spots"]["sear_upper_converged"]["vm_MPa"]
-        vm_f = sf["spots"]["sear_upper_converged"]["vm_MPa"]
-        chg = 100.0 * (vm_f - vm_m) / vm_f
-        sm["converged"] = abs(chg) <= 5.0
-        sm["change_pct"] = round(chg, 2)
-        sm["convergence"] = (
-            f"two-density smooth fields (39.3k mid -> 50.5k fine): "
-            f"upper cheek {vm_m} -> {vm_f} MPa ({chg:+.2f} %); "
-            f"center plate {sm['spots']['sear_center_plate_smooth']['vm_MPa']} -> "
-            f"{sf['spots']['sear_center_plate_smooth']['vm_MPa']} MPa"
-        )
-        sm["peaks_by_pass"] = [
-            {"pass": "coarse_h0.50", "vm": sc["spots"]["sear_upper_converged"]["vm_MPa"], "nodes": sc["n_nodes"]},
-            {"pass": "mid_h0.28", "vm": vm_m, "nodes": sm["n_nodes"]},
-            {"pass": "fine_h0.11fork", "vm": vm_f, "nodes": sf["n_nodes"]},
-        ]
-        res["cases"]["600_mu030_coarse"] = sc
-        res["cases"]["600_mu030"] = sm
+    spot_conv = {}
+    for skey in ("sear_upper_converged", "sear_center_plate_smooth", "sear_fork_lug", "sear_pin_vm", "roller_axle_vm", "nose_dowel_vm"):
+        vm_m = sm["spots"][skey]["vm_MPa"]
+        vm_f = sf["spots"][skey]["vm_MPa"]
+        spot_conv[skey] = round(100.0 * (vm_f - vm_m) / vm_f, 2)
 
-        res["fork_corner_singularity_study"] = [
-            {"density": "coarse", "h_fork_mm": 0.45, "n_nodes": sc["n_nodes"], "corner": sc["spots"]["sear_fork_slot_sharp_corner"]},
-            {"density": "mid", "h_fork_mm": 0.22, "n_nodes": sm["n_nodes"], "corner": sm["spots"]["sear_fork_slot_sharp_corner"]},
-            {"density": "fine", "h_fork_mm": 0.11, "n_nodes": sf["n_nodes"], "corner": sf["spots"]["sear_fork_slot_sharp_corner"]},
-        ]
-        _save()
+    vm_m = sm["spots"]["sear_upper_converged"]["vm_MPa"]
+    vm_f = sf["spots"]["sear_upper_converged"]["vm_MPa"]
+    chg = spot_conv["sear_upper_converged"]
+    sm["converged"] = all(abs(v) <= 5.0 for v in spot_conv.values())
+    sm["change_pct"] = chg
+    sm["spot_convergence_pct"] = spot_conv
+    sm["convergence"] = (
+        f"two-density smooth fields ({sm['n_nodes']} mid -> {sf['n_nodes']} fine, h_lock/h_cheek 0.28 -> 0.14 mm): "
+        f"upper cheek {vm_m} -> {vm_f} MPa ({chg:+.2f} %); "
+        f"center plate {sm['spots']['sear_center_plate_smooth']['vm_MPa']} -> "
+        f"{sf['spots']['sear_center_plate_smooth']['vm_MPa']} MPa ({spot_conv['sear_center_plate_smooth']:+.2f} %)"
+    )
+    sm["peaks_by_pass"] = [
+        {"pass": "coarse_h0.50", "vm": sc["spots"]["sear_upper_converged"]["vm_MPa"], "nodes": sc["n_nodes"]},
+        {"pass": "mid_h0.28", "vm": vm_m, "nodes": sm["n_nodes"]},
+        {"pass": "fine_h0.14", "vm": vm_f, "nodes": sf["n_nodes"]},
+    ]
+    res["cases"]["600_mu030_coarse"] = sc
+    res["cases"]["600_mu030"] = sm
+    res["cases"]["600_mu030_fine"] = sf
+
+    res["fork_corner_singularity_study"] = [
+        {"density": "coarse", "h_fork_mm": 0.44, "n_nodes": sc["n_nodes"], "corner": sc["spots"]["sear_fork_slot_sharp_corner"]},
+        {"density": "mid", "h_fork_mm": 0.22, "n_nodes": sm["n_nodes"], "corner": sm["spots"]["sear_fork_slot_sharp_corner"]},
+        {"density": "fine", "h_fork_mm": 0.11, "n_nodes": sf["n_nodes"], "corner": sf["spots"]["sear_fork_slot_sharp_corner"]},
+    ]
+    _save()
 
     # 2. Additional latched load cases at mid mesh (verify linear scaling)
     for cname in ("600_mu015", "517_mu030", "517_mu015"):
-        if cname not in res["cases"]:
-            c_cfg = loads.CASES[cname]
-            r_ex = fe.solve(build_case(f"sear_{cname}", c_cfg["N_ns"], c_cfg["N_st"], h_lock=0.28, h_fork=0.22),
-                            where="winder", timeout_s=1800.0)
-            res["cases"][cname] = extract_spots(r_ex, c_cfg["N_ns"], c_cfg["N_st"])
-            _save()
-            gc.collect()
+        c_cfg = loads.CASES[cname]
+        r_ex = fe.solve(build_case(f"sear_{cname}", c_cfg["N_ns"], c_cfg["N_st"], h_lock=0.28, h_cheek=0.28, h_fork=0.22),
+                        where="winder", timeout_s=1800.0)
+        res["cases"][cname] = extract_spots(r_ex, c_cfg["N_ns"], c_cfg["N_st"])
+        _save()
+        gc.collect()
 
     # 3. Sensitivity: pin simply-supported span at |y| >= 6.0 (0.5 mm into plates, matching TRIG-HW)
-    if "pin_y60_600_mu030" not in res["sensitivity"]:
-        rs = fe.solve(build_case("sear_600_y60", cfg["N_ns"], cfg["N_st"], plate_y0=6.0, h_lock=0.28, h_fork=0.22),
-                      where="winder", timeout_s=1800.0)
-        res["sensitivity"]["pin_y60_600_mu030"] = extract_spots(rs, cfg["N_ns"], cfg["N_st"])
-        _save()
-        gc.collect()
+    rs = fe.solve(build_case("sear_600_y60", cfg["N_ns"], cfg["N_st"], plate_y0=6.0, h_lock=0.28, h_cheek=0.28, h_fork=0.22),
+                  where="winder", timeout_s=1800.0)
+    res["sensitivity"]["pin_y60_600_mu030"] = extract_spots(rs, cfg["N_ns"], cfg["N_st"])
+    _save()
+    gc.collect()
 
-    # 3. Sensitivity: frictionless contact at sear pivot bore vs tie
-    if "pin_contact_600_mu030" not in res["sensitivity"]:
-        rp = fe.solve(build_case("sear_600_pincontact", cfg["N_ns"], cfg["N_st"], pin_mode="contact", h_lock=0.28, h_fork=0.22),
-                      where="winder", timeout_s=1800.0)
-        res["sensitivity"]["pin_contact_600_mu030"] = extract_spots(rp, cfg["N_ns"], cfg["N_st"])
-        _save()
-        gc.collect()
+    # 4. Sensitivity: frictionless contact at sear pivot bore vs tie (two-density bore convergence study)
+    rpc = fe.solve(build_case("sear_600_pincontact_c", cfg["N_ns"], cfg["N_st"], pin_mode="contact",
+                              h_lock=0.48, h_cheek=0.48, h_fork=0.48, h_bore=0.48, h_global=1.50),
+                   where="winder", timeout_s=1800.0)
+    spc = extract_spots(rpc, cfg["N_ns"], cfg["N_st"])
+    gc.collect()
+    rpf = fe.solve(build_case("sear_600_pincontact_f", cfg["N_ns"], cfg["N_st"], pin_mode="contact",
+                              h_lock=0.48, h_cheek=0.48, h_fork=0.48, h_bore=0.24, h_global=1.50),
+                   where="winder", timeout_s=1800.0)
+    spf = extract_spots(rpf, cfg["N_ns"], cfg["N_st"])
+    gc.collect()
 
+    chg_ci = round(100.0 * (spf["spots"]["sear_bore_center_interior"]["vm_MPa"] - spc["spots"]["sear_bore_center_interior"]["vm_MPa"]) / spf["spots"]["sear_bore_center_interior"]["vm_MPa"], 2)
+    chg_ki = round(100.0 * (spf["spots"]["sear_bore_cheek_interior"]["vm_MPa"] - spc["spots"]["sear_bore_cheek_interior"]["vm_MPa"]) / spf["spots"]["sear_bore_cheek_interior"]["vm_MPa"], 2)
+    spf["converged"] = abs(chg_ci) <= 5.0 and abs(chg_ki) <= 5.0
+    spf["change_pct"] = chg_ki
+    spf["bore_convergence_pct"] = {"center_interior_pct": chg_ci, "cheek_interior_pct": chg_ki}
+    spf["convergence"] = (
+        f"two-density pin_contact bore ({spc['n_nodes']} coarse h_bore=0.48 -> {spf['n_nodes']} fine h_bore=0.24): "
+        f"center interior {spc['spots']['sear_bore_center_interior']['vm_MPa']} -> {spf['spots']['sear_bore_center_interior']['vm_MPa']} MPa ({chg_ci:+.2f} %); "
+        f"cheek interior {spc['spots']['sear_bore_cheek_interior']['vm_MPa']} -> {spf['spots']['sear_bore_cheek_interior']['vm_MPa']} MPa ({chg_ki:+.2f} %)"
+    )
+    res["sensitivity"]["pin_contact_600_mu030_coarse"] = spc
+    res["sensitivity"]["pin_contact_600_mu030"] = spf
+    res["pin_contact_bore_study"] = [
+        {
+            "density": "coarse",
+            "h_bore_mm": 0.48,
+            "n_nodes": spc["n_nodes"],
+            "mem_GB": spc["mem_GB"],
+            "center_interior": spc["spots"]["sear_bore_center_interior"],
+            "cheek_interior": spc["spots"]["sear_bore_cheek_interior"],
+            "center_edge": spc["spots"]["sear_bore_center_edge"],
+            "cheek_edge": spc["spots"]["sear_bore_cheek_edge"],
+            "unmasked_max": spc["spots"]["sear_bore_unmasked_max"],
+        },
+        {
+            "density": "fine",
+            "h_bore_mm": 0.24,
+            "n_nodes": spf["n_nodes"],
+            "mem_GB": spf["mem_GB"],
+            "center_interior": spf["spots"]["sear_bore_center_interior"],
+            "cheek_interior": spf["spots"]["sear_bore_cheek_interior"],
+            "center_edge": spf["spots"]["sear_bore_center_edge"],
+            "cheek_edge": spf["spots"]["sear_bore_cheek_edge"],
+            "unmasked_max": spf["spots"]["sear_bore_unmasked_max"],
+        },
+    ]
     _save()
     print("Wrote", OUT)
 
