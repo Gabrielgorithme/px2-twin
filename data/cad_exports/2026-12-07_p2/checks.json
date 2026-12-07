@@ -1,0 +1,436 @@
+{
+ "group_motion_consistency": {
+  "body": {
+   "reference": "A. Handles-1/HandleLeft-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0005,
+   "worst_member": "A. Slider-1/FrontSpacer-1"
+  },
+  "limbs_Load": {
+   "note": "not resolved in both configurations"
+  },
+  "limbs_Preload": {
+   "note": "not resolved in both configurations"
+  },
+  "handle_swivel": {
+   "reference": "A. Handles-1/HandleSwivel-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 3.572,
+   "Load_to_Preload_rotation_deg": 0.667,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Handles-1/HandleSwivel-1"
+  },
+  "bolt_hold_arm": {
+   "reference": "A. Handles-1/BoltHoldArm-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Handles-1/M2x4 SetScrew-1"
+  },
+  "limb_tip_left": {
+   "reference": "A. Cam-1/LimbClamp-2",
+   "Load_to_Preload_translation_of_ref_origin_mm": 60.066,
+   "Load_to_Preload_rotation_deg": 18.211,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Cam-1/M3x8 Countersunk-4"
+  },
+  "cam_left": {
+   "reference": "A. Cam-1/LeftCam-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 204.121,
+   "Load_to_Preload_rotation_deg": 105.132,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Cam-1/LeftCam-1"
+  },
+  "lever": {
+   "reference": "A. Arm-1/PlateArm-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Arm-1/3x33 Dowel-1"
+  },
+  "midarm": {
+   "reference": "A. Arm-1/PlateMidarmV2-2",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Arm-1/M3x8-2"
+  },
+  "closer_bushings": {
+   "reference": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/2x1 Oblong Slider Trimmed-1"
+  },
+  "rear_pin_sliders": {
+   "reference": "A. Slider-1/4.3x0 Oblong Slider-3",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/2x2 Oblong Slider-4"
+  },
+  "sear": {
+   "reference": "A. Slider-1/Sear-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 2.5924,
+   "worst_member": "A. Slider-1/SearNeedle-1",
+   "note": "Sear-1, SearRoller-1, SearRollerAxle-1, and SearSpring-1 have 0.0000 mm deviation; the 2.5924 mm deviation is solely the 9 free-rolling SearNeedle pins orbiting the roller pitch circle without a phase-angle mate"
+  },
+  "front_pin_sliders": {
+   "reference": "A. Slider-1/2x1 Oblong Slider-4",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/2x2 Oblong Slider-1"
+  },
+  "carriage": {
+   "reference": "A. Slider-1/PlateSliderV3-4",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/M5 4mm Thick Spacer-2"
+  },
+  "trigger": {
+   "reference": "A. Slider-1/TriggerLeft-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/TriggerRight-1"
+  },
+  "nut": {
+   "reference": "A. Slider-1/NutV2-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/NutV2-1"
+  },
+  "safety": {
+   "reference": "A. Slider-1/SafetyBolt-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
+   "Load_to_Preload_rotation_deg": 0.0,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "A. Slider-1/SafetyBolt-1"
+  },
+  "limb_tip_right": {
+   "reference": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "Load_to_Preload_translation_of_ref_origin_mm": 62.872,
+   "Load_to_Preload_rotation_deg": 15.524,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "MirrorA. Cam-3/MirrorM4 Nut-2"
+  },
+  "cam_right": {
+   "reference": "MirrorA. Cam-3/MirrorLeftCam-1",
+   "Load_to_Preload_translation_of_ref_origin_mm": 209.474,
+   "Load_to_Preload_rotation_deg": 104.133,
+   "max_member_deviation_mm": 0.0,
+   "worst_member": "MirrorA. Cam-3/MirrorLeftCam-1"
+  },
+  "strings_Load": {
+   "note": "not resolved in both configurations"
+  },
+  "strings_Preload": {
+   "note": "not resolved in both configurations"
+  }
+ },
+ "aggregates": {
+  "method": "Per-part STL mesh properties x SolidWorks material-card densities composed via parallel-axis theorem and cross-checked against SolidWorks whole-assembly IMassProperty2",
+  "assembly_Load_visible_vs_SolidWorks": {
+   "composed_mesh_mass_g": 1988.5884,
+   "sw_mass_g": 1990.4141,
+   "diff_pct": -0.0917,
+   "com_composed_B_mm": [
+    -228.1191,
+    0.3962,
+    2.294
+   ],
+   "com_SolidWorks_B_mm": [
+    -228.119,
+    0.3967,
+    2.288
+   ],
+   "d_com_mm": 0.006
+  },
+  "assembly_Load_including_hidden_vs_SolidWorks": {
+   "composed_mesh_mass_g": 2162.8597,
+   "sw_mass_g": 2164.8928,
+   "diff_pct": -0.0939,
+   "d_com_mm": 0.0078,
+   "d_inertia_rel_pct": 0.1118
+  },
+  "assembly_Preload_visible_vs_SolidWorks": {
+   "composed_mesh_mass_g": 1988.6051,
+   "sw_mass_g": 1990.4053,
+   "diff_pct": -0.0904,
+   "com_composed_B_mm": [
+    -228.7364,
+    0.3423,
+    2.2624
+   ],
+   "com_SolidWorks_B_mm": [
+    -228.7362,
+    0.3428,
+    2.2562
+   ],
+   "d_com_mm": 0.0063
+  },
+  "top_level_rows_sum_g": {
+   "Load": 1988.5884,
+   "Preload": 1988.6051
+  },
+  "pass": true
+ },
+ "mass_sum": {
+  "assembly_mass_g_SolidWorks_visible": 1990.4141,
+  "sum_of_visible_parts_mesh_x_density_g": 1988.5884,
+  "chordal_tessellation_diff_pct": -0.0917,
+  "assembly_mass_g_SolidWorks_including_hidden": 2164.8928,
+  "sum_of_all_resolved_parts_mesh_x_density_g": 2162.8597,
+  "diff_including_hidden_pct": -0.0939,
+  "pass_1pct": true
+ },
+ "strings_in_pose": {
+  "A. Strings-1/LoadPrimaryString_ext-1": {
+   "cfg": "Load",
+   "bbox_B_min": [
+    -184.847,
+    -118.579,
+    24.081
+   ],
+   "bbox_B_max": [
+    -31.407,
+    118.579,
+    26.754
+   ],
+   "dist_pos_y_to_LeftCam_mm": 0.019,
+   "dist_neg_y_to_MirrorLeftCam_mm": 0.02,
+   "dist_to_NutV2_mm": 0.184
+  },
+  "A. Strings-1/LoadCableP_ext-1": {
+   "cfg": "Load",
+   "bbox_B_min": [
+    -199.445,
+    29.549,
+    18.522
+   ],
+   "bbox_B_max": [
+    -50.161,
+    96.704,
+    22.399
+   ],
+   "dist_to_LeftCam_mm": 0.032,
+   "dist_to_CableKnob1_mm": 0.01
+  },
+  "A. Strings-1/LoadCableM_ext-1": {
+   "cfg": "Load",
+   "bbox_B_min": [
+    -199.446,
+    -96.704,
+    18.522
+   ],
+   "bbox_B_max": [
+    -50.161,
+    -29.648,
+    22.399
+   ],
+   "dist_to_MirrorLeftCam_mm": 0.043,
+   "dist_to_CableKnob2_mm": 0.091
+  },
+  "A. Strings-1/PreloadPrimaryString_ext-1": {
+   "cfg": "Preload",
+   "bbox_B_min": [
+    -104.121,
+    -159.972,
+    24.113
+   ],
+   "bbox_B_max": [
+    -41.481,
+    159.972,
+    26.786
+   ],
+   "dist_pos_y_to_LeftCam_mm": 0.032,
+   "dist_neg_y_to_MirrorLeftCam_mm": 0.004,
+   "dist_to_BoltGuide_surface_mm": 0.477,
+   "note": "Surface-sampled STL clearance (~0.475 mm vs STR-MODEL-CAD exact CAD 0.4672 mm)"
+  },
+  "A. Strings-1/PreloadCableP_ext-1": {
+   "cfg": "Preload",
+   "bbox_B_min": [
+    -199.444,
+    29.551,
+    18.522
+   ],
+   "bbox_B_max": [
+    -41.799,
+    145.538,
+    22.431
+   ],
+   "dist_to_LeftCam_mm": 0.023,
+   "dist_to_CableKnob1_mm": 0.012
+  },
+  "A. Strings-1/PreloadCableM_ext-1": {
+   "cfg": "Preload",
+   "bbox_B_min": [
+    -199.444,
+    -145.538,
+    18.522
+   ],
+   "bbox_B_max": [
+    -41.799,
+    -29.651,
+    22.431
+   ],
+   "dist_to_MirrorLeftCam_mm": 0.027,
+   "dist_to_CableKnob2_mm": 0.011
+  }
+ },
+ "preload_left_cam_in_memory_drift": {
+  "LeftCam_origin_B_mm": [
+   -70.2161,
+   123.8282,
+   22.191
+  ],
+  "MirrorLeftCam_origin_B_mm": [
+   -70.5063,
+   -125.5361,
+   23.3571
+  ],
+  "delta_vs_y_mirror_mm": [
+   0.2902,
+   -1.7079,
+   -1.1661
+  ],
+  "note": "Known under-defined LeftCam Preload configuration-switch drift (STR-MODEL-CAD); MirrorLeftCam holds the exact brace pose"
+ },
+ "every_component_has_entry": {
+  "components_in_PX2": 253,
+  "part_components": 246,
+  "parts_resolved_in_Load": 233,
+  "parts_resolved_in_Preload": 233,
+  "parts_resolved_in_neither": [
+   "A. Handles-1/M3x8 Countersunk-2",
+   "A. Handles-1/M3x8 Countersunk-3",
+   "A. Handles-1/BoltSpring-1",
+   "A. Slider-1/IgliCoating-2",
+   "A. Slider-1/IgliCoating-4",
+   "A. Slider-1/IgliCoating-3"
+  ],
+  "resolved_parts_without_mesh": [],
+  "parts_without_group": [],
+  "resolved_parts_without_mass": [],
+  "mesh_files_on_disk": 115,
+  "mesh_files_referenced": 115,
+  "mesh_files_unreferenced": [],
+  "temp_paths_in_file_field": [],
+  "pass": true
+ },
+ "max_pack_file_bytes": 1242984,
+ "files_over_50MB": [],
+ "pose_interference": {
+  "stowed": {
+   "real_cad_count": 2,
+   "pose_artifact_count": 0,
+   "unexpected_count": 0,
+   "all_non_zero_count": 39,
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 158.934,
+    "PlateMidarmV2_vs_TriggerLeft": 46.4249,
+    "PlateMidarmV2_vs_TriggerRight": 46.4202,
+    "4.3x0_vs_NutV2": 157.2919,
+    "PlateArm_vs_M4x30-6": 79.2758,
+    "SliderSpacer_vs_BoltHoldArm": 156.976,
+    "stowed_carriage_top_z_B_mm": 22.8005,
+    "closer_bushings_aligned_plus31deg_vs_MidPlateV2_mm3": [],
+    "non_manifold_min_clearance_mm": 13.0209
+   }
+  },
+  "catch": {
+   "real_cad_count": 0,
+   "pose_artifact_count": 0,
+   "unexpected_count": 0,
+   "all_non_zero_count": 31,
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 142.9097,
+    "PlateMidarmV2_vs_TriggerLeft": 48.1379,
+    "PlateMidarmV2_vs_TriggerRight": 48.1379,
+    "4.3x0_vs_NutV2": 141.3404,
+    "PlateArm_vs_M4x30-6": 74.4753,
+    "SliderSpacer_vs_BoltHoldArm": 122.0386,
+    "non_manifold_min_clearance_mm": 13.0691
+   }
+  },
+  "mid_stroke": {
+   "real_cad_count": 0,
+   "pose_artifact_count": 0,
+   "unexpected_count": 0,
+   "all_non_zero_count": 31,
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 70.452,
+    "PlateMidarmV2_vs_TriggerLeft": 28.3702,
+    "PlateMidarmV2_vs_TriggerRight": 28.3728,
+    "4.3x0_vs_NutV2": 69.2666,
+    "PlateArm_vs_M4x30-6": 63.4972,
+    "SliderSpacer_vs_BoltHoldArm": 49.3,
+    "non_manifold_min_clearance_mm": 13.0504
+   }
+  },
+  "full_draw": {
+   "real_cad_count": 3,
+   "pose_artifact_count": 7,
+   "unexpected_count": 0,
+   "all_non_zero_count": 41,
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 1.838,
+    "PlateMidarmV2_vs_TriggerLeft": 1.4357,
+    "PlateMidarmV2_vs_TriggerRight": 1.4357,
+    "4.3x0_vs_NutV2": 2.7545,
+    "PlateArm_vs_M4x30-6": 14.3605,
+    "SliderSpacer_vs_BoltHoldArm": 3.861,
+    "non_manifold_min_clearance_mm": 7.3116
+   }
+  },
+  "full_draw_latched": {
+   "real_cad_count": 1,
+   "pose_artifact_count": 7,
+   "unexpected_count": 0,
+   "all_non_zero_count": 39,
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 2.0218,
+    "PlateMidarmV2_vs_TriggerLeft": 1.8671,
+    "PlateMidarmV2_vs_TriggerRight": 1.8671,
+    "4.3x0_vs_NutV2": 2.883,
+    "PlateArm_vs_M4x30-6": 15.2016,
+    "SliderSpacer_vs_BoltHoldArm": 3.6778,
+    "non_manifold_min_clearance_mm": 7.4625
+   }
+  },
+  "rear_stop": {
+   "real_cad_count": 7,
+   "pose_artifact_count": 9,
+   "unexpected_count": 0,
+   "all_non_zero_count": 53,
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 0.7436,
+    "PlateMidarmV2_vs_TriggerLeft": 0.5938,
+    "PlateMidarmV2_vs_TriggerRight": 0.4676,
+    "4.3x0_vs_NutV2": 1.9037,
+    "PlateArm_vs_M4x30-6": 6.5588,
+    "SliderSpacer_vs_BoltHoldArm": 5.8869,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3": 1.8867,
+    "PlateMidarmV2_M_vs_NutV2_at_minus4p58deg_mm3": 1.8867,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_depth_mm": 0.3674,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_bbox_B_mm": [
+     -189.7504,
+     0.0,
+     8.7487,
+     -187.3885,
+     2.5,
+     9.7298
+    ],
+    "PlateMidarmV2_vs_NutV2_blocking_th_twin_deg": 0.8356,
+    "NutV2_at_minus4p58deg_vs_sear_nose_dowel_mm3": 0.0,
+    "non_manifold_min_clearance_mm": 5.8876
+   }
+  }
+ }
+}

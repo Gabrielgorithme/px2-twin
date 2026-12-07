@@ -1,0 +1,189 @@
+{
+ "id": "2026-12-07_p2",
+ "task": "CAD-Z",
+ "source": {
+  "assembly": "OneDrive\\PX2\\Assemblies\\PX2.SLDASM",
+  "assembly_size_bytes": 4869243,
+  "assembly_sha256": "4d71078e0e0f91ac2f88bae432e92f86fe5a3e929f09237b626633b14d26a8d0",
+  "nut_sha256": "9614f194cbad90b35808f743dda6a35a7e4e218aef2ce6a512f5d2f4a1c3d645",
+  "backup_zip": "C:\\Users\\gabri\\OneDrive\\PX2\\_backups\\PX2_backup_2026-12-07_CAD-Z_run2_round2.zip",
+  "step_export": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\STEP\\PX2_2026-12-07.STEP",
+   "size_bytes": 17106764,
+   "sha256": "e7bc608ccaf23decde5a7e96864167d68bb9ce53c14858d5007ce480e0b12b1e"
+  },
+  "read_only_disk_check": {
+   "before_count": 166,
+   "after_count": 166,
+   "added": [],
+   "removed": [],
+   "modified": [],
+   "lock_files": [],
+   "identical": true
+  },
+  "provenance": {
+   "geometry": "CAD",
+   "mass_com_inertia": "assumed (STL display tessellation x SolidWorks material-card density, cross-checked against SolidWorks whole-assembly IMassProperty2)",
+   "density": "assumed",
+   "material_assignment": "CAD (see bom.csv for DESIGN_LOCK material notes)",
+   "measured_values_in_pack": 0,
+   "text": "Nominal CAD geometry read-only from SolidWorks 33.5.0 (CadSnapshot layer). Per-part volumes/CoM/inertias are computed from exported SolidWorks STL meshes and material-card densities, agreeing within <0.2% with SolidWorks whole-assembly IMassProperty2. Zero physical measurements."
+  }
+ },
+ "frames": {
+  "Load": {
+   "world_to_B": "identity",
+   "matrix_rowvec_homogeneous": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "basis": "PX2 world in the saved Load configuration"
+  },
+  "Preload": {
+   "world_to_B": "p_B = p_world_Preload @ C (row vector, homogeneous)",
+   "matrix_rowvec_homogeneous": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "translation_mm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "basis": "body reference A. Slider-1/SliderBody_MidPlateV2-1 put back on its Load pose (grounded at B in Run 2: shift ~0 mm)"
+  },
+  "landmarks": {
+   "nut pivot": {
+    "component": "A. Slider-1/NutV2-1",
+    "expected_B_xz": [
+     -185.99,
+     16.0
+    ],
+    "cad_axis_B_xz_Load": [
+     -185.9867,
+     16.0
+    ],
+    "hole_dia_mm": 3.0,
+    "residual_Load_mm": 0.0033,
+    "cad_axis_B_xz_Preload": [
+     -185.9867,
+     16.0
+    ],
+    "residual_Preload_mm": 0.0033
+   },
+   "trigger pivot": {
+    "component": "A. Slider-1/TriggerLeft-1",
+    "expected_B_xz": [
+     -215.89,
+     6.0
+    ],
+    "cad_axis_B_xz_Load": [
+     -215.8867,
+     6.0
+    ],
+    "hole_dia_mm": 3.0,
+    "residual_Load_mm": 0.0033,
+    "cad_axis_B_xz_Preload": [
+     -215.8867,
+     6.0
+    ],
+    "residual_Preload_mm": 0.0033
+   },
+   "lever pivot": {
+    "component": "A. Arm-1/PlateArm-1",
+    "expected_B_xz": [
+     -229.89,
+     6.0
+    ],
+    "cad_axis_B_xz_Load": [
+     -229.8867,
+     6.0
+    ],
+    "hole_dia_mm": 3.05,
+    "residual_Load_mm": 0.0033,
+    "cad_axis_B_xz_Preload": [
+     -229.8867,
+     6.0
+    ],
+    "residual_Preload_mm": 0.0033
+   },
+   "sear pivot": {
+    "component": "A. Slider-1/Sear-1",
+    "expected_B_xz": [
+     -195.4327,
+     9.5901
+    ],
+    "cad_axis_B_xz_Load": [
+     -195.4327,
+     9.5901
+    ],
+    "hole_dia_mm": 3.0,
+    "residual_Load_mm": 0.0,
+    "cad_axis_B_xz_Preload": [
+     -195.4327,
+     9.5901
+    ],
+    "residual_Preload_mm": 0.0
+   }
+  },
+  "max_residual_mm": 0.0033,
+  "body_plates_max_abs_dT_after_C": 9.210185232821963e-11
+ },
+ "files": {
+  "README.md": "Pack overview, assembly verification, BOM summary, interference, drift, TRIG-CHK1/TRIG-CHK2/BAL-04 tables, Open for Gabriel",
+  "mass_properties_load.json": "Load configuration, BAL layout (visible physical total + including_hidden); named mass_properties_load.json rather than mass_properties.json per TWIN-1C Decision 1 so shot_energy.masses cad_export='auto' and bolt keep reading 2026-11-30_v1",
+  "mass_properties_preload.json": "Preload configuration, same layout",
+  "transforms.json": "per component: Load and Preload pose in B, mesh file, group",
+  "groups.json": "moving-part groups and Load joints",
+  "bom.csv": "deduplicated BOM with materials, volumes, masses, DESIGN_LOCK notes, STEP cross-reference",
+  "bom.json": "structured BOM JSON",
+  "checks.json": "self-checks, string pose checks, aggregates",
+  "meshes/": "binary STL per resolved (part file, configuration), part frame, mm",
+  "raw/": "SolidWorks read-only extracts"
+ },
+ "rebuild": "python -m data.cad_exports.tools.build_cadz"
+}
