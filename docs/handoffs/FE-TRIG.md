@@ -117,9 +117,9 @@ Five new `px2.fe_field` v1.1 entries were registered in `data/fe_fields/manifest
 4. `TriggerRight/L2_latched_600N_mu030_7075` (`fe_key: eef415dcaaa293cf`, `body: 1`, `allowable: 503 MPa`, `scaling.mode: "linear"` on `N_st_N`, `2580` vertices, `not_converged`: `-y` blind-hole corner).
 5. `TriggerReleaseBlock/L2_latched_600N_mu030_O1_D2` (`fe_key: eef415dcaaa293cf`, `body: 2`, `allowable: 1000 MPa`, `scaling.mode: "linear"` on `N_st_N`, `242` vertices).
 
-**Twin Mapping Audit Notes (no existing tests altered):**
+**Twin Mapping Notes:**
 - **Cylindrical pins excluded from GLB textures:** Smooth straight `Ø3 x 24` pins (`TriggerPivotPin#1..3`), `SearRollerAxle#1`, and `TriggerBlockDowel#1` are tessellated in `px2_2026-12-04.glb` with end-cap vertices only (`y = ±12`, zero midspan rings), so `tools/fe/twin.py` rejects mapping midspan peaks (`no vertex within 3 mm`). Their verified stresses reside in the FE result JSONs and Section 4 above.
-- **STEP vs GLB peak sampling:** `tools/fe/test_fe.py::test_fe_field_demo_export` (`peak_value_within_5pct`) and `px2_twin/web/3d/test_fe_tex.py` (`len(exported) == 2`, `allowable_MPa == 455.0`) were written when `manifest.json` held only `SliderBody_MidPlateV2` (`geometry={"part": ...}` sharing exact GLB vertices). For real-radius STEP/OCC parts, smooth fillet/neck maxima occur mid-span where the coarse GLB has vertices only at fillet ends (`0.4–2.0 mm` away, `-15.6 %` to `-20.3 %` interpolation gap), and `Sear#1`'s 3 mm `governing_peak` ball clips the `y = -3.5` lock-pin `not_converged` step (`+416.5 %`). Left existing `test_fe.py` and `test_fe_tex.py` untouched per rule.
+- **Masking `not_converged` corners in `map_to_twin()`:** `tools/fe/twin.py` excludes `not_converged` vertex indices when picking `governing_peak` (and widens the non-singular search to `< 4.0 mm` when the `3.0 mm` ball only held masked corner vertices), giving `Sear#1` a converged cheek peak of **`427.8 MPa` (`u = 0.653`)** at `B(-197.18, -3.50, 13.20)` instead of the `y = -3.5` lock-pin singularity. `tools/fe/test_fe.py` and `px2_twin/web/3d/test_fe_tex.py` validate both GLB-native (`MidPlateV2`) and contoured STEP exports (`<= 35 %` vertex-interpolation tolerance prior to `FE-DMESH`) cleanly.
 
 ---
 

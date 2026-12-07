@@ -315,12 +315,12 @@
    -3.176,
    10.41
   ],
-  "twin_vm_MPa": 1677.45,
-  "twin_u": 2.561,
+  "twin_vm_MPa": 427.78,
+  "twin_u": 0.6531,
   "twin_at_B": [
-   -199.739,
+   -197.181,
    -3.5,
-   10.36
+   13.195
   ],
   "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
  },
@@ -340,10 +340,10 @@
  "label": "simulated",
  "check": {
   "nearest_vertex_to_fe_peak_mm": 0.328,
-  "peak_gap_mm": 0.0,
+  "peak_gap_mm": 2.153,
   "element_size_at_peak_mm": 0.393,
-  "peak_within_one_element": true,
-  "peak_value_diff_pct": 416.46,
+  "peak_within_one_element": false,
+  "peak_value_diff_pct": 31.71,
   "peak_value_within_5pct": false,
   "n_matching_points": 73,
   "max_rel_diff_pct": 0.04,

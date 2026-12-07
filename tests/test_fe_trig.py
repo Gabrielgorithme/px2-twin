@@ -158,6 +158,7 @@ def test_fe_fields_manifest_and_exported_v11():
 
         if part in ("NutV2#1", "Sear#1", "TriggerLeft#1", "TriggerRight#1"):
             assert meta["not_converged"], f"{part} should register sharp corner regions under not_converged"
+        assert meta["governing_peak"]["twin_u"] < 1.0
 
 
 def test_handoff_doc_present_and_structured():

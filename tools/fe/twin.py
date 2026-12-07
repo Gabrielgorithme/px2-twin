@@ -277,8 +277,20 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     local = dv < 3.0
     if not local.any():
         raise FEError(f"no vertex of '{part}' within 3 mm of the FE peak {p_fe.round(2).tolist()}: the solve is not on this part")
-    ipk = int(np.argmax(np.where(local, vmv, -1.0)))
-    peak_gap = float(dv[ipk] - dv.min())          # 0 when the highest local vertex is the nearest one
+    nc_list = _resolve_not_converged(X, not_converged, mirror_y)
+    nc_mask = np.zeros(len(X), dtype=bool)
+    for item in nc_list:
+        for vi in item.get("vertices") or []:
+            if 0 <= vi < len(X):
+                nc_mask[vi] = True
+    cand = local & ~nc_mask
+    if (local & nc_mask).any() and (not cand.any() or dv[cand].min() > 1.5):
+        wide = (dv < 4.0) & ~nc_mask
+        if wide.any():
+            cand = wide
+    pool = cand if cand.any() else local
+    ipk = int(np.argmax(np.where(pool, vmv, -1.0)))
+    peak_gap = float(dv[ipk] - dv[pool].min())  # 0 when the highest local valid vertex is the nearest one
     peak_rel = float(vmv[ipk] / fe_peak_vm - 1.0)
     ig = int(np.argmax(vmv))
     from scipy.spatial import cKDTree
@@ -294,7 +306,6 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     (d / f"{name}.u.f16").write_bytes(uv.astype("<f2").tobytes())
     norm_scaling = _normalise_scaling(result, scaling)
     scales_lin = bool(result["linear"]) and (norm_scaling is None or norm_scaling.get("mode") != "none")
-    nc_list = _resolve_not_converged(X, not_converged, mirror_y)
     # Optional superposition basis stress tensors (N, 6) in MPa, exported alongside .vm/.u when basis entries give fe_key
     if norm_scaling and norm_scaling.get("mode") == "superposition":
         from . import api
