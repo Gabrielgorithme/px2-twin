@@ -42,6 +42,17 @@ def test_fe_tex_files_lf_and_no_external_urls():
         if p.suffix in (".js", ".css"):
             assert not pat.search(b.decode("utf-8")), f"external URL in {p}"
 
+    # GPU-1: shaders/helpers exported, no stress/allowable formula outside shader text, synthetic label never "simulated"
+    fe_src = (V3D / "fe_stress.js").read_text(encoding="utf-8")
+    for sym in ("FE_VERT_PARS", "FE_VERT_MAIN", "FE_FRAG_PARS", "FE_FRAG_MAIN", "FE_KMAX", "makeLut", "feUniforms", "patchFe", "basisTexture", "buildHist", "lumFromHist"):
+        assert f"export const {sym}" in fe_src or f"export function {sym}" in fe_src, f"missing export {sym}"
+    # Strip the four FE_* shader string blocks before checking that page code computes no stress/allowable
+    non_shader = re.sub(r"export const FE_(?:VERT|FRAG)_(?:PARS|MAIN)\s*=\s*`[\s\S]*?`;", "", fe_src)
+    assert not re.search(r"Math\.sqrt\s*\(|uFeInvAllow\s*\.\s*value\s*=|/\s*(?:[a-zA-Z_$][\w$]*\.)*allowable_MPa", non_shader)
+    chk_src = (V3D / "ws_v" / "a" / "fe_check.js").read_text(encoding="utf-8")
+    assert "synthetic test data" in chk_src
+    assert not re.search(r'label:\s*["\']simulated["\']', chk_src)
+
 
 def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
     from px2_twin.api.server import app
@@ -249,13 +260,21 @@ def test_fe_tex_browser_selftest(tmp_path, twin_server):
     res = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
     print("va-fe-check:", json.dumps(res, indent=1))
     assert res["pass"] is True, res
-    assert res["baked_readback_ok"] is True
+    assert res["vertex_probe_ok"] is True
+    assert res["ramp_probe_ok"] is True
+    assert res["no_upload_ok"] is True
+    assert res["programs_ok"] is True and res["new_fe_programs"] <= 2
     assert res["legend_ok"] is True
     assert res["mirror_painted"] is True
     assert res["cam_keeps_effort"] is True
     assert res["outlines_ok"] is True
+    assert res["outline_hist_ok"] is True
+    assert res["screen_pixel_ok"] is True
     assert res["live_ok"] is True
     assert res["guards_ok"] is True
+    assert res["synthetic_paint_ms"]["n_parts"] >= 20
+    assert res["synthetic_paint_ms"]["total_verts"] >= 100000
+    assert res["synthetic_paint_ms"]["label"] == "synthetic test data"
     assert res["frame_time_off"]["median_ms"] >= 0 and res["frame_time_off"]["draw_calls"] > 0
     assert res["frame_time_on"]["median_ms"] >= 0 and res["frame_time_on"]["draw_calls"] > 0
     assert res["console_errors"] == []
