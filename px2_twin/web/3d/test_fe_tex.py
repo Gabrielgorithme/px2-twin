@@ -8,6 +8,7 @@ import json
 import re
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -245,6 +246,18 @@ def test_live_scaling_and_honesty_guards(tmp_path):
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
 def test_fe_tex_browser_selftest(twin_server):
+    # Pre-warm the default 250 gr timeline before launching the browser so a cold PX2_TWIN_CACHE_DIR merge run
+    # does not push viewer boot() past a.js's 60 s wait loop.
+    warm_req = urllib.request.Request(
+        f"{twin_server}/api/twin/timeline",
+        data=json.dumps({
+            "build": "p2_pick", "bolt_gr": 250, "dry_fire": False, "ea_kN": 300,
+            "n": 241, "include_shapes": True, "effort": True, "ringdown": True, "smooth": True, "fe": True,
+        }).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(warm_req, timeout=180) as r:
+        assert r.status == 200
     gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
     hb = Headless(BROWSER, 1600, 1000, gpu, QUIET_FLAGS, tag="px2fe_")
     try:

@@ -19,7 +19,7 @@
 - `px2_twin/web/3d/cycle.js`, `fe_stress.js`, `viewer.js`:
   - `loadTwinTimeline` (`cycle.js`) passes `fe: true`.
   - `fe_stress.js` exports `expandRows` and `expandScales`, and `FEStressView.loadScales(req = {}, block = null)` unpacks `px2.fe_scales` synchronously or falls back to `POST /api/fe_fields/scale`.
-  - `viewer.js` (single-line edit at line 1348 in `applyPayload`): `S.feStress.loadScales(p.twin_request, p.fe_scales);`.
+  - `viewer.js` (single-line edit at line 1545 in `applyPayload`): `S.feStress.loadScales(p.twin_request, p.fe_scales);`.
 - `px2_twin/web/3d/ws_v/a/fe_check.js` and `px2_twin/web/3d/test_fe_tex.py`:
   - Added browser checks for zero `/api/fe_fields/scale` calls on setting change, JSON text equality with `/api/fe_fields/scale`, simulated old-server fallback with vertex-probe parity, and 6-trip median speedup ratio (`>= 3x`); switched `test_fe_tex_browser_selftest` to `Headless` (closed in `finally`) so `performance.now()` reflects real wall-clock time instead of virtual-time ticks.
 - `tests/test_fe_live.py` and `docs/fe/CALCULIX.md`:
@@ -60,3 +60,6 @@
 3. **Decided:** Allow `X-Fe-Live-Old: 1` on `POST /api/twin/timeline` to bypass `timeline_gz` (falling through to `SERVICE.timeline` + Starlette `GZipMiddleware`).
    - *Alternatives:* Add a field to `TwinTimelineRequest` or compare `fe: true` against `fe: false` on `timeline_gz`.
    - *Why:* `timeline_gz` caches `(key, effort, fe_sig_or_None)` for `fe: false` as well, so calling `fe: false` without bypassing `timeline_gz` skips `GZipMiddleware` and measures `2.36x` (against an already-optimized timeline) instead of the pre-FE-LIVE path (`GZipMiddleware` + `/api/fe_fields/scale`). A request header keeps `TwinTimelineRequest` and normal responses byte-for-byte unchanged while letting `fe_check.js` benchmark the genuine pre-FE-LIVE code path in the same server process.
+4. **Decided:** Pre-warm the default `250 gr` timeline in `test_fe_tex_browser_selftest` and guard `window.PX2V?.ready` at the top of `runFeCheck()`.
+   - *Alternatives:* Edit `ws_v/a/a.js` to extend its 60 s boot-wait loop.
+   - *Why:* On a cold `PX2_TWIN_CACHE_DIR` merge run under load, solving `ringdown` + `effort_block` + `compute_fe_scales` on the initial `POST /api/twin/timeline` plus loading the 3D scene can exceed `a.js`'s 60 s wait loop (`1200 * 50 ms`), causing `a.js` to call `feCheck()` while `window.PX2V.ready === false` (`TypeError: V.setLook is not a function`). Pre-warming `250 gr` before opening the browser keeps `boot()` well inside 60 s without touching `a.js`, and the `runFeCheck()` guard waits up to 180 s or surfaces `V.error` cleanly.

@@ -280,7 +280,19 @@ function findPeakTriangle(geom, iPeak) {
 }
 
 export async function runFeCheck() {
+  for (let k = 0; k < 3600 && !(window.PX2V?.ready && document.body.dataset.wsReady === "1") && !window.PX2V?.error; k++) {
+    await wait(50);
+  }
   const V = window.PX2V;
+  if (!V?.ready || typeof V.setLook !== "function") {
+    return {
+      pass: false,
+      v_ready: !!V?.ready,
+      v_error: V?.error || "viewer boot timed out before ready",
+      ws_ready: document.body?.dataset?.wsReady || null,
+      console_errors: V?.S?.consoleErrors || [],
+    };
+  }
   const S = V.S;
   const fe = S.feStress;
   const renderer = S.looks.renderer;
