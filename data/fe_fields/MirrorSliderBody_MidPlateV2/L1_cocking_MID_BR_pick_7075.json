@@ -18,8 +18,11 @@
  },
  "files": {
   "vm": "L1_cocking_MID_BR_pick_7075.vm.f16",
-  "u": "L1_cocking_MID_BR_pick_7075.u.f16"
+  "u": "L1_cocking_MID_BR_pick_7075.u.f16",
+  "dmesh_vm": "L1_cocking_MID_BR_pick_7075.dmesh.vm.f16",
+  "dmesh_u": "L1_cocking_MID_BR_pick_7075.dmesh.u.f16"
  },
+ "display_mesh": "dmesh_859c44da6b8b.json",
  "dtype": "float16 little-endian, one per vertex",
  "scales_linearly": true,
  "scaling_note": "Linear elastic MidPlateV2 bridge; scales with front pin slot normal |N1| (carriage_statics); ratio_check watches N2/N1 drift.",
@@ -37,6 +40,7 @@
   "note": "Linear elastic MidPlateV2 bridge; scales with front pin slot normal |N1| (carriage_statics); ratio_check watches N2/N1 drift."
  },
  "not_converged": [],
+ "dmesh_not_converged": [],
  "governing_peak": {
   "fe_vm_MPa": 110.85,
   "fe_at_B": [
@@ -51,7 +55,7 @@
    -7.5,
    12.098
   ],
-  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
   "vm_MPa": 221.37,

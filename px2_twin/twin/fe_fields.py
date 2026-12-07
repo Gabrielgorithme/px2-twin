@@ -21,7 +21,7 @@ from px2_twin.twin.effort_timeline import point_loads, sample_loads
 
 FE_FIELDS_DIR = DATA_DIR / "fe_fields"
 MESHES_DIR = WEB_DIR / "3d" / "meshes"
-ALLOWED_SUFFIXES = {".json", ".f16"}
+ALLOWED_SUFFIXES = {".json", ".f16", ".f32", ".u16", ".u32"}
 
 
 @lru_cache(maxsize=8)
@@ -136,6 +136,54 @@ def discover_fe_fields(
                         "u": _url_with_k(part_dir, u_file),
                     },
                 }
+                dm_rel = meta.get("display_mesh")
+                dmesh_u_file = files.get("dmesh_u")
+                if dm_rel and dmesh_u_file and (part_dir / dm_rel).is_file() and (part_dir / dmesh_u_file).is_file():
+                    try:
+                        dm_meta = json.loads((part_dir / dm_rel).read_text(encoding="utf-8"))
+                    except (ValueError, OSError):
+                        dm_meta = None
+                    if isinstance(dm_meta, dict) and dm_meta.get("format") == "px2.fe_dmesh":
+                        dm_files = dm_meta.get("files") or {}
+                        dm_pos = dm_files.get("pos")
+                        dm_lite = dm_files.get("lite")
+                        dm_full = dm_files.get("full")
+                        dm_stale = bool(active_sha and dm_meta.get("glb_sha256") and dm_meta.get("glb_sha256") != active_sha)
+                        if (not stale and not dm_stale and dm_pos and dm_lite and dm_full
+                                and (part_dir / dm_pos).is_file()
+                                and (part_dir / dm_lite).is_file()
+                                and (part_dir / dm_full).is_file()):
+                            dm_urls: dict[str, Any] = {
+                                "meta": _url_with_k(part_dir, dm_rel),
+                                "pos": _url_with_k(part_dir, dm_pos),
+                                "lite": _url_with_k(part_dir, dm_lite),
+                                "full": _url_with_k(part_dir, dm_full),
+                                "u": _url_with_k(part_dir, dmesh_u_file),
+                            }
+                            dmesh_vm_file = files.get("dmesh_vm")
+                            if dmesh_vm_file and (part_dir / dmesh_vm_file).is_file():
+                                dm_urls["vm"] = _url_with_k(part_dir, dmesh_vm_file)
+                            sc_meta = meta.get("scaling") or {}
+                            if sc_meta.get("mode") == "superposition":
+                                basis_urls = [
+                                    _url_with_k(part_dir, b["dmesh_tensor_f16"])
+                                    for b in (sc_meta.get("basis") or [])
+                                    if isinstance(b, dict) and b.get("dmesh_tensor_f16")
+                                    and (part_dir / b["dmesh_tensor_f16"]).is_file()
+                                ]
+                                if basis_urls:
+                                    dm_urls["basis"] = basis_urls
+                            summary["display_mesh"] = {
+                                "key": dm_meta["key"],
+                                "n_lite": dm_meta["n_lite"],
+                                "n_full": dm_meta["n_full"],
+                                "n_tri_lite": dm_meta["n_tri_lite"],
+                                "n_tri_full": dm_meta["n_tri_full"],
+                                "index_dtype_lite": dm_meta.get("index_dtype_lite", "u16"),
+                                "index_dtype_full": dm_meta.get("index_dtype_full", "u16"),
+                                "not_converged": meta.get("dmesh_not_converged") or [],
+                                "urls": dm_urls,
+                            }
                 fields.append(summary)
                 by_part.setdefault(meta["part"], []).append(summary)
 
