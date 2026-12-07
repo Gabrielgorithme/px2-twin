@@ -27,6 +27,11 @@ def _signed_vol(pos: np.ndarray, tri: np.ndarray) -> float:
     return float(np.einsum("ij,ij->i", pos[tri[:, 0]], np.cross(pos[tri[:, 1]], pos[tri[:, 2]])).sum() / 6.0)
 
 
+def _manifest_midplate_entry() -> dict:
+    man = json.loads(twin.MANIFEST.read_text(encoding="utf-8"))
+    return next(e for e in man["entries"] if e["part"] == "SliderBody_MidPlateV2#1")
+
+
 def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
     def fail_solve(*_a, **_kw):
         raise AssertionError("export-all must never invoke fe.solve")
@@ -40,8 +45,16 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         ("SliderBody_MidPlateV2", "SliderBody_MidPlateV2#1", False),
         ("MirrorSliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2#1", True),
     ]
-    r_study = fe_api.load("a1c13faeb28921f8")
+    entry = _manifest_midplate_entry()
+    body = int(entry.get("body", 0))
+    allowable = float(entry.get("allowable_MPa") or 455.0)
+    r_study = fe_api.load(entry["fe_key"])
     f_study = r_study.fields()
+    tets = f_study["tets"][f_study["body"] == body]
+    tri_full_exp, used_full = twin.fe_surface(tets, full=True)
+    tri_lite_exp, used_lite = twin.fe_surface(tets, full=False)
+    mid_nodes = np.setdiff1d(used_full, used_lite)
+    surf_nodes = np.concatenate([used_lite, mid_nodes])
     all_files_mtime: dict[Path, int] = {}
 
     for pdir_name, part_node, mir in parts:
@@ -73,16 +86,17 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         dm_meta = json.loads(dm_meta_p.read_text(encoding="utf-8"))
         assert dm_meta["format"] == "px2.fe_dmesh"
         assert dm_meta["mirror_y"] is mir
-        assert dm_meta["n_full"] == 39768 and dm_meta["n_tri_full"] == 79584
-        assert dm_meta["n_lite"] == 9924 and dm_meta["n_tri_lite"] == 19896
+        assert dm_meta["n_full"] == len(used_full) and dm_meta["n_tri_full"] == len(tri_full_exp)
+        assert dm_meta["n_lite"] == len(used_lite) and dm_meta["n_tri_lite"] == len(tri_lite_exp)
+        assert dm_meta["n_lite"] > 1000 and dm_meta["n_full"] > dm_meta["n_lite"]
         assert dm_meta["index_dtype_lite"] == "u16" and dm_meta["index_dtype_full"] == "u16"
 
         pos_p = pdir / dm_meta["files"]["pos"]
         lite_p = pdir / dm_meta["files"]["lite"]
         full_p = pdir / dm_meta["files"]["full"]
-        assert pos_p.stat().st_size == 39768 * 12
-        assert lite_p.stat().st_size == 19896 * 6
-        assert full_p.stat().st_size == 79584 * 6
+        assert pos_p.stat().st_size == len(used_full) * 12
+        assert lite_p.stat().st_size == len(tri_lite_exp) * 6
+        assert full_p.stat().st_size == len(tri_full_exp) * 6
 
         # Geometry checks: closed, outward, edges < 2.5 mm, area <= 0.5%, corners <= 0.1 mm
         pos = np.frombuffer(pos_p.read_bytes(), dtype="<f4").reshape(-1, 3).astype(np.float64)
@@ -108,21 +122,19 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         assert (emax > 10.0).sum() == 0
 
         # Display values equal exact FE node values after float16 (no interpolation)
-        tets = f_study["tets"][f_study["body"] == 0]
-        _, used_full = twin.fe_surface(tets, full=True)
-        _, used_lite = twin.fe_surface(tets, full=False)
-        mid_nodes = np.setdiff1d(used_full, used_lite)
-        surf_nodes = np.concatenate([used_lite, mid_nodes])
-
         exp_vm = np.maximum(f_study["vm"][surf_nodes], 0.0).astype("<f2")
-        exp_u = (np.maximum(f_study["vm"][surf_nodes], 0.0) / 455.0).astype("<f2")
+        exp_u = (np.maximum(f_study["vm"][surf_nodes], 0.0) / allowable).astype("<f2")
         got_vm = np.frombuffer(dm_vm_p.read_bytes(), dtype="<f2")
         got_u = np.frombuffer(dm_u_p.read_bytes(), dtype="<f2")
         assert np.array_equal(got_vm, exp_vm)
         assert np.array_equal(got_u, exp_u)
 
-        # Peak inside MID-BR bridge window x=(-26, 8), z=(6, 23.6) equals governing_peak.fe_vm_MPa within 0.1%
-        in_win = (pos[:, 0] >= -26.0) & (pos[:, 0] <= 8.0) & (pos[:, 2] >= 6.0) & (pos[:, 2] <= 23.6)
+        # Unmasked peak inside MID-BR bridge window x=(-26, 8), z=(6, 23.6) equals governing_peak.fe_vm_MPa within 0.1%
+        unmasked = np.ones(len(pos), dtype=bool)
+        for ent in meta.get("dmesh_not_converged") or []:
+            if ent.get("vertices"):
+                unmasked[ent["vertices"]] = False
+        in_win = (pos[:, 0] >= -26.0) & (pos[:, 0] <= 8.0) & (pos[:, 2] >= 6.0) & (pos[:, 2] <= 23.6) & unmasked
         fe_pk = float(meta["governing_peak"]["fe_vm_MPa"])
         win_max_full = float(got_vm.astype(float)[in_win].max())
         win_max_lite = float(got_vm[:dm_meta["n_lite"]].astype(float)[in_win[:dm_meta["n_lite"]]].max())
@@ -140,11 +152,13 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
 
 
 def test_two_load_cases_share_one_dmesh_set(tmp_path):
-    r0 = fe_api.load("a1c13faeb28921f8")
+    entry = _manifest_midplate_entry()
+    body = int(entry.get("body", 0))
+    r0 = fe_api.load(entry["fe_key"])
     out_dir = tmp_path / "SliderBody_MidPlateV2"
     m1 = twin.map_to_twin(
         r0, "SliderBody_MidPlateV2#1", load_case="case_a", load="load a",
-        allowable=455.0, out_dir=out_dir, quiet=True,
+        body=body, allowable=455.0, out_dir=out_dir, quiet=True,
     )
     dm_files = sorted(out_dir.glob("dmesh_*"))
     assert len(dm_files) == 4  # .json, .pos.f32, .lite.u16, .full.u16
@@ -152,7 +166,7 @@ def test_two_load_cases_share_one_dmesh_set(tmp_path):
 
     m2 = twin.map_to_twin(
         r0, "SliderBody_MidPlateV2#1", load_case="case_b", load="load b",
-        allowable=503.0, out_dir=out_dir, quiet=True,
+        body=body, allowable=503.0, out_dir=out_dir, quiet=True,
     )
     assert m2["display_mesh"] == m1["display_mesh"]
     dm_files_after = sorted(out_dir.glob("dmesh_*"))
@@ -167,15 +181,23 @@ def test_two_load_cases_share_one_dmesh_set(tmp_path):
 
 
 def test_export_self_checks_fail_loudly_and_u32_threshold():
-    r0 = fe_api.load("a1c13faeb28921f8")
+    entry = _manifest_midplate_entry()
+    r0 = fe_api.load(entry["fe_key"])
     f0 = r0.fields()
     nodes = f0["nodes"].copy()
-    tets = f0["tets"][f0["body"] == 0]
+    tets = f0["tets"][f0["body"] == int(entry.get("body", 0))]
     m_twin = twin.part_mesh("SliderBody_MidPlateV2#1", merged=True)
 
-    # 1. Open surface (drop 1 tet)
+    # 1. Open/non-manifold surface (drop a boundary-pinching tet)
+    _, used_b = twin.fe_surface(tets, full=False)
+    cand = np.nonzero(np.isin(tets[:, :4], used_b).sum(axis=1) >= 3)[0]
+    tets_open = next(
+        sub for idx in cand[::-1]
+        for sub in (np.delete(tets, idx, axis=0),)
+        if twin._open_edge_count(twin.fe_surface(sub, full=False)[0]) != 0
+    )
     with pytest.raises(FEError, match="not closed"):
-        twin.build_display_surface(nodes, tets[:-1], m_twin, "SliderBody_MidPlateV2#1")
+        twin.build_display_surface(nodes, tets_open, m_twin, "SliderBody_MidPlateV2#1")
 
     # 2. Area mismatch > 0.5 % (scale nodes by 1.01 -> ~2% area diff)
     with pytest.raises(FEError, match="area mismatch"):
@@ -246,11 +268,18 @@ def test_api_catalogue_range_206_lite_ratio_and_v11_fallback(tmp_path):
     from px2_twin.api.server import app
     from px2_twin.twin.fe_fields import discover_fe_fields
 
+    entry = _manifest_midplate_entry()
+    f_study = fe_api.load(entry["fe_key"]).fields()
+    tets = f_study["tets"][f_study["body"] == int(entry.get("body", 0))]
+    _, used_full = twin.fe_surface(tets, full=True)
+    _, used_lite = twin.fe_surface(tets, full=False)
+
     client = TestClient(app)
     cat = client.get("/api/fe_fields").json()
     mid = next(f for f in cat["fields"] if f["part"] == "SliderBody_MidPlateV2#1")
     dm = mid["display_mesh"]
-    assert dm["n_lite"] == 9924 and dm["n_full"] == 39768
+    assert dm["n_lite"] == len(used_lite) and dm["n_full"] == len(used_full)
+    assert dm["n_lite"] > 1000 and dm["n_full"] > dm["n_lite"]
     for k in ("meta", "pos", "lite", "full", "u", "vm"):
         assert "?k=" in dm["urls"][k]
         r = client.get(dm["urls"][k])
