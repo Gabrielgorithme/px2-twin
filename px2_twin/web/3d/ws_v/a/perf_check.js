@@ -283,6 +283,174 @@ export async function runPerfCheck() {
   // Draw-call split on still sample
   const drawSplit = measureDrawCallSplit(V, renderer);
 
+  // PERF-1 checks:
+  // 1. 60 sample steps with a part selected (drawers closed): 0 new materials, 0 looks.apply, 0 hidden-drawer DOM mutations
+  const snapTreeTags = () => [...document.querySelectorAll("#tree li[data-node]")].map((li) => {
+    const m = li.querySelector(".efmark");
+    return {
+      node: li.dataset.node,
+      exists: !!m,
+      cls: m?.className || "",
+      text: m?.textContent || "",
+      dataU: m?.dataset?.u || "",
+      bg: m?.style?.background || "",
+      color: m?.style?.color || "",
+      title: m?.title || "",
+    };
+  });
+  const setDrawer = (side, open) => {
+    const isOpen = document.body.classList.contains(`open-${side}`);
+    if (isOpen !== open) document.querySelector(`.drawer-btn[data-drawer="${side}"]`)?.click();
+  };
+
+  setDrawer("left", false);
+  setDrawer("right", false);
+  document.querySelector('#va-colour [data-colour="effort"]')?.click();
+  await wait(100);
+  const selNode = S.byNode["LeftCam#1"] ? "LeftCam#1" : S.parts[0].node;
+  V.select(selNode);
+  for (let k = 0; k < 5; k++) V.setSample(steps60[k]);
+  perf.watchDom(DOM_IDS);
+  perf.reset();
+  const mats0 = S.looks.materialsCreated;
+  for (const idx of steps60) V.setSample(idx);
+  const selRep = perf.report();
+  const selDom = perf.domCounts();
+  const selMatsCreated = S.looks.materialsCreated - mats0;
+  V.select(null);
+
+  const selected60Steps = {
+    selected: selNode,
+    new_materials: selMatsCreated,
+    looks_apply_calls: selRep.counts["looks.apply"] || 0,
+    hook_frame_per_step: +((selRep.counts["hook:frame"] || 0) / steps60.length).toFixed(3),
+    dom_mutations: {
+      "#tree": selDom["tree"] || 0,
+      "#effort-legend": selDom["effort-legend"] || 0,
+      "#effort-panel": selDom["effort-panel"] || 0,
+      "#ws-contour": +((selDom["ws-contour"] || 0) / steps60.length).toFixed(3),
+    },
+  };
+
+  // 2. Open Parts & Inspect drawers after hidden sweep -> parity with full repaint
+  setDrawer("left", false);
+  setDrawer("right", false);
+  V.select(selNode);
+  const sweepSamples = [steps60[5], steps60[12], steps60[20], steps60[25]];
+  for (const idx of sweepSamples) V.setSample(idx);
+  setDrawer("left", true);
+  setDrawer("right", true);
+  const gotTree = snapTreeTags();
+  const gotLegendHtml = document.getElementById("effort-legend")?.innerHTML || "";
+  const gotPanelHtml = document.getElementById("effort-panel")?.innerHTML || "";
+
+  S._legacyAppearance = true;
+  try {
+    V.refreshEffort();
+  } finally {
+    S._legacyAppearance = false;
+  }
+  const expTree = snapTreeTags();
+  const expLegendHtml = document.getElementById("effort-legend")?.innerHTML || "";
+  const expPanelHtml = document.getElementById("effort-panel")?.innerHTML || "";
+  const treeMismatches = [];
+  for (let k = 0; k < expTree.length; k++) {
+    const a = gotTree[k];
+    const b = expTree[k];
+    if (JSON.stringify(a) !== JSON.stringify(b)) treeMismatches.push({ got: a, exp: b });
+  }
+  setDrawer("left", false);
+  setDrawer("right", false);
+  V.select(null);
+
+  // 3. Input burst coalescing (#tl-slider input + #ws-strip pointermove -> 1 setU/hook per animation frame)
+  const nextRaf = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  V.setSample(steps60[0]);
+  await nextRaf();
+  perf.reset();
+  const sl = document.getElementById("tl-slider");
+  if (sl) {
+    for (let k = 1; k <= 20; k++) {
+      sl.value = String((0.1 + 0.02 * k).toFixed(4));
+      sl.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  }
+  await nextRaf();
+  const sliderRep = perf.report();
+  const sliderHooks = sliderRep.counts["hook:frame"] || 0;
+  const sliderUOk = Math.abs(S.u - 0.5) < 1e-4;
+
+  let stripHooks = 1;
+  const strip = document.getElementById("ws-strip");
+  const hadShotOpen = document.body.classList.contains("shot-open");
+  if (strip && window.PX2WS?.plots?.strip?.[0]?.plot) {
+    if (!hadShotOpen) document.body.classList.add("shot-open");
+    const sr = strip.getBoundingClientRect();
+    const pad = window.PX2WS.plots.strip[0].plot.o.pad;
+    if (sr.width > pad.l + pad.r + 10) {
+      perf.reset();
+      const xStart = sr.left + pad.l + 2;
+      const xSpan = sr.width - pad.l - pad.r - 4;
+      strip.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: xStart, clientY: sr.top + 5, pointerId: 1 }));
+      for (let k = 1; k <= 15; k++) {
+        strip.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: xStart + (xSpan * k) / 20, clientY: sr.top + 5, pointerId: 1 }));
+      }
+      strip.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, clientX: xStart + 0.75 * xSpan, clientY: sr.top + 5, pointerId: 1 }));
+      await nextRaf();
+      stripHooks = perf.report().counts["hook:frame"] || 0;
+    }
+    if (!hadShotOpen) document.body.classList.remove("shot-open");
+  }
+
+  // 4. Same-run paired benchmark for targeted stages (refreshEffort, drawers closed, effort mode)
+  for (const idx of steps60) V.setSample(idx);
+  const bRounds = [];
+  const aRounds = [];
+  const benchOne = (legacy) => {
+    S._legacyAppearance = legacy;
+    for (let k = 0; k < 5; k++) V.setSample(steps60[k]);
+    perf.reset();
+    for (const idx of steps60) V.setSample(idx);
+    const rep = perf.report();
+    return (rep.stages["setU.refreshEffort"]?.total_ms || 0) / steps60.length;
+  };
+  try {
+    for (let r = 0; r < 3; r++) {
+      bRounds.push(benchOne(true));
+      aRounds.push(benchOne(false));
+    }
+  } finally {
+    S._legacyAppearance = false;
+  }
+  const medOf = (arr) => [...arr].sort((x, y) => x - y)[Math.floor(arr.length / 2)];
+  const bMed = +medOf(bRounds).toFixed(3);
+  const aMed = +medOf(aRounds).toFixed(3);
+  const pairedPct = bMed > 0 ? +(((bMed - aMed) / bMed) * 100).toFixed(1) : 0;
+
+  const perf1Checks = {
+    selected_60_steps: selected60Steps,
+    drawer_open_tree_parity: {
+      checked: expTree.length,
+      mismatches: treeMismatches.slice(0, 10),
+    },
+    drawer_open_right_parity: {
+      legend_match: gotLegendHtml === expLegendHtml,
+      panel_match: gotPanelHtml === expPanelHtml,
+    },
+    input_burst_coalescing: {
+      slider_hooks: sliderHooks,
+      slider_u_ok: sliderUOk,
+      strip_hooks: stripHooks,
+    },
+    paired_targeted: {
+      rounds: 3,
+      steps: steps60.length,
+      before_refresh_effort_ms: bMed,
+      after_refresh_effort_ms: aMed,
+      reduction_pct: pairedPct,
+    },
+  };
+
   const consoleErrors = S.consoleErrors.slice(err0);
   return {
     build: S.run?.build?.build || "p2_pick",
@@ -302,6 +470,7 @@ export async function runPerfCheck() {
       orbit: scenOrbit,
     },
     draw_call_split: drawSplit,
+    perf1_checks: perf1Checks,
     console_errors: consoleErrors,
     pass: !!(
       feActive &&
@@ -312,7 +481,20 @@ export async function runPerfCheck() {
       scenA.renderer_info.calls > 0 &&
       scenB.renderer_info.calls > 0 &&
       scenC.renderer_info.calls > 0 &&
-      scenOrbit.renderer_info.calls > 0
+      scenOrbit.renderer_info.calls > 0 &&
+      selMatsCreated === 0 &&
+      selected60Steps.looks_apply_calls === 0 &&
+      selected60Steps.hook_frame_per_step === 1 &&
+      selected60Steps.dom_mutations["#tree"] === 0 &&
+      selected60Steps.dom_mutations["#effort-legend"] === 0 &&
+      selected60Steps.dom_mutations["#effort-panel"] === 0 &&
+      selected60Steps.dom_mutations["#ws-contour"] <= 3 &&
+      treeMismatches.length === 0 &&
+      gotLegendHtml === expLegendHtml &&
+      gotPanelHtml === expPanelHtml &&
+      sliderHooks === 1 &&
+      sliderUOk &&
+      stripHooks === 1
     ) && consoleErrors.length === 0,
   };
 }
