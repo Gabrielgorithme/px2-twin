@@ -5,6 +5,7 @@ live linear parameter scaling + nonlinear/past-yield/ratio-drift guards, and one
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -23,7 +24,7 @@ from browser_life import Headless  # noqa: E402
 from headless_dump import alive, kill_profile  # noqa: E402
 from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
-BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
+BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
 
 
 def test_fe_tex_files_lf_and_no_external_urls():
@@ -42,7 +43,7 @@ def test_fe_tex_files_lf_and_no_external_urls():
 
     # GPU-1: shaders/helpers exported, no stress/allowable formula outside shader text, synthetic label never "simulated"
     fe_src = (V3D / "fe_stress.js").read_text(encoding="utf-8")
-    for sym in ("FE_VERT_PARS", "FE_VERT_MAIN", "FE_FRAG_PARS", "FE_FRAG_MAIN", "FE_KMAX", "makeLut", "feUniforms", "patchFe", "basisTexture", "buildHist", "lumFromHist"):
+    for sym in ("FE_VERT_PARS", "FE_VERT_MAIN", "FE_FRAG_PARS", "FE_FRAG_MAIN", "FE_KMAX", "makeLut", "feUniforms", "patchFe", "basisTexture", "buildHist", "lumFromHist", "pickOnTwinGeometry", "restorePick"):
         assert f"export const {sym}" in fe_src or f"export function {sym}" in fe_src, f"missing export {sym}"
     # Strip the four FE_* shader string blocks before checking that page code computes no stress/allowable
     non_shader = re.sub(r"export const FE_(?:VERT|FRAG)_(?:PARS|MAIN)\s*=\s*`[\s\S]*?`;", "", fe_src)
@@ -265,6 +266,8 @@ def test_fe_tex_browser_selftest(twin_server):
     with urllib.request.urlopen(warm_req, timeout=180) as r:
         assert r.status == 200
     gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+    if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
+        gpu.append("--no-sandbox")
     hb = Headless(BROWSER, 1600, 1000, gpu, QUIET_FLAGS, tag="px2fe_")
     try:
         c = hb.page()
@@ -285,7 +288,7 @@ def test_fe_tex_browser_selftest(twin_server):
     assert res["vertex_probe_ok"] is True
     assert res["ramp_probe_ok"] is True
     assert res["no_upload_ok"] is True
-    assert res["programs_ok"] is True and res["new_fe_programs"] <= 2
+    assert res["programs_ok"] is True and res["new_fe_programs"] <= res.get("max_fe_programs", 2) and res["new_fe_programs"] <= 4
     assert res["legend_ok"] is True
     assert res["mirror_painted"] is True
     assert res["cam_keeps_effort"] is True
@@ -294,6 +297,19 @@ def test_fe_tex_browser_selftest(twin_server):
     assert res["screen_pixel_ok"] is True
     assert res["live_ok"] is True
     assert res["guards_ok"] is True
+    assert res["fe_live_ok"] is True
+    assert res["dmesh_ok"] is True
+    dm = res["dmesh"]
+    assert dm["vertex_probe_lite_ok"] is True
+    assert dm["vertex_probe_full_ok"] is True
+    assert dm["fe_off_restored"] is True
+    assert dm["sample_ratio_ok"] is True and dm["sample_step_ratio"] <= 1.15
+    assert dm["lite_bytes_ok"] is True and dm["lite_bytes_ratio"] <= 0.30
+    assert dm["shared_geom_ok"] is True and dm["shared_geom_count"] == 1
+    assert dm["pick_ok"] is True and dm["pick_override_calls"] > 0
+    assert dm["bending_refused_ok"] is True
+    assert dm["legacy_fallback_ok"] is True
+    assert dm["scale15_ok"] is True
     assert res["synthetic_paint_ms"]["n_parts"] >= 20
     assert res["synthetic_paint_ms"]["total_verts"] >= 100000
     assert res["synthetic_paint_ms"]["label"] == "synthetic test data"

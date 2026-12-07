@@ -36,6 +36,8 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "allow_cad_mismatch": true,
+   "display_mesh": false,
+   "display_mesh_note": "Symmetric half-model (sym_y -0.05) on pre-CAD-A3 px2_2026-12-04/px2.glb; uses v1.1 twin-vertex field.",
    "cad_mismatch_note": "px2_2026-12-04/px2.glb Tensioner#1 predates TENS-ROOT2/CAD-A3 (wing R9.45 around leg L and closed S-root); central plate aligns (median 0.073 mm) while wings differ (max 8.35 mm).",
    "fe_key": "8ce0ce4f3f2ee819",
    "body": 0,
@@ -59,6 +61,8 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "allow_cad_mismatch": true,
+   "display_mesh": false,
+   "display_mesh_note": "Symmetric half-model (sym_y -0.05) on pre-CAD-A3 px2_2026-12-04/px2.glb; uses v1.1 twin-vertex field.",
    "cad_mismatch_note": "px2_2026-12-04/px2.glb Tensioner#1 predates TENS-ROOT2/CAD-A3 (wing R9.45 around leg L and closed S-root); central plate aligns (median 0.073 mm) while wings differ (max 8.35 mm).",
    "fe_key": "e1b4d0d0de9915da",
    "body": 0,
@@ -82,6 +86,8 @@
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "allow_cad_mismatch": true,
+   "display_mesh": false,
+   "display_mesh_note": "Symmetric half-model (sym_y -0.05) on pre-CAD-A3 px2_2026-12-04/px2.glb; uses v1.1 twin-vertex field.",
    "cad_mismatch_note": "px2_2026-12-04/px2.glb Tensioner#1 predates TENS-ROOT2/CAD-A3 (wing R9.45 around leg L and closed S-root); central plate aligns (median 0.073 mm) while wings differ (max 8.35 mm).",
    "fe_key": "727a516f032a305c",
    "body": 0,
@@ -102,6 +108,8 @@
   },
   {
    "part": "LimbClamp#1",
+   "display_mesh": false,
+   "display_mesh_note": "LimbClamp FE body 0 uses LimbClamp.step (with Ø3.0 TIP-PIN cross-pin hole) fused with LimbClampSpacer (+3.59 % area vs px2_2026-12-04/px2.glb); uses v1.1 twin-vertex field until twin migrates to 2026-12-07_p2 GLB.",
    "mirror_parts": [
     "MirrorLimbClamp#1",
     {

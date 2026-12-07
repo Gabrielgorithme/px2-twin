@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { effortBands, effortColour, OVER_LIMIT, setEffortBands } from "../../effort.js";
 import {
+  basisTexture,
   expandScales,
   FE_FRAG_MAIN,
   FE_FRAG_PARS,
@@ -16,7 +17,11 @@ import {
   feUniforms,
   lumFromHist,
   NOT_CONVERGED_COLOUR,
+  patchFe,
+  pickOnTwinGeometry,
+  restorePick,
 } from "../../fe_stress.js";
+import { isSoftwareRenderer } from "../../polish.js";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -279,6 +284,111 @@ function findPeakTriangle(geom, iPeak) {
   return best;
 }
 
+// 15-part scale test (moved from docs/fe/twin_gpu/fe_live_reference.js)
+export async function scaleTest15(THREE_ref, renderer, opts = {}) {
+  const NP = opts.np ?? 15, SEG = opts.seg ?? 199, NCASE = opts.cases ?? 3, W = opts.width ?? 1920, H = opts.height ?? 1080;
+  const SAMPLES = opts.samples ?? 4;
+  const gl = renderer.getContext(), out = {}, trash = [];
+  const med = (a) => { const s = [...a].sort((x, y) => x - y); return +s[Math.floor(s.length / 2)].toFixed(2); };
+  const p95 = (a) => { const s = [...a].sort((x, y) => x - y); return +s[Math.floor(s.length * 0.95)].toFixed(2); };
+  const spy = { bufferData: 0, bufferSubData: 0, texImage2D: 0, texSubImage2D: 0, texStorage2D: 0, compileShader: 0, bytes: 0 }, orig = {};
+  for (const k of Object.keys(spy)) if (typeof gl[k] === "function") {
+    orig[k] = gl[k];
+    gl[k] = function (...a) { spy[k]++; if (k === "bufferData" && a[1] && a[1].byteLength) spy.bytes += a[1].byteLength; return orig[k].apply(this, a); };
+  }
+  const reset = () => { for (const k of Object.keys(spy)) spy[k] = 0; };
+  const keepTM = renderer.toneMapping;
+  try {
+    const scene = new THREE_ref.Scene();
+    scene.add(new THREE_ref.HemisphereLight(0xffffff, 0x444444, 2));
+    const parts = [];
+    for (let p = 0; p < NP; p++) {
+      const g0 = new THREE_ref.PlaneGeometry(60, 60, SEG, SEG), n = g0.attributes.position.count;
+      const g = new THREE_ref.BufferGeometry();
+      g.setAttribute("position", g0.attributes.position);
+      g.setIndex(new THREE_ref.BufferAttribute(new Uint16Array(g0.index.array), 1));
+      g0.dispose();
+      const cases = [];
+      for (let c = 0; c < NCASE; c++) cases.push(new THREE_ref.BufferAttribute(new Float32Array(n).fill((c + 1) * 0.3), 1));
+      g.setAttribute("feU", cases[0]);
+      g.setAttribute("feFlag", new THREE_ref.BufferAttribute(new Uint8Array(n), 1));
+      let material, setScale;
+      if (opts.makeMaterial) ({ material, setScale } = opts.makeMaterial(NCASE, p, n));
+      else {
+        const U = { uFeScale: { value: 1 } };
+        material = new THREE_ref.MeshLambertMaterial({ side: THREE_ref.DoubleSide, flatShading: true });
+        material.onBeforeCompile = (sh) => {
+          sh.uniforms.uFeScale = U.uFeScale;
+          sh.vertexShader = sh.vertexShader
+            .replace("#include <common>", "#include <common>\nattribute float feU; attribute float feFlag; uniform float uFeScale; varying float vFeU;")
+            .replace("#include <begin_vertex>", "#include <begin_vertex>\nvFeU = feU * uFeScale + feFlag;");
+          sh.fragmentShader = sh.fragmentShader
+            .replace("#include <common>", "#include <common>\nvarying float vFeU;")
+            .replace("#include <opaque_fragment>", "gl_FragColor = vec4(vFeU, 0.0, 0.0, 1.0);");
+        };
+        material.customProgramCacheKey = () => "px2-scale-test-15";
+        setScale = (s) => { U.uFeScale.value = s; };
+      }
+      const mesh = new THREE_ref.Mesh(g, material);
+      mesh.frustumCulled = false;
+      mesh.position.set((p % 5) * 64 - 128, (Math.floor(p / 5) % 3) * 64 - 64, -Math.floor(p / 15) * 5);
+      mesh.updateMatrixWorld();
+      scene.add(mesh);
+      parts.push({ mesh, g, cases, n, setScale });
+      trash.push(g, material);
+    }
+    const cam = new THREE_ref.PerspectiveCamera(35, W / H, 1, 5000);
+    cam.position.set(0, -200, 330); cam.up.set(0, 0, 1); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+    const rt = new THREE_ref.WebGLRenderTarget(W, H, SAMPLES > 0 ? { samples: SAMPLES } : {});
+    trash.push(rt);
+    const px = new Uint8Array(4);
+    renderer.toneMapping = THREE_ref.NoToneMapping;
+    const cx = Math.floor(W / 2), cy = Math.floor(H / 2);
+    const frame = () => { renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.readRenderTargetPixels(rt, cx, cy, 1, 1, px); return px[0]; };
+    const useCase = (c) => { for (const p of parts) p.g.setAttribute("feU", p.cases[c]); };
+
+    reset(); for (let i = 0; i < 5; i++) frame();
+    out.first_frames = { ...spy };
+    reset(); for (let c = 1; c < NCASE; c++) { useCase(c); frame(); }
+    out.first_visit_other_cases = { ...spy };
+    const seen = [];
+    for (let c = 0; c < NCASE; c++) { useCase(c); seen.push(frame()); }
+    useCase(0); for (const p of parts) p.setScale(2); seen.push(frame());
+    out.red_at_centre_cases_then_scale2 = seen;
+    reset(); const t = [];
+    for (let i = 0; i < 300; i++) {
+      const s = 0.5 + (i % 40) / 40, t0 = performance.now();
+      if (i % 10 === 0) useCase((i / 10) % NCASE);
+      for (const p of parts) p.setScale(s);
+      frame(); t.push(performance.now() - t0);
+    }
+    out.steady_300_frames = { ...spy, triangles: renderer.info.render.triangles, draw_calls: renderer.info.render.calls, frame_ms_median: med(t), frame_ms_p95: p95(t) };
+    renderer.setRenderTarget(null);
+
+    const coarseGeo = new THREE_ref.PlaneGeometry(60, 60, 36, 35); trash.push(coarseGeo);
+    const rc = new THREE_ref.Raycaster(), meshes = parts.map((p) => p.mesh), tf = [], to = [];
+    const rays = Array.from({ length: 12 }, (_, i) => new THREE_ref.Vector2((i % 4) / 4 - 0.4, Math.floor(i / 4) / 4 - 0.3));
+    const hitsFine = rays.map((v) => { rc.setFromCamera(v, cam); const t0 = performance.now(); const h = rc.intersectObjects(meshes, false); tf.push(performance.now() - t0); return h[0]?.point; });
+    for (const p of parts) pickOnTwinGeometry(THREE_ref, p.mesh, coarseGeo);
+    const hitsOver = rays.map((v) => { rc.setFromCamera(v, cam); const t0 = performance.now(); const h = rc.intersectObjects(meshes, false); to.push(performance.now() - t0); return h[0]?.point; });
+    let worst = 0, both = 0;
+    hitsFine.forEach((a, i) => { const b = hitsOver[i]; if (a && b) { both++; worst = Math.max(worst, a.distanceTo(b)); } else if (a || b) worst = Infinity; });
+    for (const p of parts) restorePick(p.mesh);
+    out.pick = { fine_ms: med(tf), override_ms: med(to), rays_hitting: both, largest_hit_point_difference_mm: +worst.toFixed(6),
+      geometry_untouched: parts.every((p) => p.mesh.geometry === p.g), restored: parts.every((p) => !Object.prototype.hasOwnProperty.call(p.mesh, "raycast")) };
+    out.gpu_bytes = { positions: NP * parts[0].n * 12, index_u16: NP * SEG * SEG * 6 * 2, values: NP * NCASE * parts[0].n * 4, flags: NP * parts[0].n };
+    out.pass = out.steady_300_frames.bufferData === 0 && out.steady_300_frames.bufferSubData === 0 && out.steady_300_frames.texImage2D === 0
+      && out.steady_300_frames.compileShader === 0 && seen[0] !== seen[1] && seen[1] !== seen[2] && seen[3] === seen[1]
+      && out.pick.largest_hit_point_difference_mm < 1e-3 && out.pick.geometry_untouched && out.pick.restored;
+  } finally {
+    renderer.setRenderTarget(null);
+    renderer.toneMapping = keepTM;
+    for (const k of Object.keys(orig)) gl[k] = orig[k];
+    for (const d of trash) d.dispose?.();
+  }
+  return out;
+}
+
 export async function runFeCheck() {
   for (let k = 0; k < 3600 && !(window.PX2V?.ready && document.body.dataset.wsReady === "1") && !window.PX2V?.error; k++) {
     await wait(50);
@@ -323,6 +433,7 @@ export async function runFeCheck() {
       S.feStressOn &&
       fe.scales &&
       fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe" &&
+      fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" &&
       fe.feParts?.length > 0 &&
       fe.feParts.every((p) => fe.state[p.node]?.kind === "fe")
     ) {
@@ -347,6 +458,8 @@ export async function runFeCheck() {
   const camPart = S.byNode["LeftCam#1"];
   const stMid = fe.state["SliderBody_MidPlateV2#1"];
   const fdMid = fe.data.get(stMid?.id);
+  const twinGeomMid = fe.twinGeoms.get("SliderBody_MidPlateV2#1") || midPart.mesh.geometry;
+  const twinVertsMid = twinGeomMid.attributes.position.count;
 
   const verU0 = fdMid.attrU.version;
   const verFlag0 = fdMid.attrFlag.version;
@@ -358,18 +471,24 @@ export async function runFeCheck() {
     res.uploads_on.bufferSubData <= res.uploads_off.bufferSubData &&
     res.uploads_on.texImage2D <= res.uploads_off.texImage2D &&
     verU1 === verU0 && verFlag1 === verFlag0;
-  res.programs_ok = res.new_fe_programs <= 2;
+  const feShadingModes = new Set(Object.values(fe.state).filter((x) => x.kind === "fe").map((x) => !!x.usingDmesh)).size || 1;
+  res.fe_shading_modes = feShadingModes;
+  res.max_fe_programs = 2 * feShadingModes;
+  res.programs_ok = res.new_fe_programs <= res.max_fe_programs;
 
   // 3. Vertex probe at 3 scales (1.0 baked, live draw sample, and 2.5) + legend check
   const posAttr = midPart.mesh.geometry.attributes.position;
-  const pkB = fdMid.meta.governing_peak.twin_at_B;
+  const pkB = stMid.usingDmesh ? fdMid.meta.governing_peak.fe_at_B : fdMid.meta.governing_peak.twin_at_B;
+  const expPeakU = stMid.usingDmesh
+    ? fdMid.meta.governing_peak.fe_vm_MPa / fdMid.meta.allowable_MPa
+    : fdMid.meta.governing_peak.twin_u;
   let iPeak = 0;
   let bestD = Infinity;
   for (let v = 0; v < posAttr.count; v++) {
     const d = Math.hypot(posAttr.getX(v) - pkB[0], posAttr.getY(v) - pkB[1], posAttr.getZ(v) - pkB[2]);
     if (d < bestD) { bestD = d; iPeak = v; }
   }
-  res.baked_peak_vertex = { index: iPeak, dist_mm: +bestD.toFixed(4), stored_u: +fdMid.u[iPeak].toFixed(4), meta_twin_u: fdMid.meta.governing_peak.twin_u };
+  res.baked_peak_vertex = { index: iPeak, dist_mm: +bestD.toFixed(4), stored_u: +fdMid.u[iPeak].toFixed(4), expected_u: +expPeakU.toFixed(4), meta_twin_u: fdMid.meta.governing_peak.twin_u };
 
   function checkVertexScale(targetScale) {
     const U = midPart.mesh.material.userData.fe;
@@ -446,7 +565,7 @@ export async function runFeCheck() {
   res.vertex_probe = { baked: vpBaked, live: vpLive, scale_2_5: vp25 };
   res.vertex_probe_ok =
     [vpBaked, vpLive, vp25].every((x) => x.points_drawn === x.n_verts && x.max_abs_err < 1e-4) &&
-    Math.abs(fdMid.u[iPeak] - fdMid.meta.governing_peak.twin_u) < 2e-3;
+    Math.abs(fdMid.u[iPeak] - expPeakU) < 2e-3;
   res.live = {
     sample_idx: V.sampleIndex(),
     scale: scLive.scale,
@@ -568,9 +687,9 @@ export async function runFeCheck() {
     const pAimWorld = pAim.applyMatrix4(midPart.mesh.matrixWorld);
     const nWorld = tri.normal.clone().transformDirection(midPart.mesh.matrixWorld).normalize();
     if (Math.abs(nWorld.z) > 0.9) V.camera.up.set(1, 0, 0);
-    V.camera.position.copy(pAimWorld).addScaledVector(nWorld, 25);
+    V.camera.position.copy(pAimWorld).addScaledVector(nWorld, stMid.usingDmesh ? 2.0 : 25);
     V.controls.target.copy(pAimWorld);
-    V.camera.near = 0.5;
+    V.camera.near = stMid.usingDmesh ? 0.1 : 0.5;
     V.camera.far = 200;
     V.camera.updateProjectionMatrix();
     V.controls.update();
@@ -806,6 +925,335 @@ export async function runFeCheck() {
     feLive.fallback_ok === true &&
     feLive.speedup_ok === true;
 
+  // 8. FE-DMESH: both detail levels, FE-off twin restore, outlines unchanged, <=1.15x sample step,
+  // <=30% lite bytes, shared geometry across load cases, click picking, bending-part refusal,
+  // v1.1 fallback without display_mesh, and scaleTest15 with real FE materials (12 single + 3 multi).
+  const dmesh = {};
+  const origSummary8 = JSON.parse(JSON.stringify(fe.byId[stMid.id]));
+  const detail0 = fe.detailLevel(renderer);
+  dmesh.auto_detail_level = detail0;
+  dmesh.is_software_renderer = isSoftwareRenderer(renderer);
+  dmesh.lite_verts = midPart.mesh.geometry.attributes.position.count;
+  dmesh.lite_tris = midPart.mesh.geometry.index ? midPart.mesh.geometry.index.count / 3 : 0;
+  dmesh.outlines_twin_verts = midPart.edges?.geometry?.attributes?.position?.count ?? null;
+  dmesh.vertex_probe_lite_ok = res.vertex_probe_ok === true && stMid.usingDmesh === true && dmesh.lite_verts === origSummary8.display_mesh.n_lite;
+
+  // 8a. Full detail vertex probe + outlines unchanged
+  fe.setDetailLevel("full");
+  V.refreshEffort();
+  for (let k = 0; k < 200; k++) {
+    await wait(50);
+    if (fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe" && fe.state["SliderBody_MidPlateV2#1"]?.detailLevel === "full") break;
+  }
+  await wait(40);
+  const stFull = fe.state["SliderBody_MidPlateV2#1"];
+  const fdFull = fe.data.get(stFull?.id);
+  dmesh.full_verts = midPart.mesh.geometry.attributes.position.count;
+  dmesh.full_tris = midPart.mesh.geometry.index ? midPart.mesh.geometry.index.count / 3 : 0;
+  const vpFull = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
+  let errFull = 0;
+  const scFull = midPart.mesh.material.userData.fe.uFeScale.value;
+  for (let v = 0; v < fdFull.u.length; v++) errFull = Math.max(errFull, Math.abs(vpFull.u[v] - fdFull.u[v] * scFull));
+  dmesh.full_probe = { points_drawn: vpFull.drawn, n_verts: fdFull.u.length, max_abs_err: +errFull.toExponential(3) };
+  dmesh.vertex_probe_full_ok =
+    stFull?.usingDmesh === true &&
+    dmesh.full_verts === origSummary8.display_mesh.n_full &&
+    vpFull.drawn === fdFull.u.length &&
+    errFull < 1e-4 &&
+    midPart.edges?.geometry?.attributes?.position?.count === twinVertsMid;
+
+  // Return to auto (lite on SwiftShader)
+  fe.setDetailLevel(null);
+  V.refreshEffort();
+  for (let k = 0; k < 100 && fe.state["SliderBody_MidPlateV2#1"]?.detailLevel !== detail0; k++) await wait(25);
+  await wait(40);
+
+  // 8b. FE off restores twin geometry and removes pick override
+  document.querySelector('#va-colour [data-colour="effort"]')?.click();
+  await wait(80);
+  dmesh.fe_off_verts = midPart.mesh.geometry.attributes.position.count;
+  dmesh.fe_off_restored =
+    midPart.mesh.geometry === twinGeomMid &&
+    dmesh.fe_off_verts === twinVertsMid &&
+    !Object.prototype.hasOwnProperty.call(midPart.mesh, "raycast");
+
+  // 8c. Same-run sample-step ratio: interleaved 2x15 steps with FE off vs FE on (display mesh)
+  document.querySelector('#va-colour [data-colour="fe"]')?.click();
+  for (let k = 0; k < 100 && fe.state["SliderBody_MidPlateV2#1"]?.kind !== "fe"; k++) await wait(25);
+  await wait(50);
+  const keepStepW = renderer.domElement.clientWidth || 1600;
+  const keepStepH = renderer.domElement.clientHeight || 1000;
+  const measureSteps = (nSteps, warmSteps) => {
+    const gl = renderer.getContext();
+    const px = new Uint8Array(4);
+    const nS = S.payload.samples.length;
+    const arr = [];
+    for (let i = 0; i < nSteps + warmSteps; i++) {
+      const idx = (i * 4) % nS;
+      const t0 = performance.now();
+      V.setSample(idx);
+      S.looks.syncOutlines(S.parts);
+      renderer.render(S.looks.scene, V.camera);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      if (i >= warmSteps) arr.push(performance.now() - t0);
+    }
+    return arr;
+  };
+  const offTimes = [], onTimes = [];
+  renderer.setSize(320, 200, false);
+  try {
+    for (let round = 0; round < 2; round++) {
+      document.querySelector('#va-colour [data-colour="effort"]')?.click();
+      await wait(50);
+      offTimes.push(...measureSteps(15, 3));
+      document.querySelector('#va-colour [data-colour="fe"]')?.click();
+      for (let k = 0; k < 100 && fe.state["SliderBody_MidPlateV2#1"]?.kind !== "fe"; k++) await wait(25);
+      await wait(50);
+      onTimes.push(...measureSteps(15, 3));
+    }
+  } finally {
+    renderer.setSize(keepStepW, keepStepH, false);
+  }
+  offTimes.sort((a, b) => a - b);
+  onTimes.sort((a, b) => a - b);
+  const stepOffMed = offTimes[Math.floor(offTimes.length / 2)];
+  const stepOnMed = onTimes[Math.floor(onTimes.length / 2)];
+  const stepRatio = stepOnMed / Math.max(0.01, stepOffMed);
+  dmesh.sample_step_off_ms = +stepOffMed.toFixed(2);
+  dmesh.sample_step_on_ms = +stepOnMed.toFixed(2);
+  dmesh.sample_step_ratio = +stepRatio.toFixed(3);
+  dmesh.sample_ratio_ok = stepRatio <= 1.15;
+
+  // 8d. lite downloaded bytes <= 30% of full downloaded bytes
+  const tmpBytesFe = new FEStressView();
+  let dlMode = null;
+  const dlBytes = { lite: 0, full: 0 };
+  const dlStatuses = { lite: [], full: [] };
+  window.fetch = async (input, init) => {
+    const resp = await origFetch(input, init);
+    const url = typeof input === "string" ? input : input?.url || "";
+    if (dlMode && url.includes("/api/fe_fields/")) {
+      const buf = await resp.clone().arrayBuffer();
+      dlBytes[dlMode] += buf.byteLength;
+      dlStatuses[dlMode].push(resp.status);
+    }
+    return resp;
+  };
+  try {
+    dlMode = "lite";
+    await tmpBytesFe.ensureFieldData(origSummary8, { level: "lite", priority: true });
+    tmpBytesFe.dmeshGeoms.clear();
+    tmpBytesFe._dmeshData.clear();
+    tmpBytesFe.data.clear();
+    dlMode = "full";
+    await tmpBytesFe.ensureFieldData(origSummary8, { level: "full", priority: true });
+  } finally {
+    window.fetch = origFetch;
+    for (const gRec of tmpBytesFe.dmeshGeoms.values()) gRec.geometry.dispose();
+  }
+  dmesh.lite_bytes = dlBytes.lite;
+  dmesh.full_bytes = dlBytes.full;
+  dmesh.lite_bytes_ratio = +(dlBytes.lite / Math.max(1, dlBytes.full)).toFixed(4);
+  dmesh.lite_statuses = dlStatuses.lite;
+  dmesh.lite_bytes_ok = dmesh.lite_bytes_ratio <= 0.30 && dlStatuses.lite.includes(206);
+
+  // 8e. Two load cases of one part share one BufferGeometry in the page
+  const case2Sum = JSON.parse(JSON.stringify(origSummary8));
+  case2Sum.id = "SliderBody_MidPlateV2/dmesh_case2";
+  case2Sum.case_id = "dmesh_case2";
+  case2Sum.load_case = "dmesh_case2";
+  case2Sum.case_group = "shot_peak";
+  const lvlNow = fe.detailLevel(renderer);
+  const rec1 = fe.data.get(origSummary8.id);
+  fe.byPart["SliderBody_MidPlateV2#1"].push(case2Sum);
+  fe.byId[case2Sum.id] = case2Sum;
+  try {
+    await fe.ensureFieldData(case2Sum, { level: lvlNow, priority: true });
+    V.setFeCase(origSummary8.case_id);
+    V.refreshEffort();
+    await wait(30);
+    const g1 = midPart.mesh.geometry;
+    const attrU1 = g1.attributes.feU;
+    V.setFeCase(case2Sum.case_id);
+    V.refreshEffort();
+    await wait(30);
+    const g2 = midPart.mesh.geometry;
+    const attrU2 = g2.attributes.feU;
+    const distinctCount = new Set([g1, g2]).size;
+    dmesh.shared_geom_count = distinctCount;
+    dmesh.shared_geom_ok = distinctCount === 1 && g1 === rec1.dmeshGeom && attrU1 !== attrU2;
+  } finally {
+    V.setFeCase("auto");
+    const list = fe.byPart["SliderBody_MidPlateV2#1"];
+    const idx2 = list.findIndex((x) => x.id === case2Sum.id);
+    if (idx2 >= 0) list.splice(idx2, 1);
+    delete fe.byId[case2Sum.id];
+    fe.data.delete(case2Sum.id);
+    fe._dmeshData.delete(`${case2Sum.id}|${lvlNow}`);
+    V.refreshEffort();
+    await wait(30);
+  }
+
+  // 8f. Click picking on display mesh hits same part as FE off, and pick override runs
+  const keepSel8 = S.selected;
+  const keepCtrl8 = V.controls.enabled;
+  V.controls.enabled = false;
+  try {
+    const posT = twinGeomMid.attributes.position;
+    const rc8 = new THREE.Raycaster();
+    const visMeshes = S.parts.filter((p) => p.mesh.visible).map((p) => p.mesh);
+    let clickClient = null;
+    const rect8 = renderer.domElement.getBoundingClientRect();
+    midPart.mesh.updateMatrixWorld(true);
+    const wp = new THREE.Vector3();
+    for (let v = 0; v < posT.count; v += Math.max(1, Math.floor(posT.count / 120))) {
+      wp.fromBufferAttribute(posT, v).applyMatrix4(midPart.mesh.matrixWorld);
+      const ndc = wp.clone().project(V.camera);
+      if (ndc.x < -0.95 || ndc.x > 0.95 || ndc.y < -0.95 || ndc.y > 0.95 || ndc.z < -1 || ndc.z > 1) continue;
+      rc8.setFromCamera(new THREE.Vector2(ndc.x, ndc.y), V.camera);
+      const hits = rc8.intersectObjects(visMeshes, false);
+      if (hits.length && hits[0].object === midPart.mesh) {
+        clickClient = [rect8.left + (ndc.x * 0.5 + 0.5) * rect8.width, rect8.top + (-ndc.y * 0.5 + 0.5) * rect8.height];
+        break;
+      }
+    }
+    if (!clickClient) throw new Error("No visible unoccluded pixel found on SliderBody_MidPlateV2#1");
+    const sendClick = ([cx, cy]) => {
+      const pe = (type, b) => new PointerEvent(type, {
+        bubbles: true, cancelable: true, clientX: cx, clientY: cy,
+        pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0, buttons: b,
+      });
+      renderer.domElement.dispatchEvent(pe("pointerdown", 1));
+      renderer.domElement.dispatchEvent(pe("pointerup", 0));
+    };
+    document.querySelector('#va-colour [data-colour="effort"]')?.click();
+    await wait(50);
+    V.select(null);
+    sendClick(clickClient);
+    const pickedOff = S.selected;
+
+    document.querySelector('#va-colour [data-colour="fe"]')?.click();
+    for (let k = 0; k < 100 && fe.state["SliderBody_MidPlateV2#1"]?.kind !== "fe"; k++) await wait(25);
+    await wait(50);
+    V.select(null);
+    midPart.mesh.userData.pickOverrideCalls = 0;
+    sendClick(clickClient);
+    const pickedOn = S.selected;
+    dmesh.pick_off = pickedOff;
+    dmesh.pick_on = pickedOn;
+    dmesh.pick_override_calls = midPart.mesh.userData.pickOverrideCalls;
+    dmesh.pick_ok = pickedOff === "SliderBody_MidPlateV2#1" && pickedOn === "SliderBody_MidPlateV2#1" && dmesh.pick_override_calls > 0;
+  } finally {
+    V.controls.enabled = keepCtrl8;
+    V.select(keepSel8);
+  }
+
+  // 8g. Bending part (limb) refused with plain status
+  const limbNode = S.partmap?.limbs?.nodes?.[0] || "25mm Limb#1";
+  const limbPart = S.byNode[limbNode];
+  const limbGeom0 = limbPart.mesh.geometry;
+  const limbSum = JSON.parse(JSON.stringify(origSummary8));
+  limbSum.id = "test/limb_refused";
+  limbSum.part = limbNode;
+  fe.byPart[limbNode] = [limbSum];
+  fe.byId[limbSum.id] = limbSum;
+  fe.feParts = null;
+  try {
+    fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+    const stLimb = fe.state[limbNode];
+    dmesh.bending_state = { kind: stLimb?.kind, reason: stLimb?.reason, geom_unchanged: limbPart.mesh.geometry === limbGeom0 };
+    dmesh.bending_refused_ok =
+      stLimb?.kind === "refused" &&
+      stLimb?.reason === "display mesh not used: this part bends in the animation" &&
+      limbPart.mesh.geometry === limbGeom0;
+  } finally {
+    delete fe.byPart[limbNode];
+    delete fe.byId[limbSum.id];
+    fe.feParts = null;
+    fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+  }
+
+  // 8h. Field folder without display_mesh loads and draws on twin vertices as before
+  const legFe = new FEStressView();
+  const legSum = JSON.parse(JSON.stringify(origSummary8));
+  delete legSum.display_mesh;
+  const legGeom = twinGeomMid.clone();
+  const legMesh = new THREE.Mesh(legGeom, midPart.mesh.material);
+  try {
+    legFe.setCatalog({ fields: [legSum] });
+    await legFe.ensureFieldData(legSum);
+    legFe.scales = fe.scales;
+    legFe.paint([{ node: "SliderBody_MidPlateV2#1", mesh: legMesh }], "engineering", null, V.sampleIndex(), S.payload);
+    const vpLeg = vertexProbe(legMesh.geometry, 1, legMesh.material.userData.fe, renderer);
+    const legRec = legFe.data.get(legSum.id);
+    const legSc = legMesh.material.userData.fe.uFeScale.value;
+    let legErr = 0;
+    for (let v = 0; v < legRec.u.length; v++) legErr = Math.max(legErr, Math.abs(vpLeg.u[v] - legRec.u[v] * legSc));
+    dmesh.legacy_fallback_verts = legMesh.geometry.attributes.position.count;
+    dmesh.legacy_fallback_flat_shading = !!legMesh.material.flatShading;
+    dmesh.legacy_fallback_err = +legErr.toExponential(3);
+    dmesh.legacy_fallback_ok =
+      legMesh.geometry === legGeom &&
+      dmesh.legacy_fallback_verts === twinVertsMid &&
+      legMesh.material.flatShading === false &&
+      vpLeg.drawn === twinVertsMid &&
+      legErr < 1e-4;
+  } finally {
+    legGeom.dispose();
+    for (const m of legFe.mats.values()) m.dispose();
+  }
+
+  // 8i. scaleTest15 with real FE materials (12 single-load + 3 multi-load)
+  const extraTex = [];
+  const scaleOpts = isSoftwareRenderer(renderer) ? { width: 64, height: 64, samples: 0, seg: 49 } : { width: 128, height: 128, samples: 0 };
+  try {
+    dmesh.scale15 = await scaleTest15(THREE, renderer, {
+      ...scaleOpts,
+      makeMaterial: (_nc, p, nVerts) => {
+        const mode = p < 12 ? 1 : 2;
+        const m = patchFe(new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide, flatShading: true }), mode);
+        if (mode === 1) {
+          return { material: m, setScale: (s) => { m.userData.fe.uFeScale.value = s; } };
+        }
+        const bases = Array.from({ length: 3 }, (_, k) => {
+          const b = new Float32Array(nVerts * 6);
+          for (let v = 0; v < nVerts; v++) {
+            b[6 * v] = 80 + k * 20;
+            b[6 * v + 1] = -30;
+            b[6 * v + 2] = 10;
+            b[6 * v + 3] = 15;
+          }
+          return b;
+        });
+        const bt = basisTexture(bases, nVerts);
+        extraTex.push(bt.tex);
+        const U = m.userData.fe;
+        U.uFeBasis.value = bt.tex;
+        U.uFeK.value = 3;
+        U.uFeTexW.value = bt.W;
+        U.uFeInvAllow.value = 1 / 455;
+        U.uFeW.value.set([0.7, 0.3, 0.2]);
+        return { material: m, setScale: (s) => { U.uFeW.value[0] = s; } };
+      },
+    });
+    dmesh.scale15_ok = dmesh.scale15?.pass === true;
+  } finally {
+    for (const tx of extraTex) tx.dispose();
+  }
+
+  res.dmesh = dmesh;
+  res.dmesh_ok =
+    dmesh.vertex_probe_lite_ok === true &&
+    dmesh.vertex_probe_full_ok === true &&
+    dmesh.fe_off_restored === true &&
+    dmesh.sample_ratio_ok === true &&
+    dmesh.lite_bytes_ok === true &&
+    dmesh.shared_geom_ok === true &&
+    dmesh.pick_ok === true &&
+    dmesh.bending_refused_ok === true &&
+    dmesh.legacy_fallback_ok === true &&
+    dmesh.scale15_ok === true;
+
   res.console_errors = S.consoleErrors.slice(err0);
   res.pass =
     res.fe_on &&
@@ -823,6 +1271,7 @@ export async function runFeCheck() {
     res.live_ok &&
     res.guards_ok &&
     res.fe_live_ok &&
+    res.dmesh_ok &&
     res.synthetic_paint_ms.n_parts >= 20 &&
     res.synthetic_paint_ms.total_verts >= 100000 &&
     res.synthetic_paint_ms.label === "synthetic test data" &&

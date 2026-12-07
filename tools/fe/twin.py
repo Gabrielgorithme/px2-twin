@@ -440,6 +440,290 @@ def _resolve_not_converged(X: np.ndarray, not_converged: list[dict] | None, mirr
     return mask_not_converged(X, not_converged, mirror_y=mirror_y, mirror_z=mirror_z)[0]
 
 
+# ------------------------------------------------------------------------------------------------ display mesh (FE-DMESH)
+# Face node order (corner, corner, corner, mid 0-1, mid 1-2, mid 2-0) for the four faces of a C3D10 tet
+# (copied from docs/fe/twin_gpu/fe_backend_reference.py).
+_FACE = np.array([[0, 1, 2, 4, 5, 6], [0, 3, 1, 7, 8, 4], [1, 3, 2, 8, 9, 5], [0, 2, 3, 6, 9, 7]])
+
+
+def fe_surface(tets: np.ndarray, full: bool = True):
+    """tets (T, 10) connectivity of ONE body (filter fields.npz 'body' first).
+    Returns (tri (n, 3) node indices, used node ids). full=True: each boundary face as 4 flat triangles on its
+    6 nodes (desktop). full=False: 1 triangle on the 3 corner nodes, a quarter of the triangles (phone)."""
+    f = tets[:, _FACE].reshape(-1, 6)
+    key = np.sort(f[:, :3], axis=1)
+    _, inv, cnt = np.unique(key, axis=0, return_inverse=True, return_counts=True)
+    b = f[cnt[inv.ravel()] == 1]                              # a face owned by a single tet is on the boundary
+    a, b_, c, ab, bc, ca = b.T
+    if not full:
+        tri = np.stack((a, b_, c), 1)
+    else:
+        tri = np.concatenate([np.stack(t, 1) for t in ((a, ab, ca), (ab, b_, bc), (ca, bc, c), (ab, bc, ca))])
+    return tri, np.unique(tri)
+
+
+def _pt_tri_dist2(P: np.ndarray, A: np.ndarray, B: np.ndarray, C: np.ndarray) -> np.ndarray:
+    """Exact squared Euclidean distance from points P (n, 3) to triangles (A, B, C) (n, 3)."""
+    ab = B - A
+    ac = C - A
+    ap = P - A
+    d1 = np.einsum("ij,ij->i", ab, ap)
+    d2 = np.einsum("ij,ij->i", ac, ap)
+    bp = P - B
+    d3 = np.einsum("ij,ij->i", ab, bp)
+    d4 = np.einsum("ij,ij->i", ac, bp)
+    cp = P - C
+    d5 = np.einsum("ij,ij->i", ab, cp)
+    d6 = np.einsum("ij,ij->i", ac, cp)
+    vc = d1 * d4 - d3 * d2
+    vb = d5 * d2 - d1 * d6
+    va = d3 * d6 - d5 * d4
+    s = va + vb + vc
+    denom = np.where(np.abs(s) > 1e-30, 1.0 / np.where(np.abs(s) > 1e-30, s, 1.0), 0.0)
+    res = A + ab * (vb * denom)[:, None] + ac * (vc * denom)[:, None]
+    m = (va <= 0.0) & ((d4 - d3) >= 0.0) & ((d5 - d6) >= 0.0)
+    if m.any():
+        den = np.maximum((d4[m] - d3[m]) + (d5[m] - d6[m]), 1e-30)
+        res[m] = B[m] + (C[m] - B[m]) * ((d4[m] - d3[m]) / den)[:, None]
+    m = (vb <= 0.0) & (d2 >= 0.0) & (d6 <= 0.0)
+    if m.any():
+        den = np.maximum(d2[m] - d6[m], 1e-30)
+        res[m] = A[m] + ac[m] * (d2[m] / den)[:, None]
+    m = (vc <= 0.0) & (d1 >= 0.0) & (d3 <= 0.0)
+    if m.any():
+        den = np.maximum(d1[m] - d3[m], 1e-30)
+        res[m] = A[m] + ab[m] * (d1[m] / den)[:, None]
+    m = (d1 <= 0.0) & (d2 <= 0.0)
+    if m.any():
+        res[m] = A[m]
+    m = (d3 >= 0.0) & (d4 <= d3)
+    if m.any():
+        res[m] = B[m]
+    m = (d6 >= 0.0) & (d5 <= d6)
+    if m.any():
+        res[m] = C[m]
+    diff = P - res
+    return np.einsum("ij,ij->i", diff, diff)
+
+
+def _point_to_mesh_distance(mesh, pts: np.ndarray) -> np.ndarray:
+    """Exact point-to-triangle-mesh distance (mm) via binary AABB BVH (pure numpy + scipy, no rtree needed)."""
+    from scipy.spatial import cKDTree
+
+    pts = np.asarray(pts, dtype=np.float64)
+    if len(pts) == 0:
+        return np.empty(0, dtype=np.float64)
+    tris = np.asarray(mesh.triangles, dtype=np.float64)
+    if len(tris) == 0:
+        raise FEError("twin part mesh has no triangles for surface distance check")
+    t_lo = tris.min(axis=1)
+    t_hi = tris.max(axis=1)
+    t_c = tris.mean(axis=1)
+    nodes_bvh: list[tuple | None] = []
+
+    def build(idx: np.ndarray) -> int:
+        lo = t_lo[idx].min(axis=0)
+        hi = t_hi[idx].max(axis=0)
+        nid = len(nodes_bvh)
+        if len(idx) <= 16:
+            nodes_bvh.append((lo, hi, -1, -1, idx))
+            return nid
+        ax = int(np.argmax(hi - lo))
+        med = np.median(t_c[idx, ax])
+        left = idx[t_c[idx, ax] <= med]
+        right = idx[t_c[idx, ax] > med]
+        if len(left) == 0 or len(right) == 0:
+            mid = len(idx) // 2
+            left, right = idx[:mid], idx[mid:]
+        nodes_bvh.append(None)
+        l_id = build(left)
+        r_id = build(right)
+        nodes_bvh[nid] = (lo, hi, l_id, r_id, None)
+        return nid
+
+    root = build(np.arange(len(tris)))
+    best2 = cKDTree(np.vstack([np.asarray(mesh.vertices, dtype=np.float64), t_c])).query(pts)[0] ** 2
+
+    def walk(nid: int, pidx: np.ndarray) -> None:
+        if len(pidx) == 0:
+            return
+        lo, hi, l_id, r_id, tidx = nodes_bvh[nid]
+        p = pts[pidx]
+        d = np.maximum(0.0, np.maximum(lo - p, p - hi))
+        keep = np.einsum("ij,ij->i", d, d) < best2[pidx]
+        if not keep.any():
+            return
+        pidx = pidx[keep]
+        if tidx is not None:
+            p = pts[pidx]
+            for ti in tidx:
+                A = np.broadcast_to(tris[ti, 0], p.shape)
+                B = np.broadcast_to(tris[ti, 1], p.shape)
+                C = np.broadcast_to(tris[ti, 2], p.shape)
+                best2[pidx] = np.minimum(best2[pidx], _pt_tri_dist2(p, A, B, C))
+        else:
+            walk(l_id, pidx)
+            walk(r_id, pidx)
+
+    walk(root, np.arange(len(pts)))
+    return np.sqrt(best2)
+
+
+def _open_edge_count(tri: np.ndarray) -> int:
+    edges = np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
+    _, cnt = np.unique(edges, axis=0, return_counts=True)
+    return int((cnt != 2).sum())
+
+
+def _tri_areas_and_edges(pos: np.ndarray, tri: np.ndarray) -> tuple[float, float, float]:
+    p0, p1, p2 = pos[tri[:, 0]], pos[tri[:, 1]], pos[tri[:, 2]]
+    areas = 0.5 * np.linalg.norm(np.cross(p1 - p0, p2 - p0), axis=1)
+    elen = np.concatenate([
+        np.linalg.norm(p1 - p0, axis=1),
+        np.linalg.norm(p2 - p1, axis=1),
+        np.linalg.norm(p0 - p2, axis=1),
+    ])
+    return float(areas.sum()), float(elen.max()), float(np.median(elen))
+
+
+def build_display_surface(nodes: np.ndarray, tets_body: np.ndarray, twin_mesh_merged, part: str,
+                          apply_mirror_y: bool = False) -> dict:
+    """Build deterministic two-level FE boundary display surface + fail-loud export self-checks."""
+    if len(tets_body) == 0:
+        raise FEError(f"display mesh for '{part}': target body has zero tets")
+    pts = np.asarray(nodes, dtype=np.float64)
+    if apply_mirror_y:
+        pts = pts.copy()
+        pts[:, 1] *= -1.0
+
+    tri_full, used_full = fe_surface(tets_body, full=True)
+    tri_lite, used_lite = fe_surface(tets_body, full=False)
+    if len(tri_full) == 0 or len(tri_lite) == 0:
+        raise FEError(f"display mesh for '{part}': FE boundary surface is empty")
+
+    mid_nodes = np.setdiff1d(used_full, used_lite)
+    surf_nodes = np.concatenate([used_lite, mid_nodes]).astype(np.int64)
+    n_lite = int(len(used_lite))
+    n_full = int(len(surf_nodes))
+
+    remap = np.full(len(pts), -1, dtype=np.int64)
+    remap[surf_nodes] = np.arange(n_full, dtype=np.int64)
+    tri_lite_r = remap[tri_lite]
+    tri_full_r = remap[tri_full]
+
+    pos_f64 = pts[surf_nodes]
+    pos_f32 = pos_f64.astype("<f4")
+
+    # Orient outward so normals point out on both original and mirrored parts
+    v0, v1, v2 = pos_f64[tri_full_r[:, 0]], pos_f64[tri_full_r[:, 1]], pos_f64[tri_full_r[:, 2]]
+    signed_vol = float(np.einsum("ij,ij->i", v0, np.cross(v1, v2)).sum() / 6.0)
+    if signed_vol < 0.0:
+        tri_lite_r = tri_lite_r[:, [0, 2, 1]].copy()
+        tri_full_r = tri_full_r[:, [0, 2, 1]].copy()
+        signed_vol = -signed_vol
+
+    # Self-check 1: closed surface (every edge used by exactly two triangles)
+    open_full = _open_edge_count(tri_full_r)
+    open_lite = _open_edge_count(tri_lite_r)
+    if open_full != 0 or open_lite != 0:
+        raise FEError(
+            f"display mesh self-check failed for '{part}': surface is not closed "
+            f"(open edges full={open_full}, lite={open_lite})"
+        )
+
+    # Self-check 2: surface area within 0.5 % of the twin part
+    area_twin = float(twin_mesh_merged.area)
+    area_full, max_edge_full, med_edge_full = _tri_areas_and_edges(pos_f64, tri_full_r)
+    area_lite, max_edge_lite, med_edge_lite = _tri_areas_and_edges(pos_f64, tri_lite_r)
+    area_diff_full_pct = 100.0 * (area_full / area_twin - 1.0) if area_twin > 0 else float("inf")
+    area_diff_lite_pct = 100.0 * (area_lite / area_twin - 1.0) if area_twin > 0 else float("inf")
+    if abs(area_diff_full_pct) > 0.5 or abs(area_diff_lite_pct) > 0.5:
+        raise FEError(
+            f"display mesh self-check failed for '{part}': area mismatch vs twin "
+            f"(full={area_full:.2f} mm2 [{area_diff_full_pct:+.3f}%], "
+            f"lite={area_lite:.2f} mm2 [{area_diff_lite_pct:+.3f}%], twin={area_twin:.2f} mm2, limit 0.5%)"
+        )
+
+    # Self-check 3: every corner vertex within 0.1 mm of twin surface; straight-C3D10 mid-side nodes verified on
+    # corner-edge midpoint (or within 0.1 mm of twin surface if displaced/curved).
+    d_corners = _point_to_mesh_distance(twin_mesh_merged, pos_f64[:n_lite])
+    max_corner_dist = float(d_corners.max())
+    if max_corner_dist > 0.1:
+        raise FEError(
+            f"display mesh self-check failed for '{part}': corner vertex distance {max_corner_dist:.4f} mm > 0.1 mm "
+            f"from twin surface (wrong frame, mirror, or body)"
+        )
+
+    f_all = tets_body[:, _FACE].reshape(-1, 6)
+    f_key = np.sort(f_all[:, :3], axis=1)
+    _, f_inv, f_cnt = np.unique(f_key, axis=0, return_inverse=True, return_counts=True)
+    bf = f_all[f_cnt[f_inv.ravel()] == 1]
+    mid_ids_raw = np.concatenate([bf[:, 3], bf[:, 4], bf[:, 5]])
+    mid_exp = np.vstack([
+        0.5 * (pts[bf[:, 0]] + pts[bf[:, 1]]),
+        0.5 * (pts[bf[:, 1]] + pts[bf[:, 2]]),
+        0.5 * (pts[bf[:, 2]] + pts[bf[:, 0]]),
+    ])
+    mid_local = remap[mid_ids_raw] - n_lite
+    edge_off = np.linalg.norm(pos_f64[n_lite + mid_local] - mid_exp, axis=1)
+    per_mid_off = np.zeros(n_full - n_lite, dtype=np.float64)
+    if len(mid_local):
+        np.maximum.at(per_mid_off, mid_local, edge_off)
+    max_mid_off = float(per_mid_off.max()) if len(per_mid_off) else 0.0
+    curved_mids = np.nonzero(per_mid_off > 1e-3)[0]
+    max_curved_mid_dist = 0.0
+    if len(curved_mids):
+        d_curved = _point_to_mesh_distance(twin_mesh_merged, pos_f64[n_lite + curved_mids])
+        max_curved_mid_dist = float(d_curved.max())
+        if max_curved_mid_dist > 0.1:
+            raise FEError(
+                f"display mesh self-check failed for '{part}': mid-side vertex distance {max_curved_mid_dist:.4f} mm > 0.1 mm "
+                f"from twin surface"
+            )
+
+    lite_ext = "u16" if n_lite <= 65535 else "u32"
+    full_ext = "u16" if n_full <= 65535 else "u32"
+    lite_dtype = "<u2" if lite_ext == "u16" else "<u4"
+    full_dtype = "<u2" if full_ext == "u16" else "<u4"
+
+    pos_bytes = pos_f32.tobytes()
+    lite_tri_bytes = tri_lite_r.astype(lite_dtype).tobytes()
+    full_tri_bytes = tri_full_r.astype(full_dtype).tobytes()
+    key = hashlib.sha256(pos_bytes + full_tri_bytes).hexdigest()[:12]
+
+    return dict(
+        key=key,
+        surf_nodes=surf_nodes,
+        pos_f64=pos_f64,
+        pos_bytes=pos_bytes,
+        lite_tri_bytes=lite_tri_bytes,
+        full_tri_bytes=full_tri_bytes,
+        lite_ext=lite_ext,
+        full_ext=full_ext,
+        n_lite=n_lite,
+        n_full=n_full,
+        n_tri_lite=int(len(tri_lite_r)),
+        n_tri_full=int(len(tri_full_r)),
+        check=dict(
+            open_edges_full=open_full,
+            open_edges_lite=open_lite,
+            signed_volume_mm3=round(signed_vol, 2),
+            area_twin_mm2=round(area_twin, 2),
+            area_full_mm2=round(area_full, 2),
+            area_lite_mm2=round(area_lite, 2),
+            area_diff_full_pct=round(area_diff_full_pct, 4),
+            area_diff_lite_pct=round(area_diff_lite_pct, 4),
+            max_corner_to_twin_mm=round(max_corner_dist, 6),
+            max_midside_edge_offset_mm=round(max_mid_off, 6),
+            max_curved_midside_to_twin_mm=round(max_curved_mid_dist, 6),
+            max_edge_full_mm=round(max_edge_full, 3),
+            median_edge_full_mm=round(med_edge_full, 3),
+            max_edge_lite_mm=round(max_edge_lite, 3),
+            median_edge_lite_mm=round(med_edge_lite, 3),
+        ),
+    )
+
+
 def _unmasked_fe_governing_peak(result: dict, f: dict, nodes: np.ndarray, tets: np.ndarray, vm: np.ndarray,
                                 used: np.ndarray, nc_fe_mask: np.ndarray, mirror_y: bool,
                                 mirror_z: float | None = None) -> tuple[np.ndarray, float, float]:
@@ -500,7 +784,8 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                 case_group: str | None = None, allowable_name: str | None = None, scaling: dict | None = None,
                 not_converged: list[dict] | None = None, mirror_y: bool = False,
                 mirror_z: float | None = None, sym_y: float | None = None,
-                allow_cad_mismatch: bool = False, cad_mismatch_note: str | None = None) -> dict:
+                allow_cad_mismatch: bool = False, cad_mismatch_note: str | None = None,
+                display_mesh: bool = True) -> dict:
     """Map a solve's von Mises and u = vM / allowable onto the twin part's mesh vertices; write
     data/fe_fields/<part>/<load_case>.{vm,u}.f16 and .json (px2.fe_field v1.1). The FE geometry must be in frame B at
     the part's export pose (geometry {"part": ...} is). mirror_y mirrors FE coordinates across y = 0 for mirrored twin
@@ -636,6 +921,67 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     name = re.sub(r"[^\w\-]+", "_", load_case).strip("_")
     (d / f"{name}.vm.f16").write_bytes(vmv.astype("<f2").tobytes())
     (d / f"{name}.u.f16").write_bytes(uv.astype("<f2").tobytes())
+
+    want_dmesh = bool(display_mesh) and (sym_y is None) and (not allow_cad_mismatch)
+    dm = None
+    dm_json_file = None
+    dm_vm_file = None
+    dm_u_file = None
+    surf_nodes = None
+    if want_dmesh:
+        m_merged = part_mesh(part, mesh_set, merged=True)
+        dm = build_display_surface(nodes, tets, m_merged, part, apply_mirror_y=False)
+        surf_nodes = dm["surf_nodes"]
+        dm_key = dm["key"]
+        dm_pos_file = f"dmesh_{dm_key}.pos.f32"
+        dm_lite_file = f"dmesh_{dm_key}.lite.{dm['lite_ext']}"
+        dm_full_file = f"dmesh_{dm_key}.full.{dm['full_ext']}"
+        dm_json_file = f"dmesh_{dm_key}.json"
+        dm_json_path = d / dm_json_file
+        dm_existing_ok = False
+        if dm_json_path.exists():
+            try:
+                dm_old = json.loads(dm_json_path.read_text(encoding="utf-8"))
+                dm_existing_ok = (
+                    dm_old.get("format") == "px2.fe_dmesh"
+                    and dm_old.get("key") == dm_key
+                    and dm_old.get("glb_sha256") == ms["glb_sha256"]
+                    and (d / dm_pos_file).is_file()
+                    and (d / dm_lite_file).is_file()
+                    and (d / dm_full_file).is_file()
+                )
+            except (ValueError, OSError):
+                dm_existing_ok = False
+        if not dm_existing_ok:
+            (d / dm_pos_file).write_bytes(dm["pos_bytes"])
+            (d / dm_lite_file).write_bytes(dm["lite_tri_bytes"])
+            (d / dm_full_file).write_bytes(dm["full_tri_bytes"])
+            dm_meta = dict(
+                format="px2.fe_dmesh",
+                version="1.0",
+                key=dm_key,
+                part=part,
+                mesh_set=ms["id"],
+                glb_sha256=ms["glb_sha256"],
+                mirror_y=bool(mirror_y),
+                n_lite=dm["n_lite"],
+                n_full=dm["n_full"],
+                n_tri_lite=dm["n_tri_lite"],
+                n_tri_full=dm["n_tri_full"],
+                index_dtype_lite=dm["lite_ext"],
+                index_dtype_full=dm["full_ext"],
+                files={"pos": dm_pos_file, "lite": dm_lite_file, "full": dm_full_file},
+                check=dm["check"],
+            )
+            dm_json_path.write_text(json.dumps(dm_meta, indent=1), encoding="utf-8", newline="\n")
+
+        dm_vm = np.maximum(vm[surf_nodes], 0.0)
+        dm_u = dm_vm / al
+        dm_vm_file = f"{name}.dmesh.vm.f16"
+        dm_u_file = f"{name}.dmesh.u.f16"
+        (d / dm_vm_file).write_bytes(dm_vm.astype("<f2").tobytes())
+        (d / dm_u_file).write_bytes(dm_u.astype("<f2").tobytes())
+
     norm_scaling = _normalise_scaling(result, scaling)
     scales_lin = bool(result["linear"]) and (norm_scaling is None or norm_scaling.get("mode") != "none")
     # Optional superposition basis stress tensors (N, 6) in MPa, exported alongside .vm/.u when basis entries give fe_key
@@ -657,6 +1003,18 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                 tname = f"{name}_basis_{idx_b}.stress.f16"
                 (d / tname).write_bytes(bstress.astype("<f2").tobytes())
                 b_copy["tensor_f16"] = tname
+                if want_dmesh and dm is not None and surf_nodes is not None:
+                    if len(bnodes) == len(nodes) and np.allclose(bnodes[surf_nodes], dm["pos_f64"], atol=1e-4):
+                        bstress_dm = fb["stress"][surf_nodes].astype(float).copy()
+                        if mirror_y:
+                            bstress_dm[:, [3, 4]] *= -1.0
+                    else:
+                        bstress_dm, _ = interpolate(bnodes, btets, fb["stress"].astype(float), dm["pos_f64"])
+                        if mirror_y:
+                            bstress_dm[:, [3, 4]] *= -1.0
+                    dm_tname = f"{name}_basis_{idx_b}.dmesh.stress.f16"
+                    (d / dm_tname).write_bytes(bstress_dm.astype("<f2").tobytes())
+                    b_copy["dmesh_tensor_f16"] = dm_tname
             basis_out.append(b_copy)
         norm_scaling["basis"] = basis_out
     check_dict = dict(
@@ -683,13 +1041,29 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
         i_near = int(np.argmin(np.where(valid_v, dv, np.inf)))
         gov_peak["nearest_vertex_vm_MPa"] = round(float(vmv[i_near]), 2)
         gov_peak["nearest_vertex_dist_mm"] = round(float(dv[i_near]), 3)
+
+    dmesh_nc_list = []
+    if want_dmesh and dm is not None:
+        nc_at_b_input = [
+            {k: v for k, v in item.items() if k not in ("vertices", "mirror_vertices")}
+            for item in (nc_input or [])
+            if isinstance(item, dict) and item.get("at_B") is not None and item.get("radius_mm") is not None
+        ]
+        dmesh_nc_list = _resolve_not_converged(dm["pos_f64"], nc_at_b_input, mirror_y=mirror_y, mirror_z=mirror_z) if nc_at_b_input else []
+
+    files_dict = {"vm": f"{name}.vm.f16", "u": f"{name}.u.f16"}
+    if want_dmesh and dm_vm_file and dm_u_file:
+        files_dict["dmesh_vm"] = dm_vm_file
+        files_dict["dmesh_u"] = dm_u_file
+
     meta = dict(
         format="px2.fe_field", version="1.1", part=part, mesh_set=ms["id"], glb_sha256=ms["glb_sha256"],
         n_vertices=int(len(X)), vertex_order="GLB primitive order (trimesh process=False), frame B",
         vertices_sha256=hashlib.sha256(np.round(X, 3).astype("<f4").tobytes()).hexdigest(),
         load_case=load_case, case_group=case_group, load_applied=load, allowable_MPa=float(al),
         allowable_name=allowable_name, units={"vm": "MPa", "u": "vm / allowable"},
-        files={"vm": f"{name}.vm.f16", "u": f"{name}.u.f16"}, dtype="float16 little-endian, one per vertex",
+        files=files_dict,
+        dtype="float16 little-endian, one per vertex",
         scales_linearly=scales_lin,
         scaling_note=(norm_scaling.get("note") if norm_scaling and norm_scaling.get("note") else
                       ("linear elastic, no contact: every value scales with the load" if scales_lin else
@@ -703,6 +1077,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
         solver="CalculiX C3D10 via tools/fe", label="simulated",
         check=check_dict,
     )
+    if want_dmesh and dm_json_file:
+        meta["display_mesh"] = dm_json_file
+        meta["dmesh_not_converged"] = dmesh_nc_list
     if nc_list:
         ig_unmasked = int(np.argmax(np.where(valid_v, vmv, -1.0)))
         meta["unmasked_part_max"] = dict(
@@ -778,6 +1155,41 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
         return False
     if not _nc_matches(meta.get("not_converged") or [], entry.get("not_converged") or [], mirror_y, mirror_z=mirror_z):
         return False
+    want_dmesh = (
+        bool(entry.get("display_mesh", True))
+        and (entry.get("sym_y") is None)
+        and (not bool(entry.get("allow_cad_mismatch", False)))
+    )
+    if not want_dmesh:
+        if meta.get("display_mesh"):
+            return False
+        return True
+    dm_rel = meta.get("display_mesh")
+    files = meta.get("files") or {}
+    if not dm_rel or not files.get("dmesh_vm") or not files.get("dmesh_u"):
+        return False
+    dm_path = out_dir / dm_rel
+    if not (dm_path.is_file() and (out_dir / files["dmesh_vm"]).is_file() and (out_dir / files["dmesh_u"]).is_file()):
+        return False
+    try:
+        dm_meta = json.loads(dm_path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return False
+    dm_files = dm_meta.get("files") or {}
+    if (dm_meta.get("format") != "px2.fe_dmesh"
+            or dm_meta.get("glb_sha256") != ms["glb_sha256"]
+            or not dm_files.get("pos") or not dm_files.get("lite") or not dm_files.get("full")):
+        return False
+    if not ((out_dir / dm_files["pos"]).is_file()
+            and (out_dir / dm_files["lite"]).is_file()
+            and (out_dir / dm_files["full"]).is_file()):
+        return False
+    nc_at_b_entry = [
+        item for item in (entry.get("not_converged") or [])
+        if isinstance(item, dict) and item.get("at_B") is not None and item.get("radius_mm") is not None
+    ]
+    if not _nc_matches(meta.get("dmesh_not_converged") or [], nc_at_b_entry, mirror_y, mirror_z=mirror_z):
+        return False
     return True
 
 
@@ -829,6 +1241,7 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                 mirror_y=mirror_y, mirror_z=mirror_z, sym_y=entry.get("sym_y"),
                 allow_cad_mismatch=bool(entry.get("allow_cad_mismatch", False)),
                 cad_mismatch_note=entry.get("cad_mismatch_note"),
+                display_mesh=bool(entry.get("display_mesh", True)),
             )
             exported.append(f"{_safe(part)}/{name}")
     return {"mesh_set": ms["id"], "glb_sha256": ms["glb_sha256"], "exported": exported, "skipped": skipped,

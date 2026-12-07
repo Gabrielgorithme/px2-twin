@@ -78,6 +78,19 @@ Additive fields on top of v1.0 (`part`, `mesh_set`, `glb_sha256`, `n_vertices`, 
   - If an older server omits `fe_scales`, `FEStressView.loadScales(req, block)` falls back to `POST /api/fe_fields/scale`.
 - **Immutable field file URLs (`?k=`):** `discover_fe_fields` (`GET /api/fe_fields`) appends `?k=<size_hex>-<mtime_ns_hex>` (file size and `mtime_ns` in hex) to each listed `meta`, `vm`, and `u` URL under `/api/fe_fields/{path}`. When `?k=` is present, `GET /api/fe_fields/{path}` responds with `Cache-Control: public, max-age=31536000, immutable`; requests without `k` omit `Cache-Control`. Rewritten files automatically receive a new `?k=` URL.
 
+### Display mesh format `px2.fe_dmesh` v1.0 (FE-DMESH, additive)
+`map_to_twin` and `export-all` also extract the FE body's outer boundary surface (`fe_surface(tets, full)` in `tools/fe/twin.py`) at two detail levels (`full`: 4 flat triangles per C3D10 face; `lite`: 1 corner triangle per face) with deterministic node numbering (corner nodes `0..n_lite-1` in rising FE node order, then mid-side nodes `n_lite..n_full-1`) and outward triangle winding (`signed_volume > 0`).
+- **Content-addressed mesh files (shared across load cases of the same FE mesh):** `key` = first 12 hex digits of SHA-256 of `pos.f32` bytes + `full` triangle bytes; skipped if already on disk with matching `glb_sha256`:
+  - `dmesh_<key>.json` (`format: "px2.fe_dmesh"`, `version: "1.0"`, `key`, `part`, `mesh_set`, `glb_sha256`, `mirror_y`, `n_lite`, `n_full`, `n_tri_lite`, `n_tri_full`, `index_dtype_lite`, `index_dtype_full`, `files`, `check`).
+  - `dmesh_<key>.pos.f32`: float32 `[x, y, z]` positions in frame B (mirrored in `y` for `mirror_parts`).
+  - `dmesh_<key>.lite.<u16|u32>` and `dmesh_<key>.full.<u16|u32>`: triangle indices (`.u32` when vertex count `> 65535`).
+- **Per-case exact FE node value files (no interpolation):** `<case>.dmesh.vm.f16`, `<case>.dmesh.u.f16`, and (for superposition) `<case>_basis_<i>.dmesh.stress.f16`; additive keys in `<case>.json`: `"display_mesh"`, `"files": {"dmesh_vm", "dmesh_u", ...}`, and `"dmesh_not_converged"`.
+- **`lite` prefix downloads:** because corner nodes come first, the viewer fetches only the first `n_lite` entries of `.pos.f32` and `.dmesh.u.f16` via HTTP `Range` (`206 Partial Content`) when `isSmallScreen()` or `isSoftwareRenderer()` (overridable via `?fedetail=lite|full`).
+- **Three export self-checks (fail loudly with `FEError`):**
+  1. Surface closed: every undirected edge in both `full` and `lite` is shared by exactly 2 triangles (`open_edges == 0`).
+  2. Area match: both `full` and `lite` surface areas lie within `0.5 %` of the twin part's GLB area.
+  3. Surface proximity: every corner vertex lies within `0.1 mm` of the twin part's surface, and every mid-side vertex lies within `1e-3 mm` of its straight C3D10 corner-edge midpoint (or within `0.1 mm` of the twin surface if displaced).
+
 ## Defaults, settings and what to report
 - Mesh: h = diagonal/25 unless given; `refine=[{"at", "r", "h"}]` local sizes; `fields=["gmsh MathEval expr"]`.
   **Two-density check built in** (`converge=True`): after the first solve it refines a ball at the peak (h/4 there,

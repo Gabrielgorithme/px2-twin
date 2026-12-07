@@ -18,7 +18,9 @@
  },
  "files": {
   "vm": "L1_cocking_MID_BR_pick_7075.vm.f16",
-  "u": "L1_cocking_MID_BR_pick_7075.u.f16"
+  "u": "L1_cocking_MID_BR_pick_7075.u.f16",
+  "dmesh_vm": "L1_cocking_MID_BR_pick_7075.dmesh.vm.f16",
+  "dmesh_u": "L1_cocking_MID_BR_pick_7075.dmesh.u.f16"
  },
  "dtype": "float16 little-endian, one per vertex",
  "scales_linearly": true,
@@ -82,5 +84,7 @@
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.16
- }
+ },
+ "display_mesh": "dmesh_944c0ad69b2c.json",
+ "dmesh_not_converged": []
 }

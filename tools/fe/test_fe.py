@@ -177,7 +177,7 @@ def test_c3d10_interpolation_curved_tet():
 
 def test_fe_field_demo_export():
     d = REPO / "data" / "fe_fields"
-    metas = sorted(d.glob("*/*.json"))
+    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_")]
     assert metas, "no demo field exported"
     for mp in metas:
         m = json.loads(mp.read_text(encoding="utf-8"))
