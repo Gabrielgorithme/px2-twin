@@ -156,22 +156,113 @@ def _shape10(L):
                  4 * a * b, 4 * b * c, 4 * c * a, 4 * a * d, 4 * b * d, 4 * c * d]
 
 
+_REF_L10 = np.array([
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0],
+    [0.5, 0.5, 0.0, 0.0],
+    [0.0, 0.5, 0.5, 0.0],
+    [0.5, 0.0, 0.5, 0.0],
+    [0.5, 0.0, 0.0, 0.5],
+    [0.0, 0.5, 0.0, 0.5],
+    [0.0, 0.0, 0.5, 0.5],
+], float)
+
+
+def _dshape10(L):
+    """Derivatives of C3D10 shape functions wrt (b, c, d), shape (n, 10, 3), where a = 1 - b - c - d."""
+    a, b, c, d = L.T
+    z = np.zeros_like(a)
+    da = 1.0 - 4.0 * a
+    return np.stack([
+        np.c_[da, da, da],
+        np.c_[4.0 * b - 1.0, z, z],
+        np.c_[z, 4.0 * c - 1.0, z],
+        np.c_[z, z, 4.0 * d - 1.0],
+        np.c_[4.0 * (a - b), -4.0 * b, -4.0 * b],
+        np.c_[4.0 * c, 4.0 * b, z],
+        np.c_[-4.0 * c, 4.0 * (a - c), -4.0 * c],
+        np.c_[-4.0 * d, -4.0 * d, 4.0 * (a - d)],
+        np.c_[4.0 * d, z, 4.0 * b],
+        np.c_[z, 4.0 * d, 4.0 * c],
+    ], axis=1)
+
+
+def _closest_point_on_triangles(tris: np.ndarray, pt: np.ndarray) -> tuple[np.ndarray, float]:
+    """Exact closest point on a triangle soup (M, 3, 3) to point pt (3,) (Ericson, Real-Time Collision Detection)."""
+    a = tris[:, 0]
+    b = tris[:, 1]
+    c = tris[:, 2]
+    ab = b - a
+    ac = c - a
+    ap = pt[None, :] - a
+    d1 = np.einsum("ij,ij->i", ab, ap)
+    d2 = np.einsum("ij,ij->i", ac, ap)
+    bp = pt[None, :] - b
+    d3 = np.einsum("ij,ij->i", ab, bp)
+    d4 = np.einsum("ij,ij->i", ac, bp)
+    cp = pt[None, :] - c
+    d5 = np.einsum("ij,ij->i", ab, cp)
+    d6 = np.einsum("ij,ij->i", ac, cp)
+
+    vc = d1 * d4 - d3 * d2
+    vb = d5 * d2 - d1 * d6
+    va = d3 * d6 - d5 * d4
+
+    denom = va + vb + vc
+    # Start with barycentric interior projection, then overwrite Voronoi vertex/edge regions
+    inv = np.where(np.abs(denom) > 1e-18, 1.0 / np.where(np.abs(denom) > 1e-18, denom, 1.0), 0.0)
+    v_int = vb * inv
+    w_int = vc * inv
+    closest = a + ab * v_int[:, None] + ac * w_int[:, None]
+
+    # Vertex A
+    m_a = (d1 <= 0.0) & (d2 <= 0.0)
+    closest[m_a] = a[m_a]
+    # Vertex B
+    m_b = (d3 >= 0.0) & (d4 <= d3)
+    closest[m_b] = b[m_b]
+    # Edge AB
+    m_ab = (vc <= 0.0) & (d1 >= 0.0) & (d3 <= 0.0) & ~m_a & ~m_b
+    dab = d1 - d3
+    v_ab = np.where(np.abs(dab) > 1e-18, d1 / np.where(np.abs(dab) > 1e-18, dab, 1.0), 0.0)
+    closest[m_ab] = a[m_ab] + ab[m_ab] * v_ab[m_ab, None]
+    # Vertex C
+    m_c = (d6 >= 0.0) & (d5 <= d6)
+    closest[m_c] = c[m_c]
+    # Edge AC
+    m_ac = (vb <= 0.0) & (d2 >= 0.0) & (d6 <= 0.0) & ~m_a & ~m_c
+    dac = d2 - d6
+    w_ac = np.where(np.abs(dac) > 1e-18, d2 / np.where(np.abs(dac) > 1e-18, dac, 1.0), 0.0)
+    closest[m_ac] = a[m_ac] + ac[m_ac] * w_ac[m_ac, None]
+    # Edge BC
+    m_bc = (va <= 0.0) & ((d4 - d3) >= 0.0) & ((d5 - d6) >= 0.0) & ~m_b & ~m_c
+    dbc = (d4 - d3) + (d5 - d6)
+    w_bc = np.where(np.abs(dbc) > 1e-18, (d4 - d3) / np.where(np.abs(dbc) > 1e-18, dbc, 1.0), 0.0)
+    closest[m_bc] = b[m_bc] + (c[m_bc] - b[m_bc]) * w_bc[m_bc, None]
+
+    dists = np.linalg.norm(closest - pt[None, :], axis=1)
+    i = int(np.argmin(dists))
+    return closest[i], float(dists[i])
+
+
 def interpolate(nodes, tets, values, X, k: int = 24):
     """Values (N,...) at nodes interpolated at points X with the C3D10 shape functions of the tet that contains each
     point (or, for points just outside the FE mesh, of the nearest tet with the coordinates clamped onto it).
+    Handles both straight-edged and curved second-order C3D10 elements.
     Returns (values at X, distance from X to the tet used, mm)."""
     from scipy.spatial import cKDTree
     C = nodes[tets[:, :4]]
     tree = cKDTree(C.mean(1))
     _, cand = tree.query(X, k=min(k, len(tets)))
     cand = np.asarray(cand).reshape(len(X), -1)
-    # plus every tet around the nearest corner node (in a fine or skewed patch the nearest centroids can all miss
-    # the tet that holds the point)
-    corners = np.unique(tets[:, :4])
-    _, inn = cKDTree(nodes[corners]).query(X)
-    nn = corners[inn]
+    # Include every tet incident to the nearest node (corner or mid-edge) so curved boundary patches never miss
+    used = np.unique(tets)
+    d_nn, inn = cKDTree(nodes[used]).query(X)
+    nn = used[inn]
     import scipy.sparse as sp
-    A = sp.csr_matrix((np.ones(tets[:, :4].size), (tets[:, :4].ravel(), np.repeat(np.arange(len(tets)), 4))),
+    A = sp.csr_matrix((np.ones(tets.size), (tets.ravel(), np.repeat(np.arange(len(tets)), 10))),
                       shape=(len(nodes), len(tets)))
     rows = [A.indices[A.indptr[n]:A.indptr[n + 1]] for n in nn]
     w = max(len(r) for r in rows)
@@ -186,11 +277,64 @@ def interpolate(nodes, tets, values, X, k: int = 24):
         m = L.min(1)
         better = m > best_m
         best_m[better], best_t[better], best_L[better] = m[better], t[better], L[better]
+
+    mids_lin = 0.5 * (C[:, [0, 1, 2, 0, 1, 2]] + C[:, [1, 2, 0, 3, 3, 3]])
+    tet_curved = np.abs(nodes[tets[:, 4:]] - mids_lin).max(axis=(1, 2)) > 1e-6
+    if tet_curved.any():
+        need = np.nonzero(tet_curved[cand].any(axis=1))[0]
+        if len(need):
+            exact = need[d_nn[need] < 1e-6]
+            for i in exact:
+                t0 = int(rows[i][0])
+                slot = int(np.nonzero(tets[t0] == nn[i])[0][0])
+                best_t[i] = t0
+                best_L[i] = _REF_L10[slot]
+            rem = need[d_nn[need] >= 1e-6]
+            if len(rem):
+                L0 = np.clip(best_L[rem], 0.0, None)
+                L0 /= L0.sum(1, keepdims=True)
+                proj0 = np.einsum("nk,nkj->nj", _shape10(L0), nodes[tets[best_t[rem]]])
+                best_dc = np.linalg.norm(proj0 - X[rem], axis=1)
+                best_in = best_m[rem] >= -1e-5
+                for j in range(cand.shape[1]):
+                    tc = cand[rem, j]
+                    sub = np.nonzero(tet_curved[tc])[0]
+                    if not len(sub):
+                        continue
+                    t_sub = tc[sub]
+                    P_sub = nodes[tets[t_sub]]
+                    X_sub = X[rem[sub]]
+                    L = np.clip(_bary(C[t_sub], X_sub), -0.25, 1.25)
+                    L[:, 0] = 1.0 - L[:, 1:].sum(1)
+                    for _ in range(6):
+                        res = np.einsum("nk,nkj->nj", _shape10(L), P_sub) - X_sub
+                        J = np.einsum("nmk,nmj->njk", _dshape10(L), P_sub)
+                        ok = np.abs(np.linalg.det(J)) > 1e-18
+                        if not ok.any():
+                            break
+                        delta = np.zeros_like(res)
+                        delta[ok] = np.linalg.solve(J[ok], res[ok][..., None])[..., 0]
+                        L[:, 1:] = np.clip(L[:, 1:] - delta, -0.5, 1.5)
+                        L[:, 0] = 1.0 - L[:, 1:].sum(1)
+                    Lc = np.clip(L, 0.0, None)
+                    sL = Lc.sum(1, keepdims=True)
+                    Lc = np.where(sL > 0.0, Lc / np.where(sL > 0.0, sL, 1.0), 0.25)
+                    proj_c = np.einsum("nk,nkj->nj", _shape10(Lc), P_sub)
+                    dc = np.linalg.norm(proj_c - X_sub, axis=1)
+                    inside = L.min(1) >= -1e-5
+                    better = (inside & ~best_in[sub]) | ((inside == best_in[sub]) & (dc < best_dc[sub]))
+                    if better.any():
+                        idx_b = rem[sub[better]]
+                        best_t[idx_b] = t_sub[better]
+                        best_L[idx_b] = L[better]
+                        best_dc[sub[better]] = dc[better]
+                        best_in[sub[better]] = inside[better]
+
     L = np.clip(best_L, 0.0, None)
     L /= L.sum(1, keepdims=True)
-    proj = np.einsum("ni,nij->nj", L, C[best_t])
-    dist = np.linalg.norm(proj - X, axis=1)
     N = _shape10(L)
+    proj = np.einsum("nk,nkj->nj", N, nodes[tets[best_t]])
+    dist = np.linalg.norm(proj - X, axis=1)
     V = values[tets[best_t]]
     out = np.einsum("nk,nk...->n...", N, V)
     return out, dist
@@ -289,23 +433,45 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     if mirror_z is not None:
         p_fe[2] = 2.0 * float(mirror_z) - p_fe[2]
     dv = np.linalg.norm(X_q - p_fe, axis=1)
+    surf_pt, surf_dist = _closest_point_on_triangles(np.asarray(m.triangles, float), p_fe)
     local = dv < 3.0
-    cad_mismatch = False
-    if not local.any():
-        if np.median(dist) <= 0.25:
-            # Coarse SolidWorks STL: vertices sit on the FE surface (median dist <= 0.25 mm) even when flat faces lack interior vertices
-            ipk = int(np.argmin(dv))
-        elif not allow_cad_mismatch:
-            raise FEError(f"no vertex of '{part}' within 3 mm of the FE peak {p_fe.round(2).tolist()}: the solve is not on this part")
-        else:
-            cad_mismatch = True
-            ipk = int(np.argmin(dv))
-    else:
+    cad_mismatch = bool(allow_cad_mismatch and (np.median(dist) > 0.2 or dist.max() > 1.0 or surf_dist > 1.0))
+    if dv.min() <= max(1.0, 2.0 * h_peak) or cad_mismatch:
+        ipk = int(np.argmax(np.where(local, vmv, -1.0))) if local.any() else int(np.argmin(dv))
+        twin_vm = float(vmv[ipk])
+        twin_u = float(uv[ipk])
+        twin_at = X[ipk]
+        peak_gap = float(dv[ipk] - dv.min())      # 0 when the highest local vertex is the nearest one
+        peak_sampling = "vertex"
+    elif surf_dist <= max(h_peak, 0.25):
+        # Coarse SolidWorks STL: triangle surface matches the FE solid even where flat faces lack interior vertices
+        surf_q = surf_pt.copy()
+        if sym_y is not None and surf_q[1] < float(sym_y):
+            surf_q[1] = 2.0 * float(sym_y) - surf_q[1]
+        vm_s, _ = interpolate(nodes, tets, vm, surf_q[None, :])
+        twin_vm = float(max(vm_s[0], 0.0))
+        twin_u = twin_vm / al
+        twin_at = surf_pt
+        peak_gap = float(surf_dist)
+        peak_sampling = "surface_point"
+    elif local.any():
         ipk = int(np.argmax(np.where(local, vmv, -1.0)))
-    if allow_cad_mismatch and (dv.min() > 1.0 or np.median(dist) > 0.2 or dist.max() > 1.0):
+        twin_vm = float(vmv[ipk])
+        twin_u = float(uv[ipk])
+        twin_at = X[ipk]
+        peak_gap = float(dv[ipk] - dv.min())
+        peak_sampling = "vertex"
+    elif not allow_cad_mismatch:
+        raise FEError(f"no vertex or surface of '{part}' within {max(h_peak, 0.25):.2f} mm of the FE peak {p_fe.round(2).tolist()}: the solve is not on this part")
+    else:
         cad_mismatch = True
-    peak_gap = float(dv[ipk] - dv.min())          # 0 when the highest local vertex is the nearest one
-    peak_rel = float(vmv[ipk] / result["peak_vm"] - 1.0)
+        ipk = int(np.argmin(dv))
+        twin_vm = float(vmv[ipk])
+        twin_u = float(uv[ipk])
+        twin_at = X[ipk]
+        peak_gap = float(dv[ipk] - dv.min())
+        peak_sampling = "vertex"
+    peak_rel = float(twin_vm / result["peak_vm"] - 1.0)
     ig = int(np.argmax(vmv))
     from scipy.spatial import cKDTree
     d_nn, i_nn = cKDTree(nodes[used]).query(X_q)
@@ -344,6 +510,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
         norm_scaling["basis"] = basis_out
     check_dict = dict(
         nearest_vertex_to_fe_peak_mm=round(float(dv.min()), 3), peak_gap_mm=round(peak_gap, 3),
+        peak_surface_dist_mm=round(float(surf_dist), 4),
         element_size_at_peak_mm=round(h_peak, 3), peak_within_one_element=bool(peak_gap <= h_peak),
         peak_value_diff_pct=round(100 * peak_rel, 2), peak_value_within_5pct=bool(abs(peak_rel) <= 0.05),
         n_matching_points=int(pick.sum()), n_surface_points=int((dist < 0.05).sum()),
@@ -354,6 +521,17 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     if cad_mismatch:
         check_dict["cad_glb_mismatch"] = True
         check_dict["cad_glb_mismatch_note"] = cad_mismatch_note or "GLB mesh predates STEP CAD revision"
+    gov_peak = dict(
+        fe_vm_MPa=round(float(result["peak_vm"]), 2), fe_at_B=[round(float(v), 3) for v in p_fe],
+        twin_vm_MPa=round(twin_vm, 2), twin_u=round(twin_u, 4),
+        twin_at_B=[round(float(v), 3) for v in twin_at],
+        sampling=peak_sampling,
+        note="the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it",
+    )
+    if peak_sampling == "surface_point":
+        i_near = int(np.argmin(dv))
+        gov_peak["nearest_vertex_vm_MPa"] = round(float(vmv[i_near]), 2)
+        gov_peak["nearest_vertex_dist_mm"] = round(float(dv[i_near]), 3)
     meta = dict(
         format="px2.fe_field", version="1.1", part=part, mesh_set=ms["id"], glb_sha256=ms["glb_sha256"],
         n_vertices=int(len(X)), vertex_order="GLB primitive order (trimesh process=False), frame B",
@@ -367,10 +545,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                        "NOT linear (contact, plasticity or large displacement): valid at this load only")),
         scaling=norm_scaling,
         not_converged=nc_list,
-        governing_peak=dict(fe_vm_MPa=round(float(result["peak_vm"]), 2), fe_at_B=[round(float(v), 3) for v in p_fe],
-                            twin_vm_MPa=round(float(vmv[ipk]), 2), twin_u=round(float(uv[ipk]), 4),
-                            twin_at_B=[round(float(v), 3) for v in X[ipk]], note="the peak the solve reports (inside its "
-                            "peak_in window, away from held faces); colour scales should use it"),
+        governing_peak=gov_peak,
         part_max=dict(vm_MPa=round(float(vmv[ig]), 2), at_B=[round(float(v), 3) for v in X[ig]],
                       note="highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"),
         source_study=source, fe_case=result["name"], fe_key=result["key"],

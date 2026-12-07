@@ -339,9 +339,10 @@ def run_tensioner(where="winder"):
 def clamp_rigid_case(F_clamp: float = CLAMP_N_SHOT_E40, kind: str = "brace", converge: bool = True) -> dict:
     Re, Rf, n = clamp_split(kind)
     pin_B = BG.clamp_to_B([BG.PIN_LOC[0], BG.PIN_LOC[1], 0.0])
+    z_axis_B = BG.clamp_vec_B([0.0, 0.0, 1.0]).tolist()
     # Loaded arc 0..135 deg in local frame: x_loc >= 10 - 0.7072*3.025, y_loc >= -7.743 - 0.01, z_loc -17..-9.1
     arc_sel = {
-        **fe.cyl(pin_B, [0, 0, 1], BG.PIN_LOC[2], tol=0.04),
+        **fe.cyl(pin_B, z_axis_B, BG.PIN_LOC[2], tol=0.04),
         "box": _box_loc([BG.PIN_LOC[0] - 0.7072 * BG.PIN_LOC[2] - 0.01, BG.PIN_LOC[1] - 0.01, -17.01],
                         [20.0, 0.0, -9.1], 0.1),
     }
@@ -352,28 +353,34 @@ def clamp_rigid_case(F_clamp: float = CLAMP_N_SHOT_E40, kind: str = "brace", con
     floor_sel = {"box": _box_loc([2.98, -2.56, -15.0], [3.02, 2.56, 13.95], 0.1),
                  "normal": BG.clamp_vec_B([1, 0, 0]).tolist(), "centroid": True}
 
-    # Mesh size field in frame B (expressed via distance from B points? Wait: fields run in global B coords!)
-    # Use refine balls around tension wall, bore, and blind-end corner in frame B!
     p_blind_B = BG.clamp_to_B([12.1, -5.3, -9.0]).tolist()
     p_wall_B = BG.clamp_to_B([14.0, -4.0, 2.0]).tolist()
     p_pin_B = BG.clamp_to_B([10.0, -7.743, -13.0]).tolist()
+    p_zstop_B = BG.clamp_to_B([19.5, -7.5, -17.0]).tolist()
+    p_xstop_B = BG.clamp_to_B([10.0, 0.0, 22.58]).tolist()
     return dict(
         name="febow_clamp_rigid_e40",
-        geometry={"py": "docs.fe.crosscheck.bow_geom:limb_clamp_rigid"},
+        geometry={"py": "docs.fe.crosscheck.clamp_geom:limb_clamp_rigid"},
         material="7075-T6",
-        h=1.2,
+        h=1.0,
         h_peak=0.15,
         curvature=0,
         algo3d=10,
         refine=[
-            {"at": p_wall_B, "r": 12.0, "h": 0.65},
+            {"at": p_wall_B, "r": 12.0, "h": 0.6},
             {"at": p_pin_B, "r": 5.0, "h": 0.6},
             {"at": p_blind_B, "r": 0.9, "h": 0.15 if converge else 0.25},
+            {"at": p_zstop_B, "r": 1.0, "h": 0.45},
+            {"at": p_xstop_B, "r": 1.0, "h": 0.45},
         ],
         fix=[
-            fe.fix(arc_sel, "x", cyl=[pin_B.tolist(), [0.0, 0.0, 1.0]]),
-            fe.fix({"ball": BG.clamp_to_B([19.5, -7.5, -17.0]).tolist() + [2.2], "centroid": True}, "z"),
-            fe.fix({"ball": BG.clamp_to_B([10.0, 0.0, 22.0]).tolist() + [2.5], "centroid": True}, "x"),
+            fe.fix(arc_sel, "x", cyl=[pin_B.tolist(), z_axis_B]),
+            fe.fix({"ball": p_zstop_B + [0.8], "centroid": True}, "z"),
+            fe.fix(
+                {"ball": p_xstop_B + [0.8], "centroid": True},
+                "x",
+                cyl=[BG.clamp_to_B([10.0 - 1000.0, 0.0, 22.58]).tolist(), z_axis_B],
+            ),
         ],
         loads=[
             fe.force(exit_sel, BG.clamp_vec_B([0.0, -Re * F_clamp, 0.0]).tolist()),
@@ -381,17 +388,30 @@ def clamp_rigid_case(F_clamp: float = CLAMP_N_SHOT_E40, kind: str = "brace", con
             fe.force(floor_sel, BG.clamp_vec_B([-n * F_clamp, 0.0, 0.0]).tolist()),
         ],
         # Peak window = tension-side wall as a plate (z_loc -7..14.8, away from singular blind-end corner z=-9)
-        peak_in={"box": _box_loc([4.0, -5.6, -7.0], [20.0, -2.5, 14.8], 0.05)},
+        peak_in={"box": _box_loc([4.0, -5.6, -7.0], [20.0, -2.5, 14.8], 0.01)},
         allowable=503.0,
         clamp_skip=0.0,
         converge=converge,
     )
 
 
-def clamp_assembly_case(F_clamp: float = CLAMP_N_SHOT_E40, kind: str = "brace", converge: bool = True) -> dict:
-    """One-way pin contact + realistic assembly anti-tipping support (ExtLimbClamp M3 bolt ties + upper limb seat)."""
+def clamp_assembly_case(
+    F_clamp: float = CLAMP_N_SHOT_E40,
+    kind: str = "brace",
+    converge: bool = True,
+    h_blind: float = 0.14,
+    h_base: float | None = None,
+    h_wall: float = 0.65,
+    name: str | None = None,
+) -> dict:
+    """Self-equilibrating 3-body assembly: 6X25 steel pin contact + bolted ExtLimbClamp (M3 ties) + split-face contact.
+
+    100 % of the 992.5 N limb load passes through the 6X25 axle pin (no grounded LimbSeat); only a tiny rigid-body
+    axial z-stop (< 1 N) prevents free axial drift along the frictionless pin.
+    """
     Re, Rf, n = clamp_split(kind)
     pin_B = BG.clamp_to_B([BG.PIN_LOC[0], BG.PIN_LOC[1], 0.0])
+    z_axis_B = BG.clamp_vec_B([0.0, 0.0, 1.0]).tolist()
 
     exit_sel = {"box": _box_loc([17.5, -3.3, -12.45], [20.0, -2.5, 14.5], 0.1),
                 "normal": BG.clamp_vec_B([0, 1, 0]).tolist(), "body": 0, "centroid": True}
@@ -400,22 +420,20 @@ def clamp_assembly_case(F_clamp: float = CLAMP_N_SHOT_E40, kind: str = "brace", 
     floor_sel = {"box": _box_loc([2.98, -2.56, -15.0], [3.02, 2.56, 13.95], 0.1),
                  "normal": BG.clamp_vec_B([1, 0, 0]).tolist(), "body": 0, "centroid": True}
 
-    bore_sel = {**fe.cyl(pin_B, [0, 0, 1], BG.PIN_LOC[2], tol=0.04),
+    bore_sel = {**fe.cyl(pin_B, z_axis_B, BG.PIN_LOC[2], tol=0.04),
                 "box": _box_loc([6.5, -7.6, -17.01], [13.5, -4.6, -8.99], 0.1), "body": 0}
-    pin_sel = {**fe.cyl(pin_B, [0, 0, 1], 3.0, tol=0.04), "body": 1}
-    ext_bore = {**fe.cyl(pin_B, [0, 0, 1], BG.PIN_LOC[2], tol=0.04), "body": 2}
+    pin_sel = {**fe.cyl(pin_B, z_axis_B, BG.PIN_LOC[2], tol=0.04), "body": 1}
+    ext_bore = {**fe.cyl(pin_B, z_axis_B, BG.PIN_LOC[2], tol=0.04), "body": 2}
 
-    m3_1_0 = {**fe.cyl(BG.clamp_to_B([3.49, -5.5, -13.0]), BG.clamp_vec_B([0, 1, 0]), 1.25, tol=0.04), "body": 0}
-    m3_1_2 = {**fe.cyl(BG.clamp_to_B([3.49, -10.5, -13.0]), BG.clamp_vec_B([0, 1, 0]), 1.25, tol=0.04), "body": 2}
-    m3_2_0 = {**fe.cyl(BG.clamp_to_B([16.51, -5.5, -13.0]), BG.clamp_vec_B([0, 1, 0]), 1.25, tol=0.04), "body": 0}
-    m3_2_2 = {**fe.cyl(BG.clamp_to_B([16.51, -10.5, -13.0]), BG.clamp_vec_B([0, 1, 0]), 1.25, tol=0.04), "body": 2}
+    split_0 = {"box": _box_loc([-0.05, -7.55, -17.05], [20.05, -7.45, -8.95], 0.02),
+               "normal": BG.clamp_vec_B([0, -1, 0]).tolist(), "body": 0, "centroid": True}
+    split_2 = {"box": _box_loc([-0.05, -7.55, -17.05], [20.05, -7.45, -8.95], 0.02),
+               "normal": BG.clamp_vec_B([0, 1, 0]).tolist(), "body": 2, "centroid": True}
 
-    comp_wall = {"box": _box_loc([3.0, 2.53, 2.0], [20.0, 2.57, 14.5], 0.1),
-                 "normal": BG.clamp_vec_B([0, -1, 0]).tolist(), "body": 0, "centroid": True}
-    seat_top = {"box": _box_loc([3.0, 2.52, 2.0], [20.0, 2.56, 14.5], 0.1),
-                "normal": BG.clamp_vec_B([0, 1, 0]).tolist(), "body": 3, "centroid": True}
-    seat_bot = {"box": _box_loc([3.0, 0.48, 2.0], [20.0, 0.52, 14.5], 0.1),
-                "normal": BG.clamp_vec_B([0, -1, 0]).tolist(), "body": 3, "centroid": True}
+    m3_1_0 = {**fe.cyl(BG.clamp_to_B([3.493, -5.5, -13.0]), BG.clamp_vec_B([0, 1, 0]), 1.25, tol=0.04), "body": 0}
+    m3_1_2 = {**fe.cyl(BG.clamp_to_B([3.493, -10.5, -13.0]), BG.clamp_vec_B([0, 1, 0]), 1.25, tol=0.04), "body": 2}
+    m3_2_0 = {**fe.cyl(BG.clamp_to_B([16.507, -5.5, -13.0]), BG.clamp_vec_B([0, 1, 0]), 1.25, tol=0.04), "body": 0}
+    m3_2_2 = {**fe.cyl(BG.clamp_to_B([16.507, -10.5, -13.0]), BG.clamp_vec_B([0, 1, 0]), 1.25, tol=0.04), "body": 2}
 
     pin_end_lo = {"box": _box_loc([6.5, -11.0, -17.02], [13.5, -4.5, -16.98], 0.05), "body": 1}
     pin_end_hi = {"box": _box_loc([6.5, -11.0, -9.12], [13.5, -4.5, -9.08], 0.05), "body": 1}
@@ -423,25 +441,26 @@ def clamp_assembly_case(F_clamp: float = CLAMP_N_SHOT_E40, kind: str = "brace", 
     p_wall_B = BG.clamp_to_B([14.0, -4.0, 2.0]).tolist()
     p_pin_B = BG.clamp_to_B([10.0, -7.743, -13.0]).tolist()
     p_blind_B = BG.clamp_to_B([12.1, -5.3, -9.0]).tolist()
+    p_zstop_B = BG.clamp_to_B([19.5, -7.5, -17.0]).tolist()
 
     return dict(
-        name="febow_clamp_assembly_e40" if converge else "febow_clamp_assembly_probe",
-        geometry={"py": "docs.fe.crosscheck.bow_geom:limb_clamp_assembly"},
-        material=["7075-T6", "steel", "7075-T6", {"name": "GFRP-seat", "E": 35000.0, "nu": 0.30, "Sy": 500.0}],
-        h=1.7 if converge else 1.6,
+        name=name or ("febow_clamp_assembly_e40" if converge else "febow_clamp_assembly_probe"),
+        geometry={"py": "docs.fe.crosscheck.clamp_geom:limb_clamp_assembly"},
+        material=["7075-T6", "steel", "7075-T6"],
+        h=h_base if h_base is not None else (1.6 if converge else 1.8),
         h_peak=0.2,
         curvature=0,
         algo3d=10,
         refine=[
-            {"at": p_wall_B, "r": 12.0, "h": 0.75},
+            {"at": p_wall_B, "r": 12.0, "h": h_wall},
             {"at": p_pin_B, "r": 5.5, "h": 0.75},
-            {"at": p_blind_B, "r": 0.8, "h": 0.14 if converge else 0.25},
+            {"at": p_blind_B, "r": 0.65 if h_blind <= 0.11 else 0.8, "h": h_blind},
+            {"at": p_zstop_B, "r": 1.0, "h": 0.5},
         ],
         fix=[
             fe.fix(pin_end_lo, "xyz"),
             fe.fix(pin_end_hi, "xy"),
-            fe.fix(seat_bot, "xyz"),
-            fe.fix({"box": _box_loc([7.0, -2.0, 21.95], [13.0, 2.0, 22.05], 0.05), "body": 0, "centroid": True}, "z"),
+            fe.fix({"ball": p_zstop_B + [0.9], "body": 0, "centroid": True}, "z"),
         ],
         ties=[
             fe.tie(m3_1_0, m3_1_2, "xyz"),
@@ -450,7 +469,7 @@ def clamp_assembly_case(F_clamp: float = CLAMP_N_SHOT_E40, kind: str = "brace", 
         contacts=[
             fe.contact(bore_sel, pin_sel, mu=0.0, k=5 * 71700.0),
             fe.contact(ext_bore, pin_sel, mu=0.0, k=5 * 71700.0),
-            fe.contact(comp_wall, seat_top, mu=0.0, k=5 * 35000.0),
+            fe.contact(split_0, split_2, mu=0.0, k=5 * 71700.0),
         ],
         loads=[
             fe.force(exit_sel, BG.clamp_vec_B([0.0, -Re * F_clamp, 0.0]).tolist()),
@@ -458,11 +477,23 @@ def clamp_assembly_case(F_clamp: float = CLAMP_N_SHOT_E40, kind: str = "brace", 
             fe.force(floor_sel, BG.clamp_vec_B([-n * F_clamp, 0.0, 0.0]).tolist()),
         ],
         first_inc=0.5,
-        peak_in={"box": _box_loc([4.0, -5.6, -7.0], [20.0, -2.5, 14.8], 0.05), "body": 0},
-        allowable=[503.0, 1300.0, 503.0, 500.0],
+        peak_in={"box": _box_loc([4.0, -5.6, -7.0], [20.0, -2.5, 14.8], 0.01), "body": 0},
+        allowable=[503.0, 1300.0, 503.0],
         clamp_skip=0.0,
         converge=converge,
     )
+
+
+def _solve_with_retry(case_dict: dict, where: str):
+    for attempt in range(3):
+        try:
+            return fe.solve(case_dict, where=where)
+        except fe.FEError as exc:
+            if attempt < 2 and ("stopped responding" in str(exc) or "ssh timed out" in str(exc)):
+                import time
+                time.sleep(15)
+                continue
+            raise
 
 
 def _clamp_regions(r) -> dict:
@@ -493,41 +524,32 @@ def _clamp_regions(r) -> dict:
 
 
 def run_clamp(where="winder", probe_only=False):
-    out = {"step": "docs/fe/inputs/LimbClamp.step", "load_N": CLAMP_N_SHOT_E40, "models": {}}
+    out = {"step": "docs/fe/inputs/LimbClamp.step", "load_N": CLAMP_N_SHOT_E40, "models": {}, "blind_end_corner_study": []}
     if probe_only:
-        c = clamp_assembly_case(converge=False)
-        for attempt in range(3):
-            try:
-                r = fe.solve(c, where=where)
-                break
-            except fe.FEError as exc:
-                if attempt < 2 and ("stopped responding" in str(exc) or "ssh timed out" in str(exc)):
-                    import time
-                    time.sleep(15)
-                    continue
-                raise
+        c = clamp_assembly_case(converge=False, h_blind=0.25, h_base=1.8, h_wall=0.85, name="febow_clamp_assy_probe")
+        r = _solve_with_retry(c, where)
         app, reac = np.array(r["applied"]), np.array(r["reaction"])
         eq_pct = 100.0 * np.linalg.norm(app + reac) / max(np.linalg.norm(app), 1e-6)
-        print("PROBE:", r["key"], "disp:", _clamp_regions(r)["max_disp_clamp_mm"], "eq_err%:", round(eq_pct, 4))
+        r_pin = np.array(r["reactions"]["FIX0"]) + np.array(r["reactions"]["FIX1"])
+        pin_frac = 100.0 * np.linalg.norm(r_pin) / max(np.linalg.norm(app), 1e-6)
+        regs = _clamp_regions(r)
+        print(
+            "PROBE:", r["key"], "disp:", regs["max_disp_clamp_mm"], "eq_err%:", round(eq_pct, 4),
+            "pin_load%:", round(pin_frac, 3), "z_stop_N:", r["reactions"]["FIX2"][2],
+            "plate_MPa:", regs["tension_wall_plate_z_gt_m7"]["vm_MPa"],
+            "blind_MPa:", regs["blind_end_pin_corner"]["vm_MPa"],
+        )
         return
 
     for label, c in [
         ("rigid_pin_baseline", clamp_rigid_case(converge=True)),
-        ("assembly_contact", clamp_assembly_case(converge=True)),
+        ("assembly_contact", clamp_assembly_case(converge=True, h_blind=0.14, h_base=1.6, h_wall=0.65)),
     ]:
-        for attempt in range(3):
-            try:
-                r = fe.solve(c, where=where)
-                break
-            except fe.FEError as exc:
-                if attempt < 2 and ("stopped responding" in str(exc) or "ssh timed out" in str(exc)):
-                    import time
-                    time.sleep(15)
-                    continue
-                raise
+        r = _solve_with_retry(c, where)
         app, reac = np.array(r["applied"]), np.array(r["reaction"])
         eq_pct = 100.0 * np.linalg.norm(app + reac) / max(np.linalg.norm(app), 1e-6)
-        out["models"][label] = {
+        regs = _clamp_regions(r)
+        entry = {
             "fe_key": r["key"],
             "linear": r["linear"],
             "n_nodes": r["n_nodes"],
@@ -542,7 +564,7 @@ def run_clamp(where="winder", probe_only=False):
             "change_pct": round(float(r["change_pct"]), 2) if r["change_pct"] is not None else None,
             "convergence": r["convergence"],
             "peaks_by_pass": r["peaks_by_pass"],
-            "regions": _clamp_regions(r),
+            "regions": regs,
             "applied_N": [round(float(v), 3) for v in app],
             "reaction_N": [round(float(v), 3) for v in reac],
             "reactions_per_fix": r["reactions"],
@@ -552,6 +574,58 @@ def run_clamp(where="winder", probe_only=False):
             "solve_s": round(float(r["solve_s"]), 1),
             "mem_GB": round(float(r["mem_GB"]), 2),
         }
+        if label == "assembly_contact":
+            r_pin = np.array(r["reactions"]["FIX0"]) + np.array(r["reactions"]["FIX1"])
+            r_pin_loc = r_pin @ BG.R_CLAMP.T
+            entry["pin_reaction_N"] = [round(float(v), 3) for v in r_pin]
+            entry["pin_reaction_loc_N"] = [round(float(v), 3) for v in r_pin_loc]
+            entry["pin_load_fraction_pct"] = round(float(100.0 * np.linalg.norm(r_pin) / max(np.linalg.norm(app), 1e-6)), 3)
+            entry["z_stop_reaction_N"] = [round(float(v), 4) for v in r["reactions"]["FIX2"]]
+        out["models"][label] = entry
+
+    # Blind-end bore corner mesh refinement study (only finished Winder solves recorded)
+    assy = out["models"]["assembly_contact"]
+    corner_runs = []
+    for h_b, c_b in [
+        (0.25, clamp_assembly_case(converge=False, h_blind=0.25, h_base=1.8, h_wall=0.85, name="febow_clamp_assy_probe")),
+        (0.14, None),
+        (0.09, clamp_assembly_case(converge=False, h_blind=0.09, h_base=1.9, h_wall=0.9, name="febow_clamp_assy_h009")),
+    ]:
+        if c_b is None:
+            corner_runs.append({
+                "h_blind_mm": h_b,
+                "fe_key": assy["fe_key"],
+                "n_nodes": assy["n_nodes"],
+                "blind_end_vm_MPa": assy["regions"]["blind_end_pin_corner"]["vm_MPa"],
+                "at_loc": assy["regions"]["blind_end_pin_corner"]["at_loc"],
+                "at_B": assy["regions"]["blind_end_pin_corner"]["at_B"],
+                "eq_err_pct": assy["eq_err_pct"],
+                "pin_load_fraction_pct": assy["pin_load_fraction_pct"],
+                "solve_s": assy["solve_s"],
+                "mem_GB": assy["mem_GB"],
+            })
+            continue
+        rb = _solve_with_retry(c_b, where)
+        app_b, reac_b = np.array(rb["applied"]), np.array(rb["reaction"])
+        eq_b = 100.0 * np.linalg.norm(app_b + reac_b) / max(np.linalg.norm(app_b), 1e-6)
+        r_pin_b = np.array(rb["reactions"]["FIX0"]) + np.array(rb["reactions"]["FIX1"])
+        pin_frac_b = 100.0 * np.linalg.norm(r_pin_b) / max(np.linalg.norm(app_b), 1e-6)
+        reg_b = _clamp_regions(rb)
+        bc = reg_b["blind_end_pin_corner"]
+        corner_runs.append({
+            "h_blind_mm": h_b,
+            "fe_key": rb["key"],
+            "n_nodes": rb["n_nodes"],
+            "blind_end_vm_MPa": bc["vm_MPa"],
+            "at_loc": bc["at_loc"],
+            "at_B": bc["at_B"],
+            "eq_err_pct": round(float(eq_b), 4),
+            "pin_load_fraction_pct": round(float(pin_frac_b), 3),
+            "solve_s": round(float(rb["solve_s"]), 1),
+            "mem_GB": round(float(rb["mem_GB"]), 2),
+        })
+    out["blind_end_corner_study"] = corner_runs
+
     OUT_CLAMP.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("Wrote", OUT_CLAMP)
 
