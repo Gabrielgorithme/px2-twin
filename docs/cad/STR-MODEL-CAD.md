@@ -1,10 +1,12 @@
-# STR-MODEL-CAD change log: sized strings and cables in CAD (partial, round 1)
+# STR-MODEL-CAD change log: sized strings and cables in CAD (partial, round 2)
 
-- **Backup before first edit:** `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-06_STR-MODEL-CAD_run2.zip` (218 files, `testzip: None`, mtime `2026-12-06 23:18:46`).
+- **Backups before edits:**
+  - Round 1: `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-06_STR-MODEL-CAD_run2.zip` (218 files, `testzip: None`, mtime `2026-12-06 23:18:46`).
+  - Round 2: `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-07_STR-MODEL-CAD_run2.zip` (218 files, `testzip: None`, `70,693,751` bytes, mtime `2026-12-07 01:00:53`).
 - **Snapshot:** `data/cad_snapshots/2026-12-06_STR-MODEL-CAD_strings.json`.
 - **Tool:** `docs/cad/CAD-STR/sw_build_strings.py` (`resize_string_part`), `docs/cad/CAD-STR/string_geometry.json` (`SIZED = True`, `PRELOAD_DX = 0.0`, knobs `(b)`).
-- **Mtime audit:** Only `LoadCableP_ext.SLDPRT` (`23:36:06`), `LoadCableM_ext.SLDPRT` (`23:43:11`), and `PreloadCableP_ext.SLDPRT` (`23:46:07`) have `LastWriteTime` newer than the backup zip. No other `.SLDPRT` or `.SLDASM` under `OneDrive\PX2` was saved. No string/cable STEP files exist in `OneDrive\PX2\STEP`.
-- **Session stop:** SolidWorks stopped answering inside `resize_string_part("PreloadCableM_ext")` (MCP job 15 ran > 1008 s after `inv0 done at 4.8 s`). Left running for the coordinator (`needs_human`, DESIGN_LOCK §6).
+- **Mtime audit:** Across all `.SLDPRT` and `.SLDASM` files under `C:\Users\gabri\OneDrive\PX2`, only `Components\Strings\PreloadCableM_ext.SLDPRT` (`2026-12-07 01:12:30`) has `LastWriteTime` newer than the Round 2 backup zip (plus the `~$PreloadPrimaryString_ext.SLDPRT` lock file created at `01:12:57`). Combined with Round 1 (`LoadCableP_ext` `23:36:06`, `LoadCableM_ext` `23:43:11`, `PreloadCableP_ext` `23:46:07`) and STR-MODEL (`LoadPrimaryString_ext` `06:01:39`), 5 of 6 parts are saved at STR-SIZE diameters; no other `.SLDPRT` or `.SLDASM` was saved. No string/cable STEP files exist in `OneDrive\PX2\STEP`.
+- **Session stop:** SolidWorks stopped answering inside job 11 on `PreloadPrimaryString_ext` (ran > 631 s with `save=False` and no stdout output after creating `~$PreloadPrimaryString_ext.SLDPRT` at `01:12:57`). Left running for the coordinator without killing SolidWorks or deleting the lock (`needs_human`, DESIGN_LOCK §6).
 
 ## 1. Per-part state (`OneDrive\PX2\Components\Strings\`, `cad_read`)
 
@@ -14,8 +16,8 @@
 | `LoadCableP_ext` | **Redrawn & saved** (`23:36:06`, 0 errors, 0 warnings) | 3 | 1212.346 | `Path_Span` 151.0952, `Path_EyeH1` 53.2450, `Path_EyeKnob` 55.5957 (all `0.0000`) | `[]` (all 3 fully defined) | `Cord_Span` 3.0 → 2.243, `Cord_EyeH1` 3.0 → 2.363, `Cord_EyeKnob` 3.0 → 2.957 |
 | `LoadCableM_ext` | **Redrawn & saved** (`23:43:11`, 0 errors, 0 warnings) | 3 | 1212.180 | `Path_Span` 151.0532, `Path_EyeH1` 53.2450, `Path_EyeKnob` 55.5957 (all `0.0000`) | `[]` (all 3 fully defined) | `Cord_Span` 3.0 → 2.243, `Cord_EyeH1` 3.0 → 2.363, `Cord_EyeKnob` 3.0 → 2.957 |
 | `PreloadCableP_ext` | **Redrawn & saved** (`23:46:07`, 0 errors, 0 warnings) | 3 | 1204.349 | `Path_Span` 149.0714, `Path_EyeH1` 53.2450, `Path_EyeKnob` 55.5957 (all `0.0000`) | `[]` (all 3 fully defined) | `Cord_Span` 3.0 → 2.243, `Cord_EyeH1` 3.0 → 2.363, `Cord_EyeKnob` 3.0 → 2.957 |
-| `PreloadCableM_ext` | **Pending** (SolidWorks hung in job 15 > 1008 s; untouched on disk, `2026-12-04 13:33:24`) | — | — | — | — | Still Ø3.0 |
-| `PreloadPrimaryString_ext` | **Pending** (not started; untouched on disk, `2026-12-04 13:32:44`) | — | — | — | — | Still Ø3.0 |
+| `PreloadCableM_ext` | **Redrawn & saved (Round 2)** (`2026-12-07 01:12:30`, 0 errors, 0 warnings) | 3 | 1204.095 | `Path_Span` 149.0071, `Path_EyeH1` 53.2450, `Path_EyeKnob` 55.5957 (all `0.0000`) | `[]` (all 3 fully defined) | `Cord_Span` 3.0 → 2.243, `Cord_EyeH1` 3.0 → 2.363, `Cord_EyeKnob` 3.0 → 2.957 |
+| `PreloadPrimaryString_ext` | **Pending** (SolidWorks hung in job 11 > 631 s with `save=False`; untouched on disk, `2026-12-04 13:32:44`, volume `4288.171`) | — | — | — | — | Still Ø3.0 |
 
 Note: `flat_mill_check` is built for milled plates and does not apply to flexible cord sweeps.
 
@@ -24,6 +26,7 @@ Note: `flat_mill_check` is built for milled plates and does not apply to flexibl
 - **`LoadCableP_ext`:** `body 0: convex R1.500 faces 3 -> 0`, `body 1: convex R1.500 faces 3 -> 0`, `body 2: plane faces 2 -> 0`, `body 2: convex R1.500 faces 3 -> 0`.
 - **`LoadCableM_ext`:** `body 0: convex R1.500 faces 3 -> 0`, `body 1: convex R1.500 faces 3 -> 0`, `body 2: plane faces 2 -> 0`, `body 2: convex R1.500 faces 3 -> 0`.
 - **`PreloadCableP_ext`:** `body 0: plane faces 2 -> 0`, `body 0: convex R1.500 faces 3 -> 0`, `body 1: convex R1.500 faces 3 -> 0`, `body 2: convex R1.500 faces 3 -> 0`.
+- **`PreloadCableM_ext` (Round 2):** `body 0: convex R1.500 faces 3 -> 0`, `body 1: convex R1.500 faces 3 -> 0`, `body 2: convex R1.500 faces 3 -> 0` (before volume `1835.338` → after `1204.095 mm³`).
 
 **Explanation:** Every line is intended. Replacing the Ø3.0 circular profile (`R1.500`) on all three sweeps with the STR-SIZE cord diameters (`Ø2.243 / Ø2.363 / Ø2.957`) removes all `R1.500` convex faces. On one closed eye loop body (`body 2` on Load cables, `body 0` on PreloadCableP), the resized circular-profile sweep merges the two throat end-cap planar faces (`plane faces 2 -> 0`).
 
@@ -38,13 +41,13 @@ Note: `flat_mill_check` is built for milled plates and does not apply to flexibl
 
 ## 4. Interference & clearance table
 
-**Pending:** Not run because `PreloadCableM_ext` and `PreloadPrimaryString_ext` are still at Ø3.0 and `A. Strings` Preload transforms are still at `x = +231.7239 mm`.
+**Pending:** Not run because `PreloadPrimaryString_ext` is still at Ø3.0 and `A. Strings` Preload transforms are still at `x = +231.7239 mm`.
 
-## 5. To finish (Round 2 after SolidWorks restart)
+## 5. To finish (Round 3 after SolidWorks restart & lock cleanup)
 
-1. New round-2 backup zip of `C:\Users\gabri\OneDrive\PX2`.
-2. Verify `dialogs()` and `open_windows()`. Note: `resize_string_part` deletes all sketch points including the non-deletable sketch origin, which raises a non-modal `swBalloonTip` (`"Entities which do not belong to the active sketch cannot be deleted."`) that causes `cad_tools.quiet()` to raise on the next call; dismiss any verified `swBalloonTip` (never `#32770`) before entering `quiet()`.
-3. Run `resize_string_part` (with `CAD_STR_DIR` set to the worktree's `docs\cad\CAD-STR`) on `PreloadCableM_ext`, then `PreloadPrimaryString_ext`, saving and closing after each with `inventory_diff`, `sketch_audit`, and `part_check`.
+1. New round-3 backup zip of `C:\Users\gabri\OneDrive\PX2` (and archive the stale `~$PreloadPrimaryString_ext.SLDPRT` lock file after SolidWorks restart).
+2. Verify `dialogs()` and `open_windows()`. Close any verified startup `swWelcomeScreen` (`WM_CLOSE`) and hide any verified `swBalloonTip` (`ShowWindow(..., SW_HIDE)` — note `WM_CLOSE` alone did not dismiss `swBalloonTip` in Round 2; never touch `#32770` or unknown dialogs) before entering `quiet()`.
+3. Run `PreloadPrimaryString_ext` **first** in the fresh SolidWorks session (with `CAD_STR_DIR` set to the worktree's `docs\cad\CAD-STR`). If `resize_string_part` hangs again on `PreloadPrimaryString_ext`, run it in small steps (open + `inv0` in one call, redraw sketches without `_define`, then `sketch_define` per sketch and add the 4 new sweeps one at a time) to isolate which step blocks SolidWorks, then verify `inventory_diff`, `sketch_audit`, `part_check`, and `save_verified`.
 4. In `A. Strings.SLDASM` (`Preload` config), set `PreloadPrimaryString_ext-1`, `PreloadCableP_ext-1`, and `PreloadCableM_ext-1` transforms to identity, keep them fixed, rebuild both configs, and save `A. Strings.SLDASM`.
 5. Open `PX2.SLDASM` in `Load`, rebuild, verify `whats_wrong == []` and `nothing_moved` vs baseline, and save `PX2.SLDASM` in `Load` (do not save after switching to `Preload`).
 6. Switch `PX2.SLDASM` to `Preload` in memory (without saving) and measure interferences + minimum clearances (`IMeasure`) in both `Load` and `Preload` against cam grooves, posts, `NutV2`, `BoltGuide`, `BoltHoldArm`, slider/carriage plates, `LimbClamp`/`ExtLimbClamp`, `CableKnob`, and `Tensioner`, including STR-SIZE tolerance-band worst-case clearances.
