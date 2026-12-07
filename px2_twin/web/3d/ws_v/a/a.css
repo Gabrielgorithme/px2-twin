@@ -340,3 +340,30 @@ body.va .fe-meta > div, body.va .fe-panel > div { margin: 2px 0; }
 body.va .fe-nc-box { margin-top: 4px; padding: 4px 6px; border: 1px solid var(--hair); border-radius: 3px; }
 body.va .fe-nc-box ul { margin: 3px 0 0 16px; padding: 0; }
 body.va.va-dark .va-contour .fe-ctrl select { background: #1f2329; color: var(--ink); border-color: var(--line); }
+
+/* ---------------------------------------------------------------- PERF-5: ?perf=1 Measure modal */
+body.va .va-perf-modal { position: fixed; z-index: 45; left: 50%; top: calc(var(--topH) + 12px); transform: translateX(-50%);
+  width: min(680px, calc(100vw - 24px)); max-height: calc(100vh - var(--topH) - var(--tlH) - 24px);
+  background: var(--pan2); border: 1px solid var(--hair); border-radius: 3px; overflow: auto; font-size: 13px; }
+body.va .va-perf-modal[hidden] { display: none; }
+body.va .va-perf-modal > .wt { cursor: default; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--hair); }
+body.va .va-perf-close { font: 13px "Segoe UI", system-ui, sans-serif; background: none; border: 1px solid var(--hair);
+  border-radius: 3px; padding: 2px 8px; cursor: pointer; color: var(--ink); }
+body.va .va-perf-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+body.va .va-perf-meta, body.va .va-perf-notes { font-size: 13px; line-height: 1.4; }
+body.va .va-perf-status { font-weight: 600; color: var(--acc); font-size: 13px; }
+body.va .va-perf-table-wrap { overflow-x: auto; }
+body.va .va-perf-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+body.va .va-perf-tbl th, body.va .va-perf-tbl td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+body.va .va-perf-tbl th { color: var(--mut); font-weight: 600; }
+body.va .va-perf-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+body.va .va-perf-actions button { font: 13px "Segoe UI", system-ui, sans-serif; padding: 5px 12px; border: 1px solid var(--hair);
+  border-radius: 3px; background: var(--pan); color: var(--ink); cursor: pointer; }
+body.va .va-perf-actions button:disabled { opacity: 0.5; cursor: default; }
+body.va .va-perf-raw textarea { width: 100%; box-sizing: border-box; font: 13px/1.35 var(--mono); margin-top: 6px;
+  background: var(--pan); color: var(--ink); border: 1px solid var(--hair); border-radius: 3px; padding: 6px; }
+body.va.va-dark .va-perf-actions button, body.va.va-dark .va-perf-close, body.va.va-dark .va-perf-raw textarea {
+  background: #1f2329; color: var(--ink); border-color: var(--line); }
+@media (max-width: 767px) {
+  body.va .va-perf-modal { top: 8px; max-height: calc(100vh - 16px); }
+}

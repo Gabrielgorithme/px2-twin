@@ -14,6 +14,8 @@ let glOrig = null;
 let glCounts = null;
 const domObs = new Map();
 
+const recWeight = (r) => (r.type === "childList" ? Math.max(1, r.addedNodes ? r.addedNodes.length : 1) : 1);
+
 export const perf = {
   on: _initialOn,
 
@@ -101,7 +103,7 @@ export const perf = {
       const entry = { obs: null, count: 0 };
       if (el && typeof MutationObserver !== "undefined") {
         const obs = new MutationObserver((records) => {
-          entry.count += records.length;
+          for (const r of records) entry.count += recWeight(r);
         });
         obs.observe(el, { childList: true, subtree: true, characterData: true, attributes: true });
         entry.obs = obs;
@@ -116,7 +118,7 @@ export const perf = {
     for (const [id, entry] of domObs.entries()) {
       if (entry.obs) {
         const recs = entry.obs.takeRecords();
-        if (recs.length) entry.count += recs.length;
+        for (const r of recs) entry.count += recWeight(r);
       }
       out[id] = entry.count;
     }

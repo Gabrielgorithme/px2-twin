@@ -2,6 +2,99 @@
   "date": "2026-12-06T23:21:20Z",
   "commit": "bff3381f",
   "code_state": "main @ bff3381f + PERF-0 instrumentation (timer marks only, no behaviour change)",
+  "limits": {
+    "hook_frame_per_step": {
+      "playback": 1,
+      "orbit": 0,
+      "reason": "PERF-W2D / PERF-1: exactly one frame hook per setU(), zero while orbiting a still pose."
+    },
+    "looks_apply_per_step": {
+      "max": 0,
+      "reason": "PERF-1: looks.apply() is skipped on sample steps when the appearance signature is unchanged."
+    },
+    "new_materials_selected_60_steps": {
+      "max": 0,
+      "reason": "PERF-1: selected-part highlight material is cached and reused across sample steps."
+    },
+    "fe_uploads_per_step_vs_off": {
+      "max": 0,
+      "reason": "GPU-1 / FE-DMESH: static FE buffers/textures are uploaded once; sample steps write uniforms only (scenarios C & D vs B)."
+    },
+    "compile_shader_after_warmup": {
+      "max": 0,
+      "reason": "GPU-1 / FE-DMESH: all shader programs compile during warm-up; zero compileShader calls in steady steps."
+    },
+    "max_fe_shader_programs": {
+      "max": 4,
+      "reason": "GPU-1 / FE-DMESH: at most 4 FE shader programs (2 looks x smooth/flat shading), shared across all FE parts via customProgramCacheKey."
+    },
+    "hidden_panel_mutations_per_step": {
+      "max": 0,
+      "panels": [
+        "#tree",
+        "#effort-legend",
+        "#effort-panel"
+      ],
+      "reason": "PERF-1: hidden drawers skip DOM updates during playback and flush once when opened."
+    },
+    "contour_legend_mutations_per_step": {
+      "max": 3,
+      "panel": "#ws-contour",
+      "reason": "PERF-1: sample steps update at most 3 text/badge nodes in #ws-contour (no innerHTML rebuild)."
+    },
+    "orbit_shadow_renders": {
+      "max": 0,
+      "reason": "PERF-3: shadowMap.autoUpdate=false so camera orbit never re-renders the shadow map."
+    },
+    "fe_scale_requests_on_setting_change": {
+      "max": 0,
+      "reason": "FE-LIVE: fe_scales rides inside POST /api/twin/timeline so setting changes issue 0 /api/fe_fields/scale requests."
+    },
+    "scale15_steady_uploads": {
+      "max": 0,
+      "reason": "FE-DMESH: steady 300 frames of 15 FE parts x 3 load cases (Scenario E) swap attributes/uniforms with 0 GL uploads and 0 compiles."
+    },
+    "draw_calls_playback_max": {
+      "baseline": 465,
+      "headroom_pct": 5,
+      "max": 488,
+      "reason": "PERF-5: playback main-pass draw calls (465 recorded + 5% headroom) guard against leaked meshes or unbatched outlines."
+    },
+    "draw_calls_orbit_max": {
+      "baseline": 478,
+      "headroom_pct": 5,
+      "max": 501,
+      "reason": "PERF-5: still-pose orbit main-pass draw calls (478 recorded + 5% headroom)."
+    },
+    "draw_calls_orbit_shadows_on_max": {
+      "baseline": 479,
+      "headroom_pct": 5,
+      "max": 502,
+      "reason": "PERF-3 / PERF-5: orbit draw calls with shadows enabled (479 recorded + 5% headroom) catch shadow-pass regressions."
+    },
+    "overlay_allocations_per_step": {
+      "max": null,
+      "recorded_only": true,
+      "observed_per_step": {
+        "geometries": 26.65,
+        "materials": 21.467,
+        "labels": 4.95
+      },
+      "reason": "Recorded only (no limit set): overlay geometry/material/label pooling belongs to parked PERF-2."
+    },
+    "ratio_fe_on_vs_off_max": {
+      "max": 1.15,
+      "reason": "GPU-1 / FE-DMESH: FE-on step median stays within 1.15x of effort-only FE-off in the same interleaved 30-step run."
+    },
+    "ratio_scen_d_vs_c_max": {
+      "max": 1.3,
+      "reason": "GPU-1 / PERF-5: 20-part/100k-vertex synthetic FE set (Scenario D) stays within 1.30x of demo FE (Scenario C) in the same interleaved run."
+    },
+    "paired_refresh_effort_reduction_pct_min": {
+      "min": 60.0,
+      "reason": "PERF-1: same-run paired refreshEffort speedup vs legacy path stays at least 60%."
+    }
+  },
   "active_workers": 4,
   "active_workers_note": "3 run2 workers + 1 merge-suite shard running concurrently on the PC",
   "cpu_load_pct": {

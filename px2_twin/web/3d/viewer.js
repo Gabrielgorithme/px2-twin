@@ -104,7 +104,7 @@ loadCard.step("start", "Starting 3D drawing");
 // PERF-3: preserveDrawingBuffer only when a check, still or record URL flag asks to read pixels/frames asynchronously.
 const SMALL = isSmallScreen();
 const PRESERVE_BUFFER_FLAGS = [
-  "selftest", "vacheck", "lookcheck", "themecheck", "edgecheck", "fecheck", "w2dcheck", "perfcheck", "perf",
+  "selftest", "vacheck", "lookcheck", "themecheck", "edgecheck", "fecheck", "w2dcheck", "perfcheck",
   "still", "record", "grab",
 ];
 const PRESERVE_BUFFER = PRESERVE_BUFFER_FLAGS.some((k) => {
