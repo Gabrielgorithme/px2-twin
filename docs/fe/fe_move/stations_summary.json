@@ -84,12 +84,12 @@
   "ratio": 8,
   "n_coarse": 51,
   "window": 32,
-  "n_rows": 14137,
-  "max_windows": 8,
+  "n_rows": 18917,
+  "max_windows": 9,
   "eps": 0.004259233756198958
  },
  "encoder_error": null,
- "total_bytes": 39847904,
+ "total_bytes": 42295264,
  "t_factorize_s": 18.01,
  "t_solve_all_s": 621.42,
  "ref_bridge_diff_pct": -0.0102,
@@ -122,5 +122,7 @@
    "diff_pct": 0.0007
   }
  ],
- "max_dec_err_u": 1.9e-05
+ "max_dec_err_comp_MPa": 0.003768,
+ "max_dec_err_vm_MPa": 0.003817,
+ "max_dec_err_u": 8e-06
 }

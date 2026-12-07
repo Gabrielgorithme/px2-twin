@@ -18,17 +18,26 @@
    "source": "FE-CCX cross-check of MID-BR pick (docs/fe/crosscheck/mid_br.py, midbr_asdrawn_m130p14; next_cad_fe_key d1c49d1a973acd20 once stow groove is in the GLB)",
    "next_cad_fe_key": "d1c49d1a973acd20",
    "scaling": {
-    "mode": "linear",
-    "channel": "slot_front_N",
+    "mode": "moving",
+    "station_cache": "moving_midplate_v1",
+    "ratio": 8,
+    "w_chunk": 32,
+    "max_live_force_N": 356.0890886674828,
     "ref_load_N": 150.32328416916684,
-    "ref_source": "MID-BR L1 cocking @ string_x -130.14 (E40)",
-    "ratio_check": {
-     "other_channel": "slot_rear_N",
-     "ref_ratio": 0.07803665913837059,
-     "tol": 0.15
-    },
+    "ref_pins": [
+     {
+      "id": "front_pin_lower_wall",
+      "p_mm": -107.343,
+      "force_N": 150.32328416916684
+     },
+     {
+      "id": "rear_pin_lower_wall",
+      "p_mm": -127.343,
+      "force_N": 11.730726892674477
+     }
+    ],
     "valid_u_max": 1.0,
-    "note": "Linear elastic MidPlateV2 bridge; scales with front pin slot normal |N1| (carriage_statics); ratio_check watches N2/N1 drift."
+    "note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch)."
    },
    "not_converged": []
   }

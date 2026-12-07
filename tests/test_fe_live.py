@@ -54,14 +54,24 @@ def _make_15_fields(base_dir, payload):
                 ],
             }
         elif i == 3:
-            m["scaling"]["ref_load_N"] = 20.0
+            m["scaling"] = {
+                "mode": "linear",
+                "channel": chans[i % len(chans)],
+                "ref_load_N": 20.0,
+                "valid_u_max": 1.0,
+            }
         elif i == 4:
             m["scales_linearly"] = False
         elif i == 5:
             m.pop("scaling")
         else:
-            m["scaling"]["channel"] = chans[i % len(chans)]
-            m["scaling"]["ratio_check"]["other_channel"] = chans[(i + 5) % len(chans)]
+            m["scaling"] = {
+                "mode": "linear",
+                "channel": chans[i % len(chans)],
+                "ref_load_N": 150.32328416916684,
+                "ratio_check": {"other_channel": chans[(i + 5) % len(chans)], "ref_ratio": 0.08, "tol": 0.15},
+                "valid_u_max": 1.0,
+            }
         d = base_dir / f"Part{i:02d}"
         d.mkdir(parents=True)
         (d / "case.json").write_text(json.dumps(m), encoding="utf-8", newline="\n")
@@ -127,6 +137,22 @@ def test_shot_answer_with_fe_and_effort(client):
     assert set(p_both.keys()) - set(p_eff.keys()) == {"fe_scales"}
     assert p_both["effort"] == p_eff["effort"]
     assert p_both["fe_scales"] == p_fe["fe_scales"]
+
+    # FE-MOVE: shot answer's fe_scales block carries pins for MidPlateV2 at the 79 active draw/latch samples,
+    # status no_load outside them, and expands to the same numbers as /api/fe_fields/scale
+    expanded = F.expand_scales(p_fe["fe_scales"])
+    for fid in (
+        "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075",
+        "MirrorSliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075",
+    ):
+        assert fid in expanded["fields"]
+        samp_entries = expanded["fields"][fid]["samples"]
+        live_rows = [s for s in samp_entries if s.get("pins")]
+        noload_rows = [s for s in samp_entries if not s.get("pins")]
+        assert len(live_rows) == 79
+        assert all(s["status"] in ("scaled", "past_yield") and s["scale"] == 1.0 for s in live_rows)
+        assert all(s["status"] == "no_load" and s["pins"] == [] for s in noload_rows)
+        assert expanded["fields"][fid]["peak"]["pins"]
 
     # /api/fe_fields/scale default vs compact=True
     r_sc_full = client.post("/api/fe_fields/scale", json={**base_req, "include_samples": True})

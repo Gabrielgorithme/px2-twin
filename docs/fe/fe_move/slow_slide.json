@@ -1,0 +1,113 @@
+{
+ "frames": [
+  {
+   "sample_index": 38,
+   "phase": "draw/draw",
+   "xF_mm": -35.135,
+   "xR_mm": -55.135,
+   "N1_N": 8.678,
+   "N2_N": -3.205,
+   "fe_key": "13a668438da7ab21",
+   "reaction_diff_pct": 0.41,
+   "pins": [
+    [
+     19.09,
+     8.678
+    ],
+    [
+     259.93,
+     3.205
+    ]
+   ],
+   "far_field_max_u_diff": 0.00495,
+   "far_1pinD_max_u_diff": 0.00495,
+   "far_field_worst_at_B": [
+    -188.0,
+    5.17,
+    -0.0
+   ],
+   "bridge_peak_live_u": 0.03743,
+   "bridge_peak_contact_u": 0.03513,
+   "bridge_peak_diff_pct": 6.56,
+   "far_peak_live_u": 0.03743,
+   "far_peak_contact_u": 0.03513,
+   "far_peak_diff_pct": 6.56,
+   "contact_zone_max_u_diff": 0.00086,
+   "pass_far_0p03": true,
+   "pass_peak_5pct": false
+  },
+  {
+   "sample_index": 83,
+   "phase": "draw/draw",
+   "xF_mm": -109.897,
+   "xR_mm": -129.897,
+   "N1_N": 135.368,
+   "N2_N": 11.636,
+   "fe_key": "a44af9265cd1a055",
+   "reaction_diff_pct": 0.38,
+   "pins": [
+    [
+     97.786,
+     135.368
+    ],
+    [
+     194.207,
+     11.636
+    ]
+   ],
+   "far_field_max_u_diff": 0.04713,
+   "far_1pinD_max_u_diff": 0.04713,
+   "far_field_worst_at_B": [
+    -188.0,
+    5.17,
+    -0.0
+   ],
+   "bridge_peak_live_u": 0.20265,
+   "bridge_peak_contact_u": 0.19442,
+   "bridge_peak_diff_pct": 4.23,
+   "far_peak_live_u": 0.48965,
+   "far_peak_contact_u": 0.49389,
+   "far_peak_diff_pct": -0.86,
+   "contact_zone_max_u_diff": 0.0121,
+   "pass_far_0p03": false,
+   "pass_peak_5pct": true
+  },
+  {
+   "sample_index": 107,
+   "phase": "latch/close",
+   "xF_mm": -160.701,
+   "xR_mm": -180.701,
+   "N1_N": 356.089,
+   "N2_N": -111.092,
+   "fe_key": "32395afa3f9787b7",
+   "reaction_diff_pct": 2.69,
+   "pins": [
+    [
+     151.264,
+     356.089
+    ],
+    [
+     396.414,
+     111.092
+    ]
+   ],
+   "far_field_max_u_diff": 0.10183,
+   "far_1pinD_max_u_diff": 0.10183,
+   "far_field_worst_at_B": [
+    -180.7,
+    7.5,
+    15.19
+   ],
+   "bridge_peak_live_u": 0.05488,
+   "bridge_peak_contact_u": 0.05618,
+   "bridge_peak_diff_pct": -2.31,
+   "far_peak_live_u": 0.44677,
+   "far_peak_contact_u": 0.4334,
+   "far_peak_diff_pct": 3.09,
+   "contact_zone_max_u_diff": 0.08715,
+   "pass_far_0p03": false,
+   "pass_peak_5pct": true
+  }
+ ],
+ "pass_all": false
+}

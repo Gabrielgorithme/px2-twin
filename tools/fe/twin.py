@@ -25,7 +25,7 @@ WEB3D = REPO / "px2_twin" / "web" / "3d"
 FIELDS = REPO / "data" / "fe_fields"
 MANIFEST = FIELDS / "manifest.json"
 VALID_CASE_GROUPS = ("latched", "shot_peak", "dry_fire")
-VALID_SCALING_MODES = ("linear", "superposition", "none")
+VALID_SCALING_MODES = ("linear", "superposition", "moving", "none")
 
 
 def mesh_set_info(mesh_set: str | None = None) -> dict:
@@ -642,10 +642,174 @@ def _unmasked_fe_governing_peak(result: dict, f: dict, nodes: np.ndarray, tets: 
     return nodes[i_gov].copy(), float(vm[i_gov]), h_loc
 
 
+def _export_moving_field(
+    norm_scaling: dict,
+    *,
+    dm: dict,
+    dm_vm: np.ndarray,
+    p_fe: np.ndarray,
+    al: float,
+    moving_root: Path,
+    moving_cache: dict | None,
+    part: str,
+) -> dict:
+    """Encode station tensors into shared two-level mv_<key>.* files and run both export self-checks."""
+    from px2_twin.twin.fe_moving import (
+        concat_paths,
+        count_rows_prefix,
+        decode,
+        encode_two_level,
+        live_u,
+        pack_content,
+        vm6,
+    )
+
+    sc_name = norm_scaling.get("station_cache")
+    if not sc_name:
+        raise FEError(f"moving scaling for '{part}' requires 'station_cache'")
+    ratio = int(norm_scaling.get("ratio", 8))
+    w_chunk = int(norm_scaling.get("w_chunk", 32))
+    max_live_force = float(norm_scaling["max_live_force_N"])
+    eps = 0.005 * al / (1.5 * max_live_force)
+    cache_key_mv = (str(sc_name), ratio, w_chunk, float(al), max_live_force)
+
+    cached = moving_cache.get(cache_key_mv) if moving_cache is not None else None
+    if cached is None:
+        cdir = settings()["cache"] / str(sc_name)
+        meta_p = cdir / "meta.json"
+        npz_p = cdir / "stations.npz"
+        if not meta_p.is_file() or not npz_p.is_file():
+            raise FEError(f"moving station cache '{sc_name}' not found under {cdir}")
+        st_meta = json.loads(meta_p.read_text(encoding="utf-8"))
+        with np.load(npz_p) as z:
+            surf_nodes_st = z["surf_nodes"].astype(np.int64)
+            if not np.array_equal(surf_nodes_st, dm["surf_nodes"]):
+                raise FEError(
+                    f"moving station cache '{sc_name}' surf_nodes mismatch for '{part}' "
+                    f"({len(surf_nodes_st)} vs {len(dm['surf_nodes'])})"
+                )
+            P_all = [z[f"path_{i}"].astype(np.float32, copy=False) for i in range(len(st_meta["paths"]))]
+        S_all, starts = concat_paths(P_all, ratio)
+        path_ranges = [(st, P.shape[2]) for st, P in zip(starts, P_all)]
+        enc = encode_two_level(S_all, ratio, eps=eps, path_ranges=path_ranges, w_chunk=w_chunk, vm_check=True)
+        del S_all
+
+        max_comp_err = 0.0
+        max_vm_err = 0.0
+        for P, o in zip(P_all, starts):
+            for j in range(P.shape[2]):
+                s_dec = decode(enc, float(o + j))
+                s_ref = P[:, :, j]
+                max_comp_err = max(max_comp_err, float(np.abs(s_dec - s_ref).max()))
+                max_vm_err = max(max_vm_err, float(np.abs(vm6(s_dec) - vm6(s_ref)).max()))
+        if max_comp_err > 2.0 * eps or max_vm_err > 2.0 * eps:
+            raise FEError(
+                f"moving-load export self-check 1 failed for '{part}': decoded error "
+                f"(comp {max_comp_err:.5f}, vm {max_vm_err:.5f} MPa/N) exceeds 2*eps ({2.0 * eps:.5f} MPa/N)"
+            )
+        del P_all
+
+        n_rows_lite = count_rows_prefix(enc, dm["n_lite"])
+        mv_key, mv_files = pack_content(enc, moving_root)
+        loads_out = [
+            {
+                "id": pd["id"],
+                "force": dict(pd["force"]),
+                "position": dict(pd["position"]) if pd.get("position") else None,
+                "path": {
+                    "station0": int(st),
+                    "n": int(pd["n"]),
+                    "p0_mm": float(pd["p0_mm"]),
+                    "step_mm": float(pd["step_mm"]),
+                },
+            }
+            for pd, st in zip(st_meta["paths"], starts)
+        ]
+        axis_out = {
+            "ratio": int(enc["meta"]["ratio"]),
+            "n_fine": int(enc["meta"]["n_fine"]),
+            "n_coarse": int(enc["meta"]["n_coarse"]),
+            "window": int(enc["meta"]["window"]),
+            "n_rows": int(enc["meta"]["n_rows"]),
+            "n_rows_lite": int(n_rows_lite),
+            "max_windows": int(enc["meta"].get("max_windows", 1)),
+            "n_vertices": int(dm["n_full"]),
+            "n_lite": int(dm["n_lite"]),
+        }
+        cached = dict(
+            surf_nodes=surf_nodes_st,
+            enc=enc,
+            mv_key=mv_key,
+            mv_files=mv_files,
+            loads_out=loads_out,
+            axis_out=axis_out,
+            max_comp_err=max_comp_err,
+            max_vm_err=max_vm_err,
+        )
+        if moving_cache is not None:
+            moving_cache[cache_key_mv] = cached
+    else:
+        if not np.array_equal(cached["surf_nodes"], dm["surf_nodes"]):
+            raise FEError(f"moving station cache '{sc_name}' surf_nodes mismatch for '{part}'")
+        enc = cached["enc"]
+        mv_key, mv_files = pack_content(enc, moving_root)
+
+    # Self-check 2: decoded field at the reference position and loads within 2% of existing governing peak
+    by_id = {ld["id"]: ld for ld in cached["loads_out"]}
+    ref_pins_q = []
+    for rp in norm_scaling.get("ref_pins") or []:
+        ld = by_id.get(rp["id"])
+        if ld is None:
+            raise FEError(f"moving-load ref_pin {rp['id']!r} not found in station paths")
+        pt = ld["path"]
+        q = float(pt["station0"]) + (float(rp["p_mm"]) - float(pt["p0_mm"])) / float(pt["step_mm"])
+        ref_pins_q.append((q, float(rp["force_N"])))
+    if not ref_pins_q:
+        raise FEError(f"moving-load export self-check 2 for '{part}' requires 'ref_pins'")
+    vm_ref_mv = live_u(enc, ref_pins_q, 1.0 / al) * al
+    near_pk = np.linalg.norm(dm["pos_f64"] - p_fe, axis=1) < 3.0
+    if not near_pk.any():
+        raise FEError(f"moving-load export self-check 2 for '{part}': no surface vertex near governing peak {p_fe.tolist()}")
+    pk_mv = float(vm_ref_mv[near_pk].max())
+    pk_dm = float(dm_vm[near_pk].max())
+    ref_diff_pct = 100.0 * (pk_mv / pk_dm - 1.0) if pk_dm > 0 else float("inf")
+    if abs(ref_diff_pct) > 2.0:
+        raise FEError(
+            f"moving-load export self-check 2 failed for '{part}': reference governing peak "
+            f"{pk_mv:.2f} MPa vs existing {pk_dm:.2f} MPa ({ref_diff_pct:+.2f}%, limit 2%)"
+        )
+
+    out = {
+        "mode": "moving",
+        "valid_u_max": float(norm_scaling.get("valid_u_max", 1.0)),
+        "station_cache": str(sc_name),
+        "max_live_force_N": max_live_force,
+        "eps_MPa": round(eps, 8),
+        "content_key": mv_key,
+        "axis": cached["axis_out"],
+        "files": mv_files,
+        "loads": cached["loads_out"],
+        "check": {
+            "max_dec_err_comp_MPa_per_N": round(cached["max_comp_err"], 6),
+            "max_dec_err_vm_MPa_per_N": round(cached["max_vm_err"], 6),
+            "limit_2eps_MPa_per_N": round(2.0 * eps, 6),
+            "ref_peak_mv_MPa": round(pk_mv, 3),
+            "ref_peak_existing_MPa": round(pk_dm, 3),
+            "ref_peak_diff_pct": round(ref_diff_pct, 4),
+        },
+    }
+    if norm_scaling.get("ref_load_N") is not None:
+        out["ref_load_N"] = float(norm_scaling["ref_load_N"])
+    if norm_scaling.get("note"):
+        out["note"] = norm_scaling["note"]
+    return out
+
+
 def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | None = None, body: int = 0,
                 allowable: float | None = None, source: str = "", out_dir: Path | None = None, quiet: bool = False,
                 case_group: str | None = None, allowable_name: str | None = None, scaling: dict | None = None,
-                not_converged: list[dict] | None = None, mirror_y: bool = False) -> dict:
+                not_converged: list[dict] | None = None, mirror_y: bool = False,
+                moving_root: Path | None = None, moving_cache: dict | None = None) -> dict:
     """Map a solve's von Mises and u = vM / allowable onto the twin part's mesh vertices; write
     data/fe_fields/<part>/<load_case>.{vm,u}.f16 and .json (px2.fe_field v1.1). The FE geometry must be in frame B at
     the part's export pose (geometry {"part": ...} is). mirror_y mirrors FE coordinates across y = 0 for mirrored twin
@@ -822,6 +986,18 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                 b_copy["dmesh_tensor_f16"] = dm_tname
             basis_out.append(b_copy)
         norm_scaling["basis"] = basis_out
+    if norm_scaling and norm_scaling.get("mode") == "moving":
+        m_root = Path(moving_root) if moving_root is not None else (FIELDS if out_dir is None else d)
+        norm_scaling = _export_moving_field(
+            norm_scaling,
+            dm=dm,
+            dm_vm=dm_vm,
+            p_fe=p_fe,
+            al=float(al),
+            moving_root=m_root,
+            moving_cache=moving_cache,
+            part=part,
+        )
 
     nc_at_b_input = [
         {k: v for k, v in item.items() if k not in ("vertices", "mirror_vertices")}
@@ -906,6 +1082,42 @@ def _nc_matches(meta_nc: list[dict], entry_nc: list[dict], mirror_y: bool) -> bo
     return True
 
 
+def _moving_scaling_up_to_date(out_dir: Path, sc: dict | None, expected: dict, dm_meta: dict) -> bool:
+    if not isinstance(sc, dict) or sc.get("mode") != "moving":
+        return False
+    if sc.get("station_cache") != expected.get("station_cache"):
+        return False
+    if float(sc.get("valid_u_max", 1.0)) != float(expected.get("valid_u_max", 1.0)):
+        return False
+    if sc.get("ref_load_N") != expected.get("ref_load_N"):
+        return False
+    if sc.get("max_live_force_N") != expected.get("max_live_force_N"):
+        return False
+    axis = sc.get("axis") or {}
+    if (axis.get("n_vertices") != dm_meta.get("n_full")
+            or axis.get("n_lite") != dm_meta.get("n_lite")
+            or axis.get("ratio") != int(expected.get("ratio", 8))):
+        return False
+    files = sc.get("files") or {}
+    n_v = int(axis.get("n_vertices") or 0)
+    n_c = int(axis.get("n_coarse") or 0)
+    n_r = int(axis.get("n_rows") or 0)
+    win = int(axis.get("window") or 0)
+    want_sizes = {
+        "coarse": n_v * 2 * n_c * 8,
+        "fine": n_r * 2 * win * 8,
+        "row": n_v * 4,
+    }
+    for fk, exp_sz in want_sizes.items():
+        fn = files.get(fk)
+        if not fn:
+            return False
+        p = out_dir / fn if (out_dir / fn).is_file() else (out_dir.parent / fn)
+        if not p.is_file() or p.stat().st_size != exp_sz:
+            return False
+    return True
+
+
 def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, expected_scaling: dict | None,
                    mirror_y: bool = False) -> bool:
     jp = out_dir / f"{name}.json"
@@ -925,8 +1137,9 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
         return False
     if entry.get("allowable_MPa") is not None and float(meta.get("allowable_MPa", 0)) != float(entry["allowable_MPa"]):
         return False
-    if expected_scaling is not None and meta.get("scaling") != expected_scaling:
-        return False
+    if expected_scaling is not None and not (isinstance(expected_scaling, dict) and expected_scaling.get("mode") == "moving"):
+        if meta.get("scaling") != expected_scaling:
+            return False
     if not _nc_matches(meta.get("not_converged") or [], entry.get("not_converged") or [], mirror_y):
         return False
     dm_rel = meta.get("display_mesh")
@@ -955,6 +1168,9 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
     ]
     if not _nc_matches(meta.get("dmesh_not_converged") or [], nc_at_b_entry, mirror_y):
         return False
+    if isinstance(expected_scaling, dict) and expected_scaling.get("mode") == "moving":
+        if not _moving_scaling_up_to_date(out_dir, meta.get("scaling"), expected_scaling, dm_meta):
+            return False
     return True
 
 
@@ -970,6 +1186,7 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
     ms = mesh_set_info(mesh_set)
     root = Path(out_root) if out_root else FIELDS
     loaded: dict[str, dict] = {}
+    moving_cache: dict = {}
     exported, skipped = [], []
     for entry in man.get("entries", []):
         targets = [(entry["part"], False)] + [(p, True) for p in entry.get("mirror_parts", [])]
@@ -998,7 +1215,7 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                 source=entry.get("source", ""), out_dir=out_dir, quiet=quiet,
                 case_group=entry.get("case_group"), allowable_name=entry.get("allowable_name"),
                 scaling=entry.get("scaling"), not_converged=entry.get("not_converged"),
-                mirror_y=mirror_y,
+                mirror_y=mirror_y, moving_root=root, moving_cache=moving_cache,
             )
             exported.append(f"{_safe(part)}/{name}")
     return {"mesh_set": ms["id"], "glb_sha256": ms["glb_sha256"], "exported": exported, "skipped": skipped,

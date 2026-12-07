@@ -26,6 +26,7 @@ def encode_two_level(
     w_cap: int = 64,
     path_ranges: list[tuple[int, int]] | None = None,
     w_chunk: int = 32,
+    vm_check: bool = False,
 ) -> dict:
     """S: (V, 6, nf) unit-load tensors at nf fine stations, (nf - 1) divisible by `ratio`.
 
@@ -33,17 +34,27 @@ def encode_two_level(
     eps_u * allowable / largest_live_force with eps_u = 0.005.
     When `path_ranges` is provided as [(start_0, len_0), ...], builds contiguous per-path fine windows
     per vertex (splitting spans > `w_chunk` into overlapping chunks) and stores `n_win` in f4[r0, 1, 3].
+    When `vm_check` is True, uses a tighter drop threshold on both componentwise and von Mises residuals
+    so both decoded component errors and decoded von Mises errors stay strictly <= 2 * eps.
     """
     V, C, nf = S.shape
     assert C == 6 and (nf - 1) % ratio == 0, "6 components, and the last fine station must be a coarse one"
     assert nf <= 2048, "j0 is stored in a half float"
     nc = (nf - 1) // ratio + 1
+    work_dtype = np.float32 if S.dtype == np.float32 else np.float64
     coarse = S[:, :, ::ratio]                                            # (V, 6, nc), exact at coarse stations
-    j = np.arange(nf)
-    a = np.minimum(j // ratio, nc - 2)
-    f = (j - a * ratio) / ratio
-    R = S - ((1 - f) * coarse[:, :, a] + f * coarse[:, :, a + 1])        # what the coarse line misses
-    need = np.abs(R).max(axis=1) > eps                                   # (V, nf)
+    R = np.empty_like(S, dtype=work_dtype)
+    need = np.zeros((V, nf), dtype=bool)
+    thr = (0.75 * eps) if vm_check else eps
+    for jj in range(nf):
+        a = min(jj // ratio, nc - 2)
+        f = work_dtype((jj - a * ratio) / ratio)
+        diff = S[:, :, jj] - ((work_dtype(1.0) - f) * coarse[:, :, a] + f * coarse[:, :, a + 1])
+        R[:, :, jj] = diff
+        if vm_check:
+            need[:, jj] = (np.abs(diff).max(axis=1) > thr) | (vm6(diff) > thr)
+        else:
+            need[:, jj] = np.abs(diff).max(axis=1) > thr
 
     if path_ranges is None:
         has = need.any(axis=1)
@@ -249,6 +260,23 @@ def moving_content_key(enc: dict) -> str:
     return h.hexdigest()[:12]
 
 
+def pack_content(enc: dict, folder: Path) -> tuple[str, dict[str, str]]:
+    """Write content-addressed mv_<key>.{coarse.rgba16f,fine.rgba16f,row.f32} idempotently; return (key, names)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    key = moving_content_key(enc)
+    names = {
+        "coarse": f"mv_{key}.coarse.rgba16f",
+        "fine": f"mv_{key}.fine.rgba16f",
+        "row": f"mv_{key}.row.f32",
+    }
+    for k, fname in names.items():
+        p = folder / fname
+        raw = np.ascontiguousarray(enc[k]).tobytes()
+        if not p.is_file() or p.stat().st_size != len(raw):
+            p.write_bytes(raw)
+    return key, names
+
+
 _ENC_CACHE: dict[tuple, dict] = {}
 
 
@@ -263,11 +291,12 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
     n_rows = int(axis["n_rows"])
     ratio = int(axis["ratio"])
     n_fine = int(axis["n_fine"])
+    max_windows = int(axis.get("max_windows", 1 if n_rows > 0 else 0))
     key = (
         str(cp), cs.st_size, cs.st_mtime_ns,
         str(fp), fs.st_size, fs.st_mtime_ns,
         str(rp), rs.st_size, rs.st_mtime_ns,
-        ratio, n_fine, n_coarse, window, n_rows,
+        ratio, n_fine, n_coarse, window, n_rows, max_windows,
     )
     cached = _ENC_CACHE.get(key)
     if cached is not None:
@@ -294,6 +323,7 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
             "n_coarse": n_coarse,
             "window": window,
             "n_rows": n_rows,
+            "max_windows": max_windows,
         },
     }
     if len(_ENC_CACHE) > 8:
