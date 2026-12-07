@@ -362,7 +362,7 @@ def fe_fields_scale(req: FEScaleRequest):
 
 @app.get("/api/fe_fields/{rel_path:path}")
 def fe_field_file(rel_path: str, request: Request):
-    """Serve one read-only file (.json, .vm.f16, .u.f16) strictly under data/fe_fields/."""
+    """Serve one read-only file (.json, .f16, .f32, .u16, .u32) strictly under data/fe_fields/."""
     from px2_twin.twin.fe_fields import resolve_fe_field_path
 
     raw_url = request.url.path

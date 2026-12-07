@@ -4,6 +4,7 @@
 // and maps u through EFFORT_STOPS / OVER_LIMIT (effort.js).
 import * as THREE from "three";
 import { EFFORT_STOPS, OVER_LIMIT, effortBands, effortColour, fmtU, setEffortBands } from "./effort.js";
+import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
 
 export const NOT_CONVERGED_COLOUR = "#ff00ff"; // distinct mark for singular/not_converged vertices (never a value colour)
 export const FE_KMAX = 8;
@@ -160,10 +161,11 @@ const OVER_LIN = hexRgb255(OVER_LIMIT).map((v) => SRGB_TO_LIN[v]);
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Decode IEEE-754 little-endian float16 buffer into Float32Array.
-export function decodeFloat16(buffer) {
-  const u16 = new Uint16Array(buffer);
-  const out = new Float32Array(u16.length);
-  for (let i = 0; i < u16.length; i++) {
+export function decodeFloat16(buffer, count = null) {
+  const n = count != null ? Math.min(count, Math.floor(buffer.byteLength / 2)) : Math.floor(buffer.byteLength / 2);
+  const u16 = new Uint16Array(buffer, 0, n);
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
     const h = u16[i];
     const s = h & 0x8000 ? -1 : 1;
     const e = (h & 0x7c00) >> 10;
@@ -173,6 +175,24 @@ export function decodeFloat16(buffer) {
     else out[i] = s * 2 ** (e - 15) * (1 + f / 1024);
   }
   return out;
+}
+
+// Picking override (docs/fe/twin_gpu/fe_live_reference.js): a part drawn with the fine FE surface is still picked on its coarse CAD mesh.
+export function pickOnTwinGeometry(THREE_ref, mesh, twinGeometry) {
+  mesh.raycast = function (raycaster, hits) {
+    mesh.userData.pickOverrideCalls = (mesh.userData.pickOverrideCalls || 0) + 1;
+    const shown = this.geometry;
+    this.geometry = twinGeometry;
+    try {
+      THREE_ref.Mesh.prototype.raycast.call(this, raycaster, hits);
+    } finally {
+      this.geometry = shown;
+    }
+  };
+}
+
+export function restorePick(mesh) {
+  delete mesh.raycast;
 }
 
 // Fast sRGB-interpolated EFFORT_STOPS lookup -> Three.js linear RGB written to out[idx..idx+2].
@@ -240,17 +260,93 @@ export class FEStressView {
     this.byPart = {}; // part node -> [summary, ...]
     this.byId = {}; // field id -> summary
     this.data = new Map(); // field id -> { meta, u: Float32Array, flags: Uint8Array, attrU, attrFlag, hist, bases }
+    this._dmeshData = new Map(); // `${fieldId}|${level}` -> dmesh field record
+    this.dmeshGeoms = new Map(); // `${part}|${key}|${level}` -> { geometry, nVerts, nTris, key, level }
+    this.dmeshLoading = new Map(); // `${part}|${key}|${level}` -> Promise
+    this.twinGeoms = new Map(); // node -> twin BufferGeometry
+    this.swapped = new Map(); // node -> part
+    this.savedMats = new Map(); // node -> non-FE Material
     this.loading = new Set();
+    this.priorityLoading = new Set();
+    this._prefetchScheduled = false;
+    this._feActive = false;
+    this.detailOverride = null; // null | "lite" | "full"
     this.scales = null; // POST /api/fe_fields/scale response
     this.scaleReqKey = null;
-    this.mats = new Map(); // `${node}|${look}|${mode}` -> Material
+    this.mats = new Map(); // `${node}|${look}|${mode}|${dmesh}` -> Material
     this.bound = new Map(); // node -> { fieldId, geometry }
     this.feParts = null;
     this._fePartsSrc = null;
     this.caseOverride = "auto"; // "auto" | case_id | case_group
     this.scaleMode = "live"; // "live" | "baked"
-    this.state = {}; // node -> state shown now
+    this._state = {}; // node -> state shown now
     this.lastPaintMs = 0;
+  }
+
+  get state() {
+    return this._state;
+  }
+
+  set state(v) {
+    this._state = v || {};
+    if (!v || Object.keys(v).length === 0) {
+      this.restoreAll();
+    }
+  }
+
+  detailLevel(renderer = null) {
+    if (this.detailOverride === "lite" || this.detailOverride === "full") return this.detailOverride;
+    if (typeof location !== "undefined") {
+      const f = new URLSearchParams(location.search).get("fedetail");
+      if (f === "lite" || f === "full") return f;
+    }
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function" && isSmallScreen()) return "lite";
+    const R = renderer || (typeof window !== "undefined" ? window.PX2V?.S?.looks?.renderer : null);
+    if (R && isSoftwareRenderer(R)) return "lite";
+    return "full";
+  }
+
+  setDetailLevel(level) {
+    const next = level === "lite" || level === "full" ? level : null;
+    if (next === this.detailOverride) return;
+    this.detailOverride = next;
+    const lvl = this.detailLevel();
+    for (const p of this.swapped.values()) this._restorePart(p);
+    this.bound.clear();
+    for (const [fid, rec] of [...this.data.entries()]) {
+      if (rec?.isDmesh) {
+        const cached = this._dmeshData.get(`${fid}|${lvl}`);
+        if (cached) this.data.set(fid, cached);
+        else this.data.delete(fid);
+      }
+    }
+  }
+
+  isDeformedPart(p) {
+    if (!p) return false;
+    if (p.P0) return true;
+    const S = typeof window !== "undefined" ? window.PX2V?.S : null;
+    if (S?.partmap?.limbs?.nodes?.includes(p.node)) return true;
+    const limbs = S?.anim?.limbs;
+    if (limbs && Object.values(limbs).some((lb) => lb?.node === p.node)) return true;
+    return false;
+  }
+
+  _restorePart(p) {
+    if (!p || !this.swapped.has(p.node)) return;
+    const twin = this.twinGeoms.get(p.node);
+    if (twin && p.mesh.geometry !== twin) p.mesh.geometry = twin;
+    restorePick(p.mesh);
+    this.swapped.delete(p.node);
+    this.bound.delete(p.node);
+  }
+
+  restoreAll() {
+    this._feActive = false;
+    for (const p of [...this.swapped.values()]) {
+      this._restorePart(p);
+    }
+    this.bound.clear();
   }
 
   hasFields() {
@@ -272,6 +368,7 @@ export class FEStressView {
   }
 
   setCatalog(cat) {
+    this.restoreAll();
     this.catalog = cat || null;
     this.byPart = {};
     this.byId = {};
@@ -284,10 +381,11 @@ export class FEStressView {
     }
   }
 
-  _buildRecord(meta, uArr, flagArr, bases = null) {
+  _buildRecord(meta, uArr, flagArr, bases = null, extra = null) {
     const u = uArr instanceof Float32Array ? uArr : new Float32Array(uArr);
     const flags = flagArr instanceof Uint8Array ? flagArr : new Uint8Array(u.length);
-    for (const nc of meta?.not_converged || []) {
+    const ncList = extra?.notConverged ?? meta?.not_converged ?? [];
+    for (const nc of ncList) {
       for (const vi of nc.vertices || []) {
         if (vi >= 0 && vi < flags.length) flags[vi] = 1;
       }
@@ -306,10 +404,15 @@ export class FEStressView {
       attrFlag: new THREE.BufferAttribute(flags, 1),
       hist: buildHist(u, flags),
       bases,
+      notConverged: ncList,
+      isDmesh: !!extra?.isDmesh,
+      level: extra?.level || null,
+      dmeshKey: extra?.dmeshKey || null,
+      dmeshGeom: extra?.dmeshGeom || null,
     };
   }
 
-  addField(summary, meta, u, flags, bases = null) {
+  addField(summary, meta, u, flags, bases = null, opts = null) {
     if (!summary) return null;
     if (!this.catalog) this.catalog = { fields: [] };
     if (!Array.isArray(this.catalog.fields)) this.catalog.fields = [];
@@ -324,8 +427,11 @@ export class FEStressView {
     this.feParts = null;
     this._fePartsSrc = null;
     this.bound.delete(summary.part);
-    const rec = this._buildRecord(meta, u, flags, bases);
+    const rec = this._buildRecord(meta, u, flags, bases, opts);
     this.data.set(summary.id, rec);
+    if (rec.isDmesh && rec.level) {
+      this._dmeshData.set(`${summary.id}|${rec.level}`, rec);
+    }
     return rec;
   }
 
@@ -392,22 +498,136 @@ export class FEStressView {
     return list[0];
   }
 
-  ensureFieldData(summary) {
-    if (!summary || this.data.has(summary.id) || this.loading.has(summary.id)) return;
+  ensureDmeshGeometry(part, dm, level) {
+    const key = `${part}|${dm.key}|${level}`;
+    if (this.dmeshGeoms.has(key)) return Promise.resolve(this.dmeshGeoms.get(key));
+    if (this.dmeshLoading.has(key)) return this.dmeshLoading.get(key);
+    const nVerts = level === "lite" ? dm.n_lite : dm.n_full;
+    const nTris = level === "lite" ? dm.n_tri_lite : dm.n_tri_full;
+    const idxUrl = level === "lite" ? dm.urls.lite : dm.urls.full;
+    const isU32 = (level === "lite" ? dm.index_dtype_lite : dm.index_dtype_full) === "u32";
+    const posOpts = level === "lite" ? { headers: { Range: `bytes=0-${12 * nVerts - 1}` } } : undefined;
+    const p = Promise.all([
+      fetch(dm.urls.pos, posOpts).then((r) => (r.ok ? r.arrayBuffer() : null)),
+      fetch(idxUrl).then((r) => (r.ok ? r.arrayBuffer() : null)),
+    ])
+      .then(([posBuf, idxBuf]) => {
+        if (!posBuf || !idxBuf) return null;
+        if (posBuf.byteLength < nVerts * 12) return null;
+        const elemBytes = isU32 ? 4 : 2;
+        if (idxBuf.byteLength < nTris * 3 * elemBytes) return null;
+        const pos = new Float32Array(posBuf, 0, nVerts * 3);
+        const idxArr = isU32 ? new Uint32Array(idxBuf, 0, nTris * 3) : new Uint16Array(idxBuf, 0, nTris * 3);
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        geom.setIndex(new THREE.BufferAttribute(idxArr, 1));
+        geom.computeBoundingSphere();
+        const rec = { geometry: geom, nVerts, nTris, key: dm.key, level };
+        this.dmeshGeoms.set(key, rec);
+        return rec;
+      })
+      .catch(() => null)
+      .finally(() => this.dmeshLoading.delete(key));
+    this.dmeshLoading.set(key, p);
+    return p;
+  }
+
+  _schedulePrefetch() {
+    if (this._prefetchScheduled || !this._feActive || this.priorityLoading.size > 0 || !this.feParts) return;
+    this._prefetchScheduled = true;
+    const run = () => {
+      this._prefetchScheduled = false;
+      if (!this._feActive || this.priorityLoading.size > 0 || !this.feParts) return;
+      const lvl = this.detailLevel();
+      for (const p of this.feParts) {
+        if (this.isDeformedPart(p)) continue;
+        for (const sum of this.byPart[p.node] || []) {
+          if (sum.stale) continue;
+          if (sum.display_mesh) {
+            const ck = `${sum.id}|${lvl}`;
+            if (!this._dmeshData.has(ck) && !this.loading.has(ck)) {
+              this.ensureFieldData(sum, { level: lvl, priority: false });
+              return;
+            }
+          } else if (!this.data.has(sum.id) && !this.loading.has(sum.id)) {
+            this.ensureFieldData(sum, { priority: false });
+            return;
+          }
+        }
+      }
+    };
+    if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 250 });
+    else setTimeout(run, 150);
+  }
+
+  ensureFieldData(summary, { level = null, priority = true } = {}) {
+    if (!summary) return null;
+    if (summary.display_mesh) {
+      const dm = summary.display_mesh;
+      const lvl = level || this.detailLevel();
+      const ck = `${summary.id}|${lvl}`;
+      if (this._dmeshData.has(ck)) {
+        const rec = this._dmeshData.get(ck);
+        if (lvl === this.detailLevel()) this.data.set(summary.id, rec);
+        return Promise.resolve(rec);
+      }
+      if (this.loading.has(ck)) return null;
+      this.loading.add(ck);
+      if (priority) this.priorityLoading.add(ck);
+      const nVerts = lvl === "lite" ? dm.n_lite : dm.n_full;
+      const uOpts = lvl === "lite" ? { headers: { Range: `bytes=0-${2 * nVerts - 1}` } } : undefined;
+      return Promise.all([
+        this.ensureDmeshGeometry(summary.part, dm, lvl),
+        fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
+        fetch(dm.urls.u, uOpts).then((r) => (r.ok ? r.arrayBuffer() : null)),
+      ])
+        .then(([geomRec, meta, uBuf]) => {
+          if (!geomRec || !meta || !uBuf || uBuf.byteLength < nVerts * 2) return null;
+          const u = decodeFloat16(uBuf, nVerts);
+          const flags = new Uint8Array(nVerts);
+          const ncList = meta?.dmesh_not_converged ?? dm.not_converged ?? [];
+          const rec = this._buildRecord(meta, u, flags, null, {
+            isDmesh: true,
+            level: lvl,
+            dmeshKey: dm.key,
+            dmeshGeom: geomRec.geometry,
+            notConverged: ncList,
+          });
+          this._dmeshData.set(ck, rec);
+          if (lvl === this.detailLevel()) this.data.set(summary.id, rec);
+          if (priority || this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+          return rec;
+        })
+        .catch(() => null)
+        .finally(() => {
+          this.loading.delete(ck);
+          if (priority) this.priorityLoading.delete(ck);
+          if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
+        });
+    }
+
+    if (this.data.has(summary.id) || this.loading.has(summary.id)) return null;
     this.loading.add(summary.id);
-    Promise.all([
+    if (priority) this.priorityLoading.add(summary.id);
+    return Promise.all([
       fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
       fetch(summary.urls.u).then((r) => (r.ok ? r.arrayBuffer() : null)),
     ])
       .then(([meta, buf]) => {
-        if (!meta || !buf) return;
+        if (!meta || !buf) return null;
         const u = decodeFloat16(buf);
         const flags = new Uint8Array(u.length);
-        this.data.set(summary.id, this._buildRecord(meta, u, flags, null));
-        this.onReady();
+        const rec = this._buildRecord(meta, u, flags, null, { isDmesh: false });
+        this.data.set(summary.id, rec);
+        if (priority || this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+        return rec;
       })
-      .catch(() => {})
-      .finally(() => this.loading.delete(summary.id));
+      .catch(() => null)
+      .finally(() => {
+        this.loading.delete(summary.id);
+        if (priority) this.priorityLoading.delete(summary.id);
+        if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
+      });
   }
 
   scaleFor(summary, sampleIdx) {
@@ -451,31 +671,63 @@ export class FEStressView {
   // Paint every CAD part that has a field for the shown case; parts without one keep their existing colour.
   paint(parts, look, selected, sampleIdx, payload) {
     const t0 = performance.now();
-    this.state = {};
+    this._state = {};
+    this._feActive = true;
     if (!this.feParts || this._fePartsSrc !== parts) {
       this.feParts = parts.filter((p) => this.byPart[p.node]?.length);
       this._fePartsSrc = parts;
     }
+    const level = this.detailLevel();
     const bands = effortBands();
     for (const p of this.feParts) {
+      if (!this.twinGeoms.has(p.node)) this.twinGeoms.set(p.node, p.mesh.geometry);
+      if (!p.mesh.material?.userData?.feStress) this.savedMats.set(p.node, p.mesh.material);
       const sum = this.pickSummary(p.node, payload, sampleIdx);
       if (!sum) continue;
       if (sum.stale) {
-        this.state[p.node] = { kind: "stale", summary: sum, reason: `stale: glb_sha256 mismatch (${sum.mesh_set})` };
+        this._restorePart(p);
+        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._state[p.node] = { kind: "stale", summary: sum, usingDmesh: false, reason: `stale: glb_sha256 mismatch (${sum.mesh_set})` };
         continue;
       }
-      const fd = this.data.get(sum.id);
-      if (!fd) {
-        this.ensureFieldData(sum);
-        this.state[p.node] = { kind: "loading", summary: sum };
+      if (sum.display_mesh && this.isDeformedPart(p)) {
+        this._restorePart(p);
+        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._state[p.node] = {
+          kind: "refused",
+          summary: sum,
+          usingDmesh: false,
+          reason: "display mesh not used: this part bends in the animation",
+        };
         continue;
+      }
+      let fd = sum.display_mesh ? this._dmeshData.get(`${sum.id}|${level}`) : this.data.get(sum.id);
+      if (fd && sum.display_mesh && this.data.get(sum.id) !== fd) this.data.set(sum.id, fd);
+      if (!fd) {
+        this._restorePart(p);
+        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this.ensureFieldData(sum, { level, priority: true });
+        this._state[p.node] = { kind: "loading", summary: sum, usingDmesh: false };
+        continue;
+      }
+      if (fd.isDmesh && fd.dmeshGeom) {
+        if (p.mesh.geometry !== fd.dmeshGeom) {
+          p.mesh.geometry = fd.dmeshGeom;
+          pickOnTwinGeometry(THREE, p.mesh, this.twinGeoms.get(p.node));
+          this.swapped.set(p.node, p);
+        }
+      } else {
+        this._restorePart(p);
       }
       const geom = p.mesh.geometry;
       const nVerts = geom.attributes.position.count;
       if (nVerts !== fd.u.length) {
-        this.state[p.node] = {
+        this._restorePart(p);
+        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._state[p.node] = {
           kind: "stale",
           summary: sum,
+          usingDmesh: false,
           reason: `stale: vertex count ${fd.u.length} != mesh ${nVerts}`,
         };
         continue;
@@ -484,13 +736,14 @@ export class FEStressView {
       const scale = typeof sc.scale === "number" && Number.isFinite(sc.scale) ? sc.scale : 1.0;
 
       const mode = 1;
-      const key = `${p.node}|${look}|${mode}`;
+      const flat = fd.isDmesh ? 1 : 0;
+      const key = `${p.node}|${look}|${mode}|${flat}`;
       let m = this.mats.get(key);
       if (!m) {
         const base = look === "engineering"
-          ? new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide })
-          : new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide });
-        base.userData = { look, feStress: true };
+          ? new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide, flatShading: !!flat })
+          : new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide, flatShading: !!flat });
+        base.userData = { look, feStress: true, flatShading: !!flat };
         m = patchFe(base, mode);
         this.mats.set(key, m);
       }
@@ -517,7 +770,7 @@ export class FEStressView {
 
       const uBaked = fd.meta.governing_peak?.twin_u ?? null;
       const uLive = typeof uBaked === "number" ? Number((uBaked * scale).toFixed(4)) : null;
-      this.state[p.node] = {
+      this._state[p.node] = {
         kind: "fe",
         id: sum.id,
         summary: sum,
@@ -526,9 +779,13 @@ export class FEStressView {
         scale,
         uBaked,
         uLive,
-        notConverged: fd.meta.not_converged || [],
+        usingDmesh: !!fd.isDmesh,
+        detailLevel: fd.isDmesh ? fd.level : null,
+        dmeshKey: fd.dmeshKey || null,
+        notConverged: fd.notConverged || fd.meta.not_converged || [],
       };
     }
+    if (this.priorityLoading.size === 0) this._schedulePrefetch();
     this.lastPaintMs = performance.now() - t0;
   }
 
@@ -543,7 +800,7 @@ export class FEStressView {
 
   activeEntry(sampleIdx, payload) {
     const vals = Object.values(this.state);
-    const fe = vals.find((x) => x.kind === "fe") || vals.find((x) => x.kind === "stale") || null;
+    const fe = vals.find((x) => x.kind === "fe") || vals.find((x) => x.kind === "stale") || vals.find((x) => x.kind === "refused") || null;
     if (fe) return fe;
     const first = this.catalog?.fields?.[0] || null;
     if (!first) return null;
@@ -578,8 +835,9 @@ export class FEStressView {
       ? `baked ${Number(refN).toFixed(1)} N · live ${liveN != null ? `${Number(liveN).toFixed(1)} N` : "—"}`
       : esc(sum.load_applied || "reference load");
     const peakU = typeof entry.uLive === "number" ? entry.uLive : sum.governing_peak?.twin_u;
-    const statusCls = sc.status === "past_yield" ? "fail" : sc.status === "ratio_drift" || sc.status === "not_scalable" || sum.stale ? "warn" : "ok";
-    const statusTxt = sum.stale ? `STALE (${entry.reason || "glb_sha256 mismatch"})` : (sc.reason || sc.status || "exact");
+    const isRefused = entry?.kind === "refused";
+    const statusCls = sc.status === "past_yield" ? "fail" : sc.status === "ratio_drift" || sc.status === "not_scalable" || sum.stale || isRefused ? "warn" : "ok";
+    const statusTxt = sum.stale ? `STALE (${entry.reason || "glb_sha256 mismatch"})` : isRefused ? entry.reason : (sc.reason || sc.status || "exact");
     const ncCount = (sum.not_converged || []).length;
     return `<div class="fe-meta">` +
       `<div><b>Case:</b> <span class="mono">${esc(sum.load_case)}</span> <span class="prov prov-simulated">${esc(sum.label || "simulated")}</span></div>` +
@@ -599,8 +857,9 @@ export class FEStressView {
     const sum = entry?.summary;
     const sc = entry?.scaleInfo || {};
     const peakU = typeof entry?.uLive === "number" ? entry.uLive : sum?.governing_peak?.twin_u;
-    const statusCls = sum?.stale || sc.status === "ratio_drift" || sc.status === "not_scalable" ? "warn" : sc.status === "past_yield" ? "fail" : "ok";
-    const statusTxt = sum?.stale ? "STALE (glb_sha256 mismatch)" : (sc.reason || "at reference load");
+    const isRefused = entry?.kind === "refused";
+    const statusCls = sum?.stale || isRefused || sc.status === "ratio_drift" || sc.status === "not_scalable" ? "warn" : sc.status === "past_yield" ? "fail" : "ok";
+    const statusTxt = sum?.stale ? "STALE (glb_sha256 mismatch)" : isRefused ? entry.reason : (sc.reason || "at reference load");
     const allow = sum ? `${Number(sum.allowable_MPa).toFixed(0)} MPa${sum.allowable_name ? ` (${esc(sum.allowable_name)})` : ""}` : "—";
     const refN = sc.ref_load_N ?? sum?.scaling?.ref_load_N;
     const liveN = sc.live_load_N;
