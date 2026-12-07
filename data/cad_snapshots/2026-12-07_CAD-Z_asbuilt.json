@@ -373,7 +373,7 @@
    "value_mm": 121.171,
    "max_variation_mm": 44.169,
    "min_variation_mm": -120.271,
-   "min_limit_mm": 241.442,
+   "min_limit_mm": 0.9,
    "max_limit_mm": 165.34
   },
   "rear_slot_width_mm": 6.2,
@@ -441,7 +441,8 @@
     "PlateArm_vs_M4x30-6": 79.2758,
     "SliderSpacer_vs_BoltHoldArm": 156.976,
     "stowed_carriage_top_z_B_mm": 22.8005,
-    "closer_bushings_aligned_plus31deg_vs_MidPlateV2_mm3": []
+    "closer_bushings_aligned_plus31deg_vs_MidPlateV2_mm3": [],
+    "non_manifold_min_clearance_mm": 13.0209
    }
   },
   "catch": {
@@ -455,7 +456,8 @@
     "PlateMidarmV2_vs_TriggerRight": 48.1379,
     "4.3x0_vs_NutV2": 141.3404,
     "PlateArm_vs_M4x30-6": 74.4753,
-    "SliderSpacer_vs_BoltHoldArm": 122.0386
+    "SliderSpacer_vs_BoltHoldArm": 122.0386,
+    "non_manifold_min_clearance_mm": 13.0691
    }
   },
   "mid_stroke": {
@@ -469,7 +471,8 @@
     "PlateMidarmV2_vs_TriggerRight": 28.3728,
     "4.3x0_vs_NutV2": 69.2666,
     "PlateArm_vs_M4x30-6": 63.4972,
-    "SliderSpacer_vs_BoltHoldArm": 49.3
+    "SliderSpacer_vs_BoltHoldArm": 49.3,
+    "non_manifold_min_clearance_mm": 13.0504
    }
   },
   "full_draw": {
@@ -483,7 +486,8 @@
     "PlateMidarmV2_vs_TriggerRight": 1.4357,
     "4.3x0_vs_NutV2": 2.7545,
     "PlateArm_vs_M4x30-6": 14.3605,
-    "SliderSpacer_vs_BoltHoldArm": 3.861
+    "SliderSpacer_vs_BoltHoldArm": 3.861,
+    "non_manifold_min_clearance_mm": 7.3116
    }
   },
   "full_draw_latched": {
@@ -497,12 +501,13 @@
     "PlateMidarmV2_vs_TriggerRight": 1.8671,
     "4.3x0_vs_NutV2": 2.883,
     "PlateArm_vs_M4x30-6": 15.2016,
-    "SliderSpacer_vs_BoltHoldArm": 3.6778
+    "SliderSpacer_vs_BoltHoldArm": 3.6778,
+    "non_manifold_min_clearance_mm": 7.4625
    }
   },
   "rear_stop": {
-   "real_cad_count": 7,
-   "pose_artifact_count": 9,
+   "real_cad_count": 5,
+   "pose_artifact_count": 11,
    "unexpected_count": 0,
    "all_non_zero_count": 53,
    "clearances_mm": {
@@ -511,7 +516,9 @@
     "PlateMidarmV2_vs_TriggerRight": 0.4676,
     "4.3x0_vs_NutV2": 1.9037,
     "PlateArm_vs_M4x30-6": 6.5588,
-    "SliderSpacer_vs_BoltHoldArm": 5.8869
+    "SliderSpacer_vs_BoltHoldArm": 5.8869,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3": 0.0,
+    "non_manifold_min_clearance_mm": 5.8876
    }
   }
  },
@@ -724,20 +731,20 @@
     "field": "derived:midarm_y_extents (+y / -y)",
     "status": "match",
     "twin": [
-     0.0,
-     6.45
+     -6.45,
+     -0.0
     ],
     "cad": [
      -6.45,
      0.0
     ],
     "delta": [
-     6.45,
-     6.45
+     0.0,
+     -0.0
     ],
     "unit": "mm",
     "source": "PlateMidarmV2-2 vs PlateMidarmV2_M-1 bbox y",
-    "note": "Note CAD-GAB2C centred midarm or +/-y face extent"
+    "note": "CAD-GAB2C centred midarm plates face-to-face at y=0 ([-6.45, 0.0] vs [0.0, 6.45])"
    },
    {
     "field": "stow.zmax_mm (nominal saved CAD top)",
@@ -870,9 +877,9 @@
     "field": "cad_internal:preload_left_cam_origin_y_z",
     "status": "drift",
     "twin": [
-     -65.0912,
-     85.0132,
-     23.4003
+     -70.5063,
+     125.5361,
+     23.3571
     ],
     "cad": [
      -70.2161,
@@ -880,13 +887,13 @@
      22.191
     ],
     "delta": [
-     5.1249,
-     -38.815,
-     1.2093
+     -0.2902,
+     1.7079,
+     1.1661
     ],
     "unit": "mm",
-    "source": "LeftCam-1 Preload vs mirrored Load/MirrorLeftCam",
-    "note": "Known under-defined LeftCam Preload config-switch drift in memory (delta [-0.290, +1.708, +1.166] mm vs MirrorLeftCam)"
+    "source": "LeftCam-1 Preload vs mirrored MirrorLeftCam-1 Preload",
+    "note": "Known under-defined LeftCam Preload config-switch drift in memory (delta [-0.2902, +1.7079, +1.1661] mm vs MirrorLeftCam)"
    }
   ],
   "note": "Official tools.drift still reads Run 1 snapshots (classification.json marks 2026-12-07_CAD-Z_asbuilt.json and 2026-12-07_p2 as 'not read yet'); this report compares live 2026-12-07 CAD directly against p2_pick."

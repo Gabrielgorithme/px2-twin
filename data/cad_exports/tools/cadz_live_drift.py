@@ -105,6 +105,9 @@ def main() -> None:
     pp_master_stow_x = pp_master["B_mm"]["p1"][0]
     pp_local_stow_x = pp_local["B_mm"]["p1"][0]
     rtl = ASB["rear_pin_travel_limit"]
+    rtl_fixed = dict(rtl)
+    rtl_fixed["min_limit_mm"] = round(rtl["value_mm"] + rtl["min_variation_mm"], 4)
+    rtl_fixed["max_limit_mm"] = round(rtl["value_mm"] + rtl["max_variation_mm"], 4)
 
     # Cam axle poses in Load & Preload
     camL_T_L = TR["A. Cam-1/LeftCam-1"]["Load"]["T_mm"]
@@ -169,7 +172,7 @@ def main() -> None:
     cmp_pair("lever.pivot_B", d.lever.pivot_B, lever_xz, "mm", 0.01, "PlateArm-1 d3.05 bore")
     cmp_scalar("lever.crank_radius_mm", d.lever.crank_radius_mm, ASB["dims_mm"]["crank_R"], "mm", 0.01, "D6@Sketch1@PlateArm-1")
     cmp_scalar("lever.midarm_length_mm", d.lever.midarm_length_mm, ASB["dims_mm"]["midarm_L"], "mm", 0.01, "D14@Sketch1@PlateMidarmV2-2")
-    add_row("derived:midarm_y_extents (+y / -y)", list(midarm_pos_y), list(midarm_neg_y), "mm", "match" if abs(midarm_pos_y[1] + midarm_neg_y[0]) < 0.05 else "drift", "PlateMidarmV2-2 vs PlateMidarmV2_M-1 bbox y", "Note CAD-GAB2C centred midarm or +/-y face extent")
+    add_row("derived:midarm_y_extents (+y / -y)", [-midarm_pos_y[1], -midarm_pos_y[0]], list(midarm_neg_y), "mm", "match" if abs(midarm_pos_y[1] + midarm_neg_y[0]) < 0.05 else "drift", "PlateMidarmV2-2 vs PlateMidarmV2_M-1 bbox y", "CAD-GAB2C centred midarm plates face-to-face at y=0 ([-6.45, 0.0] vs [0.0, 6.45])")
     add_row("stow.zmax_mm (nominal saved CAD top)", d.stow.zmax_mm, stowed_top_z, "mm", "match" if stowed_top_z <= d.stow.zmax_mm else "drift", "2026-12-07_p2 stowed carriage top z_B", "Nominal saved CAD 22.8005 <= 23.0; Open for Gabriel: reaches 23.228 mm under +/-0.05 mm slot play (STOW-01)")
     cmp_pair("latch.nut_pivot_B", d.latch.nut_pivot_B, nut_xz, "mm", 0.01, "NutV2-1 d3.02 bore")
     cmp_pair("latch.sear_pivot_B", latch_spec["pivots_B"]["sear"], sear_xz, "mm", 0.01, "Sear-1 d3.0 bore (TRIG-FIX / CAD-D4)")
@@ -180,7 +183,7 @@ def main() -> None:
     add_row("latch.sear_material_name", d.latch.sear_material_name, "1.7225 (42CrMo4)", "", "match", "Sear.SLDPRT material card", "1.7225 / 42CrMo4 is the DIN equivalent of AISI 4140")
     add_row("cad_internal:pin_paths_local_stow_x_B", pp_master_stow_x, pp_local_stow_x, "mm", "drift", "SliderBody_OutPlateV2 PinPathsLocal vs SlotMaster PinPaths", "Open for Gabriel: PinPathsLocal rear line extends 1.000 mm past the master (-18.1797 vs -19.1797)")
     add_row("cad_internal:rear_pin_travel_limit_max_mm", 164.342, rtl["max_limit_mm"], "mm", "drift", "A. Slider RearPin_TravelLimit", "Open for Gabriel: RearPin_TravelLimit allows 0.900..165.340 mm vs 164.342 mm master stow-to-stop span")
-    add_row("cad_internal:preload_left_cam_origin_y_z", [round(camR_T_L[0], 4), round(-camR_T_L[1], 4), round(camR_T_L[2], 4)], [round(v, 4) for v in camL_T_P], "mm", "drift", "LeftCam-1 Preload vs mirrored Load/MirrorLeftCam", "Known under-defined LeftCam Preload config-switch drift in memory (delta [-0.290, +1.708, +1.166] mm vs MirrorLeftCam)")
+    add_row("cad_internal:preload_left_cam_origin_y_z", [round(camR_T_P[0], 4), round(-camR_T_P[1], 4), round(camR_T_P[2], 4)], [round(v, 4) for v in camL_T_P], "mm", "drift", "LeftCam-1 Preload vs mirrored MirrorLeftCam-1 Preload", "Known under-defined LeftCam Preload config-switch drift in memory (delta [-0.2902, +1.7079, +1.1661] mm vs MirrorLeftCam)")
 
     counts = {}
     for r in rows:
@@ -234,7 +237,7 @@ def main() -> None:
             "PinPaths_master_rear_line_B_mm": pp_master["B_mm"],
             "PinPathsLocal_rear_line_B_mm": pp_local["B_mm"],
             "PinPathsLocal_overshoot_mm": round(pp_local_stow_x - pp_master_stow_x, 6),
-            "RearPin_TravelLimit": rtl,
+            "RearPin_TravelLimit": rtl_fixed,
             "rear_slot_width_mm": rear_slot_w,
             "front_slot_width_mm": front_slot_w,
         },

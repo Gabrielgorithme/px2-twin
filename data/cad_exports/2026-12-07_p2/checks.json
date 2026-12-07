@@ -74,7 +74,8 @@
    "Load_to_Preload_translation_of_ref_origin_mm": 0.0,
    "Load_to_Preload_rotation_deg": 0.0,
    "max_member_deviation_mm": 2.5924,
-   "worst_member": "A. Slider-1/SearNeedle-1"
+   "worst_member": "A. Slider-1/SearNeedle-1",
+   "note": "Sear-1, SearRoller-1, SearRollerAxle-1, and SearSpring-1 have 0.0000 mm deviation; the 2.5924 mm deviation is solely the 9 free-rolling SearNeedle pins orbiting the roller pitch circle without a phase-angle mate"
   },
   "front_pin_sliders": {
    "reference": "A. Slider-1/2x1 Oblong Slider-4",
@@ -249,7 +250,8 @@
    ],
    "dist_pos_y_to_LeftCam_mm": 0.032,
    "dist_neg_y_to_MirrorLeftCam_mm": 0.004,
-   "dist_to_BoltGuide_mm": 46.349
+   "dist_to_BoltGuide_surface_mm": 0.477,
+   "note": "Surface-sampled STL clearance (~0.475 mm vs STR-MODEL-CAD exact CAD 0.4672 mm)"
   },
   "A. Strings-1/PreloadCableP_ext-1": {
    "cfg": "Preload",
@@ -338,7 +340,8 @@
     "PlateArm_vs_M4x30-6": 79.2758,
     "SliderSpacer_vs_BoltHoldArm": 156.976,
     "stowed_carriage_top_z_B_mm": 22.8005,
-    "closer_bushings_aligned_plus31deg_vs_MidPlateV2_mm3": []
+    "closer_bushings_aligned_plus31deg_vs_MidPlateV2_mm3": [],
+    "non_manifold_min_clearance_mm": 13.0209
    }
   },
   "catch": {
@@ -352,7 +355,8 @@
     "PlateMidarmV2_vs_TriggerRight": 48.1379,
     "4.3x0_vs_NutV2": 141.3404,
     "PlateArm_vs_M4x30-6": 74.4753,
-    "SliderSpacer_vs_BoltHoldArm": 122.0386
+    "SliderSpacer_vs_BoltHoldArm": 122.0386,
+    "non_manifold_min_clearance_mm": 13.0691
    }
   },
   "mid_stroke": {
@@ -366,7 +370,8 @@
     "PlateMidarmV2_vs_TriggerRight": 28.3728,
     "4.3x0_vs_NutV2": 69.2666,
     "PlateArm_vs_M4x30-6": 63.4972,
-    "SliderSpacer_vs_BoltHoldArm": 49.3
+    "SliderSpacer_vs_BoltHoldArm": 49.3,
+    "non_manifold_min_clearance_mm": 13.0504
    }
   },
   "full_draw": {
@@ -380,7 +385,8 @@
     "PlateMidarmV2_vs_TriggerRight": 1.4357,
     "4.3x0_vs_NutV2": 2.7545,
     "PlateArm_vs_M4x30-6": 14.3605,
-    "SliderSpacer_vs_BoltHoldArm": 3.861
+    "SliderSpacer_vs_BoltHoldArm": 3.861,
+    "non_manifold_min_clearance_mm": 7.3116
    }
   },
   "full_draw_latched": {
@@ -394,12 +400,13 @@
     "PlateMidarmV2_vs_TriggerRight": 1.8671,
     "4.3x0_vs_NutV2": 2.883,
     "PlateArm_vs_M4x30-6": 15.2016,
-    "SliderSpacer_vs_BoltHoldArm": 3.6778
+    "SliderSpacer_vs_BoltHoldArm": 3.6778,
+    "non_manifold_min_clearance_mm": 7.4625
    }
   },
   "rear_stop": {
-   "real_cad_count": 7,
-   "pose_artifact_count": 9,
+   "real_cad_count": 5,
+   "pose_artifact_count": 11,
    "unexpected_count": 0,
    "all_non_zero_count": 53,
    "clearances_mm": {
@@ -408,7 +415,9 @@
     "PlateMidarmV2_vs_TriggerRight": 0.4676,
     "4.3x0_vs_NutV2": 1.9037,
     "PlateArm_vs_M4x30-6": 6.5588,
-    "SliderSpacer_vs_BoltHoldArm": 5.8869
+    "SliderSpacer_vs_BoltHoldArm": 5.8869,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3": 0.0,
+    "non_manifold_min_clearance_mm": 5.8876
    }
   }
  }

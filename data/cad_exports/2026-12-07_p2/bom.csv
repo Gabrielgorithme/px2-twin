@@ -16,7 +16,7 @@ Components\BoltHoldBracket.SLDPRT,Default,1,1,1,5052-H32,SOLIDWORKS Materials,2.
 Components\BoltHoldSpring.SLDPRT,Default,1,1,1,Alloy Steel,SOLIDWORKS Materials,7.7,32.1886,0.247852,0.2479,BoltHoldSpring.step,Matches CAD assignment (assumed database card)
 Components\BoltSpring.SLDPRT,Default,0,0,1,,,,,,0.0,,Superseded by BoltHold assembly (CAD-E); suppressed in Load & Preload
 Components\BottomCylLimbRetainer.SLDPRT,Default,2,2,2,6061-T6 (SS),SOLIDWORKS Materials,2.7,4077.9019,11.010335,22.0207,,Matches CAD assignment (assumed database card)
-Components\CableKnob.SLDPRT,Default,2,2,2,6061-T6 (SS),SOLIDWORKS Materials,2.7,295.1363,0.796868,1.5937,,"STR-SIZE / BAL-04: Dyneema-class cord (SW material unassigned, density 1.00 g/cm^3 default)"
+Components\CableKnob.SLDPRT,Default,2,2,2,6061-T6 (SS),SOLIDWORKS Materials,2.7,295.1363,0.796868,1.5937,,Matches CAD assignment (assumed database card)
 Components\DetentWire.SLDPRT,Default,1,1,1,Alloy Steel,SOLIDWORKS Materials,7.7,1.7001,0.013091,0.0131,DetentWire.step,Matches CAD assignment (assumed database card)
 Components\EccentricBush.SLDPRT,Default,2,2,2,7075-T6 (SN),SOLIDWORKS Materials,2.81,137.823,0.387283,0.7746,EccentricBush.step,DESIGN_LOCK §2/3/6: 7075-T6
 Components\ExtLimbClamp.SLDPRT,Default,2,2,2,6061-T6 (SS),SOLIDWORKS Materials,2.7,702.2867,1.896174,3.7923,,Matches CAD assignment (assumed database card)

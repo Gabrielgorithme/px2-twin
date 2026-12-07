@@ -147,7 +147,7 @@ def classify_pair(a: str, b: str, pose_name: str, vol: float) -> str:
     if ("PlateMidarmV2" in sa or "PlateMidarmV2" in sb) and ("Sear-1" in sa or "Sear-1" in sb):
         return "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs Sear-1 pivot boss at rear stop (CAD-D4 sear pivot z 9.59)"
     if ("PlateMidarmV2" in sa or "PlateMidarmV2" in sb) and ("NutV2-1" in sa or "NutV2-1" in sb):
-        return "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs NutV2-1 at 0.749 deg rest pose (0.053 mm3/side)"
+        return "pose_artifact_NutV2_saved_rest_pose (0.0000 mm3 at actual rear-stop -4.58 deg)"
     if "Oblong Slider" in sa and ("SliderBody_" in sb or "MirrorSliderBody_" in sb) and vol < 0.35:
         return "slot_cap_or_STL_chordal_fit (<0.35 mm3)"
     if vol < 0.01:
@@ -259,6 +259,7 @@ def main() -> None:
                 "front_pin_B_xz": [round(float(front[0]), 4), round(float(front[1]), 4)],
                 "crank_pin_B_xz": [round(float(crank[0]), 4), round(float(crank[1]), 4)],
                 "crank_alpha_deg": round(math.degrees(ang(crank - O)), 3),
+                "crank_opening_deg": round(-math.degrees(ang(crank - O)), 3),
                 "carriage_tilt_deg": round(math.degrees(tilt), 3),
             },
         }
@@ -291,6 +292,7 @@ def main() -> None:
                 "front_pin_B_xz": [round(float(FRONT_S[0]), 4), round(float(FRONT_S[1]), 4)],
                 "crank_pin_B_xz": [round(float(CRANK_S[0]), 4), round(float(CRANK_S[1]), 4)],
                 "crank_alpha_deg": round(math.degrees(ALPHA_S), 3),
+                "crank_opening_deg": round(-math.degrees(ALPHA_S), 3),
                 "carriage_tilt_deg": round(math.degrees(TILT_S), 3),
                 "closer_rod_B_xz": [round(float(CLOSER_S[0]), 4), round(float(CLOSER_S[1]), 4)],
             }
@@ -377,6 +379,22 @@ def main() -> None:
                     if v > 1e-4:
                         slot_aligned.append((cb, mp_name, round(v, 4)))
             clearances["closer_bushings_aligned_plus31deg_vs_MidPlateV2_mm3"] = slot_aligned
+
+        if pose_name == "rear_stop":
+            nut_rs = manifolds["A. Slider-1/NutV2-1"].transform(
+                rot_xz_4x3(math.radians(-5.329), np.array([-185.9867, 16.0])).tolist()
+            )
+            v_nut_rs = 0.0
+            for mp_name in ("A. Arm-1/PlateMidarmV2-2", "A. Arm-1/PlateMidarmV2_M-1"):
+                v_nut_rs = max(v_nut_rs, float((pose_mf[mp_name] ^ nut_rs).volume()))
+            clearances["PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3"] = round(v_nut_rs, 4)
+
+        if non_manifold and moving_names:
+            from scipy.spatial import cKDTree
+            moving_pts = np.vstack([verts_pose(n) for n in moving_names])
+            moving_tree = cKDTree(moving_pts)
+            nm_min = min(float(moving_tree.query(verts_pose(nm), k=1)[0].min()) for nm in non_manifold)
+            clearances["non_manifold_min_clearance_mm"] = round(nm_min, 4)
 
         results[pose_name] = {
             "pose": meta,

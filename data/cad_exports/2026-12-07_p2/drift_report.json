@@ -207,20 +207,20 @@
    "field": "derived:midarm_y_extents (+y / -y)",
    "status": "match",
    "twin": [
-    0.0,
-    6.45
+    -6.45,
+    -0.0
    ],
    "cad": [
     -6.45,
     0.0
    ],
    "delta": [
-    6.45,
-    6.45
+    0.0,
+    -0.0
    ],
    "unit": "mm",
    "source": "PlateMidarmV2-2 vs PlateMidarmV2_M-1 bbox y",
-   "note": "Note CAD-GAB2C centred midarm or +/-y face extent"
+   "note": "CAD-GAB2C centred midarm plates face-to-face at y=0 ([-6.45, 0.0] vs [0.0, 6.45])"
   },
   {
    "field": "stow.zmax_mm (nominal saved CAD top)",
@@ -353,9 +353,9 @@
    "field": "cad_internal:preload_left_cam_origin_y_z",
    "status": "drift",
    "twin": [
-    -65.0912,
-    85.0132,
-    23.4003
+    -70.5063,
+    125.5361,
+    23.3571
    ],
    "cad": [
     -70.2161,
@@ -363,13 +363,13 @@
     22.191
    ],
    "delta": [
-    5.1249,
-    -38.815,
-    1.2093
+    -0.2902,
+    1.7079,
+    1.1661
    ],
    "unit": "mm",
-   "source": "LeftCam-1 Preload vs mirrored Load/MirrorLeftCam",
-   "note": "Known under-defined LeftCam Preload config-switch drift in memory (delta [-0.290, +1.708, +1.166] mm vs MirrorLeftCam)"
+   "source": "LeftCam-1 Preload vs mirrored MirrorLeftCam-1 Preload",
+   "note": "Known under-defined LeftCam Preload config-switch drift in memory (delta [-0.2902, +1.7079, +1.1661] mm vs MirrorLeftCam)"
   }
  ],
  "note": "Official tools.drift still reads Run 1 snapshots (classification.json marks 2026-12-07_CAD-Z_asbuilt.json and 2026-12-07_p2 as 'not read yet'); this report compares live 2026-12-07 CAD directly against p2_pick."

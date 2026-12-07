@@ -30,6 +30,7 @@
      -4.5494
     ],
     "crank_alpha_deg": -7.013,
+    "crank_opening_deg": 7.013,
     "carriage_tilt_deg": -55.109,
     "closer_rod_B_xz": [
      -7.1105,
@@ -381,7 +382,8 @@
     "PlateArm_vs_M4x30-6": 79.2758,
     "SliderSpacer_vs_BoltHoldArm": 156.976,
     "stowed_carriage_top_z_B_mm": 22.8005,
-    "closer_bushings_aligned_plus31deg_vs_MidPlateV2_mm3": []
+    "closer_bushings_aligned_plus31deg_vs_MidPlateV2_mm3": [],
+    "non_manifold_min_clearance_mm": 13.0209
    }
   },
   "catch": {
@@ -399,6 +401,7 @@
      -34.8683
     ],
     "crank_alpha_deg": -28.23,
+    "crank_opening_deg": 28.23,
     "carriage_tilt_deg": 0.0,
     "closer_rod_B_xz": [
      -29.8874,
@@ -667,7 +670,8 @@
     "PlateMidarmV2_vs_TriggerRight": 48.1379,
     "4.3x0_vs_NutV2": 141.3404,
     "PlateArm_vs_M4x30-6": 74.4753,
-    "SliderSpacer_vs_BoltHoldArm": 122.0386
+    "SliderSpacer_vs_BoltHoldArm": 122.0386,
+    "non_manifold_min_clearance_mm": 13.0691
    }
   },
   "mid_stroke": {
@@ -685,6 +689,7 @@
      -76.0536
     ],
     "crank_alpha_deg": -71.749,
+    "crank_opening_deg": 71.749,
     "carriage_tilt_deg": 0.0,
     "closer_rod_B_xz": [
      -102.6774,
@@ -953,7 +958,8 @@
     "PlateMidarmV2_vs_TriggerRight": 28.3728,
     "4.3x0_vs_NutV2": 69.2666,
     "PlateArm_vs_M4x30-6": 63.4972,
-    "SliderSpacer_vs_BoltHoldArm": 49.3
+    "SliderSpacer_vs_BoltHoldArm": 49.3,
+    "non_manifold_min_clearance_mm": 13.0504
    }
   },
   "full_draw": {
@@ -971,6 +977,7 @@
      -56.5685
     ],
     "crank_alpha_deg": -133.6,
+    "crank_opening_deg": 133.6,
     "carriage_tilt_deg": 0.0,
     "closer_rod_B_xz": [
      -175.4718,
@@ -1344,7 +1351,8 @@
     "PlateMidarmV2_vs_TriggerRight": 1.4357,
     "4.3x0_vs_NutV2": 2.7545,
     "PlateArm_vs_M4x30-6": 14.3605,
-    "SliderSpacer_vs_BoltHoldArm": 3.861
+    "SliderSpacer_vs_BoltHoldArm": 3.861,
+    "non_manifold_min_clearance_mm": 7.3116
    }
   },
   "full_draw_latched": {
@@ -1362,6 +1370,7 @@
      -57.1799
     ],
     "crank_alpha_deg": -133.009,
+    "crank_opening_deg": 133.009,
     "carriage_tilt_deg": 0.0,
     "closer_rod_B_xz": [
      -175.1774,
@@ -1703,7 +1712,8 @@
     "PlateMidarmV2_vs_TriggerRight": 1.8671,
     "4.3x0_vs_NutV2": 2.883,
     "PlateArm_vs_M4x30-6": 15.2016,
-    "SliderSpacer_vs_BoltHoldArm": 3.6778
+    "SliderSpacer_vs_BoltHoldArm": 3.6778,
+    "non_manifold_min_clearance_mm": 7.4625
    }
   },
   "rear_stop": {
@@ -1721,13 +1731,14 @@
      -49.8874
     ],
     "crank_alpha_deg": -139.696,
+    "crank_opening_deg": 139.696,
     "carriage_tilt_deg": 0.0,
     "closer_rod_B_xz": [
      -178.1971,
      17.0
     ]
    },
-   "real_cad_count": 7,
+   "real_cad_count": 5,
    "real_cad": [
     {
      "a": "A. Arm-1/PlateArm-1",
@@ -1768,25 +1779,9 @@
      "group_b": "sear",
      "volume_mm3": 1.0458,
      "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs Sear-1 pivot boss at rear stop (CAD-D4 sear pivot z 9.59)"
-    },
-    {
-     "a": "A. Arm-1/PlateMidarmV2-2",
-     "b": "A. Slider-1/NutV2-1",
-     "group_a": "midarm",
-     "group_b": "nut",
-     "volume_mm3": 0.0529,
-     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs NutV2-1 at 0.749 deg rest pose (0.053 mm3/side)"
-    },
-    {
-     "a": "A. Arm-1/PlateMidarmV2_M-1",
-     "b": "A. Slider-1/NutV2-1",
-     "group_a": "midarm",
-     "group_b": "nut",
-     "volume_mm3": 0.0529,
-     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs NutV2-1 at 0.749 deg rest pose (0.053 mm3/side)"
     }
    ],
-   "pose_artifact_count": 9,
+   "pose_artifact_count": 11,
    "unexpected_count": 0,
    "unexpected": [],
    "all_non_zero_count": 53,
@@ -2109,7 +2104,7 @@
      "group_a": "midarm",
      "group_b": "nut",
      "volume_mm3": 0.0529,
-     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs NutV2-1 at 0.749 deg rest pose (0.053 mm3/side)"
+     "classification": "pose_artifact_NutV2_saved_rest_pose (0.0000 mm3 at actual rear-stop -4.58 deg)"
     },
     {
      "a": "A. Arm-1/PlateMidarmV2_M-1",
@@ -2117,7 +2112,7 @@
      "group_a": "midarm",
      "group_b": "nut",
      "volume_mm3": 0.0529,
-     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs NutV2-1 at 0.749 deg rest pose (0.053 mm3/side)"
+     "classification": "pose_artifact_NutV2_saved_rest_pose (0.0000 mm3 at actual rear-stop -4.58 deg)"
     },
     {
      "a": "A. Slider-1/2x2 Oblong Slider-2",
@@ -2222,7 +2217,9 @@
     "PlateMidarmV2_vs_TriggerRight": 0.4676,
     "4.3x0_vs_NutV2": 1.9037,
     "PlateArm_vs_M4x30-6": 6.5588,
-    "SliderSpacer_vs_BoltHoldArm": 5.8869
+    "SliderSpacer_vs_BoltHoldArm": 5.8869,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3": 0.0,
+    "non_manifold_min_clearance_mm": 5.8876
    }
   }
  }

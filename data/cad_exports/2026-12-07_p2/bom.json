@@ -378,7 +378,7 @@
    "unit_volume_mm3": 295.1363,
    "unit_mass_g": 0.796868,
    "total_mass_load_g": 1.5937,
-   "design_lock_note": "STR-SIZE / BAL-04: Dyneema-class cord (SW material unassigned, density 1.00 g/cm^3 default)",
+   "design_lock_note": "Matches CAD assignment (assumed database card)",
    "step_file": null,
    "instances": [
     "A. Handles-1/CableKnob-2",
