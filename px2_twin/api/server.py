@@ -34,8 +34,17 @@ app = FastAPI(title="PX2 Digital Twin", version="0.1.0", lifespan=_lifespan)
 ENGINE = TwinEngine()
 app.add_middleware(GZipMiddleware, minimum_size=1000)  # TWIN-6: the twin timeline is about 4.5 MB of JSON
 
+class _NoCacheStaticFiles(StaticFiles):
+    """Serve /web files with Cache-Control: no-cache so browsers revalidate ETag (304)."""
+
+    async def get_response(self, path: str, scope) -> Response:
+        resp = await super().get_response(path, scope)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+
 if WEB_DIR.exists():
-    app.mount("/web", StaticFiles(directory=str(WEB_DIR)), name="web")
+    app.mount("/web", _NoCacheStaticFiles(directory=str(WEB_DIR)), name="web")
 
 
 class RunRequest(BaseModel):
@@ -197,6 +206,7 @@ class TwinTimelineRequest(BaseModel):
     ringdown: bool = False
     # TWIN-SMOOTH: display layer with no jumps between stages, the bolt on the rail and in flight; off: as before
     smooth: bool = False
+    fe: bool = False  # FE-LIVE: add the compact fe_scales block in the shot answer; off: as before
 
 
 @app.get("/api/twin/builds")
@@ -270,14 +280,21 @@ def twin_audits():
 
 
 @app.post("/api/twin/timeline")
-def twin_timeline(req: TwinTimelineRequest):
+def twin_timeline(req: TwinTimelineRequest, request: Request):
     """Cycle timeline of one shot setting on a build (contract 1.2.0) plus shot, build and cache; 202 while warming."""
     from px2_twin.twin.service import SERVICE, NotReady
 
     try:
+        if "gzip" in request.headers.get("accept-encoding", "") and request.headers.get("x-fe-live-old") != "1":
+            gz = SERVICE.timeline_gz(build=req.build, bolt_gr=req.bolt_gr, dry_fire=req.dry_fire, ea_kN=req.ea_kN,
+                                     n=req.n, include_shapes=req.include_shapes, effort=req.effort,
+                                     ringdown=req.ringdown, smooth=req.smooth, fe=req.fe)
+            if gz is not None:
+                return Response(content=gz, media_type="application/json",
+                                headers={"Content-Encoding": "gzip", "Vary": "Accept-Encoding"})
         body = SERVICE.timeline(build=req.build, bolt_gr=req.bolt_gr, dry_fire=req.dry_fire, ea_kN=req.ea_kN,
                                 n=req.n, include_shapes=req.include_shapes, effort=req.effort, ringdown=req.ringdown,
-                                smooth=req.smooth)
+                                smooth=req.smooth, fe=req.fe)
     except NotReady as exc:
         return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
                                                       "progress": exc.progress, "retry_after_s": 2})
@@ -302,6 +319,7 @@ class FEScaleRequest(BaseModel):
     sample_index: int | None = None
     include_samples: bool = True
     mesh_set: str | None = None
+    compact: bool = False
 
 
 @app.get("/api/fe_fields")
@@ -331,10 +349,15 @@ def fe_fields_scale(req: FEScaleRequest):
     except RuntimeError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
     payload = json.loads(body)
-    return compute_fe_scales(
+    res = compute_fe_scales(
         payload, sample_index=req.sample_index, include_samples=req.include_samples,
         mesh_set=req.mesh_set, build=req.build,
     )
+    if req.compact:
+        from px2_twin.twin.fe_fields import compact_scales
+
+        return compact_scales(res)
+    return res
 
 
 @app.get("/api/fe_fields/{rel_path:path}")
@@ -352,4 +375,5 @@ def fe_field_file(rel_path: str, request: Request):
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     media = "application/json" if target.suffix.lower() == ".json" else "application/octet-stream"
-    return FileResponse(str(target), media_type=media)
+    headers = {"Cache-Control": "public, max-age=31536000, immutable"} if "k" in request.query_params else None
+    return FileResponse(str(target), media_type=media, headers=headers)

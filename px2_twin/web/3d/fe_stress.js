@@ -3,16 +3,159 @@
 // Rule: the page computes no stress and no allowable; it only multiplies stored u by backend-supplied scale
 // and maps u through EFFORT_STOPS / OVER_LIMIT (effort.js).
 import * as THREE from "three";
-import { EFFORT_STOPS, OVER_LIMIT, effortBands, effortColour, fmtU } from "./effort.js";
+import { EFFORT_STOPS, OVER_LIMIT, effortBands, effortColour, fmtU, setEffortBands } from "./effort.js";
 
 export const NOT_CONVERGED_COLOUR = "#ff00ff"; // distinct mark for singular/not_converged vertices (never a value colour)
+export const FE_KMAX = 8;
+
+export const FE_VERT_PARS = `
+attribute float feFlag;
+varying float vFeU;
+varying vec2 vFeMark;
+#if FE_MODE == 1
+  attribute float feU;
+  uniform float uFeScale;
+#else
+  uniform highp sampler2D uFeBasis;
+  uniform int uFeK;
+  uniform int uFeTexW;
+  uniform float uFeW[FE_KMAX];
+  uniform float uFeInvAllow;
+#endif`;
+export const FE_VERT_MAIN = `
+#if FE_MODE == 1
+  vFeU = feU * uFeScale;
+#else
+  vec3 sn = vec3(0.0), ss = vec3(0.0);
+  int t0 = gl_VertexID * 2 * uFeK;
+  for (int k = 0; k < FE_KMAX; k++) {
+    if (k >= uFeK) break;
+    int t = t0 + 2 * k;
+    sn += uFeW[k] * texelFetch(uFeBasis, ivec2(t % uFeTexW, t / uFeTexW), 0).xyz;
+    t += 1;
+    ss += uFeW[k] * texelFetch(uFeBasis, ivec2(t % uFeTexW, t / uFeTexW), 0).xyz;
+  }
+  vec3 d = sn - sn.yzx;
+  vFeU = sqrt(0.5 * dot(d, d) + 3.0 * dot(ss, ss)) * uFeInvAllow;
+#endif
+  vFeMark = vec2(feFlag == 1.0 ? 1.0 : 0.0, feFlag == 2.0 ? 1.0 : 0.0);`;
+export const FE_FRAG_PARS = `
+uniform sampler2D uFeLut;
+uniform float uFeBands;
+uniform vec3 uFeOver;
+uniform vec3 uFeNc;
+uniform float uFeHeldDim;
+varying float vFeU;
+varying vec2 vFeMark;
+vec3 feColour(float u) {
+  if (u > 1.0) return uFeOver;
+  float x = max(u, 0.0);
+  if (uFeBands > 0.5) x = (min(uFeBands - 1.0, floor(x * uFeBands)) + 0.5) / uFeBands;
+  return texture2D(uFeLut, vec2((x * 1000.0 + 0.5) / 1001.0, 0.5)).rgb;
+}`;
+export const FE_FRAG_MAIN = `
+  vec3 feCol = feColour(vFeU);
+  if (vFeMark.y > 0.0) feCol = mix(feCol, vec3(0.35), uFeHeldDim);
+  if (vFeMark.x > 0.0) feCol = uFeNc;
+  diffuseColor.rgb = feCol;`;
+
+let _lut = null;
+// Shared colour table (one for the whole page, made on first use).
+export function makeLut() {
+  if (_lut) return _lut;
+  const N = 1001, d = new Uint8Array(N * 4), keep = effortBands();
+  setEffortBands(0);
+  for (let i = 0; i < N; i++) { const h = effortColour(i / 1000); for (let c = 0; c < 3; c++) d[4 * i + c] = parseInt(h.slice(1 + 2 * c, 3 + 2 * c), 16); d[4 * i + 3] = 255; }
+  setEffortBands(keep);
+  const t = new THREE.DataTexture(d, N, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+  t.colorSpace = THREE.SRGBColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true;
+  return (_lut = t);
+}
+
+export const feUniforms = () => ({ uFeScale: { value: 1 }, uFeLut: { value: makeLut() }, uFeBands: { value: 0 }, uFeOver: { value: new THREE.Color(OVER_LIMIT) }, uFeNc: { value: new THREE.Color(NOT_CONVERGED_COLOUR) },
+  uFeHeldDim: { value: 0 }, uFeBasis: { value: null }, uFeK: { value: 0 }, uFeTexW: { value: 1 }, uFeW: { value: new Float32Array(FE_KMAX) }, uFeInvAllow: { value: 0 } });
+
+export function patchFe(m, mode) {
+  const U = feUniforms();
+  m.userData.fe = U;
+  m.defines = { ...(m.defines || {}), FE_MODE: mode, FE_KMAX };
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + FE_VERT_PARS).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + FE_VERT_MAIN);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FE_FRAG_PARS).replace('#include <color_fragment>', '#include <color_fragment>\n' + FE_FRAG_MAIN);
+  };
+  m.customProgramCacheKey = () => 'px2-fe-1';
+  return m;
+}
+
+export function basisTexture(bases, n) {
+  const K = bases.length, W = 2048, H = Math.ceil((n * 2 * K) / W), d = new Uint16Array(W * H * 4);
+  for (let v = 0; v < n; v++) for (let k = 0; k < K; k++) { const o = 4 * (v * 2 * K + 2 * k), b = bases[k];
+    for (let c = 0; c < 3; c++) { d[o + c] = THREE.DataUtils.toHalfFloat(b[6 * v + c]); d[o + 4 + c] = THREE.DataUtils.toHalfFloat(b[6 * v + 3 + c]); } }
+  const t = new THREE.DataTexture(d, W, H, THREE.RGBAFormat, THREE.HalfFloatType);
+  t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
+  return { tex: t, W, K, bits: d };
+}
+
+let _lum = null;
+let _lumNc = 0;
+function ensureLum() {
+  if (_lum) return _lum;
+  _lum = new Float32Array(1002);
+  const keep = effortBands();
+  setEffortBands(0);
+  const c = new THREE.Color();
+  for (let i = 0; i < 1001; i++) {
+    c.set(effortColour(i / 1000));
+    _lum[i] = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  }
+  setEffortBands(keep);
+  c.set(OVER_LIMIT);
+  _lum[1001] = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  c.set(NOT_CONVERGED_COLOUR);
+  _lumNc = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  return _lum;
+}
+
+export function buildHist(u, flags) {
+  let uMax = 0;
+  let nFlag = 0;
+  for (let v = 0; v < u.length; v++) {
+    if (flags[v] === 1) nFlag++;
+    else if (u[v] > uMax) uMax = u[v];
+  }
+  const H = new Uint32Array(64);
+  for (let v = 0; v < u.length; v++) {
+    if (flags[v] !== 1) H[Math.min(63, Math.floor((Math.max(0, u[v]) / (uMax || 1)) * 64))]++;
+  }
+  return { H, uMax, nFlag, n: u.length };
+}
+
+export function lumFromHist(h, scale, bands = 0) {
+  if (!h || h.n <= 0) return 0.2;
+  const lum = ensureLum();
+  let s = h.nFlag * _lumNc;
+  for (let b = 0; b < 64; b++) {
+    const cnt = h.H[b];
+    if (!cnt) continue;
+    let x = ((b + 0.5) / 64) * h.uMax * scale;
+    if (x > 1.0) {
+      s += cnt * lum[1001];
+    } else {
+      x = Math.max(0, x);
+      if (bands > 0.5) x = (Math.min(bands - 1, Math.floor(x * bands)) + 0.5) / bands;
+      s += cnt * lum[Math.round(x * 1000)];
+    }
+  }
+  return s / h.n;
+}
 
 const hexRgb255 = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
 const _tmpCol = new THREE.Color();
 const SRGB_TO_LIN = Float32Array.from({ length: 256 }, (_, i) => _tmpCol.setRGB(i / 255, 0, 0, THREE.SRGBColorSpace).r);
 const STOPS_255 = EFFORT_STOPS.map(([u, h]) => [u, ...hexRgb255(h)]);
 const OVER_LIN = hexRgb255(OVER_LIMIT).map((v) => SRGB_TO_LIN[v]);
-const NC_LIN = hexRgb255(NOT_CONVERGED_COLOUR).map((v) => SRGB_TO_LIN[v]);
 
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -64,17 +207,46 @@ export function uToLinearRGB(u, out, idx, bands = 0) {
   out[idx + 2] = SRGB_TO_LIN[b];
 }
 
+const MISSING = "\u0000missing";
+
+export function expandRows(t) {
+  const rows = new Array(t.n);
+  for (let i = 0; i < t.n; i++) {
+    const row = {};
+    for (const k of t.keys) {
+      let v;
+      if (Object.prototype.hasOwnProperty.call(t.const, k)) v = t.const[k];
+      else {
+        v = t.cols[k][i];
+        if (t.dict[k]) v = t.dict[k][v];
+      }
+      if (v !== MISSING) row[k] = v;
+    }
+    rows[i] = row;
+  }
+  return rows;
+}
+
+export function expandScales(block) {
+  const fields = {};
+  for (const [id, e] of Object.entries(block.fields)) fields[id] = { peak: e.peak, samples: expandRows(e.samples_t) };
+  return { mesh_set: block.mesh_set, glb_sha256: block.glb_sha256, n_samples: block.n_samples, fields };
+}
+
 export class FEStressView {
   constructor({ onReady = () => {} } = {}) {
     this.onReady = onReady;
     this.catalog = null; // GET /api/fe_fields response
     this.byPart = {}; // part node -> [summary, ...]
     this.byId = {}; // field id -> summary
-    this.data = new Map(); // field id -> { meta, u: Float32Array, ncMask: Uint8Array }
+    this.data = new Map(); // field id -> { meta, u: Float32Array, flags: Uint8Array, attrU, attrFlag, hist, bases }
     this.loading = new Set();
     this.scales = null; // POST /api/fe_fields/scale response
     this.scaleReqKey = null;
-    this.mats = new Map(); // `${node}|${look}` -> Material
+    this.mats = new Map(); // `${node}|${look}|${mode}` -> Material
+    this.bound = new Map(); // node -> { fieldId, geometry }
+    this.feParts = null;
+    this._fePartsSrc = null;
     this.caseOverride = "auto"; // "auto" | case_id | case_group
     this.scaleMode = "live"; // "live" | "baked"
     this.state = {}; // node -> state shown now
@@ -103,13 +275,67 @@ export class FEStressView {
     this.catalog = cat || null;
     this.byPart = {};
     this.byId = {};
+    this.feParts = null;
+    this._fePartsSrc = null;
+    this.bound.clear();
     for (const f of cat?.fields || []) {
       (this.byPart[f.part] ||= []).push(f);
       this.byId[f.id] = f;
     }
   }
 
-  async loadScales(req = {}) {
+  _buildRecord(meta, uArr, flagArr, bases = null) {
+    const u = uArr instanceof Float32Array ? uArr : new Float32Array(uArr);
+    const flags = flagArr instanceof Uint8Array ? flagArr : new Uint8Array(u.length);
+    for (const nc of meta?.not_converged || []) {
+      for (const vi of nc.vertices || []) {
+        if (vi >= 0 && vi < flags.length) flags[vi] = 1;
+      }
+    }
+    for (let v = 0; v < u.length; v++) {
+      if (!Number.isFinite(u[v])) {
+        flags[v] = 1;
+        u[v] = 0;
+      }
+    }
+    return {
+      meta,
+      u,
+      flags,
+      attrU: new THREE.BufferAttribute(u, 1),
+      attrFlag: new THREE.BufferAttribute(flags, 1),
+      hist: buildHist(u, flags),
+      bases,
+    };
+  }
+
+  addField(summary, meta, u, flags, bases = null) {
+    if (!summary) return null;
+    if (!this.catalog) this.catalog = { fields: [] };
+    if (!Array.isArray(this.catalog.fields)) this.catalog.fields = [];
+    if (!this.byId[summary.id]) {
+      this.catalog.fields.push(summary);
+    }
+    this.byId[summary.id] = summary;
+    const list = (this.byPart[summary.part] ||= []);
+    const idx = list.findIndex((f) => f.id === summary.id);
+    if (idx >= 0) list[idx] = summary;
+    else list.push(summary);
+    this.feParts = null;
+    this._fePartsSrc = null;
+    this.bound.delete(summary.part);
+    const rec = this._buildRecord(meta, u, flags, bases);
+    this.data.set(summary.id, rec);
+    return rec;
+  }
+
+  async loadScales(req = {}, block = null) {
+    if (block && block.format === "px2.fe_scales") {
+      this.scaleReqKey = null;
+      this.scales = expandScales(block);
+      this.onReady();
+      return this.scales;
+    }
     if (!req?.build) return null;
     const body = {
       build: req.build,
@@ -176,13 +402,8 @@ export class FEStressView {
       .then(([meta, buf]) => {
         if (!meta || !buf) return;
         const u = decodeFloat16(buf);
-        const ncMask = new Uint8Array(u.length);
-        for (const nc of meta.not_converged || []) {
-          for (const vi of nc.vertices || []) {
-            if (vi >= 0 && vi < ncMask.length) ncMask[vi] = 1;
-          }
-        }
-        this.data.set(summary.id, { meta, u, ncMask });
+        const flags = new Uint8Array(u.length);
+        this.data.set(summary.id, this._buildRecord(meta, u, flags, null));
         this.onReady();
       })
       .catch(() => {})
@@ -190,6 +411,16 @@ export class FEStressView {
   }
 
   scaleFor(summary, sampleIdx) {
+    if (summary?.scaling?.mode === "superposition") {
+      return {
+        scale: 1.0,
+        live_load_N: null,
+        ref_load_N: summary?.scaling?.ref_load_N ?? null,
+        u_peak_live: summary?.governing_peak?.twin_u ?? null,
+        status: "not_scalable",
+        reason: "multi-load field: shown at its baked load (live view not built yet)",
+      };
+    }
     if (this.scaleMode === "baked") {
       const ref = summary?.scaling?.ref_load_N ?? null;
       return {
@@ -221,8 +452,12 @@ export class FEStressView {
   paint(parts, look, selected, sampleIdx, payload) {
     const t0 = performance.now();
     this.state = {};
+    if (!this.feParts || this._fePartsSrc !== parts) {
+      this.feParts = parts.filter((p) => this.byPart[p.node]?.length);
+      this._fePartsSrc = parts;
+    }
     const bands = effortBands();
-    for (const p of parts) {
+    for (const p of this.feParts) {
       const sum = this.pickSummary(p.node, payload, sampleIdx);
       if (!sum) continue;
       if (sum.stale) {
@@ -248,45 +483,37 @@ export class FEStressView {
       const sc = this.scaleFor(sum, sampleIdx);
       const scale = typeof sc.scale === "number" && Number.isFinite(sc.scale) ? sc.scale : 1.0;
 
-      let colAttr = geom.attributes.color;
-      let arr;
-      if (!colAttr || colAttr.count !== nVerts) {
-        arr = new Float32Array(nVerts * 3);
-        colAttr = new THREE.BufferAttribute(arr, 3);
-        geom.setAttribute("color", colAttr);
-      } else {
-        arr = colAttr.array;
-      }
-      const uArr = fd.u;
-      const ncMask = fd.ncMask;
-      let lumSum = 0;
-      for (let v = 0; v < nVerts; v++) {
-        const j = 3 * v;
-        if (ncMask[v]) {
-          arr[j] = NC_LIN[0]; arr[j + 1] = NC_LIN[1]; arr[j + 2] = NC_LIN[2];
-        } else {
-          uToLinearRGB(uArr[v] * scale, arr, j, bands);
-        }
-        lumSum += 0.2126 * arr[j] + 0.7152 * arr[j + 1] + 0.0722 * arr[j + 2];
-      }
-      colAttr.needsUpdate = true;
-
-      const key = `${p.node}|${look}`;
+      const mode = 1;
+      const key = `${p.node}|${look}|${mode}`;
       let m = this.mats.get(key);
       if (!m) {
-        m = look === "engineering"
-          ? new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, side: THREE.DoubleSide })
-          : new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide });
-        m.userData = { look, feStress: true };
+        const base = look === "engineering"
+          ? new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+          : new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide });
+        base.userData = { look, feStress: true };
+        m = patchFe(base, mode);
         this.mats.set(key, m);
       }
-      m.userData.outlineLum = nVerts > 0 ? lumSum / nVerts : 0.2;
+      const b = this.bound.get(p.node);
+      if (!b || b.fieldId !== sum.id || b.geometry !== geom) {
+        geom.setAttribute("feU", fd.attrU);
+        geom.setAttribute("feFlag", fd.attrFlag);
+        this.bound.set(p.node, { fieldId: sum.id, geometry: geom });
+      }
+      if (p.mesh.material !== m) p.mesh.material = m;
+      const U = m.userData.fe;
+      U.uFeBands.value = bands;
+      U.uFeScale.value = scale;
+      m.userData.outlineLum = lumFromHist(fd.hist, scale, bands);
       m.userData.fieldId = sum.id;
       if (m.emissive) {
-        m.emissive.set(p.node === selected ? 0xff6a00 : 0x000000);
-        m.emissiveIntensity = p.node === selected ? 0.45 : 0;
+        const isSel = p.node === selected;
+        if (m.userData._sel !== isSel) {
+          m.userData._sel = isSel;
+          m.emissive.setHex(isSel ? 0xff6a00 : 0x000000);
+          m.emissiveIntensity = isSel ? 0.45 : 0;
+        }
       }
-      p.mesh.material = m;
 
       const uBaked = fd.meta.governing_peak?.twin_u ?? null;
       const uLive = typeof uBaked === "number" ? Number((uBaked * scale).toFixed(4)) : null;

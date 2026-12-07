@@ -76,9 +76,9 @@
    37.915
   ],
   "sampling": "surface_point",
-  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it",
-  "nearest_vertex_vm_MPa": 309.27,
-  "nearest_vertex_dist_mm": 2.556
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
+  "nearest_vertex_vm_MPa": 27.39,
+  "nearest_vertex_dist_mm": 2.769
  },
  "part_max": {
   "vm_MPa": 332.79,
@@ -95,18 +95,27 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 2.556,
+  "nearest_vertex_to_fe_peak_mm": 2.769,
   "peak_gap_mm": 0.01,
   "peak_surface_dist_mm": 0.0103,
   "element_size_at_peak_mm": 0.24,
   "peak_within_one_element": true,
   "peak_value_diff_pct": -0.02,
   "peak_value_within_5pct": true,
-  "n_matching_points": 77,
+  "n_matching_points": 74,
   "n_surface_points": 1424,
   "max_rel_diff_pct": 0.0,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.092
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 332.79,
+  "at_B": [
+   -62.253,
+   83.903,
+   27.917
+  ],
+  "n_masked_vertices": 13
  }
 }

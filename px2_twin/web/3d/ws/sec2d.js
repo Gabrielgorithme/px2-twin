@@ -20,6 +20,9 @@ export const SANS = '11px "Segoe UI", system-ui, sans-serif';
 export const SANS_S = '10px "Segoe UI", system-ui, sans-serif';
 export const MONO = '11px Consolas, "Cascadia Mono", ui-monospace, monospace';
 
+// PERF-W2D: check flag for before/after comparison in w2d_check.js (always false in normal use)
+export const W2D_DEBUG = { oldMode: false };
+
 // fill colour of a load / allowable value on the contour scale (null: no value -> caller draws hatched grey)
 export const loadFill = (u) => (typeof u === "number" && Number.isFinite(u) ? effortColour(u) : null);
 
@@ -54,7 +57,21 @@ export class Section2D {
     this.dpr = dpr;
     this.w = w;
     this.h = h;
+    this.invalidate();
     this.draw();
+  }
+
+  invalidate() { this._lastSig = null; }
+
+  baseSig() { return `${isDark() ? 1 : 0}|${this.w}x${this.h}@${this.dpr}`; }
+
+  needsDraw(sig) {
+    if (W2D_DEBUG.oldMode) { this._lastSig = null; return true; }
+    if (!this.host?.clientWidth || !this.host?.clientHeight) { this._lastSig = null; return false; }
+    if (!this.dpr || sig == null) { this._lastSig = null; return true; }
+    if (sig === this._lastSig) return false;
+    this._lastSig = sig;
+    return true;
   }
 
   // start a frame: returns the 2D context, or null when the canvas has no size yet
@@ -100,8 +117,15 @@ export class Section2D {
   grid(step = 10) {
     const g = this.g, V = this.view;
     g.strokeStyle = K.grid; g.lineWidth = 1;
-    for (let a = Math.ceil(V.a0 / step) * step; a <= V.a1; a += step) { const x = Math.round(this.X(a)) + 0.5; g.beginPath(); g.moveTo(x, this.Y(V.b1)); g.lineTo(x, this.Y(V.b0)); g.stroke(); }
-    for (let b = Math.ceil(V.b0 / step) * step; b <= V.b1; b += step) { const y = Math.round(this.Y(b)) + 0.5; g.beginPath(); g.moveTo(this.X(V.a0), y); g.lineTo(this.X(V.a1), y); g.stroke(); }
+    if (W2D_DEBUG.oldMode) {
+      for (let a = Math.ceil(V.a0 / step) * step; a <= V.a1; a += step) { const x = Math.round(this.X(a)) + 0.5; g.beginPath(); g.moveTo(x, this.Y(V.b1)); g.lineTo(x, this.Y(V.b0)); g.stroke(); }
+      for (let b = Math.ceil(V.b0 / step) * step; b <= V.b1; b += step) { const y = Math.round(this.Y(b)) + 0.5; g.beginPath(); g.moveTo(this.X(V.a0), y); g.lineTo(this.X(V.a1), y); g.stroke(); }
+      return;
+    }
+    g.beginPath();
+    for (let a = Math.ceil(V.a0 / step) * step; a <= V.a1; a += step) { const x = Math.round(this.X(a)) + 0.5; g.moveTo(x, this.Y(V.b1)); g.lineTo(x, this.Y(V.b0)); }
+    for (let b = Math.ceil(V.b0 / step) * step; b <= V.b1; b += step) { const y = Math.round(this.Y(b)) + 0.5; g.moveTo(this.X(V.a0), y); g.lineTo(this.X(V.a1), y); }
+    g.stroke();
   }
 
   path(pts, close = true) {
@@ -112,15 +136,32 @@ export class Section2D {
   }
 
   // world-anchored 45 degree hatch inside the current path (moves with the world, so motion reads)
-  hatchPath(col = K.plateHatch, stepMm = 2.5) {
+  hatchPath(col = K.plateHatch, stepMm = 2.5, bounds = null) {
     const g = this.g, V = this.view;
     g.save(); g.clip();
     g.strokeStyle = col; g.lineWidth = 1;
     const span = (V.a1 - V.a0) + (V.b1 - V.b0);
     const k0 = Math.floor((V.a0 - V.b1) / stepMm) * stepMm;
-    for (let k = k0; k < k0 + span + stepMm * 2; k += stepMm) {
-      g.beginPath(); g.moveTo(this.X(k + V.b0), this.Y(V.b0)); g.lineTo(this.X(k + V.b1), this.Y(V.b1)); g.stroke();
+    if (W2D_DEBUG.oldMode) {
+      for (let k = k0; k < k0 + span + stepMm * 2; k += stepMm) {
+        g.beginPath(); g.moveTo(this.X(k + V.b0), this.Y(V.b0)); g.lineTo(this.X(k + V.b1), this.Y(V.b1)); g.stroke();
+      }
+      g.restore();
+      return;
     }
+    let kMin = -Infinity, kMax = Infinity;
+    if (bounds) {
+      const pad = 2 / (this.sc || 1);
+      kMin = bounds.a0 - bounds.b1 - pad;
+      kMax = bounds.a1 - bounds.b0 + pad;
+    }
+    g.beginPath();
+    for (let k = k0; k < k0 + span + stepMm * 2; k += stepMm) {
+      if (k < kMin || k > kMax) continue;
+      g.moveTo(this.X(k + V.b0), this.Y(V.b0));
+      g.lineTo(this.X(k + V.b1), this.Y(V.b1));
+    }
+    g.stroke();
     g.restore();
   }
 
@@ -131,7 +172,19 @@ export class Section2D {
     this.path(pts);
     // dark: an effort colour is drawn opaque, so a part is the legend's colour and not a blend with the dark paper
     if (fill) { g.globalAlpha = isDark() && !isThemed(fill) ? 1 : alpha; g.fillStyle = fill; g.fill(); g.globalAlpha = 1; }
-    if (hatch) { this.path(pts); this.hatchPath(typeof hatch === "string" ? hatch : K.plateHatch); this.path(pts); }
+    if (hatch) {
+      let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (p[0] < a0) a0 = p[0];
+        if (p[0] > a1) a1 = p[0];
+        if (p[1] < b0) b0 = p[1];
+        if (p[1] > b1) b1 = p[1];
+      }
+      this.path(pts);
+      this.hatchPath(typeof hatch === "string" ? hatch : K.plateHatch, 2.5, { a0, a1, b0, b1 });
+      this.path(pts);
+    }
     if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); }
   }
 

@@ -266,7 +266,7 @@ Order and parallelism (files chosen so parallel tasks do not touch the same file
 viewer line (viewer.js, looks.js, effort.js, workstation.js, overlays.js, polish.js, server.py):
   PERF-W2D -> PERF-0 -> PERF-1 -> PERF-3   (parked: PERF-2, after PERF-3 if released; PERF-4 not queued)
 FE line (fe_stress.js, fe_check.js, test_fe_tex.py, fe_fields.py, service.py, cycle.js, tools/fe/twin.py):
-  GPU-1 -> FE-LIVE -> FE-DMESH   (parked: GPU-2 -> GPU-3)
+  GPU-1 -> FE-LIVE -> FE-DMESH -> FE-MOVE -> GPU-MOVE   (parked: GPU-2 -> GPU-3)
 last: PERF-5 (after PERF-3 and FE-DMESH)
 beside both, measure only: SOLVE-PROF
 ```
@@ -565,6 +565,35 @@ Not measured: an integrated graphics chip and the phone (PERF-5's "Measure" butt
 15 real fields (they do not exist yet: the 15-part test uses generated fields).
 
 Code written and run for this section: `docs/fe/twin_gpu/fe_live_reference.py` and `fe_live_reference.js`.
+
+## 10. A load that moves: stress that follows the carriage pins (Gabriel, 12-06 night)
+
+Gabriel: "For components like the slotted plates, I want to have the colors not just be scaled by force, but
+animated by time, to show the carriage's effect on different spots as it slides in the long groove."
+
+Scaling one solve cannot do that: the picture keeps its shape and only gets stronger. The method (full text in
+`run2/specs/GPU-MOVE.md`): FE solves a unit load at many positions along the pin's path; each vertex keeps its
+**influence line** (its stress as a function of where the load is) on the graphics card, as a coarse line plus a
+fine window near the path; a time step sends two numbers per pin (where, how strong). Front and rear pin, both slot
+walls and a load that does not move all sit on one station axis, so one mechanism covers the whole plate.
+
+| Measured (prototype plate, then the live page) | |
+|---|---|
+| Blending whole solutions between positions 4 / 8 mm apart | wrong by 0.24 / 0.36 of the peak: rejected |
+| Global shape modes, 8 / 64 modes | wrong by 0.32 / 0.05: rejected |
+| Two levels (coarse line + fine window) | 3.9 times smaller than every position, error 0.0085 at the solved positions |
+| Graphics card against the Python decoder, every vertex, four load sets | within 3e-7 |
+| 300 frames with the pins moving | 0 uploads, 0 shader compiles |
+| Four parts of 40,000 vertices with two moving pins each, 1920 x 1080 | 1.9 to 2.2 ms per frame, the same as plain scaling |
+| Textures for a 40,000-vertex plate, path of 169 positions | 21 MB at `full`, about 5 MB at `lite`; the mirrored plate shares them |
+
+Two tasks at the end of the FE line: **FE-MOVE** (the FE solves on Winder, the export, the backend values per
+sample) and **GPU-MOVE** (the shader mode and the checks). The solves are the long part: on the order of 80
+positions per path and up to four paths for the mid plate. Not verified: the real plate (no moving-load solves
+exist yet), an integrated graphics chip, the phone.
+
+Code written and run for this section: `docs/fe/twin_gpu/fe_moving_prototype.py`, `fe_moving_reference.py`,
+`fe_moving_reference.js`.
 
 ---
 

@@ -47,7 +47,7 @@
    17.952
   ],
   "sampling": "vertex",
-  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
   "vm_MPa": 244.97,

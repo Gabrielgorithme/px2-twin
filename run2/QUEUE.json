@@ -2086,9 +2086,7 @@
    "needs_sw": false,
    "deps": [
     "GPU-1",
-    "FE-LIVE",
-    "FE-CAM",
-    "FE-TRIG"
+    "FE-LIVE"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py tests/test_fe_dmesh.py px2_twin/web/3d/ws_v/a/test_va_edge.py",
    "title": "Twin FE stress drawn on the FE mesh's own surface instead of the coarse CAD mesh, so the picture between edges is real (exporter + viewer, two detail levels)",
@@ -2282,6 +2280,69 @@
     "Spot-by-spot table against px2_twin/effort/rows.json and rows_hand.json with named allowables; any gap over 15 % explained; no CAD edits.",
     "Fields in data/fe_fields/ (format v1.1 with linear scaling mapped to effort_timeline channels) registered in data/fe_fields/manifest.json; python -m tools.fe export-all idempotent from cache.",
     "docs/handoffs/FE-COCK.md with plain summary and ## Decisions; tests/test_fe_cock.py checks committed results without solving."
+   ]
+  },
+  {
+   "id": "FE-MOVE",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-DMESH",
+    "FE-LIVE"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_move.py tests/test_fe_live.py px2_twin/web/3d/test_fe_tex.py",
+   "title": "Twin FE, a load that moves: unit-load solves along the carriage pins' path in the slotted mid plates, exported as influence lines (coarse line + fine window per point), pin position and force per sample from the backend (Gabriel 12-06)",
+   "spec": "run2/specs/FE-MOVE.md; run2/specs/GPU-MOVE.md; run2/specs/TWIN-GPU.md; docs/fe/twin_gpu/fe_moving_reference.py; docs/fe/twin_gpu/fe_moving_prototype.py; docs/handoffs/FE-DMESH.md",
+   "acceptance": [
+    "Handoff section 'Loads on the plate': every force on the mid plate through draw, latch and return, each as a path of positions (a fixed load is a path of one position); anything that cannot be put that way stops the task with needs_human.",
+    "Stations at most a third of the load patch apart over the pins' whole travel; five direct solves halfway between stations agree with the blended field within 0.02 of the family's peak u outside the load patch (worst vertex reported).",
+    "Export with the reference encoder (copied): files named by content and shared by the mirrored plate, lite a prefix; decoded field within 2 x eps of the station tensors; at the reference position within 2 % of the existing field at the governing peak; export-all twice writes nothing.",
+    "Backend: per sample pins [[q, force], ...] from the declared loads (wrong sign or outside the path = absent), u_peak_live equal to a brute-force peak, status no_load when no pin load; the values arrive in the shot answer's fe_scales block (test).",
+    "A field without mode 'moving' answers exactly as before; the existing field's reference files and governing peak unchanged; station tensors kept in the FE cache, not committed.",
+    "fe_stress.js untouched; docs/fe/CALCULIX.md says how to add a moving-load field for another part; docs/handoffs/FE-MOVE.md with the validation table, sizes and ## Decisions."
+   ]
+  },
+  {
+   "id": "GPU-MOVE",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-MOVE"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/ws_v/a/test_va_edge.py tests/test_fe_move.py",
+   "title": "Twin FE, a load that moves: the stress colours follow the carriage pins along the slot (influence lines read on the graphics card, two numbers per pin per step, nothing re-sent) (Gabriel 12-06)",
+   "spec": "run2/specs/GPU-MOVE.md; run2/specs/FE-MOVE.md; run2/specs/TWIN-GPU.md; docs/fe/twin_gpu/fe_moving_reference.js; docs/fe/twin_gpu/fe_moving_reference.py; docs/handoffs/FE-MOVE.md",
+   "acceptance": [
+    "Shader mode 3 copied from the reference; textures built from the files as they are and shared by the plate and its mirror.",
+    "Vertex probe on the real plate at five samples of the draw: the graphics card's u equals the server's value at every vertex within 2e-4.",
+    "The hot spot travels: at three samples the highest u within 5 mm of the path moves with the pin, by the pin's travel within one station.",
+    "60 sample steps with the moving field on: the same number of buffer and texture uploads as with FE colours off; at most 5 FE shader programs; no compile when a sample has no pin load and the baked field is shown instead.",
+    "Same-run ratio: a frame with the moving field at most 1.15 x the frame with the plain field; lite downloads at most 30 % of full.",
+    "No position, force or status computed in page code; viewer.js, looks.js, effort.js, workstation.js, overlays.js untouched; docs/handoffs/GPU-MOVE.md with the numbers and ## Decisions."
+   ]
+  },
+  {
+   "id": "GAB-RELIEFS",
+   "tier": 1,
+   "mode": "manual",
+   "needs_sw": false,
+   "deps": [
+    "CAD-Z",
+    "STR-HAND",
+    "PERF-5",
+    "GPU-MOVE"
+   ],
+   "tests": "",
+   "title": "Gabriel's post-twin pre-machining CAD reliefs (PlateMidarmV2 sear-boss + nut-closing + stow relief, HandleLeft/Right 140 deg crank relief, 3x27 Dowel-1 centering; then: run2.py done GAB-RELIEFS)",
+   "spec": "docs/handoffs/CAD-Z.md; data/cad_exports/2026-12-07_p2/README.md; DESIGN_LOCK section 6.",
+   "acceptance": [
+    "PlateMidarmV2 / PlateMidarmV2_M: ~0.8 mm sear-boss clearance relief at rear-stop over-travel (was 1.05 mm3/side clash with Sear-1 R3.05 pivot boss in final 0.5 mm).",
+    "PlateMidarmV2 / PlateMidarmV2_M: ~0.7 mm top-edge nut-closing relief at rear stop (was 1.8867 mm3/side, 0.367 mm deep clash with frozen NutV2-1 blocking closing at +0.84 deg; blendable with the adjacent ~0.8 mm sear-boss relief).",
+    "PlateMidarmV2 / PlateMidarmV2_M: 4.0 deg, >= 2.47 mm top-edge stow relief (was 25.9 / 17.2 mm3 mesh clash with SliderBody_MidPlateV2).",
+    "HandleLeft / HandleRight: 140 deg crank relief for PlateArm / _M (was 0.14 / 58.5 mm3/side at full draw / rear stop) and re-center 3x27 Dowel-1 (was 9.1 mm3 protrusion past HandleLeft-1 pocket wall).",
+    "When finished in SolidWorks: run2.py done GAB-RELIEFS."
    ]
   }
  ]
