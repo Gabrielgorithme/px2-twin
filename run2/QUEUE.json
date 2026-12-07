@@ -2322,6 +2322,27 @@
     "Same-run ratio: a frame with the moving field at most 1.15 x the frame with the plain field; lite downloads at most 30 % of full.",
     "No position, force or status computed in page code; viewer.js, looks.js, effort.js, workstation.js, overlays.js untouched; docs/handoffs/GPU-MOVE.md with the numbers and ## Decisions."
    ]
+  },
+  {
+   "id": "GAB-RELIEFS",
+   "tier": 1,
+   "mode": "manual",
+   "needs_sw": false,
+   "deps": [
+    "CAD-Z",
+    "STR-HAND",
+    "PERF-5",
+    "GPU-MOVE"
+   ],
+   "tests": "",
+   "title": "Gabriel's post-twin pre-machining CAD reliefs (PlateMidarmV2 sear-boss + stow relief, HandleLeft/Right 140 deg crank relief, 3x27 Dowel-1 centering; then: run2.py done GAB-RELIEFS)",
+   "spec": "docs/handoffs/CAD-Z.md; data/cad_exports/2026-12-07_p2/README.md; DESIGN_LOCK section 6.",
+   "acceptance": [
+    "PlateMidarmV2 / PlateMidarmV2_M: ~0.8 mm sear-boss clearance relief at rear-stop over-travel (was 1.05 mm3/side clash with Sear-1 R3.05 pivot boss in final 0.5 mm).",
+    "PlateMidarmV2 / PlateMidarmV2_M: 4.0 deg, >= 2.47 mm top-edge stow relief (was 25.9 / 17.2 mm3 mesh clash with SliderBody_MidPlateV2).",
+    "HandleLeft / HandleRight: 140 deg crank relief for PlateArm / _M (was 0.14 / 58.5 mm3/side at full draw / rear stop) and re-center 3x27 Dowel-1 (was 9.1 mm3 protrusion past HandleLeft-1 pocket wall).",
+    "When finished in SolidWorks: run2.py done GAB-RELIEFS."
+   ]
   }
  ]
 }
