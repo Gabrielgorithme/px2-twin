@@ -78,6 +78,22 @@ def test_contact_results_hertz_and_tilt():
             diff_pct = abs(c["peak_cpress_mid_at_target_N_MPa"] - c["analytic_hertz_at_target_MPa"]) / c["analytic_hertz_at_target_MPa"]
             assert diff_pct <= 0.05
             assert c["peak_cpress_mid_at_target_N_MPa"] < 3000.0
+        # interior |y| <= 3.0 / 3.10 metrics quoted in the handoff (Table 3) are stored, ordered and finite
+        y30, y31 = c["peak_cpress_y30_at_target_N_MPa"], c["peak_cpress_y31_at_target_N_MPa"]
+        assert c["peak_cpress_mid_at_target_N_MPa"] <= y30 <= y31 < c["peak_cpress_at_target_N_MPa"]
+        # |y| <= 3.0 interior stays under the 3000 MPa contact allowable at every load and tilt
+        assert y30 < 3000.0
+        # tilted interior vs tilted Hertz within 5 %
+        if c["tilt_mrad"] > 0.0:
+            assert abs(y30 / c["analytic_hertz_at_target_MPa"] - 1.0) <= 0.05
+    # Table 3 numbers
+    c13 = d["cases"]["600_mu030_1p3mrad"]
+    assert abs(c13["peak_cpress_y30_at_target_N_MPa"] - 2897.8) < 0.2
+    assert abs(c13["peak_cpress_y31_at_target_N_MPa"] - 3045.1) < 0.2
+    assert abs(d["cases"]["600_mu030_0p69mrad"]["peak_cpress_y30_at_target_N_MPa"] - 2502.5) < 0.2
+    # two-density convergence of the interior metrics, aligned and tilted (coarse -> fine)
+    for k in ("convergence_0mrad_y30_pct", "convergence_0mrad_y31_pct", "convergence_1p3mrad_y30_pct", "convergence_1p3mrad_y31_pct"):
+        assert abs(d[k]) <= 5.0, k
 
 
 def test_sear_results_complete_and_not_converged_tracked():
@@ -93,8 +109,28 @@ def test_sear_results_complete_and_not_converged_tracked():
 
     assert d["cases"]["600_mu030"]["converged"] is True
     assert abs(d["cases"]["600_mu030"]["change_pct"]) <= 5.0
-    for sk in ("pin_y60_600_mu030", "pin_contact_600_mu030"):
+    for sk in ("pin_y60_600_mu030", "pin_contact_600_mu030_coarse", "pin_contact_600_mu030"):
         assert d["sensitivity"][sk]["equilibrium"]["rel_error_pct"] < 0.05
+        assert d["sensitivity"][sk]["mem_GB"] <= 3.0
+
+    # upper cheek peak: three densities (h_cheek 0.50 -> 0.28 -> 0.14 mm), last halving within 5 %
+    up = [d["cases"][k]["spots"]["sear_upper_converged"]["vm_MPa"] for k in ("600_mu030_coarse", "600_mu030", "600_mu030_fine")]
+    assert abs(up[2] / up[1] - 1.0) <= 0.05
+    assert d["cases"]["600_mu030"]["spot_convergence_pct"]["sear_upper_converged"] == round(100.0 * (up[2] - up[1]) / up[2], 2)
+    assert up[2] < 655.0
+
+    # pin-contact bore bearing: true two-density study (h_bore 0.48 -> 0.24 mm), interior converged and below 655 MPa
+    bs = d["pin_contact_bore_study"]
+    assert [r["h_bore_mm"] for r in bs] == [0.48, 0.24]
+    for k in ("center_interior", "cheek_interior"):
+        a, b = bs[0][k]["vm_MPa"], bs[1][k]["vm_MPa"]
+        assert abs(b - a) / b <= 0.05, k
+        assert b < 655.0
+    for r in bs:
+        assert r["mem_GB"] <= 3.0
+    pcf = d["sensitivity"]["pin_contact_600_mu030"]
+    assert pcf["converged"] is True
+    assert pcf["equilibrium"]["rel_error_pct"] < 0.05
 
     study = d["fork_corner_singularity_study"]
     assert len(study) == 3
@@ -129,7 +165,9 @@ def test_trigger_results_service_and_dowel_bound():
 def test_fe_fields_manifest_and_exported_v11():
     manifest = _load_json(FE_FIELDS_DIR / "manifest.json")
     assert manifest["format"] == "px2.fe_manifest"
-    entries = {e["part"]: e for e in manifest["entries"]}
+    main_parts = {e["part"] for e in manifest["entries"]}
+    assert not main_parts & {p for p, *_ in EXPECTED_TRIG_PARTS}, "FE-TRIG studies belong in manifest.d/FE-TRIG.json"
+    entries = {e["part"]: e for e in _load_json(FE_FIELDS_DIR / "manifest.d" / "FE-TRIG.json")["entries"]}
     for part, lcase, allow, lin, mode in EXPECTED_TRIG_PARTS:
         assert part in entries, f"missing manifest entry for {part}"
         ent = entries[part]
@@ -156,8 +194,13 @@ def test_fe_fields_manifest_and_exported_v11():
         assert np.isfinite(vm).all() and np.isfinite(u).all()
         assert (vm >= 0.0).all()
 
-        if part in ("NutV2#1", "Sear#1", "TriggerLeft#1", "TriggerRight#1"):
+        assert meta["fe_key"] == ent["fe_key"]
+        if part in ("NutV2#1", "Sear#1", "TriggerLeft#1", "TriggerRight#1", "TriggerReleaseBlock#1"):
             assert meta["not_converged"], f"{part} should register sharp corner regions under not_converged"
+        for nc in meta["not_converged"]:
+            assert nc["radius_mm"] > 0.0 and nc["vertices"], f"{part}: not_converged region resolves to no twin vertex"
+        c = meta["check"]
+        assert c["peak_within_one_element"] and c["peak_value_within_5pct"]
         assert meta["governing_peak"]["twin_u"] < 1.0
 
 

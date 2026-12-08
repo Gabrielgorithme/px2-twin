@@ -52,7 +52,8 @@ def sear_balanced_forces(N_ns: float, N_st: float) -> tuple[np.ndarray, np.ndarr
 
 def build_case(name: str, N_ns: float, N_st: float, plate_y0: float = 5.5,
                pin_mode: str = "tie", h_lock: float = 0.28, h_cheek: float = 0.28,
-               h_fork: float = 0.22, h_bore: float | None = None, h_global: float = 1.40) -> dict:
+               h_fork: float = 0.22, h_bore: float | None = None, h_global: float = 1.40,
+               h_pins: float | None = None) -> dict:
     sx, sz = geom.SEAR_PIVOT_B
     nx, nz = geom.NOSE_DOWEL_B
     ax, az = geom.SEAR_AXLE_B
@@ -130,6 +131,14 @@ def build_case(name: str, N_ns: float, N_st: float, plate_y0: float = 5.5,
         fields.append(
             f"Min({h_global}, {h_bore} + 0.85*Max(0, Abs(Sqrt((x+{abs(sx):.3f})^2 + (z-{sz:.3f})^2) - 1.5) + Max(0, Abs(y)-5.25)))"
         )
+
+    if h_pins is not None:
+        # Refine the three pins (sear pivot pin over the plate span, nose dowel, roller axle) so their bending peaks
+        # halve between the two densities of the pin study
+        for (cx, cz), rr, ymax in (((sx, sz), 1.5, 5.5), ((nx, nz), 1.5, 5.0), ((ax, az), 1.0, 3.5)):
+            fields.append(
+                f"Min({h_global}, {h_pins} + 0.85*(Max(0, Sqrt((x+{abs(cx):.3f})^2 + (z-({cz:.3f}))^2) - {rr}) + Max(0, Abs(y)-{ymax})))"
+            )
 
     return dict(
         name=name,
@@ -376,6 +385,23 @@ def main():
             "unmasked_max": spf["spots"]["sear_bore_unmasked_max"],
         },
     ]
+    _save()
+
+    # 5. Pin two-density study (tie mode, mid sear mesh): sear pivot pin, nose dowel and roller axle refined 0.60 -> 0.30 mm
+    pin_rows = []
+    for tag, hp in (("c", 0.60), ("f", 0.30)):
+        rp = fe.solve(build_case(f"sear_600_pins_{tag}", cfg["N_ns"], cfg["N_st"], h_lock=0.28, h_cheek=0.28, h_fork=0.22, h_pins=hp),
+                      where="winder", timeout_s=1800.0)
+        sp = extract_spots(rp, cfg["N_ns"], cfg["N_st"])
+        res["sensitivity"][f"pins_600_mu030_{tag}"] = sp
+        pin_rows.append({"density": tag, "h_pins_mm": hp, "n_nodes": sp["n_nodes"], "mem_GB": sp["mem_GB"],
+                         **{k: sp["spots"][k] for k in ("sear_pin_vm", "nose_dowel_vm", "roller_axle_vm", "sear_bore_cheek_interior")}})
+        gc.collect()
+    res["pin_density_study"] = {
+        "rows": pin_rows,
+        "change_pct": {k: round(100.0 * (pin_rows[1][k]["vm_MPa"] - pin_rows[0][k]["vm_MPa"]) / pin_rows[1][k]["vm_MPa"], 2)
+                       for k in ("sear_pin_vm", "nose_dowel_vm", "roller_axle_vm", "sear_bore_cheek_interior")},
+    }
     _save()
     print("Wrote", OUT)
 
