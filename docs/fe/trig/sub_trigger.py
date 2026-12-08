@@ -52,7 +52,24 @@ def geo_trigger_dowel(gmsh):
     gmsh.model.occ.synchronize()
 
 
-def build_service_case(name: str, N_st: float, h_pocket: float = 0.24, plate_y0: float = 5.5, refine: list | None = None) -> dict:
+# FIX1 (rear-spine x-hold, z ~ -20) residual of the fg_arm = 29.16 moment balance, measured on af2a6570603eb246
+# (600 N mu 0.30: Rx = -2.362 N): the same moment is moved onto the finger groove so the hold carries ~0 N.
+FIX1_RX_REF_N = -2.362
+FIX1_ARM_MM = 6.0 + 20.0
+FG_ARM_MM = 29.16
+
+
+# Block seat tie patches (floor, end wall, pocket floor) and the roller force patch, frame B (x, z ranges)
+BLOCK_BC_BOXES = (
+    ([-197.10, -3.5, -0.35], [-196.60, 3.5, 0.50]),
+    ([-197.35, -3.5, -1.45], [-196.90, 3.5, -0.55]),
+    ([-199.05, -3.5, -2.10], [-198.18, 3.5, -1.70]),
+    ([-199.30, -3.5, -0.50], [-198.60, 3.5, 0.20]),
+)
+
+
+def build_service_case(name: str, N_st: float, h_pocket: float = 0.24, plate_y0: float = 5.5, refine: list | None = None,
+                       h_bore: float = 0.70, g_pocket: float = 0.50) -> dict:
     tx, tz = geom.TRIG_PIVOT_B
     F_st = [float(N_st * loads.N_ST_XZ[0]), 0.0, float(N_st * loads.N_ST_XZ[1])]
 
@@ -72,8 +89,9 @@ def build_service_case(name: str, N_st: float, h_pocket: float = 0.24, plate_y0:
     # Balances torque M_st about TRIG_PIVOT_B = (x_st - tx)*Fz - (z_st - tz)*Fx
     r_st = loads.CONTACT_ST_B - loads.TRIG_PIVOT_B
     M_st = float(r_st[0] * F_st[2] - r_st[1] * F_st[0])
-    fg_arm = 29.16
-    F_finger = M_st / fg_arm
+    F_finger = M_st / FG_ARM_MM
+    # linear correction: the finger groove takes the moment the spine hold carried (FIX1_RX_REF_N, scaled with N_st)
+    F_finger += -FIX1_RX_REF_N * (N_st / 380.3) * FIX1_ARM_MM / FG_ARM_MM
     finger_groove = {
         "box": [[-218.5, -4.5, -25.16], [-216.3, 4.5, -21.16]],
         "normal": [1.0, 0.0, 0.0],
@@ -130,10 +148,11 @@ def build_service_case(name: str, N_st: float, h_pocket: float = 0.24, plate_y0:
         algo3d=10,
         refine=refine or [],
         fields=[
-            # Refine at the neck bend, K-fillet R0.60, and release block
-            f"Min(2.2, {h_pocket} + 0.50*Max(0, Sqrt((x+198.5)^2 + (z+1.5)^2 + Max(0, Abs(y)-3.8)^2) - 1.2))",
-            # Pivot bore / pin region
-            f"Min(2.2, 0.70 + 0.50*Max(0, Sqrt((x-({tx:.3f}))^2 + (z-({tz:.1f}))^2) - 1.5))",
+            # One box covering the neck bend (x -201.5..-198.5, z -4..-1.5), the pocket K-fillet R0.60 and the
+            # release block, so every reported pocket peak sits at h_pocket and halves between the two densities
+            f"Min(2.2, {h_pocket} + {g_pocket}*Sqrt(Max(0, Abs(x+199.0)-2.0)^2 + Max(0, Abs(z+2.3)-1.5)^2 + Max(0, Abs(y)-3.8)^2))",
+            # Pivot bore / pin region (halved with the pocket between densities)
+            f"Min(2.2, {h_bore} + 0.50*Max(0, Sqrt((x-({tx:.3f}))^2 + (z-({tz:.1f}))^2) - 1.5))",
         ],
         fix=[
             fe.fix(pin_supports, "xyz"),
@@ -258,6 +277,15 @@ def extract_service(r: dict, N_st: float) -> dict:
     trig_bore = max_in(al & (np.abs(r_piv - 1.5) < 0.15))
     trig_pin = max_in((nb == 3) & (np.abs(X[:, 1]) <= 5.4))
     block_vm = max_in(nb == 2)
+    # The block is seated by bonded tie patches (floor, end wall) and loaded by a force patch: the patch borders are
+    # boundary-condition corners (listed not_converged). The block stress reported is the max >= 0.30 mm from them.
+    d_bc = np.full(len(X), np.inf)
+    for lo, hi in BLOCK_BC_BOXES:
+        lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+        dd = np.maximum(np.maximum(lo - X, X - hi), 0.0)
+        dd[:, 1] = 0.0  # patches run over the block width
+        d_bc = np.minimum(d_bc, np.linalg.norm(dd, axis=1))
+    block_interior = max_in((nb == 2) & (d_bc >= 0.30))
     s1_blk = loads.principal_stresses(S[nb == 2])[:, 0].max() if (nb == 2).any() else 0.0
 
     return {
@@ -279,7 +307,8 @@ def extract_service(r: dict, N_st: float) -> dict:
             "pocket_K_fillet_7075": k_fillet,
             "trigger_bore_bearing_7075": trig_bore,
             "trigger_pin_vm": trig_pin,
-            "release_block_vm": block_vm,
+            "release_block_vm": block_interior,
+            "release_block_bc_patch_edge_vm": block_vm,
             "release_block_s1_MPa": round(float(s1_blk), 1),
         },
     }
@@ -335,8 +364,8 @@ def main():
         from tools.fe.case import normalise
         from tools.fe.mesh import build_mesh
         for tag, c_raw in (
-            ("service_c", build_service_case("m_sc", cfg["N_st"], h_pocket=0.44)),
-            ("service_f", build_service_case("m_sf", cfg["N_st"], h_pocket=0.24)),
+            ("service_c", build_service_case("m_sc", cfg["N_st"], h_pocket=0.56, h_bore=1.2, g_pocket=0.8)),
+            ("service_f", build_service_case("m_sf", cfg["N_st"], h_pocket=0.28, h_bore=0.6, g_pocket=0.8)),
             ("dowel_c", build_dowel_bound_case("m_dc", cfg["N_st"], h_dowel=0.30)),
             ("dowel_m", build_dowel_bound_case("m_dm", cfg["N_st"], h_dowel=0.18)),
             ("dowel_f", build_dowel_bound_case("m_df", cfg["N_st"], h_dowel=0.14,
@@ -353,11 +382,11 @@ def main():
     def _save():
         OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
 
-    # 1. Service load case: explicit two-density check (h_pocket 0.44 -> 0.24 mm)
-    r1c = fe.solve(build_service_case("trig_600_service_c", cfg["N_st"], h_pocket=0.44), where="winder", timeout_s=3600.0)
+    # 1. Service load case: explicit two-density check (h_pocket 0.56 -> 0.28 mm, h_bore 1.2 -> 0.6 mm)
+    r1c = fe.solve(build_service_case("trig_600_service_c", cfg["N_st"], h_pocket=0.56, h_bore=1.2, g_pocket=0.8), where="winder", timeout_s=3600.0)
     s1c = extract_service(r1c, cfg["N_st"])
     gc.collect()
-    r1f = fe.solve(build_service_case("trig_600_service", cfg["N_st"], h_pocket=0.24), where="winder", timeout_s=3600.0)
+    r1f = fe.solve(build_service_case("trig_600_service", cfg["N_st"], h_pocket=0.28, h_bore=0.6, g_pocket=0.8), where="winder", timeout_s=3600.0)
     s1f = extract_service(r1f, cfg["N_st"])
     gc.collect()
 
@@ -374,13 +403,13 @@ def main():
     s1f["change_pct"] = chg1
     s1f["spot_convergence_pct"] = svc_conv
     s1f["convergence"] = (
-        f"two-density smooth fields (h_pocket 0.44 -> 0.24 mm): "
+        f"two-density smooth fields (h_pocket 0.56 -> 0.28 mm, h_bore 1.2 -> 0.6 mm): "
         f"neck {v1c} -> {v1f} MPa ({chg1:+.2f} %); "
         f"K-fillet {s1c['spots']['pocket_K_fillet_7075']['vm_MPa']} -> {s1f['spots']['pocket_K_fillet_7075']['vm_MPa']} MPa ({svc_conv['pocket_K_fillet_7075']:+.2f} %); "
         f"block {s1c['spots']['release_block_vm']['vm_MPa']} -> {s1f['spots']['release_block_vm']['vm_MPa']} MPa ({svc_conv['release_block_vm']:+.2f} %)"
     )
-    s1f["peaks_by_pass"] = [{"pass": "coarse_h0.44", "vm": v1c, "nodes": s1c["n_nodes"]},
-                            {"pass": "fine_h0.24", "vm": v1f, "nodes": s1f["n_nodes"]}]
+    s1f["peaks_by_pass"] = [{"pass": "coarse_h0.56", "vm": v1c, "nodes": s1c["n_nodes"]},
+                            {"pass": "fine_h0.28", "vm": v1f, "nodes": s1f["n_nodes"]}]
     res["service_600_mu030_coarse"] = s1c
     res["service_600_mu030"] = s1f
     _save()
@@ -388,13 +417,13 @@ def main():
     # Additional service cases (verify linear scaling)
     for cname in ("600_mu015", "517_mu030", "517_mu015"):
         c_cfg = loads.CASES[cname]
-        rs_c = fe.solve(build_service_case(f"trig_{cname}_service", c_cfg["N_st"], h_pocket=0.24), where="winder", timeout_s=3600.0)
+        rs_c = fe.solve(build_service_case(f"trig_{cname}_service", c_cfg["N_st"], h_pocket=0.28, h_bore=0.6, g_pocket=0.8), where="winder", timeout_s=3600.0)
         res["cases"][f"service_{cname}"] = extract_service(rs_c, c_cfg["N_st"])
         _save()
         gc.collect()
 
     # Sensitivity: pin simply-supported span at |y| >= 6.0 (0.5 mm into plates, matching TRIG-HW)
-    ry6 = fe.solve(build_service_case("trig_600_service_y60", cfg["N_st"], h_pocket=0.24, plate_y0=6.0), where="winder", timeout_s=3600.0)
+    ry6 = fe.solve(build_service_case("trig_600_service_y60", cfg["N_st"], h_pocket=0.28, h_bore=0.6, g_pocket=0.8, plate_y0=6.0), where="winder", timeout_s=3600.0)
     res["sensitivity"]["service_pin_y60_600_mu030"] = extract_service(ry6, cfg["N_st"])
     _save()
     gc.collect()
