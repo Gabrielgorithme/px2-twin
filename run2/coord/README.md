@@ -1,0 +1,49 @@
+# Coordinator toolkit (`run2/coord/`)
+
+Tools and standing practices for the session that leads a run (the coordinator). The orchestrator is
+`run2/run2.py`; workers never use this folder. Gabriel's own rules for the coordinator live in his PX2 folder
+(`CLAUDE.md`, not in this public repo). The project's design rules are in `run2/DESIGN_LOCK.md`.
+
+Rule kept since Run 2: a problem that will come back gets a reusable tool here plus a line in this file,
+not just a note in one session.
+
+## The tools
+
+| Tool | What it does | How to run it |
+|---|---|---|
+| `start_run.ps1` | Starts SolidWorks if needed, the Winder FE runner if its heartbeat is stale, then `run2.py run --cad --workers N --skip-preflight --stay`, logging to `run2_state\<Log>`. | Detached: `Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\PX2work\main\run2\coord\start_run.ps1','-Workers','3','-Log','run3.log' -WindowStyle Minimized` |
+| `run_watch.py` | Constant run watch, read-only. One line per event: a task parked with a question, rework, merge retry, merge done, red main, run down, Winder runner stale, Winder away on/off, Winder solve killed, memory low, dashboard down, idle worker, a milestone reached. | Under the Monitor tool (each line is a notification): `python -I C:/PX2work/main/run2/coord/run_watch.py --milestone ID,ID,...`. A monitor lasts 30 min: re-arm it at every expiry, and after a restart or a context compaction. |
+| `winder_runner.py` | Serializes every worker's CalculiX solves through `fe_cache\_winder_queue` (req/resp JSON, `runner_alive.json` heartbeat). With `winder_away.json` (`from`, `kill_at`, `note`) it serves solves on this PC from `from`, and at `kill_at` it kills a Winder solve still running and redoes it here. | Started by `start_run.ps1`. Log: `run2_state\winder_runner.log`. To swap a running runner: wait for a "solve done" line, kill the old pid, start the new one at once. |
+| `mem_guard.py` | Memory numbers and the top users by program. | `python -I C:/PX2work/main/run2/coord/mem_guard.py --once` (without `--once` it exits on an alarm; `run_watch.py` covers that now). |
+| `watch_agent.py` | Follow one worker's session live, in plain text. | `python C:\PX2work\main\run2\coord\watch_agent.py <TASK-ID>` |
+| `sw_windows.ps1` | Lists SolidWorks windows: a dialog (class #32770 with a title) versus a frozen or solver-busy process. | From the PowerShell tool (`powershell -File` from Bash is blocked by the execution policy). |
+
+State and logs stay in `C:\PX2work\run2_state` (not in git): `state.json`, `live.json`, `STATUS.md`,
+`NEEDS_GABRIEL.md`, `MAIN_RED.md`, `inbox\`, the run log (UTF-16: read it with `iconv -f UTF-16LE -t UTF-8`).
+
+## After a PC restart
+1. `start_run.ps1` (above).
+2. Dashboard: `Start-Process` of `python C:\PX2work\dashboard\server.py` (port 8765).
+3. Twin server: from `C:\PX2work\main`, `python -m px2_twin.cli serve --port 8791`, only when free RAM allows.
+4. Arm `run_watch.py` under the Monitor tool.
+5. Tasks whose merge was cut off park as needs_human "git refused the merge": `unblock` them with "re-merge only".
+
+`tailscale serve` survives restarts (8765 on `https://<pc>.<tailnet>.ts.net`, 8791 on port 8443).
+
+## Standing practices
+- **Every needs_human card gets an answer.** Decide it under `DESIGN_LOCK.md` section 0, or ask Gabriel. Never leave
+  it waiting. Two things always go to Gabriel: accepting a failed check, and changing a test. Never lower a limit
+  or narrow a check to get a pass.
+- **Gate the order with `hold` and `release`**, not by editing deps. The run picks merges first, then rework, then
+  todo, then the task with the most dependents, then queue order. A task with no dependents goes last among todo
+  tasks: hold the others until it has a worker, and release them if a worker would otherwise sit idle.
+  `IDLE_WORKER` says when.
+- **Adding tasks live:** write the spec first and edit `QUEUE.json` last. Insert entries as text, because the file
+  mixes `\u` escapes and plain characters, so a `json.dump` round trip rewrites unrelated lines. Commit only when
+  `live.json` shows an empty merge train.
+- **Memory:** the page file can grow (16 to 32 GB here), so low free commit is a soft limit and low free RAM is
+  the real alarm. Free your own processes first (twin server, leftover headless Edge whose `--user-data-dir` is
+  in a worktree's scratch), then consider fewer workers, and tell Gabriel before that step.
+- **Pausing a worker:** tell it to loop on a sleep inside a tool call. Never let a headless worker end its turn:
+  it exits and the task restarts blind.
+- **Check before reporting.** A worker's summary is a claim: read the handoff, the diff or the test result first.

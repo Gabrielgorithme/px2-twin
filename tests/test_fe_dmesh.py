@@ -33,8 +33,8 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
 
     monkeypatch.setattr(fe_api, "solve", fail_solve)
 
-    man = json.loads((Path(__file__).resolve().parent.parent / "data" / "fe_fields" / "manifest.json").read_text(encoding="utf-8"))
-    expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in man.get("entries", []))
+    # manifest.json plus manifest.d/*.json (Run 3: each FE task registers its studies in its own file)
+    expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in twin.manifest_entries())
     r1 = fe.export_all(out_root=tmp_path, quiet=True)
     assert len(r1["exported"]) == expected_n >= 2 and r1["skipped"] == []
 
