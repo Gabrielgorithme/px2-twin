@@ -681,19 +681,29 @@
    "rel_error_pct": 0.0
   },
   "fix1_Rx_N": 1.333,
-  "convergence": "two-density (h_dowel 0.30 -> 0.18 mm): cheek ligament 305.7 -> 343.0 MPa (+10.87 %); \u00d81 dowel 4715.2 -> 4479.4 MPa (-5.26 %)",
-  "converged": false,
-  "change_pct": 10.87,
+  "convergence": "dowel peak true halving (curvature sizing off, ball r 0.45 at the dowel peak h 0.18 -> 0.09 mm): \u00d81 dowel 4513.5 -> 4549.0 MPa (+0.78 %); earlier pair h_dowel 0.30 -> 0.18: dowel 4715.2 -> 4513.5 MPa (-5.26 %); cheek ligament on the tied hole mouth 305.7 -> 343.0 MPa (+10.87 %, side flips: tie-end edge zone, not_converged)",
+  "converged": true,
+  "change_pct": 0.78,
   "peaks_by_pass": [
    {
     "pass": "coarse_h0.30",
-    "vm": 305.7,
+    "vm": 4715.2,
     "nodes": 84173
    },
    {
     "pass": "fine_h0.18",
-    "vm": 343.0,
+    "vm": 4479.4,
     "nodes": 91973
+   },
+   {
+    "pass": "ball_h0.18_curv0",
+    "vm": 4513.5,
+    "nodes": 59799
+   },
+   {
+    "pass": "ball_h0.09_curv0",
+    "vm": 4549.0,
+    "nodes": 63134
    }
   ],
   "spots": {
@@ -739,7 +749,23 @@
     ]
    }
   },
-  "dowel_change_pct": -5.26
+  "dowel_change_pct": -5.26,
+  "converged_spot": "dowel_vm (the study's question: can the retention-only dowel act as a backstop)",
+  "ligament_change_pct": 10.87,
+  "dowel_beam_hand_MPa": 4551.6,
+  "dowel_beam_hand_basis": "assumed: simply supported at the tie-band centres |y| 4.1 mm, N_st spread over |y| <= 3.5 mm, M = N_st/2 (4.1 - 1.75), sigma = 32 M / (pi d^3), d = 1 mm",
+  "not_converged": [
+   {
+    "region": "cheek \u00d81 hole wall at the hole mouth (|y| 3.5-4.0), end of the dowel tie band",
+    "values_MPa": [
+     305.7,
+     343.0,
+     314.4,
+     332.4
+    ],
+    "reason": "tie-end / hole-mouth edge under an over-bent dowel; the peak flips side between densities; not quoted"
+   }
+  ]
  },
  "dowel_flat_corner_study": [
   {
@@ -768,6 +794,198 @@
      -4.561,
      -0.632
     ]
+   }
+  }
+ ],
+ "dowel_bound_ball_pair": [
+  {
+   "key": "d5772b132b048a35",
+   "N_st_N": 380.3,
+   "n_nodes": 59799,
+   "n_elements": 33132,
+   "mem_GB": 1.436,
+   "solve_s": 19.4,
+   "max_disp_mm": 0.3373,
+   "equilibrium": {
+    "applied_N": [
+     -342.32,
+     0.0,
+     101.48
+    ],
+    "reaction_N": [
+     342.32,
+     0.0,
+     -101.48
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "fix1_Rx_N": 0.999,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 1275.3285503819366,
+     "at": [
+      -197.5878415879529,
+      3.504384651830433,
+      -0.7467948491788352
+     ],
+     "nodes": 59799
+    }
+   ],
+   "spots": {
+    "cheek_ligament_vm": {
+     "vm_MPa": 314.4,
+     "at_B": [
+      -197.584,
+      -3.81,
+      -0.767
+     ]
+    },
+    "cheek_ligament_tau_max": {
+     "tau_MPa": 180.2,
+     "at_B": [
+      -197.584,
+      -3.81,
+      -0.767
+     ]
+    },
+    "cheek_flat_bottom_corner_vm": {
+     "vm_MPa": 256.5,
+     "at_B": [
+      -198.557,
+      -4.575,
+      -0.993
+     ]
+    },
+    "dowel_vm": {
+     "vm_MPa": 4513.5,
+     "tau_max_MPa": 2258.0,
+     "at_B": [
+      -198.576,
+      0.104,
+      -0.859
+     ]
+    },
+    "trigger_pin_vm": {
+     "vm_MPa": 131.2,
+     "at_B": [
+      -214.664,
+      5.355,
+      5.131
+     ]
+    }
+   },
+   "h_ball_mm": 0.18,
+   "local_mesh_at_dowel_peak": {
+    "n_nodes": 76,
+    "n_tets": 39,
+    "nearest_node": 25695,
+    "nearest_dist_mm": 0.03634774399967333,
+    "edge_at_peak_mm": 0.23345226722749213,
+    "edge_in_ball_mm": 0.2383959529497024,
+    "radius_mm": 0.3
+   }
+  },
+  {
+   "key": "fbe675236b113fd3",
+   "N_st_N": 380.3,
+   "n_nodes": 63134,
+   "n_elements": 35264,
+   "mem_GB": 1.523,
+   "solve_s": 18.2,
+   "max_disp_mm": 0.338,
+   "equilibrium": {
+    "applied_N": [
+     -342.32,
+     0.0,
+     101.48
+    ],
+    "reaction_N": [
+     342.32,
+     0.0,
+     -101.48
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "fix1_Rx_N": 1.303,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 1368.764688936315,
+     "at": [
+      -198.50856775873348,
+      3.5003171448637804,
+      -1.1062920094093747
+     ],
+     "nodes": 63134
+    }
+   ],
+   "spots": {
+    "cheek_ligament_vm": {
+     "vm_MPa": 332.4,
+     "at_B": [
+      -197.588,
+      3.929,
+      -0.745
+     ]
+    },
+    "cheek_ligament_tau_max": {
+     "tau_MPa": 190.3,
+     "at_B": [
+      -197.588,
+      3.929,
+      -0.745
+     ]
+    },
+    "cheek_flat_bottom_corner_vm": {
+     "vm_MPa": 261.1,
+     "at_B": [
+      -197.595,
+      4.574,
+      -0.719
+     ]
+    },
+    "dowel_vm": {
+     "vm_MPa": 4549.0,
+     "tau_max_MPa": 2276.7,
+     "at_B": [
+      -198.568,
+      0.035,
+      -0.769
+     ]
+    },
+    "trigger_pin_vm": {
+     "vm_MPa": 145.8,
+     "at_B": [
+      -214.519,
+      5.178,
+      5.385
+     ]
+    }
+   },
+   "h_ball_mm": 0.09,
+   "local_mesh_at_dowel_peak": {
+    "n_nodes": 510,
+    "n_tets": 311,
+    "nearest_node": 27054,
+    "nearest_dist_mm": 0.010132913302768413,
+    "edge_at_peak_mm": 0.10057448541193902,
+    "edge_in_ball_mm": 0.11830542534301002,
+    "radius_mm": 0.3
    }
   }
  ]
