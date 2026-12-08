@@ -105,9 +105,9 @@ def build_service_case(name: str, N_st: float, h_pocket: float = 0.24, plate_y0:
     for bi, bands in ((0, ((0.50, 2.50), (2.90, 4.90))), (1, ((-2.50, -0.50), (-4.90, -2.90)))):
         for ylo, yhi in bands:
             ties.append(fe.tie(
-                {**fe.cyl([tx, 0.0, tz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
+                {**fe.cyl([tx, 0.0, tz], [0.0, 1.0, 0.0], 1.500, tol=0.15),
                  "box": [[tx - 2.0, ylo, tz - 2.0], [tx + 2.0, yhi, tz + 2.0]], "body": 3, "centroid": True},
-                {**fe.cyl([tx, 0.0, tz], [0.0, 1.0, 0.0], 1.500, tol=0.05),
+                {**fe.cyl([tx, 0.0, tz], [0.0, 1.0, 0.0], 1.500, tol=0.15),
                  "box": [[tx - 2.0, ylo, tz - 2.0], [tx + 2.0, yhi, tz + 2.0]], "body": bi, "centroid": True},
             ))
     # Mating screw ties on halves at y=0 (compact patches at the two M3 joining screws)

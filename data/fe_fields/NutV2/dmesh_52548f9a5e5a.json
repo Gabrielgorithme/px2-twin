@@ -1,0 +1,37 @@
+{
+ "format": "px2.fe_dmesh",
+ "version": "1.0",
+ "key": "52548f9a5e5a",
+ "part": "NutV2#1",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "mirror_y": false,
+ "n_lite": 3398,
+ "n_full": 13592,
+ "n_tri_lite": 6796,
+ "n_tri_full": 27184,
+ "index_dtype_lite": "u16",
+ "index_dtype_full": "u16",
+ "files": {
+  "pos": "dmesh_52548f9a5e5a.pos.f32",
+  "lite": "dmesh_52548f9a5e5a.lite.u16",
+  "full": "dmesh_52548f9a5e5a.full.u16"
+ },
+ "check": {
+  "open_edges_full": 0,
+  "open_edges_lite": 0,
+  "signed_volume_mm3": 745.91,
+  "area_twin_mm2": 658.88,
+  "area_full_mm2": 659.46,
+  "area_lite_mm2": 659.19,
+  "area_diff_full_pct": 0.0885,
+  "area_diff_lite_pct": 0.0477,
+  "max_corner_to_twin_mm": 0.032969,
+  "max_midside_edge_offset_mm": 0.180632,
+  "max_curved_midside_to_twin_mm": 0.034919,
+  "max_edge_full_mm": 0.875,
+  "median_edge_full_mm": 0.158,
+  "max_edge_lite_mm": 1.718,
+  "median_edge_lite_mm": 0.316
+ }
+}
