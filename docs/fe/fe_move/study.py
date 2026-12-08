@@ -910,7 +910,7 @@ def _default_timeline() -> dict:
     return json.loads(svc.timeline("p2_pick", bolt_gr=250, ea_kN=300, n=241, ringdown=True, smooth=True))
 
 
-def run_slow_slide(where: str = "local", only: list[int] | None = None) -> dict:
+def run_slow_slide(where: str = "winder", only: list[int] | None = None) -> dict:
     """Step 6 of FE-MOVE: three frames of a real slow slide (plate + two sliders in frictional contact, slider pitch
     free) against the EXPORTED moving field (data/fe_fields, decoded as the backend does, pins from the backend's
     _moving_pins_for_sample on the same timeline sample)."""

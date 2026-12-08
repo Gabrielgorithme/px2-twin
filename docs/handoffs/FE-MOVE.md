@@ -1,6 +1,7 @@
 # FE-MOVE: Moving-Load Influence Lines for `SliderBody_MidPlateV2` and `MirrorSliderBody_MidPlateV2`
 
 ## Plain summary (for Gabriel)
+- **The real-slide check (step 6) fails** at two of three frames: away from the pins the twin's moving stress differs from a real sliding-contact solve by up to `0.099` of the allowable (limit `0.03`) at the rear end of the front slot, and it over-reads the bridge peak by `9-12 %`; the plate-wide peak agrees within `3.05 %`. Table and diagnosis below; the task stops with a question for Gabriel.
 - The mid plates (`SliderBody_MidPlateV2#1` and `MirrorSliderBody_MidPlateV2#1`) now carry two-level moving-load influence-line textures (`mv_9dc8ef79c64d.*`, shared by both plates) covering every pin position along the front lower, rear lower, and rear upper slot walls (`387` unit-load stations across `3` paths, `n_fine = 401`, `n_coarse = 51`).
 - At `full` detail (`39,768` display vertices), the shared moving textures total `42.30 MB` (`32.45 MB` coarse + `9.69 MB` fine + `0.16 MB` row index, each file `< 50 MB`); at `lite` (`9,924` corner vertices via HTTP `206 Range`), the prefix is `10.56 MB` (`24.96 %` of `full`).
 - Decoded unit-load accuracy matches all `387` station tensors within `0.003817 MPa/N` (`<= 2 * eps = 0.008518 MPa/N`), five midpoint direct solves match the blended/encoded field within `0.422 %` (`<= 2 %`), and evaluating at the MID-BR reference pin state gives `110.884 MPa` vs the existing `110.851 MPa` governing peak (`+0.0297 %`, existing reference `.vm.f16`/`.u.f16`/`.dmesh.*` files untouched).
@@ -75,18 +76,22 @@ Worst error outside the load patch: **`0.00421`** raw (`0.421 %`), **`0.00422`**
 
 ---
 
-## Slow-slide contact comparison (Step 6)
-Three 3-body CalculiX contact frames recorded in `docs/fe/fe_move/slow_slide.json` (on the exact `a1c13faeb28921f8` plate mesh with two independent slider meshes, `simulated`; per Gabriel's 12-07 decision, Winder/refmesh contact solves were not re-run):
+## Slow-slide contact comparison (Step 6): FAILS, stopped with needs_human
+Re-run on 12-08 after the audit, against the **final exported field** (`data/fe_fields/mv_9dc8ef79c64d.*` decoded with `load_moving_encoded`, pins from the backend's `_moving_pins_for_sample` on the same timeline sample, so the `-1.2157 mm` `p0` shift is included). Truth model (`docs/fe/fe_move/study.py slow_slide`, `simulated`, CalculiX local): plate + two iglidur W300 oblong sliders in frictional contact (`mu = 0.2`), each slider driven `-0.05 mm` in x by six nodes on its bore's horizontal diameter, so it is **free to pitch** about its pin; pin force as a bearing load on the bore; mesh h `2.5 mm`, bridge ball r `14` h `0.6`, contact balls h `0.5` (about `92.5 k` nodes, `3-4 min` and `2.5 GB` per frame). The 12-07 frames (pitch-locked bore, h `3`, pre-shift pins) are replaced. Far field = farther than one pin diameter from the slider footprint and > `2.5 mm` from the clamped rear holes' centres. Full rows: `docs/fe/fe_move/slow_slide.json` (`pass_all = false`).
 
-| Sample | Phase / seg | `xF`, `xR` (`mm`) | `N1`, `N2` (`N`) | Far `max |Δu|` (`> 1D`) | Worst `at_B` (`mm`) | Far peak `live` vs `contact` (`diff %`) | Bridge peak `live` vs `contact` (`diff %`) | Contact zone `max |Δu|` | Reaction diff (`%`) |
+| Sample | Phase | `xF`, `xR` (mm) | `N1`, `N2` (N) | Far field max `|du|` (limit `0.03`) | worst vertex (B, mm), live / contact | Plate peak outside contacts, live vs contact (limit `5 %`) | Bridge-window peak (`MID-BR` governing location), live vs contact | Contact zones max `|du|` | Plate reaction vs expected |
 |---|---|---|---|---|---|---|---|---|---|
-| `38` | `draw/draw` | `-35.135`, `-55.135` | `8.678`, `-3.205` | `0.00495` (`<= 0.03`) | `[-188.0, 5.17, 0.0]` | `0.03743` vs `0.03513` (`+6.56 %`) | `0.03743` vs `0.03513` (`+6.56 %`) | `0.00086` | `0.41` |
-| `83` | `draw/draw` | `-109.897`, `-129.897` | `135.368`, `11.636` | `0.04713` | `[-188.0, 5.17, 0.0]` | `0.48965` vs `0.49389` (`-0.86 %`) | `0.20265` vs `0.19442` (`+4.23 %`) | `0.01210` | `0.38` |
-| `107` | `latch/close` | `-160.701`, `-180.701` | `356.089`, `-111.092` | `0.10183` | `[-180.7, 7.5, 15.19]` | `0.44677` vs `0.43340` (`+3.09 %`) | `0.05488` vs `0.05618` (`-2.31 %`) | `0.08715` | `2.69` |
+| 38 | draw | -35.1, -55.1 | 8.68, -3.21 | **0.0057 pass** | (-180.9, 5.8, 15.3), 0.019 / 0.024 | 0.0382 vs 0.0375, **+1.78 % pass** | 0.0382 vs 0.0375, +1.78 % | 0.0010 | 0.44 % |
+| 83 | draw | -109.9, -129.9 | 135.37, 11.64 | **0.0994 FAIL** | (-180.9, 5.8, 15.3), 0.329 / 0.429 | 0.4957 vs 0.4932, **+0.49 % pass** | 0.2084 vs 0.1907, **+9.27 % FAIL** | 0.0112 | 0.24 % |
+| 107 | latch | -160.7, -180.7 | 356.09, -111.09 | **0.0366 FAIL** | (-185.3, 7.5, 18.8), 0.048 / 0.085 | 0.1564 vs 0.1518, **+3.05 % pass** | 0.0613 vs 0.0545, **+12.42 % FAIL** | 0.0917 | 4.45 % (x friction 42.5 vs 46.7 N) |
 
-Notes on `slow_slide.json`:
-- At `sample 38` (`u = 0.03513`), `far_max |Δu| = 0.00495` passes `<= 0.03` easily; the `+6.56 %` relative peak difference reflects `0.00230 / 0.03513` at near-zero load (`8.7 N`).
-- At `sample 83` and `sample 107`, far-field peak (`-0.86 %`, `+3.09 %`) and front bridge peak (`+4.23 %`, `-2.31 %`) agree within `5 %`, while the localized far-field `max |Δu|` hotspots (`[-188.0, 5.17, 0.0]` near the fixed rear hole array and `[-180.7, 7.5, 15.19]` directly adjacent to the `xR = -180.701` slider tip / rear hole `(-186, 16)`) come from the pitch-locked `fe.fix(bore, "x", -0.05)` + mid-band y-clamp boundary conditions on the coarse independent slider meshes (`reaction_diff = 2.69 %` at sample `107`). Note also that `slow_slide.json` was computed prior to the `-1.2157 mm` `p0_mm` centroid shift (so `pins` in `slow_slide.json` used the pre-shift `p0_mm`).
+What the numbers show (diagnosis only, nothing retuned):
+- **Rear end of the front slot, (-181, 15.3).** The plate's highest stress during draw sits here (`u` about `0.5`), on the station mesh's coarse `h 2.5` zone. Vertices `0.35 mm` apart scatter by `0.05-0.09` in both fields (sample 83: live `0.33 / 0.42 / 0.37`, contact `0.43 / 0.39 / 0.44`), so most of the `0.099` is two unconverged meshes disagreeing at a notch, not the load model; the peaks there agree (`+0.49 %`). Neither field is trustworthy pointwise there until the station mesh is refined at that slot end.
+- **Above the rear hole (-186, 16) at sample 107.** Live is lower than contact by a steady `35-45 %` over a `1 mm` neighbourhood (`0.048` vs `0.085`): a real load-model difference with the rear slider `5 mm` from that hole on the upper wall; beyond `6 mm` from every hole edge the worst `|du|` is still `0.037` (107) and `0.042` (83).
+- **Bridge window.** The live field over-reads the bridge peak by `9-12 %` (on the safe side). About `7 %` of it is the truth run's mesh: the reference solve `a1c13faeb28921f8` read `102.8 MPa` at h `0.6` and `110.85 MPa` at h `0.15` at that notch (`-7.3 %`), and the slow-slide meshes have h `0.57-0.71` there. The rest (`2-5 %`) is unexplained by a solve.
+- The pitch-locked 12-07 frames are no longer used: with the slider free to pitch the contact resultant sits where a pin-carried slider puts it, which is the physical case.
+
+Per the spec ("a failure is a `needs_human` with the table, not a retune"), the task stops here. What a fix would take is in `## Next steps`.
 
 ---
 
@@ -158,6 +163,16 @@ Exported with `python -m tools.fe export-all` (`px2_2026-12-04`, content key `9d
 5. **Decided:** Store the content-addressed `mv_<key>.*` files once at `data/fe_fields/` root and reference them identically from both `SliderBody_MidPlateV2` and `MirrorSliderBody_MidPlateV2` (with `pack_content` running only after self-check 2 passes in `tools/fe/twin.py`).
    - *Alternatives:* Duplicate `42.30 MB` per plate folder.
    - *Why:* Von Mises is invariant under `y -> -y`, so both plates share one `42.30 MB` set on disk and one URL/texture cache in the browser.
-6. **Decided:** Keep `docs/fe/fe_move/slow_slide.json` as recorded without re-solving on Winder (per Gabriel's 12-07 instruction), and optimize `fe_moving.py` (`vm6` slice views, `j0`-sorted `searchsorted` fine-window lookup, and batched `live_u_peaks` with reusable float32 scratch buffers) plus batched moving-load evaluation and mirror-field deduplication in `compute_fe_scales` (`fe_fields.py`).
-   - *Alternatives:* Re-solve Step 6 frames on Winder or raise `fe_check.js`'s `2000 ms` fallback poll timeout.
-   - *Why:* Preserves the frozen `fe_check.js` `2000 ms` poll timeout while speeding up `compute_fe_scales` from `5.13 s` (`1.568 s` cold / `0.860 s` warm after initial `c_t` cache) to `0.306 s` cold / `0.219 s` warm (`max |Δu| = 1.261e-7`), lowering browser `old_median_ms` from `1074.5 ms` to `612.8 ms` (`7.78x` vs `78.8 ms` new path) so `fe_live.fallback_ok` passes cleanly with wide headroom under load.
+6. **Decided:** Optimize `fe_moving.py` (`vm6` slice views, `j0`-sorted `searchsorted` fine-window lookup, batched `live_u_peaks` with reusable float32 scratch buffers) plus batched moving-load evaluation and mirror-field deduplication in `compute_fe_scales` (`fe_fields.py`).
+   - *Alternatives:* Raise `fe_check.js`'s `2000 ms` fallback poll timeout.
+   - *Why:* Keeps the frozen `2000 ms` poll timeout: `compute_fe_scales` `0.306 s` cold / `0.219 s` warm (from `1.568 s` / `0.860 s`, `max |du| = 1.261e-7`); browser `old_median_ms` `612.8 ms` vs `78.8 ms` new.
+7. **Decided (12-08):** Re-solve the three step-6 frames with the slider free to pitch (x held only on the bore's horizontal diameter) on a mesh with the station mesh's density, and compare against the exported files through the backend's own pin computation; report the failure as it stands instead of explaining it away.
+   - *Alternatives:* Keep the 12-07 pitch-locked frames (computed before the `p0` shift, on h `3`); exclude the slot end / hole neighbourhood from the far field (redefines the check: not mine to do); refine only the truth mesh (would widen the gap, since the station field is the coarse one).
+   - *Why:* The audit asked for exactly this; the pitch-free slider is the physical case; the three solves fit in `10 min`. The remaining solves go to Winder (coordinator, 12-08 19:23: the local runs pushed this PC to `0.5 GB` free).
+
+---
+
+## Next steps
+- Done and kept: stations (`C:/PX2work/fe_cache/moving_midplate_v1/stations.npz`, `meta.json`), export (`mv_9dc8ef79c64d.*`), backend pins / `u_peak_live` / `no_load`, steps 3-5 and the export self-checks.
+- Step 6 frames: fe_cache keys `e5cf059ff4daf0b0` (38), `40f42f7e51fe39db` (83), `0f6bf904ea4b3408` (107); `python docs/fe/fe_move/study.py slow_slide [sample ...]` re-reads them from the cache (new solves go to Winder, the default).
+- If Gabriel picks the remesh: refine the station mesh at the front slot's rear end (about (-181, 15)) and around the rear hole (-186, 16) to h `<= 0.5`, re-solve the `387` stations (factorise once, `fe_tet10`), re-export, and re-run the three frames on Winder with the truth mesh also carrying the a1c13 peak balls (h `0.15` at (-0.345, 6.7, 12.1)).

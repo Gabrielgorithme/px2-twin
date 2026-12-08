@@ -1,4 +1,10 @@
 {
+ "method": "plate + 2 iglidur sliders, frictional contact mu 0.2, slider x-driven on bore diameter (pitch free), mesh density as a1c13faeb28921f8; live_u decoded from the exported data/fe_fields mv_* files with backend pins (fe_fields._moving_pins_for_sample)",
+ "exported_files": {
+  "coarse": "mv_9dc8ef79c64d.coarse.rgba16f",
+  "fine": "mv_9dc8ef79c64d.fine.rgba16f",
+  "row": "mv_9dc8ef79c64d.row.f32"
+ },
  "frames": [
   {
    "sample_index": 38,
@@ -7,34 +13,55 @@
    "xR_mm": -55.135,
    "N1_N": 8.678,
    "N2_N": -3.205,
-   "fe_key": "13a668438da7ab21",
-   "reaction_diff_pct": 0.41,
-   "pins": [
+   "fe_key": "e5cf059ff4daf0b0",
+   "solve_s": 185.9,
+   "n_nodes": 92202,
+   "plate_reaction_xyz_N": [
+    1.19,
+    -0.01,
+    2.74
+   ],
+   "reaction_diff_pct": 0.44,
+   "pins_backend": [
     [
-     19.09,
+     17.81,
      8.678
     ],
     [
-     259.93,
+     258.608,
      3.205
     ]
    ],
-   "far_field_max_u_diff": 0.00495,
-   "far_1pinD_max_u_diff": 0.00495,
-   "far_field_worst_at_B": [
-    -188.0,
-    5.17,
-    -0.0
+   "far_max_du": 0.00566,
+   "far_worst_at_B": [
+    -180.89,
+    5.84,
+    15.33
    ],
-   "bridge_peak_live_u": 0.03743,
-   "bridge_peak_contact_u": 0.03513,
-   "bridge_peak_diff_pct": 6.56,
-   "far_peak_live_u": 0.03743,
-   "far_peak_contact_u": 0.03513,
-   "far_peak_diff_pct": 6.56,
-   "contact_zone_max_u_diff": 0.00086,
+   "far_worst_live_contact": [
+    0.01874,
+    0.0244
+   ],
+   "governing_peak_live_u": 0.03815,
+   "governing_peak_contact_u": 0.03749,
+   "governing_peak_diff_pct": 1.78,
+   "far_peak_live_u": 0.03815,
+   "far_peak_contact_u": 0.03749,
+   "far_peak_diff_pct": 1.78,
+   "far_peak_at_B": [
+    -15.47,
+    5.57,
+    8.82
+   ],
+   "contact_zone_max_du": 0.00101,
+   "contact_zone_worst_at_B": [
+    -35.32,
+    3.75,
+    19.77
+   ],
    "pass_far_0p03": true,
-   "pass_peak_5pct": false
+   "pass_governing_peak_5pct": true,
+   "pass_far_peak_5pct": true
   },
   {
    "sample_index": 83,
@@ -43,34 +70,55 @@
    "xR_mm": -129.897,
    "N1_N": 135.368,
    "N2_N": 11.636,
-   "fe_key": "a44af9265cd1a055",
-   "reaction_diff_pct": 0.38,
-   "pins": [
+   "fe_key": "40f42f7e51fe39db",
+   "solve_s": 247.2,
+   "n_nodes": 92761,
+   "plate_reaction_xyz_N": [
+    14.66,
+    -0.18,
+    73.5
+   ],
+   "reaction_diff_pct": 0.24,
+   "pins_backend": [
     [
-     97.786,
+     96.506,
      135.368
     ],
     [
-     194.207,
+     192.927,
      11.636
     ]
    ],
-   "far_field_max_u_diff": 0.04713,
-   "far_1pinD_max_u_diff": 0.04713,
-   "far_field_worst_at_B": [
-    -188.0,
-    5.17,
-    -0.0
+   "far_max_du": 0.09938,
+   "far_worst_at_B": [
+    -180.89,
+    5.84,
+    15.33
    ],
-   "bridge_peak_live_u": 0.20265,
-   "bridge_peak_contact_u": 0.19442,
-   "bridge_peak_diff_pct": 4.23,
-   "far_peak_live_u": 0.48965,
-   "far_peak_contact_u": 0.49389,
-   "far_peak_diff_pct": -0.86,
-   "contact_zone_max_u_diff": 0.0121,
+   "far_worst_live_contact": [
+    0.32946,
+    0.42884
+   ],
+   "governing_peak_live_u": 0.20838,
+   "governing_peak_contact_u": 0.19071,
+   "governing_peak_diff_pct": 9.27,
+   "far_peak_live_u": 0.49565,
+   "far_peak_contact_u": 0.49323,
+   "far_peak_diff_pct": 0.49,
+   "far_peak_at_B": [
+    -180.97,
+    7.5,
+    15.38
+   ],
+   "contact_zone_max_du": 0.0112,
+   "contact_zone_worst_at_B": [
+    -111.55,
+    6.73,
+    14.9
+   ],
    "pass_far_0p03": false,
-   "pass_peak_5pct": true
+   "pass_governing_peak_5pct": false,
+   "pass_far_peak_5pct": true
   },
   {
    "sample_index": 107,
@@ -79,34 +127,55 @@
    "xR_mm": -180.701,
    "N1_N": 356.089,
    "N2_N": -111.092,
-   "fe_key": "32395afa3f9787b7",
-   "reaction_diff_pct": 2.69,
-   "pins": [
+   "fe_key": "0f6bf904ea4b3408",
+   "solve_s": 178.2,
+   "n_nodes": 92711,
+   "plate_reaction_xyz_N": [
+    42.51,
+    -4.03,
+    122.5
+   ],
+   "reaction_diff_pct": 4.45,
+   "pins_backend": [
     [
-     151.264,
+     149.985,
      356.089
     ],
     [
-     396.414,
+     395.093,
      111.092
     ]
    ],
-   "far_field_max_u_diff": 0.10183,
-   "far_1pinD_max_u_diff": 0.10183,
-   "far_field_worst_at_B": [
+   "far_max_du": 0.03655,
+   "far_worst_at_B": [
+    -185.3,
+    7.5,
+    18.84
+   ],
+   "far_worst_live_contact": [
+    0.048,
+    0.08454
+   ],
+   "governing_peak_live_u": 0.06132,
+   "governing_peak_contact_u": 0.05454,
+   "governing_peak_diff_pct": 12.42,
+   "far_peak_live_u": 0.15641,
+   "far_peak_contact_u": 0.15178,
+   "far_peak_diff_pct": 3.05,
+   "far_peak_at_B": [
+    -172.8,
+    6.51,
+    14.9
+   ],
+   "contact_zone_max_du": 0.09166,
+   "contact_zone_worst_at_B": [
     -180.7,
     7.5,
     15.19
    ],
-   "bridge_peak_live_u": 0.05488,
-   "bridge_peak_contact_u": 0.05618,
-   "bridge_peak_diff_pct": -2.31,
-   "far_peak_live_u": 0.44677,
-   "far_peak_contact_u": 0.4334,
-   "far_peak_diff_pct": 3.09,
-   "contact_zone_max_u_diff": 0.08715,
    "pass_far_0p03": false,
-   "pass_peak_5pct": true
+   "pass_governing_peak_5pct": false,
+   "pass_far_peak_5pct": true
   }
  ],
  "pass_all": false
