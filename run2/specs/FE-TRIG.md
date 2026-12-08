@@ -34,8 +34,10 @@ contact on the real radii has never been done.
    FE, existing, ratio, margin (allowable named: D2 1000 static / 763.5 fatigue, pins 1200 / 700, 7075-T6 503 / 290.4
    shear, sear 4140 655 `assumed`). Explain every gap above 15 %. Note: the twin's `parts.json` tags the pivot pins and
    release block as aluminium; they are hardened steel: use steel and say so.
-6. Any failing spot: no CAD change; list the latch's functions first (hold 600 N, release at a 15-45 N pull, safety,
-   stops, the frozen nut's interfaces), then the smallest change on the **other** parts with numbers before/after.
+6. Any failing spot: no CAD change and no resize study (Gabriel 12-08: nothing is resized until the twin is complete;
+   he decides then). Report it plainly at the top of the handoff: part, spot, case (517 / 600 N), stress against the
+   allowable, the load at first yield. A latch failure is a safety item: say so in the summary so the coordinator
+   tells Gabriel at once.
 7. Fields for the twin (format v1.1, registered in `data/fe_fields/manifest.json` so `python -m tools.fe export-all`
    rebuilds them cleanly): nut, sear, the three pins, both trigger halves, release block, per load case
    (`case_group` `latched`). Contact sub-models use `"scaling": {"mode": "none", ...}` (never scaled); linear elastic

@@ -22,6 +22,51 @@ from .mesh import Mesh, faces_or_fail, fix_nodes_or_fail, traction_nodal
 DOF = {"x": 1, "y": 2, "z": 3}
 
 
+def _rot_inertia_nodal(mesh: Mesh, spec: dict) -> tuple[np.ndarray, np.ndarray]:
+    """Consistent C3D10 nodal forces for D'Alembert rotational acceleration about COM yielding exact torque_Nmm."""
+    el_mask = (mesh.body == int(spec["body"])) if spec.get("body") is not None else np.ones(len(mesh.tets), dtype=bool)
+    tets = mesh.tets[el_mask]
+    v = mesh.nodes[tets[:, :4]]  # (M, 4, 3)
+    vol = np.abs(np.einsum("ij,ij->i", v[:, 1] - v[:, 0], np.cross(v[:, 2] - v[:, 0], v[:, 3] - v[:, 0]))) / 6.0
+    v_tot = float(vol.sum())
+    if v_tot <= 0.0:
+        raise FEError("rot_inertia: selected body has zero volume")
+    x_com = (vol[:, None] * v.mean(1)).sum(0) / v_tot
+    ax = np.asarray(spec["axis"], float)
+    ax = ax / np.linalg.norm(ax)
+
+    # 5-point degree-3 quadrature on barycentric coordinates (exact for C3D10 linear-position x quadratic-shape integrand)
+    qp = [
+        (np.array([0.25, 0.25, 0.25, 0.25]), -0.8),
+        (np.array([0.5, 1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0]), 0.45),
+        (np.array([1.0 / 6.0, 0.5, 1.0 / 6.0, 1.0 / 6.0]), 0.45),
+        (np.array([1.0 / 6.0, 1.0 / 6.0, 0.5, 1.0 / 6.0]), 0.45),
+        (np.array([1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0, 0.5]), 0.45),
+    ]
+    I_vol = 0.0
+    fe_nodal = np.zeros((len(tets), 10, 3), dtype=float)
+    edge_pairs = ((0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3))
+    for L, w in qp:
+        xq = np.einsum("k,mkj->mj", L, v)  # (M, 3)
+        rq = xq - x_com
+        r_perp = rq - np.outer(rq @ ax, ax)
+        I_vol += float((vol * w * np.sum(r_perp**2, axis=1)).sum())
+        N = np.empty(10, dtype=float)
+        N[:4] = L * (2.0 * L - 1.0)
+        for k, (a_i, b_i) in enumerate(edge_pairs, start=4):
+            N[k] = 4.0 * L[a_i] * L[b_i]
+        a_cross_r = np.cross(ax, rq)  # (M, 3)
+        fe_nodal += (vol * w)[:, None, None] * N[None, :, None] * a_cross_r[:, None, :]
+
+    scale = float(spec["torque_Nmm"]) / I_vol
+    fe_nodal *= scale
+    out = np.zeros((len(mesh.nodes), 3), dtype=float)
+    np.add.at(out, tets.ravel(), fe_nodal.reshape(-1, 3))
+    nz = np.any(np.abs(out) > 1e-12, axis=1)
+    ids = np.nonzero(nz)[0]
+    return ids, out[ids]
+
+
 def _is_aux_selector(sel) -> bool:
     if isinstance(sel, list):
         return bool(sel) and all(_is_aux_selector(s) for s in sel)
@@ -276,7 +321,17 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     nodal_ext = np.zeros((N, 3), dtype=float)
     loads_applied: list[dict] = []
     cl, dl = [], []
+    cload_g = np.zeros((N, 3), dtype=float)   # concentrated loads in the global frame (rotated on *TRANSFORM nodes)
     for i, ld in enumerate(c["loads"]):
+        if "rot_inertia" in ld:
+            # D'Alembert angular-acceleration body force (net force 0, exact torque about the axis): FE-CAM dynamic cases
+            r_ids, r_f = _rot_inertia_nodal(mesh, ld["rot_inertia"])
+            nodal_ext[r_ids] += r_f
+            applied += r_f.sum(0)
+            loads_applied.append(dict(index=i, kind="rot_inertia", torque_Nmm=float(ld["rot_inertia"]["torque_Nmm"]),
+                                      actual_N=[float(v) for v in r_f.sum(0)]))
+            cload_g[r_ids] += r_f
+            continue
         fidx = faces_or_fail(mesh, ld["on"], f"load {i}")
         if "pressure" in ld:
             pval = float(ld["pressure"])
@@ -309,7 +364,27 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
         nodal_ext[ids] += f
         applied += f_sum
         applied_effort += float(np.linalg.norm(f_sum))
-        cl += [f"{n + 1},{d + 1},{v:.9g}\n" for n, row in zip(ids, f) for d, v in enumerate(row) if v != 0.0]
+        cload_g[ids] += f
+    # CalculiX reads a CLOAD on a node of a *TRANSFORM set in that set's local frame: rotate those to (r, theta, z)
+    node_cyl: dict[int, tuple[np.ndarray, np.ndarray]] = {}
+    for fx, nid0 in zip(c["fix"], fix_node_ids):
+        if fx.get("cyl"):
+            a0 = np.asarray(fx["cyl"][0], float)
+            ez = np.asarray(fx["cyl"][1], float)
+            ez = ez / np.linalg.norm(ez)
+            for n0 in nid0:
+                node_cyl[int(n0)] = (a0, ez)
+    for n0 in np.nonzero(np.any(cload_g != 0.0, axis=1))[0]:
+        fg = cload_g[n0]
+        if int(n0) in node_cyl:
+            a0, ez = node_cyl[int(n0)]
+            dpt = mesh.nodes[n0] - a0
+            rv = dpt - (dpt @ ez) * ez
+            rn = float(np.linalg.norm(rv))
+            if rn > 1e-12:
+                er = rv / rn
+                fg = np.array([fg @ er, fg @ np.cross(ez, er), fg @ ez])
+        cl += [f"{n0 + 1},{d + 1},{v:.9g}\n" for d, v in enumerate(fg) if v != 0.0]
     if cl:
         b.write("*CLOAD\n" + "".join(cl))
     if dl:
@@ -451,12 +526,14 @@ def _runner_alive(max_age_s: float = 25.0) -> dict | None:
     p = _runner_dir() / "runner_alive.json"
     if not p.exists():
         return None
-    try:
-        d = json.loads(p.read_text(encoding="utf-8"))
-        if time.time() - float(d.get("t", 0.0)) <= max_age_s:
-            return d
-    except (ValueError, OSError):
-        return None
+    for _ in range(3):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if time.time() - float(d.get("t", 0.0)) <= max_age_s:
+                return d
+            return None
+        except (ValueError, OSError):
+            time.sleep(0.1)
     return None
 
 
@@ -481,7 +558,7 @@ def _via_runner(op: str, wait_s: float, **payload) -> dict:
             except (ValueError, OSError):
                 time.sleep(0.1)
                 continue
-        if _runner_alive(45.0) is None:
+        if _runner_alive(180.0) is None:
             req_path.unlink(missing_ok=True)
             raise FEError("Winder runner stopped responding (no heartbeat in _winder_queue)")
         time.sleep(0.3)

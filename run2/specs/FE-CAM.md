@@ -37,10 +37,10 @@ the real geometry must say whether these margins are real.
    Ø6.97 hole wall, H1 lobe, bore (bearing, shear-out, 1.0 hub-groove wall). Table: FE, in-house, ratio, margin on
    503 (shear-out 290.2). Explain every gap above 15 % (mesh, radius, load direction, boundary conditions, model).
    Dry fire: if yield is predicted, plasticity (`material ... "plastic"`) for the permanent set, labelled.
-5. If a spot fails at the shot peak or in the dry fire: **no CAD change**. List the cam's functions first (string and
-   cable tracks, the Ø6.97 H1 fixture hole and the Ø10 bore kept for fixturing, the solid R4.0 primary post, the
-   groove fillets, mass and inertia that feed the shot), then the smallest change that passes with each function kept
-   (numbers before/after), as DRY-PAST §5 did, checked by FE. Gabriel decides the dry-fire resize.
+5. If a spot fails at the shot peak or in the dry fire: **no CAD change and no resize study** (Gabriel 12-08: "Let's
+   not resize anything right now. After the twin is complete I'll see for myself what I want to resize and how.").
+   Report the failing spot plainly: where, which case, stress against 503, the load at first yield, and the plastic
+   permanent set if yield is predicted. Do not compute fix options; the time goes into correct fields for the twin.
 6. Write fields for the twin: `map_to_twin` per case, both cams (the mirror by reflection, checked), field contract
    v1.1 (`not_converged`, `case_group`, `allowable_name`, `"scaling"`), and register all cam fields in
    `data/fe_fields/manifest.json` so `python -m tools.fe export-all` rebuilds them cleanly from the FE cache. Linear

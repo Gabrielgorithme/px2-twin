@@ -33,8 +33,10 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
 
     monkeypatch.setattr(fe_api, "solve", fail_solve)
 
+    man = json.loads((Path(__file__).resolve().parent.parent / "data" / "fe_fields" / "manifest.json").read_text(encoding="utf-8"))
+    expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in man.get("entries", []))
     r1 = fe.export_all(out_root=tmp_path, quiet=True)
-    assert len(r1["exported"]) == 2 and r1["skipped"] == []
+    assert len(r1["exported"]) == expected_n >= 2 and r1["skipped"] == []
 
     parts = [
         ("SliderBody_MidPlateV2", "SliderBody_MidPlateV2#1", False),
@@ -134,7 +136,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
 
     # Second export-all writes nothing
     r2 = fe.export_all(out_root=tmp_path, quiet=True)
-    assert r2["exported"] == [] and len(r2["skipped"]) == 2
+    assert r2["exported"] == [] and len(r2["skipped"]) == expected_n
     for fp, mt in all_files_mtime.items():
         assert fp.stat().st_mtime_ns == mt, f"rewritten on second run: {fp}"
 

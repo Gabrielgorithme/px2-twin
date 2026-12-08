@@ -1,7 +1,7 @@
 # FE-MOVE: Moving-Load Influence Lines for `SliderBody_MidPlateV2` and `MirrorSliderBody_MidPlateV2`
 
 ## Plain summary (for Gabriel)
-- **The real-slide check (step 6) fails** at two of three frames: away from the pins the twin's moving stress differs from a real sliding-contact solve by up to `0.099` of the allowable (limit `0.03`) at the rear end of the front slot, and it over-reads the bridge peak by `9-12 %`; the plate-wide peak agrees within `3.05 %`. Table and diagnosis below; the task stops with a question for Gabriel.
+- **The real-slide check (step 6) FAILED and stays failed.** Away from the pins the twin's moving stress differs from a real sliding-contact solve by up to `0.099` of the allowable (limit `0.03`, unchanged) at the rear end of the front slot, and it over-reads the bridge peak by `9-12 %`; the plate-wide peak agrees within `3.05 %` (limit `5 %`). **Gabriel's decision 12-08, option (a):** the field goes into the twin as it is, marked approximate (`"accuracy": {"level": "approximate", "note": "slot rear end and rear hole up to 0.10 of peak off; bridge reads 9-12 % high"}` in `data/fe_fields/manifest.d/FE-MOVE.json`); the station-mesh refinement is the later task FE-MOVE2. No threshold or test changed.
 - The mid plates (`SliderBody_MidPlateV2#1` and `MirrorSliderBody_MidPlateV2#1`) now carry two-level moving-load influence-line textures (`mv_9dc8ef79c64d.*`, shared by both plates) covering every pin position along the front lower, rear lower, and rear upper slot walls (`387` unit-load stations across `3` paths, `n_fine = 401`, `n_coarse = 51`).
 - At `full` detail (`39,768` display vertices), the shared moving textures total `42.30 MB` (`32.45 MB` coarse + `9.69 MB` fine + `0.16 MB` row index, each file `< 50 MB`); at `lite` (`9,924` corner vertices via HTTP `206 Range`), the prefix is `10.56 MB` (`24.96 %` of `full`).
 - Decoded unit-load accuracy matches all `387` station tensors within `0.003817 MPa/N` (`<= 2 * eps = 0.008518 MPa/N`), five midpoint direct solves match the blended/encoded field within `0.422 %` (`<= 2 %`), and evaluating at the MID-BR reference pin state gives `110.884 MPa` vs the existing `110.851 MPa` governing peak (`+0.0297 %`, existing reference `.vm.f16`/`.u.f16`/`.dmesh.*` files untouched).
@@ -76,7 +76,7 @@ Worst error outside the load patch: **`0.00421`** raw (`0.421 %`), **`0.00422`**
 
 ---
 
-## Slow-slide contact comparison (Step 6): FAILS, stopped with needs_human
+## Slow-slide contact comparison (Step 6): FAILED (accepted as approximate, Gabriel 12-08 option (a))
 Re-run on 12-08 after the audit, against the **final exported field** (`data/fe_fields/mv_9dc8ef79c64d.*` decoded with `load_moving_encoded`, pins from the backend's `_moving_pins_for_sample` on the same timeline sample, so the `-1.2157 mm` `p0` shift is included). Truth model (`docs/fe/fe_move/study.py slow_slide`, `simulated`, CalculiX local): plate + two iglidur W300 oblong sliders in frictional contact (`mu = 0.2`), each slider driven `-0.05 mm` in x by six nodes on its bore's horizontal diameter, so it is **free to pitch** about its pin; pin force as a bearing load on the bore; mesh h `2.5 mm`, bridge ball r `14` h `0.6`, contact balls h `0.5` (about `92.5 k` nodes, `3-4 min` and `2.5 GB` per frame). The 12-07 frames (pitch-locked bore, h `3`, pre-shift pins) are replaced. Far field = farther than one pin diameter from the slider footprint and > `2.5 mm` from the clamped rear holes' centres. Full rows: `docs/fe/fe_move/slow_slide.json` (`pass_all = false`).
 
 | Sample | Phase | `xF`, `xR` (mm) | `N1`, `N2` (N) | Far field max `|du|` (limit `0.03`) | worst vertex (B, mm), live / contact | Plate peak outside contacts, live vs contact (limit `5 %`) | Bridge-window peak (`MID-BR` governing location), live vs contact | Contact zones max `|du|` | Plate reaction vs expected |
@@ -91,7 +91,7 @@ What the numbers show (diagnosis only, nothing retuned):
 - **Bridge window.** The live field over-reads the bridge peak by `9-12 %` (on the safe side). About `7 %` of it is the truth run's mesh: the reference solve `a1c13faeb28921f8` read `102.8 MPa` at h `0.6` and `110.85 MPa` at h `0.15` at that notch (`-7.3 %`), and the slow-slide meshes have h `0.57-0.71` there. The rest (`2-5 %`) is unexplained by a solve.
 - The pitch-locked 12-07 frames are no longer used: with the slider free to pitch the contact resultant sits where a pin-carried slider puts it, which is the physical case.
 
-Per the spec ("a failure is a `needs_human` with the table, not a retune"), the task stops here. What a fix would take is in `## Next steps`.
+Result: **FAILED** (far field `0.0057 / 0.0994 / 0.0366` vs `0.03`; plate peak `+1.78 / +0.49 / +3.05 %` vs `5 %`, pass; bridge `+1.78 / +9.27 / +12.42 %`). Gabriel 12-08 chose option (a): merge the field as it is with the error bands written in its `accuracy` note; the station-mesh refinement at (-181, 15.3) and (-186, 16) is FE-MOVE2. Nothing retuned. What the fix takes is in `## Next steps`.
 
 ---
 
@@ -169,6 +169,10 @@ Exported with `python -m tools.fe export-all` (`px2_2026-12-04`, content key `9d
 7. **Decided (12-08):** Re-solve the three step-6 frames with the slider free to pitch (x held only on the bore's horizontal diameter) on a mesh with the station mesh's density, and compare against the exported files through the backend's own pin computation; report the failure as it stands instead of explaining it away.
    - *Alternatives:* Keep the 12-07 pitch-locked frames (computed before the `p0` shift, on h `3`); exclude the slot end / hole neighbourhood from the far field (redefines the check: not mine to do); refine only the truth mesh (would widen the gap, since the station field is the coarse one).
    - *Why:* The audit asked for exactly this; the pitch-free slider is the physical case; the three solves fit in `10 min`. The remaining solves go to Winder (coordinator, 12-08 19:23: the local runs pushed this PC to `0.5 GB` free).
+
+8. **Decided (12-08, Run 3):** `git merge main` (spec, Run 3 section) and move the moving-load entry out of `manifest.json` into `data/fe_fields/manifest.d/FE-MOVE.json` with Gabriel's `accuracy` block; `manifest.json` gets back main's list minus the old linear MID-BR entry it replaces (CALCULIX.md step 5: one study, one place). Merge conflict in `tools/fe/twin.py`: kept both sides (main's `mirror_z` / `sym_y` / `display_mesh` / `peak_to_nearest_vertex` and this branch's `moving_root` / `moving_cache`); the moving export now raises a clear error if the display mesh is off, since it needs it. After the merge `export-all` writes nothing (`0 exported, 15 skipped`) and the mid-plate field JSON's `governing_peak`, `files`, `check` and `fe_key` equal main's (reference `.vm.f16` / `.u.f16` byte-identical to main).
+   - *Alternatives:* leave the entry in `manifest.json` (contradicts the spec and Gabriel's note, which name `manifest.d/FE-MOVE.json`).
+   - *Consequence, not fixed:* `tests/test_fe_move.py::test_real_midplate_moving_export_shared_urls_and_check_file` builds its mini manifest from `manifest.json` entries only, so with the entry in `manifest.d/` it finds none and fails at `len(r1["exported"]) == 2`. Gabriel's note says change no test, so the test is left as it is. The fix is one line in the test: read the entries with `tools.fe.twin.manifest_entries()` instead of `manifest.json` (same filter, same assertions). That needs an explicit go-ahead.
 
 ---
 

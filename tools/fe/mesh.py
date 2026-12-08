@@ -71,7 +71,8 @@ def build_mesh(c: dict, h: float | None, balls: list[dict]) -> tuple[Mesh, float
     """Mesh the case's geometry. balls: [{"at": [x,y,z], "r": mm, "h": mm}] local sizes. Returns (mesh, global h).
     gmsh's 3D step sometimes fails without an error on thin webs (no tetrahedra): one retry, single-threaded, with
     every size 3 % smaller."""
-    tries = [(4, 1.0), (1, 0.97), (1, 0.93)]
+    t0 = int(c.get("mesh_threads", 4))
+    tries = [(t0, 1.0), (1, 0.97), (1, 0.93)]
     for i, (threads, k) in enumerate(tries):
         try:
             return _build_mesh(c, h, balls, threads, k)
@@ -131,13 +132,12 @@ def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: fl
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0 if "part" in c["geometry"] else c.get("curvature", 12))
         gmsh.option.setNumber("Mesh.MeshSizeMin", min([h / 10.0] + [b["h"] * 0.7 for b in balls]))
         gmsh.option.setNumber("Mesh.ElementOrder", 2)
-        if "part" in c["geometry"]:
-            # a twin part is a faceted STL: straight mid-edge nodes (no curvature to follow), and gmsh's high-order
-            # optimiser aborts the process ("Failed to reach critical value ... ScaledJac") on reparametrised facets
-            gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)
-            gmsh.option.setNumber("Mesh.HighOrderOptimize", 0)
-        else:
-            gmsh.option.setNumber("Mesh.HighOrderOptimize", 2)
+        sol = c.get("second_order_linear", 1 if "part" in c["geometry"] else 0)
+        hoo = c.get("high_order_optimize", 0 if "part" in c["geometry"] else 2)
+        if sol:
+            # straight mid-edge nodes (avoid curved-element inversions on faceted STLs or complex STEP tangent fillets)
+            gmsh.option.setNumber("Mesh.SecondOrderLinear", int(sol))
+        gmsh.option.setNumber("Mesh.HighOrderOptimize", int(hoo))
         gmsh.option.setNumber("Mesh.Algorithm3D", c.get("algo3d", 1))
         stop = _memory_watchdog(h)
         try:

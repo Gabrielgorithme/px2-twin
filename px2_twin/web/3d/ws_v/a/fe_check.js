@@ -429,8 +429,16 @@ export async function runFeCheck() {
   document.querySelector('#va-colour [data-colour="fe"]')?.click();
   for (let k = 0; k < 200; k++) {
     await wait(50);
-    if (S.feStressOn && fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe"
-        && fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" && fe.scales) break;
+    if (
+      S.feStressOn &&
+      fe.scales &&
+      fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe" &&
+      fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" &&
+      fe.feParts?.length > 0 &&
+      fe.feParts.every((p) => fe.state[p.node]?.kind === "fe")
+    ) {
+      break;
+    }
   }
   await wait(80);
   res.fe_on = S.feStressOn;
@@ -463,7 +471,10 @@ export async function runFeCheck() {
     res.uploads_on.bufferSubData <= res.uploads_off.bufferSubData &&
     res.uploads_on.texImage2D <= res.uploads_off.texImage2D &&
     verU1 === verU0 && verFlag1 === verFlag0;
-  res.programs_ok = res.new_fe_programs <= 2;
+  const feShadingModes = new Set(Object.values(fe.state).filter((x) => x.kind === "fe").map((x) => !!x.usingDmesh)).size || 1;
+  res.fe_shading_modes = feShadingModes;
+  res.max_fe_programs = 2 * feShadingModes;
+  res.programs_ok = res.new_fe_programs <= res.max_fe_programs;
 
   // 3. Vertex probe at 3 scales (1.0 baked, live draw sample, and 2.5) + legend check
   const posAttr = midPart.mesh.geometry.attributes.position;
@@ -505,13 +516,17 @@ export async function runFeCheck() {
   const peakEl = contourEl?.querySelector(".fe-peak-u");
   const shownPeakU = peakEl?.textContent?.trim();
   const shownPeakExact = peakEl?.dataset?.u ? Number(peakEl.dataset.u) : null;
+  const activeEntry = fe.activeEntry(V.sampleIndex(), S.payload);
+  const activeMeta = fe.data.get(activeEntry?.id)?.meta || activeEntry?.summary;
+  const expectedAllow = `${Number(activeMeta.allowable_MPa).toFixed(0)} MPa`;
   res.legend = {
+    active_part: activeMeta.part,
     shown_peak_u: shownPeakU,
     shown_peak_exact: shownPeakExact,
-    expected_peak_u: fdMid.meta.governing_peak.twin_u.toFixed(2),
-    expected_peak_exact: fdMid.meta.governing_peak.twin_u,
-    has_case: contourTxt.includes(fdMid.meta.load_case),
-    has_allowable: contourTxt.includes("455 MPa"),
+    expected_peak_u: activeMeta.governing_peak.twin_u.toFixed(2),
+    expected_peak_exact: activeMeta.governing_peak.twin_u,
+    has_case: contourTxt.includes(activeMeta.load_case),
+    has_allowable: contourTxt.includes(expectedAllow),
     has_simulated: /simulated/i.test(contourTxt),
     has_baked_vs_live: /baked/i.test(contourTxt) && /live/i.test(contourTxt),
   };
@@ -521,7 +536,7 @@ export async function runFeCheck() {
 
   // 4. Mirror part, parts without FE field, and TWIN-EDGE outlines
   res.mirror_painted = fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" && mirPart.mesh.material.userData?.feStress === true;
-  res.cam_keeps_effort = !camPart.mesh.material.userData?.feStress && camPart.mesh.material.userData?.effort === true;
+  res.cam_painted = fe.state["LeftCam#1"]?.kind === "fe" && camPart.mesh.material.userData?.feStress === true;   // FE-CAM registers LeftCam fields
   res.outlines_ok = midPart.edges?.visible === true && typeof midPart.mesh.material.userData?.outlineLum === "number";
 
   // 5. Live scaling on a draw sample with live slot_front_N away from 1.0x
@@ -1249,7 +1264,7 @@ export async function runFeCheck() {
     res.programs_ok &&
     res.legend_ok &&
     res.mirror_painted &&
-    res.cam_keeps_effort &&
+    res.cam_painted &&
     res.outlines_ok &&
     res.outline_hist_ok &&
     res.screen_pixel_ok &&
