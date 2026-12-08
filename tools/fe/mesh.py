@@ -35,6 +35,10 @@ class Mesh:
         c = self.nodes[self.tets[el][:, :4]]
         return float(np.mean([np.linalg.norm(c[:, i] - c[:, j], axis=1).mean() for i in range(4) for j in range(i)]))
 
+    def local_stats(self, center, radius: float, body_idx: int | None = None) -> dict:
+        """Local node/tet counts and mean edge lengths within radius (mm) of center."""
+        return local_mesh_stats(self.nodes, self.tets, center, radius, body=self.body, body_idx=body_idx)
+
 
 def _build_geometry(gmsh, g: dict) -> None:
     occ = gmsh.model.occ
@@ -77,6 +81,16 @@ def build_mesh(c: dict, h: float | None, balls: list[dict]) -> tuple[Mesh, float
 
 
 def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: float) -> tuple[Mesh, float]:
+    import ctypes
+    import os
+
+    saved_win_path = None
+    if os.name == "nt":
+        # On Windows, gmsh/OCCT initialization mutates the Win32 CRT PATH (dropping Git/tools); restore on exit.
+        buf = ctypes.create_unicode_buffer(32768)
+        n = ctypes.windll.kernel32.GetEnvironmentVariableW("PATH", buf, len(buf))
+        if 0 < n < len(buf):
+            saved_win_path = buf.value
     import gmsh
 
     balls = [dict(b, h=b["h"] * k) for b in balls]
@@ -148,6 +162,8 @@ def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: fl
             raise FEError(f"bad geometry: gmsh made no tetrahedra in body {empty} (thin web or too fine a local size)")
     finally:
         gmsh.finalize()
+        if saved_win_path is not None:
+            ctypes.windll.kernel32.SetEnvironmentVariableW("PATH", saved_win_path)
     els = np.vstack(els)
     body = np.concatenate(body)
     used = np.unique(els)
@@ -205,10 +221,50 @@ def finish(nodes, tets, body) -> Mesh:
     return Mesh(nodes, tets, body, bf, el, (bi % 4 + 1), n, 0.5 * a2, int(body.max()) + 1)
 
 
+def local_mesh_stats(nodes: np.ndarray, tets: np.ndarray, center, radius: float,
+                     body: np.ndarray | None = None, body_idx: int | None = None) -> dict:
+    """Count local nodes/tets and measure local corner-edge length within radius (mm) of center."""
+    pt = np.asarray(center, dtype=float)
+    r = float(radius)
+    tets_b = tets[body == int(body_idx)] if (body is not None and body_idx is not None) else tets
+    if len(tets_b) == 0:
+        raise FEError(f"body {body_idx} has no tetrahedra for local mesh check")
+    used = np.unique(tets_b)
+    dn = np.linalg.norm(nodes[used] - pt, axis=1)
+    n_nodes = int((dn <= r).sum())
+    nearest = int(used[int(np.argmin(dn))])
+    cent = nodes[tets_b[:, :4]].mean(axis=1)
+    dt = np.linalg.norm(cent - pt, axis=1)
+    in_ball = dt <= r
+    n_tets = int(in_ball.sum())
+
+    def _mean_edge(sub_tets: np.ndarray) -> float:
+        c = nodes[sub_tets[:, :4]]
+        return float(np.mean([np.linalg.norm(c[:, i] - c[:, j], axis=1).mean() for i in range(4) for j in range(i)]))
+
+    el_node = np.nonzero((tets_b == nearest).any(1))[0][:40]
+    edge_at_node = _mean_edge(tets_b[el_node])
+    el_ball = np.nonzero(in_ball)[0] if n_tets >= 1 else np.argsort(dt)[:min(12, len(tets_b))]
+    edge_in_ball = _mean_edge(tets_b[el_ball])
+    return dict(
+        n_nodes=n_nodes,
+        n_tets=n_tets,
+        nearest_node=nearest,
+        nearest_dist_mm=float(dn.min()),
+        edge_at_peak_mm=edge_at_node,
+        edge_in_ball_mm=edge_in_ball,
+        radius_mm=r,
+    )
+
+
 def node_mask(X: np.ndarray, sel) -> np.ndarray:
-    """Which points satisfy the selector's geometric keys (plane, box, cyl, ball)."""
+    """Which points satisfy the selector's geometric keys (plane, box, cyl, ball, point)."""
     if isinstance(sel, list):
+        if not sel:
+            return np.zeros(len(X), bool)
         return np.any([node_mask(X, s) for s in sel], axis=0)
+    if not any(k in sel for k in ("plane", "box", "cyl", "ball", "point", "body", "normal")):
+        raise FEError(f"selector {sel} has no geometric key (use plane, box, cyl, ball or point)")
     tol = sel.get("tol", 1e-3)
     m = np.ones(len(X), bool)
     if "plane" in sel:
@@ -224,13 +280,28 @@ def node_mask(X: np.ndarray, sel) -> np.ndarray:
         m &= np.abs(np.linalg.norm(d - np.outer(d @ a, a), axis=1) - r) <= tol
     if "ball" in sel:
         m &= np.linalg.norm(X - np.array(sel["ball"][:3]), axis=1) <= sel["ball"][3] + tol
+    if "point" in sel:
+        pt = np.asarray(sel["point"], float)
+        d = np.linalg.norm(X - pt, axis=1)
+        if "tol" in sel:
+            m &= d <= float(sel["tol"])
+        elif len(X):
+            pm = np.zeros(len(X), bool)
+            cand = np.nonzero(m)[0]
+            if len(cand):
+                pm[int(cand[int(np.argmin(d[cand]))])] = True
+            m &= pm
     return m
 
 
 def face_mask(mesh: Mesh, sel) -> np.ndarray:
     """Boundary faces whose six nodes all satisfy the selector (plus its body / normal keys)."""
     if isinstance(sel, list):
+        if not sel:
+            return np.zeros(len(mesh.bfaces), bool)
         return np.any([face_mask(mesh, s) for s in sel], axis=0)
+    if "point" in sel:
+        return np.zeros(len(mesh.bfaces), bool)
     if sel.get("centroid"):   # a face is in when its centre is (a patch smaller than the elements)
         m = node_mask(mesh.bf_centroid, sel)
     else:
@@ -244,10 +315,43 @@ def face_mask(mesh: Mesh, sel) -> np.ndarray:
 
 
 def faces_or_fail(mesh: Mesh, sel, what: str) -> np.ndarray:
+    if isinstance(sel, dict) and "point" in sel:
+        raise FEError(f"{what}: fe.point selects a single node (for fe.fix / fe.stabilize), not surface faces")
     idx = np.nonzero(face_mask(mesh, sel))[0]
     if len(idx) == 0:
         raise FEError(f"{what}: the selector {sel} matches no face of the mesh (check coordinates, or add tol=)")
     return idx
+
+
+def fix_nodes_or_fail(mesh: Mesh, sel, what: str) -> np.ndarray:
+    """Return 0-based sorted unique boundary node indices for a fix selector (supports single-node fe.point as well as
+    standard surface face selectors)."""
+    if isinstance(sel, list):
+        if not sel:
+            raise FEError(f"{what}: empty selector list")
+        return np.unique(np.concatenate([fix_nodes_or_fail(mesh, s, what) for s in sel])).astype(np.int64)
+    if isinstance(sel, dict) and "point" in sel:
+        bf_ok = np.ones(len(mesh.bfaces), bool)
+        if "body" in sel:
+            bf_ok &= mesh.body[mesh.bf_elem] == int(sel["body"])
+        if "normal" in sel:
+            d = np.asarray(sel["normal"], float)
+            bf_ok &= mesh.bf_normal @ (d / np.linalg.norm(d)) > 0.5
+        cand = np.unique(mesh.bfaces[bf_ok])
+        if len(cand) == 0:
+            raise FEError(f"{what}: point selector {sel} matched no boundary surface (check body= or normal=)")
+        sub = {k: v for k, v in sel.items() if k in ("plane", "box", "cyl", "ball", "tol")}
+        if any(k in sub for k in ("plane", "box", "cyl", "ball")):
+            cand = cand[node_mask(mesh.nodes[cand], sub)]
+            if len(cand) == 0:
+                raise FEError(f"{what}: point selector {sel} matched no boundary node inside extra filter")
+        pt = np.asarray(sel["point"], float)
+        dist = np.linalg.norm(mesh.nodes[cand] - pt, axis=1)
+        ibest = int(np.argmin(dist))
+        if "tol" in sel and float(dist[ibest]) > float(sel["tol"]):
+            raise FEError(f"{what}: nearest boundary node to {sel['point']} is {dist[ibest]:.3g} mm away (> tol {sel['tol']} mm)")
+        return np.array([int(cand[ibest])], dtype=np.int64)
+    return np.unique(mesh.bfaces[faces_or_fail(mesh, sel, what)]).astype(np.int64)
 
 
 def traction_nodal(mesh: Mesh, fidx: np.ndarray, t: np.ndarray) -> tuple[np.ndarray, np.ndarray]:

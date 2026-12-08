@@ -21,18 +21,26 @@ case = dict(name="clamp_brace",                                    # letters, di
             peak_in={"box": [[-26, 3, 6], [8, 8, 23.6]]})           # where to read the peak (optional)
 r = fe.solve(case)                       # where="winder" (default) or "local"; background=True for long solves
 r.peak_vm, r.u, r.peak_at, r.converged   # numbers; r.fields() for arrays (nodes, tets, disp, stress, vm, cpress)
+r.reaction_audit, r.warnings             # per-fix [Fx,Fy,Fz], mag_N, pct_of_applied, equilibrium_ok + loud warnings
 ```
-Selectors: `fe.plane("x", 0)`, `fe.box(lo, hi)`, `fe.cyl(point, axis, r)`, `fe.ball(c, r)`; keys `body=`, `normal=`,
-`tol=`, `centroid=True` (patch smaller than the elements); keys in one dict are ANDed, a list is ORed.
-Loads: `fe.force`, `fe.pressure`, `fe.bearing` (pin/cord cosine law). Contact: `contacts=[fe.contact(slave, master, mu=0.2)]`.
+Selectors: `fe.plane("x", 0)`, `fe.box(lo, hi)`, `fe.cyl(point, axis, r)`, `fe.ball(c, r)`, `fe.point([x, y, z])`
+(single nearest boundary node — never a multi-node ball patch); keys `body=`, `normal=`, `tol=`, `centroid=True`
+(patch smaller than the elements); keys in one dict are ANDed, a list is ORed.
+Loads: `fe.force`, `fe.pressure`, `fe.bearing` (compressive Winkler cosine law; auto-balances pin approach vector on
+asymmetric partial arcs so nodal resultant matches `F` within `< 1 %` / `< 1°`, or fails loudly with `FEError` if `F`
+lies outside the selected faces' compressive normal cone). Contact: `contacts=[fe.contact(slave, master, mu=0.2)]`.
 Two parts: `geometry={"part": A, "also": [{"part": B}]}` (bodies 0, 1; select with `body=`); a screw between them:
 `ties=[fe.tie(fe.cyl(c, ax, r, body=0), fe.cyl(c, ax, r, body=1))]` (mean displacement equal: force, no moment).
 Plasticity: material `{"E":..., "nu":..., "Sy":..., "plastic": [[stress, plastic strain], ...]}`. Supports a displacement:
 `fe.fix(sel, "y", value=-0.01)`. Holds in cylindrical axes: `fe.fix(bore, "x", cyl=[point, axis])` ("x" radial, "y"
 tangential, "z" axial): a rigid frictionless **two-way** pin. One-way contact with a real pin is the honest model, but
-then check `max |disp|` in the summary: a part held only by one-way contact can tip (LimbClamp, 12-06: 44.8 mm).
-A finished solve by its key, without re-solving: `fe.load("df934c7a4909dbdc")` (a `py` geometry's key includes its
-module's source, so editing that file re-solves).
+then check `max |disp|` and `r.reaction_audit`: use single-node kinematic stabilizers `fe.stabilize([x, y, z], "z", body=0)`
+or `fe.stabilize_321(p1, p2, p3, body=0)` (1 boundary node per restraint, marked `stabilizer=True`) — never a multi-mm
+`fe.ball` clamp that shorts 20–50 % of the load to ground (`fe.solve` warns loudly if total reaction deviates from
+applied load by `> 2 %` or any stabilizer/auxiliary restraint carries `> 2 %` of applied load).
+A finished solve by its key, without re-solving: `fe.load("df934c7a4909dbdc")` (`fe.case_key(case)` returns the key,
+`fe.is_cached(case)` checks the cache; pass `"cache_tag": "geo_v1"` in `{"py": "mod:fn", "cache_tag": "geo_v1"}` so
+editing post-processing code in the same script never invalidates finished Winder solves).
 
 **2. CLI, the same:** `python -m tools.fe solve case.json` (or `module:function` returning the case);
 `--where local`, `--background`, `--no-cache`. Errors are one line on stderr, exit 2.
@@ -49,29 +57,63 @@ CLI: `python -m tools.fe map case.json --part NODE --load-case NAME --load "TEXT
 **5. Repeatable manifest export (`export-all`):**
 Register studies in `data/fe_fields/manifest.json` (`format: "px2.fe_manifest"`, `entries: [{part, mirror_parts, fe_key, body, load_case, case_group, load, allowable_MPa, allowable_name, source, scaling, not_converged}]`) and run:
 `python -m tools.fe export-all [--mesh-set NAME] [--manifest PATH] [--force]`
+**A new study goes in its own file, `data/fe_fields/manifest.d/<TASK-ID>.json`** (`{"entries": [...]}`, same entry format), never in `manifest.json`: several FE tasks run at once and would otherwise all edit one file and collide at merge (Run 3). `export-all` reads `manifest.json` and then every `manifest.d/*.json` in name order, and refuses a `(part, load_case)` registered twice: to replace an older study, remove its entry from the file that holds it in the same commit.
 Maps every registered study (and any `mirror_parts` mirrored across `y = 0`) from `C:\PX2work\fe_cache\<key>` onto the active twin mesh set without invoking `fe.solve()`. Incremental and idempotent: skips fields whose `version == "1.1"`, `glb_sha256`, `fe_key`, allowable, and `scaling` already match.
 
 ### Field format `px2.fe_field` v1.1 (backward-compatible with v1.0)
 Additive fields on top of v1.0 (`part`, `mesh_set`, `glb_sha256`, `n_vertices`, `allowable_MPa`, `scales_linearly`, `governing_peak`, `part_max`, `check`, `label: "simulated"`):
 - `case_group`: `"latched" | "shot_peak" | "dry_fire"` so the viewer auto-selects the case for the active twin phase.
 - `allowable_name`: e.g. `"7075-T6 Sy 455 MPa (MID-BR D1)"`.
-- `not_converged`: list of singular/mesh-divergent regions `[{"where": ..., "at_B": [x,y,z], "radius_mm": r, "vertices": [i,...], "values_MPa": [...], "note": ...}]`; if `vertices` is omitted, `map_to_twin` fills vertex indices within `radius_mm` of `at_B`. The viewer marks these vertices in magenta (`#ff00ff`) and never colours them as a stress value.
+- `not_converged`: list of singular/mesh-divergent regions `[{"where": ..., "at_B": [x,y,z], "radius_mm": r, "vertices": [i,...], "values_MPa": [...], "note": ...}]`; if `vertices` is omitted (or `mirror_y=True`), `map_to_twin` / `fe.mask_not_converged` resolves vertex indices within `radius_mm` of `at_B` (mirroring `y -> -y` automatically). Masked vertices are excluded from `governing_peak` and `check` (strict `peak_within_one_element`, zero fallback hacks); if `result["peak_at"]` sat inside a `not_converged` region, `map_to_twin` recomputes the unmasked FE governing peak on that body. You may also pass `not_converged=[...]` directly in `case` to `fe.solve()` so two-density refinement targets the real governing fillet instead of a sharp CAD singularity. The viewer marks these vertices in magenta (`#ff00ff`) and never colours them as a stress value.
 - `scaling`:
   - `{"mode": "linear", "channel": "<load key>", "ref_load_N": float, "ref_source": str, "ratio_check": {"other_channel": str, "ref_ratio": float, "tol": float} | null, "valid_u_max": float, "note": str}`
   - `{"mode": "superposition", "basis": [{"channel": str, "ref_load_N": float, "fe_key": str, "tensor_f16": str}], ...}`
   - `{"mode": "none", "note": "nonlinear contact/plastic — baked at ref load"}` (enforced automatically whenever `result["linear"]` is false).
 - Staleness: if `glb_sha256` does not match the active `px2.glb`, the API marks `stale: true` and the viewer refuses to paint it onto the mesh.
 
+### Live scale transport (`fe_scales`) and field file caching (`?k=`) (FE-LIVE)
+- **Where `fe_scales` travels:** `POST /api/twin/timeline` accepts `fe: bool = False` (sent `true` by the 3D viewer's `loadTwinTimeline`). When `fe` is `true`, the server evaluates `compact_scales(compute_fe_scales(parsed, build=build))` once per `(request_key, fields_signature)` from the same parsed answer as `effort`, caches it in memory (dropping it whenever `fields_signature` changes on `.json` add/remove/rewrite or mesh-set change, cached for 1 s), and splices it into the shot answer as `"fe_scales"`. On memory/disk cache hits with `Accept-Encoding: gzip`, `TwinService.timeline_gz` serves pre-compressed gzip level-6 bytes (`self._gz`) directly without re-compressing.
+- **Format (`px2.fe_scales` v1.0):** lossless column-oriented transpose of `compute_fe_scales` (`POST /api/fe_fields/scale` also returns this form when `compact: true`):
+  - `{"format": "px2.fe_scales", "version": "1.0", "mesh_set": ..., "glb_sha256": ..., "n_samples": int, "fields": {<fid>: {"peak": {...}, "samples_t": {"n": int, "keys": [...], "const": {...}, "cols": {...}, "dict": {...}}}}}`.
+  - Constant columns go in `"const"`, string columns are dictionary-indexed into `"dict"` + `"cols"`, and absent keys use the `"\u0000missing"` sentinel so `None` vs missing key and key order survive round-tripping through `expandScales` / `expand_scales`.
+  - If an older server omits `fe_scales`, `FEStressView.loadScales(req, block)` falls back to `POST /api/fe_fields/scale`.
+- **Immutable field file URLs (`?k=`):** `discover_fe_fields` (`GET /api/fe_fields`) appends `?k=<size_hex>-<mtime_ns_hex>` (file size and `mtime_ns` in hex) to each listed `meta`, `vm`, and `u` URL under `/api/fe_fields/{path}`. When `?k=` is present, `GET /api/fe_fields/{path}` responds with `Cache-Control: public, max-age=31536000, immutable`; requests without `k` omit `Cache-Control`. Rewritten files automatically receive a new `?k=` URL.
+
+### Display mesh format `px2.fe_dmesh` v1.0 (FE-DMESH, additive)
+`map_to_twin` and `export-all` also extract the FE body's outer boundary surface (`fe_surface(tets, full)` in `tools/fe/twin.py`) at two detail levels (`full`: 4 flat triangles per C3D10 face; `lite`: 1 corner triangle per face) with deterministic node numbering (corner nodes `0..n_lite-1` in rising FE node order, then mid-side nodes `n_lite..n_full-1`) and outward triangle winding (`signed_volume > 0`).
+- **Content-addressed mesh files (shared across load cases of the same FE mesh):** `key` = first 12 hex digits of SHA-256 of `pos.f32` bytes + `full` triangle bytes; skipped if already on disk with matching `glb_sha256`:
+  - `dmesh_<key>.json` (`format: "px2.fe_dmesh"`, `version: "1.0"`, `key`, `part`, `mesh_set`, `glb_sha256`, `mirror_y`, `n_lite`, `n_full`, `n_tri_lite`, `n_tri_full`, `index_dtype_lite`, `index_dtype_full`, `files`, `check`).
+  - `dmesh_<key>.pos.f32`: float32 `[x, y, z]` positions in frame B (mirrored in `y` for `mirror_parts`).
+  - `dmesh_<key>.lite.<u16|u32>` and `dmesh_<key>.full.<u16|u32>`: triangle indices (`.u32` when vertex count `> 65535`).
+- **Per-case exact FE node value files (no interpolation):** `<case>.dmesh.vm.f16`, `<case>.dmesh.u.f16`, and (for superposition) `<case>_basis_<i>.dmesh.stress.f16`; additive keys in `<case>.json`: `"display_mesh"`, `"files": {"dmesh_vm", "dmesh_u", ...}`, and `"dmesh_not_converged"`.
+- **`lite` prefix downloads:** because corner nodes come first, the viewer fetches only the first `n_lite` entries of `.pos.f32` and `.dmesh.u.f16` via HTTP `Range` (`206 Partial Content`) when `isSmallScreen()` or `isSoftwareRenderer()` (overridable via `?fedetail=lite|full`).
+- **Three export self-checks (fail loudly with `FEError`):**
+  1. Surface closed: every undirected edge in both `full` and `lite` is shared by exactly 2 triangles (`open_edges == 0`).
+  2. Area match: both `full` and `lite` surface areas lie within `0.5 %` of the twin part's GLB area.
+  3. Surface proximity: every corner vertex lies within `0.1 mm` of the twin part's surface, and every mid-side vertex lies within `1e-3 mm` of its straight C3D10 corner-edge midpoint (or within `0.1 mm` of the twin surface if displaced).
+
 ## Defaults, settings and what to report
 - Mesh: h = diagonal/25 unless given; `refine=[{"at", "r", "h"}]` local sizes; `fields=["gmsh MathEval expr"]`.
   **Two-density check built in** (`converge=True`): after the first solve it refines a ball at the peak (h/4 there,
-  then half again) and reports the change; over 5 % = "NOT converged" (a sharp corner is singular: report the
-  converged value one element away, or model the real radius). `h_peak=` sets the finest size.
-- The peak is read away from clamped faces (one element) and inside `peak_in`. Allowable: `allowable=` or the material's Sy.
+  then half again) and reports the change; over 5 % = "NOT converged" (a sharp corner is singular: register it in
+  `not_converged`, never quote it as a finite stress). `h_peak=` sets the finest size (must be strictly smaller than any
+  covering `refine`/`fields` lock: `fe.solve` verifies local tet/node growth and edge-length reduction near `peak_at`
+  and flags fake unrefined `< 5 %` checks as `NOT converged`). When comparing two separate `converge=False` runs across
+  multiple spots, call `fe.check_convergence(r_coarse, r_fine, at=spot_B, tol_pct=5.0)` — it rejects identical keys or
+  unrefined local meshes with `FEError`.
+- The peak is read away from clamped faces (one element) and inside `peak_in`. Whenever `peak_in` is used, `fe.solve`
+  also computes and prints `r.unmasked_peak` on the same body (`vm`, `at`, `dist_to_clamp_mm`, `dist_to_contact_mm`) and
+  emits a loud `WARNING` if an unmasked interior peak outside `peak_in` exceeds the `peak_in` value. Allowable:
+  `allowable=` or the material's Sy.
 - Contact: slave = the convex/finer side; penalty k = 20 × E (printed penetration should be ≪ the contact width); limit
   contact surfaces to where they can touch (whole-part contact surfaces cost 10× in time). Nonlinear cases are flagged
   "NOT linear": re-run per load, never scale.
-- Report: peak, where, u and margin, the convergence line, the supports and loads you assumed, `simulated`.
+- Multi-part / multi-load scripts (5+ solves, 90 min session cap, ≤ 2.8 GB MSI RAM): run Winder solves sequentially
+  (Winder already uses 6 OpenMP threads per CalculiX job) wrapped in `fe.checkpoint_solve("docs/fe/<study>/ckpt.json",
+  slot_name, case, post_fn=extract_spots)`. Each finished solve writes its `fe_key` and spot numbers atomically and
+  frees arrays (`gc.collect()`), so reruns or post-processing edits resume in milliseconds without re-meshing.
+- Report: peak, where, u and margin, the convergence line, `r.reaction_audit` equilibrium & stabilizer shares, the
+  supports and loads you assumed, `simulated`.
 - Meshing failures it catches (one line, then a retry): a body left without elements, a flat element ("near (x, y, z)": a
   sliver facet of a cut twin part; add `refine=[{"at": that point, "r": 3, "h": 0.3}]`).
 - Memory: meshing stops itself past 2.8 GB (`PX2_FE_MEM_GB`); ccx memory is printed. Cache: `C:\PX2work\fe_cache\<key>`.

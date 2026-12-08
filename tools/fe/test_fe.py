@@ -155,9 +155,29 @@ def test_c3d10_interpolation_is_exact_for_quadratics():
     assert np.allclose(v, f(X), atol=1e-9) and d.max() < 1e-9
 
 
+def test_c3d10_interpolation_curved_tet():
+    rng = np.random.default_rng(7)
+    P = np.array([[0, 0, 0], [2, 0, 0], [0, 2, 0], [0.2, 0.2, 1.5]], float)
+    edges = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
+    mids = np.array([(P[a] + P[b]) / 2 for a, b in edges])
+    # Bow edge 1-2 (index 1 -> mid node 5) outward onto a circular arc outside the straight chord
+    mids[1] += np.array([0.25, 0.25, 0.0])
+    nodes = np.vstack([P, mids])
+    tets = np.arange(10)[None, :]
+    vals = np.array([10.0, 20.0, 30.0, 40.0, 15.0, 65.0, 20.0, 25.0, 30.0, 35.0])
+    # 1) Query at the curved mid-edge node itself (outside the straight chord) + interior curved points
+    L_q = np.vstack([twin._REF_L10, rng.dirichlet(np.ones(4), 25)])
+    N_q = twin._shape10(L_q)
+    X_q = N_q @ nodes
+    expected = N_q @ vals
+    got, dist = twin.interpolate(nodes, tets, vals, X_q)
+    assert dist.max() < 1e-8
+    assert np.allclose(got, expected, atol=1e-7)
+
+
 def test_fe_field_demo_export():
     d = REPO / "data" / "fe_fields"
-    metas = sorted(d.glob("*/*.json"))
+    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_")]
     assert metas, "no demo field exported"
     for mp in metas:
         m = json.loads(mp.read_text(encoding="utf-8"))
@@ -168,11 +188,12 @@ def test_fe_field_demo_export():
         assert len(vm) == len(u) == m["n_vertices"] == len(twin.part_mesh(m["part"], m["mesh_set"], merged=False).vertices)
         assert abs(float(vm.max()) / m["part_max"]["vm_MPa"] - 1) < 2e-3
         c = m["check"]
-        if c["nearest_vertex_to_fe_peak_mm"] <= 0.25 or "MidPlateV2" in m["part"]:
-            assert c["peak_within_one_element"] and c["peak_value_within_5pct"]
-        else:
-            assert c["median_vertex_to_fe_mm"] <= 0.25 and abs(c["peak_value_diff_pct"]) <= 35.0
         assert c["n_matching_points"] >= 20 and c["max_rel_diff_pct"] <= 5.0
+        if c.get("cad_glb_mismatch"):
+            assert c.get("cad_glb_mismatch_note")
+            assert c["median_vertex_to_fe_mm"] <= 0.25 and c.get("n_surface_points", 0) >= 500
+        else:
+            assert c["peak_within_one_element"] and c["peak_value_within_5pct"]
 
 
 def test_cylindrical_hold_lame():
@@ -270,3 +291,452 @@ def test_winder_runner_error_and_direct_flag(tmp_path, monkeypatch):
     finally:
         stop.set()
         th.join(timeout=2)
+
+
+# ------------------------------------------------------------------ Carbon Pass #1 toolkit upgrades
+def _structured_c3d10_mesh(nx: int, ny: int, nz: int, map_fn):
+    """Build a conforming positive-volume C3D10 Mesh on [0..nx] x [0..ny] x [0..nz] mapped by map_fn(u, v, w) -> (N, 3)."""
+    from tools.fe import mesh as mesh_mod
+
+    corners_ijk = np.array(
+        [[i, j, k] for i in range(nx + 1) for j in range(ny + 1) for k in range(nz + 1)],
+        dtype=float,
+    )
+
+    def cid(i, j, k):
+        return (i * (ny + 1) + j) * (nz + 1) + k
+
+    kuhn = [
+        ((0, 0, 0), (1, 0, 0), (1, 1, 0), (1, 1, 1)),
+        ((0, 0, 0), (1, 1, 0), (0, 1, 0), (1, 1, 1)),
+        ((0, 0, 0), (0, 1, 0), (0, 1, 1), (1, 1, 1)),
+        ((0, 0, 0), (0, 1, 1), (0, 0, 1), (1, 1, 1)),
+        ((0, 0, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1)),
+        ((0, 0, 0), (1, 0, 1), (1, 0, 0), (1, 1, 1)),
+    ]
+    tet4 = []
+    for i in range(nx):
+        for j in range(ny):
+            for k in range(nz):
+                for a, b, c, d in kuhn:
+                    tet4.append([
+                        cid(i + a[0], j + a[1], k + a[2]),
+                        cid(i + b[0], j + b[1], k + b[2]),
+                        cid(i + c[0], j + c[1], k + c[2]),
+                        cid(i + d[0], j + d[1], k + d[2]),
+                    ])
+    tet4 = np.asarray(tet4, dtype=np.int32)
+    edges = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
+    edge_map: dict[tuple[int, int], int] = {}
+    mid_ijk: list[np.ndarray] = []
+    n_c = len(corners_ijk)
+    mids = np.zeros((len(tet4), 6), dtype=np.int32)
+    for ti, row in enumerate(tet4):
+        for ei, (ea, eb) in enumerate(edges):
+            na, nb = int(row[ea]), int(row[eb])
+            key = (na, nb) if na < nb else (nb, na)
+            mid_id = edge_map.get(key)
+            if mid_id is None:
+                mid_id = n_c + len(mid_ijk)
+                edge_map[key] = mid_id
+                mid_ijk.append(0.5 * (corners_ijk[na] + corners_ijk[nb]))
+            mids[ti, ei] = mid_id
+    all_ijk = np.vstack([corners_ijk, np.asarray(mid_ijk, dtype=float)])
+    nodes = map_fn(all_ijk[:, 0], all_ijk[:, 1], all_ijk[:, 2])
+    tets = np.hstack([tet4, mids]).astype(np.int32)
+    body = np.zeros(len(tets), dtype=np.int32)
+    return mesh_mod.finish(nodes, tets, body)
+
+
+def test_reaction_audit_and_single_node_stabilizers():
+    from tools.fe import mesh as mesh_mod
+
+    # 1. Legacy cache-key preservation when new optional arguments are omitted
+    fx_plain = fe.fix(fe.plane("x", 0))
+    assert fx_plain == {"on": {"plane": ["x", 0.0]}, "dofs": "xyz", "value": 0.0}
+
+    # 2. Clean load path (< 2% stabilizer, < 2% equilibrium residual) -> zero warnings
+    applied = [-682.5, -720.6, 0.0]
+    audit_ok, warns_ok = fe.build_reaction_audit(
+        applied,
+        {"FIX0": [682.3, 720.6, 0.0], "FIX1": [0.2, 0.0, 0.0]},
+        fix_meta=[
+            {"id": "FIX0", "index": 0, "dofs": "x", "n_nodes": 84, "stabilizer": None, "label": "pin", "value": 0.0, "is_aux_shape": False},
+            {"id": "FIX1", "index": 1, "dofs": "x", "n_nodes": 1, "stabilizer": True, "label": "anti_spin", "value": 0.0, "is_aux_shape": True},
+        ],
+        applied_effort=float(np.linalg.norm(applied)),
+    )
+    assert audit_ok["equilibrium_ok"] is True
+    assert audit_ok["equilibrium_error_pct"] < 0.05
+    assert audit_ok["leaking_stabilizers"] == []
+    assert warns_ok == []
+    assert audit_ok["per_fix"]["FIX0"]["pct_of_applied"] > 99.9
+    assert audit_ok["per_fix"]["FIX1"]["pct_of_applied"] < 0.1
+
+    # 3. FE-BOW failure modes: explicit stabilizer=True AND unmarked 96-node ball secondary restraint draining > 2%
+    audit_leak, warns_leak = fe.build_reaction_audit(
+        applied,
+        {"FIX0": [431.0, 335.3, 0.0], "FIX1": [0.0, 385.3, 0.0], "FIX2": [251.5, 0.0, 0.0]},
+        fix_meta=[
+            {"id": "FIX0", "index": 0, "dofs": "xyz", "n_nodes": 120, "stabilizer": None, "label": "axle_pin", "value": 0.0, "is_aux_shape": False},
+            {"id": "FIX1", "index": 1, "dofs": "xyz", "n_nodes": 45, "stabilizer": True, "label": "limb_seat", "value": 0.0, "is_aux_shape": False},
+            {"id": "FIX2", "index": 2, "dofs": "xyz", "n_nodes": 96, "stabilizer": None, "label": None, "value": 0.0, "is_aux_shape": True},
+        ],
+        applied_effort=float(np.linalg.norm(applied)),
+    )
+    assert audit_leak["equilibrium_ok"] is True
+    assert audit_leak["leaking_stabilizers"] == ["FIX1", "FIX2"]
+    assert len(warns_leak) == 2 and all("stabilizer reaction leakage" in w for w in warns_leak)
+
+    # 4. Equilibrium deviation > 2% (e.g. load shorted onto fixed DOFs)
+    audit_eq, warns_eq = fe.build_reaction_audit(
+        [0.0, 0.0, -1000.0], {"FIX0": [0.0, 0.0, 720.0]}, applied_effort=1000.0,
+    )
+    assert audit_eq["equilibrium_ok"] is False and audit_eq["equilibrium_error_pct"] == pytest.approx(28.0)
+    assert any("equilibrium deviation" in w for w in warns_eq)
+
+    # 5. Single-node fe.point / fe.stabilize / fe.stabilize_321 select exactly 1 boundary node each
+    with pytest.raises(FEError) as exc:
+        fe.stabilize_321([0, 0, 0], [5, 0, 0], [10, 0, 0])
+    assert "non-collinear" in str(exc.value) and "\n" not in str(exc.value)
+
+    m = _structured_c3d10_mesh(3, 2, 2, lambda u, v, w: np.c_[u * 4.0, v * 3.0, w * 2.0])
+    s321 = fe.stabilize_321([0.1, 0.1, 0.0], [11.9, 0.1, 0.0], [0.1, 5.9, 0.0], body=0, label_prefix="clamp")
+    assert [fx["dofs"] for fx in s321] == ["xyz", "yz", "z"]
+    for idx, fx in enumerate(s321):
+        assert fx["stabilizer"] is True
+        nids = mesh_mod.fix_nodes_or_fail(m, fx["on"], f"fix {idx}")
+        assert len(nids) == 1
+
+
+def test_asymmetric_partial_arc_bearing_and_force_resultant(tmp_path):
+    # Asymmetric R6 partial cylindrical pocket: theta in [-10 deg, +55 deg], r in [6.0, 9.0] mm, y in [0.0, 6.6] mm
+    th0, th1 = np.radians(-10.0), np.radians(55.0)
+
+    def arc_map(u, v, w):
+        r = 6.0 + (u / 2.0) * 3.0
+        th = th0 + (v / 14.0) * (th1 - th0)
+        y = (w / 3.0) * 6.6
+        return np.c_[r * np.cos(th), y, -r * np.sin(th)]
+
+    m = _structured_c3d10_mesh(2, 14, 3, arc_map)
+    inner_arc = fe.cyl([0.0, 0.0, 0.0], [0.0, 1.0, 0.0], 6.0, tol=1e-3)
+    outer_arc = fe.cyl([0.0, 0.0, 0.0], [0.0, 1.0, 0.0], 9.0, tol=1e-3)
+
+    # FE-TRIG asymmetric release-block bearing vector at +15.87 deg (inside [-10, +55] deg cone)
+    F_req = [366.5, 0.0, -104.2]
+    case = fe.case.normalise(dict(
+        name="trig_arc_bearing",
+        geometry={"box": [0, 0, 0, 1, 1, 1]},
+        material="steel",
+        fix=[fe.fix(outer_arc)],
+        loads=[fe.bearing(inner_arc, F_req)],
+        converge=False,
+    ))
+    inp = tmp_path / "trig_arc_bearing.inp"
+    info = ccx.write_inp(inp, m, case)
+
+    F_act = np.asarray(info["applied"], dtype=float)
+    F_target = np.asarray(F_req, dtype=float)
+    mag_err = abs(np.linalg.norm(F_act) - np.linalg.norm(F_target)) / np.linalg.norm(F_target)
+    cos_a = np.clip(np.dot(F_act, F_target) / (np.linalg.norm(F_act) * np.linalg.norm(F_target)), -1.0, 1.0)
+    ang_deg = float(np.degrees(np.arccos(cos_a)))
+    assert mag_err < 1e-4                              # << 1% limit
+    assert ang_deg < 1e-3                              # << 1 deg limit
+
+    # Cross-check actual *CLOAD lines written into the .inp file
+    cload_sum = np.zeros(3, dtype=float)
+    in_cload = False
+    for ln in inp.read_text(encoding="ascii").splitlines():
+        if ln.startswith("*"):
+            in_cload = ln.upper().startswith("*CLOAD")
+            continue
+        if in_cload and ln.strip():
+            _, dof_s, val_s = ln.split(",")
+            cload_sum[int(dof_s) - 1] += float(val_s)
+    assert np.allclose(cload_sum, F_target, rtol=1e-5, atol=1e-4)
+
+    # Impossible bearing directions (outside [-10, +55] deg compressive cone, or axial shear along cylinder axis y)
+    for bad_F in ([80.0, 0.0, -370.0], [366.5, 95.0, -104.2]):
+        bad_case = fe.case.normalise(dict(
+            name="trig_arc_bad",
+            geometry={"box": [0, 0, 0, 1, 1, 1]},
+            material="steel",
+            fix=[fe.fix(outer_arc)],
+            loads=[fe.bearing(inner_arc, bad_F)],
+            converge=False,
+        ))
+        with pytest.raises(FEError) as exc:
+            ccx.write_inp(tmp_path / "bad.inp", m, bad_case)
+        assert "deviates from requested" in str(exc.value) and "\n" not in str(exc.value)
+
+    # fe.force on the same asymmetric partial arc integrates to exact 3D vector (including axial component)
+    F_force = [125.0, -60.0, -85.0]
+    f_case = fe.case.normalise(dict(
+        name="trig_arc_force",
+        geometry={"box": [0, 0, 0, 1, 1, 1]},
+        material="steel",
+        fix=[fe.fix(outer_arc)],
+        loads=[fe.force(inner_arc, F_force)],
+        converge=False,
+    ))
+    f_info = ccx.write_inp(tmp_path / "force.inp", m, f_case)
+    assert np.allclose(f_info["applied"], F_force, rtol=1e-6, atol=1e-6)
+
+
+def test_peak_in_blind_spot_and_fake_convergence_guards(tmp_path):
+    from tools.fe import api as fe_api
+
+    # (a) sub_sear.py |y| <= 3.5 selector blind-spot guard: 672.3 MPa at y = -3.6 vs 295.6 MPa inside peak_in
+    m_c = _structured_c3d10_mesh(4, 4, 2, lambda u, v, w: np.c_[u * 5.0, (v - 2.0) * 2.0, w * 2.0])
+    vm = np.full(len(m_c.nodes), 150.0, dtype=float)
+    inside_idx = int(np.argmin(np.linalg.norm(m_c.nodes - np.array([10.0, 0.0, 2.0]), axis=1)))
+    cheek_idx = int(np.argmin(np.linalg.norm(m_c.nodes - np.array([10.0, -4.0, 2.0]), axis=1)))
+    vm[inside_idx] = 295.6
+    vm[cheek_idx] = 672.3
+
+    c = fe.case.normalise(dict(
+        name="sear_blindspot",
+        geometry={"box": [0, -4, 0, 20, 8, 4]},
+        material={"name": "4140", "E": 210000.0, "nu": 0.3, "Sy": 655.0},
+        fix=[fe.fix(fe.plane("x", 0.0))],
+        loads=[fe.force(fe.plane("x", 20.0), [0.0, 0.0, -300.0])],
+        peak_in=fe.box([3.0, -3.5, -1.0], [17.0, 3.5, 5.0]),
+        clamp_skip=1.0,
+    ))
+    pk = fe_api._peak(c, {"mesh": m_c, "vm": vm}, h0=1.0)
+    assert pk["vm"] == pytest.approx(295.6)
+    up = pk["unmasked_peak"]
+    assert up is not None
+    assert up["vm"] == pytest.approx(672.3)
+    assert up["at"] == pytest.approx([10.0, -4.0, 2.0])
+    assert up["in_peak_in"] is False and up["exceeds_peak_in"] is True
+    assert up["dist_to_clamp_mm"] == pytest.approx(10.0)
+    assert up["dist_to_contact_mm"] is None
+
+    # When peak_in genuinely contains the body's peak, exceeds_peak_in is False
+    vm2 = vm.copy()
+    vm2[cheek_idx] = 210.0
+    pk2 = fe_api._peak(c, {"mesh": m_c, "vm": vm2}, h0=1.0)
+    assert pk2["unmasked_peak"]["in_peak_in"] is True and pk2["unmasked_peak"]["exceeds_peak_in"] is False
+
+    # (b) Fake-convergence guard in check_convergence: reject identical key and unrefined identical h_lock meshes
+    def _save_result(sub: str, key: str, mesh_obj, peak_vm: float, h_pk: float) -> fe.Result:
+        d = tmp_path / sub
+        d.mkdir(parents=True, exist_ok=True)
+        vm_arr = np.full(len(mesh_obj.nodes), peak_vm, dtype=np.float32)
+        np.savez_compressed(
+            d / "fields.npz",
+            nodes=mesh_obj.nodes,
+            tets=mesh_obj.tets,
+            body=mesh_obj.body.astype(np.int8),
+            disp=np.zeros_like(mesh_obj.nodes, dtype=np.float32),
+            stress=np.zeros((len(mesh_obj.nodes), 6), dtype=np.float32),
+            vm=vm_arr,
+        )
+        return fe.Result(
+            status="ok", name=sub, key=key, where="local", dir=str(d),
+            peak_vm=peak_vm, peak_at=[10.0, 0.0, 2.0], peak_body=0, h_at_peak=h_pk,
+        )
+
+    r_a = _save_result("coarse", "1111111111111111", m_c, 400.0, 4.5)
+    r_same_key = _save_result("dup", "1111111111111111", m_c, 399.1, 4.5)
+    r_unrefined = _save_result("locked", "2222222222222222", m_c, 399.08, 4.5)  # -0.23% on identical mesh!
+
+    with pytest.raises(FEError, match="same cache key") as e1:
+        fe.check_convergence(r_a, r_same_key)
+    assert "\n" not in str(e1.value)
+
+    with pytest.raises(FEError, match="did not refine locally") as e2:
+        fe.check_convergence(r_a, r_unrefined, radius_mm=6.0)
+    assert "\n" not in str(e2.value)
+
+    m_f = _structured_c3d10_mesh(8, 8, 4, lambda u, v, w: np.c_[u * 2.5, (v - 4.0) * 1.0, w * 1.0])
+    r_refined = _save_result("fine", "3333333333333333", m_f, 404.8, 2.25)
+    chk = fe.check_convergence(r_a, r_refined, radius_mm=6.0)
+    assert chk["refinement_verified"] is True and chk["converged"] is True
+    assert chk["fine_local"]["n_tets"] > chk["coarse_local"]["n_tets"]
+    assert chk["fine_local"]["edge_in_ball_mm"] < 0.7 * chk["coarse_local"]["edge_in_ball_mm"]
+
+
+def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
+    # 1. Pure vertex-array mask_not_converged validation (explicit indices, frame-B ball, mirror_y)
+    X_syn = np.array([[0.0, 5.0, 0.0], [0.2, 5.1, 0.0], [10.0, -5.0, 0.0], [20.0, 0.0, 0.0]])
+    nc_res, mask = fe.mask_not_converged(
+        X_syn, [{"where": "corner", "at_B": [0.0, 5.0, 0.0], "radius_mm": 0.5}], mirror_y=False, part="Test#1",
+    )
+    assert nc_res[0]["vertices"] == [0, 1] and mask.tolist() == [True, True, False, False]
+
+    nc_mir, mask_mir = fe.mask_not_converged(
+        X_syn, [{"where": "corner", "at_B": [10.0, 5.0, 0.0], "radius_mm": 0.5}], mirror_y=True, part="MirrorTest#1",
+    )
+    assert nc_mir[0]["at_B"] == [10.0, -5.0, 0.0] and nc_mir[0]["vertices"] == [2] and mask_mir.tolist() == [False, False, True, False]
+
+    with pytest.raises(FEError, match="requires"):
+        fe.mask_not_converged(X_syn, [{"where": "bad", "vertices": [0]}], mirror_y=True, part="MirrorTest#1")
+
+    with pytest.raises(FEError, match="no vertex"):
+        fe.mask_not_converged(X_syn, [{"where": "off_part", "at_B": [999.0, 0.0, 0.0], "radius_mm": 1.0}], part="Test#1")
+
+    # 2. Full map_to_twin + export_all not_converged masking on the cached MidPlateV2 study (zero 4 mm fallback hacks)
+    if not fe.is_cached("a1c13faeb28921f8"):
+        pytest.skip("demo MidPlateV2 solve not in fe_cache")
+    r0 = fe.load("a1c13faeb28921f8")
+    f0 = r0.fields()
+    X_part = np.asarray(twin.part_mesh("SliderBody_MidPlateV2#1", merged=False).vertices, dtype=float)
+    p_true = np.asarray(r0["peak_at"], dtype=float)
+
+    # (a) Singular corner far (> 25 mm) from true peak where result["peak_at"] itself landed on the sharp corner
+    d_far = np.linalg.norm(X_part - p_true, axis=1)
+    i_far = int(np.nonzero(d_far > 25.0)[0][0])
+    pt_far = X_part[i_far]
+    fe_near_far = np.linalg.norm(f0["nodes"] - pt_far, axis=1) <= 0.8
+    assert fe_near_far.any()
+    n_sing = int(np.argmin(np.linalg.norm(f0["nodes"] - pt_far, axis=1)))
+
+    study1 = tmp_path / "nc_study1"
+    study1.mkdir()
+    lg0 = Path(r0["dir"]) / "log.txt"
+    if lg0.is_file():
+        (study1 / "log.txt").write_bytes(lg0.read_bytes())
+    vm1 = f0["vm"].copy()
+    vm1[fe_near_far] = 950.0
+    np.savez_compressed(
+        study1 / "fields.npz", nodes=f0["nodes"], tets=f0["tets"], body=f0["body"],
+        disp=f0["disp"], stress=f0["stress"], vm=vm1,
+    )
+    r_sing1 = fe.Result(dict(r0, dir=str(study1), peak_vm=950.0, peak_at=f0["nodes"][n_sing].tolist()))
+    meta1 = fe.map_to_twin(
+        r_sing1, "SliderBody_MidPlateV2#1", load_case="nc_at_peak", load="test",
+        allowable=455.0, out_dir=tmp_path / "out1", quiet=True,
+        not_converged=[{"where": "sharp corner", "at_B": pt_far.tolist(), "radius_mm": 1.6,
+                        "values_MPa": [420.0, 650.0, 950.0], "note": "singular"}],
+    )
+    assert len(meta1["not_converged"][0]["vertices"]) >= 1
+    assert meta1["part_max"]["vm_MPa"] > 900.0
+    assert meta1["governing_peak"]["fe_vm_MPa"] == pytest.approx(float(r0["peak_vm"]), rel=1e-3)
+    assert meta1["check"]["peak_within_one_element"] is True
+    assert meta1["check"]["peak_gap_mm"] <= meta1["check"]["element_size_at_peak_mm"]
+    assert meta1["check"]["peak_value_within_5pct"] is True
+
+    # (b) Singular vertex inside the 3 mm local search window around a converged peak_at
+    min_sep = max(float(r0["h_at_peak"]) * 1.05, 0.9)
+    cand_near = np.nonzero((d_far > min_sep) & (d_far < 2.95))[0]
+    assert len(cand_near) > 0
+    i_adj = int(cand_near[int(np.argmax(d_far[cand_near]))])
+    pt_adj = X_part[i_adj]
+    rad_adj = round(min(0.8, 0.45 * float(d_far[i_adj])), 3)
+    n_adj = int(np.argmin(np.linalg.norm(f0["nodes"] - pt_adj, axis=1)))
+    study2 = tmp_path / "nc_study2"
+    study2.mkdir()
+    vm2 = f0["vm"].copy()
+    vm2[np.linalg.norm(f0["nodes"] - f0["nodes"][n_adj], axis=1) <= 0.5 * rad_adj] = float(r0["peak_vm"]) * 2.5
+    np.savez_compressed(
+        study2 / "fields.npz", nodes=f0["nodes"], tets=f0["tets"], body=f0["body"],
+        disp=f0["disp"], stress=f0["stress"], vm=vm2,
+    )
+    r_sing2 = fe.Result(dict(r0, dir=str(study2)))
+    meta2 = fe.map_to_twin(
+        r_sing2, "SliderBody_MidPlateV2#1", load_case="nc_nearby", load="test",
+        allowable=455.0, out_dir=tmp_path / "out2", quiet=True,
+        not_converged=[{"where": "adjacent notch", "at_B": pt_adj.tolist(), "radius_mm": rad_adj, "note": "singular"}],
+    )
+    assert meta2["check"]["peak_within_one_element"] is True
+    assert meta2["check"]["peak_value_within_5pct"] is True
+
+    # (c) export_all detects manifest not_converged edits without --force
+    man_path = tmp_path / "manifest.json"
+    entry = {
+        "part": "SliderBody_MidPlateV2#1",
+        "mirror_parts": ["MirrorSliderBody_MidPlateV2#1"],
+        "fe_key": "a1c13faeb28921f8",
+        "body": 0,
+        "load_case": "nc_manifest_case",
+        "case_group": "latched",
+        "load": "test load",
+        "allowable_MPa": 455.0,
+        "allowable_name": "7075-T6 Sy 455 MPa",
+        "source": "test",
+        "scaling": {"mode": "linear", "channel": "slot_front_N", "ref_load_N": 150.0, "valid_u_max": 1.0},
+        "not_converged": [],
+    }
+    man_path.write_text(json.dumps({"format": "px2.fe_manifest", "version": "1.0", "entries": [entry]}), encoding="utf-8", newline="\n")
+    out_root = tmp_path / "fields_out"
+    e1 = fe.export_all(manifest_path=man_path, out_root=out_root, quiet=True)
+    assert len(e1["exported"]) == 2 and len(e1["skipped"]) == 0
+    e2 = fe.export_all(manifest_path=man_path, out_root=out_root, quiet=True)
+    assert len(e2["exported"]) == 0 and len(e2["skipped"]) == 2
+
+    entry["not_converged"] = [{"where": "hole corner", "at_B": pt_far.tolist(), "radius_mm": 1.5, "note": "singular"}]
+    man_path.write_text(json.dumps({"format": "px2.fe_manifest", "version": "1.0", "entries": [entry]}), encoding="utf-8", newline="\n")
+    e3 = fe.export_all(manifest_path=man_path, out_root=out_root, quiet=True)
+    assert len(e3["exported"]) == 2 and len(e3["skipped"]) == 0
+    e4 = fe.export_all(manifest_path=man_path, out_root=out_root, quiet=True)
+    assert len(e4["exported"]) == 0 and len(e4["skipped"]) == 2
+
+
+def test_checkpoint_solve_and_cache_tag_ergonomics(tmp_path, monkeypatch):
+    from tools.fe import api as fe_api
+
+    monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path / "cache"))
+    c_a = dict(
+        name="ckpt_tag_test",
+        geometry={"py": "tools.fe.cases:kirsch_geo", "cache_tag": "geo_v1", "args": {"t": 1.0}},
+        fix=[fe.fix(fe.plane("x", 0))],
+        loads=[fe.force(fe.plane("x", 100), [100.0, 0.0, 0.0])],
+        converge=False,
+    )
+    c_b = dict(c_a, geometry={"py": "tools.fe.cases:kirsch_geo", "cache_tag": "geo_v2", "args": {"t": 1.0}})
+    key_a = fe.case_key(c_a)
+    assert key_a == fe.case_key(c_a)
+    assert key_a != fe.case_key(c_b)
+    assert fe.is_cached(c_a) is False
+
+    # Seed synthetic solved entry via monkeypatched solve, verify checkpoint_solve persists LF JSON and resumes without solving
+    def fake_solve(case_dict, where="winder", **_kw):
+        k = fe.case_key(case_dict, where=where)
+        d = tmp_path / "cache" / k
+        d.mkdir(parents=True, exist_ok=True)
+        payload = dict(
+            status="ok", name=case_dict["name"], key=k, where=where,
+            n_nodes=10, n_elements=2, h=1.0, h_at_peak=1.0,
+            peak_vm=123.4, peak_at=[1.0, 2.0, 3.0], peak_body=0, peak_material="7075-T6",
+            allowable=503.0, u=123.4 / 503.0, clamp_skip=1.0,
+            convergence="converged", converged=True, change_pct=0.8,
+            max_disp=0.05, applied=[100.0, 0.0, 0.0], reaction=[-100.0, 0.0, 0.0],
+            reactions={"FIX0": [-100.0, 0.0, 0.0]}, linear=True, n_solves=1, solve_s=0.5, total_s=0.6, mem_GB=0.1,
+        )
+        (d / "result.json").write_text(json.dumps(payload), encoding="utf-8", newline="\n")
+        return fe.Result(payload, cached=False, dir=str(d))
+
+    monkeypatch.setattr(fe_api, "solve", fake_solve)
+    ckpt_file = tmp_path / "study_ckpt.json"
+    r1 = fe.checkpoint_solve(ckpt_file, "part1_latched", c_a, post_fn=lambda r: {"spot_MPa": round(r["peak_vm"] * 0.5, 2)}, quiet=True)
+    assert r1["checkpoint_resumed"] is False
+    assert r1["checkpoint_post"] == {"spot_MPa": 61.7}
+    assert fe.is_cached(c_a) is True
+    assert b"\r" not in ckpt_file.read_bytes()
+
+    monkeypatch.setattr(fe_api, "solve", lambda *_a, **_kw: pytest.fail("checkpoint_solve must resume from cache without re-solving"))
+    r2 = fe.checkpoint_solve(ckpt_file, "part1_latched", c_a, quiet=True)
+    assert r2["checkpoint_resumed"] is True
+    assert r2["key"] == key_a and r2["checkpoint_post"] == {"spot_MPa": 61.7}
+
+
+def test_manifest_d_adds_studies_and_refuses_duplicates(tmp_path):
+    """Run 3: each FE task registers its studies in manifest.d/<TASK>.json, so parallel branches never edit one file."""
+    base = {"part": "P#1", "fe_key": "k0", "load_case": "c0"}
+    (tmp_path / "manifest.json").write_text(json.dumps({"format": "px2.fe_manifest", "entries": [base]}), encoding="utf-8")
+    d = tmp_path / "manifest.d"
+    d.mkdir()
+    (d / "B-TASK.json").write_text(json.dumps({"entries": [{"part": "Q#1", "fe_key": "k2", "load_case": "c2"}]}), encoding="utf-8")
+    (d / "A-TASK.json").write_text(json.dumps({"part": "P#1", "fe_key": "k1", "load_case": "c1"}), encoding="utf-8")
+    got = twin.manifest_entries(tmp_path / "manifest.json")
+    assert [(e["part"], e["load_case"]) for e in got] == [("P#1", "c0"), ("P#1", "c1"), ("Q#1", "c2")]
+    (d / "C-TASK.json").write_text(json.dumps({"part": "P#1", "fe_key": "k9", "load_case": "c0"}), encoding="utf-8")
+    with pytest.raises(FEError, match="registered twice"):
+        twin.manifest_entries(tmp_path / "manifest.json")
+
+
+def test_repo_manifest_loads():
+    assert twin.manifest_entries(), "data/fe_fields/manifest.json (+ manifest.d/) lists no study"

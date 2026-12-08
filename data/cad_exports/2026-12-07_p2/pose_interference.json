@@ -1,0 +1,2254 @@
+{
+ "method": "Exact 3D mesh booleans (manifold3d) on 2026-12-07_p2 STL meshes placed by CAD linkage closure",
+ "moving_groups": [
+  "carriage",
+  "closer_bushings",
+  "front_pin_sliders",
+  "lever",
+  "midarm",
+  "rear_pin_sliders"
+ ],
+ "non_manifold_meshes_skipped": [
+  "A. Riser-1/RearLimbHolder-2",
+  "A. Riser-1/RiserRight-1",
+  "A. Cam-1/LeftCam-1",
+  "MirrorA. Cam-3/MirrorLeftCam-1"
+ ],
+ "poses": {
+  "stowed": {
+   "pose": {
+    "rear_pin_B_xz": [
+     -19.1777,
+     6.0
+    ],
+    "front_pin_B_xz": [
+     1.2853,
+     -4.1127
+    ],
+    "crank_pin_B_xz": [
+     -144.1332,
+     -4.5494
+    ],
+    "crank_alpha_deg": -7.013,
+    "crank_opening_deg": 7.013,
+    "carriage_tilt_deg": -55.109,
+    "closer_rod_B_xz": [
+     -7.1105,
+     7.9264
+    ]
+   },
+   "real_cad_count": 2,
+   "real_cad": [
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "midarm",
+     "group_b": "body",
+     "volume_mm3": 25.9062,
+     "classification": "REAL_CAD_INTERFERENCE: stowed midarm vs MidPlateV2 (Gabriel DESIGN_LOCK \u00a76 PlateMidarmV2 top-edge stow relief not yet in CAD)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2_M-1",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "midarm",
+     "group_b": "body",
+     "volume_mm3": 17.1974,
+     "classification": "REAL_CAD_INTERFERENCE: stowed midarm vs MidPlateV2 (Gabriel DESIGN_LOCK \u00a76 PlateMidarmV2 top-edge stow relief not yet in CAD)"
+    }
+   ],
+   "pose_artifact_count": 0,
+   "unexpected_count": 0,
+   "unexpected": [],
+   "all_non_zero_count": 39,
+   "overlaps": [
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "midarm",
+     "group_b": "body",
+     "volume_mm3": 25.9062,
+     "classification": "REAL_CAD_INTERFERENCE: stowed midarm vs MidPlateV2 (Gabriel DESIGN_LOCK \u00a76 PlateMidarmV2 top-edge stow relief not yet in CAD)"
+    },
+    {
+     "a": "A. Arm-1/M3x25-2",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5252,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/M3x25-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5132,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2_M-1",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "midarm",
+     "group_b": "body",
+     "volume_mm3": 17.1974,
+     "classification": "REAL_CAD_INTERFERENCE: stowed midarm vs MidPlateV2 (Gabriel DESIGN_LOCK \u00a76 PlateMidarmV2 top-edge stow relief not yet in CAD)"
+    },
+    {
+     "a": "A. Arm-1/M3x8-1",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/M3x8-2",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.8618,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/M2.5x16-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 7.5664,
+     "classification": "intentional_thread_engagement (M2.5x16 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.5411,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "closer_bushings",
+     "group_b": "body",
+     "volume_mm3": 4.9185,
+     "classification": "known_Parallel14_stowed_bushing_shortcut (0.000 mm3 when aligned along slot)"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "closer_bushings",
+     "group_b": "body",
+     "volume_mm3": 4.9185,
+     "classification": "known_Parallel14_stowed_bushing_shortcut (0.000 mm3 when aligned along slot)"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-3",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "body",
+     "volume_mm3": 0.2166,
+     "classification": "slot_cap_or_STL_chordal_fit (<0.35 mm3)"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-2",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "rear_pin_sliders",
+     "group_b": "body",
+     "volume_mm3": 0.2166,
+     "classification": "slot_cap_or_STL_chordal_fit (<0.35 mm3)"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.2081,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.196,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 0.1912,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-4",
+     "b": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "body",
+     "volume_mm3": 0.1021,
+     "classification": "slot_cap_or_STL_chordal_fit (<0.35 mm3)"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-2",
+     "b": "A. Slider-1/SliderBody_OutPlateV2-1",
+     "group_a": "rear_pin_sliders",
+     "group_b": "body",
+     "volume_mm3": 0.1021,
+     "classification": "slot_cap_or_STL_chordal_fit (<0.35 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0947,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0879,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+     "group_a": "carriage",
+     "group_b": "closer_bushings",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+     "b": "A. Slider-1/3x7.5 Dowel-1",
+     "group_a": "closer_bushings",
+     "group_b": "carriage",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0639,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0624,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0594,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0591,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_OutPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0581,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0551,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-4",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0547,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0411,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-3",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0384,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0339,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-5",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0296,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-4",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0267,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-3",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0253,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-1",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0202,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Arm-1/PlateMidarmV2_M-1",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 0.0003,
+     "classification": "tessellation_surface_sliver (<0.01 mm3)"
+    }
+   ],
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 158.934,
+    "PlateMidarmV2_vs_TriggerLeft": 46.4249,
+    "PlateMidarmV2_vs_TriggerRight": 46.4202,
+    "4.3x0_vs_NutV2": 157.2919,
+    "PlateArm_vs_M4x30-6": 79.2758,
+    "SliderSpacer_vs_BoltHoldArm": 156.976,
+    "stowed_carriage_top_z_B_mm": 22.8005,
+    "closer_bushings_aligned_plus31deg_vs_MidPlateV2_mm3": [],
+    "non_manifold_min_clearance_mm": 13.0209
+   }
+  },
+  "catch": {
+   "pose": {
+    "rear_pin_B_xz": [
+     -35.21,
+     6.0
+    ],
+    "front_pin_B_xz": [
+     -15.21,
+     17.0
+    ],
+    "crank_pin_B_xz": [
+     -153.7635,
+     -34.8683
+    ],
+    "crank_alpha_deg": -28.23,
+    "crank_opening_deg": 28.23,
+    "carriage_tilt_deg": 0.0,
+    "closer_rod_B_xz": [
+     -29.8874,
+     17.0
+    ]
+   },
+   "real_cad_count": 0,
+   "real_cad": [],
+   "pose_artifact_count": 0,
+   "unexpected_count": 0,
+   "unexpected": [],
+   "all_non_zero_count": 31,
+   "overlaps": [
+    {
+     "a": "A. Arm-1/M3x25-2",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5252,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/M3x25-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5132,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/M3x8-1",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/M3x8-2",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.8618,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/M2.5x16-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 7.5664,
+     "classification": "intentional_thread_engagement (M2.5x16 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.5411,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.2081,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.196,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 0.1912,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0946,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0886,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+     "group_a": "carriage",
+     "group_b": "closer_bushings",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+     "b": "A. Slider-1/3x7.5 Dowel-1",
+     "group_a": "closer_bushings",
+     "group_b": "carriage",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0637,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0625,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0598,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0594,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_OutPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0584,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0551,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-4",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0545,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.04,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-3",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0354,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0315,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-5",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0283,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-4",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0269,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-3",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0247,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-1",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0203,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Arm-1/PlateMidarmV2_M-1",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 0.0003,
+     "classification": "tessellation_surface_sliver (<0.01 mm3)"
+    }
+   ],
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 142.9097,
+    "PlateMidarmV2_vs_TriggerLeft": 48.1379,
+    "PlateMidarmV2_vs_TriggerRight": 48.1379,
+    "4.3x0_vs_NutV2": 141.3404,
+    "PlateArm_vs_M4x30-6": 74.4753,
+    "SliderSpacer_vs_BoltHoldArm": 122.0386,
+    "non_manifold_min_clearance_mm": 13.0691
+   }
+  },
+  "mid_stroke": {
+   "pose": {
+    "rear_pin_B_xz": [
+     -108.0,
+     6.0
+    ],
+    "front_pin_B_xz": [
+     -88.0,
+     17.0
+    ],
+    "crank_pin_B_xz": [
+     -202.8281,
+     -76.0536
+    ],
+    "crank_alpha_deg": -71.749,
+    "crank_opening_deg": 71.749,
+    "carriage_tilt_deg": 0.0,
+    "closer_rod_B_xz": [
+     -102.6774,
+     17.0
+    ]
+   },
+   "real_cad_count": 0,
+   "real_cad": [],
+   "pose_artifact_count": 0,
+   "unexpected_count": 0,
+   "unexpected": [],
+   "all_non_zero_count": 31,
+   "overlaps": [
+    {
+     "a": "A. Arm-1/M3x25-2",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5252,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/M3x25-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5132,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/M3x8-1",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/M3x8-2",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.8618,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/M2.5x16-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 7.5664,
+     "classification": "intentional_thread_engagement (M2.5x16 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.5411,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.2081,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.196,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 0.1912,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0947,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0883,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+     "group_a": "carriage",
+     "group_b": "closer_bushings",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+     "b": "A. Slider-1/3x7.5 Dowel-1",
+     "group_a": "closer_bushings",
+     "group_b": "carriage",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0639,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0624,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0595,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0594,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_OutPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0582,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0551,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-4",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0545,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.04,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-3",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0354,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0315,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-5",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0283,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-4",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0269,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-3",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0247,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-1",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0203,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Arm-1/PlateMidarmV2_M-1",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 0.0003,
+     "classification": "tessellation_surface_sliver (<0.01 mm3)"
+    }
+   ],
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 70.452,
+    "PlateMidarmV2_vs_TriggerLeft": 28.3702,
+    "PlateMidarmV2_vs_TriggerRight": 28.3728,
+    "4.3x0_vs_NutV2": 69.2666,
+    "PlateArm_vs_M4x30-6": 63.4972,
+    "SliderSpacer_vs_BoltHoldArm": 49.3,
+    "non_manifold_min_clearance_mm": 13.0504
+   }
+  },
+  "full_draw": {
+   "pose": {
+    "rear_pin_B_xz": [
+     -180.7944,
+     6.0
+    ],
+    "front_pin_B_xz": [
+     -160.7944,
+     17.0
+    ],
+    "crank_pin_B_xz": [
+     -289.4698,
+     -56.5685
+    ],
+    "crank_alpha_deg": -133.6,
+    "crank_opening_deg": 133.6,
+    "carriage_tilt_deg": 0.0,
+    "closer_rod_B_xz": [
+     -175.4718,
+     17.0
+    ]
+   },
+   "real_cad_count": 3,
+   "real_cad": [
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Handles-1/HandleLeft-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 9.1145,
+     "classification": "REAL_CAD_INTERFERENCE: crank pin 3x27 Dowel-1 protrudes to y=+16.5 into HandleLeft-1"
+    },
+    {
+     "a": "A. Arm-1/PlateArm_ M-1",
+     "b": "A. Handles-1/HandleRight-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.1385,
+     "classification": "REAL_CAD_INTERFERENCE: PlateArm vs HandleLeft/Right (handles lack 140 deg crank relief)"
+    },
+    {
+     "a": "A. Arm-1/PlateArm-1",
+     "b": "A. Handles-1/HandleLeft-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.138,
+     "classification": "REAL_CAD_INTERFERENCE: PlateArm vs HandleLeft/Right (handles lack 140 deg crank relief)"
+    }
+   ],
+   "pose_artifact_count": 7,
+   "unexpected_count": 0,
+   "unexpected": [],
+   "all_non_zero_count": 41,
+   "overlaps": [
+    {
+     "a": "A. Arm-1/PlateArm-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "lever",
+     "group_b": "handle_swivel",
+     "volume_mm3": 1226.6794,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/PlateArm_ M-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "lever",
+     "group_b": "handle_swivel",
+     "volume_mm3": 1203.7979,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2_M-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "midarm",
+     "group_b": "handle_swivel",
+     "volume_mm3": 211.4215,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "midarm",
+     "group_b": "handle_swivel",
+     "volume_mm3": 211.4174,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "lever",
+     "group_b": "handle_swivel",
+     "volume_mm3": 39.0681,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Slider-1/PlateSliderV3_M-2",
+     "b": "A. Strings-1/LoadPrimaryString_ext-1",
+     "group_a": "carriage",
+     "group_b": "strings_Load",
+     "volume_mm3": 20.8241,
+     "classification": "pose_artifact_string_latched_on_nut (string rides carriage hooks during cocking)"
+    },
+    {
+     "a": "A. Slider-1/PlateSliderV3-4",
+     "b": "A. Strings-1/LoadPrimaryString_ext-1",
+     "group_a": "carriage",
+     "group_b": "strings_Load",
+     "volume_mm3": 20.819,
+     "classification": "pose_artifact_string_latched_on_nut (string rides carriage hooks during cocking)"
+    },
+    {
+     "a": "A. Arm-1/M3x25-2",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5252,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/M3x25-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5132,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/M3x8-1",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/M3x8-2",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Handles-1/HandleLeft-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 9.1145,
+     "classification": "REAL_CAD_INTERFERENCE: crank pin 3x27 Dowel-1 protrudes to y=+16.5 into HandleLeft-1"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.8618,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/M2.5x16-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 7.5664,
+     "classification": "intentional_thread_engagement (M2.5x16 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.5411,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.2081,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.196,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 0.1912,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/PlateArm_ M-1",
+     "b": "A. Handles-1/HandleRight-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.1385,
+     "classification": "REAL_CAD_INTERFERENCE: PlateArm vs HandleLeft/Right (handles lack 140 deg crank relief)"
+    },
+    {
+     "a": "A. Arm-1/PlateArm-1",
+     "b": "A. Handles-1/HandleLeft-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.138,
+     "classification": "REAL_CAD_INTERFERENCE: PlateArm vs HandleLeft/Right (handles lack 140 deg crank relief)"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0949,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0888,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+     "group_a": "carriage",
+     "group_b": "closer_bushings",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+     "b": "A. Slider-1/3x7.5 Dowel-1",
+     "group_a": "closer_bushings",
+     "group_b": "carriage",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0639,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0628,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0599,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0594,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_OutPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0585,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0551,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-4",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0545,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.04,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-3",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0354,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0315,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-5",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0283,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-4",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0269,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-3",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0247,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-1",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0203,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Arm-1/PlateMidarmV2_M-1",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 0.0003,
+     "classification": "tessellation_surface_sliver (<0.01 mm3)"
+    }
+   ],
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 1.838,
+    "PlateMidarmV2_vs_TriggerLeft": 1.4357,
+    "PlateMidarmV2_vs_TriggerRight": 1.4357,
+    "4.3x0_vs_NutV2": 2.7545,
+    "PlateArm_vs_M4x30-6": 14.3605,
+    "SliderSpacer_vs_BoltHoldArm": 3.861,
+    "non_manifold_min_clearance_mm": 7.3116
+   }
+  },
+  "full_draw_latched": {
+   "pose": {
+    "rear_pin_B_xz": [
+     -180.5,
+     6.0
+    ],
+    "front_pin_B_xz": [
+     -160.5,
+     17.0
+    ],
+    "crank_pin_B_xz": [
+     -288.8211,
+     -57.1799
+    ],
+    "crank_alpha_deg": -133.009,
+    "crank_opening_deg": 133.009,
+    "carriage_tilt_deg": 0.0,
+    "closer_rod_B_xz": [
+     -175.1774,
+     17.0
+    ]
+   },
+   "real_cad_count": 1,
+   "real_cad": [
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Handles-1/HandleLeft-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 9.1145,
+     "classification": "REAL_CAD_INTERFERENCE: crank pin 3x27 Dowel-1 protrudes to y=+16.5 into HandleLeft-1"
+    }
+   ],
+   "pose_artifact_count": 7,
+   "unexpected_count": 0,
+   "unexpected": [],
+   "all_non_zero_count": 39,
+   "overlaps": [
+    {
+     "a": "A. Arm-1/PlateArm-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "lever",
+     "group_b": "handle_swivel",
+     "volume_mm3": 1188.5846,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/PlateArm_ M-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "lever",
+     "group_b": "handle_swivel",
+     "volume_mm3": 1165.1408,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2_M-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "midarm",
+     "group_b": "handle_swivel",
+     "volume_mm3": 208.4486,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "midarm",
+     "group_b": "handle_swivel",
+     "volume_mm3": 208.4448,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "lever",
+     "group_b": "handle_swivel",
+     "volume_mm3": 53.1408,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/M3x25-2",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5252,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/M3x25-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5132,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/PlateSliderV3_M-2",
+     "b": "A. Strings-1/LoadPrimaryString_ext-1",
+     "group_a": "carriage",
+     "group_b": "strings_Load",
+     "volume_mm3": 18.647,
+     "classification": "pose_artifact_string_latched_on_nut (string rides carriage hooks during cocking)"
+    },
+    {
+     "a": "A. Slider-1/PlateSliderV3-4",
+     "b": "A. Strings-1/LoadPrimaryString_ext-1",
+     "group_a": "carriage",
+     "group_b": "strings_Load",
+     "volume_mm3": 18.6425,
+     "classification": "pose_artifact_string_latched_on_nut (string rides carriage hooks during cocking)"
+    },
+    {
+     "a": "A. Arm-1/M3x8-1",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/M3x8-2",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Handles-1/HandleLeft-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 9.1145,
+     "classification": "REAL_CAD_INTERFERENCE: crank pin 3x27 Dowel-1 protrudes to y=+16.5 into HandleLeft-1"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.8618,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/M2.5x16-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 7.5664,
+     "classification": "intentional_thread_engagement (M2.5x16 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.5411,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.2081,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.196,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 0.1912,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0944,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0885,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+     "group_a": "carriage",
+     "group_b": "closer_bushings",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+     "b": "A. Slider-1/3x7.5 Dowel-1",
+     "group_a": "closer_bushings",
+     "group_b": "carriage",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0637,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0624,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0597,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0594,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_OutPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0583,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0551,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-4",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0545,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.04,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-3",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0354,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0315,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-5",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0283,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-4",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0269,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-3",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0247,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-1",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0203,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Arm-1/PlateMidarmV2_M-1",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 0.0003,
+     "classification": "tessellation_surface_sliver (<0.01 mm3)"
+    }
+   ],
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 2.0218,
+    "PlateMidarmV2_vs_TriggerLeft": 1.8671,
+    "PlateMidarmV2_vs_TriggerRight": 1.8671,
+    "4.3x0_vs_NutV2": 2.883,
+    "PlateArm_vs_M4x30-6": 15.2016,
+    "SliderSpacer_vs_BoltHoldArm": 3.6778,
+    "non_manifold_min_clearance_mm": 7.4625
+   }
+  },
+  "rear_stop": {
+   "pose": {
+    "rear_pin_B_xz": [
+     -183.5197,
+     6.0
+    ],
+    "front_pin_B_xz": [
+     -163.5197,
+     17.0
+    ],
+    "crank_pin_B_xz": [
+     -295.7773,
+     -49.8874
+    ],
+    "crank_alpha_deg": -139.696,
+    "crank_opening_deg": 139.696,
+    "carriage_tilt_deg": 0.0,
+    "closer_rod_B_xz": [
+     -178.1971,
+     17.0
+    ]
+   },
+   "real_cad_count": 7,
+   "real_cad": [
+    {
+     "a": "A. Arm-1/PlateArm-1",
+     "b": "A. Handles-1/HandleLeft-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 58.5145,
+     "classification": "REAL_CAD_INTERFERENCE: PlateArm vs HandleLeft/Right (handles lack 140 deg crank relief)"
+    },
+    {
+     "a": "A. Arm-1/PlateArm_ M-1",
+     "b": "A. Handles-1/HandleRight-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 58.4736,
+     "classification": "REAL_CAD_INTERFERENCE: PlateArm vs HandleLeft/Right (handles lack 140 deg crank relief)"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Handles-1/HandleLeft-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 9.1145,
+     "classification": "REAL_CAD_INTERFERENCE: crank pin 3x27 Dowel-1 protrudes to y=+16.5 into HandleLeft-1"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2_M-1",
+     "b": "A. Slider-1/Sear-1",
+     "group_a": "midarm",
+     "group_b": "sear",
+     "volume_mm3": 1.0459,
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs Sear-1 pivot boss at rear stop (CAD-D4 sear pivot z 9.59)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Slider-1/Sear-1",
+     "group_a": "midarm",
+     "group_b": "sear",
+     "volume_mm3": 1.0458,
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs Sear-1 pivot boss at rear stop (CAD-D4 sear pivot z 9.59)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Slider-1/NutV2-1",
+     "group_a": "midarm",
+     "group_b": "nut",
+     "volume_mm3": 0.0529,
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs frozen NutV2-1 at rear stop (0.0529 mm3/side at th_twin=0 deg Load pose; 1.8867 mm3/side, 0.367 mm deep at true rear-stop th_twin=-4.58 deg [rot_B_CCW=+4.58 deg], blocking nut closing at th_twin~+0.84 deg)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2_M-1",
+     "b": "A. Slider-1/NutV2-1",
+     "group_a": "midarm",
+     "group_b": "nut",
+     "volume_mm3": 0.0529,
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs frozen NutV2-1 at rear stop (0.0529 mm3/side at th_twin=0 deg Load pose; 1.8867 mm3/side, 0.367 mm deep at true rear-stop th_twin=-4.58 deg [rot_B_CCW=+4.58 deg], blocking nut closing at th_twin~+0.84 deg)"
+    }
+   ],
+   "pose_artifact_count": 9,
+   "unexpected_count": 0,
+   "unexpected": [],
+   "all_non_zero_count": 53,
+   "overlaps": [
+    {
+     "a": "A. Arm-1/PlateArm-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "lever",
+     "group_b": "handle_swivel",
+     "volume_mm3": 1546.0116,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/PlateArm_ M-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "lever",
+     "group_b": "handle_swivel",
+     "volume_mm3": 1473.2044,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "midarm",
+     "group_b": "handle_swivel",
+     "volume_mm3": 353.9397,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2_M-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "midarm",
+     "group_b": "handle_swivel",
+     "volume_mm3": 353.6201,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Handles-1/HandleSwivel-1",
+     "group_a": "lever",
+     "group_b": "handle_swivel",
+     "volume_mm3": 225.5457,
+     "classification": "pose_artifact_HandleSwivel_stowed (pivoting part in stowed pose)"
+    },
+    {
+     "a": "A. Arm-1/PlateArm-1",
+     "b": "A. Handles-1/HandleLeft-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 58.5145,
+     "classification": "REAL_CAD_INTERFERENCE: PlateArm vs HandleLeft/Right (handles lack 140 deg crank relief)"
+    },
+    {
+     "a": "A. Arm-1/PlateArm_ M-1",
+     "b": "A. Handles-1/HandleRight-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 58.4736,
+     "classification": "REAL_CAD_INTERFERENCE: PlateArm vs HandleLeft/Right (handles lack 140 deg crank relief)"
+    },
+    {
+     "a": "A. Slider-1/PlateSliderV3_M-2",
+     "b": "A. Strings-1/LoadPrimaryString_ext-1",
+     "group_a": "carriage",
+     "group_b": "strings_Load",
+     "volume_mm3": 39.1535,
+     "classification": "pose_artifact_string_latched_on_nut (string rides carriage hooks during cocking)"
+    },
+    {
+     "a": "A. Slider-1/PlateSliderV3-4",
+     "b": "A. Strings-1/LoadPrimaryString_ext-1",
+     "group_a": "carriage",
+     "group_b": "strings_Load",
+     "volume_mm3": 39.1449,
+     "classification": "pose_artifact_string_latched_on_nut (string rides carriage hooks during cocking)"
+    },
+    {
+     "a": "A. Arm-1/M3x25-2",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5252,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/M3x25-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 20.5132,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Arm-1/M3x8-1",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/M3x8-2",
+     "b": "A. Arm-1/PlateMidarmV2-2",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 9.8876,
+     "classification": "intentional_thread_engagement (M3x8 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Handles-1/HandleLeft-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 9.1145,
+     "classification": "REAL_CAD_INTERFERENCE: crank pin 3x27 Dowel-1 protrudes to y=+16.5 into HandleLeft-1"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.8618,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/M2.5x16-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 7.5664,
+     "classification": "intentional_thread_engagement (M2.5x16 tap drill)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 7.5411,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+     "b": "A. Slider-1/NutV2-1",
+     "group_a": "closer_bushings",
+     "group_b": "nut",
+     "volume_mm3": 2.2339,
+     "classification": "pose_artifact_NutV2_at_0deg_latched (closer bushings close open nut at rear stop)"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+     "b": "A. Slider-1/NutV2-1",
+     "group_a": "closer_bushings",
+     "group_b": "nut",
+     "volume_mm3": 2.2339,
+     "classification": "pose_artifact_NutV2_at_0deg_latched (closer bushings close open nut at rear stop)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2_M-1",
+     "b": "A. Slider-1/Sear-1",
+     "group_a": "midarm",
+     "group_b": "sear",
+     "volume_mm3": 1.0459,
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs Sear-1 pivot boss at rear stop (CAD-D4 sear pivot z 9.59)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Slider-1/Sear-1",
+     "group_a": "midarm",
+     "group_b": "sear",
+     "volume_mm3": 1.0458,
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs Sear-1 pivot boss at rear stop (CAD-D4 sear pivot z 9.59)"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.2081,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/5x33 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.196,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x27 Dowel-1",
+     "b": "A. Arm-1/PlateArm_ M-1",
+     "group_a": "lever",
+     "group_b": "lever",
+     "volume_mm3": 0.1912,
+     "classification": "intentional_fastener_or_press_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-3",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "body",
+     "volume_mm3": 0.1834,
+     "classification": "slot_cap_or_STL_chordal_fit (<0.35 mm3)"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-2",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "rear_pin_sliders",
+     "group_b": "body",
+     "volume_mm3": 0.1834,
+     "classification": "slot_cap_or_STL_chordal_fit (<0.35 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.1101,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0947,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlate2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0878,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x7.5 Dowel-2",
+     "b": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+     "group_a": "carriage",
+     "group_b": "closer_bushings",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+     "b": "A. Slider-1/3x7.5 Dowel-1",
+     "group_a": "closer_bushings",
+     "group_b": "carriage",
+     "volume_mm3": 0.0689,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0639,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0625,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3_M-2",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0594,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_MidPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0591,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Arm-1/3x33 Dowel-1",
+     "b": "A. Slider-1/SliderBody_OutPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.058,
+     "classification": "lever_pivot_dowel_in_plate_bore_STL_chordal (<0.2 mm3)"
+    },
+    {
+     "a": "A. Slider-1/3x33 Dowel-1",
+     "b": "A. Slider-1/PlateSliderV3-4",
+     "group_a": "carriage",
+     "group_b": "carriage",
+     "volume_mm3": 0.0551,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-4",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0545,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Slider-1/NutV2-1",
+     "group_a": "midarm",
+     "group_b": "nut",
+     "volume_mm3": 0.0529,
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs frozen NutV2-1 at rear stop (0.0529 mm3/side at th_twin=0 deg Load pose; 1.8867 mm3/side, 0.367 mm deep at true rear-stop th_twin=-4.58 deg [rot_B_CCW=+4.58 deg], blocking nut closing at th_twin~+0.84 deg)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2_M-1",
+     "b": "A. Slider-1/NutV2-1",
+     "group_a": "midarm",
+     "group_b": "nut",
+     "volume_mm3": 0.0529,
+     "classification": "REAL_CAD_INTERFERENCE: PlateMidarmV2 vs frozen NutV2-1 at rear stop (0.0529 mm3/side at th_twin=0 deg Load pose; 1.8867 mm3/side, 0.367 mm deep at true rear-stop th_twin=-4.58 deg [rot_B_CCW=+4.58 deg], blocking nut closing at th_twin~+0.84 deg)"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.04,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-3",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0354,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-3",
+     "b": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+     "group_a": "front_pin_sliders",
+     "group_b": "body",
+     "volume_mm3": 0.0317,
+     "classification": "slot_cap_or_STL_chordal_fit (<0.35 mm3)"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-1",
+     "b": "A. Slider-1/SliderBody_OutPlateV2-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "body",
+     "volume_mm3": 0.0317,
+     "classification": "slot_cap_or_STL_chordal_fit (<0.35 mm3)"
+    },
+    {
+     "a": "A. Slider-1/4.3x0 Oblong Slider-2",
+     "b": "A. Slider-1/5x33 Dowel-2",
+     "group_a": "rear_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0315,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-5",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0283,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x1 Oblong Slider-4",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0269,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-3",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0247,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Slider-1/2x2 Oblong Slider-1",
+     "b": "A. Slider-1/3x33 Dowel-1",
+     "group_a": "front_pin_sliders",
+     "group_b": "carriage",
+     "volume_mm3": 0.0203,
+     "classification": "intentional_press_fit_or_STL_chordal_fit"
+    },
+    {
+     "a": "A. Arm-1/PlateArm_ M-1",
+     "b": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0029,
+     "classification": "tessellation_surface_sliver (<0.01 mm3)"
+    },
+    {
+     "a": "A. Arm-1/PlateArm-1",
+     "b": "A. Slider-1/SliderBody_OutPlateV2-1",
+     "group_a": "lever",
+     "group_b": "body",
+     "volume_mm3": 0.0006,
+     "classification": "tessellation_surface_sliver (<0.01 mm3)"
+    },
+    {
+     "a": "A. Arm-1/PlateMidarmV2-2",
+     "b": "A. Arm-1/PlateMidarmV2_M-1",
+     "group_a": "midarm",
+     "group_b": "midarm",
+     "volume_mm3": 0.0003,
+     "classification": "tessellation_surface_sliver (<0.01 mm3)"
+    }
+   ],
+   "clearances_mm": {
+    "PlateSliderV3_vs_MidPlate2": 0.7436,
+    "PlateMidarmV2_vs_TriggerLeft": 0.5938,
+    "PlateMidarmV2_vs_TriggerRight": 0.4676,
+    "4.3x0_vs_NutV2": 1.9037,
+    "PlateArm_vs_M4x30-6": 6.5588,
+    "SliderSpacer_vs_BoltHoldArm": 5.8869,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_mm3": 1.8867,
+    "PlateMidarmV2_M_vs_NutV2_at_minus4p58deg_mm3": 1.8867,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_depth_mm": 0.3674,
+    "PlateMidarmV2_vs_NutV2_at_minus4p58deg_bbox_B_mm": [
+     -189.7504,
+     0.0,
+     8.7487,
+     -187.3885,
+     2.5,
+     9.7298
+    ],
+    "PlateMidarmV2_vs_NutV2_blocking_th_twin_deg": 0.8356,
+    "NutV2_at_minus4p58deg_vs_sear_nose_dowel_mm3": 0.0,
+    "non_manifold_min_clearance_mm": 5.8876
+   }
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "old_pocket_mm2": 98.429,
+ "pocket_params": {
+  "rb": 1.1,
+  "s_b": -0.7,
+  "q2_deg": 37.5,
+  "q_deg": 59.6,
+  "top_x": -10.8
+ },
+ "pocket": {
+  "geometry": {
+   "bowl_centre": [
+    3.7601,
+    11.1149
+   ],
+   "bowl_r": 1.1,
+   "line2_new_end": [
+    4.6099,
+    10.4165
+   ],
+   "line2_extended_mm": 0.7,
+   "bowl_wall_touch": [
+    2.8279,
+    10.531
+   ],
+   "arc5_new_lower_end": [
+    0.2717,
+    14.6119
+   ],
+   "lower_wall_kink_to_arc5_deg": 5.438,
+   "lower_wall_len": 4.8153,
+   "arc5_new_upper_end": [
+    -8.359,
+    22.2343
+   ],
+   "top_line_new_rear_end": [
+    -10.8,
+    23.5
+   ],
+   "top_rear_line_angle_deg": 152.593
+  },
+  "new_minus_old_mm2": 3.872,
+  "old_not_in_new_mm2": 0.0,
+  "miss_required_mm2": 0.0003,
+  "miss_MID_BR_mm2": 0.3227,
+  "cut_in_material_mm2": 3.379,
+  "extra_over_required_mm2": 0.901,
+  "extra_over_MID_BR_mm2": 0.23,
+  "max_beyond_MID_BR_mm": 0.012
+ },
+ "tail_fit": {
+  "circle": [
+   -27.15,
+   -16.45,
+   39.54
+  ],
+  "z_at_x_m24_45": 22.9977,
+  "max_gap_mm": 0.0655
+ },
+ "groove": {
+  "geometry": {
+   "fin_line_deg": 10.373,
+   "nose_in_slot": [
+    -11.8608,
+    18.296
+   ],
+   "nose_centre": [
+    -12.3832,
+    19.1488
+   ],
+   "nose_r": 1.0,
+   "tail_centre": [
+    -27.15,
+    -16.45
+   ],
+   "tail_r": 39.54,
+   "tail_touch": [
+    -12.0,
+    20.0724
+   ],
+   "tail_at_z23": [
+    -24.4837,
+    23.0
+   ],
+   "tail_line_angle_deg": 176.133,
+   "hump_centre": [
+    2.82,
+    9.1
+   ],
+   "hump_r": 1.69,
+   "hump_in_slot": [
+    1.1481,
+    8.8534
+   ],
+   "hump_in_bowl": [
+    3.0955,
+    10.7674
+   ]
+  },
+  "miss_required_mm2": 0.0001,
+  "miss_MID_BR_mm2": 0.745,
+  "cut_in_material_mm2": 69.436,
+  "extra_over_required_mm2": 1.736,
+  "extra_over_MID_BR_mm2": 0.26,
+  "max_beyond_MID_BR_mm": 0.317,
+  "groove_alone_in_material_mm2": 66.058
+ },
+ "notch_upper_fit": {
+  "circle": [
+   -17.87,
+   1.44,
+   29.94
+  ],
+  "points": 124
+ },
+ "notch": {
+  "geometry": {
+   "lower_dir_deg": 60.3,
+   "lower_at_rear_face": [
+    6.4003,
+    1.5057
+   ],
+   "lower_touch": [
+    10.7331,
+    9.102
+   ],
+   "end_centre": [
+    9.7776,
+    9.647
+   ],
+   "end_r": 1.1,
+   "upper_centre": [
+    -17.87,
+    1.44
+   ],
+   "upper_r": 29.94,
+   "upper_touch": [
+    10.8321,
+    9.96
+   ],
+   "upper_meets_R5_8": [
+    7.5261,
+    17.2969
+   ]
+  },
+  "miss_required_mm2": 0.0001,
+  "miss_MID_BR_mm2": 1.1995,
+  "cut_in_material_mm2": 34.491,
+  "extra_over_required_mm2": 0.296,
+  "extra_over_MID_BR_mm2": 0.022,
+  "max_beyond_MID_BR_mm": 0.045,
+  "wall_to_M3_holes_mm_mesh": [
+   1.142,
+   1.349
+  ],
+  "wall_to_M3_holes_mm_cad": [
+   1.137,
+   1.343
+  ],
+  "fs_req03_in_notch_missing_mm2": 0.0
+ }
+}

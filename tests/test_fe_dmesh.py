@@ -1,0 +1,299 @@
+"""FE-DMESH backend tests: display-mesh export, idempotency, self-checks, shared mesh keys,
+exact node values, u32 indices, Range prefix downloads, and legacy v1.1 fallback.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+from fastapi.testclient import TestClient
+
+from tools import fe
+from tools.fe import api as fe_api
+from tools.fe import twin
+from tools.fe.case import FEError
+
+
+def _open_edges(tri: np.ndarray) -> int:
+    e = np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
+    _, cnt = np.unique(e, axis=0, return_counts=True)
+    return int((cnt != 2).sum())
+
+
+def _signed_vol(pos: np.ndarray, tri: np.ndarray) -> float:
+    return float(np.einsum("ij,ij->i", pos[tri[:, 0]], np.cross(pos[tri[:, 1]], pos[tri[:, 2]])).sum() / 6.0)
+
+
+def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
+    def fail_solve(*_a, **_kw):
+        raise AssertionError("export-all must never invoke fe.solve")
+
+    monkeypatch.setattr(fe_api, "solve", fail_solve)
+
+    man = json.loads((Path(__file__).resolve().parent.parent / "data" / "fe_fields" / "manifest.json").read_text(encoding="utf-8"))
+    expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in man.get("entries", []))
+    r1 = fe.export_all(out_root=tmp_path, quiet=True)
+    assert len(r1["exported"]) == expected_n >= 2 and r1["skipped"] == []
+
+    parts = [
+        ("SliderBody_MidPlateV2", "SliderBody_MidPlateV2#1", False),
+        ("MirrorSliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2#1", True),
+    ]
+    r_study = fe_api.load("a1c13faeb28921f8")
+    f_study = r_study.fields()
+    all_files_mtime: dict[Path, int] = {}
+
+    for pdir_name, part_node, mir in parts:
+        pdir = tmp_path / pdir_name
+        jp = pdir / "L1_cocking_MID_BR_pick_7075.json"
+        vm_p = pdir / "L1_cocking_MID_BR_pick_7075.vm.f16"
+        u_p = pdir / "L1_cocking_MID_BR_pick_7075.u.f16"
+        dm_vm_p = pdir / "L1_cocking_MID_BR_pick_7075.dmesh.vm.f16"
+        dm_u_p = pdir / "L1_cocking_MID_BR_pick_7075.dmesh.u.f16"
+        assert jp.is_file() and vm_p.is_file() and u_p.is_file()
+        assert dm_vm_p.is_file() and dm_u_p.is_file()
+
+        meta = json.loads(jp.read_text(encoding="utf-8"))
+        assert meta["version"] == "1.1"
+        assert meta["part"] == part_node
+        assert meta["files"]["vm"] == "L1_cocking_MID_BR_pick_7075.vm.f16"
+        assert meta["files"]["u"] == "L1_cocking_MID_BR_pick_7075.u.f16"
+        assert meta["files"]["dmesh_vm"] == "L1_cocking_MID_BR_pick_7075.dmesh.vm.f16"
+        assert meta["files"]["dmesh_u"] == "L1_cocking_MID_BR_pick_7075.dmesh.u.f16"
+        assert meta["display_mesh"].startswith("dmesh_") and meta["display_mesh"].endswith(".json")
+
+        # v1.1 values unchanged vs direct twin mesh size
+        m_twin = twin.part_mesh(part_node, merged=False)
+        assert vm_p.stat().st_size == len(m_twin.vertices) * 2
+        assert u_p.stat().st_size == len(m_twin.vertices) * 2
+
+        dm_meta_p = pdir / meta["display_mesh"]
+        assert dm_meta_p.is_file()
+        dm_meta = json.loads(dm_meta_p.read_text(encoding="utf-8"))
+        assert dm_meta["format"] == "px2.fe_dmesh"
+        assert dm_meta["mirror_y"] is mir
+        assert dm_meta["n_full"] == 39768 and dm_meta["n_tri_full"] == 79584
+        assert dm_meta["n_lite"] == 9924 and dm_meta["n_tri_lite"] == 19896
+        assert dm_meta["index_dtype_lite"] == "u16" and dm_meta["index_dtype_full"] == "u16"
+
+        pos_p = pdir / dm_meta["files"]["pos"]
+        lite_p = pdir / dm_meta["files"]["lite"]
+        full_p = pdir / dm_meta["files"]["full"]
+        assert pos_p.stat().st_size == 39768 * 12
+        assert lite_p.stat().st_size == 19896 * 6
+        assert full_p.stat().st_size == 79584 * 6
+
+        # Geometry checks: closed, outward, edges < 2.5 mm, area <= 0.5%, corners <= 0.1 mm
+        pos = np.frombuffer(pos_p.read_bytes(), dtype="<f4").reshape(-1, 3).astype(np.float64)
+        tri_full = np.frombuffer(full_p.read_bytes(), dtype="<u2").reshape(-1, 3)
+        tri_lite = np.frombuffer(lite_p.read_bytes(), dtype="<u2").reshape(-1, 3)
+        assert _open_edges(tri_full) == 0
+        assert _open_edges(tri_lite) == 0
+        assert _signed_vol(pos, tri_full) > 0.0
+        assert _signed_vol(pos, tri_lite) > 0.0
+
+        chk = dm_meta["check"]
+        assert chk["max_edge_full_mm"] < 2.5
+        assert abs(chk["area_diff_full_pct"]) < 0.5
+        assert abs(chk["area_diff_lite_pct"]) < 0.5
+        assert chk["max_corner_to_twin_mm"] <= 0.1
+
+        # Share of area with edge > 10 mm == 0
+        p0, p1, p2 = pos[tri_full[:, 0]], pos[tri_full[:, 1]], pos[tri_full[:, 2]]
+        emax = np.maximum(
+            np.linalg.norm(p1 - p0, axis=1),
+            np.maximum(np.linalg.norm(p2 - p1, axis=1), np.linalg.norm(p0 - p2, axis=1)),
+        )
+        assert (emax > 10.0).sum() == 0
+
+        # Display values equal exact FE node values after float16 (no interpolation)
+        tets = f_study["tets"][f_study["body"] == 0]
+        _, used_full = twin.fe_surface(tets, full=True)
+        _, used_lite = twin.fe_surface(tets, full=False)
+        mid_nodes = np.setdiff1d(used_full, used_lite)
+        surf_nodes = np.concatenate([used_lite, mid_nodes])
+
+        exp_vm = np.maximum(f_study["vm"][surf_nodes], 0.0).astype("<f2")
+        exp_u = (np.maximum(f_study["vm"][surf_nodes], 0.0) / 455.0).astype("<f2")
+        got_vm = np.frombuffer(dm_vm_p.read_bytes(), dtype="<f2")
+        got_u = np.frombuffer(dm_u_p.read_bytes(), dtype="<f2")
+        assert np.array_equal(got_vm, exp_vm)
+        assert np.array_equal(got_u, exp_u)
+
+        # Peak inside MID-BR bridge window x=(-26, 8), z=(6, 23.6) equals governing_peak.fe_vm_MPa within 0.1%
+        in_win = (pos[:, 0] >= -26.0) & (pos[:, 0] <= 8.0) & (pos[:, 2] >= 6.0) & (pos[:, 2] <= 23.6)
+        fe_pk = float(meta["governing_peak"]["fe_vm_MPa"])
+        win_max_full = float(got_vm.astype(float)[in_win].max())
+        win_max_lite = float(got_vm[:dm_meta["n_lite"]].astype(float)[in_win[:dm_meta["n_lite"]]].max())
+        assert abs(win_max_full - fe_pk) / fe_pk < 0.001
+        assert abs(win_max_lite - fe_pk) / fe_pk < 0.001
+
+        for fp in (jp, vm_p, u_p, dm_vm_p, dm_u_p, dm_meta_p, pos_p, lite_p, full_p):
+            all_files_mtime[fp] = fp.stat().st_mtime_ns
+
+    # Second export-all writes nothing
+    r2 = fe.export_all(out_root=tmp_path, quiet=True)
+    assert r2["exported"] == [] and len(r2["skipped"]) == expected_n
+    for fp, mt in all_files_mtime.items():
+        assert fp.stat().st_mtime_ns == mt, f"rewritten on second run: {fp}"
+
+
+def test_two_load_cases_share_one_dmesh_set(tmp_path):
+    r0 = fe_api.load("a1c13faeb28921f8")
+    out_dir = tmp_path / "SliderBody_MidPlateV2"
+    m1 = twin.map_to_twin(
+        r0, "SliderBody_MidPlateV2#1", load_case="case_a", load="load a",
+        allowable=455.0, out_dir=out_dir, quiet=True,
+    )
+    dm_files = sorted(out_dir.glob("dmesh_*"))
+    assert len(dm_files) == 4  # .json, .pos.f32, .lite.u16, .full.u16
+    mtimes_1 = {p: p.stat().st_mtime_ns for p in dm_files}
+
+    m2 = twin.map_to_twin(
+        r0, "SliderBody_MidPlateV2#1", load_case="case_b", load="load b",
+        allowable=503.0, out_dir=out_dir, quiet=True,
+    )
+    assert m2["display_mesh"] == m1["display_mesh"]
+    dm_files_after = sorted(out_dir.glob("dmesh_*"))
+    assert dm_files_after == dm_files
+    for p, mt in mtimes_1.items():
+        assert p.stat().st_mtime_ns == mt
+
+    u_a = np.frombuffer((out_dir / m1["files"]["dmesh_u"]).read_bytes(), dtype="<f2").astype(float)
+    u_b = np.frombuffer((out_dir / m2["files"]["dmesh_u"]).read_bytes(), dtype="<f2").astype(float)
+    assert u_a.shape == u_b.shape
+    assert float(np.max(u_a)) > float(np.max(u_b)) * 1.05
+
+
+def test_export_self_checks_fail_loudly_and_u32_threshold():
+    r0 = fe_api.load("a1c13faeb28921f8")
+    f0 = r0.fields()
+    nodes = f0["nodes"].copy()
+    tets = f0["tets"][f0["body"] == 0]
+    m_twin = twin.part_mesh("SliderBody_MidPlateV2#1", merged=True)
+
+    # 1. Open surface (drop 1 tet)
+    with pytest.raises(FEError, match="not closed"):
+        twin.build_display_surface(nodes, tets[:-1], m_twin, "SliderBody_MidPlateV2#1")
+
+    # 2. Area mismatch > 0.5 % (scale nodes by 1.01 -> ~2% area diff)
+    with pytest.raises(FEError, match="area mismatch"):
+        twin.build_display_surface(nodes * 1.01, tets, m_twin, "SliderBody_MidPlateV2#1")
+
+    # 3. Distance > 0.1 mm: shifted corners (wrong frame/pose)
+    shifted = nodes.copy()
+    shifted[:, 0] += 0.5
+    with pytest.raises(FEError, match="0.1 mm"):
+        twin.build_display_surface(shifted, tets, m_twin, "SliderBody_MidPlateV2#1")
+
+    # 4. Distance > 0.1 mm: wrong mirror (missing mirror_y)
+    mirrored = nodes.copy()
+    mirrored[:, 1] *= -1.0
+    with pytest.raises(FEError, match="0.1 mm"):
+        twin.build_display_surface(mirrored, tets, m_twin, "SliderBody_MidPlateV2#1")
+
+    # 5. Distance > 0.1 mm: mid-side node displaced off-edge
+    bad_mid = nodes.copy()
+    _, used_full = twin.fe_surface(tets, full=True)
+    _, used_lite = twin.fe_surface(tets, full=False)
+    one_mid = int(np.setdiff1d(used_full, used_lite)[0])
+    bad_mid[one_mid] += np.array([5.0, 5.0, 5.0])
+    with pytest.raises(FEError, match="0.1 mm"):
+        twin.build_display_surface(bad_mid, tets, m_twin, "SliderBody_MidPlateV2#1")
+
+    # 6. > 65535 vertices selects .u32 index extension (Kuhn 6-tet cube decomposition -> watertight)
+    import trimesh
+
+    nx, ny, nz = 95, 95, 1
+    xs = np.linspace(0.0, 10.0, nx + 1)
+    ys = np.linspace(0.0, 10.0, ny + 1)
+    zs = np.linspace(0.0, 1.0, nz + 1)
+    gx, gy, gz = np.meshgrid(xs, ys, zs, indexing="ij")
+    corners = np.column_stack([gx.ravel(), gy.ravel(), gz.ravel()])
+    idx_c = np.arange(len(corners)).reshape(nx + 1, ny + 1, nz + 1)
+    c000 = idx_c[:-1, :-1, :-1].ravel()
+    c100 = idx_c[1:, :-1, :-1].ravel()
+    c010 = idx_c[:-1, 1:, :-1].ravel()
+    c110 = idx_c[1:, 1:, :-1].ravel()
+    c001 = idx_c[:-1, :-1, 1:].ravel()
+    c101 = idx_c[1:, :-1, 1:].ravel()
+    c011 = idx_c[:-1, 1:, 1:].ravel()
+    c111 = idx_c[1:, 1:, 1:].ravel()
+    tets5 = np.concatenate([
+        np.column_stack([c000, c100, c110, c111]),
+        np.column_stack([c000, c100, c101, c111]),
+        np.column_stack([c000, c010, c110, c111]),
+        np.column_stack([c000, c010, c011, c111]),
+        np.column_stack([c000, c001, c101, c111]),
+        np.column_stack([c000, c001, c011, c111]),
+    ], axis=0)
+    edge_pairs = np.array([[0, 1], [1, 2], [2, 0], [0, 3], [1, 3], [2, 3]])
+    all_e = np.sort(tets5[:, edge_pairs].reshape(-1, 2), axis=1)
+    uniq_e, inv_e = np.unique(all_e, axis=0, return_inverse=True)
+    mids = 0.5 * (corners[uniq_e[:, 0]] + corners[uniq_e[:, 1]])
+    pts_10 = np.vstack([corners, mids])
+    mids_idx = (len(corners) + inv_e).reshape(len(tets5), 6)
+    tets10 = np.hstack([tets5, mids_idx])
+    box_mesh = trimesh.creation.box(bounds=[[0.0, 0.0, 0.0], [10.0, 10.0, 1.0]])
+    dm_big = twin.build_display_surface(pts_10, tets10, box_mesh, "BigBox#1")
+    assert dm_big["n_lite"] <= 65535 and dm_big["lite_ext"] == "u16"
+    assert dm_big["n_full"] > 65535 and dm_big["full_ext"] == "u32"
+    assert len(dm_big["full_tri_bytes"]) == dm_big["n_tri_full"] * 3 * 4
+
+
+def test_api_catalogue_range_206_lite_ratio_and_v11_fallback(tmp_path):
+    from px2_twin.api.server import app
+    from px2_twin.twin.fe_fields import discover_fe_fields
+
+    client = TestClient(app)
+    cat = client.get("/api/fe_fields").json()
+    mid = next(f for f in cat["fields"] if f["part"] == "SliderBody_MidPlateV2#1")
+    dm = mid["display_mesh"]
+    assert dm["n_lite"] == 9924 and dm["n_full"] == 39768
+    for k in ("meta", "pos", "lite", "full", "u", "vm"):
+        assert "?k=" in dm["urls"][k]
+        r = client.get(dm["urls"][k])
+        assert r.status_code == 200
+        assert r.headers.get("cache-control") == "public, max-age=31536000, immutable"
+
+    # lite Range downloads match full prefix and are <= 30% of full bytes
+    n_lite = dm["n_lite"]
+    r_pos_full = client.get(dm["urls"]["pos"])
+    r_pos_lite = client.get(dm["urls"]["pos"], headers={"Range": f"bytes=0-{12 * n_lite - 1}"})
+    r_idx_lite = client.get(dm["urls"]["lite"])
+    r_idx_full = client.get(dm["urls"]["full"])
+    r_u_full = client.get(dm["urls"]["u"])
+    r_u_lite = client.get(dm["urls"]["u"], headers={"Range": f"bytes=0-{2 * n_lite - 1}"})
+    r_meta = client.get(mid["urls"]["meta"])
+
+    assert r_pos_lite.status_code == 206 and r_pos_lite.content == r_pos_full.content[: 12 * n_lite]
+    assert r_u_lite.status_code == 206 and r_u_lite.content == r_u_full.content[: 2 * n_lite]
+    bytes_lite = len(r_meta.content) + len(r_pos_lite.content) + len(r_idx_lite.content) + len(r_u_lite.content)
+    bytes_full = len(r_meta.content) + len(r_pos_full.content) + len(r_idx_full.content) + len(r_u_full.content)
+    assert bytes_lite / bytes_full <= 0.30
+
+    # Path guard still blocks traversal with new extensions
+    assert client.get("/api/fe_fields/../presets/cad_baseline.f32?k=1").status_code in (403, 404)
+    assert client.get("/api/fe_fields/SliderBody_MidPlateV2/_archive/x.u16?k=1").status_code in (403, 404)
+
+    # Field folder without display-mesh files discovers cleanly with no display_mesh
+    pdir = tmp_path / "LegacyPart"
+    pdir.mkdir()
+    (pdir / "legacy.json").write_text(
+        json.dumps({
+            "format": "px2.fe_field", "version": "1.1", "part": "LegacyPart#1",
+            "mesh_set": cat["mesh_set"], "glb_sha256": cat["glb_sha256"],
+            "n_vertices": 4, "load_case": "legacy", "allowable_MPa": 455.0,
+            "scales_linearly": True, "files": {"vm": "legacy.vm.f16", "u": "legacy.u.f16"},
+        }),
+        encoding="utf-8",
+        newline="\n",
+    )
+    (pdir / "legacy.u.f16").write_bytes(np.zeros(4, dtype="<f2").tobytes())
+    (pdir / "legacy.vm.f16").write_bytes(np.zeros(4, dtype="<f2").tobytes())
+    d_old = discover_fe_fields(base_dir=tmp_path)
+    assert len(d_old["fields"]) == 1
+    assert "display_mesh" not in d_old["fields"][0]

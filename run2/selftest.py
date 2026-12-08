@@ -55,7 +55,10 @@ try:
     step = steps[min(n, len(steps) - 1)]
     rec = {"task": tid, "role": role, "n": n, "branch": g("rev-parse", "--abbrev-ref", "HEAD"), "model": a[a.index("--model") + 1],
            "facts_shown": "- established: " in prompt, "main_diff_prompt": "git diff main...HEAD" in prompt,
-           "sees": sorted(f for f in os.listdir(".") if f.endswith(".txt")), "multiline": prompt.count("\n") > 5}
+           "sees": sorted(f for f in os.listdir(".") if f.endswith(".txt")), "multiline": prompt.count("\n") > 5,
+           "resume": "--resume" in a, "sid": a[a.index("--resume") + 1] if "--resume" in a else (a[a.index("--session-id") + 1] if "--session-id" in a else ""),
+           "wrapup": "Wrap-up" in first, "own_note": "Its own note:" in prompt,
+           "effort": a[len(a) - a[::-1].index("--effort")] if "--effort" in a else ""}
     with open(log, "a") as lf:
         lf.write(json.dumps(rec) + "\n")
 finally:
@@ -83,7 +86,7 @@ if role == "builder":
         text = "working without closing block"
     else:
         blk = {"status": step.get("status", "ready"), "summary": "x", "reason": step.get("reason"), "decision_card": step.get("card"), "ideas": [],
-               "established": step.get("established", []), "superseded": step.get("superseded", [])}
+               "established": step.get("established", []), "superseded": step.get("superseded", []), "next": step.get("next")}
         text = "done\n```run2_result\n" + json.dumps(blk) + "\n```"
 else:
     v = step.get("verdict", "PASS")
@@ -125,7 +128,7 @@ class Ctx:
         w("notes.txt", "scratch\n")
         w(".gitignore", "__pycache__/\n.pytest_cache/\n")
         shutil.copy(os.path.join(KIT, "run2.py"), os.path.join(self.main, "run2", "run2.py"))
-        for p in ("builder.md", "auditor.md"):
+        for p in ("builder.md", "auditor.md", "wrapup.md"):
             shutil.copy(os.path.join(KIT, "prompts", p), os.path.join(self.main, "run2", "prompts", p))
         s = dict({"claude_exe": [PY, fake], "model": "m", "claude_args": ["--output-format", "json"], "python": PY,
                   "max_workers": 2, "omp_threads": 1, "task_timeout_s": 60, "audit_timeout_s": 60,
@@ -1395,6 +1398,9 @@ def T63_ensure_solidworks_restarts_above_mem_limit():
     spec = importlib.util.spec_from_file_location("run2_under_test", os.path.join(KIT, "run2.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    # the module's paths point at the real run2_state: a STOP_NOW left there by a stopped run must not count here
+    mod.STOP = os.path.join(BASE, "t63_no_stop")
+    mod.STOP_NOW = os.path.join(BASE, "t63_no_stop_now")
 
     orig_mem = mod.sw_private_mem_gb
     orig_run = mod.subprocess.run
@@ -1470,6 +1476,129 @@ def T63_ensure_solidworks_restarts_above_mem_limit():
         mod.subprocess.Popen = orig_popen
         mod.os.path.isfile = orig_isfile
         mod.time.sleep = orig_sleep
+
+
+
+@test
+def T64_a_silent_session_is_stopped_and_resumed_for_a_handover():
+    c = Ctx("t64", [task("A")], {"A.builder": [dict(W("wip.txt"), nocommit=True, sleep=90),
+                                               dict(W("wrap.txt"), status="continue", next="finish the last case"), W("a.txt")]},
+            task_timeout_s=60, task_ceiling_s=120, stall_s=4)
+    t0 = time.time()
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight")
+    assert rc != 999 and time.time() - t0 < 80, "the silent session was not stopped before its ceiling"
+    assert c.st() == {"A": "done"} and {"wip.txt", "wrap.txt", "a.txt"} <= c.on_main(), (c.st(), out[-900:])
+    b = c.calls("A", "builder")
+    assert len(b) == 3, b
+    assert b[1]["resume"] and b[1]["wrapup"] and b[0]["sid"] and b[1]["sid"] == b[0]["sid"], "the killed session was not resumed for its handover"
+    assert not b[2]["resume"] and b[2]["own_note"], "the next session did not get the handover note"
+    s = c.state()["A"]
+    assert s["pre_audit_fails"] == 0 and s["continues"] == 0, s
+
+
+@test
+def T65_continue_is_a_handover_and_is_capped():
+    plan = {"A.builder": [dict(W("p1.txt"), status="continue", next="n1"), dict(W("p2.txt"), status="continue", next="n2"), W("a.txt")]}
+    c = Ctx("t65", [task("A", effort="high")], plan)
+    c.run("run", "--workers", "1", "--skip-preflight")
+    assert c.st() == {"A": "done"} and {"p1.txt", "p2.txt", "a.txt"} <= c.on_main(), c.st()
+    b = c.calls("A", "builder")
+    assert len(b) == 3 and b[2]["own_note"] and not any(x["resume"] for x in b), b
+    assert all(x["effort"] == "high" for x in b), "the task's effort level was not passed"
+    c2 = Ctx("t65b", [task("A")], plan, max_continues=1)
+    c2.run("run", "--workers", "1", "--skip-preflight")
+    assert c2.st() == {"A": "needs_human"} and len(c2.calls("A", "builder")) == 2, (c2.st(), c2.calls("A"))
+
+
+@test
+def T66_a_result_block_is_read_from_the_transcript():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run2_t66", os.path.join(KIT, "run2.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    home = os.path.join(BASE, "t66_home")
+    d = os.path.join(home, ".claude", "projects", "C--x-wt2-w1")
+    os.makedirs(d, exist_ok=True)
+    sid = "0000-t66"
+    fence = "`" * 3
+    blk = fence + "run2_result\n" + json.dumps({"status": "ready", "summary": "s"}) + "\n" + fence
+    rows = [{"type": "user", "message": {"content": fence + 'run2_result\n{"status": "needs_human"}\n' + fence}},
+            {"type": "assistant", "message": {"content": [{"type": "text", "text": "done\n" + blk}]}},
+            {"type": "assistant", "message": {"content": [{"type": "text", "text": "the background test finished, all good"}]}}]
+    with open(os.path.join(d, sid + ".jsonl"), "w", encoding="utf-8") as f:
+        f.write("\n".join(json.dumps(r) for r in rows) + "\n")
+    saved = {k: os.environ.get(k) for k in ("USERPROFILE", "HOME")}
+    os.environ["USERPROFILE"] = os.environ["HOME"] = home
+    try:
+        got = mod.parse_block(mod.transcript_reply(sid), "run2_result")
+        assert got.get("status") == "ready", got
+        assert mod.transcript_reply("no-such-session") == ""
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+SLOW_CONFTEST = ("import pytest\ndef pytest_configure(config):\n"
+                 "    config.addinivalue_line('markers', 'slow: long test')\n")
+
+
+@test
+def T67_quick_merges_skip_slow_tests_and_a_red_main_is_not_blamed_on_the_next_train():
+    c = Ctx("t67", [task("A", 2, tests=""), task("B", 2, deps=("A",), tests="")],
+            {"A.builder": [W("px2_twin/sims/bolt/rail.py")], "B.builder": [W("px2_twin/sims/shot/sim.py")]},
+            merge_affected_only=True, tier3_always_full=False, full_suite_every=2, light_merge_paths=[],
+            suite_shards=2, merge_quick_marker="not slow")
+    for d_rel in ("px2_twin/sims/bolt", "px2_twin/sims/shot"):
+        os.makedirs(os.path.join(c.main, *d_rel.split("/")), exist_ok=True)
+    for rel in ("px2_twin/__init__.py", "px2_twin/sims/__init__.py", "px2_twin/sims/bolt/__init__.py",
+                "px2_twin/sims/shot/__init__.py"):
+        open(os.path.join(c.main, *rel.split("/")), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "sims", "bolt", "rail.py"), "w").write("X = 1\n")
+    open(os.path.join(c.main, "px2_twin", "sims", "shot", "sim.py"), "w").write("Y = 1\n")
+    open(os.path.join(c.main, "conftest.py"), "w", newline="\n").write(SLOW_CONFTEST)
+    # A's rail.py ("A work") no longer imports: only the slow test sees it
+    recorder(c, "px2_twin/sims/bolt/test_rail.py",
+             "import pytest\n@pytest.mark.slow\ndef test_rail_imports():\n"
+             "    if os.path.basename(os.getcwd()) == 'merge':\n"
+             "        open(os.path.join(os.environ['PX2_ROOT'], 'test_runs.txt'), 'a').write('rail_slow\\n')\n"
+             "    from px2_twin.sims.bolt import rail\n    assert rail.X == 1\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "sim packages and a slow test")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=300)
+    assert c.st() == {"A": "done", "B": "done"}, (c.st(), out[-1200:])
+    assert "-m 'not slow'" in out, out[-1200:]
+    ran = test_runs(c)
+    assert ran.count("rail_slow") == 2, ("the slow test runs at the periodic full suite and on main alone, never "
+                                         "in A's quick merge", ran)
+    assert "MAIN IS RED: px2_twin/sims/bolt/test_rail.py" in out, out[-1200:]
+    assert "px2_twin/sims/bolt/test_rail.py" in c.text("MAIN_RED.md"), c.text("MAIN_RED.md")
+    st = json.load(open(os.path.join(c.root, "run2_state", "state.json")))
+    assert st.get("main_red") == ["px2_twin/sims/bolt/test_rail.py"], st.get("main_red")
+    assert st.get("merges_since_full") == 2 and not st.get("green_sha"), (st.get("merges_since_full"), st.get("green_sha"))
+    quick = json.loads(c.text("suite_durations_quick.json") or "{}")
+    assert "px2_twin/sims/bolt/test_rail.py" in quick, ("the quick run's file times go to their own file", quick)
+
+
+@test
+def T68_a_quick_run_that_selects_nothing_passes():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run2_under_test", os.path.join(KIT, "run2.py"))
+    r2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r2)
+    d = os.path.join(BASE, "t68")
+    os.makedirs(os.path.join(d, "tests"))
+    open(os.path.join(d, "conftest.py"), "w", newline="\n").write(SLOW_CONFTEST)
+    open(os.path.join(d, "tests", "test_long.py"), "w", newline="\n").write(
+        "import pytest\n@pytest.mark.slow\ndef test_long():\n    assert False\n")
+    s = dict(r2.DEFAULTS, python=PY, omp_threads=1, suite_shards=2)
+    res, _, tail = r2.run_tests(s, d, None, 120, marker="not slow")
+    assert res == "pass", (res, tail)
+    res, _, tail = r2.run_tests(s, d, None, 120, only_files=["tests/test_long.py"], marker="not slow")
+    assert res == "pass", (res, tail)
+    res, _, tail = r2.run_tests(s, d, None, 120)
+    assert res == "fail", ("without the marker the slow test runs", res, tail)
 
 
 def main() -> int:
