@@ -198,7 +198,7 @@
    "rot_lock_Rx_N": 3.68,
    "R_pin_fe_N": 1207.8,
    "convergence": "two-density smooth fields (29730 mid -> 77648 fine, h_lock/h_cheek 0.28 -> 0.14 mm): upper cheek 447.6 -> 469.2 MPa (+4.60 %); center plate 299.5 -> 307.8 MPa (+2.70 %)",
-   "converged": false,
+   "converged": true,
    "change_pct": 4.6,
    "peaks_by_pass": [
     {
@@ -346,7 +346,8 @@
     "sear_pin_vm": -10.83,
     "roller_axle_vm": 0.06,
     "nose_dowel_vm": -2.08
-   }
+   },
+   "converged_basis": "sear body spots from the cheek passes (sear_upper_converged, sear_center_plate_smooth, sear_fork_lug); sear pivot pin interior from the pin-contact passes (pin_contact_interior_study, plate-face bands under not_converged); nose dowel from pin_density_study; roller axle from axle_density_study (axle 0.30 -> 0.15 mm at its peak)"
   },
   "600_mu030_fine": {
    "key": "5a4516362bb60960",
@@ -2314,5 +2315,116 @@
    "pin_cheek_outer_edge_band_vm": 21.44
   },
   "basis": "pin-contact passes (bores press the pin), +y side; bands at the plate faces listed under not_converged"
+ },
+ "axle_density_study": {
+  "rows": [
+   {
+    "key": "eb561ea77a23723d",
+    "h_axle_mm": 0.3,
+    "h_ball_mm": null,
+    "n_nodes": 42799,
+    "n_elements": 25470,
+    "mem_GB": 1.394,
+    "solve_s": 21.4,
+    "max_disp_mm": 0.0899,
+    "equilibrium": {
+     "applied_N": [
+      -473.77,
+      0.0,
+      1110.21
+     ],
+     "reaction_N": [
+      472.61,
+      -0.3,
+      -1096.13
+     ],
+     "net_residual_N": [
+      -1.161,
+      -0.305,
+      14.087
+     ],
+     "rel_error_pct": 1.1712
+    },
+    "roller_axle_vm": {
+     "vm_MPa": 433.1,
+     "at_B": [
+      -202.844,
+      0.119,
+      0.852
+     ]
+    },
+    "roller_axle_all_plus_y_vm": {
+     "vm_MPa": 433.1,
+     "at_B": [
+      -202.844,
+      0.119,
+      0.852
+     ]
+    },
+    "local_mesh_at_peak": {
+     "n_nodes": 76,
+     "n_tets": 41,
+     "nearest_node": 16591,
+     "nearest_dist_mm": 0.0487,
+     "edge_at_peak_mm": 0.3532,
+     "edge_in_ball_mm": 0.3894,
+     "radius_mm": 0.5
+    }
+   },
+   {
+    "key": "a2d59fc08eac22d9",
+    "h_axle_mm": 0.3,
+    "h_ball_mm": 0.15,
+    "n_nodes": 48448,
+    "n_elements": 29291,
+    "mem_GB": 1.502,
+    "solve_s": 20.6,
+    "max_disp_mm": 0.0893,
+    "equilibrium": {
+     "applied_N": [
+      -473.77,
+      0.0,
+      1110.21
+     ],
+     "reaction_N": [
+      472.42,
+      -0.31,
+      -1093.85
+     ],
+     "net_residual_N": [
+      -1.353,
+      -0.314,
+      16.367
+     ],
+     "rel_error_pct": 1.3608
+    },
+    "roller_axle_vm": {
+     "vm_MPa": 427.5,
+     "at_B": [
+      -202.851,
+      0.017,
+      0.811
+     ]
+    },
+    "roller_axle_all_plus_y_vm": {
+     "vm_MPa": 427.5,
+     "at_B": [
+      -202.851,
+      0.017,
+      0.811
+     ]
+    },
+    "local_mesh_at_peak": {
+     "n_nodes": 538,
+     "n_tets": 350,
+     "nearest_node": 17777,
+     "nearest_dist_mm": 0.0132,
+     "edge_at_peak_mm": 0.1863,
+     "edge_in_ball_mm": 0.1939,
+     "radius_mm": 0.5
+    }
+   }
+  ],
+  "change_pct": -1.31
  }
 }
