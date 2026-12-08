@@ -20,7 +20,8 @@ inside the LimbClamp model: it has no field of its own).
    154 gr shot peak and dry fire (`docs/handoffs/DRY-PAST.md`), from the effort timeline / shot sim; equilibrium
    within 1 %, two-density convergence, sharp corners and threads in `not_converged`.
 4. **Compare spot by spot** with the four hand rows above (FE, hand, ratio, margin); every gap over 15 % explained.
-   A failing spot: the part's functions first, then the smallest change that keeps them, numbers before and after.
+   A failing spot: report it plainly (spot, case, stress against the allowable, load at first yield); no CAD change and
+   no resize study (Gabriel 12-08: nothing is resized until the twin is complete; he decides then).
 5. **Fields:** v1.1 for every listed node (both sides, `mirror_y` checked where used), linear `scaling` on `Ts_N`.
    Register in `data/fe_fields/manifest.d/FE-KNOB.json`; `export-all` idempotent from the cache.
 
