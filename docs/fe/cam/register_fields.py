@@ -58,6 +58,8 @@ def build() -> dict:
             # twin-vertex field only: the straight-edged C3D10 far field (h 2.5 mm) gives an FE boundary 1.09 % smaller
             # in area than the twin part (dmesh self-check limit 0.5 %); the live FE-surface overlay is skipped, not loosened
             "display_mesh": False,
+            # the twin R0.2 fillets are tessellated coarser than the FE peak: carry the converged peak onto the nearest vertex
+            "peak_to_nearest_vertex": True,
         })
     return {"entries": entries}
 

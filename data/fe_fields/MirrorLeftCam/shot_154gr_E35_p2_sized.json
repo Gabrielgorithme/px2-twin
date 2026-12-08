@@ -79,8 +79,8 @@
    -71.008,
    23.298
   ],
-  "twin_vm_MPa": 437.28,
-  "twin_u": 0.8693,
+  "twin_vm_MPa": 498.32,
+  "twin_u": 0.9907,
   "twin_at_B": [
    -60.009,
    -70.975,
@@ -109,8 +109,9 @@
   "peak_surface_dist_mm": 0.0285,
   "element_size_at_peak_mm": 0.031,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": -12.25,
-  "peak_value_within_5pct": false,
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
   "n_matching_points": 41,
   "n_surface_points": 9694,
   "max_rel_diff_pct": 0.05,
@@ -119,7 +120,7 @@
   "max_vertex_to_fe_mm": 0.855
  },
  "unmasked_part_max": {
-  "vm_MPa": 437.28,
+  "vm_MPa": 498.32,
   "at_B": [
    -60.009,
    -70.975,

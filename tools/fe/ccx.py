@@ -321,6 +321,7 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     nodal_ext = np.zeros((N, 3), dtype=float)
     loads_applied: list[dict] = []
     cl, dl = [], []
+    cload_g = np.zeros((N, 3), dtype=float)   # concentrated loads in the global frame (rotated on *TRANSFORM nodes)
     for i, ld in enumerate(c["loads"]):
         if "rot_inertia" in ld:
             # D'Alembert angular-acceleration body force (net force 0, exact torque about the axis): FE-CAM dynamic cases
@@ -329,7 +330,7 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             applied += r_f.sum(0)
             loads_applied.append(dict(index=i, kind="rot_inertia", torque_Nmm=float(ld["rot_inertia"]["torque_Nmm"]),
                                       actual_N=[float(v) for v in r_f.sum(0)]))
-            cl += [f"{n + 1},{d + 1},{v:.9g}\n" for n, row in zip(r_ids, r_f) for d, v in enumerate(row) if v != 0.0]
+            cload_g[r_ids] += r_f
             continue
         fidx = faces_or_fail(mesh, ld["on"], f"load {i}")
         if "pressure" in ld:
@@ -363,7 +364,27 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
         nodal_ext[ids] += f
         applied += f_sum
         applied_effort += float(np.linalg.norm(f_sum))
-        cl += [f"{n + 1},{d + 1},{v:.9g}\n" for n, row in zip(ids, f) for d, v in enumerate(row) if v != 0.0]
+        cload_g[ids] += f
+    # CalculiX reads a CLOAD on a node of a *TRANSFORM set in that set's local frame: rotate those to (r, theta, z)
+    node_cyl: dict[int, tuple[np.ndarray, np.ndarray]] = {}
+    for fx, nid0 in zip(c["fix"], fix_node_ids):
+        if fx.get("cyl"):
+            a0 = np.asarray(fx["cyl"][0], float)
+            ez = np.asarray(fx["cyl"][1], float)
+            ez = ez / np.linalg.norm(ez)
+            for n0 in nid0:
+                node_cyl[int(n0)] = (a0, ez)
+    for n0 in np.nonzero(np.any(cload_g != 0.0, axis=1))[0]:
+        fg = cload_g[n0]
+        if int(n0) in node_cyl:
+            a0, ez = node_cyl[int(n0)]
+            dpt = mesh.nodes[n0] - a0
+            rv = dpt - (dpt @ ez) * ez
+            rn = float(np.linalg.norm(rv))
+            if rn > 1e-12:
+                er = rv / rn
+                fg = np.array([fg @ er, fg @ np.cross(ez, er), fg @ ez])
+        cl += [f"{n0 + 1},{d + 1},{v:.9g}\n" for d, v in enumerate(fg) if v != 0.0]
     if cl:
         b.write("*CLOAD\n" + "".join(cl))
     if dl:

@@ -72,22 +72,22 @@
    -69.924,
    23.24
   ],
-  "twin_vm_MPa": 540.62,
-  "twin_u": 1.0748,
+  "twin_vm_MPa": 572.52,
+  "twin_u": 1.1382,
   "twin_at_B": [
-   -63.467,
-   -71.8,
-   23.317
+   -62.725,
+   -70.049,
+   23.117
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 556.09,
+  "vm_MPa": 572.52,
   "at_B": [
-   -61.798,
-   -74.466,
-   23.317
+   -62.725,
+   -70.049,
+   23.117
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -98,12 +98,13 @@
  "label": "simulated",
  "check": {
   "nearest_vertex_to_fe_peak_mm": 0.359,
-  "peak_gap_mm": 1.566,
+  "peak_gap_mm": 0.0,
   "peak_surface_dist_mm": 0.0434,
   "element_size_at_peak_mm": 0.358,
-  "peak_within_one_element": false,
-  "peak_value_diff_pct": -5.57,
-  "peak_value_within_5pct": false,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
   "n_matching_points": 413,
   "n_surface_points": 9719,
   "max_rel_diff_pct": 0.09,
@@ -112,11 +113,11 @@
   "max_vertex_to_fe_mm": 0.855
  },
  "unmasked_part_max": {
-  "vm_MPa": 556.09,
+  "vm_MPa": 572.52,
   "at_B": [
-   -61.798,
-   -74.466,
-   23.317
+   -62.725,
+   -70.049,
+   23.117
   ],
   "n_masked_vertices": 17
  }

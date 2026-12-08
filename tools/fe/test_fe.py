@@ -177,7 +177,7 @@ def test_c3d10_interpolation_curved_tet():
 
 def test_fe_field_demo_export():
     d = REPO / "data" / "fe_fields"
-    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_")]
+    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_") and p.parent.name != "manifest.d"]   # manifest.d/ holds study registrations (Run 3), not fields
     assert metas, "no demo field exported"
     for mp in metas:
         m = json.loads(mp.read_text(encoding="utf-8"))

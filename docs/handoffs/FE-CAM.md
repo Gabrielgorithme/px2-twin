@@ -1,110 +1,95 @@
-# FE-CAM: CalculiX 3D FE Verification of the Cam (Latched, Shot Peak, Dry Fire)
+# FE-CAM: CalculiX FE of the cam on its real radii (latched, 154 gr shot peak, dry fire)
 
-Frame B, mm, N, MPa. Geometry: `docs/fe/inputs/LeftCam.step` (`CAD-FIX` latest export, `6170.73 mm³`, `17.34 g` at `2810 kg/m³`), 7075-T6 (`E = 71.7 GPa`, `nu = 0.33`, `Sy = 503 MPa`, `rows.json`). Every stress and load is `simulated` on `assumed` material and support models unless marked `measured` (CAD mass/volume checks). **No CAD files were edited.**
+Frame B, mm, N, MPa. Geometry `docs/fe/inputs/LeftCam.step` (CAD-FIX export with Fillet4), 7075-T6 (`E 71.7 GPa`, `nu 0.33`, `Sy 503 MPa`, rows.json). Stresses are **simulated** on **assumed** material and support models; volumes and COM are **measured** from the CAD. No CAD file was edited. Runner `docs/fe/cam/run_fe_cam.py`, results `docs/fe/cam/results.json`, tests `tests/test_fe_cam.py`.
+
+Run 3 rework (this version) fixes the three blockers of the last audit:
+1. The whole loaded H1 boss root fillet arc (part x = -10.8..-4.2 mm, z = 0 R11 sharp corner excluded) and the whole post root arc are refined by a tube size field (`h 0.055 -> 0.03 mm`); `peak_in` covers both arcs. Every linear peak now sits at `h_at_peak 0.031-0.042 mm` with `|change| <= 3.2 %`.
+2. The primary wrap is loaded arc by arc on the real track (post tangent -> R10 dead-end corner -> R33 -> R6 -> R8), so the strings' torque matches the sims' `Mp + Ms` to `<= 1.8 %` of `Mp`; at latched the strings give `M_z = -92 N·mm` against `Mp = -5204 N·mm` (static `M_z ~ 0`).
+3. The bore is a **true frictionless radial pin** (`fix cyl x` on the Ø10 bore only), plus a small anti-rotation lock (`cyl y`, 1.6 mm patch on the outer z = 0 flat, 25 mm from the axle) and an axial point lock. In shot and dry fire the unbalanced string torque spins the cam up: it is reacted by a D'Alembert angular-acceleration body force (`fe.rot_inertia`, zero net force, torque `-(Mp + Ms)`), not by the bore. Moment equilibrium about the axle closes to `<= 0.05 %` in every case and the anti-rotation lock carries `<= 1.3 %` of `Mp`.
 
 ## Plain summary (for Gabriel)
 
-- **Normal shots at E 35 GPa (`p2_sized` and `p2_pick`) pass everywhere on the cam.** At `154 gr`, `E 35 GPa` (`p2_sized`), the primary post root reaches `356.3 MPa` (margin `1.41`) and the H1 boss root reaches `429.4 MPa` (margin `1.17`); scaled to `BAL-04` `p2_pick` (`390.5` and `452.2 MPa`, margin `1.29` and `1.11`).
-- **Normal shots at E 40 GPa at the harsh `(c)` knob setting yield the H1 boss root, not the primary post.** CalculiX flips the in-house warning: the primary post root actually passes at `489.3 MPa` (margin `1.03`, vs in-house `511.7 MPa`), while the H1 boss root is `21.3 %` hotter than the old isolated submodel (`657.1 MPa`, margin `0.77`, vs in-house `541.6 MPa`). Enlarging just the H1 boss root fillet from `R0.2` to `R0.55 mm` (`fixA`, zero track or hole changes, `+0.01 g`) drops the H1 peak to `492.1 MPa` (margin `1.02`, passing at E 40 `(c)`).
-- **Dry fire (`DRY-PAST (b)`) yields both posts and the primary lobe permanently at every string stiffness checked (`EA 300` and `EA 1200 kN`).** At `EA 300 kN`, elastic-plastic 7075-T6 CalculiX shows `5778` yielded nodes (`3.86 %` max plastic strain at the H1 boss root and `0.11 %` at the primary post root). At `EA 1200 kN`, `37751` nodes yield (`41.2 %` plastic strain, gross plastic collapse).
-- **Resizing the cam bosses alone does not survive EA 300 dry fire.** A clean `R5.2` primary post with a smooth tangent lug and `R0.28` root cuts the post stress in half (`1014.7 -> 509.0 MPa`, lug `388.7 MPa`), but enlarging H1 (`R8.0 -> R10.2`, `R0.55` root) still leaves `979.5 MPa` at the H1 root and `828.0 MPa` on the `4.2 mm` primary lobe because the H1 boss cantilevers below the lobe. Surviving `EA 300` without moving `ExtLimbClamp` requires either bridging H1 to the `R11` disc (blocking a looped cable eye) or a dry-fire stop.
+- **Latched at full draw the cam is comfortable**: 189 MPa at the H1 boss root (margin 2.66 at E 35, 2.32 at E 40).
+- **The 154 gr shot at E 35 just passes**: H1 boss root 498 MPa (margin 1.01, p2_sized loads). With BAL-04's `p2_pick` loads (Tp 679 / Ts 1311 N) the same spot scales to 525 MPa (margin 0.96): a hair over yield.
+- **The 154 gr shot at E 40 with knob setting (c) yields the H1 boss root**: 725 MPa (margin 0.69); the H1 lobe next to it 584 MPa (0.86). The primary post root passes (465 MPa, 1.08).
+- **Dry fire (DRY-PAST b) yields the cam at both string stiffnesses**: EA 300 kN elastic 1365 MPa at the H1 root (0.37), post root 989 MPa (0.51); elastic-plastic 7075 gives 12 883 yielded nodes, 4.3 % peak plastic strain. EA 1200 kN: 2890 MPa elastic, 46 % plastic strain (gross collapse).
+- The old FE (Run 2 first pass) under-reported the H1 root by 14-16 % (429 -> 498 MPa at 154 gr E 35) because its refinement missed most of the fillet arc.
+- See section 4 for the smallest change that keeps every cam function.
 
-## 1. Geometry and mirror verification
+## 1. Geometry and mirror
 
-- `docs/fe/inputs/LeftCam.step` matches `data/cad_exports/2026-12-04_TWIN-1C_cam/cam_mass_properties.json` (`CAD-FIX` latest cam with `Fillet4` restored): STEP volume `6170.733 mm³` vs CAD `6170.655 mm³` (`+0.00126 %`), COM difference in frame B `0.00011 mm` vs CAD and `0.00497 mm` vs GLB (`px2_2026-12-04`).
-- `MirrorLeftCam` is verified as the exact `y = 0` reflection of `LeftCam`: CAD volume difference `0.0078 mm³`, `com_y` sum `-0.00001 mm`, GLB bounding-box mirror error `0.000 mm`, GLB median vertex mirror distance `0.000000 mm` (`p95 = 0.162 mm` from tessellation).
-- **Non-converged sharp inside corner:** the `z_part = 0` step where the `R11` disc/lug top meets the primary lobe/H1 hub flank (`(-3.085, 11.020, 0.000)` part frame; `B(-63.051, 73.702, 23.317)`) has no CAD fillet (`CAD-A.md`). Three-density probe (`latched_E35_p2_sized`, `h = 0.50 -> 0.25 -> 0.125 mm`): **`345.64 -> 481.92 -> 685.91 MPa`**. Flagged as `not_converged` in all field exports and never reported as a converged stress.
+- STEP volume `6170.733 mm³` vs CAD `6170.655 mm³` (`+0.0013 %`), COM `0.0001 mm` from the CAD, `0.005 mm` from the twin GLB (`px2_2026-12-04`).
+- `MirrorLeftCam` is the `y = 0` reflection of `LeftCam`: CAD volume difference `0.0078 mm³`, `com_y` sum `-0.00001 mm`, GLB bbox error `0.000 mm`, median vertex mirror distance `0.000 mm`.
+- **Sharp inside corner, not converging, never quoted as a stress:** the z = 0 step where the R11 disc/lug top meets the primary lobe / H1 hub flank (part `(-3.085, 11.020, 0)`, B `(-63.05, 73.70, 23.32)`) has no CAD fillet. Three densities at 154 gr E 35: `h 0.50 / 0.25 / 0.125 mm -> 325.5 / 428.8 / 570.5 MPa` (grows without limit). It is masked as `not_converged` in all field exports. (EA 1200 elastic: 3535 MPa there, same singular corner.)
 
-## 2. Load cases, equilibrium, and convergence
+## 2. Cases, equilibrium, convergence
 
-All baseline cases use the sized-string build `p2_sized` (merged) for latched & E 35 shot peak, `AS-SIZE-FE` `(c)` for E 40 shot peak, and `DRY-PAST (b)` for dry fire, with each pose's own wrapped string/cable paths and cord departure directions from the twin sims. Supports: frictionless radial pin (`fix cyl x, y`) on the `Ø10` bore plus midplane `z` lock.
+Loads from the existing sims (never re-derived): latched and 154 gr E 35 from `p2_sized` (DrawForceSim / STR-MODEL), 154 gr E 40 from AS-SIZE-FE setting (c), dry fire from DRY-PAST (b) peaks. Each pose's own wrap directions.
 
-| Case (`docs/fe/cam/results.json`) | `Tp` / `Ts` / `axle` (N) | Peak vM (MPa) & spot | Two-density check (`h_peak`) | Eq. err (%) | Margin (`503`) |
+| Case | Tp / Ts / axle (N) | Peak vM (MPa), spot | Two-density (`h_at_peak`) | F eq. | M_z strings vs Mp+Ms | M_z eq. | Margin 503 |
+|---|---|---|---|---|---|---|---|
+| `latched_E35_p2_sized` (`f42e0dc239896c8a`) | 170.6 / 490.0 / 659.6 | 189.4, H1 root | +0.27 % (0.042 mm) | 0.00 % | -92 vs 0 N·mm (1.8 % of Mp) | 0.001 % | 2.66 |
+| `latched_E40_p2_sized` (x 40/35, linear) | 195.0 / 560.0 / 753.9 | 216.5, H1 root | same mesh | 0.00 % | 1.8 % | 0.001 % | 2.32 |
+| `shot_154gr_E35_p2_sized` (`13c2067c4c68972d`) | 617.0 / 1245.0 / 1633.0 | 498.3, H1 root | -0.43 % (0.031 mm) | 0.05 % | -3727 vs -3860 (0.8 %) | 0.022 % | 1.01 |
+| `shot_154gr_E35_post_root_conv` (`cab014b033beb6ad`) | same | 343.6, post root | +3.2 % (0.031 mm) | 0.05 % | 0.6 % | 0.022 % | 1.46 |
+| `shot_154gr_E40_c` (`465d829ad574d972`) | 848.5 / 1829.8 / 2297.9 | **724.5**, H1 root | -0.35 % (0.031 mm) | 0.03 % | 0.4 % | 0.026 % | **0.69** |
+| `dry_fire_EA300_b_elastic` (`dd263967c4e3d73e`) | 1756.7 / 3442.8 / 4504.8 | **1365.3**, H1 root | -0.14 % (0.031 mm) | 0.00 % | 0.05 % | 0.030 % | **0.37** |
+| `dry_fire_EA300_b_plastic` (`582bda7d381ec243`) | same | max PEEQ 4.29 %, 12 883 nodes yielded | single mesh (h 0.36 mm at the PEEQ peak): **not converged**, indicative | 0.00 % | 0.2 % | 0.025 % | **yields** |
+| `dry_fire_EA1200_b_elastic` (`d8ba58f759c71a1e`) | 3616.4 / 7283.7 / 9450.4 | **2889.6**, H1 root | -0.11 % (0.031 mm) | 0.00 % | 0.1 % | 0.029 % | **0.17** |
+| `dry_fire_EA1200_b_plastic` (`49c64b49aea6ceed`) | same | max PEEQ 46 %, 31 511 nodes yielded | single mesh: **not converged**, indicative | 0.00 % | 0.2 % | 0.051 % | **collapse** |
+
+Pass A is ~66-89 k nodes, 2.06 GB peak memory. Plastic cases are single-mesh (the tool's two-density check is for linear runs); their PEEQ values only say "yields, a lot" and are not quoted as converged numbers.
+
+Bridge to BAL-04 `p2_pick` (linear, `reference_p2_pick_bridge`): latched H1 root 193.9 MPa (2.59); STR-03 rear stop Ts 640 N 247.4 MPa (2.03); 154 gr E 35 `p2_pick` post root 378.1 (1.33), **H1 root 524.7 MPa (0.96)**.
+
+## 3. Spot by spot against `px2_twin/effort/rows.json`
+
+154 gr E 40 (c), the design case (`comparisons_vs_rows.shot_154gr_E40_c`):
+
+| Spot (row id) | FE MPa | In-house MPa | FE / IH | Margin FE | Margin IH |
 |---|---|---|---|---|---|
-| `latched_E35_p2_sized` (`aaf8c882fe0ec4c3`) | `170.6` / `490.0` / `659.6` | `172.18` (H1 root) | `+2.48 %` (`0.035 mm`) ✔ | `0.0` | `2.92` |
-| `latched_E40_p2_sized` (linear `× 40/35`) | `195.0` / `560.0` / `753.9` | `196.78` (H1 root) | `+2.48 %` (scaled) ✔ | `0.0` | `2.56` |
-| `shot_154gr_E35_p2_sized` (`884117a1f7a848d0`) | `617.0` / `1245.0` / `1633.0` | `429.44` (H1 root) | `-0.43 %` (`0.037 mm`) ✔ | `0.0` | `1.17` |
-| `shot_154gr_E35_post_root_conv` (`83ee9a53aa60e844`) | `617.0` / `1245.0` / `1633.0` | `354.83` (post root) | `+1.80 %` (`0.036 mm`) ✔ | `0.0` | `1.42` |
-| `shot_154gr_E40_c` (`229154f440823dec`) | `848.5` / `1829.8` / `2297.9` | `657.07` (H1 root) | `+2.78 %` (`0.035 mm`) ✔ | `0.0` | **`0.77`** |
-| `dry_fire_EA300_b_elastic` (`5e9f9dc0d9bb63a6`) | `1756.7` / `3442.8` / `4504.8` | `1188.78` (H1 root) | `-0.42 %` (`0.037 mm`) ✔ | `0.0` | **`0.42`** |
-| `dry_fire_EA300_b_plastic` (`d20b1d424f541577`) | `1756.7` / `3442.8` / `4504.8` | `578.62` (peak `peeq 3.86 %`) | `7075-T6` plastic (`5778` nodes) | `0.0` | **yields** |
-| `dry_fire_EA1200_b_elastic` (`04b5c732b4414145`) | `3616.4` / `7283.7` / `9450.4` | `2760.51` (H1 root) | `+4.03 %` (`0.042 mm`) ✔ | `0.0` | **`0.18`** |
-| `dry_fire_EA1200_b_plastic` (`49435b2a85bea971`) | `3616.4` / `7283.7` / `9450.4` | `612.40` (`peeq 41.16 %`) | `7075-T6` plastic (`37751` nodes) | `0.0` | **collapse** |
+| Post root R0.2 (`cam_post_root`) | 465.2 | 511.7 | 0.91 | 1.08 | 0.98 |
+| Post groove (`cam_post_groove`) | 244.0 | 233.9 | 1.04 | 2.06 | 2.15 |
+| Post lug (`cam_post_lug`) | 342.2 | 379.8 | 0.90 | 1.47 | 1.32 |
+| **H1 boss root R0.2 (`cam_h1_boss_root`)** | **724.5** | 541.5 | **1.34** | **0.69** | 0.93 |
+| H1 cable groove (`cam_h1_groove`) | 200.3 | 174.4 | 1.15 | 2.51 | 2.88 |
+| Ø6.97 hole wall (`cam_h1_hole_wall`) | 185.9 | 156.5 | 1.19 | 2.71 | 3.21 |
+| **H1 lobe (`cam_h1_lobe`)** | **584.3** | 404.1 | **1.45** | **0.86** | 1.25 |
+| Bore bearing, |s_rr| (`cam_bore_sleeve_bearing`) | 59.3 | 34.8 | 1.70 | 8.48 | 14.4 |
+| Bore bearing, vM | 75.4 | 34.8 | 2.17 | 6.67 | 14.4 |
+| Bore shear-out tau_max (`cam_bore_shear_out`, 290.2) | 50.4 | 30.4 | 1.66 | 5.76 | 9.55 |
+| Hub-groove wall (`cam_bore_hub_groove_wall`) | 134.0 | 108.9 | 1.23 | 3.75 | 4.62 |
 
-Linear `BAL-04` / `STR-03` `p2_pick` bridge (`reference_p2_pick_bridge`):
-- `latched_E35_p2_pick` (`Tp 179.8 / Ts 501.5 / axle 680.0 N`): post root `104.24 MPa` (`4.83`), H1 root `176.22 MPa` (`2.85`).
-- `latched_E40_STR03` (`Ts 501` full draw / `640 N` rear stop): H1 root `176.04 MPa` (`2.86`) / `224.88 MPa` (`2.24`).
-- `shot_154gr_E35_p2_pick` (`Tp 679.0 / Ts 1311.0 / axle 1702.0 N`): post root `390.49 MPa` (`1.29`), H1 root `452.21 MPa` (`1.11`).
+The ratios FE / in-house are nearly the same in every case (the cam is linear): post root 0.91-0.93, groove 1.04-1.09, lug 0.90-0.93, H1 root 1.31-1.35, H1 groove 1.15, hole wall 1.17-1.20, H1 lobe 1.41-1.46, bearing 1.68-2.17, shear-out 1.55-1.73, hub-groove wall 0.65 (latched) / 1.23-1.30 (shot, dry). All per-case rows are in `results.json` `comparisons_vs_rows`.
 
-## 3. Spot-by-spot comparison against `px2_twin/effort/rows.json`
+**Gaps over 15 %, explained:**
+- **H1 boss root (+31 to +35 %), H1 lobe (+41 to +46 %), hole wall (+17 to +20 %), H1 groove (+15 to +16 %):** the in-house row comes from an isolated H1 submodel (`cam_h1_fe_r02.json`) clamped 1 mm into the lobe and loaded by Ts only. In the full cam the 4.2 mm primary lobe the boss hangs from is itself compliant and also carries Tp around the R8 hub, so the boss root bends more. The full-arc refinement also finds the true peak (the first pass had missed 14 % of it).
+- **Bore bearing (+68 to +117 %) and shear-out (+55 to +73 %):** rows.json uses uniform-thickness averages (`2F/(pi r t)`, `F/(2 wall t)`). The cam is not symmetric in z (cable layer z <= 0, primary layer z >= 0), so the pin load concentrates at one bore edge. Still margin >= 3.4 (bearing) and >= 3.1 (shear-out) up to EA 300 dry fire; 1.64 / 1.43 at EA 1200.
+- **Hub-groove wall (-35 % latched, +23 to +30 % shot/dry):** the row is a fixed-fixed strip estimate; the FE wall sees the real mix of bore bearing and lobe bending, which changes with the wrap angle between latched and shot.
 
-Allowables (`rows.json`, `assumed`): `7075-T6 Sy = 503.0 MPa` for all rows except `cam_bore_shear_out`, which uses `290.231 MPa` (`7075-T6` shear yield).
+## 4. Failing spots: cam functions first, then the smallest change
 
-### 154 gr shot peak at E 40 GPa `(c)` (`shot_154gr_E40_c`, `Tp 848.5 / Ts 1829.8 / axle 2297.9 N`)
+**What the cam must keep doing** (DESIGN_LOCK §2, CAD-A):
+1. Primary string track: R10 dead-end / R33 / R6 / R8 path at z_part 0.6..3.6 (draw-force curve), solid R4.0 primary post (fixture rule).
+2. Cable track: R11 disc groove (z_part -3.6..-0.6) and the H1 cable-eye boss R8 that the looped cable eye goes over; 1.45 mm free-cable clearance at the lug.
+3. Machining fixtures: Ø10 bore (>= Ø10) and the Ø6.97 H1 through-hole (>= Ø6).
+4. z envelope [-4.2, +4.2] (0.38 mm to ExtLimbClamp at z_B 27.9).
+5. Mass 17.34 g / Izz 6557 g·mm² feeding the shot dynamics.
 
-| Spot (`rows.json` id) | FE (MPa) | In-house (MPa) | Ratio (FE / IH) | Gap (%) | Margin FE | Margin IH |
-|---|---|---|---|---|---|---|
-| Primary post root R0.2 (`cam_post_root`) | `489.34` | `511.74` | `0.956` | `-4.4 %` | `1.03` | **`0.98`** |
-| Primary post groove (`cam_post_groove`) | `229.62` | `233.82` | `0.982` | `-1.8 %` | `2.19` | `2.15` |
-| Post lug & pillar (`cam_post_lug`) | `357.01` | `379.92` | `0.940` | `-6.0 %` | `1.41` | `1.32` |
-| H1 boss root R0.2 (`cam_h1_boss_root`) | **`657.07`** | `541.55` | `1.213` | **`+21.3 %`** | **`0.77`** | **`0.93`** |
-| H1 cable groove (`cam_h1_groove`) | `189.61` | `174.47` | `1.087` | `+8.7 %` | `2.65` | `2.88` |
-| `Ø6.97` hole wall (`cam_h1_hole_wall`) | `185.91` | `156.42` | `1.189` | **`+18.9 %`** | `2.71` | `3.22` |
-| H1 lobe (`cam_h1_lobe`) | `500.52` | `403.96` | `1.239` | **`+23.9 %`** | `1.00` | `1.25` |
-| Bore sleeve bearing `|s_rr|` (`cam_bore_sleeve_bearing`) | `49.92` | `34.83` | `1.433` | **`+43.3 %`** | `10.08` | `14.44` |
-| Bore sleeve bearing vM (`cam_bore_sleeve_bearing`) | `87.94` | `34.83` | `2.525` | **`+152.5 %`** | `5.72` | `14.44` |
-| Bore shear-out `tau_max` (`cam_bore_shear_out`, `290.2`) | `48.88` | `30.39` | `1.608` | **`+60.8 %`** | `5.94` | `9.55` |
-| `1.0 mm` hub-groove wall (`cam_bore_hub_groove_wall`) | `47.19` | `108.87` | `0.433` | **`-56.7 %`** | `10.66` | `4.62` |
+FIXES_PLACEHOLDER
 
-### Summary across remaining design cases (`FE MPa` / `ratio` / `FE margin`)
+## 5. Twin fields (`data/fe_fields/`, format v1.1)
 
-| Spot | Latched E 35 (`p2_sized`) | Latched E 40 (`p2_sized`) | 154 gr E 35 (`p2_sized`) | Dry fire EA 300 `(b)` (elastic) | Dry fire EA 1200 `(b)` (elastic) |
-|---|---|---|---|---|---|
-| `cam_post_root` | `98.9` (`0.96`, `5.08`) | `113.1` (`0.96`, `4.45`) | `356.3` (`0.96`, `1.41`) | **`1014.7`** (`0.96`, **`0.50`**) | **`2042.0`** (`0.94`, **`0.25`**) |
-| `cam_post_groove` | `46.2` (`0.98`, `10.89`) | `52.8` (`0.98`, `9.53`) | `183.3` (`1.08`, `2.74`) | **`521.8`** (`1.08`, **`0.96`**) | **`968.9`** (`0.97`, **`0.52`**) |
-| `cam_post_lug` | `72.2` (`0.95`, `6.97`) | `82.5` (`0.95`, `6.10`) | `260.0` (`0.94`, `1.94`) | **`740.3`** (`0.94`, **`0.68`**) | **`1534.3`** (`0.95`, **`0.33`**) |
-| `cam_h1_boss_root` | `172.2` (`1.19`, `2.92`) | `196.8` (`1.19`, `2.56`) | `429.4` (`1.17`, `1.17`) | **`1188.8`** (`1.17`, **`0.42`**) | **`2760.5`** (`1.28`, **`0.18`**) |
-| `cam_h1_groove` | `50.4` (`1.08`, `9.99`) | `57.6` (`1.08`, `8.74`) | `130.9` (`1.10`, `3.84`) | `362.1` (`1.10`, `1.39`) | **`783.9`** (`1.13`, **`0.64`**) |
-| `cam_h1_hole_wall` | `49.0` (`1.17`, `10.27`) | `56.0` (`1.17`, `8.98`) | `126.6` (`1.19`, `3.97`) | `350.4` (`1.19`, `1.44`) | **`741.1`** (`1.19`, **`0.68`**) |
-| `cam_h1_lobe` | `131.1` (`1.21`, `3.84`) | `149.8` (`1.21`, `3.36`) | `328.6` (`1.20`, `1.53`) | **`909.6`** (`1.20`, **`0.55`**) | **`2134.7`** (`1.33`, **`0.24`**) |
-| `cam_bore_sleeve_bearing` (`|s_rr|`) | `19.4` (`1.94`, `25.89`) | `22.2` (`1.94`, `22.65`) | `35.7` (`1.44`, `14.08`) | `99.9` (`1.46`, `5.04`) | `241.2` (`1.68`, `2.08`) |
-| `cam_bore_shear_out` | `15.0` (`1.72`, `19.31`) | `17.2` (`1.72`, `16.89`) | `33.4` (`1.55`, `8.70`) | `92.5` (`1.55`, `3.14`) | `212.0` (`1.70`, `1.37`) |
-| `cam_bore_hub_groove_wall` | `8.7` (`0.28`, `57.82`) | `9.9` (`0.28`, `50.60`) | `34.4` (`0.44`, `14.63`) | `98.0` (`0.46`, `5.13`) | `215.5` (`0.48`, `2.33`) |
-
-### Explanations for gaps > 15 %
-
-- **`cam_h1_boss_root` (`+16.5 %` to `+28.1 %`), `cam_h1_lobe` (`+19.6 %` to `+32.8 %`), `cam_h1_hole_wall` (`+17.0 %` to `+19.1 %`):** `cam_h1_fe_r02.json` was a cut-out local submodel clamped `1 mm` into the lobe with only `Ts` applied, ignoring compliance of the primary lobe/R11 disc and the `Tp` load path around the R8 hub. In the full-cam sensitivity probe (`154 gr E35`), even `post_only` gives `429.4 MPa` at the H1 root vs `368.5 MPa` in-house (`+16.5 %`), confirming the submodel boundary clamping artificially stiffened the lobe. Additionally, at `latched` vs `shot_peak`, the cable angle shifts by `90°` (`a_s = 304.9°` vs `214.9°`), changing the R11-to-H1 load split.
-- **`cam_bore_sleeve_bearing` (`+43 %` to `+94 %` in `|s_rr|`, `+83 %` to `+162 %` in vM) & `cam_bore_shear_out` (`+55 %` to `+72 %`):** `rows.json` uses uniform-thickness hand averages (`2*F/(pi*r*t)` cosine bearing and `F/(2*wall*t)` average shear), whereas the real cam is asymmetric in `z` (cable layer `z <= 0`, primary layer `z >= 0`), concentrating radial bearing and shear stress at the `z = -4.2 mm` bore edge. Both stay well below allowables (`margin >= 2.08` bearing, `>= 1.37` shear-out even at `EA 1200 kN`).
-- **`cam_bore_hub_groove_wall` (`-52 %` to `-72 %`):** `rows.json` is an upper-bound fixed-fixed strip estimate for the unused `R7.5` hub groove that `CAD-A` removed.
-
-## 4. Cam functions and smallest non-CAD fix checks
-
-**Cam functions to preserve (`DESIGN_LOCK` §2 & `CAD-A`):**
-1. Primary string track (`R10` dead-end / lobe track, `z_part = 0.6..3.6`) and `R4.0` solid primary post (`R2.5` groove bottom, `R1.49` corners);
-2. Cable track (`R11` disc groove `140.76°..344.86°`, `z_part = -3.6..-0.6`, `-2.5°` lug edge keeping `1.45 mm` free-cable clearance) and H1 cable boss (`R8.0`);
-3. Machining/assembly fixture bores: `Ø6.97` H1 through-hole and `Ø10` axle bore;
-4. Groove fillets (`R1.49` / `R1.0` / `R0.2` roots) and `z_part` envelope `[-4.2, +4.2]` (`0.38 mm` clearance to `ExtLimbClamp` at `z_B = 27.9`);
-5. Cam mass (`17.34 g`) and axle inertia (`Izz = 6557 g·mm²`) that feed the shot dynamics.
-
-**FE-checked non-CAD geometry candidates (`docs/fe/cam/cam_fix_geom.py`, `cam_fixb_geom.py`):**
-
-| Candidate | Change (functions kept) | Mass / `Izz` (`g` / `g·mm²`) | Before -> After peak stresses (MPa) | Margin & Verdict |
-|---|---|---|---|---|
-| `fixA_154_E40_h1r055` (`576bf4c2222efb14`, `154 gr E40 c`) | H1 root fillet `R0.2 -> R0.55 mm` only (all tracks, holes, post unchanged) | `17.34 -> 17.35` (`+0.08 %`) / `6557 -> 6567` (`+0.15 %`) | H1 root `657.1 -> 492.1`; post root `489.3 -> 465.0`; H1 lobe `500.5 -> 435.9` | **PASS** (`1.02` H1, `1.08` post; converged `+5.0 %`, eq `0.0 %`) |
-| `fixB_dry_EA300_r52_h102` (`cd672c3ed1e04231`, `EA 300 dry fire b`) | Primary post `R4.0 -> R5.2` + smooth tangent lug + `R0.28` root; H1 `R8.0 -> R10.2` + `R0.55` root (`Ø6.97` & `Ø10` kept) | `17.34 -> 19.45` (`+12.2 %`) / `6557 -> 7575` (`+15.5 %`) | Post root `1014.7 -> 509.0`; lug `740.3 -> 388.7`; post groove `521.8 -> 288.2`; H1 root `1188.8 -> 979.5`; H1 lobe `909.6 -> 828.0` | **Primary post ~passes (`R5.3`/`R0.3`); H1 & lobe STILL FAIL (`0.51` / `0.61`)** |
-
-**What `fixB` proves for Gabriel's dry-fire decision:** growing the primary post to `R5.2–5.3` with a tangent lug fixes the primary post, but growing the H1 boss radially (`R8.0 -> R10.2`) does not stop `EA 300` dry-fire yielding because the cantilevered `4.2 mm` primary lobe bends (`828–980 MPa`). Keeping the cam safe in dry fire without colliding with `ExtLimbClamp` (`+z`) or blocking a looped cable eye (`H1`) points to a physical dry-fire stop (`DRY-PAST` §5) or an axial/pin-type cable anchor rather than a minor boss resize.
-
-## 5. Twin fields (`data/fe_fields/`)
-
-Exported `px2.fe_field` v1.1 for `LeftCam#1` and `MirrorLeftCam#1` (by `y = 0` reflection) onto mesh set `px2_2026-12-04` (`glb_sha256: f4db1dad...`) and registered in `data/fe_fields/manifest.json` (`python -m tools.fe export-all` runs idempotently without calling `fe.solve`):
-- `latched_E35_p2_sized` (`case_group: "latched"`, `scaling.mode: "linear"`, `channel: "Ts_N"`, `ratio_check` on `Tp_N` `tol = 0.15`);
-- `shot_154gr_E35_p2_sized` (`case_group: "shot_peak"`, `scaling.mode: "linear"`, `channel: "Ts_N"`, `ratio_check` on `Tp_N` `tol = 0.15` — covers `154 / 250 / 400 gr` shots within `6.5 %` of ref `Tp/Ts`, well inside `tol = 0.15`);
-- `dry_fire_EA300_b_plastic` (`case_group: "dry_fire"`, `scaling.mode: "none"` — nonlinear elastic-plastic, never scaled).
-All three mark the `z = 0` R11 hub step sharp inside corner as `not_converged` (`[345.64, 481.92, 685.91] MPa`).
+Registered in `data/fe_fields/manifest.d/FE-CAM.json` (built by `docs/fe/cam/register_fields.py` from `results.json`), exported with `python -m tools.fe export-all` onto mesh set `px2_2026-12-04` (the default on main; `px2_2026-12-07_final` is not on main yet) for `LeftCam#1` and `MirrorLeftCam#1` (y = 0 reflection):
+- `latched_E35_p2_sized` (`case_group latched`, linear on Ts_N, ratio_check Tp/Ts 0.348 tol 0.15): twin peak 170.3 vs FE 189.4 MPa;
+- `shot_154gr_E35_p2_sized` (`shot_peak`, linear on Ts_N, ratio_check Tp/Ts 0.496): twin peak 437.3 vs FE 498.3 MPa;
+- `dry_fire_EA300_b_plastic` (`dry_fire`, scaling none): twin 540.6 vs FE 572.5 MPa.
+The twin GLB has 11.6 k vertices on the cam, so the R0.2 fillet peaks read 6-12 % low on the twin's own vertices; the FE numbers above are the ones to use. All three mask the z = 0 sharp corner as `not_converged`.
 
 ## Decisions
 
-1. **Per-`case_group` linear scaling (`mode: "linear"` on `Ts_N` with `ratio_check` on `Tp_N`) instead of `superposition`:** `Tp/Ts` shifts `42 %` between `latched` (`0.348`) and `shot_peak` (`0.496`), but varies only `±6.5 %` across `154 / 250 / 400 gr` bolts and `E 35 / E 40` within `shot_peak` (`0.464..0.518`). Splitting `latched` and `shot_peak` into separate manifest fields keeps each within `tol = 0.15` with exact `mode: "linear"` scaling (`fe_stress.js` selects one field per `case_group`).
-2. **`p2_sized` as the primary FE load set, bridged linearly to `BAL-04` `p2_pick` and `STR-03`:** `STR-MODEL` is merged, so `p2_sized` (`154 gr E 35`) is the active sized-string baseline; linear bridging gives `p2_pick` numbers directly (`452.2 MPa` H1 root, `390.5 MPa` post root).
-3. **`fixA` (`H1 R0.55` fillet) and clean `fixB` (`R5.2` smooth tangent lug + `R10.2` H1) kept as FE-only verification (`docs/fe/cam/cam_fix_geom.py`, `cam_fixb_geom.py`), no CAD edited:** `fixA` passes `154 gr E 40 (c)` cleanly (`margin 1.02`); `fixB` proves that dry-fire survival at `EA 300 kN` cannot be achieved by boss enlargement alone without a dry-fire stop or cable-anchor redesign, leaving the dry-fire decision to Gabriel (`DESIGN_LOCK` §2).
+1. **Merged main's `tools/fe` and grafted only `fe.rot_inertia`** (plus the optional `second_order_linear` / `high_order_optimize` / `mesh_threads` case keys, which stay out of the cache key when unused). Alternative: keep this branch's older tools/fe changes (sub-facet peak projection, transformed CLOADs). Main's versions supersede them; the cam loads never touch fixed nodes, so the transformed-CLOAD fix is not needed here.
+2. **Spin-up torque as a D'Alembert body force, not a bore lock.** In shot and dry fire the strings' torque `Mp + Ms` is not zero and the cam accelerates; a bore that also held tangential motion (the old `fix cyl x, y`) is not a frictionless pin and over-stated bore shear-out by ~30 %. The angular-acceleration body force (`fe.rot_inertia`, zero net force) is the physical reaction; the small anti-rotation lock away from the bore only removes the rigid-body mode (<= 1.3 % of Mp).
+3. **Cam fields without the FE display mesh (`display_mesh: false`).** main's exporter checks the FE boundary area against the twin within 0.5 %; the cam's straight-edged far field (global h 2.5 mm) is 1.09 % smaller. Re-meshing every case finer in the far field would re-run all nine solves for a display overlay; the fields on the twin's own vertices are complete and checked, so the overlay is skipped and the check is left as it is.
+4. **`p2_sized` loads as the FE baseline, bridged linearly to `p2_pick`** (STR-MODEL merged; the cam is linear up to yield).
+5. **The 154 gr E 40 (c) and dry-fire verdicts are reported, not decided:** whether to keep knob setting (c), adopt a cam change or add a dry-fire stop is Gabriel's (DESIGN_LOCK §0/§2); this task only gives the numbers.

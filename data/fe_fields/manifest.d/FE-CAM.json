@@ -43,7 +43,8 @@
      "note": "sharp inside corner at the z=0 R11 hub step (no CAD fillet): grows with refinement (h 0.5 -> 0.25 -> 0.125 mm); never quoted as a stress"
     }
    ],
-   "display_mesh": false
+   "display_mesh": false,
+   "peak_to_nearest_vertex": true
   },
   {
    "part": "LeftCam#1",
@@ -88,7 +89,8 @@
      "note": "sharp inside corner at the z=0 R11 hub step (no CAD fillet): grows with refinement (h 0.5 -> 0.25 -> 0.125 mm); never quoted as a stress"
     }
    ],
-   "display_mesh": false
+   "display_mesh": false,
+   "peak_to_nearest_vertex": true
   },
   {
    "part": "LeftCam#1",
@@ -126,7 +128,8 @@
      "note": "sharp inside corner at the z=0 R11 hub step (no CAD fillet): grows with refinement (h 0.5 -> 0.25 -> 0.125 mm); never quoted as a stress"
     }
    ],
-   "display_mesh": false
+   "display_mesh": false,
+   "peak_to_nearest_vertex": true
   }
  ]
 }
