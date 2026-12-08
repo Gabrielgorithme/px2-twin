@@ -261,7 +261,8 @@ def test_real_midplate_moving_export_shared_urls_and_check_file(tmp_path):
 
     # export-all twice into tmp_path using a minimal manifest (zero duplicate solves) writes nothing on second call
     from tools import fe
-    src_manifest = json.loads((REPO / "data" / "fe_fields" / "manifest.json").read_text(encoding="utf-8"))
+    from tools.fe.twin import manifest_entries
+    src_manifest = {"entries": manifest_entries()}  # manifest.json + manifest.d/ (Gabriel 12-08 option a)
     mini_manifest = tmp_path / "mini_manifest.json"
     mini_manifest.write_text(json.dumps({
         "format": "px2.fe_manifest",

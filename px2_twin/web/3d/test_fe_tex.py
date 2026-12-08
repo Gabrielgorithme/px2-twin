@@ -133,7 +133,8 @@ def test_export_all_idempotent_and_never_solves(tmp_path, monkeypatch):
         raise AssertionError("export-all must never invoke fe.solve")
 
     monkeypatch.setattr(fe_api, "solve", fail_solve)
-    man = json.loads((REPO / "data" / "fe_fields" / "manifest.json").read_text(encoding="utf-8"))
+    from tools.fe.twin import manifest_entries
+    man = {"entries": manifest_entries()}  # manifest.json + manifest.d/ (Gabriel 12-08 option a)
     expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in man.get("entries", []))
     r1 = fe.export_all(out_root=tmp_path, quiet=True)
     assert len(r1["exported"]) == expected_n >= 2 and r1["skipped"] == []
