@@ -820,160 +820,104 @@ def run_validate() -> dict:
     return out
 
 
-def _gmsh_slider_pair(gmsh, stl_f: str, stl_r: str) -> None:
-    """Discrete gmsh geometry containing body 0 (front slider STL) and body 1 (rear slider STL)."""
-    import math
-    import trimesh
-    from scipy.spatial import cKDTree
-
-    stls = [Path(stl_f), Path(stl_r)]
-    stl_meshes = [trimesh.load(str(p), force="mesh") for p in stls]
-    boxes = [sm.bounds for sm in stl_meshes]
-    for p in stls:
-        gmsh.merge(str(p))
-    gmsh.model.mesh.classifySurfaces(math.radians(40), True, True, math.pi)
-    gmsh.model.mesh.createGeometry()
-    s = [t for _, t in gmsh.model.getEntities(2)]
-    trees = [cKDTree(sm.vertices) for sm in stl_meshes]
-    groups = [[], []]
-    for t in s:
-        b = np.array(gmsh.model.getBoundingBox(2, t))
-        inside = [i for i, bb in enumerate(boxes) if np.all(b[:3] >= bb[0] - 1e-3) and np.all(b[3:] <= bb[1] + 1e-3)]
-        if len(inside) == 1:
-            groups[inside[0]].append(t)
-        else:
-            cand = inside if inside else [0, 1]
-            _, coords, _ = gmsh.model.mesh.getNodes(2, t, includeBoundary=True)
-            pts = coords.reshape(-1, 3)
-            if len(pts) > 64:
-                pts = pts[::max(1, len(pts) // 64)]
-            dists = [(float(trees[i].query(pts)[0].mean()), i) for i in cand]
-            dists.sort()
-            groups[dists[0][1]].append(t)
-    for grp in groups:
-        gmsh.model.geo.addVolume([gmsh.model.geo.addSurfaceLoop(grp)])
-    gmsh.model.geo.synchronize()
-
-
-def _mesh_slider_pair(stl_f: Path, stl_r: Path, xF: float, zf_bot: float,
-                      xR: float, zr_con: float, h_con: float = 0.65):
-    from tools.fe.mesh import build_mesh
-
-    c_sl = {
-        "geometry": {
-            "py": "docs.fe.fe_move.study:_gmsh_slider_pair",
-            "args": {"stl_f": str(stl_f), "stl_r": str(stl_r)},
-        }
-    }
-    balls = [
-        {"at": [float(xF), 5.5, float(zf_bot)], "r": 2.2, "h": float(h_con)},
-        {"at": [float(xR), 5.5, float(zr_con)], "r": 2.2, "h": float(h_con)},
-    ]
-    mesh_sl, _ = build_mesh(c_sl, h=1.2, balls=balls)
-    return mesh_sl
-
-
 def _slow_slide_case(tag: str, xF: float, n1: float, xR: float, n2: float,
-                     ux_slide: float = -0.05) -> tuple[dict, Path, Path, float, float]:
-    # Body 1: front 2x1 slider at xF, z_bot = 14.90
+                     ux_slide: float = -0.05) -> dict:
+    """3-body sliding-contact case: plate + front slider (lower wall z 14.90) + rear slider (lower wall z 2.90 when
+    N2 >= 0, upper wall z 9.10 when N2 < 0). Each slider is driven along x by six nodes on its bore's horizontal
+    diameter (z = bore centre), so it is free to pitch about its pin (y) and seats on the wall as a pin-carried
+    slider does; y is held on a mid-thickness band of the bore; the pin force goes in as a bearing load on the bore.
+    Mesh density matches the station mesh a1c13faeb28921f8 (h 2.5, bridge ball r 14 h 0.6, contacts h 0.5)."""
     zf_bot = 14.90
     h_f, flat_f, bore_rf = 4.10, 3.00, 1.50
     zf_c = zf_bot + h_f / 2.0
     stl_f = _make_slider_stl(f"ss_{tag}_front", xF, zf_bot, h_f, flat_f, bore_rf)
     stl_f_rel = str(stl_f.relative_to(REPO)).replace("\\", "/")
 
-    # Body 2: rear 4.3x0 slider at xR (z_bot=2.90 for N2>=0 or z_top=9.10 for N2<0)
     h_r, flat_r, bore_rr = 6.10, 3.00, 2.50
     if n2 >= 0.0:
         zr_bot = 2.90
-        zr_c = zr_bot + h_r / 2.0
-        rear_norm_plate = [0.0, 0.0, 1.0]
-        rear_norm_slider = [0.0, 0.0, -1.0]
         zr_con = zr_bot
-        slave_r = {"box": [[xR - 2.1, 3.0, zr_bot - 0.05], [xR + 2.1, 8.0, zr_bot + 0.25]],
-                   "normal": rear_norm_slider, "tol": 0.05, "body": 2}
-        master_r = {"box": [[xR - 4.5, 3.0, zr_bot - 0.05], [xR + 4.5, 8.0, zr_bot + 0.05]],
-                    "normal": rear_norm_plate, "tol": 0.05, "body": 0}
+        n_sl, n_pl = [0.0, 0.0, -1.0], [0.0, 0.0, 1.0]
+        slave_r = {"box": [[xR - 2.1, 3.0, zr_bot - 0.05], [xR + 2.1, 8.0, zr_bot + 0.25]], "normal": n_sl, "tol": 0.05, "body": 2}
+        master_r = {"box": [[xR - 4.5, 3.0, zr_bot - 0.05], [xR + 4.5, 8.0, zr_bot + 0.05]], "normal": n_pl, "tol": 0.05, "body": 0}
     else:
         zr_top = 9.10
         zr_bot = zr_top - h_r
-        zr_c = zr_top - h_r / 2.0
-        rear_norm_plate = [0.0, 0.0, -1.0]
-        rear_norm_slider = [0.0, 0.0, 1.0]
         zr_con = zr_top
-        slave_r = {"box": [[xR - 2.1, 3.0, zr_top - 0.25], [xR + 2.1, 8.0, zr_top + 0.05]],
-                   "normal": rear_norm_slider, "tol": 0.05, "body": 2}
-        master_r = {"box": [[xR - 4.5, 3.0, zr_top - 0.05], [xR + 4.5, 8.0, zr_top + 0.05]],
-                    "normal": rear_norm_plate, "tol": 0.05, "body": 0}
-
+        n_sl, n_pl = [0.0, 0.0, 1.0], [0.0, 0.0, -1.0]
+        slave_r = {"box": [[xR - 2.1, 3.0, zr_top - 0.25], [xR + 2.1, 8.0, zr_top + 0.05]], "normal": n_sl, "tol": 0.05, "body": 2}
+        master_r = {"box": [[xR - 4.5, 3.0, zr_top - 0.05], [xR + 4.5, 8.0, zr_top + 0.05]], "normal": n_pl, "tol": 0.05, "body": 0}
+    zr_c = zr_bot + h_r / 2.0
     stl_r = _make_slider_stl(f"ss_{tag}_rear", xR, zr_bot, h_r, flat_r, bore_rr)
     stl_r_rel = str(stl_r.relative_to(REPO)).replace("\\", "/")
 
     bore_f = {"cyl": [[xF, 0.0, zf_c], [0.0, 1.0, 0.0], bore_rf], "tol": 0.03, "body": 1}
     bore_r = {"cyl": [[xR, 0.0, zr_c], [0.0, 1.0, 0.0], bore_rr], "tol": 0.03, "body": 2}
-    # Symmetric bore mid-band y constraint (avoid asymmetric Poisson bending from holding y=3.5 only)
-    bore_f_ymid = {"cyl": [[xF, 0.0, zf_c], [0.0, 1.0, 0.0], bore_rf],
-                   "box": [[xF - 5.0, 4.7, zf_c - 5.0], [xF + 5.0, 6.3, zf_c + 5.0]],
-                   "tol": 0.05, "centroid": True, "body": 1}
-    bore_r_ymid = {"cyl": [[xR, 0.0, zr_c], [0.0, 1.0, 0.0], bore_rr],
-                   "box": [[xR - 5.0, 4.7, zr_c - 5.0], [xR + 5.0, 6.3, zr_c + 5.0]],
-                   "tol": 0.05, "centroid": True, "body": 2}
-    slave_f = {"box": [[xF - 2.1, 3.0, zf_bot - 0.05], [xF + 2.1, 8.0, zf_bot + 0.25]],
-               "normal": [0.0, 0.0, -1.0], "tol": 0.05, "body": 1}
-    master_f = {"box": [[xF - 4.5, 3.0, zf_bot - 0.05], [xF + 4.5, 8.0, zf_bot + 0.05]],
-                "normal": [0.0, 0.0, 1.0], "tol": 0.05, "body": 0}
+    bore_f_ymid = {**bore_f, "box": [[xF - 5.0, 4.7, zf_c - 5.0], [xF + 5.0, 6.3, zf_c + 5.0]], "tol": 0.05, "centroid": True}
+    bore_r_ymid = {**bore_r, "box": [[xR - 5.0, 4.7, zr_c - 5.0], [xR + 5.0, 6.3, zr_c + 5.0]], "tol": 0.05, "centroid": True}
+
+    def _diam_pts(xc, zc, r, body):   # bore horizontal diameter ends: an x-hold there leaves pitch about y free
+        return [fe.point([xc + sx * r, y, zc], body=body) for sx in (-1.0, 1.0) for y in (4.0, 5.5, 7.0)]
+
     case = dict(
-        name=f"femove_ss_{tag}",
+        name=f"femove_ss2_{tag}",
         geometry={"part": PART, "also": [{"stl": stl_f_rel}, {"stl": stl_r_rel}]},
         material=["7075-T6", IGLIDUR_W300, IGLIDUR_W300],
         allowable=[ALLOWABLE_MPA, 60.0, 60.0],
         h=2.5,
+        refine=[
+            {"at": [-8.0, 5.5, 15.0], "r": 14.0, "h": 0.6},
+            {"at": [xF, 5.5, zf_bot], "r": 2.5, "h": 0.5},
+            {"at": [xR, 5.5, zr_con], "r": 2.5, "h": 0.5},
+            {"at": [xF, 5.5, zf_c], "r": 4.0, "h": 0.7},
+            {"at": [xR, 5.5, zr_c], "r": 5.0, "h": 0.7},
+        ],
         first_inc=1.0,
         converge=False,
         fix=[
             *_rear_fixes(),
             fe.fix(bore_f_ymid, "y", value=0.0, label="front_ymid"),
-            fe.fix(bore_f, "x", value=ux_slide, label="front_slide_x"),
+            fe.fix(_diam_pts(xF, zf_c, bore_rf, 1), "x", value=ux_slide, label="front_slide_x"),
             fe.fix(bore_r_ymid, "y", value=0.0, label="rear_ymid"),
-            fe.fix(bore_r, "x", value=ux_slide, label="rear_slide_x"),
+            fe.fix(_diam_pts(xR, zr_c, bore_rr, 2), "x", value=ux_slide, label="rear_slide_x"),
         ],
         loads=[
             fe.bearing(bore_f, [0.0, 0.0, -0.5 * n1]),
             fe.bearing(bore_r, [0.0, 0.0, -0.5 * n2]),
         ],
         contacts=[
-            fe.contact(slave_f, master_f, mu=MU_SLIDER),
+            fe.contact({"box": [[xF - 2.1, 3.0, zf_bot - 0.05], [xF + 2.1, 8.0, zf_bot + 0.25]], "normal": [0.0, 0.0, -1.0], "tol": 0.05, "body": 1},
+                       {"box": [[xF - 4.5, 3.0, zf_bot - 0.05], [xF + 4.5, 8.0, zf_bot + 0.05]], "normal": [0.0, 0.0, 1.0], "tol": 0.05, "body": 0},
+                       mu=MU_SLIDER),
             fe.contact(slave_r, master_r, mu=MU_SLIDER),
         ],
         peak_in={"box": [[BRIDGE_WIN["x"][0], 3.0, BRIDGE_WIN["z"][0]], [BRIDGE_WIN["x"][1], 8.0, BRIDGE_WIN["z"][1]]], "body": 0},
     )
-    return case, stl_f, stl_r, zf_bot, zr_con
+    return case, zr_con
 
 
-def run_slow_slide(where: str = "local") -> dict:
-    """Step 6 of FE-MOVE: compare live_u against three real 3-body sliding-contact frames on the exact a1c13f plate mesh."""
+def _default_timeline() -> dict:
     from px2_twin.twin.service import TwinService
-    from tools.fe import ccx
-    from tools.fe.case import normalise
-    from tools.fe.mesh import finish
-
-    print("=== Step 6: three frames of real slow slide (exact a1c13f plate mesh) ===", flush=True)
     ans_dir = REPO / "scratch" / "twin_cache" / "answers"
-    tl = None
     if ans_dir.exists():
         for p_ans in sorted(ans_dir.glob("p2_pick_*.json"), key=lambda x: x.stat().st_mtime, reverse=True):
             d_ans = json.loads(p_ans.read_text(encoding="utf-8"))
             rq = d_ans.get("twin_request", {})
             if rq.get("bolt_gr") == 250 and rq.get("ea_kN") == 300 and rq.get("n") == 241 and rq.get("ringdown") and rq.get("smooth"):
-                tl = d_ans
-                break
-    if tl is None:
-        svc = TwinService()
-        svc.warm("p2_pick")
-        tl = json.loads(svc.timeline("p2_pick", bolt_gr=250, ea_kN=300, n=241, ringdown=True, smooth=True))
-    samps = tl["samples"]
+                return d_ans
+    svc = TwinService()
+    svc.warm("p2_pick")
+    return json.loads(svc.timeline("p2_pick", bolt_gr=250, ea_kN=300, n=241, ringdown=True, smooth=True))
 
-    # Choose early draw, mid draw with positive N2, and peak pin force
+
+def run_slow_slide(where: str = "local", only: list[int] | None = None) -> dict:
+    """Step 6 of FE-MOVE: three frames of a real slow slide (plate + two sliders in frictional contact, slider pitch
+    free) against the EXPORTED moving field (data/fe_fields, decoded as the backend does, pins from the backend's
+    _moving_pins_for_sample on the same timeline sample)."""
+    from px2_twin.twin import fe_fields as FF
+
+    print("=== Step 6: three frames of real slow slide vs the exported field ===", flush=True)
+    samps = _default_timeline()["samples"]
     active_idx = [i for i, s in enumerate(samps) if "carriage_N1_N" in s.get("scalars", {})]
     early_idx = next(i for i in active_idx if samps[i]["poses"]["carriage"]["origin_B"][0] + 20.0 <= -35.0)
     pos_idx = [i for i in active_idx if samps[i]["scalars"]["carriage_N2_N"]["value"] > 0.0]
@@ -981,125 +925,95 @@ def run_slow_slide(where: str = "local") -> dict:
     peak_idx = max(active_idx, key=lambda i: abs(samps[i]["scalars"]["carriage_N1_N"]["value"]))
     pick_indices = [early_idx, mid_idx, peak_idx]
 
-    cdir = station_cache_dir()
-    st_meta = json.loads((cdir / "meta.json").read_text(encoding="utf-8"))
-    z = np.load(cdir / "stations.npz")
-    P_all = [z[f"path_{i}"] for i in range(len(st_meta["paths"]))]
-    S_all, starts = MV.concat_paths(P_all, RATIO)
-    path_ranges = [(st, P.shape[2]) for st, P in zip(starts, P_all)]
-    enc = MV.encode_two_level(S_all, RATIO, eps=st_meta["eps_MPa"], path_ranges=path_ranges, w_chunk=W_CHUNK, vm_check=True)
+    # The exported field, exactly as the backend reads it
+    part_dir = FF.FE_FIELDS_DIR / PART.split("#")[0]
+    meta_j = json.loads((part_dir / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))
+    scaling = meta_j["scaling"]
+    mvf = scaling["files"]
+    enc = MV.load_moving_encoded(*(FF._resolve_moving_file(part_dir, FF.FE_FIELDS_DIR, mvf[k])[0]
+                                   for k in ("coarse", "fine", "row")), scaling["axis"])
     _, _, _, m_tools, surf_nodes, _ = _load_ref_mesh()
     X_surf = m_tools.nodes[surf_nodes]
+    assert int(enc["meta"]["n_vertices"]) == len(X_surf)
 
-    # Far-field filter: outside 1*D of either contact AND outside 2.5 mm of fixed rear holes (clamp_skip)
     d_holes = np.min([np.hypot(X_surf[:, 0] - hx, X_surf[:, 2] - hz) for hx, hz in REAR_HOLES], axis=0)
     br_mask = ((X_surf[:, 0] >= BRIDGE_WIN["x"][0]) & (X_surf[:, 0] <= BRIDGE_WIN["x"][1])
                & (X_surf[:, 2] >= BRIDGE_WIN["z"][0]) & (X_surf[:, 2] <= BRIDGE_WIN["z"][1]))
 
-    ss_dir = cdir / "slow_slide_refmesh"
-    ss_dir.mkdir(parents=True, exist_ok=True)
-
+    out_p = MU_DIR / "slow_slide.json"
     frames = []
     for idx in pick_indices:
+        if only is not None and idx not in only:
+            continue
         s = samps[idx]
         xR = float(s["poses"]["carriage"]["origin_B"][0])
         xF = xR + 20.0
         n1 = float(s["scalars"]["carriage_N1_N"]["value"])
         n2 = float(s["scalars"]["carriage_N2_N"]["value"])
         tag = f"s{idx}_{s['phase']}"
-        raw_case, stl_f, stl_r, zf_bot, zr_con = _slow_slide_case(tag, xF, n1, xR, n2)
-        h_con = 0.55 if idx == mid_idx else 0.65
-        m_sl = _mesh_slider_pair(stl_f, stl_r, xF, zf_bot, xR, zr_con, h_con=h_con)
-        mesh_combined = finish(
-            np.vstack([m_tools.nodes, m_sl.nodes]),
-            np.vstack([m_tools.tets, m_sl.tets + len(m_tools.nodes)]),
-            np.concatenate([m_tools.body, m_sl.body + 1]),
-        )
-        norm_case = normalise(raw_case)
-        inp_p = ss_dir / f"{tag}.inp"
-        frd_p = ss_dir / f"{tag}.frd"
-        dat_p = ss_dir / f"{tag}.dat"
-        ccx.write_inp(inp_p, mesh_combined, norm_case)
-        if not frd_p.exists() or not dat_p.exists():
-            print(f"  Solving CCX {tag} ({len(mesh_combined.nodes)} nodes)...", flush=True)
-            ccx.run_ccx(inp_p, where=where, timeout_s=900.0)
-        frd = ccx.read_frd(frd_p, len(mesh_combined.nodes))
-        reac = ccx.read_reactions(dat_p)
-        # Exact plate surface nodes (0..len(m_tools.nodes)-1): ZERO interpolation
-        u_contact = np.maximum(ccx.von_mises(frd["STRESS"])[surf_nodes], 0.0) / ALLOWABLE_MPA
+        case, zr_con = _slow_slide_case(tag, xF, n1, xR, n2)
+        t0 = time.time()
+        r = fe.solve(case, where=where, timeout_s=3000.0, quiet=False)
+        secs = time.time() - t0
+        fd = r.fields()
+        vm_c, _ = interpolate(fd["nodes"], fd["tets"][fd["body"] == 0], fd["vm"], X_surf)
+        u_contact = np.maximum(vm_c, 0.0) / ALLOWABLE_MPA
 
-        # Compute live_u from encoded moving-load representation
-        p0, p1, p2 = st_meta["paths"]
-        q_f = p0["start"] + (xF - p0["p0_mm"]) / p0["step_mm"]
-        if n2 >= 0:
-            q_r = p1["start"] + (xR - p1["p0_mm"]) / p1["step_mm"]
-        else:
-            q_r = p2["start"] + (xR - p2["p0_mm"]) / p2["step_mm"]
-        pins = [(q_f, abs(n1)), (q_r, abs(n2))]
+        pins = FF._moving_pins_for_sample(scaling, s, {})
         u_live = MV.live_u(enc, pins, 1.0 / ALLOWABLE_MPA)
 
+        # far field: farther than one pin diameter (front pin 3.0, rear pin 5.0 mm) from either contact patch edge
+        # and outside 2.5 mm of the clamped rear holes; contact zones = the slider footprint + one pin diameter
         d_f = np.linalg.norm(X_surf - np.array([xF, 5.5, 14.9]), axis=1)
         d_r = np.linalg.norm(X_surf - np.array([xR, 5.5, zr_con]), axis=1)
-        far = (d_f > 4.1) & (d_r > 6.1) & (d_holes > 2.5)
-        far_pin1d = (d_f > 3.0) & (d_r > 5.0) & (d_holes > 2.5)
-        in_con = (d_f <= 4.1) | (d_r <= 6.1)
+        far = (d_f > 3.55 + 3.0) & (d_r > 4.55 + 5.0) & (d_holes > 2.5)
+        in_con = ~far & (d_holes > 2.5)
+        du = np.abs(u_live - u_contact)
+        i_far = int(np.nonzero(far)[0][int(np.argmax(du[far]))])
+        i_con = int(np.nonzero(in_con)[0][int(np.argmax(du[in_con]))])
 
-        far_diff = np.abs(u_live[far] - u_contact[far])
-        far_pin1d_diff = np.abs(u_live[far_pin1d] - u_contact[far_pin1d])
-        i_far = int(np.nonzero(far)[0][int(np.argmax(far_diff))])
-        con_diff = float(np.abs(u_live[in_con] - u_contact[in_con]).max()) if in_con.any() else 0.0
+        pk_live_br, pk_con_br = float(u_live[br_mask].max()), float(u_contact[br_mask].max())
+        pk_live_far, pk_con_far = float(u_live[far].max()), float(u_contact[far].max())
+        i_pk = int(np.nonzero(far)[0][int(np.argmax(u_contact[far]))])
+        pk_br_pct = 100.0 * (pk_live_br / pk_con_br - 1.0)
+        pk_far_pct = 100.0 * (pk_live_far / pk_con_far - 1.0)
 
-        pk_live_br = float(u_live[br_mask].max())
-        pk_con_br = float(u_contact[br_mask].max())
-        pk_diff_pct = 100.0 * (pk_live_br / pk_con_br - 1.0) if pk_con_br > 0 else 0.0
-
-        pk_live_far = float(u_live[far].max())
-        pk_con_far = float(u_contact[far].max())
-        pk_far_pct = 100.0 * (pk_live_far / pk_con_far - 1.0) if pk_con_far > 0 else 0.0
-
-        reac_fix0 = np.asarray(reac["FIX0"], dtype=float)
+        reac = np.asarray(r["reactions"]["FIX0"], dtype=float)
         exp_reac = np.array([0.5 * MU_SLIDER * (abs(n1) + abs(n2)), 0.0, 0.5 * (n1 + n2)], dtype=float)
-        reac_diff_pct = 100.0 * float(np.linalg.norm(reac_fix0 - exp_reac) / np.linalg.norm(exp_reac))
+        reac_pct = 100.0 * float(np.linalg.norm(reac - exp_reac) / np.linalg.norm(exp_reac))
 
         row = dict(
-            sample_index=idx,
-            phase=f"{s['phase']}/{s['segment']}",
-            xF_mm=round(xF, 3),
-            xR_mm=round(xR, 3),
-            N1_N=round(n1, 3),
-            N2_N=round(n2, 3),
-            fe_key=f"{REF_FE_KEY}:ss_{tag}",
-            reaction_diff_pct=round(reac_diff_pct, 2),
-            pins=[[round(q, 3), round(f, 3)] for q, f in pins],
-            far_field_max_u_diff=round(float(far_diff.max()), 5),
-            far_1pinD_max_u_diff=round(float(far_pin1d_diff.max()), 5),
-            far_field_worst_at_B=[round(float(v), 2) for v in X_surf[i_far]],
-            bridge_peak_live_u=round(pk_live_br, 5),
-            bridge_peak_contact_u=round(pk_con_br, 5),
-            bridge_peak_diff_pct=round(pk_diff_pct, 2),
-            far_peak_live_u=round(pk_live_far, 5),
-            far_peak_contact_u=round(pk_con_far, 5),
-            far_peak_diff_pct=round(pk_far_pct, 2),
-            contact_zone_max_u_diff=round(con_diff, 5),
-            pass_far_0p03=bool(float(far_diff.max()) <= 0.03),
-            pass_peak_5pct=bool(abs(pk_far_pct) <= 5.0),
+            sample_index=idx, phase=f"{s['phase']}/{s['segment']}", xF_mm=round(xF, 3), xR_mm=round(xR, 3),
+            N1_N=round(n1, 3), N2_N=round(n2, 3), fe_key=r["key"], solve_s=round(secs, 1),
+            n_nodes=int(len(fd["nodes"])), plate_reaction_xyz_N=[round(float(v), 2) for v in reac],
+            reaction_diff_pct=round(reac_pct, 2), pins_backend=[[round(q, 3), round(f, 3)] for q, f in pins],
+            far_max_du=round(float(du[far].max()), 5), far_worst_at_B=[round(float(v), 2) for v in X_surf[i_far]],
+            far_worst_live_contact=[round(float(u_live[i_far]), 5), round(float(u_contact[i_far]), 5)],
+            governing_peak_live_u=round(pk_live_br, 5), governing_peak_contact_u=round(pk_con_br, 5),
+            governing_peak_diff_pct=round(pk_br_pct, 2),
+            far_peak_live_u=round(pk_live_far, 5), far_peak_contact_u=round(pk_con_far, 5),
+            far_peak_diff_pct=round(pk_far_pct, 2), far_peak_at_B=[round(float(v), 2) for v in X_surf[i_pk]],
+            contact_zone_max_du=round(float(du[in_con].max()), 5),
+            contact_zone_worst_at_B=[round(float(v), 2) for v in X_surf[i_con]],
+            pass_far_0p03=bool(float(du[far].max()) <= 0.03),
+            pass_governing_peak_5pct=bool(abs(pk_br_pct) <= 5.0),
+            pass_far_peak_5pct=bool(abs(pk_far_pct) <= 5.0),
         )
         frames.append(row)
-        print(
-            f"  Frame {tag}: far_max_du={row['far_field_max_u_diff']:.5f}, "
-            f"far_pk={pk_live_far:.4f} vs {pk_con_far:.4f} ({pk_far_pct:+.2f}%), "
-            f"bridge_pk={pk_live_br:.4f} vs {pk_con_br:.4f} ({pk_diff_pct:+.2f}%), "
-            f"contact_max_du={con_diff:.4f}, reac_diff={reac_diff_pct:.2f}%",
-            flush=True,
-        )
-        del frd, mesh_combined, m_sl
+        print(json.dumps(row), flush=True)
+        del fd
         gc.collect()
 
     out = dict(
+        method="plate + 2 iglidur sliders, frictional contact mu 0.2, slider x-driven on bore diameter (pitch free), "
+               "mesh density as a1c13faeb28921f8; live_u decoded from the exported data/fe_fields mv_* files with "
+               "backend pins (fe_fields._moving_pins_for_sample)",
+        exported_files=mvf,
         frames=frames,
-        pass_all=all(f["pass_far_0p03"] and f["pass_peak_5pct"] for f in frames),
+        pass_all=all(f["pass_far_0p03"] and f["pass_governing_peak_5pct"] and f["pass_far_peak_5pct"] for f in frames),
     )
-    (MU_DIR / "slow_slide.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
+    if only is None:
+        out_p.write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
     return out
 
 
@@ -1112,7 +1026,7 @@ if __name__ == "__main__":
     elif cmd == "validate":
         run_validate()
     elif cmd == "slow_slide":
-        run_slow_slide()
+        run_slow_slide(only=[int(v) for v in sys.argv[2:]] or None)
     elif cmd == "all":
         run_contact()
         run_stations()
