@@ -2,50 +2,125 @@
  "format": "px2.fe_checkpoint",
  "version": "1.0",
  "slots": {
-  "plateslider_carw_L_rear_stop_e40": {
-   "slot": "plateslider_carw_L_rear_stop_e40",
-   "key": "4beeebf5725af8e5",
-   "name": "plateslider_carw_L_rear_stop_e40",
+  "platearm_hand_peak_e40": {
+   "slot": "platearm_hand_peak_e40",
+   "key": "cdf17f8e71e36ed7",
+   "name": "platearm_hand_peak_e40",
    "where": "winder",
-   "peak_vm": 343.24713740233875,
+   "peak_vm": 123.365527583485,
    "peak_at": [
-    3.7406808433192875,
-    8.1,
-    10.401908256672979
+    -134.40003521690403,
+    12.600000000000001,
+    -1.662980795957872
    ],
-   "u": 0.6823998755513693,
-   "allowable": 503.0,
-   "converged": false,
-   "change_pct": 14.642135795399419,
-   "equilibrium_error_pct": 1.767242717447392e-05,
+   "u": 0.4469765492155254,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 2.023312550390935,
+   "equilibrium_error_pct": 2.1368045441396817e-05,
    "equilibrium_ok": true,
-   "warnings": [
-    "stabilizer reaction leakage on FIX2 (302 nodes): carries 307.05 N (103.5% > 2% of 296.7 N load, vector (-1.346e-12, 307.1, 7.88e-12) N) \u2014 primary load path is shorted to ground"
-   ],
-   "updated_at": "2026-12-08T20:28:54"
+   "warnings": [],
+   "updated_at": "2026-12-08T20:36:29"
   },
-  "plateslider_carw_R_rear_stop_e40": {
-   "slot": "plateslider_carw_R_rear_stop_e40",
-   "key": "3c714946efad1a3e",
-   "name": "plateslider_carw_R_rear_stop_e40",
+  "platearm_m_hand_peak_e40": {
+   "slot": "platearm_m_hand_peak_e40",
+   "key": "b5d27170fc9dd727",
+   "name": "platearm_m_hand_peak_e40",
    "where": "winder",
-   "peak_vm": 516.8677933913372,
+   "peak_vm": 125.16236723570547,
    "peak_at": [
-    3.6840675149315647,
-    -8.1,
-    10.362427290179767
+    -134.62982356381036,
+    -12.6,
+    -1.6341674239768962
    ],
-   "u": 1.0275701657879466,
+   "u": 0.45348683781052707,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 3.618835578130734,
+   "equilibrium_error_pct": 2.918582615460508e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-08T20:43:09"
+  },
+  "platearm_rear_stop_e40": {
+   "slot": "platearm_rear_stop_e40",
+   "key": "f23f79a14a8851f9",
+   "name": "platearm_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 84.12978439505262,
+   "peak_at": [
+    -218.63843575120472,
+    13.6,
+    -1.9520285674651725
+   ],
+   "u": 0.30481805940236456,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 0.3320489209737089,
+   "equilibrium_error_pct": 1.0177030751881589e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-08T20:49:01"
+  },
+  "midarm_v2_rear_stop_e40": {
+   "slot": "midarm_v2_rear_stop_e40",
+   "key": "03618310bd9d947f",
+   "name": "midarm_v2_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 148.1647294541815,
+   "peak_at": [
+    -33.71541208443426,
+    2.499999999999999,
+    -0.7923337501648484
+   ],
+   "u": 0.29456208639002285,
    "allowable": 503.0,
    "converged": false,
-   "change_pct": 13.587961659493041,
-   "equilibrium_error_pct": 1.7672427029738945e-05,
+   "change_pct": 10.044510733202758,
+   "equilibrium_error_pct": 0.04973509333195484,
    "equilibrium_ok": true,
-   "warnings": [
-    "stabilizer reaction leakage on FIX2 (204 nodes): carries 143.24 N (48.3% > 2% of 296.7 N load, vector (-6.472e-12, -143.2, -2.248e-11) N) \u2014 primary load path is shorted to ground",
-    "stabilizer reaction leakage on FIX3 (154 nodes): carries 59.14 N (19.9% > 2% of 296.7 N load, vector (8.121e-12, -59.14, 9.998e-12) N) \u2014 primary load path is shorted to ground"
+   "warnings": [],
+   "updated_at": "2026-12-08T20:49:19"
+  },
+  "midarm_v2_m_rear_stop_e40": {
+   "slot": "midarm_v2_m_rear_stop_e40",
+   "key": "884a8861b68ab001",
+   "name": "midarm_v2_m_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 145.94242328435553,
+   "peak_at": [
+    -33.50247205864848,
+    -2.4999999999999902,
+    -0.802537878087986
    ],
-   "updated_at": "2026-12-08T20:38:31"
+   "u": 0.290143982672675,
+   "allowable": 503.0,
+   "converged": false,
+   "change_pct": 7.941718046580935,
+   "equilibrium_error_pct": 0.04974512245564929,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-08T20:49:19"
+  },
+  "midarm_v2_sens_crank_loaded": {
+   "slot": "midarm_v2_sens_crank_loaded",
+   "key": "1523f4dbc128ead9",
+   "name": "midarm_v2_sens_crank_loaded",
+   "where": "winder",
+   "peak_vm": 131.73135919957102,
+   "peak_at": [
+    -33.625159686449166,
+    2.4999999999999987,
+    -0.7087952150998065
+   ],
+   "u": 0.26189137017807357,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.03010275431626026,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-08T20:49:20"
   }
  }
 }
