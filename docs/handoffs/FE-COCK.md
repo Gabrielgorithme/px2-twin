@@ -1,8 +1,12 @@
 # FE-COCK handoff: cocking & lever plates in CalculiX on Winder
 
-Status: **continue**. All five parts solved on Winder (11 solves), spot table done, 17 fields exported and registered in
-`data/fe_fields/manifest.d/FE-COCK.json`, export-all idempotent, `tests/test_fe_cock.py` passes. Left: five STEP-meshed
-field files fail `tools/fe/test_fe.py::test_fe_field_demo_export` (see Next steps).
+Status: **ready**. All five parts solved on Winder (11 solves + the OutPlateV2 twin-part field solve), spot table done,
+fields registered in `data/fe_fields/manifest.d/FE-COCK.json`, export-all idempotent (0 exported, 21 skipped),
+`tests/test_fe_cock.py` and `tools/fe/test_fe.py` pass.
+
+**OutPlateV2 governing peak: 137.9 MPa on the rear slot flank, u 0.50, SF 2.00** (simulated, STEP solve
+33468b247a7614d1 with real radii, converged +0.13 %, slot-pin bound share 0.5). The 119.1 MPa in the twin field is the
+pivot-bore peak only (see Decisions 10 and 11).
 
 ## Plain summary (for Gabriel)
 
@@ -117,8 +121,8 @@ None of these gaps takes a part near its allowable (largest finite FE u 0.50); t
    pre-CAR-W carriage: 3 coincident points, spacer median 4.2 mm off) and the PlateArm#1 hand peak (5.25 % > 5 % at a
    coincident node of the STEP field); see Next steps. Sharp corners go in `not_converged`, with the radius widened to
    reach the nearest twin vertex where the 12-04 GLB predates the STEP.
-10. **OutPlateV2 field peak on the twin (continuation 2).** The twin-part solve's governing peak (119.1 MPa,
-   simulated) sits 0.13 mm inside the lever-pivot bore wall just below the y 12.5 face; the stress there is a
+10. **OutPlateV2 pivot-bore peak on the twin (continuation 2).** The twin-part field's highest value outside the
+   masked rear slot flank (119.1 MPa, simulated; the pivot-bore peak, not the part's governing peak, see Decision 11) sits 0.13 mm inside the lever-pivot bore wall just below the y 12.5 face; the stress there is a
    through-thickness plateau (116.8 MPa at the nearest face vertex, 117.5 MPa on the far face, 1.87 mm away), so the
    field self-check picked the far-face vertex and failed "peak within one element" (gap 1.69 mm > 0.38 mm). I added an
    opt-in manifest value `peak_to_nearest_vertex: "fe_node"` in `tools/fe/twin.py`: when the nearest twin vertex is an
@@ -129,6 +133,16 @@ None of these gaps takes a part near its allowable (largest finite FE u 0.50); t
    window on one half of the thickness (new Winder solve, and it would report 117.7 instead of 119.1, under-stating
    the peak); a coarser bore mesh so one element spans the thickness (games the check, loses accuracy); editing the
    test (forbidden).
+
+11. **Governing peak and the masked flank (auditor fix).** The part's governing finite peak is the rear slot flank,
+   137.86 MPa, u 0.50, SF 2.00 (STEP solve 33468b247a7614d1, converged +0.13 %); recorded in the manifest entry as
+   `governing_peak_note`. On the faceted 12-04 GLB the same flank (0.65 mm away) changes +7.0 % between densities: that
+   comes from the GLB facets, not from a sharp CAD corner, since the real-radius STEP converges there. The flank stays
+   masked in `not_converged` of the twin field (a facet artefact should not set the twin colour scale), but is now
+   labelled "rear slot flank ... from the GLB facets, not a CAD corner" with the STEP value in its note
+   (`export_cock.py` `NC_LABEL`). Alternatives: unmask the flank (the twin would show 146.7 MPa, a non-converged
+   facet value 6 % above the true 137.9); re-solve on the 12-07_final mesh set (FE-EXPORT's job). Fields re-exported
+   from cache, no new solve; `test_outplate_governing_peak_is_the_converged_rear_flank` pins the labels.
 
 ## Next steps
 

@@ -25,7 +25,7 @@
    },
    "not_converged": [
     {
-     "where": "outplate_v2_glb_rear_stop_e40 peak (sharp CAD corner: two-density change 6.98 %)",
+     "where": "outplate_v2_glb_rear_stop_e40 peak, rear slot flank (slot pin N1 patch, bound share 0.5), faceted 12-04 GLB: two-density change 6.98 % from the GLB facets, not a CAD corner",
      "at_B": [
       -185.054,
       11.534,
@@ -61,7 +61,7 @@
        "nodes": 55143
       }
      ],
-     "note": "singular sharp corner, value grows with refinement: not a finite stress"
+     "note": "masked on the twin-part field only because the faceted GLB flank does not converge; the STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii) converges here (+0.13 %) at 137.86 MPa, u 0.50, SF 2.00: that is the governing finite peak of OutPlateV2"
     }
    ],
    "mirror_parts": [
@@ -69,7 +69,8 @@
    ],
    "field_note": "field from the twin-part solve (same loads/supports); reference numbers from the STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii, 137.9 MPa converged)",
    "peak_to_nearest_vertex": "fe_node",
-   "peak_note": "governing peak 119.1 MPa sits 0.13 mm inside the pivot-bore wall below the y 12.5 face; the stress is a through-thickness plateau (116.8 at that face vertex, 117.5 on the far face): the FE peak is carried onto its nearest face vertex (+2.0 %, conservative)"
+   "governing_peak_note": "OutPlateV2 governing finite peak 137.86 MPa on the rear slot flank, u 0.50, SF 2.00 (STEP solve 33468b247a7614d1, converged +0.13 %, slot-pin bound share 0.5)",
+   "peak_note": "pivot-bore peak 119.1 MPa (the field's highest value outside the masked rear slot flank, not the part's governing peak) sits 0.13 mm inside the pivot-bore wall below the y 12.5 face; the stress is a through-thickness plateau (116.8 at that face vertex, 117.5 on the far face): the FE peak is carried onto its nearest face vertex (+2.0 %, conservative)"
   },
   {
    "part": "PlateArm#1",

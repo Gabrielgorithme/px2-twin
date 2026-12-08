@@ -119,3 +119,18 @@ def test_manifest_entries_and_fields():
 def test_export_all_idempotent_from_cache():
     res = twin.export_all(quiet=True)
     assert res["exported"] == []
+
+
+def test_outplate_governing_peak_is_the_converged_rear_flank():
+    """The OutPlateV2 governing finite peak is the converged STEP rear slot flank (137.86 MPa), not the 119.1 pivot-bore
+    value of the twin-part field, and the field's masked flank is not labelled a sharp CAD corner."""
+    s = RES["solves"]["outplate_v2_rear_stop_e40"]
+    assert s["converged"] is True and abs(s["change_pct"]) < 1.0
+    assert s["peak_vm_MPa"] == pytest.approx(137.86, abs=0.05)
+    assert s["u"] == pytest.approx(0.50, abs=0.005)
+    e = next(e for e in _entries() if e["part"] == "SliderBody_OutPlateV2#1")
+    assert "137.86" in e["governing_peak_note"] and "rear slot flank" in e["governing_peak_note"]
+    assert e["peak_note"].startswith("pivot-bore peak 119.1")
+    for nc in e["not_converged"]:
+        assert "sharp CAD corner" not in nc["where"] and "rear slot flank" in nc["where"]
+        assert "33468b247a7614d1" in nc["note"]

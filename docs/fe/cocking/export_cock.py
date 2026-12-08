@@ -82,6 +82,18 @@ def spot_table(res: dict) -> list[dict]:
     return out
 
 
+# a masked region that is not a sharp CAD corner: the faceted 12-04 GLB flank does not converge (+7.0 %), the STEP
+# solve with real radii does (+0.13 %, 137.86 MPa): the mask hides a facet artefact, not a singularity
+NC_LABEL = {
+    "outplate_v2_glb_rear_stop_e40": (
+        "rear slot flank (slot pin N1 patch, bound share 0.5), faceted 12-04 GLB: two-density change {c} % from the "
+        "GLB facets, not a CAD corner",
+        "masked on the twin-part field only because the faceted GLB flank does not converge; the STEP solve "
+        "outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii) converges here (+0.13 %) at 137.86 MPa, u 0.50, "
+        "SF 2.00: that is the governing finite peak of OutPlateV2"),
+}
+
+
 def _nc(s: dict, part: str) -> list[dict]:
     if s.get("converged") is not False:
         return []
@@ -90,9 +102,14 @@ def _nc(s: dict, part: str) -> list[dict]:
     V = np.asarray(part_mesh(part, merged=False).vertices, float)
     d_near = float(np.linalg.norm(V - np.asarray(s["peak_at_B"]), axis=1).min())
     rad = round(max(1.0, d_near + 0.5), 2)  # the twin GLB may predate the STEP (no vertex within 1 mm)
-    return [{"where": f"{s['name']} peak (sharp CAD corner: two-density change {s['change_pct']} %)",
+    where = f"{s['name']} peak (sharp CAD corner: two-density change {s['change_pct']} %)"
+    note = "singular sharp corner, value grows with refinement: not a finite stress"
+    if s["name"] in NC_LABEL:
+        w, note = NC_LABEL[s["name"]]
+        where = f"{s['name']} peak, " + w.format(c=s["change_pct"])
+    return [{"where": where,
              "at_B": s["peak_at_B"], "radius_mm": rad, "values_MPa": [p for p in (s.get("peaks_by_pass") or [])],
-             "note": "singular sharp corner, value grows with refinement: not a finite stress"}]
+             "note": note}]
 
 
 def manifest_entries(res: dict) -> list[dict]:
@@ -133,9 +150,12 @@ def manifest_entries(res: dict) -> list[dict]:
         extra=({"field_note": "field from the twin-part solve (same loads/supports); reference numbers from the "
                               "STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii, 137.9 MPa converged)",
                 "peak_to_nearest_vertex": "fe_node",
-                "peak_note": "governing peak 119.1 MPa sits 0.13 mm inside the pivot-bore wall below the y 12.5 face; the "
-                             "stress is a through-thickness plateau (116.8 at that face vertex, 117.5 on the far face): the "
-                             "FE peak is carried onto its nearest face vertex (+2.0 %, conservative)"}
+                "governing_peak_note": "OutPlateV2 governing finite peak 137.86 MPa on the rear slot flank, u 0.50, SF 2.00 "
+                                       "(STEP solve 33468b247a7614d1, converged +0.13 %, slot-pin bound share 0.5)",
+                "peak_note": "pivot-bore peak 119.1 MPa (the field's highest value outside the masked rear slot flank, "
+                             "not the part's governing peak) sits 0.13 mm inside the pivot-bore wall below the y 12.5 "
+                             "face; the stress is a through-thickness plateau (116.8 at that face vertex, 117.5 on the far "
+                             "face): the FE peak is carried onto its nearest face vertex (+2.0 %, conservative)"}
                if op != "outplate_v2_rear_stop_e40" else
                {"display_mesh": False,
                 "display_mesh_note": "FE on SliderBody_OutPlateV2.step (real radii); its surface lies up to 1.0 mm from "

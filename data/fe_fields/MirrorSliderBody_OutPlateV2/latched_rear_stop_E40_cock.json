@@ -40,7 +40,7 @@
  },
  "not_converged": [
   {
-   "where": "outplate_v2_glb_rear_stop_e40 peak (sharp CAD corner: two-density change 6.98 %)",
+   "where": "outplate_v2_glb_rear_stop_e40 peak, rear slot flank (slot pin N1 patch, bound share 0.5), faceted 12-04 GLB: two-density change 6.98 % from the GLB facets, not a CAD corner",
    "at_B": [
     -185.054,
     -11.534,
@@ -76,7 +76,7 @@
      "nodes": 55143
     }
    ],
-   "note": "singular sharp corner, value grows with refinement: not a finite stress",
+   "note": "masked on the twin-part field only because the faceted GLB flank does not converge; the STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii) converges here (+0.13 %) at 137.86 MPa, u 0.50, SF 2.00: that is the governing finite peak of OutPlateV2",
    "vertices": [
     436,
     437,
@@ -147,7 +147,7 @@
  "display_mesh": "dmesh_40322c722653.json",
  "dmesh_not_converged": [
   {
-   "where": "outplate_v2_glb_rear_stop_e40 peak (sharp CAD corner: two-density change 6.98 %)",
+   "where": "outplate_v2_glb_rear_stop_e40 peak, rear slot flank (slot pin N1 patch, bound share 0.5), faceted 12-04 GLB: two-density change 6.98 % from the GLB facets, not a CAD corner",
    "at_B": [
     -185.054,
     -11.534,
@@ -183,7 +183,7 @@
      "nodes": 55143
     }
    ],
-   "note": "singular sharp corner, value grows with refinement: not a finite stress",
+   "note": "masked on the twin-part field only because the faceted GLB flank does not converge; the STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii) converges here (+0.13 %) at 137.86 MPa, u 0.50, SF 2.00: that is the governing finite peak of OutPlateV2",
    "vertices": [
     105,
     107,
