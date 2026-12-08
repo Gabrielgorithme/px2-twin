@@ -9,7 +9,7 @@
  "vertices_sha256": "f2ef2e407cca49faa7d9c585a1478e61c51bfa288df3744e4d38222e3dcef9e1",
  "load_case": "shot_154gr_E35_p2_sized",
  "case_group": "shot_peak",
- "load_applied": "STR-MODEL p2_sized 154 gr shot peak (E 35 GPa, EA 222.5 kN): Tp 617.0 N wrapped primary track + post bearing, Ts 1245.0 N wrapped R11 cable groove + H1 boss bearing, axle 1633.0 N (1729.8 N string resultant)",
+ "load_applied": "simulated (STR-MODEL p2_sized 154 gr peak, E 35 GPa, EA 222.5 kN): Tp 617.0 N wrapped primary track + post, Ts 1245.0 N wrapped R11 cable groove + H1 boss, axle 1633.0 N; frictionless radial pin on the bore, D'Alembert spin-up torque",
  "allowable_MPa": 503.0,
  "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
  "units": {
@@ -22,40 +22,40 @@
  },
  "dtype": "float16 little-endian, one per vertex",
  "scales_linearly": true,
- "scaling_note": "Linear elastic LeftCam (7075-T6); scales with Ts_N at brace/shot-peak wrap direction; ratio_check watches Tp/Ts drift.",
+ "scaling_note": "linear elastic LeftCam (7075-T6); scales with Ts_N; ratio_check watches Tp/Ts drift",
  "scaling": {
   "mode": "linear",
   "channel": "Ts_N",
   "ref_load_N": 1245.0,
-  "ref_source": "STR-MODEL p2_sized 154 gr shot peak (E 35 GPa)",
+  "ref_source": "simulated (STR-MODEL p2_sized 154 gr peak, E 35 GPa, EA 222.5 kN)",
   "ratio_check": {
    "other_channel": "Tp_N",
    "ref_ratio": 0.4955823293172691,
    "tol": 0.15
   },
   "valid_u_max": 1.0,
-  "note": "Linear elastic LeftCam (7075-T6); scales with Ts_N at brace/shot-peak wrap direction; ratio_check watches Tp/Ts drift."
+  "note": "linear elastic LeftCam (7075-T6); scales with Ts_N; ratio_check watches Tp/Ts drift"
  },
  "not_converged": [
   {
    "where": "z=0 R11 hub step sharp inside corner",
    "at_B": [
-    -63.051,
-    73.702,
+    -63.009,
+    74.118,
     23.317
    ],
    "radius_mm": 1.0,
    "values_MPa": [
-    345.64,
-    481.92,
-    685.91
+    325.47,
+    428.8,
+    570.49
    ],
-   "note": "sharp inside corner at z=0 R11 hub step (no CAD fillet): 3-density latched probe [345.64, 481.92, 685.91] MPa grows with refinement (640.1 MPa at base mesh in 154 gr E35)",
+   "note": "sharp inside corner at the z=0 R11 hub step (no CAD fillet): grows with refinement (h 0.5 -> 0.25 -> 0.125 mm); never quoted as a stress",
    "vertices": [
-    2248,
     2249,
     2513,
     2514,
+    2515,
     2749,
     2750,
     2753,
@@ -63,33 +63,34 @@
     2974,
     2975,
     2976,
-    2979,
     3673,
     3674,
     3675,
     3676,
-    3677
+    3677,
+    3678
    ]
   }
  ],
  "governing_peak": {
-  "fe_vm_MPa": 429.44,
+  "fe_vm_MPa": 498.32,
   "fe_at_B": [
-   -57.902,
-   71.013,
-   23.303
+   -60.081,
+   71.008,
+   23.298
   ],
-  "twin_vm_MPa": 381.21,
-  "twin_u": 0.7579,
+  "twin_vm_MPa": 437.28,
+  "twin_u": 0.8693,
   "twin_at_B": [
-   -57.958,
-   70.968,
+   -60.009,
+   70.975,
    23.272
   ],
-  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 636.33,
+  "vm_MPa": 595.6,
   "at_B": [
    -63.031,
    73.852,
@@ -99,20 +100,31 @@
  },
  "source_study": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_shot_154gr_E35_p2_sized)",
  "fe_case": "cam_shot_154gr_E35_p2_sized",
- "fe_key": "884117a1f7a848d0",
+ "fe_key": "13c2067c4c68972d",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.078,
+  "nearest_vertex_to_fe_peak_mm": 0.083,
   "peak_gap_mm": 0.0,
-  "element_size_at_peak_mm": 0.037,
+  "peak_surface_dist_mm": 0.0285,
+  "element_size_at_peak_mm": 0.031,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": -11.23,
+  "peak_value_diff_pct": -12.25,
   "peak_value_within_5pct": false,
-  "n_matching_points": 120,
+  "n_matching_points": 41,
+  "n_surface_points": 9228,
   "max_rel_diff_pct": 0.05,
-  "p95_rel_diff_pct": 0.0,
+  "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.747
+  "max_vertex_to_fe_mm": 0.655
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 437.28,
+  "at_B": [
+   -60.009,
+   70.975,
+   23.272
+  ],
+  "n_masked_vertices": 17
  }
 }

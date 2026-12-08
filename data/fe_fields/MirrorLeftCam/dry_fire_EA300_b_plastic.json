@@ -9,7 +9,7 @@
  "vertices_sha256": "7afba4cd462cc0dfe0017e71084e7c65bed4f3756f1140d99dc9ba110288b7e4",
  "load_case": "dry_fire_EA300_b_plastic",
  "case_group": "dry_fire",
- "load_applied": "DRY-PAST (b) EA 300 kN dry fire (E 35 GPa, 7075-T6 elastic-plastic): Tp 1756.7 N, Ts 3442.8 N, axle 4504.8 N (4856.7 N string resultant)",
+ "load_applied": "simulated (DRY-PAST case b EA 300 kN, E 35 GPa): Tp 1756.7 N wrapped primary track + post, Ts 3442.8 N wrapped R11 cable groove + H1 boss, axle 4504.8 N; frictionless radial pin on the bore, D'Alembert spin-up torque",
  "allowable_MPa": 503.0,
  "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
  "units": {
@@ -22,10 +22,10 @@
  },
  "dtype": "float16 little-endian, one per vertex",
  "scales_linearly": false,
- "scaling_note": "elastic-plastic 7075-T6 dry fire (DRY-PAST b, EA 300 kN) \u2014 baked at ref load",
+ "scaling_note": "elastic-plastic 7075-T6 dry fire (DRY-PAST b, EA 300 kN), baked at the reference load",
  "scaling": {
   "mode": "none",
-  "note": "elastic-plastic 7075-T6 dry fire (DRY-PAST b, EA 300 kN) \u2014 baked at ref load",
+  "note": "elastic-plastic 7075-T6 dry fire (DRY-PAST b, EA 300 kN), baked at the reference load",
   "ref_load_N": 3442.7968748487046,
   "channel": "Ts_N"
  },
@@ -33,19 +33,20 @@
   {
    "where": "z=0 R11 hub step sharp inside corner",
    "at_B": [
-    -63.051,
-    -73.702,
+    -63.009,
+    -74.118,
     23.317
    ],
    "radius_mm": 1.0,
    "values_MPa": [
-    345.64,
-    481.92,
-    685.91
+    325.47,
+    428.8,
+    570.49
    ],
-   "note": "sharp inside corner at z=0 R11 hub step (no CAD fillet): 3-density elastic probe [345.64, 481.92, 685.91] MPa grows with refinement (yielded to 593.3 MPa in plastic EA 300)",
+   "note": "sharp inside corner at the z=0 R11 hub step (no CAD fillet): grows with refinement (h 0.5 -> 0.25 -> 0.125 mm); never quoted as a stress",
    "vertices": [
     2898,
+    2899,
     2904,
     2905,
     2906,
@@ -54,58 +55,69 @@
     3067,
     3068,
     3167,
+    3168,
     3175,
-    3507,
     3508,
     3509,
     3510,
     3511,
-    4339,
     4340
    ]
   }
  ],
  "governing_peak": {
-  "fe_vm_MPa": 578.62,
+  "fe_vm_MPa": 572.52,
   "fe_at_B": [
-   -58.022,
-   -70.935,
-   23.224
+   -63.039,
+   -69.924,
+   23.24
   ],
-  "twin_vm_MPa": 585.89,
-  "twin_u": 1.1648,
+  "twin_vm_MPa": 540.62,
+  "twin_u": 1.0748,
   "twin_at_B": [
-   -55.246,
-   -70.247,
+   -63.467,
+   -71.8,
    23.317
   ],
-  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 585.89,
+  "vm_MPa": 556.09,
   "at_B": [
-   -55.246,
-   -70.247,
+   -61.798,
+   -74.466,
    23.317
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
  "source_study": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_dry_EA300_b_plastic)",
  "fe_case": "cam_dry_EA300_b_plastic",
- "fe_key": "d20b1d424f541577",
+ "fe_key": "582bda7d381ec243",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.087,
-  "peak_gap_mm": 2.775,
-  "element_size_at_peak_mm": 0.147,
+  "nearest_vertex_to_fe_peak_mm": 0.359,
+  "peak_gap_mm": 1.566,
+  "peak_surface_dist_mm": 0.0434,
+  "element_size_at_peak_mm": 0.358,
   "peak_within_one_element": false,
-  "peak_value_diff_pct": 1.26,
-  "peak_value_within_5pct": true,
-  "n_matching_points": 411,
-  "max_rel_diff_pct": 10.94,
+  "peak_value_diff_pct": -5.57,
+  "peak_value_within_5pct": false,
+  "n_matching_points": 413,
+  "n_surface_points": 9719,
+  "max_rel_diff_pct": 0.09,
   "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.855
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 556.09,
+  "at_B": [
+   -61.798,
+   -74.466,
+   23.317
+  ],
+  "n_masked_vertices": 17
  }
 }

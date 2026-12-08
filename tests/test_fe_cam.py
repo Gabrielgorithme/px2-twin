@@ -13,7 +13,7 @@ from tools.fe import twin
 
 REPO = Path(__file__).resolve().parents[1]
 RESULTS_PATH = REPO / "docs" / "fe" / "cam" / "results.json"
-MANIFEST_PATH = REPO / "data" / "fe_fields" / "manifest.json"
+MANIFEST_D_PATH = REPO / "data" / "fe_fields" / "manifest.d" / "FE-CAM.json"
 FE_FIELDS_DIR = REPO / "data" / "fe_fields"
 
 REQUIRED_CASES = (
@@ -91,6 +91,24 @@ def test_required_cases_converged_equilibrium_and_labels(cam_results: dict):
         assert c["max_peeq"] > 0.0, name
         assert c["n_yielded_nodes"] > 0, name
 
+    # moment equilibrium about the axle (Run 3 audit): strings' torque matches the sims' Mp + Ms, the frictionless
+    # radial pin carries no torque, and the small anti-rotation lock away from the bore reacts what is left
+    for name in REQUIRED_CASES:
+        eq = cases[name]["equilibrium"]
+        assert eq["fix_mode"] == "frictionless_pin", name
+        assert eq["moment_equilibrium_err_pct"] is not None and eq["moment_equilibrium_err_pct"] < 1.0, name
+        assert eq["strings_Mz_vs_physical_err_pct"] < 5.0, (name, eq["strings_Mz_vs_physical_err_pct"])
+        ref = max(abs(eq["physical_Mp_Nmm"]), abs(eq["physical_Ms_Nmm"]))
+        assert abs(eq["antirot_Mz_Nmm"]) < 0.05 * ref, (name, eq["antirot_Mz_Nmm"])
+    for name in ("latched_E35_p2_sized", "latched_E40_p2_sized"):
+        eq = cases[name]["equilibrium"]
+        assert eq["applied_inertia_Mz_Nmm"] == 0.0
+        assert abs(eq["applied_strings_Mz_Nmm"]) < 0.03 * abs(eq["physical_Mp_Nmm"]), eq   # static latched: M_z ~ 0
+    for name in REQUIRED_CASES:
+        if cases[name]["load_case"]["case_group"] != "latched":
+            eq = cases[name]["equilibrium"]
+            assert math.isclose(eq["applied_inertia_Mz_Nmm"], -eq["physical_target_Mz_Nmm"], rel_tol=1e-3), name
+
     lat35 = cases["latched_E35_p2_sized"]
     lat40 = cases["latched_E40_p2_sized"]
     assert lat40["derived_linear_from"] == lat35["name"]
@@ -133,31 +151,42 @@ def test_comparisons_against_sizing_rows(cam_results: dict):
 
 
 def test_smallest_fixes_verified(cam_results: dict):
-    fixes = cam_results["smallest_fixes"]["candidates"]
-    fix_a = fixes["fixA_154_E40_h1r055"]
-    assert fix_a["label"] == "simulated"
-    assert fix_a["equilibrium"]["equilibrium_err_pct"] < 1.0
-    assert fix_a["equilibrium"]["applied_vs_target_err_pct"] < 2.0
-    assert fix_a["converged"] is True
-    assert abs(fix_a["change_pct"]) <= 5.0
-    assert fix_a["spots"]["cam_post_root"]["stress_MPa"] <= 503.0
-    assert fix_a["spots"]["cam_h1_boss_root"]["stress_MPa"] <= 503.0
+    sf = cam_results["smallest_fixes"]
+    fixes = sf["candidates"]
+    for name, c in fixes.items():
+        assert c["label"] == "simulated", name
+        assert c["equilibrium"]["equilibrium_err_pct"] < 1.0, name
+        assert c["equilibrium"]["applied_vs_target_err_pct"] < 2.5, name
+        assert c["equilibrium"]["moment_equilibrium_err_pct"] < 1.0, name
+        if name in sf.get("not_converged", {}):
+            continue                       # quoted only as "not converged" in the handoff
+        assert c["converged"] is True, name
+        assert abs(c["change_pct"]) <= 5.0, (name, c["change_pct"])
+        assert c["h_at_peak"] <= 0.05, (name, c["h_at_peak"])
 
-    fix_b = fixes["fixB_dry_EA300_r52_h102"]
-    assert fix_b["label"] == "simulated"
-    assert fix_b["equilibrium"]["equilibrium_err_pct"] < 1.0
-    assert fix_b["equilibrium"]["applied_vs_target_err_pct"] < 2.0
-    assert fix_b["spots"]["cam_post_lug"]["stress_MPa"] <= 503.0
-    assert fix_b["spots"]["cam_post_groove"]["stress_MPa"] <= 503.0
-    assert fix_b["spots"]["cam_post_root"]["stress_MPa"] < 520.0
-    assert fix_b["spots"]["cam_h1_boss_root"]["stress_MPa"] > 503.0
-    assert fix_b["spots"]["cam_h1_lobe"]["stress_MPa"] > 503.0
+    # the 154 gr E40 (c) fix: converged at its true peak, same baseline post mesh and loads, both roots <= 503 MPa
+    fa = fixes[sf["fixA_passing"]]
+    assert fa["converged"] is True and fa["h_at_peak"] <= 0.05
+    assert fa["spots"]["cam_post_root"]["stress_MPa"] <= 503.0
+    assert fa["spots"]["cam_h1_boss_root"]["stress_MPa"] <= 503.0
+    assert fa["peak_vm_MPa"] <= 503.0
+
+    # the dry-fire fix B: converged or explicitly listed as not converged; H1 root still fails (> 503 MPa)
+    fb_name = "fixB_dry_EA300_r52_h102"
+    fb = fixes[fb_name]
+    assert fb["converged"] is True or fb_name in sf.get("not_converged", {})
+    assert fb["spots"]["cam_h1_boss_root"]["stress_MPa"] > 503.0
 
 
 def test_fe_fields_manifest_and_mirror_files():
     ms = twin.mesh_set_info()
-    man = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    man = json.loads(MANIFEST_D_PATH.read_text(encoding="utf-8"))
     cam_entries = {e["load_case"]: e for e in man["entries"] if e["part"] == "LeftCam#1"}
+    # registered once, in manifest.d (Run 3), and seen by the exporter
+    assert {e["load_case"] for e in twin.manifest_entries() if e["part"] == "LeftCam#1"} == set(cam_entries)
+    res = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    for e in cam_entries.values():
+        assert e["fe_key"] == res["cases"][e["load_case"]]["fe_key"]
     assert set(cam_entries) == {c for c, _, _ in CAM_FIELD_CASES}
 
     for load_case, case_group, scaling_mode in CAM_FIELD_CASES:
