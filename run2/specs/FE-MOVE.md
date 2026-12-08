@@ -119,3 +119,8 @@ the patch from it and step 6 compares three of its frames.
 ### Output
 `docs/handoffs/FE-MOVE.md`: "Loads on the plate"; the contact table (step 2); patch length, station spacing and
 count per path; solve time and the method used; the validation table; the slow-slide table (step 6); file sizes at `full` and `lite`; what GPU-MOVE must read; `## Decisions`.
+
+### Run 3 (coordinator 12-08)
+- Every commit of the Gemini sessions is on this branch (5 commits, handoff written): continue from it, redo nothing.
+- `git merge main` first. Register the moving-load study in `data/fe_fields/manifest.d/FE-MOVE.json`, not `manifest.json` (move the entry this branch added there; `docs/fe/CALCULIX.md` step 5).
+- The audit blocker is the slow-slide truth check (step 6). Re-run its three frames against the final exported field. If they still fail, write the failure plainly at the top of the handoff with the table and end with `needs_human`. Never retune the thresholds.
