@@ -108,3 +108,22 @@ def test_table_lookup_is_exact_at_poses():
     for p in t["poses"]:
         r = SH.at(t, p["carriage_x_B"])
         assert r["F_nut_N"] == pytest.approx(p["F_nut_N"]) and r["phase"] == p["phase"]
+
+
+def test_seat_function_reads_the_same_model():
+    from px2_twin.core import string_seat as SS
+
+    t = _model().table(step_mm=0.5)
+    tr = t["transitions"]
+    assert [x.name for x in SS.contact_set_at(t, tr["nut_on_sear_x_B"] - 2.0)] == ["teeth"]
+    assert [x.name for x in SS.contact_set_at(t, tr["nut_on_sear_x_B"] + 0.5)] == ["nut", "teeth"]
+    assert [x.name for x in SS.contact_set_at(t, tr["teeth_release_x_B"] + 0.5)] == ["nut"]
+
+
+def test_transition_poses_carry_no_spike():
+    m = _model()
+    tr = m.transitions()
+    on = m.pose(tr["nut_on_sear_x_B"] + 2.8)
+    assert on.F_nut_N == 0.0 and on.F_carriage_N > 0 and on.contact_set == ["carriage", "nut"]
+    rel = m.pose(tr["teeth_release_x_B"] + 2.8)
+    assert rel.F_carriage_N == pytest.approx(0.0, abs=1e-3)  # bisection end

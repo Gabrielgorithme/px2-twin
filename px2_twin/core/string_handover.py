@@ -384,7 +384,7 @@ class HandoverModel:
             if p is not None:
                 hp = half_path(xe, nut_e, car_c, p.primary_tangent_xy)
                 if len(hp["touched"]) == 2:
-                    return self._forces(p, hp, xe, ze, rel, "carriage+nut", ["carriage", "nut"], dL, g)
+                    return self._forces(p, hp, xe, ze, rel, "carriage+nut", ["nut", "carriage"], dL, g)
         hp = half_path(xe, nut_e, None, P0)
         return self._forces(p_nut, hp, xe, ze, rel, "nut", ["nut"], 0.0, g)
 
@@ -416,8 +416,9 @@ class HandoverModel:
         the force), + = opening."""
         tp = float(p.Tp_N)
         dirs = self._dirs(hp, zh)
-        names = ["carriage"] if phase in ("carriage", "carriage+nut turning") else (
-            ["nut", "carriage"] if phase == "carriage+nut" else ["nut"])
+        # the supports in path order: the carriage alone while it holds the centre run (a nut level with the cord, or
+        # turning onto the sear, touches it without load), else the nut then the teeth while they still wrap it
+        names = ["carriage"] if cset[0] == "carriage" else ["nut", "carriage"][:len(hp["touched"])]
         F = {"nut": (0.0, 0.0, 0.0), "carriage": (0.0, 0.0, 0.0)}
         wrap = {"nut": 0.0, "carriage": 0.0}
         for nm, (ti, to), t in zip(names, dirs, hp["touched"]):
