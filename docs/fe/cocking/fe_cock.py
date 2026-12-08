@@ -210,7 +210,7 @@ def _spot_max(X: np.ndarray, vm: np.ndarray, mask: np.ndarray) -> dict:
 # ------------------------------------------------------------------------------------------------
 # 1. SliderBody_OutPlateV2
 # ------------------------------------------------------------------------------------------------
-def solve_outplate(loads: dict, res: dict) -> None:
+def solve_outplate(loads: dict, res: dict, glb_only: bool = False) -> None:
     rs = loads["rear_stop_E40"]
     rp = -np.array(rs["R_piv_vec_N"]) * 0.5  # force ON body plate = -(reaction ON lever)
     f_front = [-MU_SLOT * SLOT_SHARE * rs["N1_N"], 0.0, -SLOT_SHARE * rs["N1_N"]]
@@ -233,10 +233,10 @@ def solve_outplate(loads: dict, res: dict) -> None:
     front_flank = {"box": [[-165.02, 10.0, 14.5], [-162.02, 13.0, 15.3]], "normal": [0, 0, 1], "tol": 0.05, "centroid": True}
     rear_flank = {"box": [[-185.02, 10.0, 8.7], [-182.02, 13.0, 9.5]], "normal": [0, 0, -1], "tol": 0.05, "centroid": True}
 
-    def _run(name, holes):
+    def _run(name, holes, geometry=None, glb_tol=None):
         case = dict(
             name=name,
-            geometry={"step": "docs/fe/inputs/SliderBody_OutPlateV2_frameB.step"},
+            geometry=geometry or {"step": "docs/fe/inputs/SliderBody_OutPlateV2_frameB.step"},
             material="6061-T6",
             allowable=276.0,
             h=2.5,
@@ -271,6 +271,17 @@ def solve_outplate(loads: dict, res: dict) -> None:
         gc.collect()
         return info
 
+    if glb_only:
+        # Field-only twin of the reference solve on the twin part itself (faceted GLB, closed in px2_2026-12-04): its
+        # nodes coincide with the GLB vertices, which the field self-check (tools/fe test_fe_field_demo_export) needs.
+        def _t(sel):
+            out = dict(sel)
+            out["tol"] = 0.12
+            return out
+        res["solves"]["outplate_v2_glb_rear_stop_e40"] = _run(
+            "outplate_v2_glb_rear_stop_e40", [_t(h) for h in body_holes], geometry={"part": "SliderBody_OutPlateV2#1"})
+        _save_results(res)
+        return
     res["solves"]["outplate_v2_rear_stop_e40"] = _run("outplate_v2_rear_stop_e40", body_holes)
     res["solves"]["outplate_v2_sens_all_pins"] = _run("outplate_v2_sens_all_pins", body_holes + pin_holes)
 
@@ -850,6 +861,7 @@ def main():
 
     runners = {
         "outplate": lambda: solve_outplate(loads, res),
+        "outplate_glb": lambda: solve_outplate(loads, res, glb_only=True),
         "plateslider": lambda: solve_plateslider(loads, res),
         "carw": lambda: solve_carw(res),
         "plateslider_carw": lambda: solve_plateslider_carw(loads, res),
