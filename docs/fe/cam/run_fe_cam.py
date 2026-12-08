@@ -101,6 +101,7 @@ def base_fields_and_refine(
     h1_root_r: float = 0.2,
     f_post_h: float = 1.05,
     f_h1_h: float = 1.10,
+    step_fillet_r: float | None = None,
 ) -> tuple[list[str], list[dict]]:
     """Build full-arc toroidal MathEval size fields keeping Pass A ~70k-82k nodes (< 2.0 GB PARDISO RAM)."""
     f_post = f"{f_post_h:.2f}+0.5*Max(0,Sqrt((x-({POST_C_B[0]:.6f}))^2+(y-({POST_C_B[1]:.6f}))^2+(z-({Z_B0 + 1.5:.6f}))^2)-{post_r + 0.2:.2f})"
@@ -131,10 +132,18 @@ def base_fields_and_refine(
         h1_yp_hi,
         h_in=h_root_h1,
         slope=1.30,
-        pad=max(0.14, 0.40 * h1_root_r),
+        pad=max(0.14, 0.40 * h1_root_r) if h1_root_r <= 0.2 + 1e-9 else 0.80 * h1_root_r,
     )
 
     fields = [f_post, f_h1, f_post_arc, f_h1_arc]
+    if step_fillet_r:
+        xp, yp = _part_xy_exprs()
+        rho = float(step_fillet_r)
+        ax = AXLE_B
+        dr = f"(Sqrt((x-({ax[0]:.6f}))^2+(y-({ax[1]:.6f}))^2)-{11.0 + 0.293 * rho:.4f})"
+        dz = f"(z-({Z_B0 - 0.293 * rho:.6f}))"
+        d = (f"Sqrt({dr}^2+{dz}^2+Max(0,(-10.2)-{xp})^2+Max(0,{xp}-(-2.4))^2+Max(0,(3.5)-{yp})^2)")
+        fields.append(f"{h_root_h1:.4f}+1.300*Max(0,{d}-{0.80 * rho:.4f})")
     # Tiny anchor ball guarantees tools/fe MeshSizeMin drops to 0.7 * min(h_root)
     p_anchor = part_to_B([H1_C_PART[0], H1_C_PART[1] - (h1_r + 0.30 * h1_root_r), -0.30 * h1_root_r]).tolist()
     refine = [{"at": p_anchor, "r": 0.08, "h": min(h_root_post, h_root_h1)}]
@@ -152,6 +161,7 @@ def root_peak_in(
     h1_r: float = 8.0,
     post_root_pad: float = 0.0,
     h1_root_pad: float = 0.0,
+    step_fillet_r: float | None = None,
 ) -> list[dict] | dict:
     """Full-arc root band selectors for unbiased peak tracking (excludes z=0 R11 sharp corner)."""
     post_sel = fe.cyl(
@@ -172,6 +182,15 @@ def root_peak_in(
         return post_sel
     if which == "h1":
         return h1_sel
+    if step_fillet_r:
+        step_sel = fe.cyl(
+            AXLE_B.tolist(),
+            Z_AXIS_B.tolist(),
+            11.0 + 0.5 * float(step_fillet_r),
+            tol=0.5 + 0.5 * float(step_fillet_r),
+            box=[[-200.0, -200.0, Z_B0 - 0.62], [200.0, 200.0, Z_B0 + 0.005]],
+        )
+        return [post_sel, h1_sel, step_sel]
     return [post_sel, h1_sel]
 
 
@@ -199,6 +218,7 @@ def make_case(
     f_post_h: float = 1.05,
     f_h1_h: float = 1.10,
     mesh_threads: int | None = 1,
+    step_fillet_r: float | None = None,
 ) -> tuple[dict, np.ndarray]:
     loads, target_F = build_loads_list(
         lc,
@@ -217,6 +237,7 @@ def make_case(
         h1_root_r=h1_root_r,
         f_post_h=f_post_h,
         f_h1_h=f_h1_h,
+        step_fillet_r=step_fillet_r,
     )
     geom = {"py": geom_py}
     if geom_args:
@@ -327,6 +348,16 @@ def extract_spots(r: fe.Result, post_r_pad: float = 0.0, h1_r_pad: float = 0.0, 
         "at_B_mm": [round(float(v), 3) for v in fld["nodes"][jb]],
     }
 
+    step_mask = (d_ax > 10.3) & (d_ax < 11.9) & (z >= -0.62) & (z <= 0.005) & (X[:, 0] > -10.2) & (X[:, 0] < -2.4) & (X[:, 1] > 3.5)
+    if step_mask.any():
+        idx_st = np.nonzero(step_mask)[0]
+        jst = int(idx_st[np.argmax(vm[idx_st])])
+        spots["z0_step_region"] = {
+            "stress_MPa": round(float(vm[jst]), 2),
+            "vm_MPa": round(float(vm[jst]), 2),
+            "at_part_mm": [round(float(v), 3) for v in X[jst]],
+            "at_B_mm": [round(float(v), 3) for v in fld["nodes"][jst]],
+        }
     sc_mask = np.hypot(X[:, 0] - SHARP_CORNER_PART[0], X[:, 1] - SHARP_CORNER_PART[1]) < 0.8
     if sc_mask.any():
         idx_sc = np.nonzero(sc_mask)[0]
@@ -585,6 +616,7 @@ def solve_and_pack(
             h1_r=h1_r,
             post_root_pad=post_r_pad,
             h1_root_pad=h1_r_pad,
+            step_fillet_r=ga.get("step_fillet_r"),
         ),
         first_inc=first_inc,
         geom_py=geom_py,
@@ -596,6 +628,7 @@ def solve_and_pack(
         f_post_h=f_post_h,
         f_h1_h=f_h1_h,
         mesh_threads=mesh_threads,
+        step_fillet_r=ga.get("step_fillet_r"),
     )
     r = _solve_resilient(c, where=where, timeout_s=1800)
     eq = check_equilibrium(r, tf, lc, c["loads"], fix_mode=fix_mode)
@@ -979,6 +1012,34 @@ def run_fixes(lcs: dict, *, where: str = "winder") -> dict:
     return res
 
 
+def run_fixes2(lcs: dict, *, where: str = "winder") -> dict:
+    """Run 3 session 2: R0.55 H1 root with a tube over its whole arc, then + R0.5 fillet on the z = 0 step."""
+    fix_py = "docs.fe.cam.cam_fix_geom:build_leftcam_fix_B"
+    plan = [
+        ("fixA_154_E40_h1r055_fine", {"h1_root_r": 0.55}),
+        ("fixC_154_E40_h1r055_step05", {"h1_root_r": 0.55, "step_fillet_r": 0.5}),
+    ]
+    for cname, ga in plan:
+        _, info = solve_and_pack(
+            f"cam_{cname}",
+            lcs["shot_154gr_E40_c"],
+            where=where,
+            converge=True,
+            h_peak=0.030,
+            peak_which="both",
+            geom_py=fix_py,
+            geom_args=ga,
+            h_root_post=0.055,
+            h_root_h1=0.040,
+            mesh_threads=1,
+        )
+        info["mass_props"] = _geom_mass_izz(ga, use_fix_geom=True)
+        res = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+        res["smallest_fixes"]["candidates"][cname] = info
+        RESULTS_PATH.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    return summarize_fixes()
+
+
 SY_7075_MPA = 503.0
 SY_TI64_MIN_MPA = 828.0       # Ti-6Al-4V annealed, AMS 4928 minimum (assumed, handbook)
 RHO_TI64_OVER_7075 = 4.43 / 2.81
@@ -991,30 +1052,35 @@ def summarize_fixes() -> dict:
     cands = sf["candidates"]
     nc = {}
     for name, c in cands.items():
-        if c.get("converged") is not True:
-            why = "single mesh (no two-density check)" if c.get("converged") is None else (
-                f"two densities differ {c['change_pct']} % (peak moved toward the unfilleted z = 0 step)")
+        if c.get("converged") is not True or c["h_at_peak"] > 0.05:
+            if c.get("converged") is None:
+                why = "single mesh (no two-density check)"
+            elif c.get("converged") is False:
+                why = f"two densities differ {c['change_pct']} % (peak moved toward the unfilleted z = 0 step)"
+            else:
+                why = f"peak moved off the refined arc: h {c['h_at_peak']} mm at the peak (> 0.05)"
             nc[name] = {"why": why, "h1_root_MPa_indicative": c["spots"]["cam_h1_boss_root"]["stress_MPa"],
                         "peak_vm_MPa_indicative": c["peak_vm_MPa"]}
     sf["not_converged"] = nc
 
     def passes(c):
-        return (c.get("converged") is True and c["peak_vm_MPa"] <= SY_7075_MPA
+        return (c.get("converged") is True and c["h_at_peak"] <= 0.05 and c["peak_vm_MPa"] <= SY_7075_MPA
                 and c["spots"]["cam_h1_boss_root"]["stress_MPa"] <= SY_7075_MPA
                 and c["spots"]["cam_post_root"]["stress_MPa"] <= SY_7075_MPA)
 
-    passing = [n for n, c in cands.items() if n.startswith("fixA") and passes(c)]
+    passing = [n for n, c in cands.items() if "_154_E40_" in n and passes(c)]
     sf["fixA_passing"] = passing[0] if passing else None
 
     base = res["cases"]["shot_154gr_E40_c"]
     base_h1 = base["spots"]["cam_h1_boss_root"]["stress_MPa"]
-    a1 = cands.get("fixA_154_E40_h1r055")
+    a1_name = "fixA_154_E40_h1r055_fine"
+    a1 = cands.get(a1_name)
     out = {"passing": sf["fixA_passing"], "baseline_h1_root_MPa": base_h1}
-    if a1 is not None and a1.get("converged") is True:
+    if a1 is not None and a1.get("converged") is True and a1["h_at_peak"] <= 0.05:
         ratio = a1["spots"]["cam_h1_boss_root"]["stress_MPa"] / base_h1
         br = res["reference_p2_pick_bridge"]["shot_154gr_E35_p2_pick_BAL04"]
         e35 = res["cases"]["shot_154gr_E35_p2_sized"]["spots"]["cam_h1_boss_root"]["stress_MPa"]
-        out["smallest_change"] = "fixA_154_E40_h1r055"
+        out["smallest_change"] = a1_name
         out["smallest_change_h1_root_MPa"] = a1["spots"]["cam_h1_boss_root"]["stress_MPa"]
         out["smallest_change_peak_vm_MPa"] = a1["peak_vm_MPa"]
         out["smallest_change_margin"] = round(SY_7075_MPA / a1["peak_vm_MPa"], 3)
@@ -1040,7 +1106,7 @@ def summarize_fixes() -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["probe", "main", "fixes", "fixes_summary"], default="main")
+    ap.add_argument("--stage", choices=["probe", "main", "fixes", "fixes2", "fixes_summary"], default="main")
     ap.add_argument("--where", choices=["winder", "local"], default="winder")
     args = ap.parse_args()
     lcs = get_load_cases()
@@ -1050,6 +1116,8 @@ def main():
     elif args.stage == "fixes":
         run_fixes(lcs, where=args.where)
         summarize_fixes()
+    elif args.stage == "fixes2":
+        run_fixes2(lcs, where=args.where)
     elif args.stage == "fixes_summary":
         summarize_fixes()
     else:

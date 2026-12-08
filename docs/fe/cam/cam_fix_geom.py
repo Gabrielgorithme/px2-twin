@@ -44,6 +44,7 @@ def build_leftcam_fix_B(
     h1_new_r: float | None = None,
     post_new_r: float | None = None,
     post_root_r: float | None = None,
+    step_fillet_r: float | None = None,
 ) -> None:
     """Import LeftCam.step, apply clean Fix A or Fix B geometry additions, and transform to frame B."""
     occ = gmsh.model.occ
@@ -54,6 +55,22 @@ def build_leftcam_fix_B(
         vols = gmsh.model.getEntities(3)
 
     modified = False
+
+    # Fillet on the sharp z = 0 step: R11 cable-disc wall meeting the primary lobe underside
+    # (concave circle edge at r = 11, z = 0, x_part -9.84..-3.03). Stays above the cable groove (z <= -0.6).
+    if step_fillet_r:
+        occ.synchronize()
+        edges = []
+        for _, e in gmsh.model.getEntities(1):
+            bb = gmsh.model.getBoundingBox(1, e)
+            if (abs(bb[2]) < 0.02 and abs(bb[5]) < 0.02 and abs(bb[0] + 9.84) < 0.05 and abs(bb[3] + 3.03) < 0.05
+                    and abs(bb[1] - 4.92) < 0.05 and abs(bb[4] - 10.57) < 0.05):
+                edges.append(e)
+        if len(edges) != 1:
+            raise RuntimeError(f"z = 0 step edge not found uniquely: {edges}")
+        vols = occ.fillet([v[1] for v in vols], edges, [float(step_fillet_r)])
+        vols = [d for d in vols if d[0] == 3]
+        modified = True
 
     # Primary post enlargement + root fillet (Fix B) or root fillet alone
     if post_new_r is not None and post_new_r > POST_R:
