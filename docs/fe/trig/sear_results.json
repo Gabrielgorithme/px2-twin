@@ -2014,5 +2014,201 @@
     1.03
    ]
   }
+ },
+ "pin_density_study": {
+  "rows": [
+   {
+    "density": "c",
+    "h_pins_mm": 0.6,
+    "side": "+y",
+    "key": "9a0dd32e3f1d2e67",
+    "n_nodes": 39029,
+    "n_elements": 23102,
+    "mem_GB": 1.27,
+    "solve_s": 23.3,
+    "max_disp_mm": 0.0839,
+    "equilibrium": {
+     "applied_N": [
+      -473.77,
+      0.0,
+      1110.21
+     ],
+     "reaction_N": [
+      473.77,
+      0.0,
+      -1110.21
+     ],
+     "net_residual_N": [
+      -0.0,
+      0.0,
+      -0.0
+     ],
+     "rel_error_pct": 0.0
+    },
+    "center_interior": {
+     "vm_MPa": 121.9,
+     "at_B": [
+      -194.107,
+      3.212,
+      8.888
+     ]
+    },
+    "cheek_interior": {
+     "vm_MPa": 272.7,
+     "at_B": [
+      -194.268,
+      5.004,
+      8.644
+     ]
+    },
+    "center_edge": {
+     "vm_MPa": 127.0,
+     "at_B": [
+      -194.047,
+      3.5,
+      9.015
+     ]
+    },
+    "cheek_edge": {
+     "vm_MPa": 334.0,
+     "at_B": [
+      -194.373,
+      5.25,
+      8.529
+     ]
+    },
+    "sear_pin_vm": {
+     "vm_MPa": 322.1,
+     "at_B": [
+      -194.047,
+      4.879,
+      10.165
+     ]
+    },
+    "sear_pin_tie_edge_vm": {
+     "vm_MPa": 398.4,
+     "at_B": [
+      -193.989,
+      5.389,
+      9.996
+     ]
+    },
+    "nose_dowel_vm": {
+     "vm_MPa": 356.9,
+     "at_B": [
+      -192.213,
+      0.058,
+      16.689
+     ]
+    },
+    "roller_axle_vm": {
+     "vm_MPa": 442.7,
+     "at_B": [
+      -202.859,
+      0.175,
+      0.758
+     ]
+    }
+   },
+   {
+    "density": "f",
+    "h_pins_mm": 0.3,
+    "side": "+y",
+    "key": "2eed336ebd1ff4e7",
+    "n_nodes": 76107,
+    "n_elements": 46916,
+    "mem_GB": 10.425,
+    "solve_s": 318.7,
+    "max_disp_mm": 0.1027,
+    "equilibrium": {
+     "applied_N": [
+      -473.77,
+      0.0,
+      1110.21
+     ],
+     "reaction_N": [
+      473.77,
+      0.0,
+      -1110.21
+     ],
+     "net_residual_N": [
+      -0.0,
+      0.0,
+      -0.0
+     ],
+     "rel_error_pct": 0.0
+    },
+    "center_interior": {
+     "vm_MPa": 125.9,
+     "at_B": [
+      -194.047,
+      3.243,
+      9.015
+     ]
+    },
+    "cheek_interior": {
+     "vm_MPa": 264.0,
+     "at_B": [
+      -194.335,
+      4.891,
+      8.568
+     ]
+    },
+    "center_edge": {
+     "vm_MPa": 164.3,
+     "at_B": [
+      -194.186,
+      3.5,
+      8.756
+     ]
+    },
+    "cheek_edge": {
+     "vm_MPa": 333.0,
+     "at_B": [
+      -194.373,
+      5.25,
+      8.528
+     ]
+    },
+    "sear_pin_vm": {
+     "vm_MPa": 399.8,
+     "at_B": [
+      -193.977,
+      4.875,
+      9.953
+     ]
+    },
+    "sear_pin_tie_edge_vm": {
+     "vm_MPa": 609.8,
+     "at_B": [
+      -193.971,
+      5.362,
+      9.927
+     ]
+    },
+    "nose_dowel_vm": {
+     "vm_MPa": 358.6,
+     "at_B": [
+      -192.329,
+      0.01,
+      16.678
+     ]
+    },
+    "roller_axle_vm": {
+     "vm_MPa": 417.5,
+     "at_B": [
+      -202.846,
+      0.055,
+      0.841
+     ]
+    }
+   }
+  ],
+  "change_pct": {
+   "sear_pin_vm": 19.43,
+   "sear_pin_tie_edge_vm": 34.67,
+   "nose_dowel_vm": 0.47,
+   "roller_axle_vm": -6.04
+  }
  }
 }

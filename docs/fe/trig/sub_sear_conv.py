@@ -142,6 +142,15 @@ def main():
         "rows": rows,
         "change_pct": {k: _chg(rows[0], rows[1], k) for k in ("sear_pin_vm", "sear_pin_tie_edge_vm", "nose_dowel_vm", "roller_axle_vm")},
     }
+    # The cheek passes (h_global 1.40 -> 1.50) never refined the pins, so the 600_mu030 flag is re-derived: sear body
+    # spots from the cheek passes, pin / dowel / axle spots from this pin study (each must be within 5 %).
+    sm = res["cases"]["600_mu030"]
+    body_keys = ("sear_upper_converged", "sear_center_plate_smooth", "sear_fork_lug")
+    pin_chg = res["pin_density_study"]["change_pct"]
+    sm["converged"] = (all(abs(sm["spot_convergence_pct"][k]) <= 5.0 for k in body_keys)
+                       and all(abs(pin_chg[k]) <= 5.0 for k in ("sear_pin_vm", "nose_dowel_vm", "roller_axle_vm")))
+    sm["converged_basis"] = ("sear body spots from the cheek passes (" + ", ".join(body_keys) + "); pins from pin_density_study "
+                             "(sear_pin_vm, nose_dowel_vm, roller_axle_vm), because the cheek passes do not refine the pins")
     _save()
     print("pin study", json.dumps(res["pin_density_study"]["change_pct"]), flush=True)
     print("Wrote", OUT)
