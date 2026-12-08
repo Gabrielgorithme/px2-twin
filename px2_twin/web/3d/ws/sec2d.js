@@ -3,7 +3,7 @@
 // area, a footer for the values at the cursor. Placement and drawing only: every number comes from the payload or
 // the build's geometry routes.
 import { effortColour, NO_MODEL } from "../effort.js";
-import { themedContext, onTheme, isDark, isThemed } from "./theme.js"; // TWIN-EDGE: one paint theme
+import { themedContext, onTheme, isDark, isBlack, isThemed } from "./theme.js"; // TWIN-EDGE: one paint theme
 
 export const K = {
   ink: "#1d2228",
@@ -63,7 +63,7 @@ export class Section2D {
 
   invalidate() { this._lastSig = null; }
 
-  baseSig() { return `${isDark() ? 1 : 0}|${this.w}x${this.h}@${this.dpr}`; }
+  baseSig() { return `${isDark() ? (isBlack() ? 2 : 1) : 0}|${this.w}x${this.h}@${this.dpr}`; }
 
   needsDraw(sig) {
     if (W2D_DEBUG.oldMode) { this._lastSig = null; return true; }

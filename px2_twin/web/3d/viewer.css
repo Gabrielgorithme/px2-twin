@@ -297,3 +297,10 @@ body[data-look="engineering"] #hud a { color: #0b62c4; }
   #tl-chips { flex-wrap: nowrap; overflow-x: auto; }
   #tl-chips button { flex: 0 0 auto; }
 }
+
+/* ---------------------------------------------------------------- VIEW-BLACK: accuracy mark (fe_accuracy.js)
+   A field the manifest marks approximate: a small muted "≈" after the part's name and the FE legend's title.
+   The note is its title (hover) and, tapped, shows inline after it; nothing is drawn over the 3D view. */
+.acc-mark { color: var(--mut, var(--muted, #5a636e)); font-weight: 400; margin-left: 4px; cursor: help; font-size: .95em; }
+.acc-mark:focus { outline: 1px dotted currentColor; outline-offset: 1px; }
+.acc-mark.open::after { content: " " attr(data-note); font-size: 12px; white-space: normal; }
