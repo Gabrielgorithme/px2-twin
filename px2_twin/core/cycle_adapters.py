@@ -1433,6 +1433,8 @@ class CycleModel:
             lau = next(g for g in self.segs if g.meta.phase == "launch")
             if key == "rel0":
                 v: Any = self._raw(rel, rel.meta.coord_start)
+                if v.poses.get("nut") is not None:
+                    self._sm_handover(v, nut_ref=v.poses["nut"])  # TWIN-SNAP: the held latched drawing on the nut seat
             elif key == "shot0":
                 v = self._raw(lau, lau.meta.coord_start)
             elif key == "end":
@@ -1449,6 +1451,7 @@ class CycleModel:
 
     def _smooth(self, seg: _Seg, c: float, s: CycleSample) -> None:
         ph, nm = seg.meta.phase, seg.meta.name
+        drawn = self._sm_handover(s) if ph in cs_mod.HANDOVER_PHASES else None
         if ph == "release":
             self._sm_release(seg, c, s)
         elif (ph, nm) == ("return", "rest"):
@@ -1456,9 +1459,100 @@ class CycleModel:
         elif ph == "trigger_pull" or (ph, nm) == ("stow", "tilt"):
             clr = s.scalars.get("carriage_to_string_clearance_mm")
             if ph == "trigger_pull" or (clr is not None and float(clr.value) >= cs_mod.BOLT_SHAFT_R_MM):
-                sx, sz = s.scalars.get("string_x_B"), s.scalars.get("string_z_B")
-                if sx is not None and sz is not None:
-                    self._sm_bolt_rail(s, (float(sx.value), 0.0, float(sz.value)), "the string point of this sample")
+                if drawn is not None:
+                    self._sm_bolt_rail(s, (drawn[0], 0.0, drawn[1]), "the drawn string point of this sample (TWIN-SNAP)")
+                else:
+                    sx, sz = s.scalars.get("string_x_B"), s.scalars.get("string_z_B")
+                    if sx is not None and sz is not None:
+                        self._sm_bolt_rail(s, (float(sx.value), 0.0, float(sz.value)), "the string point of this sample")
+
+    def _sm_handover(self, s: CycleSample, nut_ref: RigidPose | None = None) -> tuple[float, float] | None:
+        """TWIN-SNAP: the primary string drawn on the seat that holds it (px2_twin/core/cycle_smooth.py, hand-over).
+
+        Sliders seat: the carriage's string seat (frame C (hx, zs - zR), the point carriage_statics and the draw use)
+        carried by the carriage pose. Nut seat: shot_dynamics' latched string point (the shot's start) carried by the nut
+        pose relative to the latched nut (first release frame). The string is pulled forward: the more rearward seat
+        holds it; the other seat's kink arc is wrapped while it lies under the cord. Returns the drawn (x, z) of the
+        centre run, or None where the string is not on a seat here (free, shot, no carriage pose)."""
+        if not self._on_seats() or s.string_holder not in ("carriage", "nut"):
+            return None
+        car = s.poses.get("carriage")
+        if car is None:
+            return None
+        dsg, cad = self.design, self.cad
+        xc, _, zc = cs_mod.pose_apply(car, (float(dsg.carriage.hx), 0.0, float(dsg.carriage.zs - dsg.carriage.zR)))
+        nut = s.poses.get("nut")
+        xn = zn = None
+        if nut is not None:
+            t0 = self._sm_ref("shot0")
+            ref = nut_ref if nut_ref is not None else self._sm_ref("rel0").poses.get("nut")
+            if ref is not None:
+                xn, _, zn = cs_mod.pose_move(nut, ref, (float(t0.scalars["string_x_B"].value), 0.0,
+                                                        float(t0.scalars["string_z_B"].value)))
+        # A seat is under the cord only at its own working level: the carriage upright (its seat at the draw's z; not
+        # once it tilts away in the stow), the nut closed (its seat near the latched string point: |dz| <= HANDOVER_Z_MM,
+        # about +-3 deg of nut turn). Both there: the more rearward one stops the string (it is pulled forward).
+        z_up = float(cs_mod.pose_apply(car.model_copy(update={"angle_deg": 0.0}),
+                                       (float(dsg.carriage.hx), 0.0, float(dsg.carriage.zs - dsg.carriage.zR)))[2])
+        car_up = abs(zc - z_up) <= cs_mod.HANDOVER_Z_MM
+        nut_up = xn is not None and abs(zn - float(self._sm_ref("shot0").scalars["string_z_B"].value)) <= cs_mod.HANDOVER_Z_MM
+        if not (car_up or nut_up):
+            return None
+        on_nut = nut_up and (not car_up or xn <= xc)
+        x_h, z_h = (xn, zn) if on_nut else (xc, zc)
+        ss, sn = seat("sliders"), seat("nut")
+        circles = []
+        if car_up:
+            circles.append((xc + ss.kink_r_mm, ss.kink_y_B, ss.kink_r_mm))
+        if nut_up:
+            circles.append((xn + sn.kink_r_mm, sn.kink_y_B, sn.kink_r_mm))
+        old = s.shapes.get("string_primary_left")
+        if old is not None and len(old.points_B) >= 2:
+            tx, ty, zp = old.points_B[-1]
+            bl, br = old.basis, s.shapes["string_primary_right"].basis if "string_primary_right" in s.shapes else "mirrored"
+            legs = "the cam tangent points of this sample's draw_force state"
+        else:  # draw_force out of range (overtravel to the rear stop): the cams are held at the full-draw state
+            r = self.df.by_string.at(-self.df.full_draw_string_x_B)
+            (tx, ty), zp = r["primary_tangent_xy"], float(cad.cam.primary_track_z_B)
+            bl = br = "held"
+            legs = ("draw_force's full-draw tangent points (this string x is past its range, the cams are held at full "
+                    "draw)")
+        half = cs_mod.taut_half(x_h, circles, (tx, ty))
+        held_by = sn if on_nut else ss
+        wraps = len(circles) == 2 and any(abs(x - (xc + ss.kink_r_mm)) < ss.kink_r_mm + 1e-6 and y > ss.kink_y_B - 1e-6
+                                          for x, y in half[1:-1]) and on_nut
+        note = (f"TWIN-SNAP drawing: held by the {held_by.name} seat (string_seat: edge |y| {held_by.edge_y_B:g}, kink "
+                f"arc r {held_by.kink_r_mm:g} about y {held_by.kink_y_B:g}) at x {x_h:.3f}, z {z_h:.3f}; sliders seat at x "
+                f"{xc:.3f} (carriage pose), nut seat at x {'-' if xn is None else f'{xn:.3f}'} (nut pose, shot start); "
+                f"{'the cord also wraps the sliders edge; ' if wraps else ''}taut cord to {legs}")
+        last = len(half) - 1
+        # While the nut holds and the cord still wraps the carriage's kink, the cord climbs from the nut groove to the
+        # hook notch at the nut's side face: z of the nut seat inside |y| <= the nut face, of the carriage seat beyond.
+        cc = (xc + ss.kink_r_mm, ss.kink_y_B)
+        on_car = [abs(math.hypot(x - cc[0], y - cc[1]) - ss.kink_r_mm) < 1e-6 for x, y in half]
+        climb = on_nut and car_up and any(on_car[1:-1])
+        if climb:
+            ye = sn.edge_y_B
+            for k in range(len(half) - 1):
+                (x0, y0), (x1, y1) = half[k], half[k + 1]
+                if y0 < ye < y1:
+                    f = (ye - y0) / (y1 - y0)
+                    half.insert(k + 1, (x0 + (x1 - x0) * f, ye))
+                    break
+        last = len(half) - 1
+        zk = [zp if k == last else (zc if climb and y > sn.edge_y_B - 1e-9 else z_h) for k, (x, y) in enumerate(half)]
+        for side, sg, basis in (("left", 1.0, bl), ("right", -1.0, br)):
+            pts = [(x, sg * y, zk[k]) for k, (x, y) in enumerate(half)]
+            src = "TWIN-SNAP hand-over drawing (px2_twin.core.string_seat seats on the carriage and nut poses)"
+            s.shapes[f"string_primary_{side}"] = Shape(points_B=pts, source=src, note=note, **_pv(basis))
+        self._seat_channel(s, held_by, "TWIN-SNAP: the seat that stops the string first (carriage and nut poses)",
+                           _pv("derived"))
+        want = "carriage" if not on_nut else "nut"
+        if s.string_holder != want:
+            s.notes.append(f"TWIN-SNAP: latch_contact names '{s.string_holder}' as holder here; the drawing puts the "
+                           f"string on the {held_by.name} seat (sliders seat x {xc:.3f}, nut seat x "
+                           f"{'-' if xn is None else f'{xn:.3f}'}: the more rearward one stops the string)")
+        return (x_h, z_h)
 
     def _sm_bolt_rail(self, s: CycleSample, origin: tuple[float, float, float], where: str,
                       basis: str = "adapter") -> None:

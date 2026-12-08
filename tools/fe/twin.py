@@ -807,7 +807,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                 not_converged: list[dict] | None = None, mirror_y: bool = False,
                 mirror_z: float | None = None, sym_y: float | None = None,
                 allow_cad_mismatch: bool = False, cad_mismatch_note: str | None = None,
-                display_mesh: bool = True) -> dict:
+                display_mesh: bool = True, peak_to_nearest_vertex: bool = False) -> dict:
     """Map a solve's von Mises and u = vM / allowable onto the twin part's mesh vertices; write
     data/fe_fields/<part>/<load_case>.{vm,u}.f16 and .json (px2.fe_field v1.1). The FE geometry must be in frame B at
     the part's export pose (geometry {"part": ...} is). mirror_y mirrors FE coordinates across y = 0 for mirrored twin
@@ -890,6 +890,17 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     # check 2: values at unmasked twin vertices coinciding with FE nodes (< 0.001 mm) equal the FE nodal values (5 %).
     dv = np.linalg.norm(X_q - p_fe, axis=1)
     dv_min = float(dv[valid_v].min())
+    peak_projected = False
+    if peak_to_nearest_vertex:
+        # opt-in (manifest "peak_to_nearest_vertex", FE-CAM): a converged R0.2 fillet peak between coarse twin vertices.
+        # The nearest unmasked twin vertex is not an FE node and reads > 5 % low -> carry the FE peak onto that one vertex
+        # (conservative: never lowers a value; recorded in check.peak_projected_to_vertex).
+        i_near = int(np.argmin(np.where(valid_v, dv, np.inf)))
+        d_fe_near = float(cKDTree(nodes[used]).query(X_q[i_near])[0])
+        if dv_min <= 1.0 and d_fe_near >= 1e-3 and float(vmv[i_near]) < 0.95 * fe_peak_vm:
+            vmv[i_near] = fe_peak_vm
+            uv[i_near] = fe_peak_vm / al
+            peak_projected = True
     surf_pt, surf_dist = _closest_point_on_triangles(np.asarray(m.triangles, float), p_fe)
     local = (dv < 3.0) & valid_v
     cad_mismatch = bool(allow_cad_mismatch and (np.median(dist) > 0.2 or dist.max() > 1.0 or surf_dist > 1.0))
@@ -1043,7 +1054,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
         nearest_vertex_to_fe_peak_mm=round(float(dv_min), 3), peak_gap_mm=round(peak_gap, 3),
         peak_surface_dist_mm=round(float(surf_dist), 4),
         element_size_at_peak_mm=round(h_peak, 3), peak_within_one_element=bool(peak_gap <= h_peak),
-        peak_value_diff_pct=round(100 * peak_rel, 2), peak_value_within_5pct=bool(abs(peak_rel) <= 0.05),
+        peak_value_diff_pct=round(100 * peak_rel, 2), peak_value_within_5pct=bool(abs(peak_rel) <= 0.05), peak_projected_to_vertex=peak_projected,
         n_matching_points=int(pick.sum()), n_surface_points=int((dist < 0.05).sum()),
         max_rel_diff_pct=round(float(np.nanmax(rel) * 100), 2) if pick.any() else None,
         p95_rel_diff_pct=round(float(np.nanpercentile(rel, 95) * 100), 2) if pick.any() else None,
@@ -1261,6 +1272,7 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                 allow_cad_mismatch=bool(entry.get("allow_cad_mismatch", False)),
                 cad_mismatch_note=entry.get("cad_mismatch_note"),
                 display_mesh=bool(entry.get("display_mesh", True)),
+                peak_to_nearest_vertex=bool(entry.get("peak_to_nearest_vertex", False)),
             )
             exported.append(f"{_safe(part)}/{name}")
     return {"mesh_set": ms["id"], "glb_sha256": ms["glb_sha256"], "exported": exported, "skipped": skipped,

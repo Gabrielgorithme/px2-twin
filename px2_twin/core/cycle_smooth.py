@@ -16,6 +16,14 @@ byte for byte. Nothing here is physics. It decides what is DRAWN where two model
 - dense shot: the timeline adds shot_dynamics' own samples inside launch / after-shot / ring-down, thinned so that a
   straight line between two kept samples stays within ``DENSE_TOL_MM`` of every native sample (the ring-down is
   otherwise drawn from about 10 samples 17 ms apart: aliased).
+- hand-over (TWIN-SNAP): from the latch on, the primary string is drawn where the two seats of
+  ``px2_twin.core.string_seat`` put it, each carried by its part's pose: the sliders seat at the carriage's string seat
+  (frame C ``(hx, zs - zR)``, the point the draw uses), the nut seat at shot_dynamics' latched string point carried by
+  the nut pose. The string is pulled forward, so the seat that stops it first (the more rearward one) holds it; while
+  the nut holds and the carriage is still close, the cord also wraps the sliders' edge (taut cord over both kink arcs,
+  ``taut_half``). latch_contact's own string point, 1.8 mm inside the CAR-W hook notch and 0.2 mm inside the nut
+  groove (TWIN-SNAP handoff), stays in the values and notes; draw_force's out-of-range overtravel no longer leaves
+  the string undrawn (held) behind the moving carriage.
 """
 
 from __future__ import annotations
@@ -23,7 +31,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-VERSION = "1.0.0"  # in the twin service's answer key: a change here serves no stale answer
+VERSION = "1.1.0"  # in the twin service's answer key: a change here serves no stale answer
 DENSE_TOL_MM = 1.0  # stated: drawn shot motion within 1 mm of shot_dynamics' native samples (straight-line blend)
 DENSE_ARM_MM = 40.0  # lever arm turning the cam and tip angles into mm for the thinning (assumed part size)
 BOLT_SHAFT_R_MM = 2.5  # BAL-08 Ø5 shaft (px2_twin/sims/bolt/bolts_v1.json shaft.od_mm), assumed design value
@@ -127,3 +135,91 @@ def thin_keys(keys: list[float], rows: list[dict[str, Any]], tol: float = DENSE_
         keep.append(j)
         k = j
     return [keys[i] for i in keep]
+
+
+# ---------------------------------------------------------------------------- TWIN-SNAP: the string's hand-over
+HANDOVER_PHASES = ("latch", "stow", "trigger_pull")
+HANDOVER_Z_MM = 0.5  # a seat is under the cord only within this of its working z (carriage upright, nut closed; assumed)
+ARC_STEP_DEG = 7.5
+
+
+def rot(axis, deg: float) -> list[list[float]]:
+    """Rotation matrix about ``axis`` by ``deg`` (right hand), as animate.js / tools/twin_motion_check.py."""
+    n = math.sqrt(sum(float(a) * float(a) for a in axis)) or 1.0
+    x, y, z = (float(a) / n for a in axis)
+    t = math.radians(float(deg))
+    c, s = math.cos(t), math.sin(t)
+    return [[c + x * x * (1 - c), x * y * (1 - c) - z * s, x * z * (1 - c) + y * s],
+            [y * x * (1 - c) + z * s, c + y * y * (1 - c), y * z * (1 - c) - x * s],
+            [z * x * (1 - c) - y * s, z * y * (1 - c) + x * s, c + z * z * (1 - c)]]
+
+
+def _mv(R, v):
+    return tuple(sum(R[i][k] * v[k] for k in range(3)) for i in range(3))
+
+
+def pose_apply(pose, local) -> tuple[float, float, float]:
+    """B point of a point given in the pose's own frame (origin + R local)."""
+    o = pose.origin_B
+    r = _mv(rot(pose.axis_B, pose.angle_deg), local)
+    return (float(o[0]) + r[0], float(o[1]) + r[1], float(o[2]) + r[2])
+
+
+def pose_move(pose, ref, p) -> tuple[float, float, float]:
+    """p (a B point with the part at pose ``ref``) carried to the part at ``pose``: pose o ref^-1."""
+    R = rot(ref.axis_B, ref.angle_deg)
+    d = [float(p[i]) - float(ref.origin_B[i]) for i in range(3)]
+    local = tuple(sum(R[k][i] * d[k] for k in range(3)) for i in range(3))  # R^T d
+    return pose_apply(pose, local)
+
+
+def _hull(points):
+    """Andrew's monotone chain: convex hull, counter-clockwise, no collinear points."""
+    P = sorted(set(points))
+    if len(P) <= 2:
+        return P
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lo, hi = [], []
+    for p in P:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 1e-12:
+            lo.pop()
+        lo.append(p)
+    for p in reversed(P):
+        while len(hi) >= 2 and cross(hi[-2], hi[-1], p) <= 1e-12:
+            hi.pop()
+        hi.append(p)
+    return lo[:-1] + hi[:-1]
+
+
+def taut_half(x_hold: float, circles, tangent_xy) -> list[tuple[float, float]]:
+    """Plan view (x, y >= 0) of one half of the primary string held at x_hold: the centre run along y from (x_hold, 0),
+    then taut over the kink arcs ``circles`` [(cx, cy, r)] (each seat's centreline arc, STR-SEAT: centre
+    (seat x + kink_r, kink_y)) that lie under it, to the cam tangent point. The string is pulled forward (+x) and the
+    seats are in front of it, so the cord is the rear/outer boundary of the convex hull of the start, the arcs and the
+    tangent point; an arc inside that hull does not touch the cord (wrap released)."""
+    tx, ty = float(tangent_xy[0]), float(tangent_xy[1])
+    pts = [(round(x_hold, 9), 0.0), (round(tx, 9), round(ty, 9)), (round(max(tx, x_hold) + 1000.0, 9), 0.0)]
+    n = int(round(360.0 / ARC_STEP_DEG))
+    for cx, cy, r in circles:
+        for k in range(n):
+            a = math.pi + math.radians(ARC_STEP_DEG) * k
+            pts.append((round(cx + r * math.cos(a), 9), round(cy + r * math.sin(a), 9)))
+    H = _hull(pts)
+    a = H.index((round(x_hold, 9), 0.0))
+    b = H.index((round(tx, 9), round(ty, 9)))
+    # counter-clockwise hull: from the start, the rear/outer chain to the tangent point runs clockwise (backwards)
+    out = [H[a]]
+    k = a
+    while k != b:
+        k = (k - 1) % len(H)
+        out.append(H[k])
+    if any(p[1] < -1e-9 for p in out):  # wrong way round: take the other chain
+        out = [H[a]]
+        k = a
+        while k != b:
+            k = (k + 1) % len(H)
+            out.append(H[k])
+    return [(float(x), float(y)) for x, y in out]

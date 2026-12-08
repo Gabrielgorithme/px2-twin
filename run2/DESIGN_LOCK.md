@@ -38,6 +38,11 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **Limb root:** the 0.85 mm squeeze (0.35 crown + 0.50 TPU) is intended preload. Tip clamp: fit clearance on the 5.0 mm slot and both exit edges radiused.
 - **Dry fire (Gabriel, 12-03 morning):** PX2 survives one accidental dry fire with no yield and no fracture, at the worst end of BAL-04's string-stiffness band (EA 1200 kN) where a sensible size allows it; AS-SIZE sizes the parts nobody sized (CableKnob, Tensioner, tip clamp, axle bores, cam posts).
   - **No resize during Run 3 (Gabriel 12-08):** "Let's not resize anything right now. After the twin is complete I'll see for myself what I want to resize and how." FE tasks report stresses and margins on today's geometry, including failures; they propose no resize options and change no part.
+  - **Run 3 priority: animated FE first, accuracy later (Gabriel 12-08):** "My main priority is trigger system, cams, carriage and arm in cool looking FEA that looks good animated. Then I'll have weeks of Claude Ultra to make it all accurate. I'm fine with accuracy warnings as long as they don't clog the view and are elegantly placed to keep the design minimalistic."
+    - A field that fails an accuracy check may go into the twin only by Gabriel's decision for that field. The check and its limits stay as they are, the failure stays written in the handoff, and the field carries `"accuracy": {"level": "approximate", "note": ...}` in its manifest.d entry.
+    - First case: FE-MOVE, option (a). Its refinement is FE-MOVE2, held for later.
+    - Accuracy notes are small and muted next to the part's name, with the details on hover or tap. Nothing goes over the 3D view.
+    - A black (OLED) theme is wanted (VIEW-BLACK).
 - **Cam: 7075-T6** (Gabriel, 12-03; the CAD's 6061-T6 was never confirmed). **Machining fixtures (Gabriel):** a 10 mm expanding pin in the bearing bore (bore stays ≥ Ø10) and one in a string post hole of at least Ø6: the H1 cable eye post keeps its Ø6.97 through hole; the R4.0 primary post stays solid.
 
 ## 3. Trigger (TRIG-14, TRIG-23 → TRIG-03 → TRIG-CHK1, TRIG-CHK2 → CAD)
