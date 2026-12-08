@@ -75,7 +75,7 @@ Per the task spec, the complete CAD re-import followed `docs/cad/TWIN-13_export.
   - `CAD-STOW`: `SliderBody_MidPlateV2#1` and `MirrorSliderBody_MidPlateV2#1` (`2532 -> 2830` faces), `FrontSpacer#1..2` (`316 -> 328`), `IgliCoating#1..2` (`1176 -> 1204`).
 - **Derived viewer JSONs & FE texture projection:**
   - Generated `cam_outline_px2_2026-12-07_final.json`, `slider_outlines_px2_2026-12-07_final.json` (rear slot `6.2 mm`, front bore `2.988 mm`, rear bore `4.981 mm`), and `swivel_rule_px2_2026-12-07_final.json` (`248` rows, monotone, stop `-87.0°`, clash onset `-138.55°`).
-  - Re-projected `data/fe_fields/{SliderBody_MidPlateV2,MirrorSliderBody_MidPlateV2}/L1_cocking_MID_BR_pick_7075.*` onto `px2_2026-12-07_final` (`n_vertices = 3,018`, `stale = false`, `peak_value_within_5pct = true`, no FE re-solve).
+  - FE fields: **not** re-projected in the merged state (Run 3 restart, coordinator: FE-EXPORT re-maps every field onto `px2_2026-12-07_final`). The first session's re-projection was dropped at the `git merge main`; `data/fe_fields/` and `tests/test_fe_dmesh.py` are main's.
 
 ---
 
@@ -108,8 +108,8 @@ Matched fields (`20`): `limb_width_mm` (`30.0`), `limb_thickness_mm` (`5.0`), `c
 
 ## 5. Viewer defaults & PowerShell self-test results
 
-- `px2_twin/web/3d/meshes/index.json`: `"default": "px2_2026-11-15"`, `"ids": ["px2_2026-11-15", "px2_2026-12-04", "px2_2026-12-07_final"]`, `"builds": {"p2_pick": "px2_2026-12-07_final"}`.
-  - Workstation (`/` -> `/web/3d/ws_v/a/index.html?build=p2_pick`), classic workstation (`ws.html`), `/panels` 3D button (`view_switch.js`), and `index.html?build=p2_pick` open on `px2_2026-12-07_final`.
+- `px2_twin/web/3d/meshes/index.json`: `"default": "px2_2026-11-15"`, `"ids": ["px2_2026-11-15", "px2_2026-12-04", "px2_2026-12-07_final"]`, `"builds": {"p2_pick": "px2_2026-12-04"}` (held there until FE-EXPORT, see Decision 8).
+  - Until FE-EXPORT flips `builds.p2_pick`, the complete CAD opens with `?mesh=px2_2026-12-07_final` on any page (`ws.html?mesh=px2_2026-12-07_final`, `ws_v/a/index.html?build=p2_pick&mesh=px2_2026-12-07_final`, `index.html?build=p2_pick&mesh=px2_2026-12-07_final`). The self-test table below was run by the first session with `p2_pick` on `px2_2026-12-07_final`: it shows the new set loads and animates in every entry point.
   - Preset view (`index.html` without `?build=`) stays on `px2_2026-11-15` for `cad_baseline`; earlier sets remain selectable via `?mesh=px2_2026-12-04` and `?mesh=px2_2026-11-15`.
 
 ### Headless browser self-tests (`scratch/verify_selftests.py`, PowerShell + Chrome CDP)
@@ -140,16 +140,16 @@ Matched fields (`20`): `limb_width_mm` (`30.0`), `limb_thickness_mm` (`5.0`), `c
 1. **Followed `docs/cad/TWIN-13_export.md` manually into `px2_2026-12-07_final` after `tools.cad_sync` refused.**
    - *Alternatives:* bypass/override `cad_sync` guard thresholds; edit CAD/reference; run `cad_sync sim` and re-solve FE.
    - *Why:* `cad_sync` refused because of intended `LimbClampSpacer` (`6061 -> PLA`) and Gabriel's `Tensioner` (`-1.26 %`) edits; the task spec explicitly directs falling back to `TWIN-13_export.md` in that case and leaving FE/sim re-validation to dedicated tasks.
-2. **Kept `index.json["default"]` on `px2_2026-11-15` and mapped `builds.p2_pick` to `px2_2026-12-07_final`.**
+2. **Kept `index.json["default"]` on `px2_2026-11-15`; `builds.p2_pick` is the pointer to flip (superseded for now by Decision 8).**
    - *Alternatives:* change `index.json["default"]` to `px2_2026-12-07_final`.
    - *Why:* matches `TWIN-13` Decision 5: all workstation and 3D `p2_pick` entry points open on `px2_2026-12-07_final` by default, while `index.html` without `?build=` simulates `cad_baseline` and stays paired with `px2_2026-11-15` (and keeps pinned tests in `test_viewer3d.py`, `test_animate.py`, and `test_twin11.py` intact).
 3. **Left `trigger` marked `animated: false` in `partmap_px2_2026-12-07_final.json` (`1.552 mm > 0.5 mm`).**
    - *Alternatives:* loosen the `0.5 mm` part-map tolerance (forbidden by `DESIGN_LOCK §1`); alter the build's latch spec or CAD.
    - *Why:* preserves the `0.5 mm` gate and records the known `TRIG-FIX` profile vs CAD halves difference while the workstation animates `Trigger` via `sim_angle`.
-4. **Updated `px2_twin/web/3d/ws_v/a/test_va_look.py` to assert the three `CAD-A3` external string parts (`LoadPrimaryString_ext`, `LoadCableP_ext`, `LoadCableM_ext`) instead of the deleted virtual `LoadSecondaryString^PX2`.**
+4. **(Withdrawn at the Run 3 merge, test back to main's: it reads the `p2_pick` set, which is `px2_2026-12-04` again.) Updated `px2_twin/web/3d/ws_v/a/test_va_look.py` to assert the three `CAD-A3` external string parts (`LoadPrimaryString_ext`, `LoadCableP_ext`, `LoadCableM_ext`) instead of the deleted virtual `LoadSecondaryString^PX2`.**
    - *Alternatives:* delete the string assertion or keep the deleted part in the mesh.
    - *Why:* `CAD-A3` / `CAD-GAB2C` removed `LoadSecondaryString^PX2` from the CAD assembly; updating the product name to the three active `*_ext` strings keeps the material-appearance check honest under `DESIGN_LOCK §0`.
-5. **Re-projected `data/fe_fields/*/L1_cocking_MID_BR_pick_7075.*` onto `px2_2026-12-07_final` (via `tools.fe.export_all()`, no FE re-solve) and generated `cam_outline_`, `slider_outlines_`, and `swivel_rule_` for `px2_2026-12-07_final`.**
+5. **(Withdrawn at the Run 3 merge: FE-EXPORT owns it.) Re-projected `data/fe_fields/*/L1_cocking_MID_BR_pick_7075.*` onto `px2_2026-12-07_final` (via `tools.fe.export_all()`, no FE re-solve) and generated `cam_outline_`, `slider_outlines_`, and `swivel_rule_` for `px2_2026-12-07_final`.**
    - *Alternatives:* leave FE textures stale against `px2_2026-12-04` (`glb_sha256` mismatch) or omit auxiliary mesh JSONs.
    - *Why:* `CAD-STOW` changed `MidPlateV2` vertex count (`2684 -> 3018`); re-projecting keeps live FE stress overlay (`fecheck=1`) functional and `stale: false` without altering any FE solve result.
 6. **Reused `data/cad_exports/2026-12-04_TWIN-13_raw/twin13_cams_allfaces.json` for `--cam-faces`.**
@@ -158,3 +158,11 @@ Matched fields (`20`): `limb_width_mm` (`30.0`), `limb_thickness_mm` (`5.0`), `c
 7. **Classified `2026-12-07_TWIN-EXP2_export.json` in `data/cad_snapshots/classification.json` as `"drift reads nothing from it"`.**
    - *Alternatives:* modify `px2_twin/core/drift.py` to parse the export snapshot.
    - *Why:* `TWIN-EXP2_export.json` is strictly the `mesh_pipeline` Load-axle frame-check reference; classifying it preserves `tools.drift` and `tests/test_drift.py`.
+8. **Run 3 merge: `builds.p2_pick` held on `px2_2026-12-04`; `px2_2026-12-07_final` committed, listed in `ids` and selectable with `?mesh=`; FE fields, `tests/test_fe_dmesh.py` and `test_va_look.py` taken from main.**
+   - *Evidence:* with `p2_pick` on the new set, 7 affected tests fail (`test_fe_tex.py` x3, `test_fe_dmesh.py` x4): all 11 fields on main carry `glb_sha256` of `px2_2026-12-04` (`stale: true`), and re-mapping `SliderBody_MidPlateV2#1`'s pre-stow-groove study `a1c13faeb28921f8` onto the new GLB is refused by the exporter's own check (area `13159.87` vs twin `13050.58 mm2`, `+0.837 % > 0.5 %` limit; measured from the meshes). Making them pass needs the switch to `d1c49d1a973acd20`, a full re-export and new pinned dmesh counts, which is exactly FE-EXPORT's scope, and the coordinator forbade re-exporting here.
+   - *Alternatives:* (a) re-export here and edit `test_fe_dmesh.py` (what the first session did; forbidden now and the edit relaxed pinned counts); (b) point only `ws.html` at the new set while the FE overlay stays on 12-04 (workstation's FE picture would show STALE on every part, and two pages would disagree on the `p2_pick` geometry); (c) this hold.
+   - *Why:* (c) passes every affected test without editing one and disturbs nothing on main; the acceptance item "workstation opens on it by default" becomes a one-line flip that FE-EXPORT must make in the same commit as its re-export (its own check is "non-stale on the default mesh set"). FE-EXPORT must then also update `test_va_look.py`'s string names (`LoadSecondaryString^PX2` -> `LoadPrimaryString_ext`, `LoadCableP_ext`, `LoadCableM_ext`; CAD-A3 removed the virtual string) and the pinned dmesh counts in `test_fe_dmesh.py`.
+9. **`px2_twin/web/3d/test_motion.py` reads its mesh from `meshes/index.json` (`builds.p2_pick`, else `default`) instead of the hard-coded `px2_2026-12-04`** (audit note). `swivel_rule_` exists for both 12-04 and 12-07_final, so the test follows the flip.
+
+## Next steps
+- FE-EXPORT: run `export-all --mesh-set px2_2026-12-07_final`, then set `"p2_pick": "px2_2026-12-07_final"` in `px2_twin/web/3d/meshes/index.json` in the same commit, with the two test updates named in Decision 8.
