@@ -177,7 +177,8 @@ def test_c3d10_interpolation_curved_tet():
 
 def test_fe_field_demo_export():
     d = REPO / "data" / "fe_fields"
-    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_")]
+    # manifest.d/<TASK>.json are study registries (docs/fe/CALCULIX.md step 5), not field files
+    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_") and p.parent.name != "manifest.d"]
     assert metas, "no demo field exported"
     for mp in metas:
         m = json.loads(mp.read_text(encoding="utf-8"))
