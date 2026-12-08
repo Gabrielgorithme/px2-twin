@@ -2177,7 +2177,7 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "GPU-2"
+    "GPU-MOVE"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/ws_v/a/test_va_look.py",
    "title": "Twin FE picture polish: support artefacts faded (held faces flagged by the exporter), smooth band edges, optional legend-true colours (off by default)",
@@ -2491,6 +2491,23 @@
     "Two-density convergence check at the refined spots; stations batched, cached solves never relaunched.",
     "On a pass the accuracy tag is removed from FE-MOVE's field entry; on a fail its numbers are updated.",
     "FE-MOVE's export acceptance still holds (mirrored plate shared, lite prefix, export-all twice writes nothing); docs/handoffs/FE-MOVE2.md with the validation table and ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-TRIG2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-TRIG"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_trig.py",
+   "title": "Trigger release block: twin model drawn finely enough for its field check, approximate tag removed (Gabriel 12-08: later, with the accuracy work)",
+   "spec": "run2/specs/FE-TRIG2.md; docs/handoffs/FE-TRIG.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "The release block field check passes at its unchanged limit (at least 20 coinciding check vertices, peak within FE-TRIG's tolerance); a fail is stated plainly and stops with needs_human.",
+    "On a pass the accuracy tag is removed; the other trigger fields are byte-identical.",
+    "docs/handoffs/FE-TRIG2.md with ## Decisions."
    ]
   }
  ]
