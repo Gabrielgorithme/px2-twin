@@ -51,7 +51,12 @@ def _load_results() -> dict:
 
 
 def _save_results(res: dict) -> None:
-    OUT.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    """Merge into the file on disk (several part runs may be going at once)."""
+    disk = _load_results()
+    for k in ("solves", "mirror_checks"):
+        disk.setdefault(k, {}).update(res.get(k, {}))
+    disk["loads"] = res.get("loads") or disk.get("loads", {})
+    OUT.write_text(json.dumps(disk, indent=1), encoding="utf-8", newline="\n")
 
 
 def get_governing_loads() -> dict:
@@ -380,6 +385,88 @@ def solve_plateslider(loads: dict, res: dict) -> None:
     _save_results(res)
 
 
+def solve_plateslider_carw(loads: dict, res: dict) -> None:
+    """PlateSliderV3 / PlateSliderV3_M as drawn since CAD-CARW (bent plate, |y| 3.90-10.0, docs/fe/inputs/*_CARW.step),
+    one solve per side (left tapped M2.5, right counterbored: not mirror images). Load: today's E40 rear stop per side
+    on the tooth seat (Fx = F/2 forward, Fy = Tp (1 - uy) inward, CAR-W's formula). Supports: rear Ø5 bore (xyz),
+    front Ø3 bore (xz), the head's inner face on the SliderSpacer footprint (y, rigid closed joint), the screw (y)."""
+    rs = loads["rear_stop_E40"]
+    R = np.array(META["carriage"]["R_c2b"])
+    t = np.array(META["carriage"]["t_c2b"])
+    fx_B = R @ np.array([rs["Fx_plate_N"], 0.0])
+    Fy = float(rs["Fy_inward_plate_N"])
+    pts_C = np.array([[-1.4, 18.2], [-1.4, 20.6], [0.5, 18.2], [0.5, 20.6]])
+    pb = pts_C @ R.T + t
+    lo, hi = pb.min(0), pb.max(0)
+    m25 = R @ np.array([6.0, 24.0]) + t
+    sp_c = R @ np.array([5.93, 24.02]) + t  # SliderSpacer face centroid (C x 2.38..9.48, z 21.26..26.78)
+    root_b = R @ np.array([-0.5, 21.2]) + t
+    corner_b = R @ np.array([11.2, 21.2]) + t
+    notch_c = np.array([0.215, 19.389])
+
+    def _run(name, step, s):
+        ylo, yhi = sorted([s * 3.85, s * 5.95])
+        tooth_seat = {"box": [[lo[0] - 0.2, ylo, lo[1] - 0.2], [hi[0] + 0.2, yhi, hi[1] + 0.2]], "centroid": True}
+        spacer_face = {"plane": ["y", s * 3.90], "tol": 0.05, "ball": [float(sp_c[0]), s * 3.90, float(sp_c[1]), 3.0]}
+        if s > 0:
+            screw = fe.cyl([float(m25[0]), 0, float(m25[1])], [0, 1, 0], 1.025, tol=0.15)
+        else:
+            screw = {"plane": ["y", -7.40], "tol": 0.05, "ball": [float(m25[0]), -7.40, float(m25[1]), 2.45]}
+        case = dict(
+            name=name,
+            geometry={"step": step},
+            material="7075-T6",
+            allowable=503.0,
+            h=1.0,
+            h_peak=0.15,
+            refine=[
+                dict(at=[float(root_b[0]), s * 5.9, float(root_b[1])], r=3.0, h=0.3),
+                dict(at=[float(corner_b[0]), s * 9.0, float(corner_b[1])], r=3.0, h=0.3),
+            ],
+            fix=[
+                fe.fix(fe.cyl([-19.133, 0, 6.013], [0, 1, 0], 2.49, tol=0.15), "xyz"),
+                fe.fix(fe.cyl([1.296, 0, -4.139], [0, 1, 0], 1.494, tol=0.15), "xz"),
+                fe.fix(spacer_face, "y"),
+                fe.fix(screw, "y"),
+            ],
+            loads=[fe.force(tooth_seat, [float(fx_B[0]), -s * Fy, float(fx_B[1])])],
+        )
+        r = _solve(case)
+        eq_pct, eq_res = _check_eq(r)
+        assert eq_pct < 1.0, f"{name} eq error {eq_pct}% >= 1%"
+        f = r.fields()
+        X, vm = f["nodes"], f["vm"]
+        X_C = (X[:, [0, 2]] - t) @ R
+        ay = np.abs(X[:, 1])
+        tooth_root_m = (ay >= 3.85) & (ay <= 7.0) & (X_C[:, 0] >= -3.0) & (X_C[:, 0] <= 8.5) & (X_C[:, 1] >= 19.8) & (X_C[:, 1] <= 23.0)
+        lane_corner_m = (ay >= 8.0) & (X_C[:, 0] >= 8.5) & (X_C[:, 0] <= 14.5) & (X_C[:, 1] >= 16.5) & (X_C[:, 1] <= 23.0)
+        notch_m = np.hypot(X_C[:, 0] - notch_c[0], X_C[:, 1] - notch_c[1]) <= 2.2
+        info = _base_summary(r, eq_pct, eq_res)
+        info["geometry"] = step
+        info["load_per_side_N"] = {"Fx": round(float(rs["Fx_plate_N"]), 2), "Fy_inward": round(Fy, 2)}
+        info["peak_at_C"] = [round(float(v), 3) for v in ((np.array(r["peak_at"])[[0, 2]] - t) @ R)]
+        info["spots"] = {
+            "tooth_root": _spot_max(X, vm, tooth_root_m),
+            "lane_window_corner": _spot_max(X, vm, lane_corner_m),
+            "notch_r15_seat": _spot_max(X, vm, notch_m),
+        }
+        del f, X, vm, X_C
+        gc.collect()
+        return info
+
+    res["solves"]["plateslider_carw_L_rear_stop_e40"] = _run(
+        "plateslider_carw_L_rear_stop_e40", "docs/fe/inputs/PlateSliderV3_CARW.step", 1.0)
+    _save_results(res)
+    res["solves"]["plateslider_carw_R_rear_stop_e40"] = _run(
+        "plateslider_carw_R_rear_stop_e40", "docs/fe/inputs/PlateSliderV3_M_CARW.step", -1.0)
+    sl = res["solves"]["plateslider_carw_L_rear_stop_e40"]["peak_vm_MPa"]
+    sr = res["solves"]["plateslider_carw_R_rear_stop_e40"]["peak_vm_MPa"]
+    res["mirror_checks"]["plateslider_carw"] = {
+        "strategy": "separate_solves_left_and_right (tapped M2.5 left, counterbore right: not mirror images)",
+        "left_peak_MPa": sl, "right_peak_MPa": sr, "diff_pct": round(100.0 * (sr - sl) / sl, 2)}
+    _save_results(res)
+
+
 def solve_carw(res: dict) -> None:
     """Solve 12-05 CAD-CARW PlateSliderV3_CARW.step at CAR-W E40 rear-stop load (Fx=204.3, Fy=142.9 N)."""
     carw_m = json.loads((REPO / "docs" / "carriage" / "CAR-W" / "car_w_metrics.json").read_text(encoding="utf-8"))
@@ -487,6 +574,70 @@ def solve_spacer(loads: dict, res: dict) -> None:
         "pivot_bearing_mean_syy_MPa": round(float(np.abs(S[strip_m, 1]).mean()), 2) if strip_m.any() else None,
     }
     res["solves"]["sliderspacer_rear_stop_e40"] = info
+    del f, X, vm, S
+    gc.collect()
+    _save_results(res)
+
+
+def solve_spacer_carw(loads: dict, res: dict) -> None:
+    """SliderSpacer as drawn since CAD-CARW (|y| <= 3.90, 177.7 mm3): a compression block clamped between the two
+    plate heads by the M2.5 12.9 screw at C (6.0, 24.0). Load (CAR-W spacer_joint, closed interface): max preload
+    1490 N (mu 0.10) + the joint moment of the tooth load, M = F_needed * I / (A * c) from CAR-W's no-gap preload
+    (1094 N at Fx 204.3 / Fy 142.9 N), scaled by the larger of today's Fx, Fy ratios (bound)."""
+    rs = loads["rear_stop_E40"]
+    sj = json.loads((REPO / "docs" / "carriage" / "CAR-W" / "spacer_joint_metrics.json").read_text(encoding="utf-8"))
+    ng = sj["joint"]["cases"]["E40 rear stop (nominal peak)"]["no_gap"]
+    P = float(sj["joint"]["preload_N"]["max (mu 0.10)"])
+    c_front = float(ng["front_x"]) - float(ng["xc"])
+    M_carw = float(ng["preload_needed_N"]) * float(ng["I_mm4"]) / (float(ng["A_mm2"]) * c_front)
+    k_load = max(rs["Fx_plate_N"] / 204.3, rs["Fy_inward_plate_N"] / 142.9)
+    M = M_carw * k_load
+    R = np.array(META["carriage"]["R_c2b"])
+    t = np.array(META["carriage"]["t_c2b"])
+    # face +3.90 spans C x 2.38..9.48, z 21.26..26.78 on the CAR-W STEP (0.23 mm off the CAR-W outline: pose fit)
+    rear_C, front_C = np.array([3.2, 24.0]), np.array([8.7, 24.0])
+    rear_B, front_B = R @ rear_C + t, R @ front_C + t
+    d = float(np.linalg.norm(front_C - rear_C))
+    dF = M / d
+    face_top = {"plane": ["y", 3.90], "tol": 0.02}
+    rear_sel = {"plane": ["y", 3.90], "tol": 0.02, "ball": [float(rear_B[0]), 3.90, float(rear_B[1]), 0.9], "centroid": True}
+    front_sel = {"plane": ["y", 3.90], "tol": 0.02, "ball": [float(front_B[0]), 3.90, float(front_B[1]), 0.9], "centroid": True}
+    face_bot = {"plane": ["y", -3.90], "tol": 0.02}
+    p1 = [float(rear_B[0]), -3.90, float(rear_B[1])]
+    p2 = [float(front_B[0]), -3.90, float(front_B[1])]
+    case = dict(
+        name="sliderspacer_carw_preload_e40",
+        geometry={"step": "docs/fe/inputs/SliderSpacer_CARW.step"},
+        material="7075-T6",
+        allowable=503.0,
+        h=0.6,
+        h_peak=0.12,
+        refine=[dict(at=[float(rear_B[0]), 3.9, float(rear_B[1])], r=1.5, h=0.3),
+                dict(at=[float(front_B[0]), 3.9, float(front_B[1])], r=1.5, h=0.3)],
+        fix=[fe.fix(face_bot, "y"), fe.stabilize(p1, "xz"), fe.stabilize(p2, "z")],
+        loads=[
+            fe.force(face_top, [0.0, -P, 0.0]),
+            fe.force(rear_sel, [0.0, -dF, 0.0]),
+            fe.force(front_sel, [0.0, +dF, 0.0]),
+        ],
+    )
+    r = _solve(case)
+    eq_pct, eq_res = _check_eq(r, ref_force_N=P)
+    assert eq_pct < 1.0, f"SliderSpacer CAR-W eq error {eq_pct}% >= 1%"
+    f = r.fields()
+    X, vm, S = f["nodes"], f["vm"], f["stress"]
+    face_m = np.abs(np.abs(X[:, 1]) - 3.90) <= 0.02
+    mid_m = np.abs(X[:, 1]) <= 1.0
+    info = _base_summary(r, eq_pct, eq_res)
+    info["load_model"] = {"preload_N": P, "M_carw_Nmm": round(M_carw, 1), "k_load": round(k_load, 4),
+                          "M_Nmm": round(M, 1), "couple_arm_mm": d, "couple_dF_N": round(dF, 2),
+                          "hand_sigma_max_MPa": round(P / float(ng["A_mm2"]) + M * c_front / float(ng["I_mm4"]), 2)}
+    info["spots"] = {
+        "contact_faces": _spot_max(X, vm, face_m),
+        "mid_section": _spot_max(X, vm, mid_m),
+        "mid_section_max_abs_syy_MPa": round(float(np.abs(S[mid_m, 1]).max()), 2),
+    }
+    res["solves"]["sliderspacer_carw_preload_e40"] = info
     del f, X, vm, S
     gc.collect()
     _save_results(res)
@@ -689,7 +840,9 @@ def main():
         "outplate": lambda: solve_outplate(loads, res),
         "plateslider": lambda: solve_plateslider(loads, res),
         "carw": lambda: solve_carw(res),
+        "plateslider_carw": lambda: solve_plateslider_carw(loads, res),
         "spacer": lambda: solve_spacer(loads, res),
+        "spacer_carw": lambda: solve_spacer_carw(loads, res),
         "platearm": lambda: solve_platearm(loads, res),
         "midarm": lambda: solve_midarm(loads, res),
     }
