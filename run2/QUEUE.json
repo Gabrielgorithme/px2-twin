@@ -29,6 +29,7 @@
   "full_suite_every": 5,
   "tier3_always_full": false,
   "merge_affected_only": true,
+  "merge_quick_marker": "not slow",
   "browser_gate": true,
   "browser_flake_retries": 1,
   "targeted_allow_parallel": true,
@@ -37,7 +38,7 @@
   "infra_retries": 6,
   "infra_retry_wait_s": 120,
   "rate_limit_max_wait_s": 18000,
-  "max_cost_usd": 700.0,
+  "max_cost_usd": 0.0,
   "push": true,
   "audit_dir": "ops/audits",
   "facts_dir": "docs/established",
@@ -75,7 +76,7 @@
    "GEMINI.md",
    ".agents/"
   ],
-  "agent_backend": "agy",
+  "agent_backend": "claude",
   "agy_cli_models": {
    "default": "gemini-pro-orchestrator-neon",
    "claude-opus-5-5": "gemini-pro-orchestrator-neon",
@@ -100,7 +101,15 @@
    "C:\\Users\\gabri\\OneDrive\\PX2\\STEP"
   ],
   "sw_auto_restart": true,
-  "sw_max_mem_gb": 6.0
+  "sw_max_mem_gb": 6.0,
+  "task_ceiling_s": 10800,
+  "audit_ceiling_s": 5400,
+  "stall_s": 2700,
+  "busy_globs": [
+   "C:/PX2work/fe_cache/_winder_queue/req_*.json"
+  ],
+  "wrapup_timeout_s": 900,
+  "max_continues": 3
  },
  "tasks": [
   {
@@ -2086,9 +2095,7 @@
    "needs_sw": false,
    "deps": [
     "GPU-1",
-    "FE-LIVE",
-    "FE-CAM",
-    "FE-TRIG"
+    "FE-LIVE"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py tests/test_fe_dmesh.py px2_twin/web/3d/ws_v/a/test_va_edge.py",
    "title": "Twin FE stress drawn on the FE mesh's own surface instead of the coarse CAD mesh, so the picture between edges is real (exporter + viewer, two detail levels)",
@@ -2282,6 +2289,174 @@
     "Spot-by-spot table against px2_twin/effort/rows.json and rows_hand.json with named allowables; any gap over 15 % explained; no CAD edits.",
     "Fields in data/fe_fields/ (format v1.1 with linear scaling mapped to effort_timeline channels) registered in data/fe_fields/manifest.json; python -m tools.fe export-all idempotent from cache.",
     "docs/handoffs/FE-COCK.md with plain summary and ## Decisions; tests/test_fe_cock.py checks committed results without solving."
+   ]
+  },
+  {
+   "id": "FE-MOVE",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-DMESH",
+    "FE-LIVE"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_move.py tests/test_fe_live.py px2_twin/web/3d/test_fe_tex.py",
+   "title": "Twin FE, a load that moves: unit-load solves along the carriage pins' path in the slotted mid plates, exported as influence lines (coarse line + fine window per point), pin position and force per sample from the backend (Gabriel 12-06)",
+   "spec": "run2/specs/FE-MOVE.md; run2/specs/GPU-MOVE.md; run2/specs/TWIN-GPU.md; docs/fe/twin_gpu/fe_moving_reference.py; docs/fe/twin_gpu/fe_moving_prototype.py; docs/handoffs/FE-DMESH.md",
+   "acceptance": [
+    "Handoff section 'Loads on the plate': every force on the mid plate through draw, latch and return, each as a path of positions (a fixed load is a path of one position); anything that cannot be put that way stops the task with needs_human.",
+    "Stations at most a third of the load patch apart over the pins' whole travel; five direct solves halfway between stations agree with the blended field within 0.02 of the family's peak u outside the load patch (worst vertex reported).",
+    "Export with the reference encoder (copied): files named by content and shared by the mirrored plate, lite a prefix; decoded field within 2 x eps of the station tensors; at the reference position within 2 % of the existing field at the governing peak; export-all twice writes nothing.",
+    "Backend: per sample pins [[q, force], ...] from the declared loads (wrong sign or outside the path = absent), u_peak_live equal to a brute-force peak, status no_load when no pin load; the values arrive in the shot answer's fe_scales block (test).",
+    "A field without mode 'moving' answers exactly as before; the existing field's reference files and governing peak unchanged; station tensors kept in the FE cache, not committed.",
+    "fe_stress.js untouched; docs/fe/CALCULIX.md says how to add a moving-load field for another part; docs/handoffs/FE-MOVE.md with the validation table, sizes and ## Decisions."
+   ]
+  },
+  {
+   "id": "GPU-MOVE",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-MOVE"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/ws_v/a/test_va_edge.py tests/test_fe_move.py",
+   "title": "Twin FE, a load that moves: the stress colours follow the carriage pins along the slot (influence lines read on the graphics card, two numbers per pin per step, nothing re-sent) (Gabriel 12-06)",
+   "spec": "run2/specs/GPU-MOVE.md; run2/specs/FE-MOVE.md; run2/specs/TWIN-GPU.md; docs/fe/twin_gpu/fe_moving_reference.js; docs/fe/twin_gpu/fe_moving_reference.py; docs/handoffs/FE-MOVE.md",
+   "acceptance": [
+    "Shader mode 3 copied from the reference; textures built from the files as they are and shared by the plate and its mirror.",
+    "Vertex probe on the real plate at five samples of the draw: the graphics card's u equals the server's value at every vertex within 2e-4.",
+    "The hot spot travels: at three samples the highest u within 5 mm of the path moves with the pin, by the pin's travel within one station.",
+    "60 sample steps with the moving field on: the same number of buffer and texture uploads as with FE colours off; at most 5 FE shader programs; no compile when a sample has no pin load and the baked field is shown instead.",
+    "Same-run ratio: a frame with the moving field at most 1.15 x the frame with the plain field; lite downloads at most 30 % of full.",
+    "No position, force or status computed in page code; viewer.js, looks.js, effort.js, workstation.js, overlays.js untouched; docs/handoffs/GPU-MOVE.md with the numbers and ## Decisions."
+   ]
+  },
+  {
+   "id": "GAB-RELIEFS",
+   "tier": 1,
+   "mode": "manual",
+   "needs_sw": false,
+   "deps": [
+    "CAD-Z",
+    "STR-HAND",
+    "PERF-5",
+    "GPU-MOVE"
+   ],
+   "tests": "",
+   "title": "Gabriel's post-twin pre-machining CAD reliefs (PlateMidarmV2 sear-boss + nut-closing + stow relief, HandleLeft/Right 140 deg crank relief, 3x27 Dowel-1 centering; then: run2.py done GAB-RELIEFS)",
+   "spec": "docs/handoffs/CAD-Z.md; data/cad_exports/2026-12-07_p2/README.md; DESIGN_LOCK section 6.",
+   "acceptance": [
+    "PlateMidarmV2 / PlateMidarmV2_M: ~0.8 mm sear-boss clearance relief at rear-stop over-travel (was 1.05 mm3/side clash with Sear-1 R3.05 pivot boss in final 0.5 mm).",
+    "PlateMidarmV2 / PlateMidarmV2_M: ~0.7 mm top-edge nut-closing relief at rear stop (was 1.8867 mm3/side, 0.367 mm deep clash with frozen NutV2-1 blocking closing at +0.84 deg; blendable with the adjacent ~0.8 mm sear-boss relief).",
+    "PlateMidarmV2 / PlateMidarmV2_M: 4.0 deg, >= 2.47 mm top-edge stow relief (was 25.9 / 17.2 mm3 mesh clash with SliderBody_MidPlateV2).",
+    "HandleLeft / HandleRight: 140 deg crank relief for PlateArm / _M (was 0.14 / 58.5 mm3/side at full draw / rear stop) and re-center 3x27 Dowel-1 (was 9.1 mm3 protrusion past HandleLeft-1 pocket wall).",
+    "When finished in SolidWorks: run2.py done GAB-RELIEFS."
+   ]
+  },
+  {
+   "id": "FE-RISER",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-CCX",
+    "FE-TEX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tools/fe/test_fe.py tests/test_fe_riser.py",
+   "title": "Riser and limb holders FE in CalculiX: RiserLeft/Right, RiserClamp, Front/RearLimbHolder, Top/BottomCylLimbRetainer at brace, latched, shot peak and dry fire; fields for the twin (Run 3, Gabriel: full FE picture on the twin)",
+   "spec": "run2/specs/FE-RISER.md; docs/fe/CALCULIX.md; docs/handoffs/FE-BOW.md; docs/handoffs/DRY-PAST.md; px2_twin/sims/draw_force/root.py; px2_twin/effort/rows_hand.json; DESIGN_LOCK sections 0 and 2",
+   "acceptance": [
+    "RiserLeft, RiserRight, RiserClamp, FrontLimbHolder x2, RearLimbHolder x2, TopCylLimbRetainer x3 and BottomCylLimbRetainer x2 meshed from closed GLB solids or the 12-05_b STEP, volume and alignment checked against the twin node; bonded and contact interfaces named.",
+    "Loads from the existing sims (named), equilibrium within 1 %, every quoted peak passes the two-density check; sharp inside corners and threads listed in not_converged, never quoted as stresses.",
+    "Spot table with named allowables and the limb-root load path; any failing spot: the part's functions first, then the smallest change that keeps them, numbers before and after; no CAD change.",
+    "Studies registered in data/fe_fields/manifest.d/FE-RISER.json (never manifest.json); python -m tools.fe export-all idempotent from the cache; fields format v1.1 on the default mesh set.",
+    "docs/handoffs/FE-RISER.md with a plain summary for Gabriel and ## Decisions; tests/test_fe_riser.py checks the committed results without solving."
+   ]
+  },
+  {
+   "id": "FE-KNOB",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-CCX",
+    "FE-TEX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tools/fe/test_fe.py tests/test_fe_knob.py",
+   "title": "Cable anchor FE in CalculiX: CableKnob, EccentricBush, ExtLimbClamp (both sides) at Ts_N for latched, shot peak and dry fire; against the cableknob/M6 rows; fields for the twin (Run 3)",
+   "spec": "run2/specs/FE-KNOB.md; docs/fe/CALCULIX.md; docs/handoffs/FE-BOW.md; docs/handoffs/DRY-PAST.md; px2_twin/effort/rows.json; DESIGN_LOCK sections 0 and 2",
+   "acceptance": [
+    "CableKnob x2, EccentricBush x2, ExtLimbClamp and MirrorExtLimbClamp meshed on real geometry, volume and alignment checked; the M6 countersunk screw modelled in contact or as a bearing patch with the reason.",
+    "Loads from the existing sims (named), equilibrium within 1 %, every quoted peak passes the two-density check; sharp inside corners and threads listed in not_converged, never quoted as stresses.",
+    "Spot-by-spot table against cableknob_groove, cableknob_countersink, m6_screw_shear and m6_screw_no_preload (FE, hand, ratio, margin); every gap over 15 % explained.",
+    "Studies registered in data/fe_fields/manifest.d/FE-KNOB.json (never manifest.json); python -m tools.fe export-all idempotent from the cache; fields format v1.1 on the default mesh set.",
+    "docs/handoffs/FE-KNOB.md with a plain summary for Gabriel and ## Decisions; tests/test_fe_knob.py checks the committed results without solving."
+   ]
+  },
+  {
+   "id": "FE-HANDLE",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-CCX",
+    "FE-TEX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tools/fe/test_fe.py tests/test_fe_handle.py",
+   "title": "Handle and remaining frame parts FE: sort which carry load (hand_N while cocking, grip, guide), solve those in CalculiX, fields for the twin (Run 3)",
+   "spec": "run2/specs/FE-HANDLE.md; docs/fe/CALCULIX.md; docs/handoffs/CAR-W.md; px2_twin/sims/carriage_statics; DESIGN_LOCK sections 0 and 2",
+   "acceptance": [
+    "HandleLeft, HandleMiddle, HandleRight, HandleSwivel, TopHandle, ArmSpacer, FrontLock, FrontSpacer x2, BoltGuide and SliderBody_MidPlate2 x2 sorted in the handoff (load or none, why); every loaded one meshed and checked against its twin node.",
+    "Loads from the existing sims (named), equilibrium within 1 %, every quoted peak passes the two-density check; sharp inside corners and threads listed in not_converged, never quoted as stresses.",
+    "Spot table with named allowables for every solved part.",
+    "Studies registered in data/fe_fields/manifest.d/FE-HANDLE.json (never manifest.json); python -m tools.fe export-all idempotent from the cache; fields format v1.1 on the default mesh set.",
+    "docs/handoffs/FE-HANDLE.md with a plain summary for Gabriel and ## Decisions; tests/test_fe_handle.py checks the committed results without solving."
+   ]
+  },
+  {
+   "id": "FE-LIMB",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-CCX",
+    "FE-TEX"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_gabriel_limits.py tools/fe/test_fe.py tests/test_fe_limb.py",
+   "title": "Limb strain fields: the four glass/epoxy limbs at brace, latched, shot peak and dry fire from the draw_force shapes, against the 0.77 % life strain; fields for the twin (Run 3)",
+   "spec": "run2/specs/FE-LIMB.md; docs/fe/CALCULIX.md; docs/handoffs/DRY-PAST.md; px2_twin/sims/draw_force; px2_twin/effort/rows.json (limb_strain); DESIGN_LOCK sections 0 and 2",
+   "acceptance": [
+    "Strain and fibre stress on all four 25mm Limb nodes from the draw_force deflected shapes; the model matches the sim's tip load and deflection within 3 % (CalculiX, or a beam field checked against CalculiX at one case).",
+    "Loads from the existing sims (named), equilibrium within 1 %, every quoted peak passes the two-density check; sharp inside corners and threads listed in not_converged, never quoted as stresses.",
+    "Peak strain per phase against limb_strain and the 0.77 % life limit; scaling mode none where the large-deflection response is not linear between phases.",
+    "Studies registered in data/fe_fields/manifest.d/FE-LIMB.json (never manifest.json); python -m tools.fe export-all idempotent from the cache; fields format v1.1 on the default mesh set.",
+    "docs/handoffs/FE-LIMB.md with a plain summary for Gabriel and ## Decisions; tests/test_fe_limb.py checks the committed results without solving."
+   ]
+  },
+  {
+   "id": "FE-EXPORT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-EXP2",
+    "FE-MOVE",
+    "FE-CAM",
+    "FE-TRIG",
+    "FE-COCK",
+    "FE-RISER",
+    "FE-KNOB",
+    "FE-HANDLE",
+    "FE-LIMB"
+   ],
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_export.py",
+   "title": "Every FE study exported onto px2_2026-12-07_final (dmesh, MidPlate on d1c49, Tensioner/LimbClamp checked or re-solved on the current CAD) and one coverage table of the twin's FE picture (Run 3)",
+   "spec": "run2/specs/FE-EXPORT.md; docs/fe/CALCULIX.md; docs/handoffs/TWIN-EXP2.md; docs/handoffs/FE-BOW.md; docs/handoffs/FE-DMESH.md",
+   "acceptance": [
+    "export-all on px2_2026-12-07_final over manifest.json and manifest.d; every field non-stale with glb_sha256 matching and max_vertex_to_fe_mm listed per part; dmesh for every part.",
+    "SliderBody_MidPlateV2 (both sides) on d1c49d1a973acd20; Tensioner and LimbClamp re-mapped within 0.5 mm, or re-solved on the current STEP with FE-BOW's set-up and their entries updated.",
+    "docs/handoffs/FE-EXPORT.md with a coverage table (every structural part: study and cases, or why none) and ## Decisions; tests/test_fe_export.py checks every manifest entry has a non-stale field (no solving)."
    ]
   }
  ]

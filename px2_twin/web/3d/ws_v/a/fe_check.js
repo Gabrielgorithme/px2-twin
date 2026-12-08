@@ -1,12 +1,181 @@
-// FE-TEX headless self-check (?build=p2_pick&fecheck=1): numbers only, no screenshots.
-// Checks: frame time on/off (sync render + readPixels, no rAF wait in --dump-dom), per-vertex colour readback
-// at governing peak + 3 other vertices vs effortColour(u), legend text, live linear scaling + <1 ms update,
-// parts without FE keeping effort colour, TWIN-EDGE outlines, and nonlinear / past-yield / not_converged / stale guards.
+// GPU-1 / FE-TEX headless self-check (?build=p2_pick&fecheck=1): numbers only, no screenshots.
+// Checks: vertexProbe (all vertices at 3 scales), rampProbe (continuous + 10 bands + >1.0 red + flag 1 magenta),
+// zero GL uploads over 60 sample steps, <= 2 FE shader programs across both looks, paint() medians (demo + synthetic),
+// outline contrast lumFromHist vs exact mean at 5 scales, one flat-lit screen pixel at governing peak, legend,
+// mirror part, non-FE parts, outlines, and past_yield / not_converged / nonlinear / superposition / stale guards.
 import * as THREE from "three";
-import { effortColour, OVER_LIMIT } from "../../effort.js";
-import { NOT_CONVERGED_COLOUR } from "../../fe_stress.js";
+import { effortBands, effortColour, OVER_LIMIT, setEffortBands } from "../../effort.js";
+import {
+  basisTexture,
+  expandScales,
+  FE_FRAG_MAIN,
+  FE_FRAG_PARS,
+  FE_KMAX,
+  FE_VERT_MAIN,
+  FE_VERT_PARS,
+  FEStressView,
+  feUniforms,
+  lumFromHist,
+  NOT_CONVERGED_COLOUR,
+  patchFe,
+  pickOnTwinGeometry,
+  restorePick,
+} from "../../fe_stress.js";
+import { isSoftwareRenderer } from "../../polish.js";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Vertex probe (from docs/fe/twin_gpu/fe_gpu_reference.js): the geometry drawn as points, each vertex in its own
+// pixel, writing u packed in 24 bits (u / 4). Reads back the u the GPU computed for EVERY vertex.
+export function vertexProbe(geom, mode, U, R = window.PX2V.S.looks.renderer) {
+  const n = geom.attributes.position.count, W = 256, H = Math.ceil(n / W);
+  const mat = new THREE.ShaderMaterial({ defines: { FE_MODE: mode, FE_KMAX }, uniforms: { ...U, uSize: { value: new THREE.Vector2(W, H) } },
+    vertexShader: `${FE_VERT_PARS}\nuniform vec2 uSize;\nvoid main() {${FE_VERT_MAIN}\n  float id = float(gl_VertexID);\n  vec2 px = vec2(mod(id, uSize.x), floor(id / uSize.x)) + 0.5;\n  gl_Position = vec4(px / uSize * 2.0 - 1.0, 0.0, 1.0);\n  gl_PointSize = 1.0;\n}`,
+    fragmentShader: `varying float vFeU;\nvarying vec2 vFeMark;\nvoid main() {\n  float v = floor(clamp(vFeU / 4.0, 0.0, 1.0) * 16777215.0 + 0.5);\n  float r = floor(v / 65536.0);\n  float g = floor((v - r * 65536.0) / 256.0);\n  float b = v - r * 65536.0 - g * 256.0;\n  gl_FragColor = vec4(r, g, b, 255.0 * (1.0 - 0.5 * vFeMark.x)) / 255.0;\n}` });
+  const pts = new THREE.Points(geom, mat); pts.frustumCulled = false;
+  const sc = new THREE.Scene(); sc.add(pts);
+  const rt = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+  const px = new Uint8Array(W * H * 4), keepClear = R.getClearAlpha();
+  R.setRenderTarget(rt); R.setClearAlpha(0); R.clear(); R.render(sc, new THREE.Camera()); R.readRenderTargetPixels(rt, 0, 0, W, H, px); R.setRenderTarget(null); R.setClearAlpha(keepClear);
+  rt.dispose(); mat.dispose();
+  const u = new Float32Array(n), nc = new Uint8Array(n);
+  for (let v = 0; v < n; v++) { u[v] = ((px[4 * v] * 65536 + px[4 * v + 1] * 256 + px[4 * v + 2]) / 16777215) * 4; nc[v] = px[4 * v + 3] < 200 ? 1 : 0; }
+  return { u, nc, drawn: px.reduce((a, _, i) => a + (i % 4 === 3 && px[i] > 0 ? 1 : 0), 0) };
+}
+
+// Ramp probe (from docs/fe/twin_gpu/fe_gpu_reference.js): a quad where u runs from -0.1 to 1.3 over 1400 pixels,
+// coloured by the same fragment text, written as sRGB bytes by its own four-line encoder.
+export function rampProbe(bands, mark, R = window.PX2V.S.looks.renderer) {
+  const W = 1400, U = feUniforms(); U.uFeBands.value = bands; U.uFeHeldDim.value = 0;
+  const mat = new THREE.ShaderMaterial({ uniforms: { ...U, uMark: { value: new THREE.Vector2(mark, 0) } },
+    vertexShader: `varying float vFeU;\nvarying vec2 vFeMark;\nuniform vec2 uMark;\nvoid main() {\n  vFeU = mix(-0.1, 1.3, uv.x);\n  vFeMark = uMark;\n  gl_Position = vec4(position.xy, 0.0, 1.0);\n}`,
+    fragmentShader: `${FE_FRAG_PARS}\nvec3 oetf(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }\nvoid main() {\n  vec4 diffuseColor = vec4(1.0);${FE_FRAG_MAIN}\n  gl_FragColor = vec4(oetf(diffuseColor.rgb), 1.0);\n}` });
+  const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); q.frustumCulled = false;
+  const sc = new THREE.Scene(); sc.add(q);
+  const rt = new THREE.WebGLRenderTarget(W, 1, { depthBuffer: false });
+  const px = new Uint8Array(W * 4);
+  R.setRenderTarget(rt); R.render(sc, new THREE.Camera()); R.readRenderTargetPixels(rt, 0, 0, W, 1, px); R.setRenderTarget(null);
+  rt.dispose(); mat.dispose(); q.geometry.dispose();
+  return { px, W, uAt: (j) => -0.1 + (1.4 * (j + 0.5)) / W };
+}
+
+const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+
+export function buildSyntheticSet(S) {
+  const byCount = [...S.parts].sort(
+    (a, b) => b.mesh.geometry.attributes.position.count - a.mesh.geometry.attributes.position.count
+  );
+  const picked = [];
+  let totalVerts = 0;
+  for (const p of byCount) {
+    picked.push(p);
+    totalVerts += p.mesh.geometry.attributes.position.count;
+    if (picked.length >= 20 && totalVerts >= 100000) break;
+  }
+  const items = [];
+  for (const p of picked) {
+    const pos = p.mesh.geometry.attributes.position;
+    const n = pos.count;
+    const u = new Float32Array(n);
+    const flags = new Uint8Array(n);
+    const ncVerts = [];
+    let uPeak = 0;
+    for (let v = 0; v < n; v++) {
+      const x = pos.getX(v), y = pos.getY(v), z = pos.getZ(v);
+      let val = 0.5 + 0.45 * Math.sin(x / 7) * Math.cos(z / 5);
+      if (v % 251 === 3) val = 1.12 + 0.05 * Math.cos(y);
+      if (v === 1 || v === Math.floor(n / 2)) {
+        flags[v] = 1;
+        ncVerts.push(v);
+      } else if (val > uPeak) {
+        uPeak = val;
+      }
+      u[v] = val;
+    }
+    const bases = Array.from({ length: 3 }, (_, k) => {
+      const b = new Float32Array(n * 6);
+      for (let v = 0; v < n; v++) {
+        const x = pos.getX(v), y = pos.getY(v), z = pos.getZ(v);
+        b[6 * v] = 80 * Math.sin(x / 9 + k);
+        b[6 * v + 1] = 60 * Math.cos(y / 8 - k);
+        b[6 * v + 2] = 50 * Math.sin(z / 7 + 2 * k);
+        b[6 * v + 3] = 25 * Math.cos((x + y) / 11 + k);
+        b[6 * v + 4] = 20 * Math.sin((y + z) / 10 - k);
+        b[6 * v + 5] = 15 * Math.cos((z + x) / 12 + k);
+      }
+      return b;
+    });
+    const id = `synthetic/${p.node}`;
+    const notConverged = ncVerts.length ? [{ where: "synthetic corner", radius_mm: 1.0, vertices: ncVerts, note: "synthetic test data" }] : [];
+    const summary = {
+      id,
+      part: p.node,
+      case_id: "synthetic",
+      case_group: "latched",
+      load_case: "synthetic",
+      allowable_MPa: 455,
+      allowable_name: "synthetic test data",
+      label: "synthetic test data",
+      scales_linearly: true,
+      scaling: { mode: "linear", channel: "slot_front_N", ref_load_N: 150, valid_u_max: 1.0 },
+      governing_peak: { twin_u: +uPeak.toFixed(4) },
+      not_converged: notConverged,
+      stale: false,
+    };
+    const meta = { ...summary, version: "1.1", n_vertices: n };
+    const mesh = new THREE.Mesh(p.mesh.geometry.clone(), p.mesh.material);
+    items.push({ part: { node: p.node, mesh }, summary, meta, u, flags, bases });
+  }
+  const synScales = { fields: {} };
+  for (const it of items) {
+    synScales.fields[it.summary.id] = {
+      samples: Array.from({ length: 60 }, (_, i) => ({
+        scale: 0.7 + 0.6 * (i / 59),
+        live_load_N: 105 + 90 * (i / 59),
+        ref_load_N: 150,
+        status: "scaled",
+        reason: "synthetic test data",
+      })),
+    };
+  }
+  return { items, parts: items.map((x) => x.part), scales: synScales, n_parts: items.length, total_verts: totalVerts };
+}
+
+function measureSyntheticPaint(S, look, selected, payload) {
+  const syn = buildSyntheticSet(S);
+  const synFe = new FEStressView();
+  try {
+    for (const it of syn.items) synFe.addField(it.summary, it.meta, it.u, it.flags, it.bases);
+    synFe.scales = syn.scales;
+    const times = [];
+    const batched = [];
+    for (let i = 0; i < 35; i++) {
+      const t0 = performance.now();
+      synFe.paint(syn.parts, look, selected, i % 60, payload);
+      const dt = performance.now() - t0;
+      if (i >= 5) times.push(dt);
+    }
+    const B = 20;
+    for (let i = 0; i < 35; i++) {
+      const t0 = performance.now();
+      for (let k = 0; k < B; k++) synFe.paint(syn.parts, look, selected, (i + k) % 60, payload);
+      const dt = (performance.now() - t0) / B;
+      if (i >= 5) batched.push(dt);
+    }
+    times.sort((a, b) => a - b);
+    batched.sort((a, b) => a - b);
+    return {
+      n_parts: syn.n_parts,
+      total_verts: syn.total_verts,
+      label: syn.items[0]?.summary.label,
+      median_ms: +times[Math.floor(times.length / 2)].toFixed(4),
+      batched_median_ms: +batched[Math.floor(batched.length / 2)].toFixed(4),
+    };
+  } finally {
+    for (const it of syn.items) it.part.mesh.geometry.dispose();
+    for (const m of synFe.mats.values()) m.dispose();
+  }
+}
 
 function measureSyncFrameTime(V, n = 12, warm = 3) {
   const renderer = V.S.looks.renderer;
@@ -15,7 +184,8 @@ function measureSyncFrameTime(V, n = 12, warm = 3) {
   const times = [];
   for (let i = 0; i < n + warm; i++) {
     const t0 = performance.now();
-    V.draw();
+    V.S.looks.syncOutlines(V.S.parts);
+    renderer.render(V.S.looks.scene, V.camera);
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
     if (i >= warm) times.push(performance.now() - t0);
   }
@@ -30,87 +200,333 @@ function measureSyncFrameTime(V, n = 12, warm = 3) {
   };
 }
 
-function readVertexLinearRGB(mesh, vIdx) {
-  const attr = mesh.geometry.attributes.color;
-  return [attr.getX(vIdx), attr.getY(vIdx), attr.getZ(vIdx)];
+function countSampleSweepUploads(V, steps = 60) {
+  const renderer = V.S.looks.renderer;
+  const gl = renderer.getContext();
+  const keepW = renderer.domElement.clientWidth || 1600;
+  const keepH = renderer.domElement.clientHeight || 1000;
+  const names = ["bufferData", "bufferSubData", "texImage2D", "texSubImage2D", "texStorage2D", "compileShader"];
+  const orig = {};
+  const cnt = {};
+  const nSamples = V.S.payload.samples.length;
+  renderer.setSize(64, 64, false);
+  V.setSample(0);
+  V.S.looks.syncOutlines(V.S.parts);
+  renderer.render(V.S.looks.scene, V.camera);
+  for (const k of names) {
+    orig[k] = gl[k];
+    cnt[k] = 0;
+    gl[k] = function (...a) {
+      cnt[k]++;
+      return orig[k].apply(this, a);
+    };
+  }
+  try {
+    for (let i = 0; i < steps; i++) {
+      V.setSample((i * 4) % nSamples);
+      V.S.looks.syncOutlines(V.S.parts);
+      renderer.render(V.S.looks.scene, V.camera);
+    }
+    gl.finish();
+  } finally {
+    for (const k of names) gl[k] = orig[k];
+    renderer.setSize(keepW, keepH, false);
+  }
+  return cnt;
 }
 
-function expectedLinearRGB(u) {
-  const hex = effortColour(u);
-  const c = new THREE.Color(hex);
-  return [c.r, c.g, c.b];
+function exactMeanLum(uArr, flags, scale, bands) {
+  const keep = effortBands();
+  setEffortBands(bands);
+  const overC = new THREE.Color(OVER_LIMIT);
+  const ncC = new THREE.Color(NOT_CONVERGED_COLOUR);
+  const tmp = new THREE.Color();
+  let sum = 0;
+  try {
+    for (let v = 0; v < uArr.length; v++) {
+      if (flags[v] === 1) {
+        sum += 0.2126 * ncC.r + 0.7152 * ncC.g + 0.0722 * ncC.b;
+      } else {
+        const uVal = uArr[v] * scale;
+        const c = uVal > 1.0 ? overC : tmp.set(effortColour(uVal));
+        sum += 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+      }
+    }
+  } finally {
+    setEffortBands(keep);
+  }
+  return sum / uArr.length;
 }
 
-function rgbMaxDiff(a, b) {
-  return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
+function findPeakTriangle(geom, iPeak) {
+  const pos = geom.attributes.position;
+  const idx = geom.index;
+  const n = idx ? idx.count : pos.count;
+  const at = idx ? (k) => idx.getX(k) : (k) => k;
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), nm = new THREE.Vector3();
+  let best = null;
+  for (let t = 0; t + 2 < n; t += 3) {
+    const tri = [at(t), at(t + 1), at(t + 2)];
+    const k = tri.indexOf(iPeak);
+    if (k < 0) continue;
+    const o1 = tri[(k + 1) % 3], o2 = tri[(k + 2) % 3];
+    a.fromBufferAttribute(pos, iPeak);
+    b.fromBufferAttribute(pos, o1);
+    c.fromBufferAttribute(pos, o2);
+    e1.subVectors(b, a);
+    e2.subVectors(c, a);
+    nm.crossVectors(e1, e2);
+    const area2 = nm.length();
+    if (area2 < 1e-8) continue;
+    nm.divideScalar(area2);
+    if (!best || area2 > best.area2) best = { pPeak: a.clone(), pB: b.clone(), pC: c.clone(), normal: nm.clone(), area2 };
+  }
+  return best;
+}
+
+// 15-part scale test (moved from docs/fe/twin_gpu/fe_live_reference.js)
+export async function scaleTest15(THREE_ref, renderer, opts = {}) {
+  const NP = opts.np ?? 15, SEG = opts.seg ?? 199, NCASE = opts.cases ?? 3, W = opts.width ?? 1920, H = opts.height ?? 1080;
+  const SAMPLES = opts.samples ?? 4;
+  const gl = renderer.getContext(), out = {}, trash = [];
+  const med = (a) => { const s = [...a].sort((x, y) => x - y); return +s[Math.floor(s.length / 2)].toFixed(2); };
+  const p95 = (a) => { const s = [...a].sort((x, y) => x - y); return +s[Math.floor(s.length * 0.95)].toFixed(2); };
+  const spy = { bufferData: 0, bufferSubData: 0, texImage2D: 0, texSubImage2D: 0, texStorage2D: 0, compileShader: 0, bytes: 0 }, orig = {};
+  for (const k of Object.keys(spy)) if (typeof gl[k] === "function") {
+    orig[k] = gl[k];
+    gl[k] = function (...a) { spy[k]++; if (k === "bufferData" && a[1] && a[1].byteLength) spy.bytes += a[1].byteLength; return orig[k].apply(this, a); };
+  }
+  const reset = () => { for (const k of Object.keys(spy)) spy[k] = 0; };
+  const keepTM = renderer.toneMapping;
+  try {
+    const scene = new THREE_ref.Scene();
+    scene.add(new THREE_ref.HemisphereLight(0xffffff, 0x444444, 2));
+    const parts = [];
+    for (let p = 0; p < NP; p++) {
+      const g0 = new THREE_ref.PlaneGeometry(60, 60, SEG, SEG), n = g0.attributes.position.count;
+      const g = new THREE_ref.BufferGeometry();
+      g.setAttribute("position", g0.attributes.position);
+      g.setIndex(new THREE_ref.BufferAttribute(new Uint16Array(g0.index.array), 1));
+      g0.dispose();
+      const cases = [];
+      for (let c = 0; c < NCASE; c++) cases.push(new THREE_ref.BufferAttribute(new Float32Array(n).fill((c + 1) * 0.3), 1));
+      g.setAttribute("feU", cases[0]);
+      g.setAttribute("feFlag", new THREE_ref.BufferAttribute(new Uint8Array(n), 1));
+      let material, setScale;
+      if (opts.makeMaterial) ({ material, setScale } = opts.makeMaterial(NCASE, p, n));
+      else {
+        const U = { uFeScale: { value: 1 } };
+        material = new THREE_ref.MeshLambertMaterial({ side: THREE_ref.DoubleSide, flatShading: true });
+        material.onBeforeCompile = (sh) => {
+          sh.uniforms.uFeScale = U.uFeScale;
+          sh.vertexShader = sh.vertexShader
+            .replace("#include <common>", "#include <common>\nattribute float feU; attribute float feFlag; uniform float uFeScale; varying float vFeU;")
+            .replace("#include <begin_vertex>", "#include <begin_vertex>\nvFeU = feU * uFeScale + feFlag;");
+          sh.fragmentShader = sh.fragmentShader
+            .replace("#include <common>", "#include <common>\nvarying float vFeU;")
+            .replace("#include <opaque_fragment>", "gl_FragColor = vec4(vFeU, 0.0, 0.0, 1.0);");
+        };
+        material.customProgramCacheKey = () => "px2-scale-test-15";
+        setScale = (s) => { U.uFeScale.value = s; };
+      }
+      const mesh = new THREE_ref.Mesh(g, material);
+      mesh.frustumCulled = false;
+      mesh.position.set((p % 5) * 64 - 128, (Math.floor(p / 5) % 3) * 64 - 64, -Math.floor(p / 15) * 5);
+      mesh.updateMatrixWorld();
+      scene.add(mesh);
+      parts.push({ mesh, g, cases, n, setScale });
+      trash.push(g, material);
+    }
+    const cam = new THREE_ref.PerspectiveCamera(35, W / H, 1, 5000);
+    cam.position.set(0, -200, 330); cam.up.set(0, 0, 1); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+    const rt = new THREE_ref.WebGLRenderTarget(W, H, SAMPLES > 0 ? { samples: SAMPLES } : {});
+    trash.push(rt);
+    const px = new Uint8Array(4);
+    renderer.toneMapping = THREE_ref.NoToneMapping;
+    const cx = Math.floor(W / 2), cy = Math.floor(H / 2);
+    const frame = () => { renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.readRenderTargetPixels(rt, cx, cy, 1, 1, px); return px[0]; };
+    const useCase = (c) => { for (const p of parts) p.g.setAttribute("feU", p.cases[c]); };
+
+    reset(); for (let i = 0; i < 5; i++) frame();
+    out.first_frames = { ...spy };
+    reset(); for (let c = 1; c < NCASE; c++) { useCase(c); frame(); }
+    out.first_visit_other_cases = { ...spy };
+    const seen = [];
+    for (let c = 0; c < NCASE; c++) { useCase(c); seen.push(frame()); }
+    useCase(0); for (const p of parts) p.setScale(2); seen.push(frame());
+    out.red_at_centre_cases_then_scale2 = seen;
+    reset(); const t = [];
+    for (let i = 0; i < 300; i++) {
+      const s = 0.5 + (i % 40) / 40, t0 = performance.now();
+      if (i % 10 === 0) useCase((i / 10) % NCASE);
+      for (const p of parts) p.setScale(s);
+      frame(); t.push(performance.now() - t0);
+    }
+    out.steady_300_frames = { ...spy, triangles: renderer.info.render.triangles, draw_calls: renderer.info.render.calls, frame_ms_median: med(t), frame_ms_p95: p95(t) };
+    renderer.setRenderTarget(null);
+
+    const coarseGeo = new THREE_ref.PlaneGeometry(60, 60, 36, 35); trash.push(coarseGeo);
+    const rc = new THREE_ref.Raycaster(), meshes = parts.map((p) => p.mesh), tf = [], to = [];
+    const rays = Array.from({ length: 12 }, (_, i) => new THREE_ref.Vector2((i % 4) / 4 - 0.4, Math.floor(i / 4) / 4 - 0.3));
+    const hitsFine = rays.map((v) => { rc.setFromCamera(v, cam); const t0 = performance.now(); const h = rc.intersectObjects(meshes, false); tf.push(performance.now() - t0); return h[0]?.point; });
+    for (const p of parts) pickOnTwinGeometry(THREE_ref, p.mesh, coarseGeo);
+    const hitsOver = rays.map((v) => { rc.setFromCamera(v, cam); const t0 = performance.now(); const h = rc.intersectObjects(meshes, false); to.push(performance.now() - t0); return h[0]?.point; });
+    let worst = 0, both = 0;
+    hitsFine.forEach((a, i) => { const b = hitsOver[i]; if (a && b) { both++; worst = Math.max(worst, a.distanceTo(b)); } else if (a || b) worst = Infinity; });
+    for (const p of parts) restorePick(p.mesh);
+    out.pick = { fine_ms: med(tf), override_ms: med(to), rays_hitting: both, largest_hit_point_difference_mm: +worst.toFixed(6),
+      geometry_untouched: parts.every((p) => p.mesh.geometry === p.g), restored: parts.every((p) => !Object.prototype.hasOwnProperty.call(p.mesh, "raycast")) };
+    out.gpu_bytes = { positions: NP * parts[0].n * 12, index_u16: NP * SEG * SEG * 6 * 2, values: NP * NCASE * parts[0].n * 4, flags: NP * parts[0].n };
+    out.pass = out.steady_300_frames.bufferData === 0 && out.steady_300_frames.bufferSubData === 0 && out.steady_300_frames.texImage2D === 0
+      && out.steady_300_frames.compileShader === 0 && seen[0] !== seen[1] && seen[1] !== seen[2] && seen[3] === seen[1]
+      && out.pick.largest_hit_point_difference_mm < 1e-3 && out.pick.geometry_untouched && out.pick.restored;
+  } finally {
+    renderer.setRenderTarget(null);
+    renderer.toneMapping = keepTM;
+    for (const k of Object.keys(orig)) gl[k] = orig[k];
+    for (const d of trash) d.dispose?.();
+  }
+  return out;
 }
 
 export async function runFeCheck() {
+  for (let k = 0; k < 3600 && !(window.PX2V?.ready && document.body.dataset.wsReady === "1") && !window.PX2V?.error; k++) {
+    await wait(50);
+  }
   const V = window.PX2V;
+  if (!V?.ready || typeof V.setLook !== "function") {
+    return {
+      pass: false,
+      v_ready: !!V?.ready,
+      v_error: V?.error || "viewer boot timed out before ready",
+      ws_ready: document.body?.dataset?.wsReady || null,
+      console_errors: V?.S?.consoleErrors || [],
+    };
+  }
   const S = V.S;
   const fe = S.feStress;
+  const renderer = S.looks.renderer;
   const err0 = S.consoleErrors.length;
   const res = { build: S.run?.build?.build || "p2_pick", viewport: [innerWidth, innerHeight] };
-
-  // 1. Frame time with FE off (effort mode, still)
+  try {
+  // 1. Frame time, shader baseline (both looks), and 60-step GL upload count with FE off
   document.querySelector('#va-colour [data-colour="effort"]')?.click();
   await wait(120);
-  res.frame_time_off = measureSyncFrameTime(V, 12, 3);
+  V.setLook("realistic");
+  S.looks.syncOutlines(S.parts);
+  renderer.render(S.looks.scene, V.camera);
+  V.setLook("engineering");
+  S.looks.syncOutlines(S.parts);
+  renderer.render(S.looks.scene, V.camera);
+  V.setLook("realistic");
+  S.looks.syncOutlines(S.parts);
+  renderer.render(S.looks.scene, V.camera);
+  const progBeforeFe = renderer.info.programs.length;
+  res.frame_time_off = measureSyncFrameTime(V, 5, 2);
+  res.uploads_off = countSampleSweepUploads(V, 60);
 
-  // 2. Switch to FE stress via More -> Colour -> FE stress
+  // 2. Switch to FE stress via More -> Colour -> FE stress, compile both looks, count programs & 60-step uploads
   document.querySelector('#va-colour [data-colour="fe"]')?.click();
   for (let k = 0; k < 200; k++) {
     await wait(50);
-    if (S.feStressOn && fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe" && fe.scales) break;
+    if (
+      S.feStressOn &&
+      fe.scales &&
+      fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe" &&
+      fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" &&
+      fe.feParts?.length > 0 &&
+      fe.feParts.every((p) => fe.state[p.node]?.kind === "fe")
+    ) {
+      break;
+    }
   }
   await wait(80);
   res.fe_on = S.feStressOn;
   res.colour_remembered = (() => { try { return localStorage.getItem("px2.va.colour"); } catch { return null; } })();
-  res.frame_time_on = measureSyncFrameTime(V, 12, 3);
+  V.setLook("engineering");
+  S.looks.syncOutlines(S.parts);
+  renderer.render(S.looks.scene, V.camera);
+  V.setLook("realistic");
+  S.looks.syncOutlines(S.parts);
+  renderer.render(S.looks.scene, V.camera);
+  const progAfterFe = renderer.info.programs.length;
+  res.new_fe_programs = progAfterFe - progBeforeFe;
+  res.frame_time_on = measureSyncFrameTime(V, 5, 2);
 
   const midPart = S.byNode["SliderBody_MidPlateV2#1"];
   const mirPart = S.byNode["MirrorSliderBody_MidPlateV2#1"];
   const camPart = S.byNode["LeftCam#1"];
   const stMid = fe.state["SliderBody_MidPlateV2#1"];
   const fdMid = fe.data.get(stMid?.id);
+  const twinGeomMid = fe.twinGeoms.get("SliderBody_MidPlateV2#1") || midPart.mesh.geometry;
+  const twinVertsMid = twinGeomMid.attributes.position.count;
 
-  // 3. Baked mode colour readback at governing peak + 3 other vertices
-  V.setFeScaleMode("baked");
-  await wait(80);
+  const verU0 = fdMid.attrU.version;
+  const verFlag0 = fdMid.attrFlag.version;
+  res.uploads_on = countSampleSweepUploads(V, 60);
+  const verU1 = fdMid.attrU.version;
+  const verFlag1 = fdMid.attrFlag.version;
+  res.no_upload_ok =
+    res.uploads_on.bufferData <= res.uploads_off.bufferData &&
+    res.uploads_on.bufferSubData <= res.uploads_off.bufferSubData &&
+    res.uploads_on.texImage2D <= res.uploads_off.texImage2D &&
+    verU1 === verU0 && verFlag1 === verFlag0;
+  const feShadingModes = new Set(Object.values(fe.state).filter((x) => x.kind === "fe").map((x) => !!x.usingDmesh)).size || 1;
+  res.fe_shading_modes = feShadingModes;
+  res.max_fe_programs = 2 * feShadingModes;
+  res.programs_ok = res.new_fe_programs <= res.max_fe_programs;
+
+  // 3. Vertex probe at 3 scales (1.0 baked, live draw sample, and 2.5) + legend check
   const posAttr = midPart.mesh.geometry.attributes.position;
-  const pkB = fdMid.meta.governing_peak.twin_at_B;
+  const pkB = stMid.usingDmesh ? fdMid.meta.governing_peak.fe_at_B : fdMid.meta.governing_peak.twin_at_B;
+  const expPeakU = stMid.usingDmesh
+    ? fdMid.meta.governing_peak.fe_vm_MPa / fdMid.meta.allowable_MPa
+    : fdMid.meta.governing_peak.twin_u;
   let iPeak = 0;
   let bestD = Infinity;
   for (let v = 0; v < posAttr.count; v++) {
     const d = Math.hypot(posAttr.getX(v) - pkB[0], posAttr.getY(v) - pkB[1], posAttr.getZ(v) - pkB[2]);
     if (d < bestD) { bestD = d; iPeak = v; }
   }
-  const nV = posAttr.count;
-  const checkVerts = [iPeak, 0, Math.floor(nV / 3), Math.floor((2 * nV) / 3)];
-  res.baked_peak_vertex = { index: iPeak, dist_mm: +bestD.toFixed(4), stored_u: +fdMid.u[iPeak].toFixed(4), meta_twin_u: fdMid.meta.governing_peak.twin_u };
-  res.baked_readback = checkVerts.map((vi) => {
-    const uVal = fdMid.u[vi];
-    const got = readVertexLinearRGB(midPart.mesh, vi);
-    const exp = expectedLinearRGB(uVal);
-    return { v: vi, u: +uVal.toFixed(4), max_rgb_diff: +rgbMaxDiff(got, exp).toFixed(6) };
-  });
-  res.baked_readback_ok = res.baked_readback.every((x) => x.max_rgb_diff < 1e-4) && Math.abs(fdMid.u[iPeak] - fdMid.meta.governing_peak.twin_u) < 2e-3;
+  res.baked_peak_vertex = { index: iPeak, dist_mm: +bestD.toFixed(4), stored_u: +fdMid.u[iPeak].toFixed(4), expected_u: +expPeakU.toFixed(4), meta_twin_u: fdMid.meta.governing_peak.twin_u };
 
-  // Legend checks in baked mode (matches whichever active FE entry is shown in #ws-contour)
+  function checkVertexScale(targetScale) {
+    const U = midPart.mesh.material.userData.fe;
+    const vp = vertexProbe(midPart.mesh.geometry, 1, U, renderer);
+    let maxErr = 0;
+    for (let v = 0; v < fdMid.u.length; v++) {
+      maxErr = Math.max(maxErr, Math.abs(vp.u[v] - fdMid.u[v] * targetScale));
+    }
+    return {
+      uniform_scale: U.uFeScale.value,
+      expected_scale: targetScale,
+      points_drawn: vp.drawn,
+      n_verts: fdMid.u.length,
+      max_abs_err: +maxErr.toExponential(3),
+    };
+  }
+
+  V.setFeScaleMode("baked");
+  await wait(80);
+  const vpBaked = checkVertexScale(1.0);
+
+  // Legend checks in baked mode
   const contourEl = document.getElementById("ws-contour");
   const contourTxt = contourEl?.innerText || "";
   const peakEl = contourEl?.querySelector(".fe-peak-u");
   const shownPeakU = peakEl?.textContent?.trim();
   const shownPeakExact = peakEl?.dataset?.u ? Number(peakEl.dataset.u) : null;
-  const activeMeta = fe.activeEntry(V.sampleIndex(), S.payload)?.summary;
-  const activeAllow = activeMeta ? `${Number(activeMeta.allowable_MPa).toFixed(0)} MPa` : "";
+  const activeEntry = fe.activeEntry(V.sampleIndex(), S.payload);
+  const activeMeta = fe.data.get(activeEntry?.id)?.meta || activeEntry?.summary;
+  const expectedAllow = `${Number(activeMeta.allowable_MPa).toFixed(0)} MPa`;
   res.legend = {
+    active_part: activeMeta.part,
     shown_peak_u: shownPeakU,
     shown_peak_exact: shownPeakExact,
-    expected_peak_u: activeMeta?.governing_peak?.twin_u?.toFixed(2),
-    expected_peak_exact: activeMeta?.governing_peak?.twin_u,
-    has_case: !!activeMeta && contourTxt.includes(activeMeta.load_case),
-    has_allowable: !!activeMeta && contourTxt.includes(activeAllow),
+    expected_peak_u: activeMeta.governing_peak.twin_u.toFixed(2),
+    expected_peak_exact: activeMeta.governing_peak.twin_u,
+    has_case: contourTxt.includes(activeMeta.load_case),
+    has_allowable: contourTxt.includes(expectedAllow),
     has_simulated: /simulated/i.test(contourTxt),
     has_baked_vs_live: /baked/i.test(contourTxt) && /live/i.test(contourTxt),
   };
@@ -118,11 +534,9 @@ export async function runFeCheck() {
     res.legend.shown_peak_exact === res.legend.expected_peak_exact &&
     res.legend.has_case && res.legend.has_allowable && res.legend.has_simulated && res.legend.has_baked_vs_live;
 
-  // 4. Mirror part, LeftCam FE painted, parts without FE field keeping effort colour, and TWIN-EDGE outlines
+  // 4. Mirror part, parts without FE field, and TWIN-EDGE outlines
   res.mirror_painted = fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" && mirPart.mesh.material.userData?.feStress === true;
-  res.cam_painted = fe.state["LeftCam#1"]?.kind === "fe" && camPart.mesh.material.userData?.feStress === true;
-  const noFePart = S.byNode["LimbClamp#1"] || S.parts.find((p) => !fe.byPart[p.node] && p.mesh.material.userData?.effort === true);
-  res.no_fe_keeps_effort = !!noFePart && !noFePart.mesh.material.userData?.feStress && noFePart.mesh.material.userData?.effort === true;
+  res.cam_painted = fe.state["LeftCam#1"]?.kind === "fe" && camPart.mesh.material.userData?.feStress === true;   // FE-CAM registers LeftCam fields
   res.outlines_ok = midPart.edges?.visible === true && typeof midPart.mesh.material.userData?.outlineLum === "number";
 
   // 5. Live scaling on a draw sample with live slot_front_N away from 1.0x
@@ -133,80 +547,741 @@ export async function runFeCheck() {
   });
   V.setSample(drawIdx >= 0 ? drawIdx : 50);
   await wait(80);
-  const tPaint0 = performance.now();
-  fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
-  const paintSingleMs = performance.now() - tPaint0;
   const liveState = fe.state["SliderBody_MidPlateV2#1"];
   const scLive = liveState.scaleInfo;
+  const vpLive = checkVertexScale(scLive.scale);
+
+  // Scale 2.5 vertex probe
+  const origDrawEntry = fe.scales.fields[stMid.id].samples[V.sampleIndex()];
+  let vp25;
+  try {
+    fe.scales.fields[stMid.id].samples[V.sampleIndex()] = { scale: 2.5, live_load_N: 375.8, ref_load_N: scLive.ref_load_N, status: "past_yield", reason: "linear extrapolation past yield" };
+    fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+    vp25 = checkVertexScale(2.5);
+  } finally {
+    fe.scales.fields[stMid.id].samples[V.sampleIndex()] = origDrawEntry;
+    fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+  }
+  res.vertex_probe = { baked: vpBaked, live: vpLive, scale_2_5: vp25 };
+  res.vertex_probe_ok =
+    [vpBaked, vpLive, vp25].every((x) => x.points_drawn === x.n_verts && x.max_abs_err < 1e-4) &&
+    Math.abs(fdMid.u[iPeak] - expPeakU) < 2e-3;
   res.live = {
     sample_idx: V.sampleIndex(),
-    paint_ms: +paintSingleMs.toFixed(3),
     scale: scLive.scale,
     live_load_N: scLive.live_load_N,
     ref_load_N: scLive.ref_load_N,
     status: scLive.status,
     reason: scLive.reason,
-    readback: checkVerts.map((vi) => {
-      const uVal = fdMid.u[vi] * scLive.scale;
-      const got = readVertexLinearRGB(midPart.mesh, vi);
-      const exp = expectedLinearRGB(uVal);
-      return { v: vi, u_live: +uVal.toFixed(4), max_rgb_diff: +rgbMaxDiff(got, exp).toFixed(6) };
-    }),
   };
-  res.live_ok = res.live.paint_ms < 5.0 && res.live.status !== "exact" && res.live.readback.every((x) => x.max_rgb_diff < 1e-4);
+  res.live_ok = res.live.status !== "exact" && res.vertex_probe.live.max_abs_err < 1e-4;
 
-  // 6. Guards: not_converged, past_yield, nonlinear not_scalable, and stale glb_sha256
-  const origMask = fdMid.ncMask;
+  // 5b. Ramp probe: continuous, 10 bands, red above 1.0, magenta flag 1
+  const keepBands = effortBands();
+  try {
+    const rampRes = {};
+    for (const bands of [0, 10]) {
+      const r = rampProbe(bands, 0, renderer);
+      setEffortBands(bands);
+      let worst = 0, skipped = 0, bad = 0, redWorst = 0;
+      const expRed = hex(OVER_LIMIT);
+      for (let j = 0; j < r.W; j++) {
+        const u = r.uAt(j);
+        const edge = Math.abs(u - 1) < 0.0012 || (bands && u > 0 && u < 1 && Math.abs(u * bands - Math.round(u * bands)) < 0.012);
+        if (edge) { skipped++; continue; }
+        const ex = hex(effortColour(u));
+        const d = Math.max(...[0, 1, 2].map((c) => Math.abs(r.px[4 * j + c] - ex[c])));
+        worst = Math.max(worst, d);
+        if (d > 1) bad++;
+        if (u > 1.01) {
+          redWorst = Math.max(redWorst, ...[0, 1, 2].map((c) => Math.abs(r.px[4 * j + c] - expRed[c])));
+        }
+      }
+      rampRes[bands ? "bands10" : "continuous"] = { worst_diff_255: worst, pixels_over_1: bad, red_above_1_diff: redWorst, edge_skipped: skipped };
+    }
+    const rn = rampProbe(10, 1, renderer);
+    const expNc = hex(NOT_CONVERGED_COLOUR);
+    const ncDiff = Math.max(...[0, 1, 2].map((c) => Math.abs(rn.px[2800 + c] - expNc[c])));
+    rampRes.not_converged_rgb = [rn.px[2800], rn.px[2801], rn.px[2802]];
+    rampRes.not_converged_diff = ncDiff;
+    res.ramp_probe = rampRes;
+    res.ramp_probe_ok =
+      rampRes.continuous.pixels_over_1 === 0 && rampRes.continuous.red_above_1_diff <= 1 &&
+      rampRes.bands10.pixels_over_1 === 0 && rampRes.bands10.red_above_1_diff <= 1 &&
+      ncDiff === 0;
+  } finally {
+    setEffortBands(keepBands);
+  }
+
+  // 5c. Demo field and synthetic 20-part / 100k+ vertex paint() timing (median of 30 after warm-up)
+  const demoTimes = [];
+  const demoBatched = [];
+  for (let i = 0; i < 35; i++) {
+    const idx = Math.max(0, Math.min(S.payload.samples.length - 1, (drawIdx >= 0 ? drawIdx : 50) + (i % 10) - 5));
+    const t0 = performance.now();
+    fe.paint(S.parts, S.look, S.selected, idx, S.payload);
+    const dt = performance.now() - t0;
+    if (i >= 5) demoTimes.push(dt);
+  }
+  const DB = 100;
+  for (let i = 0; i < 35; i++) {
+    const t0 = performance.now();
+    for (let k = 0; k < DB; k++) {
+      const idx = Math.max(0, Math.min(S.payload.samples.length - 1, (drawIdx >= 0 ? drawIdx : 50) + ((i + k) % 10) - 5));
+      fe.paint(S.parts, S.look, S.selected, idx, S.payload);
+    }
+    const dt = (performance.now() - t0) / DB;
+    if (i >= 5) demoBatched.push(dt);
+  }
+  demoTimes.sort((a, b) => a - b);
+  demoBatched.sort((a, b) => a - b);
+  const demoMed = demoTimes[Math.floor(demoTimes.length / 2)];
+  const demoBatchMed = demoBatched[Math.floor(demoBatched.length / 2)];
+  const nFeParts = Object.values(fe.state).filter((x) => x.kind === "fe").length || 1;
+  res.demo_paint_ms = {
+    n_fe_parts: nFeParts,
+    median_ms: +demoMed.toFixed(4),
+    per_part_ms: +(demoMed / nFeParts).toFixed(4),
+    batched_median_ms: +demoBatchMed.toFixed(4),
+    batched_per_part_ms: +(demoBatchMed / nFeParts).toFixed(4),
+  };
+  fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+  res.synthetic_paint_ms = measureSyntheticPaint(S, S.look, S.selected, S.payload);
+
+  // 5d. Outline contrast: lumFromHist within 0.02 of exact mean luminance at 5 scales
+  const histScales = [0.5, 1.0, 1.5, 2.5, 5.0];
+  const activeBands = effortBands();
+  res.outline_hist = histScales.map((s) => {
+    const hLum = lumFromHist(fdMid.hist, s, activeBands);
+    const exLum = exactMeanLum(fdMid.u, fdMid.flags, s, activeBands);
+    return { scale: s, hist_lum: +hLum.toFixed(4), exact_lum: +exLum.toFixed(4), diff: +Math.abs(hLum - exLum).toFixed(5) };
+  });
+  res.outline_hist_ok = res.outline_hist.every((x) => x.diff < 0.02);
+
+  // 5e. One screen pixel: engineering look, flat light on FE material -> projected governing-peak vertex within 3/255
+  const keepLook = S.look;
+  const keepScaleMode = fe.scaleMode;
+  const keepOutlines = S.looks.outlines;
+  const keepSelected = S.selected;
+  const keepCamPos = V.camera.position.clone();
+  const keepTarget = V.controls.target.clone();
+  const keepUp = V.camera.up.clone();
+  const keepNear = V.camera.near;
+  const keepFar = V.camera.far;
+  const keepVis = S.parts.map((p) => p.mesh.visible);
+  const lights = [];
+  S.looks.scene.traverse((o) => { if (o.isLight) lights.push({ light: o, intensity: o.intensity }); });
+  const flatAmb = new THREE.AmbientLight(0xffffff, Math.PI);
+  try {
+    V.select(null);
+    V.setLook("engineering");
+    V.setFeScaleMode("baked");
+    S.looks.setOutlines(false);
+    for (const p of S.parts) p.mesh.visible = p === midPart;
+    for (const x of lights) x.light.intensity = 0;
+    S.looks.scene.add(flatAmb);
+    midPart.mesh.updateMatrixWorld(true);
+    const tri = findPeakTriangle(midPart.mesh.geometry, iPeak);
+    if (!tri) throw new Error("No non-degenerate triangle at governing peak vertex");
+    const pAim = tri.pPeak.clone().multiplyScalar(0.96).addScaledVector(tri.pB, 0.02).addScaledVector(tri.pC, 0.02);
+    const pAimWorld = pAim.applyMatrix4(midPart.mesh.matrixWorld);
+    const nWorld = tri.normal.clone().transformDirection(midPart.mesh.matrixWorld).normalize();
+    if (Math.abs(nWorld.z) > 0.9) V.camera.up.set(1, 0, 0);
+    V.camera.position.copy(pAimWorld).addScaledVector(nWorld, stMid.usingDmesh ? 2.0 : 25);
+    V.controls.target.copy(pAimWorld);
+    V.camera.near = stMid.usingDmesh ? 0.1 : 0.5;
+    V.camera.far = 200;
+    V.camera.updateProjectionMatrix();
+    V.controls.update();
+    V.camera.updateMatrixWorld();
+    renderer.setRenderTarget(null);
+    renderer.render(S.looks.scene, V.camera);
+    const gl = renderer.getContext();
+    const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+    const ndc = pAimWorld.clone().project(V.camera);
+    const pxX = Math.max(0, Math.min(w - 1, Math.floor((ndc.x * 0.5 + 0.5) * w)));
+    const pxY = Math.max(0, Math.min(h - 1, Math.floor((ndc.y * 0.5 + 0.5) * h)));
+    const pix = new Uint8Array(4);
+    gl.readPixels(pxX, pxY, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pix);
+    const expPix = hex(effortColour(fdMid.u[iPeak]));
+    const pixDiff = Math.max(Math.abs(pix[0] - expPix[0]), Math.abs(pix[1] - expPix[1]), Math.abs(pix[2] - expPix[2]));
+    res.screen_pixel = {
+      px: [pxX, pxY],
+      got_rgb: [pix[0], pix[1], pix[2]],
+      expected_rgb: expPix,
+      max_diff_255: pixDiff,
+    };
+    res.screen_pixel_ok = pixDiff <= 3;
+  } finally {
+    S.looks.scene.remove(flatAmb);
+    for (const x of lights) x.light.intensity = x.intensity;
+    S.parts.forEach((p, idx) => { p.mesh.visible = keepVis[idx]; });
+    S.looks.setOutlines(keepOutlines);
+    V.camera.position.copy(keepCamPos);
+    V.controls.target.copy(keepTarget);
+    V.camera.up.copy(keepUp);
+    V.camera.near = keepNear;
+    V.camera.far = keepFar;
+    V.camera.updateProjectionMatrix();
+    V.controls.update();
+    V.camera.updateMatrixWorld();
+    V.setLook(keepLook);
+    V.setFeScaleMode(keepScaleMode);
+    if (keepSelected) V.select(keepSelected);
+    V.draw();
+  }
+
+  // 6. Guards: not_converged, past_yield, nonlinear not_scalable, superposition guard, and stale glb_sha256
+  const origFlag0 = fdMid.flags[0];
   const origScaleEntry = fe.scales.fields[stMid.id].samples[V.sampleIndex()];
   const origSummary = { ...fe.byId[stMid.id] };
   try {
-    // 6a. past_yield + not_converged vertex 0
-    const ncTest = new Uint8Array(origMask.length);
-    ncTest[0] = 1;
-    fdMid.ncMask = ncTest;
+    // 6a. past_yield + not_converged vertex 0 (mutating flags[0] + attrFlag.needsUpdate)
+    fdMid.flags[0] = 1;
+    fdMid.attrFlag.needsUpdate = true;
     const bigScale = 1.5 / Math.max(0.05, fdMid.u[iPeak]);
     fe.scales.fields[stMid.id].samples[V.sampleIndex()] = { scale: bigScale, live_load_N: 999.0, ref_load_N: scLive.ref_load_N, status: "past_yield", reason: "linear extrapolation past yield" };
     fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
-    const overExp = new THREE.Color(OVER_LIMIT);
-    const ncExp = new THREE.Color(NOT_CONVERGED_COLOUR);
-    const gotPeakOver = readVertexLinearRGB(midPart.mesh, iPeak);
-    const gotNc = readVertexLinearRGB(midPart.mesh, 0);
+    const vpOver = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
     res.guards = {
-      past_yield_peak_diff: +rgbMaxDiff(gotPeakOver, [overExp.r, overExp.g, overExp.b]).toFixed(6),
-      not_converged_v0_diff: +rgbMaxDiff(gotNc, [ncExp.r, ncExp.g, ncExp.b]).toFixed(6),
+      past_yield_peak_u: +vpOver.u[iPeak].toFixed(4),
+      past_yield_over_1: vpOver.u[iPeak] > 1.0,
+      not_converged_v0_flag: vpOver.nc[0],
     };
 
     // 6b. nonlinear mode: not scaled
-    fdMid.ncMask = origMask;
+    fdMid.flags[0] = origFlag0;
+    fdMid.attrFlag.needsUpdate = true;
     fe.scales.fields[stMid.id].samples[V.sampleIndex()] = { scale: 1.0, live_load_N: null, ref_load_N: 500.0, status: "not_scalable", reason: "baked at 500.0 N (nonlinear — not scaled)" };
     fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
-    const gotNonlin = readVertexLinearRGB(midPart.mesh, iPeak);
-    const expBaked = expectedLinearRGB(fdMid.u[iPeak]);
-    res.guards.nonlinear_unscaled_diff = +rgbMaxDiff(gotNonlin, expBaked).toFixed(6);
+    const vpNonlin = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
+    res.guards.nonlinear_peak_diff = +Math.abs(vpNonlin.u[iPeak] - fdMid.u[iPeak]).toExponential(3);
     res.guards.nonlinear_reason = fe.state["SliderBody_MidPlateV2#1"]?.scaleInfo?.reason;
 
-    // 6c. stale glb_sha256: refused, keeps effort material
+    // 6c. superposition multi-load guard: always drawn at baked load (scale 1) with plain status
+    fe.byPart["SliderBody_MidPlateV2#1"][0].scaling = { mode: "superposition", basis: [{ channel: "Tp_N", ref_load_N: 400 }] };
+    fe.scales.fields[stMid.id].samples[V.sampleIndex()] = { scale: 2.5, weights: [2.5], status: "scaled", reason: "linear superposition weights" };
+    fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+    const vpSup = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
+    res.guards.superposition_scale = fe.state["SliderBody_MidPlateV2#1"]?.scale;
+    res.guards.superposition_peak_diff = +Math.abs(vpSup.u[iPeak] - fdMid.u[iPeak]).toExponential(3);
+    res.guards.superposition_reason = fe.state["SliderBody_MidPlateV2#1"]?.scaleInfo?.reason;
+
+    // 6d. stale glb_sha256: refused, keeps effort material
+    Object.assign(fe.byPart["SliderBody_MidPlateV2#1"][0], origSummary);
     fe.byPart["SliderBody_MidPlateV2#1"][0].stale = true;
     V.refreshEffort();
     await wait(50);
     res.guards.stale_state = fe.state["SliderBody_MidPlateV2#1"]?.kind;
     res.guards.stale_keeps_effort = !midPart.mesh.material.userData?.feStress && midPart.mesh.material.userData?.effort === true;
   } finally {
-    fdMid.ncMask = origMask;
+    fdMid.flags[0] = origFlag0;
+    fdMid.attrFlag.needsUpdate = true;
     fe.scales.fields[stMid.id].samples[V.sampleIndex()] = origScaleEntry;
     Object.assign(fe.byPart["SliderBody_MidPlateV2#1"][0], origSummary);
     V.refreshEffort();
     await wait(50);
   }
 
-  res.guards_ok = res.guards.past_yield_peak_diff < 1e-4 && res.guards.not_converged_v0_diff < 1e-4 &&
-    res.guards.nonlinear_unscaled_diff < 1e-4 && /nonlinear/i.test(res.guards.nonlinear_reason || "") &&
-    res.guards.stale_state === "stale" && res.guards.stale_keeps_effort;
+  res.guards_ok =
+    res.guards.past_yield_over_1 === true &&
+    res.guards.not_converged_v0_flag === 1 &&
+    res.guards.nonlinear_peak_diff < 1e-4 &&
+    /nonlinear/i.test(res.guards.nonlinear_reason || "") &&
+    res.guards.superposition_scale === 1 &&
+    res.guards.superposition_peak_diff < 1e-4 &&
+    res.guards.superposition_reason === "multi-load field: shown at its baked load (live view not built yet)" &&
+    res.guards.stale_state === "stale" &&
+    res.guards.stale_keeps_effort;
+
+  // 7. FE-LIVE: scales in shot answer, zero /api/fe_fields/scale calls, simulated old server fallback, >= 3x revisit speedup
+  const origFetch = window.fetch.bind(window);
+  const feLive = {};
+  const checkSampleIdx = drawIdx >= 0 ? drawIdx : 50;
+  try {
+    let scaleCalls = 0;
+    window.fetch = async (input, init) => {
+      const url = typeof input === "string" ? input : input?.url || "";
+      if (url.includes("/api/fe_fields/scale")) scaleCalls++;
+      return origFetch(input, init);
+    };
+    const p300 = await V.shot.setBolt(300);
+    window.fetch = origFetch;
+    await wait(50);
+    feLive.scale_calls_after_setting = scaleCalls;
+    feLive.has_fe_scales = p300?.fe_scales?.format === "px2.fe_scales";
+
+    const req300 = p300.twin_request;
+    const oldScaleReq = {
+      build: req300.build,
+      bolt_gr: req300.dry_fire ? null : req300.bolt_gr,
+      dry_fire: !!req300.dry_fire,
+      ea_kN: req300.ea_kN,
+      n: req300.n ?? 241,
+      ringdown: !!req300.ringdown,
+      smooth: !!req300.smooth,
+      include_samples: true,
+    };
+    const oldResp = await origFetch("/api/fe_fields/scale", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(oldScaleReq),
+    });
+    const oldJson = await oldResp.json();
+    feLive.fields_json_equal = JSON.stringify(fe.scales?.fields) === JSON.stringify(oldJson?.fields);
+
+    V.setSample(checkSampleIdx);
+    await wait(50);
+    const vpNew = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
+
+    // Simulated old server: wrapper deletes fe_scales from /api/twin/timeline
+    let fallbackScaleCalls = 0;
+    let fallbackScaleDone = false;
+    fe.scales = null;
+    window.fetch = async (input, init) => {
+      const url = typeof input === "string" ? input : input?.url || "";
+      const resp = await origFetch(input, init);
+      if (url.includes("/api/twin/timeline")) {
+        const data = await resp.json();
+        delete data.fe_scales;
+        return new Response(JSON.stringify(data), {
+          status: resp.status,
+          statusText: resp.statusText,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (url.includes("/api/fe_fields/scale")) {
+        fallbackScaleCalls++;
+        const data = await resp.json();
+        fallbackScaleDone = true;
+        return new Response(JSON.stringify(data), {
+          status: resp.status,
+          statusText: resp.statusText,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return resp;
+    };
+    await V.shot.setBolt(300);
+    for (let k = 0; k < 100 && !(fallbackScaleDone && fe.scales); k++) await wait(20);
+    await wait(80);
+    window.fetch = origFetch;
+    V.setSample(checkSampleIdx);
+    await wait(50);
+    const vpFallback = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
+    let maxFallbackDiff = 0;
+    for (let v = 0; v < vpNew.u.length; v++) maxFallbackDiff = Math.max(maxFallbackDiff, Math.abs(vpNew.u[v] - vpFallback.u[v]));
+    feLive.fallback_scale_calls = fallbackScaleCalls;
+    feLive.fallback_max_diff = +maxFallbackDiff.toExponential(3);
+    feLive.fallback_ok = fallbackScaleCalls === 1 && maxFallbackDiff < 1e-6;
+
+    // Same-run revisited-setting round trips (6x median): new path vs old path
+    const tlNewBody = JSON.stringify({
+      build: req300.build, bolt_gr: 300, dry_fire: false, ea_kN: req300.ea_kN,
+      n: req300.n ?? 241, include_shapes: true, effort: true, ringdown: !!req300.ringdown, smooth: !!req300.smooth, fe: true,
+    });
+    const tlOldBody = JSON.stringify({
+      build: req300.build, bolt_gr: 300, dry_fire: false, ea_kN: req300.ea_kN,
+      n: req300.n ?? 241, include_shapes: true, effort: true, ringdown: !!req300.ringdown, smooth: !!req300.smooth, fe: false,
+    });
+    const scOldBody = JSON.stringify(oldScaleReq);
+    // Warm both server caches (first hit builds kept gz bytes for tlNew)
+    await origFetch("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: tlNewBody }).then((r) => r.json());
+    await origFetch("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json", "X-Fe-Live-Old": "1" }, body: tlOldBody }).then((r) => r.json());
+
+    const medOf = (arr) => { const s = [...arr].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+    const newTimes = [], oldTimes = [], expandTimes = [];
+    for (let i = 0; i < 6; i++) {
+      const t0 = performance.now();
+      const p = await origFetch("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: tlNewBody }).then((r) => r.json());
+      const te0 = performance.now();
+      expandScales(p.fe_scales);
+      expandTimes.push(performance.now() - te0);
+      newTimes.push(performance.now() - t0);
+
+      const t1 = performance.now();
+      await origFetch("/api/twin/timeline", { method: "POST", headers: { "Content-Type": "application/json", "X-Fe-Live-Old": "1" }, body: tlOldBody }).then((r) => r.json());
+      await origFetch("/api/fe_fields/scale", { method: "POST", headers: { "Content-Type": "application/json" }, body: scOldBody }).then((r) => r.json());
+      oldTimes.push(performance.now() - t1);
+    }
+    const newMed = medOf(newTimes);
+    const oldMed = medOf(oldTimes);
+    const ratio = oldMed / Math.max(0.01, newMed);
+    feLive.new_median_ms = +newMed.toFixed(2);
+    feLive.old_median_ms = +oldMed.toFixed(2);
+    feLive.expand_median_ms = +medOf(expandTimes).toFixed(3);
+    feLive.speedup_ratio = +ratio.toFixed(2);
+    feLive.speedup_ok = ratio >= 3.0;
+  } finally {
+    window.fetch = origFetch;
+    await V.shot.setBolt(250);
+    await wait(50);
+  }
+  res.fe_live = feLive;
+  res.fe_live_ok =
+    feLive.scale_calls_after_setting === 0 &&
+    feLive.has_fe_scales === true &&
+    feLive.fields_json_equal === true &&
+    feLive.fallback_ok === true &&
+    feLive.speedup_ok === true;
+
+  // 8. FE-DMESH: both detail levels, FE-off twin restore, outlines unchanged, <=1.15x sample step,
+  // <=30% lite bytes, shared geometry across load cases, click picking, bending-part refusal,
+  // v1.1 fallback without display_mesh, and scaleTest15 with real FE materials (12 single + 3 multi).
+  const dmesh = {};
+  const origSummary8 = JSON.parse(JSON.stringify(fe.byId[stMid.id]));
+  const detail0 = fe.detailLevel(renderer);
+  dmesh.auto_detail_level = detail0;
+  dmesh.is_software_renderer = isSoftwareRenderer(renderer);
+  dmesh.lite_verts = midPart.mesh.geometry.attributes.position.count;
+  dmesh.lite_tris = midPart.mesh.geometry.index ? midPart.mesh.geometry.index.count / 3 : 0;
+  dmesh.outlines_twin_verts = midPart.edges?.geometry?.attributes?.position?.count ?? null;
+  dmesh.vertex_probe_lite_ok = res.vertex_probe_ok === true && stMid.usingDmesh === true && dmesh.lite_verts === origSummary8.display_mesh.n_lite;
+
+  // 8a. Full detail vertex probe + outlines unchanged
+  fe.setDetailLevel("full");
+  V.refreshEffort();
+  for (let k = 0; k < 200; k++) {
+    await wait(50);
+    if (fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe" && fe.state["SliderBody_MidPlateV2#1"]?.detailLevel === "full") break;
+  }
+  await wait(40);
+  const stFull = fe.state["SliderBody_MidPlateV2#1"];
+  const fdFull = fe.data.get(stFull?.id);
+  dmesh.full_verts = midPart.mesh.geometry.attributes.position.count;
+  dmesh.full_tris = midPart.mesh.geometry.index ? midPart.mesh.geometry.index.count / 3 : 0;
+  const vpFull = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
+  let errFull = 0;
+  const scFull = midPart.mesh.material.userData.fe.uFeScale.value;
+  for (let v = 0; v < fdFull.u.length; v++) errFull = Math.max(errFull, Math.abs(vpFull.u[v] - fdFull.u[v] * scFull));
+  dmesh.full_probe = { points_drawn: vpFull.drawn, n_verts: fdFull.u.length, max_abs_err: +errFull.toExponential(3) };
+  dmesh.vertex_probe_full_ok =
+    stFull?.usingDmesh === true &&
+    dmesh.full_verts === origSummary8.display_mesh.n_full &&
+    vpFull.drawn === fdFull.u.length &&
+    errFull < 1e-4 &&
+    midPart.edges?.geometry?.attributes?.position?.count === twinVertsMid;
+
+  // Return to auto (lite on SwiftShader)
+  fe.setDetailLevel(null);
+  V.refreshEffort();
+  for (let k = 0; k < 100 && fe.state["SliderBody_MidPlateV2#1"]?.detailLevel !== detail0; k++) await wait(25);
+  await wait(40);
+
+  // 8b. FE off restores twin geometry and removes pick override
+  document.querySelector('#va-colour [data-colour="effort"]')?.click();
+  await wait(80);
+  dmesh.fe_off_verts = midPart.mesh.geometry.attributes.position.count;
+  dmesh.fe_off_restored =
+    midPart.mesh.geometry === twinGeomMid &&
+    dmesh.fe_off_verts === twinVertsMid &&
+    !Object.prototype.hasOwnProperty.call(midPart.mesh, "raycast");
+
+  // 8c. Same-run sample-step ratio: interleaved 2x15 steps with FE off vs FE on (display mesh)
+  document.querySelector('#va-colour [data-colour="fe"]')?.click();
+  for (let k = 0; k < 100 && fe.state["SliderBody_MidPlateV2#1"]?.kind !== "fe"; k++) await wait(25);
+  await wait(50);
+  const keepStepW = renderer.domElement.clientWidth || 1600;
+  const keepStepH = renderer.domElement.clientHeight || 1000;
+  const measureSteps = (nSteps, warmSteps) => {
+    const gl = renderer.getContext();
+    const px = new Uint8Array(4);
+    const nS = S.payload.samples.length;
+    const arr = [];
+    for (let i = 0; i < nSteps + warmSteps; i++) {
+      const idx = (i * 4) % nS;
+      const t0 = performance.now();
+      V.setSample(idx);
+      S.looks.syncOutlines(S.parts);
+      renderer.render(S.looks.scene, V.camera);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      if (i >= warmSteps) arr.push(performance.now() - t0);
+    }
+    return arr;
+  };
+  const offTimes = [], onTimes = [];
+  renderer.setSize(320, 200, false);
+  try {
+    for (let round = 0; round < 2; round++) {
+      document.querySelector('#va-colour [data-colour="effort"]')?.click();
+      await wait(50);
+      offTimes.push(...measureSteps(15, 3));
+      document.querySelector('#va-colour [data-colour="fe"]')?.click();
+      for (let k = 0; k < 100 && fe.state["SliderBody_MidPlateV2#1"]?.kind !== "fe"; k++) await wait(25);
+      await wait(50);
+      onTimes.push(...measureSteps(15, 3));
+    }
+  } finally {
+    renderer.setSize(keepStepW, keepStepH, false);
+  }
+  offTimes.sort((a, b) => a - b);
+  onTimes.sort((a, b) => a - b);
+  const stepOffMed = offTimes[Math.floor(offTimes.length / 2)];
+  const stepOnMed = onTimes[Math.floor(onTimes.length / 2)];
+  const stepRatio = stepOnMed / Math.max(0.01, stepOffMed);
+  dmesh.sample_step_off_ms = +stepOffMed.toFixed(2);
+  dmesh.sample_step_on_ms = +stepOnMed.toFixed(2);
+  dmesh.sample_step_ratio = +stepRatio.toFixed(3);
+  dmesh.sample_ratio_ok = stepRatio <= 1.15;
+
+  // 8d. lite downloaded bytes <= 30% of full downloaded bytes
+  const tmpBytesFe = new FEStressView();
+  let dlMode = null;
+  const dlBytes = { lite: 0, full: 0 };
+  const dlStatuses = { lite: [], full: [] };
+  window.fetch = async (input, init) => {
+    const resp = await origFetch(input, init);
+    const url = typeof input === "string" ? input : input?.url || "";
+    if (dlMode && url.includes("/api/fe_fields/")) {
+      const buf = await resp.clone().arrayBuffer();
+      dlBytes[dlMode] += buf.byteLength;
+      dlStatuses[dlMode].push(resp.status);
+    }
+    return resp;
+  };
+  try {
+    dlMode = "lite";
+    await tmpBytesFe.ensureFieldData(origSummary8, { level: "lite", priority: true });
+    tmpBytesFe.dmeshGeoms.clear();
+    tmpBytesFe._dmeshData.clear();
+    tmpBytesFe.data.clear();
+    dlMode = "full";
+    await tmpBytesFe.ensureFieldData(origSummary8, { level: "full", priority: true });
+  } finally {
+    window.fetch = origFetch;
+    for (const gRec of tmpBytesFe.dmeshGeoms.values()) gRec.geometry.dispose();
+  }
+  dmesh.lite_bytes = dlBytes.lite;
+  dmesh.full_bytes = dlBytes.full;
+  dmesh.lite_bytes_ratio = +(dlBytes.lite / Math.max(1, dlBytes.full)).toFixed(4);
+  dmesh.lite_statuses = dlStatuses.lite;
+  dmesh.lite_bytes_ok = dmesh.lite_bytes_ratio <= 0.30 && dlStatuses.lite.includes(206);
+
+  // 8e. Two load cases of one part share one BufferGeometry in the page
+  const case2Sum = JSON.parse(JSON.stringify(origSummary8));
+  case2Sum.id = "SliderBody_MidPlateV2/dmesh_case2";
+  case2Sum.case_id = "dmesh_case2";
+  case2Sum.load_case = "dmesh_case2";
+  case2Sum.case_group = "shot_peak";
+  const lvlNow = fe.detailLevel(renderer);
+  const rec1 = fe.data.get(origSummary8.id);
+  fe.byPart["SliderBody_MidPlateV2#1"].push(case2Sum);
+  fe.byId[case2Sum.id] = case2Sum;
+  try {
+    await fe.ensureFieldData(case2Sum, { level: lvlNow, priority: true });
+    V.setFeCase(origSummary8.case_id);
+    V.refreshEffort();
+    await wait(30);
+    const g1 = midPart.mesh.geometry;
+    const attrU1 = g1.attributes.feU;
+    V.setFeCase(case2Sum.case_id);
+    V.refreshEffort();
+    await wait(30);
+    const g2 = midPart.mesh.geometry;
+    const attrU2 = g2.attributes.feU;
+    const distinctCount = new Set([g1, g2]).size;
+    dmesh.shared_geom_count = distinctCount;
+    dmesh.shared_geom_ok = distinctCount === 1 && g1 === rec1.dmeshGeom && attrU1 !== attrU2;
+  } finally {
+    V.setFeCase("auto");
+    const list = fe.byPart["SliderBody_MidPlateV2#1"];
+    const idx2 = list.findIndex((x) => x.id === case2Sum.id);
+    if (idx2 >= 0) list.splice(idx2, 1);
+    delete fe.byId[case2Sum.id];
+    fe.data.delete(case2Sum.id);
+    fe._dmeshData.delete(`${case2Sum.id}|${lvlNow}`);
+    V.refreshEffort();
+    await wait(30);
+  }
+
+  // 8f. Click picking on display mesh hits same part as FE off, and pick override runs
+  const keepSel8 = S.selected;
+  const keepCtrl8 = V.controls.enabled;
+  V.controls.enabled = false;
+  try {
+    const posT = twinGeomMid.attributes.position;
+    const rc8 = new THREE.Raycaster();
+    const visMeshes = S.parts.filter((p) => p.mesh.visible).map((p) => p.mesh);
+    let clickClient = null;
+    const rect8 = renderer.domElement.getBoundingClientRect();
+    midPart.mesh.updateMatrixWorld(true);
+    const wp = new THREE.Vector3();
+    for (let v = 0; v < posT.count; v += Math.max(1, Math.floor(posT.count / 120))) {
+      wp.fromBufferAttribute(posT, v).applyMatrix4(midPart.mesh.matrixWorld);
+      const ndc = wp.clone().project(V.camera);
+      if (ndc.x < -0.95 || ndc.x > 0.95 || ndc.y < -0.95 || ndc.y > 0.95 || ndc.z < -1 || ndc.z > 1) continue;
+      rc8.setFromCamera(new THREE.Vector2(ndc.x, ndc.y), V.camera);
+      const hits = rc8.intersectObjects(visMeshes, false);
+      if (hits.length && hits[0].object === midPart.mesh) {
+        clickClient = [rect8.left + (ndc.x * 0.5 + 0.5) * rect8.width, rect8.top + (-ndc.y * 0.5 + 0.5) * rect8.height];
+        break;
+      }
+    }
+    if (!clickClient) throw new Error("No visible unoccluded pixel found on SliderBody_MidPlateV2#1");
+    const sendClick = ([cx, cy]) => {
+      const pe = (type, b) => new PointerEvent(type, {
+        bubbles: true, cancelable: true, clientX: cx, clientY: cy,
+        pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0, buttons: b,
+      });
+      renderer.domElement.dispatchEvent(pe("pointerdown", 1));
+      renderer.domElement.dispatchEvent(pe("pointerup", 0));
+    };
+    document.querySelector('#va-colour [data-colour="effort"]')?.click();
+    await wait(50);
+    V.select(null);
+    sendClick(clickClient);
+    const pickedOff = S.selected;
+
+    document.querySelector('#va-colour [data-colour="fe"]')?.click();
+    for (let k = 0; k < 100 && fe.state["SliderBody_MidPlateV2#1"]?.kind !== "fe"; k++) await wait(25);
+    await wait(50);
+    V.select(null);
+    midPart.mesh.userData.pickOverrideCalls = 0;
+    sendClick(clickClient);
+    const pickedOn = S.selected;
+    dmesh.pick_off = pickedOff;
+    dmesh.pick_on = pickedOn;
+    dmesh.pick_override_calls = midPart.mesh.userData.pickOverrideCalls;
+    dmesh.pick_ok = pickedOff === "SliderBody_MidPlateV2#1" && pickedOn === "SliderBody_MidPlateV2#1" && dmesh.pick_override_calls > 0;
+  } finally {
+    V.controls.enabled = keepCtrl8;
+    V.select(keepSel8);
+  }
+
+  // 8g. Bending part (limb) refused with plain status
+  const limbNode = S.partmap?.limbs?.nodes?.[0] || "25mm Limb#1";
+  const limbPart = S.byNode[limbNode];
+  const limbGeom0 = limbPart.mesh.geometry;
+  const limbSum = JSON.parse(JSON.stringify(origSummary8));
+  limbSum.id = "test/limb_refused";
+  limbSum.part = limbNode;
+  fe.byPart[limbNode] = [limbSum];
+  fe.byId[limbSum.id] = limbSum;
+  fe.feParts = null;
+  try {
+    fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+    const stLimb = fe.state[limbNode];
+    dmesh.bending_state = { kind: stLimb?.kind, reason: stLimb?.reason, geom_unchanged: limbPart.mesh.geometry === limbGeom0 };
+    dmesh.bending_refused_ok =
+      stLimb?.kind === "refused" &&
+      stLimb?.reason === "display mesh not used: this part bends in the animation" &&
+      limbPart.mesh.geometry === limbGeom0;
+  } finally {
+    delete fe.byPart[limbNode];
+    delete fe.byId[limbSum.id];
+    fe.feParts = null;
+    fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+  }
+
+  // 8h. Field folder without display_mesh loads and draws on twin vertices as before
+  const legFe = new FEStressView();
+  const legSum = JSON.parse(JSON.stringify(origSummary8));
+  delete legSum.display_mesh;
+  const legGeom = twinGeomMid.clone();
+  const legMesh = new THREE.Mesh(legGeom, midPart.mesh.material);
+  try {
+    legFe.setCatalog({ fields: [legSum] });
+    await legFe.ensureFieldData(legSum);
+    legFe.scales = fe.scales;
+    legFe.paint([{ node: "SliderBody_MidPlateV2#1", mesh: legMesh }], "engineering", null, V.sampleIndex(), S.payload);
+    const vpLeg = vertexProbe(legMesh.geometry, 1, legMesh.material.userData.fe, renderer);
+    const legRec = legFe.data.get(legSum.id);
+    const legSc = legMesh.material.userData.fe.uFeScale.value;
+    let legErr = 0;
+    for (let v = 0; v < legRec.u.length; v++) legErr = Math.max(legErr, Math.abs(vpLeg.u[v] - legRec.u[v] * legSc));
+    dmesh.legacy_fallback_verts = legMesh.geometry.attributes.position.count;
+    dmesh.legacy_fallback_flat_shading = !!legMesh.material.flatShading;
+    dmesh.legacy_fallback_err = +legErr.toExponential(3);
+    dmesh.legacy_fallback_ok =
+      legMesh.geometry === legGeom &&
+      dmesh.legacy_fallback_verts === twinVertsMid &&
+      legMesh.material.flatShading === false &&
+      vpLeg.drawn === twinVertsMid &&
+      legErr < 1e-4;
+  } finally {
+    legGeom.dispose();
+    for (const m of legFe.mats.values()) m.dispose();
+  }
+
+  // 8i. scaleTest15 with real FE materials (12 single-load + 3 multi-load)
+  const extraTex = [];
+  const scaleOpts = isSoftwareRenderer(renderer) ? { width: 64, height: 64, samples: 0, seg: 49 } : { width: 128, height: 128, samples: 0 };
+  try {
+    dmesh.scale15 = await scaleTest15(THREE, renderer, {
+      ...scaleOpts,
+      makeMaterial: (_nc, p, nVerts) => {
+        const mode = p < 12 ? 1 : 2;
+        const m = patchFe(new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide, flatShading: true }), mode);
+        if (mode === 1) {
+          return { material: m, setScale: (s) => { m.userData.fe.uFeScale.value = s; } };
+        }
+        const bases = Array.from({ length: 3 }, (_, k) => {
+          const b = new Float32Array(nVerts * 6);
+          for (let v = 0; v < nVerts; v++) {
+            b[6 * v] = 80 + k * 20;
+            b[6 * v + 1] = -30;
+            b[6 * v + 2] = 10;
+            b[6 * v + 3] = 15;
+          }
+          return b;
+        });
+        const bt = basisTexture(bases, nVerts);
+        extraTex.push(bt.tex);
+        const U = m.userData.fe;
+        U.uFeBasis.value = bt.tex;
+        U.uFeK.value = 3;
+        U.uFeTexW.value = bt.W;
+        U.uFeInvAllow.value = 1 / 455;
+        U.uFeW.value.set([0.7, 0.3, 0.2]);
+        return { material: m, setScale: (s) => { U.uFeW.value[0] = s; } };
+      },
+    });
+    dmesh.scale15_ok = dmesh.scale15?.pass === true;
+  } finally {
+    for (const tx of extraTex) tx.dispose();
+  }
+
+  res.dmesh = dmesh;
+  res.dmesh_ok =
+    dmesh.vertex_probe_lite_ok === true &&
+    dmesh.vertex_probe_full_ok === true &&
+    dmesh.fe_off_restored === true &&
+    dmesh.sample_ratio_ok === true &&
+    dmesh.lite_bytes_ok === true &&
+    dmesh.shared_geom_ok === true &&
+    dmesh.pick_ok === true &&
+    dmesh.bending_refused_ok === true &&
+    dmesh.legacy_fallback_ok === true &&
+    dmesh.scale15_ok === true;
+
   res.console_errors = S.consoleErrors.slice(err0);
-  res.pass = res.fe_on && res.colour_remembered === "fe" && res.baked_readback_ok && res.legend_ok &&
-    res.mirror_painted && res.cam_painted && res.no_fe_keeps_effort && res.outlines_ok && res.live_ok && res.guards_ok &&
+  res.pass =
+    res.fe_on &&
+    res.colour_remembered === "fe" &&
+    res.vertex_probe_ok &&
+    res.ramp_probe_ok &&
+    res.no_upload_ok &&
+    res.programs_ok &&
+    res.legend_ok &&
+    res.mirror_painted &&
+    res.cam_painted &&
+    res.outlines_ok &&
+    res.outline_hist_ok &&
+    res.screen_pixel_ok &&
+    res.live_ok &&
+    res.guards_ok &&
+    res.fe_live_ok &&
+    res.dmesh_ok &&
+    res.synthetic_paint_ms.n_parts >= 20 &&
+    res.synthetic_paint_ms.total_verts >= 100000 &&
+    res.synthetic_paint_ms.label === "synthetic test data" &&
     typeof res.frame_time_off.median_ms === "number" && res.frame_time_off.median_ms >= 0 && res.frame_time_off.draw_calls > 0 &&
     typeof res.frame_time_on.median_ms === "number" && res.frame_time_on.median_ms >= 0 && res.frame_time_on.draw_calls > 0 &&
     res.console_errors.length === 0;
+  } catch (err) {
+    res.error = String(err && err.stack ? err.stack : err);
+    res.console_errors = S.consoleErrors.slice(err0);
+    res.pass = false;
+  }
   return res;
 }

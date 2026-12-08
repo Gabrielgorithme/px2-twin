@@ -1,0 +1,121 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "LimbClamp_Lower#1",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 1438,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "be3d98dba380ad287fd3bdf93db12c7620a9ebc045e9c5e9b6ddf810ac447f54",
+ "load_case": "shot_peak_154gr_E40_c_assembly",
+ "case_group": "shot_peak",
+ "load_applied": "clamp_N 1985.0 N total (992.5 N per clamp) at brace 154 gr E40 (c), self-equilibrating 3-body assembly: 6X25 steel pin contact + bolted ExtLimbClamp (two M3 ties) + split-face contact (100 % load through pin)",
+ "allowable_MPa": 503.0,
+ "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "shot_peak_154gr_E40_c_assembly.vm.f16",
+  "u": "shot_peak_154gr_E40_c_assembly.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": false,
+ "scaling_note": "Nonlinear 3-body surface-to-surface contact (pin bores + split face): valid at 1985.0 N reference clamp load only.",
+ "scaling": {
+  "mode": "none",
+  "note": "Nonlinear 3-body surface-to-surface contact (pin bores + split face): valid at 1985.0 N reference clamp load only.",
+  "ref_load_N": 1985.0,
+  "channel": "clamp_N"
+ },
+ "not_converged": [
+  {
+   "where": "blind-end pin bore corner (z_loc = -9.1 mm)",
+   "at_B": [
+    -67.39,
+    83.0,
+    10.834
+   ],
+   "radius_mm": 1.8,
+   "values_MPa": [
+    628.46,
+    739.33,
+    818.27
+   ],
+   "note": "sharp 90 deg CAD corner (628.5 -> 739.3 -> 818.3 MPa from h 0.25 -> 0.14 -> 0.09 mm): singular, masked #ff00ff and excluded from finite margins",
+   "vertices": [
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    775,
+    776,
+    777,
+    778,
+    779,
+    780,
+    1089
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 184.61,
+  "fe_at_B": [
+   -69.386,
+   83.265,
+   8.723
+  ],
+  "twin_vm_MPa": 184.57,
+  "twin_u": 0.3669,
+  "twin_at_B": [
+   -69.385,
+   83.275,
+   8.719
+  ],
+  "sampling": "surface_point",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
+  "nearest_vertex_vm_MPa": 27.39,
+  "nearest_vertex_dist_mm": 2.769
+ },
+ "part_max": {
+  "vm_MPa": 332.79,
+  "at_B": [
+   -62.253,
+   83.903,
+   18.717
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-BOW LimbClamp 3-body assembly contact FE (docs/fe/crosscheck/fe_bow.py, febow_clamp_assembly_e40; rigid baseline 4332e028aa28a700)",
+ "fe_case": "febow_clamp_assembly_e40",
+ "fe_key": "7d844d7b306c3121",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 2.769,
+  "peak_gap_mm": 0.01,
+  "peak_surface_dist_mm": 0.0103,
+  "element_size_at_peak_mm": 0.24,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -0.02,
+  "peak_value_within_5pct": true,
+  "n_matching_points": 74,
+  "n_surface_points": 1412,
+  "max_rel_diff_pct": 0.01,
+  "p95_rel_diff_pct": 0.01,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.105
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 332.79,
+  "at_B": [
+   -62.253,
+   83.903,
+   18.717
+  ],
+  "n_masked_vertices": 13
+ }
+}

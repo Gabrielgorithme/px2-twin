@@ -1,0 +1,103 @@
+{
+ "step1": {
+  "y_range_mm": [
+   6.2,
+   6.4
+  ],
+  "cut_depth_from_inner_mm": 2.9,
+  "web_left_mm": 1.1,
+  "mat_area_mm2": 12.7697,
+  "dist_to_B_248_110_mm": 0.0,
+  "miss_req620_mm2": 0.0,
+  "min_3d_dist_y620_mm": 0.3046,
+  "geometry": {
+   "p_top_rear": [
+    -12.7299,
+    23.6
+   ],
+   "p_l6_a5": [
+    -10.9543,
+    22.7531
+   ],
+   "p_a5_low": [
+    0.3796,
+    13.1844
+   ],
+   "p_line_bowl": [
+    1.8006,
+    11.1666
+   ],
+   "bowl_centre": [
+    2.7,
+    11.8
+   ],
+   "bowl_r": 1.1,
+   "p_bowl_exit": [
+    3.7713,
+    12.0498
+   ],
+   "p_air_mid": [
+    3.2,
+    14.5
+   ],
+   "p_air_top": [
+    -6.0,
+    23.6
+   ],
+   "arc5_r": 29.28,
+   "top_deg_from_x": 154.5
+  }
+ },
+ "step2": {
+  "y_range_mm": [
+   6.4,
+   6.7
+  ],
+  "cut_depth_from_inner_mm": 3.2,
+  "web_left_mm": 0.8,
+  "mat_area_mm2": 3.6189,
+  "min_z_in_material_mm": 11.6865,
+  "miss_req640_mm2": 0.0,
+  "undercut_outside_step1_mm2": 0.0,
+  "min_3d_dist_y640_mm": 0.307,
+  "geometry": {
+   "p_top_rear": [
+    -11.4227,
+    23.6
+   ],
+   "p_l6_a5": [
+    -9.5788,
+    22.6196
+   ],
+   "p_a5_low": [
+    0.7379,
+    13.5439
+   ],
+   "p_line_bowl": [
+    1.9425,
+    11.844
+   ],
+   "bowl_centre": [
+    2.84,
+    12.48
+   ],
+   "bowl_r": 1.1,
+   "p_bowl_exit": [
+    3.8585,
+    12.8955
+   ],
+   "p_air_mid": [
+    3.0,
+    15.0
+   ],
+   "p_air_top": [
+    -6.0,
+    23.6
+   ],
+   "arc5_r": 29.78,
+   "top_deg_from_x": 152.0
+  }
+ },
+ "min_3d_dist_y670_mm": 0.3205,
+ "estimated_volume_removed_mm3": 3.64
+}

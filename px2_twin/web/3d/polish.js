@@ -182,8 +182,10 @@ export function stageLights(scene, renderer, { shadows = true, small = false } =
   const rim = new THREE.DirectionalLight(0xffffff, 0.9);
   for (const l of [hemi, key, fill, rim]) scene.add(l);
   for (const l of [key, fill, rim]) scene.add(l.target);
+  renderer.shadowMap.autoUpdate = false;
   if (shadows) {
     renderer.shadowMap.enabled = true;
+    renderer.shadowMap.needsUpdate = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     key.castShadow = true;
     key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
@@ -216,6 +218,7 @@ export function stageLights(scene, renderer, { shadows = true, small = false } =
       sc.updateProjectionMatrix();
       ground.scale.set(s.x * 2.6, s.y * 4.5 + 200, 1);
       ground.position.set(c.x, c.y, groundZ - 0.5);
+      renderer.shadowMap.needsUpdate = true;
     },
     // the look sets the shadow strength (light background: lighter shadow)
     setLook(look) {

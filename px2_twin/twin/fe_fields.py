@@ -8,8 +8,10 @@ stale GLB hashes.
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
+import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -19,7 +21,7 @@ from px2_twin.twin.effort_timeline import point_loads, sample_loads
 
 FE_FIELDS_DIR = DATA_DIR / "fe_fields"
 MESHES_DIR = WEB_DIR / "3d" / "meshes"
-ALLOWED_SUFFIXES = {".json", ".f16"}
+ALLOWED_SUFFIXES = {".json", ".f16", ".f32", ".u16", ".u32"}
 
 
 @lru_cache(maxsize=8)
@@ -61,6 +63,15 @@ def resolve_fe_field_path(rel_path: str, base_dir: Path | None = None) -> Path:
     if not target.is_file():
         raise FileNotFoundError(f"FE field file not found: {rel_path}")
     return target
+
+
+def _url_with_k(part_dir: Path, filename: str) -> str:
+    url = f"/api/fe_fields/{part_dir.name}/{filename}"
+    try:
+        st = (part_dir / filename).stat()
+    except OSError:
+        return url
+    return f"{url}?k={st.st_size:x}-{st.st_mtime_ns:x}"
 
 
 def discover_fe_fields(
@@ -120,11 +131,59 @@ def discover_fe_fields(
                     "fe_key": meta.get("fe_key"),
                     "label": meta.get("label", "simulated"),
                     "urls": {
-                        "meta": f"/api/fe_fields/{part_dir.name}/{jp.name}",
-                        "vm": f"/api/fe_fields/{part_dir.name}/{vm_file}",
-                        "u": f"/api/fe_fields/{part_dir.name}/{u_file}",
+                        "meta": _url_with_k(part_dir, jp.name),
+                        "vm": _url_with_k(part_dir, vm_file),
+                        "u": _url_with_k(part_dir, u_file),
                     },
                 }
+                dm_rel = meta.get("display_mesh")
+                dmesh_u_file = files.get("dmesh_u")
+                if dm_rel and dmesh_u_file and (part_dir / dm_rel).is_file() and (part_dir / dmesh_u_file).is_file():
+                    try:
+                        dm_meta = json.loads((part_dir / dm_rel).read_text(encoding="utf-8"))
+                    except (ValueError, OSError):
+                        dm_meta = None
+                    if isinstance(dm_meta, dict) and dm_meta.get("format") == "px2.fe_dmesh":
+                        dm_files = dm_meta.get("files") or {}
+                        dm_pos = dm_files.get("pos")
+                        dm_lite = dm_files.get("lite")
+                        dm_full = dm_files.get("full")
+                        dm_stale = bool(active_sha and dm_meta.get("glb_sha256") and dm_meta.get("glb_sha256") != active_sha)
+                        if (not stale and not dm_stale and dm_pos and dm_lite and dm_full
+                                and (part_dir / dm_pos).is_file()
+                                and (part_dir / dm_lite).is_file()
+                                and (part_dir / dm_full).is_file()):
+                            dm_urls: dict[str, Any] = {
+                                "meta": _url_with_k(part_dir, dm_rel),
+                                "pos": _url_with_k(part_dir, dm_pos),
+                                "lite": _url_with_k(part_dir, dm_lite),
+                                "full": _url_with_k(part_dir, dm_full),
+                                "u": _url_with_k(part_dir, dmesh_u_file),
+                            }
+                            dmesh_vm_file = files.get("dmesh_vm")
+                            if dmesh_vm_file and (part_dir / dmesh_vm_file).is_file():
+                                dm_urls["vm"] = _url_with_k(part_dir, dmesh_vm_file)
+                            sc_meta = meta.get("scaling") or {}
+                            if sc_meta.get("mode") == "superposition":
+                                basis_urls = [
+                                    _url_with_k(part_dir, b["dmesh_tensor_f16"])
+                                    for b in (sc_meta.get("basis") or [])
+                                    if isinstance(b, dict) and b.get("dmesh_tensor_f16")
+                                    and (part_dir / b["dmesh_tensor_f16"]).is_file()
+                                ]
+                                if basis_urls:
+                                    dm_urls["basis"] = basis_urls
+                            summary["display_mesh"] = {
+                                "key": dm_meta["key"],
+                                "n_lite": dm_meta["n_lite"],
+                                "n_full": dm_meta["n_full"],
+                                "n_tri_lite": dm_meta["n_tri_lite"],
+                                "n_tri_full": dm_meta["n_tri_full"],
+                                "index_dtype_lite": dm_meta.get("index_dtype_lite", "u16"),
+                                "index_dtype_full": dm_meta.get("index_dtype_full", "u16"),
+                                "not_converged": meta.get("dmesh_not_converged") or [],
+                                "urls": dm_urls,
+                            }
                 fields.append(summary)
                 by_part.setdefault(meta["part"], []).append(summary)
 
@@ -322,3 +381,126 @@ def compute_fe_scales(
         "n_samples": len(samples),
         "fields": out_fields,
     }
+
+
+MISSING = "\u0000missing"
+_SIG_MEMO: tuple[float, tuple[str, str | None], str] | None = None
+
+
+def _same(a: Any, b: Any) -> bool:
+    return type(a) is type(b) and a == b  # 1 and 1.0 and True stay different: the JSON text must come back equal
+
+
+def transpose(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """rows -> {"n", "keys", "const", "cols", "dict"}; expand() gives the same rows back, key order included.
+
+    A key missing from a row is not the same as a key holding None, so missing is stored as the marker below (it
+    never occurs as a real value). A key whose value is the same in every row goes to "const"; other keys go to
+    "cols" (one list of n values). A column of strings is stored as indices into "dict"[key]."""
+    n = len(rows)
+    keys: list[str] = []
+    for r in rows:
+        for k in r:
+            if k not in keys:
+                keys.append(k)
+    const: dict[str, Any] = {}
+    cols: dict[str, list[Any]] = {}
+    dic: dict[str, list[str]] = {}
+    for k in keys:
+        col = [r.get(k, MISSING) for r in rows]
+        if all(_same(v, col[0]) for v in col):
+            const[k] = col[0]
+        elif all(isinstance(v, str) for v in col):
+            names: list[str] = []
+            index: dict[str, int] = {}
+            idx = []
+            for v in col:
+                if v not in index:
+                    index[v] = len(names)
+                    names.append(v)
+                idx.append(index[v])
+            dic[k] = names
+            cols[k] = idx
+        else:
+            cols[k] = col
+    return {"n": n, "keys": keys, "const": const, "cols": cols, "dict": dic}
+
+
+def expand(block: dict[str, Any]) -> list[dict[str, Any]]:
+    """The inverse of transpose()."""
+    out = []
+    for i in range(block["n"]):
+        row = {}
+        for k in block["keys"]:
+            if k in block["const"]:
+                v = block["const"][k]
+            else:
+                v = block["cols"][k][i]
+                if k in block["dict"]:
+                    v = block["dict"][k][v]
+            if v != MISSING:
+                row[k] = v
+        out.append(row)
+    return out
+
+
+def compact_scales(full: dict[str, Any]) -> dict[str, Any]:
+    """compute_fe_scales(payload, include_samples=True) -> the block that rides in the shot answer as "fe_scales".
+
+    Nothing is evaluated here: the numbers are the ones compute_fe_scales made, so a later change to
+    evaluate_field_scale (GPU-2's true multi-load peak) needs no change in this function or in the page."""
+    return {
+        "format": "px2.fe_scales", "version": "1.0",
+        "mesh_set": full["mesh_set"], "glb_sha256": full["glb_sha256"], "n_samples": full["n_samples"],
+        "fields": {fid: {"peak": e["peak"], "samples_t": transpose(e["samples"])} for fid, e in full["fields"].items()},
+    }
+
+
+def expand_scales(block: dict[str, Any]) -> dict[str, Any]:
+    """Back to the shape the page already reads: fields[id] = {"peak", "samples": [...]}."""
+    return {
+        "mesh_set": block["mesh_set"], "glb_sha256": block["glb_sha256"], "n_samples": block["n_samples"],
+        "fields": {fid: {"peak": e["peak"], "samples": expand(e["samples_t"])} for fid, e in block["fields"].items()},
+    }
+
+
+def clear_fields_signature_cache() -> None:
+    """Clear the one-second memo on fields_signature (for tests)."""
+    global _SIG_MEMO
+    _SIG_MEMO = None
+
+
+def fields_signature(base_dir: Path, glb_sha256: str | None) -> str:
+    """Changes when any field .json under base_dir is added, removed or rewritten, or the active mesh set changes.
+
+    Only file names, sizes and modification times are read (no file is opened): kept for 1 s in a module memo."""
+    global _SIG_MEMO
+    now = time.monotonic()
+    memo = _SIG_MEMO
+    key = (str(base_dir), glb_sha256)
+    if memo is not None and memo[1] == key and (now - memo[0]) < 1.0:
+        return memo[2]
+    h = hashlib.sha1(str(glb_sha256).encode())
+    base = Path(base_dir)
+    if base.is_dir():
+        for part_dir in sorted(base.iterdir()):
+            if not part_dir.is_dir() or part_dir.name.startswith(("_", ".")):
+                continue
+            for jp in sorted(part_dir.glob("*.json")):
+                if jp.name.startswith(("_", ".")):
+                    continue
+                st = jp.stat()
+                h.update(f"{part_dir.name}/{jp.name}|{st.st_size}|{st.st_mtime_ns};".encode())
+    val = h.hexdigest()[:16]
+    _SIG_MEMO = (now, key, val)
+    return val
+
+
+def gz_hit_body(body_without_cache: str, key: str) -> bytes:
+    """The bytes to keep in memory per (request key, effort, fe signature) and send as they are on every later hit.
+
+    `body_without_cache` is the answer JSON ending in "}" with the effort and fe_scales blocks already spliced in
+    and without the "cache" field. The "cache" field of a kept answer is by definition a memory hit."""
+    cache = {"status": "hit (memory)", "seconds": 0.0, "key": key}
+    text = body_without_cache[:-1] + ',"cache":' + json.dumps(cache) + "}"
+    return gzip.compress(text.encode("utf-8"), compresslevel=6)

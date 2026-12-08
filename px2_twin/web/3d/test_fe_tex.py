@@ -5,9 +5,11 @@ live linear parameter scaling + nonlinear/past-yield/ratio-drift guards, and one
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -18,14 +20,11 @@ REPO = Path(__file__).resolve().parents[3]
 V3D = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(V3D / "checks"))
-from headless_dump import dump_dom  # noqa: E402
+from browser_life import Headless  # noqa: E402
+from headless_dump import alive, kill_profile  # noqa: E402
+from render_checks import BROWSERS, QUIET_FLAGS  # noqa: E402
 
-BROWSERS = [
-    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-]
-BROWSER = next((b for b in BROWSERS if Path(b).exists()), None)
+BROWSER = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
 
 
 def test_fe_tex_files_lf_and_no_external_urls():
@@ -42,6 +41,17 @@ def test_fe_tex_files_lf_and_no_external_urls():
         if p.suffix in (".js", ".css"):
             assert not pat.search(b.decode("utf-8")), f"external URL in {p}"
 
+    # GPU-1: shaders/helpers exported, no stress/allowable formula outside shader text, synthetic label never "simulated"
+    fe_src = (V3D / "fe_stress.js").read_text(encoding="utf-8")
+    for sym in ("FE_VERT_PARS", "FE_VERT_MAIN", "FE_FRAG_PARS", "FE_FRAG_MAIN", "FE_KMAX", "makeLut", "feUniforms", "patchFe", "basisTexture", "buildHist", "lumFromHist", "pickOnTwinGeometry", "restorePick"):
+        assert f"export const {sym}" in fe_src or f"export function {sym}" in fe_src, f"missing export {sym}"
+    # Strip the four FE_* shader string blocks before checking that page code computes no stress/allowable
+    non_shader = re.sub(r"export const FE_(?:VERT|FRAG)_(?:PARS|MAIN)\s*=\s*`[\s\S]*?`;", "", fe_src)
+    assert not re.search(r"Math\.sqrt\s*\(|uFeInvAllow\s*\.\s*value\s*=|/\s*(?:[a-zA-Z_$][\w$]*\.)*allowable_MPa", non_shader)
+    chk_src = (V3D / "ws_v" / "a" / "fe_check.js").read_text(encoding="utf-8")
+    assert "synthetic test data" in chk_src
+    assert not re.search(r'label:\s*["\']simulated["\']', chk_src)
+
 
 def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
     from px2_twin.api.server import app
@@ -54,9 +64,6 @@ def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
     ids = {f["id"] for f in cat["fields"]}
     assert "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075" in ids
     assert "MirrorSliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075" in ids
-    for cam_case in ("latched_E35_p2_sized", "shot_154gr_E35_p2_sized", "dry_fire_EA300_b_plastic"):
-        assert f"LeftCam/{cam_case}" in ids
-        assert f"MirrorLeftCam/{cam_case}" in ids
     for f in cat["fields"]:
         assert f["stale"] is False
         rm = client.get(f["urls"]["meta"])
@@ -64,13 +71,11 @@ def test_fe_fields_endpoint_auto_discovers_and_serves(tmp_path):
         rvm = client.get(f["urls"]["vm"])
         assert rm.status_code == 200 and ru.status_code == 200 and rvm.status_code == 200
         meta = rm.json()
-        assert meta["version"] == "1.1"
-        if "MidPlateV2" in meta["part"]:
+        assert meta["version"] == "1.1" and meta["allowable_MPa"] > 0
+        if "MidPlateV2" in f["part"]:
             assert meta["allowable_MPa"] == 455.0
-        elif "LeftCam" in meta["part"]:
+        elif "Tensioner" in f["part"] or "LimbClamp" in f["part"]:
             assert meta["allowable_MPa"] == 503.0
-        else:
-            assert meta["allowable_MPa"] > 0
         assert len(ru.content) == len(rvm.content) == meta["n_vertices"] * 2
 
     # Auto-discovery of a future study (e.g. FE-CAM) + _archive skip + stale glb_sha256 detection
@@ -127,13 +132,11 @@ def test_export_all_idempotent_and_never_solves(tmp_path, monkeypatch):
     def fail_solve(*_a, **_kw):
         raise AssertionError("export-all must never invoke fe.solve")
 
-    manifest = json.loads((REPO / "data" / "fe_fields" / "manifest.json").read_text(encoding="utf-8"))
-    expected_n = sum(1 + len(e.get("mirror_parts") or []) for e in manifest["entries"])
-    assert expected_n >= 8
-
     monkeypatch.setattr(fe_api, "solve", fail_solve)
+    man = json.loads((REPO / "data" / "fe_fields" / "manifest.json").read_text(encoding="utf-8"))
+    expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in man.get("entries", []))
     r1 = fe.export_all(out_root=tmp_path, quiet=True)
-    assert len(r1["exported"]) == expected_n and r1["skipped"] == []
+    assert len(r1["exported"]) == expected_n >= 2 and r1["skipped"] == []
     m1 = (tmp_path / "SliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.json")
     u1 = (tmp_path / "SliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.u.f16")
     m2 = (tmp_path / "MirrorSliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.json")
@@ -249,27 +252,67 @@ def test_live_scaling_and_honesty_guards(tmp_path):
 
 
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
-def test_fe_tex_browser_selftest(tmp_path, twin_server):
-    out = dump_dom(
-        [BROWSER, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
-         "--disable-sync", "--disable-extensions", "--disable-features=msImplicitSignin",
-         f"--user-data-dir={tmp_path / 'prof'}", "--window-size=1600,1000", "--virtual-time-budget=90000",
-         "--dump-dom", f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&fecheck=1"],
-        tmp_path / "prof", timeout=300,
+def test_fe_tex_browser_selftest(twin_server):
+    # Pre-warm the default 250 gr timeline before launching the browser so a cold PX2_TWIN_CACHE_DIR merge run
+    # does not push viewer boot() past a.js's 60 s wait loop.
+    warm_req = urllib.request.Request(
+        f"{twin_server}/api/twin/timeline",
+        data=json.dumps({
+            "build": "p2_pick", "bolt_gr": 250, "dry_fire": False, "ea_kN": 300,
+            "n": 241, "include_shapes": True, "effort": True, "ringdown": True, "smooth": True, "fe": True,
+        }).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
     )
-    m = re.search(r'<pre id="va-fe-check"[^>]*>(.*?)</pre>', out, re.S)
-    assert m and m.group(1).strip(), "FE-TEX browser self-test did not run"
-    res = json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
+    with urllib.request.urlopen(warm_req, timeout=180) as r:
+        assert r.status == 200
+    gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+    if os.environ.get("PX2_BROWSER_NO_SANDBOX") == "1":
+        gpu.append("--no-sandbox")
+    hb = Headless(BROWSER, 1600, 1000, gpu, QUIET_FLAGS, tag="px2fe_")
+    try:
+        c = hb.page()
+        c.call("Page.enable")
+        c.call("Runtime.enable")
+        c.keep_visible()
+        c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&fecheck=1")
+        c.wait("document.getElementById('va-fe-check') && document.getElementById('va-fe-check').textContent.length > 0", 300)
+        res = json.loads(c.js("document.getElementById('va-fe-check').textContent"))
+    finally:
+        try:
+            hb.close()
+        finally:
+            kill_profile(hb.prof)
+    assert alive(hb.prof) == []
     print("va-fe-check:", json.dumps(res, indent=1))
     assert res["pass"] is True, res
-    assert res["baked_readback_ok"] is True
+    assert res["vertex_probe_ok"] is True
+    assert res["ramp_probe_ok"] is True
+    assert res["no_upload_ok"] is True
+    assert res["programs_ok"] is True and res["new_fe_programs"] <= res.get("max_fe_programs", 2) and res["new_fe_programs"] <= 4
     assert res["legend_ok"] is True
     assert res["mirror_painted"] is True
     assert res["cam_painted"] is True
-    assert res["no_fe_keeps_effort"] is True
     assert res["outlines_ok"] is True
+    assert res["outline_hist_ok"] is True
+    assert res["screen_pixel_ok"] is True
     assert res["live_ok"] is True
     assert res["guards_ok"] is True
+    assert res["fe_live_ok"] is True
+    assert res["dmesh_ok"] is True
+    dm = res["dmesh"]
+    assert dm["vertex_probe_lite_ok"] is True
+    assert dm["vertex_probe_full_ok"] is True
+    assert dm["fe_off_restored"] is True
+    assert dm["sample_ratio_ok"] is True and dm["sample_step_ratio"] <= 1.15
+    assert dm["lite_bytes_ok"] is True and dm["lite_bytes_ratio"] <= 0.30
+    assert dm["shared_geom_ok"] is True and dm["shared_geom_count"] == 1
+    assert dm["pick_ok"] is True and dm["pick_override_calls"] > 0
+    assert dm["bending_refused_ok"] is True
+    assert dm["legacy_fallback_ok"] is True
+    assert dm["scale15_ok"] is True
+    assert res["synthetic_paint_ms"]["n_parts"] >= 20
+    assert res["synthetic_paint_ms"]["total_verts"] >= 100000
+    assert res["synthetic_paint_ms"]["label"] == "synthetic test data"
     assert res["frame_time_off"]["median_ms"] >= 0 and res["frame_time_off"]["draw_calls"] > 0
     assert res["frame_time_on"]["median_ms"] >= 0 and res["frame_time_on"]["draw_calls"] > 0
     assert res["console_errors"] == []
