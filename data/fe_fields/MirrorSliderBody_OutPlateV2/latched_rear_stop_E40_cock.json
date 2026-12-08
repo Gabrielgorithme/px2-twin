@@ -102,11 +102,11 @@
    -12.37,
    6.947
   ],
-  "twin_vm_MPa": 117.5,
-  "twin_u": 0.4257,
+  "twin_vm_MPa": 119.09,
+  "twin_u": 0.4315,
   "twin_at_B": [
    -228.652,
-   -10.5,
+   -12.5,
    6.852
   ],
   "sampling": "vertex",
@@ -128,19 +128,21 @@
  "label": "simulated",
  "check": {
   "nearest_vertex_to_fe_peak_mm": 0.182,
-  "peak_gap_mm": 1.693,
+  "peak_gap_mm": 0.0,
   "peak_surface_dist_mm": 0.0,
   "element_size_at_peak_mm": 0.376,
-  "peak_within_one_element": false,
-  "peak_value_diff_pct": -1.34,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.0,
   "peak_value_within_5pct": true,
-  "peak_projected_to_vertex": false,
+  "peak_projected_to_vertex": true,
   "n_matching_points": 169,
   "n_surface_points": 1978,
-  "max_rel_diff_pct": 0.0,
+  "max_rel_diff_pct": 1.93,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.241
+  "max_vertex_to_fe_mm": 0.241,
+  "peak_projection_mode": "fe_node",
+  "peak_vertex_lifted_from_MPa": 116.84
  },
  "display_mesh": "dmesh_40322c722653.json",
  "dmesh_not_converged": [

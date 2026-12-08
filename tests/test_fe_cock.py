@@ -110,6 +110,10 @@ def test_manifest_entries_and_fields():
             assert meta["allowable_MPa"] == e["allowable_MPa"]
             vm = np.frombuffer((FIELDS / twin._safe(part) / meta["files"]["vm"]).read_bytes(), "<f2")
             assert len(vm) == meta["n_vertices"] and np.isfinite(vm).all()
+            c = meta["check"]   # same field self-check as tools/fe test_fe_field_demo_export
+            assert c["n_matching_points"] >= 20 and c["max_rel_diff_pct"] <= 5.0, part
+            if not c.get("cad_glb_mismatch"):
+                assert c["peak_within_one_element"] and c["peak_value_within_5pct"], part
 
 
 def test_export_all_idempotent_from_cache():

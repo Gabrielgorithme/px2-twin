@@ -110,88 +110,31 @@ None of these gaps takes a part near its allowable (largest finite FE u 0.50); t
    supports share (PlateSlider spacer patch touching the screw bore gave a false 1.33 %). The PlateSlider spacer-face
    support is flagged "stabilizer" by `tools/fe` only because its selector uses a ball: that leakage warning is the
    flag, not a short (it is the main y load path, by design).
-9. **What is registered.** OutPlateV2 (mirrored), PlateSliderV3 L/R, PlateArm (rear stop + hand peak, L and M) and
-   PlateMidarmV2 L/R, all `case_group: latched`, linear scaling on `midarm_N`, `hand_N` or `hook_N`. Not registered:
-   the CAR-W SliderSpacer (cannot sit on the 12-04 spacer: median 4.2 mm; flip `MESH_SET_HAS_CARW_SPACER` in
-   `export_cock.py` when p2_pick moves to 12-07_final). OutPlateV2 has `display_mesh: false` (STEP radii up to 1.0 mm
-   off the faceted GLB, over the 0.1 mm dmesh limit). Sharp corners go in `not_converged`, with the radius widened
-   to reach the nearest twin vertex where the 12-04 GLB predates the STEP.
+9. **What is registered** (5 entries, `data/fe_fields/manifest.d/FE-COCK.json`, all `case_group: latched`, linear
+   scaling on `midarm_N` or `hand_N`): OutPlateV2 + mirror (field from the twin-part solve e6f80d901bc044cb, same
+   loads/supports as the STEP reference 33468b247a7614d1, with display mesh), PlateArm#1 rear stop, PlateArm_ M#1 hand
+   peak, PlateMidarmV2 L/R. Not on the 12-04 twin: the CAR-W SliderSpacer and PlateSliderV3 L/R (the GLB carries the
+   pre-CAR-W carriage: 3 coincident points, spacer median 4.2 mm off) and the PlateArm#1 hand peak (5.25 % > 5 % at a
+   coincident node of the STEP field); see Next steps. Sharp corners go in `not_converged`, with the radius widened to
+   reach the nearest twin vertex where the 12-04 GLB predates the STEP.
+10. **OutPlateV2 field peak on the twin (continuation 2).** The twin-part solve's governing peak (119.1 MPa,
+   simulated) sits 0.13 mm inside the lever-pivot bore wall just below the y 12.5 face; the stress there is a
+   through-thickness plateau (116.8 MPa at the nearest face vertex, 117.5 MPa on the far face, 1.87 mm away), so the
+   field self-check picked the far-face vertex and failed "peak within one element" (gap 1.69 mm > 0.38 mm). I added an
+   opt-in manifest value `peak_to_nearest_vertex: "fe_node"` in `tools/fe/twin.py`: when the nearest twin vertex is an
+   FE node within one element of the FE peak and reads lower, the FE peak is carried onto it and its seam duplicates
+   (never lowers a value; recorded as `check.peak_projection_mode` and `check.peak_vertex_lifted_from_MPa` 116.8).
+   Result: twin peak 119.1 = FE 119.1 MPa, gap 0.00 mm, 169 coincident points, max rel diff 1.93 %. Only the
+   OutPlateV2 entry (and its mirror) uses it; FE-CAM's `true` keeps its old behaviour. Alternatives: a `peak_in`
+   window on one half of the thickness (new Winder solve, and it would report 117.7 instead of 119.1, under-stating
+   the peak); a coarser bore mesh so one element spans the thickness (games the check, loses accuracy); editing the
+   test (forbidden).
 
 ## Next steps
 
-Solves are batched with `fe.checkpoint_solve` into `docs/fe/cocking/ckpt.json`; rerunning a part returns from the
-cache in seconds once Winder has finished it (never relaunch by hand with `--no-cache`).
-
-0. **Open issue (why this is a hand-over): one field file fails `tools/fe/test_fe.py::test_fe_field_demo_export`.**
-   That test asks every field for ≥ 20 twin vertices coinciding with FE nodes (1 µm), max rel diff ≤ 5 %, and, for
-   fields without a CAD mismatch, the twin peak within one element of the FE peak. Fields meshed from STEP don't
-   give coincident nodes reliably. Done this session:
-   - OutPlateV2 field now comes from a twin-part solve `outplate_v2_glb_rear_stop_e40` (e6f80d901bc044cb, same loads and
-     supports, 146.7 MPa at the faceted slot corner, +7 %: in not_converged); reference numbers stay the STEP solve.
-     169 coincident points, rel 0.0 %, peak value −1.3 %, **but peak_within_one_element is False**: the unmasked
-     FE peak (119.1 MPa, pivot-bore side) is 1.69 mm from the twin vertex that carries the twin peak (element 0.38). Still
-     failing. Next: read why (`check` in `data/fe_fields/SliderBody_OutPlateV2/latched_rear_stop_E40_cock.json`),
-     e.g. pass `peak_in` / `not_converged` so the governing peak sits on a GLB vertex, or a manifest option like
-     FE-CAM's `peak_to_nearest_vertex` (it only acts within 1.0 mm). Do not edit the test.
-   - CAR-W PlateSliderV3 L/R unregistered (pre-CAR-W plate in the 12-04 GLB, 3 coincident points), fields moved to
-     `_archive/FE-COCK_pre12-07/`; register them with the spacer at FE-EXPORT (`MESH_SET_HAS_CARW_SPACER`).
-   - PlateArm#1 hand-peak field unregistered (5.25 % > 5 % at a coincident node; the twin-part re-mesh fails in gmsh,
-     "wrong topology of boundary mesh"); moved to `_archive/`. PlateArm#1 keeps its rear-stop field, PlateArm_ M#1 shows
-     the hand peak (L/R 1.5 % apart).
-   Registered now: 5 entries (OutPlateV2 + mirror, PlateArm rear stop, PlateArm_M hand peak, PlateMidarmV2 L/R).
-1. Run each part (one process per part is fine: `_save_results` merges into `fe_cock_results.json`):
-   `python docs/fe/cocking/fe_cock.py outplate|spacer_carw|plateslider_carw|platearm|midarm`
-   (cache keys seen in the queue at hand-over: outplate 33468b247a7614d1, spacer d23b609e34360d2c,
-   PlateSlider L 4beeebf5725af8e5, PlateArm hand-peak cdf17f8e71e36ed7, midarm 03618310bd9d947f).
-2. `python docs/fe/cocking/export_cock.py` → spot table into `fe_cock_results.json → comparison`, writes
-   `data/fe_fields/manifest.d/FE-COCK.json`, runs export-all. Add `gap_explanations` (`"study|spot": "why"`) to
-   `fe_cock_results.json` for every row with `over_15pct`, then fill All `simulated`, CalculiX C3D10 on Winder, linear, equilibrium error ≤ 0.05 % (solver total reaction).
-Two-density check: refine at the peak to h/4 and h/8 (`fe.solve` converge=True).
-
-| study (fe_key) | geometry | peak vM MPa | allowable | u | convergence |
-|---|---|---|---|---|---|
-| OutPlateV2 rear stop (33468b247a7614d1) | SliderBody_OutPlateV2.step, mirror for Mirror… | 137.9 rear slot flank (patch) | 6061-T6 276 | 0.50 | +0.1 % |
-| OutPlateV2, pin holes also held (0ca7486e43f399f7) | same | 121.0 pivot bore | 276 | 0.44 | +1.1 % |
-| SliderSpacer CAR-W preload (d23b609e34360d2c) | SliderSpacer_CARW.step | 204.0 face edge; mid-section σyy 125.9 (hand 132.5) | 7075-T6 503 | 0.41 | +1.6 % |
-| PlateSliderV3 L CAR-W (4beeebf5725af8e5) | PlateSliderV3_CARW.step | tooth root / R1.5 seat 181.6; window corner 343 (singular) | 503 | 0.36 (finite) | +14.6 % at the corner → not_converged |
-| PlateSliderV3_M R CAR-W (3c714946efad1a3e) | PlateSliderV3_M_CARW.step | seat 183.8; window corner 517 (singular), 296 at 1 mm | 503 | 0.37 (finite), 0.59 at 1 mm | +13.6 % → not_converged |
-| PlateArm hand peak (cdf17f8e71e36ed7) | PlateArm.step (stowed pose) | 123.4 arm by the crank boss | 6061-T6 276 | 0.45 | +2.0 % |
-| PlateArm_M hand peak (b5d27170fc9dd727) | PlateArm_M.step | 125.2 | 276 | 0.45 | +3.6 % |
-| PlateArm rear stop (f23f79a14a8851f9) | PlateArm.step | 84.1 inboard arm | 276 | 0.30 | +0.3 % |
-| PlateMidarmV2 rear stop (03618310bd9d947f) | PlateMidarmV2.step | 148.2 at the sharp |y| 2.5 step (singular); shank 78.4 | 7075-T6 503 | 0.16 shank | +10.0 % → not_converged |
-| PlateMidarmV2_M rear stop (884a8861b68ab001) | PlateMidarmV2_M.step | 145.9 step (singular); shank 71.0 | 503 | 0.14 shank | +7.9 % → not_converged |
-| PlateMidarmV2, load on crank eye (1523f4dbc128ead9) | sensitivity, one mesh | crank eye 41.6 | 503 | 0.08 | — |
-
-Left vs right: OutPlateV2 mirror exact (Hausdorff 0.000 mm, one solve mapped with mirror_y); PlateArm L/R +1.5 %;
-PlateMidarmV2 L/R −1.5 %; PlateSliderV3 L/R +51 % at the singular corner (counterbore side), +1.2 % at the seat.
-
-Spot table against the effort rows (`fe_cock_results.json → comparison`, row = k × channel at the same load):
-
-| spot | row (file) | row MPa | FE MPa | gap | why (short) |
-|---|---|---|---|---|---|
-| OutPlateV2 pivot bore | body_plate_pivot_bore_bearing (rows_hand) | 66.6 | 118.2 | +77 % | bearing pressure vs vM with lug hoop tension |
-| OutPlateV2 front flank | slot_flank_front (rows_hand) | 14.6 | 65.8 | +350 % | row: 4 plates, slider flat; FE: share 0.5 as a 3×0.8 patch (bound) |
-| OutPlateV2 rear flank | slot_flank_rear (rows_hand) | 5.8 | 137.9 | +2260 % | same; 115.4 with the pin holes held |
-| PlateSlider L seat | slider_notch_r15 (rows) | 148.7 | 181.6 | +22 % | row: pre-CAR-W notch, hook only; FE: CAR-W tooth + today's Fy (= CAR-W hand S1 181.7) |
-| PlateSlider R seat | slider_notch_r15 (rows) | 148.7 | 183.8 | +24 % | same |
-| SliderSpacer faces | slider_spacer_bearing (rows) | 211.2 | 181.4 | −14 % | different part (pre-CAR-W edge bearing vs CAR-W clamped block) |
-| PlateArm arm | lever_arm_bending (rows_hand) | 91.7 | 123.4 | +35 % | FE adds C/2 through the crank boss + boss transition |
-| PlateArm inboard | lever_inboard_axial (rows_hand) | 14.9 | 84.1 | +466 % | row is a mean axial; FE peak with bending of the cranked arm |
-| PlateArm crank bore | lever_crank_bore_bearing (rows_hand) | 19.5 | 62.8 | +221 % | bearing pressure vs vM |
-| PlateArm pivot bore | lever_pivot_bore_bearing (rows_hand) | 31.0 | 50.7 | +64 % | bearing pressure vs vM |
-| Midarm shank | midarm_shank (rows_hand) | 53.6 | 148.2 (78.4 away from the step) | +177 % (+46 %) | singular step; stepped section vs full 6.45 |
-| Midarm rear eye | midarm_rear_eye_bearing (rows_hand) | 32.8 | 85.6 | +161 % | bearing pressure vs vM with net-section Kt |
-| Midarm crank eye | midarm_crank_eye_bearing (rows_hand) | 21.2 | 17.8 | −16 % | eye is the support here; 41.6 when loaded |
-
-None of these gaps takes a part near its allowable (largest finite FE u 0.50); the rows are not changed by this task. / Plain result (simulated, E 40 limbs, string at the rear stop unless said):
-- **Every plate holds** with its real CAD shape: highest finite stress about half of what the metal takes
-  (outer body plate 0.50, lever plates 0.45, midarm plates 0.30 of yield, spacer 0.41).
-- **One spot to watch: the right carriage plate (PlateSliderV3_M), front corner of the string window**, where the
-  thin 1.9 mm lane meets the head right behind the screw counterbore. The CAD corner there is perfectly sharp, so the
-  solver cannot give a single number (it keeps rising as the mesh gets finer, 440 → 517 MPa). One millimetre away the
-  stress is 296 MPa (0.59 of yield), about 1.5 times the left plate. A small radius at that pocket floor (or checking
-  the radius the end mill leaves) would settle it; that is a CAD question for a later task, not changed here.
-- The hand rows the twin shows are mostly lower than the 3D peaks, by design: they are bearing pressures, mean
-  stresses or straight-beam numbers, while the 3D model sees the hole and corner concentrations. Each gap is
-  explained in `fe_cock_results.json → gap_explanations`. above.
-3. `python -m pytest tests/test_fe_cock.py` (needs every study in STUDIES), run export-all twice (idempotent).
+Task complete on `px2_2026-12-04`. All solves are cached (`docs/fe/cocking/ckpt.json`, `fe_cock_results.json`):
+`python docs/fe/cocking/export_cock.py` re-writes the spot table, `manifest.d/FE-COCK.json` and the fields from cache;
+`python -m tools.fe export-all` then skips all 21 fields (idempotent). Left for FE-EXPORT, when p2_pick moves to
+`px2_2026-12-07_final`: set `MESH_SET_HAS_CARW_SPACER = True` in `export_cock.py` to register the CAR-W SliderSpacer
+and PlateSliderV3 L/R fields (archived 12-04 versions in `_archive/FE-COCK_pre12-07/`), and register the PlateArm#1
+hand-peak field once a twin-part solve meshes (gmsh "wrong topology of boundary mesh" on the 12-04 GLB part).

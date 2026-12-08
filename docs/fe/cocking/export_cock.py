@@ -131,7 +131,11 @@ def manifest_entries(res: dict) -> list[dict]:
             "pivot reaction scales with the midarm force C; ratio_check watches N1/C"),
         mirror_parts=["MirrorSliderBody_OutPlateV2#1"],
         extra=({"field_note": "field from the twin-part solve (same loads/supports); reference numbers from the "
-                              "STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii, 137.9 MPa converged)"}
+                              "STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii, 137.9 MPa converged)",
+                "peak_to_nearest_vertex": "fe_node",
+                "peak_note": "governing peak 119.1 MPa sits 0.13 mm inside the pivot-bore wall below the y 12.5 face; the "
+                             "stress is a through-thickness plateau (116.8 at that face vertex, 117.5 on the far face): the "
+                             "FE peak is carried onto its nearest face vertex (+2.0 %, conservative)"}
                if op != "outplate_v2_rear_stop_e40" else
                {"display_mesh": False,
                 "display_mesh_note": "FE on SliderBody_OutPlateV2.step (real radii); its surface lies up to 1.0 mm from "
