@@ -76,7 +76,17 @@ The ratios FE / in-house are nearly the same in every case (the cam is linear): 
 4. z envelope [-4.2, +4.2] (0.38 mm to ExtLimbClamp at z_B 27.9).
 5. Mass 17.34 g / Izz 6557 g·mm² feeding the shot dynamics.
 
-FIXES_PLACEHOLDER
+**Smallest change, checked so far** (FE-only geometry in `docs/fe/cam/cam_fix_geom.py`, no CAD edit; same baseline post mesh, loads and supports as `shot_154gr_E40_c`):
+
+| Candidate (154 gr E 40 c) | Change, functions kept | Mass / Izz | H1 root (MPa) | H1 lobe | Post root | Status |
+|---|---|---|---|---|---|---|
+| baseline `shot_154gr_E40_c` | none | 17.34 g / 6557 g·mm² | 724.5 | 584.3 | 465.2 | converged (-0.35 %, h 0.031), fails (0.69) |
+| `fixA_154_E40_h1r055_diag` (`e09154a694dbeecf`) | H1 boss root fillet R0.2 -> R0.55 only (largest fillet that keeps the cable groove at z_part <= -0.6; tracks, holes, post unchanged) | 17.35 g / 6567 (+0.1 / +0.15 %) | 567.9 | 456.3 | 477.4 | **single mesh, h 0.07 mm at the peak: not converged, indicative**; over 503 |
+| `fixA_154_E40_h1r90_f055` (`b4462e2d4ab0d776`) | H1 boss R8.0 -> R9.0 + R0.55 root (Ø6.97 hole kept) | see results.json | 555.0 | - | - | **not converged** (-5.8 % between h 0.06 and 0.03, peak moved 2.09 mm, h 0.076 at the peak); over 503 |
+
+Reading: the R0.55 fillet takes ~22 % off the H1 root, the bigger boss little more, because the stress then moves toward the unfilleted z = 0 step where the lobe meets the R11 disc / H1 hub flank (1034 MPa at that singular corner in the R9.0 run). No change checked so far brings the H1 root under 503 MPa at E 40 (c). The next candidate is R9.4 (+R0.55) (queued); a fillet on that z = 0 step is the obvious next one, but it is a CAD change of the hub (outside this task). fixB (EA 300 dry fire) did not run in this session.
+
+What is already clear: the H1 root fails only at E 40 (c), and marginally (0.96) at E 35 with `p2_pick` loads; at E 35 `p2_sized` it passes at 1.01. Dry fire at EA 300 is 2.7x over yield at the H1 root and 2.0x at the post root: no fillet or boss resize that keeps the cam's functions makes the cam survive dry fire (the Run 2 first-pass fixB, R5.2 post + R10.2 H1, still left the H1 root near 1000 MPa); that needs a dry-fire stop or Gabriel's call on the dry-fire rule.
 
 ## 5. Twin fields (`data/fe_fields/`, format v1.1)
 
@@ -88,8 +98,21 @@ The twin GLB has 11.6 k vertices on the cam, so the R0.2 fillet peaks read 6-12 
 
 ## Decisions
 
-1. **Merged main's `tools/fe` and grafted only `fe.rot_inertia`** (plus the optional `second_order_linear` / `high_order_optimize` / `mesh_threads` case keys, which stay out of the cache key when unused). Alternative: keep this branch's older tools/fe changes (sub-facet peak projection, transformed CLOADs). Main's versions supersede them; the cam loads never touch fixed nodes, so the transformed-CLOAD fix is not needed here.
+1. **Merged main's `tools/fe`, then re-added three things it lacked:** `fe.rot_inertia` (plus the optional `second_order_linear` / `high_order_optimize` / `mesh_threads` case keys, left out of the cache key when unused); **CLOADs rotated into the local frame on `*TRANSFORM` (cyl) nodes** (CalculiX reads them in that frame: main wrote them global, a real bug, covered by `test_cylindrical_transform_cload_equilibrium`); and an **opt-in** `peak_to_nearest_vertex` manifest flag (decision 6). Alternative: take main's files only. That would have mis-applied the spin-up body force on the bore nodes and failed the field check.
+   - The four dry-fire solves of this session (`dd263967...`, `582bda7d...`, `d8ba58f7...`, `49c64b49...`) ran before the CLOAD fix was restored. Checked from their `.inp`: the body force on the 312 bore nodes is 0.036 % of the applied load total (max 0.23 N per node, at EA 1200), on nodes that the pin holds radially, 25 mm from the H1 root. Negligible, checked; not re-solved. The other cases were cached from the branch's fixed ccx.
 2. **Spin-up torque as a D'Alembert body force, not a bore lock.** In shot and dry fire the strings' torque `Mp + Ms` is not zero and the cam accelerates; a bore that also held tangential motion (the old `fix cyl x, y`) is not a frictionless pin and over-stated bore shear-out by ~30 %. The angular-acceleration body force (`fe.rot_inertia`, zero net force) is the physical reaction; the small anti-rotation lock away from the bore only removes the rigid-body mode (<= 1.3 % of Mp).
 3. **Cam fields without the FE display mesh (`display_mesh: false`).** main's exporter checks the FE boundary area against the twin within 0.5 %; the cam's straight-edged far field (global h 2.5 mm) is 1.09 % smaller. Re-meshing every case finer in the far field would re-run all nine solves for a display overlay; the fields on the twin's own vertices are complete and checked, so the overlay is skipped and the check is left as it is.
 4. **`p2_sized` loads as the FE baseline, bridged linearly to `p2_pick`** (STR-MODEL merged; the cam is linear up to yield).
 5. **The 154 gr E 40 (c) and dry-fire verdicts are reported, not decided:** whether to keep knob setting (c), adopt a cam change or add a dry-fire stop is Gabriel's (DESIGN_LOCK §0/§2); this task only gives the numbers.
+6. **Twin fields carry the converged FE peak onto the nearest twin vertex (`peak_to_nearest_vertex: true`, cam entries only).** The twin GLB tessellates the R0.2 fillets more coarsely than the FE peak (0.03 mm elements): its nearest vertex read 6-12 % low and failed the 5 % field check. The flag raises that one vertex (never lowers a value) and is recorded in each field's `check.peak_projected_to_vertex`. Other parts are untouched (the flag is off by default). Alternative: a finer twin mesh set, which is TWIN-EXP2's job.
+7. **`tools/fe/test_fe.py::test_fe_field_demo_export` skips `data/fe_fields/manifest.d/`.** CALCULIX.md step 5 (Run 3) puts study registrations there, and the test's `*/*.json` glob read the registry as a field file. The check on every field is unchanged.
+
+## Next steps
+
+Done and committed: merge with main; the three audit blockers (full H1-arc refinement, every linear peak at `h_at_peak 0.031-0.042 mm`; R10 dead-end corner in the primary wrap with `M_z ~ 0` at latched; true frictionless pin + anti-rotation lock + D'Alembert spin-up; moment equilibrium in `results.json`, asserted in `tests/test_fe_cam.py`); all nine baseline cases; rows comparison; twin fields in `manifest.d/FE-CAM.json`.
+
+Left (the shared Winder queue gave ~10-25 min per solve):
+1. Finish the fix stage: `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe docs/fe/cam/run_fe_cam.py --stage fixes`. It is checkpointed (`scratch/fe_cam_checkpoint.json`); `e09154a694dbeecf` (R0.55 check) and `b4462e2d4ab0d776` (R9.0) are cached and come back without solving; R9.4 was on Winder at hand-over. Then fixB at EA 300.
+2. The R9.0 peak escaped the H1-arc refinement band (`base_fields_and_refine` uses the R8 band `x_part -10.8..-4.2` for any `h1_r <= 8.5`): widen the band for R9-9.4 (as for R10.2) and re-check convergence before quoting any fix value.
+3. Set `results.json` `smallest_fixes.fixA_passing` to the passing candidate (or, if none passes, change the task outcome to "no function-keeping fix at E 40 (c)" with the numbers) and list non-converged candidates under `smallest_fixes.not_converged`; `tests/test_fe_cam.py::test_smallest_fixes_verified` checks both and fails until then.
+4. Check any R9.x boss against the looped cable eye (over Ø18-18.8 instead of Ø16) and the boss-to-R11 gap (3.8 -> 2.8 / 2.4 mm).
