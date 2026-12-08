@@ -28,6 +28,10 @@ from docs.fe.trig import geom, loads, sub_sear  # noqa: E402
 
 OUT = sub_sear.OUT
 Y_HALF = " + Max(0, -y - 0.3)"  # coarsens the -y side away from y = -0.3 mm
+# Bore bands exclude one fine element (h_bore 0.24 mm) from every plate face (y = 3.5 and 5.25): the first fine element
+# layer at the face edge is the edge singularity (FE-TRIG D17). Every bore band uses this one distance.
+FACE_EXCL = 0.24
+FACES_Y = (3.5, 5.25)
 
 
 def with_fields(case: dict, extra: list[str]) -> dict:
@@ -72,15 +76,84 @@ def extract_plus_y(r: dict) -> dict:
         "key": r["key"], "n_nodes": r["n_nodes"], "n_elements": r["n_elements"], "mem_GB": round(r["mem_GB"], 3),
         "solve_s": round(r["solve_s"], 1), "max_disp_mm": round(r["max_disp"], 4),
         "equilibrium": loads.equilibrium_summary(r),
-        "center_interior": max_in(bore & (y <= 3.30)),
-        "cheek_interior": max_in(bore & (y >= 3.70) & (y <= 5.05)),
-        "center_edge": max_in(bore & (y > 3.30) & (y <= 3.505)),
-        "cheek_edge": max_in(bore & (((y > 3.505) & (y < 3.70)) | (y > 5.05))),
+        "center_interior": max_in(bore & (y <= FACES_Y[0] - FACE_EXCL)),
+        "cheek_interior": max_in(bore & (y >= FACES_Y[0] + FACE_EXCL) & (y <= FACES_Y[1] - FACE_EXCL)),
+        "center_edge": max_in(bore & (y > FACES_Y[0] - FACE_EXCL) & (y <= FACES_Y[0] + 0.005)),
+        "cheek_edge": max_in(bore & (((y > FACES_Y[0] + 0.005) & (y < FACES_Y[0] + FACE_EXCL)) | (y > FACES_Y[1] - FACE_EXCL))),
         "sear_pin_vm": max_in((nb == 2) & (y >= 0.0) & (y <= 4.9)),
         "sear_pin_tie_edge_vm": max_in((nb == 2) & (y >= 0.0) & (y <= 5.4)),
         "nose_dowel_vm": max_in((nb == 1) & (y >= 0.0)),
         "roller_axle_vm": max_in((nb == 3) & (y >= 0.0)),
     }
+
+
+def face_exclusion_table(r: dict, dists=(0.20, 0.24, 0.30, 0.36, 0.48, 0.60)) -> list[dict]:
+    """Centre / cheek bore band maxima (+y) for several plate-face exclusion distances (D17 sensitivity)."""
+    f = r.fields()
+    X, vm = f["nodes"], f["vm"]
+    nb = np.zeros(len(X), int)
+    nb[f["tets"].ravel()] = np.repeat(f["body"], 10)
+    sx, sz = geom.SEAR_PIVOT_B
+    y = X[:, 1]
+    bore = (nb == 0) & (np.abs(np.hypot(X[:, 0] - sx, X[:, 2] - sz) - 1.5) < 0.15) & (y >= 0.0)
+
+    def mx(m):
+        i = int(np.argmax(np.where(m, vm, -1.0)))
+        return {"vm_MPa": round(float(vm[i]), 1), "y": round(float(y[i]), 3)}
+
+    out = [{"d_mm": d, "center": mx(bore & (y <= FACES_Y[0] - d)),
+            "cheek": mx(bore & (y >= FACES_Y[0] + d) & (y <= FACES_Y[1] - d))} for d in dists]
+    del f
+    gc.collect()
+    return out
+
+
+def rebase_bore_study():
+    """Re-read the cached bore pair (no solve) under FACE_EXCL and rewrite pin_contact_bore_study (D17)."""
+    cfg = loads.CASES["600_mu030"]
+    N_ns, N_st = cfg["N_ns"], cfg["N_st"]
+    res = json.loads(OUT.read_text(encoding="utf-8"))
+    cc = sub_sear.build_case("sear_600_pincontact_c", N_ns, N_st, pin_mode="contact", h_lock=0.48, h_cheek=0.48,
+                             h_fork=0.48, h_bore=0.48, h_global=1.50)
+    cf = bore_half_case("sear_600_pincontact_fh", N_ns, N_st, 0.24)
+    assert fe.is_cached(cc) and fe.is_cached(cf), "bore pair not cached: do not re-solve here"
+    rows, tables = [], []
+    for c in (cc, cf):
+        r = fe.solve(c, where="winder", timeout_s=120.0)
+        rows.append(extract_plus_y(r))
+        tables.append(face_exclusion_table(r))
+        del r
+        gc.collect()
+    old = res["pin_contact_bore_study"]
+    for o, n in zip(old, rows):
+        for k in ("center_interior", "cheek_interior", "center_edge", "cheek_edge"):
+            o[k + "_d020"] = o[k]
+            o[k] = n[k]
+        o["face_exclusion_mm"] = FACE_EXCL
+    pc, ph = old
+    keys = ("center_interior", "cheek_interior", "center_edge", "cheek_edge", "sear_pin_vm")
+    chg = {k: _chg(pc, ph, k) for k in keys}
+    res["pin_contact_bore_face_exclusion_study"] = {
+        "note": "Band maxima vs plate-face exclusion distance d (both bands use the same d). D17: d = h_bore fine = 0.24 mm, "
+                "the first fine element layer at the face edge excluded. The band maximum always sits at the band edge "
+                "next to the face; at d >= 0.48 mm the centre band moves +7.9 to +8.5 % between densities.",
+        "rows": [{"d_mm": a["d_mm"], "center_c": a["center"], "center_f": b["center"],
+                  "center_pct": round(100.0 * (b["center"]["vm_MPa"] - a["center"]["vm_MPa"]) / b["center"]["vm_MPa"], 2),
+                  "cheek_c": a["cheek"], "cheek_f": b["cheek"],
+                  "cheek_pct": round(100.0 * (b["cheek"]["vm_MPa"] - a["cheek"]["vm_MPa"]) / b["cheek"]["vm_MPa"], 2)}
+                 for a, b in zip(*tables)],
+    }
+    sph = res["sensitivity"]["pin_contact_600_mu030"]
+    sph["converged"] = abs(chg["center_interior"]) <= 5.0 and abs(chg["cheek_interior"]) <= 5.0
+    sph["change_pct"] = chg["cheek_interior"]
+    sph["bore_convergence_pct"] = chg
+    sph["convergence"] = (
+        f"two-density pin_contact bore on the +y side (h_bore 0.48 -> 0.24 on +y), bands {FACE_EXCL} mm off every plate face: "
+        f"cheek interior {pc['cheek_interior']['vm_MPa']} -> {ph['cheek_interior']['vm_MPa']} MPa ({chg['cheek_interior']:+.2f} %); "
+        f"centre interior {pc['center_interior']['vm_MPa']} -> {ph['center_interior']['vm_MPa']} MPa ({chg['center_interior']:+.2f} %)"
+    )
+    OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print("rebased", json.dumps(chg), flush=True)
 
 
 def _chg(a: dict, b: dict, k: str) -> float:
@@ -157,4 +230,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--rebase-bore" in sys.argv:
+        rebase_bore_study()
+    else:
+        main()

@@ -1089,19 +1089,19 @@
     "rel_error_pct": 0.0
    },
    "center_interior": {
-    "vm_MPa": 223.6,
+    "vm_MPa": 198.5,
     "at_B": [
-     -193.935,
-     3.282,
-     9.51
+     -193.995,
+     3.079,
+     9.162
     ]
    },
    "cheek_interior": {
-    "vm_MPa": 549.3,
+    "vm_MPa": 476.9,
     "at_B": [
-     -194.297,
-     5.042,
-     8.61
+     -194.383,
+     4.833,
+     8.519
     ]
    },
    "center_edge": {
@@ -1151,7 +1151,40 @@
      0.213,
      1.03
     ]
-   }
+   },
+   "center_interior_d020": {
+    "vm_MPa": 223.6,
+    "at_B": [
+     -193.935,
+     3.282,
+     9.51
+    ]
+   },
+   "cheek_interior_d020": {
+    "vm_MPa": 549.3,
+    "at_B": [
+     -194.297,
+     5.042,
+     8.61
+    ]
+   },
+   "center_edge_d020": {
+    "vm_MPa": 267.9,
+    "at_B": [
+     -193.933,
+     3.5,
+     9.59
+    ]
+   },
+   "cheek_edge_d020": {
+    "vm_MPa": 581.0,
+    "at_B": [
+     -196.646,
+     3.51,
+     8.708
+    ]
+   },
+   "face_exclusion_mm": 0.24
   },
   {
    "density": "fine",
@@ -1182,19 +1215,19 @@
     "rel_error_pct": 0.0
    },
    "center_interior": {
-    "vm_MPa": 211.8,
+    "vm_MPa": 206.6,
     "at_B": [
-     -194.04,
-     3.28,
-     9.033
+     -194.056,
+     3.188,
+     8.993
     ]
    },
    "cheek_interior": {
-    "vm_MPa": 527.9,
+    "vm_MPa": 473.5,
     "at_B": [
-     -194.552,
-     5.047,
-     8.376
+     -194.415,
+     4.944,
+     8.488
     ]
    },
    "center_edge": {
@@ -1244,7 +1277,40 @@
      0.001,
      0.669
     ]
-   }
+   },
+   "center_interior_d020": {
+    "vm_MPa": 211.8,
+    "at_B": [
+     -194.04,
+     3.28,
+     9.033
+    ]
+   },
+   "cheek_interior_d020": {
+    "vm_MPa": 527.9,
+    "at_B": [
+     -194.552,
+     5.047,
+     8.376
+    ]
+   },
+   "center_edge_d020": {
+    "vm_MPa": 265.7,
+    "at_B": [
+     -193.974,
+     3.5,
+     9.94
+    ]
+   },
+   "cheek_edge_d020": {
+    "vm_MPa": 635.6,
+    "at_B": [
+     -194.22,
+     5.25,
+     8.708
+    ]
+   },
+   "face_exclusion_mm": 0.24
   }
  ],
  "sensitivity": {
@@ -1612,9 +1678,9 @@
    },
    "rot_lock_Rx_N": -2.95,
    "R_pin_fe_N": 1208.2,
-   "convergence": "two-density pin_contact bore on the +y side (33981 nodes, h_bore 0.48 -> 57934 nodes, h_bore 0.24 on +y): cheek interior 549.3 -> 527.9 MPa (-4.05 %); centre interior 223.6 -> 211.8 MPa (-5.57 %)",
-   "converged": false,
-   "change_pct": -4.05,
+   "convergence": "two-density pin_contact bore on the +y side (h_bore 0.48 -> 0.24 on +y), bands 0.24 mm off every plate face: cheek interior 476.9 -> 473.5 MPa (-0.72 %); centre interior 198.5 -> 206.6 MPa (+3.92 %)",
+   "converged": true,
+   "change_pct": -0.72,
    "peaks_by_pass": [
     {
      "vm": 359.51872119681946,
@@ -1749,8 +1815,8 @@
     }
    },
    "bore_convergence_pct": {
-    "center_interior": -5.57,
-    "cheek_interior": -4.05,
+    "center_interior": 3.92,
+    "cheek_interior": -0.72,
     "center_edge": -0.83,
     "cheek_edge": 8.59,
     "sear_pin_vm": 7.19
@@ -2426,5 +2492,136 @@
    }
   ],
   "change_pct": -1.31
+ },
+ "pin_contact_bore_face_exclusion_study": {
+  "note": "Band maxima vs plate-face exclusion distance d (both bands use the same d). D17: d = h_bore fine = 0.24 mm, the first fine element layer at the face edge excluded. The band maximum always sits at the band edge next to the face; at d >= 0.48 mm the centre band moves +7.9 to +8.5 % between densities.",
+  "rows": [
+   {
+    "d_mm": 0.2,
+    "center_c": {
+     "vm_MPa": 223.6,
+     "y": 3.282
+    },
+    "center_f": {
+     "vm_MPa": 211.8,
+     "y": 3.28
+    },
+    "center_pct": -5.57,
+    "cheek_c": {
+     "vm_MPa": 549.3,
+     "y": 5.042
+    },
+    "cheek_f": {
+     "vm_MPa": 527.9,
+     "y": 5.047
+    },
+    "cheek_pct": -4.05
+   },
+   {
+    "d_mm": 0.24,
+    "center_c": {
+     "vm_MPa": 198.5,
+     "y": 3.079
+    },
+    "center_f": {
+     "vm_MPa": 206.6,
+     "y": 3.188
+    },
+    "center_pct": 3.92,
+    "cheek_c": {
+     "vm_MPa": 476.9,
+     "y": 4.833
+    },
+    "cheek_f": {
+     "vm_MPa": 473.5,
+     "y": 4.944
+    },
+    "cheek_pct": -0.72
+   },
+   {
+    "d_mm": 0.3,
+    "center_c": {
+     "vm_MPa": 198.5,
+     "y": 3.079
+    },
+    "center_f": {
+     "vm_MPa": 206.6,
+     "y": 3.188
+    },
+    "center_pct": 3.92,
+    "cheek_c": {
+     "vm_MPa": 476.9,
+     "y": 4.833
+    },
+    "cheek_f": {
+     "vm_MPa": 473.5,
+     "y": 4.944
+    },
+    "cheek_pct": -0.72
+   },
+   {
+    "d_mm": 0.36,
+    "center_c": {
+     "vm_MPa": 198.5,
+     "y": 3.079
+    },
+    "center_f": {
+     "vm_MPa": 201.1,
+     "y": 3.096
+    },
+    "center_pct": 1.29,
+    "cheek_c": {
+     "vm_MPa": 476.9,
+     "y": 4.833
+    },
+    "cheek_f": {
+     "vm_MPa": 453.1,
+     "y": 4.842
+    },
+    "cheek_pct": -5.25
+   },
+   {
+    "d_mm": 0.48,
+    "center_c": {
+     "vm_MPa": 178.4,
+     "y": 2.903
+    },
+    "center_f": {
+     "vm_MPa": 193.6,
+     "y": 2.995
+    },
+    "center_pct": 7.85,
+    "cheek_c": {
+     "vm_MPa": 429.3,
+     "y": 4.598
+    },
+    "cheek_f": {
+     "vm_MPa": 438.5,
+     "y": 4.739
+    },
+    "cheek_pct": 2.1
+   },
+   {
+    "d_mm": 0.6,
+    "center_c": {
+     "vm_MPa": 171.5,
+     "y": 2.861
+    },
+    "center_f": {
+     "vm_MPa": 187.5,
+     "y": 2.894
+    },
+    "center_pct": 8.53,
+    "cheek_c": {
+     "vm_MPa": 429.3,
+     "y": 4.598
+    },
+    "cheek_f": {
+     "vm_MPa": 420.1,
+     "y": 4.634
+    },
+    "cheek_pct": -2.19
+   }
+  ]
  }
 }
