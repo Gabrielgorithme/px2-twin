@@ -1184,5 +1184,111 @@
    "block_d45": 9.16,
    "block_d60": 1.51
   }
+ },
+ "block_field": {
+  "basis": "block zone >= 0.6 mm (Chebyshev in x-z) from the four BLOCK_BC_BOXES, peak_in = 13 boxes; same mesh and loads as local_ball_study h 0.14",
+  "window_pair": [
+   {
+    "h_ball_mm": 0.28,
+    "key": "f3e1b3901319f7bb",
+    "window_by_body": {
+     "0": {
+      "vm_MPa": 50.6,
+      "u": 0.101,
+      "at_B": [
+       -197.573,
+       0.098,
+       -2.089
+      ]
+     },
+     "1": {
+      "vm_MPa": 44.9,
+      "u": 0.089,
+      "at_B": [
+       -197.521,
+       -0.094,
+       -2.068
+      ]
+     },
+     "2": {
+      "vm_MPa": 170.0,
+      "u": 0.17,
+      "at_B": [
+       -197.969,
+       1.212,
+       -0.342
+      ]
+     }
+    }
+   },
+   {
+    "h_ball_mm": 0.14,
+    "key": "5885358ba6b68331",
+    "window_by_body": {
+     "0": {
+      "vm_MPa": 42.6,
+      "u": 0.085,
+      "at_B": [
+       -197.265,
+       0.0,
+       -2.08
+      ]
+     },
+     "1": {
+      "vm_MPa": 40.2,
+      "u": 0.08,
+      "at_B": [
+       -197.048,
+       0.0,
+       -2.094
+      ]
+     },
+     "2": {
+      "vm_MPa": 164.6,
+      "u": 0.165,
+      "at_B": [
+       -197.954,
+       1.522,
+       -0.345
+      ]
+     }
+    }
+   }
+  ],
+  "change_pct": -3.28,
+  "converged": true,
+  "field_solve": {
+   "key": "42b850cdc6ae98d2",
+   "n_nodes": 77900,
+   "mem_GB": 2.338,
+   "solve_s": 34.7,
+   "max_disp_mm": 0.0403,
+   "equilibrium": {
+    "applied_N": [
+     345.96,
+     0.0,
+     -101.46
+    ],
+    "reaction_N": [
+     -345.96,
+     0.0,
+     101.46
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "peak_vm_MPa": 164.6,
+   "peak_at_B": [
+    -197.954,
+    1.522,
+    -0.345
+   ],
+   "peak_body": 2,
+   "h_at_peak_mm": 0.262
+  }
  }
 }
