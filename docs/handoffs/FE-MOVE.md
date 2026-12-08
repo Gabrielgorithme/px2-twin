@@ -141,7 +141,7 @@ Exported with `python -m tools.fe export-all` (`px2_2026-12-04`, content key `9d
 ---
 
 ## Verification summary (`measured` / `simulated`)
-- Targeted suites (`tests/test_line_endings.py`, `tests/test_fe_move.py`, `tests/test_fe_live.py`, `px2_twin/web/3d/test_fe_tex.py`, with `-p no:faulthandler` and loopback `NO_PROXY` + headless Chrome): **`28 passed, 0 failed`** (`test_fe_tex_browser_selftest` passed all checks: `fe_live_ok = true`, `fallback_ok = true`, `old_median_ms = 612.8 ms`, `new_median_ms = 78.8 ms`, `speedup_ratio = 7.78x`, `dmesh_ok = true`, `console_errors = []`).
+- Targeted suites on `26184b0b` (12-08): `tests/test_line_endings.py tests/test_fe_move.py tests/test_fe_live.py` `13 passed`; `px2_twin/web/3d/test_fe_tex.py` (headless Chrome, `NO_PROXY` loopback) `15 passed` in `266.6 s`; **`28 passed, 0 failed`**. The step-6 failure is not covered by a test; it is in `slow_slide.json` (`pass_all = false`).
 - Moving-load backend scaling benchmark (`compute_fe_scales` on `p2_pick`, `measured`): `0.306 s` cold / `0.219 s` warm (down from `1.568 s` cold / `0.860 s` warm, and `5.13 s` before `c_t` caching); `live_u_peaks` matches `live_u` within `1.261e-7` (`0` rounded `u_peak_live` diffs across all `79` active samples).
 - `tools/fe/test_fe.py` (on `b090148a`, unchanged `tools/fe/`): `40 passed, 1 failed` (`test_fe_field_demo_export` pre-existing failure on `main` because `*/*.json` globs `FE-DMESH`'s `dmesh_*.json`).
 
@@ -174,5 +174,5 @@ Exported with `python -m tools.fe export-all` (`px2_2026-12-04`, content key `9d
 
 ## Next steps
 - Done and kept: stations (`C:/PX2work/fe_cache/moving_midplate_v1/stations.npz`, `meta.json`), export (`mv_9dc8ef79c64d.*`), backend pins / `u_peak_live` / `no_load`, steps 3-5 and the export self-checks.
-- Step 6 frames: fe_cache keys `e5cf059ff4daf0b0` (38), `40f42f7e51fe39db` (83), `0f6bf904ea4b3408` (107); `python docs/fe/fe_move/study.py slow_slide [sample ...]` re-reads them from the cache (new solves go to Winder, the default).
+- Step 6 frames: fe_cache keys `e5cf059ff4daf0b0` (38), `40f42f7e51fe39db` (83), `0f6bf904ea4b3408` (107); `python docs/fe/fe_move/study.py slow_slide [sample ...]` solves on Winder by default (the cache key includes `where`; these three were solved with `where="local"`, so call `run_slow_slide(where="local")` to re-read them).
 - If Gabriel picks the remesh: refine the station mesh at the front slot's rear end (about (-181, 15)) and around the rear hole (-186, 16) to h `<= 0.5`, re-solve the `387` stations (factorise once, `fe_tet10`), re-export, and re-run the three frames on Winder with the truth mesh also carrying the a1c13 peak balls (h `0.15` at (-0.345, 6.7, 12.1)).
