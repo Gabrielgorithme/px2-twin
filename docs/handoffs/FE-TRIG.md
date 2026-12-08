@@ -8,7 +8,7 @@
 - **Trigger (7075-T6, Sy 503 MPa) and release block (1000 MPa):** the governing peak is at the trigger neck, 200.0 MPa (u = 0.40, converged −0.40 %). The service model now applies the latch-sim force exactly. The rear hold carries only 0.52 N, equilibrium closes to 0.000 %, and the model uses 2.83 GB. The secondary trigger peaks are not converged yet (pocket K-fillet ~77–92 MPa, block hole 198.6 MPa at +5.7 %, pivot pin, halves bore), all at u <= 0.2; see ## Next steps.
 - **Nothing fails** among the converged spots. No CAD change is proposed. Some secondary nut spots are not converged yet (latched catch face, tip, nut pin; see Table 2 notes); none of them governs.
 
-**Status: continue.** The nut, the contact and the sear are closed and synced. The trigger service model has been rebuilt to the audit's load, hold and memory requirements, and its governing neck peak is converged. Still open: the trigger's secondary-peak convergence and the three trigger twin fields (## Next steps).
+**Status: continue.** The governing spots are converged and synced with the JSONs: nut riser, nut–sear contact, sear cheek, sear cheek bore (under 3 GB), and trigger neck. The trigger service model has been rebuilt to the audit's load, hold and memory requirements. Still open (## Next steps): the secondary trigger peaks and the three trigger twin fields; the sear pivot pin, roller axle and centre-plate bore; the secondary nut spots (latched catch face, tip, nut pin); and the dowel-bound assembly.
 
 ---
 
@@ -65,6 +65,7 @@ Every row is read from the committed result JSONs in `docs/fe/trig/` (`nut_resul
 | Trigger `service_600_mu015` | `f98f21929436bdd2` | 110,540 / 63,318 | 2.85 GB / 35.7 s | 0.000 % | 0.0357 | fine density; FIX1 +0.42 N |
 | Trigger `service_517_mu030` | `1053994eae3819d1` | 110,607 / 63,359 | 2.81 GB / 36.0 s | 0.000 % | 0.0336 | fine density; FIX1 +0.43 N |
 | Trigger `service_517_mu015` | `d766e57ee015764a` | 110,649 / 63,389 | 2.82 GB / 33.8 s | 0.000 % | 0.0308 | fine density; FIX1 +0.39 N |
+| Trigger `service_pin_y60_600_mu030` | `67ff8fe550b95b82` | 110,909 / 63,598 | 2.84 GB / 35.3 s | 0.000 % | 0.0395 | sensitivity; FIX1 +0.30 N |
 
 Notes on the convergence column:
 - **Nut:** the governing quantity is the riser max principal s1 (brittle-hard D2, fatigue rows are s1): 499.7 → 518.0 MPa (+3.53 %). Von Mises moves +6.44 % raw, but the coarse pass carries a different contact force (N_ns 1005.9 vs 1043.1 N). Per newton of N_ns it moves +2.98 % (`change_vm_norm_pct`). Earlier versions of this table quoted +0.07 %, which was wrong.
@@ -118,7 +119,7 @@ Gaps over 15 % are explained in the last column.
 | `r9a_nut_sear_1p3mrad` | 3000 (contact) | 2883.0 / 2765.6 | **2897.8 / 2771.6** (\|y\|<=3.0) | 0.97 / 0.92 | +0.5 % / +0.2 %. |
 | `trigger_nut_pin_bending` (Ø3) | 1200 | 609.9 / 525.5 | 220.3 → 290.3 MPa (+24 %) between the h_riser passes, which do not refine the pin: **not converged**, not quoted | (~0.24) | Open (## Next steps). |
 | `trigger_sear_pin_bending` (Ø3) | 1200 | 834.6 / 719.1 | not converged: tie 322.1 → 399.8 (tie-band end); contact 214.4 → 231.0; not quoted | (< 0.35 at every density) | Every density so far is under half of the TRIG-HW bound (which put the whole 1200 N on the 7.0 mm centre plate). A converged value is in ## Next steps. |
-| `trigger_sear_bore_bearing` (4140) | 655 | 79.5 / 68.5 | **527.9** cheek interior, pin in contact (600 N); 210.0 tied | **527.9** cheek interior, pin in contact (600 N); 210.0 tied_U | +564 %: the hand formula (4/π)·R/(d·w) spreads the pin load over the 7.0 mm centre plate. In 3D the three-plate sear carries most of it through the 1.75 mm cheeks next to the side plates, and the pin's bending loads the cheek bores at their ends. The row under-states the bearing stress; the FE value is under Sy. |
+| `trigger_sear_bore_bearing` (4140) | 655 | 79.5 / 68.5 | **527.9** cheek interior, pin in contact (600 N); 210.0 tied | 0.81 | +564 %: the hand formula (4/π)·R/(d·w) spreads the pin load over the 7.0 mm centre plate. In 3D the three-plate sear carries most of it through the 1.75 mm cheeks next to the side plates, and the pin's bending loads the cheek bores at their ends. The row under-states the bearing stress; the FE value is under Sy. |
 | `trigger_trigger_pin_bending` (Ø3) | 1200 | 304.4 / 262.2 | not converged yet (see Next steps); 136.2 MPa fine pass at 600 N | ~0.11 | — |
 | `trigger_halves_bore_bearing` (7075) | 250 | 19.3 / 16.7 | not converged yet; 24.5 MPa fine pass | ~0.10 | — |
 | Sear body (new 3D spots) | 655 | — | cheek **469.2** (fine, 600 N); 388.2 at 517 N (mid) | 0.72 | no prior row |

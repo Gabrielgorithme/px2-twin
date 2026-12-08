@@ -1,6 +1,380 @@
 {
- "cases": {},
- "sensitivity": {},
+ "cases": {
+  "service_600_mu015": {
+   "key": "f98f21929436bdd2",
+   "N_st_N": 348.6,
+   "n_nodes": 110540,
+   "n_elements": 63318,
+   "mem_GB": 2.848,
+   "solve_s": 35.7,
+   "max_disp_mm": 0.0357,
+   "equilibrium": {
+    "applied_N": [
+     317.12,
+     0.0,
+     -93.01
+    ],
+    "reaction_N": [
+     -317.12,
+     -0.0,
+     93.01
+    ],
+    "net_residual_N": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "fix1_Rx_N": 0.418,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 182.16565016503523,
+     "at": [
+      -200.2742189643408,
+      1.2667858126193705,
+      -3.14256714520456
+     ],
+     "nodes": 110540
+    }
+   ],
+   "spots": {
+    "neck_bend_7075": {
+     "vm_MPa": 182.2,
+     "at_B": [
+      -200.274,
+      1.267,
+      -3.143
+     ]
+    },
+    "pocket_K_fillet_7075": {
+     "vm_MPa": 86.1,
+     "at_B": [
+      -198.213,
+      -3.323,
+      -1.999
+     ]
+    },
+    "trigger_bore_bearing_7075": {
+     "vm_MPa": 24.3,
+     "at_B": [
+      -217.022,
+      4.18,
+      5.02
+     ]
+    },
+    "trigger_pin_vm": {
+     "vm_MPa": 130.5,
+     "at_B": [
+      -217.208,
+      -5.356,
+      6.71
+     ]
+    },
+    "release_block_vm": {
+     "vm_MPa": 178.5,
+     "at_B": [
+      -197.681,
+      0.7,
+      -1.202
+     ]
+    },
+    "release_block_bc_patch_edge_vm": {
+     "vm_MPa": 178.5,
+     "at_B": [
+      -197.681,
+      0.7,
+      -1.202
+     ]
+    },
+    "release_block_s1_MPa": 216.8
+   }
+  },
+  "service_517_mu030": {
+   "key": "1053994eae3819d1",
+   "N_st_N": 327.5,
+   "n_nodes": 110607,
+   "n_elements": 63359,
+   "mem_GB": 2.813,
+   "solve_s": 36.0,
+   "max_disp_mm": 0.0336,
+   "equilibrium": {
+    "applied_N": [
+     297.93,
+     0.0,
+     -87.38
+    ],
+    "reaction_N": [
+     -297.93,
+     -0.0,
+     87.38
+    ],
+    "net_residual_N": [
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "fix1_Rx_N": 0.428,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 172.9534673208687,
+     "at": [
+      -200.09063803289388,
+      0.836759275749433,
+      -3.094853700290652
+     ],
+     "nodes": 110607
+    }
+   ],
+   "spots": {
+    "neck_bend_7075": {
+     "vm_MPa": 173.0,
+     "at_B": [
+      -200.091,
+      0.837,
+      -3.095
+     ]
+    },
+    "pocket_K_fillet_7075": {
+     "vm_MPa": 81.2,
+     "at_B": [
+      -198.737,
+      3.317,
+      -1.854
+     ]
+    },
+    "trigger_bore_bearing_7075": {
+     "vm_MPa": 22.3,
+     "at_B": [
+      -216.73,
+      3.938,
+      4.759
+     ]
+    },
+    "trigger_pin_vm": {
+     "vm_MPa": 120.8,
+     "at_B": [
+      -217.37,
+      5.391,
+      5.774
+     ]
+    },
+    "release_block_vm": {
+     "vm_MPa": 167.9,
+     "at_B": [
+      -197.681,
+      0.7,
+      -1.202
+     ]
+    },
+    "release_block_bc_patch_edge_vm": {
+     "vm_MPa": 167.9,
+     "at_B": [
+      -197.681,
+      0.7,
+      -1.202
+     ]
+    },
+    "release_block_s1_MPa": 198.9
+   }
+  },
+  "service_517_mu015": {
+   "key": "d766e57ee015764a",
+   "N_st_N": 300.2,
+   "n_nodes": 110649,
+   "n_elements": 63389,
+   "mem_GB": 2.822,
+   "solve_s": 33.8,
+   "max_disp_mm": 0.0308,
+   "equilibrium": {
+    "applied_N": [
+     273.09,
+     0.0,
+     -80.09
+    ],
+    "reaction_N": [
+     -273.09,
+     -0.0,
+     80.09
+    ],
+    "net_residual_N": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "fix1_Rx_N": 0.389,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 159.28797838539793,
+     "at": [
+      -200.09063803289388,
+      0.836759275749433,
+      -3.094853700290652
+     ],
+     "nodes": 110649
+    }
+   ],
+   "spots": {
+    "neck_bend_7075": {
+     "vm_MPa": 159.3,
+     "at_B": [
+      -200.091,
+      0.837,
+      -3.095
+     ]
+    },
+    "pocket_K_fillet_7075": {
+     "vm_MPa": 74.2,
+     "at_B": [
+      -198.737,
+      3.317,
+      -1.854
+     ]
+    },
+    "trigger_bore_bearing_7075": {
+     "vm_MPa": 20.6,
+     "at_B": [
+      -216.919,
+      3.791,
+      4.912
+     ]
+    },
+    "trigger_pin_vm": {
+     "vm_MPa": 103.9,
+     "at_B": [
+      -217.356,
+      -5.356,
+      5.699
+     ]
+    },
+    "release_block_vm": {
+     "vm_MPa": 157.1,
+     "at_B": [
+      -197.65,
+      1.503,
+      -1.163
+     ]
+    },
+    "release_block_bc_patch_edge_vm": {
+     "vm_MPa": 157.1,
+     "at_B": [
+      -197.65,
+      1.503,
+      -1.163
+     ]
+    },
+    "release_block_s1_MPa": 185.4
+   }
+  }
+ },
+ "sensitivity": {
+  "service_pin_y60_600_mu030": {
+   "key": "67ff8fe550b95b82",
+   "N_st_N": 380.3,
+   "n_nodes": 110909,
+   "n_elements": 63598,
+   "mem_GB": 2.838,
+   "solve_s": 35.3,
+   "max_disp_mm": 0.0395,
+   "equilibrium": {
+    "applied_N": [
+     345.96,
+     0.0,
+     -101.46
+    ],
+    "reaction_N": [
+     -345.96,
+     0.0,
+     101.46
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "fix1_Rx_N": 0.3,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 198.53095235187183,
+     "at": [
+      -200.18445330624644,
+      1.051058804693354,
+      -3.123666142436146
+     ],
+     "nodes": 110909
+    }
+   ],
+   "spots": {
+    "neck_bend_7075": {
+     "vm_MPa": 198.5,
+     "at_B": [
+      -200.184,
+      1.051,
+      -3.124
+     ]
+    },
+    "pocket_K_fillet_7075": {
+     "vm_MPa": 100.3,
+     "at_B": [
+      -198.834,
+      3.328,
+      -1.827
+     ]
+    },
+    "trigger_bore_bearing_7075": {
+     "vm_MPa": 25.6,
+     "at_B": [
+      -214.776,
+      4.988,
+      7.009
+     ]
+    },
+    "trigger_pin_vm": {
+     "vm_MPa": 66.5,
+     "at_B": [
+      -217.044,
+      5.288,
+      5.046
+     ]
+    },
+    "release_block_vm": {
+     "vm_MPa": 195.9,
+     "at_B": [
+      -197.681,
+      0.7,
+      -1.202
+     ]
+    },
+    "release_block_bc_patch_edge_vm": {
+     "vm_MPa": 195.9,
+     "at_B": [
+      -197.681,
+      0.7,
+      -1.202
+     ]
+    },
+    "release_block_s1_MPa": 239.3
+   }
+  }
+ },
  "service_600_mu030_coarse": {
   "key": "cc677a2f68caf051",
   "N_st_N": 380.3,
