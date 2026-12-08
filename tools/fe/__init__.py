@@ -28,7 +28,7 @@ from .case import (
     tie,
 )
 from .ccx import winder_ok
-from .twin import describe, export_all, fe_surface, map_to_twin, mask_not_converged
+from .twin import describe, export_all, fe_surface, manifest_entries, map_to_twin, mask_not_converged
 
 __all__ = [
     "solve", "load", "Result", "FEError", "MATERIALS",
@@ -36,5 +36,5 @@ __all__ = [
     "fix", "stabilize", "stabilize_321",
     "force", "pressure", "bearing", "contact", "tie",
     "case_key", "is_cached", "check_convergence", "checkpoint_solve", "build_reaction_audit",
-    "map_to_twin", "export_all", "fe_surface", "describe", "mask_not_converged", "winder_ok",
+    "map_to_twin", "export_all", "fe_surface", "describe", "mask_not_converged", "manifest_entries", "winder_ok",
 ]

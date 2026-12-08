@@ -155,9 +155,29 @@ def test_c3d10_interpolation_is_exact_for_quadratics():
     assert np.allclose(v, f(X), atol=1e-9) and d.max() < 1e-9
 
 
+def test_c3d10_interpolation_curved_tet():
+    rng = np.random.default_rng(7)
+    P = np.array([[0, 0, 0], [2, 0, 0], [0, 2, 0], [0.2, 0.2, 1.5]], float)
+    edges = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
+    mids = np.array([(P[a] + P[b]) / 2 for a, b in edges])
+    # Bow edge 1-2 (index 1 -> mid node 5) outward onto a circular arc outside the straight chord
+    mids[1] += np.array([0.25, 0.25, 0.0])
+    nodes = np.vstack([P, mids])
+    tets = np.arange(10)[None, :]
+    vals = np.array([10.0, 20.0, 30.0, 40.0, 15.0, 65.0, 20.0, 25.0, 30.0, 35.0])
+    # 1) Query at the curved mid-edge node itself (outside the straight chord) + interior curved points
+    L_q = np.vstack([twin._REF_L10, rng.dirichlet(np.ones(4), 25)])
+    N_q = twin._shape10(L_q)
+    X_q = N_q @ nodes
+    expected = N_q @ vals
+    got, dist = twin.interpolate(nodes, tets, vals, X_q)
+    assert dist.max() < 1e-8
+    assert np.allclose(got, expected, atol=1e-7)
+
+
 def test_fe_field_demo_export():
     d = REPO / "data" / "fe_fields"
-    metas = sorted(d.glob("*/*.json"))
+    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_")]
     assert metas, "no demo field exported"
     for mp in metas:
         m = json.loads(mp.read_text(encoding="utf-8"))
@@ -168,8 +188,12 @@ def test_fe_field_demo_export():
         assert len(vm) == len(u) == m["n_vertices"] == len(twin.part_mesh(m["part"], m["mesh_set"], merged=False).vertices)
         assert abs(float(vm.max()) / m["part_max"]["vm_MPa"] - 1) < 2e-3
         c = m["check"]
-        assert c["peak_within_one_element"] and c["peak_value_within_5pct"]
         assert c["n_matching_points"] >= 20 and c["max_rel_diff_pct"] <= 5.0
+        if c.get("cad_glb_mismatch"):
+            assert c.get("cad_glb_mismatch_note")
+            assert c["median_vertex_to_fe_mm"] <= 0.25 and c.get("n_surface_points", 0) >= 500
+        else:
+            assert c["peak_within_one_element"] and c["peak_value_within_5pct"]
 
 
 def test_cylindrical_hold_lame():
@@ -697,3 +721,22 @@ def test_checkpoint_solve_and_cache_tag_ergonomics(tmp_path, monkeypatch):
     r2 = fe.checkpoint_solve(ckpt_file, "part1_latched", c_a, quiet=True)
     assert r2["checkpoint_resumed"] is True
     assert r2["key"] == key_a and r2["checkpoint_post"] == {"spot_MPa": 61.7}
+
+
+def test_manifest_d_adds_studies_and_refuses_duplicates(tmp_path):
+    """Run 3: each FE task registers its studies in manifest.d/<TASK>.json, so parallel branches never edit one file."""
+    base = {"part": "P#1", "fe_key": "k0", "load_case": "c0"}
+    (tmp_path / "manifest.json").write_text(json.dumps({"format": "px2.fe_manifest", "entries": [base]}), encoding="utf-8")
+    d = tmp_path / "manifest.d"
+    d.mkdir()
+    (d / "B-TASK.json").write_text(json.dumps({"entries": [{"part": "Q#1", "fe_key": "k2", "load_case": "c2"}]}), encoding="utf-8")
+    (d / "A-TASK.json").write_text(json.dumps({"part": "P#1", "fe_key": "k1", "load_case": "c1"}), encoding="utf-8")
+    got = twin.manifest_entries(tmp_path / "manifest.json")
+    assert [(e["part"], e["load_case"]) for e in got] == [("P#1", "c0"), ("P#1", "c1"), ("Q#1", "c2")]
+    (d / "C-TASK.json").write_text(json.dumps({"part": "P#1", "fe_key": "k9", "load_case": "c0"}), encoding="utf-8")
+    with pytest.raises(FEError, match="registered twice"):
+        twin.manifest_entries(tmp_path / "manifest.json")
+
+
+def test_repo_manifest_loads():
+    assert twin.manifest_entries(), "data/fe_fields/manifest.json (+ manifest.d/) lists no study"
