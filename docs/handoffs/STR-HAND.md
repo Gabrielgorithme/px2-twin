@@ -162,7 +162,7 @@ same part, PlateSlider). Thresholds and theory unchanged.
 | Limb strain while cocking (Gabriel's accepted peak <= 0.81 %) | WARN above 0.77, FAIL 1.5 | 0.812 % rear stop (sliders) | 0.789 % rear stop on the teeth; hand-over 0.771 -> 0.758 % | under today's 0.81 % |
 | Limb strain latched (0.77 %) | 0.77 % | 0.761 % (full draw on the nut) | 0.758 % at the latched x | margin 0.012 % |
 | String static primary (STR-SIZE) | SF | 232.1 N at E 40 (sliders), 202.7 N at the nut | teeth 217.9 N at E 40 (Tp max, rear stop); nut 202.7 N | SF up on the teeth |
-| Nut vertical / sideways load | | not modelled | <= 1.1 N up; y cancels | negligible |
+| Nut vertical / sideways load | | not modelled | up to 78.3 N up at d 0.31 (resultant 99 N), 21 N at the teeth release, 1.1 N latched; y cancels | lowers the opening torque; resultant below the latched 328.3 N at every pose |
 
 No margin fails. Nothing to escalate.
 
