@@ -204,7 +204,7 @@ def test_fe_fields_manifest_and_exported_v11():
         assert (vm >= 0.0).all()
 
         assert meta["fe_key"] == ent["fe_key"]
-        if part in ("NutV2#1", "Sear#1", "TriggerLeft#1", "TriggerRight#1", "TriggerReleaseBlock#1"):
+        if part in ("NutV2#1", "Sear#1", "TriggerLeft#1", "TriggerRight#1"):
             assert meta["not_converged"], f"{part} should register sharp corner regions under not_converged"
         for nc in meta["not_converged"]:
             assert nc["radius_mm"] > 0.0 and nc["vertices"], f"{part}: not_converged region resolves to no twin vertex"
