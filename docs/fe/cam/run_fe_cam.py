@@ -979,9 +979,68 @@ def run_fixes(lcs: dict, *, where: str = "winder") -> dict:
     return res
 
 
+SY_7075_MPA = 503.0
+SY_TI64_MIN_MPA = 828.0       # Ti-6Al-4V annealed, AMS 4928 minimum (assumed, handbook)
+RHO_TI64_OVER_7075 = 4.43 / 2.81
+
+
+def summarize_fixes() -> dict:
+    """Write smallest_fixes.outcome_E40_c / not_converged from the committed candidates (no solving)."""
+    res = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    sf = res["smallest_fixes"]
+    cands = sf["candidates"]
+    nc = {}
+    for name, c in cands.items():
+        if c.get("converged") is not True:
+            why = "single mesh (no two-density check)" if c.get("converged") is None else (
+                f"two densities differ {c['change_pct']} % (peak moved toward the unfilleted z = 0 step)")
+            nc[name] = {"why": why, "h1_root_MPa_indicative": c["spots"]["cam_h1_boss_root"]["stress_MPa"],
+                        "peak_vm_MPa_indicative": c["peak_vm_MPa"]}
+    sf["not_converged"] = nc
+
+    def passes(c):
+        return (c.get("converged") is True and c["peak_vm_MPa"] <= SY_7075_MPA
+                and c["spots"]["cam_h1_boss_root"]["stress_MPa"] <= SY_7075_MPA
+                and c["spots"]["cam_post_root"]["stress_MPa"] <= SY_7075_MPA)
+
+    passing = [n for n, c in cands.items() if n.startswith("fixA") and passes(c)]
+    sf["fixA_passing"] = passing[0] if passing else None
+
+    base = res["cases"]["shot_154gr_E40_c"]
+    base_h1 = base["spots"]["cam_h1_boss_root"]["stress_MPa"]
+    a1 = cands.get("fixA_154_E40_h1r055")
+    out = {"passing": sf["fixA_passing"], "baseline_h1_root_MPa": base_h1}
+    if a1 is not None and a1.get("converged") is True:
+        ratio = a1["spots"]["cam_h1_boss_root"]["stress_MPa"] / base_h1
+        br = res["reference_p2_pick_bridge"]["shot_154gr_E35_p2_pick_BAL04"]
+        e35 = res["cases"]["shot_154gr_E35_p2_sized"]["spots"]["cam_h1_boss_root"]["stress_MPa"]
+        out["smallest_change"] = "fixA_154_E40_h1r055"
+        out["smallest_change_h1_root_MPa"] = a1["spots"]["cam_h1_boss_root"]["stress_MPa"]
+        out["smallest_change_peak_vm_MPa"] = a1["peak_vm_MPa"]
+        out["smallest_change_margin"] = round(SY_7075_MPA / a1["peak_vm_MPa"], 3)
+        out["h1_root_ratio_r055_over_r02"] = round(ratio, 4)
+        # linear cam: same geometry, Tp/Ts within 7 % of E40 (c) -> scale the H1 root by the same ratio (assumed linear)
+        out["r055_at_154gr_E35_p2_sized_h1_root_MPa_scaled"] = round(e35 * ratio, 1)
+        out["r055_at_154gr_E35_p2_pick_h1_root_MPa_scaled"] = round(br["h1_boss_root_MPa"] * ratio, 1)
+    out["material_option_Ti64"] = {
+        "label": "assumed (handbook Sy, same stresses: the cam is linear and loads are string-driven)",
+        "Sy_MPa": SY_TI64_MIN_MPA,
+        "margin_154gr_E40_c_baseline_geometry": round(SY_TI64_MIN_MPA / base["peak_vm_MPa"], 3),
+        "margin_dry_EA300_elastic": round(SY_TI64_MIN_MPA / res["cases"]["dry_fire_EA300_b_elastic"]["peak_vm_MPa"], 3),
+        "mass_g": round(sf["baseline_mass"]["mass_g"] * RHO_TI64_OVER_7075, 2),
+        "Izz_axle_g_mm2": round(sf["baseline_mass"]["Izz_axle_g_mm2"] * RHO_TI64_OVER_7075, 0),
+        "note": "+58 % cam mass and Izz change the shot dynamics (function 5): BAL / DRY-PAST would have to be re-run.",
+    }
+    sf["outcome_E40_c"] = out
+    res["smallest_fixes"] = sf
+    RESULTS_PATH.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    print(json.dumps({"not_converged": nc, "outcome_E40_c": out}, indent=1), flush=True)
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["probe", "main", "fixes"], default="main")
+    ap.add_argument("--stage", choices=["probe", "main", "fixes", "fixes_summary"], default="main")
     ap.add_argument("--where", choices=["winder", "local"], default="winder")
     args = ap.parse_args()
     lcs = get_load_cases()
@@ -990,6 +1049,9 @@ def main():
         print(json.dumps(out["sharp_corner_divergence"], indent=1), flush=True)
     elif args.stage == "fixes":
         run_fixes(lcs, where=args.where)
+        summarize_fixes()
+    elif args.stage == "fixes_summary":
+        summarize_fixes()
     else:
         run_main(lcs, where=args.where)
 

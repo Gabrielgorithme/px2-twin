@@ -164,12 +164,31 @@ def test_smallest_fixes_verified(cam_results: dict):
         assert abs(c["change_pct"]) <= 5.0, (name, c["change_pct"])
         assert c["h_at_peak"] <= 0.05, (name, c["h_at_peak"])
 
-    # the 154 gr E40 (c) fix: converged at its true peak, same baseline post mesh and loads, both roots <= 503 MPa
-    fa = fixes[sf["fixA_passing"]]
-    assert fa["converged"] is True and fa["h_at_peak"] <= 0.05
-    assert fa["spots"]["cam_post_root"]["stress_MPa"] <= 503.0
-    assert fa["spots"]["cam_h1_boss_root"]["stress_MPa"] <= 503.0
-    assert fa["peak_vm_MPa"] <= 503.0
+    # every candidate that is not converged is listed, with its indicative value (never quoted as a stress)
+    for name, c in fixes.items():
+        if c["converged"] is not True:
+            assert name in sf["not_converged"], name
+
+    out = sf["outcome_E40_c"]
+    assert out["passing"] == sf["fixA_passing"]
+    if sf["fixA_passing"] is not None:
+        # the 154 gr E40 (c) fix: converged at its true peak, same baseline post mesh and loads, both roots <= 503 MPa
+        fa = fixes[sf["fixA_passing"]]
+        assert fa["converged"] is True and fa["h_at_peak"] <= 0.05
+        assert fa["spots"]["cam_post_root"]["stress_MPa"] <= 503.0
+        assert fa["spots"]["cam_h1_boss_root"]["stress_MPa"] <= 503.0
+        assert fa["peak_vm_MPa"] <= 503.0
+    else:
+        # no function-keeping fix passes at E40 (c): the smallest change is converged and its number recorded
+        a1 = fixes[out["smallest_change"]]
+        assert a1["converged"] is True and abs(a1["change_pct"]) <= 5.0 and a1["h_at_peak"] <= 0.05
+        assert out["smallest_change_h1_root_MPa"] == a1["spots"]["cam_h1_boss_root"]["stress_MPa"]
+        assert max(a1["peak_vm_MPa"], a1["spots"]["cam_h1_boss_root"]["stress_MPa"]) > 503.0
+        assert out["smallest_change_h1_root_MPa"] < out["baseline_h1_root_MPa"]
+        # no converged candidate passes either
+        for name, c in fixes.items():
+            if name.startswith("fixA") and c["converged"] is True:
+                assert c["peak_vm_MPa"] > 503.0 or c["spots"]["cam_h1_boss_root"]["stress_MPa"] > 503.0, name
 
     # the dry-fire fix B: converged or explicitly listed as not converged; H1 root still fails (> 503 MPa)
     fb_name = "fixB_dry_EA300_r52_h102"

@@ -5688,6 +5688,7 @@
      "Izz_axle_g_mm2": 6915.38
     }
    }
-  }
+  },
+  "not_converged": {}
  }
 }
