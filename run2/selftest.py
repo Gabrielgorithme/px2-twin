@@ -1398,6 +1398,9 @@ def T63_ensure_solidworks_restarts_above_mem_limit():
     spec = importlib.util.spec_from_file_location("run2_under_test", os.path.join(KIT, "run2.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    # the module's paths point at the real run2_state: a STOP_NOW left there by a stopped run must not count here
+    mod.STOP = os.path.join(BASE, "t63_no_stop")
+    mod.STOP_NOW = os.path.join(BASE, "t63_no_stop_now")
 
     orig_mem = mod.sw_private_mem_gb
     orig_run = mod.subprocess.run
@@ -1574,6 +1577,8 @@ def T67_quick_merges_skip_slow_tests_and_a_red_main_is_not_blamed_on_the_next_tr
     st = json.load(open(os.path.join(c.root, "run2_state", "state.json")))
     assert st.get("main_red") == ["px2_twin/sims/bolt/test_rail.py"], st.get("main_red")
     assert st.get("merges_since_full") == 2 and not st.get("green_sha"), (st.get("merges_since_full"), st.get("green_sha"))
+    quick = json.loads(c.text("suite_durations_quick.json") or "{}")
+    assert "px2_twin/sims/bolt/test_rail.py" in quick, ("the quick run's file times go to their own file", quick)
 
 
 @test

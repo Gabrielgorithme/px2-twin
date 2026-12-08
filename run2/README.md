@@ -63,7 +63,7 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
   trains and the periodic full suite (`full_suite_every`) run everything, and only that full run marks `main` green.
   A full run that fails first reruns the failing files on `main` alone: files already red there are not blamed on the
   train (the train merges if nothing else fails), and are written to `run2_state\MAIN_RED.md` and `main_red` in
-  `state.json` until a green full run clears them. Runs with a marker do not update `suite_durations.json`.
+  `state.json` until a green full run clears them. Runs with a marker keep their own file times (`suite_durations_quick.json`, seeded from `run2/suite_durations_quick_seed.json`) to split the quick runs.
 - **FE studies in `data/fe_fields/manifest.d/<TASK>.json`** so parallel FE tasks never edit one manifest
   (`tools.fe.manifest_entries`; a part and load case registered twice is refused).
 

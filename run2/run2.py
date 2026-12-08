@@ -1249,13 +1249,17 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
     return res, round(time.time() - t0, 1), (out + err)[-1500:]
 
 
-def suite_times_path() -> str:
-    return os.path.join(STATE, "suite_durations.json")
+def suite_times_path(quick: bool = False) -> str:
+    return os.path.join(STATE, "suite_durations_quick.json" if quick else "suite_durations.json")
 
 
-def load_suite_times() -> dict[str, float]:
-    """Seconds per test file, measured by the last sharded full suite (the seed in run2/ until there is one)."""
-    for p in (suite_times_path(), os.path.join(HERE, "suite_durations_seed.json")):
+def load_suite_times(quick: bool = False) -> dict[str, float]:
+    """Seconds per test file, measured by the last sharded full suite (the seed in run2/ until there is one).
+    quick=True: the times of runs with merge_quick_marker (slow tests left out), falling back to the full ones."""
+    paths = [suite_times_path(), os.path.join(HERE, "suite_durations_seed.json")]
+    if quick:
+        paths[:0] = [suite_times_path(True), os.path.join(HERE, "suite_durations_quick_seed.json")]
+    for p in paths:
         try:
             with open(p, encoding="utf-8") as f:
                 data = json.load(f)
@@ -1439,7 +1443,7 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
         return None
     bpats = pattern_list(settings.get("browser_test_paths"))
     group_pats = bpats if settings.get("suite_browser_one_shard", True) else None
-    shards = plan_shards(counts, load_suite_times(), n, group_pats=group_pats)
+    shards = plan_shards(counts, load_suite_times(bool(marker)), n, group_pats=group_pats)
     threads = int(settings.get("suite_shard_threads") or max(1, int(settings["omp_threads"]) // len(shards)))
     env = compute_env(dict(settings, omp_threads=threads))
     xdir = tempfile.mkdtemp(prefix="run2_suite_")
@@ -1478,7 +1482,7 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     verdicts = [r[0] for r in results]
     res = next((v for v in ("stopped", "fail", "timeout") if v in verdicts), "pass")
     is_partial = only_files is not None or bool(exclude_pats)
-    bad_files = record_suite_times(xdir, len(shards), counts, prune=not is_partial, save=not marker)
+    bad_files = record_suite_times(xdir, len(shards), counts, prune=not is_partial, quick=bool(marker))
     retry_note, retry_tail = "", ""
     retries = int(settings.get("browser_flake_retries") or 0)
     if res == "fail" and retries > 0 and bad_files and bpats and all(matches_any(bpats, f) for f in bad_files):
@@ -1524,9 +1528,9 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     return res, "\n".join(parts + [head])      # the summary goes last: readers keep the end of this text
 
 
-def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = True, save: bool = True) -> list[str]:
-    """Seconds per test file from the shards' JUnit reports, kept for the next split (not with save=False: a run
-    with a marker leaves tests out, its file times would be too short). Best effort: never fails a run.
+def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = True, quick: bool = False) -> list[str]:
+    """Seconds per test file from the shards' JUnit reports, kept for the next split (quick=True: a run with a
+    marker leaves tests out, so its times go to their own file). Best effort: never fails a run.
     Returns the test files with a failed or errored test (pytest's order), for the merge train."""
     import xml.etree.ElementTree as ET
     secs: dict[str, float] = {}
@@ -1550,16 +1554,16 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = 
         os.rmdir(xdir)
     except OSError:
         pass
-    if not secs or not save:
+    if not secs:
         return bad
-    times = {k: v for k, v in load_suite_times().items() if (not prune or k in counts)}
+    times = {k: v for k, v in load_suite_times(quick).items() if (not prune or k in counts)}
     times.update({k: round(v, 2) for k, v in secs.items() if k in counts})
     try:
-        tmp = suite_times_path() + ".tmp"
+        tmp = suite_times_path(quick) + ".tmp"
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             json.dump(dict(sorted(times.items())), f, indent=1)
             f.write("\n")
-        os.replace(tmp, suite_times_path())
+        os.replace(tmp, suite_times_path(quick))
     except OSError:
         pass
     return bad

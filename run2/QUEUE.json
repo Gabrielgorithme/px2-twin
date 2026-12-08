@@ -29,6 +29,7 @@
   "full_suite_every": 5,
   "tier3_always_full": false,
   "merge_affected_only": true,
+  "merge_quick_marker": "not slow",
   "browser_gate": true,
   "browser_flake_retries": 1,
   "targeted_allow_parallel": true,
