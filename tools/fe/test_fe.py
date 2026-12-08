@@ -177,7 +177,7 @@ def test_c3d10_interpolation_curved_tet():
 
 def test_fe_field_demo_export():
     d = REPO / "data" / "fe_fields"
-    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_")]
+    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_") and p.parent.name != "manifest.d"]   # manifest.d/ holds study registrations (Run 3), not fields
     assert metas, "no demo field exported"
     for mp in metas:
         m = json.loads(mp.read_text(encoding="utf-8"))
@@ -208,6 +208,70 @@ def test_cylindrical_hold_lame():
     ur = (U[:, 0] * X[:, 0] + U[:, 1] * X[:, 1]) / rad
     assert abs(float(ur[inner].mean()) / cf["ur_inner"] - 1) < 0.02
     assert float(np.abs(ur[outer]).max()) < 1e-6 * cf["ur_inner"] * 1e3   # held radially (global frd output)
+
+
+def test_rot_inertia_zero_force_exact_torque():
+    """fe.rot_inertia produces zero net force and exact torque about any axis on a C3D10 mesh."""
+    from tools.fe import mesh as fe_mesh
+
+    c = dict(name="rot_unit", geometry={"box": [0, 0, 0, 12, 8, 5]}, h=3.0)
+    m, _ = fe_mesh.build_mesh(c, 3.0, [])
+    origin = [2.0, -3.0, 1.0]
+    axis = [0.0, 0.0, 1.0]
+    spec = fe.rot_inertia(origin, axis, -1234.5)["rot_inertia"]
+    ids, f = ccx._rot_inertia_nodal(m, spec)
+    net_F = f.sum(0)
+    net_M = np.cross(m.nodes[ids] - np.array(origin), f).sum(0)
+    assert np.linalg.norm(net_F) < 1e-10
+    assert abs(float(net_M[2]) - (-1234.5)) < 1e-9
+
+
+def test_cylindrical_transform_cload_equilibrium(tmp_path):
+    """*CLOAD on nodes with *TRANSFORM TYPE=C transforms global forces to local (r, theta, z) cleanly."""
+    from tools.fe import case as fe_case, mesh as fe_mesh
+
+    c = fe_case.normalise(dict(
+        name="cyl_cload_eq",
+        geometry={"box": [2, -4, 0, 8, 8, 4]},
+        material="7075-T6",
+        h=3.0,
+        converge=False,
+        fix=[fe.fix(fe.plane("x", 2), "x", cyl=[[0, 0, 0], [0, 0, 1]])],
+        loads=[
+            fe.force(fe.plane("y", 4), [100.0, -50.0, 0.0]),
+            fe.rot_inertia([0, 0, 0], [0, 0, 1], 400.0),
+        ],
+    ))
+    m, _ = fe_mesh.build_mesh(c, c["h"], [])
+    inp = tmp_path / "cyl_cload_eq.inp"
+    info = ccx.write_inp(inp, m, c)
+
+    fix0_nodes, cl_loc = set(), {}
+    mode = None
+    for ln in inp.read_text(encoding="ascii").splitlines():
+        if ln.startswith("*"):
+            up = ln.upper()
+            mode = "F0" if up.startswith("*NSET, NSET=FIX0") else ("C" if up.startswith("*CLOAD") else None)
+            continue
+        if mode == "F0":
+            fix0_nodes.update(int(x) for x in ln.split(",") if x.strip())
+        elif mode == "C":
+            nid, dof, val = ln.split(",")
+            cl_loc.setdefault(int(nid), np.zeros(3))[int(dof) - 1] += float(val)
+
+    assert fix0_nodes
+    fg_sum = np.zeros(3)
+    for nid, f in cl_loc.items():
+        if nid in fix0_nodes:
+            p = m.nodes[nid - 1]
+            er = np.array([p[0], p[1], 0.0])
+            er /= np.linalg.norm(er)
+            et = np.cross([0.0, 0.0, 1.0], er)
+            fg_sum += f[0] * er + f[1] * et + f[2] * np.array([0.0, 0.0, 1.0])
+        else:
+            fg_sum += f
+    assert np.allclose(fg_sum, info["applied"], atol=1e-6)
+    assert np.allclose(info["applied"], [100.0, -50.0, 0.0], atol=1e-6)
 
 
 def test_winder_runner_delegation(tmp_path, monkeypatch):

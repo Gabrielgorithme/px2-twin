@@ -23,6 +23,7 @@ from .case import (
     plane,
     point,
     pressure,
+    rot_inertia,
     stabilize,
     stabilize_321,
     tie,
@@ -34,7 +35,7 @@ __all__ = [
     "solve", "load", "Result", "FEError", "MATERIALS",
     "plane", "box", "cyl", "ball", "point",
     "fix", "stabilize", "stabilize_321",
-    "force", "pressure", "bearing", "contact", "tie",
+    "force", "pressure", "bearing", "rot_inertia", "contact", "tie",
     "case_key", "is_cached", "check_convergence", "checkpoint_solve", "build_reaction_audit",
     "map_to_twin", "export_all", "fe_surface", "describe", "mask_not_converged", "manifest_entries", "winder_ok",
 ]
