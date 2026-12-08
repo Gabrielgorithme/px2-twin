@@ -337,6 +337,7 @@ def solve_plateslider(loads: dict, res: dict) -> None:
             h=0.85,
             h_peak=0.15,
             converge=converge,
+            second_order_linear=True,
             refine=[
                 dict(at=[notch_b[0], y_sign * 9.5, notch_b[1]], r=3.0, h=0.25),
                 dict(at=[2.0, y_sign * 8.1, 16.5], r=2.5, h=0.35),
@@ -690,6 +691,7 @@ def solve_platearm(loads: dict, res: dict) -> None:
             curvature=8,
             h_peak=0.25,
             converge=converge,
+            second_order_linear=True,
             refine=[
                 dict(at=[-133.5, y_sign * 10.5, -3.5], r=10.0, h=0.8),
                 dict(at=[-144.133, y_sign * 11.0, -4.549], r=4.5, h=0.45),
@@ -779,6 +781,7 @@ def solve_midarm(loads: dict, res: dict) -> None:
             h=2.5,
             h_peak=0.25,
             converge=converge,
+            second_order_linear=True,
             refine=[
                 dict(at=[-19.178, y_sign * 1.25, 6.0], r=6.5, h=0.35),
                 dict(at=[-144.133, y_sign * 3.2, -4.549], r=5.5, h=0.35),

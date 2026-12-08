@@ -131,7 +131,7 @@ def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: fl
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0 if "part" in c["geometry"] else c.get("curvature", 12))
         gmsh.option.setNumber("Mesh.MeshSizeMin", min([h / 10.0] + [b["h"] * 0.7 for b in balls]))
         gmsh.option.setNumber("Mesh.ElementOrder", 2)
-        if "part" in c["geometry"]:
+        if "part" in c["geometry"] or c.get("second_order_linear"):
             # a twin part is a faceted STL: straight mid-edge nodes (no curvature to follow), and gmsh's high-order
             # optimiser aborts the process ("Failed to reach critical value ... ScaledJac") on reparametrised facets
             gmsh.option.setNumber("Mesh.SecondOrderLinear", 1)

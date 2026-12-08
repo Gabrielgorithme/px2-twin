@@ -179,8 +179,10 @@ DEFAULTS = dict(
 
 
 def normalise(case: dict) -> dict:
-    # Optional additive keys ("ties", "not_converged") stay omitted when not passed so existing cache keys remain valid.
-    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged"}
+    # Optional additive keys ("ties", "not_converged", "second_order_linear") stay omitted when not passed so existing
+    # cache keys remain valid. second_order_linear=True: straight mid-side nodes on a STEP too (gmsh's high-order
+    # optimiser aborts the whole process on some STEP fillets: "Failed to reach critical value ... ScaledJac", FE-COCK).
+    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged", "second_order_linear"}
     if unknown:
         raise FEError(f"unknown case key(s) {sorted(unknown)}; allowed: geometry, {', '.join(sorted(DEFAULTS))}")
     if "geometry" not in case:
