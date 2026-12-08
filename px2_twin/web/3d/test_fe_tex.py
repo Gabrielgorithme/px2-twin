@@ -134,7 +134,11 @@ def test_export_all_idempotent_and_never_solves(tmp_path, monkeypatch):
 
     monkeypatch.setattr(fe_api, "solve", fail_solve)
     man = json.loads((REPO / "data" / "fe_fields" / "manifest.json").read_text(encoding="utf-8"))
-    expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in man.get("entries", []))
+    entries = list(man.get("entries", []))
+    # export_all also reads every manifest.d/<TASK>.json (docs/fe/CALCULIX.md step 5)
+    for mp in sorted((REPO / "data" / "fe_fields" / "manifest.d").glob("*.json")):
+        entries += json.loads(mp.read_text(encoding="utf-8")).get("entries", [])
+    expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in entries)
     r1 = fe.export_all(out_root=tmp_path, quiet=True)
     assert len(r1["exported"]) == expected_n >= 2 and r1["skipped"] == []
     m1 = (tmp_path / "SliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.json")
