@@ -329,8 +329,7 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             applied += r_f.sum(0)
             loads_applied.append(dict(index=i, kind="rot_inertia", torque_Nmm=float(ld["rot_inertia"]["torque_Nmm"]),
                                       actual_N=[float(v) for v in r_f.sum(0)]))
-            cl += [f"{n + 1},{d + 1},{v:.9g}
-" for n, row in zip(r_ids, r_f) for d, v in enumerate(row) if v != 0.0]
+            cl += [f"{n + 1},{d + 1},{v:.9g}\n" for n, row in zip(r_ids, r_f) for d, v in enumerate(row) if v != 0.0]
             continue
         fidx = faces_or_fail(mesh, ld["on"], f"load {i}")
         if "pressure" in ld:

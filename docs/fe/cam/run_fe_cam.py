@@ -44,6 +44,7 @@ from docs.fe.cam.cam_loads import (  # noqa: E402
 OUT_DIR = Path(__file__).resolve().parent
 RESULTS_PATH = OUT_DIR / "results.json"
 PROBE_PATH = OUT_DIR / "probe_cache.json"
+CKPT_PATH = REPO / "scratch" / "fe_cam_checkpoint.json"
 
 # Key feature locations (part frame)
 SHARP_CORNER_PART = [-3.085, 11.020, 0.000]
@@ -519,7 +520,8 @@ def _solve_resilient(case: dict, where: str = "winder", timeout_s: float = 1800.
     last_err: fe.FEError | None = None
     for attempt in range(3):
         try:
-            return fe.solve(case, where="winder", timeout_s=timeout_s)
+            # checkpointed: a killed batch resumes from the cache, never relaunching a finished solve (Run 3 rule)
+            return fe.checkpoint_solve(CKPT_PATH, case["name"], case, where="winder", timeout_s=timeout_s)
         except fe.FEError as e:
             msg = str(e).lower()
             if "stopped responding" not in msg and "timed out" not in msg and "unreachable" not in msg:
@@ -625,6 +627,8 @@ def solve_and_pack(
         "spots": sp,
         "label": "simulated",
     }
+    print(f"[FE-CAM] {name}: peak {info['peak_vm_MPa']} MPa at part {info['peak_at_part_mm']} h {info['h_at_peak']} "
+          f"conv {info['converged']} ({info['change_pct']} %) Mz_eq_err {eq.get('moment_equilibrium_err_pct')} %", flush=True)
     peeq = _get_peeq(r, fld)
     if peeq is not None:
         info["max_peeq"] = round(float(np.nanmax(peeq)), 6)
