@@ -143,7 +143,8 @@ def base_fields_and_refine(
         dr = f"(Sqrt((x-({ax[0]:.6f}))^2+(y-({ax[1]:.6f}))^2)-{11.0 + 0.293 * rho:.4f})"
         dz = f"(z-({Z_B0 - 0.293 * rho:.6f}))"
         d = (f"Sqrt({dr}^2+{dz}^2+Max(0,(-10.2)-{xp})^2+Max(0,{xp}-(-2.4))^2+Max(0,(3.5)-{yp})^2)")
-        fields.append(f"{h_root_h1:.4f}+1.300*Max(0,{d}-{0.80 * rho:.4f})")
+        # coarser than the H1 tube: at h 0.04 over the 9 mm edge the first try meshed to 752 k nodes
+        fields.append(f"{max(h_root_h1, 0.07):.4f}+1.300*Max(0,{d}-{0.60 * rho:.4f})")
     # Tiny anchor ball guarantees tools/fe MeshSizeMin drops to 0.7 * min(h_root)
     p_anchor = part_to_B([H1_C_PART[0], H1_C_PART[1] - (h1_r + 0.30 * h1_root_r), -0.30 * h1_root_r]).tolist()
     refine = [{"at": p_anchor, "r": 0.08, "h": min(h_root_post, h_root_h1)}]

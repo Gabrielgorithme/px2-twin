@@ -6285,8 +6285,371 @@
      "mass_g": 19.4527,
      "Izz_axle_g_mm2": 7574.62
     }
+   },
+   "fixA_154_E40_h1r055_fine": {
+    "fe_key": "df7a0c4efdddd135",
+    "name": "cam_fixA_154_E40_h1r055_fine",
+    "load_case": {
+     "label": "simulated (AS-SIZE-FE setting c 154 gr peak, E 40 GPa)",
+     "case_group": "shot_peak",
+     "Tp_N": 848.5,
+     "Ts_N": 1829.8,
+     "axle_sim_N": 2297.9,
+     "phi_deg": 278.7413243541743,
+     "t_p_part": [
+      -7.025762365068428,
+      29.25675513853997,
+      2.1
+     ],
+     "u_p_part": [
+      0.9883845334450904,
+      -0.1519737281457916,
+      0.0
+     ],
+     "u_s_part": [
+      0.5749580688470873,
+      -0.8181828762982195,
+      0.0
+     ],
+     "a_s_deg": 214.4388015771105,
+     "physical_Mp_Nmm": -23631.55,
+     "physical_Ms_Nmm": 20127.8,
+     "physical_Mz_Nmm": -3503.75,
+     "r_cable_mm": 11.0,
+     "d_prim_mm": 0.0
+    },
+    "fix_mode": "frictionless_pin",
+    "n_nodes": 349030,
+    "n_elements": 246677,
+    "h_at_peak": 0.0324,
+    "peak_vm_MPa": 507.74,
+    "peak_at_B_mm": [
+     -60.516,
+     71.228,
+     23.297
+    ],
+    "peak_at_part_mm": [
+     -5.841,
+     13.244,
+     -0.021
+    ],
+    "allowable_MPa": 503.0,
+    "u": 1.0094,
+    "margin": 0.9907,
+    "converged": true,
+    "change_pct": -0.368,
+    "convergence": "-0.4 % from local h 0.06 to 0.03 mm -> converged",
+    "peaks_by_pass": [
+     {
+      "vm": 507.7710719005761,
+      "at": [
+       -60.53567250289717,
+       71.23799057206344,
+       23.3000922276229
+      ],
+      "nodes": 342416
+     },
+     {
+      "vm": 509.6034521865911,
+      "at": [
+       -60.58504253763217,
+       71.21931461571243,
+       23.297737796353115
+      ],
+      "nodes": 344574
+     },
+     {
+      "vm": 507.7358478584088,
+      "at": [
+       -60.51620818013558,
+       71.22830287471041,
+       23.29668279169431
+      ],
+      "nodes": 349030
+     }
+    ],
+    "max_disp_mm": 0.2621,
+    "linear": true,
+    "solve_s": 1002.2,
+    "mem_GB": 12.45,
+    "equilibrium": {
+     "fix_mode": "frictionless_pin",
+     "target_F_B_N": [
+      -1729.55,
+      1796.52,
+      -0.0
+     ],
+     "applied_B_N": [
+      -1729.55,
+      1796.52,
+      -0.0
+     ],
+     "reaction_FIX0_B_N": [
+      1730.45,
+      -1795.41,
+      0.0
+     ],
+     "reaction_total_B_N": [
+      1729.43,
+      -1796.98,
+      0.0
+     ],
+     "applied_vs_target_err_pct": 0.0,
+     "equilibrium_err_pct": 0.019,
+     "physical_Mp_Nmm": -23631.55,
+     "physical_Ms_Nmm": 20127.8,
+     "physical_target_Mz_Nmm": -3503.75,
+     "applied_strings_Mz_Nmm": -3492.32,
+     "applied_inertia_Mz_Nmm": 3503.75,
+     "applied_total_Mz_Nmm": 11.43,
+     "antirot_RF_N": 1.87,
+     "antirot_Mz_Nmm": -1.51,
+     "strings_Mz_vs_physical_err_pct": 0.048,
+     "moment_equilibrium_err_pct": 0.042
+    },
+    "spots": {
+     "cam_post_root": {
+      "stress_MPa": 474.64,
+      "vm_MPa": 474.64,
+      "tau_max_MPa": 260.64,
+      "at_part_mm": [
+       11.1,
+       4.692,
+       0.309
+      ],
+      "at_B_mm": [
+       -76.579,
+       81.334,
+       23.626
+      ]
+     },
+     "cam_post_groove": {
+      "stress_MPa": 261.12,
+      "vm_MPa": 261.12,
+      "tau_max_MPa": 139.36,
+      "at_part_mm": [
+       12.58,
+       11.059,
+       2.1
+      ],
+      "at_B_mm": [
+       -78.651,
+       75.135,
+       25.417
+      ]
+     },
+     "cam_post_lug": {
+      "stress_MPa": 346.19,
+      "vm_MPa": 346.19,
+      "tau_max_MPa": 186.97,
+      "at_part_mm": [
+       11.049,
+       4.704,
+       0.278
+      ],
+      "at_B_mm": [
+       -76.529,
+       81.318,
+       23.595
+      ]
+     },
+     "cam_h1_boss_root": {
+      "stress_MPa": 507.74,
+      "vm_MPa": 507.74,
+      "tau_max_MPa": 282.98,
+      "at_part_mm": [
+       -5.841,
+       13.244,
+       -0.021
+      ],
+      "at_B_mm": [
+       -60.516,
+       71.228,
+       23.297
+      ]
+     },
+     "cam_h1_groove": {
+      "stress_MPa": 216.85,
+      "vm_MPa": 216.85,
+      "tau_max_MPa": 116.38,
+      "at_part_mm": [
+       -5.834,
+       14.594,
+       -0.889
+      ],
+      "at_B_mm": [
+       -60.65,
+       69.886,
+       22.428
+      ]
+     },
+     "cam_h1_hole_wall": {
+      "stress_MPa": 186.22,
+      "vm_MPa": 186.22,
+      "tau_max_MPa": 96.17,
+      "at_part_mm": [
+       -4.701,
+       20.791,
+       -3.2
+      ],
+      "at_B_mm": [
+       -62.36,
+       63.822,
+       20.117
+      ]
+     },
+     "cam_h1_lobe": {
+      "stress_MPa": 470.74,
+      "vm_MPa": 470.74,
+      "tau_max_MPa": 236.72,
+      "at_part_mm": [
+       -3.089,
+       12.044,
+       0.33
+      ],
+      "at_B_mm": [
+       -63.143,
+       72.682,
+       23.647
+      ]
+     },
+     "cam_bore_sleeve_bearing_vm": {
+      "stress_MPa": 76.69,
+      "vm_MPa": 76.69,
+      "tau_max_MPa": 41.95,
+      "at_part_mm": [
+       -2.056,
+       4.558,
+       -1.066
+      ],
+      "at_B_mm": [
+       -63.468,
+       80.232,
+       22.251
+      ]
+     },
+     "cam_bore_shear_out": {
+      "stress_MPa": 43.98,
+      "vm_MPa": 79.07,
+      "tau_max_MPa": 43.98,
+      "at_part_mm": [
+       -8.763,
+       -2.0,
+       -4.2
+      ],
+      "at_B_mm": [
+       -56.174,
+       86.131,
+       19.117
+      ]
+     },
+     "cam_bore_hub_groove_wall": {
+      "stress_MPa": 131.31,
+      "vm_MPa": 131.31,
+      "tau_max_MPa": 75.74,
+      "at_part_mm": [
+       5.986,
+       0.447,
+       2.1
+      ],
+      "at_B_mm": [
+       -71.088,
+       85.08,
+       25.417
+      ]
+     },
+     "cam_bore_sleeve_bearing_rr": {
+      "stress_MPa": 60.48,
+      "vm_MPa": 76.69,
+      "at_part_mm": [
+       -2.056,
+       4.558,
+       -1.066
+      ],
+      "at_B_mm": [
+       -63.468,
+       80.232,
+       22.251
+      ]
+     },
+     "z0_step_region": {
+      "stress_MPa": 877.09,
+      "vm_MPa": 877.09,
+      "at_part_mm": [
+       -3.085,
+       11.018,
+       -0.0
+      ],
+      "at_B_mm": [
+       -63.051,
+       73.704,
+       23.317
+      ]
+     },
+     "sharp_corner_z0_step": {
+      "vm_MPa": 877.09,
+      "at_part_mm": [
+       -3.085,
+       11.018,
+       -0.0
+      ],
+      "at_B_mm": [
+       -63.051,
+       73.704,
+       23.317
+      ]
+     }
+    },
+    "label": "simulated",
+    "mass_props": {
+     "volume_mm3": 6175.98,
+     "mass_g": 17.3545,
+     "Izz_axle_g_mm2": 6566.6
+    }
    }
   },
-  "not_converged": {}
+  "not_converged": {
+   "fixA_154_E40_h1r055_diag": {
+    "why": "single mesh (no two-density check)",
+    "h1_root_MPa_indicative": 567.87,
+    "peak_vm_MPa_indicative": 567.87
+   },
+   "fixA_154_E40_h1r90_f055": {
+    "why": "two densities differ -5.834 % (peak moved toward the unfilleted z = 0 step)",
+    "h1_root_MPa_indicative": 554.97,
+    "peak_vm_MPa_indicative": 554.97
+   },
+   "fixA_154_E40_h1r055": {
+    "why": "peak moved off the refined arc: h 0.1016 mm at the peak (> 0.05)",
+    "h1_root_MPa_indicative": 527.01,
+    "peak_vm_MPa_indicative": 527.01
+   },
+   "fixB_dry_EA300_r52_h102": {
+    "why": "single mesh (no two-density check)",
+    "h1_root_MPa_indicative": 1507.54,
+    "peak_vm_MPa_indicative": 1673.57
+   }
+  },
+  "fixA_passing": null,
+  "outcome_E40_c": {
+   "passing": null,
+   "baseline_h1_root_MPa": 724.54,
+   "smallest_change": "fixA_154_E40_h1r055_fine",
+   "smallest_change_h1_root_MPa": 507.74,
+   "smallest_change_peak_vm_MPa": 507.74,
+   "smallest_change_margin": 0.991,
+   "h1_root_ratio_r055_over_r02": 0.7008,
+   "r055_at_154gr_E35_p2_sized_h1_root_MPa_scaled": 349.2,
+   "r055_at_154gr_E35_p2_pick_h1_root_MPa_scaled": 367.7,
+   "material_option_Ti64": {
+    "label": "assumed (handbook Sy, same stresses: the cam is linear and loads are string-driven)",
+    "Sy_MPa": 828.0,
+    "margin_154gr_E40_c_baseline_geometry": 1.143,
+    "margin_dry_EA300_elastic": 0.606,
+    "mass_g": 27.34,
+    "Izz_axle_g_mm2": 10337.0,
+    "note": "+58 % cam mass and Izz change the shot dynamics (function 5): BAL / DRY-PAST would have to be re-run."
+   }
+  }
  }
 }
