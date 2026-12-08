@@ -141,6 +141,9 @@ function walk(state) {
 
 // VIEW-BLACK: the Black theme's surfaces in numbers. Every visible box of the page chrome with a background of its own
 // (alpha > 0) that is not black, the page and the 3D viewport's pixels (the drawing buffer is kept for checks).
+// Not surfaces, so kept as in Dark: verdict badges (green / amber / red signal), data swatches (energy split, effort
+// bands) and the timeline slider's native track (a control's ink: black would hide it on black).
+const NOT_SURFACE = ".badge.ok,.badge.warn,.badge.fail,.badge.nv,.badge.assumed,.wsst-pass,.wsst-warn,.wsst-fail,.wsprov-assumed,.ebar .seg,.etab .sw,.cbands i,.sw,input[type=range]";
 const isBlackBg = (b) => !b || b.a === 0 || (b.c[0] === 0 && b.c[1] === 0 && b.c[2] === 0);
 function nonBlack(state) {
   const out = [];
@@ -152,7 +155,7 @@ function nonBlack(state) {
     if (r.width * r.height < 6000 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
     let vis = true;
     for (let a = el; a && a !== document.documentElement; a = a.parentElement) { const q = getComputedStyle(a); if (q.display === "none" || q.visibility === "hidden" || q.opacity === "0" || a.hidden) { vis = false; break; } }
-    if (!vis || el.matches("canvas,#view,#view *")) continue;
+    if (!vis || el.matches("canvas,#view,#view *") || el.matches(NOT_SURFACE)) continue;
     out.push(`${state}: ${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}.${String(el.className).split(" ")[0]} ${s.backgroundColor} ${Math.round(r.width)}x${Math.round(r.height)}`);
   }
   return out;
@@ -234,7 +237,7 @@ export async function measureTheme({ body, phone, black = false }) {
     res.black.canvas_not_black = Object.entries(res.canvases_after).concat(Object.entries(res.canvases)).filter(([, v]) => v.paper !== "#000000").map(([k, v]) => `${k} ${v.paper} ${v.paper_share}`);
     const vp = res.black.viewport;
     res.black.viewport_black = !!vp && vp.mode_rgb.every((x) => x === 0) && vp.corners_max.every((x) => x === 0);
-    res.black.page_black = res.black.page_bg === "rgb(0, 0, 0)";
+    res.black.page_black = res.black.page_bg === "rgb(0, 0, 0)" && res.black.html_bg === "rgb(0, 0, 0)";
     res.black.pass = res.black.page_black && res.black.viewport_black && !res.black.canvas_not_black.length && !res.black.nonblack.length;
   }
   res.pass = (!black || res.black.pass) && !res.unmapped.length && !res.dom.offenders.length && !res.dom.light.length && !res.canvas_offenders.length && res.effort.unchanged && !res.effort.collide.length

@@ -85,8 +85,11 @@ def test_server_passes_accuracy_through(tmp_path):
 def test_black_everything(tmp_path, twin_server):
     r = _run(tmp_path, twin_server, "themecheck=black", "va-theme-check")
     b = r["black"]
+    print("VIEW-BLACK black:", json.dumps({"viewport": b["viewport"], "page": b["page_bg"], "html": b["html_bg"],
+          "min_text": r["paint"]["min_text"], "min_series": r["paint"]["min_series"], "dom_min": round(r["dom"]["min_contrast"], 2),
+          "texts": r["dom"]["texts"], "canvases": len(r["canvases_after"]), "states": r["dom"]["states"]}))
     assert b["page_black"] and b["viewport_black"], (b["page_bg"], b["viewport"])
-    assert b["canvas_not_black"] == [] and b["nonblack"] == [], b
+    assert b["canvas_not_black"] == [] and b["nonblack"] == [], json.dumps(b)
     assert r["canvas_offenders"] == [] and r["dom"]["offenders"] == [] and r["dom"]["light"] == [], r["dom"]
     assert r["unmapped"] == [] and r["effort"]["unchanged"] and r["effort"]["collide"] == [], r
     assert r["paint"]["min_text"] >= 4.5 and r["paint"]["min_series"] >= 3, r["paint"]
@@ -97,6 +100,7 @@ def test_black_everything(tmp_path, twin_server):
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-check")
 def test_accuracy_tag(tmp_path, twin_server):
     r = _run(tmp_path, twin_server, "acccheck=1", "va-acc-check")
+    print("VIEW-BLACK acc:", json.dumps(r))
     assert r["base"]["marks"] == 0 and r["restored"]["marks"] == 0, r
     assert r["restored"]["elements"] == r["base"]["elements"], r  # a field without "accuracy" adds no element
     t = r["tagged"]

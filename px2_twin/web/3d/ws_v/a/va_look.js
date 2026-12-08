@@ -56,6 +56,7 @@ export function setTheme(t, remember = false) {
   const dark = look.theme !== "light";
   body.classList.toggle("va-dark", dark);
   body.classList.toggle("va-black", look.theme === "black");
+  document.documentElement.classList.toggle("va-black", look.theme === "black"); // the page behind the body
   document.documentElement.style.colorScheme = dark ? "dark" : "light";
   setPaintTheme(look.theme === "black" ? "black" : dark); // TWIN-EDGE: sections, plots and their legends redraw in the same theme
   mark("theme", look.theme);

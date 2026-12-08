@@ -345,6 +345,7 @@ body.va.va-dark .va-contour .fe-ctrl select { background: #1f2329; color: var(--
    Dark with every surface at true black: page, panels, menus, drawers, sub-windows, figure paper (ws/theme.js
    PAPER_BLACK), the 3D viewport (va_look.js). Ink, accents, outlines and signal colours stay the dark theme's;
    their contrast on black is measured (theme_check.js, test_va_black.py). Body carries both va-dark and va-black. */
+html.va-black { background: #000; }
 body.ws.va.va-dark.va-black {
   --pan: rgba(0,0,0,.86); --pan2: #000; --bg: #000; --panel: #000; --panel2: #000; --title: #000;
   background: #000;
