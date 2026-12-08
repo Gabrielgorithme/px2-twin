@@ -202,6 +202,33 @@
      "reason": "The bonded seat patch ends at |y| = 3.25 mm on the R0.60 K-fillet: boundary-condition corner, 80.0 -> 92.2 MPa (h_pocket 0.56 -> 0.28 mm), not quoted."
     }
    ]
+  },
+  {
+   "part": "TriggerReleaseBlock#1",
+   "display_mesh": false,
+   "display_mesh_note": "FE block is the OCC release block of docs/fe/trig/geom.py (add_release_block); the twin uses the v1.1 twin-vertex field, not the FE surface.",
+   "mirror_parts": [],
+   "fe_key": "42b850cdc6ae98d2",
+   "body": 2,
+   "load_case": "L2_latched_600N_mu030_O1_D2",
+   "case_group": "latched",
+   "load": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
+   "allowable_MPa": 1000.0,
+   "allowable_name": "O1/D2 hardened steel Sy 1000 MPa (DESIGN_LOCK)",
+   "source": "FE-TRIG 3D trigger service sub-model, local balls h 0.14 mm at the block hole and K-fillet, curvature sizing off (docs/fe/trig/post_trigger_block.py, trig_600_service_b14_block); peak_in = block zone >= 0.6 mm (Chebyshev, x-z) from the bonded seat and roller patches; two-density 170.0 -> 164.6 MPa (-3.28 %) against h 0.28 (f3e1b3901319f7bb)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "N_st_N",
+    "ref_load_N": 380.3,
+    "ref_source": "600 N mu 0.30 latched (TRIG-FIX / latch_contact)",
+    "valid_u_max": 1.0,
+    "note": "Linear elastic seated release block under roller force N_st; scales with N_st_N."
+   },
+   "not_converged": [],
+   "accuracy": {
+    "level": "approximate",
+    "note": "coarse twin model: 10 of 20 check points coincide; peak 161 vs 165 MPa FE (-2.3 %)"
+   }
   }
  ]
 }

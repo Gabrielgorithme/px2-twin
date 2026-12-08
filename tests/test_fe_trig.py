@@ -210,7 +210,17 @@ def test_fe_fields_manifest_and_exported_v11():
             assert nc["radius_mm"] > 0.0 and nc["vertices"], f"{part}: not_converged region resolves to no twin vertex"
         c = meta["check"]
         assert c["peak_within_one_element"] and c["peak_value_within_5pct"]
+        assert c["max_rel_diff_pct"] <= 5.0
         assert meta["governing_peak"]["twin_u"] < 1.0
+        if part == "TriggerReleaseBlock#1":
+            # Gabriel 12-08, option (a): registered as approximate; the 20-point coincidence check keeps its limit and
+            # its shortfall stays recorded (10 of 20), peak 160.8 vs 164.6 MPa FE.
+            assert ent["accuracy"]["level"] == "approximate" and "10 of 20" in ent["accuracy"]["note"]
+            assert c["n_matching_points"] == 10
+            assert abs(meta["governing_peak"]["twin_vm_MPa"] / 164.6 - 1) < 0.05
+        else:
+            assert "accuracy" not in ent
+            assert c["n_matching_points"] >= 20
 
 
 def test_handoff_doc_present_and_structured():

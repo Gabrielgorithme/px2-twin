@@ -73,6 +73,7 @@
   "peak_within_one_element": true,
   "peak_value_diff_pct": -2.33,
   "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": false,
   "n_matching_points": 10,
   "n_surface_points": 242,
   "max_rel_diff_pct": 0.13,

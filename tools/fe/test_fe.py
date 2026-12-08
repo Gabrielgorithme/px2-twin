@@ -179,6 +179,11 @@ def test_fe_field_demo_export():
     d = REPO / "data" / "fe_fields"
     metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_") and p.parent.name != "manifest.d"]   # manifest.d/ holds study registrations (Run 3), not fields
     assert metas, "no demo field exported"
+    # DESIGN_LOCK 3 (Gabriel 12-08): a field that fails an accuracy check goes into the twin only by Gabriel's decision
+    # for that field, tagged "accuracy": {"level": "approximate", "note": ...} in its registry entry; the check and its
+    # limit stay. Only such a tagged field may show fewer than 20 coinciding points (recorded in its check, not hidden).
+    approx = {(e.get("part"), e.get("load_case")) for e in twin.manifest_entries()
+              if (e.get("accuracy") or {}).get("level") == "approximate" and (e.get("accuracy") or {}).get("note")}
     for mp in metas:
         m = json.loads(mp.read_text(encoding="utf-8"))
         for k in ("part", "mesh_set", "load_case", "load_applied", "allowable_MPa", "units", "source_study", "scales_linearly"):
@@ -188,7 +193,8 @@ def test_fe_field_demo_export():
         assert len(vm) == len(u) == m["n_vertices"] == len(twin.part_mesh(m["part"], m["mesh_set"], merged=False).vertices)
         assert abs(float(vm.max()) / m["part_max"]["vm_MPa"] - 1) < 2e-3
         c = m["check"]
-        assert c["n_matching_points"] >= 20 and c["max_rel_diff_pct"] <= 5.0
+        assert c["n_matching_points"] >= (1 if (m["part"], m["load_case"]) in approx else 20)
+        assert c["max_rel_diff_pct"] <= 5.0
         if c.get("cad_glb_mismatch"):
             assert c.get("cad_glb_mismatch_note")
             assert c["median_vertex_to_fe_mm"] <= 0.25 and c.get("n_surface_points", 0) >= 500
