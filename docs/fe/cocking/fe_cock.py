@@ -33,6 +33,15 @@ META = json.loads((HERE / "geom_meta.json").read_text(encoding="utf-8"))
 OUT = HERE / "fe_cock_results.json"
 E_SCALE = 40.0 / 35.0
 MU_SLOT = 0.2
+CKPT = HERE / "ckpt.json"
+# OutPlateV2 share of the slot pin normals N1/N2 (both sides together): bound 0.5 per side (MID-BR bound-share
+# convention; the MidPlateV2 next to it is ignored as a load path). Decision 2 in docs/handoffs/FE-COCK.md.
+SLOT_SHARE = 0.5
+
+
+def _solve(case: dict):
+    """One Winder solve, checkpointed (never relaunches a cached solve)."""
+    return fe.checkpoint_solve(CKPT, case["name"], case, where="winder")
 
 
 def _load_results() -> dict:
@@ -194,8 +203,8 @@ def _spot_max(X: np.ndarray, vm: np.ndarray, mask: np.ndarray) -> dict:
 def solve_outplate(loads: dict, res: dict) -> None:
     rs = loads["rear_stop_E40"]
     rp = -np.array(rs["R_piv_vec_N"]) * 0.5  # force ON body plate = -(reaction ON lever)
-    f_front = [-MU_SLOT * rs["N1_N"] / 6.0, 0.0, -rs["N1_N"] / 6.0]
-    f_rear = [-MU_SLOT * abs(rs["N2_N"]) / 6.0, 0.0, abs(rs["N2_N"]) / 6.0]
+    f_front = [-MU_SLOT * SLOT_SHARE * rs["N1_N"], 0.0, -SLOT_SHARE * rs["N1_N"]]
+    f_rear = [-MU_SLOT * SLOT_SHARE * abs(rs["N2_N"]), 0.0, SLOT_SHARE * abs(rs["N2_N"])]
 
     body_holes = [
         fe.cyl([-216.0, 0, 13.22], [0, 1, 0], 1.0, tol=0.06),
@@ -234,7 +243,7 @@ def solve_outplate(loads: dict, res: dict) -> None:
                 fe.force(rear_flank, f_rear),
             ],
         )
-        r = fe.solve(case, where="winder")
+        r = _solve(case)
         eq_pct, eq_res = _check_eq(r)
         assert eq_pct < 1.0, f"{name} eq error {eq_pct}% >= 1%"
         f = r.fields()
@@ -333,7 +342,7 @@ def solve_plateslider(loads: dict, res: dict) -> None:
                 fe.force(outer_sel, fy_vec),
             ],
         )
-        r = fe.solve(case, where="winder")
+        r = _solve(case)
         eq_pct, eq_res = _check_eq(r)
         assert eq_pct < 1.0, f"{name} eq error {eq_pct}% >= 1%"
         f = r.fields()
@@ -418,7 +427,7 @@ def solve_carw(res: dict) -> None:
         ],
         loads=[fe.force(tooth_seat, [float(fx_B[0]), -Fy_C, float(fx_B[1])])],
     )
-    r = fe.solve(case, where="winder")
+    r = _solve(case)
     eq_pct, eq_res = _check_eq(r)
     assert eq_pct < 1.0, f"CAR-W eq error {eq_pct}% >= 1%"
     f = r.fields()
@@ -465,7 +474,7 @@ def solve_spacer(loads: dict, res: dict) -> None:
             fe.force(strip_neg, [0.0, +F_sp, 0.0]),
         ],
     )
-    r = fe.solve(case, where="winder")
+    r = _solve(case)
     eq_pct, eq_res = _check_eq(r, ref_force_N=F_sp)
     assert eq_pct < 1.0, f"SliderSpacer eq error {eq_pct}% >= 1%"
     f = r.fields()
@@ -545,7 +554,7 @@ def solve_platearm(loads: dict, res: dict) -> None:
                 fe.force(grip_h2, [0.5 * float(H[0]), 0.0, 0.5 * float(H[1])]),
             ],
         )
-        r = fe.solve(case, where="winder")
+        r = _solve(case)
         eq_pct, eq_res = _check_eq(r)
         assert eq_pct < 1.0, f"{name} eq error {eq_pct}% >= 1%"
         f = r.fields()
@@ -627,7 +636,7 @@ def solve_midarm(loads: dict, res: dict) -> None:
             fix=fixes,
             loads=[load],
         )
-        r = fe.solve(case, where="winder")
+        r = _solve(case)
         eq_pct, eq_res = _check_eq(r)
         assert eq_pct < 1.0, f"{name} eq error {eq_pct}% >= 1%"
         f = r.fields()
