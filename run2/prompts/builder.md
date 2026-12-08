@@ -24,6 +24,12 @@ The goal of Run 2 is a machinable Prototype 2 and numbers that can be trusted. S
 ## Notes from the last attempt, the auditor or Gabriel
 {REWORK_NOTES}
 
+## Time, and long jobs
+- This session started at {START}. Your budget is **{BUDGET_MIN} min (until about {BUDGET_END})**. The run kills a session only when it shows no sign of life for {STALL_MIN} min (no new reply, no file written in the worktree, no output from your commands) or at the {CEILING_MIN} min ceiling. Check the clock (`date`) now and then.
+- **Plan to fit the budget.** If the work will not fit, finish a coherent piece, commit it, write `## Next steps` in `docs/handoffs/{TASK_ID}.md` (what is done, what is left, exact commands and cache keys to reuse), and end with `"status": "continue"` and a `"next"` line. That is a normal handover, not a failure: the next session starts from your commits and notes. Do not use it to skip a hard part.
+- **Long computations (FE solves, sweeps, browser tests).** Commit before you start anything longer than about 15 minutes, so a kill loses nothing. A command that ends within about 10 minutes: run it in the foreground with a timeout. A longer one: run it in the background with its output going to a log file, make it print one line per case or step, and look at that log while it runs instead of sleeping blind. Never start the same solve twice: `tools/fe` caches by input hash, so re-ask for a result rather than re-launch it. Winder runs one solve at a time for the whole run, so a long queue there is normal: batch your cases in one script (`tools/fe` `checkpoint_solve`) rather than many small calls.
+- **Before your closing block**, stop every background command, watcher, server or browser you started. A session with a command still running does not end; it sits idle until it is killed.
+
 ## Before any work: is this task still needed?
 Decisions and merges since this queue was written may have made the task pointless, or already done. Check `run2/DESIGN_LOCK.md` and what is on `main`. If the task is no longer needed, or only a small part of it is, **do not do it and do not shrink it yourself**: end with `"status": "not_needed"` and a `"reason"` of two or three lines naming the decision, file or number that shows it, and what (if anything) is still worth doing. Gabriel closes the task or sends it back. Dropping work is his call, never yours.
 
@@ -36,7 +42,7 @@ Decisions and merges since this queue was written may have made the task pointle
 6. **Never** lower a threshold, redefine a check or edit a test to make it pass, unless the acceptance lines above authorise that exact edit.
 7. **Commit your work** on this branch, LF line endings. Do not touch `run2/`, `CLAUDE.md`, `.gitattributes` or anything under `ops/` (strictly enforced read-only history). Write `docs/handoffs/{TASK_ID}.md` if named in acceptance, and no extra report or status files.
 8. **Make the choices yourself (`run2/DESIGN_LOCK.md` section 0).** When a choice comes up, pick the option that works with the set margins and disturbs the least of what is already done. Rethink a decision or rule your own evidence disproves. Write each choice in a `## Decisions` section of `docs/handoffs/{TASK_ID}.md` (create the file if needed): what you chose, the alternatives, why. Start your `summary` with "Decided: ..." when you made one. Stop with `"status": "needs_human"` only for what section 0 reserves for Gabriel (lowering a safety margin or hard limit, money or physical manufacturing, his goals, truly equal options), and stop early: do not burn the session exploring every option.
-9. **Closing JSON required.** Ending without the exact ```run2_result``` JSON block triggers an automatic rework attempt.
+9. **Closing JSON required.** Ending without the exact ```run2_result``` JSON block triggers an automatic rework attempt. Give it once, as the very last thing you write.
 
 ## End your answer with exactly this block
 ```run2_result
@@ -48,9 +54,10 @@ Decisions and merges since this queue was written may have made the task pointle
   "superseded": [],
   "reason": null,
   "decision_card": null,
+  "next": null,
   "ideas": []
 }
 ```
 `"established"`: at most three facts this task settles for the tasks after it, one line each: the fact, its value and unit, its label (simulated / measured / assumed) and the file that holds it. `"superseded"`: at most three earlier numbers or hypotheses this task replaces, with what replaces them. The auditor checks these lines; leave both empty rather than pad them.
 
-`status` is `"ready"`, `"needs_human"` or `"not_needed"` (with `"reason"`). For `"status": "needs_human"`, set `"decision_card"` to `{"plain": "...", "question": "...", "options": ["(a) ...", "(b) ..."], "recommendation": "..."}`. `"plain"` is for Gabriel, a smart non-specialist: the problem in two sentences without jargon, symbols or rule codes, each option as what physically changes on the crossbow, and your recommendation in one sentence. The numbers go in the other fields.
+`status` is `"ready"`, `"continue"` (with `"next"`: two or three lines on what is left and where your notes are; the run starts a fresh session on it), `"needs_human"` or `"not_needed"` (with `"reason"`). For `"status": "needs_human"`, set `"decision_card"` to `{"plain": "...", "question": "...", "options": ["(a) ...", "(b) ..."], "recommendation": "..."}`. `"plain"` is for Gabriel, a smart non-specialist: the problem in two sentences without jargon, symbols or rule codes, each option as what physically changes on the crossbow, and your recommendation in one sentence. The numbers go in the other fields.

@@ -28,6 +28,28 @@ VALID_CASE_GROUPS = ("latched", "shot_peak", "dry_fire")
 VALID_SCALING_MODES = ("linear", "superposition", "none")
 
 
+def manifest_entries(manifest_path: Path | None = None) -> list[dict]:
+    """Every registered FE study: the entries of manifest.json, then those of manifest.d/*.json next to it (sorted by
+    file name; each file holds {"entries": [...]} or one entry). New studies go in their own manifest.d/<TASK>.json,
+    so FE tasks built in parallel never edit the same file (Run 3, coordinator 12-08). Same (part, load_case) twice
+    is an error: one study, one place."""
+    mp = Path(manifest_path) if manifest_path else MANIFEST
+    if not mp.exists():
+        raise FEError(f"FE manifest not found: {mp}")
+    entries = list(json.loads(mp.read_text(encoding="utf-8")).get("entries", []))
+    d = mp.parent / "manifest.d"
+    for f in sorted(d.glob("*.json")) if d.is_dir() else []:
+        data = json.loads(f.read_text(encoding="utf-8"))
+        entries += list(data.get("entries", [data] if "part" in data else []))
+    seen: dict[tuple, int] = {}
+    for i, e in enumerate(entries):
+        k = (e.get("part"), e.get("load_case"))
+        if k in seen:
+            raise FEError(f"FE manifest: {k[0]} / {k[1]} is registered twice (manifest.json and manifest.d/ together)")
+        seen[k] = i
+    return entries
+
+
 def mesh_set_info(mesh_set: str | None = None) -> dict:
     """The twin mesh set (default: the build p2_pick's set in meshes/index.json): id, folder, glb path and hash."""
     idx = json.loads((WEB3D / "meshes" / "index.json").read_text(encoding="utf-8"))
@@ -1198,15 +1220,12 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
     """Map every registered study in data/fe_fields/manifest.json from the FE cache onto the active twin mesh set.
     Incremental and idempotent: skips fields whose glb_sha256, FE cache key and v1.1 metadata already match."""
     from . import api
-    mp = Path(manifest_path) if manifest_path else MANIFEST
-    if not mp.exists():
-        raise FEError(f"FE manifest not found: {mp}")
-    man = json.loads(mp.read_text(encoding="utf-8"))
+    entries = manifest_entries(manifest_path)
     ms = mesh_set_info(mesh_set)
     root = Path(out_root) if out_root else FIELDS
     loaded: dict[str, dict] = {}
     exported, skipped = [], []
-    for entry in man.get("entries", []):
+    for entry in entries:
         targets = [(entry["part"], bool(entry.get("mirror_y", False)), entry.get("mirror_z"))]
         for mp_item in entry.get("mirror_parts", []):
             if isinstance(mp_item, str):

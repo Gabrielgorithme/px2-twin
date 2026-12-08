@@ -721,3 +721,22 @@ def test_checkpoint_solve_and_cache_tag_ergonomics(tmp_path, monkeypatch):
     r2 = fe.checkpoint_solve(ckpt_file, "part1_latched", c_a, quiet=True)
     assert r2["checkpoint_resumed"] is True
     assert r2["key"] == key_a and r2["checkpoint_post"] == {"spot_MPa": 61.7}
+
+
+def test_manifest_d_adds_studies_and_refuses_duplicates(tmp_path):
+    """Run 3: each FE task registers its studies in manifest.d/<TASK>.json, so parallel branches never edit one file."""
+    base = {"part": "P#1", "fe_key": "k0", "load_case": "c0"}
+    (tmp_path / "manifest.json").write_text(json.dumps({"format": "px2.fe_manifest", "entries": [base]}), encoding="utf-8")
+    d = tmp_path / "manifest.d"
+    d.mkdir()
+    (d / "B-TASK.json").write_text(json.dumps({"entries": [{"part": "Q#1", "fe_key": "k2", "load_case": "c2"}]}), encoding="utf-8")
+    (d / "A-TASK.json").write_text(json.dumps({"part": "P#1", "fe_key": "k1", "load_case": "c1"}), encoding="utf-8")
+    got = twin.manifest_entries(tmp_path / "manifest.json")
+    assert [(e["part"], e["load_case"]) for e in got] == [("P#1", "c0"), ("P#1", "c1"), ("Q#1", "c2")]
+    (d / "C-TASK.json").write_text(json.dumps({"part": "P#1", "fe_key": "k9", "load_case": "c0"}), encoding="utf-8")
+    with pytest.raises(FEError, match="registered twice"):
+        twin.manifest_entries(tmp_path / "manifest.json")
+
+
+def test_repo_manifest_loads():
+    assert twin.manifest_entries(), "data/fe_fields/manifest.json (+ manifest.d/) lists no study"

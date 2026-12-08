@@ -57,6 +57,7 @@ CLI: `python -m tools.fe map case.json --part NODE --load-case NAME --load "TEXT
 **5. Repeatable manifest export (`export-all`):**
 Register studies in `data/fe_fields/manifest.json` (`format: "px2.fe_manifest"`, `entries: [{part, mirror_parts, fe_key, body, load_case, case_group, load, allowable_MPa, allowable_name, source, scaling, not_converged}]`) and run:
 `python -m tools.fe export-all [--mesh-set NAME] [--manifest PATH] [--force]`
+**A new study goes in its own file, `data/fe_fields/manifest.d/<TASK-ID>.json`** (`{"entries": [...]}`, same entry format), never in `manifest.json`: several FE tasks run at once and would otherwise all edit one file and collide at merge (Run 3). `export-all` reads `manifest.json` and then every `manifest.d/*.json` in name order, and refuses a `(part, load_case)` registered twice: to replace an older study, remove its entry from the file that holds it in the same commit.
 Maps every registered study (and any `mirror_parts` mirrored across `y = 0`) from `C:\PX2work\fe_cache\<key>` onto the active twin mesh set without invoking `fe.solve()`. Incremental and idempotent: skips fields whose `version == "1.1"`, `glb_sha256`, `fe_key`, allowable, and `scaling` already match.
 
 ### Field format `px2.fe_field` v1.1 (backward-compatible with v1.0)
