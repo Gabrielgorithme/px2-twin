@@ -1,0 +1,178 @@
+"""FE-COCK post-processing, no solving: spot table against the effort rows, manifest.d/FE-COCK.json, export-all.
+
+Reads docs/fe/cocking/fe_cock_results.json (written by fe_cock.py from the checkpointed Winder solves) and
+docs/fe/cocking/ckpt.json. Registers only studies that are finished.
+
+Usage:
+    python docs/fe/cocking/export_cock.py [--no-export]
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO))
+
+HERE = Path(__file__).resolve().parent
+RES = HERE / "fe_cock_results.json"
+MANIFEST_D = REPO / "data" / "fe_fields" / "manifest.d" / "FE-COCK.json"
+SRC = "FE-COCK (docs/fe/cocking/fe_cock.py)"
+GAP_TOL_PCT = 15.0
+
+
+def _rows() -> dict:
+    out = {}
+    for f in ("rows.json", "rows_hand.json"):
+        d = json.loads((REPO / "px2_twin" / "effort" / f).read_text(encoding="utf-8"))
+        for r in d["rows"] if isinstance(d, dict) else d:
+            out[r["id"]] = dict(r, file=f)
+    return out
+
+
+# (study, spot, row id, channel at that study, how the spot is read, note on what differs)
+COMPARE = [
+    ("outplate_v2_rear_stop_e40", "lever_pivot_bore", "body_plate_pivot_bore_bearing", "midarm_N",
+     "row: cos-peak bearing pressure; FE: von Mises max in a 2.3 mm ring round the bore"),
+    ("outplate_v2_rear_stop_e40", "slot_flank_front", "slot_flank_front", "slot_front_N",
+     "row: even split on four plates; FE: share 0.5 per OutPlateV2 (bound), patch load on the flank"),
+    ("outplate_v2_rear_stop_e40", "slot_flank_rear", "slot_flank_rear", "slot_rear_N",
+     "row: even split on four plates; FE: share 0.5 per OutPlateV2 (bound), patch load on the flank"),
+    ("plateslider_carw_L_rear_stop_e40", "notch_r15_seat", "slider_notch_r15", "hook_N",
+     "row: STR-16 notch of the pre-CAR-W plate; FE: CAR-W tooth seat round R1.5"),
+    ("plateslider_carw_R_rear_stop_e40", "notch_r15_seat", "slider_notch_r15", "hook_N",
+     "row: STR-16 notch of the pre-CAR-W plate; FE: CAR-W tooth seat round R1.5"),
+    ("sliderspacer_carw_preload_e40", "contact_faces", "slider_spacer_bearing", "hook_N",
+     "row: edge bearing of the pre-CAR-W spacer under the plate pivot; FE: CAR-W clamped block, max preload + joint moment"),
+    ("platearm_hand_peak_e40", "arm_outboard_bending", "lever_arm_bending", "hand_N", "hand-force bending, worst section"),
+    ("platearm_rear_stop_e40", "arm_inboard_axial", "lever_inboard_axial", "midarm_N", "row: C/(2 A_min) mean"),
+    ("platearm_rear_stop_e40", "crank_bore", "lever_crank_bore_bearing", "midarm_N", "row: cos-peak bearing"),
+    ("platearm_rear_stop_e40", "pivot_bore", "lever_pivot_bore_bearing", "midarm_N", "row: cos-peak bearing"),
+    ("midarm_v2_rear_stop_e40", "midarm_shank", "midarm_shank", "midarm_N", "row: straight-beam, worst station"),
+    ("midarm_v2_rear_stop_e40", "rear_eye", "midarm_rear_eye_bearing", "midarm_N", "row: cos-peak bearing"),
+    ("midarm_v2_rear_stop_e40", "crank_eye", "midarm_crank_eye_bearing", "midarm_N", "row: cos-peak bearing"),
+]
+
+
+def channel_value(loads: dict, study: str, channel: str) -> float:
+    lc = loads["hand_peak_E40"] if "hand_peak" in study else loads["rear_stop_E40"]
+    return {"midarm_N": lc["C_N"], "hand_N": lc["hand_N"], "hook_N": lc["F_N"],
+            "slot_front_N": abs(lc["N1_N"]), "slot_rear_N": abs(lc["N2_N"])}[channel]
+
+
+def spot_table(res: dict) -> list[dict]:
+    rows = _rows()
+    out = []
+    for study, spot, rid, ch, note in COMPARE:
+        s = res["solves"].get(study)
+        if not s or spot not in s.get("spots", {}):
+            continue
+        row = rows[rid]
+        load = channel_value(res["loads"], study, ch)
+        hand = row["k"] * load ** row.get("n", 1.0)
+        fe_v = s["spots"][spot]["vm_MPa"]
+        gap = 100.0 * (fe_v - hand) / hand
+        out.append(dict(study=study, spot=spot, row=rid, row_file=row["file"], channel=ch, load_N=round(load, 2),
+                        row_MPa=round(hand, 2), fe_MPa=fe_v, gap_pct=round(gap, 1), allowable_MPa=row["allowable"],
+                        allowable_name=row.get("allowable_basis", ""), fe_u=round(fe_v / row["allowable"], 4),
+                        over_15pct=abs(gap) > GAP_TOL_PCT, note=note))
+    return out
+
+
+def _nc(s: dict) -> list[dict]:
+    if s.get("converged") is not False:
+        return []
+    return [{"where": f"{s['name']} peak (sharp CAD corner: two-density change {s['change_pct']} %)",
+             "at_B": s["peak_at_B"], "radius_mm": 1.0, "values_MPa": [p for p in (s.get("peaks_by_pass") or [])],
+             "note": "singular sharp corner, value grows with refinement: not a finite stress"}]
+
+
+def manifest_entries(res: dict) -> list[dict]:
+    L = res["loads"]
+    rs, hp = L["rear_stop_E40"], L["hand_peak_E40"]
+    sv = res["solves"]
+    ents = []
+
+    def add(study, part, load_case, load, allowable, aname, scaling, mirror_parts=(), mismatch=None):
+        s = sv.get(study)
+        if not s:
+            return
+        e = dict(part=part, fe_key=s["key"], body=0, load_case=load_case, case_group="latched", load=load,
+                 allowable_MPa=allowable, allowable_name=aname, source=f"{SRC}, {study}", scaling=scaling,
+                 not_converged=_nc(s))
+        if mirror_parts:
+            e["mirror_parts"] = list(mirror_parts)
+        if mismatch:
+            e["allow_cad_mismatch"] = True
+            e["cad_mismatch_note"] = mismatch
+        ents.append(e)
+
+    def lin(channel, ref, src, other=None, ratio=None, note=""):
+        return {"mode": "linear", "channel": channel, "ref_load_N": float(ref), "ref_source": src,
+                "ratio_check": ({"other_channel": other, "ref_ratio": float(ratio), "tol": 0.15} if other else None),
+                "valid_u_max": 1.0, "note": note}
+
+    src_rs = "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)"
+    add("outplate_v2_rear_stop_e40", "SliderBody_OutPlateV2#1", "latched_rear_stop_E40_cock",
+        f"lever pivot reaction {rs['R_piv_N'] / 2:.1f} N per plate, slot pins N1 {rs['N1_N']:.1f} / N2 {rs['N2_N']:.1f} N "
+        "at share 0.5 per plate with mu 0.2; E40 rear stop", 276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
+        lin("midarm_N", rs["C_N"], src_rs, "slot_front_N", abs(rs["N1_N"]) / rs["C_N"],
+            "pivot reaction scales with the midarm force C; ratio_check watches N1/C"),
+        mirror_parts=["MirrorSliderBody_OutPlateV2#1"])
+    mm_carw = ("px2_2026-12-04 GLB carries the pre-CAR-W carriage; FE is the CAR-W STEP (PX2_2026-12-05_b), "
+               "the same part as px2_2026-12-07_final: re-export there when p2_pick flips (FE-EXPORT)")
+    for side, part in (("L", "PlateSliderV3#1"), ("R", "PlateSliderV3_M#1")):
+        add(f"plateslider_carw_{side}_rear_stop_e40", part, "latched_rear_stop_E40_cock",
+            f"tooth seat Fx {rs['Fx_plate_N']:.1f} N forward, Fy {rs['Fy_inward_plate_N']:.1f} N inward per side; E40 rear stop",
+            503.0, "7075-T6 Sy 503 MPa (rows.json)",
+            lin("hook_N", rs["F_N"], src_rs, note="tooth load is the string on the hooks per side"), mismatch=mm_carw)
+    add("sliderspacer_carw_preload_e40", "SliderSpacer#1", "latched_preload_E40_cock",
+        "M2.5 max preload 1490 N + joint moment of the E40 rear-stop tooth load (CAR-W spacer_joint, bound)",
+        503.0, "7075-T6 Sy 503 MPa (rows.json)",
+        {"mode": "none", "channel": "hook_N", "note": "preload-dominated (1490 N constant): baked at E40 rear stop"},
+        mismatch=mm_carw)
+    mm_step = "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+    add("platearm_rear_stop_e40", "PlateArm#1", "latched_rear_stop_E40_cock",
+        f"midarm pull C/2 {rs['C_N'] / 2:.1f} N on the crank bore, hand {rs['hand_N'] / 2:.1f} N per plate; E40 rear stop",
+        276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
+        lin("midarm_N", rs["C_N"], src_rs, "hand_N", rs["hand_N"] / rs["C_N"], "midarm pull governs; ratio watches hand/C"),
+        mismatch=mm_step)
+    add("platearm_m_hand_peak_e40", "PlateArm_ M#1", "latched_hand_peak_E40_cock",
+        f"midarm pull C/2 {hp['C_N'] / 2:.1f} N, hand {hp['hand_N'] / 2:.1f} N per plate; E40 hand peak",
+        276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
+        lin("hand_N", hp["hand_N"], "carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK)", "midarm_N",
+            hp["C_N"] / hp["hand_N"], "hand-force bending; ratio watches C/hand"), mismatch=mm_step)
+    add("platearm_hand_peak_e40", "PlateArm#1", "latched_hand_peak_E40_cock",
+        f"midarm pull C/2 {hp['C_N'] / 2:.1f} N, hand {hp['hand_N'] / 2:.1f} N per plate; E40 hand peak",
+        276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
+        lin("hand_N", hp["hand_N"], "carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK)", "midarm_N",
+            hp["C_N"] / hp["hand_N"], "hand-force bending; ratio watches C/hand"), mismatch=mm_step)
+    for study, part in (("midarm_v2_rear_stop_e40", "PlateMidarmV2#1"), ("midarm_v2_m_rear_stop_e40", "PlateMidarmV2_M#1")):
+        add(study, part, "latched_rear_stop_E40_cock",
+            f"midarm link tension C/2 {rs['C_N'] / 2:.1f} N per plate along the pin line; E40 rear stop",
+            503.0, "7075-T6 Sy 503 MPa (rows_hand.json)",
+            lin("midarm_N", rs["C_N"], src_rs, note="two-force link: scales with C"), mismatch=mm_step)
+    return ents
+
+
+def main():
+    res = json.loads(RES.read_text(encoding="utf-8"))
+    res["comparison"] = spot_table(res)
+    RES.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    for c in res["comparison"]:
+        print(f"{c['study']:34s} {c['spot']:22s} {c['row']:30s} row {c['row_MPa']:7.1f}  FE {c['fe_MPa']:7.1f}  "
+              f"gap {c['gap_pct']:+6.1f} %  u {c['fe_u']:.3f}")
+    ents = manifest_entries(res)
+    MANIFEST_D.parent.mkdir(parents=True, exist_ok=True)
+    MANIFEST_D.write_text(json.dumps({"entries": ents}, indent=1), encoding="utf-8", newline="\n")
+    print(f"{len(ents)} entries -> {MANIFEST_D.relative_to(REPO)}")
+    if "--no-export" not in sys.argv:
+        from tools.fe import twin
+        out = twin.export_all()
+        print(json.dumps({k: out[k] for k in ("mesh_set", "exported", "total")}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
