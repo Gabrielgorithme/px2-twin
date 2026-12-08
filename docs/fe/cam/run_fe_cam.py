@@ -905,54 +905,48 @@ def run_fixes(lcs: dict, *, where: str = "winder") -> dict:
         mesh_threads=1,
     )
     fix_a1_chk["mass_props"] = _geom_mass_izz(ga_a1, use_fix_geom=True)
-    if (
-        fix_a1_chk["spots"]["cam_h1_boss_root"]["stress_MPa"] <= 503.0
-        and fix_a1_chk["spots"]["cam_post_root"]["stress_MPa"] <= 503.0
-    ):
-        _, fix_a1 = solve_and_pack(
-            "cam_fixA_154_E40_h1r055",
-            lcs["shot_154gr_E40_c"],
-            where=where,
-            converge=True,
-            h_peak=0.030,
-            peak_which="both",
-            geom_py=fix_py,
-            geom_args=ga_a1,
-            h_root_post=0.055,
-            h_root_h1=0.055,
-            mesh_threads=1,
-        )
-        fix_a1["mass_props"] = fix_a1_chk["mass_props"]
-        fixes["candidates"]["fixA_154_E40_h1r055"] = fix_a1
-    else:
-        fixes["candidates"]["fixA_154_E40_h1r055_diag"] = fix_a1_chk
-        res["smallest_fixes"] = fixes
-        RESULTS_PATH.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
-        for h1_r_try in (9.0, 9.4):
-            ga_a2 = {"h1_new_r": h1_r_try, "h1_root_r": 0.55}
-            if fix_a1_chk["spots"]["cam_post_root"]["stress_MPa"] > 503.0:
-                ga_a2["post_root_r"] = 0.35
-            cname = f"fixA_154_E40_h1r{int(round(h1_r_try * 10))}_f055"
-            _, fix_a2 = solve_and_pack(
-                f"cam_{cname}",
-                lcs["shot_154gr_E40_c"],
-                where=where,
-                converge=True,
-                h_peak=0.030,
-                peak_which="both",
-                geom_py=fix_py,
-                geom_args=ga_a2,
-                h_root_post=0.055,
-                h_root_h1=0.055,
-                mesh_threads=1,
-            )
-            fix_a2["mass_props"] = _geom_mass_izz(ga_a2, use_fix_geom=True)
-            fixes["candidates"][cname] = fix_a2
-            res["smallest_fixes"] = fixes
-            RESULTS_PATH.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
-            if fix_a2["spots"]["cam_h1_boss_root"]["stress_MPa"] <= 503.0 and fix_a2["spots"]["cam_post_root"]["stress_MPa"] <= 503.0:
-                break
+    fixes["candidates"]["fixA_154_E40_h1r055_diag"] = fix_a1_chk
+    fixes["not_converged"] = {}
+    res["smallest_fixes"] = fixes
+    RESULTS_PATH.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
 
+    # Fix A candidate 2 (cached, Run 3 session 1): H1 boss R8.0 -> R9.0 + R0.55 root. Its peak slides to the
+    # unfilleted z = 0 step (singular), so R9.4 (same corner, larger) is not solved (FE-CAM decision 8).
+    ga_a2 = {"h1_new_r": 9.0, "h1_root_r": 0.55}
+    _, fix_a2 = solve_and_pack(
+        "cam_fixA_154_E40_h1r90_f055",
+        lcs["shot_154gr_E40_c"],
+        where=where,
+        converge=True,
+        h_peak=0.030,
+        peak_which="both",
+        geom_py=fix_py,
+        geom_args=ga_a2,
+        h_root_post=0.055,
+        h_root_h1=0.055,
+        mesh_threads=1,
+    )
+    fix_a2["mass_props"] = _geom_mass_izz(ga_a2, use_fix_geom=True)
+    fixes["candidates"]["fixA_154_E40_h1r90_f055"] = fix_a2
+    res["smallest_fixes"] = fixes
+    RESULTS_PATH.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+
+    # Fix A candidate 1 converged: the smallest change (H1 root R0.2 -> R0.55 only), two densities at its true peak
+    _, fix_a1 = solve_and_pack(
+        "cam_fixA_154_E40_h1r055",
+        lcs["shot_154gr_E40_c"],
+        where=where,
+        converge=True,
+        h_peak=0.030,
+        peak_which="both",
+        geom_py=fix_py,
+        geom_args=ga_a1,
+        h_root_post=0.055,
+        h_root_h1=0.055,
+        mesh_threads=1,
+    )
+    fix_a1["mass_props"] = fix_a1_chk["mass_props"]
+    fixes["candidates"]["fixA_154_E40_h1r055"] = fix_a1
     res["smallest_fixes"] = fixes
     RESULTS_PATH.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
 
@@ -965,8 +959,8 @@ def run_fixes(lcs: dict, *, where: str = "winder") -> dict:
         "cam_fixB_dry_EA300_r52_h102_clean",
         lcs["dry_fire_EA300_b"],
         where=where,
-        converge=True,
-        h_peak=0.030,
+        converge=False,
+        h_peak=None,
         peak_which="both",
         geom_py=fixb_py,
         geom_args=ga_b,
