@@ -144,22 +144,31 @@ def test_trigger_results_service_and_dowel_bound():
         c = d[k]
         assert c["equilibrium"]["rel_error_pct"] <= 2.0
         assert 0.0 < c["max_disp_mm"] < 0.2
+        assert c["mem_GB"] <= 3.0
+        assert abs(c["fix1_Rx_N"]) < 1.0  # rear-spine hold carries ~0 N (FE-TRIG D5)
         assert c["spots"]["neck_bend_7075"]["vm_MPa"] < 503.0
         assert c["spots"]["release_block_vm"]["vm_MPa"] < 1000.0
-
-    assert d["service_600_mu030"]["converged"] is True
-    assert abs(d["service_600_mu030"]["change_pct"]) <= 5.0
+    fine = d["service_600_mu030"]
+    assert fine["equilibrium"]["rel_error_pct"] < 0.05
+    # governing neck peak: h_pocket halves 0.56 -> 0.28 mm and the peak moves less than 5 %
+    assert "0.56 -> 0.28" in fine["convergence"]
+    assert abs(fine["spot_convergence_pct"]["neck_bend_7075"]) <= 5.0
+    assert abs(fine["change_pct"]) <= 5.0
 
     for cname in ("service_600_mu015", "service_517_mu030", "service_517_mu015"):
-        assert d["cases"][cname]["equilibrium"]["rel_error_pct"] <= 2.0
+        c = d["cases"][cname]
+        assert c["equilibrium"]["rel_error_pct"] <= 2.0
+        assert c["mem_GB"] <= 3.0
+        assert abs(c["fix1_Rx_N"]) < 1.0
     assert d["sensitivity"]["service_pin_y60_600_mu030"]["equilibrium"]["rel_error_pct"] <= 2.0
 
     db = d["dowel_bound_600_mu030"]
     assert db["converged"] is True
     assert abs(db["change_pct"]) <= 5.0
     assert db["equilibrium"]["rel_error_pct"] <= 2.0
+    assert db["mem_GB"] <= 3.0
     assert db["spots"]["dowel_vm"]["vm_MPa"] > 1500.0  # proves retention-only dowel cannot act as backstop
-    assert len(d["dowel_flat_corner_study"]) == 3
+    assert [r["h_dowel_mm"] for r in d["dowel_flat_corner_study"]] == [0.30, 0.18]
 
 
 def test_fe_fields_manifest_and_exported_v11():
