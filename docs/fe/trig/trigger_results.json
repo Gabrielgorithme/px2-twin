@@ -568,5 +568,207 @@
    "trigger_pin_vm": 9.47,
    "release_block_vm": 5.69
   }
- }
+ },
+ "dowel_bound_600_mu030_coarse": {
+  "key": "ff408006fa9eef36",
+  "N_st_N": 380.3,
+  "n_nodes": 84173,
+  "n_elements": 46643,
+  "mem_GB": 1.622,
+  "solve_s": 17.1,
+  "max_disp_mm": 0.3517,
+  "equilibrium": {
+   "applied_N": [
+    -342.32,
+    0.0,
+    101.48
+   ],
+   "reaction_N": [
+    342.32,
+    0.0,
+    -101.48
+   ],
+   "net_residual_N": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rel_error_pct": 0.0
+  },
+  "fix1_Rx_N": 1.366,
+  "convergence": "not checked (converge=False): one mesh only",
+  "converged": null,
+  "change_pct": null,
+  "peaks_by_pass": [
+   {
+    "vm": 1377.242921392399,
+    "at": [
+     -197.67743214611275,
+     3.50266684199487,
+     -0.5537045681952781
+    ],
+    "nodes": 84173
+   }
+  ],
+  "spots": {
+   "cheek_ligament_vm": {
+    "vm_MPa": 305.7,
+    "at_B": [
+     -197.655,
+     3.973,
+     -0.585
+    ]
+   },
+   "cheek_ligament_tau_max": {
+    "tau_MPa": 172.8,
+    "at_B": [
+     -197.655,
+     3.973,
+     -0.585
+    ]
+   },
+   "cheek_flat_bottom_corner_vm": {
+    "vm_MPa": 248.4,
+    "at_B": [
+     -197.617,
+     4.509,
+     -0.656
+    ]
+   },
+   "dowel_vm": {
+    "vm_MPa": 4715.2,
+    "tau_max_MPa": 2360.3,
+    "at_B": [
+     -198.576,
+     -0.037,
+     -0.847
+    ]
+   },
+   "trigger_pin_vm": {
+    "vm_MPa": 144.2,
+    "at_B": [
+     -217.361,
+     5.346,
+     6.276
+    ]
+   }
+  }
+ },
+ "dowel_bound_600_mu030": {
+  "key": "56c20c519cd77080",
+  "N_st_N": 380.3,
+  "n_nodes": 91973,
+  "n_elements": 51278,
+  "mem_GB": 1.882,
+  "solve_s": 19.7,
+  "max_disp_mm": 0.3343,
+  "equilibrium": {
+   "applied_N": [
+    -342.32,
+    -0.0,
+    101.48
+   ],
+   "reaction_N": [
+    342.32,
+    0.0,
+    -101.48
+   ],
+   "net_residual_N": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rel_error_pct": 0.0
+  },
+  "fix1_Rx_N": 1.333,
+  "convergence": "two-density (h_dowel 0.30 -> 0.18 mm): cheek ligament 305.7 -> 343.0 MPa (+10.87 %); \u00d81 dowel 4715.2 -> 4479.4 MPa (-5.26 %)",
+  "converged": false,
+  "change_pct": 10.87,
+  "peaks_by_pass": [
+   {
+    "pass": "coarse_h0.30",
+    "vm": 305.7,
+    "nodes": 84173
+   },
+   {
+    "pass": "fine_h0.18",
+    "vm": 343.0,
+    "nodes": 91973
+   }
+  ],
+  "spots": {
+   "cheek_ligament_vm": {
+    "vm_MPa": 343.0,
+    "at_B": [
+     -197.585,
+     -3.757,
+     -0.758
+    ]
+   },
+   "cheek_ligament_tau_max": {
+    "tau_MPa": 197.8,
+    "at_B": [
+     -197.585,
+     -3.757,
+     -0.758
+    ]
+   },
+   "cheek_flat_bottom_corner_vm": {
+    "vm_MPa": 297.3,
+    "at_B": [
+     -197.629,
+     -4.561,
+     -0.632
+    ]
+   },
+   "dowel_vm": {
+    "vm_MPa": 4479.4,
+    "tau_max_MPa": 2242.0,
+    "at_B": [
+     -198.567,
+     -0.09,
+     -0.762
+    ]
+   },
+   "trigger_pin_vm": {
+    "vm_MPa": 138.7,
+    "at_B": [
+     -217.141,
+     5.34,
+     6.822
+    ]
+   }
+  },
+  "dowel_change_pct": -5.26
+ },
+ "dowel_flat_corner_study": [
+  {
+   "density": "coarse",
+   "h_dowel_mm": 0.3,
+   "n_nodes": 84173,
+   "mem_GB": 1.622,
+   "corner": {
+    "vm_MPa": 248.4,
+    "at_B": [
+     -197.617,
+     4.509,
+     -0.656
+    ]
+   }
+  },
+  {
+   "density": "fine",
+   "h_dowel_mm": 0.18,
+   "n_nodes": 91973,
+   "mem_GB": 1.882,
+   "corner": {
+    "vm_MPa": 297.3,
+    "at_B": [
+     -197.629,
+     -4.561,
+     -0.632
+    ]
+   }
+  }
+ ]
 }
