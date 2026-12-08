@@ -170,46 +170,90 @@ def half_path(x_hold: float, nut_c: tuple[float, float, float] | None, car_c: tu
     return {"touched": touched, "points": pts, "length": length}
 
 
-def path3(hp: dict[str, Any], z0: float, cam_z: float) -> list[tuple[float, float, float]]:
-    """The 3D half path of half_path(): the centre run level at z0 up to the first support, then straight in z to
-    the cam track z (linear in plan length): the teeth do not hold the cord in z (see HandoverModel.pose)."""
+def _z_nodes(hp: dict[str, Any], z0: float, cam_z: float, z_teeth: float | None) -> tuple[list[float], list[float]]:
+    """Cumulative plan length and z at each polyline point: the centre run and the first support at z0; with two
+    supports the straight between them climbs to z_teeth and the teeth arc stays there (their notch holds the cord's
+    height); the last leg runs straight to the cam track z."""
     pts = hp["points"]
     L = [0.0]
     for k in range(1, len(pts)):
         L.append(L[-1] + math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]))
-    s0 = L[1]
-    span = max(L[-1] - s0, 1e-9)
-    return [(x, y, z0 if k <= 1 else z0 + (cam_z - z0) * (L[k] - s0) / span) for k, (x, y) in enumerate(pts)]
+    t = hp["touched"]
+    two = len(t) == 2 and z_teeth is not None
+    if two:
+        ea = _pt(t[0]["c"], t[0]["phi_out"])  # leaves the nut
+        eb = _pt(t[1]["c"], t[1]["phi_in"])  # reaches the teeth
+        xb = _pt(t[1]["c"], t[1]["phi_out"])  # leaves the teeth
+        ia = min(range(len(pts)), key=lambda k: math.hypot(pts[k][0] - ea[0], pts[k][1] - ea[1]))
+        ib = min(range(len(pts)), key=lambda k: math.hypot(pts[k][0] - eb[0], pts[k][1] - eb[1]))
+        ic = min(range(len(pts)), key=lambda k: math.hypot(pts[k][0] - xb[0], pts[k][1] - xb[1]))
+    else:
+        ia = ib = ic = min(range(len(pts)), key=lambda k: math.hypot(
+            pts[k][0] - _pt(t[0]["c"], t[0]["phi_out"])[0], pts[k][1] - _pt(t[0]["c"], t[0]["phi_out"])[1]))
+    zt = z_teeth if two else z0
+    z = []
+    last = len(pts) - 1
+    for k in range(len(pts)):
+        if k <= ia:
+            z.append(z0)
+        elif k <= ib:
+            z.append(z0 + (zt - z0) * (L[k] - L[ia]) / max(L[ib] - L[ia], 1e-12))
+        elif k <= ic:
+            z.append(zt)
+        else:
+            z.append(zt + (cam_z - zt) * (L[k] - L[ic]) / max(L[last] - L[ic], 1e-12))
+    return L, z
 
 
-def dirs3(hp: dict[str, Any], z0: float, cam_z: float) -> list[tuple[tuple, tuple]]:
-    """Per touched support, (t_in, t_out) unit vectors of the cord (3D): level along +y on the centre run, then the
-    plan direction with the constant climb slope to the cam track."""
+def path3(hp: dict[str, Any], z0: float, cam_z: float, z_teeth: float | None = None
+          ) -> list[tuple[float, float, float]]:
+    """The 3D half path of half_path() (z per _z_nodes)."""
+    _, z = _z_nodes(hp, z0, cam_z, z_teeth)
+    return [(x, y, z[k]) for k, (x, y) in enumerate(hp["points"])]
+
+
+def dirs3(hp: dict[str, Any], z0: float, cam_z: float, z_teeth: float | None = None) -> list[tuple[tuple, tuple]]:
+    """Per touched support, (t_in, t_out) unit vectors of the cord (3D): level along +y on the centre run; the
+    straight between the supports with its climb; the leg with its slope to the cam track."""
+    L, z = _z_nodes(hp, z0, cam_z, z_teeth)
     pts = hp["points"]
-    Lp = sum(math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]) for k in range(2, len(pts)))
-    slope = (cam_z - z0) / max(Lp, 1e-9)
-    n = math.sqrt(1.0 + slope * slope)
-    out = []
-    for i, t in enumerate(hp["touched"]):
-        ti = (0.0, 1.0, 0.0) if i == 0 else (math.cos(t["phi_in"]) / n, math.sin(t["phi_in"]) / n, slope / n)
-        to = (math.cos(t["phi_out"]) / n, math.sin(t["phi_out"]) / n, slope / n)
-        out.append((ti, to))
-    return out
+
+    def u(phi: float, k0: int, k1: int) -> tuple[float, float, float]:
+        dl = max(L[k1] - L[k0], 1e-12)
+        sl = (z[k1] - z[k0]) / dl
+        n = math.sqrt(1.0 + sl * sl)
+        return (math.cos(phi) / n, math.sin(phi) / n, sl / n)
+
+    t = hp["touched"]
+    last = len(pts) - 1
+    if len(t) == 2:
+        ia = min(range(len(pts)), key=lambda k: math.hypot(pts[k][0] - _pt(t[0]["c"], t[0]["phi_out"])[0],
+                                                           pts[k][1] - _pt(t[0]["c"], t[0]["phi_out"])[1]))
+        ib = min(range(len(pts)), key=lambda k: math.hypot(pts[k][0] - _pt(t[1]["c"], t[1]["phi_in"])[0],
+                                                           pts[k][1] - _pt(t[1]["c"], t[1]["phi_in"])[1]))
+        ic = min(range(len(pts)), key=lambda k: math.hypot(pts[k][0] - _pt(t[1]["c"], t[1]["phi_out"])[0],
+                                                           pts[k][1] - _pt(t[1]["c"], t[1]["phi_out"])[1]))
+        mid = u(t[0]["phi_out"], ia, ib)
+        return [((0.0, 1.0, 0.0), mid), (mid, u(t[1]["phi_out"], ic, last))]
+    ia = min(range(len(pts)), key=lambda k: math.hypot(pts[k][0] - _pt(t[0]["c"], t[0]["phi_out"])[0],
+                                                       pts[k][1] - _pt(t[0]["c"], t[0]["phi_out"])[1]))
+    return [((0.0, 1.0, 0.0), u(t[0]["phi_out"], ia, last))]
 
 
-def groove_seat(xc: float, xn: float, zn: float, tangent_xy, car: Seat, nut: Seat, cam_z: float
-                ) -> tuple[float, float, float]:
+def groove_seat(xc: float, xn: float, zn: float, tangent_xy, car: Seat, nut: Seat, cam_z: float,
+                z_teeth: float | None = None) -> tuple[float, float, float]:
     """Where the cord's centre run sits in the NutV2 groove while the nut holds it: (x, z, g). The groove (r2.25)
     leaves the served cord GROOVE_PLAY_MM of play; the cord sits where the groove's normal is along the force it puts
     on the nut (angle g above horizontal): centre = groove centre (xn - play, zn) + play (cos g, sin g). g follows from
-    the cord's climb to the cam track (fixed point, geometry only). (xn, zn) is the seat point at g = 0."""
+    the cord's climb to the teeth notch (z_teeth) or the cam track (fixed point, geometry only). (xn, zn) is the seat
+    point at g = 0."""
     car_c = None if xc is None else (xc + car.kink_r_mm, car.kink_y_B, car.kink_r_mm)
     gx = xn - GROOVE_PLAY_MM
     g = 0.0
     for _ in range(400):
         xe, ze = gx + GROOVE_PLAY_MM * math.cos(g), zn + GROOVE_PLAY_MM * math.sin(g)
         hp = half_path(xe, (xe + nut.kink_r_mm, nut.kink_y_B, nut.kink_r_mm), car_c, tangent_xy)
-        t = dirs3(hp, ze, cam_z)[0][1]
+        t = dirs3(hp, ze, cam_z, z_teeth)[0][1]
         g_new = math.atan2(t[2], t[0]) if t[0] > 1e-12 else math.copysign(math.pi / 2, t[2])
         if abs(g_new - g) < 1e-11:
             g = g_new
@@ -232,10 +276,10 @@ def drawn_half(xc: float | None, zc: float, xn: float | None, zn: float | None, 
         hp = half_path(xc, None, car_c, tangent_xy)
         cset = ["carriage", "nut"] if xn is not None and abs(xc - xn) < 1e-9 else ["carriage"]
         return {"set": cset, "centre": (xc, zc), "points": path3(hp, zc, cam_z), "wrap_nut_deg": 0.0}
-    xe, ze, _ = groove_seat(xc, xn, zn, tangent_xy, car, nut, cam_z)
+    xe, ze, _ = groove_seat(xc, xn, zn, tangent_xy, car, nut, cam_z, zc)
     hp = half_path(xe, (xe + nut.kink_r_mm, nut.kink_y_B, nut.kink_r_mm), car_c, tangent_xy)
     cset = ["nut", "carriage"] if len(hp["touched"]) == 2 else ["nut"]
-    return {"set": cset, "centre": (xe, ze), "points": path3(hp, ze, cam_z),
+    return {"set": cset, "centre": (xe, ze), "points": path3(hp, ze, cam_z, zc),
             "wrap_nut_deg": math.degrees(hp["touched"][0]["phi_in"] - hp["touched"][0]["phi_out"])}
 
 
@@ -366,19 +410,19 @@ class HandoverModel:
         # The nut holds the centre run (latched). dL (string consumed by the detour over the nut, per half) does not
         # depend on the cam tangent point while the teeth wrap the cord: path(nut -> teeth -> P) minus path(teeth
         # only -> P) is the same for any P past the teeth's exit. The contact set is decided on the solved state's P.
-        # In z the teeth do not hold the cord (their rear face is vertical within 0.12 mm over z_C 18.8-19.8 in the
-        # mesh): the cord runs straight in z from the nut groove to the cam track. The groove (r2.25) leaves the served
-        # cord GROOVE_PLAY_MM of play: the cord sits where the groove's normal is along the force it puts on the nut
-        # (angle g above horizontal), centre = groove centre + play (cos g, sin g); g follows from that climb (fixed
-        # point on the latched state's cam point, geometry only).
+        # In z the teeth's rear face is a concave notch (bottom at z_C 19.3-19.5, lower lip 1.5 mm rearward at z_C
+        # 18.0 in the mesh): it holds the cord at the carriage seat z; the cord climbs from the nut groove to it on the
+        # straight between them. The groove (r2.25) leaves the served cord GROOVE_PLAY_MM of play: the cord sits where
+        # the groove's normal is along the force it puts on the nut (angle g above horizontal), centre = groove centre
+        # + play (cos g, sin g); g follows from that climb (fixed point on the latched state's cam point).
         car_c = (xc + car.kink_r_mm, car.kink_y_B, car.kink_r_mm)
         p_nut = self._df(nut.kink, xn, 0.0)
         if p_nut is None:
             raise ValueError(f"draw_force has no state at nut x {xn:.3f}")
         P0 = p_nut.primary_tangent_xy
-        xe, ze, g = groove_seat(xc, xn, zn, P0, car, nut, self.cam_z)
+        xe, ze, g = groove_seat(xc, xn, zn, P0, car, nut, self.cam_z, self.zc)
         nut_e = (xe + nut.kink_r_mm, nut.kink_y_B, nut.kink_r_mm)
-        dL = self._detour(xc, xe)
+        dL = self._detour(xc, xe, ze)
         if dL is not None:
             p = self._df(car.kink, xc, dL)
             if p is not None:
@@ -388,10 +432,10 @@ class HandoverModel:
         hp = half_path(xe, nut_e, None, P0)
         return self._forces(p_nut, hp, xe, ze, rel, "nut", ["nut"], 0.0, g)
 
-    def _detour(self, xc: float, xn: float) -> float | None:
-        """dL: string consumed by the nut detour against the teeth-only path at the same carriage x (per half, plan;
-        the climb in z, 0.43 mm over the 115 mm half, changes both paths alike). None when the teeth would not turn
-        the cord after the nut."""
+    def _detour(self, xc: float, xn: float, zn: float) -> float | None:
+        """dL: string consumed by the nut detour against the teeth-only path at the same carriage x (per half), with
+        the climb from the nut groove to the teeth notch on the straight between them. None when the teeth would not
+        turn the cord after the nut."""
         car, nut = self.car, self.nut
         car_c = (xc + car.kink_r_mm, car.kink_y_B, car.kink_r_mm)
         nut_c = (xn + nut.kink_r_mm, nut.kink_y_B, nut.kink_r_mm)
@@ -399,15 +443,15 @@ class HandoverModel:
         if phi1 is None or phi1 >= math.pi / 2 - ANG_TOL:
             return None
         a, b = _pt(nut_c, phi1), _pt(car_c, phi1)
-        seg = math.hypot(b[0] - a[0], b[1] - a[1])
+        seg = math.hypot(math.hypot(b[0] - a[0], b[1] - a[1]), self.zc - zn)
         det = nut_c[1] + nut_c[2] * (math.pi / 2 - phi1) + seg + car_c[2] * (phi1 - math.pi / 2)
         return det - car_c[1]
 
     def _path3(self, hp: dict[str, Any], z0: float) -> list[tuple[float, float, float]]:
-        return path3(hp, z0, self.cam_z)
+        return path3(hp, z0, self.cam_z, self.zc)
 
     def _dirs(self, hp: dict[str, Any], z0: float) -> list[tuple[tuple, tuple]]:
-        return dirs3(hp, z0, self.cam_z)
+        return dirs3(hp, z0, self.cam_z, self.zc)
 
     def _forces(self, p, hp, xh, zh, rel, phase, cset, dL, g=0.0, nut_spring=False, xn=None, zn=None
                 ) -> HandoverPose:
