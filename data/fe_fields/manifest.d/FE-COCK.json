@@ -26,7 +26,9 @@
    "not_converged": [],
    "mirror_parts": [
     "MirrorSliderBody_OutPlateV2#1"
-   ]
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "FE on SliderBody_OutPlateV2.step (real radii); its surface lies up to 1.0 mm from the faceted 12-04 GLB, over the 0.1 mm dmesh limit: GLB-vertex field only"
   },
   {
    "part": "PlateSliderV3#1",
@@ -55,7 +57,7 @@
       8.1,
       10.402
      ],
-     "radius_mm": 1.0,
+     "radius_mm": 1.06,
      "values_MPa": [
       {
        "vm": 292.98643062911634,
@@ -118,7 +120,7 @@
       -8.1,
       10.362
      ],
-     "radius_mm": 1.0,
+     "radius_mm": 1.13,
      "values_MPa": [
       {
        "vm": 440.4616854339887,
@@ -151,25 +153,6 @@
      "note": "singular sharp corner, value grows with refinement: not a finite stress"
     }
    ],
-   "allow_cad_mismatch": true,
-   "cad_mismatch_note": "px2_2026-12-04 GLB carries the pre-CAR-W carriage; FE is the CAR-W STEP (PX2_2026-12-05_b), the same part as px2_2026-12-07_final: re-export there when p2_pick flips (FE-EXPORT)"
-  },
-  {
-   "part": "SliderSpacer#1",
-   "fe_key": "d23b609e34360d2c",
-   "body": 0,
-   "load_case": "latched_preload_E40_cock",
-   "case_group": "latched",
-   "load": "M2.5 max preload 1490 N + joint moment of the E40 rear-stop tooth load (CAR-W spacer_joint, bound)",
-   "allowable_MPa": 503.0,
-   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
-   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), sliderspacer_carw_preload_e40",
-   "scaling": {
-    "mode": "none",
-    "channel": "hook_N",
-    "note": "preload-dominated (1490 N constant): baked at E40 rear stop"
-   },
-   "not_converged": [],
    "allow_cad_mismatch": true,
    "cad_mismatch_note": "px2_2026-12-04 GLB carries the pre-CAR-W carriage; FE is the CAR-W STEP (PX2_2026-12-05_b), the same part as px2_2026-12-07_final: re-export there when p2_pick flips (FE-EXPORT)"
   },
@@ -281,7 +264,7 @@
       2.5,
       -0.792
      ],
-     "radius_mm": 1.0,
+     "radius_mm": 1.48,
      "values_MPa": [
       {
        "vm": 131.4083569780975,
@@ -344,7 +327,7 @@
       -2.5,
       -0.803
      ],
-     "radius_mm": 1.0,
+     "radius_mm": 1.64,
      "values_MPa": [
       {
        "vm": 130.78826545391829,

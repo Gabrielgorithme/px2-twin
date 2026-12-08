@@ -21,6 +21,7 @@ RES = HERE / "fe_cock_results.json"
 MANIFEST_D = REPO / "data" / "fe_fields" / "manifest.d" / "FE-COCK.json"
 SRC = "FE-COCK (docs/fe/cocking/fe_cock.py)"
 GAP_TOL_PCT = 15.0
+MESH_SET_HAS_CARW_SPACER = False  # flip to True (and re-run) once p2_pick maps onto px2_2026-12-07_final
 
 
 def _rows() -> dict:
@@ -81,11 +82,16 @@ def spot_table(res: dict) -> list[dict]:
     return out
 
 
-def _nc(s: dict) -> list[dict]:
+def _nc(s: dict, part: str) -> list[dict]:
     if s.get("converged") is not False:
         return []
+    import numpy as np
+    from tools.fe.twin import part_mesh
+    V = np.asarray(part_mesh(part, merged=False).vertices, float)
+    d_near = float(np.linalg.norm(V - np.asarray(s["peak_at_B"]), axis=1).min())
+    rad = round(max(1.0, d_near + 0.5), 2)  # the twin GLB may predate the STEP (no vertex within 1 mm)
     return [{"where": f"{s['name']} peak (sharp CAD corner: two-density change {s['change_pct']} %)",
-             "at_B": s["peak_at_B"], "radius_mm": 1.0, "values_MPa": [p for p in (s.get("peaks_by_pass") or [])],
+             "at_B": s["peak_at_B"], "radius_mm": rad, "values_MPa": [p for p in (s.get("peaks_by_pass") or [])],
              "note": "singular sharp corner, value grows with refinement: not a finite stress"}]
 
 
@@ -95,15 +101,17 @@ def manifest_entries(res: dict) -> list[dict]:
     sv = res["solves"]
     ents = []
 
-    def add(study, part, load_case, load, allowable, aname, scaling, mirror_parts=(), mismatch=None):
+    def add(study, part, load_case, load, allowable, aname, scaling, mirror_parts=(), mismatch=None, extra=None):
         s = sv.get(study)
         if not s:
             return
         e = dict(part=part, fe_key=s["key"], body=0, load_case=load_case, case_group="latched", load=load,
                  allowable_MPa=allowable, allowable_name=aname, source=f"{SRC}, {study}", scaling=scaling,
-                 not_converged=_nc(s))
+                 not_converged=_nc(s, part))
         if mirror_parts:
             e["mirror_parts"] = list(mirror_parts)
+        if extra:
+            e.update(extra)
         if mismatch:
             e["allow_cad_mismatch"] = True
             e["cad_mismatch_note"] = mismatch
@@ -120,7 +128,10 @@ def manifest_entries(res: dict) -> list[dict]:
         "at share 0.5 per plate with mu 0.2; E40 rear stop", 276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
         lin("midarm_N", rs["C_N"], src_rs, "slot_front_N", abs(rs["N1_N"]) / rs["C_N"],
             "pivot reaction scales with the midarm force C; ratio_check watches N1/C"),
-        mirror_parts=["MirrorSliderBody_OutPlateV2#1"])
+        mirror_parts=["MirrorSliderBody_OutPlateV2#1"],
+        extra={"display_mesh": False,
+               "display_mesh_note": "FE on SliderBody_OutPlateV2.step (real radii); its surface lies up to 1.0 mm from "
+                                    "the faceted 12-04 GLB, over the 0.1 mm dmesh limit: GLB-vertex field only"})
     mm_carw = ("px2_2026-12-04 GLB carries the pre-CAR-W carriage; FE is the CAR-W STEP (PX2_2026-12-05_b), "
                "the same part as px2_2026-12-07_final: re-export there when p2_pick flips (FE-EXPORT)")
     for side, part in (("L", "PlateSliderV3#1"), ("R", "PlateSliderV3_M#1")):
@@ -128,11 +139,14 @@ def manifest_entries(res: dict) -> list[dict]:
             f"tooth seat Fx {rs['Fx_plate_N']:.1f} N forward, Fy {rs['Fy_inward_plate_N']:.1f} N inward per side; E40 rear stop",
             503.0, "7075-T6 Sy 503 MPa (rows.json)",
             lin("hook_N", rs["F_N"], src_rs, note="tooth load is the string on the hooks per side"), mismatch=mm_carw)
-    add("sliderspacer_carw_preload_e40", "SliderSpacer#1", "latched_preload_E40_cock",
-        "M2.5 max preload 1490 N + joint moment of the E40 rear-stop tooth load (CAR-W spacer_joint, bound)",
-        503.0, "7075-T6 Sy 503 MPa (rows.json)",
-        {"mode": "none", "channel": "hook_N", "note": "preload-dominated (1490 N constant): baked at E40 rear stop"},
-        mismatch=mm_carw)
+    # The CAR-W SliderSpacer (|y| <= 3.90) cannot be mapped on px2_2026-12-04 (old spacer |y| <= 8.10, median vertex
+    # distance 4.2 mm > the 2 mm mismatch limit): register it with FE-EXPORT, when p2_pick moves to 12-07_final.
+    if MESH_SET_HAS_CARW_SPACER:
+        add("sliderspacer_carw_preload_e40", "SliderSpacer#1", "latched_preload_E40_cock",
+            "M2.5 max preload 1490 N + joint moment of the E40 rear-stop tooth load (CAR-W spacer_joint, bound)",
+            503.0, "7075-T6 Sy 503 MPa (rows.json)",
+            {"mode": "none", "channel": "hook_N", "note": "preload-dominated (1490 N constant): baked at E40 rear stop"},
+            mismatch=mm_carw)
     mm_step = "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
     add("platearm_rear_stop_e40", "PlateArm#1", "latched_rear_stop_E40_cock",
         f"midarm pull C/2 {rs['C_N'] / 2:.1f} N on the crank bore, hand {rs['hand_N'] / 2:.1f} N per plate; E40 rear stop",

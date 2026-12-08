@@ -1,0 +1,86 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "SliderBody_OutPlateV2#1",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 2130,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "607222df0ab1a0ec137851ea9f496bed393517f99ff810576a37f50ea3715fe8",
+ "load_case": "latched_rear_stop_E40_cock",
+ "case_group": "latched",
+ "load_applied": "lever pivot reaction 313.9 N per plate, slot pins N1 478.3 / N2 -191.1 N at share 0.5 per plate with mu 0.2; E40 rear stop",
+ "allowable_MPa": 276.0,
+ "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "latched_rear_stop_E40_cock.vm.f16",
+  "u": "latched_rear_stop_E40_cock.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "pivot reaction scales with the midarm force C; ratio_check watches N1/C",
+ "scaling": {
+  "mode": "linear",
+  "channel": "midarm_N",
+  "ref_load_N": 644.2070953841372,
+  "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+  "ratio_check": {
+   "other_channel": "slot_front_N",
+   "ref_ratio": 0.7424547784597019,
+   "tol": 0.15
+  },
+  "valid_u_max": 1.0,
+  "note": "pivot reaction scales with the midarm force C; ratio_check watches N1/C"
+ },
+ "not_converged": [],
+ "governing_peak": {
+  "fe_vm_MPa": 137.86,
+  "fe_at_B": [
+   -184.794,
+   10.94,
+   9.054
+  ],
+  "twin_vm_MPa": 131.69,
+  "twin_u": 0.4771,
+  "twin_at_B": [
+   -185.012,
+   10.5,
+   9.01
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 142.58,
+  "at_B": [
+   -190.177,
+   10.5,
+   20.768
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-COCK (docs/fe/cocking/fe_cock.py), outplate_v2_rear_stop_e40",
+ "fe_case": "outplate_v2_rear_stop_e40",
+ "fe_key": "33468b247a7614d1",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.493,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0177,
+  "element_size_at_peak_mm": 0.253,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -4.47,
+  "peak_value_within_5pct": true,
+  "n_matching_points": 0,
+  "n_surface_points": 2072,
+  "max_rel_diff_pct": null,
+  "p95_rel_diff_pct": null,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.091
+ }
+}

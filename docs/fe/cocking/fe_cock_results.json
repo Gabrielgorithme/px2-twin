@@ -1756,7 +1756,7 @@
   "platearm_rear_stop_e40|crank_bore": "row is cos-peak bearing pressure; FE von Mises at the bore edge adds lug hoop tension. u 0.23",
   "platearm_rear_stop_e40|pivot_bore": "row is cos-peak bearing pressure on the boss; FE von Mises at the bore with the plate held rigidly round the whole bore. u 0.18",
   "midarm_v2_rear_stop_e40|midarm_shank": "FE spot max sits on the sharp |y| 2.5 thickness step (singular, not converged); away from it the shank reads 78.4 MPa (x -130..-45, +46 % on the row): the row uses the full 6.45 section, the CAD plate has steps/pockets at |y| 2.5 and 5.5. u 0.16 there",
-  "midarm_v2_rear_stop_e40|rear_eye": "row is cos-peak bearing pressure on the 2.5 thin zone; FE von Mises at the eye adds net-section tension with the hole Kt (~2.5 of net mean 34 MPa from rows_hand midarm_rear_eye_net). u 0.17",
+  "midarm_v2_rear_stop_e40|rear_eye": "row is cos-peak bearing pressure on the 2.5 thin zone; FE von Mises at the eye adds net-section tension with the hole Kt (FE 85.6 vs net mean 22.0 MPa from rows_hand midarm_rear_eye_net, 3.9x: bearing peak plus Kt in the 2.5 thin zone). u 0.17",
   "midarm_v2_rear_stop_e40|crank_eye": "main case holds the crank eye rigidly (support), which spreads the pin load; the sensitivity case loading the crank eye (1523f4dbc128ead9) reads 41.6 MPa (+96 % on the row, same bearing-vs-vM reason). u 0.08"
  }
 }
