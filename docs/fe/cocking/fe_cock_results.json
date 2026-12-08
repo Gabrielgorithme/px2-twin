@@ -1445,6 +1445,113 @@
      "n_nodes": 40215
     }
    }
+  },
+  "outplate_v2_glb_rear_stop_e40": {
+   "name": "outplate_v2_glb_rear_stop_e40",
+   "key": "e6f80d901bc044cb",
+   "where": "winder",
+   "n_nodes": 55143,
+   "n_elements": 30108,
+   "h": 2.5,
+   "h_at_peak": 0.2627,
+   "peak_vm_MPa": 146.67,
+   "peak_at_B": [
+    -185.054,
+    11.534,
+    8.994
+   ],
+   "allowable_MPa": 276.0,
+   "u": 0.5314,
+   "margin_SF": 1.882,
+   "converged": false,
+   "change_pct": 6.98,
+   "convergence": "+7.0 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 141.66335923796242,
+     "at": [
+      -184.9855359894675,
+      11.389004472088134,
+      9.010809854407595
+     ],
+     "nodes": 50810
+    },
+    {
+     "vm": 136.42841154441234,
+     "at": [
+      -184.94180092107996,
+      11.553691424143354,
+      9.018396833894428
+     ],
+     "nodes": 50796
+    },
+    {
+     "vm": 146.67014839003798,
+     "at": [
+      -185.05443406503423,
+      11.533998635392663,
+      8.993679769830749
+     ],
+     "nodes": 55143
+    }
+   ],
+   "applied_N": [
+    199.814,
+    0.0,
+    21.856
+   ],
+   "reactions_N": {
+    "FIX0": [
+     -199.814,
+     0.0,
+     -21.856
+    ]
+   },
+   "eq_err_pct": 2e-05,
+   "eq_residual_N": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "max_disp_mm": 0.14638,
+   "linear": true,
+   "solve_s": 17.8,
+   "mem_GB": 0.768,
+   "spots": {
+    "lever_pivot_bore": {
+     "vm_MPa": 119.09,
+     "p95_vm_MPa": 90.64,
+     "mean_vm_MPa": 31.03,
+     "at_B": [
+      -228.737,
+      12.37,
+      6.947
+     ],
+     "n_nodes": 2324
+    },
+    "slot_flank_front": {
+     "vm_MPa": 61.76,
+     "p95_vm_MPa": 56.7,
+     "mean_vm_MPa": 36.54,
+     "at_B": [
+      -165.683,
+      11.602,
+      15.041
+     ],
+     "n_nodes": 576
+    },
+    "slot_flank_rear": {
+     "vm_MPa": 146.67,
+     "p95_vm_MPa": 124.62,
+     "mean_vm_MPa": 86.33,
+     "at_B": [
+      -185.054,
+      11.534,
+      8.994
+     ],
+     "n_nodes": 3016
+    }
+   }
   }
  },
  "mirror_checks": {

@@ -121,6 +121,26 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-08T20:49:20"
+  },
+  "outplate_v2_glb_rear_stop_e40": {
+   "slot": "outplate_v2_glb_rear_stop_e40",
+   "key": "e6f80d901bc044cb",
+   "name": "outplate_v2_glb_rear_stop_e40",
+   "where": "winder",
+   "peak_vm": 146.67014839003798,
+   "peak_at": [
+    -185.05443406503423,
+    11.533998635392663,
+    8.993679769830749
+   ],
+   "u": 0.531413581123326,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": 6.982836629025507,
+   "equilibrium_error_pct": 1.67129944072243e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-08T20:58:33"
   }
  }
 }

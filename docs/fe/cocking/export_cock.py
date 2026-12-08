@@ -21,7 +21,7 @@ RES = HERE / "fe_cock_results.json"
 MANIFEST_D = REPO / "data" / "fe_fields" / "manifest.d" / "FE-COCK.json"
 SRC = "FE-COCK (docs/fe/cocking/fe_cock.py)"
 GAP_TOL_PCT = 15.0
-MESH_SET_HAS_CARW_SPACER = False  # flip to True (and re-run) once p2_pick maps onto px2_2026-12-07_final
+MESH_SET_HAS_CARW_SPACER = False  # CAR-W carriage (spacer + PlateSliderV3 L/R): flip to True once p2_pick maps onto px2_2026-12-07_final
 
 
 def _rows() -> dict:
@@ -123,18 +123,23 @@ def manifest_entries(res: dict) -> list[dict]:
                 "valid_u_max": 1.0, "note": note}
 
     src_rs = "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)"
-    add("outplate_v2_rear_stop_e40", "SliderBody_OutPlateV2#1", "latched_rear_stop_E40_cock",
+    op = "outplate_v2_glb_rear_stop_e40" if "outplate_v2_glb_rear_stop_e40" in sv else "outplate_v2_rear_stop_e40"
+    add(op, "SliderBody_OutPlateV2#1", "latched_rear_stop_E40_cock",
         f"lever pivot reaction {rs['R_piv_N'] / 2:.1f} N per plate, slot pins N1 {rs['N1_N']:.1f} / N2 {rs['N2_N']:.1f} N "
         "at share 0.5 per plate with mu 0.2; E40 rear stop", 276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
         lin("midarm_N", rs["C_N"], src_rs, "slot_front_N", abs(rs["N1_N"]) / rs["C_N"],
             "pivot reaction scales with the midarm force C; ratio_check watches N1/C"),
         mirror_parts=["MirrorSliderBody_OutPlateV2#1"],
-        extra={"display_mesh": False,
-               "display_mesh_note": "FE on SliderBody_OutPlateV2.step (real radii); its surface lies up to 1.0 mm from "
-                                    "the faceted 12-04 GLB, over the 0.1 mm dmesh limit: GLB-vertex field only"})
+        extra=({"field_note": "field from the twin-part solve (same loads/supports); reference numbers from the "
+                              "STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii, 137.9 MPa converged)"}
+               if op != "outplate_v2_rear_stop_e40" else
+               {"display_mesh": False,
+                "display_mesh_note": "FE on SliderBody_OutPlateV2.step (real radii); its surface lies up to 1.0 mm from "
+                                     "the faceted 12-04 GLB, over the 0.1 mm dmesh limit: GLB-vertex field only"}))
     mm_carw = ("px2_2026-12-04 GLB carries the pre-CAR-W carriage; FE is the CAR-W STEP (PX2_2026-12-05_b), "
                "the same part as px2_2026-12-07_final: re-export there when p2_pick flips (FE-EXPORT)")
-    for side, part in (("L", "PlateSliderV3#1"), ("R", "PlateSliderV3_M#1")):
+    for side, part in (("L", "PlateSliderV3#1"), ("R", "PlateSliderV3_M#1")) if MESH_SET_HAS_CARW_SPACER else ():
+        # the 12-04 GLB carries the pre-CAR-W plate (3 coincident nodes): register with the CAR-W spacer at FE-EXPORT
         add(f"plateslider_carw_{side}_rear_stop_e40", part, "latched_rear_stop_E40_cock",
             f"tooth seat Fx {rs['Fx_plate_N']:.1f} N forward, Fy {rs['Fy_inward_plate_N']:.1f} N inward per side; E40 rear stop",
             503.0, "7075-T6 Sy 503 MPa (rows.json)",
@@ -158,7 +163,11 @@ def manifest_entries(res: dict) -> list[dict]:
         276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
         lin("hand_N", hp["hand_N"], "carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK)", "midarm_N",
             hp["C_N"] / hp["hand_N"], "hand-force bending; ratio watches C/hand"), mismatch=mm_step)
-    add("platearm_hand_peak_e40", "PlateArm#1", "latched_hand_peak_E40_cock",
+    # PlateArm#1 hand peak: the STEP field misses the field self-check by 5.25 % > 5 % at a coincident node and the
+    # twin-part re-mesh fails in gmsh (wrong boundary topology); PlateArm#1 keeps its rear-stop field, the hand-peak
+    # field is shown on PlateArm_ M#1 (L/R +1.5 %). Registered only once a twin-part solve exists.
+    pa = "platearm_glb_hand_peak_e40"
+    add(pa, "PlateArm#1", "latched_hand_peak_E40_cock",
         f"midarm pull C/2 {hp['C_N'] / 2:.1f} N, hand {hp['hand_N'] / 2:.1f} N per plate; E40 hand peak",
         276.0, "6061-T6 Sy 276 MPa (rows_hand.json)",
         lin("hand_N", hp["hand_N"], "carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK)", "midarm_N",

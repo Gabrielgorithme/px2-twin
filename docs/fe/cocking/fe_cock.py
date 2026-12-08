@@ -667,7 +667,7 @@ def solve_spacer_carw(loads: dict, res: dict) -> None:
 # ------------------------------------------------------------------------------------------------
 # 4. PlateArm#1 & PlateArm_ M#1
 # ------------------------------------------------------------------------------------------------
-def solve_platearm(loads: dict, res: dict) -> None:
+def solve_platearm(loads: dict, res: dict, glb_only: bool = False) -> None:
     P = np.array(loads["pivot_B"], float)
     J_stow = np.array(loads["J_stow_B"], float)
     G_stow = np.array(loads["G_stow_B"], float)
@@ -704,7 +704,7 @@ def solve_platearm(loads: dict, res: dict) -> None:
 
         case = dict(
             name=name,
-            geometry={"step": step_path},
+            geometry=step_path if isinstance(step_path, dict) else {"step": step_path},
             material="6061-T6",
             allowable=276.0,
             h=4.0,
@@ -749,6 +749,12 @@ def solve_platearm(loads: dict, res: dict) -> None:
 
     hp = loads["hand_peak_E40"]
     rs = loads["rear_stop_E40"]
+    if glb_only:
+        # Field-only twin of platearm_hand_peak_e40 on the twin part (closed in px2_2026-12-04, same stowed pose)
+        res["solves"]["platearm_glb_hand_peak_e40"] = _run(
+            "platearm_glb_hand_peak_e40", {"part": "PlateArm#1"}, 1.0, 1.25, hp, True)
+        _save_results(res)
+        return
     res["solves"]["platearm_hand_peak_e40"] = _run("platearm_hand_peak_e40", "docs/fe/inputs/PlateArm.step", 1.0, 1.25, hp, True)
     res["solves"]["platearm_m_hand_peak_e40"] = _run("platearm_m_hand_peak_e40", "docs/fe/inputs/PlateArm_M.step", -1.0, 1.55, hp, True)
     res["solves"]["platearm_rear_stop_e40"] = _run("platearm_rear_stop_e40", "docs/fe/inputs/PlateArm.step", 1.0, 1.25, rs, True)
@@ -868,6 +874,7 @@ def main():
         "spacer": lambda: solve_spacer(loads, res),
         "spacer_carw": lambda: solve_spacer_carw(loads, res),
         "platearm": lambda: solve_platearm(loads, res),
+        "platearm_glb": lambda: solve_platearm(loads, res, glb_only=True),
         "midarm": lambda: solve_midarm(loads, res),
     }
     order = ["outplate", "plateslider", "spacer", "platearm", "midarm", "carw"] if which == "all" else [which]

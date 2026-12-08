@@ -33,6 +33,9 @@ STUDIES = (
     "midarm_v2_m_rear_stop_e40",
 )
 
+# Field-only twins of reference solves, on the twin part itself (nodes on the GLB vertices for the field self-check)
+FIELD_ONLY = ("outplate_v2_glb_rear_stop_e40",)
+
 
 def _entries():
     return json.loads(MANIFEST_D.read_text(encoding="utf-8"))["entries"]
@@ -46,7 +49,7 @@ def test_loads_match_carriage_statics_and_str03():
     assert rs["C_N"] > RES["loads"]["hand_peak_E40"]["C_N"]
 
 
-@pytest.mark.parametrize("study", STUDIES)
+@pytest.mark.parametrize("study", STUDIES + FIELD_ONLY)
 def test_study_solved_on_winder_equilibrium_and_convergence(study):
     s = RES["solves"][study]
     assert s["where"] == "winder"
@@ -55,7 +58,11 @@ def test_study_solved_on_winder_equilibrium_and_convergence(study):
     if s["converged"] is not True:
         # a sharp corner must be listed in not_converged of the registered field
         regs = [e for e in _entries() if e["fe_key"] == s["key"]]
-        assert regs and all(e["not_converged"] for e in regs), f"{study} not converged and not flagged"
+        if regs:
+            assert all(e["not_converged"] for e in regs), f"{study} not converged and not flagged"
+        else:  # unregistered (CAR-W carriage): the singular corner and its 1 mm reads are recorded with the results
+            cr = RES["corner_reads"][study]
+            assert cr["at_B"] and cr["ring_1mm_max_MPa"] > 0
     else:
         assert abs(s["change_pct"]) < 5.0
 
@@ -83,9 +90,12 @@ def test_manifest_entries_and_fields():
     ms = twin.mesh_set_info()
     sha = hashlib.sha256(Path(ms["glb"]).read_bytes()).hexdigest()
     ents = _entries()
-    keys = {RES["solves"][s]["key"] for s in STUDIES}
+    keys = {RES["solves"][s]["key"] for s in (*STUDIES, *FIELD_ONLY)}
     assert {e["fe_key"] for e in ents} <= keys
-    assert len(ents) >= 8
+    # CAR-W carriage (SliderSpacer, PlateSliderV3 L/R) is not on the px2_2026-12-04 twin: registered at FE-EXPORT
+    assert {e["part"] for e in ents} == {"SliderBody_OutPlateV2#1", "PlateArm#1", "PlateArm_ M#1", "PlateMidarmV2#1",
+                                         "PlateMidarmV2_M#1"}
+    assert len(ents) == 5
     top = json.loads((FIELDS / "manifest.json").read_text(encoding="utf-8"))["entries"]
     assert not {e["fe_key"] for e in top} & {e["fe_key"] for e in ents}, "FE-COCK entries belong in manifest.d only"
     for e in ents:

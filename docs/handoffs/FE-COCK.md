@@ -122,16 +122,23 @@ None of these gaps takes a part near its allowable (largest finite FE u 0.50); t
 Solves are batched with `fe.checkpoint_solve` into `docs/fe/cocking/ckpt.json`; rerunning a part returns from the
 cache in seconds once Winder has finished it (never relaunch by hand with `--no-cache`).
 
-0. **Open issue (why this is a hand-over):** `tools/fe/test_fe.py::test_fe_field_demo_export` requires, for every field,
-   at least 20 twin vertices that coincide with FE nodes (within 1 µm) and a max relative difference ≤ 5 %. Fields
-   meshed from STEP don't give coincident nodes reliably. Failing files: SliderBody_OutPlateV2 + Mirror (0 points),
-   PlateSliderV3 / _M (3 points), PlateArm `latched_hand_peak_E40_cock` (5.25 %). The test must not be edited
-   (rule 6). Ways out, least disturbing first:
-   (a) OutPlateV2 and PlateArm: add a field-only solve on the twin part (`geometry={"part": ...}`, closed in 12-04)
-   with the same loads, and register that key instead (the STEP solves stay the reference numbers in the table);
-   (b) PlateSliderV3 L/R: unregister them like the spacer until p2_pick moves to 12-07_final (their 12-04 GLB is
-   the pre-CAR-W plate anyway), by moving `data/fe_fields/PlateSliderV3*/latched_rear_stop_E40_cock.*` to `_archive/`;
-   (c) or the coordinator relaxes the coincident-node rule for STEP fields (a test change: not this task's call).
+0. **Open issue (why this is a hand-over): one field file fails `tools/fe/test_fe.py::test_fe_field_demo_export`.**
+   That test asks every field for ≥ 20 twin vertices coinciding with FE nodes (1 µm), max rel diff ≤ 5 %, and, for
+   fields without a CAD mismatch, the twin peak within one element of the FE peak. Fields meshed from STEP don't
+   give coincident nodes reliably. Done this session:
+   - OutPlateV2 field now comes from a twin-part solve `outplate_v2_glb_rear_stop_e40` (e6f80d901bc044cb, same loads and
+     supports, 146.7 MPa at the faceted slot corner, +7 %: in not_converged); reference numbers stay the STEP solve.
+     169 coincident points, rel 0.0 %, peak value −1.3 %, **but peak_within_one_element is False**: the unmasked
+     FE peak (119.1 MPa, pivot-bore side) is 1.69 mm from the twin vertex that carries the twin peak (element 0.38). Still
+     failing. Next: read why (`check` in `data/fe_fields/SliderBody_OutPlateV2/latched_rear_stop_E40_cock.json`),
+     e.g. pass `peak_in` / `not_converged` so the governing peak sits on a GLB vertex, or a manifest option like
+     FE-CAM's `peak_to_nearest_vertex` (it only acts within 1.0 mm). Do not edit the test.
+   - CAR-W PlateSliderV3 L/R unregistered (pre-CAR-W plate in the 12-04 GLB, 3 coincident points), fields moved to
+     `_archive/FE-COCK_pre12-07/`; register them with the spacer at FE-EXPORT (`MESH_SET_HAS_CARW_SPACER`).
+   - PlateArm#1 hand-peak field unregistered (5.25 % > 5 % at a coincident node; the twin-part re-mesh fails in gmsh,
+     "wrong topology of boundary mesh"); moved to `_archive/`. PlateArm#1 keeps its rear-stop field, PlateArm_ M#1 shows
+     the hand peak (L/R 1.5 % apart).
+   Registered now: 5 entries (OutPlateV2 + mirror, PlateArm rear stop, PlateArm_M hand peak, PlateMidarmV2 L/R).
 1. Run each part (one process per part is fine: `_save_results` merges into `fe_cock_results.json`):
    `python docs/fe/cocking/fe_cock.py outplate|spacer_carw|plateslider_carw|platearm|midarm`
    (cache keys seen in the queue at hand-over: outplate 33468b247a7614d1, spacer d23b609e34360d2c,
