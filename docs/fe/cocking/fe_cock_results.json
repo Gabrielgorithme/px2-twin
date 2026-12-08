@@ -157,6 +157,123 @@
   ],
   "spacer_load_ratio_vs_hook": 1.7931772125617604
  },
- "solves": {},
+ "solves": {
+  "sliderspacer_carw_preload_e40": {
+   "name": "sliderspacer_carw_preload_e40",
+   "key": "d23b609e34360d2c",
+   "where": "winder",
+   "n_nodes": 17424,
+   "n_elements": 10754,
+   "h": 0.6,
+   "h_at_peak": 0.1402,
+   "peak_vm_MPa": 204.03,
+   "peak_at_B": [
+    2.119,
+    3.332,
+    17.341
+   ],
+   "allowable_MPa": 503.0,
+   "u": 0.4056,
+   "margin_SF": 2.465,
+   "converged": true,
+   "change_pct": 1.64,
+   "convergence": "+1.6 % from local h 0.24 to 0.12 mm -> converged",
+   "peaks_by_pass": [
+    {
+     "vm": 201.71875349094518,
+     "at": [
+      2.1584906453415575,
+      3.389084304554454,
+      17.38769854779942
+     ],
+     "nodes": 12463
+    },
+    {
+     "vm": 200.6868744833306,
+     "at": [
+      2.0573772395756587,
+      3.353046512541545,
+      17.26824618082627
+     ],
+     "nodes": 12667
+    },
+    {
+     "vm": 204.03418305179528,
+     "at": [
+      2.118706172791974,
+      3.332491285076185,
+      17.34069835649117
+     ],
+     "nodes": 17424
+    }
+   ],
+   "applied_N": [
+    0.0,
+    -1490.0,
+    0.0
+   ],
+   "reactions_N": {
+    "FIX0": [
+     0.0,
+     1490.0,
+     0.0
+    ],
+    "FIX1": [
+     0.0,
+     9.23,
+     -0.0
+    ],
+    "FIX2": [
+     0.0,
+     1.286,
+     0.0
+    ]
+   },
+   "eq_err_pct": 0.70583,
+   "eq_residual_N": [
+    0.0,
+    10.5168,
+    0.0
+   ],
+   "max_disp_mm": 0.01722,
+   "linear": true,
+   "solve_s": 6.9,
+   "mem_GB": 0.339,
+   "load_model": {
+    "preload_N": 1490.0,
+    "M_carw_Nmm": 1018.5,
+    "k_load": 1.3821,
+    "M_Nmm": 1407.6,
+    "couple_arm_mm": 5.499999999999999,
+    "couple_dF_N": 255.93,
+    "hand_sigma_max_MPa": 132.48
+   },
+   "spots": {
+    "contact_faces": {
+     "vm_MPa": 181.44,
+     "p95_vm_MPa": 171.68,
+     "mean_vm_MPa": 88.86,
+     "at_B": [
+      1.578,
+      3.9,
+      16.659
+     ],
+     "n_nodes": 1641
+    },
+    "mid_section": {
+     "vm_MPa": 127.98,
+     "p95_vm_MPa": 116.87,
+     "mean_vm_MPa": 65.37,
+     "at_B": [
+      2.112,
+      0.933,
+      17.333
+     ],
+     "n_nodes": 1976
+    },
+    "mid_section_max_abs_syy_MPa": 125.89
+   }
+  }
+ },
  "mirror_checks": {}
 }
