@@ -121,7 +121,7 @@ def base_fields_and_refine(
     )
 
     # Full loaded H1 boss root fillet arc (x=-10.8..-4.2 for R8; -12.0..-3.5 for R10.2; excludes z=0 R11 sharp corner)
-    h1_xp_lo, h1_xp_hi, h1_yp_hi = (-12.0, -3.5, 15.0) if h1_r > 8.2 else (-10.8, -4.2, 16.0)   # R9.x bosses: wide band (Run 3: R9.0 peak escaped the R8 band)
+    h1_xp_lo, h1_xp_hi, h1_yp_hi = (-12.0, -3.5, 15.0) if h1_r > 8.5 else (-10.8, -4.2, 16.0)
     f_h1_arc = _toroidal_arc_field(
         H1_C_B,
         h1_r + 0.293 * h1_root_r,
