@@ -2210,5 +2210,109 @@
    "nose_dowel_vm": 0.47,
    "roller_axle_vm": -6.04
   }
+ },
+ "pin_contact_interior_study": {
+  "rows": [
+   {
+    "density": "coarse",
+    "h_bore_mm": 0.48,
+    "key": "74fb88855c654a9d",
+    "side": "+y",
+    "pin_interior_vm": {
+     "vm_MPa": 152.5,
+     "at_B": [
+      -194.55,
+      4.573,
+      9.07
+     ]
+    },
+    "pin_centre_span_vm": {
+     "vm_MPa": 121.5,
+     "at_B": [
+      -195.185,
+      2.967,
+      9.382
+     ]
+    },
+    "pin_cheek_span_vm": {
+     "vm_MPa": 152.5,
+     "at_B": [
+      -194.55,
+      4.573,
+      9.07
+     ]
+    },
+    "pin_plate_face_band_vm": {
+     "vm_MPa": 162.9,
+     "at_B": [
+      -196.034,
+      3.589,
+      8.811
+     ]
+    },
+    "pin_cheek_outer_edge_band_vm": {
+     "vm_MPa": 354.3,
+     "at_B": [
+      -196.6,
+      5.295,
+      10.532
+     ]
+    }
+   },
+   {
+    "density": "fine",
+    "h_bore_mm": 0.24,
+    "key": "c049025af012a287",
+    "side": "+y",
+    "pin_interior_vm": {
+     "vm_MPa": 156.0,
+     "at_B": [
+      -194.731,
+      4.586,
+      9.044
+     ]
+    },
+    "pin_centre_span_vm": {
+     "vm_MPa": 112.5,
+     "at_B": [
+      -195.224,
+      2.966,
+      9.165
+     ]
+    },
+    "pin_cheek_span_vm": {
+     "vm_MPa": 156.0,
+     "at_B": [
+      -194.731,
+      4.586,
+      9.044
+     ]
+    },
+    "pin_plate_face_band_vm": {
+     "vm_MPa": 178.9,
+     "at_B": [
+      -196.365,
+      3.467,
+      8.797
+     ]
+    },
+    "pin_cheek_outer_edge_band_vm": {
+     "vm_MPa": 451.0,
+     "at_B": [
+      -194.375,
+      5.426,
+      8.526
+     ]
+    }
+   }
+  ],
+  "change_pct": {
+   "pin_interior_vm": 2.24,
+   "pin_centre_span_vm": -8.0,
+   "pin_cheek_span_vm": 2.24,
+   "pin_plate_face_band_vm": 8.94,
+   "pin_cheek_outer_edge_band_vm": 21.44
+  },
+  "basis": "pin-contact passes (bores press the pin), +y side; bands at the plate faces listed under not_converged"
  }
 }
