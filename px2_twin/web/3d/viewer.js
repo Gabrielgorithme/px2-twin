@@ -10,7 +10,7 @@ import { GLTFLoader } from "three/addons/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, ENGINEERING, realAppearance } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
-import { EffortView, effortColour, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio } from "./effort.js";
+import { EffortView, effortColour, effortBands, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio } from "./effort.js";
 import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
@@ -101,10 +101,20 @@ const loadCard = new LoadCard($("load-card"));
 loadCard.step("start", "Starting 3D drawing");
 // ?aa=0: no MSAA (software WebGL on a loaded PC). TWIN-11: no MSAA on a small screen (under 768 px), pixel
 // ratio capped at 2 (a phone's 3x screen draws at 2x).
+// PERF-3: preserveDrawingBuffer only when a check, still or record URL flag asks to read pixels/frames asynchronously.
 const SMALL = isSmallScreen();
+const PRESERVE_BUFFER_FLAGS = [
+  "selftest", "vacheck", "lookcheck", "themecheck", "edgecheck", "fecheck", "w2dcheck", "perfcheck", "perf",
+  "still", "record", "grab",
+];
+const PRESERVE_BUFFER = PRESERVE_BUFFER_FLAGS.some((k) => {
+  if (!params.has(k)) return false;
+  const v = params.get(k);
+  return v !== "0" && v !== "false";
+});
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ antialias: params.get("aa") !== "0" && !SMALL, preserveDrawingBuffer: true });
+  renderer = new THREE.WebGLRenderer({ antialias: params.get("aa") !== "0" && !SMALL, preserveDrawingBuffer: PRESERVE_BUFFER });
 } catch (err) {
   loadCard.error(new Error(`WebGL: ${err.message || err}`), "starting 3D drawing");
   document.body.dataset.ready = "error";
@@ -125,6 +135,10 @@ controls.screenSpacePanning = true;
 // TWIN-11: key light with a soft shadow on the ground, fill, rim (polish.js stageLights). No shadow on a
 // software rasteriser (SwiftShader: every frame would cost a second pass on the CPU) or with ?shadows=0.
 const stage = stageLights(scene, renderer, { shadows: params.get("shadows") !== "0" && !isSoftwareRenderer(renderer), small: SMALL });
+const SHADOW_MIN_RADIUS_MM = 4;
+function shadowDirty() {
+  renderer.shadowMap.needsUpdate = true;
+}
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 const looks = new LookManager(scene, renderer);
@@ -156,6 +170,17 @@ new ResizeObserver(resize).observe(host);
 let drawQueued = false;
 function drawNow() {
   drawQueued = false;
+  // PERF-3: detect geometry swaps (e.g. FE-DMESH in fe_stress.js) without editing fe_stress.js.
+  let geomChanged = false;
+  for (let k = 0; k < S.parts.length; k++) {
+    const p = S.parts[k];
+    const g = p.mesh.geometry;
+    if (p._shadowGeom !== g) {
+      p._shadowGeom = g;
+      geomChanged = true;
+    }
+  }
+  if (geomChanged) shadowDirty();
   perf.time("draw.syncOutlines", () => looks.syncOutlines(S.parts)); // TWIN-EDGE
   perf.time("draw.render", () => renderer.render(scene, camera));
   perf.time("draw.positionLabels", () => overlays.positionLabels(camera, host.clientWidth, host.clientHeight));
@@ -307,12 +332,18 @@ async function loadGeometry() {
     S.byNode[info.node] = p;
   }
   bbox = new THREE.Box3().setFromObject(partsRoot);
-  for (const p of S.parts) p.mesh.castShadow = true;
+  for (const p of S.parts) {
+    const g = p.mesh.geometry;
+    if (!g.boundingSphere) g.computeBoundingSphere();
+    p.mesh.castShadow = (g.boundingSphere?.radius ?? Infinity) >= SHADOW_MIN_RADIUS_MM;
+  }
   stage.fit(bbox, bbox.min.z - 2);
+  shadowDirty();
   looks.buildEdges(S.parts);
-  S.feStress = new FEStressView({ onReady: () => refreshEffort() });
+  S.feStress = new FEStressView({ onReady: () => { S._feReadyGen = (S._feReadyGen || 0) + 1; refreshEffort(); } });
   await S.feStress.loadCatalog(id, BUILD);
   await loadPartMap(id);
+  shadowDirty();
   $("geom-badge").textContent = `CAD: ${S.manifest.source.file} (${S.manifest.source.step_header_time?.slice(0, 10) ?? "?"}) · ${S.parts.length} parts · frame ${S.manifest.frame} ${S.manifest.frame_check.status}`;
   $("geom-badge").className = `badge ${S.manifest.frame_check.status === "PASS" ? "ok" : "fail"}`;
   $("geom-badge").title = `${S.manifest.frame_check.what}: ${S.manifest.frame_check.distance_mm} mm (tol ${S.manifest.frame_check.tolerance_mm}). Mesh set ${id}.`;
@@ -501,9 +532,36 @@ function cadFromMesh() {
 }
 
 // ---------------------------------------------------------------- part tree, selection
+const treeLis = new Map();
+let treeDirty = false;
+let legendDirty = false;
+let lastLegendSig = null;
+let panelDirty = false;
+let lastPanelSig = null;
+let lastAppSig = null;
+
+function isDrawerOpen(side) {
+  if (document.body.classList.contains("ws")) {
+    return document.body.classList.contains(`open-${side}`);
+  }
+  if (side === "left" && document.body.classList.contains("embed") && !SMALL) return false;
+  return SMALL
+    ? document.body.classList.contains(`open-${side}`)
+    : !document.body.classList.contains(`hide-${side}`);
+}
+
+function flushDrawers() {
+  if (treeDirty && isDrawerOpen("left")) markEffortTree(null);
+  if (isDrawerOpen("right")) {
+    if (legendDirty || lastLegendSig === null) renderEffortLegend();
+    if (panelDirty) renderEffortPanel();
+  }
+}
+
 function buildTree() {
   const box = $("tree");
   box.innerHTML = "";
+  treeLis.clear();
   const groups = {};
   for (const p of S.parts) (groups[p.assembly] ||= []).push(p);
   const order = Object.keys(groups).sort((a, b) => (a === "PX2" ? -1 : b === "PX2" ? 1 : a.localeCompare(b)));
@@ -533,6 +591,7 @@ function buildTree() {
     for (const p of groups[asm].sort((a, b) => a.node.localeCompare(b.node))) {
       const li = document.createElement("li");
       li.dataset.node = p.node;
+      treeLis.set(p.node, li);
       const pc = document.createElement("input");
       pc.type = "checkbox";
       pc.checked = true;
@@ -558,7 +617,10 @@ function buildTree() {
 }
 
 function setPartVisible(p, on) {
-  p.mesh.visible = on;
+  if (p.mesh.visible !== on) {
+    p.mesh.visible = on;
+    shadowDirty();
+  }
 }
 
 function select(node) {
@@ -573,6 +635,8 @@ function select(node) {
   const info = $("part-info");
   if (!S.selected) {
     info.innerHTML = `<span class="muted">Click a part in the view or the tree.</span>`;
+    lastPanelSig = null;
+    panelDirty = false;
   } else {
     const p = S.byNode[S.selected].info;
     const b = p.bbox_B;
@@ -592,6 +656,9 @@ function select(node) {
           : `realistic: ${r.cad} · ${r.source}`}</td></tr>
         <tr><th>Faces</th><td>${p.faces}</td></tr>
       </table><div id="effort-panel">${effortPanel()}</div>`;
+    const i = S.cur?.frame ? S.cur.frameIndex : 0;
+    lastPanelSig = panelSig(i);
+    panelDirty = false;
   }
   draw();
 }
@@ -599,15 +666,57 @@ function select(node) {
 // ---------------------------------------------------------------- TWIN-10: effort colours + FE-TEX per-vertex stress
 // The look's materials first, then (overlay on, answer with effort) every CAD part painted by effort.js,
 // then (FE stress overlay on) parts with an exported FE field painted per vertex by fe_stress.js.
+function bgSig() {
+  const bg = (looks.bg || {})[S.look === "realistic" ? "realistic" : "engineering"];
+  return bg ? (bg.isTexture ? `tex:${bg.uuid}` : String(bg)) : "default";
+}
+
+function feStaleSig() {
+  const fs = S.feStress?.catalog?.fields;
+  if (!fs?.length) return "";
+  let out = "";
+  for (const f of fs) if (f.stale) out += (out ? "," : "") + f.id;
+  return out;
+}
+
+function appearanceSig() {
+  const fe = S.feStress;
+  return [
+    S.look,
+    S.selected || "",
+    S.effortOn && !!S.payload?.effort ? 1 : 0,
+    S.effort.mode,
+    effortBands(),
+    S.feStressOn && !!fe?.hasFields() ? 1 : 0,
+    fe?.caseOverride || "auto",
+    fe?.scaleMode || "live",
+    S._answerGen || 0,
+    S._feReadyGen || 0,
+    feStaleSig(),
+    bgSig(),
+  ].join("|");
+}
+
 function applyAppearance() {
-  perf.count("looks.apply");
-  perf.time("appearance.looks", () => looks.apply(S.look, S.parts, S.selected));
   const i = S.cur?.frame ? S.cur.frameIndex : null;
-  if (S.effortOn && S.payload?.effort && i !== null) perf.time("appearance.effort", () => S.effort.paint(S.parts, S.look, S.selected, i));
-  else S.effort.state = {};
-  if (S.feStressOn && S.feStress?.hasFields()) perf.time("appearance.feStress", () => S.feStress.paint(S.parts, S.look, S.selected, i ?? 0, S.payload));
-  else if (S.feStress) S.feStress.state = {};
-  perf.time("appearance.markEffortTree", () => markEffortTree());
+  const sig = appearanceSig();
+  if (S._legacyAppearance || sig !== lastAppSig) {
+    lastAppSig = S._legacyAppearance ? null : sig;
+    perf.count("looks.apply");
+    perf.time("appearance.looks", () => looks.apply(S.look, S.parts, S.selected));
+    if (S.effortOn && S.payload?.effort && i !== null) perf.time("appearance.effort", () => S.effort.paint(S.parts, S.look, S.selected, i));
+    else S.effort.state = {};
+    if (S.feStressOn && S.feStress?.hasFields()) perf.time("appearance.feStress", () => S.feStress.paint(S.parts, S.look, S.selected, i ?? 0, S.payload));
+    else if (S.feStress) S.feStress.state = {};
+    perf.time("appearance.markEffortTree", () => markEffortTree(null));
+  } else {
+    let changed = null;
+    if (S.effortOn && S.payload?.effort && i !== null) changed = perf.time("appearance.effort", () => S.effort.updateSample(i));
+    else S.effort.state = {};
+    if (S.feStressOn && S.feStress?.hasFields()) perf.time("appearance.feStress", () => S.feStress.paint(S.parts, S.look, S.selected, i ?? 0, S.payload));
+    else if (S.feStress) S.feStress.state = {};
+    perf.time("appearance.markEffortTree", () => markEffortTree(changed || []));
+  }
 }
 
 function effortPanel() {
@@ -622,33 +731,126 @@ function effortPanel() {
   return html;
 }
 
+function panelSig(i) {
+  const fe = S.feStress;
+  return [
+    i,
+    S.selected || "",
+    S.effortOn && !!S.payload?.effort ? 1 : 0,
+    S.effort.mode,
+    S.feStressOn && !!fe?.hasFields() ? 1 : 0,
+    fe?.caseOverride || "auto",
+    fe?.scaleMode || "live",
+    S._answerGen || 0,
+    S._feReadyGen || 0,
+    feStaleSig(),
+  ].join("|");
+}
+
+function renderEffortPanel() {
+  const el = $("effort-panel");
+  if (!el) return;
+  if (S._legacyAppearance) {
+    el.innerHTML = effortPanel();
+    return;
+  }
+  const i = S.cur?.frame ? S.cur.frameIndex : 0;
+  const sig = panelSig(i);
+  if (!isDrawerOpen("right")) {
+    if (sig !== lastPanelSig) panelDirty = true;
+    return;
+  }
+  if (!panelDirty && sig === lastPanelSig) return;
+  lastPanelSig = sig;
+  panelDirty = false;
+  el.innerHTML = effortPanel();
+}
+
+function syncTreeLi(li, node, st) {
+  let m = li._efmark ?? li.querySelector(".efmark");
+  const x = S.effortOn ? st[node] : null;
+  if (!x) {
+    if (m) {
+      m.remove();
+      li._efmark = null;
+    }
+    return;
+  }
+  if (!m) {
+    m = document.createElement("span");
+    li.appendChild(m);
+    li._efmark = m;
+  }
+  m.className = `efmark ${x.kind}`;
+  m.textContent = x.tag;
+  m.dataset.u = x.kind === "value" ? String(x.u) : "";
+  m.style.background = x.kind === "value" ? x.colour : NO_SIM_CSS; // TWIN-UI4-B: no value = hatched 0.0 purple
+  m.style.color = x.kind === "value" && x.u > 0.45 && x.u <= 1 ? "#111" : "#fff";
+  m.title = x.kind === "value" ? `${x.part} · ${x.row}` : x.kind === "none" ? `modelled (${x.parts.join(", ")}), no value here: ${x.why}` : `no model${x.group ? `: ${x.group}` : ""}`;
+}
+
 // Part tree tags: "u 0.80", "no value here" or "no model" next to every CAD part while the colours are on.
-function markEffortTree() {
+function markEffortTree(nodes = null) {
+  if (!S._legacyAppearance && !isDrawerOpen("left")) {
+    treeDirty = true;
+    return;
+  }
+  treeDirty = false;
   const st = S.effort.state;
-  document.querySelectorAll("#tree li").forEach((li) => {
-    let m = li.querySelector(".efmark");
-    const x = S.effortOn ? st[li.dataset.node] : null;
-    if (!x) {
-      m?.remove();
-      return;
-    }
-    if (!m) {
-      m = document.createElement("span");
-      li.appendChild(m);
-    }
-    m.className = `efmark ${x.kind}`;
-    m.textContent = x.tag;
-    m.dataset.u = x.kind === "value" ? String(x.u) : "";
-    m.style.background = x.kind === "value" ? x.colour : NO_SIM_CSS; // TWIN-UI4-B: no value = hatched 0.0 purple
-    m.style.color = x.kind === "value" && x.u > 0.45 && x.u <= 1 ? "#111" : "#fff";
-    m.title = x.kind === "value" ? `${x.part} · ${x.row}` : x.kind === "none" ? `modelled (${x.parts.join(", ")}), no value here: ${x.why}` : `no model${x.group ? `: ${x.group}` : ""}`;
+  if (S._legacyAppearance || nodes === null) {
+    for (const [node, li] of treeLis) syncTreeLi(li, node, st);
+    return;
+  }
+  for (const node of nodes) {
+    const li = treeLis.get(node);
+    if (li) syncTreeLi(li, node, st);
+  }
+}
+
+function legendSig(i) {
+  const fe = S.feStress;
+  return [
+    i,
+    S.effortOn && !!S.payload?.effort ? 1 : 0,
+    S.effort.mode,
+    effortBands(),
+    S.feStressOn && !!fe?.hasFields() ? 1 : 0,
+    fe?.caseOverride || "auto",
+    fe?.scaleMode || "live",
+    S._answerGen || 0,
+    S._feReadyGen || 0,
+    feStaleSig(),
+  ].join("|");
+}
+
+function ensureLegendDelegated(el) {
+  if (el._delegated) return;
+  el._delegated = true;
+  el.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.matches("input[name=ef-mode]")) setEffortMode(t.value);
+    else if (t.matches(".fe-case-select")) setFeCase(t.value);
+    else if (t.matches(".fe-scale-mode")) setFeScaleMode(t.value);
   });
 }
 
 function renderEffortLegend() {
   const el = $("effort-legend");
   if (!el) return;
+  ensureLegendDelegated(el);
   const i = S.cur?.frame ? S.cur.frameIndex : 0;
+  if (!S._legacyAppearance) {
+    const sig = legendSig(i);
+    if (!isDrawerOpen("right")) {
+      if (sig !== lastLegendSig) legendDirty = true;
+      return;
+    }
+    if (!legendDirty && sig === lastLegendSig) return;
+    lastLegendSig = sig;
+    legendDirty = false;
+  } else {
+    lastLegendSig = null;
+  }
   const feHtml = S.feStressOn && S.feStress?.hasFields() ? S.feStress.legendHtml(i, S.payload) : "";
   let effHtml = "";
   if (!S.payload?.effort) {
@@ -659,9 +861,6 @@ function renderEffortLegend() {
     effHtml = S.effort.legendHtml(i);
   }
   el.innerHTML = feHtml + effHtml;
-  el.querySelectorAll("input[name=ef-mode]").forEach((r) => r.addEventListener("change", () => setEffortMode(r.value)));
-  el.querySelector(".fe-case-select")?.addEventListener("change", (e) => setFeCase(e.target.value));
-  el.querySelector(".fe-scale-mode")?.addEventListener("change", (e) => setFeScaleMode(e.target.value));
 }
 
 function setEffortMode(mode) {
@@ -685,8 +884,7 @@ function setFeScaleMode(mode) {
 function refreshEffort({ hooks = true } = {}) {
   applyAppearance();
   perf.time("appearance.legend", () => renderEffortLegend());
-  const el = $("effort-panel");
-  if (el) perf.time("appearance.panel", () => { el.innerHTML = effortPanel(); });
+  if ($("effort-panel")) perf.time("appearance.panel", () => renderEffortPanel());
   if (hooks) {
     runHooks("frame", S);
     draw();
@@ -901,6 +1099,7 @@ function setLook(look) {
   document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", b.dataset.look === S.look));
   document.body.dataset.look = S.look;
   stage.setLook(S.look);
+  shadowDirty();
   if (S.contract) {
     overlays.update(overlayCtx()); // overlay colours follow the look (scale bar)
     buildOverlayToggles();
@@ -1066,6 +1265,35 @@ function renderBands() {
   }
 }
 
+let scrubRaf = 0;
+let scrubWantedU = null;
+function cancelScrub() {
+  if (scrubRaf) {
+    cancelAnimationFrame(scrubRaf);
+    scrubRaf = 0;
+  }
+  scrubWantedU = null;
+}
+function flushScrub() {
+  if (scrubRaf) {
+    cancelAnimationFrame(scrubRaf);
+    scrubRaf = 0;
+  }
+  const v = scrubWantedU;
+  scrubWantedU = null;
+  if (v !== null) setU(v);
+}
+function queueScrubU(u) {
+  scrubWantedU = u;
+  if (scrubRaf) return;
+  scrubRaf = requestAnimationFrame(() => {
+    scrubRaf = 0;
+    const v = scrubWantedU;
+    scrubWantedU = null;
+    if (v !== null) setU(v);
+  });
+}
+
 let timelineWired = false;
 function buildTimelineUI() {
   renderBands();
@@ -1074,7 +1302,8 @@ function buildTimelineUI() {
   // step "any": every sample of every phase is a reachable slider value (a fixed step of 0.0005
   // skipped 102 of 361 stow samples). Arrow keys move by exactly one sample.
   $("tl-slider").step = "any";
-  $("tl-slider").addEventListener("input", (e) => setU(Number(e.target.value)));
+  $("tl-slider").addEventListener("input", (e) => queueScrubU(Number(e.target.value)));
+  $("tl-slider").addEventListener("change", () => flushScrub());
   $("tl-slider").addEventListener("keydown", (e) => {
     const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
     if (!d) return;
@@ -1092,6 +1321,7 @@ function buildTimelineUI() {
 }
 
 function useContract(c) {
+  S._answerGen = (S._answerGen || 0) + 1;
   S.contract = c;
   S.bands = buildTimeline(c);
   S.lastIdx = null;
@@ -1116,6 +1346,7 @@ function stepFrame(d) {
 }
 
 function setU(u) {
+  cancelScrub();
   S.u = Math.max(0, Math.min(1, u));
   $("tl-slider").value = String(S.u);
   S.cur = frameAt(S.contract, S.bands, S.u);
@@ -1155,6 +1386,7 @@ function setU(u) {
   }
   perf.time("setU.renderLegend", () => renderLegend());
   perf.time("setU.hooks", () => runHooks("frame", S));
+  shadowDirty();
   draw();
 }
 
@@ -1339,14 +1571,16 @@ async function fillBuildSelect(shot) {
 
 // A twin answer arrived (first load or a new shot setting): re-read it; the cursor keeps its u.
 function applyPayload(p) {
+  S._answerGen = (S._answerGen || 0) + 1;
   S.payload = p;
   S.contract = readV1(p, S.run);
   S.bands = buildTimeline(S.contract);
   S.lastIdx = null;
   S._cockSign = undefined;
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
-  if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request);
+  if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request, p.fe_scales);
   if (S.anim) S.anim.usePayload(p);
+  shadowDirty();
   runHooks("payload", p);
   if (timelineWired) {
     renderBands();
@@ -1685,6 +1919,7 @@ async function selftest() {
   const kMid = Math.min(123, S.bands.find((b) => b.key === "stow").n - 2);
   sl.value = String(uOfFrame(S.bands, "stow", kMid));
   sl.dispatchEvent(new Event("input", { bubbles: true }));
+  flushScrub();
   res.slider_input = [S.cur.band.key, S.cur.k, kMid];
   sl.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
   res.slider_key = [S.cur.band.key, S.cur.k, kMid + 1];
@@ -2611,7 +2846,11 @@ async function selftestEffort() {
     return us.length ? effortColour(Math.max(...us)) : NO_VALUE;
   };
   const sh = S.shot;
+  const hadOpenL = document.body.classList.contains("open-left");
+  const hadOpenR = document.body.classList.contains("open-right");
   try {
+    document.body.classList.add("open-left", "open-right");
+    flushDrawers();
     if (!sh || !S.payload?.effort) throw new Error("not in build mode or the answer has no effort block");
     if (!S.effortOn) {
       overlays.setEnabled("stress", true);
@@ -2793,6 +3032,9 @@ async function selftestEffort() {
       dryPeak.tag === `u ${fmtU(pd.u)}` && colourOk(atPeakSample) && colourOk(atMax) && (atMax.u > 1) === (atMax.colour === OVER_LIMIT);
   } catch (e) {
     res.error = String(e && e.stack ? e.stack : e);
+  } finally {
+    if (!hadOpenL) document.body.classList.remove("open-left");
+    if (!hadOpenR) document.body.classList.remove("open-right");
   }
   res.ui_validated_claims = [$("effort-legend").innerText, $("part-info").innerText, $("notes").innerText].filter((t) => positive(t)).length;
   res.console_errors = consoleErrors.slice(err0);
@@ -2933,6 +3175,10 @@ async function boot() {
       if (e.target.checked) rig.onBolt(boltPoint());
     });
     wirePanels({ onResize: resize });
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".drawer-btn, #btn-left, #btn-right, #scrim")) flushDrawers();
+    });
+    new MutationObserver(() => flushDrawers()).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     // TWIN-11: an eased move onto the selected part, keeping the direction the camera looks from
     $("btn-fit-sel").addEventListener("click", () => {
       if (S.selected) rig.flyToBox(new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(10));
@@ -2964,7 +3210,7 @@ async function boot() {
       if (m !== "motion") await (m === "anim" ? selftestAnimOnly() : m === "shot" ? selftestShot() : m === "smooth" ? selftestSmooth() : m === "effort" ? selftestEffort() : m === "polish" ? selftestPolish() : selftest());
     }
     drawNow();
-    window.PX2V = { S, ready: true, select, setLook, setU, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),
+    window.PX2V = { S, ready: true, select, setLook, setU, queueScrubU, flushDrawers, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),
       feStress: S.feStress, setFeStress: (on) => overlays.setEnabled("fe_stress", !!on), setFeCase, setFeScaleMode, refreshEffort,
       feState: () => (S.feStress ? JSON.parse(JSON.stringify(S.feStress.state)) : {}),
       fitSelected: (view = "iso", pad = 20) => S.selected && setView(view, new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(pad)),
@@ -2977,7 +3223,7 @@ async function boot() {
         if (on) rig.onBolt(boltPoint());
         return rig.follow;
       },
-      camPreset, rig, CAM_PRESETS, pickForceAt, boltPoint, stage: { shadows: stage.shadows }, loadMs: loadCard.ms, loadSteps: loadCard.steps.map((x) => x.text), small: SMALL,
+      camPreset, rig, CAM_PRESETS, pickForceAt, boltPoint, stage: { shadows: stage.shadows }, shadowDirty, setPartVisible, loadMs: loadCard.ms, loadSteps: loadCard.steps.map((x) => x.text), small: SMALL,
       // moving: the cursor steps through the cycle, one sample per frame (every part re-placed); false: camera still
       frameTime: (n = 120, moving = true) => measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} }),
       plainError: (m) => plainError(new Error(m)),

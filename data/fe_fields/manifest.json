@@ -31,6 +31,129 @@
     "note": "Linear elastic MidPlateV2 bridge; scales with front pin slot normal |N1| (carriage_statics); ratio_check watches N2/N1 drift."
    },
    "not_converged": []
+  },
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "allow_cad_mismatch": true,
+   "display_mesh": false,
+   "display_mesh_note": "Symmetric half-model (sym_y -0.05) on pre-CAD-A3 px2_2026-12-04/px2.glb; uses v1.1 twin-vertex field.",
+   "cad_mismatch_note": "px2_2026-12-04/px2.glb Tensioner#1 predates TENS-ROOT2/CAD-A3 (wing R9.45 around leg L and closed S-root); central plate aligns (median 0.073 mm) while wings differ (max 8.35 mm).",
+   "fe_key": "8ce0ce4f3f2ee819",
+   "body": 0,
+   "load_case": "shot_peak_154gr_E40_c_leg2",
+   "case_group": "shot_peak",
+   "load": "cable Ts 1829.835 N at c+2mm leg2 brace direction [0.7703, 0.6377], couple arm 4.55 mm on top/bottom M6 flange+washer (E40 (c) 154 gr shot peak; E35 p2_pick shot 1321.8 N)",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-BOW Tensioner 3D STEP cross-check of TENS-ROOT2 (docs/fe/crosscheck/fe_bow.py, febow_tens_c_leg2_shot_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 1829.835,
+    "ref_source": "TENS-ROOT2 E40 (c) 154 gr shot peak",
+    "valid_u_max": 1.0,
+    "note": "Linear elastic 7075-T6 half-model (sym_y -0.05); scales with Ts_N at brace cable angle; past_yield guard warns when scaled u > 1.0."
+   },
+   "not_converged": []
+  },
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "allow_cad_mismatch": true,
+   "display_mesh": false,
+   "display_mesh_note": "Symmetric half-model (sym_y -0.05) on pre-CAD-A3 px2_2026-12-04/px2.glb; uses v1.1 twin-vertex field.",
+   "cad_mismatch_note": "px2_2026-12-04/px2.glb Tensioner#1 predates TENS-ROOT2/CAD-A3 (wing R9.45 around leg L and closed S-root); central plate aligns (median 0.073 mm) while wings differ (max 8.35 mm).",
+   "fe_key": "e1b4d0d0de9915da",
+   "body": 0,
+   "load_case": "latched_rear_stop_E40_c",
+   "case_group": "latched",
+   "load": "cable Ts 804.816 N at C rear stop direction [0.9334, 0.3588] (E40 (c) full-draw latched; E35 p2_pick latched 493.5 N)",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-BOW Tensioner 3D STEP cross-check of TENS-ROOT2 (docs/fe/crosscheck/fe_bow.py, febow_tens_c_latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 804.816,
+    "ref_source": "TENS-ROOT2 E40 (c) latched / rear stop",
+    "valid_u_max": 1.0,
+    "note": "Linear elastic 7075-T6 half-model at rear-stop cable direction; scales with Ts_N while latched."
+   },
+   "not_converged": []
+  },
+  {
+   "part": "Tensioner#1",
+   "sym_y": -0.05,
+   "allow_cad_mismatch": true,
+   "display_mesh": false,
+   "display_mesh_note": "Symmetric half-model (sym_y -0.05) on pre-CAD-A3 px2_2026-12-04/px2.glb; uses v1.1 twin-vertex field.",
+   "cad_mismatch_note": "px2_2026-12-04/px2.glb Tensioner#1 predates TENS-ROOT2/CAD-A3 (wing R9.45 around leg L and closed S-root); central plate aligns (median 0.073 mm) while wings differ (max 8.35 mm).",
+   "fe_key": "727a516f032a305c",
+   "body": 0,
+   "load_case": "dry_fire_2300N_ep_c_leg2",
+   "case_group": "dry_fire",
+   "load": "cable Ts 2300.0 N elastoplastic 7075-T6-ep reference above Sy 503 MPa onset (~2111 N) and below Su 572 MPa plastic hinge collapse (~2575-3209 N)",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-BOW Tensioner 3D STEP nonlinear EP solve (docs/fe/crosscheck/fe_bow.py, febow_tens_c_leg2_dryfire_2300N_ep)",
+   "scaling": {
+    "mode": "none",
+    "channel": "Ts_N",
+    "ref_load_N": 2300.0,
+    "ref_source": "FE-BOW elastoplastic yield-zone reference (0.85x-0.72x collapse)",
+    "note": "Nonlinear elastoplastic 7075-T6-ep (nlgeom + isotropic hardening): valid at 2300 N only; DRY-PAST EA 300 (3487 N) and EA 1200 (3787-7284 N) collapse plastically before full load."
+   },
+   "not_converged": []
+  },
+  {
+   "part": "LimbClamp#1",
+   "display_mesh": false,
+   "display_mesh_note": "LimbClamp FE body 0 uses LimbClamp.step (with Ø3.0 TIP-PIN cross-pin hole) fused with LimbClampSpacer (+3.59 % area vs px2_2026-12-04/px2.glb); uses v1.1 twin-vertex field until twin migrates to 2026-12-07_p2 GLB.",
+   "mirror_parts": [
+    "MirrorLimbClamp#1",
+    {
+     "part": "LimbClamp_Lower#1",
+     "mirror_y": false,
+     "mirror_z": 23.317206
+    },
+    {
+     "part": "MirrorLimbClamp1_Lower#1",
+     "mirror_y": true,
+     "mirror_z": 23.317206
+    }
+   ],
+   "fe_key": "7d844d7b306c3121",
+   "body": 0,
+   "load_case": "shot_peak_154gr_E40_c_assembly",
+   "case_group": "shot_peak",
+   "load": "clamp_N 1985.0 N total (992.5 N per clamp) at brace 154 gr E40 (c), self-equilibrating 3-body assembly: 6X25 steel pin contact + bolted ExtLimbClamp (two M3 ties) + split-face contact (100 % load through pin)",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-BOW LimbClamp 3-body assembly contact FE (docs/fe/crosscheck/fe_bow.py, febow_clamp_assembly_e40; rigid baseline 4332e028aa28a700)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1985.0,
+    "note": "Nonlinear 3-body surface-to-surface contact (pin bores + split face): valid at 1985.0 N reference clamp load only."
+   },
+   "not_converged": [
+    {
+     "where": "blind-end pin bore corner (z_loc = -9.1 mm)",
+     "at_B": [
+      -67.39,
+      83.0,
+      35.8
+     ],
+     "radius_mm": 1.8,
+     "values_MPa": [
+      628.46,
+      739.33,
+      818.27
+     ],
+     "note": "sharp 90 deg CAD corner (628.5 -> 739.3 -> 818.3 MPa from h 0.25 -> 0.14 -> 0.09 mm): singular, masked #ff00ff and excluded from finite margins"
+    }
+   ]
   }
  ]
 }

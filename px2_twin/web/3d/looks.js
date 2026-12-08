@@ -43,7 +43,7 @@ export const REAL_MATERIALS = {
   dyneema: { color: [0.93, 0.93, 0.9], metalness: 0.0, roughness: 0.85, cad: "Dyneema (UHMWPE fibre)", source: "neutral (the data gives no string colour)" },
 };
 export const REAL_RULES = [
-  [/String\^|Spring\^/, "dyneema"],
+  [/String\^|Spring\^|^(Load|Preload)(PrimaryString|Cable[PM])_ext$/, "dyneema"],
   [/^25mm Limb|Limb$/, "limb"],
   [/LimbClampSpacer/, "pla"],
   [/LimbCushion/, "tpu"],
@@ -52,17 +52,28 @@ export const REAL_RULES = [
   [/^NutV2$/, "toolsteel"],
   [/^TriggerReleaseBlock$/, "toolsteel"],
   [/^Sear(Roller)?$/, "steel4140"],
-  [/^(Trigger|Sear)Spring$|^DetentWire$/, "spring"],
+  [/^(Trigger|Sear|BoltHold)Spring$|^(Safety)?DetentWire$/, "spring"],
   [/Dowel|^(Mirror)?6X25$|^StopPin|PivotPin$|Axle$|Needle$/, "dowel"],
   [/Nut$|Washer$/, "zinc"],
-  [/^(Mirror)?M\d|^SafetyStopBolt$|^TriggerPlunger$/, "screw"],
-  [/^(Mirror)?LeftCam$|^PlateMidarmV2|^PlateSliderV3|^SliderSpacer$|^(Mirror)?LimbClamp|^Tensioner$|^Trigger(Left|Right)$|^EccentricBush$/, "al7075"],
+  [/^(Mirror)?M\d|^Safety(Stop)?Bolt$|^TriggerPlunger$/, "screw"],
+  [/^(Mirror)?LeftCam$|^PlateMidarmV2|^PlateSliderV3|^SliderSpacer$|^(Mirror)?LimbClamp|^Tensioner$|^Trigger(Left|Right)$|^EccentricBush$|^BoltHoldArm$|^(Mirror)?SliderBody_MidPlateV2$/, "al7075"],
 ];
 const CLASS_REAL = { aluminium: "al6061", steel: "steel", gfrp: "limb", dyneema: "dyneema", iglidur: "iglidur", tpu: "tpu" };
+const _realKeyCache = new Map();
 // The realistic appearance key of one CAD part: its product's rule, else its material class's, else "unassigned".
 export function realKey(product, cls) {
-  for (const [rx, k] of REAL_RULES) if (rx.test(product || "")) return k;
-  return CLASS_REAL[cls] || "unassigned";
+  const ck = `${product || ""}\0${cls || ""}`;
+  let hit = _realKeyCache.get(ck);
+  if (hit !== undefined) return hit;
+  for (const [rx, k] of REAL_RULES) {
+    if (rx.test(product || "")) {
+      _realKeyCache.set(ck, k);
+      return k;
+    }
+  }
+  hit = CLASS_REAL[cls] || "unassigned";
+  _realKeyCache.set(ck, hit);
+  return hit;
 }
 export const realAppearance = (product, cls) => {
   const k = realKey(product, cls);
@@ -160,6 +171,11 @@ export class LookManager {
     this.outlines = true; // TWIN-EDGE: on by default (?outlines=0, or More -> Outlines on the workstation)
     this.edgeGroup.visible = true;
     this.edgeMat = { onDark: edgeMaterial(EDGE_ON_DARK), onLight: edgeMaterial(EDGE_ON_LIGHT) };
+    this.materialsCreated = 0;
+    this._bgColor = new THREE.Color();
+    this._selMat = null;
+    this._selBase = null;
+    this._selLook = null;
     scene.add(this.edgeGroup);
   }
 
@@ -184,6 +200,7 @@ export class LookManager {
     } else {
       m = new THREE.MeshLambertMaterial({ color: ENGINEERING[key], side: THREE.DoubleSide });
     }
+    this.materialsCreated += 1;
     m.userData = { look, cls: look === "realistic" ? cls : key, real: look === "realistic" ? key : null };
     this.cache[look][key] = m;
     return m;
@@ -229,22 +246,47 @@ export class LookManager {
 
   apply(look, parts, selected) {
     this.look = look;
+    let usedSel = false;
     for (const p of parts) {
-      const base = this.material(look, p.materialClass, p.product);
+      let key = p._lookKey?.[look];
+      if (key === undefined) {
+        key = look === "realistic" ? realKey(p.product, p.materialClass) : p.materialClass in REALISTIC ? p.materialClass : "unassigned";
+        (p._lookKey ||= {})[look] = key;
+      }
+      const base = this.cache[look][key] || this.material(look, p.materialClass, p.product);
       if (p.node === selected) {
-        const m = base.clone();
-        m.emissive = SELECT_EMISSIVE.clone();
-        m.emissiveIntensity = look === "realistic" ? 0.55 : 0.6;
-        m.userData = { ...base.userData, selected: true };
-        p.mesh.material = m;
+        usedSel = true;
+        if (!this._selMat || this._selBase !== base || this._selLook !== look) {
+          if (this._selMat) this._selMat.dispose();
+          const m = base.clone();
+          this.materialsCreated += 1;
+          m.emissive.copy(SELECT_EMISSIVE);
+          m.emissiveIntensity = look === "realistic" ? 0.55 : 0.6;
+          m.userData = { ...base.userData, selected: true };
+          this._selMat = m;
+          this._selBase = base;
+          this._selLook = look;
+        }
+        p.mesh.material = this._selMat;
       } else {
         p.mesh.material = base;
       }
     }
+    if (!usedSel && this._selMat) {
+      this._selMat.dispose();
+      this._selMat = null;
+      this._selBase = null;
+      this._selLook = null;
+    }
     const realistic = look === "realistic";
     this.scene.environment = realistic ? this.envTex : null;
     const bg = (this.bg || {})[realistic ? "realistic" : "engineering"]; // TWIN-UI: optional page override
-    this.scene.background = bg ? (bg.isTexture ? bg : new THREE.Color(bg)) : new THREE.Color(realistic ? 0x15181c : 0xf4f5f7);
+    if (bg && bg.isTexture) {
+      this.scene.background = bg;
+    } else {
+      this._bgColor.set(bg != null ? bg : realistic ? 0x15181c : 0xf4f5f7);
+      this.scene.background = this._bgColor;
+    }
     this.renderer.toneMapping = realistic ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
     this.renderer.toneMappingExposure = realistic ? 0.75 : 1.0;
     this.edgeGroup.visible = this.outlines;

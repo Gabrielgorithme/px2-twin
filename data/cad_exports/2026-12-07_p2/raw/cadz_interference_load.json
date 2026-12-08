@@ -1,0 +1,2869 @@
+{
+ "config": "Load",
+ "treat_subasms_as_comps": false,
+ "count": 159,
+ "interferences": [
+  {
+   "components": [
+    "A. Riser-1/BottomCylLimbRetainer-1",
+    "A. Riser-1/TopCylLimbRetainer-2"
+   ],
+   "volume_mm3": 3644.607067,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -282.1527,
+    57.6,
+    -13.387,
+    -257.4527,
+    82.3,
+    22.1499
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/BottomCylLimbRetainer-1",
+    "A. Riser-1/25mm Limb-2"
+   ],
+   "volume_mm3": 178.500725,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -276.5588,
+    72.4647,
+    -13.1164,
+    -265.0344,
+    78.0684,
+    16.9788
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/25mm Limb-4",
+    "A. Riser-1/BottomCylLimbRetainer-2"
+   ],
+   "volume_mm3": 178.47678,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -276.5588,
+    -78.1684,
+    -13.1164,
+    -265.0344,
+    -72.5647,
+    16.9788
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/TopCylLimbRetainer-2",
+    "A. Riser-1/25mm Limb-2"
+   ],
+   "volume_mm3": 176.654181,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -276.5588,
+    72.4647,
+    -13.1164,
+    -265.0344,
+    78.0684,
+    16.9788
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/25mm Limb-3",
+    "A. Riser-1/TopCylLimbRetainer-3"
+   ],
+   "volume_mm3": 176.636012,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -276.5265,
+    -77.7944,
+    29.8682,
+    -265.0888,
+    -72.5524,
+    59.9312
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/TopCylLimbRetainer-1",
+    "A. Riser-1/25mm Limb-1"
+   ],
+   "volume_mm3": 176.631431,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -276.5265,
+    72.4524,
+    29.8682,
+    -265.0888,
+    77.6944,
+    59.9312
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M6x16-3"
+   ],
+   "volume_mm3": 98.520346,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -310.2243,
+    -18.0,
+    7.3707,
+    -294.9928,
+    -12.0,
+    18.405
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleLeft-1",
+    "A. Handles-1/M6x16-1"
+   ],
+   "volume_mm3": 98.520344,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -310.2243,
+    12.0,
+    7.3707,
+    -294.9928,
+    18.0,
+    18.405
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Handles-1/M6x16-2"
+   ],
+   "volume_mm3": 98.520344,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -310.2243,
+    -3.0,
+    7.3707,
+    -294.9928,
+    3.0,
+    18.405
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_MidPlate2-2",
+    "A. Slider-1/IgliCoating-7"
+   ],
+   "volume_mm3": 56.960967,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -191.8397,
+    -8.0,
+    -0.0,
+    -182.4867,
+    -7.5,
+    23.0
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Slider-1/IgliCoating-1"
+   ],
+   "volume_mm3": 56.960967,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -191.8397,
+    10.0,
+    -0.0,
+    -182.4867,
+    10.5,
+    23.0
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserRight-1",
+    "A. Riser-1/M4x8-6"
+   ],
+   "volume_mm3": 47.732573,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -275.563,
+    -87.1415,
+    21.3999,
+    -270.2758,
+    -80.7936,
+    25.3999
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserLeft-1",
+    "A. Riser-1/M4x8-3"
+   ],
+   "volume_mm3": 47.732573,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -275.563,
+    80.6936,
+    21.3999,
+    -270.2758,
+    87.0415,
+    25.3999
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/M6x16 Countersunk-1",
+    "A. Handles-1/M6 Nut-1"
+   ],
+   "volume_mm3": 41.645476,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -193.4962,
+    35.4992,
+    6.5001,
+    -187.4962,
+    41.4992,
+    11.4002
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/M6x16 Countersunk-2",
+    "A. Handles-1/M6 Nut-2"
+   ],
+   "volume_mm3": 41.645476,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -193.4962,
+    -41.5992,
+    6.5001,
+    -187.4962,
+    -35.5992,
+    11.4002
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/BottomCylLimbRetainer-1",
+    "A. Riser-1/M5x50-1"
+   ],
+   "volume_mm3": 40.10496,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -272.5074,
+    67.2453,
+    4.6606,
+    -267.0979,
+    72.6547,
+    22.4893
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/M5x50-2",
+    "A. Riser-1/BottomCylLimbRetainer-2"
+   ],
+   "volume_mm3": 40.101919,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -272.5074,
+    -72.7547,
+    4.6606,
+    -267.0979,
+    -67.3453,
+    22.4893
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Riser-1/M4x18-8"
+   ],
+   "volume_mm3": 36.120463,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -294.4436,
+    -15.55,
+    13.9999,
+    -290.4436,
+    -11.55,
+    22.9999
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Riser-1/M4x18-6"
+   ],
+   "volume_mm3": 36.120463,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -264.4436,
+    -15.55,
+    13.9999,
+    -260.4436,
+    -11.55,
+    22.9999
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleLeft-1",
+    "A. Riser-1/M4x18-4"
+   ],
+   "volume_mm3": 36.120462,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -264.4436,
+    11.45,
+    13.9999,
+    -260.4436,
+    15.45,
+    22.9999
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleLeft-1",
+    "A. Riser-1/M4x18-1"
+   ],
+   "volume_mm3": 36.120462,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -294.4436,
+    11.45,
+    13.9999,
+    -290.4436,
+    15.45,
+    22.9999
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Riser-1/M4x18-2"
+   ],
+   "volume_mm3": 34.421511,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -286.5927,
+    2.3562,
+    13.9999,
+    -282.3101,
+    6.45,
+    23.1582
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Riser-1/M4x18-3"
+   ],
+   "volume_mm3": 34.421511,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -271.5927,
+    2.3562,
+    13.9999,
+    -267.3101,
+    6.45,
+    23.1582
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Riser-1/M4x18-7"
+   ],
+   "volume_mm3": 34.420203,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -286.5772,
+    -6.55,
+    13.9999,
+    -282.2946,
+    -2.4562,
+    23.1582
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Riser-1/M4x18-5"
+   ],
+   "volume_mm3": 34.420203,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -271.5772,
+    -6.55,
+    13.9999,
+    -267.2946,
+    -2.4562,
+    23.1582
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/Tensioner-1",
+    "A. Riser-1/M4x12 Countersunk-1"
+   ],
+   "volume_mm3": 32.308115,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -243.6436,
+    3.2,
+    14.95,
+    -239.6436,
+    7.2,
+    23.0001
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/Tensioner-1",
+    "A. Riser-1/M4x12 Countersunk-2"
+   ],
+   "volume_mm3": 32.308115,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -243.6436,
+    -7.3,
+    14.95,
+    -239.6436,
+    -3.3,
+    23.0001
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleLeft-1",
+    "A. Handles-1/M4x30-1"
+   ],
+   "volume_mm3": 31.705738,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -306.944,
+    10.5,
+    -2.1629,
+    -302.944,
+    18.4,
+    1.8371
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleLeft-1",
+    "A. Handles-1/M4x30-3"
+   ],
+   "volume_mm3": 31.705738,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -281.296,
+    10.5,
+    10.9999,
+    -277.296,
+    18.4,
+    14.9999
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleLeft-1",
+    "A. Handles-1/M4x30-5"
+   ],
+   "volume_mm3": 31.705738,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -274.6274,
+    10.5,
+    2.4014,
+    -270.6274,
+    18.4,
+    6.4014
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleLeft-1",
+    "A. Handles-1/M4x30-4"
+   ],
+   "volume_mm3": 31.705738,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -292.305,
+    10.5,
+    -15.2763,
+    -288.305,
+    18.4,
+    -11.2763
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleLeft-1",
+    "A. Handles-1/M4x30-6"
+   ],
+   "volume_mm3": 31.416915,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -307.1468,
+    10.5,
+    -38.8931,
+    -302.6983,
+    18.4923,
+    -34.6665
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_MidPlateV2-1",
+    "A. Arm-1/PlateMidarmV2-2"
+   ],
+   "volume_mm3": 26.389055,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -132.716,
+    3.5,
+    -0.0,
+    -106.9855,
+    5.5,
+    1.9305
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserRight-1",
+    "A. Riser-1/M4x8-10"
+   ],
+   "volume_mm3": 22.073615,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -330.9365,
+    -66.0926,
+    21.3998,
+    -325.6493,
+    -59.7447,
+    25.3998
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserRight-1",
+    "A. Riser-1/M4x8-7"
+   ],
+   "volume_mm3": 22.073615,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -283.2904,
+    -85.0709,
+    21.3999,
+    -278.0032,
+    -78.7231,
+    25.3999
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserLeft-1",
+    "A. Riser-1/M4x8-2"
+   ],
+   "volume_mm3": 22.073615,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -283.2904,
+    78.6231,
+    21.3999,
+    -278.0032,
+    84.9709,
+    25.3999
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserLeft-1",
+    "A. Riser-1/M4x8-1"
+   ],
+   "volume_mm3": 22.073615,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -342.0446,
+    56.6683,
+    21.3998,
+    -336.7574,
+    63.0161,
+    25.3998
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserRight-1",
+    "A. Riser-1/M4x8-8"
+   ],
+   "volume_mm3": 22.073615,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -319.8283,
+    -69.069,
+    21.3998,
+    -314.5411,
+    -62.7211,
+    25.3998
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserLeft-1",
+    "A. Riser-1/M4x8-5"
+   ],
+   "volume_mm3": 22.073615,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -319.8283,
+    62.6211,
+    21.3998,
+    -314.5411,
+    68.969,
+    25.3998
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserRight-1",
+    "A. Riser-1/M4x8-9"
+   ],
+   "volume_mm3": 22.073615,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -342.0446,
+    -63.1161,
+    21.3998,
+    -336.7574,
+    -56.7683,
+    25.3998
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserLeft-1",
+    "A. Riser-1/M4x8-4"
+   ],
+   "volume_mm3": 22.073615,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -330.9365,
+    59.6447,
+    21.3998,
+    -325.6493,
+    65.9926,
+    25.3998
+   ]
+  },
+  {
+   "components": [
+    "A. Arm-1/PlateArm-1",
+    "A. Arm-1/M3x25-1"
+   ],
+   "volume_mm3": 20.518527,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -10.2014,
+    4.5,
+    -8.257,
+    -7.2014,
+    14.0,
+    -5.257
+   ]
+  },
+  {
+   "components": [
+    "A. Arm-1/PlateArm-1",
+    "A. Arm-1/M3x25-2"
+   ],
+   "volume_mm3": 20.518527,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -16.4031,
+    4.5,
+    -8.3001,
+    -13.4031,
+    14.0,
+    -5.3001
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/25mm Limb-4",
+    "A. Riser-1/LimbCushion-4"
+   ],
+   "volume_mm3": 17.721385,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -281.0618,
+    -79.2747,
+    1.3516,
+    -270.9443,
+    -76.6892,
+    10.7762
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/25mm Limb-2",
+    "A. Riser-1/LimbCushion-2"
+   ],
+   "volume_mm3": 17.720984,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -281.0672,
+    76.5838,
+    1.3462,
+    -270.9558,
+    79.1632,
+    10.7708
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/25mm Limb-3",
+    "A. Riser-1/LimbCushion-3"
+   ],
+   "volume_mm3": 17.720984,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -281.0673,
+    -79.2632,
+    36.029,
+    -270.9558,
+    -76.6838,
+    45.4536
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/LimbCushion-1",
+    "A. Riser-1/25mm Limb-1"
+   ],
+   "volume_mm3": 17.720827,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -281.0673,
+    76.5838,
+    36.029,
+    -270.9558,
+    79.1632,
+    45.4536
+   ]
+  },
+  {
+   "components": [
+    "A. Arm-1/PlateMidarmV2_M-1",
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+   ],
+   "volume_mm3": 16.813001,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -132.716,
+    -5.5,
+    -0.0,
+    -113.2151,
+    -3.5,
+    1.9305
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/Tensioner-1",
+    "A. Handles-1/M3x8 Countersunk-1"
+   ],
+   "volume_mm3": 11.879147,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -222.647,
+    -1.55,
+    17.5001,
+    -219.647,
+    1.45,
+    23.0001
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/Tensioner-1",
+    "A. Handles-1/M3x8 Countersunk-5"
+   ],
+   "volume_mm3": 11.015209,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -213.9868,
+    -6.55,
+    17.9001,
+    -210.9868,
+    -3.55,
+    23.0001
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/Tensioner-1",
+    "A. Handles-1/M3x8 Countersunk-4"
+   ],
+   "volume_mm3": 11.015209,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -213.9868,
+    3.45,
+    17.9001,
+    -210.9868,
+    6.45,
+    23.0001
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/LimbCushion-1",
+    "A. Riser-1/M3x8-1"
+   ],
+   "volume_mm3": 10.799225,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -278.8144,
+    79.7878,
+    39.8999,
+    -274.6225,
+    85.3938,
+    42.8999
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/LimbCushion-3",
+    "A. Riser-1/M3x8-4"
+   ],
+   "volume_mm3": 10.799225,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -278.8144,
+    -85.4938,
+    39.8999,
+    -274.6225,
+    -79.8878,
+    42.8999
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/LimbCushion-4",
+    "A. Riser-1/M3x8-3"
+   ],
+   "volume_mm3": 10.799225,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -278.8143,
+    -85.4938,
+    3.8999,
+    -274.6224,
+    -79.8878,
+    6.8999
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/LimbCushion-2",
+    "A. Riser-1/M3x8-2"
+   ],
+   "volume_mm3": 10.799225,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -278.8143,
+    79.7878,
+    3.8999,
+    -274.6224,
+    85.3938,
+    6.8999
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleLeft-1",
+    "A. Handles-1/HandleSwivel-1"
+   ],
+   "volume_mm3": 10.711673,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -311.3078,
+    10.5,
+    -41.8931,
+    -296.8927,
+    10.6,
+    -29.8697
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M4x14-4",
+    "A. Cam-1/M4 Nut-3"
+   ],
+   "volume_mm3": 10.356129,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.5142,
+    69.5495,
+    -18.7828,
+    -70.2777,
+    72.6567,
+    -14.7828
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorM4 Nut-1",
+    "MirrorA. Cam-3/M4x14-25"
+   ],
+   "volume_mm3": 10.356129,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -62.5655,
+    -71.6499,
+    61.5834,
+    -58.3289,
+    -68.5427,
+    65.5834
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorM4 Nut-2",
+    "MirrorA. Cam-3/M4x14-26"
+   ],
+   "volume_mm3": 10.356129,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.5144,
+    -72.7567,
+    61.5833,
+    -70.2778,
+    -69.6495,
+    65.5833
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M4 Nut-1",
+    "A. Cam-1/M4x14-1"
+   ],
+   "volume_mm3": 10.356129,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -62.5655,
+    68.4427,
+    61.5834,
+    -58.3289,
+    71.5499,
+    65.5834
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M4x14-3",
+    "A. Cam-1/M4 Nut-4"
+   ],
+   "volume_mm3": 10.356129,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -62.5654,
+    68.4427,
+    -18.7828,
+    -58.3288,
+    71.5499,
+    -14.7828
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/M4x14-27",
+    "MirrorA. Cam-3/MirrorM4 Nut-4"
+   ],
+   "volume_mm3": 10.356129,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -62.5654,
+    -71.6499,
+    -18.7828,
+    -58.3288,
+    -68.5427,
+    -14.7828
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M4 Nut-2",
+    "A. Cam-1/M4x14-2"
+   ],
+   "volume_mm3": 10.356129,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.5144,
+    69.5495,
+    61.5833,
+    -70.2778,
+    72.6567,
+    65.5833
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/M4x30-7",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 10.356129,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -228.3868,
+    -14.3344,
+    15.6681,
+    -224.3868,
+    -11.5844,
+    19.6681
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/M4x14-28",
+    "MirrorA. Cam-3/MirrorM4 Nut-3"
+   ],
+   "volume_mm3": 10.356129,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.5142,
+    -72.7567,
+    -18.7828,
+    -70.2777,
+    -69.6495,
+    -14.7828
+   ]
+  },
+  {
+   "components": [
+    "A. Arm-1/PlateMidarmV2-2",
+    "A. Arm-1/M3x8-2"
+   ],
+   "volume_mm3": 9.827295,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -113.5391,
+    0.0,
+    -5.164,
+    -110.5391,
+    4.55,
+    -2.164
+   ]
+  },
+  {
+   "components": [
+    "A. Arm-1/PlateMidarmV2-2",
+    "A. Arm-1/M3x8-1"
+   ],
+   "volume_mm3": 9.827295,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -60.2803,
+    -0.0,
+    -18.6662,
+    -57.2803,
+    4.55,
+    -15.6662
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/TriggerLeft-1",
+    "A. Slider-1/M3x6-1"
+   ],
+   "volume_mm3": 8.096948,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -220.1227,
+    -0.0,
+    -13.62,
+    -217.1227,
+    3.75,
+    -10.62
+   ]
+  },
+  {
+   "components": [
+    "A. Arm-1/PlateArm-1",
+    "A. Arm-1/3x27 Dowel-1"
+   ],
+   "volume_mm3": 7.636721,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -147.1332,
+    13.5,
+    -7.5494,
+    -141.1332,
+    14.0,
+    -2.4225
+   ]
+  },
+  {
+   "components": [
+    "A. Arm-1/PlateArm_ M-1",
+    "A. Arm-1/3x33 Dowel-1"
+   ],
+   "volume_mm3": 7.562021,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -232.726,
+    -16.6,
+    3.0,
+    -226.8867,
+    -16.1,
+    9.0
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/PlateSliderV3-4",
+    "A. Slider-1/M2.5x16-1"
+   ],
+   "volume_mm3": 7.558083,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    2.6902,
+    3.9,
+    13.5569,
+    5.1902,
+    8.6,
+    16.0569
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/TriggerLeft-1",
+    "A. Slider-1/M3x4-1"
+   ],
+   "volume_mm3": 7.017025,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -220.0814,
+    -0.0,
+    -35.5865,
+    -217.0814,
+    3.25,
+    -32.5865
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/M3x16-1",
+    "A. Riser-1/M3 Nut-1"
+   ],
+   "volume_mm3": 4.660029,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -279.513,
+    66.25,
+    13.9999,
+    -276.513,
+    69.25,
+    16.3999
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/M3x16-3",
+    "A. Riser-1/M3 Nut-3"
+   ],
+   "volume_mm3": 4.660029,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -263.0923,
+    70.65,
+    13.9999,
+    -260.0923,
+    73.65,
+    16.3999
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/M3x16-2",
+    "A. Riser-1/M3 Nut-2"
+   ],
+   "volume_mm3": 4.660029,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -269.1027,
+    60.2396,
+    13.9999,
+    -266.1027,
+    63.2396,
+    16.3999
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M3x8 Countersunk-4",
+    "A. Cam-1/LimbClamp-2"
+   ],
+   "volume_mm3": 4.427682,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -60.3173,
+    81.8845,
+    13.3003,
+    -57.141,
+    84.2024,
+    16.3003
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/LimbClamp-1",
+    "A. Cam-1/M3x8 Countersunk-2"
+   ],
+   "volume_mm3": 4.427682,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -73.2619,
+    83.0835,
+    30.5003,
+    -70.0856,
+    85.4014,
+    33.5003
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M3x8 Countersunk-3",
+    "A. Cam-1/LimbClamp-2"
+   ],
+   "volume_mm3": 4.427682,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -73.2619,
+    83.0835,
+    13.3003,
+    -70.0856,
+    85.4014,
+    16.3003
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/LimbClamp-1",
+    "A. Cam-1/M3x8 Countersunk-1"
+   ],
+   "volume_mm3": 4.427682,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -60.3173,
+    81.8845,
+    30.5003,
+    -57.141,
+    84.2024,
+    33.5003
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorLimbClamp-1",
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-2"
+   ],
+   "volume_mm3": 4.427682,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -73.2619,
+    -85.5014,
+    30.5003,
+    -70.0856,
+    -83.1835,
+    33.5003
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorLimbClamp-1",
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-1"
+   ],
+   "volume_mm3": 4.427682,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -60.3173,
+    -84.3024,
+    30.5003,
+    -57.141,
+    -81.9845,
+    33.5003
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+    "MirrorA. Cam-3/MirrorLimbClamp1-3"
+   ],
+   "volume_mm3": 4.427682,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -60.3173,
+    -84.3024,
+    13.3003,
+    -57.141,
+    -81.9845,
+    16.3003
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+    "MirrorA. Cam-3/MirrorLimbClamp1-3"
+   ],
+   "volume_mm3": 4.427682,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -73.2619,
+    -85.5014,
+    13.3003,
+    -70.0856,
+    -83.1835,
+    16.3003
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_MidPlateV2-1",
+    "A. Handles-1/Tensioner-1"
+   ],
+   "volume_mm3": 4.06147,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -226.331,
+    5.5,
+    13.5324,
+    -220.2409,
+    7.5,
+    17.1207
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/Tensioner-1",
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+   ],
+   "volume_mm3": 4.06147,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -226.331,
+    -7.5,
+    13.5324,
+    -220.2409,
+    -5.5,
+    17.1207
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4x30-7"
+   ],
+   "volume_mm3": 3.950685,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -228.3868,
+    -11.5844,
+    15.6681,
+    -224.3868,
+    -10.6,
+    19.6681
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorLeftCam-1",
+    "A. Strings-1/LoadPrimaryString_ext-1"
+   ],
+   "volume_mm3": 3.656157,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -72.9513,
+    -118.5294,
+    22.3568,
+    -31.7602,
+    -73.3918,
+    27.8163
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleMiddle-1",
+    "A. Handles-1/Tensioner-1"
+   ],
+   "volume_mm3": 3.237965,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -250.6868,
+    -7.5,
+    16.4661,
+    -250.6458,
+    7.4,
+    23.0
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/BoltHoldArm-1",
+    "A. Handles-1/M2x4 SetScrew-1"
+   ],
+   "volume_mm3": 3.219085,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -210.0001,
+    -1.05,
+    33.3001,
+    -208.0001,
+    0.95,
+    36.2501
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M4x14-3",
+    "A. Cam-1/M4 Washer-3"
+   ],
+   "volume_mm3": 3.010038,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -62.3118,
+    71.181,
+    -18.7828,
+    -58.2596,
+    72.2967,
+    -14.7828
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M4x14-4",
+    "A. Cam-1/M4 Washer-4"
+   ],
+   "volume_mm3": 3.010038,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.2606,
+    72.2878,
+    -18.7828,
+    -70.2085,
+    73.4035,
+    -14.7828
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorM4 Washer-1",
+    "MirrorA. Cam-3/M4x14-25"
+   ],
+   "volume_mm3": 3.010038,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -62.3119,
+    -72.3967,
+    61.5834,
+    -58.2598,
+    -71.281,
+    65.5834
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M4 Washer-1",
+    "A. Cam-1/M4x14-1"
+   ],
+   "volume_mm3": 3.010038,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -62.3119,
+    71.181,
+    61.5834,
+    -58.2598,
+    72.2967,
+    65.5834
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorM4 Washer-2",
+    "MirrorA. Cam-3/M4x14-26"
+   ],
+   "volume_mm3": 3.010038,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.2607,
+    -73.5035,
+    61.5833,
+    -70.2086,
+    -72.3878,
+    65.5833
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/M4x14-28",
+    "MirrorA. Cam-3/MirrorM4 Washer-4"
+   ],
+   "volume_mm3": 3.010038,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.2606,
+    -73.5035,
+    -18.7828,
+    -70.2085,
+    -72.3878,
+    -14.7828
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/M4x14-27",
+    "MirrorA. Cam-3/MirrorM4 Washer-3"
+   ],
+   "volume_mm3": 3.010038,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -62.3118,
+    -72.3967,
+    -18.7828,
+    -58.2596,
+    -71.281,
+    -14.7828
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M4 Washer-2",
+    "A. Cam-1/M4x14-2"
+   ],
+   "volume_mm3": 3.010038,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.2607,
+    72.2878,
+    61.5833,
+    -70.2086,
+    73.4035,
+    65.5833
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_MidPlateV2-1",
+    "A. Slider-1/2x1 Oblong Slider Trimmed-1"
+   ],
+   "volume_mm3": 2.667978,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -9.1605,
+    3.5,
+    5.0902,
+    -7.7839,
+    7.5,
+    7.2516
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+   ],
+   "volume_mm3": 2.667978,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -9.1605,
+    -7.5,
+    5.0902,
+    -7.7839,
+    -3.5,
+    7.2516
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/LeftCam-1",
+    "A. Strings-1/LoadPrimaryString_ext-1"
+   ],
+   "volume_mm3": 2.27138,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -57.4774,
+    55.9952,
+    23.9039,
+    -31.6705,
+    97.723,
+    26.7537
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+   ],
+   "volume_mm3": 2.219307,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -6.3609,
+    -7.5,
+    8.7387,
+    -5.0605,
+    -3.5,
+    10.7344
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_MidPlateV2-1",
+    "A. Slider-1/2x1 Oblong Slider Trimmed-1"
+   ],
+   "volume_mm3": 2.219307,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -6.3609,
+    3.5,
+    8.7387,
+    -5.0605,
+    7.5,
+    10.7344
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/25mm Limb-3",
+    "A. Riser-1/RearLimbHolder-2"
+   ],
+   "volume_mm3": 1.433286,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -342.8759,
+    -64.7224,
+    29.829,
+    -326.1211,
+    -57.5293,
+    32.7211
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RearLimbHolder-1",
+    "A. Riser-1/25mm Limb-2"
+   ],
+   "volume_mm3": 1.431827,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -342.8759,
+    57.412,
+    14.0785,
+    -326.1495,
+    64.6223,
+    16.9706
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/25mm Limb-4",
+    "A. Riser-1/RearLimbHolder-2"
+   ],
+   "volume_mm3": 1.423733,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -342.8759,
+    -64.7223,
+    14.0785,
+    -326.1495,
+    -57.512,
+    16.9706
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RearLimbHolder-1",
+    "A. Riser-1/25mm Limb-1"
+   ],
+   "volume_mm3": 1.421501,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -342.8759,
+    57.4293,
+    29.829,
+    -326.1211,
+    64.6223,
+    32.7211
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/M5x50-1",
+    "A. Riser-1/25mm Limb-1"
+   ],
+   "volume_mm3": 0.899911,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -271.9941,
+    73.6373,
+    54.9999,
+    -269.3861,
+    74.3696,
+    58.5216
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/25mm Limb-3",
+    "A. Riser-1/M5x50-2"
+   ],
+   "volume_mm3": 0.899911,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -271.9941,
+    -74.4696,
+    54.9999,
+    -269.3861,
+    -73.7373,
+    58.5216
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/LimbClamp-2",
+    "A. Riser-1/25mm Limb-2"
+   ],
+   "volume_mm3": 0.847337,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.5313,
+    76.5756,
+    14.2503,
+    -58.6006,
+    80.6647,
+    16.9408
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorLimbClamp-1",
+    "A. Riser-1/25mm Limb-3"
+   ],
+   "volume_mm3": 0.847326,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.5314,
+    -80.7647,
+    29.8597,
+    -58.6006,
+    -76.6756,
+    32.5503
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/25mm Limb-4",
+    "MirrorA. Cam-3/MirrorLimbClamp1-3"
+   ],
+   "volume_mm3": 0.847254,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.5313,
+    -80.7647,
+    14.2503,
+    -58.6006,
+    -76.6756,
+    16.9408
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/LimbClamp-1",
+    "A. Riser-1/25mm Limb-1"
+   ],
+   "volume_mm3": 0.847246,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -74.5314,
+    76.5756,
+    29.8597,
+    -58.6006,
+    80.6647,
+    32.5503
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/LeftCam-1",
+    "A. Strings-1/LoadCableP_ext-1"
+   ],
+   "volume_mm3": 0.702493,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -66.1203,
+    55.6607,
+    19.9061,
+    -51.9976,
+    65.0483,
+    22.0749
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorLeftCam-1",
+    "A. Strings-1/LoadCableM_ext-1"
+   ],
+   "volume_mm3": 0.648725,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -70.0715,
+    -95.3328,
+    19.8764,
+    -54.9634,
+    -83.8352,
+    22.2077
+   ]
+  },
+  {
+   "components": [
+    "A. Arm-1/PlateMidarmV2_M-1",
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+   ],
+   "volume_mm3": 0.628742,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -109.8629,
+    -4.6499,
+    -0.0,
+    -106.9855,
+    -3.5,
+    1.1893
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserRight-1",
+    "A. Handles-1/Tensioner-1"
+   ],
+   "volume_mm3": 0.311252,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -250.6868,
+    -9.6001,
+    19.9441,
+    -235.6436,
+    -0.3,
+    23.0001
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserLeft-1",
+    "A. Handles-1/Tensioner-1"
+   ],
+   "volume_mm3": 0.311252,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -250.6868,
+    0.2,
+    19.9441,
+    -235.6436,
+    9.5001,
+    23.0001
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+    "A. Handles-1/M3x8 Countersunk-5"
+   ],
+   "volume_mm3": 0.220226,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -213.9177,
+    -6.55,
+    17.5001,
+    -211.0559,
+    -5.5,
+    17.6
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/LeftCam-1",
+    "A. Strings-1/LoadPrimaryString_ext-1"
+   ],
+   "volume_mm3": 0.206553,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -81.1646,
+    74.6833,
+    24.5368,
+    -75.6878,
+    78.2946,
+    25.981
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_MidPlateV2-1",
+    "A. Handles-1/M3x8 Countersunk-4"
+   ],
+   "volume_mm3": 0.191982,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -213.8823,
+    5.5,
+    17.5001,
+    -211.0913,
+    6.45,
+    17.6
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorLeftCam-1",
+    "A. Strings-1/LoadCableM_ext-1"
+   ],
+   "volume_mm3": 0.182245,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -66.091,
+    -68.8043,
+    19.9391,
+    -62.315,
+    -60.9001,
+    22.032
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SafetyStopBolt-1",
+    "A. Slider-1/DetentWire-1"
+   ],
+   "volume_mm3": 0.100574,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -224.0881,
+    12.0,
+    8.1,
+    -222.103,
+    12.5,
+    8.6
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-2"
+   ],
+   "volume_mm3": 0.074259,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -71.2729,
+    -91.0452,
+    29.0953,
+    -68.1918,
+    -89.4515,
+    34.9053
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/M3x8 Countersunk-3",
+    "A. Cam-1/ExtLimbClamp-2"
+   ],
+   "volume_mm3": 0.074254,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -71.2727,
+    89.3515,
+    11.8953,
+    -68.1917,
+    90.9451,
+    17.7053
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+    "MirrorA. Cam-3/MirrorExtLimbClamp-2"
+   ],
+   "volume_mm3": 0.074253,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -71.2729,
+    -91.0452,
+    11.8952,
+    -68.1917,
+    -89.4513,
+    17.7053
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/ExtLimbClamp-1",
+    "A. Cam-1/M3x8 Countersunk-2"
+   ],
+   "volume_mm3": 0.074252,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -71.2727,
+    89.3513,
+    29.0952,
+    -68.1918,
+    90.9451,
+    34.9053
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorLeftCam-1",
+    "A. Strings-1/LoadCableM_ext-1"
+   ],
+   "volume_mm3": 0.036569,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -53.562,
+    -66.5949,
+    20.2548,
+    -52.1898,
+    -62.2901,
+    21.7244
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/LeftCam-1",
+    "A. Strings-1/LoadPrimaryString_ext-1"
+   ],
+   "volume_mm3": 0.023504,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -72.7611,
+    108.1546,
+    24.0003,
+    -70.3484,
+    112.3669,
+    25.9008
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorLeftCam-1",
+    "A. Strings-1/LoadPrimaryString_ext-1"
+   ],
+   "volume_mm3": 0.020614,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -81.1543,
+    -79.2047,
+    24.6754,
+    -80.4145,
+    -76.9938,
+    25.8172
+   ]
+  },
+  {
+   "components": [
+    "A. Riser-1/RiserRight-1",
+    "A. Slider-1/SliderBody_MidPlate2-2"
+   ],
+   "volume_mm3": 0.014798,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -305.6436,
+    -10.5,
+    22.9999,
+    -250.8867,
+    -7.5,
+    23.0
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Riser-1/RiserLeft-1"
+   ],
+   "volume_mm3": 0.014798,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -305.6436,
+    7.5,
+    22.9999,
+    -250.8867,
+    10.5,
+    23.0
+   ]
+  },
+  {
+   "components": [
+    "A. Cam-1/LeftCam-1",
+    "A. Strings-1/LoadCableP_ext-1"
+   ],
+   "volume_mm3": 0.008541,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -55.948,
+    82.3514,
+    20.5758,
+    -55.4175,
+    85.6498,
+    21.3932
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 0.008166,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -229.9145,
+    -14.2015,
+    15.6719,
+    -229.7874,
+    -11.7209,
+    15.9361
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 0.008166,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -229.8278,
+    -14.2015,
+    19.6358,
+    -229.6368,
+    -11.7209,
+    19.8332
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_MidPlateV2-1",
+    "A. Slider-1/4.3x0 Oblong Slider-2"
+   ],
+   "volume_mm3": 0.006181,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -13.7637,
+    3.4848,
+    5.1365,
+    -13.6125,
+    7.5152,
+    6.865
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/4.3x0 Oblong Slider-3",
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+   ],
+   "volume_mm3": 0.006181,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -13.7637,
+    -7.5152,
+    5.1365,
+    -13.6146,
+    -3.4848,
+    6.865
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 0.005333,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -226.6368,
+    -13.3625,
+    13.6767,
+    -226.3703,
+    -11.7209,
+    13.7914
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 0.005095,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -226.4033,
+    -13.2808,
+    21.5449,
+    -226.1368,
+    -11.7209,
+    21.6596
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+    "A. Slider-1/2x2 Oblong Slider-4"
+   ],
+   "volume_mm3": 0.003091,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -13.7637,
+    -12.5152,
+    5.1365,
+    -13.6125,
+    -10.4848,
+    6.865
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_OutPlateV2-1",
+    "A. Slider-1/2x2 Oblong Slider-2"
+   ],
+   "volume_mm3": 0.003091,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -13.7637,
+    10.4848,
+    5.1365,
+    -13.6125,
+    12.5152,
+    6.865
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+    "A. Slider-1/FrontSpacer-2"
+   ],
+   "volume_mm3": 0.001358,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    6.3992,
+    -7.5011,
+    -8.0332,
+    14.0005,
+    -7.4989,
+    23.0011
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 0.000969,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -223.1368,
+    -12.1375,
+    15.5031,
+    -222.9458,
+    -11.7209,
+    15.7005
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/PlateSliderV3-4",
+    "A. Slider-1/5x33 Dowel-2"
+   ],
+   "volume_mm3": 0.000868,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -21.7205,
+    8.0997,
+    3.7019,
+    -18.0217,
+    10.0484,
+    8.5429
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 0.00085,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -222.9826,
+    -12.0764,
+    19.4002,
+    -222.8716,
+    -11.7209,
+    19.6643
+   ]
+  },
+  {
+   "components": [
+    "MirrorA. Cam-3/MirrorLeftCam-1",
+    "A. Strings-1/LoadPrimaryString_ext-1"
+   ],
+   "volume_mm3": 0.000634,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -75.9756,
+    -78.1957,
+    24.9973,
+    -75.8305,
+    -77.5646,
+    25.4917
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Riser-1/RiserRight-1"
+   ],
+   "volume_mm3": 0.000434,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -237.7423,
+    -11.5604,
+    22.957,
+    -236.8412,
+    -10.8423,
+    23.0247
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleLeft-1",
+    "A. Riser-1/RiserLeft-1"
+   ],
+   "volume_mm3": 0.000434,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -237.7423,
+    10.7423,
+    22.957,
+    -236.8412,
+    11.4604,
+    23.0247
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/5x33 Dowel-2",
+    "A. Slider-1/PlateSliderV3_M-2"
+   ],
+   "volume_mm3": 0.000269,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -21.7205,
+    -10.0003,
+    3.7019,
+    -18.0217,
+    -8.0516,
+    8.5429
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SafetyBolt-1",
+    "A. Slider-1/SafetyDetentWire-1"
+   ],
+   "volume_mm3": 9e-06,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -209.4578,
+    12.3435,
+    6.2381,
+    -209.2489,
+    12.4185,
+    6.3148
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SafetyBolt-1",
+    "A. Slider-1/SafetyDetentWire-1"
+   ],
+   "volume_mm3": 9e-06,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -209.4543,
+    11.7846,
+    6.2405,
+    -209.2522,
+    11.8528,
+    6.3114
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/NutV2-1",
+    "A. Slider-1/3x10 Dowel-1"
+   ],
+   "volume_mm3": 8e-06,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -192.0845,
+    -3.3131,
+    13.6909,
+    -192.0521,
+    3.3131,
+    13.6935
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 3e-06,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -229.8869,
+    -14.1775,
+    19.4002,
+    -229.8862,
+    -11.7412,
+    19.4167
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 3e-06,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -229.6509,
+    -14.1775,
+    15.5031,
+    -229.6368,
+    -11.7412,
+    15.5116
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 2e-06,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -226.6368,
+    -13.3625,
+    21.5653,
+    -226.6224,
+    -11.7412,
+    21.5733
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 2e-06,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -226.1512,
+    -13.1925,
+    13.763,
+    -226.1368,
+    -11.7412,
+    13.771
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 1e-06,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -223.1368,
+    -12.1375,
+    19.8247,
+    -223.1226,
+    -11.7412,
+    19.8332
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/HandleRight-1",
+    "A. Handles-1/M4 Nut-1"
+   ],
+   "volume_mm3": 0.0,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -222.8873,
+    -12.0501,
+    15.9196,
+    -222.8866,
+    -11.7412,
+    15.9361
+   ]
+  },
+  {
+   "components": [
+    "A. Slider-1/SliderBody_MidPlate2-1",
+    "A. Handles-1/M4x30-1"
+   ],
+   "volume_mm3": 0.0,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -306.7634,
+    7.4612,
+    -2.1953,
+    -302.9116,
+    10.5004,
+    0.7867
+   ]
+  },
+  {
+   "components": [
+    "A. Handles-1/M4x30-1",
+    "A. Slider-1/SliderBody_MidPlate2-2"
+   ],
+   "volume_mm3": 0.0,
+   "is_possible": false,
+   "is_fastener": false,
+   "ignored": false,
+   "bbox_B_mm": [
+    -306.7634,
+    -10.5004,
+    -2.1953,
+    -302.9116,
+    -7.4612,
+    0.7867
+   ]
+  }
+ ]
+}

@@ -64,18 +64,83 @@ def ball(centre, r: float, **kw) -> dict:
     return {"ball": [*map(float, centre), float(r)], **kw}
 
 
+def point(pt, **kw) -> dict:
+    """Single nearest boundary node to pt [x, y, z] (for fe.fix / fe.stabilize minimal kinematic holds; optional
+    body=, tol=). Never grabs a multi-node patch."""
+    p = list(map(float, pt))
+    if len(p) != 3:
+        raise FEError(f"fe.point expects [x, y, z], got {pt!r}")
+    return {"point": p, **kw}
+
+
 # extra selector keys, passed as keywords: body=<volume index>, normal=[nx, ny, nz] (outward normal within 60 deg),
 # tol=<mm> (default 1e-3), centroid=True (a face is in when its centre is: for a patch smaller than the elements).
 
 
-def fix(on, dofs: str = "xyz", value: float = 0.0, cyl=None) -> dict:
-    """Hold the faces: dofs "xyz" (clamp), or one or two letters (a symmetry plane, a sliding support). A non-zero
-    value is a prescribed displacement (mm). cyl=[point, axis]: dofs in cylindrical axes about that line, "x" radial,
-    "y" tangential, "z" axial (fix(bore, "x", cyl=...) = a rigid frictionless pin, two-way)."""
+def fix(on, dofs: str = "xyz", value: float = 0.0, cyl=None, stabilizer: bool | None = None,
+        label: str | None = None, rect=None) -> dict:
+    """Hold the faces (or single fe.point node): dofs "xyz" (clamp), or one or two letters (a symmetry plane, a sliding
+    support). A non-zero value is a prescribed displacement (mm). cyl=[point, axis]: dofs in cylindrical axes about
+    that line, "x" radial, "y" tangential, "z" axial (fix(bore, "x", cyl=...) = a rigid frictionless pin, two-way).
+    stabilizer=True marks an auxiliary rigid-body restraint (fe.solve warns loudly if it carries > 2 % of applied load).
+    rect=[e1, e2]: local Cartesian axes (*TRANSFORM, TYPE=R)."""
+    if not dofs or any(ch not in "xyz" for ch in dofs):
+        raise FEError(f"fix dofs must be letters from 'xyz', got {dofs!r}")
+    if cyl is not None and rect is not None:
+        raise FEError("fix cannot set both 'cyl' and 'rect' transforms on the same constraint")
     d = {"on": on, "dofs": dofs, "value": float(value)}
     if cyl is not None:
         d["cyl"] = [list(map(float, cyl[0])), list(map(float, cyl[1]))]
+    if rect is not None:
+        d["rect"] = [list(map(float, rect[0])), list(map(float, rect[1]))]
+    if stabilizer is not None:
+        d["stabilizer"] = bool(stabilizer)
+    if label is not None:
+        d["label"] = str(label)
     return d
+
+
+def stabilize(pt_or_sel, dofs: str = "xyz", *, body: int | None = None, label: str | None = None,
+              tol: float | None = None) -> dict:
+    """Minimal single-node auxiliary restraint (stabilizer=True). Pass [x, y, z] (wrapped in fe.point so only ONE
+    boundary node is held, never a 96-node ball patch) or an explicit selector dict."""
+    if isinstance(pt_or_sel, (list, tuple)) and len(pt_or_sel) == 3 and all(isinstance(v, (int, float)) for v in pt_or_sel):
+        kw = {}
+        if body is not None:
+            kw["body"] = int(body)
+        if tol is not None:
+            kw["tol"] = float(tol)
+        sel = point(pt_or_sel, **kw)
+    else:
+        sel = pt_or_sel
+    return fix(sel, dofs=dofs, stabilizer=True, label=label)
+
+
+def stabilize_321(p1, p2, p3, *, body: int | None = None, label_prefix: str = "") -> list[dict]:
+    """Exact 6-DOF kinematic 3-2-1 rigid-body restraint on three non-collinear points [p1, p2, p3] (1 boundary node
+    each, local frame e1 = unit(p2-p1), e3 = unit((p2-p1)x(p3-p1)), e2 = e3 x e1: p1 holds xyz, p2 holds yz, p3 holds z).
+    Constrains all 6 rigid modes with zero over-constraint; all three fixes are marked stabilizer=True."""
+    import numpy as np
+
+    a, b, c = np.asarray(p1, float), np.asarray(p2, float), np.asarray(p3, float)
+    if a.shape != (3,) or b.shape != (3,) or c.shape != (3,):
+        raise FEError("stabilize_321 expects three 3D points p1, p2, p3 in frame B")
+    v12, v13 = b - a, c - a
+    L12, L13 = float(np.linalg.norm(v12)), float(np.linalg.norm(v13))
+    n_vec = np.cross(v12, v13)
+    Ln = float(np.linalg.norm(n_vec))
+    if L12 < 1e-6 or L13 < 1e-6 or Ln < 1e-3 * L12 * L13:
+        raise FEError("stabilize_321: points p1, p2, p3 must be distinct and non-collinear")
+    e1 = (v12 / L12).tolist()
+    e3 = n_vec / Ln
+    e2 = np.cross(e3, v12 / L12).tolist()
+    kw = {"body": int(body)} if body is not None else {}
+    pfx = f"{label_prefix}_" if label_prefix else ""
+    return [
+        fix(point(a.tolist(), **kw), "xyz", rect=[e1, e2], stabilizer=True, label=f"{pfx}321_p1"),
+        fix(point(b.tolist(), **kw), "yz", rect=[e1, e2], stabilizer=True, label=f"{pfx}321_p2"),
+        fix(point(c.tolist(), **kw), "z", rect=[e1, e2], stabilizer=True, label=f"{pfx}321_p3"),
+    ]
 
 
 def force(on, F) -> dict:
@@ -114,7 +179,8 @@ DEFAULTS = dict(
 
 
 def normalise(case: dict) -> dict:
-    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties"}   # "ties" only when given: older cache keys stay valid
+    # Optional additive keys ("ties", "not_converged") stay omitted when not passed so existing cache keys remain valid.
+    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged"}
     if unknown:
         raise FEError(f"unknown case key(s) {sorted(unknown)}; allowed: geometry, {', '.join(sorted(DEFAULTS))}")
     if "geometry" not in case:
@@ -170,6 +236,8 @@ def geometry_fingerprint(g: dict) -> str:
         return _file_hash(p)
     if "py" in g:
         f = py_callable(g["py"])
+        if "cache_tag" in g:
+            return hashlib.sha256(json.dumps([str(g["cache_tag"]), g.get("args")], sort_keys=True).encode()).hexdigest()
         return _file_hash(Path(importlib.import_module(f.__module__).__file__))
     if "part" in g:
         from .twin import _sha, mesh_set_info
@@ -184,3 +252,16 @@ def cache_key(c: dict, where: str = "winder") -> str:
     parts = [VERSION, c, geometry_fingerprint(c["geometry"])] + ([where] if where != "winder" else [])
     blob = json.dumps(parts, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
+def case_key(case: dict, where: str = "winder") -> str:
+    """Public helper: normalise a raw case dict and return its 16-char fe_cache key without meshing or solving."""
+    return cache_key(normalise(case), where=where)
+
+
+def is_cached(case_or_key: dict | str, where: str = "winder") -> bool:
+    """Return True if a finished result.json already exists in fe_cache for case_or_key (case dict or 16-char key)."""
+    key = case_or_key if isinstance(case_or_key, str) else case_key(case_or_key, where=where)
+    if not re.fullmatch(r"[0-9a-f]{16}", str(key)):
+        return False
+    return (settings()["cache"] / str(key) / "result.json").is_file()

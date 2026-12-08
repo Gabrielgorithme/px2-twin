@@ -17,9 +17,175 @@ from pathlib import Path
 import numpy as np
 
 from .case import FEError, materials_of, settings
-from .mesh import Mesh, faces_or_fail, traction_nodal
+from .mesh import Mesh, faces_or_fail, fix_nodes_or_fail, traction_nodal
 
 DOF = {"x": 1, "y": 2, "z": 3}
+
+
+def _is_aux_selector(sel) -> bool:
+    if isinstance(sel, list):
+        return bool(sel) and all(_is_aux_selector(s) for s in sel)
+    return isinstance(sel, dict) and ("point" in sel or "ball" in sel)
+
+
+def _constraint_dirs_for_fix(fx: dict, pt_xyz: np.ndarray) -> list[np.ndarray]:
+    if fx.get("cyl"):
+        c0 = np.asarray(fx["cyl"][0], float)
+        ax = np.asarray(fx["cyl"][1], float)
+        e3 = ax / np.linalg.norm(ax)
+        d = pt_xyz - c0
+        rad = d - float(np.dot(d, e3)) * e3
+        rn = float(np.linalg.norm(rad))
+        if rn > 1e-12:
+            e1 = rad / rn
+        else:
+            perp = np.array([1.0, 0.0, 0.0]) if abs(e3[0]) < 0.9 else np.array([0.0, 1.0, 0.0])
+            e1 = np.cross(e3, perp)
+            e1 /= np.linalg.norm(e1)
+        e2 = np.cross(e3, e1)
+        frame = {"x": e1, "y": e2, "z": e3}
+    elif fx.get("rect"):
+        a = np.asarray(fx["rect"][0], float)
+        e1 = a / np.linalg.norm(a)
+        b = np.asarray(fx["rect"][1], float)
+        bp = b - float(np.dot(b, e1)) * e1
+        e2 = bp / np.linalg.norm(bp)
+        e3 = np.cross(e1, e2)
+        frame = {"x": e1, "y": e2, "z": e3}
+    else:
+        frame = {"x": np.array([1.0, 0.0, 0.0]), "y": np.array([0.0, 1.0, 0.0]), "z": np.array([0.0, 0.0, 1.0])}
+    return [frame[d] for d in fx["dofs"]]
+
+
+def _free_load_sum(nodes_xyz: np.ndarray, nids: np.ndarray, dirs_by_node: dict[int, list[np.ndarray]],
+                   nodal_ext: np.ndarray) -> list[float]:
+    """Sum external nodal forces acting on UNCONSTRAINED DOFs of nids (removes CalculiX's free-DOF RF echo on shared
+    symmetry edges while keeping any load shorted directly onto constrained DOFs visible as an equilibrium error)."""
+    if len(nids) == 0:
+        return [0.0, 0.0, 0.0]
+    sub = nodal_ext[nids]
+    nz = np.nonzero(np.any(sub != 0.0, axis=1))[0]
+    if len(nz) == 0:
+        return [0.0, 0.0, 0.0]
+    tot = np.zeros(3, dtype=float)
+    for k in nz:
+        n = int(nids[k])
+        dirs = dirs_by_node.get(n) or []
+        fn = nodal_ext[n]
+        if not dirs:
+            tot += fn
+            continue
+        _, sv, vt = np.linalg.svd(np.vstack(dirs), full_matrices=False)
+        basis = vt[sv > 1e-8]
+        tot += fn - basis.T @ (basis @ fn)
+    return [float(v) for v in tot]
+
+
+def _bearing_traction(mesh: Mesh, fidx: np.ndarray, F: np.ndarray, load_idx: int) -> np.ndarray:
+    """Compressive normal bearing traction t = -p * n (p >= 0) whose surface integral matches F even on asymmetric or
+    partial cylindrical arcs (Winkler rigid-pin equilibrium). Fast-paths standard symmetric cosine bearing."""
+    F = np.asarray(F, dtype=float)
+    F_mag = float(np.linalg.norm(F))
+    if F_mag == 0.0:
+        return np.zeros((len(fidx), 3), dtype=float)
+    fh = F / F_mag
+    n = mesh.bf_normal[fidx]
+    A = mesh.bf_area[fidx]
+    if float(A.sum()) <= 0.0:
+        raise FEError(f"load {load_idx}: selected bearing faces have zero area")
+    p0 = np.clip(-(n @ fh), 0.0, None)
+    tot0 = float(((-n * p0[:, None]) * A[:, None]).sum(0) @ fh)
+    if tot0 <= 0.0:
+        raise FEError(f"load {load_idx}: no face of the selection faces the bearing force {F.tolist()}")
+    a = fh * (F_mag / tot0)
+    p = np.clip(-(n @ a), 0.0, None)
+    t = -n * p[:, None]
+    R = (t * A[:, None]).sum(0)
+    if float(np.linalg.norm(R - F)) <= 1e-8 * F_mag:
+        return t
+
+    # Asymmetric partial arc: solve min_u 0.5 * sum_k A_k max(-n_k . (Vr^T u), 0)^2 - (Vr F) . u
+    nw_all = n * np.sqrt(A)[:, None]
+    _, svals, vt = np.linalg.svd(nw_all, full_matrices=False)
+    Vr = vt[svals > 1e-8 * svals[0]]
+    F_r = Vr @ F
+    u = Vr @ a
+
+    def _eval(u_vec: np.ndarray):
+        a_vec = Vr.T @ u_vec
+        pk = np.clip(-(n @ a_vec), 0.0, None)
+        phi = 0.5 * float((A * (pk ** 2)).sum()) - float(F_r @ u_vec)
+        R_vec = -(n * (A * pk)[:, None]).sum(0)
+        grad = (Vr @ R_vec) - F_r
+        return phi, pk, R_vec, grad
+
+    phi, pk, R_vec, grad = _eval(u)
+    for _ in range(80):
+        if float(np.linalg.norm(grad)) <= 1e-10 * F_mag:
+            break
+        act = pk > 0.0
+        if not act.any():
+            break
+        nr = (n[act] * np.sqrt(A[act])[:, None]) @ Vr.T
+        H = nr.T @ nr
+        tr = float(np.trace(H)) / max(len(u), 1)
+        base_reg = max(1e-12 * max(tr, 1.0), 1e-12)
+        d = None
+        for mult in (1.0, 1e3, 1e6, 1e9):
+            try:
+                cand = -np.linalg.solve(H + (base_reg * mult) * np.eye(len(u)), grad)
+                if float(grad @ cand) < 0.0:
+                    d = cand
+                    break
+            except np.linalg.LinAlgError:
+                continue
+        if d is None:
+            d = -grad
+        slope = float(grad @ d)
+        step = 1.0
+        improved = False
+        for _ls in range(35):
+            phi_n, pk_n, R_n, grad_n = _eval(u + step * d)
+            if phi_n <= phi + 1e-4 * step * slope:
+                u = u + step * d
+                phi, pk, R_vec, grad = phi_n, pk_n, R_n, grad_n
+                improved = True
+                break
+            step *= 0.5
+        if not improved:
+            break
+
+    r2 = float(R_vec @ R_vec)
+    if r2 > 0.0 and float(R_vec @ F) > 0.0:
+        pk = pk * (float(R_vec @ F) / r2)
+    return -n * pk[:, None]
+
+
+def _verify_load_resultant(load_idx: int, kind: str, F_req: np.ndarray, F_actual: np.ndarray,
+                           max_mag_err: float = 0.01, max_ang_deg: float = 1.0) -> dict:
+    """Verify integrated nodal resultant matches requested F within 1% magnitude and 1 degree direction."""
+    req = np.asarray(F_req, dtype=float)
+    act = np.asarray(F_actual, dtype=float)
+    req_mag = float(np.linalg.norm(req))
+    act_mag = float(np.linalg.norm(act))
+    if req_mag <= 1e-12:
+        if act_mag > 1e-9:
+            raise FEError(f"load {load_idx} ({kind}): requested zero force but nodal resultant is {act_mag:.4g} N")
+        return dict(index=load_idx, kind=kind, requested_N=req.tolist(), actual_N=act.tolist(),
+                    mag_err_pct=0.0, angle_err_deg=0.0)
+    if act_mag <= 1e-12:
+        raise FEError(f"load {load_idx} ({kind}): integrated nodal resultant is zero for requested {req.round(3).tolist()} N")
+    mag_err = abs(act_mag - req_mag) / req_mag
+    cos_a = float(np.clip(np.dot(req, act) / (req_mag * act_mag), -1.0, 1.0))
+    ang_deg = float(np.degrees(np.arccos(cos_a)))
+    if mag_err > max_mag_err or ang_deg > max_ang_deg:
+        raise FEError(
+            f"load {load_idx} ({kind}): nodal resultant [{act[0]:.2f}, {act[1]:.2f}, {act[2]:.2f}] N deviates from "
+            f"requested [{req[0]:.2f}, {req[1]:.2f}, {req[2]:.2f}] N by {100.0 * mag_err:.2f}% / {ang_deg:.2f} deg "
+            "(limit 1% / 1 deg; force lies outside compressive normal cone of selected faces — widen arc or use fe.force)"
+        )
+    return dict(index=load_idx, kind=kind, requested_N=req.tolist(), actual_N=act.tolist(),
+                mag_err_pct=float(100.0 * mag_err), angle_err_deg=ang_deg)
 
 
 # ------------------------------------------------------------------------------------------------ input file
@@ -57,19 +223,37 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
         b.write(f"*CONTACT PAIR, INTERACTION=SI{i}, TYPE=SURFACE TO SURFACE\nCS{i},CM{i}\n")
 
     fix_sets, moving = [], []
+    fix_node_ids: list[np.ndarray] = []
+    fix_meta: list[dict] = []
     for i, fx in enumerate(c["fix"]):
-        nid = np.unique(mesh.bfaces[faces_or_fail(mesh, fx["on"], f"fix {i}")]) + 1
+        nid0 = fix_nodes_or_fail(mesh, fx["on"], f"fix {i}")
+        nid = nid0 + 1
         b.write(f"*NSET, NSET=FIX{i}\n" + "\n".join(",".join(map(str, nid[j:j + 12])) for j in range(0, len(nid), 12)) + "\n")
         fix_sets.append(f"FIX{i}")
+        fix_node_ids.append(nid0)
+        fix_meta.append(dict(
+            id=f"FIX{i}", index=i, dofs=fx["dofs"], n_nodes=int(len(nid0)),
+            stabilizer=fx.get("stabilizer"), label=fx.get("label"),
+            value=float(fx.get("value", 0.0)), is_aux_shape=_is_aux_selector(fx["on"]),
+        ))
         if fx.get("cyl"):
             a = np.asarray(fx["cyl"][0], float)
             bpt = a + np.asarray(fx["cyl"][1], float) / np.linalg.norm(fx["cyl"][1])
             b.write(f"*TRANSFORM, NSET=FIX{i}, TYPE=C\n" + ",".join(f"{v:.9g}" for v in (*a, *bpt)) + "\n")
+        elif fx.get("rect"):
+            e1 = np.asarray(fx["rect"][0], float)
+            e2 = np.asarray(fx["rect"][1], float)
+            b.write(f"*TRANSFORM, NSET=FIX{i}, TYPE=R\n" + ",".join(f"{v:.9g}" for v in (*e1, *e2)) + "\n")
         for d in fx["dofs"]:
             if fx.get("value", 0.0) == 0.0:
                 b.write(f"*BOUNDARY\nFIX{i},{DOF[d]},{DOF[d]}\n")
             else:
                 moving.append(f"FIX{i},{DOF[d]},{DOF[d]},{fx['value']:.9g}\n")
+
+    all_fix_nid0 = np.unique(np.concatenate(fix_node_ids)) if fix_node_ids else np.zeros(0, dtype=np.int64)
+    if len(all_fix_nid0):
+        all_nid = all_fix_nid0 + 1
+        b.write("*NSET, NSET=FIXALL\n" + "\n".join(",".join(map(str, all_nid[j:j + 12])) for j in range(0, len(all_nid), 12)) + "\n")
 
     for i, t in enumerate(c.get("ties", [])):
         na = np.unique(mesh.bfaces[faces_or_fail(mesh, t["a"], f"tie {i} a")]) + 1
@@ -88,30 +272,43 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     if moving:
         b.write("*BOUNDARY\n" + "".join(moving))
     applied = np.zeros(3)
+    applied_effort = 0.0
+    nodal_ext = np.zeros((N, 3), dtype=float)
+    loads_applied: list[dict] = []
     cl, dl = [], []
     for i, ld in enumerate(c["loads"]):
         fidx = faces_or_fail(mesh, ld["on"], f"load {i}")
         if "pressure" in ld:
-            dl += [f"{e + 1},P{f},{ld['pressure']:.9g}\n" for e, f in zip(mesh.bf_elem[fidx], mesh.bf_face[fidx])]
-            applied += -ld["pressure"] * (mesh.bf_normal[fidx] * mesh.bf_area[fidx, None]).sum(0)
+            pval = float(ld["pressure"])
+            dl += [f"{e + 1},P{f},{pval:.9g}\n" for e, f in zip(mesh.bf_elem[fidx], mesh.bf_face[fidx])]
+            f_vec = -pval * (mesh.bf_normal[fidx] * mesh.bf_area[fidx, None]).sum(0)
+            applied += f_vec
+            applied_effort += float(abs(pval) * mesh.bf_area[fidx].sum())
+            p_ids, p_f = traction_nodal(mesh, fidx, -pval * mesh.bf_normal[fidx])
+            nodal_ext[p_ids] += p_f
+            loads_applied.append(dict(index=i, kind="pressure", pressure_MPa=pval, actual_N=[float(v) for v in f_vec]))
             continue
         if "force" in ld:
+            kind = "force"
             F = np.array(ld["force"], float)
-            t = np.tile(F / mesh.bf_area[fidx].sum(), (len(fidx), 1))
+            area_sum = float(mesh.bf_area[fidx].sum())
+            if area_sum <= 0.0:
+                raise FEError(f"load {i} (force): selected faces have zero area")
+            t = np.tile(F / area_sum, (len(fidx), 1))
         elif "bearing" in ld:
+            kind = "bearing"
             F = np.array(ld["bearing"], float)
-            fh = F / np.linalg.norm(F)
-            n = mesh.bf_normal[fidx]
-            p = np.clip(-(n @ fh), 0.0, None)
-            t = -n * p[:, None]
-            tot = (t * mesh.bf_area[fidx, None]).sum(0) @ fh
-            if tot <= 0:
-                raise FEError(f"load {i}: no face of the selection faces the bearing force {ld['bearing']}")
-            t = t * (np.linalg.norm(F) / tot)
+            t = _bearing_traction(mesh, fidx, F, i)
+            if np.any(np.einsum("ij,ij->i", t, mesh.bf_normal[fidx]) > 1e-12):
+                raise FEError(f"load {i} (bearing): internal non-compressive bearing traction detected")
         else:
             raise FEError(f"load {i}: give 'force', 'pressure' or 'bearing'")
         ids, f = traction_nodal(mesh, fidx, t)
-        applied += f.sum(0)
+        f_sum = f.sum(0)
+        loads_applied.append(_verify_load_resultant(i, kind, F, f_sum))
+        nodal_ext[ids] += f
+        applied += f_sum
+        applied_effort += float(np.linalg.norm(f_sum))
         cl += [f"{n + 1},{d + 1},{v:.9g}\n" for n, row in zip(ids, f) for d, v in enumerate(row) if v != 0.0]
     if cl:
         b.write("*CLOAD\n" + "".join(cl))
@@ -120,11 +317,36 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     b.write("*NODE FILE\nU\n*EL FILE\nS" + (",PEEQ" if any(m["plastic"] for m in mats) else "") + "\n")
     if c["contacts"]:
         b.write("*CONTACT FILE\nCDIS,CSTR\n")
-    for s in fix_sets:
+    for s in [*fix_sets, *(["FIXALL"] if len(all_fix_nid0) else [])]:
         b.write(f"*NODE PRINT, NSET={s}, TOTALS=ONLY\nRF\n")
     b.write("*END STEP\n")
     path.write_text(b.getvalue(), encoding="ascii", newline="\n")
-    return dict(nonlinear=nonlinear, fix_sets=fix_sets, applied=[float(v) for v in applied])
+
+    # Compute external nodal force acting on unconstrained DOFs of each fix / FIXALL (zero whenever loads don't touch fix nodes)
+    free_ext_per_fix: dict[str, list[float]] = {}
+    all_dirs_by_node: dict[int, list[np.ndarray]] = {}
+    has_loaded_fix_nodes = len(all_fix_nid0) > 0 and bool(np.any(nodal_ext[all_fix_nid0] != 0.0))
+    if has_loaded_fix_nodes:
+        for i, (fx, nid0) in enumerate(zip(c["fix"], fix_node_ids)):
+            nz_i = nid0[np.any(nodal_ext[nid0] != 0.0, axis=1)]
+            dirs_i: dict[int, list[np.ndarray]] = {}
+            for n in nz_i:
+                ni = int(n)
+                ds = _constraint_dirs_for_fix(fx, mesh.nodes[ni])
+                dirs_i[ni] = ds
+                all_dirs_by_node.setdefault(ni, []).extend(ds)
+            free_ext_per_fix[f"FIX{i}"] = _free_load_sum(mesh.nodes, nid0, dirs_i, nodal_ext)
+        free_ext_fixall = _free_load_sum(mesh.nodes, all_fix_nid0, all_dirs_by_node, nodal_ext)
+    else:
+        for i in range(len(c["fix"])):
+            free_ext_per_fix[f"FIX{i}"] = [0.0, 0.0, 0.0]
+        free_ext_fixall = [0.0, 0.0, 0.0]
+
+    return dict(
+        nonlinear=nonlinear, fix_sets=fix_sets, applied=[float(v) for v in applied],
+        applied_effort=float(applied_effort), fix_meta=fix_meta, loads_applied=loads_applied,
+        free_ext_per_fix=free_ext_per_fix, free_ext_fixall=free_ext_fixall,
+    )
 
 
 # ------------------------------------------------------------------------------------------------ running ccx
@@ -229,12 +451,14 @@ def _runner_alive(max_age_s: float = 25.0) -> dict | None:
     p = _runner_dir() / "runner_alive.json"
     if not p.exists():
         return None
-    try:
-        d = json.loads(p.read_text(encoding="utf-8"))
-        if time.time() - float(d.get("t", 0.0)) <= max_age_s:
-            return d
-    except (ValueError, OSError):
-        return None
+    for _ in range(3):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if time.time() - float(d.get("t", 0.0)) <= max_age_s:
+                return d
+            return None
+        except (ValueError, OSError):
+            time.sleep(0.1)
     return None
 
 
@@ -259,7 +483,7 @@ def _via_runner(op: str, wait_s: float, **payload) -> dict:
             except (ValueError, OSError):
                 time.sleep(0.1)
                 continue
-        if _runner_alive(45.0) is None:
+        if _runner_alive(180.0) is None:
             req_path.unlink(missing_ok=True)
             raise FEError("Winder runner stopped responding (no heartbeat in _winder_queue)")
         time.sleep(0.3)

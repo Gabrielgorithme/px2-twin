@@ -4,7 +4,7 @@ For whoever audits or launches this before the run. Originally written 2026-12-0
 
 ## What it is
 
-One Python process (`run2.py`, stdlib only, about 2,400 lines) on one PC. It starts headless agent sessions, one per piece of work (`claude -p`, or the Antigravity CLI `agy -p` with `agent_backend: "agy"`: `run2/AGY_PORT.md`), and does everything else itself in code: branches, serialized tests, CAD backups, audits' bookkeeping, merges, retries, circuit breakers, reports. There is no supervisor agent, no lanes, no request files, no board in git.
+One Python process (`run2.py`, stdlib only, about 2,400 lines) on one PC. It starts headless agent sessions, one per piece of work (`claude -p`; the Antigravity CLI backend `agent_backend: "agy"` of 12-06/07 is kept in the code but unused since Run 3: `run2/AGY_PORT.md`), and does everything else itself in code: branches, serialized tests, CAD backups, audits' bookkeeping, merges, retries, circuit breakers, reports. There is no supervisor agent, no lanes, no request files, no board in git.
 
 | Piece | Role |
 |---|---|
@@ -37,6 +37,36 @@ any step can end in needs_human (parked, with a card); merge_retry = tests timed
 - **Gabriel's own tasks & re-runs:** `hand <ID>` gives him a worktree, `submit <ID>` sends his branch through the same audit and merge, `done <ID>` marks any task done without merging anything (for `mode: manual` tasks, or work already on `main`), `unblock <ID>` resumes parked tasks (returning audit outages to `needs_audit`), and `reopen <ID>` resets a finished task if upstream assumptions change.
 - **SolidWorks tasks** (`needs_sw`) run only when started with `--cad`, one at a time, and are the only sessions given `--add-dir` to `C:\Users\gabri\OneDrive\PX2`. `run2.py` automatically zips CAD folders + root `.SLDASM`/`.SLDPRT`/`.SLDDRW` files to `_backups\` before every `needs_sw` builder, and **halts all remaining `needs_sw` tasks** if any CAD task parks (`needs_human`). `CAD-Z` depends on `GAB-EDITS` and `BAL-04`; `CAD-E` runs last after `CAD-Z`.
 
+## Run 3 (coord/run3, 12-08): long sessions, handovers, quick merges
+
+Run 2's main waste was the hard kill at `task_timeout_s` (90 min) while an agent waited on a solve or a background
+test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "claude"`).
+
+- **Budget, ceiling, stall.** `task_timeout_s` / `audit_timeout_s` are now the *budget* told to the agent (the
+  prompt gives the minutes and the clock time it ends). The process is killed only at `task_ceiling_s` /
+  `audit_ceiling_s` (3 h / 1.5 h), or after `stall_s` (45 min) with no sign of progress: no file changed in the
+  worktree, no line added to the session transcript (`~/.claude/projects/*/<session>.jsonl`) and no background task
+  output (`%TEMP%\claude\*\<session>\tasks`). While a file matching `busy_globs` exists (a request in the Winder
+  queue `fe_cache\_winder_queue\req_*.json`) the session counts as busy: a long solve is never a stall.
+- **Wrap-up instead of loss.** A stopped session is resumed (same Claude session id, `--resume`) with
+  `prompts/wrapup.md` for `wrapup_timeout_s` (15 min): commit, write `## Next steps` in the handoff, answer with a
+  result block. If the transcript already holds a result block (the agent answered, then waited on a background
+  task), it is read from there and nothing is lost.
+- **`continue` is a handover, not a failure.** A builder may answer `"status": "continue"` with `"next"` when the
+  task needs another session; the next session is told to read `## Next steps`. A timeout or stall counts the same.
+  Handovers do not count as pre-audit failures; after `max_continues` (3) in a row the task parks with the options
+  "split it / narrow the acceptance / unblock for more sessions".
+- **Per-task effort.** A task may set `effort` / `audit_effort` (`low` ... `max`), passed as `--effort`.
+- **Quick merges (`merge_quick_marker`, `"not slow"`).** `tests/slow_tests.txt` (written by `tools/slow_tests.py`
+  from a timed suite run's JUnit files, editable by hand) lists the slowest tests; the root `conftest.py` marks them
+  `slow`. Affected merges and the non-periodic full suite run `-m "not slow"`; the task's own targeted tests, Tier 3
+  trains and the periodic full suite (`full_suite_every`) run everything, and only that full run marks `main` green.
+  A full run that fails first reruns the failing files on `main` alone: files already red there are not blamed on the
+  train (the train merges if nothing else fails), and are written to `run2_state\MAIN_RED.md` and `main_red` in
+  `state.json` until a green full run clears them. Runs with a marker keep their own file times (`suite_durations_quick.json`, seeded from `run2/suite_durations_quick_seed.json`) to split the quick runs.
+- **FE studies in `data/fe_fields/manifest.d/<TASK>.json`** so parallel FE tasks never edit one manifest
+  (`tools.fe.manifest_entries`; a part and load case registered twice is refused).
+
 ## Changing the plan while the run is live (coord/flex, 12-03)
 
 No restart is needed to change the queue or to take a task by hand:
@@ -54,14 +84,15 @@ No restart is needed to change the queue or to take a task by hand:
 
 | What | Cap, then `needs_human` |
 |---|---|
-| Builder attempts in a row that do not reach the audit (tests fail, no commit, missing block, protected file touched, timeout) | 3 |
+| Builder attempts in a row that do not reach the audit (tests fail, no commit, missing block, protected file touched) | 3 |
+| Handovers in a row (`continue`, timeout or stall, wrapped up) | `max_continues` (3) |
 | Audit rounds ending in REWORK | 2 |
 | Test failures after merging with `main` | 2 (does not consume an audit round) |
 | Merge conflicts sent back to the builder | 2 (does not consume an audit round) |
 | Merge retries for a timeout or a `main` that will not fast-forward | 4, 10 minutes apart |
 | Crash / non-limit dead sessions: retried with a doubling wait, never counted as a verdict | 6 |
 | Usage / rate-limit outages: shared cooldown across workers, never counted as crash or verdict | up to 5 hours (`18000 s`) |
-| Global circuit breakers (`QUEUE.json` `settings`) | `max_cost_usd` (700 in QUEUE.json; code default 0 = off; summed over all of `metrics.jsonl`, all runs; agy sessions record cost 0), `max_denials_abort: 3` consecutive sessions with permission denials |
+| Global circuit breakers (`QUEUE.json` `settings`) | `max_cost_usd` (700 in QUEUE.json; code default 0 = off; summed over all of `metrics.jsonl`, all runs; 0 = off in Run 3), `max_denials_abort: 3` consecutive sessions with permission denials |
 
 ## Who decides what
 

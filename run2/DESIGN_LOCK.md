@@ -30,13 +30,14 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **The cam is no longer frozen for the build pick** (Gabriel, 12-02 08:30). The build is picked on STR-14's optimised cam; the frozen cam stays as the comparison row. Frozen-cam reference at 0.77 %: 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`).
 - **Energy:** more than 11 J at the bolt is the floor. Efficiency first.
 - **Hard limit at the nut: peak string force ≤ 600 N at E 40 GPa**, 517 N nominal, judged at full draw and at the rear stop. The latch is sized for 517 / 600 N and that is never relaxed.
-- **600 N is not a wall for the carriage.** If the chosen build loads hooks, pins or sliders above 600 N, those parts are resized: list each one with its load. Today's build puts 628.6 N on the hooks at the rear stop (E 35, `simulated`).
+- **600 N is not a wall for the carriage.** If the chosen build loads hooks, pins or sliders above 600 N, those parts are resized: list each one with its load. ~~Today's build puts 628.6 N on the hooks at the rear stop (E 35, `simulated`).~~ Superseded (coordinator 12-08): on STR-03's pick the worst hook force is 443.5 N at the E40 rear stop (`simulated`, `docs/established/STR-03.md`).
 - **Hand force ≤ 120 N** at the ArmSpacer grip, hook-held value. Crank 140°. Rear-stop over-travel 1.8 mm.
 - **Limb width:** the widest limb that holds 0.77 % and 600 N; show 25 mm and 30 mm full-width builds side by side. Prefer no rip. Widening the limb stack is allowed if needed.
 - **Bolts:** 154, 250 and about 400 gr, always side by side.
 - **Nut:** NutV2, 3 mm string groove; as ordered it is 6.625 mm wide (CAD-D1, width band 6.60-6.65; the build pick used 6.8). Today's CAD string (164.81 mm per half) is the build's.
 - **Limb root:** the 0.85 mm squeeze (0.35 crown + 0.50 TPU) is intended preload. Tip clamp: fit clearance on the 5.0 mm slot and both exit edges radiused.
 - **Dry fire (Gabriel, 12-03 morning):** PX2 survives one accidental dry fire with no yield and no fracture, at the worst end of BAL-04's string-stiffness band (EA 1200 kN) where a sensible size allows it; AS-SIZE sizes the parts nobody sized (CableKnob, Tensioner, tip clamp, axle bores, cam posts).
+  - **No resize during Run 3 (Gabriel 12-08):** "Let's not resize anything right now. After the twin is complete I'll see for myself what I want to resize and how." FE tasks report stresses and margins on today's geometry, including failures; they propose no resize options and change no part.
 - **Cam: 7075-T6** (Gabriel, 12-03; the CAD's 6061-T6 was never confirmed). **Machining fixtures (Gabriel):** a 10 mm expanding pin in the bearing bore (bore stays ≥ Ø10) and one in a string post hole of at least Ø6: the H1 cable eye post keeps its Ø6.97 through hole; the R4.0 primary post stays solid.
 
 ## 3. Trigger (TRIG-14, TRIG-23 → TRIG-03 → TRIG-CHK1, TRIG-CHK2 → CAD)

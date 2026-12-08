@@ -1,0 +1,1037 @@
+{
+ "M4x18__Default": {
+  "file": "M4x18__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4x18.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 318,
+  "bodies": 1,
+  "from_component": "A. Riser-1/M4x18-1",
+  "read_in_config": "Load"
+ },
+ "M4x8__Default": {
+  "file": "M4x8__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4x8.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 346,
+  "bodies": 1,
+  "from_component": "A. Riser-1/M4x8-1",
+  "read_in_config": "Load"
+ },
+ "LimbCushion__Default": {
+  "file": "LimbCushion__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LimbCushion.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1444,
+  "bodies": 1,
+  "from_component": "A. Riser-1/LimbCushion-1",
+  "read_in_config": "Load"
+ },
+ "M3x16__Default": {
+  "file": "M3x16__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x16.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 314,
+  "bodies": 1,
+  "from_component": "A. Riser-1/M3x16-1",
+  "read_in_config": "Load"
+ },
+ "M5x50__Default": {
+  "file": "M5x50__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M5\\M5x50.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 24858,
+  "bodies": 1,
+  "from_component": "A. Riser-1/M5x50-1",
+  "read_in_config": "Load"
+ },
+ "M4x12 Countersunk__Default": {
+  "file": "M4x12_Countersunk__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4x12 Countersunk.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 428,
+  "bodies": 1,
+  "from_component": "A. Riser-1/M4x12 Countersunk-1",
+  "read_in_config": "Load"
+ },
+ "25mm Limb__Default": {
+  "file": "25mm_Limb__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\25mm Limb.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1152,
+  "bodies": 1,
+  "from_component": "A. Riser-1/25mm Limb-1",
+  "read_in_config": "Load"
+ },
+ "M3x8__Default": {
+  "file": "M3x8__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x8.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 334,
+  "bodies": 1,
+  "from_component": "A. Riser-1/M3x8-1",
+  "read_in_config": "Load"
+ },
+ "M3 Nut__Default": {
+  "file": "M3_Nut__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3 Nut.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2676,
+  "bodies": 1,
+  "from_component": "A. Riser-1/M3 Nut-1",
+  "read_in_config": "Load"
+ },
+ "M3 Washer__Default": {
+  "file": "M3_Washer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3 Washer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 368,
+  "bodies": 1,
+  "from_component": "A. Riser-1/M3 Washer-1",
+  "read_in_config": "Load"
+ },
+ "TopCylLimbRetainer__Default": {
+  "file": "TopCylLimbRetainer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TopCylLimbRetainer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2492,
+  "bodies": 1,
+  "from_component": "A. Riser-1/TopCylLimbRetainer-2",
+  "read_in_config": "Load"
+ },
+ "FrontLimbHolder__Default": {
+  "file": "FrontLimbHolder__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\FrontLimbHolder.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 604,
+  "bodies": 1,
+  "from_component": "A. Riser-1/FrontLimbHolder-2",
+  "read_in_config": "Load"
+ },
+ "BottomCylLimbRetainer__Default": {
+  "file": "BottomCylLimbRetainer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BottomCylLimbRetainer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2302,
+  "bodies": 1,
+  "from_component": "A. Riser-1/BottomCylLimbRetainer-2",
+  "read_in_config": "Load"
+ },
+ "RearLimbHolder__Default": {
+  "file": "RearLimbHolder__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\RearLimbHolder.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 3494,
+  "bodies": 1,
+  "from_component": "A. Riser-1/RearLimbHolder-2",
+  "read_in_config": "Load"
+ },
+ "RiserLeft__Default": {
+  "file": "RiserLeft__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\RiserLeft.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 6512,
+  "bodies": 1,
+  "from_component": "A. Riser-1/RiserLeft-1",
+  "read_in_config": "Load"
+ },
+ "RiserRight__Default": {
+  "file": "RiserRight__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\RiserRight.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 6428,
+  "bodies": 1,
+  "from_component": "A. Riser-1/RiserRight-1",
+  "read_in_config": "Load"
+ },
+ "RiserClamp__Default": {
+  "file": "RiserClamp__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\RiserClamp.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 4768,
+  "bodies": 1,
+  "from_component": "A. Riser-1/RiserClamp-1",
+  "read_in_config": "Load"
+ },
+ "M4x30__Default": {
+  "file": "M4x30__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4x30.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 298,
+  "bodies": 1,
+  "from_component": "A. Handles-1/M4x30-5",
+  "read_in_config": "Load"
+ },
+ "CableKnob__Default": {
+  "file": "CableKnob__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\CableKnob.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 3326,
+  "bodies": 1,
+  "from_component": "A. Handles-1/CableKnob-2",
+  "read_in_config": "Load"
+ },
+ "M6x16__Default": {
+  "file": "M6x16__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M6\\M6x16.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 334,
+  "bodies": 1,
+  "from_component": "A. Handles-1/M6x16-3",
+  "read_in_config": "Load"
+ },
+ "M6x16 Countersunk__Default": {
+  "file": "M6x16_Countersunk__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M6\\M6x16 Countersunk.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1784,
+  "bodies": 1,
+  "from_component": "A. Handles-1/M6x16 Countersunk-2",
+  "read_in_config": "Load"
+ },
+ "M6 Washer__Default": {
+  "file": "M6_Washer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M6\\M6 Washer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 376,
+  "bodies": 1,
+  "from_component": "A. Handles-1/M6 Washer-2",
+  "read_in_config": "Load"
+ },
+ "M6 Nut__Default": {
+  "file": "M6_Nut__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M6\\M6 Nut.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2272,
+  "bodies": 1,
+  "from_component": "A. Handles-1/M6 Nut-2",
+  "read_in_config": "Load"
+ },
+ "TopHandle__Default": {
+  "file": "TopHandle__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TopHandle.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 9684,
+  "bodies": 1,
+  "from_component": "A. Handles-1/TopHandle-1",
+  "read_in_config": "Load"
+ },
+ "HandleLeft__Default": {
+  "file": "HandleLeft__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\HandleLeft.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 6340,
+  "bodies": 1,
+  "from_component": "A. Handles-1/HandleLeft-1",
+  "read_in_config": "Load"
+ },
+ "HandleMiddle__Default": {
+  "file": "HandleMiddle__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\HandleMiddle.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1326,
+  "bodies": 1,
+  "from_component": "A. Handles-1/HandleMiddle-1",
+  "read_in_config": "Load"
+ },
+ "HandleRight__Default": {
+  "file": "HandleRight__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\HandleRight.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 6756,
+  "bodies": 1,
+  "from_component": "A. Handles-1/HandleRight-1",
+  "read_in_config": "Load"
+ },
+ "M3x8 Countersunk__Default": {
+  "file": "M3x8_Countersunk__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x8 Countersunk.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 446,
+  "bodies": 1,
+  "from_component": "A. Handles-1/M3x8 Countersunk-1",
+  "read_in_config": "Load"
+ },
+ "Tensioner__Default": {
+  "file": "Tensioner__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Tensioner.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 4078,
+  "bodies": 1,
+  "from_component": "A. Handles-1/Tensioner-1",
+  "read_in_config": "Load"
+ },
+ "HandleStock__Default": {
+  "file": "HandleStock__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\HandleStock.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 4890,
+  "bodies": 1,
+  "from_component": "A. Handles-1/HandleStock-1",
+  "read_in_config": "Load"
+ },
+ "M4 Nut__Default": {
+  "file": "M4_Nut__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4 Nut.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2120,
+  "bodies": 1,
+  "from_component": "A. Handles-1/M4 Nut-1",
+  "read_in_config": "Load"
+ },
+ "HandleSwivel__Default": {
+  "file": "HandleSwivel__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\HandleSwivel.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1112,
+  "bodies": 1,
+  "from_component": "A. Handles-1/HandleSwivel-1",
+  "read_in_config": "Load"
+ },
+ "BoltHoldBracket__Default": {
+  "file": "BoltHoldBracket__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BoltHoldBracket.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1216,
+  "bodies": 1,
+  "from_component": "A. Handles-1/BoltHoldBracket-1",
+  "read_in_config": "Load"
+ },
+ "BoltHoldArm__Default": {
+  "file": "BoltHoldArm__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BoltHoldArm.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1084,
+  "bodies": 1,
+  "from_component": "A. Handles-1/BoltHoldArm-1",
+  "read_in_config": "Load"
+ },
+ "2x10 Dowel__Default": {
+  "file": "2x10_Dowel__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M2\\2x10 Dowel.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 616,
+  "bodies": 1,
+  "from_component": "A. Handles-1/2x10 Dowel-1",
+  "read_in_config": "Load"
+ },
+ "M2x4 SetScrew__Default": {
+  "file": "M2x4_SetScrew__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M2\\M2x4 SetScrew.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 298,
+  "bodies": 1,
+  "from_component": "A. Handles-1/M2x4 SetScrew-1",
+  "read_in_config": "Load"
+ },
+ "DIN6799_EClip_2mm__Default": {
+  "file": "DIN6799_EClip_2mm__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M2\\DIN6799_EClip_2mm.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 284,
+  "bodies": 1,
+  "from_component": "A. Handles-1/DIN6799_EClip_2mm-1",
+  "read_in_config": "Load"
+ },
+ "BoltHoldSpring__Default": {
+  "file": "BoltHoldSpring__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BoltHoldSpring.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 6038,
+  "bodies": 1,
+  "from_component": "A. Handles-1/BoltHoldSpring-1",
+  "read_in_config": "Load"
+ },
+ "LimbClampSpacer__Default": {
+  "file": "LimbClampSpacer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LimbClampSpacer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 476,
+  "bodies": 1,
+  "from_component": "A. Cam-1/LimbClampSpacer-2",
+  "read_in_config": "Load"
+ },
+ "M4 Washer__Default": {
+  "file": "M4_Washer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4 Washer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 368,
+  "bodies": 1,
+  "from_component": "A. Cam-1/M4 Washer-4",
+  "read_in_config": "Load"
+ },
+ "M4x14__Default": {
+  "file": "M4x14__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4x14.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 326,
+  "bodies": 1,
+  "from_component": "A. Cam-1/M4x14-3",
+  "read_in_config": "Load"
+ },
+ "LimbClamp__Lower": {
+  "file": "LimbClamp__Lower.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LimbClamp.SLDPRT",
+  "ref_config": "Lower",
+  "triangles": 1764,
+  "bodies": 1,
+  "from_component": "A. Cam-1/LimbClamp-2",
+  "read_in_config": "Load"
+ },
+ "ExtLimbClamp__Default": {
+  "file": "ExtLimbClamp__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\ExtLimbClamp.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 684,
+  "bodies": 1,
+  "from_component": "A. Cam-1/ExtLimbClamp-2",
+  "read_in_config": "Load"
+ },
+ "LeftCam__Default": {
+  "file": "LeftCam__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LeftCam.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 15698,
+  "bodies": 1,
+  "from_component": "A. Cam-1/LeftCam-1",
+  "read_in_config": "Load"
+ },
+ "6X25__Default": {
+  "file": "6X25__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\6X25.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1752,
+  "bodies": 1,
+  "from_component": "A. Cam-1/6X25-1",
+  "read_in_config": "Load"
+ },
+ "LimbClamp__Default": {
+  "file": "LimbClamp__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LimbClamp.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1764,
+  "bodies": 1,
+  "from_component": "A. Cam-1/LimbClamp-1",
+  "read_in_config": "Load"
+ },
+ "3x10 Dowel__Default": {
+  "file": "3x10_Dowel__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x10 Dowel.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 168,
+  "bodies": 1,
+  "from_component": "A. Cam-1/3x10 Dowel-1",
+  "read_in_config": "Load"
+ },
+ "ArmSpacer__Default": {
+  "file": "ArmSpacer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\ArmSpacer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 534,
+  "bodies": 1,
+  "from_component": "A. Arm-1/ArmSpacer-1",
+  "read_in_config": "Load"
+ },
+ "PlateMidarmV2__Default": {
+  "file": "PlateMidarmV2__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateMidarmV2.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 3594,
+  "bodies": 1,
+  "from_component": "A. Arm-1/PlateMidarmV2-2",
+  "read_in_config": "Load"
+ },
+ "PlateMidarmV2_M__Default": {
+  "file": "PlateMidarmV2_M__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateMidarmV2_M.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 3718,
+  "bodies": 1,
+  "from_component": "A. Arm-1/PlateMidarmV2_M-1",
+  "read_in_config": "Load"
+ },
+ "3x27 Dowel__Default": {
+  "file": "3x27_Dowel__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x27 Dowel.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1816,
+  "bodies": 1,
+  "from_component": "A. Arm-1/3x27 Dowel-1",
+  "read_in_config": "Load"
+ },
+ "PlateArm_ M__Default": {
+  "file": "PlateArm__M__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateArm_ M.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2852,
+  "bodies": 1,
+  "from_component": "A. Arm-1/PlateArm_ M-1",
+  "read_in_config": "Load"
+ },
+ "PlateArm__Default": {
+  "file": "PlateArm__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateArm.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2592,
+  "bodies": 1,
+  "from_component": "A. Arm-1/PlateArm-1",
+  "read_in_config": "Load"
+ },
+ "3x33 Dowel__Default": {
+  "file": "3x33_Dowel__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x33 Dowel.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1974,
+  "bodies": 1,
+  "from_component": "A. Arm-1/3x33 Dowel-1",
+  "read_in_config": "Load"
+ },
+ "M3x25__Default": {
+  "file": "M3x25__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x25.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 294,
+  "bodies": 1,
+  "from_component": "A. Arm-1/M3x25-1",
+  "read_in_config": "Load"
+ },
+ "Mirror2x1 Oblong Slider Trimmed__Default": {
+  "file": "Mirror2x1_Oblong_Slider_Trimmed__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\Mirror2x1 Oblong Slider Trimmed.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 508,
+  "bodies": 1,
+  "from_component": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+  "read_in_config": "Load"
+ },
+ "MirrorSliderBody_OutPlateV2__Default": {
+  "file": "MirrorSliderBody_OutPlateV2__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorSliderBody_OutPlateV2.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2848,
+  "bodies": 1,
+  "from_component": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+  "read_in_config": "Load"
+ },
+ "4.3x0 Oblong Slider__Default": {
+  "file": "4.3x0_Oblong_Slider__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\4.3x0 Oblong Slider.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 376,
+  "bodies": 1,
+  "from_component": "A. Slider-1/4.3x0 Oblong Slider-3",
+  "read_in_config": "Load"
+ },
+ "SliderBody_MidPlate2__Default": {
+  "file": "SliderBody_MidPlate2__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderBody_MidPlate2.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2548,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SliderBody_MidPlate2-2",
+  "read_in_config": "Load"
+ },
+ "SearNeedle__Default": {
+  "file": "SearNeedle__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearNeedle.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 160,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SearNeedle-5",
+  "read_in_config": "Load"
+ },
+ "FrontSpacer__Default": {
+  "file": "FrontSpacer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\FrontSpacer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 372,
+  "bodies": 1,
+  "from_component": "A. Slider-1/FrontSpacer-2",
+  "read_in_config": "Load"
+ },
+ "2x2 Oblong Slider__Default": {
+  "file": "2x2_Oblong_Slider__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\2x2 Oblong Slider.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 524,
+  "bodies": 1,
+  "from_component": "A. Slider-1/2x2 Oblong Slider-3",
+  "read_in_config": "Load"
+ },
+ "2x2 Oblong Slider__RearPin_D5": {
+  "file": "2x2_Oblong_Slider__RearPin_D5.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\2x2 Oblong Slider.SLDPRT",
+  "ref_config": "RearPin_D5",
+  "triangles": 552,
+  "bodies": 1,
+  "from_component": "A. Slider-1/2x2 Oblong Slider-4",
+  "read_in_config": "Load"
+ },
+ "MirrorSliderBody_MidPlateV2__Default": {
+  "file": "MirrorSliderBody_MidPlateV2__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorSliderBody_MidPlateV2.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 3042,
+  "bodies": 1,
+  "from_component": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+  "read_in_config": "Load"
+ },
+ "SliderBody_MidPlateV2__Default": {
+  "file": "SliderBody_MidPlateV2__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderBody_MidPlateV2.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 3060,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SliderBody_MidPlateV2-1",
+  "read_in_config": "Load"
+ },
+ "SliderBody_OutPlateV2__Default": {
+  "file": "SliderBody_OutPlateV2__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderBody_OutPlateV2.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2858,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SliderBody_OutPlateV2-1",
+  "read_in_config": "Load"
+ },
+ "BoltGuide__Default": {
+  "file": "BoltGuide__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BoltGuide.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 996,
+  "bodies": 1,
+  "from_component": "A. Slider-1/BoltGuide-1",
+  "read_in_config": "Load"
+ },
+ "2x1 Oblong Slider Trimmed__Default": {
+  "file": "2x1_Oblong_Slider_Trimmed__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\2x1 Oblong Slider Trimmed.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 508,
+  "bodies": 1,
+  "from_component": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+  "read_in_config": "Load"
+ },
+ "PlateSliderV3__Default": {
+  "file": "PlateSliderV3__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateSliderV3.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2402,
+  "bodies": 1,
+  "from_component": "A. Slider-1/PlateSliderV3-4",
+  "read_in_config": "Load"
+ },
+ "TriggerRight__Default": {
+  "file": "TriggerRight__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerRight.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2698,
+  "bodies": 1,
+  "from_component": "A. Slider-1/TriggerRight-1",
+  "read_in_config": "Load"
+ },
+ "M3x6__Default": {
+  "file": "M3x6__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x6.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 342,
+  "bodies": 1,
+  "from_component": "A. Slider-1/M3x6-1",
+  "read_in_config": "Load"
+ },
+ "FrontLock__Default": {
+  "file": "FrontLock__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\FrontLock.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 368,
+  "bodies": 1,
+  "from_component": "A. Slider-1/FrontLock-1",
+  "read_in_config": "Load"
+ },
+ "5x33 Dowel__Default": {
+  "file": "5x33_Dowel__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\5mm\\5x33 Dowel.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1976,
+  "bodies": 1,
+  "from_component": "A. Slider-1/5x33 Dowel-2",
+  "read_in_config": "Load"
+ },
+ "TriggerLeft__Default": {
+  "file": "TriggerLeft__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerLeft.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2594,
+  "bodies": 1,
+  "from_component": "A. Slider-1/TriggerLeft-1",
+  "read_in_config": "Load"
+ },
+ "Sear__Default": {
+  "file": "Sear__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Sear.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1820,
+  "bodies": 3,
+  "from_component": "A. Slider-1/Sear-1",
+  "read_in_config": "Load"
+ },
+ "NutV2__Default": {
+  "file": "NutV2__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\NutV2.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1394,
+  "bodies": 1,
+  "from_component": "A. Slider-1/NutV2-1",
+  "read_in_config": "Load"
+ },
+ "3x7.5 Dowel__Default": {
+  "file": "3x7.5_Dowel__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x7.5 Dowel.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 176,
+  "bodies": 1,
+  "from_component": "A. Slider-1/3x7.5 Dowel-1",
+  "read_in_config": "Load"
+ },
+ "2x1 Oblong Slider__Default": {
+  "file": "2x1_Oblong_Slider__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\2x1 Oblong Slider.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 512,
+  "bodies": 1,
+  "from_component": "A. Slider-1/2x1 Oblong Slider-4",
+  "read_in_config": "Load"
+ },
+ "IgliCoating__Default": {
+  "file": "IgliCoating__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\IgliCoating.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1020,
+  "bodies": 2,
+  "from_component": "A. Slider-1/IgliCoating-7",
+  "read_in_config": "Load"
+ },
+ "PlateSliderV3_M__Default": {
+  "file": "PlateSliderV3_M__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateSliderV3_M.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2632,
+  "bodies": 1,
+  "from_component": "A. Slider-1/PlateSliderV3_M-2",
+  "read_in_config": "Load"
+ },
+ "SliderSpacer__Default": {
+  "file": "SliderSpacer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderSpacer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 232,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SliderSpacer-1",
+  "read_in_config": "Load"
+ },
+ "M3x4__Default": {
+  "file": "M3x4__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x4.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 350,
+  "bodies": 1,
+  "from_component": "A. Slider-1/M3x4-1",
+  "read_in_config": "Load"
+ },
+ "M2.5x16__Default": {
+  "file": "M2.5x16__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M2.5\\M2.5x16.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 302,
+  "bodies": 1,
+  "from_component": "A. Slider-1/M2.5x16-1",
+  "read_in_config": "Load"
+ },
+ "M3 4mm Thick Spacer__Default": {
+  "file": "M3_4mm_Thick_Spacer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3 4mm Thick Spacer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 360,
+  "bodies": 1,
+  "from_component": "A. Slider-1/M3 4mm Thick Spacer-1",
+  "read_in_config": "Load"
+ },
+ "M5 4mm Thick Spacer__Default": {
+  "file": "M5_4mm_Thick_Spacer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M5\\M5 4mm Thick Spacer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 376,
+  "bodies": 1,
+  "from_component": "A. Slider-1/M5 4mm Thick Spacer-2",
+  "read_in_config": "Load"
+ },
+ "TriggerPivotPin__Default": {
+  "file": "TriggerPivotPin__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerPivotPin.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 288,
+  "bodies": 1,
+  "from_component": "A. Slider-1/TriggerPivotPin-2",
+  "read_in_config": "Load"
+ },
+ "StopPin2x24__Default": {
+  "file": "StopPin2x24__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\StopPin2x24.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 268,
+  "bodies": 1,
+  "from_component": "A. Slider-1/StopPin2x24-2",
+  "read_in_config": "Load"
+ },
+ "TriggerReleaseBlock__Default": {
+  "file": "TriggerReleaseBlock__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerReleaseBlock.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 232,
+  "bodies": 1,
+  "from_component": "A. Slider-1/TriggerReleaseBlock-1",
+  "read_in_config": "Load"
+ },
+ "TriggerBlockDowel__Default": {
+  "file": "TriggerBlockDowel__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerBlockDowel.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 144,
+  "bodies": 1,
+  "from_component": "A. Slider-1/TriggerBlockDowel-1",
+  "read_in_config": "Load"
+ },
+ "TriggerSpring__Default": {
+  "file": "TriggerSpring__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerSpring.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 268,
+  "bodies": 1,
+  "from_component": "A. Slider-1/TriggerSpring-1",
+  "read_in_config": "Load"
+ },
+ "EccentricBush__Default": {
+  "file": "EccentricBush__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\EccentricBush.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 392,
+  "bodies": 1,
+  "from_component": "A. Slider-1/EccentricBush-2",
+  "read_in_config": "Load"
+ },
+ "SearRollerAxle__Default": {
+  "file": "SearRollerAxle__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearRollerAxle.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 168,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SearRollerAxle-1",
+  "read_in_config": "Load"
+ },
+ "SearRoller__Default": {
+  "file": "SearRoller__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearRoller.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2288,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SearRoller-1",
+  "read_in_config": "Load"
+ },
+ "SafetyStopBolt__Default": {
+  "file": "SafetyStopBolt__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SafetyStopBolt.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1890,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SafetyStopBolt-1",
+  "read_in_config": "Load"
+ },
+ "TriggerPlunger__Default": {
+  "file": "TriggerPlunger__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerPlunger.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 352,
+  "bodies": 1,
+  "from_component": "A. Slider-1/TriggerPlunger-1",
+  "read_in_config": "Load"
+ },
+ "SearSpring__Default": {
+  "file": "SearSpring__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearSpring.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 340,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SearSpring-1",
+  "read_in_config": "Load"
+ },
+ "DetentWire__Default": {
+  "file": "DetentWire__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\DetentWire.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 284,
+  "bodies": 1,
+  "from_component": "A. Slider-1/DetentWire-1",
+  "read_in_config": "Load"
+ },
+ "SafetyBolt__Default": {
+  "file": "SafetyBolt__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SafetyBolt.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2148,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SafetyBolt-1",
+  "read_in_config": "Load"
+ },
+ "SafetyDetentWire__Default": {
+  "file": "SafetyDetentWire__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SafetyDetentWire.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 240,
+  "bodies": 1,
+  "from_component": "A. Slider-1/SafetyDetentWire-1",
+  "read_in_config": "Load"
+ },
+ "MirrorLimbClampSpacer__Default": {
+  "file": "MirrorLimbClampSpacer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorLimbClampSpacer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 476,
+  "bodies": 1,
+  "from_component": "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+  "read_in_config": "Load"
+ },
+ "MirrorM4 Washer__Default": {
+  "file": "MirrorM4_Washer__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\MirrorM4 Washer.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 368,
+  "bodies": 1,
+  "from_component": "MirrorA. Cam-3/MirrorM4 Washer-2",
+  "read_in_config": "Load"
+ },
+ "MirrorM3x8 Countersunk__Default": {
+  "file": "MirrorM3x8_Countersunk__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 446,
+  "bodies": 1,
+  "from_component": "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+  "read_in_config": "Load"
+ },
+ "MirrorLimbClamp1__Lower": {
+  "file": "MirrorLimbClamp1__Lower.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\SDSliderTest\\MirrorLimbClamp1.SLDPRT",
+  "ref_config": "Lower",
+  "triangles": 1762,
+  "bodies": 1,
+  "from_component": "MirrorA. Cam-3/MirrorLimbClamp1-3",
+  "read_in_config": "Load"
+ },
+ "MirrorM4 Nut__Default": {
+  "file": "MirrorM4_Nut__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\MirrorM4 Nut.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 2120,
+  "bodies": 1,
+  "from_component": "MirrorA. Cam-3/MirrorM4 Nut-2",
+  "read_in_config": "Load"
+ },
+ "MirrorExtLimbClamp__Default": {
+  "file": "MirrorExtLimbClamp__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorExtLimbClamp.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 684,
+  "bodies": 1,
+  "from_component": "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+  "read_in_config": "Load"
+ },
+ "MirrorLeftCam__Default": {
+  "file": "MirrorLeftCam__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorLeftCam.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 15772,
+  "bodies": 1,
+  "from_component": "MirrorA. Cam-3/MirrorLeftCam-1",
+  "read_in_config": "Load"
+ },
+ "MirrorLimbClamp__Default": {
+  "file": "MirrorLimbClamp__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorLimbClamp.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1762,
+  "bodies": 1,
+  "from_component": "MirrorA. Cam-3/MirrorLimbClamp-1",
+  "read_in_config": "Load"
+ },
+ "Mirror6X25__Default": {
+  "file": "Mirror6X25__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\Mirror6X25.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 1752,
+  "bodies": 1,
+  "from_component": "MirrorA. Cam-3/Mirror6X25-1",
+  "read_in_config": "Load"
+ },
+ "LoadCableP_ext__Default": {
+  "file": "LoadCableP_ext__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\LoadCableP_ext.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 7152,
+  "bodies": 3,
+  "from_component": "A. Strings-1/LoadCableP_ext-1",
+  "read_in_config": "Load"
+ },
+ "LoadPrimaryString_ext__Default": {
+  "file": "LoadPrimaryString_ext__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\LoadPrimaryString_ext.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 11072,
+  "bodies": 7,
+  "from_component": "A. Strings-1/LoadPrimaryString_ext-1",
+  "read_in_config": "Load"
+ },
+ "LoadCableM_ext__Default": {
+  "file": "LoadCableM_ext__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\LoadCableM_ext.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 7152,
+  "bodies": 3,
+  "from_component": "A. Strings-1/LoadCableM_ext-1",
+  "read_in_config": "Load"
+ },
+ "PreloadCableM_ext__Default": {
+  "file": "PreloadCableM_ext__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\PreloadCableM_ext.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 6438,
+  "bodies": 3,
+  "from_component": "A. Strings-1/PreloadCableM_ext-1",
+  "read_in_config": "Preload"
+ },
+ "PreloadPrimaryString_ext__Default": {
+  "file": "PreloadPrimaryString_ext__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\PreloadPrimaryString_ext.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 10898,
+  "bodies": 7,
+  "from_component": "A. Strings-1/PreloadPrimaryString_ext-1",
+  "read_in_config": "Preload"
+ },
+ "PreloadCableP_ext__Default": {
+  "file": "PreloadCableP_ext__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\PreloadCableP_ext.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 6438,
+  "bodies": 3,
+  "from_component": "A. Strings-1/PreloadCableP_ext-1",
+  "read_in_config": "Preload"
+ },
+ "25mm Limb Preload__Default": {
+  "file": "25mm_Limb_Preload__Default.stl",
+  "part_path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\25mm Limb Preload.SLDPRT",
+  "ref_config": "Default",
+  "triangles": 856,
+  "bodies": 1,
+  "from_component": "A. Riser-1/25mm Limb Preload-1",
+  "read_in_config": "Preload"
+ }
+}
