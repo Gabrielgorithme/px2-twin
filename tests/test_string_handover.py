@@ -83,7 +83,8 @@ def test_force_balance_and_torque_sign():
     assert q.phase == "nut" and q.nut_share == 1.0
 
 
-def test_groove_play_keeps_the_cord_inside_the_groove():
+def test_groove_play_keeps_the_cord_inside_the_groove(monkeypatch):
+    monkeypatch.setattr(SH, "GROOVE_RIDE", True)
     m = _model()
     for x in (-180.3, -180.0, -178.0, -150.0):
         p = m.pose(x)

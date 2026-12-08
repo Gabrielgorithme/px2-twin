@@ -58,7 +58,11 @@ TEETH_MESH = "px2_2026-12-07_final"
 NUT_PIVOT_B = (-185.9867, 16.0)
 NUT_GROOVE_Z_B = 25.0831  # latch_contact.CAD_STRING_GROOVE_Z_B: the CAD groove's deepest point
 GROOVE_PLAY_MM = 2.25 - 1.336  # NutV2 groove r2.25 (CAD-D1) minus the served cord's centreline offset (STR-SIZE)
-NUT_SPRING_N = 0.0  #force the nut's return spring puts on the cord while the cord pushes it onto the sear (assumed)
+# The cord is held at the groove bottom (assumed): a frictionless cord would ride up to 0.36 mm into the groove's play
+# while the nut carries little (the climb to the teeth notch pulls it up), but the served cord's bending stiffness spreads
+# that 1 mm climb and the load effect is negligible (STR-HAND section 3). True = the ride-up model.
+GROOVE_RIDE = False
+NUT_SPRING_N = 0.0  # force the nut's return spring puts on the cord while the cord pushes it onto the sear (assumed)
 
 PHASES = ("carriage", "carriage+nut turning", "carriage+nut", "nut")
 ANG_TOL = 1e-9  # rad: a support whose wrap angle is below this is not in contact
@@ -247,6 +251,8 @@ def groove_seat(xc: float, xn: float, zn: float, tangent_xy, car: Seat, nut: Sea
     on the nut (angle g above horizontal): centre = groove centre (xn - play, zn) + play (cos g, sin g). g follows from
     the cord's climb to the teeth notch (z_teeth) or the cam track (fixed point, geometry only). (xn, zn) is the seat
     point at g = 0."""
+    if not GROOVE_RIDE:
+        return xn, zn, 0.0
     car_c = None if xc is None else (xc + car.kink_r_mm, car.kink_y_B, car.kink_r_mm)
     gx = xn - GROOVE_PLAY_MM
     g = 0.0
