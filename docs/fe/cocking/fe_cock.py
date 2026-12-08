@@ -152,7 +152,12 @@ def get_governing_loads() -> dict:
 
 def _check_eq(r: dict, ref_force_N: float | None = None) -> tuple[float, list[float]]:
     app = np.asarray(r["applied"], float)
-    reac = np.sum(list(r["reactions"].values()) or [[0.0, 0.0, 0.0]], axis=0)
+    ra = r.get("reaction_audit") or {}
+    if ra.get("total_reaction_N") is not None:
+        # the solver's total (per-fix sums double-count nodes two fixes share, e.g. a patch touching a bore)
+        reac = np.asarray(ra["total_reaction_N"], float)
+    else:
+        reac = np.sum(list(r["reactions"].values()) or [[0.0, 0.0, 0.0]], axis=0)
     res = app + reac
     denom = ref_force_N if ref_force_N is not None else max(float(np.linalg.norm(app)), 1e-9)
     err_pct = 100.0 * float(np.linalg.norm(res)) / denom
@@ -444,6 +449,10 @@ def solve_plateslider_carw(loads: dict, res: dict) -> None:
         notch_m = np.hypot(X_C[:, 0] - notch_c[0], X_C[:, 1] - notch_c[1]) <= 2.2
         info = _base_summary(r, eq_pct, eq_res)
         info["geometry"] = step
+        info["support_note"] = ("FIX2 = the head's inner face on the SliderSpacer footprint (rigid closed joint, the main y "
+                                "path); tools.fe marks it stabilizer only because its selector uses a ball: the leakage "
+                                "warning is that flag, not a short to ground")
+        info["warnings"] = list(r.get("warnings") or [])
         info["load_per_side_N"] = {"Fx": round(float(rs["Fx_plate_N"]), 2), "Fy_inward": round(Fy, 2)}
         info["peak_at_C"] = [round(float(v), 3) for v in ((np.array(r["peak_at"])[[0, 2]] - t) @ R)]
         info["spots"] = {
