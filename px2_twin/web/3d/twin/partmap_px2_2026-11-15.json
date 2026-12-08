@@ -953,6 +953,18 @@
   },
   {
    "assembly": ".",
+   "product": "^LoadPrimaryString_ext$",
+   "group": "string",
+   "role": "string_primary"
+  },
+  {
+   "assembly": ".",
+   "product": "^LoadCable[PM]_ext$",
+   "group": "string",
+   "role": "cable_secondary"
+  },
+  {
+   "assembly": ".",
    "product": "^25mm Limb$",
    "group": "limbs",
    "role": "limb"
@@ -1043,6 +1055,12 @@
   },
   {
    "assembly": "^A\\. Slider$",
+   "product": "^M2\\.5x16$",
+   "group": "carriage",
+   "role": null
+  },
+  {
+   "assembly": "^A\\. Slider$",
    "product": "^(PlateSliderV3|PlateSliderV3_M|SliderSpacer|2x2 Oblong Slider|2x1 Oblong Slider( Trimmed)?)$",
    "group": "carriage",
    "role": null
@@ -1091,7 +1109,7 @@
   },
   {
    "assembly": "^A\\. Slider$",
-   "product": "^(SearRollerAxle|SearNeedle)$",
+   "product": "^(SearRollerAxle|SearNeedle|3x10 Dowel)$",
    "group": "sear",
    "role": null
   },
@@ -1109,7 +1127,7 @@
   },
   {
    "assembly": "^A\\. Slider$",
-   "product": "^(StopPin2x24|SafetyStopBolt|EccentricBush|DetentWire|SearSpring)$",
+   "product": "^(StopPin2x24|SafetyStopBolt|SafetyBolt|SafetyDetentWire|EccentricBush|DetentWire|SearSpring)$",
    "group": "static",
    "role": null
   },

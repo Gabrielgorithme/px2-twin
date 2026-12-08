@@ -22,7 +22,9 @@ V3D = Path(__file__).resolve().parent
 sys.path.insert(0, str(V3D / "checks"))
 from headless_dump import dump_dom  # noqa: E402
 
-MESH = "px2_2026-12-04"
+# The mesh set the workstation opens build p2_pick on (meshes/index.json "builds"), not a hard-coded id.
+_IDX = json.loads((V3D / "meshes" / "index.json").read_text(encoding="utf-8"))
+MESH = _IDX["builds"].get("p2_pick") or _IDX["default"]
 RULE = V3D / "twin" / f"swivel_rule_{MESH}.json"
 BROWSERS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",

@@ -62,11 +62,13 @@ PIPELINE_VERSION = "1.0.0"
 # ---------------------------------------------------------------------------------------------
 MATERIAL_RULES: list[tuple[str, str, str | None]] = [
     # (regex on product name, material class, sldmat material name if it exists there)
-    (r"String\^|Spring\^", "dyneema", "Dyneema (UHMWPE fibre)"),
+    (r"String\^|Spring\^|^(Load|Preload)(PrimaryString|Cable[PM])_ext$", "dyneema", "Dyneema (UHMWPE fibre)"),
     (r"Limb$|25mm Limb", "gfrp", "GFRP UD glass-epoxy (bow limb)"),
     (r"LimbCushion", "tpu", "TPU 95A"),
-    # trigger small parts (CAD-D5, docs/cad/CAD-D5.md section 3: Alloy Steel; EccentricBush 7075-T6)
-    (r"^(StopPin2x24|SafetyStopBolt|DetentWire|TriggerPlunger|TriggerSpring|SearSpring)$", "steel", None),
+    # trigger small parts (CAD-D5, docs/cad/CAD-D5.md section 3: Alloy Steel; EccentricBush 7075-T6; CAD-SAFE / CAD-E)
+    (r"^(StopPin2x24|SafetyStopBolt|SafetyBolt|SafetyDetentWire|DetentWire|TriggerPlunger|TriggerSpring|SearSpring)$", "steel", None),
+    (r"^(BoltHoldSpring|DIN6799_EClip_2mm)$", "steel", None),
+    (r"^(BoltHoldArm|BoltHoldBracket)$", "aluminium", None),
     (r"^EccentricBush$", "aluminium", None),
     (r"^Sear", "steel", None),  # preset latch.sear_material_name = 4140 steel
     (r"IgliCoating|Oblong Slider", "iglidur", "iglidur G"),
@@ -140,10 +142,13 @@ def parse_step_structure(step_path: Path) -> dict:
 
 # ---------------------------------------------------------------------------------------------
 def default_step_path() -> Path:
-    if LOCAL_JSON.exists():
-        od = json.loads(LOCAL_JSON.read_text(encoding="utf-8")).get("onedrive_px2")
-        if od:
-            return Path(od) / "STEP" / "PX2.STEP"
+    try:
+        if LOCAL_JSON.exists():
+            od = json.loads(LOCAL_JSON.read_text(encoding="utf-8")).get("onedrive_px2")
+            if od:
+                return Path(od) / "STEP" / "PX2.STEP"
+    except OSError:
+        pass
     return Path.home() / "OneDrive" / "PX2" / "STEP" / "PX2.STEP"
 
 

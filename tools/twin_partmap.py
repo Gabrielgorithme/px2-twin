@@ -65,6 +65,8 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
     (r".", r"^LoadPrimaryString\^", "string", "string_primary"),
     (r".", r"^LoadSecondarySpring\^", "string", "cable_secondary"),
     (r".", r"^LoadSecondaryString\^", "string", "cable_secondary"),          # name since CAD-A (2026-12-04 export)
+    (r".", r"^LoadPrimaryString_ext$", "string", "string_primary"),
+    (r".", r"^LoadCable[PM]_ext$", "string", "cable_secondary"),
     # limbs (deformed mesh, matched to their shape id by side and height)
     (r".", r"^25mm Limb$", "limbs", "limb"),
     # cams and the limb-tip groups (everything clamped on the tips rides the tip pose)
@@ -87,6 +89,7 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
     (r"^A\. Slider$", r"^(2x2 Oblong Slider_RearPin_D5|4\.3x0 Oblong Slider|Mirror2x1 Oblong Slider Trimmed|"
                       r"3x7\.5 Dowel|M3 4mm Thick Spacer|M5 4mm Thick Spacer)$", "carriage", None),
     (r"^A\. Slider$", r"^M3x20 Countersunk$", "carriage", "carriage_top_screw"),
+    (r"^A\. Slider$", r"^M2\.5x16$", "carriage", None),
     (r"^A\. Slider$", r"^(PlateSliderV3|PlateSliderV3_M|SliderSpacer|2x2 Oblong Slider|2x1 Oblong Slider"
                       r"( Trimmed)?)$", "carriage", None),
     # trigger group
@@ -101,10 +104,10 @@ NAME_TABLE: list[tuple[str, str, str, str | None]] = [
     # deforming)
     (r"^A\. Slider$", r"^TriggerPivotPin$", "static", "latch_pivot_pin"),
     (r"^A\. Slider$", r"^SearRoller$", "sear", "latch_outline"),        # the sim's sear outline runs over its rim
-    (r"^A\. Slider$", r"^(SearRollerAxle|SearNeedle)$", "sear", None),
+    (r"^A\. Slider$", r"^(SearRollerAxle|SearNeedle|3x10 Dowel)$", "sear", None),
     (r"^A\. Slider$", r"^TriggerReleaseBlock$", "trigger", "latch_outline"),
     (r"^A\. Slider$", r"^(TriggerBlockDowel|TriggerPlunger|TriggerSpring)$", "trigger", None),
-    (r"^A\. Slider$", r"^(StopPin2x24|SafetyStopBolt|EccentricBush|DetentWire|SearSpring)$", "static", None),
+    (r"^A\. Slider$", r"^(StopPin2x24|SafetyStopBolt|SafetyBolt|SafetyDetentWire|EccentricBush|DetentWire|SearSpring)$", "static", None),
     # body-fixed parts of the moving sub-assemblies
     (r"^A\. Slider$", r"^(SliderBody_MidPlate2|SliderBody_MidPlateV2|SliderBody_OutPlateV2|"
                       r"MirrorSliderBody_MidPlateV2|MirrorSliderBody_OutPlateV2|FrontSpacer|BoltGuide|FrontLock|"
@@ -710,10 +713,18 @@ def build_map(mesh_id: str, preset: str = "cad_baseline", table=NAME_TABLE, mesh
     poses.update(pose_limb_tips(mesh, cls, ref, members, limb_shapes))
 
     strings = []
+    role_counts: dict[str, int] = {}
+    for n in members["string"]:
+        r = cls[n]["role"]
+        role_counts[r] = role_counts.get(r, 0) + 1
     for n in sorted(members["string"]):
+        r = cls[n]["role"]
         d = string_diameter(mesh, n)
-        strings.append({"node": n, "role": cls[n]["role"], "contract_shapes": STRING_SHAPES.get(cls[n]["role"], []),
-                        **d})
+        shapes = STRING_SHAPES.get(r, [])
+        if r == "cable_secondary" and role_counts.get(r, 0) == 2:
+            y_mid = 0.5 * (by_node[n]["bbox_B"][0][1] + by_node[n]["bbox_B"][1][1])
+            shapes = ["cable_secondary_left"] if y_mid > 0 else ["cable_secondary_right"]
+        strings.append({"node": n, "role": r, "contract_shapes": shapes, **d})
     # a cord role with no CAD body in this export (2026-12-04: LoadPrimaryString's sweep fails, CAD-A3 redraws it)
     # still gets its tubes, with the diameter of a cord body measured in this mesh, said so
     measured = [b for b in strings if b.get("diameter_mm")]
