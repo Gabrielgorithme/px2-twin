@@ -2333,6 +2333,22 @@
    ]
   },
   {
+   "id": "VIEW-BLACK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/ws_v/a/test_va_theme.py px2_twin/web/3d/ws_v/a/test_va_look.py",
+   "title": "Twin viewer: a black (OLED) theme next to Light and Dark, and quiet accuracy tags for approximate FE fields (Gabriel 12-08)",
+   "spec": "run2/specs/VIEW-BLACK.md; px2_twin/web/3d/ws/theme.js; px2_twin/web/3d/ws_v/a/va_look.js",
+   "acceptance": [
+    "Theme 'Black' in the Theme row, remembered, ?theme=black: background pixels of the page, the 3D viewport and every 2D sub-window read (0, 0, 0); no light leftovers (the dark check's offender lists all empty); text and legend contrast at least 4.5:1 on black, measured.",
+    "Light and dark unchanged: test_va_theme.py and test_va_look.py pass unchanged.",
+    "A field with \"accuracy\": {\"level\", \"note\"} in its manifest.d entry shows a small muted mark next to the part's name in the part panel and the legend title, the note on hover or tap only; nothing over the 3D canvas; a field without it adds no element.",
+    "fe_stress.js untouched; docs/handoffs/VIEW-BLACK.md with ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
@@ -2457,6 +2473,24 @@
     "export-all on px2_2026-12-07_final over manifest.json and manifest.d; every field non-stale with glb_sha256 matching and max_vertex_to_fe_mm listed per part; dmesh for every part.",
     "SliderBody_MidPlateV2 (both sides) on d1c49d1a973acd20; Tensioner and LimbClamp re-mapped within 0.5 mm, or re-solved on the current STEP with FE-BOW's set-up and their entries updated.",
     "docs/handoffs/FE-EXPORT.md with a coverage table (every structural part: study and cases, or why none) and ## Decisions; tests/test_fe_export.py checks every manifest entry has a non-stale field (no solving)."
+   ]
+  },
+  {
+   "id": "FE-MOVE2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-MOVE"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_move.py",
+   "title": "FE-MOVE accuracy: finer station mesh at the front slot's rear end and around the rear hole, re-solve, slow-slide check passes at the unchanged limits (Gabriel 12-08: option (b), after the animated FE)",
+   "spec": "run2/specs/FE-MOVE2.md; run2/specs/FE-MOVE.md; docs/handoffs/FE-MOVE.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "The three slow-slide frames against the re-exported field: far field <= 0.03 and peak <= 5 % (limits unchanged), table in the handoff; a fail is stated plainly with the table and stops with needs_human, never a retune or a narrower check.",
+    "Two-density convergence check at the refined spots; stations batched, cached solves never relaunched.",
+    "On a pass the accuracy tag is removed from FE-MOVE's field entry; on a fail its numbers are updated.",
+    "FE-MOVE's export acceptance still holds (mirrored plate shared, lite prefix, export-all twice writes nothing); docs/handoffs/FE-MOVE2.md with the validation table and ## Decisions."
    ]
   }
  ]
