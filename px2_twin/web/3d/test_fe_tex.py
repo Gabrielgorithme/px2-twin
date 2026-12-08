@@ -291,7 +291,7 @@ def test_fe_tex_browser_selftest(twin_server):
     assert res["programs_ok"] is True and res["new_fe_programs"] <= res.get("max_fe_programs", 2) and res["new_fe_programs"] <= 4
     assert res["legend_ok"] is True
     assert res["mirror_painted"] is True
-    assert res["cam_keeps_effort"] is True
+    assert res["cam_painted"] is True
     assert res["outlines_ok"] is True
     assert res["outline_hist_ok"] is True
     assert res["screen_pixel_ok"] is True
