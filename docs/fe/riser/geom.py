@@ -183,12 +183,47 @@ def fuse_left() -> dict:
         gmsh.finalize()
 
 
+ASSEMBLY_RIGHT = OUT_DIR / "RiserRight_assembly.step"
+ASSEMBLY_PARTS_RIGHT = ["RiserRight#1", "TopCylLimbRetainer#3", "BottomCylLimbRetainer#2", "RearLimbHolder#2",
+                        "FrontLimbHolder#2"]
+
+
+def fuse_right() -> dict:
+    """Session 3: the right half, fused as fuse_left (RiserRight with its two retainers and two holders, each on its
+    own 12-05_b STEP solid). Written once; never rewritten."""
+    import gmsh
+    if ASSEMBLY_RIGHT.is_file():
+        return {"file": ASSEMBLY_RIGHT.name, "skipped": "exists"}
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    try:
+        tags = [[x for x in gmsh.model.occ.importShapes(str(step_path(part))) if x[0] == 3]
+                for part in ASSEMBLY_PARTS_RIGHT]
+        gmsh.model.occ.synchronize()
+        vols = [gmsh.model.occ.getMass(3, t[0][1]) for t in tags]
+        gmsh.model.occ.fuse(tags[0], [x for t in tags[1:] for x in t])
+        gmsh.model.occ.removeAllDuplicates()
+        gmsh.model.occ.synchronize()
+        ent = gmsh.model.getEntities(3)
+        vf = sum(gmsh.model.occ.getMass(3, t) for _, t in ent)
+        gmsh.write(str(ASSEMBLY_RIGHT))
+        rec = {"file": ASSEMBLY_RIGHT.name, "parts": ASSEMBLY_PARTS_RIGHT, "n_volumes": len(ent),
+               "volume_parts_mm3": round(sum(vols), 2), "volume_fused_mm3": round(vf, 2),
+               "volume_diff_pct": round((vf - sum(vols)) / sum(vols) * 100.0, 4),
+               "sha256": hashlib.sha256(ASSEMBLY_RIGHT.read_bytes()).hexdigest()}
+        print(rec, flush=True)
+        return rec
+    finally:
+        gmsh.finalize()
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "fuse":
-        rec = fuse_left()
+    if len(sys.argv) > 1 and sys.argv[1] in ("fuse", "fuse_right"):
+        right = sys.argv[1] == "fuse_right"
+        rec = fuse_right() if right else fuse_left()
         d = json.loads(CHECK.read_text(encoding="utf-8"))
         if "sha256" in rec:
-            d["assembly_left"] = rec
+            d["assembly_right" if right else "assembly_left"] = rec
             CHECK.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
         sys.exit(0)
     what = sys.argv[1] if len(sys.argv) > 1 else "check"

@@ -15,8 +15,8 @@ REPO = Path(__file__).resolve().parents[3]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from docs.fe.riser.run_fe_riser import (RET, RIGHT_DY, front_not_converged, ret_not_converged,  # noqa: E402
-                                        riser_not_converged, riser_rear_not_converged)
+from docs.fe.riser.run_fe_riser import (RET, RIGHT_DY, clamp_not_converged, front_not_converged,  # noqa: E402
+                                        ret_not_converged, riser_not_converged, riser_rear_not_converged)
 
 # edges of the riser assembly's support model, read from the latched fields (never quoted): the corner of the bonded
 # body-seat face and the riser's top/bottom edges along the fused rear-holder face (n 4.0)
@@ -54,7 +54,8 @@ ALLOW_NAME = "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)"
 # their own solves on their own STEP solids in session 2 (RearLimbHolder_2.step is already extracted).
 MIRROR = {p: [] for p in ("TopCylLimbRetainer#1", "BottomCylLimbRetainer#1", "TopCylLimbRetainer#2",
                           "TopCylLimbRetainer#3", "BottomCylLimbRetainer#2", "RearLimbHolder#1", "RearLimbHolder#2",
-                          "FrontLimbHolder#1", "FrontLimbHolder#2", "RiserLeft#1")}
+                          "FrontLimbHolder#1", "FrontLimbHolder#2", "RiserLeft#1", "RiserRight#1",
+                          "RiserClamp#1")}
 OPEN_GLB = {"RearLimbHolder#1"}  # twin GLB solid not closed: no FE display mesh (area check needs a closed twin part)
 
 
@@ -176,6 +177,42 @@ def build() -> dict:
             display_mesh=False,
             display_mesh_note="twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex "
                               "field only")
+    # session 3: RiserRight (the right assembly, riser_right_case: the left case mirrored y -> -y - 0.10); its rear
+    # corner is the mirror of the left one (same geometry, same load), settled singular in session 2 (section 4b)
+    ri_note_r = ri_note.replace("RiserLeft", "RiserRight")
+    for st, grp in (("latched_E40", "latched"), ("shot_154gr_E40", "shot_peak"), ("dry_fire_EA300_E40", "dry_fire")):
+        c = by.get(("RiserRight#1", st))
+        if c is None or not c["converged"] or rear is None or rear["converged"] or rear["change_pct"] < 5.0:
+            continue
+        L = c["load"]
+        sc = (_strain_scaling(L, ri_note_r, clamp_ratio=True) if grp == "latched" else
+              {"mode": "none", "channel": "clamp_N", "ref_load_N": float(L["clamp_N_cam"]),
+               "note": "bending pair and butt push do not scale together: baked at the event's reference loads"})
+        nc = [dict(n, at_B=[n["at_B"][0], -n["at_B"][1] - RIGHT_DY, n["at_B"][2]])
+              for n in riser_not_converged() + riser_rear_not_converged() + list(RISER_MODEL_EDGES)]
+        add("RiserRight#1", c, st, grp,
+            f"{L['why']}: both right limbs, crown {L['crown_N']:.1f} N per retainer, rear {L['rear_N']:.1f} N per flat, "
+            f"butt push {L['axial_N']:.1f} N per limb, through the fused retainers and holders", sc,
+            _on_twin(nc, "RiserRight#1"), display_mesh=False,
+            display_mesh_note="twin GLB RiserRight is not a closed solid: FE from the 12-05_b STEP assembly, "
+                              "twin-vertex field only")
+
+    # session 3: RiserClamp, loaded by both risers' clamp-seat reactions of the same state, held under its M4 heads
+    for st, grp in (("latched_E40", "latched"), ("shot_154gr_E40", "shot_peak"), ("dry_fire_EA300_E40", "dry_fire")):
+        c = by.get(("RiserClamp#1", st))
+        if c is None or not c["converged"]:
+            continue
+        L = c["load"]
+        f1 = c["clamp_source"]["fix1_N"]
+        sc = (_strain_scaling(L, "clamp-seat reaction of the riser model, linear in the limb loads", clamp_ratio=True)
+              if grp == "latched" else
+              {"mode": "none", "channel": "clamp_N", "ref_load_N": float(L["clamp_N_cam"]),
+               "note": "baked at the event's reference loads (riser clamp-seat reaction of that event)"})
+        add("RiserClamp#1", c, st, grp,
+            f"{L['why']}: each riser pushes ({-f1[0]:.1f}, {-abs(f1[1]):.1f} toward the middle, {-f1[2]:.1f}) N into the "
+            f"clamp underside (minus the clamp-seat reaction of {c['clamp_source']['riser_case']}, y-mirrored on the "
+            f"right); held bonded under the eight M4 heads (assumed)", sc,
+            _on_twin(clamp_not_converged(), "RiserClamp#1"))
     return {"entries": entries}
 
 

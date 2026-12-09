@@ -461,6 +461,103 @@ def run_right(runs=RIGHT_RUNS) -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------------------------- session 3
+ASSEMBLY_RIGHT = INPUTS / "RiserRight_assembly.step"
+
+
+def riser_right_case(lc: dict) -> dict:
+    """RiserRight#1 with its parts fused (geom.py fuse_right): riser_case mirrored (y -> -y - RIGHT_DY) onto the right
+    assembly, the support boxes padded 0.1 mm in y (the mirrored box edge falls on the riser's inner face)."""
+    base = riser_case(lc)
+    c = dict(base)
+    c["name"] = base["name"].replace("RiserLeftAsm", "RiserRightAsm")
+    c["geometry"] = str(ASSEMBLY_RIGHT)
+    fixes = []
+    for f in base["fix"]:
+        on = _msel(f["on"])
+        lo, hi = on["box"]
+        on["box"] = [[lo[0], lo[1] - 0.1, lo[2]], [hi[0], hi[1] + 0.1, hi[2]]]
+        fixes.append(dict(f, on=on))
+    c["fix"] = fixes
+    c["loads"] = [dict(ld, on=_msel(ld["on"]), force=_mv(ld["force"])) for ld in base["loads"]]
+    c["refine"] = [dict(r, at=_mp(r["at"])) for r in base["refine"]]
+    c["peak_in"] = [_msel(sel) for sel in base["peak_in"]]
+    c["not_converged"] = [dict(n, at_B=_mp(n["at_B"])) for n in base["not_converged"]]
+    return c
+
+
+# RiserClamp#1 (12-05_b STEP): one plate over both risers, eight M4 in counterbores (floor z 32, head seat r 3.55)
+# through the clamp and the riser into the body. Screw axes (x, y) from the STEP counterbore faces.
+CLAMP_SCREWS = [(x_, y_) for x_ in (-292.44, -262.44) for y_ in (13.45, -13.55)] + [
+    (x_, y_) for x_ in (-284.44, -269.44) for y_ in (4.45, -4.55)]
+CLAMP_SEAT_L = {"plane": ["z", 27.0], "normal": [0, 0, -1], "tol": 0.03, "box": [[-306.0, 5.5, 26.9], [-241.5, 18.6, 27.1]]}
+CLAMP_SEAT_R = {"plane": ["z", 27.0], "normal": [0, 0, -1], "tol": 0.03,
+                "box": [[-306.0, -18.7, 26.9], [-241.5, -5.6, 27.1]]}
+
+
+def clamp_not_converged() -> list[dict]:
+    """The edge of each bonded M4 head seat (counterbore floor, r 3.55 at z 32) and the through-hole mouth under it:
+    support-model edges of the preloaded joint (bonded head), never quoted."""
+    return [dict(where=f"M4 head seat on the counterbore floor at ({x_}, {y_}) (bonded support edge)",
+                 at_B=[x_, y_, 32.0], radius_mm=4.6,
+                 note="edge of the head seat held bonded (preloaded M4, assumed): support-model corner, never quoted")
+            for x_, y_ in CLAMP_SCREWS]
+
+
+def clamp_case(state: str, res_cases: dict, h: float = 1.0) -> dict:
+    """RiserClamp#1 loaded by what each riser pushes into it: minus the clamp-seat reaction (FIX1) of the solved
+    RiserLeft assembly in the same state, on the left underside (z 27), and its y-mirror on the right underside (the
+    right assembly is the mirror within 0.10 mm). Held bonded under the eight M4 heads (counterbore floors): the
+    clamp's preload is left out and the in-plane shear goes to the heads, not to the friction under the clamp
+    (conservative for the plate's bending). Uniform traction per seat: the seat face's own moment (the +-143 N z
+    couple it shares with the body seat) is not reproduced (assumed small: 143 N x ~60 mm span on a 9 mm plate)."""
+    rl = res_cases[f"riser_RiserLeftAsm_{state}"]
+    f1 = rl["reaction_audit"]["per_fix"]["FIX1"]["force_N"]
+    fl = [-f1[0], -f1[1], -f1[2]]
+    fr = _mv(fl)
+    return dict(
+        name=f"riser_RiserClamp1_{state}",
+        geometry=str(INPUTS / "RiserClamp_1.step"),
+        material="6061-T6",
+        fix=[fe.fix({"plane": ["z", 32.0], "normal": [0, 0, 1], "tol": 0.03,
+                     "box": [[-300.0, -20.0, 31.9], [-255.0, 20.0, 32.1]]})],
+        loads=[fe.force(CLAMP_SEAT_L, fl), fe.force(CLAMP_SEAT_R, fr)],
+        h=h,
+        not_converged=clamp_not_converged(),
+        second_order_linear=1,
+        allowable=ALLOW_6061,
+        clamp_source=dict(riser_case=f"riser_RiserLeftAsm_{state}", riser_fe_key=rl["fe_key"], fix1_N=f1),
+    )
+
+
+def run_s3(states=RISER_RUNS, what=("clamp", "right")) -> dict:
+    """Session 3: the clamp (needs the RiserLeft solve of the same state in results.json) and RiserRight."""
+    lcs = load_cases()
+    res = json.loads(OUT.read_text(encoding="utf-8"))["cases"]
+    out = {}
+    for st in states:
+        jobs = []
+        if "clamp" in what and f"riser_RiserLeftAsm_{st}" in res:
+            jobs.append(("RiserClamp#1", clamp_case(st, res)))
+        if "right" in what:
+            jobs.append(("RiserRight#1", riser_right_case(lcs[st])))
+        for part, c in jobs:
+            src = c.pop("clamp_source", None)
+            slot = c["name"]
+            print(f"--- {slot}", flush=True)
+            r = solve_retry(slot, c)
+            extra = dict(mirror_of="RiserLeft#1") if part == "RiserRight#1" else dict(clamp_source=src)
+            out[slot] = dict(part=part, state=st, fe_key=r["key"], load=lcs[st], **extra, **post_spots(r),
+                             reaction_audit=r.get("reaction_audit"), warnings=r.get("warnings") or [])
+            del r
+            gc.collect()
+            # write after every solve (several sessions share this file's history)
+            d = json.loads(OUT.read_text(encoding="utf-8"))
+            d["cases"].update(out)
+            OUT.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", default="ret")
@@ -477,6 +574,12 @@ def main() -> None:
         res["cases"].update(run_riser())
     if a.stage == "right":
         res["cases"].update(run_right())
+    if a.stage.startswith("s3"):  # s3, s3:clamp, s3:right, s3:clamp:latched_E40
+        parts = a.stage.split(":")
+        what = tuple(parts[1].split(",")) if len(parts) > 1 else ("clamp", "right")
+        sts = tuple(parts[2].split(",")) if len(parts) > 2 else RISER_RUNS
+        run_s3(sts, what)
+        res = json.loads(OUT.read_text(encoding="utf-8"))
     if a.stage == "ret":
         res["cases"].update(run_ret())
     if a.stage == "hold":

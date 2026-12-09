@@ -441,5 +441,20 @@
   "volume_fused_mm3": 54713.8,
   "volume_diff_pct": 0.0036,
   "sha256": "b07fea3378985f23bc14fda4fe06367a7ce2ec9ce7923a6b736353b376554d6a"
+ },
+ "assembly_right": {
+  "file": "RiserRight_assembly.step",
+  "parts": [
+   "RiserRight#1",
+   "TopCylLimbRetainer#3",
+   "BottomCylLimbRetainer#2",
+   "RearLimbHolder#2",
+   "FrontLimbHolder#2"
+  ],
+  "n_volumes": 1,
+  "volume_parts_mm3": 54696.83,
+  "volume_fused_mm3": 54696.68,
+  "volume_diff_pct": -0.0003,
+  "sha256": "231df324a07089b0e4716b367d3ccae38e56faa7d415e292cc525b0b0d1582b5"
  }
 }

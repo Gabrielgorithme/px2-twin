@@ -55,6 +55,11 @@ def test_step_parts_match_the_twin_nodes():
     p = REPO / "docs" / "fe" / "inputs" / "riser" / a["file"]
     assert hashlib.sha256(p.read_bytes()).hexdigest() == a["sha256"]
     assert a["n_volumes"] == 1 and abs(a["volume_diff_pct"]) < 0.05  # fused, no overlap lost or added
+    a = _j(REPO / "docs" / "fe" / "inputs" / "riser" / "geometry_check.json")["assembly_right"]  # session 3
+    p = REPO / "docs" / "fe" / "inputs" / "riser" / a["file"]
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == a["sha256"]
+    assert a["n_volumes"] == 1 and abs(a["volume_diff_pct"]) < 0.05
+    assert a["parts"][0] == "RiserRight#1" and len(a["parts"]) == 5
 
 
 def _cases() -> dict:
@@ -133,10 +138,31 @@ def test_right_side_parts_are_the_shifted_mirror():
         assert d < 3.0, c["part"]
     assert n >= 1
     # every right-side part with a twin field went through this check
-    right = {"TopCylLimbRetainer#3", "BottomCylLimbRetainer#2", "RearLimbHolder#2", "FrontLimbHolder#2"}
+    right = {"TopCylLimbRetainer#3", "BottomCylLimbRetainer#2", "RearLimbHolder#2", "FrontLimbHolder#2", "RiserRight#1"}
     reg = {e["part"] for e in _j(MANIFEST_D)["entries"]} & right
     solved = {c["part"] for c in cases.values() if c.get("mirror_of") and (c["mirror_of"], c["state"]) in by}
     assert reg <= solved
+
+
+def test_clamp_loaded_by_the_riser_seat_reactions():
+    """RiserClamp: each underside carries minus the clamp-seat reaction (FIX1) of the RiserLeft solve of the same
+    state (y-mirrored on the right), and its own supports (the eight M4 head seats) take all of it."""
+    cases = _cases()
+    by = {(c["part"], c["state"]): c for c in cases.values()}
+    n = 0
+    for c in cases.values():
+        if c["part"] != "RiserClamp#1":
+            continue
+        n += 1
+        rl = cases[c["clamp_source"]["riser_case"]]
+        assert rl["fe_key"] == c["clamp_source"]["riser_fe_key"] and rl["state"] == c["state"]
+        f1 = np.array(rl["reaction_audit"]["per_fix"]["FIX1"]["force_N"])
+        assert np.allclose(f1, c["clamp_source"]["fix1_N"])
+        want = -f1 + (-f1 * [1, -1, 1])  # left seat + its y-mirror on the right
+        assert np.allclose(c["reaction_audit"]["applied_N"], want, atol=0.05)
+        assert c["reaction_audit"]["per_fix"]["FIX0"]["pct_of_applied"] > 99.0
+        assert ("RiserLeft#1", c["state"]) in by
+    assert n >= 1
 
 
 def test_manifest_and_exported_fields_v11():
