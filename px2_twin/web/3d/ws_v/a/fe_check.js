@@ -707,6 +707,7 @@ export async function runFeCheck() {
       fe.scales &&
       fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe" &&
       fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" &&
+      fe.data.get(fe.state["SliderBody_MidPlateV2#1"].id)?.moving && // GPU-MOVE: moving lines attached (they load after the baked field)
       fe.feParts?.length > 0 &&
       fe.feParts.every((p) => fe.state[p.node]?.kind === "fe")
     ) {
@@ -1325,11 +1326,13 @@ export async function runFeCheck() {
   try {
     dlMode = "lite";
     await tmpBytesFe.ensureFieldData(origSummary8, { level: "lite", priority: true });
+    await Promise.all([...tmpBytesFe.mvCache.values()]); // GPU-MOVE: the moving files are the plate's files too
     tmpBytesFe.dmeshGeoms.clear();
     tmpBytesFe._dmeshData.clear();
     tmpBytesFe.data.clear();
     dlMode = "full";
     await tmpBytesFe.ensureFieldData(origSummary8, { level: "full", priority: true });
+    await Promise.all([...tmpBytesFe.mvCache.values()]);
   } finally {
     window.fetch = origFetch;
     for (const gRec of tmpBytesFe.dmeshGeoms.values()) gRec.geometry.dispose();

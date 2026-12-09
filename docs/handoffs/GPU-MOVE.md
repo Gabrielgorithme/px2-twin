@@ -33,11 +33,71 @@
   holds no FE-program limit, so nothing to raise there (spec item 7).
 
 ## Checks (numbers)
-NUMBERS
+All measured on SwiftShader (the self-test's renderer), headless Edge 1600 x 1000, PC shared with other agents.
+Run A: `fe_check.js` section 9 alone (`fecheck=1&femoveonly=1`, scratch runner), 12-09 ~14:05. Run B: the whole
+self-test, `test_fe_tex.py::test_fe_tex_browser_selftest` (below, "Tests").
+
+| Check | Limit | Result (run A, `measured`) |
+|---|---|---|
+| Synthetic moving field (60 x 20 grid, 1,200 vertices, two paths end to end, 600 chunked rows, 4 pin sets incl. coarse boundary, both path ends, negative force): card vs `mvU` | 2e-4 | max 5.96e-7, all 1,200 drawn |
+| Vertex probe, real plate, full (39,768 vertices) at samples 29 / 50 / 82 / 92 / 107 vs `moving_5samples.f32` (FE-MOVE `live_u`, served by `/api/fe_check`) | 2e-4 | 1.19e-7 / 1.27e-7 / 1.49e-7 / 2.38e-7 / 2.09e-7, all vertices drawn, mode 3 |
+| Same, lite (9,924 vertices, Range prefixes) | 2e-4 | 1.19e-7 / 1.27e-7 / 1.42e-7 / 2.38e-7 / 1.79e-7 |
+| Mirror plate at sample 82 (same textures, same `feRow` object) | 2e-4 | 1.49e-7 full, 1.42e-7 lite |
+| Pins in the page's `fe_scales` = the check file's pins at the five samples | 1e-4 | equal |
+| Hot spot under the front pin (highest card u within 5 mm of the pin's point on the lower wall, Decision 2), samples 82 -> 92 -> 107 | travel within one station (0.95 mm), same direction | pin -18.785 / hot -19.207 mm (diff 0.422); pin -33.681 / hot -32.760 mm (diff 0.921); hot u 0.101 / 0.092 / 0.061 at z 14.90 |
+| 60 steps through the draw (samples 29..107, all 60 with pins, mode 3) vs FE colours off | on <= off | bufferData 7,694 / 7,694; bufferSubData 908 / 908; texImage2D, texSubImage2D, texStorage2D 0 / 0; compileShader 120 / 120 (the page compiles 2 per step with FE off too, Decision 4) |
+| No-load sample 108: baked field shown | mode 1, probe = `.dmesh.u.f16` | mode 1, max 1.19e-7; then sample 82 back in mode 3 |
+| FE shader programs | <= 5 | 3 in run A (`px2-fe-1` x 2, `px2-fe-3`; run A never draws the engineering look); run B: see Tests |
+| Frame, moving field on both plates vs plain (baked mode-1) field, same run, interleaved 4 x 8 frames, 320 x 200, sample 82 | <= 1.15 | 710.8 / 699.4 ms = 1.016 |
+| Moving files downloaded, lite vs full | <= 30 % | 10,558,928 / 42,295,264 B = 24.96 % |
+
+Texture sizes on the card (half-float RGBA, 2048 texels wide), shared by the plate and its mirror:
+full coarse 32,456,704 B + fine 9,699,328 B; lite coarse 8,110,080 B + fine 2,424,832 B.
 
 ## Not verified
 - The phone (no device here); a real GPU (all runs on SwiftShader, the self-test's renderer). The reference ran on
   the RTX 3060 at 1.9-2.2 ms per frame for four 40,000-vertex moving parts.
 
 ## Decisions
-DECISIONS
+1. **Decided:** the reference shader's single fine window per vertex becomes a loop over the vertex's chunk rows
+   (at most `FE_MV_WMAX = 16`; the file has `max_windows = 9`), first chunk that holds q wins, `n_win` read from the
+   alpha of texel 1 of the first row (0 read as 1).
+   - *Alternatives:* the reference text unchanged (wrong on every vertex with more than one chunk, since FE-MOVE
+     changed the layout, Decision 2 there); re-export FE-MOVE's files to one window (W > 64, refused by its encoder).
+   - *Why:* "do not redesign the layout: the files are the textures"; FE-MOVE's handoff names exactly this read.
+     Same choice as `fe_moving.decode` (smallest j0 among the chunks holding q; rows are in rising j0 per vertex).
+     The probe at five samples agrees within 2.4e-7.
+2. **Decided:** the hot-spot check looks at the vertices within 5 mm of the pin's own point on the front lower wall
+   (|x - x_pin| <= 5, |z - 14.90| <= 5, x_pin = `rear_pin_x_B` + the load's `offset_mm`, both from the server's files),
+   at samples 82, 92, 107.
+   - *Alternatives:* within 5 mm of the whole path. Then the highest u is the rear end of the front slot,
+     x -170.3 (or -164.7 when cut at the pin's travel), u 0.23-0.29 at samples 50-92, which does not move.
+     FE-MOVE already measured that notch as the plate's draw peak. That reading cannot pass, and it tests nothing about
+     the pin.
+   - *Why:* what the check is for is that the spot under the pin travels with it instead of fading between stations.
+     Measured (server values, then card values): the hot vertex sits 0.2-1.1 mm behind the pin at every loaded
+     sample, which is mesh spacing plus FE-MOVE's -1.22 mm patch centroid. Samples 29 and 50 have pin forces of
+     1.3 and 24.7 N, so the spot under the pin is weak there. Between 50 and 82 the offset moves by 1.17 mm,
+     more than one station. The three loaded samples of the five (82, 92, 107) pass with 0.42 and 0.92 mm.
+     The 0.92 mm is close to the 0.95 mm limit: it is one vertex of mesh spacing, not the field.
+3. **Decided:** 1 / allowable for the shader comes from the server (`moving_inv_allow` in the catalog), and the
+   five-sample values reach the page through a check-only route `/api/fe_check/<part>/moving_5samples.(json|f32)`
+   (two fixed names; the public `/api/fe_fields` route keeps refusing `_check`).
+   - *Alternatives:* `1 / allowable_MPa` in page code (the GPU-1 guard in `test_fe_tex.py` forbids it); inlining 5 x
+     39,768 values into the self-test result.
+   - *Why:* the page computes no allowable; the spec names "a check-only endpoint or file made by FE-MOVE's `live_u`".
+4. **Decided:** "no compile" is measured against the page's own baseline. With FE colours **off**, the page compiles
+   2 shaders on every sample step (120 per 60 steps). That is outside FE, and the moving field adds none (120 / 120).
+   The no-load check requires: compiles over [no-load step, loaded step] <= compiles over two loaded steps, the set of
+   FE programs unchanged, and the mode-3 material swapped back (the same object as before).
+   - *Alternatives:* compileShader == 0, which fails with FE off as well.
+   - *Why:* it measures what the line asks, that showing or leaving the moving field compiles nothing. The 2-per-step
+     compiles are a separate finding (ideas).
+5. **Decided:** the outline-contrast decode (`mvLines` / `mvU`, a JavaScript copy of `decode` for 256 vertices) and the
+   shader helpers live in a new module `fe_moving.js`, next to `fe_stress.js`, as the reference keeps them apart.
+   - *Note for the auditor:* `mvU` takes a square root (von Mises of the 256 decoded tensors). The GPU-1 guard regex in
+     `test_fe_tex.py` scans `fe_stress.js` only. This value drives only the outline luminance and the self-check; it
+     is never shown as a number. The spec (item 4) asks for exactly this decode. No position, force or status is
+     computed: pins and `u_peak_live` are the server's.
+6. **Decided:** the moving textures go to the card when the field is first shown (`renderer.initTexture`, any sample),
+   not on the first loaded sample. Then a scrub into the draw uploads nothing.

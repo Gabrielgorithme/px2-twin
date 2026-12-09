@@ -635,9 +635,8 @@ export class FEStressView {
         this.ensureDmeshGeometry(summary.part, dm, lvl),
         fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
         fetch(dm.urls.u, uOpts).then((r) => (r.ok ? r.arrayBuffer() : null)),
-        this._movingRec(summary, lvl, nVerts),
       ])
-        .then(([geomRec, meta, uBuf, moving]) => {
+        .then(([geomRec, meta, uBuf]) => {
           if (!geomRec || !meta || !uBuf || uBuf.byteLength < nVerts * 2) return null;
           const u = decodeFloat16(uBuf, nVerts);
           const flags = new Uint8Array(nVerts);
@@ -648,9 +647,15 @@ export class FEStressView {
             dmeshKey: dm.key,
             dmeshGeom: geomRec.geometry,
             notConverged: ncList,
-            moving,
           });
           this._dmeshData.set(ck, rec);
+          // GPU-MOVE: the baked field shows at once; the moving lines (lite 10.6 MB, full 42.3 MB) attach when they
+          // arrive, and the next paint draws the loaded samples in mode 3.
+          this._movingRec(summary, lvl, nVerts).then((mv) => {
+            if (!mv) return;
+            rec.moving = mv;
+            if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+          });
           if (lvl === this.detailLevel()) this.data.set(summary.id, rec);
           if (priority || this._state[summary.part]?.summary?.id === summary.id) this.onReady();
           return rec;
@@ -832,12 +837,12 @@ export class FEStressView {
         this.mats.set(key, m);
       }
       const b = this.bound.get(p.node);
-      if (!b || b.fieldId !== sum.id || b.geometry !== geom) {
+      if (!b || b.fieldId !== sum.id || b.geometry !== geom || b.moving !== fd.moving) {
         geom.setAttribute("feU", fd.attrU);
         geom.setAttribute("feFlag", fd.attrFlag);
         if (mv) geom.setAttribute("feRow", mv.attrRow);
         else if (geom.attributes.feRow) geom.deleteAttribute("feRow");
-        this.bound.set(p.node, { fieldId: sum.id, geometry: geom });
+        this.bound.set(p.node, { fieldId: sum.id, geometry: geom, moving: fd.moving });
       }
       if (mv && !mv.uploaded) {
         // the two textures go to the card when the field is first shown, not on the first sample with a pin load
