@@ -27,6 +27,8 @@
   "targeted_timeout_s": 1800,
   "suite_timeout_s": 3600,
   "full_suite_every": 5,
+  "full_suite_background": true,
+  "full_bg_chunk_s": 480,
   "tier3_always_full": false,
   "merge_affected_only": true,
   "merge_quick_marker": "not slow",
