@@ -240,5 +240,4 @@ moving field. This branch's moving field is the final-CAD MidPlateV2 (`moving_mi
    Do not raise the 2 s wait: FE-MOVE already refused that (rule 6).
 2. Re-run `python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py -k browser` alone (about 10 min, output to a file).
    It must show `pass: true` with `sample_step_ratio <= 1.15`.
-3. Re-run `tests/test_fe_dmesh.py tests/test_fe_move.py tests/test_fe_live.py` after the manifest change of Decision
-   12: the two edited dmesh tests passed before it; the full files were still running at hand-over.
+3. Done: `tests/test_fe_dmesh.py tests/test_fe_move.py tests/test_fe_live.py` after Decision 12: 14 passed (986 s).
