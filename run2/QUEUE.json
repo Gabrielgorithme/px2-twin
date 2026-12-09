@@ -2480,6 +2480,21 @@
    ]
   },
   {
+   "id": "FE-RISER2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_riser.py",
+   "title": "Riser solves that waited for Winder (Winder back until 12-10 10:00): whole-riser dry fire converged and quoted at 7075 Sy 503, RiserRight's own solve vs the mirror, RiserClamp twin fields if time allows",
+   "spec": "run2/specs/FE-RISER2.md; docs/handoffs/FE-RISER.md; docs/handoffs/FE-RISER-MAT.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "Dry-fire riser solve converged on Winder (two densities) or plainly reported with its residual; dry-fire spots quoted at Sy 503.",
+    "RiserRight solved; mirror agreement by number; 'approximate' tag dropped or replaced by the solved fields.",
+    "docs/handoffs/FE-RISER2.md with ## Decisions."
+   ]
+  },
+  {
    "id": "FE-MOVE2",
    "tier": 3,
    "mode": "auto",
