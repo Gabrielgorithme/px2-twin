@@ -2545,6 +2545,23 @@
     "tests/test_twin_motion_check.py covers the three checks; the other motion checks stay green; string drawing, FE fields and other phases unchanged.",
     "docs/handoffs/TWIN-COCK.md with the checker's before/after summary and ## Decisions."
    ]
+  },
+  {
+   "id": "VIEW-MESH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-EXPORT"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py",
+   "title": "Mesh display (Gabriel 12-09): a visible Mesh toggle that draws each FE part's own solved mesh edges on the twin, like Ansys 'Show Mesh', posed with the part, lazy-loaded",
+   "spec": "run2/specs/VIEW-MESH.md; docs/fe/CALCULIX.md; docs/handoffs/FE-EXPORT.md; docs/handoffs/FE-DMESH.md",
+   "acceptance": [
+    "A Mesh toggle (off by default, visible next to the FE controls) shows the exact solved FE mesh's outer element edges on every part with an FE field, posed with the part, crisp at any zoom, in every theme; fetched only when turned on.",
+    "Numbers: edge midpoints vs the twin part surface (p95/max) and edge count vs the solved mesh per part, against thresholds stated up front; default load byte-identical and FE self-test/perf budgets unchanged with the toggle off; frame time with it on stated.",
+    "docs/handoffs/VIEW-MESH.md with ## Decisions."
+   ]
   }
  ]
 }
