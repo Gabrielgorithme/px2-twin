@@ -42,7 +42,7 @@ and compares the true node box (the OCC box is padded up to 4.2 mm on curved fac
 (`docs/fe/inputs/riser/geometry_check.json`, SHA-256 per file, tested). The STEP centroids equal the CAD mass
 properties (RiserLeft (−285.84, 45.86, 23.55), RearLimbHolder (−332.11, 65.41, 23.40)).
 
-Mirror (right side = y-mirror of the left, mapped with `mirror_parts`): twin GLB vertices of the right part vs the
+Mirror check (right part vs the y-mirrored left part, before deciding to map with `mirror_parts`): twin GLB vertices of the right part vs the
 mirrored left part, nearest-vertex distance p95 / max: retainers 0.19 / 0.41 mm (same part re-oriented; the M3 relief
 cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm further in −y), RearLimbHolder
 0.23 / 1.33 (open GLB), Riser 0.10 / 1.05. Volumes equal to 0.1 mm³.
@@ -97,14 +97,15 @@ is proposed.
 
 ## Twin fields (`data/fe_fields/manifest.d/FE-RISER.json`, 12 entries, px2.fe_field v1.1, mesh set px2_2026-12-04)
 
-TopCylLimbRetainer#1 (+#3 mirrored), BottomCylLimbRetainer#1 (+#2), TopCylLimbRetainer#2, RearLimbHolder#1 (+#2):
-latched, shot_peak and dry_fire each. Twin-vertex fields only (`display_mesh: false`: the right retainers are the same
-part re-oriented, 0.12 mm off a true mirror against the 0.1 mm display-mesh limit; the RearLimbHolder GLB is open).
-Every exported field passes its peak checks (twin peak within one element and within 5 % of FE; tested). Two fields
-were held back rather than registered with a failing check: the retainers' brace-pose dry-fire fields (twin peak
-2.5 mm from the FE peak on 3 of 4 parts; the dry-fire entry uses the latched field scaled by the limb strain
-instead) and RearLimbHolder#2's mirrored dry-fire field (−13.1 % at the peak vertex; #1 only). `python -m tools.fe
-export-all` run twice: second run 0 exported, 40 skipped. FrontLimbHolder, Riser and RiserClamp: session 2.
+TopCylLimbRetainer#1, BottomCylLimbRetainer#1, TopCylLimbRetainer#2, RearLimbHolder#1: latched, shot_peak and
+dry_fire each (12 entries), twin-vertex fields (`display_mesh: false`). Every exported field passes its checks (twin
+peak within one element and 5 % of FE, ≥ 20 coinciding points; `tools/fe/test_fe.py`, `tests/test_fe_riser.py`).
+Held back rather than registered with a failing check: (1) the right-side parts — the right half of the riser sits
+0.10 mm further in −y than a true mirror, so mirrored fields had 0 coinciding points (the check needs 20) and the
+retainer display mesh sat 0.12 mm off (limit 0.1 mm): they get their own solves in session 2; (2) the retainers'
+brace-pose dry-fire fields (twin peak 2.5 mm from the FE peak): the dry-fire entry is the latched field scaled by the
+limb strain. `python -m tools.fe export-all` is idempotent (second run: 0 exported). FrontLimbHolder, Riser,
+RiserClamp: session 2.
 
 ## Decisions
 
@@ -125,7 +126,9 @@ export-all` run twice: second run 0 exported, 40 skipped. FrontLimbHolder, Riser
    modelling or geometry singularities and are listed above. The box missed the blend's maximum by 0.7 mm on Top#1
    (118.2 vs 116.4 MPa, same fine mesh); the table quotes both, margins use the higher.
 6. **No change proposed** (DESIGN_LOCK §2, Gabriel 12-08 supersedes the acceptance line's "smallest change").
-7. **Fields that fail a twin check are left out, not registered as approximate** (DESIGN_LOCK §2: approximate fields
+7. **Right-side parts get their own solves, not `mirror_parts`** (the 0.10 mm offset fails the coincidence check);
+   alternative: register the mirrors as approximate, which is Gabriel's call per field (DESIGN_LOCK §2).
+8. **Fields that fail a twin check are left out, not registered as approximate** (DESIGN_LOCK §2: approximate fields
    only by Gabriel's decision per field): retainer brace dry-fire fields replaced by the scaled latched field,
    RearLimbHolder#2 dry fire left out.
 
@@ -135,6 +138,9 @@ Done: loads, STEP extraction + checks for all 9 parts, all retainer solves (latc
 shot / dry fire, fields for those, `tests/test_fe_riser.py`. `python docs/fe/riser/run_fe_riser.py --stage all`
 resumes every finished solve from the cache in seconds (fe_keys in `docs/fe/riser/results.json`).
 
+0. Right side: solve TopCylLimbRetainer#3, BottomCylLimbRetainer#2, RearLimbHolder#2, FrontLimbHolder#2 on their own
+   STEP solids (`geom.py` PARTS + the y-mirrored selectors: `B()` with y → −y, crown/rear directions mirrored), same
+   cases; register them as their own entries.
 1. FrontLimbHolder: pass `not_converged` for the two sharp seat-step corners (z 13.6 and 33.2, n ≈ 9.0–9.5, the
    peak was (−270.28, 86.91, 13.56)) in `front_holder_case` so the two-density check targets the arm roots (already
    locked by `refine`), re-run `--stage hold`, then register it (the code in `register_fields.py` registers it once

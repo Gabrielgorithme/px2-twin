@@ -21,9 +21,11 @@ RESULTS = REPO / "docs" / "fe" / "riser" / "results.json"
 OUT = REPO / "data" / "fe_fields" / "manifest.d" / "FE-RISER.json"
 ALLOW = 276.0
 ALLOW_NAME = "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)"
-MIRROR = {"TopCylLimbRetainer#1": ["TopCylLimbRetainer#3"], "BottomCylLimbRetainer#1": ["BottomCylLimbRetainer#2"],
-          "TopCylLimbRetainer#2": [], "RearLimbHolder#1": ["RearLimbHolder#2"],
-          "FrontLimbHolder#1": ["FrontLimbHolder#2"]}
+# Right-side parts: NOT mirrored in session 1. The right half of the riser sits 0.10 mm further in -y than a true
+# mirror, so a mirrored field has no FE node coinciding with a twin vertex (tools/fe/test_fe.py needs 20): they get
+# their own solves on their own STEP solids in session 2 (RearLimbHolder_2.step is already extracted).
+MIRROR = {"TopCylLimbRetainer#1": [], "BottomCylLimbRetainer#1": [], "TopCylLimbRetainer#2": [],
+          "RearLimbHolder#1": [], "FrontLimbHolder#1": []}
 OPEN_GLB = {"RearLimbHolder#1"}  # twin GLB solid not closed: no FE display mesh (area check needs a closed twin part)
 
 

@@ -2,9 +2,7 @@
  "entries": [
   {
    "part": "TopCylLimbRetainer#1",
-   "mirror_parts": [
-    "TopCylLimbRetainer#3"
-   ],
+   "mirror_parts": [],
    "fe_key": "13c09bb5cf4294d4",
    "body": 0,
    "load_case": "latched_E40",
@@ -69,9 +67,7 @@
   },
   {
    "part": "TopCylLimbRetainer#1",
-   "mirror_parts": [
-    "TopCylLimbRetainer#3"
-   ],
+   "mirror_parts": [],
    "fe_key": "13c09bb5cf4294d4",
    "body": 0,
    "load_case": "shot_154gr_E40",
@@ -136,9 +132,7 @@
   },
   {
    "part": "TopCylLimbRetainer#1",
-   "mirror_parts": [
-    "TopCylLimbRetainer#3"
-   ],
+   "mirror_parts": [],
    "fe_key": "13c09bb5cf4294d4",
    "body": 0,
    "load_case": "dry_fire_EA300_E40",
@@ -203,9 +197,7 @@
   },
   {
    "part": "BottomCylLimbRetainer#1",
-   "mirror_parts": [
-    "BottomCylLimbRetainer#2"
-   ],
+   "mirror_parts": [],
    "fe_key": "84a028cc22a8ec23",
    "body": 0,
    "load_case": "latched_E40",
@@ -270,9 +262,7 @@
   },
   {
    "part": "BottomCylLimbRetainer#1",
-   "mirror_parts": [
-    "BottomCylLimbRetainer#2"
-   ],
+   "mirror_parts": [],
    "fe_key": "84a028cc22a8ec23",
    "body": 0,
    "load_case": "shot_154gr_E40",
@@ -337,9 +327,7 @@
   },
   {
    "part": "BottomCylLimbRetainer#1",
-   "mirror_parts": [
-    "BottomCylLimbRetainer#2"
-   ],
+   "mirror_parts": [],
    "fe_key": "84a028cc22a8ec23",
    "body": 0,
    "load_case": "dry_fire_EA300_E40",
@@ -599,9 +587,7 @@
   },
   {
    "part": "RearLimbHolder#1",
-   "mirror_parts": [
-    "RearLimbHolder#2"
-   ],
+   "mirror_parts": [],
    "fe_key": "5a0d54475f27b57c",
    "body": 0,
    "load_case": "latched_E40",
@@ -640,9 +626,7 @@
   },
   {
    "part": "RearLimbHolder#1",
-   "mirror_parts": [
-    "RearLimbHolder#2"
-   ],
+   "mirror_parts": [],
    "fe_key": "f34ecab44a558d5a",
    "body": 0,
    "load_case": "shot_154gr_E40",
