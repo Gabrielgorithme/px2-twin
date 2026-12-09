@@ -99,5 +99,15 @@ Continuation 1 (12-09 21:33-23:00):
   The test's 600 s wait is not GPU-3's to raise; on an idle PC the earlier record was ~250-320 s for the base check.
 - **Look lock (Gabriel 12-09):** fade and the new "Smooth band edges" toggle default off; section 10 checks the
   defaults (`defaults_off_ok`) and turns the fade on itself.
+- Full check with the new defaults (12-09 22:28-22:51, loaded PC, wait 1500 s in a temp script): end 1314 s, ready
+  463 s; **section 10 passes** (5.7 s, `defaults_off_ok`, held, edge, legend-true, sweep all true), no console error.
+  Two base checks from earlier tasks fail: `moving.hot_spot_ok` (sample 107: hot spot 1.066 mm from the pin travel vs
+  `station_mm` 0.95; samples 92: 0.798 ok) and `fe_live.fallback_ok` (`fallback_scale_calls` 0, expected 1, diff 0).
+  Neither reads the GPU-3 uniforms (fade/edge/legend-true only change colour, not `u` or the scale path). Next: check
+  whether both fail on `main` too (likely from main's re-solved MID-BR fields merged in 07de05b9); if they pass on
+  main, bisect the GPU-3 merge commit. Do not edit those checks.
+- `test_va_look.py::test_dark_cue_materials_and_remembered` failed once (page result missing within its 90 s virtual
+  budget) while two browser runs were loading the PC; re-run it alone. Quick tests otherwise: 19 passed
+  (`test_export_all` skipped this session, 1 292 s, unchanged code path, passed 12-09 earlier).
 - To re-run: `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser_selftest` alone on an idle PC; section 10
   alone: page `?build=p2_pick&nodense=1&shadows=0&fecheck=1&fegpu3only=1` (passes, 12-09 22:28).
