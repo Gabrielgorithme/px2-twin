@@ -252,6 +252,9 @@ def discover_fe_fields(
                                 mv_urls[mk] = _url_with_k_rel(base, mrel)
                     if len(mv_urls) == 3:
                         summary["moving_urls"] = mv_urls
+                        # GPU-MOVE: the shader's 1 / allowable comes from here (the page divides by no allowable)
+                        if isinstance(meta.get("allowable_MPa"), (int, float)) and meta["allowable_MPa"] > 0:
+                            summary["moving_inv_allow"] = 1.0 / float(meta["allowable_MPa"])
                         summary["urls"]["mv_coarse"] = mv_urls["coarse"]
                         summary["urls"]["mv_fine"] = mv_urls["fine"]
                         summary["urls"]["mv_row"] = mv_urls["row"]

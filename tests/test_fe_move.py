@@ -356,3 +356,24 @@ def test_real_midplate_moving_export_shared_urls_and_check_file(tmp_path):
     # Real repo manifest is also already up to date (writes nothing)
     r_real = fe.export_all(quiet=True)
     assert r_real["exported"] == [] and len(r_real["skipped"]) >= 2
+
+
+def test_gpu_move_catalog_inv_allow_and_check_only_endpoint():
+    """GPU-MOVE: the page reads 1 / allowable from the catalog (no division in page code), and the five-sample
+    server values reach the page self-check only through the check-only route (two fixed names)."""
+    client = TestClient(app)
+    cat = client.get("/api/fe_fields").json()
+    by_id = {f["id"]: f for f in cat["fields"]}
+    for fid in ("SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075", "MirrorSliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075"):
+        f = by_id[fid]
+        assert abs(f["moving_inv_allow"] - 1.0 / f["allowable_MPa"]) < 1e-15
+    assert all("moving_inv_allow" not in f for f in cat["fields"] if (f.get("scaling") or {}).get("mode") != "moving")
+    chk_dir = F.FE_FIELDS_DIR / "SliderBody_MidPlateV2" / "_check"
+    rj = client.get("/api/fe_check/SliderBody_MidPlateV2/moving_5samples.json")
+    rf = client.get("/api/fe_check/SliderBody_MidPlateV2/moving_5samples.f32")
+    assert rj.status_code == 200 and rj.json() == json.loads((chk_dir / "moving_5samples.json").read_text(encoding="utf-8"))
+    assert rf.status_code == 200 and rf.content == (chk_dir / "moving_5samples.f32").read_bytes()
+    for bad in ("SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075.json", "_check/moving_5samples.json", "..%2F..%2Fdata/x.json"):
+        assert client.get(f"/api/fe_check/{bad}").status_code in (403, 404)
+    assert client.get("/api/fe_check/NoSuchPart/moving_5samples.json").status_code == 404
+    assert client.get("/api/fe_fields/SliderBody_MidPlateV2/_check/moving_5samples.json").status_code == 403

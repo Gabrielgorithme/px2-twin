@@ -314,6 +314,18 @@ def test_fe_tex_browser_selftest(twin_server):
     assert dm["bending_refused_ok"] is True
     assert dm["legacy_fallback_ok"] is True
     assert dm["scale15_ok"] is True
+    # GPU-MOVE: moving loads on the mid plates (mode 3), numbers in docs/handoffs/GPU-MOVE.md
+    mv = res["moving"]
+    assert mv["synthetic"]["ok"] is True and mv["synthetic"]["label"] == "synthetic test data", mv["synthetic"]
+    assert mv["pins_match"] is True and mv["refused_publicly"] == 403
+    assert mv["probe_ok"] is True and all(r["max_abs_err"] < 2e-4 for r in mv["probe_full"] + mv["probe_lite"])
+    assert mv["hot_spot_ok"] is True, mv["hot_spot"]
+    assert mv["uploads_ok"] is True, (mv["uploads_on"], mv["uploads_off"])
+    assert mv["no_load_ok"] is True, mv["no_load"]
+    assert mv["programs_ok"] is True and mv["fe_programs"] <= 5
+    assert mv["frame_ratio_ok"] is True and mv["frame_ratio"] <= 1.15
+    assert mv["lite_ok"] is True and mv["moving_lite_ratio"] <= 0.30
+    assert res["moving_ok"] is True
     assert res["synthetic_paint_ms"]["n_parts"] >= 20
     assert res["synthetic_paint_ms"]["total_verts"] >= 100000
     assert res["synthetic_paint_ms"]["label"] == "synthetic test data"
