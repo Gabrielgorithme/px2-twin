@@ -23,3 +23,83 @@ no longer the comparison (they had a different support model).
    contact, mu 0.2, slider pitch free, pin force as a bearing load) on the station model: both final-CAD plates,
    MID-BR's supports and tie, the station mesh's refinement (spot balls h 0.5, front holes h 0.4, bridge ball h 0.6)
    plus a groove-edge ball h 0.15 at the governing peak. Same metrics and limits as `study.run_slow_slide`.
+
+## Slow-slide check: status at handover (not finished)
+Limits unchanged: far field max |du| <= 0.03, plate peak (and bridge-window peak) within 5 %. One frame checked so
+far, on the **first** truth mesh (groove-edge ball r 1.5 h 0.15, coarser than the station mesh's r 0.63 h 0.105),
+against the re-export `mv_05d340289e8b.*` (`docs/fe/fe_move/move2.json` `slow_slide_groove_ball_h0p15`, `simulated`):
+
+| Sample | xF, xR (mm) | N1, N2 (N) | Far field max abs du (limit 0.03) | worst vertex (B, mm), live / contact | Plate peak live vs contact (limit 5 %) | Bridge-window peak | Spot: slot rear end max du | Spot: rear hole max du | Support reaction vs expected (N) |
+|---|---|---|---|---|---|---|---|---|---|
+| 38 | -35.1, -55.1 | 8.68, -3.21 | **0.0077 pass** (FE-MOVE: 0.0057) | (1.27, 6.2, 9.78), 0.0122 / 0.0200 | 0.0247 vs 0.0234, **+5.67 % FAIL** | same point, +5.67 % | 0.0010 | 0.0001 | (1.19, -0.01, 2.74) vs (1.19, 0, 2.74) |
+| 83 | | | solving | | | | | | |
+| 107 | | | solving | | | | | | |
+
+What frame 38 shows: the plate peak and the bridge peak are the same point, the groove edge (2.31, 6.2, 10.78), a
+singular corner that does not converge (+7.7 % per halving in 051d2348). There the station mesh has h 0.105 and the
+first truth mesh h 0.15; half a halving at ~8 % per halving is about 4 %, most of the 5.67 %. The truth frames were
+re-queued with the station study's own groove-edge ball (`move2.GROOVE_BALL`, same centre, r and h as tools/fe's
+pass C of 051d2348) so the two meshes match at that corner (Decision 3). The far field and both refined spots agree.
+
+## Convergence check at the spots: queued
+`move2.conv_case`: the station model (both plates, supports, tie, mesh) loaded by sample 83's and sample 107's two
+pins as linear flat 3 mm patches, the two spot balls at h 0.5 and at h 0.25; `python docs/fe/fe_move/move2.py conv`
+writes the peak u per spot ball at both densities and the pointwise max |du| (fine solve interpolated onto the coarse
+solve's plate surface nodes) to `move2.json` `convergence`.
+
+## Export (done, kept out of git, see Decision 2)
+`python -m tools.fe export-all` with the manifest on 051d2348 / `moving_midplate_v4`: `2 exported, 88 skipped`.
+- Self-check 1: decoded vs all 387 station tensors `0.003339` (comp) / `0.003378` (vm) MPa/N <= 2 eps `0.008518`: pass.
+- Self-check 2: decoded at MID-BR's reference pins `117.295` vs `116.957 MPa` (+0.289 %, limit 2 %): pass.
+- Mirrored plate shares the same `mv_05d340289e8b.*` names (both field JSONs list the same files).
+- Axis: `n_rows 124,528`, `n_rows_lite 31,374`, `max_windows 14` (viewer bound `FE_MV_WMAX = 16`), `50,950` vertices,
+  `12,718` lite.
+- Sizes (`measured`): coarse `41.58 MB`, **fine `63.76 MB`**, row `0.20 MB`; total `105.54 MB`. Lite prefix: coarse
+  `8 * 2 * 51 * 12718 = 10.38 MB`, fine `8 * 2 * 32 * 31374 = 16.06 MB`, row `0.05 MB`: `26.49 MB` = **25.1 %** of full.
+- The fine file is over the 50 MB per-file rule. main's current v3 fine file (`mv_fdfa5049da59.fine.rgba16f`, FE-EXPORT)
+  is already `55.35 MB`. Smaller chunks do not fix it (`measured` on the v4 stations: w_chunk 24 -> 57.31 MB with
+  max_windows 17, w_chunk 16 -> 55.92 MB with 26 windows, both over the viewer's 16).
+- The second export-all run was not repeated after moving the files out (repeat it when they go back in).
+
+## Decisions
+1. **Refine 0be9d's mesh (FE-EXPORT's current field), not a1c13's, and run the truth frames on the station model's
+   own supports** (both final-CAD plates, front screws tied, front rings held in y, rear holes held). Alternatives:
+   refine a1c13 (no longer the twin's field: the work would not reach the twin); keep FE-MOVE's plate-alone truth model
+   (would compare two different support models, so far-field differences would not be mesh error). Why: the check
+   must judge the field the twin shows.
+2. **The re-exported field is not committed yet.** Its fine texture is 63.76 MB, over DESIGN_LOCK's 50 MB file rule
+   (main's v3 is already 55.35 MB). The files are in `scratch/move2/export_051d/` (same relative paths), the manifest
+   and test edits in `scratch/move2/reexport_tests_manifest.patch`; `data/fe_fields` and `tests/` are back at main's
+   state, so the branch stays consistent. Alternatives: commit it (permanent 64 MB blob in history against a stated
+   rule); change the encoder's chunking (measured above: no size under 50 MB within the viewer's 16 windows). Splitting
+   the fine texture into two files (exporter, backend loader and `fe_stress.js`) is the real fix and is outside this task.
+3. **Truth mesh copies the station mesh's groove-edge ball.** The 5 % peak compares the two fields at the groove edge,
+   a singular corner (FE-EXPORT: not converged). Comparing an h 0.105 field with an h 0.15 truth there measures the
+   mesh, not the load model. Same limits, same metrics, same far field; only the truth mesh changed. Alternative: keep
+   h 0.15 (frame 38 then fails by a mesh artefact).
+4. **Station solve ran at 4.9 GB peak working set** (`measured`, 183k nodes, PARDISO in core) against the ~3 GB guide,
+   as FE-EXPORT's 4.1 GB run; commit charge fell to 0.4 GB free once during assembly and the Winder runner's heartbeat
+   lapsed (one Winder request failed and was re-sent). PARDISO out-of-core is marked unstable in pypardiso's own source.
+   Next time: run it when the PC is quieter, or assemble in chunks.
+5. **Pinned test values follow the re-solve** (in the patch, not applied): `tests/test_fe_export.py` fe_key 051d2348 /
+   `moving_midplate_v4`; `tests/test_fe_move.py` governing peak 116.96 MPa, twin_u 0.257; `tests/test_fe_dmesh.py` the
+   new display mesh (50,950 / 101,952 full, 12,718 / 25,488 lite) and study key. Every check stays; only the identity of
+   the study they read changes, which the acceptance's "re-solve, re-export" implies.
+
+## Next steps
+Solves queued on Winder at 00:03 as tools/fe background jobs (a detached process each; `fe.solve(case)` on the same
+case returns "running" while one is alive, then the cached result: never relaunch):
+- truth frames (`move2.truth_case`, `femove2_ss3_*`): 38 `759d4a49defdd18c`, 83 `5f233d35b5c3e45e`, 107 `68038fd46aa29003`
+- convergence (`move2.conv_case`): 83 h0.5 `863fa7575701d3ec`, 83 h0.25 `252ae001657c1126`, 107 h0.5 `64144b3f29f8e10b`,
+  107 h0.25 `ba3832bf3aafe1ec`
+- Status: `cat C:/PX2work/fe_cache/<key>/progress.json`. A first truth frame took 883 s and 9 GB on Winder.
+Then:
+1. Put the export back: copy `scratch/move2/export_051d/data/...` over `data/...` and `git apply
+   scratch/move2/reexport_tests_manifest.patch` (or edit the manifest as in the patch and run `python -m tools.fe
+   export-all`: cached stations, about 1 min). Run export-all a second time: it must write nothing.
+2. `python docs/fe/fe_move/move2.py check` (reads the three truth frames by key, the field from data/fe_fields) and
+   `python docs/fe/fe_move/move2.py conv`; fill the two tables above.
+3. Pass: remove `accuracy` from `data/fe_fields/manifest.d/FE-MOVE.json`, keeping FE-EXPORT's not-converged groove-edge
+   wording only if the coordinator wants it elsewhere. Fail: update the note's numbers and stop with needs_human.
+4. The 50 MB question (Decision 2) has to be settled before the field is committed: split the fine file, or Gabriel's
+   OK for one file over 50 MB.
