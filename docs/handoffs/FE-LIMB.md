@@ -153,3 +153,16 @@ Within 10 % of a limit: only latched (u 0.992), exactly the number the design wa
    would be auto-picked ahead of the latched one.
 6. **Root and grip masked**, the clamp-section nominal strain quoted: it is the sizing quantity of `limb_strain` and
    DESIGN_LOCK 2; the clamp-edge contact peak needs a clamp model (idea below), not a beam.
+7. **Merge failure 12-09 (two browser tests): load, not the limb fields; nothing changed in the fields or tests.**
+   Measured on this branch after merging main (ed23d877), one run each, back to back, same PC state:
+   - `test_fe_tex` self-test page, limb fields present: 279.3 s, `pass` true, no false key, 8c `sample_step_ratio`
+     1.097 (limit 1.15), `fe_live.fallback_ok` true. Limb folders moved aside: 252.5 s, ratio 1.099, all true.
+     Coordinator's main-only run under load: about 360 s, ratio 1.095. All well inside the 600 s wait.
+   - The limb fields are drawn on the twin vertices (`display_mesh` false, 966 vertices, about 1.9 kB per file,
+     336 kB for all four limbs), so they add no display mesh to the FE-on/off ratio.
+   - `/api/fe_fields/scale` (`compute_fe_scales`, warm timeline): 182-230 ms for 49 fields, of which the 20 limb
+     fields take 23 ms. They do not threaten the page's 2 s fallback wait.
+   - The failing local run (656 s page) had a cold twin cache (553 s fixture setup) with my own timeline warm-up
+     running alongside; `test_perf` passed in that same run (619 s, every assertion).
+   Alternative (dropping the latched_E40 fields to save about 5 s of page time) rejected: it removes data for
+   noise-sized gains.
