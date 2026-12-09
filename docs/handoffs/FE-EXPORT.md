@@ -15,11 +15,11 @@ study states); vertex-to-FE distances, areas and shifts are `measured` from the 
 |---|---|---|---|
 | FE-BOW | Tensioner, LimbClamp x4 | re-map; Tensioner `peak_to_nearest_vertex`; clamp + cam-group shift (`translate_B`) | 0.446 / 0.105 |
 | FE-CAM | LeftCam x2 | cam-group shift (`translate_B`) | 0.855 |
-| FE-KNOB | CableKnob x2, EccentricBush x2 | knob shift (`translate_B`); bush display mesh | 0.013 / 0.017 |
-| FE-RISER | risers, retainers, holders | display mesh on retainers/holders | 0.093 |
-| FE-TRIG | TriggerLeft/Right, Sear, NutV2, ReleaseBlock | display mesh on TriggerLeft, ReleaseBlock | 0.777 |
+| FE-KNOB | CableKnob x2, EccentricBush x2 | knob shift (`translate_B`); bush re-map (display mesh off, Decision 12) | 0.013 / 0.017 |
+| FE-RISER | risers, retainers, holders | re-map (display mesh off, Decision 12) | 0.093 |
+| FE-TRIG | TriggerLeft/Right, Sear, NutV2, ReleaseBlock | re-map (display mesh off, Decision 12) | 0.777 |
 | FE-HANDLE | MidPlate2 x2, ArmSpacer | re-map | 0.126 |
-| FE-COCK | OutPlateV2 x2, PlateSliderV3 x2 (new), PlateArm x2, PlateMidarmV2 x2 | carriage registered; `fe_node` on both midarms | 0.712 |
+| FE-COCK | OutPlateV2 x2, PlateSliderV3 x2 (new), PlateArm x2, PlateMidarmV2 x2 | carriage registered (twin vertices, Decision 12); `fe_node` on both midarms | 0.712 |
 | FE-MOVE | MidPlateV2 x2 | re-solved on the final CAD (`0be9d9e03202f3f8`), stations `moving_midplate_v3`, `fe_node` peak | 0.161 |
 | FE-LIMB | 25mm Limb x4 | re-map (beam field) | pose 0.647 |
 
@@ -190,13 +190,46 @@ Totals: 44 of 230 twin parts carry a field; limb beam fields list `pose_offset_m
     geometric check and can come back when the FE-on sample step gets cheaper (an idea, not this task). Alternative:
     raise the 1.15 limit: not mine (rule 6).
 13. **FE-CAM's stored geometry check re-run on the final GLB** (`docs/fe/cam/cam_geom.py::check_geometry_and_mirror`,
-    `geometry_and_mirror` in `docs/fe/cam/results.json`): its test pins the GLB hash it checked; the cam group moved
-    rigidly (Decision 4), the mirror relation still holds within FE-CAM's own limits. `tests/test_fe_cam.py` reads
-    the part name from the mirror entry, which now carries `translate_B`.
+    `geometry_and_mirror` in `docs/fe/cam/results.json`): its test pins the GLB hash it checked. Both cams moved about
+    0.05 mm in -y (Decision 4: left -0.049784, right -0.050211 mm), so the raw final GLB is 0.10 mm off mirror
+    symmetry about y = 0 (FE-CAM limit 0.01 mm, `measured`). The mirror relation is a property of the shapes, so the
+    check now takes each side's recorded `translate_B` off first: bbox error 0.0 mm, median vertex distance 5e-6 mm
+    (limit 1e-3), `mirror_relation_verified` true; the shifts are written in the block. `tests/test_fe_cam.py` reads the
+    part name from the mirror entry (now a dict with `translate_B`) and compares the mirrored `not_converged` y with each
+    field's recorded shift taken off (tolerance 0.01 mm unchanged). Alternative: drop the 0.1 mm into the tolerance: no
+    (rule 6). The 0.1 mm asymmetry is the CAD's (CAD-A3), not the FE's: an idea for a CAD check, not this task.
 
 ## Checks run
 - `python -m tools.fe export-all` on `px2_2026-12-07_final`: 90 fields, then `0 exported, 90 skipped`.
 - Every field: >= 20 coinciding points within 5 %, governing peak within one element and 5 % (or a written mismatch flag); `tools/fe/test_fe.py::test_fe_field_demo_export` passes on all 90.
 - MidPlateV2: twin governing peak 115.26 MPa = FE 115.26 (`fe_node`, nearest vertex 0.05 mm, element 0.12 mm); moving self-check 2: station reference 116.31 vs 115.26 MPa (+0.91 %).
 - Targeted: `tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_export.py` all pass.
-- Package tests (fe_dmesh, fe_move, fe_bow, fe_cock, fe_cam, fe_knob, fe_riser, fe_trig, fe_handle, fe_limb, fe_live, test_va_look, test_fe_tex non-browser): see the run2_result (slow run, started 14:50).
+- Continuation 1 (12-09 15:15-16:40), one file at a time: test_line_endings, tools/fe/test_fe.py, test_fe_export,
+  fe_move, fe_bow, fe_cock, fe_knob, fe_riser, fe_trig, fe_handle, fe_limb, fe_live, test_va_look pass; fe_dmesh (2) and
+  fe_cam (2) failed and are fixed (Decisions 11, 13); after Decisions 12-13: `tests/test_line_endings.py
+  tools/fe/test_fe.py tests/test_fe_export.py tests/test_fe_riser.py tests/test_fe_trig.py tests/test_fe_knob.py
+  tests/test_fe_cock.py tests/test_fe_cam.py tests/test_fe_bow.py` **199 passed**.
+- FE-TEX browser self-test (`px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest`), three runs: run 1
+  (13 extra dmesh) `sample_step_ratio 1.509` and the lite peak probe failed; run 2 (Decision 12) ratio **1.088**; run 3
+  (Decision 11 in `fe_check.js`) ratio **1.074**, `vertex_probe_ok` and `dmesh_ok` true (full peak vertex 0.0006 mm,
+  u 0.2534 vs 0.2533). Runs 2-3 still fail on **`fe_live.fallback_ok`** only (see Next steps).
+
+## Next steps
+
+Everything above is committed. One failure is left: the FE-TEX browser self-test's `fe_live.fallback_ok`
+(`fallback_scale_calls 0`). In it, `fe_check.js` (about line 875) gives the simulated old-server
+`/api/fe_fields/scale` answer 100 x 20 ms = 2 s to arrive. The endpoint's old-path median was 1446 ms in run 1 (passed)
+and 1841 / 1560 ms in runs 2-3 (failed). Cause (`measured`, `scratch/time_scale.py`, cProfile on
+`compute_fe_scales` for p2_pick at 300 gr with the memo cleared): 1.14-2.05 s per call, of which
+`px2_twin/twin/fe_moving.py::live_u_peaks` takes **0.95 s**. FE-MOVE measured 0.24 s for the same function on main's
+moving field. This branch's moving field is the final-CAD MidPlateV2 (`moving_midplate_v3`, Decision 2, dmesh full
+44,650 vertices per side). What is left:
+1. Find why `live_u_peaks` is about 4x slower on the v3 field: count pins per sample, fine-window rows (`j0_s`) and
+   `n_vertices` against main's field. Then make it faster without changing a value. Options: vectorise the per-pin
+   fine-window loop, or evaluate the peak on the corner (lite) prefix plus the fine-window vertices only, if that
+   gives the same peak (check with `tests/test_fe_move.py`).
+   Do not raise the 2 s wait: FE-MOVE already refused that (rule 6).
+2. Re-run `python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py -k browser` alone (about 10 min, output to a file).
+   It must show `pass: true` with `sample_step_ratio <= 1.15`.
+3. `tests/test_fe_dmesh.py tests/test_fe_move.py tests/test_fe_live.py` were running at hand-over (result in the
+   run2_result).
