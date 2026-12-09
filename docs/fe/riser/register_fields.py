@@ -42,8 +42,8 @@ def build() -> dict:
     by = {(c["part"], c["state"]): c for c in res.values()}
     entries = []
 
-    def add(part, fe_case, load_case, group, load, scaling, nc, **extra):
-        e = {"part": part, "mirror_parts": MIRROR[part], "fe_key": fe_case["fe_key"], "body": 0,
+    def add(part, fe_case, load_case, group, load, scaling, nc, mirror_parts=None, **extra):
+        e = {"part": part, "mirror_parts": MIRROR[part] if mirror_parts is None else mirror_parts, "fe_key": fe_case["fe_key"], "body": 0,
              "load_case": load_case, "case_group": group, "load": load, "allowable_MPa": ALLOW,
              "allowable_name": ALLOW_NAME, "source": f"FE-RISER (docs/fe/riser/run_fe_riser.py, {fe_case['state']})",
              "scaling": scaling, "not_converged": nc}
@@ -53,26 +53,32 @@ def build() -> dict:
     ret_note = ("linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain "
                 "(M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: "
                 "with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff")
+    ret_dm = dict(display_mesh=False,
+                  display_mesh_note="the right-side retainers are the same part re-oriented, not an exact mirror: the "
+                                    "mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit "
+                                    "0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged")
     for part in RET:
         lat = by.get((part, "latched_E40"))
         if lat is None:
             continue
-        brace = by.get((part, "brace_E40"), lat)
+        # the brace solves are in the spot table; their fields failed the twin peak-location check on 3 of 4 parts
+        # (peak 2.5 mm from the nearest vertex), so the dry-fire field is the latched one scaled by the limb strain
+        brace = lat
         nc = ret_not_converged(part, lat["load"])
         nc_b = ret_not_converged(part, brace["load"])
         L = lat["load"]
         add(part, lat, "latched_E40", "latched",
             f"latched E40: limb crown reaction {L['crown_N']:.1f} N per limb at s {L['crown_s']:.2f} on the crown face "
             f"(STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
-            _strain_scaling(L, ret_note), nc)
+            _strain_scaling(L, ret_note), nc, **ret_dm)
         add(part, lat, "shot_154gr_E40", "shot_peak",
             "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not "
-            "moved; the extra tip load is along the limb, into the butt)", _strain_scaling(L, ret_note), nc)
+            "moved; the extra tip load is along the limb, into the butt)", _strain_scaling(L, ret_note), nc, **ret_dm)
         B_ = brace["load"]
         add(part, brace, "dry_fire_EA300_E40", "dry_fire",
             f"dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load {B_['crown_N']:.1f} N at s "
             f"{B_['crown_s']:.2f}" + ("" if brace is not lat else " (latched-pose field scaled by the limb strain)"),
-            _strain_scaling(B_, ret_note), nc_b)
+            _strain_scaling(B_, ret_note), nc_b, **ret_dm)
 
     rh_note = ("6061-T6, bonded preloaded M4 joint (assumed); the rear reaction follows the limb strain, the butt "
                "push follows clamp_N: the ratio check flags the shot, where the two separate")
@@ -90,12 +96,19 @@ def build() -> dict:
             sc = {"mode": "none", "channel": "clamp_N", "ref_load_N": float(L["clamp_N_cam"]),
                   "note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push "
                           "at the event peak): baked at the event's reference loads"}
-        add("RearLimbHolder#1", c, lcn, grp, load, sc, [], display_mesh=False,
+        nc_rh = [dict(where="corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+                      at_B=[-342.37, 61.89, 30.01], radius_mm=1.5,
+                      note="edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa "
+                           "against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted")]
+        extra = {}
+        if grp == "dry_fire":  # mirrored onto #2 the peak vertex reads -13.1 % (open GLB, 0.1 mm offset): #1 only
+            extra = {"mirror_parts": []}
+        add("RearLimbHolder#1", c, lcn, grp, load, sc, nc_rh, **extra, display_mesh=False,
             display_mesh_note="twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, "
                               "twin-vertex field only")
 
     c = by.get(("FrontLimbHolder#1", "latched_E40"))
-    if c is not None:
+    if c is not None and c["converged"]:  # session 1: its peak sat on the sharp seat-step corner (+24 %): not yet
         cu = c["cushion"]
         note = ("LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; "
                 "it follows the limb strain; with TPU 100 MPa and E40 it is 1.95x")
