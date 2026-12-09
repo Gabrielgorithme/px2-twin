@@ -69,7 +69,7 @@ peak (text + `data-u`) and the badge (class + text) each change as one detached-
 sample step costs at most 3 records. Measured with the same weighting as `perf.js`: per step 4, 3, 2, 3, 3, 0, 4, 3,
 3, 2 = **2.7** (was 36 / 10 = 3.6). `data-u` stays exact (0.068 shown = live u 0.068); `fe_check.js` still reads it.
 
-## Three runs in a row (1 of 3 after the contour fix)
+## Three runs in a row (3 of 3 after the contour fix: passed)
 
 12-09, other load on the PC: 3 other run2 workers, CPU 99-100 % (my two trial browsers during runs 1-2).
 - Runs 1 and 2: the first page boot exceeded the harness's 180 s wait (`vaReady`). This is harness time, not a gate:
@@ -78,7 +78,15 @@ sample step costs at most 3 records. Measured with the same weighting as `perf.j
   phone pass failed: `phone_375 fe_stress: contour_legend_mutations_per_step=3.6 > 3`. This is the first phone pass
   on merged main (before the merge, 12-07, it passed). Fixed in the evening (section above).
 - Evening run 1 after the contour fix (21:47 → ~22:05, other run2 workers' browsers on the PC, CPU 94-97 % sampled
-  around it): **all 5 `test_perf.py` tests passed, desktop and phone.** Runs 2 and 3: Next steps 1.
+  around it): **all 5 `test_perf.py` tests passed, desktop and phone.**
+- Evening run 2 (22:23:25 → 22:36:27, 13.0 min): **5 passed**, exit 0. Busy at the same time: another worker's
+  GPU-3 browser test (`test_zz_gpu3_only_tmp.py`, then `test_zz_gpu3_timing_tmp.py`), a merge-suite shard
+  (`shot_dynamics`, `string_opt`, `test_twin_ring`) and two of its uvicorn servers; CPU 35 % sampled at the start,
+  50 % at the end.
+- Evening run 3 (22:36:32 → 22:46:54, 10.4 min, started right after run 2): **5 passed**, exit 0. Busy at the same
+  time: GPU-3's timing browser test and another worktree's `test_va_look.py` + `test_fe_tex.py` + `test_perf.py`
+  pytest.
+- Three in a row after the last code change (runs 1-3 of the evening): passed.
 
 ## The PC's real numbers (`checks/perf_real.py`, visible Edge, RTX 3060 Laptop, D3D11)
 
@@ -165,14 +173,11 @@ absent without the flag). The default view is unchanged: the contour fix writes 
 8. **PERF-4 worth queueing: yes** (`draw.render` 11-13 ms > the 8 ms bar set before measuring, E 1.9 ms). Not
    queued by me: the queue is the coordinator's (run2/ is read-only).
 
-## Next steps (for the next session)
-Done this session (12-09 evening): phone contour fixed (2.7 per step, measured), real numbers re-measured under partial
-load (table above), PERF-4 settled (yes). Gate run 1 after the fix passed (see "Three runs in a row").
-1. Runs 2 and 3 in a row: `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest px2_twin/web/3d/test_perf.py -q`
-   (~15-20 min each under load), with another worker busy; record the worker and the result under "Three runs in a
-   row", then end `ready`.
-2. Optional, only if the PC is idle (CPU < 30 % at start *and* end in the JSON): re-run
+## Next steps (for a later session, optional)
+All acceptance lines are met (three gate runs in a row passed 12-09 evening). Left, optional:
+1. Only if the PC is idle (CPU < 30 % at start *and* end in the JSON): re-run
    `python px2_twin/web/3d/checks/perf_real.py` and add the rows; the PERF-4 answer does not depend on it.
-3. Break trials are reproducible: start a server, then `python px2_twin/web/3d/checks/break_trials.py <url> combined`,
+2. Break trials are reproducible: start a server, then `python px2_twin/web/3d/checks/break_trials.py <url> combined`,
    then `python px2_twin/web/3d/checks/replay_gate.py` (needs the clean desktop JSON in `scratch/desk_merged.json`,
    taken from a `-s` gate run).
+3. The phone numbers: Gabriel's tap (section "The phone").
