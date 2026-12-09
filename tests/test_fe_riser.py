@@ -13,6 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 RISER = REPO / "docs" / "fe" / "riser"
 FIELDS = REPO / "data" / "fe_fields"
 MANIFEST_D = FIELDS / "manifest.d" / "FE-RISER.json"
+MANIFEST_D2 = FIELDS / "manifest.d" / "FE-RISER2.json"
 
 
 def _j(p: Path) -> dict:
@@ -242,20 +243,46 @@ def test_riser_slot_end_submodel_driven_by_the_global_dry_fire():
     assert "344.7" in (REPO / "docs" / "handoffs" / "FE-RISER.md").read_text(encoding="utf-8")
 
 
+def _riser_entries() -> list[dict]:
+    """FE-RISER.json plus FE-RISER2.json (FE-RISER2's dry-fire riser fields and any solved RiserRight field)."""
+    ents = list(_j(MANIFEST_D)["entries"])
+    if MANIFEST_D2.is_file():
+        ents += _j(MANIFEST_D2)["entries"]
+    return ents
+
+
 def test_riser_right_is_the_tagged_mirror():
-    """Gabriel 12-09: RiserRight's fields are the RiserLeft solves mirrored across y = -0.05 (y_right = -y_left - 0.10),
-    tagged approximate; only the converged, registered RiserLeft states, never the held-back global dry fire."""
+    """Gabriel 12-09: RiserRight's fields are the RiserLeft solves mirrored across y = -0.05 (y_right = -y_left - 0.10);
+    only the converged, registered RiserLeft states, never the held-back global dry fire. Tagged approximate until
+    FE-RISER2 solved RiserRight (acceptance: "'approximate' tag dropped or replaced by the solved fields"): when every
+    solved state agrees with the mirror within 5 % (right_vs_mirror.json) the tag is gone and the check is recorded;
+    otherwise a solved state uses its own solve."""
     import sys
     sys.path.insert(0, str(REPO))
     from docs.fe.riser.run_fe_riser import HELD_BACK_KEYS, RIGHT_DY
-    ents = _j(MANIFEST_D)["entries"]
+    ents = _riser_entries()
     left = {e["load_case"]: e for e in ents if e["part"] == "RiserLeft#1"}
     right = {e["load_case"]: e for e in ents if e["part"] == "RiserRight#1"}
     assert right and set(right) == set(left)
+    chk_p = RISER / "right_vs_mirror.json"
+    chk = _j(chk_p)["states"] if chk_p.is_file() else {}
+    mirror_ok = {"latched_E40", "shot_154gr_E40"} <= set(chk) and all(v["agrees"] for v in chk.values())
+    for v in chk.values():
+        if v["agrees"]:
+            assert abs(v["fe_peak_diff_pct"]) <= 5.0 and abs(v["twin_peak_diff_pct"]) <= 5.0
+            assert v["max_diff_pct_of_peak"] <= 5.0 and v["n_vertices_compared"] >= 20
+            assert v["right_converged"] is True and abs(v["right_change_pct"]) <= 5.0
     for lc, e in right.items():
-        assert e["fe_key"] == left[lc]["fe_key"] and e["fe_key"] not in HELD_BACK_KEYS
+        assert e["fe_key"] not in HELD_BACK_KEYS
+        if e["fe_key"] != left[lc]["fe_key"]:   # its own solve (the mirror did not hold)
+            assert not mirror_ok and "accuracy" not in e and not e.get("mirror_y")
+            assert e["fe_key"] == chk[lc]["right_fe_key"]
+            continue
         assert e["mirror_y"] is True and abs(e["mirror_y0"] + RIGHT_DY / 2) < 1e-9
-        assert e["accuracy"]["level"] == "approximate" and "Gabriel 12-09" in e["accuracy"]["note"]
+        if mirror_ok:
+            assert "accuracy" not in e and "right_vs_mirror.json" in e["mirror_check"]["note"]
+        else:
+            assert e["accuracy"]["level"] == "approximate" and "Gabriel 12-09" in e["accuracy"]["note"]
         from tools.fe.twin import _safe
         meta = _j(FIELDS / _safe("RiserRight#1") / f"{lc}.json")
         assert meta["mirror_y0"] == e["mirror_y0"]
@@ -267,9 +294,43 @@ def test_riser_right_is_the_tagged_mirror():
 def test_riser_bodies_7075_other_parts_6061():
     """FE-RISER-MAT (Gabriel 12-09: "In this case I'll make it 7075"): every RiserLeft/RiserRight field is quoted at
     7075-T6 Sy 503 MPa; the retainers, limb holders and RiserClamp stay 6061-T6 Sy 276 MPa."""
-    ents = _j(MANIFEST_D)["entries"]
+    ents = _riser_entries()
     riser = [e for e in ents if e["part"] in ("RiserLeft#1", "RiserRight#1")]
     assert len(riser) >= 4 and {e["part"] for e in riser} == {"RiserLeft#1", "RiserRight#1"}
     for e in ents:
         want = (503.0, "7075-T6") if e in riser else (276.0, "6061-T6")
         assert e["allowable_MPa"] == want[0] and e["allowable_name"].startswith(want[1]), (e["part"], e["load_case"])
+
+
+def test_fe_riser2_dry_fire_riser_and_fields():
+    """FE-RISER2: the whole-riser dry-fire solve on Winder replaces the held-back 606b230d42945f75 record; if it passed
+    the two-density check its RiserLeft (and mirrored RiserRight) dry-fire fields are registered in FE-RISER2.json at
+    7075-T6 Sy 503 MPa, each passing the twin check; FE-RISER2.json never repeats an FE-RISER.json entry."""
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.run_fe_riser import GLOBAL_DRY_KEY
+    from tools.fe.twin import _safe
+    cases = _cases()
+    g = cases["riser_RiserLeftAsm_dry_fire_EA300_E40"]
+    assert g["fe_key"] != GLOBAL_DRY_KEY and g["replaces"]["fe_key"] == GLOBAL_DRY_KEY
+    assert g["eq_ok"] and abs(g["eq_err_pct"]) < 1.0 and g["allowable_MPa"] == 503.0
+    if not MANIFEST_D2.is_file():
+        assert not g["converged"]
+        return
+    old = {(e["part"], e["load_case"]) for e in _j(MANIFEST_D)["entries"]}
+    new = _j(MANIFEST_D2)["entries"]
+    assert new and not old & {(e["part"], e["load_case"]) for e in new}
+    keys = {c["fe_key"]: c for c in cases.values()}
+    for e in new:
+        c = keys[e["fe_key"]]
+        assert c["converged"] is True and abs(c["change_pct"]) <= 5.0 and 0.0 < c["u"] < 1.0
+        assert e["allowable_MPa"] == 503.0 and e["part"] in ("RiserLeft#1", "RiserRight#1")
+        meta = _j(FIELDS / _safe(e["part"]) / f"{e['load_case']}.json")
+        assert meta["fe_key"] == e["fe_key"] and meta["allowable_MPa"] == 503.0
+        assert meta["check"]["peak_within_one_element"] and meta["check"]["peak_value_within_5pct"]
+
+
+def test_fe_riser2_handoff():
+    raw = (REPO / "docs" / "handoffs" / "FE-RISER2.md").read_bytes()
+    assert b"
+" not in raw and "## Decisions" in raw.decode("utf-8")
