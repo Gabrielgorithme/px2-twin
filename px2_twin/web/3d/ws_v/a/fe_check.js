@@ -662,6 +662,11 @@ async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uplo
   // seconds spent in each sub-section (diagnostic only)
   out.t_s = {};
   const tm = (k) => { out.t_s[k] = +((performance.now() - t0) / 1000).toFixed(1); };
+  // the picture options are off by default (look lock 12-09): the defaults first, then the fade turned on for 10a-10c
+  const fadeKeep = fe.fadeHeld, edgeKeep = fe.edgeAA, legKeep = fe.legendTrue;
+  out.defaults_off = { fade: fadeKeep, edge: edgeKeep, legend_true: legKeep };
+  fe.setEdgeAA(true); // on the check page the uniform stays 0 even with the option on
+  fe.setFadeHeld(true);
   fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
   // 10a. Held faces in the ramp probe: flag 2 faded (fade on), plain (fade off), flag 1 + 2 the not-converged dark grey; three u values
   const at = (r, u) => { const j = Math.round(((u + 0.1) / 1.4) * r.W - 0.5); return [r.px[4 * j], r.px[4 * j + 1], r.px[4 * j + 2]]; };
@@ -796,11 +801,14 @@ async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uplo
     if (keep.sel) V.select(keep.sel);
     V.draw();
   }
+  fe.setFadeHeld(fadeKeep); fe.setEdgeAA(edgeKeep); fe.setLegendTrue(legKeep);
+  fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
   tm("restored");
   const lt = out.legend_true;
   out.legend_true_ok = ["engineering", "realistic"].every((k) => lt[k] && lt[k].on_diff_255 <= 2 && lt[k].hash_off_before === lt[k].hash_off_after);
   out.sweep_on_ok = !!out.sweep_on && ["bufferData", "bufferSubData", "texImage2D", "texSubImage2D", "texStorage2D", "compileShader"].every((k) => out.sweep_on[k] <= (uploadsOff?.[k] ?? 0));
-  out.pass = out.held_probe_ok && out.mid_held_ok && out.legacy_no_flag2 && out.legend_line && out.panel_names && out.legend_line_gone_when_off && out.peak_ok &&
+  out.defaults_off_ok = !out.defaults_off.fade && !out.defaults_off.edge && !out.defaults_off.legend_true;
+  out.pass = out.defaults_off_ok && out.held_probe_ok && out.mid_held_ok && out.legacy_no_flag2 && out.legend_line && out.panel_names && out.legend_line_gone_when_off && out.peak_ok &&
     out.edge_aa_ok && out.legend_true_ok && out.sweep_on_ok;
   return out;
 }

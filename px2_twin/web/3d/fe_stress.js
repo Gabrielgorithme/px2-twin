@@ -136,7 +136,7 @@ export function makeLut() {
 }
 
 export const feUniforms = () => ({ uFeScale: { value: 1 }, uFeLut: { value: makeLut() }, uFeBands: { value: 0 }, uFeOver: { value: new THREE.Color(FE_OVER_LIMIT) }, uFeNc: { value: new THREE.Color(NOT_CONVERGED_COLOUR) },
-  uFeHeldDim: { value: 0 }, uFeEdgeAA: { value: feCheckPage() ? 0 : 1 }, uFeEdgeLine: { value: 0 }, uFeTrue: { value: 0 }, uFeBasis: { value: null }, uFeK: { value: 0 }, uFeTexW: { value: 1 }, uFeW: { value: new Float32Array(FE_KMAX) }, uFeInvAllow: { value: 0 },
+  uFeHeldDim: { value: 0 }, uFeEdgeAA: { value: 0 }, uFeEdgeLine: { value: 0 }, uFeTrue: { value: 0 }, uFeBasis: { value: null }, uFeK: { value: 0 }, uFeTexW: { value: 1 }, uFeW: { value: new Float32Array(FE_KMAX) }, uFeInvAllow: { value: 0 },
   // mode 3 (GPU-MOVE): moving loads; textures and dimensions from bindMoving, pins from setPins
   uFeMvC: { value: null }, uFeMvF: { value: null }, uFeMvDim: { value: [1, 1, 2, 2] }, uFeMvRatio: { value: 1 }, uFeMvLast: { value: 0 },
   uFeMvPins: { value: 0 }, uFeMvPin: { value: new Float32Array(2 * FE_MV_PINS) } });
@@ -356,7 +356,10 @@ export class FEStressView {
     this.scaleMode = "live"; // "live" | "baked"
     this._state = {}; // node -> state shown now
     this.lastPaintMs = 0;
-    this.fadeHeld = true; // GPU-3: "Fade support artefacts" (ws_v/a/va_look.js sets it from the remembered choice)
+    // GPU-3 picture options, all off by default (Gabriel 12-09: the twin's look is locked at tag twin-look-2026-12-09,
+    // any visual change is an option); ws_v/a/va_look.js sets them from the remembered choices.
+    this.fadeHeld = false; // "Fade support artefacts"
+    this.edgeAA = false; // "Smooth band edges" (never on a *check=1 page: the exact-pixel checks draw hard edges)
     this.legendTrue = false; // GPU-3: "Legend-true colours" (off by default: a look choice for Gabriel)
   }
 
@@ -427,6 +430,12 @@ export class FEStressView {
   }
 
   // GPU-3 toggles: set on every FE material made so far (no upload, no new program); later ones read them in paint().
+  setEdgeAA(on) {
+    this.edgeAA = !!on;
+    const v = this.edgeAA && !feCheckPage() ? 1 : 0;
+    for (const m of this.mats.values()) m.userData.fe.uFeEdgeAA.value = v;
+  }
+
   setFadeHeld(on) {
     this.fadeHeld = !!on;
     for (const m of this.mats.values()) m.userData.fe.uFeHeldDim.value = this.fadeHeld ? FE_HELD_DIM : 0;
@@ -913,6 +922,7 @@ export class FEStressView {
       U.uFeBands.value = bands;
       U.uFeScale.value = scale;
       U.uFeHeldDim.value = this.fadeHeld ? FE_HELD_DIM : 0;
+      U.uFeEdgeAA.value = this.edgeAA && !feCheckPage() ? 1 : 0;
       U.uFeTrue.value = this.legendTrue ? 1 : 0;
       if (pins) {
         bindMoving(U, mv);
