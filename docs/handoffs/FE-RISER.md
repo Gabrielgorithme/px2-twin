@@ -21,8 +21,12 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
 - **The CAD has two retainers in one place:** `TopCylLimbRetainer-2` sits exactly where `BottomCylLimbRetainer-1` is
   (lower left limb), 3161 mm³ of overlap (CAD-09 interference export). Only one can be built; both are solved and both
   fields are in the twin. No CAD change here (Gabriel 12-08: no resize, report only).
-- **Not done yet (session 2):** RiserLeft / RiserRight plates, RiserClamp, and the FrontLimbHolder result (its solve was
-  running at hand-over). See `## Next steps`.
+- **The FrontLimbHolder needs a look in session 2.** Its two 3 mm arms carry the TPU cushions as cantilevers; a hand
+  check gives about 170 MPa at the arm root with the nominal cushion (TPU 50 MPa, 399 N) and above yield with a stiff
+  one (TPU 100, E40: 777 N, ~330 MPa). The FE peak (236 MPa) sat on a sharp seat-step corner and did not converge
+  (+24 %), so no number is quoted and no field is registered yet.
+- **Not done yet (session 2):** RiserLeft / RiserRight plates, RiserClamp, the FrontLimbHolder arm roots. See
+  `## Next steps`.
 
 ## 1. Geometry
 
@@ -75,7 +79,9 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
 | Retainer post with TPU 50 / 100 | latched | 169 / 245 | linear scaling of the row above | 1.63 / 1.13 | rear stop TPU 100 E40: 254 MPa, margin 1.09 |
 | RearLimbHolder#1, slot corner at the butt lip | 154 gr shot E40 | 107.7 | −0.2 % | 2.56 | lower slot corner |
 | RearLimbHolder#1, same corner, top | dry fire EA 300 | **237.5** | +1.7 % | **1.16** | governing; M4 joint slips (see summary) |
-| RearLimbHolder#1 | latched E40 | 90.1 | −0.2 % (first run) | 3.06 | re-run with both corners locked pending (guard tripped on a re-mesh) |
+| RearLimbHolder#1, upper slot corner at the butt lip | latched E40 | 89.9 | −0.3 % | 3.07 | |
+| BottomCylLimbRetainer#1 | brace E40 | 31.9 | −0.1 % | 8.7 | |
+| FrontLimbHolder#1 | latched, TPU 50 | not quoted | +24.3 % | — | peak on the sharp seat-step corner (z 13.6); arm-root hand check ~170 MPa |
 
 No spot fails. Gabriel's 12-08 rule (no resize in Run 3) overrides the acceptance line's "smallest change": nothing
 is proposed.
@@ -88,6 +94,17 @@ is proposed.
 - End of the crown line load next to the root blend (load model, not geometry): 133 MPa at 0.66 mm from it on the GLB
   mesh, +9.9 %. On the brace case the top end of the line (z 60) reads 62 MPa; it is a contact-zone value of the
   uniform-traction model (STR-08 gives the real contact pressure, 224–284 MPa on the R1.0 blend).
+
+## Twin fields (`data/fe_fields/manifest.d/FE-RISER.json`, 12 entries, px2.fe_field v1.1, mesh set px2_2026-12-04)
+
+TopCylLimbRetainer#1 (+#3 mirrored), BottomCylLimbRetainer#1 (+#2), TopCylLimbRetainer#2, RearLimbHolder#1 (+#2):
+latched, shot_peak and dry_fire each. Twin-vertex fields only (`display_mesh: false`: the right retainers are the same
+part re-oriented, 0.12 mm off a true mirror against the 0.1 mm display-mesh limit; the RearLimbHolder GLB is open).
+Every exported field passes its peak checks (twin peak within one element and within 5 % of FE; tested). Two fields
+were held back rather than registered with a failing check: the retainers' brace-pose dry-fire fields (twin peak
+2.5 mm from the FE peak on 3 of 4 parts; the dry-fire entry uses the latched field scaled by the limb strain
+instead) and RearLimbHolder#2's mirrored dry-fire field (−13.1 % at the peak vertex; #1 only). `python -m tools.fe
+export-all` run twice: second run 0 exported, 40 skipped. FrontLimbHolder, Riser and RiserClamp: session 2.
 
 ## Decisions
 
@@ -108,16 +125,20 @@ is proposed.
    modelling or geometry singularities and are listed above. The box missed the blend's maximum by 0.7 mm on Top#1
    (118.2 vs 116.4 MPa, same fine mesh); the table quotes both, margins use the higher.
 6. **No change proposed** (DESIGN_LOCK §2, Gabriel 12-08 supersedes the acceptance line's "smallest change").
+7. **Fields that fail a twin check are left out, not registered as approximate** (DESIGN_LOCK §2: approximate fields
+   only by Gabriel's decision per field): retainer brace dry-fire fields replaced by the scaled latched field,
+   RearLimbHolder#2 dry fire left out.
 
 ## Next steps (session 2)
 
-Done: loads, STEP extraction + checks for all 9 parts, retainer solves (Top#1, Bottom#1, Top#2 latched; Top#1 brace;
-Bottom#1 brace was running), rear holder shot / dry fire, front holder (running at hand-over).
+Done: loads, STEP extraction + checks for all 9 parts, all retainer solves (latched, brace), rear holder latched /
+shot / dry fire, fields for those, `tests/test_fe_riser.py`. `python docs/fe/riser/run_fe_riser.py --stage all`
+resumes every finished solve from the cache in seconds (fe_keys in `docs/fe/riser/results.json`).
 
-1. Finish the batch (all cached solves resume in seconds):
-   `python docs/fe/riser/run_fe_riser.py --stage hold` (re-solves the latched rear holder with both slot corners
-   locked) then `python docs/fe/riser/run_fe_riser.py --stage all` (rebuilds `results.json` from the checkpoint
-   `scratch/fe_riser_ckpt.json` / cache; two processes wrote it concurrently in session 1).
+1. FrontLimbHolder: pass `not_converged` for the two sharp seat-step corners (z 13.6 and 33.2, n ≈ 9.0–9.5, the
+   peak was (−270.28, 86.91, 13.56)) in `front_holder_case` so the two-density check targets the arm roots (already
+   locked by `refine`), re-run `--stage hold`, then register it (the code in `register_fields.py` registers it once
+   `converged` is true). Report it at TPU 25 / 50 / 100 (cushion 203 / 399 / 777 N, linear).
 2. RiserLeft (+ mirror RiserRight) and RiserClamp: one model, RiserLeft STEP + RiserClamp STEP tied at the four
    M4x18 holes (fe.tie), loaded by the retainer flange reactions (the two retainers of a slot together: 2 × crown at
    the pocket, from the retainer FE reaction FIX0–FIX3), the rear-holder screw reactions (FIX0/FIX1 of the holder
