@@ -38,7 +38,7 @@
    "not_converged": [],
    "accuracy": {
     "level": "approximate",
-    "note": "slot rear end and rear hole up to 0.10 of peak off; bridge reads 9-12 % high (FE-MOVE contact validation on the ungrooved MidPlate-alone mesh a1c13, not repeated); the governing peak at the CAD groove edge (2.23, 6.20, 10.70) is not converged: 81.3 / 104.5 / 115.3 MPa over three halvings (+9.3 % last)"
+    "note": "FE-MOVE2 slow-slide check on this field (051d2348, frames 38 / 83 / 107): frame 83 fails the far-field limit, max |du| 0.0329 > 0.03, at 2 of 44,830 far vertices, both on the front lower screw hole edge (8.1, 3.5, 1.7), an unconverged held-hole corner (0.0217 elsewhere); peaks within 0.6 % (frame 107: +4.30 %), bridge +0.49 %; front slot rear end reads up to 7.5 % low at h 0.5 vs h 0.25; the governing peak at the CAD groove edge (2.31, 6.20, 10.78) is not converged: 83.5 / 108.0 / 117.0 MPa over three halvings (+7.7 % last)"
    },
    "peak_to_nearest_vertex": "fe_node"
   }

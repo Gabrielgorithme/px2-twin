@@ -1,5 +1,10 @@
 # FE-MOVE2: finer station mesh at the front slot's rear end and the rear hole, re-solve, slow-slide check
 
+**Result: FAIL, needs_human.** Frame 83 misses the far-field limit: max |du| `0.0329` > `0.03` (`simulated`), at 2 of
+44,830 far vertices, both on the front lower screw hole edge. Frames 38 and 107 pass all limits; every peak is within
+`5 %`. Limits and check unchanged (acceptance: a fail stops with needs_human). The field is re-exported and committed;
+the accuracy tag stays, with its numbers updated.
+
 ## What changed since the spec was written
 The spec starts from FE-MOVE's field on `a1c13faeb28921f8` (MidPlate alone, ungrooved). FE-EXPORT (12-09) moved the
 field onto MID-BR's pick case on the final CAD, `0be9d9e03202f3f8`: MidPlateV2 tied to OutPlateV2 at the two front
@@ -18,55 +23,68 @@ no longer the comparison (they had a different support model).
    tie): `50,950` surface vertices (`12,718` lite), factorised in `169 s`, all stations `697 s`; reference pick load
    vs CalculiX's own solution of 051d2348 in the bridge window: `118.08` vs `116.96 MPa`, **+0.96 %** (guard 2 %; p95
    node difference 1.01 %). Peak memory **4.9 GB** working set (`measured`), over the ~3 GB guideline: see Decisions.
-3. **Re-export** (`python -m tools.fe export-all`): `2 exported, 88 skipped`; shared moving files `mv_05d340289e8b.*`.
+3. **Re-export** (`python -m tools.fe export-all`): `2 exported, 88 skipped`; shared moving files `mv_05d340289e8b.*`,
+   the fine texture in two files (Decision 2); committed, with the GPU-MOVE check data regenerated.
 4. **Slow-slide frames** (`move2.truth_case`): FE-MOVE's step-6 model (two iglidur W300 sliders in frictional
    contact, mu 0.2, slider pitch free, pin force as a bearing load) on the station model: both final-CAD plates,
    MID-BR's supports and tie, the station mesh's refinement (spot balls h 0.5, front holes h 0.4, bridge ball h 0.6)
    and the station study's own groove-edge ball (r 0.63, h 0.105; the first run had r 1.5, h 0.15, Decision 3).
    Same metrics and limits as `study.run_slow_slide`.
 
-## Slow-slide check: status at handover (not finished)
-Limits unchanged: far field max |du| <= 0.03, plate peak (and bridge-window peak) within 5 %. One frame checked so
-far, on the **first** truth mesh (groove-edge ball r 1.5 h 0.15, coarser than the station mesh's r 0.63 h 0.105),
-against the re-export `mv_05d340289e8b.*` (`docs/fe/fe_move/move2.json` `slow_slide_groove_ball_h0p15`, `simulated`):
+## Slow-slide check against the re-exported field (`move2.json` `slow_slide`, all `simulated`)
+Limits unchanged: far field max |du| <= 0.03; plate peak (far field) and bridge-window peak within 5 %. Truth frames:
+FE-MOVE's step-6 contact model on the station model, with the station mesh's groove-edge ball copied (Decision 3).
+Field: 051d2348 / `moving_midplate_v4`, files `mv_05d340289e8b.*` in `data/fe_fields`. Run:
+`python docs/fe/fe_move/move2.py check`.
 
-| Sample | xF, xR (mm) | N1, N2 (N) | Far field max abs du (limit 0.03) | worst vertex (B, mm), live / contact | Plate peak live vs contact (limit 5 %) | Bridge-window peak | Spot: slot rear end max du | Spot: rear hole max du | Support reaction vs expected (N) |
-|---|---|---|---|---|---|---|---|---|---|
-| 38 | -35.1, -55.1 | 8.68, -3.21 | **0.0077 pass** (FE-MOVE: 0.0057) | (1.27, 6.2, 9.78), 0.0122 / 0.0200 | 0.0247 vs 0.0234, **+5.67 % FAIL** | same point, +5.67 % | 0.0010 | 0.0001 | (1.19, -0.01, 2.74) vs (1.19, 0, 2.74) |
-| 83 | | | solving | | | | | | |
-| 107 (final truth mesh, matched groove ball) | -160.7, -180.7 | 356.09, -111.09 | **0.0096 pass** (FE-MOVE: 0.0366) | (-197.6, 5.5, 11.5), 0.0304 / 0.0400 | 0.1466 vs 0.1405 at (-173.3, 7.1, 14.9), **+4.30 % pass** | 0.0549 vs 0.0547, **+0.49 % pass** (FE-MOVE: +12.42 %) | 0.0356 (inside the rear contact zone; peaks 0.415 / 0.412) | 0.0095 (peaks 0.396 / 0.355) | (43.08, -5.83, 122.50) vs (46.72, 0, 122.50) |
+| Sample | xF, xR (mm) | N1, N2 (N) | Far field max abs du (limit 0.03) | worst vertex (B, mm), live / contact | Plate peak live vs contact (limit 5 %) | Bridge-window peak | Spot: slot rear end max du, peaks live / contact | Spot: rear hole max du, peaks | Support reaction vs expected (N) | Truth key, nodes, Winder s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 38 | -35.1, -55.1 | 8.68, -3.21 | **0.0043 pass** (FE-MOVE: 0.0057) | (2.27, 6.2, 10.69), 0.0196 / 0.0239 | 0.0247 vs 0.0246 at the groove edge, **+0.24 % pass** | same point, **+0.24 % pass** | 0.0007; 0.0166 / 0.0167 | 0.0004; 0.0104 / 0.0109 | (1.19, -0.01, 2.74) vs (1.19, 0, 2.74) | 759d4a49, 198,664, 680 |
+| 83 | -109.9, -129.9 | 135.37, 11.64 | **0.0329 FAIL** (FE-MOVE: 0.0994) | (8.06, 3.5, 1.68), 0.0143 / 0.0472 | 0.3835 vs 0.3841 at (-180.3, 5.4, 15.0), **-0.16 % pass** (FE-MOVE: +0.49 %) | 0.2204 vs 0.2192, **+0.54 % pass** (FE-MOVE: +9.27 %) | 0.0217; 0.3835 / 0.3841 | 0.0118; 0.3145 / 0.3163 | (14.68, -0.41, 73.50) vs (14.70, 0, 73.50) | 5f233d35, 198,642, 873 |
+| 107 | -160.7, -180.7 | 356.09, -111.09 | **0.0096 pass** (FE-MOVE: 0.0366) | (-197.6, 5.5, 11.5), 0.0304 / 0.0400 | 0.1466 vs 0.1405 at (-173.3, 7.1, 14.9), **+4.30 % pass** | 0.0549 vs 0.0547, **+0.49 % pass** (FE-MOVE: +12.42 %) | 0.0356 (inside the rear contact zone); 0.4150 / 0.4122 | 0.0095; 0.3956 / 0.3548 | (43.08, -5.83, 122.50) vs (46.72, 0, 122.50) | 68038fd4, 198,031, 500 |
 
-Frame 107 (`move2.json` `slow_slide`, truth `68038fd46aa29003`, 198,031 nodes, 500 s on Winder, `simulated`) passes
-all three limits. The x reaction is 8 % under the 0.5 mu (|N1| + |N2|) estimate (FE-MOVE's plate-alone frame: 4.45 %):
-part of the friction goes into the front-ring y hold and tie, z matches to 0.01 N. The front slot rear end now agrees
-pointwise to 0.036 (it lies inside the rear slider's contact zone at this frame, so it is not in the far field); the
-rear-hole spot's peak reads 0.396 live vs 0.355 contact (+11.5 %, live on the safe side) with max |du| 0.0095.
+Margins: far field 38: 86 % under the limit, 83: **10 % over**, 107: 68 % under; peaks: largest +4.30 % (frame 107, 14 %
+under the 5 % limit). Both refined spots now agree to <= 0.022 outside the contact zones (FE-MOVE: up to 0.10).
 
-What frame 38 shows: the plate peak and the bridge peak are the same point, the groove edge (2.31, 6.2, 10.78), a
-singular corner that does not converge (+7.7 % per halving in 051d2348). There the station mesh has h 0.105 and the
-first truth mesh h 0.15; half a halving at ~8 % per halving is about 4 %, most of the 5.67 %. The truth frames were
-re-queued with the station study's own groove-edge ball (`move2.GROOVE_BALL`, same centre, r and h as tools/fe's
-pass C of 051d2348) so the two meshes match at that corner (Decision 3). The far field and both refined spots agree.
+**What fails in frame 83** (`python docs/fe/fe_move/move2_diag83.py`, same fields, nothing changed in the check): only **2 of 44,830**
+far-field vertices exceed 0.03 (8 exceed 0.02), both on the wall of the front lower screw hole (9.5, 0.97), r 1.55, at
+its corner with the plate face y 3.5. That hole carries the station model's y hold and the tie to OutPlateV2 (centroid
+couplings), so the corner is singular, and the truth mesh does not resolve it: its own nodes within 0.13 mm of the
+worst vertex read 0.047 / 0.035 / 0.015 / 0.007. Leaving 2.5 mm around the two front screw axes out of the far field
+(as the check already does around the rear holes) gives 0.0217. That would be a narrower check, so it is not applied:
+the fail stands and goes to Gabriel.
 
-## Convergence check at the spots: queued
-`move2.conv_case`: the station model (both plates, supports, tie, mesh) loaded by sample 83's and sample 107's two
-pins as linear flat 3 mm patches, the two spot balls at h 0.5 and at h 0.25; `python docs/fe/fe_move/move2.py conv`
-writes the peak u per spot ball at both densities and the pointwise max |du| (fine solve interpolated onto the coarse
-solve's plate surface nodes) to `move2.json` `convergence`.
+## Two-density convergence at the refined spots (`move2.json` `convergence`, `simulated`)
+`move2.conv_case`: the station model loaded by sample 83's and 107's pins as linear 3 mm patches, both spot balls at
+h 0.5 (the station mesh) and h 0.25. Run: `python docs/fe/fe_move/move2.py conv`. u = vm / 455.
 
-## Export (done, kept out of git, see Decision 2)
-`python -m tools.fe export-all` with the manifest on 051d2348 / `moving_midplate_v4`: `2 exported, 88 skipped`.
+| Sample | Spot | peak u h 0.5 | peak u h 0.25, own nodes | change (own nodes) | peak u h 0.25 interpolated onto h 0.5 nodes | max pointwise du (interpolated) | keys h 0.5 / h 0.25 |
+|---|---|---|---|---|---|---|---|
+| 83 | front slot rear end | 0.3747 at (-180.3, 6.4, 15.0) | 0.4051 at (-180.2, 5.1, 15.0) | **-7.50 %** | 0.3837 (-2.33 %) | 0.0268 | 863fa757 / 252ae001 |
+| 83 | rear hole (-186, 16) | 0.3128 at (-186.7, 5.5, 14.7) | 0.3077 at (-186.7, 7.5, 14.7) | **+1.65 %** | 0.2465 (+26.9 %) | 0.1685 | 863fa757 / 252ae001 |
+| 107 | front slot rear end | 0.4115 at (-180.7, 6.3, 15.2) | 0.4275 at (-180.6, 6.0, 15.1) | **-3.74 %** | 0.4213 (-2.34 %) | 0.0239 | 64144b3f / ba3832bf |
+| 107 | rear hole (-186, 16) | 0.4173 at (-186.7, 5.5, 14.7) | 0.4137 at (-186.7, 7.5, 14.7) | **+0.87 %** | 0.2903 (+43.7 %) | 0.2020 | 64144b3f / ba3832bf |
+
+The rear hole is converged at h 0.5 (peaks within 1.7 %); its large interpolated differences are an artefact of
+interpolating onto a curved wall (Decision 6). The front slot rear end reads 3.7 to 7.5 % low at h 0.5 (u 0.375 vs 0.405
+at sample 83, 0.411 vs 0.427 at 107, all far under 1). This is non-conservative there by up to 7.5 %, at u <= 0.43.
+Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
+
+## Export (committed)
+`python -m tools.fe export-all` on 051d2348 / `moving_midplate_v4`: `2 exported, 88 skipped`; second run
+`0 exported, 90 skipped` (writes nothing; checked by content hash too).
 - Self-check 1: decoded vs all 387 station tensors `0.003339` (comp) / `0.003378` (vm) MPa/N <= 2 eps `0.008518`: pass.
 - Self-check 2: decoded at MID-BR's reference pins `117.295` vs `116.957 MPa` (+0.289 %, limit 2 %): pass.
-- Mirrored plate shares the same `mv_05d340289e8b.*` names (both field JSONs list the same files).
-- Axis: `n_rows 124,528`, `n_rows_lite 31,374`, `max_windows 14` (viewer bound `FE_MV_WMAX = 16`), `50,950` vertices,
-  `12,718` lite.
-- Sizes (`measured`): coarse `41.58 MB`, **fine `63.76 MB`**, row `0.20 MB`; total `105.54 MB`. Lite prefix: coarse
-  `8 * 2 * 51 * 12718 = 10.38 MB`, fine `8 * 2 * 32 * 31374 = 16.06 MB`, row `0.05 MB`: `26.49 MB` = **25.1 %** of full.
-- The fine file is over the 50 MB per-file rule. main's current v3 fine file (`mv_fdfa5049da59.fine.rgba16f`, FE-EXPORT)
-  is already `55.35 MB`. Smaller chunks do not fix it (`measured` on the v4 stations: w_chunk 24 -> 57.31 MB with
-  max_windows 17, w_chunk 16 -> 55.92 MB with 26 windows, both over the viewer's 16).
-- The second export-all run was not repeated after moving the files out (repeat it when they go back in).
+- Mirrored plate shares the same `mv_05d340289e8b.*` names and URLs (test_fe_move).
+- Axis: `n_rows 124,528`, `n_rows_lite 31,374`, `max_windows 14` (viewer bound 16), `50,950` vertices, `12,718` lite.
+- Files (`measured`): coarse `41.58 MB`, fine `31.88 MB` + fine2 `31.88 MB` (rows 0 to 62,263 and 62,264 to 124,527;
+  byte-identical to the single 63.76 MB file when joined), row `0.20 MB`. Lite prefix: coarse `10.38 MB`, fine `16.06
+  MB` (all in the first fine file), row `0.05 MB`: `26.49 MB` = **25.1 %** of full.
+- GPU-MOVE's check data (`SliderBody_MidPlateV2/_check/moving_5samples.*`) regenerated on the new field
+  (`python -m px2_twin.twin.checks.fe_move_check_data`): peak live u at the five samples 0.0038 / 0.0810 / 0.4285 /
+  0.5421 / 0.4970 (v3 field: 0.0039 / 0.0805 / 0.4782 / 0.6291 / 0.5759; the finer mesh lowers the latch-phase peaks by
+  10 to 14 %).
+- Old v3 files (`mv_fdfa5049da59.*`, `dmesh_77e3592d0e12.*`, the mirror's) are left in place, unreferenced (never delete).
 
 ## Decisions
 1. **Refine 0be9d's mesh (FE-EXPORT's current field), not a1c13's, and run the truth frames on the station model's
@@ -74,12 +92,15 @@ solve's plate surface nodes) to `move2.json` `convergence`.
    refine a1c13 (no longer the twin's field: the work would not reach the twin); keep FE-MOVE's plate-alone truth model
    (would compare two different support models, so far-field differences would not be mesh error). Why: the check
    must judge the field the twin shows.
-2. **The re-exported field is not committed yet.** Its fine texture is 63.76 MB, over DESIGN_LOCK's 50 MB file rule
-   (main's v3 is already 55.35 MB). The files are in `scratch/move2/export_051d/` (same relative paths), the manifest
-   and test edits in `scratch/move2/reexport_tests_manifest.patch`; `data/fe_fields` and `tests/` are back at main's
-   state, so the branch stays consistent. Alternatives: commit it (permanent 64 MB blob in history against a stated
-   rule); change the encoder's chunking (measured above: no size under 50 MB within the viewer's 16 windows). Splitting
-   the fine texture into two files (exporter, backend loader and `fe_stress.js`) is the real fix and is outside this task.
+2. **The fine texture is split into two files** (`fe_moving.pack_content`: over `FINE_SPLIT_BYTES` = 45 MB, rows
+   [0, ceil(n/2)) in `mv_<key>.fine.rgba16f`, the rest in `mv_<key>.fine2.rgba16f`; same content key). DESIGN_LOCK
+   keeps committed files under 50 MB and the v4 fine texture is 63.76 MB. Readers: `load_moving_encoded` joins the
+   sibling part, the catalogue adds `moving_urls.fine2`, `fe_stress.js` joins both at full detail and reads the lite
+   prefix from the first part by Range (the exporter refuses a lite prefix that crosses the split), export-all's
+   up-to-date check adds the parts. Fields under 45 MB are written exactly as before. Alternatives: commit one 64 MB
+   file (against the lock); coarser chunking (measured: still over 50 MB within the viewer's 16 windows); leave the field
+   uncommitted (the task could not finish). Tested by `test_fine_texture_split_round_trip_and_idempotent` and
+   `test_real_moving_files_under_50mb_and_fine2_served`.
 3. **Truth mesh copies the station mesh's groove-edge ball.** The 5 % peak compares the two fields at the groove edge,
    a singular corner (FE-EXPORT: not converged). Comparing an h 0.105 field with an h 0.15 truth there measures the
    mesh, not the load model. Same limits, same metrics, same far field; only the truth mesh changed. Alternative: keep
@@ -92,24 +113,21 @@ solve's plate surface nodes) to `move2.json` `convergence`.
    `moving_midplate_v4`; `tests/test_fe_move.py` governing peak 116.96 MPa, twin_u 0.257; `tests/test_fe_dmesh.py` the
    new display mesh (50,950 / 101,952 full, 12,718 / 25,488 lite) and study key. Every check stays; only the identity of
    the study they read changes, which the acceptance's "re-solve, re-export" implies.
+6. **The convergence table reports each mesh's own peak beside the interpolated comparison.** Interpolating the h 0.25
+   field onto h 0.5 surface nodes on the rear hole's wall (r 1.51) lands just outside the fine mesh's chords and reads
+   27 to 44 % low; each mesh's own surface-node peak differs by 0.9 to 1.7 %. Both are kept in `move2.json`.
+   Alternative: report only the interpolated numbers (they would call a converged spot unconverged).
+7. **Frame 83's fail is reported as is.** No narrower far field, no retuned limit, no further solve to explain it away
+   (frozen acceptance). The accuracy tag in `manifest.d/FE-MOVE.json` stays, with its note rewritten to these numbers.
 
-## Next steps
-Solves queued on Winder at 00:03 as tools/fe background jobs (a detached process each; `fe.solve(case)` on the same
-case returns "running" while one is alive, then the cached result: never relaunch):
-- truth frames (`move2.truth_case`, `femove2_ss3_*`): 38 `759d4a49defdd18c`, 83 `5f233d35b5c3e45e` (re-sent 00:12 after a
-  runner heartbeat lapse), 107 `68038fd46aa29003` (done, checked: pass)
-- convergence (`move2.conv_case`): 83 h0.5 `863fa7575701d3ec`, 83 h0.25 `252ae001657c1126`, 107 h0.5 `64144b3f29f8e10b`,
-  107 h0.25 `ba3832bf3aafe1ec`
-- Status: `cat C:/PX2work/fe_cache/<key>/progress.json`. A first truth frame took 883 s and 9 GB on Winder.
-Then:
-1. Put the export back: copy `scratch/move2/export_051d/data/...` over `data/...` and `git apply
-   scratch/move2/reexport_tests_manifest.patch` (or edit the manifest as in the patch and run `python -m tools.fe
-   export-all`: cached stations, about 1 min). Run export-all a second time: it must write nothing.
-2. `python docs/fe/fe_move/move2.py check` (reads the three truth frames by key, the field from data/fe_fields; or
-   `check scratch/move2/export_051d/data/fe_fields` before the files go back; frame 107 is done, 38 and 83 rewrite the
-   table in `move2.json` `slow_slide`) and
-   `python docs/fe/fe_move/move2.py conv`; fill the two tables above.
-3. Pass: remove `accuracy` from `data/fe_fields/manifest.d/FE-MOVE.json`, keeping FE-EXPORT's not-converged groove-edge
-   wording only if the coordinator wants it elsewhere. Fail: update the note's numbers and stop with needs_human.
-4. The 50 MB question (Decision 2) has to be settled before the field is committed: split the fine file, or Gabriel's
-   OK for one file over 50 MB.
+## Next steps (for Gabriel's decision)
+- (a) Accept: leave the front screw holes out of the far field, as the rear holes already are, which needs Gabriel's
+  OK to change the check. Frame 83 then reads 0.0217 and the accuracy tag can go (delete `accuracy` from
+  `data/fe_fields/manifest.d/FE-MOVE.json`).
+- (b) Refine: add h ~0.25 balls at the two front screw holes in both the station study and the truth frames (edit
+  `move2.station_case` / `truth_case`), re-solve the station study (about 3 min on Winder, 4.9 GB), recompute the
+  stations (about 12 min locally), re-export, and re-solve the three truth frames (about 15 min each on Winder). Then run
+  `move2.py check`.
+- (c) Keep the field as it is with the updated accuracy tag (the twin already shows it as approximate).
+Cached keys to reuse: station 051d2348a7a76a2e; truth 759d4a49defdd18c (38), 5f233d35b5c3e45e (83), 68038fd46aa29003
+(107); conv 863fa7575701d3ec, 252ae001657c1126, 64144b3f29f8e10b, ba3832bf3aafe1ec.

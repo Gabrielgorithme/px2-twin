@@ -101,9 +101,164 @@
   "exported_files": {
    "coarse": "mv_05d340289e8b.coarse.rgba16f",
    "fine": "mv_05d340289e8b.fine.rgba16f",
-   "row": "mv_05d340289e8b.row.f32"
+   "row": "mv_05d340289e8b.row.f32",
+   "fine2": "mv_05d340289e8b.fine2.rgba16f"
   },
   "frames": [
+   {
+    "sample_index": 38,
+    "phase": "draw/draw",
+    "xF_mm": -35.135,
+    "xR_mm": -55.135,
+    "N1_N": 8.678,
+    "N2_N": -3.205,
+    "fe_key": "759d4a49defdd18c",
+    "n_nodes": 198664,
+    "solve_s": 679.865,
+    "plates_support_reaction_xyz_N": [
+     1.19,
+     -0.01,
+     2.74
+    ],
+    "expected_xyz_N": [
+     1.19,
+     0.0,
+     2.74
+    ],
+    "pins_backend": [
+     [
+      19.09,
+      8.678
+     ],
+     [
+      259.93,
+      3.205
+     ]
+    ],
+    "far_max_du": 0.00433,
+    "far_worst_at_B": [
+     2.27,
+     6.2,
+     10.69
+    ],
+    "far_worst_live_contact": [
+     0.01956,
+     0.02389
+    ],
+    "governing_peak_live_u": 0.0247,
+    "governing_peak_contact_u": 0.02464,
+    "governing_peak_diff_pct": 0.24,
+    "far_peak_live_u": 0.0247,
+    "far_peak_contact_u": 0.02464,
+    "far_peak_diff_pct": 0.24,
+    "far_peak_at_B": [
+     2.36,
+     6.2,
+     10.76
+    ],
+    "contact_zone_max_du": 0.00062,
+    "contact_zone_worst_at_B": [
+     -36.7,
+     3.5,
+     14.52
+    ],
+    "spots": {
+     "front_slot_rear_end": {
+      "max_du": 0.0007,
+      "peak_live_contact": [
+       0.01658,
+       0.01671
+      ]
+     },
+     "rear_hole_186_16": {
+      "max_du": 0.0004,
+      "peak_live_contact": [
+       0.0104,
+       0.01087
+      ]
+     }
+    },
+    "pass_far_0p03": true,
+    "pass_governing_peak_5pct": true,
+    "pass_far_peak_5pct": true
+   },
+   {
+    "sample_index": 83,
+    "phase": "draw/draw",
+    "xF_mm": -109.897,
+    "xR_mm": -129.897,
+    "N1_N": 135.368,
+    "N2_N": 11.636,
+    "fe_key": "5f233d35b5c3e45e",
+    "n_nodes": 198642,
+    "solve_s": 872.704,
+    "plates_support_reaction_xyz_N": [
+     14.68,
+     -0.41,
+     73.5
+    ],
+    "expected_xyz_N": [
+     14.7,
+     0.0,
+     73.5
+    ],
+    "pins_backend": [
+     [
+      97.786,
+      135.368
+     ],
+     [
+      194.207,
+      11.636
+     ]
+    ],
+    "far_max_du": 0.0329,
+    "far_worst_at_B": [
+     8.06,
+     3.5,
+     1.68
+    ],
+    "far_worst_live_contact": [
+     0.01429,
+     0.04719
+    ],
+    "governing_peak_live_u": 0.22042,
+    "governing_peak_contact_u": 0.21923,
+    "governing_peak_diff_pct": 0.54,
+    "far_peak_live_u": 0.38348,
+    "far_peak_contact_u": 0.3841,
+    "far_peak_diff_pct": -0.16,
+    "far_peak_at_B": [
+     -180.26,
+     5.4,
+     15.0
+    ],
+    "contact_zone_max_du": 0.012,
+    "contact_zone_worst_at_B": [
+     -111.24,
+     7.5,
+     14.47
+    ],
+    "spots": {
+     "front_slot_rear_end": {
+      "max_du": 0.02172,
+      "peak_live_contact": [
+       0.38348,
+       0.3841
+      ]
+     },
+     "rear_hole_186_16": {
+      "max_du": 0.01179,
+      "peak_live_contact": [
+       0.31447,
+       0.31628
+      ]
+     }
+    },
+    "pass_far_0p03": false,
+    "pass_governing_peak_5pct": true,
+    "pass_far_peak_5pct": true
+   },
    {
     "sample_index": 107,
     "phase": "latch/close",
@@ -182,10 +337,7 @@
     "pass_far_peak_5pct": true
    }
   ],
-  "frames_missing": [
-   38,
-   83
-  ],
+  "frames_missing": [],
   "pass_all": false
  },
  "convergence": {
