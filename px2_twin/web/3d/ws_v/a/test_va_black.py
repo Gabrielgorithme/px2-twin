@@ -61,7 +61,11 @@ def test_server_passes_accuracy_through(tmp_path):
     from px2_twin.twin.fe_fields import FE_FIELDS_DIR, discover_fe_fields, registry_accuracy
 
     real = discover_fe_fields()
-    assert real["fields"] and not any("accuracy" in f for f in real["fields"])  # none tagged on main: unchanged
+    assert real["fields"]
+    # main's own tags (FE-TRIG tags its TriggerReleaseBlock field in manifest.d) are exactly what the registry says
+    reg = registry_accuracy()
+    for f in real["fields"]:
+        assert f.get("accuracy") == reg.get((f["part"], f["load_case"])), f["id"]
     # a copy of the field metadata (no binaries needed for discovery) with one study tagged in manifest.d
     for d in ("LeftCam", "MirrorLeftCam", "LimbClamp"):
         if (FE_FIELDS_DIR / d).is_dir():
@@ -110,7 +114,9 @@ def test_black_everything(tmp_path, twin_server):
 def test_accuracy_tag(tmp_path, twin_server):
     r = _run(tmp_path, twin_server, "acccheck=1", "va-acc-check")
     print("VIEW-BLACK acc:", json.dumps(r))
-    assert r["base"]["marks"] == 0 and r["restored"]["marks"] == 0, r
+    assert r["base"]["marks"] == 0 and r["restored"]["marks"] == 0, r  # the check's own marks (main's real tags apart)
+    assert r["base"]["real_ok"] and r["tagged"]["real_ok"] and r["restored"]["real_ok"], r  # real marks carry real notes
+    assert r["tagged"]["real_marks"] == r["base"]["real_marks"] == r["restored"]["real_marks"], r
     assert r["restored"]["elements"] == r["base"]["elements"], r  # a field without "accuracy" adds no element
     t = r["tagged"]
     assert t["tree_name_mark"] and t["panel_name_mark"] and t["legend_title_mark"], t

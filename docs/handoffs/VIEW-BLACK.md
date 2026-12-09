@@ -56,3 +56,13 @@ Gabriel 12-08: a true-black mode for the OLED screen, and approximate FE fields 
   because no field on main carries `accuracy` yet (FE-MOVE is not merged); the server pass-through is tested on a
   temporary copy of the field metadata with a manifest.d entry, including a dict-form mirror part
   (LimbClamp -> LimbClamp_Lower), which crashed `/api/fe_fields` before the audit fix.
+- **Merge with main (rework 12-09):** FE-TRIG, merged meanwhile, tags its own field
+  (`TriggerReleaseBlock/L2_latched_600N_mu030_O1_D2`, "approximate") in `manifest.d/FE-TRIG.json`, so main is no
+  longer untagged and the two checks that assumed it failed at merge. Chosen: keep every check, but separate main's
+  real marks from the test's own: the server test now asserts each real field's `accuracy` equals what
+  `registry_accuracy()` reads from the registry (none invented, none lost), and `acc_check.js` counts only marks
+  carrying its test note for the add/remove arithmetic, while requiring main's real marks (2: tree name and legend
+  row of TriggerReleaseBlock) to carry the note of a really tagged field and to stay the same count in baseline,
+  tagged and restored. Alternative (untag FE-TRIG or hardcode its field) rejected: it would undo FE-TRIG's choice or
+  break at the next tagged study. Measured after the merge: base 2 real marks / 2793 elements, tagged +7 test marks
+  (+7 elements), restored 2 / 2793; pass.

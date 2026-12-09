@@ -1,11 +1,14 @@
 // VIEW-BLACK: the quiet accuracy tag in numbers (no picture). Read by test_va_black.py (?acccheck=1).
 // The FE colours on, both drawers open, the active FE field's part selected. Then:
-//   baseline  the real catalog (no field carries "accuracy" on main): no .acc-mark, element count N0
+//   baseline  the real catalog: only real marks (fields tagged in manifest.d on main, e.g. FE-TRIG's
+//             TriggerReleaseBlock), each on a part whose catalog field carries "accuracy", with that field's note;
+//             element count N0
 //   tagged    the same catalog with "accuracy" on every field of that part (fe.setCatalog: the path a real
 //             /api/fe_fields answer takes): one mark after the part's name in the tree and the part panel, one after
 //             the FE legend's title (drawer and contour), one per listed field of that part; the note in title and,
 //             tapped, inline (::after); every mark static, inside an existing panel (nothing new over the canvas)
-//   restored  the real catalog again: no mark, element count back to N0 (a field without it adds no element)
+//   restored  the real catalog again: the real marks only, element count back to N0 (a field without it adds no
+//             element)
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const NOTE = "test: moving-load field, approximate (acc_check.js)";
 const HOSTS = "#tree, #part-info, #effort-legend, #ws-contour";
@@ -46,9 +49,16 @@ export async function runAccCheck() {
   V.select(res.part);
   await wait(500);
   const count = () => document.body.querySelectorAll("*").length;
-  const marks = () => [...document.querySelectorAll(".acc-mark")];
+  const allMarks = () => [...document.querySelectorAll(".acc-mark")];
+  const isTest = (m) => (m.dataset.note || "").includes(NOTE);
+  const marks = () => allMarks().filter(isTest); // the marks this check adds
   const original = fe.catalog;
-  res.base = { marks: marks().length, elements: count() };
+  // the real tags on main: every real mark must carry the note of a field that has "accuracy" in the real catalog
+  const realTips = new Set((original.fields || []).filter((f) => f.accuracy).map((f) => `${f.accuracy.level}${f.accuracy.note ? `: ${f.accuracy.note}` : ""}`));
+  const realOk = () => allMarks().filter((m) => !isTest(m)).every((m) => realTips.has(m.title));
+  res.real_tagged_fields = (original.fields || []).filter((f) => f.accuracy).map((f) => f.id);
+  if ((original.fields || []).some((f) => f.part === res.part && f.accuracy)) return { pass: false, error: "the active part is already tagged on main", ...res };
+  res.base = { marks: marks().length, real_marks: allMarks().length, real_ok: realOk(), elements: count() };
 
   // tagged
   const tagged = JSON.parse(JSON.stringify(original));
@@ -72,6 +82,8 @@ export async function runAccCheck() {
     static: ms.every((m) => getComputedStyle(m).position === "static"),
     inside_panels: ms.every((m) => !!m.closest(HOSTS)),
     muted_colour: [...new Set(ms.map((m) => getComputedStyle(m).color))],
+    real_marks: allMarks().length - ms.length,
+    real_ok: realOk(),
   };
   const pname = document.querySelector(`#tree li[data-node="${CSS.escape(res.part)}"] .pname`);
   res.tagged.tree_name_mark = !!pname?.querySelector(":scope > .acc-mark");
@@ -92,10 +104,12 @@ export async function runAccCheck() {
   await settle();
   V.select(null); await wait(100); V.select(res.part);
   await wait(500);
-  res.restored = { marks: marks().length, elements: count() };
+  res.restored = { marks: marks().length, real_marks: allMarks().length, real_ok: realOk(), elements: count() };
 
   const w = res.tagged.where;
   res.pass = res.base.marks === 0 && res.restored.marks === 0 && res.restored.elements === res.base.elements &&
+    res.base.real_ok && res.restored.real_ok && res.tagged.real_ok && res.restored.real_marks === res.base.real_marks &&
+    res.tagged.real_marks === res.base.real_marks &&
     res.tagged.tree_name_mark && res.tagged.panel_name_mark && res.tagged.legend_title_mark && !w.includes("elsewhere") &&
     res.tagged.elements - res.base.elements === res.tagged.marks && res.tagged.titles_ok && res.tagged.static &&
     res.tagged.inside_panels && res.tagged.note_hidden_until_tap && res.tagged.text.join() === "≈";
