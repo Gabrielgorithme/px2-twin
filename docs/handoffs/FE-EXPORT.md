@@ -198,6 +198,18 @@ Totals: 44 of 230 twin parts carry a field; limb beam fields list `pose_offset_m
     part name from the mirror entry (now a dict with `translate_B`) and compares the mirrored `not_converged` y with each
     field's recorded shift taken off (tolerance 0.01 mm unchanged). Alternative: drop the 0.1 mm into the tolerance: no
     (rule 6). The 0.1 mm asymmetry is the CAD's (CAD-A3), not the FE's: an idea for a CAD check, not this task.
+14. **`fe_moving.live_u_peaks` made about 2.3x faster without changing a value** (FE-TEX `fe_live.fallback_ok` waits
+    2 s for the old-server `/scale` answer; on the v3 moving field the function took 0.95 s of it). Measured on the
+    captured inputs of one p2_pick 300 gr `compute_fe_scales` call (V 44,650, 79 samples x 2 pins, about 10,300 fine
+    rows per pin), the cost was: copying all 32 window columns per pin (`f6_s[idx]`, about 8 MB, 1.5 of 2.1 s
+    wall), and `searchsorted` with a Python float on the float32 `j0_s`, which upcasts all 108,114 rows per call
+    (0.2 s). Now: a read-only overlapping strided view gives columns b and b + 1 as 12 adjacent floats in one
+    gather, the products and sum are the same float32 operations in the same order done in place, and the
+    searches run on a float64 copy of `j0_s` made once (exact cast; 163,560 keys checked, 0 index mismatches;
+    `q - j0_s` stays float32 as before, since NumPy 2 keeps a Python float weak there). Output **bit-identical**
+    (`==` on all 79 peaks, 5 repeats); CPU time min of 5 **1.09 -> 0.48 s** (`measured`, `scratch/bench2.py`).
+    Alternatives: raise the 2 s wait (refused, rule 6, as FE-MOVE did); peak on the lite prefix plus window
+    vertices only (changes what is evaluated, needs its own proof; not needed now).
 
 ## Checks run
 - `python -m tools.fe export-all` on `px2_2026-12-07_final`: 90 fields, then `0 exported, 90 skipped`.
@@ -212,32 +224,17 @@ Totals: 44 of 230 twin parts carry a field; limb beam fields list `pose_offset_m
 - FE-TEX browser self-test (`px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest`), three runs: run 1
   (13 extra dmesh) `sample_step_ratio 1.509` and the lite peak probe failed; run 2 (Decision 12) ratio **1.088**; run 3
   (Decision 11 in `fe_check.js`) ratio **1.074**, `vertex_probe_ok` and `dmesh_ok` true (full peak vertex 0.0006 mm,
-  u 0.2534 vs 0.2533). Runs 2-3 still fail on **`fe_live.fallback_ok`** only (see Next steps).
+  u 0.2534 vs 0.2533). Runs 2-3 failed on **`fe_live.fallback_ok`** only (`live_u_peaks` 0.95 s of the old-path
+  `/scale` answer; the check waits 2 s).
+- Continuation 2 (12-09 17:41-), after Decision 14: run 4 failed before any check, on a `fe_check.js:466` TypeError
+  (the MidPlateV2 field was not loaded when the 200 x 50 ms FE-on wait ended; the PC was saturated by other
+  sessions, frame time 1,350 ms, `ready` at 185 s against 33 s in run 5). Run 5, same code, **`pass: true`**:
+  `sample_step_ratio` **1.065** (<= 1.15), `fe_live.fallback_ok` true (`fallback_scale_calls 1`, `fallback_max_diff 0`,
+  old-path median 1,602 ms, new 192 ms, speed-up 8.3), `dmesh_ok`, `vertex_probe_ok` and every other `_ok` true, with
+  frame time still 1,270 ms (loaded PC). Run 5 is in `scratch/fetex4.log` (not committed).
+- Continuation 2: `tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_export.py tests/test_fe_move.py
+  tests/test_fe_live.py`: **156 passed**, 0 failed (exit 0).
 
 ## Next steps
 
-Everything above is committed. One failure is left: the FE-TEX browser self-test's `fe_live.fallback_ok`
-(`fallback_scale_calls 0`). In it, `fe_check.js` (about line 875) gives the simulated old-server
-`/api/fe_fields/scale` answer 100 x 20 ms = 2 s to arrive. The endpoint's old-path median was 1446 ms in run 1 (passed)
-and 1841 / 1560 ms in runs 2-3 (failed). Cause (`measured`, `scratch/time_scale.py`, cProfile on
-`compute_fe_scales` for p2_pick at 300 gr with the memo cleared): 1.14-2.05 s per call, of which
-`px2_twin/twin/fe_moving.py::live_u_peaks` takes **0.95 s**. FE-MOVE measured 0.24 s for the same function on main's
-moving field. This branch's moving field is the final-CAD MidPlateV2 (`moving_midplate_v3`, Decision 2, dmesh full
-44,650 vertices per side). What is left:
-1. Find why `live_u_peaks` is about 4x slower on the v3 field. Measured here (`scratch/mv_stats.py`, not committed:
-   it wraps `fe_fields.live_u_peaks` during one `compute_fe_scales` call):
-   V 44,650, n_coarse 51, window 32, n_fine 401, 108,114 fine rows, `has_overlap` true, **79 active samples x 2 pins**,
-   0.92-1.2 s. cProfile puts 1.1 s in the function's own array passes (`searchsorted` 0.04 s, `unique` 0.04 s), so the
-   cost is the V x 6 float32 passes per sample (about 12-15 ms each). Main's 12-04 field had V about 39,768, so compare
-   main's number of active samples. `c_t` is C-contiguous (51 x 44,650 x 6 float32). First thing to try (written,
-   not verified, reverted at hand-over because the timeline would not warm in a second process while the dmesh tests
-   ran): in the fine-window loop, `rows = f6_s[idx]` copies all 32 window columns (108,114 x 32 x 6 float32 in all)
-   per pin per sample, but only columns `b` and `b + 1` are used. Gather `f6_s[idx, b]` and `f6_s[idx, b + 1]`
-   directly (with `idx = np.arange(lo, hi)` in the no-overlap branch). The values are the same; check that they are
-   bit-identical against the old function on captured inputs, and time both. Then make it faster without changing a value. Options: vectorise the per-pin
-   fine-window loop, or evaluate the peak on the corner (lite) prefix plus the fine-window vertices only, if that
-   gives the same peak (check with `tests/test_fe_move.py`).
-   Do not raise the 2 s wait: FE-MOVE already refused that (rule 6).
-2. Re-run `python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py -k browser` alone (about 10 min, output to a file).
-   It must show `pass: true` with `sample_step_ratio <= 1.15`.
-3. Done: `tests/test_fe_dmesh.py tests/test_fe_move.py tests/test_fe_live.py` after Decision 12: 14 passed (986 s).
+None: the acceptance lines are met and the last open failure (FE-TEX `fe_live.fallback_ok`) passes after Decision 14.
