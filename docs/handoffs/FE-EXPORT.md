@@ -224,12 +224,21 @@ and 1841 / 1560 ms in runs 2-3 (failed). Cause (`measured`, `scratch/time_scale.
 `px2_twin/twin/fe_moving.py::live_u_peaks` takes **0.95 s**. FE-MOVE measured 0.24 s for the same function on main's
 moving field. This branch's moving field is the final-CAD MidPlateV2 (`moving_midplate_v3`, Decision 2, dmesh full
 44,650 vertices per side). What is left:
-1. Find why `live_u_peaks` is about 4x slower on the v3 field: count pins per sample, fine-window rows (`j0_s`) and
-   `n_vertices` against main's field. Then make it faster without changing a value. Options: vectorise the per-pin
+1. Find why `live_u_peaks` is about 4x slower on the v3 field. Measured here (`scratch/mv_stats.py`, not committed:
+   it wraps `fe_fields.live_u_peaks` during one `compute_fe_scales` call):
+   V 44,650, n_coarse 51, window 32, n_fine 401, 108,114 fine rows, `has_overlap` true, **79 active samples x 2 pins**,
+   0.92-1.2 s. cProfile puts 1.1 s in the function's own array passes (`searchsorted` 0.04 s, `unique` 0.04 s), so the
+   cost is the V x 6 float32 passes per sample (about 12-15 ms each). Main's 12-04 field had V about 39,768, so compare
+   main's number of active samples. `c_t` is C-contiguous (51 x 44,650 x 6 float32). First thing to try (written,
+   not verified, reverted at hand-over because the timeline would not warm in a second process while the dmesh tests
+   ran): in the fine-window loop, `rows = f6_s[idx]` copies all 32 window columns (108,114 x 32 x 6 float32 in all)
+   per pin per sample, but only columns `b` and `b + 1` are used. Gather `f6_s[idx, b]` and `f6_s[idx, b + 1]`
+   directly (with `idx = np.arange(lo, hi)` in the no-overlap branch). The values are the same; check that they are
+   bit-identical against the old function on captured inputs, and time both. Then make it faster without changing a value. Options: vectorise the per-pin
    fine-window loop, or evaluate the peak on the corner (lite) prefix plus the fine-window vertices only, if that
    gives the same peak (check with `tests/test_fe_move.py`).
    Do not raise the 2 s wait: FE-MOVE already refused that (rule 6).
 2. Re-run `python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py -k browser` alone (about 10 min, output to a file).
    It must show `pass: true` with `sample_step_ratio <= 1.15`.
-3. `tests/test_fe_dmesh.py tests/test_fe_move.py tests/test_fe_live.py` were running at hand-over (result in the
-   run2_result).
+3. Re-run `tests/test_fe_dmesh.py tests/test_fe_move.py tests/test_fe_live.py` after the manifest change of Decision
+   12: the two edited dmesh tests passed before it; the full files were still running at hand-over.
