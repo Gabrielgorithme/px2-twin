@@ -2120,7 +2120,8 @@
    "deps": [
     "FE-DMESH",
     "FE-CAM",
-    "FE-TRIG"
+    "FE-TRIG",
+    "FE-MOVE2"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/twin/test_effort_timeline.py tests/test_fe_superposition.py",
    "title": "Twin multi-load FE fields (several forces whose ratio changes): live picture from weighted basis tensors on the graphics card, and the true live peak from the backend",
@@ -2141,7 +2142,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "PERF-3"
+    "PERF-3",
+    "PERF-5"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_twin11.py px2_twin/web/3d/test_viewer3d.py",
    "title": "Twin speed: force arrows, labels and static overlays reused instead of rebuilt on every step",
