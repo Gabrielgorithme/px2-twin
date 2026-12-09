@@ -37,7 +37,10 @@ All measured on SwiftShader (the self-test's renderer), headless Edge 1600 x 100
 Run A: `fe_check.js` section 9 alone (`fecheck=1&femoveonly=1`, scratch runner), 12-09 ~14:05. Run B: the whole
 self-test, `test_fe_tex.py::test_fe_tex_browser_selftest` (below, "Tests").
 
-| Check | Limit | Result (run A, `measured`) |
+Run B (12-09 14:29-14:53, whole self-test, `pass: true`, 0 console errors) gave the same probe, hot-spot, byte and
+synthetic numbers as run A to the last digit. Where they differ, run B is written first.
+
+| Check | Limit | Result (`measured`) |
 |---|---|---|
 | Synthetic moving field (60 x 20 grid, 1,200 vertices, two paths end to end, 600 chunked rows, 4 pin sets incl. coarse boundary, both path ends, negative force): card vs `mvU` | 2e-4 | max 5.96e-7, all 1,200 drawn |
 | Vertex probe, real plate, full (39,768 vertices) at samples 29 / 50 / 82 / 92 / 107 vs `moving_5samples.f32` (FE-MOVE `live_u`, served by `/api/fe_check`) | 2e-4 | 1.19e-7 / 1.27e-7 / 1.49e-7 / 2.38e-7 / 2.09e-7, all vertices drawn, mode 3 |
@@ -45,14 +48,26 @@ self-test, `test_fe_tex.py::test_fe_tex_browser_selftest` (below, "Tests").
 | Mirror plate at sample 82 (same textures, same `feRow` object) | 2e-4 | 1.49e-7 full, 1.42e-7 lite |
 | Pins in the page's `fe_scales` = the check file's pins at the five samples | 1e-4 | equal |
 | Hot spot under the front pin (highest card u within 5 mm of the pin's point on the lower wall, Decision 2), samples 82 -> 92 -> 107 | travel within one station (0.95 mm), same direction | pin -18.785 / hot -19.207 mm (diff 0.422); pin -33.681 / hot -32.760 mm (diff 0.921); hot u 0.101 / 0.092 / 0.061 at z 14.90 |
-| 60 steps through the draw (samples 29..107, all 60 with pins, mode 3) vs FE colours off | on <= off | bufferData 7,694 / 7,694; bufferSubData 908 / 908; texImage2D, texSubImage2D, texStorage2D 0 / 0; compileShader 120 / 120 (the page compiles 2 per step with FE off too, Decision 4) |
-| No-load sample 108: baked field shown | mode 1, probe = `.dmesh.u.f16` | mode 1, max 1.19e-7; then sample 82 back in mode 3 |
-| FE shader programs | <= 5 | 3 in run A (`px2-fe-1` x 2, `px2-fe-3`; run A never draws the engineering look); run B: see Tests |
-| Frame, moving field on both plates vs plain (baked mode-1) field, same run, interleaved 4 x 8 frames, 320 x 200, sample 82 | <= 1.15 | 710.8 / 699.4 ms = 1.016 |
-| Moving files downloaded, lite vs full | <= 30 % | 10,558,928 / 42,295,264 B = 24.96 % |
+| 60 steps through the draw (samples 29..107, all 60 with pins, mode 3) vs FE colours off | on <= off | bufferData 7,694 / 7,694; bufferSubData 908 / 908; texImage2D, texSubImage2D, texStorage2D 0 / 0; compileShader B 0 / 0 (A 120 / 120, Decision 4) |
+| No-load sample 108: baked field shown | mode 1, probe = `.dmesh.u.f16` | mode 1, max 1.19e-7; then sample 82 back in mode 3 (same material object); compiles B 0 (baseline 0), FE programs unchanged |
+| FE shader programs | <= 5 | B 5 (`px2-fe-1` x 4: two looks x flat/smooth, `px2-fe-3` x 1); before the moving section, `new_fe_programs` 4 (unchanged limit 4) |
+| Frame, moving field on both plates vs plain (baked mode-1) field, same run, interleaved 4 x 8 frames, 320 x 200, sample 82 | <= 1.15 | B 676.1 / 670.2 ms = 1.009 (A 1.016) |
+| Moving files downloaded, lite vs full | <= 30 % | 10,558,928 / 42,295,264 B = 24.96 %; the whole plate (8d: display mesh + baked u + moving files) 10,821,801 / 43,334,081 B = 24.97 % |
+| Existing FE-DMESH same-run sample step, FE on vs off (8c, now with the moving field in the draw samples) | <= 1.15 | B 1.117 |
 
 Texture sizes on the card (half-float RGBA, 2048 texels wide), shared by the plate and its mirror:
 full coarse 32,456,704 B + fine 9,699,328 B; lite coarse 8,110,080 B + fine 2,424,832 B.
+
+## Tests
+- `tests/test_line_endings.py tests/test_fe_move.py px2_twin/web/3d/test_fe_tex.py -k "not browser"`: 23 passed, exit 0 (14:55; an earlier run under load hit one MemoryError in FE-MOVE's export test, which passed alone)
+- `px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest` (run B, 14:29-14:53, PC shared with the merge
+  suite): passed. Result block `pass: true`, every section OK, and pytest printed the pass mark. The closing summary line is
+  missing from my log: I started that run with a shell `&`, and the process ended before writing it.
+- `px2_twin/web/3d/ws_v/a/test_va_edge.py`: 2 passed (14:2x).
+- A first full run (14:15) failed at 8a: the field record waited for the 42 MB of full-level moving files, and 8a
+  waits 10 s for the full plate. Fixed in the viewer, not in the check: the baked field shows at once and the moving
+  lines attach when downloaded (Decision 7). Step 2 and 8d of the check now also wait for the moving lines (harness
+  waits, no limit changed).
 
 ## Not verified
 - The phone (no device here); a real GPU (all runs on SwiftShader, the self-test's renderer). The reference ran on
@@ -86,8 +101,9 @@ full coarse 32,456,704 B + fine 9,699,328 B; lite coarse 8,110,080 B + fine 2,42
    - *Alternatives:* `1 / allowable_MPa` in page code (the GPU-1 guard in `test_fe_tex.py` forbids it); inlining 5 x
      39,768 values into the self-test result.
    - *Why:* the page computes no allowable; the spec names "a check-only endpoint or file made by FE-MOVE's `live_u`".
-4. **Decided:** "no compile" is measured against the page's own baseline. With FE colours **off**, the page compiles
-   2 shaders on every sample step (120 per 60 steps). That is outside FE, and the moving field adds none (120 / 120).
+4. **Decided:** "no compile" is measured against the page's own baseline, not as compileShader == 0. In run A
+   (section 9 alone, sections 1-8 skipped) the page compiled 2 shaders per sample step with FE colours **off** as well
+   (120 / 120), presumably shaders that sections 1-8 would have warmed. In run B both counts are 0.
    The no-load check requires: compiles over [no-load step, loaded step] <= compiles over two loaded steps, the set of
    FE programs unchanged, and the mode-3 material swapped back (the same object as before).
    - *Alternatives:* compileShader == 0, which fails with FE off as well.
@@ -101,3 +117,10 @@ full coarse 32,456,704 B + fine 9,699,328 B; lite coarse 8,110,080 B + fine 2,42
      computed: pins and `u_peak_live` are the server's.
 6. **Decided:** the moving textures go to the card when the field is first shown (`renderer.initTexture`, any sample),
    not on the first loaded sample. Then a scrub into the draw uploads nothing.
+7. **Decided:** a moving field's record is ready as soon as the baked field is; the moving files (lite 10.6 MB,
+   full 42.3 MB) load in parallel and attach to the record (and to the mirror's: one shared download) when they
+   arrive, then the next paint draws loaded samples in mode 3.
+   - *Alternatives:* the record waits for all files (the first version). It broke the existing full-level step 8a
+     (10 s wait), and the plate stays uncoloured for the length of a 42 MB download.
+   - *Why:* nothing is shown wrong while it loads: until the lines arrive, every sample shows the baked field in mode 1,
+     as a no-load sample does today.
