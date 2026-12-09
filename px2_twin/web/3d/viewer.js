@@ -3260,8 +3260,8 @@ async function boot() {
     }
     drawNow();
     window.PX2V = { S, ready: true, select, setLook, setU, queueScrubU, flushDrawers, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),
-      feStress: S.feStress, setFeStress: (on) => overlays.setEnabled("fe_stress", !!on), setFeCase,
-      feMesh: () => (S.feMesh ? S.feMesh.state() : null), setFeMesh: (on) => overlays.setEnabled("fe_mesh", !!on), // VIEW-MESH setFeScaleMode, refreshEffort,
+      feStress: S.feStress, setFeStress: (on) => overlays.setEnabled("fe_stress", !!on), setFeCase, setFeScaleMode, refreshEffort,
+      feMesh: () => (S.feMesh ? S.feMesh.state() : null), setFeMesh: (on) => overlays.setEnabled("fe_mesh", !!on), // VIEW-MESH
       feState: () => (S.feStress ? JSON.parse(JSON.stringify(S.feStress.state)) : {}),
       fitSelected: (view = "iso", pad = 20) => S.selected && setView(view, new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(pad)),
       // TWIN-11
