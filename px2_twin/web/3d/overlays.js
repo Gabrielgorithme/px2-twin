@@ -424,4 +424,18 @@ export function registerDefaultOverlays(reg) {
     update: () => {},
     onToggle: (on, ctx) => ctx.onFeStress?.(on),
   });
+
+  // VIEW-MESH: the solved FE mesh's outer element edges on every part with an FE field (fe_mesh.js). Off by default;
+  // nothing is fetched until it is turned on.
+  reg.register({
+    key: "fe_mesh",
+    label: "FE mesh (solved element edges)",
+    defaultOn: false,
+    available: (ctx) =>
+      ctx.feAvailable
+        ? { ok: true }
+        : { ok: false, reason: "no FE fields discovered under data/fe_fields/" },
+    update: () => {},
+    onToggle: (on, ctx) => ctx.onFeMesh?.(on),
+  });
 }
