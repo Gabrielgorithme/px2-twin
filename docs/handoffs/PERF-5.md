@@ -88,6 +88,23 @@ sample step costs at most 3 records. Measured with the same weighting as `perf.j
   pytest.
 - Three in a row after the last code change (runs 1-3 of the evening): passed.
 
+## test_fe_tex.py on this branch (12-09 late evening): one failure, not from PERF-5
+The previous session's "12 min stall" was load, not a hang: `test_export_all_idempotent_and_never_solves` takes
+247 s and the browser self-test 591 s here (`--durations`, 23:08-23:24, other workers busy); a 20 min harness limit
+cut the first try. Result: **18 passed, 1 failed**: `test_fe_tex_browser_selftest`, only `moving.hot_spot_ok` false
+(every other `_ok` true, 0 console errors). Sample 92 → 107: pin travel -33.681 mm, hot vertex travel -34.747 mm,
+diff **1.066 mm > 0.95 mm** (one station). Hot vertex offsets from the pin at samples 82/92/107: -0.64, +0.16, -0.91 mm.
+Why it is not this branch: `hot_spot` is the argmax of `u` within ±5 mm of the pin on the MidPlateV2 full mesh
+(`fe_check.js:510-532`); its inputs are the exported field, the display mesh and `_check/moving_5samples`. PERF-5
+changes none of them (its JS changes: perf counters, the `?perf=1` Measure row, two DOM writes in the contour
+legend). Those inputs were last re-exported in `ce36aada` (FE-EXPORT, 12-09 18:36: MidPlateV2 dmesh
+`944c0ad69b2c` → `77e3592d0e12`, `moving_5samples` 795 → 893 kB), after FE-EXPORT's passing run 5. So main should
+show the same failure; it is the FE-EXPORT / FE-MOVE owner's to settle (re-pick the station spacing tolerance or the
+display mesh), not PERF-5's, and I changed no threshold.
+Confirmed: a second run of the self-test alone (23:25-23:36) gives the **same numbers exactly** (diffs 0.798 and
+1.066 mm, `hot_spot_ok` false, all else true): deterministic, not load. `git diff main HEAD -- data/ tools/fe px2_twin/api
+px2_twin/web/3d/ws_v/a/fe_check.js px2_twin/web/3d/test_fe_tex.py` is empty, so main has the same inputs.
+
 ## The PC's real numbers (`checks/perf_real.py`, visible Edge, RTX 3060 Laptop, D3D11)
 
 **Evening run (12-09 21:44, the one to use):** `docs/handoffs/perf_real/perf_real_pc_2026-12-09_evening.json`.
