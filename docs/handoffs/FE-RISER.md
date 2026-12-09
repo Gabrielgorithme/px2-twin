@@ -298,26 +298,20 @@ RiserClamp: session 2.
 
 ## Next steps (after session 4)
 
-Done in session 3: RiserLeft shot (31.0 MPa, converged) and dry fire (solved, not converged, see the spot table);
-`geom.py fuse_right` (`RiserRight_assembly.step`); `riser_right_case`; `clamp_case` and RiserClamp latched (8.2 MPa);
-`riser_dry_case` written; 29 field entries (RiserLeft shot added); `export-all` second run: 0 exported.
-Targeted tests: 62 passed, 1 failed (`test_every_solve_in_equilibrium_and_quoted_peaks_converged` on
-`riser_RiserLeftAsm_dry_fire_EA300_E40`, decision 15).
+Done in session 4 (all on the MSI, `PX2_FE_WHERE=local`): RiserClamp shot (8.0 MPa, cd42721eb908d103) and dry fire
+(42.9 MPa, a1bafa7ef5b37d89), converged, fields held back (decision 19); the riser's dry-fire slot end on a
+submodel, **344.7 MPa, converged, fails yield (margin 0.80)** (39b2262dad764fcf, decision 17); `fe.fix_field` and
+the `solver` key in `tools/fe`; 29 field entries, `export-all` second run 0 exported. Targeted tests: 64 passed,
+1 failed (`test_every_solve_in_equilibrium_and_quoted_peaks_converged`: u 1.249 on the slot-end submodel and the
+unconverged global dry-fire record, decisions 15 and 20; the test was not edited).
 
-**Winder is away (coordinator, 12-09 07:00): every solve runs on the MSI at about 3 GB per script at most.** The
-fused riser assembly needed 12 GB, so it has to be split before anything else runs:
-1. **Riser dry fire, converged (the open question: does the riser yield at the slot ends?).** Make it fit: a
-   submodel of the riser's seat zone (x −310..−245, y 14..30, the slot row) cut from the assembly, driven by the
-   displacements of the cached global solve 606b230d42945f75 on its cut faces (the global field is in
-   `C:/PX2work/fe_cache/606b230d42945f75/fields.npz`), refined at the three `RISER_SLOT_SPOTS`, two-density check
-   there. Or `riser_dry_case` (key 3c44122d7d16898e) with h 2.5 away from the refine balls if it fits under 3 GB.
-   Then replace the unconverged entry in `results.json` and the test passes again. If the slot ends stay above
-   276 MPa: the part's function first (what the slots are for), then the smallest change, numbers before and after
-   (no CAD change).
-2. **RiserRight:** not solved (stopped at 13 GB). It is the mirror of RiserLeft within 0.10 mm; either the same split
-   as 1 on `RiserRight_assembly.step`, or, if Gabriel accepts it, the RiserLeft fields as approximate mirrors
-   (DESIGN_LOCK §2: his decision per field).
-3. **RiserClamp shot and dry fire:** `--stage s3:clamp` re-runs them (latched comes from the cache); at h 1.0 it
-   peaked at 3.9 GB, so use h 1.5 with a refine ball at the groove end (−251.1, 0, 30.2) to stay under 3 GB. Loads:
-   FIX1 of 187d6b9e4ad2e1cc (shot: 678.7 N) and 606b230d42945f75 (dry fire: 2390 N) per side.
+Left:
+1. **Global dry-fire record:** `PX2_FE_WHERE=local python docs/fe/riser/run_fe_riser.py --stage s4dry` solves
+   `riser_dry_case` (slot balls, dense flange mask, `ITERATIVE CHOLESKY`, ~1.5 GB, one core) and replaces the
+   unconverged `riser_RiserLeftAsm_dry_fire_EA300_E40` entry (606b230d42945f75). If it replaces it, re-run the clamp
+   dry fire (`--stage s3:clamp:dry_fire_EA300_E40`: new FIX1) and keep `GLOBAL_DRY_KEY` for the submodel (its record
+   names the global it was driven by).
+2. **RiserRight:** `--stage s4right:latched_E40` (then `shot_154gr_E40`, `dry_fire_EA300_E40`) solves into the cache
+   only, with the iterative solver; record with `--stage s3:right` (cached, instant) and `register_fields.py`.
+3. The `u < 1` assertion on a recorded failing spot: the auditor's or Gabriel's call (decision 20).
 4. `python docs/fe/riser/register_fields.py`, `python -m tools.fe export-all` twice, the targeted tests.

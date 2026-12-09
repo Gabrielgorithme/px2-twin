@@ -487,6 +487,7 @@ def riser_right_case(lc: dict) -> dict:
     c["refine"] = [dict(r, at=_mp(r["at"])) for r in base["refine"]]
     c["peak_in"] = [_msel(sel) for sel in base["peak_in"]]
     c["not_converged"] = [dict(n, at_B=_mp(n["at_B"])) for n in base["not_converged"]]
+    c["solver"] = "ITERATIVE CHOLESKY"  # session 4: fits the MSI (PARDISO needed ~13 GB)
     return c
 
 
@@ -642,6 +643,13 @@ def main() -> None:
             del r
             gc.collect()
         res = d
+    if a.stage.startswith("s4right"):  # session 4: cache only (no results.json write); record later with s3:right
+        sts = a.stage.split(":")[1].split(",") if ":" in a.stage else list(RISER_RUNS)
+        for st in sts:
+            r = fe.solve(riser_right_case(load_cases()[st]), where=WHERE)
+            print(r.summary() if hasattr(r, "summary") else r, flush=True)
+            del r
+            gc.collect()
     if a.stage.startswith("s3"):  # s3, s3:clamp, s3:right, s3:clamp:latched_E40
         parts = a.stage.split(":")
         what = tuple(parts[1].split(",")) if len(parts) > 1 else ("clamp", "right")
