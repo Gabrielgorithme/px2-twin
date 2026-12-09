@@ -235,10 +235,16 @@ def main() -> None:
     ap.add_argument("--stage", default="ret")
     a = ap.parse_args()
     res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.is_file() else {"format": "px2.fe_riser", "cases": {}}
-    if a.stage in ("ret", "all"):
-        res["cases"].update(run_ret())
+    def save():
         OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
-    if a.stage in ("hold", "all"):
+
+    if a.stage == "all":  # most useful first: both latched retainers, the holders, then the rest
+        for runs in (RET_RUNS[:2], None, RET_RUNS[2:]):
+            res["cases"].update(run_hold() if runs is None else run_ret(runs))
+            save()
+    if a.stage == "ret":
+        res["cases"].update(run_ret())
+    if a.stage == "hold":
         res["cases"].update(run_hold())
     OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT}")
