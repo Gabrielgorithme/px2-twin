@@ -1601,6 +1601,75 @@ def T68_a_quick_run_that_selects_nothing_passes():
     assert res == "fail", ("without the marker the slow test runs", res, tail)
 
 
+
+def bg_setup(c: "Ctx", rail_ok: bool) -> None:
+    """Two sim packages, a quick test and a slow one that note where they run (worktree name) in test_runs.txt.
+    rail_ok False: the slow test fails once A's rail.py lands ("A work" no longer imports)."""
+    for d_rel in ("px2_twin/sims/bolt", "px2_twin/sims/shot"):
+        os.makedirs(os.path.join(c.main, *d_rel.split("/")), exist_ok=True)
+    for rel in ("px2_twin/__init__.py", "px2_twin/sims/__init__.py", "px2_twin/sims/bolt/__init__.py",
+                "px2_twin/sims/shot/__init__.py"):
+        open(os.path.join(c.main, *rel.split("/")), "w").write("")
+    open(os.path.join(c.main, "px2_twin", "sims", "bolt", "rail.py"), "w").write("X = 1\n")
+    open(os.path.join(c.main, "px2_twin", "sims", "shot", "sim.py"), "w").write("Y = 1\n")
+    open(os.path.join(c.main, "conftest.py"), "w", newline="\n").write(SLOW_CONFTEST)
+    note = ("    open(os.path.join(os.environ['PX2_ROOT'], 'test_runs.txt'), 'a').write("
+            "'{}@' + os.path.basename(os.getcwd()) + '\\n')\n")
+    open(os.path.join(c.main, "px2_twin", "sims", "bolt", "test_rail.py"), "w", newline="\n").write(
+        "import os, pytest\n@pytest.mark.slow\ndef test_rail_imports():\n" + note.format("rail_slow")
+        + ("    from px2_twin.sims.bolt import rail\n    assert rail.X == 1\n" if not rail_ok else ""))
+    open(os.path.join(c.main, "px2_twin", "sims", "shot", "test_sim.py"), "w", newline="\n").write(
+        "import os\ndef test_sim():\n" + note.format("sim_quick"))
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "sim packages, a quick and a slow test")
+
+
+@test
+def T69_background_full_suite_finds_a_red_main_without_gating_any_merge():
+    c = Ctx("t69", [task("A", 2, tests=""), task("B", 2, deps=("A",), tests="")],
+            {"A.builder": [W("px2_twin/sims/bolt/rail.py")], "B.builder": [W("px2_twin/sims/shot/sim.py")]},
+            merge_affected_only=True, tier3_always_full=False, full_suite_every=1, light_merge_paths=[],
+            suite_shards=2, merge_quick_marker="not slow", full_suite_background=True, full_bg_chunk_s=1)
+    bg_setup(c, rail_ok=False)
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=400)
+    assert c.st() == {"A": "done", "B": "done"}, (c.st(), out[-1500:])
+    assert "full suite in the background" in out and "full suite for" not in out, out[-1500:]
+    ran = test_runs(c)
+    assert "rail_slow@merge" not in ran, ("full_suite_every=1 no longer puts the slow test in a merge", ran)
+    assert "rail_slow@full" in ran, ("the background full suite ran the slow test on main", ran, out[-1500:])
+    assert re.search(r"MAIN IS RED: px2_twin/sims/bolt/test_rail\.py fail on main \w+ \(background full suite", out), out[-1500:]
+    assert "px2_twin/sims/bolt/test_rail.py" in c.text("MAIN_RED.md"), c.text("MAIN_RED.md")
+    st = json.load(open(os.path.join(c.root, "run2_state", "state.json")))
+    assert st.get("main_red") == ["px2_twin/sims/bolt/test_rail.py"], st.get("main_red")
+    main_now = git(c.main, "rev-parse", "main")
+    assert st["full_bg"]["last_sha"] == main_now and not st["full_bg"]["todo"], st.get("full_bg")
+    assert st.get("green_sha") != main_now, "a red cycle is not green"
+    assert "Run 2 stopped cleanly." in out, out[-800:]
+
+
+@test
+def T70_background_full_suite_green_sets_green_sha_and_clears_a_fixed_red_file():
+    c = Ctx("t70", [task("A", 2, tests="")], {"A.builder": [W("px2_twin/sims/shot/sim.py")]},
+            merge_affected_only=True, tier3_always_full=False, full_suite_every=1, light_merge_paths=[],
+            suite_shards=2, merge_quick_marker="not slow", full_suite_background=True, full_bg_chunk_s=1)
+    bg_setup(c, rail_ok=True)
+    os.makedirs(os.path.join(c.root, "run2_state"), exist_ok=True)
+    st0 = os.path.join(c.root, "run2_state", "state.json")
+    state = json.load(open(st0)) if os.path.exists(st0) else {}
+    state.setdefault("tasks", {}); state.setdefault("merges_since_full", 0)
+    state["main_red"] = ["px2_twin/sims/bolt/test_rail.py"]      # red earlier, fixed since: the cycle clears it
+    json.dump(state, open(st0, "w"))
+    open(os.path.join(c.root, "run2_state", "MAIN_RED.md"), "w").write("# Main is red\n")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=400)
+    assert c.st() == {"A": "done"}, (c.st(), out[-1500:])
+    ran = test_runs(c)
+    assert "rail_slow@full" in ran and "rail_slow@merge" not in ran, ran
+    assert "background full suite: green" in out, out[-1500:]
+    st = json.load(open(st0))
+    main_now = git(c.main, "rev-parse", "main")
+    assert st.get("green_sha") == main_now and st.get("merges_since_full") == 0, (st.get("green_sha"), main_now, st.get("merges_since_full"))
+    assert not st.get("main_red") and not os.path.exists(os.path.join(c.root, "run2_state", "MAIN_RED.md")), st.get("main_red")
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []

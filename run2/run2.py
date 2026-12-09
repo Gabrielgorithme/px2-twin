@@ -49,6 +49,7 @@ MAIN = os.path.join(ROOT, "main")
 STATE = os.path.join(ROOT, "run2_state")
 WT_DIR = os.path.join(ROOT, "wt2")
 MERGE_WT = os.path.join(WT_DIR, "merge")
+FULL_WT = os.path.join(WT_DIR, "full")      # the background full suite's worktree, detached at main
 STOP, STOP_NOW = os.path.join(STATE, "STOP"), os.path.join(STATE, "STOP_NOW")
 INBOX = os.path.join(STATE, "inbox")
 QUEUE_PATH = os.path.join(HERE, "QUEUE.json")
@@ -65,6 +66,9 @@ MERGE_WAIT: dict[str, dict] = {}    # audited tasks whose thread waits for the m
 MERGE_WAIT_LOCK = threading.Lock()
 MERGE_NOW: dict = {}                # the train in the merge worktree right now, for live.json
 TEST_LOCK = threading.Lock()
+TEST_WANT = [0]                     # test runs waiting for TEST_LOCK or TARGETED_LOCK: the background full suite yields to them
+TEST_WANT_LOCK = threading.Lock()
+BG_FULL: dict = {}                  # the background full suite's chunk right now, for live.json
 TARGETED_LOCK = threading.Lock()
 RATE_LIMIT_LOCK = threading.Lock()
 RATE_LIMIT_UNTIL = 0.0
@@ -95,6 +99,12 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # non-periodic full suite. The task's own targeted tests, Tier 3 trains and the periodic full suite
             # (full_suite_every) always run everything. "" runs everything every time.
             "merge_quick_marker": "",
+            # RUN 3 (12-09): the full suite leaves the merge path. Every merge is a quick one (the periodic full suite
+            # no longer gates a merge); a background thread runs the whole suite on main in chunks of about
+            # `full_bg_chunk_s` serial seconds, each started only when no merge and no test run is waiting. A file red
+            # there (and red again alone) marks main red (MAIN_RED.md); a cycle with nothing red sets green_sha.
+            "full_suite_background": False,
+            "full_bg_chunk_s": 480,
             "browser_test_paths": ["px2_twin/web/3d/**"],
             "browser_trigger_paths": ["px2_twin/web/**", "px2_twin/api/**", "px2_twin/twin/**", "px2_twin/effort/**",
                                       "px2_twin/core/cycle*", "data/twin/**"],
@@ -1216,9 +1226,34 @@ def can_run_targeted_parallel(settings: dict, tlist: list[str]) -> bool:
     return True
 
 
+class _Wanted:
+    """Take a test lock, counted in TEST_WANT while waiting for it (the background full suite looks at that).
+    lock=None: the caller already holds TEST_LOCK (the background full suite itself)."""
+
+    def __init__(self, lock):
+        self.lock = lock
+
+    def __enter__(self):
+        if self.lock is None:
+            return self
+        with TEST_WANT_LOCK:
+            TEST_WANT[0] += 1
+        try:
+            self.lock.acquire()
+        finally:
+            with TEST_WANT_LOCK:
+                TEST_WANT[0] -= 1
+        return self
+
+    def __exit__(self, *exc):
+        if self.lock is not None:
+            self.lock.release()
+        return False
+
+
 def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
               failed_files: list[str] | None = None, only_files: list[str] | None = None,
-              exclude_pats: list[str] | None = None, marker: str = "") -> tuple[str, float, str]:
+              exclude_pats: list[str] | None = None, marker: str = "", lock_held: bool = False) -> tuple[str, float, str]:
     """`marker` is a pytest -m expression (the merge train's quick runs); pytest's "nothing selected" is a pass.
     tests=None runs the full suite (or `only_files` / minus `exclude_pats`). Returns (pass / fail / timeout / stopped,
     seconds, tail of the output). `failed_files`, when given, receives the test files with a failing test (sharded
@@ -1231,8 +1266,8 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
     t0 = time.time()
     use_targeted_lock = (tests is not None and only_files is None and not exclude_pats
                          and can_run_targeted_parallel(settings, tlist))
-    lock = TARGETED_LOCK if use_targeted_lock else TEST_LOCK
-    with lock:
+    lock = None if lock_held else (TARGETED_LOCK if use_targeted_lock else TEST_LOCK)
+    with _Wanted(lock):
         t1 = time.time()
         sharded = (int(settings.get("suite_shards") or 1) > 1 or int(settings.get("suite_shards_max") or 0) > 1
                    or only_files is not None or bool(exclude_pats) or bool(marker))
@@ -2250,23 +2285,207 @@ def red_on_main(settings: dict, failed_files: list[str]) -> list[str]:
     return [f for f in here if f in still] if res == "fail" else []
 
 
-def note_main_red(st: dict, files: list[str], ids: list[str]) -> None:
+def note_main_red(st: dict, files: list[str], ids: list[str], sha: str = "") -> None:
     """Main fails these test files on its own (a slow test an earlier quick merge did not run). Said in the log and
-    kept in run2_state/MAIN_RED.md for the coordinator; the run goes on, and full runs judge trains without them."""
-    say(f"MAIN IS RED: {', '.join(files)} fail on main itself; the train {', '.join(ids)} is judged without them. "
-        "See run2_state/MAIN_RED.md")
+    kept in run2_state/MAIN_RED.md for the coordinator; the run goes on, and merges are judged without them.
+    ids: the train that found it; none when the background full suite did (at main commit `sha`)."""
+    if ids:
+        say(f"MAIN IS RED: {', '.join(files)} fail on main itself; the train {', '.join(ids)} is judged without them. "
+            "See run2_state/MAIN_RED.md")
+    else:
+        say(f"MAIN IS RED: {', '.join(files)} fail on main {sha[:10]} (background full suite, also when run alone); "
+            "merges are judged without them. See run2_state/MAIN_RED.md")
     with STATE_LOCK:
         st["main_red"] = sorted(set(st.get("main_red") or []) | set(files))
+        if sha:
+            st["main_red_sha"] = sha
         save_state_unlocked(st)
+    write_main_red(st)
+
+
+def write_main_red(st: dict) -> None:
+    """run2_state/MAIN_RED.md from state (`main_red`), or no file when main is not red."""
+    path = os.path.join(STATE, "MAIN_RED.md")
+    red = list(st.get("main_red") or [])
     try:
-        with open(os.path.join(STATE, "MAIN_RED.md"), "w", encoding="utf-8", newline="\n") as fh:
+        if not red:
+            if os.path.exists(path):
+                os.remove(path)
+            return
+        green, sha = st.get("green_sha") or "", st.get("main_red_sha") or ""
+        since = (f"\nCommits to look at (since the last green full suite): `git log --oneline {green[:10]}..{sha[:10] or 'main'}`\n"
+                 if green else "")
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(f"# Main is red ({now_iso()})\n\nThese test files fail on main on their own, most likely a slow test "
                      "that the quick merge runs (merge_quick_marker) left out:\n\n"
-                     + "".join(f"- {f}\n" for f in st["main_red"])
-                     + "\nFind the merge that broke it (`git log` on main, the run log), fix it on a task branch, and "
-                     "delete this file and `main_red` in state.json once main is green again.\n")
+                     + "".join(f"- {f}\n" for f in red) + since
+                     + "\nFind the merge that broke it (`git log` on main, the run log) and fix it on a task branch. The "
+                     "background full suite clears a file from this list once it passes on main again (or delete this "
+                     "file and `main_red` in state.json by hand).\n")
     except OSError:
         pass
+
+
+def clear_main_red(st: dict, files: list[str]) -> None:
+    """These files passed on main again (background full suite): off the red list."""
+    with STATE_LOCK:
+        st["main_red"] = [f for f in (st.get("main_red") or []) if f not in files]
+        if not st["main_red"]:
+            st.pop("main_red", None)
+            st.pop("main_red_sha", None)
+        save_state_unlocked(st)
+    say(f"main is green again for {', '.join(files)} (background full suite)"
+        + ("" if st.get("main_red") else "; MAIN_RED.md removed"))
+    write_main_red(st)
+
+
+# ---------------------------------------------------------------- background full suite
+def main_sha() -> str:
+    return git_out(MAIN, "rev-parse", "main")[1].strip()
+
+
+def tests_busy() -> bool:
+    """Someone needs the test machinery: a train in the merge worktree, a task waiting to merge, a suite holding
+    TEST_LOCK or a test run waiting for a lock. The background full suite starts no chunk then."""
+    with TEST_WANT_LOCK:
+        want = TEST_WANT[0]
+    with MERGE_WAIT_LOCK:
+        waiting = bool(MERGE_WAIT)
+    return bool(want or waiting or MERGE_NOW or TEST_LOCK.locked())
+
+
+def bg_full_pending(st: dict) -> bool:
+    """The background full suite has work: a cycle under way, or main moved since the last cycle (or green full run)."""
+    cyc = st.get("full_bg") or {}
+    if cyc.get("todo"):
+        return True
+    sha = main_sha()
+    return bool(sha) and sha not in (cyc.get("last_sha"), st.get("green_sha"))
+
+
+def collect_test_files(settings: dict, cwd: str) -> list[str] | None:
+    """Every test file pytest collects in `cwd`, or None when the collection is not clean."""
+    rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider"],
+                                  cwd, 900, compute_env(settings))
+    files: list[str] = []
+    for line in out.splitlines():
+        m = re.match(r"^(\S.*?\.py): (\d+)$", line.strip())
+        if m and m.group(1).replace("\\", "/") not in files:
+            files.append(m.group(1).replace("\\", "/"))
+    return files if flag == "ok" and rc == 0 and files else None
+
+
+def bg_full_step(settings: dict, st: dict) -> str:
+    """One chunk of the background full suite on main, in FULL_WT, holding TEST_LOCK (taken only when nobody waits
+    for tests). A cycle collects every test file at the main of its start, longest first (the slow files quick merges
+    skip come early), and runs them a chunk at a time on the main of the moment; a failing file is run again alone
+    (a test timed out by load passes there) and, red again, marks main red. Returns busy / idle / ran / stopped."""
+    if tests_busy() or not TEST_LOCK.acquire(blocking=False):
+        return "busy"
+    try:
+        if not os.path.isdir(FULL_WT):
+            rc, out = git_out(MAIN, "worktree", "add", "--detach", FULL_WT, "main")
+            if rc != 0:
+                say(f"background full suite: cannot make {FULL_WT}: {out[-300:]}")
+                return "stopped"
+        sha = main_sha()
+        with STATE_LOCK:
+            cyc = dict(st.get("full_bg") or {})
+        git_out(FULL_WT, "checkout", "-f", "--detach", sha)
+        times = load_suite_times()
+        if not cyc.get("todo"):
+            if sha in (cyc.get("last_sha"), st.get("green_sha")):
+                return "idle"
+            files = collect_test_files(settings, FULL_WT)
+            if files is None:
+                say(f"background full suite: the tests of main {sha[:10]} do not collect cleanly; skipped until main moves")
+                cyc.update(last_sha=sha, todo=[])
+                with STATE_LOCK:
+                    st["full_bg"] = cyc
+                    save_state_unlocked(st)
+                return "ran"
+            files.sort(key=lambda f: -times.get(f, 0.0))
+            cyc = {"sha0": sha, "started": now_iso(), "t0": time.time(), "n": len(files), "todo": files, "red": [],
+                   "flaky": [], "last_sha": cyc.get("last_sha", ""), "chunks": 0}
+            say(f"background full suite: {len(files)} test files of main {sha[:10]}, a chunk at a time between merges")
+        budget, chunk, tot = float(settings.get("full_bg_chunk_s") or 480), [], 0.0
+        for f in cyc["todo"]:
+            t = times.get(f, 30.0)
+            if chunk and tot + t > budget:
+                break
+            chunk.append(f)
+            tot += t
+        here = [f for f in chunk if os.path.isfile(os.path.join(FULL_WT, *f.split("/")))]
+        BG_FULL.update(sha=sha[:10], files=len(here), left=len(cyc["todo"]), of=cyc["n"], since=now_iso())
+        failed: list[str] = []
+        res, secs, tail = ("pass", 0.0, "") if not here else run_tests(
+            settings, FULL_WT, None, settings["suite_timeout_s"], failed, only_files=here, lock_held=True)
+        if res == "stopped":
+            return "stopped"
+        still: list[str] = []
+        if res == "fail":
+            bad = [f for f in (failed or here) if f in here]
+            again: list[str] = []
+            r2, _, _ = run_tests(settings, FULL_WT, None, settings["suite_timeout_s"], again, only_files=bad, lock_held=True)
+            if r2 == "stopped":
+                return "stopped"
+            still = [f for f in bad if f in again] if r2 == "fail" else []
+            flaky = [f for f in bad if f not in still]
+            if flaky:
+                say(f"background full suite: {', '.join(flaky)} failed in a chunk and passed alone (load-sensitive, not red)")
+                cyc["flaky"] = sorted(set(cyc["flaky"]) | set(flaky))
+            if still:
+                cyc["red"] = sorted(set(cyc["red"]) | set(still))
+                note_main_red(st, still, [], sha)
+        elif res != "pass":
+            cyc["tries"] = cyc.get("tries", 0) + 1
+            if cyc["tries"] < 2:
+                say(f"background full suite: a chunk ended '{res}' ({', '.join(here[:3])}{' ...' if len(here) > 3 else ''}); tried again later")
+                with STATE_LOCK:
+                    st["full_bg"] = cyc
+                    save_state_unlocked(st)
+                return "ran"
+            say(f"background full suite: a chunk ended '{res}' twice; its files are left out of this cycle: {', '.join(here)}")
+            cyc["red"] = sorted(set(cyc["red"]) | {f"{f} ({res})" for f in here})
+        cyc.pop("tries", None)
+        back = [f for f in (st.get("main_red") or []) if f in here and f not in still and res in ("pass", "fail")]
+        if back:
+            clear_main_red(st, back)
+        cyc["todo"] = [f for f in cyc["todo"] if f not in chunk]
+        cyc["chunks"] = cyc.get("chunks", 0) + 1
+        if not cyc["todo"]:
+            mins = (time.time() - float(cyc.get("t0") or time.time())) / 60
+            cyc["last_sha"] = cyc["sha0"]
+            with STATE_LOCK:
+                if not cyc["red"] and not st.get("main_red"):
+                    st["green_sha"] = cyc["sha0"]
+                    st["merges_since_full"] = 0
+            if not cyc["red"]:
+                say(f"background full suite: green, {cyc['n']} test files from main {cyc['sha0'][:10]} in {cyc['chunks']} "
+                    f"chunk(s), {mins:.0f} min" + (f" (load-sensitive: {', '.join(cyc['flaky'])})" if cyc["flaky"] else ""))
+            else:
+                say(f"background full suite: done with main {cyc['sha0'][:10]} in {mins:.0f} min; red: {', '.join(cyc['red'])}")
+        with STATE_LOCK:
+            st["full_bg"] = cyc
+            save_state_unlocked(st)
+        return "ran"
+    finally:
+        BG_FULL.clear()
+        TEST_LOCK.release()
+
+
+def bg_full_loop(settings: dict, st: dict, stop: threading.Event) -> None:
+    """The background full suite's thread: a chunk whenever the tests are free, until the run stops."""
+    while not (stop.is_set() or os.path.exists(STOP) or os.path.exists(STOP_NOW)):
+        try:
+            r = bg_full_step(settings, st)
+        except Exception:
+            import traceback
+            say("background full suite error (it pauses 10 min):\n" + traceback.format_exc()[-1500:])
+            r = "error"
+        if r == "stopped":
+            return
+        stop.wait({"ran": 3, "busy": 20, "idle": 30}.get(r, 600))
 
 
 def train_culprit(settings: dict, cars: list[tuple[dict, str]], failed_files: list[str]) -> dict | None:
@@ -2315,7 +2534,8 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
     sha = cars[-1][1]
     if len(cars) > 1:
         say(f"merge train: {', '.join(ids)} merged together, one test run for all")
-    periodic_full = st["merges_since_full"] + len(cars) >= settings["full_suite_every"]
+    bg_full = bool(settings.get("full_suite_background"))       # the full suite runs on main in the background
+    periodic_full = not bg_full and st["merges_since_full"] + len(cars) >= settings["full_suite_every"]
     tier3_full = bool(settings.get("tier3_always_full", True)) and any(t["tier"] == 3 for t, _ in cars)
     need_full = tier3_full or periodic_full
     affected_on = bool(settings.get("merge_affected_only"))
@@ -2344,7 +2564,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
                 affected_ran = True
                 rem_full = max(int(settings["full_suite_every"]) - (st["merges_since_full"] + len(cars)), 0)
                 head = (f"affected merge of {', '.join(ids)}{f' (-m {quick!r})' if quick else ''}: {aff_why}; "
-                        f"full suite in {rem_full} merge(s)")
+                        + ("full suite in the background" if bg_full else f"full suite in {rem_full} merge(s)"))
                 say(head + ": " + " ".join(tl_aff[:12]) + (" ..." if len(tl_aff) > 12 else ""))
                 MERGE_NOW["phase"] = "affected tests"
                 res, suite_s, tail = run_tests(settings, MERGE_WT, None, settings["suite_timeout_s"],
@@ -2413,6 +2633,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
         if complete_full:
             st["green_sha"] = sha
             if st.pop("main_red", None):        # a full run passed: main is green again
+                st.pop("main_red_sha", None)
                 try:
                     os.remove(os.path.join(STATE, "MAIN_RED.md"))
                 except OSError:
@@ -2892,6 +3113,8 @@ def write_live(Q: dict, st: dict, active: dict, since: dict, args: argparse.Name
             "sw": {"busy_by": users, "merging": [k for k in active if sw(k) and k not in users],
                    "halted_by": [t["id"] for t in tasks if t.get("needs_sw") and st["tasks"][t["id"]]["status"] == "needs_human"]},
             "merge": dict(MERGE_NOW),
+            "full_bg": dict(BG_FULL, todo=len((st.get("full_bg") or {}).get("todo") or []),
+                            green_sha=(st.get("green_sha") or "")[:10], main_red=list(st.get("main_red") or [])),
             "queue": {"loaded": Q["loaded"], "tasks": len(tasks), "error": Q["error"], "error_at": Q["error_at"]},
             "pending_inbox": pending_inbox()})
     except OSError:
@@ -2991,6 +3214,11 @@ def run_loop(args: argparse.Namespace) -> int:
         return 4
     run_start_iso = now_iso()
     say(f"Run 2 started (workers={workers}, cad={args.cad}, stay={bool(args.stay)})")
+    bg_on = bool(settings.get("full_suite_background"))
+    bg_stop = threading.Event()
+    bg_thread = threading.Thread(target=bg_full_loop, args=(settings, st, bg_stop), daemon=True) if bg_on else None
+    if bg_thread:
+        bg_thread.start()
     idle_said: tuple | None = None
 
     def idle_picture() -> tuple:
@@ -3022,7 +3250,8 @@ def run_loop(args: argparse.Namespace) -> int:
             write_reports(Q["tasks"], st, True, args.cad, queue_notes(Q))
             write_live(Q, st, active, since, args, workers, run_start_iso)
             if not active:
-                if not waiting and not args.stay and not someone_will_submit():
+                if (not waiting and not args.stay and not someone_will_submit()
+                        and not (bg_thread and bg_thread.is_alive() and bg_full_pending(st))):
                     break
                 if not waiting and idle_said != idle_picture():
                     hands = [t["id"] for t in Q["tasks"] if st["tasks"][t["id"]]["status"] == HAND]
@@ -3059,6 +3288,9 @@ def run_loop(args: argparse.Namespace) -> int:
             fut.result()
           except Exception as exc:
             park(st, tid, f"{tid}: orchestrator error", repr(exc))
+    bg_stop.set()
+    if bg_thread:       # a chunk under way ends first (STOP_NOW kills it)
+        bg_thread.join(timeout=float(settings["suite_timeout_s"]) * 2)
     for what in apply_inbox(st, set(Q["tmap"]), Q["loaded_ts"]):
         say(what)
     write_reports(Q["tasks"], st, False, args.cad, queue_notes(Q))
