@@ -2124,7 +2124,7 @@
   "riser_RiserClamp1_dry_fire_EA300_E40": {
    "part": "RiserClamp#1",
    "state": "dry_fire_EA300_E40",
-   "fe_key": "a1bafa7ef5b37d89",
+   "fe_key": "039cefc0597ad924",
    "load": {
     "name": "dry_fire_EA300_E40",
     "case_group": "dry_fire",
@@ -2141,23 +2141,23 @@
    },
    "clamp_source": {
     "riser_case": "riser_RiserLeftAsm_dry_fire_EA300_E40",
-    "riser_fe_key": "606b230d42945f75",
+    "riser_fe_key": "508ec309ab445a78",
     "fix1_N": [
-     2217.518,
-     -871.6151,
-     -189.3987
+     2233.821,
+     -873.0023,
+     -191.8408
     ]
    },
-   "peak_vm": 42.852529203989945,
+   "peak_vm": 42.953880860251736,
    "peak_at": [
     -251.15859500030157,
     -0.049999999999883235,
     30.175103562551563
    ],
-   "u": 0.15526278697097806,
+   "u": 0.15563000311685413,
    "converged": true,
-   "change_pct": 0.941086997619374,
-   "eq_err_pct": 9.186897486318367e-11,
+   "change_pct": 0.9736365221043093,
+   "eq_err_pct": 1.6661542795019947e-10,
    "eq_ok": true,
    "unmasked": {
     "vm": null,
@@ -2165,26 +2165,26 @@
    },
    "reaction_audit": {
     "applied_N": [
-     -4435.035999999996,
-     4.547473508864641e-13,
-     378.79740000000004
+     -4467.641999999996,
+     1.4779288903810084e-12,
+     383.6816000000002
     ],
-    "applied_mag_N": 4451.183190067864,
-    "ref_load_N": 4451.183190067864,
+    "applied_mag_N": 4484.087043127344,
+    "ref_load_N": 4484.087043127344,
     "ref_kind": "applied_resultant",
     "total_reaction_N": [
-     4435.036,
-     4.0888e-09,
-     -378.7974
+     4467.642,
+     7.469702e-09,
+     -383.6816
     ],
-    "total_reaction_mag_N": 4451.183190067867,
+    "total_reaction_mag_N": 4484.087043127348,
     "equilibrium_residual_N": [
      3.637978807091713e-12,
-     4.089254747350887e-09,
-     5.684341886080802e-14
+     7.47117992889038e-09,
+     1.7053025658242404e-13
     ],
-    "equilibrium_error_N": 4.089256365997703e-09,
-    "equilibrium_error_pct": 9.186897486318367e-11,
+    "equilibrium_error_N": 7.47118081656607e-09,
+    "equilibrium_error_pct": 1.6661542795019947e-10,
     "equilibrium_ok": true,
     "per_fix": {
      "FIX0": {
@@ -2194,11 +2194,11 @@
       "n_nodes": 1056,
       "stabilizer": false,
       "force_N": [
-       4435.036,
-       4.0888e-09,
-       -378.7974
+       4467.642,
+       7.469702e-09,
+       -383.6816
       ],
-      "mag_N": 4451.183190067867,
+      "mag_N": 4484.087043127348,
       "pct_of_applied": 100.00000000000007
      }
     },
