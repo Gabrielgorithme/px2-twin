@@ -36,11 +36,11 @@ ALLOW_6061 = 276.0
 # retainer layouts (z of the faces read from the twin GLB: seat face, flange top, boss end, straight post band)
 RET = {
     "TopCylLimbRetainer#1": dict(seat=25.9, seat_n=-1.0, flange=(25.9, 29.9), boss=(24.65, 25.9), boss_end=24.65,
-                                 post=(32.6, Z_UPPER[1]), root=(29.85, 31.6), corner_z=29.9, limb=Z_UPPER),
+                                 post=(33.0, Z_UPPER[1]), root=(29.85, 31.6), corner_z=29.9, limb=Z_UPPER),
     "BottomCylLimbRetainer#1": dict(seat=20.9, seat_n=1.0, flange=(16.9, 20.9), boss=(20.9, 22.15), boss_end=22.15,
-                                    post=(Z_LOWER[0], 14.2), root=(15.2, 16.95), corner_z=16.9, limb=Z_LOWER),
+                                    post=(Z_LOWER[0], 13.8), root=(15.2, 16.95), corner_z=16.9, limb=Z_LOWER),
     "TopCylLimbRetainer#2": dict(seat=20.9, seat_n=1.0, flange=(16.9, 20.9), boss=(20.9, 22.15), boss_end=22.15,
-                                 post=(Z_LOWER[0], 14.2), root=(15.2, 16.95), corner_z=16.9, limb=Z_LOWER),
+                                 post=(Z_LOWER[0], 13.8), root=(15.2, 16.95), corner_z=16.9, limb=Z_LOWER),
 }
 
 
@@ -91,7 +91,8 @@ def retainer_case(part: str, lc: dict, h: float = 1.0) -> dict:
     nm = part.split("#")[0].replace("CylLimbRetainer", "Ret") + part.split("#")[1]
     return dict(
         name=f"riser_{nm}_{lc['name']}",
-        geometry={"part": part},
+        # the 12-05_b STEP (true R~2 root blend): the faceted twin GLB blend did not converge (+7.7 % at h 0.09)
+        geometry=str(REPO / "docs" / "fe" / "inputs" / "riser" / (part.replace("#", "_") + ".step")),
         material="6061-T6",
         fix=_ret_fix(g),
         loads=[fe.force(patch, F)],
@@ -99,6 +100,8 @@ def retainer_case(part: str, lc: dict, h: float = 1.0) -> dict:
         refine=[{"at": [tc[0], tc[1], 0.5 * (z0 + z1)], "r": 3.0, "h": 0.3}],
         peak_in={"box": [[tc[0] - 3.2, tc[1] - 3.2, z0], [tc[0] + 3.2, tc[1] + 3.2, z1]]},
         not_converged=ret_not_converged(part, lc),
+        second_order_linear=1,  # straight-edged C3D10: gmsh ScaledJac fails on the STEP's tangent blends (as FE-CAM)
+        high_order_optimize=0,
         allowable=ALLOW_6061,
     )
 

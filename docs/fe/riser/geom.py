@@ -23,7 +23,7 @@ SRC = Path("C:/Users/gabri/OneDrive/PX2/STEP/PX2_2026-12-05_b.STEP")
 OUT_DIR = REPO / "docs" / "fe" / "inputs" / "riser"
 CHECK = OUT_DIR / "geometry_check.json"
 PARTS = ["RiserLeft#1", "RiserRight#1", "RiserClamp#1", "RearLimbHolder#1", "RearLimbHolder#2",
-         "FrontLimbHolder#1"]
+         "FrontLimbHolder#1", "TopCylLimbRetainer#1", "BottomCylLimbRetainer#1", "TopCylLimbRetainer#2"]
 
 
 def step_path(part: str) -> Path:
