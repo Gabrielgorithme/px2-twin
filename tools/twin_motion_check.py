@@ -63,8 +63,8 @@ their slots, with what the viewer draws (``cock(payload)``):
       0.1 mm;
     - pins on their slot paths: every sample and the midpoint to the next (pose blended as playback.js does), each
       carriage pin centre (rear, front, closer rod: the carriage cad_pose points moved as the carriage is drawn) and
-      each cushion (its bore centre and its bounding-box centre, moved as the cushion is drawn: its own pose, else the
-      carriage's) against the centreline of the slot it runs in, within ``PATH_MM`` 0.1 mm. Centrelines from the CAD
+      each cushion (its bore centre, and its centre on its long axis: the bore plus the along-axis offset of its mesh
+      centroid, part map reference_points; moved as the cushion is drawn: its own pose, else the carriage's) against the centreline of the slot it runs in, within ``PATH_MM`` 0.1 mm. Centrelines from the CAD
       (data/cad_snapshots/2026-12-01_asbuilt.json pin_paths, the SolidWorks PinPaths sketch; the body plates are
       unchanged since): rear slot z 6.0 from the rear cap centre x -184.9697 to the front cap -17.7297; front slot
       z 17.0 from x -179.6497 to -15.2097, then the stow arc about (-15.2097, 0) R 17.0 (slot walls R 14.9 / 19.166,
@@ -618,6 +618,8 @@ def cock(payload: dict, mesh: str | None = None) -> dict[str, Any]:
     pins_cad = {k: np.array([c2b(q)]) for k, q in PIN_C.items()}
     bbox = {p["node"]: p["bbox_B"] for p in pj["parts"]}
     cush = {pid: P[pid] for pid in CUSHION_PIN if pid in P}
+    centroid = {r["feature"]: r["centroid_B"] for p in cush.values() for r in p.get("reference_points", [])
+                if r.get("centroid_B")}  # the mesh centroid (tools/twin_cushions.py), else the bbox centre
     paths = slot_paths()
 
     # held poses per sample (animate.js hold), then the drawn pose of a cushion (own, else ride_with carriage)
@@ -666,9 +668,14 @@ def cock(payload: dict, mesh: str | None = None) -> dict[str, Any]:
                 ax = axis_cad + (pose["angle_deg"] - cad["angle_deg"])
                 dev = _ang180(ax - tan)
                 d_c = 0.0
+                cc = cush[pid]["cad_pose"]
+                ca, sa = math.cos(math.radians(cc["angle_deg"])), math.sin(math.radians(cc["angle_deg"]))
                 for nd in cush[pid]["nodes"]:
-                    b = bbox[nd]
-                    c = np.array([[(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, (b[0][2] + b[1][2]) / 2]])
+                    g = centroid.get(nd) or [(b0 + b1) / 2 for b0, b1 in zip(*bbox[nd])]
+                    # the oblong's centre on its long axis: the centroid's along-axis offset from the bore, in the CAD
+                    # (across the axis the trimmed closer oblong is not symmetric: shape, not placement)
+                    u = (g[0] - cc["origin_B"][0]) * ca + (g[2] - cc["origin_B"][2]) * sa
+                    c = np.array([[cc["origin_B"][0] + u * ca, g[1], cc["origin_B"][2] + u * sa]])
                     q = _place(pose, cad, c)[0]
                     d_c = max(d_c, on_path(paths[k], (q[0], q[2]))[0])
                 r["cushions"][pid] = {"bore_mm": round(d_b, 4), "centre_mm": round(d_c, 4), "axis_deg": round(ax, 3),

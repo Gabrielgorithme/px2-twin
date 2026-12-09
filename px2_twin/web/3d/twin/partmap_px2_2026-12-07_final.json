@@ -703,28 +703,48 @@
      "feature": "2x2 Oblong Slider_RearPin_D5#1",
      "angle_deg": 0.0,
      "slot_tangent_deg": 0.0,
-     "off_tangent_deg": 0.0
+     "off_tangent_deg": 0.0,
+     "centroid_B": [
+      -18.6773,
+      12.5219,
+      6.0
+     ]
     },
     {
      "point": "2x2 Oblong Slider_RearPin_D5#2 long axis",
      "feature": "2x2 Oblong Slider_RearPin_D5#2",
      "angle_deg": 0.0,
      "slot_tangent_deg": 0.0,
-     "off_tangent_deg": 0.0
+     "off_tangent_deg": 0.0,
+     "centroid_B": [
+      -18.6773,
+      -12.5219,
+      6.0
+     ]
     },
     {
      "point": "4.3x0 Oblong Slider#1 long axis",
      "feature": "4.3x0 Oblong Slider#1",
      "angle_deg": 0.0,
      "slot_tangent_deg": 0.0,
-     "off_tangent_deg": 0.0
+     "off_tangent_deg": 0.0,
+     "centroid_B": [
+      -18.3011,
+      5.35,
+      6.0
+     ]
     },
     {
      "point": "4.3x0 Oblong Slider#2 long axis",
      "feature": "4.3x0 Oblong Slider#2",
      "angle_deg": 0.0,
      "slot_tangent_deg": 0.0,
-     "off_tangent_deg": 0.0
+     "off_tangent_deg": 0.0,
+     "centroid_B": [
+      -18.3011,
+      -5.35,
+      6.0
+     ]
     }
    ],
    "residual_mm": 0.0,
@@ -762,28 +782,48 @@
      "feature": "2x1 Oblong Slider#1",
      "angle_deg": -104.0,
      "slot_tangent_deg": -104.0001,
-     "off_tangent_deg": 0.0001
+     "off_tangent_deg": 0.0001,
+     "centroid_B": [
+      1.2853,
+      4.8952,
+      -4.1127
+     ]
     },
     {
      "point": "2x1 Oblong Slider#2 long axis",
      "feature": "2x1 Oblong Slider#2",
      "angle_deg": -104.0,
      "slot_tangent_deg": -104.0001,
-     "off_tangent_deg": 0.0001
+     "off_tangent_deg": 0.0001,
+     "centroid_B": [
+      1.2853,
+      -4.8952,
+      -4.1127
+     ]
     },
     {
      "point": "2x2 Oblong Slider#1 long axis",
      "feature": "2x2 Oblong Slider#1",
      "angle_deg": -104.0,
      "slot_tangent_deg": -104.0001,
-     "off_tangent_deg": 0.0001
+     "off_tangent_deg": 0.0001,
+     "centroid_B": [
+      1.2853,
+      12.532,
+      -4.1127
+     ]
     },
     {
      "point": "2x2 Oblong Slider#2 long axis",
      "feature": "2x2 Oblong Slider#2",
      "angle_deg": -104.0,
      "slot_tangent_deg": -104.0001,
-     "off_tangent_deg": 0.0001
+     "off_tangent_deg": 0.0001,
+     "centroid_B": [
+      1.2853,
+      -12.532,
+      -4.1127
+     ]
     }
    ],
    "residual_mm": 0.0,
@@ -819,14 +859,24 @@
      "feature": "2x1 Oblong Slider Trimmed#1",
      "angle_deg": -95.9895,
      "slot_tangent_deg": -60.074,
-     "off_tangent_deg": -35.9155
+     "off_tangent_deg": -35.9155,
+     "centroid_B": [
+      -7.0189,
+      4.8499,
+      7.9005
+     ]
     },
     {
      "point": "Mirror2x1 Oblong Slider Trimmed#1 long axis",
      "feature": "Mirror2x1 Oblong Slider Trimmed#1",
      "angle_deg": -95.9895,
      "slot_tangent_deg": -60.074,
-     "off_tangent_deg": -35.9155
+     "off_tangent_deg": -35.9155,
+     "centroid_B": [
+      -7.0189,
+      -4.8499,
+      7.9005
+     ]
     }
    ],
    "residual_mm": 0.0,

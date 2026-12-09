@@ -109,25 +109,26 @@ def patch(pm: dict, mesh_id: str, build: str) -> dict:
         a = math.degrees(math.atan2(v[1, -1], v[0, -1]))
         a = min((a, a + 180.0, a - 180.0, a + 360.0, a - 360.0), key=lambda b: abs(((b - tangent[pin]) + 180) % 360 - 180))
         a = tangent[pin] + (((a - tangent[pin]) + 180) % 360 - 180)
-        groups[pin].append((n, a))
-    moved = {n for v in groups.values() for n, _ in v}
+        groups[pin].append((n, a, [_r(v) for v in m.centroid]))
+    moved = {n for v in groups.values() for n, _, _ in v}
     car["nodes"] = sorted(set(car["nodes"]) - moved)
     car["n_nodes"] = len(car["nodes"])
     for pid, pin in PARTS.items():
         rows = groups[pin]
         if not rows:
             continue
-        angs = [a for _, a in rows]
+        angs = [a for _, a, _ in rows]
         pm["parts"][pid] = {
-            "animated": True, "nodes": sorted(n for n, _ in rows), "n_nodes": len(rows),
+            "animated": True, "nodes": sorted(n for n, _, _ in rows), "n_nodes": len(rows),
             "cad_pose": {"origin_B": [_r(pins[pin][0]), 0.0, _r(pins[pin][1])], "axis_B": AXIS_XZ,
                          "angle_deg": _r(float(np.mean(angs)))},
             "method": ("TWIN-COCK (tools/twin_cushions.py): origin = the carriage's " + pin + " pin placed with the "
                        "carriage cad_pose; angle = long axis of the oblong's mesh vertices in XZ (mean over the nodes), "
                        "the end nearest the slot's forward tangent"),
             "reference_points": [{"point": f"{n} long axis", "feature": n, "angle_deg": _r(a),
-                                  "slot_tangent_deg": _r(tangent[pin]), "off_tangent_deg": _r(a - tangent[pin])}
-                                 for n, a in rows],
+                                  "slot_tangent_deg": _r(tangent[pin]), "off_tangent_deg": _r(a - tangent[pin]),
+                                  "centroid_B": c}
+                                 for n, a, c in rows],
             "residual_mm": 0.0, "reason": None, "ride_with": "carriage",
             "slot_tangent_at_cad_pose_deg": _r(tangent[pin]), "slot_tangent_source": tangent_src[pin],
         }
