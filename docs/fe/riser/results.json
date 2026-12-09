@@ -1,0 +1,390 @@
+{
+ "format": "px2.fe_riser",
+ "cases": {
+  "riser_RearHolder1_latched_E40": {
+   "part": "RearLimbHolder#1",
+   "state": "latched_E40",
+   "fe_key": "6b6857dbf93094a0",
+   "load": {
+    "name": "latched_E40",
+    "case_group": "latched",
+    "E_GPa": 40.0,
+    "why": "full draw on the nut (STR-03: latched = full draw)",
+    "crown_N": 637.3381254911505,
+    "rear_N": 551.388655103061,
+    "crown_s": 19.969766732312365,
+    "strain_root_pct": 0.732794968172554,
+    "source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full",
+    "axial_N": 379.3142857142857,
+    "axial_source": "BAL-04 static full draw 'tip clamp axial 663.8 N' (draw_force, E35), x 40/35 (E scaling)",
+    "clamp_N_cam": 758.6285714285714
+   },
+   "cushion": null,
+   "peak_vm": 90.33744999429764,
+   "peak_at": [
+    -342.9453506814789,
+    55.68314782222596,
+    29.85372937337236
+   ],
+   "u": 0.32730960142861465,
+   "converged": false,
+   "change_pct": -0.10094850078925519,
+   "eq_err_pct": 2.2583881348110176e-05,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": null,
+    "at": null
+   },
+   "reaction_audit": {
+    "applied_N": [
+     -1018.198700091913,
+     868.8535621290528,
+     0.0
+    ],
+    "applied_mag_N": 1338.5197440804543,
+    "ref_load_N": 1338.5197440804543,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     1018.199,
+     -868.8536,
+     3.206804e-10
+    ],
+    "total_reaction_mag_N": 1338.5199968001823,
+    "equilibrium_residual_N": [
+     0.00029990808695856686,
+     -3.787094726703799e-05,
+     3.206804e-10
+    ],
+    "equilibrium_error_N": 0.00030228971082415775,
+    "equilibrium_error_pct": 2.2583881348110176e-05,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1699,
+      "stabilizer": false,
+      "force_N": [
+       1257.173,
+       -1078.69,
+       13.44638
+      ],
+      "mag_N": 1656.5738357115583,
+      "pct_of_applied": 123.76162869749845
+     },
+     "FIX1": {
+      "index": 1,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 573,
+      "stabilizer": false,
+      "force_N": [
+       -238.9739,
+       209.8366,
+       -13.44638
+      ],
+      "mag_N": 318.3091715861709,
+      "pct_of_applied": 23.780685566565563
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "fake convergence blocked: local mesh near (-342.95, 55.68, 29.85) mm did not refine (tets 55->56, nodes 103->100, local h 0.686->0.739 mm)"
+   ]
+  },
+  "riser_RearHolder1_shot_154gr_E40": {
+   "part": "RearLimbHolder#1",
+   "state": "shot_154gr_E40",
+   "fe_key": "f34ecab44a558d5a",
+   "load": {
+    "name": "shot_154gr_E40",
+    "case_group": "shot_peak",
+    "E_GPa": 40.0,
+    "why": "release snap: full-draw bending pair (limb not yet moved) + 154 gr clamp peak along the limb",
+    "crown_N": 637.3381254911505,
+    "rear_N": 551.388655103061,
+    "crown_s": 19.969766732312365,
+    "strain_root_pct": 0.732794968172554,
+    "source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full",
+    "axial_N": 804.0,
+    "axial_source": "BAL-04 154 gr lumped shot peak 'tip-on-limb 1407 N' (E35), x 40/35 (E scaling)",
+    "clamp_N_cam": 1608.0
+   },
+   "cushion": null,
+   "peak_vm": 107.70442860051436,
+   "peak_at": [
+    -342.5731891149615,
+    55.87325893670053,
+    18.449499619680882
+   ],
+   "u": 0.39023343695838536,
+   "converged": true,
+   "change_pct": -0.17299651615514908,
+   "eq_err_pct": 2.5677175921379296e-05,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": null,
+    "at": null
+   },
+   "reaction_audit": {
+    "applied_N": [
+     -1838.6284990610975,
+     649.0200600488317,
+     0.0
+    ],
+    "applied_mag_N": 1949.8158364074934,
+    "ref_load_N": 1949.8158364074934,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     1838.628,
+     -649.0201,
+     7.024958e-11
+    ],
+    "total_reaction_mag_N": 1949.8153791033678,
+    "equilibrium_residual_N": [
+     -0.0004990610975710297,
+     -3.995116821897682e-05,
+     7.024958e-11
+    ],
+    "equilibrium_error_N": 0.0005006576424572652,
+    "equilibrium_error_pct": 2.5677175921379296e-05,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1699,
+      "stabilizer": false,
+      "force_N": [
+       2155.819,
+       -761.1187,
+       -12.49383
+      ],
+      "mag_N": 2286.266242597034,
+      "pct_of_applied": 117.25549664266987
+     },
+     "FIX1": {
+      "index": 1,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 573,
+      "stabilizer": false,
+      "force_N": [
+       -317.191,
+       112.0986,
+       12.49383
+      ],
+      "mag_N": 336.6486631356627,
+      "pct_of_applied": 17.26566462584142
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": []
+  },
+  "riser_RearHolder1_dry_fire_EA300_E40": {
+   "part": "RearLimbHolder#1",
+   "state": "dry_fire_EA300_E40",
+   "fe_key": "e825e65fa939299e",
+   "load": {
+    "name": "dry_fire_EA300_E40",
+    "case_group": "dry_fire",
+    "E_GPa": 40.0,
+    "why": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb",
+    "crown_N": 200.22094477958547,
+    "rear_N": 156.69693160841706,
+    "crown_s": 16.314532538486137,
+    "strain_root_pct": 0.1980397600423802,
+    "source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.brace",
+    "axial_N": 1894.5,
+    "axial_source": "DRY-PAST case (b) EA 300 kN peak 'tip on limb 3789 N' (not E-scaled)",
+    "clamp_N_cam": 3789.0
+   },
+   "cushion": null,
+   "peak_vm": 237.5457878677934,
+   "peak_at": [
+    -341.5315577152089,
+    59.4927971010435,
+    30.567941476204524
+   ],
+   "u": 0.8606731444485268,
+   "converged": true,
+   "change_pct": 1.6539295924295299,
+   "eq_err_pct": 6.80418584958853e-06,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": null,
+    "at": null
+   },
+   "reaction_audit": {
+    "applied_N": [
+     -3741.0052562280516,
+     -677.9501356118069,
+     0.0
+    ],
+    "applied_mag_N": 3801.9385467813627,
+    "ref_load_N": 3801.9385467813627,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     3741.005,
+     677.9501,
+     1.565947e-11
+    ],
+    "total_reaction_mag_N": 3801.938288309663,
+    "equilibrium_residual_N": [
+     -0.0002562280515121529,
+     -3.5611806879387586e-05,
+     1.565947e-11
+    ],
+    "equilibrium_error_N": 0.0002586909646101493,
+    "equilibrium_error_pct": 6.80418584958853e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1737,
+      "stabilizer": false,
+      "force_N": [
+       4141.592,
+       1045.276,
+       -16.20438
+      ],
+      "mag_N": 4271.492571990636,
+      "pct_of_applied": 112.35038440078911
+     },
+     "FIX1": {
+      "index": 1,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 573,
+      "stabilizer": false,
+      "force_N": [
+       -400.5872,
+       -367.3256,
+       16.20438
+      ],
+      "mag_N": 543.7469844977389,
+      "pct_of_applied": 14.301835177164111
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": []
+  },
+  "riser_FrontHolder1_latched_E40": {
+   "part": "FrontLimbHolder#1",
+   "state": "latched_E40",
+   "fe_key": "8841d04a49de6dfa",
+   "load": {
+    "name": "latched_E40",
+    "case_group": "latched",
+    "E_GPa": 40.0,
+    "why": "full draw on the nut (STR-03: latched = full draw)",
+    "crown_N": 637.3381254911505,
+    "rear_N": 551.388655103061,
+    "crown_s": 19.969766732312365,
+    "strain_root_pct": 0.732794968172554,
+    "source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full",
+    "axial_N": 379.3142857142857,
+    "axial_source": "BAL-04 static full draw 'tip clamp axial 663.8 N' (draw_force, E35), x 40/35 (E scaling)",
+    "clamp_N_cam": 758.6285714285714
+   },
+   "cushion": {
+    "N": 398.7,
+    "source": "docs/strings/clamp_edge_pick_results.json results.asis_tpu50w5_E35.states.full cushion_R_N_per_limb (TPU 95A E 50 MPa nominal, assumed; draw_force root option)"
+   },
+   "peak_vm": 150.6027627281834,
+   "peak_at": [
+    -275.2999275168349,
+    88.66489777135878,
+    30.394393963927637
+   ],
+   "u": 0.5456621837977659,
+   "converged": false,
+   "change_pct": 0.19653717453966613,
+   "eq_err_pct": 5.841735515132551e-06,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": null,
+    "at": null
+   },
+   "reaction_audit": {
+    "applied_N": [
+     -206.38230656475008,
+     770.2292538829024,
+     0.0
+    ],
+    "applied_mag_N": 797.3999999999994,
+    "ref_load_N": 797.3999999999994,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     206.3823,
+     -770.2293,
+     -1.704992e-11
+    ],
+    "total_reaction_mag_N": 797.4000428466128,
+    "equilibrium_residual_N": [
+     -6.5647500946397486e-06,
+     -4.6117097554088105e-05,
+     -1.704992e-11
+    ],
+    "equilibrium_error_N": 4.6581998997666925e-05,
+    "equilibrium_error_pct": 5.841735515132551e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1896,
+      "stabilizer": false,
+      "force_N": [
+       120.4031,
+       -461.6034,
+       -2.984444
+      ],
+      "mag_N": 477.0571373401295,
+      "pct_of_applied": 59.826578547796565
+     },
+     "FIX1": {
+      "index": 1,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 236,
+      "stabilizer": false,
+      "force_N": [
+       120.734,
+       -138.8626,
+       4.915518
+      ],
+      "mag_N": 184.0752094986403,
+      "pct_of_applied": 23.084425570433964
+     },
+     "FIX2": {
+      "index": 2,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 223,
+      "stabilizer": false,
+      "force_N": [
+       -34.75475,
+       -169.7633,
+       -1.931074
+      ],
+      "mag_N": 173.29512318944805,
+      "pct_of_applied": 21.732521092230773
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "fake convergence blocked: local mesh near (-275.30, 88.66, 30.39) mm did not refine (tets 38->38, nodes 65->65, local h 0.992->0.991 mm)"
+   ]
+  }
+ }
+}

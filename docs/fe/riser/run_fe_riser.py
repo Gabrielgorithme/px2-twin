@@ -172,6 +172,11 @@ def front_holder_case(lc: dict, cushion_N: float, h: float = 0.8) -> dict:
         loads=loads,
         h=h,
         allowable=ALLOW_6061,
+        # the two 3 mm arms that carry the cushions are cantilevers from the slot: lock their roots (z 30.05 / 16.75)
+        # along the whole width (the automatic ball did not refine there on the first run)
+        refine=[{"at": B(s_, 11.0, z_), "r": 2.2, "h": 0.3} for z_ in (30.3, 16.5) for s_ in (4.4, 7.4, 10.4, 13.4,
+                                                                                            16.4, 19.4)],
+        h_peak=0.15,
     )
 
 

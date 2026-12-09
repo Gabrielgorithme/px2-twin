@@ -1,0 +1,129 @@
+# FE-RISER: the parts that hold the limb roots, in CalculiX (session 1 of 2)
+
+**Plain summary (for Gabriel).** Every number is `simulated` unless marked. Loads are the limb-root reactions of the
+existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST), nothing re-derived. All parts are
+6061-T6 in the CAD (yield 276 MPa).
+
+- **Each limb root sits on two supports:** the round post of a CylLimbRetainer presses on its compression face at the
+  front (s ≈ 20 mm from the clamp point), and the RearLimbHolder's flat presses on its tension face at the back (s −56
+  to −43); the limb's push along its length goes into the RearLimbHolder's back lip (the butt face, s −58). The
+  retainer post is a 30 mm cantilever out of the riser; the rear holder is screwed to the riser edge by three M4x8.
+- **Closest to its limit today: the RearLimbHolder in a dry fire,** 237.5 MPa (margin 1.16 to yield) at the inside
+  corner where the butt lip meets the slot over the riser, from DRY-PAST's 1.9 kN push per limb along the limb. It
+  does not yield, but that push is 3.8 kN on the three M4 screws, more than their clamp can hold by friction
+  (assumed 0.2 × 3 × 3.5 kN), so the holder would slip onto the screw shanks; the FE assumes it does not.
+- **The retainer posts** carry 112–118 MPa at the root blend at full draw (latched, E 40), margin 2.3. That is with the
+  twin's default root model, which leaves the TPU LimbCushion out. With the cushion squeezed as drawn the post load
+  rises 1.4× (TPU 50 MPa) to 2.1× (TPU 100 MPa, E 40): 170–245 MPa latched, up to 254 MPa at the rear stop (margin
+  1.09). The cushion stiffness is the number that decides this part; it has never been measured.
+- **Normal shooting (154 gr) is not worse than full draw for the posts**: at release the limbs have not moved yet, so
+  the root bending is the full-draw one; only the push along the limb grows (rear holder 107.7 MPa, margin 2.56).
+- **The CAD has two retainers in one place:** `TopCylLimbRetainer-2` sits exactly where `BottomCylLimbRetainer-1` is
+  (lower left limb), 3161 mm³ of overlap (CAD-09 interference export). Only one can be built; both are solved and both
+  fields are in the twin. No CAD change here (Gabriel 12-08: no resize, report only).
+- **Not done yet (session 2):** RiserLeft / RiserRight plates, RiserClamp, and the FrontLimbHolder result (its solve was
+  running at hand-over). See `## Next steps`.
+
+## 1. Geometry
+
+| Part | Mesh source | Volume vs twin | Box vs twin | Note |
+|---|---|---|---|---|
+| TopCylLimbRetainer#1, #2; BottomCylLimbRetainer#1 | 12-05_b STEP (`docs/fe/inputs/riser/*.step`) | +0.10 / +0.10 / +0.17 % | ≤ 0.015 mm | the closed twin GLB was tried first: its faceted R≈2 root blend did not converge (+7.7 % at h 0.09) |
+| RearLimbHolder#1, #2 | 12-05_b STEP | +0.17 % | 0.067 mm | twin GLB solid not closed |
+| FrontLimbHolder#1 | 12-05_b STEP | +0.03 % | 0.000 mm | |
+| RiserLeft#1, RiserRight#1, RiserClamp#1 | 12-05_b STEP (extracted, not solved yet) | −0.08 / −0.12 / −0.06 % | 0.000 / 0.000 / 0.030 mm | twin Riser GLBs not closed |
+
+`docs/fe/riser/geom.py` matches each STEP volume by volume (1 %) then box, re-imports it alone, meshes its surface
+and compares the true node box (the OCC box is padded up to 4.2 mm on curved faces) and the centroid
+(`docs/fe/inputs/riser/geometry_check.json`, SHA-256 per file, tested). The STEP centroids equal the CAD mass
+properties (RiserLeft (−285.84, 45.86, 23.55), RearLimbHolder (−332.11, 65.41, 23.40)).
+
+Mirror (right side = y-mirror of the left, mapped with `mirror_parts`): twin GLB vertices of the right part vs the
+mirrored left part, nearest-vertex distance p95 / max: retainers 0.19 / 0.41 mm (same part re-oriented; the M3 relief
+cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm further in −y), RearLimbHolder
+0.23 / 1.33 (open GLB), Riser 0.10 / 1.05. Volumes equal to 0.1 mm³.
+
+## 2. Loads (`docs/fe/riser/loads.py`, per limb, E 40; E 35 in the same file)
+
+| Case (group) | Crown on retainer (−n) | Rear flat (+n) | Push on butt (−s) | Source |
+|---|---|---|---|---|
+| brace | 200.2 N at s 16.31 | 156.7 N | 39.4 N | clamp_edge_pick_results asis_E40 brace; DRY-PAST (b) brace axial_clamp 68.87 N × 40/35 / 2 |
+| latched = full draw | 637.3 N at s 19.97 | 551.4 N | 379.3 N | asis_E40 full; BAL-04 tip clamp 663.8 N × 40/35 / 2 |
+| rear stop (cocking) | 667.5 N | 588.8 N | 393.5 N | asis_E40 rear_stop; BAL-04 688.7 N |
+| 154 gr shot peak | 637.3 N | 551.4 N | 804.0 N | release snap at the full-draw pose; BAL-04 clamp 1407 N × 40/35 / 2 |
+| dry fire EA 300 (b) | 200.2 N | 156.7 N | 1894.5 N | brace pair bounds 6 mm past brace; DRY-PAST tip on limb 3789 N / 2, not E-scaled |
+| with TPU cushion (sensitivity) | 909.5 (TPU 50, E35) / 1323.8 N (TPU 100, E40) | 434.2 / 457.9 N | as above | asis_tpu50w5_E35 / asis_tpu100w5_E40 full; cushion 398.7 / 777.1 N on the FrontLimbHolder |
+
+## 3. Supports and interfaces (all `assumed`)
+
+- Retainer: bonded on the flange seat face, flange rim and boss (rigid riser pocket, M5 + 3 × M3 preloaded joint);
+  the crown load is a uniform line load on the crown face at the sim's contact abscissa, ±1.2 mm, over the straight
+  post (z 33.0–60 upper, −13.2–13.8 lower): the limb edge is assumed to clear the R≈2 root blend. The M5 through
+  screw is left out of the post's bending (conservative); its preload compression is not in the field.
+- Rear / front holder: bonded on the riser-edge face and under the M4 heads (preloaded joint, no opening, no slip).
+  Interface between limb and parts: frictionless contact in the sim, applied here as tractions.
+- Equilibrium: every solve closes to 0.00 % (reaction audit in `docs/fe/riser/results.json`).
+
+## 4. Spot table (6061-T6, allowable Sy 276 MPa, CAD material)
+
+| Part, spot | Case | vM (MPa) | Two-density | Margin | Note |
+|---|---|---|---|---|---|
+| TopCylLimbRetainer#1, post-root blend, +n side | latched E40 | 116.4 (118.2 on the same blend, 0.7 mm away) | +0.3 % | 2.33 | hand check: line load 637 N, lever 14.1 mm to the blend end, tube Ø9.7/5.1: 109 MPa nominal |
+| BottomCylLimbRetainer#1, root blend | latched E40 | 111.6 | +0.1 % | 2.47 | 116.6 MPa in compression on the −n side, 2.6 mm from the −75° relief cut |
+| TopCylLimbRetainer#2 (duplicate, lower slot) | latched E40 | 116.0 (117.4) | −0.4 % | 2.35 | |
+| TopCylLimbRetainer#1 | brace E40 | 33.5 | −0.1 % | 8.2 | |
+| Retainer post with TPU 50 / 100 | latched | 169 / 245 | linear scaling of the row above | 1.63 / 1.13 | rear stop TPU 100 E40: 254 MPa, margin 1.09 |
+| RearLimbHolder#1, slot corner at the butt lip | 154 gr shot E40 | 107.7 | −0.2 % | 2.56 | lower slot corner |
+| RearLimbHolder#1, same corner, top | dry fire EA 300 | **237.5** | +1.7 % | **1.16** | governing; M4 joint slips (see summary) |
+| RearLimbHolder#1 | latched E40 | 90.1 | −0.2 % (first run) | 3.06 | re-run with both corners locked pending (guard tripped on a re-mesh) |
+
+No spot fails. Gabriel's 12-08 rule (no resize in Run 3) overrides the acceptance line's "smallest change": nothing
+is proposed.
+
+## not_converged (never quoted as stresses)
+
+- Retainer post root at the three M3 screw-head relief cuts (−165°, −75°, +15° about the post axis): the cut meets the
+  flange face with no fillet (twin GLB profile r 5.0 straight down to the face). On the GLB mesh it read 136 → 167 →
+  244 MPa as the mesh went 0.34 → 0.17 → 0.09 mm (compression side). Radius 2 mm, in each field.
+- End of the crown line load next to the root blend (load model, not geometry): 133 MPa at 0.66 mm from it on the GLB
+  mesh, +9.9 %. On the brace case the top end of the line (z 60) reads 62 MPa; it is a contact-zone value of the
+  uniform-traction model (STR-08 gives the real contact pressure, 224–284 MPa on the R1.0 blend).
+
+## Decisions
+
+1. **Bending pair of the shot and the dry fire not scaled up.** The root moment follows the limb's curvature; at the
+   release snap (BAL-04: peaks before the bow moves) it is the full-draw one, and after departure the root strain
+   never exceeds full draw (BAL-04: 0.30 % < 0.770 %). The extra tip load goes along the limb into the butt.
+   Alternatives: scale the whole pair by the clamp force (×2.1 shot, ×5.7 dry fire: no physical basis, the clamp
+   force is mostly axial) or by the brace ratio. Recorded in `loads.py`.
+2. **Retainers meshed from the STEP, not the closed GLB**: the GLB's faceted root blend did not converge; the STEP's
+   true blend converges to 0.1–0.4 %.
+3. **Default root model (no TPU cushion) for the fields; the cushion as a stated sensitivity.** The twin's sims run
+   without it; the factor 1.4–2.1 is given in the spot table and the field note. Alternative: bake the TPU 100 bound
+   into the field (would disagree with every other twin channel).
+4. **Field scaling channel `limb_strain_pct`** (root moment ∝ E × strain); E40 basis, so E35 reads 12.5 % high
+   (conservative). The rear-holder latched field carries a ratio check against `clamp_N`; its shot and dry-fire
+   fields are baked (`mode: none`): two loads that do not scale together.
+5. **Peak window on the retainer root blend** (+n side box): the relief-cut corners and the line-load end are
+   modelling or geometry singularities and are listed above. The box missed the blend's maximum by 0.7 mm on Top#1
+   (118.2 vs 116.4 MPa, same fine mesh); the table quotes both, margins use the higher.
+6. **No change proposed** (DESIGN_LOCK §2, Gabriel 12-08 supersedes the acceptance line's "smallest change").
+
+## Next steps (session 2)
+
+Done: loads, STEP extraction + checks for all 9 parts, retainer solves (Top#1, Bottom#1, Top#2 latched; Top#1 brace;
+Bottom#1 brace was running), rear holder shot / dry fire, front holder (running at hand-over).
+
+1. Finish the batch (all cached solves resume in seconds):
+   `python docs/fe/riser/run_fe_riser.py --stage hold` (re-solves the latched rear holder with both slot corners
+   locked) then `python docs/fe/riser/run_fe_riser.py --stage all` (rebuilds `results.json` from the checkpoint
+   `scratch/fe_riser_ckpt.json` / cache; two processes wrote it concurrently in session 1).
+2. RiserLeft (+ mirror RiserRight) and RiserClamp: one model, RiserLeft STEP + RiserClamp STEP tied at the four
+   M4x18 holes (fe.tie), loaded by the retainer flange reactions (the two retainers of a slot together: 2 × crown at
+   the pocket, from the retainer FE reaction FIX0–FIX3), the rear-holder screw reactions (FIX0/FIX1 of the holder
+   solves), the front-holder reactions; held where the riser meets the body (M4x12 countersunk at x −241.6 and the
+   rail interface; check the CAD mates in `data/cad_exports/2026-12-01_CAD-09_raw/`). Cases latched, shot, dry fire.
+3. `python docs/fe/riser/register_fields.py`, then `python -m tools.fe export-all` twice (second run: all "skip"),
+   then `pytest tests/test_fe_riser.py`. Retainer and front-holder fields can use the display mesh if the STEP
+   surface is within 0.5 % of the GLB area; otherwise set `display_mesh: false` as for the rear holder.
+4. Widen the retainer peak window to ±5 mm (the blend maximum sits 0.7 mm outside it) if the solves are redone.
