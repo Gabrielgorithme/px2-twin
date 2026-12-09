@@ -10,7 +10,7 @@ import { GLTFLoader } from "three/addons/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, ENGINEERING, realAppearance } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
-import { EffortView, effortColour, effortBands, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio } from "./effort.js";
+import { EffortView, effortColour, effortBands, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio, tagText } from "./effort.js";
 import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH } from "./cycle.js";
@@ -788,7 +788,7 @@ function syncTreeLi(li, node, st) {
   m.textContent = x.tag;
   m.dataset.u = x.kind === "value" ? String(x.u) : "";
   m.style.background = x.kind === "value" ? x.colour : NO_SIM_CSS; // no value = plain grey (Gabriel 12-09)
-  m.style.color = x.kind === "value" && x.u > 0.45 && x.u <= 1 ? "#111" : "#fff"; // white on the no-value grey #6f747c (4.7:1)
+  m.style.color = x.kind === "value" ? tagText(x.colour) : "#fff"; // black or white per colour (>= 4.5:1); white on the no-value grey #6f747c (4.7:1)
   m.title = x.kind === "value" ? `${x.part} · ${x.row}` : x.kind === "none" ? `modelled (${x.parts.join(", ")}), no value here: ${x.why}` : `no model${x.group ? `: ${x.group}` : ""}`;
 }
 
