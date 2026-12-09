@@ -8,6 +8,9 @@
 //   - VIEW-BLACK (Gabriel 12-08, OLED): Black is Dark with every background at true black (#000000): page, panels,
 //     3D viewport, 2D figure paper (ws/theme.js PAPER_BLACK). The body carries both va-dark and va-black, so every
 //     dark rule applies and a.css swaps only the surfaces.
+//   - GPU-3, two FE picture choices under Colour: "Fade support artefacts" (on by default: the FE model's held faces,
+//     exporter bc_regions, drawn faded toward grey, never hidden) and "Legend-true colours" (off by default: FE colours
+//     unlit and not tone mapped, so a pixel is its legend swatch). Remembered ("px2.va.feheld", "px2.va.fetrue").
 // Both choices are remembered in localStorage ("px2.va.theme", "px2.va.colour"). ?theme=dark|black|light and
 // ?colour=effort|materials override them for one visit (screenshots, links) without being remembered.
 import * as THREE from "three";
@@ -16,6 +19,8 @@ import { setPaintTheme } from "../../ws/theme.js"; // TWIN-EDGE: the 2D figures 
 const KEY_THEME = "px2.va.theme";
 const KEY_COLOUR = "px2.va.colour";
 const KEY_OUTLINES = "px2.va.outlines"; // TWIN-EDGE
+const KEY_FEHELD = "px2.va.feheld"; // GPU-3
+const KEY_FETRUE = "px2.va.fetrue"; // GPU-3
 const params = new URLSearchParams(location.search);
 const body = document.body;
 
@@ -24,7 +29,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: not remembered */ } },
 };
 
-export const look = { theme: "light", colour: "effort", outlines: "on", lightBg: null, darkBg: null, blackBg: null };
+export const look = { theme: "light", colour: "effort", outlines: "on", feheld: "on", fetrue: "off", lightBg: null, darkBg: null, blackBg: null };
 
 function gradientTex(top, bottom) {
   const c = document.createElement("canvas");
@@ -98,6 +103,27 @@ export function setOutlines(v, remember = false) {
   V.requestDraw?.();
 }
 
+// GPU-3: fade the FE model's held faces (default on) / legend-true FE colours (default off)
+export function setFeHeld(v, remember = false) {
+  look.feheld = v === "off" || v === "0" ? "off" : "on";
+  mark("feheld", look.feheld);
+  if (remember) store.set(KEY_FEHELD, look.feheld);
+  const V = window.PX2V;
+  if (!V?.S?.feStress) return;
+  V.S.feStress.setFadeHeld(look.feheld === "on");
+  V.refreshEffort?.();
+  V.requestDraw?.();
+}
+export function setFeTrue(v, remember = false) {
+  look.fetrue = v === "on" || v === "1" ? "on" : "off";
+  mark("fetrue", look.fetrue);
+  if (remember) store.set(KEY_FETRUE, look.fetrue);
+  const V = window.PX2V;
+  if (!V?.S?.feStress) return;
+  V.S.feStress.setLegendTrue(look.fetrue === "on");
+  V.requestDraw?.();
+}
+
 // the Inspect drawer's overlay checkbox is the same switch: follow it
 function follow() {
   const V = window.PX2V;
@@ -123,6 +149,10 @@ export function initLookUi() {
     seg("Colour", "colour", [["effort", "Effort", "parts coloured by load / allowable (stress / allowable)"],
       ["fe", "FE stress", "per-vertex 3D FE stress / allowable (CalculiX); parts without a field keep effort colour"],
       ["materials", "Materials", "effort colours off: the real CAD materials (limbs black), for a render"]], look.colour, setColour),
+    seg("Fade support artefacts", "feheld", [["on", "On", "FE stress: the model's held faces (supports) drawn faded, values kept (remembered)"],
+      ["off", "Off", "FE stress: held faces in full colour"]], look.feheld, setFeHeld),
+    seg("Legend-true colours", "fetrue", [["off", "Off", "FE stress lit like the other parts"],
+      ["on", "On", "FE stress unlit and not tone mapped: each pixel is its legend colour (remembered)"]], look.fetrue, setFeTrue),
     seg("Outlines", "outlines", [["on", "On", "thin part outlines, to tell touching parts apart"], ["off", "Off", "no outlines"]], look.outlines, setOutlines),
   ];
   if (pop) for (const r of rows) pop.insertBefore(r, first);
@@ -137,6 +167,8 @@ export function bootLook() {
   const c = params.get("fe") === "1" ? "fe" : params.get("colour") || store.get(KEY_COLOUR) || "effort";
   setColour(c, false);
   setOutlines(params.get("outlines") || store.get(KEY_OUTLINES) || "on", false);
+  setFeHeld(store.get(KEY_FEHELD) || "on", false);
+  setFeTrue(store.get(KEY_FETRUE) || "off", false);
   document.getElementById("overlay-toggles")?.addEventListener("change", () => setTimeout(follow, 0));
 }
 

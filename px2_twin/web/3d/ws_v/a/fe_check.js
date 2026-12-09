@@ -10,6 +10,7 @@ import {
   FE_BANDS,
   FE_FRAG_MAIN,
   FE_FRAG_PARS,
+  FE_HELD_DIM,
   FE_KMAX,
   FE_OVER_LIMIT,
   feBands,
@@ -49,9 +50,11 @@ export function vertexProbe(geom, mode, U, R = window.PX2V.S.looks.renderer) {
 
 // Ramp probe (from docs/fe/twin_gpu/fe_gpu_reference.js): a quad where u runs from -0.1 to 1.3 over 1400 pixels,
 // coloured by the same fragment text, written as sRGB bytes by its own four-line encoder.
-export function rampProbe(bands, mark, R = window.PX2V.S.looks.renderer) {
-  const W = 1400, U = feUniforms(); U.uFeBands.value = bands; U.uFeHeldDim.value = 0;
-  const mat = new THREE.ShaderMaterial({ uniforms: { ...U, uMark: { value: new THREE.Vector2(mark, 0) } },
+// GPU-3 opts: held (flag 2 on every pixel), heldDim (uFeHeldDim), edgeAA (uFeEdgeAA, 0 unless given), edgeLine.
+export function rampProbe(bands, mark, R = window.PX2V.S.looks.renderer, opts = {}) {
+  const W = 1400, U = feUniforms(); U.uFeBands.value = bands; U.uFeHeldDim.value = opts.heldDim ?? 0;
+  U.uFeEdgeAA.value = opts.edgeAA ?? 0; U.uFeEdgeLine.value = opts.edgeLine ?? 0;
+  const mat = new THREE.ShaderMaterial({ uniforms: { ...U, uMark: { value: new THREE.Vector2(mark, opts.held ? 1 : 0) } },
     vertexShader: `varying float vFeU;\nvarying vec2 vFeMark;\nuniform vec2 uMark;\nvoid main() {\n  vFeU = mix(-0.1, 1.3, uv.x);\n  vFeMark = uMark;\n  gl_Position = vec4(position.xy, 0.0, 1.0);\n}`,
     fragmentShader: `${FE_FRAG_PARS}\nvec3 oetf(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }\nvoid main() {\n  vec4 diffuseColor = vec4(1.0);${FE_FRAG_MAIN}\n  gl_FragColor = vec4(oetf(diffuseColor.rgb), 1.0);\n}` });
   const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); q.frustumCulled = false;
@@ -645,6 +648,150 @@ async function movingChecks(V, S, fe, renderer, midPart, mirPart) {
   out.pass = out.synthetic.ok && out.pins_match && out.refused_publicly === 403 && out.probe_ok && out.hot_spot_ok && out.uploads_ok
     && out.no_load_ok && out.programs_ok && out.frame_ratio_ok && out.lite_ok && out.status_note;
   await waitLevel(null);
+  return out;
+}
+
+// ------------------------------------------------------------------ GPU-3: held faces, band-edge smoothing, legend-true
+const s2l = (b) => { const c = b / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+const l2s = (c) => Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055));
+const maxDiff = (a, b) => Math.max(...[0, 1, 2].map((c) => Math.abs(a[c] - b[c])));
+function fnv(px) { let h = 0x811c9dc5; for (let i = 0; i < px.length; i++) { h ^= px[i]; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); }
+
+async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uploadsOff) {
+  const out = {};
+  fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+  // 10a. Held faces in the ramp probe: flag 2 faded (fade on), plain (fade off), flag 1 + 2 magenta; three u values
+  const at = (r, u) => { const j = Math.round(((u + 0.1) / 1.4) * r.W - 0.5); return [r.px[4 * j], r.px[4 * j + 1], r.px[4 * j + 2]]; };
+  const us = [0.2, 0.5, 0.8];
+  const rOn = rampProbe(0, 0, renderer, { held: true, heldDim: FE_HELD_DIM });
+  const rOff = rampProbe(0, 0, renderer, { held: true, heldDim: 0 });
+  const rBoth = rampProbe(0, 1, renderer, { held: true, heldDim: FE_HELD_DIM });
+  out.held_probe = us.map((u) => {
+    const plain = hex(feColour(u, 0));
+    const faded = plain.map((b) => l2s(s2l(b) * (1 - FE_HELD_DIM) + 0.35 * FE_HELD_DIM));
+    const gOn = at(rOn, u), gOff = at(rOff, u), gBoth = at(rBoth, u);
+    return { u, faded_expected: faded, faded_got: gOn, fade_on_diff: maxDiff(gOn, faded), plain_got: gOff, fade_off_diff: maxDiff(gOff, plain),
+      both_flags_got: gBoth, both_flags_diff: maxDiff(gBoth, hex(NOT_CONVERGED_COLOUR)) };
+  });
+  out.held_probe_ok = out.held_probe.every((r) => r.fade_on_diff <= 1 && r.fade_off_diff <= 1 && r.both_flags_diff === 0);
+  // the mid plate's held vertices carry flag 2 (exporter bc_regions, display or twin vertices)
+  const bcVerts = new Set((fdMid.bcRegions || []).flatMap((b) => b.vertices || []));
+  let nFlag2 = 0, nFlag2NotListed = 0;
+  for (let v = 0; v < fdMid.flags.length; v++) if (fdMid.flags[v] === 2) { nFlag2++; if (!bcVerts.has(v)) nFlag2NotListed++; }
+  out.mid_held = { regions: (fdMid.bcRegions || []).map((b) => [b.where, (b.vertices || []).length]), flag2: nFlag2, flag2_not_listed: nFlag2NotListed,
+    peak_vertex_flag: fdMid.flags[iPeak], dim_uniform: midPart.mesh.material.userData.fe.uFeHeldDim.value };
+  out.mid_held_ok = nFlag2 > 0 && nFlag2NotListed === 0 && fdMid.flags[iPeak] !== 2 && out.mid_held.dim_uniform === (fe.fadeHeld ? FE_HELD_DIM : 0);
+  // a v1.1 field without bc_regions loads as before: no flag 2
+  const legacy = fe._buildRecord({ ...fdMid.meta, bc_regions: undefined, dmesh_bc_regions: undefined }, new Float32Array(fdMid.u), null, { notConverged: [] });
+  out.legacy_no_flag2 = !legacy.flags.some((f) => f === 2) && legacy.bcRegions.length === 0;
+  // legend line, part panel, legend peak = governing_peak
+  fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+  const leg = fe.legendHtml(V.sampleIndex(), S.payload), con = fe.contourHtml(V.sampleIndex(), S.payload);
+  const pan = fe.panelHtml("SliderBody_MidPlateV2#1", V.sampleIndex(), S.payload);
+  const where0 = fdMid.bcRegions?.[0]?.where || "?";
+  out.legend_line = /faded: held faces \(model artefact\)/.test(leg) && /faded: held faces \(model artefact\)/.test(con);
+  out.panel_names = pan.includes(where0) && /Held faces/.test(pan);
+  fe.setFadeHeld(false);
+  fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+  out.legend_line_gone_when_off = !/faded: held faces/.test(fe.legendHtml(V.sampleIndex(), S.payload)) && midPart.mesh.material.userData.fe.uFeHeldDim.value === 0;
+  fe.setFadeHeld(true);
+  fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+  const gp = fdMid.meta.governing_peak, pm = fdMid.meta.part_max;
+  out.peak = { governing_twin_u: gp?.twin_u, part_max_vm: pm?.vm_MPa, governing_vm: gp?.twin_vm_MPa, legend_uBaked: fe.state["SliderBody_MidPlateV2#1"]?.uBaked };
+  out.peak_ok = fe.state["SliderBody_MidPlateV2#1"]?.uBaked === gp?.twin_u;
+
+  // 10b. Band-edge smoothing: off = the exact bands; on = only pixels within one pixel of an edge change, and those lie
+  // between the two neighbouring band colours
+  {
+    const a0 = rampProbe(FE_BANDS, 0, renderer, { edgeAA: 0 }), a1 = rampProbe(FE_BANDS, 0, renderer, { edgeAA: 1 });
+    const pxPerBand = a0.W / (1.4 * FE_BANDS);
+    let changed = 0, farChanged = 0, notBetween = 0, worstFar = 0, offExact = 0;
+    for (let j = 0; j < a0.W; j++) {
+      const u = a0.uAt(j);
+      const g0 = [a0.px[4 * j], a0.px[4 * j + 1], a0.px[4 * j + 2]], g1 = [a1.px[4 * j], a1.px[4 * j + 1], a1.px[4 * j + 2]];
+      const edgeDistPx = u > 0 && u < 1 ? Math.abs(u * FE_BANDS - Math.round(u * FE_BANDS)) * pxPerBand : Infinity;
+      if (u > 0.002 && u < 0.998 && !(edgeDistPx < 1.0) && maxDiff(g0, hex(feColour(u, FE_BANDS))) > 1) offExact++;
+      const d = maxDiff(g0, g1);
+      if (d === 0) continue;
+      changed++;
+      if (!(edgeDistPx <= 1.0)) { farChanged++; worstFar = Math.max(worstFar, d); continue; }
+      const k = Math.round(u * FE_BANDS);
+      const lo = hex(feColour((k - 0.5) / FE_BANDS, FE_BANDS)), hi = hex(feColour((k + 0.5) / FE_BANDS, FE_BANDS));
+      if (![0, 1, 2].every((c) => g1[c] >= Math.min(lo[c], hi[c]) - 1 && g1[c] <= Math.max(lo[c], hi[c]) + 1)) notBetween++;
+    }
+    out.edge_aa = { px_per_band: +pxPerBand.toFixed(2), changed_px: changed, changed_further_than_1px: farChanged, worst_far_diff: worstFar,
+      edge_px_not_between_bands: notBetween, aa_off_px_off_legend: offExact, check_flag_uniform: midPart.mesh.material.userData.fe.uFeEdgeAA.value };
+    out.edge_aa_ok = changed > 0 && farChanged === 0 && notBetween === 0 && offExact === 0 && out.edge_aa.check_flag_uniform === 0;
+  }
+
+  // 10c. Legend-true colours: the projected governing-peak pixel equals its legend swatch (both looks, real lights,
+  // no flat-light trick); off -> the picture is unchanged (hash of one view before and after a round trip)
+  const keep = { look: S.look, scale: fe.scaleMode, outl: S.looks.outlines, sel: S.selected, pos: V.camera.position.clone(), tgt: V.controls.target.clone(),
+    up: V.camera.up.clone(), near: V.camera.near, far: V.camera.far, vis: S.parts.map((p) => p.mesh.visible) };
+  const gl = renderer.getContext();
+  out.legend_true = {};
+  try {
+    V.select(null);
+    V.setFeScaleMode("baked");
+    S.looks.setOutlines(false);
+    for (const p of S.parts) p.mesh.visible = p === midPart;
+    midPart.mesh.updateMatrixWorld(true);
+    const tri = findPeakTriangle(midPart.mesh.geometry, iPeak);
+    const pAimWorld = tri.pPeak.clone().multiplyScalar(0.96).addScaledVector(tri.pB, 0.02).addScaledVector(tri.pC, 0.02).applyMatrix4(midPart.mesh.matrixWorld);
+    const nWorld = tri.normal.clone().transformDirection(midPart.mesh.matrixWorld).normalize();
+    if (Math.abs(nWorld.z) > 0.9) V.camera.up.set(1, 0, 0);
+    V.camera.position.copy(pAimWorld).addScaledVector(nWorld, stMid.usingDmesh ? 2.0 : 25);
+    V.controls.target.copy(pAimWorld);
+    V.camera.near = stMid.usingDmesh ? 0.1 : 0.5; V.camera.far = 200; V.camera.updateProjectionMatrix(); V.controls.update(); V.camera.updateMatrixWorld();
+    const shot = () => {
+      renderer.setRenderTarget(null);
+      renderer.render(S.looks.scene, V.camera);
+      const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, ndc = pAimWorld.clone().project(V.camera);
+      const x = Math.max(0, Math.min(w - 1, Math.floor((ndc.x * 0.5 + 0.5) * w))), y = Math.max(0, Math.min(h - 1, Math.floor((ndc.y * 0.5 + 0.5) * h)));
+      const all = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, all);
+      const o = 4 * (y * w + x);
+      return { px: [all[o], all[o + 1], all[o + 2]], hash: fnv(all), xy: [x, y] };
+    };
+    const swatch = hex(feColour(fdMid.u[iPeak], feBands()));
+    let progs0 = null;
+    for (const look of ["engineering", "realistic"]) {
+      fe.setLegendTrue(false);
+      V.setLook(look);
+      fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+      const off1 = shot();
+      fe.setLegendTrue(true);
+      fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+      const on = shot();
+      if (progs0 === null) progs0 = renderer.info.programs.length;
+      fe.setLegendTrue(false);
+      fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+      const off2 = shot();
+      out.legend_true[look] = { swatch, on_px: on.px, on_diff_255: maxDiff(on.px, swatch), off_px: off1.px, off_diff_255: maxDiff(off1.px, swatch),
+        hash_off_before: off1.hash, hash_off_after: off2.hash, hash_on: on.hash, xy: on.xy };
+    }
+    // 60 sample steps with legend-true on and the fade on: no upload, no shader compile (realistic look)
+    fe.setLegendTrue(true);
+    fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+    renderer.render(S.looks.scene, V.camera);
+    for (const p of S.parts) p.mesh.visible = true;
+    out.sweep_on = countSampleSweepUploads(V, 60);
+    fe.setLegendTrue(false);
+    out.programs_on_switch = renderer.info.programs.length - (progs0 ?? 0);
+  } finally {
+    fe.setLegendTrue(false);
+    S.parts.forEach((p, i) => { p.mesh.visible = keep.vis[i]; });
+    S.looks.setOutlines(keep.outl);
+    V.camera.position.copy(keep.pos); V.controls.target.copy(keep.tgt); V.camera.up.copy(keep.up);
+    V.camera.near = keep.near; V.camera.far = keep.far; V.camera.updateProjectionMatrix(); V.controls.update(); V.camera.updateMatrixWorld();
+    V.setLook(keep.look); V.setFeScaleMode(keep.scale);
+    if (keep.sel) V.select(keep.sel);
+    V.draw();
+  }
+  const lt = out.legend_true;
+  out.legend_true_ok = ["engineering", "realistic"].every((k) => lt[k] && lt[k].on_diff_255 <= 2 && lt[k].hash_off_before === lt[k].hash_off_after);
+  out.sweep_on_ok = !!out.sweep_on && ["bufferData", "bufferSubData", "texImage2D", "texSubImage2D", "texStorage2D", "compileShader"].every((k) => out.sweep_on[k] <= (uploadsOff?.[k] ?? 0));
+  out.pass = out.held_probe_ok && out.mid_held_ok && out.legacy_no_flag2 && out.legend_line && out.panel_names && out.legend_line_gone_when_off && out.peak_ok &&
+    out.edge_aa_ok && out.legend_true_ok && out.sweep_on_ok;
   return out;
 }
 
@@ -1553,6 +1700,11 @@ export async function runFeCheck() {
   res.moving = await movingChecks(V, S, fe, renderer, midPart, mirPart);
   res.moving_ok = res.moving.pass === true;
 
+  mark("before_10");
+  // 10. GPU-3: held faces faded (exporter bc_regions), band-edge smoothing, legend-true colours (numbers in docs/handoffs/GPU-3.md)
+  res.gpu3 = await gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, res.uploads_off);
+  res.gpu3_ok = res.gpu3.pass === true;
+
   res.console_errors = S.consoleErrors.slice(err0);
   res.pass =
     res.fe_on &&
@@ -1572,6 +1724,7 @@ export async function runFeCheck() {
     res.fe_live_ok &&
     res.dmesh_ok &&
     res.moving_ok &&
+    res.gpu3_ok &&
     res.synthetic_paint_ms.n_parts >= 20 &&
     res.synthetic_paint_ms.total_verts >= 100000 &&
     res.synthetic_paint_ms.label === "synthetic test data" &&
