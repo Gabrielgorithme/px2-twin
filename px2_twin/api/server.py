@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 from contextlib import asynccontextmanager
 from typing import Any, Literal
 
@@ -358,6 +359,24 @@ def fe_fields_scale(req: FEScaleRequest):
 
         return compact_scales(res)
     return res
+
+
+@app.get("/api/fe_check/{part_dir}/{name}")
+def fe_check_file(part_dir: str, name: str):
+    """GPU-MOVE check-only: FE-MOVE's server-side u at five samples of the draw (``live_u``), read by the page
+    self-check (ws_v/a/fe_check.js) to compare with what the graphics card draws. Two fixed names, one folder per
+    part (``data/fe_fields/<part>/_check/``), read-only; the public /api/fe_fields route keeps refusing ``_check``."""
+    import re as _re
+
+    from px2_twin.twin.fe_fields import FE_FIELDS_DIR
+
+    if name not in ("moving_5samples.json", "moving_5samples.f32") or not _re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_]*", part_dir):
+        raise HTTPException(status_code=403, detail="not a check file")
+    target = Path(FE_FIELDS_DIR) / part_dir / "_check" / name
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="check file not found")
+    media = "application/json" if name.endswith(".json") else "application/octet-stream"
+    return FileResponse(str(target), media_type=media)
 
 
 @app.get("/api/fe_fields/{rel_path:path}")

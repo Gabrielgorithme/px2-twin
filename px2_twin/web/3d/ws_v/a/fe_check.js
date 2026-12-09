@@ -25,6 +25,7 @@ import {
   restorePick,
 } from "../../fe_stress.js";
 import { isSoftwareRenderer } from "../../polish.js";
+import { bindMoving, buildMoving, FE_MV_PINS, mvLines, mvU, setPins } from "../../fe_moving.js";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -386,6 +387,267 @@ export async function scaleTest15(THREE_ref, renderer, opts = {}) {
   return out;
 }
 
+// GPU-MOVE: a generated moving field (two paths end to end, chunked fine rows as FE-MOVE writes them) on a flat
+// grid, labelled synthetic test data; the card's u at every vertex against mvU (the JavaScript decode()).
+function syntheticMoving(renderer) {
+  const toH = THREE.DataUtils.toHalfFloat;
+  const g = new THREE.PlaneGeometry(60, 20, 59, 19), n = g.attributes.position.count, pos = g.attributes.position;
+  const ratio = 8, nf = 8 * 17 + 1, nc = (nf - 1) / ratio + 1, W = 16, paths = [[0, 64], [72, 136]]; // second path starts on a coarse station
+  const c16 = new Uint16Array(n * 2 * nc * 4), rowsJ0 = [], rowsV = [], row = new Float32Array(n);
+  const stationX = (j) => (j <= 64 ? -28 + (56 * j) / 64 : -28 + (56 * (j - 72)) / 64);
+  const tens = (v, j, k) => {
+    const dx = pos.getX(v) - stationX(j), dy = pos.getY(v) - (j <= 64 ? 6 : -6);
+    return (k + 1) * 0.6 / (1 + (dx * dx + dy * dy) / 16) * (k % 2 ? -1 : 1) + 0.05 * Math.sin(v + k);
+  };
+  for (let v = 0; v < n; v++) for (let j = 0; j < nc; j++) for (let k = 0; k < 3; k++) {
+    c16[4 * (v * 2 * nc + j) + k] = toH(tens(v, j * ratio, k));
+    c16[4 * (v * 2 * nc + nc + j) + k] = toH(0.5 * tens(v, j * ratio, k + 3));
+  }
+  for (let v = 0; v < n; v++) {
+    if (v % 3) continue;
+    row[v] = rowsJ0.length + 1;
+    const chunks = v % 2 ? [paths[0][0] + (v % 40), paths[0][0] + (v % 40) + W - 1] : [paths[1][0] + (v % 50)]; // 2 chunks sharing a station, or 1
+    for (const j0 of chunks) { rowsJ0.push(Math.min(j0, nf - W)); rowsV.push(v); }
+  }
+  const nRows = rowsJ0.length, f16b = new Uint16Array(nRows * 2 * W * 4);
+  for (let r = 0; r < nRows; r++) {
+    const v = rowsV[r];
+    for (let b = 0; b < W; b++) for (let k = 0; k < 3; k++) {
+      f16b[4 * (r * 2 * W + b) + k] = toH(0.3 * Math.sin(0.7 * b + v + k));
+      f16b[4 * (r * 2 * W + W + b) + k] = toH(0.2 * Math.cos(0.5 * b + v - k));
+    }
+    f16b[4 * (r * 2 * W) + 3] = toH(rowsJ0[r]);
+    if (r === 0 || rowsV[r - 1] !== v) f16b[4 * (r * 2 * W + 1) + 3] = toH(rowsV[r + 1] === v ? 2 : 1);
+  }
+  const meta = { ratio, n_fine: nf, n_coarse: nc, window: W, n_rows: nRows, n_vertices: n, max_windows: 2 };
+  const mv = buildMoving({ meta, coarse: c16.buffer, fine: f16b.buffer, row, invAllow: 1 / 3, bytes: null });
+  g.setAttribute("feRow", mv.attrRow);
+  g.setAttribute("feFlag", new THREE.BufferAttribute(new Uint8Array(n), 1));
+  const all = mvLines(meta, c16.buffer, f16b.buffer, row, Array.from({ length: n }, (_, v) => v));
+  const U = feUniforms();
+  bindMoving(U, mv);
+  const cases = [[[20.3, 1.5], [95.7, -0.8]], [[64, 2.0], [72, 1.0]], [[0, 1.0], [136, 0.7]], [[37.9, -1.2], [110.25, 0.9]]];
+  const out = { n_vertices: n, n_rows: nRows, label: "synthetic test data", cases: [] };
+  try {
+    for (const pins of cases) {
+      setPins(U, pins);
+      const vp = vertexProbe(g, 3, U, renderer), exp = mvU(meta, all, pins, mv.invAllow);
+      let worst = 0, uMax = 0;
+      for (let v = 0; v < n; v++) { worst = Math.max(worst, Math.abs(vp.u[v] - exp[v])); uMax = Math.max(uMax, exp[v]); }
+      out.cases.push({ pins, drawn: vp.drawn, u_max: +uMax.toFixed(4), max_abs_err: +worst.toExponential(2) });
+    }
+  } finally {
+    g.dispose(); mv.tex.coarse.tex.dispose(); mv.tex.fine.tex.dispose();
+  }
+  out.ok = out.cases.every((c) => c.drawn === n && c.max_abs_err < 2e-4 && c.u_max > 0.05 && c.u_max < 4);
+  return out;
+}
+
+async function movingChecks(V, S, fe, renderer, midPart, mirPart) {
+  const out = {};
+  const MID = "SliderBody_MidPlateV2#1", MIR = "MirrorSliderBody_MidPlateV2#1";
+  const gl = renderer.getContext();
+  const names = ["bufferData", "bufferSubData", "texImage2D", "texSubImage2D", "texStorage2D", "compileShader"];
+  const spyOn = () => {
+    const orig = {}, cnt = {};
+    for (const k of names) { orig[k] = gl[k]; cnt[k] = 0; gl[k] = function (...a) { cnt[k]++; return orig[k].apply(this, a); }; }
+    return { cnt, off: () => { for (const k of names) gl[k] = orig[k]; } };
+  };
+  const show = (idx) => { V.setSample(idx); fe.paint(S.parts, S.look, S.selected, idx, S.payload); S.looks.syncOutlines(S.parts); renderer.render(S.looks.scene, V.camera); };
+  const prog = (k) => { window.__mvProgress = { step: k, t: +(performance.now() / 1000).toFixed(1) }; };
+  prog("synthetic");
+  out.synthetic = syntheticMoving(renderer);
+  prog("real");
+
+  if (!S.feStressOn) { document.querySelector('#va-colour [data-colour="fe"]')?.click(); await wait(80); }
+  V.setFeScaleMode("live");
+  const chkJson = await (await fetch("/api/fe_check/SliderBody_MidPlateV2/moving_5samples.json")).json();
+  const chkU = new Float32Array(await (await fetch("/api/fe_check/SliderBody_MidPlateV2/moving_5samples.f32")).arrayBuffer());
+  const NV = chkJson.n_vertices;
+  const sumMid = fe.byPart[MID]?.find((f) => f.scaling?.mode === "moving");
+  out.field_id = sumMid?.id;
+  out.refused_publicly = (await fetch("/api/fe_fields/SliderBody_MidPlateV2/_check/moving_5samples.json")).status;
+  const entry = fe.scales?.fields?.[sumMid?.id];
+  out.pins_match = chkJson.samples.every((s) => {
+    const e = entry?.samples?.[s.sample_index];
+    return e && Array.isArray(e.pins) && e.pins.length === s.pins.length && e.pins.every((p, i) => Math.abs(p[0] - s.pins[i][0]) < 1e-4 && Math.abs(p[1] - s.pins[i][1]) < 1e-4);
+  });
+  const waitLevel = async (lvl) => {
+    fe.setDetailLevel(lvl);
+    V.refreshEffort();
+    for (let k = 0; k < 600; k++) {
+      const st = fe.state[MID], fd = st && fe.data.get(st.id);
+      if (st?.kind === "fe" && st.detailLevel === (lvl || fe.detailLevel(renderer)) && fd?.moving && fe.state[MIR]?.kind === "fe") break;
+      await wait(50);
+      fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+    }
+  };
+  const probeLevel = (lvl) => {
+    const rows = [];
+    for (let k = 0; k < chkJson.samples.length; k++) {
+      const s = chkJson.samples[k];
+      show(s.sample_index);
+      const st = fe.state[MID], n = midPart.mesh.geometry.attributes.position.count;
+      const vp = vertexProbe(midPart.mesh.geometry, 3, midPart.mesh.material.userData.fe, renderer);
+      let worst = 0;
+      for (let v = 0; v < n; v++) worst = Math.max(worst, Math.abs(vp.u[v] - chkU[k * NV + v]));
+      const row = { sample: s.sample_index, name: s.name, level: lvl, fe_mode: st?.feMode, n_verts: n, drawn: vp.drawn, max_abs_err: +worst.toExponential(2), u_peak_live: st?.uLive, status: st?.scaleInfo?.status };
+      if (k === 2) {
+        const vm = vertexProbe(mirPart.mesh.geometry, 3, mirPart.mesh.material.userData.fe, renderer);
+        let wm = 0;
+        for (let v = 0; v < n; v++) wm = Math.max(wm, Math.abs(vm.u[v] - chkU[k * NV + v]));
+        row.mirror_max_abs_err = +wm.toExponential(2);
+        row.mirror_mode = fe.state[MIR]?.feMode;
+        row.shared_textures = mirPart.mesh.material.userData.fe.uFeMvC.value === midPart.mesh.material.userData.fe.uFeMvC.value
+          && mirPart.mesh.geometry.attributes.feRow === midPart.mesh.geometry.attributes.feRow;
+      }
+      rows.push({ row, u: vp.u });
+    }
+    return rows;
+  };
+
+  prog("9a");
+  // 9a. full: probe at the five samples + hot spot under the front pin
+  await waitLevel("full");
+  const full = probeLevel("full");
+  out.probe_full = full.map((x) => x.row);
+  const pos = midPart.mesh.geometry.attributes.position;
+  const ld = sumMid.scaling.loads.find((l) => l.id === "front_pin_lower_wall");
+  const FRONT_WALL_Z = 14.9; // FE-MOVE handoff, path front_pin_lower_wall (slot lower wall, frame B)
+  const hot = [2, 3, 4].map((k) => {
+    const s = chkJson.samples[k], xPin = s.rear_pin_x_B + ld.position.offset_mm, u = full[k].u;
+    let best = -1, bu = -1;
+    for (let v = 0; v < pos.count; v++) {
+      if (Math.abs(pos.getZ(v) - FRONT_WALL_Z) > 5 || Math.abs(pos.getX(v) - xPin) > 5) continue;
+      if (u[v] > bu) { bu = u[v]; best = v; }
+    }
+    return { sample: s.sample_index, x_pin: +xPin.toFixed(3), hot_vertex: best, hot_x: +pos.getX(best).toFixed(3), hot_z: +pos.getZ(best).toFixed(3), hot_u: +bu.toFixed(4) };
+  });
+  const step = Math.abs(ld.path.step_mm);
+  out.hot_spot = hot.map((h, i) => {
+    if (i === 0) return h;
+    const dPin = h.x_pin - hot[i - 1].x_pin, dHot = h.hot_x - hot[i - 1].hot_x;
+    return { ...h, pin_travel: +dPin.toFixed(3), hot_travel: +dHot.toFixed(3), diff: +Math.abs(dHot - dPin).toFixed(3), station_mm: step };
+  });
+  out.hot_spot_ok = out.hot_spot.slice(1).every((h) => h.diff <= h.station_mm && Math.sign(h.hot_travel) === Math.sign(h.pin_travel));
+
+  prog("9b");
+  // 9b. lite (auto on SwiftShader): the prefix of the five samples
+  await waitLevel("lite");
+  const lite = probeLevel("lite");
+  out.probe_lite = lite.map((x) => x.row);
+  const probeOk = (rows) => rows.every((r) => r.fe_mode === 3 && r.drawn === r.n_verts && r.max_abs_err < 2e-4 && (r.mirror_max_abs_err ?? 0) < 2e-4 && r.shared_textures !== false && (r.mirror_mode ?? 3) === 3);
+  out.probe_ok = out.probe_full.length === 5 && out.probe_lite.length === 5 && probeOk(out.probe_full) && probeOk(out.probe_lite)
+    && out.probe_full[0].n_verts === NV && out.probe_lite[0].n_verts === sumMid.scaling.axis.n_lite;
+
+  prog("9c");
+  // 9c. 60 sample steps through the draw: uploads with FE colours off vs the moving field on
+  const draw = chkJson.samples.map((s) => s.sample_index);
+  const d0 = Math.min(...draw), d1 = Math.max(...draw);
+  const steps = Array.from({ length: 60 }, (_, i) => d0 + Math.round((i * (d1 - d0)) / 59));
+  const keepW = renderer.domElement.clientWidth || 1600, keepH = renderer.domElement.clientHeight || 1000;
+  renderer.setSize(64, 64, false);
+  const sweep = () => {
+    show(steps[0]);
+    const sp = spyOn();
+    let moving = 0;
+    try { for (const i of steps) { show(i); if (fe.state[MID]?.feMode === 3) moving++; } gl.finish(); } finally { sp.off(); }
+    return { ...sp.cnt, moving_steps: moving };
+  };
+  try {
+    document.querySelector('#va-colour [data-colour="effort"]')?.click();
+    await wait(60);
+    out.uploads_off = sweep();
+    document.querySelector('#va-colour [data-colour="fe"]')?.click();
+    for (let k = 0; k < 100 && fe.state[MID]?.kind !== "fe"; k++) await wait(25);
+    await wait(50);
+    out.uploads_on = sweep();
+  } finally {
+    renderer.setSize(keepW, keepH, false);
+  }
+  // the page itself compiles 2 shaders per sample step with FE colours off too (outside FE): compared, not zero
+  out.uploads_ok = ["bufferData", "bufferSubData", "texImage2D", "texSubImage2D", "texStorage2D", "compileShader"].every((k) => out.uploads_on[k] <= out.uploads_off[k])
+    && out.uploads_on.moving_steps === 60;
+
+  prog("9d");
+  // 9d. a sample without pin load shows the baked field (mode 1, probe = .dmesh.u.f16), then a loaded one: no compile
+  const noLoad = entry.samples.findIndex((e, i) => i > d1 && e?.status === "no_load");
+  {
+    const feKeys = () => renderer.info.programs.filter((p) => /px2-fe-/.test(p.cacheKey || "")).map((p) => p.cacheKey).sort().join("|");
+    show(draw[1]);
+    const base = spyOn();
+    try { show(draw[3]); show(draw[2]); } finally { base.off(); } // baseline: two loaded samples, mode 3 -> mode 3
+    const keys0 = feKeys(), mat3 = midPart.mesh.material;
+    let st1, vp1, fd1, mat1;
+    const sp = spyOn();
+    try { show(noLoad); } finally { sp.off(); }
+    st1 = fe.state[MID]; fd1 = fe.data.get(st1.id); mat1 = midPart.mesh.material;
+    vp1 = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
+    const sp2 = spyOn();
+    try { show(draw[2]); } finally { sp2.off(); }
+    sp.cnt.compileShader += sp2.cnt.compileShader;
+    let worst = 0;
+    for (let v = 0; v < fd1.u.length; v++) worst = Math.max(worst, Math.abs(vp1.u[v] - fd1.u[v]));
+    out.no_load = { sample: noLoad, status: st1.scaleInfo?.status, fe_mode: st1.feMode, max_abs_err_vs_u_f16: +worst.toExponential(2),
+      next_sample: draw[2], next_mode: fe.state[MID]?.feMode, compiles: sp.cnt.compileShader, compiles_baseline_two_loaded_steps: base.cnt.compileShader,
+      fe_programs_unchanged: feKeys() === keys0, material_swapped_back: midPart.mesh.material === mat3 && mat1 !== mat3 };
+    out.no_load_ok = out.no_load.status === "no_load" && out.no_load.fe_mode === 1 && worst < 1e-4 && out.no_load.next_mode === 3
+      && out.no_load.compiles <= out.no_load.compiles_baseline_two_loaded_steps && out.no_load.fe_programs_unchanged && out.no_load.material_swapped_back;
+  }
+  const feProgs = renderer.info.programs.filter((p) => /px2-fe-/.test(p.cacheKey || ""));
+  out.fe_programs = feProgs.length;
+  out.fe_program_modes = feProgs.map((p) => (/px2-fe-(\d)/.exec(p.cacheKey) || [])[1]).sort().join(",");
+  out.programs_ok = out.fe_programs <= 5;
+
+  prog("9e");
+  // 9e. same-run frame: the moving field on both plates vs the plain (baked, mode 1) field, interleaved
+  {
+    const px = new Uint8Array(4), times = { moving: [], plain: [] };
+    renderer.setSize(320, 200, false);
+    try {
+      V.setSample(draw[2]);
+      for (let round = 0; round < 4; round++) {
+        for (const kind of ["moving", "plain"]) {
+          V.setFeScaleMode(kind === "moving" ? "live" : "baked");
+          fe.paint(S.parts, S.look, S.selected, draw[2], S.payload);
+          if ((fe.state[MID]?.feMode === 3) !== (kind === "moving")) throw new Error(`frame ratio: wrong mode for ${kind}`);
+          for (let i = 0; i < 10; i++) {
+            const t0 = performance.now();
+            S.looks.syncOutlines(S.parts);
+            renderer.render(S.looks.scene, V.camera);
+            gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+            if (i >= 2) times[kind].push(performance.now() - t0);
+          }
+        }
+      }
+    } finally {
+      V.setFeScaleMode("live");
+      renderer.setSize(keepW, keepH, false);
+    }
+    const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+    out.frame_moving_ms = +med(times.moving).toFixed(2);
+    out.frame_plain_ms = +med(times.plain).toFixed(2);
+    out.frame_ratio = +(med(times.moving) / Math.max(0.01, med(times.plain))).toFixed(3);
+    out.frame_ratio_ok = out.frame_ratio <= 1.15;
+  }
+
+  prog("9f");
+  // 9f. bytes of the moving files: lite prefix vs full, and the texture sizes
+  const recs = {};
+  for (const [k, p] of fe.mvCache.entries()) recs[k.split("|").pop()] = await p;
+  const tot = (r) => (r?.bytes ? r.bytes.coarse + r.bytes.fine + r.bytes.row : 0);
+  out.moving_bytes = { lite: tot(recs.lite), full: tot(recs.full) };
+  out.moving_lite_ratio = +(out.moving_bytes.lite / Math.max(1, out.moving_bytes.full)).toFixed(4);
+  out.texture_bytes = Object.fromEntries(Object.entries(recs).map(([k, r]) => [k, r ? { coarse: r.tex.coarse.bytes, fine: r.tex.fine.bytes } : null]));
+  out.lite_ok = out.moving_bytes.full > 0 && out.moving_lite_ratio <= 0.30;
+  show(draw[2]);
+  out.status_note = fe.panelHtml(MID, draw[2], S.payload).includes("under the pin the picture is the FE load patch") && fe.state[MID]?.moving === true;
+  out.pass = out.synthetic.ok && out.pins_match && out.refused_publicly === 403 && out.probe_ok && out.hot_spot_ok && out.uploads_ok
+    && out.no_load_ok && out.programs_ok && out.frame_ratio_ok && out.lite_ok && out.status_note;
+  await waitLevel(null);
+  return out;
+}
+
 export async function runFeCheck() {
   for (let k = 0; k < 3600 && !(window.PX2V?.ready && document.body.dataset.wsReady === "1") && !window.PX2V?.error; k++) {
     await wait(50);
@@ -409,6 +671,15 @@ export async function runFeCheck() {
   res.phase_s = { ready: +(performance.now() / 1000).toFixed(1) };
   const mark = (k) => { res.phase_s[k] = +(performance.now() / 1000).toFixed(1); };
   try {
+  if (new URLSearchParams(location.search).get("femoveonly") === "1") {
+    // development aid: section 9 alone (the test runs the whole check)
+    document.querySelector('#va-colour [data-colour="fe"]')?.click();
+    for (let k = 0; k < 400 && !(fe.scales && fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe" && fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe"); k++) await wait(50);
+    res.moving = await movingChecks(V, S, fe, renderer, S.byNode["SliderBody_MidPlateV2#1"], S.byNode["MirrorSliderBody_MidPlateV2#1"]);
+    res.console_errors = S.consoleErrors.slice(err0);
+    res.pass = res.moving.pass === true && res.console_errors.length === 0;
+    return res;
+  }
   mark("before_1");
   // 1. Frame time, shader baseline (both looks), and 60-step GL upload count with FE off
   document.querySelector('#va-colour [data-colour="effort"]')?.click();
@@ -436,6 +707,7 @@ export async function runFeCheck() {
       fe.scales &&
       fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe" &&
       fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" &&
+      fe.data.get(fe.state["SliderBody_MidPlateV2#1"].id)?.moving && // GPU-MOVE: moving lines attached (they load after the baked field)
       fe.feParts?.length > 0 &&
       fe.feParts.every((p) => fe.state[p.node]?.kind === "fe")
     ) {
@@ -1054,11 +1326,13 @@ export async function runFeCheck() {
   try {
     dlMode = "lite";
     await tmpBytesFe.ensureFieldData(origSummary8, { level: "lite", priority: true });
+    await Promise.all([...tmpBytesFe.mvCache.values()]); // GPU-MOVE: the moving files are the plate's files too
     tmpBytesFe.dmeshGeoms.clear();
     tmpBytesFe._dmeshData.clear();
     tmpBytesFe.data.clear();
     dlMode = "full";
     await tmpBytesFe.ensureFieldData(origSummary8, { level: "full", priority: true });
+    await Promise.all([...tmpBytesFe.mvCache.values()]);
   } finally {
     window.fetch = origFetch;
     for (const gRec of tmpBytesFe.dmeshGeoms.values()) gRec.geometry.dispose();
@@ -1271,6 +1545,14 @@ export async function runFeCheck() {
     dmesh.legacy_fallback_ok === true &&
     dmesh.scale15_ok === true;
 
+  mark("before_9");
+  // 9. GPU-MOVE: moving loads (mode 3). Synthetic field first (no FE-MOVE file needed), then the real mid plate:
+  // vertex probe at FE-MOVE's five samples (check-only endpoint /api/fe_check, values from fe_moving.live_u) at both
+  // levels, the hot spot under the front pin, 60 draw steps of uploads, no compile at a no-load sample, programs,
+  // same-run frame ratio (moving vs plain field) and the lite share of the moving files.
+  res.moving = await movingChecks(V, S, fe, renderer, midPart, mirPart);
+  res.moving_ok = res.moving.pass === true;
+
   res.console_errors = S.consoleErrors.slice(err0);
   res.pass =
     res.fe_on &&
@@ -1289,6 +1571,7 @@ export async function runFeCheck() {
     res.guards_ok &&
     res.fe_live_ok &&
     res.dmesh_ok &&
+    res.moving_ok &&
     res.synthetic_paint_ms.n_parts >= 20 &&
     res.synthetic_paint_ms.total_verts >= 100000 &&
     res.synthetic_paint_ms.label === "synthetic test data" &&
