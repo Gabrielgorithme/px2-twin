@@ -34,10 +34,10 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
   back lip the model read 369 MPa, and 984 MPa with a finer mesh (+42 % each time the mesh is halved): a sharp
   corner where the stress has no finite value in the model, not a real number (`## 4b`). It is listed and masked;
   the riser's twin field (full draw) is in.
-- **Right side (session 2):** TopCylLimbRetainer#3, BottomCylLimbRetainer#2 and RearLimbHolder#2 solved on their own
-  solids: within 0.5 % of their left twins, fields in.
-- **Not done yet (session 3):** the right RearLimbHolder in shot and dry fire, the right FrontLimbHolder, the riser in
-  the shot and dry fire, RiserRight, the RiserClamp. See `## Next steps`.
+- **Right side (session 2):** TopCylLimbRetainer#3, BottomCylLimbRetainer#2, RearLimbHolder#2 (latched, shot) and
+  FrontLimbHolder#2 solved on their own solids: within 0.5 % of their left twins, fields in.
+- **Not done yet (session 3):** the right RearLimbHolder in the dry fire (queued at hand-over), the riser in the shot
+  and dry fire, RiserRight, the RiserClamp. See `## Next steps`.
 
 ## 1. Geometry
 
@@ -115,6 +115,8 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
 | RiserLeft#1, rear end, corners of the R≈1.8 slot face (−342.2, 56.75, z 28.34 / 18.46), s −58 n −1.0 | latched E40 | not quoted | +42 % (369 → 984) | — | singular, §4b; in not_converged |
 | BottomCylLimbRetainer#2 (right, own STEP), root blend | latched E40 | 111.0 | −0.1 % | 2.49 | mirror of Bottom#1 (111.6) within 0.5 % |
 | RearLimbHolder#2 (right, own STEP), slot corner at the butt lip | latched E40 | 89.8 | −0.1 % | 3.07 | mirror of #1 (89.9) |
+| RearLimbHolder#2, lower slot corner | 154 gr shot E40 | 107.4 | −0.4 % | 2.57 | mirror of #1 (107.7) |
+| FrontLimbHolder#2 (right, own STEP), outer face, lower arm level (z 16.7) | latched, cushion 398.7 N | 154.6 | +0.05 % (automatic check: here pass A found the peak) | 1.79 | the same plateau as #1 (154.3), on the other arm |
 
 No spot fails. Gabriel's 12-08 rule (no resize in Run 3) overrides the acceptance line's "smallest change": nothing
 is proposed.
@@ -141,7 +143,8 @@ edge and the lip on the limb, the corner carries load only through the M4 joint'
 
 ## Twin fields (`data/fe_fields/manifest.d/FE-RISER.json`, px2.fe_field v1.1, mesh set px2_2026-12-04)
 
-Session 2 added FrontLimbHolder#1, TopCylLimbRetainer#3, BottomCylLimbRetainer#2 (latched, shot_peak, dry_fire each;
+Session 2 added FrontLimbHolder#1, FrontLimbHolder#2 (154.6 vs 154.6 MPa, 36 points), RearLimbHolder#2 shot (−0.1 %,
+143 points), TopCylLimbRetainer#3, BottomCylLimbRetainer#2 (latched, shot_peak, dry_fire each;
 twin peak = FE peak within 0.0 / 1.7 / 2.0 %, 36 / 75 / 68 coinciding points), RearLimbHolder#2 latched (−0.1 %, 123
 points) and RiserLeft#1 latched (25.6 vs 26.0 MPa in the pocket window, 493 points; the singular rear corner, the
 bonded-support edges and the fused-seat edges masked, 29 balls holding twin vertices). `export-all` second run:
@@ -223,7 +226,8 @@ TopCylLimbRetainer#3 solved and registered; the RiserLeft assembly (`geom.py fus
 check (§4b). Every finished solve is in the Winder cache (fe_keys in `docs/fe/riser/results.json`): re-asking returns
 at once.
 
-1. Right side, still to solve (BottomCylLimbRetainer#2 and RearLimbHolder#2 latched are done) (cases ready, `python docs/fe/riser/run_fe_riser.py --stage right` solves
+1. Right side: all done except RearLimbHolder#2 dry fire (it was solving on Winder at hand-over: `--stage right`
+   returns it from the cache if it finished). The text below is the plan as written before those solves (cases ready, `python docs/fe/riser/run_fe_riser.py --stage right` solves
    `RIGHT_RUNS`, the finished ones come from the cache): BottomCylLimbRetainer#2 latched, RearLimbHolder#2 latched /
    shot / dry fire, FrontLimbHolder#2 latched. FrontLimbHolder#2 will hit the same wandering-peak guard as #1: give it
    the mirrored `front_holder_fine_case` and record it with a copy of `record_front_holder.py` (coarse key = its

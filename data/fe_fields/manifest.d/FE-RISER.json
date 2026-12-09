@@ -1086,6 +1086,38 @@
    "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
   },
   {
+   "part": "RearLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "151f6cc7c83f2429",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "release snap: full-draw bending pair (limb not yet moved) + 154 gr clamp peak along the limb: rear reaction 551.4 N per limb on each flat (n 2.5) and butt push 804.0 N per limb on the butt face (s -58), both right limbs",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1608.0,
+    "note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push at the event peak): baked at the event's reference loads"
+   },
+   "not_converged": [
+    {
+     "where": "corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+     "at_B": [
+      -342.37,
+      -61.99,
+      30.01
+     ],
+     "radius_mm": 1.5,
+     "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+  },
+  {
    "part": "RearLimbHolder#1",
    "mirror_parts": [],
    "fe_key": "e825e65fa939299e",
@@ -1303,6 +1335,201 @@
      "at_B": [
       -269.1549162973883,
       87.20396844119065,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "23b801480a072535",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "latched: LimbCushion reaction 398.7 N per limb on each seat (n 9.5), bonded on the riser edge and under the two M4 heads (assumed)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)"
+   },
+   "not_converged": [
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "23b801480a072535",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "154 gr shot peak at the full-draw pose: cushion load as latched",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)"
+   },
+   "not_converged": [
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "23b801480a072535",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "dry fire past brace: the latched field scaled by the limb strain (brace cushion 313.6 N, TPU 50, E35)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)"
+   },
+   "not_converged": [
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
       33.2
      ],
      "radius_mm": 1.2,

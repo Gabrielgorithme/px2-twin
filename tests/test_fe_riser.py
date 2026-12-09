@@ -127,7 +127,10 @@ def test_right_side_parts_are_the_shifted_mirror():
         assert abs(c["peak_vm"] - lf["peak_vm"]) / lf["peak_vm"] < 0.05, c["part"]
         assert abs(c["u"] - lf["u"]) / lf["u"] < 0.05, c["part"]
         pa, pl = np.array(c["peak_at"]), np.array(lf["peak_at"])
-        assert np.linalg.norm(pa - [pl[0], -pl[1] - 0.10, pl[2]]) < 3.0, c["part"]
+        d = np.linalg.norm(pa - [pl[0], -pl[1] - 0.10, pl[2]])
+        if c["part"].startswith("FrontLimbHolder"):  # 154 MPa plateau on both arms, symmetric about z 23.4
+            d = min(d, np.linalg.norm(pa - [pl[0], -pl[1] - 0.10, 46.8 - pl[2]]))
+        assert d < 3.0, c["part"]
     assert n >= 1
     # every right-side part with a twin field went through this check
     right = {"TopCylLimbRetainer#3", "BottomCylLimbRetainer#2", "RearLimbHolder#2", "FrontLimbHolder#2"}
