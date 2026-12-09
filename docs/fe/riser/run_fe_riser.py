@@ -404,6 +404,16 @@ def riser_rear_corner_case(lc: dict) -> dict:
     return c
 
 
+def riser_rear_not_converged() -> list[dict]:
+    """Session 2 result of riser_rear_corner_case: 369 -> 984 MPa (+42 % from local h 0.3 to 0.15): singular. The
+    ends of the R~1.8 slot face at the riser's rear end, where the fused RearLimbHolder's butt lip sits (s -58)."""
+    return [dict(where=f"riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z {p[2]})",
+                 at_B=p, radius_mm=2.0,
+                 note="sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa "
+                      "at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted")
+            for p in RISER_REAR_CORNERS]
+
+
 RISER_RUNS = ("latched_E40", "shot_154gr_E40", "dry_fire_EA300_E40")
 
 

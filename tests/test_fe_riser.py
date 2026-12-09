@@ -67,12 +67,26 @@ def test_every_solve_in_equilibrium_and_quoted_peaks_converged():
     for name, c in cases.items():
         assert c["eq_err_pct"] is not None and abs(c["eq_err_pct"]) < 1.0, name
         assert c["reaction_audit"]["equilibrium_ok"], name
-        assert 0.0 < c["u"] < 1.0, name
+        if not name.startswith("riser_RiserLeftAsmRear_"):  # the singular-corner check: u is not a stress, see below
+            assert 0.0 < c["u"] < 1.0, name
     # every solve's peak passes the two-density check (the session-1 front-holder solve, whose peak sat on the sharp
     # seat-step corner, was re-run with those corners in not_converged)
-    for name, c in cases.items():
-        assert c["converged"] is True and abs(c["change_pct"]) <= 5.0, name
+    # the one exception is the riser rear-corner check, which was run to find out whether that corner is singular:
+    # it diverged (> 5 %), its peak lies in a not_converged ball of every RiserLeft field, and it is never registered
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.run_fe_riser import riser_rear_not_converged
     reg = {e["fe_key"] for e in _j(MANIFEST_D)["entries"]} if MANIFEST_D.is_file() else set()
+    for name, c in cases.items():
+        if name.startswith("riser_RiserLeftAsmRear_"):
+            assert c["converged"] is False and c["change_pct"] > 5.0 and c["fe_key"] not in reg, name
+            at = np.array(c["peak_at"])
+            assert any(np.linalg.norm(at - np.array(r["at_B"])) <= r["radius_mm"] for r in riser_rear_not_converged())
+            for e in _j(MANIFEST_D)["entries"]:
+                if e["part"] == "RiserLeft#1":
+                    assert any(np.linalg.norm(at - np.array(r["at_B"])) <= r["radius_mm"] for r in e["not_converged"])
+            continue
+        assert c["converged"] is True and abs(c["change_pct"]) <= 5.0, name
     assert reg <= {c["fe_key"] for c in cases.values()}
 
 

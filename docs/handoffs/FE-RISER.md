@@ -201,25 +201,25 @@ RiserClamp: session 2.
    when `RiserLeft#1 rear corner` is converged): the latched solve's own peak window (pocket and web, 26.0 MPa)
    is converged, but a 369 MPa spot outside it cannot go into the twin unchecked.
 
-## Next steps (session 2)
+## Next steps (session 3)
 
-Done: loads, STEP extraction + checks for all 9 parts, all retainer solves (latched, brace), rear holder latched /
-shot / dry fire, fields for those, `tests/test_fe_riser.py`. `python docs/fe/riser/run_fe_riser.py --stage all`
-resumes every finished solve from the cache in seconds (fe_keys in `docs/fe/riser/results.json`).
+Done in session 2: right-side STEPs (TopCylLimbRetainer#3, BottomCylLimbRetainer#2, FrontLimbHolder#2) extracted and
+checked; `mirror_case()` (y → −y − 0.10) for every left case; FrontLimbHolder#1 converged and registered;
+TopCylLimbRetainer#3 solved and registered; the RiserLeft assembly (`geom.py fuse`) solved latched; the rear-corner
+check (§4b). Every finished solve is in the Winder cache (fe_keys in `docs/fe/riser/results.json`): re-asking returns
+at once.
 
-0. Right side: solve TopCylLimbRetainer#3, BottomCylLimbRetainer#2, RearLimbHolder#2, FrontLimbHolder#2 on their own
-   STEP solids (`geom.py` PARTS + the y-mirrored selectors: `B()` with y → −y, crown/rear directions mirrored), same
-   cases; register them as their own entries.
-1. FrontLimbHolder: pass `not_converged` for the two sharp seat-step corners (z 13.6 and 33.2, n ≈ 9.0–9.5, the
-   peak was (−270.28, 86.91, 13.56)) in `front_holder_case` so the two-density check targets the arm roots (already
-   locked by `refine`), re-run `--stage hold`, then register it (the code in `register_fields.py` registers it once
-   `converged` is true). Report it at TPU 25 / 50 / 100 (cushion 203 / 399 / 777 N, linear).
-2. RiserLeft (RiserRight on its own STEP, not mirrored) and RiserClamp: one model, RiserLeft STEP + RiserClamp STEP tied at the four
-   M4x18 holes (fe.tie), loaded by the retainer flange reactions (the two retainers of a slot together: 2 × crown at
-   the pocket, from the retainer FE reaction FIX0–FIX3), the rear-holder screw reactions (FIX0/FIX1 of the holder
-   solves), the front-holder reactions; held where the riser meets the body (M4x12 countersunk at x −241.6 and the
-   rail interface; check the CAD mates in `data/cad_exports/2026-12-01_CAD-09_raw/`). Cases latched, shot, dry fire.
-3. `python docs/fe/riser/register_fields.py`, then `python -m tools.fe export-all` twice (second run: all "skip"),
-   then `pytest tests/test_fe_riser.py`. Retainer and front-holder fields can use the display mesh if the STEP
-   surface is within 0.5 % of the GLB area; otherwise set `display_mesh: false` as for the rear holder.
-4. Widen the retainer peak window to ±5 mm (the blend maximum sits 0.7 mm outside it) if the solves are redone.
+1. Right side, still to solve (cases ready, `python docs/fe/riser/run_fe_riser.py --stage right` solves
+   `RIGHT_RUNS`, the finished ones come from the cache): BottomCylLimbRetainer#2 latched, RearLimbHolder#2 latched /
+   shot / dry fire, FrontLimbHolder#2 latched. FrontLimbHolder#2 will hit the same wandering-peak guard as #1: give it
+   the mirrored `front_holder_fine_case` and record it with a copy of `record_front_holder.py` (coarse key = its
+   `--stage right` solve).
+2. Riser: act on §4b. If the rear corner converges, it is a real stress above yield in the default model: quote it,
+   then the part's functions first and the smallest change (no CAD change). If it diverges, add it to
+   `riser_not_converged()` (a ball r 2 at each of the two corners) and re-run the riser cases (new cache keys).
+   Then the shot and dry-fire riser cases (`--stage riser`, about 23 min each on Winder with three passes).
+3. RiserRight: `geom.py` fuse of the right parts (add a `fuse_right`), `mirror_case` of `riser_case`. RiserClamp:
+   either into the assembly (both risers + clamp fused, one model, held on both body seats) or alone, loaded by
+   the clamp-seat reaction (304 N latched per side, plus the ±143 N z couple) and held under its eight M4x18 heads.
+4. `python docs/fe/riser/register_fields.py`, `python -m tools.fe export-all` twice (second run: 0 exported),
+   `pytest tests/test_fe_riser.py`.

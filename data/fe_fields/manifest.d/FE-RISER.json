@@ -1077,6 +1077,325 @@
    ],
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+  },
+  {
+   "part": "RiserLeft#1",
+   "mirror_parts": [],
+   "fe_key": "9abccd86303280ac",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "full draw on the nut (STR-03: latched = full draw): both left limbs, crown 637.3 N per retainer, rear 551.4 N per flat, butt push 379.3 N per limb, through the fused retainers and holders",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": {
+     "other_channel": "clamp_N",
+     "ref_ratio": 1035.2535216234376,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "RiserLeft with the retainers and holders fused on their seats (preloaded joints, no slip, assumed), held bonded on the body seat (z 23) and under the RiserClamp (z 27); default root model (no cushion)"
+   },
+   "not_converged": [
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 0 deg)",
+     "at_B": [
+      -257.39816332411186,
+      69.94955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 30 deg)",
+     "at_B": [
+      -259.0594483171848,
+      76.14955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 60 deg)",
+     "at_B": [
+      -263.59816332411185,
+      80.68826895000703,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 90 deg)",
+     "at_B": [
+      -269.79816332411184,
+      82.34955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 120 deg)",
+     "at_B": [
+      -275.99816332411183,
+      80.68826895000703,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 150 deg)",
+     "at_B": [
+      -280.5368783310389,
+      76.14955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 180 deg)",
+     "at_B": [
+      -282.1981633241118,
+      69.94955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 210 deg)",
+     "at_B": [
+      -280.5368783310389,
+      63.74955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 240 deg)",
+     "at_B": [
+      -275.99816332411183,
+      59.21083893615295,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 270 deg)",
+     "at_B": [
+      -269.79816332411184,
+      57.54955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 300 deg)",
+     "at_B": [
+      -263.59816332411185,
+      59.21083893615295,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 330 deg)",
+     "at_B": [
+      -259.05944831718483,
+      63.74955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 0 deg)",
+     "at_B": [
+      -257.39816332411186,
+      69.94955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 30 deg)",
+     "at_B": [
+      -259.0594483171848,
+      76.14955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 60 deg)",
+     "at_B": [
+      -263.59816332411185,
+      80.68826895000703,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 90 deg)",
+     "at_B": [
+      -269.79816332411184,
+      82.34955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 120 deg)",
+     "at_B": [
+      -275.99816332411183,
+      80.68826895000703,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 150 deg)",
+     "at_B": [
+      -280.5368783310389,
+      76.14955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 180 deg)",
+     "at_B": [
+      -282.1981633241118,
+      69.94955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 210 deg)",
+     "at_B": [
+      -280.5368783310389,
+      63.74955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 240 deg)",
+     "at_B": [
+      -275.99816332411183,
+      59.21083893615295,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 270 deg)",
+     "at_B": [
+      -269.79816332411184,
+      57.54955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 300 deg)",
+     "at_B": [
+      -263.59816332411185,
+      59.21083893615295,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 330 deg)",
+     "at_B": [
+      -259.05944831718483,
+      63.74955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z 28.34)",
+     "at_B": [
+      -342.2,
+      56.75,
+      28.34
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted"
+    },
+    {
+     "where": "riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z 18.46)",
+     "at_B": [
+      -342.2,
+      56.75,
+      18.46
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted"
+    },
+    {
+     "where": "corner of the bonded body-seat face (support-model edge)",
+     "at_B": [
+      -306.08,
+      17.65,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "313 MPa at the end of the face held bonded to a rigid body; a boundary artefact, never quoted"
+    },
+    {
+     "where": "riser top edge along the fused rear-holder face (n 4.0) at x -342.0",
+     "at_B": [
+      -342.0,
+      61.9,
+      30.0
+     ],
+     "radius_mm": 2.0,
+     "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge"
+    },
+    {
+     "where": "riser bottom edge along the fused rear-holder face (n 4.0) at x -342.0",
+     "at_B": [
+      -342.0,
+      61.9,
+      16.8
+     ],
+     "radius_mm": 2.0,
+     "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex field only"
   }
  ]
 }

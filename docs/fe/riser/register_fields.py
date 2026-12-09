@@ -16,7 +16,18 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from docs.fe.riser.run_fe_riser import (RET, RIGHT_DY, front_not_converged, ret_not_converged,  # noqa: E402
-                                        riser_not_converged)
+                                        riser_not_converged, riser_rear_not_converged)
+
+# edges of the riser assembly's support model, read from the latched fields (never quoted): the corner of the bonded
+# body-seat face and the riser's top/bottom edges along the fused rear-holder face (n 4.0)
+RISER_MODEL_EDGES = (
+    [dict(where="corner of the bonded body-seat face (support-model edge)", at_B=[-306.08, 17.65, 23.0], radius_mm=2.0,
+          note="313 MPa at the end of the face held bonded to a rigid body; a boundary artefact, never quoted")]
+    + [dict(where=f"riser {'top' if z_ > 20 else 'bottom'} edge along the fused rear-holder face (n 4.0) at x {x_}",
+            at_B=[x_, y_, z_], radius_mm=2.0,
+            note="re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge")
+       for z_ in (30.0, 16.8) for x_, y_ in ((-342.0, 61.9), (-337.4, 63.2), (-331.2, 64.9), (-326.0, 66.3),
+                                             (-321.0, 67.6), (-317.4, 68.6))])
 
 
 def _on_twin(nc: list[dict], part: str) -> list[dict]:
@@ -151,7 +162,8 @@ def build() -> dict:
     for st, grp in (("latched_E40", "latched"), ("shot_154gr_E40", "shot_peak"), ("dry_fire_EA300_E40", "dry_fire")):
         c = by.get(("RiserLeft#1", st))
         # the riser field waits for the rear-corner check (369 MPa outside the pocket window in the latched solve)
-        if c is None or not c["converged"] or rear is None or not rear["converged"]:
+        # session 2: the rear-corner check diverged (+42 %): a sharp corner, listed in not_converged
+        if c is None or not c["converged"] or rear is None or rear["converged"] or rear["change_pct"] < 5.0:
             continue
         L = c["load"]
         sc = (_strain_scaling(L, ri_note, clamp_ratio=True) if grp == "latched" else
@@ -160,7 +172,8 @@ def build() -> dict:
         add("RiserLeft#1", c, st, grp,
             f"{L['why']}: both left limbs, crown {L['crown_N']:.1f} N per retainer, rear {L['rear_N']:.1f} N per flat, "
             f"butt push {L['axial_N']:.1f} N per limb, through the fused retainers and holders", sc,
-            riser_not_converged(), display_mesh=False,
+            _on_twin(riser_not_converged() + riser_rear_not_converged() + RISER_MODEL_EDGES, "RiserLeft#1"),
+            display_mesh=False,
             display_mesh_note="twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex "
                               "field only")
     return {"entries": entries}
