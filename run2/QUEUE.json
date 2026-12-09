@@ -2527,6 +2527,22 @@
     "If no riser spot fails, FE-RISER's failing-spot exemption in the u<1 test is removed; a remaining fail is stated plainly with its number.",
     "docs/handoffs/FE-RISER-MAT.md with ## Decisions."
    ]
+  },
+  {
+   "id": "TWIN-COCK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_twin_motion_check.py tests/test_cycle_contract.py",
+   "title": "Cocking motion in the twin (Gabriel 12-09): lever arm fully tucks in at stow, dowels and iglidur cushions on their slot paths, cushions turn with the slot",
+   "spec": "run2/specs/TWIN-COCK.md; docs/handoffs/TWIN-SMOOTH.md; docs/handoffs/TWIN-7.md; docs/handoffs/CAD-STOW.md",
+   "acceptance": [
+    "Numbers, not pictures: the twin's final stowed lever pose vs the CAD's stowed pose, each pin and cushion centre vs its slot centreline over the whole cocking and stow stroke, and each cushion's axis vs the slot tangent, all against thresholds stated up front, before and after.",
+    "All three pass after the fix; the fix is in the pose source that is wrong; a stow_kinematics end state short of the CAD is stated with numbers (fixed only if clear, otherwise needs_human).",
+    "tests/test_twin_motion_check.py covers the three checks; the other motion checks stay green; string drawing, FE fields and other phases unchanged.",
+    "docs/handoffs/TWIN-COCK.md with the checker's before/after summary and ## Decisions."
+   ]
   }
  ]
 }
