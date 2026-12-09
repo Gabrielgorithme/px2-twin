@@ -23,7 +23,9 @@ SRC = Path("C:/Users/gabri/OneDrive/PX2/STEP/PX2_2026-12-05_b.STEP")
 OUT_DIR = REPO / "docs" / "fe" / "inputs" / "riser"
 CHECK = OUT_DIR / "geometry_check.json"
 PARTS = ["RiserLeft#1", "RiserRight#1", "RiserClamp#1", "RearLimbHolder#1", "RearLimbHolder#2",
-         "FrontLimbHolder#1", "TopCylLimbRetainer#1", "BottomCylLimbRetainer#1", "TopCylLimbRetainer#2"]
+         "FrontLimbHolder#1", "TopCylLimbRetainer#1", "BottomCylLimbRetainer#1", "TopCylLimbRetainer#2",
+         # session 2: the right-side parts on their own solids (the right half sits 0.10 mm off a true y-mirror)
+         "FrontLimbHolder#2", "TopCylLimbRetainer#3", "BottomCylLimbRetainer#2"]
 
 
 def step_path(part: str) -> Path:
@@ -54,6 +56,8 @@ def extract() -> dict:
         OUT_DIR.mkdir(parents=True, exist_ok=True)
         found = {}
         for part in PARTS:
+            if step_path(part).is_file():  # never rewrite an extracted STEP: its bytes are in the FE cache keys
+                continue
             tw = _twin(part)
             lo, hi = tw["box"]
             best = None

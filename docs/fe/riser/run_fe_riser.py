@@ -177,7 +177,75 @@ def front_holder_case(lc: dict, cushion_N: float, h: float = 0.8) -> dict:
         refine=[{"at": B(s_, 11.0, z_), "r": 2.2, "h": 0.3} for z_ in (30.3, 16.5) for s_ in (4.4, 7.4, 10.4, 13.4,
                                                                                             16.4, 19.4)],
         h_peak=0.15,
+        not_converged=front_not_converged(),
     )
+
+
+def front_not_converged() -> list[dict]:
+    """The two seat-step inside corners of the FrontLimbHolder (STEP edges at n 9.5, z 13.6 and 33.2, s 3.43..20.43):
+    the seat face meets the step face at 90 deg with no fillet in the CAD, and the cushion load patch ends on the same
+    edge. Session 1: 236 MPa there, +24.3 % on refinement. A chain of balls along each edge; the arm roots (z 16.75 /
+    30.05, n 10.0) are 3.2 mm away and stay in the peak search."""
+    out = []
+    for z_ in (13.6, 33.2):
+        for s_ in (3.43, 5.13, 6.83, 8.53, 10.23, 11.93, 13.63, 15.33, 17.03, 18.73, 20.43):
+            out.append(dict(where=f"seat-step inside corner (n 9.5, z {z_}) at s {s_:.2f}", at_B=B(s_, 9.5, z_),
+                            radius_mm=1.2,
+                            note="sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; "
+                                 "grows with refinement (+24 % in session 1); never quoted as a stress"))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- right-side parts
+# The right half of the riser is the y-mirror of the left half shifted 0.10 mm further in -y (twin node boxes:
+# retainers y 57.62..82.28 left, -82.38..-57.72 right; FrontLimbHolder 81.84..90.10 / -90.20..-81.94). Each right part
+# is solved on its own STEP solid with the left case mirrored: y -> -y - RIGHT_DY.
+RIGHT_DY = 0.10
+RIGHT_OF = {"TopCylLimbRetainer#3": "TopCylLimbRetainer#1", "BottomCylLimbRetainer#2": "BottomCylLimbRetainer#1",
+            "RearLimbHolder#2": "RearLimbHolder#1", "FrontLimbHolder#2": "FrontLimbHolder#1"}
+
+
+def _mp(p):
+    return [p[0], -p[1] - RIGHT_DY, p[2]]
+
+
+def _mv(v):
+    return [v[0], -v[1], v[2]]
+
+
+def _msel(sel: dict) -> dict:
+    out = dict(sel)
+    if "cyl" in sel:
+        out["cyl"] = [_mp(sel["cyl"][0]), _mv(sel["cyl"][1]), sel["cyl"][2]]
+    if "box" in sel:
+        lo, hi = sel["box"]
+        out["box"] = [[lo[0], -hi[1] - RIGHT_DY, lo[2]], [hi[0], -lo[1] - RIGHT_DY, hi[2]]]
+    if "normal" in sel:
+        out["normal"] = _mv(sel["normal"])
+    if "plane" in sel:
+        assert sel["plane"][0] == "z", "only z planes are mirror-invariant"
+    return out
+
+
+def mirror_case(case: dict, right_part: str) -> dict:
+    """The left case mirrored onto the right part's own STEP solid."""
+    c = dict(case)
+    left = RIGHT_OF[right_part]
+    c["geometry"] = str(INPUTS / (right_part.replace("#", "_") + ".step"))
+    c["name"] = case["name"].replace(left.split("#")[0].replace("CylLimbRetainer", "Ret").replace("LimbHolder", "Holder")
+                                     + left.split("#")[1],
+                                     right_part.split("#")[0].replace("CylLimbRetainer", "Ret").replace("LimbHolder", "Holder")
+                                     + right_part.split("#")[1])
+    assert c["name"] != case["name"], c["name"]
+    c["fix"] = [dict(f, on=_msel(f["on"])) for f in case["fix"]]
+    c["loads"] = [dict(ld, on=_msel(ld["on"]), force=_mv(ld["force"])) for ld in case["loads"]]
+    if case.get("refine"):
+        c["refine"] = [dict(r, at=_mp(r["at"])) for r in case["refine"]]
+    if case.get("peak_in"):
+        c["peak_in"] = _msel(case["peak_in"])
+    if case.get("not_converged"):
+        c["not_converged"] = [dict(n, at_B=_mp(n["at_B"])) for n in case["not_converged"]]
+    return c
 
 
 def solve_retry(slot: str, case: dict, tries: int = 5):
@@ -244,6 +312,35 @@ def run_hold() -> dict:
     return out
 
 
+RIGHT_RUNS = (("FrontLimbHolder#2", "latched_E40"), ("TopCylLimbRetainer#3", "latched_E40"),
+              ("BottomCylLimbRetainer#2", "latched_E40"), ("RearLimbHolder#2", "latched_E40"),
+              ("RearLimbHolder#2", "shot_154gr_E40"), ("RearLimbHolder#2", "dry_fire_EA300_E40"))
+
+
+def run_right(runs=RIGHT_RUNS) -> dict:
+    lcs = load_cases()
+    out = {}
+    for part, st in runs:
+        left = RIGHT_OF[part]
+        extra = None
+        if left.startswith("Front"):
+            extra = CUSHION_NOMINAL
+            base = front_holder_case(lcs[st], CUSHION_NOMINAL["N"])
+        elif left.startswith("Rear"):
+            base = rear_holder_case(lcs[st])
+        else:
+            base = retainer_case(left, lcs[st])
+        c = mirror_case(base, part)
+        slot = c["name"]
+        print(f"--- {slot}", flush=True)
+        r = solve_retry(slot, c)
+        out[slot] = dict(part=part, mirror_of=left, state=st, fe_key=r["key"], load=lcs[st], cushion=extra,
+                         **post_spots(r), reaction_audit=r.get("reaction_audit"), warnings=r.get("warnings") or [])
+        del r
+        gc.collect()
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", default="ret")
@@ -252,10 +349,12 @@ def main() -> None:
     def save():
         OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
 
-    if a.stage == "all":  # most useful first: both latched retainers, the holders, then the rest
-        for runs in (RET_RUNS[:2], None, RET_RUNS[2:]):
-            res["cases"].update(run_hold() if runs is None else run_ret(runs))
+    if a.stage == "all":  # most useful first: both latched retainers, the holders, then the rest, the right side
+        for runs in (RET_RUNS[:2], None, RET_RUNS[2:], "right"):
+            res["cases"].update(run_hold() if runs is None else run_right() if runs == "right" else run_ret(runs))
             save()
+    if a.stage == "right":
+        res["cases"].update(run_right())
     if a.stage == "ret":
         res["cases"].update(run_ret())
     if a.stage == "hold":
