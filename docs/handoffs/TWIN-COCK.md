@@ -139,6 +139,12 @@ Untouched: string drawing, FE fields, colours, other phases; p2_sized (read by t
    shows the old FAIL was the bug.
 7. **Crank margin 1.088 mm (limit 1.0) accepted as the hardware's value**, not a new risk introduced here. It is the CAD
    linkage at its CAD stowed pose (stow.md: 1.0877 as-built). The earlier 5.73 mm was produced by the shifted arc.
+8. **Merge fix (attempt 2).** The new DesignSpec leaf `stow.arc_centre_x_B` (default None) is classified once in
+   `px2_twin/core/drift.py` as `NotCad("model", ...)` with no `cad_ref`, so the drift report gains no row; and the
+   generated preset `data/presets/asbuilt_2026_12_01_gabriel_limits.json` is regenerated with
+   `docs/core/make_gabriel_limits_preset.py` (its only change: `"arc_centre_x_B": null`). The builds `p2_pick*.json`
+   are hand-written build definitions, not generator output, and stay as they are. Alternative rejected: a `Cad` row
+   against `front_curve_centre` x, which would report every preset with None as drift.
 
 ## Tests
 

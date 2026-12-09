@@ -75,7 +75,8 @@
     "lever_tip_x_B": 0.0,
     "lever_top_z_B": -2.4,
     "cad_lever_tip_x_B": -3.042,
-    "cad_lever_top_z_B": -1.743
+    "cad_lever_top_z_B": -1.743,
+    "arc_centre_x_B": null
   },
   "latch": {
     "nut_pivot_B": [
