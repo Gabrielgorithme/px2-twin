@@ -21,10 +21,11 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
 - **The CAD has two retainers in one place:** `TopCylLimbRetainer-2` sits exactly where `BottomCylLimbRetainer-1` is
   (lower left limb), 3161 mm³ of overlap (CAD-09 interference export). Only one can be built; both are solved and both
   fields are in the twin. No CAD change here (Gabriel 12-08: no resize, report only).
-- **The FrontLimbHolder needs a look in session 2.** Its two 3 mm arms carry the TPU cushions as cantilevers; a hand
-  check gives about 170 MPa at the arm root with the nominal cushion (TPU 50 MPa, 399 N) and above yield with a stiff
-  one (TPU 100, E40: 777 N, ~330 MPa). The FE peak (236 MPa) sat on a sharp seat-step corner and did not converge
-  (+24 %), so no number is quoted and no field is registered yet.
+- **The FrontLimbHolder (session 2): 154 MPa, margin 1.79, with the nominal cushion** (TPU 50 MPa, 399 N per
+  seat). The peak is not at the arm roots but on the outer face at the arm level, between the two M4 heads: the
+  holder bends as a plate between its screws. It scales with the cushion load: about 79 MPa with a soft cushion (TPU
+  25, 203 N, margin 3.5) and 301 MPa with a stiff one (TPU 100 at E 40, 777 N): **above yield (margin 0.92)**. Like
+  the retainer posts, this part depends on the cushion stiffness, which has never been measured.
 - **The riser plate itself is lightly loaded where the limbs act on it** (session 2): around the retainer pocket
   and in the 5 mm web between the two retainer seats the peak is 26.0 MPa at full draw (margin 10.6, converged
   −1.7 %). The whole left side was modelled as one piece (riser, both retainers, both holders, joined on their
@@ -104,7 +105,9 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
 | RearLimbHolder#1, same corner, top | dry fire EA 300 | **237.5** | +1.7 % | **1.16** | governing; M4 joint slips (see summary) |
 | RearLimbHolder#1, upper slot corner at the butt lip | latched E40 | 89.9 | −0.3 % | 3.07 | |
 | BottomCylLimbRetainer#1 | brace E40 | 31.9 | −0.1 % | 8.7 | |
-| FrontLimbHolder#1 | latched, TPU 50 | not quoted | +24.3 % | — | peak on the sharp seat-step corner (z 13.6); arm-root hand check ~170 MPa |
+| FrontLimbHolder#1, outer face (n 12.5) at the upper arm level (z 30.2), between the M4 heads (s 8.6–13.3: a plateau) | latched, cushion 398.7 N (TPU 50, E35) | 154.3 | −0.16 % (two explicit solves, local h 0.39 → 0.20 mm) | 1.79 | session 2; seat-step corners in not_converged; arm roots (inner face, z 30.05/16.75) lower |
+| FrontLimbHolder#1, same spot, TPU 25 / 100 | cushion 203 / 777 N (linear) | 78.6 / 300.8 | as above | 3.51 / **0.92** | TPU 100 at E40 exceeds yield; the cushion stiffness is unmeasured |
+| TopCylLimbRetainer#3 (right side, own STEP solid), post-root blend | latched E40 | 116.0 | +0.1 % | 2.38 | session 2: the y-mirror of Top#1 within 0.3 % (116.4) |
 | RiserLeft#1, pocket wall and web around the retainers (r 12.6–16.8 about the post axis, z 17–29.9; web z 22.2–24.6) | latched E40 | 26.0 at (−268.78, 64.81, 24.57), the web | −1.7 % | 10.6 | assembly model; RiserLeftAsm latched |
 | RiserLeft#1, away from the bonded-interface edges and support boundaries (read from the fields, not two-density checked) | latched E40 | 76 near the body-seat corner, 48–60 along the holder edge, 59.6 under the lower retainer flange | — | ≥ 3.6 | for orientation only |
 | RiserLeft#1, rear end, corners of the R≈1.8 slot face (−342.2, 56.75, z 28.34 / 18.46), s −58 n −1.0 | latched E40 | **369 / 366 (open)** | see §4b | — | outside the pocket window; not quoted until §4b |
@@ -125,7 +128,14 @@ RISER_4B_PENDING
   mesh, +9.9 %. On the brace case the top end of the line (z 60) reads 62 MPa; it is a contact-zone value of the
   uniform-traction model (STR-08 gives the real contact pressure, 224–284 MPa on the R1.0 blend).
 
-## Twin fields (`data/fe_fields/manifest.d/FE-RISER.json`, 12 entries, px2.fe_field v1.1, mesh set px2_2026-12-04)
+## Twin fields (`data/fe_fields/manifest.d/FE-RISER.json`, px2.fe_field v1.1, mesh set px2_2026-12-04)
+
+Session 2 added FrontLimbHolder#1 and TopCylLimbRetainer#3 (latched, shot_peak, dry_fire each; twin peak = FE peak
+within 0.0 / 1.7 %, 36 / 75 coinciding points). The FrontLimbHolder's not_converged balls in the manifest are the
+ones that hold a twin vertex (the GLB's flat seat faces have vertices only at the edge ends). The count of entries is
+in the file and in `## Next steps`.
+
+Session 1:
 
 TopCylLimbRetainer#1, BottomCylLimbRetainer#1, TopCylLimbRetainer#2, RearLimbHolder#1: latched, shot_peak and
 dry_fire each (12 entries), twin-vertex fields (`display_mesh: false`). Every exported field passes its checks (twin
@@ -136,6 +146,16 @@ retainer display mesh sat 0.12 mm off (limit 0.1 mm): they get their own solves 
 brace-pose dry-fire fields (twin peak 2.5 mm from the FE peak): the dry-fire entry is the latched field scaled by the
 limb strain. `python -m tools.fe export-all` is idempotent (second run: 0 exported). FrontLimbHolder, Riser,
 RiserClamp: session 2.
+
+## not_converged added in session 2
+
+- FrontLimbHolder seat-step inside corners (n 9.5, z 13.6 and 33.2, s 3.43–20.43; balls r 1.2 every 1.7 mm): the
+  seat face meets the step face at 90° with no fillet and the cushion load patch ends on the same edge (session 1:
+  236 MPa, +24 %). Mirrored onto FrontLimbHolder#2 (y → −y − 0.10).
+- RiserLeft assembly: the retainer flange edge on the pocket floor (r 12.4, z 25.9 / 20.9, 12 balls r 1.0 each): the
+  edge of a bonded (fused) seat, a support-model corner. Also, read from the fields and not quoted: the corners of the
+  body-seat face (313 MPa at (−306.08, 17.65, 23.0), the end of the bonded support) and the riser's top/bottom edges
+  along the fused rear-holder face (n 4.0, z 30 / 16.8; 120–190 MPa): edges of the bonded-joint model.
 
 ## Decisions
 
@@ -161,6 +181,25 @@ RiserClamp: session 2.
 8. **Fields that fail a twin check are left out, not registered as approximate** (DESIGN_LOCK §2: approximate fields
    only by Gabriel's decision per field): retainer brace dry-fire fields replaced by the scaled latched field,
    RearLimbHolder#2 dry fire left out.
+9. **(session 2) Riser modelled as one fused solid with the parts screwed to it**, bonded on every shared face, held
+   bonded on the body seat and the clamp seat. Alternatives: the riser alone loaded by the part models' support
+   reactions (loses the seat moment: each reaction is a resultant, the couple that the seat face carries is not), or
+   the parts as separate bodies with `fe.tie` (mean displacement only, no moment) or contact (nonlinear, several
+   times the Winder time). The fused model carries the moments with the same bonded-joint assumption as the part
+   models; its interface edges are support-model corners and are listed, never quoted.
+10. **(session 2) FrontLimbHolder convergence by two explicit solves** (`fe.check_convergence`, CALCULIX.md): its peak
+   wanders along a 5 mm plateau of 154.0–154.4 MPa on the outer face, so the automatic third pass refined a point
+   the peak had left (fake-convergence guard, twice). The h 0.15 line vs the h 0.3 lock at the same point: −0.16 %.
+   `docs/fe/riser/record_front_holder.py` writes the result. Alternative: a peak window narrowed to one point (would
+   hide the plateau's other points).
+11. **(session 2) TPU 100 cushion takes the FrontLimbHolder above yield (300.8 MPa, margin 0.92)**: reported, no
+   change proposed (Gabriel 12-08: no resize in Run 3; the default root model, which the twin runs, has margin 1.79).
+   For the record, the holder stays under yield for a cushion load below about 713 N per seat (TPU about 90 MPa at
+   E40, linear in the three points 203 / 399 / 777 N); its function (seat the cushion, two M4 to the riser edge)
+   would be kept by a thicker outer wall between the M4 heads. A measured TPU stiffness decides it.
+12. **(session 2) The riser field waits for the rear-corner check** (`register_fields.py` registers RiserLeft#1 only
+   when `RiserLeft#1 rear corner` is converged): the latched solve's own peak window (pocket and web, 26.0 MPa)
+   is converged, but a 369 MPa spot outside it cannot go into the twin unchecked.
 
 ## Next steps (session 2)
 
