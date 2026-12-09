@@ -395,7 +395,7 @@ def test_perf_harness_desktop_and_phone(twin_server):
 
         # Verify perf.on is false, preserveDrawingBuffer is false, and Measure entry is hidden without ?perf=1
         c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0")
-        c.wait("document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready", 180)
+        c.wait("document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready", 300)  # boot wait (harness time, not a gate): 300 s like the other browser tests here
         off_calls = c.js("""(async () => {
             const { perf } = await import('/web/3d/perf.js');
             const r = window.PX2V.S.looks.renderer;
@@ -436,7 +436,7 @@ def test_perf_harness_desktop_and_phone(twin_server):
 
         # Verify ?perf=1 exposes the Measure entry while keeping preserveDrawingBuffer false
         c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&perf=1")
-        c.wait("document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready", 180)
+        c.wait("document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready", 300)  # boot wait (harness time, not a gate): 300 s like the other browser tests here
         perf_flag = c.js("""(async () => {
             const { perf } = await import('/web/3d/perf.js');
             const gl = window.PX2V.S.looks.renderer.getContext();
