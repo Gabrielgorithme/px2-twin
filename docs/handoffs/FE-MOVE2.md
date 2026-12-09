@@ -22,7 +22,8 @@ no longer the comparison (they had a different support model).
 4. **Slow-slide frames** (`move2.truth_case`): FE-MOVE's step-6 model (two iglidur W300 sliders in frictional
    contact, mu 0.2, slider pitch free, pin force as a bearing load) on the station model: both final-CAD plates,
    MID-BR's supports and tie, the station mesh's refinement (spot balls h 0.5, front holes h 0.4, bridge ball h 0.6)
-   plus a groove-edge ball h 0.15 at the governing peak. Same metrics and limits as `study.run_slow_slide`.
+   and the station study's own groove-edge ball (r 0.63, h 0.105; the first run had r 1.5, h 0.15, Decision 3).
+   Same metrics and limits as `study.run_slow_slide`.
 
 ## Slow-slide check: status at handover (not finished)
 Limits unchanged: far field max |du| <= 0.03, plate peak (and bridge-window peak) within 5 %. One frame checked so
