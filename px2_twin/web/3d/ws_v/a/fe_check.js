@@ -827,6 +827,22 @@ export async function runFeCheck() {
     res.pass = res.moving.pass === true && res.console_errors.length === 0;
     return res;
   }
+  if (new URLSearchParams(location.search).get("fegpu3only") === "1") {
+    // development aid: section 10 alone (the test runs the whole check)
+    document.querySelector('#va-colour [data-colour="effort"]')?.click();
+    await wait(120);
+    const upOff = countSampleSweepUploads(V, 60);
+    document.querySelector('#va-colour [data-colour="fe"]')?.click();
+    for (let k = 0; k < 600 && !(fe.scales && fe.state["SliderBody_MidPlateV2#1"]?.kind === "fe"); k++) await wait(50);
+    const mid = S.byNode["SliderBody_MidPlateV2#1"], st = fe.state["SliderBody_MidPlateV2#1"], fd = fe.data.get(st?.id);
+    const pk = st.usingDmesh ? fd.meta.governing_peak.fe_at_B : fd.meta.governing_peak.twin_at_B, pos = mid.mesh.geometry.attributes.position;
+    let ip = 0, bd = Infinity;
+    for (let v = 0; v < pos.count; v++) { const d = Math.hypot(pos.getX(v) - pk[0], pos.getY(v) - pk[1], pos.getZ(v) - pk[2]); if (d < bd) { bd = d; ip = v; } }
+    res.gpu3 = await gpu3Checks(V, S, fe, renderer, mid, st, fd, ip, upOff);
+    res.console_errors = S.consoleErrors.slice(err0);
+    res.pass = res.gpu3.pass === true && res.console_errors.length === 0;
+    return res;
+  }
   mark("before_1");
   // 1. Frame time, shader baseline (both looks), and 60-step GL upload count with FE off
   document.querySelector('#va-colour [data-colour="effort"]')?.click();
