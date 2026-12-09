@@ -118,13 +118,18 @@ def _summary(r, spots: dict) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------ ArmSpacer
-def armspacer_case(H_xz) -> dict:
+def armspacer_case(H_xz, mid: bool = False, body: bool = False) -> dict:
     top = {"box": [[-27.5, -4.4, -1.85], [-2.8, 4.4, -1.6]], "normal": [0, 0, 1], "tol": 0.05}
     ends = [{"plane": ["y", 4.5], "tol": 0.02}, {"plane": ["y", -4.5], "tol": 0.02}]
-    return dict(name="armspacer_hand_peak_e40", geometry={"part": "ArmSpacer#1"}, material="6061-T6",
+    case = dict(name="armspacer_hand_peak_e40", geometry={"part": "ArmSpacer#1"}, material="6061-T6",
                 allowable=AL_6061, h=1.0, h_peak=0.12, converge=True,
                 fix=[fe.fix(ends)],
                 loads=[fe.force(top, [float(H_xz[0]), 0.0, float(H_xz[1])])])
+    if mid:   # the clamped end faces are a support singularity: read the peak 1.5 mm or more inside them
+        case.update(name="armspacer_hand_peak_e40_mid", peak_in={"box": [[-28.0, -3.0, -11.0], [-2.5, 3.0, -1.5]]})
+    if body:  # ... and 1.1 mm or more below the loaded top face (the load-patch edge is singular too)
+        case.update(name="armspacer_hand_peak_e40_body", peak_in={"box": [[-28.0, -3.0, -11.0], [-2.5, 3.0, -2.85]]})
+    return case
 
 
 def armspacer_post(r) -> dict:
@@ -140,14 +145,14 @@ def armspacer_post(r) -> dict:
 
 # ------------------------------------------------------------------------------------------------ MidPlate2
 NUT_C, SEAR_C, TRIG_C, LEVER_C = (-185.988, 16.0), (-195.434, 9.59), (-215.888, 6.0), (-229.888, 6.0)
-BOLTS = [(-304.946, -0.163), (-299.298, 13.0), (-279.298, 13.0), (-272.629, 4.401)]
+BOLTS = [(-304.944, -0.163), (-299.296, 13.0), (-279.296, 13.0), (-272.627, 4.401)]   # M4, bore r 2.0 on the twin
 
 
 def _bore(c, r=1.5, tol=0.12):
     return fe.cyl([c[0], 9.0, c[1]], [0, 1, 0], r, tol=tol)
 
 
-def midplate2_case(kind: str, lp: dict, hf: dict) -> dict:
+def midplate2_case(kind: str, lp: dict, hf: dict, step: bool = False) -> dict:
     refine = [dict(at=[NUT_C[0], 9.0, NUT_C[1]], r=4.5, h=0.3), dict(at=[SEAR_C[0], 9.0, SEAR_C[1]], r=4.0, h=0.35),
               dict(at=[TRIG_C[0], 9.0, TRIG_C[1]], r=3.5, h=0.4), dict(at=[LEVER_C[0], 9.0, LEVER_C[1]], r=3.5, h=0.4)]
     refine += [dict(at=[b[0], 9.0, b[1]], r=3.5, h=0.5) for b in BOLTS]
@@ -161,9 +166,21 @@ def midplate2_case(kind: str, lp: dict, hf: dict) -> dict:
         rp = -np.asarray(hf["rear_stop_E40"]["R_piv_vec_N"], float) * SIDE_SHARE   # force ON the plate
         loads = [fe.bearing(_bore(LEVER_C), [float(rp[0]), 0.0, float(rp[1])])]
         name = "midplate2_rear_stop_e40"
-    return dict(name=name, geometry={"part": "SliderBody_MidPlate2#1"}, material="6061-T6", allowable=AL_6061,
+    case = dict(name=name, geometry={"part": "SliderBody_MidPlate2#1"}, material="6061-T6", allowable=AL_6061,
                 h=2.0, h_peak=0.08, converge=True, refine=refine,
-                fix=[fe.fix([_bore(b, 1.75, 0.15) for b in BOLTS])], loads=loads)
+                fix=[fe.fix([_bore(b, 2.0, 0.15) for b in BOLTS])], loads=loads)
+    if step:  # the CAD's round bores (the twin's are 13-gons): the reference numbers
+        tight = [dict(ld) for ld in loads]
+        case = dict(case, name=name + "_step", geometry={"step": "docs/fe/inputs/SliderBody_MidPlate2_frameB.step"},
+                    h=2.5, curvature=8)
+        case["refine"] = [dict(r, h=max(r["h"], 0.35)) if r["h"] < 0.5 else dict(r, h=0.6) for r in refine]
+        case["fix"] = [fe.fix([_bore(b, 2.0, 0.06) for b in BOLTS])]
+        for ld in tight:
+            for k in ("on",):
+                if isinstance(ld.get(k), dict) and "tol" in ld[k]:
+                    ld[k] = dict(ld[k], tol=0.06)
+        case["loads"] = tight
+    return case
 
 
 def midplate2_post(r) -> dict:
@@ -193,8 +210,12 @@ def main() -> dict:
                solves={})
     for slot, case, post in (
             ("armspacer_hand_peak_e40", armspacer_case(hf["hand_peak_E40"]["H_xz"]), armspacer_post),
+            ("armspacer_hand_peak_e40_mid", armspacer_case(hf["hand_peak_E40"]["H_xz"], mid=True), armspacer_post),
+            ("armspacer_hand_peak_e40_body", armspacer_case(hf["hand_peak_E40"]["H_xz"], body=True), armspacer_post),
             ("midplate2_latched_517_mu030", midplate2_case("latched", lp, hf), midplate2_post),
-            ("midplate2_rear_stop_e40", midplate2_case("cocking", lp, hf), midplate2_post)):
+            ("midplate2_rear_stop_e40", midplate2_case("cocking", lp, hf), midplate2_post),
+            ("midplate2_latched_517_mu030_step", midplate2_case("latched", lp, hf, step=True), midplate2_post),
+            ("midplate2_rear_stop_e40_step", midplate2_case("cocking", lp, hf, step=True), midplate2_post)):
         r = fe.checkpoint_solve(CKPT, slot, case, where="winder", post_fn=post)
         res["solves"][slot] = _summary(r, r.get("checkpoint_post") or {})
         print(f"{slot}: peak {r['peak_vm']:.2f} MPa at {np.round(r['peak_at'], 2).tolist()} u {r['u']:.4f} "
