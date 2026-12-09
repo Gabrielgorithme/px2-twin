@@ -1,0 +1,112 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "TriggerLeft#1",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 2414,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "4c9b96c9281332b620715a51a04e43947df248fa32663d06bbb41ec7f6e82954",
+ "load_case": "L2_latched_600N_mu030_7075",
+ "case_group": "latched",
+ "load_applied": "latched 600 N mu=0.30 trigger service (N_st=380.3 N on seated release block balanced by finger pull on front groove), \u00d83 pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
+ "allowable_MPa": 503.0,
+ "allowable_name": "7075-T6 Sy 503 MPa (TRIG-MFG / DESIGN_LOCK)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "L2_latched_600N_mu030_7075.vm.f16",
+  "u": "L2_latched_600N_mu030_7075.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "Linear elastic 7075-T6 trigger half under seated release-block N_st + finger pull; scales with N_st_N.",
+ "scaling": {
+  "mode": "linear",
+  "channel": "N_st_N",
+  "ref_load_N": 380.3,
+  "ref_source": "600 N mu 0.30 latched (TRIG-FIX / latch_contact)",
+  "valid_u_max": 1.0,
+  "note": "Linear elastic 7075-T6 trigger half under seated release-block N_st + finger pull; scales with N_st_N."
+ },
+ "not_converged": [
+  {
+   "region": "+y \u00d81 dowel blind-hole flat bottom corner (backstop bound)",
+   "at_B": [
+    -197.578,
+    4.552,
+    -0.905
+   ],
+   "radius_mm": 0.6,
+   "reason": "Flat-bottomed \u00d81 blind hole corner (y=+4.70) in dowel-bound study; unrounded internal corner listed under not_converged.",
+   "vertices": [
+    117,
+    126,
+    127,
+    128,
+    129,
+    1742,
+    1743,
+    1744,
+    1745,
+    1746,
+    1747,
+    1755,
+    1756,
+    1757,
+    1758,
+    1759,
+    1760,
+    1777,
+    1778,
+    1779,
+    1780
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 160.96,
+  "fe_at_B": [
+   -200.329,
+   0.845,
+   -3.15
+  ],
+  "twin_vm_MPa": 131.64,
+  "twin_u": 0.2617,
+  "twin_at_B": [
+   -200.487,
+   -0.0,
+   -3.156
+  ],
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 131.64,
+  "at_B": [
+   -200.487,
+   -0.0,
+   -3.156
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-TRIG 3D trigger assembly sub-model (docs/fe/trig/sub_trigger.py, trig_600_service)",
+ "fe_case": "trig_600_service",
+ "fe_key": "eef415dcaaa293cf",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.848,
+  "peak_gap_mm": 0.011,
+  "element_size_at_peak_mm": 0.784,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -18.22,
+  "peak_value_within_5pct": false,
+  "n_matching_points": 50,
+  "max_rel_diff_pct": 0.03,
+  "p95_rel_diff_pct": 0.03,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.15
+ }
+}
