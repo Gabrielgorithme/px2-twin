@@ -26,7 +26,23 @@ Exporter, demo study MID-BR pick (fe_key `a1c13faeb28921f8`, `SliderBody_MidPlat
   the node set's box), tolerance 0.161 mm (twice the median twin-to-FE distance).
 - Mirror plate: the same counts. A field without `bc_regions` builds with no flag 2 (`legacy_no_flag2`).
 
-Browser (`test_fe_tex.py::test_fe_tex_browser_selftest`, `res.gpu3`): see the run below.
+Browser, self-check section 10 (`gpu3Checks`, run alone with `?fecheck=1&fegpu3only=1`, headless Edge SwiftShader,
+12-09 19:00, all measured, pass true, no console error):
+- Ramp probe flag 2 at u 0.2 / 0.5 / 0.8: fade on = expected faded colour, worst diff 0/255; fade off = plain colour,
+  worst 1/255; flags 1 + 2 = magenta, diff 0. Mid plate: 144 flag-2 vertices (the lite display mesh's share of the 416),
+  all listed in `dmesh_bc_regions`; the governing-peak vertex is not held; `uFeHeldDim` 0.7.
+- A field without `bc_regions` builds with no flag 2. Legend line and part panel present; line gone with the fade off.
+  Legend peak u 0.2374 = `governing_peak.twin_u` (part max 221.37 MPa on the held face vs governing 108.03 MPa).
+- Edge smoothing (12 bands, 83.33 px per band): 8 pixels change, 0 further than 1 px from an edge, 0 outside the two
+  band colours; smoothing off: 0 pixels off the legend; on the check page `uFeEdgeAA` = 0.
+- Legend-true on, pixel at the projected governing-peak vertex vs swatch (0, 185, 255): engineering 0/255, realistic
+  0/255 (off: 93 and 53/255, the lit look). Off -> on -> off: identical pixel hash of the view in both looks
+  (engineering 83074033 = 83074033).
+- 60 sample steps with legend-true and fade on: 0 compileShader, 0 texture uploads, bufferData 198 (<= the FE-off
+  baseline of the same run); 2 programs compiled once on the switch.
+- The full `test_fe_tex.py` browser test timed out twice on 12-09 (PC at 95 % CPU: first `p2_pick did not warm` in
+  600 s, then the whole check past 600 s); the GPU-3 section alone took 521 s. Quick tests: 20 passed (1 700 s;
+  `test_export_all` 1 292 s, of which about 100 s is the held-face pass, ~1.5 s per field).
 
 ## Decisions
 - **bc_regions from the CalculiX deck, not from the case.** The result cache keeps the deck it ran (`<name>.inp`) with
@@ -49,14 +65,3 @@ Browser (`test_fe_tex.py::test_fe_tex_browser_selftest`, `res.gpu3`): see the ru
   selection glow) is exact in both looks. `toneMapped` is part of three's program key, so switching compiles each FE
   material once on the switch; no compile and no upload per sample (counted over 60 steps).
 - **Status badge (spec's 12-08 addition) not done:** it is not in the frozen acceptance lines; left for a later task.
-
-## Next steps
-- Done and committed: exporter (`held_node_sets`, `held_regions`, `export-bc`), 59 field JSONs patched, viewer
-  (flag 2 + fade toggle, legend line, part panel, band-edge smoothing, legend-true option), self-check section 10
-  (`gpu3Checks` in `ws_v/a/fe_check.js`) and its assertions in `test_fe_tex.py`. Quick tests: 20 passed.
-- Left: the browser runs. On 12-09 the PC sat at 95 % CPU and the first try never started (`p2_pick did not warm`
-  within 600 s). Run, from PowerShell, one at a time:
-  `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest -q -s px2_twin/web/3d/test_fe_tex.py -k browser`
-  (prints `va-fe-check:` JSON; the GPU-3 numbers are under `"gpu3"`), then
-  `... -m pytest -q px2_twin/web/3d/ws_v/a/test_va_look.py px2_twin/web/3d/ws_v/a/test_va_edge.py`.
-  The page JS has not been run yet (no node on this PC): a syntax error would show as `pass: false` with `error`.
