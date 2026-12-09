@@ -229,3 +229,14 @@ if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "check"
     f = extract() if what == "extract" else None
     check(f)
+
+
+def assembly_cut(gmsh, step: str, box: list) -> None:
+    """Session 4 submodel geometry: the fused riser assembly STEP intersected with box [[x0, y0, z0], [x1, y1, z1]]
+    (the cut faces are the submodel's boundary, driven by the global solve's displacement: fe.fix_field)."""
+    occ = gmsh.model.occ
+    vols = occ.importShapes(str(step))
+    (x0, y0, z0), (x1, y1, z1) = box
+    b = occ.addBox(x0, y0, z0, x1 - x0, y1 - y0, z1 - z0)
+    occ.intersect([v for v in vols if v[0] == 3], [(3, b)])
+    occ.synchronize()

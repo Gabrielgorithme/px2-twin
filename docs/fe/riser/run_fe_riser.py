@@ -265,12 +265,16 @@ def mirror_case(case: dict, right_part: str) -> dict:
     return c
 
 
+# session 4: Winder is away (coordinator 12-09 07:00); PX2_FE_WHERE=local runs on the MSI (a local solve has its own cache key)
+WHERE = __import__("os").environ.get("PX2_FE_WHERE", "winder")
+
+
 def solve_retry(slot: str, case: dict, tries: int = 5):
     """checkpoint_solve with a retry when the shared Winder runner reports Winder unreachable (seen twice on 12-09)."""
     import time
     for k in range(tries):
         try:
-            return fe.checkpoint_solve(CKPT, slot, case, post_fn=post_spots)
+            return fe.checkpoint_solve(CKPT, slot, case, post_fn=post_spots, where=WHERE)
         except fe.FEError as e:
             if "unreachable" not in str(e) or k == tries - 1:
                 raise
@@ -535,6 +539,9 @@ def clamp_not_converged() -> list[dict]:
             for x_, y_ in CLAMP_SCREWS]
 
 
+CLAMP_GROOVE_END = [-251.14, -0.14, 30.17]  # latched peak: front end of the central groove's R~1.2 bottom
+
+
 def clamp_case(state: str, res_cases: dict, h: float = 1.0) -> dict:
     """RiserClamp#1 loaded by what each riser pushes into it: minus the clamp-seat reaction (FIX1) of the solved
     RiserLeft assembly in the same state, on the left underside (z 27), and its y-mirror on the right underside (the
@@ -554,6 +561,7 @@ def clamp_case(state: str, res_cases: dict, h: float = 1.0) -> dict:
                      "box": [[-300.0, -20.0, 31.9], [-255.0, 20.0, 32.1]]})],
         loads=[fe.force(CLAMP_SEAT_L, fl), fe.force(CLAMP_SEAT_R, fr)],
         h=h,
+        **({} if h == 1.0 else dict(refine=[{"at": CLAMP_GROOVE_END, "r": 4.0, "h": 0.4}])),
         not_converged=clamp_not_converged(),
         second_order_linear=1,
         allowable=ALLOW_6061,
@@ -569,7 +577,8 @@ def run_s3(states=RISER_RUNS, what=("clamp", "right")) -> dict:
     for st in states:
         jobs = []
         if "clamp" in what and f"riser_RiserLeftAsm_{st}" in res:
-            jobs.append(("RiserClamp#1", clamp_case(st, res)))
+            # session 4: shot and dry fire at h 1.5 + a groove-end ball (h 1.0 peaked at 3.9 GB on the MSI)
+            jobs.append(("RiserClamp#1", clamp_case(st, res, h=1.0 if st == "latched_E40" else 1.5)))
         if "right" in what:
             jobs.append(("RiserRight#1", riser_right_case(lcs[st])))
         for part, c in jobs:
@@ -628,3 +637,41 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------------------------------------- session 4
+# The fused assembly needs ~12 GB (Winder); the MSI allows ~3 GB per script. The dry-fire slot ends are read on a
+# submodel: the assembly cut by SUB_BOX (>= 10 mm from every slot spot, clear of the M4 holes at y 13.45 r 2.25 and of
+# the singular body-seat corner (-306.1, 17.65, 23.0)), its four cut faces driven node by node by the displacement of
+# the cached global dry-fire solve (fe.fix_field, C3D10 shape functions), the seat faces inside it held as in the
+# global. No limb load acts inside the box (the loads are on the retainers, y ~70, and the rear holder, x < -313).
+GLOBAL_DRY_KEY = "606b230d42945f75"
+SUB_BOX = [[-298.0, 10.0, 10.0], [-266.0, 36.0, 40.0]]
+
+
+def _cut_face(axis: str, v: float) -> dict:
+    (x0, y0, z0), (x1, y1, z1) = SUB_BOX
+    lo, hi = [x0 - 0.1, y0 - 0.1, z0 - 0.1], [x1 + 0.1, y1 + 0.1, z1 + 0.1]
+    return {"plane": [axis, v], "tol": 0.02, "box": [lo, hi]}
+
+
+def riser_sub_case(global_key: str = GLOBAL_DRY_KEY, state: str = "dry_fire_EA300_E40", h: float = 1.0) -> dict:
+    (x0, y0, _), (x1, y1, _) = SUB_BOX
+    seat_b = dict(RISER_SEAT_BODY)
+    seat_c = dict(RISER_SEAT_CLAMP)
+    return dict(
+        name=f"riser_RiserLeftSub_{state}",
+        geometry={"py": "docs.fe.riser.geom:assembly_cut", "args": {"step": str(ASSEMBLY_LEFT), "box": SUB_BOX}},
+        material="6061-T6",
+        fix=[fe.fix_field([_cut_face("x", x0), _cut_face("x", x1), _cut_face("y", y0), _cut_face("y", y1)],
+                          global_key, label="submodel cut faces"), seat_b, seat_c],
+        loads=[],
+        h=h,
+        refine=[{"at": [-284.0, 23.5, 24.0], "r": 8.0, "h": 0.6}] + [{"at": p_, "r": 2.5, "h": 0.3}
+                                                                     for p_ in RISER_SLOT_SPOTS],
+        peak_in=[{"ball": [*p_, 3.0]} for p_ in RISER_SLOT_SPOTS],
+        h_peak=0.15,
+        second_order_linear=1,
+        high_order_optimize=0,
+        allowable=ALLOW_6061,
+    )
