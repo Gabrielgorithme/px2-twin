@@ -143,6 +143,33 @@ None of these gaps takes a part near its allowable (largest finite FE u 0.50); t
    (`export_cock.py` `NC_LABEL`). Alternatives: unmask the flank (the twin would show 146.7 MPa, a non-converged
    facet value 6 % above the true 137.9); re-solve on the 12-07_final mesh set (FE-EXPORT's job). Fields re-exported
    from cache, no new solve; `test_outplate_governing_peak_is_the_converged_rear_flank` pins the labels.
+12. **OutPlateV2 without display mesh (merge fix, continuation 3).** The 12-09 merge failed on
+   `test_fe_tex_browser_selftest` (300 s wait). Measured on this PC, idle, swiftshader, after merging main (test call
+   time; phase times from `res.phase_s`, now written by `fe_check.js`):
+   | run | call s | 8c FE-on/off sample-step ratio (limit 1.15) |
+   |---|---|---|
+   | branch, cold cache (setup 42 s) | 309.7 (timeout) | n/a |
+   | branch | 250.9 | 1.137 |
+   | branch (earlier run) | ~245 | 1.112 |
+   | branch with phase marks | 252.4 | **1.155 (fail)** |
+   | FE-COCK fields hidden (main's fields) | 247.5 | 1.116 |
+   | branch after this fix, PC at 80 % CPU (other agents, 22 Edge), setup 56 s | 303.5 (timeout) | n/a |
+   | same, second run, setup 43 s | 320.8 (timeout) | n/a |
+
+   Where the time goes (branch, s since navigation): viewer ready 20; FE-off baseline 18; FE switch-on and program
+   compile 70; vertex probes + 60-step upload sweep 42; 8c sample-step ratio 54 (72 steps at ~0.65 s each even at
+   320 × 200, so it is per-step CPU/vertex work, not pixels); rest 46. The viewer boot is not the cost, and my fields
+   add about 1 % to the total: the timeout is the suite's load on a test that already uses ~250 of its 300 s
+   (systemic, also hit FE-MOVE). What my fields did cause is the 8c ratio: the OutPlateV2 + mirror display meshes add
+   2 × 14 490 triangles drawn only with FE on, which moved the ratio from 1.116 to 1.11-1.155 against 1.15.
+   Chosen: draw OutPlateV2 on the twin vertices (`display_mesh: false`, as the STEP-reference case and the PlateArm /
+   PlateMidarm fields already are). The field values, the governing-peak vertex (fe_node lift) and the masked flank
+   are unchanged (field self-check: 119.1 MPa twin vs 119.1 FE, +0.0 %); only the finer surface colouring between
+   twin vertices is lost. Alternatives: keep the display mesh and raise the 1.15 ratio or the 300 s wait (a limit
+   change, not mine to make); thin the display mesh (still adds triangles, more work for the same check).
+   `python -m tools.fe export-all` from cache: 0 exported, 21 skipped. The post-fix ratio could not be re-measured
+   (both runs timed out under the other agents' load); the fix rests on the triangle count, which is now main's.
+   The 300 s timeout itself is left for a test-side task (see Next steps); raising it is not this task's call.
 
 ## Next steps
 
@@ -152,3 +179,7 @@ Task complete on `px2_2026-12-04`. All solves are cached (`docs/fe/cocking/ckpt.
 `px2_2026-12-07_final`: set `MESH_SET_HAS_CARW_SPACER = True` in `export_cock.py` to register the CAR-W SliderSpacer
 and PlateSliderV3 L/R fields (archived 12-04 versions in `_archive/FE-COCK_pre12-07/`), and register the PlateArm#1
 hand-peak field once a twin-part solve meshes (gmsh "wrong topology of boundary mesh" on the 12-04 GLB part).
+
+Not this task, for the coordinator: `test_fe_tex_browser_selftest` uses ~250 s of its 300 s wait on an idle PC with
+or without the FE-COCK fields (decision 12 table) and times out whenever the PC is loaded. `res.phase_s` in its
+printed result now shows where: FE switch-on 70 s, 8c sample-step ratio 54 s, vertex probes + upload sweep 42 s.

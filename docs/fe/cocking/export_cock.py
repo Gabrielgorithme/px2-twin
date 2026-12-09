@@ -150,6 +150,10 @@ def manifest_entries(res: dict) -> list[dict]:
         extra=({"field_note": "field from the twin-part solve (same loads/supports); reference numbers from the "
                               "STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii, 137.9 MPa converged)",
                 "peak_to_nearest_vertex": "fe_node",
+                "display_mesh": False,
+                "display_mesh_note": "drawn on the twin vertices: a 2 x 14.5k-triangle display mesh pushed the FE-TEX "
+                                     "self-test FE-on/off sample-step ratio from 1.116 (main) to 1.112-1.155 against "
+                                     "its 1.15 limit (FE-COCK decision 12)",
                 "governing_peak_note": "OutPlateV2 governing finite peak 137.86 MPa on the rear slot flank, u 0.50, SF 2.00 "
                                        "(STEP solve 33468b247a7614d1, converged +0.13 %, slot-pin bound share 0.5)",
                 "peak_note": "pivot-bore peak 119.1 MPa (the field's highest value outside the masked rear slot flank, "
