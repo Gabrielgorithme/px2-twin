@@ -3,12 +3,17 @@
 
 from __future__ import annotations
 
+import importlib.util
 import os
 import re
 
-import conftest
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# The root conftest.py, loaded by path: a plain `import conftest` can return px2_twin/web/3d/conftest.py when the
+# whole suite is collected (both are top-level modules named conftest).
+_spec = importlib.util.spec_from_file_location("px2_root_conftest", os.path.join(ROOT, "conftest.py"))
+conftest = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(conftest)
 
 
 def test_every_slow_entry_names_an_existing_test():
