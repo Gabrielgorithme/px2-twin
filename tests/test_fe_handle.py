@@ -23,9 +23,10 @@ HANDOFF = (REPO / "docs" / "handoffs" / "FE-HANDLE.md").read_text(encoding="utf-
 
 SORTED_PARTS = ("HandleLeft", "HandleMiddle", "HandleRight", "HandleSwivel", "TopHandle", "ArmSpacer", "FrontLock",
                 "FrontSpacer", "BoltGuide", "SliderBody_MidPlate2")
-SOLVES = ("armspacer_hand_peak_e40", "armspacer_hand_peak_e40_mid", "midplate2_latched_517_mu030",
+SOLVES = ("armspacer_hand_peak_e40", "armspacer_hand_peak_e40_mid", "armspacer_hand_peak_e40_body",
+          "midplate2_latched_517_mu030_step", "midplate2_rear_stop_e40_step", "midplate2_latched_517_mu030",
           "midplate2_rear_stop_e40")
-FIELD_SOLVES = ("armspacer_hand_peak_e40_mid", "midplate2_latched_517_mu030", "midplate2_rear_stop_e40")
+FIELD_SOLVES = ("armspacer_hand_peak_e40_body", "midplate2_latched_517_mu030", "midplate2_rear_stop_e40")
 
 
 def _entries():
@@ -58,7 +59,7 @@ def test_solved_on_winder_equilibrium_and_convergence(study):
     s = RES["solves"][study]
     assert s["where"] == "winder" and s["linear"] is True
     assert s["eq_err_pct"] < 1.0
-    nc = RES.get("not_converged", {}).get(study, [])
+    nc = [r for regs in RES.get("not_converged", {}).values() for r in regs if r["source_study"] == study]
     if s["converged"]:
         assert abs(s["change_pct"]) < 5.0
     else:

@@ -25,7 +25,7 @@ ALLOW_NAME = "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assign
 def entries() -> list[dict]:
     S = RES["solves"]
     L = RES["loads"]
-    arm = S["armspacer_hand_peak_e40_mid"]
+    arm = S["armspacer_hand_peak_e40_body"]
     lat = S["midplate2_latched_517_mu030"]
     cok = S["midplate2_rear_stop_e40"]
     lp = L["latch_517_mu030"]
@@ -37,12 +37,12 @@ def entries() -> list[dict]:
              load=(f"hand force {hp['hand_N']:.1f} N on the top face (fingers pulling the lever), both end faces "
                    "clamped to the lever plates; carriage_statics p2_pick hand peak, E35 x 40/35"),
              allowable_MPa=ALLOW, allowable_name=ALLOW_NAME,
-             source="FE-HANDLE (docs/fe/handle/fe_handle.py), armspacer_hand_peak_e40_mid",
+             source="FE-HANDLE (docs/fe/handle/fe_handle.py), armspacer_hand_peak_e40_body",
              scaling=dict(mode="linear", channel="hand_N", ref_load_N=hp["hand_N"],
                           ref_source="carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK loads)",
                           ratio_check=None, valid_u_max=1.0,
                           note="the hand force is the only load on the spacer"),
-             not_converged=nc.get("armspacer_hand_peak_e40_mid", [])),
+             not_converged=nc.get("armspacer_hand_peak_e40_body", [])),
         dict(part="SliderBody_MidPlate2#1", mirror_parts=["SliderBody_MidPlate2#2"], fe_key=lat["key"], body=0,
              load_case="latched_517_mu030", case_group="latched",
              load=(f"latched at the nut, 517 N mu 0.30 (TRIG-FIX): nut pin {lp['nut_pin_N']:.0f} N, sear pin "
@@ -72,7 +72,55 @@ def entries() -> list[dict]:
     ]
 
 
+def _nc(where, s, radius, note, at=None):
+    at = at or s["peak_at_B"]
+    return dict(where=where, source_study=s["name"], at_B=at, radius_mm=radius,
+                values_MPa=[dict(vm=p.get("vm"), at=p.get("at"), nodes=p.get("nodes")) for p in s["peaks_by_pass"]],
+                note=note)
+
+
+def finalize() -> None:
+    """Mirror check, not_converged regions and the quoted (converged) peaks, written into fe_handle_results.json."""
+    import numpy as np
+    from scipy.spatial import cKDTree
+    S = RES["solves"]
+    a, b = twin.part_mesh("SliderBody_MidPlate2#1"), twin.part_mesh("SliderBody_MidPlate2#2")
+    va = np.asarray(a.vertices).copy()
+    va[:, 1] *= -1
+    vb = np.asarray(b.vertices)
+    RES["mirror_checks"] = {"midplate2": dict(
+        strategy="single_solve_mirror_y", vol_1=round(float(a.volume), 3), vol_2=round(float(b.volume), 3),
+        hausdorff_mm=round(float(max(cKDTree(vb).query(va)[0].max(), cKDTree(va).query(vb)[0].max())), 6))}
+    clamp = S["armspacer_hand_peak_e40"]
+    patch = S["armspacer_hand_peak_e40_mid"]
+    nc = {"armspacer_hand_peak_e40_body": [
+        _nc("ArmSpacer clamped end-face edge (fixed support at y -4.5, a support singularity)", clamp, 1.5,
+            f"{clamp['change_pct']:+.1f} % between densities; not a stress"),
+        _nc("ArmSpacer clamped end-face edge, other end (y +4.5), same support singularity", clamp, 1.5,
+            "mirror of the y -4.5 region", at=[clamp["peak_at_B"][0], -clamp["peak_at_B"][1], clamp["peak_at_B"][2]]),
+        _nc("ArmSpacer top face, edge of the hand-load patch (uniform traction ends at the face edge: singular)",
+            patch, 1.5, f"{patch['change_pct']:+.1f} % between densities; not a stress")]}
+    quoted = {}
+    for field, ref in (("armspacer_hand_peak_e40_body", "armspacer_hand_peak_e40_body"),
+                       ("midplate2_latched_517_mu030", "midplate2_latched_517_mu030_step"),
+                       ("midplate2_rear_stop_e40", "midplate2_rear_stop_e40_step")):
+        f, r = S[field], S[ref]
+        quoted[field] = dict(study=ref, key=r["key"], vm_MPa=r["peak_vm_MPa"], at_B=r["peak_at_B"], u=r["u"],
+                             converged=r["converged"], change_pct=r["change_pct"], allowable_name=ALLOW_NAME)
+        if field.startswith("midplate2") and not f["converged"]:
+            nc[field] = [_nc(f"MidPlate2 bore on the twin's 13-gon facets ({field})", f, 1.0,
+                             f"masked on the twin field only: the faceted bore does not converge ({f['change_pct']:+.1f} %); "
+                             f"the STEP solve {ref} ({r['key']}, round bores) gives {r['peak_vm_MPa']:.1f} MPa "
+                             f"({r['change_pct']:+.2f} %, at {r['peak_at_B']})")]
+    RES["not_converged"] = nc
+    RES["quoted"] = quoted
+    (HERE / "fe_handle_results.json").write_text(json.dumps(RES, indent=1) + "
+", encoding="utf-8", newline="
+")
+
+
 def main() -> dict:
+    finalize()
     MAN.write_text(json.dumps({"entries": entries()}, indent=1) + "\n", encoding="utf-8", newline="\n")
     r = twin.export_all(quiet=False)
     print("exported", len(r["exported"]), "skipped", len(r.get("skipped", [])))

@@ -369,6 +369,123 @@
      "n_nodes": 12170
     }
    }
+  },
+  "midplate2_rear_stop_e40": {
+   "name": "midplate2_rear_stop_e40",
+   "key": "19a233e7e8280008",
+   "where": "winder",
+   "n_nodes": 173485,
+   "h": 2.0,
+   "h_at_peak": 0.0854,
+   "peak_vm_MPa": 69.84,
+   "peak_at_B": [
+    -228.652,
+    9.817,
+    5.15
+   ],
+   "allowable_MPa": 276.0,
+   "u": 0.253,
+   "converged": false,
+   "change_pct": 6.05,
+   "convergence": "+6.1 % from local h 0.16 to 0.08 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 61.73347585161716,
+     "at": [
+      -228.90336599343323,
+      10.030986068565262,
+      4.88879822088671
+     ],
+     "nodes": 162702
+    },
+    {
+     "vm": 65.61079251887377,
+     "at": [
+      -228.8793780083202,
+      9.770427895290378,
+      4.891548226393798
+     ],
+     "nodes": 164023
+    },
+    {
+     "vm": 69.8377751067608,
+     "at": [
+      -228.65227156922788,
+      9.816773628008512,
+      5.149590670491158
+     ],
+     "nodes": 173485
+    }
+   ],
+   "applied_N": [
+    266.758,
+    -0.0,
+    165.431
+   ],
+   "eq_err_pct": 0.0,
+   "eq_residual_N": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "linear": true,
+   "warnings": [],
+   "spots": {
+    "nut_pin_bore": {
+     "vm_MPa": 0.0,
+     "at_B": [
+      -187.385,
+      8.159,
+      15.471
+     ],
+     "n_nodes": 10964
+    },
+    "sear_pin_bore": {
+     "vm_MPa": 0.03,
+     "at_B": [
+      -196.922,
+      9.647,
+      9.424
+     ],
+     "n_nodes": 7474
+    },
+    "trig_pin_bore": {
+     "vm_MPa": 3.24,
+     "at_B": [
+      -216.881,
+      7.688,
+      7.123
+     ],
+     "n_nodes": 5868
+    },
+    "lever_pivot_bore": {
+     "vm_MPa": 69.84,
+     "at_B": [
+      -228.652,
+      9.817,
+      5.15
+     ],
+     "n_nodes": 15588
+    },
+    "web_x_-235_-268": {
+     "vm_MPa": 45.74,
+     "at_B": [
+      -248.939,
+      8.771,
+      13.389
+     ],
+     "n_nodes": 4002
+    },
+    "rear_bolts_held": {
+     "vm_MPa": 59.38,
+     "at_B": [
+      -271.301,
+      10.5,
+      2.904
+     ],
+     "n_nodes": 12194
+    }
+   }
   }
  }
 }
