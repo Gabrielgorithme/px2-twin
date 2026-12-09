@@ -1,0 +1,97 @@
+{
+ "slow_slide_groove_ball_h0p15": {
+  "method": "FE-MOVE step 6 on the station model: both final-CAD plates (MID-BR pick supports and tie) + 2 iglidur sliders, frictional contact mu 0.2, slider pitch free; station-mesh refinement incl. the two spots at h 0.5, groove-edge ball h 0.15; live_u decoded from the exported data/fe_fields mv_* files with backend pins",
+  "field_fe_key": "051d2348a7a76a2e",
+  "station_cache": "moving_midplate_v4",
+  "exported_files": {
+   "coarse": "mv_05d340289e8b.coarse.rgba16f",
+   "fine": "mv_05d340289e8b.fine.rgba16f",
+   "row": "mv_05d340289e8b.row.f32"
+  },
+  "frames": [
+   {
+    "sample_index": 38,
+    "phase": "draw/draw",
+    "xF_mm": -35.135,
+    "xR_mm": -55.135,
+    "N1_N": 8.678,
+    "N2_N": -3.205,
+    "fe_key": "1575260facbf7134",
+    "n_nodes": 209838,
+    "solve_s": 882.953,
+    "plates_support_reaction_xyz_N": [
+     1.19,
+     -0.01,
+     2.74
+    ],
+    "expected_xyz_N": [
+     1.19,
+     0.0,
+     2.74
+    ],
+    "pins_backend": [
+     [
+      19.09,
+      8.678
+     ],
+     [
+      259.93,
+      3.205
+     ]
+    ],
+    "far_max_du": 0.00774,
+    "far_worst_at_B": [
+     1.27,
+     6.2,
+     9.78
+    ],
+    "far_worst_live_contact": [
+     0.01223,
+     0.01996
+    ],
+    "governing_peak_live_u": 0.0247,
+    "governing_peak_contact_u": 0.02338,
+    "governing_peak_diff_pct": 5.67,
+    "far_peak_live_u": 0.0247,
+    "far_peak_contact_u": 0.02338,
+    "far_peak_diff_pct": 5.67,
+    "far_peak_at_B": [
+     2.31,
+     6.2,
+     10.78
+    ],
+    "contact_zone_max_du": 0.00061,
+    "contact_zone_worst_at_B": [
+     -36.7,
+     3.5,
+     14.52
+    ],
+    "spots": {
+     "front_slot_rear_end": {
+      "max_du": 0.00097,
+      "peak_live_contact": [
+       0.01658,
+       0.01686
+      ]
+     },
+     "rear_hole_186_16": {
+      "max_du": 0.00011,
+      "peak_live_contact": [
+       0.0104,
+       0.01145
+      ]
+     }
+    },
+    "pass_far_0p03": true,
+    "pass_governing_peak_5pct": false,
+    "pass_far_peak_5pct": false
+   }
+  ],
+  "frames_missing": [
+   83,
+   107
+  ],
+  "pass_all": false,
+  "note": "first truth mesh: groove-edge ball r 1.5 h 0.15 at (2.23, 6.20, 10.70), coarser than the station mesh's own (r 0.63, h 0.105); superseded by slow_slide"
+ }
+}

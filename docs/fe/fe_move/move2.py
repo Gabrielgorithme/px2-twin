@@ -41,7 +41,10 @@ H_SPOT = 0.5
 # FE-MOVE step 6 worst points: front slot rear end (-180.9, 5.8, 15.3) and above the rear hole (-185.3, 7.5, 18.8)
 SPOTS = [dict(name="front_slot_rear_end", at=[-181.0, 5.5, 15.5], r=3.5),
          dict(name="rear_hole_186_16", at=[-186.0, 5.5, 16.0], r=4.5)]
-GROOVE_PEAK = [2.23, 6.20, 10.70]       # FE-EXPORT governing peak of 0be9d (groove edge)
+# The station study's own groove-edge ball (tools/fe convergence pass C of 051d2348: at pass A's peak, r 6 hp, h hp,
+# hp = pass-A edge / 4); the governing peak there is a singular corner (not converged), so the truth mesh copies it.
+GROOVE_BALL = dict(at=[2.341525784131383, 6.249681426126188, 10.765903340107807], r=0.6298534511404685,
+                   h=0.6298534511404685 / 6.0)
 FRAMES = [38, 83, 107]                  # FE-MOVE step-6 samples (p2_pick, 250 gr, EA 300, n 241)
 
 
@@ -78,8 +81,8 @@ def conv_case(tag: str, xF: float, n1: float, xR: float, n2: float, h_spot: floa
 
 def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: float = -0.05) -> tuple[dict, float]:
     """FE-MOVE's slow-slide frame (S._slow_slide_case) on the station model: both final-CAD plates, rear holes held,
-    front rings held in y and tied (x, z), the station mesh's refinement (spots, front holes, bridge ball) plus a
-    groove-edge ball at the governing peak, sliders as bodies 2 and 3."""
+    front rings held in y and tied (x, z), the station mesh's refinement (spots, front holes, bridge ball, and its
+    groove-edge ball GROOVE_BALL), sliders as bodies 2 and 3."""
     c0, zr_con = S._slow_slide_case(tag, xF, n1, xR, n2, ux_slide)
     pk = MB.pick_case(True, final_cad=True)
 
@@ -107,12 +110,12 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
     geom["also"] = list(pk["geometry"]["also"]) + list(c0["geometry"]["also"])
     c = dict(c0)
     c.update(
-        name=f"femove2_ss_{tag}",
+        name=f"femove2_ss3_{tag}",
         geometry=geom,
         material=["7075-T6", "6061-T6", S.IGLIDUR_W300, S.IGLIDUR_W300],
         allowable=[S.ALLOWABLE_MPA, 276.0, 60.0, 60.0],
         refine=[r for r in pk["refine"] if r.get("r") != 2.5] + [dict(at=s["at"], r=s["r"], h=H_SPOT) for s in SPOTS]
-        + [r for r in c0["refine"] if r["r"] != 14.0] + [dict(at=GROOVE_PEAK, r=1.5, h=0.15)],
+        + [r for r in c0["refine"] if r["r"] != 14.0] + [dict(GROOVE_BALL)],
         fix=fixes, loads=loads, contacts=contacts, ties=pk["ties"],
     )
     return c, zr_con
@@ -151,6 +154,38 @@ def _ckpt_key(slot: str) -> str:
     return json.loads(CKPT.read_text(encoding="utf-8"))["slots"][slot]["key"]
 
 
+def _key(case: dict) -> str:
+    from tools.fe.case import cache_key, normalise
+    return cache_key(normalise(case), where="winder")
+
+
+def _jobs(which: str) -> list:
+    samps = _timeline_samples()
+    jobs = []
+    if which in ("all", "stations"):
+        jobs.append(("stations", station_case()))
+    if which in ("all", "truth"):
+        for idx in FRAMES:
+            s, xF, n1, xR, n2 = _pin_rows(samps, idx)
+            jobs.append((f"truth_{idx}", truth_case(f"s{idx}_{s['phase']}", xF, n1, xR, n2)[0]))
+    if which in ("all", "conv"):
+        for idx in (83, 107):
+            s, xF, n1, xR, n2 = _pin_rows(samps, idx)
+            for h in (0.5, 0.25):
+                jobs.append((f"conv_{idx}_h{h:g}", conv_case(f"s{idx}", xF, n1, xR, n2, h)))
+    return jobs
+
+
+def solve_bg(which: str, only: list[str] | None = None) -> None:
+    """tools/fe background solves (one detached process per case, picked up later from the cache by key; a case
+    whose solve is already running is not started twice)."""
+    for slot, case in _jobs(which):
+        if only and slot not in only:
+            continue
+        r = fe.solve(case, where="winder", background=True, quiet=True, timeout_s=5400.0)
+        print(slot, r.get("status"), r.get("key"), flush=True)
+
+
 def _spot_masks(X: np.ndarray) -> dict:
     return {s["name"]: np.linalg.norm(X - np.array(s["at"]), axis=1) <= s["r"] - 0.5 for s in SPOTS}
 
@@ -162,7 +197,8 @@ def conv() -> dict:
     from tools.fe.twin import fe_surface
     rows = []
     for idx in (83, 107):
-        r1, r2 = fe.load(_ckpt_key(f"conv_{idx}_h0.5")), fe.load(_ckpt_key(f"conv_{idx}_h0.25"))
+        cases = dict(_jobs("conv"))
+        r1, r2 = fe.load(_key(cases[f"conv_{idx}_h0.5"])), fe.load(_key(cases[f"conv_{idx}_h0.25"]))
         f1, f2 = r1.fields(), r2.fields()
         t1 = f1["tets"][f1["body"] == 0]
         _, used = fe_surface(t1, full=False)
@@ -213,11 +249,15 @@ def check() -> dict:
     br_mask = ((X_surf[:, 0] >= br["x"][0]) & (X_surf[:, 0] <= br["x"][1])
                & (X_surf[:, 2] >= br["z"][0]) & (X_surf[:, 2] <= br["z"][1]))
     frames = []
+    missing = []
     for idx in FRAMES:
         s, xF, n1, xR, n2 = _pin_rows(samps, idx)
         case, zr_con = truth_case(f"s{idx}_{s['phase']}", xF, n1, xR, n2)
-        r = fe.load(_ckpt_key(f"truth_{idx}"))
-        assert r["key"] == fe.cache_key(fe.normalise(case), where="winder") if hasattr(fe, "cache_key") else True
+        key = _key(case)
+        if not fe.is_cached(key):
+            missing.append(idx)
+            continue
+        r = fe.load(key)
         fd = r.fields()
         vm_c, _ = interpolate(fd["nodes"], fd["tets"][fd["body"] == 0], fd["vm"], X_surf)
         u_contact = np.maximum(vm_c, 0.0) / S.ALLOWABLE_MPA
@@ -267,7 +307,8 @@ def check() -> dict:
                       "two spots at h 0.5, groove-edge ball h 0.15; live_u decoded from the exported data/fe_fields "
                       "mv_* files with backend pins",
                field_fe_key=meta_j["fe_key"], station_cache=scaling["station_cache"], exported_files=mvf, frames=frames,
-               pass_all=all(f["pass_far_0p03"] and f["pass_governing_peak_5pct"] and f["pass_far_peak_5pct"] for f in frames))
+               frames_missing=missing,
+               pass_all=not missing and all(f["pass_far_0p03"] and f["pass_governing_peak_5pct"] and f["pass_far_peak_5pct"] for f in frames))
     _write("slow_slide", out)
     return out
 
@@ -276,6 +317,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "solve"
     if cmd == "solve":
         solve_all(which=sys.argv[2] if len(sys.argv) > 2 else "all")
+    elif cmd == "bg":
+        solve_bg(sys.argv[2], sys.argv[3:] or None)
     elif cmd == "conv":
         conv()
     elif cmd == "check":
