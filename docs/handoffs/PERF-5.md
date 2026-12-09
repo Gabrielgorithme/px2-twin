@@ -59,36 +59,51 @@ The combined run also tripped `paired_refresh_effort_reduction_pct_min=42.1 < 60
 own `pass=False`. No compile happened after warm-up even with break 7: the extra programs compile during warm-up, and
 the program-count limit is what catches them.
 
-## Three runs in a row (not yet achieved)
+## Phone contour legend: 3.6 → 2.7 records per step (fixed 12-09 evening)
+
+Logged per write at 375 px (10 phone steps, now 41 samples apart on the 372-sample timeline): each step crosses a
+phase, so the peak u, the load text and the status badge all really change, and the load case flips twice
+(shot ↔ latched: one rebuild each, 4 records, which the TWIN-GPU design allows once per signature). GPU-MOVE had added
+two writes per sample beyond the design's three text nodes: the exact `data-u` attribute and the badge class. Now the
+peak (text + `data-u`) and the badge (class + text) each change as one detached-node swap (`ws/workstation.js`), so a
+sample step costs at most 3 records. Measured with the same weighting as `perf.js`: per step 4, 3, 2, 3, 3, 0, 4, 3,
+3, 2 = **2.7** (was 36 / 10 = 3.6). `data-u` stays exact (0.068 shown = live u 0.068); `fe_check.js` still reads it.
+
+## Three runs in a row (1 of 3 after the contour fix)
 
 12-09, other load on the PC: 3 other run2 workers, CPU 99-100 % (my two trial browsers during runs 1-2).
 - Runs 1 and 2: the first page boot exceeded the harness's 180 s wait (`vaReady`). This is harness time, not a gate:
   raised to 300 s, as in the other browser tests in this folder (Decision 3).
 - Run 3: **the whole desktop gate passed** (draw calls 493, ratios FE on/off 1.13 and D/C 0.89 in the clean run). The
   phone pass failed: `phone_375 fe_stress: contour_legend_mutations_per_step=3.6 > 3`. This is the first phone pass
-  on merged main (before the merge, 12-07, it passed). See Next steps 1.
+  on merged main (before the merge, 12-07, it passed). Fixed in the evening (section above).
+- Evening run 1 after the contour fix (21:47 → ~22:05, other run2 workers' browsers on the PC, CPU 94-97 % sampled
+  around it): **all 5 `test_perf.py` tests passed, desktop and phone.** Runs 2 and 3: Next steps 1.
 
-## The PC's real numbers (`checks/perf_real.py`, visible Edge, RTX 3060 Laptop, D3D11) — measured under load
+## The PC's real numbers (`checks/perf_real.py`, visible Edge, RTX 3060 Laptop, D3D11)
 
-`docs/handoffs/perf_real/perf_real_pc_2026-12-09_loaded.json`. 1896 x 940 buffer, DPR 1, MSAA on, shadows on,
-detail `full`. **CPU load 99.8 % at start (other agents' runs), 39.5 % at the end**: these frame times are not
-against the targets, only an upper bound.
+**Evening run (12-09 21:44, the one to use):** `docs/handoffs/perf_real/perf_real_pc_2026-12-09_evening.json`.
+1896 x 988 buffer, DPR 1, MSAA on, shadows on, detail `full`, 0 console errors, 0 browser processes left. CPU was
+20 % when I started it, but `perf_real` logged **97 % at its start and 68 % at its end** (other agents came back), so
+this is *partial load*, not a quiet PC. Frame times measured, 10 s per scenario.
 
-| Scenario | median ms | p95 ms | fps | draw calls | `draw.render` ms | script ms (setU + labels) | target |
+| Scenario | median ms | p95 ms | fps (median) | draw calls | `draw.render` ms | script ms (setU + labels) | target |
 |---|---|---|---|---|---|---|---|
-| A colours off | 190.1 | 317.3 | 5.3 | 500 | 132.2 | 49.9 | — |
-| B effort | 166.1 | 625.7 | 6.0 | 500 | 127.1 | 48.6 | — |
-| C FE live | 190.7 | 1036.9 | 5.2 | 500 | 144.2 | 63.5 | — |
-| D FE synthetic 20 parts | 185.7 | 870.4 | 5.4 | 500 | 157.3 | 66.6 | p95 ≤ 16.7: **not met under load; re-measure quiet** |
-| E 15 FE parts x 3 cases (bare scene) | 2.0 | 10.8 | 500 | 15 | — | — | p95 ≤ 16.7: **met** (plan's ≤ 5 ms median: met) |
-| Setting seen before (6 tries) | 960 median to drawn (apply 895) | | | | | | "before" ≈ 800 ms; 0 scale requests |
+| A colours off | 30.4 | 121.3 | 32.9 | 505 | 37.6 | 15.7 | — (first scenario: warm-up spikes in p95) |
+| B effort | 30.3 | 36.5 | 33.0 | 500 | 11.0 | 14.9 | — |
+| C FE live | 36.3 | 42.5 | 27.5 | 500 | 12.6 | 16.9 | — |
+| D FE synthetic 20 parts | 36.3 | 42.5 | 27.5 | 500 | 12.8 | 16.5 | p95 ≤ 16.7: **not met (42.5, x2.5)** |
+| E 15 FE parts x 3 cases (bare scene) | 1.9 | 4.2 | 526 | 15 | — | — | p95 ≤ 16.7 and median ≤ 5: **met** |
+| Setting seen before (6 tries) | 923 median to drawn (apply 905) | 1409 | | | | | "before" ≈ 800 ms (idle PC): not better here, under partial load; 0 scale requests |
 
-Reading: the graphics card itself is fast (E: 1.19 M triangles in 2 ms). In the full twin, `renderer.render` takes
-130-160 ms per frame with 500 calls plus a shadow pass (`setU` marks the shadow dirty on every step). That is CPU-side
-submission time, and at 100 % CPU from other agents it can't be separated from contention. The overlays stage is
-10-15 ms per frame (5-8 % of the frame, ~22 % of the script part), which bears on releasing PERF-2 (see below). The
-revisit times (16.2 s, 2.8 s, 0.70, 0.96, 0.52, 0.58 s) include a cold first try. The coordinator's ≈ 800 ms "before"
-was idle-PC time.
+Script split per frame (C): `setU.anim` 5.0, `setU.hooks` 4.2, `setU.overlays` 3.6, `setU.readout` 2.2,
+`refreshEffort` 1.5 ms. Draw-call split: 266 meshes + 227 outlines + 1 ground = 494 (shadow pass 195 more when the
+shadow map is dirty).
+
+Reading: the graphics card is not the limit (E: 1.19 M triangles in 1.9 ms). A twin frame is about 30-36 ms =
+script ~16 ms + `renderer.render` ~11-13 ms + browser overhead. Reaching 16.7 ms needs both halves cut roughly in half:
+no single pending task does it. The earlier run under 100 % CPU (`perf_real_pc_2026-12-09_loaded.json`: 166-190 ms
+median) is kept only as the loaded upper bound.
 
 ## The phone (one link, one tap)
 
@@ -99,19 +114,22 @@ was idle-PC time.
 Without `?perf=1` the Measure entry is absent (gated in `test_perf.py`: `hasMeasureNoFlag is False`).
 
 ## Still unknown
-- The PC's real frame times on a quiet PC (this run was at 100 % CPU).
+- The PC's frame times on a truly quiet PC: the evening run had other agents' load (CPU 97 % at start, 68 % at end).
+  Expect somewhat lower script ms when idle; the conclusion (D misses 16.7 ms, PERF-4 and PERF-2 both worth doing) is
+  unlikely to flip, since D's p95 is 2.5x the target.
 - The phone (not measured: Gabriel's tap).
 - The integrated Intel UHD chip (the PC has one; not measured. A run with Edge forced to the iGPU would give it).
 
-## PERF-4 (merged outlines): worth queueing? Not yet decided
+## PERF-4 (merged outlines): worth queueing? **Yes**
 
-Draw calls are 279 meshes + 227 outlines = 506 orbiting. PERF-4 would remove most of the 227 outline calls (-45 %).
-`draw.render` is the largest stage measured (~75 % of the frame), which points toward draw-call-bound submission.
-But it was measured at 100 % CPU, so it doesn't yet meet the plan's "only on evidence" bar. Decide after the quiet
-re-measure: queue PERF-4 if `draw.render` stays above ~8 ms on a quiet PC while E stays near 2 ms.
+The rule set in the first session was: queue PERF-4 if `draw.render` stays above ~8 ms on a quieter PC while E stays
+near 2 ms. Measured: `draw.render` 11.0-12.8 ms (B, C, D), E 1.9 ms. Outlines are 227 of 494 calls (46 %). If
+submission scales with calls, merging them saves up to ~5-6 ms of a 30-36 ms frame (~15 %). The ms are measured;
+the saving is an estimate (assumed linear in calls). It does not reach the 16.7 ms target alone; the script half
+(~16 ms, of which overlays 3.6 ms = PERF-2) has to shrink too.
 
-PERF-2 (overlays, released 12-09 to run after PERF-5): overlays take 10-15 ms per frame under load (5-8 % of the
-frame), with 27 geometries, 22 materials and 5 labels allocated per step. Worth doing. Its gate ceiling is in place
+PERF-2 (overlays, released 12-09 to run after PERF-5): 3.6 ms per frame (10-12 % of the frame, 22-24 % of the
+script), 27 geometries, 22 materials and 5 labels allocated per step. Worth doing. Its gate ceiling is in place
 (`overlay_allocations_per_step`), for PERF-2 to lower.
 
 ## Decisions
@@ -134,18 +152,22 @@ frame), with 27 geometries, 22 materials and 5 labels allocated per step. Worth 
    so other agents' Edge processes started during the run were flagged as leftovers. Other new PIDs are still
    recorded (`new_other_browser_pids`). The Measure wait went from 200 s to 900 s (the 4 x 10 s plus FE preload,
    scenario E and 6 revisits under load took longer than 200 s).
+7. **Phone contour: trimmed the writes, kept the spec's limit of 3.** The peak and the status badge each change as
+   one node swap instead of two writes each. Alternatives: raise the limit to 4 (rejected: the limit is the spec's,
+   and 3.6 was GPU-MOVE's two extra writes, not new information shown); drop `data-u` (rejected: `fe_check.js` reads
+   the exact peak from it); count the phone over more steps (rejected: changes the check). Case-switch rebuilds stay
+   (4 records each), as the design builds the HTML once per signature and the case is part of it.
+8. **PERF-4 worth queueing: yes** (`draw.render` 11-13 ms > the 8 ms bar set before measuring, E 1.9 ms). Not
+   queued by me: the queue is the coordinator's (run2/ is read-only).
 
 ## Next steps (for the next session)
-1. **Phone contour 3.6 > 3** (`#ws-contour`, `fe_stress`, 10 phone steps). Main's GPU-MOVE made the FE contour box
-   carry up to five live writes per sample (`.fe-peak-u` text and `data-u`, the load text node, status class and
-   text, `ws/workstation.js` ~240-262), and a load-case switch rebuilds it (`innerHTML`, weighted by added nodes in
-   `perf.js recWeight`). Desktop is at exactly 3.0 over 30 steps. First log the per-record mutations for one phone
-   run (`perf.domMutations`). If it's the moving-load fields, trim writes (for example, skip the `data-u` attribute
-   when only the text is read) rather than raise the limit. The limit is the spec's.
-2. Then `python -m pytest px2_twin/web/3d/test_perf.py` three times in a row with one other worker busy (each run
-   ~7-13 min). Name the worker in this file.
-3. Re-run `python px2_twin/web/3d/checks/perf_real.py` on a quiet PC (CPU < 30 % before) and replace the table
-   above. Then settle PERF-4.
-4. Trials are reproducible: start a server, then `python px2_twin/web/3d/checks/break_trials.py <url> combined`,
+Done this session (12-09 evening): phone contour fixed (2.7 per step, measured), real numbers re-measured under partial
+load (table above), PERF-4 settled (yes). Gate run 1 after the fix passed (see "Three runs in a row").
+1. Runs 2 and 3 in a row: `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest px2_twin/web/3d/test_perf.py -q`
+   (~15-20 min each under load), with another worker busy; record the worker and the result under "Three runs in a
+   row", then end `ready`.
+2. Optional, only if the PC is idle (CPU < 30 % at start *and* end in the JSON): re-run
+   `python px2_twin/web/3d/checks/perf_real.py` and add the rows; the PERF-4 answer does not depend on it.
+3. Break trials are reproducible: start a server, then `python px2_twin/web/3d/checks/break_trials.py <url> combined`,
    then `python px2_twin/web/3d/checks/replay_gate.py` (needs the clean desktop JSON in `scratch/desk_merged.json`,
    taken from a `-s` gate run).
