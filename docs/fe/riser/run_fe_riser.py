@@ -150,7 +150,9 @@ def rear_holder_case(lc: dict, h: float = 1.2) -> dict:
         allowable=ALLOW_6061,
         # the slot-top inside corner next to the butt lip governs; with the larger butt push the peak moves along
         # it and the automatic ball missed it once (shot: fake-convergence guard), so lock it here
-        **({} if lc["name"].startswith("latched") else
+        # (latched: both slot corners locked after its first run hit the guard at the upper one on a re-mesh)
+        **({"refine": [{"at": [-342.7, 55.8, 29.0], "r": 2.5, "h": 0.3}, {"at": [-342.7, 55.8, 18.0], "r": 2.5, "h": 0.3}],
+            "h_peak": 0.15} if lc["name"].startswith("latched") else
            {"refine": [{"at": [-342.7, 55.8, 29.0], "r": 2.5, "h": 0.3}], "h_peak": 0.15}),
     )
 
