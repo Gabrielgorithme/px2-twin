@@ -64,6 +64,17 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
   A full run that fails first reruns the failing files on `main` alone: files already red there are not blamed on the
   train (the train merges if nothing else fails), and are written to `run2_state\MAIN_RED.md` and `main_red` in
   `state.json` until a green full run clears them. Runs with a marker keep their own file times (`suite_durations_quick.json`, seeded from `run2/suite_durations_quick_seed.json`) to split the quick runs.
+- **Full suite in the background (`full_suite_background`, 12-09).** Measured 12-08/09: the periodic full suite took
+  70 to 100 min a run (often one shard, for lack of free commit), blocked the train each time and filled about 12 of
+  21 hours. With the setting on, no merge runs it: every merge is a quick one (`full_suite_every` and `-m` are
+  ignored for gating). A thread runs the whole suite on `main` in `wt2\full`, in chunks of about `full_bg_chunk_s`
+  (480) serial seconds of test files, longest first, each started only when no train, waiting task or test run
+  needs the tests (TEST_LOCK free, nobody waiting for it): a merge waits at most one chunk. A failing file is run
+  again alone (load-timed tests pass there and are logged as load-sensitive); red again, it marks main red
+  (`MAIN IS RED ... background full suite`, `MAIN_RED.md` names the commits since `green_sha`). A file on the red list
+  that passes again is taken off it. A cycle with nothing red sets `green_sha` and resets `merges_since_full`; a new
+  cycle starts whenever main has moved. Progress in `live.json` (`full_bg`) and `state.json` (`full_bg`). A run
+  without `--stay` ends only after the cycle of the last main. Selftests T69, T70.
 - **FE studies in `data/fe_fields/manifest.d/<TASK>.json`** so parallel FE tasks never edit one manifest
   (`tools.fe.manifest_entries`; a part and load case registered twice is refused).
 
