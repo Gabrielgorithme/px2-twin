@@ -149,6 +149,8 @@ Exported with `python -m tools.fe export-all` (`px2_2026-12-04`, content key `9d
 - Moving-load backend scaling benchmark (`compute_fe_scales` on `p2_pick`, `measured`): `0.306 s` cold / `0.219 s` warm (down from `1.568 s` cold / `0.860 s` warm, and `5.13 s` before `c_t` caching); `live_u_peaks` matches `live_u` within `1.261e-7` (`0` rounded `u_peak_live` diffs across all `79` active samples).
 - `tools/fe/test_fe.py` (on `b090148a`, unchanged `tools/fe/`): `40 passed, 1 failed` (`test_fe_field_demo_export` pre-existing failure on `main` because `*/*.json` globs `FE-DMESH`'s `dmesh_*.json`).
 
+- 12-09 rework (targeted run `pass: false`): three self-test runs under the current load (three other agents). Two passed (`sample_step_ratio` `1.089`, speedup `7.56`). Run 3 failed on `fe_live.fallback_ok` (`fallback_scale_calls 0`, old path `4757 ms` median vs about `1000 ms` idle): the simulated old-server `/api/fe_fields/scale` answer missed `fe_check.js`'s 2 s fallback wait. `sample_ratio_ok` was not the cause (`1.089`, `1.107` against `1.15`). The moving-load peaks were `0.24` of the endpoint's `0.33 s` warm time (`measured`, cProfile), recomputed for the same pins on every request. After Decision 9: `0.10 s` warm (`measured`). The run that followed failed earlier, at server warm-up (`p2_pick did not warm`), while my own timing script and test run were loading the PC; the targeted run after the commit is below.
+
 ---
 
 ## Decisions
@@ -178,6 +180,10 @@ Exported with `python -m tools.fe export-all` (`px2_2026-12-04`, content key `9d
    - *Alternatives:* leave the entry in `manifest.json` (contradicts the spec and Gabriel's note, which name `manifest.d/FE-MOVE.json`).
    - *Consequence, fixed on Gabriel's go-ahead (12-08, option a):* `tests/test_fe_move.py::test_real_midplate_moving_export_shared_urls_and_check_file` and `px2_twin/web/3d/test_fe_tex.py::test_export_all_idempotent_and_never_solves` built their entry lists from `manifest.json` only; both now read them with `tools.fe.twin.manifest_entries()` (`manifest.json` plus `manifest.d/`). Every assertion and number is unchanged; nothing was changed to make the slow-slide check pass (it stays FAILED, see step 6).
    - *Left alone, by instruction:* `tools/fe/test_fe.py::test_fe_field_demo_export` fails on `main` too, because its `*/*.json` glob picks up FE-DMESH's `dmesh_*.json`; not this task's file to change.
+
+9. **Decided (12-09):** Keep the moving-load sample evaluations across requests in a 16-entry LRU in `compute_fe_scales` (`px2_twin/twin/fe_fields.py`). This replaces the per-call `mv_memo`, which still dedups the mirrored plate. The key holds each moving file's path, size and `mtime_ns`, the scaling block (allowable, `valid_u_max`, `ref_load_N`, `loads`), the flagged vertices, the reference peak and every sample's pins. Field values are unchanged: a hit returns copies of what the same computation gave. `tests/test_fe_move.py::test_moving_eval_memo_repeats_and_never_stale` checks that a repeat is identical, that mutating an answer does not reach the cache, and that a coarse file rewritten in place under the same name gives the same answer as a computation with the memo empty.
+   - *Alternatives:* Make `live_u_peaks` itself faster (already vectorised; at most about 2x more). Raise the 2 s fallback wait (a test change, not allowed).
+   - *Why:* The viewer asks for the same timeline's scales several times (shot answer, the `/api/fe_fields/scale` fallback). Under load the repeated `0.24 s` of peaks grew past 2 s; with the memo a repeat costs about `0.10 s` warm, all of it non-moving work.
 
 ---
 
