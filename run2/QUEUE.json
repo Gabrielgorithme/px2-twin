@@ -2579,6 +2579,21 @@
    ]
   },
   {
+   "id": "TRIG-NOBLOCK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Trigger without the hardened release block (Gabriel 12-09, hobby project): can the trigger be all 7075 with the roller on aluminium; else a cheap hardened stand-in (dowel/needle in a reamed hole); else how loose the block's dowel hole can be so Gabriel makes it at home. Study + recommendation, no CAD change",
+   "spec": "run2/specs/TRIG-NOBLOCK.md; run2/DESIGN_LOCK.md section 3; docs/handoffs/TRIG-MFG.md; docs/handoffs/TRIG-CHK1.md; docs/handoffs/FE-TRIG.md; docs/fe/trig/",
+   "acceptance": [
+    "docs/handoffs/TRIG-NOBLOCK.md answers options 1 (all 7075), 2 (stand-in) and 3 (home-made block, hole tolerance) with the contact pressure against a limit stated up front, the trigger pull still in the section 3 window, labels on every number.",
+    "A recommended option with a short how-to-make list for anything home-made, and an exact CAD edit list for a follow-up if one is needed (no CAD change in this task); nut and sear pivot untouched.",
+    "docs/handoffs/TRIG-NOBLOCK.md with ## Decisions."
+   ]
+  },
+  {
    "id": "VIEW-MESH",
    "tier": 2,
    "mode": "auto",
