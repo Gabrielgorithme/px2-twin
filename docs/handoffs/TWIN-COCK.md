@@ -94,7 +94,9 @@ p2_pick's stow checks after (simulated): stowed top 22.80 mm (limit 23.0, unchan
   arc. The run has as many samples as the arc's front-pin step needs (416 samples instead of 361 on p2_pick); progress is
   sample / last sample. When unset, every output is unchanged and the cache key is the same (the field is dropped from the
   slice). An arc centre behind the catch raises an error.
-- `data/twin/builds/p2_pick.json` `stow.arc_centre_x_B` -15.2097 (from CAD); `build.build_design` applies it.
+- `data/twin/builds/p2_pick.json` and `p2_pick_strbal.json` `stow.arc_centre_x_B` -15.2097 (from CAD); `build.build_design`
+  applies it. strbal is the same crossbow (same plates, same brace; `test_build` requires the two builds to differ only
+  in the shot).
 - Cushions: `tools/twin_cushions.py` splits the 10 "Oblong Slider" nodes out of `carriage` in the part maps of
   px2_2026-12-04 and px2_2026-12-07_final into `cushion_rear` (4), `cushion_front` (4) and `cushion_closer` (2). Each
   `cad_pose` is the pin centre plus the measured long axis (front -104.000 deg = its slot tangent; rear 0; closer -95.99,
@@ -108,7 +110,7 @@ p2_pick's stow checks after (simulated): stowed top 22.80 mm (limit 23.0, unchan
   the display layer draws the cushions as before, with the carriage).
 - The checker: `cock()`, `cock_summary()`, `--cock`; `tracks()` follows `ride_with` like the viewer.
 
-Untouched: string drawing, FE fields, colours, other phases and builds (p2_pick_strbal and p2_sized keep the rule arc).
+Untouched: string drawing, FE fields, colours, other phases; p2_sized (read by the cam FE loads) keeps the rule arc.
 
 ## Decisions
 
