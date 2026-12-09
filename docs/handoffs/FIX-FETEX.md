@@ -64,4 +64,4 @@ is the 90 s in section 2 (`before_2` -> `before_3`).
   profile attributes the added time to TWIN-COCK's code by name.
 
 Targeted: `python -m pytest -q tests/test_line_endings.py tests/test_twin_motion_check.py tests/test_cycle_contract.py`
--> 50 passed, 1 skipped, exit 0 (TWIN-COCK's motion and cycle-contract checks unchanged).
+-> 49 passed, 1 skipped, exit 0 (TWIN-COCK's motion and cycle-contract checks unchanged).
