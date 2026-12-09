@@ -147,7 +147,7 @@ def test_export_all_idempotent_and_never_solves(tmp_path, monkeypatch):
     meta2 = json.loads(m2.read_text(encoding="utf-8"))
     assert meta1["version"] == "1.1" and meta1["allowable_MPa"] == 455.0
     assert meta1["case_group"] == "latched"
-    assert meta1["scaling"]["mode"] == "linear" and meta1["scaling"]["channel"] == "slot_front_N"
+    assert meta1["scaling"]["mode"] == "moving" and len(meta1["scaling"]["loads"]) == 3
     assert meta2["part"] == "MirrorSliderBody_MidPlateV2#1"
     assert abs(meta2["governing_peak"]["twin_vm_MPa"] - meta1["governing_peak"]["twin_vm_MPa"]) < 0.2
 
@@ -173,10 +173,10 @@ def test_live_scaling_and_honesty_guards(tmp_path):
     assert rs.status_code == 200
     sc = rs.json()
     mid = sc["fields"]["SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075"]
-    assert mid["peak"]["status"] in ("scaled", "ratio_drift")
-    assert mid["peak"]["live_load_N"] > 150.0
-    assert abs(mid["peak"]["scale"] - mid["peak"]["live_load_N"] / mid["peak"]["ref_load_N"]) < 1e-5
-    assert any(s["status"] == "no_load" for s in mid["samples"])  # shot/stow phases have no slot_front_N
+    assert mid["peak"]["status"] in ("scaled", "past_yield")
+    assert mid["peak"]["pins"] and mid["peak"]["scale"] == 1.0
+    assert mid["peak"]["u_peak_live"] > 0.0
+    assert any(s["status"] == "no_load" for s in mid["samples"])  # shot/stow phases have no pin load
 
     # 2. Synthetic linear (Tp_N), nonlinear (mode: none), past-yield, superposition, and v1.0 fields on 154 vs 250 vs dry fire
     for case_name, meta in [

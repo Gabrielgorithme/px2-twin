@@ -11,17 +11,23 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import math
+import threading
 import time
+from collections import OrderedDict
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from px2_twin.core.paths import DATA_DIR, WEB_DIR
 from px2_twin.twin.effort_timeline import point_loads, sample_loads
+from px2_twin.twin.fe_moving import live_u, live_u_peaks, load_moving_encoded
 
 FE_FIELDS_DIR = DATA_DIR / "fe_fields"
 MESHES_DIR = WEB_DIR / "3d" / "meshes"
-ALLOWED_SUFFIXES = {".json", ".f16", ".f32", ".u16", ".u32"}
+ALLOWED_SUFFIXES = {".json", ".f16", ".f32", ".u16", ".u32", ".rgba16f"}
 
 
 @lru_cache(maxsize=8)
@@ -72,6 +78,22 @@ def _url_with_k(part_dir: Path, filename: str) -> str:
     except OSError:
         return url
     return f"{url}?k={st.st_size:x}-{st.st_mtime_ns:x}"
+
+
+def _url_with_k_rel(base_dir: Path, rel_path: str) -> str:
+    url = f"/api/fe_fields/{rel_path}"
+    try:
+        st = (base_dir / rel_path).stat()
+    except OSError:
+        return url
+    return f"{url}?k={st.st_size:x}-{st.st_mtime_ns:x}"
+
+
+def _resolve_moving_file(part_dir: Path, base_dir: Path, filename: str) -> tuple[Path, str]:
+    p_local = part_dir / filename
+    if p_local.is_file():
+        return p_local, f"{part_dir.name}/{filename}"
+    return base_dir / filename, filename
 
 
 def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dict[str, str]]:
@@ -219,6 +241,20 @@ def discover_fe_fields(
                                 "not_converged": meta.get("dmesh_not_converged") or [],
                                 "urls": dm_urls,
                             }
+                if isinstance(meta.get("scaling"), dict) and meta["scaling"].get("mode") == "moving":
+                    mv_files = meta["scaling"].get("files") or {}
+                    mv_urls: dict[str, str] = {}
+                    for mk in ("coarse", "fine", "row"):
+                        fn = mv_files.get(mk)
+                        if fn:
+                            mp, mrel = _resolve_moving_file(part_dir, base, fn)
+                            if mp.is_file():
+                                mv_urls[mk] = _url_with_k_rel(base, mrel)
+                    if len(mv_urls) == 3:
+                        summary["moving_urls"] = mv_urls
+                        summary["urls"]["mv_coarse"] = mv_urls["coarse"]
+                        summary["urls"]["mv_fine"] = mv_urls["fine"]
+                        summary["urls"]["mv_row"] = mv_urls["row"]
                 fields.append(summary)
                 by_part.setdefault(meta["part"], []).append(summary)
 
@@ -230,7 +266,148 @@ def discover_fe_fields(
     }
 
 
-def evaluate_field_scale(meta: dict[str, Any], loads: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def _sample_coord(sample: dict[str, Any] | None, coord_name: str | None,
+                  loads: dict[str, Any] | None = None) -> float | None:
+    if not coord_name:
+        return None
+    if sample is not None:
+        if sample.get("coord_name") == coord_name and sample.get("coord_value") is not None:
+            v = float(sample["coord_value"])
+            return v if math.isfinite(v) else None
+        sc = (sample.get("scalars") or {}).get(coord_name)
+        if isinstance(sc, dict) and sc.get("value") is not None:
+            v = float(sc["value"])
+            return v if math.isfinite(v) else None
+        if coord_name == "rear_pin_x_B":
+            origin = ((sample.get("poses") or {}).get("carriage") or {}).get("origin_B")
+            if isinstance(origin, (list, tuple)) and len(origin) >= 1 and origin[0] is not None:
+                v = float(origin[0])
+                return v if math.isfinite(v) else None
+    if loads and coord_name in loads:
+        item = loads[coord_name]
+        raw = item.get("value") if isinstance(item, dict) else item
+        if raw is not None:
+            v = float(raw)
+            return v if math.isfinite(v) else None
+    return None
+
+
+def _sample_scalar(sample: dict[str, Any] | None, loads: dict[str, Any], name: str | None) -> float | None:
+    if not name:
+        return None
+    if sample is not None:
+        sc = (sample.get("scalars") or {}).get(name)
+        if isinstance(sc, dict) and sc.get("value") is not None:
+            v = float(sc["value"])
+            return v if math.isfinite(v) else None
+    if name in loads:
+        item = loads[name]
+        raw = item.get("value") if isinstance(item, dict) else item
+        if raw is not None:
+            v = float(raw)
+            return v if math.isfinite(v) else None
+    return None
+
+
+def _moving_pins_for_sample(
+    scaling: dict[str, Any],
+    sample: dict[str, Any] | None,
+    loads: dict[str, dict[str, Any]],
+) -> list[tuple[float, float]]:
+    pins: list[tuple[float, float]] = []
+    for ld in scaling.get("loads") or []:
+        f_spec = ld.get("force") or {}
+        val = _sample_scalar(sample, loads, f_spec.get("scalar"))
+        if val is None or val == 0.0:
+            continue
+        sign = f_spec.get("sign", "positive")
+        if sign == "positive" and val <= 0.0:
+            continue
+        if sign == "negative" and val >= 0.0:
+            continue
+        force_mag = abs(float(val))
+
+        path = ld.get("path") or {}
+        s0 = float(path.get("station0", 0))
+        n = int(path.get("n", 1))
+        step = float(path.get("step_mm", 0.0))
+        p_spec = ld.get("position")
+        if n <= 1 or step == 0.0 or not isinstance(p_spec, dict) or not p_spec.get("coord"):
+            q = s0
+        else:
+            c_val = _sample_coord(sample, p_spec["coord"], loads=loads)
+            if c_val is None:
+                continue
+            p = c_val + float(p_spec.get("offset_mm", 0.0))
+            p0 = float(path["p0_mm"])
+            q_raw = s0 + (p - p0) / step
+            q_lo, q_hi = s0, s0 + (n - 1)
+            if q_raw < q_lo - 0.5 or q_raw > q_hi + 0.5:
+                continue
+            q = min(max(q_raw, q_lo), q_hi)
+        pins.append((float(q), force_mag))
+    return pins
+
+
+def _moving_valid_mask(meta: dict[str, Any], n_verts: int) -> np.ndarray | None:
+    nc_list = meta.get("dmesh_not_converged")
+    if nc_list is None:
+        nc_list = meta.get("not_converged") or []
+    if not nc_list:
+        return None
+    valid = np.ones(n_verts, dtype=bool)
+    any_masked = False
+    for nc in nc_list:
+        for vi in nc.get("vertices") or []:
+            iv = int(vi)
+            if 0 <= iv < n_verts:
+                valid[iv] = False
+                any_masked = True
+    return valid if any_masked else None
+
+
+def _moving_entry_from_pins(
+    pins: list[tuple[float, float]],
+    u_peak: float,
+    valid_u_max: float,
+    ref_val: float | None,
+    u_ref: float,
+) -> dict[str, Any]:
+    if not pins:
+        return {
+            "scale": 1.0,
+            "pins": [],
+            "live_load_N": None,
+            "ref_load_N": ref_val,
+            "u_peak_live": round(u_ref, 4),
+            "status": "no_load",
+            "reason": "no live pin load in this phase: showing the reference position",
+        }
+    if u_peak > valid_u_max:
+        status = "past_yield"
+        reason = "linear extrapolation past yield"
+    else:
+        status = "scaled"
+        reason = "moving load: pins at the live positions"
+    return {
+        "scale": 1.0,
+        "pins": [[round(q, 6), round(f, 6)] for q, f in pins],
+        "live_load_N": None,
+        "ref_load_N": ref_val,
+        "u_peak_live": round(u_peak, 4),
+        "status": status,
+        "reason": reason,
+    }
+
+
+def evaluate_field_scale(
+    meta: dict[str, Any],
+    loads: dict[str, dict[str, Any]],
+    *,
+    sample: dict[str, Any] | None = None,
+    base_dir: Path | None = None,
+    part_dir: Path | None = None,
+) -> dict[str, Any]:
     """Compute live scale factor and honesty guard status for one FE field at one set of loads."""
     scaling = meta.get("scaling")
     scales_lin = bool(meta.get("scales_linearly", False))
@@ -349,6 +526,25 @@ def evaluate_field_scale(meta: dict[str, Any], loads: dict[str, dict[str, Any]])
             "reason": reason,
         }
 
+    if mode == "moving":
+        ref = scaling.get("ref_load_N")
+        ref_val = round(float(ref), 3) if isinstance(ref, (int, float)) else None
+        pins = _moving_pins_for_sample(scaling, sample, loads)
+        if not pins:
+            return _moving_entry_from_pins([], 0.0, valid_u_max, ref_val, u_ref)
+        base = Path(base_dir or FE_FIELDS_DIR)
+        pdir = Path(part_dir) if part_dir is not None else base
+        mv_files = scaling.get("files") or {}
+        axis = scaling.get("axis") or {}
+        c_path, _ = _resolve_moving_file(pdir, base, mv_files["coarse"])
+        f_path, _ = _resolve_moving_file(pdir, base, mv_files["fine"])
+        r_path, _ = _resolve_moving_file(pdir, base, mv_files["row"])
+        enc = load_moving_encoded(c_path, f_path, r_path, axis)
+        al = float(meta["allowable_MPa"])
+        valid_mask = _moving_valid_mask(meta, int(enc["meta"]["n_vertices"]))
+        u_peak = live_u_peaks(enc, [pins], 1.0 / al, valid_mask=valid_mask)[0]
+        return _moving_entry_from_pins(pins, u_peak, valid_u_max, ref_val, u_ref)
+
     return {
         "scale": 1.0,
         "live_load_N": None,
@@ -382,6 +578,31 @@ def _peak_loads_for_field(
     return best_loads
 
 
+# Moving-load sample evaluations kept across requests (FE-MOVE): the live peaks are a pure function of the
+# field files (path, size, mtime), the field's scaling block and the per-sample pins, all in the key. The viewer asks
+# the same timeline more than once (shot answer, /api/fe_fields/scale fallback), and the peaks are about 70 % of
+# that request's time; a 16-entry LRU (each entry: one list of per-sample dicts) answers repeats at once.
+_MV_EVAL_CACHE: "OrderedDict[tuple, list[dict[str, Any]]]" = OrderedDict()
+_MV_EVAL_CACHE_MAX = 16
+_MV_EVAL_LOCK = threading.Lock()
+
+
+def _mv_cache_get(key: tuple) -> list[dict[str, Any]] | None:
+    with _MV_EVAL_LOCK:
+        hit = _MV_EVAL_CACHE.get(key)
+        if hit is not None:
+            _MV_EVAL_CACHE.move_to_end(key)
+        return hit
+
+
+def _mv_cache_put(key: tuple, value: list[dict[str, Any]]) -> None:
+    with _MV_EVAL_LOCK:
+        _MV_EVAL_CACHE[key] = value
+        _MV_EVAL_CACHE.move_to_end(key)
+        while len(_MV_EVAL_CACHE) > _MV_EVAL_CACHE_MAX:
+            _MV_EVAL_CACHE.popitem(last=False)
+
+
 def compute_fe_scales(
     payload: dict[str, Any],
     sample_index: int | None = None,
@@ -399,8 +620,75 @@ def compute_fe_scales(
 
     out_fields: dict[str, Any] = {}
     for summary in cat["fields"]:
-        jp = base / summary["part_dir"] / f"{summary['case_id']}.json"
+        part_dir = base / summary["part_dir"]
+        jp = part_dir / f"{summary['case_id']}.json"
         meta = json.loads(jp.read_text(encoding="utf-8"))
+        scaling = meta.get("scaling") or {}
+        if bool(meta.get("scales_linearly", False)) and isinstance(scaling, dict) and scaling.get("mode") == "moving":
+            mv_files = scaling.get("files") or {}
+            c_path, _ = _resolve_moving_file(part_dir, base, mv_files["coarse"])
+            f_path, _ = _resolve_moving_file(part_dir, base, mv_files["fine"])
+            r_path, _ = _resolve_moving_file(part_dir, base, mv_files["row"])
+            nc_src = meta.get("dmesh_not_converged")
+            if nc_src is None:
+                nc_src = meta.get("not_converged") or []
+            nc_key = tuple(sorted({int(v) for nc in nc_src for v in (nc.get("vertices") or [])}))
+            u_ref_val = float((meta.get("governing_peak") or {}).get("twin_u") or 0.0)
+            pins_list = [_moving_pins_for_sample(scaling, s, sl) for s, sl in zip(samples, per_sample)]
+            mv_key = (
+                tuple((str(fp.resolve()), fp.stat().st_size, fp.stat().st_mtime_ns) for fp in (c_path, f_path, r_path)),
+                float(meta["allowable_MPa"]),
+                float(scaling.get("valid_u_max", 1.0)),
+                scaling.get("ref_load_N"),
+                u_ref_val,
+                json.dumps(scaling.get("loads") or [], sort_keys=True),
+                nc_key,
+                tuple(tuple(p) for p in pins_list),
+            )
+            cached_eval = _mv_cache_get(mv_key)
+            if cached_eval is not None:
+                samples_eval = [dict(e) for e in cached_eval]
+            else:
+                al = float(meta["allowable_MPa"])
+                valid_u_max = float(scaling.get("valid_u_max", 1.0))
+                ref = scaling.get("ref_load_N")
+                ref_val = round(float(ref), 3) if isinstance(ref, (int, float)) else None
+                active_idx = [i for i, p in enumerate(pins_list) if p]
+                if active_idx:
+                    enc = load_moving_encoded(c_path, f_path, r_path, scaling.get("axis") or {})
+                    valid_mask = _moving_valid_mask(meta, int(enc["meta"]["n_vertices"]))
+                    peaks = live_u_peaks(enc, [pins_list[i] for i in active_idx], 1.0 / al, valid_mask=valid_mask)
+                else:
+                    peaks = []
+                peak_by_idx = dict(zip(active_idx, peaks))
+                samples_eval = [
+                    _moving_entry_from_pins(
+                        pins_list[i],
+                        peak_by_idx.get(i, 0.0),
+                        valid_u_max,
+                        ref_val,
+                        u_ref_val,
+                    )
+                    for i in range(len(samples))
+                ]
+                _mv_cache_put(mv_key, [dict(e) for e in samples_eval])
+            live_entries = [e for e in samples_eval if e.get("pins")]
+            peak_entry = (
+                max(live_entries, key=lambda e: float(e.get("u_peak_live") or 0.0))
+                if live_entries
+                else (
+                    samples_eval[0]
+                    if samples_eval
+                    else evaluate_field_scale(meta, {}, base_dir=base, part_dir=part_dir)
+                )
+            )
+            entry = {"peak": peak_entry}
+            if include_samples:
+                entry["samples"] = samples_eval
+            if sample_index is not None and 0 <= sample_index < len(samples_eval):
+                entry["sample"] = samples_eval[sample_index]
+            out_fields[summary["id"]] = entry
+            continue
         pk_loads = _peak_loads_for_field(meta, per_sample, per_point)
         entry: dict[str, Any] = {"peak": evaluate_field_scale(meta, pk_loads)}
         if include_samples:

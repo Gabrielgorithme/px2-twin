@@ -1,0 +1,135 @@
+{
+ "format": "px2.fe_move_check",
+ "version": "1.0",
+ "field_id": "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075",
+ "part": "SliderBody_MidPlateV2#1",
+ "n_samples": 5,
+ "n_vertices": 39768,
+ "dtype": "float32",
+ "twin_request": {
+  "build": "p2_pick",
+  "bolt_gr": 250,
+  "ea_kN": 300,
+  "n": 241,
+  "ringdown": true,
+  "smooth": true
+ },
+ "file": "moving_5samples.f32",
+ "samples": [
+  {
+   "name": "draw_start",
+   "sample_index": 29,
+   "u_timeline": 0.120833,
+   "phase": "draw",
+   "segment": "draw",
+   "rear_pin_x_B": -40.1828,
+   "N1_N": 1.3054,
+   "N2_N": -0.6728,
+   "pins": [
+    [
+     2.070667,
+     1.305441
+    ],
+    [
+     242.35558,
+     0.672828
+    ]
+   ],
+   "status": "scaled",
+   "u_peak_live": 0.0063,
+   "max_u_f32": 0.006319
+  },
+  {
+   "name": "draw_early_neg_n2",
+   "sample_index": 50,
+   "u_timeline": 0.208333,
+   "phase": "draw",
+   "segment": "draw",
+   "rear_pin_x_B": -75.0716,
+   "N1_N": 24.6749,
+   "N2_N": -5.2393,
+   "pins": [
+    [
+     38.795671,
+     24.674887
+    ],
+    [
+     280.278139,
+     5.239267
+    ]
+   ],
+   "status": "scaled",
+   "u_peak_live": 0.1419,
+   "max_u_f32": 0.141904
+  },
+  {
+   "name": "draw_mid_pos_n2",
+   "sample_index": 82,
+   "u_timeline": 0.341667,
+   "phase": "draw",
+   "segment": "draw",
+   "rear_pin_x_B": -128.2354,
+   "N1_N": 130.1331,
+   "N2_N": 10.5387,
+   "pins": [
+    [
+     94.757582,
+     130.133118
+    ],
+    [
+     191.178635,
+     10.538691
+    ]
+   ],
+   "status": "scaled",
+   "u_peak_live": 0.5918,
+   "max_u_f32": 0.591795
+  },
+  {
+   "name": "latch_approach",
+   "sample_index": 92,
+   "u_timeline": 0.383333,
+   "phase": "latch",
+   "segment": "close",
+   "rear_pin_x_B": -147.02,
+   "N1_N": 195.9769,
+   "N2_N": 17.0128,
+   "pins": [
+    [
+     114.530842,
+     195.976916
+    ],
+    [
+     210.951895,
+     17.012826
+    ]
+   ],
+   "status": "scaled",
+   "u_peak_live": 0.6873,
+   "max_u_f32": 0.68732
+  },
+  {
+   "name": "latch_peak_n1",
+   "sample_index": 107,
+   "u_timeline": 0.445833,
+   "phase": "latch",
+   "segment": "close",
+   "rear_pin_x_B": -180.7012,
+   "N1_N": 356.0891,
+   "N2_N": -111.0916,
+   "pins": [
+    [
+     149.984789,
+     356.089089
+    ],
+    [
+     395.092989,
+     111.091622
+    ]
+   ],
+   "status": "scaled",
+   "u_peak_live": 0.5733,
+   "max_u_f32": 0.573299
+  }
+ ]
+}

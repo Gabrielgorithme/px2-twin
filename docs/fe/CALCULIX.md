@@ -92,6 +92,15 @@ Additive fields on top of v1.0 (`part`, `mesh_set`, `glb_sha256`, `n_vertices`, 
   2. Area match: both `full` and `lite` surface areas lie within `0.5 %` of the twin part's GLB area.
   3. Surface proximity: every corner vertex lies within `0.1 mm` of the twin part's surface, and every mid-side vertex lies within `1e-3 mm` of its straight C3D10 corner-edge midpoint (or within `0.1 mm` of the twin surface if displaced).
 
+### Moving-load fields (`mode: "moving"`, FE-MOVE)
+For parts where a load travels along a surface (slotted plates, or the cam groove under the string):
+1. **Contact patch sizing & linearity check:** Solve a real 3D contact model (cylinder/slider vs wall with design friction) at the smallest, middle, and largest live force of the timeline. Verify far-field linearity (`max |u_scaled - u_max| / u_far_peak <= 0.03` outside `1 D` of contact) and take the patch length and pressure profile from the largest-force contact zone.
+2. **Paths & stations:** Declare every load through draw, latch, and return as a path of positions (a fixed load is a path of one position with `ratio + 1` identical stations). Space stations `<= patch_length / 3` apart with `n = 8 * m + 1` (`ratio = 8`), covering the full travel plus one patch length at each end, and ensure the loaded wall mesh has `>= 2` element edges across the patch. Factorise the reference mesh once (`px2_twin/sims/carriage_statics/fe_tet10.py` / MKL PARDISO SPD), solve all unit-load RHS, cross-check 3 stations against plain CalculiX (`< 1 %`), and validate 5 midpoints between stations (`<= 0.02` of family peak `u` outside the patch). Keep raw station tensors (`stations.npz` + `meta.json`) in `C:\PX2work\fe_cache\<station_cache>`, never in git.
+3. **Manifest entry (`data/fe_fields/manifest.d/<TASK-ID>.json`, step 5 above; never `manifest.json`):** Set `scaling` to `{"mode": "moving", "station_cache": "<name>", "ratio": 8, "w_chunk": 32, "max_live_force_N": float, "ref_load_N": float, "ref_pins": [{"id": str, "p_mm": float, "force_N": float}, ...], "valid_u_max": 1.0, "note": str}` and run `python -m tools.fe export-all`.
+4. **Shared content-addressed textures & two export self-checks:** `export-all` encodes `(V, 6, nf)` surface tensors into `mv_<key>.coarse.rgba16f`, `mv_<key>.fine.rgba16f`, and `mv_<key>.row.f32` at `data/fe_fields/` (shared by `mirror_parts`), keeping existing `.u.f16`/`.vm.f16`/`.dmesh.*` reference files untouched and failing loudly (`FEError`) unless:
+   - Decoded tensors match every station within `2 * eps` (`eps = 0.005 * allowable / (1.5 * max_live_force_N)`), both componentwise and in von Mises.
+   - `live_u` at `ref_pins` matches the existing governing peak within `2 %`.
+
 ## Defaults, settings and what to report
 - Mesh: h = diagonal/25 unless given; `refine=[{"at", "r", "h"}]` local sizes; `fields=["gmsh MathEval expr"]`.
   **Two-density check built in** (`converge=True`): after the first solve it refines a ball at the peak (h/4 there,

@@ -262,7 +262,8 @@ def geometry_fingerprint(g: dict) -> str:
     if "part" in g:
         from .twin import _sha, mesh_set_info
         minus = list(g.get("minus", [])) + [p for a in g.get("also", []) for p in a.get("minus", [])]
-        return "|".join([mesh_set_info(g.get("mesh_set"))["glb_sha256"]] + [_sha(Path(p)) for p in minus])
+        stls = [a["stl"] for a in g.get("also", []) if "stl" in a]
+        return "|".join([mesh_set_info(g.get("mesh_set"))["glb_sha256"]] + [_sha(Path(p)) for p in minus + stls])
     return ""
 
 

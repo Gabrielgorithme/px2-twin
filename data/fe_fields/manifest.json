@@ -4,35 +4,6 @@
  "note": "Registered FE studies mapped onto the active twin mesh set by python -m tools.fe export-all. Superseded fields go to _archive/.",
  "entries": [
   {
-   "part": "SliderBody_MidPlateV2#1",
-   "mirror_parts": [
-    "MirrorSliderBody_MidPlateV2#1"
-   ],
-   "fe_key": "a1c13faeb28921f8",
-   "body": 0,
-   "load_case": "L1_cocking_MID_BR_pick_7075",
-   "case_group": "latched",
-   "load": "carriage pins on MidPlateV2 (MID-BR pick point string_x_B -130.14, share 1.0 bound, front free): front [-15.032, -75.162] N (|N1| 150.32 N) at x -107.34, rear [-1.173, -5.865] N (|N2| 11.73 N) at x -127.34; string 140.7 N at E40",
-   "allowable_MPa": 455.0,
-   "allowable_name": "7075-T6 Sy 455 MPa (MID-BR D1)",
-   "source": "FE-CCX cross-check of MID-BR pick (docs/fe/crosscheck/mid_br.py, midbr_asdrawn_m130p14; next_cad_fe_key d1c49d1a973acd20 once stow groove is in the GLB)",
-   "next_cad_fe_key": "d1c49d1a973acd20",
-   "scaling": {
-    "mode": "linear",
-    "channel": "slot_front_N",
-    "ref_load_N": 150.32328416916684,
-    "ref_source": "MID-BR L1 cocking @ string_x -130.14 (E40)",
-    "ratio_check": {
-     "other_channel": "slot_rear_N",
-     "ref_ratio": 0.07803665913837059,
-     "tol": 0.15
-    },
-    "valid_u_max": 1.0,
-    "note": "Linear elastic MidPlateV2 bridge; scales with front pin slot normal |N1| (carriage_statics); ratio_check watches N2/N1 drift."
-   },
-   "not_converged": []
-  },
-  {
    "part": "Tensioner#1",
    "sym_y": -0.05,
    "allow_cad_mismatch": true,
