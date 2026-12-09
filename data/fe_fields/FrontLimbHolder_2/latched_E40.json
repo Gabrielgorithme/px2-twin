@@ -1,0 +1,167 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "FrontLimbHolder#2",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 656,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "aac300287d6bfc5fcfb66e1cc0511c092df59091edf1930e71fc907d937ff375",
+ "load_case": "latched_E40",
+ "case_group": "latched",
+ "load_applied": "latched: LimbCushion reaction 398.7 N per limb on each seat (n 9.5), bonded on the riser edge and under the two M4 heads (assumed)",
+ "allowable_MPa": 276.0,
+ "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "latched_E40.vm.f16",
+  "u": "latched_E40.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)",
+ "scaling": {
+  "mode": "linear",
+  "channel": "limb_strain_pct",
+  "ref_load_N": 0.732794968172554,
+  "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+  "ratio_check": null,
+  "valid_u_max": 1.0,
+  "note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)"
+ },
+ "not_converged": [
+  {
+   "where": "seat-step inside corner (n 9.5, z 13.6) at s 3.43",
+   "at_B": [
+    -285.576,
+    -82.904,
+    13.6
+   ],
+   "radius_mm": 1.2,
+   "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress",
+   "vertices": [
+    118,
+    119,
+    140,
+    468,
+    469,
+    483
+   ]
+  },
+  {
+   "where": "seat-step inside corner (n 9.5, z 13.6) at s 20.43",
+   "at_B": [
+    -269.155,
+    -87.304,
+    13.6
+   ],
+   "radius_mm": 1.2,
+   "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress",
+   "vertices": [
+    134,
+    135,
+    141,
+    470,
+    471,
+    484
+   ]
+  },
+  {
+   "where": "seat-step inside corner (n 9.5, z 33.2) at s 3.43",
+   "at_B": [
+    -285.576,
+    -82.904,
+    33.2
+   ],
+   "radius_mm": 1.2,
+   "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress",
+   "vertices": [
+    124,
+    125,
+    149,
+    418,
+    419,
+    430
+   ]
+  },
+  {
+   "where": "seat-step inside corner (n 9.5, z 33.2) at s 20.43",
+   "at_B": [
+    -269.155,
+    -87.304,
+    33.2
+   ],
+   "radius_mm": 1.2,
+   "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress",
+   "vertices": [
+    128,
+    129,
+    148,
+    416,
+    417,
+    431
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 154.58,
+  "fe_at_B": [
+   -278.625,
+   -87.874,
+   16.673
+  ],
+  "twin_vm_MPa": 154.58,
+  "twin_u": 0.5601,
+  "twin_at_B": [
+   -278.625,
+   -87.874,
+   16.673
+  ],
+  "sampling": "surface_point",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
+  "nearest_vertex_vm_MPa": 37.68,
+  "nearest_vertex_dist_mm": 5.533
+ },
+ "part_max": {
+  "vm_MPa": 179.11,
+  "at_B": [
+   -285.705,
+   -83.389,
+   30.05
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+ "fe_case": "riser_FrontHolder2_latched_E40",
+ "fe_key": "23b801480a072535",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 5.533,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0,
+  "element_size_at_peak_mm": 0.274,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 36,
+  "n_surface_points": 656,
+  "max_rel_diff_pct": 0.02,
+  "p95_rel_diff_pct": 0.02,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.034
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 179.11,
+  "at_B": [
+   -285.705,
+   -83.389,
+   30.05
+  ],
+  "n_masked_vertices": 24
+ }
+}

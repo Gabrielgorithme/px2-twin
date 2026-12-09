@@ -1,0 +1,88 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "knob_brace_h0p35": {
+   "slot": "knob_brace_h0p35",
+   "key": "dce3d3743a8944e3",
+   "name": "knob_brace_h0p35",
+   "where": "winder",
+   "peak_vm": 48.96579846244009,
+   "peak_at": [
+    -194.0706570182965,
+    24.54215745411733,
+    22.0
+   ],
+   "u": 0.17741231326971046,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": -4.925770788623488,
+   "equilibrium_error_pct": 47.92757132471892,
+   "equilibrium_ok": false,
+   "warnings": [
+    "equilibrium deviation 47.93% (> 2%): applied (753.3, 657.7, 1.658e-13) N vs total reaction (-392.1, -343.7, -25.73) N (residual (361.2, 314, -25.73) N, 479.28 N) \u2014 check if loads overlap fixed DOFs or BCs are inconsistent"
+   ],
+   "updated_at": "2026-12-09T04:47:12"
+  },
+  "knob_brace_h0p35_s0p2": {
+   "slot": "knob_brace_h0p35_s0p2",
+   "key": "a134008e6d0eaeb0",
+   "name": "knob_brace_h0p35_s0p2",
+   "where": "winder",
+   "peak_vm": 46.82736441824058,
+   "peak_at": [
+    -193.29302518460858,
+    23.41140297321651,
+    22.0
+   ],
+   "u": 0.169664363834205,
+   "allowable": 276.0,
+   "converged": false,
+   "change_pct": -7.113394428160523,
+   "equilibrium_error_pct": 0.014567880602308826,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T05:04:37"
+  },
+  "knob_brace_h0p35_s0p12": {
+   "slot": "knob_brace_h0p35_s0p12",
+   "key": "f2fd101c953c0287",
+   "name": "knob_brace_h0p35_s0p12",
+   "where": "winder",
+   "peak_vm": 47.2509594049414,
+   "peak_at": [
+    -192.86952055363457,
+    22.95993433563136,
+    22.0
+   ],
+   "u": 0.17119912827877318,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014347150920621521,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T05:08:12"
+  },
+  "knob_rear_h0p35_s0p2": {
+   "slot": "knob_rear_h0p35_s0p2",
+   "key": "f88fc7f4720907bc",
+   "name": "knob_rear_h0p35_s0p2",
+   "where": "winder",
+   "peak_vm": 51.3956365011071,
+   "peak_at": [
+    -193.6941143174953,
+    23.951864789083995,
+    22.0
+   ],
+   "u": 0.18621607427937353,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": -0.6458802087271911,
+   "equilibrium_error_pct": 0.014564760550497628,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T05:29:25"
+  }
+ }
+}

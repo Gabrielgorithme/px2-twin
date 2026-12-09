@@ -1,0 +1,460 @@
+{
+ "source": "C:\\Users\\gabri\\OneDrive\\PX2\\STEP\\PX2_2026-12-05_b.STEP",
+ "parts": {
+  "RiserLeft#1": {
+   "file": "docs/fe/inputs/riser/RiserLeft_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 34556.94,
+   "volume_twin_mm3": 34583.14,
+   "volume_diff_pct": -0.076,
+   "box_err_mm": 0.0,
+   "box_face_delta_mm": [
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 1.228,
+   "centroid_step": [
+    -285.855,
+    45.855,
+    23.551
+   ],
+   "centroid_twin": [
+    -284.979,
+    43.209,
+    23.599
+   ],
+   "twin_closed": false,
+   "sha256": "4816964ac88393ee1b3a1281311c5e2e18e4f93085324f008b71bcd066167134"
+  },
+  "RiserRight#1": {
+   "file": "docs/fe/inputs/riser/RiserRight_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 34541.9,
+   "volume_twin_mm3": 34583.07,
+   "volume_diff_pct": -0.119,
+   "box_err_mm": 0.0,
+   "box_face_delta_mm": [
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 1.227,
+   "centroid_step": [
+    -285.841,
+    -45.958,
+    23.552
+   ],
+   "centroid_twin": [
+    -284.979,
+    -43.309,
+    23.599
+   ],
+   "twin_closed": false,
+   "sha256": "5cffa593bda45a9abc644be8f33a6a5bb25df52478c7ea377edf25d4d783b6ec"
+  },
+  "RiserClamp#1": {
+   "file": "docs/fe/inputs/riser/RiserClamp_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 15171.53,
+   "volume_twin_mm3": 15180.93,
+   "volume_diff_pct": -0.062,
+   "box_err_mm": 0.0303,
+   "box_face_delta_mm": [
+    0.0,
+    -0.0,
+    0.0,
+    -0.03,
+    -0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 4.162,
+   "centroid_step": [
+    -276.829,
+    -0.051,
+    31.323
+   ],
+   "centroid_twin": [
+    -276.828,
+    -0.05,
+    31.324
+   ],
+   "twin_closed": true,
+   "sha256": "ee032fa737086e873e8cb941d22fe59615e28971a366fa05c7133016a26b79dd"
+  },
+  "RearLimbHolder#1": {
+   "file": "docs/fe/inputs/riser/RearLimbHolder_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 10087.89,
+   "volume_twin_mm3": 10070.9,
+   "volume_diff_pct": 0.169,
+   "box_err_mm": 0.0668,
+   "box_face_delta_mm": [
+    -0.023,
+    0.067,
+    0.0,
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 1.251,
+   "centroid_step": [
+    -332.111,
+    65.405,
+    23.4
+   ],
+   "centroid_twin": [
+    -331.844,
+    65.29,
+    23.4
+   ],
+   "twin_closed": false,
+   "sha256": "4e426af7cb80b2aa145f4745288d76613f04768a539dd1f27107157e15bd1859"
+  },
+  "RearLimbHolder#2": {
+   "file": "docs/fe/inputs/riser/RearLimbHolder_2.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 10087.89,
+   "volume_twin_mm3": 10070.9,
+   "volume_diff_pct": 0.169,
+   "box_err_mm": 0.0668,
+   "box_face_delta_mm": [
+    -0.023,
+    -0.0,
+    0.0,
+    0.0,
+    -0.067,
+    0.0
+   ],
+   "occ_box_pad_mm": 1.251,
+   "centroid_step": [
+    -332.111,
+    -65.505,
+    23.4
+   ],
+   "centroid_twin": [
+    -331.844,
+    -65.39,
+    23.4
+   ],
+   "twin_closed": false,
+   "sha256": "7783b95c9010bad2f26f954df5db70c4b176af1bc025f5b396682efbecb43088"
+  },
+  "FrontLimbHolder#1": {
+   "file": "docs/fe/inputs/riser/FrontLimbHolder_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 2340.04,
+   "volume_twin_mm3": 2339.4,
+   "volume_diff_pct": 0.027,
+   "box_err_mm": 0.0,
+   "box_face_delta_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 0.0,
+   "centroid_step": [
+    -277.744,
+    86.418,
+    23.4
+   ],
+   "centroid_twin": [
+    -277.744,
+    86.418,
+    23.4
+   ],
+   "twin_closed": true,
+   "sha256": "a257829f4d665c59fa0c94b6b1b6f1330f2af0174d56872a7fe48b0f47459feb"
+  },
+  "TopCylLimbRetainer#1": {
+   "file": "docs/fe/inputs/riser/TopCylLimbRetainer_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 3644.58,
+   "volume_twin_mm3": 3640.91,
+   "volume_diff_pct": 0.101,
+   "box_err_mm": 0.015,
+   "box_face_delta_mm": [
+    0.004,
+    -0.013,
+    0.0,
+    -0.004,
+    0.015,
+    0.0
+   ],
+   "occ_box_pad_mm": 0.004,
+   "centroid_step": [
+    -269.918,
+    70.379,
+    35.55
+   ],
+   "centroid_twin": [
+    -269.918,
+    70.379,
+    35.555
+   ],
+   "twin_closed": true,
+   "sha256": "819bc95ca3ac288d2fdb6ac16e387300e4153d04eb72650bb54327e5f447829b"
+  },
+  "BottomCylLimbRetainer#1": {
+   "file": "docs/fe/inputs/riser/BottomCylLimbRetainer_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 4082.4,
+   "volume_twin_mm3": 4075.67,
+   "volume_diff_pct": 0.165,
+   "box_err_mm": 0.0151,
+   "box_face_delta_mm": [
+    0.004,
+    -0.015,
+    0.0,
+    -0.004,
+    0.013,
+    0.0
+   ],
+   "occ_box_pad_mm": 0.004,
+   "centroid_step": [
+    -269.905,
+    70.333,
+    9.76
+   ],
+   "centroid_twin": [
+    -269.905,
+    70.333,
+    9.76
+   ],
+   "twin_closed": true,
+   "sha256": "aa11dce9d2eff1e249e1dc0f54f44b1dedd876cefec8ffa4f38e1f8412b50b3d"
+  },
+  "TopCylLimbRetainer#2": {
+   "file": "docs/fe/inputs/riser/TopCylLimbRetainer_2.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 3644.58,
+   "volume_twin_mm3": 3640.91,
+   "volume_diff_pct": 0.101,
+   "box_err_mm": 0.0151,
+   "box_face_delta_mm": [
+    0.004,
+    -0.015,
+    0.0,
+    -0.004,
+    0.013,
+    0.0
+   ],
+   "occ_box_pad_mm": 0.004,
+   "centroid_step": [
+    -269.918,
+    70.379,
+    11.25
+   ],
+   "centroid_twin": [
+    -269.918,
+    70.379,
+    11.244
+   ],
+   "twin_closed": true,
+   "sha256": "1c0f4828c42b242f55b086e0cde4f703e03ce08e295f90d807a4bfcabbd1f388"
+  },
+  "FrontLimbHolder#2": {
+   "file": "docs/fe/inputs/riser/FrontLimbHolder_2.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 2340.04,
+   "volume_twin_mm3": 2339.4,
+   "volume_diff_pct": 0.027,
+   "box_err_mm": 0.0,
+   "box_face_delta_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 0.0,
+   "centroid_step": [
+    -277.744,
+    -86.518,
+    23.4
+   ],
+   "centroid_twin": [
+    -277.744,
+    -86.518,
+    23.4
+   ],
+   "twin_closed": true,
+   "sha256": "b4df973cd074b505703adc83dc763579ea9b95f20b3337f07140de973e632242"
+  },
+  "TopCylLimbRetainer#3": {
+   "file": "docs/fe/inputs/riser/TopCylLimbRetainer_3.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 3644.58,
+   "volume_twin_mm3": 3640.91,
+   "volume_diff_pct": 0.101,
+   "box_err_mm": 0.0151,
+   "box_face_delta_mm": [
+    0.004,
+    -0.013,
+    0.0,
+    -0.004,
+    0.015,
+    0.0
+   ],
+   "occ_box_pad_mm": 0.004,
+   "centroid_step": [
+    -269.918,
+    -70.479,
+    35.55
+   ],
+   "centroid_twin": [
+    -269.918,
+    -70.479,
+    35.555
+   ],
+   "twin_closed": true,
+   "sha256": "0f95188a9cfc98ec7556e62f3e4aa4ead2cddab008c68195527840222c995325"
+  },
+  "BottomCylLimbRetainer#2": {
+   "file": "docs/fe/inputs/riser/BottomCylLimbRetainer_2.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 4082.4,
+   "volume_twin_mm3": 4075.67,
+   "volume_diff_pct": 0.165,
+   "box_err_mm": 0.0151,
+   "box_face_delta_mm": [
+    0.004,
+    -0.015,
+    0.0,
+    -0.004,
+    0.013,
+    0.0
+   ],
+   "occ_box_pad_mm": 0.004,
+   "centroid_step": [
+    -269.905,
+    -70.433,
+    9.76
+   ],
+   "centroid_twin": [
+    -269.905,
+    -70.433,
+    9.76
+   ],
+   "twin_closed": true,
+   "sha256": "0bf6c2e63451b85e470e96353bfa579c42e94d2bafd955f693b3092645471aa9"
+  }
+ },
+ "extract": {
+  "FrontLimbHolder#2": {
+   "step_volume_tag": 160,
+   "box_err_mm": 0.0,
+   "box_face_delta_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "volume_step_mm3": 2340.04,
+   "volume_twin_mm3": 2339.4,
+   "volume_diff_pct": 0.027,
+   "twin_closed": true,
+   "box_step": [
+    -286.352,
+    -90.203,
+    -1.6,
+    -268.896,
+    -81.94,
+    48.4
+   ],
+   "match": true
+  },
+  "TopCylLimbRetainer#3": {
+   "step_volume_tag": 154,
+   "box_err_mm": 0.0169,
+   "box_face_delta_mm": [
+    -0.001,
+    -0.017,
+    0.0,
+    0.001,
+    0.017,
+    0.0
+   ],
+   "volume_step_mm3": 3644.58,
+   "volume_twin_mm3": 3640.91,
+   "volume_diff_pct": 0.101,
+   "twin_closed": true,
+   "box_step": [
+    -282.153,
+    -82.4,
+    24.65,
+    -257.453,
+    -57.7,
+    60.0
+   ],
+   "match": true
+  },
+  "BottomCylLimbRetainer#2": {
+   "step_volume_tag": 172,
+   "box_err_mm": 0.0169,
+   "box_face_delta_mm": [
+    -0.001,
+    -0.017,
+    0.0,
+    0.001,
+    0.017,
+    0.0
+   ],
+   "volume_step_mm3": 4082.4,
+   "volume_twin_mm3": 4075.67,
+   "volume_diff_pct": 0.165,
+   "twin_closed": true,
+   "box_step": [
+    -282.153,
+    -82.4,
+    -13.2,
+    -257.453,
+    -57.7,
+    22.15
+   ],
+   "match": true
+  }
+ },
+ "assembly_left": {
+  "file": "RiserLeft_assembly.step",
+  "parts": [
+   "RiserLeft#1",
+   "TopCylLimbRetainer#1",
+   "BottomCylLimbRetainer#1",
+   "RearLimbHolder#1",
+   "FrontLimbHolder#1"
+  ],
+  "n_volumes": 1,
+  "volume_parts_mm3": 54711.86,
+  "volume_fused_mm3": 54713.8,
+  "volume_diff_pct": 0.0036,
+  "sha256": "b07fea3378985f23bc14fda4fe06367a7ce2ec9ce7923a6b736353b376554d6a"
+ },
+ "assembly_right": {
+  "file": "RiserRight_assembly.step",
+  "parts": [
+   "RiserRight#1",
+   "TopCylLimbRetainer#3",
+   "BottomCylLimbRetainer#2",
+   "RearLimbHolder#2",
+   "FrontLimbHolder#2"
+  ],
+  "n_volumes": 1,
+  "volume_parts_mm3": 54696.83,
+  "volume_fused_mm3": 54696.68,
+  "volume_diff_pct": -0.0003,
+  "sha256": "231df324a07089b0e4716b367d3ccae38e56faa7d415e292cc525b0b0d1582b5"
+ }
+}

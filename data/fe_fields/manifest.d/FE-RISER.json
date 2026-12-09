@@ -1,0 +1,2849 @@
+{
+ "entries": [
+  {
+   "part": "TopCylLimbRetainer#1",
+   "mirror_parts": [],
+   "fe_key": "13c09bb5cf4294d4",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "latched E40: limb crown reaction 637.3 N per limb at s 19.97 on the crown face (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      75.83181543005568,
+      33.0
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      68.65545871756738,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      65.11992481163465,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      71.2436491685926,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "mirror_parts": [],
+   "fe_key": "13c09bb5cf4294d4",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      75.83181543005568,
+      33.0
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      68.65545871756738,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      65.11992481163465,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      71.2436491685926,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "TopCylLimbRetainer#1",
+   "mirror_parts": [],
+   "fe_key": "13c09bb5cf4294d4",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      75.83181543005568,
+      33.0
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      68.65545871756738,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      65.11992481163465,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      71.2436491685926,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "mirror_parts": [],
+   "fe_key": "84a028cc22a8ec23",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "latched E40: limb crown reaction 637.3 N per limb at s 19.97 on the crown face (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      75.83181543005568,
+      13.8
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      68.65545871756738,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      65.11992481163465,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      71.2436491685926,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "mirror_parts": [],
+   "fe_key": "84a028cc22a8ec23",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      75.83181543005568,
+      13.8
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      68.65545871756738,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      65.11992481163465,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      71.2436491685926,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "BottomCylLimbRetainer#1",
+   "mirror_parts": [],
+   "fe_key": "84a028cc22a8ec23",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      75.83181543005568,
+      13.8
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      68.65545871756738,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      65.11992481163465,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      71.2436491685926,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "TopCylLimbRetainer#2",
+   "mirror_parts": [],
+   "fe_key": "a000cdc1df58179d",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "latched E40: limb crown reaction 637.3 N per limb at s 19.97 on the crown face (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      75.83181543005568,
+      13.8
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      68.65545871756738,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      65.11992481163465,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      71.2436491685926,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "TopCylLimbRetainer#2",
+   "mirror_parts": [],
+   "fe_key": "a000cdc1df58179d",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      75.83181543005568,
+      13.8
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      68.65545871756738,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      65.11992481163465,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      71.2436491685926,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "TopCylLimbRetainer#2",
+   "mirror_parts": [],
+   "fe_key": "a000cdc1df58179d",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      75.83181543005568,
+      13.8
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      68.65545871756738,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      65.11992481163465,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      71.2436491685926,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "TopCylLimbRetainer#3",
+   "mirror_parts": [],
+   "fe_key": "d042edef6429471e",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "latched E40: limb crown reaction 637.3 N per limb at s 19.97 on the crown face (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      -75.93181543005568,
+      33.0
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      -68.75545871756738,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      -65.21992481163464,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      -71.34364916859259,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "TopCylLimbRetainer#3",
+   "mirror_parts": [],
+   "fe_key": "d042edef6429471e",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      -75.93181543005568,
+      33.0
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      -68.75545871756738,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      -65.21992481163464,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      -71.34364916859259,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "TopCylLimbRetainer#3",
+   "mirror_parts": [],
+   "fe_key": "d042edef6429471e",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      -75.93181543005568,
+      33.0
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      -68.75545871756738,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      -65.21992481163464,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      -71.34364916859259,
+      29.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "mirror_parts": [],
+   "fe_key": "820d2fe4c6767fcb",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "latched E40: limb crown reaction 637.3 N per limb at s 19.97 on the crown face (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      -75.93181543005568,
+      13.8
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      -68.75545871756738,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      -65.21992481163464,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      -71.34364916859259,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "mirror_parts": [],
+   "fe_key": "820d2fe4c6767fcb",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      -75.93181543005568,
+      13.8
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      -68.75545871756738,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      -65.21992481163464,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      -71.34364916859259,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "BottomCylLimbRetainer#2",
+   "mirror_parts": [],
+   "fe_key": "820d2fe4c6767fcb",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+   },
+   "not_converged": [
+    {
+     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "at_B": [
+      -266.5842256213208,
+      -75.93181543005568,
+      13.8
+     ],
+     "radius_mm": 1.5,
+     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+     "at_B": [
+      -274.6277924555572,
+      -68.75545871756738,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+     "at_B": [
+      -268.50406809859925,
+      -65.21992481163464,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    },
+    {
+     "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+     "at_B": [
+      -264.9685341926665,
+      -71.34364916859259,
+      16.9
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "mirror_parts": [],
+   "fe_key": "5a0d54475f27b57c",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "full draw on the nut (STR-03: latched = full draw): rear reaction 551.4 N per limb on each flat (n 2.5) and butt push 379.3 N per limb on the butt face (s -58), both left limbs",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": {
+     "other_channel": "clamp_N",
+     "ref_ratio": 1035.2535216234376,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "6061-T6, bonded preloaded M4 joint (assumed); the rear reaction follows the limb strain, the butt push follows clamp_N: the ratio check flags the shot, where the two separate"
+   },
+   "not_converged": [
+    {
+     "where": "corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+     "at_B": [
+      -342.37,
+      61.89,
+      30.01
+     ],
+     "radius_mm": 1.5,
+     "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "715d8e1c232e7365",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "full draw on the nut (STR-03: latched = full draw): rear reaction 551.4 N per limb on each flat (n 2.5) and butt push 379.3 N per limb on the butt face (s -58), both right limbs",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": {
+     "other_channel": "clamp_N",
+     "ref_ratio": 1035.2535216234376,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "6061-T6, bonded preloaded M4 joint (assumed); the rear reaction follows the limb strain, the butt push follows clamp_N: the ratio check flags the shot, where the two separate"
+   },
+   "not_converged": [
+    {
+     "where": "corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+     "at_B": [
+      -342.37,
+      -61.99,
+      30.01
+     ],
+     "radius_mm": 1.5,
+     "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "mirror_parts": [],
+   "fe_key": "f34ecab44a558d5a",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "release snap: full-draw bending pair (limb not yet moved) + 154 gr clamp peak along the limb: rear reaction 551.4 N per limb on each flat (n 2.5) and butt push 804.0 N per limb on the butt face (s -58), both left limbs",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1608.0,
+    "note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push at the event peak): baked at the event's reference loads"
+   },
+   "not_converged": [
+    {
+     "where": "corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+     "at_B": [
+      -342.37,
+      61.89,
+      30.01
+     ],
+     "radius_mm": 1.5,
+     "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "151f6cc7c83f2429",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "release snap: full-draw bending pair (limb not yet moved) + 154 gr clamp peak along the limb: rear reaction 551.4 N per limb on each flat (n 2.5) and butt push 804.0 N per limb on the butt face (s -58), both right limbs",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1608.0,
+    "note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push at the event peak): baked at the event's reference loads"
+   },
+   "not_converged": [
+    {
+     "where": "corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+     "at_B": [
+      -342.37,
+      -61.99,
+      30.01
+     ],
+     "radius_mm": 1.5,
+     "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+  },
+  {
+   "part": "RearLimbHolder#1",
+   "mirror_parts": [],
+   "fe_key": "e825e65fa939299e",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb: rear reaction 156.7 N per limb on each flat (n 2.5) and butt push 1894.5 N per limb on the butt face (s -58), both left limbs",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, dry_fire_EA300_E40)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 3789.0,
+    "note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push at the event peak): baked at the event's reference loads"
+   },
+   "not_converged": [
+    {
+     "where": "corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+     "at_B": [
+      -342.37,
+      61.89,
+      30.01
+     ],
+     "radius_mm": 1.5,
+     "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+  },
+  {
+   "part": "RearLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "383dfe5f209feed5",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb: rear reaction 156.7 N per limb on each flat (n 2.5) and butt push 1894.5 N per limb on the butt face (s -58), both right limbs",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, dry_fire_EA300_E40)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 3789.0,
+    "note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push at the event peak): baked at the event's reference loads"
+   },
+   "not_converged": [
+    {
+     "where": "corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+     "at_B": [
+      -342.37,
+      -61.99,
+      30.01
+     ],
+     "radius_mm": 1.5,
+     "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "mirror_parts": [],
+   "fe_key": "95285fe44378060e",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "latched: LimbCushion reaction 398.7 N per limb on each seat (n 9.5), bonded on the riser edge and under the two M4 heads (assumed)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)"
+   },
+   "not_converged": [
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      82.8040446744478,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      87.20396844119065,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      82.8040446744478,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      87.20396844119065,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "mirror_parts": [],
+   "fe_key": "95285fe44378060e",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "154 gr shot peak at the full-draw pose: cushion load as latched",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)"
+   },
+   "not_converged": [
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      82.8040446744478,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      87.20396844119065,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      82.8040446744478,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      87.20396844119065,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+  },
+  {
+   "part": "FrontLimbHolder#1",
+   "mirror_parts": [],
+   "fe_key": "95285fe44378060e",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "dry fire past brace: the latched field scaled by the limb strain (brace cushion 313.6 N, TPU 50, E35)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)"
+   },
+   "not_converged": [
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      82.8040446744478,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      87.20396844119065,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      82.8040446744478,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      87.20396844119065,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "23b801480a072535",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "latched: LimbCushion reaction 398.7 N per limb on each seat (n 9.5), bonded on the riser edge and under the two M4 heads (assumed)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)"
+   },
+   "not_converged": [
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "23b801480a072535",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "154 gr shot peak at the full-draw pose: cushion load as latched",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)"
+   },
+   "not_converged": [
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+  },
+  {
+   "part": "FrontLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "23b801480a072535",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "dry fire past brace: the latched field scaled by the limb strain (brace cushion 313.6 N, TPU 50, E35)",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "LimbCushion reaction (TPU, root option of draw_force, nominal E 50 MPa, E35 pick) on the two seats; it follows the limb strain; TPU 25 / 100 MPa: 0.51x / 1.95x (cushion 203 / 777 N)"
+   },
+   "not_converged": [
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 13.6) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      13.6
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 3.43",
+     "at_B": [
+      -285.57565534430245,
+      -82.90404467444779,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    },
+    {
+     "where": "seat-step inside corner (n 9.5, z 33.2) at s 20.43",
+     "at_B": [
+      -269.1549162973883,
+      -87.30396844119065,
+      33.2
+     ],
+     "radius_mm": 1.2,
+     "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+  },
+  {
+   "part": "RiserLeft#1",
+   "mirror_parts": [],
+   "fe_key": "9abccd86303280ac",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "full draw on the nut (STR-03: latched = full draw): both left limbs, crown 637.3 N per retainer, rear 551.4 N per flat, butt push 379.3 N per limb, through the fused retainers and holders",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": {
+     "other_channel": "clamp_N",
+     "ref_ratio": 1035.2535216234376,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "RiserLeft with the retainers and holders fused on their seats (preloaded joints, no slip, assumed), held bonded on the body seat (z 23) and under the RiserClamp (z 27); default root model (no cushion)"
+   },
+   "not_converged": [
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 0 deg)",
+     "at_B": [
+      -257.39816332411186,
+      69.94955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 30 deg)",
+     "at_B": [
+      -259.0594483171848,
+      76.14955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 60 deg)",
+     "at_B": [
+      -263.59816332411185,
+      80.68826895000703,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 90 deg)",
+     "at_B": [
+      -269.79816332411184,
+      82.34955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 120 deg)",
+     "at_B": [
+      -275.99816332411183,
+      80.68826895000703,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 150 deg)",
+     "at_B": [
+      -280.5368783310389,
+      76.14955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 180 deg)",
+     "at_B": [
+      -282.1981633241118,
+      69.94955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 210 deg)",
+     "at_B": [
+      -280.5368783310389,
+      63.74955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 240 deg)",
+     "at_B": [
+      -275.99816332411183,
+      59.21083893615295,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 270 deg)",
+     "at_B": [
+      -269.79816332411184,
+      57.54955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 300 deg)",
+     "at_B": [
+      -263.59816332411185,
+      59.21083893615295,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 330 deg)",
+     "at_B": [
+      -259.05944831718483,
+      63.74955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 0 deg)",
+     "at_B": [
+      -257.39816332411186,
+      69.94955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 30 deg)",
+     "at_B": [
+      -259.0594483171848,
+      76.14955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 60 deg)",
+     "at_B": [
+      -263.59816332411185,
+      80.68826895000703,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 90 deg)",
+     "at_B": [
+      -269.79816332411184,
+      82.34955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 120 deg)",
+     "at_B": [
+      -275.99816332411183,
+      80.68826895000703,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 150 deg)",
+     "at_B": [
+      -280.5368783310389,
+      76.14955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 180 deg)",
+     "at_B": [
+      -282.1981633241118,
+      69.94955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 210 deg)",
+     "at_B": [
+      -280.5368783310389,
+      63.74955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 240 deg)",
+     "at_B": [
+      -275.99816332411183,
+      59.21083893615295,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 270 deg)",
+     "at_B": [
+      -269.79816332411184,
+      57.54955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 300 deg)",
+     "at_B": [
+      -263.59816332411185,
+      59.21083893615295,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 330 deg)",
+     "at_B": [
+      -259.05944831718483,
+      63.74955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z 28.34)",
+     "at_B": [
+      -342.2,
+      56.75,
+      28.34
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted"
+    },
+    {
+     "where": "riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z 18.46)",
+     "at_B": [
+      -342.2,
+      56.75,
+      18.46
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted"
+    },
+    {
+     "where": "corner of the bonded body-seat face (support-model edge)",
+     "at_B": [
+      -306.08,
+      17.65,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "313 MPa at the end of the face held bonded to a rigid body; a boundary artefact, never quoted"
+    },
+    {
+     "where": "riser top edge along the fused rear-holder face (n 4.0) at x -342.0",
+     "at_B": [
+      -342.0,
+      61.9,
+      30.0
+     ],
+     "radius_mm": 2.0,
+     "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge"
+    },
+    {
+     "where": "riser bottom edge along the fused rear-holder face (n 4.0) at x -342.0",
+     "at_B": [
+      -342.0,
+      61.9,
+      16.8
+     ],
+     "radius_mm": 2.0,
+     "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex field only"
+  },
+  {
+   "part": "RiserLeft#1",
+   "mirror_parts": [],
+   "fe_key": "187d6b9e4ad2e1cc",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "release snap: full-draw bending pair (limb not yet moved) + 154 gr clamp peak along the limb: both left limbs, crown 637.3 N per retainer, rear 551.4 N per flat, butt push 804.0 N per limb, through the fused retainers and holders",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1608.0,
+    "note": "bending pair and butt push do not scale together: baked at the event's reference loads"
+   },
+   "not_converged": [
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 0 deg)",
+     "at_B": [
+      -257.39816332411186,
+      69.94955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 30 deg)",
+     "at_B": [
+      -259.0594483171848,
+      76.14955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 60 deg)",
+     "at_B": [
+      -263.59816332411185,
+      80.68826895000703,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 90 deg)",
+     "at_B": [
+      -269.79816332411184,
+      82.34955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 120 deg)",
+     "at_B": [
+      -275.99816332411183,
+      80.68826895000703,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 150 deg)",
+     "at_B": [
+      -280.5368783310389,
+      76.14955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 180 deg)",
+     "at_B": [
+      -282.1981633241118,
+      69.94955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 210 deg)",
+     "at_B": [
+      -280.5368783310389,
+      63.74955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 240 deg)",
+     "at_B": [
+      -275.99816332411183,
+      59.21083893615295,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 270 deg)",
+     "at_B": [
+      -269.79816332411184,
+      57.54955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 300 deg)",
+     "at_B": [
+      -263.59816332411185,
+      59.21083893615295,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 330 deg)",
+     "at_B": [
+      -259.05944831718483,
+      63.74955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 0 deg)",
+     "at_B": [
+      -257.39816332411186,
+      69.94955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 30 deg)",
+     "at_B": [
+      -259.0594483171848,
+      76.14955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 60 deg)",
+     "at_B": [
+      -263.59816332411185,
+      80.68826895000703,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 90 deg)",
+     "at_B": [
+      -269.79816332411184,
+      82.34955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 120 deg)",
+     "at_B": [
+      -275.99816332411183,
+      80.68826895000703,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 150 deg)",
+     "at_B": [
+      -280.5368783310389,
+      76.14955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 180 deg)",
+     "at_B": [
+      -282.1981633241118,
+      69.94955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 210 deg)",
+     "at_B": [
+      -280.5368783310389,
+      63.74955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 240 deg)",
+     "at_B": [
+      -275.99816332411183,
+      59.21083893615295,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 270 deg)",
+     "at_B": [
+      -269.79816332411184,
+      57.54955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 300 deg)",
+     "at_B": [
+      -263.59816332411185,
+      59.21083893615295,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 330 deg)",
+     "at_B": [
+      -259.05944831718483,
+      63.74955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z 28.34)",
+     "at_B": [
+      -342.2,
+      56.75,
+      28.34
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted"
+    },
+    {
+     "where": "riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z 18.46)",
+     "at_B": [
+      -342.2,
+      56.75,
+      18.46
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted"
+    },
+    {
+     "where": "corner of the bonded body-seat face (support-model edge)",
+     "at_B": [
+      -306.08,
+      17.65,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "313 MPa at the end of the face held bonded to a rigid body; a boundary artefact, never quoted"
+    },
+    {
+     "where": "riser top edge along the fused rear-holder face (n 4.0) at x -342.0",
+     "at_B": [
+      -342.0,
+      61.9,
+      30.0
+     ],
+     "radius_mm": 2.0,
+     "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge"
+    },
+    {
+     "where": "riser bottom edge along the fused rear-holder face (n 4.0) at x -342.0",
+     "at_B": [
+      -342.0,
+      61.9,
+      16.8
+     ],
+     "radius_mm": 2.0,
+     "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex field only"
+  },
+  {
+   "part": "RiserRight#1",
+   "mirror_parts": [],
+   "fe_key": "9abccd86303280ac",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "load": "full draw on the nut (STR-03: latched = full draw): both right limbs (mirror of the left side), crown 637.3 N per retainer, rear 551.4 N per flat, butt push 379.3 N per limb, through the fused retainers and holders",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40), RiserLeft field mirrored onto RiserRight",
+   "scaling": {
+    "mode": "linear",
+    "channel": "limb_strain_pct",
+    "ref_load_N": 0.732794968172554,
+    "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+    "ratio_check": {
+     "other_channel": "clamp_N",
+     "ref_ratio": 1035.2535216234376,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "RiserLeft with the retainers and holders fused on their seats (preloaded joints, no slip, assumed), held bonded on the body seat (z 23) and under the RiserClamp (z 27); default root model (no cushion)"
+   },
+   "not_converged": [
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 0 deg)",
+     "at_B": [
+      -257.39816332411186,
+      69.94955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 30 deg)",
+     "at_B": [
+      -259.0594483171848,
+      76.14955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 60 deg)",
+     "at_B": [
+      -263.59816332411185,
+      80.68826895000703,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 90 deg)",
+     "at_B": [
+      -269.79816332411184,
+      82.34955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 120 deg)",
+     "at_B": [
+      -275.99816332411183,
+      80.68826895000703,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 150 deg)",
+     "at_B": [
+      -280.5368783310389,
+      76.14955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 180 deg)",
+     "at_B": [
+      -282.1981633241118,
+      69.94955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 210 deg)",
+     "at_B": [
+      -280.5368783310389,
+      63.74955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 240 deg)",
+     "at_B": [
+      -275.99816332411183,
+      59.21083893615295,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 270 deg)",
+     "at_B": [
+      -269.79816332411184,
+      57.54955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 300 deg)",
+     "at_B": [
+      -263.59816332411185,
+      59.21083893615295,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 330 deg)",
+     "at_B": [
+      -259.05944831718483,
+      63.74955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 0 deg)",
+     "at_B": [
+      -257.39816332411186,
+      69.94955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 30 deg)",
+     "at_B": [
+      -259.0594483171848,
+      76.14955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 60 deg)",
+     "at_B": [
+      -263.59816332411185,
+      80.68826895000703,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 90 deg)",
+     "at_B": [
+      -269.79816332411184,
+      82.34955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 120 deg)",
+     "at_B": [
+      -275.99816332411183,
+      80.68826895000703,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 150 deg)",
+     "at_B": [
+      -280.5368783310389,
+      76.14955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 180 deg)",
+     "at_B": [
+      -282.1981633241118,
+      69.94955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 210 deg)",
+     "at_B": [
+      -280.5368783310389,
+      63.74955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 240 deg)",
+     "at_B": [
+      -275.99816332411183,
+      59.21083893615295,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 270 deg)",
+     "at_B": [
+      -269.79816332411184,
+      57.54955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 300 deg)",
+     "at_B": [
+      -263.59816332411185,
+      59.21083893615295,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 330 deg)",
+     "at_B": [
+      -259.05944831718483,
+      63.74955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z 28.34)",
+     "at_B": [
+      -342.2,
+      56.75,
+      28.34
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted"
+    },
+    {
+     "where": "riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z 18.46)",
+     "at_B": [
+      -342.2,
+      56.75,
+      18.46
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted"
+    },
+    {
+     "where": "corner of the bonded body-seat face (support-model edge)",
+     "at_B": [
+      -306.08,
+      17.65,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "313 MPa at the end of the face held bonded to a rigid body; a boundary artefact, never quoted"
+    },
+    {
+     "where": "riser top edge along the fused rear-holder face (n 4.0) at x -342.0",
+     "at_B": [
+      -342.0,
+      61.9,
+      30.0
+     ],
+     "radius_mm": 2.0,
+     "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge"
+    },
+    {
+     "where": "riser bottom edge along the fused rear-holder face (n 4.0) at x -342.0",
+     "at_B": [
+      -342.0,
+      61.9,
+      16.8
+     ],
+     "radius_mm": 2.0,
+     "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RiserRight is not a closed solid: twin-vertex field only, the RiserLeft solve mirrored across y = -0.05",
+   "mirror_y": true,
+   "mirror_y0": -0.05,
+   "accuracy": {
+    "level": "approximate",
+    "note": "RiserLeft solve mirrored (Gabriel 12-09), RiserRight not solved: the right limbs' loads, supports and clamp are assumed the mirror of the left ones; geometry mirror exact (y -> -y - 0.10)"
+   }
+  },
+  {
+   "part": "RiserRight#1",
+   "mirror_parts": [],
+   "fe_key": "187d6b9e4ad2e1cc",
+   "body": 0,
+   "load_case": "shot_154gr_E40",
+   "case_group": "shot_peak",
+   "load": "release snap: full-draw bending pair (limb not yet moved) + 154 gr clamp peak along the limb: both right limbs (mirror of the left side), crown 637.3 N per retainer, rear 551.4 N per flat, butt push 804.0 N per limb, through the fused retainers and holders",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40), RiserLeft field mirrored onto RiserRight",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 1608.0,
+    "note": "bending pair and butt push do not scale together: baked at the event's reference loads"
+   },
+   "not_converged": [
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 0 deg)",
+     "at_B": [
+      -257.39816332411186,
+      69.94955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 30 deg)",
+     "at_B": [
+      -259.0594483171848,
+      76.14955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 60 deg)",
+     "at_B": [
+      -263.59816332411185,
+      80.68826895000703,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 90 deg)",
+     "at_B": [
+      -269.79816332411184,
+      82.34955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 120 deg)",
+     "at_B": [
+      -275.99816332411183,
+      80.68826895000703,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 150 deg)",
+     "at_B": [
+      -280.5368783310389,
+      76.14955394308,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 180 deg)",
+     "at_B": [
+      -282.1981633241118,
+      69.94955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 210 deg)",
+     "at_B": [
+      -280.5368783310389,
+      63.74955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 240 deg)",
+     "at_B": [
+      -275.99816332411183,
+      59.21083893615295,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 270 deg)",
+     "at_B": [
+      -269.79816332411184,
+      57.54955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 300 deg)",
+     "at_B": [
+      -263.59816332411185,
+      59.21083893615295,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 25.9, 330 deg)",
+     "at_B": [
+      -259.05944831718483,
+      63.74955394307999,
+      25.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 0 deg)",
+     "at_B": [
+      -257.39816332411186,
+      69.94955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 30 deg)",
+     "at_B": [
+      -259.0594483171848,
+      76.14955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 60 deg)",
+     "at_B": [
+      -263.59816332411185,
+      80.68826895000703,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 90 deg)",
+     "at_B": [
+      -269.79816332411184,
+      82.34955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 120 deg)",
+     "at_B": [
+      -275.99816332411183,
+      80.68826895000703,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 150 deg)",
+     "at_B": [
+      -280.5368783310389,
+      76.14955394308,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 180 deg)",
+     "at_B": [
+      -282.1981633241118,
+      69.94955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 210 deg)",
+     "at_B": [
+      -280.5368783310389,
+      63.74955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 240 deg)",
+     "at_B": [
+      -275.99816332411183,
+      59.21083893615295,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 270 deg)",
+     "at_B": [
+      -269.79816332411184,
+      57.54955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 300 deg)",
+     "at_B": [
+      -263.59816332411185,
+      59.21083893615295,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "retainer flange edge on the pocket floor (z 20.9, 330 deg)",
+     "at_B": [
+      -259.05944831718483,
+      63.74955394307999,
+      20.9
+     ],
+     "radius_mm": 1.0,
+     "note": "edge of the bonded seat (preloaded joint modelled as fused): support-model corner"
+    },
+    {
+     "where": "riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z 28.34)",
+     "at_B": [
+      -342.2,
+      56.75,
+      28.34
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted"
+    },
+    {
+     "where": "riser rear end, corner of the R~1.8 slot face next to the rear holder's butt lip (z 18.46)",
+     "at_B": [
+      -342.2,
+      56.75,
+      18.46
+     ],
+     "radius_mm": 2.0,
+     "note": "sharp corner of the riser at the bonded (fused) rear-holder interface: 369 MPa at h 1.5, 984 MPa at h 0.15 (+42 % per halving, riser_RiserLeftAsmRear_latched_E40); never quoted"
+    },
+    {
+     "where": "corner of the bonded body-seat face (support-model edge)",
+     "at_B": [
+      -306.08,
+      17.65,
+      23.0
+     ],
+     "radius_mm": 2.0,
+     "note": "313 MPa at the end of the face held bonded to a rigid body; a boundary artefact, never quoted"
+    },
+    {
+     "where": "riser top edge along the fused rear-holder face (n 4.0) at x -342.0",
+     "at_B": [
+      -342.0,
+      61.9,
+      30.0
+     ],
+     "radius_mm": 2.0,
+     "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge"
+    },
+    {
+     "where": "riser bottom edge along the fused rear-holder face (n 4.0) at x -342.0",
+     "at_B": [
+      -342.0,
+      61.9,
+      16.8
+     ],
+     "radius_mm": 2.0,
+     "note": "re-entrant edge where the riser face meets the bonded holder face (120-190 MPa): support-model edge"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RiserRight is not a closed solid: twin-vertex field only, the RiserLeft solve mirrored across y = -0.05",
+   "mirror_y": true,
+   "mirror_y0": -0.05,
+   "accuracy": {
+    "level": "approximate",
+    "note": "RiserLeft solve mirrored (Gabriel 12-09), RiserRight not solved: the right limbs' loads, supports and clamp are assumed the mirror of the left ones; geometry mirror exact (y -> -y - 0.10)"
+   }
+  }
+ ]
+}

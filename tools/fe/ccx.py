@@ -234,6 +234,39 @@ def _verify_load_resultant(load_idx: int, kind: str, F_req: np.ndarray, F_actual
 
 
 # ------------------------------------------------------------------------------------------------ input file
+def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24) -> np.ndarray:
+    """Displacement of a finished global solve (cache key) at the points X, from the C3D10 shape functions of the global
+    tet that holds each point (largest smallest barycentric coordinate among the k nearest tets; a point just outside
+    the global surface takes its nearest tet's value, barycentrics clipped). Raises if a point is > 0.5 mm outside."""
+    from scipy.spatial import cKDTree
+    from .case import settings
+    f = np.load(Path(settings()["cache"]) / global_key / "fields.npz")
+    G, T, U = f["nodes"], f["tets"], f["disp"].astype(float)
+    lo, hi = X.min(0) - 5.0, X.max(0) + 5.0
+    cen = G[T[:, :4]].mean(1)
+    keep = np.nonzero(np.all((cen > lo) & (cen < hi), axis=1))[0]
+    T = T[keep]
+    P = G[T[:, :4]]                                    # (m, 4, 3)
+    A = np.linalg.inv(np.transpose(P[:, 1:] - P[:, :1], (0, 2, 1)))   # x - p0 = M l, l = (L1, L2, L3)
+    _, cand = cKDTree(P.mean(1)).query(X, k=min(k_near, len(T)))
+    cand = np.asarray(cand).reshape(len(X), -1)
+    l123 = np.einsum("qkij,qkj->qki", A[cand], X[:, None, :] - P[cand, 0])
+    L = np.concatenate([1.0 - l123.sum(-1, keepdims=True), l123], axis=-1)   # (q, k, 4)
+    best = np.argmax(L.min(-1), axis=1)
+    q = np.arange(len(X))
+    Lb, tb = L[q, best], cand[q, best]
+    worst = float(-(Lb.min(-1) * np.cbrt(np.abs(np.linalg.det(P[tb, 1:] - P[tb, :1])))).min())
+    if worst > 0.5:
+        raise FEError(f"fix_field: a submodel node lies {worst:.2f} mm outside the global mesh {global_key}")
+    Lb = np.clip(Lb, 0.0, None)
+    Lb /= Lb.sum(1, keepdims=True)
+    l0, l1, l2, l3 = Lb.T
+    # ccx C3D10 order: corners 1-4, then edges 1-2, 2-3, 3-1, 1-4, 2-4, 3-4
+    Nsh = np.stack([l0 * (2 * l0 - 1), l1 * (2 * l1 - 1), l2 * (2 * l2 - 1), l3 * (2 * l3 - 1),
+                    4 * l0 * l1, 4 * l1 * l2, 4 * l2 * l0, 4 * l0 * l3, 4 * l1 * l3, 4 * l2 * l3], axis=1)
+    return np.einsum("qa,qak->qk", Nsh, U[T[tb]])
+
+
 def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     """Write the .inp. Returns {"nonlinear": bool, "fix_sets": [...], "applied": [Fx, Fy, Fz] of the CLOADs}."""
     mats = materials_of(c, mesh.n_bodies)
@@ -289,6 +322,11 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             e1 = np.asarray(fx["rect"][0], float)
             e2 = np.asarray(fx["rect"][1], float)
             b.write(f"*TRANSFORM, NSET=FIX{i}, TYPE=R\n" + ",".join(f"{v:.9g}" for v in (*e1, *e2)) + "\n")
+        if fx.get("field_key"):   # submodel cut faces: per-node displacement from the global solve (fe.fix_field)
+            u_n = submodel_displacements(mesh.nodes[nid0], fx["field_key"])
+            fix_meta[-1]["field_key"] = fx["field_key"]
+            moving.extend(f"{n},{k + 1},{k + 1},{u_n[j, k]:.9g}\n" for j, n in enumerate(nid) for k in range(3))
+            continue
         for d in fx["dofs"]:
             if fx.get("value", 0.0) == 0.0:
                 b.write(f"*BOUNDARY\nFIX{i},{DOF[d]},{DOF[d]}\n")
@@ -311,7 +349,7 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             for j in range(0, len(terms), 4):   # four terms (node, dof, coefficient) per line
                 b.write(",".join(f"{n},{DOF[d]},{w:.12g}" for n, w in terms[j:j + 4]) + "\n")
 
-    b.write("*STEP, INC=1000" + (", NLGEOM" if c["nlgeom"] else "") + "\n*STATIC, SOLVER=PARDISO\n")
+    b.write("*STEP, INC=1000" + (", NLGEOM" if c["nlgeom"] else "") + "\n*STATIC, SOLVER=" + c.get("solver", "PARDISO") + "\n")
     if nonlinear:
         b.write(f"{c['first_inc']:.6g},1.0\n")
     if moving:

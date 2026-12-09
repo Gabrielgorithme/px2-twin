@@ -186,9 +186,19 @@ DEFAULTS = dict(
 )
 
 
+def fix_field(on, global_key: str, label: str | None = None) -> dict:
+    """Submodel boundary: the faces (cut faces of a submodel) take, node by node, the displacement of a finished global
+    solve (its cache key) interpolated with the C3D10 shape functions of the global tet that holds each node. The
+    global's fields.npz must be in the cache; the key names it, so the submodel's own cache key follows the global."""
+    d = {"on": on, "dofs": "xyz", "value": 0.0, "field_key": str(global_key)}
+    if label is not None:
+        d["label"] = str(label)
+    return d
+
+
 def normalise(case: dict) -> dict:
     # Optional additive keys ("ties", "not_converged") stay omitted when not passed so existing cache keys remain valid.
-    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged", "second_order_linear", "high_order_optimize", "mesh_threads"}
+    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged", "second_order_linear", "high_order_optimize", "mesh_threads", "solver"}
     if unknown:
         raise FEError(f"unknown case key(s) {sorted(unknown)}; allowed: geometry, {', '.join(sorted(DEFAULTS))}")
     if "geometry" not in case:
@@ -200,6 +210,8 @@ def normalise(case: dict) -> dict:
         raise FEError(f"case name {c['name']!r}: use letters, digits, _ and - only (it names files here and on Winder)")
     if not c["fix"]:
         raise FEError("the case has no 'fix': hold the part somewhere (fe.fix(selector, 'xyz'))")
+    if c.get("solver", "PARDISO") not in ("PARDISO", "SPOOLES", "ITERATIVE CHOLESKY", "ITERATIVE SCALING"):
+        raise FEError(f"solver {c['solver']!r}: PARDISO (default), SPOOLES, ITERATIVE CHOLESKY or ITERATIVE SCALING")
     return json.loads(json.dumps(c))  # tuples -> lists, checks it is JSON-able
 
 
