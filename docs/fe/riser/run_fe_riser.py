@@ -36,11 +36,11 @@ ALLOW_6061 = 276.0
 # retainer layouts (z of the faces read from the twin GLB: seat face, flange top, boss end, straight post band)
 RET = {
     "TopCylLimbRetainer#1": dict(seat=25.9, seat_n=-1.0, flange=(25.9, 29.9), boss=(24.65, 25.9), boss_end=24.65,
-                                 post=(32.6, Z_UPPER[1]), root=(29.85, 33.0), corner_z=29.9, limb=Z_UPPER),
+                                 post=(32.6, Z_UPPER[1]), root=(29.85, 31.6), corner_z=29.9, limb=Z_UPPER),
     "BottomCylLimbRetainer#1": dict(seat=20.9, seat_n=1.0, flange=(16.9, 20.9), boss=(20.9, 22.15), boss_end=22.15,
-                                    post=(Z_LOWER[0], 14.2), root=(13.8, 16.95), corner_z=16.9, limb=Z_LOWER),
+                                    post=(Z_LOWER[0], 14.2), root=(15.2, 16.95), corner_z=16.9, limb=Z_LOWER),
     "TopCylLimbRetainer#2": dict(seat=20.9, seat_n=1.0, flange=(16.9, 20.9), boss=(20.9, 22.15), boss_end=22.15,
-                                 post=(Z_LOWER[0], 14.2), root=(13.8, 16.95), corner_z=16.9, limb=Z_LOWER),
+                                 post=(Z_LOWER[0], 14.2), root=(15.2, 16.95), corner_z=16.9, limb=Z_LOWER),
 }
 
 
@@ -60,9 +60,16 @@ def _ret_fix(g: dict) -> list:
 RELIEF_DEG = (-165.0, -75.0, 15.0)
 
 
-def ret_not_converged(part: str) -> list[dict]:
+def ret_not_converged(part: str, lc: dict | None = None) -> list[dict]:
     g = RET[part]
     out = []
+    if lc is not None:  # the end of the assumed uniform line load next to the post-root blend
+        zc = g["post"][0] if g["seat_n"] < 0 else g["post"][1]
+        out.append(dict(where="end of the crown line load next to the post-root blend (load model, not geometry)",
+                        at_B=B(lc["crown_s"], -2.15, zc), radius_mm=1.5,
+                        note="the uniform line load stops here (limb edge assumed to clear the R~2 root blend): "
+                             "Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the "
+                             "limb edge actually bears, never quoted as a stress"))
     for a in RELIEF_DEG:
         ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
         out.append(dict(where=f"post root at the M3 screw-head relief cut ({a:+.0f} deg about the post axis)",
@@ -91,7 +98,7 @@ def retainer_case(part: str, lc: dict, h: float = 1.0) -> dict:
         h=h,
         refine=[{"at": [tc[0], tc[1], 0.5 * (z0 + z1)], "r": 3.0, "h": 0.3}],
         peak_in={"box": [[tc[0] - 3.2, tc[1] - 3.2, z0], [tc[0] + 3.2, tc[1] + 3.2, z1]]},
-        not_converged=ret_not_converged(part),
+        not_converged=ret_not_converged(part, lc),
         allowable=ALLOW_6061,
     )
 
