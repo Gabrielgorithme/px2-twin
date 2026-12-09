@@ -837,15 +837,23 @@ export class FEStressView {
     };
   }
 
+  // Case / scaling override. Gabriel 12-09 (DESIGN_LOCK §2): never over the 3D view, so it lives
+  // collapsed in the drawer legend (legendHtml); the view contour shows it only with ?fedebug=1.
+  // Collapsed while the defaults (auto case, live scaling) hold; open when an override is active.
   _controlsHtml() {
     const opts = this.caseOptions();
     const caseOpts = `<option value="auto" ${this.caseOverride === "auto" ? "selected" : ""}>Auto (phase)</option>` +
       opts.map((f) => `<option value="${esc(f.case_id)}" ${this.caseOverride === f.case_id ? "selected" : ""}>${esc(f.load_case)}</option>`).join("");
-    return `<div class="fe-ctrl">` +
+    const open = (this.caseOverride && this.caseOverride !== "auto") || this.scaleMode !== "live";
+    return `<details class="fe-ctrl-box"${open ? " open" : ""}><summary class="muted">FE case / scaling</summary><div class="fe-ctrl">` +
       `<label>Case <select class="fe-case-select" aria-label="FE case">${caseOpts}</select></label>` +
       ` <label>Scaling <select class="fe-scale-mode" aria-label="FE scaling">` +
       `<option value="live" ${this.scaleMode === "live" ? "selected" : ""}>Live</option>` +
-      `<option value="baked" ${this.scaleMode === "baked" ? "selected" : ""}>Baked (1.0x)</option></select></label></div>`;
+      `<option value="baked" ${this.scaleMode === "baked" ? "selected" : ""}>Baked (1.0x)</option></select></label></div></details>`;
+  }
+
+  _feDebug() {
+    return typeof location !== "undefined" && new URLSearchParams(location.search).get("fedebug") === "1";
   }
 
   _metaLines(entry) {
@@ -897,7 +905,7 @@ export class FEStressView {
       `<span class="fe-nc"><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i>not converged</span>` +
       `<span class="muted">others: effort colour</span></div>` +
       (sum ? `<div class="cmax fe-cmax">peak u <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b> · ${esc(sum.load_case)} · allow ${allow}<br>${loads} · <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span></div>` : `<div class="cmax">no FE field</div>`) +
-      this._controlsHtml();
+      (this._feDebug() ? this._controlsHtml() : "");
   }
 
   // Legend section for the right drawer (#effort-legend).
