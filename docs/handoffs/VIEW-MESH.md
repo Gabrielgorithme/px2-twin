@@ -150,31 +150,52 @@ Measured 12-09 on a loaded PC (`audit_out/view_mesh_browser.json`):
    0.5), not from the workstation's CSS class, so the main viewer's looks get it too.
 7. **Not remembered across page loads** (unlike the theme): off by default on every load, so a page opened later never
    fetches 11.6 MB unasked. The lighter "picked part only" mode was left out (optional in the spec).
+8. **The browser check's in-page mesh load loop waits up to 600 s, not 120 s** (my own new test, harness time only,
+   every assertion unchanged). On a loaded PC the first 120 s run drew 34 of 40 parts before the loop ended; the 600 s
+   run drew 40 of 40 in 8.5 s. The existing FE-TEX and perf waits were not touched (DESIGN_LOCK section 5).
 
 ## Checks run
 
-- `pytest tests/test_line_endings.py`: 4 passed. `pytest px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py -k
-  "not browser and not harness"`: 12 passed. `pytest px2_twin/web/3d/test_view_mesh.py -k "not browser"`: 4 passed.
-- Browser runs 20:56-21:26, one after another, on a loaded PC (three other agents):
-  - `test_fe_tex.py::test_fe_tex_browser_selftest` **FAILED** (an assertion; the key was not captured: the log kept
-    only the summary line). Main was red on this test since TWIN-COCK (`run2/specs/FIX-FETEX.md`); whether it is that
-    or this branch is **not yet shown**.
-  - `test_perf.py::test_perf_harness_desktop_and_phone` **FAILED with a timeout** (not an assertion).
-  - `test_view_mesh.py::test_view_mesh_browser` **FAILED**: with the request filter fixed, `requests_off` is **0**, but
-    only 34 of 40 parts had their mesh by the end of the 120 s load loop (load 154 s, 6.88 MB fetched; frame median
-    2864 ms off and 7655 ms on in that loaded run). The first run (20:42-20:56) drew all 40 in 5.1 s, so this looks
-    like load. It has not been proven.
+- `pytest tests/test_line_endings.py px2_twin/web/3d/test_view_mesh.py -k "not browser"`: 8 passed (continuation 1).
+  `pytest px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py -k "not browser and not harness"`: 12 passed.
+- **Regression found and fixed (continuation 1, 2f4c0c7f).** The first session's `viewer.js` edit put the
+  `// VIEW-MESH` comment in the middle of the `window.PX2V = {...}` line, which commented out `setFeScaleMode` and
+  `refreshEffort`. `fe_check.js` calls both, so the FE self-test threw before writing `#va-fe-check` and hit its 600 s
+  wait (run 21:28-21:43, `TimeoutError` on `va-fe-check`). Restored; the PX2V line is now main's plus `feMesh` and
+  `setFeMesh` only. This was a toggle-off change to the default page, the acceptance's "unchanged with the toggle off".
+- `test_fe_tex.py::test_fe_tex_browser_selftest` after the fix (21:48-22:08, CPU at 97 % with three other agents'
+  browsers, about 74 browser and python processes): the check now runs to the end and writes its result, `pass` false
+  on one error: `TypeError: Cannot read properties of undefined (reading 'attrU')` at `fe_check.js:738`. Step 2 waits
+  200 x 50 ms for the MidPlateV2 FE field to load after the FE-stress click; at a 1783 ms frame (`frame_time_off`,
+  measured; FE-COCK measured well under that idle) the field was not loaded when the wait ended. `fe_check.js` reads no
+  mesh state, and with the toggle off no mesh file is requested, so this is load, not VIEW-MESH; it is not proven on an
+  idle PC. The parent commit `2dc84b7a`, run side by side for the same load, did not get past the server warm-up
+  (`p2_pick did not warm`), so it gives no comparison. FIX-FETEX's fix (cushion poses, the cause of main's red) is
+  not on this branch's base.
+- `test_view_mesh.py::test_view_mesh_browser` **passed** (22:09-22:15, same loaded PC; in-page load loop raised from
+  120 s to 600 s, harness time only, same assertions; f9feb256): `requests_off` **0**, toggle present and off by
+  default, **40 of 40** parts drawn in **8.5 s** from **82 requests, 8.07 MB**, `count_bad` [] and `case_bad` [], pose
+  `max_matrix_diff` **0** at samples 0 / 186 / 371 (parts moved up to 206.99 mm), themes dark and black #cfd6de 0.55,
+  light #1b2129 0.5, off hides the group. Frame time (SwiftShader, 20 frames, measured): **off median 2972 ms (p95
+  3078), on median 3873 ms (p95 4645), x1.30 with the mesh on.**
+- `test_perf.py` (22:15-22:22, same load): 5 of 6 pass; `test_perf_harness_desktop_and_phone` **times out on its first
+  wait** (`test_perf.py:185`, 180 s for `PX2V.ready` on the first page load), before any budget is measured. The same
+  page needed **336 s** to reach ready in the FE self-test run above (`phase_s.ready`, measured), the server's
+  uncached timelines (FIX-FETEX: TWIN-COCK's cushion poses, ~21 s per 300 gr timeline, fixed on its branch and not on
+  this base). VIEW-MESH adds nothing to page-ready: the mesh index and files are not requested with the toggle off
+  (`requests_off` 0) and the server's FE catalogue is unchanged (`test_default_catalogue_references_no_mesh_file`).
+  The budgets are therefore not re-measured in a browser here; the argument above is static plus `requests_off`.
+
+## Look lock (coordinator, Gabriel 12-09 ~21:45, tag `twin-look-2026-12-09`)
+
+Options added: the **Mesh** row (Off / On) in More, the "FE mesh (solved element edges)" overlay checkbox (the same
+switch) and the URL flag `?femesh=1`. All off by default and not remembered, so with every option off the 3D view is
+as at the tag; the More panel gains the one Mesh row, in the Colour / Outlines rows' existing style.
 
 ## Next steps
 
-Done and committed: the exporter and data (`python -m tools.fe.mesh_edges`, no solve, about 1 min, idempotent), the
-overlay (`fe_mesh.js`, `viewer.js`, `overlays.js`, the More panel's Mesh row in `va_look.js`), the data tests, this
-handoff. Left:
-1. Run alone, with the PC as idle as possible, writing the full output (`-s`, no `tail`):
-   `python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py > scratch/fe_tex.log 2>&1` and read which `va-fe-check`
-   keys are false. To prove whether VIEW-MESH caused it, run the same on the parent commit `2dc84b7a` (a worktree)
-   or check whether FIX-FETEX has merged. With the toggle off the only runtime change is one `if (S.feMesh?.on)` in
-   `drawNow` and one more overlay row; `fe_check.js` reads `overlays` rows, so check whether it counts them.
-2. `python -m pytest -q -s px2_twin/web/3d/test_perf.py > scratch/perf.log 2>&1`: timeout or budget?
-3. `test_view_mesh_browser`: raise the in-page load loop from 120 s to 600 s (harness time only, same assertions),
-   then rerun. Results go to `audit_out/view_mesh_browser.json`.
+Done: exporter and data, overlay, toggle, data tests, browser check (passed, numbers above), the PX2V export fix.
+Left, for whoever has an idle PC (or after FIX-FETEX merges and this branch is rebased on it):
+`python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py > scratch/fe_tex.log 2>&1` and
+`python -m pytest -q -s px2_twin/web/3d/test_perf.py > scratch/perf.log 2>&1`, both expected to pass; on failure,
+read `va-fe-check` (`error`, false keys) or the perf budget table in the log.
