@@ -10,6 +10,9 @@
 //     opaque in dark, so a part is the legend's colour, not a blend with the paper).
 // Contrast against the dark paper is checked by numbers in ws_v/a/test_va_theme.py (?themecheck=1).
 export const PAPER_DARK = "#1f2329";
+// VIEW-BLACK (Gabriel 12-08, OLED): the Black theme is Dark with the figure paper at true black. Only the paper (white
+// and white-alpha) changes; ink, series, grid, plates keep the dark map (their contrast on black is checked by numbers).
+export const PAPER_BLACK = "#000000";
 
 // light colour -> dark colour. Keys are lower case.
 export const DARK = {
@@ -30,12 +33,14 @@ export const DARK = {
 };
 const WHITE_A = /^rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*([\d.]+)\s*\)$/i;
 
-const state = { dark: false };
+const state = { dark: false, black: false };
 const cache = new Map();
 export const seen = new Set(); // dark mode: colours that no entry maps (for the self-check)
 const listeners = [];
 
 export const isDark = () => state.dark;
+export const isBlack = () => state.black;
+export const paper = () => (state.black ? PAPER_BLACK : state.dark ? PAPER_DARK : "#ffffff");
 
 // the colour to hand to the canvas for `c` (a CSS colour string; gradients and patterns pass through)
 export function paint(c) {
@@ -46,6 +51,7 @@ export function paint(c) {
   const m = WHITE_A.exec(k);
   r = DARK[k] ?? (m ? `rgba(31,35,41,${m[1]})` : c);
   if (r === c) seen.add(k);
+  else if (state.black) r = r === PAPER_DARK ? PAPER_BLACK : m ? `rgba(0,0,0,${m[1]})` : r;
   cache.set(c, r);
   return r;
 }
@@ -67,10 +73,13 @@ export function themedContext(g) {
 
 // the figures redraw when the theme changes
 export const onTheme = (fn) => { listeners.push(fn); };
+// dark: false / true, or "black" (VIEW-BLACK: dark with black paper)
 export function setPaintTheme(dark) {
   const d = !!dark;
-  if (d === state.dark) return;
+  const b = dark === "black";
+  if (d === state.dark && b === state.black) return;
   state.dark = d;
+  state.black = b;
   cache.clear();
   for (const fn of listeners) { try { fn(d); } catch (e) { console.error("TWIN-EDGE theme redraw:", e); } }
 }
