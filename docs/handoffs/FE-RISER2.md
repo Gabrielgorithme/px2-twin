@@ -82,6 +82,8 @@ MSI):
    `test_clamp_loaded_by_the_riser_seat_reactions` fails: the clamp record still names the old riser key
    606b230d42945f75. The old clamp result was 42.9 MPa; the seat load moves by +0.7 %, so expect about 43 MPa
    (margin about 6.4 on 6061-T6).
+   Session 1 ran its first two passes on Winder, then was stopped at 00:25 with pass 3 queued behind four other
+   agents' jobs (its request withdrawn); nothing was recorded, the next run solves it again from the start.
 2. **RiserRight's own solves**: `python docs/fe/riser/run_fe_riser.py --stage s3:right:latched_E40,shot_154gr_E40`
    (cache keys 7c3070cfe0b150e9 latched, 3beeac592c37e423 shot; PARDISO on Winder, nothing cached yet). Then
    `python docs/fe/riser/compare_right.py` (writes `right_vs_mirror.json`), then
