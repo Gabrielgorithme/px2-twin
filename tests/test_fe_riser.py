@@ -114,7 +114,12 @@ def test_right_side_parts_are_the_shifted_mirror():
         assert abs(c["u"] - lf["u"]) / lf["u"] < 0.05, c["part"]
         pa, pl = np.array(c["peak_at"]), np.array(lf["peak_at"])
         assert np.linalg.norm(pa - [pl[0], -pl[1] - 0.10, pl[2]]) < 3.0, c["part"]
-    assert n >= 4
+    assert n >= 1
+    # every right-side part with a twin field went through this check
+    right = {"TopCylLimbRetainer#3", "BottomCylLimbRetainer#2", "RearLimbHolder#2", "FrontLimbHolder#2"}
+    reg = {e["part"] for e in _j(MANIFEST_D)["entries"]} & right
+    solved = {c["part"] for c in cases.values() if c.get("mirror_of") and (c["mirror_of"], c["state"]) in by}
+    assert reg <= solved
 
 
 def test_manifest_and_exported_fields_v11():

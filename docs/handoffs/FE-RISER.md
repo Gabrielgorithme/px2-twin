@@ -1,4 +1,4 @@
-# FE-RISER: the parts that hold the limb roots, in CalculiX (session 1 of 2)
+# FE-RISER: the parts that hold the limb roots, in CalculiX (sessions 1 and 2; session 3 to finish)
 
 **Plain summary (for Gabriel).** Every number is `simulated` unless marked. Loads are the limb-root reactions of the
 existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST), nothing re-derived. All parts are
@@ -25,8 +25,16 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
   check gives about 170 MPa at the arm root with the nominal cushion (TPU 50 MPa, 399 N) and above yield with a stiff
   one (TPU 100, E40: 777 N, ~330 MPa). The FE peak (236 MPa) sat on a sharp seat-step corner and did not converge
   (+24 %), so no number is quoted and no field is registered yet.
-- **Not done yet (session 2):** RiserLeft / RiserRight plates, RiserClamp, the FrontLimbHolder arm roots. See
-  `## Next steps`.
+- **The riser plate itself is lightly loaded where the limbs act on it** (session 2): around the retainer pocket
+  and in the 5 mm web between the two retainer seats the peak is 26.0 MPa at full draw (margin 10.6, converged
+  −1.7 %). The whole left side was modelled as one piece (riser, both retainers, both holders, joined on their
+  contact faces), held where the riser sits on the body and under the RiserClamp.
+- **One spot on the riser is open:** at its rear end, next to the RearLimbHolder's back lip, the same model reads
+  369 MPa (above yield) on the corners of a small rounded slot (z 18.3–28.5). It sits where the holder is glued to
+  the riser in the model, so it may be a modelling corner rather than a real stress; a check with the mesh refined
+  there is in `## 4b`. Until it is settled the riser has no twin field.
+- **Not done yet (session 3):** the right-side parts on their own solids (STEPs extracted, cases written), the riser
+  in the shot and dry fire, the RiserClamp. See `## Next steps`.
 
 ## 1. Geometry
 
@@ -35,7 +43,9 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
 | TopCylLimbRetainer#1, #2; BottomCylLimbRetainer#1 | 12-05_b STEP (`docs/fe/inputs/riser/*.step`) | +0.10 / +0.10 / +0.17 % | ≤ 0.015 mm | the closed twin GLB was tried first: its faceted R≈2 root blend did not converge (+7.7 % at h 0.09) |
 | RearLimbHolder#1, #2 | 12-05_b STEP | +0.17 % | 0.067 mm | twin GLB solid not closed |
 | FrontLimbHolder#1 | 12-05_b STEP | +0.03 % | 0.000 mm | |
-| RiserLeft#1, RiserRight#1, RiserClamp#1 | 12-05_b STEP (extracted, not solved yet) | −0.08 / −0.12 / −0.06 % | 0.000 / 0.000 / 0.030 mm | twin Riser GLBs not closed |
+| RiserLeft#1, RiserRight#1, RiserClamp#1 | 12-05_b STEP (RiserLeft solved in the assembly below; RiserRight, RiserClamp not yet) | −0.08 / −0.12 / −0.06 % | 0.000 / 0.000 / 0.030 mm | twin Riser GLBs not closed |
+| TopCylLimbRetainer#3, BottomCylLimbRetainer#2, FrontLimbHolder#2 (session 2) | 12-05_b STEP | +0.10 / +0.17 / +0.03 % | 0.015 / 0.015 / 0.000 mm | right side, extracted, cases written (`mirror_case`), not solved yet |
+| RiserLeft assembly (session 2) | `RiserLeft_assembly.step`: RiserLeft#1 + TopCylLimbRetainer#1 + BottomCylLimbRetainer#1 + RearLimbHolder#1 + FrontLimbHolder#1 fused (gmsh OCC) | one solid, +0.004 % vs the sum of the parts | — | `geom.py fuse`, SHA-256 in `geometry_check.json` (tested) |
 
 `docs/fe/riser/geom.py` matches each STEP volume by volume (1 %) then box, re-imports it alone, meshes its surface
 and compares the true node box (the OCC box is padded up to 4.2 mm on curved faces) and the centroid
@@ -67,6 +77,19 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
 - Rear / front holder: bonded on the riser-edge face and under the M4 heads (preloaded joint, no opening, no slip).
   Interface between limb and parts: frictionless contact in the sim, applied here as tractions.
 - Equilibrium: every solve closes to 0.00 % (reaction audit in `docs/fe/riser/results.json`).
+- **Riser assembly (session 2):** RiserLeft#1 with TopCylLimbRetainer#1, BottomCylLimbRetainer#1, RearLimbHolder#1
+  and FrontLimbHolder#1 fused into one solid: every face a part shares with the riser is **bonded** (the preloaded
+  screwed joints, no slip); the retainer flange rim (r 12.35 in a r 12.5 pocket) and boss (r 4.85 in a r 5.0 hole)
+  have 0.15 mm radial clearance and stay **free** (so in this model the retainer's shear goes through the seat face,
+  i.e. friction under the M5 + 3 × M3 preload, not the rim). The riser is held **bonded** on its body seat (z 23,
+  under the four M4x18 and the M4x12 countersunk, 780 mm²) and on its clamp seat (z 27 under the RiserClamp, rigid
+  clamp). Loads: the same limb tractions as the part models (crown line loads on both retainers, rear flats and butt
+  push on the rear holder), default root model, no cushion. Latched: applied 777.9 N resultant (both left limbs),
+  body seat 583.9 N (75 %), clamp seat 304.1 N (39 %; the two seats also carry a ±143 N z couple), equilibrium
+  0.00 %. The RiserClamp is not in the model: as a rigid seat it carries those 304 N; its own stresses are session 3.
+- **Right-side parts (session 2, not solved yet):** the right half is the y-mirror shifted 0.10 mm further in −y
+  (twin boxes: retainers y 57.62..82.28 left, −82.38..−57.72 right). `run_fe_riser.py mirror_case()` maps each left
+  case (selectors, normals, forces, refine balls, not_converged) by y → −y − 0.10 onto the right part's own STEP.
 
 ## 4. Spot table (6061-T6, allowable Sy 276 MPa, CAD material)
 
@@ -82,9 +105,16 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
 | RearLimbHolder#1, upper slot corner at the butt lip | latched E40 | 89.9 | −0.3 % | 3.07 | |
 | BottomCylLimbRetainer#1 | brace E40 | 31.9 | −0.1 % | 8.7 | |
 | FrontLimbHolder#1 | latched, TPU 50 | not quoted | +24.3 % | — | peak on the sharp seat-step corner (z 13.6); arm-root hand check ~170 MPa |
+| RiserLeft#1, pocket wall and web around the retainers (r 12.6–16.8 about the post axis, z 17–29.9; web z 22.2–24.6) | latched E40 | 26.0 at (−268.78, 64.81, 24.57), the web | −1.7 % | 10.6 | assembly model; RiserLeftAsm latched |
+| RiserLeft#1, away from the bonded-interface edges and support boundaries (read from the fields, not two-density checked) | latched E40 | 76 near the body-seat corner, 48–60 along the holder edge, 59.6 under the lower retainer flange | — | ≥ 3.6 | for orientation only |
+| RiserLeft#1, rear end, corners of the R≈1.8 slot face (−342.2, 56.75, z 28.34 / 18.46), s −58 n −1.0 | latched E40 | **369 / 366 (open)** | see §4b | — | outside the pocket window; not quoted until §4b |
 
 No spot fails. Gabriel's 12-08 rule (no resize in Run 3) overrides the acceptance line's "smallest change": nothing
 is proposed.
+
+## 4b. Riser rear corner (session 2)
+
+RISER_4B_PENDING
 
 ## not_converged (never quoted as stresses)
 

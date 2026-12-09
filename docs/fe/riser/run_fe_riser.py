@@ -185,6 +185,19 @@ def front_holder_case(lc: dict, cushion_N: float, h: float = 0.8) -> dict:
     )
 
 
+def front_holder_fine_case(lc: dict, cushion_N: float) -> dict:
+    """The outer-face line (n 12.5, z 30.1 and 16.7) where the peak wanders between near-equal points (154-157 MPa at
+    s 8.6-11.1 in every mesh, so the automatic peak ball misses it): one mesh with the whole line at h 0.15, compared
+    with the h 0.3 solve by fe.check_convergence at the fine peak (two explicit solves, CALCULIX.md)."""
+    c = front_holder_case(lc, cushion_N)
+    c["name"] = c["name"].replace("FrontHolder1", "FrontHolder1Fine")
+    # the upper arm line only (every peak so far, 154-157 MPa, sat there; the lower one is its mirror about the
+    # holder's mid-plane): 14 balls on both lines passed the 2.8 GB meshing limit
+    c["refine"] = list(c["refine"]) + [{"at": B(s_, 12.5, 30.1), "r": 1.2, "h": 0.15} for s_ in (7.6, 9.1, 10.6, 12.1)]
+    c["converge"] = False
+    return c
+
+
 def front_not_converged() -> list[dict]:
     """The two seat-step inside corners of the FrontLimbHolder (STEP edges at n 9.5, z 13.6 and 33.2, s 3.43..20.43):
     the seat face meets the step face at 90 deg with no fillet in the CAD, and the cushion load patch ends on the same

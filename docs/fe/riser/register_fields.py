@@ -19,6 +19,15 @@ from docs.fe.riser.run_fe_riser import (RET, RIGHT_DY, front_not_converged, ret_
                                         riser_not_converged)
 
 
+def _on_twin(nc: list[dict], part: str) -> list[dict]:
+    """Keep the not_converged balls that hold a twin vertex (the GLB's flat faces have vertices only at the edge
+    ends: the balls in between mask nothing on the twin and export-all refuses an empty ball)."""
+    import numpy as np
+    from tools.fe.twin import part_mesh
+    V = np.asarray(part_mesh(part).vertices)
+    return [n for n in nc if (np.linalg.norm(V - np.asarray(n["at_B"]), axis=1) <= n["radius_mm"]).any()]
+
+
 def _nc_side(nc: list[dict], part: str) -> list[dict]:
     """not_converged balls of the left case moved onto a right-side part (y -> -y - RIGHT_DY)."""
     if part not in ("TopCylLimbRetainer#3", "BottomCylLimbRetainer#2", "RearLimbHolder#2", "FrontLimbHolder#2"):
@@ -105,7 +114,8 @@ def build() -> dict:
                 continue
             L = c["load"]
             load = (f"{L['why']}: rear reaction {L['rear_N']:.1f} N per limb on each flat (n 2.5) and butt push "
-                    f"{L['axial_N']:.1f} N per limb on the butt face (s -58), both limbs of the side")
+                    f"{L['axial_N']:.1f} N per limb on the butt face (s -58), both "
+                    f"{'left' if rh_part.endswith('#1') else 'right'} limbs")
             if grp == "latched":
                 sc = _strain_scaling(L, rh_note, clamp_ratio=True)
             else:
@@ -124,7 +134,7 @@ def build() -> dict:
             continue
         cu = c["cushion"]
         L = dict(c["load"])
-        nc = _nc_side(front_not_converged(), fh_part)
+        nc = _on_twin(_nc_side(front_not_converged(), fh_part), fh_part)
         dm = dict(display_mesh=False, display_mesh_note="twin-vertex field (as the other FE-RISER parts)")
         add(fh_part, c, "latched_E40", "latched",
             f"latched: LimbCushion reaction {cu['N']:.1f} N per limb on each seat (n 9.5), bonded on the riser edge and "
@@ -137,9 +147,11 @@ def build() -> dict:
 
     ri_note = ("RiserLeft with the retainers and holders fused on their seats (preloaded joints, no slip, assumed), "
                "held bonded on the body seat (z 23) and under the RiserClamp (z 27); default root model (no cushion)")
+    rear = by.get(("RiserLeft#1 rear corner", "latched_E40"))
     for st, grp in (("latched_E40", "latched"), ("shot_154gr_E40", "shot_peak"), ("dry_fire_EA300_E40", "dry_fire")):
         c = by.get(("RiserLeft#1", st))
-        if c is None or not c["converged"]:
+        # the riser field waits for the rear-corner check (369 MPa outside the pocket window in the latched solve)
+        if c is None or not c["converged"] or rear is None or not rear["converged"]:
             continue
         L = c["load"]
         sc = (_strain_scaling(L, ri_note, clamp_ratio=True) if grp == "latched" else
