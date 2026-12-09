@@ -1269,6 +1269,11 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                 if not quiet:
                     print(f"skip (up to date): {_safe(part)}/{name} [{ms['id']}]")
                 continue
+            if entry.get("beam_field"):  # FE-LIMB: a beam field from a committed result, no FE cache (tools/fe/beam.py)
+                from .beam import map_beam_to_twin
+                map_beam_to_twin(entry, part, ms, out_dir, name, mirror_y=mirror_y, mirror_z=mirror_z, quiet=quiet)
+                exported.append(f"{_safe(part)}/{name}")
+                continue
             key = entry["fe_key"]
             if key not in loaded:
                 loaded[key] = api.load(key)
