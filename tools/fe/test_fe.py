@@ -155,6 +155,25 @@ def test_c3d10_interpolation_is_exact_for_quadratics():
     assert np.allclose(v, f(X), atol=1e-9) and d.max() < 1e-9
 
 
+def test_submodel_displacements_reproduce_the_global_c3d10_field(tmp_path, monkeypatch):
+    """fe.fix_field (FE-RISER session 4): a submodel node takes the global C3D10 displacement at its position."""
+    rng = np.random.default_rng(2)
+    P = np.array([[0, 0, 0], [2, 0, 0], [0, 1.5, 0], [0.2, 0.1, 1.2]], float)
+    edges = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
+    nodes = np.vstack([P] + [(P[a] + P[b]) / 2 for a, b in edges])
+    u = lambda X: np.c_[1e-3 * X[:, 0] ** 2, -2e-3 * X[:, 0] * X[:, 2], 5e-4 + 1e-3 * X[:, 1]]   # noqa: E731
+    (tmp_path / "gkey").mkdir()
+    np.savez(tmp_path / "gkey" / "fields.npz", nodes=nodes, tets=np.arange(10)[None, :].astype(np.int32),
+             disp=u(nodes).astype(np.float32))
+    monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path))
+    X = rng.dirichlet(np.ones(4), 40) @ P
+    assert np.allclose(ccx.submodel_displacements(X, "gkey"), u(X), atol=1e-8)
+    with pytest.raises(FEError):
+        ccx.submodel_displacements(np.array([[5.0, 5.0, 5.0]]), "gkey")
+    c = fe.fix_field(fe.plane("x", 0), "gkey")
+    assert c["field_key"] == "gkey" and c["dofs"] == "xyz"
+
+
 def test_c3d10_interpolation_curved_tet():
     rng = np.random.default_rng(7)
     P = np.array([[0, 0, 0], [2, 0, 0], [0, 2, 0], [0.2, 0.2, 1.5]], float)
@@ -810,3 +829,16 @@ def test_manifest_d_adds_studies_and_refuses_duplicates(tmp_path):
 
 def test_repo_manifest_loads():
     assert twin.manifest_entries(), "data/fe_fields/manifest.json (+ manifest.d/) lists no study"
+
+
+def test_mirror_y0_plane_for_not_converged_and_staleness():
+    """mirror_y0 (FE-RISER, RiserRight): a y-mirror across y = mirror_y0 instead of y = 0, for a right-side part that
+    is the left one mirrored with an offset. not_converged balls move to 2 * y0 - y; the staleness match uses the same."""
+    X = np.array([[0.0, -1.9, 0.0], [0.0, -2.0, 0.0], [0.0, 2.0, 0.0]])
+    nc = [{"where": "w", "at_B": [0.0, 1.95, 0.0], "radius_mm": 0.01}]
+    out, mask = twin.mask_not_converged(X, nc, mirror_y=True, mirror_y0=-0.025)
+    assert mask.tolist() == [False, True, False] and out[0]["at_B"] == [0.0, -2.0, 0.0]
+    out0, mask0 = twin.mask_not_converged(X, [dict(nc[0], radius_mm=0.06)], mirror_y=True)
+    assert mask0.tolist() == [True, True, False] and out0[0]["at_B"] == [0.0, -1.95, 0.0]
+    assert twin._nc_matches(out, nc, True, mirror_y0=-0.025)
+    assert not twin._nc_matches(out, nc, True)
