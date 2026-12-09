@@ -30,12 +30,14 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
   and in the 5 mm web between the two retainer seats the peak is 26.0 MPa at full draw (margin 10.6, converged
   −1.7 %). The whole left side was modelled as one piece (riser, both retainers, both holders, joined on their
   contact faces), held where the riser sits on the body and under the RiserClamp.
-- **One spot on the riser is open:** at its rear end, next to the RearLimbHolder's back lip, the same model reads
-  369 MPa (above yield) on the corners of a small rounded slot (z 18.3–28.5). It sits where the holder is glued to
-  the riser in the model, so it may be a modelling corner rather than a real stress; a check with the mesh refined
-  there is in `## 4b`. Until it is settled the riser has no twin field.
-- **Not done yet (session 3):** the right-side parts on their own solids (STEPs extracted, cases written), the riser
-  in the shot and dry fire, the RiserClamp. See `## Next steps`.
+- **One spot at the riser's rear end looked high and turned out to be a sharp corner:** next to the RearLimbHolder's
+  back lip the model read 369 MPa, and 984 MPa with a finer mesh (+42 % each time the mesh is halved): a sharp
+  corner where the stress has no finite value in the model, not a real number (`## 4b`). It is listed and masked;
+  the riser's twin field (full draw) is in.
+- **Right side (session 2):** TopCylLimbRetainer#3, BottomCylLimbRetainer#2 and RearLimbHolder#2 solved on their own
+  solids: within 0.5 % of their left twins, fields in.
+- **Not done yet (session 3):** the right RearLimbHolder in shot and dry fire, the right FrontLimbHolder, the riser in
+  the shot and dry fire, RiserRight, the RiserClamp. See `## Next steps`.
 
 ## 1. Geometry
 
@@ -110,14 +112,23 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
 | TopCylLimbRetainer#3 (right side, own STEP solid), post-root blend | latched E40 | 116.0 | +0.1 % | 2.38 | session 2: the y-mirror of Top#1 within 0.3 % (116.4) |
 | RiserLeft#1, pocket wall and web around the retainers (r 12.6–16.8 about the post axis, z 17–29.9; web z 22.2–24.6) | latched E40 | 26.0 at (−268.78, 64.81, 24.57), the web | −1.7 % | 10.6 | assembly model; RiserLeftAsm latched |
 | RiserLeft#1, away from the bonded-interface edges and support boundaries (read from the fields, not two-density checked) | latched E40 | 76 near the body-seat corner, 48–60 along the holder edge, 59.6 under the lower retainer flange | — | ≥ 3.6 | for orientation only |
-| RiserLeft#1, rear end, corners of the R≈1.8 slot face (−342.2, 56.75, z 28.34 / 18.46), s −58 n −1.0 | latched E40 | **369 / 366 (open)** | see §4b | — | outside the pocket window; not quoted until §4b |
+| RiserLeft#1, rear end, corners of the R≈1.8 slot face (−342.2, 56.75, z 28.34 / 18.46), s −58 n −1.0 | latched E40 | not quoted | +42 % (369 → 984) | — | singular, §4b; in not_converged |
+| BottomCylLimbRetainer#2 (right, own STEP), root blend | latched E40 | 111.0 | −0.1 % | 2.49 | mirror of Bottom#1 (111.6) within 0.5 % |
+| RearLimbHolder#2 (right, own STEP), slot corner at the butt lip | latched E40 | 89.8 | −0.1 % | 3.07 | mirror of #1 (89.9) |
 
 No spot fails. Gabriel's 12-08 rule (no resize in Run 3) overrides the acceptance line's "smallest change": nothing
 is proposed.
 
 ## 4b. Riser rear corner (session 2)
 
-RISER_4B_PENDING
+Same latched model with the two slot-face corners locked at h 0.3 and the peak read there
+(`riser_rear_corner_case`, fe_key a98333ef82ea54bc): 369 MPa (h 1.5 global) → 692 → **984 MPa** from local h 0.3 to
+0.15 mm, **+42 % per halving: a sharp corner (singular)**, not a stress. Both corners are in `not_converged`
+(`riser_rear_not_converged()`, r 2 mm) and masked in the RiserLeft#1 field; the latched field (pocket and web peak
+26.0 MPa, twin 25.6 MPa) is registered. What it does say: the RearLimbHolder's butt lip pushes its 379 N per limb
+into the riser's rear end through that corner, in this model through a bonded face. The physical question (does the
+real holder bear on a sharp riser edge there?) is for the CAD/assembly owner; with the holder screwed to the riser
+edge and the lip on the limb, the corner carries load only through the M4 joint's friction (`assumed`).
 
 ## not_converged (never quoted as stresses)
 
@@ -130,8 +141,11 @@ RISER_4B_PENDING
 
 ## Twin fields (`data/fe_fields/manifest.d/FE-RISER.json`, px2.fe_field v1.1, mesh set px2_2026-12-04)
 
-Session 2 added FrontLimbHolder#1 and TopCylLimbRetainer#3 (latched, shot_peak, dry_fire each; twin peak = FE peak
-within 0.0 / 1.7 %, 36 / 75 coinciding points). The FrontLimbHolder's not_converged balls in the manifest are the
+Session 2 added FrontLimbHolder#1, TopCylLimbRetainer#3, BottomCylLimbRetainer#2 (latched, shot_peak, dry_fire each;
+twin peak = FE peak within 0.0 / 1.7 / 2.0 %, 36 / 75 / 68 coinciding points), RearLimbHolder#2 latched (−0.1 %, 123
+points) and RiserLeft#1 latched (25.6 vs 26.0 MPa in the pocket window, 493 points; the singular rear corner, the
+bonded-support edges and the fused-seat edges masked, 29 balls holding twin vertices). `export-all` second run:
+0 exported. The FrontLimbHolder's not_converged balls in the manifest are the
 ones that hold a twin vertex (the GLB's flat seat faces have vertices only at the edge ends). The count of entries is
 in the file and in `## Next steps`.
 
@@ -209,15 +223,14 @@ TopCylLimbRetainer#3 solved and registered; the RiserLeft assembly (`geom.py fus
 check (§4b). Every finished solve is in the Winder cache (fe_keys in `docs/fe/riser/results.json`): re-asking returns
 at once.
 
-1. Right side, still to solve (cases ready, `python docs/fe/riser/run_fe_riser.py --stage right` solves
+1. Right side, still to solve (BottomCylLimbRetainer#2 and RearLimbHolder#2 latched are done) (cases ready, `python docs/fe/riser/run_fe_riser.py --stage right` solves
    `RIGHT_RUNS`, the finished ones come from the cache): BottomCylLimbRetainer#2 latched, RearLimbHolder#2 latched /
    shot / dry fire, FrontLimbHolder#2 latched. FrontLimbHolder#2 will hit the same wandering-peak guard as #1: give it
    the mirrored `front_holder_fine_case` and record it with a copy of `record_front_holder.py` (coarse key = its
    `--stage right` solve).
-2. Riser: act on §4b. If the rear corner converges, it is a real stress above yield in the default model: quote it,
-   then the part's functions first and the smallest change (no CAD change). If it diverges, add it to
-   `riser_not_converged()` (a ball r 2 at each of the two corners) and re-run the riser cases (new cache keys).
-   Then the shot and dry-fire riser cases (`--stage riser`, about 23 min each on Winder with three passes).
+2. Riser: the shot and dry-fire cases (`--stage riser`; latched comes from the cache; about 23 min each on Winder
+   with three passes). The rear corner is settled as singular (§4b) and masked in the field through
+   `register_fields.py`, not in the case (the case key stays).
 3. RiserRight: `geom.py` fuse of the right parts (add a `fuse_right`), `mirror_case` of `riser_case`. RiserClamp:
    either into the assembly (both risers + clamp fused, one model, held on both body seats) or alone, loaded by
    the clamp-seat reaction (304 N latched per side, plus the ±143 N z couple) and held under its eight M4x18 heads.

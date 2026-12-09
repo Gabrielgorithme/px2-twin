@@ -1,0 +1,124 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "RearLimbHolder#2",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 2915,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "55ee57ccd19365c35fbd909c3df62a3c055bbe931499eafb28f2cad6bd22065d",
+ "load_case": "latched_E40",
+ "case_group": "latched",
+ "load_applied": "full draw on the nut (STR-03: latched = full draw): rear reaction 551.4 N per limb on each flat (n 2.5) and butt push 379.3 N per limb on the butt face (s -58), both right limbs",
+ "allowable_MPa": 276.0,
+ "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "latched_E40.vm.f16",
+  "u": "latched_E40.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "6061-T6, bonded preloaded M4 joint (assumed); the rear reaction follows the limb strain, the butt push follows clamp_N: the ratio check flags the shot, where the two separate",
+ "scaling": {
+  "mode": "linear",
+  "channel": "limb_strain_pct",
+  "ref_load_N": 0.732794968172554,
+  "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+  "ratio_check": {
+   "other_channel": "clamp_N",
+   "ref_ratio": 1035.2535216234376,
+   "tol": 0.15
+  },
+  "valid_u_max": 1.0,
+  "note": "6061-T6, bonded preloaded M4 joint (assumed); the rear reaction follows the limb strain, the butt push follows clamp_N: the ratio check flags the shot, where the two separate"
+ },
+ "not_converged": [
+  {
+   "where": "corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+   "at_B": [
+    -342.37,
+    -61.99,
+    30.01
+   ],
+   "radius_mm": 1.5,
+   "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted",
+   "vertices": [
+    367,
+    370,
+    371,
+    372,
+    373,
+    374,
+    967,
+    2897,
+    2910,
+    2911,
+    2912,
+    2913,
+    2914
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 89.79,
+  "fe_at_B": [
+   -342.811,
+   -55.83,
+   29.384
+  ],
+  "twin_vm_MPa": 89.67,
+  "twin_u": 0.3249,
+  "twin_at_B": [
+   -342.813,
+   -55.835,
+   29.384
+  ],
+  "sampling": "surface_point",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
+  "nearest_vertex_vm_MPa": 65.27,
+  "nearest_vertex_dist_mm": 2.03
+ },
+ "part_max": {
+  "vm_MPa": 90.27,
+  "at_B": [
+   -342.948,
+   -61.839,
+   17.077
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+ "fe_case": "riser_RearHolder2_latched_E40",
+ "fe_key": "715d8e1c232e7365",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 2.03,
+  "peak_gap_mm": 0.006,
+  "peak_surface_dist_mm": 0.0058,
+  "element_size_at_peak_mm": 0.191,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -0.14,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 123,
+  "n_surface_points": 2893,
+  "max_rel_diff_pct": 0.01,
+  "p95_rel_diff_pct": 0.01,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.062
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 90.27,
+  "at_B": [
+   -342.948,
+   -61.839,
+   17.077
+  ],
+  "n_masked_vertices": 13
+ }
+}
