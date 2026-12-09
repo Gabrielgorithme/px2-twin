@@ -658,7 +658,10 @@ const maxDiff = (a, b) => Math.max(...[0, 1, 2].map((c) => Math.abs(a[c] - b[c])
 function fnv(px) { let h = 0x811c9dc5; for (let i = 0; i < px.length; i++) { h ^= px[i]; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); }
 
 async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uploadsOff) {
-  const out = {};
+  const out = {}, t0 = performance.now();
+  // seconds spent in each sub-section (diagnostic only)
+  out.t_s = {};
+  const tm = (k) => { out.t_s[k] = +((performance.now() - t0) / 1000).toFixed(1); };
   fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
   // 10a. Held faces in the ramp probe: flag 2 faded (fade on), plain (fade off), flag 1 + 2 the not-converged dark grey; three u values
   const at = (r, u) => { const j = Math.round(((u + 0.1) / 1.4) * r.W - 0.5); return [r.px[4 * j], r.px[4 * j + 1], r.px[4 * j + 2]]; };
@@ -673,6 +676,7 @@ async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uplo
     return { u, faded_expected: faded, faded_got: gOn, fade_on_diff: maxDiff(gOn, faded), plain_got: gOff, fade_off_diff: maxDiff(gOff, plain),
       both_flags_got: gBoth, both_flags_diff: maxDiff(gBoth, hex(NOT_CONVERGED_COLOUR)) };
   });
+  tm("probes_10a");
   out.held_probe_ok = out.held_probe.every((r) => r.fade_on_diff <= 1 && r.fade_off_diff <= 1 && r.both_flags_diff === 0);
   // the mid plate's held vertices carry flag 2 (exporter bc_regions, display or twin vertices)
   const bcVerts = new Set((fdMid.bcRegions || []).flatMap((b) => b.vertices || []));
@@ -699,6 +703,7 @@ async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uplo
   const gp = fdMid.meta.governing_peak, pm = fdMid.meta.part_max;
   out.peak = { governing_twin_u: gp?.twin_u, part_max_vm: pm?.vm_MPa, governing_vm: gp?.twin_vm_MPa, legend_uBaked: fe.state["SliderBody_MidPlateV2#1"]?.uBaked };
   out.peak_ok = fe.state["SliderBody_MidPlateV2#1"]?.uBaked === gp?.twin_u;
+  tm("held_10a");
 
   // 10b. Band-edge smoothing: off = the exact bands; on = only pixels within one pixel of an edge change, and those lie
   // between the two neighbouring band colours
@@ -721,6 +726,7 @@ async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uplo
     }
     out.edge_aa = { px_per_band: +pxPerBand.toFixed(2), changed_px: changed, changed_further_than_1px: farChanged, worst_far_diff: worstFar,
       edge_px_not_between_bands: notBetween, aa_off_px_off_legend: offExact, check_flag_uniform: midPart.mesh.material.userData.fe.uFeEdgeAA.value };
+    tm("edge_10b");
     out.edge_aa_ok = changed > 0 && farChanged === 0 && notBetween === 0 && offExact === 0 && out.edge_aa.check_flag_uniform === 0;
   }
 
@@ -768,13 +774,16 @@ async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uplo
       const off2 = shot();
       out.legend_true[look] = { swatch, on_px: on.px, on_diff_255: maxDiff(on.px, swatch), off_px: off1.px, off_diff_255: maxDiff(off1.px, swatch),
         hash_off_before: off1.hash, hash_off_after: off2.hash, hash_on: on.hash, xy: on.xy };
+      tm(`legend_true_${look}`);
     }
     // 60 sample steps with legend-true on and the fade on: no upload, no shader compile (realistic look)
     fe.setLegendTrue(true);
     fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
     renderer.render(S.looks.scene, V.camera);
     for (const p of S.parts) p.mesh.visible = true;
+    tm("before_sweep");
     out.sweep_on = countSampleSweepUploads(V, 60);
+    tm("sweep_10c");
     fe.setLegendTrue(false);
     out.programs_on_switch = renderer.info.programs.length - (progs0 ?? 0);
   } finally {
@@ -787,6 +796,7 @@ async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uplo
     if (keep.sel) V.select(keep.sel);
     V.draw();
   }
+  tm("restored");
   const lt = out.legend_true;
   out.legend_true_ok = ["engineering", "realistic"].every((k) => lt[k] && lt[k].on_diff_255 <= 2 && lt[k].hash_off_before === lt[k].hash_off_after);
   out.sweep_on_ok = !!out.sweep_on && ["bufferData", "bufferSubData", "texImage2D", "texSubImage2D", "texStorage2D", "compileShader"].every((k) => out.sweep_on[k] <= (uploadsOff?.[k] ?? 0));
