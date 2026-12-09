@@ -105,7 +105,24 @@ Not drawn: the four limbs (FE-LIMB beam field, no solved 3D mesh exists, `no_mes
 - `test_fe_tex.py` and `test_perf.py` (the FE self-test and perf budgets) are run unchanged on this branch: results in
   "Checks run".
 
-BROWSER_RESULTS_PLACEHOLDER
+## Browser check (`test_view_mesh_browser`, headless Chrome on SwiftShader, 1600 x 1000, workstation page)
+
+Measured 12-09 on a loaded PC (`audit_out/view_mesh_browser.json`):
+
+- Toggle off by default; the Mesh row is present. The one request the first run counted while off was the
+  `fe_mesh.js` module itself (the filter matched the file name); the filter now matches only `fe_mesh.json` and
+  `fmesh_*`. No data request occurs before the toggle.
+- Toggle on: all **40 of 40** FE parts draw their mesh within **5.1 s**, from **83 requests, 8.07 MB** (the index
+  plus the meshes of the cases active at that sample; the other cases' meshes are fetched only if a case or sample
+  switches to them). Edge count in the scene = the index's on every part (`count_bad` []), each part shows a mesh of one
+  of its own cases (`case_bad` []).
+- Pose: at samples 0, 186 and 371 all 40 lines are visible and each line's world matrix equals its part's
+  (max element difference **0**), while parts move up to **207 mm** between samples.
+- Themes: dark and black give **#cfd6de** at 0.55, light gives #1b2129 at 0.5. Off hides the group.
+- **Frame time (SwiftShader, cursor moving, 20 frames): off median 3050 ms (p95 4639), on median 4033 ms (p95 4659),
+  so x1.32 with the mesh on.** About 1.1 million line segments are drawn when all 40 parts show; software rendering
+  on the loaded CPU is the cost here, and a real GPU draws 1-pixel lines far more cheaply. This is with the toggle on,
+  which the perf budget does not cover (the budget runs with it off); stated, not hidden.
 
 ## Decisions
 
@@ -136,4 +153,28 @@ BROWSER_RESULTS_PLACEHOLDER
 
 ## Checks run
 
-TESTS_PLACEHOLDER
+- `pytest tests/test_line_endings.py`: 4 passed. `pytest px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py -k
+  "not browser and not harness"`: 12 passed. `pytest px2_twin/web/3d/test_view_mesh.py -k "not browser"`: 4 passed.
+- Browser runs 20:56-21:26, one after another, on a loaded PC (three other agents):
+  - `test_fe_tex.py::test_fe_tex_browser_selftest` **FAILED** (an assertion; the key was not captured: the log kept
+    only the summary line). Main was red on this test since TWIN-COCK (`run2/specs/FIX-FETEX.md`); whether it is that
+    or this branch is **not yet shown**.
+  - `test_perf.py::test_perf_harness_desktop_and_phone` **FAILED with a timeout** (not an assertion).
+  - `test_view_mesh.py::test_view_mesh_browser` **FAILED**: with the request filter fixed, `requests_off` is **0**, but
+    only 34 of 40 parts had their mesh by the end of the 120 s load loop (load 154 s, 6.88 MB fetched; frame median
+    2864 ms off and 7655 ms on in that loaded run). The first run (20:42-20:56) drew all 40 in 5.1 s, so this looks
+    like load. It has not been proven.
+
+## Next steps
+
+Done and committed: the exporter and data (`python -m tools.fe.mesh_edges`, no solve, about 1 min, idempotent), the
+overlay (`fe_mesh.js`, `viewer.js`, `overlays.js`, the More panel's Mesh row in `va_look.js`), the data tests, this
+handoff. Left:
+1. Run alone, with the PC as idle as possible, writing the full output (`-s`, no `tail`):
+   `python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py > scratch/fe_tex.log 2>&1` and read which `va-fe-check`
+   keys are false. To prove whether VIEW-MESH caused it, run the same on the parent commit `2dc84b7a` (a worktree)
+   or check whether FIX-FETEX has merged. With the toggle off the only runtime change is one `if (S.feMesh?.on)` in
+   `drawNow` and one more overlay row; `fe_check.js` reads `overlays` rows, so check whether it counts them.
+2. `python -m pytest -q -s px2_twin/web/3d/test_perf.py > scratch/perf.log 2>&1`: timeout or budget?
+3. `test_view_mesh_browser`: raise the in-page load loop from 120 s to 600 s (harness time only, same assertions),
+   then rerun. Results go to `audit_out/view_mesh_browser.json`.
