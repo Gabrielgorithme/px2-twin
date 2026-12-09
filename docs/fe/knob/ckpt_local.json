@@ -105,6 +105,46 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-09T05:44:09"
+  },
+  "m6_brace": {
+   "slot": "m6_brace",
+   "key": "120ead57d19d763b",
+   "name": "m6_brace",
+   "where": "local",
+   "peak_vm": 1595.7432433135975,
+   "peak_at": [
+    -190.4578724386551,
+    25.716744056818076,
+    18.7
+   ],
+   "u": 1.6975991950144655,
+   "allowable": 940.0,
+   "converged": false,
+   "change_pct": 40.8320703548948,
+   "equilibrium_error_pct": 4.1049802505147316e-06,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T06:01:05"
+  },
+  "knobtwin_brace_CableKnob1": {
+   "slot": "knobtwin_brace_CableKnob1",
+   "key": "b75fdce7d0a3342f",
+   "name": "knobtwin_brace_CableKnob1",
+   "where": "local",
+   "peak_vm": 99.26592071541975,
+   "peak_at": [
+    -192.6167740338625,
+    22.77299018401375,
+    21.20510077715723
+   ],
+   "u": 0.3596591330268832,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.012503300384257527,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T06:04:19"
   }
  }
 }

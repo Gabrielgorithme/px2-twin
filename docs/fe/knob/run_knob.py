@@ -1,4 +1,4 @@
-"""FE-KNOB batch on Winder (checkpointed: a rerun resumes from the cache). Usage: python docs/fe/knob/run_knob.py [knob|m6|bush|ext|all]"""
+"""FE-KNOB batch on Winder (checkpointed: a rerun resumes from the cache). Usage: python docs/fe/knob/run_knob.py [knob|m6|bush|ext|rest|small|twin|all]"""
 from __future__ import annotations
 
 import sys
@@ -21,6 +21,9 @@ if what == "rest":
 if what == "small":
     jobs += [("bush_yank", lambda: K.bush_case()), ("bush_pull45", lambda: K.bush_case(F=100.0, name="bush_pull45")),
              ("extclamp_shot", lambda: K.ext_case()), ("m6_brace", lambda: K.m6_case())]
+if what == "twin":   # field solves on the twin's own knob meshes (decision 9)
+    jobs += [(f"knobtwin_{k}_{p[-1]}", (lambda k=k, p=p: K.knob_twin_case(k, p)))
+             for p in ("CableKnob#1", "CableKnob#2") for k in ("brace", "rear")]
 if what in ("m6", "all"):
     jobs += [("m6_brace", lambda: K.m6_case())]
 if what == "all":

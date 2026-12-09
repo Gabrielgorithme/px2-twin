@@ -63,22 +63,24 @@ EXT_F = [28.94, 1844.09, 26.64]  # N on the ExtLimbClamp half bore: FE-BOW 7d844
 EXT_CLAMP_N = 1985.0
 
 
-def _d3(kind):
-    d = np.array([*DIRS[kind], 0.0])
+def _d3(kind, d2=None):
+    d = np.array([*(d2 if d2 is not None else DIRS[kind]), 0.0])
     return d / np.linalg.norm(d)
 
 
-def spot_points(kind: str) -> dict:
+def spot_points(kind: str, cx: float = KX, cy: float = KY, d2=None) -> dict:
     """Where the hand rows look, frame B: groove contact centre (the cable wraps the far side, -d) and the loaded
     side of the countersink seat (-d, mid cone)."""
-    d = _d3(kind)
-    c = np.array([KX, KY, 0.0])
+    d = _d3(kind, d2)
+    c = np.array([cx, cy, 0.0])
     return {"groove": (c - 6.0 * d + [0, 0, 20.0]).tolist(), "countersink": (c - 4.5 * d + [0, 0, 20.2]).tolist()}
 
 
-def knob_case(kind: str, h: float, h_peak: float | None = None, converge: bool = True, h_spot: float | None = None) -> dict:
-    d = _d3(kind)
-    ax = [[KX, KY, 0.0], [0.0, 0.0, 1.0]]
+def knob_case(kind: str, h: float, h_peak: float | None = None, converge: bool = True, h_spot: float | None = None,
+              cx: float = KX, cy: float = KY, d=None) -> dict:
+    d2 = d
+    d = _d3(kind, d2)
+    ax = [[cx, cy, 0.0], [0.0, 0.0, 1.0]]
     # groove torus r = 7.5 - sqrt(1.5^2 - (z - 20)^2), z 18.5 .. 21.5: thin z slices with tight radius bands (the
     # selector tol also widens the box, so it stays small: the top and bottom faces never take cable load)
     zg = np.linspace(18.5, 21.5, 11)
@@ -87,14 +89,14 @@ def knob_case(kind: str, h: float, h_peak: float | None = None, converge: bool =
     for z0, z1 in zip(zg[:-1], zg[1:]):
         rr = [rg(z) for z in np.linspace(z0, z1, 7)]
         groove.append({"cyl": [ax[0], ax[1], 0.5 * (min(rr) + max(rr))], "tol": 0.5 * (max(rr) - min(rr)) + 0.03,
-                       "box": [[KX - 8, KY - 8, z0], [KX + 8, KY + 8, z1]], "centroid": True})
+                       "box": [[cx - 8, cy - 8, z0], [cx + 8, cy + 8, z1]], "centroid": True})
     # countersink r = z - 15.7 (z 18.9 .. 22.0): thin z slices, each with its own radius band, so the seat never
     # reaches the groove (r >= 6.0 only below z 21.5, where the cone has r <= 5.8)
     zs = np.linspace(18.9, 22.0, 11)
     cone = [{"cyl": [ax[0], ax[1], 0.5 * (z0 + z1) - 15.7], "tol": 0.5 * (z1 - z0) + 0.03,
-             "box": [[KX - 8, KY - 8, z0 - 0.01], [KX + 8, KY + 8, min(z1 + 0.01, 21.99)]]}
+             "box": [[cx - 8, cy - 8, z0 - 0.01], [cx + 8, cy + 8, min(z1 + 0.01, 21.99)]]}
             for z0, z1 in zip(zs[:-1], zs[1:])]
-    spots = spot_points(kind)
+    spots = spot_points(kind, cx, cy, d2)
     refine = ([{"at": spots[k], "r": 1.6, "h": h_spot} for k in ("groove", "countersink")] if h_spot else [])
     bottom = {"plane": ["z", 18.0], "tol": 0.01}
     tag = f"{h:g}".replace(".", "p") + (f"_s{h_spot:g}".replace(".", "p") if h_spot else "")
@@ -108,19 +110,45 @@ def knob_case(kind: str, h: float, h_peak: float | None = None, converge: bool =
     )
 
 
+# Twin knob axes (px2_2026-12-04 box centres): #2 is not the exact mirror of #1 (0.1 mm HandleMiddle offset), so each
+# knob's field comes from its own solve on its own twin mesh (decision 9).
+KNOB_AXES = {"CableKnob#1": (KX, KY), "CableKnob#2": (KX, -27.77687)}
+
+
+def knob_twin_case(kind: str, part: str = "CableKnob#1", h: float = 0.35, h_spot: float = 0.16) -> dict:
+    """Field solve: the same knob model on the twin's own CableKnob mesh (geometry {"part": ...}), so every twin
+    vertex is an FE node (the field check needs >= 20 coinciding points; the revolved profile gives 16). The spot
+    table stays on the revolved-profile solves (smooth groove); this one is checked against them (decision 9).
+    CableKnob#2 (y < 0) takes the mirrored cable direction."""
+    cx, cy = KNOB_AXES[part]
+    dx, dy = DIRS[kind]
+    c = knob_case(kind, h, None, converge=False, h_spot=h_spot, cx=cx, cy=cy, d=(dx, dy if cy > 0 else -dy))
+    c.update(name=f"knobtwin_{kind}_{part.replace('#', '')}", geometry={"part": part})
+    return c
+
+
+WEDGE = 4.0 / np.pi  # axial / lateral resultant of a cosine (rigid-pin) bearing on a 90 deg cone, frictionless
+
+
 def m6_case(h: float = 0.5, h_peak: float | None = 0.1) -> dict:
+    """The M6 screw alone, the cable load entering through its head cone only (the knob countersink, bearing patch):
+    the lateral Ts plus the cone's wedge lift WEDGE x Ts (frictionless: the loose-screw upper bound, the case of the
+    hand row m6_screw_no_preload), shank held in the Tensioner ear thread (z 12.9 .. 17.9). Thin z slices with tight
+    radius bands, as the knob seat: the selector tol widens its box too, and a wide band reached the head top and
+    rim (first run 120ead57d19d763b, discarded: a spurious couple doubled the section moment)."""
     d = _d3("brace")
     ax = [[KX, KY, 0.0], [0.0, 0.0, 1.0]]
-    cone = {"cyl": [ax[0], ax[1], 4.5], "tol": 1.45, "box": [[KX - 8, KY - 8, 18.75], [KX + 8, KY + 8, 21.6]],
-            "centroid": True}
+    zs = np.linspace(18.75, 21.6, 11)
+    cone = [{"cyl": [ax[0], ax[1], 0.5 * (z0 + z1) - 15.7], "tol": 0.5 * (z1 - z0) + 0.03,
+             "box": [[KX - 7, KY - 7, z0], [KX + 7, KY + 7, z1]], "centroid": True} for z0, z1 in zip(zs[:-1], zs[1:])]
     ear = {"cyl": [ax[0], ax[1], 3.0], "tol": 0.03, "box": [[KX - 4, KY - 4, 12.9], [KX + 4, KY + 4, 17.9]]}
     return dict(
-        name="m6_brace",
+        name="m6_brace_v3",
         geometry={"py": "docs.fe.knob.knob_geom:screw_only", "args": {"cx": KX, "cy": KY}, "cache_tag": "m6_v2"},
         material="steel", allowable=940.0, h=h, h_peak=h_peak, converge=True,
         refine=[{"at": [KX, KY, 18.3], "r": 3.2, "h": 0.3}], curvature=0,
         fix=[fe.fix(ear, "xyz")],
-        loads=[fe.bearing(cone, (F_REF * d).tolist())],
+        loads=[fe.bearing(cone, (F_REF * d + [0.0, 0.0, F_REF * WEDGE]).tolist())],
         peak_in={"box": [[KX - 4, KY - 4, 18.1], [KX + 4, KY + 4, 22.5]]},
     )
 
