@@ -917,7 +917,14 @@
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic: scales with Ts"
-   }
+   },
+   "translate_B": [
+    -2.30943,
+    10.82231,
+    9e-05
+   ],
+   "translate_note": "FE-EXPORT: CAD-A3 moved CableKnob to TENS-OPT (b) without changing its shape (px2_2026-12-04 -> px2_2026-12-07_final vertices differ by this vector to 8e-6 mm); the solve already carries knob (b)'s cable directions, so the field is shifted, not re-solved; not_converged at_B stay in the solve's frame and move with it",
+   "display_mesh_note": "twin-vertex field: the FE knob's boundary differs +2.6 % in area from the px2_2026-12-07_final knob (limit 0.5 %), checked by FE-EXPORT"
   },
   {
    "part": "CableKnob#1",
@@ -1836,7 +1843,14 @@
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic: scales with Ts; dry fire above u 1 is past yield (valid_u_max)"
-   }
+   },
+   "translate_B": [
+    -2.30943,
+    10.82231,
+    9e-05
+   ],
+   "translate_note": "FE-EXPORT: CAD-A3 moved CableKnob to TENS-OPT (b) without changing its shape (px2_2026-12-04 -> px2_2026-12-07_final vertices differ by this vector to 8e-6 mm); the solve already carries knob (b)'s cable directions, so the field is shifted, not re-solved; not_converged at_B stay in the solve's frame and move with it",
+   "display_mesh_note": "twin-vertex field: the FE knob's boundary differs +2.6 % in area from the px2_2026-12-07_final knob (limit 0.5 %), checked by FE-EXPORT"
   },
   {
    "part": "CableKnob#1",
@@ -2755,7 +2769,14 @@
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic: scales with Ts; dry fire above u 1 is past yield (valid_u_max)"
-   }
+   },
+   "translate_B": [
+    -2.30943,
+    10.82231,
+    9e-05
+   ],
+   "translate_note": "FE-EXPORT: CAD-A3 moved CableKnob to TENS-OPT (b) without changing its shape (px2_2026-12-04 -> px2_2026-12-07_final vertices differ by this vector to 8e-6 mm); the solve already carries knob (b)'s cable directions, so the field is shifted, not re-solved; not_converged at_B stay in the solve's frame and move with it",
+   "display_mesh_note": "twin-vertex field: the FE knob's boundary differs +2.6 % in area from the px2_2026-12-07_final knob (limit 0.5 %), checked by FE-EXPORT"
   },
   {
    "part": "CableKnob#2",
@@ -3674,7 +3695,14 @@
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic: scales with Ts"
-   }
+   },
+   "translate_B": [
+    -2.30943,
+    -10.82231,
+    9e-05
+   ],
+   "translate_note": "FE-EXPORT: CAD-A3 moved CableKnob to TENS-OPT (b) without changing its shape (px2_2026-12-04 -> px2_2026-12-07_final vertices differ by this vector to 8e-6 mm); the solve already carries knob (b)'s cable directions, so the field is shifted, not re-solved; not_converged at_B stay in the solve's frame and move with it",
+   "display_mesh_note": "twin-vertex field: the FE knob's boundary differs +2.6 % in area from the px2_2026-12-07_final knob (limit 0.5 %), checked by FE-EXPORT"
   },
   {
    "part": "CableKnob#2",
@@ -4593,7 +4621,14 @@
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic: scales with Ts; dry fire above u 1 is past yield (valid_u_max)"
-   }
+   },
+   "translate_B": [
+    -2.30943,
+    -10.82231,
+    9e-05
+   ],
+   "translate_note": "FE-EXPORT: CAD-A3 moved CableKnob to TENS-OPT (b) without changing its shape (px2_2026-12-04 -> px2_2026-12-07_final vertices differ by this vector to 8e-6 mm); the solve already carries knob (b)'s cable directions, so the field is shifted, not re-solved; not_converged at_B stay in the solve's frame and move with it",
+   "display_mesh_note": "twin-vertex field: the FE knob's boundary differs +2.6 % in area from the px2_2026-12-07_final knob (limit 0.5 %), checked by FE-EXPORT"
   },
   {
    "part": "CableKnob#2",
@@ -5512,7 +5547,14 @@
     "ratio_check": null,
     "valid_u_max": 1.0,
     "note": "linear elastic: scales with Ts; dry fire above u 1 is past yield (valid_u_max)"
-   }
+   },
+   "translate_B": [
+    -2.30943,
+    -10.82231,
+    9e-05
+   ],
+   "translate_note": "FE-EXPORT: CAD-A3 moved CableKnob to TENS-OPT (b) without changing its shape (px2_2026-12-04 -> px2_2026-12-07_final vertices differ by this vector to 8e-6 mm); the solve already carries knob (b)'s cable directions, so the field is shifted, not re-solved; not_converged at_B stay in the solve's frame and move with it",
+   "display_mesh_note": "twin-vertex field: the FE knob's boundary differs +2.6 % in area from the px2_2026-12-07_final knob (limit 0.5 %), checked by FE-EXPORT"
   },
   {
    "part": "EccentricBush#1",
@@ -5954,7 +5996,8 @@
      "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)"
     }
    ],
-   "peak_to_nearest_vertex": true
+   "peak_to_nearest_vertex": true,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   }
  ]
 }

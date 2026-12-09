@@ -297,7 +297,20 @@ def live_u_peaks(
     ratio = float(m["ratio"])
     c_t, j0_s, row_v_s, f6_s = enc["c_t"], enc["j0_s"], enc["row_v_s"], enc["f6_s"]
     has_overlap = enc["has_overlap"]
+    # float64 copy of j0_s, made once: searchsorted against a float q would otherwise upcast all rows per call.
+    # float32 -> float64 is exact, so the indices are the same as before (checked bit-identical).
+    j0_d = enc.get("j0_d")
+    if j0_d is None or len(j0_d) != len(j0_s):
+        j0_d = enc["j0_d"] = j0_s.astype(np.float64)
     inv_a = float(inv_allow)
+    # Read-only overlapping view: pair_v[i, b] is window columns b and b + 1 of fine row i (12 adjacent floats).
+    pair_v = (
+        np.lib.stride_tricks.as_strided(
+            f6_s, shape=(len(f6_s), W - 1, 12), strides=f6_s.strides, writeable=False
+        )
+        if len(f6_s) and W >= 2
+        else None
+    )
 
     buf = np.empty((V, 6), dtype=np.float32)
     tmp = np.empty((V, 6), dtype=np.float32)
@@ -330,8 +343,8 @@ def live_u_peaks(
         if has_fine:
             for q_raw, w in pins:
                 q = float(min(max(q_raw, 0.0), nf - 1))
-                lo = int(np.searchsorted(j0_s, q - (W - 1), side="left"))
-                hi = int(np.searchsorted(j0_s, q, side="right"))
+                lo = int(np.searchsorted(j0_d, q - (W - 1), side="left"))
+                hi = int(np.searchsorted(j0_d, q, side="right"))
                 if hi <= lo:
                     continue
                 wf = np.float32(w)
@@ -341,16 +354,22 @@ def live_u_peaks(
                     idx = lo + first_i
                     vk = vk_slice[first_i]
                     ql = q - j0_s[idx]
-                    rows = f6_s[idx]
-                    rr = np.arange(len(idx))
                 else:
+                    idx = np.arange(lo, hi)
                     vk = row_v_s[lo:hi]
                     ql = q - j0_s[lo:hi]
-                    rows = f6_s[lo:hi]
-                    rr = np.arange(hi - lo)
                 b = np.clip(ql.astype(np.int64), 0, W - 2)
                 g = (ql - b).astype(np.float32)[:, None]
-                buf[vk] += wf * ((np.float32(1.0) - g) * rows[rr, b] + g * rows[rr, b + 1])
+                # Gather only the two window columns used (b, b + 1), not all W, then the same float32
+                # products and sum as wf * ((1 - g) * r0 + g * r1), in place on the gathered copy.
+                pair = pair_v[idx, b]
+                r0 = pair[:, :6]
+                r1 = pair[:, 6:]
+                np.multiply(r0, np.float32(1.0) - g, out=r0)
+                np.multiply(r1, g, out=r1)
+                np.add(r0, r1, out=r0)
+                np.multiply(r0, wf, out=r0)
+                buf[vk] += r0
 
         np.subtract(buf[:, 0], buf[:, 1], out=d0)
         np.multiply(d0, d0, out=d0)

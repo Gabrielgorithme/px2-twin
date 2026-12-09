@@ -1,0 +1,142 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "PlateSliderV3#1",
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 2040,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "406bd49b48792e53572cc3ca82d5c63abce2c8a25364a1df8e597dd79d4ff02e",
+ "load_case": "latched_rear_stop_E40_cock",
+ "case_group": "latched",
+ "load_applied": "tooth seat Fx 221.4 N forward, Fy 197.5 N inward per side; E40 rear stop",
+ "allowable_MPa": 503.0,
+ "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "latched_rear_stop_E40_cock.vm.f16",
+  "u": "latched_rear_stop_E40_cock.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "tooth load is the string on the hooks per side",
+ "scaling": {
+  "mode": "linear",
+  "channel": "hook_N",
+  "ref_load_N": 442.7819025032715,
+  "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+  "ratio_check": null,
+  "valid_u_max": 1.0,
+  "note": "tooth load is the string on the hooks per side"
+ },
+ "not_converged": [
+  {
+   "where": "plateslider_carw_L_rear_stop_e40 peak (sharp CAD corner: two-density change 14.64 %)",
+   "at_B": [
+    3.741,
+    8.1,
+    10.402
+   ],
+   "radius_mm": 1.0,
+   "values_MPa": [
+    {
+     "vm": 292.98643062911634,
+     "at": [
+      3.732531553408103,
+      8.1,
+      10.352606366697227
+     ],
+     "nodes": 71785
+    },
+    {
+     "vm": 292.9884254300671,
+     "at": [
+      3.7325315534081174,
+      8.1,
+      10.352606366697223
+     ],
+     "nodes": 71731
+    },
+    {
+     "vm": 343.24713740233875,
+     "at": [
+      3.7406808433192875,
+      8.1,
+      10.401908256672979
+     ],
+     "nodes": 75594
+    }
+   ],
+   "note": "singular sharp corner, value grows with refinement: not a finite stress",
+   "vertices": [
+    193,
+    561,
+    562,
+    981,
+    983,
+    985
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 239.88,
+  "fe_at_B": [
+   4.614,
+   8.342,
+   8.704
+  ],
+  "twin_vm_MPa": 239.88,
+  "twin_u": 0.4769,
+  "twin_at_B": [
+   4.633,
+   8.1,
+   8.604
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 282.54,
+  "at_B": [
+   3.617,
+   8.1,
+   10.375
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-COCK (docs/fe/cocking/fe_cock.py), plateslider_carw_L_rear_stop_e40",
+ "fe_case": "plateslider_carw_L_rear_stop_e40",
+ "fe_key": "4beeebf5725af8e5",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.262,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0049,
+  "element_size_at_peak_mm": 0.323,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
+  "n_matching_points": 86,
+  "n_surface_points": 2040,
+  "max_rel_diff_pct": 3.68,
+  "p95_rel_diff_pct": 0.24,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.044,
+  "peak_projection_mode": "fe_node",
+  "peak_vertex_lifted_from_MPa": 231.36
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 239.88,
+  "at_B": [
+   4.633,
+   8.1,
+   8.604
+  ],
+  "n_masked_vertices": 6
+ }
+}

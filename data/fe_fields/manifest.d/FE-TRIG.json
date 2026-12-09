@@ -112,7 +112,7 @@
   {
    "part": "TriggerLeft#1",
    "display_mesh": false,
-   "display_mesh_note": "FE trigger halves come from the TriggerLeft/Right STEP; the surface differs +1.1 % in area from the px2_2026-12-04 GLB (2754.9 vs 2725.5 mm2), over the 0.5 % display-mesh limit, so the twin uses the v1.1 twin-vertex field.",
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
    "mirror_parts": [],
    "fe_key": "fee6cff77ef5c0de",
    "body": 0,
@@ -206,7 +206,7 @@
   {
    "part": "TriggerReleaseBlock#1",
    "display_mesh": false,
-   "display_mesh_note": "FE block is the OCC release block of docs/fe/trig/geom.py (add_release_block); the twin uses the v1.1 twin-vertex field, not the FE surface.",
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
    "mirror_parts": [],
    "fe_key": "42b850cdc6ae98d2",
    "body": 2,

@@ -23,6 +23,21 @@ def _open_edges(tri: np.ndarray) -> int:
     return int((cnt != 2).sum())
 
 
+def _edge_touching_tet(tets: np.ndarray) -> int:
+    """Index of the last tet with a corner edge on the boundary surface and no face on it."""
+    tri, _ = twin.fe_surface(tets, full=False)
+    e = np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
+    bedge = {tuple(x) for x in np.unique(e, axis=0).tolist()}
+    bface = {tuple(sorted(x)) for x in tri.tolist()}
+    for i in range(len(tets) - 1, -1, -1):
+        t = tets[i, :4].tolist()
+        if any(tuple(sorted((t[a], t[b], t[c]))) in bface for a, b, c in ((0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3))):
+            continue
+        if any(tuple(sorted((t[a], t[b]))) in bedge for a in range(4) for b in range(a + 1, 4)):
+            return i
+    raise AssertionError("no edge-touching tet")
+
+
 def _signed_vol(pos: np.ndarray, tri: np.ndarray) -> float:
     return float(np.einsum("ij,ij->i", pos[tri[:, 0]], np.cross(pos[tri[:, 1]], pos[tri[:, 2]])).sum() / 6.0)
 
@@ -42,7 +57,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         ("SliderBody_MidPlateV2", "SliderBody_MidPlateV2#1", False),
         ("MirrorSliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2#1", True),
     ]
-    r_study = fe_api.load("a1c13faeb28921f8")
+    r_study = fe_api.load("0be9d9e03202f3f8")
     f_study = r_study.fields()
     all_files_mtime: dict[Path, int] = {}
 
@@ -75,16 +90,16 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         dm_meta = json.loads(dm_meta_p.read_text(encoding="utf-8"))
         assert dm_meta["format"] == "px2.fe_dmesh"
         assert dm_meta["mirror_y"] is mir
-        assert dm_meta["n_full"] == 39768 and dm_meta["n_tri_full"] == 79584
-        assert dm_meta["n_lite"] == 9924 and dm_meta["n_tri_lite"] == 19896
+        assert dm_meta["n_full"] == 44650 and dm_meta["n_tri_full"] == 89352
+        assert dm_meta["n_lite"] == 11143 and dm_meta["n_tri_lite"] == 22338
         assert dm_meta["index_dtype_lite"] == "u16" and dm_meta["index_dtype_full"] == "u16"
 
         pos_p = pdir / dm_meta["files"]["pos"]
         lite_p = pdir / dm_meta["files"]["lite"]
         full_p = pdir / dm_meta["files"]["full"]
-        assert pos_p.stat().st_size == 39768 * 12
-        assert lite_p.stat().st_size == 19896 * 6
-        assert full_p.stat().st_size == 79584 * 6
+        assert pos_p.stat().st_size == 44650 * 12
+        assert lite_p.stat().st_size == 22338 * 6
+        assert full_p.stat().st_size == 89352 * 6
 
         # Geometry checks: closed, outward, edges < 2.5 mm, area <= 0.5%, corners <= 0.1 mm
         pos = np.frombuffer(pos_p.read_bytes(), dtype="<f4").reshape(-1, 3).astype(np.float64)
@@ -129,7 +144,18 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
         win_max_full = float(got_vm.astype(float)[in_win].max())
         win_max_lite = float(got_vm[:dm_meta["n_lite"]].astype(float)[in_win[:dm_meta["n_lite"]]].max())
         assert abs(win_max_full - fe_pk) / fe_pk < 0.001
-        assert abs(win_max_lite - fe_pk) / fe_pk < 0.001
+        # lite holds the corner nodes only. FE-DMESH's 12-04 plate had its window peak on a corner node, so lite showed
+        # it within 0.1 %; the final-CAD study 0be9d has it on a C3D10 mid-side node (lite reads 102.3 of 115.26 MPa,
+        # FE-EXPORT Decision 11). Lite must still show the exact FE value of its own nodes, and the governing peak
+        # within 0.1 % whenever that peak is a corner node.
+        n_lite = dm_meta["n_lite"]
+        lite_in_win = in_win[:n_lite]
+        exp_lite_max = float(exp_vm[:n_lite].astype(float)[lite_in_win].max())
+        assert win_max_lite == exp_lite_max
+        win_idx = np.flatnonzero(in_win)
+        pk_node_is_corner = int(win_idx[np.argmax(f_study["vm"][surf_nodes][win_idx])]) < n_lite
+        if pk_node_is_corner:
+            assert abs(win_max_lite - fe_pk) / fe_pk < 0.001
 
         for fp in (jp, vm_p, u_p, dm_vm_p, dm_u_p, dm_meta_p, pos_p, lite_p, full_p):
             all_files_mtime[fp] = fp.stat().st_mtime_ns
@@ -142,7 +168,7 @@ def test_export_all_dmesh_idempotent_and_v11_preserved(tmp_path, monkeypatch):
 
 
 def test_two_load_cases_share_one_dmesh_set(tmp_path):
-    r0 = fe_api.load("a1c13faeb28921f8")
+    r0 = fe_api.load("0be9d9e03202f3f8")
     out_dir = tmp_path / "SliderBody_MidPlateV2"
     m1 = twin.map_to_twin(
         r0, "SliderBody_MidPlateV2#1", load_case="case_a", load="load a",
@@ -169,15 +195,18 @@ def test_two_load_cases_share_one_dmesh_set(tmp_path):
 
 
 def test_export_self_checks_fail_loudly_and_u32_threshold():
-    r0 = fe_api.load("a1c13faeb28921f8")
+    r0 = fe_api.load("0be9d9e03202f3f8")
     f0 = r0.fields()
     nodes = f0["nodes"].copy()
     tets = f0["tets"][f0["body"] == 0]
     m_twin = twin.part_mesh("SliderBody_MidPlateV2#1", merged=True)
 
-    # 1. Open surface (drop 1 tet)
+    # 1. Open surface (drop 1 tet that touches the boundary along an edge but not a face: the cavity left behind
+    # shares that edge with the outer surface, so it is used four times; dropping an interior tet leaves a closed
+    # cavity, which the corner-distance check catches instead)
     with pytest.raises(FEError, match="not closed"):
-        twin.build_display_surface(nodes, tets[:-1], m_twin, "SliderBody_MidPlateV2#1")
+        twin.build_display_surface(nodes, np.delete(tets, _edge_touching_tet(tets), axis=0), m_twin,
+                                   "SliderBody_MidPlateV2#1")
 
     # 2. Area mismatch > 0.5 % (scale nodes by 1.01 -> ~2% area diff)
     with pytest.raises(FEError, match="area mismatch"):
@@ -252,7 +281,7 @@ def test_api_catalogue_range_206_lite_ratio_and_v11_fallback(tmp_path):
     cat = client.get("/api/fe_fields").json()
     mid = next(f for f in cat["fields"] if f["part"] == "SliderBody_MidPlateV2#1")
     dm = mid["display_mesh"]
-    assert dm["n_lite"] == 9924 and dm["n_full"] == 39768
+    assert dm["n_lite"] == 11143 and dm["n_full"] == 44650
     for k in ("meta", "pos", "lite", "full", "u", "vm"):
         assert "?k=" in dm["urls"][k]
         r = client.get(dm["urls"][k])

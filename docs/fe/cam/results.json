@@ -28,7 +28,7 @@
    24.07554
   ],
   "com_B_diff_vs_cad_mm": 0.00011,
-  "com_B_diff_vs_glb_mm": 0.00497,
+  "com_B_diff_vs_glb_mm": 0.10144,
   "step_bbox_part_mm": [
    -36.4175,
    -36.3637,
@@ -45,33 +45,43 @@
    121.2051,
    27.5176
   ],
-  "glb_mesh_set": "px2_2026-12-04",
-  "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+  "glb_mesh_set": "px2_2026-12-07_final",
+  "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+  "glb_group_shift_left_B_mm": [
+   -0.004616,
+   -0.049784,
+   0.083079
+  ],
+  "glb_group_shift_right_B_mm": [
+   -0.004616,
+   -0.050211,
+   0.083077
+  ],
   "glb_left_n_vertices": 11599,
   "glb_right_n_vertices": 12073,
   "glb_left_volume_mm3": 6175.75,
   "glb_right_volume_mm3": 6175.697,
   "glb_left_bbox_B_mm": [
-   -82.398,
-   54.964,
-   19.117,
-   -32.576,
-   117.41,
-   27.517
+   -82.403,
+   54.915,
+   19.2,
+   -32.581,
+   117.361,
+   27.6
   ],
   "glb_right_bbox_B_mm": [
-   -82.398,
-   -117.41,
-   19.117,
-   -32.576,
-   -54.964,
-   27.517
+   -82.403,
+   -117.461,
+   19.2,
+   -32.581,
+   -55.015,
+   27.6
   ],
   "mirror_cad_volume_diff_mm3": 0.0078,
   "mirror_cad_com_y_sum_mm": -1e-05,
   "mirror_glb_bbox_err_mm": 0.0,
-  "mirror_glb_median_vertex_dist_mm": 0.0,
-  "mirror_glb_p95_vertex_dist_mm": 0.161595,
+  "mirror_glb_median_vertex_dist_mm": 5e-06,
+  "mirror_glb_p95_vertex_dist_mm": 0.161593,
   "mirror_relation_verified": true
  },
  "load_cases": {

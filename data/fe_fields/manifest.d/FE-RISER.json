@@ -63,7 +63,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#1",
@@ -128,7 +128,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#1",
@@ -193,7 +193,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#1",
@@ -258,7 +258,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#1",
@@ -323,7 +323,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#1",
@@ -388,7 +388,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#2",
@@ -453,7 +453,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#2",
@@ -518,7 +518,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#2",
@@ -583,7 +583,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#3",
@@ -648,7 +648,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#3",
@@ -713,7 +713,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#3",
@@ -778,7 +778,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#2",
@@ -843,7 +843,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#2",
@@ -908,7 +908,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#2",
@@ -973,7 +973,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "the right-side retainers are the same part re-oriented, not an exact mirror: the mirrored FE surface sits 0.12 mm off TopCylLimbRetainer#3 (display-mesh limit 0.1 mm), so the twin uses the twin-vertex field; the limit is unchanged"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#1",
@@ -1012,7 +1012,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#2",
@@ -1051,7 +1051,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#1",
@@ -1083,7 +1083,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#2",
@@ -1115,7 +1115,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#1",
@@ -1147,7 +1147,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#2",
@@ -1179,7 +1179,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#1",
@@ -1244,7 +1244,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#1",
@@ -1309,7 +1309,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#1",
@@ -1374,7 +1374,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#2",
@@ -1439,7 +1439,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#2",
@@ -1504,7 +1504,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#2",
@@ -1569,7 +1569,7 @@
     }
    ],
    "display_mesh": false,
-   "display_mesh_note": "twin-vertex field (as the other FE-RISER parts)"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RiserLeft#1",
