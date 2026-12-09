@@ -1,4 +1,4 @@
-# FE-RISER2: the riser solves that waited for Winder (session 1)
+# FE-RISER2: the riser solves that waited for Winder (sessions 1-2)
 
 **Plain summary (for Gabriel).** Every number is `simulated` (CalculiX on Winder) unless marked. Loads, supports and
 the fused-assembly model are FE-RISER's, unchanged (`docs/handoffs/FE-RISER.md` §2-3). Riser bodies quoted at
@@ -17,7 +17,10 @@ the fused-assembly model are FE-RISER's, unchanged (`docs/handoffs/FE-RISER.md` 
 - Every other spot the whole dry-fire riser reads above the slot end sits on a support-model edge already masked
   in the field: the singular rear corner next to the RearLimbHolder's butt lip (524 MPa, FE-RISER §4b, +42 % per
   mesh halving) and the corner of the bonded body-seat face (892 MPa at a vertex). Neither is a stress.
-- **RiserRight's own solve and the RiserClamp dry fire with the new seat load**: see `## Next steps`.
+- **The riser clamp holds the converged dry-fire seat load easily** (session 2): 2406 N per side (was 2390 N),
+  clamp peak **43.0 MPa** (was 42.9), u 0.156 of 276 MPa, **margin 6.43** on 6061-T6, +1.0 % from local h 0.188 to
+  0.094 mm (key 039cefc0597ad924, 3 passes, 1.9 GB). Field still held back (FE-RISER decision 19).
+- **RiserRight's own solve**: see `## Next steps`.
 
 ## Dry-fire spots at Sy 503 MPa (7075-T6 riser body)
 
@@ -76,14 +79,8 @@ its RiserLeft field and the RiserRight mirror registered in `manifest.d/FE-RISER
 
 Left (Winder until 12-10 10:00; each whole-riser solve is 12.6 GB and about 30 min on Winder, it cannot run on the
 MSI):
-1. **RiserClamp dry fire with the new clamp-seat load** (2406 N per side from 508ec309ab445a78, was 2390 N from the
-   old record): `python docs/fe/riser/run_fe_riser.py --stage s3:clamp:dry_fire_EA300_E40` (h 1.5 + groove ball,
-   a few minutes, its field stays held back: FE-RISER decision 19). Until it runs,
-   `test_clamp_loaded_by_the_riser_seat_reactions` fails: the clamp record still names the old riser key
-   606b230d42945f75. The old clamp result was 42.9 MPa; the seat load moves by +0.7 %, so expect about 43 MPa
-   (margin about 6.4 on 6061-T6).
-   Session 1 ran its first two passes on Winder, then was stopped at 00:25 with pass 3 queued behind four other
-   agents' jobs (its request withdrawn); nothing was recorded, the next run solves it again from the start.
+1. ~~RiserClamp dry fire~~: done in session 2 (039cefc0597ad924, 43.0 MPa, margin 6.43, +1.0 %); every targeted
+   test passes.
 2. **RiserRight's own solves**: `python docs/fe/riser/run_fe_riser.py --stage s3:right:latched_E40,shot_154gr_E40`
    (cache keys 7c3070cfe0b150e9 latched, 3beeac592c37e423 shot; PARDISO on Winder, nothing cached yet). Then
    `python docs/fe/riser/compare_right.py` (writes `right_vs_mirror.json`), then
