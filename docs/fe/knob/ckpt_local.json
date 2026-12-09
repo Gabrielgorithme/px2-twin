@@ -1,0 +1,110 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "bush_yank": {
+   "slot": "bush_yank",
+   "key": "4d93918220069adf",
+   "name": "bush_yank",
+   "where": "local",
+   "peak_vm": 38882.39631230971,
+   "peak_at": [
+    -219.66262627669164,
+    12.5,
+    6.5103718775859
+   ],
+   "u": 77.30098670439307,
+   "allowable": 503.0,
+   "converged": false,
+   "change_pct": 55.11205868676129,
+   "equilibrium_error_pct": 4.236637194877553e-09,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX1 (1 nodes): carries 20.66 N (6.2% > 2% of 333.5 N load, vector (-0.3498, -4.39e-15, 20.66) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-09T05:33:55"
+  },
+  "bush_pull45": {
+   "slot": "bush_pull45",
+   "key": "a19283c20f083268",
+   "name": "bush_pull45",
+   "where": "local",
+   "peak_vm": 11587.4626514101,
+   "peak_at": [
+    -219.6626295743552,
+    12.5,
+    6.510475912655171
+   ],
+   "u": 23.036705072385885,
+   "allowable": 503.0,
+   "converged": false,
+   "change_pct": 59.04897524386044,
+   "equilibrium_error_pct": 1.8334025114433014e-09,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX1 (1 nodes): carries 6.21 N (6.2% > 2% of 100.0 N load, vector (-0.6014, -5.074e-17, 6.182) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-09T05:35:30"
+  },
+  "extclamp_shot": {
+   "slot": "extclamp_shot",
+   "key": "efa49ee3e458bac5",
+   "name": "extclamp_shot",
+   "where": "local",
+   "peak_vm": 118.25563451954413,
+   "peak_at": [
+    -68.13212561841726,
+    90.35090868612065,
+    30.392370184300233
+   ],
+   "u": 0.23510066504879548,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": -4.222491054848851,
+   "equilibrium_error_pct": 6.588353668023088e-12,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T05:36:18"
+  },
+  "bush_yank_v2": {
+   "slot": "bush_yank_v2",
+   "key": "a1111a077de44ee6",
+   "name": "bush_yank_v2",
+   "where": "local",
+   "peak_vm": 59.81563133077674,
+   "peak_at": [
+    -224.7206891479991,
+    11.702210181140892,
+    5.353387841657082
+   ],
+   "u": 0.11891775612480465,
+   "allowable": 503.0,
+   "converged": false,
+   "change_pct": 27.72309452204273,
+   "equilibrium_error_pct": 8.015053468078393e-10,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T05:43:06"
+  },
+  "bush_pull45_v2": {
+   "slot": "bush_pull45_v2",
+   "key": "3ff12e6ebd6de54e",
+   "name": "bush_pull45_v2",
+   "where": "local",
+   "peak_vm": 16.8903912781972,
+   "peak_at": [
+    -221.625557929433,
+    11.699999809265137,
+    5.100382915816347
+   ],
+   "u": 0.03357930671609781,
+   "allowable": 503.0,
+   "converged": false,
+   "change_pct": 26.376802210983602,
+   "equilibrium_error_pct": 3.359107027436561e-10,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T05:44:09"
+  }
+ }
+}

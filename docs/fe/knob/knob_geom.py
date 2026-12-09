@@ -51,9 +51,14 @@ def knob_and_screw(gmsh, cx: float = -188.18677, cy: float = 27.67687, screw: bo
 
 
 def screw_only(gmsh, cx: float = -188.18677, cy: float = 27.67687):
-    """The M6x16 countersunk screw alone (same profile as above)."""
+    """The M6x16 countersunk screw alone (same profile as above), from OCC primitives (a revolve of a profile that runs
+    along the axis gives a degenerate surface that gmsh cannot mesh)."""
     occ = gmsh.model.occ
-    sp = [(0.0, 6.5), (3.0, 6.5), (3.0, 18.7), (5.95, 21.65), (6.1, 22.0), (5.6, 22.5), (2.88, 22.5),
-          (2.88, 19.2), (0.0, 19.2)]
-    _revolve(occ, sp, cx, cy)
+    parts = [occ.addCylinder(cx, cy, 6.5, 0, 0, 12.2, 3.0),
+             occ.addCone(cx, cy, 18.7, 0, 0, 2.95, 3.0, 5.95),
+             occ.addCone(cx, cy, 21.65, 0, 0, 0.35, 5.95, 6.1),
+             occ.addCone(cx, cy, 22.0, 0, 0, 0.5, 6.1, 5.6)]
+    fused, _ = occ.fuse([(3, parts[0])], [(3, t) for t in parts[1:]])
+    sock = occ.addCylinder(cx, cy, 19.2, 0, 0, 3.4, 2.88)
+    occ.cut(fused, [(3, sock)])
     occ.synchronize()

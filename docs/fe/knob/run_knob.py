@@ -15,9 +15,15 @@ if what in ("knob", "all"):
     jobs += [("knob_brace_coarse", lambda: K.knob_case("brace", 0.35, 0.06, h_spot=0.2)),
              ("knob_brace_fine", lambda: K.knob_case("brace", 0.35, None, converge=False, h_spot=0.12)),
              ("knob_rear", lambda: K.knob_case("rear", 0.35, 0.06, h_spot=0.2))]
+if what == "rest":
+    jobs += [("bush_yank", lambda: K.bush_case()), ("bush_pull45", lambda: K.bush_case(F=100.0, name="bush_pull45")),
+             ("m6_brace", lambda: K.m6_case())]
+if what == "small":
+    jobs += [("bush_yank", lambda: K.bush_case()), ("bush_pull45", lambda: K.bush_case(F=100.0, name="bush_pull45")),
+             ("extclamp_shot", lambda: K.ext_case()), ("m6_brace", lambda: K.m6_case())]
 if what in ("m6", "all"):
     jobs += [("m6_brace", lambda: K.m6_case())]
-if what in ("bush", "all"):
+if what == "all":
     jobs += [("bush_yank", lambda: K.bush_case()), ("bush_pull45", lambda: K.bush_case(F=100.0, name="bush_pull45"))]
 if what in ("ext", "all"):
     jobs += [("extclamp_shot", lambda: K.ext_case())]

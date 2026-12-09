@@ -29,8 +29,13 @@ sys.path.insert(0, str(REPO))
 from tools import fe  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-CKPT = HERE / "ckpt.json"
-OUT = HERE / "fe_knob_results.json"
+import os  # noqa: E402
+
+# FE_KNOB_WHERE=local: the small studies run on msi when Winder's shared queue is long (decision 7 in the handoff);
+# their own checkpoint and results files, so two runners never write the same file.
+WHERE = os.environ.get("FE_KNOB_WHERE", "winder")
+CKPT = HERE / ("ckpt.json" if WHERE == "winder" else "ckpt_local.json")
+OUT = HERE / ("fe_knob_results.json" if WHERE == "winder" else "fe_knob_results_local.json")
 
 # Twin knob axis (px2_2026-12-04 CableKnob#1 box centre) and the cable directions of Gabriel's knob (b)
 # (TENS-ROOT2 / docs/fe/crosscheck/fe_bow.py DB: unit vectors from the knob toward the cam, frame B xy).
@@ -103,7 +108,7 @@ def knob_case(kind: str, h: float, h_peak: float | None = None, converge: bool =
     )
 
 
-def m6_case(h: float = 0.35, h_peak: float | None = 0.08) -> dict:
+def m6_case(h: float = 0.5, h_peak: float | None = 0.1) -> dict:
     d = _d3("brace")
     ax = [[KX, KY, 0.0], [0.0, 0.0, 1.0]]
     cone = {"cyl": [ax[0], ax[1], 4.5], "tol": 1.45, "box": [[KX - 8, KY - 8, 18.75], [KX + 8, KY + 8, 21.6]],
@@ -111,9 +116,9 @@ def m6_case(h: float = 0.35, h_peak: float | None = 0.08) -> dict:
     ear = {"cyl": [ax[0], ax[1], 3.0], "tol": 0.03, "box": [[KX - 4, KY - 4, 12.9], [KX + 4, KY + 4, 17.9]]}
     return dict(
         name="m6_brace",
-        geometry={"py": "docs.fe.knob.knob_geom:screw_only", "args": {"cx": KX, "cy": KY}, "cache_tag": "m6_v1"},
+        geometry={"py": "docs.fe.knob.knob_geom:screw_only", "args": {"cx": KX, "cy": KY}, "cache_tag": "m6_v2"},
         material="steel", allowable=940.0, h=h, h_peak=h_peak, converge=True,
-        refine=[{"at": [KX, KY, 18.3], "r": 4.0, "h": 0.2}],
+        refine=[{"at": [KX, KY, 18.3], "r": 3.2, "h": 0.3}], curvature=0,
         fix=[fe.fix(ear, "xyz")],
         loads=[fe.bearing(cone, (F_REF * d).tolist())],
         peak_in={"box": [[KX - 4, KY - 4, 18.1], [KX + 4, KY + 4, 22.5]]},
@@ -128,12 +133,12 @@ def bush_case(h: float = 0.25, F: float = BUSH_F, name: str = "bush_yank") -> di
     bore = {"cyl": [[bx, cy, bz], axis, 2.0], "tol": 0.05, "centroid": True}
     outer = {"cyl": [[cx, cy, cz], axis, 3.25], "tol": 0.05}
     return dict(
-        name=name,
+        name=name + "_v2",
         geometry={"part": "EccentricBush#1"},
         material="7075-T6", allowable=503.0, h=h, converge=True,
-        fix=[fe.fix(outer, "x", cyl=[[cx, cy, cz], axis]),
-             fe.stabilize([cx + 3.25, 12.5, cz], "y"),
-             fe.stabilize([cx, 12.5, cz + 3.25], "x")],
+        # outer Ø6.5 held in the OutPlateV2 hole (all dofs, a rigid plate: decision 5). A radial-only seat with
+        # single-node stabilizers leaked 6.2 % of the load into one node (first run, bush_yank 4d93918220069adf)
+        fix=[fe.fix(outer, "xyz")],
         loads=[fe.bearing(bore, [0.0, 0.0, F])],
     )
 
@@ -165,7 +170,7 @@ EXT_SEAT_R = [2.4]  # M3 countersink cone seats R 1.55 .. 3.2 (selector band 2.4
 
 
 def solve(case: dict, post=None):
-    r = fe.checkpoint_solve(CKPT, case["name"], case, where="winder", post_fn=post)
+    r = fe.checkpoint_solve(CKPT, case["name"], case, where=WHERE, post_fn=post)
     gc.collect()
     return r
 

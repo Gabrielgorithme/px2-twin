@@ -1,0 +1,294 @@
+{
+ "entries": [
+  {
+   "part": "CableKnob#1",
+   "body": 0,
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+   "mirror_parts": [
+    "CableKnob#2"
+   ],
+   "display_mesh": false,
+   "fe_key": "f88fc7f4720907bc",
+   "load_case": "latched_rear_knob",
+   "case_group": "latched",
+   "load": "Ts 1000 N reference along the rear-stop cable direction of knob (b) (0.9213, 0.3889), cord bearing on the groove; M6 head as a rigid bonded seat, underside on the ear (preloaded joint)",
+   "source": "FE-KNOB (docs/fe/knob/fe_knob.py), knob_rear",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 1000.0,
+    "ref_source": "FE reference load 1000 N; Ts_N from the twin timeline",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic: scales with Ts"
+   },
+   "not_converged": [
+    {
+     "where": "knob top face at the rim of the rigid M6 head seat (r 6.3-6.7, z 22)",
+     "at_B": [
+      -193.694,
+      23.952,
+      22.0
+     ],
+     "radius_mm": 0.8,
+     "values_MPa": [
+      {
+       "vm": 45.357608597409005,
+       "at": [
+        -194.31806114041268,
+        24.895666853848127,
+        22.0
+       ],
+       "nodes": 70251
+      },
+      {
+       "vm": 51.72759074541712,
+       "at": [
+        -194.5989987244815,
+        25.875755130817385,
+        22.0
+       ],
+       "nodes": 71885
+      },
+      {
+       "vm": 51.3956365011071,
+       "at": [
+        -193.6941143174953,
+        23.951864789083995,
+        22.0
+       ],
+       "nodes": 85325
+      }
+     ],
+     "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress; brace two-density -7.1 % (not converged)"
+    }
+   ]
+  },
+  {
+   "part": "CableKnob#1",
+   "body": 0,
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+   "mirror_parts": [
+    "CableKnob#2"
+   ],
+   "display_mesh": false,
+   "fe_key": "f2fd101c953c0287",
+   "load_case": "shot_peak_brace_knob",
+   "case_group": "shot_peak",
+   "load": "Ts 1000 N reference along the brace cable direction of knob (b) (0.7533, 0.6577), cord bearing on the groove; M6 head as a rigid bonded seat, underside on the ear (preloaded joint)",
+   "source": "FE-KNOB (docs/fe/knob/fe_knob.py), knob_brace_fine",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 1000.0,
+    "ref_source": "FE reference load 1000 N; Ts_N from the twin timeline",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic: scales with Ts; dry fire above u 1 is past yield (valid_u_max)"
+   },
+   "not_converged": [
+    {
+     "where": "knob top face at the rim of the rigid M6 head seat (r 6.3-6.7, z 22)",
+     "at_B": [
+      -193.293,
+      23.411,
+      22.0
+     ],
+     "radius_mm": 0.8,
+     "values_MPa": [
+      {
+       "vm": 46.45438284150377,
+       "at": [
+        -193.74414132213198,
+        23.888160035182565,
+        22.0
+       ],
+       "nodes": 70268
+      },
+      {
+       "vm": 50.158379549622126,
+       "at": [
+        -192.95608383922885,
+        23.014082258735606,
+        22.0
+       ],
+       "nodes": 71774
+      },
+      {
+       "vm": 46.82736441824058,
+       "at": [
+        -193.29302518460858,
+        23.41140297321651,
+        22.0
+       ],
+       "nodes": 85160
+      }
+     ],
+     "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress; brace two-density -7.1 % (not converged)"
+    }
+   ]
+  },
+  {
+   "part": "CableKnob#1",
+   "body": 0,
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+   "mirror_parts": [
+    "CableKnob#2"
+   ],
+   "display_mesh": false,
+   "fe_key": "f2fd101c953c0287",
+   "load_case": "dry_fire_brace_knob",
+   "case_group": "dry_fire",
+   "load": "Ts 1000 N reference along the brace cable direction of knob (b) (0.7533, 0.6577), cord bearing on the groove; M6 head as a rigid bonded seat, underside on the ear (preloaded joint)",
+   "source": "FE-KNOB (docs/fe/knob/fe_knob.py), knob_brace_fine",
+   "scaling": {
+    "mode": "linear",
+    "channel": "Ts_N",
+    "ref_load_N": 1000.0,
+    "ref_source": "FE reference load 1000 N; Ts_N from the twin timeline",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic: scales with Ts; dry fire above u 1 is past yield (valid_u_max)"
+   },
+   "not_converged": [
+    {
+     "where": "knob top face at the rim of the rigid M6 head seat (r 6.3-6.7, z 22)",
+     "at_B": [
+      -193.293,
+      23.411,
+      22.0
+     ],
+     "radius_mm": 0.8,
+     "values_MPa": [
+      {
+       "vm": 46.45438284150377,
+       "at": [
+        -193.74414132213198,
+        23.888160035182565,
+        22.0
+       ],
+       "nodes": 70268
+      },
+      {
+       "vm": 50.158379549622126,
+       "at": [
+        -192.95608383922885,
+        23.014082258735606,
+        22.0
+       ],
+       "nodes": 71774
+      },
+      {
+       "vm": 46.82736441824058,
+       "at": [
+        -193.29302518460858,
+        23.41140297321651,
+        22.0
+       ],
+       "nodes": 85160
+      }
+     ],
+     "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress; brace two-density -7.1 % (not converged)"
+    }
+   ]
+  },
+  {
+   "part": "EccentricBush#1",
+   "body": 0,
+   "fe_key": "3ff12e6ebd6de54e",
+   "load_case": "trigger_overtravel_45N_bush",
+   "case_group": "shot_peak",
+   "mirror_parts": [
+    "EccentricBush#2"
+   ],
+   "display_mesh": false,
+   "load": "safety-stop bolt on the bore at the 45 N trigger-pull cap: 200 N on the bolt, 100 N per bush (TRIG-HW s2), cosine bearing along z; outer surface held radially in the OutPlateV2 hole",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-KNOB (docs/fe/knob/fe_knob.py), bush_pull45",
+   "scaling": {
+    "mode": "none",
+    "note": "the bolt load has no twin channel (trigger pull force): baked at the 45 N pull cap; the 150 N yank is 3.335 x (handoff)"
+   },
+   "not_converged": [
+    {
+     "where": "bush bore edge (two-density change 26.4 %)",
+     "at_B": [
+      -221.626,
+      11.7,
+      5.1
+     ],
+     "radius_mm": 0.8,
+     "values_MPa": [
+      {
+       "vm": 8.862410558229483,
+       "at": [
+        -221.67269897460938,
+        11.799999833106995,
+        5.109391212463379
+       ],
+       "nodes": 72388
+      },
+      {
+       "vm": 12.4352461780859,
+       "at": [
+        -221.6289427658487,
+        11.75537419392186,
+        5.165448864974441
+       ],
+       "nodes": 73700
+      },
+      {
+       "vm": 16.8903912781972,
+       "at": [
+        -221.625557929433,
+        11.699999809265137,
+        5.100382915816347
+       ],
+       "nodes": 77329
+      }
+     ],
+     "note": "sharp edge at a fixed (rigid) seat boundary or a CAD corner: grows with refinement, not a finite stress"
+    }
+   ]
+  },
+  {
+   "part": "ExtLimbClamp#1",
+   "body": 0,
+   "fe_key": "efa49ee3e458bac5",
+   "load_case": "shot_peak_154gr_E40_extclamp",
+   "case_group": "shot_peak",
+   "display_mesh": false,
+   "mirror_parts": [
+    "MirrorExtLimbClamp#1",
+    {
+     "part": "ExtLimbClamp#2",
+     "mirror_y": false,
+     "mirror_z": 23.317206
+    },
+    {
+     "part": "MirrorExtLimbClamp#2",
+     "mirror_y": true,
+     "mirror_z": 23.317206
+    }
+   ],
+   "load": "6X25 axle pin pressed into the half bore with 1844.5 N (FE-BOW 3-body assembly 7d844d7b306c3121 at clamp_N 1985 N, 154 gr E40 (c)), cosine bearing; held at the two M3 countersunk screw seats",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-KNOB (docs/fe/knob/fe_knob.py), extclamp_shot",
+   "scaling": {
+    "mode": "linear",
+    "channel": "clamp_N",
+    "ref_load_N": 1985.0,
+    "ref_source": "FE-BOW clamp_N 1985 N (154 gr E40 (c) brace)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "linear elastic: bore force / clamp_N = 0.929 from FE-BOW's contact assembly (assumed constant)"
+   },
+   "not_converged": []
+  }
+ ]
+}

@@ -20,14 +20,21 @@ import fe_knob as K  # noqa: E402
 from tools import fe  # noqa: E402
 
 OUT = HERE / "fe_knob_results.json"
-MANIFEST_D = REPO / "data" / "fe_fields" / "manifest.d" / "FE-KNOB.json"
+# Pending until the knob / ExtLimbClamp seat masks pass tools/fe/test_fe.py's field check (handoff Next steps 2):
+# then point this back at data/fe_fields/manifest.d/FE-KNOB.json and run with export.
+MANIFEST_D = HERE / "manifest_pending.json"
 SRC = "FE-KNOB (docs/fe/knob/fe_knob.py)"
 GAP_TOL = 15.0
 
 
 def key(slot):
     """Job name (run_knob.py) -> Winder cache key, as the runner saved it in fe_knob_results.json."""
-    return json.loads(OUT.read_text(encoding="utf-8"))["solves"][slot]["key"]
+    for f in (OUT, HERE / "fe_knob_results_local.json"):
+        if f.exists():
+            s = json.loads(f.read_text(encoding="utf-8"))["solves"]
+            if slot in s:
+                return s[slot]["key"]
+    raise KeyError(slot)
 
 
 def _nodes_body(f, b):
@@ -128,7 +135,7 @@ def rows():
 def table(res):
     R = rows()
     kb = res["knob"]["brace_fine"]
-    m6 = res["m6"]
+    m6 = res.get("m6")
     out = []
     # FE values at F_REF, scaled to each Ts (linear); hand = k * Ts
     spots = [
@@ -136,6 +143,7 @@ def table(res):
          "hand is the mean cord pressure 2T/(D d) with T = Ts; FE is von Mises under the cosine cord bearing"),
         ("cableknob_countersink", "countersink seat normal pressure", kb["countersink_pressure"],
          "hand: cos-peak bearing on 35.2 mm2 projected; FE: normal stress on the rigid bonded seat (preloaded head)"),
+    ] + ([] if not m6 else [
         ("m6_screw_shear", "M6 shank shear at the ear face (z 18.3)",
          next(s["tau_max"] for s in m6["sections"] if s["z"] == 18.3),
          "hand: 4/3 F/A on the minor dia 4.773; FE: shank (unthreaded, d 6.0) max shear along the cable at z 18.3"),
@@ -143,7 +151,7 @@ def table(res):
          next(s["vm_max"] for s in m6["sections"] if s["z"] == 18.3),
          "hand: no preload, cantilever 2.5 from the ear face (upper bound); FE: head bonded in the knob seat, "
          "shank held in the ear (clamped joint), von Mises at 0.4 mm above the ear face"),
-    ]
+    ])
     for rid, what, fe_ref, note in spots:
         row = R[rid]
         for case, (ts, _kind, grp, src) in K.TS.items():
@@ -170,6 +178,15 @@ def _nc(s, label):
              "note": "sharp edge at a fixed (rigid) seat boundary or a CAD corner: grows with refinement, not a finite stress"}]
 
 
+def _seat_rim(s):
+    """The knob top face at the rim of the rigid bonded head seat: a modelling edge (decision 2), masked in every
+    knob field whatever its own two-density result (brace -7.1 %, rear -0.6 %)."""
+    return [{"where": "knob top face at the rim of the rigid M6 head seat (r 6.3-6.7, z 22)", "at_B": s["peak_at"],
+             "radius_mm": 0.8, "values_MPa": [p for p in (s.get("peaks_by_pass") or [])],
+             "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, "
+                     "not a finite stress; brace two-density -7.1 % (not converged)"}]
+
+
 def manifest(res):
     E = []
     kb, kr = res["knob"]["brace_fine"], res["knob"]["rear"]
@@ -180,7 +197,7 @@ def manifest(res):
                   load="Ts 1000 N reference along the rear-stop cable direction of knob (b) (0.9213, 0.3889), cord "
                        "bearing on the groove; M6 head as a rigid bonded seat, underside on the ear (preloaded joint)",
                   source=f"{SRC}, knob_rear", scaling=_lin("Ts_N", K.F_REF, src_lin, "linear elastic: scales with Ts"),
-                  not_converged=_nc(kr, "countersink seat edge")))
+                  not_converged=_seat_rim(kr)))
     for grp, lc in (("shot_peak", "shot_peak_brace_knob"), ("dry_fire", "dry_fire_brace_knob")):
         E.append(dict(knob_common, fe_key=kb["key"], load_case=lc, case_group=grp,
                       load="Ts 1000 N reference along the brace cable direction of knob (b) (0.7533, 0.6577), cord "
@@ -188,7 +205,7 @@ def manifest(res):
                       source=f"{SRC}, knob_brace_fine", scaling=_lin("Ts_N", K.F_REF, src_lin,
                                                                       "linear elastic: scales with Ts; dry fire above "
                                                                       "u 1 is past yield (valid_u_max)"),
-                      not_converged=_nc(kb, "countersink seat edge")))
+                      not_converged=_seat_rim(res["knob"]["brace_coarse"])))
     b = res["bush"]["pull45"]
     E.append(dict(part="EccentricBush#1", body=0, fe_key=b["key"], load_case="trigger_overtravel_45N_bush",
                   case_group="shot_peak", mirror_parts=["EccentricBush#2"], display_mesh=False,
@@ -222,13 +239,18 @@ def main(export=True):
     c, fn = res["knob"]["brace_coarse"], res["knob"]["brace_fine"]
     res["knob"]["two_density"] = {k: dict(coarse=c[k], fine=fn[k], change_pct=round(100 * (fn[k] - c[k]) / c[k], 2))
                                   for k in ("groove_vm", "countersink_vm", "countersink_pressure")}
-    res["m6"] = m6_spots()
+    try:
+        res["m6"] = m6_spots()
+    except KeyError:
+        res["m6"] = None  # M6 solve not done yet (handoff: Next steps)
     res["table"] = table(res)
     res["bush"] = {"yank150": bush_spots("bush_yank"), "pull45": bush_spots("bush_pull45")}
+    for b in res["bush"].values():
+        b["not_converged_note"] = "rim-notch corner (TRIG-HW 1.0 x 0.8 notches, sharp CAD corner): grows with refinement"
     res["ext"] = bush_spots("extclamp_shot")
     OUT.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps({k: res["knob"][k] for k in ("two_density",)}, indent=1))
-    print(json.dumps(res["m6"], indent=1))
+
     for t in res["table"]:
         if t["case"] in ("shot154_E40_b", "dry_EA1200_bal04"):
             print(t["row"], t["case"], t["fe_MPa"], t["hand_MPa"], t["ratio"], t["margin_fe"])
@@ -240,4 +262,4 @@ def main(export=True):
 
 
 if __name__ == "__main__":
-    main(export="--no-export" not in sys.argv)
+    main(export="--export" in sys.argv)

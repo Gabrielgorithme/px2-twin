@@ -63,6 +63,26 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-09T05:08:12"
+  },
+  "knob_rear_h0p35_s0p2": {
+   "slot": "knob_rear_h0p35_s0p2",
+   "key": "f88fc7f4720907bc",
+   "name": "knob_rear_h0p35_s0p2",
+   "where": "winder",
+   "peak_vm": 51.3956365011071,
+   "peak_at": [
+    -193.6941143174953,
+    23.951864789083995,
+    22.0
+   ],
+   "u": 0.18621607427937353,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": -0.6458802087271911,
+   "equilibrium_error_pct": 0.014564760550497628,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T05:29:25"
   }
  }
 }
