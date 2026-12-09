@@ -40,3 +40,16 @@ own branch. Don't duplicate that work.
   `sample_step_ratio` stated.
 - The cause is named with the evidence. TWIN-COCK's checks still pass.
 - `docs/handoffs/FIX-FETEX.md` with `## Decisions`.
+
+## Addendum 2026-12-10 00:05 (coordinator): a second cause, from FE-EXPORT
+Your first fix (the vectorised cushion poses) addresses the TWIN-COCK timeline cost. Since then FE-EXPORT merged
+(19:42), and PERF-5 found a **second, deterministic** failure in the same browser self-test on main:
+- `moving.hot_spot_ok` is false: a hot-spot diff of **1.066 mm against the 0.95 mm limit**, reproduced exactly twice.
+- It comes from FE-EXPORT's 18:36 re-export of the moving field: final-CAD MidPlateV2, `moving_midplate_v3`
+  (`docs/handoffs/FE-EXPORT.md`).
+- Also find this one's cause by number and fix it in code or data: the mapping, the hot-spot sampling, or the
+  exported field's vertex set. **Never move the 0.95 mm limit.** If the limit itself was set for the old field and
+  is now physically wrong, stop with `needs_human` and give the numbers.
+- PERF-5 and VIEW-MESH are held until this task merges, because they also run `test_fe_tex.py`. Your task is the
+  top priority of the run.
+- Acceptance is unchanged: `test_fe_tex.py` passes in full, alone, with `pass: true`.
