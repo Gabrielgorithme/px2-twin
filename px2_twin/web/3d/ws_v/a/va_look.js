@@ -5,7 +5,10 @@
 //   - Colour: Effort / Materials. Materials switches the effort colours off and shows the realistic look, whose
 //     materials come from the CAD (looks.js REAL_MATERIALS: 6061 / 7075 aluminium, alloy steel, iglidur W300, black
 //     PLA, limbs black). It is the same switch as the Inspect drawer's "Effort colours" overlay, kept in step.
-// Both choices are remembered in localStorage ("px2.va.theme", "px2.va.colour"). ?theme=dark|light and
+//   - VIEW-BLACK (Gabriel 12-08, OLED): Black is Dark with every background at true black (#000000): page, panels,
+//     3D viewport, 2D figure paper (ws/theme.js PAPER_BLACK). The body carries both va-dark and va-black, so every
+//     dark rule applies and a.css swaps only the surfaces.
+// Both choices are remembered in localStorage ("px2.va.theme", "px2.va.colour"). ?theme=dark|black|light and
 // ?colour=effort|materials override them for one visit (screenshots, links) without being remembered.
 import * as THREE from "three";
 import { setPaintTheme } from "../../ws/theme.js"; // TWIN-EDGE: the 2D figures read this one setting
@@ -21,7 +24,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: not remembered */ } },
 };
 
-export const look = { theme: "light", colour: "effort", outlines: "on", lightBg: null, darkBg: null };
+export const look = { theme: "light", colour: "effort", outlines: "on", lightBg: null, darkBg: null, blackBg: null };
 
 function gradientTex(top, bottom) {
   const c = document.createElement("canvas");
@@ -49,10 +52,13 @@ function mark(key, v) {
 }
 
 export function setTheme(t, remember = false) {
-  look.theme = t === "dark" ? "dark" : "light";
-  body.classList.toggle("va-dark", look.theme === "dark");
-  document.documentElement.style.colorScheme = look.theme;
-  setPaintTheme(look.theme === "dark"); // TWIN-EDGE: sections, plots and their legends redraw in the same theme
+  look.theme = t === "dark" ? "dark" : t === "black" ? "black" : "light";
+  const dark = look.theme !== "light";
+  body.classList.toggle("va-dark", dark);
+  body.classList.toggle("va-black", look.theme === "black");
+  document.documentElement.classList.toggle("va-black", look.theme === "black"); // the page behind the body
+  document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  setPaintTheme(look.theme === "black" ? "black" : dark); // TWIN-EDGE: sections, plots and their legends redraw in the same theme
   mark("theme", look.theme);
   if (remember) store.set(KEY_THEME, look.theme);
   const V = window.PX2V;
@@ -60,7 +66,8 @@ export function setTheme(t, remember = false) {
   if (L) {
     if (!look.lightBg) look.lightBg = L.bg || null; // the workstation's light ramp (ws/workstation.js lightViewport)
     if (!look.darkBg) { const d = gradientTex("#2a2f36", "#121519"); look.darkBg = { realistic: d, engineering: d }; }
-    L.bg = look.theme === "dark" ? look.darkBg : look.lightBg;
+    if (!look.blackBg) { const k = gradientTex("#000000", "#000000"); look.blackBg = { realistic: k, engineering: k }; } // VIEW-BLACK
+    L.bg = look.theme === "black" ? look.blackBg : look.theme === "dark" ? look.darkBg : look.lightBg;
     V.setLook?.(V.S.look);
     V.requestDraw?.();
   }
@@ -111,7 +118,8 @@ export function initLookUi() {
   const pop = document.getElementById("va-more");
   const first = pop?.querySelector(".va-pg");
   const rows = [
-    seg("Theme", "theme", [["light", "Light", "light theme"], ["dark", "Dark", "dark theme (remembered)"]], look.theme, setTheme),
+    seg("Theme", "theme", [["light", "Light", "light theme"], ["dark", "Dark", "dark theme (remembered)"],
+      ["black", "Black", "true black background, for OLED screens (remembered)"]], look.theme, setTheme),
     seg("Colour", "colour", [["effort", "Effort", "parts coloured by load / allowable (stress / allowable)"],
       ["fe", "FE stress", "per-vertex 3D FE stress / allowable (CalculiX); parts without a field keep effort colour"],
       ["materials", "Materials", "effort colours off: the real CAD materials (limbs black), for a render"]], look.colour, setColour),

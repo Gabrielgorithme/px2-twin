@@ -11,6 +11,7 @@ import { renderEnergy, renderMatrix } from "./panels.js";
 import { Record } from "./record.js";
 import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND } from "../effort.js";
 import { stringRun } from "../animate.js";
+import { decorateLegend } from "../fe_accuracy.js"; // VIEW-BLACK
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
@@ -212,6 +213,7 @@ function renderContour(i) {
   if (feOn) {
     if (legacy) {
       el.innerHTML = fe.contourHtml(i, W.P);
+      decorateLegend(el, fe, fe.activeEntry(i, W.P)); // VIEW-BLACK: "≈" after the title of an approximate field
       W._contourRefs = null;
       W.lastContourStructSig = null;
       return;
@@ -222,6 +224,7 @@ function renderContour(i) {
     if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "fe") {
       W.lastContourStructSig = structSig;
       el.innerHTML = fe.contourHtml(i, W.P);
+      decorateLegend(el, fe, fe.activeEntry(i, W.P)); // VIEW-BLACK: "≈" after the title of an approximate field
       const cmax = el.querySelector(".fe-cmax");
       const br = cmax?.querySelector("br");
       W._contourRefs = {
