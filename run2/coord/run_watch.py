@@ -15,6 +15,7 @@ It polls every 30 s. At start it prints one STATE line, then only changes:
   MEMORY_LOW             free RAM or free commit below 0.5 GB, two readings in a row
   DASHBOARD_DOWN / _UP   http://127.0.0.1:8765 did not answer twice in a row
   IDLE_WORKER            fewer tasks running than workers and nothing ready, two readings in a row
+  FULL_BG <text>         the background full suite on main: a green cycle, red files, load-sensitive files, a problem
   MILESTONE              every task named in --milestone is done (Run 3: the part FE tasks; push to Gabriel)
 Read-only: it changes nothing.
 """
@@ -83,8 +84,25 @@ def main() -> None:
     lp0 = f"{STATE}/winder_runner.log"
     log_size = os.path.getsize(lp0) if os.path.exists(lp0) else 0
     fe_announced = not MILESTONE or all(prev.get(t) == "done" for t in MILESTONE)
+    runlog = f"{STATE}/run3.log"
+    runlog_pos = os.path.getsize(runlog) if os.path.exists(runlog) else 0
     while True:
         try:
+            # FULL_BG: the background full suite's outcomes (run2.py, 12-09). run3.log mixes UTF-16 (the run's own
+            # redirect) and UTF-8 (start_run.ps1), so NUL bytes are dropped and the rest read as UTF-8.
+            if os.path.exists(runlog):
+                size = os.path.getsize(runlog)
+                if size < runlog_pos:
+                    runlog_pos = 0
+                if size > runlog_pos:
+                    with open(runlog, "rb") as f:
+                        f.seek(runlog_pos)
+                        chunk = f.read(size - runlog_pos)
+                    runlog_pos = size
+                    for line in chunk.replace(b"\x00", b"").decode("utf-8", "ignore").splitlines():
+                        if "background full suite:" in line and any(w in line for w in (
+                                "green", "red:", "left out", "cannot make", "do not collect", "load-sensitive")):
+                            say("FULL_BG " + line.split("background full suite:", 1)[1].strip()[:220])
             st = (load(f"{STATE}/state.json") or {}).get("tasks")
             if st:
                 for k, v in st.items():
