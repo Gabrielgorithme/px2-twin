@@ -174,8 +174,12 @@ def front_holder_case(lc: dict, cushion_N: float, h: float = 0.8) -> dict:
         allowable=ALLOW_6061,
         # the two 3 mm arms that carry the cushions are cantilevers from the slot: lock their roots (z 30.05 / 16.75)
         # along the whole width (the automatic ball did not refine there on the first run)
-        refine=[{"at": B(s_, 11.0, z_), "r": 2.2, "h": 0.3} for z_ in (30.3, 16.5) for s_ in (4.4, 7.4, 10.4, 13.4,
-                                                                                            16.4, 19.4)],
+        # session 2: the arm roots at h 0.45 (h 0.3 everywhere passed the 2.8 GB meshing limit with the new balls)
+        refine=[{"at": B(s_, 11.0, z_), "r": 2.2, "h": 0.45} for z_ in (30.3, 16.5) for s_ in (4.4, 7.4, 10.4, 13.4,
+                                                                                             16.4, 19.4)]
+        # session 2: with the seat-step corners masked, the peak is on the outer face (n 12.5) at the arm level,
+        # between the two M4 heads (s ~11); pass A had found it elsewhere, so it was never refined: lock it, both arms
+        + [{"at": B(s_, 12.5, z_), "r": 2.0, "h": 0.3} for z_ in (30.1, 16.7) for s_ in (9.1, 11.1, 13.1)],
         h_peak=0.15,
         not_converged=front_not_converged(),
     )
@@ -370,6 +374,21 @@ def riser_case(lc: dict, h: float = 1.5) -> dict:
         high_order_optimize=0,
         allowable=ALLOW_6061,
     )
+
+
+RISER_REAR_CORNERS = ([-342.2, 56.75, 28.34], [-342.2, 56.75, 18.46])
+
+
+def riser_rear_corner_case(lc: dict) -> dict:
+    """Session 2: the latched riser model read 369 MPa at the riser's rear end (s -58, n -1.0, the ends of the
+    R~1.8 slot face z 18.3..28.5 next to the rear holder's butt lip), outside the pocket peak window. Same model, the
+    peak read there with the two corners locked at h 0.3: does it converge or grow (a sharp corner)?"""
+    c = riser_case(lc)
+    c["name"] = f"riser_RiserLeftAsmRear_{lc['name']}"
+    c["refine"] = list(c["refine"]) + [{"at": p, "r": 2.0, "h": 0.3} for p in RISER_REAR_CORNERS]
+    c["peak_in"] = [{"ball": [*p, 2.5]} for p in RISER_REAR_CORNERS]
+    c["h_peak"] = 0.15
+    return c
 
 
 RISER_RUNS = ("latched_E40", "shot_154gr_E40", "dry_fire_EA300_E40")

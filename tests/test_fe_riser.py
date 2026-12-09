@@ -40,7 +40,8 @@ def test_loads_are_the_sims_values():
 def test_step_parts_match_the_twin_nodes():
     g = _j(REPO / "docs" / "fe" / "inputs" / "riser" / "geometry_check.json")["parts"]
     need = {"RiserLeft#1", "RiserRight#1", "RiserClamp#1", "RearLimbHolder#1", "RearLimbHolder#2",
-            "FrontLimbHolder#1", "TopCylLimbRetainer#1", "BottomCylLimbRetainer#1", "TopCylLimbRetainer#2"}
+            "FrontLimbHolder#1", "FrontLimbHolder#2", "TopCylLimbRetainer#1", "BottomCylLimbRetainer#1",
+            "TopCylLimbRetainer#2", "TopCylLimbRetainer#3", "BottomCylLimbRetainer#2"}
     assert need <= set(g)
     for part, c in g.items():
         p = REPO / c["file"]
@@ -50,6 +51,10 @@ def test_step_parts_match_the_twin_nodes():
         assert c["box_err_mm"] < 0.1, part  # node box of the meshed STEP vs the twin GLB box
         if c["twin_closed"]:
             assert max(abs(a - b) for a, b in zip(c["centroid_step"], c["centroid_twin"])) < 0.05, part
+    a = _j(REPO / "docs" / "fe" / "inputs" / "riser" / "geometry_check.json")["assembly_left"]
+    p = REPO / "docs" / "fe" / "inputs" / "riser" / a["file"]
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == a["sha256"]
+    assert a["n_volumes"] == 1 and abs(a["volume_diff_pct"]) < 0.05  # fused, no overlap lost or added
 
 
 def _cases() -> dict:
@@ -63,27 +68,53 @@ def test_every_solve_in_equilibrium_and_quoted_peaks_converged():
         assert c["eq_err_pct"] is not None and abs(c["eq_err_pct"]) < 1.0, name
         assert c["reaction_audit"]["equilibrium_ok"], name
         assert 0.0 < c["u"] < 1.0, name
-    # a quoted (registered) peak passes the two-density check; the one unconverged solve is not registered
-    reg = {e["fe_key"] for e in _j(MANIFEST_D)["entries"]} if MANIFEST_D.is_file() else set()
+    # every solve's peak passes the two-density check (the session-1 front-holder solve, whose peak sat on the sharp
+    # seat-step corner, was re-run with those corners in not_converged)
     for name, c in cases.items():
-        if c["fe_key"] in reg or "Ret" in name or "RearHolder" in name:
-            assert c["converged"] is True and abs(c["change_pct"]) <= 5.0, name
-        else:
-            assert name == "riser_FrontHolder1_latched_E40" and c["fe_key"] not in reg, name
+        assert c["converged"] is True and abs(c["change_pct"]) <= 5.0, name
+    reg = {e["fe_key"] for e in _j(MANIFEST_D)["entries"]} if MANIFEST_D.is_file() else set()
+    assert reg <= {c["fe_key"] for c in cases.values()}
 
 
 def test_retainer_sharp_corners_listed_not_quoted():
     import sys
     sys.path.insert(0, str(REPO))
-    from docs.fe.riser.run_fe_riser import RET, ret_not_converged
+    from docs.fe.riser.run_fe_riser import RET, front_not_converged, ret_not_converged
+    from docs.fe.riser.register_fields import _nc_side
     for part in RET:
         nc = ret_not_converged(part)
         assert len(nc) == 3 and all(r["radius_mm"] > 0 for r in nc)
     for name, c in _cases().items():
+        at = np.array(c["peak_at"])
+        left = c.get("mirror_of") or c["part"]
         if "Ret" in name:  # the quoted peak sits on the root blend, away from the relief-cut corners
-            at = np.array(c["peak_at"])
-            for r in ret_not_converged(c["part"], c["load"]):
-                assert np.linalg.norm(at - np.array(r["at_B"])) > r["radius_mm"], (name, r["where"])
+            nc = _nc_side(ret_not_converged(left, c["load"]), c["part"])
+        elif "FrontHolder" in name:  # away from the sharp seat-step corners
+            nc = _nc_side(front_not_converged(), c["part"])
+        else:
+            continue
+        for r in nc:
+            assert np.linalg.norm(at - np.array(r["at_B"])) > r["radius_mm"], (name, r["where"])
+
+
+def test_right_side_parts_are_the_shifted_mirror():
+    """Right-side solves: each sits on its own STEP solid, mirrored about y with the 0.10 mm offset, and its peak and
+    displacement match the left part's (the same geometry and load, mirrored) within the two-density tolerance."""
+    cases = _cases()
+    by = {(c["part"], c["state"]): c for c in cases.values()}
+    n = 0
+    for c in cases.values():
+        if not c.get("mirror_of"):
+            continue
+        lf = by.get((c["mirror_of"], c["state"]))
+        if lf is None:
+            continue
+        n += 1
+        assert abs(c["peak_vm"] - lf["peak_vm"]) / lf["peak_vm"] < 0.05, c["part"]
+        assert abs(c["u"] - lf["u"]) / lf["u"] < 0.05, c["part"]
+        pa, pl = np.array(c["peak_at"]), np.array(lf["peak_at"])
+        assert np.linalg.norm(pa - [pl[0], -pl[1] - 0.10, pl[2]]) < 3.0, c["part"]
+    assert n >= 4
 
 
 def test_manifest_and_exported_fields_v11():
