@@ -207,6 +207,78 @@ def test_backend_moving_scale_rules_and_brute_force_peak(tmp_path):
     }
 
 
+def test_moving_eval_memo_repeats_and_never_stale(tmp_path):
+    """Cross-request memo of moving-load evaluations: a repeat answers identically, a mutated answer does not
+    leak into the cache, and a coarse file rewritten in place (same name, new mtime) is re-read, not served stale."""
+    import os
+
+    ratio = 8
+    pa, pb, pc = _make_synthetic_family(n_verts=64, ratio=ratio)
+    S_all, starts = MV.concat_paths([pa, pb, pc], ratio)
+    path_ranges = [(st, P.shape[2]) for st, P in zip(starts, (pa, pb, pc))]
+    allow = 455.0
+    eps = 0.005 * allow / (1.5 * 300.0)
+    enc = MV.encode_two_level(S_all, ratio, eps=eps, path_ranges=path_ranges, w_chunk=16, vm_check=True)
+    pdir = tmp_path / "MemoPlate"
+    _, mv_files = MV.pack_content(enc, pdir)
+    meta = {
+        "format": "px2.fe_field",
+        "version": "1.1",
+        "part": "MemoPlate#1",
+        "n_vertices": 64,
+        "allowable_MPa": allow,
+        "scales_linearly": True,
+        "governing_peak": {"twin_u": 0.25},
+        "scaling": {
+            "mode": "moving",
+            "valid_u_max": 1.0,
+            "ref_load_N": 100.0,
+            "axis": {**enc["meta"], "n_lite": 16, "n_rows_lite": MV.count_rows_prefix(enc, 16)},
+            "files": mv_files,
+            "loads": [
+                {
+                    "id": "front_pos",
+                    "force": {"scalar": "carriage_N1_N", "sign": "positive"},
+                    "position": {"coord": "rear_pin_x_B", "offset_mm": 20.0},
+                    "path": {"station0": starts[0], "n": pa.shape[2], "p0_mm": 2.0, "step_mm": 1.0},
+                },
+            ],
+        },
+    }
+    (pdir / "memo_case.json").write_text(json.dumps(meta), encoding="utf-8", newline="\n")
+
+    def sample(xR: float, n1: float):
+        return {"coord_name": "latch_frame", "coord_value": 0.0, "scalars": {"carriage_N1_N": {"value": n1}},
+                "poses": {"carriage": {"origin_B": [xR, 6.0, 0.0]}}}
+
+    payload = {"samples": [sample(-18.0 + 2.0 * k, 40.0 + 10.0 * k) for k in range(10)]}
+    fid = "MemoPlate/memo_case"
+
+    def peaks() -> list[float]:
+        res = F.compute_fe_scales(payload, include_samples=True, base_dir=tmp_path)
+        return [e["u_peak_live"] for e in res["fields"][fid]["samples"]]
+
+    F._MV_EVAL_CACHE.clear()
+    first = F.compute_fe_scales(payload, include_samples=True, base_dir=tmp_path)
+    p1 = [e["u_peak_live"] for e in first["fields"][fid]["samples"]]
+    assert len(F._MV_EVAL_CACHE) == 1 and max(p1) > 0.0
+    first["fields"][fid]["samples"][3]["u_peak_live"] = -9.0  # mutate the answer: the cache must not see it
+    assert peaks() == p1
+    assert len(F._MV_EVAL_CACHE) == 1
+
+    # Rewrite the coarse file in place at 2x (same name, same size), force a new mtime: answers must follow.
+    cp = pdir / mv_files["coarse"]
+    st = cp.stat()
+    raw = np.fromfile(cp, dtype=np.float16)
+    (raw.astype(np.float32) * 2.0).astype(np.float16).tofile(cp)
+    os.utime(cp, ns=(st.st_atime_ns, st.st_mtime_ns + 10_000_000))
+    p2 = peaks()
+    assert len(F._MV_EVAL_CACHE) == 2
+    assert p2 != p1
+    F._MV_EVAL_CACHE.clear()
+    assert peaks() == p2  # equal to a computation with the memo empty: nothing stale
+
+
 def test_real_midplate_moving_export_shared_urls_and_check_file(tmp_path):
     client = TestClient(app)
     cat = client.get("/api/fe_fields").json()

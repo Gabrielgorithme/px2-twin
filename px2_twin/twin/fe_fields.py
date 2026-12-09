@@ -12,7 +12,9 @@ import gzip
 import hashlib
 import json
 import math
+import threading
 import time
+from collections import OrderedDict
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -576,6 +578,31 @@ def _peak_loads_for_field(
     return best_loads
 
 
+# Moving-load sample evaluations kept across requests (FE-MOVE): the live peaks are a pure function of the
+# field files (path, size, mtime), the field's scaling block and the per-sample pins, all in the key. The viewer asks
+# the same timeline more than once (shot answer, /api/fe_fields/scale fallback), and the peaks are about 70 % of
+# that request's time; a 16-entry LRU (each entry: one list of per-sample dicts) answers repeats at once.
+_MV_EVAL_CACHE: "OrderedDict[tuple, list[dict[str, Any]]]" = OrderedDict()
+_MV_EVAL_CACHE_MAX = 16
+_MV_EVAL_LOCK = threading.Lock()
+
+
+def _mv_cache_get(key: tuple) -> list[dict[str, Any]] | None:
+    with _MV_EVAL_LOCK:
+        hit = _MV_EVAL_CACHE.get(key)
+        if hit is not None:
+            _MV_EVAL_CACHE.move_to_end(key)
+        return hit
+
+
+def _mv_cache_put(key: tuple, value: list[dict[str, Any]]) -> None:
+    with _MV_EVAL_LOCK:
+        _MV_EVAL_CACHE[key] = value
+        _MV_EVAL_CACHE.move_to_end(key)
+        while len(_MV_EVAL_CACHE) > _MV_EVAL_CACHE_MAX:
+            _MV_EVAL_CACHE.popitem(last=False)
+
+
 def compute_fe_scales(
     payload: dict[str, Any],
     sample_index: int | None = None,
@@ -592,7 +619,6 @@ def compute_fe_scales(
     per_point = [point_loads(pr) for pr in (payload.get("point_results") or [])]
 
     out_fields: dict[str, Any] = {}
-    mv_memo: dict[tuple, list[dict[str, Any]]] = {}
     for summary in cat["fields"]:
         part_dir = base / summary["part_dir"]
         jp = part_dir / f"{summary['case_id']}.json"
@@ -608,18 +634,18 @@ def compute_fe_scales(
                 nc_src = meta.get("not_converged") or []
             nc_key = tuple(sorted({int(v) for nc in nc_src for v in (nc.get("vertices") or [])}))
             u_ref_val = float((meta.get("governing_peak") or {}).get("twin_u") or 0.0)
+            pins_list = [_moving_pins_for_sample(scaling, s, sl) for s, sl in zip(samples, per_sample)]
             mv_key = (
-                str(c_path.resolve()),
-                str(f_path.resolve()),
-                str(r_path.resolve()),
+                tuple((str(fp.resolve()), fp.stat().st_size, fp.stat().st_mtime_ns) for fp in (c_path, f_path, r_path)),
                 float(meta["allowable_MPa"]),
                 float(scaling.get("valid_u_max", 1.0)),
                 scaling.get("ref_load_N"),
                 u_ref_val,
                 json.dumps(scaling.get("loads") or [], sort_keys=True),
                 nc_key,
+                tuple(tuple(p) for p in pins_list),
             )
-            cached_eval = mv_memo.get(mv_key)
+            cached_eval = _mv_cache_get(mv_key)
             if cached_eval is not None:
                 samples_eval = [dict(e) for e in cached_eval]
             else:
@@ -627,7 +653,6 @@ def compute_fe_scales(
                 valid_u_max = float(scaling.get("valid_u_max", 1.0))
                 ref = scaling.get("ref_load_N")
                 ref_val = round(float(ref), 3) if isinstance(ref, (int, float)) else None
-                pins_list = [_moving_pins_for_sample(scaling, s, sl) for s, sl in zip(samples, per_sample)]
                 active_idx = [i for i, p in enumerate(pins_list) if p]
                 if active_idx:
                     enc = load_moving_encoded(c_path, f_path, r_path, scaling.get("axis") or {})
@@ -646,7 +671,7 @@ def compute_fe_scales(
                     )
                     for i in range(len(samples))
                 ]
-                mv_memo[mv_key] = samples_eval
+                _mv_cache_put(mv_key, [dict(e) for e in samples_eval])
             live_entries = [e for e in samples_eval if e.get("pins")]
             peak_entry = (
                 max(live_entries, key=lambda e: float(e.get("u_peak_live") or 0.0))
