@@ -7,7 +7,7 @@
    "body": 0,
    "load_case": "L2_latched_600N_mu030_D2",
    "case_group": "latched",
-   "load": "string 600 N (+x) on groove, nose-dowel contact mu=0.30 (N_ns=1043.1 N), Ø3 pivot pin at |y|>=3.5 mm (FE-TRIG sub_nut)",
+   "load": "string 600 N (+x) on groove, nose-dowel contact mu=0.30 (N_ns=1043.1 N), \u00d83 pivot pin at |y|>=3.5 mm (FE-TRIG sub_nut)",
    "allowable_MPa": 1000.0,
    "allowable_name": "D2 >=58 HRC Sy 1000 MPa (TRIG-NUT)",
    "source": "FE-TRIG 3D contact sub-model on unchanged ordered NutV2 STEP (docs/fe/trig/sub_nut.py, nut_600_mu030)",
@@ -49,7 +49,7 @@
    "body": 0,
    "load_case": "L2_latched_600N_mu030_4140",
    "case_group": "latched",
-   "load": "latched 600 N mu=0.30 balanced (N_ns=1012.4 N, T_ns=-64.0 N on nose dowel; N_st=380.3 N on roller axle), Ø3 pivot pin held at |y|>=5.5 mm (FE-TRIG sub_sear)",
+   "load": "latched 600 N mu=0.30 balanced (N_ns=1012.4 N, T_ns=-64.0 N on nose dowel; N_st=380.3 N on roller axle), \u00d83 pivot pin held at |y|>=5.5 mm (FE-TRIG sub_sear)",
    "allowable_MPa": 655.0,
    "allowable_name": "4140 Q&T 28-32 HRC Sy 655 MPa (TRIG-FIX / DESIGN_LOCK)",
    "source": "FE-TRIG 3D 3-plate sear sub-model, fine density h_lock/h_cheek 0.14 mm (docs/fe/trig/sub_sear.py, sear_600_fine)",
@@ -75,7 +75,7 @@
       11.061
      ],
      "radius_mm": 1.3,
-     "reason": "0.01 mm cheek-to-centre gap step around the Ø1.5 lock pin; unrounded internal step singularity (3630-4968 MPa, no trend with mesh), not converged."
+     "reason": "0.01 mm cheek-to-centre gap step around the \u00d81.5 lock pin; unrounded internal step singularity (3630-4968 MPa, no trend with mesh), not converged."
     },
     {
      "region": "-y lock-pin 0.01 mm step corner",
@@ -85,7 +85,7 @@
       11.061
      ],
      "radius_mm": 1.3,
-     "reason": "0.01 mm cheek-to-centre gap step around the Ø1.5 lock pin; unrounded internal step singularity (3630-4968 MPa, no trend with mesh), not converged."
+     "reason": "0.01 mm cheek-to-centre gap step around the \u00d81.5 lock pin; unrounded internal step singularity (3630-4968 MPa, no trend with mesh), not converged."
     },
     {
      "region": "+y fork-slot sharp inner floor corner",
@@ -111,8 +111,8 @@
   },
   {
    "part": "TriggerLeft#1",
-   "display_mesh": false,
-   "display_mesh_note": "FE trigger halves come from the TriggerLeft/Right STEP; the surface differs +1.1 % in area from the px2_2026-12-04 GLB (2754.9 vs 2725.5 mm2), over the 0.5 % display-mesh limit, so the twin uses the v1.1 twin-vertex field.",
+   "display_mesh": true,
+   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final",
    "mirror_parts": [],
    "fe_key": "fee6cff77ef5c0de",
    "body": 0,
@@ -132,14 +132,14 @@
    },
    "not_converged": [
     {
-     "region": "+y Ø1 dowel blind-hole flat bottom corner (backstop bound)",
+     "region": "+y \u00d81 dowel blind-hole flat bottom corner (backstop bound)",
      "at_B": [
       -197.578,
       4.552,
       -0.905
      ],
      "radius_mm": 0.6,
-     "reason": "Flat-bottomed Ø1 blind hole corner (y=+4.70) in dowel-bound study; unrounded internal corner listed under not_converged."
+     "reason": "Flat-bottomed \u00d81 blind hole corner (y=+4.70) in dowel-bound study; unrounded internal corner listed under not_converged."
     },
     {
      "region": "+y pocket K-fillet at the end of the bonded block-seat patch",
@@ -182,14 +182,14 @@
    "mirror_note": "TriggerRight mapped as the y-mirror of body 0 (TriggerLeft): the FE service model is symmetric about y = 0, so its peak sits at y = -0.837 on TriggerRight; body 1's own peak search returns body 0's +y peak.",
    "not_converged": [
     {
-     "region": "+y Ø1 dowel blind-hole flat bottom corner (backstop bound)",
+     "region": "+y \u00d81 dowel blind-hole flat bottom corner (backstop bound)",
      "at_B": [
       -197.578,
       4.552,
       -0.905
      ],
      "radius_mm": 0.6,
-     "reason": "Flat-bottomed Ø1 blind hole corner (y=+4.70) in dowel-bound study; unrounded internal corner listed under not_converged."
+     "reason": "Flat-bottomed \u00d81 blind hole corner (y=+4.70) in dowel-bound study; unrounded internal corner listed under not_converged."
     },
     {
      "region": "+y pocket K-fillet at the end of the bonded block-seat patch",
@@ -205,8 +205,8 @@
   },
   {
    "part": "TriggerReleaseBlock#1",
-   "display_mesh": false,
-   "display_mesh_note": "FE block is the OCC release block of docs/fe/trig/geom.py (add_release_block); the twin uses the v1.1 twin-vertex field, not the FE surface.",
+   "display_mesh": true,
+   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final",
    "mirror_parts": [],
    "fe_key": "42b850cdc6ae98d2",
    "body": 2,

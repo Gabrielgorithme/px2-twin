@@ -668,9 +668,9 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
         fe.mask_not_converged(X_syn, [{"where": "off_part", "at_B": [999.0, 0.0, 0.0], "radius_mm": 1.0}], part="Test#1")
 
     # 2. Full map_to_twin + export_all not_converged masking on the cached MidPlateV2 study (zero 4 mm fallback hacks)
-    if not fe.is_cached("a1c13faeb28921f8"):
+    if not fe.is_cached("d1c49d1a973acd20"):
         pytest.skip("demo MidPlateV2 solve not in fe_cache")
-    r0 = fe.load("a1c13faeb28921f8")
+    r0 = fe.load("d1c49d1a973acd20")
     f0 = r0.fields()
     X_part = np.asarray(twin.part_mesh("SliderBody_MidPlateV2#1", merged=False).vertices, dtype=float)
     p_true = np.asarray(r0["peak_at"], dtype=float)
@@ -738,7 +738,7 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
     entry = {
         "part": "SliderBody_MidPlateV2#1",
         "mirror_parts": ["MirrorSliderBody_MidPlateV2#1"],
-        "fe_key": "a1c13faeb28921f8",
+        "fe_key": "d1c49d1a973acd20",
         "body": 0,
         "load_case": "nc_manifest_case",
         "case_group": "latched",

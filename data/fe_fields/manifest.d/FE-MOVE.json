@@ -5,18 +5,17 @@
    "mirror_parts": [
     "MirrorSliderBody_MidPlateV2#1"
    ],
-   "fe_key": "a1c13faeb28921f8",
+   "fe_key": "d1c49d1a973acd20",
    "body": 0,
    "load_case": "L1_cocking_MID_BR_pick_7075",
    "case_group": "latched",
-   "load": "carriage pins on MidPlateV2 (MID-BR pick point string_x_B -130.14, share 1.0 bound, front free): front [-15.032, -75.162] N (|N1| 150.32 N) at x -107.34, rear [-1.173, -5.865] N (|N2| 11.73 N) at x -127.34; string 140.7 N at E40",
+   "load": "carriage pins on MidPlateV2 with the drawn stow groove (MID-BR pick point string_x_B -130.14, share 1.0 on MidPlateV2, tied to OutPlateV2 at the two front screws, front screw rings held in y, rear holes held): front [-15.032, -75.162] N (|N1| 150.32 N) at x -107.34, rear [-1.173, -5.865] N (|N2| 11.73 N) at x -127.34; string 140.7 N at E40",
    "allowable_MPa": 455.0,
    "allowable_name": "7075-T6 Sy 455 MPa (MID-BR D1)",
-   "source": "FE-CCX cross-check of MID-BR pick (docs/fe/crosscheck/mid_br.py, midbr_asdrawn_m130p14; next_cad_fe_key d1c49d1a973acd20 once stow groove is in the GLB)",
-   "next_cad_fe_key": "d1c49d1a973acd20",
+   "source": "FE-CCX cross-check of MID-BR pick as drawn (docs/fe/crosscheck/mid_br.py, midbr_pick_drawn_fronty); moving-load stations re-solved on its mesh by FE-EXPORT (docs/fe/fe_move/stations_d1c49.py)",
    "scaling": {
     "mode": "moving",
-    "station_cache": "moving_midplate_v1",
+    "station_cache": "moving_midplate_v2",
     "ratio": 8,
     "w_chunk": 32,
     "max_live_force_N": 356.0890886674828,
@@ -34,12 +33,12 @@
      }
     ],
     "valid_u_max": 1.0,
-    "note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch)."
+    "note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch) on the post-stow-groove mesh d1c49 (MidPlateV2 tied to OutPlateV2 at the front screws)."
    },
    "not_converged": [],
    "accuracy": {
     "level": "approximate",
-    "note": "slot rear end and rear hole up to 0.10 of peak off; bridge reads 9-12 % high"
+    "note": "slot rear end and rear hole up to 0.10 of peak off; bridge reads 9-12 % high (FE-MOVE contact validation on the ungrooved MidPlate-alone mesh a1c13, not repeated on d1c49)"
    }
   }
  ]

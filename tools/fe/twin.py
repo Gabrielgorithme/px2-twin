@@ -765,7 +765,8 @@ def build_display_surface(nodes: np.ndarray, tets_body: np.ndarray, twin_mesh_me
 
 def _unmasked_fe_governing_peak(result: dict, f: dict, nodes: np.ndarray, tets: np.ndarray, vm: np.ndarray,
                                 used: np.ndarray, nc_fe_mask: np.ndarray, mirror_y: bool,
-                                mirror_z: float | None = None, mirror_y0: float = 0.0) -> tuple[np.ndarray, float, float]:
+                                mirror_z: float | None = None, mirror_y0: float = 0.0,
+                                t_B: np.ndarray | None = None) -> tuple[np.ndarray, float, float]:
     """Recompute the FE governing peak (p_fe, fe_peak_vm, h_at_peak) on body outside nc_fe_mask when result['peak_at']
     itself falls inside a registered not_converged singular region."""
     from scipy.spatial import cKDTree
@@ -793,6 +794,8 @@ def _unmasked_fe_governing_peak(result: dict, f: dict, nodes: np.ndarray, tets: 
             pts_unmirrored[:, 1] = 2.0 * float(mirror_y0) - pts_unmirrored[:, 1]
         if mirror_z is not None:
             pts_unmirrored[:, 2] = 2.0 * float(mirror_z) - pts_unmirrored[:, 2]
+        if t_B is not None:
+            pts_unmirrored -= t_B
         fe_ok &= node_mask(pts_unmirrored, saved_case["peak_in"])
 
     if skip > 0.0 and "disp" in f:
@@ -994,17 +997,22 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                 mirror_z: float | None = None, sym_y: float | None = None,
                 allow_cad_mismatch: bool = False, cad_mismatch_note: str | None = None,
                 display_mesh: bool = True, peak_to_nearest_vertex: bool | str = False, mirror_y0: float = 0.0,
-                moving_root: Path | None = None, moving_cache: dict | None = None) -> dict:
+                moving_root: Path | None = None, moving_cache: dict | None = None,
+                translate_B: list[float] | None = None) -> dict:
     """Map a solve's von Mises and u = vM / allowable onto the twin part's mesh vertices; write
     data/fe_fields/<part>/<load_case>.{vm,u}.f16 and .json (px2.fe_field v1.1). The FE geometry must be in frame B at
     the part's export pose (geometry {"part": ...} is). mirror_y mirrors FE coordinates across y = 0 for mirrored twin
     parts (across y = mirror_y0 when that is set: a right-side part that is the mirror of the left one about a plane
     just off y = 0); mirror_z mirrors across z = mirror_z (opposite-hand lower clamps); sym_y reflects twin query vertices with
-    y < sym_y across y = sym_y when the FE solve is a symmetric half-model. Returns the JSON dict plus the check."""
+    y < sym_y across y = sym_y when the FE solve is a symmetric half-model. translate_B [dx, dy, dz] (mm) shifts the FE
+    nodes and peak before any mirror, for a part the CAD moved without changing its shape (FE-EXPORT: CableKnob, CAD-A3);
+    not_converged at_B are then given at the moved place. Returns the JSON dict plus the check."""
     if case_group is not None and case_group not in VALID_CASE_GROUPS:
         raise FEError(f"case_group must be one of {VALID_CASE_GROUPS}, got {case_group!r}")
     f = result.fields()
     nodes = np.array(f["nodes"], dtype=float, copy=True)
+    t_B = np.zeros(3) if translate_B is None else np.asarray(translate_B, dtype=float).reshape(3)
+    nodes += t_B
     if mirror_y:
         nodes[:, 1] = 2.0 * float(mirror_y0) - nodes[:, 1]
     if mirror_z is not None:
@@ -1042,7 +1050,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     used = np.unique(tets)
     X_fe = nodes[used]
     nc_fe_mask = np.zeros(len(used), dtype=bool)
-    p_fe = np.asarray(result["peak_at"], float).copy()
+    p_fe = np.asarray(result["peak_at"], float).copy() + t_B
     if mirror_y:
         p_fe[1] = 2.0 * float(mirror_y0) - p_fe[1]
     if mirror_z is not None:
@@ -1071,6 +1079,7 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     if fe_peak_masked:
         p_fe, fe_peak_vm, h_peak = _unmasked_fe_governing_peak(
             result, f, nodes, tets, vm, used, nc_fe_mask, mirror_y=mirror_y, mirror_z=mirror_z, mirror_y0=mirror_y0,
+            t_B=t_B,
         )
 
     # check 1, the governing peak (outside any registered not_converged singular regions and away from held faces):
@@ -1330,6 +1339,8 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     )
     if mirror_y and float(mirror_y0) != 0.0:
         meta["mirror_y0"] = float(mirror_y0)   # FE mirrored across y = mirror_y0 (not y = 0)
+    if translate_B is not None:
+        meta["translate_B"] = [float(v) for v in t_B]   # FE nodes shifted by this vector (part moved, shape unchanged)
     if want_dmesh and dm_json_file:
         meta["display_mesh"] = dm_json_file
         meta["dmesh_not_converged"] = dmesh_nc_list
@@ -1450,6 +1461,8 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
         return False
     if mirror_y and float(meta.get("mirror_y0", 0.0)) != float(mirror_y0):
         return False
+    if meta.get("translate_B") != ([float(v) for v in entry["translate_B"]] if entry.get("translate_B") is not None else None):
+        return False
     want_dmesh = (
         bool(entry.get("display_mesh", True))
         and (entry.get("sym_y") is None)
@@ -1550,7 +1563,7 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                 display_mesh=bool(entry.get("display_mesh", True)),
                 peak_to_nearest_vertex=("fe_node" if entry.get("peak_to_nearest_vertex") == "fe_node"
                                         else bool(entry.get("peak_to_nearest_vertex", False))),
-                moving_root=root, moving_cache=moving_cache,
+                moving_root=root, moving_cache=moving_cache, translate_B=entry.get("translate_B"),
             )
             exported.append(f"{_safe(part)}/{name}")
     return {"mesh_set": ms["id"], "glb_sha256": ms["glb_sha256"], "exported": exported, "skipped": skipped,
