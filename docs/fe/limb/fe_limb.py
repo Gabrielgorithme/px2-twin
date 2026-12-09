@@ -48,6 +48,27 @@ def _setup():
     return defn, design, cad, shoot, lim
 
 
+def _shot154_beta(defn, design, cad, sd, row154):
+    """Bow beta at the 154 gr clamp stop peak: shot_dynamics' own simulate on the twin's family (as rerun_shot)."""
+    from px2_twin.sims.shot_dynamics.model import simulate
+    from px2_twin.sims.shot_dynamics.sim import GRAIN_G, family_setup, simulate_kwargs
+    from px2_twin.twin.build import _v, cam_mass_overrides, cam_polylines, nock_kink
+
+    nky, nkr = nock_kink(defn)
+    setup = family_setup(design, cad, nky, float(_v(defn, "length_kink_y")), cam_mass_overrides(defn, design, cad),
+                         cam_polylines(defn, design), nock_kink_r=nkr)
+    f = setup.fields(float(sd["ea_N"]))
+    r = simulate(f, 154.0 * GRAIN_G, float(sd["E_shot_J"]), float(sd["latched_string_x_B"]),
+                 **simulate_kwargs(float(sd["dt_us"])))
+    out = dict(beta_mm=float(r.stop_peaks_beta_mm["clamp"]), t_ms=float(r.stop_peaks_t_ms["clamp"]),
+               nock_draw_mm=float(r.stop_peaks_s_mm["clamp"]), clamp_peak_N=float(r.stop_peaks["clamp"]),
+               row_clamp_peak_N=float(row154["clamp_peak_N"]), row_nock_draw_mm=float(row154["stop_peaks_draw_mm"]["clamp"]),
+               src="shot_dynamics.model.simulate on family_setup(...).fields(ea_N), simulate_kwargs(dt_us), "
+                   "E_shot, latched x of the twin's shot_dynamics output (= sim.rerun_shot)")
+    print("shot154", out)
+    return out
+
+
 def _rot(th):
     c, s = math.cos(th), math.sin(th)
     return np.array([[c, -s], [s, c]])
@@ -146,7 +167,8 @@ def states():
     dp = json.loads((REPO / "docs/twin/DRY-PAST/dry_past.json").read_text(encoding="utf-8"))
     poses = dp["cases"]["a"]["poses"]
     row154 = [r for r in sd["rows"] if abs(r["bolt_gr"] - 154.0) < 1e-6][0]
-    beta_shot = float(row154["stop_peaks_draw_mm"]["clamp"])  # nock draw at the clamp peak, + rearward
+    shot154 = _shot154_beta(defn, design, cad, sd, row154)
+    beta_shot = shot154["beta_mm"]  # the bow's beta at the 154 gr clamp stop peak (shot timeline, not the nock draw)
     dry_a = dp["cases"]["a"]
     # DRY-PAST case (a) peak: bow at beta -5.66 (handoff table); read it from the json when present
     beta_dry = -5.66
@@ -165,11 +187,12 @@ def states():
                             strain_total_sim=lat40["strain_total_pct"], hook_N=lat40["hook_N"], case_group="latched",
                             E_GPa=40.0),
     }
-    # beta (bow coordinate) of the shot peak: the shot's timeline holds beta, the rows hold the nock draw; at the
-    # stop the twin's dry_fire/rows quote the nock draw. Use the 154 gr clamp-peak nock draw as beta's proxy
-    # (bow and nock both just past brace; DRY-PAST: beta -5.66 at nock 14.7 mm past). Sensitivity: brace pose.
-    for name, beta, src in (("shot_peak_154gr", beta_shot, f"shot_dynamics 154 gr clamp stop peak, nock draw {beta_shot:.2f} mm "
-                             "used as beta on DRY-PAST's solved past-brace poses (case a)"),
+    # beta (bow coordinate) of the shot peak: shot_dynamics' 154 gr shot re-run on the twin's family (rerun_shot's
+    # simulate, same settings), beta at the clamp stop peak (ShotResult.stop_peaks_beta_mm, native sample). The row's
+    # stop_peaks_draw_mm is the nock draw (-4.17 mm), not beta: the earlier stand-in, superseded (audit FE-LIMB #1).
+    for name, beta, src in (("shot_peak_154gr", beta_shot, f"shot_dynamics 154 gr re-run (twin p2_pick family), bow beta "
+                             f"{beta_shot:.3f} mm at the clamp stop peak t {shot154['t_ms']:.3f} ms, on DRY-PAST's "
+                             "solved past-brace poses (case a)"),
                             ("dry_fire", beta_dry, f"DRY-PAST case (a) dry-fire peak, bow at beta {beta_dry} mm, "
                              "solved past-brace pose")):
         p = _interp_pose(poses, min(0.0, beta))
@@ -177,6 +200,7 @@ def states():
                            beta_mm=p["beta_mm"], Tp_static_N=p["Tp_N"], Ts_static_N=p["Ts_N"],
                            case_group="shot_peak" if name.startswith("shot") else "dry_fire")
     cases["shot_peak_154gr"]["clamp_peak_dynamic_N"] = row154["clamp_peak_N"]
+    cases["shot_peak_154gr"]["shot_rerun"] = shot154
     cases["shot_peak_154gr"]["limb_end_peak_dynamic_N"] = row154["limb_end_peak_N"]
     cases["dry_fire"]["clamp_peak_dynamic_N_twin"] = sd["dry_fire"]["clamp_peak_N"]
 

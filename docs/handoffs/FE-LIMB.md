@@ -13,7 +13,7 @@ No CAD was changed.
   1.008).** That is the number the twin's `limb_strain` check already shows; the field confirms it and shows where it
   sits. At E 40 GPa the strain is the same (it depends only on the shape the limbs take); the fibre stress is higher
   (306 instead of 267 MPa), and so is the allowable stress at that E.
-- At brace (strung, at rest) 0.197 %. In a 154 gr shot, at the peak load of the string stop, 0.168 %; in a dry fire
+- At brace (strung, at rest) 0.197 %. In a 154 gr shot, at the peak load of the string stop, 0.178 %; in a dry fire
   at its peak, 0.158 %. Both peaks happen just past brace, where the limbs have relaxed a little. Even if the whole
   dynamic push of the stop went straight down the limbs (an upper bound), they stay under 0.20 % (u 0.25).
 - A 3D CalculiX model of one limb, loaded with the same end force, bends to the same tip position within 0.2 % and
@@ -29,7 +29,7 @@ No CAD was changed.
 | brace | draw_force brace, `run_build("p2_pick")` | (-58.5, -88.2) | 10.23 deg |
 | latched E35 | draw_force probe at the latched string x -183.135 on the nut seat (the twin's own call, `px2_twin/twin/build.py`) | (-593.9, -313.1) | -5.10 deg |
 | latched E40 | same call, E 40 GPa | (-678.8, -357.8) | -5.10 deg |
-| shot peak 154 gr | shot_dynamics clamp stop peak (1449.7 N at 7.64 ms, nock 4.17 mm past brace); limb on DRY-PAST's solved past-brace pose at beta -4.17 | (-61.1, -78.3) | 10.93 deg |
+| shot peak 154 gr | shot_dynamics 154 gr re-run on the twin's family (`model.simulate`, same call as `sim.rerun_shot`): clamp stop peak 1449.7 N at 7.64 ms (= the twin row), bow beta -2.660 mm (the nock is 4.17 mm past brace); limb on DRY-PAST's solved past-brace pose at beta -2.660 | (-63.5, -82.6) | 10.68 deg |
 | dry fire | DRY-PAST case (a) peak (twin knob), beta -5.66, solved past-brace pose | (-57.4, -73.7) | 11.19 deg |
 
 Each state is re-shot with draw_force's own elastica (`shot_dynamics.past_brace._shooter`: rigid clamp at
@@ -46,7 +46,7 @@ Results: `docs/fe/limb/fe_limb_results.json` (states, per-station profile, field
 | **latched E35** | **0.7640 %** (bending 0.7575, membrane -0.0065) | 267.4 MPa | clamp edge s = 0, compression face | **0.992** | **1.008** | -6e-7 % |
 | latched E40 | 0.7640 % | 305.6 MPa | same | 0.992 | 1.008 | (same shape) |
 | brace | 0.1966 % | 68.8 MPa | s = 0 | 0.255 | 3.92 | -2e-6 % |
-| shot peak 154 gr | 0.1679 % | 58.8 MPa | s = 0 | 0.218 | 4.59 | -1e-6 % |
+| shot peak 154 gr | 0.1783 % | 62.4 MPa | s = 0 | 0.232 | 4.32 | -1e-6 % |
 | dry fire (EA 300) | 0.1576 % | 55.2 MPa | s = 0 | 0.205 | 4.89 | -1e-6 % |
 
 Along the limb, latched (tension / compression face): s 0: 0.751 / -0.764; 20: 0.710 / -0.722; 45: 0.646 / -0.658;
@@ -56,7 +56,7 @@ Along the limb, latched (tension / compression face): s 0: 0.751 / -0.764; 20: 0
 the field's peak is the same number (identity, not a new value). STR-03's holders give 0.7665 % (summary latched);
 STR-08's rear-stop 0.7834 % (cocking, accepted by Gabriel 12-05) is not a phase of this task. In the shot the twin's
 timeline holds the brace value past brace (0.196 %); on DRY-PAST's solved past-brace poses the shot and dry-fire
-peaks are 0.168 / 0.158 %: lower, the limbs relax past brace.
+peaks are 0.178 / 0.158 %: lower, the limbs relax past brace.
 
 **Linear between phases? No.** From brace to latched the end force grows x6.3 (106 -> 671 N) and the strain x3.9;
 the tip turns 15 deg. Every field is baked per state (`scaling.mode` `none`).
@@ -65,7 +65,7 @@ the tip turns 15 deg. Every field is baked per state (`scaling.mode` `none`).
 load at the stop peak (1450 N for 154 gr, 1859 N twin dry fire, 3510 / 3789 N DRY-PAST (a)/(b)) is not in static
 equilibrium with any nearby pose (a static elastica under it puts the axle 100+ mm away). The limb's bending mode with
 the tip mass (tens of Hz) is far slower than the ~0.2 ms stop, so the bending stays the shape's; the stiff axial path
-passes the load to the root. Upper bound, whole clamp load as limb compression (EA two limbs 1.012e7 N): +0.014 % (shot),
+passes the load to the root. Upper bound, whole clamp load as limb compression (EA two limbs 1.012e7 N): +0.014 % (shot: 0.193 %, u 0.250),
 +0.018 / +0.035 / +0.037 % (dry fire): **at most 0.195 % (u 0.253)**.
 
 ## 3. CalculiX check (latched E35, the governing case)
@@ -117,7 +117,7 @@ auto-picked over latched).
 | elastica RK steps x2 | | -6e-7 %: negligible, checked |
 | root model rigid -> STR-10 two-support | (STR-03, not re-run) | -3.6 % (0.742 vs 0.770 on the sizing) |
 | twin pose vs beam centreline | 0.65 mm offset, re-centred | field values 0.29 % |
-| shot-peak beta proxy (nock draw -4.17) -> brace pose | | shot 0.168 -> 0.197 % (still u 0.26) |
+| shot-peak beta: nock draw -4.17 used as beta (first attempt) -> bow beta -2.660 (shot re-run) | 1.5 mm | shot 0.168 -> 0.178 % (+6 %, adopted); brace pose 0.197 % (u 0.26) |
 | dynamic stop, axial bound | +0.014 .. +0.037 % | shot/dry fire <= 0.195 % |
 
 Within 10 % of a limit: only latched (u 0.992), exactly the number the design was sized to (STR-03, DESIGN_LOCK 2).
@@ -142,6 +142,10 @@ Within 10 % of a limit: only latched (u 0.992), exactly the number the design wa
    says past-brace values are held at brace: a placeholder). The bending is the shape's (1-DOF model); the dynamic
    push is bounded separately (section 2). Alternative (static elastica under the dynamic clamp load) rejected: no
    equilibrium near the real pose.
+   The shot's pose is the bow's beta at the clamp peak, read from shot_dynamics' own 154 gr re-run
+   (`ShotResult.stop_peaks_beta_mm["clamp"]`, -2.660 mm), not the row's `stop_peaks_draw_mm` (-4.17 mm, the nock's
+   draw, which the first attempt used as a stand-in: 0.168 %, 6 % low; audit FE-LIMB #1). The re-run reproduces the
+   twin row's clamp peak exactly (1449.7058 N), so it is the same shot.
 4. **Fibre stress in the `vm` slot**, allowable 0.77 % x E, so `u` reads directly as strain / life strain and the viewer
    needs no change; `strain_pct_per_MPa` added for a % readout. Alternative (a strain-valued file) would need viewer
    work for no new information.

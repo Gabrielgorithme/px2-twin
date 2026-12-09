@@ -72,6 +72,18 @@ def test_peak_strain_per_phase_against_life_limit():
     assert st["shot_peak_154gr"]["peak_strain_pct"] > st["dry_fire"]["peak_strain_pct"]
 
 
+
+def test_shot_peak_pose_is_the_bows_beta_from_the_shot():
+    """Audit FE-LIMB #1: the shot peak sits at the bow's beta at the 154 gr clamp peak (shot_dynamics re-run), not
+    at the nock draw; the re-run is the twin row's shot (same clamp peak)."""
+    s = RES["states"]["shot_peak_154gr"]
+    r = s["shot_rerun"]
+    assert abs(r["clamp_peak_N"] - r["row_clamp_peak_N"]) < 1e-6 * r["row_clamp_peak_N"]
+    assert abs(r["nock_draw_mm"] - r["row_nock_draw_mm"]) < 1e-6
+    assert abs(s["beta_mm"] - r["beta_mm"]) < 1e-9 and abs(s["beta_mm"] - r["nock_draw_mm"]) > 1.0
+    assert -2.8 < s["beta_mm"] < -2.5
+    assert 0.175 < s["peak_strain_pct"] < 0.182
+
 def test_calculix_matches_the_beam_within_3pct():
     chk = RES["ccx_check"]
     assert len(chk) == 2 and chk[0]["h"] > chk[1]["h"]
