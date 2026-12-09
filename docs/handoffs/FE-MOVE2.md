@@ -96,7 +96,8 @@ solve's plate surface nodes) to `move2.json` `convergence`.
 ## Next steps
 Solves queued on Winder at 00:03 as tools/fe background jobs (a detached process each; `fe.solve(case)` on the same
 case returns "running" while one is alive, then the cached result: never relaunch):
-- truth frames (`move2.truth_case`, `femove2_ss3_*`): 38 `759d4a49defdd18c`, 83 `5f233d35b5c3e45e`, 107 `68038fd46aa29003`
+- truth frames (`move2.truth_case`, `femove2_ss3_*`): 38 `759d4a49defdd18c`, 83 `5f233d35b5c3e45e` (re-sent 00:12 after a
+  runner heartbeat lapse), 107 `68038fd46aa29003` (done, checked: pass)
 - convergence (`move2.conv_case`): 83 h0.5 `863fa7575701d3ec`, 83 h0.25 `252ae001657c1126`, 107 h0.5 `64144b3f29f8e10b`,
   107 h0.25 `ba3832bf3aafe1ec`
 - Status: `cat C:/PX2work/fe_cache/<key>/progress.json`. A first truth frame took 883 s and 9 GB on Winder.
@@ -104,7 +105,9 @@ Then:
 1. Put the export back: copy `scratch/move2/export_051d/data/...` over `data/...` and `git apply
    scratch/move2/reexport_tests_manifest.patch` (or edit the manifest as in the patch and run `python -m tools.fe
    export-all`: cached stations, about 1 min). Run export-all a second time: it must write nothing.
-2. `python docs/fe/fe_move/move2.py check` (reads the three truth frames by key, the field from data/fe_fields) and
+2. `python docs/fe/fe_move/move2.py check` (reads the three truth frames by key, the field from data/fe_fields; or
+   `check scratch/move2/export_051d/data/fe_fields` before the files go back; frame 107 is done, 38 and 83 rewrite the
+   table in `move2.json` `slow_slide`) and
    `python docs/fe/fe_move/move2.py conv`; fill the two tables above.
 3. Pass: remove `accuracy` from `data/fe_fields/manifest.d/FE-MOVE.json`, keeping FE-EXPORT's not-converged groove-edge
    wording only if the coordinator wants it elsewhere. Fail: update the note's numbers and stop with needs_human.
