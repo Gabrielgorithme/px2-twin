@@ -77,18 +77,36 @@
   {
    "part": "LimbClamp#1",
    "display_mesh": false,
-   "display_mesh_note": "LimbClamp FE body 0 is LimbClamp.step (with the 3.0 TIP-PIN cross-pin hole) fused with LimbClampSpacer: +3.23 % area vs the px2_2026-12-07_final clamp, over the 0.5 % display-mesh limit, so the twin uses the v1.1 twin-vertex field (max vertex-to-FE 0.44 mm, FE-EXPORT). The lower clamp's peak lies between coarse twin vertices and is carried onto the nearest vertex (peak_to_nearest_vertex).",
+   "display_mesh_note": "LimbClamp FE body 0 is LimbClamp.step (with the 3.0 TIP-PIN cross-pin hole) fused with LimbClampSpacer: +3.23 % area vs the px2_2026-12-07_final clamp, over the 0.5 % display-mesh limit, so the twin uses the v1.1 twin-vertex field (max vertex-to-FE 0.105 mm after translate_B, FE-EXPORT).",
    "mirror_parts": [
-    "MirrorLimbClamp#1",
+    {
+     "part": "MirrorLimbClamp#1",
+     "mirror_y": true,
+     "translate_B": [
+      -0.004614,
+      -0.05021,
+      0.083074
+     ]
+    },
     {
      "part": "LimbClamp_Lower#1",
      "mirror_y": false,
-     "mirror_z": 23.317206
+     "mirror_z": 23.317206,
+     "translate_B": [
+      -0.004544,
+      -0.049785,
+      0.083077
+     ]
     },
     {
      "part": "MirrorLimbClamp1_Lower#1",
      "mirror_y": true,
-     "mirror_z": 23.317206
+     "mirror_z": 23.317206,
+     "translate_B": [
+      -0.004545,
+      -0.05021,
+      0.083081
+     ]
     }
    ],
    "fe_key": "7d844d7b306c3121",
@@ -122,7 +140,12 @@
      "note": "sharp 90 deg CAD corner (628.5 -> 739.3 -> 818.3 MPa from h 0.25 -> 0.14 -> 0.09 mm): singular, masked #ff00ff and excluded from finite margins"
     }
    ],
-   "peak_to_nearest_vertex": true
+   "translate_B": [
+    -0.004614,
+    -0.049785,
+    0.083074
+   ],
+   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved"
   }
  ]
 }

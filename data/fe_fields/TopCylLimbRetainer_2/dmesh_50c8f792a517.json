@@ -1,0 +1,37 @@
+{
+ "format": "px2.fe_dmesh",
+ "version": "1.0",
+ "key": "50c8f792a517",
+ "part": "TopCylLimbRetainer#2",
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "mirror_y": false,
+ "n_lite": 8016,
+ "n_full": 32082,
+ "n_tri_lite": 16044,
+ "n_tri_full": 64176,
+ "index_dtype_lite": "u16",
+ "index_dtype_full": "u16",
+ "files": {
+  "pos": "dmesh_50c8f792a517.pos.f32",
+  "lite": "dmesh_50c8f792a517.lite.u16",
+  "full": "dmesh_50c8f792a517.full.u16"
+ },
+ "check": {
+  "open_edges_full": 0,
+  "open_edges_lite": 0,
+  "signed_volume_mm3": 3651.9,
+  "area_twin_mm2": 2978.84,
+  "area_full_mm2": 2980.97,
+  "area_lite_mm2": 2980.97,
+  "area_diff_full_pct": 0.0716,
+  "area_diff_lite_pct": 0.0716,
+  "max_corner_to_twin_mm": 0.052788,
+  "max_midside_edge_offset_mm": 0.0,
+  "max_curved_midside_to_twin_mm": 0.0,
+  "max_edge_full_mm": 0.695,
+  "median_edge_full_mm": 0.264,
+  "max_edge_lite_mm": 1.39,
+  "median_edge_lite_mm": 0.527
+ }
+}

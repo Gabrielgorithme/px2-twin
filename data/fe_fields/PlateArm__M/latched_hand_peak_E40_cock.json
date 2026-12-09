@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "PlateArm_ M#1",
- "mesh_set": "px2_2026-12-04",
- "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
- "n_vertices": 2896,
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 3191,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "a5cafac21c021701d78b35d4d3917b0a2e2ed7205d8f2cc00152dde649913678",
+ "vertices_sha256": "3b5476f66a3933a92369dc5878b393846878c7a1bc4747de691f180a73f833cc",
  "load_case": "latched_hand_peak_E40_cock",
  "case_group": "latched",
  "load_applied": "midarm pull C/2 217.6 N, hand 52.7 N per plate; E40 hand peak",
@@ -44,22 +44,22 @@
    -12.6,
    -1.634
   ],
-  "twin_vm_MPa": 120.52,
-  "twin_u": 0.4367,
+  "twin_vm_MPa": 120.49,
+  "twin_u": 0.4366,
   "twin_at_B": [
    -134.589,
    -12.925,
-   -1.393
+   -1.394
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 120.52,
+  "vm_MPa": 120.49,
   "at_B": [
    -134.589,
    -12.925,
-   -1.393
+   -1.394
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -74,15 +74,14 @@
   "peak_surface_dist_mm": 0.0,
   "element_size_at_peak_mm": 0.274,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": -3.71,
+  "peak_value_diff_pct": -3.73,
   "peak_value_within_5pct": true,
-  "n_matching_points": 140,
-  "n_surface_points": 2228,
-  "max_rel_diff_pct": 1.77,
-  "p95_rel_diff_pct": 1.71,
-  "median_vertex_to_fe_mm": 0.0002,
-  "max_vertex_to_fe_mm": 2.402,
-  "cad_glb_mismatch": true,
-  "cad_glb_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 138,
+  "n_surface_points": 2538,
+  "max_rel_diff_pct": 1.76,
+  "p95_rel_diff_pct": 1.7,
+  "median_vertex_to_fe_mm": 0.0004,
+  "max_vertex_to_fe_mm": 0.712
  }
 }

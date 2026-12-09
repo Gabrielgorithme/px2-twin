@@ -212,8 +212,7 @@ def pick_final(where="winder"):
         h_at_peak=round(r["h_at_peak"], 3), peaks_by_pass=r["peaks_by_pass"], n_nodes=r["n_nodes"],
         reactions=r["reactions"], applied=r["applied"], solve_s=round(r["solve_s"], 1), mem_GB=round(r["mem_GB"], 2),
         max_disp_mm=round(float(np.abs(f["disp"]).max()), 4))
-    OUT_PICK.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="
-")
+    OUT_PICK.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps(res["cases"][c["name"]], indent=1))
 
 

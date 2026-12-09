@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "MirrorLimbClamp#1",
- "mesh_set": "px2_2026-12-04",
- "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
- "n_vertices": 1432,
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 1648,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "8f969c950fe3284b7c220060fa8d32de6412ea67934d32ef6f00a8b6dc9c304c",
+ "vertices_sha256": "97b3cd7dc2f4c141a125a2ce606e8a473c97fa514daf353790998a03b26fd560",
  "load_case": "shot_peak_154gr_E40_c_assembly",
  "case_group": "shot_peak",
  "load_applied": "clamp_N 1985.0 N total (992.5 N per clamp) at brace 154 gr E40 (c), self-equilibrating 3-body assembly: 6X25 steel pin contact + bolted ExtLimbClamp (two M3 ties) + split-face contact (100 % load through pin)",
@@ -33,9 +33,9 @@
   {
    "where": "blind-end pin bore corner (z_loc = -9.1 mm)",
    "at_B": [
-    -67.39,
-    -83.0,
-    35.8
+    -67.395,
+    -83.05,
+    35.883
    ],
    "radius_mm": 1.8,
    "values_MPa": [
@@ -45,35 +45,35 @@
    ],
    "note": "sharp 90 deg CAD corner (628.5 -> 739.3 -> 818.3 MPa from h 0.25 -> 0.14 -> 0.09 mm): singular, masked #ff00ff and excluded from finite margins",
    "vertices": [
-    766,
-    768,
-    769,
-    770,
-    771,
-    772,
-    775,
-    777,
-    778,
-    779,
-    780,
-    781,
-    1084
+    926,
+    928,
+    929,
+    930,
+    931,
+    932,
+    935,
+    937,
+    938,
+    939,
+    940,
+    941,
+    1300
    ]
   }
  ],
  "governing_peak": {
   "fe_vm_MPa": 184.61,
   "fe_at_B": [
-   -69.386,
-   -83.265,
-   37.912
+   -69.391,
+   -83.316,
+   37.995
   ],
   "twin_vm_MPa": 184.57,
   "twin_u": 0.3669,
   "twin_at_B": [
-   -69.385,
-   -83.275,
-   37.915
+   -69.39,
+   -83.325,
+   37.998
   ],
   "sampling": "surface_point",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
@@ -83,9 +83,9 @@
  "part_max": {
   "vm_MPa": 332.79,
   "at_B": [
-   -62.253,
-   -83.903,
-   27.917
+   -62.258,
+   -83.953,
+   28.0
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -102,19 +102,25 @@
   "peak_within_one_element": true,
   "peak_value_diff_pct": -0.02,
   "peak_value_within_5pct": true,
-  "n_matching_points": 74,
-  "n_surface_points": 1424,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 86,
+  "n_surface_points": 1640,
   "max_rel_diff_pct": 0.0,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.092
  },
+ "translate_B": [
+  -0.004614,
+  -0.05021,
+  0.083074
+ ],
  "unmasked_part_max": {
   "vm_MPa": 332.79,
   "at_B": [
-   -62.253,
-   -83.903,
-   27.917
+   -62.258,
+   -83.953,
+   28.0
   ],
   "n_masked_vertices": 13
  }

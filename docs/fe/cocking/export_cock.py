@@ -21,7 +21,8 @@ RES = HERE / "fe_cock_results.json"
 MANIFEST_D = REPO / "data" / "fe_fields" / "manifest.d" / "FE-COCK.json"
 SRC = "FE-COCK (docs/fe/cocking/fe_cock.py)"
 GAP_TOL_PCT = 15.0
-MESH_SET_HAS_CARW_SPACER = False  # CAR-W carriage (spacer + PlateSliderV3 L/R): flip to True once p2_pick maps onto px2_2026-12-07_final
+SPACER_FIELD_OK = False  # see manifest_entries: the CAR-W SliderSpacer field fails the twin peak check on 12-07_final
+MESH_SET_HAS_CARW_SPACER = True  # FE-EXPORT flipped it with p2_pick (px2_2026-12-07_final). CAR-W carriage (spacer + PlateSliderV3 L/R): flip to True once p2_pick maps onto px2_2026-12-07_final
 
 
 def _rows() -> dict:
@@ -171,10 +172,16 @@ def manifest_entries(res: dict) -> list[dict]:
         add(f"plateslider_carw_{side}_rear_stop_e40", part, "latched_rear_stop_E40_cock",
             f"tooth seat Fx {rs['Fx_plate_N']:.1f} N forward, Fy {rs['Fy_inward_plate_N']:.1f} N inward per side; E40 rear stop",
             503.0, "7075-T6 Sy 503 MPa (rows.json)",
-            lin("hook_N", rs["F_N"], src_rs, note="tooth load is the string on the hooks per side"), mismatch=mm_carw)
+            lin("hook_N", rs["F_N"], src_rs, note="tooth load is the string on the hooks per side"),
+            # FE-EXPORT: the CAR-W STEP is the px2_2026-12-07_final plate (max vertex-to-FE 0.044 mm): no mismatch flag,
+            # display mesh on; the peak sits 0.26-0.27 mm inside the wall below a face (fe_node, never lowers a value)
+            extra={"peak_to_nearest_vertex": "fe_node"})
     # The CAR-W SliderSpacer (|y| <= 3.90) cannot be mapped on px2_2026-12-04 (old spacer |y| <= 8.10, median vertex
     # distance 4.2 mm > the 2 mm mismatch limit): register it with FE-EXPORT, when p2_pick moves to 12-07_final.
-    if MESH_SET_HAS_CARW_SPACER:
+    # FE-EXPORT (12-09): on px2_2026-12-07_final the spacer field maps (max vertex-to-FE 0.028 mm) but its twin peak
+    # reads -12.8 % (FE peak 204.0 MPa 0.73 mm from the nearest vertex, element 0.14 mm: no projection applies), so it
+    # fails the field check; it is not registered until Gabriel tags it approximate (DESIGN_LOCK 3) or a twin-part solve
+    if MESH_SET_HAS_CARW_SPACER and SPACER_FIELD_OK:
         add("sliderspacer_carw_preload_e40", "SliderSpacer#1", "latched_preload_E40_cock",
             "M2.5 max preload 1490 N + joint moment of the E40 rear-stop tooth load (CAR-W spacer_joint, bound)",
             503.0, "7075-T6 Sy 503 MPa (rows.json)",
@@ -201,10 +208,13 @@ def manifest_entries(res: dict) -> list[dict]:
         lin("hand_N", hp["hand_N"], "carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK)", "midarm_N",
             hp["C_N"] / hp["hand_N"], "hand-force bending; ratio watches C/hand"), mismatch=mm_step)
     for study, part in (("midarm_v2_rear_stop_e40", "PlateMidarmV2#1"), ("midarm_v2_m_rear_stop_e40", "PlateMidarmV2_M#1")):
+        # FE-EXPORT: on px2_2026-12-07_final the GLB sits on the STEP (max 0.38-0.41 mm, no mismatch flag); both peaks lie
+        # inside the wall between coarse vertices (-25.8 % / -16 %): carried onto their nearest FE-node vertex (fe_node)
         add(study, part, "latched_rear_stop_E40_cock",
             f"midarm link tension C/2 {rs['C_N'] / 2:.1f} N per plate along the pin line; E40 rear stop",
             503.0, "7075-T6 Sy 503 MPa (rows_hand.json)",
-            lin("midarm_N", rs["C_N"], src_rs, note="two-force link: scales with C"), mismatch=mm_step)
+            lin("midarm_N", rs["C_N"], src_rs, note="two-force link: scales with C"), mismatch=mm_step,
+            extra={"peak_to_nearest_vertex": "fe_node"})
     return ents
 
 

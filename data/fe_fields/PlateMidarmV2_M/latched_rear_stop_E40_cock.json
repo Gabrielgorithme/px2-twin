@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "PlateMidarmV2_M#1",
- "mesh_set": "px2_2026-12-04",
- "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
- "n_vertices": 2980,
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 3060,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "74c980030fccf45b4715d8d98056e8d23a3a22361763a2aad9f065f7730424ea",
+ "vertices_sha256": "08e1657ec1d1a454a7184eb54af7e11997027c2e4cf1aaded79a13b3120eb902",
  "load_case": "latched_rear_stop_E40_cock",
  "case_group": "latched",
  "load_applied": "midarm link tension C/2 322.1 N per plate along the pin line; E40 rear stop",
@@ -40,7 +40,7 @@
     -2.5,
     -0.803
    ],
-   "radius_mm": 1.64,
+   "radius_mm": 1.0,
    "values_MPa": [
     {
      "vm": 130.78826545391829,
@@ -72,36 +72,35 @@
    ],
    "note": "singular sharp corner, value grows with refinement: not a finite stress",
    "vertices": [
-    422,
-    423,
-    2655,
-    2656
+    248,
+    662,
+    2736
    ]
   }
  ],
  "governing_peak": {
-  "fe_vm_MPa": 105.3,
+  "fe_vm_MPa": 132.58,
   "fe_at_B": [
-   -35.085,
-   -5.5,
-   -1.601
-  ],
-  "twin_vm_MPa": 70.88,
-  "twin_u": 0.1409,
-  "twin_at_B": [
-   -35.374,
+   -32.435,
    -2.5,
-   -0.507
+   -0.769
+  ],
+  "twin_vm_MPa": 132.58,
+  "twin_u": 0.2636,
+  "twin_at_B": [
+   -32.864,
+   -2.5,
+   0.035
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 107.94,
+  "vm_MPa": 132.58,
   "at_B": [
-   -34.364,
+   -32.864,
    -2.5,
-   -0.054
+   0.035
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -111,29 +110,29 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 3.206,
+  "nearest_vertex_to_fe_peak_mm": 0.911,
   "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.7247,
-  "element_size_at_peak_mm": 0.562,
+  "peak_surface_dist_mm": 0.0,
+  "element_size_at_peak_mm": 0.297,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": -32.69,
-  "peak_value_within_5pct": false,
-  "n_matching_points": 99,
-  "n_surface_points": 2424,
-  "max_rel_diff_pct": 0.05,
-  "p95_rel_diff_pct": 0.04,
-  "median_vertex_to_fe_mm": 0.0018,
-  "max_vertex_to_fe_mm": 4.727,
-  "cad_glb_mismatch": true,
-  "cad_glb_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
+  "n_matching_points": 90,
+  "n_surface_points": 2609,
+  "max_rel_diff_pct": 0.03,
+  "p95_rel_diff_pct": 0.01,
+  "median_vertex_to_fe_mm": 0.0006,
+  "max_vertex_to_fe_mm": 0.407,
+  "peak_projection_mode": "fe_node"
  },
  "unmasked_part_max": {
-  "vm_MPa": 86.1,
+  "vm_MPa": 132.58,
   "at_B": [
-   -32.642,
+   -32.864,
    -2.5,
-   1.324
+   0.035
   ],
-  "n_masked_vertices": 4
+  "n_masked_vertices": 3
  }
 }

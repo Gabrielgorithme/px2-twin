@@ -8,6 +8,7 @@ files exist with one value per twin vertex, and the display mesh named by the fi
 
 from __future__ import annotations
 
+import functools
 import json
 import re
 
@@ -18,6 +19,11 @@ from tools.fe import api as fe_api
 from tools.fe import twin
 
 FINAL = "px2_2026-12-07_final"
+
+
+@functools.lru_cache(maxsize=4)
+def _loaded(key):
+    return fe_api.load(key)
 
 
 def _targets():
@@ -45,20 +51,27 @@ def test_every_manifest_target_has_a_non_stale_field(entry, part, name):
     assert meta["load_case"] == entry["load_case"]
     if not entry.get("beam_field"):
         assert meta["fe_key"] == entry["fe_key"]
-    assert isinstance(meta["check"]["max_vertex_to_fe_mm"], (int, float))
+    # FE-LIMB beam fields have no FE nodes: their vertex-to-model distance is the pose offset of the beam line
+    dist_key = "pose_offset_max_mm" if entry.get("beam_field") else "max_vertex_to_fe_mm"
+    assert isinstance(meta["check"][dist_key], (int, float))
     n = meta["n_vertices"]
     for k in ("vm", "u"):
         assert (d / meta["files"][k]).stat().st_size == 2 * n
     vm = np.frombuffer((d / meta["files"]["vm"]).read_bytes(), "<f2")
     assert np.isfinite(vm).all()
     # the exporter's own up-to-date test (what export-all uses to skip) agrees: nothing to redo
-    targets = {entry["part"]: (bool(entry.get("mirror_y", False)), entry.get("mirror_z"), float(entry.get("mirror_y0", 0.0)))}
+    targets = {entry["part"]: (bool(entry.get("mirror_y", False)), entry.get("mirror_z"), float(entry.get("mirror_y0", 0.0)),
+                               entry.get("translate_B"))}
     for m in entry.get("mirror_parts", []):
         targets[m if isinstance(m, str) else m["part"]] = (
-            (True, None, 0.0) if isinstance(m, str)
-            else (bool(m.get("mirror_y", False)), m.get("mirror_z"), float(m.get("mirror_y0", 0.0))))
-    my, mz, my0 = targets[part]
-    assert twin._is_up_to_date(d, name, part, ms, entry, entry.get("scaling"), mirror_y=my, mirror_z=mz, mirror_y0=my0)
+            (True, None, 0.0, None) if isinstance(m, str)
+            else (bool(m.get("mirror_y", False)), m.get("mirror_z"), float(m.get("mirror_y0", 0.0)), m.get("translate_B")))
+    my, mz, my0, tb = targets[part]
+    kw = dict(mirror_y=my, mirror_z=mz, mirror_y0=my0, translate_B=tb)
+    ok = twin._is_up_to_date(d, name, part, ms, entry, entry.get("scaling"), **kw)
+    if not ok and not entry.get("beam_field"):  # export_all's second test: scaling normalised on the cached result
+        ok = twin._is_up_to_date(d, name, part, ms, entry, twin._normalise_scaling(_loaded(entry["fe_key"]), entry.get("scaling")), **kw)
+    assert ok
     if meta.get("display_mesh"):
         dm = json.loads((d / meta["display_mesh"]).read_text(encoding="utf-8"))
         assert dm["glb_sha256"] == ms["glb_sha256"]
@@ -78,9 +91,9 @@ def test_export_all_writes_nothing_and_never_solves(monkeypatch):
 def test_midplate_on_the_post_groove_study():
     for part in ("SliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2"):
         meta = json.loads((twin.FIELDS / part / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))
-        assert meta["fe_key"] == "d1c49d1a973acd20"
+        assert meta["fe_key"] == "0be9d9e03202f3f8"
         assert meta["display_mesh"] and meta["scaling"]["mode"] == "moving"
-        assert meta["scaling"]["station_cache"] == "moving_midplate_v2"
+        assert meta["scaling"]["station_cache"] == "moving_midplate_v3"
 
 
 def test_tensioner_and_limbclamp_sit_on_the_final_cad():
