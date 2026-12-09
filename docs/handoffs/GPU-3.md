@@ -111,3 +111,15 @@ Continuation 1 (12-09 21:33-23:00):
   (`test_export_all` skipped this session, 1 292 s, unchanged code path, passed 12-09 earlier).
 - To re-run: `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser_selftest` alone on an idle PC; section 10
   alone: page `?build=p2_pick&nodense=1&shadows=0&fecheck=1&fegpu3only=1` (passes, 12-09 22:28).
+
+Continuation 2 (12-09 23:53 - 12-10 00:25):
+- **Both base-check failures are on `main` too, so they do not come from GPU-3.** Full browser check on a detached copy of
+  `main` 3fef2c6b (scratch worktree, test wait raised locally to 1700 s, nothing committed there), 12-10 00:13: end
+  591 s, `moving.hot_spot_ok` false with the same numbers (sample 107: hot spot 1.066 mm from pin travel vs `station_mm`
+  0.95; sample 92: 0.798), `fe_live.fallback_ok` false (`fallback_scale_calls` 0, diff 0). Same as this branch.
+- The branch's field JSONs equal main's except for the keys GPU-3 adds (`bc_regions`, `dmesh_bc_regions`; checked over
+  all 61 changed files), and GPU-3's `fe_stress.js` diff touches no scale/fetch path, so neither check can be moved by
+  this branch. Probable source: main's MidPlateV2 re-solve with moving stations v3 (6450b136, FE-EXPORT) for the hot
+  spot. The fallback finds 0 scale calls inside its 2 s wait. Both belong to the moving/FE-live owners. Checks not edited (rule 6).
+- GPU-3's own section 10 passes (12-09 22:28 and 22:51). Quick targeted tests 12-10 00:20: 23 passed
+  (`-k "not browser_selftest and not export_all"`).
