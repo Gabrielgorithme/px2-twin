@@ -15,7 +15,7 @@ REPO = Path(__file__).resolve().parents[3]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from docs.fe.riser.run_fe_riser import (RET, RIGHT_DY, clamp_not_converged, front_not_converged,  # noqa: E402
+from docs.fe.riser.run_fe_riser import (ALLOW_7075, RET, RIGHT_DY, clamp_not_converged, front_not_converged,  # noqa: E402
                                         ret_not_converged, riser_not_converged, riser_rear_not_converged)
 
 # edges of the riser assembly's support model, read from the latched fields (never quoted): the corner of the bonded
@@ -56,6 +56,10 @@ RESULTS = REPO / "docs" / "fe" / "riser" / "results.json"
 OUT = REPO / "data" / "fe_fields" / "manifest.d" / "FE-RISER.json"
 ALLOW = 276.0
 ALLOW_NAME = "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)"
+# FE-RISER-MAT: the riser bodies are 7075-T6 (Gabriel 12-09); the retainers, holders and RiserClamp stay 6061-T6
+ALLOW_RISER = ALLOW_7075
+ALLOW_NAME_RISER = ("7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at "
+                    "the next CAD pass; solved at E 68.9 GPa, E 71.7 GPa moves the stresses 0 to +4.1 %)")
 # Right-side parts: NOT mirrored in session 1. The right half of the riser sits 0.10 mm further in -y than a true
 # mirror, so a mirrored field has no FE node coinciding with a twin vertex (tools/fe/test_fe.py needs 20): they get
 # their own solves on their own STEP solids in session 2 (RearLimbHolder_2.step is already extracted).
@@ -88,8 +92,10 @@ def build() -> dict:
 
     def add(part, fe_case, load_case, group, load, scaling, nc, mirror_parts=None, **extra):
         e = {"part": part, "mirror_parts": MIRROR[part] if mirror_parts is None else mirror_parts, "fe_key": fe_case["fe_key"], "body": 0,
-             "load_case": load_case, "case_group": group, "load": load, "allowable_MPa": ALLOW,
-             "allowable_name": ALLOW_NAME, "source": f"FE-RISER (docs/fe/riser/run_fe_riser.py, {fe_case['state']})",
+             "load_case": load_case, "case_group": group, "load": load,
+             "allowable_MPa": ALLOW_RISER if part in ("RiserLeft#1", "RiserRight#1") else ALLOW,
+             "allowable_name": ALLOW_NAME_RISER if part in ("RiserLeft#1", "RiserRight#1") else ALLOW_NAME,
+             "source": f"FE-RISER (docs/fe/riser/run_fe_riser.py, {fe_case['state']})",
              "scaling": scaling, "not_converged": nc}
         e.update(extra)
         entries.append(e)

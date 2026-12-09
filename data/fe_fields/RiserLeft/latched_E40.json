@@ -10,8 +10,8 @@
  "load_case": "latched_E40",
  "case_group": "latched",
  "load_applied": "full draw on the nut (STR-03: latched = full draw): both left limbs, crown 637.3 N per retainer, rear 551.4 N per flat, butt push 379.3 N per limb, through the fused retainers and holders",
- "allowable_MPa": 276.0,
- "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+ "allowable_MPa": 503.0,
+ "allowable_name": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass; solved at E 68.9 GPa, E 71.7 GPa moves the stresses 0 to +4.1 %)",
  "units": {
   "vm": "MPa",
   "u": "vm / allowable"
@@ -573,7 +573,7 @@
    24.572
   ],
   "twin_vm_MPa": 25.57,
-  "twin_u": 0.0926,
+  "twin_u": 0.0508,
   "twin_at_B": [
    -268.827,
    65.046,

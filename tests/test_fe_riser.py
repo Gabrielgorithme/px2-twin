@@ -69,7 +69,7 @@ def _cases() -> dict:
 def test_every_solve_in_equilibrium_and_quoted_peaks_converged():
     import sys
     sys.path.insert(0, str(REPO))
-    from docs.fe.riser.run_fe_riser import FAILING_SPOT_KEYS, HELD_BACK_KEYS
+    from docs.fe.riser.run_fe_riser import ALLOW_7075, HELD_BACK_KEYS, is_riser_body
     cases = _cases()
     assert cases
     for name, c in cases.items():
@@ -77,12 +77,10 @@ def test_every_solve_in_equilibrium_and_quoted_peaks_converged():
         assert c["reaction_audit"]["equilibrium_ok"], name
         if name.startswith("riser_RiserLeftAsmRear_"):  # the singular-corner check: u is not a stress, see below
             continue
-        if c["fe_key"] in FAILING_SPOT_KEYS:
-            # Gabriel 12-09 ~08:20: "Test change approved for failing riser". Exactly this recorded spot (the RiserLeft
-            # dry-fire slot end, 344.7 MPa, u 1.249, margin 0.80, decision 17) may exceed u 1; it must stay converged
-            # (below) and its u must stay the recorded one; every other solve keeps u < 1
-            assert c["part"] == "RiserLeft#1 slot ends (submodel)" and abs(c["u"] - 1.249) < 0.005, name
-            continue
+        # FE-RISER-MAT (Gabriel 12-09: "In this case I'll make it 7075"): the riser bodies are quoted at 7075-T6
+        # Sy 503 MPa; the dry-fire slot end (344.7 MPa) is u 0.685, so FE-RISER's failing-spot exemption is gone
+        if is_riser_body(c["part"]):
+            assert c["allowable_MPa"] == ALLOW_7075 == 503.0 and abs(c["u"] - c["peak_vm"] / 503.0) < 1e-9, name
         assert 0.0 < c["u"] < 1.0, name
     # every solve's peak passes the two-density check (the session-1 front-holder solve, whose peak sat on the sharp
     # seat-step corner, was re-run with those corners in not_converged)
@@ -92,7 +90,6 @@ def test_every_solve_in_equilibrium_and_quoted_peaks_converged():
     sys.path.insert(0, str(REPO))
     from docs.fe.riser.run_fe_riser import riser_rear_not_converged
     reg = {e["fe_key"] for e in _j(MANIFEST_D)["entries"]} if MANIFEST_D.is_file() else set()
-    assert set(FAILING_SPOT_KEYS) <= {c["fe_key"] for c in cases.values()}
     for name, c in cases.items():
         if c["fe_key"] in HELD_BACK_KEYS:
             # Gabriel 12-09: the unconverged global dry-fire record is held back (not registered, not quoted); its
@@ -265,3 +262,14 @@ def test_riser_right_is_the_tagged_mirror():
         ck = meta["check"]
         assert ck["n_matching_points"] >= 20 and ck["max_rel_diff_pct"] <= 5.0
         assert ck["peak_within_one_element"] and ck["peak_value_within_5pct"]
+
+
+def test_riser_bodies_7075_other_parts_6061():
+    """FE-RISER-MAT (Gabriel 12-09: "In this case I'll make it 7075"): every RiserLeft/RiserRight field is quoted at
+    7075-T6 Sy 503 MPa; the retainers, limb holders and RiserClamp stay 6061-T6 Sy 276 MPa."""
+    ents = _j(MANIFEST_D)["entries"]
+    riser = [e for e in ents if e["part"] in ("RiserLeft#1", "RiserRight#1")]
+    assert len(riser) >= 4 and {e["part"] for e in riser} == {"RiserLeft#1", "RiserRight#1"}
+    for e in ents:
+        want = (503.0, "7075-T6") if e in riser else (276.0, "6061-T6")
+        assert e["allowable_MPa"] == want[0] and e["allowable_name"].startswith(want[1]), (e["part"], e["load_case"])
