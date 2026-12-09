@@ -787,8 +787,8 @@ function syncTreeLi(li, node, st) {
   m.className = `efmark ${x.kind}`;
   m.textContent = x.tag;
   m.dataset.u = x.kind === "value" ? String(x.u) : "";
-  m.style.background = x.kind === "value" ? x.colour : NO_SIM_CSS; // TWIN-UI4-B: no value = hatched 0.0 purple
-  m.style.color = x.kind === "value" && x.u > 0.45 && x.u <= 1 ? "#111" : "#fff";
+  m.style.background = x.kind === "value" ? x.colour : NO_SIM_CSS; // no value = plain grey (Gabriel 12-09)
+  m.style.color = x.kind !== "value" || (x.u > 0.45 && x.u <= 1) ? "#111" : "#fff";
   m.title = x.kind === "value" ? `${x.part} · ${x.row}` : x.kind === "none" ? `modelled (${x.parts.join(", ")}), no value here: ${x.why}` : `no model${x.group ? `: ${x.group}` : ""}`;
 }
 

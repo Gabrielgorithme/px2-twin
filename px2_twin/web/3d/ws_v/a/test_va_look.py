@@ -1,8 +1,8 @@
 """TWIN-UI4-B: the workstation look (dark theme, the no-sim-value cue, effort colours off with the real materials).
 
 Static: every CAD product of the p2_pick mesh export maps to a CAD appearance (looks.js REAL_RULES), limbs black;
-the no-value colour is the scale's 0.0; LF, no external URL. Browser: the page's ?lookcheck=1 self-check (Dark,
-the hatch on every no-value part and on none with a value, the legend line, Materials: limbs black, cam and midarm
+the no-value colour is plain grey, not the scale's 0.0 (Gabriel 12-09); LF, no external URL. Browser: the page's
+?lookcheck=1 self-check (Dark, every no-value part plain grey and no part hatched, the legend line, Materials: limbs black, cam and midarm
 7075, handle 6061, nut tool steel, LimbClampSpacer PLA), then ?lookcheck=2 on the same browser profile: both
 choices remembered (localStorage). Headless Edge/Chrome via dump_dom (browsers closed by browser_life). Run from
 PowerShell, not Git Bash (docs/twin_ui/README.md).
@@ -67,11 +67,14 @@ def test_every_cad_part_has_a_cad_appearance():
         assert keys.get(prod) == k, (prod, keys.get(prod), k)
 
 
-def test_no_value_is_the_zero_colour():
+def test_no_value_is_grey_not_the_zero_colour():
+    # Gabriel 12-09: no sim value = plain grey #8a8f98 (no hatch); a real 0.0 keeps the scale's first colour
     t = (V3D / "effort.js").read_text(encoding="utf-8")
-    assert 'export const NO_MODEL = EFFORT_STOPS[0][1];' in t and 'export const NO_VALUE = EFFORT_STOPS[0][1];' in t
+    assert 'export const NO_SIM_GREY = "#8a8f98";' in t
+    assert 'export const NO_MODEL = NO_SIM_GREY;' in t and 'export const NO_VALUE = NO_SIM_GREY;' in t
     assert '[0.0, "#440154"]' in t
-    assert "repeating-linear-gradient" in t and "uHatch" in t
+    assert 'export const NO_SIM_HATCH_ON = false;' in t
+    assert "repeating-linear-gradient" in t and "uHatch" in t  # the hatch machinery is kept, switched off
 
 
 def test_lf_and_no_external_urls():
@@ -101,8 +104,8 @@ def test_dark_cue_materials_and_remembered(tmp_path, twin_server):
     r = _look(tmp_path, twin_server, "1")
     assert r["dark"] and r["dark_bg"], r
     assert r["effort_on"] and r["n_novalue"] > 0 and r["n_value"] > 0, r
-    assert r["novalue_purple_hatched"] and r["value_not_hatched"], r
-    assert r["legend_line"] == "hatched purple = no sim value (not a 0.0)" and r["legend_swatch_hatched"], r
+    assert r["novalue_grey_plain"] and r["value_not_hatched"], r
+    assert r["legend_line"] == "grey = no sim value (not a 0.0)" and r["legend_swatch_grey"], r
     assert r["materials_on"] and r["unassigned"] == [] and r["limbs_black"] and r["legend_hidden"], r
     assert r["pass"] is True, r
     r2 = _look(tmp_path, twin_server, "2")  # same profile, no theme / colour parameter

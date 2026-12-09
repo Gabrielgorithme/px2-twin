@@ -163,7 +163,7 @@ export async function lookCheck(mode) {
     res.dark = body.classList.contains("va-dark") && store.get(KEY_THEME) === "dark";
     const bg = S.looks.bg?.realistic;
     res.dark_bg = !!bg && bg === look.darkBg.realistic;
-    // no-value cue: every part without a value is hatched, in the 0.0 colour; every part with a value is not
+    // no-value cue (Gabriel 12-09): every part without a value is plain grey #8a8f98, not hatched; no part with a value is hatched
     const st = S.effort.state;
     const rows = S.parts.map((p) => ({ node: p.node, kind: st[p.node]?.kind, colour: p.mesh.material.userData.colour, hatched: p.mesh.material.userData.hatched, h: p.mesh.material.userData.hatch?.value }));
     const nv = rows.filter((r) => r.kind && r.kind !== "value");
@@ -171,11 +171,12 @@ export async function lookCheck(mode) {
     res.effort_on = S.effortOn;
     res.n_novalue = nv.length;
     res.n_value = val.length;
-    res.novalue_purple_hatched = nv.length > 0 && nv.every((r) => r.colour === "#440154" && r.hatched === true && r.h === 1);
+    res.novalue_grey_plain = nv.length > 0 && nv.every((r) => r.colour === "#8a8f98" && r.hatched === false && r.h === 0);
     res.value_not_hatched = val.length > 0 && val.every((r) => r.hatched === false && r.h === 0);
     const leg = document.querySelector("#ws-contour .nosim");
     res.legend_line = leg ? leg.textContent.trim() : null;
-    res.legend_swatch_hatched = !!leg && /repeating-linear-gradient/.test(leg.querySelector("i")?.style.background || "");
+    const legBg = leg?.querySelector("i")?.style.background || "";
+    res.legend_swatch_grey = !!leg && !/repeating-linear-gradient/.test(legBg) && /rgb\(138, 143, 152\)|#8a8f98/i.test(legBg);
     // materials: the effort colours off, the realistic look, each CAD part in its CAD material's appearance
     document.querySelector('#va-colour [data-colour="materials"]').click();
     await wait(300);
@@ -189,8 +190,8 @@ export async function lookCheck(mode) {
     res.keys = { cam: keyOf(/^(Mirror)?LeftCam$/), midarm: keyOf(/^PlateMidarmV2/), handle: keyOf(/^HandleLeft$/), nut: keyOf(/^NutV2$/),
       spacer: keyOf(/LimbClampSpacer/), slider: keyOf(/Oblong Slider/), dowel: keyOf(/Dowel/), screw: keyOf(/^M\dx/) };
     res.legend_hidden = getComputedStyle(document.getElementById("ws-contour")).display === "none";
-    res.pass = res.dark && res.dark_bg && res.effort_on && res.novalue_purple_hatched && res.value_not_hatched && !!res.legend_line &&
-      res.legend_swatch_hatched && res.materials_on && !res.unassigned.length && res.limbs_black && res.legend_hidden &&
+    res.pass = res.dark && res.dark_bg && res.effort_on && res.novalue_grey_plain && res.value_not_hatched && !!res.legend_line &&
+      res.legend_swatch_grey &&res.materials_on && !res.unassigned.length && res.limbs_black && res.legend_hidden &&
       res.keys.cam.join() === "al7075" && res.keys.midarm.join() === "al7075" && res.keys.handle.join() === "al6061" &&
       res.keys.nut.join() === "toolsteel" && res.keys.spacer.join() === "pla" && res.keys.slider.join() === "iglidur" &&
       res.keys.dowel.join() === "dowel" && res.keys.screw.join() === "screw";

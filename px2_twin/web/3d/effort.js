@@ -22,20 +22,24 @@ export const EFFORT_STOPS = [
   [0.6, "#22a884"], [0.7, "#44bf70"], [0.8, "#7ad151"], [0.9, "#bddf26"], [1.0, "#fde725"],
 ];
 export const OVER_LIMIT = "#e8112d"; // u > 1.0: stress above the allowable
-// TWIN-UI4-B (Gabriel 12-05): a part with no sim value takes the scale's 0.0 colour (the viridis purple), with ONE cue
-// that sets it apart from a real 0.0: a fine diagonal hatch (light stripes over the purple), in 3D (screen-space, so
-// it stays fine at any zoom), on the tree tags and in the legends. Was grey (#8a8f98 no model, #c9ccd2 no value here).
-// The words still tell the two kinds apart ("no model" / "no value here"); the colour and the hatch are the same.
-export const NO_MODEL = EFFORT_STOPS[0][1]; // no effort row for this part
-export const NO_VALUE = EFFORT_STOPS[0][1]; // a modelled part with no value at this sample (phase or load absent)
+// Gabriel 12-09: a part with no sim value is plain standard grey again (the pre-TWIN-UI4-B no-model grey), no hatch,
+// in 3D, on the tree tags and in the legends. A real 0.0 stays the scale's first colour (#440154), so grey is never
+// read as a value. The words still tell the two kinds apart ("no model" / "no value here"); the colour is the same.
+// (TWIN-UI4-B, 12-05, had made them the 0.0 purple with a hatch; the hatch machinery below is kept, switched off.)
+export const NO_SIM_GREY = "#8a8f98";
+export const NO_MODEL = NO_SIM_GREY; // no effort row for this part
+export const NO_VALUE = NO_SIM_GREY; // a modelled part with no value at this sample (phase or load absent)
+export const NO_SIM_HATCH_ON = false; // Gabriel 12-09: hatch off (true brings the TWIN-UI4-B hatch back, tune its colours)
 // TWIN-HATCH (Gabriel 12-05): the stripes were 60 % of #d9cfe6 over the purple, loud on most of the assembly. Now 20 %:
 // still visible up close, a no-value part still told from a real 0.0. The legend swatch shows the same blend.
 export const NO_SIM_HATCH_MIX = 0.2; // share of the stripe colour on a hatched part (3D); was 0.6
 export const NO_SIM_HATCH_RGB = "#776384"; // the stripe as it lands on the purple: NO_SIM_HATCH_MIX of #d9cfe6, mixed in linear RGB
 const NO_SIM_HATCH_LIN = "0.6939, 0.6240, 0.7913"; // the stripe colour #d9cfe6 in linear RGB (the shader's colour space)
-// CSS of a hatched no-value swatch (legends, tags): the same purple, the same stripes as the 3D parts
-export const NO_SIM_CSS = `${NO_VALUE} repeating-linear-gradient(135deg, ${NO_SIM_HATCH_RGB} 0 1px, transparent 1px 6px)`;
-export const NO_SIM_LEGEND = "hatched purple = no sim value (not a 0.0)";
+// CSS of a no-value swatch (legends, tags): the same colour as the 3D parts (hatched only when NO_SIM_HATCH_ON)
+export const NO_SIM_CSS = NO_SIM_HATCH_ON
+  ? `${NO_VALUE} repeating-linear-gradient(135deg, ${NO_SIM_HATCH_RGB} 0 1px, transparent 1px 6px)`
+  : NO_VALUE;
+export const NO_SIM_LEGEND = "grey = no sim value (not a 0.0)";
 
 // The 3D cue: a screen-space 45 degree hatch, switched per material by userData.hatch.value (0 / 1). One shader for
 // every effort material (same cache key), so switching the cue never recompiles. Works on the standard (realistic)
@@ -237,9 +241,10 @@ export class EffortView {
 
   _writeMat(m, st) {
     m.color.set(st.colour);
-    m.userData.hatch.value = st.kind === "value" ? 0 : 1; // TWIN-UI4-B: the no-value cue
+    const hatched = NO_SIM_HATCH_ON && st.kind !== "value"; // TWIN-UI4-B no-value cue, off since 12-09
+    m.userData.hatch.value = hatched ? 1 : 0;
     m.userData.hatchPx.value = HATCH_PX;
-    m.userData.hatched = st.kind !== "value";
+    m.userData.hatched = hatched;
     m.userData.colour = st.colour;
   }
 

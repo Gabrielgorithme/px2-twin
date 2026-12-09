@@ -6,7 +6,7 @@
 //   - Chrome of the figure (paper, grid, plates, ink, frames, tag boxes): dark paper, light ink.
 //   - Series and signal colours (blue, orange, ... the limit red, the amber and green of the verdicts): the same hue,
 //     lighter, so they keep their contrast on the dark paper.
-//   - The effort scale (effort.js) and the no-model purple are DATA: they pass through untouched (and are drawn
+//   - The effort scale (effort.js) and the no-model grey are DATA: they pass through untouched (and are drawn
 //     opaque in dark, so a part is the legend's colour, not a blend with the paper).
 // Contrast against the dark paper is checked by numbers in ws_v/a/test_va_theme.py (?themecheck=1).
 export const PAPER_DARK = "#1f2329";
