@@ -43,6 +43,8 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
     - First case: FE-MOVE, option (a). Its refinement is FE-MOVE2, held for later.
     - Accuracy notes are small and muted next to the part's name, with the details on hover or tap. Nothing goes over the 3D view.
     - A black (OLED) theme is wanted (VIEW-BLACK).
+    - **FE colour scale (Gabriel 12-09):** the classic Abaqus 12-band rainbow, blue → light blue → cyan → green → yellow → orange → red, with no purple; above 1.0 it shows dark red #8B0000. The effort scale is unchanged.
+    - **Riser (Gabriel 12-09, FE-RISER):** "Test change approved for failing riser": the RiserLeft dry-fire slot end (344.7 MPa against yield 276 MPa, margin 0.80, converged) is recorded as a failing spot, and only that spot is exempt from the u < 1 test. No resize until the twin is complete. "Riser mirrored I don't see any issue with that": RiserRight shows RiserLeft's fields mirrored, tagged approximate. Its own solve and the global dry-fire record wait for Winder.
 - **Cam: 7075-T6** (Gabriel, 12-03; the CAD's 6061-T6 was never confirmed). **Machining fixtures (Gabriel):** a 10 mm expanding pin in the bearing bore (bore stays ≥ Ø10) and one in a string post hole of at least Ø6: the H1 cable eye post keeps its Ø6.97 through hole; the R4.0 primary post stays solid.
 
 ## 3. Trigger (TRIG-14, TRIG-23 → TRIG-03 → TRIG-CHK1, TRIG-CHK2 → CAD)
@@ -67,7 +69,10 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - TRIG-22 therefore compares Ø4, Ø5 and the fallback A6 with every part change each one forces, and recommends one. Any loaded wall under 2.0 mm is flagged with its number.
 - **Dowel pins (coordinator, 12-04 06:45, from TWIN-12):** every Ø3 dowel in the lever, midarm and carriage (3x27, 3x33 and the rest) is a **hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa)**, not generic alloy steel. TWIN-12: the 3x27 crank pin reaches 581 MPa at the rear stop at E40, which is 0.94 of generic alloy steel (620 MPa) and 0.45 of a hardened dowel. Buy lists, CAD materials and the twin's allowables use the hardened dowel. Gabriel may veto.
 
-## 5. The one authorised test edit (Gabriel, 12-02 08:30)
+## 5. Authorised test edits
+**12-09 (Gabriel, his own words):** "Test change approved for failing riser". FE-RISER may exempt exactly the recorded RiserLeft dry-fire slot-end spot from `test_every_solve_in_equilibrium_and_quoted_peaks_converged`'s u < 1 check. Every other solve keeps u < 1, and the equilibrium and convergence checks stay. The coordinator's change to the `test_fe_tex` self-test page wait (300 s to 600 s, every assertion unchanged) was left to the coordinator by Gabriel the same morning.
+
+**12-02 08:30 (Gabriel):**
 In TRIG-22 only: scope the `slider_beam` all-PASS test to its 3 original rows and add the 2 rear-pin FAIL rows to golden. Nothing else in tests or checks changes. Quote this paragraph in the commit message.
 
 ## 6. SolidWorks (tasks marked `needs_sw`)
