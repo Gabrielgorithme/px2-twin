@@ -1,0 +1,1303 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "CableKnob#1",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 1326,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "678f642f477bfbcf5276186a47e0c68ca98221df228462caf30aa98b490a0075",
+ "load_case": "dry_fire_brace_knob",
+ "case_group": "dry_fire",
+ "load_applied": "Ts 1000 N reference along the brace cable direction of knob (b) (0.7533, 0.6577), cord bearing on the groove; M6 head as a rigid bonded seat, underside on the ear (preloaded joint); solved on the twin's own knob mesh (decision 9)",
+ "allowable_MPa": 276.0,
+ "allowable_name": "6061-T6 Sy 276 MPa (rows.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "dry_fire_brace_knob.vm.f16",
+  "u": "dry_fire_brace_knob.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "linear elastic: scales with Ts; dry fire above u 1 is past yield (valid_u_max)",
+ "scaling": {
+  "mode": "linear",
+  "channel": "Ts_N",
+  "ref_load_N": 1000.0,
+  "ref_source": "FE reference load 1000 N; Ts_N from the twin timeline",
+  "ratio_check": null,
+  "valid_u_max": 1.0,
+  "note": "linear elastic: scales with Ts; dry fire above u 1 is past yield (valid_u_max)"
+ },
+ "not_converged": [
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 0 deg",
+   "at_B": [
+    -181.787,
+    27.677,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    370,
+    1141,
+    1287
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 9 deg",
+   "at_B": [
+    -181.866,
+    28.678,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    371,
+    1142
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 18 deg",
+   "at_B": [
+    -182.1,
+    29.655,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    372,
+    1143
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 27 deg",
+   "at_B": [
+    -182.484,
+    30.582,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    373,
+    1144
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 36 deg",
+   "at_B": [
+    -183.009,
+    31.439,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    373,
+    374,
+    1144,
+    1145
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 45 deg",
+   "at_B": [
+    -183.661,
+    32.202,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    374,
+    375,
+    1145,
+    1146
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 54 deg",
+   "at_B": [
+    -184.425,
+    32.855,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    375,
+    376,
+    1146,
+    1147
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 63 deg",
+   "at_B": [
+    -185.281,
+    33.379,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    376,
+    1147
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 72 deg",
+   "at_B": [
+    -186.209,
+    33.764,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    377,
+    1148
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 81 deg",
+   "at_B": [
+    -187.186,
+    33.998,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    378,
+    1149
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 90 deg",
+   "at_B": [
+    -188.187,
+    34.077,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    379,
+    1150
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 99 deg",
+   "at_B": [
+    -189.188,
+    33.998,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    380,
+    1151
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 108 deg",
+   "at_B": [
+    -190.165,
+    33.764,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    381,
+    1152
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 117 deg",
+   "at_B": [
+    -191.092,
+    33.379,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    382,
+    1153
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 126 deg",
+   "at_B": [
+    -191.949,
+    32.855,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    382,
+    383,
+    1153,
+    1154
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 135 deg",
+   "at_B": [
+    -192.712,
+    32.202,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    383,
+    384,
+    1154,
+    1155
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 144 deg",
+   "at_B": [
+    -193.364,
+    31.439,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    384,
+    385,
+    1155,
+    1156
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 153 deg",
+   "at_B": [
+    -193.889,
+    30.582,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    385,
+    1156
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 162 deg",
+   "at_B": [
+    -194.274,
+    29.655,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    386,
+    1157
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 171 deg",
+   "at_B": [
+    -194.508,
+    28.678,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    387,
+    1158
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 180 deg",
+   "at_B": [
+    -194.587,
+    27.677,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    369,
+    1123,
+    1269
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 189 deg",
+   "at_B": [
+    -194.508,
+    26.676,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1124,
+    1270
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 198 deg",
+   "at_B": [
+    -194.274,
+    25.699,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1125,
+    1271
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 207 deg",
+   "at_B": [
+    -193.889,
+    24.771,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1126,
+    1272
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 216 deg",
+   "at_B": [
+    -193.364,
+    23.915,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1126,
+    1127,
+    1272,
+    1273
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 225 deg",
+   "at_B": [
+    -192.712,
+    23.151,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1127,
+    1128,
+    1273,
+    1274
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 234 deg",
+   "at_B": [
+    -191.949,
+    22.499,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1128,
+    1129,
+    1274,
+    1275
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 243 deg",
+   "at_B": [
+    -191.092,
+    21.974,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1129,
+    1275
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 252 deg",
+   "at_B": [
+    -190.165,
+    21.59,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1130,
+    1276
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 261 deg",
+   "at_B": [
+    -189.188,
+    21.356,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1131,
+    1277
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 270 deg",
+   "at_B": [
+    -188.187,
+    21.277,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1132,
+    1278
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 279 deg",
+   "at_B": [
+    -187.186,
+    21.356,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1133,
+    1279
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 288 deg",
+   "at_B": [
+    -186.209,
+    21.59,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1134,
+    1280
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 297 deg",
+   "at_B": [
+    -185.281,
+    21.974,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1135,
+    1281
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 306 deg",
+   "at_B": [
+    -184.425,
+    22.499,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1135,
+    1136,
+    1281,
+    1282
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 315 deg",
+   "at_B": [
+    -183.661,
+    23.151,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1136,
+    1137,
+    1282,
+    1283
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 324 deg",
+   "at_B": [
+    -183.009,
+    23.915,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1137,
+    1138,
+    1283,
+    1284
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 333 deg",
+   "at_B": [
+    -182.484,
+    24.771,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1138,
+    1284
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 342 deg",
+   "at_B": [
+    -182.1,
+    25.699,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1139,
+    1285
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 351 deg",
+   "at_B": [
+    -181.866,
+    26.676,
+    22.0
+   ],
+   "radius_mm": 0.75,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1140,
+    1286
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 0 deg",
+   "at_B": [
+    -184.987,
+    27.677,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    388,
+    427,
+    1254,
+    1301
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 15 deg",
+   "at_B": [
+    -185.096,
+    28.505,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    389,
+    428
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 30 deg",
+   "at_B": [
+    -185.416,
+    29.277,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    390,
+    429
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 45 deg",
+   "at_B": [
+    -185.924,
+    29.94,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    391,
+    392,
+    430,
+    431
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 60 deg",
+   "at_B": [
+    -186.587,
+    30.448,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    392,
+    393,
+    431,
+    432
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 75 deg",
+   "at_B": [
+    -187.358,
+    30.768,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    393,
+    394,
+    432,
+    433
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 90 deg",
+   "at_B": [
+    -188.187,
+    30.877,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    394,
+    395,
+    433,
+    434
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 105 deg",
+   "at_B": [
+    -189.015,
+    30.768,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    395,
+    396,
+    434,
+    435
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 120 deg",
+   "at_B": [
+    -189.787,
+    30.448,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    396,
+    397,
+    435,
+    436
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 135 deg",
+   "at_B": [
+    -190.45,
+    29.94,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    397,
+    398,
+    436,
+    437
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 150 deg",
+   "at_B": [
+    -190.958,
+    29.277,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    399,
+    438
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 165 deg",
+   "at_B": [
+    -191.278,
+    28.505,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    400,
+    439
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 180 deg",
+   "at_B": [
+    -191.387,
+    27.677,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    368,
+    426,
+    1241,
+    1288
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 195 deg",
+   "at_B": [
+    -191.278,
+    26.849,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1242,
+    1289
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 210 deg",
+   "at_B": [
+    -190.958,
+    26.077,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1243,
+    1290
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 225 deg",
+   "at_B": [
+    -190.45,
+    25.414,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1244,
+    1245,
+    1291,
+    1292
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 240 deg",
+   "at_B": [
+    -189.787,
+    24.906,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1245,
+    1246,
+    1292,
+    1293
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 255 deg",
+   "at_B": [
+    -189.015,
+    24.586,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1246,
+    1247,
+    1293,
+    1294
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 270 deg",
+   "at_B": [
+    -188.187,
+    24.477,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1247,
+    1248,
+    1294,
+    1295
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 285 deg",
+   "at_B": [
+    -187.358,
+    24.586,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1248,
+    1249,
+    1295,
+    1296
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 300 deg",
+   "at_B": [
+    -186.587,
+    24.906,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1249,
+    1250,
+    1296,
+    1297
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 315 deg",
+   "at_B": [
+    -185.924,
+    25.414,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1250,
+    1251,
+    1297,
+    1298
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 330 deg",
+   "at_B": [
+    -185.416,
+    26.077,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1252,
+    1299
+   ]
+  },
+  {
+   "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 345 deg",
+   "at_B": [
+    -185.096,
+    26.849,
+    18.9
+   ],
+   "radius_mm": 0.6,
+   "values_MPa": [
+    46.1,
+    46.73
+   ],
+   "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
+   "vertices": [
+    1253,
+    1300
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 46.57,
+  "fe_at_B": [
+   -192.957,
+   23.783,
+   20.67
+  ],
+  "twin_vm_MPa": 46.35,
+  "twin_u": 0.168,
+  "twin_at_B": [
+   -192.904,
+   23.719,
+   20.669
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 46.35,
+  "at_B": [
+   -192.904,
+   23.719,
+   20.669
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-KNOB (docs/fe/knob/fe_knob.py), knobtwin_brace_1",
+ "fe_case": "knobfield_brace_CableKnob1",
+ "fe_key": "d7a9a4bce2706b61",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.084,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.005,
+  "element_size_at_peak_mm": 0.172,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -0.46,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 87,
+  "n_surface_points": 1326,
+  "max_rel_diff_pct": 0.01,
+  "p95_rel_diff_pct": 0.0,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.013
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 46.35,
+  "at_B": [
+   -192.904,
+   23.719,
+   20.669
+  ],
+  "n_masked_vertices": 130
+ }
+}
