@@ -69,3 +69,25 @@ applied 3790 N, equilibrium 0.00 %.
    the queue, so it goes to the next session rather than being killed half-way on Winder.
 
 ## Next steps
+
+Done in session 1 (committed): the converged whole-riser dry fire (508ec309ab445a78) recorded and quoted at Sy 503,
+its RiserLeft field and the RiserRight mirror registered in `manifest.d/FE-RISER2.json` and exported (`export-all`:
+2 exported). The code for the rest is in place and tested.
+
+Left (Winder until 12-10 10:00; each whole-riser solve is 12.6 GB and about 30 min on Winder, it cannot run on the
+MSI):
+1. **RiserClamp dry fire with the new clamp-seat load** (2406 N per side from 508ec309ab445a78, was 2390 N from the
+   old record): `python docs/fe/riser/run_fe_riser.py --stage s3:clamp:dry_fire_EA300_E40` (h 1.5 + groove ball,
+   a few minutes, its field stays held back: FE-RISER decision 19). Until it runs,
+   `test_clamp_loaded_by_the_riser_seat_reactions` fails: the clamp record still names the old riser key
+   606b230d42945f75. The old clamp result was 42.9 MPa; the seat load moves by +0.7 %, so expect about 43 MPa
+   (margin about 6.4 on 6061-T6).
+2. **RiserRight's own solves**: `python docs/fe/riser/run_fe_riser.py --stage s3:right:latched_E40,shot_154gr_E40`
+   (cache keys 7c3070cfe0b150e9 latched, 3beeac592c37e423 shot; PARDISO on Winder, nothing cached yet). Then
+   `python docs/fe/riser/compare_right.py` (writes `right_vs_mirror.json`), then
+   `python docs/fe/riser/register_fields.py` and `python -m tools.fe export-all` twice (second run 0 exported).
+   If both states agree within 5 % the approximate tag is dropped on all three RiserRight entries (the mirror
+   holds); otherwise the solved latched/shot fields replace the mirrors (dry fire stays the tagged mirror, or solve
+   `riser_right_case(dry_fire_EA300_E40)` too, key 543db0569681a238, after adding the slot balls of
+   `riser_dry_case`).
+3. Targeted tests: `python -m pytest tests/test_line_endings.py tests/test_fe_riser.py`.
