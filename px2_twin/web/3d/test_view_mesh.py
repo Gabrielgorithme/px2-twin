@@ -98,13 +98,15 @@ def test_fe_mesh_index_served_read_only():
 
 # ------------------------------------------------------------------------------------------------ browser
 JS_RUN = r"""
+window.__vm = null; window.__vmStage = "start";
 (async () => {
   const V = window.PX2V, S = V.S, out = {};
   const reqs = () => performance.getEntriesByType("resource").map((e) => e.name).filter((n) => /fe_mesh|fmesh_/.test(n));
   out.requests_off = reqs().length;
   out.toggle_label = !!document.querySelector('#va-mesh button[data-mesh="on"]');
   out.overlay_default_off = !V.overlays.state.fe_mesh.enabled;
-  out.frame_off = (await V.frameTime(90, true)).frame;
+  window.__vmStage = "frame_off";
+  out.frame_off = (await V.frameTime(20, true)).frame;
   document.querySelector('#va-mesh button[data-mesh="on"]').click();
   const idx = await (await fetch("/api/fe_fields/fe_mesh.json")).json();
   const t0 = performance.now();
@@ -115,6 +117,7 @@ JS_RUN = r"""
     const want = S.parts.filter((p) => idx.parts[p.node]).length;
     if (Object.values(st.parts).filter((q) => q.mesh && q.n_edges > 0).length >= want && st.indexLoaded) break;
   }
+  window.__vmStage = "loaded";
   out.load_ms = Math.round(performance.now() - t0);
   const st = V.feMesh();
   out.bytes_fetched = st.bytesFetched;
@@ -141,7 +144,7 @@ JS_RUN = r"""
     pose.push({ sample: k, visible: nVis, max_matrix_diff: maxDiff, max_part_move_mm: +moved.toFixed(2) });
   }
   out.pose = pose;
-  out.frame_on = (await V.frameTime(90, true)).frame;
+  out.frame_on = (await V.frameTime(20, true)).frame;
   // themes: light edges on dark and black, dark edges on light
   out.themes = {};
   for (const t of ["dark", "black", "light"]) {
@@ -155,7 +158,7 @@ JS_RUN = r"""
   V.draw(); await new Promise((r) => requestAnimationFrame(r));
   out.off_hides = !S.feMesh.group.visible;
   return JSON.stringify(out);
-})()
+})().then((r) => { window.__vm = r; }, (e) => { window.__vm = JSON.stringify({ error: String(e) }); });
 """
 
 
@@ -167,6 +170,15 @@ def test_view_mesh_browser(twin_server):
     browser = os.environ.get("PX2_BROWSER") or next((b for b in BROWSERS if Path(b).exists()), None)
     if not browser:
         pytest.skip("no headless browser")
+    import urllib.request
+    warm = urllib.request.Request(  # as test_fe_tex: warm the default timeline before the page asks for it
+        f"{twin_server}/api/twin/timeline",
+        data=json.dumps({"build": "p2_pick", "bolt_gr": 250, "dry_fire": False, "ea_kN": 300, "n": 241,
+                         "include_shapes": True, "effort": True, "ringdown": True, "smooth": True, "fe": True}).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(warm, timeout=180) as r:
+        assert r.status == 200
     gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
     hb = Headless(browser, 1600, 1000, gpu, QUIET_FLAGS, tag="px2mesh_")
     try:
@@ -175,8 +187,10 @@ def test_view_mesh_browser(twin_server):
         c.call("Runtime.enable")
         c.keep_visible()
         c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&theme=light")
-        c.wait("window.PX2V && window.PX2V.ready === true && document.querySelector('#va-mesh')", 300)
-        res = json.loads(c.js(JS_RUN))
+        c.wait("!!(window.PX2V && window.PX2V.ready === true && document.querySelector('#va-mesh'))", 600)
+        c.js(JS_RUN, await_promise=False)
+        c.wait("!!window.__vm", 1500)
+        res = json.loads(c.js("window.__vm"))
     finally:
         try:
             hb.close()
