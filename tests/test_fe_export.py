@@ -91,9 +91,9 @@ def test_export_all_writes_nothing_and_never_solves(monkeypatch):
 def test_midplate_on_the_post_groove_study():
     for part in ("SliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2"):
         meta = json.loads((twin.FIELDS / part / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))
-        assert meta["fe_key"] == "0be9d9e03202f3f8"
+        assert meta["fe_key"] == "051d2348a7a76a2e"  # FE-MOVE2: 0be9d plus h 0.5 at the slot end and rear hole
         assert meta["display_mesh"] and meta["scaling"]["mode"] == "moving"
-        assert meta["scaling"]["station_cache"] == "moving_midplate_v3"
+        assert meta["scaling"]["station_cache"] == "moving_midplate_v4"
 
 
 def test_tensioner_and_limbclamp_sit_on_the_final_cad():

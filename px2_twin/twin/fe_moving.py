@@ -415,21 +415,54 @@ def moving_content_key(enc: dict) -> str:
     return h.hexdigest()[:12]
 
 
+# DESIGN_LOCK: committed files stay under 50 MB. A fine texture over FINE_SPLIT_BYTES is written as two files on a row
+# boundary: rows [0, K) in mv_<key>.fine.rgba16f (holds the lite prefix, read by HTTP Range) and rows [K, n_rows) in
+# mv_<key>.fine2.rgba16f (names["fine2"]); K = ceil(n_rows / 2). Readers concatenate the two (fine_part_paths).
+FINE_SPLIT_BYTES = 45_000_000
+
+
+def fine_split_rows(n_rows: int, row_bytes: int) -> int:
+    """Rows in the first fine file: n_rows when the texture fits in one file, else ceil(n_rows / 2)."""
+    if n_rows * row_bytes <= FINE_SPLIT_BYTES:
+        return int(n_rows)
+    return int((n_rows + 1) // 2)
+
+
 def pack_content(enc: dict, folder: Path) -> tuple[str, dict[str, str]]:
-    """Write content-addressed mv_<key>.{coarse.rgba16f,fine.rgba16f,row.f32} idempotently; return (key, names)."""
+    """Write content-addressed mv_<key>.{coarse.rgba16f,fine.rgba16f[,fine2.rgba16f],row.f32} idempotently;
+    return (key, names). The key hashes the whole fine texture, split or not."""
     folder.mkdir(parents=True, exist_ok=True)
     key = moving_content_key(enc)
+    fine = np.ascontiguousarray(enc["fine"])
+    n_rows = int(fine.shape[0])
+    row_bytes = int(fine[:1].nbytes) if n_rows else 0
+    k_rows = fine_split_rows(n_rows, row_bytes) if n_rows else 0
     names = {
         "coarse": f"mv_{key}.coarse.rgba16f",
         "fine": f"mv_{key}.fine.rgba16f",
         "row": f"mv_{key}.row.f32",
     }
+    blobs = {"coarse": enc["coarse"], "fine": fine[:k_rows] if n_rows else fine, "row": enc["row"]}
+    if n_rows and k_rows < n_rows:
+        names["fine2"] = f"mv_{key}.fine2.rgba16f"
+        blobs["fine2"] = fine[k_rows:]
     for k, fname in names.items():
         p = folder / fname
-        raw = np.ascontiguousarray(enc[k]).tobytes()
+        raw = np.ascontiguousarray(blobs[k]).tobytes()
         if not p.is_file() or p.stat().st_size != len(raw):
             p.write_bytes(raw)
     return key, names
+
+
+def fine_part_paths(fine_path: Path) -> list[Path]:
+    """The fine texture's files in row order: [fine] or [fine, fine2] when the sibling second part exists."""
+    fp = Path(fine_path)
+    name = fp.name
+    if ".fine." in name:
+        p2 = fp.with_name(name.replace(".fine.", ".fine2.", 1))
+        if p2.is_file():
+            return [fp, p2]
+    return [fp]
 
 
 _ENC_CACHE: dict[tuple, dict] = {}
@@ -440,7 +473,9 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
     cp = Path(coarse_path).resolve()
     fp = Path(fine_path).resolve()
     rp = Path(row_path).resolve()
-    cs, fs, rs = cp.stat(), fp.stat(), rp.stat()
+    cs, rs = cp.stat(), rp.stat()
+    fparts = [q.resolve() for q in fine_part_paths(fp)]
+    fstats = [q.stat() for q in fparts]
     n_coarse = int(axis["n_coarse"])
     window = int(axis["window"])
     n_rows = int(axis["n_rows"])
@@ -449,7 +484,7 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
     max_windows = int(axis.get("max_windows", 1 if n_rows > 0 else 0))
     key = (
         str(cp), cs.st_size, cs.st_mtime_ns,
-        str(fp), fs.st_size, fs.st_mtime_ns,
+        tuple((str(q), st.st_size, st.st_mtime_ns) for q, st in zip(fparts, fstats)),
         str(rp), rs.st_size, rs.st_mtime_ns,
         ratio, n_fine, n_coarse, window, n_rows, max_windows,
     )
@@ -461,7 +496,7 @@ def load_moving_encoded(coarse_path: Path, fine_path: Path, row_path: Path, axis
     n_verts = int(len(row))
     coarse = np.fromfile(cp, dtype="<f2").reshape((n_verts, 2 * n_coarse, 4))
     fine = (
-        np.fromfile(fp, dtype="<f2").reshape((n_rows, 2 * window, 4))
+        np.concatenate([np.fromfile(q, dtype="<f2") for q in fparts]).reshape((n_rows, 2 * window, 4))
         if n_rows > 0
         else np.zeros((0, 2 * window, 4), dtype="<f2")
     )

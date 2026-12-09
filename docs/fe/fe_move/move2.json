@@ -187,5 +187,126 @@
    83
   ],
   "pass_all": false
+ },
+ "convergence": {
+  "method": "station model (both plates, MID-BR pick supports and tie) with the frame's two pins as flat 3 mm patches, spot balls at h 0.5 vs h 0.25; u = vm / 455; peak_change_pct: fine field interpolated onto the coarse surface nodes; peak_change_own_pct: each mesh's own surface-node peak",
+  "rows": [
+   {
+    "sample": 83,
+    "spot": "front_slot_rear_end",
+    "n_surface_nodes": 250,
+    "peak_u_h0p5": 0.37474,
+    "peak_u_h0p25": 0.38369,
+    "peak_change_pct": -2.33,
+    "peak_u_h0p25_own": 0.40514,
+    "peak_change_own_pct": -7.5,
+    "peak_at_h0p5": [
+     -180.32,
+     6.42,
+     15.03
+    ],
+    "peak_at_h0p25": [
+     -180.19,
+     5.11,
+     14.98
+    ],
+    "max_pointwise_du": 0.02681,
+    "keys": [
+     "863fa7575701d3ec",
+     "252ae001657c1126"
+    ],
+    "n_nodes": [
+     174626,
+     278222
+    ]
+   },
+   {
+    "sample": 83,
+    "spot": "rear_hole_186_16",
+    "n_surface_nodes": 693,
+    "peak_u_h0p5": 0.31281,
+    "peak_u_h0p25": 0.24648,
+    "peak_change_pct": 26.91,
+    "peak_u_h0p25_own": 0.30774,
+    "peak_change_own_pct": 1.65,
+    "peak_at_h0p5": [
+     -186.69,
+     5.52,
+     14.68
+    ],
+    "peak_at_h0p25": [
+     -186.68,
+     7.5,
+     14.67
+    ],
+    "max_pointwise_du": 0.1685,
+    "keys": [
+     "863fa7575701d3ec",
+     "252ae001657c1126"
+    ],
+    "n_nodes": [
+     174626,
+     278222
+    ]
+   },
+   {
+    "sample": 107,
+    "spot": "front_slot_rear_end",
+    "n_surface_nodes": 251,
+    "peak_u_h0p5": 0.41146,
+    "peak_u_h0p25": 0.4213,
+    "peak_change_pct": -2.34,
+    "peak_u_h0p25_own": 0.42746,
+    "peak_change_own_pct": -3.74,
+    "peak_at_h0p5": [
+     -180.68,
+     6.31,
+     15.18
+    ],
+    "peak_at_h0p25": [
+     -180.56,
+     6.04,
+     15.12
+    ],
+    "max_pointwise_du": 0.02392,
+    "keys": [
+     "64144b3f29f8e10b",
+     "ba3832bf3aafe1ec"
+    ],
+    "n_nodes": [
+     172800,
+     275667
+    ]
+   },
+   {
+    "sample": 107,
+    "spot": "rear_hole_186_16",
+    "n_surface_nodes": 694,
+    "peak_u_h0p5": 0.4173,
+    "peak_u_h0p25": 0.29033,
+    "peak_change_pct": 43.73,
+    "peak_u_h0p25_own": 0.4137,
+    "peak_change_own_pct": 0.87,
+    "peak_at_h0p5": [
+     -186.69,
+     5.52,
+     14.68
+    ],
+    "peak_at_h0p25": [
+     -186.68,
+     7.5,
+     14.67
+    ],
+    "max_pointwise_du": 0.20199,
+    "keys": [
+     "64144b3f29f8e10b",
+     "ba3832bf3aafe1ec"
+    ],
+    "n_nodes": [
+     172800,
+     275667
+    ]
+   }
+  ]
  }
 }

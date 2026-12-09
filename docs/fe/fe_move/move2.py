@@ -204,19 +204,34 @@ def conv() -> dict:
         _, used = fe_surface(t1, full=False)
         X = f1["nodes"][used].astype(float)
         u1 = f1["vm"][used] / S.ALLOWABLE_MPA
-        vm2, _ = interpolate(f2["nodes"], f2["tets"][f2["body"] == 0], f2["vm"], X)
+        t2 = f2["tets"][f2["body"] == 0]
+        vm2, _ = interpolate(f2["nodes"], t2, f2["vm"], X)
         u2 = np.maximum(vm2, 0.0) / S.ALLOWABLE_MPA
+        # Each mesh's own surface-node peak too: interpolating the fine field onto the coarse mesh's nodes on a curved
+        # wall (the rear hole, r 1.51) lands just outside the fine mesh's chords and reads low (FE-MOVE2 Decision 6).
+        _, used2 = fe_surface(t2, full=False)
+        X2 = f2["nodes"][used2].astype(float)
+        u2o = f2["vm"][used2] / S.ALLOWABLE_MPA
+        m2s = _spot_masks(X2)
         for name, m in _spot_masks(X).items():
             p1, p2 = float(u1[m].max()), float(u2[m].max())
+            i1 = int(np.nonzero(m)[0][np.argmax(u1[m])])
+            j2 = int(np.nonzero(m2s[name])[0][np.argmax(u2o[m2s[name]])])
+            p2o = float(u2o[j2])
             rows.append(dict(sample=idx, spot=name, n_surface_nodes=int(m.sum()), peak_u_h0p5=round(p1, 5),
                              peak_u_h0p25=round(p2, 5), peak_change_pct=round(100 * (p1 / p2 - 1), 2),
+                             peak_u_h0p25_own=round(p2o, 5), peak_change_own_pct=round(100 * (p1 / p2o - 1), 2),
+                             peak_at_h0p5=[round(float(v), 2) for v in X[i1]],
+                             peak_at_h0p25=[round(float(v), 2) for v in X2[j2]],
                              max_pointwise_du=round(float(np.abs(u1[m] - u2[m]).max()), 5),
                              keys=[r1["key"], r2["key"]], n_nodes=[r1["n_nodes"], r2["n_nodes"]]))
             print(json.dumps(rows[-1]), flush=True)
         del f1, f2
         gc.collect()
     _write("convergence", dict(method="station model (both plates, MID-BR pick supports and tie) with the frame's two "
-                                     "pins as flat 3 mm patches, spot balls at h 0.5 vs h 0.25; u = vm / 455",
+                                     "pins as flat 3 mm patches, spot balls at h 0.5 vs h 0.25; u = vm / 455; peak_change_pct: fine "
+                                     "field interpolated onto the coarse surface nodes; peak_change_own_pct: each "
+                                     "mesh's own surface-node peak",
                                rows=rows))
     return rows
 

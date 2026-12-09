@@ -90,6 +90,56 @@ def test_encoder_two_level_accuracy_and_lite_prefix(tmp_path):
         assert np.array_equal(u_lite, u_full[:n_lite])
 
 
+def test_fine_texture_split_round_trip_and_idempotent(tmp_path, monkeypatch):
+    """FE-MOVE2: a fine texture over FINE_SPLIT_BYTES is written as fine + fine2 (rows split at ceil(n/2)), the
+    lite prefix stays in the first file, the loader joins both, and a second pack writes nothing."""
+    ratio = 8
+    pa, pb, pc = _make_synthetic_family(n_verts=80, ratio=ratio)
+    S_all, starts = MV.concat_paths([pa, pb, pc], ratio)
+    eps = 0.005 * 455.0 / (1.5 * 350.0)
+    enc = MV.encode_two_level(S_all, ratio, eps=eps, vm_check=True)
+    fine = np.ascontiguousarray(enc["fine"])
+    n_rows, row_bytes = int(fine.shape[0]), int(fine[:1].nbytes)
+    monkeypatch.setattr(MV, "FINE_SPLIT_BYTES", fine.nbytes - 1)
+    key, names = MV.pack_content(enc, tmp_path)
+    assert key == MV.moving_content_key(enc)
+    assert "fine2" in names and names["fine2"] == f"mv_{key}.fine2.rgba16f"
+    k_rows = (n_rows + 1) // 2
+    assert MV.fine_split_rows(n_rows, row_bytes) == k_rows
+    b1, b2 = (tmp_path / names["fine"]).read_bytes(), (tmp_path / names["fine2"]).read_bytes()
+    assert len(b1) == k_rows * row_bytes and b1 + b2 == fine.tobytes()
+    assert MV.count_rows_prefix(enc, 20) <= k_rows
+    axis = {k: int(v) for k, v in enc["meta"].items() if k in ("n_coarse", "window", "n_rows", "ratio", "n_fine", "max_windows")}
+    back = MV.load_moving_encoded(tmp_path / names["coarse"], tmp_path / names["fine"], tmp_path / names["row"], axis)
+    assert np.array_equal(back["fine"], fine)
+    q = float(starts[1] + 3)
+    assert np.array_equal(MV.decode(back, q), MV.decode(enc, q))
+    mt = {n: (tmp_path / n).stat().st_mtime_ns for n in names.values()}
+    time.sleep(0.02)
+    assert MV.pack_content(enc, tmp_path) == (key, names)
+    assert {n: (tmp_path / n).stat().st_mtime_ns for n in names.values()} == mt
+    # Under the threshold: one fine file, no fine2
+    monkeypatch.setattr(MV, "FINE_SPLIT_BYTES", fine.nbytes)
+    _, names1 = MV.pack_content(enc, tmp_path / "one")
+    assert "fine2" not in names1 and (tmp_path / "one" / names1["fine"]).read_bytes() == fine.tobytes()
+
+
+def test_real_moving_files_under_50mb_and_fine2_served():
+    """DESIGN_LOCK: committed files stay under 50 MB; the MidPlate field's split fine texture is served whole."""
+    client = TestClient(app)
+    cat = client.get("/api/fe_fields").json()
+    orig = next(f for f in cat["fields"] if f["id"] == "SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075")
+    files = orig["scaling"]["files"]
+    axis = orig["scaling"]["axis"]
+    sizes = {k: (F.FE_FIELDS_DIR / fn).stat().st_size for k, fn in files.items()}
+    assert all(sz < 50_000_000 for sz in sizes.values()), sizes
+    assert sizes["fine"] + sizes.get("fine2", 0) == axis["n_rows"] * 2 * axis["window"] * 8
+    if "fine2" in files:
+        assert orig["moving_urls"]["fine2"] and "?k=" in orig["moving_urls"]["fine2"]
+        assert client.get(orig["moving_urls"]["fine2"]).status_code == 200
+        assert axis["n_rows_lite"] * 2 * axis["window"] * 8 <= sizes["fine"]
+
+
 def test_backend_moving_scale_rules_and_brute_force_peak(tmp_path):
     ratio = 8
     pa, pb, pc = _make_synthetic_family(n_verts=64, ratio=ratio)
@@ -293,9 +343,9 @@ def test_real_midplate_moving_export_shared_urls_and_check_file(tmp_path):
     assert orig["scaling"]["files"] == mir["scaling"]["files"]
 
     # Reference peak and self-checks unchanged
-    assert orig["governing_peak"]["fe_vm_MPa"] == 115.26
-    assert orig["governing_peak"]["twin_vm_MPa"] == 115.26
-    assert orig["governing_peak"]["twin_u"] == 0.2533
+    assert orig["governing_peak"]["fe_vm_MPa"] == 116.96  # FE-MOVE2 re-solve 051d2348 (0be9d: 115.26)
+    assert orig["governing_peak"]["twin_vm_MPa"] == 116.96
+    assert orig["governing_peak"]["twin_u"] == 0.257
     chk = orig["scaling"]["check"]
     assert chk["max_dec_err_comp_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]
     assert chk["max_dec_err_vm_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]
