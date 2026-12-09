@@ -1753,6 +1753,98 @@
     "leaking_stabilizers": []
    },
    "warnings": []
+  },
+  "riser_RearHolder2_dry_fire_EA300_E40": {
+   "part": "RearLimbHolder#2",
+   "mirror_of": "RearLimbHolder#1",
+   "state": "dry_fire_EA300_E40",
+   "fe_key": "383dfe5f209feed5",
+   "load": {
+    "name": "dry_fire_EA300_E40",
+    "case_group": "dry_fire",
+    "E_GPa": 40.0,
+    "why": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb",
+    "crown_N": 200.22094477958547,
+    "rear_N": 156.69693160841706,
+    "crown_s": 16.314532538486137,
+    "strain_root_pct": 0.1980397600423802,
+    "source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.brace",
+    "axial_N": 1894.5,
+    "axial_source": "DRY-PAST case (b) EA 300 kN peak 'tip on limb 3789 N' (not E-scaled)",
+    "clamp_N_cam": 3789.0
+   },
+   "cushion": null,
+   "peak_vm": 239.47514727093144,
+   "peak_at": [
+    -341.60032206977985,
+    -59.555982104281256,
+    30.576922522974144
+   ],
+   "u": 0.8676635770685922,
+   "converged": true,
+   "change_pct": 1.038251968499581,
+   "eq_err_pct": 6.804185828365361e-06,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": null,
+    "at": null
+   },
+   "reaction_audit": {
+    "applied_N": [
+     -3741.0052562280507,
+     677.9501356118076,
+     0.0
+    ],
+    "applied_mag_N": 3801.9385467813618,
+    "ref_load_N": 3801.9385467813618,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     3741.005,
+     -677.9501,
+     -1.48046e-10
+    ],
+    "total_reaction_mag_N": 3801.938288309663,
+    "equilibrium_residual_N": [
+     -0.0002562280506026582,
+     3.561180756150861e-05,
+     -1.48046e-10
+    ],
+    "equilibrium_error_N": 0.00025869096380325737,
+    "equilibrium_error_pct": 6.804185828365361e-06,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1733,
+      "stabilizer": false,
+      "force_N": [
+       4142.189,
+       -1044.757,
+       -15.17956
+      ],
+      "mag_N": 4271.940697131901,
+      "pct_of_applied": 112.36217115472404
+     },
+     "FIX1": {
+      "index": 1,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 573,
+      "stabilizer": false,
+      "force_N": [
+       -401.1837,
+       366.8064,
+       15.17956
+      ],
+      "mag_N": 543.8066892457683,
+      "pct_of_applied": 14.303405553625879
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": []
   }
  }
 }

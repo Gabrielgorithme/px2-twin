@@ -34,10 +34,10 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
   back lip the model read 369 MPa, and 984 MPa with a finer mesh (+42 % each time the mesh is halved): a sharp
   corner where the stress has no finite value in the model, not a real number (`## 4b`). It is listed and masked;
   the riser's twin field (full draw) is in.
-- **Right side (session 2):** TopCylLimbRetainer#3, BottomCylLimbRetainer#2, RearLimbHolder#2 (latched, shot) and
-  FrontLimbHolder#2 solved on their own solids: within 0.5 % of their left twins, fields in.
-- **Not done yet (session 3):** the right RearLimbHolder in the dry fire (queued at hand-over), the riser in the shot
-  and dry fire, RiserRight, the RiserClamp. See `## Next steps`.
+- **Right side (session 2):** TopCylLimbRetainer#3, BottomCylLimbRetainer#2, RearLimbHolder#2 (latched, shot, dry
+  fire: 239.5 MPa, margin 1.15, the same as the left one within 1 %) and FrontLimbHolder#2 solved on their own solids,
+  fields in.
+- **Not done yet (session 3):** the riser in the shot and dry fire, RiserRight, the RiserClamp. See `## Next steps`.
 
 ## 1. Geometry
 
@@ -116,6 +116,7 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
 | BottomCylLimbRetainer#2 (right, own STEP), root blend | latched E40 | 111.0 | −0.1 % | 2.49 | mirror of Bottom#1 (111.6) within 0.5 % |
 | RearLimbHolder#2 (right, own STEP), slot corner at the butt lip | latched E40 | 89.8 | −0.1 % | 3.07 | mirror of #1 (89.9) |
 | RearLimbHolder#2, lower slot corner | 154 gr shot E40 | 107.4 | −0.4 % | 2.57 | mirror of #1 (107.7) |
+| RearLimbHolder#2, slot corner at the butt lip, top | dry fire EA 300 | **239.5** | +1.0 % | **1.15** | mirror of #1 (237.5); governing with #1 |
 | FrontLimbHolder#2 (right, own STEP), outer face, lower arm level (z 16.7) | latched, cushion 398.7 N | 154.6 | +0.05 % (automatic check: here pass A found the peak) | 1.79 | the same plateau as #1 (154.3), on the other arm |
 
 No spot fails. Gabriel's 12-08 rule (no resize in Run 3) overrides the acceptance line's "smallest change": nothing
@@ -221,17 +222,12 @@ RiserClamp: session 2.
 ## Next steps (session 3)
 
 Done in session 2: right-side STEPs (TopCylLimbRetainer#3, BottomCylLimbRetainer#2, FrontLimbHolder#2) extracted and
-checked; `mirror_case()` (y → −y − 0.10) for every left case; FrontLimbHolder#1 converged and registered;
-TopCylLimbRetainer#3 solved and registered; the RiserLeft assembly (`geom.py fuse`) solved latched; the rear-corner
+checked; `mirror_case()` (y → −y − 0.10) for every left case; FrontLimbHolder#1 and #2 converged and registered;
+TopCylLimbRetainer#3, BottomCylLimbRetainer#2, RearLimbHolder#2 latched, shot and dry fire solved and registered; the RiserLeft assembly (`geom.py fuse`) solved latched; the rear-corner
 check (§4b). Every finished solve is in the Winder cache (fe_keys in `docs/fe/riser/results.json`): re-asking returns
 at once.
 
-1. Right side: all done except RearLimbHolder#2 dry fire (it was solving on Winder at hand-over: `--stage right`
-   returns it from the cache if it finished). The text below is the plan as written before those solves (cases ready, `python docs/fe/riser/run_fe_riser.py --stage right` solves
-   `RIGHT_RUNS`, the finished ones come from the cache): BottomCylLimbRetainer#2 latched, RearLimbHolder#2 latched /
-   shot / dry fire, FrontLimbHolder#2 latched. FrontLimbHolder#2 will hit the same wandering-peak guard as #1: give it
-   the mirrored `front_holder_fine_case` and record it with a copy of `record_front_holder.py` (coarse key = its
-   `--stage right` solve).
+1. Right side: done (every right part solved on its own STEP and registered; RearLimbHolder#2 dry fire 239.5 MPa).
 2. Riser: the shot and dry-fire cases (`--stage riser`; latched comes from the cache; about 23 min each on Winder
    with three passes). The rear corner is settled as singular (§4b) and masked in the field through
    `register_fields.py`, not in the case (the case key stays).

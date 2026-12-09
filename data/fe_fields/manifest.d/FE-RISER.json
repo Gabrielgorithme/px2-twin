@@ -1150,6 +1150,38 @@
    "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
   },
   {
+   "part": "RearLimbHolder#2",
+   "mirror_parts": [],
+   "fe_key": "383dfe5f209feed5",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E40",
+   "case_group": "dry_fire",
+   "load": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb: rear reaction 156.7 N per limb on each flat (n 2.5) and butt push 1894.5 N per limb on the butt face (s -58), both right limbs",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, dry_fire_EA300_E40)",
+   "scaling": {
+    "mode": "none",
+    "channel": "clamp_N",
+    "ref_load_N": 3789.0,
+    "note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push at the event peak): baked at the event's reference loads"
+   },
+   "not_converged": [
+    {
+     "where": "corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+     "at_B": [
+      -342.37,
+      -61.99,
+      30.01
+     ],
+     "radius_mm": 1.5,
+     "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "twin GLB RearLimbHolder is not a closed solid (12-04 mesh set): FE from the 12-05_b STEP, twin-vertex field only"
+  },
+  {
    "part": "FrontLimbHolder#1",
    "mirror_parts": [],
    "fe_key": "95285fe44378060e",
