@@ -19,7 +19,7 @@
 // Geometry: GET /api/twin/mechanism_geometry (copies of the build's design and run outputs). Values: the payload
 // sample under the cursor. Nothing is computed here but placement (rotation by a pose angle) and drawing.
 import { fmt, slidersOf } from "./series.js";
-import { Section2D, K, SANS_S, loadFill, placeUV } from "./sec2d.js";
+import { Section2D, K, SANS_S, loadFill, placeUV, NO_SIM_STYLE } from "./sec2d.js";
 
 const C = { string: "#d95319", cable: "#7e2f8e", force: "#1d2228", friction: "#7a828c" };
 const sc = (s, k) => s?.scalars?.[k]?.value;
@@ -41,7 +41,9 @@ export function camSampleAt(P, i, s) {
 // the string layer above; rim filled, groove bottom dashed, holes cut; the build's tracks (mechanism geometry, the
 // sims' cam) as thin lines on top. mirror: the right cam (the left one mirrored in y, placed with its own pose).
 // Without the CAD outline: the tracks only, as before.
-export function drawCamPlan(sec, CO, M, pose, { mirror = false, fill = "#dfe3e8", tracks = true, lw = 1 } = {}) {
+// fill: the cam's effort colour (callers pass loadFill(u of "cams")), the no-sim grey when it has none (Gabriel 12-09;
+// was a fixed light grey #dfe3e8, read as the old no-value grey)
+export function drawCamPlan(sec, CO, M, pose, { mirror = false, fill = K.noModel, tracks = true, lw = 1 } = {}) {
   const g = sec.g;
   const [ax, ay] = pose.origin_B;
   const phi = (pose.angle_deg * Math.PI) / 180;
@@ -138,7 +140,7 @@ export class CarriageSection extends Section2D {
     if (cg.rear_stop_x_B > V.a0 && cg.rear_stop_x_B < V.a1) this.text("rear stop", this.X(cg.rear_stop_x_B) - 3, this.Y(zR + hwR + 2) + 10, { col: "#c62828", font: SANS_S, align: "right" });
     // carriage (schematic: pin and string-seat centres)
     const seat = [xR + cg.hx, cg.zs];
-    this.poly([[xR, zR], [xF, zF], seat], { fill: "#dfe3e8", alpha: 0.75, stroke: K.ink2, lw: 1 });
+    this.poly([[xR, zR], [xF, zF], seat], { fill: loadFill(u(this.eff, "carriage")) || K.noModel, alpha: 0.75, stroke: K.ink2, lw: 1 }); // its effort colour, or the no-sim grey (was a fixed #dfe3e8)
     // sliders: the model's flat (slider_flat x across flats), fill = p / iglidur W300 static limit
     const SL = slidersOf(s);
     const pinMax = (pin) => { const v = SL.sliders.filter((c) => c.on_pin === pin).map((c) => c.p_peak_MPa); return v.length ? Math.max(...v) : undefined; };
@@ -149,7 +151,7 @@ export class CarriageSection extends Section2D {
     const half = (pin) => (SO?.sliders?.[pin] ? SO.sliders[pin].across_flats_mm / 2 : ps.slider_across_flats_mm / 2);
     const slider = (x, z, p, pin, held) => {
       const f = loadFill(typeof p === "number" ? p / lim.w300_static_limit_MPa : null);
-      const st = f ? { fill: f, lw: 1.2 } : { fill: "#f1f3f5", hatch: true, lw: 1.2 };
+      const st = f ? { fill: f, lw: 1.2 } : { ...NO_SIM_STYLE, lw: 1.2 };
       const so = SO?.sliders?.[pin];
       // the CAD oblong in its slot (u along the slot: +x here); a rectangle only when the CAD cut is missing
       if (so) this.poly(placeUV(so.outline_uv, x, z, 0), st);
@@ -273,7 +275,7 @@ export class PinSection extends Section2D {
       const [y0, y1] = c.y_range_B;
       const p = live(c);
       const f = typeof p === "number" ? loadFill(p / lim.w300_static_limit_MPa) : null;
-      this.rect(y0, z - af / 2, y1, z + af / 2, f ? { fill: f, lw: 1.1 } : { fill: "#f1f3f5", hatch: true, lw: 1.1 });
+      this.rect(y0, z - af / 2, y1, z + af / 2, f ? { fill: f, lw: 1.1 } : { ...NO_SIM_STYLE, lw: 1.1 });
     }
     // dowels across
     for (const z of [zR, zF]) this.rect(-yOut, z - ps.dowel_d_mm / 2, yOut, z + ps.dowel_d_mm / 2, { fill: K.steel, alpha: 0.55, stroke: K.ink, lw: 1 });
@@ -357,7 +359,7 @@ export class CamSection extends Section2D {
       g.strokeStyle = f; g.lineWidth = Math.max(2, 5 * this.sc); g.stroke();
     }
     // the cam: CAD outline and the build's tracks, turned by the cam angle (cam frame -> B)
-    const toB = drawCamPlan(this, this.CO, M, pose);
+    const toB = drawCamPlan(this, this.CO, M, pose, { fill: loadFill(u(this.eff, "cams")) || K.noModel });
     const post = this.CO?.layers?.string?.holes?.find((h) => Math.hypot(h.centre[0], h.centre[1]) > 10 && h.r_equiv_mm < 4.5);
     if (post) { const [px, py] = toB(post.centre); this.text("post hole", this.X(px) + 7, this.Y(py) - 7, { col: K.ink2, font: SANS_S }); }
     // legs to the tangent points (draw_force's shapes)
@@ -449,11 +451,11 @@ export class LinkageSection extends Section2D {
     const J = s.poses?.midarm?.origin_B;
     const Q = s.poses?.carriage?.origin_B;
     const bar = (a, b, part, w = 5) => {
-      const f = loadFill(u(this.eff, part)) || "#c9ced5";
+      const f = loadFill(u(this.eff, part)) || K.noModel;
       this.line(a[0], a[1], b[0], b[1], { col: K.ink, lw: w + 2 });
       this.line(a[0], a[1], b[0], b[1], { col: f, lw: w });
     };
-    if (Q) this.poly([[Q[0], Q[2]], [Q[0] + cg.dx, cg.zF], [Q[0] + cg.hx, cg.zs]], { fill: loadFill(u(this.eff, "carriage")) || "#dfe3e8", alpha: 0.85, stroke: K.ink, lw: 1 });
+    if (Q) this.poly([[Q[0], Q[2]], [Q[0] + cg.dx, cg.zF], [Q[0] + cg.hx, cg.zs]], { fill: loadFill(u(this.eff, "carriage")) || K.noModel, alpha: 0.85, stroke: K.ink, lw: 1 });
     if (J) bar([P[0], P[1]], [J[0], J[2]], "lever");
     if (J && Q) bar([J[0], J[2]], [Q[0], Q[2]], "midarm", 4);
     this.pivot(P[0], P[1]);
@@ -565,7 +567,7 @@ export class TopSection extends Section2D {
         g.strokeStyle = fLimb; g.lineWidth = Math.max(2, 5 * this.sc); g.stroke();
       }
       const pose = s.poses?.[`cam_${side}`];
-      if (pose) { drawCamPlan(this, this.CO, M, pose, { mirror: side === "right", lw: 0.8 }); this.pivot(pose.origin_B[0], pose.origin_B[1]); }
+      if (pose) { drawCamPlan(this, this.CO, M, pose, { mirror: side === "right", lw: 0.8, fill: loadFill(u(this.eff, "cams")) || K.noModel }); this.pivot(pose.origin_B[0], pose.origin_B[1]); }
       for (const [k, col, run] of [[`cable_secondary_${side}`, C.cable, this.str?.cable], [`string_primary_${side}`, C.string, this.str?.primary]]) {
         const pts = s.shapes?.[k]?.points_B;
         if (!pts || pts.length < 2) continue;

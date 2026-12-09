@@ -166,6 +166,14 @@ def build_leftcam_B(
     occ.synchronize()
 
 
+def _cam_group_shifts() -> tuple[np.ndarray, np.ndarray]:
+    """translate_B of LeftCam#1 and MirrorLeftCam#1 from manifest.d/FE-CAM.json (first LeftCam entry)."""
+    man = json.loads((REPO / "data" / "fe_fields" / "manifest.d" / "FE-CAM.json").read_text(encoding="utf-8"))
+    ent = next(e for e in man["entries"] if e["part"] == "LeftCam#1")
+    mir = next((m for m in ent.get("mirror_parts", []) if isinstance(m, dict) and m["part"] == "MirrorLeftCam#1"), {})
+    return np.asarray(ent.get("translate_B", [0.0, 0.0, 0.0]), float), np.asarray(mir.get("translate_B", [0.0, 0.0, 0.0]), float)
+
+
 def check_geometry_and_mirror() -> dict:
     """Verify LeftCam.step against CAD-FIX mass properties and LeftCam#1 / MirrorLeftCam#1 GLB mirror relation."""
     import gmsh
@@ -203,8 +211,14 @@ def check_geometry_and_mirror() -> dict:
     ms = twin.mesh_set_info()
     m_left = twin.part_mesh("LeftCam#1", merged=False)
     m_right = twin.part_mesh("MirrorLeftCam#1", merged=False)
-    v_left = np.asarray(m_left.vertices, dtype=float)
-    v_right = np.asarray(m_right.vertices, dtype=float)
+    # FE-EXPORT Decision 4/13: on px2_2026-12-07_final the cam group sits rigidly shifted from px2_2026-12-04 (each side
+    # by its own translate_B in manifest.d/FE-CAM.json, 0.05 mm in -y on both); the mirror relation is a property of the
+    # shapes, so each side's recorded shift is taken off before comparing (zero when the manifest has none).
+    sh_left, sh_right = _cam_group_shifts()
+    v_left = np.asarray(m_left.vertices, dtype=float) - sh_left
+    v_right = np.asarray(m_right.vertices, dtype=float) - sh_right
+    lb = np.asarray(m_left.bounds, dtype=float) - sh_left
+    rb = np.asarray(m_right.bounds, dtype=float) - sh_right
     v_right_mir = v_right.copy()
     v_right_mir[:, 1] *= -1.0
     d_mir, _ = cKDTree(v_left).query(v_right_mir)
@@ -215,12 +229,12 @@ def check_geometry_and_mirror() -> dict:
     com_b_diff_glb = float(np.linalg.norm(np.array(step_com_b) - np.array(m_left.center_mass)))
 
     glb_bbox_mirror_err = float(max(
-        abs(m_left.bounds[0][0] - m_right.bounds[0][0]),
-        abs(m_left.bounds[1][0] - m_right.bounds[1][0]),
-        abs(m_left.bounds[0][1] + m_right.bounds[1][1]),
-        abs(m_left.bounds[1][1] + m_right.bounds[0][1]),
-        abs(m_left.bounds[0][2] - m_right.bounds[0][2]),
-        abs(m_left.bounds[1][2] - m_right.bounds[1][2]),
+        abs(lb[0][0] - rb[0][0]),
+        abs(lb[1][0] - rb[1][0]),
+        abs(lb[0][1] + rb[1][1]),
+        abs(lb[1][1] + rb[0][1]),
+        abs(lb[0][2] - rb[0][2]),
+        abs(lb[1][2] - rb[1][2]),
     ))
 
     return {
@@ -240,6 +254,8 @@ def check_geometry_and_mirror() -> dict:
         "step_bbox_B_mm": [round(x, 4) for x in step_bbox_b],
         "glb_mesh_set": ms["id"],
         "glb_sha256": ms["glb_sha256"],
+        "glb_group_shift_left_B_mm": [round(float(x), 6) for x in sh_left],
+        "glb_group_shift_right_B_mm": [round(float(x), 6) for x in sh_right],
         "glb_left_n_vertices": int(len(v_left)),
         "glb_right_n_vertices": int(len(v_right)),
         "glb_left_volume_mm3": round(float(m_left.volume), 3),

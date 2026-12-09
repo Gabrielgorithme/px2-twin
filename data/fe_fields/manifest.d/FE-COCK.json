@@ -75,6 +75,134 @@
    "peak_note": "pivot-bore peak 119.1 MPa (the field's highest value outside the masked rear slot flank, not the part's governing peak) sits 0.13 mm inside the pivot-bore wall below the y 12.5 face; the stress is a through-thickness plateau (116.8 at that face vertex, 117.5 on the far face): the FE peak is carried onto its nearest face vertex (+2.0 %, conservative)"
   },
   {
+   "part": "PlateSliderV3#1",
+   "fe_key": "4beeebf5725af8e5",
+   "body": 0,
+   "load_case": "latched_rear_stop_E40_cock",
+   "case_group": "latched",
+   "load": "tooth seat Fx 221.4 N forward, Fy 197.5 N inward per side; E40 rear stop",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), plateslider_carw_L_rear_stop_e40",
+   "scaling": {
+    "mode": "linear",
+    "channel": "hook_N",
+    "ref_load_N": 442.7819025032715,
+    "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "tooth load is the string on the hooks per side"
+   },
+   "not_converged": [
+    {
+     "where": "plateslider_carw_L_rear_stop_e40 peak (sharp CAD corner: two-density change 14.64 %)",
+     "at_B": [
+      3.741,
+      8.1,
+      10.402
+     ],
+     "radius_mm": 1.0,
+     "values_MPa": [
+      {
+       "vm": 292.98643062911634,
+       "at": [
+        3.732531553408103,
+        8.1,
+        10.352606366697227
+       ],
+       "nodes": 71785
+      },
+      {
+       "vm": 292.9884254300671,
+       "at": [
+        3.7325315534081174,
+        8.1,
+        10.352606366697223
+       ],
+       "nodes": 71731
+      },
+      {
+       "vm": 343.24713740233875,
+       "at": [
+        3.7406808433192875,
+        8.1,
+        10.401908256672979
+       ],
+       "nodes": 75594
+      }
+     ],
+     "note": "singular sharp corner, value grows with refinement: not a finite stress"
+    }
+   ],
+   "peak_to_nearest_vertex": "fe_node",
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
+  },
+  {
+   "part": "PlateSliderV3_M#1",
+   "fe_key": "3c714946efad1a3e",
+   "body": 0,
+   "load_case": "latched_rear_stop_E40_cock",
+   "case_group": "latched",
+   "load": "tooth seat Fx 221.4 N forward, Fy 197.5 N inward per side; E40 rear stop",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), plateslider_carw_R_rear_stop_e40",
+   "scaling": {
+    "mode": "linear",
+    "channel": "hook_N",
+    "ref_load_N": 442.7819025032715,
+    "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "tooth load is the string on the hooks per side"
+   },
+   "not_converged": [
+    {
+     "where": "plateslider_carw_R_rear_stop_e40 peak (sharp CAD corner: two-density change 13.59 %)",
+     "at_B": [
+      3.684,
+      -8.1,
+      10.362
+     ],
+     "radius_mm": 1.0,
+     "values_MPa": [
+      {
+       "vm": 440.4616854339887,
+       "at": [
+        3.732531553414775,
+        -8.1,
+        10.352606366703817
+       ],
+       "nodes": 68115
+      },
+      {
+       "vm": 446.63599579505455,
+       "at": [
+        3.8268871007414536,
+        -8.1,
+        10.418407977540344
+       ],
+       "nodes": 67983
+      },
+      {
+       "vm": 516.8677933913372,
+       "at": [
+        3.6840675149315647,
+        -8.1,
+        10.362427290179767
+       ],
+       "nodes": 71931
+      }
+     ],
+     "note": "singular sharp corner, value grows with refinement: not a finite stress"
+    }
+   ],
+   "peak_to_nearest_vertex": "fe_node",
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
+  },
+  {
    "part": "PlateArm#1",
    "fe_key": "f23f79a14a8851f9",
    "body": 0,
@@ -155,7 +283,7 @@
       2.5,
       -0.792
      ],
-     "radius_mm": 1.48,
+     "radius_mm": 1.0,
      "values_MPa": [
       {
        "vm": 131.4083569780975,
@@ -188,6 +316,7 @@
      "note": "singular sharp corner, value grows with refinement: not a finite stress"
     }
    ],
+   "peak_to_nearest_vertex": "fe_node",
    "allow_cad_mismatch": true,
    "cad_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
   },
@@ -218,7 +347,7 @@
       -2.5,
       -0.803
      ],
-     "radius_mm": 1.64,
+     "radius_mm": 1.0,
      "values_MPa": [
       {
        "vm": 130.78826545391829,
@@ -251,6 +380,7 @@
      "note": "singular sharp corner, value grows with refinement: not a finite stress"
     }
    ],
+   "peak_to_nearest_vertex": "fe_node",
    "allow_cad_mismatch": true,
    "cad_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
   }

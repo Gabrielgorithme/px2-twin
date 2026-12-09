@@ -137,15 +137,18 @@ def run(where="winder"):
 
 OUT_PICK = HERE / "mid_br_pick_results.json"
 OUT_PART = "SliderBody_OutPlateV2#1"
+FINAL_SET = "px2_2026-12-07_final"   # FE-EXPORT: the complete CAD (TWIN-EXP2)
 FRONT_HOLES = [((10.28, 18.0), 1.55), ((9.5, 0.97), 1.55)]   # polygon 1.58-1.62; straight mid-edge nodes on coarse chords lie lower
 
 
-def pick_case(front_y_held: bool, drawn: bool = False, h_peak=None) -> dict:
+def pick_case(front_y_held: bool, drawn: bool = False, h_peak=None, final_cad: bool = False) -> dict:
     """MID-BR's pick (merged 12-06, D1): MidPlateV2 in 7075-T6 with the 66.1 groove (untrimmed: the basis of its design
     values), tied to OutPlateV2 (6061-T6) at the two front screws (mean ring displacement, as its 2D tie), rear holes
     of both plates held, governing L1 point string_x -130.14 (140.7 N at E40), share 1.0 on MidPlateV2.
     front_y_held: the front screw rings also held in y (MID-BR's 3D submodel: front block clamped in the stack).
-    drawn: the groove as MID-BR drew it for CAD (groove_outline.json: sweep + fin trim + R1.1, 68.41 + 2.83 mm2)."""
+    drawn: the groove as MID-BR drew it for CAD (groove_outline.json: sweep + fin trim + R1.1, 68.41 + 2.83 mm2).
+    final_cad (FE-EXPORT): both plates as the CAD has them in mesh set px2_2026-12-07_final (stow groove and CAD-STOW /
+    CAD-E edits included, no groove prism cut), same loads, supports, ties and refinement."""
     from tools import fe
     I = json.loads((INP / "mid_br_inputs.json").read_text(encoding="utf-8"))
     p = I["loads"]["L1 cocking @ -130.14"]
@@ -154,16 +157,19 @@ def pick_case(front_y_held: bool, drawn: bool = False, h_peak=None) -> dict:
     groove = str((INP / ("groove_drawn_68p41_prism.stl" if drawn else "groove_66p1_prism.stl")).relative_to(REPO)).replace("\\", "/")
     fix = [fe.fix(rear)] + ([fe.fix(fr(0) + fr(1), "y")] if front_y_held else [])
     (x0, x1), (z0, z1) = WINDOW["x"], WINDOW["z"]
+    geometry = {"part": PART, "minus": [groove], "also": [{"part": OUT_PART}]}
+    if final_cad:
+        geometry = {"part": PART, "mesh_set": FINAL_SET, "also": [{"part": OUT_PART}]}
     return dict(
-        name="midbr_pick_" + ("drawn_" if drawn else "") + ("fronty" if front_y_held else "tieonly"),
-        geometry={"part": PART, "minus": [groove], "also": [{"part": OUT_PART}]},
+        name="midbr_pick_" + ("final_" if final_cad else "drawn_" if drawn else "") + ("fronty" if front_y_held else "tieonly"),
+        geometry=geometry,
         material=["7075-T6", "6061-T6"], allowable=455.0, h=2.5, h_peak=h_peak,
         refine=[dict(at=[-8.0, 5.5, 15.0], r=14.0, h=0.6),
                 dict(at=[p["xF"], 5.5, Z_FLANK[p["flank_front"]]], r=2.5, h=0.5),
                 dict(at=[p["xR"], 5.5, Z_FLANK[p["flank_rear"]]], r=2.5, h=0.5)]
         + [dict(at=[cx, y, cz], r=2.0, h=0.4) for (cx, cz), _ in FRONT_HOLES for y in (5.5, 11.5)]
         # drawn groove: the boolean leaves sliver facets on the inner face; at (-165.7, 3.5, 23) gmsh made a flat tet
-        + ([dict(at=[-167.0, 3.5, 23.0], r=3.0, h=0.3)] if drawn else []),
+        + ([dict(at=[-167.0, 3.5, 23.0], r=3.0, h=0.3)] if drawn and not final_cad else []),
         fix=fix,
         ties=[fe.tie(a, b, "xz" if front_y_held else "xyz") for a, b in zip(fr(0), fr(1))],
         loads=[fe.force(dict(flank(p["xF"], p["flank_front"]), body=0), [p["f_front"][0], 0.0, p["f_front"][1]]),
@@ -191,6 +197,23 @@ def pick(where="winder"):
                      "screws a mean-displacement tie; front y held or not)"}
     OUT_PICK.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps({k: (v["peak_vm_MPa"], v["at_B"], v["peaks_by_pass"]) for k, v in res["cases"].items()}, indent=1))
+
+
+def pick_final(where="winder"):
+    """FE-EXPORT: MID-BR's pick case (front y held, the twin's governing case d1c49) on the final CAD plates."""
+    from tools import fe
+    c = pick_case(True, final_cad=True)
+    r = fe.solve(c, where=where)
+    f = r.fields()
+    res = json.loads(OUT_PICK.read_text(encoding="utf-8"))
+    res["cases"][c["name"]] = dict(
+        key=r["key"], peak_vm_MPa=round(r["peak_vm"], 1), at_B=[round(v, 2) for v in r["peak_at"]],
+        u_455=round(r["u"], 3), convergence=r["convergence"], change_pct=r["change_pct"],
+        h_at_peak=round(r["h_at_peak"], 3), peaks_by_pass=r["peaks_by_pass"], n_nodes=r["n_nodes"],
+        reactions=r["reactions"], applied=r["applied"], solve_s=round(r["solve_s"], 1), mem_GB=round(r["mem_GB"], 2),
+        max_disp_mm=round(float(np.abs(f["disp"]).max()), 4))
+    OUT_PICK.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    print(json.dumps(res["cases"][c["name"]], indent=1))
 
 
 def away():
@@ -254,5 +277,6 @@ def export(where="winder"):
 
 if __name__ == "__main__":
     {"extract": extract, "run": lambda: run(sys.argv[2] if len(sys.argv) > 2 else "winder"),
-     "pick": lambda: pick(sys.argv[2] if len(sys.argv) > 2 else "winder"), "away": away, "edge": edge_check,
+     "pick": lambda: pick(sys.argv[2] if len(sys.argv) > 2 else "winder"),
+     "pick_final": lambda: pick_final(sys.argv[2] if len(sys.argv) > 2 else "winder"), "away": away, "edge": edge_check,
      "export": lambda: export(sys.argv[2] if len(sys.argv) > 2 else "winder")}[sys.argv[1]]()

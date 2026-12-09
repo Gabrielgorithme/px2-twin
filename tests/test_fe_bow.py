@@ -105,10 +105,11 @@ def test_fe_bow_manifest_and_exported_fields_valid_and_idempotent(tmp_path):
         assert meta["scaling"]["channel"] == "Ts_N"
         assert meta["check"]["median_vertex_to_fe_mm"] <= 0.05
         assert meta["check"]["max_rel_diff_pct"] <= 5.0
-        assert meta["check"]["cad_glb_mismatch"] is True
+        # FE-EXPORT: px2_2026-12-07_final carries the post-CAD-A3 Tensioner: the twin sits on the FE solid (no mismatch)
+        assert not meta["check"].get("cad_glb_mismatch") and meta["check"]["max_vertex_to_fe_mm"] <= 0.5
         vm = np.frombuffer((FIELDS_DIR / "Tensioner" / f"{lc}.vm.f16").read_bytes(), "<f2")
         u = np.frombuffer((FIELDS_DIR / "Tensioner" / f"{lc}.u.f16").read_bytes(), "<f2")
-        assert len(vm) == len(u) == meta["n_vertices"] == 3051
+        assert len(vm) == len(u) == meta["n_vertices"] == len(twin.part_mesh("Tensioner#1", merged=False).vertices)
         assert np.isfinite(vm).all() and np.isfinite(u).all()
 
     # LimbClamp checks: all 4 mirrored/lower nodes, median dist ~0, strict 5% match & peak checks, blind-end corner in not_converged

@@ -1,0 +1,91 @@
+{
+ "station_cache": "moving_midplate_v2",
+ "mesh_fe_key": "d1c49d1a973acd20",
+ "n_vertices": 45572,
+ "n_lite": 11375,
+ "ratio": 8,
+ "allowable_MPa": 455.0,
+ "max_live_N1": 356.0890886674828,
+ "patch_length_mm": 2.998,
+ "starts": [
+  0,
+  168,
+  240
+ ],
+ "paths": [
+  {
+   "id": "front_pin_lower_wall",
+   "force": {
+    "scalar": "carriage_N1_N",
+    "sign": "positive"
+   },
+   "position": {
+    "coord": "rear_pin_x_B",
+    "offset_mm": 20.0
+   },
+   "unit_vec": [
+    -0.1,
+    0.0,
+    -0.5
+   ],
+   "p0_mm": -17.0,
+   "step_mm": -0.95,
+   "n": 161,
+   "wall": "front_low",
+   "start": 0
+  },
+  {
+   "id": "rear_pin_lower_wall",
+   "force": {
+    "scalar": "carriage_N2_N",
+    "sign": "positive"
+   },
+   "position": {
+    "coord": "rear_pin_x_B",
+    "offset_mm": 0.0
+   },
+   "unit_vec": [
+    -0.1,
+    0.0,
+    -0.5
+   ],
+   "p0_mm": -105.0,
+   "step_mm": -0.95,
+   "n": 65,
+   "wall": "rear_low",
+   "start": 168
+  },
+  {
+   "id": "rear_pin_upper_wall",
+   "force": {
+    "scalar": "carriage_N2_N",
+    "sign": "negative"
+   },
+   "position": {
+    "coord": "rear_pin_x_B",
+    "offset_mm": 0.0
+   },
+   "unit_vec": [
+    -0.1,
+    0.0,
+    0.5
+   ],
+   "p0_mm": -36.8,
+   "step_mm": -0.92,
+   "n": 161,
+   "wall": "rear_up",
+   "start": 240
+  }
+ ],
+ "supports": "d1c49 (MID-BR pick as drawn): rear holes of both plates held, front screw rings held in y and tied to OutPlateV2 (6061-T6) by mean displacement in x, z (penalty 1000 x max diag)",
+ "t_factorize_s": 32.94,
+ "t_solve_all_s": 220.45,
+ "reference_vs_ccx": {
+  "inhouse_bridge_peak_MPa": 76.733,
+  "ccx_bridge_peak_MPa": 76.795,
+  "diff_pct": -0.0808,
+  "p95_node_rel_diff_pct": 0.1507,
+  "max_node_rel_diff_pct": 0.3499,
+  "n_nodes_compared": 4418
+ }
+}

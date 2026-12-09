@@ -668,9 +668,9 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
         fe.mask_not_converged(X_syn, [{"where": "off_part", "at_B": [999.0, 0.0, 0.0], "radius_mm": 1.0}], part="Test#1")
 
     # 2. Full map_to_twin + export_all not_converged masking on the cached MidPlateV2 study (zero 4 mm fallback hacks)
-    if not fe.is_cached("a1c13faeb28921f8"):
+    if not fe.is_cached("0be9d9e03202f3f8"):
         pytest.skip("demo MidPlateV2 solve not in fe_cache")
-    r0 = fe.load("a1c13faeb28921f8")
+    r0 = fe.load("0be9d9e03202f3f8")
     f0 = r0.fields()
     X_part = np.asarray(twin.part_mesh("SliderBody_MidPlateV2#1", merged=False).vertices, dtype=float)
     p_true = np.asarray(r0["peak_at"], dtype=float)
@@ -697,6 +697,7 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
     r_sing1 = fe.Result(dict(r0, dir=str(study1), peak_vm=950.0, peak_at=f0["nodes"][n_sing].tolist()))
     meta1 = fe.map_to_twin(
         r_sing1, "SliderBody_MidPlateV2#1", load_case="nc_at_peak", load="test",
+        peak_to_nearest_vertex="fe_node",  # as the registered 0be9d entry (FE-EXPORT): groove-edge peak between coarse vertices
         allowable=455.0, out_dir=tmp_path / "out1", quiet=True,
         not_converged=[{"where": "sharp corner", "at_B": pt_far.tolist(), "radius_mm": 1.6,
                         "values_MPa": [420.0, 650.0, 950.0], "note": "singular"}],
@@ -727,6 +728,7 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
     r_sing2 = fe.Result(dict(r0, dir=str(study2)))
     meta2 = fe.map_to_twin(
         r_sing2, "SliderBody_MidPlateV2#1", load_case="nc_nearby", load="test",
+        peak_to_nearest_vertex="fe_node",  # as the registered 0be9d entry (FE-EXPORT): groove-edge peak between coarse vertices
         allowable=455.0, out_dir=tmp_path / "out2", quiet=True,
         not_converged=[{"where": "adjacent notch", "at_B": pt_adj.tolist(), "radius_mm": rad_adj, "note": "singular"}],
     )
@@ -738,7 +740,7 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
     entry = {
         "part": "SliderBody_MidPlateV2#1",
         "mirror_parts": ["MirrorSliderBody_MidPlateV2#1"],
-        "fe_key": "a1c13faeb28921f8",
+        "fe_key": "0be9d9e03202f3f8",
         "body": 0,
         "load_case": "nc_manifest_case",
         "case_group": "latched",

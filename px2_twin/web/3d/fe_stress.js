@@ -4,43 +4,32 @@
 // and maps u through FE_STOPS / FE_OVER_LIMIT (below).
 import * as THREE from "three";
 import { effortBands, fmtU } from "./effort.js";
+import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, SCALE_STOPS_255, scaleBandX, scaleColour } from "./colour_scale.js";
 import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
 import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMoving, mvU, setPins } from "./fe_moving.js";
 export { FE_MV_PINS } from "./fe_moving.js";
 
-export const NOT_CONVERGED_COLOUR = "#ff00ff"; // distinct mark for singular/not_converged vertices (never a value colour)
+export const NOT_CONVERGED_COLOUR = "#3a3a3a"; // distinct mark for singular/not_converged vertices (never a value colour).
+// Gabriel 12-09: no purple in the twin, so dark grey (was magenta #ff00ff): darker than the no-value grey #6f747c and
+// the held dim, and no hue, so never read as a rainbow value.
 
 // FE stress colour scale (Gabriel 12-09): the classic Abaqus 12-band rainbow, blue -> light blue -> cyan -> green ->
-// yellow -> orange -> red, no purple. Its own table: the effort colours (effort.js, viridis) are not touched.
+// yellow -> orange -> red, no purple. One table for the whole twin (colour_scale.js), shared with the effort colours
+// (effort.js; "Yes, same rainbow", Gabriel 12-09), so the two scales can never drift apart.
 // Continuous: linear in sRGB between the 12 stops, placed at u = k / 11. Banded (when the page bands the effort
 // scale): 12 bands of u, each 1/12 wide, band k shows stop k exactly. Above 1.0: dark red, set apart from the top
-// band's red (was the effort scale's #e8112d). The shader table (makeLut), the outline luminance, the legend, the
-// contour swatches and the self-check (ws_v/a/fe_check.js) all read this one table, so the legend is the picture.
-export const FE_STOPS = ["#0000FF", "#005DFF", "#00B9FF", "#00FFE8", "#00FF8B", "#00FF2E",
-  "#2EFF00", "#8BFF00", "#E8FF00", "#FFB900", "#FF5D00", "#FF0000"].map((c, k, a) => [k / (a.length - 1), c]);
-export const FE_OVER_LIMIT = "#8B0000"; // u > 1.0: stress above the allowable
-export const FE_BANDS = 12;
+// band's red. The shader table (makeLut), the outline luminance, the legend, the contour swatches and the self-check
+// (ws_v/a/fe_check.js) all read this one table, so the legend is the picture.
+export const FE_STOPS = SCALE_STOPS;
+export const FE_OVER_LIMIT = SCALE_OVER_LIMIT; // u > 1.0: stress above the allowable
+export const FE_BANDS = SCALE_BANDS;
 export const feBands = () => (effortBands() ? FE_BANDS : 0); // banded with the effort scale's switch, 12 bands
 // u (0..1) -> where it is read on the stops: banded, band k -> stop k (u = k / (bands - 1)).
-export const feBandX = (x, bands) => (bands ? Math.min(bands - 1, Math.floor(x * bands)) / Math.max(1, bands - 1) : x);
+export const feBandX = scaleBandX;
 const hexRgb255 = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
-const STOPS_255 = FE_STOPS.map(([u, h]) => [u, ...hexRgb255(h)]);
+const STOPS_255 = SCALE_STOPS_255;
 // The one FE colour function: "#rrggbb" for u (bands 0 = continuous). Not a number -> null.
-export function feColour(u, bands = 0) {
-  if (typeof u !== "number" || !Number.isFinite(u)) return null;
-  if (u > 1.0) return FE_OVER_LIMIT;
-  const x = feBandX(Math.max(0, u), bands);
-  let c = STOPS_255[STOPS_255.length - 1].slice(1);
-  for (let k = 1; k < STOPS_255.length; k++) {
-    const s1 = STOPS_255[k];
-    if (x <= s1[0]) {
-      const s0 = STOPS_255[k - 1], t = (x - s0[0]) / (s1[0] - s0[0]);
-      c = [1, 2, 3].map((j) => s0[j] + (s1[j] - s0[j]) * t);
-      break;
-    }
-  }
-  return `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
-}
+export const feColour = (u, bands = 0) => scaleColour(u, bands);
 export const FE_KMAX = 8;
 
 export const FE_VERT_PARS = `
@@ -499,7 +488,7 @@ export class FEStressView {
     const flags = flagArr instanceof Uint8Array ? flagArr : new Uint8Array(u.length);
     const ncList = extra?.notConverged ?? meta?.not_converged ?? [];
     // GPU-3: the solve's held faces (exporter bc_regions) -> flag 2, faded by uFeHeldDim; a not-converged vertex keeps
-    // flag 1 (magenta). A field without bc_regions loads as before (no flag 2).
+    // flag 1 (dark grey). A field without bc_regions loads as before (no flag 2).
     const bcList = extra?.bcRegions ?? meta?.bc_regions ?? [];
     for (const bc of bcList) {
       for (const vi of bc.vertices || []) {
@@ -1120,7 +1109,7 @@ export class FEStressView {
       `<div><b>Scaling:</b> ${esc(sc.reason || st.reason || "—")}</div>` +
       (st.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
       `<div><b>Source:</b> ${esc(sum.source_study)}</div>` +
-      (ncRows ? `<div class="fe-nc-box"><b>Not converged (excluded, marked magenta):</b><ul>${ncRows}</ul></div>` : "") +
+      (ncRows ? `<div class="fe-nc-box"><b>Not converged (excluded, marked dark grey):</b><ul>${ncRows}</ul></div>` : "") +
       (heldRows ? `<div class="fe-held-box"><b>Held faces (FE supports, model artefact${this.fadeHeld ? ", faded" : ""}; values kept, peak is the governing one):</b><ul>${heldRows}</ul>` +
         (sum.part_max?.vm_MPa != null ? `<div class="muted">part max ${sum.part_max.vm_MPa} MPa (may sit on a held face) · governing ${sum.governing_peak?.twin_vm_MPa ?? "—"} MPa</div>` : "") + `</div>` : "") +
       `</div>`;

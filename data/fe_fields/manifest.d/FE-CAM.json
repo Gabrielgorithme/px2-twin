@@ -3,7 +3,15 @@
   {
    "part": "LeftCam#1",
    "mirror_parts": [
-    "MirrorLeftCam#1"
+    {
+     "part": "MirrorLeftCam#1",
+     "mirror_y": true,
+     "translate_B": [
+      -0.004616,
+      -0.050211,
+      0.083077
+     ]
+    }
    ],
    "fe_key": "f42e0dc239896c8a",
    "body": 0,
@@ -44,12 +52,26 @@
     }
    ],
    "display_mesh": false,
-   "peak_to_nearest_vertex": true
+   "peak_to_nearest_vertex": true,
+   "translate_B": [
+    -0.004616,
+    -0.049784,
+    0.083079
+   ],
+   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved"
   },
   {
    "part": "LeftCam#1",
    "mirror_parts": [
-    "MirrorLeftCam#1"
+    {
+     "part": "MirrorLeftCam#1",
+     "mirror_y": true,
+     "translate_B": [
+      -0.004616,
+      -0.050211,
+      0.083077
+     ]
+    }
    ],
    "fe_key": "13c2067c4c68972d",
    "body": 0,
@@ -90,12 +112,26 @@
     }
    ],
    "display_mesh": false,
-   "peak_to_nearest_vertex": true
+   "peak_to_nearest_vertex": true,
+   "translate_B": [
+    -0.004616,
+    -0.049784,
+    0.083079
+   ],
+   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved"
   },
   {
    "part": "LeftCam#1",
    "mirror_parts": [
-    "MirrorLeftCam#1"
+    {
+     "part": "MirrorLeftCam#1",
+     "mirror_y": true,
+     "translate_B": [
+      -0.004616,
+      -0.050211,
+      0.083077
+     ]
+    }
    ],
    "fe_key": "582bda7d381ec243",
    "body": 0,
@@ -129,7 +165,13 @@
     }
    ],
    "display_mesh": false,
-   "peak_to_nearest_vertex": true
+   "peak_to_nearest_vertex": true,
+   "translate_B": [
+    -0.004616,
+    -0.049784,
+    0.083079
+   ],
+   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved"
   }
  ]
 }

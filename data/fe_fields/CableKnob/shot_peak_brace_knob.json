@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "CableKnob#1",
- "mesh_set": "px2_2026-12-04",
- "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
  "n_vertices": 1326,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "678f642f477bfbcf5276186a47e0c68ca98221df228462caf30aa98b490a0075",
+ "vertices_sha256": "2783ce3ea5d2334565d1ed7ecaf1778168e11cfa70852ad1c266ee5dc31deb5a",
  "load_case": "shot_peak_brace_knob",
  "case_group": "shot_peak",
  "load_applied": "Ts 1000 N reference along the brace cable direction of knob (b) (0.7533, 0.6577), cord bearing on the groove; M6 head as a rigid bonded seat, underside on the ear (preloaded joint); solved on the twin's own knob mesh (decision 9)",
@@ -36,8 +36,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 0 deg",
    "at_B": [
-    -181.787,
-    27.677,
+    -184.096,
+    38.499,
     22.0
    ],
    "radius_mm": 0.75,
@@ -55,8 +55,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 9 deg",
    "at_B": [
-    -181.866,
-    28.678,
+    -184.175,
+    39.5,
     22.0
    ],
    "radius_mm": 0.75,
@@ -73,8 +73,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 18 deg",
    "at_B": [
-    -182.1,
-    29.655,
+    -184.409,
+    40.477,
     22.0
    ],
    "radius_mm": 0.75,
@@ -91,8 +91,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 27 deg",
    "at_B": [
-    -182.484,
-    30.582,
+    -184.794,
+    41.405,
     22.0
    ],
    "radius_mm": 0.75,
@@ -109,8 +109,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 36 deg",
    "at_B": [
-    -183.009,
-    31.439,
+    -185.319,
+    42.261,
     22.0
    ],
    "radius_mm": 0.75,
@@ -129,8 +129,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 45 deg",
    "at_B": [
-    -183.661,
-    32.202,
+    -185.971,
+    43.025,
     22.0
    ],
    "radius_mm": 0.75,
@@ -149,8 +149,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 54 deg",
    "at_B": [
-    -184.425,
-    32.855,
+    -186.734,
+    43.677,
     22.0
    ],
    "radius_mm": 0.75,
@@ -169,8 +169,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 63 deg",
    "at_B": [
-    -185.281,
-    33.379,
+    -187.591,
+    44.202,
     22.0
    ],
    "radius_mm": 0.75,
@@ -187,8 +187,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 72 deg",
    "at_B": [
-    -186.209,
-    33.764,
+    -188.519,
+    44.586,
     22.0
    ],
    "radius_mm": 0.75,
@@ -205,8 +205,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 81 deg",
    "at_B": [
-    -187.186,
-    33.998,
+    -189.495,
+    44.82,
     22.0
    ],
    "radius_mm": 0.75,
@@ -223,8 +223,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 90 deg",
    "at_B": [
-    -188.187,
-    34.077,
+    -190.496,
+    44.899,
     22.0
    ],
    "radius_mm": 0.75,
@@ -241,8 +241,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 99 deg",
    "at_B": [
-    -189.188,
-    33.998,
+    -191.497,
+    44.82,
     22.0
    ],
    "radius_mm": 0.75,
@@ -259,8 +259,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 108 deg",
    "at_B": [
-    -190.165,
-    33.764,
+    -192.474,
+    44.586,
     22.0
    ],
    "radius_mm": 0.75,
@@ -277,8 +277,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 117 deg",
    "at_B": [
-    -191.092,
-    33.379,
+    -193.402,
+    44.202,
     22.0
    ],
    "radius_mm": 0.75,
@@ -295,8 +295,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 126 deg",
    "at_B": [
-    -191.949,
-    32.855,
+    -194.258,
+    43.677,
     22.0
    ],
    "radius_mm": 0.75,
@@ -315,8 +315,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 135 deg",
    "at_B": [
-    -192.712,
-    32.202,
+    -195.022,
+    43.025,
     22.0
    ],
    "radius_mm": 0.75,
@@ -335,8 +335,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 144 deg",
    "at_B": [
-    -193.364,
-    31.439,
+    -195.674,
+    42.261,
     22.0
    ],
    "radius_mm": 0.75,
@@ -355,8 +355,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 153 deg",
    "at_B": [
-    -193.889,
-    30.582,
+    -196.199,
+    41.405,
     22.0
    ],
    "radius_mm": 0.75,
@@ -373,8 +373,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 162 deg",
    "at_B": [
-    -194.274,
-    29.655,
+    -196.583,
+    40.477,
     22.0
    ],
    "radius_mm": 0.75,
@@ -391,8 +391,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 171 deg",
    "at_B": [
-    -194.508,
-    28.678,
+    -196.817,
+    39.5,
     22.0
    ],
    "radius_mm": 0.75,
@@ -409,8 +409,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 180 deg",
    "at_B": [
-    -194.587,
-    27.677,
+    -196.896,
+    38.499,
     22.0
    ],
    "radius_mm": 0.75,
@@ -428,8 +428,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 189 deg",
    "at_B": [
-    -194.508,
-    26.676,
+    -196.817,
+    37.498,
     22.0
    ],
    "radius_mm": 0.75,
@@ -446,8 +446,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 198 deg",
    "at_B": [
-    -194.274,
-    25.699,
+    -196.583,
+    36.522,
     22.0
    ],
    "radius_mm": 0.75,
@@ -464,8 +464,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 207 deg",
    "at_B": [
-    -193.889,
-    24.771,
+    -196.199,
+    35.594,
     22.0
    ],
    "radius_mm": 0.75,
@@ -482,8 +482,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 216 deg",
    "at_B": [
-    -193.364,
-    23.915,
+    -195.674,
+    34.737,
     22.0
    ],
    "radius_mm": 0.75,
@@ -502,8 +502,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 225 deg",
    "at_B": [
-    -192.712,
-    23.151,
+    -195.022,
+    33.974,
     22.0
    ],
    "radius_mm": 0.75,
@@ -522,8 +522,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 234 deg",
    "at_B": [
-    -191.949,
-    22.499,
+    -194.258,
+    33.322,
     22.0
    ],
    "radius_mm": 0.75,
@@ -542,8 +542,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 243 deg",
    "at_B": [
-    -191.092,
-    21.974,
+    -193.402,
+    32.797,
     22.0
    ],
    "radius_mm": 0.75,
@@ -560,8 +560,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 252 deg",
    "at_B": [
-    -190.165,
-    21.59,
+    -192.474,
+    32.412,
     22.0
    ],
    "radius_mm": 0.75,
@@ -578,8 +578,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 261 deg",
    "at_B": [
-    -189.188,
-    21.356,
+    -191.497,
+    32.178,
     22.0
    ],
    "radius_mm": 0.75,
@@ -596,8 +596,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 270 deg",
    "at_B": [
-    -188.187,
-    21.277,
+    -190.496,
+    32.099,
     22.0
    ],
    "radius_mm": 0.75,
@@ -614,8 +614,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 279 deg",
    "at_B": [
-    -187.186,
-    21.356,
+    -189.495,
+    32.178,
     22.0
    ],
    "radius_mm": 0.75,
@@ -632,8 +632,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 288 deg",
    "at_B": [
-    -186.209,
-    21.59,
+    -188.519,
+    32.412,
     22.0
    ],
    "radius_mm": 0.75,
@@ -650,8 +650,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 297 deg",
    "at_B": [
-    -185.281,
-    21.974,
+    -187.591,
+    32.797,
     22.0
    ],
    "radius_mm": 0.75,
@@ -668,8 +668,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 306 deg",
    "at_B": [
-    -184.425,
-    22.499,
+    -186.734,
+    33.322,
     22.0
    ],
    "radius_mm": 0.75,
@@ -688,8 +688,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 315 deg",
    "at_B": [
-    -183.661,
-    23.151,
+    -185.971,
+    33.974,
     22.0
    ],
    "radius_mm": 0.75,
@@ -708,8 +708,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 324 deg",
    "at_B": [
-    -183.009,
-    23.915,
+    -185.319,
+    34.737,
     22.0
    ],
    "radius_mm": 0.75,
@@ -728,8 +728,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 333 deg",
    "at_B": [
-    -182.484,
-    24.771,
+    -184.794,
+    35.594,
     22.0
    ],
    "radius_mm": 0.75,
@@ -746,8 +746,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 342 deg",
    "at_B": [
-    -182.1,
-    25.699,
+    -184.409,
+    36.522,
     22.0
    ],
    "radius_mm": 0.75,
@@ -764,8 +764,8 @@
   {
    "where": "knob, rigid M6 head seat top rim (r 6.3, z 22), 351 deg",
    "at_B": [
-    -181.866,
-    26.676,
+    -184.175,
+    37.498,
     22.0
    ],
    "radius_mm": 0.75,
@@ -782,8 +782,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 0 deg",
    "at_B": [
-    -184.987,
-    27.677,
+    -187.296,
+    38.499,
     18.9
    ],
    "radius_mm": 0.6,
@@ -802,8 +802,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 15 deg",
    "at_B": [
-    -185.096,
-    28.505,
+    -187.405,
+    39.327,
     18.9
    ],
    "radius_mm": 0.6,
@@ -820,8 +820,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 30 deg",
    "at_B": [
-    -185.416,
-    29.277,
+    -187.725,
+    40.099,
     18.9
    ],
    "radius_mm": 0.6,
@@ -838,8 +838,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 45 deg",
    "at_B": [
-    -185.924,
-    29.94,
+    -188.233,
+    40.762,
     18.9
    ],
    "radius_mm": 0.6,
@@ -858,8 +858,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 60 deg",
    "at_B": [
-    -186.587,
-    30.448,
+    -188.896,
+    41.271,
     18.9
    ],
    "radius_mm": 0.6,
@@ -878,8 +878,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 75 deg",
    "at_B": [
-    -187.358,
-    30.768,
+    -189.668,
+    41.59,
     18.9
    ],
    "radius_mm": 0.6,
@@ -898,8 +898,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 90 deg",
    "at_B": [
-    -188.187,
-    30.877,
+    -190.496,
+    41.699,
     18.9
    ],
    "radius_mm": 0.6,
@@ -918,8 +918,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 105 deg",
    "at_B": [
-    -189.015,
-    30.768,
+    -191.324,
+    41.59,
     18.9
    ],
    "radius_mm": 0.6,
@@ -938,8 +938,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 120 deg",
    "at_B": [
-    -189.787,
-    30.448,
+    -192.096,
+    41.271,
     18.9
    ],
    "radius_mm": 0.6,
@@ -958,8 +958,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 135 deg",
    "at_B": [
-    -190.45,
-    29.94,
+    -192.759,
+    40.762,
     18.9
    ],
    "radius_mm": 0.6,
@@ -978,8 +978,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 150 deg",
    "at_B": [
-    -190.958,
-    29.277,
+    -193.268,
+    40.099,
     18.9
    ],
    "radius_mm": 0.6,
@@ -996,8 +996,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 165 deg",
    "at_B": [
-    -191.278,
-    28.505,
+    -193.587,
+    39.327,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1014,8 +1014,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 180 deg",
    "at_B": [
-    -191.387,
-    27.677,
+    -193.696,
+    38.499,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1034,8 +1034,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 195 deg",
    "at_B": [
-    -191.278,
-    26.849,
+    -193.587,
+    37.671,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1052,8 +1052,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 210 deg",
    "at_B": [
-    -190.958,
-    26.077,
+    -193.268,
+    36.899,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1070,8 +1070,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 225 deg",
    "at_B": [
-    -190.45,
-    25.414,
+    -192.759,
+    36.236,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1090,8 +1090,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 240 deg",
    "at_B": [
-    -189.787,
-    24.906,
+    -192.096,
+    35.728,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1110,8 +1110,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 255 deg",
    "at_B": [
-    -189.015,
-    24.586,
+    -191.324,
+    35.408,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1130,8 +1130,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 270 deg",
    "at_B": [
-    -188.187,
-    24.477,
+    -190.496,
+    35.299,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1150,8 +1150,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 285 deg",
    "at_B": [
-    -187.358,
-    24.586,
+    -189.668,
+    35.408,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1170,8 +1170,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 300 deg",
    "at_B": [
-    -186.587,
-    24.906,
+    -188.896,
+    35.728,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1190,8 +1190,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 315 deg",
    "at_B": [
-    -185.924,
-    25.414,
+    -188.233,
+    36.236,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1210,8 +1210,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 330 deg",
    "at_B": [
-    -185.416,
-    26.077,
+    -187.725,
+    36.899,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1228,8 +1228,8 @@
   {
    "where": "knob, rigid M6 head seat bottom edge at the bore (r 3.2, z 18.9), 345 deg",
    "at_B": [
-    -185.096,
-    26.849,
+    -187.405,
+    37.671,
     18.9
    ],
    "radius_mm": 0.6,
@@ -1247,25 +1247,25 @@
  "governing_peak": {
   "fe_vm_MPa": 46.57,
   "fe_at_B": [
-   -192.957,
-   23.783,
+   -195.267,
+   34.606,
    20.67
   ],
-  "twin_vm_MPa": 46.35,
+  "twin_vm_MPa": 46.36,
   "twin_u": 0.168,
   "twin_at_B": [
-   -192.904,
-   23.719,
+   -195.213,
+   34.541,
    20.669
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 46.35,
+  "vm_MPa": 46.36,
   "at_B": [
-   -192.904,
-   23.719,
+   -195.213,
+   34.541,
    20.669
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
@@ -1287,15 +1287,20 @@
   "n_matching_points": 87,
   "n_surface_points": 1326,
   "max_rel_diff_pct": 0.01,
-  "p95_rel_diff_pct": 0.0,
+  "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.013
  },
+ "translate_B": [
+  -2.30943,
+  10.82231,
+  9e-05
+ ],
  "unmasked_part_max": {
-  "vm_MPa": 46.35,
+  "vm_MPa": 46.36,
   "at_B": [
-   -192.904,
-   23.719,
+   -195.213,
+   34.541,
    20.669
   ],
   "n_masked_vertices": 130

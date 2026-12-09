@@ -247,12 +247,16 @@ stress and no utilisation.
 
 - **Colour** of a CAD part = the largest u of the effort parts whose rows' `cad_products` match its product.
   Mode **now**: `effort.samples[i][part].u` at the sample under the cursor. Mode **peak of this shot**:
-  `effort.peaks[part].u`, the largest u over the answer (loading samples and the shot's run maxima). Scale: viridis,
-  11 stops over 0..1 (`EFFORT_STOPS`, linear in sRGB between them); above 1.0 one red (`OVER_LIMIT`) the scale never
-  reaches; `NO_MODEL` ("no model" tag: no active row covers the part) and `NO_VALUE` ("no value here": no row valid
-  in this phase or no driving load at this sample) are both **plain grey `#8a8f98`, no hatch** (Gabriel 12-09; the
-  TWIN-UI4-B hatched 0.0 purple of 12-05 is switched off by `NO_SIM_HATCH_ON = false`, its code kept); a real 0.0 is
-  the scale's first colour, never grey. Engineering
+  `effort.peaks[part].u`, the largest u over the answer (loading samples and the shot's run maxima). Scale (Gabriel 12-09,
+  "Yes, same rainbow"): the FE stress scale's Abaqus 12-band rainbow, blue -> cyan -> green -> yellow -> red, no purple,
+  from the one table both read (`colour_scale.js` `SCALE_STOPS`; `EFFORT_STOPS` and fe_stress.js `FE_STOPS` are it):
+  12 stops over 0..1 at u = k / 11, linear in sRGB between them; banded on the workstation (12 bands, band k = stop k,
+  as FE); above 1.0 dark red `#8B0000` (`OVER_LIMIT`, as FE) the scale never reaches; text on a value tag is black or
+  white per colour (`tagText`, at least 4.5:1); was viridis, 11 stops, over-limit `#e8112d`; `NO_MODEL` ("no model" tag: no active row covers the part) and `NO_VALUE` ("no value here": no row valid
+  in this phase or no driving load at this sample) are both **plain grey `#6f747c`, no hatch, white tag text** (Gabriel 12-09, a shade darker than the first `#8a8f98`; the
+  TWIN-UI4-B hatched 0.0 purple of 12-05 is switched off by `NO_SIM_HATCH_ON = false`, its code kept; the workstation's
+  2D sections draw a part with no value in the same opaque grey, `sec2d.js` `NO_SIM_STYLE`, no longer light hatched grey); a real 0.0 is
+  the scale's first colour (blue `#0000FF`), never grey. Engineering
   look: flat colour; realistic: the PBR material tinted. The part tree tags every part (`u 0.80`, `no model`, ...).
 - **Legend** (right panel, "Effort"): the colour bar, ticks 0 / 0.5 / 1.0, "stress / allowable", the over-limit and the
   two grey no-value swatches and the line "grey = no sim value (not a 0.0)", the mode switch, and every effort part's u now (or at its peak), largest first.

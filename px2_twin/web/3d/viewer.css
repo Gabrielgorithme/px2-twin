@@ -178,9 +178,9 @@ i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; ver
 .efmark.no_model { font-style: italic; }
 .ef-panel { font-size: 11px; }
 .ef-panel .ef-head { margin: 2px 0 4px; }
-.ef-tag { padding: 0 5px; border-radius: 3px; color: #111; font-weight: 600; }
+.ef-tag { padding: 0 5px; border-radius: 3px; color: #111; font-weight: 600; } /* a value tag sets black or white per colour (effort.js tagText, >= 4.5:1) */
 /* no sim value = plain grey (effort.js NO_SIM_CSS / NO_SIM_GREY; Gabriel 12-09, was the hatched 0.0 purple) */
-.ef-tag.nm, .ef-tag.nv { color: #111; background: #8a8f98; }
+.ef-tag.nm, .ef-tag.nv { color: #fff; background: #6f747c; } /* white text: 4.7:1 on #6f747c (#111: 4.0:1) */
 .ef-nosim { margin: 2px 0 4px; }
 .ef-part { margin: 4px 0; }
 .ef-ph { margin: 3px 0 2px; }
@@ -189,6 +189,12 @@ i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; ver
 .ef-row .meta { font-size: 10px; }
 .ef-row .src { color: #9fd0ff; word-break: break-all; }
 .ef-row.ref { opacity: .7; }
+/* Gabriel 12-09 (same rainbow as FE): the over-limit colour is dark red #8B0000. As text (a row's u above 1.0) it is
+   unreadable on this page's dark panel (1.6:1), so the dark 3D page shows it light red (6.4:1); the workstation's light
+   theme keeps #8B0000 (10:1 on white), its dark and black themes have their own rule (ws_v/a/a.css). The dark-red
+   swatch gets a light rim, so it stands off the dark panel. */
+body:not(.ws) .ef-row b.u[style] { color: #ff6b6b !important; }
+body:not(.ws) i.sw { border-color: #8b96a3; }
 #force-families { font-size: 11px; display: flex; flex-direction: column; margin: 4px 0; }
 #force-families .ff.absent { opacity: .5; }
 /* TWIN-11: header groups, camera presets, collapsible panels, phase colours, load card, HUD cards, phone layout */

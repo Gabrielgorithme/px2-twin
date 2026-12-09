@@ -195,7 +195,7 @@ export async function lookCheck(mode) {
     res.dark = body.classList.contains("va-dark") && store.get(KEY_THEME) === "dark";
     const bg = S.looks.bg?.realistic;
     res.dark_bg = !!bg && bg === look.darkBg.realistic;
-    // no-value cue (Gabriel 12-09): every part without a value is plain grey #8a8f98, not hatched; no part with a value is hatched
+    // no-value cue (Gabriel 12-09): every part without a value is plain grey #6f747c, not hatched; no part with a value is hatched
     const st = S.effort.state;
     const rows = S.parts.map((p) => ({ node: p.node, kind: st[p.node]?.kind, colour: p.mesh.material.userData.colour, hatched: p.mesh.material.userData.hatched, h: p.mesh.material.userData.hatch?.value }));
     const nv = rows.filter((r) => r.kind && r.kind !== "value");
@@ -203,12 +203,12 @@ export async function lookCheck(mode) {
     res.effort_on = S.effortOn;
     res.n_novalue = nv.length;
     res.n_value = val.length;
-    res.novalue_grey_plain = nv.length > 0 && nv.every((r) => r.colour === "#8a8f98" && r.hatched === false && r.h === 0);
+    res.novalue_grey_plain = nv.length > 0 && nv.every((r) => r.colour === "#6f747c" && r.hatched === false && r.h === 0);
     res.value_not_hatched = val.length > 0 && val.every((r) => r.hatched === false && r.h === 0);
     const leg = document.querySelector("#ws-contour .nosim");
     res.legend_line = leg ? leg.textContent.trim() : null;
     const legBg = leg?.querySelector("i")?.style.background || "";
-    res.legend_swatch_grey = !!leg && !/repeating-linear-gradient/.test(legBg) && /rgb\(138, 143, 152\)|#8a8f98/i.test(legBg);
+    res.legend_swatch_grey = !!leg && !/repeating-linear-gradient/.test(legBg) && /rgb\(111, 116, 124\)|#6f747c/i.test(legBg);
     // materials: the effort colours off, the realistic look, each CAD part in its CAD material's appearance
     document.querySelector('#va-colour [data-colour="materials"]').click();
     await wait(300);
