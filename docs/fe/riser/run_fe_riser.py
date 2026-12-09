@@ -36,11 +36,11 @@ ALLOW_6061 = 276.0
 # retainer layouts (z of the faces read from the twin GLB: seat face, flange top, boss end, straight post band)
 RET = {
     "TopCylLimbRetainer#1": dict(seat=25.9, seat_n=-1.0, flange=(25.9, 29.9), boss=(24.65, 25.9), boss_end=24.65,
-                                 post=(33.0, Z_UPPER[1]), root=(29.85, 31.6), corner_z=29.9, limb=Z_UPPER),
+                                 post=(33.0, Z_UPPER[1]), root=(29.85, 32.4), corner_z=29.9, limb=Z_UPPER),
     "BottomCylLimbRetainer#1": dict(seat=20.9, seat_n=1.0, flange=(16.9, 20.9), boss=(20.9, 22.15), boss_end=22.15,
-                                    post=(Z_LOWER[0], 13.8), root=(15.2, 16.95), corner_z=16.9, limb=Z_LOWER),
+                                    post=(Z_LOWER[0], 13.8), root=(14.4, 16.95), corner_z=16.9, limb=Z_LOWER),
     "TopCylLimbRetainer#2": dict(seat=20.9, seat_n=1.0, flange=(16.9, 20.9), boss=(20.9, 22.15), boss_end=22.15,
-                                 post=(Z_LOWER[0], 13.8), root=(15.2, 16.95), corner_z=16.9, limb=Z_LOWER),
+                                 post=(Z_LOWER[0], 13.8), root=(14.4, 16.95), corner_z=16.9, limb=Z_LOWER),
 }
 
 
