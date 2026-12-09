@@ -408,7 +408,11 @@ export async function runFeCheck() {
   const renderer = S.looks.renderer;
   const err0 = S.consoleErrors.length;
   const res = { build: S.run?.build?.build || "p2_pick", viewport: [innerWidth, innerHeight] };
+  // seconds since navigation at each step (diagnostic only: where the self-test spends its time)
+  res.phase_s = { ready: +(performance.now() / 1000).toFixed(1) };
+  const mark = (k) => { res.phase_s[k] = +(performance.now() / 1000).toFixed(1); };
   try {
+  mark("before_1");
   // 1. Frame time, shader baseline (both looks), and 60-step GL upload count with FE off
   document.querySelector('#va-colour [data-colour="effort"]')?.click();
   await wait(120);
@@ -425,6 +429,7 @@ export async function runFeCheck() {
   res.frame_time_off = measureSyncFrameTime(V, 5, 2);
   res.uploads_off = countSampleSweepUploads(V, 60);
 
+  mark("before_2");
   // 2. Switch to FE stress via More -> Colour -> FE stress, compile both looks, count programs & 60-step uploads
   document.querySelector('#va-colour [data-colour="fe"]')?.click();
   for (let k = 0; k < 200; k++) {
@@ -476,6 +481,7 @@ export async function runFeCheck() {
   res.max_fe_programs = 2 * feShadingModes;
   res.programs_ok = res.new_fe_programs <= res.max_fe_programs;
 
+  mark("before_3");
   // 3. Vertex probe at 3 scales (1.0 baked, live draw sample, and 2.5) + legend check
   const posAttr = midPart.mesh.geometry.attributes.position;
   const pkB = stMid.usingDmesh ? fdMid.meta.governing_peak.fe_at_B : fdMid.meta.governing_peak.twin_at_B;
@@ -534,11 +540,13 @@ export async function runFeCheck() {
     res.legend.shown_peak_exact === res.legend.expected_peak_exact &&
     res.legend.has_case && res.legend.has_allowable && res.legend.has_simulated && res.legend.has_baked_vs_live;
 
+  mark("before_4");
   // 4. Mirror part, parts without FE field, and TWIN-EDGE outlines
   res.mirror_painted = fe.state["MirrorSliderBody_MidPlateV2#1"]?.kind === "fe" && mirPart.mesh.material.userData?.feStress === true;
   res.cam_painted = fe.state["LeftCam#1"]?.kind === "fe" && camPart.mesh.material.userData?.feStress === true;   // FE-CAM registers LeftCam fields
   res.outlines_ok = midPart.edges?.visible === true && typeof midPart.mesh.material.userData?.outlineLum === "number";
 
+  mark("before_5");
   // 5. Live scaling on a draw sample with live slot_front_N away from 1.0x
   V.setFeScaleMode("live");
   const drawIdx = S.payload.samples.findIndex((s, i) => {
@@ -576,6 +584,7 @@ export async function runFeCheck() {
   };
   res.live_ok = res.live.status !== "exact" && res.vertex_probe.live.max_abs_err < 1e-4;
 
+  mark("before_5b");
   // 5b. Ramp probe: continuous, 10 bands, red above 1.0, magenta flag 1
   const keepBands = effortBands();
   try {
@@ -613,6 +622,7 @@ export async function runFeCheck() {
     setEffortBands(keepBands);
   }
 
+  mark("before_5c");
   // 5c. Demo field and synthetic 20-part / 100k+ vertex paint() timing (median of 30 after warm-up)
   const demoTimes = [];
   const demoBatched = [];
@@ -648,6 +658,7 @@ export async function runFeCheck() {
   fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
   res.synthetic_paint_ms = measureSyntheticPaint(S, S.look, S.selected, S.payload);
 
+  mark("before_5d");
   // 5d. Outline contrast: lumFromHist within 0.02 of exact mean luminance at 5 scales
   const histScales = [0.5, 1.0, 1.5, 2.5, 5.0];
   const activeBands = effortBands();
@@ -658,6 +669,7 @@ export async function runFeCheck() {
   });
   res.outline_hist_ok = res.outline_hist.every((x) => x.diff < 0.02);
 
+  mark("before_5e");
   // 5e. One screen pixel: engineering look, flat light on FE material -> projected governing-peak vertex within 3/255
   const keepLook = S.look;
   const keepScaleMode = fe.scaleMode;
@@ -731,6 +743,7 @@ export async function runFeCheck() {
     V.draw();
   }
 
+  mark("before_6");
   // 6. Guards: not_converged, past_yield, nonlinear not_scalable, superposition guard, and stale glb_sha256
   const origFlag0 = fdMid.flags[0];
   const origScaleEntry = fe.scales.fields[stMid.id].samples[V.sampleIndex()];
@@ -794,6 +807,7 @@ export async function runFeCheck() {
     res.guards.stale_state === "stale" &&
     res.guards.stale_keeps_effort;
 
+  mark("before_7");
   // 7. FE-LIVE: scales in shot answer, zero /api/fe_fields/scale calls, simulated old server fallback, >= 3x revisit speedup
   const origFetch = window.fetch.bind(window);
   const feLive = {};
@@ -925,6 +939,7 @@ export async function runFeCheck() {
     feLive.fallback_ok === true &&
     feLive.speedup_ok === true;
 
+  mark("before_8");
   // 8. FE-DMESH: both detail levels, FE-off twin restore, outlines unchanged, <=1.15x sample step,
   // <=30% lite bytes, shared geometry across load cases, click picking, bending-part refusal,
   // v1.1 fallback without display_mesh, and scaleTest15 with real FE materials (12 single + 3 multi).
@@ -938,6 +953,7 @@ export async function runFeCheck() {
   dmesh.outlines_twin_verts = midPart.edges?.geometry?.attributes?.position?.count ?? null;
   dmesh.vertex_probe_lite_ok = res.vertex_probe_ok === true && stMid.usingDmesh === true && dmesh.lite_verts === origSummary8.display_mesh.n_lite;
 
+  mark("before_8a");
   // 8a. Full detail vertex probe + outlines unchanged
   fe.setDetailLevel("full");
   V.refreshEffort();
@@ -968,6 +984,7 @@ export async function runFeCheck() {
   for (let k = 0; k < 100 && fe.state["SliderBody_MidPlateV2#1"]?.detailLevel !== detail0; k++) await wait(25);
   await wait(40);
 
+  mark("before_8b");
   // 8b. FE off restores twin geometry and removes pick override
   document.querySelector('#va-colour [data-colour="effort"]')?.click();
   await wait(80);
@@ -977,6 +994,7 @@ export async function runFeCheck() {
     dmesh.fe_off_verts === twinVertsMid &&
     !Object.prototype.hasOwnProperty.call(midPart.mesh, "raycast");
 
+  mark("before_8c");
   // 8c. Same-run sample-step ratio: interleaved 2x15 steps with FE off vs FE on (display mesh)
   document.querySelector('#va-colour [data-colour="fe"]')?.click();
   for (let k = 0; k < 100 && fe.state["SliderBody_MidPlateV2#1"]?.kind !== "fe"; k++) await wait(25);
@@ -1024,6 +1042,7 @@ export async function runFeCheck() {
   dmesh.sample_step_ratio = +stepRatio.toFixed(3);
   dmesh.sample_ratio_ok = stepRatio <= 1.15;
 
+  mark("before_8d");
   // 8d. lite downloaded bytes <= 30% of full downloaded bytes
   const tmpBytesFe = new FEStressView();
   let dlMode = null;
@@ -1057,6 +1076,7 @@ export async function runFeCheck() {
   dmesh.lite_statuses = dlStatuses.lite;
   dmesh.lite_bytes_ok = dmesh.lite_bytes_ratio <= 0.30 && dlStatuses.lite.includes(206);
 
+  mark("before_8e");
   // 8e. Two load cases of one part share one BufferGeometry in the page
   const case2Sum = JSON.parse(JSON.stringify(origSummary8));
   case2Sum.id = "SliderBody_MidPlateV2/dmesh_case2";
@@ -1094,6 +1114,7 @@ export async function runFeCheck() {
     await wait(30);
   }
 
+  mark("before_8f");
   // 8f. Click picking on display mesh hits same part as FE off, and pick override runs
   const keepSel8 = S.selected;
   const keepCtrl8 = V.controls.enabled;
@@ -1148,6 +1169,7 @@ export async function runFeCheck() {
     V.select(keepSel8);
   }
 
+  mark("before_8g");
   // 8g. Bending part (limb) refused with plain status
   const limbNode = S.partmap?.limbs?.nodes?.[0] || "25mm Limb#1";
   const limbPart = S.byNode[limbNode];
@@ -1173,6 +1195,7 @@ export async function runFeCheck() {
     fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
   }
 
+  mark("before_8h");
   // 8h. Field folder without display_mesh loads and draws on twin vertices as before
   const legFe = new FEStressView();
   const legSum = JSON.parse(JSON.stringify(origSummary8));
@@ -1203,6 +1226,7 @@ export async function runFeCheck() {
     for (const m of legFe.mats.values()) m.dispose();
   }
 
+  mark("before_8i");
   // 8i. scaleTest15 with real FE materials (12 single-load + 3 multi-load)
   const extraTex = [];
   const scaleOpts = isSoftwareRenderer(renderer) ? { width: 64, height: 64, samples: 0, seg: 49 } : { width: 128, height: 128, samples: 0 };
@@ -1278,6 +1302,7 @@ export async function runFeCheck() {
     typeof res.frame_time_off.median_ms === "number" && res.frame_time_off.median_ms >= 0 && res.frame_time_off.draw_calls > 0 &&
     typeof res.frame_time_on.median_ms === "number" && res.frame_time_on.median_ms >= 0 && res.frame_time_on.draw_calls > 0 &&
     res.console_errors.length === 0;
+    mark("end");
   } catch (err) {
     res.error = String(err && err.stack ? err.stack : err);
     res.console_errors = S.consoleErrors.slice(err0);

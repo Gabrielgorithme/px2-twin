@@ -6,6 +6,8 @@
    "body": 0,
    "load_case": "latched_rear_stop_E40_cock",
    "case_group": "latched",
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin vertices: a 2 x 14.5k-triangle display mesh pushed the FE-TEX self-test FE-on/off sample-step ratio from 1.116 (main) to 1.112-1.155 against its 1.15 limit (FE-COCK decision 12)",
    "load": "lever pivot reaction 313.9 N per plate, slot pins N1 478.3 / N2 -191.1 N at share 0.5 per plate with mu 0.2; E40 rear stop",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
