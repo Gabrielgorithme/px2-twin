@@ -19,6 +19,13 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **Frame B everywhere** (mm, N, MPa, deg). Convert only through `px2_twin/core/frames.py`.
 - **Every number is labelled** `assumed`, `simulated` or `measured`. "Validated" is reserved for a physical test.
 - **Never lower a threshold, redefine a check or edit a test to pass.** The single authorised test edit is in section 5.
+- **The twin's look is locked (Gabriel 12-09 ~21:45): "I really like the look of the Twin interface right now. Any visual change should be an option so we don't lose this."**
+  - The reference is git tag `twin-look-2026-12-09` (main 94b65eb5): layout, panels, colours (Abaqus rainbow, grey #6f747c), the black theme, fonts and controls as they are there.
+  - Any change to how the twin looks or is laid out ships as an **option that is off by default**: a toggle, a setting or a URL flag. With every option off, the page looks as it does at the tag.
+  - New information in an existing panel stays in that panel's current style.
+  - Exceptions are only what Gabriel asks for by name, and corrections where the twin shows something wrong. Examples: TWIN-MEAS (the measured count, the curved slots) and the removal of an "approximate" tag once a field is solved.
+  - Speed work (PERF-*, GPU-*) must leave the picture unchanged.
+  - Say in the handoff which options were added and that the default view is unchanged.
 - **Never delete.** Superseded files move to an `_archive/` folder next to them. Committed files stay under 50 MB.
 - **Frozen files stay frozen:** `frozen_*`, `cad_baseline`, `2026-11-29_baseline.json`, `OneDrive\PX2\Handoff_2026-11-29`. New values go in new presets.
 - **`ops/` is Run 1's record: read it, never write it.** It holds what was learned (reports, audits, the board's acceptance lines). Use it; do not redo it.
