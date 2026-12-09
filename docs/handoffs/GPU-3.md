@@ -75,3 +75,16 @@ Browser, self-check section 10 (`gpu3Checks`, run alone with `?fecheck=1&fegpu3o
   selection glow) is exact in both looks. `toneMapped` is part of three's program key, so switching compiles each FE
   material once on the switch; no compile and no upload per sample (counted over 60 steps).
 - **Status badge (spec's 12-08 addition) not done:** it is not in the frozen acceptance lines; left for a later task.
+
+## Next steps
+Done: merge with main (commits 07de05b9, e3c3ad96, dc21885a, e1eb4a86), `bc_regions` re-added to every field
+(export-bc 0 refused), `test_demo_field_bc_regions_are_its_held_node_set` follows the new solve (496 nodes, passes).
+Targeted run 12-09 20:42-21:32 (PC loaded, 50 min): 121 passed, 2 failed: the demo test (fixed since, re-run 2 passed)
+and `test_fe_tex_browser_selftest`, which timed out at its 600 s wait for `#va-fe-check`.
+Left: the browser self-check does not finish inside its 600 s. Base check ~250-320 s plus the GPU-3 section (521 s
+alone on a loaded PC on 12-09) is over the wait, so this is structural, not only load. Do not raise the wait (not
+authorised); make section 10 (`gpu3Checks` in `ws_v/a/fe_check.js`) cheaper instead: render each ramp probe once at
+a small size, reuse one probe for fade on/off/both via the uniform only, read the edge-smoothing ramp at a narrow
+height, cut the 60-step legend-true counting to the steps the upload counter needs. Time it alone with
+`?fecheck=1&fegpu3only=1` (target < 120 s), then run
+`python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser_selftest` on its own.
