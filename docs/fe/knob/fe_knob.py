@@ -117,15 +117,34 @@ def knob_case(kind: str, h: float, h_peak: float | None = None, converge: bool =
 KNOB_AXES = {"CableKnob#1": (KX, KY), "CableKnob#2": (KX, -27.77687)}
 
 
-def knob_twin_case(kind: str, part: str = "CableKnob#1", h: float = 0.35, h_spot: float = 0.16) -> dict:
-    """Field solve: the same knob model on the twin's own CableKnob mesh (geometry {"part": ...}), so every twin
-    vertex is an FE node (the field check needs >= 20 coinciding points; the revolved profile gives 16). The spot
-    table stays on the revolved-profile solves (smooth groove); this one is checked against them (decision 9).
-    CableKnob#2 (y < 0) takes the mirrored cable direction."""
+def twin_groove_points(part: str, d2, n_max: int = 80) -> list:
+    """Twin GLB vertices of this knob on the loaded half of the groove (within 75 deg of the cable contact, z 18.7 ..
+    21.3), nearest the contact first: embedded as FE nodes so the field check has coinciding points (decision 9)."""
+    from tools.fe import twin
+    cx, cy = KNOB_AXES[part]
+    X = np.asarray(twin.part_mesh(part, None, merged=True).vertices, float)
+    r = np.hypot(X[:, 0] - cx, X[:, 1] - cy)
+    d = np.array(d2) / np.linalg.norm(d2)
+    c = -((X[:, 0] - cx) * d[0] + (X[:, 1] - cy) * d[1]) / np.maximum(r, 1e-9)
+    m = (r > 5.95) & (r < 7.3) & (X[:, 2] > 18.7) & (X[:, 2] < 21.3) & (c > np.cos(np.radians(75)))
+    idx = np.where(m)[0]
+    idx = idx[np.argsort(-c[idx])][:n_max]
+    return [[round(float(v), 6) for v in X[i]] for i in idx]
+
+
+def knob_twin_case(kind: str, part: str = "CableKnob#1", h: float = 0.35, h_spot: float = 0.14) -> dict:
+    """Field solve for one twin knob: the smooth revolved model (the spot-table model) on this knob's own axis, with
+    the twin's loaded-groove vertices embedded as mesh nodes (the field check needs >= 20 twin vertices that are FE
+    nodes: a solve on the re-parametrised twin STL gives none on these curved faces, and its facet creases read the
+    groove 15-20 % high). CableKnob#2 (y < 0) takes the mirrored cable direction (decision 9)."""
     cx, cy = KNOB_AXES[part]
     dx, dy = DIRS[kind]
-    c = knob_case(kind, h, None, converge=False, h_spot=h_spot, cx=cx, cy=cy, d=(dx, dy if cy > 0 else -dy))
-    c.update(name=f"knobtwin2_{kind}_{part.replace('#', '')}", geometry={"part": part})
+    d2 = (dx, dy if cy > 0 else -dy)
+    c = knob_case(kind, h, None, converge=False, h_spot=h_spot, cx=cx, cy=cy, d=d2)
+    c["geometry"] = {"py": "docs.fe.knob.knob_geom:knob_and_screw",
+                     "args": {"cx": cx, "cy": cy, "screw": False, "embed": twin_groove_points(part, d2)},
+                     "cache_tag": "knob_v2_embed"}
+    c["name"] = f"knobfield_{kind}_{part.replace('#', '')}"
     return c
 
 
@@ -183,6 +202,17 @@ def ext_spot_case() -> dict:
     c = ext_case()
     c.update(name="extclamp_shot_bore_edge", converge=False,
              refine=[{"at": EXT_BORE_EDGE, "r": 1.6, "h": 0.2}])
+    return c
+
+
+def ext_field_case() -> dict:
+    """ExtLimbClamp field solve: the same case on the twin's own triangles kept as the FE surface mesh (every twin
+    vertex an FE node; the re-parametrised solve shares only 9 stressed vertices with the twin outside the seats).
+    Its values are checked against extclamp_shot / extclamp_shot_bore_edge (decision 9)."""
+    c = ext_case()
+    c.update(name="extclamp_field", converge=False, curvature=0, second_order_linear=1, high_order_optimize=0,
+             geometry={"py": "docs.fe.knob.knob_geom:part_surface_kept", "args": {"part": "ExtLimbClamp#1"},
+                       "cache_tag": "ext_surface_kept_v1"})
     return c
 
 

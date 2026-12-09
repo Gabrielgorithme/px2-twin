@@ -26,7 +26,29 @@ def _revolve(occ, pts, cx, cy):
     return [t for d, t in out if d == 3][0]
 
 
-def knob_and_screw(gmsh, cx: float = -188.18677, cy: float = 27.67687, screw: bool = True):
+def _embed(gmsh, pts, tol: float = 2e-3):
+    """Embed points (frame B, on the knob surface: twin GLB vertices) as mesh nodes, so the twin field check finds
+    twin vertices that are FE nodes (decision 9). Each point goes on the surface it lies on (closest within tol)."""
+    occ = gmsh.model.occ
+    surfs = [t for _, t in gmsh.model.getEntities(2)]
+    by_surf = {}
+    for p in pts:
+        best = None
+        for t in surfs:
+            q = gmsh.model.getClosestPoint(2, t, list(p))[0]
+            dd = math.dist(q, p)
+            if best is None or dd < best[0]:
+                best = (dd, t, q)
+        if best[0] <= tol:
+            by_surf.setdefault(best[1], []).append(best[2])
+    occ.synchronize()
+    for t, qs in by_surf.items():
+        tags = [occ.addPoint(*q) for q in qs]
+        occ.synchronize()
+        gmsh.model.mesh.embed(0, tags, 2, t)
+
+
+def knob_and_screw(gmsh, cx: float = -188.18677, cy: float = 27.67687, screw: bool = True, embed=None):
     occ = gmsh.model.occ
     # knob profile without the groove, then cut the torus
     knob = _revolve(occ, [(3.2, 18.0), (7.5, 18.0), (7.5, 22.0), (6.3, 22.0), (3.2, 18.9)], cx, cy)
@@ -48,6 +70,8 @@ def knob_and_screw(gmsh, cx: float = -188.18677, cy: float = 27.67687, screw: bo
         if len(knob_t) != 1 or len(screw_t) != 1:
             raise RuntimeError(f"fragment gave knob {knob_t}, screw {screw_t}")
     occ.synchronize()
+    if embed:
+        _embed(gmsh, embed)
 
 
 def screw_only(gmsh, cx: float = -188.18677, cy: float = 27.67687):
@@ -62,3 +86,43 @@ def screw_only(gmsh, cx: float = -188.18677, cy: float = 27.67687):
     sock = occ.addCylinder(cx, cy, 19.2, 0, 0, 3.4, 2.88)
     occ.cut(fused, [(3, sock)])
     occ.synchronize()
+
+
+def part_embedded(gmsh, part: str, embed=None, tol: float = 2e-3):  # noqa: C901
+    """A twin part (tools.fe 'part' geometry: the GLB STL classified and re-parametrised) with points embedded as
+    mesh nodes: the twin's own vertices, so the field check has twin vertices that are FE nodes (decision 9)."""
+    from tools.fe.twin import build_part_geometry
+    build_part_geometry(gmsh, {"part": part})
+    if not embed:
+        return
+    surfs = [t for _, t in gmsh.model.getEntities(2)]
+    curves = [t for _, t in gmsh.model.getEntities(1)]
+    by_surf = {}
+    for p in embed:
+        # gmsh embeds points only inside a face: skip the twin vertices on (or next to) an edge
+        if min(math.dist(gmsh.model.getClosestPoint(1, t, list(p))[0], p) for t in curves) < 0.05:
+            continue
+        best = None
+        for t in surfs:
+            q = gmsh.model.getClosestPoint(2, t, list(p))[0]
+            dd = math.dist(q, p)
+            if best is None or dd < best[0]:
+                best = (dd, t, q)
+        if best[0] <= tol:
+            by_surf.setdefault(best[1], []).append(best[2])
+    for t, qs in by_surf.items():
+        tags = [gmsh.model.geo.addPoint(*q) for q in qs]
+        gmsh.model.geo.synchronize()
+        gmsh.model.mesh.embed(0, tags, 2, t)
+
+
+def part_surface_kept(gmsh, part: str):
+    """A twin part whose GLB triangles ARE the FE surface mesh (merged STL, one discrete volume, no
+    re-parametrisation): every twin vertex is an FE node, so the field maps 1:1 (decision 9). Only for parts whose
+    twin triangles are fine enough where the stress is (checked against the re-parametrised solve)."""
+    from tools.fe.twin import part_stl
+    gmsh.merge(str(part_stl(part)))
+    s = [t for _, t in gmsh.model.getEntities(2)]
+    loop = gmsh.model.geo.addSurfaceLoop(s)
+    gmsh.model.geo.addVolume([loop])
+    gmsh.model.geo.synchronize()

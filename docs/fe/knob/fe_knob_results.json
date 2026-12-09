@@ -2,308 +2,898 @@
  "task": "FE-KNOB",
  "solves": {
   "knob_brace_coarse": {
-   "key": "a134008e6d0eaeb0",
-   "name": "knob_brace_h0p35_s0p2",
-   "peak_vm": 46.83,
+   "key": "ec29414825250692",
+   "name": "knob2_brace_h0p35_s0p2",
+   "peak_vm": 46.1,
    "peak_at": [
-    -193.293,
-    23.411,
-    22.0
+    -192.241,
+    23.077,
+    20.614
    ],
-   "converged": false,
-   "change_pct": -7.113394428160523,
+   "converged": null,
+   "change_pct": null,
    "peaks_by_pass": [
     {
-     "vm": 46.45438284150377,
+     "vm": 46.10230188717588,
      "at": [
-      -193.74414132213198,
-      23.888160035182565,
-      22.0
+      -192.2406923731044,
+      23.07704470985259,
+      20.613697406905676
      ],
-     "nodes": 70268
-    },
-    {
-     "vm": 50.158379549622126,
-     "at": [
-      -192.95608383922885,
-      23.014082258735606,
-      22.0
-     ],
-     "nodes": 71774
-    },
-    {
-     "vm": 46.82736441824058,
-     "at": [
-      -193.29302518460858,
-      23.41140297321651,
-      22.0
-     ],
-     "nodes": 85160
+     "nodes": 70262
     }
    ],
-   "n_nodes": 85160,
-   "h_at_peak": 0.1415692979199601,
-   "eq_err_pct": 0.014567880602308826,
-   "applied_N": 1000.0000000000017,
+   "n_nodes": 70262,
+   "h_at_peak": 0.2361203117756697,
+   "eq_err_pct": 4.10497476415293e-06,
+   "applied_N": 1000.0000000000024,
    "per_fix": {
-    "FIX0": 117.5720414024004,
-    "FIX1": 61.84647999999989
+    "FIX0": 120.97263476667992,
+    "FIX1": 68.07626999999984
    },
    "warnings": [],
    "linear": true
   },
   "knob_brace_fine": {
-   "key": "f2fd101c953c0287",
-   "name": "knob_brace_h0p35_s0p12",
-   "peak_vm": 47.25,
+   "key": "cbb2544f49cf8bb2",
+   "name": "knob2_brace_h0p35_s0p14",
+   "peak_vm": 46.73,
    "peak_at": [
-    -192.87,
-    22.96,
-    22.0
+    -192.776,
+    23.602,
+    20.628
    ],
    "converged": null,
    "change_pct": null,
    "peaks_by_pass": [
     {
-     "vm": 47.2509594049414,
+     "vm": 46.73386614468355,
      "at": [
-      -192.86952055363457,
-      22.95993433563136,
-      22.0
+      -192.77640985823172,
+      23.60187458088504,
+      20.627631480185897
      ],
-     "nodes": 118245
+     "nodes": 96478
     }
    ],
-   "n_nodes": 118245,
-   "h_at_peak": 0.2877943639383227,
-   "eq_err_pct": 0.014347150920621521,
+   "n_nodes": 96478,
+   "h_at_peak": 0.1659828533685022,
+   "eq_err_pct": 4.1049743286830725e-06,
    "applied_N": 1000.0000000000008,
    "per_fix": {
-    "FIX0": 117.58559079712352,
-    "FIX1": 61.87201999999995
+    "FIX0": 121.09152130647206,
+    "FIX1": 68.28730999999995
    },
    "warnings": [],
    "linear": true
   },
   "knob_rear": {
-   "key": "f88fc7f4720907bc",
-   "name": "knob_rear_h0p35_s0p2",
-   "peak_vm": 51.4,
+   "key": "6ead699501bf46ae",
+   "name": "knob2_rear_h0p35_s0p2",
+   "peak_vm": 46.25,
    "peak_at": [
-    -193.694,
-    23.952,
-    22.0
-   ],
-   "converged": true,
-   "change_pct": -0.6458802087271911,
-   "peaks_by_pass": [
-    {
-     "vm": 45.357608597409005,
-     "at": [
-      -194.31806114041268,
-      24.895666853848127,
-      22.0
-     ],
-     "nodes": 70251
-    },
-    {
-     "vm": 51.72759074541712,
-     "at": [
-      -194.5989987244815,
-      25.875755130817385,
-      22.0
-     ],
-     "nodes": 71885
-    },
-    {
-     "vm": 51.3956365011071,
-     "at": [
-      -193.6941143174953,
-      23.951864789083995,
-      22.0
-     ],
-     "nodes": 85325
-    }
-   ],
-   "n_nodes": 85325,
-   "h_at_peak": 0.3447612965857247,
-   "eq_err_pct": 0.014564760550497628,
-   "applied_N": 999.9999999999991,
-   "per_fix": {
-    "FIX0": 117.54998475801698,
-    "FIX1": 61.80452000000006
-   },
-   "warnings": [],
-   "linear": true
-  }
- },
- "knob": {
-  "brace_coarse": {
-   "key": "a134008e6d0eaeb0",
-   "groove_vm": 36.73,
-   "groove_at": [
-    -193.458,
-    23.747,
-    21.181
-   ],
-   "countersink_vm": 34.92,
-   "countersink_at": [
-    -191.191,
-    25.399,
-    19.47
-   ],
-   "countersink_pressure": 24.24,
-   "peak_vm": 46.83,
-   "peak_at": [
-    -193.293,
-    23.411,
-    22.0
-   ],
-   "converged": false,
-   "change_pct": -7.113394428160523,
-   "peaks_by_pass": [
-    {
-     "vm": 46.45438284150377,
-     "at": [
-      -193.74414132213198,
-      23.888160035182565,
-      22.0
-     ],
-     "nodes": 70268
-    },
-    {
-     "vm": 50.158379549622126,
-     "at": [
-      -192.95608383922885,
-      23.014082258735606,
-      22.0
-     ],
-     "nodes": 71774
-    },
-    {
-     "vm": 46.82736441824058,
-     "at": [
-      -193.29302518460858,
-      23.41140297321651,
-      22.0
-     ],
-     "nodes": 85160
-    }
-   ],
-   "eq_err_pct": 0.014567880602308826,
-   "n_nodes": 85160
-  },
-  "brace_fine": {
-   "key": "f2fd101c953c0287",
-   "groove_vm": 37.0,
-   "groove_at": [
-    -193.04,
-    23.291,
-    21.154
-   ],
-   "countersink_vm": 37.08,
-   "countersink_at": [
-    -189.745,
-    23.676,
-    19.994
-   ],
-   "countersink_pressure": 24.32,
-   "peak_vm": 47.25,
-   "peak_at": [
-    -192.87,
-    22.96,
-    22.0
+    -193.593,
+    24.778,
+    20.62
    ],
    "converged": null,
    "change_pct": null,
    "peaks_by_pass": [
     {
-     "vm": 47.2509594049414,
+     "vm": 46.247290775172985,
      "at": [
-      -192.86952055363457,
-      22.95993433563136,
-      22.0
-     ],
-     "nodes": 118245
-    }
-   ],
-   "eq_err_pct": 0.014347150920621521,
-   "n_nodes": 118245
-  },
-  "rear": {
-   "key": "f88fc7f4720907bc",
-   "groove_vm": 37.17,
-   "groove_at": [
-    -194.408,
-    25.555,
-    21.179
-   ],
-   "countersink_vm": 35.45,
-   "countersink_at": [
-    -191.76,
-    26.491,
-    19.465
-   ],
-   "countersink_pressure": 24.1,
-   "peak_vm": 51.4,
-   "peak_at": [
-    -193.694,
-    23.952,
-    22.0
-   ],
-   "converged": true,
-   "change_pct": -0.6458802087271911,
-   "peaks_by_pass": [
-    {
-     "vm": 45.357608597409005,
-     "at": [
-      -194.31806114041268,
-      24.895666853848127,
-      22.0
+      -193.592583487541,
+      24.77761814330112,
+      20.6201662695502
      ],
      "nodes": 70251
-    },
-    {
-     "vm": 51.72759074541712,
-     "at": [
-      -194.5989987244815,
-      25.875755130817385,
-      22.0
-     ],
-     "nodes": 71885
-    },
-    {
-     "vm": 51.3956365011071,
-     "at": [
-      -193.6941143174953,
-      23.951864789083995,
-      22.0
-     ],
-     "nodes": 85325
     }
    ],
-   "eq_err_pct": 0.014564760550497628,
-   "n_nodes": 85325
+   "n_nodes": 70251,
+   "h_at_peak": 0.22521435491949995,
+   "eq_err_pct": 2.5116848525591046e-06,
+   "applied_N": 1000.0000000000041,
+   "per_fix": {
+    "FIX0": 120.97584783967697,
+    "FIX1": 68.08197999999972
+   },
+   "warnings": [],
+   "linear": true
+  },
+  "knobtwin_brace_1": {
+   "key": "d7a9a4bce2706b61",
+   "name": "knobfield_brace_CableKnob1",
+   "peak_vm": 46.57,
+   "peak_at": [
+    -192.957,
+    23.783,
+    20.67
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.57001996278936,
+     "at": [
+      -192.95746937911844,
+      23.783445317184498,
+      20.66967272415048
+     ],
+     "nodes": 96968
+    }
+   ],
+   "n_nodes": 96968,
+   "h_at_peak": 0.1723486017891854,
+   "eq_err_pct": 4.1049746904211464e-06,
+   "applied_N": 1000.0000000000014,
+   "per_fix": {
+    "FIX0": 121.09295934982866,
+    "FIX1": 68.2898599999999
+   },
+   "warnings": [],
+   "linear": true
+  },
+  "knobtwin_rear_1": {
+   "key": "d7695d63feaf01a9",
+   "name": "knobfield_rear_CableKnob1",
+   "peak_vm": 46.6,
+   "peak_at": [
+    -193.839,
+    25.202,
+    20.695
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.59694289134213,
+     "at": [
+      -193.8394295334844,
+      25.20247045059042,
+      20.694593760489862
+     ],
+     "nodes": 97035
+    }
+   ],
+   "n_nodes": 97035,
+   "h_at_peak": 0.16095664701620763,
+   "eq_err_pct": 2.5116839409413566e-06,
+   "applied_N": 999.9999999999967,
+   "per_fix": {
+    "FIX0": 120.98852855601062,
+    "FIX1": 68.10451000000023
+   },
+   "warnings": [],
+   "linear": true
+  },
+  "knobtwin_brace_2": {
+   "key": "bbf9eb973a720f21",
+   "name": "knobfield_brace_CableKnob2",
+   "peak_vm": 46.47,
+   "peak_at": [
+    -193.111,
+    -24.11,
+    20.631
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.465598577118314,
+     "at": [
+      -193.11063773492677,
+      -24.110079406890243,
+      20.631058207812167
+     ],
+     "nodes": 96759
+    }
+   ],
+   "n_nodes": 96759,
+   "h_at_peak": 0.15554929178159066,
+   "eq_err_pct": 4.10497443493625e-06,
+   "applied_N": 1000.0000000000013,
+   "per_fix": {
+    "FIX0": 121.02098379166385,
+    "FIX1": 68.16214999999991
+   },
+   "warnings": [],
+   "linear": true
+  },
+  "knobtwin_rear_2": {
+   "key": "24fd3697b08f0590",
+   "name": "knobfield_rear_CableKnob2",
+   "peak_vm": 46.58,
+   "peak_at": [
+    -193.876,
+    -25.391,
+    20.693
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.58356731120964,
+     "at": [
+      -193.87643905955343,
+      -25.391077839419737,
+      20.692904398088153
+     ],
+     "nodes": 97136
+    }
+   ],
+   "n_nodes": 97136,
+   "h_at_peak": 0.16921927993072697,
+   "eq_err_pct": 2.5116850158828455e-06,
+   "applied_N": 1000.0000000000035,
+   "per_fix": {
+    "FIX0": 121.0513664952804,
+    "FIX1": 68.21607999999976
+   },
+   "warnings": [],
+   "linear": true
+  },
+  "m6_brace": {
+   "key": "b54ff00f0d1da473",
+   "name": "m6_brace_v3",
+   "peak_vm": 2059.52,
+   "peak_at": [
+    -191.166,
+    27.328,
+    18.7
+   ],
+   "converged": false,
+   "change_pct": 27.287948728854268,
+   "peaks_by_pass": [
+    {
+     "vm": 1488.7491420537715,
+     "at": [
+      -191.05348841735844,
+      26.79260447676731,
+      18.7
+     ],
+     "nodes": 63089
+    },
+    {
+     "vm": 1497.517437127635,
+     "at": [
+      -190.99058424812523,
+      26.60980596161717,
+      18.7
+     ],
+     "nodes": 64902
+    },
+    {
+     "vm": 2059.5175228152225,
+     "at": [
+      -191.16646468523024,
+      27.328416871429308,
+      18.7
+     ],
+     "nodes": 72696
+    }
+   ],
+   "n_nodes": 72696,
+   "h_at_peak": 0.10954343604017637,
+   "eq_err_pct": 2.8234322161052268e-05,
+   "applied_N": 1618.993186606231,
+   "per_fix": {
+    "FIX0": 100.00002178157044
+   },
+   "warnings": [],
+   "linear": true
+  },
+  "bush_yank": {
+   "key": "a1111a077de44ee6",
+   "name": "bush_yank_v2",
+   "peak_vm": 59.82,
+   "peak_at": [
+    -224.721,
+    11.702,
+    5.353
+   ],
+   "converged": false,
+   "change_pct": 27.72309452204273,
+   "peaks_by_pass": [
+    {
+     "vm": 31.781594589614283,
+     "at": [
+      -224.78263801789035,
+      11.807249260273332,
+      5.461523078392403
+     ],
+     "nodes": 71948
+    },
+    {
+     "vm": 43.2328873179889,
+     "at": [
+      -224.7223521066532,
+      11.719807045219122,
+      5.35635251880584
+     ],
+     "nodes": 73477
+    },
+    {
+     "vm": 59.81563133077674,
+     "at": [
+      -224.7206891479991,
+      11.702210181140892,
+      5.353387841657082
+     ],
+     "nodes": 81272
+    }
+   ],
+   "n_nodes": 81272,
+   "h_at_peak": 0.04396285899847649,
+   "eq_err_pct": 8.015053468078393e-10,
+   "applied_N": 333.4999999999988,
+   "per_fix": {
+    "FIX0": 100.00000000000036
+   },
+   "warnings": [],
+   "linear": true
+  },
+  "bush_pull45": {
+   "key": "3ff12e6ebd6de54e",
+   "name": "bush_pull45_v2",
+   "peak_vm": 16.89,
+   "peak_at": [
+    -221.626,
+    11.7,
+    5.1
+   ],
+   "converged": false,
+   "change_pct": 26.376802210983602,
+   "peaks_by_pass": [
+    {
+     "vm": 8.862410558229483,
+     "at": [
+      -221.67269897460938,
+      11.799999833106995,
+      5.109391212463379
+     ],
+     "nodes": 72388
+    },
+    {
+     "vm": 12.4352461780859,
+     "at": [
+      -221.6289427658487,
+      11.75537419392186,
+      5.165448864974441
+     ],
+     "nodes": 73700
+    },
+    {
+     "vm": 16.8903912781972,
+     "at": [
+      -221.625557929433,
+      11.699999809265137,
+      5.100382915816347
+     ],
+     "nodes": 77329
+    }
+   ],
+   "n_nodes": 77329,
+   "h_at_peak": 0.05287047612701536,
+   "eq_err_pct": 3.359107027436561e-10,
+   "applied_N": 99.99999999999972,
+   "per_fix": {
+    "FIX0": 100.00000000000028
+   },
+   "warnings": [],
+   "linear": true
+  },
+  "extclamp_shot": {
+   "key": "efa49ee3e458bac5",
+   "name": "extclamp_shot",
+   "peak_vm": 118.26,
+   "peak_at": [
+    -68.132,
+    90.351,
+    30.392
+   ],
+   "converged": true,
+   "change_pct": -4.222491054848851,
+   "peaks_by_pass": [
+    {
+     "vm": 134.25941807683364,
+     "at": [
+      -67.83648679246011,
+      90.44960641297597,
+      32.80607432616591
+     ],
+     "nodes": 48061
+    },
+    {
+     "vm": 123.24896810898663,
+     "at": [
+      -67.7435851708754,
+      90.52059277706114,
+      32.7237281039068
+     ],
+     "nodes": 48647
+    },
+    {
+     "vm": 118.25563451954413,
+     "at": [
+      -68.13212561841726,
+      90.35090868612065,
+      30.392370184300233
+     ],
+     "nodes": 54864
+    }
+   ],
+   "n_nodes": 54864,
+   "h_at_peak": 0.6426864653264207,
+   "eq_err_pct": 6.588353668023088e-12,
+   "applied_N": 1844.5094581758042,
+   "per_fix": {
+    "FIX0": 100.00000000000001
+   },
+   "warnings": [],
+   "linear": true
+  },
+  "extclamp_bore_edge": {
+   "key": "869f26d09b773f51",
+   "name": "extclamp_shot_bore_edge",
+   "peak_vm": 129.1,
+   "peak_at": [
+    -61.489,
+    89.845,
+    31.749
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 129.1019706429046,
+     "at": [
+      -61.48864078153775,
+      89.84526626941815,
+      31.74869510455528
+     ],
+     "nodes": 54738
+    }
+   ],
+   "n_nodes": 54738,
+   "h_at_peak": 0.5976469508347672,
+   "eq_err_pct": 1.6935547322980684e-12,
+   "applied_N": 1844.509458175809,
+   "per_fix": {
+    "FIX0": 99.99999999999976
+   },
+   "warnings": [],
+   "linear": true
+  }
+ },
+ "discarded": {
+  "a134008e6d0eaeb0": {
+   "slot": "knob_brace_coarse",
+   "name": "knob_brace_h0p35_s0p2",
+   "reason": "groove selector sliced z uniformly: its edge slices took the outer lips (26 % of the cable load outside the groove, decision 10)"
+  },
+  "f2fd101c953c0287": {
+   "slot": "knob_brace_fine",
+   "name": "knob_brace_h0p35_s0p12",
+   "reason": "groove selector sliced z uniformly: its edge slices took the outer lips (26 % of the cable load outside the groove, decision 10)"
+  },
+  "f88fc7f4720907bc": {
+   "slot": "knob_rear",
+   "name": "knob_rear_h0p35_s0p2",
+   "reason": "groove selector sliced z uniformly: its edge slices took the outer lips (26 % of the cable load outside the groove, decision 10)"
+  },
+  "120ead57d19d763b": {
+   "slot": "m6_brace",
+   "reason": "M6 bearing selector reached the head top and rim (box widened by tol): spurious couple, section moment 2x statics"
+  },
+  "b75fdce7d0a3342f": {
+   "slot": "knobtwin_brace_1",
+   "reason": "h_spot 0.12: 3.95 GB, over the 3 GB cap"
+  },
+  "dce3d3743a8944e3": {
+   "reason": "selector overlap (first session)"
+  },
+  "a99c29ac0a2407fc": {
+   "reason": "selector overlap (first session)"
+  },
+  "4d93918220069adf": {
+   "reason": "bush stabilizer leak 6.2 % (decision 5)"
+  },
+  "a19283c20f083268": {
+   "reason": "bush stabilizer leak (decision 5)"
+  },
+  "a75b6688fed8697d": {
+   "slot": "knobtwin_brace_1",
+   "name": "knobtwin2_brace_CableKnob1",
+   "reason": "groove selector sliced z uniformly: its edge slices took the outer lips (26 % of the cable load outside the groove, decision 10)"
+  },
+  "a6662ea482355b82": {
+   "slot": "knobtwin_rear_1",
+   "name": "knobtwin2_rear_CableKnob1",
+   "reason": "groove selector sliced z uniformly: its edge slices took the outer lips (26 % of the cable load outside the groove, decision 10)"
+  },
+  "3a9e0776f6307347": {
+   "slot": "knobtwin_brace_2",
+   "name": "knobtwin2_brace_CableKnob2",
+   "reason": "groove selector sliced z uniformly: its edge slices took the outer lips (26 % of the cable load outside the groove, decision 10)"
+  },
+  "d6a54f1c902479b2": {
+   "slot": "knobtwin_rear_2",
+   "name": "knobtwin2_rear_CableKnob2",
+   "reason": "groove selector sliced z uniformly: its edge slices took the outer lips (26 % of the cable load outside the groove, decision 10)"
+  }
+ },
+ "not_converged_no_field": {
+  "m6_brace": "sharp underhead corner (z 18.7) and the rigid ear-hold edge (z 17.9), thread not modelled: no point stress quoted; the table uses the section resultants (exact by statics)",
+  "bush_yank": "rim-notch corner of the 150 N yank check: the field is the 45 N case (same corners masked); not quoted"
+ },
+ "knob": {
+  "brace_coarse": {
+   "key": "ec29414825250692",
+   "groove_vm": 46.1,
+   "groove_at": [
+    -192.241,
+    23.077,
+    20.614
+   ],
+   "countersink_vm": 41.46,
+   "countersink_at": [
+    -191.294,
+    24.2,
+    20.363
+   ],
+   "countersink_pressure": 27.31,
+   "peak_vm": 46.1,
+   "peak_at": [
+    -192.241,
+    23.077,
+    20.614
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.10230188717588,
+     "at": [
+      -192.2406923731044,
+      23.07704470985259,
+      20.613697406905676
+     ],
+     "nodes": 70262
+    }
+   ],
+   "eq_err_pct": 4.10497476415293e-06,
+   "n_nodes": 70262
+  },
+  "brace_fine": {
+   "key": "cbb2544f49cf8bb2",
+   "groove_vm": 46.73,
+   "groove_at": [
+    -192.776,
+    23.602,
+    20.628
+   ],
+   "countersink_vm": 41.02,
+   "countersink_at": [
+    -191.812,
+    24.667,
+    20.411
+   ],
+   "countersink_pressure": 27.68,
+   "peak_vm": 46.73,
+   "peak_at": [
+    -192.776,
+    23.602,
+    20.628
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.73386614468355,
+     "at": [
+      -192.77640985823172,
+      23.60187458088504,
+      20.627631480185897
+     ],
+     "nodes": 96478
+    }
+   ],
+   "eq_err_pct": 4.1049743286830725e-06,
+   "n_nodes": 96478
+  },
+  "rear": {
+   "key": "6ead699501bf46ae",
+   "groove_vm": 46.25,
+   "groove_at": [
+    -193.593,
+    24.778,
+    20.62
+   ],
+   "countersink_vm": 40.47,
+   "countersink_at": [
+    -192.536,
+    27.02,
+    20.098
+   ],
+   "countersink_pressure": 27.28,
+   "peak_vm": 46.25,
+   "peak_at": [
+    -193.593,
+    24.778,
+    20.62
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.247290775172985,
+     "at": [
+      -193.592583487541,
+      24.77761814330112,
+      20.6201662695502
+     ],
+     "nodes": 70251
+    }
+   ],
+   "eq_err_pct": 2.5116848525591046e-06,
+   "n_nodes": 70251
   },
   "two_density": {
    "groove_vm": {
-    "coarse": 36.73,
-    "fine": 37.0,
-    "change_pct": 0.74
+    "coarse": 46.1,
+    "fine": 46.73,
+    "change_pct": 1.37
    },
    "countersink_vm": {
-    "coarse": 34.92,
-    "fine": 37.08,
-    "change_pct": 6.19
+    "coarse": 41.46,
+    "fine": 41.02,
+    "change_pct": -1.06
    },
    "countersink_pressure": {
-    "coarse": 24.24,
-    "fine": 24.32,
-    "change_pct": 0.33
+    "coarse": 27.31,
+    "fine": 27.68,
+    "change_pct": 1.35
    }
   }
  },
- "m6": null,
+ "knob_twin": {
+  "brace_1": {
+   "key": "d7a9a4bce2706b61",
+   "groove_vm": 46.57,
+   "groove_at": [
+    -192.957,
+    23.783,
+    20.67
+   ],
+   "countersink_vm": 38.58,
+   "countersink_at": [
+    -192.842,
+    25.78,
+    20.727
+   ],
+   "countersink_pressure": 27.56,
+   "peak_vm": 46.57,
+   "peak_at": [
+    -192.957,
+    23.783,
+    20.67
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.57001996278936,
+     "at": [
+      -192.95746937911844,
+      23.783445317184498,
+      20.66967272415048
+     ],
+     "nodes": 96968
+    }
+   ],
+   "eq_err_pct": 4.1049746904211464e-06,
+   "n_nodes": 96968,
+   "groove_vs_revolved_pct": -0.34
+  },
+  "rear_1": {
+   "key": "d7695d63feaf01a9",
+   "groove_vm": 46.6,
+   "groove_at": [
+    -193.839,
+    25.202,
+    20.695
+   ],
+   "countersink_vm": 40.2,
+   "countersink_at": [
+    -192.883,
+    27.697,
+    20.396
+   ],
+   "countersink_pressure": 27.63,
+   "peak_vm": 46.6,
+   "peak_at": [
+    -193.839,
+    25.202,
+    20.695
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.59694289134213,
+     "at": [
+      -193.8394295334844,
+      25.20247045059042,
+      20.694593760489862
+     ],
+     "nodes": 97035
+    }
+   ],
+   "eq_err_pct": 2.5116839409413566e-06,
+   "n_nodes": 97035,
+   "groove_vs_revolved_pct": 0.76
+  },
+  "brace_2": {
+   "key": "bbf9eb973a720f21",
+   "groove_vm": 46.47,
+   "groove_at": [
+    -193.111,
+    -24.11,
+    20.631
+   ],
+   "countersink_vm": 40.53,
+   "countersink_at": [
+    -191.553,
+    -24.948,
+    20.097
+   ],
+   "countersink_pressure": 27.7,
+   "peak_vm": 46.47,
+   "peak_at": [
+    -193.111,
+    -24.11,
+    20.631
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.465598577118314,
+     "at": [
+      -193.11063773492677,
+      -24.110079406890243,
+      20.631058207812167
+     ],
+     "nodes": 96759
+    }
+   ],
+   "eq_err_pct": 4.10497443493625e-06,
+   "n_nodes": 96759,
+   "groove_vs_revolved_pct": -0.56
+  },
+  "rear_2": {
+   "key": "24fd3697b08f0590",
+   "groove_vm": 46.58,
+   "groove_at": [
+    -193.876,
+    -25.391,
+    20.693
+   ],
+   "countersink_vm": 41.8,
+   "countersink_at": [
+    -192.009,
+    -25.017,
+    20.415
+   ],
+   "countersink_pressure": 27.57,
+   "peak_vm": 46.58,
+   "peak_at": [
+    -193.876,
+    -25.391,
+    20.693
+   ],
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 46.58356731120964,
+     "at": [
+      -193.87643905955343,
+      -25.391077839419737,
+      20.692904398088153
+     ],
+     "nodes": 97136
+    }
+   ],
+   "eq_err_pct": 2.5116850158828455e-06,
+   "n_nodes": 97136,
+   "groove_vs_revolved_pct": 0.71
+  }
+ },
+ "m6": {
+  "key": "b54ff00f0d1da473",
+  "peak_vm": 2059.52,
+  "peak_at": [
+   -191.166,
+   27.328,
+   18.7
+  ],
+  "converged": false,
+  "change_pct": 27.287948728854268,
+  "peaks_by_pass": [
+   {
+    "vm": 1488.7491420537715,
+    "at": [
+     -191.05348841735844,
+     26.79260447676731,
+     18.7
+    ],
+    "nodes": 63089
+   },
+   {
+    "vm": 1497.517437127635,
+    "at": [
+     -190.99058424812523,
+     26.60980596161717,
+     18.7
+    ],
+    "nodes": 64902
+   },
+   {
+    "vm": 2059.5175228152225,
+    "at": [
+     -191.16646468523024,
+     27.328416871429308,
+     18.7
+    ],
+    "nodes": 72696
+   }
+  ],
+  "eq_err_pct": 2.8234322161052268e-05,
+  "wedge": 1.2732395447351628,
+  "sections": [
+   {
+    "z": 18.1,
+    "V_N": 953.0,
+    "N_N": 1195.6,
+    "M_Nmm": 6450.7,
+    "M_statics_Nmm": 6868.7,
+    "M_check_pct": -6.09,
+    "N_check_pct": -6.1,
+    "V_check_pct": -4.7
+   },
+   {
+    "z": 18.3,
+    "V_N": 980.2,
+    "N_N": 1207.0,
+    "M_Nmm": 6280.4,
+    "M_statics_Nmm": 6668.7,
+    "M_check_pct": -5.82,
+    "N_check_pct": -5.2,
+    "V_check_pct": -1.98
+   },
+   {
+    "z": 18.5,
+    "V_N": 995.0,
+    "N_N": 1199.0,
+    "M_Nmm": 6017.7,
+    "M_statics_Nmm": 6468.7,
+    "M_check_pct": -6.97,
+    "N_check_pct": -5.83,
+    "V_check_pct": -0.5
+   }
+  ],
+  "M_ear_Nmm": 6968.7,
+  "V_ear_N": 1000.0,
+  "N_ear_N": 1273.24,
+  "lateral_centroid_z": 20.337,
+  "arm_lateral_mm": 2.337,
+  "arm_equiv_mm": 6.969,
+  "tau_minor": 74.52,
+  "sigma_minor": 723.96,
+  "vm_minor": 735.37,
+  "vm_minor_no_wedge": 254.17
+ },
  "table": [
   {
    "row": "cableknob_groove",
@@ -311,12 +901,12 @@
    "case": "latched_E35_p2pick",
    "case_group": "latched",
    "Ts_N": 493.5,
-   "fe_MPa": 18.3,
+   "fe_MPa": 23.1,
    "hand_MPa": 21.9,
-   "ratio": 0.833,
+   "ratio": 1.051,
    "allowable_MPa": 276.0,
-   "margin_fe": 15.12,
-   "gap_over_15pct": true,
+   "margin_fe": 11.97,
+   "gap_over_15pct": false,
    "note": "hand is the mean cord pressure 2T/(D d) with T = Ts; FE is von Mises under the cosine cord bearing"
   },
   {
@@ -325,12 +915,12 @@
    "case": "latched_E40_b",
    "case_group": "latched",
    "Ts_N": 753.32,
-   "fe_MPa": 27.9,
+   "fe_MPa": 35.2,
    "hand_MPa": 33.5,
-   "ratio": 0.833,
+   "ratio": 1.051,
    "allowable_MPa": 276.0,
-   "margin_fe": 9.9,
-   "gap_over_15pct": true,
+   "margin_fe": 7.84,
+   "gap_over_15pct": false,
    "note": "hand is the mean cord pressure 2T/(D d) with T = Ts; FE is von Mises under the cosine cord bearing"
   },
   {
@@ -339,12 +929,12 @@
    "case": "shot154_E35_p2pick",
    "case_group": "shot_peak",
    "Ts_N": 1321.8,
-   "fe_MPa": 48.9,
+   "fe_MPa": 61.8,
    "hand_MPa": 58.7,
-   "ratio": 0.833,
+   "ratio": 1.051,
    "allowable_MPa": 276.0,
-   "margin_fe": 5.64,
-   "gap_over_15pct": true,
+   "margin_fe": 4.47,
+   "gap_over_15pct": false,
    "note": "hand is the mean cord pressure 2T/(D d) with T = Ts; FE is von Mises under the cosine cord bearing"
   },
   {
@@ -353,12 +943,12 @@
    "case": "shot154_E40_b",
    "case_group": "shot_peak",
    "Ts_N": 1708.44,
-   "fe_MPa": 63.2,
+   "fe_MPa": 79.8,
    "hand_MPa": 75.9,
-   "ratio": 0.833,
+   "ratio": 1.051,
    "allowable_MPa": 276.0,
-   "margin_fe": 4.37,
-   "gap_over_15pct": true,
+   "margin_fe": 3.46,
+   "gap_over_15pct": false,
    "note": "hand is the mean cord pressure 2T/(D d) with T = Ts; FE is von Mises under the cosine cord bearing"
   },
   {
@@ -367,12 +957,12 @@
    "case": "dry_EA300_drypast_b",
    "case_group": "dry_fire",
    "Ts_N": 3443.0,
-   "fe_MPa": 127.4,
+   "fe_MPa": 160.9,
    "hand_MPa": 153.0,
-   "ratio": 0.833,
+   "ratio": 1.051,
    "allowable_MPa": 276.0,
-   "margin_fe": 2.17,
-   "gap_over_15pct": true,
+   "margin_fe": 1.72,
+   "gap_over_15pct": false,
    "note": "hand is the mean cord pressure 2T/(D d) with T = Ts; FE is von Mises under the cosine cord bearing"
   },
   {
@@ -381,12 +971,12 @@
    "case": "dry_EA1200_bal04",
    "case_group": "dry_fire",
    "Ts_N": 3689.5,
-   "fe_MPa": 136.5,
+   "fe_MPa": 172.4,
    "hand_MPa": 164.0,
-   "ratio": 0.833,
+   "ratio": 1.051,
    "allowable_MPa": 276.0,
-   "margin_fe": 2.02,
-   "gap_over_15pct": true,
+   "margin_fe": 1.6,
+   "gap_over_15pct": false,
    "note": "hand is the mean cord pressure 2T/(D d) with T = Ts; FE is von Mises under the cosine cord bearing"
   },
   {
@@ -395,12 +985,12 @@
    "case": "dry_EA1200_drypast_b",
    "case_group": "dry_fire",
    "Ts_N": 7284.0,
-   "fe_MPa": 269.5,
+   "fe_MPa": 340.4,
    "hand_MPa": 323.7,
-   "ratio": 0.833,
+   "ratio": 1.051,
    "allowable_MPa": 276.0,
-   "margin_fe": 1.02,
-   "gap_over_15pct": true,
+   "margin_fe": 0.81,
+   "gap_over_15pct": false,
    "note": "hand is the mean cord pressure 2T/(D d) with T = Ts; FE is von Mises under the cosine cord bearing"
   },
   {
@@ -409,11 +999,11 @@
    "case": "latched_E35_p2pick",
    "case_group": "latched",
    "Ts_N": 493.5,
-   "fe_MPa": 12.0,
+   "fe_MPa": 13.7,
    "hand_MPa": 25.2,
-   "ratio": 0.476,
+   "ratio": 0.541,
    "allowable_MPa": 276.0,
-   "margin_fe": 23.0,
+   "margin_fe": 20.2,
    "gap_over_15pct": true,
    "note": "hand: cos-peak bearing on 35.2 mm2 projected; FE: normal stress on the rigid bonded seat (preloaded head)"
   },
@@ -423,11 +1013,11 @@
    "case": "latched_E40_b",
    "case_group": "latched",
    "Ts_N": 753.32,
-   "fe_MPa": 18.3,
+   "fe_MPa": 20.9,
    "hand_MPa": 38.5,
-   "ratio": 0.476,
+   "ratio": 0.541,
    "allowable_MPa": 276.0,
-   "margin_fe": 15.06,
+   "margin_fe": 13.24,
    "gap_over_15pct": true,
    "note": "hand: cos-peak bearing on 35.2 mm2 projected; FE: normal stress on the rigid bonded seat (preloaded head)"
   },
@@ -437,11 +1027,11 @@
    "case": "shot154_E35_p2pick",
    "case_group": "shot_peak",
    "Ts_N": 1321.8,
-   "fe_MPa": 32.1,
+   "fe_MPa": 36.6,
    "hand_MPa": 67.6,
-   "ratio": 0.476,
+   "ratio": 0.541,
    "allowable_MPa": 276.0,
-   "margin_fe": 8.59,
+   "margin_fe": 7.54,
    "gap_over_15pct": true,
    "note": "hand: cos-peak bearing on 35.2 mm2 projected; FE: normal stress on the rigid bonded seat (preloaded head)"
   },
@@ -451,11 +1041,11 @@
    "case": "shot154_E40_b",
    "case_group": "shot_peak",
    "Ts_N": 1708.44,
-   "fe_MPa": 41.5,
+   "fe_MPa": 47.3,
    "hand_MPa": 87.4,
-   "ratio": 0.476,
+   "ratio": 0.541,
    "allowable_MPa": 276.0,
-   "margin_fe": 6.64,
+   "margin_fe": 5.84,
    "gap_over_15pct": true,
    "note": "hand: cos-peak bearing on 35.2 mm2 projected; FE: normal stress on the rigid bonded seat (preloaded head)"
   },
@@ -465,11 +1055,11 @@
    "case": "dry_EA300_drypast_b",
    "case_group": "dry_fire",
    "Ts_N": 3443.0,
-   "fe_MPa": 83.7,
+   "fe_MPa": 95.3,
    "hand_MPa": 176.1,
-   "ratio": 0.476,
+   "ratio": 0.541,
    "allowable_MPa": 276.0,
-   "margin_fe": 3.3,
+   "margin_fe": 2.9,
    "gap_over_15pct": true,
    "note": "hand: cos-peak bearing on 35.2 mm2 projected; FE: normal stress on the rigid bonded seat (preloaded head)"
   },
@@ -479,11 +1069,11 @@
    "case": "dry_EA1200_bal04",
    "case_group": "dry_fire",
    "Ts_N": 3689.5,
-   "fe_MPa": 89.7,
+   "fe_MPa": 102.1,
    "hand_MPa": 188.7,
-   "ratio": 0.476,
+   "ratio": 0.541,
    "allowable_MPa": 276.0,
-   "margin_fe": 3.08,
+   "margin_fe": 2.7,
    "gap_over_15pct": true,
    "note": "hand: cos-peak bearing on 35.2 mm2 projected; FE: normal stress on the rigid bonded seat (preloaded head)"
   },
@@ -493,13 +1083,209 @@
    "case": "dry_EA1200_drypast_b",
    "case_group": "dry_fire",
    "Ts_N": 7284.0,
-   "fe_MPa": 177.1,
+   "fe_MPa": 201.6,
    "hand_MPa": 372.5,
-   "ratio": 0.476,
+   "ratio": 0.541,
    "allowable_MPa": 276.0,
-   "margin_fe": 1.56,
+   "margin_fe": 1.37,
    "gap_over_15pct": true,
    "note": "hand: cos-peak bearing on 35.2 mm2 projected; FE: normal stress on the rigid bonded seat (preloaded head)"
+  },
+  {
+   "row": "m6_screw_shear",
+   "spot": "M6 shear 4/3 V/A on the minor dia at the ear face, V from the FE section resultant",
+   "case": "latched_E35_p2pick",
+   "case_group": "latched",
+   "Ts_N": 493.5,
+   "fe_MPa": 36.8,
+   "hand_MPa": 36.8,
+   "ratio": 1.0,
+   "allowable_MPa": 542.38,
+   "margin_fe": 14.75,
+   "gap_over_15pct": false,
+   "note": "hand: 4/3 Ts/A on the minor dia 4.773; FE: the same formula with the shank shear resultant the FE carries across the ear face (all of Ts: no friction in the loose-screw model)"
+  },
+  {
+   "row": "m6_screw_shear",
+   "spot": "M6 shear 4/3 V/A on the minor dia at the ear face, V from the FE section resultant",
+   "case": "latched_E40_b",
+   "case_group": "latched",
+   "Ts_N": 753.32,
+   "fe_MPa": 56.1,
+   "hand_MPa": 56.1,
+   "ratio": 1.0,
+   "allowable_MPa": 542.38,
+   "margin_fe": 9.66,
+   "gap_over_15pct": false,
+   "note": "hand: 4/3 Ts/A on the minor dia 4.773; FE: the same formula with the shank shear resultant the FE carries across the ear face (all of Ts: no friction in the loose-screw model)"
+  },
+  {
+   "row": "m6_screw_shear",
+   "spot": "M6 shear 4/3 V/A on the minor dia at the ear face, V from the FE section resultant",
+   "case": "shot154_E35_p2pick",
+   "case_group": "shot_peak",
+   "Ts_N": 1321.8,
+   "fe_MPa": 98.5,
+   "hand_MPa": 98.5,
+   "ratio": 1.0,
+   "allowable_MPa": 542.38,
+   "margin_fe": 5.51,
+   "gap_over_15pct": false,
+   "note": "hand: 4/3 Ts/A on the minor dia 4.773; FE: the same formula with the shank shear resultant the FE carries across the ear face (all of Ts: no friction in the loose-screw model)"
+  },
+  {
+   "row": "m6_screw_shear",
+   "spot": "M6 shear 4/3 V/A on the minor dia at the ear face, V from the FE section resultant",
+   "case": "shot154_E40_b",
+   "case_group": "shot_peak",
+   "Ts_N": 1708.44,
+   "fe_MPa": 127.3,
+   "hand_MPa": 127.3,
+   "ratio": 1.0,
+   "allowable_MPa": 542.38,
+   "margin_fe": 4.26,
+   "gap_over_15pct": false,
+   "note": "hand: 4/3 Ts/A on the minor dia 4.773; FE: the same formula with the shank shear resultant the FE carries across the ear face (all of Ts: no friction in the loose-screw model)"
+  },
+  {
+   "row": "m6_screw_shear",
+   "spot": "M6 shear 4/3 V/A on the minor dia at the ear face, V from the FE section resultant",
+   "case": "dry_EA300_drypast_b",
+   "case_group": "dry_fire",
+   "Ts_N": 3443.0,
+   "fe_MPa": 256.6,
+   "hand_MPa": 256.6,
+   "ratio": 1.0,
+   "allowable_MPa": 542.38,
+   "margin_fe": 2.11,
+   "gap_over_15pct": false,
+   "note": "hand: 4/3 Ts/A on the minor dia 4.773; FE: the same formula with the shank shear resultant the FE carries across the ear face (all of Ts: no friction in the loose-screw model)"
+  },
+  {
+   "row": "m6_screw_shear",
+   "spot": "M6 shear 4/3 V/A on the minor dia at the ear face, V from the FE section resultant",
+   "case": "dry_EA1200_bal04",
+   "case_group": "dry_fire",
+   "Ts_N": 3689.5,
+   "fe_MPa": 274.9,
+   "hand_MPa": 275.0,
+   "ratio": 1.0,
+   "allowable_MPa": 542.38,
+   "margin_fe": 1.97,
+   "gap_over_15pct": false,
+   "note": "hand: 4/3 Ts/A on the minor dia 4.773; FE: the same formula with the shank shear resultant the FE carries across the ear face (all of Ts: no friction in the loose-screw model)"
+  },
+  {
+   "row": "m6_screw_shear",
+   "spot": "M6 shear 4/3 V/A on the minor dia at the ear face, V from the FE section resultant",
+   "case": "dry_EA1200_drypast_b",
+   "case_group": "dry_fire",
+   "Ts_N": 7284.0,
+   "fe_MPa": 542.8,
+   "hand_MPa": 542.8,
+   "ratio": 1.0,
+   "allowable_MPa": 542.38,
+   "margin_fe": 1.0,
+   "gap_over_15pct": false,
+   "note": "hand: 4/3 Ts/A on the minor dia 4.773; FE: the same formula with the shank shear resultant the FE carries across the ear face (all of Ts: no friction in the loose-screw model)"
+  },
+  {
+   "row": "m6_screw_no_preload",
+   "spot": "M6 von Mises on the minor dia at the ear face from the FE section resultants",
+   "case": "latched_E35_p2pick",
+   "case_group": "latched",
+   "Ts_N": 493.5,
+   "fe_MPa": 362.9,
+   "hand_MPa": 132.0,
+   "ratio": 2.75,
+   "allowable_MPa": 940.0,
+   "margin_fe": 2.59,
+   "gap_over_15pct": true,
+   "note": "GAP: the hand row has the lateral Ts on a 2.5 mm arm only. A loose countersunk head is wedged up by its cone: frictionless, the cone pushes back 4/pi Ts axially on its loaded side, about 3.6 mm off the axis; that tension and its moment take the ear-face moment from 2.34 Ts (lateral, FE load centroid) to 6.97 Ts. Lateral load alone the same FE gives 254 MPa per kN (0.95 x hand). Upper bound of a screw with no preload and no friction; with the required preload the head does not wedge (row m6_screw_shear governs)"
+  },
+  {
+   "row": "m6_screw_no_preload",
+   "spot": "M6 von Mises on the minor dia at the ear face from the FE section resultants",
+   "case": "latched_E40_b",
+   "case_group": "latched",
+   "Ts_N": 753.32,
+   "fe_MPa": 554.0,
+   "hand_MPa": 201.4,
+   "ratio": 2.75,
+   "allowable_MPa": 940.0,
+   "margin_fe": 1.7,
+   "gap_over_15pct": true,
+   "note": "GAP: the hand row has the lateral Ts on a 2.5 mm arm only. A loose countersunk head is wedged up by its cone: frictionless, the cone pushes back 4/pi Ts axially on its loaded side, about 3.6 mm off the axis; that tension and its moment take the ear-face moment from 2.34 Ts (lateral, FE load centroid) to 6.97 Ts. Lateral load alone the same FE gives 254 MPa per kN (0.95 x hand). Upper bound of a screw with no preload and no friction; with the required preload the head does not wedge (row m6_screw_shear governs)"
+  },
+  {
+   "row": "m6_screw_no_preload",
+   "spot": "M6 von Mises on the minor dia at the ear face from the FE section resultants",
+   "case": "shot154_E35_p2pick",
+   "case_group": "shot_peak",
+   "Ts_N": 1321.8,
+   "fe_MPa": 972.0,
+   "hand_MPa": 353.4,
+   "ratio": 2.75,
+   "allowable_MPa": 940.0,
+   "margin_fe": 0.97,
+   "gap_over_15pct": true,
+   "note": "GAP: the hand row has the lateral Ts on a 2.5 mm arm only. A loose countersunk head is wedged up by its cone: frictionless, the cone pushes back 4/pi Ts axially on its loaded side, about 3.6 mm off the axis; that tension and its moment take the ear-face moment from 2.34 Ts (lateral, FE load centroid) to 6.97 Ts. Lateral load alone the same FE gives 254 MPa per kN (0.95 x hand). Upper bound of a screw with no preload and no friction; with the required preload the head does not wedge (row m6_screw_shear governs)"
+  },
+  {
+   "row": "m6_screw_no_preload",
+   "spot": "M6 von Mises on the minor dia at the ear face from the FE section resultants",
+   "case": "shot154_E40_b",
+   "case_group": "shot_peak",
+   "Ts_N": 1708.44,
+   "fe_MPa": 1256.3,
+   "hand_MPa": 456.8,
+   "ratio": 2.75,
+   "allowable_MPa": 940.0,
+   "margin_fe": 0.75,
+   "gap_over_15pct": true,
+   "note": "GAP: the hand row has the lateral Ts on a 2.5 mm arm only. A loose countersunk head is wedged up by its cone: frictionless, the cone pushes back 4/pi Ts axially on its loaded side, about 3.6 mm off the axis; that tension and its moment take the ear-face moment from 2.34 Ts (lateral, FE load centroid) to 6.97 Ts. Lateral load alone the same FE gives 254 MPa per kN (0.95 x hand). Upper bound of a screw with no preload and no friction; with the required preload the head does not wedge (row m6_screw_shear governs)"
+  },
+  {
+   "row": "m6_screw_no_preload",
+   "spot": "M6 von Mises on the minor dia at the ear face from the FE section resultants",
+   "case": "dry_EA300_drypast_b",
+   "case_group": "dry_fire",
+   "Ts_N": 3443.0,
+   "fe_MPa": 2531.9,
+   "hand_MPa": 920.7,
+   "ratio": 2.75,
+   "allowable_MPa": 940.0,
+   "margin_fe": 0.37,
+   "gap_over_15pct": true,
+   "note": "GAP: the hand row has the lateral Ts on a 2.5 mm arm only. A loose countersunk head is wedged up by its cone: frictionless, the cone pushes back 4/pi Ts axially on its loaded side, about 3.6 mm off the axis; that tension and its moment take the ear-face moment from 2.34 Ts (lateral, FE load centroid) to 6.97 Ts. Lateral load alone the same FE gives 254 MPa per kN (0.95 x hand). Upper bound of a screw with no preload and no friction; with the required preload the head does not wedge (row m6_screw_shear governs)"
+  },
+  {
+   "row": "m6_screw_no_preload",
+   "spot": "M6 von Mises on the minor dia at the ear face from the FE section resultants",
+   "case": "dry_EA1200_bal04",
+   "case_group": "dry_fire",
+   "Ts_N": 3689.5,
+   "fe_MPa": 2713.1,
+   "hand_MPa": 986.6,
+   "ratio": 2.75,
+   "allowable_MPa": 940.0,
+   "margin_fe": 0.35,
+   "gap_over_15pct": true,
+   "note": "GAP: the hand row has the lateral Ts on a 2.5 mm arm only. A loose countersunk head is wedged up by its cone: frictionless, the cone pushes back 4/pi Ts axially on its loaded side, about 3.6 mm off the axis; that tension and its moment take the ear-face moment from 2.34 Ts (lateral, FE load centroid) to 6.97 Ts. Lateral load alone the same FE gives 254 MPa per kN (0.95 x hand). Upper bound of a screw with no preload and no friction; with the required preload the head does not wedge (row m6_screw_shear governs)"
+  },
+  {
+   "row": "m6_screw_no_preload",
+   "spot": "M6 von Mises on the minor dia at the ear face from the FE section resultants",
+   "case": "dry_EA1200_drypast_b",
+   "case_group": "dry_fire",
+   "Ts_N": 7284.0,
+   "fe_MPa": 5356.4,
+   "hand_MPa": 1947.7,
+   "ratio": 2.75,
+   "allowable_MPa": 940.0,
+   "margin_fe": 0.18,
+   "gap_over_15pct": true,
+   "note": "GAP: the hand row has the lateral Ts on a 2.5 mm arm only. A loose countersunk head is wedged up by its cone: frictionless, the cone pushes back 4/pi Ts axially on its loaded side, about 3.6 mm off the axis; that tension and its moment take the ear-face moment from 2.34 Ts (lateral, FE load centroid) to 6.97 Ts. Lateral load alone the same FE gives 254 MPa per kN (0.95 x hand). Upper bound of a screw with no preload and no friction; with the required preload the head does not wedge (row m6_screw_shear governs)"
   }
  ],
  "bush": {
@@ -637,5 +1423,28 @@
   "per_fix": {
    "FIX0": 100.00000000000001
   }
+ },
+ "ext_bore_edge": {
+  "coarse_h0.5": {
+   "key": "efa49ee3e458bac5",
+   "vm": 86.53,
+   "at": [
+    -66.844,
+    87.391,
+    35.917
+   ],
+   "n": 19
+  },
+  "fine_h0.2": {
+   "key": "869f26d09b773f51",
+   "vm": 83.01,
+   "at": [
+    -66.842,
+    87.413,
+    35.917
+   ],
+   "n": 102
+  },
+  "change_pct": -4.24
  }
 }

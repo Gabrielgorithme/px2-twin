@@ -27,8 +27,9 @@ GAP_TOL = 15.0
 
 
 def key(slot):
-    """Job name (run_knob.py) -> Winder cache key, as the runner saved it in fe_knob_results.json."""
-    for f in (OUT, HERE / "fe_knob_results_local.json"):
+    """Job name (run_knob.py) -> cache key, as the runner saved it: the msi file first (every current solve ran
+    there, decision 7); fe_knob_results.json's own "solves" keeps the first, discarded Winder knob runs."""
+    for f in (HERE / "fe_knob_results_local.json", OUT):
         if f.exists():
             s = json.loads(f.read_text(encoding="utf-8"))["solves"]
             if slot in s:
@@ -177,6 +178,20 @@ def bush_spots(slot):
                 per_fix={k: v.get("pct_of_applied") for k, v in ((r.get("reaction_audit") or {}).get("per_fix") or {}).items()})
 
 
+def ext_bore_edge(k_coarse, k_fine):
+    """ExtLimbClamp governing spot outside the rigid M3 seats (K.EXT_BORE_EDGE, the half-bore edge at the end face):
+    max surface von Mises within 0.5 mm of it on the base mesh (h 0.5) and the refined one (h 0.2): two-density."""
+    out = {}
+    for tag, k in (("coarse_h0.5", k_coarse), ("fine_h0.2", k_fine)):
+        f = fe.load(k).fields()
+        surf = _surface_nodes(f)
+        v, at, n = ball_max(f, K.EXT_BORE_EDGE, 0.5, surf)
+        out[tag] = dict(key=k, vm=round(v, 2), at=[round(x, 3) for x in at], n=n)
+    a, b = out["coarse_h0.5"]["vm"], out["fine_h0.2"]["vm"]
+    out["change_pct"] = round(100 * (b - a) / b, 2)
+    return out
+
+
 def rows():
     d = json.loads((REPO / "px2_twin" / "effort" / "rows.json").read_text(encoding="utf-8"))
     return {r["id"]: r for r in d["rows"]}
@@ -200,8 +215,12 @@ def table(res):
          "across the ear face (all of Ts: no friction in the loose-screw model)"),
         ("m6_screw_no_preload", "M6 von Mises on the minor dia at the ear face from the FE section resultants",
          m6["vm_minor"],
-         "hand: cantilever arm 2.5 mm, lateral Ts only; FE: head cone bearing with the frictionless wedge lift "
-         "(4/pi Ts axial, eccentric on the loaded side): moment and tension from the FE section resultants"),
+         "GAP: the hand row has the lateral Ts on a 2.5 mm arm only. A loose countersunk head is wedged up by its cone: "
+         "frictionless, the cone pushes back 4/pi Ts axially on its loaded side, about 3.6 mm off the axis; that "
+         "tension and its moment take the ear-face moment from 2.34 Ts (lateral, FE load centroid) to 6.97 Ts. "
+         f"Lateral load alone the same FE gives {m6['vm_minor_no_wedge']:.0f} MPa per kN (0.95 x hand). Upper bound "
+         "of a screw with no preload and no friction; with the required preload the head does not wedge (row "
+         "m6_screw_shear governs)"),
     ])
     for rid, what, fe_ref, note in spots:
         row = R[rid]
@@ -249,12 +268,14 @@ def _seat_rim(part, values):
 
 def _bush_notches(values):
     """EccentricBush#1: the four floor / wall edges of its two rim notches (y 11.7 .. 12.5): sharp CAD corners
-    (two-density +26 / +28 %), balls along each edge and up the wall at the bore."""
+    (two-density +26 / +28 %), balls along each edge and up the wall at the bore and at the held outer face (where
+    the wall meets the rigid hold: a modelling edge)."""
     lines = [((-221.673, 5.109), (-220.018, 4.991)), ((-221.488, 7.703), (-219.833, 7.585)),
              ((-224.705, 5.326), (-225.351, 4.369)), ((-224.520, 7.919), (-225.313, 8.673))]
     out = []
     for (bx, bz), (ox, oz) in lines:
-        pts = [(bx, 11.7, bz), ((bx + ox) / 2, 11.7, (bz + oz) / 2), (ox, 11.7, oz), (bx, 12.1, bz), (bx, 12.5, bz)]
+        pts = [(bx, 11.7, bz), ((bx + ox) / 2, 11.7, (bz + oz) / 2), (ox, 11.7, oz), (bx, 12.1, bz), (bx, 12.5, bz),
+               (ox, 12.1, oz), (ox, 12.5, oz)]   # + the wall's outer edge on the held outer face
         for p in pts:
             out.append({"where": "EccentricBush rim notch edge (sharp CAD corner)", "at_B": list(p), "radius_mm": 0.9,
                         "values_MPa": values, "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)"})
@@ -271,10 +292,19 @@ def _ext_seats(values):
                      "vertex on it)"} for x in (3.493, 16.507)]
 
 
+HELD_FILE = HERE / "manifest_pending.json"
+EXT_HELD_REASON = (
+    "ExtLimbClamp field fails tools/fe's field check: outside the rigid M3 seats (masked, R 4.2) only 9 twin vertices "
+    "above 0.2 x peak coincide with FE nodes (needs 20): the twin mesh is coarse (edge median 0.94 mm, up to 8 mm) and "
+    "its edge vertices are not FE nodes after re-parametrisation. Seat-rim-only masks give 19 points but the peak "
+    "check -33 %; the twin triangles kept as the FE surface give garbage (bore edge 255 vs 83 MPa). Registering it "
+    "needs Gabriel's 'approximate' tag (DESIGN_LOCK 3) or a finer twin mesh of the part.")
+
+
 def manifest(res):
-    E = []
+    E, HELD = [], []
     src_lin = "FE reference load 1000 N; Ts_N from the twin timeline"
-    seat_vals = [p["vm"] for p in (res["knob"]["brace_coarse"].get("peaks_by_pass") or [])]
+    seat_vals = [res["knob"]["brace_coarse"]["peak_vm"], res["knob"]["brace_fine"]["peak_vm"]]  # rim, h 0.35 both
     for part in ("CableKnob#1", "CableKnob#2"):
         n = part[-1]
         tb, tr = res["knob_twin"][f"brace_{n}"], res["knob_twin"][f"rear_{n}"]
@@ -302,9 +332,12 @@ def manifest(res):
                   allowable_MPa=503.0, allowable_name="7075-T6 Sy 503 MPa (rows.json)", source=f"{SRC}, bush_pull45",
                   scaling={"mode": "none", "note": "the bolt load has no twin channel (trigger pull force): baked at "
                                                     "the 45 N pull cap; the 150 N yank is 3.335 x (handoff)"},
-                  not_converged=_bush_notches([p["vm"] for p in (b.get("peaks_by_pass") or [])])))
+                  not_converged=_bush_notches([p["vm"] for p in (b.get("peaks_by_pass") or [])]),
+                  # the governing unmasked peak lies inside the notch floor face, 0.32 mm from the nearest twin vertex
+                  # (the twin has vertices only on its edges): carried onto that vertex, never lowered (FE-CAM opt-in)
+                  peak_to_nearest_vertex=True))
     e = res["ext"]
-    E.append(dict(part="ExtLimbClamp#1", body=0, fe_key=e["key"], load_case="shot_peak_154gr_E40_extclamp",
+    HELD.append(dict(part="ExtLimbClamp#1", body=0, fe_key=e["key"], load_case="shot_peak_154gr_E40_extclamp",
                   case_group="shot_peak", display_mesh=False,
                   mirror_parts=["MirrorExtLimbClamp#1", {"part": "ExtLimbClamp#2", "mirror_y": False, "mirror_z": 23.317206},
                                 {"part": "MirrorExtLimbClamp#2", "mirror_y": True, "mirror_z": 23.317206}],
@@ -316,11 +349,40 @@ def manifest(res):
                   not_converged=_ext_seats([p["vm"] for p in (e.get("peaks_by_pass") or [])])))
     MANIFEST_D.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST_D.write_text(json.dumps({"entries": E}, indent=1), encoding="utf-8", newline="\n")
+    # held back (DESIGN_LOCK 3: a field that fails its accuracy check enters the twin only by Gabriel's decision):
+    # ExtLimbClamp shows 9 coinciding stressed twin vertices outside the rigid M3 seats, the check needs 20 (handoff)
+    HELD_FILE.write_text(json.dumps({"entries": HELD, "reason": EXT_HELD_REASON}, indent=1), encoding="utf-8",
+                         newline="\n")
     return E
 
 
 def main(export=True):
-    res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"task": "FE-KNOB", "solves": {}}
+    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    loc = json.loads((HERE / "fe_knob_results_local.json").read_text(encoding="utf-8"))["solves"]
+    # the solves the results stand on (all on msi); every earlier run is kept under "discarded" with its reason
+    use = ["knob_brace_coarse", "knob_brace_fine", "knob_rear", "knobtwin_brace_1", "knobtwin_rear_1",
+           "knobtwin_brace_2", "knobtwin_rear_2", "m6_brace", "bush_yank", "bush_pull45", "extclamp_shot",
+           "extclamp_bore_edge"]
+    res = {"task": "FE-KNOB", "solves": {k: loc[k] for k in use}}
+    res["discarded"] = dict(old.get("discarded") or {})
+    for k, v in (old.get("solves") or {}).items():
+        if v["key"] not in {s_["key"] for s_ in res["solves"].values()}:
+            res["discarded"][v["key"]] = dict(slot=k, name=v.get("name"), reason=(
+                "groove selector sliced z uniformly: its edge slices took the outer lips (26 % of the cable load "
+                "outside the groove, decision 10)" if k.startswith("knob") else "superseded"))
+    res["discarded"].update({
+        "120ead57d19d763b": dict(slot="m6_brace", reason="M6 bearing selector reached the head top and rim (box "
+                                                          "widened by tol): spurious couple, section moment 2x statics"),
+        "b75fdce7d0a3342f": dict(slot="knobtwin_brace_1", reason="h_spot 0.12: 3.95 GB, over the 3 GB cap"),
+        "dce3d3743a8944e3": dict(reason="selector overlap (first session)"),
+        "a99c29ac0a2407fc": dict(reason="selector overlap (first session)"),
+        "4d93918220069adf": dict(reason="bush stabilizer leak 6.2 % (decision 5)"),
+        "a19283c20f083268": dict(reason="bush stabilizer leak (decision 5)")})
+    res["not_converged_no_field"] = {
+        "m6_brace": "sharp underhead corner (z 18.7) and the rigid ear-hold edge (z 17.9), thread not modelled: no "
+                    "point stress quoted; the table uses the section resultants (exact by statics)",
+        "bush_yank": "rim-notch corner of the 150 N yank check: the field is the 45 N case (same corners masked); "
+                     "not quoted"}
     res["knob"] = {"brace_coarse": knob_spots("knob_brace_coarse", "brace"),
                    "brace_fine": knob_spots("knob_brace_fine", "brace"),
                    "rear": knob_spots("knob_rear", "rear")}
@@ -342,6 +404,7 @@ def main(export=True):
     for b in res["bush"].values():
         b["not_converged_note"] = "rim-notch corner (TRIG-HW 1.0 x 0.8 notches, sharp CAD corner): grows with refinement"
     res["ext"] = bush_spots("extclamp_shot")
+    res["ext_bore_edge"] = ext_bore_edge(res["ext"]["key"], key("extclamp_bore_edge"))
     OUT.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps({k: res["knob"][k] for k in ("two_density",)}, indent=1))
 

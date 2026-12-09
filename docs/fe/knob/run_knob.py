@@ -28,6 +28,8 @@ if what == "twin":   # field solves on the twin's own knob meshes (decision 9)
              for p in ("CableKnob#1", "CableKnob#2") for k in ("brace", "rear")]
 if what == "extspot":
     jobs += [("extclamp_bore_edge", lambda: K.ext_spot_case())]
+if what == "extfield":
+    jobs += [("extclamp_field", lambda: K.ext_field_case())]
 if what in ("m6", "all"):
     jobs += [("m6_brace", lambda: K.m6_case())]
 if what == "all":
