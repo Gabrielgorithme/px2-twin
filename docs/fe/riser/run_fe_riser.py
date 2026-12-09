@@ -672,6 +672,14 @@ def main() -> None:
 # the cached global dry-fire solve (fe.fix_field, C3D10 shape functions), the seat faces inside it held as in the
 # global. No limb load acts inside the box (the loads are on the retainers, y ~70, and the rear holder, x < -313).
 GLOBAL_DRY_KEY = "606b230d42945f75"
+# Gabriel 12-09 ~08:20 (coordinator chat): the unconverged global dry-fire record is held back like the clamp fields:
+# never registered, never quoted; it stays in results.json (it drives the slot-end submodel and the clamp dry-fire
+# load, both resultants), its proper solve waits for Winder (a later task)
+HELD_BACK_KEYS = {GLOBAL_DRY_KEY: "global dry-fire assembly, not converged (+18.7 %), proper solve on Winder later "
+                                  "(Gabriel 12-09)"}
+# the one recorded spot above yield (decision 17): the dry-fire slot-end submodel, u 1.249, converged -0.3 %
+FAILING_SPOT_KEYS = {"39b2262dad764fcf": "RiserLeft#1 slot end, dry fire 344.7 MPa, margin 0.80 (Gabriel 12-09: "
+                                         "'Test change approved for failing riser')"}
 SUB_BOX = [[-298.0, 10.0, 10.0], [-266.0, 36.0, 40.0]]
 
 

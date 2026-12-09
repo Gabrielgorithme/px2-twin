@@ -39,6 +39,13 @@ def _on_twin(nc: list[dict], part: str) -> list[dict]:
     return [n for n in nc if (np.linalg.norm(V - np.asarray(n["at_B"]), axis=1) <= n["radius_mm"]).any()]
 
 
+def _on_twin_mirrored(nc: list[dict], part: str, y0: float) -> list[dict]:
+    """_on_twin for balls given on the left part and mirrored across y = y0 onto `part` at export."""
+    keep = _on_twin([dict(n, at_B=[n["at_B"][0], 2.0 * y0 - n["at_B"][1], n["at_B"][2]]) for n in nc], part)
+    kept = {(n["at_B"][0], round(2.0 * y0 - n["at_B"][1], 6), n["at_B"][2]) for n in keep}
+    return [n for n in nc if (n["at_B"][0], round(n["at_B"][1], 6), n["at_B"][2]) in kept]
+
+
 def _nc_side(nc: list[dict], part: str) -> list[dict]:
     """not_converged balls of the left case moved onto a right-side part (y -> -y - RIGHT_DY)."""
     if part not in ("TopCylLimbRetainer#3", "BottomCylLimbRetainer#2", "RearLimbHolder#2", "FrontLimbHolder#2"):
@@ -182,25 +189,23 @@ def build() -> dict:
             display_mesh=False,
             display_mesh_note="twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex "
                               "field only")
-    # session 3: RiserRight (the right assembly, riser_right_case: the left case mirrored y -> -y - 0.10); its rear
-    # corner is the mirror of the left one (same geometry, same load), settled singular in session 2 (section 4b)
-    ri_note_r = ri_note.replace("RiserLeft", "RiserRight")
-    for st, grp in (("latched_E40", "latched"), ("shot_154gr_E40", "shot_peak"), ("dry_fire_EA300_E40", "dry_fire")):
-        c = by.get(("RiserRight#1", st))
-        if c is None or not c["converged"] or rear is None or rear["converged"] or rear["change_pct"] < 5.0:
-            continue
-        L = c["load"]
-        sc = (_strain_scaling(L, ri_note_r, clamp_ratio=True) if grp == "latched" else
-              {"mode": "none", "channel": "clamp_N", "ref_load_N": float(L["clamp_N_cam"]),
-               "note": "bending pair and butt push do not scale together: baked at the event's reference loads"})
-        nc = [dict(n, at_B=[n["at_B"][0], -n["at_B"][1] - RIGHT_DY, n["at_B"][2]])
-              for n in riser_not_converged() + riser_rear_not_converged() + list(RISER_MODEL_EDGES)]
-        add("RiserRight#1", c, st, grp,
-            f"{L['why']}: both right limbs, crown {L['crown_N']:.1f} N per retainer, rear {L['rear_N']:.1f} N per flat, "
-            f"butt push {L['axial_N']:.1f} N per limb, through the fused retainers and holders", sc,
-            _on_twin(nc, "RiserRight#1"), display_mesh=False,
-            display_mesh_note="twin GLB RiserRight is not a closed solid: FE from the 12-05_b STEP assembly, "
-                              "twin-vertex field only")
+    # session 5 (Gabriel 12-09 ~08:20: "Riser mirrored I don't see any issue with that"): RiserRight is not solved;
+    # its fields are the RiserLeft fields mirrored across y = -RIGHT_DY / 2 (the right riser is the left one mirrored
+    # with the 0.10 mm offset: y_right = -y_left - 0.10), tagged approximate (DESIGN_LOCK 3). The not_converged balls
+    # are the left ones (export mirrors them the same way).
+    y0 = -RIGHT_DY / 2.0
+    for e in [e for e in entries if e["part"] == "RiserLeft#1"]:
+        r = dict(e, part="RiserRight#1", mirror_parts=[], mirror_y=True, mirror_y0=y0,
+                 load=e["load"].replace("both left limbs", "both right limbs (mirror of the left side)"),
+                 source=e["source"] + ", RiserLeft field mirrored onto RiserRight",
+                 not_converged=_on_twin_mirrored(e["not_converged"], "RiserRight#1", y0),
+                 display_mesh_note="twin GLB RiserRight is not a closed solid: twin-vertex field only, the RiserLeft "
+                                   "solve mirrored across y = -0.05",
+                 accuracy={"level": "approximate",
+                           "note": "RiserLeft solve mirrored (Gabriel 12-09), RiserRight not solved: the right limbs' "
+                                   "loads, supports and clamp are assumed the mirror of the left ones; geometry mirror "
+                                   "exact (y -> -y - 0.10)"})
+        entries.append(r)
 
     # session 3: RiserClamp, loaded by both risers' clamp-seat reactions of the same state, held under its M4 heads
     for st, grp in (("latched_E40", "latched"), ("shot_154gr_E40", "shot_peak"), ("dry_fire_EA300_E40", "dry_fire")):

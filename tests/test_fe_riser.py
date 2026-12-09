@@ -67,13 +67,23 @@ def _cases() -> dict:
 
 
 def test_every_solve_in_equilibrium_and_quoted_peaks_converged():
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.run_fe_riser import FAILING_SPOT_KEYS, HELD_BACK_KEYS
     cases = _cases()
     assert cases
     for name, c in cases.items():
         assert c["eq_err_pct"] is not None and abs(c["eq_err_pct"]) < 1.0, name
         assert c["reaction_audit"]["equilibrium_ok"], name
-        if not name.startswith("riser_RiserLeftAsmRear_"):  # the singular-corner check: u is not a stress, see below
-            assert 0.0 < c["u"] < 1.0, name
+        if name.startswith("riser_RiserLeftAsmRear_"):  # the singular-corner check: u is not a stress, see below
+            continue
+        if c["fe_key"] in FAILING_SPOT_KEYS:
+            # Gabriel 12-09 ~08:20: "Test change approved for failing riser". Exactly this recorded spot (the RiserLeft
+            # dry-fire slot end, 344.7 MPa, u 1.249, margin 0.80, decision 17) may exceed u 1; it must stay converged
+            # (below) and its u must stay the recorded one; every other solve keeps u < 1
+            assert c["part"] == "RiserLeft#1 slot ends (submodel)" and abs(c["u"] - 1.249) < 0.005, name
+            continue
+        assert 0.0 < c["u"] < 1.0, name
     # every solve's peak passes the two-density check (the session-1 front-holder solve, whose peak sat on the sharp
     # seat-step corner, was re-run with those corners in not_converged)
     # the one exception is the riser rear-corner check, which was run to find out whether that corner is singular:
@@ -82,7 +92,13 @@ def test_every_solve_in_equilibrium_and_quoted_peaks_converged():
     sys.path.insert(0, str(REPO))
     from docs.fe.riser.run_fe_riser import riser_rear_not_converged
     reg = {e["fe_key"] for e in _j(MANIFEST_D)["entries"]} if MANIFEST_D.is_file() else set()
+    assert set(FAILING_SPOT_KEYS) <= {c["fe_key"] for c in cases.values()}
     for name, c in cases.items():
+        if c["fe_key"] in HELD_BACK_KEYS:
+            # Gabriel 12-09: the unconverged global dry-fire record is held back (not registered, not quoted); its
+            # proper solve waits for Winder. It still has to be in equilibrium (above)
+            assert c["converged"] is False and c["fe_key"] not in reg, name
+            continue
         if name.startswith("riser_RiserLeftAsmRear_"):
             assert c["converged"] is False and c["change_pct"] > 5.0 and c["fe_key"] not in reg, name
             at = np.array(c["peak_at"])
@@ -139,7 +155,9 @@ def test_right_side_parts_are_the_shifted_mirror():
     assert n >= 1
     # every right-side part with a twin field went through this check
     right = {"TopCylLimbRetainer#3", "BottomCylLimbRetainer#2", "RearLimbHolder#2", "FrontLimbHolder#2", "RiserRight#1"}
-    reg = {e["part"] for e in _j(MANIFEST_D)["entries"]} & right
+    # RiserRight#1 is not solved: Gabriel 12-09 ("Riser mirrored I don't see any issue with that") lets its fields be
+    # the RiserLeft ones mirrored, tagged approximate; test_riser_right_is_the_tagged_mirror checks those entries
+    reg = {e["part"] for e in _j(MANIFEST_D)["entries"] if not e.get("mirror_y0")} & right
     solved = {c["part"] for c in cases.values() if c.get("mirror_of") and (c["mirror_of"], c["state"]) in by}
     assert reg <= solved
 
@@ -225,3 +243,25 @@ def test_riser_slot_end_submodel_driven_by_the_global_dry_fire():
     assert abs(c["eq_err_pct"]) < 1.0 and c["reaction_audit"]["equilibrium_ok"]
     assert 330.0 < c["peak_vm"] < 360.0
     assert "344.7" in (REPO / "docs" / "handoffs" / "FE-RISER.md").read_text(encoding="utf-8")
+
+
+def test_riser_right_is_the_tagged_mirror():
+    """Gabriel 12-09: RiserRight's fields are the RiserLeft solves mirrored across y = -0.05 (y_right = -y_left - 0.10),
+    tagged approximate; only the converged, registered RiserLeft states, never the held-back global dry fire."""
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.run_fe_riser import HELD_BACK_KEYS, RIGHT_DY
+    ents = _j(MANIFEST_D)["entries"]
+    left = {e["load_case"]: e for e in ents if e["part"] == "RiserLeft#1"}
+    right = {e["load_case"]: e for e in ents if e["part"] == "RiserRight#1"}
+    assert right and set(right) == set(left)
+    for lc, e in right.items():
+        assert e["fe_key"] == left[lc]["fe_key"] and e["fe_key"] not in HELD_BACK_KEYS
+        assert e["mirror_y"] is True and abs(e["mirror_y0"] + RIGHT_DY / 2) < 1e-9
+        assert e["accuracy"]["level"] == "approximate" and "Gabriel 12-09" in e["accuracy"]["note"]
+        from tools.fe.twin import _safe
+        meta = _j(FIELDS / _safe("RiserRight#1") / f"{lc}.json")
+        assert meta["mirror_y0"] == e["mirror_y0"]
+        ck = meta["check"]
+        assert ck["n_matching_points"] >= 20 and ck["max_rel_diff_pct"] <= 5.0
+        assert ck["peak_within_one_element"] and ck["peak_value_within_5pct"]

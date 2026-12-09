@@ -829,3 +829,16 @@ def test_manifest_d_adds_studies_and_refuses_duplicates(tmp_path):
 
 def test_repo_manifest_loads():
     assert twin.manifest_entries(), "data/fe_fields/manifest.json (+ manifest.d/) lists no study"
+
+
+def test_mirror_y0_plane_for_not_converged_and_staleness():
+    """mirror_y0 (FE-RISER, RiserRight): a y-mirror across y = mirror_y0 instead of y = 0, for a right-side part that
+    is the left one mirrored with an offset. not_converged balls move to 2 * y0 - y; the staleness match uses the same."""
+    X = np.array([[0.0, -1.9, 0.0], [0.0, -2.0, 0.0], [0.0, 2.0, 0.0]])
+    nc = [{"where": "w", "at_B": [0.0, 1.95, 0.0], "radius_mm": 0.01}]
+    out, mask = twin.mask_not_converged(X, nc, mirror_y=True, mirror_y0=-0.025)
+    assert mask.tolist() == [False, True, False] and out[0]["at_B"] == [0.0, -2.0, 0.0]
+    out0, mask0 = twin.mask_not_converged(X, [dict(nc[0], radius_mm=0.06)], mirror_y=True)
+    assert mask0.tolist() == [True, True, False] and out0[0]["at_B"] == [0.0, -1.95, 0.0]
+    assert twin._nc_matches(out, nc, True, mirror_y0=-0.025)
+    assert not twin._nc_matches(out, nc, True)

@@ -53,8 +53,12 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
   normal shot (margin 34.3) and **42.9 MPa in a dry fire** (margin 6.4), all converged. Its twin fields are held
   back: the peak sits on the central groove's small fillet between two twin vertices, and the twin reads 7 to 13 %
   low there (the twin check needs 5 %). The numbers are in the spot table.
-- **RiserRight:** fused and set up as the mirror of RiserLeft, not solved: the model needs 12 GB of memory and
-  Winder is no longer available. Session 4 splits it (`## Next steps`).
+- **RiserRight (session 5, your 12-09 call "Riser mirrored"):** not solved; its twin fields (full draw, normal shot)
+  are the RiserLeft ones mirrored, tagged *approximate* in the twin. The right riser is exactly the left one
+  mirrored, 0.10 mm off centre, so the mirror is taken about that plane: 491 and 653 twin points coincide with FE
+  points (the check needs 20), peaks within 1.7 % and 0.0 %. What is assumed is the load: the right limbs pushing
+  like the left ones. No dry-fire riser field on either side: the whole-riser dry-fire solve did not converge and is
+  held back until Winder (your 12-09 call); the slot-end 344.7 MPa does not depend on it converging (submodel).
 
 ## 1. Geometry
 
@@ -298,7 +302,34 @@ RiserClamp: session 2.
    40 min (25 min of CPU, shared with other agents); stopped at 08:08, nothing recorded. RiserRight latched (same
    solver) was stopped at 07:46 to give it the CPU.
 
-## Next steps (after session 4)
+22. **(session 5) RiserRight fields = RiserLeft mirrored across y = −0.05, not y = 0** (Gabriel 12-09: "Riser
+   mirrored I don't see any issue with that"). A y = 0 mirror (`mirror_parts`) failed the twin checks (0 coinciding
+   points, shot peak −9.1 %) because the right riser is the left one mirrored with the 0.10 mm offset
+   (y_right = −y_left − 0.10). New optional `mirror_y0` (mirror plane y = mirror_y0) in `tools/fe/twin.py`
+   (`map_to_twin`, `mask_not_converged`, `_nc_matches`, staleness, `export_all` entry key; default 0, no existing
+   field changes, test `test_mirror_y0_plane_for_not_converged_and_staleness`). Separate `RiserRight#1` entries
+   (same fe_key, `mirror_y`, `mirror_y0 −0.05`, `accuracy: approximate`) so the tag applies per field. Checks with the
+   offset plane: latched 491 points, max diff 0.14 %, peak −1.7 %; shot 653 points, 0.04 %, peak 0.0 %. Alternatives:
+   solve RiserRight (12 GB, not on the MSI), y = 0 mirror tagged approximate (fails the peak check: not allowed).
+23. **(session 5) Global dry-fire record 606b230d42945f75 held back** (Gabriel 12-09): kept in `results.json` (it
+   drives the slot-end submodel's cut faces and the clamp dry-fire load, both resultants or displacements, not its
+   stress peak), never registered, never quoted; listed by cache key in `run_fe_riser.HELD_BACK_KEYS`. The test
+   skips its convergence assertion by that key only and asserts it is unconverged and unregistered; equilibrium is
+   still checked.
+24. **(session 5) `u < 1` test change, authorised by Gabriel 12-09 ("Test change approved for failing riser")**:
+   `test_every_solve_in_equilibrium_and_quoted_peaks_converged` allows exactly the recorded failing spot by cache key
+   (`FAILING_SPOT_KEYS`: 39b2262dad764fcf, u 1.249 ± 0.005, converged); every other solve keeps u < 1, and the
+   equilibrium and convergence checks are unchanged.
+
+## Next steps (after session 5)
+
+Session 5 closed items 2–4 below by Gabriel's 12-09 decisions (decisions 22–24): 31 field entries, `export-all`
+second run 0 exported. What is left is for a later task on Winder: the global dry-fire solve (`--stage s4dry`,
+replaces 606b230d42945f75), then the clamp dry fire again (`--stage s3:clamp:dry_fire_EA300_E40`), then a dry-fire
+RiserLeft field (and its mirror). A RiserRight solve (`--stage s4right`, then `s3:right`) would replace the mirrored
+fields; `register_fields.py` registers solved RiserRight cases only if that loop is restored.
+
+### Session 4 notes (kept for the record)
 
 Done in session 4 (all on the MSI, `PX2_FE_WHERE=local`): RiserClamp shot (8.0 MPa, cd42721eb908d103) and dry fire
 (42.9 MPa, a1bafa7ef5b37d89), converged, fields held back (decision 19); the riser's dry-fire slot end on a
