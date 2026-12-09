@@ -123,10 +123,14 @@ def _assert_report(res: dict, limits: dict, label: str) -> None:
             f"{label} {sc_name}: compile_shader_after_warmup={got_compile} > {compile_lim}"
         )
 
-        # Overlay allocations recorded only (limit belongs to parked PERF-2)
+        # Overlay allocations: regression ceiling only (the 0 target belongs to PERF-2)
         ov = sc["overlay_allocations_per_step"]
+        ov_lim = limits["overlay_allocations_per_step"]["max"]
         for ok_key in ("geometries", "materials", "labels"):
             assert _is_finite_num(ov[ok_key]) and ov[ok_key] >= 0, (label, sc_name, ok_key, ov)
+            assert ov[ok_key] <= ov_lim[ok_key], (
+                f"{label} {sc_name}: overlay_allocations_per_step[{ok_key}]={ov[ok_key]} > {ov_lim[ok_key]}"
+            )
 
         for ik in INFO_KEYS:
             assert _is_finite_num(sc["renderer_info"][ik]) and sc["renderer_info"][ik] >= 0

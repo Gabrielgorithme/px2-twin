@@ -55,32 +55,36 @@
       "reason": "FE-DMESH: steady 300 frames of 15 FE parts x 3 load cases (Scenario E) swap attributes/uniforms with 0 GL uploads and 0 compiles."
     },
     "draw_calls_playback_max": {
-      "baseline": 465,
+      "baseline": 493,
       "headroom_pct": 5,
-      "max": 488,
-      "reason": "PERF-5: playback main-pass draw calls (465 recorded + 5% headroom) guard against leaked meshes or unbatched outlines."
+      "max": 517,
+      "reason": "PERF-5: playback main-pass draw calls guard against leaked meshes or unbatched outlines (493 recorded 2026-12-09 on main @ bdcc3843 + PERF-5, build px2_2026-12-07_final with 230 CAD parts, + 5% headroom; was 465/478/479 on the 12-06 build with fewer parts)."
     },
     "draw_calls_orbit_max": {
-      "baseline": 478,
+      "baseline": 506,
       "headroom_pct": 5,
-      "max": 501,
-      "reason": "PERF-5: still-pose orbit main-pass draw calls (478 recorded + 5% headroom)."
+      "max": 531,
+      "reason": "PERF-5: still-pose orbit main-pass draw calls (279 meshes + 227 outlines) (506 recorded 2026-12-09 on main @ bdcc3843 + PERF-5, build px2_2026-12-07_final with 230 CAD parts, + 5% headroom; was 465/478/479 on the 12-06 build with fewer parts)."
     },
     "draw_calls_orbit_shadows_on_max": {
-      "baseline": 479,
+      "baseline": 507,
       "headroom_pct": 5,
-      "max": 502,
-      "reason": "PERF-3 / PERF-5: orbit draw calls with shadows enabled (479 recorded + 5% headroom) catch shadow-pass regressions."
+      "max": 532,
+      "reason": "PERF-3 / PERF-5: orbit draw calls with shadows enabled catch shadow-pass regressions (507 recorded 2026-12-09 on main @ bdcc3843 + PERF-5, build px2_2026-12-07_final with 230 CAD parts, + 5% headroom; was 465/478/479 on the 12-06 build with fewer parts)."
     },
     "overlay_allocations_per_step": {
-      "max": null,
-      "recorded_only": true,
-      "observed_per_step": {
-        "geometries": 26.65,
-        "materials": 21.467,
-        "labels": 4.95
+      "max": {
+        "geometries": 30.5,
+        "materials": 24.0,
+        "labels": 5.5
       },
-      "reason": "Recorded only (no limit set): overlay geometry/material/label pooling belongs to parked PERF-2."
+      "observed_per_step": {
+        "geometries": 27.4,
+        "materials": 21.667,
+        "labels": 4.967
+      },
+      "headroom_pct": 10,
+      "reason": "PERF-5: regression ceiling only (recorded 2026-12-09 + 10%, the count moves ~3% with the sampled steps): overlays still rebuild every setU; the real target (0, plan section 7) belongs to PERF-2, which lowers this when it lands."
     },
     "ratio_fe_on_vs_off_max": {
       "max": 1.15,
