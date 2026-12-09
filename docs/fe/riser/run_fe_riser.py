@@ -192,10 +192,10 @@ RET_RUNS = (("TopCylLimbRetainer#1", "latched_E40"), ("BottomCylLimbRetainer#1",
             ("BottomCylLimbRetainer#1", "brace_E40"))
 
 
-def run_ret() -> dict:
+def run_ret(runs=RET_RUNS) -> dict:
     lcs = load_cases()
     out = {}
-    for part, st in RET_RUNS:
+    for part, st in runs:
         if True:
             c = retainer_case(part, lcs[st])
             slot = c["name"]
