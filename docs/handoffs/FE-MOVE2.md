@@ -34,7 +34,13 @@ against the re-export `mv_05d340289e8b.*` (`docs/fe/fe_move/move2.json` `slow_sl
 |---|---|---|---|---|---|---|---|---|---|
 | 38 | -35.1, -55.1 | 8.68, -3.21 | **0.0077 pass** (FE-MOVE: 0.0057) | (1.27, 6.2, 9.78), 0.0122 / 0.0200 | 0.0247 vs 0.0234, **+5.67 % FAIL** | same point, +5.67 % | 0.0010 | 0.0001 | (1.19, -0.01, 2.74) vs (1.19, 0, 2.74) |
 | 83 | | | solving | | | | | | |
-| 107 | | | solving | | | | | | |
+| 107 (final truth mesh, matched groove ball) | -160.7, -180.7 | 356.09, -111.09 | **0.0096 pass** (FE-MOVE: 0.0366) | (-197.6, 5.5, 11.5), 0.0304 / 0.0400 | 0.1466 vs 0.1405 at (-173.3, 7.1, 14.9), **+4.30 % pass** | 0.0549 vs 0.0547, **+0.49 % pass** (FE-MOVE: +12.42 %) | 0.0356 (inside the rear contact zone; peaks 0.415 / 0.412) | 0.0095 (peaks 0.396 / 0.355) | (43.08, -5.83, 122.50) vs (46.72, 0, 122.50) |
+
+Frame 107 (`move2.json` `slow_slide`, truth `68038fd46aa29003`, 198,031 nodes, 500 s on Winder, `simulated`) passes
+all three limits. The x reaction is 8 % under the 0.5 mu (|N1| + |N2|) estimate (FE-MOVE's plate-alone frame: 4.45 %):
+part of the friction goes into the front-ring y hold and tie, z matches to 0.01 N. The front slot rear end now agrees
+pointwise to 0.036 (it lies inside the rear slider's contact zone at this frame, so it is not in the far field); the
+rear-hole spot's peak reads 0.396 live vs 0.355 contact (+11.5 %, live on the safe side) with max |du| 0.0095.
 
 What frame 38 shows: the plate peak and the bridge peak are the same point, the groove edge (2.31, 6.2, 10.78), a
 singular corner that does not converge (+7.7 % per halving in 051d2348). There the station mesh has h 0.105 and the

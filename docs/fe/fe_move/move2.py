@@ -227,17 +227,18 @@ def _write(k: str, v) -> None:
     OUT.write_text(json.dumps(d, indent=1), encoding="utf-8", newline="\n")
 
 
-def check() -> dict:
+def check(fields_dir: Path | None = None) -> dict:
     """FE-MOVE step 6 (S.run_slow_slide's metrics and limits, unchanged) on the truth frames above, against the
     exported field in data/fe_fields."""
     from px2_twin.twin import fe_fields as FF
     from tools.fe.case import settings
     samps = _timeline_samples()
-    part_dir = FF.FE_FIELDS_DIR / S.PART.split("#")[0]
+    root = Path(fields_dir) if fields_dir else FF.FE_FIELDS_DIR    # another export tree (e.g. kept outside git)
+    part_dir = root / S.PART.split("#")[0]
     meta_j = json.loads((part_dir / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))
     scaling = meta_j["scaling"]
     mvf = scaling["files"]
-    enc = MV.load_moving_encoded(*(FF._resolve_moving_file(part_dir, FF.FE_FIELDS_DIR, mvf[k])[0]
+    enc = MV.load_moving_encoded(*(FF._resolve_moving_file(part_dir, root, mvf[k])[0]
                                    for k in ("coarse", "fine", "row")), scaling["axis"])
     rs = fe.load(meta_j["fe_key"])
     with np.load(settings()["cache"] / scaling["station_cache"] / "stations.npz") as z:
@@ -322,7 +323,7 @@ if __name__ == "__main__":
     elif cmd == "conv":
         conv()
     elif cmd == "check":
-        check()
+        check(sys.argv[2] if len(sys.argv) > 2 else None)
     elif cmd == "show":
         c = station_case()
         print(json.dumps(c["refine"]))
