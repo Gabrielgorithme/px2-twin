@@ -249,6 +249,7 @@ def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24) -> 
     P = G[T[:, :4]]                                    # (m, 4, 3)
     A = np.linalg.inv(np.transpose(P[:, 1:] - P[:, :1], (0, 2, 1)))   # x - p0 = M l, l = (L1, L2, L3)
     _, cand = cKDTree(P.mean(1)).query(X, k=min(k_near, len(T)))
+    cand = np.asarray(cand).reshape(len(X), -1)
     l123 = np.einsum("qkij,qkj->qki", A[cand], X[:, None, :] - P[cand, 0])
     L = np.concatenate([1.0 - l123.sum(-1, keepdims=True), l123], axis=-1)   # (q, k, 4)
     best = np.argmax(L.min(-1), axis=1)
@@ -348,7 +349,7 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             for j in range(0, len(terms), 4):   # four terms (node, dof, coefficient) per line
                 b.write(",".join(f"{n},{DOF[d]},{w:.12g}" for n, w in terms[j:j + 4]) + "\n")
 
-    b.write("*STEP, INC=1000" + (", NLGEOM" if c["nlgeom"] else "") + "\n*STATIC, SOLVER=PARDISO\n")
+    b.write("*STEP, INC=1000" + (", NLGEOM" if c["nlgeom"] else "") + "\n*STATIC, SOLVER=" + c.get("solver", "PARDISO") + "\n")
     if nonlinear:
         b.write(f"{c['first_inc']:.6g},1.0\n")
     if moving:

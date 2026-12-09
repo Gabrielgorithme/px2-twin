@@ -518,6 +518,9 @@ def riser_dry_case(lc: dict) -> dict:
     c["peak_in"] = list(c["peak_in"]) + [{"ball": [*p_, 3.0]} for p_ in RISER_SLOT_SPOTS]
     c["not_converged"] = riser_flange_ring_dense()
     c["h_peak"] = 0.15
+    # session 4: on the MSI (<= 3 GB per script) PARDISO needs ~12 GB for this model; ccx's iterative Cholesky solver
+    # keeps only the matrix and its incomplete factor
+    c["solver"] = "ITERATIVE CHOLESKY"
     return c
 
 
@@ -618,9 +621,27 @@ def main() -> None:
         lc = load_cases()["dry_fire_EA300_E40"]
         c = riser_dry_case(lc)
         r = solve_retry(c["name"], c)
-        res["cases"][c["name"]] = dict(part="RiserLeft#1 slot ends", state=lc["name"], fe_key=r["key"], load=lc,
-                                       **post_spots(r), reaction_audit=r.get("reaction_audit"),
-                                       warnings=r.get("warnings") or [])
+        # it replaces the session-3 solve of the same model without the slot balls (606b230d42945f75, not converged)
+        old = res["cases"].pop(f"riser_RiserLeftAsm_{lc['name']}", None)
+        res["cases"][f"riser_RiserLeftAsm_{lc['name']}"] = dict(
+            part="RiserLeft#1", state=lc["name"], fe_key=r["key"], load=lc, case_name=c["name"],
+            replaces=dict(fe_key=old["fe_key"], peak_vm=old["peak_vm"], change_pct=old["change_pct"]) if old else None,
+            **post_spots(r), reaction_audit=r.get("reaction_audit"), warnings=r.get("warnings") or [])
+    if a.stage.startswith("s4sub"):  # session 4: PX2_FE_WHERE=local python ... --stage s4sub (or s4sub:pocket)
+        which = a.stage.split(":")[1:] or ["slot", "pocket"]
+        for w in which:
+            c, part, box = ((riser_sub_case(), "RiserLeft#1 slot ends (submodel)", SUB_BOX) if w == "slot" else
+                            (riser_pocket_sub_case(), "RiserLeft#1 pocket (submodel)", POCKET_BOX))
+            r = solve_retry(c["name"], c)
+            d = json.loads(OUT.read_text(encoding="utf-8"))
+            d["cases"][c["name"]] = dict(part=part, state="dry_fire_EA300_E40", fe_key=r["key"],
+                                         global_fe_key=GLOBAL_DRY_KEY, sub_box=box,
+                                         load=load_cases()["dry_fire_EA300_E40"], **post_spots(r),
+                                         reaction_audit=r.get("reaction_audit"), warnings=r.get("warnings") or [])
+            OUT.write_text(json.dumps(d, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+            del r
+            gc.collect()
+        res = d
     if a.stage.startswith("s3"):  # s3, s3:clamp, s3:right, s3:clamp:latched_E40
         parts = a.stage.split(":")
         what = tuple(parts[1].split(",")) if len(parts) > 1 else ("clamp", "right")
@@ -634,9 +655,6 @@ def main() -> None:
     OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT}")
 
-
-if __name__ == "__main__":
-    main()
 
 
 # ---------------------------------------------------------------------------------------------- session 4
@@ -675,3 +693,35 @@ def riser_sub_case(global_key: str = GLOBAL_DRY_KEY, state: str = "dry_fire_EA30
         high_order_optimize=0,
         allowable=ALLOW_6061,
     )
+
+
+# The dry-fire pocket window (_web_ring_peak) on its own submodel: the assembly cut >= 10 mm around the pocket
+# (r 12.5 about AX) and through both retainer posts just past their root blends (z 33.5 above 32.4, z 13.3 below 14.4);
+# every limb load acts outside it (crown lines z 34.2-58.8 and -12.0-12.6, rear holder x < -313), so the cut faces
+# carry the whole load path. The bonded flange edge masked every 10 deg (riser_flange_ring_dense).
+POCKET_BOX = [[-292.5, 47.5, 13.3], [-247.0, 92.5, 33.5]]
+
+
+def riser_pocket_sub_case(global_key: str = GLOBAL_DRY_KEY, state: str = "dry_fire_EA300_E40", h: float = 1.0) -> dict:
+    (x0, y0, z0), (x1, y1, z1) = POCKET_BOX
+    lo, hi = [x0 - 0.1, y0 - 0.1, z0 - 0.1], [x1 + 0.1, y1 + 0.1, z1 + 0.1]
+    cut = [{"plane": [a, v], "tol": 0.02, "box": [lo, hi]} for a, v in (("x", x0), ("x", x1), ("y", y0), ("y", y1),
+                                                                      ("z", z0), ("z", z1))]
+    return dict(
+        name=f"riser_RiserLeftPocketSub_{state}",
+        geometry={"py": "docs.fe.riser.geom:assembly_cut", "args": {"step": str(ASSEMBLY_LEFT), "box": POCKET_BOX}},
+        material="6061-T6",
+        fix=[fe.fix_field(cut, global_key, label="submodel cut faces")],
+        loads=[],
+        h=h,
+        refine=[{"at": [AX[0], AX[1], 23.4], "r": 17.0, "h": 0.6}],
+        peak_in=_web_ring_peak(),
+        not_converged=riser_flange_ring_dense(),
+        second_order_linear=1,
+        high_order_optimize=0,
+        allowable=ALLOW_6061,
+    )
+
+
+if __name__ == "__main__":
+    main()

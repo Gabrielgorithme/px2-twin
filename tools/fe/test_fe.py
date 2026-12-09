@@ -155,6 +155,25 @@ def test_c3d10_interpolation_is_exact_for_quadratics():
     assert np.allclose(v, f(X), atol=1e-9) and d.max() < 1e-9
 
 
+def test_submodel_displacements_reproduce_the_global_c3d10_field(tmp_path, monkeypatch):
+    """fe.fix_field (FE-RISER session 4): a submodel node takes the global C3D10 displacement at its position."""
+    rng = np.random.default_rng(2)
+    P = np.array([[0, 0, 0], [2, 0, 0], [0, 1.5, 0], [0.2, 0.1, 1.2]], float)
+    edges = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
+    nodes = np.vstack([P] + [(P[a] + P[b]) / 2 for a, b in edges])
+    u = lambda X: np.c_[1e-3 * X[:, 0] ** 2, -2e-3 * X[:, 0] * X[:, 2], 5e-4 + 1e-3 * X[:, 1]]   # noqa: E731
+    (tmp_path / "gkey").mkdir()
+    np.savez(tmp_path / "gkey" / "fields.npz", nodes=nodes, tets=np.arange(10)[None, :].astype(np.int32),
+             disp=u(nodes).astype(np.float32))
+    monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path))
+    X = rng.dirichlet(np.ones(4), 40) @ P
+    assert np.allclose(ccx.submodel_displacements(X, "gkey"), u(X), atol=1e-8)
+    with pytest.raises(FEError):
+        ccx.submodel_displacements(np.array([[5.0, 5.0, 5.0]]), "gkey")
+    c = fe.fix_field(fe.plane("x", 0), "gkey")
+    assert c["field_key"] == "gkey" and c["dofs"] == "xyz"
+
+
 def test_c3d10_interpolation_curved_tet():
     rng = np.random.default_rng(7)
     P = np.array([[0, 0, 0], [2, 0, 0], [0, 2, 0], [0.2, 0.2, 1.5]], float)

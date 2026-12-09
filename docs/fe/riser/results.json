@@ -2122,6 +2122,297 @@
     "leaking_stabilizers": []
    },
    "warnings": []
+  },
+  "riser_RiserClamp1_shot_154gr_E40": {
+   "part": "RiserClamp#1",
+   "state": "shot_154gr_E40",
+   "fe_key": "cd42721eb908d103",
+   "load": {
+    "name": "shot_154gr_E40",
+    "case_group": "shot_peak",
+    "E_GPa": 40.0,
+    "why": "release snap: full-draw bending pair (limb not yet moved) + 154 gr clamp peak along the limb",
+    "crown_N": 637.3381254911505,
+    "rear_N": 551.388655103061,
+    "crown_s": 19.969766732312365,
+    "strain_root_pct": 0.732794968172554,
+    "source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full",
+    "axial_N": 804.0,
+    "axial_source": "BAL-04 154 gr lumped shot peak 'tip-on-limb 1407 N' (E35), x 40/35 (E scaling)",
+    "clamp_N_cam": 1608.0
+   },
+   "clamp_source": {
+    "riser_case": "riser_RiserLeftAsm_shot_154gr_E40",
+    "riser_fe_key": "187d6b9e4ad2e1cc",
+    "fix1_N": [
+     656.5415,
+     0.7498125,
+     -172.0226
+    ]
+   },
+   "peak_vm": 8.047014612678915,
+   "peak_at": [
+    -261.8813966591895,
+    11.48068648905409,
+    27.73209023669169
+   ],
+   "u": 0.029155850045938098,
+   "converged": true,
+   "change_pct": 0.5270299591368186,
+   "eq_err_pct": 8.065105777190947e-13,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": null,
+    "at": null
+   },
+   "reaction_audit": {
+    "applied_N": [
+     -1313.0830000000012,
+     -1.2212453270876722e-15,
+     344.0451999999999
+    ],
+    "applied_mag_N": 1357.407110830072,
+    "ref_load_N": 1357.407110830072,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     1313.083,
+     1.088907e-11,
+     -344.0452
+    ],
+    "total_reaction_mag_N": 1357.407110830071,
+    "equilibrium_residual_N": [
+     -1.1368683772161603e-12,
+     1.0887848754672912e-11,
+     -1.1368683772161603e-13
+    ],
+    "equilibrium_error_N": 1.0947631931555688e-11,
+    "equilibrium_error_pct": 8.065105777190947e-13,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1059,
+      "stabilizer": false,
+      "force_N": [
+       1313.083,
+       1.088907e-11,
+       -344.0452
+      ],
+      "mag_N": 1357.407110830071,
+      "pct_of_applied": 99.99999999999993
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": []
+  },
+  "riser_RiserClamp1_dry_fire_EA300_E40": {
+   "part": "RiserClamp#1",
+   "state": "dry_fire_EA300_E40",
+   "fe_key": "a1bafa7ef5b37d89",
+   "load": {
+    "name": "dry_fire_EA300_E40",
+    "case_group": "dry_fire",
+    "E_GPa": 40.0,
+    "why": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb",
+    "crown_N": 200.22094477958547,
+    "rear_N": 156.69693160841706,
+    "crown_s": 16.314532538486137,
+    "strain_root_pct": 0.1980397600423802,
+    "source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.brace",
+    "axial_N": 1894.5,
+    "axial_source": "DRY-PAST case (b) EA 300 kN peak 'tip on limb 3789 N' (not E-scaled)",
+    "clamp_N_cam": 3789.0
+   },
+   "clamp_source": {
+    "riser_case": "riser_RiserLeftAsm_dry_fire_EA300_E40",
+    "riser_fe_key": "606b230d42945f75",
+    "fix1_N": [
+     2217.518,
+     -871.6151,
+     -189.3987
+    ]
+   },
+   "peak_vm": 42.852529203989945,
+   "peak_at": [
+    -251.15859500030157,
+    -0.049999999999883235,
+    30.175103562551563
+   ],
+   "u": 0.15526278697097806,
+   "converged": true,
+   "change_pct": 0.941086997619374,
+   "eq_err_pct": 9.186897486318367e-11,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": null,
+    "at": null
+   },
+   "reaction_audit": {
+    "applied_N": [
+     -4435.035999999996,
+     4.547473508864641e-13,
+     378.79740000000004
+    ],
+    "applied_mag_N": 4451.183190067864,
+    "ref_load_N": 4451.183190067864,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     4435.036,
+     4.0888e-09,
+     -378.7974
+    ],
+    "total_reaction_mag_N": 4451.183190067867,
+    "equilibrium_residual_N": [
+     3.637978807091713e-12,
+     4.089254747350887e-09,
+     5.684341886080802e-14
+    ],
+    "equilibrium_error_N": 4.089256365997703e-09,
+    "equilibrium_error_pct": 9.186897486318367e-11,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1056,
+      "stabilizer": false,
+      "force_N": [
+       4435.036,
+       4.0888e-09,
+       -378.7974
+      ],
+      "mag_N": 4451.183190067867,
+      "pct_of_applied": 100.00000000000007
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": []
+  },
+  "riser_RiserLeftSub_dry_fire_EA300_E40": {
+   "part": "RiserLeft#1 slot ends (submodel)",
+   "state": "dry_fire_EA300_E40",
+   "fe_key": "39b2262dad764fcf",
+   "global_fe_key": "606b230d42945f75",
+   "sub_box": [
+    [
+     -298.0,
+     10.0,
+     10.0
+    ],
+    [
+     -266.0,
+     36.0,
+     40.0
+    ]
+   ],
+   "load": {
+    "name": "dry_fire_EA300_E40",
+    "case_group": "dry_fire",
+    "E_GPa": 40.0,
+    "why": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb",
+    "crown_N": 200.22094477958547,
+    "rear_N": 156.69693160841706,
+    "crown_s": 16.314532538486137,
+    "strain_root_pct": 0.1980397600423802,
+    "source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.brace",
+    "axial_N": 1894.5,
+    "axial_source": "DRY-PAST case (b) EA 300 kN peak 'tip on limb 3789 N' (not E-scaled)",
+    "clamp_N_cam": 3789.0
+   },
+   "peak_vm": 344.67164116446133,
+   "peak_at": [
+    -285.5983175654188,
+    24.211954819303994,
+    25.970775835163508
+   ],
+   "u": 1.2488102940741352,
+   "converged": true,
+   "change_pct": -0.3161321370279055,
+   "eq_err_pct": 6.742676686917744e-12,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": 344.67164116446133,
+    "at": [
+     -285.5983175654188,
+     24.211954819303994,
+     25.970775835163508
+    ]
+   },
+   "reaction_audit": {
+    "applied_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "applied_mag_N": 0.0,
+    "ref_load_N": 3397.4112352943516,
+    "ref_kind": "self_equilibrated_or_displacement",
+    "total_reaction_N": [
+     -5.549387e-11,
+     -2.150515e-10,
+     -5.611867e-11
+    ],
+    "total_reaction_mag_N": 2.290764553209164e-10,
+    "equilibrium_residual_N": [
+     -5.549387e-11,
+     -2.150515e-10,
+     -5.611867e-11
+    ],
+    "equilibrium_error_N": 2.290764553209164e-10,
+    "equilibrium_error_pct": 6.742676686917744e-12,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": "submodel cut faces",
+      "dofs": "xyz",
+      "n_nodes": 3134,
+      "stabilizer": false,
+      "force_N": [
+       -2983.581,
+       -1606.534,
+       244.3277
+      ],
+      "mag_N": 3397.4112352943516,
+      "pct_of_applied": 99.99999999999999
+     },
+     "FIX1": {
+      "index": 1,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1586,
+      "stabilizer": false,
+      "force_N": [
+       1387.146,
+       1536.347,
+       275.7307
+      ],
+      "mag_N": 2088.196242848715,
+      "pct_of_applied": 61.46433558455557
+     },
+     "FIX2": {
+      "index": 2,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 1696,
+      "stabilizer": false,
+      "force_N": [
+       1598.862,
+       73.2344,
+       -518.9226
+      ],
+      "mag_N": 1682.5586578714335,
+      "pct_of_applied": 49.52472754525569
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": []
   }
  }
 }
