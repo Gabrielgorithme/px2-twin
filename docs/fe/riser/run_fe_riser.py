@@ -518,7 +518,8 @@ def riser_right_case(lc: dict) -> dict:
     c["refine"] = [dict(r, at=_mp(r["at"])) for r in base["refine"]]
     c["peak_in"] = [_msel(sel) for sel in base["peak_in"]]
     c["not_converged"] = [dict(n, at_B=_mp(n["at_B"])) for n in base["not_converged"]]
-    c["solver"] = "ITERATIVE CHOLESKY"  # session 4: fits the MSI (PARDISO needed ~13 GB)
+    if WHERE == "local":  # session 4: fits the MSI (PARDISO needed ~13 GB); FE-RISER2: PARDISO on Winder
+        c["solver"] = "ITERATIVE CHOLESKY"
     return c
 
 
@@ -552,7 +553,8 @@ def riser_dry_case(lc: dict) -> dict:
     c["h_peak"] = 0.15
     # session 4: on the MSI (<= 3 GB per script) PARDISO needs ~12 GB for this model; ccx's iterative Cholesky solver
     # keeps only the matrix and its incomplete factor
-    c["solver"] = "ITERATIVE CHOLESKY"
+    if WHERE == "local":  # FE-RISER2: on Winder the default PARDISO (direct, the solver of every other riser solve)
+        c["solver"] = "ITERATIVE CHOLESKY"
     return c
 
 
