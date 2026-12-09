@@ -49,3 +49,14 @@ Browser (`test_fe_tex.py::test_fe_tex_browser_selftest`, `res.gpu3`): see the ru
   selection glow) is exact in both looks. `toneMapped` is part of three's program key, so switching compiles each FE
   material once on the switch; no compile and no upload per sample (counted over 60 steps).
 - **Status badge (spec's 12-08 addition) not done:** it is not in the frozen acceptance lines; left for a later task.
+
+## Next steps
+- Done and committed: exporter (`held_node_sets`, `held_regions`, `export-bc`), 59 field JSONs patched, viewer
+  (flag 2 + fade toggle, legend line, part panel, band-edge smoothing, legend-true option), self-check section 10
+  (`gpu3Checks` in `ws_v/a/fe_check.js`) and its assertions in `test_fe_tex.py`. Quick tests: 20 passed.
+- Left: the browser runs. On 12-09 the PC sat at 95 % CPU and the first try never started (`p2_pick did not warm`
+  within 600 s). Run, from PowerShell, one at a time:
+  `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest -q -s px2_twin/web/3d/test_fe_tex.py -k browser`
+  (prints `va-fe-check:` JSON; the GPU-3 numbers are under `"gpu3"`), then
+  `... -m pytest -q px2_twin/web/3d/ws_v/a/test_va_look.py px2_twin/web/3d/ws_v/a/test_va_edge.py`.
+  The page JS has not been run yet (no node on this PC): a syntax error would show as `pass: false` with `error`.
