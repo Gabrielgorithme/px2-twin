@@ -1,0 +1,139 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "PlateMidarmV2#1",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 2684,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "054bcb589622e6f7b44b6d45511fc545c328ddf5d16d67029e12a3cd99920328",
+ "load_case": "latched_rear_stop_E40_cock",
+ "case_group": "latched",
+ "load_applied": "midarm link tension C/2 322.1 N per plate along the pin line; E40 rear stop",
+ "allowable_MPa": 503.0,
+ "allowable_name": "7075-T6 Sy 503 MPa (rows_hand.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "latched_rear_stop_E40_cock.vm.f16",
+  "u": "latched_rear_stop_E40_cock.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "two-force link: scales with C",
+ "scaling": {
+  "mode": "linear",
+  "channel": "midarm_N",
+  "ref_load_N": 644.2070953841372,
+  "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+  "ratio_check": null,
+  "valid_u_max": 1.0,
+  "note": "two-force link: scales with C"
+ },
+ "not_converged": [
+  {
+   "where": "midarm_v2_rear_stop_e40 peak (sharp CAD corner: two-density change 10.04 %)",
+   "at_B": [
+    -33.715,
+    2.5,
+    -0.792
+   ],
+   "radius_mm": 1.48,
+   "values_MPa": [
+    {
+     "vm": 131.4083569780975,
+     "at": [
+      -33.625159686449166,
+      2.4999999999999987,
+      -0.7087952150998065
+     ],
+     "nodes": 153944
+    },
+    {
+     "vm": 133.2823073013354,
+     "at": [
+      -33.63385752929216,
+      2.4999999999999987,
+      -0.7169741484821797
+     ],
+     "nodes": 153764
+    },
+    {
+     "vm": 148.1647294541815,
+     "at": [
+      -33.71541208443426,
+      2.499999999999999,
+      -0.7923337501648484
+     ],
+     "nodes": 160641
+    }
+   ],
+   "note": "singular sharp corner, value grows with refinement: not a finite stress",
+   "vertices": [
+    123,
+    124,
+    2640,
+    2641
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 113.47,
+  "fe_at_B": [
+   -32.2,
+   2.5,
+   -0.76
+  ],
+  "twin_vm_MPa": 85.21,
+  "twin_u": 0.1694,
+  "twin_at_B": [
+   -32.642,
+   2.5,
+   1.324
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 109.76,
+  "at_B": [
+   -34.364,
+   2.5,
+   -0.054
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-COCK (docs/fe/cocking/fe_cock.py), midarm_v2_rear_stop_e40",
+ "fe_case": "midarm_v2_rear_stop_e40",
+ "fe_key": "03618310bd9d947f",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 2.13,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0,
+  "element_size_at_peak_mm": 0.3,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -24.91,
+  "peak_value_within_5pct": false,
+  "n_matching_points": 61,
+  "n_surface_points": 2142,
+  "max_rel_diff_pct": 0.04,
+  "p95_rel_diff_pct": 0.02,
+  "median_vertex_to_fe_mm": 0.0028,
+  "max_vertex_to_fe_mm": 4.727,
+  "cad_glb_mismatch": true,
+  "cad_glb_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 85.25,
+  "at_B": [
+   -34.364,
+   0.0,
+   -0.054
+  ],
+  "n_masked_vertices": 4
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "entries": [
+  {
+   "part": "SliderBody_OutPlateV2#1",
+   "fe_key": "e6f80d901bc044cb",
+   "body": 0,
+   "load_case": "latched_rear_stop_E40_cock",
+   "case_group": "latched",
+   "load": "lever pivot reaction 313.9 N per plate, slot pins N1 478.3 / N2 -191.1 N at share 0.5 per plate with mu 0.2; E40 rear stop",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), outplate_v2_glb_rear_stop_e40",
+   "scaling": {
+    "mode": "linear",
+    "channel": "midarm_N",
+    "ref_load_N": 644.2070953841372,
+    "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+    "ratio_check": {
+     "other_channel": "slot_front_N",
+     "ref_ratio": 0.7424547784597019,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "pivot reaction scales with the midarm force C; ratio_check watches N1/C"
+   },
+   "not_converged": [
+    {
+     "where": "outplate_v2_glb_rear_stop_e40 peak, rear slot flank (slot pin N1 patch, bound share 0.5), faceted 12-04 GLB: two-density change 6.98 % from the GLB facets, not a CAD corner",
+     "at_B": [
+      -185.054,
+      11.534,
+      8.994
+     ],
+     "radius_mm": 1.47,
+     "values_MPa": [
+      {
+       "vm": 141.66335923796242,
+       "at": [
+        -184.9855359894675,
+        11.389004472088134,
+        9.010809854407595
+       ],
+       "nodes": 50810
+      },
+      {
+       "vm": 136.42841154441234,
+       "at": [
+        -184.94180092107996,
+        11.553691424143354,
+        9.018396833894428
+       ],
+       "nodes": 50796
+      },
+      {
+       "vm": 146.67014839003798,
+       "at": [
+        -185.05443406503423,
+        11.533998635392663,
+        8.993679769830749
+       ],
+       "nodes": 55143
+      }
+     ],
+     "note": "masked on the twin-part field only because the faceted GLB flank does not converge; the STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii) converges here (+0.13 %) at 137.86 MPa, u 0.50, SF 2.00: that is the governing finite peak of OutPlateV2"
+    }
+   ],
+   "mirror_parts": [
+    "MirrorSliderBody_OutPlateV2#1"
+   ],
+   "field_note": "field from the twin-part solve (same loads/supports); reference numbers from the STEP solve outplate_v2_rear_stop_e40 (33468b247a7614d1, real radii, 137.9 MPa converged)",
+   "peak_to_nearest_vertex": "fe_node",
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin vertices: a 2 x 14.5k-triangle display mesh pushed the FE-TEX self-test FE-on/off sample-step ratio from 1.116 (main) to 1.112-1.155 against its 1.15 limit (FE-COCK decision 12)",
+   "governing_peak_note": "OutPlateV2 governing finite peak 137.86 MPa on the rear slot flank, u 0.50, SF 2.00 (STEP solve 33468b247a7614d1, converged +0.13 %, slot-pin bound share 0.5)",
+   "peak_note": "pivot-bore peak 119.1 MPa (the field's highest value outside the masked rear slot flank, not the part's governing peak) sits 0.13 mm inside the pivot-bore wall below the y 12.5 face; the stress is a through-thickness plateau (116.8 at that face vertex, 117.5 on the far face): the FE peak is carried onto its nearest face vertex (+2.0 %, conservative)"
+  },
+  {
+   "part": "PlateArm#1",
+   "fe_key": "f23f79a14a8851f9",
+   "body": 0,
+   "load_case": "latched_rear_stop_E40_cock",
+   "case_group": "latched",
+   "load": "midarm pull C/2 322.1 N on the crank bore, hand 30.7 N per plate; E40 rear stop",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), platearm_rear_stop_e40",
+   "scaling": {
+    "mode": "linear",
+    "channel": "midarm_N",
+    "ref_load_N": 644.2070953841372,
+    "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+    "ratio_check": {
+     "other_channel": "hand_N",
+     "ref_ratio": 0.09534978039222612,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "midarm pull governs; ratio watches hand/C"
+   },
+   "not_converged": [],
+   "allow_cad_mismatch": true,
+   "cad_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+  },
+  {
+   "part": "PlateArm_ M#1",
+   "fe_key": "b5d27170fc9dd727",
+   "body": 0,
+   "load_case": "latched_hand_peak_E40_cock",
+   "case_group": "latched",
+   "load": "midarm pull C/2 217.6 N, hand 52.7 N per plate; E40 hand peak",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), platearm_m_hand_peak_e40",
+   "scaling": {
+    "mode": "linear",
+    "channel": "hand_N",
+    "ref_load_N": 105.41948365874404,
+    "ref_source": "carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK)",
+    "ratio_check": {
+     "other_channel": "midarm_N",
+     "ref_ratio": 4.128448155476077,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "hand-force bending; ratio watches C/hand"
+   },
+   "not_converged": [],
+   "allow_cad_mismatch": true,
+   "cad_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+  },
+  {
+   "part": "PlateMidarmV2#1",
+   "fe_key": "03618310bd9d947f",
+   "body": 0,
+   "load_case": "latched_rear_stop_E40_cock",
+   "case_group": "latched",
+   "load": "midarm link tension C/2 322.1 N per plate along the pin line; E40 rear stop",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows_hand.json)",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), midarm_v2_rear_stop_e40",
+   "scaling": {
+    "mode": "linear",
+    "channel": "midarm_N",
+    "ref_load_N": 644.2070953841372,
+    "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "two-force link: scales with C"
+   },
+   "not_converged": [
+    {
+     "where": "midarm_v2_rear_stop_e40 peak (sharp CAD corner: two-density change 10.04 %)",
+     "at_B": [
+      -33.715,
+      2.5,
+      -0.792
+     ],
+     "radius_mm": 1.48,
+     "values_MPa": [
+      {
+       "vm": 131.4083569780975,
+       "at": [
+        -33.625159686449166,
+        2.4999999999999987,
+        -0.7087952150998065
+       ],
+       "nodes": 153944
+      },
+      {
+       "vm": 133.2823073013354,
+       "at": [
+        -33.63385752929216,
+        2.4999999999999987,
+        -0.7169741484821797
+       ],
+       "nodes": 153764
+      },
+      {
+       "vm": 148.1647294541815,
+       "at": [
+        -33.71541208443426,
+        2.499999999999999,
+        -0.7923337501648484
+       ],
+       "nodes": 160641
+      }
+     ],
+     "note": "singular sharp corner, value grows with refinement: not a finite stress"
+    }
+   ],
+   "allow_cad_mismatch": true,
+   "cad_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+  },
+  {
+   "part": "PlateMidarmV2_M#1",
+   "fe_key": "884a8861b68ab001",
+   "body": 0,
+   "load_case": "latched_rear_stop_E40_cock",
+   "case_group": "latched",
+   "load": "midarm link tension C/2 322.1 N per plate along the pin line; E40 rear stop",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (rows_hand.json)",
+   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), midarm_v2_m_rear_stop_e40",
+   "scaling": {
+    "mode": "linear",
+    "channel": "midarm_N",
+    "ref_load_N": 644.2070953841372,
+    "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "two-force link: scales with C"
+   },
+   "not_converged": [
+    {
+     "where": "midarm_v2_m_rear_stop_e40 peak (sharp CAD corner: two-density change 7.94 %)",
+     "at_B": [
+      -33.502,
+      -2.5,
+      -0.803
+     ],
+     "radius_mm": 1.64,
+     "values_MPa": [
+      {
+       "vm": 130.78826545391829,
+       "at": [
+        -33.625159686441606,
+        -2.500000000000001,
+        -0.7087952150943932
+       ],
+       "nodes": 151847
+      },
+      {
+       "vm": 134.35208751676433,
+       "at": [
+        -33.63385752928457,
+        -2.500000000000001,
+        -0.716974148476754
+       ],
+       "nodes": 152163
+      },
+      {
+       "vm": 145.94242328435553,
+       "at": [
+        -33.50247205864848,
+        -2.4999999999999902,
+        -0.802537878087986
+       ],
+       "nodes": 158605
+      }
+     ],
+     "note": "singular sharp corner, value grows with refinement: not a finite stress"
+    }
+   ],
+   "allow_cad_mismatch": true,
+   "cad_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+  }
+ ]
+}

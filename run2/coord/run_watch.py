@@ -92,8 +92,9 @@ def main() -> None:
                     if s != p:
                         if s == "needs_human":
                             say(f"NEEDS_HUMAN {k}: {(v.get('summary') or '')[:200]}")
-                        elif s == "rework" and p in ("doing", "auditing", "merge_queue", "needs_audit"):
-                            say(f"REWORK {k}")
+                        elif (s == "rework" and p in ("doing", "auditing", "merge_queue", "needs_audit")) or \
+                                (s == "doing" and p in ("auditing", "merge_queue", "merge_retry", "needs_audit")):
+                            say(f"REWORK {k}")      # the second form: sent back and re-dispatched within one poll
                         elif s == "merge_retry":
                             say(f"MERGE_RETRY {k}")
                         elif s == "done":

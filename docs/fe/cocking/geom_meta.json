@@ -1,0 +1,331 @@
+{
+ "assigned_materials_cad": {
+  "PlateArm": {
+   "material": "6061-T6 (SS)",
+   "database": "SOLIDWORKS Materials",
+   "file": "PlateArm.SLDPRT",
+   "configuration": "Default"
+  },
+  "PlateMidarmV2": {
+   "material": "7075-T6 (SN)",
+   "database": "SOLIDWORKS Materials",
+   "file": "PlateMidarmV2.SLDPRT",
+   "configuration": "Default"
+  },
+  "PlateMidarmV2_M": {
+   "material": "7075-T6 (SN)",
+   "database": "SOLIDWORKS Materials",
+   "file": "PlateMidarmV2_M.SLDPRT",
+   "configuration": "Default"
+  },
+  "PlateSliderV3": {
+   "material": "6061-T6 (SS)",
+   "database": "SOLIDWORKS Materials",
+   "file": "PlateSliderV3.SLDPRT",
+   "configuration": "Default"
+  }
+ },
+ "outplate_v2": {
+  "step_frame_b": "docs/fe/inputs/SliderBody_OutPlateV2_frameB.step",
+  "affine_3x4": [
+   [
+    0.0,
+    1.0,
+    0.0,
+    -235.886735
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0,
+    12.5
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0,
+    -0.001196
+   ]
+  ],
+  "step_bbox": [
+   -265.6737,
+   10.5,
+   -18.1181,
+   14.0003,
+   12.5,
+   22.9988
+  ],
+  "glb_bbox": [
+   [
+    -265.6737,
+    10.5,
+    -10.6463
+   ],
+   [
+    14.0003,
+    12.5,
+    23.0
+   ]
+  ],
+  "step_vol_mm3": 7851.098,
+  "glb_vol_mm3": 7900.706,
+  "surface_dist_med_mm": 5.8361,
+  "surface_dist_p95_mm": 65.2854,
+  "mirror_hausdorff_mm": 0.0,
+  "holes_B": []
+ },
+ "step_1205": {
+  "midarm_L": {
+   "step": "docs/fe/inputs/PlateMidarmV2.step",
+   "bbox": [
+    -147.6634,
+    -0.0007,
+    -34.9889,
+    -14.4271,
+    6.5815,
+    11.2324
+   ],
+   "vol_mm3": 8123.051,
+   "bores": [],
+   "glb_vol_mm3": 9163.435,
+   "glb_closed": false,
+   "dist_to_glb_med_mm": 1.9018,
+   "dist_to_glb_p95_mm": 9.326,
+   "dist_to_glb_max_mm": 17.1971
+  },
+  "midarm_R": {
+   "step": "docs/fe/inputs/PlateMidarmV2_M.step",
+   "bbox": [
+    -147.6633,
+    -6.5814,
+    -34.9889,
+    -14.4272,
+    0.0007,
+    11.2323
+   ],
+   "vol_mm3": 7928.604,
+   "bores": [],
+   "glb_vol_mm3": 8968.935,
+   "glb_closed": false,
+   "dist_to_glb_med_mm": 1.7274,
+   "dist_to_glb_p95_mm": 9.2663,
+   "dist_to_glb_max_mm": 17.1971
+  },
+  "slider_carw_L": {
+   "step": "docs/fe/inputs/PlateSliderV3_CARW.step",
+   "bbox": [
+    -23.8778,
+    3.3347,
+    -8.113,
+    10.3213,
+    10.0003,
+    24.3504
+   ],
+   "vol_mm3": 959.955,
+   "bores": []
+  },
+  "slider_carw_R": {
+   "step": "docs/fe/inputs/PlateSliderV3_M_CARW.step",
+   "bbox": [
+    -23.8778,
+    -10.0003,
+    -8.113,
+    10.3213,
+    -3.3347,
+    24.3504
+   ],
+   "vol_mm3": 913.003,
+   "bores": []
+  },
+  "spacer_carw": {
+   "step": "docs/fe/inputs/SliderSpacer_CARW.step",
+   "bbox": [
+    1.1082,
+    -3.9,
+    10.9853,
+    6.7842,
+    3.9,
+    18.7273
+   ],
+   "vol_mm3": 177.654,
+   "bores": []
+  }
+ },
+ "carriage": {
+  "R_c2b": [
+   [
+    0.57116,
+    0.820839
+   ],
+   [
+    -0.820839,
+    0.57116
+   ]
+  ],
+  "t_c2b": [
+   -19.1549,
+   6.0017
+  ],
+  "fit_residual_mm": 0.02465,
+  "holes_L_B": [
+   [
+    -19.1327,
+    6.0129,
+    2.49
+   ],
+   [
+    1.2962,
+    -4.1386,
+    1.494
+   ],
+   [
+    -7.0909,
+    7.9059,
+    1.4942
+   ],
+   [
+    3.4133,
+    14.8548,
+    1.2452
+   ]
+  ],
+  "holes_R_B": [
+   [
+    -19.1327,
+    6.0129,
+    2.49
+   ],
+   [
+    3.3522,
+    14.8774,
+    2.0433
+   ],
+   [
+    1.2931,
+    -4.1399,
+    1.4942
+   ],
+   [
+    -7.0937,
+    7.9039,
+    1.494
+   ]
+  ],
+  "spacer_hole_B": [
+   [
+    3.3695,
+    14.8661,
+    1.494
+   ]
+  ],
+  "spacer_bounds_B": [
+   [
+    1.0871,
+    -8.1,
+    11.2429
+   ],
+   [
+    6.7529,
+    8.1,
+    18.9849
+   ]
+  ],
+  "spacer_xz_extents": [
+   1.0871,
+   11.2429,
+   6.7529,
+   18.9849
+  ]
+ },
+ "platearm": {
+  "PlateArm#1": {
+   "bbox_B": [
+    [
+     -234.8829,
+     4.5,
+     -14.5493
+    ],
+    [
+     -3.042,
+     16.9,
+     10.9809
+    ]
+   ],
+   "vol_mm3": 15451.901,
+   "holes_at_y11": [
+    [
+     -144.1233,
+     -4.5756,
+     1.494
+    ],
+    [
+     -8.7114,
+     -6.794,
+     1.2457
+    ],
+    [
+     -14.8848,
+     -6.8163,
+     1.2456
+    ]
+   ]
+  },
+  "PlateArm_ M#1": {
+   "bbox_B": [
+    [
+     -234.8829,
+     -16.9,
+     -14.5493
+    ],
+    [
+     -3.042,
+     -4.5,
+     10.9809
+    ]
+   ],
+   "vol_mm3": 15233.063,
+   "holes_at_y11": [
+    [
+     -8.7486,
+     -6.7241,
+     1.5484
+    ],
+    [
+     -14.8559,
+     -6.8326,
+     1.5484
+    ],
+    [
+     -144.1503,
+     -4.5347,
+     1.4945
+    ]
+   ]
+  },
+  "PlateArm_boss_y15_holes": [
+   [
+    -229.8875,
+    5.9734,
+    1.5193
+   ]
+  ],
+  "PlateArm_grip_y5p5_bounds": [
+   -27.6004,
+   -10.746,
+   -3.042,
+   -1.7431
+  ],
+  "PlateArm_grip_y5p5_holes": [
+   [
+    -8.6864,
+    -6.7645,
+    1.2485
+   ],
+   [
+    -14.8844,
+    -6.8096,
+    1.2481
+   ]
+  ]
+ }
+}

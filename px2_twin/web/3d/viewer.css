@@ -162,6 +162,7 @@ body:not(.build-mode) #shot-bar, body:not(.build-mode) #hud { display: none; }
 .ev-mark.ev-exit, .ev-mark.ev-stop_peak { border-left-color: #ff9f6b; } .ev-mark.ev-exit span, .ev-mark.ev-stop_peak span { color: #ff9f6b; }
 /* TWIN-10: effort colours (legend, part tags, panel) and force families */
 #effort-legend { font-size: 11px; }
+.fe-ctrl-box { margin: 4px 0; } .fe-ctrl-box > summary { cursor: pointer; font-size: 11px; }
 .ef-modes label { margin-right: 8px; cursor: pointer; }
 .ef-bar { height: 12px; border-radius: 2px; margin: 4px 0 0; border: 1px solid var(--line); }
 .ef-ticks { position: relative; height: 14px; font-size: 10px; }
@@ -297,3 +298,10 @@ body[data-look="engineering"] #hud a { color: #0b62c4; }
   #tl-chips { flex-wrap: nowrap; overflow-x: auto; }
   #tl-chips button { flex: 0 0 auto; }
 }
+
+/* ---------------------------------------------------------------- VIEW-BLACK: accuracy mark (fe_accuracy.js)
+   A field the manifest marks approximate: a small muted "≈" after the part's name and the FE legend's title.
+   The note is its title (hover) and, tapped, shows inline after it; nothing is drawn over the 3D view. */
+.acc-mark { color: var(--mut, var(--muted, #5a636e)); font-weight: 400; margin-left: 4px; cursor: help; font-size: .95em; }
+.acc-mark:focus { outline: 1px dotted currentColor; outline-offset: 1px; }
+.acc-mark.open::after { content: " " attr(data-note); font-size: 12px; white-space: normal; }
