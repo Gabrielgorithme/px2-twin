@@ -1,12 +1,44 @@
 // FE-TEX: per-vertex 3D FE stress colour mode (reads pre-baked CalculiX fields from /api/fe_fields and applies
 // backend-supplied linear scaling factors from POST /api/fe_fields/scale).
 // Rule: the page computes no stress and no allowable; it only multiplies stored u by backend-supplied scale
-// and maps u through EFFORT_STOPS / OVER_LIMIT (effort.js).
+// and maps u through FE_STOPS / FE_OVER_LIMIT (below).
 import * as THREE from "three";
-import { EFFORT_STOPS, OVER_LIMIT, effortBands, effortColour, fmtU, setEffortBands } from "./effort.js";
+import { effortBands, fmtU } from "./effort.js";
 import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
 
 export const NOT_CONVERGED_COLOUR = "#ff00ff"; // distinct mark for singular/not_converged vertices (never a value colour)
+
+// FE stress colour scale (Gabriel 12-09): the classic Abaqus 12-band rainbow, blue -> light blue -> cyan -> green ->
+// yellow -> orange -> red, no purple. Its own table: the effort colours (effort.js, viridis) are not touched.
+// Continuous: linear in sRGB between the 12 stops, placed at u = k / 11. Banded (when the page bands the effort
+// scale): 12 bands of u, each 1/12 wide, band k shows stop k exactly. Above 1.0: dark red, set apart from the top
+// band's red (was the effort scale's #e8112d). The shader table (makeLut), the outline luminance, the legend, the
+// contour swatches and the self-check (ws_v/a/fe_check.js) all read this one table, so the legend is the picture.
+export const FE_STOPS = ["#0000FF", "#005DFF", "#00B9FF", "#00FFE8", "#00FF8B", "#00FF2E",
+  "#2EFF00", "#8BFF00", "#E8FF00", "#FFB900", "#FF5D00", "#FF0000"].map((c, k, a) => [k / (a.length - 1), c]);
+export const FE_OVER_LIMIT = "#8B0000"; // u > 1.0: stress above the allowable
+export const FE_BANDS = 12;
+export const feBands = () => (effortBands() ? FE_BANDS : 0); // banded with the effort scale's switch, 12 bands
+// u (0..1) -> where it is read on the stops: banded, band k -> stop k (u = k / (bands - 1)).
+export const feBandX = (x, bands) => (bands ? Math.min(bands - 1, Math.floor(x * bands)) / Math.max(1, bands - 1) : x);
+const hexRgb255 = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+const STOPS_255 = FE_STOPS.map(([u, h]) => [u, ...hexRgb255(h)]);
+// The one FE colour function: "#rrggbb" for u (bands 0 = continuous). Not a number -> null.
+export function feColour(u, bands = 0) {
+  if (typeof u !== "number" || !Number.isFinite(u)) return null;
+  if (u > 1.0) return FE_OVER_LIMIT;
+  const x = feBandX(Math.max(0, u), bands);
+  let c = STOPS_255[STOPS_255.length - 1].slice(1);
+  for (let k = 1; k < STOPS_255.length; k++) {
+    const s1 = STOPS_255[k];
+    if (x <= s1[0]) {
+      const s0 = STOPS_255[k - 1], t = (x - s0[0]) / (s1[0] - s0[0]);
+      c = [1, 2, 3].map((j) => s0[j] + (s1[j] - s0[j]) * t);
+      break;
+    }
+  }
+  return `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+}
 export const FE_KMAX = 8;
 
 export const FE_VERT_PARS = `
@@ -51,7 +83,7 @@ varying vec2 vFeMark;
 vec3 feColour(float u) {
   if (u > 1.0) return uFeOver;
   float x = max(u, 0.0);
-  if (uFeBands > 0.5) x = (min(uFeBands - 1.0, floor(x * uFeBands)) + 0.5) / uFeBands;
+  if (uFeBands > 0.5) x = min(uFeBands - 1.0, floor(x * uFeBands)) / max(uFeBands - 1.0, 1.0);
   return texture2D(uFeLut, vec2((x * 1000.0 + 0.5) / 1001.0, 0.5)).rgb;
 }`;
 export const FE_FRAG_MAIN = `
@@ -64,17 +96,15 @@ let _lut = null;
 // Shared colour table (one for the whole page, made on first use).
 export function makeLut() {
   if (_lut) return _lut;
-  const N = 1001, d = new Uint8Array(N * 4), keep = effortBands();
-  setEffortBands(0);
-  for (let i = 0; i < N; i++) { const h = effortColour(i / 1000); for (let c = 0; c < 3; c++) d[4 * i + c] = parseInt(h.slice(1 + 2 * c, 3 + 2 * c), 16); d[4 * i + 3] = 255; }
-  setEffortBands(keep);
+  const N = 1001, d = new Uint8Array(N * 4);
+  for (let i = 0; i < N; i++) { const h = feColour(i / 1000); for (let c = 0; c < 3; c++) d[4 * i + c] = parseInt(h.slice(1 + 2 * c, 3 + 2 * c), 16); d[4 * i + 3] = 255; }
   const t = new THREE.DataTexture(d, N, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
   t.colorSpace = THREE.SRGBColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
   t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true;
   return (_lut = t);
 }
 
-export const feUniforms = () => ({ uFeScale: { value: 1 }, uFeLut: { value: makeLut() }, uFeBands: { value: 0 }, uFeOver: { value: new THREE.Color(OVER_LIMIT) }, uFeNc: { value: new THREE.Color(NOT_CONVERGED_COLOUR) },
+export const feUniforms = () => ({ uFeScale: { value: 1 }, uFeLut: { value: makeLut() }, uFeBands: { value: 0 }, uFeOver: { value: new THREE.Color(FE_OVER_LIMIT) }, uFeNc: { value: new THREE.Color(NOT_CONVERGED_COLOUR) },
   uFeHeldDim: { value: 0 }, uFeBasis: { value: null }, uFeK: { value: 0 }, uFeTexW: { value: 1 }, uFeW: { value: new Float32Array(FE_KMAX) }, uFeInvAllow: { value: 0 } });
 
 export function patchFe(m, mode) {
@@ -104,15 +134,12 @@ let _lumNc = 0;
 function ensureLum() {
   if (_lum) return _lum;
   _lum = new Float32Array(1002);
-  const keep = effortBands();
-  setEffortBands(0);
   const c = new THREE.Color();
   for (let i = 0; i < 1001; i++) {
-    c.set(effortColour(i / 1000));
+    c.set(feColour(i / 1000));
     _lum[i] = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
   }
-  setEffortBands(keep);
-  c.set(OVER_LIMIT);
+  c.set(FE_OVER_LIMIT);
   _lum[1001] = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
   c.set(NOT_CONVERGED_COLOUR);
   _lumNc = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
@@ -145,18 +172,16 @@ export function lumFromHist(h, scale, bands = 0) {
       s += cnt * lum[1001];
     } else {
       x = Math.max(0, x);
-      if (bands > 0.5) x = (Math.min(bands - 1, Math.floor(x * bands)) + 0.5) / bands;
+      x = feBandX(x, bands > 0.5 ? bands : 0);
       s += cnt * lum[Math.round(x * 1000)];
     }
   }
   return s / h.n;
 }
 
-const hexRgb255 = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
 const _tmpCol = new THREE.Color();
 const SRGB_TO_LIN = Float32Array.from({ length: 256 }, (_, i) => _tmpCol.setRGB(i / 255, 0, 0, THREE.SRGBColorSpace).r);
-const STOPS_255 = EFFORT_STOPS.map(([u, h]) => [u, ...hexRgb255(h)]);
-const OVER_LIN = hexRgb255(OVER_LIMIT).map((v) => SRGB_TO_LIN[v]);
+const OVER_LIN = hexRgb255(FE_OVER_LIMIT).map((v) => SRGB_TO_LIN[v]);
 
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -195,8 +220,8 @@ export function restorePick(mesh) {
   delete mesh.raycast;
 }
 
-// Fast sRGB-interpolated EFFORT_STOPS lookup -> Three.js linear RGB written to out[idx..idx+2].
-// Matches new THREE.Color(effortColour(u)) to < 1e-6 while running in < 0.2 ms per mesh.
+// Fast sRGB-interpolated FE_STOPS lookup -> Three.js linear RGB written to out[idx..idx+2].
+// Matches new THREE.Color(feColour(u, bands)) to < 1e-6 while running in < 0.2 ms per mesh.
 export function uToLinearRGB(u, out, idx, bands = 0) {
   if (!(typeof u === "number" && Number.isFinite(u))) {
     out[idx] = 0.5; out[idx + 1] = 0.5; out[idx + 2] = 0.5;
@@ -206,8 +231,7 @@ export function uToLinearRGB(u, out, idx, bands = 0) {
     out[idx] = OVER_LIN[0]; out[idx + 1] = OVER_LIN[1]; out[idx + 2] = OVER_LIN[2];
     return;
   }
-  let x = u < 0 ? 0 : u;
-  if (bands) x = (Math.min(bands - 1, Math.floor(x * bands)) + 0.5) / bands;
+  const x = feBandX(u < 0 ? 0 : u, bands);
   let r = STOPS_255[STOPS_255.length - 1][1];
   let g = STOPS_255[STOPS_255.length - 1][2];
   let b = STOPS_255[STOPS_255.length - 1][3];
@@ -678,7 +702,7 @@ export class FEStressView {
       this._fePartsSrc = parts;
     }
     const level = this.detailLevel();
-    const bands = effortBands();
+    const bands = feBands();
     for (const p of this.feParts) {
       if (!this.twinGeoms.has(p.node)) this.twinGeoms.set(p.node, p.mesh.geometry);
       if (!p.mesh.material?.userData?.feStress) this.savedMats.set(p.node, p.mesh.material);
@@ -848,11 +872,12 @@ export class FEStressView {
       `</div>`;
   }
 
-  // Contour widget for #ws-contour on the workstation page (matches the 10-band effort scale).
+  // Contour widget for #ws-contour on the workstation page (the FE scale's 12 bands, FE_STOPS).
   contourHtml(sampleIdx, payload) {
-    const bands = effortBands() || 10;
-    const bandSwatches = Array.from({ length: bands }, (_, k) => `<i style="background:${effortColour((k + 0.5) / bands)}"></i>`).join("");
-    const ticks = Array.from({ length: bands + 1 }, (_, k) => `<span>${(k / bands).toFixed(1)}</span>`).join("");
+    const bands = feBands() || FE_BANDS;
+    const bandSwatches = Array.from({ length: bands }, (_, k) => `<i style="background:${feColour((k + 0.5) / bands, bands)}"></i>`).join("");
+    // ticks on every third band edge (0, 0.25, 0.5, 0.75, 1.0): 13 labels do not fit beside 12 swatches
+    const ticks = [0, 0.25, 0.5, 0.75, 1].map((u) => `<span>${u.toFixed(2)}</span>`).join("");
     const entry = this.activeEntry(sampleIdx, payload);
     const sum = entry?.summary;
     const sc = entry?.scaleInfo || {};
@@ -868,7 +893,7 @@ export class FEStressView {
       : "baked reference";
     return `<div class="ct">FE stress / allowable (u) <span class="prov prov-simulated">${esc(sum?.label || "simulated")}</span></div>` +
       `<div class="cbar"><div class="cbands">${bandSwatches}</div><div class="cticks">${ticks}</div></div>` +
-      `<div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span>` +
+      `<div class="cx"><span><i class="sw" style="background:${FE_OVER_LIMIT}"></i>above 1.0</span>` +
       `<span class="fe-nc"><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i>not converged</span>` +
       `<span class="muted">others: effort colour</span></div>` +
       (sum ? `<div class="cmax fe-cmax">peak u <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b> · ${esc(sum.load_case)} · allow ${allow}<br>${loads} · <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span></div>` : `<div class="cmax">no FE field</div>`) +
@@ -877,7 +902,11 @@ export class FEStressView {
 
   // Legend section for the right drawer (#effort-legend).
   legendHtml(sampleIdx, payload) {
-    const grad = EFFORT_STOPS.map(([u, c]) => `${c} ${u * 100}%`).join(", ");
+    // the bar is the picture: smooth between the stops, or the 12 hard bands when the scale is banded
+    const nb = feBands();
+    const grad = nb
+      ? Array.from({ length: nb }, (_, k) => `${feColour((k + 0.5) / nb, nb)} ${((k * 100) / nb).toFixed(3)}% ${(((k + 1) * 100) / nb).toFixed(3)}%`).join(", ")
+      : FE_STOPS.map(([u, c]) => `${c} ${(u * 100).toFixed(3)}%`).join(", ");
     const entry = this.activeEntry(sampleIdx, payload);
     const list = (this.catalog?.fields || []).map((f) => {
       const st = this.state[f.part];
@@ -889,7 +918,7 @@ export class FEStressView {
     return `<div class="fe-leg">` +
       `<div class="ef-bar" style="background:linear-gradient(to right, ${grad})"></div>` +
       `<div class="ef-cap">FE stress / allowable (3D per-vertex)</div>` +
-      `<div class="ef-sw"><span><i class="sw" style="background:${OVER_LIMIT}"></i> above 1.0</span>` +
+      `<div class="ef-sw"><span><i class="sw" style="background:${FE_OVER_LIMIT}"></i> above 1.0</span>` +
       ` <span><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i> not converged (excluded)</span></div>` +
       `<div class="muted">Parts without an FE field keep their effort colour.</div>` +
       this._controlsHtml() +
