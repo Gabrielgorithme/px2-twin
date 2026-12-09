@@ -1,0 +1,528 @@
+{
+ "name": "SliderBody_MidPlate2",
+ "node": "SliderBody_MidPlate2#1",
+ "src": "docs\\fe\\inputs\\SliderBody_MidPlate2.step",
+ "dst": "docs\\fe\\inputs\\SliderBody_MidPlate2_frameB.step",
+ "rotation": [
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  [
+   -1.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "shift": [
+  -235.8883,
+  10.5,
+  0.0
+ ],
+ "median_mm": 0.2426,
+ "p95_mm": 0.5224,
+ "volume_step": 8111.2,
+ "volume_twin": 8153.3,
+ "volume_diff_pct": -0.517,
+ "box_twin": [
+  [
+   -320.047,
+   7.5,
+   -10.0
+  ],
+  [
+   -182.493,
+   10.5,
+   23.0
+  ]
+ ],
+ "holes": [
+  {
+   "tag": 1,
+   "axis": "y",
+   "center": [
+    -224.523,
+    9.0,
+    6.5
+   ],
+   "r_box": 2.438,
+   "length": 3.0,
+   "area": 30.631,
+   "full": false
+  },
+  {
+   "tag": 2,
+   "axis": "x",
+   "center": [
+    -200.552,
+    9.0,
+    14.44
+   ],
+   "r_box": 1.25,
+   "length": 1.0,
+   "area": 9.425,
+   "full": false
+  },
+  {
+   "tag": 3,
+   "axis": "x",
+   "center": [
+    -191.502,
+    9.0,
+    20.2
+   ],
+   "r_box": 1.25,
+   "length": 1.0,
+   "area": 9.425,
+   "full": false
+  },
+  {
+   "tag": 4,
+   "axis": "x",
+   "center": [
+    -216.502,
+    9.0,
+    13.2
+   ],
+   "r_box": 1.25,
+   "length": 1.0,
+   "area": 9.425,
+   "full": false
+  },
+  {
+   "tag": 5,
+   "axis": "x",
+   "center": [
+    -208.502,
+    9.0,
+    12.0
+   ],
+   "r_box": 1.25,
+   "length": 1.0,
+   "area": 9.425,
+   "full": false
+  },
+  {
+   "tag": 6,
+   "axis": "x",
+   "center": [
+    -210.498,
+    9.0,
+    4.5
+   ],
+   "r_box": 1.75,
+   "length": 2.0,
+   "area": 18.85,
+   "full": false
+  },
+  {
+   "tag": 7,
+   "axis": "x",
+   "center": [
+    -305.946,
+    9.0,
+    -0.163
+   ],
+   "r_box": 1.75,
+   "length": 2.0,
+   "area": 18.85,
+   "full": false
+  },
+  {
+   "tag": 8,
+   "axis": "x",
+   "center": [
+    -300.298,
+    9.0,
+    13.0
+   ],
+   "r_box": 1.75,
+   "length": 2.0,
+   "area": 18.85,
+   "full": false
+  },
+  {
+   "tag": 9,
+   "axis": "x",
+   "center": [
+    -280.298,
+    9.0,
+    13.0
+   ],
+   "r_box": 1.75,
+   "length": 2.0,
+   "area": 18.85,
+   "full": false
+  },
+  {
+   "tag": 10,
+   "axis": "x",
+   "center": [
+    -273.629,
+    9.0,
+    4.401
+   ],
+   "r_box": 1.75,
+   "length": 2.0,
+   "area": 18.85,
+   "full": false
+  },
+  {
+   "tag": 11,
+   "axis": "x",
+   "center": [
+    -196.184,
+    9.0,
+    9.59
+   ],
+   "r_box": 1.5,
+   "length": 1.5,
+   "area": 14.137,
+   "full": true
+  },
+  {
+   "tag": 12,
+   "axis": "x",
+   "center": [
+    -230.638,
+    9.0,
+    6.0
+   ],
+   "r_box": 1.5,
+   "length": 1.5,
+   "area": 14.137,
+   "full": true
+  },
+  {
+   "tag": 13,
+   "axis": "x",
+   "center": [
+    -186.738,
+    9.0,
+    16.0
+   ],
+   "r_box": 1.5,
+   "length": 1.5,
+   "area": 14.137,
+   "full": true
+  },
+  {
+   "tag": 14,
+   "axis": "x",
+   "center": [
+    -216.638,
+    9.0,
+    6.0
+   ],
+   "r_box": 1.5,
+   "length": 1.5,
+   "area": 14.137,
+   "full": true
+  },
+  {
+   "tag": 21,
+   "axis": "x",
+   "center": [
+    -215.138,
+    9.0,
+    6.0
+   ],
+   "r_box": 1.5,
+   "length": 1.5,
+   "area": 14.137,
+   "full": true
+  },
+  {
+   "tag": 22,
+   "axis": "x",
+   "center": [
+    -185.238,
+    9.0,
+    16.0
+   ],
+   "r_box": 1.5,
+   "length": 1.5,
+   "area": 14.137,
+   "full": true
+  },
+  {
+   "tag": 23,
+   "axis": "x",
+   "center": [
+    -229.138,
+    9.0,
+    6.0
+   ],
+   "r_box": 1.5,
+   "length": 1.5,
+   "area": 14.137,
+   "full": true
+  },
+  {
+   "tag": 24,
+   "axis": "x",
+   "center": [
+    -183.822,
+    9.0,
+    16.825
+   ],
+   "r_box": 2.037,
+   "length": 2.667,
+   "area": 19.469,
+   "full": false
+  },
+  {
+   "tag": 27,
+   "axis": "z",
+   "center": [
+    -187.068,
+    9.0,
+    22.815
+   ],
+   "r_box": 0.871,
+   "length": 0.371,
+   "area": 1.963,
+   "full": false
+  },
+  {
+   "tag": 28,
+   "axis": "z",
+   "center": [
+    -185.702,
+    9.0,
+    19.934
+   ],
+   "r_box": 1.023,
+   "length": 1.069,
+   "area": 4.81,
+   "full": false
+  },
+  {
+   "tag": 29,
+   "axis": "x",
+   "center": [
+    -194.684,
+    9.0,
+    9.59
+   ],
+   "r_box": 1.5,
+   "length": 1.5,
+   "area": 14.137,
+   "full": true
+  },
+  {
+   "tag": 33,
+   "axis": "y",
+   "center": [
+    -219.903,
+    9.0,
+    15.786
+   ],
+   "r_box": 3.164,
+   "length": 3.0,
+   "area": 29.912,
+   "full": false
+  },
+  {
+   "tag": 36,
+   "axis": "y",
+   "center": [
+    -249.138,
+    9.0,
+    14.75
+   ],
+   "r_box": 1.75,
+   "length": 3.0,
+   "area": 16.493,
+   "full": true
+  },
+  {
+   "tag": 37,
+   "axis": "z",
+   "center": [
+    -199.084,
+    9.0,
+    18.65
+   ],
+   "r_box": 1.552,
+   "length": 2.1,
+   "area": 12.172,
+   "full": false
+  },
+  {
+   "tag": 38,
+   "axis": "y",
+   "center": [
+    -194.96,
+    9.0,
+    21.35
+   ],
+   "r_box": 2.085,
+   "length": 3.0,
+   "area": 19.128,
+   "full": false
+  },
+  {
+   "tag": 39,
+   "axis": "x",
+   "center": [
+    -271.629,
+    9.0,
+    4.401
+   ],
+   "r_box": 1.75,
+   "length": 2.0,
+   "area": 18.85,
+   "full": false
+  },
+  {
+   "tag": 40,
+   "axis": "x",
+   "center": [
+    -278.298,
+    9.0,
+    13.0
+   ],
+   "r_box": 1.75,
+   "length": 2.0,
+   "area": 18.85,
+   "full": false
+  },
+  {
+   "tag": 41,
+   "axis": "x",
+   "center": [
+    -298.298,
+    9.0,
+    13.0
+   ],
+   "r_box": 1.75,
+   "length": 2.0,
+   "area": 18.85,
+   "full": false
+  },
+  {
+   "tag": 42,
+   "axis": "x",
+   "center": [
+    -303.946,
+    9.0,
+    -0.163
+   ],
+   "r_box": 1.75,
+   "length": 2.0,
+   "area": 18.85,
+   "full": false
+  },
+  {
+   "tag": 43,
+   "axis": "x",
+   "center": [
+    -208.498,
+    9.0,
+    4.5
+   ],
+   "r_box": 1.75,
+   "length": 2.0,
+   "area": 18.85,
+   "full": false
+  },
+  {
+   "tag": 44,
+   "axis": "x",
+   "center": [
+    -207.502,
+    9.0,
+    12.0
+   ],
+   "r_box": 1.25,
+   "length": 1.0,
+   "area": 9.425,
+   "full": false
+  },
+  {
+   "tag": 45,
+   "axis": "x",
+   "center": [
+    -215.502,
+    9.0,
+    13.2
+   ],
+   "r_box": 1.25,
+   "length": 1.0,
+   "area": 9.425,
+   "full": false
+  },
+  {
+   "tag": 46,
+   "axis": "x",
+   "center": [
+    -190.502,
+    9.0,
+    20.2
+   ],
+   "r_box": 1.25,
+   "length": 1.0,
+   "area": 9.425,
+   "full": false
+  },
+  {
+   "tag": 47,
+   "axis": "x",
+   "center": [
+    -199.552,
+    9.0,
+    14.44
+   ],
+   "r_box": 1.25,
+   "length": 1.0,
+   "area": 9.425,
+   "full": false
+  },
+  {
+   "tag": 48,
+   "axis": "y",
+   "center": [
+    -221.273,
+    9.0,
+    6.5
+   ],
+   "r_box": 2.438,
+   "length": 3.0,
+   "area": 30.631,
+   "full": false
+  },
+  {
+   "tag": 49,
+   "axis": "z",
+   "center": [
+    -225.627,
+    9.0,
+    13.486
+   ],
+   "r_box": 1.355,
+   "length": 0.973,
+   "area": 8.022,
+   "full": false
+  },
+  {
+   "tag": 50,
+   "axis": "y",
+   "center": [
+    -186.774,
+    9.0,
+    7.818
+   ],
+   "r_box": 2.638,
+   "length": 3.0,
+   "area": 25.377,
+   "full": false
+  }
+ ]
+}

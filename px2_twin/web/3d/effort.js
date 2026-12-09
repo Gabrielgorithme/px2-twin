@@ -13,29 +13,37 @@
 // as px2_twin.effort matches them); a part covered by several effort parts (a dowel in two assemblies) takes the
 // largest u of them and its panel lists all their rows. The grey groups are the answer's `effort.no_model`.
 import * as THREE from "three";
+import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, scaleColour, textOn } from "./colour_scale.js";
 
-// Colour scale: viridis (perceptually even, cool -> warm, readable in grey and for colour-blind eyes), sampled at
-// 11 stops over u 0 .. 1 and interpolated linearly in sRGB between them. Above 1.0: one distinct colour, red, which
-// the scale never reaches. The legend is drawn from the same table (selftest: legend stops = colour function).
-export const EFFORT_STOPS = [
-  [0.0, "#440154"], [0.1, "#482475"], [0.2, "#414487"], [0.3, "#355f8d"], [0.4, "#2a788e"], [0.5, "#21918c"],
-  [0.6, "#22a884"], [0.7, "#44bf70"], [0.8, "#7ad151"], [0.9, "#bddf26"], [1.0, "#fde725"],
-];
-export const OVER_LIMIT = "#e8112d"; // u > 1.0: stress above the allowable
-// TWIN-UI4-B (Gabriel 12-05): a part with no sim value takes the scale's 0.0 colour (the viridis purple), with ONE cue
-// that sets it apart from a real 0.0: a fine diagonal hatch (light stripes over the purple), in 3D (screen-space, so
-// it stays fine at any zoom), on the tree tags and in the legends. Was grey (#8a8f98 no model, #c9ccd2 no value here).
-// The words still tell the two kinds apart ("no model" / "no value here"); the colour and the hatch are the same.
-export const NO_MODEL = EFFORT_STOPS[0][1]; // no effort row for this part
-export const NO_VALUE = EFFORT_STOPS[0][1]; // a modelled part with no value at this sample (phase or load absent)
+// Colour scale (Gabriel 12-09, "Yes, same rainbow"): the same Abaqus 12-band rainbow as the FE stress scale, from the
+// one shared table in colour_scale.js (was viridis, which starts purple; no purple in the twin now). 12 stops over
+// u 0 .. 1 (u = k / 11), linear in sRGB between them; banded: 12 bands, band k shows stop k, as FE. Above 1.0: dark
+// red #8B0000, as FE, which the scale never reaches. The legend is drawn from the same table (selftest: legend stops =
+// colour function).
+export const EFFORT_STOPS = SCALE_STOPS;
+export const OVER_LIMIT = SCALE_OVER_LIMIT; // u > 1.0: stress above the allowable
+export const EFFORT_BANDS = SCALE_BANDS; // the workstation's contour bands (setEffortBands), the FE scale's 12
+// Text on a value tag / swatch: black or white per colour, at least 4.5:1 on every colour of the scale (colour_scale.js).
+export const tagText = textOn;
+// Gabriel 12-09: a part with no sim value is plain neutral grey (was the pre-TWIN-UI4-B #8a8f98; a shade darker since
+// Gabriel's second 12-09 note, so it sits apart from the light aluminium and steel of the Materials look), no hatch,
+// in 3D, on the tree tags and in the legends. A real 0.0 is the scale's first colour (blue #0000FF), so grey is never
+// read as a value. The words still tell the two kinds apart ("no model" / "no value here"); the colour is the same.
+// (TWIN-UI4-B, 12-05, had made them the 0.0 purple with a hatch; the hatch machinery below is kept, switched off.)
+export const NO_SIM_GREY = "#6f747c"; // tag text on it is white (contrast 4.7:1; #111 would be 4.0:1)
+export const NO_MODEL = NO_SIM_GREY; // no effort row for this part
+export const NO_VALUE = NO_SIM_GREY; // a modelled part with no value at this sample (phase or load absent)
+export const NO_SIM_HATCH_ON = false; // Gabriel 12-09: hatch off (true brings the TWIN-UI4-B hatch back, tune its colours)
 // TWIN-HATCH (Gabriel 12-05): the stripes were 60 % of #d9cfe6 over the purple, loud on most of the assembly. Now 20 %:
 // still visible up close, a no-value part still told from a real 0.0. The legend swatch shows the same blend.
 export const NO_SIM_HATCH_MIX = 0.2; // share of the stripe colour on a hatched part (3D); was 0.6
-export const NO_SIM_HATCH_RGB = "#776384"; // the stripe as it lands on the purple: NO_SIM_HATCH_MIX of #d9cfe6, mixed in linear RGB
+export const NO_SIM_HATCH_RGB = "#776384"; // the stripe as it landed on the old purple: NO_SIM_HATCH_MIX of #d9cfe6, mixed in linear RGB (unused while the hatch is off)
 const NO_SIM_HATCH_LIN = "0.6939, 0.6240, 0.7913"; // the stripe colour #d9cfe6 in linear RGB (the shader's colour space)
-// CSS of a hatched no-value swatch (legends, tags): the same purple, the same stripes as the 3D parts
-export const NO_SIM_CSS = `${NO_VALUE} repeating-linear-gradient(135deg, ${NO_SIM_HATCH_RGB} 0 1px, transparent 1px 6px)`;
-export const NO_SIM_LEGEND = "hatched purple = no sim value (not a 0.0)";
+// CSS of a no-value swatch (legends, tags): the same colour as the 3D parts (hatched only when NO_SIM_HATCH_ON)
+export const NO_SIM_CSS = NO_SIM_HATCH_ON
+  ? `${NO_VALUE} repeating-linear-gradient(135deg, ${NO_SIM_HATCH_RGB} 0 1px, transparent 1px 6px)`
+  : NO_VALUE;
+export const NO_SIM_LEGEND = "grey = no sim value (not a 0.0)";
 
 // The 3D cue: a screen-space 45 degree hatch, switched per material by userData.hatch.value (0 / 1). One shader for
 // every effort material (same cache key), so switching the cue never recompiles. Works on the standard (realistic)
@@ -71,32 +79,16 @@ export const SCALING_NOTE =
   "magnitude with that direction (assumed). Dry-fire values depend on the string EA (assumed, 75 to 1200 kN, AS-SIZE). " +
   "Limits are the sources' own (yield for metals, 0.77 % strain for limbs, break load for cords).";
 
-const hex2rgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
-const rgb2hex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
-
-// Banded scale (TWIN-UI workstation, contour-plot style): with n bands, u is shown at its band's middle, so a part's
-// colour is exactly one swatch of the banded legend. 0 (default) = continuous, as before.
+// Banded scale (TWIN-UI workstation, contour-plot style): with n bands (the workstation sets EFFORT_BANDS = 12), band k
+// shows stop k exactly, the FE scale's banding (colour_scale.js scaleBandX), so a part's colour is exactly one swatch
+// of the banded legend. 0 (default) = continuous, as before.
 let BANDS = 0;
 export function setEffortBands(n) { BANDS = Math.max(0, Math.round(n || 0)); }
 export function effortBands() { return BANDS; }
 
 // The one colour function. null / undefined -> null (the caller shows grey; never a colour for a missing value).
 export function effortColour(u) {
-  if (typeof u !== "number" || !Number.isFinite(u)) return null;
-  if (u > 1.0) return OVER_LIMIT;
-  let x = Math.max(0, u);
-  if (BANDS) x = (Math.min(BANDS - 1, Math.floor(x * BANDS)) + 0.5) / BANDS;
-  for (let k = 1; k < EFFORT_STOPS.length; k++) {
-    const [u1, c1] = EFFORT_STOPS[k];
-    if (x <= u1) {
-      const [u0, c0] = EFFORT_STOPS[k - 1];
-      const t = (x - u0) / (u1 - u0);
-      const a = hex2rgb(c0);
-      const b = hex2rgb(c1);
-      return rgb2hex(a.map((v, j) => v + (b[j] - v) * t));
-    }
-  }
-  return EFFORT_STOPS[EFFORT_STOPS.length - 1][1];
+  return scaleColour(u, BANDS);
 }
 
 export const fmtU = (u) => (typeof u === "number" ? u.toFixed(2) : "—");
@@ -237,9 +229,10 @@ export class EffortView {
 
   _writeMat(m, st) {
     m.color.set(st.colour);
-    m.userData.hatch.value = st.kind === "value" ? 0 : 1; // TWIN-UI4-B: the no-value cue
+    const hatched = NO_SIM_HATCH_ON && st.kind !== "value"; // TWIN-UI4-B no-value cue, off since 12-09
+    m.userData.hatch.value = hatched ? 1 : 0;
     m.userData.hatchPx.value = HATCH_PX;
-    m.userData.hatched = st.kind !== "value";
+    m.userData.hatched = hatched;
     m.userData.colour = st.colour;
   }
 
@@ -282,10 +275,13 @@ export class EffortView {
     return changed;
   }
 
-  // Legend: colour bar from EFFORT_STOPS, ticks 0 / 0.5 / 1.0, the over-limit and grey swatches, the mode switch and
-  // the effort parts now, largest first (the displayed utilisations the self-test compares with the payload).
+  // Legend: colour bar from EFFORT_STOPS (the hard bands when the scale is banded, as the FE legend), ticks 0 / 0.5 /
+  // 1.0, the over-limit and grey swatches, the mode switch and the effort parts now, largest first (the displayed
+  // utilisations the self-test compares with the payload).
   legendHtml(i) {
-    const grad = EFFORT_STOPS.map(([u, c]) => `${c} ${u * 100}%`).join(", ");
+    const grad = BANDS
+      ? Array.from({ length: BANDS }, (_, k) => `${effortColour((k + 0.5) / BANDS)} ${((k * 100) / BANDS).toFixed(3)}% ${(((k + 1) * 100) / BANDS).toFixed(3)}%`).join(", ")
+      : EFFORT_STOPS.map(([u, c]) => `${c} ${(u * 100).toFixed(3)}%`).join(", ");
     const ticks = LEGEND_TICKS.map((u) => `<span class="ef-tick" data-u="${u}" data-colour="${effortColour(u)}" style="left:${u * 100}%">${u.toFixed(1)}</span>`).join("");
     const modes = Object.entries(MODES).map(([k, t]) => `<label><input type="radio" name="ef-mode" value="${k}" ${this.mode === k ? "checked" : ""}> ${t}</label>`).join(" ");
     const parts = this.E ? this.E.parts.map((part) => ({ part, e: this.partEntry(part, i) })) : [];
@@ -299,7 +295,7 @@ export class EffortView {
     }).join("");
     const gov = this.E?.governing;
     return `<div class="ef-modes">${modes}</div>` +
-      `<div class="ef-bar" style="background:linear-gradient(to right, ${grad})" title="viridis, linear between 11 stops"></div>` +
+      `<div class="ef-bar" style="background:linear-gradient(to right, ${grad})" title="${BANDS ? `${BANDS} bands` : `linear between ${EFFORT_STOPS.length} stops`} (the FE stress scale's rainbow)"></div>` +
       `<div class="ef-ticks">${ticks}</div>` +
       `<div class="ef-cap">stress / allowable</div>` +
       `<div class="ef-sw"><span><i class="sw" data-colour="${OVER_LIMIT}" style="background:${OVER_LIMIT}"></i> above 1.0 (over the allowable)</span>` +
@@ -349,7 +345,7 @@ export class EffortView {
     }
     const st = this.nodeState(node, i);
     const head = st.kind === "value"
-      ? `<span class="ef-tag" style="background:${st.colour}" data-u="${st.u}">u ${fmtU(st.u)}</span> governing <b>${esc(st.part)}</b> · ${esc(st.row)}${st.over ? ' <span class="badge fail">over the allowable</span>' : ""}`
+      ? `<span class="ef-tag" style="background:${st.colour};color:${tagText(st.colour)}" data-u="${st.u}">u ${fmtU(st.u)}</span> governing <b>${esc(st.part)}</b> · ${esc(st.row)}${st.over ? ' <span class="badge fail">over the allowable</span>' : ""}`
       : `<span class="ef-tag nv">no value here</span> ${esc(st.why)}`;
     return `<div class="ef-panel" data-state="${st.kind}"><div class="ef-head">${head} <span class="muted">(${MODES[this.mode]})</span></div>` +
       this.partsTable(m.parts, i, false) + (m.refParts.length ? this.partsTable(m.refParts, i, true) : "") +

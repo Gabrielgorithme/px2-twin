@@ -1,0 +1,846 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "EccentricBush#2",
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 288,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "b01461baef5c28eb09957fd8090c3e3fd7fdd5909bd6ce6043e61e9f8a157c2e",
+ "load_case": "trigger_overtravel_45N_bush",
+ "case_group": "shot_peak",
+ "load_applied": "safety-stop bolt on the bore at the 45 N trigger-pull cap: 200 N on the bolt, 100 N per bush (TRIG-HW s2), cosine bearing along z; outer surface held in the OutPlateV2 hole",
+ "allowable_MPa": 503.0,
+ "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "trigger_overtravel_45N_bush.vm.f16",
+  "u": "trigger_overtravel_45N_bush.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": false,
+ "scaling_note": "the bolt load has no twin channel (trigger pull force): baked at the 45 N pull cap; the 150 N yank is 3.335 x (handoff)",
+ "scaling": {
+  "mode": "none",
+  "note": "the bolt load has no twin channel (trigger pull force): baked at the 45 N pull cap; the 150 N yank is 3.335 x (handoff)"
+ },
+ "not_converged": [
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -221.673,
+    -11.7,
+    5.109
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    91,
+    219,
+    225,
+    226,
+    227,
+    236,
+    237,
+    255,
+    256,
+    257
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -220.846,
+    -11.7,
+    5.05
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    64,
+    65,
+    66,
+    225,
+    235,
+    236,
+    242,
+    243,
+    244,
+    255
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -220.018,
+    -11.7,
+    4.991
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    60,
+    64,
+    65,
+    66,
+    97,
+    234,
+    235,
+    242,
+    243,
+    244
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -221.673,
+    -12.1,
+    5.109
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    91,
+    92,
+    219,
+    220,
+    225,
+    226,
+    236,
+    237,
+    255,
+    256
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -221.673,
+    -12.5,
+    5.109
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    91,
+    92,
+    219,
+    220,
+    225,
+    236,
+    237,
+    255
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -220.018,
+    -12.1,
+    4.991
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    60,
+    61,
+    64,
+    65,
+    97,
+    98,
+    234,
+    235,
+    242,
+    243
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -220.018,
+    -12.5,
+    4.991
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    60,
+    61,
+    64,
+    65,
+    97,
+    98,
+    234,
+    235,
+    242,
+    243
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -221.488,
+    -11.7,
+    7.703
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    89,
+    215,
+    216,
+    217,
+    218,
+    269,
+    270,
+    275,
+    278,
+    279
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -220.661,
+    -11.7,
+    7.644
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    56,
+    57,
+    58,
+    217,
+    267,
+    270,
+    272,
+    273,
+    274,
+    275
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -219.833,
+    -11.7,
+    7.585
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    56,
+    57,
+    58,
+    59,
+    90,
+    267,
+    268,
+    272,
+    273,
+    274
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -221.488,
+    -12.1,
+    7.703
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    89,
+    96,
+    216,
+    217,
+    218,
+    224,
+    269,
+    270,
+    275,
+    279
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -221.488,
+    -12.5,
+    7.703
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    89,
+    96,
+    217,
+    218,
+    224,
+    269,
+    270,
+    275
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -219.833,
+    -12.1,
+    7.585
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    57,
+    58,
+    59,
+    63,
+    90,
+    100,
+    267,
+    268,
+    273,
+    274
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -219.833,
+    -12.5,
+    7.585
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    57,
+    58,
+    59,
+    63,
+    90,
+    100,
+    267,
+    268,
+    273,
+    274
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -224.705,
+    -11.7,
+    5.326
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    0,
+    1,
+    29,
+    30,
+    83,
+    240,
+    241,
+    250,
+    253,
+    254
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -225.028,
+    -11.7,
+    4.848
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    0,
+    30,
+    107,
+    108,
+    109,
+    231,
+    241,
+    246,
+    247,
+    248,
+    250,
+    254
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -225.351,
+    -11.7,
+    4.369
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    103,
+    107,
+    108,
+    109,
+    138,
+    230,
+    231,
+    246,
+    247,
+    248
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -224.705,
+    -12.1,
+    5.326
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    0,
+    1,
+    7,
+    30,
+    83,
+    88,
+    240,
+    241,
+    250,
+    254
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -224.705,
+    -12.5,
+    5.326
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    0,
+    1,
+    7,
+    83,
+    88,
+    240,
+    241,
+    250
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -225.351,
+    -12.1,
+    4.369
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    103,
+    104,
+    107,
+    108,
+    138,
+    140,
+    230,
+    231,
+    246,
+    247
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -225.351,
+    -12.5,
+    4.369
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    103,
+    104,
+    107,
+    108,
+    138,
+    140,
+    230,
+    231,
+    246,
+    247
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -224.52,
+    -11.7,
+    7.919
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    2,
+    8,
+    9,
+    10,
+    78,
+    265,
+    266,
+    280,
+    281,
+    282
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -224.916,
+    -11.7,
+    8.296
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    8,
+    9,
+    117,
+    118,
+    119,
+    261,
+    265,
+    280,
+    281,
+    285,
+    286,
+    287
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -225.313,
+    -11.7,
+    8.673
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    69,
+    116,
+    117,
+    118,
+    119,
+    120,
+    261,
+    262,
+    264,
+    284,
+    285,
+    286,
+    287
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -224.52,
+    -12.1,
+    7.919
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    2,
+    3,
+    8,
+    9,
+    78,
+    84,
+    265,
+    266,
+    280,
+    281
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -224.52,
+    -12.5,
+    7.919
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    2,
+    3,
+    8,
+    78,
+    84,
+    265,
+    266,
+    280
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -225.313,
+    -12.1,
+    8.673
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    69,
+    117,
+    118,
+    119,
+    120,
+    261,
+    262,
+    285,
+    286,
+    287
+   ]
+  },
+  {
+   "where": "EccentricBush rim notch edge (sharp CAD corner)",
+   "at_B": [
+    -225.313,
+    -12.5,
+    8.673
+   ],
+   "radius_mm": 0.9,
+   "values_MPa": [
+    8.862410558229483,
+    12.4352461780859,
+    16.8903912781972
+   ],
+   "note": "notch floor / wall edge: grows with refinement (+26 to +28 %)",
+   "vertices": [
+    69,
+    77,
+    112,
+    117,
+    118,
+    119,
+    120,
+    261,
+    262,
+    263,
+    285,
+    286,
+    287
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 6.08,
+  "fe_at_B": [
+   -222.675,
+   -11.7,
+   8.718
+  ],
+  "twin_vm_MPa": 6.08,
+  "twin_u": 0.0121,
+  "twin_at_B": [
+   -222.53,
+   -11.7,
+   8.432
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 13.34,
+  "at_B": [
+   -221.673,
+   -11.7,
+   5.109
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-KNOB (docs/fe/knob/fe_knob.py), bush_pull45",
+ "fe_case": "bush_pull45_v2",
+ "fe_key": "3ff12e6ebd6de54e",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.32,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0,
+  "element_size_at_peak_mm": 0.26,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
+  "n_matching_points": 35,
+  "n_surface_points": 288,
+  "max_rel_diff_pct": 0.0,
+  "p95_rel_diff_pct": 0.0,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.017
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 6.08,
+  "at_B": [
+   -222.53,
+   -11.7,
+   8.432
+  ],
+  "n_masked_vertices": 100
+ }
+}

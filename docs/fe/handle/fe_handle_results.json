@@ -1,0 +1,1068 @@
+{
+ "task": "FE-HANDLE",
+ "loads": {
+  "latch_517_mu030": {
+   "case": "517_mu030",
+   "F_N": 517.0,
+   "N_ns_N": 872.3,
+   "N_st_N": 327.5,
+   "mu": 0.3,
+   "nut_pin": [
+    292.879961,
+    -882.7152619999999
+   ],
+   "sear_pin": [
+    -91.49171099999998,
+    970.0922619999999
+   ],
+   "trig_pin": [
+    315.61175,
+    -87.377
+   ],
+   "nut_pin_N": 930.0348946803501,
+   "sear_pin_N": 974.3971110250604,
+   "trig_pin_N": 327.48361312753116,
+   "sum_N": [
+    517.0,
+    -4.263256414560601e-14
+   ],
+   "moment_residual_Nmm": {
+    "nut": 193.8,
+    "sear": -1304.6,
+    "trigger": 462.8
+   },
+   "note": "force balance with TRIG-FIX N_ns/N_st; moment residuals (TRIG-FIX contact points vs the frame-B vectors) are carried by nothing in this model: the nut pin magnitude is within 2.4 % of FE-TRIG's solved R_pin (953.4 N, 517 N mu 0.30)"
+  },
+  "latch_600_mu030": {
+   "case": "600_mu030",
+   "F_N": 600.0,
+   "N_ns_N": 1012.4,
+   "N_st_N": 380.3,
+   "mu": 0.3,
+   "nut_pin": [
+    339.884068,
+    -1024.488056
+   ],
+   "sear_pin": [
+    -106.37917800000002,
+    1125.952096
+   ],
+   "trig_pin": [
+    366.49511,
+    -101.46404
+   ],
+   "nut_pin_N": 1079.3965705739886,
+   "sear_pin_N": 1130.9662470643184,
+   "trig_pin_N": 380.28097121343546,
+   "sum_N": [
+    600.0,
+    7.105427357601002e-14
+   ],
+   "moment_residual_Nmm": {
+    "nut": 225.2,
+    "sear": -1516.2,
+    "trigger": 537.4
+   },
+   "note": "force balance with TRIG-FIX N_ns/N_st; moment residuals (TRIG-FIX contact points vs the frame-B vectors) are carried by nothing in this model: the nut pin magnitude is within 2.4 % of FE-TRIG's solved R_pin (953.4 N, 517 N mu 0.30)"
+  },
+  "cocking": {
+   "hand_peak_E40": {
+    "hand_N": 105.41948365874404,
+    "H_xz": [
+     -4.9534669017001285,
+     -105.30304221877904
+    ]
+   },
+   "rear_stop_E40": {
+    "hand_N": 61.42500507199135,
+    "H_xz": [
+     -2.8862475796772147,
+     -61.35715787911766
+    ],
+    "R_piv_vec_N": [
+     -533.5163909939275,
+     -330.86168952321697
+    ],
+    "R_piv_N": 627.7811697186711
+   },
+   "source": "docs/fe/cocking/fe_cock_results.json loads (carriage_statics p2_pick, E35 x 40/35)"
+  },
+  "side_share": 0.5,
+  "thickness_share": 0.3333333333333333
+ },
+ "solves": {
+  "armspacer_hand_peak_e40": {
+   "name": "armspacer_hand_peak_e40",
+   "key": "7b301857758bf6e8",
+   "where": "winder",
+   "n_nodes": 28425,
+   "h": 1.0,
+   "h_at_peak": 0.1409,
+   "peak_vm_MPa": 3.06,
+   "peak_at_B": [
+    -4.191,
+    -3.496,
+    -2.981
+   ],
+   "allowable_MPa": 276.0,
+   "u": 0.0111,
+   "converged": false,
+   "change_pct": -8.27,
+   "convergence": "-8.3 % from local h 0.24 to 0.12 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 3.4623255395284542,
+     "at": [
+      -4.127886928221965,
+      3.481799663732795,
+      -2.6570069635159923
+     ],
+     "nodes": 12676
+    },
+    {
+     "vm": 3.3079472739072173,
+     "at": [
+      -4.098117122738369,
+      -3.4775232006066226,
+      -2.4076441517212612
+     ],
+     "nodes": 14463
+    },
+    {
+     "vm": 3.0552942590431185,
+     "at": [
+      -4.190879255113483,
+      -3.4961364367066774,
+      -2.981099455350142
+     ],
+     "nodes": 28425
+    }
+   ],
+   "applied_N": [
+    -4.953,
+    0.0,
+    -105.303
+   ],
+   "eq_err_pct": 0.0,
+   "eq_residual_N": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "linear": true,
+   "warnings": [],
+   "spots": {
+    "mid_span": {
+     "vm_MPa": 3.06,
+     "at_B": [
+      -4.191,
+      -3.496,
+      -2.981
+     ],
+     "n_nodes": 16970
+    },
+    "holes": {
+     "vm_MPa": 1.45,
+     "at_B": [
+      -7.207,
+      -3.362,
+      -6.985
+     ],
+     "n_nodes": 1857
+    }
+   }
+  },
+  "armspacer_hand_peak_e40_mid": {
+   "name": "armspacer_hand_peak_e40_mid",
+   "key": "5d5f23a7d4a1ecb8",
+   "where": "winder",
+   "n_nodes": 26315,
+   "h": 1.0,
+   "h_at_peak": 0.1561,
+   "peak_vm_MPa": 4.67,
+   "peak_at_B": [
+    -6.814,
+    -0.02,
+    -1.841
+   ],
+   "allowable_MPa": 276.0,
+   "u": 0.0169,
+   "converged": false,
+   "change_pct": 38.15,
+   "convergence": "+38.1 % from local h 0.24 to 0.12 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 2.926667122562756,
+     "at": [
+      -4.176789591836378,
+      -2.979111073447103,
+      -2.8750860248902677
+     ],
+     "nodes": 12738
+    },
+    {
+     "vm": 2.8912151650957214,
+     "at": [
+      -6.811547756195068,
+      5.551115123125783e-14,
+      -1.7450807094573975
+     ],
+     "nodes": 14661
+    },
+    {
+     "vm": 4.67445468832617,
+     "at": [
+      -6.813956461184485,
+      -0.019657159859439305,
+      -1.8406118737726134
+     ],
+     "nodes": 26315
+    }
+   ],
+   "applied_N": [
+    -4.953,
+    0.0,
+    -105.303
+   ],
+   "eq_err_pct": 0.0,
+   "eq_residual_N": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "linear": true,
+   "warnings": [],
+   "spots": {
+    "mid_span": {
+     "vm_MPa": 4.67,
+     "at_B": [
+      -6.814,
+      -0.02,
+      -1.841
+     ],
+     "n_nodes": 20406
+    },
+    "holes": {
+     "vm_MPa": 1.97,
+     "at_B": [
+      -7.207,
+      -3.362,
+      -6.985
+     ],
+     "n_nodes": 1864
+    }
+   }
+  },
+  "armspacer_hand_peak_e40_body": {
+   "name": "armspacer_hand_peak_e40_body",
+   "key": "b1ef0131fe187b3f",
+   "where": "winder",
+   "n_nodes": 21134,
+   "h": 1.0,
+   "h_at_peak": 0.1486,
+   "peak_vm_MPa": 2.87,
+   "peak_at_B": [
+    -4.22,
+    -2.999,
+    -3.121
+   ],
+   "allowable_MPa": 276.0,
+   "u": 0.0104,
+   "converged": true,
+   "change_pct": 1.02,
+   "convergence": "+1.0 % from local h 0.24 to 0.12 mm -> converged",
+   "peaks_by_pass": [
+    {
+     "vm": 2.9443653991542917,
+     "at": [
+      -4.176789591836379,
+      -2.9791110734471022,
+      -2.875086024890268
+     ],
+     "nodes": 12689
+    },
+    {
+     "vm": 2.840155469976325,
+     "at": [
+      -4.2045357291439895,
+      -2.9947454874036454,
+      -3.0468421805855774
+     ],
+     "nodes": 14730
+    },
+    {
+     "vm": 2.869289426711908,
+     "at": [
+      -4.219951846429698,
+      -2.998923627667252,
+      -3.121055887626474
+     ],
+     "nodes": 21134
+    }
+   ],
+   "applied_N": [
+    -4.953,
+    0.0,
+    -105.303
+   ],
+   "eq_err_pct": 0.0,
+   "eq_residual_N": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "linear": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 3.3 MPa at (-4.11, 3.42, -2.49) mm (dist clamp 1.10 mm, contact n/a) EXCEEDS peak_in 2.9 MPa \u2014 check peak_in selector bounds"
+   ],
+   "spots": {
+    "mid_span": {
+     "vm_MPa": 3.29,
+     "at_B": [
+      -4.108,
+      3.424,
+      -2.489
+     ],
+     "n_nodes": 15075
+    },
+    "holes": {
+     "vm_MPa": 1.58,
+     "at_B": [
+      -7.163,
+      -3.185,
+      -6.637
+     ],
+     "n_nodes": 1869
+    }
+   }
+  },
+  "midplate2_latched_517_mu030": {
+   "name": "midplate2_latched_517_mu030",
+   "key": "73f635ec9622edba",
+   "where": "winder",
+   "n_nodes": 173066,
+   "h": 2.0,
+   "h_at_peak": 0.0901,
+   "peak_vm_MPa": 152.62,
+   "peak_at_B": [
+    -186.34,
+    8.84,
+    14.543
+   ],
+   "allowable_MPa": 276.0,
+   "u": 0.553,
+   "converged": false,
+   "change_pct": 10.92,
+   "convergence": "+10.9 % from local h 0.16 to 0.08 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak; the peak moved 0.64 mm",
+   "peaks_by_pass": [
+    {
+     "vm": 131.75523164514277,
+     "at": [
+      -186.6719979672307,
+      9.077292079278372,
+      14.667331292895891
+     ],
+     "nodes": 163075
+    },
+    {
+     "vm": 135.9505088169962,
+     "at": [
+      -186.64473067264692,
+      9.388799354874525,
+      14.65698999791255
+     ],
+     "nodes": 164293
+    },
+    {
+     "vm": 152.61762693676374,
+     "at": [
+      -186.3398279083482,
+      8.840191248931003,
+      14.543151360970143
+     ],
+     "nodes": 173066
+    }
+   ],
+   "applied_N": [
+    258.5,
+    -0.0,
+    0.0
+   ],
+   "eq_err_pct": 0.0,
+   "eq_residual_N": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "linear": true,
+   "warnings": [],
+   "spots": {
+    "nut_pin_bore": {
+     "vm_MPa": 152.62,
+     "at_B": [
+      -186.34,
+      8.84,
+      14.543
+     ],
+     "n_nodes": 21149
+    },
+    "sear_pin_bore": {
+     "vm_MPa": 92.22,
+     "at_B": [
+      -194.82,
+      10.5,
+      10.95
+     ],
+     "n_nodes": 7530
+    },
+    "trig_pin_bore": {
+     "vm_MPa": 30.05,
+     "at_B": [
+      -214.398,
+      7.614,
+      6.115
+     ],
+     "n_nodes": 5985
+    },
+    "lever_pivot_bore": {
+     "vm_MPa": 28.59,
+     "at_B": [
+      -228.61,
+      7.682,
+      6.772
+     ],
+     "n_nodes": 5326
+    },
+    "web_x_-235_-268": {
+     "vm_MPa": 83.28,
+     "at_B": [
+      -248.227,
+      8.518,
+      13.109
+     ],
+     "n_nodes": 3970
+    },
+    "rear_bolts_held": {
+     "vm_MPa": 26.47,
+     "at_B": [
+      -277.97,
+      10.5,
+      14.497
+     ],
+     "n_nodes": 12170
+    }
+   }
+  },
+  "midplate2_rear_stop_e40": {
+   "name": "midplate2_rear_stop_e40",
+   "key": "19a233e7e8280008",
+   "where": "winder",
+   "n_nodes": 173485,
+   "h": 2.0,
+   "h_at_peak": 0.0854,
+   "peak_vm_MPa": 69.84,
+   "peak_at_B": [
+    -228.652,
+    9.817,
+    5.15
+   ],
+   "allowable_MPa": 276.0,
+   "u": 0.253,
+   "converged": false,
+   "change_pct": 6.05,
+   "convergence": "+6.1 % from local h 0.16 to 0.08 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 61.73347585161716,
+     "at": [
+      -228.90336599343323,
+      10.030986068565262,
+      4.88879822088671
+     ],
+     "nodes": 162702
+    },
+    {
+     "vm": 65.61079251887377,
+     "at": [
+      -228.8793780083202,
+      9.770427895290378,
+      4.891548226393798
+     ],
+     "nodes": 164023
+    },
+    {
+     "vm": 69.8377751067608,
+     "at": [
+      -228.65227156922788,
+      9.816773628008512,
+      5.149590670491158
+     ],
+     "nodes": 173485
+    }
+   ],
+   "applied_N": [
+    266.758,
+    -0.0,
+    165.431
+   ],
+   "eq_err_pct": 0.0,
+   "eq_residual_N": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "linear": true,
+   "warnings": [],
+   "spots": {
+    "nut_pin_bore": {
+     "vm_MPa": 0.0,
+     "at_B": [
+      -187.385,
+      8.159,
+      15.471
+     ],
+     "n_nodes": 10964
+    },
+    "sear_pin_bore": {
+     "vm_MPa": 0.03,
+     "at_B": [
+      -196.922,
+      9.647,
+      9.424
+     ],
+     "n_nodes": 7474
+    },
+    "trig_pin_bore": {
+     "vm_MPa": 3.24,
+     "at_B": [
+      -216.881,
+      7.688,
+      7.123
+     ],
+     "n_nodes": 5868
+    },
+    "lever_pivot_bore": {
+     "vm_MPa": 69.84,
+     "at_B": [
+      -228.652,
+      9.817,
+      5.15
+     ],
+     "n_nodes": 15588
+    },
+    "web_x_-235_-268": {
+     "vm_MPa": 45.74,
+     "at_B": [
+      -248.939,
+      8.771,
+      13.389
+     ],
+     "n_nodes": 4002
+    },
+    "rear_bolts_held": {
+     "vm_MPa": 59.38,
+     "at_B": [
+      -271.301,
+      10.5,
+      2.904
+     ],
+     "n_nodes": 12194
+    }
+   }
+  },
+  "midplate2_latched_517_mu030_step": {
+   "name": "midplate2_latched_517_mu030_step",
+   "key": "9103446f747316f5",
+   "where": "winder",
+   "n_nodes": 94950,
+   "h": 3.0,
+   "h_at_peak": 0.1147,
+   "peak_vm_MPa": 130.88,
+   "peak_at_B": [
+    -186.528,
+    9.603,
+    14.601
+   ],
+   "allowable_MPa": 276.0,
+   "u": 0.4742,
+   "converged": true,
+   "change_pct": -0.25,
+   "convergence": "-0.2 % from local h 0.2 to 0.1 mm -> converged",
+   "peaks_by_pass": [
+    {
+     "vm": 128.80036183847778,
+     "at": [
+      -186.46675483033422,
+      10.051748350281665,
+      14.578352082780007
+     ],
+     "nodes": 85300
+    },
+    {
+     "vm": 131.19944284910665,
+     "at": [
+      -186.4687510641572,
+      9.728221210051549,
+      14.579025472511384
+     ],
+     "nodes": 86698
+    },
+    {
+     "vm": 130.87849465953144,
+     "at": [
+      -186.52830813206262,
+      9.603215132306127,
+      14.600573947174807
+     ],
+     "nodes": 94950
+    }
+   ],
+   "applied_N": [
+    258.5,
+    0.0,
+    0.0
+   ],
+   "eq_err_pct": 0.0,
+   "eq_residual_N": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "linear": true,
+   "warnings": [],
+   "spots": {
+    "nut_pin_bore": {
+     "vm_MPa": 130.88,
+     "at_B": [
+      -186.528,
+      9.603,
+      14.601
+     ],
+     "n_nodes": 13869
+    },
+    "sear_pin_bore": {
+     "vm_MPa": 92.09,
+     "at_B": [
+      -195.046,
+      7.5,
+      11.039
+     ],
+     "n_nodes": 4717
+    },
+    "trig_pin_bore": {
+     "vm_MPa": 36.79,
+     "at_B": [
+      -214.544,
+      9.993,
+      6.666
+     ],
+     "n_nodes": 4759
+    },
+    "lever_pivot_bore": {
+     "vm_MPa": 29.42,
+     "at_B": [
+      -228.642,
+      10.331,
+      6.834
+     ],
+     "n_nodes": 4741
+    },
+    "web_x_-235_-268": {
+     "vm_MPa": 79.11,
+     "at_B": [
+      -248.05,
+      9.664,
+      13.063
+     ],
+     "n_nodes": 2666
+    },
+    "rear_bolts_held": {
+     "vm_MPa": 22.9,
+     "at_B": [
+      -278.43,
+      7.5,
+      14.802
+     ],
+     "n_nodes": 2776
+    }
+   }
+  },
+  "midplate2_rear_stop_e40_step": {
+   "name": "midplate2_rear_stop_e40_step",
+   "key": "973903588cbb2175",
+   "where": "winder",
+   "n_nodes": 95617,
+   "h": 3.0,
+   "h_at_peak": 0.1882,
+   "peak_vm_MPa": 61.91,
+   "peak_at_B": [
+    -228.86,
+    9.307,
+    4.908
+   ],
+   "allowable_MPa": 276.0,
+   "u": 0.2243,
+   "converged": true,
+   "change_pct": 0.34,
+   "convergence": "+0.3 % from local h 0.2 to 0.1 mm -> converged; the peak moved 0.89 mm",
+   "peaks_by_pass": [
+    {
+     "vm": 61.76274796758237,
+     "at": [
+      -228.7667263632837,
+      7.980708624050073,
+      5.003973745907937
+     ],
+     "nodes": 85039
+    },
+    {
+     "vm": 61.705745437840704,
+     "at": [
+      -228.8797603694704,
+      8.416910251468684,
+      4.889664930630821
+     ],
+     "nodes": 86533
+    },
+    {
+     "vm": 61.91479820211633,
+     "at": [
+      -228.8595936351314,
+      9.307062984540844,
+      4.9083227168404395
+     ],
+     "nodes": 95617
+    }
+   ],
+   "applied_N": [
+    266.758,
+    0.0,
+    165.431
+   ],
+   "eq_err_pct": 0.0,
+   "eq_residual_N": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "linear": true,
+   "warnings": [],
+   "spots": {
+    "nut_pin_bore": {
+     "vm_MPa": 0.0,
+     "at_B": [
+      -184.502,
+      9.862,
+      16.2
+     ],
+     "n_nodes": 4740
+    },
+    "sear_pin_bore": {
+     "vm_MPa": 0.05,
+     "at_B": [
+      -196.932,
+      8.347,
+      9.502
+     ],
+     "n_nodes": 4743
+    },
+    "trig_pin_bore": {
+     "vm_MPa": 2.92,
+     "at_B": [
+      -216.918,
+      9.825,
+      7.091
+     ],
+     "n_nodes": 4777
+    },
+    "lever_pivot_bore": {
+     "vm_MPa": 61.91,
+     "at_B": [
+      -228.86,
+      9.307,
+      4.908
+     ],
+     "n_nodes": 14657
+    },
+    "web_x_-235_-268": {
+     "vm_MPa": 42.71,
+     "at_B": [
+      -249.138,
+      7.5,
+      13.469
+     ],
+     "n_nodes": 2613
+    },
+    "rear_bolts_held": {
+     "vm_MPa": 52.01,
+     "at_B": [
+      -271.761,
+      7.5,
+      2.599
+     ],
+     "n_nodes": 2784
+    }
+   }
+  }
+ },
+ "mirror_checks": {
+  "midplate2": {
+   "strategy": "single_solve_mirror_y",
+   "vol_1": 8153.273,
+   "vol_2": 8153.273,
+   "hausdorff_mm": 0.0
+  }
+ },
+ "not_converged": {
+  "armspacer_hand_peak_e40_body": [
+   {
+    "where": "ArmSpacer clamped end-face edge (fixed support at y -4.5, a support singularity)",
+    "source_study": "armspacer_hand_peak_e40",
+    "at_B": [
+     -4.191,
+     -3.496,
+     -2.981
+    ],
+    "radius_mm": 1.5,
+    "values_MPa": [
+     {
+      "vm": 3.4623255395284542,
+      "at": [
+       -4.127886928221965,
+       3.481799663732795,
+       -2.6570069635159923
+      ],
+      "nodes": 12676
+     },
+     {
+      "vm": 3.3079472739072173,
+      "at": [
+       -4.098117122738369,
+       -3.4775232006066226,
+       -2.4076441517212612
+      ],
+      "nodes": 14463
+     },
+     {
+      "vm": 3.0552942590431185,
+      "at": [
+       -4.190879255113483,
+       -3.4961364367066774,
+       -2.981099455350142
+      ],
+      "nodes": 28425
+     }
+    ],
+    "note": "-8.3 % between densities; not a stress"
+   },
+   {
+    "where": "ArmSpacer clamped end-face edge, other end (y +4.5), same support singularity",
+    "source_study": "armspacer_hand_peak_e40",
+    "at_B": [
+     -4.191,
+     3.496,
+     -2.981
+    ],
+    "radius_mm": 1.5,
+    "values_MPa": [
+     {
+      "vm": 3.4623255395284542,
+      "at": [
+       -4.127886928221965,
+       3.481799663732795,
+       -2.6570069635159923
+      ],
+      "nodes": 12676
+     },
+     {
+      "vm": 3.3079472739072173,
+      "at": [
+       -4.098117122738369,
+       -3.4775232006066226,
+       -2.4076441517212612
+      ],
+      "nodes": 14463
+     },
+     {
+      "vm": 3.0552942590431185,
+      "at": [
+       -4.190879255113483,
+       -3.4961364367066774,
+       -2.981099455350142
+      ],
+      "nodes": 28425
+     }
+    ],
+    "note": "mirror of the y -4.5 region"
+   },
+   {
+    "where": "ArmSpacer top face, edge of the hand-load patch (uniform traction ends at the face edge: singular)",
+    "source_study": "armspacer_hand_peak_e40_mid",
+    "at_B": [
+     -6.814,
+     -0.02,
+     -1.841
+    ],
+    "radius_mm": 1.5,
+    "values_MPa": [
+     {
+      "vm": 2.926667122562756,
+      "at": [
+       -4.176789591836378,
+       -2.979111073447103,
+       -2.8750860248902677
+      ],
+      "nodes": 12738
+     },
+     {
+      "vm": 2.8912151650957214,
+      "at": [
+       -6.811547756195068,
+       5.551115123125783e-14,
+       -1.7450807094573975
+      ],
+      "nodes": 14661
+     },
+     {
+      "vm": 4.67445468832617,
+      "at": [
+       -6.813956461184485,
+       -0.019657159859439305,
+       -1.8406118737726134
+      ],
+      "nodes": 26315
+     }
+    ],
+    "note": "+38.1 % between densities; not a stress"
+   }
+  ],
+  "midplate2_latched_517_mu030": [
+   {
+    "where": "MidPlate2 nut-pin bore wall, the twin's 13-gon facets (midplate2_latched_517_mu030): whole bore masked",
+    "source_study": "midplate2_latched_517_mu030",
+    "at_B": [
+     -185.988,
+     9.0,
+     16.0
+    ],
+    "radius_mm": 2.3,
+    "values_MPa": [
+     {
+      "vm": 131.75523164514277,
+      "at": [
+       -186.6719979672307,
+       9.077292079278372,
+       14.667331292895891
+      ],
+      "nodes": 163075
+     },
+     {
+      "vm": 135.9505088169962,
+      "at": [
+       -186.64473067264692,
+       9.388799354874525,
+       14.65698999791255
+      ],
+      "nodes": 164293
+     },
+     {
+      "vm": 152.61762693676374,
+      "at": [
+       -186.3398279083482,
+       8.840191248931003,
+       14.543151360970143
+      ],
+      "nodes": 173066
+     }
+    ],
+    "note": "masked on the twin field only: the faceted bore does not converge (+10.9 %, peak at [-186.34, 8.84, 14.543]); the STEP solve midplate2_latched_517_mu030_step (9103446f747316f5, round bores) gives 130.9 MPa (-0.25 %, at [-186.528, 9.603, 14.601])"
+   }
+  ],
+  "midplate2_rear_stop_e40": [
+   {
+    "where": "MidPlate2 lever-pivot bore wall, the twin's 13-gon facets (midplate2_rear_stop_e40): whole bore masked",
+    "source_study": "midplate2_rear_stop_e40",
+    "at_B": [
+     -229.888,
+     9.0,
+     6.0
+    ],
+    "radius_mm": 2.3,
+    "values_MPa": [
+     {
+      "vm": 61.73347585161716,
+      "at": [
+       -228.90336599343323,
+       10.030986068565262,
+       4.88879822088671
+      ],
+      "nodes": 162702
+     },
+     {
+      "vm": 65.61079251887377,
+      "at": [
+       -228.8793780083202,
+       9.770427895290378,
+       4.891548226393798
+      ],
+      "nodes": 164023
+     },
+     {
+      "vm": 69.8377751067608,
+      "at": [
+       -228.65227156922788,
+       9.816773628008512,
+       5.149590670491158
+      ],
+      "nodes": 173485
+     }
+    ],
+    "note": "masked on the twin field only: the faceted bore does not converge (+6.0 %, peak at [-228.652, 9.817, 5.15]); the STEP solve midplate2_rear_stop_e40_step (973903588cbb2175, round bores) gives 61.9 MPa (+0.34 %, at [-228.86, 9.307, 4.908])"
+   }
+  ]
+ },
+ "quoted": {
+  "armspacer_hand_peak_e40_body": {
+   "study": "armspacer_hand_peak_e40_body",
+   "key": "b1ef0131fe187b3f",
+   "vm_MPa": 2.87,
+   "at_B": [
+    -4.22,
+    -2.999,
+    -3.121
+   ],
+   "u": 0.0104,
+   "converged": true,
+   "change_pct": 1.02,
+   "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)"
+  },
+  "midplate2_latched_517_mu030": {
+   "study": "midplate2_latched_517_mu030_step",
+   "key": "9103446f747316f5",
+   "vm_MPa": 130.88,
+   "at_B": [
+    -186.528,
+    9.603,
+    14.601
+   ],
+   "u": 0.4742,
+   "converged": true,
+   "change_pct": -0.25,
+   "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)"
+  },
+  "midplate2_rear_stop_e40": {
+   "study": "midplate2_rear_stop_e40_step",
+   "key": "973903588cbb2175",
+   "vm_MPa": 61.91,
+   "at_B": [
+    -228.86,
+    9.307,
+    4.908
+   ],
+   "u": 0.2243,
+   "converged": true,
+   "change_pct": 0.34,
+   "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)"
+  }
+ }
+}

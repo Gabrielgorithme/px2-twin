@@ -676,7 +676,7 @@ def main(argv=None) -> int:
             c.js("(()=>{const S=PX2V.S;const u=S.payload.effort.peaks.cams.at.u;let b=0;S.payload.samples.forEach((x,i)=>{if(Math.abs(x.u-u)<Math.abs(S.payload.samples[b].u-u))b=i});PX2V.setSample(b);PX2V.select(S.parts.find(p=>p.product==='LeftCam').node);return true})()")
             c.js("PX2V.fitSelected('iso', 70)")
             st = snap16("16d_dryfire_ea1200_cam_over.png", "dryfire_ea1200")
-            ok16 = ok16 and st["shot"] == "dry_fire" and st["ea_kN"] == 1200 and st["cam"]["u"] > 1 and st["cam"]["colour"] == "#e8112d"
+            ok16 = ok16 and st["shot"] == "dry_fire" and st["ea_kN"] == 1200 and st["cam"]["u"] > 1 and st["cam"]["colour"].lower() == "#8b0000"
             # e: a no-model part selected (BoltGuide), now mode, trigger pull (latch contacts and the finger arrow)
             c.js("PX2V.setEffortMode('now')")
             c.js("(()=>{const S=PX2V.S;const t=S.payload.samples.map((x,i)=>[x,i]).filter(([x])=>x.phase==='trigger_pull');PX2V.setSample(t[Math.floor(t.length/2)][1]);PX2V.select(S.parts.find(p=>p.product==='BoltGuide').node);return true})()")

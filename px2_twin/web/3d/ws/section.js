@@ -2,7 +2,7 @@
 // Outlines are the latch sim's own (GET /api/twin/latch_geometry: nut, sear with the rings the nut meets, trigger),
 // placed with the sample's poses (origin and angle, rotation from +X toward +Z, the cycle contract's convention).
 // Contacts, normals and forces are the sample's contacts; a part's fill is its effort u at the sample (the payload's
-// effort block, the same colour as the 3D view); a part with no stress model is hatched grey. The layer stack
+// effort block, the same colour as the 3D view); a part with no stress model is the plain no-sim grey #6f747c (Gabriel 12-09; was hatched light grey). The layer stack
 // (y extents) is read from the CAD mesh. Nothing is computed here but placement and drawing.
 // TWIN-UI2: the carriage is drawn behind the latch (its plates sit at |y| 8.1-10, outside the y = 0 cut, so dashed):
 // the rear pin with its CAD oblong slider in the as-built rear slot, the closer rod and the hook seat, placed with the
@@ -10,7 +10,7 @@
 // rear slider's fill is the iglidur pressure now (carriage_statics, rear pin), the same colour as the carriage section.
 // TWIN-UI4-A: on the closer rod, the trimmed iglidur closer bushing that pushes the nut shut (latch_contact's outline).
 import { fmt } from "./series.js";
-import { Section2D, K, SANS, SANS_S, MONO, loadFill, placeUV } from "./sec2d.js";
+import { Section2D, K, SANS, SANS_S, MONO, loadFill, placeUV, NO_SIM_STYLE } from "./sec2d.js";
 
 export const ARROW = { nut_sear: "#b8860b", sear_trigger: "#0072bd" }; // the latch plot's series colours
 const FORCE_MM_PER_N = 0.02; // one scale for every arrow in this window, shown in its footer
@@ -134,7 +134,7 @@ export class TriggerSection extends Section2D {
     const poses = s.poses || {};
     const G = this.geo;
     const u = (part) => this.eff?.[part]?.u;
-    const partStyle = (part) => { const f = loadFill(u(part)); return f ? { fill: f, alpha: 0.85 } : { hatch: true, fill: "#f1f3f5" }; };
+    const partStyle = (part) => { const f = loadFill(u(part)); return f ? { fill: f, alpha: 0.85 } : NO_SIM_STYLE; };
     const car = this.drawCarriage(s);
     // back to front by layer: trigger halves (outer plates), sear, nut (mid-plane)
     if (poses.trigger) this.poly(place(poses.trigger, G.trigger_poly_rel_B), { ...partStyle("trigger"), lw: 1.2 });
@@ -150,7 +150,8 @@ export class TriggerSection extends Section2D {
       const p = poses[k];
       if (!p) continue;
       const uu = u(k);
-      this.text(`${nm[k]}${typeof uu === "number" ? ` u ${fmt(uu, 2)}` : k === "sear" ? " (no stress model)" : ""}`, this.X(p.origin_B[0]) + 7, this.Y(p.origin_B[2]) + 13, { col: K.ink, font: SANS_S });
+      // on a label box: the name sits over the part's fill (rainbow or the no-sim grey), where bare ink is not readable
+      this.tag(`${nm[k]}${typeof uu === "number" ? ` u ${fmt(uu, 2)}` : k === "sear" ? " (no stress model)" : ""}`, this.X(p.origin_B[0]) + 3, this.Y(p.origin_B[2]) + 10, { col: K.ink, font: SANS_S });
     }
     // the string in section (CAD cord diameter), at the sample's string position
     const sx = s.scalars?.string_x_B?.value;
@@ -204,23 +205,23 @@ export class TriggerSection extends Section2D {
     const pl = (rel) => placeUV(rel, xR, zR, (pose.angle_deg * Math.PI) / 180);
     // carriage body (schematic: rear pin, front pin, hook seat, closer rod; frame C of the build)
     const body = [[0, 0], [cg.dx, cg.zF - cg.zR], [cg.hx, cg.zs - cg.zR]];
-    this.path(pl(body)); g.globalAlpha = 0.35; g.fillStyle = "#dfe3e8"; g.fill(); g.globalAlpha = 1;
+    this.path(pl(body)); g.globalAlpha = 0.35; g.fillStyle = loadFill(this.eff?.carriage?.u) || K.noModel; g.fill(); g.globalAlpha = 1; // faded: behind the cut
     g.setLineDash([4, 3]); g.strokeStyle = K.ink2; g.lineWidth = 1; g.stroke(); g.setLineDash([]);
     // rear slider: CAD oblong in the slot (u along the slot, +x), fill = rear-pin flank pressure now / W300 limit
     const sc = s.scalars?.carriage_p2_MPa;
     const p2 = typeof sc?.value === "number" ? sc.value : null;
     const f = loadFill(p2 !== null ? p2 / M.limits.w300_static_limit_MPa : null);
     const so = SO?.sliders?.rear_pin;
-    const st = f ? { fill: f, alpha: 0.9, lw: 1 } : { fill: "#f1f3f5", hatch: true, lw: 1 };
+    const st = f ? { fill: f, alpha: 0.9, lw: 1 } : { ...NO_SIM_STYLE, lw: 1 };
     if (so) this.poly(placeUV(so.outline_uv, xR, zR, 0), st);
     else this.rect(xR - ps.slider_flat_mm / 2, zR - ps.slider_across_flats_mm / 2, xR + ps.slider_flat_mm / 2, zR + ps.slider_across_flats_mm / 2, st);
     this.circle(xR, zR, (so ? so.bore_d_mm : ps.dowel_d_mm) / 2, { fill: K.steel, stroke: K.ink });
     if (cg.has_closer_rod && cg.closer_rod_C) {
       const [cx, cz] = pl([cg.closer_rod_C])[0];
       // TWIN-UI4-A: the trimmed iglidur bushing on the split closer rod (two, one each side of the nut, CAD-GAB2 item 3);
-      // its flat faces the nut. No stress model: hatched, with an iglidur outline
+      // its flat faces the nut. No stress model: the no-sim grey (Gabriel 12-09; was cream, hatched), with an iglidur outline
       if (this.bush) {
-        this.poly(pl(this.bush), { fill: "#f4ecd2", hatch: "#c9b37a", stroke: "#7a5d12", lw: 1.4 });
+        this.poly(pl(this.bush), { ...NO_SIM_STYLE, stroke: "#7a5d12", lw: 1.4 });
         const bp = pl(this.bush);
         const xl = Math.min(...bp.map((p) => p[0])), zb = Math.min(...bp.map((p) => p[1]));
         this.text("closer bushing, iglidur", this.X(xl), this.Y(zb) + 12, { font: SANS_S, col: "#7a5d12" });
@@ -247,7 +248,7 @@ export class TriggerSection extends Section2D {
     this.layers.forEach((l, k) => {
       const zt = T + k * rowH;
       const f = loadFill(this.eff?.[l.part]?.u);
-      g.fillStyle = f || "#d9dde2";
+      g.fillStyle = f || K.noModel;
       g.fillRect(Y(l.y0), zt + 11, Math.max(1.5, Y(l.y1) - Y(l.y0)), rowH - 14);
       g.strokeStyle = K.ink; g.lineWidth = 0.8; g.strokeRect(Y(l.y0) + 0.5, zt + 11.5, Math.max(1.5, Y(l.y1) - Y(l.y0)) - 1, rowH - 15);
       this.text(l.label, L, zt + 9, { font: SANS_S });

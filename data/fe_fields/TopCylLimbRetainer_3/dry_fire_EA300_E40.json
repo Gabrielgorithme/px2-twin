@@ -1,0 +1,255 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "TopCylLimbRetainer#3",
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 2080,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "de5914903ee9e835199554c66a2d5b277592c25c2c73449b1946d4f606033c5f",
+ "load_case": "dry_fire_EA300_E40",
+ "case_group": "dry_fire",
+ "load_applied": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+ "allowable_MPa": 276.0,
+ "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "dry_fire_EA300_E40.vm.f16",
+  "u": "dry_fire_EA300_E40.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff",
+ "scaling": {
+  "mode": "linear",
+  "channel": "limb_strain_pct",
+  "ref_load_N": 0.732794968172554,
+  "ref_source": "latched_E40 root strain 0.733 % (docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full)",
+  "ratio_check": null,
+  "valid_u_max": 1.0,
+  "note": "linear elastic 6061-T6; the crown load follows the root moment, i.e. the limb strain (M = 2 E I eps / t), E40 basis (E35 reads 12.5 % high); default root model without the TPU cushion: with the cushion the crown load is 1.43x (TPU 50 MPa) to 2.08x (100 MPa), see the handoff"
+ },
+ "not_converged": [
+  {
+   "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+   "at_B": [
+    -266.584,
+    -75.932,
+    33.0
+   ],
+   "radius_mm": 1.5,
+   "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress",
+   "vertices": [
+    278,
+    279,
+    286,
+    287,
+    288,
+    289,
+    290,
+    349,
+    352,
+    354,
+    356,
+    357,
+    358,
+    1581,
+    1602,
+    1603,
+    1604,
+    1605,
+    1606,
+    1607,
+    1633,
+    1634
+   ]
+  },
+  {
+   "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
+   "at_B": [
+    -274.628,
+    -68.755,
+    29.9
+   ],
+   "radius_mm": 2.0,
+   "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression",
+   "vertices": [
+    157,
+    158,
+    159,
+    401,
+    564,
+    565,
+    567,
+    575,
+    860,
+    861,
+    862,
+    869,
+    1130,
+    1131,
+    1132,
+    1139,
+    1140,
+    1193,
+    1751,
+    1752,
+    1753,
+    1757,
+    1758,
+    1763
+   ]
+  },
+  {
+   "where": "post root at the M3 screw-head relief cut (-75 deg about the post axis)",
+   "at_B": [
+    -268.504,
+    -65.22,
+    29.9
+   ],
+   "radius_mm": 2.0,
+   "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression",
+   "vertices": [
+    360,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    638,
+    645,
+    647,
+    656,
+    662,
+    664,
+    910,
+    1119,
+    1120,
+    1121,
+    1122,
+    1154,
+    1726,
+    1727,
+    1728,
+    1729,
+    1736,
+    1737,
+    1738,
+    1739,
+    1740,
+    1741,
+    1742,
+    1743,
+    1744,
+    1745,
+    1746,
+    1747
+   ]
+  },
+  {
+   "where": "post root at the M3 screw-head relief cut (+15 deg about the post axis)",
+   "at_B": [
+    -264.969,
+    -71.344,
+    29.9
+   ],
+   "radius_mm": 2.0,
+   "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression",
+   "vertices": [
+    257,
+    258,
+    544,
+    545,
+    546,
+    549,
+    727,
+    733,
+    978,
+    979,
+    980,
+    1103,
+    1104,
+    1105,
+    1106,
+    1107,
+    1186,
+    1187,
+    1669,
+    1670,
+    1680,
+    1681,
+    1684,
+    1685,
+    1686,
+    1687,
+    1688
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 116.03,
+  "fe_at_B": [
+   -268.076,
+   -75.506,
+   31.816
+  ],
+  "twin_vm_MPa": 114.08,
+  "twin_u": 0.4133,
+  "twin_at_B": [
+   -268.8,
+   -75.337,
+   31.921
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 120.26,
+  "at_B": [
+   -266.24,
+   -75.748,
+   31.921
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+ "fe_case": "riser_TopRet3_latched_E40",
+ "fe_key": "d042edef6429471e",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.751,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0041,
+  "element_size_at_peak_mm": 0.112,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -1.69,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 75,
+  "n_surface_points": 2080,
+  "max_rel_diff_pct": 0.0,
+  "p95_rel_diff_pct": 0.0,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.034
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 116.5,
+  "at_B": [
+   -269.678,
+   -65.169,
+   32.087
+  ],
+  "n_masked_vertices": 114
+ }
+}

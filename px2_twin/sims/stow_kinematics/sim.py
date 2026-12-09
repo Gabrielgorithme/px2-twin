@@ -57,6 +57,8 @@ class StowKinematicsSim(SimModule):
     def design_cache_slice(self, design_dict: dict) -> dict:
         sliced = {sec: dict(design_dict[sec]) for sec in ("carriage", "plates_sliders", "lever", "stow", "limits")}
         sliced["plates_sliders"].pop("mu", None)
+        if sliced["stow"].get("arc_centre_x_B") is None:
+            sliced["stow"].pop("arc_centre_x_B", None)  # TWIN-COCK: unset = the rule, same cache key as before
         sv = design_dict.get("solver", {})
         sliced["solver"] = {"stow_steps": sv.get("stow_steps", 360)}
         return sliced
@@ -83,8 +85,15 @@ class StowKinematicsSim(SimModule):
         x_catch = brace_x - cg.hx
         dz = cg.zF - cg.zR
         pitch = math.hypot(cg.dx, dz)
-        xt = x_catch + cg.dx
+        xt = x_catch + cg.dx if sw.arc_centre_x_B is None else float(sw.arc_centre_x_B)
         arc_c = (xt, cg.zF - sw.Rc_mm)
+        # TWIN-COCK: with the curve centre as machined (stow.arc_centre_x_B) ahead of the rule's, the carriage first
+        # runs upright along the straight slots from the catch (rear pin x_catch) to the top of the curve (rear pin
+        # xt - dx): n_lin samples at the arc's front-pin step, tilt 0, before the arc. Progress = sample / last sample.
+        run_mm = (xt - cg.dx) - x_catch if sw.arc_centre_x_B is not None else 0.0
+        if run_mm < 0.0:
+            raise ValueError(f"stow.arc_centre_x_B {xt:.4f}: the top of the curve is {-run_mm:.4f} mm behind the catch "
+                             f"(rear pin {x_catch:.4f}); the hooks could not reach the string upright")
 
         p0 = Polygon(cad.plate_outer_C).buffer(0)
         if math.hypot(cg.dx - 5.32, dz - 11.0) > 0.3:
@@ -100,15 +109,24 @@ class StowKinematicsSim(SimModule):
         n_steps = max(30, int(design.solver.stow_steps))
         samples: list[StowSample] = []
 
-        for i in range(n_steps + 1):
-            ph = math.radians(sw.arc_deg * i / n_steps)
-            d1x = arc_c[0] + sw.Rc_mm * math.sin(ph)
-            d1z = arc_c[1] + sw.Rc_mm * math.cos(ph)
-            h = d1z - cg.zR
-            if abs(h) > pitch:
-                break
-            d2x = d1x - math.sqrt(pitch * pitch - h * h)
-            th_rad = math.atan2(h, d1x - d2x) - math.atan2(dz, cg.dx)
+        step_mm = sw.Rc_mm * math.radians(sw.arc_deg) / n_steps
+        n_lin = int(math.ceil(run_mm / step_mm - 1e-9)) if run_mm > 0.0 else 0
+        n_all = n_lin + n_steps
+        for k in range(n_all + 1):
+            if k < n_lin:  # straight run, upright
+                d2x = x_catch + run_mm * k / n_lin
+                d1x, d1z = d2x + cg.dx, cg.zF
+                th_rad = 0.0
+            else:
+                i = k - n_lin
+                ph = math.radians(sw.arc_deg * i / n_steps)
+                d1x = arc_c[0] + sw.Rc_mm * math.sin(ph)
+                d1z = arc_c[1] + sw.Rc_mm * math.cos(ph)
+                h = d1z - cg.zR
+                if abs(h) > pitch:
+                    break
+                d2x = d1x - math.sqrt(pitch * pitch - h * h)
+                th_rad = math.atan2(h, d1x - d2x) - math.atan2(dz, cg.dx)
             closer_b = c_to_b(cg.closer_rod_C, d2x, cg.zR, th_rad)
             seat_b = c_to_b((cg.hx, cg.zs - cg.zR), d2x, cg.zR, th_rad)
             q_pt = c_to_b((cg.qx, cg.qz), d2x, cg.zR, th_rad)
@@ -123,7 +141,7 @@ class StowKinematicsSim(SimModule):
 
             samples.append(
                 StowSample(
-                    progress=i / n_steps,
+                    progress=k / n_all,
                     rear_pin_x_B=float(d2x),
                     rear_pin_z_B=float(cg.zR),
                     tilt_deg=math.degrees(th_rad),

@@ -155,6 +155,25 @@ def test_c3d10_interpolation_is_exact_for_quadratics():
     assert np.allclose(v, f(X), atol=1e-9) and d.max() < 1e-9
 
 
+def test_submodel_displacements_reproduce_the_global_c3d10_field(tmp_path, monkeypatch):
+    """fe.fix_field (FE-RISER session 4): a submodel node takes the global C3D10 displacement at its position."""
+    rng = np.random.default_rng(2)
+    P = np.array([[0, 0, 0], [2, 0, 0], [0, 1.5, 0], [0.2, 0.1, 1.2]], float)
+    edges = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
+    nodes = np.vstack([P] + [(P[a] + P[b]) / 2 for a, b in edges])
+    u = lambda X: np.c_[1e-3 * X[:, 0] ** 2, -2e-3 * X[:, 0] * X[:, 2], 5e-4 + 1e-3 * X[:, 1]]   # noqa: E731
+    (tmp_path / "gkey").mkdir()
+    np.savez(tmp_path / "gkey" / "fields.npz", nodes=nodes, tets=np.arange(10)[None, :].astype(np.int32),
+             disp=u(nodes).astype(np.float32))
+    monkeypatch.setenv("PX2_FE_CACHE", str(tmp_path))
+    X = rng.dirichlet(np.ones(4), 40) @ P
+    assert np.allclose(ccx.submodel_displacements(X, "gkey"), u(X), atol=1e-8)
+    with pytest.raises(FEError):
+        ccx.submodel_displacements(np.array([[5.0, 5.0, 5.0]]), "gkey")
+    c = fe.fix_field(fe.plane("x", 0), "gkey")
+    assert c["field_key"] == "gkey" and c["dofs"] == "xyz"
+
+
 def test_c3d10_interpolation_curved_tet():
     rng = np.random.default_rng(7)
     P = np.array([[0, 0, 0], [2, 0, 0], [0, 2, 0], [0.2, 0.2, 1.5]], float)
@@ -177,8 +196,13 @@ def test_c3d10_interpolation_curved_tet():
 
 def test_fe_field_demo_export():
     d = REPO / "data" / "fe_fields"
-    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_")]
+    metas = [p for p in sorted(d.glob("*/*.json")) if not p.name.startswith("dmesh_") and p.parent.name != "manifest.d"]   # manifest.d/ holds study registrations (Run 3), not fields
     assert metas, "no demo field exported"
+    # DESIGN_LOCK 3 (Gabriel 12-08): a field that fails an accuracy check goes into the twin only by Gabriel's decision
+    # for that field, tagged "accuracy": {"level": "approximate", "note": ...} in its registry entry; the check and its
+    # limit stay. Only such a tagged field may show fewer than 20 coinciding points (recorded in its check, not hidden).
+    approx = {(e.get("part"), e.get("load_case")) for e in twin.manifest_entries()
+              if (e.get("accuracy") or {}).get("level") == "approximate" and (e.get("accuracy") or {}).get("note")}
     for mp in metas:
         m = json.loads(mp.read_text(encoding="utf-8"))
         for k in ("part", "mesh_set", "load_case", "load_applied", "allowable_MPa", "units", "source_study", "scales_linearly"):
@@ -188,7 +212,8 @@ def test_fe_field_demo_export():
         assert len(vm) == len(u) == m["n_vertices"] == len(twin.part_mesh(m["part"], m["mesh_set"], merged=False).vertices)
         assert abs(float(vm.max()) / m["part_max"]["vm_MPa"] - 1) < 2e-3
         c = m["check"]
-        assert c["n_matching_points"] >= 20 and c["max_rel_diff_pct"] <= 5.0
+        assert c["n_matching_points"] >= (1 if (m["part"], m["load_case"]) in approx else 20)
+        assert c["max_rel_diff_pct"] <= 5.0
         if c.get("cad_glb_mismatch"):
             assert c.get("cad_glb_mismatch_note")
             assert c["median_vertex_to_fe_mm"] <= 0.25 and c.get("n_surface_points", 0) >= 500
@@ -208,6 +233,70 @@ def test_cylindrical_hold_lame():
     ur = (U[:, 0] * X[:, 0] + U[:, 1] * X[:, 1]) / rad
     assert abs(float(ur[inner].mean()) / cf["ur_inner"] - 1) < 0.02
     assert float(np.abs(ur[outer]).max()) < 1e-6 * cf["ur_inner"] * 1e3   # held radially (global frd output)
+
+
+def test_rot_inertia_zero_force_exact_torque():
+    """fe.rot_inertia produces zero net force and exact torque about any axis on a C3D10 mesh."""
+    from tools.fe import mesh as fe_mesh
+
+    c = dict(name="rot_unit", geometry={"box": [0, 0, 0, 12, 8, 5]}, h=3.0)
+    m, _ = fe_mesh.build_mesh(c, 3.0, [])
+    origin = [2.0, -3.0, 1.0]
+    axis = [0.0, 0.0, 1.0]
+    spec = fe.rot_inertia(origin, axis, -1234.5)["rot_inertia"]
+    ids, f = ccx._rot_inertia_nodal(m, spec)
+    net_F = f.sum(0)
+    net_M = np.cross(m.nodes[ids] - np.array(origin), f).sum(0)
+    assert np.linalg.norm(net_F) < 1e-10
+    assert abs(float(net_M[2]) - (-1234.5)) < 1e-9
+
+
+def test_cylindrical_transform_cload_equilibrium(tmp_path):
+    """*CLOAD on nodes with *TRANSFORM TYPE=C transforms global forces to local (r, theta, z) cleanly."""
+    from tools.fe import case as fe_case, mesh as fe_mesh
+
+    c = fe_case.normalise(dict(
+        name="cyl_cload_eq",
+        geometry={"box": [2, -4, 0, 8, 8, 4]},
+        material="7075-T6",
+        h=3.0,
+        converge=False,
+        fix=[fe.fix(fe.plane("x", 2), "x", cyl=[[0, 0, 0], [0, 0, 1]])],
+        loads=[
+            fe.force(fe.plane("y", 4), [100.0, -50.0, 0.0]),
+            fe.rot_inertia([0, 0, 0], [0, 0, 1], 400.0),
+        ],
+    ))
+    m, _ = fe_mesh.build_mesh(c, c["h"], [])
+    inp = tmp_path / "cyl_cload_eq.inp"
+    info = ccx.write_inp(inp, m, c)
+
+    fix0_nodes, cl_loc = set(), {}
+    mode = None
+    for ln in inp.read_text(encoding="ascii").splitlines():
+        if ln.startswith("*"):
+            up = ln.upper()
+            mode = "F0" if up.startswith("*NSET, NSET=FIX0") else ("C" if up.startswith("*CLOAD") else None)
+            continue
+        if mode == "F0":
+            fix0_nodes.update(int(x) for x in ln.split(",") if x.strip())
+        elif mode == "C":
+            nid, dof, val = ln.split(",")
+            cl_loc.setdefault(int(nid), np.zeros(3))[int(dof) - 1] += float(val)
+
+    assert fix0_nodes
+    fg_sum = np.zeros(3)
+    for nid, f in cl_loc.items():
+        if nid in fix0_nodes:
+            p = m.nodes[nid - 1]
+            er = np.array([p[0], p[1], 0.0])
+            er /= np.linalg.norm(er)
+            et = np.cross([0.0, 0.0, 1.0], er)
+            fg_sum += f[0] * er + f[1] * et + f[2] * np.array([0.0, 0.0, 1.0])
+        else:
+            fg_sum += f
+    assert np.allclose(fg_sum, info["applied"], atol=1e-6)
+    assert np.allclose(info["applied"], [100.0, -50.0, 0.0], atol=1e-6)
 
 
 def test_winder_runner_delegation(tmp_path, monkeypatch):
@@ -579,9 +668,9 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
         fe.mask_not_converged(X_syn, [{"where": "off_part", "at_B": [999.0, 0.0, 0.0], "radius_mm": 1.0}], part="Test#1")
 
     # 2. Full map_to_twin + export_all not_converged masking on the cached MidPlateV2 study (zero 4 mm fallback hacks)
-    if not fe.is_cached("a1c13faeb28921f8"):
+    if not fe.is_cached("0be9d9e03202f3f8"):
         pytest.skip("demo MidPlateV2 solve not in fe_cache")
-    r0 = fe.load("a1c13faeb28921f8")
+    r0 = fe.load("0be9d9e03202f3f8")
     f0 = r0.fields()
     X_part = np.asarray(twin.part_mesh("SliderBody_MidPlateV2#1", merged=False).vertices, dtype=float)
     p_true = np.asarray(r0["peak_at"], dtype=float)
@@ -608,6 +697,7 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
     r_sing1 = fe.Result(dict(r0, dir=str(study1), peak_vm=950.0, peak_at=f0["nodes"][n_sing].tolist()))
     meta1 = fe.map_to_twin(
         r_sing1, "SliderBody_MidPlateV2#1", load_case="nc_at_peak", load="test",
+        peak_to_nearest_vertex="fe_node",  # as the registered 0be9d entry (FE-EXPORT): groove-edge peak between coarse vertices
         allowable=455.0, out_dir=tmp_path / "out1", quiet=True,
         not_converged=[{"where": "sharp corner", "at_B": pt_far.tolist(), "radius_mm": 1.6,
                         "values_MPa": [420.0, 650.0, 950.0], "note": "singular"}],
@@ -638,6 +728,7 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
     r_sing2 = fe.Result(dict(r0, dir=str(study2)))
     meta2 = fe.map_to_twin(
         r_sing2, "SliderBody_MidPlateV2#1", load_case="nc_nearby", load="test",
+        peak_to_nearest_vertex="fe_node",  # as the registered 0be9d entry (FE-EXPORT): groove-edge peak between coarse vertices
         allowable=455.0, out_dir=tmp_path / "out2", quiet=True,
         not_converged=[{"where": "adjacent notch", "at_B": pt_adj.tolist(), "radius_mm": rad_adj, "note": "singular"}],
     )
@@ -649,7 +740,7 @@ def test_twin_not_converged_masking_and_manifest_staleness(tmp_path):
     entry = {
         "part": "SliderBody_MidPlateV2#1",
         "mirror_parts": ["MirrorSliderBody_MidPlateV2#1"],
-        "fe_key": "a1c13faeb28921f8",
+        "fe_key": "0be9d9e03202f3f8",
         "body": 0,
         "load_case": "nc_manifest_case",
         "case_group": "latched",
@@ -721,3 +812,35 @@ def test_checkpoint_solve_and_cache_tag_ergonomics(tmp_path, monkeypatch):
     r2 = fe.checkpoint_solve(ckpt_file, "part1_latched", c_a, quiet=True)
     assert r2["checkpoint_resumed"] is True
     assert r2["key"] == key_a and r2["checkpoint_post"] == {"spot_MPa": 61.7}
+
+
+def test_manifest_d_adds_studies_and_refuses_duplicates(tmp_path):
+    """Run 3: each FE task registers its studies in manifest.d/<TASK>.json, so parallel branches never edit one file."""
+    base = {"part": "P#1", "fe_key": "k0", "load_case": "c0"}
+    (tmp_path / "manifest.json").write_text(json.dumps({"format": "px2.fe_manifest", "entries": [base]}), encoding="utf-8")
+    d = tmp_path / "manifest.d"
+    d.mkdir()
+    (d / "B-TASK.json").write_text(json.dumps({"entries": [{"part": "Q#1", "fe_key": "k2", "load_case": "c2"}]}), encoding="utf-8")
+    (d / "A-TASK.json").write_text(json.dumps({"part": "P#1", "fe_key": "k1", "load_case": "c1"}), encoding="utf-8")
+    got = twin.manifest_entries(tmp_path / "manifest.json")
+    assert [(e["part"], e["load_case"]) for e in got] == [("P#1", "c0"), ("P#1", "c1"), ("Q#1", "c2")]
+    (d / "C-TASK.json").write_text(json.dumps({"part": "P#1", "fe_key": "k9", "load_case": "c0"}), encoding="utf-8")
+    with pytest.raises(FEError, match="registered twice"):
+        twin.manifest_entries(tmp_path / "manifest.json")
+
+
+def test_repo_manifest_loads():
+    assert twin.manifest_entries(), "data/fe_fields/manifest.json (+ manifest.d/) lists no study"
+
+
+def test_mirror_y0_plane_for_not_converged_and_staleness():
+    """mirror_y0 (FE-RISER, RiserRight): a y-mirror across y = mirror_y0 instead of y = 0, for a right-side part that
+    is the left one mirrored with an offset. not_converged balls move to 2 * y0 - y; the staleness match uses the same."""
+    X = np.array([[0.0, -1.9, 0.0], [0.0, -2.0, 0.0], [0.0, 2.0, 0.0]])
+    nc = [{"where": "w", "at_B": [0.0, 1.95, 0.0], "radius_mm": 0.01}]
+    out, mask = twin.mask_not_converged(X, nc, mirror_y=True, mirror_y0=-0.025)
+    assert mask.tolist() == [False, True, False] and out[0]["at_B"] == [0.0, -2.0, 0.0]
+    out0, mask0 = twin.mask_not_converged(X, [dict(nc[0], radius_mm=0.06)], mirror_y=True)
+    assert mask0.tolist() == [True, True, False] and out0[0]["at_B"] == [0.0, -1.95, 0.0]
+    assert twin._nc_matches(out, nc, True, mirror_y0=-0.025)
+    assert not twin._nc_matches(out, nc, True)

@@ -1,0 +1,87 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "PlateArm#1",
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 2802,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "86349f10bc196bbf590f0aa1f5d85345652a567d216860718a7bafc23b7bd1dc",
+ "load_case": "latched_rear_stop_E40_cock",
+ "case_group": "latched",
+ "load_applied": "midarm pull C/2 322.1 N on the crank bore, hand 30.7 N per plate; E40 rear stop",
+ "allowable_MPa": 276.0,
+ "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "latched_rear_stop_E40_cock.vm.f16",
+  "u": "latched_rear_stop_E40_cock.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "midarm pull governs; ratio watches hand/C",
+ "scaling": {
+  "mode": "linear",
+  "channel": "midarm_N",
+  "ref_load_N": 644.2070953841372,
+  "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK)",
+  "ratio_check": {
+   "other_channel": "hand_N",
+   "ref_ratio": 0.09534978039222612,
+   "tol": 0.15
+  },
+  "valid_u_max": 1.0,
+  "note": "midarm pull governs; ratio watches hand/C"
+ },
+ "not_converged": [],
+ "governing_peak": {
+  "fe_vm_MPa": 84.13,
+  "fe_at_B": [
+   -218.638,
+   13.6,
+   -1.952
+  ],
+  "twin_vm_MPa": 84.04,
+  "twin_u": 0.3045,
+  "twin_at_B": [
+   -218.804,
+   13.6,
+   -1.862
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 84.04,
+  "at_B": [
+   -218.804,
+   13.6,
+   -1.862
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-COCK (docs/fe/cocking/fe_cock.py), platearm_rear_stop_e40",
+ "fe_case": "platearm_rear_stop_e40",
+ "fe_key": "f23f79a14a8851f9",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.188,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0081,
+  "element_size_at_peak_mm": 0.284,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -0.11,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 187,
+  "n_surface_points": 2244,
+  "max_rel_diff_pct": 0.42,
+  "p95_rel_diff_pct": 0.05,
+  "median_vertex_to_fe_mm": 0.0008,
+  "max_vertex_to_fe_mm": 0.465
+ }
+}

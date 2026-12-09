@@ -298,7 +298,8 @@ export class Animator {
     for (const [id, p] of Object.entries(map.parts)) {
       const nodes = p.nodes.map((n) => byNode[n]).filter(Boolean);
       const plane = Math.abs(p.cad_pose?.axis_B?.[2] ?? 0) > 0.5 ? "XY" : "XZ";
-      this.rigid[id] = { id, plane, cad: p.cad_pose, nodes, animated: p.animated === true, reason: p.reason || null, M: new THREE.Matrix4(), basis: "cad", held: false };
+      // TWIN-COCK: ride_with (the iglidur cushions): with no pose of its own in the answer, the part moves with that part
+      this.rigid[id] = { id, plane, cad: p.cad_pose, nodes, animated: p.animated === true, reason: p.reason || null, M: new THREE.Matrix4(), basis: "cad", held: false, rideWith: p.ride_with || null };
       for (const q of nodes) q.mesh.matrixAutoUpdate = false;
     }
     this.missingNodes = Object.values(map.parts).flatMap((p) => p.nodes).filter((n) => !byNode[n]);
@@ -493,6 +494,16 @@ export class Animator {
         continue;
       }
       const got = this.pose(r.id, i);
+      const par = !got && r.rideWith ? this.rigid[r.rideWith] : null;
+      if (par && par.basis !== "cad") {
+        // map order puts the carriage before the cushions, so its matrix of this frame is set
+        r.M.copy(par.M);
+        r.basis = par.basis;
+        r.held = par.held;
+        r.angle = null;
+        this.applyRigid(r);
+        continue;
+      }
       if (!got) {
         r.M.identity();
         r.basis = "cad";

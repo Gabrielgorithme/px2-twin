@@ -159,6 +159,14 @@ def bearing(on, F) -> dict:
     return {"on": on, "bearing": list(map(float, F))}
 
 
+def rot_inertia(origin, axis, torque_Nmm: float, body: int | None = None) -> dict:
+    """D'Alembert angular-acceleration body force yielding zero net force and exact torque_Nmm about axis."""
+    d: dict = {"origin": list(map(float, origin)), "axis": list(map(float, axis)), "torque_Nmm": float(torque_Nmm)}
+    if body is not None:
+        d["body"] = int(body)
+    return {"rot_inertia": d}
+
+
 def contact(slave, master, mu: float = 0.0, k: float | None = None) -> dict:
     """Surface-to-surface contact. slave: the finer or softer or convex side. mu: friction. k: contact stiffness
     MPa/mm (default 20 x the softer E; raise it if the penetration printed is not small)."""
@@ -178,9 +186,19 @@ DEFAULTS = dict(
 )
 
 
+def fix_field(on, global_key: str, label: str | None = None) -> dict:
+    """Submodel boundary: the faces (cut faces of a submodel) take, node by node, the displacement of a finished global
+    solve (its cache key) interpolated with the C3D10 shape functions of the global tet that holds each node. The
+    global's fields.npz must be in the cache; the key names it, so the submodel's own cache key follows the global."""
+    d = {"on": on, "dofs": "xyz", "value": 0.0, "field_key": str(global_key)}
+    if label is not None:
+        d["label"] = str(label)
+    return d
+
+
 def normalise(case: dict) -> dict:
     # Optional additive keys ("ties", "not_converged") stay omitted when not passed so existing cache keys remain valid.
-    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged"}
+    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged", "second_order_linear", "high_order_optimize", "mesh_threads", "solver"}
     if unknown:
         raise FEError(f"unknown case key(s) {sorted(unknown)}; allowed: geometry, {', '.join(sorted(DEFAULTS))}")
     if "geometry" not in case:
@@ -192,6 +210,8 @@ def normalise(case: dict) -> dict:
         raise FEError(f"case name {c['name']!r}: use letters, digits, _ and - only (it names files here and on Winder)")
     if not c["fix"]:
         raise FEError("the case has no 'fix': hold the part somewhere (fe.fix(selector, 'xyz'))")
+    if c.get("solver", "PARDISO") not in ("PARDISO", "SPOOLES", "ITERATIVE CHOLESKY", "ITERATIVE SCALING"):
+        raise FEError(f"solver {c['solver']!r}: PARDISO (default), SPOOLES, ITERATIVE CHOLESKY or ITERATIVE SCALING")
     return json.loads(json.dumps(c))  # tuples -> lists, checks it is JSON-able
 
 
@@ -242,7 +262,8 @@ def geometry_fingerprint(g: dict) -> str:
     if "part" in g:
         from .twin import _sha, mesh_set_info
         minus = list(g.get("minus", [])) + [p for a in g.get("also", []) for p in a.get("minus", [])]
-        return "|".join([mesh_set_info(g.get("mesh_set"))["glb_sha256"]] + [_sha(Path(p)) for p in minus])
+        stls = [a["stl"] for a in g.get("also", []) if "stl" in a]
+        return "|".join([mesh_set_info(g.get("mesh_set"))["glb_sha256"]] + [_sha(Path(p)) for p in minus + stls])
     return ""
 
 

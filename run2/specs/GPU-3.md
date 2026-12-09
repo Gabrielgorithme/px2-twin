@@ -1,7 +1,21 @@
 # Spec for GPU-3: FE picture polish (support artefacts faded, smooth band edges, legend-true option)
 
 Added 2026-12-06 by the coordinator. Part of the TWIN-GPU plan (`run2/specs/TWIN-GPU.md`, read sections 1 (F4),
-2.3, 4 (GPU-3) and 6). Needs GPU-2 merged.
+2.3, 4 (GPU-3) and 6). ~~Needs GPU-2 merged.~~ Coordinator 12-08: it no longer waits for GPU-2, which is parked
+because no field uses superposition. The shader hooks it needs (`uFeHeldDim`, flag 2) are already on main. It runs
+after GPU-MOVE, which also edits `fe_stress.js`. Gabriel 12-08 put "cool looking FEA that looks good animated"
+first, and this is part of that. `docs/handoffs/GPU-2.md` does not exist; skip it.
+
+**Added 12-08 (coordinator review): a steady status badge during playback.** Gabriel's rule for accuracy notes is
+"fine as long as they don't clog the view and are elegantly placed". Measured on main (p2_pick, 250 gr, 372 samples):
+the cam's latched field shows `ratio_drift` over 5-85 % of the draw, and the badge in the part panel and legend
+(`fe_stress.js` around lines 839-874) flips between ok and warn as the load ratio crosses its band.
+- While the timeline plays, show one steady, muted mark per shown field: approximate if any sample of the shown case
+  is approximate.
+- Keep the per-sample status text in the badge's tooltip, and in the badge itself when the timeline is paused.
+- The page still computes nothing: it reads the statuses the server sent.
+- Check: during a 60-step sweep the badge's text and class change at most once (counter), and a paused sample shows
+  its own status.
 
 ### Why
 Three things still make the FE picture harder to read than it should be:

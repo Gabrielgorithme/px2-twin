@@ -1,0 +1,244 @@
+{
+ "entries": [
+  {
+   "part": "25mm Limb#1",
+   "mirror_parts": [
+    {
+     "part": "25mm Limb#2",
+     "mirror_y": false,
+     "mirror_z": 23.4
+    },
+    {
+     "part": "25mm Limb#3",
+     "mirror_y": true
+    },
+    {
+     "part": "25mm Limb#4",
+     "mirror_y": true,
+     "mirror_z": 23.4
+    }
+   ],
+   "beam_field": {
+    "results": "docs/fe/limb/fe_limb_results.json",
+    "state": "latched"
+   },
+   "fe_key": "01135e8deccdfe97",
+   "body": 0,
+   "load_case": "latched_E35",
+   "case_group": "latched",
+   "display_mesh": false,
+   "load": "latched (nut-held, string x -183.135): limb end force 335.7 N per limb (-593.9, -313.1) N per cam, clamp moment -30.87 N m per limb; draw_force probe at the latched string x -183.135 on the nut seat (twin build.py call)",
+   "allowable_MPa": 269.5,
+   "allowable_name": "life strain 0.77 % x limb E 35 GPa (assumed) = 269.5 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
+   "source": "FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), checked against CalculiX NLGEOM at the latched case",
+   "scaling": {
+    "mode": "none",
+    "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between brace and latched; strain not linear in the end force): baked per state"
+   },
+   "not_converged": [
+    {
+     "where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+     "beam_region": "root"
+    },
+    {
+     "where": "tip grip (s > free length, limb end inside the LimbClamp)",
+     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+     "beam_region": "tip"
+    }
+   ]
+  },
+  {
+   "part": "25mm Limb#1",
+   "mirror_parts": [
+    {
+     "part": "25mm Limb#2",
+     "mirror_y": false,
+     "mirror_z": 23.4
+    },
+    {
+     "part": "25mm Limb#3",
+     "mirror_y": true
+    },
+    {
+     "part": "25mm Limb#4",
+     "mirror_y": true,
+     "mirror_z": 23.4
+    }
+   ],
+   "beam_field": {
+    "results": "docs/fe/limb/fe_limb_results.json",
+    "state": "latched_E40"
+   },
+   "fe_key": "853f550b9643035c",
+   "body": 0,
+   "load_case": "latched_E40",
+   "case_group": "latched",
+   "display_mesh": false,
+   "load": "latched, E 40 GPa: limb end force 383.7 N per limb (-678.8, -357.8) N per cam, clamp moment -35.28 N m per limb; draw_force probe at the latched string x -183.135 on the nut seat, E 40 GPa",
+   "allowable_MPa": 308.0,
+   "allowable_name": "life strain 0.77 % x limb E 40 GPa (assumed) = 308.0 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
+   "source": "FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), checked against CalculiX NLGEOM at the latched case",
+   "scaling": {
+    "mode": "none",
+    "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between brace and latched; strain not linear in the end force): baked per state"
+   },
+   "not_converged": [
+    {
+     "where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+     "beam_region": "root"
+    },
+    {
+     "where": "tip grip (s > free length, limb end inside the LimbClamp)",
+     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+     "beam_region": "tip"
+    }
+   ]
+  },
+  {
+   "part": "25mm Limb#1",
+   "mirror_parts": [
+    {
+     "part": "25mm Limb#2",
+     "mirror_y": false,
+     "mirror_z": 23.4
+    },
+    {
+     "part": "25mm Limb#3",
+     "mirror_y": true
+    },
+    {
+     "part": "25mm Limb#4",
+     "mirror_y": true,
+     "mirror_z": 23.4
+    }
+   ],
+   "beam_field": {
+    "results": "docs/fe/limb/fe_limb_results.json",
+    "state": "shot_peak_154gr"
+   },
+   "fe_key": "b92614e258ffe871",
+   "body": 0,
+   "load_case": "shot_peak_154gr_E35",
+   "case_group": "shot_peak",
+   "display_mesh": false,
+   "load": "154 gr shot, clamp-load peak in the string stop: limb end force 52.1 N per limb (-63.5, -82.6) N per cam, clamp moment -7.23 N m per limb; shot_dynamics 154 gr re-run (twin p2_pick family), bow beta -2.660 mm at the clamp stop peak t 7.641 ms, on DRY-PAST's solved past-brace poses (case a)",
+   "allowable_MPa": 269.5,
+   "allowable_name": "life strain 0.77 % x limb E 35 GPa (assumed) = 269.5 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
+   "source": "FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), checked against CalculiX NLGEOM at the latched case",
+   "scaling": {
+    "mode": "none",
+    "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between brace and latched; strain not linear in the end force): baked per state"
+   },
+   "not_converged": [
+    {
+     "where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+     "beam_region": "root"
+    },
+    {
+     "where": "tip grip (s > free length, limb end inside the LimbClamp)",
+     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+     "beam_region": "tip"
+    }
+   ]
+  },
+  {
+   "part": "25mm Limb#1",
+   "mirror_parts": [
+    {
+     "part": "25mm Limb#2",
+     "mirror_y": false,
+     "mirror_z": 23.4
+    },
+    {
+     "part": "25mm Limb#3",
+     "mirror_y": true
+    },
+    {
+     "part": "25mm Limb#4",
+     "mirror_y": true,
+     "mirror_z": 23.4
+    }
+   ],
+   "beam_field": {
+    "results": "docs/fe/limb/fe_limb_results.json",
+    "state": "dry_fire"
+   },
+   "fe_key": "9eda061a6d222581",
+   "body": 0,
+   "load_case": "dry_fire_EA300_E35",
+   "case_group": "dry_fire",
+   "display_mesh": false,
+   "load": "dry fire EA 300 kN, DRY-PAST (a) peak: limb end force 46.7 N per limb (-57.4, -73.7) N per cam, clamp moment -6.39 N m per limb; DRY-PAST case (a) dry-fire peak, bow at beta -5.66 mm, solved past-brace pose",
+   "allowable_MPa": 269.5,
+   "allowable_name": "life strain 0.77 % x limb E 35 GPa (assumed) = 269.5 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
+   "source": "FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), checked against CalculiX NLGEOM at the latched case",
+   "scaling": {
+    "mode": "none",
+    "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between brace and latched; strain not linear in the end force): baked per state"
+   },
+   "not_converged": [
+    {
+     "where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+     "beam_region": "root"
+    },
+    {
+     "where": "tip grip (s > free length, limb end inside the LimbClamp)",
+     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+     "beam_region": "tip"
+    }
+   ]
+  },
+  {
+   "part": "25mm Limb#1",
+   "mirror_parts": [
+    {
+     "part": "25mm Limb#2",
+     "mirror_y": false,
+     "mirror_z": 23.4
+    },
+    {
+     "part": "25mm Limb#3",
+     "mirror_y": true
+    },
+    {
+     "part": "25mm Limb#4",
+     "mirror_y": true,
+     "mirror_z": 23.4
+    }
+   ],
+   "beam_field": {
+    "results": "docs/fe/limb/fe_limb_results.json",
+    "state": "brace"
+   },
+   "fe_key": "35ca6f130a61797a",
+   "body": 0,
+   "load_case": "brace_E35",
+   "case_group": null,
+   "display_mesh": false,
+   "load": "brace (at rest, strung): limb end force 52.9 N per limb (-58.5, -88.2) N per cam, clamp moment -7.98 N m per limb; draw_force brace (twin p2_pick, run_build)",
+   "allowable_MPa": 269.5,
+   "allowable_name": "life strain 0.77 % x limb E 35 GPa (assumed) = 269.5 MPa fibre stress (DESIGN_LOCK 2, rows.json limb_strain)",
+   "source": "FE-LIMB beam field: draw_force elastica re-shot to the sim's pose (docs/fe/limb/fe_limb.py), checked against CalculiX NLGEOM at the latched case",
+   "scaling": {
+    "mode": "none",
+    "note": "large-deflection elastica (tip turns 5-10 deg, axle moves ~40 mm between brace and latched; strain not linear in the end force): baked per state"
+   },
+   "not_converged": [
+    {
+     "where": "root clamp and R40 retainer crown (s < 0, limb inside the RearLimbHolder / retainers)",
+     "note": "draw_force holds the limb in a rigid clamp at s = 0: the clamp-edge contact peak and the retainer crown are not modelled (STR-10 two-support root: 0.742 % for the 0.770 % rigid sizing); masked",
+     "beam_region": "root"
+    },
+    {
+     "where": "tip grip (s > free length, limb end inside the LimbClamp)",
+     "note": "rigid tip grip in draw_force: the load transfer from the LimbClamp is not modelled; masked",
+     "beam_region": "tip"
+    }
+   ]
+  }
+ ]
+}

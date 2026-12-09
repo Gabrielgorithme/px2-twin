@@ -1,0 +1,1291 @@
+{
+ "nut_step_sha256": "26183262b974b765f7555e08bdeffcbc21c23fff48278a43d63b650b4b55c45b",
+ "cases": {
+  "600_mu030_coarse": {
+   "key": "e736432bab008a41",
+   "F_N": 600.0,
+   "n_nodes": 27345,
+   "n_elements": 15288,
+   "mem_GB": 0.904,
+   "solve_s": 186.4,
+   "max_disp_mm": 0.0676,
+   "equilibrium": {
+    "applied_N": [
+     600.0,
+     0.0,
+     0.0
+    ],
+    "reaction_N": [
+     -600.0,
+     0.0,
+     -0.0
+    ],
+    "net_residual_N": [
+     -0.0,
+     0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "N_ns_fe_N": 1005.9,
+   "T_ns_fe_N": -301.7,
+   "R_pin_fe_N": 1073.7,
+   "peak_cpress_MPa": 1552.2,
+   "max_penetration_mm": 0.00246,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 434.3745078008568,
+     "at": [
+      -189.41515670431605,
+      -0.02789403152726061,
+      14.17222181795703
+     ],
+     "nodes": 27345
+    }
+   ],
+   "spots": {
+    "riser_R1_0": {
+     "s1_MPa": 499.7,
+     "vm_MPa": 424.5,
+     "s3_MPa": 49.8,
+     "at_B": [
+      -189.357,
+      -1.33,
+      14.258
+     ]
+    },
+    "blend_R1_0": {
+     "s1_MPa": 258.1,
+     "vm_MPa": 244.6,
+     "s3_MPa": 7.9,
+     "at_B": [
+      -189.228,
+      -1.775,
+      15.124
+     ]
+    },
+    "catch_face_excl": {
+     "s1_MPa": 243.0,
+     "vm_MPa": 170.2,
+     "at_B": [
+      -191.718,
+      2.07,
+      13.708
+     ]
+    },
+    "tip_R0_15_s1": {
+     "s1_MPa": 50.0,
+     "vm_MPa": 159.0,
+     "s3_MPa": -128.4,
+     "at_B": [
+      -192.573,
+      -3.312,
+      13.084
+     ]
+    },
+    "tip_R0_15_vm": {
+     "s1_MPa": 40.7,
+     "vm_MPa": 185.9,
+     "s3_MPa": -165.8,
+     "at_B": [
+      -192.513,
+      3.312,
+      13.386
+     ]
+    },
+    "bore_ligament": {
+     "s1_MPa": 183.2,
+     "vm_MPa": 171.4,
+     "s3_MPa": -1.7,
+     "at_B": [
+      -187.414,
+      -0.276,
+      16.463
+     ]
+    },
+    "nut_pin_vm": {
+     "s1_MPa": 225.0,
+     "vm_MPa": 220.3,
+     "s3_MPa": -13.7,
+     "at_B": [
+      -187.061,
+      2.995,
+      17.047
+     ]
+    },
+    "nut_pin_shoulder_vm": {
+     "s1_MPa": -29.1,
+     "vm_MPa": 261.8,
+     "s3_MPa": -298.8,
+     "at_B": [
+      -185.853,
+      3.408,
+      14.506
+     ]
+    }
+   }
+  },
+  "600_mu030": {
+   "key": "719b569211589c03",
+   "F_N": 600.0,
+   "n_nodes": 34474,
+   "n_elements": 19949,
+   "mem_GB": 1.297,
+   "solve_s": 434.3,
+   "max_disp_mm": 0.0717,
+   "equilibrium": {
+    "applied_N": [
+     600.0,
+     0.0,
+     0.0
+    ],
+    "reaction_N": [
+     -600.0,
+     -0.0,
+     0.0
+    ],
+    "net_residual_N": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "N_ns_fe_N": 1043.1,
+   "T_ns_fe_N": -313.1,
+   "R_pin_fe_N": 1106.5,
+   "peak_cpress_MPa": 2175.5,
+   "max_penetration_mm": 0.00345,
+   "convergence": "two-density smooth fields (h_riser 0.50 -> 0.26 mm): s1 499.7 -> 518.0 MPa (+3.5 %), vm 424.5 -> 453.7 MPa (+6.4 % raw, +3.0 % per N_ns)",
+   "converged": true,
+   "change_pct": 3.53,
+   "peaks_by_pass": [
+    {
+     "pass": "coarse_h0.50",
+     "s1": 499.7,
+     "vm": 424.5,
+     "N_ns_N": 1005.9,
+     "nodes": 27345
+    },
+    {
+     "pass": "fine_h0.26",
+     "s1": 518.0,
+     "vm": 453.7,
+     "N_ns_N": 1043.1,
+     "nodes": 34474
+    }
+   ],
+   "spots": {
+    "riser_R1_0": {
+     "s1_MPa": 518.0,
+     "vm_MPa": 453.7,
+     "s3_MPa": 27.0,
+     "at_B": [
+      -189.369,
+      -0.63,
+      14.238
+     ]
+    },
+    "blend_R1_0": {
+     "s1_MPa": 250.0,
+     "vm_MPa": 240.1,
+     "s3_MPa": -3.2,
+     "at_B": [
+      -189.227,
+      0.237,
+      15.11
+     ]
+    },
+    "catch_face_excl": {
+     "s1_MPa": 298.3,
+     "vm_MPa": 258.3,
+     "at_B": [
+      -191.694,
+      3.122,
+      13.709
+     ]
+    },
+    "tip_R0_15_s1": {
+     "s1_MPa": 54.1,
+     "vm_MPa": 167.2,
+     "s3_MPa": -133.8,
+     "at_B": [
+      -192.55,
+      3.312,
+      12.876
+     ]
+    },
+    "tip_R0_15_vm": {
+     "s1_MPa": 47.5,
+     "vm_MPa": 193.7,
+     "s3_MPa": -166.6,
+     "at_B": [
+      -192.52,
+      3.312,
+      13.254
+     ]
+    },
+    "bore_ligament": {
+     "s1_MPa": 177.1,
+     "vm_MPa": 168.8,
+     "s3_MPa": -4.4,
+     "at_B": [
+      -187.437,
+      -0.732,
+      16.382
+     ]
+    },
+    "nut_pin_vm": {
+     "s1_MPa": 191.0,
+     "vm_MPa": 290.3,
+     "s3_MPa": -143.4,
+     "at_B": [
+      -187.465,
+      2.94,
+      15.748
+     ]
+    },
+    "nut_pin_shoulder_vm": {
+     "s1_MPa": -110.9,
+     "vm_MPa": 368.9,
+     "s3_MPa": -491.0,
+     "at_B": [
+      -186.089,
+      3.563,
+      14.503
+     ]
+    }
+   },
+   "change_vm_pct": 6.44,
+   "change_vm_norm_pct": 2.98
+  },
+  "600_mu015": {
+   "key": "e51fa52ad2f8c301",
+   "F_N": 600.0,
+   "n_nodes": 34465,
+   "n_elements": 19941,
+   "mem_GB": 1.277,
+   "solve_s": 190.9,
+   "max_disp_mm": 0.069,
+   "equilibrium": {
+    "applied_N": [
+     600.0,
+     0.0,
+     0.0
+    ],
+    "reaction_N": [
+     -600.0,
+     0.0,
+     0.0
+    ],
+    "net_residual_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "N_ns_fe_N": 985.6,
+   "T_ns_fe_N": -148.1,
+   "R_pin_fe_N": 1107.4,
+   "peak_cpress_MPa": 2090.5,
+   "max_penetration_mm": 0.00332,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 416.6895871046906,
+     "at": [
+      -189.39899516916276,
+      1.2950559709203437,
+      14.194285540275756
+     ],
+     "nodes": 34465
+    }
+   ],
+   "spots": {
+    "riser_R1_0": {
+     "s1_MPa": 467.4,
+     "vm_MPa": 409.5,
+     "s3_MPa": 24.0,
+     "at_B": [
+      -189.369,
+      -0.63,
+      14.238
+     ]
+    },
+    "blend_R1_0": {
+     "s1_MPa": 235.6,
+     "vm_MPa": 224.1,
+     "s3_MPa": -0.3,
+     "at_B": [
+      -189.227,
+      -0.237,
+      15.11
+     ]
+    },
+    "catch_face_excl": {
+     "s1_MPa": 204.9,
+     "vm_MPa": 173.3,
+     "at_B": [
+      -191.694,
+      3.122,
+      13.709
+     ]
+    },
+    "tip_R0_15_s1": {
+     "s1_MPa": 42.7,
+     "vm_MPa": 142.5,
+     "s3_MPa": -116.5,
+     "at_B": [
+      -192.55,
+      3.312,
+      12.876
+     ]
+    },
+    "tip_R0_15_vm": {
+     "s1_MPa": 36.1,
+     "vm_MPa": 160.9,
+     "s3_MPa": -140.8,
+     "at_B": [
+      -192.52,
+      3.312,
+      13.254
+     ]
+    },
+    "bore_ligament": {
+     "s1_MPa": 161.6,
+     "vm_MPa": 156.4,
+     "s3_MPa": -7.2,
+     "at_B": [
+      -187.437,
+      -0.732,
+      16.382
+     ]
+    },
+    "nut_pin_vm": {
+     "s1_MPa": 202.4,
+     "vm_MPa": 290.5,
+     "s3_MPa": -130.7,
+     "at_B": [
+      -187.465,
+      2.94,
+      15.748
+     ]
+    },
+    "nut_pin_shoulder_vm": {
+     "s1_MPa": -92.3,
+     "vm_MPa": 363.8,
+     "s3_MPa": -471.2,
+     "at_B": [
+      -186.089,
+      3.563,
+      14.503
+     ]
+    }
+   }
+  },
+  "517_mu030": {
+   "key": "6d201909ab7bce22",
+   "F_N": 517.0,
+   "n_nodes": 34511,
+   "n_elements": 19970,
+   "mem_GB": 1.275,
+   "solve_s": 187.3,
+   "max_disp_mm": 0.062,
+   "equilibrium": {
+    "applied_N": [
+     517.0,
+     0.0,
+     0.0
+    ],
+    "reaction_N": [
+     -517.0,
+     0.0,
+     -0.0
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "N_ns_fe_N": 898.7,
+   "T_ns_fe_N": -269.7,
+   "R_pin_fe_N": 953.4,
+   "peak_cpress_MPa": 1958.0,
+   "max_penetration_mm": 0.00311,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 398.9992986104015,
+     "at": [
+      -189.39899516916276,
+      1.2950559709203437,
+      14.194285540275756
+     ],
+     "nodes": 34511
+    }
+   ],
+   "spots": {
+    "riser_R1_0": {
+     "s1_MPa": 446.3,
+     "vm_MPa": 390.9,
+     "s3_MPa": 23.2,
+     "at_B": [
+      -189.369,
+      -0.63,
+      14.238
+     ]
+    },
+    "blend_R1_0": {
+     "s1_MPa": 215.4,
+     "vm_MPa": 206.9,
+     "s3_MPa": -2.8,
+     "at_B": [
+      -189.227,
+      0.237,
+      15.11
+     ]
+    },
+    "catch_face_excl": {
+     "s1_MPa": 256.1,
+     "vm_MPa": 221.8,
+     "at_B": [
+      -191.694,
+      3.122,
+      13.709
+     ]
+    },
+    "tip_R0_15_s1": {
+     "s1_MPa": 46.6,
+     "vm_MPa": 143.7,
+     "s3_MPa": -114.9,
+     "at_B": [
+      -192.55,
+      3.312,
+      12.876
+     ]
+    },
+    "tip_R0_15_vm": {
+     "s1_MPa": 41.0,
+     "vm_MPa": 166.3,
+     "s3_MPa": -142.8,
+     "at_B": [
+      -192.52,
+      3.312,
+      13.254
+     ]
+    },
+    "bore_ligament": {
+     "s1_MPa": 152.7,
+     "vm_MPa": 145.6,
+     "s3_MPa": -3.9,
+     "at_B": [
+      -187.437,
+      -0.732,
+      16.382
+     ]
+    },
+    "nut_pin_vm": {
+     "s1_MPa": 156.0,
+     "vm_MPa": 242.1,
+     "s3_MPa": -123.0,
+     "at_B": [
+      -187.465,
+      2.94,
+      15.748
+     ]
+    },
+    "nut_pin_shoulder_vm": {
+     "s1_MPa": -90.1,
+     "vm_MPa": 305.5,
+     "s3_MPa": -405.2,
+     "at_B": [
+      -186.09,
+      3.561,
+      14.504
+     ]
+    }
+   }
+  },
+  "517_mu015": {
+   "key": "b3e1ccfdd0a8bcd4",
+   "F_N": 517.0,
+   "n_nodes": 34825,
+   "n_elements": 20171,
+   "mem_GB": 1.324,
+   "solve_s": 80.4,
+   "max_disp_mm": 0.0602,
+   "equilibrium": {
+    "applied_N": [
+     517.0,
+     0.0,
+     0.0
+    ],
+    "reaction_N": [
+     -517.0,
+     0.0,
+     0.0
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "N_ns_fe_N": 849.2,
+   "T_ns_fe_N": -127.6,
+   "R_pin_fe_N": 954.2,
+   "peak_cpress_MPa": 1858.5,
+   "max_penetration_mm": 0.00295,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 358.8256188422535,
+     "at": [
+      -189.34483763855053,
+      0.8274150049067924,
+      14.279117649261396
+     ],
+     "nodes": 34825
+    }
+   ],
+   "spots": {
+    "riser_R1_0": {
+     "s1_MPa": 408.6,
+     "vm_MPa": 356.1,
+     "s3_MPa": 24.5,
+     "at_B": [
+      -189.313,
+      0.545,
+      14.34
+     ]
+    },
+    "blend_R1_0": {
+     "s1_MPa": 203.9,
+     "vm_MPa": 194.1,
+     "s3_MPa": -0.7,
+     "at_B": [
+      -189.227,
+      0.237,
+      15.11
+     ]
+    },
+    "catch_face_excl": {
+     "s1_MPa": 179.7,
+     "vm_MPa": 151.2,
+     "at_B": [
+      -191.694,
+      3.122,
+      13.709
+     ]
+    },
+    "tip_R0_15_s1": {
+     "s1_MPa": 36.6,
+     "vm_MPa": 125.7,
+     "s3_MPa": -103.3,
+     "at_B": [
+      -192.55,
+      3.312,
+      12.876
+     ]
+    },
+    "tip_R0_15_vm": {
+     "s1_MPa": 31.9,
+     "vm_MPa": 148.5,
+     "s3_MPa": -131.4,
+     "at_B": [
+      -192.52,
+      3.312,
+      13.254
+     ]
+    },
+    "bore_ligament": {
+     "s1_MPa": 139.7,
+     "vm_MPa": 136.9,
+     "s3_MPa": -8.6,
+     "at_B": [
+      -187.435,
+      -0.237,
+      16.391
+     ]
+    },
+    "nut_pin_vm": {
+     "s1_MPa": 173.6,
+     "vm_MPa": 252.9,
+     "s3_MPa": -116.0,
+     "at_B": [
+      -187.465,
+      2.94,
+      15.748
+     ]
+    },
+    "nut_pin_shoulder_vm": {
+     "s1_MPa": -69.3,
+     "vm_MPa": 269.6,
+     "s3_MPa": -346.3,
+     "at_B": [
+      -186.089,
+      3.563,
+      14.503
+     ]
+    }
+   }
+  },
+  "600_mu030_pullaway_coarse": {
+   "key": "4659e5ec1939c1cf",
+   "F_N": 600.0,
+   "n_nodes": 26955,
+   "n_elements": 15049,
+   "mem_GB": 0.881,
+   "solve_s": 63.3,
+   "max_disp_mm": 0.0668,
+   "equilibrium": {
+    "applied_N": [
+     600.0,
+     0.0,
+     0.0
+    ],
+    "reaction_N": [
+     -600.0,
+     -0.0,
+     0.0
+    ],
+    "net_residual_N": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "N_ns_fe_N": 863.9,
+   "T_ns_fe_N": -258.6,
+   "R_pin_fe_N": 952.7,
+   "peak_cpress_MPa": 1259.1,
+   "max_penetration_mm": 0.002,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 439.0027242166793,
+     "at": [
+      -189.41515670431605,
+      -0.02789403152726061,
+      14.17222181795703
+     ],
+     "nodes": 26955
+    }
+   ],
+   "spots": {
+    "riser_R1_0": {
+     "s1_MPa": 502.9,
+     "vm_MPa": 428.3,
+     "s3_MPa": 45.2,
+     "at_B": [
+      -189.569,
+      -0.462,
+      14.01
+     ]
+    },
+    "blend_R1_0": {
+     "s1_MPa": 252.9,
+     "vm_MPa": 240.6,
+     "s3_MPa": 7.3,
+     "at_B": [
+      -189.228,
+      -1.775,
+      15.124
+     ]
+    },
+    "catch_face_excl": {
+     "s1_MPa": 383.9,
+     "vm_MPa": 404.8,
+     "at_B": [
+      -192.768,
+      -3.176,
+      13.662
+     ]
+    },
+    "tip_R0_15_s1": {
+     "s1_MPa": 300.6,
+     "vm_MPa": 614.5,
+     "s3_MPa": -391.2,
+     "at_B": [
+      -193.039,
+      3.312,
+      13.378
+     ]
+    },
+    "tip_R0_15_vm": {
+     "s1_MPa": 300.6,
+     "vm_MPa": 614.5,
+     "s3_MPa": -391.2,
+     "at_B": [
+      -193.039,
+      3.312,
+      13.378
+     ]
+    },
+    "bore_ligament": {
+     "s1_MPa": 178.9,
+     "vm_MPa": 166.8,
+     "s3_MPa": -1.0,
+     "at_B": [
+      -187.414,
+      -0.276,
+      16.463
+     ]
+    },
+    "nut_pin_vm": {
+     "s1_MPa": 203.5,
+     "vm_MPa": 196.6,
+     "s3_MPa": -8.3,
+     "at_B": [
+      -187.061,
+      2.995,
+      17.047
+     ]
+    },
+    "nut_pin_shoulder_vm": {
+     "s1_MPa": -25.7,
+     "vm_MPa": 235.8,
+     "s3_MPa": -268.2,
+     "at_B": [
+      -185.853,
+      3.408,
+      14.506
+     ]
+    }
+   }
+  },
+  "600_mu030_pullaway": {
+   "key": "71f2a12fb798e851",
+   "F_N": 600.0,
+   "n_nodes": 33592,
+   "n_elements": 19404,
+   "mem_GB": 1.23,
+   "solve_s": 99.2,
+   "max_disp_mm": 0.0706,
+   "equilibrium": {
+    "applied_N": [
+     600.0,
+     0.0,
+     0.0
+    ],
+    "reaction_N": [
+     -600.0,
+     0.0,
+     -0.0
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "N_ns_fe_N": 891.4,
+   "T_ns_fe_N": -266.9,
+   "R_pin_fe_N": 975.5,
+   "peak_cpress_MPa": 1936.9,
+   "max_penetration_mm": 0.00307,
+   "convergence": "two-density smooth fields (h_riser 0.50 -> 0.26 mm): s1 502.9 -> 516.4 MPa (+2.6 %), vm 428.3 -> 453.8 MPa (+5.6 % raw, +2.6 % per N_ns)",
+   "converged": true,
+   "change_pct": 2.61,
+   "peaks_by_pass": [
+    {
+     "pass": "coarse_h0.50",
+     "s1": 502.9,
+     "vm": 428.3,
+     "N_ns_N": 863.9,
+     "nodes": 26955
+    },
+    {
+     "pass": "fine_h0.26",
+     "s1": 516.4,
+     "vm": 453.8,
+     "N_ns_N": 891.4,
+     "nodes": 33592
+    }
+   ],
+   "spots": {
+    "riser_R1_0": {
+     "s1_MPa": 516.4,
+     "vm_MPa": 453.8,
+     "s3_MPa": 27.0,
+     "at_B": [
+      -189.369,
+      -0.63,
+      14.238
+     ]
+    },
+    "blend_R1_0": {
+     "s1_MPa": 245.0,
+     "vm_MPa": 236.0,
+     "s3_MPa": -3.2,
+     "at_B": [
+      -189.227,
+      0.237,
+      15.11
+     ]
+    },
+    "catch_face_excl": {
+     "s1_MPa": 389.0,
+     "vm_MPa": 370.1,
+     "at_B": [
+      -192.66,
+      -3.174,
+      13.666
+     ]
+    },
+    "tip_R0_15_s1": {
+     "s1_MPa": 284.8,
+     "vm_MPa": 574.2,
+     "s3_MPa": -376.7,
+     "at_B": [
+      -192.89,
+      -2.681,
+      13.397
+     ]
+    },
+    "tip_R0_15_vm": {
+     "s1_MPa": 284.8,
+     "vm_MPa": 574.2,
+     "s3_MPa": -376.7,
+     "at_B": [
+      -192.89,
+      -2.681,
+      13.397
+     ]
+    },
+    "bore_ligament": {
+     "s1_MPa": 169.8,
+     "vm_MPa": 162.2,
+     "s3_MPa": -4.4,
+     "at_B": [
+      -187.437,
+      -0.732,
+      16.382
+     ]
+    },
+    "nut_pin_vm": {
+     "s1_MPa": 173.8,
+     "vm_MPa": 256.2,
+     "s3_MPa": -120.7,
+     "at_B": [
+      -187.465,
+      2.94,
+      15.748
+     ]
+    },
+    "nut_pin_shoulder_vm": {
+     "s1_MPa": -89.5,
+     "vm_MPa": 324.0,
+     "s3_MPa": -425.0,
+     "at_B": [
+      -186.089,
+      3.563,
+      14.503
+     ]
+    }
+   },
+   "change_vm_pct": 5.62,
+   "change_vm_norm_pct": 2.61
+  }
+ },
+ "sensitivity": {
+  "pin_contact_600_mu030": {
+   "key": "e311fc1757d20611",
+   "F_N": 600.0,
+   "n_nodes": 27406,
+   "n_elements": 15339,
+   "mem_GB": 0.789,
+   "solve_s": 227.4,
+   "max_disp_mm": 0.0678,
+   "equilibrium": {
+    "applied_N": [
+     600.0,
+     0.0,
+     0.0
+    ],
+    "reaction_N": [
+     -600.0,
+     0.0,
+     -0.0
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "N_ns_fe_N": 957.4,
+   "T_ns_fe_N": -203.4,
+   "R_pin_fe_N": 1059.8,
+   "peak_cpress_MPa": 1862.6,
+   "max_penetration_mm": 0.00443,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 406.3339354735372,
+     "at": [
+      -189.30955491294603,
+      0.05078074458082171,
+      14.346956115782802
+     ],
+     "nodes": 27406
+    }
+   ],
+   "spots": {
+    "riser_R1_0": {
+     "s1_MPa": 468.0,
+     "vm_MPa": 398.1,
+     "s3_MPa": 41.8,
+     "at_B": [
+      -189.356,
+      -1.04,
+      14.26
+     ]
+    },
+    "blend_R1_0": {
+     "s1_MPa": 236.6,
+     "vm_MPa": 230.3,
+     "s3_MPa": -5.2,
+     "at_B": [
+      -189.228,
+      0.751,
+      15.117
+     ]
+    },
+    "catch_face_excl": {
+     "s1_MPa": 204.7,
+     "vm_MPa": 135.4,
+     "at_B": [
+      -191.718,
+      2.07,
+      13.708
+     ]
+    },
+    "tip_R0_15_s1": {
+     "s1_MPa": 38.8,
+     "vm_MPa": 129.7,
+     "s3_MPa": -105.6,
+     "at_B": [
+      -192.581,
+      3.312,
+      12.789
+     ]
+    },
+    "tip_R0_15_vm": {
+     "s1_MPa": 38.2,
+     "vm_MPa": 155.7,
+     "s3_MPa": -134.0,
+     "at_B": [
+      -192.573,
+      3.312,
+      13.084
+     ]
+    },
+    "bore_ligament": {
+     "s1_MPa": 236.7,
+     "vm_MPa": 278.2,
+     "s3_MPa": -76.4,
+     "at_B": [
+      -187.419,
+      1.931,
+      16.446
+     ]
+    },
+    "nut_pin_vm": {
+     "s1_MPa": 219.9,
+     "vm_MPa": 263.0,
+     "s3_MPa": -58.2,
+     "at_B": [
+      -187.061,
+      2.995,
+      17.047
+     ]
+    },
+    "nut_pin_shoulder_vm": {
+     "s1_MPa": -84.5,
+     "vm_MPa": 270.4,
+     "s3_MPa": -356.7,
+     "at_B": [
+      -185.244,
+      3.781,
+      14.697
+     ]
+    }
+   }
+  },
+  "zeroslip_600_mu030": {
+   "key": "26ac47cd6d1f7d6a",
+   "F_N": 600.0,
+   "n_nodes": 33777,
+   "n_elements": 19406,
+   "mem_GB": 1.147,
+   "solve_s": 163.4,
+   "max_disp_mm": 0.047,
+   "equilibrium": {
+    "applied_N": [
+     600.0,
+     0.0,
+     0.0
+    ],
+    "reaction_N": [
+     -600.0,
+     -0.0,
+     -0.0
+    ],
+    "net_residual_N": [
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "N_ns_fe_N": 755.7,
+   "T_ns_fe_N": 114.0,
+   "R_pin_fe_N": 1058.1,
+   "peak_cpress_MPa": 1682.9,
+   "max_penetration_mm": 0.00267,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 628.991251138394,
+     "at": [
+      -192.0043440889413,
+      -3.3125,
+      13.69498987670065
+     ],
+     "nodes": 33777
+    }
+   ],
+   "spots": {
+    "riser_R1_0": {
+     "s1_MPa": 319.3,
+     "vm_MPa": 279.6,
+     "s3_MPa": 19.1,
+     "at_B": [
+      -189.36,
+      0.356,
+      14.253
+     ]
+    },
+    "blend_R1_0": {
+     "s1_MPa": 173.5,
+     "vm_MPa": 171.9,
+     "s3_MPa": -2.4,
+     "at_B": [
+      -189.229,
+      -1.315,
+      15.145
+     ]
+    },
+    "catch_face_excl": {
+     "s1_MPa": 109.9,
+     "vm_MPa": 87.8,
+     "at_B": [
+      -192.466,
+      -3.169,
+      13.675
+     ]
+    },
+    "tip_R0_15_s1": {
+     "s1_MPa": 22.3,
+     "vm_MPa": 43.9,
+     "s3_MPa": -28.3,
+     "at_B": [
+      -192.547,
+      3.312,
+      13.384
+     ]
+    },
+    "tip_R0_15_vm": {
+     "s1_MPa": 16.8,
+     "vm_MPa": 75.9,
+     "s3_MPa": -66.1,
+     "at_B": [
+      -192.563,
+      -3.312,
+      12.861
+     ]
+    },
+    "bore_ligament": {
+     "s1_MPa": 169.5,
+     "vm_MPa": 161.1,
+     "s3_MPa": 3.1,
+     "at_B": [
+      -189.221,
+      -2.898,
+      16.672
+     ]
+    },
+    "nut_pin_vm": {
+     "s1_MPa": 147.4,
+     "vm_MPa": 201.4,
+     "s3_MPa": -83.8,
+     "at_B": [
+      -186.064,
+      2.925,
+      16.776
+     ]
+    },
+    "nut_pin_shoulder_vm": {
+     "s1_MPa": 286.5,
+     "vm_MPa": 243.2,
+     "s3_MPa": 28.1,
+     "at_B": [
+      -187.385,
+      -3.606,
+      16.543
+     ]
+    }
+   }
+  },
+  "pin_y40_600_mu030": {
+   "key": "b1182839aeb07dbd",
+   "F_N": 600.0,
+   "n_nodes": 34710,
+   "n_elements": 20106,
+   "mem_GB": 1.312,
+   "solve_s": 84.7,
+   "max_disp_mm": 0.0766,
+   "equilibrium": {
+    "applied_N": [
+     600.0,
+     0.0,
+     0.0
+    ],
+    "reaction_N": [
+     -600.0,
+     0.0,
+     -0.0
+    ],
+    "net_residual_N": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "rel_error_pct": 0.0
+   },
+   "N_ns_fe_N": 1043.1,
+   "T_ns_fe_N": -313.2,
+   "R_pin_fe_N": 1106.4,
+   "peak_cpress_MPa": 1541.4,
+   "max_penetration_mm": 0.00245,
+   "convergence": "not checked (converge=False): one mesh only",
+   "converged": null,
+   "change_pct": null,
+   "peaks_by_pass": [
+    {
+     "vm": 461.41319239095486,
+     "at": [
+      -189.35730163506068,
+      0.39878199340675924,
+      14.25785299785643
+     ],
+     "nodes": 34710
+    }
+   ],
+   "spots": {
+    "riser_R1_0": {
+     "s1_MPa": 514.9,
+     "vm_MPa": 457.3,
+     "s3_MPa": 20.0,
+     "at_B": [
+      -189.376,
+      -0.764,
+      14.228
+     ]
+    },
+    "blend_R1_0": {
+     "s1_MPa": 251.7,
+     "vm_MPa": 242.0,
+     "s3_MPa": -3.9,
+     "at_B": [
+      -189.227,
+      -0.578,
+      15.103
+     ]
+    },
+    "catch_face_excl": {
+     "s1_MPa": 304.4,
+     "vm_MPa": 266.6,
+     "at_B": [
+      -191.714,
+      -3.174,
+      13.708
+     ]
+    },
+    "tip_R0_15_s1": {
+     "s1_MPa": 54.3,
+     "vm_MPa": 173.1,
+     "s3_MPa": -139.2,
+     "at_B": [
+      -192.55,
+      -3.312,
+      12.876
+     ]
+    },
+    "tip_R0_15_vm": {
+     "s1_MPa": 44.2,
+     "vm_MPa": 210.1,
+     "s3_MPa": -187.3,
+     "at_B": [
+      -192.52,
+      -3.312,
+      13.254
+     ]
+    },
+    "bore_ligament": {
+     "s1_MPa": 182.4,
+     "vm_MPa": 176.0,
+     "s3_MPa": -7.9,
+     "at_B": [
+      -187.435,
+      -1.656,
+      16.391
+     ]
+    },
+    "nut_pin_vm": {
+     "s1_MPa": 153.8,
+     "vm_MPa": 272.3,
+     "s3_MPa": -160.6,
+     "at_B": [
+      -187.465,
+      2.94,
+      15.748
+     ]
+    },
+    "nut_pin_shoulder_vm": {
+     "s1_MPa": -63.4,
+     "vm_MPa": 374.1,
+     "s3_MPa": -447.3,
+     "at_B": [
+      -185.559,
+      3.817,
+      14.562
+     ]
+    }
+   }
+  }
+ }
+}

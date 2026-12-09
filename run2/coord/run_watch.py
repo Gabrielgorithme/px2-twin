@@ -1,0 +1,191 @@
+"""Run watch for the coordinator (written in Run 3, 12-08). Prints one line per event and keeps running.
+
+Run it under the coordinator's Monitor tool (each line is a notification):
+    python -I C:/PX2work/main/run2/coord/run_watch.py [--milestone ID,ID,...]
+It polls every 30 s. At start it prints one STATE line, then only changes:
+  NEEDS_HUMAN <id>       a task newly parked with a question (decide it or ask Gabriel)
+  REWORK <id>            a task sent back by its audit or merge
+  MERGE_RETRY <id>       a merge failed and will be retried
+  DONE <id>              a task merged
+  MAIN_RED               run2_state/MAIN_RED.md appeared or changed
+  RUN_DOWN / RUN_UP      run2.py process gone, or live.json not updated for 5 min
+  WINDER_RUNNER_STALE    the FE runner heartbeat is older than 2 min (solves fall back to direct SSH)
+  WINDER_AWAY on|off     the runner switched to or from serving every solve on msi
+  WINDER_KILLED          winder_runner.log says it killed a Winder solve
+  MEMORY_LOW             free RAM or free commit below 0.5 GB, two readings in a row
+  DASHBOARD_DOWN / _UP   http://127.0.0.1:8765 did not answer twice in a row
+  IDLE_WORKER            fewer tasks running than workers and nothing ready, two readings in a row
+  FULL_BG <text>         the background full suite on main: a green cycle, red files, load-sensitive files, a problem
+  MILESTONE              every task named in --milestone is done (Run 3: the part FE tasks; push to Gabriel)
+Read-only: it changes nothing.
+"""
+import json, os, subprocess, sys, time, urllib.request
+
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+STATE = "C:/PX2work/run2_state"
+QUEUE = "C:/PX2work/main/run2/QUEUE.json"
+QDIR = "C:/PX2work/fe_cache/_winder_queue"
+MILESTONE = next((a.split("=", 1)[1] if "=" in a else sys.argv[i + 1] for i, a in enumerate(sys.argv)
+                  if a.startswith("--milestone")), "")
+MILESTONE = [x for x in MILESTONE.split(",") if x]
+READY = ("todo", "rework", "needs_audit", "merge_queue", "merge_retry")
+MEM_PS = ("$o=Get-CimInstance Win32_OperatingSystem;'{0} {1}' -f $o.FreePhysicalMemory,$o.FreeVirtualMemory")
+
+
+def say(msg: str) -> None:
+    print(f"{time.strftime('%H:%M')} {msg}", flush=True)
+
+
+def load(path: str):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def run_alive() -> bool:
+    out = subprocess.run(["powershell", "-NoProfile", "-Command",
+                          "[bool](Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'run2\\.py.* run ' })"],
+                         capture_output=True, text=True).stdout.strip()
+    return out != "False"
+
+
+def memory():
+    try:
+        out = subprocess.run(["powershell", "-NoProfile", "-Command", MEM_PS], capture_output=True, text=True).stdout.split()
+        return float(out[0]) / 1048576, float(out[1]) / 1048576
+    except Exception:
+        return None
+
+
+def dashboard_ok() -> bool:
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:8765/", timeout=10) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def mtime(path: str) -> float:
+    try:
+        return os.path.getmtime(path)
+    except OSError:
+        return 0.0
+
+
+def main() -> None:
+    st0 = (load(f"{STATE}/state.json") or {}).get("tasks", {})
+    prev = {k: v.get("status") for k, v in st0.items()}
+    say("STATE " + " ".join(f"{k}:{s}" for k, s in sorted(prev.items()) if s not in ("done", "todo")))
+    red_m = mtime(f"{STATE}/MAIN_RED.md")
+    run_up, runner_ok, dash_ok, away = True, True, True, None
+    mem_bad = dash_bad = idle_n = 0
+    lp0 = f"{STATE}/winder_runner.log"
+    log_size = os.path.getsize(lp0) if os.path.exists(lp0) else 0
+    fe_announced = not MILESTONE or all(prev.get(t) == "done" for t in MILESTONE)
+    runlog = f"{STATE}/run3.log"
+    runlog_pos = os.path.getsize(runlog) if os.path.exists(runlog) else 0
+    while True:
+        try:
+            # FULL_BG: the background full suite's outcomes (run2.py, 12-09). run3.log mixes UTF-16 (the run's own
+            # redirect) and UTF-8 (start_run.ps1), so NUL bytes are dropped and the rest read as UTF-8.
+            if os.path.exists(runlog):
+                size = os.path.getsize(runlog)
+                if size < runlog_pos:
+                    runlog_pos = 0
+                if size > runlog_pos:
+                    with open(runlog, "rb") as f:
+                        f.seek(runlog_pos)
+                        chunk = f.read(size - runlog_pos)
+                    runlog_pos = size
+                    for line in chunk.replace(b"\x00", b"").decode("utf-8", "ignore").splitlines():
+                        if "background full suite:" in line and any(w in line for w in (
+                                "green", "red:", "left out", "cannot make", "do not collect", "load-sensitive")):
+                            say("FULL_BG " + line.split("background full suite:", 1)[1].strip()[:220])
+            st = (load(f"{STATE}/state.json") or {}).get("tasks")
+            if st:
+                for k, v in st.items():
+                    s, p = v.get("status"), prev.get(k)
+                    if s != p:
+                        if s == "needs_human":
+                            say(f"NEEDS_HUMAN {k}: {(v.get('summary') or '')[:200]}")
+                        elif (s == "rework" and p in ("doing", "auditing", "merge_queue", "needs_audit")) or \
+                                (s == "doing" and p in ("auditing", "merge_queue", "merge_retry", "needs_audit")):
+                            say(f"REWORK {k}")      # the second form: sent back and re-dispatched within one poll
+                        elif s == "merge_retry":
+                            say(f"MERGE_RETRY {k}")
+                        elif s == "done":
+                            say(f"DONE {k}")
+                prev = {k: v.get("status") for k, v in st.items()}
+                if not fe_announced and all(prev.get(t) == "done" for t in MILESTONE):
+                    say("MILESTONE done: " + " ".join(MILESTONE))
+                    fe_announced = True
+
+            m = mtime(f"{STATE}/MAIN_RED.md")
+            if m and m != red_m:
+                say("MAIN_RED run2_state/MAIN_RED.md written: main is red")
+            red_m = m
+
+            live = load(f"{STATE}/live.json") or {}
+            up = run_alive() and (time.time() - mtime(f"{STATE}/live.json") < 300)
+            if up != run_up:
+                say("RUN_UP" if up else "RUN_DOWN run2.py gone or live.json stale for 5 min")
+            run_up = up
+
+            hb = load(f"{QDIR}/runner_alive.json") or {}
+            ok = time.time() - float(hb.get("t") or 0) < 120
+            if ok != runner_ok:
+                say("WINDER_RUNNER_OK" if ok else "WINDER_RUNNER_STALE heartbeat older than 2 min")
+            runner_ok = ok
+            a = hb.get("winder_away")
+            if away is not None and a is not None and a != away:
+                say(f"WINDER_AWAY {'on' if a else 'off'}")
+            if a is not None:
+                away = a
+
+            lp = f"{STATE}/winder_runner.log"
+            if os.path.exists(lp):
+                size = os.path.getsize(lp)
+                if size > log_size:
+                    with open(lp, encoding="utf-8", errors="replace") as f:
+                        f.seek(log_size)
+                        for line in f.read().splitlines():
+                            if "kill" in line.lower() or "re-running it on msi" in line:
+                                say(f"WINDER_KILLED {line.strip()[:200]}")
+                log_size = size
+
+            mem = memory()
+            if mem:
+                ram, commit = mem
+                mem_bad = mem_bad + 1 if (ram < 0.5 or commit < 0.5) else 0
+                if mem_bad == 2:
+                    say(f"MEMORY_LOW free RAM {ram:.1f} GB, free commit {commit:.1f} GB")
+
+            d = dashboard_ok()
+            dash_bad = 0 if d else dash_bad + 1
+            if dash_ok and dash_bad == 2:
+                say("DASHBOARD_DOWN 8765 not answering")
+                dash_ok = False
+            elif d and not dash_ok:
+                say("DASHBOARD_UP")
+                dash_ok = True
+
+            q = load(QUEUE)
+            if q and st and up:
+                act = live.get("active") or {}
+                workers = int(live.get("workers") or 3)
+                ready = [t["id"] for t in q["tasks"] if t.get("mode") == "auto" and t["id"] not in act
+                         and st.get(t["id"], {}).get("status") in READY and not st[t["id"]].get("held")
+                         and all(st.get(dd, {}).get("status") == "done" for dd in t.get("deps", []))]
+                idle_n = idle_n + 1 if (len(act) < workers and not ready) else 0
+                if idle_n == 2:
+                    held = [k for k, v in st.items() if v.get("held") and v.get("status") != "done"]
+                    say(f"IDLE_WORKER {len(act)}/{workers} running, nothing ready; held: {' '.join(sorted(held))}")
+        except Exception as e:  # one bad read never stops the watch
+            say(f"WATCH_ERROR {type(e).__name__}: {e}")
+        time.sleep(30)
+
+
+if __name__ == "__main__":
+    main()

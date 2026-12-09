@@ -1,0 +1,95 @@
+{
+ "patch_length_mm": 2.998,
+ "family_peak_vm_MPa_per_N": 4.02146,
+ "path_peaks_vm_MPa_per_N": [
+  4.02146,
+  2.2998,
+  3.50851
+ ],
+ "worst_err_path_peak": 0.00421,
+ "worst_err_family_peak": 0.00421,
+ "worst_encoded_err_family_peak": 0.00422,
+ "pass_all": true,
+ "midpoints": [
+  {
+   "path": "front_pin_lower_wall",
+   "station_j": 3.5,
+   "p_mid_mm": -20.325,
+   "z_wall_mm": 14.242,
+   "max_vm_diff_MPa_per_N": 0.01694,
+   "err_norm_path_peak": 0.00421,
+   "err_norm_family_peak": 0.00421,
+   "encoded_err_norm_family_peak": 0.00422,
+   "worst_at_B": [
+    -22.9,
+    7.5,
+    14.06
+   ],
+   "pass_0p02": true
+  },
+  {
+   "path": "front_pin_lower_wall",
+   "station_j": 50.5,
+   "p_mid_mm": -64.975,
+   "z_wall_mm": 14.9,
+   "max_vm_diff_MPa_per_N": 0.00126,
+   "err_norm_path_peak": 0.00031,
+   "err_norm_family_peak": 0.00031,
+   "encoded_err_norm_family_peak": 0.00048,
+   "worst_at_B": [
+    -67.64,
+    3.5,
+    13.83
+   ],
+   "pass_0p02": true
+  },
+  {
+   "path": "rear_pin_lower_wall",
+   "station_j": 32.5,
+   "p_mid_mm": -135.875,
+   "z_wall_mm": 2.9,
+   "max_vm_diff_MPa_per_N": 0.00656,
+   "err_norm_path_peak": 0.00285,
+   "err_norm_family_peak": 0.00163,
+   "encoded_err_norm_family_peak": 0.00156,
+   "worst_at_B": [
+    -138.26,
+    7.5,
+    2.9
+   ],
+   "pass_0p02": true
+  },
+  {
+   "path": "front_pin_lower_wall",
+   "station_j": 150.5,
+   "p_mid_mm": -159.975,
+   "z_wall_mm": 14.9,
+   "max_vm_diff_MPa_per_N": 0.00328,
+   "err_norm_path_peak": 0.00082,
+   "err_norm_family_peak": 0.00082,
+   "encoded_err_norm_family_peak": 0.00081,
+   "worst_at_B": [
+    -161.06,
+    3.5,
+    12.75
+   ],
+   "pass_0p02": true
+  },
+  {
+   "path": "rear_pin_upper_wall",
+   "station_j": 153.5,
+   "p_mid_mm": -178.02,
+   "z_wall_mm": 9.1,
+   "max_vm_diff_MPa_per_N": 0.00365,
+   "err_norm_path_peak": 0.00104,
+   "err_norm_family_peak": 0.00091,
+   "encoded_err_norm_family_peak": 0.00091,
+   "worst_at_B": [
+    -180.27,
+    7.5,
+    10.99
+   ],
+   "pass_0p02": true
+  }
+ ]
+}

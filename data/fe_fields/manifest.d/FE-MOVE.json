@@ -1,0 +1,46 @@
+{
+ "entries": [
+  {
+   "part": "SliderBody_MidPlateV2#1",
+   "mirror_parts": [
+    "MirrorSliderBody_MidPlateV2#1"
+   ],
+   "fe_key": "0be9d9e03202f3f8",
+   "body": 0,
+   "load_case": "L1_cocking_MID_BR_pick_7075",
+   "case_group": "latched",
+   "load": "carriage pins on MidPlateV2 as in px2_2026-12-07_final (CAD stow groove; MID-BR pick point string_x_B -130.14, share 1.0 on MidPlateV2, tied to OutPlateV2 at the two front screws, front screw rings held in y, rear holes held): front [-15.032, -75.162] N (|N1| 150.32 N) at x -107.34, rear [-1.173, -5.865] N (|N2| 11.73 N) at x -127.34; string 140.7 N at E40",
+   "allowable_MPa": 455.0,
+   "allowable_name": "7075-T6 Sy 455 MPa (MID-BR D1)",
+   "source": "FE-EXPORT: MID-BR's pick case on the final CAD plates (docs/fe/crosscheck/mid_br.py pick_final, midbr_pick_final_fronty; d1c49d1a973acd20's drawn-groove plate sits up to 1.31 mm off the CAD's); moving-load stations on its mesh (docs/fe/fe_move/stations_midplate.py --final)",
+   "scaling": {
+    "mode": "moving",
+    "station_cache": "moving_midplate_v3",
+    "ratio": 8,
+    "w_chunk": 32,
+    "max_live_force_N": 356.0890886674828,
+    "ref_load_N": 150.32328416916684,
+    "ref_pins": [
+     {
+      "id": "front_pin_lower_wall",
+      "p_mm": -107.343,
+      "force_N": 150.32328416916684
+     },
+     {
+      "id": "rear_pin_lower_wall",
+      "p_mm": -127.343,
+      "force_N": 11.730726892674477
+     }
+    ],
+    "valid_u_max": 1.0,
+    "note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch) on the final-CAD mesh 0be9d (MidPlateV2 tied to OutPlateV2 at the front screws)."
+   },
+   "not_converged": [],
+   "accuracy": {
+    "level": "approximate",
+    "note": "slot rear end and rear hole up to 0.10 of peak off; bridge reads 9-12 % high (FE-MOVE contact validation on the ungrooved MidPlate-alone mesh a1c13, not repeated); the governing peak at the CAD groove edge (2.23, 6.20, 10.70) is not converged: 81.3 / 104.5 / 115.3 MPa over three halvings (+9.3 % last)"
+   },
+   "peak_to_nearest_vertex": "fe_node"
+  }
+ ]
+}

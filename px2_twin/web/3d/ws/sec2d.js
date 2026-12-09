@@ -3,7 +3,7 @@
 // area, a footer for the values at the cursor. Placement and drawing only: every number comes from the payload or
 // the build's geometry routes.
 import { effortColour, NO_MODEL } from "../effort.js";
-import { themedContext, onTheme, isDark, isThemed } from "./theme.js"; // TWIN-EDGE: one paint theme
+import { themedContext, onTheme, isDark, isBlack, isThemed } from "./theme.js"; // TWIN-EDGE: one paint theme
 
 export const K = {
   ink: "#1d2228",
@@ -23,8 +23,12 @@ export const MONO = '11px Consolas, "Cascadia Mono", ui-monospace, monospace';
 // PERF-W2D: check flag for before/after comparison in w2d_check.js (always false in normal use)
 export const W2D_DEBUG = { oldMode: false };
 
-// fill colour of a load / allowable value on the contour scale (null: no value -> caller draws hatched grey)
+// fill colour of a load / allowable value on the contour scale (null: no value -> the caller draws NO_SIM_STYLE)
 export const loadFill = (u) => (typeof u === "number" && Number.isFinite(u) ? effortColour(u) : null);
+// Gabriel 12-09 ("the parts with no sim data are still the old grey"): a part with no sim value is the 3D view's plain
+// grey #6f747c (effort.js NO_MODEL), opaque, no hatch, in every 2D section too (was a light hatched #f1f3f5, or
+// #c9ced5 / #d9dde2 / #dfe3e8 fills). Data, like the effort colours: theme.js passes it through untouched.
+export const NO_SIM_STYLE = { fill: NO_MODEL };
 
 // TWIN-UI2: an outline given in a slider's own frame (u along its slot, v across; twin/slider_outlines_<mesh>.json, cut
 // from the CAD mesh) placed on its pin at (a, b) with u at angle ang (rad) in the section plane. Placement only.
@@ -63,7 +67,7 @@ export class Section2D {
 
   invalidate() { this._lastSig = null; }
 
-  baseSig() { return `${isDark() ? 1 : 0}|${this.w}x${this.h}@${this.dpr}`; }
+  baseSig() { return `${isDark() ? (isBlack() ? 2 : 1) : 0}|${this.w}x${this.h}@${this.dpr}`; }
 
   needsDraw(sig) {
     if (W2D_DEBUG.oldMode) { this._lastSig = null; return true; }

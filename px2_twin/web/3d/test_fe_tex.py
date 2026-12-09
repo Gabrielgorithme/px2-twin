@@ -133,8 +133,10 @@ def test_export_all_idempotent_and_never_solves(tmp_path, monkeypatch):
         raise AssertionError("export-all must never invoke fe.solve")
 
     monkeypatch.setattr(fe_api, "solve", fail_solve)
-    man = json.loads((REPO / "data" / "fe_fields" / "manifest.json").read_text(encoding="utf-8"))
-    expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in man.get("entries", []))
+    from tools.fe import twin
+
+    # manifest.json plus manifest.d/*.json (Run 3: each FE task registers its studies in its own file)
+    expected_n = sum(1 + len(e.get("mirror_parts", [])) for e in twin.manifest_entries())
     r1 = fe.export_all(out_root=tmp_path, quiet=True)
     assert len(r1["exported"]) == expected_n >= 2 and r1["skipped"] == []
     m1 = (tmp_path / "SliderBody_MidPlateV2" / "L1_cocking_MID_BR_pick_7075.json")
@@ -145,7 +147,7 @@ def test_export_all_idempotent_and_never_solves(tmp_path, monkeypatch):
     meta2 = json.loads(m2.read_text(encoding="utf-8"))
     assert meta1["version"] == "1.1" and meta1["allowable_MPa"] == 455.0
     assert meta1["case_group"] == "latched"
-    assert meta1["scaling"]["mode"] == "linear" and meta1["scaling"]["channel"] == "slot_front_N"
+    assert meta1["scaling"]["mode"] == "moving" and len(meta1["scaling"]["loads"]) == 3
     assert meta2["part"] == "MirrorSliderBody_MidPlateV2#1"
     assert abs(meta2["governing_peak"]["twin_vm_MPa"] - meta1["governing_peak"]["twin_vm_MPa"]) < 0.2
 
@@ -171,10 +173,10 @@ def test_live_scaling_and_honesty_guards(tmp_path):
     assert rs.status_code == 200
     sc = rs.json()
     mid = sc["fields"]["SliderBody_MidPlateV2/L1_cocking_MID_BR_pick_7075"]
-    assert mid["peak"]["status"] in ("scaled", "ratio_drift")
-    assert mid["peak"]["live_load_N"] > 150.0
-    assert abs(mid["peak"]["scale"] - mid["peak"]["live_load_N"] / mid["peak"]["ref_load_N"]) < 1e-5
-    assert any(s["status"] == "no_load" for s in mid["samples"])  # shot/stow phases have no slot_front_N
+    assert mid["peak"]["status"] in ("scaled", "past_yield")
+    assert mid["peak"]["pins"] and mid["peak"]["scale"] == 1.0
+    assert mid["peak"]["u_peak_live"] > 0.0
+    assert any(s["status"] == "no_load" for s in mid["samples"])  # shot/stow phases have no pin load
 
     # 2. Synthetic linear (Tp_N), nonlinear (mode: none), past-yield, superposition, and v1.0 fields on 154 vs 250 vs dry fire
     for case_name, meta in [
@@ -275,7 +277,9 @@ def test_fe_tex_browser_selftest(twin_server):
         c.call("Runtime.enable")
         c.keep_visible()
         c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&fecheck=1")
-        c.wait("document.getElementById('va-fe-check') && document.getElementById('va-fe-check').textContent.length > 0", 300)
+        # 600 s (Gabriel 12-09, coordinator's call): the check itself takes ~250 s on an idle PC and 303-321 s with
+        # three workers running (FE-COCK handoff, decision 12); the wait is harness time only, every assertion is unchanged.
+        c.wait("document.getElementById('va-fe-check') && document.getElementById('va-fe-check').textContent.length > 0", 600)
         res = json.loads(c.js("document.getElementById('va-fe-check').textContent"))
     finally:
         try:
@@ -291,7 +295,7 @@ def test_fe_tex_browser_selftest(twin_server):
     assert res["programs_ok"] is True and res["new_fe_programs"] <= res.get("max_fe_programs", 2) and res["new_fe_programs"] <= 4
     assert res["legend_ok"] is True
     assert res["mirror_painted"] is True
-    assert res["cam_keeps_effort"] is True
+    assert res["cam_painted"] is True
     assert res["outlines_ok"] is True
     assert res["outline_hist_ok"] is True
     assert res["screen_pixel_ok"] is True
@@ -310,6 +314,18 @@ def test_fe_tex_browser_selftest(twin_server):
     assert dm["bending_refused_ok"] is True
     assert dm["legacy_fallback_ok"] is True
     assert dm["scale15_ok"] is True
+    # GPU-MOVE: moving loads on the mid plates (mode 3), numbers in docs/handoffs/GPU-MOVE.md
+    mv = res["moving"]
+    assert mv["synthetic"]["ok"] is True and mv["synthetic"]["label"] == "synthetic test data", mv["synthetic"]
+    assert mv["pins_match"] is True and mv["refused_publicly"] == 403
+    assert mv["probe_ok"] is True and all(r["max_abs_err"] < 2e-4 for r in mv["probe_full"] + mv["probe_lite"])
+    assert mv["hot_spot_ok"] is True, mv["hot_spot"]
+    assert mv["uploads_ok"] is True, (mv["uploads_on"], mv["uploads_off"])
+    assert mv["no_load_ok"] is True, mv["no_load"]
+    assert mv["programs_ok"] is True and mv["fe_programs"] <= 5
+    assert mv["frame_ratio_ok"] is True and mv["frame_ratio"] <= 1.15
+    assert mv["lite_ok"] is True and mv["moving_lite_ratio"] <= 0.30
+    assert res["moving_ok"] is True
     assert res["synthetic_paint_ms"]["n_parts"] >= 20
     assert res["synthetic_paint_ms"]["total_verts"] >= 100000
     assert res["synthetic_paint_ms"]["label"] == "synthetic test data"

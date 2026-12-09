@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
 import pytest
 
 from px2_twin.core import cycle_smooth as cs
@@ -107,3 +108,177 @@ def test_blend_polyline_keeps_both_ends_exact_and_thin_keys_bounds_the_error():
                 w = (k - k0) / (k1 - k0)
                 assert abs(xs[k0] + (xs[k1] - xs[k0]) * w - xs[k]) <= 1.0 + 1e-9
     assert cs.smoothstep(0.0) == 0.0 and cs.smoothstep(1.0) == 1.0 and cs.smoothstep(0.5) == 0.5
+
+
+# ---------------------------------------------------------------------------- TWIN-SNAP: the hand-over check
+IDENT = {"origin_B": [0.0, 0.0, 0.0], "axis_B": [0.0, -1.0, 0.0], "angle_deg": 0.0}
+
+
+def _notch_seat(pid, x_face, y_half, z_c):
+    """A seat part: a U notch open to the rear (back face at x_face, jaws 1.6 above and below z_c reaching 3 mm back),
+    |y| <= y_half, at its CAD pose = IDENT. The cord pulled forward rests in it at z_c, centre x_face - offset."""
+    import numpy as np
+    import trimesh
+
+    def box(x0, x1, z0, z1):
+        b = trimesh.creation.box(extents=[x1 - x0, 2 * y_half, z1 - z0])
+        b.apply_translation([(x0 + x1) / 2, 0.0, (z0 + z1) / 2])
+        return b
+
+    m = trimesh.util.concatenate([box(x_face, x_face + 3.0, z_c - 4.0, z_c + 4.0),
+                                  box(x_face - 3.0, x_face, z_c + 1.6, z_c + 4.0),
+                                  box(x_face - 3.0, x_face, z_c - 4.0, z_c - 1.6)])
+    sp, _ = trimesh.sample.sample_surface_even(m, 60000, radius=0.03, seed=1)
+    return {"pid": pid, "tri": np.asarray(m.triangles), "pts": np.vstack([sp, m.vertices]), "cad_inv": np.eye(4)}
+
+
+def _handover_payload(car_x, nut_x, drawn):
+    """Carriage seat face at car_x(i), nut seat face at nut_x(i) (both moved by pose translation); drawn (x, seat)."""
+    S = [{"u": 0.0, "phase": "draw", "segment": "draw", "poses": {}, "shapes": {}, "scalars": {}}]
+    phases = [("latch", "close")] * (len(car_x) - 2) + [("stow", "return_cocked")] * 2
+    for i, (cx, nx, (dx, seatname)) in enumerate(zip(car_x, nut_x, drawn)):
+        pts = [[dx, 0.0, 25.0], [dx, 12.0, 25.0], [-60.0, 60.0, 25.0]]
+        S.append({"u": (i + 1) / (len(car_x) + 1), "phase": phases[i][0], "segment": phases[i][1],
+                  "string_holder": "carriage" if seatname == "sliders" else "nut",
+                  "poses": {"carriage": {**IDENT, "origin_B": [cx, 0.0, 0.0]},
+                            "nut": {**IDENT, "origin_B": [nx, 0.0, 0.0]}},
+                  "shapes": {"string_primary_left": {"points_B": pts},
+                             "string_primary_right": {"points_B": [[p[0], -p[1], p[2]] for p in pts]}},
+                  "scalars": {"string_seat": {"value": seatname}}})
+    S[0]["shapes"] = S[1]["shapes"]
+    S[0]["scalars"] = S[1]["scalars"]
+    S[0]["poses"] = S[1]["poses"]
+    return {"samples": S, "twin_request": {"build": "p2_pick"}}
+
+
+@pytest.fixture()
+def seat_boxes(monkeypatch):
+    seats = {"sliders": _notch_seat("carriage", 0.0, 5.9, 25.0), "nut": _notch_seat("nut", 0.0, 3.3125, 25.0)}
+    monkeypatch.setattr(tmc, "_seat_meshes", lambda pm, mesh: seats)
+    monkeypatch.setattr(tmc, "_mesh_files", lambda mesh, build=None: ({"parts": {}}, {}))
+    return seats
+
+
+def test_handover_contact_and_gap_in_a_notch():
+    import numpy as np
+
+    from px2_twin.core.string_seat import seat
+
+    M = _notch_seat("nut", 10.0, 3.3125, 25.0)
+    off = seat("nut").offset_mm
+    x, z = tmc._contact(M, IDENT, seat("nut"), 8.0, 25.4, off)
+    assert x == pytest.approx(10.0 - off, abs=0.03) and z == pytest.approx(25.0, abs=0.3)
+    g, _ = tmc._gap(M, IDENT, np.array([[9.0, 0.0, 25.0]]), off)
+    assert g == pytest.approx(1.0 - off, abs=0.01)  # centreline 1.0 from the back face: 0.336 into the served cord
+    g, _ = tmc._gap(M, IDENT, np.array([[7.5, 0.0, 25.0]]), off)
+    assert g == pytest.approx(1.6 - off, abs=0.01)  # in the notch, 1.6 from both jaws
+    g, _ = tmc._gap(M, IDENT, np.array([[10.5, 0.0, 25.0]]), off)
+    assert g < -off  # centreline inside the part
+
+
+def test_handover_smooth_takeover_passes_and_each_fault_is_found(seat_boxes):
+    back = 1.336  # served cord offset: the centre run rests this far behind the notch's back face
+    n = 8
+    car = [-190.5 + 1.0 * i for i in range(n)]  # the carriage goes forward 1 mm per sample (no tie with the nut)
+    nut = [-186.0] * n  # the nut is closed
+    good = [(min(c, -186.0) - back, "sliders" if c < -186.0 else "nut") for c in car]
+    h = tmc.handover(_handover_payload(car, nut, good), mesh="x")
+    assert h["n_fail"] == 0, [(r["i"], r["deviation_mm"], r["gap_mm"], r["gap_mid_mm"]) for r in h["rows"] if not r["pass"]]
+    assert h["handover"] == h["handover_drawn"] and len(h["handover"]) == 1
+    # the old fault: the string stays drawn on the carriage after the nut has taken it, then snaps onto the nut
+    late = [(c - back, "sliders") if i < 6 else (-186.0 - back, "nut") for i, c in enumerate(car)]
+    h = tmc.handover(_handover_payload(car, nut, late), mesh="x")
+    assert h["n_dev"] >= 1 and h["n_pen"] >= 1  # drawn through the closed nut, on the wrong seat
+    # an injected step of 2 mm of the drawn contact while the theory stays
+    jumpy = list(good)
+    jumpy[6] = (jumpy[6][0] + 2.0, jumpy[6][1])
+    h = tmc.handover(_handover_payload(car, nut, jumpy), mesh="x")
+    assert h["n_jump"] >= 1 and h["n_pen"] >= 1
+    assert len(tmc.handover_summary(h)) <= 10
+
+
+def test_taut_half_wraps_the_second_seat_only_while_it_is_under_the_cord():
+    on_nut = cs.taut_half(-183.0, [(-183.0 + 1.836, 2.8125, 1.836)], (-75.0, 40.0))
+    assert on_nut[0] == (-183.0, 0.0) and on_nut[1] == pytest.approx((-183.0, 2.8125))
+    near = cs.taut_half(-183.0, [(-183.0 + 1.836, 2.8125, 1.836), (-182.0 + 1.336, 10.0, 1.336)], (-75.0, 40.0))
+    assert max(p[1] for p in near[:-1]) > 10.0  # the carriage edge still bends the cord
+    far = cs.taut_half(-183.0, [(-183.0 + 1.836, 2.8125, 1.836), (-150.0 + 1.336, 10.0, 1.336)], (-75.0, 40.0))
+    assert far == on_nut  # released: the carriage edge is inside the cord's hull
+
+
+# ---------------------------------------------------------------------------- TWIN-COCK: tuck, pins, cushions
+# Synthetic cocking strokes on the p2_pick mesh's part map (px2_2026-12-04, exported stowed): the carriage on the CAD
+# pin paths (rear pin on z 6, front pin on z 17 then the stow arc about (-15.2097, 0) R 17), lever and midarm by the
+# crank closure, the cushions posed by cycle_smooth.cushion_poses; then the same stroke with the faults Gabriel saw
+# (12-09): the stow arc 4.64 mm behind the cut slot, the cushions carried rigidly with the carriage.
+
+from px2_twin.core.cycle_adapters import lever_joint  # noqa: E402
+
+PIVOT, CRANK, MIDARM = (-229.89, 6.0), 86.4, 125.4  # p2_pick design.lever
+FRONT_C, CLOSER_C = (20.0, 11.0), (5.32, 11.0)
+
+
+def _xz_pose(x, z, a):
+    return {"origin_B": [x, 0.0, z], "axis_B": [0.0, -1.0, 0.0], "angle_deg": a}
+
+
+def _carriage_on_arc(ph_deg, arc_x):
+    pitch = math.hypot(*FRONT_C)
+    ph = math.radians(ph_deg)
+    fx, fz = arc_x + 17.0 * math.sin(ph), 17.0 * math.cos(ph)
+    h = fz - 6.0
+    rx = fx - math.sqrt(pitch * pitch - h * h)
+    return rx, math.degrees(math.atan2(h, fx - rx) - math.atan2(FRONT_C[1], FRONT_C[0]))
+
+
+def _cock_payload(arc_x=-15.2097, cushions=True):
+    stroke = [("draw", "draw", x, 0.0) for x in np.linspace(-170.0, -40.0, 14)]
+    stroke += [("stow", "tilt", *_carriage_on_arc(a, arc_x)) for a in np.linspace(0.0, 104.0001, 27)]
+    stroke.insert(14, ("stow", "return_cocked", arc_x - 20.0, 0.0))  # straight run to the top of the curve
+    stroke += [("trigger_pull", "trigger_pull", *_carriage_on_arc(104.0001, arc_x))] * 2
+    path = [_carriage_on_arc(a, arc_x) for a in np.linspace(0.0, 104.0001, 400)]
+    closer = []
+    for rx, t in path:
+        c, s = math.cos(math.radians(t)), math.sin(math.radians(t))
+        closer.append((rx + CLOSER_C[0] * c - CLOSER_C[1] * s, 6.0 + CLOSER_C[0] * s + CLOSER_C[1] * c))
+    S = []
+    for i, (ph, seg, rx, tilt) in enumerate(stroke):
+        j = lever_joint(PIVOT, CRANK, MIDARM, (rx, 6.0))
+        P = {"carriage": _xz_pose(rx, 6.0, tilt),
+             "lever": _xz_pose(PIVOT[0], PIVOT[1], math.degrees(math.atan2(j[1] - PIVOT[1], j[0] - PIVOT[0]))),
+             "midarm": _xz_pose(j[0], j[1], math.degrees(math.atan2(6.0 - j[1], rx - j[0])))}
+        if cushions:
+            for pid, ((x, z), a) in cs.cushion_poses((rx, 6.0), tilt, FRONT_C, CLOSER_C, (arc_x, 0.0), 17.0,
+                                                     closer).items():
+                P[pid] = _xz_pose(x, z, a)
+        S.append({"u": i / (len(stroke) - 1), "phase": ph, "segment": seg, "scalars": {}, "missing": [], "poses": P,
+                  "shapes": {}})
+    return {"samples": S, "twin_request": {"build": "p2_pick", "bolt_gr": 250.0, "ea_kN": 300.0}}
+
+
+def test_cock_check_passes_on_the_cad_paths_with_cushions_along_the_slot():
+    c = tmc.cock(_cock_payload())
+    assert c["cushions_in_map"] == ["cushion_closer", "cushion_front", "cushion_rear"]
+    assert c["tuck_pass"] and c["pins_pass"] and c["axis_pass"] and c["n_fail"] == 0, tmc.cock_summary(c)
+    held = c["tuck"]["held stowed pose (first trigger_pull sample)"]
+    assert abs(held["lever_off_deg"]) <= tmc.TUCK_DEG and held["carriage_origin_off_mm"] <= tmc.TUCK_MM
+    assert max(v["mm"] for v in c["worst_on_path"].values()) <= tmc.PATH_MM
+    assert max(v["deg"] for v in c["worst_axis"].values()) <= tmc.AXIS_DEG
+
+
+def test_cock_check_finds_the_short_stow_and_the_pins_off_the_slot():
+    c = tmc.cock(_cock_payload(arc_x=-15.2097 - 4.641))  # the brace-derived arc of 12-09
+    held = c["tuck"]["held stowed pose (first trigger_pull sample)"]
+    assert not c["tuck_pass"] and held["carriage_origin_off_mm"] == pytest.approx(4.641, abs=0.01)
+    assert held["lever_off_deg"] < -8.0  # the lever short of tucked
+    assert not c["pins_pass"]
+    assert c["worst_on_path"]["pin front"]["mm"] == pytest.approx(4.641, abs=0.05)
+    assert c["worst_on_path"]["pin rear"]["mm"] <= tmc.PATH_MM  # the rear pin stays in its straight slot
+
+
+def test_cock_check_finds_cushions_carried_rigidly_with_the_carriage():
+    c = tmc.cock(_cock_payload(cushions=False))  # no cushion pose: they ride with the carriage (animate.js rideWith)
+    assert c["tuck_pass"] and not c["axis_pass"]
+    # the rear cushion, straight in the CAD (stowed, tilt -55.1), is drawn turned 55.1 deg in the upright draw
+    assert c["worst_axis"]["cushion_rear"]["deg"] == pytest.approx(55.11, abs=0.05)
+    assert c["worst_on_path"]["cushion_rear centre"]["mm"] > 0.5  # its centre, ahead of the pin, leaves the slot

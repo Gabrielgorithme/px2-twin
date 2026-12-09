@@ -1214,6 +1214,8 @@ FIELD_MAP: dict[str, Cad | NotCad] = {
     "stow.lever_top_z_B": NotCad("rule", "lever-space rule for the front slot (HANDOFF sec. 3.3 req. 4)", cad_ref="lever_top_z_front"),
     "stow.cad_lever_tip_x_B": Cad(["lever_tip_x"], _v("lever_tip_x")),
     "stow.cad_lever_top_z_B": Cad(["lever_top_z_front"], _v("lever_top_z_front")),
+    "stow.arc_centre_x_B": NotCad("model", "TWIN-COCK: x of the front stow-curve centre the stow sim uses when set (builds p2_pick, p2_pick_strbal: "
+                                  "the machined curve, -15.2097); None = the sim's rule (catch + carriage.dx)."),
     # ---- latch ----
     "latch.nut_pivot_B": Cad(["nut_pivot"], _v("nut_pivot")),
     "latch.mu": NotCad("assumed", "latch friction coefficient"),

@@ -1,0 +1,117 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "RearLimbHolder#1",
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 2915,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "92b1c3e27e04c2b2d0e652db77da6ba702ef2d8fb11e555225a3a87b3eca7792",
+ "load_case": "shot_154gr_E40",
+ "case_group": "shot_peak",
+ "load_applied": "release snap: full-draw bending pair (limb not yet moved) + 154 gr clamp peak along the limb: rear reaction 551.4 N per limb on each flat (n 2.5) and butt push 804.0 N per limb on the butt face (s -58), both left limbs",
+ "allowable_MPa": 276.0,
+ "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "shot_154gr_E40.vm.f16",
+  "u": "shot_154gr_E40.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": false,
+ "scaling_note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push at the event peak): baked at the event's reference loads",
+ "scaling": {
+  "mode": "none",
+  "channel": "clamp_N",
+  "ref_load_N": 1608.0,
+  "note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push at the event peak): baked at the event's reference loads"
+ },
+ "not_converged": [
+  {
+   "where": "corner of the bonded riser-edge face at the slot top, butt end (support-model edge)",
+   "at_B": [
+    -342.37,
+    61.89,
+    30.01
+   ],
+   "radius_mm": 1.5,
+   "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted",
+   "vertices": [
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    470,
+    2890,
+    2891,
+    2892,
+    2893,
+    2894,
+    2895
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 107.7,
+  "fe_at_B": [
+   -342.573,
+   55.873,
+   18.449
+  ],
+  "twin_vm_MPa": 107.63,
+  "twin_u": 0.39,
+  "twin_at_B": [
+   -342.575,
+   55.876,
+   18.449
+  ],
+  "sampling": "surface_point",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
+  "nearest_vertex_vm_MPa": 80.62,
+  "nearest_vertex_dist_mm": 1.683
+ },
+ "part_max": {
+  "vm_MPa": 98.58,
+  "at_B": [
+   -341.566,
+   64.697,
+   27.056
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)",
+ "fe_case": "riser_RearHolder1_shot_154gr_E40",
+ "fe_key": "f34ecab44a558d5a",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 1.683,
+  "peak_gap_mm": 0.003,
+  "peak_surface_dist_mm": 0.0027,
+  "element_size_at_peak_mm": 0.19,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -0.07,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 140,
+  "n_surface_points": 2895,
+  "max_rel_diff_pct": 0.02,
+  "p95_rel_diff_pct": 0.0,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.063
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 98.58,
+  "at_B": [
+   -341.566,
+   64.697,
+   27.056
+  ],
+  "n_masked_vertices": 13
+ }
+}

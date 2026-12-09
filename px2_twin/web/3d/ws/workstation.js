@@ -9,16 +9,19 @@ import { TriggerSection, ARROW } from "./section.js";
 import { CarriageSection, PinSection, CamSection, LinkageSection, PlanAndPins } from "./mech.js";
 import { renderEnergy, renderMatrix } from "./panels.js";
 import { Record } from "./record.js";
-import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND } from "../effort.js";
+import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND, EFFORT_BANDS } from "../effort.js";
 import { stringRun } from "../animate.js";
+import { decorateLegend } from "../fe_accuracy.js"; // VIEW-BLACK
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
 // one colour per entity, the same in every window
 export const COL = { F: C.blue, hand: C.green, Tp: C.orange, Ts: C.purple, strain: C.cyan, E: C.cyan, Nns: ARROW.nut_sear, Nst: ARROW.sear_trigger, finger: C.grey, v: C.blue, axle: C.blue, clamp: C.cyan, pF: C.orange, pR: C.purple, t: C.grey };
 const PHASE_LABEL = { return: "rest", catch: "catch", draw: "draw", latch: "latch", stow: "stow", trigger_pull: "trigger pull", release: "release", launch: "launch", after_shot: "after" };
-export const BANDS = 10;
-setEffortBands(BANDS); // contour-plot bands: the 3D parts, the sections and the legend share the same ten swatches
+export const BANDS = EFFORT_BANDS; // 12, the FE stress scale's bands (Gabriel 12-09, "Yes, same rainbow"; was 10 viridis bands)
+setEffortBands(BANDS); // contour-plot bands: the 3D parts, the sections and the legend share the same twelve swatches
+// ticks on every third band edge (0, 0.25, 0.5, 0.75, 1.0), as the FE contour: 13 labels do not fit beside 12 swatches
+const TICKS = Array.from({ length: 5 }, (_, k) => `<span>${(k / 4).toFixed(2)}</span>`).join("");
 
 const W = {
   S: null,
@@ -212,6 +215,7 @@ function renderContour(i) {
   if (feOn) {
     if (legacy) {
       el.innerHTML = fe.contourHtml(i, W.P);
+      decorateLegend(el, fe, fe.activeEntry(i, W.P)); // VIEW-BLACK: "≈" after the title of an approximate field
       W._contourRefs = null;
       W.lastContourStructSig = null;
       return;
@@ -222,6 +226,7 @@ function renderContour(i) {
     if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "fe") {
       W.lastContourStructSig = structSig;
       el.innerHTML = fe.contourHtml(i, W.P);
+      decorateLegend(el, fe, fe.activeEntry(i, W.P)); // VIEW-BLACK: "≈" after the title of an approximate field
       const cmax = el.querySelector(".fe-cmax");
       const br = cmax?.querySelector("br");
       W._contourRefs = {
@@ -264,7 +269,7 @@ function renderContour(i) {
   const wantCmax = best ? `max ${fmt(best[1].u, 2)} ${best[0].replace(/_/g, " ")}${typeof best[1].held_from === "number" ? " (held)" : ""}` : "no load value at this sample";
   if (legacy) {
     const bands = Array.from({ length: BANDS }, (_, k) => `<i style="background:${effortColour((k + 0.5) / BANDS)}"></i>`).join("");
-    const ticks = Array.from({ length: BANDS + 1 }, (_, k) => `<span>${(k / BANDS).toFixed(1)}</span>`).join("");
+    const ticks = TICKS;
     el.innerHTML = `<div class="ct">Load / allowable (u)</div>
     <div class="cbar"><div class="cbands">${bands}</div><div class="cticks">${ticks}</div></div>
     <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span class="nosim" title="no model, or no value at this sample: the part's tag and panel say which"><i class="sw" style="background:${NO_SIM_CSS}"></i>${NO_SIM_LEGEND}</span></div>
@@ -278,7 +283,7 @@ function renderContour(i) {
   if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "eff") {
     W.lastContourStructSig = structSig;
     const bands = Array.from({ length: BANDS }, (_, k) => `<i style="background:${effortColour((k + 0.5) / BANDS)}"></i>`).join("");
-    const ticks = Array.from({ length: BANDS + 1 }, (_, k) => `<span>${(k / BANDS).toFixed(1)}</span>`).join("");
+    const ticks = TICKS;
     el.innerHTML = `<div class="ct">Load / allowable (u)</div>
     <div class="cbar"><div class="cbands">${bands}</div><div class="cticks">${ticks}</div></div>
     <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span class="nosim" title="no model, or no value at this sample: the part's tag and panel say which"><i class="sw" style="background:${NO_SIM_CSS}"></i>${NO_SIM_LEGEND}</span></div>

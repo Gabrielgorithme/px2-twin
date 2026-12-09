@@ -1,12 +1,35 @@
 // FE-TEX: per-vertex 3D FE stress colour mode (reads pre-baked CalculiX fields from /api/fe_fields and applies
 // backend-supplied linear scaling factors from POST /api/fe_fields/scale).
 // Rule: the page computes no stress and no allowable; it only multiplies stored u by backend-supplied scale
-// and maps u through EFFORT_STOPS / OVER_LIMIT (effort.js).
+// and maps u through FE_STOPS / FE_OVER_LIMIT (below).
 import * as THREE from "three";
-import { EFFORT_STOPS, OVER_LIMIT, effortBands, effortColour, fmtU, setEffortBands } from "./effort.js";
+import { effortBands, fmtU } from "./effort.js";
+import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, SCALE_STOPS_255, scaleBandX, scaleColour } from "./colour_scale.js";
 import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
+import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMoving, mvU, setPins } from "./fe_moving.js";
+export { FE_MV_PINS } from "./fe_moving.js";
 
-export const NOT_CONVERGED_COLOUR = "#ff00ff"; // distinct mark for singular/not_converged vertices (never a value colour)
+export const NOT_CONVERGED_COLOUR = "#3a3a3a"; // distinct mark for singular/not_converged vertices (never a value colour).
+// Gabriel 12-09: no purple in the twin, so dark grey (was magenta #ff00ff): darker than the no-value grey #6f747c and
+// the held dim, and no hue, so never read as a rainbow value.
+
+// FE stress colour scale (Gabriel 12-09): the classic Abaqus 12-band rainbow, blue -> light blue -> cyan -> green ->
+// yellow -> orange -> red, no purple. One table for the whole twin (colour_scale.js), shared with the effort colours
+// (effort.js; "Yes, same rainbow", Gabriel 12-09), so the two scales can never drift apart.
+// Continuous: linear in sRGB between the 12 stops, placed at u = k / 11. Banded (when the page bands the effort
+// scale): 12 bands of u, each 1/12 wide, band k shows stop k exactly. Above 1.0: dark red, set apart from the top
+// band's red. The shader table (makeLut), the outline luminance, the legend, the contour swatches and the self-check
+// (ws_v/a/fe_check.js) all read this one table, so the legend is the picture.
+export const FE_STOPS = SCALE_STOPS;
+export const FE_OVER_LIMIT = SCALE_OVER_LIMIT; // u > 1.0: stress above the allowable
+export const FE_BANDS = SCALE_BANDS;
+export const feBands = () => (effortBands() ? FE_BANDS : 0); // banded with the effort scale's switch, 12 bands
+// u (0..1) -> where it is read on the stops: banded, band k -> stop k (u = k / (bands - 1)).
+export const feBandX = scaleBandX;
+const hexRgb255 = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+const STOPS_255 = SCALE_STOPS_255;
+// The one FE colour function: "#rrggbb" for u (bands 0 = continuous). Not a number -> null.
+export const feColour = (u, bands = 0) => scaleColour(u, bands);
 export const FE_KMAX = 8;
 
 export const FE_VERT_PARS = `
@@ -16,6 +39,13 @@ varying vec2 vFeMark;
 #if FE_MODE == 1
   attribute float feU;
   uniform float uFeScale;
+#elif FE_MODE == 3
+  #ifndef FE_MV_PINS
+  #define FE_MV_PINS ${FE_MV_PINS}
+  #endif
+  #define FE_MV_WMAX ${FE_MV_WMAX}
+  uniform float uFeInvAllow;
+${FE_MV_VERT_PARS}
 #else
   uniform highp sampler2D uFeBasis;
   uniform int uFeK;
@@ -26,6 +56,8 @@ varying vec2 vFeMark;
 export const FE_VERT_MAIN = `
 #if FE_MODE == 1
   vFeU = feU * uFeScale;
+#elif FE_MODE == 3
+${FE_MV_VERT_MAIN}
 #else
   vec3 sn = vec3(0.0), ss = vec3(0.0);
   int t0 = gl_VertexID * 2 * uFeK;
@@ -51,7 +83,7 @@ varying vec2 vFeMark;
 vec3 feColour(float u) {
   if (u > 1.0) return uFeOver;
   float x = max(u, 0.0);
-  if (uFeBands > 0.5) x = (min(uFeBands - 1.0, floor(x * uFeBands)) + 0.5) / uFeBands;
+  if (uFeBands > 0.5) x = min(uFeBands - 1.0, floor(x * uFeBands)) / max(uFeBands - 1.0, 1.0);
   return texture2D(uFeLut, vec2((x * 1000.0 + 0.5) / 1001.0, 0.5)).rgb;
 }`;
 export const FE_FRAG_MAIN = `
@@ -64,29 +96,30 @@ let _lut = null;
 // Shared colour table (one for the whole page, made on first use).
 export function makeLut() {
   if (_lut) return _lut;
-  const N = 1001, d = new Uint8Array(N * 4), keep = effortBands();
-  setEffortBands(0);
-  for (let i = 0; i < N; i++) { const h = effortColour(i / 1000); for (let c = 0; c < 3; c++) d[4 * i + c] = parseInt(h.slice(1 + 2 * c, 3 + 2 * c), 16); d[4 * i + 3] = 255; }
-  setEffortBands(keep);
+  const N = 1001, d = new Uint8Array(N * 4);
+  for (let i = 0; i < N; i++) { const h = feColour(i / 1000); for (let c = 0; c < 3; c++) d[4 * i + c] = parseInt(h.slice(1 + 2 * c, 3 + 2 * c), 16); d[4 * i + 3] = 255; }
   const t = new THREE.DataTexture(d, N, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
   t.colorSpace = THREE.SRGBColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
   t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true;
   return (_lut = t);
 }
 
-export const feUniforms = () => ({ uFeScale: { value: 1 }, uFeLut: { value: makeLut() }, uFeBands: { value: 0 }, uFeOver: { value: new THREE.Color(OVER_LIMIT) }, uFeNc: { value: new THREE.Color(NOT_CONVERGED_COLOUR) },
-  uFeHeldDim: { value: 0 }, uFeBasis: { value: null }, uFeK: { value: 0 }, uFeTexW: { value: 1 }, uFeW: { value: new Float32Array(FE_KMAX) }, uFeInvAllow: { value: 0 } });
+export const feUniforms = () => ({ uFeScale: { value: 1 }, uFeLut: { value: makeLut() }, uFeBands: { value: 0 }, uFeOver: { value: new THREE.Color(FE_OVER_LIMIT) }, uFeNc: { value: new THREE.Color(NOT_CONVERGED_COLOUR) },
+  uFeHeldDim: { value: 0 }, uFeBasis: { value: null }, uFeK: { value: 0 }, uFeTexW: { value: 1 }, uFeW: { value: new Float32Array(FE_KMAX) }, uFeInvAllow: { value: 0 },
+  // mode 3 (GPU-MOVE): moving loads; textures and dimensions from bindMoving, pins from setPins
+  uFeMvC: { value: null }, uFeMvF: { value: null }, uFeMvDim: { value: [1, 1, 2, 2] }, uFeMvRatio: { value: 1 }, uFeMvLast: { value: 0 },
+  uFeMvPins: { value: 0 }, uFeMvPin: { value: new Float32Array(2 * FE_MV_PINS) } });
 
 export function patchFe(m, mode) {
   const U = feUniforms();
   m.userData.fe = U;
-  m.defines = { ...(m.defines || {}), FE_MODE: mode, FE_KMAX };
+  m.defines = { ...(m.defines || {}), FE_MODE: mode, FE_KMAX, FE_MV_PINS };
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + FE_VERT_PARS).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + FE_VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FE_FRAG_PARS).replace('#include <color_fragment>', '#include <color_fragment>\n' + FE_FRAG_MAIN);
   };
-  m.customProgramCacheKey = () => 'px2-fe-1';
+  m.customProgramCacheKey = () => `px2-fe-${mode}`;
   return m;
 }
 
@@ -104,15 +137,12 @@ let _lumNc = 0;
 function ensureLum() {
   if (_lum) return _lum;
   _lum = new Float32Array(1002);
-  const keep = effortBands();
-  setEffortBands(0);
   const c = new THREE.Color();
   for (let i = 0; i < 1001; i++) {
-    c.set(effortColour(i / 1000));
+    c.set(feColour(i / 1000));
     _lum[i] = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
   }
-  setEffortBands(keep);
-  c.set(OVER_LIMIT);
+  c.set(FE_OVER_LIMIT);
   _lum[1001] = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
   c.set(NOT_CONVERGED_COLOUR);
   _lumNc = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
@@ -145,18 +175,31 @@ export function lumFromHist(h, scale, bands = 0) {
       s += cnt * lum[1001];
     } else {
       x = Math.max(0, x);
-      if (bands > 0.5) x = (Math.min(bands - 1, Math.floor(x * bands)) + 0.5) / bands;
+      x = feBandX(x, bands > 0.5 ? bands : 0);
       s += cnt * lum[Math.round(x * 1000)];
     }
   }
   return s / h.n;
 }
 
-const hexRgb255 = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+// Mean outline luminance from a few vertices' u (moving fields: the decoded lines of up to 256 vertices).
+export function lumFromU(uArr, verts, flags, bands = 0) {
+  if (!uArr || !uArr.length) return 0.2;
+  const lum = ensureLum();
+  let s = 0;
+  for (let i = 0; i < uArr.length; i++) {
+    if (flags && flags[verts[i]] === 1) { s += _lumNc; continue; }
+    const x = uArr[i];
+    s += x > 1.0 ? lum[1001] : lum[Math.round(feBandX(Math.max(0, x), bands > 0.5 ? bands : 0) * 1000)];
+  }
+  return s / uArr.length;
+}
+
+export const FE_MV_NOTE = "under the pin the picture is the FE load patch; the contact itself is the pin pressure row";
+
 const _tmpCol = new THREE.Color();
 const SRGB_TO_LIN = Float32Array.from({ length: 256 }, (_, i) => _tmpCol.setRGB(i / 255, 0, 0, THREE.SRGBColorSpace).r);
-const STOPS_255 = EFFORT_STOPS.map(([u, h]) => [u, ...hexRgb255(h)]);
-const OVER_LIN = hexRgb255(OVER_LIMIT).map((v) => SRGB_TO_LIN[v]);
+const OVER_LIN = hexRgb255(FE_OVER_LIMIT).map((v) => SRGB_TO_LIN[v]);
 
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -195,8 +238,8 @@ export function restorePick(mesh) {
   delete mesh.raycast;
 }
 
-// Fast sRGB-interpolated EFFORT_STOPS lookup -> Three.js linear RGB written to out[idx..idx+2].
-// Matches new THREE.Color(effortColour(u)) to < 1e-6 while running in < 0.2 ms per mesh.
+// Fast sRGB-interpolated FE_STOPS lookup -> Three.js linear RGB written to out[idx..idx+2].
+// Matches new THREE.Color(feColour(u, bands)) to < 1e-6 while running in < 0.2 ms per mesh.
 export function uToLinearRGB(u, out, idx, bands = 0) {
   if (!(typeof u === "number" && Number.isFinite(u))) {
     out[idx] = 0.5; out[idx + 1] = 0.5; out[idx + 2] = 0.5;
@@ -206,8 +249,7 @@ export function uToLinearRGB(u, out, idx, bands = 0) {
     out[idx] = OVER_LIN[0]; out[idx + 1] = OVER_LIN[1]; out[idx + 2] = OVER_LIN[2];
     return;
   }
-  let x = u < 0 ? 0 : u;
-  if (bands) x = (Math.min(bands - 1, Math.floor(x * bands)) + 0.5) / bands;
+  const x = feBandX(u < 0 ? 0 : u, bands);
   let r = STOPS_255[STOPS_255.length - 1][1];
   let g = STOPS_255[STOPS_255.length - 1][2];
   let b = STOPS_255[STOPS_255.length - 1][3];
@@ -274,6 +316,7 @@ export class FEStressView {
     this.scales = null; // POST /api/fe_fields/scale response
     this.scaleReqKey = null;
     this.mats = new Map(); // `${node}|${look}|${mode}|${dmesh}` -> Material
+    this.mvCache = new Map(); // `${coarse url}|${fine url}|${row url}|${level}` -> Promise<moving record | null> (plate + mirror share)
     this.bound = new Map(); // node -> { fieldId, geometry }
     this.feParts = null;
     this._fePartsSrc = null;
@@ -409,6 +452,7 @@ export class FEStressView {
       level: extra?.level || null,
       dmeshKey: extra?.dmeshKey || null,
       dmeshGeom: extra?.dmeshGeom || null,
+      moving: extra?.moving || null, // GPU-MOVE: shared textures + feRow + outline lines (buildMoving), or null
     };
   }
 
@@ -594,6 +638,13 @@ export class FEStressView {
             notConverged: ncList,
           });
           this._dmeshData.set(ck, rec);
+          // GPU-MOVE: the baked field shows at once; the moving lines (lite 10.6 MB, full 42.3 MB) attach when they
+          // arrive, and the next paint draws the loaded samples in mode 3.
+          this._movingRec(summary, lvl, nVerts).then((mv) => {
+            if (!mv) return;
+            rec.moving = mv;
+            if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+          });
           if (lvl === this.detailLevel()) this.data.set(summary.id, rec);
           if (priority || this._state[summary.part]?.summary?.id === summary.id) this.onReady();
           return rec;
@@ -628,6 +679,30 @@ export class FEStressView {
         if (priority) this.priorityLoading.delete(summary.id);
         if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
       });
+  }
+
+  // GPU-MOVE: a moving field's three files at this level (lite: the prefixes, by Range), built once per file set
+  // and level, so a plate and its mirror (same URLs) share one texture pair and one feRow attribute.
+  _movingRec(summary, lvl, nVerts) {
+    const ax = summary?.scaling?.axis, urls = summary?.moving_urls, invAllow = summary?.moving_inv_allow;
+    if (summary?.scaling?.mode !== "moving" || !ax || !urls?.coarse || !urls?.fine || !urls?.row || typeof invAllow !== "number") return Promise.resolve(null);
+    const n = lvl === "lite" ? ax.n_lite : ax.n_vertices, rows = lvl === "lite" ? ax.n_rows_lite : ax.n_rows;
+    if (n !== nVerts || (ax.max_windows || 1) > FE_MV_WMAX) return Promise.resolve(null);
+    const key = `${urls.coarse}|${urls.fine}|${urls.row}|${lvl}`;
+    if (this.mvCache.has(key)) return this.mvCache.get(key);
+    const cB = 8 * 2 * ax.n_coarse * n, fB = 8 * 2 * ax.window * rows, rB = 4 * n;
+    const get = (u, len) => (len <= 0 ? Promise.resolve(new ArrayBuffer(0))
+      : fetch(u, lvl === "lite" ? { headers: { Range: `bytes=0-${len - 1}` } } : undefined).then((r) => (r.ok ? r.arrayBuffer() : null)));
+    const p = Promise.all([get(urls.coarse, cB), get(urls.fine, fB), get(urls.row, rB)])
+      .then(([c, f, r]) => {
+        if (!c || !f || !r || c.byteLength < cB || f.byteLength < fB || r.byteLength < rB) return null;
+        return buildMoving({ meta: { ...ax, n_vertices: n, n_rows: rows }, coarse: c, fine: f, row: new Float32Array(r, 0, n), invAllow,
+          bytes: { coarse: c.byteLength, fine: f.byteLength, row: r.byteLength } });
+      })
+      .catch(() => null);
+    this.mvCache.set(key, p);
+    p.then((rec) => { if (!rec) this.mvCache.delete(key); });
+    return p;
   }
 
   scaleFor(summary, sampleIdx) {
@@ -678,7 +753,7 @@ export class FEStressView {
       this._fePartsSrc = parts;
     }
     const level = this.detailLevel();
-    const bands = effortBands();
+    const bands = feBands();
     for (const p of this.feParts) {
       if (!this.twinGeoms.has(p.node)) this.twinGeoms.set(p.node, p.mesh.geometry);
       if (!p.mesh.material?.userData?.feStress) this.savedMats.set(p.node, p.mesh.material);
@@ -735,7 +810,10 @@ export class FEStressView {
       const sc = this.scaleFor(sum, sampleIdx);
       const scale = typeof sc.scale === "number" && Number.isFinite(sc.scale) ? sc.scale : 1.0;
 
-      const mode = 1;
+      // GPU-MOVE: the sample's pins (server) -> mode 3 on the moving lines; no pins (no_load) -> the baked field, mode 1.
+      const mv = fd.moving && sum.scaling?.mode === "moving" && this.scaleMode === "live" ? fd.moving : null;
+      const pins = mv && Array.isArray(sc.pins) && sc.pins.length > 0 && sc.pins.length <= FE_MV_PINS ? sc.pins : null;
+      const mode = pins ? 3 : 1;
       const flat = fd.isDmesh ? 1 : 0;
       const key = `${p.node}|${look}|${mode}|${flat}`;
       let m = this.mats.get(key);
@@ -748,16 +826,29 @@ export class FEStressView {
         this.mats.set(key, m);
       }
       const b = this.bound.get(p.node);
-      if (!b || b.fieldId !== sum.id || b.geometry !== geom) {
+      if (!b || b.fieldId !== sum.id || b.geometry !== geom || b.moving !== fd.moving) {
         geom.setAttribute("feU", fd.attrU);
         geom.setAttribute("feFlag", fd.attrFlag);
-        this.bound.set(p.node, { fieldId: sum.id, geometry: geom });
+        if (mv) geom.setAttribute("feRow", mv.attrRow);
+        else if (geom.attributes.feRow) geom.deleteAttribute("feRow");
+        this.bound.set(p.node, { fieldId: sum.id, geometry: geom, moving: fd.moving });
+      }
+      if (mv && !mv.uploaded) {
+        // the two textures go to the card when the field is first shown, not on the first sample with a pin load
+        const R = typeof window !== "undefined" ? window.PX2V?.S?.looks?.renderer : null;
+        if (R?.initTexture) { R.initTexture(mv.tex.coarse.tex); R.initTexture(mv.tex.fine.tex); mv.uploaded = true; }
       }
       if (p.mesh.material !== m) p.mesh.material = m;
       const U = m.userData.fe;
       U.uFeBands.value = bands;
       U.uFeScale.value = scale;
-      m.userData.outlineLum = lumFromHist(fd.hist, scale, bands);
+      if (pins) {
+        bindMoving(U, mv);
+        setPins(U, pins);
+        m.userData.outlineLum = lumFromU(mvU(mv.meta, mv.lines, pins, mv.invAllow), mv.lines.map((L) => L.v), fd.flags, bands);
+      } else {
+        m.userData.outlineLum = lumFromHist(fd.hist, scale, bands);
+      }
       m.userData.fieldId = sum.id;
       if (m.emissive) {
         const isSel = p.node === selected;
@@ -769,7 +860,8 @@ export class FEStressView {
       }
 
       const uBaked = fd.meta.governing_peak?.twin_u ?? null;
-      const uLive = typeof uBaked === "number" ? Number((uBaked * scale).toFixed(4)) : null;
+      const uLive = pins ? (typeof sc.u_peak_live === "number" ? sc.u_peak_live : null)
+        : typeof uBaked === "number" ? Number((uBaked * scale).toFixed(4)) : null;
       this._state[p.node] = {
         kind: "fe",
         id: sum.id,
@@ -782,6 +874,8 @@ export class FEStressView {
         usingDmesh: !!fd.isDmesh,
         detailLevel: fd.isDmesh ? fd.level : null,
         dmeshKey: fd.dmeshKey || null,
+        moving: !!pins,
+        feMode: mode,
         notConverged: fd.notConverged || fd.meta.not_converged || [],
       };
     }
@@ -813,15 +907,23 @@ export class FEStressView {
     };
   }
 
+  // Case / scaling override. Gabriel 12-09 (DESIGN_LOCK §2): never over the 3D view, so it lives
+  // collapsed in the drawer legend (legendHtml); the view contour shows it only with ?fedebug=1.
+  // Collapsed while the defaults (auto case, live scaling) hold; open when an override is active.
   _controlsHtml() {
     const opts = this.caseOptions();
     const caseOpts = `<option value="auto" ${this.caseOverride === "auto" ? "selected" : ""}>Auto (phase)</option>` +
       opts.map((f) => `<option value="${esc(f.case_id)}" ${this.caseOverride === f.case_id ? "selected" : ""}>${esc(f.load_case)}</option>`).join("");
-    return `<div class="fe-ctrl">` +
+    const open = (this.caseOverride && this.caseOverride !== "auto") || this.scaleMode !== "live";
+    return `<details class="fe-ctrl-box"${open ? " open" : ""}><summary class="muted">FE case / scaling</summary><div class="fe-ctrl">` +
       `<label>Case <select class="fe-case-select" aria-label="FE case">${caseOpts}</select></label>` +
       ` <label>Scaling <select class="fe-scale-mode" aria-label="FE scaling">` +
       `<option value="live" ${this.scaleMode === "live" ? "selected" : ""}>Live</option>` +
-      `<option value="baked" ${this.scaleMode === "baked" ? "selected" : ""}>Baked (1.0x)</option></select></label></div>`;
+      `<option value="baked" ${this.scaleMode === "baked" ? "selected" : ""}>Baked (1.0x)</option></select></label></div></details>`;
+  }
+
+  _feDebug() {
+    return typeof location !== "undefined" && new URLSearchParams(location.search).get("fedebug") === "1";
   }
 
   _metaLines(entry) {
@@ -844,15 +946,17 @@ export class FEStressView {
       `<div><b>Allowable:</b> ${allowTxt}</div>` +
       `<div><b>Load:</b> ${loadTxt}</div>` +
       `<div><b>Scaling:</b> <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span></div>` +
+      (entry?.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
       `<div><b>Governing peak u:</b> <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b>${ncCount ? ` · <span class="fe-nc-note">${ncCount} singular spot(s) marked</span>` : ""}</div>` +
       `</div>`;
   }
 
-  // Contour widget for #ws-contour on the workstation page (matches the 10-band effort scale).
+  // Contour widget for #ws-contour on the workstation page (the FE scale's 12 bands, FE_STOPS).
   contourHtml(sampleIdx, payload) {
-    const bands = effortBands() || 10;
-    const bandSwatches = Array.from({ length: bands }, (_, k) => `<i style="background:${effortColour((k + 0.5) / bands)}"></i>`).join("");
-    const ticks = Array.from({ length: bands + 1 }, (_, k) => `<span>${(k / bands).toFixed(1)}</span>`).join("");
+    const bands = feBands() || FE_BANDS;
+    const bandSwatches = Array.from({ length: bands }, (_, k) => `<i style="background:${feColour((k + 0.5) / bands, bands)}"></i>`).join("");
+    // ticks on every third band edge (0, 0.25, 0.5, 0.75, 1.0): 13 labels do not fit beside 12 swatches
+    const ticks = [0, 0.25, 0.5, 0.75, 1].map((u) => `<span>${u.toFixed(2)}</span>`).join("");
     const entry = this.activeEntry(sampleIdx, payload);
     const sum = entry?.summary;
     const sc = entry?.scaleInfo || {};
@@ -868,16 +972,20 @@ export class FEStressView {
       : "baked reference";
     return `<div class="ct">FE stress / allowable (u) <span class="prov prov-simulated">${esc(sum?.label || "simulated")}</span></div>` +
       `<div class="cbar"><div class="cbands">${bandSwatches}</div><div class="cticks">${ticks}</div></div>` +
-      `<div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span>` +
+      `<div class="cx"><span><i class="sw" style="background:${FE_OVER_LIMIT}"></i>above 1.0</span>` +
       `<span class="fe-nc"><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i>not converged</span>` +
       `<span class="muted">others: effort colour</span></div>` +
-      (sum ? `<div class="cmax fe-cmax">peak u <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b> · ${esc(sum.load_case)} · allow ${allow}<br>${loads} · <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span></div>` : `<div class="cmax">no FE field</div>`) +
-      this._controlsHtml();
+      (sum ? `<div class="cmax fe-cmax">peak u <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b> · ${esc(sum.load_case)} · allow ${allow}<br>${loads} · <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span>${entry?.moving ? `<br><span class="muted fe-mv-note">${esc(FE_MV_NOTE)}</span>` : ""}</div>` : `<div class="cmax">no FE field</div>`) +
+      (this._feDebug() ? this._controlsHtml() : "");
   }
 
   // Legend section for the right drawer (#effort-legend).
   legendHtml(sampleIdx, payload) {
-    const grad = EFFORT_STOPS.map(([u, c]) => `${c} ${u * 100}%`).join(", ");
+    // the bar is the picture: smooth between the stops, or the 12 hard bands when the scale is banded
+    const nb = feBands();
+    const grad = nb
+      ? Array.from({ length: nb }, (_, k) => `${feColour((k + 0.5) / nb, nb)} ${((k * 100) / nb).toFixed(3)}% ${(((k + 1) * 100) / nb).toFixed(3)}%`).join(", ")
+      : FE_STOPS.map(([u, c]) => `${c} ${(u * 100).toFixed(3)}%`).join(", ");
     const entry = this.activeEntry(sampleIdx, payload);
     const list = (this.catalog?.fields || []).map((f) => {
       const st = this.state[f.part];
@@ -889,7 +997,7 @@ export class FEStressView {
     return `<div class="fe-leg">` +
       `<div class="ef-bar" style="background:linear-gradient(to right, ${grad})"></div>` +
       `<div class="ef-cap">FE stress / allowable (3D per-vertex)</div>` +
-      `<div class="ef-sw"><span><i class="sw" style="background:${OVER_LIMIT}"></i> above 1.0</span>` +
+      `<div class="ef-sw"><span><i class="sw" style="background:${FE_OVER_LIMIT}"></i> above 1.0</span>` +
       ` <span><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i> not converged (excluded)</span></div>` +
       `<div class="muted">Parts without an FE field keep their effort colour.</div>` +
       this._controlsHtml() +
@@ -908,15 +1016,16 @@ export class FEStressView {
     const ncRows = (sum.not_converged || []).map((nc) =>
       `<li><b>${esc(nc.where)}</b> (r=${nc.radius_mm} mm, ${(nc.vertices || []).length} verts): ${esc(nc.note || "not converged — excluded from value colour")}</li>`
     ).join("");
-    const vmLive = typeof sum.governing_peak?.twin_vm_MPa === "number" && typeof st.scale === "number"
+    const vmLive = !st.moving && typeof sum.governing_peak?.twin_vm_MPa === "number" && typeof st.scale === "number"
       ? `${(sum.governing_peak.twin_vm_MPa * st.scale).toFixed(1)} MPa` : "—";
     return `<div class="fe-panel">` +
       `<div><b>Case:</b> <span class="mono">${esc(sum.load_case)}</span> <span class="prov prov-simulated">${esc(sum.label || "simulated")}</span></div>` +
       `<div><b>Allowable:</b> ${Number(sum.allowable_MPa).toFixed(0)} MPa (${esc(sum.allowable_name || "")})</div>` +
       `<div><b>Baked peak:</b> ${sum.governing_peak?.twin_vm_MPa ?? "—"} MPa (u ${fmtU(sum.governing_peak?.twin_u)}) · <b>Live:</b> ${vmLive} (u ${fmtU(st.uLive)})</div>` +
       `<div><b>Scaling:</b> ${esc(sc.reason || st.reason || "—")}</div>` +
+      (st.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
       `<div><b>Source:</b> ${esc(sum.source_study)}</div>` +
-      (ncRows ? `<div class="fe-nc-box"><b>Not converged (excluded, marked magenta):</b><ul>${ncRows}</ul></div>` : "") +
+      (ncRows ? `<div class="fe-nc-box"><b>Not converged (excluded, marked dark grey):</b><ul>${ncRows}</ul></div>` : "") +
       `</div>`;
   }
 }

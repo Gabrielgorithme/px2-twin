@@ -280,6 +280,7 @@ async function boot() {
   if (params.has("themecheck")) await themeCheck(); // TWIN-EDGE
   if (params.has("edgecheck")) await edgeCheck(); // TWIN-EDGE
   if (params.has("fecheck")) await feCheck(); // FE-TEX
+  if (params.has("acccheck")) await accCheck(); // VIEW-BLACK
   if (params.has("w2dcheck")) await w2dCheck(); // PERF-W2D
   if (params.has("perfcheck")) await perfCheck(params.get("perfcheck")); // PERF-0
 }
@@ -291,11 +292,12 @@ function putCheck(id, res) {
   pre.textContent = JSON.stringify(res);
 }
 async function themeCheck() {
-  document.querySelector('#va-theme [data-theme="dark"]').click();
+  const black = params.get("themecheck") === "black"; // VIEW-BLACK: ?themecheck=black (test_va_black.py)
+  document.querySelector(`#va-theme [data-theme="${black ? "black" : "dark"}"]`).click();
   document.querySelector('#va-colour [data-colour="effort"]').click();
   await new Promise((r) => setTimeout(r, 600));
   const { measureTheme } = await import("./theme_check.js");
-  putCheck("va-theme-check", await measureTheme({ body, phone: phone() }));
+  putCheck("va-theme-check", await measureTheme({ body, phone: phone(), black }));
 }
 async function edgeCheck() {
   const { measureOutlines } = await import("./edge_check.js");
@@ -315,6 +317,12 @@ async function edgeCheck() {
 async function feCheck() {
   const { runFeCheck } = await import("./fe_check.js");
   putCheck("va-fe-check", await runFeCheck());
+}
+
+// ------------------------------------------------------------------ VIEW-BLACK: ?acccheck=1 (test_va_black.py)
+async function accCheck() {
+  const { runAccCheck } = await import("./acc_check.js");
+  putCheck("va-acc-check", await runAccCheck());
 }
 
 // ------------------------------------------------------------------ PERF-W2D: ?w2dcheck=1 (test_ws2d.py)

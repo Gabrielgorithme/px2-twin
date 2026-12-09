@@ -22,6 +22,51 @@ from .mesh import Mesh, faces_or_fail, fix_nodes_or_fail, traction_nodal
 DOF = {"x": 1, "y": 2, "z": 3}
 
 
+def _rot_inertia_nodal(mesh: Mesh, spec: dict) -> tuple[np.ndarray, np.ndarray]:
+    """Consistent C3D10 nodal forces for D'Alembert rotational acceleration about COM yielding exact torque_Nmm."""
+    el_mask = (mesh.body == int(spec["body"])) if spec.get("body") is not None else np.ones(len(mesh.tets), dtype=bool)
+    tets = mesh.tets[el_mask]
+    v = mesh.nodes[tets[:, :4]]  # (M, 4, 3)
+    vol = np.abs(np.einsum("ij,ij->i", v[:, 1] - v[:, 0], np.cross(v[:, 2] - v[:, 0], v[:, 3] - v[:, 0]))) / 6.0
+    v_tot = float(vol.sum())
+    if v_tot <= 0.0:
+        raise FEError("rot_inertia: selected body has zero volume")
+    x_com = (vol[:, None] * v.mean(1)).sum(0) / v_tot
+    ax = np.asarray(spec["axis"], float)
+    ax = ax / np.linalg.norm(ax)
+
+    # 5-point degree-3 quadrature on barycentric coordinates (exact for C3D10 linear-position x quadratic-shape integrand)
+    qp = [
+        (np.array([0.25, 0.25, 0.25, 0.25]), -0.8),
+        (np.array([0.5, 1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0]), 0.45),
+        (np.array([1.0 / 6.0, 0.5, 1.0 / 6.0, 1.0 / 6.0]), 0.45),
+        (np.array([1.0 / 6.0, 1.0 / 6.0, 0.5, 1.0 / 6.0]), 0.45),
+        (np.array([1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0, 0.5]), 0.45),
+    ]
+    I_vol = 0.0
+    fe_nodal = np.zeros((len(tets), 10, 3), dtype=float)
+    edge_pairs = ((0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3))
+    for L, w in qp:
+        xq = np.einsum("k,mkj->mj", L, v)  # (M, 3)
+        rq = xq - x_com
+        r_perp = rq - np.outer(rq @ ax, ax)
+        I_vol += float((vol * w * np.sum(r_perp**2, axis=1)).sum())
+        N = np.empty(10, dtype=float)
+        N[:4] = L * (2.0 * L - 1.0)
+        for k, (a_i, b_i) in enumerate(edge_pairs, start=4):
+            N[k] = 4.0 * L[a_i] * L[b_i]
+        a_cross_r = np.cross(ax, rq)  # (M, 3)
+        fe_nodal += (vol * w)[:, None, None] * N[None, :, None] * a_cross_r[:, None, :]
+
+    scale = float(spec["torque_Nmm"]) / I_vol
+    fe_nodal *= scale
+    out = np.zeros((len(mesh.nodes), 3), dtype=float)
+    np.add.at(out, tets.ravel(), fe_nodal.reshape(-1, 3))
+    nz = np.any(np.abs(out) > 1e-12, axis=1)
+    ids = np.nonzero(nz)[0]
+    return ids, out[ids]
+
+
 def _is_aux_selector(sel) -> bool:
     if isinstance(sel, list):
         return bool(sel) and all(_is_aux_selector(s) for s in sel)
@@ -189,6 +234,39 @@ def _verify_load_resultant(load_idx: int, kind: str, F_req: np.ndarray, F_actual
 
 
 # ------------------------------------------------------------------------------------------------ input file
+def submodel_displacements(X: np.ndarray, global_key: str, k_near: int = 24) -> np.ndarray:
+    """Displacement of a finished global solve (cache key) at the points X, from the C3D10 shape functions of the global
+    tet that holds each point (largest smallest barycentric coordinate among the k nearest tets; a point just outside
+    the global surface takes its nearest tet's value, barycentrics clipped). Raises if a point is > 0.5 mm outside."""
+    from scipy.spatial import cKDTree
+    from .case import settings
+    f = np.load(Path(settings()["cache"]) / global_key / "fields.npz")
+    G, T, U = f["nodes"], f["tets"], f["disp"].astype(float)
+    lo, hi = X.min(0) - 5.0, X.max(0) + 5.0
+    cen = G[T[:, :4]].mean(1)
+    keep = np.nonzero(np.all((cen > lo) & (cen < hi), axis=1))[0]
+    T = T[keep]
+    P = G[T[:, :4]]                                    # (m, 4, 3)
+    A = np.linalg.inv(np.transpose(P[:, 1:] - P[:, :1], (0, 2, 1)))   # x - p0 = M l, l = (L1, L2, L3)
+    _, cand = cKDTree(P.mean(1)).query(X, k=min(k_near, len(T)))
+    cand = np.asarray(cand).reshape(len(X), -1)
+    l123 = np.einsum("qkij,qkj->qki", A[cand], X[:, None, :] - P[cand, 0])
+    L = np.concatenate([1.0 - l123.sum(-1, keepdims=True), l123], axis=-1)   # (q, k, 4)
+    best = np.argmax(L.min(-1), axis=1)
+    q = np.arange(len(X))
+    Lb, tb = L[q, best], cand[q, best]
+    worst = float(-(Lb.min(-1) * np.cbrt(np.abs(np.linalg.det(P[tb, 1:] - P[tb, :1])))).min())
+    if worst > 0.5:
+        raise FEError(f"fix_field: a submodel node lies {worst:.2f} mm outside the global mesh {global_key}")
+    Lb = np.clip(Lb, 0.0, None)
+    Lb /= Lb.sum(1, keepdims=True)
+    l0, l1, l2, l3 = Lb.T
+    # ccx C3D10 order: corners 1-4, then edges 1-2, 2-3, 3-1, 1-4, 2-4, 3-4
+    Nsh = np.stack([l0 * (2 * l0 - 1), l1 * (2 * l1 - 1), l2 * (2 * l2 - 1), l3 * (2 * l3 - 1),
+                    4 * l0 * l1, 4 * l1 * l2, 4 * l2 * l0, 4 * l0 * l3, 4 * l1 * l3, 4 * l2 * l3], axis=1)
+    return np.einsum("qa,qak->qk", Nsh, U[T[tb]])
+
+
 def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     """Write the .inp. Returns {"nonlinear": bool, "fix_sets": [...], "applied": [Fx, Fy, Fz] of the CLOADs}."""
     mats = materials_of(c, mesh.n_bodies)
@@ -244,6 +322,11 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             e1 = np.asarray(fx["rect"][0], float)
             e2 = np.asarray(fx["rect"][1], float)
             b.write(f"*TRANSFORM, NSET=FIX{i}, TYPE=R\n" + ",".join(f"{v:.9g}" for v in (*e1, *e2)) + "\n")
+        if fx.get("field_key"):   # submodel cut faces: per-node displacement from the global solve (fe.fix_field)
+            u_n = submodel_displacements(mesh.nodes[nid0], fx["field_key"])
+            fix_meta[-1]["field_key"] = fx["field_key"]
+            moving.extend(f"{n},{k + 1},{k + 1},{u_n[j, k]:.9g}\n" for j, n in enumerate(nid) for k in range(3))
+            continue
         for d in fx["dofs"]:
             if fx.get("value", 0.0) == 0.0:
                 b.write(f"*BOUNDARY\nFIX{i},{DOF[d]},{DOF[d]}\n")
@@ -266,7 +349,7 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
             for j in range(0, len(terms), 4):   # four terms (node, dof, coefficient) per line
                 b.write(",".join(f"{n},{DOF[d]},{w:.12g}" for n, w in terms[j:j + 4]) + "\n")
 
-    b.write("*STEP, INC=1000" + (", NLGEOM" if c["nlgeom"] else "") + "\n*STATIC, SOLVER=PARDISO\n")
+    b.write("*STEP, INC=1000" + (", NLGEOM" if c["nlgeom"] else "") + "\n*STATIC, SOLVER=" + c.get("solver", "PARDISO") + "\n")
     if nonlinear:
         b.write(f"{c['first_inc']:.6g},1.0\n")
     if moving:
@@ -276,7 +359,17 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
     nodal_ext = np.zeros((N, 3), dtype=float)
     loads_applied: list[dict] = []
     cl, dl = [], []
+    cload_g = np.zeros((N, 3), dtype=float)   # concentrated loads in the global frame (rotated on *TRANSFORM nodes)
     for i, ld in enumerate(c["loads"]):
+        if "rot_inertia" in ld:
+            # D'Alembert angular-acceleration body force (net force 0, exact torque about the axis): FE-CAM dynamic cases
+            r_ids, r_f = _rot_inertia_nodal(mesh, ld["rot_inertia"])
+            nodal_ext[r_ids] += r_f
+            applied += r_f.sum(0)
+            loads_applied.append(dict(index=i, kind="rot_inertia", torque_Nmm=float(ld["rot_inertia"]["torque_Nmm"]),
+                                      actual_N=[float(v) for v in r_f.sum(0)]))
+            cload_g[r_ids] += r_f
+            continue
         fidx = faces_or_fail(mesh, ld["on"], f"load {i}")
         if "pressure" in ld:
             pval = float(ld["pressure"])
@@ -309,7 +402,27 @@ def write_inp(path: Path, mesh: Mesh, c: dict) -> dict:
         nodal_ext[ids] += f
         applied += f_sum
         applied_effort += float(np.linalg.norm(f_sum))
-        cl += [f"{n + 1},{d + 1},{v:.9g}\n" for n, row in zip(ids, f) for d, v in enumerate(row) if v != 0.0]
+        cload_g[ids] += f
+    # CalculiX reads a CLOAD on a node of a *TRANSFORM set in that set's local frame: rotate those to (r, theta, z)
+    node_cyl: dict[int, tuple[np.ndarray, np.ndarray]] = {}
+    for fx, nid0 in zip(c["fix"], fix_node_ids):
+        if fx.get("cyl"):
+            a0 = np.asarray(fx["cyl"][0], float)
+            ez = np.asarray(fx["cyl"][1], float)
+            ez = ez / np.linalg.norm(ez)
+            for n0 in nid0:
+                node_cyl[int(n0)] = (a0, ez)
+    for n0 in np.nonzero(np.any(cload_g != 0.0, axis=1))[0]:
+        fg = cload_g[n0]
+        if int(n0) in node_cyl:
+            a0, ez = node_cyl[int(n0)]
+            dpt = mesh.nodes[n0] - a0
+            rv = dpt - (dpt @ ez) * ez
+            rn = float(np.linalg.norm(rv))
+            if rn > 1e-12:
+                er = rv / rn
+                fg = np.array([fg @ er, fg @ np.cross(ez, er), fg @ ez])
+        cl += [f"{n0 + 1},{d + 1},{v:.9g}\n" for d, v in enumerate(fg) if v != 0.0]
     if cl:
         b.write("*CLOAD\n" + "".join(cl))
     if dl:

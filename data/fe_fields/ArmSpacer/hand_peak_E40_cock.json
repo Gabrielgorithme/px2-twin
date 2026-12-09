@@ -1,0 +1,246 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "ArmSpacer#1",
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 552,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "e56805d0a8c136de7e02d3470ab09f1538234f093ec278f0bf5211557c3ca1d6",
+ "load_case": "hand_peak_E40_cock",
+ "case_group": "latched",
+ "load_applied": "hand force 105.4 N on the top face (fingers pulling the lever), both end faces clamped to the lever plates; carriage_statics p2_pick hand peak, E35 x 40/35",
+ "allowable_MPa": 276.0,
+ "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "hand_peak_E40_cock.vm.f16",
+  "u": "hand_peak_E40_cock.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "the hand force is the only load on the spacer",
+ "scaling": {
+  "mode": "linear",
+  "channel": "hand_N",
+  "ref_load_N": 105.41948365874404,
+  "ref_source": "carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK loads)",
+  "ratio_check": null,
+  "valid_u_max": 1.0,
+  "note": "the hand force is the only load on the spacer"
+ },
+ "not_converged": [
+  {
+   "where": "ArmSpacer clamped end-face edge (fixed support at y -4.5, a support singularity)",
+   "source_study": "armspacer_hand_peak_e40",
+   "at_B": [
+    -4.191,
+    -3.496,
+    -2.981
+   ],
+   "radius_mm": 1.5,
+   "values_MPa": [
+    {
+     "vm": 3.4623255395284542,
+     "at": [
+      -4.127886928221965,
+      3.481799663732795,
+      -2.6570069635159923
+     ],
+     "nodes": 12676
+    },
+    {
+     "vm": 3.3079472739072173,
+     "at": [
+      -4.098117122738369,
+      -3.4775232006066226,
+      -2.4076441517212612
+     ],
+     "nodes": 14463
+    },
+    {
+     "vm": 3.0552942590431185,
+     "at": [
+      -4.190879255113483,
+      -3.4961364367066774,
+      -2.981099455350142
+     ],
+     "nodes": 28425
+    }
+   ],
+   "note": "-8.3 % between densities; not a stress",
+   "vertices": [
+    151,
+    152,
+    153,
+    154,
+    405,
+    406,
+    407,
+    408
+   ]
+  },
+  {
+   "where": "ArmSpacer clamped end-face edge, other end (y +4.5), same support singularity",
+   "source_study": "armspacer_hand_peak_e40",
+   "at_B": [
+    -4.191,
+    3.496,
+    -2.981
+   ],
+   "radius_mm": 1.5,
+   "values_MPa": [
+    {
+     "vm": 3.4623255395284542,
+     "at": [
+      -4.127886928221965,
+      3.481799663732795,
+      -2.6570069635159923
+     ],
+     "nodes": 12676
+    },
+    {
+     "vm": 3.3079472739072173,
+     "at": [
+      -4.098117122738369,
+      -3.4775232006066226,
+      -2.4076441517212612
+     ],
+     "nodes": 14463
+    },
+    {
+     "vm": 3.0552942590431185,
+     "at": [
+      -4.190879255113483,
+      -3.4961364367066774,
+      -2.981099455350142
+     ],
+     "nodes": 28425
+    }
+   ],
+   "note": "mirror of the y -4.5 region",
+   "vertices": [
+    250,
+    251,
+    252,
+    253,
+    395,
+    396,
+    397,
+    398
+   ]
+  },
+  {
+   "where": "ArmSpacer top face, edge of the hand-load patch (uniform traction ends at the face edge: singular)",
+   "source_study": "armspacer_hand_peak_e40_mid",
+   "at_B": [
+    -6.814,
+    -0.02,
+    -1.841
+   ],
+   "radius_mm": 1.5,
+   "values_MPa": [
+    {
+     "vm": 2.926667122562756,
+     "at": [
+      -4.176789591836378,
+      -2.979111073447103,
+      -2.8750860248902677
+     ],
+     "nodes": 12738
+    },
+    {
+     "vm": 2.8912151650957214,
+     "at": [
+      -6.811547756195068,
+      5.551115123125783e-14,
+      -1.7450807094573975
+     ],
+     "nodes": 14661
+    },
+    {
+     "vm": 4.67445468832617,
+     "at": [
+      -6.813956461184485,
+      -0.019657159859439305,
+      -1.8406118737726134
+     ],
+     "nodes": 26315
+    }
+   ],
+   "note": "+38.1 % between densities; not a stress",
+   "vertices": [
+    58,
+    59,
+    416,
+    417,
+    440,
+    441,
+    453,
+    454,
+    455
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 2.57,
+  "fe_at_B": [
+   -4.571,
+   -2.955,
+   -4.455
+  ],
+  "twin_vm_MPa": 2.57,
+  "twin_u": 0.0093,
+  "twin_at_B": [
+   -4.566,
+   -2.955,
+   -4.457
+  ],
+  "sampling": "surface_point",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
+  "nearest_vertex_vm_MPa": 3.49,
+  "nearest_vertex_dist_mm": 1.545
+ },
+ "part_max": {
+  "vm_MPa": 4.87,
+  "at_B": [
+   -5.97,
+   -4.5,
+   -1.801
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-HANDLE (docs/fe/handle/fe_handle.py), armspacer_hand_peak_e40_body",
+ "fe_case": "armspacer_hand_peak_e40_body",
+ "fe_key": "b1ef0131fe187b3f",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 1.545,
+  "peak_gap_mm": 0.005,
+  "peak_surface_dist_mm": 0.0049,
+  "element_size_at_peak_mm": 0.391,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.02,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 50,
+  "n_surface_points": 527,
+  "max_rel_diff_pct": 0.08,
+  "p95_rel_diff_pct": 0.08,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.126
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 4.87,
+  "at_B": [
+   -5.97,
+   -4.5,
+   -1.801
+  ],
+  "n_masked_vertices": 25
+ }
+}

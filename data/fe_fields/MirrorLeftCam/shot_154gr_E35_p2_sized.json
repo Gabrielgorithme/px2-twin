@@ -1,0 +1,136 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "MirrorLeftCam#1",
+ "mesh_set": "px2_2026-12-07_final",
+ "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "n_vertices": 12073,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "0214f82d1d9d3281eed2c0b9840e8488cfd468f91b9b8c49a25d19569f74e093",
+ "load_case": "shot_154gr_E35_p2_sized",
+ "case_group": "shot_peak",
+ "load_applied": "simulated (STR-MODEL p2_sized 154 gr peak, E 35 GPa, EA 222.5 kN): Tp 617.0 N wrapped primary track + post, Ts 1245.0 N wrapped R11 cable groove + H1 boss, axle 1633.0 N; frictionless radial pin on the bore, D'Alembert spin-up torque",
+ "allowable_MPa": 503.0,
+ "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "shot_154gr_E35_p2_sized.vm.f16",
+  "u": "shot_154gr_E35_p2_sized.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "linear elastic LeftCam (7075-T6); scales with Ts_N; ratio_check watches Tp/Ts drift",
+ "scaling": {
+  "mode": "linear",
+  "channel": "Ts_N",
+  "ref_load_N": 1245.0,
+  "ref_source": "simulated (STR-MODEL p2_sized 154 gr peak, E 35 GPa, EA 222.5 kN)",
+  "ratio_check": {
+   "other_channel": "Tp_N",
+   "ref_ratio": 0.4955823293172691,
+   "tol": 0.15
+  },
+  "valid_u_max": 1.0,
+  "note": "linear elastic LeftCam (7075-T6); scales with Ts_N; ratio_check watches Tp/Ts drift"
+ },
+ "not_converged": [
+  {
+   "where": "z=0 R11 hub step sharp inside corner",
+   "at_B": [
+    -63.014,
+    -74.168,
+    23.4
+   ],
+   "radius_mm": 1.0,
+   "values_MPa": [
+    325.47,
+    428.8,
+    570.49
+   ],
+   "note": "sharp inside corner at the z=0 R11 hub step (no CAD fillet): grows with refinement (h 0.5 -> 0.25 -> 0.125 mm); never quoted as a stress",
+   "vertices": [
+    2898,
+    2899,
+    2904,
+    2905,
+    2906,
+    2907,
+    3066,
+    3067,
+    3068,
+    3167,
+    3168,
+    3175,
+    3508,
+    3509,
+    3510,
+    3511,
+    4340
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 498.32,
+  "fe_at_B": [
+   -60.085,
+   -71.058,
+   23.382
+  ],
+  "twin_vm_MPa": 498.32,
+  "twin_u": 0.9907,
+  "twin_at_B": [
+   -60.014,
+   -71.025,
+   23.356
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 595.6,
+  "at_B": [
+   -63.036,
+   -73.902,
+   23.4
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-CAM (docs/fe/cam/run_fe_cam.py, cam_shot_154gr_E35_p2_sized)",
+ "fe_case": "cam_shot_154gr_E35_p2_sized",
+ "fe_key": "13c2067c4c68972d",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.083,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0285,
+  "element_size_at_peak_mm": 0.031,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
+  "n_matching_points": 41,
+  "n_surface_points": 9694,
+  "max_rel_diff_pct": 0.06,
+  "p95_rel_diff_pct": 0.01,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.855
+ },
+ "translate_B": [
+  -0.004616,
+  -0.050211,
+  0.083077
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 498.32,
+  "at_B": [
+   -60.014,
+   -71.025,
+   23.356
+  ],
+  "n_masked_vertices": 17
+ }
+}

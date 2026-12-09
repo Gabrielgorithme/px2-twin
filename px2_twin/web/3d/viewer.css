@@ -162,6 +162,7 @@ body:not(.build-mode) #shot-bar, body:not(.build-mode) #hud { display: none; }
 .ev-mark.ev-exit, .ev-mark.ev-stop_peak { border-left-color: #ff9f6b; } .ev-mark.ev-exit span, .ev-mark.ev-stop_peak span { color: #ff9f6b; }
 /* TWIN-10: effort colours (legend, part tags, panel) and force families */
 #effort-legend { font-size: 11px; }
+.fe-ctrl-box { margin: 4px 0; } .fe-ctrl-box > summary { cursor: pointer; font-size: 11px; }
 .ef-modes label { margin-right: 8px; cursor: pointer; }
 .ef-bar { height: 12px; border-radius: 2px; margin: 4px 0 0; border: 1px solid var(--line); }
 .ef-ticks { position: relative; height: 14px; font-size: 10px; }
@@ -177,9 +178,9 @@ i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; ver
 .efmark.no_model { font-style: italic; }
 .ef-panel { font-size: 11px; }
 .ef-panel .ef-head { margin: 2px 0 4px; }
-.ef-tag { padding: 0 5px; border-radius: 3px; color: #111; font-weight: 600; }
-/* TWIN-UI4-B: no sim value = the scale's 0.0 purple, hatched (effort.js NO_SIM_CSS) */
-.ef-tag.nm, .ef-tag.nv { color: #fff; background: #440154 repeating-linear-gradient(135deg, #776384 0 1.5px, transparent 1.5px 5px); }
+.ef-tag { padding: 0 5px; border-radius: 3px; color: #111; font-weight: 600; } /* a value tag sets black or white per colour (effort.js tagText, >= 4.5:1) */
+/* no sim value = plain grey (effort.js NO_SIM_CSS / NO_SIM_GREY; Gabriel 12-09, was the hatched 0.0 purple) */
+.ef-tag.nm, .ef-tag.nv { color: #fff; background: #6f747c; } /* white text: 4.7:1 on #6f747c (#111: 4.0:1) */
 .ef-nosim { margin: 2px 0 4px; }
 .ef-part { margin: 4px 0; }
 .ef-ph { margin: 3px 0 2px; }
@@ -188,6 +189,12 @@ i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; ver
 .ef-row .meta { font-size: 10px; }
 .ef-row .src { color: #9fd0ff; word-break: break-all; }
 .ef-row.ref { opacity: .7; }
+/* Gabriel 12-09 (same rainbow as FE): the over-limit colour is dark red #8B0000. As text (a row's u above 1.0) it is
+   unreadable on this page's dark panel (1.6:1), so the dark 3D page shows it light red (6.4:1); the workstation's light
+   theme keeps #8B0000 (10:1 on white), its dark and black themes have their own rule (ws_v/a/a.css). The dark-red
+   swatch gets a light rim, so it stands off the dark panel. */
+body:not(.ws) .ef-row b.u[style] { color: #ff6b6b !important; }
+body:not(.ws) i.sw { border-color: #8b96a3; }
 #force-families { font-size: 11px; display: flex; flex-direction: column; margin: 4px 0; }
 #force-families .ff.absent { opacity: .5; }
 /* TWIN-11: header groups, camera presets, collapsible panels, phase colours, load card, HUD cards, phone layout */
@@ -297,3 +304,10 @@ body[data-look="engineering"] #hud a { color: #0b62c4; }
   #tl-chips { flex-wrap: nowrap; overflow-x: auto; }
   #tl-chips button { flex: 0 0 auto; }
 }
+
+/* ---------------------------------------------------------------- VIEW-BLACK: accuracy mark (fe_accuracy.js)
+   A field the manifest marks approximate: a small muted "≈" after the part's name and the FE legend's title.
+   The note is its title (hover) and, tapped, shows inline after it; nothing is drawn over the 3D view. */
+.acc-mark { color: var(--mut, var(--muted, #5a636e)); font-weight: 400; margin-left: 4px; cursor: help; font-size: .95em; }
+.acc-mark:focus { outline: 1px dotted currentColor; outline-offset: 1px; }
+.acc-mark.open::after { content: " " attr(data-note); font-size: 12px; white-space: normal; }

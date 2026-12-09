@@ -1,0 +1,78 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "TriggerReleaseBlock#1",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 242,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "5d36d5a813f96ac062e470bc8dff97cbc404051f0e0a28a84c3f0881bff27dd8",
+ "load_case": "L2_latched_600N_mu030_O1_D2",
+ "case_group": "latched",
+ "load_applied": "latched 600 N mu=0.30 roller N_st=380.3 N on seated release block face arc (FE-TRIG sub_trigger)",
+ "allowable_MPa": 1000.0,
+ "allowable_name": "O1/D2 hardened steel Sy 1000 MPa (DESIGN_LOCK)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "L2_latched_600N_mu030_O1_D2.vm.f16",
+  "u": "L2_latched_600N_mu030_O1_D2.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "Linear elastic seated release block under roller force N_st; scales with N_st_N.",
+ "scaling": {
+  "mode": "linear",
+  "channel": "N_st_N",
+  "ref_load_N": 380.3,
+  "ref_source": "600 N mu 0.30 latched (TRIG-FIX / latch_contact)",
+  "valid_u_max": 1.0,
+  "note": "Linear elastic seated release block under roller force N_st; scales with N_st_N."
+ },
+ "not_converged": [],
+ "governing_peak": {
+  "fe_vm_MPa": 127.96,
+  "fe_at_B": [
+   -197.645,
+   3.5,
+   -1.781
+  ],
+  "twin_vm_MPa": 107.97,
+  "twin_u": 0.108,
+  "twin_at_B": [
+   -198.091,
+   3.5,
+   -2.033
+  ],
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 123.23,
+  "at_B": [
+   -196.509,
+   -3.5,
+   1.385
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-TRIG 3D trigger assembly sub-model (docs/fe/trig/sub_trigger.py, trig_600_service)",
+ "fe_case": "trig_600_service",
+ "fe_key": "eef415dcaaa293cf",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.407,
+  "peak_gap_mm": 0.106,
+  "element_size_at_peak_mm": 0.784,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -15.62,
+  "peak_value_within_5pct": false,
+  "n_matching_points": 27,
+  "max_rel_diff_pct": 0.01,
+  "p95_rel_diff_pct": 0.01,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.044
+ }
+}

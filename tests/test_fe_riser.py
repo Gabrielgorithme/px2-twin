@@ -1,0 +1,275 @@
+"""FE-RISER: checks the committed results, geometry checks and twin fields without CalculiX (no solve)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+RISER = REPO / "docs" / "fe" / "riser"
+FIELDS = REPO / "data" / "fe_fields"
+MANIFEST_D = FIELDS / "manifest.d" / "FE-RISER.json"
+
+
+def _j(p: Path) -> dict:
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def test_loads_are_the_sims_values():
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.loads import load_cases
+    lc = load_cases()
+    src = _j(REPO / "docs" / "strings" / "clamp_edge_pick_results.json")["results"]
+    for e in (35, 40):
+        for st, sim in (("latched", "full"), ("brace", "brace"), ("rear_stop", "rear_stop")):
+            c = lc[f"{st}_E{e}"]
+            s = src[f"asis_E{e}"]["states"][sim]
+            assert c["crown_N"] == s["crown_R_N_per_limb"] and c["rear_N"] == s["rear_R_N_per_limb"]
+    assert abs(lc["latched_E40"]["crown_N"] - 637.3) < 0.1 and abs(lc["latched_E40"]["axial_N"] - 379.3) < 0.1
+    assert abs(lc["shot_154gr_E40"]["axial_N"] - 0.5 * 1407.0 * 40 / 35) < 0.01
+    assert lc["dry_fire_EA300_E40"]["axial_N"] == 0.5 * 3789.0  # DRY-PAST (b), not E-scaled
+    assert lc["shot_154gr_E40"]["crown_N"] == lc["latched_E40"]["crown_N"]  # release snap at the full-draw pose
+    assert lc["dry_fire_EA300_E40"]["crown_N"] == lc["brace_E40"]["crown_N"]
+
+
+def test_step_parts_match_the_twin_nodes():
+    g = _j(REPO / "docs" / "fe" / "inputs" / "riser" / "geometry_check.json")["parts"]
+    need = {"RiserLeft#1", "RiserRight#1", "RiserClamp#1", "RearLimbHolder#1", "RearLimbHolder#2",
+            "FrontLimbHolder#1", "FrontLimbHolder#2", "TopCylLimbRetainer#1", "BottomCylLimbRetainer#1",
+            "TopCylLimbRetainer#2", "TopCylLimbRetainer#3", "BottomCylLimbRetainer#2"}
+    assert need <= set(g)
+    for part, c in g.items():
+        p = REPO / c["file"]
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == c["sha256"], part
+        assert c["n_volumes"] == 1, part
+        assert abs(c["volume_diff_pct"]) < 0.5, part
+        assert c["box_err_mm"] < 0.1, part  # node box of the meshed STEP vs the twin GLB box
+        if c["twin_closed"]:
+            assert max(abs(a - b) for a, b in zip(c["centroid_step"], c["centroid_twin"])) < 0.05, part
+    a = _j(REPO / "docs" / "fe" / "inputs" / "riser" / "geometry_check.json")["assembly_left"]
+    p = REPO / "docs" / "fe" / "inputs" / "riser" / a["file"]
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == a["sha256"]
+    assert a["n_volumes"] == 1 and abs(a["volume_diff_pct"]) < 0.05  # fused, no overlap lost or added
+    a = _j(REPO / "docs" / "fe" / "inputs" / "riser" / "geometry_check.json")["assembly_right"]  # session 3
+    p = REPO / "docs" / "fe" / "inputs" / "riser" / a["file"]
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == a["sha256"]
+    assert a["n_volumes"] == 1 and abs(a["volume_diff_pct"]) < 0.05
+    assert a["parts"][0] == "RiserRight#1" and len(a["parts"]) == 5
+
+
+def _cases() -> dict:
+    return _j(RISER / "results.json")["cases"]
+
+
+def test_every_solve_in_equilibrium_and_quoted_peaks_converged():
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.run_fe_riser import ALLOW_7075, HELD_BACK_KEYS, is_riser_body
+    cases = _cases()
+    assert cases
+    for name, c in cases.items():
+        assert c["eq_err_pct"] is not None and abs(c["eq_err_pct"]) < 1.0, name
+        assert c["reaction_audit"]["equilibrium_ok"], name
+        if name.startswith("riser_RiserLeftAsmRear_"):  # the singular-corner check: u is not a stress, see below
+            continue
+        # FE-RISER-MAT (Gabriel 12-09: "In this case I'll make it 7075"): the riser bodies are quoted at 7075-T6
+        # Sy 503 MPa; the dry-fire slot end (344.7 MPa) is u 0.685, so FE-RISER's failing-spot exemption is gone
+        if is_riser_body(c["part"]):
+            assert c["allowable_MPa"] == ALLOW_7075 == 503.0 and abs(c["u"] - c["peak_vm"] / 503.0) < 1e-9, name
+        assert 0.0 < c["u"] < 1.0, name
+    # every solve's peak passes the two-density check (the session-1 front-holder solve, whose peak sat on the sharp
+    # seat-step corner, was re-run with those corners in not_converged)
+    # the one exception is the riser rear-corner check, which was run to find out whether that corner is singular:
+    # it diverged (> 5 %), its peak lies in a not_converged ball of every RiserLeft field, and it is never registered
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.run_fe_riser import riser_rear_not_converged
+    reg = {e["fe_key"] for e in _j(MANIFEST_D)["entries"]} if MANIFEST_D.is_file() else set()
+    for name, c in cases.items():
+        if c["fe_key"] in HELD_BACK_KEYS:
+            # Gabriel 12-09: the unconverged global dry-fire record is held back (not registered, not quoted); its
+            # proper solve waits for Winder. It still has to be in equilibrium (above)
+            assert c["converged"] is False and c["fe_key"] not in reg, name
+            continue
+        if name.startswith("riser_RiserLeftAsmRear_"):
+            assert c["converged"] is False and c["change_pct"] > 5.0 and c["fe_key"] not in reg, name
+            at = np.array(c["peak_at"])
+            assert any(np.linalg.norm(at - np.array(r["at_B"])) <= r["radius_mm"] for r in riser_rear_not_converged())
+            for e in _j(MANIFEST_D)["entries"]:
+                if e["part"] == "RiserLeft#1":
+                    assert any(np.linalg.norm(at - np.array(r["at_B"])) <= r["radius_mm"] for r in e["not_converged"])
+            continue
+        assert c["converged"] is True and abs(c["change_pct"]) <= 5.0, name
+    assert reg <= {c["fe_key"] for c in cases.values()}
+
+
+def test_retainer_sharp_corners_listed_not_quoted():
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.run_fe_riser import RET, front_not_converged, ret_not_converged
+    from docs.fe.riser.register_fields import _nc_side
+    for part in RET:
+        nc = ret_not_converged(part)
+        assert len(nc) == 3 and all(r["radius_mm"] > 0 for r in nc)
+    for name, c in _cases().items():
+        at = np.array(c["peak_at"])
+        left = c.get("mirror_of") or c["part"]
+        if "Ret" in name:  # the quoted peak sits on the root blend, away from the relief-cut corners
+            nc = _nc_side(ret_not_converged(left, c["load"]), c["part"])
+        elif "FrontHolder" in name:  # away from the sharp seat-step corners
+            nc = _nc_side(front_not_converged(), c["part"])
+        else:
+            continue
+        for r in nc:
+            assert np.linalg.norm(at - np.array(r["at_B"])) > r["radius_mm"], (name, r["where"])
+
+
+def test_right_side_parts_are_the_shifted_mirror():
+    """Right-side solves: each sits on its own STEP solid, mirrored about y with the 0.10 mm offset, and its peak and
+    displacement match the left part's (the same geometry and load, mirrored) within the two-density tolerance."""
+    cases = _cases()
+    by = {(c["part"], c["state"]): c for c in cases.values()}
+    n = 0
+    for c in cases.values():
+        if not c.get("mirror_of"):
+            continue
+        lf = by.get((c["mirror_of"], c["state"]))
+        if lf is None:
+            continue
+        n += 1
+        assert abs(c["peak_vm"] - lf["peak_vm"]) / lf["peak_vm"] < 0.05, c["part"]
+        assert abs(c["u"] - lf["u"]) / lf["u"] < 0.05, c["part"]
+        pa, pl = np.array(c["peak_at"]), np.array(lf["peak_at"])
+        d = np.linalg.norm(pa - [pl[0], -pl[1] - 0.10, pl[2]])
+        if c["part"].startswith("FrontLimbHolder"):  # 154 MPa plateau on both arms, symmetric about z 23.4
+            d = min(d, np.linalg.norm(pa - [pl[0], -pl[1] - 0.10, 46.8 - pl[2]]))
+        assert d < 3.0, c["part"]
+    assert n >= 1
+    # every right-side part with a twin field went through this check
+    right = {"TopCylLimbRetainer#3", "BottomCylLimbRetainer#2", "RearLimbHolder#2", "FrontLimbHolder#2", "RiserRight#1"}
+    # RiserRight#1 is not solved: Gabriel 12-09 ("Riser mirrored I don't see any issue with that") lets its fields be
+    # the RiserLeft ones mirrored, tagged approximate; test_riser_right_is_the_tagged_mirror checks those entries
+    reg = {e["part"] for e in _j(MANIFEST_D)["entries"] if not e.get("mirror_y0")} & right
+    solved = {c["part"] for c in cases.values() if c.get("mirror_of") and (c["mirror_of"], c["state"]) in by}
+    assert reg <= solved
+
+
+def test_clamp_loaded_by_the_riser_seat_reactions():
+    """RiserClamp: each underside carries minus the clamp-seat reaction (FIX1) of the RiserLeft solve of the same
+    state (y-mirrored on the right), and its own supports (the eight M4 head seats) take all of it."""
+    cases = _cases()
+    by = {(c["part"], c["state"]): c for c in cases.values()}
+    n = 0
+    for c in cases.values():
+        if c["part"] != "RiserClamp#1":
+            continue
+        n += 1
+        rl = cases[c["clamp_source"]["riser_case"]]
+        assert rl["fe_key"] == c["clamp_source"]["riser_fe_key"] and rl["state"] == c["state"]
+        f1 = np.array(rl["reaction_audit"]["per_fix"]["FIX1"]["force_N"])
+        assert np.allclose(f1, c["clamp_source"]["fix1_N"])
+        want = -f1 + (-f1 * [1, -1, 1])  # left seat + its y-mirror on the right
+        assert np.allclose(c["reaction_audit"]["applied_N"], want, atol=0.05)
+        assert c["reaction_audit"]["per_fix"]["FIX0"]["pct_of_applied"] > 99.0
+        assert ("RiserLeft#1", c["state"]) in by
+    assert n >= 1
+
+
+def test_manifest_and_exported_fields_v11():
+    if not MANIFEST_D.is_file():
+        pytest.skip("fields not registered yet")
+    main = _j(FIELDS / "manifest.json")
+    ents = _j(MANIFEST_D)["entries"]
+    mine = {(e["part"], e["load_case"]) for e in ents}
+    assert not {(e["part"], e["load_case"]) for e in main["entries"]} & mine
+    assert len(mine) == len(ents)
+    cases = {c["fe_key"]: c for c in _cases().values()}
+    import sys
+    sys.path.insert(0, str(REPO))
+    from tools.fe.twin import _safe, mesh_set_info
+    ms = mesh_set_info()
+    for e in ents:
+        assert e["fe_key"] in cases, e["part"]
+        assert e["case_group"] in ("latched", "shot_peak", "dry_fire")
+        sc = e["scaling"]
+        assert sc["mode"] in ("linear", "none") and sc["channel"]
+        if sc["mode"] == "linear":
+            assert sc["channel"] == "limb_strain_pct" and sc["ref_load_N"] > 0
+        for part in [e["part"], *e["mirror_parts"]]:
+            d = FIELDS / _safe(part)
+            meta = _j(d / f"{e['load_case']}.json")
+            assert meta["format"] == "px2.fe_field" and meta["version"] == "1.1"
+            assert meta["glb_sha256"] == ms["glb_sha256"]
+            assert meta["fe_key"] == e["fe_key"] and meta["case_group"] == e["case_group"]
+            assert meta["scaling"]["mode"] == sc["mode"]
+            ck = meta["check"]
+            assert ck["peak_within_one_element"] and ck["peak_value_within_5pct"], (part, e["load_case"])
+            vm = np.frombuffer((d / meta["files"]["vm"]).read_bytes(), dtype="<f2")
+            assert len(vm) == meta["n_vertices"] > 100 and np.isfinite(vm).all()
+
+
+def test_handoff_present():
+    raw = (REPO / "docs" / "handoffs" / "FE-RISER.md").read_bytes()
+    assert b"\r\n" not in raw
+    txt = raw.decode("utf-8")
+    assert "## Decisions" in txt and "not_converged" in txt
+
+
+def test_riser_slot_end_submodel_driven_by_the_global_dry_fire():
+    """Session 4: the dry-fire slot ends on a submodel cut from the fused assembly, its cut faces driven node by node
+    by the cached global dry-fire solve (fe.fix_field); converged at the slot end, no load inside, in equilibrium."""
+    cases = _cases()
+    c = cases["riser_RiserLeftSub_dry_fire_EA300_E40"]
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.run_fe_riser import RISER_SLOT_SPOTS, SUB_BOX, riser_sub_case
+    case = riser_sub_case(c["global_fe_key"])
+    assert case["loads"] == [] and case["fix"][0]["field_key"] == c["global_fe_key"] and c["sub_box"] == SUB_BOX
+    g = cases["riser_RiserLeftAsm_dry_fire_EA300_E40"]
+    assert c["global_fe_key"] in (g["fe_key"], (g.get("replaces") or {}).get("fe_key"))
+    assert c["converged"] is True and abs(c["change_pct"]) <= 5.0
+    at = np.array(c["peak_at"])
+    assert min(np.linalg.norm(at - np.array(p)) for p in RISER_SLOT_SPOTS) <= 3.0
+    lo, hi = np.array(SUB_BOX)
+    assert np.all(at - lo >= 5.0) and np.all(hi - at >= 5.0)   # read away from the driven cut faces
+    assert abs(c["eq_err_pct"]) < 1.0 and c["reaction_audit"]["equilibrium_ok"]
+    assert 330.0 < c["peak_vm"] < 360.0
+    assert "344.7" in (REPO / "docs" / "handoffs" / "FE-RISER.md").read_text(encoding="utf-8")
+
+
+def test_riser_right_is_the_tagged_mirror():
+    """Gabriel 12-09: RiserRight's fields are the RiserLeft solves mirrored across y = -0.05 (y_right = -y_left - 0.10),
+    tagged approximate; only the converged, registered RiserLeft states, never the held-back global dry fire."""
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.run_fe_riser import HELD_BACK_KEYS, RIGHT_DY
+    ents = _j(MANIFEST_D)["entries"]
+    left = {e["load_case"]: e for e in ents if e["part"] == "RiserLeft#1"}
+    right = {e["load_case"]: e for e in ents if e["part"] == "RiserRight#1"}
+    assert right and set(right) == set(left)
+    for lc, e in right.items():
+        assert e["fe_key"] == left[lc]["fe_key"] and e["fe_key"] not in HELD_BACK_KEYS
+        assert e["mirror_y"] is True and abs(e["mirror_y0"] + RIGHT_DY / 2) < 1e-9
+        assert e["accuracy"]["level"] == "approximate" and "Gabriel 12-09" in e["accuracy"]["note"]
+        from tools.fe.twin import _safe
+        meta = _j(FIELDS / _safe("RiserRight#1") / f"{lc}.json")
+        assert meta["mirror_y0"] == e["mirror_y0"]
+        ck = meta["check"]
+        assert ck["n_matching_points"] >= 20 and ck["max_rel_diff_pct"] <= 5.0
+        assert ck["peak_within_one_element"] and ck["peak_value_within_5pct"]
+
+
+def test_riser_bodies_7075_other_parts_6061():
+    """FE-RISER-MAT (Gabriel 12-09: "In this case I'll make it 7075"): every RiserLeft/RiserRight field is quoted at
+    7075-T6 Sy 503 MPa; the retainers, limb holders and RiserClamp stay 6061-T6 Sy 276 MPa."""
+    ents = _j(MANIFEST_D)["entries"]
+    riser = [e for e in ents if e["part"] in ("RiserLeft#1", "RiserRight#1")]
+    assert len(riser) >= 4 and {e["part"] for e in riser} == {"RiserLeft#1", "RiserRight#1"}
+    for e in ents:
+        want = (503.0, "7075-T6") if e in riser else (276.0, "6061-T6")
+        assert e["allowable_MPa"] == want[0] and e["allowable_name"].startswith(want[1]), (e["part"], e["load_case"])

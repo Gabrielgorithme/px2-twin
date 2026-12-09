@@ -39,6 +39,7 @@ from px2_twin.core.cycle import (
 from px2_twin.core.schema import CadSnapshot, DesignSpec
 from px2_twin.core.string_seat import Seat, seat, seat_for
 from px2_twin.core import cycle_smooth as cs_mod
+from px2_twin.core import string_handover as SH
 
 # ---------------------------------------------------------------------------
 # Interpolation on native tracks
@@ -562,7 +563,12 @@ class CycleModel:
         self.df = adapt_draw_force(sims["draw_force"])
         self.cs = adapt_carriage_statics(sims["carriage_statics"])
         self.sk = adapt_stow_kinematics(sims["stow_kinematics"])
+        _skd = sims["stow_kinematics"]  # TWIN-COCK: the front arc and the closer-rod path, for the cushions (smooth)
+        self._sk_arc = (tuple(_skd["front_arc_center_B"]), float(_skd["front_arc_radius_mm"]))
         self.lc = adapt_latch_contact(sims["latch_contact"])
+        _lcd = sims["latch_contact"]
+        # STR-HAND: the hand-over table (px2_twin.core.string_handover) a build put on latch_contact, else None
+        self.ho = _lcd.get("handover") if isinstance(_lcd, dict) else getattr(_lcd, "handover", None)
         self.sb = adapt_slider_beam(sims["slider_beam"]) if "slider_beam" in sims else None
         self.ps = adapt_per_slider(sims["slider_beam"]) if "slider_beam" in sims else None
         # TWIN-5: shot None keeps launch and after_shot unsimulated (contract 1.1.0 behaviour); "timeline" (the
@@ -1433,6 +1439,8 @@ class CycleModel:
             lau = next(g for g in self.segs if g.meta.phase == "launch")
             if key == "rel0":
                 v: Any = self._raw(rel, rel.meta.coord_start)
+                if v.poses.get("nut") is not None:
+                    self._sm_handover(v, nut_ref=v.poses["nut"])  # TWIN-SNAP: the held latched drawing on the nut seat
             elif key == "shot0":
                 v = self._raw(lau, lau.meta.coord_start)
             elif key == "end":
@@ -1448,7 +1456,32 @@ class CycleModel:
         return self._sm_cache[key]
 
     def _smooth(self, seg: _Seg, c: float, s: CycleSample) -> None:
+        self._smooth_parts(seg, c, s)
+        self._sm_cushions(s)
+
+    def _sm_cushions(self, s: CycleSample) -> None:
+        """TWIN-COCK: the iglidur cushions on their pins, along the slot (cycle_smooth.cushion_poses); after every
+        other display step, so they follow the carriage as drawn (blends included)."""
+        car = s.poses.get("carriage")
+        if car is None:
+            return
+        cg = self.design.carriage
+        rows = self.sk.by_progress.rows
+        path = [(float(r["closer_rod_x_B"]), float(r["closer_rod_z_B"])) for r in rows]
+        (ac, ar) = self._sk_arc
+        got = cs_mod.cushion_poses((car.origin_B[0], car.origin_B[2]), car.angle_deg,
+                                   (float(cg.dx), float(cg.zF - cg.zR)), tuple(cg.closer_rod_C), ac, ar, path)
+        basis = "derived" if car.basis == "sim" else car.basis
+        for pid, ((x, z), a) in got.items():
+            s.poses[pid] = RigidPose(
+                origin_B=(float(x), 0.0, float(z)), axis_B=AXIS_XZ, angle_deg=float(a),
+                source=f"TWIN-COCK display: on the carriage's {cs_mod.CUSHIONS[pid]} ({car.source}), long axis along "
+                "its slot's tangent there (straight slots +X; front arc and closer-rod path of stow_kinematics)",
+                **_pv(basis, inputs=car.provenance))
+
+    def _smooth_parts(self, seg: _Seg, c: float, s: CycleSample) -> None:
         ph, nm = seg.meta.phase, seg.meta.name
+        drawn = self._sm_handover(s) if ph in cs_mod.HANDOVER_PHASES else None
         if ph == "release":
             self._sm_release(seg, c, s)
         elif (ph, nm) == ("return", "rest"):
@@ -1456,9 +1489,105 @@ class CycleModel:
         elif ph == "trigger_pull" or (ph, nm) == ("stow", "tilt"):
             clr = s.scalars.get("carriage_to_string_clearance_mm")
             if ph == "trigger_pull" or (clr is not None and float(clr.value) >= cs_mod.BOLT_SHAFT_R_MM):
-                sx, sz = s.scalars.get("string_x_B"), s.scalars.get("string_z_B")
-                if sx is not None and sz is not None:
-                    self._sm_bolt_rail(s, (float(sx.value), 0.0, float(sz.value)), "the string point of this sample")
+                if drawn is not None:
+                    self._sm_bolt_rail(s, (drawn[0], 0.0, drawn[1]), "the drawn string point of this sample (TWIN-SNAP)")
+                else:
+                    sx, sz = s.scalars.get("string_x_B"), s.scalars.get("string_z_B")
+                    if sx is not None and sz is not None:
+                        self._sm_bolt_rail(s, (float(sx.value), 0.0, float(sz.value)), "the string point of this sample")
+
+    def _sm_handover(self, s: CycleSample, nut_ref: RigidPose | None = None) -> tuple[float, float] | None:
+        """TWIN-SNAP: the primary string drawn on the seat that holds it (px2_twin/core/cycle_smooth.py, hand-over).
+
+        Sliders seat: the carriage's string seat (frame C (hx, zs - zR), the point carriage_statics and the draw use)
+        carried by the carriage pose. Nut seat: shot_dynamics' latched string point (the shot's start) carried by the nut
+        pose relative to the latched nut (first release frame). The string is pulled forward: the more rearward seat
+        holds it; the other seat's kink arc is wrapped while it lies under the cord. Returns the drawn (x, z) of the
+        centre run, or None where the string is not on a seat here (free, shot, no carriage pose)."""
+        if not self._on_seats() or s.string_holder not in ("carriage", "nut"):
+            return None
+        car = s.poses.get("carriage")
+        if car is None:
+            return None
+        dsg, cad = self.design, self.cad
+        xc, _, zc = cs_mod.pose_apply(car, (float(dsg.carriage.hx), 0.0, float(dsg.carriage.zs - dsg.carriage.zR)))
+        nut = s.poses.get("nut")
+        xn = zn = None
+        if nut is not None:
+            t0 = self._sm_ref("shot0")
+            ref = nut_ref if nut_ref is not None else self._sm_ref("rel0").poses.get("nut")
+            if ref is not None:
+                xn, _, zn = cs_mod.pose_move(nut, ref, (float(t0.scalars["string_x_B"].value), 0.0,
+                                                        float(t0.scalars["string_z_B"].value)))
+        # A seat is under the cord only at its own working level: the carriage upright (its seat at the draw's z; not
+        # once it tilts away in the stow), the nut closed (its seat near the latched string point: |dz| <= HANDOVER_Z_MM,
+        # about +-3 deg of nut turn). Both there: the more rearward one stops the string (it is pulled forward).
+        z_up = float(cs_mod.pose_apply(car.model_copy(update={"angle_deg": 0.0}),
+                                       (float(dsg.carriage.hx), 0.0, float(dsg.carriage.zs - dsg.carriage.zR)))[2])
+        car_up = abs(zc - z_up) <= cs_mod.HANDOVER_Z_MM
+        nut_up = xn is not None and abs(zn - float(self._sm_ref("shot0").scalars["string_z_B"].value)) <= cs_mod.HANDOVER_Z_MM
+        if not (car_up or nut_up):
+            return None
+        sn, st_car = seat("nut"), SH.teeth_seat()
+        old = s.shapes.get("string_primary_left")
+        if old is not None and len(old.points_B) >= 2:
+            tx, ty, zp = old.points_B[-1]
+            bl, br = old.basis, s.shapes["string_primary_right"].basis if "string_primary_right" in s.shapes else "mirrored"
+            legs = "the cam tangent points of this sample's draw_force state"
+        else:  # draw_force out of range (overtravel to the rear stop): the cams are held at the full-draw state
+            r = self.df.by_string.at(-self.df.full_draw_string_x_B)
+            (tx, ty), zp = r["primary_tangent_xy"], float(cad.cam.primary_track_z_B)
+            bl = br = "held"
+            legs = ("draw_force's full-draw tangent points (this string x is past its range, the cams are held at full "
+                    "draw)")
+        # STR-HAND: the hand-over model's geometry (px2_twin.core.string_handover.drawn_half) on this sample's poses:
+        # the CAR-W teeth as built and the nut seat; the more rearward stops the centre run, the other is wrapped while
+        # it turns the cord; the centre run sits in the nut groove's play; straight in z to the cam track.
+        dh = SH.drawn_half(xc if car_up else None, zc, xn if nut_up else None, zn, (tx, ty), zp, car=st_car, nut=sn)
+        on_nut = dh["set"][0] == "nut"
+        held_by = sn if on_nut else st_car
+        x_h, z_h = dh["centre"]
+        note = (f"STR-HAND drawing (string_handover.drawn_half): contact {'+'.join(dh['set'])}; centre run at x "
+                f"{x_h:.3f}, z {z_h:.3f}; teeth seat (CAR-W as built: edge |y| {st_car.edge_y_B:g}, kink arc r "
+                f"{st_car.kink_r_mm:g} about y {st_car.kink_y_B:g}) at x {xc:.3f} (carriage pose), nut seat at x "
+                f"{'-' if xn is None else f'{xn:.3f}'} (nut pose, shot start); taut cord to {legs}")
+        for side, sg, basis in (("left", 1.0, bl), ("right", -1.0, br)):
+            pts = [(x, sg * y, z) for (x, y, z) in dh["points"]]
+            src = "STR-HAND hand-over drawing (px2_twin.core.string_handover on the carriage and nut poses)"
+            s.shapes[f"string_primary_{side}"] = Shape(points_B=pts, source=src, note=note, **_pv(basis))
+        self._seat_channel(s, held_by, "STR-HAND: the support that holds the centre run (string_handover)",
+                           _pv("derived"))
+        self._sm_handover_channel(s, xc, dh["set"])
+        want = "nut" if on_nut else "carriage"
+        if s.string_holder != want:
+            s.notes.append(f"STR-HAND: latch_contact names '{s.string_holder}' as holder here; the hand-over model "
+                           f"puts the centre run on the {held_by.name} seat (teeth seat x {xc:.3f}, nut seat x "
+                           f"{'-' if xn is None else f'{xn:.3f}'}; contact {'+'.join(dh['set'])})")
+        return (x_h, z_h)
+
+    def _sm_handover_channel(self, s: CycleSample, xc: float, cset: list[str]) -> None:
+        """STR-HAND: the hand-over channel: contact set, tension and the force on each support, the nut's string
+        torque, from the build's hand-over table (latch_contact.handover) at this carriage x in the forward stroke
+        (latch.pull_away), latched in stow and trigger_pull; in the backward stroke the carriage holds it (draw_force's
+        hook draw: forces not repeated here)."""
+        S = s.scalars
+        src = "px2_twin.core.string_handover (latch_contact.handover table)"
+        S["string_contact_set"] = Scalar(value="+".join(cset), source=src, **_pv("derived"))
+        if not self.ho:
+            return
+        seg = str(getattr(s, "segment", "") or "")
+        if "pull_away" in seg:
+            r = SH.at(self.ho, xc)
+        elif s.phase in ("stow", "trigger_pull"):
+            r = self.ho["poses"][-1]
+        else:
+            return
+        S["string_handover_phase"] = Scalar(value=r["phase"], source=src, **_pv("sim"))
+        S["string_Tp_N"] = Scalar(value=float(r["Tp_N"]), unit="N", source=src, **_pv("sim"))
+        S["string_on_carriage_N"] = Scalar(value=float(r["F_carriage_N"]), unit="N", source=src, **_pv("sim"))
+        S["string_on_nut_N"] = Scalar(value=float(r["F_nut_N"]), unit="N", source=src, **_pv("sim"))
+        S["nut_string_torque_Nmm"] = Scalar(value=float(r["nut_torque_Nmm"]), unit="N.mm", source=src,
+                                            **_pv("sim"))
 
     def _sm_bolt_rail(self, s: CycleSample, origin: tuple[float, float, float], where: str,
                       basis: str = "adapter") -> None:
@@ -1715,7 +1844,11 @@ class CycleModel:
                      geometry_ref={"hook_pin_y_B": self.cad.hook_pin_y_B, "hook_pin_r_mm": self.cad.hook_pin_r_mm},
                      source="draw_force"),
             self._bolt_part(),
-        ]
+        ] + ([PartInfo(id=pid, label=f"iglidur cushion on the {what}", kind="rigid_xz",
+                       reference=f"origin = the {what} centre (y 0); angle 0 = long axis along +X; turned to the "
+                       "tangent of the slot path there (TWIN-COCK display placement, cycle_smooth.cushion_poses)",
+                       source="carriage pose + stow_kinematics paths")
+              for pid, what in cs_mod.CUSHIONS.items()] if self.smooth else [])
 
     def _bolt_part(self) -> PartInfo:
         sd = self.shot

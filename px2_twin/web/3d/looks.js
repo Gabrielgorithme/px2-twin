@@ -43,7 +43,7 @@ export const REAL_MATERIALS = {
   dyneema: { color: [0.93, 0.93, 0.9], metalness: 0.0, roughness: 0.85, cad: "Dyneema (UHMWPE fibre)", source: "neutral (the data gives no string colour)" },
 };
 export const REAL_RULES = [
-  [/String\^|Spring\^/, "dyneema"],
+  [/String\^|Spring\^|^(Load|Preload)(PrimaryString|Cable[PM])_ext$/, "dyneema"],
   [/^25mm Limb|Limb$/, "limb"],
   [/LimbClampSpacer/, "pla"],
   [/LimbCushion/, "tpu"],
@@ -52,11 +52,11 @@ export const REAL_RULES = [
   [/^NutV2$/, "toolsteel"],
   [/^TriggerReleaseBlock$/, "toolsteel"],
   [/^Sear(Roller)?$/, "steel4140"],
-  [/^(Trigger|Sear)Spring$|^DetentWire$/, "spring"],
+  [/^(Trigger|Sear|BoltHold)Spring$|^(Safety)?DetentWire$/, "spring"],
   [/Dowel|^(Mirror)?6X25$|^StopPin|PivotPin$|Axle$|Needle$/, "dowel"],
   [/Nut$|Washer$/, "zinc"],
-  [/^(Mirror)?M\d|^SafetyStopBolt$|^TriggerPlunger$/, "screw"],
-  [/^(Mirror)?LeftCam$|^PlateMidarmV2|^PlateSliderV3|^SliderSpacer$|^(Mirror)?LimbClamp|^Tensioner$|^Trigger(Left|Right)$|^EccentricBush$/, "al7075"],
+  [/^(Mirror)?M\d|^Safety(Stop)?Bolt$|^TriggerPlunger$/, "screw"],
+  [/^(Mirror)?LeftCam$|^PlateMidarmV2|^PlateSliderV3|^SliderSpacer$|^(Mirror)?LimbClamp|^Tensioner$|^Trigger(Left|Right)$|^EccentricBush$|^BoltHoldArm$|^(Mirror)?SliderBody_MidPlateV2$/, "al7075"],
 ];
 const CLASS_REAL = { aluminium: "al6061", steel: "steel", gfrp: "limb", dyneema: "dyneema", iglidur: "iglidur", tpu: "tpu" };
 const _realKeyCache = new Map();
@@ -99,7 +99,7 @@ const SELECT_EMISSIVE = new THREE.Color(0xff6a00);
 // depth / normal pass cannot see it, and a part-id pass would draw all the geometry a second time (a phone). The lines
 // index the mesh's own position buffer: no copy, and a bent limb's edges follow it with nothing rebuilt.
 export const EDGE_ANGLE_DEG = 28; // in the gap of this export's face angles: tessellation below ~20 deg, CAD edges 35+
-// Line colour by the part's own colour (linear luminance), so it shows on black limbs and 0.0 purple as well as on
+// Line colour by the part's own colour (linear luminance), so it shows on black limbs and the 0.0 blue as well as on
 // bare aluminium and yellow. Display choices (assumed).
 export const EDGE_SPLIT_LUM = 0.12;
 export const EDGE_ON_DARK = { color: 0xb4bdc7, opacity: 0.55 };
