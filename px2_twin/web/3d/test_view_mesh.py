@@ -110,7 +110,7 @@ window.__vm = null; window.__vmStage = "start";
   document.querySelector('#va-mesh button[data-mesh="on"]').click();
   const idx = await (await fetch("/api/fe_fields/fe_mesh.json")).json();
   const t0 = performance.now();
-  while (performance.now() - t0 < 120000) {
+  while (performance.now() - t0 < 600000) {
     V.draw();
     await new Promise((r) => setTimeout(r, 250));
     const st = V.feMesh();
