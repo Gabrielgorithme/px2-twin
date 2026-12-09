@@ -16,6 +16,16 @@
   (59 written, 9 unchanged = no held face on that part's body, 0 refused; 1 min 38 s). New exports get them from
   `map_to_twin`. Format in `docs/fe/CALCULIX.md`.
 
+## Merge with main (12-09 20:13)
+- Main re-exported ten of the fields (new MID-BR solve `0be9d9e03202f3f8`, new display mesh) and turned the
+  not-converged mark from magenta to dark grey `#3a3a3a`. Resolved: main's field JSONs taken as they are, then
+  `python -m tools.fe export-bc` re-run (28 written, 42 unchanged, 0 refused, 4 min 11 s); `export_bc` now applies an
+  entry's `translate_B` (main's FE-EXPORT addition) as `map_to_twin` does. The held-face code is unchanged; flag 1
+  wins over flag 2 and draws `NOT_CONVERGED_COLOUR`, whatever its value.
+- Demo study after the merge (simulated model, measured from the exported JSON): held node set FIX0, dofs xyz, 496
+  nodes; display mesh 496 held vertices; twin (3 018 vertices) 104 held vertices; part max 252.9 MPa on the held face
+  vs governing 115.26 MPa. The numbers below are the pre-merge solve's.
+
 ## Checks (numbers)
 Exporter, demo study MID-BR pick (fe_key `a1c13faeb28921f8`, `SliderBody_MidPlateV2#1`), from its deck
 `midbr_asdrawn_m130p14.inp` (87 148 nodes = `fields.npz`):
@@ -29,7 +39,7 @@ Exporter, demo study MID-BR pick (fe_key `a1c13faeb28921f8`, `SliderBody_MidPlat
 Browser, self-check section 10 (`gpu3Checks`, run alone with `?fecheck=1&fegpu3only=1`, headless Edge SwiftShader,
 12-09 19:00, all measured, pass true, no console error):
 - Ramp probe flag 2 at u 0.2 / 0.5 / 0.8: fade on = expected faded colour, worst diff 0/255; fade off = plain colour,
-  worst 1/255; flags 1 + 2 = magenta, diff 0. Mid plate: 144 flag-2 vertices (the lite display mesh's share of the 416),
+  worst 1/255; flags 1 + 2 = the not-converged mark, diff 0. Mid plate: 144 flag-2 vertices (the lite display mesh's share of the 416),
   all listed in `dmesh_bc_regions`; the governing-peak vertex is not held; `uFeHeldDim` 0.7.
 - A field without `bc_regions` builds with no flag 2. Legend line and part panel present; line gone with the fade off.
   Legend peak u 0.2374 = `governing_peak.twin_u` (part max 221.37 MPa on the held face vs governing 108.03 MPa).

@@ -660,7 +660,7 @@ function fnv(px) { let h = 0x811c9dc5; for (let i = 0; i < px.length; i++) { h ^
 async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uploadsOff) {
   const out = {};
   fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
-  // 10a. Held faces in the ramp probe: flag 2 faded (fade on), plain (fade off), flag 1 + 2 magenta; three u values
+  // 10a. Held faces in the ramp probe: flag 2 faded (fade on), plain (fade off), flag 1 + 2 the not-converged dark grey; three u values
   const at = (r, u) => { const j = Math.round(((u + 0.1) / 1.4) * r.W - 0.5); return [r.px[4 * j], r.px[4 * j + 1], r.px[4 * j + 2]]; };
   const us = [0.2, 0.5, 0.8];
   const rOn = rampProbe(0, 0, renderer, { held: true, heldDim: FE_HELD_DIM });
