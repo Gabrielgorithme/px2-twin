@@ -72,11 +72,20 @@ def test_server_passes_accuracy_through(tmp_path):
     (tmp_path / "manifest.d").mkdir()
     acc = {"level": "approximate", "note": "moving load, mesh check failed (test)"}
     entry = {"part": "LeftCam#1", "mirror_parts": ["MirrorLeftCam#1"], "load_case": "latched_E35_p2_sized", "accuracy": acc}
-    (tmp_path / "manifest.d" / "T.json").write_text(json.dumps({"entries": [entry]}), encoding="utf-8", newline="\n")
-    assert registry_accuracy(tmp_path) == {("LeftCam#1", "latched_E35_p2_sized"): acc, ("MirrorLeftCam#1", "latched_E35_p2_sized"): acc}
+    # dict-form mirror part ({part, mirror_y, mirror_z}, as the real LimbClamp entry in manifest.json) must not crash
+    lc = "shot_peak_154gr_E40_c_assembly"
+    entry2 = {"part": "LimbClamp#1", "load_case": lc, "accuracy": acc,
+              "mirror_parts": [{"part": "LimbClamp_Lower#1", "mirror_y": False, "mirror_z": 23.3}]}
+    (tmp_path / "manifest.d" / "T.json").write_text(json.dumps({"entries": [entry, entry2]}), encoding="utf-8", newline="\n")
+    assert registry_accuracy(tmp_path) == {("LeftCam#1", "latched_E35_p2_sized"): acc, ("MirrorLeftCam#1", "latched_E35_p2_sized"): acc,
+                                           ("LimbClamp#1", lc): acc, ("LimbClamp_Lower#1", lc): acc}
+    (tmp_path / "LimbClamp_Lower").mkdir()
+    for jp in (FE_FIELDS_DIR / "LimbClamp_Lower").glob("*.json"):
+        shutil.copy(jp, tmp_path / "LimbClamp_Lower" / jp.name)
     d = discover_fe_fields(base_dir=tmp_path)
     tagged = sorted(f["id"] for f in d["fields"] if "accuracy" in f)
-    assert tagged == ["LeftCam/latched_E35_p2_sized", "MirrorLeftCam/latched_E35_p2_sized"], tagged
+    assert tagged == ["LeftCam/latched_E35_p2_sized", f"LimbClamp/{lc}", f"LimbClamp_Lower/{lc}",
+                      "MirrorLeftCam/latched_E35_p2_sized"], tagged
     assert all(f["accuracy"] == acc for f in d["fields"] if "accuracy" in f)
     assert len(d["fields"]) > 2  # the others carry no key
 

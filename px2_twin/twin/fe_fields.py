@@ -98,7 +98,9 @@ def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dic
                 continue
             tag = {"level": str(acc["level"]), "note": str(acc.get("note", ""))}
             for part in [e.get("part"), *(e.get("mirror_parts") or [])]:
-                if part and e.get("load_case"):
+                if isinstance(part, dict):  # dict form {part, mirror_y, mirror_z} (tools/fe/twin.py, LimbClamp entry)
+                    part = part.get("part")
+                if isinstance(part, str) and part and e.get("load_case"):
                     out[(part, e["load_case"])] = tag
     return out
 

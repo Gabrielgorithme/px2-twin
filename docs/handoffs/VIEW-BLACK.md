@@ -12,7 +12,7 @@ Gabriel 12-08: a true-black mode for the OLED screen, and approximate FE fields 
   `ws/sec2d.js` caches its base layer per theme (dark / black / light).
 - **Accuracy tags.** `px2_twin/twin/fe_fields.py` `registry_accuracy()` reads `manifest.json` + `manifest.d/*.json`;
   `discover_fe_fields` adds `"accuracy": {"level", "note"}` to a field summary whose `(part, load_case)` entry (mirror
-  parts included) carries it, and adds no key otherwise. The viewer (`fe_accuracy.js`, hooked from `viewer.js` and
+  parts included, both the plain-name and the dict `{part, mirror_y, mirror_z}` forms) carries it, and adds no key otherwise. The viewer (`fe_accuracy.js`, hooked from `viewer.js` and
   `ws/workstation.js`; `fe_stress.js` untouched) puts a muted "≈" after the part's name in the parts tree and the part
   panel, after the FE legend title (right drawer and contour legend) and after the part's rows in the drawer's field
   list. The note is the mark's `title` (hover) and shows inline after it on tap (CSS `::after`); nothing new floats
@@ -54,4 +54,5 @@ Gabriel 12-08: a true-black mode for the OLED screen, and approximate FE fields 
   of its own outside it.
 - **The browser test tags a field in memory** (`fe.setCatalog`, the path a real `/api/fe_fields` answer takes)
   because no field on main carries `accuracy` yet (FE-MOVE is not merged); the server pass-through is tested on a
-  temporary copy of the field metadata with a manifest.d entry.
+  temporary copy of the field metadata with a manifest.d entry, including a dict-form mirror part
+  (LimbClamp -> LimbClamp_Lower), which crashed `/api/fe_fields` before the audit fix.
