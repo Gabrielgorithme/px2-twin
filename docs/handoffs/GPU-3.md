@@ -107,7 +107,7 @@ Continuation 1 (12-09 21:33-23:00):
   whether both fail on `main` too (likely from main's re-solved MID-BR fields merged in 07de05b9); if they pass on
   main, bisect the GPU-3 merge commit. Do not edit those checks.
 - `test_va_look.py::test_dark_cue_materials_and_remembered` failed once (page result missing within its 90 s virtual
-  budget) while two browser runs were loading the PC; re-run it alone. Quick tests otherwise: 19 passed
+  budget) while two browser runs were loading the PC; re-run alone 22:52: 4 passed. Quick tests otherwise: 19 passed
   (`test_export_all` skipped this session, 1 292 s, unchanged code path, passed 12-09 earlier).
 - To re-run: `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser_selftest` alone on an idle PC; section 10
   alone: page `?build=p2_pick&nodense=1&shadows=0&fecheck=1&fegpu3only=1` (passes, 12-09 22:28).
