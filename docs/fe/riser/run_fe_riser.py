@@ -486,6 +486,37 @@ def riser_right_case(lc: dict) -> dict:
     return c
 
 
+# Session 3, for session 4: the dry-fire riser solve (riser_RiserLeftAsm_dry_fire_EA300_E40, 606b230d42945f75) did not
+# converge: its window peak (102.8 MPa, +18.7 %) sits on the lower retainer's bonded flange edge between two of the
+# 30-deg balls, and outside the window, read from the field away from every listed ball, the riser reads up to 344 MPa
+# at the R1.5 ends of the row of slots at y 22.65-25.65 next to the body seat (x -302 .. -250), unconverged (h 1.5).
+# This case answers both: the flange edge masked every 10 deg, the slot ends locked at h 0.3 and read there.
+RISER_SLOT_SPOTS = ([-285.78, 23.92, 24.92], [-278.58, 23.88, 26.0], [-286.46, 22.32, 21.32])
+
+
+def riser_flange_ring_dense() -> list[dict]:
+    """The bonded flange edge on the pocket floor (r 12.4, z 25.9 / 20.9) masked continuously (every 10 deg, r 1.3:
+    2.2 mm spacing): the 30-deg chain of riser_not_converged() left gaps where the dry-fire peak landed."""
+    out = []
+    for z_ in (25.9, 20.9):
+        for k in range(36):
+            a = math.radians(10.0 * k)
+            out.append(dict(where=f"retainer flange edge on the pocket floor (z {z_}, {10 * k} deg)",
+                            at_B=[AX[0] + 12.4 * math.cos(a), AX[1] + 12.4 * math.sin(a), z_], radius_mm=1.3,
+                            note="edge of the bonded seat (preloaded joint modelled as fused): support-model corner"))
+    return out
+
+
+def riser_dry_case(lc: dict) -> dict:
+    c = riser_case(lc)
+    c["name"] = f"riser_RiserLeftAsmSlot_{lc['name']}"
+    c["refine"] = list(c["refine"]) + [{"at": p_, "r": 2.5, "h": 0.3} for p_ in RISER_SLOT_SPOTS]
+    c["peak_in"] = list(c["peak_in"]) + [{"ball": [*p_, 3.0]} for p_ in RISER_SLOT_SPOTS]
+    c["not_converged"] = riser_flange_ring_dense()
+    c["h_peak"] = 0.15
+    return c
+
+
 # RiserClamp#1 (12-05_b STEP): one plate over both risers, eight M4 in counterbores (floor z 32, head seat r 3.55)
 # through the clamp and the riser into the body. Screw axes (x, y) from the STEP counterbore faces.
 CLAMP_SCREWS = [(x_, y_) for x_ in (-292.44, -262.44) for y_ in (13.45, -13.55)] + [
@@ -574,6 +605,13 @@ def main() -> None:
         res["cases"].update(run_riser())
     if a.stage == "right":
         res["cases"].update(run_right())
+    if a.stage == "s4dry":  # session 4: python docs/fe/riser/run_fe_riser.py --stage s4dry
+        lc = load_cases()["dry_fire_EA300_E40"]
+        c = riser_dry_case(lc)
+        r = solve_retry(c["name"], c)
+        res["cases"][c["name"]] = dict(part="RiserLeft#1 slot ends", state=lc["name"], fe_key=r["key"], load=lc,
+                                       **post_spots(r), reaction_audit=r.get("reaction_audit"),
+                                       warnings=r.get("warnings") or [])
     if a.stage.startswith("s3"):  # s3, s3:clamp, s3:right, s3:clamp:latched_E40
         parts = a.stage.split(":")
         what = tuple(parts[1].split(",")) if len(parts) > 1 else ("clamp", "right")

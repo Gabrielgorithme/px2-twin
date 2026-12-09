@@ -69,6 +69,11 @@ def _strain_scaling(lc: dict, note: str, clamp_ratio: bool = False) -> dict:
             "valid_u_max": 1.0, "note": note}
 
 
+# session 3: the RiserClamp latched field failed the twin peak-value check (twin 7.1 vs FE 8.2 MPa, -13.3 %: the
+# nearest twin vertex is 0.5 mm from the peak on the groove's R~1.2 bottom); held back (decision 8), not registered
+CLAMP_HELD_BACK = {"latched_E40"}
+
+
 def build() -> dict:
     res = json.loads(RESULTS.read_text(encoding="utf-8"))["cases"]
     by = {(c["part"], c["state"]): c for c in res.values()}
@@ -200,7 +205,7 @@ def build() -> dict:
     # session 3: RiserClamp, loaded by both risers' clamp-seat reactions of the same state, held under its M4 heads
     for st, grp in (("latched_E40", "latched"), ("shot_154gr_E40", "shot_peak"), ("dry_fire_EA300_E40", "dry_fire")):
         c = by.get(("RiserClamp#1", st))
-        if c is None or not c["converged"]:
+        if c is None or not c["converged"] or st in CLAMP_HELD_BACK:
             continue
         L = c["load"]
         f1 = c["clamp_source"]["fix1_N"]

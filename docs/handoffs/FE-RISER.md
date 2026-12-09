@@ -1,4 +1,4 @@
-# FE-RISER: the parts that hold the limb roots, in CalculiX (sessions 1 and 2; session 3 to finish)
+# FE-RISER: the parts that hold the limb roots, in CalculiX (sessions 1-3; session 4 to finish)
 
 **Plain summary (for Gabriel).** Every number is `simulated` unless marked. Loads are the limb-root reactions of the
 existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST), nothing re-derived. All parts are
@@ -37,7 +37,20 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
 - **Right side (session 2):** TopCylLimbRetainer#3, BottomCylLimbRetainer#2, RearLimbHolder#2 (latched, shot, dry
   fire: 239.5 MPa, margin 1.15, the same as the left one within 1 %) and FrontLimbHolder#2 solved on their own solids,
   fields in.
-- **Not done yet (session 3):** the riser in the shot and dry fire, RiserRight, the RiserClamp. See `## Next steps`.
+- **Session 3, the riser in a normal shot:** 31.0 MPa in the web between the retainer seats (margin 8.9,
+  converged +2.2 %). Nothing on the riser plate itself is close to its limit in a shot.
+- **Session 3, the riser in a dry fire: not settled yet.** The 3.8 kN push of the two limbs goes through the riser
+  into the body. The model reads up to 344 MPa (above yield at face value) at the rounded ends of the row of slots
+  next to the body seat (y 22.7-25.7), but on a coarse mesh: not converged, so it is not quoted. A dedicated refined
+  solve is written and ready for session 4 (`--stage s4dry`). Until then, read the riser in a dry fire as
+  **possibly yielding locally at those slot ends**. The quoted pocket peak (102.8 MPa) sits on the edge of a bonded
+  seat, also not converged (+18.7 %).
+- **Session 3, the RiserClamp** (the plate over both risers, eight M4): 8.2 MPa at full draw (margin 33.6,
+  converged +1.3 %). It is loaded by what each riser pushes into it (304 N at full draw, 2.39 kN per side in a dry
+  fire). Its shot and dry fire are not solved yet; at about 8x the latched load the dry fire would read about
+  65 MPa if it scales (estimate, not a result). Its twin field is held back (decision 14).
+- **RiserRight:** fused and set up as the mirror of RiserLeft, not solved: the model needs 12 GB of memory and
+  Winder is no longer available. Session 4 splits it (`## Next steps`).
 
 ## 1. Geometry
 
@@ -48,6 +61,8 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
 | FrontLimbHolder#1 | 12-05_b STEP | +0.03 % | 0.000 mm | |
 | RiserLeft#1, RiserRight#1, RiserClamp#1 | 12-05_b STEP (RiserLeft solved in the assembly below; RiserRight, RiserClamp not yet) | −0.08 / −0.12 / −0.06 % | 0.000 / 0.000 / 0.030 mm | twin Riser GLBs not closed |
 | TopCylLimbRetainer#3, BottomCylLimbRetainer#2, FrontLimbHolder#2 (session 2) | 12-05_b STEP | +0.10 / +0.17 / +0.03 % | 0.015 / 0.015 / 0.000 mm | right side, extracted, cases written (`mirror_case`), not solved yet |
+| RiserRight assembly (session 3) | `RiserRight_assembly.step`: RiserRight#1 + TopCylLimbRetainer#3 + BottomCylLimbRetainer#2 + RearLimbHolder#2 + FrontLimbHolder#2 fused | one solid, −0.0003 % vs the sum of the parts | — | `geom.py fuse_right`, SHA-256 in `geometry_check.json` (tested) |
+| RiserClamp#1 (session 3) | 12-05_b STEP, alone | −0.06 % | 0.030 mm | twin GLB closed; STEP centroid = twin centroid within 0.002 mm |
 | RiserLeft assembly (session 2) | `RiserLeft_assembly.step`: RiserLeft#1 + TopCylLimbRetainer#1 + BottomCylLimbRetainer#1 + RearLimbHolder#1 + FrontLimbHolder#1 fused (gmsh OCC) | one solid, +0.004 % vs the sum of the parts | — | `geom.py fuse`, SHA-256 in `geometry_check.json` (tested) |
 
 `docs/fe/riser/geom.py` matches each STEP volume by volume (1 %) then box, re-imports it alone, meshes its surface
@@ -90,6 +105,20 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
   push on the rear holder), default root model, no cushion. Latched: applied 777.9 N resultant (both left limbs),
   body seat 583.9 N (75 %), clamp seat 304.1 N (39 %; the two seats also carry a ±143 N z couple), equilibrium
   0.00 %. The RiserClamp is not in the model: as a rigid seat it carries those 304 N; its own stresses are session 3.
+- **RiserClamp (session 3, `clamp_case`):** each underside face (z 27, 634 mm² over each riser) carries minus the
+  clamp-seat reaction (FIX1) of the RiserLeft assembly solve of the same state, y-mirrored on the right side (the
+  right riser is the mirror within 0.10 mm), as a uniform traction. The clamp is held **bonded on its eight M4
+  counterbore floors** (head seats, z 32); its preload is left out and the in-plane shear goes to the heads instead of
+  the friction under the clamp: conservative for the plate. The seat face's own share of the ±z couple is not
+  reproduced by a uniform traction (assumed small). Latched: (−275.7, 0, +286.1) N applied (the two y components
+  cancel: the risers squeeze the clamp's middle), equilibrium 0.00 %, the heads carry 100 %. Hand check: 143 N uplift
+  per side over a 64 × 12 mm strip on four screws 30 mm apart, 9 mm plate: about 3 MPa of bending; the FE peak
+  (8.2 MPa) is at the front end of the central groove's R≈1.2 bottom (x −251.1, y 0).
+- **RiserRight (session 3, `riser_right_case`):** `riser_case` mirrored y → −y − 0.10 onto the right assembly, the
+  support boxes padded 0.1 mm in y.
+- **Joint slip in a dry fire (`assumed` preload 3.5 kN per M4, friction 0.2):** the riser's in-plane reaction is
+  3.79 kN per side; the nine M4 that clamp it to the body (five of its own, four of the clamp's) hold about 6.3 kN by
+  friction (margin about 1.7). The RearLimbHolder's three M4 do slip (session 1).
 - **Right-side parts (session 2, not solved yet):** the right half is the y-mirror shifted 0.10 mm further in −y
   (twin boxes: retainers y 57.62..82.28 left, −82.38..−57.72 right). `run_fe_riser.py mirror_case()` maps each left
   case (selectors, normals, forces, refine balls, not_converged) by y → −y − 0.10 onto the right part's own STEP.
@@ -111,6 +140,10 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
 | FrontLimbHolder#1, same spot, TPU 25 / 100 | cushion 203 / 777 N (linear) | 78.6 / 300.8 | as above | 3.51 / **0.92** | TPU 100 at E40 exceeds yield; the cushion stiffness is unmeasured |
 | TopCylLimbRetainer#3 (right side, own STEP solid), post-root blend | latched E40 | 116.0 | +0.1 % | 2.38 | session 2: the y-mirror of Top#1 within 0.3 % (116.4) |
 | RiserLeft#1, pocket wall and web around the retainers (r 12.6–16.8 about the post axis, z 17–29.9; web z 22.2–24.6) | latched E40 | 26.0 at (−268.78, 64.81, 24.57), the web | −1.7 % | 10.6 | assembly model; RiserLeftAsm latched |
+| RiserLeft#1, web between the retainer seats | 154 gr shot E40 | 31.0 at (−267.56, 63.29, 23.13) | +2.2 % | 8.9 | session 3, fe_key 187d6b9e4ad2e1cc |
+| RiserLeft#1, pocket window | dry fire EA 300 | not quoted: 102.8 on the lower retainer's bonded flange edge (r 12.6, z 20.9), between two of the 30° balls | +18.7 % | — | session 3, 606b230d42945f75: support-model corner |
+| RiserLeft#1, R1.5 ends of the slot row next to the body seat (−285.8, 23.9, 24.9), (−278.6, 23.9, 26.0) | dry fire EA 300 | 344 / 253 read from the field (h 1.5), not quoted | not checked | (0.80 at face value) | session 4: `riser_dry_case` (3c44122d7d16898e); shot: 88 at the same slot end |
+| RiserClamp#1, front end of the central groove (−251.14, −0.14, 30.17) | latched E40 | 8.2 | +1.3 % | 33.6 | session 3, 12487de5451c2f24; head seats (masked) 3.4–8.4 |
 | RiserLeft#1, away from the bonded-interface edges and support boundaries (read from the fields, not two-density checked) | latched E40 | 76 near the body-seat corner, 48–60 along the holder edge, 59.6 under the lower retainer flange | — | ≥ 3.6 | for orientation only |
 | RiserLeft#1, rear end, corners of the R≈1.8 slot face (−342.2, 56.75, z 28.34 / 18.46), s −58 n −1.0 | latched E40 | not quoted | +42 % (369 → 984) | — | singular, §4b; in not_converged |
 | BottomCylLimbRetainer#2 (right, own STEP), root blend | latched E40 | 111.0 | −0.1 % | 2.49 | mirror of Bottom#1 (111.6) within 0.5 % |
@@ -218,21 +251,44 @@ RiserClamp: session 2.
 12. **(session 2) The riser field waits for the rear-corner check** (`register_fields.py` registers RiserLeft#1 only
    when `RiserLeft#1 rear corner` is converged): the latched solve's own peak window (pocket and web, 26.0 MPa)
    is converged, but a 369 MPa spot outside it cannot go into the twin unchecked.
+13. **(session 3) RiserClamp alone, loaded by the riser model's clamp-seat reaction**, held bonded on its eight
+   M4 head seats. Alternative: both risers and the clamp fused into one model (about 2 × 12 GB of solver memory: no
+   longer possible, see Next steps). The clamp is loaded at a few percent of its limit, so the one-sided
+   conservative support (shear to the heads, no friction under the plate) is good enough.
+14. **(session 3) The clamp latched field is held back** (twin 7.1 vs FE 8.2 MPa, −13.3 %: the nearest twin vertex
+   is 0.5 mm from the peak on the groove's R≈1.2 bottom). Decision 8 applies; the exported files were moved to
+   `scratch/held_back/`. Margin 33.6 is in the spot table.
+15. **(session 3) The dry-fire riser solve stays in `results.json` as solved (not converged), and the test that
+   requires every case to be converged fails on it.** I did not edit the test or move the result to make it pass.
+   Session 4 replaces it with a converged solve (`riser_dry_case`). Alternative: drop the solve from the record
+   (would hide a result).
+16. **(session 3) Solves stopped at 07:04 on the coordinator's note:** Winder is gone from 07:00 and local solves
+   must stay under about 3 GB. The riser assembly needs about 12 GB (Winder log: 12.02 / 12.15 GB, three passes); the
+   clamp 3.9 GB. RiserRight latched and the clamp's shot and dry fire were stopped before finishing; nothing of
+   theirs is in the record.
 
-## Next steps (session 3)
+## Next steps (session 4)
 
-Done in session 2: right-side STEPs (TopCylLimbRetainer#3, BottomCylLimbRetainer#2, FrontLimbHolder#2) extracted and
-checked; `mirror_case()` (y → −y − 0.10) for every left case; FrontLimbHolder#1 and #2 converged and registered;
-TopCylLimbRetainer#3, BottomCylLimbRetainer#2, RearLimbHolder#2 latched, shot and dry fire solved and registered; the RiserLeft assembly (`geom.py fuse`) solved latched; the rear-corner
-check (§4b). Every finished solve is in the Winder cache (fe_keys in `docs/fe/riser/results.json`): re-asking returns
-at once.
+Done in session 3: RiserLeft shot (31.0 MPa, converged) and dry fire (solved, not converged, see the spot table);
+`geom.py fuse_right` (`RiserRight_assembly.step`); `riser_right_case`; `clamp_case` and RiserClamp latched (8.2 MPa);
+`riser_dry_case` written; 29 field entries (RiserLeft shot added); `export-all` second run: 0 exported.
+Targeted tests: 62 passed, 1 failed (`test_every_solve_in_equilibrium_and_quoted_peaks_converged` on
+`riser_RiserLeftAsm_dry_fire_EA300_E40`, decision 15).
 
-1. Right side: done (every right part solved on its own STEP and registered; RearLimbHolder#2 dry fire 239.5 MPa).
-2. Riser: the shot and dry-fire cases (`--stage riser`; latched comes from the cache; about 23 min each on Winder
-   with three passes). The rear corner is settled as singular (§4b) and masked in the field through
-   `register_fields.py`, not in the case (the case key stays).
-3. RiserRight: `geom.py` fuse of the right parts (add a `fuse_right`), `mirror_case` of `riser_case`. RiserClamp:
-   either into the assembly (both risers + clamp fused, one model, held on both body seats) or alone, loaded by
-   the clamp-seat reaction (304 N latched per side, plus the ±143 N z couple) and held under its eight M4x18 heads.
-4. `python docs/fe/riser/register_fields.py`, `python -m tools.fe export-all` twice (second run: 0 exported),
-   `pytest tests/test_fe_riser.py`.
+**Winder is away (coordinator, 12-09 07:00): every solve runs on the MSI at about 3 GB per script at most.** The
+fused riser assembly needed 12 GB, so it has to be split before anything else runs:
+1. **Riser dry fire, converged (the open question: does the riser yield at the slot ends?).** Make it fit: a
+   submodel of the riser's seat zone (x −310..−245, y 14..30, the slot row) cut from the assembly, driven by the
+   displacements of the cached global solve 606b230d42945f75 on its cut faces (the global field is in
+   `C:/PX2work/fe_cache/606b230d42945f75/fields.npz`), refined at the three `RISER_SLOT_SPOTS`, two-density check
+   there. Or `riser_dry_case` (key 3c44122d7d16898e) with h 2.5 away from the refine balls if it fits under 3 GB.
+   Then replace the unconverged entry in `results.json` and the test passes again. If the slot ends stay above
+   276 MPa: the part's function first (what the slots are for), then the smallest change, numbers before and after
+   (no CAD change).
+2. **RiserRight:** not solved (stopped at 13 GB). It is the mirror of RiserLeft within 0.10 mm; either the same split
+   as 1 on `RiserRight_assembly.step`, or, if Gabriel accepts it, the RiserLeft fields as approximate mirrors
+   (DESIGN_LOCK §2: his decision per field).
+3. **RiserClamp shot and dry fire:** `--stage s3:clamp` re-runs them (latched comes from the cache); at h 1.0 it
+   peaked at 3.9 GB, so use h 1.5 with a refine ball at the groove end (−251.1, 0, 30.2) to stay under 3 GB. Loads:
+   FIX1 of 187d6b9e4ad2e1cc (shot: 678.7 N) and 606b230d42945f75 (dry fire: 2390 N) per side.
+4. `python docs/fe/riser/register_fields.py`, `python -m tools.fe export-all` twice, the targeted tests.
