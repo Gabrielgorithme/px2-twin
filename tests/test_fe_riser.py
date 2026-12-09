@@ -332,5 +332,4 @@ def test_fe_riser2_dry_fire_riser_and_fields():
 
 def test_fe_riser2_handoff():
     raw = (REPO / "docs" / "handoffs" / "FE-RISER2.md").read_bytes()
-    assert b"
-" not in raw and "## Decisions" in raw.decode("utf-8")
+    assert b"\r\n" not in raw and "## Decisions" in raw.decode("utf-8")
