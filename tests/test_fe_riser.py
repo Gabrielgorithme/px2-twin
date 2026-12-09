@@ -203,3 +203,25 @@ def test_handoff_present():
     assert b"\r\n" not in raw
     txt = raw.decode("utf-8")
     assert "## Decisions" in txt and "not_converged" in txt
+
+
+def test_riser_slot_end_submodel_driven_by_the_global_dry_fire():
+    """Session 4: the dry-fire slot ends on a submodel cut from the fused assembly, its cut faces driven node by node
+    by the cached global dry-fire solve (fe.fix_field); converged at the slot end, no load inside, in equilibrium."""
+    cases = _cases()
+    c = cases["riser_RiserLeftSub_dry_fire_EA300_E40"]
+    import sys
+    sys.path.insert(0, str(REPO))
+    from docs.fe.riser.run_fe_riser import RISER_SLOT_SPOTS, SUB_BOX, riser_sub_case
+    case = riser_sub_case(c["global_fe_key"])
+    assert case["loads"] == [] and case["fix"][0]["field_key"] == c["global_fe_key"] and c["sub_box"] == SUB_BOX
+    g = cases["riser_RiserLeftAsm_dry_fire_EA300_E40"]
+    assert c["global_fe_key"] in (g["fe_key"], (g.get("replaces") or {}).get("fe_key"))
+    assert c["converged"] is True and abs(c["change_pct"]) <= 5.0
+    at = np.array(c["peak_at"])
+    assert min(np.linalg.norm(at - np.array(p)) for p in RISER_SLOT_SPOTS) <= 3.0
+    lo, hi = np.array(SUB_BOX)
+    assert np.all(at - lo >= 5.0) and np.all(hi - at >= 5.0)   # read away from the driven cut faces
+    assert abs(c["eq_err_pct"]) < 1.0 and c["reaction_audit"]["equilibrium_ok"]
+    assert 330.0 < c["peak_vm"] < 360.0
+    assert "344.7" in (REPO / "docs" / "handoffs" / "FE-RISER.md").read_text(encoding="utf-8")

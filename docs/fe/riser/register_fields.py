@@ -71,7 +71,7 @@ def _strain_scaling(lc: dict, note: str, clamp_ratio: bool = False) -> dict:
 
 # session 3: the RiserClamp latched field failed the twin peak-value check (twin 7.1 vs FE 8.2 MPa, -13.3 %: the
 # nearest twin vertex is 0.5 mm from the peak on the groove's R~1.2 bottom); held back (decision 8), not registered
-CLAMP_HELD_BACK = {"latched_E40"}
+CLAMP_HELD_BACK = {"latched_E40", "shot_154gr_E40", "dry_fire_EA300_E40"}  # session 4: -7.0 %, -11.8 % (groove fillet between twin vertices)
 
 
 def build() -> dict:
