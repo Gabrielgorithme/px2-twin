@@ -81,15 +81,17 @@ def knob_case(kind: str, h: float, h_peak: float | None = None, converge: bool =
     d2 = d
     d = _d3(kind, d2)
     ax = [[cx, cy, 0.0], [0.0, 0.0, 1.0]]
-    # groove torus r = 7.5 - sqrt(1.5^2 - (z - 20)^2), z 18.5 .. 21.5: thin z slices with tight radius bands (the
-    # selector tol also widens the box, so it stays small: the top and bottom faces never take cable load)
-    zg = np.linspace(18.5, 21.5, 11)
-    rg = lambda z: 7.5 - np.sqrt(max(2.25 - (z - 20.0) ** 2, 0.0))  # noqa: E731
+    # groove torus: section angle t from the floor, z = 20 + 1.5 sin t, r = 7.5 - 1.5 cos t, |t| <= 69 deg (z 18.6 ..
+    # 21.4). Thin slices in t keep each radius band (and so the box, which the selector tol widens) tight: no slice
+    # reaches the outer cylinder r 7.5 (z 18 .. 18.5, 21.5 .. 22). The first runs sliced z uniformly and their edge
+    # slices took the outer lips: 26 % of the cable load landed outside the groove (handoff decision 10).
+    th = np.radians(np.linspace(-69.0, 69.0, 25))
     groove = []
-    for z0, z1 in zip(zg[:-1], zg[1:]):
-        rr = [rg(z) for z in np.linspace(z0, z1, 7)]
-        groove.append({"cyl": [ax[0], ax[1], 0.5 * (min(rr) + max(rr))], "tol": 0.5 * (max(rr) - min(rr)) + 0.03,
-                       "box": [[cx - 8, cy - 8, z0], [cx + 8, cy + 8, z1]], "centroid": True})
+    for t0, t1 in zip(th[:-1], th[1:]):
+        tt = np.linspace(t0, t1, 7)
+        zz, rr = 20.0 + 1.5 * np.sin(tt), 7.5 - 1.5 * np.cos(tt)
+        groove.append({"cyl": [ax[0], ax[1], 0.5 * (rr.min() + rr.max())], "tol": 0.5 * (rr.max() - rr.min()) + 0.05,
+                       "box": [[cx - 8, cy - 8, zz.min()], [cx + 8, cy + 8, zz.max()]], "centroid": True})
     # countersink r = z - 15.7 (z 18.9 .. 22.0): thin z slices, each with its own radius band, so the seat never
     # reaches the groove (r >= 6.0 only below z 21.5, where the cone has r <= 5.8)
     zs = np.linspace(18.9, 22.0, 11)
@@ -101,7 +103,7 @@ def knob_case(kind: str, h: float, h_peak: float | None = None, converge: bool =
     bottom = {"plane": ["z", 18.0], "tol": 0.01}
     tag = f"{h:g}".replace(".", "p") + (f"_s{h_spot:g}".replace(".", "p") if h_spot else "")
     return dict(
-        name=f"knob_{kind}_h{tag}", refine=refine,
+        name=f"knob2_{kind}_h{tag}", refine=refine,
         geometry={"py": "docs.fe.knob.knob_geom:knob_and_screw", "args": {"cx": KX, "cy": KY, "screw": False},
                   "cache_tag": "knob_v1"},
         material="6061-T6", allowable=276.0, h=h, h_peak=h_peak, converge=converge,
@@ -123,7 +125,7 @@ def knob_twin_case(kind: str, part: str = "CableKnob#1", h: float = 0.35, h_spot
     cx, cy = KNOB_AXES[part]
     dx, dy = DIRS[kind]
     c = knob_case(kind, h, None, converge=False, h_spot=h_spot, cx=cx, cy=cy, d=(dx, dy if cy > 0 else -dy))
-    c.update(name=f"knobtwin_{kind}_{part.replace('#', '')}", geometry={"part": part})
+    c.update(name=f"knobtwin2_{kind}_{part.replace('#', '')}", geometry={"part": part})
     return c
 
 
@@ -169,6 +171,19 @@ def bush_case(h: float = 0.25, F: float = BUSH_F, name: str = "bush_yank") -> di
         fix=[fe.fix(outer, "xyz")],
         loads=[fe.bearing(bore, [0.0, 0.0, F])],
     )
+
+
+EXT_BORE_EDGE = [-66.844, 87.391, 35.917]  # governing ExtLimbClamp spot outside the rigid M3 seats: half-bore edge at the
+# end face (FE node of extclamp_shot, 86.5 MPa); EXT_SEAT_MASK_R masks each rigid seat (cone R 3.2 + 1 mm band)
+EXT_SEAT_MASK_R = 4.2
+
+
+def ext_spot_case() -> dict:
+    """Two-density partner of extclamp_shot at EXT_BORE_EDGE: the same case with a 0.2 mm ball there (one mesh)."""
+    c = ext_case()
+    c.update(name="extclamp_shot_bore_edge", converge=False,
+             refine=[{"at": EXT_BORE_EDGE, "r": 1.6, "h": 0.2}])
+    return c
 
 
 def ext_case(h: float = 0.5) -> dict:

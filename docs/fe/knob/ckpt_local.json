@@ -128,23 +128,103 @@
   },
   "knobtwin_brace_CableKnob1": {
    "slot": "knobtwin_brace_CableKnob1",
-   "key": "b75fdce7d0a3342f",
+   "key": "10657615de69137b",
    "name": "knobtwin_brace_CableKnob1",
    "where": "local",
-   "peak_vm": 99.26592071541975,
+   "peak_vm": 91.22425541433594,
    "peak_at": [
-    -192.6167740338625,
-    22.77299018401375,
-    21.20510077715723
+    -193.6731744875404,
+    24.04800134908279,
+    21.197666805125607
    ],
-   "u": 0.3596591330268832,
+   "u": 0.3305226645446954,
    "allowable": 276.0,
    "converged": null,
    "change_pct": null,
-   "equilibrium_error_pct": 0.012503300384257527,
+   "equilibrium_error_pct": 0.009522641811518972,
    "equilibrium_ok": true,
    "warnings": [],
-   "updated_at": "2026-12-09T06:04:19"
+   "updated_at": "2026-12-09T06:09:53"
+  },
+  "m6_brace_v3": {
+   "slot": "m6_brace_v3",
+   "key": "b54ff00f0d1da473",
+   "name": "m6_brace_v3",
+   "where": "local",
+   "peak_vm": 2059.5175228152225,
+   "peak_at": [
+    -191.16646468523024,
+    27.328416871429308,
+    18.7
+   ],
+   "u": 2.1909760881013005,
+   "allowable": 940.0,
+   "converged": false,
+   "change_pct": 27.287948728854268,
+   "equilibrium_error_pct": 2.8234322161052268e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T06:09:04"
+  },
+  "knobtwin_rear_CableKnob1": {
+   "slot": "knobtwin_rear_CableKnob1",
+   "key": "9d5322edd9218b41",
+   "name": "knobtwin_rear_CableKnob1",
+   "where": "local",
+   "peak_vm": 86.14001485877513,
+   "peak_at": [
+    -194.14031616021987,
+    24.751530285745417,
+    21.23312521048799
+   ],
+   "u": 0.3121015031115041,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.010928401171303387,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T06:10:37"
+  },
+  "knobtwin_brace_CableKnob2": {
+   "slot": "knobtwin_brace_CableKnob2",
+   "key": "5fbe413b3c4e3eee",
+   "name": "knobtwin_brace_CableKnob2",
+   "where": "local",
+   "peak_vm": 86.95937861432773,
+   "peak_at": [
+    -193.43002602430406,
+    -23.782607189600135,
+    21.192409892675187
+   ],
+   "u": 0.31507021237075267,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014966250755528083,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T06:11:12"
+  },
+  "knobtwin_rear_CableKnob2": {
+   "slot": "knobtwin_rear_CableKnob2",
+   "key": "ae2b9aabe8030351",
+   "name": "knobtwin_rear_CableKnob2",
+   "where": "local",
+   "peak_vm": 88.74568747729829,
+   "peak_at": [
+    -194.1478337119561,
+    -24.967393522676378,
+    21.20016680793668
+   ],
+   "u": 0.3215423459322402,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.014768200522855358,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T06:11:52"
   }
  }
 }

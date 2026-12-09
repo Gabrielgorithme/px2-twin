@@ -12,9 +12,11 @@ import fe_knob as K  # noqa: E402
 what = sys.argv[1] if len(sys.argv) > 1 else "all"
 jobs = []
 if what in ("knob", "all"):
-    jobs += [("knob_brace_coarse", lambda: K.knob_case("brace", 0.35, 0.06, h_spot=0.2)),
-             ("knob_brace_fine", lambda: K.knob_case("brace", 0.35, None, converge=False, h_spot=0.12)),
-             ("knob_rear", lambda: K.knob_case("rear", 0.35, 0.06, h_spot=0.2))]
+    # spot two-density at the groove and the seat (h 0.2 / 0.14 at the spots); the global peak is the rigid seat rim
+    # (singular, masked), so no auto-refinement there (decision 10)
+    jobs += [("knob_brace_coarse", lambda: K.knob_case("brace", 0.35, None, converge=False, h_spot=0.2)),
+             ("knob_brace_fine", lambda: K.knob_case("brace", 0.35, None, converge=False, h_spot=0.14)),
+             ("knob_rear", lambda: K.knob_case("rear", 0.35, None, converge=False, h_spot=0.2))]
 if what == "rest":
     jobs += [("bush_yank", lambda: K.bush_case()), ("bush_pull45", lambda: K.bush_case(F=100.0, name="bush_pull45")),
              ("m6_brace", lambda: K.m6_case())]
@@ -24,6 +26,8 @@ if what == "small":
 if what == "twin":   # field solves on the twin's own knob meshes (decision 9)
     jobs += [(f"knobtwin_{k}_{p[-1]}", (lambda k=k, p=p: K.knob_twin_case(k, p)))
              for p in ("CableKnob#1", "CableKnob#2") for k in ("brace", "rear")]
+if what == "extspot":
+    jobs += [("extclamp_bore_edge", lambda: K.ext_spot_case())]
 if what in ("m6", "all"):
     jobs += [("m6_brace", lambda: K.m6_case())]
 if what == "all":
