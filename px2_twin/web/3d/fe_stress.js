@@ -8,7 +8,9 @@ import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
 import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMoving, mvU, setPins } from "./fe_moving.js";
 export { FE_MV_PINS } from "./fe_moving.js";
 
-export const NOT_CONVERGED_COLOUR = "#ff00ff"; // distinct mark for singular/not_converged vertices (never a value colour)
+export const NOT_CONVERGED_COLOUR = "#3a3a3a"; // distinct mark for singular/not_converged vertices (never a value colour).
+// Gabriel 12-09: no purple in the twin, so dark grey (was magenta #ff00ff): darker than the no-value grey #6f747c and
+// the held dim, and no hue, so never read as a rainbow value.
 
 // FE stress colour scale (Gabriel 12-09): the classic Abaqus 12-band rainbow, blue -> light blue -> cyan -> green ->
 // yellow -> orange -> red, no purple. Its own table: the effort colours (effort.js, viridis) are not touched.
@@ -1036,7 +1038,7 @@ export class FEStressView {
       `<div><b>Scaling:</b> ${esc(sc.reason || st.reason || "—")}</div>` +
       (st.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
       `<div><b>Source:</b> ${esc(sum.source_study)}</div>` +
-      (ncRows ? `<div class="fe-nc-box"><b>Not converged (excluded, marked magenta):</b><ul>${ncRows}</ul></div>` : "") +
+      (ncRows ? `<div class="fe-nc-box"><b>Not converged (excluded, marked dark grey):</b><ul>${ncRows}</ul></div>` : "") +
       `</div>`;
   }
 }

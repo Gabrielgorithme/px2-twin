@@ -22,11 +22,12 @@ export const EFFORT_STOPS = [
   [0.6, "#22a884"], [0.7, "#44bf70"], [0.8, "#7ad151"], [0.9, "#bddf26"], [1.0, "#fde725"],
 ];
 export const OVER_LIMIT = "#e8112d"; // u > 1.0: stress above the allowable
-// Gabriel 12-09: a part with no sim value is plain standard grey again (the pre-TWIN-UI4-B no-model grey), no hatch,
+// Gabriel 12-09: a part with no sim value is plain neutral grey (was the pre-TWIN-UI4-B #8a8f98; a shade darker since
+// Gabriel's second 12-09 note, so it sits apart from the light aluminium and steel of the Materials look), no hatch,
 // in 3D, on the tree tags and in the legends. A real 0.0 stays the scale's first colour (#440154), so grey is never
 // read as a value. The words still tell the two kinds apart ("no model" / "no value here"); the colour is the same.
 // (TWIN-UI4-B, 12-05, had made them the 0.0 purple with a hatch; the hatch machinery below is kept, switched off.)
-export const NO_SIM_GREY = "#8a8f98";
+export const NO_SIM_GREY = "#6f747c"; // tag text on it is white (contrast 4.7:1; #111 would be 4.0:1)
 export const NO_MODEL = NO_SIM_GREY; // no effort row for this part
 export const NO_VALUE = NO_SIM_GREY; // a modelled part with no value at this sample (phase or load absent)
 export const NO_SIM_HATCH_ON = false; // Gabriel 12-09: hatch off (true brings the TWIN-UI4-B hatch back, tune its colours)

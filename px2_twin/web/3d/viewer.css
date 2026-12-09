@@ -180,7 +180,7 @@ i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; ver
 .ef-panel .ef-head { margin: 2px 0 4px; }
 .ef-tag { padding: 0 5px; border-radius: 3px; color: #111; font-weight: 600; }
 /* no sim value = plain grey (effort.js NO_SIM_CSS / NO_SIM_GREY; Gabriel 12-09, was the hatched 0.0 purple) */
-.ef-tag.nm, .ef-tag.nv { color: #111; background: #8a8f98; }
+.ef-tag.nm, .ef-tag.nv { color: #fff; background: #6f747c; } /* white text: 4.7:1 on #6f747c (#111: 4.0:1) */
 .ef-nosim { margin: 2px 0 4px; }
 .ef-part { margin: 4px 0; }
 .ef-ph { margin: 3px 0 2px; }

@@ -1,5 +1,5 @@
 // GPU-1 / FE-TEX headless self-check (?build=p2_pick&fecheck=1): numbers only, no screenshots.
-// Checks: vertexProbe (all vertices at 3 scales), rampProbe (continuous + 12 bands + >1.0 dark red + flag 1 magenta),
+// Checks: vertexProbe (all vertices at 3 scales), rampProbe (continuous + 12 bands + >1.0 dark red + flag 1 dark grey),
 // zero GL uploads over 60 sample steps, <= 2 FE shader programs across both looks, paint() medians (demo + synthetic),
 // outline contrast lumFromHist vs exact mean at 5 scales, one flat-lit screen pixel at governing peak, legend,
 // mirror part, non-FE parts, outlines, and past_yield / not_converged / nonlinear / superposition / stale guards.
@@ -854,7 +854,7 @@ export async function runFeCheck() {
   res.live_ok = res.live.status !== "exact" && res.vertex_probe.live.max_abs_err < 1e-4;
 
   mark("before_5b");
-  // 5b. Ramp probe: continuous, the FE scale's 12 bands, dark red above 1.0, magenta flag 1
+  // 5b. Ramp probe: continuous, the FE scale's 12 bands, dark red above 1.0, dark grey flag 1
   {
     const rampRes = {};
     for (const bands of [0, FE_BANDS]) {

@@ -250,7 +250,7 @@ stress and no utilisation.
   `effort.peaks[part].u`, the largest u over the answer (loading samples and the shot's run maxima). Scale: viridis,
   11 stops over 0..1 (`EFFORT_STOPS`, linear in sRGB between them); above 1.0 one red (`OVER_LIMIT`) the scale never
   reaches; `NO_MODEL` ("no model" tag: no active row covers the part) and `NO_VALUE` ("no value here": no row valid
-  in this phase or no driving load at this sample) are both **plain grey `#8a8f98`, no hatch** (Gabriel 12-09; the
+  in this phase or no driving load at this sample) are both **plain grey `#6f747c`, no hatch, white tag text** (Gabriel 12-09, a shade darker than the first `#8a8f98`; the
   TWIN-UI4-B hatched 0.0 purple of 12-05 is switched off by `NO_SIM_HATCH_ON = false`, its code kept); a real 0.0 is
   the scale's first colour, never grey. Engineering
   look: flat colour; realistic: the PBR material tinted. The part tree tags every part (`u 0.80`, `no model`, ...).

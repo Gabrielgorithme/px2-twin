@@ -68,9 +68,9 @@ def test_every_cad_part_has_a_cad_appearance():
 
 
 def test_no_value_is_grey_not_the_zero_colour():
-    # Gabriel 12-09: no sim value = plain grey #8a8f98 (no hatch); a real 0.0 keeps the scale's first colour
+    # Gabriel 12-09: no sim value = plain grey #6f747c (no hatch; a shade darker than the first 12-09 #8a8f98); a real 0.0 keeps the scale's first colour
     t = (V3D / "effort.js").read_text(encoding="utf-8")
-    assert 'export const NO_SIM_GREY = "#8a8f98";' in t
+    assert 'export const NO_SIM_GREY = "#6f747c";' in t
     assert 'export const NO_MODEL = NO_SIM_GREY;' in t and 'export const NO_VALUE = NO_SIM_GREY;' in t
     assert '[0.0, "#440154"]' in t
     assert 'export const NO_SIM_HATCH_ON = false;' in t
