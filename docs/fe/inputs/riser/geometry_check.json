@@ -1,0 +1,180 @@
+{
+ "source": "C:\\Users\\gabri\\OneDrive\\PX2\\STEP\\PX2_2026-12-05_b.STEP",
+ "parts": {
+  "RiserLeft#1": {
+   "file": "docs/fe/inputs/riser/RiserLeft_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 34556.94,
+   "volume_twin_mm3": 34583.14,
+   "volume_diff_pct": -0.076,
+   "box_err_mm": 0.0,
+   "box_face_delta_mm": [
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 1.228,
+   "centroid_step": [
+    -285.855,
+    45.855,
+    23.551
+   ],
+   "centroid_twin": [
+    -284.979,
+    43.209,
+    23.599
+   ],
+   "twin_closed": false,
+   "sha256": "a7f5ced803c18a6dbfc3b131c966df83a055825d77c3fb9abf77a03d8f121204"
+  },
+  "RiserRight#1": {
+   "file": "docs/fe/inputs/riser/RiserRight_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 34541.9,
+   "volume_twin_mm3": 34583.07,
+   "volume_diff_pct": -0.119,
+   "box_err_mm": 0.0,
+   "box_face_delta_mm": [
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 1.227,
+   "centroid_step": [
+    -285.841,
+    -45.958,
+    23.552
+   ],
+   "centroid_twin": [
+    -284.979,
+    -43.309,
+    23.599
+   ],
+   "twin_closed": false,
+   "sha256": "712c55536cc6fbb3740aa9c0e3b8ac9587fb8fb3a4a4ce8c08d4116eac6c3a12"
+  },
+  "RiserClamp#1": {
+   "file": "docs/fe/inputs/riser/RiserClamp_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 15171.53,
+   "volume_twin_mm3": 15180.93,
+   "volume_diff_pct": -0.062,
+   "box_err_mm": 0.0303,
+   "box_face_delta_mm": [
+    0.0,
+    -0.0,
+    0.0,
+    -0.03,
+    -0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 4.162,
+   "centroid_step": [
+    -276.829,
+    -0.051,
+    31.323
+   ],
+   "centroid_twin": [
+    -276.828,
+    -0.05,
+    31.324
+   ],
+   "twin_closed": true,
+   "sha256": "19f0b38d78a68bb69b02800290e30a4a2a4ae84a91040a702ae371b2cf8db4e9"
+  },
+  "RearLimbHolder#1": {
+   "file": "docs/fe/inputs/riser/RearLimbHolder_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 10087.89,
+   "volume_twin_mm3": 10070.9,
+   "volume_diff_pct": 0.169,
+   "box_err_mm": 0.0668,
+   "box_face_delta_mm": [
+    -0.023,
+    0.067,
+    0.0,
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 1.251,
+   "centroid_step": [
+    -332.111,
+    65.405,
+    23.4
+   ],
+   "centroid_twin": [
+    -331.844,
+    65.29,
+    23.4
+   ],
+   "twin_closed": false,
+   "sha256": "0c67dbb3e6f6b2eede9c366b6a93682168506e012090fe83233ae4c36bda75db"
+  },
+  "RearLimbHolder#2": {
+   "file": "docs/fe/inputs/riser/RearLimbHolder_2.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 10087.89,
+   "volume_twin_mm3": 10070.9,
+   "volume_diff_pct": 0.169,
+   "box_err_mm": 0.0668,
+   "box_face_delta_mm": [
+    -0.023,
+    -0.0,
+    0.0,
+    0.0,
+    -0.067,
+    0.0
+   ],
+   "occ_box_pad_mm": 1.251,
+   "centroid_step": [
+    -332.111,
+    -65.505,
+    23.4
+   ],
+   "centroid_twin": [
+    -331.844,
+    -65.39,
+    23.4
+   ],
+   "twin_closed": false,
+   "sha256": "d69cbe4b65d53716d3c089ce361abb312b98b7dddb4d4d543a9d4fcad4e4a414"
+  },
+  "FrontLimbHolder#1": {
+   "file": "docs/fe/inputs/riser/FrontLimbHolder_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 2340.04,
+   "volume_twin_mm3": 2339.4,
+   "volume_diff_pct": 0.027,
+   "box_err_mm": 0.0,
+   "box_face_delta_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "occ_box_pad_mm": 0.0,
+   "centroid_step": [
+    -277.744,
+    86.418,
+    23.4
+   ],
+   "centroid_twin": [
+    -277.744,
+    86.418,
+    23.4
+   ],
+   "twin_closed": true,
+   "sha256": "38d9ea589d62620069bc3a4c88c5d153073d3a28bfb9d3c2da4160581944af8a"
+  }
+ },
+ "extract": null
+}

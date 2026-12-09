@@ -23,7 +23,7 @@ SRC = Path("C:/Users/gabri/OneDrive/PX2/STEP/PX2_2026-12-05_b.STEP")
 OUT_DIR = REPO / "docs" / "fe" / "inputs" / "riser"
 CHECK = OUT_DIR / "geometry_check.json"
 PARTS = ["RiserLeft#1", "RiserRight#1", "RiserClamp#1", "RearLimbHolder#1", "RearLimbHolder#2",
-         "FrontLimbHolder#1", "TopCylLimbRetainer#1", "BottomCylLimbRetainer#1"]
+         "FrontLimbHolder#1"]
 
 
 def step_path(part: str) -> Path:
@@ -57,22 +57,30 @@ def extract() -> dict:
             tw = _twin(part)
             lo, hi = tw["box"]
             best = None
-            for t, bb, vol in info:
+            for t, bb, vol in info:  # volume first (within 1 %), then the box
+                if abs(vol - tw["volume"]) > 0.01 * tw["volume"]:
+                    continue
                 err = max(abs(bb[0] - lo[0]), abs(bb[1] - lo[1]), abs(bb[2] - lo[2]),
                           abs(bb[3] - hi[0]), abs(bb[4] - hi[1]), abs(bb[5] - hi[2]))
                 if best is None or err < best[1]:
                     best = (t, err, vol, bb)
+            if best is None:
+                found[part] = dict(match=False, note="no STEP volume within 1 % of the twin volume")
+                continue
             t, err, vol, bb = best
             dv = (vol - tw["volume"]) / tw["volume"] * 100.0
-            print(f"{part}: volume {t} box err {err:.3f} mm, volume {vol:.1f} vs twin {tw['volume']:.1f} ({dv:+.2f} %)",
-                  flush=True)
-            found[part] = dict(step_volume_tag=int(t), box_err_mm=round(err, 4), volume_step_mm3=round(vol, 2),
-                               volume_twin_mm3=round(tw["volume"], 2), volume_diff_pct=round(dv, 3),
-                               twin_closed=tw["closed"], box_step=[round(v, 3) for v in bb])
-            if err > 0.3 or abs(dv) > 1.0:
-                found[part]["match"] = False
+            face_d = [round(bb[i] - (lo + hi)[i], 3) for i in range(6)]
+            print(f"{part}: volume {t} box err {err:.3f} mm (lo/hi deltas {face_d}), volume {vol:.1f} vs twin "
+                  f"{tw['volume']:.1f} ({dv:+.2f} %)", flush=True)
+            found[part] = dict(step_volume_tag=int(t), box_err_mm=round(err, 4), box_face_delta_mm=face_d,
+                               volume_step_mm3=round(vol, 2), volume_twin_mm3=round(tw["volume"], 2),
+                               volume_diff_pct=round(dv, 3), twin_closed=tw["closed"], box_step=[round(v, 3) for v in bb])
+            # an open twin solid has a wrong box where faces are missing: accept on volume within 0.5 % and a box
+            # error under 5 mm, then judge the per-face deltas in the handoff
+            ok = err <= 0.3 or (abs(dv) <= 0.5 and err <= 5.0)
+            found[part]["match"] = bool(ok)
+            if not ok:
                 continue
-            found[part]["match"] = True
             out = step_path(part)
             ent = [(3, t)]
             # export the selected entity only
@@ -101,17 +109,31 @@ def check(found: dict | None = None) -> dict:
             gmsh.model.occ.synchronize()
             v3 = [t for d, t in gmsh.model.getEntities(3)]
             vol = sum(gmsh.model.occ.getMass(3, t) for t in v3)
+            com = gmsh.model.occ.getCenterOfMass(3, v3[0])
             bb = gmsh.model.getBoundingBox(-1, -1)
+            # the OCC box of curved faces is padded: mesh the surface coarsely and take the true node box
+            gmsh.option.setNumber("Mesh.MeshSizeMax", 2.0)
+            gmsh.model.mesh.generate(2)
+            _, xyz, _ = gmsh.model.mesh.getNodes()
+            xyz = xyz.reshape(-1, 3)
+            bbm = [*xyz.min(0), *xyz.max(0)]
         finally:
             gmsh.finalize()
         tw = _twin(part)
         lo, hi = tw["box"]
-        err = max(abs(bb[0] - lo[0]), abs(bb[1] - lo[1]), abs(bb[2] - lo[2]),
-                  abs(bb[3] - hi[0]), abs(bb[4] - hi[1]), abs(bb[5] - hi[2]))
+        err = max(abs(bbm[i] - (lo + hi)[i]) for i in range(6))
+        from tools.fe.twin import part_mesh
+        m = part_mesh(part)
+        # twin centroid from the (possibly open) GLB: volume-weighted where closed, else area-weighted surface centre
+        c_tw = m.center_mass if m.is_watertight else (m.triangles_center * m.area_faces[:, None]).sum(0) / m.area
+        tw["centroid"] = [float(v) for v in c_tw]
         res[part] = dict(file=str(p.relative_to(REPO)).replace("\\", "/"), n_volumes=len(v3),
                          volume_step_mm3=round(vol, 2), volume_twin_mm3=round(tw["volume"], 2),
                          volume_diff_pct=round((vol - tw["volume"]) / tw["volume"] * 100.0, 3),
-                         box_err_mm=round(err, 4), twin_closed=tw["closed"],
+                         box_err_mm=round(err, 4), box_face_delta_mm=[round(bbm[i] - (lo + hi)[i], 3) for i in range(6)],
+                         occ_box_pad_mm=round(max(abs(bb[i] - bbm[i]) for i in range(6)), 3),
+                         centroid_step=[round(v, 3) for v in com], centroid_twin=[round(v, 3) for v in tw["centroid"]],
+                         twin_closed=tw["closed"],
                          sha256=hashlib.sha256(p.read_bytes()).hexdigest())
         print(part, res[part], flush=True)
     CHECK.write_text(json.dumps({"source": str(SRC), "parts": res, "extract": found}, indent=1) + "\n",

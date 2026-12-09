@@ -96,6 +96,82 @@ def retainer_case(part: str, lc: dict, h: float = 1.0) -> dict:
     )
 
 
+# ---------------------------------------------------------------------------------------------- limb holders
+INPUTS = REPO / "docs" / "fe" / "inputs" / "riser"
+T0 = [math.cos(math.radians(15.0)), math.sin(math.radians(15.0)), 0.0]
+BIG = 1.0e5  # a plane of the rotated limb frame, selected as a cylinder of huge radius (flatness error < 0.02 mm)
+
+
+def nplane(n_val: float, tol: float = 0.05, **kw) -> dict:
+    """Faces on the plane n = n_val of the left-limb root frame."""
+    return {"cyl": [B(0.0, n_val - BIG), Z, BIG], "tol": tol, **kw}
+
+
+def splane(s_val: float, tol: float = 0.05, **kw) -> dict:
+    return {"cyl": [B(s_val - BIG, 0.0), Z, BIG], "tol": tol, **kw}
+
+
+def zbox(z0: float, z1: float) -> list:
+    return [[-400.0, -200.0, z0], [-200.0, 200.0, z1]]
+
+
+NEG_N = [-N0[0], -N0[1], 0.0]
+NEG_T = [-T0[0], -T0[1], 0.0]
+
+
+def rear_holder_case(lc: dict, h: float = 1.2) -> dict:
+    """RearLimbHolder#1 (12-05_b STEP): both left limbs' rear reaction on the flats (n 2.5) and their axial push on the
+    butt face (s -58); held on the riser edge face (n 4.0) and under the three M4x8 heads (counterbore floors n 6.5):
+    bonded, i.e. the preloaded M4 joint does not open or slip (assumed; checked against the screw loads)."""
+    R, P = lc["rear_N"], lc["axial_N"]
+    loads = []
+    for z0, z1 in ((32.5, 56.6), (-9.8, 14.3)):  # upper / lower flat
+        loads.append(fe.force(nplane(2.5, normal=NEG_N, box=zbox(z0, z1)), [N0[0] * R, N0[1] * R, 0.0]))
+    for z0, z1 in ((30.0, 56.6), (-9.8, 16.8)):  # butt face over each limb's z band
+        loads.append(fe.force(splane(-58.0, normal=T0, box=zbox(z0, z1)), [NEG_T[0] * P, NEG_T[1] * P, 0.0]))
+    return dict(
+        name=f"riser_RearHolder1_{lc['name']}",
+        geometry=str(INPUTS / "RearLimbHolder_1.step"),
+        material="6061-T6",
+        fix=[fe.fix(nplane(4.0, normal=NEG_N, box=zbox(16.7, 30.1))),
+             fe.fix(nplane(6.5, normal=list(N0), box=zbox(19.0, 27.8)))],
+        loads=loads,
+        h=h,
+        allowable=ALLOW_6061,
+    )
+
+
+def front_holder_case(lc: dict, cushion_N: float, h: float = 0.8) -> dict:
+    """FrontLimbHolder#1 (12-05_b STEP): the LimbCushion (TPU) reaction on its two seats (n 9.5, s 8.4..15.4), pushing
+    +n; held on the riser edge face (n 10.0) and under the two M4x8 heads on the outer face (n 12.5): bonded (assumed)."""
+    loads = [fe.force(nplane(9.5, normal=NEG_N, box=zbox(z0, z1)), [N0[0] * cushion_N, N0[1] * cushion_N, 0.0])
+             for z0, z1 in ((33.2, 48.4), (-1.6, 13.6))]
+    heads = [fe.fix({"cyl": [B(s_c, 12.5, 23.4), list(N0), 2.05], "tol": 1.45, **{"box": zbox(19.0, 27.8)},
+                     "normal": list(N0)}) for s_c in (7.93, 15.93)]
+    return dict(
+        name=f"riser_FrontHolder1_{lc['name']}",
+        geometry=str(INPUTS / "FrontLimbHolder_1.step"),
+        material="6061-T6",
+        fix=[fe.fix(nplane(10.0, normal=NEG_N, box=zbox(16.7, 30.1)))] + heads,
+        loads=loads,
+        h=h,
+        allowable=ALLOW_6061,
+    )
+
+
+def solve_retry(slot: str, case: dict, tries: int = 5):
+    """checkpoint_solve with a retry when the shared Winder runner reports Winder unreachable (seen twice on 12-09)."""
+    import time
+    for k in range(tries):
+        try:
+            return fe.checkpoint_solve(CKPT, slot, case, post_fn=post_spots)
+        except fe.FEError as e:
+            if "unreachable" not in str(e) or k == tries - 1:
+                raise
+            print(f"[retry {k + 1}] {e}", flush=True)
+            time.sleep(90)
+
+
 def post_spots(r) -> dict:
     ra = r.get("reaction_audit") or {}
     up = r.get("unmasked_peak") or {}
@@ -117,11 +193,33 @@ def run_ret() -> dict:
             c = retainer_case(part, lcs[st])
             slot = c["name"]
             print(f"--- {slot}", flush=True)
-            r = fe.checkpoint_solve(CKPT, slot, c, post_fn=post_spots)
+            r = solve_retry(slot, c)
             out[slot] = dict(part=part, state=st, fe_key=r["key"], load=lcs[st], **post_spots(r),
                              reaction_audit=r.get("reaction_audit"), warnings=r.get("warnings") or [])
             del r
             gc.collect()
+    return out
+
+
+CUSHION_NOMINAL = dict(N=398.7, source="docs/strings/clamp_edge_pick_results.json results.asis_tpu50w5_E35.states.full "
+                       "cushion_R_N_per_limb (TPU 95A E 50 MPa nominal, assumed; draw_force root option)")
+
+
+def run_hold() -> dict:
+    lcs = load_cases()
+    out = {}
+    jobs = [(rear_holder_case(lcs[st]), "RearLimbHolder#1", st, None)
+            for st in ("latched_E40", "shot_154gr_E40", "dry_fire_EA300_E40")]
+    jobs.append((front_holder_case(lcs["latched_E40"], CUSHION_NOMINAL["N"]), "FrontLimbHolder#1", "latched_E40",
+                 CUSHION_NOMINAL))
+    for c, part, st, extra in jobs:
+        slot = c["name"]
+        print(f"--- {slot}", flush=True)
+        r = solve_retry(slot, c)
+        out[slot] = dict(part=part, state=st, fe_key=r["key"], load=lcs[st], cushion=extra, **post_spots(r),
+                         reaction_audit=r.get("reaction_audit"), warnings=r.get("warnings") or [])
+        del r
+        gc.collect()
     return out
 
 
@@ -130,8 +228,11 @@ def main() -> None:
     ap.add_argument("--stage", default="ret")
     a = ap.parse_args()
     res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.is_file() else {"format": "px2.fe_riser", "cases": {}}
-    if a.stage == "ret":
+    if a.stage in ("ret", "all"):
         res["cases"].update(run_ret())
+        OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+    if a.stage in ("hold", "all"):
+        res["cases"].update(run_hold())
     OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT}")
 
