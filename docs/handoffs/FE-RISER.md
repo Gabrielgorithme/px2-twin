@@ -145,7 +145,7 @@ resumes every finished solve from the cache in seconds (fe_keys in `docs/fe/rise
    peak was (−270.28, 86.91, 13.56)) in `front_holder_case` so the two-density check targets the arm roots (already
    locked by `refine`), re-run `--stage hold`, then register it (the code in `register_fields.py` registers it once
    `converged` is true). Report it at TPU 25 / 50 / 100 (cushion 203 / 399 / 777 N, linear).
-2. RiserLeft (+ mirror RiserRight) and RiserClamp: one model, RiserLeft STEP + RiserClamp STEP tied at the four
+2. RiserLeft (RiserRight on its own STEP, not mirrored) and RiserClamp: one model, RiserLeft STEP + RiserClamp STEP tied at the four
    M4x18 holes (fe.tie), loaded by the retainer flange reactions (the two retainers of a slot together: 2 × crown at
    the pocket, from the retainer FE reaction FIX0–FIX3), the rear-holder screw reactions (FIX0/FIX1 of the holder
    solves), the front-holder reactions; held where the riser meets the body (M4x12 countersunk at x −241.6 and the
