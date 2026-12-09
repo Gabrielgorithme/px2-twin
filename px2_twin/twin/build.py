@@ -56,7 +56,7 @@ BUILDS_DIR = REPO / "data" / "twin" / "builds"
 # outlives a code change, an edit without a version bump would be answered from the old result).
 CACHE_ENV = "PX2_TWIN_CACHE_DIR"
 CACHE_DIR = Path(os.environ.get(CACHE_ENV) or REPO / "scratch" / "twin_cache")
-BUILD_VERSION = "1.5.0"  # STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
+BUILD_VERSION = "1.6.0"  # STR-HAND: latch_contact frames carry the hand-over model (string_handover); 1.5.0 STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile")  # data files next to the definitions, not builds
 
 
@@ -372,6 +372,14 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
             # holds it there); latch_contact gets that force
             kw = dict(extra_kw.get(sim_name, {}))
             out, checks = sim.run(design, cad, upstream, f_string_N=extra["latched_probe"]["hook_N"], **kw)
+            # STR-HAND: the hand-over as one continuous contact phase (px2_twin.core.string_handover) on the CAR-W
+            # teeth as built and the frozen nut, put on latch_contact's frames
+            from px2_twin.core.string_handover import HandoverModel
+            from px2_twin.sims.latch_contact.sim import attach_handover, nut_over_deg
+
+            hm = HandoverModel(design, cad, polys, lky, carriage="teeth", latched_x_B=x_lat,
+                               nut_over_deg=nut_over_deg(out))
+            attach_handover(out, hm.table(), float(design.carriage.hx))
         elif sim_name in extra_kw:
             out, checks = sim.run(design, cad, upstream, **extra_kw[sim_name])
         else:

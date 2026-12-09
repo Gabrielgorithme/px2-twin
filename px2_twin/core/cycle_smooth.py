@@ -31,7 +31,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-VERSION = "1.1.0"  # in the twin service's answer key: a change here serves no stale answer
+VERSION = "1.2.0"  # STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
 DENSE_TOL_MM = 1.0  # stated: drawn shot motion within 1 mm of shot_dynamics' native samples (straight-line blend)
 DENSE_ARM_MM = 40.0  # lever arm turning the cam and tip angles into mm for the thinning (assumed part size)
 BOLT_SHAFT_R_MM = 2.5  # BAL-08 Ø5 shaft (px2_twin/sims/bolt/bolts_v1.json shaft.od_mm), assumed design value
@@ -138,7 +138,7 @@ def thin_keys(keys: list[float], rows: list[dict[str, Any]], tol: float = DENSE_
 
 
 # ---------------------------------------------------------------------------- TWIN-SNAP: the string's hand-over
-HANDOVER_PHASES = ("latch", "stow", "trigger_pull")
+HANDOVER_PHASES = ("draw", "latch", "stow", "trigger_pull")  # STR-HAND: draw too (carriage teeth from the start)
 HANDOVER_Z_MM = 0.5  # a seat is under the cord only within this of its working z (carriage upright, nut closed; assumed)
 ARC_STEP_DEG = 7.5
 

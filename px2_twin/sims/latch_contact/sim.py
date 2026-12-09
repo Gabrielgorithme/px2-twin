@@ -3047,7 +3047,7 @@ class LatchContactSim(SimModule):
     label = "Nut Latch & Closer Bushing (XZ)"
     plane = "XZ"
     # TWIN-1B 2.3.0: optional run(..., nut_sear_contact_limit=) for latch_nut_sear_stress; default 450 MPa unchanged.
-    version = "2.4.0"  # STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
+    version = "2.5.0"  # STR-HAND: attach_handover (per-frame contact set and support forces from px2_twin.core.string_handover); default run unchanged. 2.4.0 STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
     requires = ["draw_force", "stow_kinematics"]
     design_sections = ("carriage", "plates_sliders", "latch", "limits", "solver")
     OutputModel = LatchContactOutput
@@ -3370,3 +3370,42 @@ class LatchContactSim(SimModule):
 
 
 SIM = LatchContactSim()
+
+
+def nut_over_deg(out: LatchContactOutput) -> float:
+    """STR-HAND: how far this sim's nut stands over-closed when the cord comes forward onto it (its largest nut angle
+    in the pull-away minus its latched angle, the last pull-away frame's)."""
+    pa = [f for f in out.frames if f.phase == "pull_away"]
+    if not pa:
+        return 0.0
+    return max(0.0, max(f.nut_deg for f in pa) - pa[-1].nut_deg)
+
+
+def attach_handover(out: LatchContactOutput, table: dict, hx: float) -> LatchContactOutput:
+    """STR-HAND: put the hand-over model's contact set, tension, support forces and nut torque on every frame (the one
+    model: px2_twin.core.string_handover; no second copy here). approach / rear_stop: the carriage holds the string
+    (the table's forces start at the rear stop; the approach's are draw_force's hook draw). pull_away: the table at
+    the frame's carriage centre-run x (rear pin + hx). trigger_pull: latched on the nut until the fire; fire: free."""
+    from px2_twin.core import string_handover as SH
+
+    last = table["poses"][-1]
+    for f in out.frames:
+        xc = float(f.rear_pin_B[0]) + float(hx)
+        if f.phase == "approach":
+            f.handover_phase, f.contact_set = "carriage", ["carriage"]
+            continue
+        if f.phase in ("rear_stop", "pull_away"):
+            r = SH.at(table, xc)
+        elif f.phase == "trigger_pull":
+            r = last
+        else:
+            f.handover_phase, f.contact_set = "free", []
+            continue
+        f.handover_phase, f.contact_set = r["phase"], list(r["contact_set"])
+        f.string_Tp_N = round(float(r["Tp_N"]), 4)
+        f.F_carriage_string_N = round(float(r["F_carriage_N"]), 4)
+        f.F_nut_string_N = round(float(r["F_nut_N"]), 4)
+        f.nut_string_torque_Nmm = round(float(r["nut_torque_Nmm"]), 3)
+    out.handover = table
+    return out
+

@@ -183,6 +183,17 @@ def seat_for(phase: str, holder: str | None = None) -> Seat | None:
     return None
 
 
+def contact_set_at(handover_table: dict[str, Any], carriage_x_B: float) -> list[Seat]:
+    """STR-HAND: the seats touching the primary string at a carriage pose of the forward stroke (rear stop -> latched),
+    from the one hand-over model (px2_twin.core.string_handover, its table as a build puts it on latch_contact):
+    the CAR-W teeth as built ("teeth"), the teeth and the nut together, then the nut. carriage_x_B: the carriage's
+    centre-run x (rear pin + hx). The seat that holds the centre run comes first."""
+    from px2_twin.core import string_handover as SH
+
+    r = SH.at(handover_table, carriage_x_B)
+    return [SH.teeth_seat() if n == "carriage" else seat("nut") for n in r["contact_set"]]
+
+
 def seat_at_rear_pin(rear_pin_x_B: float, latched: bool, rear_stop_x_B: float) -> Seat:
     """By carriage pose: on the sliders from brace to the rear stop and back until the nut has the string (latched),
     on the nut after. rear_pin_x_B is checked against the rear stop (the carriage cannot pass it)."""

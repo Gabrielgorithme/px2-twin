@@ -272,6 +272,8 @@ PEN_MM = 0.10
 DEV_MM = 0.25
 Z_SEARCH_MM = 2.0
 SEAT_PARTS = {"sliders": ("carriage", "PlateSlider"), "nut": ("nut", "NutV2")}
+# STR-HAND: the twin names the carriage seat after the CAR-W teeth (string_handover.teeth_seat); same part, same seat
+SEAT_ALIAS = {"teeth": "sliders"}
 
 
 def _pose_matrix(p: dict) -> np.ndarray:
@@ -406,6 +408,7 @@ def handover(payload: dict, mesh: str | None = None) -> dict[str, Any]:
         holder = min(cand, key=lambda k: cand[k][0]) if cand else None
         th = np.array([cand[holder][0], 0.0, cand[holder][1]]) if holder else None
         seat_drawn = ((s.get("scalars") or {}).get("string_seat") or {}).get("value")
+        seat_drawn = SEAT_ALIAS.get(seat_drawn, seat_drawn)
         dev = float(np.linalg.norm(c_d - th)) if th is not None else None
         gaps = {}
         mids = {}
