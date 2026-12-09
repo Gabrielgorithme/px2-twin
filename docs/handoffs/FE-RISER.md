@@ -294,7 +294,9 @@ RiserClamp: session 2.
    global solve below replaces it.
 21. **(session 4) Local solves (`PX2_FE_WHERE=local`) and an optional `solver` case key in `tools/fe`** (default
    PARDISO, cache keys of existing cases unchanged); the full global assembly with `ITERATIVE CHOLESKY` stays near
-   1.5 GB on the MSI.
+   1.5 GB on the MSI but is far too slow there: one core, the first of three passes (488k nodes) not finished after
+   40 min (25 min of CPU, shared with other agents); stopped at 08:08, nothing recorded. RiserRight latched (same
+   solver) was stopped at 07:46 to give it the CPU.
 
 ## Next steps (after session 4)
 
@@ -305,13 +307,15 @@ the `solver` key in `tools/fe`; 29 field entries, `export-all` second run 0 expo
 1 failed (`test_every_solve_in_equilibrium_and_quoted_peaks_converged`: u 1.249 on the slot-end submodel and the
 unconverged global dry-fire record, decisions 15 and 20; the test was not edited).
 
-Left:
-1. **Global dry-fire record:** `PX2_FE_WHERE=local python docs/fe/riser/run_fe_riser.py --stage s4dry` solves
-   `riser_dry_case` (slot balls, dense flange mask, `ITERATIVE CHOLESKY`, ~1.5 GB, one core) and replaces the
-   unconverged `riser_RiserLeftAsm_dry_fire_EA300_E40` entry (606b230d42945f75). If it replaces it, re-run the clamp
-   dry fire (`--stage s3:clamp:dry_fire_EA300_E40`: new FIX1) and keep `GLOBAL_DRY_KEY` for the submodel (its record
-   names the global it was driven by).
-2. **RiserRight:** `--stage s4right:latched_E40` (then `shot_154gr_E40`, `dry_fire_EA300_E40`) solves into the cache
-   only, with the iterative solver; record with `--stage s3:right` (cached, instant) and `register_fields.py`.
+Left (both need the whole fused assembly, ~12 GB with PARDISO; the iterative solver fits the MSI's memory but takes
+over 2 h per case there, decision 21):
+1. **Global dry-fire record:** `riser_dry_case` (slot balls, dense flange mask) replaces the unconverged
+   `riser_RiserLeftAsm_dry_fire_EA300_E40` entry (606b230d42945f75): `--stage s4dry`. On Winder when it is back
+   (delete the `c["solver"]` line to use PARDISO), or on the MSI with `PX2_FE_WHERE=local` in a session of ≥ 3 h with
+   nothing else solving. Then re-run the clamp dry fire (`--stage s3:clamp:dry_fire_EA300_E40`, new FIX1). The slot
+   answer (344.7 MPa) does not wait for it.
+2. **RiserRight:** `--stage s4right:latched_E40` (then shot, dry fire) solves into the cache only; record with
+   `--stage s3:right` and `register_fields.py`. Same machine question as 1; or the RiserLeft fields as approximate
+   mirrors if Gabriel decides (DESIGN_LOCK §2, decision 7).
 3. The `u < 1` assertion on a recorded failing spot: the auditor's or Gabriel's call (decision 20).
 4. `python docs/fe/riser/register_fields.py`, `python -m tools.fe export-all` twice, the targeted tests.
