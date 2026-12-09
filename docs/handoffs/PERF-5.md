@@ -132,6 +132,11 @@ PERF-2 (overlays, released 12-09 to run after PERF-5): 3.6 ms per frame (10-12 %
 script), 27 geometries, 22 materials and 5 labels allocated per step. Worth doing. Its gate ceiling is in place
 (`overlay_allocations_per_step`), for PERF-2 to lower.
 
+## Look lock (Gabriel 12-09, tag `twin-look-2026-12-09`)
+Options added: only the Measure entry, shown with the `?perf=1` URL flag (off by default; `test_perf.py` checks it is
+absent without the flag). The default view is unchanged: the contour fix writes the same HTML (same peak text,
+`data-u`, badge class and text), only as one node swap instead of two writes.
+
 ## Decisions
 1. **Merged main into `run2/PERF-5`** (256 commits behind, one CSS conflict: VIEW-BLACK block and the PERF-5
    Measure block, both kept). Alternative: leave it to the orchestrator. Rejected: the gate's draw-call limits were
