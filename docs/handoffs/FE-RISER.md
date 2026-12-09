@@ -2,7 +2,7 @@
 
 **Plain summary (for Gabriel).** Every number is `simulated` unless marked. Loads are the limb-root reactions of the
 existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST), nothing re-derived. All parts are
-6061-T6 in the CAD (yield 276 MPa).
+6061-T6 in the CAD (yield 276 MPa). **Superseded for the riser bodies by FE-RISER-MAT (12-09): RiserLeft and RiserRight are 7075-T6, yield 503 MPa (Gabriel: "In this case I'll make it 7075"; CAD material to change at the next CAD pass); their margins below are re-quoted, the 6061-T6 value struck through. The stresses are unchanged (stiffness effect 0 to +4.1 %, `docs/handoffs/FE-RISER-MAT.md`).**
 
 - **Each limb root sits on two supports:** the round post of a CylLimbRetainer presses on its compression face at the
   front (s ≈ 20 mm from the clamp point), and the RearLimbHolder's flat presses on its tension face at the back (s −56
@@ -27,7 +27,7 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
   25, 203 N, margin 3.5) and 301 MPa with a stiff one (TPU 100 at E 40, 777 N): **above yield (margin 0.92)**. Like
   the retainer posts, this part depends on the cushion stiffness, which has never been measured.
 - **The riser plate itself is lightly loaded where the limbs act on it** (session 2): around the retainer pocket
-  and in the 5 mm web between the two retainer seats the peak is 26.0 MPa at full draw (margin 10.6, converged
+  and in the 5 mm web between the two retainer seats the peak is 26.0 MPa at full draw (margin ~~10.6~~ 19.3 on 7075-T6, converged
   −1.7 %). The whole left side was modelled as one piece (riser, both retainers, both holders, joined on their
   contact faces), held where the riser sits on the body and under the RiserClamp.
 - **One spot at the riser's rear end looked high and turned out to be a sharp corner:** next to the RearLimbHolder's
@@ -37,9 +37,9 @@ existing sims (STR-08's two-support root on the STR-03 pick, BAL-04 and DRY-PAST
 - **Right side (session 2):** TopCylLimbRetainer#3, BottomCylLimbRetainer#2, RearLimbHolder#2 (latched, shot, dry
   fire: 239.5 MPa, margin 1.15, the same as the left one within 1 %) and FrontLimbHolder#2 solved on their own solids,
   fields in.
-- **Session 3, the riser in a normal shot:** 31.0 MPa in the web between the retainer seats (margin 8.9,
+- **Session 3, the riser in a normal shot:** 31.0 MPa in the web between the retainer seats (margin ~~8.9~~ 16.2 on 7075-T6,
   converged +2.2 %). Nothing on the riser plate itself is close to its limit in a shot.
-- **Session 4, the riser in a dry fire: it yields locally at one slot end.** The 3.8 kN push of the two limbs
+- **Session 4, the riser in a dry fire: it yields locally at one slot end** (on 6061-T6; **superseded by FE-RISER-MAT: on 7075-T6 the same 344.7 MPa is margin 1.46, u 0.685: it no longer yields**, the Neuber estimate below no longer applies). The 3.8 kN push of the two limbs
   goes through the riser into the body; the riser plate next to the body seat is a truss of ribs with lightening
   windows. At the R1.5 rounded end of the window at (−285.6, 24.2, 26.0), the corner nearest the body seat,
   the stress is **344.7 MPa, above the 6061-T6 yield (276 MPa): margin 0.80**, converged (−0.3 % from mesh 0.3 to
@@ -131,7 +131,7 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
   (twin boxes: retainers y 57.62..82.28 left, −82.38..−57.72 right). `run_fe_riser.py mirror_case()` maps each left
   case (selectors, normals, forces, refine balls, not_converged) by y → −y − 0.10 onto the right part's own STEP.
 
-## 4. Spot table (6061-T6, allowable Sy 276 MPa, CAD material)
+## 4. Spot table (6061-T6, allowable Sy 276 MPa, CAD material; RiserLeft/RiserRight rows re-quoted at 7075-T6 Sy 503 MPa by FE-RISER-MAT, 6061 margin struck through)
 
 | Part, spot | Case | vM (MPa) | Two-density | Margin | Note |
 |---|---|---|---|---|---|
@@ -147,14 +147,14 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
 | FrontLimbHolder#1, outer face (n 12.5) at the upper arm level (z 30.2), between the M4 heads (s 8.6–13.3: a plateau) | latched, cushion 398.7 N (TPU 50, E35) | 154.3 | −0.16 % (two explicit solves, local h 0.39 → 0.20 mm) | 1.79 | session 2; seat-step corners in not_converged; arm roots (inner face, z 30.05/16.75) lower |
 | FrontLimbHolder#1, same spot, TPU 25 / 100 | cushion 203 / 777 N (linear) | 78.6 / 300.8 | as above | 3.51 / **0.92** | TPU 100 at E40 exceeds yield; the cushion stiffness is unmeasured |
 | TopCylLimbRetainer#3 (right side, own STEP solid), post-root blend | latched E40 | 116.0 | +0.1 % | 2.38 | session 2: the y-mirror of Top#1 within 0.3 % (116.4) |
-| RiserLeft#1, pocket wall and web around the retainers (r 12.6–16.8 about the post axis, z 17–29.9; web z 22.2–24.6) | latched E40 | 26.0 at (−268.78, 64.81, 24.57), the web | −1.7 % | 10.6 | assembly model; RiserLeftAsm latched |
-| RiserLeft#1, web between the retainer seats | 154 gr shot E40 | 31.0 at (−267.56, 63.29, 23.13) | +2.2 % | 8.9 | session 3, fe_key 187d6b9e4ad2e1cc |
+| RiserLeft#1, pocket wall and web around the retainers (r 12.6–16.8 about the post axis, z 17–29.9; web z 22.2–24.6) | latched E40 | 26.0 at (−268.78, 64.81, 24.57), the web | −1.7 % | ~~10.6~~ 19.3 | assembly model; RiserLeftAsm latched |
+| RiserLeft#1, web between the retainer seats | 154 gr shot E40 | 31.0 at (−267.56, 63.29, 23.13) | +2.2 % | ~~8.9~~ 16.2 | session 3, fe_key 187d6b9e4ad2e1cc |
 | RiserLeft#1, pocket window | dry fire EA 300 | not quoted: 102.8 on the lower retainer's bonded flange edge (r 12.6, z 20.9), between two of the 30° balls | +18.7 % | — | session 3, 606b230d42945f75: support-model corner |
-| RiserLeft#1, R1.5 end of the lightening window nearest the body seat (−285.60, 24.21, 25.97) | dry fire EA 300 | **344.7** | −0.3 % (local h 0.3 → 0.15 mm) | **0.80 (fails yield)** | session 4 submodel `riser_RiserLeftSub_dry_fire_EA300_E40`, fe_key 39b2262dad764fcf, cut faces driven by the global 606b230d42945f75; the coarse global read 344 at the same end; shot: 88 (coarse, session 3) |
+| RiserLeft#1, R1.5 end of the lightening window nearest the body seat (−285.60, 24.21, 25.97) | dry fire EA 300 | **344.7** | −0.3 % (local h 0.3 → 0.15 mm) | ~~0.80 (fails yield)~~ **1.46 (7075-T6, passes)** | session 4 submodel `riser_RiserLeftSub_dry_fire_EA300_E40`, fe_key 39b2262dad764fcf, cut faces driven by the global 606b230d42945f75; the coarse global read 344 at the same end; shot: 88 (coarse, session 3) |
 | RiserClamp#1, front end of the central groove (−251.14, −0.14, 30.17) | latched E40 | 8.2 | +1.3 % | 33.6 | session 3, 12487de5451c2f24; head seats (masked) 3.4–8.4 |
 | RiserClamp#1, through-hole wall of the M4 at (−262.44, 13.45), 0.7 mm above the underside (−261.88, 11.48, 27.73) | 154 gr shot E40 | 8.0 | +0.5 % | 34.3 | session 4, local, cd42721eb908d103 (h 1.5 + groove ball) |
 | RiserClamp#1, front end of the central groove (−251.16, −0.05, 30.18) | dry fire EA 300 | 42.9 | +0.9 % | 6.44 | session 4, local, a1bafa7ef5b37d89; loaded by FIX1 of 606b230d42945f75 (2390 N per side) |
-| RiserLeft#1, away from the bonded-interface edges and support boundaries (read from the fields, not two-density checked) | latched E40 | 76 near the body-seat corner, 48–60 along the holder edge, 59.6 under the lower retainer flange | — | ≥ 3.6 | for orientation only |
+| RiserLeft#1, away from the bonded-interface edges and support boundaries (read from the fields, not two-density checked) | latched E40 | 76 near the body-seat corner, 48–60 along the holder edge, 59.6 under the lower retainer flange | — | ~~≥ 3.6~~ ≥ 6.6 | for orientation only |
 | RiserLeft#1, rear end, corners of the R≈1.8 slot face (−342.2, 56.75, z 28.34 / 18.46), s −58 n −1.0 | latched E40 | not quoted | +42 % (369 → 984) | — | singular, §4b; in not_converged |
 | BottomCylLimbRetainer#2 (right, own STEP), root blend | latched E40 | 111.0 | −0.1 % | 2.49 | mirror of Bottom#1 (111.6) within 0.5 % |
 | RearLimbHolder#2 (right, own STEP), slot corner at the butt lip | latched E40 | 89.8 | −0.1 % | 3.07 | mirror of #1 (89.9) |
@@ -162,7 +162,7 @@ cuts differ by facets), FrontLimbHolder 0.10 / 0.10 (the right side sits 0.10 mm
 | RearLimbHolder#2, slot corner at the butt lip, top | dry fire EA 300 | **239.5** | +1.0 % | **1.15** | mirror of #1 (237.5); governing with #1 |
 | FrontLimbHolder#2 (right, own STEP), outer face, lower arm level (z 16.7) | latched, cushion 398.7 N | 154.6 | +0.05 % (automatic check: here pass A found the peak) | 1.79 | the same plateau as #1 (154.3), on the other arm |
 
-**One spot fails: the riser's window corner in a dry fire (344.7 MPa, margin 0.80).** Its function: the windows
+~~**One spot fails: the riser's window corner in a dry fire (344.7 MPa, margin 0.80).**~~ **FE-RISER-MAT: with the riser bodies in 7075-T6 nothing fails; this corner is margin 1.46 (u 0.685), the failing-spot test exemption is removed.** Its function: the windows
 lighten the riser; the corner carries the riser's in-plane bending between the limb pocket and the body seat.
 Gabriel's 12-08 rule (no resize in Run 3) overrides the acceptance line's "smallest change": nothing is proposed.
 Every other spot passes.
@@ -316,7 +316,7 @@ RiserClamp: session 2.
    stress peak), never registered, never quoted; listed by cache key in `run_fe_riser.HELD_BACK_KEYS`. The test
    skips its convergence assertion by that key only and asserts it is unconverged and unregistered; equilibrium is
    still checked.
-24. **(session 5) `u < 1` test change, authorised by Gabriel 12-09 ("Test change approved for failing riser")**:
+24. **(session 5) `u < 1` test change, authorised by Gabriel 12-09 ("Test change approved for failing riser")** (**removed by FE-RISER-MAT**: on 7075-T6 the spot is u 0.685):
    `test_every_solve_in_equilibrium_and_quoted_peaks_converged` allows exactly the recorded failing spot by cache key
    (`FAILING_SPOT_KEYS`: 39b2262dad764fcf, u 1.249 ± 0.005, converged); every other solve keeps u < 1, and the
    equilibrium and convergence checks are unchanged.

@@ -32,6 +32,37 @@ CKPT = REPO / "scratch" / "fe_riser_ckpt.json"
 AX = B(15.3429, -7.0)  # post axis (the M5x50 axis in the CAD: (-269.80, 69.95))
 Z = [0.0, 0.0, 1.0]
 ALLOW_6061 = 276.0
+# FE-RISER-MAT: the riser bodies (RiserLeft#1, RiserRight#1) are 7075-T6 (Gabriel 12-09: "In this case I'll make it
+# 7075"; CAD material to change at the next CAD pass). The solves keep their 6061-T6 case dicts (material and
+# allowable are part of the cache key: changing them would re-solve the same stresses); every riser-body record is
+# re-quoted at Sy 503 MPa by requote_riser_bodies (stage 'mat7075'). Stiffness effect of E 68.9 -> 71.7 GPa on the
+# riser bodies alone: stresses move 0 to +4.1 % (bound), inside the 5 % two-density band; see the FE-RISER-MAT handoff.
+ALLOW_7075 = 503.0
+RISER_BODY_MATERIAL = ("7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change "
+                       "at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the "
+                       "riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)")
+RISER_BODIES = ("RiserLeft#1", "RiserRight#1")
+
+
+def is_riser_body(part: str) -> bool:
+    """Records quoted on a riser body (RiserLeft#1, its submodels and rear-corner check, RiserRight#1)."""
+    return any(part == b or part.startswith(b + " ") for b in RISER_BODIES)
+
+
+def requote_riser_bodies(res: dict) -> int:
+    """Re-quote every riser-body record of results.json at the 7075-T6 allowable: u = peak_vm / 503, the 6061-T6
+    value kept as u_6061 (history). No solve; idempotent. Returns the number of records changed."""
+    n = 0
+    for c in res["cases"].values():
+        if not is_riser_body(c["part"]):
+            continue
+        if "u_6061" not in c:
+            c["u_6061"] = c["u"]
+        u = c["peak_vm"] / ALLOW_7075
+        if c.get("u") != u or c.get("allowable_MPa") != ALLOW_7075:
+            n += 1
+        c.update(u=u, allowable_MPa=ALLOW_7075, material=RISER_BODY_MATERIAL)
+    return n
 
 # retainer layouts (z of the faces read from the twin GLB: seat face, flange top, boss end, straight post band)
 RET = {
@@ -656,10 +687,13 @@ def main() -> None:
         sts = tuple(parts[2].split(",")) if len(parts) > 2 else RISER_RUNS
         run_s3(sts, what)
         res = json.loads(OUT.read_text(encoding="utf-8"))
+    if a.stage == "mat7075":  # FE-RISER-MAT: python docs/fe/riser/run_fe_riser.py --stage mat7075 (no solve)
+        print(f"re-quoted {requote_riser_bodies(res)} riser-body records at {ALLOW_7075:.0f} MPa")
     if a.stage == "ret":
         res["cases"].update(run_ret())
     if a.stage == "hold":
         res["cases"].update(run_hold())
+    requote_riser_bodies(res)  # FE-RISER-MAT: riser bodies quoted at 7075-T6 whatever stage recorded them
     OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT}")
 
@@ -677,9 +711,9 @@ GLOBAL_DRY_KEY = "606b230d42945f75"
 # load, both resultants), its proper solve waits for Winder (a later task)
 HELD_BACK_KEYS = {GLOBAL_DRY_KEY: "global dry-fire assembly, not converged (+18.7 %), proper solve on Winder later "
                                   "(Gabriel 12-09)"}
-# the one recorded spot above yield (decision 17): the dry-fire slot-end submodel, u 1.249, converged -0.3 %
-FAILING_SPOT_KEYS = {"39b2262dad764fcf": "RiserLeft#1 slot end, dry fire 344.7 MPa, margin 0.80 (Gabriel 12-09: "
-                                         "'Test change approved for failing riser')"}
+# FE-RISER-MAT: no failing spot any more. The dry-fire slot end (39b2262dad764fcf, 344.7 MPa) was u 1.249 on 6061-T6
+# (decision 17, exempted by Gabriel 12-09); on 7075-T6 it is u 0.685, margin 1.46, so the exemption is removed and
+# every quoted solve keeps u < 1 (tests/test_fe_riser.py)
 SUB_BOX = [[-298.0, 10.0, 10.0], [-266.0, 36.0, 40.0]]
 
 
