@@ -233,6 +233,48 @@
      "n_nodes": 12194
     }
    }
+  },
+  "armspacer_hand_peak_e40_body": {
+   "slot": "armspacer_hand_peak_e40_body",
+   "key": "b1ef0131fe187b3f",
+   "name": "armspacer_hand_peak_e40_body",
+   "where": "winder",
+   "peak_vm": 2.869289426711908,
+   "peak_at": [
+    -4.219951846429698,
+    -2.998923627667252,
+    -3.121055887626474
+   ],
+   "u": 0.010395976183738796,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 1.015371836119334,
+   "equilibrium_error_pct": 4.0048472935469805e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 3.3 MPa at (-4.11, 3.42, -2.49) mm (dist clamp 1.10 mm, contact n/a) EXCEEDS peak_in 2.9 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-09T05:29:56",
+   "post": {
+    "mid_span": {
+     "vm_MPa": 3.29,
+     "at_B": [
+      -4.108,
+      3.424,
+      -2.489
+     ],
+     "n_nodes": 15075
+    },
+    "holes": {
+     "vm_MPa": 1.58,
+     "at_B": [
+      -7.163,
+      -3.185,
+      -6.637
+     ],
+     "n_nodes": 1869
+    }
+   }
   }
  }
 }

@@ -172,8 +172,8 @@ def midplate2_case(kind: str, lp: dict, hf: dict, step: bool = False) -> dict:
     if step:  # the CAD's round bores (the twin's are 13-gons): the reference numbers
         tight = [dict(ld) for ld in loads]
         case = dict(case, name=name + "_step", geometry={"step": "docs/fe/inputs/SliderBody_MidPlate2_frameB.step"},
-                    h=2.5, curvature=8)
-        case["refine"] = [dict(r, h=max(r["h"], 0.35)) if r["h"] < 0.5 else dict(r, h=0.6) for r in refine]
+                    h=3.0, h_peak=0.1)
+        case["refine"] = [dict(r, r=3.0, h=0.4) if r["h"] < 0.5 else dict(r, r=3.0, h=0.9) for r in refine]
         case["fix"] = [fe.fix([_bore(b, 2.0, 0.06) for b in BOLTS])]
         for ld in tight:
             for k in ("on",):

@@ -1,0 +1,160 @@
+{
+ "format": "px2.fe_field",
+ "version": "1.1",
+ "part": "SliderBody_MidPlate2#2",
+ "mesh_set": "px2_2026-12-04",
+ "glb_sha256": "f4db1dad81736411557289160d3d6f0d3ffe4f71066c295371c5a9f08ee7929a",
+ "n_vertices": 1720,
+ "vertex_order": "GLB primitive order (trimesh process=False), frame B",
+ "vertices_sha256": "20a77882eca532c2a1a221717497e2e10acebd65ee7082433c059a0987f83694",
+ "load_case": "rear_stop_E40_cock",
+ "case_group": "latched",
+ "load_applied": "cocking, E40 rear stop: lever pivot reaction 627.8 N x 0.5 per side (bound, as FE-COCK put it on OutPlateV2) on the 3x33 lever pivot bore; held at the four M4 handle-stack bolts",
+ "allowable_MPa": 276.0,
+ "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)",
+ "units": {
+  "vm": "MPa",
+  "u": "vm / allowable"
+ },
+ "files": {
+  "vm": "rear_stop_E40_cock.vm.f16",
+  "u": "rear_stop_E40_cock.u.f16"
+ },
+ "dtype": "float16 little-endian, one per vertex",
+ "scales_linearly": true,
+ "scaling_note": "lever pivot reaction |R|/C is 0.97 at the rear stop and 0.86 at the hand peak: scaling on C over-states earlier in the stroke (conservative)",
+ "scaling": {
+  "mode": "linear",
+  "channel": "midarm_N",
+  "ref_load_N": 644.2070953841372,
+  "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK loads)",
+  "ratio_check": null,
+  "valid_u_max": 1.0,
+  "note": "lever pivot reaction |R|/C is 0.97 at the rear stop and 0.86 at the hand peak: scaling on C over-states earlier in the stroke (conservative)"
+ },
+ "not_converged": [
+  {
+   "where": "MidPlate2 bore on the twin's 13-gon facets (midplate2_rear_stop_e40)",
+   "source_study": "midplate2_rear_stop_e40",
+   "at_B": [
+    -228.652,
+    -9.817,
+    5.15
+   ],
+   "radius_mm": 2.0,
+   "values_MPa": [
+    {
+     "vm": 61.73347585161716,
+     "at": [
+      -228.90336599343323,
+      10.030986068565262,
+      4.88879822088671
+     ],
+     "nodes": 162702
+    },
+    {
+     "vm": 65.61079251887377,
+     "at": [
+      -228.8793780083202,
+      9.770427895290378,
+      4.891548226393798
+     ],
+     "nodes": 164023
+    },
+    {
+     "vm": 69.8377751067608,
+     "at": [
+      -228.65227156922788,
+      9.816773628008512,
+      5.149590670491158
+     ],
+     "nodes": 173485
+    }
+   ],
+   "note": "masked on the twin field only: the faceted bore does not converge (+6.0 %); STEP reference midplate2_rear_stop_e40_step pending",
+   "vertices": [
+    295,
+    307,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    778,
+    1265,
+    1266,
+    1267,
+    1268,
+    1269,
+    1270,
+    1271,
+    1272,
+    1273,
+    1274
+   ]
+  }
+ ],
+ "governing_peak": {
+  "fe_vm_MPa": 61.37,
+  "fe_at_B": [
+   -230.584,
+   -7.688,
+   7.328
+  ],
+  "twin_vm_MPa": 61.37,
+  "twin_u": 0.2224,
+  "twin_at_B": [
+   -230.584,
+   -7.5,
+   7.328
+  ],
+  "sampling": "vertex",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+ },
+ "part_max": {
+  "vm_MPa": 61.37,
+  "at_B": [
+   -230.584,
+   -7.5,
+   7.328
+  ],
+  "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
+ },
+ "source_study": "FE-HANDLE (docs/fe/handle/fe_handle.py), midplate2_rear_stop_e40",
+ "fe_case": "midplate2_rear_stop_e40",
+ "fe_key": "19a233e7e8280008",
+ "solver": "CalculiX C3D10 via tools/fe",
+ "label": "simulated",
+ "check": {
+  "nearest_vertex_to_fe_peak_mm": 0.188,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0,
+  "element_size_at_peak_mm": 0.301,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
+  "n_matching_points": 155,
+  "n_surface_points": 1670,
+  "max_rel_diff_pct": 10.56,
+  "p95_rel_diff_pct": 0.0,
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.095,
+  "peak_projection_mode": "fe_node",
+  "peak_vertex_lifted_from_MPa": 55.51
+ },
+ "unmasked_part_max": {
+  "vm_MPa": 61.37,
+  "at_B": [
+   -230.584,
+   -7.5,
+   7.328
+  ],
+  "n_masked_vertices": 23
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "entries": [
+  {
+   "part": "ArmSpacer#1",
+   "fe_key": "b1ef0131fe187b3f",
+   "body": 0,
+   "load_case": "hand_peak_E40_cock",
+   "case_group": "latched",
+   "load": "hand force 105.4 N on the top face (fingers pulling the lever), both end faces clamped to the lever plates; carriage_statics p2_pick hand peak, E35 x 40/35",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)",
+   "source": "FE-HANDLE (docs/fe/handle/fe_handle.py), armspacer_hand_peak_e40_body",
+   "scaling": {
+    "mode": "linear",
+    "channel": "hand_N",
+    "ref_load_N": 105.41948365874404,
+    "ref_source": "carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK loads)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "the hand force is the only load on the spacer"
+   },
+   "not_converged": [
+    {
+     "where": "ArmSpacer clamped end-face edge (fixed support at y -4.5, a support singularity)",
+     "source_study": "armspacer_hand_peak_e40",
+     "at_B": [
+      -4.191,
+      -3.496,
+      -2.981
+     ],
+     "radius_mm": 1.5,
+     "values_MPa": [
+      {
+       "vm": 3.4623255395284542,
+       "at": [
+        -4.127886928221965,
+        3.481799663732795,
+        -2.6570069635159923
+       ],
+       "nodes": 12676
+      },
+      {
+       "vm": 3.3079472739072173,
+       "at": [
+        -4.098117122738369,
+        -3.4775232006066226,
+        -2.4076441517212612
+       ],
+       "nodes": 14463
+      },
+      {
+       "vm": 3.0552942590431185,
+       "at": [
+        -4.190879255113483,
+        -3.4961364367066774,
+        -2.981099455350142
+       ],
+       "nodes": 28425
+      }
+     ],
+     "note": "-8.3 % between densities; not a stress"
+    },
+    {
+     "where": "ArmSpacer clamped end-face edge, other end (y +4.5), same support singularity",
+     "source_study": "armspacer_hand_peak_e40",
+     "at_B": [
+      -4.191,
+      3.496,
+      -2.981
+     ],
+     "radius_mm": 1.5,
+     "values_MPa": [
+      {
+       "vm": 3.4623255395284542,
+       "at": [
+        -4.127886928221965,
+        3.481799663732795,
+        -2.6570069635159923
+       ],
+       "nodes": 12676
+      },
+      {
+       "vm": 3.3079472739072173,
+       "at": [
+        -4.098117122738369,
+        -3.4775232006066226,
+        -2.4076441517212612
+       ],
+       "nodes": 14463
+      },
+      {
+       "vm": 3.0552942590431185,
+       "at": [
+        -4.190879255113483,
+        -3.4961364367066774,
+        -2.981099455350142
+       ],
+       "nodes": 28425
+      }
+     ],
+     "note": "mirror of the y -4.5 region"
+    },
+    {
+     "where": "ArmSpacer top face, edge of the hand-load patch (uniform traction ends at the face edge: singular)",
+     "source_study": "armspacer_hand_peak_e40_mid",
+     "at_B": [
+      -6.814,
+      -0.02,
+      -1.841
+     ],
+     "radius_mm": 1.5,
+     "values_MPa": [
+      {
+       "vm": 2.926667122562756,
+       "at": [
+        -4.176789591836378,
+        -2.979111073447103,
+        -2.8750860248902677
+       ],
+       "nodes": 12738
+      },
+      {
+       "vm": 2.8912151650957214,
+       "at": [
+        -6.811547756195068,
+        5.551115123125783e-14,
+        -1.7450807094573975
+       ],
+       "nodes": 14661
+      },
+      {
+       "vm": 4.67445468832617,
+       "at": [
+        -6.813956461184485,
+        -0.019657159859439305,
+        -1.8406118737726134
+       ],
+       "nodes": 26315
+      }
+     ],
+     "note": "+38.1 % between densities; not a stress"
+    }
+   ],
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin vertices, as FE-COCK's plates (FE-TEX self-test budget)"
+  },
+  {
+   "part": "SliderBody_MidPlate2#1",
+   "mirror_parts": [
+    "SliderBody_MidPlate2#2"
+   ],
+   "fe_key": "73f635ec9622edba",
+   "body": 0,
+   "load_case": "latched_517_mu030",
+   "case_group": "latched",
+   "load": "latched at the nut, 517 N mu 0.30 (TRIG-FIX): nut pin 930 N, sear pin 974 N, trigger pivot 327 N, x 0.5 per side (bound: MidPlate2 alone takes its side; thickness share 1/3 = 0.667 x these values); held at the four M4 handle-stack bolts",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)",
+   "source": "FE-HANDLE (docs/fe/handle/fe_handle.py), midplate2_latched_517_mu030",
+   "scaling": {
+    "mode": "linear",
+    "channel": "nut_string_N",
+    "ref_load_N": 517.0,
+    "ref_source": "TRIG-FIX latch 517 N mu 0.30 (docs/fe/trig/loads.py CASES)",
+    "ratio_check": {
+     "other_channel": "N_ns_N",
+     "ref_ratio": 1.6872340425531913,
+     "tol": 0.15
+    },
+    "valid_u_max": 1.0,
+    "note": "pin forces scale with the string force while N_ns/F stays at the mu 0.30 latch"
+   },
+   "not_converged": [
+    {
+     "where": "MidPlate2 bore on the twin's 13-gon facets (midplate2_latched_517_mu030)",
+     "source_study": "midplate2_latched_517_mu030",
+     "at_B": [
+      -186.34,
+      8.84,
+      14.543
+     ],
+     "radius_mm": 2.0,
+     "values_MPa": [
+      {
+       "vm": 131.75523164514277,
+       "at": [
+        -186.6719979672307,
+        9.077292079278372,
+        14.667331292895891
+       ],
+       "nodes": 163075
+      },
+      {
+       "vm": 135.9505088169962,
+       "at": [
+        -186.64473067264692,
+        9.388799354874525,
+        14.65698999791255
+       ],
+       "nodes": 164293
+      },
+      {
+       "vm": 152.61762693676374,
+       "at": [
+        -186.3398279083482,
+        8.840191248931003,
+        14.543151360970143
+       ],
+       "nodes": 173066
+      }
+     ],
+     "note": "masked on the twin field only: the faceted bore does not converge (+10.9 %); STEP reference midplate2_latched_517_mu030_step pending"
+    }
+   ],
+   "peak_to_nearest_vertex": "fe_node",
+   "peak_note": "the FE peak sits inside the 3 mm plate just below a face (bore wall); its nearest twin vertex is an FE node within one element and reads lower: the FE peak is carried onto it (never lowers a value)",
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin vertices, as FE-COCK's plates (FE-COCK decision 12: FE-TEX self-test budget)"
+  },
+  {
+   "part": "SliderBody_MidPlate2#1",
+   "mirror_parts": [
+    "SliderBody_MidPlate2#2"
+   ],
+   "fe_key": "19a233e7e8280008",
+   "body": 0,
+   "load_case": "rear_stop_E40_cock",
+   "case_group": "latched",
+   "load": "cocking, E40 rear stop: lever pivot reaction 627.8 N x 0.5 per side (bound, as FE-COCK put it on OutPlateV2) on the 3x33 lever pivot bore; held at the four M4 handle-stack bolts",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)",
+   "source": "FE-HANDLE (docs/fe/handle/fe_handle.py), midplate2_rear_stop_e40",
+   "scaling": {
+    "mode": "linear",
+    "channel": "midarm_N",
+    "ref_load_N": 644.2070953841372,
+    "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK loads)",
+    "ratio_check": null,
+    "valid_u_max": 1.0,
+    "note": "lever pivot reaction |R|/C is 0.97 at the rear stop and 0.86 at the hand peak: scaling on C over-states earlier in the stroke (conservative)"
+   },
+   "not_converged": [
+    {
+     "where": "MidPlate2 bore on the twin's 13-gon facets (midplate2_rear_stop_e40)",
+     "source_study": "midplate2_rear_stop_e40",
+     "at_B": [
+      -228.652,
+      9.817,
+      5.15
+     ],
+     "radius_mm": 2.0,
+     "values_MPa": [
+      {
+       "vm": 61.73347585161716,
+       "at": [
+        -228.90336599343323,
+        10.030986068565262,
+        4.88879822088671
+       ],
+       "nodes": 162702
+      },
+      {
+       "vm": 65.61079251887377,
+       "at": [
+        -228.8793780083202,
+        9.770427895290378,
+        4.891548226393798
+       ],
+       "nodes": 164023
+      },
+      {
+       "vm": 69.8377751067608,
+       "at": [
+        -228.65227156922788,
+        9.816773628008512,
+        5.149590670491158
+       ],
+       "nodes": 173485
+      }
+     ],
+     "note": "masked on the twin field only: the faceted bore does not converge (+6.0 %); STEP reference midplate2_rear_stop_e40_step pending"
+    }
+   ],
+   "peak_to_nearest_vertex": "fe_node",
+   "peak_note": "the FE peak sits inside the 3 mm plate just below a face (bore wall); its nearest twin vertex is an FE node within one element and reads lower: the FE peak is carried onto it (never lowers a value)",
+   "display_mesh": false,
+   "display_mesh_note": "drawn on the twin vertices, as FE-COCK's plates (FE-COCK decision 12: FE-TEX self-test budget)"
+  }
+ ]
+}

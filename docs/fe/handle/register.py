@@ -19,7 +19,16 @@ HERE = Path(__file__).resolve().parent
 RES = json.loads((HERE / "fe_handle_results.json").read_text(encoding="utf-8"))
 MAN = REPO / "data" / "fe_fields" / "manifest.d" / "FE-HANDLE.json"
 ALLOW = 276.0
+NL = chr(10)
 ALLOW_NAME = "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)"
+
+
+MP2_VIEW = dict(
+    peak_to_nearest_vertex="fe_node",
+    peak_note=("the FE peak sits inside the 3 mm plate just below a face (bore wall); its nearest twin vertex is an FE "
+               "node within one element and reads lower: the FE peak is carried onto it (never lowers a value)"),
+    display_mesh=False,
+    display_mesh_note="drawn on the twin vertices, as FE-COCK's plates (FE-COCK decision 12: FE-TEX self-test budget)")
 
 
 def entries() -> list[dict]:
@@ -42,7 +51,8 @@ def entries() -> list[dict]:
                           ref_source="carriage_statics p2_pick hand peak, E35 x 40/35 (FE-COCK loads)",
                           ratio_check=None, valid_u_max=1.0,
                           note="the hand force is the only load on the spacer"),
-             not_converged=nc.get("armspacer_hand_peak_e40_body", [])),
+             not_converged=nc.get("armspacer_hand_peak_e40_body", []), display_mesh=False,
+             display_mesh_note="drawn on the twin vertices, as FE-COCK's plates (FE-TEX self-test budget)"),
         dict(part="SliderBody_MidPlate2#1", mirror_parts=["SliderBody_MidPlate2#2"], fe_key=lat["key"], body=0,
              load_case="latched_517_mu030", case_group="latched",
              load=(f"latched at the nut, 517 N mu 0.30 (TRIG-FIX): nut pin {lp['nut_pin_N']:.0f} N, sear pin "
@@ -56,7 +66,7 @@ def entries() -> list[dict]:
                           ratio_check=dict(other_channel="N_ns_N", ref_ratio=lp["N_ns_N"] / lp["F_N"], tol=0.15),
                           valid_u_max=1.0,
                           note="pin forces scale with the string force while N_ns/F stays at the mu 0.30 latch"),
-             not_converged=nc.get("midplate2_latched_517_mu030", [])),
+             not_converged=nc.get("midplate2_latched_517_mu030", []), **MP2_VIEW),
         dict(part="SliderBody_MidPlate2#1", mirror_parts=["SliderBody_MidPlate2#2"], fe_key=cok["key"], body=0,
              load_case="rear_stop_E40_cock", case_group="latched",
              load=(f"cocking, E40 rear stop: lever pivot reaction {rs['R_piv_N']:.1f} N x 0.5 per side (bound, as "
@@ -68,7 +78,7 @@ def entries() -> list[dict]:
                           ratio_check=None, valid_u_max=1.0,
                           note=("lever pivot reaction |R|/C is 0.97 at the rear stop and 0.86 at the hand peak: "
                                 "scaling on C over-states earlier in the stroke (conservative)")),
-             not_converged=nc.get("midplate2_rear_stop_e40", [])),
+             not_converged=nc.get("midplate2_rear_stop_e40", []), **MP2_VIEW),
     ]
 
 
@@ -104,24 +114,34 @@ def finalize() -> None:
     for field, ref in (("armspacer_hand_peak_e40_body", "armspacer_hand_peak_e40_body"),
                        ("midplate2_latched_517_mu030", "midplate2_latched_517_mu030_step"),
                        ("midplate2_rear_stop_e40", "midplate2_rear_stop_e40_step")):
-        f, r = S[field], S[ref]
+        f, r = S[field], S.get(ref)
+        if r is None:   # STEP reference not solved yet (see the handoff's Next steps)
+            quoted[field] = None
+            if field.startswith("midplate2") and not f["converged"]:
+                nc[field] = [_nc(f"MidPlate2 bore on the twin's 13-gon facets ({field})", f, 2.0,
+                                 f"masked on the twin field only: the faceted bore does not converge "
+                                 f"({f['change_pct']:+.1f} %); STEP reference {ref} pending")]
+            continue
         quoted[field] = dict(study=ref, key=r["key"], vm_MPa=r["peak_vm_MPa"], at_B=r["peak_at_B"], u=r["u"],
                              converged=r["converged"], change_pct=r["change_pct"], allowable_name=ALLOW_NAME)
         if field.startswith("midplate2") and not f["converged"]:
-            nc[field] = [_nc(f"MidPlate2 bore on the twin's 13-gon facets ({field})", f, 1.0,
+            nc[field] = [_nc(f"MidPlate2 bore on the twin's 13-gon facets ({field})", f, 2.0,
                              f"masked on the twin field only: the faceted bore does not converge ({f['change_pct']:+.1f} %); "
                              f"the STEP solve {ref} ({r['key']}, round bores) gives {r['peak_vm_MPa']:.1f} MPa "
                              f"({r['change_pct']:+.2f} %, at {r['peak_at_B']})")]
     RES["not_converged"] = nc
     RES["quoted"] = quoted
-    (HERE / "fe_handle_results.json").write_text(json.dumps(RES, indent=1) + "
-", encoding="utf-8", newline="
-")
+    (HERE / "fe_handle_results.json").write_text(json.dumps(RES, indent=1) + NL, encoding="utf-8", newline=NL)
 
 
 def main() -> dict:
     finalize()
     MAN.write_text(json.dumps({"entries": entries()}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    if "--force" in sys.argv:   # re-map only FE-HANDLE's entries (a scratch manifest holding just them)
+        tmp = REPO / "scratch" / "fe_handle_manifest" / "manifest.json"
+        tmp.parent.mkdir(parents=True, exist_ok=True)
+        tmp.write_text(MAN.read_text(encoding="utf-8"), encoding="utf-8", newline=NL)
+        twin.export_all(manifest_path=tmp, force=True, quiet=False)
     r = twin.export_all(quiet=False)
     print("exported", len(r["exported"]), "skipped", len(r.get("skipped", [])))
     return r
