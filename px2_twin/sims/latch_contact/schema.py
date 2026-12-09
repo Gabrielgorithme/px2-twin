@@ -56,6 +56,15 @@ class LatchFrame(BaseModel):
     corner_true_ns_at: str | None = None
     corner_true_st_mm: float | None = None
     corner_true_st_at: str | None = None
+    # STR-HAND: the hand-over model (px2_twin.core.string_handover) at this frame's carriage pose: which supports touch
+    # the string, its tension and the force each carries (x, N), the string's torque on the nut (+ = opening, N.mm).
+    # `holder` above stays this sim's own 2D contact flag (the first touch of its string point).
+    handover_phase: str | None = None
+    contact_set: list[str] | None = None
+    string_Tp_N: float | None = None
+    F_carriage_string_N: float | None = None
+    F_nut_string_N: float | None = None
+    nut_string_torque_Nmm: float | None = None
 
 
 class LatchContactOutput(BaseModel):
@@ -144,3 +153,4 @@ class LatchContactOutput(BaseModel):
     trigger_curve: list[TriggerPullSample] = Field(default_factory=list)
     events: list[LatchEvent]
     frames: list[LatchFrame]
+    handover: dict | None = None  # STR-HAND: the hand-over table (px2_twin.core.string_handover.HandoverModel.table)

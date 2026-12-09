@@ -94,6 +94,37 @@ def _resolve_moving_file(part_dir: Path, base_dir: Path, filename: str) -> tuple
     return base_dir / filename, filename
 
 
+def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dict[str, str]]:
+    """VIEW-BLACK: ``(part, load_case) -> {"level", "note"}`` for every registered study whose manifest entry carries
+    ``"accuracy"`` (DESIGN_LOCK: a field Gabriel lets in despite a failed accuracy check), read from ``manifest.json``
+    and ``manifest.d/*.json`` (tools/fe/twin.py ``manifest_entries`` format), mirror parts included. Tolerant: an
+    unreadable file is skipped (the exporter is the one that refuses bad registries)."""
+    base = Path(base_dir or FE_FIELDS_DIR)
+    files = [base / "manifest.json"]
+    d = base / "manifest.d"
+    if d.is_dir():
+        files += sorted(d.glob("*.json"))
+    out: dict[tuple[str, str], dict[str, str]] = {}
+    for f in files:
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        for e in data.get("entries", [data] if "part" in data else []):
+            acc = e.get("accuracy") if isinstance(e, dict) else None
+            if not isinstance(acc, dict) or not acc.get("level"):
+                continue
+            tag = {"level": str(acc["level"]), "note": str(acc.get("note", ""))}
+            for part in [e.get("part"), *(e.get("mirror_parts") or [])]:
+                if isinstance(part, dict):  # dict form {part, mirror_y, mirror_z} (tools/fe/twin.py, LimbClamp entry)
+                    part = part.get("part")
+                if isinstance(part, str) and part and e.get("load_case"):
+                    out[(part, e["load_case"])] = tag
+    return out
+
+
 def discover_fe_fields(
     mesh_set: str | None = None,
     build: str | None = None,
@@ -105,6 +136,7 @@ def discover_fe_fields(
     active_sha = ms_info["glb_sha256"]
     fields: list[dict[str, Any]] = []
     by_part: dict[str, list[dict[str, Any]]] = {}
+    accuracy = registry_accuracy(base)
 
     if base.is_dir():
         for part_dir in sorted(base.iterdir()):
@@ -156,6 +188,9 @@ def discover_fe_fields(
                         "u": _url_with_k(part_dir, u_file),
                     },
                 }
+                acc = meta.get("accuracy") or accuracy.get((meta["part"], meta.get("load_case", stem)))
+                if acc:  # VIEW-BLACK: only a field that carries it gets the key (others unchanged)
+                    summary["accuracy"] = acc
                 dm_rel = meta.get("display_mesh")
                 dmesh_u_file = files.get("dmesh_u")
                 if dm_rel and dmesh_u_file and (part_dir / dm_rel).is_file() and (part_dir / dmesh_u_file).is_file():

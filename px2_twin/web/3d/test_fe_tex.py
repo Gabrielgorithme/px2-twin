@@ -277,7 +277,9 @@ def test_fe_tex_browser_selftest(twin_server):
         c.call("Runtime.enable")
         c.keep_visible()
         c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&fecheck=1")
-        c.wait("document.getElementById('va-fe-check') && document.getElementById('va-fe-check').textContent.length > 0", 300)
+        # 600 s (Gabriel 12-09, coordinator's call): the check itself takes ~250 s on an idle PC and 303-321 s with
+        # three workers running (FE-COCK handoff, decision 12); the wait is harness time only, every assertion is unchanged.
+        c.wait("document.getElementById('va-fe-check') && document.getElementById('va-fe-check').textContent.length > 0", 600)
         res = json.loads(c.js("document.getElementById('va-fe-check').textContent"))
     finally:
         try:

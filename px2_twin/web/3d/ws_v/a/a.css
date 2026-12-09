@@ -340,3 +340,25 @@ body.va .fe-meta > div, body.va .fe-panel > div { margin: 2px 0; }
 body.va .fe-nc-box { margin-top: 4px; padding: 4px 6px; border: 1px solid var(--hair); border-radius: 3px; }
 body.va .fe-nc-box ul { margin: 3px 0 0 16px; padding: 0; }
 body.va.va-dark .va-contour .fe-ctrl select { background: #1f2329; color: var(--ink); border-color: var(--line); }
+
+/* ---------------------------------------------------------------- VIEW-BLACK: Black theme (Gabriel 12-08, OLED)
+   Dark with every surface at true black: page, panels, menus, drawers, sub-windows, figure paper (ws/theme.js
+   PAPER_BLACK), the 3D viewport (va_look.js). Ink, accents, outlines and signal colours stay the dark theme's;
+   their contrast on black is measured (theme_check.js, test_va_black.py). Body carries both va-dark and va-black. */
+html.va-black { background: #000; }
+body.ws.va.va-dark.va-black {
+  --pan: rgba(0,0,0,.86); --pan2: #000; --bg: #000; --panel: #000; --panel2: #000; --title: #000;
+  background: #000;
+}
+body.va.va-black .va-build select, body.va.va-black select, body.va.va-black input[type="search"],
+body.va.va-black .tl-controls button, body.va.va-black #shot-bar .sb-group, body.va.va-black .tl-controls select,
+body.va.va-black #tl-chips button, body.va.va-black .refs button, body.va.va-black .badge, body.va.va-black .badge.aud,
+body.va.va-black #cutaway button, body.va.va-black .va-p > .wb, body.va.va-black .va-contour .fe-ctrl select { background: #000; }
+body.va.va-black .band { background: #000; }
+body.va.va-black .floating, body.va.va-black #force-tip, body.va.va-black #cutaway, body.va.va-black .ws-raw[open],
+body.va.va-black .tl-track:hover .ev-mark span, body.va.va-black .ev-mark span, body.va.va-black .ov-label,
+body.va.va-black #load-card, body.va.va-black .ws-caption .c1, body.va.va-black .ws-caption .c2 { background: #000; }
+body.va.va-black .va-swap { background: #000 !important; }
+body.va.va-black #va-leaders circle { fill: #000; }
+body.va.va-black .ebar .seg { border-right-color: #000; }
+body.va.va-black .va-modal tr:nth-child(even) td { background: transparent; }

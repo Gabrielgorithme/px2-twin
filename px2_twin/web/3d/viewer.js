@@ -12,6 +12,7 @@ import { LookManager, ENGINEERING, realAppearance } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
 import { EffortView, effortColour, effortBands, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio } from "./effort.js";
 import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
+import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
@@ -656,6 +657,7 @@ function select(node) {
           : `realistic: ${r.cad} · ${r.source}`}</td></tr>
         <tr><th>Faces</th><td>${p.faces}</td></tr>
       </table><div id="effort-panel">${effortPanel()}</div>`;
+    syncMark(info.querySelector(".pi-name"), S.feStressOn ? partAccuracy(S.feStress, S.selected) : null); // VIEW-BLACK
     const i = S.cur?.frame ? S.cur.frameIndex : 0;
     lastPanelSig = panelSig(i);
     panelDirty = false;
@@ -750,6 +752,7 @@ function panelSig(i) {
 function renderEffortPanel() {
   const el = $("effort-panel");
   if (!el) return;
+  syncMark(document.querySelector("#part-info .pi-name"), S.feStressOn && S.selected ? partAccuracy(S.feStress, S.selected) : null); // VIEW-BLACK
   if (S._legacyAppearance) {
     el.innerHTML = effortPanel();
     return;
@@ -796,6 +799,7 @@ function markEffortTree(nodes = null) {
     return;
   }
   treeDirty = false;
+  syncAccTree(nodes === null);
   const st = S.effort.state;
   if (S._legacyAppearance || nodes === null) {
     for (const [node, li] of treeLis) syncTreeLi(li, node, st);
@@ -805,6 +809,28 @@ function markEffortTree(nodes = null) {
     const li = treeLis.get(node);
     if (li) syncTreeLi(li, node, st);
   }
+}
+
+// VIEW-BLACK: "≈" after the name of each part whose shown FE field is marked approximate (fe_accuracy.js). Only the
+// parts that carry or carried a mark are touched, and only when that set changes.
+let accTreeSig = "";
+const accTreeNodes = new Set();
+function syncAccTree(force = false) {
+  const fe = S.feStressOn ? S.feStress : null;
+  const now = new Map();
+  for (const node of Object.keys(fe?.state || {})) {
+    const acc = partAccuracy(fe, node);
+    if (acc) now.set(node, acc);
+  }
+  const sig = [...now].map(([n, a]) => `${n}:${a.level}:${a.note}`).join("|");
+  if (!force && sig === accTreeSig) return;
+  accTreeSig = sig;
+  for (const node of new Set([...accTreeNodes, ...now.keys()])) {
+    const li = treeLis.get(node);
+    if (li) syncMark(li.querySelector(".pname"), now.get(node) || null);
+  }
+  accTreeNodes.clear();
+  for (const n of now.keys()) accTreeNodes.add(n);
 }
 
 function legendSig(i) {
@@ -861,6 +887,7 @@ function renderEffortLegend() {
     effHtml = S.effort.legendHtml(i);
   }
   el.innerHTML = feHtml + effHtml;
+  if (feHtml) decorateLegend(el, S.feStress, S.feStress.activeEntry(i, S.payload)); // VIEW-BLACK
 }
 
 function setEffortMode(mode) {
