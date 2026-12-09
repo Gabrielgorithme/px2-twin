@@ -34,14 +34,14 @@
  },
  "not_converged": [
   {
-   "where": "MidPlate2 bore on the twin's 13-gon facets (midplate2_rear_stop_e40)",
+   "where": "MidPlate2 lever-pivot bore wall, the twin's 13-gon facets (midplate2_rear_stop_e40): whole bore masked",
    "source_study": "midplate2_rear_stop_e40",
    "at_B": [
-    -228.652,
-    9.817,
-    5.15
+    -229.888,
+    9.0,
+    6.0
    ],
-   "radius_mm": 2.0,
+   "radius_mm": 2.3,
    "values_MPa": [
     {
      "vm": 61.73347585161716,
@@ -71,10 +71,74 @@
      "nodes": 173485
     }
    ],
-   "note": "masked on the twin field only: the faceted bore does not converge (+6.0 %); STEP reference midplate2_rear_stop_e40_step pending",
+   "note": "masked on the twin field only: the faceted bore does not converge (+6.0 %, peak at [-228.652, 9.817, 5.15]); the STEP solve midplate2_rear_stop_e40_step (973903588cbb2175, round bores) gives 61.9 MPa (+0.34 %, at [-228.86, 9.307, 4.908])",
    "vertices": [
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
     293,
     294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    763,
+    764,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    772,
+    773,
+    774,
+    775,
+    776,
+    777,
+    778,
+    1160,
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167,
+    1168,
+    1169,
+    1170,
+    1171,
     1172,
     1173,
     1174,
@@ -86,6 +150,9 @@
     1180,
     1181,
     1182,
+    1183,
+    1184,
+    1185,
     1250,
     1251,
     1252,
@@ -95,33 +162,51 @@
     1256,
     1257,
     1258,
-    1259
+    1259,
+    1260,
+    1261,
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268,
+    1269,
+    1270,
+    1271,
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277
    ]
   }
  ],
  "governing_peak": {
-  "fe_vm_MPa": 61.37,
+  "fe_vm_MPa": 45.74,
   "fe_at_B": [
-   -230.584,
-   7.688,
-   7.328
+   -248.939,
+   8.771,
+   13.389
   ],
-  "twin_vm_MPa": 61.37,
-  "twin_u": 0.2224,
+  "twin_vm_MPa": 42.6,
+  "twin_u": 0.1543,
   "twin_at_B": [
-   -230.584,
+   -248.905,
    7.5,
-   7.328
+   13.347
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 61.37,
+  "vm_MPa": 59.9,
   "at_B": [
-   -230.584,
-   7.5,
-   7.328
+   -228.652,
+   10.5,
+   5.148
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -131,30 +216,29 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.188,
+  "nearest_vertex_to_fe_peak_mm": 1.272,
   "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.0,
-  "element_size_at_peak_mm": 0.301,
+  "peak_surface_dist_mm": 0.0184,
+  "element_size_at_peak_mm": 1.286,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": 0.0,
-  "peak_value_within_5pct": true,
-  "peak_projected_to_vertex": true,
-  "n_matching_points": 155,
+  "peak_value_diff_pct": -6.86,
+  "peak_value_within_5pct": false,
+  "peak_projected_to_vertex": false,
+  "n_matching_points": 160,
   "n_surface_points": 1670,
-  "max_rel_diff_pct": 10.56,
+  "max_rel_diff_pct": 0.0,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.095,
-  "peak_projection_mode": "fe_node",
-  "peak_vertex_lifted_from_MPa": 55.51
+  "peak_projection_mode": "fe_node"
  },
  "unmasked_part_max": {
-  "vm_MPa": 61.37,
+  "vm_MPa": 59.38,
   "at_B": [
-   -230.584,
-   7.5,
-   7.328
+   -271.301,
+   10.5,
+   2.904
   ],
-  "n_masked_vertices": 23
+  "n_masked_vertices": 108
  }
 }

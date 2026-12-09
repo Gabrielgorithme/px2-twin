@@ -275,6 +275,158 @@
      "n_nodes": 1869
     }
    }
+  },
+  "midplate2_latched_517_mu030_step": {
+   "slot": "midplate2_latched_517_mu030_step",
+   "key": "9103446f747316f5",
+   "name": "midplate2_latched_517_mu030_step",
+   "where": "winder",
+   "peak_vm": 130.87849465953144,
+   "peak_at": [
+    -186.52830813206262,
+    9.603215132306127,
+    14.600573947174807
+   ],
+   "u": 0.4741974444185922,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": -0.24522607049395131,
+   "equilibrium_error_pct": 9.164142452307447e-09,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T05:53:08",
+   "post": {
+    "nut_pin_bore": {
+     "vm_MPa": 130.88,
+     "at_B": [
+      -186.528,
+      9.603,
+      14.601
+     ],
+     "n_nodes": 13869
+    },
+    "sear_pin_bore": {
+     "vm_MPa": 92.09,
+     "at_B": [
+      -195.046,
+      7.5,
+      11.039
+     ],
+     "n_nodes": 4717
+    },
+    "trig_pin_bore": {
+     "vm_MPa": 36.79,
+     "at_B": [
+      -214.544,
+      9.993,
+      6.666
+     ],
+     "n_nodes": 4759
+    },
+    "lever_pivot_bore": {
+     "vm_MPa": 29.42,
+     "at_B": [
+      -228.642,
+      10.331,
+      6.834
+     ],
+     "n_nodes": 4741
+    },
+    "web_x_-235_-268": {
+     "vm_MPa": 79.11,
+     "at_B": [
+      -248.05,
+      9.664,
+      13.063
+     ],
+     "n_nodes": 2666
+    },
+    "rear_bolts_held": {
+     "vm_MPa": 22.9,
+     "at_B": [
+      -278.43,
+      7.5,
+      14.802
+     ],
+     "n_nodes": 2776
+    }
+   }
+  },
+  "midplate2_rear_stop_e40_step": {
+   "slot": "midplate2_rear_stop_e40_step",
+   "key": "973903588cbb2175",
+   "name": "midplate2_rear_stop_e40_step",
+   "where": "winder",
+   "peak_vm": 61.91479820211633,
+   "peak_at": [
+    -228.8595936351314,
+    9.307062984540844,
+    4.9083227168404395
+   ],
+   "u": 0.2243289789931751,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 0.33764587844280497,
+   "equilibrium_error_pct": 1.4332236636727968e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T05:56:25",
+   "post": {
+    "nut_pin_bore": {
+     "vm_MPa": 0.0,
+     "at_B": [
+      -184.502,
+      9.862,
+      16.2
+     ],
+     "n_nodes": 4740
+    },
+    "sear_pin_bore": {
+     "vm_MPa": 0.05,
+     "at_B": [
+      -196.932,
+      8.347,
+      9.502
+     ],
+     "n_nodes": 4743
+    },
+    "trig_pin_bore": {
+     "vm_MPa": 2.92,
+     "at_B": [
+      -216.918,
+      9.825,
+      7.091
+     ],
+     "n_nodes": 4777
+    },
+    "lever_pivot_bore": {
+     "vm_MPa": 61.91,
+     "at_B": [
+      -228.86,
+      9.307,
+      4.908
+     ],
+     "n_nodes": 14657
+    },
+    "web_x_-235_-268": {
+     "vm_MPa": 42.71,
+     "at_B": [
+      -249.138,
+      7.5,
+      13.469
+     ],
+     "n_nodes": 2613
+    },
+    "rear_bolts_held": {
+     "vm_MPa": 52.01,
+     "at_B": [
+      -271.761,
+      7.5,
+      2.599
+     ],
+     "n_nodes": 2784
+    }
+   }
   }
  }
 }

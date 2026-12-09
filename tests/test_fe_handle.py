@@ -26,6 +26,7 @@ SORTED_PARTS = ("HandleLeft", "HandleMiddle", "HandleRight", "HandleSwivel", "To
 SOLVES = ("armspacer_hand_peak_e40", "armspacer_hand_peak_e40_mid", "armspacer_hand_peak_e40_body",
           "midplate2_latched_517_mu030_step", "midplate2_rear_stop_e40_step", "midplate2_latched_517_mu030",
           "midplate2_rear_stop_e40")
+REGISTERED = ("armspacer_hand_peak_e40_body", "midplate2_latched_517_mu030")
 FIELD_SOLVES = ("armspacer_hand_peak_e40_body", "midplate2_latched_517_mu030", "midplate2_rear_stop_e40")
 
 
@@ -84,7 +85,8 @@ def test_manifest_entries_and_fields():
     ms = twin.mesh_set_info()
     sha = hashlib.sha256(Path(ms["glb"]).read_bytes()).hexdigest()
     ents = _entries()
-    assert {e["fe_key"] for e in ents} == {RES["solves"][s]["key"] for s in FIELD_SOLVES}
+    # the governing case of each solved part has a field (MidPlate2: latched, u 0.47; its cocking case is quoted only)
+    assert {e["fe_key"] for e in ents} == {RES["solves"][s]["key"] for s in REGISTERED}
     assert {e["part"] for e in ents} == {"ArmSpacer#1", "SliderBody_MidPlate2#1"}
     top = json.loads((FIELDS / "manifest.json").read_text(encoding="utf-8"))["entries"]
     assert not {e["fe_key"] for e in top} & {e["fe_key"] for e in ents}

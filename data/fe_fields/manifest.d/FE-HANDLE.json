@@ -172,14 +172,14 @@
    },
    "not_converged": [
     {
-     "where": "MidPlate2 bore on the twin's 13-gon facets (midplate2_latched_517_mu030)",
+     "where": "MidPlate2 nut-pin bore wall, the twin's 13-gon facets (midplate2_latched_517_mu030): whole bore masked",
      "source_study": "midplate2_latched_517_mu030",
      "at_B": [
-      -186.34,
-      8.84,
-      14.543
+      -185.988,
+      9.0,
+      16.0
      ],
-     "radius_mm": 2.0,
+     "radius_mm": 2.3,
      "values_MPa": [
       {
        "vm": 131.75523164514277,
@@ -209,76 +209,7 @@
        "nodes": 173066
       }
      ],
-     "note": "masked on the twin field only: the faceted bore does not converge (+10.9 %); STEP reference midplate2_latched_517_mu030_step pending"
-    }
-   ],
-   "peak_to_nearest_vertex": "fe_node",
-   "peak_note": "the FE peak sits inside the 3 mm plate just below a face (bore wall); its nearest twin vertex is an FE node within one element and reads lower: the FE peak is carried onto it (never lowers a value)",
-   "display_mesh": false,
-   "display_mesh_note": "drawn on the twin vertices, as FE-COCK's plates (FE-COCK decision 12: FE-TEX self-test budget)"
-  },
-  {
-   "part": "SliderBody_MidPlate2#1",
-   "mirror_parts": [
-    "SliderBody_MidPlate2#2"
-   ],
-   "fe_key": "19a233e7e8280008",
-   "body": 0,
-   "load_case": "rear_stop_E40_cock",
-   "case_group": "latched",
-   "load": "cocking, E40 rear stop: lever pivot reaction 627.8 N x 0.5 per side (bound, as FE-COCK put it on OutPlateV2) on the 3x33 lever pivot bore; held at the four M4 handle-stack bolts",
-   "allowable_MPa": 276.0,
-   "allowable_name": "6061-T6 Sy 276 MPa (BOM data/cad_exports/2026-12-07_p2, CAD assignment)",
-   "source": "FE-HANDLE (docs/fe/handle/fe_handle.py), midplate2_rear_stop_e40",
-   "scaling": {
-    "mode": "linear",
-    "channel": "midarm_N",
-    "ref_load_N": 644.2070953841372,
-    "ref_source": "carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK loads)",
-    "ratio_check": null,
-    "valid_u_max": 1.0,
-    "note": "lever pivot reaction |R|/C is 0.97 at the rear stop and 0.86 at the hand peak: scaling on C over-states earlier in the stroke (conservative)"
-   },
-   "not_converged": [
-    {
-     "where": "MidPlate2 bore on the twin's 13-gon facets (midplate2_rear_stop_e40)",
-     "source_study": "midplate2_rear_stop_e40",
-     "at_B": [
-      -228.652,
-      9.817,
-      5.15
-     ],
-     "radius_mm": 2.0,
-     "values_MPa": [
-      {
-       "vm": 61.73347585161716,
-       "at": [
-        -228.90336599343323,
-        10.030986068565262,
-        4.88879822088671
-       ],
-       "nodes": 162702
-      },
-      {
-       "vm": 65.61079251887377,
-       "at": [
-        -228.8793780083202,
-        9.770427895290378,
-        4.891548226393798
-       ],
-       "nodes": 164023
-      },
-      {
-       "vm": 69.8377751067608,
-       "at": [
-        -228.65227156922788,
-        9.816773628008512,
-        5.149590670491158
-       ],
-       "nodes": 173485
-      }
-     ],
-     "note": "masked on the twin field only: the faceted bore does not converge (+6.0 %); STEP reference midplate2_rear_stop_e40_step pending"
+     "note": "masked on the twin field only: the faceted bore does not converge (+10.9 %, peak at [-186.34, 8.84, 14.543]); the STEP solve midplate2_latched_517_mu030_step (9103446f747316f5, round bores) gives 130.9 MPa (-0.25 %, at [-186.528, 9.603, 14.601])"
     }
    ],
    "peak_to_nearest_vertex": "fe_node",

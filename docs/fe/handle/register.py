@@ -67,18 +67,6 @@ def entries() -> list[dict]:
                           valid_u_max=1.0,
                           note="pin forces scale with the string force while N_ns/F stays at the mu 0.30 latch"),
              not_converged=nc.get("midplate2_latched_517_mu030", []), **MP2_VIEW),
-        dict(part="SliderBody_MidPlate2#1", mirror_parts=["SliderBody_MidPlate2#2"], fe_key=cok["key"], body=0,
-             load_case="rear_stop_E40_cock", case_group="latched",
-             load=(f"cocking, E40 rear stop: lever pivot reaction {rs['R_piv_N']:.1f} N x 0.5 per side (bound, as "
-                   "FE-COCK put it on OutPlateV2) on the 3x33 lever pivot bore; held at the four M4 handle-stack bolts"),
-             allowable_MPa=ALLOW, allowable_name=ALLOW_NAME,
-             source="FE-HANDLE (docs/fe/handle/fe_handle.py), midplate2_rear_stop_e40",
-             scaling=dict(mode="linear", channel="midarm_N", ref_load_N=644.2070953841372,
-                          ref_source="carriage_statics p2_pick rear stop, E35 x 40/35 (FE-COCK loads)",
-                          ratio_check=None, valid_u_max=1.0,
-                          note=("lever pivot reaction |R|/C is 0.97 at the rear stop and 0.86 at the hand peak: "
-                                "scaling on C over-states earlier in the stroke (conservative)")),
-             not_converged=nc.get("midplate2_rear_stop_e40", []), **MP2_VIEW),
     ]
 
 
@@ -115,19 +103,17 @@ def finalize() -> None:
                        ("midplate2_latched_517_mu030", "midplate2_latched_517_mu030_step"),
                        ("midplate2_rear_stop_e40", "midplate2_rear_stop_e40_step")):
         f, r = S[field], S.get(ref)
-        if r is None:   # STEP reference not solved yet (see the handoff's Next steps)
+        if r is None:   # STEP reference not solved: nothing quoted (the test then fails, as it should)
             quoted[field] = None
-            if field.startswith("midplate2") and not f["converged"]:
-                nc[field] = [_nc(f"MidPlate2 bore on the twin's 13-gon facets ({field})", f, 2.0,
-                                 f"masked on the twin field only: the faceted bore does not converge "
-                                 f"({f['change_pct']:+.1f} %); STEP reference {ref} pending")]
             continue
         quoted[field] = dict(study=ref, key=r["key"], vm_MPa=r["peak_vm_MPa"], at_B=r["peak_at_B"], u=r["u"],
                              converged=r["converged"], change_pct=r["change_pct"], allowable_name=ALLOW_NAME)
         if field.startswith("midplate2") and not f["converged"]:
-            nc[field] = [_nc(f"MidPlate2 bore on the twin's 13-gon facets ({field})", f, 2.0,
-                             f"masked on the twin field only: the faceted bore does not converge ({f['change_pct']:+.1f} %); "
-                             f"the STEP solve {ref} ({r['key']}, round bores) gives {r['peak_vm_MPa']:.1f} MPa "
+            bc = [-185.988, 9.0, 16.0] if "latched" in field else [-229.888, 9.0, 6.0]
+            nc[field] = [_nc(f"MidPlate2 {'nut-pin' if 'latched' in field else 'lever-pivot'} bore wall, the twin's "
+                             f"13-gon facets ({field}): whole bore masked", f, 2.3, at=bc, note=
+                             f"masked on the twin field only: the faceted bore does not converge ({f['change_pct']:+.1f} %, "
+                             f"peak at {f['peak_at_B']}); the STEP solve {ref} ({r['key']}, round bores) gives {r['peak_vm_MPa']:.1f} MPa "
                              f"({r['change_pct']:+.2f} %, at {r['peak_at_B']})")]
     RES["not_converged"] = nc
     RES["quoted"] = quoted
