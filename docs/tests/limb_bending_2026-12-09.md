@@ -26,4 +26,6 @@ data quality: linear fits R^2 0.9995-0.99998; hand 3-pt 700 g point outlier (ste
     1.6 % strain without fracture. The limit stands, with the skin noted.
   - **structural:** a limit derived the same way would be about 0.35–0.4 %. That changes the whole limb, string and cam
     design, and the twin will report the margin.
+- **Decided by Gabriel, 12-09:** "Damage is fine let's keep 0.77". The 0.77 % full-draw limit stays, and the first
+  damage at 0.78 % is accepted.
 - **Not yet known:** repeats, the 30 mm section, unloading and permanent set, and fatigue.
