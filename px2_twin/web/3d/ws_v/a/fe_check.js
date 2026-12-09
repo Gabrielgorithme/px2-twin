@@ -491,7 +491,11 @@ export async function runFeCheck() {
     const d = Math.hypot(posAttr.getX(v) - pkB[0], posAttr.getY(v) - pkB[1], posAttr.getZ(v) - pkB[2]);
     if (d < bestD) { bestD = d; iPeak = v; }
   }
-  res.baked_peak_vertex = { index: iPeak, dist_mm: +bestD.toFixed(4), stored_u: +fdMid.u[iPeak].toFixed(4), expected_u: +expPeakU.toFixed(4), meta_twin_u: fdMid.meta.governing_peak.twin_u };
+  // FE-EXPORT Decision 11: a display mesh's lite level holds the FE corner nodes only. When the governing peak sits on
+  // a C3D10 mid-side node it is not a drawn lite vertex (MidPlateV2 on 0be9d: nearest lite vertex 0.04 mm away), so the
+  // peak value is checked on the full level (8a) instead, where every boundary node is drawn.
+  const peakOnDrawnVertex = !stMid.usingDmesh || bestD < 1e-3;
+  res.baked_peak_vertex = { index: iPeak, dist_mm: +bestD.toFixed(4), stored_u: +fdMid.u[iPeak].toFixed(4), expected_u: +expPeakU.toFixed(4), meta_twin_u: fdMid.meta.governing_peak.twin_u, on_drawn_vertex: peakOnDrawnVertex };
 
   function checkVertexScale(targetScale) {
     const U = midPart.mesh.material.userData.fe;
@@ -570,7 +574,7 @@ export async function runFeCheck() {
   res.vertex_probe = { baked: vpBaked, live: vpLive, scale_2_5: vp25 };
   res.vertex_probe_ok =
     [vpBaked, vpLive, vp25].every((x) => x.points_drawn === x.n_verts && x.max_abs_err < 1e-4) &&
-    Math.abs(fdMid.u[iPeak] - expPeakU) < 2e-3;
+    (peakOnDrawnVertex ? Math.abs(fdMid.u[iPeak] - expPeakU) < 2e-3 : true);
   res.live = {
     sample_idx: V.sampleIndex(),
     scale: scLive.scale,
@@ -964,11 +968,21 @@ export async function runFeCheck() {
   const scFull = midPart.mesh.material.userData.fe.uFeScale.value;
   for (let v = 0; v < fdFull.u.length; v++) errFull = Math.max(errFull, Math.abs(vpFull.u[v] - fdFull.u[v] * scFull));
   dmesh.full_probe = { points_drawn: vpFull.drawn, n_verts: fdFull.u.length, max_abs_err: +errFull.toExponential(3) };
+  const posFull = midPart.mesh.geometry.attributes.position;
+  let iPkFull = 0;
+  let dPkFull = Infinity;
+  for (let v = 0; v < posFull.count; v++) {
+    const d = Math.hypot(posFull.getX(v) - pkB[0], posFull.getY(v) - pkB[1], posFull.getZ(v) - pkB[2]);
+    if (d < dPkFull) { dPkFull = d; iPkFull = v; }
+  }
+  dmesh.full_peak_vertex = { index: iPkFull, dist_mm: +dPkFull.toFixed(4), stored_u: +fdFull.u[iPkFull].toFixed(4), expected_u: +expPeakU.toFixed(4) };
+  const fullPeakOk = peakOnDrawnVertex || (dPkFull < 1e-3 && Math.abs(fdFull.u[iPkFull] - expPeakU) < 2e-3);
   dmesh.vertex_probe_full_ok =
     stFull?.usingDmesh === true &&
     dmesh.full_verts === origSummary8.display_mesh.n_full &&
     vpFull.drawn === fdFull.u.length &&
     errFull < 1e-4 &&
+    fullPeakOk &&
     midPart.edges?.geometry?.attributes?.position?.count === twinVertsMid;
 
   // Return to auto (lite on SwiftShader)

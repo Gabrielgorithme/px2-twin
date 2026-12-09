@@ -5565,7 +5565,7 @@
    "mirror_parts": [
     "EccentricBush#2"
    ],
-   "display_mesh": true,
+   "display_mesh": false,
    "load": "safety-stop bolt on the bore at the 45 N trigger-pull cap: 200 N on the bolt, 100 N per bush (TRIG-HW s2), cosine bearing along z; outer surface held in the OutPlateV2 hole",
    "allowable_MPa": 503.0,
    "allowable_name": "7075-T6 Sy 503 MPa (rows.json)",
@@ -5997,7 +5997,7 @@
     }
    ],
    "peak_to_nearest_vertex": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   }
  ]
 }

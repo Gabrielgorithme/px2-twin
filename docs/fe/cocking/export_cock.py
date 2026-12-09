@@ -23,6 +23,10 @@ SRC = "FE-COCK (docs/fe/cocking/fe_cock.py)"
 GAP_TOL_PCT = 15.0
 SPACER_FIELD_OK = False  # see manifest_entries: the CAR-W SliderSpacer field fails the twin peak check on 12-07_final
 MESH_SET_HAS_CARW_SPACER = True  # FE-EXPORT flipped it with p2_pick (px2_2026-12-07_final). CAR-W carriage (spacer + PlateSliderV3 L/R): flip to True once p2_pick maps onto px2_2026-12-07_final
+DMESH_BUDGET_NOTE = (
+    "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 "
+    "display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
+)
 
 
 def _rows() -> dict:
@@ -174,8 +178,9 @@ def manifest_entries(res: dict) -> list[dict]:
             503.0, "7075-T6 Sy 503 MPa (rows.json)",
             lin("hook_N", rs["F_N"], src_rs, note="tooth load is the string on the hooks per side"),
             # FE-EXPORT: the CAR-W STEP is the px2_2026-12-07_final plate (max vertex-to-FE 0.044 mm): no mismatch flag,
-            # display mesh on; the peak sits 0.26-0.27 mm inside the wall below a face (fe_node, never lowers a value)
-            extra={"peak_to_nearest_vertex": "fe_node"})
+            # the peak sits 0.26-0.27 mm inside the wall below a face (fe_node, never lowers a value). Its display mesh
+            # passes the self-checks but stays off (FE-EXPORT Decision 12: FE-TEX sample-step budget, as decision 12 here)
+            extra={"peak_to_nearest_vertex": "fe_node", "display_mesh": False, "display_mesh_note": DMESH_BUDGET_NOTE})
     # The CAR-W SliderSpacer (|y| <= 3.90) cannot be mapped on px2_2026-12-04 (old spacer |y| <= 8.10, median vertex
     # distance 4.2 mm > the 2 mm mismatch limit): register it with FE-EXPORT, when p2_pick moves to 12-07_final.
     # FE-EXPORT (12-09): on px2_2026-12-07_final the spacer field maps (max vertex-to-FE 0.028 mm) but its twin peak

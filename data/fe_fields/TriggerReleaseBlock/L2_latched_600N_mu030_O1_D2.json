@@ -18,9 +18,7 @@
  },
  "files": {
   "vm": "L2_latched_600N_mu030_O1_D2.vm.f16",
-  "u": "L2_latched_600N_mu030_O1_D2.u.f16",
-  "dmesh_vm": "L2_latched_600N_mu030_O1_D2.dmesh.vm.f16",
-  "dmesh_u": "L2_latched_600N_mu030_O1_D2.dmesh.u.f16"
+  "u": "L2_latched_600N_mu030_O1_D2.u.f16"
  },
  "dtype": "float16 little-endian, one per vertex",
  "scales_linearly": true,
@@ -82,7 +80,5 @@
   "p95_rel_diff_pct": 0.13,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.018
- },
- "display_mesh": "dmesh_0241ffdce113.json",
- "dmesh_not_converged": []
+ }
 }

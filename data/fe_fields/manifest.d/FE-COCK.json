@@ -134,7 +134,9 @@
      "note": "singular sharp corner, value grows with refinement: not a finite stress"
     }
    ],
-   "peak_to_nearest_vertex": "fe_node"
+   "peak_to_nearest_vertex": "fe_node",
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "PlateSliderV3_M#1",
@@ -196,7 +198,9 @@
      "note": "singular sharp corner, value grows with refinement: not a finite stress"
     }
    ],
-   "peak_to_nearest_vertex": "fe_node"
+   "peak_to_nearest_vertex": "fe_node",
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "PlateArm#1",

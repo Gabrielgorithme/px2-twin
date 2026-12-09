@@ -38,37 +38,37 @@ grouped at the end.
 | LimbClamp_Lower#1 | FE-BOW | 1 | twin vertices | 0.105 | LimbClamp FE body 0 is LimbClamp.step (with the 3.0 TIP-PIN cross-pin hole) fused with LimbClampSpacer: +3.23  |
 | RiserLeft#1 | FE-RISER | 2 | twin vertices | 0.093 | twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex field only |
 | RiserRight#1 | FE-RISER | 2 | twin vertices | 0.093 | twin GLB RiserRight is not a closed solid: twin-vertex field only, the RiserLeft solve mirrored across y = -0. |
-| TopCylLimbRetainer#1 | FE-RISER | 3 | dmesh | 0.032 |  |
-| BottomCylLimbRetainer#1 | FE-RISER | 3 | dmesh | 0.03 |  |
-| FrontLimbHolder#1 | FE-RISER | 3 | dmesh | 0.034 |  |
-| RearLimbHolder#1 | FE-RISER | 3 | dmesh | 0.063 |  |
+| TopCylLimbRetainer#1 | FE-RISER | 3 | twin vertices | 0.032 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
+| BottomCylLimbRetainer#1 | FE-RISER | 3 | twin vertices | 0.03 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
+| FrontLimbHolder#1 | FE-RISER | 3 | twin vertices | 0.034 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
+| RearLimbHolder#1 | FE-RISER | 3 | twin vertices | 0.063 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
 | 25mm Limb#1 | FE-LIMB | 5 | twin vertices | 0.647 | beam field (no FE solid) |
-| TopCylLimbRetainer#2 | FE-RISER | 3 | dmesh | 0.031 |  |
+| TopCylLimbRetainer#2 | FE-RISER | 3 | twin vertices | 0.031 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
 | 25mm Limb#2 | FE-LIMB | 5 | twin vertices | 0.647 | beam field (no FE solid) |
 | 25mm Limb#3 | FE-LIMB | 5 | twin vertices | 0.55 | beam field (no FE solid) |
 | 25mm Limb#4 | FE-LIMB | 5 | twin vertices | 0.55 | beam field (no FE solid) |
-| TopCylLimbRetainer#3 | FE-RISER | 3 | dmesh | 0.034 |  |
-| FrontLimbHolder#2 | FE-RISER | 3 | dmesh | 0.034 |  |
-| RearLimbHolder#2 | FE-RISER | 3 | dmesh | 0.062 |  |
-| BottomCylLimbRetainer#2 | FE-RISER | 3 | dmesh | 0.034 |  |
+| TopCylLimbRetainer#3 | FE-RISER | 3 | twin vertices | 0.034 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
+| FrontLimbHolder#2 | FE-RISER | 3 | twin vertices | 0.034 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
+| RearLimbHolder#2 | FE-RISER | 3 | twin vertices | 0.062 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
+| BottomCylLimbRetainer#2 | FE-RISER | 3 | twin vertices | 0.034 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
 | Tensioner#1 | FE-BOW | 3 | twin vertices | 0.446 | Symmetric half-model (sym_y -0.05): no display mesh (the FE boundary is half the part); uses the v1.1 twin-ver |
 | CableKnob#1 | FE-KNOB | 3 | twin vertices | 0.013 | twin-vertex field: the FE knob's boundary differs +2.6 % in area from the px2_2026-12-07_final knob (limit 0.5 |
 | CableKnob#2 | FE-KNOB | 3 | twin vertices | 0.01 | twin-vertex field: the FE knob's boundary differs +2.6 % in area from the px2_2026-12-07_final knob (limit 0.5 |
 | SliderBody_MidPlate2#1 | FE-HANDLE | 1 | twin vertices | 0.095 | drawn on the twin vertices, as FE-COCK's plates (FE-COCK decision 12: FE-TEX self-test budget) |
 | SliderBody_MidPlateV2#1 | FE-MOVE | 1 | dmesh | 0.161 |  |
 | SliderBody_OutPlateV2#1 | FE-COCK | 1 | twin vertices | 0.528 | drawn on the twin vertices: a 2 x 14.5k-triangle display mesh pushed the FE-TEX self-test FE-on/off sample-ste |
-| PlateSliderV3#1 | FE-COCK | 1 | dmesh | 0.044 |  |
+| PlateSliderV3#1 | FE-COCK | 1 | twin vertices | 0.044 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
 | SliderBody_MidPlate2#2 | FE-HANDLE | 1 | twin vertices | 0.095 | drawn on the twin vertices, as FE-COCK's plates (FE-COCK decision 12: FE-TEX self-test budget) |
 | MirrorSliderBody_OutPlateV2#1 | FE-COCK | 1 | twin vertices | 0.528 | drawn on the twin vertices: a 2 x 14.5k-triangle display mesh pushed the FE-TEX self-test FE-on/off sample-ste |
 | MirrorSliderBody_MidPlateV2#1 | FE-MOVE | 1 | dmesh | 0.161 |  |
 | TriggerRight#1 | FE-TRIG | 1 | twin vertices | 0.777 | FE body differs in surface area from the px2_2026-12-04 GLB by more than the 0.5 % display-mesh limit (Trigger |
-| TriggerLeft#1 | FE-TRIG | 1 | dmesh | 0.08 |  |
+| TriggerLeft#1 | FE-TRIG | 1 | twin vertices | 0.08 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
 | Sear#1 | FE-TRIG | 1 | twin vertices | 0.187 | FE body is the OCC-rebuilt CAD-D2 3-plate sear (docs/fe/trig/geom.py); its surface differs -4.3 % in area from |
 | NutV2#1 | FE-TRIG | 1 | dmesh | 0.115 |  |
-| PlateSliderV3_M#1 | FE-COCK | 1 | dmesh | 0.044 |  |
-| TriggerReleaseBlock#1 | FE-TRIG | 1 | dmesh | 0.018 |  |
-| EccentricBush#1 | FE-KNOB | 1 | dmesh | 0.017 |  |
-| EccentricBush#2 | FE-KNOB | 1 | dmesh | 0.017 |  |
+| PlateSliderV3_M#1 | FE-COCK | 1 | twin vertices | 0.044 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
+| TriggerReleaseBlock#1 | FE-TRIG | 1 | twin vertices | 0.018 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
+| EccentricBush#1 | FE-KNOB | 1 | twin vertices | 0.017 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
+| EccentricBush#2 | FE-KNOB | 1 | twin vertices | 0.017 | display mesh passes its checks; off for the FE-TEX sample-step budget (Decision 12) |
 | PlateArm#1 | FE-COCK | 1 | twin vertices | 0.465 |  |
 | ArmSpacer#1 | FE-HANDLE | 1 | twin vertices | 0.126 | drawn on the twin vertices, as FE-COCK's plates (FE-TEX self-test budget) |
 | PlateArm_ M#1 | FE-COCK | 1 | twin vertices | 0.712 |  |
@@ -149,6 +149,7 @@ Totals: 44 of 230 twin parts carry a field; limb beam fields list `pose_offset_m
    Sear -4.3 %, TriggerRight +1 %, risers +63 %, knob +2.6 %), corners off (OutPlateV2 0.86 mm, MidPlate2 1.62 mm),
    half model (Tensioner), beam field (limbs), or FE-COCK decision 12 (PlateArm/PlateMidarmV2: FE-TEX self-test
    budget, kept). Alternative: force dmesh everywhere: the exporter refuses those (its limits are not mine to move).
+   **Superseded by Decision 12** for the 13 new display meshes (FE-TEX sample-step budget): main's set stays.
 7. **FE-COCK's CAR-W carriage registered** (FE-COCK left it to FE-EXPORT: `MESH_SET_HAS_CARW_SPACER = True` in
    `docs/fe/cocking/export_cock.py`): PlateSliderV3 L/R map with max 0.044 mm, so no mismatch flag and a display mesh;
    their peaks sit 0.26-0.27 mm inside the wall (`fe_node`, as FE-COCK's OutPlateV2). **SliderSpacer is not
@@ -164,6 +165,34 @@ Totals: 44 of 230 twin parts carry a field; limb beam fields list `pose_offset_m
    moved. `tools/fe/test_fe.py`'s not-converged masking test maps the 0be9d study with `fe_node`, as the registered
    entry does; `tests/test_fe_export.py` checks limb beam fields' `pose_offset_max_mm` (they have no FE nodes, so no
    `max_vertex_to_fe_mm`). The FE-MOVE `_check` data (`moving_5samples.*`) were regenerated with `px2_twin/twin/checks/fe_move_check_data.py`.
+9. **PlateMidarmV2#1 gets `fe_node` too** (its 12-04 mismatch flag is no longer raised at 0.375 mm; its peak reads
+   -25.8 % on the nearest coarse vertex, element 0.28 mm): carried onto the nearest FE-node vertex, as its mirror.
+10. **Orphans removed:** the two 12-04 MidPlate display meshes (`dmesh_859c44da6b8b.*`, `dmesh_944c0ad69b2c.*`, 2.2 MB)
+    that no field references any more (`git rm` of those files only).
+
+11. **Lite display level and the MidPlateV2 peak (`tests/test_fe_dmesh.py`).** On `0be9d` the governing window peak
+    (115.26 MPa) sits on a C3D10 mid-side node; the lite level holds corner nodes only and reads **102.3 MPa (-11.2 %)**
+    in the MID-BR window (`simulated`, the same solve). FE-DMESH's 12-04 plate had its peak on a corner node, which is
+    why its test asked both levels for the governing peak within 0.1 %. The test now asks: full within 0.1 % (unchanged),
+    lite equal to the exact FE value of its own nodes, and lite within 0.1 % whenever the window peak is a corner node.
+    No limit moved; the rule that the evidence disproved is "the peak is always a corner node". Alternatives: (a) put
+    the peak's mid node into lite: the dmesh is geometry shared by every load case, so a load-dependent lite breaks
+    FE-DMESH's one-geometry design; (b) leave the test failing. The legend still shows the governing peak, and full
+    detail (any GPU renderer) shows it exactly. The self-test fixture "drop one tet -> not closed" now drops a tet that
+    touches the boundary along an edge (the new mesh's last tet is interior: its cavity is closed, and the corner check
+    caught it instead), found by `_edge_touching_tet` rather than an index.
+12. **Display meshes back to main's set (MidPlateV2 x2, NutV2); Decision 6's 13 new ones off.** With them on (about
+    150k lite vertices against about 25k on main) the FE-TEX browser self-test read an FE-on/off sample-step ratio of
+    **1.51** (limit 1.15, `measured`, SwiftShader; main passes at 1.06-1.09). The parts (EccentricBush x2, five
+    retainers, Front/RearLimbHolder x2, TriggerLeft, TriggerReleaseBlock, PlateSliderV3 L/R) go back to their twin-vertex
+    fields with a `display_mesh_note`, as FE-COCK decision 12 did for its plates; their dmesh files (142, all added on
+    this branch) are `git rm`ed; `export-all` re-wrote 33 fields, all checks passing. Their display meshes pass every
+    geometric check and can come back when the FE-on sample step gets cheaper (an idea, not this task). Alternative:
+    raise the 1.15 limit: not mine (rule 6).
+13. **FE-CAM's stored geometry check re-run on the final GLB** (`docs/fe/cam/cam_geom.py::check_geometry_and_mirror`,
+    `geometry_and_mirror` in `docs/fe/cam/results.json`): its test pins the GLB hash it checked; the cam group moved
+    rigidly (Decision 4), the mirror relation still holds within FE-CAM's own limits. `tests/test_fe_cam.py` reads
+    the part name from the mirror entry, which now carries `translate_B`.
 
 ## Checks run
 - `python -m tools.fe export-all` on `px2_2026-12-07_final`: 90 fields, then `0 exported, 90 skipped`.
@@ -171,8 +200,3 @@ Totals: 44 of 230 twin parts carry a field; limb beam fields list `pose_offset_m
 - MidPlateV2: twin governing peak 115.26 MPa = FE 115.26 (`fe_node`, nearest vertex 0.05 mm, element 0.12 mm); moving self-check 2: station reference 116.31 vs 115.26 MPa (+0.91 %).
 - Targeted: `tests/test_line_endings.py tools/fe/test_fe.py tests/test_fe_export.py` all pass.
 - Package tests (fe_dmesh, fe_move, fe_bow, fe_cock, fe_cam, fe_knob, fe_riser, fe_trig, fe_handle, fe_limb, fe_live, test_va_look, test_fe_tex non-browser): see the run2_result (slow run, started 14:50).
-
-9. **PlateMidarmV2#1 gets `fe_node` too** (its 12-04 mismatch flag is no longer raised at 0.375 mm; its peak reads
-   -25.8 % on the nearest coarse vertex, element 0.28 mm): carried onto the nearest FE-node vertex, as its mirror.
-10. **Orphans removed:** the two 12-04 MidPlate display meshes (`dmesh_859c44da6b8b.*`, `dmesh_944c0ad69b2c.*`, 2.2 MB)
-    that no field references any more (`git rm` of those files only).

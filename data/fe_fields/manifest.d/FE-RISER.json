@@ -62,8 +62,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#1",
@@ -127,8 +127,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#1",
@@ -192,8 +192,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#1",
@@ -257,8 +257,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#1",
@@ -322,8 +322,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#1",
@@ -387,8 +387,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#2",
@@ -452,8 +452,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#2",
@@ -517,8 +517,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#2",
@@ -582,8 +582,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#3",
@@ -647,8 +647,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#3",
@@ -712,8 +712,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "TopCylLimbRetainer#3",
@@ -777,8 +777,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#2",
@@ -842,8 +842,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#2",
@@ -907,8 +907,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "BottomCylLimbRetainer#2",
@@ -972,8 +972,8 @@
      "note": "sharp inside corner where the relief cut meets the flange face (no fillet in the CAD); grows with refinement; on the -75 deg cut (-n side) always in compression"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#1",
@@ -1011,8 +1011,8 @@
      "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#2",
@@ -1050,8 +1050,8 @@
      "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#1",
@@ -1082,8 +1082,8 @@
      "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#2",
@@ -1114,8 +1114,8 @@
      "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#1",
@@ -1146,8 +1146,8 @@
      "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RearLimbHolder#2",
@@ -1178,8 +1178,8 @@
      "note": "edge of the face held bonded to a rigid riser: the dry-fire twin vertex there reads 257 MPa against the converged 237.5 MPa fillet 2.6 mm away; a boundary artefact, never quoted"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#1",
@@ -1243,8 +1243,8 @@
      "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#1",
@@ -1308,8 +1308,8 @@
      "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#1",
@@ -1373,8 +1373,8 @@
      "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#2",
@@ -1438,8 +1438,8 @@
      "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#2",
@@ -1503,8 +1503,8 @@
      "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "FrontLimbHolder#2",
@@ -1568,8 +1568,8 @@
      "note": "sharp 90 deg inside corner (no fillet in the CAD) where the loaded cushion seat ends; grows with refinement (+24 % in session 1); never quoted as a stress"
     }
    ],
-   "display_mesh": true,
-   "display_mesh_note": "FE boundary surface drawn (FE-EXPORT): its self-checks pass on px2_2026-12-07_final"
+   "display_mesh": false,
+   "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)"
   },
   {
    "part": "RiserLeft#1",
