@@ -1,14 +1,19 @@
 # GPU-3: FE picture polish (held faces faded, smooth band edges, legend-true option)
 
 ## How to switch each one
-- **Fade support artefacts** (default **on**, remembered in `px2.va.feheld`): More menu,
+All three are options, **off by default**, so with every option off the twin looks as it does at tag
+`twin-look-2026-12-09` (Gabriel 12-09, look lock). Options added: Fade support artefacts, Smooth band edges,
+Legend-true colours (More menu, below Colour). New information stays in the existing panels' style (one muted legend
+line, one "Held faces" box in the part panel, both only while the fade is on or a held region is shown).
+- **Fade support artefacts** (default **off**, remembered in `px2.va.feheld`): More menu,
   row "Fade support artefacts" On / Off (`ws_v/a/va_look.js setFeHeld`). On: the FE model's held faces (exporter
   `bc_regions`) are mixed 70 % toward grey (`uFeHeldDim` 0.7); off: full colour (0). Never hidden: the values stay, the
   part panel lists each region by name (`Held faces ...`, with part max vs governing), and the legend gets one muted
   line "faded: held faces (model artefact)" when a shown field has held regions and the fade is on. The legend's peak is
   still `governing_peak` (`uBaked = governing_peak.twin_u`).
-- **Band-edge smoothing** (on, except on a `*check=1` page): uniform `uFeEdgeAA` (1/0) in `fe_stress.js`; only with the
-  12 bands on. Optional darker band-edge line: `uFeEdgeLine` (0 = off, the default; e.g. 0.35 darkens edges by 35 %).
+- **Smooth band edges** (default **off**, remembered in `px2.va.feedge`): More menu, row "Smooth band edges"
+  (`va_look.js setFeEdge` -> `FEStressView.setEdgeAA`), uniform `uFeEdgeAA` (1/0); always 0 on a `*check=1` page, even
+  with the option on; only with the 12 bands on. Optional darker band-edge line: `uFeEdgeLine` (0 = off, the default; e.g. 0.35 darkens edges by 35 %).
 - **Legend-true colours** (default **off**, remembered in `px2.va.fetrue`): More menu, row "Legend-true colours".
   On: the FE colour is drawn unlit (`uFeTrue`, chunk `FE_TRUE_CHUNK` before `opaque_fragment`) and the FE materials get
   `toneMapped = false`, so a pixel is its legend swatch in both looks. A look choice for Gabriel: built, left off.
@@ -55,6 +60,12 @@ Browser, self-check section 10 (`gpu3Checks`, run alone with `?fecheck=1&fegpu3o
   `test_export_all` 1 292 s, of which about 100 s is the held-face pass, ~1.5 s per field).
 
 ## Decisions
+- **Fade and edge smoothing off by default (12-09, supersedes "fade default on" of the acceptance line and "edge
+  smoothing on by default" below).** Gabriel 12-09 ~21:45, relayed by the Run 3 coordinator: "Any visual change should
+  be an option so we don't lose this"; the reference is tag `twin-look-2026-12-09`. His words are newer than the frozen
+  acceptance, so they win (CLAUDE.md: newer decision wins). Both stay one click away and remembered; the check turns the
+  fade on for section 10 and verifies the three defaults are off (`defaults_off_ok`). Alternative (keep the fade on)
+  would change the FE picture at the tag.
 - **bc_regions from the CalculiX deck, not from the case.** The result cache keeps the deck it ran (`<name>.inp`) with
   `*NSET, NSET=FIX<i>`; `case.json` exists only for background solves. Reading the deck is the solve's own node set,
   with no re-meshing. Alternative (rebuild the mesh and re-run `fix_nodes_or_fail` on the case's selectors) needs the
@@ -67,7 +78,7 @@ Browser, self-check section 10 (`gpu3Checks`, run alone with `?fecheck=1&fegpu3o
   `.f16`, display mesh or moving file is rewritten. `_is_up_to_date` is unchanged, so `export-all` does not re-run.
 - **Region names:** the fix's `label` when the case gave one, else `held face FIX<i>` (no study in the cache labels
   its fixes yet).
-- **Edge smoothing on by default** (it only touches pixels whose centre is within half a pixel of a band edge), off on
+- **Edge smoothing, check flag** (superseded on the default, see first decision; it only touches pixels whose centre is within half a pixel of a band edge), off on
   any page whose query has a `...check` key (`fecheck`, `lookcheck`, `edgecheck`, ...), so every exact-pixel test reads
   hard edges. The spec's "check flag" taken as all of them, the safest reading.
 - **Legend-true = unlit output plus toneMapped false** rather than "ambient only": ambient light times colour equals
@@ -77,14 +88,16 @@ Browser, self-check section 10 (`gpu3Checks`, run alone with `?fecheck=1&fegpu3o
 - **Status badge (spec's 12-08 addition) not done:** it is not in the frozen acceptance lines; left for a later task.
 
 ## Next steps
-Done: merge with main (commits 07de05b9, e3c3ad96, dc21885a, e1eb4a86), `bc_regions` re-added to every field
-(export-bc 0 refused), `test_demo_field_bc_regions_are_its_held_node_set` follows the new solve (496 nodes, passes).
-Targeted run 12-09 20:42-21:32 (PC loaded, 50 min): 121 passed, 2 failed: the demo test (fixed since, re-run 2 passed)
-and `test_fe_tex_browser_selftest`, which timed out at its 600 s wait for `#va-fe-check`.
-Left: the browser self-check does not finish inside its 600 s. Base check ~250-320 s plus the GPU-3 section (521 s
-alone on a loaded PC on 12-09) is over the wait, so this is structural, not only load. Do not raise the wait (not
-authorised); make section 10 (`gpu3Checks` in `ws_v/a/fe_check.js`) cheaper instead: render each ramp probe once at
-a small size, reuse one probe for fade on/off/both via the uniform only, read the edge-smoothing ramp at a narrow
-height, cut the 60-step legend-true counting to the steps the upload counter needs. Time it alone with
-`?fecheck=1&fegpu3only=1` (target < 120 s), then run
-`python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser_selftest` on its own.
+Continuation 1 (12-09 21:33-23:00):
+- **Section 10 is not what makes the check slow.** Timers per sub-section (`gpu3.t_s`, diagnostic): section 10 takes
+  12.5 s alone, 15.7 s with the new defaults, 21.7 s inside the full check (PC at 84-100 % CPU from other agents). The
+  earlier "521 s" was page boot (viewer ready at 351-447 s on the loaded PC) plus FE loading, not section 10. Nothing
+  to cut there.
+- Full check, old defaults, loaded PC (12-09 22:03, `phase_s`): ready 72 s, section 2 144 s (before_2 -> before_3),
+  section 8d 306 s (before_8d -> before_8e), section 9 (GPU-MOVE moving checks) 308 s, section 10 22 s, end 1035 s.
+  So the 600 s wait is exceeded by the base check under load, sections 8d and 9 from earlier tasks; GPU-3 adds ~2 %.
+  The test's 600 s wait is not GPU-3's to raise; on an idle PC the earlier record was ~250-320 s for the base check.
+- **Look lock (Gabriel 12-09):** fade and the new "Smooth band edges" toggle default off; section 10 checks the
+  defaults (`defaults_off_ok`) and turns the fade on itself.
+- To re-run: `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser_selftest` alone on an idle PC; section 10
+  alone: page `?build=p2_pick&nodense=1&shadows=0&fecheck=1&fegpu3only=1` (passes, 12-09 22:28).
