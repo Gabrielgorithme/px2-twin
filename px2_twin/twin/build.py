@@ -107,6 +107,9 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
         for k in ("mu_st", "nut_material_E_MPa", "nut_material_name", "sear_material_name", "nut_yield_MPa"):
             if k in lt:
                 setattr(d.latch, k, lt[k])
+    ac = (defn.get("stow") or {}).get("arc_centre_x_B")
+    if ac is not None:  # TWIN-COCK: the stow curve where the plates have it cut, not at the brace-derived rule
+        d.stow.arc_centre_x_B = float(_v(defn["stow"], "arc_centre_x_B"))
     sm = string_model(defn)
     if sm is not None and "carriage" in sm["parts"]:  # STR-MODEL: the sized primary sits (1.5 - 1.336) cos 10.18 deg further forward in the notch
         d.carriage.hx = float(d.carriage.hx) + sm["carriage_hx_shift_mm"]

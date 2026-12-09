@@ -54,6 +54,27 @@ end of the stow (rear stop, carriage forward, latch, stow), per sample and at th
       farther than ``DEV_MM`` 0.25 mm from the theoretical contact of the seat that holds the string, or drawn holder
       not that seat.
     About 10 lines printed; the per-sample table goes into the same --out file under ``handover``.
+
+Cocking check (TWIN-COCK, ``--cock``, on by default): the lever tuck, the carriage pins and the iglidur cushions in
+their slots, with what the viewer draws (``cock(payload)``):
+    - tuck: the stowed pose drawn (first trigger_pull sample: the carriage held at stow_kinematics' end state; and the
+      last stow sample) against the CAD's stowed pose (the part map's cad_pose: the mesh is exported stowed): lever,
+      midarm and carriage angle within ``TUCK_DEG`` 0.1 deg, carriage rear pin and lever joint within ``TUCK_MM``
+      0.1 mm;
+    - pins on their slot paths: every sample and the midpoint to the next (pose blended as playback.js does), each
+      carriage pin centre (rear, front, closer rod: the carriage cad_pose points moved as the carriage is drawn) and
+      each cushion (its bore centre and its bounding-box centre, moved as the cushion is drawn: its own pose, else the
+      carriage's) against the centreline of the slot it runs in, within ``PATH_MM`` 0.1 mm. Centrelines from the CAD
+      (data/cad_snapshots/2026-12-01_asbuilt.json pin_paths, the SolidWorks PinPaths sketch; the body plates are
+      unchanged since): rear slot z 6.0 from the rear cap centre x -184.9697 to the front cap -17.7297; front slot
+      z 17.0 from x -179.6497 to -15.2097, then the stow arc about (-15.2097, 0) R 17.0 (slot walls R 14.9 / 19.166,
+      centre R 17.033); the closer branch = the closer rod's locus with the rear pin on the rear path and the front pin
+      on the front path (the branch is cut along it: its end cap centre (-6.3507, 6.6837) lies 1.46 mm ahead of the
+      locus end along it, the slider's half travel), while the carriage is upright the closer rod runs in the front slot;
+    - cushion axis: the long axis of each cushion as drawn (map cad_pose angle = the measured axis, turned as drawn)
+      against the tangent of its slot path at its pin, modulo 180 deg (an oblong turned end for end is aligned), within
+      ``AXIS_DEG`` 1.0 deg.
+    About 10 lines printed; the per-sample table goes into the same --out file under ``cock``.
 """
 
 from __future__ import annotations
@@ -168,10 +189,13 @@ def tracks(payload: dict, mesh: str | None = None) -> tuple[dict[str, list[np.nd
     out: dict[str, list[np.ndarray | None]] = {}
     for pid, pr in probes.items():
         last, arr = None, []
+        ride = pm["parts"][pid].get("ride_with")  # TWIN-COCK: animate.js rideWith (no pose of its own: the parent's)
         for s in S:
             pose = (s.get("poses") or {}).get(pid)
             if pose is not None:
                 last = _place(pose, pm["parts"][pid]["cad_pose"], pr)
+            elif ride and (s.get("poses") or {}).get(ride) is not None:
+                last = _place(s["poses"][ride], pm["parts"][ride]["cad_pose"], pr)
             arr.append(last)
         out[pid] = arr
     shape_ids = sorted({k for s in S for k, v in (s.get("shapes") or {}).items() if len(v.get("points_B", [])) >= 2})
@@ -510,6 +534,209 @@ def handover_summary(h: dict[str, Any]) -> list[str]:
     return L
 
 
+# ---------------------------------------------------------------------------- TWIN-COCK: tuck, pins, cushions
+TUCK_DEG = 0.1
+TUCK_MM = 0.1
+PATH_MM = 0.1
+AXIS_DEG = 1.0
+SLOT = {"rear_z": 6.0, "rear_x": (-184.9697, -17.7297), "front_z": 17.0, "front_x": (-179.6497, -15.2097),
+        "arc_c": (-15.2097, 0.0), "arc_r": 17.0, "arc_deg": 104.0001,
+        "source": "data/cad_snapshots/2026-12-01_asbuilt.json pin_paths (SolidWorks PinPaths sketch) and "
+                  "2026-12-01_asbuilt_2.json slots_all_plates (cap centres)"}
+PIN_C = {"rear": (0.0, 0.0), "front": (20.0, 11.0), "closer": (5.32, 11.0)}  # carriage frame C (preset dx, zF - zR, closer_rod_C)
+CUSHION_PIN = {"cushion_rear": "rear", "cushion_front": "front", "cushion_closer": "closer"}
+
+
+def _closer_locus(n: int = 4000) -> np.ndarray:
+    """Closer rod (x, z) with the rear pin on the rear path and the front pin on the stow arc, forward order."""
+    (cx, cz), R = SLOT["arc_c"], SLOT["arc_r"]
+    fx0, fz0 = PIN_C["front"]
+    pitch = math.hypot(fx0, fz0)
+    out = []
+    for i in range(n + 1):
+        ph = math.radians(SLOT["arc_deg"] * i / n)
+        fx, fz = cx + R * math.sin(ph), cz + R * math.cos(ph)
+        h = fz - SLOT["rear_z"]
+        rx = fx - math.sqrt(pitch * pitch - h * h)
+        th = math.atan2(h, fx - rx) - math.atan2(fz0, fx0)
+        c, s = math.cos(th), math.sin(th)
+        q = PIN_C["closer"]
+        out.append((rx + q[0] * c - q[1] * s, SLOT["rear_z"] + q[0] * s + q[1] * c))
+    return np.asarray(out)
+
+
+def _seg_nearest(P: np.ndarray, p: np.ndarray) -> tuple[float, float]:
+    """(distance, tangent angle deg) of point p to polyline P (forward order)."""
+    A, B = P[:-1], P[1:]
+    U = B - A
+    L2 = np.maximum((U ** 2).sum(axis=1), 1e-18)
+    t = np.clip(((p - A) * U).sum(axis=1) / L2, 0.0, 1.0)
+    Q = A + U * t[:, None]
+    d = np.hypot(*(Q - p).T)
+    k = int(np.argmin(d))
+    return float(d[k]), math.degrees(math.atan2(U[k, 1], U[k, 0]))
+
+
+def slot_paths() -> dict[str, list[np.ndarray]]:
+    """Centrelines per pin (polylines, frame B XZ, forward order)."""
+    (cx, cz), R = SLOT["arc_c"], SLOT["arc_r"]
+    arc = np.array([(cx + R * math.sin(math.radians(a)), cz + R * math.cos(math.radians(a)))
+                    for a in np.linspace(0.0, SLOT["arc_deg"], 2001)])
+    front_line = np.array([(SLOT["front_x"][0], SLOT["front_z"]), (SLOT["front_x"][1], SLOT["front_z"])])
+    rear_line = np.array([(SLOT["rear_x"][0], SLOT["rear_z"]), (SLOT["rear_x"][1], SLOT["rear_z"])])
+    loc = _closer_locus()
+    closer_line = np.array([(SLOT["front_x"][0], SLOT["front_z"]), (float(loc[0, 0]), SLOT["front_z"])])
+    return {"rear": [rear_line], "front": [front_line, arc], "closer": [closer_line, loc]}
+
+
+def on_path(paths: list[np.ndarray], p) -> tuple[float, float]:
+    p = np.asarray(p, float)
+    return min((_seg_nearest(P, p) for P in paths), key=lambda r: r[0])
+
+
+def _ang180(a: float) -> float:
+    return abs((a + 90.0) % 180.0 - 90.0)
+
+
+def _blend_pose(a: dict, b: dict, w: float) -> dict:
+    return {"origin_B": [x + (y - x) * w for x, y in zip(a["origin_B"], b["origin_B"])], "axis_B": a["axis_B"],
+            "angle_deg": a["angle_deg"] + (b["angle_deg"] - a["angle_deg"]) * w}
+
+
+def cock(payload: dict, mesh: str | None = None) -> dict[str, Any]:
+    pm, pj = _mesh_files(mesh, (payload.get("twin_request") or {}).get("build"))
+    S = payload["samples"]
+    n = len(S)
+    P = pm["parts"]
+    car_cad = P["carriage"]["cad_pose"]
+    th = math.radians(car_cad["angle_deg"])
+    o = car_cad["origin_B"]
+
+    def c2b(q):
+        return [o[0] + q[0] * math.cos(th) - q[1] * math.sin(th), 0.0, o[2] + q[0] * math.sin(th) + q[1] * math.cos(th)]
+
+    pins_cad = {k: np.array([c2b(q)]) for k, q in PIN_C.items()}
+    bbox = {p["node"]: p["bbox_B"] for p in pj["parts"]}
+    cush = {pid: P[pid] for pid in CUSHION_PIN if pid in P}
+    paths = slot_paths()
+
+    # held poses per sample (animate.js hold), then the drawn pose of a cushion (own, else ride_with carriage)
+    def held(pid):
+        last, arr = None, []
+        for s in S:
+            last = (s.get("poses") or {}).get(pid) or last
+            arr.append(last)
+        return arr
+
+    car = held("carriage")
+    own = {pid: [(s.get("poses") or {}).get(pid) for s in S] for pid in cush}
+
+    def drawn(i: int, w: float):
+        """(carriage pose, {cushion: (pose, cad)}) drawn at sample i blended w toward i + 1 (no loop back)."""
+        j = min(i + 1, n - 1)
+        cp = _blend_pose(car[i], car[j], w) if w and car[i] and car[j] else car[i]
+        out = {}
+        for pid, part in cush.items():
+            a, b = own[pid][i], own[pid][j]
+            if a is not None:
+                out[pid] = (_blend_pose(a, b, w) if w and b is not None else a, part["cad_pose"])
+            elif cp is not None:
+                out[pid] = (cp, car_cad)
+        return cp, out
+
+    rows, worst_pin, worst_ax = [], {}, {}
+    for i in range(n):
+        for w in ((0.0, 0.5) if i < n - 1 else (0.0,)):
+            cp, cu = drawn(i, w)
+            if cp is None:
+                continue
+            r = {"i": i, "w": w, "at": f"{S[i]['phase']}.{S[i]['segment']}", "pins": {}, "cushions": {}}
+            for k, X in pins_cad.items():
+                q = _place(cp, car_cad, X)[0]
+                d, _ = on_path(paths[k], (q[0], q[2]))
+                r["pins"][k] = round(d, 4)
+                key = f"pin {k}"
+                if key not in worst_pin or d > worst_pin[key][0]:
+                    worst_pin[key] = (d, i, w, r["at"])
+            for pid, (pose, cad) in cu.items():
+                k = CUSHION_PIN[pid]
+                bore = _place(pose, cad, np.array([c2b(PIN_C[k])]) if cad is car_cad else np.array([cad["origin_B"]]))[0]
+                d_b, tan = on_path(paths[k], (bore[0], bore[2]))
+                axis_cad = cush[pid]["cad_pose"]["angle_deg"]  # the measured long axis in the mesh
+                ax = axis_cad + (pose["angle_deg"] - cad["angle_deg"])
+                dev = _ang180(ax - tan)
+                d_c = 0.0
+                for nd in cush[pid]["nodes"]:
+                    b = bbox[nd]
+                    c = np.array([[(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, (b[0][2] + b[1][2]) / 2]])
+                    q = _place(pose, cad, c)[0]
+                    d_c = max(d_c, on_path(paths[k], (q[0], q[2]))[0])
+                r["cushions"][pid] = {"bore_mm": round(d_b, 4), "centre_mm": round(d_c, 4), "axis_deg": round(ax, 3),
+                                      "tangent_deg": round(tan, 3), "off_deg": round(dev, 3)}
+                for key, v in ((f"{pid} bore", d_b), (f"{pid} centre", d_c)):
+                    if key not in worst_pin or v > worst_pin[key][0]:
+                        worst_pin[key] = (v, i, w, r["at"])
+                if pid not in worst_ax or dev > worst_ax[pid][0]:
+                    worst_ax[pid] = (dev, i, w, r["at"], round(ax, 3), round(tan, 3))
+            rows.append(r)
+
+    # tuck: the stowed pose drawn vs the CAD's
+    def first(pred):
+        return next((k for k, s in enumerate(S) if pred(s)), None)
+
+    i_held = first(lambda s: s["phase"] == "trigger_pull")
+    i_last = max((k for k, s in enumerate(S) if s["phase"] == "stow"), default=None)
+    tuck = {}
+    for name, i in (("held stowed pose (first trigger_pull sample)", i_held), ("last stow sample", i_last)):
+        if i is None:
+            continue
+        s = S[i]
+        d = {"i": i, "coord": s.get("coord_value")}
+        for part in ("lever", "midarm", "carriage"):
+            pp, cc = s["poses"].get(part), P[part]["cad_pose"]
+            if pp is None:
+                continue
+            d[f"{part}_deg"] = round(pp["angle_deg"], 4)
+            d[f"{part}_cad_deg"] = cc["angle_deg"]
+            d[f"{part}_off_deg"] = round(pp["angle_deg"] - cc["angle_deg"], 4)
+            d[f"{part}_origin_off_mm"] = round(math.dist((pp["origin_B"][0], pp["origin_B"][2]),
+                                                         (cc["origin_B"][0], cc["origin_B"][2])), 4)
+        d["pass"] = bool(all(abs(d.get(f"{p}_off_deg", 0.0)) <= TUCK_DEG for p in ("lever", "midarm", "carriage"))
+                         and all(d.get(f"{p}_origin_off_mm", 0.0) <= TUCK_MM for p in ("midarm", "carriage")))
+        tuck[name] = d
+    tuck_ok = bool(tuck) and tuck.get("held stowed pose (first trigger_pull sample)", {}).get("pass", False)
+    pins_ok = all(v[0] <= PATH_MM for v in worst_pin.values())
+    axis_ok = bool(worst_ax) and all(v[0] <= AXIS_DEG for v in worst_ax.values())
+    return {"mesh": pm["mesh"]["id"], "n": n,
+            "threshold": {"tuck_deg": TUCK_DEG, "tuck_mm": TUCK_MM, "path_mm": PATH_MM, "axis_deg": AXIS_DEG},
+            "slots": SLOT, "tuck": tuck, "tuck_pass": tuck_ok,
+            "worst_on_path": {k: {"mm": round(v[0], 4), "i": v[1], "w": v[2], "at": v[3]} for k, v in worst_pin.items()},
+            "pins_pass": pins_ok,
+            "worst_axis": {k: {"deg": round(v[0], 3), "i": v[1], "w": v[2], "at": v[3], "axis_deg": v[4],
+                               "tangent_deg": v[5]} for k, v in worst_ax.items()},
+            "axis_pass": axis_ok, "cushions_in_map": sorted(cush), "n_fail": int(not tuck_ok) + int(not pins_ok)
+            + int(not axis_ok), "rows": rows}
+
+
+def cock_summary(c: dict[str, Any]) -> list[str]:
+    th = c["threshold"]
+    L = [f"cocking check on {c['mesh']}: tuck {'PASS' if c['tuck_pass'] else 'FAIL'}, pins/cushions on slot paths "
+         f"{'PASS' if c['pins_pass'] else 'FAIL'}, cushion axis {'PASS' if c['axis_pass'] else 'FAIL'} "
+         f"(thresholds {th['tuck_deg']} deg / {th['tuck_mm']} mm, {th['path_mm']} mm, {th['axis_deg']} deg)"]
+    for name, d in c["tuck"].items():
+        L.append(f"  {name} (sample {d['i']}): lever {d.get('lever_deg')} vs CAD {d.get('lever_cad_deg')} deg "
+                 f"({d.get('lever_off_deg'):+.3f}); carriage tilt off {d.get('carriage_off_deg'):+.3f} deg, rear pin off "
+                 f"{d.get('carriage_origin_off_mm'):.3f} mm; midarm joint off {d.get('midarm_origin_off_mm'):.3f} mm")
+    W = c["worst_on_path"]
+    L.append("  worst off slot centreline: " + ", ".join(f"{k} {v['mm']:.3f} mm ({v['at']} #{v['i']})"
+                                                         for k, v in sorted(W.items())[:3]))
+    if len(W) > 3:
+        L.append("    " + ", ".join(f"{k} {v['mm']:.3f}" for k, v in sorted(W.items())[3:]))
+    L.append("  worst cushion axis vs slot tangent: " + ", ".join(
+        f"{k} {v['deg']:.2f} deg ({v['at']} #{v['i']})" for k, v in sorted(c["worst_axis"].items())))
+    return L
+
+
 def _densify(P: np.ndarray, step: float) -> np.ndarray:
     out = [P[0]]
     for a, b in zip(P[:-1], P[1:]):
@@ -570,6 +797,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--save-payload", default=None, help="also write the answer checked to this file")
     ap.add_argument("--handover", action=argparse.BooleanOptionalAction, default=True,
                     help="TWIN-SNAP: also check the string's hand-over against the seats on the CAD meshes (default on)")
+    ap.add_argument("--cock", action=argparse.BooleanOptionalAction, default=True,
+                    help="TWIN-COCK: also check the lever tuck, the pins and cushions on their slot paths (default on)")
     args = ap.parse_args(argv)
     p = _payload(args)
     if args.save_payload:
@@ -577,6 +806,8 @@ def main(argv: list[str] | None = None) -> int:
     res = check(p, args.mesh)
     if args.handover:
         res["handover"] = handover(p, args.mesh)
+    if args.cock:
+        res["cock"] = cock(p, args.mesh)
     req = p.get("twin_request") or {}
     shot = "dry_fire" if req.get("dry_fire") else f"{req.get('bolt_gr', 'x')}gr"
     out = Path(args.out) if args.out else REPO / "audit_out" / "twin_motion" / f"{req.get('build', 'payload')}_{shot}.json"
@@ -587,8 +818,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.handover:
         for line in handover_summary(res["handover"]):
             print(line)
+    if args.cock:
+        for line in cock_summary(res["cock"]):
+            print(line)
     print(f"full table: {out}")
-    return 0 if not res["n_at_stage_change"] and not (args.handover and res["handover"]["n_fail"]) else 1
+    return 0 if not res["n_at_stage_change"] and not (args.handover and res["handover"]["n_fail"]) \
+        and not (args.cock and res["cock"]["n_fail"]) else 1
 
 
 if __name__ == "__main__":

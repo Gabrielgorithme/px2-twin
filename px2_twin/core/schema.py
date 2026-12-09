@@ -171,6 +171,11 @@ class StowSpec(BaseModel):
     lever_top_z_B: float = -2.4
     cad_lever_tip_x_B: float = 1.9
     cad_lever_top_z_B: float = -0.65
+    # TWIN-COCK: x of the front stow-curve centre as machined in the body plates (the CAD's), when it is not where
+    # the sim's rule puts it (catch + carriage.dx, from the simulated brace). The front slot is a fixed cut: with a
+    # brace that moved since the plates were laid out, the carriage runs along the straight slots from the catch to
+    # the top of the curve, then down it. None = the rule (every result before is unchanged).
+    arc_centre_x_B: float | None = None
 
 
 class LatchSpec(BaseModel):

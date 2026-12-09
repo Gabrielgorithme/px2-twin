@@ -563,6 +563,8 @@ class CycleModel:
         self.df = adapt_draw_force(sims["draw_force"])
         self.cs = adapt_carriage_statics(sims["carriage_statics"])
         self.sk = adapt_stow_kinematics(sims["stow_kinematics"])
+        _skd = sims["stow_kinematics"]  # TWIN-COCK: the front arc and the closer-rod path, for the cushions (smooth)
+        self._sk_arc = (tuple(_skd["front_arc_center_B"]), float(_skd["front_arc_radius_mm"]))
         self.lc = adapt_latch_contact(sims["latch_contact"])
         _lcd = sims["latch_contact"]
         # STR-HAND: the hand-over table (px2_twin.core.string_handover) a build put on latch_contact, else None
@@ -1454,6 +1456,30 @@ class CycleModel:
         return self._sm_cache[key]
 
     def _smooth(self, seg: _Seg, c: float, s: CycleSample) -> None:
+        self._smooth_parts(seg, c, s)
+        self._sm_cushions(s)
+
+    def _sm_cushions(self, s: CycleSample) -> None:
+        """TWIN-COCK: the iglidur cushions on their pins, along the slot (cycle_smooth.cushion_poses); after every
+        other display step, so they follow the carriage as drawn (blends included)."""
+        car = s.poses.get("carriage")
+        if car is None:
+            return
+        cg = self.design.carriage
+        rows = self.sk.by_progress.rows
+        path = [(float(r["closer_rod_x_B"]), float(r["closer_rod_z_B"])) for r in rows]
+        (ac, ar) = self._sk_arc
+        got = cs_mod.cushion_poses((car.origin_B[0], car.origin_B[2]), car.angle_deg,
+                                   (float(cg.dx), float(cg.zF - cg.zR)), tuple(cg.closer_rod_C), ac, ar, path)
+        basis = "derived" if car.basis == "sim" else car.basis
+        for pid, ((x, z), a) in got.items():
+            s.poses[pid] = RigidPose(
+                origin_B=(float(x), 0.0, float(z)), axis_B=AXIS_XZ, angle_deg=float(a),
+                source=f"TWIN-COCK display: on the carriage's {cs_mod.CUSHIONS[pid]} ({car.source}), long axis along "
+                "its slot's tangent there (straight slots +X; front arc and closer-rod path of stow_kinematics)",
+                **_pv(basis, inputs=car.provenance))
+
+    def _smooth_parts(self, seg: _Seg, c: float, s: CycleSample) -> None:
         ph, nm = seg.meta.phase, seg.meta.name
         drawn = self._sm_handover(s) if ph in cs_mod.HANDOVER_PHASES else None
         if ph == "release":
@@ -1818,7 +1844,11 @@ class CycleModel:
                      geometry_ref={"hook_pin_y_B": self.cad.hook_pin_y_B, "hook_pin_r_mm": self.cad.hook_pin_r_mm},
                      source="draw_force"),
             self._bolt_part(),
-        ]
+        ] + ([PartInfo(id=pid, label=f"iglidur cushion on the {what}", kind="rigid_xz",
+                       reference=f"origin = the {what} centre (y 0); angle 0 = long axis along +X; turned to the "
+                       "tangent of the slot path there (TWIN-COCK display placement, cycle_smooth.cushion_poses)",
+                       source="carriage pose + stow_kinematics paths")
+              for pid, what in cs_mod.CUSHIONS.items()] if self.smooth else [])
 
     def _bolt_part(self) -> PartInfo:
         sd = self.shot
