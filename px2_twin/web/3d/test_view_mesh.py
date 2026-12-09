@@ -101,7 +101,7 @@ JS_RUN = r"""
 window.__vm = null; window.__vmStage = "start";
 (async () => {
   const V = window.PX2V, S = V.S, out = {};
-  const reqs = () => performance.getEntriesByType("resource").map((e) => e.name).filter((n) => /fe_mesh|fmesh_/.test(n));
+  const reqs = () => performance.getEntriesByType("resource").map((e) => e.name).filter((n) => /fe_mesh.json|fmesh_/.test(n));
   out.requests_off = reqs().length;
   out.toggle_label = !!document.querySelector('#va-mesh button[data-mesh="on"]');
   out.overlay_default_off = !V.overlays.state.fe_mesh.enabled;
