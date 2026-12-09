@@ -426,5 +426,20 @@
    ],
    "match": true
   }
+ },
+ "assembly_left": {
+  "file": "RiserLeft_assembly.step",
+  "parts": [
+   "RiserLeft#1",
+   "TopCylLimbRetainer#1",
+   "BottomCylLimbRetainer#1",
+   "RearLimbHolder#1",
+   "FrontLimbHolder#1"
+  ],
+  "n_volumes": 1,
+  "volume_parts_mm3": 54711.86,
+  "volume_fused_mm3": 54713.8,
+  "volume_diff_pct": 0.0036,
+  "sha256": "b07fea3378985f23bc14fda4fe06367a7ce2ec9ce7923a6b736353b376554d6a"
  }
 }

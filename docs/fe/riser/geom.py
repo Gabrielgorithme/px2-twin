@@ -145,7 +145,52 @@ def check(found: dict | None = None) -> dict:
     return res
 
 
+ASSEMBLY_LEFT = OUT_DIR / "RiserLeft_assembly.step"
+ASSEMBLY_PARTS = ["RiserLeft#1", "TopCylLimbRetainer#1", "BottomCylLimbRetainer#1", "RearLimbHolder#1",
+                  "FrontLimbHolder#1"]
+
+
+def fuse_left() -> dict:
+    """RiserLeft with the parts screwed to it (upper and lower retainer, rear and front holder) fused into one solid:
+    every face the parts share with the riser becomes bonded (the preloaded screwed joints, no slip, assumed). The
+    retainer flange rim (r 12.35 in a r 12.5 pocket) and boss (r 4.85 in r 5.0) have 0.15 mm clearance and stay free.
+    Written once; never rewritten (its bytes are in the FE cache key)."""
+    import gmsh
+    if ASSEMBLY_LEFT.is_file():
+        return {"file": ASSEMBLY_LEFT.name, "skipped": "exists"}
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    try:
+        tags, vols = [], []
+        for part in ASSEMBLY_PARTS:
+            v = [x for x in gmsh.model.occ.importShapes(str(step_path(part))) if x[0] == 3]
+            tags.append(v)
+        gmsh.model.occ.synchronize()
+        vols = [gmsh.model.occ.getMass(3, t[0][1]) for t in tags]
+        gmsh.model.occ.fuse(tags[0], [x for t in tags[1:] for x in t])
+        gmsh.model.occ.removeAllDuplicates()
+        gmsh.model.occ.synchronize()
+        ent = gmsh.model.getEntities(3)
+        vf = sum(gmsh.model.occ.getMass(3, t) for _, t in ent)
+        gmsh.write(str(ASSEMBLY_LEFT))
+        rec = {"file": ASSEMBLY_LEFT.name, "parts": ASSEMBLY_PARTS, "n_volumes": len(ent),
+               "volume_parts_mm3": round(sum(vols), 2), "volume_fused_mm3": round(vf, 2),
+               "volume_diff_pct": round((vf - sum(vols)) / sum(vols) * 100.0, 4),
+               "sha256": hashlib.sha256(ASSEMBLY_LEFT.read_bytes()).hexdigest()}
+        print(rec, flush=True)
+        return rec
+    finally:
+        gmsh.finalize()
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "fuse":
+        rec = fuse_left()
+        d = json.loads(CHECK.read_text(encoding="utf-8"))
+        if "sha256" in rec:
+            d["assembly_left"] = rec
+            CHECK.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
+        sys.exit(0)
     what = sys.argv[1] if len(sys.argv) > 1 else "check"
     f = extract() if what == "extract" else None
     check(f)

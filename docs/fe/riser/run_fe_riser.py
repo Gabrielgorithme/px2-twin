@@ -312,6 +312,84 @@ def run_hold() -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------------------------- riser model
+ASSEMBLY_LEFT = INPUTS / "RiserLeft_assembly.step"
+RISER_SEAT_BODY = fe.fix({"plane": ["z", 23.0], "normal": [0, 0, -1], "tol": 0.03,
+                          "box": [[-306.2, 0.0, 22.9], [-235.5, 17.8, 23.1]]})
+RISER_SEAT_CLAMP = fe.fix({"plane": ["z", 27.0], "normal": [0, 0, 1], "tol": 0.03,
+                           "box": [[-305.7, 0.0, 26.9], [-241.8, 18.5, 27.1]]})
+HOLDER_X = (-347.0, -313.0)  # RearLimbHolder#1 box x -345.9..-314.5: its load faces only, never the riser's
+
+
+def _web_ring_peak() -> list:
+    """Peak search on the riser itself around the retainer pocket: the web between the two seats (z 22.2..24.6, the
+    bosses excluded) and the pocket wall ring r 12.6..16.8 about the post axis over the riser thickness."""
+    return [{"box": [[AX[0] - 12.4, AX[1] - 12.4, 22.2], [AX[0] + 12.4, AX[1] + 12.4, 24.6]]},
+            {"cyl": [AX, Z, 14.7], "tol": 2.1, "box": [[-400.0, -200.0, 19.1], [-200.0, 200.0, 27.8]]}]
+
+
+def riser_not_converged() -> list[dict]:
+    """Edges of the bonded (fused) interfaces: the retainer flange's outer edge on the pocket floor (r 12.35 on the
+    r 12.5 pocket, z 25.9 upper, 20.9 lower): a sharp re-entrant corner of the bonded-joint model, never quoted."""
+    out = []
+    for z_ in (25.9, 20.9):
+        for k in range(12):
+            a = math.radians(30.0 * k)
+            out.append(dict(where=f"retainer flange edge on the pocket floor (z {z_}, {30 * k} deg)",
+                            at_B=[AX[0] + 12.4 * math.cos(a), AX[1] + 12.4 * math.sin(a), z_], radius_mm=1.0,
+                            note="edge of the bonded seat (preloaded joint modelled as fused): support-model corner"))
+    return out
+
+
+def riser_case(lc: dict, h: float = 1.5) -> dict:
+    """RiserLeft#1 with the parts screwed to it fused on their shared faces (docs/fe/riser/geom.py fuse_left), held
+    bonded on its body seat (z 23, under the four M4x18 and the M4x12 countersunk) and under the RiserClamp (z 27):
+    preloaded joints, no slip (assumed). Loaded by the same limb tractions as the part models: crown line load on the
+    upper (TopCylLimbRetainer#1) and lower (BottomCylLimbRetainer#1) retainer, rear flats and butt push on the
+    RearLimbHolder; no cushion (default root model)."""
+    ret_u = retainer_case("TopCylLimbRetainer#1", lc)
+    ret_l = retainer_case("BottomCylLimbRetainer#1", lc)
+    rh = rear_holder_case(lc)
+    loads = list(ret_u["loads"]) + list(ret_l["loads"])
+    for ld in rh["loads"]:
+        on = dict(ld["on"])
+        lo, hi = on["box"]
+        on["box"] = [[HOLDER_X[0], lo[1], lo[2]], [HOLDER_X[1], hi[1], hi[2]]]
+        loads.append(dict(ld, on=on))
+    return dict(
+        name=f"riser_RiserLeftAsm_{lc['name']}",
+        geometry=str(ASSEMBLY_LEFT),
+        material="6061-T6",
+        fix=[RISER_SEAT_BODY, RISER_SEAT_CLAMP],
+        loads=loads,
+        h=h,
+        refine=[{"at": [AX[0], AX[1], 23.4], "r": 15.0, "h": 0.8}],
+        peak_in=_web_ring_peak(),
+        not_converged=riser_not_converged(),
+        second_order_linear=1,
+        high_order_optimize=0,
+        allowable=ALLOW_6061,
+    )
+
+
+RISER_RUNS = ("latched_E40", "shot_154gr_E40", "dry_fire_EA300_E40")
+
+
+def run_riser(runs=RISER_RUNS) -> dict:
+    lcs = load_cases()
+    out = {}
+    for st in runs:
+        c = riser_case(lcs[st])
+        slot = c["name"]
+        print(f"--- {slot}", flush=True)
+        r = solve_retry(slot, c)
+        out[slot] = dict(part="RiserLeft#1", state=st, fe_key=r["key"], load=lcs[st], **post_spots(r),
+                         reaction_audit=r.get("reaction_audit"), warnings=r.get("warnings") or [])
+        del r
+        gc.collect()
+    return out
+
+
 RIGHT_RUNS = (("FrontLimbHolder#2", "latched_E40"), ("TopCylLimbRetainer#3", "latched_E40"),
               ("BottomCylLimbRetainer#2", "latched_E40"), ("RearLimbHolder#2", "latched_E40"),
               ("RearLimbHolder#2", "shot_154gr_E40"), ("RearLimbHolder#2", "dry_fire_EA300_E40"))
@@ -353,6 +431,8 @@ def main() -> None:
         for runs in (RET_RUNS[:2], None, RET_RUNS[2:], "right"):
             res["cases"].update(run_hold() if runs is None else run_right() if runs == "right" else run_ret(runs))
             save()
+    if a.stage == "riser":
+        res["cases"].update(run_riser())
     if a.stage == "right":
         res["cases"].update(run_right())
     if a.stage == "ret":
