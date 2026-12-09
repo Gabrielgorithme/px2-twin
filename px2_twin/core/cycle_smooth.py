@@ -31,7 +31,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-VERSION = "1.2.0"  # STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
+VERSION = "1.3.0"  # TWIN-COCK: iglidur cushions posed on their pins along the slot. 1.2.0 STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
 DENSE_TOL_MM = 1.0  # stated: drawn shot motion within 1 mm of shot_dynamics' native samples (straight-line blend)
 DENSE_ARM_MM = 40.0  # lever arm turning the cam and tip angles into mm for the thinning (assumed part size)
 BOLT_SHAFT_R_MM = 2.5  # BAL-08 Ø5 shaft (px2_twin/sims/bolt/bolts_v1.json shaft.od_mm), assumed design value
@@ -223,3 +223,54 @@ def taut_half(x_hold: float, circles, tangent_xy) -> list[tuple[float, float]]:
             k = (k + 1) % len(H)
             out.append(H[k])
     return [(float(x), float(y)) for x, y in out]
+
+
+# ---------------------------------------------------------------------------- TWIN-COCK: the iglidur cushions
+# Each oblong slider turns freely on its pin and is held by its slot walls, so it lies along the slot where its pin
+# is (the real block slides in its slot); it is not carried rigidly with the carriage. Display placement from the
+# kinematics the carriage pose already comes from: pin centre = the carriage pin (frames.c_to_b), long axis = the
+# tangent of the path that pin runs on, in the direction of forward travel:
+#   rear pin: the straight rear slot (+X);
+#   front pin: the straight front slot (+X), or on stow_kinematics' front arc the clockwise tangent;
+#   closer rod: the straight front slot (+X) while the carriage is upright, else the tangent of stow_kinematics'
+#   closer-rod path (its samples) at the nearest point.
+CUSHIONS = {"cushion_rear": "rear pin", "cushion_front": "front pin", "cushion_closer": "closer rod"}
+ON_ARC_MM = 0.5  # a front pin within this of the arc radius, ahead of the arc centre, is on the stow curve
+
+
+def _deg(dx: float, dz: float) -> float:
+    """RigidPose XZ angle (axis (0,-1,0): from +X toward +Z) of the direction (dx, dz)."""
+    return math.degrees(math.atan2(dz, dx))
+
+
+def cushion_poses(rear_xz, tilt_deg: float, front_c, closer_c, arc_c, arc_r: float,
+                  closer_path) -> dict[str, tuple[tuple[float, float], float]]:
+    """{cushion id: ((pin x, pin z), angle_deg)} for a carriage at rear pin ``rear_xz``, tilt ``tilt_deg``.
+
+    ``front_c`` / ``closer_c``: the pins in carriage frame C (rear pin origin); ``arc_c`` / ``arc_r``: the front pin's
+    stow arc; ``closer_path``: the closer rod's (x, z) along the stow, in the order of forward travel."""
+    th = math.radians(tilt_deg)
+    c, s_ = math.cos(th), math.sin(th)
+
+    def to_b(p):
+        return (rear_xz[0] + p[0] * c - p[1] * s_, rear_xz[1] + p[0] * s_ + p[1] * c)
+
+    front, closer = to_b(front_c), to_b(closer_c)
+    dx, dz = front[0] - arc_c[0], front[1] - arc_c[1]
+    a_front = -math.degrees(math.atan2(dx, dz)) if dx > 0.0 and abs(math.hypot(dx, dz) - arc_r) <= ON_ARC_MM else 0.0
+    a_closer = 0.0
+    if abs(tilt_deg) > 1e-9 and len(closer_path) >= 2:
+        best = None
+        for (x0, z0), (x1, z1) in zip(closer_path[:-1], closer_path[1:]):
+            ux, uz = x1 - x0, z1 - z0
+            L2 = ux * ux + uz * uz
+            if L2 <= 0.0:
+                continue
+            t = min(1.0, max(0.0, ((closer[0] - x0) * ux + (closer[1] - z0) * uz) / L2))
+            d = math.hypot(x0 + t * ux - closer[0], z0 + t * uz - closer[1])
+            if best is None or d < best[0]:
+                best = (d, ux, uz)
+        if best is not None:
+            a_closer = _deg(best[1], best[2])
+    return {"cushion_rear": ((float(rear_xz[0]), float(rear_xz[1])), 0.0),
+            "cushion_front": (front, a_front), "cushion_closer": (closer, a_closer)}

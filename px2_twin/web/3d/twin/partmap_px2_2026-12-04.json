@@ -144,28 +144,18 @@
   "carriage": {
    "animated": true,
    "nodes": [
-    "2x1 Oblong Slider Trimmed#1",
-    "2x1 Oblong Slider#1",
-    "2x1 Oblong Slider#2",
-    "2x2 Oblong Slider#1",
-    "2x2 Oblong Slider#2",
-    "2x2 Oblong Slider_RearPin_D5#1",
-    "2x2 Oblong Slider_RearPin_D5#2",
     "3x33 Dowel#1",
     "3x7.5 Dowel#1",
     "3x7.5 Dowel#2",
-    "4.3x0 Oblong Slider#1",
-    "4.3x0 Oblong Slider#2",
     "5x33 Dowel#1",
     "M3 4mm Thick Spacer#1",
     "M3x20 Countersunk#1",
     "M5 4mm Thick Spacer#1",
-    "Mirror2x1 Oblong Slider Trimmed#1",
     "PlateSliderV3#1",
     "PlateSliderV3_M#1",
     "SliderSpacer#1"
    ],
-   "n_nodes": 20,
+   "n_nodes": 10,
    "cad_pose": {
     "origin_B": [
      -19.1773,
@@ -691,6 +681,217 @@
    "residual_mm": 0.11,
    "reason": null,
    "straight_tip_segment_mm": 47.0
+  },
+  "cushion_rear": {
+   "animated": true,
+   "nodes": [
+    "2x2 Oblong Slider_RearPin_D5#1",
+    "2x2 Oblong Slider_RearPin_D5#2",
+    "4.3x0 Oblong Slider#1",
+    "4.3x0 Oblong Slider#2"
+   ],
+   "n_nodes": 4,
+   "cad_pose": {
+    "origin_B": [
+     -19.1773,
+     0.0,
+     6.0
+    ],
+    "axis_B": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "angle_deg": 0.0
+   },
+   "method": "TWIN-COCK (tools/twin_cushions.py): origin = the carriage's rear pin placed with the carriage cad_pose; angle = long axis of the oblong's mesh vertices in XZ (mean over the nodes), the end nearest the slot's forward tangent",
+   "reference_points": [
+    {
+     "point": "2x2 Oblong Slider_RearPin_D5#1 long axis",
+     "feature": "2x2 Oblong Slider_RearPin_D5#1",
+     "angle_deg": 0.0,
+     "slot_tangent_deg": 0.0,
+     "off_tangent_deg": 0.0,
+     "centroid_B": [
+      -18.6772,
+      12.5219,
+      6.0
+     ]
+    },
+    {
+     "point": "2x2 Oblong Slider_RearPin_D5#2 long axis",
+     "feature": "2x2 Oblong Slider_RearPin_D5#2",
+     "angle_deg": 0.0,
+     "slot_tangent_deg": 0.0,
+     "off_tangent_deg": 0.0,
+     "centroid_B": [
+      -18.6772,
+      -12.5219,
+      6.0
+     ]
+    },
+    {
+     "point": "4.3x0 Oblong Slider#1 long axis",
+     "feature": "4.3x0 Oblong Slider#1",
+     "angle_deg": 0.0,
+     "slot_tangent_deg": 0.0,
+     "off_tangent_deg": 0.0,
+     "centroid_B": [
+      -18.301,
+      5.35,
+      6.0
+     ]
+    },
+    {
+     "point": "4.3x0 Oblong Slider#2 long axis",
+     "feature": "4.3x0 Oblong Slider#2",
+     "angle_deg": 0.0,
+     "slot_tangent_deg": 0.0,
+     "off_tangent_deg": 0.0,
+     "centroid_B": [
+      -18.301,
+      -5.35,
+      6.0
+     ]
+    }
+   ],
+   "residual_mm": 0.0,
+   "reason": null,
+   "ride_with": "carriage",
+   "slot_tangent_at_cad_pose_deg": 0.0,
+   "slot_tangent_source": "straight rear slot, +X"
+  },
+  "cushion_front": {
+   "animated": true,
+   "nodes": [
+    "2x1 Oblong Slider#1",
+    "2x1 Oblong Slider#2",
+    "2x2 Oblong Slider#1",
+    "2x2 Oblong Slider#2"
+   ],
+   "n_nodes": 4,
+   "cad_pose": {
+    "origin_B": [
+     1.2849,
+     0.0,
+     -4.1143
+    ],
+    "axis_B": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "angle_deg": -104.0
+   },
+   "method": "TWIN-COCK (tools/twin_cushions.py): origin = the carriage's front pin placed with the carriage cad_pose; angle = long axis of the oblong's mesh vertices in XZ (mean over the nodes), the end nearest the slot's forward tangent",
+   "reference_points": [
+    {
+     "point": "2x1 Oblong Slider#1 long axis",
+     "feature": "2x1 Oblong Slider#1",
+     "angle_deg": -104.0,
+     "slot_tangent_deg": -104.0056,
+     "off_tangent_deg": 0.0056,
+     "centroid_B": [
+      1.2853,
+      4.8952,
+      -4.1127
+     ]
+    },
+    {
+     "point": "2x1 Oblong Slider#2 long axis",
+     "feature": "2x1 Oblong Slider#2",
+     "angle_deg": -104.0,
+     "slot_tangent_deg": -104.0056,
+     "off_tangent_deg": 0.0056,
+     "centroid_B": [
+      1.2853,
+      -4.8952,
+      -4.1127
+     ]
+    },
+    {
+     "point": "2x2 Oblong Slider#1 long axis",
+     "feature": "2x2 Oblong Slider#1",
+     "angle_deg": -104.0,
+     "slot_tangent_deg": -104.0056,
+     "off_tangent_deg": 0.0056,
+     "centroid_B": [
+      1.2853,
+      12.532,
+      -4.1127
+     ]
+    },
+    {
+     "point": "2x2 Oblong Slider#2 long axis",
+     "feature": "2x2 Oblong Slider#2",
+     "angle_deg": -104.0,
+     "slot_tangent_deg": -104.0056,
+     "off_tangent_deg": 0.0056,
+     "centroid_B": [
+      1.2853,
+      -12.532,
+      -4.1127
+     ]
+    }
+   ],
+   "residual_mm": 0.0,
+   "reason": null,
+   "ride_with": "carriage",
+   "slot_tangent_at_cad_pose_deg": -104.0056,
+   "slot_tangent_source": "clockwise tangent of the stow arc about (-15.2097, 0.0) R 17.0"
+  },
+  "cushion_closer": {
+   "animated": true,
+   "nodes": [
+    "2x1 Oblong Slider Trimmed#1",
+    "Mirror2x1 Oblong Slider Trimmed#1"
+   ],
+   "n_nodes": 2,
+   "cad_pose": {
+    "origin_B": [
+     -7.1114,
+     0.0,
+     7.9275
+    ],
+    "axis_B": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "angle_deg": -95.9895
+   },
+   "method": "TWIN-COCK (tools/twin_cushions.py): origin = the carriage's closer pin placed with the carriage cad_pose; angle = long axis of the oblong's mesh vertices in XZ (mean over the nodes), the end nearest the slot's forward tangent",
+   "reference_points": [
+    {
+     "point": "2x1 Oblong Slider Trimmed#1 long axis",
+     "feature": "2x1 Oblong Slider Trimmed#1",
+     "angle_deg": -95.9895,
+     "slot_tangent_deg": -60.074,
+     "off_tangent_deg": -35.9155,
+     "centroid_B": [
+      -7.019,
+      4.8499,
+      7.9005
+     ]
+    },
+    {
+     "point": "Mirror2x1 Oblong Slider Trimmed#1 long axis",
+     "feature": "Mirror2x1 Oblong Slider Trimmed#1",
+     "angle_deg": -95.9895,
+     "slot_tangent_deg": -60.074,
+     "off_tangent_deg": -35.9155,
+     "centroid_B": [
+      -7.019,
+      -4.8499,
+      7.9005
+     ]
+    }
+   ],
+   "residual_mm": 0.0,
+   "reason": null,
+   "ride_with": "carriage",
+   "slot_tangent_at_cad_pose_deg": -60.074,
+   "slot_tangent_source": "the closer rod's path at the CAD pose (stow arc construction), forward"
   }
  },
  "limbs": {
@@ -911,7 +1112,7 @@
   "per_group": {
    "lever": 5,
    "midarm": 5,
-   "carriage": 20,
+   "carriage": 10,
    "nut": 1,
    "sear": 12,
    "trigger": 8,
@@ -922,7 +1123,10 @@
    "limbs": 4,
    "string": 1,
    "static": 110,
-   "unassigned": 0
+   "unassigned": 0,
+   "cushion_rear": 4,
+   "cushion_front": 4,
+   "cushion_closer": 2
   },
   "complete": true
  },
