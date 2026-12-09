@@ -45,6 +45,7 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
     - A black (OLED) theme is wanted (VIEW-BLACK).
     - **FE colour scale (Gabriel 12-09):** the classic Abaqus 12-band rainbow, blue → light blue → cyan → green → yellow → orange → red, with no purple; above 1.0 it shows dark red #8B0000. The effort scale is unchanged.
     - **Riser (Gabriel 12-09, FE-RISER):** "Test change approved for failing riser": the RiserLeft dry-fire slot end (344.7 MPa against yield 276 MPa, margin 0.80, converged) is recorded as a failing spot, and only that spot is exempt from the u < 1 test. No resize until the twin is complete. "Riser mirrored I don't see any issue with that": RiserRight shows RiserLeft's fields mirrored, tagged approximate. Its own solve and the global dry-fire record wait for Winder.
+    - **Riser bodies 7075-T6 (Gabriel 12-09):** "In this case I'll make it 7075". RiserLeft and RiserRight use 7075-T6, Sy 503 MPa, so the slot end is about 345 / 503, margin about 1.46. The retainers, limb holders and RiserClamp stay 6061-T6. The CAD still says 6061-T6 until the next CAD pass: use 7075-T6. FE-RISER-MAT applies it.
 - **Cam: 7075-T6** (Gabriel, 12-03; the CAD's 6061-T6 was never confirmed). **Machining fixtures (Gabriel):** a 10 mm expanding pin in the bearing bore (bore stays ≥ Ø10) and one in a string post hole of at least Ø6: the H1 cable eye post keeps its Ø6.97 through hole; the R4.0 primary post stays solid.
 
 ## 3. Trigger (TRIG-14, TRIG-23 → TRIG-03 → TRIG-CHK1, TRIG-CHK2 → CAD)

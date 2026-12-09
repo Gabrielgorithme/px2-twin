@@ -2509,6 +2509,24 @@
     "On a pass the accuracy tag is removed; the other trigger fields are byte-identical.",
     "docs/handoffs/FE-TRIG2.md with ## Decisions."
    ]
+  },
+  {
+   "id": "FE-RISER-MAT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-RISER"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_riser.py",
+   "title": "Riser bodies in 7075-T6 (Gabriel 12-09: \"In this case I'll make it 7075\"): stiffness effect, every riser-body allowable and field re-quoted at Sy 503 MPa, failing-spot test exemption removed if nothing fails",
+   "spec": "run2/specs/FE-RISER-MAT.md; docs/handoffs/FE-RISER.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "Every RiserLeft/RiserRight allowable is 503 MPa (7075-T6, Gabriel 12-09), and the stiffness effect of E 68.9 -> 71.7 GPa is stated with its number.",
+    "The twin's riser-body fields read the new u; every other field is byte-identical; export-all twice gives 0 exported the second time.",
+    "If no riser spot fails, FE-RISER's failing-spot exemption in the u<1 test is removed; a remaining fail is stated plainly with its number.",
+    "docs/handoffs/FE-RISER-MAT.md with ## Decisions."
+   ]
   }
  ]
 }
