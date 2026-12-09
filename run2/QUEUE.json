@@ -2547,6 +2547,21 @@
    ]
   },
   {
+   "id": "FIX-FETEX",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py tests/test_twin_motion_check.py tests/test_cycle_contract.py",
+   "title": "Main red: test_fe_tex.py fails on main since TWIN-COCK (background full suite 18:16); find the cause by number and fix it in code",
+   "spec": "run2/specs/FIX-FETEX.md; run2_state/MAIN_RED.md; docs/handoffs/TWIN-COCK.md; docs/handoffs/FE-MOVE.md",
+   "acceptance": [
+    "px2_twin/web/3d/test_fe_tex.py passes in full on the branch, run alone; output quoted in the handoff with pass: true and sample_step_ratio.",
+    "Cause named with evidence (main vs 53aba6ef9d); no wait, threshold or check changed; TWIN-COCK's motion checks still pass.",
+    "docs/handoffs/FIX-FETEX.md with ## Decisions."
+   ]
+  },
+  {
    "id": "VIEW-MESH",
    "tier": 2,
    "mode": "auto",
