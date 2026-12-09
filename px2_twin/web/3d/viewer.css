@@ -162,6 +162,7 @@ body:not(.build-mode) #shot-bar, body:not(.build-mode) #hud { display: none; }
 .ev-mark.ev-exit, .ev-mark.ev-stop_peak { border-left-color: #ff9f6b; } .ev-mark.ev-exit span, .ev-mark.ev-stop_peak span { color: #ff9f6b; }
 /* TWIN-10: effort colours (legend, part tags, panel) and force families */
 #effort-legend { font-size: 11px; }
+.fe-ctrl-box { margin: 4px 0; } .fe-ctrl-box > summary { cursor: pointer; font-size: 11px; }
 .ef-modes label { margin-right: 8px; cursor: pointer; }
 .ef-bar { height: 12px; border-radius: 2px; margin: 4px 0 0; border: 1px solid var(--line); }
 .ef-ticks { position: relative; height: 14px; font-size: 10px; }

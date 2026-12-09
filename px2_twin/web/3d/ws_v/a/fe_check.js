@@ -1,16 +1,19 @@
 // GPU-1 / FE-TEX headless self-check (?build=p2_pick&fecheck=1): numbers only, no screenshots.
-// Checks: vertexProbe (all vertices at 3 scales), rampProbe (continuous + 10 bands + >1.0 red + flag 1 magenta),
+// Checks: vertexProbe (all vertices at 3 scales), rampProbe (continuous + 12 bands + >1.0 dark red + flag 1 magenta),
 // zero GL uploads over 60 sample steps, <= 2 FE shader programs across both looks, paint() medians (demo + synthetic),
 // outline contrast lumFromHist vs exact mean at 5 scales, one flat-lit screen pixel at governing peak, legend,
 // mirror part, non-FE parts, outlines, and past_yield / not_converged / nonlinear / superposition / stale guards.
 import * as THREE from "three";
-import { effortBands, effortColour, OVER_LIMIT, setEffortBands } from "../../effort.js";
 import {
   basisTexture,
   expandScales,
+  FE_BANDS,
   FE_FRAG_MAIN,
   FE_FRAG_PARS,
   FE_KMAX,
+  FE_OVER_LIMIT,
+  feBands,
+  feColour,
   FE_VERT_MAIN,
   FE_VERT_PARS,
   FEStressView,
@@ -236,24 +239,18 @@ function countSampleSweepUploads(V, steps = 60) {
 }
 
 function exactMeanLum(uArr, flags, scale, bands) {
-  const keep = effortBands();
-  setEffortBands(bands);
-  const overC = new THREE.Color(OVER_LIMIT);
+  const overC = new THREE.Color(FE_OVER_LIMIT);
   const ncC = new THREE.Color(NOT_CONVERGED_COLOUR);
   const tmp = new THREE.Color();
   let sum = 0;
-  try {
-    for (let v = 0; v < uArr.length; v++) {
-      if (flags[v] === 1) {
-        sum += 0.2126 * ncC.r + 0.7152 * ncC.g + 0.0722 * ncC.b;
-      } else {
-        const uVal = uArr[v] * scale;
-        const c = uVal > 1.0 ? overC : tmp.set(effortColour(uVal));
-        sum += 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
-      }
+  for (let v = 0; v < uArr.length; v++) {
+    if (flags[v] === 1) {
+      sum += 0.2126 * ncC.r + 0.7152 * ncC.g + 0.0722 * ncC.b;
+    } else {
+      const uVal = uArr[v] * scale;
+      const c = uVal > 1.0 ? overC : tmp.set(feColour(uVal, bands));
+      sum += 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
     }
-  } finally {
-    setEffortBands(keep);
   }
   return sum / uArr.length;
 }
@@ -585,20 +582,18 @@ export async function runFeCheck() {
   res.live_ok = res.live.status !== "exact" && res.vertex_probe.live.max_abs_err < 1e-4;
 
   mark("before_5b");
-  // 5b. Ramp probe: continuous, 10 bands, red above 1.0, magenta flag 1
-  const keepBands = effortBands();
-  try {
+  // 5b. Ramp probe: continuous, the FE scale's 12 bands, dark red above 1.0, magenta flag 1
+  {
     const rampRes = {};
-    for (const bands of [0, 10]) {
+    for (const bands of [0, FE_BANDS]) {
       const r = rampProbe(bands, 0, renderer);
-      setEffortBands(bands);
       let worst = 0, skipped = 0, bad = 0, redWorst = 0;
-      const expRed = hex(OVER_LIMIT);
+      const expRed = hex(FE_OVER_LIMIT);
       for (let j = 0; j < r.W; j++) {
         const u = r.uAt(j);
         const edge = Math.abs(u - 1) < 0.0012 || (bands && u > 0 && u < 1 && Math.abs(u * bands - Math.round(u * bands)) < 0.012);
         if (edge) { skipped++; continue; }
-        const ex = hex(effortColour(u));
+        const ex = hex(feColour(u, bands));
         const d = Math.max(...[0, 1, 2].map((c) => Math.abs(r.px[4 * j + c] - ex[c])));
         worst = Math.max(worst, d);
         if (d > 1) bad++;
@@ -606,9 +601,9 @@ export async function runFeCheck() {
           redWorst = Math.max(redWorst, ...[0, 1, 2].map((c) => Math.abs(r.px[4 * j + c] - expRed[c])));
         }
       }
-      rampRes[bands ? "bands10" : "continuous"] = { worst_diff_255: worst, pixels_over_1: bad, red_above_1_diff: redWorst, edge_skipped: skipped };
+      rampRes[bands ? "bands12" : "continuous"] = { worst_diff_255: worst, pixels_over_1: bad, red_above_1_diff: redWorst, edge_skipped: skipped };
     }
-    const rn = rampProbe(10, 1, renderer);
+    const rn = rampProbe(FE_BANDS, 1, renderer);
     const expNc = hex(NOT_CONVERGED_COLOUR);
     const ncDiff = Math.max(...[0, 1, 2].map((c) => Math.abs(rn.px[2800 + c] - expNc[c])));
     rampRes.not_converged_rgb = [rn.px[2800], rn.px[2801], rn.px[2802]];
@@ -616,10 +611,8 @@ export async function runFeCheck() {
     res.ramp_probe = rampRes;
     res.ramp_probe_ok =
       rampRes.continuous.pixels_over_1 === 0 && rampRes.continuous.red_above_1_diff <= 1 &&
-      rampRes.bands10.pixels_over_1 === 0 && rampRes.bands10.red_above_1_diff <= 1 &&
+      rampRes.bands12.pixels_over_1 === 0 && rampRes.bands12.red_above_1_diff <= 1 &&
       ncDiff === 0;
-  } finally {
-    setEffortBands(keepBands);
   }
 
   mark("before_5c");
@@ -661,7 +654,7 @@ export async function runFeCheck() {
   mark("before_5d");
   // 5d. Outline contrast: lumFromHist within 0.02 of exact mean luminance at 5 scales
   const histScales = [0.5, 1.0, 1.5, 2.5, 5.0];
-  const activeBands = effortBands();
+  const activeBands = feBands();
   res.outline_hist = histScales.map((s) => {
     const hLum = lumFromHist(fdMid.hist, s, activeBands);
     const exLum = exactMeanLum(fdMid.u, fdMid.flags, s, activeBands);
@@ -715,7 +708,7 @@ export async function runFeCheck() {
     const pxY = Math.max(0, Math.min(h - 1, Math.floor((ndc.y * 0.5 + 0.5) * h)));
     const pix = new Uint8Array(4);
     gl.readPixels(pxX, pxY, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pix);
-    const expPix = hex(effortColour(fdMid.u[iPeak]));
+    const expPix = hex(feColour(fdMid.u[iPeak], feBands()));
     const pixDiff = Math.max(Math.abs(pix[0] - expPix[0]), Math.abs(pix[1] - expPix[1]), Math.abs(pix[2] - expPix[2]));
     res.screen_pixel = {
       px: [pxX, pxY],
