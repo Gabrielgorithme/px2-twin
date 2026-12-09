@@ -38,7 +38,22 @@ not exist at 53aba6ef9d.
 - `cycle_smooth.VERSION` not bumped: the answers are bit-identical, so cached answers stay valid.
 
 ## Test output
-See the result block of the session. `test_fe_tex.py` after the fix: `scratch/fetex_fix.log`.
+`python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py` on c744d33f, alone (19:21-19:40; two other sessions' browser
+tests were running): 15 dots, exit 0. Extract of `va-fe-check`:
+
+```
+"phase_s": {"ready": 35.3, "before_3": 143.7, "before_8": 259.6, "before_9": 353.6, "end": 525.7},
+"dmesh": {"sample_step_ratio": 1.111, ...},
+"fe_live": {"fallback_scale_calls": 1, "fallback_ok": true, ...},
+"moving": {"frame_ratio": 1.045, ..., "pass": true},
+"console_errors": [],
+"pass": true
+```
+
+The check finished in 525.7 s, inside the 600 s wait, under load. Caveat: the build and the answers of this run were
+partly on disk from the failing run before it, so this run does not prove that a cold merge run fits. The profile
+above is the proof that the TWIN-COCK cost is gone. If a cold run under load is still slow, the next thing to look at
+is the 90 s in section 2 (`before_2` -> `before_3`).
 
 ## Decisions
 - **Fix the cost, not the wait.** Alternatives: raise the 600 s wait (forbidden, DESIGN_LOCK section 5), or compute
@@ -47,3 +62,6 @@ See the result block of the session. `test_fe_tex.py` after the fix: `scratch/fe
 - **No 53aba6ef9d browser run.** A cold build of each tree costs ~12 min, and the PC was running two other sessions'
   copies of this same browser test at the time, which would have made a timing comparison worthless anyway. The
   profile attributes the added time to TWIN-COCK's code by name.
+
+Targeted: `python -m pytest -q tests/test_line_endings.py tests/test_twin_motion_check.py tests/test_cycle_contract.py`
+-> 50 passed, 1 skipped, exit 0 (TWIN-COCK's motion and cycle-contract checks unchanged).
