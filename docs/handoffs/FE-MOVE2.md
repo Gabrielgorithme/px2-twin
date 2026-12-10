@@ -34,6 +34,28 @@ only when the re-meshed `.inp` is byte-identical to the solved one, and for fram
 18,437,597 bytes: gmsh with several threads is not repeatable), so it refused and wrote nothing. `move2.py bg` now
 uses 7,200 s (the runner's cap).
 
+## Continuation 6: two-density check at the front screw holes (`move2.json` `convergence_front_holes_first`, `simulated`)
+The planned pair (FRONT_BALLS at h 0.25 vs h 0.125) cannot be solved: sample 83's h 0.125 solve `be26a6588f043041`
+(308,028 nodes) **failed on Winder** at 06:05 after 221 s, `*ERROR in u_realloc: error allocating memory` while
+CalculiX built the matrix structure (exit 16, `.frd` empty). It is deterministic, so it was not re-queued, and
+sample 107's pair was not queued (its h 0.125 partner is the same size). The available pair, from cached solves only
+(`python docs/fe/fe_move/move2.py convf_first`, Decision 17): coarse = the first run's `conv_83_h0.5` `863fa757`
+(front holes only MID-BR's h 0.4 balls at y 5.5, so the hole-edge rings at the plate's h; 174,626 nodes), fine =
+`convf_83_fh0.25` `f69554c6` (the station and truth meshes' h 0.25 face balls; 198,425 nodes). Same pins (sample 83 as
+flat 3 mm patches), u = vm / 455, plate surface within 2.0 mm of each hole axis.
+
+| Sample | Front hole (x, z) | peak u coarse, at | peak u fh 0.25 (own nodes), at | change | max pointwise du | max du off the edge rings (> 0.3 mm from face and wall) |
+|---|---|---|---|---|---|---|
+| 83 | (9.5, 0.97) lower | 0.0403 at (8.12, 3.5, 1.79) | 0.0157 at (11.0, 7.5, 0.43) | coarse +158 % | 0.0284 | **0.0025** |
+| 83 | (10.28, 18) upper | 0.0404 at (9.68, 7.5, 19.46) | 0.0221 at (9.68, 7.5, 19.46) | coarse +83 % | 0.0183 | **0.0019** |
+| 107 | both | pending: `convf_107_fh0.25` `3e0a62ccc89320c8` not solved | | | | |
+
+Away from the hole-edge rings the two densities agree to du <= 0.0025 (u = 1 is the allowable), so the h 0.25 field is
+converged there. On the rings themselves (the hold and tie corner, singular) the coarse mesh reads 1.8 to 2.6 times
+higher, and its lower-hole peak sits where 051d2348's frame-83 far-field fail sat ((8.06, 3.5, 1.68)): that fail was
+the coarse mesh at a singular corner. The ring values are small (u <= 0.04) and mesh-dependent by nature; no third
+density was possible to bound them (out of memory at h 0.125).
+
 ## Continuation 2: option (b), front screw holes refined (`move2.py` `FRONT_BALLS`, all `simulated` unless marked)
 - **Where the fail sat.** Frame 83's two far vertices over 0.03 lie on the front lower screw hole's wall where it meets
   the plate face y 3.5. MID-BR's h 0.4 front-hole balls (r 2.0, centred at y 5.5) end 2.53 mm from that edge ring, so
@@ -243,6 +265,16 @@ Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
    `%.9g` coordinates; pin load 356 N). Guard (1) refuses frame 83's 03:52 orphan (its `.inp` was re-meshed at 03:56).
    The solved `.inp` is kept as `<job>.inp.solved` and restored afterwards. Alternative: keep byte identity (then no
    orphan can ever be read, and the queue lost frame 83 three times tonight).
+
+17. **Front-hole convergence from the cached pair (first-run h 0.5 mesh vs fh 0.25), not a re-queued h 0.125**
+   (continuation 6). The h 0.125 solve failed on Winder with an allocation error at 308,028 nodes; it would fail
+   again, and the 107 h 0.125 case is the same size. `move2.py convf_first` compares two solves already cached (no
+   Winder time): it shows the h 0.25 field converged off the singular edge rings (du <= 0.0025) and the old mesh
+   over-reading the rings. Alternatives: an h 0.18 partner (new solves, past this session's window); CalculiX with
+   the out-of-core or iterative solver (a tools/fe change outside this task).
+18. **Hand in with frame 83 and sample 107's front-hole pair as pending if not solved** (coordinator 06:12, DESIGN_LOCK
+   section 0). The field keeps its `approximate` label (option (a), Decision 13), so the remaining Winder solves only
+   add numbers to the accuracy note. Queued requests were left as they were.
 
 ## Next steps
 Option (a) is applied (Decision 13). Done in continuation 5 (12-10 06:05): frame 38 solved on Winder (3,481 s,
