@@ -23,7 +23,8 @@ sys.path.insert(0, str(REPO))
 from tools import fe  # noqa: E402
 from tools.fe.twin import FIELDS, _safe, map_to_twin  # noqa: E402
 from docs.fe.riser.register_fields import RISER_MODEL_EDGES, _on_twin  # noqa: E402
-from docs.fe.riser.run_fe_riser import OUT, RIGHT_DY, riser_not_converged, riser_rear_not_converged  # noqa: E402
+from docs.fe.riser.run_fe_riser import (OUT, RIGHT_DY, riser_flange_ring_dense, riser_not_converged,  # noqa: E402
+                                        riser_rear_not_converged)
 
 PART = "RiserRight#1"
 RES = Path(__file__).with_name("right_vs_mirror.json")
@@ -42,7 +43,9 @@ def _vm(d: Path, lc: str) -> tuple[np.ndarray, dict]:
 
 def compare(state: str, case: dict) -> dict:
     r = fe.load(case["fe_key"])
-    left = riser_not_converged() + riser_rear_not_converged() + list(RISER_MODEL_EDGES)
+    # the solved case's mask (riser_right_case): the dense flange ring for shot / dry fire, the 30-deg chain for latched
+    ring = riser_not_converged() if state == "latched_E40" else riser_flange_ring_dense()
+    left = ring + riser_rear_not_converged() + list(RISER_MODEL_EDGES)
     nc = _on_twin([dict(n, at_B=[n["at_B"][0], -n["at_B"][1] - RIGHT_DY, n["at_B"][2]]) for n in left], PART)
     out_dir = SCR
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -85,9 +88,16 @@ def compare(state: str, case: dict) -> dict:
 def main() -> None:
     cases = json.loads(OUT.read_text(encoding="utf-8"))["cases"]
     out = {"format": "px2.fe_riser_right_vs_mirror", "mirror_plane_y": -RIGHT_DY / 2.0, "tol_pct": TOL, "states": {}}
+    old = json.loads(RES.read_text(encoding="utf-8"))["states"] if RES.is_file() else {}
     for name, c in sorted(cases.items()):
         if name.startswith("riser_RiserRightAsm_"):
             st = name[len("riser_RiserRightAsm_"):]
+            if old.get(st, {}).get("right_fe_key") == c["fe_key"]:
+                # already compared: once a failing comparison registers the own solve, the twin field IS that
+                # solve, so comparing again would compare it with itself
+                out["states"][st] = old[st]
+                print(f"{st}: kept ({c['fe_key']} compared before)", flush=True)
+                continue
             res = compare(st, c)
             out["states"][st] = res
             print(f"{st}: FE {res['right_fe_peak_MPa']} vs mirror {res['mirror_fe_peak_MPa']} MPa "

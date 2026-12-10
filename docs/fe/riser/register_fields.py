@@ -219,8 +219,13 @@ def build() -> dict:
             entries.append(dict(e, part="RiserRight#1", fe_key=own["fe_key"], study="FE-RISER2",
                                 load=e["load"].replace("both left limbs", "both right limbs (loads mirrored)"),
                                 source=f"FE-RISER2 (docs/fe/riser/run_fe_riser.py riser_right_case, {own['state']})",
+                                # the solved case's own mask: the dense flange ring for shot and dry fire
+                                # (riser_right_case, session 3), the left mask for latched (unchanged)
                                 not_converged=_on_twin([dict(n, at_B=[n["at_B"][0], -n["at_B"][1] - RIGHT_DY,
-                                                                      n["at_B"][2]]) for n in e["not_converged"]],
+                                                                      n["at_B"][2]])
+                                                        for n in (e["not_converged"] if own["state"] == "latched_E40"
+                                                                  else riser_flange_ring_dense()
+                                                                  + riser_rear_not_converged() + RISER_MODEL_EDGES)],
                                                        "RiserRight#1"),
                                 display_mesh_note="twin GLB RiserRight is not a closed solid: twin-vertex field only"))
             continue
