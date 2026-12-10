@@ -75,6 +75,12 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
   that passes again is taken off it. A cycle with nothing red sets `green_sha` and resets `merges_since_full`; a new
   cycle starts whenever main has moved. Progress in `live.json` (`full_bg`) and `state.json` (`full_bg`). A run
   without `--stay` ends only after the cycle of the last main. Selftests T69, T70.
+  **Red first (12-10).** `state.json` keeps the main each red file was last judged on (`main_red_at`). When main has
+  moved since, the next chunk of a cycle under way runs the red files alone on the new main before the walk goes on:
+  a pass takes the file off the list (`background full suite: <file> green again on main <sha>`), a fail keeps it red,
+  judged at the new main, and it is not run again until main moves again. A new cycle runs the red files first.
+  (12-10: two red files fixed at 10:43 and 11:10 stayed listed until 20:47, the end of a 13.5 h cycle.) Selftests
+  T71 to T73.
 - **FE studies in `data/fe_fields/manifest.d/<TASK>.json`** so parallel FE tasks never edit one manifest
   (`tools.fe.manifest_entries`; a part and load case registered twice is refused).
 
