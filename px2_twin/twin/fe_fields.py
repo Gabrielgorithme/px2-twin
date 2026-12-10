@@ -244,13 +244,14 @@ def discover_fe_fields(
                 if isinstance(meta.get("scaling"), dict) and meta["scaling"].get("mode") == "moving":
                     mv_files = meta["scaling"].get("files") or {}
                     mv_urls: dict[str, str] = {}
-                    for mk in ("coarse", "fine", "row"):
+                    for mk in ("coarse", "fine", "fine2", "row"):
                         fn = mv_files.get(mk)
                         if fn:
                             mp, mrel = _resolve_moving_file(part_dir, base, fn)
                             if mp.is_file():
                                 mv_urls[mk] = _url_with_k_rel(base, mrel)
-                    if len(mv_urls) == 3:
+                    # FE-MOVE2: a fine texture over 45 MB comes as two files (fe_moving.pack_content); both must exist
+                    if all(k in mv_urls for k in ("coarse", "fine", "row")) and ("fine2" in mv_urls) == ("fine2" in mv_files):
                         summary["moving_urls"] = mv_urls
                         # GPU-MOVE: the shader's 1 / allowable comes from here (the page divides by no allowable)
                         if isinstance(meta.get("allowable_MPa"), (int, float)) and meta["allowable_MPa"] > 0:
@@ -258,6 +259,8 @@ def discover_fe_fields(
                         summary["urls"]["mv_coarse"] = mv_urls["coarse"]
                         summary["urls"]["mv_fine"] = mv_urls["fine"]
                         summary["urls"]["mv_row"] = mv_urls["row"]
+                        if "fine2" in mv_urls:
+                            summary["urls"]["mv_fine2"] = mv_urls["fine2"]
                 fields.append(summary)
                 by_part.setdefault(meta["part"], []).append(summary)
 
