@@ -115,7 +115,19 @@ Session 4 (03:05-04:35): Winder queue only, no new result. Session 3's client wa
 nobody, so session 4 moved it to `_winder_queue/_archive/` and re-asked the same command (client PID 15788, request
 `req_1796868513785_15788_70c31c46`, queued 03:08). Ahead of it were three FE-MOVE2 solves of about 3.3M nodes
 (femove2 s38 draw took 3304 s, 02:23-03:18; then s107 latch, s83 draw, and a second s38 draw request from 02:41).
-At about 55 min each, the RiserRight dry fire could not start inside this session's budget.
+s107 took 2068 s (03:18-03:52); s83 started 03:52. The RiserRight dry fire could not start before roughly
+04:30-04:50, with no room left for three passes, so at 04:00 session 4 stopped its own client (PIDs 21716/15788)
+and moved its request to `_winder_queue/_archive/` (a client that has stopped leaves its request behind, and the
+runner would solve it for nobody). By then the second s38 request had been withdrawn: once s83 is done the queue
+is empty.
+
+**Next session, first thing:** check that no `req_*` for `d77bae93db29836a` is still in
+`C:/PX2work/fe_cache/_winder_queue` (also check `progress.json`: a `pid` that is no longer running is stale), then run
+`python -u docs/fe/riser/run_fe_riser.py --stage s3:right:dry_fire_EA300_E40 > scratch/right_dry.log 2>&1` in the
+background. It meshes in about 4 min, then 3 passes of about 5 min each on a free Winder (pass 1: 287 s of
+CalculiX). Watch for `solve start|done` in `C:/PX2work/run2_state/winder_runner.log`. `python -m tools.fe winder`
+prints "unreachable" whenever the runner is busy with a long solve (the ping waits in the queue for 30 s and times
+out). Read the heartbeat `winder_ok` in `_winder_queue/runner_alive.json` instead. After the solve: the steps below.
 
 Session 3 (committed): RiserRight shot re-solved with the dense flange-ring mask, converged (4154930fc8d03446,
 31.1 MPa, +1.0 %), compared (fails the vertex rule like latched) and registered as its own field; export-all run
