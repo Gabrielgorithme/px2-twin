@@ -110,15 +110,20 @@ applied 3790 N, equilibrium 0.00 %.
 
 ## Next steps
 
-Session 2 (committed): clamp dry fire done; RiserRight latched solved and registered as its own field; RiserRight
-shot solved but unconverged (see above); targeted tests 65 pass.
+Session 3 (committed): RiserRight shot re-solved with the dense flange-ring mask, converged (4154930fc8d03446,
+31.1 MPa, +1.0 %), compared (fails the vertex rule like latched) and registered as its own field; export-all run
+twice (1 then 0 exported); targeted tests 17 pass. Latched and shot of RiserRight are now solved fields with no
+approximate tag. Only the RiserRight **dry fire** is still the tagged mirror.
 Left:
-- RiserRight shot: in `riser_right_case`, for the shot state use the mirrored `riser_flange_ring_dense()` balls
-  (as `riser_dry_case` does) in `not_converged` so peak_in skips the ring edge, re-solve
-  `--stage s3:right:shot_154gr_E40` on Winder (new key; about 20 min, 4 passes), then `compare_right.py`,
-  `register_fields.py`, `python -m tools.fe export-all` twice, targeted tests. If the converged peak is within 5 % of
-  31.0 MPa and the field fails only near the same masked spots, still register the solved field (the rule is frozen).
-- Optional: RiserRight dry fire own solve (key 543db0569681a238 after adding the slot balls), about 35 min.
+- RiserRight dry fire own solve: `riser_right_case(dry_fire_EA300_E40)` now carries the mirrored slot-end balls
+  (refine h 0.3, peak_in, h_peak 0.15) and the dense ring mask; cache key **d77bae93db29836a**. Session 3 launched
+  `python docs/fe/riser/run_fe_riser.py --stage s3:right:dry_fire_EA300_E40` (pass 1 back at 02:22, pass 2 sent to
+  Winder 02:23). Re-ask the same command: `tools/fe` returns the cached result or resumes; never launch it twice
+  while one is running (check `C:/PX2work/fe_cache/d77bae93db29836a/progress.json`). Then
+  `python docs/fe/riser/compare_right.py` (keeps latched and shot, compares dry fire),
+  `python docs/fe/riser/register_fields.py`, `python -m tools.fe export-all` twice, targeted tests. If the mirror
+  fails the vertex rule (likely: latched and shot both did) the dry fire becomes its own field and the approximate
+  tag is gone from RiserRight entirely. Quote the RiserRight slot-end peak at Sy 503 next to the left 346.7 MPa.
 
 ### Session 1 notes
 
