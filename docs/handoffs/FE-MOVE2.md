@@ -2,7 +2,7 @@
 
 **Status (continuation 3, 12-10 04:00): FAIL, needs_human.** On the option (b) field (b7aa265e / `moving_midplate_v5`)
 frame 107 fails the 5 % governing-peak limit: **+7.49 %** at the CAD groove edge (limits unchanged, nothing retuned).
-Frames 38 and 83 are not solved yet on this mesh (see Continuation 3 and Next steps). The accuracy tag in
+Frame 38 passes (far 0.0034, peak +3.55 %, solved 12-10 06:01); frame 83 is still queued on Winder (see Next steps). The accuracy tag in
 `manifest.d/FE-MOVE.json` stays, its note rewritten to these numbers.
 
 ## Continuation 3: slow-slide check on b7aa265e (`move2.json` `slow_slide`, `simulated`)
@@ -11,11 +11,12 @@ max |du| <= 0.03; plate peak (far field) and bridge-window (governing) peak with
 
 | Sample | xF, xR (mm) | N1, N2 (N) | Far field max abs du (limit 0.03) | worst vertex (B, mm), live / contact | Far-field peak live vs contact (limit 5 %) | Bridge-window (governing) peak live vs contact (limit 5 %) | Front holes max du (lower / upper) | Spots max du: slot rear end / rear hole | Support reaction vs expected (N) | Truth key, nodes, Winder s |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 38 | -35.1, -55.1 | 8.68, -3.21 | not solved (see Next steps) | | | | | | | 2b74af08d7031dfd |
+| 38 | -35.1, -55.1 | 8.68, -3.21 | **0.0034 pass** | (2.36, 6.2, 10.72) groove edge, 0.0257 / 0.0223 | 0.0257 vs 0.0248 at the groove edge (2.36, 6.2, 10.76), **+3.55 % pass** | same point, **+3.55 % pass** | 0.0002 / 0.0004 | 0.0007 / 0.0004 | (1.19, -0.01, 2.74) vs (1.19, 0, 2.74) | 2b74af08, 221,719, 3,459 |
 | 83 | -109.9, -129.9 | 135.37, 11.64 | not solved (queued) | | | | | | | dd773fbd7626445a |
 | 107 | -160.7, -180.7 | 356.09, -111.09 | **0.0113 pass** (051d2348: 0.0096) | (2.27, 6.2, 10.69) groove edge, 0.0538 / 0.0425 | 0.1456 vs 0.1406 at (-173.3, 7.1, 14.9), **+3.59 % pass** | 0.0575 vs 0.0535 at the groove edge, **+7.49 % FAIL** (051d2348: +0.49 %) | 0.0012 / 0.0006 | 0.0356 (inside the rear contact zone) / 0.0086 | (43.07, -5.83, 122.50) vs (46.72, 0, 122.50) | 26914db5, 220,945, 2,049 |
 
-Margins (frame 107): far field 62 % under its limit; far-field peak 28 % under; **governing peak 50 % over** (7.49 vs
+Margins (frame 38): far field 89 % under its limit; both peaks 29 % under (3.55 vs 5 %), the worst point again the
+groove-edge corner. Margins (frame 107): far field 62 % under its limit; far-field peak 28 % under; **governing peak 50 % over** (7.49 vs
 5 %). The front screw hole edges that failed frame 83 on 051d2348 now read du <= 0.0012 in frame 107.
 
 **What fails.** The governing peak sits on the groove-edge corner (2.27, 6.2, 10.69), the station study's own singular
@@ -244,21 +245,22 @@ Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
    orphan can ever be read, and the queue lost frame 83 three times tonight).
 
 ## Next steps
-Option (a) is applied (Decision 13). What is left: complete the table and the front-hole convergence pair on this
-mesh by 08:30 (Winder is ours until 10:00). Winder queue at 05:09 (continuation 4), in order:
-1. Frame 38, `2b74af08d7031dfd`, solving since 05:03 (frame 83's orphan took 4,002 s, so expect about 06:10); client
-   PID 14156 waits to about 08:07.
-2. Convergence sample 83 h 0.125, `be26a6588f043041` (308,028 nodes), client 19448.
-3. Frame 83, `dd773fbd7626445a`, re-queued at 05:08 (client from this session, 14,400 s wait). The 03:52 orphan's
-   result is unusable (Decision 16, guard 1), and the 03:56 client gave up at 04:34 when the runner heartbeat lapsed.
-4. Convergence sample 83 h 0.25, `f69554c6311862dc`, re-queued at 05:08 (same lapse killed its first client).
-If a client dies again (heartbeat lapse) after Winder has started its solve, do not re-queue: wait for the runner's
-`solve done` line, then `python docs/fe/fe_move/move2.py finish <slot>` (slots `truth4_38`, `truth4_83`,
+Option (a) is applied (Decision 13). Done in continuation 5 (12-10 06:05): frame 38 solved on Winder (3,481 s,
+client read it) and checked, row filled above, `move2.json` `slow_slide` and the `FE-MOVE.json` accuracy note updated.
+Left: frame 83 and the front-hole convergence pairs, by 08:30 (Winder is ours until 10:00). Winder queue at 06:05, in
+the runner's order (request file names in `C:/PX2work/fe_cache/_winder_queue`):
+1. Convergence sample 83 h 0.125, `be26a6588f043041` (308,028 nodes), solving since 06:01; client PID 19448 waits to
+   about 08:07.
+2. A riser job from another task (about 5 min).
+3. Convergence sample 83 h 0.25, `f69554c6311862dc`, client PID 21472 (queued 05:08, waits to about 09:08).
+4. Frame 83, `dd773fbd7626445a`, client PID 20760 (queued 05:08, waits to about 09:08). Its last solve took 4,002 s,
+   so expect it near 09:00, after the 08:30 cut-off: report it as pending if so.
+If a client dies after Winder has started its solve, do not re-queue: wait for the runner's `solve done` line in
+`C:/PX2work/run2_state/winder_runner.log`, then `python docs/fe/fe_move/move2.py finish <slot>` (slots `truth4_83`,
 `convf_83_fh0.25`, `convf_83_fh0.125`). If its request never started (gone from `_winder_queue` with no `solve start`
 line), re-queue it with `move2.py bg truth <slot>` or `move2.py bg convf <slot>`.
-Then: `python docs/fe/fe_move/move2.py check` (fills `move2.json` `slow_slide`; unsolved frames are listed in
-`frames_missing`), fill the Continuation 3 table, and update the `accuracy` note in
-`data/fe_fields/manifest.d/FE-MOVE.json` with the new frames' numbers (it stays `approximate`: frame 107 fails).
-Sample 107's pair (`3e0a62ccc89320c8`, `bc43e144a6c01550`): `move2.py bg convf convf_107_fh0.25 convf_107_fh0.125`
-once 83's pair is meshed (at most two meshing locally at once), then `move2.py convf`. Anything not solved by 08:30
-is reported as pending. Tests: `tests/test_line_endings.py tests/test_fe_move.py` 11 passed (05:06).
+When frame 83 is cached: `python docs/fe/fe_move/move2.py check` (about 3 min; fills `slow_slide`), fill its row, and
+update the `accuracy` note (it stays `approximate`: frame 107 fails). When 83's pair is cached: queue sample 107's pair
+(`3e0a62ccc89320c8`, `bc43e144a6c01550`) with `move2.py bg convf convf_107_fh0.25 convf_107_fh0.125`, then
+`move2.py convf`. Anything not solved by 08:30 is reported as pending. Tests: `tests/test_line_endings.py
+tests/test_fe_move.py`.

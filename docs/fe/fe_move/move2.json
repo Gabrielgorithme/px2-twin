@@ -105,6 +105,97 @@
   },
   "frames": [
    {
+    "sample_index": 38,
+    "phase": "draw/draw",
+    "xF_mm": -35.135,
+    "xR_mm": -55.135,
+    "N1_N": 8.678,
+    "N2_N": -3.205,
+    "fe_key": "2b74af08d7031dfd",
+    "n_nodes": 221719,
+    "solve_s": 3458.87,
+    "plates_support_reaction_xyz_N": [
+     1.19,
+     -0.01,
+     2.74
+    ],
+    "expected_xyz_N": [
+     1.19,
+     0.0,
+     2.74
+    ],
+    "pins_backend": [
+     [
+      19.09,
+      8.678
+     ],
+     [
+      259.93,
+      3.205
+     ]
+    ],
+    "far_max_du": 0.00336,
+    "far_worst_at_B": [
+     2.36,
+     6.2,
+     10.72
+    ],
+    "far_worst_live_contact": [
+     0.0257,
+     0.02234
+    ],
+    "governing_peak_live_u": 0.0257,
+    "governing_peak_contact_u": 0.02482,
+    "governing_peak_diff_pct": 3.55,
+    "far_peak_live_u": 0.0257,
+    "far_peak_contact_u": 0.02482,
+    "far_peak_diff_pct": 3.55,
+    "far_peak_at_B": [
+     2.36,
+     6.2,
+     10.76
+    ],
+    "contact_zone_max_du": 0.00062,
+    "contact_zone_worst_at_B": [
+     -36.7,
+     3.5,
+     14.52
+    ],
+    "spots": {
+     "front_slot_rear_end": {
+      "max_du": 0.00072,
+      "peak_live_contact": [
+       0.01664,
+       0.0167
+      ]
+     },
+     "rear_hole_186_16": {
+      "max_du": 0.00041,
+      "peak_live_contact": [
+       0.01044,
+       0.01083
+      ]
+     },
+     "front_hole_10.28_18": {
+      "max_du": 0.00016,
+      "peak_live_contact": [
+       0.00229,
+       0.00231
+      ]
+     },
+     "front_hole_9.5_0.97": {
+      "max_du": 0.00037,
+      "peak_live_contact": [
+       0.00154,
+       0.00147
+      ]
+     }
+    },
+    "pass_far_0p03": true,
+    "pass_governing_peak_5pct": true,
+    "pass_far_peak_5pct": true
+   },
+   {
     "sample_index": 107,
     "phase": "latch/close",
     "xF_mm": -160.701,
@@ -197,7 +288,6 @@
    }
   ],
   "frames_missing": [
-   38,
    83
   ],
   "pass_all": false
