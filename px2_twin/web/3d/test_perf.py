@@ -273,7 +273,11 @@ def _assert_perf2(res: dict, limits: dict, label: str) -> None:
     # 200 setU steps, every force overlay on: geometries, materials and label elements constant after warm-up
     s = p2["steps_200"]
     assert s["steps"] == 200 and s["warmup"] == 5, s
-    assert s["geometries_min"] == s["geometries_max"] == s["geometries_before"], (label, s)
+    # geometries held by the overlay groups after each draw: the same set all along (renderer.info.memory.geometries
+    # is reported only: animate.js rebuilds the string tubes at every step, their number follows the sample)
+    n0 = s["overlay_geometries_before"]
+    assert s["overlay_geometries_min"] == s["overlay_geometries_max"] == s["overlay_geometries_seen"] == n0 > 0, (label, s)
+    assert s["force_geometries_seen"] == 2, (label, s)
     assert s["materials_created_max"] == s["materials_created_before"], (label, s)
     assert s["label_elements_max"] == s["label_elements_before"] and s["labels_childlist_mutations"] == 0, (label, s)
     assert s["frame_rebuilds"] == 0 and s["frame_same_objects"] is True, (label, s)

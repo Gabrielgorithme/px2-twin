@@ -127,10 +127,10 @@ export async function measurePerf2Checks(V, renderer, ref) {
 
     // 2. 200 setU steps, every force overlay on (all families) and the frame; contacts and simlines (rebuilt at
     //    every step, not force arrows) off as by default
-    allOverlaysOn(V, ["frame", "forces"]);
     V.pinForce(null);
     const steps = Array.from({ length: 205 }, (_, k) => Math.floor(((k * 37) % 200) * (N - 1) / 199));
-    for (let k = 0; k < 5; k++) V.setSample(steps[k]);
+    allOverlaysOn(V, ["frame", "forces"]);
+    for (let k = 0; k < 5; k++) V.setSample(steps[k]); // warm-up of the overlays: 5 steps
     V.draw();
     const builds0 = { ...reg.builds };
     const frameKids0 = reg.groups.frame.children.map((c) => c.uuid).join(",");
@@ -138,15 +138,27 @@ export async function measurePerf2Checks(V, renderer, ref) {
     let childList = 0;
     const mo = new MutationObserver((recs) => { for (const r of recs) if (r.type === "childList") childList++; });
     mo.observe(lab, { childList: true });
+    const ovGeoms = () => {
+      const u = new Set();
+      for (const d of reg.defs) reg.groups[d.key].traverse((o) => { if (o.geometry) u.add(o.geometry.uuid); });
+      return u;
+    };
+    const o0 = ovGeoms();
     const g0 = memGeoms(renderer);
     const m0 = reg.materialsCreated();
     const l0 = lab.children.length;
     let gMin = g0, gMax = g0, mMax = m0, lMax = l0;
     const forceGeoms = new Set();
     const forceMats = new Set();
+    const ovSeen = new Set();
+    let oMin = Infinity;
+    let oMax = 0;
     for (let k = 5; k < 205; k++) {
       V.setSample(steps[k]);
       V.draw(); // uploads and disposals both settle at render: count after it
+      const og = ovGeoms();
+      og.forEach((u) => ovSeen.add(u));
+      oMin = Math.min(oMin, og.size); oMax = Math.max(oMax, og.size);
       const g = memGeoms(renderer);
       gMin = Math.min(gMin, g); gMax = Math.max(gMax, g);
       mMax = Math.max(mMax, reg.materialsCreated());
@@ -157,6 +169,10 @@ export async function measurePerf2Checks(V, renderer, ref) {
     mo.takeRecords().forEach((r) => { if (r.type === "childList") childList++; });
     mo.disconnect();
     res.steps_200 = {
+      // geometries held by the overlay groups: per step (min / max) and every one seen over the 200 steps
+      overlay_geometries_before: o0.size, overlay_geometries_min: oMin, overlay_geometries_max: oMax, overlay_geometries_seen: ovSeen.size,
+      // renderer.info.memory.geometries, information only: animate.js rebuilds the string tubes at every step and their
+      // number changes with the sample (solid / dashed), overlays on or off
       steps: 200, warmup: 5,
       geometries_before: g0, geometries_min: gMin, geometries_max: Math.max(gMax, memGeoms(renderer)),
       materials_created_before: m0, materials_created_max: mMax,
@@ -242,7 +258,8 @@ export async function measurePerf2Checks(V, renderer, ref) {
   res.pass = !!(
     p.mismatches === 0 && res.parity_after_switch.mismatches === 0 &&
     (!res.reference || !res.reference.timeline_match || res.parity_reference.mismatches === 0) &&
-    s.geometries_min === s.geometries_before && s.geometries_max === s.geometries_before &&
+    s.overlay_geometries_min === s.overlay_geometries_before && s.overlay_geometries_max === s.overlay_geometries_before &&
+    s.overlay_geometries_seen === s.overlay_geometries_before &&
     s.materials_created_max === s.materials_created_before && s.labels_childlist_mutations === 0 &&
     s.label_elements_max === s.label_elements_before && s.frame_rebuilds === 0 && s.frame_same_objects &&
     t.forces_off_hidden && t.forces_back_equal.mismatches === 0 && t.frame_off_hidden && t.frame_back_same_objects &&

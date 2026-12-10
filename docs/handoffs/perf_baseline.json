@@ -74,17 +74,11 @@
     },
     "overlay_allocations_per_step": {
       "max": {
-        "geometries": 30.5,
-        "materials": 24.0,
-        "labels": 5.5
+        "geometries": 0.1,
+        "materials": 0.5,
+        "labels": 0.5
       },
-      "observed_per_step": {
-        "geometries": 27.4,
-        "materials": 21.667,
-        "labels": 4.967
-      },
-      "headroom_pct": 10,
-      "reason": "PERF-5: regression ceiling only (recorded 2026-12-09 + 10%, the count moves ~3% with the sampled steps): overlays still rebuild every setU; the real target (0, plan section 7) belongs to PERF-2, which lowers this when it lands."
+      "reason": "PERF-2 (was 30.5 / 24.0 / 5.5, PERF-5 regression ceiling over a rebuild at every setU): force arrows are pooled (2 shared unit geometries, materials cached by colour and opacity, labels pooled) and the grid/axes are built once, so a step creates nothing once each arrow colour and label slot has been seen; the ceiling leaves room for those first uses inside the 30 measured steps (2 unit geometries = 0.067 per step; at most ~10 arrow colours and a few label slots)."
     },
     "ratio_fe_on_vs_off_max": {
       "max": 1.15,
