@@ -19,13 +19,14 @@ from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, apply_overrides, list_presets, load_preset
 from px2_twin.core.paths import WEB_DIR
 from px2_twin.core.schema import CalibrationData, DesignSpec
+from px2_twin.twin.defaults import DEFAULT_BUILD
 
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
     """TWIN-6: warm the twin's default build in a background thread at start (PX2_TWIN_WARM=0 turns it off)."""
     if os.environ.get("PX2_TWIN_WARM", "1") != "0":
-        from px2_twin.twin.service import DEFAULT_BUILD, SERVICE
+        from px2_twin.twin.service import SERVICE
 
         SERVICE.warm_in_background(DEFAULT_BUILD)
     yield
@@ -79,9 +80,10 @@ class SweepRequest(BaseModel):
 
 @app.get("/")
 def index():
-    """The front page is the workstation, variation A "one canvas" on build p2_pick (TWIN-UI4-A, Gabriel 12-05).
+    """The front page is the workstation, variation A "one canvas" (TWIN-UI4-A, Gabriel 12-05) on the default build
+    p2_sized, the BCY-sized strings (TWIN-FIX3, Gabriel 12-10, DESIGN_LOCK 1; p2_pick until then, still selectable).
     The classic workstation stays at /web/3d/ws.html and the 2D panels at /panels."""
-    return RedirectResponse(url="/web/3d/ws_v/a/index.html?build=p2_pick")
+    return RedirectResponse(url=f"/web/3d/ws_v/a/index.html?build={DEFAULT_BUILD}")
 
 
 @app.get("/panels")
@@ -196,7 +198,7 @@ def run_sweep(req: SweepRequest):
 
 
 class TwinTimelineRequest(BaseModel):
-    build: str = "p2_pick"
+    build: str = DEFAULT_BUILD
     bolt_gr: float | None = None  # None: shot_dynamics' timeline bolt (250 gr); 100 to 600 gr, whole grains
     dry_fire: bool = False
     ea_kN: float | None = None  # None: the build's EA (p2_pick 300 kN, p2_sized 222.5); BAL-04's 75 / 300 / 1200 or the build's own band
@@ -218,7 +220,7 @@ def twin_builds():
 
 
 @app.get("/api/twin/run_info")
-def twin_run_info(build: str = "p2_pick"):
+def twin_run_info(build: str = DEFAULT_BUILD):
     """TWIN-9: the build's checks and the bolt sim's design data (for the viewer's HUD and bolt); 202 while warming."""
     from px2_twin.twin.service import SERVICE, NotReady
 
@@ -234,7 +236,7 @@ def twin_run_info(build: str = "p2_pick"):
 
 
 @app.get("/api/twin/latch_geometry")
-def twin_latch_geometry(build: str = "p2_pick"):
+def twin_latch_geometry(build: str = DEFAULT_BUILD):
     """TWIN-UI: the latch sim's 2D outlines of the build (nut, sear with the rings the nut meets, trigger); 202 while
     warming. Copies of run_build's latch_contact output, for the workstation's trigger section."""
     from px2_twin.twin.service import SERVICE, NotReady
@@ -249,7 +251,7 @@ def twin_latch_geometry(build: str = "p2_pick"):
 
 
 @app.get("/api/twin/mechanism_geometry")
-def twin_mechanism_geometry(build: str = "p2_pick"):
+def twin_mechanism_geometry(build: str = DEFAULT_BUILD):
     """TWIN-UI: the 2D inputs of the workstation's mechanism sections (carriage, plates and sliders, lever, slots,
     cam tracks, slider_beam maxima); copies of the build's design and run outputs; 202 while warming."""
     from px2_twin.twin.service import SERVICE, NotReady
@@ -310,7 +312,7 @@ def twin_timeline(req: TwinTimelineRequest, request: Request):
 
 
 class FEScaleRequest(BaseModel):
-    build: str = "p2_pick"
+    build: str = DEFAULT_BUILD
     bolt_gr: float | None = None
     dry_fire: bool = False
     ea_kN: float | None = None

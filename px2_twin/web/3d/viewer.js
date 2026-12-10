@@ -23,9 +23,9 @@ import { perf } from "./perf.js";
 
 const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
-// TWIN-9: ?build=<name> opens a twin build (default p2_pick) in shot mode, through /api/twin/*. Without it the
+// TWIN-9: ?build=<name> opens a twin build (default p2_sized since TWIN-FIX3, was p2_pick) in shot mode, through /api/twin/*. Without it the
 // page is the preset view as before (?preset=, default cad_baseline; the 2D app and the existing tests use it).
-const BUILD = params.has("build") ? params.get("build") || "p2_pick" : null;
+const BUILD = params.has("build") ? params.get("build") || "p2_sized" : null;
 
 // Console errors and uncaught exceptions of the page, kept for the self-test (TWIN-7: the whole
 // loading sequence must play with none).
@@ -1593,8 +1593,8 @@ async function loadBuild() {
 async function fillBuildSelect(shot) {
   const sel = $("build-3d");
   if (!sel) return;
-  let names = [BUILD || "p2_pick"];
-  let def = "p2_pick";
+  let names = [BUILD || "p2_sized"];
+  let def = "p2_sized";
   try {
     const b = shot ? await shot.builds() : await (await fetch("/api/twin/builds")).json();
     if (b) {

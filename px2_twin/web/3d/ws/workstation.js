@@ -505,7 +505,7 @@ async function boot() {
   for (let k = 0; k < 400 && !(window.PX2V && window.PX2V.S && window.PX2V.S.hooks); k++) await new Promise((r) => setTimeout(r, 25));
   const S = window.PX2V.S;
   W.S = S;
-  const build = params.get("build") || "p2_pick";
+  const build = params.get("build") || "p2_sized";
   const mk = (id, Cls) => { const el = $(id); return el ? new Cls(el) : null; };
   W.sec.trigger = mk("ws-section", TriggerSection);
   W.sec.carriage = mk("ws-m-carriage", CarriageSection);

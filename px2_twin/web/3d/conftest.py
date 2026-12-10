@@ -16,6 +16,8 @@ from pathlib import Path
 
 import pytest
 
+from px2_twin.twin.defaults import DEFAULT_BUILD
+
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(Path(__file__).resolve().parent / "checks"))
 from headless_dump import WARM_TIMEOUT_S, kill_tree, wait_build  # noqa: E402
@@ -23,7 +25,8 @@ from headless_dump import WARM_TIMEOUT_S, kill_tree, wait_build  # noqa: E402
 
 @pytest.fixture(scope="session")
 def twin_server():
-    """Base URL of a running app server whose default build (p2_pick) is warm."""
+    """Base URL of a running app server whose default build (p2_sized since TWIN-FIX3) and p2_pick, which the tests
+    name, are warm."""
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -31,7 +34,8 @@ def twin_server():
     srv = subprocess.Popen([sys.executable, "-m", "uvicorn", "px2_twin.api.server:app", "--host", "127.0.0.1",
                             "--port", str(port)], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        wait_build(base, "p2_pick", WARM_TIMEOUT_S, srv)  # the server warms p2_pick in the background at start (TWIN-6)
+        wait_build(base, DEFAULT_BUILD, WARM_TIMEOUT_S, srv)  # the server warms its default in the background at start (TWIN-6)
+        wait_build(base, "p2_pick", WARM_TIMEOUT_S, srv)  # the pages the tests open name p2_pick
         yield base
     finally:
         kill_tree(srv)
