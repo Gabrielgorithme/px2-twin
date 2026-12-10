@@ -34,15 +34,16 @@ the fused-assembly model are FE-RISER's, unchanged (`docs/handoffs/FE-RISER.md` 
   rule again (p95 4.0 %, max 33.7 % of the peak at support-model spots), so the shot is now its own solved field
   too (`manifest.d/FE-RISER2.json`, no approximate tag). The unmasked 475.8 MPa at (-342.29, -57.19, 28.64) is the
   mirror of the singular rear corner (masked, FE-RISER §4b).
-- **RiserRight dry fire stays the mirrored RiserLeft field, tagged approximate** (coordinator 05:20, decision 14).
-  Its own solve (key b79bbefd629a3999, ~15 min of Winder) is the first of the Next steps. The mirror is justified by
-  the two RiserRight states solved on their own: governing peaks agree within **-0.4 %** (latched, 25.9 vs 26.0 MPa,
-  2.0 mm apart) and **+0.3 %** (shot, 31.1 vs 31.0 MPa, 0.045 mm apart); p95 vertex difference 3.8 % and 4.0 % of
-  the peak; the vertex maxima (48 % and 34 % of the peak) sit only at support-model spots (flange ring, bonded seat
-  corner), not at the slot end that governs the dry fire. So RiserRight's dry-fire slot end is quoted as the
-  mirror of RiserLeft's: **346.7 MPa, margin 1.45 at Sy 503** (`simulated` on RiserLeft, mirrored to RiserRight).
-  Every RiserRight stress in latched and shot is under 7 % of Sy 503 at the governing spot; nothing there is near a
-  limit.
+- **RiserRight dry fire solved on its own (FE-WTAIL, 12-10 08:17, key a5dae517d31dbcd2).** Peak **347.3 MPa** at
+  (-285.56, -24.38, 26.03), the same R1.5 window end, **+0.0 %** from local h 0.3 to 0.15 mm (3 passes, 493k
+  nodes, 12.30 GB on Winder), vs the mirrored RiserLeft 346.7 MPa: **+0.17 %, 0.064 mm apart**, twin -0.28 %,
+  p95 vertex difference 0.88 % of the peak. On 7075-T6: **u 0.690, margin 1.45** (+4.1 % E bound: 361.5 MPa,
+  margin 1.39). Seat reactions 2423 / 2454 N (left 2400 / 2406 N, +1.0 / +2.0 %). The frozen vertex rule fails
+  only on 7 of 6057 vertices, all on the edges of the bonded seat faces (body seat (-305.7, -15.3, 23.05): 175.8
+  vs 335.2 MPa; clamp seat (-243.85, -18.15, 27.0): 209.9 vs 228.1 MPa), 22 mm or more from the slot end. So the
+  dry fire is registered from its own solve like latched and shot, and **no RiserRight field carries the
+  approximate tag any more**. The unmasked 557.1 MPa at (-342.39, -57.58, 18.27) is the singular rear corner
+  (left 524.4 MPa, masked, FE-RISER §4b).
 
 ## Dry-fire spots at Sy 503 MPa (7075-T6 riser body)
 
@@ -51,6 +52,7 @@ the fused-assembly model are FE-RISER's, unchanged (`docs/handoffs/FE-RISER.md` 
 | RiserLeft#1, R1.5 end of the window nearest the body seat (-285.59, 24.22, 26.03) | whole fused riser, 508ec309ab445a78 | **346.7** | +0.4 % (h 0.3 → 0.15) | **0.689 / 1.45** | governing riser spot in a dry fire; +4.1 % E bound: 360.9, margin 1.39 |
 | same corner | submodel 39b2262dad764fcf (FE-RISER s4) | 344.7 | -0.3 % | 0.685 / 1.46 | driven by the old global 606b230d42945f75; agrees within 0.6 % |
 | riser rear end, R≈1.8 slot-face corner (-342.39, 57.48, 18.27) | 508ec309ab445a78, outside peak_in | 524.4 | — | not quoted | singular (FE-RISER §4b, 369 → 984 MPa per halving), masked in the field |
+| RiserRight#1, same window end (-285.56, -24.38, 26.03) | whole fused RiserRight, a5dae517d31dbcd2 (FE-WTAIL) | **347.3** | +0.0 % (h 0.3 → 0.15) | **0.690 / 1.45** | own solve; mirror of RiserLeft +0.17 %, 0.064 mm apart; +4.1 % E bound: 361.5, margin 1.39 |
 | corner of the bonded body-seat face (-306.08, 17.65, 23.0) | field vertex | 892 | — | not quoted | end of a face held bonded to a rigid body: support-model edge, masked |
 
 Seat reactions (dry fire, per side): body seat 2400 N, clamp seat 2406 N (the old unconverged record: 2390 N);
@@ -133,17 +135,9 @@ applied 3790 N, equilibrium 0.00 %.
 
 ## Next steps
 
-1. **RiserRight dry fire own solve, in the next Winder window** (key **b79bbefd629a3999**, ~1 min meshing, then
-   3 passes of ~265 s CalculiX, 13.2 GB on Winder; cannot run on the MSI). First check that
-   `C:/PX2work/fe_cache/_winder_queue/req_*` holds no request with that key (none at 05:20 on 12-10; a `pid` in
-   `C:/PX2work/fe_cache/b79bbefd629a3999/progress.json` that is no longer running is stale). Then, in the background:
-   `PX2_FE_TIMEOUT=10800 python -u docs/fe/riser/run_fe_riser.py --stage s3:right:dry_fire_EA300_E40 > scratch/right_dry.log 2>&1`
-   (the override lets the client wait up to 3 h in the queue). Never launch it twice while one runs.
-2. Then `python docs/fe/riser/compare_right.py` (keeps latched and shot, compares the dry fire),
-   `python docs/fe/riser/register_fields.py` (registers the solved field if the vertex rule fails, as for latched and
-   shot, which drops the last *approximate* tag on RiserRight), `python -m tools.fe export-all` twice (second run
-   0 exported), and `python -m pytest tests/test_line_endings.py tests/test_fe_riser.py`. Quote the RiserRight
-   slot-end peak at Sy 503 next to RiserLeft's 346.7 MPa.
+None for the riser. Step 1 (RiserRight dry fire own solve) and step 2 (compare, register, export) were done by
+FE-WTAIL on 12-10 08:17-08:19: key a5dae517d31dbcd2 (the handoff's b79bbefd629a3999 differs only by the
+worktree path of the STEP file in the case; see `docs/handoffs/FE-WTAIL.md`). Nothing is queued on Winder.
 
 Session history: sessions 3-5 each queued this solve and released it behind FE-MOVE2's 55-67 min solves (one pass 1
 finished on Winder for nobody after the client's 3720 s wait ran out: decision 13). Every stopped client's request
