@@ -71,7 +71,7 @@ the plate's `.u.f16` x 455, loaded through the page's own loader from blob: URLs
 - "Baked (1.0x)": mode 1, vs `.u.f16` 1.19e-7.
 - 60 sample steps with new weights each: 0 bufferData, 0 bufferSubData, 0 texImage2D, 0 texSubImage2D,
   0 texStorage2D, 0 compileShader (the basis texture goes to the card when the field is first shown).
-- Programs: mode 2 adds 2 (one per look); a multi-load part draws with 2 looks x 2 modes = 4. The page total of
+- Programs (second run, measured from `renderer.info.programs` cache keys): mode 1 = 4, mode 2 = 2; a multi-load part draws with 2 looks x 2 modes = 4. The page total of
   mode 1 + 2 programs is 6, because FE-DMESH's flat display meshes already give mode 1 four variants (2 looks x
   smooth twin parts / flat display meshes); see decision 10.
 - Old guard 6c (multi-load summary without a basis): drawn baked, scale 1, peak diff 1.5e-8, reason "multi-load field:
@@ -79,6 +79,9 @@ the plate's `.u.f16` x 455, loaded through the page's own loader from blob: URLs
 - The whole page check still reports `pass: false` because of `moving.hot_spot_ok` (frame 107: hot spot 1.18 mm from
   the pin, station 0.95 mm), which is red on main too (FE-MOVE2 handoff, `run2_state/MAIN_RED.md`, FIX-FETEX); GPU-2
   does not touch moving fields.
+- Second full run (same code plus the program-count split): `superposition_ok` true with the same numbers; `fe_live_ok`
+  false there only through `fallback_ok` (FE-LIVE's simulated old server: 0 fallback calls within its 2 s wait while
+  the PC was loaded; true in the first run). GPU-2 changes no part of that path for the real fields (none is multi-load).
 - Timing: on the shared PC (merge suite and other agents running) the page took 393 s to boot, so the test's 600 s
   wait ran out before the check finished; my own driver (`scratch/drive_fecheck.py`, 1,100 s wait) got the result.
 
