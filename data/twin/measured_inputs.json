@@ -1,0 +1,49 @@
+{
+ "task": "TWIN-MEAS",
+ "rule": "run2/DESIGN_LOCK.md section 2, 'What counts as measured' (Gabriel 12-09): the limb modulus and the first-damage strain of the 12-09 bench tests are measured; the string maker's datasheet values count as measurements. The values themselves do not change (E stays 35.0).",
+ "note": "One record per measured input the twin shows. px2_twin/twin/measured.py lists an item as in force for a build only when the place that stores its provenance says measured (preset limbs_strings.E_provenance, data/string_spec.json provenance) and the build uses it. Nothing here is read by a simulation.",
+ "items": [
+  {
+   "id": "limb_E",
+   "name": "limb E",
+   "label": "limb modulus E",
+   "value": 35.0,
+   "unit": "GPa",
+   "measured": "35.5 GPa (Instron 4484 3-point, span 410, 25 x 5 blank, linear fit 5-50 N, R^2 0.9995); hand 3-point 32.4 GPa; mean 34.0, range 32.4-35.5",
+   "kept": "nominal 35.0 GPa kept (recommended twin value 35 +/- 2 GPa); E 40 stays the parts' FE load case",
+   "provenance": "measured",
+   "provenance_field": "limbs_strings.E_provenance",
+   "source": "docs/tests/limb_bending_2026-12-09.md (Gabriel's bench tests, 2026-12-09)",
+   "used_by": "draw_force (and every simulation downstream: limb strain, stored energy, bolt speed)",
+   "limits": "30 x 5 section (the build's) not tested in 3-point; one run per test"
+  },
+  {
+   "id": "first_damage",
+   "name": "first damage",
+   "label": "limb first-damage strain",
+   "value": 0.78,
+   "unit": "%",
+   "measured": "first damage at 260 N (measured), 279 MPa / 0.78 % strain (derived, 0.75-0.79 % by three methods): tension-face layer detached near mid-span; the blank then carried 403 N, about 1.6 % strain, without fracture",
+   "kept": "the 0.77 % full-draw strain limit stays (Gabriel 12-09: 'Damage is fine let's keep 0.77'); first damage 0.78 % / 0.77 % = 1.01",
+   "provenance": "measured",
+   "provenance_field": "data/twin/measured_inputs.json (this record; evidence for limits.limb_strain_target)",
+   "source": "docs/tests/limb_bending_2026-12-09.md (Gabriel's bench tests, 2026-12-09)",
+   "used_by": "the limb strain limit 0.77 % at full draw (limits.limb_strain_target): draw_strain and draw_strain_rear_stop",
+   "limits": "one specimen (25 x 5); permanent set and fatigue not measured"
+  },
+  {
+   "id": "string_datasheet",
+   "name": "string datasheet",
+   "label": "string maker's datasheet (BCY)",
+   "value": null,
+   "unit": null,
+   "measured": "BCY Dynaflight 97 6700 ft/lb waxed (0.2221 g/m per strand), 100 % Dyneema SK75; Halo .017 serving 0.432 mm, 334 N, 0.2126 g/m; Halo .030 serving 0.762 mm, 956 N, 0.5222 g/m",
+   "kept": "values unchanged; the 125 lb strand break (a retailer's listing, BCY no longer publishes it) and the typical values (strand EA, packing, wax) stay assumed",
+   "provenance": "measured",
+   "provenance_field": "data/string_spec.json materials.string.provenance, materials.servings.*.provenance",
+   "source": "data/string_spec.json materials (BCY Bowstring.php, Crossbow.php, Serving.php; STR-SIZE docs/strings/str_size.py)",
+   "used_by": "string sizes: served cord centreline offsets on the seats (string_seat, string_model), string mass per length (string_model)",
+   "limits": "datasheet values, not tested on a made string"
+  }
+ ]
+}

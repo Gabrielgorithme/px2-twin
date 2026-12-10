@@ -100,6 +100,21 @@ export function niceTicks(lo, hi, n = 4) {
   return t;
 }
 
+// TWIN-MEAS: the measured inputs in force, from the answer's build.measured_inputs (px2_twin/twin/measured.py; DESIGN_LOCK 2):
+// count, names, a short phrase and a tooltip with each item's measurement and source. No answer block: none measured.
+export function measuredOf(P) {
+  const items = P?.build?.measured_inputs?.items || [];
+  const names = items.map((x) => x.name);
+  const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return {
+    n: items.length,
+    names,
+    phrase: items.length ? `measured ${items.length}: ${names.join(", ")}` : "nothing measured yet",
+    tip: esc(items.length ? items.map((x) => `${x.label}: ${x.measured}. ${x.kept}. Source: ${x.source}`).join("\n")
+      : "no measured input in force in this answer"),
+  };
+}
+
 export function fmt(v, d = null) {
   if (typeof v !== "number" || !Number.isFinite(v)) return "—";
   const a = Math.abs(v);

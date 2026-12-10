@@ -766,12 +766,23 @@ export class FEStressView {
     if (summary?.scaling?.mode !== "moving" || !ax || !urls?.coarse || !urls?.fine || !urls?.row || typeof invAllow !== "number") return Promise.resolve(null);
     const n = lvl === "lite" ? ax.n_lite : ax.n_vertices, rows = lvl === "lite" ? ax.n_rows_lite : ax.n_rows;
     if (n !== nVerts || (ax.max_windows || 1) > FE_MV_WMAX) return Promise.resolve(null);
-    const key = `${urls.coarse}|${urls.fine}|${urls.row}|${lvl}`;
+    const key = `${urls.coarse}|${urls.fine}|${urls.fine2 || ""}|${urls.row}|${lvl}`;
     if (this.mvCache.has(key)) return this.mvCache.get(key);
     const cB = 8 * 2 * ax.n_coarse * n, fB = 8 * 2 * ax.window * rows, rB = 4 * n;
     const get = (u, len) => (len <= 0 ? Promise.resolve(new ArrayBuffer(0))
       : fetch(u, lvl === "lite" ? { headers: { Range: `bytes=0-${len - 1}` } } : undefined).then((r) => (r.ok ? r.arrayBuffer() : null)));
-    const p = Promise.all([get(urls.coarse, cB), get(urls.fine, fB), get(urls.row, rB)])
+    // FE-MOVE2: a fine texture over 45 MB comes as two files (rows split once; the lite prefix lies in the first,
+    // checked at export), so full detail reads both and joins them; lite reads its Range prefix of the first.
+    const getFine = () => (!urls.fine2 || lvl === "lite" ? get(urls.fine, fB)
+      : Promise.all([fetch(urls.fine), fetch(urls.fine2)])
+        .then((rs) => (rs.every((r) => r.ok) ? Promise.all(rs.map((r) => r.arrayBuffer())) : null))
+        .then((bs) => {
+          if (!bs) return null;
+          const u8 = new Uint8Array(bs[0].byteLength + bs[1].byteLength);
+          u8.set(new Uint8Array(bs[0]), 0); u8.set(new Uint8Array(bs[1]), bs[0].byteLength);
+          return u8.buffer;
+        }));
+    const p = Promise.all([get(urls.coarse, cB), getFine(), get(urls.row, rB)])
       .then(([c, f, r]) => {
         if (!c || !f || !r || c.byteLength < cB || f.byteLength < fB || r.byteLength < rB) return null;
         return buildMoving({ meta: { ...ax, n_vertices: n, n_rows: rows }, coarse: c, fine: f, row: new Float32Array(r, 0, n), invAllow,

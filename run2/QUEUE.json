@@ -2480,6 +2480,21 @@
    ]
   },
   {
+   "id": "FE-RISER2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_riser.py",
+   "title": "Riser solves that waited for Winder (Winder back until 12-10 10:00): whole-riser dry fire converged and quoted at 7075 Sy 503, RiserRight's own solve vs the mirror, RiserClamp twin fields if time allows",
+   "spec": "run2/specs/FE-RISER2.md; docs/handoffs/FE-RISER.md; docs/handoffs/FE-RISER-MAT.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "Dry-fire riser solve converged on Winder (two densities) or plainly reported with its residual; dry-fire spots quoted at Sy 503.",
+    "RiserRight solved; mirror agreement by number; 'approximate' tag dropped or replaced by the solved fields.",
+    "docs/handoffs/FE-RISER2.md with ## Decisions."
+   ]
+  },
+  {
    "id": "FE-MOVE2",
    "tier": 3,
    "mode": "auto",
@@ -2591,6 +2606,36 @@
     "docs/handoffs/TRIG-NOBLOCK.md answers options 1 (all 7075), 2 (stand-in) and 3 (home-made block, hole tolerance) with the contact pressure against a limit stated up front, the trigger pull still in the section 3 window, labels on every number.",
     "A recommended option with a short how-to-make list for anything home-made, and an exact CAD edit list for a follow-up if one is needed (no CAD change in this task); nut and sear pivot untouched.",
     "docs/handoffs/TRIG-NOBLOCK.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-WTAIL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_riser.py tests/test_fe_move.py",
+   "title": "Winder's last hours (until 10:00): RiserRight dry fire own solve (FE-RISER2's first next step) and FE-MOVE2's pending frame-83 and convergence rows from the cache",
+   "spec": "run2/specs/FE-WTAIL.md; docs/handoffs/FE-RISER2.md; docs/handoffs/FE-MOVE2.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "RiserRight dry fire solved and quoted at Sy 503 with the mirror comparison, or reported pending by 09:45.",
+    "FE-MOVE2 frame-83 and convergence rows filled (label stays approximate), or reported pending.",
+    "docs/handoffs/FE-WTAIL.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "FIX-PERF",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py tests/test_fe_move.py",
+   "title": "Main red: test_perf.py fails on main since FE-MOVE2 (moving_midplate_v5, fine texture split 2 x 31.88 MB); find the cause by number and fix it in code/data, budgets unchanged",
+   "spec": "run2/specs/FIX-PERF.md; run2_state/MAIN_RED.md; docs/handoffs/FE-MOVE2.md; docs/handoffs/FE-EXPORT.md; docs/handoffs/PERF-3.md",
+   "acceptance": [
+    "px2_twin/web/3d/test_perf.py passes in full on the branch, run alone; output quoted in the handoff.",
+    "Cause named with numbers (8a1baf2c90 vs main); no budget, wait or check changed; test_fe_move.py passes; twin look unchanged.",
+    "docs/handoffs/FIX-PERF.md with ## Decisions."
    ]
   },
   {

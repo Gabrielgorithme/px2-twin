@@ -565,6 +565,7 @@ class CycleModel:
         self.sk = adapt_stow_kinematics(sims["stow_kinematics"])
         _skd = sims["stow_kinematics"]  # TWIN-COCK: the front arc and the closer-rod path, for the cushions (smooth)
         self._sk_arc = (tuple(_skd["front_arc_center_B"]), float(_skd["front_arc_radius_mm"]))
+        self._sk_closer_path = None  # the closer-rod path as an (n, 2) array, built at the first smooth sample
         self.lc = adapt_latch_contact(sims["latch_contact"])
         _lcd = sims["latch_contact"]
         # STR-HAND: the hand-over table (px2_twin.core.string_handover) a build put on latch_contact, else None
@@ -1466,8 +1467,11 @@ class CycleModel:
         if car is None:
             return
         cg = self.design.carriage
-        rows = self.sk.by_progress.rows
-        path = [(float(r["closer_rod_x_B"]), float(r["closer_rod_z_B"])) for r in rows]
+        path = self._sk_closer_path
+        if path is None:  # FIX-FETEX: built once, not at every smooth sample
+            import numpy as np
+            path = self._sk_closer_path = np.array(
+                [(float(r["closer_rod_x_B"]), float(r["closer_rod_z_B"])) for r in self.sk.by_progress.rows], dtype=float)
         (ac, ar) = self._sk_arc
         got = cs_mod.cushion_poses((car.origin_B[0], car.origin_B[2]), car.angle_deg,
                                    (float(cg.dx), float(cg.zF - cg.zR)), tuple(cg.closer_rod_C), ac, ar, path)

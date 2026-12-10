@@ -282,3 +282,57 @@ def test_cock_check_finds_cushions_carried_rigidly_with_the_carriage():
     # the rear cushion, straight in the CAD (stowed, tilt -55.1), is drawn turned 55.1 deg in the upright draw
     assert c["worst_axis"]["cushion_rear"]["deg"] == pytest.approx(55.11, abs=0.05)
     assert c["worst_on_path"]["cushion_rear centre"]["mm"] > 0.5  # its centre, ahead of the pin, leaves the slot
+
+
+# ---------------------------------------------------------------------------- TWIN-MEAS: the 2D carriage close-up
+def _panel_geometry():
+    import json as _json
+    from pathlib import Path as _Path
+
+    from px2_twin.twin.slot_geometry import carriage_slots
+
+    pre = _json.loads((_Path(__file__).resolve().parents[1] / "data" / "presets" / "str03_pick_camD_30x5.json")
+                      .read_text(encoding="utf-8"))
+    return {"carriage": pre["carriage"], "slot_paths": carriage_slots(pre["carriage"])}
+
+
+def _cad_cocking_payload(n_draw=60, n_stow=80):
+    """Carriage poses on the CAD pin paths: upright along the slots, then down the stow curve (front pin on the arc
+    R 17 about (-15.2097, 0), rear pin on z 6)."""
+    (cx, cz), R = tmc.SLOT["arc_c"], tmc.SLOT["arc_r"]
+    S = []
+    for x in np.linspace(-183.5197, cx - 20.0, n_draw):
+        S.append({"phase": "draw", "segment": "draw", "poses": {"carriage": {"origin_B": [float(x), 0.0, 6.0],
+                                                                             "axis_B": [0.0, -1.0, 0.0], "angle_deg": 0.0}}})
+    pitch = math.hypot(20.0, 11.0)
+    for a in np.linspace(0.0, tmc.SLOT["arc_deg"], n_stow):
+        fx, fz = cx + R * math.sin(math.radians(a)), cz + R * math.cos(math.radians(a))
+        h = fz - 6.0
+        rx = fx - math.sqrt(pitch * pitch - h * h)
+        tilt = math.degrees(math.atan2(h, fx - rx) - math.atan2(11.0, 20.0))
+        S.append({"phase": "stow", "segment": "tilt", "poses": {"carriage": {"origin_B": [rx, 0.0, 6.0],
+                                                                             "axis_B": [0.0, -1.0, 0.0], "angle_deg": tilt}}})
+    return {"samples": S}
+
+
+def test_panel_slots_follow_the_cad_paths_and_carry_the_pins():
+    geo = _panel_geometry()
+    ids = [s["id"] for s in geo["slot_paths"]["slots"]]
+    assert ids == ["rear", "front", "stow_curve", "closer_branch"]
+    r = tmc.panel_slots(_cad_cocking_payload(), geo)
+    assert r["path_pass"] and r["pins_pass"], r
+    # the stow curve is drawn on its walls' mid radius (R 17.033), the pin path is R 17.0
+    assert 0.02 < r["centreline_vs_cad"]["front"]["mm"] <= tmc.PANEL_PATH_MM
+    assert r["centreline_vs_cad"]["rear"]["mm"] < 1e-9
+    assert r["pins_on_drawn_slots"]["closer"]["mm"] <= tmc.PANEL_PIN_MM
+
+
+def test_straight_band_panel_slots_fail_the_check():
+    """The drawing before TWIN-MEAS (straight bands at z 6 and z 17) leaves the stowed pins off their slots."""
+    geo = _panel_geometry()
+    straight = [{"id": "rear", "centreline_B_xz": [[-184.9697, 6.0], [40.0, 6.0]]},
+                {"id": "front", "centreline_B_xz": [[-179.6497, 17.0], [40.0, 17.0]]},
+                {"id": "stow_curve", "centreline_B_xz": [[-179.6497, 17.0], [40.0, 17.0]]},
+                {"id": "closer_branch", "centreline_B_xz": [[-179.6497, 17.0], [40.0, 17.0]]}]
+    r = tmc.panel_slots(_cad_cocking_payload(), {**geo, "slot_paths": {"slots": straight}})
+    assert not r["pins_pass"] and r["pins_on_drawn_slots"]["front"]["mm"] > 20.0

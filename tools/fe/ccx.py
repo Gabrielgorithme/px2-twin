@@ -564,14 +564,17 @@ def _runner_alive(max_age_s: float = 25.0) -> dict | None:
     p = _runner_dir() / "runner_alive.json"
     if not p.exists():
         return None
-    for _ in range(3):
+    # The runner rewrites the file every 4 s with os.replace; on Windows a read can collide with it (PermissionError)
+    # several times in a row. Retry for about 5 s before calling the runner gone: one missed read used to abort a
+    # 30-min solve whose request the runner had already taken (FE-RISER2, 12-10 00:52).
+    for _ in range(25):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
             if time.time() - float(d.get("t", 0.0)) <= max_age_s:
                 return d
             return None
         except (ValueError, OSError):
-            time.sleep(0.1)
+            time.sleep(0.2)
     return None
 
 

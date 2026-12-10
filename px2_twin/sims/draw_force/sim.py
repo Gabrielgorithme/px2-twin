@@ -1003,7 +1003,12 @@ class DrawForceSim(SimModule):
                 # reported through core.calibration check_inputs and in the note (SUP 2026-12-01 06:55)
                 validation_level="simulated",
                 fix_id="#29",
-                note=f"Forces use E={ls.E_GPa} GPa ({ls.E_provenance}; hang test #33 pending).",
+                # TWIN-MEAS: a measured E names its bench test; an assumed one keeps the old note word for word
+                note=(f"Forces use E={ls.E_GPa} GPa (measured; 12-09 bench test, docs/tests/limb_bending_2026-12-09.md)."
+                      if ls.E_provenance == "measured" and ls.E_GPa == 35.0 else
+                      f"Forces use E={ls.E_GPa} GPa (measured; source in the run's calibration items)."
+                      if ls.E_provenance == "measured" else
+                      f"Forces use E={ls.E_GPa} GPa ({ls.E_provenance}; hang test #33 pending)."),
             ),
             CheckResult(
                 id="draw_brace_cable_tension",

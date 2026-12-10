@@ -88,7 +88,22 @@ LOCK_STRAIN_NOTE = (
     "limb_strain_warn_pct = limb_strain_fail_pct = 0.77 (were the CORE-20 base's 1.2 / 1.5). The lock judges strain "
     "at full draw only (STR-03, STR-08): the rear-stop row draw_strain_rear_stop (carriage_statics) WARNs above it "
     "and FAILs above the rear-stop fail limit 1.5 %, its limit before TWIN-CHK. Number from docs/strings/fatigue.md (STR-05): 1e5-cycle limit, factor 10 on life, median of nine "
-    "literature materials 0.77 % (0.40-1.23), assumed (literature), free span.")
+    "literature materials 0.77 % (0.40-1.23), assumed (literature), free span. Bench test 2026-12-09 "
+    "(docs/tests/limb_bending_2026-12-09.md, measured): first damage at 0.78 % strain on a 25 x 5 blank; Gabriel kept "
+    "0.77 % (DESIGN_LOCK 2).")
+# TWIN-MEAS: DESIGN_LOCK 2 (Gabriel 12-09) counts the limb modulus of the 12-09 bench tests as measured; the value stays
+# the nominal 35.0 GPa (Instron 35.5, mean 34.0, recommended 35 +/- 2).
+MEASURED_E_GPA = 35.0
+MEASURED_E_SOURCE = "docs/tests/limb_bending_2026-12-09.md"
+
+
+def apply_measured_E(data: dict) -> dict:
+    """TWIN-MEAS: the Run 2 build presets label E measured (the value is not changed; it must be the measured 35.0)."""
+    ls = data["limbs_strings"]
+    if float(ls["E_GPa"]) != MEASURED_E_GPA:
+        raise ValueError(f"E {ls['E_GPa']} GPa is not the 12-09 bench value {MEASURED_E_GPA}: not labelled measured")
+    ls["E_provenance"] = "measured"
+    return data
 
 
 def apply_lock_strain_limit(data: dict) -> dict:
@@ -108,6 +123,7 @@ def preset_dict(name: str, width: float, dlp: float) -> dict:
     data = d.model_dump(mode="json")
     data["name"] = name
     apply_lock_strain_limit(data)
+    apply_measured_E(data)
     data["description"] = (
         f"STR-03 build on STR-14's cam D (cable R11 circle on the axle, today's primary track; "
         f"docs/strings/cam_proposal.md section 3). {BASE_PRESET} with, and nothing else: limbs {width:g} x 5.0 mm "
@@ -115,7 +131,8 @@ def preset_dict(name: str, width: float, dlp: float) -> dict:
         f"164.81 (sized to 0.770 % at full draw, kink y 3.5236), delta_Ls 0. The DesignSpec holds no cam: solve this "
         f"preset only through px2_twin.sims.string_opt.build_pick.solve_build, which passes cam D as cam_polylines. "
         f"Through the engine alone it runs on the snapshot's frozen cam, which is NOT this build (slack at brace). "
-        f"Values simulated (strain sizing) or assumed (E 35, limits); docs/handoffs/STR-03.md."
+        f"Values simulated (strain sizing), measured (E 35: {MEASURED_E_SOURCE}, Instron 35.5 GPa, nominal 35 kept; "
+        f"TWIN-MEAS) or assumed (limits); docs/handoffs/STR-03.md."
     )
     return data
 

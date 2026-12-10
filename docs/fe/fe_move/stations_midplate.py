@@ -5,6 +5,9 @@ the field's fe_key, so FE-MOVE's cache moving_midplate_v1 (ungrooved MidPlate al
 Two studies, both MID-BR's pick case with the front screw rings held in y (docs/fe/crosscheck/mid_br.py pick_case):
   default  d1c49d1a973acd20: 12-04 MidPlateV2 minus MID-BR's drawn groove prism -> cache moving_midplate_v2
   --final  the same case on the px2_2026-12-07_final plates (the CAD's own groove) -> cache moving_midplate_v3
+  --move2  FE-MOVE2: --final plus h 0.5 balls at the front slot's rear end and the rear hole and h 0.25 balls at the
+           two front screw holes (move2.station_case, checkpoint slot stations_fh) -> cache moving_midplate_v5
+           (v4: the first FE-MOVE2 study 051d2348, without the front-hole balls)
 MidPlateV2 (7075-T6) is tied to OutPlateV2 (6061-T6) at the two front screws by mean ring displacement in x and z (a
 penalty on the mean-displacement constraint, 1e3 x the largest stiffness diagonal: 1e6 ill-conditioned the factor),
 both rings held in y, rear holes of both plates held. One PARDISO factorization; the three paths of FE-MOVE
@@ -53,10 +56,16 @@ def _rss_gb() -> float:
         return float("nan")
 
 
-def load_mesh(final_cad: bool = False):
+def load_mesh(final_cad: bool = False, move2: bool = False):
     import mid_br as MB
-    case = MB.pick_case(front_y_held=True, final_cad=True) if final_cad else MB.pick_case(front_y_held=True, drawn=True)
-    r = fe.solve(case, where="winder", quiet=True) if final_cad else fe.load(FE_KEY)   # cached: no new solve
+    if move2:
+        import move2 as M2
+        case = M2.station_case()
+        r = fe.load(json.loads(M2.CKPT.read_text(encoding="utf-8"))["slots"]["stations_fh"]["key"])   # solved by move2.py
+        assert r["name"] == case["name"]
+    else:
+        case = MB.pick_case(front_y_held=True, final_cad=True) if final_cad else MB.pick_case(front_y_held=True, drawn=True)
+        r = fe.solve(case, where="winder", quiet=True) if final_cad else fe.load(FE_KEY)   # cached: no new solve
     assert r.get("status", "ok") == "ok"
     fd = r.fields()
     nodes = fd["nodes"].astype(np.float64)
@@ -68,6 +77,29 @@ def load_mesh(final_cad: bool = False):
     tri_lite, used_lite = fe_surface(t0, full=False)
     surf_nodes = np.concatenate([used_lite, np.setdiff1d(used_full, used_lite)]).astype(np.int64)
     return case, r, fd, nodes, t0, t1, m_tools, surf_nodes, int(len(used_lite))
+
+
+class LowRankTieSolver:
+    """(K + C diag(alpha) C^T)^-1 from K's PARDISO factor by the Woodbury identity:
+    x = y - Z (diag(1/alpha) + C^T Z)^-1 C^T y, with y = K^-1 b and Z = K^-1 C (C: one column per tied dof)."""
+
+    def __init__(self, base, U, C: np.ndarray, alpha: np.ndarray):
+        self.base, self.C, self.alpha = base, C, alpha
+        self.Z = np.asarray(base.solve(U, C)).reshape(C.shape)
+        self.M = np.diag(1.0 / alpha) + C.T @ self.Z
+
+    def solve(self, U, b):
+        y = np.asarray(self.base.solve(U, b))
+        y2 = y.reshape(len(y), -1)
+        return (y2 - self.Z @ np.linalg.solve(self.M, self.C.T @ y2)).reshape(y.shape)
+
+    def apply_ties(self, x):
+        """C diag(alpha) C^T x: the tie part of K x (for the residual check)."""
+        x2 = x.reshape(len(x), -1)
+        return (self.C @ (self.alpha[:, None] * (self.C.T @ x2))).reshape(x.shape)
+
+    def free_memory(self, everything: bool = False):
+        self.base.free_memory(everything=everything)
 
 
 def factorize(case, nodes, t0, t1, m_tools):
@@ -90,9 +122,12 @@ def factorize(case, nodes, t0, t1, m_tools):
     used = np.zeros(len(nodes), bool)
     used[np.unique(np.concatenate([t0.ravel(), t1.ravel()]))] = True
     assert used.all(), "nodes outside both bodies"
-    # ties: mean u over ring a = mean u over ring b per dof, as a penalty alpha * c c^T
+    # ties: mean u over ring a = mean u over ring b per dof, as a penalty alpha * c c^T. Each term is rank one, so it is
+    # applied exactly by the Woodbury identity (LowRankTieSolver) instead of being added to K: as a dense block over
+    # both rings it filled the factor (FE-MOVE2: the h 0.25 front-hole balls made the rings ~2.6x denser and the
+    # factorisation ran this PC out of commit). Same penalty, same alpha, same solution.
     dmax = float(K.diagonal().max())
-    rows, cols, vals = [], [], []
+    cols_c, alphas = [], []
     n_ties = 0
     for i, t in enumerate(case.get("ties", [])):
         na = np.unique(m_tools.bfaces[faces_or_fail(m_tools, t["a"], f"tie {i} a")])
@@ -101,13 +136,11 @@ def factorize(case, nodes, t0, t1, m_tools):
         for d in t["dofs"]:
             idx = np.concatenate([3 * na + DOF[d], 3 * nb + DOF[d]])
             w = np.concatenate([np.full(len(na), 1.0 / len(na)), np.full(len(nb), -1.0 / len(nb))])
-            alpha = PENALTY * dmax / float((w * w).sum())
-            rows.append(np.repeat(idx, len(idx)))
-            cols.append(np.tile(idx, len(idx)))
-            vals.append(alpha * np.outer(w, w).ravel())
+            alphas.append(PENALTY * dmax / float((w * w).sum()))
+            c = np.zeros(ndof)
+            c[idx] = w
+            cols_c.append(c)
             n_ties += 1
-    K = K + sp.coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))),
-                          shape=(ndof, ndof)).tocsr()
     free = np.ones(ndof, bool)
     free[fixed] = False
     idx_free = np.flatnonzero(free)
@@ -119,15 +152,18 @@ def factorize(case, nodes, t0, t1, m_tools):
     gc.collect()
     solver = pypardiso.PyPardisoSolver(mtype=2)
     solver.factorize(U_ff)
+    if cols_c:
+        C = np.stack([c[idx_free] for c in cols_c], axis=1)
+        solver = LowRankTieSolver(solver, U_ff, C, np.asarray(alphas))
     return solver, U_ff, idx_free, m0, time.perf_counter() - t_start, int(len(fixed)), n_ties
 
 
-def run(force: bool = False, final_cad: bool = False) -> dict:
+def run(force: bool = False, final_cad: bool = False, move2: bool = False) -> dict:
     L_patch, s_grid, p_norm = S._pressure_shape()
     paths = S._path_defs(L_patch)
-    case, r, fd, nodes, t0, t1, m_tools, surf_nodes, n_lite = load_mesh(final_cad)
+    case, r, fd, nodes, t0, t1, m_tools, surf_nodes, n_lite = load_mesh(final_cad, move2)
     fe_key = r["key"]
-    cache_name = "moving_midplate_v3" if final_cad else CACHE_NAME
+    cache_name = "moving_midplate_v5" if move2 else "moving_midplate_v3" if final_cad else CACHE_NAME
     print(f"{fe_key} ({case['name']}): {len(nodes)} nodes, body0 {len(t0)} tets, body1 {len(t1)} tets, surface {len(surf_nodes)} "
           f"(lite {n_lite}); rss {_rss_gb():.2f} GB", flush=True)
     # wall faces on the mid plate (body 0) only
@@ -178,6 +214,8 @@ def run(force: bool = False, final_cad: bool = False) -> dict:
     b = F_ref_front[idx_free]
     x = solver.solve(U_ff, b)
     Kx = U_ff @ x + U_ff.T @ x - U_ff.diagonal() * x
+    if hasattr(solver, "apply_ties"):
+        Kx = Kx + solver.apply_ties(x)
     print(f"  relative residual |Kx-F|/|F| = {np.linalg.norm(Kx - b) / np.linalg.norm(b):.3e}; max |u| {np.abs(x).max():.4e} mm/N",
           flush=True)
     combo = S.REF_FRONT_N1 * s2[:, :, 0] + S.REF_REAR_N2 * s2[:, :, 1]
@@ -234,4 +272,4 @@ def run(force: bool = False, final_cad: bool = False) -> dict:
 
 
 if __name__ == "__main__":
-    run(force="--force" in sys.argv[1:], final_cad="--final" in sys.argv[1:])
+    run(force="--force" in sys.argv[1:], final_cad="--final" in sys.argv[1:], move2="--move2" in sys.argv[1:])
