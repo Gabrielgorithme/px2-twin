@@ -131,3 +131,17 @@ Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
 - (c) Keep the field as it is with the updated accuracy tag (the twin already shows it as approximate).
 Cached keys to reuse: station 051d2348a7a76a2e; truth 759d4a49defdd18c (38), 5f233d35b5c3e45e (83), 68038fd46aa29003
 (107); conv 863fa7575701d3ec, 252ae001657c1126, 64144b3f29f8e10b, ba3832bf3aafe1ec.
+
+## Open test failures on this branch (found at the end of the session, not fixed)
+Run: `python -m pytest tests/test_fe_export.py tests/test_fe_dmesh.py tests/test_fe_live.py px2_twin/web/3d/test_fe_tex.py
+px2_twin/web/3d/ws_v/a/test_va_black.py tools/fe/test_fe.py`: **169 passed, 2 failed** (25 min). The targeted
+`tests/test_line_endings.py tests/test_fe_move.py` pass (11).
+- `tools/fe/test_fe.py::test_fe_field_demo_export`: the re-exported MidPlate field's twin-vs-FE coincident-point check
+  reads `max_rel_diff_pct 34.74` (limit 5; main's field: 0.07) at one of 180 matching points (`p95_rel_diff_pct 0.0`).
+  It comes from the 051d2348 export itself (the export kept in scratch by the last session has the same check block), not
+  from the file split. Next: find that point (`tools/fe/twin.py` check block, coincident points within the new h 0.5
+  balls or the groove ball), then decide whether it is a node on a singular corner or an export defect. Do not loosen
+  the check.
+- `px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest`: timed out waiting for `#va-fe-check` text (browser
+  self-check page). Not diagnosed: it may be this branch's `fe_stress.js` two-file fetch, the new field's check data, or
+  load on the PC (the run took 25 min). Re-run it alone first.
