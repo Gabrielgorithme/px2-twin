@@ -1,9 +1,10 @@
 # FE-MOVE2: finer station mesh at the front slot's rear end and the rear hole, re-solve, slow-slide check
 
-**Status (continuation 3, 12-10 04:00): FAIL, needs_human.** On the option (b) field (b7aa265e / `moving_midplate_v5`)
-frame 107 fails the 5 % governing-peak limit: **+7.49 %** at the CAD groove edge (limits unchanged, nothing retuned).
-Frame 38 passes (far 0.0034, peak +3.55 %, solved 12-10 06:01); frame 83 is still queued on Winder (see Next steps). The accuracy tag in
-`manifest.d/FE-MOVE.json` stays, its note rewritten to these numbers.
+**Status (continuation 6, 12-10 07:05): all three frames checked on the option (b) field (b7aa265e /
+`moving_midplate_v5`); frame 107 FAILS the 5 % governing-peak limit, frames 38 and 83 pass.** Frame 107: **+7.49 %**
+at the CAD groove edge (limits unchanged, nothing retuned). Frame 83: far field 0.0211 (the 051d2348 fail, 0.0329, is
+gone), governing +2.40 %. Frame 38: far 0.0034, peak +3.55 %. Gabriel's coordinator chose option (a) for the fail
+(Decision 13): the field keeps its `approximate` tag in `manifest.d/FE-MOVE.json`, note rewritten to these numbers.
 
 ## Continuation 3: slow-slide check on b7aa265e (`move2.json` `slow_slide`, `simulated`)
 `python docs/fe/fe_move/move2.py check` against the committed export `mv_cd76ecc1af68.*`. Limits unchanged: far field
@@ -12,10 +13,10 @@ max |du| <= 0.03; plate peak (far field) and bridge-window (governing) peak with
 | Sample | xF, xR (mm) | N1, N2 (N) | Far field max abs du (limit 0.03) | worst vertex (B, mm), live / contact | Far-field peak live vs contact (limit 5 %) | Bridge-window (governing) peak live vs contact (limit 5 %) | Front holes max du (lower / upper) | Spots max du: slot rear end / rear hole | Support reaction vs expected (N) | Truth key, nodes, Winder s |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 38 | -35.1, -55.1 | 8.68, -3.21 | **0.0034 pass** | (2.36, 6.2, 10.72) groove edge, 0.0257 / 0.0223 | 0.0257 vs 0.0248 at the groove edge (2.36, 6.2, 10.76), **+3.55 % pass** | same point, **+3.55 % pass** | 0.0002 / 0.0004 | 0.0007 / 0.0004 | (1.19, -0.01, 2.74) vs (1.19, 0, 2.74) | 2b74af08, 221,719, 3,459 |
-| 83 | -109.9, -129.9 | 135.37, 11.64 | not solved (queued) | | | | | | | dd773fbd7626445a |
+| 83 | -109.9, -129.9 | 135.37, 11.64 | **0.0211 pass** (051d2348: 0.0329 FAIL) | (-165.52, 4.0, 21.68), 0.0097 / 0.0309 | 0.3824 vs 0.3841 at (-180.26, 5.4, 15.0), **-0.44 % pass** | 0.2278 vs 0.2224, **+2.40 % pass** | 0.0036 / 0.0015 | 0.0208 / 0.0119 | (14.68, -0.41, 73.50) vs (14.70, 0, 73.50) | dd773fbd, 222,119, 3,260 |
 | 107 | -160.7, -180.7 | 356.09, -111.09 | **0.0113 pass** (051d2348: 0.0096) | (2.27, 6.2, 10.69) groove edge, 0.0538 / 0.0425 | 0.1456 vs 0.1406 at (-173.3, 7.1, 14.9), **+3.59 % pass** | 0.0575 vs 0.0535 at the groove edge, **+7.49 % FAIL** (051d2348: +0.49 %) | 0.0012 / 0.0006 | 0.0356 (inside the rear contact zone) / 0.0086 | (43.07, -5.83, 122.50) vs (46.72, 0, 122.50) | 26914db5, 220,945, 2,049 |
 
-Margins (frame 38): far field 89 % under its limit; both peaks 29 % under (3.55 vs 5 %), the worst point again the
+Margins (frame 83): far field 30 % under its limit (worst vertex on the plate's upper face near the rear, contact-side 0.031 vs live 0.010); far-field peak 91 % under; governing peak 52 % under (2.40 vs 5 %). Margins (frame 38): far field 89 % under its limit; both peaks 29 % under (3.55 vs 5 %), the worst point again the
 groove-edge corner. Margins (frame 107): far field 62 % under its limit; far-field peak 28 % under; **governing peak 50 % over** (7.49 vs
 5 %). The front screw hole edges that failed frame 83 on 051d2348 now read du <= 0.0012 in frame 107.
 
@@ -277,22 +278,10 @@ Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
    add numbers to the accuracy note. Queued requests were left as they were.
 
 ## Next steps
-Option (a) is applied (Decision 13). Done in continuation 5 (12-10 06:05): frame 38 solved on Winder (3,481 s,
-client read it) and checked, row filled above, `move2.json` `slow_slide` and the `FE-MOVE.json` accuracy note updated.
-Left: frame 83 and the front-hole convergence pairs, by 08:30 (Winder is ours until 10:00). Winder queue at 06:05, in
-the runner's order (request file names in `C:/PX2work/fe_cache/_winder_queue`):
-1. Convergence sample 83 h 0.125, `be26a6588f043041` (308,028 nodes), solving since 06:01; client PID 19448 waits to
-   about 08:07.
-2. A riser job from another task (about 5 min).
-3. Convergence sample 83 h 0.25, `f69554c6311862dc`, client PID 21472 (queued 05:08, waits to about 09:08).
-4. Frame 83, `dd773fbd7626445a`, client PID 20760 (queued 05:08, waits to about 09:08). Its last solve took 4,002 s,
-   so expect it near 09:00, after the 08:30 cut-off: report it as pending if so.
-If a client dies after Winder has started its solve, do not re-queue: wait for the runner's `solve done` line in
-`C:/PX2work/run2_state/winder_runner.log`, then `python docs/fe/fe_move/move2.py finish <slot>` (slots `truth4_83`,
-`convf_83_fh0.25`, `convf_83_fh0.125`). If its request never started (gone from `_winder_queue` with no `solve start`
-line), re-queue it with `move2.py bg truth <slot>` or `move2.py bg convf <slot>`.
-When frame 83 is cached: `python docs/fe/fe_move/move2.py check` (about 3 min; fills `slow_slide`), fill its row, and
-update the `accuracy` note (it stays `approximate`: frame 107 fails). When 83's pair is cached: queue sample 107's pair
-(`3e0a62ccc89320c8`, `bc43e144a6c01550`) with `move2.py bg convf convf_107_fh0.25 convf_107_fh0.125`, then
-`move2.py convf`. Anything not solved by 08:30 is reported as pending. Tests: `tests/test_line_endings.py
-tests/test_fe_move.py`.
+Done in continuation 6 (12-10 07:05): frame 83 solved (`dd773fbd`, 3,279 s) and checked, row filled, `move2.json`
+`slow_slide` and the accuracy note updated; front-hole convergence from the cached pair (Decision 17). The task is
+handed in under option (a) (Decision 13) and the coordinator's 06:12 narrowing (Decision 18). Pending, for a later
+Winder window only if someone wants the number: sample 107's front-hole partner `convf_107_fh0.25`
+(`3e0a62ccc89320c8`): `python docs/fe/fe_move/move2.py bg convf convf_107_fh0.25`, then `move2.py convf_first`.
+Do not queue the h 0.125 cases (`be26a6588f043041`, `bc43e144a6c01550`): CalculiX runs out of memory on them.
+Nothing of this task is left queued on Winder. Tests: `tests/test_line_endings.py tests/test_fe_move.py`.

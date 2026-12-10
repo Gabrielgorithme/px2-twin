@@ -196,6 +196,97 @@
     "pass_far_peak_5pct": true
    },
    {
+    "sample_index": 83,
+    "phase": "draw/draw",
+    "xF_mm": -109.897,
+    "xR_mm": -129.897,
+    "N1_N": 135.368,
+    "N2_N": 11.636,
+    "fe_key": "dd773fbd7626445a",
+    "n_nodes": 222119,
+    "solve_s": 3259.512,
+    "plates_support_reaction_xyz_N": [
+     14.68,
+     -0.41,
+     73.5
+    ],
+    "expected_xyz_N": [
+     14.7,
+     0.0,
+     73.5
+    ],
+    "pins_backend": [
+     [
+      97.786,
+      135.368
+     ],
+     [
+      194.207,
+      11.636
+     ]
+    ],
+    "far_max_du": 0.02112,
+    "far_worst_at_B": [
+     -165.52,
+     4.0,
+     21.68
+    ],
+    "far_worst_live_contact": [
+     0.00974,
+     0.03086
+    ],
+    "governing_peak_live_u": 0.22777,
+    "governing_peak_contact_u": 0.22243,
+    "governing_peak_diff_pct": 2.4,
+    "far_peak_live_u": 0.38244,
+    "far_peak_contact_u": 0.38413,
+    "far_peak_diff_pct": -0.44,
+    "far_peak_at_B": [
+     -180.26,
+     5.4,
+     15.0
+    ],
+    "contact_zone_max_du": 0.01219,
+    "contact_zone_worst_at_B": [
+     -111.24,
+     3.5,
+     14.47
+    ],
+    "spots": {
+     "front_slot_rear_end": {
+      "max_du": 0.02078,
+      "peak_live_contact": [
+       0.38244,
+       0.38413
+      ]
+     },
+     "rear_hole_186_16": {
+      "max_du": 0.01186,
+      "peak_live_contact": [
+       0.31286,
+       0.31611
+      ]
+     },
+     "front_hole_10.28_18": {
+      "max_du": 0.00149,
+      "peak_live_contact": [
+       0.02205,
+       0.02187
+      ]
+     },
+     "front_hole_9.5_0.97": {
+      "max_du": 0.00363,
+      "peak_live_contact": [
+       0.01615,
+       0.01494
+      ]
+     }
+    },
+    "pass_far_0p03": true,
+    "pass_governing_peak_5pct": true,
+    "pass_far_peak_5pct": true
+   },
+   {
     "sample_index": 107,
     "phase": "latch/close",
     "xF_mm": -160.701,
@@ -287,9 +378,7 @@
     "pass_far_peak_5pct": true
    }
   ],
-  "frames_missing": [
-   83
-  ],
+  "frames_missing": [],
   "pass_all": false
  },
  "convergence": {
