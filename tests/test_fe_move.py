@@ -343,9 +343,9 @@ def test_real_midplate_moving_export_shared_urls_and_check_file(tmp_path):
     assert orig["scaling"]["files"] == mir["scaling"]["files"]
 
     # Reference peak and self-checks unchanged
-    assert orig["governing_peak"]["fe_vm_MPa"] == 116.96  # FE-MOVE2 re-solve 051d2348 (0be9d: 115.26)
-    assert orig["governing_peak"]["twin_vm_MPa"] == 116.96
-    assert orig["governing_peak"]["twin_u"] == 0.257
+    assert orig["governing_peak"]["fe_vm_MPa"] == 121.27  # FE-MOVE2 re-solve b7aa265e (051d2348: 116.96, 0be9d: 115.26; unconverged groove-edge corner)
+    assert orig["governing_peak"]["twin_vm_MPa"] == 121.27
+    assert orig["governing_peak"]["twin_u"] == 0.2665
     chk = orig["scaling"]["check"]
     assert chk["max_dec_err_comp_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]
     assert chk["max_dec_err_vm_MPa_per_N"] <= chk["limit_2eps_MPa_per_N"]

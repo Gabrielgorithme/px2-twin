@@ -24,30 +24,29 @@
  },
  "dtype": "float16 little-endian, one per vertex",
  "scales_linearly": true,
- "scaling_note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch) on the final-CAD mesh 051d2348 (MidPlateV2 tied to OutPlateV2 at the front screws; h 0.5 at the front slot's rear end and the rear hole, FE-MOVE2).",
+ "scaling_note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch) on the final-CAD mesh b7aa265e (MidPlateV2 tied to OutPlateV2 at the front screws; h 0.5 at the front slot's rear end and the rear hole, h 0.25 at the front screw hole edges, FE-MOVE2).",
  "scaling": {
   "mode": "moving",
   "valid_u_max": 1.0,
-  "station_cache": "moving_midplate_v4",
+  "station_cache": "moving_midplate_v5",
   "max_live_force_N": 356.0890886674828,
   "eps_MPa": 0.00425923,
-  "content_key": "05d340289e8b",
+  "content_key": "cd76ecc1af68",
   "axis": {
    "ratio": 8,
    "n_fine": 401,
    "n_coarse": 51,
    "window": 32,
-   "n_rows": 124528,
-   "n_rows_lite": 31374,
-   "max_windows": 14,
-   "n_vertices": 50950,
-   "n_lite": 12718
+   "n_rows": 20824,
+   "n_rows_lite": 5300,
+   "max_windows": 5,
+   "n_vertices": 58838,
+   "n_lite": 14690
   },
   "files": {
-   "coarse": "mv_05d340289e8b.coarse.rgba16f",
-   "fine": "mv_05d340289e8b.fine.rgba16f",
-   "row": "mv_05d340289e8b.row.f32",
-   "fine2": "mv_05d340289e8b.fine2.rgba16f"
+   "coarse": "mv_cd76ecc1af68.coarse.rgba16f",
+   "fine": "mv_cd76ecc1af68.fine.rgba16f",
+   "row": "mv_cd76ecc1af68.row.f32"
   },
   "loads": [
    {
@@ -103,26 +102,26 @@
    }
   ],
   "check": {
-   "max_dec_err_comp_MPa_per_N": 0.003339,
-   "max_dec_err_vm_MPa_per_N": 0.003378,
+   "max_dec_err_comp_MPa_per_N": 0.003466,
+   "max_dec_err_vm_MPa_per_N": 0.003537,
    "limit_2eps_MPa_per_N": 0.008518,
-   "ref_peak_mv_MPa": 117.295,
-   "ref_peak_existing_MPa": 116.957,
-   "ref_peak_diff_pct": 0.289
+   "ref_peak_mv_MPa": 121.351,
+   "ref_peak_existing_MPa": 121.266,
+   "ref_peak_diff_pct": 0.0698
   },
   "ref_load_N": 150.32328416916684,
-  "note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch) on the final-CAD mesh 051d2348 (MidPlateV2 tied to OutPlateV2 at the front screws; h 0.5 at the front slot's rear end and the rear hole, FE-MOVE2)."
+  "note": "Linear elastic MidPlateV2 moving-load influence lines along front lower, rear lower, and rear upper slot walls (387 stations, 3.0 mm contact patch) on the final-CAD mesh b7aa265e (MidPlateV2 tied to OutPlateV2 at the front screws; h 0.5 at the front slot's rear end and the rear hole, h 0.25 at the front screw hole edges, FE-MOVE2)."
  },
  "not_converged": [],
  "governing_peak": {
-  "fe_vm_MPa": 116.96,
+  "fe_vm_MPa": 121.27,
   "fe_at_B": [
    2.361,
    -6.2,
-   10.759
+   10.721
   ],
-  "twin_vm_MPa": 116.96,
-  "twin_u": 0.257,
+  "twin_vm_MPa": 121.27,
+  "twin_u": 0.2665,
   "twin_at_B": [
    2.409,
    -6.2,
@@ -132,7 +131,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 216.68,
+  "vm_MPa": 206.58,
   "at_B": [
    -195.792,
    -7.5,
@@ -140,29 +139,29 @@
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "FE-EXPORT: MID-BR's pick case on the final CAD plates (docs/fe/crosscheck/mid_br.py pick_final, midbr_pick_final_fronty; d1c49d1a973acd20's drawn-groove plate sits up to 1.31 mm off the CAD's); FE-MOVE2: the same case with h 0.5 balls at the front slot's rear end (-181, 15.5) and the rear hole (-186, 16) (docs/fe/fe_move/move2.py station_case), moving-load stations on its mesh (docs/fe/fe_move/stations_midplate.py --move2)",
- "fe_case": "midbr_pick_final_fronty_mv2_h0p5",
- "fe_key": "051d2348a7a76a2e",
+ "source_study": "FE-EXPORT: MID-BR's pick case on the final CAD plates (docs/fe/crosscheck/mid_br.py pick_final, midbr_pick_final_fronty; d1c49d1a973acd20's drawn-groove plate sits up to 1.31 mm off the CAD's); FE-MOVE2: the same case with h 0.5 balls at the front slot's rear end (-181, 15.5) and the rear hole (-186, 16) and h 0.25 r 2.0 balls on both front screw hole axes at the plate faces y 3.5 and 7.5 (docs/fe/fe_move/move2.py station_case), moving-load stations on its mesh (docs/fe/fe_move/stations_midplate.py --move2)",
+ "fe_case": "midbr_pick_final_fronty_mv2_h0p5_fh0p25",
+ "fe_key": "b7aa265e1bdf282f",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.052,
+  "nearest_vertex_to_fe_peak_mm": 0.051,
   "peak_gap_mm": 0.0,
   "peak_surface_dist_mm": 0.0,
-  "element_size_at_peak_mm": 0.085,
+  "element_size_at_peak_mm": 0.093,
   "peak_within_one_element": true,
   "peak_value_diff_pct": 0.0,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": true,
-  "n_matching_points": 180,
-  "n_surface_points": 2883,
-  "max_rel_diff_pct": 34.74,
+  "n_matching_points": 171,
+  "n_surface_points": 2885,
+  "max_rel_diff_pct": 0.08,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.243,
   "peak_projection_mode": "fe_node",
-  "peak_vertex_lifted_from_MPa": 86.8
+  "peak_vertex_lifted_from_MPa": 87.26
  },
- "display_mesh": "dmesh_4f6dac93a975.json",
+ "display_mesh": "dmesh_96bb501cdea2.json",
  "dmesh_not_converged": []
 }

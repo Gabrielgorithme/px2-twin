@@ -43,6 +43,28 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-09T23:57:20"
+  },
+  "stations_fh": {
+   "slot": "stations_fh",
+   "key": "b7aa265e1bdf282f",
+   "name": "midbr_pick_final_fronty_mv2_h0p5_fh0p25",
+   "where": "winder",
+   "peak_vm": 121.26618410929734,
+   "peak_at": [
+    2.3613413516895334,
+    6.199999809265137,
+    10.7213613579015
+   ],
+   "u": 0.26651908595449963,
+   "allowable": 455.0,
+   "converged": false,
+   "change_pct": 9.44521896332708,
+   "equilibrium_error_pct": 5.571653130221482e-06,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 196.0 MPa at (-180.35, 5.70, 15.04) mm (dist clamp 4.24 mm, contact n/a) EXCEEDS peak_in 121.3 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-10T02:17:51"
   }
  }
 }

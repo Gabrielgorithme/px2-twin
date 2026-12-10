@@ -22,7 +22,20 @@ record; the frame-83 fail they show is what option (b) answers.
   the tie to OutPlateV2 now applied by the Woodbury identity (Decision 9): factorised in `30 s` at `3.57 GB` RSS
   (`measured`; v4: 169 s, 4.9 GB); reference pick load vs CalculiX's own solution of b7aa265e in the bridge window
   `121.348` vs `121.266 MPa`, **+0.07 %** (guard 2 %; p95 node difference 0.07 %; v4 +0.96 %).
-- **Export**: EXPORT_PLACEHOLDER
+- **Export** (`python -m tools.fe export-all`): `2 exported, 88 skipped`; second run `0 exported, 90 skipped`
+  (writes nothing). Shared moving files `mv_cd76ecc1af68.*` (mirrored plate: same names and URLs, test_fe_move).
+  Self-check 1: decoded vs all 387 station tensors `0.003466` (comp) / `0.003537` (vm) MPa/N <= 2 eps `0.008518`:
+  pass. Self-check 2: decoded at MID-BR's reference pins `121.351` vs `121.266 MPa` (+0.070 %, limit 2 %): pass.
+  Twin field check: governing peak 121.27 MPa twin vs FE (+0.0 %), 171 coinciding points, worst **0.08 %** (limit 5 %;
+  was 34.74 % before Decision 10). Axis: `n_rows 20,824` (v4: 124,528), `max_windows 5` (v4: 14), `58,838`
+  vertices, `14,690` lite. Files (`measured`): coarse `48.01 MB`, fine `10.66 MB` (one file: under the 45 MB split
+  threshold), row `0.24 MB`, all under the 50 MB limit (coarse by 4 %). Lite prefix `14.76 MB` = **25.1 %** of full.
+  The fine rows hold each vertex's influence-line residual above eps; the dense-penalty solve's ~1 % noise put most
+  vertices above it, the Woodbury solve is smooth (Decision 9), hence 6x fewer rows. GPU-MOVE's check data
+  regenerated (`python -m px2_twin.twin.checks.fe_move_check_data`). v4's files `mv_05d340289e8b.*` and its display
+  meshes stay in place, unreferenced (never delete). Pinned identities follow the study (Decision 5): fe_key
+  b7aa265e / `moving_midplate_v5`, governing peak 121.27 MPa / u 0.2665, display mesh 58,838 / 117,728 full, 14,690 /
+  29,432 lite.
 
 ## What changed since the spec was written
 The spec starts from FE-MOVE's field on `a1c13faeb28921f8` (MidPlate alone, ungrooved). FE-EXPORT (12-09) moved the
