@@ -243,3 +243,23 @@ Continuation 6 (12-10 18:41-, the A/B with main asked above):
   fallback call is made, answered late by the server. The merge suite should be run on a quiet PC (or the check's
   fallback wait made to follow the answer rather than a fixed 2 s; that is the owner's call, FIX-FETEX / FE-LIVE,
   not GPU-3's, and was not edited here).
+
+Continuation 7 (12-10 20:10-21:20, after the orchestrator's targeted run timed out at the 600 s `va-fe-check` wait):
+- Merged main b878702c (LIMB-CLEAN: schema limb defaults, drift/sections docs; TWIN-FIX3 queued), no conflict, no
+  file GPU-3 changed.
+- `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser_selftest` run alone three times, CPU 54-97 % from other
+  sessions (measured): 20:12 and 20:25 `p2_pick did not warm` (the conftest server's 600 s warm limit, cold cache after
+  the merge); 20:52 setup 54 s (warm cached), then the page check passed the test's 600 s wait (call 640.6 s), the same
+  timeout the orchestrator saw. No assertion was reached in any of the three.
+- The merge did not break the warm: `SERVICE.warm('p2_pick')` in-process on the merged branch took 281 s at 96 % CPU
+  (measured), within the limit.
+- Same conclusion as continuations 5-6: under this load the base check takes 667-1 554 s of page time on this branch
+  and 685-978 s on main (continuation 6 A/B), so main's own check also passes the 600 s wait under load. GPU-3's section 10
+  adds 6-22 s. The 600 s wait and thresholds were not edited (rule 6).
+- Quick targeted tests 12-10 21:19: 23 passed, 2 deselected (`tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py
+  px2_twin/web/3d/ws_v/a/test_va_look.py -k "not browser_selftest and not export_all"`).
+
+## Next steps (after continuation 7)
+- Nothing left in GPU-3's code. The browser self-test needs a quiet PC (it passed alone at 16:01 with CPU ~31 %).
+  Run the merge suite's browser tests when no other agent is loading the PC, or have the check's owners (FE-LIVE /
+  FIX-FETEX) make the 600 s page wait follow progress; not GPU-3's to change.
