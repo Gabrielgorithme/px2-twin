@@ -272,13 +272,13 @@ def test_held_node_sets_read_from_the_solve_deck(tmp_path):
 
 
 def test_demo_field_bc_regions_are_its_held_node_set():
-    # GPU-3: MID-BR pick (fe_key 0be9d9e03202f3f8 since main's 12-09 re-solve) holds FIX0 (xyz, 496 FE nodes on the plate); the display mesh's held
+    # GPU-3: MID-BR pick (fe_key b7aa265e1bdf282f since FE-MOVE2's finer re-solve, 12-10) holds FIX0 (xyz, 948 FE nodes on the plate); the display mesh's held
     # vertices are exactly those nodes, the twin's lie on those faces (numbers in docs/handoffs/GPU-3.md)
     for part in ("SliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2"):
         meta = json.loads((REPO / "data" / "fe_fields" / part / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))
         bt, bd = meta["bc_regions"], meta["dmesh_bc_regions"]
-        assert [(b["kind"], b["fix"], b["dofs"], b["n_fe_nodes"]) for b in bt] == [("held", "FIX0", "xyz", 496)]
-        assert len(bd) == 1 and len(bd[0]["vertices"]) == 496 == bd[0]["n_fe_nodes"]
+        assert [(b["kind"], b["fix"], b["dofs"], b["n_fe_nodes"]) for b in bt] == [("held", "FIX0", "xyz", 948)]
+        assert len(bd) == 1 and len(bd[0]["vertices"]) == 948 == bd[0]["n_fe_nodes"]
         assert 0 < len(bt[0]["vertices"]) < meta["n_vertices"] and max(bt[0]["vertices"]) < meta["n_vertices"]
         gp = meta["governing_peak"]
         assert gp["twin_u"] > 0  # the legend peak stays governing_peak (unchanged by bc_regions)
