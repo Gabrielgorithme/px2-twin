@@ -27,6 +27,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+from px2_twin.twin.measured import measured_inputs
+from px2_twin.twin.slot_geometry import carriage_slots
 from px2_twin.twin.build import (CACHE_DIR, _v, build_design, cache_key, cam_mass_overrides, cam_polylines, list_builds, nock_kink,
                                  load_definition, run_build)
 from px2_twin.twin.fe_fields import gz_hit_body
@@ -209,6 +211,9 @@ class TwinService:
                            "pin_bending_limit_MPa": lim.pin_bending_limit_MPa,
                            "provenance": "assumed (preset limits)"},
                 "rear_pin": b.defn.get("rear_pin"), "slots": slots, "cam": cam,
+                # TWIN-MEAS: the MidPlate's cuts as centrelines (stow curve and closer branch included), for the 2D
+                # carriage and linkage sections (px2_twin/twin/slot_geometry.py)
+                "slot_paths": carriage_slots(design.carriage),
                 "slider_beam": {**{k: sb.get(k) for k in ("path_max", "rear_pin", "rear_pin_points",
                                                           "worst_flank_peak_MPa", "evaluated_draw_mm")},
                                 # SLIDE-CHK: the per-slider result without its point series (those are in the samples)
@@ -363,6 +368,10 @@ class TwinService:
 
         req = {"service": SERVICE_VERSION, "build_key": b.key, "contract": CONTRACT_VERSION,
                "shot_sim": SHOT_SIM.version, "bolt_gr": bolt_gr, "ea_kN": ea_kN, "n": n, "shapes": include_shapes}
+        # TWIN-MEAS: the answer's build block carries the measured inputs in force (labels read from
+        # data/twin/measured_inputs.json, the preset, data/string_spec.json); their digest keeps a cached answer honest
+        req["measured"] = hashlib.sha256(json.dumps(measured_inputs(b.res.design, b.defn), sort_keys=True)
+                                         .encode("utf-8")).hexdigest()[:16]
         if ringdown:  # TWIN-RING: only then, so that every earlier answer keeps its key
             from px2_twin.twin.ring import RING_VERSION
 
@@ -495,7 +504,10 @@ class TwinService:
         bs = b.res.summary.get("build", {})
         body["build"] = {"name": b.name, "label": b.defn.get("label"), "definition_file": bs.get("definition"),
                          "definition": b.defn, "notes": list(b.defn.get("notes", [])), "cache_key": b.key,
-                         "provenance": bs.get("provenance")}
+                         "provenance": bs.get("provenance"),
+                         # TWIN-MEAS: the measured inputs in force (count, names, sources; px2_twin/twin/measured.py).
+                         # Labels only: no number of the answer depends on them.
+                         "measured_inputs": measured_inputs(b.res.design, b.defn)}
         body["twin_request"] = {"build": b.name, "bolt_gr": bolt_gr, "dry_fire": bolt_gr is None, "ea_kN": ea_kN,
                                 "n": n, "include_shapes": include_shapes, "service_version": SERVICE_VERSION}
         if ringdown:
