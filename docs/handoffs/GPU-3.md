@@ -128,3 +128,18 @@ Continuation 2 (12-09 23:53 - 12-10 00:25):
   spot. The fallback finds 0 scale calls inside its 2 s wait. Both belong to the moving/FE-live owners. Checks not edited (rule 6).
 - GPU-3's own section 10 passes (12-09 22:28 and 22:51). Quick targeted tests 12-10 00:20: 23 passed
   (`-k "not browser_selftest and not export_all"`).
+
+Continuation 3 (12-10 12:48-):
+- Merged main 676554cc (see "Merge with main"). FIX-FETEX resolved `hot_spot_ok` (2.5 mm tolerance) and the
+  `fallback_ok` miss; with main merged both pass on this branch (browser run 12-10 13:16, measured).
+- `test_demo_field_bc_regions_are_its_held_node_set` follows FE-MOVE2's finer MID-BR re-solve (fe_key
+  `b7aa265e1bdf282f`): FIX0 xyz now **948** FE nodes (was 496), display mesh 948 held vertices, twin (3 018 vertices)
+  127 held vertices; governing `twin_u` 0.2665 (simulated model, measured from the exported JSON). The test's own
+  numbers, GPU-3's test; no check of another task edited.
+- Browser run 12-10 13:16 (PC loaded): every check true except `dmesh.sample_ratio_ok` (FE-DMESH timing check: median
+  sample step FE on / FE off = 783.1 / 648 ms = 1.208 vs <= 1.15; FIX-FETEX on main measured 1.111-1.145 and calls it
+  load-sensitive). GPU-3's section 10 passed (`gpu3_ok`, defaults off, legend-true 0/255 in both looks, sweep 0
+  compiles / 0 texture uploads). With the GPU-3 options off the only per-fragment work this branch added was
+  `fwidth(xb)`; it is now computed only when the uniform switch `uFeEdgeAA`/`uFeEdgeLine` is on (uniform control
+  flow, so legal before the `u > 1` return). No per-sample JavaScript was added (setFadeHeld/EdgeAA/LegendTrue run on
+  toggle only). The threshold is not edited (rule 6).
