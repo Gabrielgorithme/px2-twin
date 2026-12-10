@@ -30,8 +30,9 @@ No number of any preset or build changes: this task changes defaults nothing rea
   for all 9 presets (e.g. `str03_pick_camD_30x5` 0209beb9db6a666e, `frozen_2026_11_29` e0552da6e183af31).
 - `run_build(name, use_cache=False)`, full `TwinResult` JSON with timing and cache-hit fields stripped, sorted keys,
   SHA-256 before / after (script `scratch/limbclean/hash_builds.py`):
-  - `p2_pick`: before `bb53ca04628206b9fd51e06613ea4fab4d6345b24cdf76ef57b8cdfdabebc414`, after: see below.
-  - `p2_pick_strbal`: see below.
+  - `p2_pick`: before and after `bb53ca04628206b9fd51e06613ea4fab4d6345b24cdf76ef57b8cdfdabebc414`.
+  - `p2_pick_strbal`: before and after `e3cc065e77b44d15690e00aaa51b900875c78fbde21dbccc793ac3e00b19921f`.
+  - `cmp` of the two dumps: byte-identical (the baseline ran on the pre-edit tree, the second after the commit's edits).
 - `python -m tools.drift --all-presets`: per-preset counts identical before and after for all 9 presets (e.g.
   `str03_pick_camD_30x5` match 110, explained 2, drift 11, pending 5, info 5; the drift rows are the known pre-CAD-Z ones,
   unchanged); the only text diff is the note and source wording above. The CAD-Z live drift
