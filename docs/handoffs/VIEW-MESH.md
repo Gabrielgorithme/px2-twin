@@ -430,3 +430,11 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
     options are to raise it, or to take the median over more steps. That fix is listed under ideas, not done here.
     Another rerun loop on this branch cannot settle a gate that clean main does not pass.
 - `tests/test_line_endings.py`: 4 passed.
+- `test_fe_tex.py` on the branch (00:31-00:42, measured): **18 of 19**. The only false key is again
+  `dmesh.sample_ratio_ok`: `sample_step_ratio` **1.158** (877.3 / 1015.6 ms) against FE-DMESH's 1.15
+  (`scratch/fetex_c11.log`). The same self-test on clean `main` right after (00:43-00:55, temporary worktree, removed):
+  **passed at 1.148** (`scratch/fetex_main_c11.log`). Across sessions this ratio has read 1.122 (continuation 9),
+  1.158 and 1.168 on the branch, and 1.148 on main. The branch-main gap in the same-time pair is 0.9 %, inside that
+  spread. The toggle-off path that `fe_check.js` times is unchanged on this branch.
+- So both of main's timing ratios (`fe_on_vs_off` 1.15 and `sample_step_ratio` 1.15) sit at the edge of their limits
+  on this PC, on main as on the branch. Every VIEW-MESH key, every count check and `console_errors` [] stayed green.
