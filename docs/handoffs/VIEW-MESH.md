@@ -352,3 +352,6 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
 
 14. **Rerun, no check change.** Same reasoning as decisions 12 and 13: the waits and the 1.15 ratio are checks
     (forbidden to edit); the code path with the toggle off is unchanged.
+- FE self-test rerun alone (19:22-19:31, measured): same `TimeoutError` at the 600 s wait (`scratch/fetex_c7b.log`).
+  Not rerun again: under this PC's shared load it misses the wait both alone and in the suite; at merge the
+  orchestrator reruns it.
