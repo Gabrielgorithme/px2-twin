@@ -3,7 +3,7 @@
 // The windows draw payload values only (rule TWIN-PLAN 3.2): curves are the payload's samples (the dense answer for
 // the traces), the cursor values are the one payload sample under the cursor, the same the read-out shows.
 import * as THREE from "three";
-import { readChannels, sampleValue, pairs, fmt, CHANNELS } from "./series.js";
+import { readChannels, sampleValue, pairs, fmt, CHANNELS, measuredOf } from "./series.js";
 import { Plot, C } from "./plot.js";
 import { TriggerSection, ARROW } from "./section.js";
 import { CarriageSection, PinSection, CamSection, LinkageSection, PlanAndPins } from "./mech.js";
@@ -400,12 +400,19 @@ function renderHead() {
   const n = (st) => ch.filter((c) => c.status === st).length;
   const row = W.P.shot?.row;
   const nSims = Object.keys(W.P.validation?.sims || {}).length;
+  // TWIN-MEAS: the measured inputs in force, from the answer (was a fixed "0 / bench tests pending")
+  const ms = measuredOf(W.P);
+  // the page's static "simulated on assumed inputs, nothing measured yet" (subtitle, brand tooltips) follows the answer
+  const said = (t) => t.replace(/simulated on assumed inputs, nothing measured yet/, `simulated on assumed inputs and ${ms.n ? ms.phrase : "nothing measured yet"}`);
+  const sub = $("ws-sub");
+  if (sub) { sub.dataset.static ??= sub.textContent; sub.textContent = said(sub.dataset.static); }
+  for (const t of document.querySelectorAll(".va-name[title], .vb-brand[title]")) { t.dataset.static ??= t.title; t.title = said(t.dataset.static); }
   el.innerHTML = `
    <div class="hl"><span class="k">shot energy</span><span class="v">${fmt(W.P.shot?.E_shot_J, 2)}</span><span class="u">J</span></div>
    <div class="hl"><span class="k">${W.P.shot?.mode === "dry_fire" ? "dry fire" : `bolt speed, ${fmt(W.P.shot?.bolt_gr, 0)} gr`}</span><span class="v">${row ? fmt(row.v_bolt_mps, 1) : "—"}</span><span class="u">m/s</span></div>
    <div class="hl"><span class="k">checks passed</span><span class="v">${n("PASS")}<small>/${ch.length}</small></span><span class="u">${n("WARN")} warn · ${n("FAIL")} fail</span></div>
    <div class="hl"><span class="k">simulations</span><span class="v">${nSims}</span><span class="u">coupled</span></div>
-   <div class="hl"><span class="k">measured</span><span class="v">0</span><span class="u">bench tests pending</span></div>`;
+   <div class="hl" title="${ms.tip}"><span class="k">measured</span><span class="v">${ms.n}</span><span class="u">${ms.n ? ms.names.join(", ") : "nothing measured yet"}</span></div>`;
 }
 
 function renderStatic() {

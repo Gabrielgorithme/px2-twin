@@ -850,6 +850,7 @@ def _export_moving_field(
         live_u,
         moving_content_key,
         pack_content,
+        fine_split_rows,
         vm6,
     )
 
@@ -972,6 +973,14 @@ def _export_moving_field(
             f"{pk_mv:.2f} MPa vs existing {pk_dm:.2f} MPa ({ref_diff_pct:+.2f}%, limit 2%)"
         )
     mv_key, mv_files = pack_content(enc, moving_root)
+    if "fine2" in mv_files:
+        # FE-MOVE2: the viewer reads the lite prefix from the first fine file only (HTTP Range)
+        k_rows = fine_split_rows(int(enc["fine"].shape[0]), int(enc["fine"][:1].nbytes))
+        if int(cached["axis_out"]["n_rows_lite"]) > k_rows:
+            raise FEError(
+                f"moving-load export for '{part}': lite prefix ({cached['axis_out']['n_rows_lite']} rows) "
+                f"crosses the fine texture split ({k_rows} rows)"
+            )
 
     out = {
         "mode": "moving",
@@ -1102,6 +1111,10 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     dv_min = float(dv[valid_v].min())
     peak_projected = False
     lifted_from = None
+    # check 2 compares the mapping itself: the interpolated values before the peak projection below (a projected vertex
+    # is raised to the FE peak on purpose; in "fe_node" mode it is an FE node, so check 2 would compare the lift with
+    # that node's own value; FE-MOVE2: +34.7 % at the groove edge). The lift is recorded in the check instead.
+    vmv_mapped = vmv.copy()
     if peak_to_nearest_vertex:
         # opt-in (manifest "peak_to_nearest_vertex", FE-CAM): a converged R0.2 fillet peak between coarse twin vertices.
         # The nearest unmasked twin vertex is not an FE node and reads > 5 % low -> carry the FE peak onto that one vertex
@@ -1167,9 +1180,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     fe_valid_nodes = used[~nc_fe_mask] if (~nc_fe_mask).any() else used
     d_nn, i_nn = cKDTree(nodes[fe_valid_nodes]).query(X_q)
     near = d_nn < 1e-3        # coinciding: twin vertex and FE node within 1 micron
-    hi = vmv > 0.2 * fe_peak_vm
+    hi = vmv_mapped > 0.2 * fe_peak_vm
     pick = near & hi & valid_v
-    rel = np.abs(vmv[pick] - vm[fe_valid_nodes][i_nn[pick]]) / vm[fe_valid_nodes][i_nn[pick]] if pick.any() else np.array([np.nan])
+    rel = np.abs(vmv_mapped[pick] - vm[fe_valid_nodes][i_nn[pick]]) / vm[fe_valid_nodes][i_nn[pick]] if pick.any() else np.array([np.nan])
     d = Path(out_dir) if out_dir else FIELDS / _safe(part)
     d.mkdir(parents=True, exist_ok=True)
     name = re.sub(r"[^\w\-]+", "_", load_case).strip("_")
@@ -1435,12 +1448,26 @@ def _moving_scaling_up_to_date(out_dir: Path, sc: dict | None, expected: dict, d
         "fine": n_r * 2 * win * 8,
         "row": n_v * 4,
     }
-    for fk, exp_sz in want_sizes.items():
+    def _size(fk: str) -> int | None:
         fn = files.get(fk)
         if not fn:
-            return False
+            return None
         p = out_dir / fn if (out_dir / fn).is_file() else (out_dir.parent / fn)
-        if not p.is_file() or p.stat().st_size != exp_sz:
+        return p.stat().st_size if p.is_file() else None
+
+    for fk, exp_sz in want_sizes.items():
+        sz = _size(fk)
+        if sz is None:
+            return False
+        if fk == "fine" and "fine2" in files:
+            # FE-MOVE2: a fine texture split in two (fe_moving.pack_content); the parts add up to the whole
+            sz2 = _size("fine2")
+            if sz2 is None or sz + sz2 != exp_sz:
+                return False
+            from px2_twin.twin.fe_moving import fine_split_rows
+            if win and sz != fine_split_rows(n_r, 2 * win * 8) * 2 * win * 8:
+                return False
+        elif sz != exp_sz:
             return False
     return True
 

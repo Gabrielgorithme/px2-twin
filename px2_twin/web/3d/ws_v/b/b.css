@@ -22,7 +22,7 @@ body.ws.vb .hl .k { order: 3; font-size: 13px; color: var(--muted); grid-column:
 body.ws.vb .hl .v { font-size: 22px; font-weight: 600; line-height: 1.1; }
 body.ws.vb .hl .v small { font-size: 13px; }
 body.ws.vb .hl .u { font-size: 13px; color: var(--muted); }
-body.ws.vb .hl:nth-child(3) .u, body.ws.vb .hl:nth-child(5) .u { display: none; } /* "n warn · n fail" (Validation tile), "bench tests pending" */
+body.ws.vb .hl:nth-child(3) .u, body.ws.vb .hl:nth-child(5) .u { display: none; } /* "n warn · n fail" (Validation tile), the measured inputs' names (TWIN-MEAS: count shown, names and sources in the tile's tooltip) */
 .vb-tools { display: flex; gap: 8px; align-items: center; }
 
 /* menus (details/summary): closed = one word; open = a light card under it */

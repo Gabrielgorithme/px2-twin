@@ -744,6 +744,84 @@ def cock_summary(c: dict[str, Any]) -> list[str]:
     return L
 
 
+# ---------------------------------------------------------------------------- TWIN-MEAS: the 2D carriage close-up
+# Thresholds stated before the drawing was checked:
+#   PANEL_PATH_MM: every point of the CAD pin paths (slot_paths above, 0.05 mm steps) to the slot centreline the panel
+#     draws for that pin. The stow curve is drawn on its walls' mid radius R 17.033 (walls R 14.9 / 19.166), the pin
+#     path is R 17.0 (TWIN-COCK: 0.033 mm), so the bound is that plus margin; 0.05 mm is 0.3 px at the close-up's scale
+#     (about 6 px/mm).
+#   PANEL_PIN_MM: every pin centre the panel draws (mech.js carriagePins: the carriage pose turned by its tilt) to the
+#     drawn centreline of its slot, at every sample and the midpoint to the next: TWIN-COCK's PATH_MM (0.1 mm).
+PANEL_PATH_MM = 0.05
+PANEL_PIN_MM = PATH_MM
+PANEL_SLOTS = {"rear": ("rear",), "front": ("front", "stow_curve"), "closer": ("front", "closer_branch")}
+
+
+def panel_pins(pose: dict, carriage: dict) -> dict[str, tuple[float, float]]:
+    """The pins as web/3d/ws/mech.js carriagePins places them (frame B x, z): rear = pose origin, front and closer rod
+    = the carriage frame points turned by the pose angle (from +X toward +Z) about it."""
+    xr, zr = pose["origin_B"][0], pose["origin_B"][2]
+    t = math.radians(pose.get("angle_deg") or 0.0)
+    c, s = math.cos(t), math.sin(t)
+
+    def to_b(p, q):
+        return (xr + p * c - q * s, zr + p * s + q * c)
+
+    out = {"rear": (xr, zr), "front": to_b(carriage["dx"], carriage["zF"] - carriage["zR"])}
+    if carriage.get("has_closer_rod") and carriage.get("closer_rod_C"):
+        out["closer"] = to_b(*carriage["closer_rod_C"])
+    return out
+
+
+def panel_slots(payload: dict, geometry: dict) -> dict[str, Any]:
+    """TWIN-MEAS: the carriage close-up's slots (mechanism geometry slot_paths) vs the CAD pin paths, and the pins it
+    draws vs those slots over every sample (and the midpoint to the next, poses blended as playback does)."""
+    cuts = {sl["id"]: np.asarray(sl["centreline_B_xz"], float) for sl in geometry["slot_paths"]["slots"]}
+    ref = slot_paths()
+    dev = {}
+    for pin, paths in ref.items():
+        drawn = [cuts[k] for k in PANEL_SLOTS[pin]]
+        worst = (0.0, None)
+        for P in paths:
+            for q in _densify(P, 0.05):
+                d = on_path(drawn, q)[0]
+                if d > worst[0]:
+                    worst = (d, [round(float(q[0]), 3), round(float(q[1]), 3)])
+        dev[pin] = {"mm": round(worst[0], 4), "at_B_xz": worst[1]}
+    S = payload["samples"]
+    car = [(s.get("poses") or {}).get("carriage") for s in S]
+    cg = geometry["carriage"]
+    worst_pin: dict[str, dict[str, Any]] = {}
+    n_checked = 0
+    for i in range(len(S)):
+        for w in ((0.0, 0.5) if i < len(S) - 1 else (0.0,)):
+            a, b = car[i], car[min(i + 1, len(S) - 1)]
+            if a is None:
+                continue
+            pose = _blend_pose(a, b, w) if w and b is not None else a
+            n_checked += 1
+            for pin, q in panel_pins(pose, cg).items():
+                d = on_path([cuts[k] for k in PANEL_SLOTS[pin]], q)[0]
+                if pin not in worst_pin or d > worst_pin[pin]["mm"]:
+                    worst_pin[pin] = {"mm": round(d, 4), "i": i, "w": w, "at": f"{S[i]['phase']}.{S[i]['segment']}",
+                                      "pin_B_xz": [round(q[0], 3), round(q[1], 3)]}
+    path_ok = all(v["mm"] <= PANEL_PATH_MM for v in dev.values())
+    pins_ok = bool(worst_pin) and all(v["mm"] <= PANEL_PIN_MM for v in worst_pin.values())
+    return {"threshold": {"path_mm": PANEL_PATH_MM, "pin_mm": PANEL_PIN_MM}, "centreline_vs_cad": dev,
+            "path_pass": path_ok, "pins_on_drawn_slots": worst_pin, "pins_pass": pins_ok,
+            "n_poses_checked": n_checked, "slots_drawn": {k: len(v) for k, v in cuts.items()}}
+
+
+def panel_slots_summary(r: dict[str, Any]) -> list[str]:
+    th = r["threshold"]
+    return [f"carriage close-up slots: centrelines vs CAD pin paths {'PASS' if r['path_pass'] else 'FAIL'} "
+            f"(threshold {th['path_mm']} mm), pins on the drawn slots {'PASS' if r['pins_pass'] else 'FAIL'} "
+            f"(threshold {th['pin_mm']} mm, {r['n_poses_checked']} poses)",
+            "  centreline vs CAD path, max: " + ", ".join(f"{k} {v['mm']:.4f} mm" for k, v in r["centreline_vs_cad"].items()),
+            "  pin vs drawn centreline, max: " + ", ".join(
+                f"{k} {v['mm']:.4f} mm ({v['at']} #{v['i']})" for k, v in r["pins_on_drawn_slots"].items())]
+
+
 def _densify(P: np.ndarray, step: float) -> np.ndarray:
     out = [P[0]]
     for a, b in zip(P[:-1], P[1:]):
@@ -806,6 +884,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="TWIN-SNAP: also check the string's hand-over against the seats on the CAD meshes (default on)")
     ap.add_argument("--cock", action=argparse.BooleanOptionalAction, default=True,
                     help="TWIN-COCK: also check the lever tuck, the pins and cushions on their slot paths (default on)")
+    ap.add_argument("--slots2d", action="store_true",
+                    help="TWIN-MEAS: also check the carriage close-up's slots and pins (needs the build's mechanism "
+                         "geometry; off by default)")
     args = ap.parse_args(argv)
     p = _payload(args)
     if args.save_payload:
@@ -815,6 +896,12 @@ def main(argv: list[str] | None = None) -> int:
         res["handover"] = handover(p, args.mesh)
     if args.cock:
         res["cock"] = cock(p, args.mesh)
+    if args.slots2d:
+        from px2_twin.twin.service import TwinService
+
+        sv = TwinService()
+        sv.warm(args.build)
+        res["slots2d"] = panel_slots(p, sv.mechanism_geometry(args.build))
     req = p.get("twin_request") or {}
     shot = "dry_fire" if req.get("dry_fire") else f"{req.get('bolt_gr', 'x')}gr"
     out = Path(args.out) if args.out else REPO / "audit_out" / "twin_motion" / f"{req.get('build', 'payload')}_{shot}.json"
@@ -828,9 +915,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.cock:
         for line in cock_summary(res["cock"]):
             print(line)
+    if args.slots2d:
+        for line in panel_slots_summary(res["slots2d"]):
+            print(line)
     print(f"full table: {out}")
     return 0 if not res["n_at_stage_change"] and not (args.handover and res["handover"]["n_fail"]) \
-        and not (args.cock and res["cock"]["n_fail"]) else 1
+        and not (args.cock and res["cock"]["n_fail"])         and not (args.slots2d and not (res["slots2d"]["path_pass"] and res["slots2d"]["pins_pass"])) else 1
 
 
 if __name__ == "__main__":

@@ -1,0 +1,70 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "stations": {
+   "slot": "stations",
+   "key": "051d2348a7a76a2e",
+   "name": "midbr_pick_final_fronty_mv2_h0p5",
+   "where": "winder",
+   "peak_vm": 116.95669459709906,
+   "peak_at": [
+    2.3611885015212506,
+    6.199999809265137,
+    10.75850898364185
+   ],
+   "u": 0.25704768043318477,
+   "allowable": 455.0,
+   "converged": false,
+   "change_pct": 7.690897087017224,
+   "equilibrium_error_pct": 5.5716527054537075e-06,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 196.0 MPa at (-180.35, 5.70, 15.04) mm (dist clamp 4.24 mm, contact n/a) EXCEEDS peak_in 117.0 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-09T23:19:12"
+  },
+  "truth_38": {
+   "slot": "truth_38",
+   "key": "1575260facbf7134",
+   "name": "femove2_ss_s38_draw",
+   "where": "winder",
+   "peak_vm": 10.800236459929662,
+   "peak_at": [
+    2.3422154810945788,
+    6.199999809265137,
+    10.76614412140654
+   ],
+   "u": 0.02373678342841684,
+   "allowable": 455.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.05002276426777567,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-09T23:57:20"
+  },
+  "stations_fh": {
+   "slot": "stations_fh",
+   "key": "b7aa265e1bdf282f",
+   "name": "midbr_pick_final_fronty_mv2_h0p5_fh0p25",
+   "where": "winder",
+   "peak_vm": 121.26618410929734,
+   "peak_at": [
+    2.3613413516895334,
+    6.199999809265137,
+    10.7213613579015
+   ],
+   "u": 0.26651908595449963,
+   "allowable": 455.0,
+   "converged": false,
+   "change_pct": 9.44521896332708,
+   "equilibrium_error_pct": 5.571653130221482e-06,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 196.0 MPa at (-180.35, 5.70, 15.04) mm (dist clamp 4.24 mm, contact n/a) EXCEEDS peak_in 121.3 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-10T02:17:51"
+  }
+ }
+}

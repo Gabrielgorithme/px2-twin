@@ -16,7 +16,8 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from docs.fe.riser.run_fe_riser import (ALLOW_7075, RET, RIGHT_DY, clamp_not_converged, front_not_converged,  # noqa: E402
-                                        ret_not_converged, riser_not_converged, riser_rear_not_converged)
+                                        ret_not_converged, riser_flange_ring_dense, riser_not_converged,
+                                        riser_rear_not_converged)
 
 # edges of the riser assembly's support model, read from the latched fields (never quoted): the corner of the bonded
 # body-seat face and the riser's top/bottom edges along the fused rear-holder face (n 4.0)
@@ -54,6 +55,10 @@ def _nc_side(nc: list[dict], part: str) -> list[dict]:
 
 RESULTS = REPO / "docs" / "fe" / "riser" / "results.json"
 OUT = REPO / "data" / "fe_fields" / "manifest.d" / "FE-RISER.json"
+# FE-RISER2: the fields its Winder solves add (RiserLeft/RiserRight dry fire) go in their own file (CALCULIX.md step 5);
+# FE-RISER.json keeps the entries it had, with RiserRight's approximate tag settled by right_vs_mirror.json
+OUT2 = REPO / "data" / "fe_fields" / "manifest.d" / "FE-RISER2.json"
+RIGHT_CHECK = REPO / "docs" / "fe" / "riser" / "right_vs_mirror.json"
 ALLOW = 276.0
 ALLOW_NAME = "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)"
 # FE-RISER-MAT: the riser bodies are 7075-T6 (Gabriel 12-09); the retainers, holders and RiserClamp stay 6061-T6
@@ -191,26 +196,56 @@ def build() -> dict:
         add("RiserLeft#1", c, st, grp,
             f"{L['why']}: both left limbs, crown {L['crown_N']:.1f} N per retainer, rear {L['rear_N']:.1f} N per flat, "
             f"butt push {L['axial_N']:.1f} N per limb, through the fused retainers and holders", sc,
-            _on_twin(riser_not_converged() + riser_rear_not_converged() + RISER_MODEL_EDGES, "RiserLeft#1"),
+            _on_twin((riser_flange_ring_dense() if grp == "dry_fire" else riser_not_converged())
+                     + riser_rear_not_converged() + RISER_MODEL_EDGES, "RiserLeft#1"),
             display_mesh=False,
             display_mesh_note="twin GLB RiserLeft is not a closed solid: FE from the 12-05_b STEP assembly, twin-vertex "
-                              "field only")
+                              "field only",
+            **({"study": "FE-RISER2"} if grp == "dry_fire" else {}))
     # session 5 (Gabriel 12-09 ~08:20: "Riser mirrored I don't see any issue with that"): RiserRight is not solved;
     # its fields are the RiserLeft fields mirrored across y = -RIGHT_DY / 2 (the right riser is the left one mirrored
     # with the 0.10 mm offset: y_right = -y_left - 0.10), tagged approximate (DESIGN_LOCK 3). The not_converged balls
     # are the left ones (export mirrors them the same way).
+    # FE-RISER2: RiserRight solved on Winder for full draw and the shot (riser_right_case) and compared vertex by vertex
+    # with these mirrored fields (compare_right.py -> right_vs_mirror.json). If every solved state agrees within the
+    # twin check (5 %), the mirror stands for every state (dry fire included) and the approximate tag is dropped;
+    # otherwise the tag stays on the mirrors and the solved states are registered from their own solves instead.
     y0 = -RIGHT_DY / 2.0
+    chk = json.loads(RIGHT_CHECK.read_text(encoding="utf-8"))["states"] if RIGHT_CHECK.is_file() else {}
+    mirror_ok = {"latched_E40", "shot_154gr_E40"} <= set(chk) and all(v["agrees"] for v in chk.values())
     for e in [e for e in entries if e["part"] == "RiserLeft#1"]:
+        own = by.get(("RiserRight#1", e["load_case"]))
+        if not mirror_ok and own is not None and own["converged"]:
+            entries.append(dict(e, part="RiserRight#1", fe_key=own["fe_key"], study="FE-RISER2",
+                                load=e["load"].replace("both left limbs", "both right limbs (loads mirrored)"),
+                                source=f"FE-RISER2 (docs/fe/riser/run_fe_riser.py riser_right_case, {own['state']})",
+                                # the solved case's own mask: the dense flange ring for shot and dry fire
+                                # (riser_right_case, session 3), the left mask for latched (unchanged)
+                                not_converged=_on_twin([dict(n, at_B=[n["at_B"][0], -n["at_B"][1] - RIGHT_DY,
+                                                                      n["at_B"][2]])
+                                                        for n in (e["not_converged"] if own["state"] == "latched_E40"
+                                                                  else riser_flange_ring_dense()
+                                                                  + riser_rear_not_converged() + RISER_MODEL_EDGES)],
+                                                       "RiserRight#1"),
+                                display_mesh_note="twin GLB RiserRight is not a closed solid: twin-vertex field only"))
+            continue
+        if mirror_ok:
+            acc = dict(mirror_check={
+                "note": "FE-RISER2: RiserRight solved on Winder (full draw, shot) agrees with this mirror within the "
+                        "twin check (5 %): docs/fe/riser/right_vs_mirror.json",
+                **{st: {"fe_peak_diff_pct": v["fe_peak_diff_pct"], "max_diff_pct_of_peak": v["max_diff_pct_of_peak"],
+                        "right_fe_key": v["right_fe_key"]} for st, v in sorted(chk.items())}})
+        else:
+            acc = dict(accuracy={"level": "approximate",
+                                 "note": "RiserLeft solve mirrored (Gabriel 12-09), RiserRight not solved: the right "
+                                         "limbs' loads, supports and clamp are assumed the mirror of the left ones; "
+                                         "geometry mirror exact (y -> -y - 0.10)"})
         r = dict(e, part="RiserRight#1", mirror_parts=[], mirror_y=True, mirror_y0=y0,
                  load=e["load"].replace("both left limbs", "both right limbs (mirror of the left side)"),
                  source=e["source"] + ", RiserLeft field mirrored onto RiserRight",
                  not_converged=_on_twin_mirrored(e["not_converged"], "RiserRight#1", y0),
                  display_mesh_note="twin GLB RiserRight is not a closed solid: twin-vertex field only, the RiserLeft "
-                                   "solve mirrored across y = -0.05",
-                 accuracy={"level": "approximate",
-                           "note": "RiserLeft solve mirrored (Gabriel 12-09), RiserRight not solved: the right limbs' "
-                                   "loads, supports and clamp are assumed the mirror of the left ones; geometry mirror "
-                                   "exact (y -> -y - 0.10)"})
+                                   "solve mirrored across y = -0.05", **acc)
         entries.append(r)
 
     # session 3: RiserClamp, loaded by both risers' clamp-seat reactions of the same state, held under its M4 heads
@@ -235,5 +270,17 @@ def build() -> dict:
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
     d = build()
-    OUT.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(f"wrote {OUT} ({len(d['entries'])} entries)")
+    # FE-EXPORT edited the display_mesh_note of some entries in FE-RISER.json by hand: keep the file's note
+    was = {(e["part"], e["load_case"]): e for e in json.loads(OUT.read_text(encoding="utf-8"))["entries"]} \
+        if OUT.is_file() else {}
+    for e in d["entries"]:
+        w = was.get((e["part"], e["load_case"]))
+        if w is not None and "display_mesh_note" in w and e["part"] not in ("RiserLeft#1", "RiserRight#1"):
+            e["display_mesh_note"] = w["display_mesh_note"]
+    new = [e for e in d["entries"] if e.pop("study", None) == "FE-RISER2"]
+    old = [e for e in d["entries"] if e not in new]
+    OUT.write_text(json.dumps({"entries": old}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote {OUT} ({len(old)} entries)")
+    if new:
+        OUT2.write_text(json.dumps({"entries": new}, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(f"wrote {OUT2} ({len(new)} entries)")

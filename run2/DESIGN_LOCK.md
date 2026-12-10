@@ -19,6 +19,13 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **Frame B everywhere** (mm, N, MPa, deg). Convert only through `px2_twin/core/frames.py`.
 - **Every number is labelled** `assumed`, `simulated` or `measured`. "Validated" is reserved for a physical test.
 - **Never lower a threshold, redefine a check or edit a test to pass.** The single authorised test edit is in section 5.
+- **The twin's look is locked (Gabriel 12-09 ~21:45): "I really like the look of the Twin interface right now. Any visual change should be an option so we don't lose this."**
+  - The reference is git tag `twin-look-2026-12-09` (main 94b65eb5): layout, panels, colours (Abaqus rainbow, grey #6f747c), the black theme, fonts and controls as they are there.
+  - Any change to how the twin looks or is laid out ships as an **option that is off by default**: a toggle, a setting or a URL flag. With every option off, the page looks as it does at the tag.
+  - New information in an existing panel stays in that panel's current style.
+  - Exceptions are only what Gabriel asks for by name, and corrections where the twin shows something wrong. Examples: TWIN-MEAS (the measured count, the curved slots) and the removal of an "approximate" tag once a field is solved.
+  - Speed work (PERF-*, GPU-*) must leave the picture unchanged.
+  - Say in the handoff which options were added and that the default view is unchanged.
 - **Never delete.** Superseded files move to an `_archive/` folder next to them. Committed files stay under 50 MB.
 - **Frozen files stay frozen:** `frozen_*`, `cad_baseline`, `2026-11-29_baseline.json`, `OneDrive\PX2\Handoff_2026-11-29`. New values go in new presets.
 - **`ops/` is Run 1's record: read it, never write it.** It holds what was learned (reports, audits, the board's acceptance lines). Use it; do not redo it.
@@ -78,6 +85,12 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **Dowel pins (coordinator, 12-04 06:45, from TWIN-12):** every Ø3 dowel in the lever, midarm and carriage (3x27, 3x33 and the rest) is a **hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa)**, not generic alloy steel. TWIN-12: the 3x27 crank pin reaches 581 MPa at the rear stop at E40, which is 0.94 of generic alloy steel (620 MPa) and 0.45 of a hardened dowel. Buy lists, CAD materials and the twin's allowables use the hardened dowel. Gabriel may veto.
 
 ## 5. Authorised test edits
+**12-10 ~08:35 (Gabriel, his own words): "Fix-fetex : A".** He answered FIX-FETEX's card with option (a): "Authorise one test edit: the hot-spot tolerance becomes 2.5 mm (one station plus the mesh's point spacing), everything else in the test unchanged".
+- Scope: in FIX-FETEX only, the `moving.hot_spot_ok` tolerance in the FE-TEX browser self-check (`fe_check.js`, run by `test_fe_tex.py`) goes from 0.95 mm to **2.5 mm**.
+- Every other key, wait and threshold stays as it is.
+- Reason, measured by FIX-FETEX: the hot-spot pick is the highest vertex on a flat stress top. The 0.95 mm rule failed 27.2 % / 29.5 % of pin pairs on the new and old fields. At 2.5 mm it fails 0.8 % / 9.0 %.
+- Quote this paragraph in the commit message.
+
 **12-09 (Gabriel, his own words):** "Test change approved for failing riser". FE-RISER may exempt exactly the recorded RiserLeft dry-fire slot-end spot from `test_every_solve_in_equilibrium_and_quoted_peaks_converged`'s u < 1 check. Every other solve keeps u < 1, and the equilibrium and convergence checks stay. The coordinator's change to the `test_fe_tex` self-test page wait (300 s to 600 s, every assertion unchanged) was left to the coordinator by Gabriel the same morning.
 
 **12-02 08:30 (Gabriel):**
