@@ -238,3 +238,36 @@ files, `fe_mesh.js`, `mesh_edges.py`, its test, and small hooks in `viewer.js`, 
     section 5, and the FIX-FETEX addendum). Ending `needs_human`, which points to the same decision, stops a rework
     loop that cannot go green. Once FIX-FETEX's question is settled and merged, merge main in and rerun the targeted
     command in "Next steps".
+
+## Continuation 4 (12-10 11:11): released after FIX-FETEX merged
+
+Main (with FIX-FETEX, `676554cc`) merged into `run2/VIEW-MESH` without conflicts. The `window.PX2V` line still carries
+`setFeScaleMode` and `refreshEffort` (the continuation-1 regression did not come back).
+
+Targeted command, unchanged (11:11-11:54, PC at 97-100 % CPU, 38 python processes from other agents, 3.9 GB free of
+15.8, measured): `python -m pytest -q tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py`
+gives **24 passed, 1 failed**. `test_perf.py` passes 6 of 6, including `test_perf_harness_desktop_and_phone` (the
+perf budgets with the toggle off). The failure is `test_fe_tex_browser_selftest`, a `TimeoutError` on its 600 s wait
+for `#va-fe-check`. Log: `scratch/targeted.log`.
+
+Diagnostic (`scratch/fe_diag.py`, same URL, warm-up and browser flags as the test, a 1500 s harness wait, no
+assertions; result in `scratch/fe_diag.json`, measured 11:56-12:10 at 100 % CPU):
+- The page reached ready at **27.9 s** (`phase_s.ready`; so boot was not the problem). The check then wrote its result
+  after **718.5 s** of page time, over the test's 600 s. On an idle PC it takes about 250 s (FE-COCK).
+- `pass` was false on two keys. Both come from fixed in-page waits in `fe_check.js` that the load outran:
+  - `fe_live.fallback_ok`: `fallback_scale_calls` was 0. The check gives the simulated old-server
+    `/api/fe_fields/scale` call 100 x 20 ms = 2 s to happen after `setBolt(300)`, but a timeline fetch took a median of
+    **17.2 s** in the same run (`old_median_ms` 17184.5). Every other `fe_live` key was true: `speedup_ratio` 23.95,
+    `fields_json_equal` true.
+  - `error`: `TypeError ... reading 'uFeScale'` at `fe_check.js:1246` (step 8a). The full-detail MidPlateV2 field was not
+    loaded when the check's 200 x 50 ms wait ended. This is the same pattern as continuation 1's `attrU` error at step 2.
+- With the toggle off this branch requests no mesh file (`requests_off` 0), and `fe_check.js` reads no mesh state. In
+  continuation 2 (PC at 22 % CPU, the same FE code as main has now), `fallback_ok` was true and the check reached
+  the end, with only `hot_spot_ok` red; FIX-FETEX has since fixed that.
+
+11. **Hand in as Gabriel decided ("merge main, re-run the targeted tests and hand in; your work stands"), without
+    editing the check or its waits.** Lengthening `fe_check.js`'s in-page waits or the test's 600 s would be a check
+    change, which the rules forbid. A side-by-side run of main under the same load would cost another ~15 min of a
+    100 % CPU and the load changes between runs, so it would not settle anything. The gate should be rerun when the PC
+    is quieter (the orchestrator's merge run). Alternative not taken: ending `continue` to rerun later; a new session
+    would rerun the same code and depend on the same load.
