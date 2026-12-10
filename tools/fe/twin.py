@@ -378,6 +378,53 @@ def interpolate(nodes, tets, values, X, k: int = 24):
     return out, dist
 
 
+TENSOR_ORDER = ["xx", "yy", "zz", "xy", "yz", "zx"]   # GPU-2: order of the 6 values per vertex in every *.stress.f16
+TENSOR_UNITS = "MPa"
+SUPERPOSITION_SELFCHECK_TOL = 0.005
+
+
+def _mirror_tensor(s: np.ndarray, mirror_y: bool, mirror_z: bool) -> np.ndarray:
+    """Stress tensors (N, 6) in TENSOR_ORDER of a part mirrored across a y and/or z plane: each shear term with one
+    mirrored index changes sign (y: xy, yz; z: yz, zx). Returns a new array."""
+    out = np.array(s, dtype=float, copy=True)
+    if mirror_y:
+        out[:, [3, 4]] *= -1.0
+    if mirror_z:
+        out[:, [4, 5]] *= -1.0
+    return out
+
+
+def vm_of(s: np.ndarray) -> np.ndarray:
+    """von Mises of (..., 6) stresses in TENSOR_ORDER."""
+    d = s[..., :3] - np.roll(s[..., :3], -1, axis=-1)
+    return np.sqrt(0.5 * (d**2).sum(-1) + 3.0 * (s[..., 3:] ** 2).sum(-1))
+
+
+def superposition_selfcheck(tensor_files, ref_weights, vm_ref, tol: float = SUPERPOSITION_SELFCHECK_TOL) -> dict:
+    """vM of sum_k ref_weight_k * basis_k (read back from the written .stress.f16 files) against the exported vm
+    (a path to a .vm.f16 file or an array), at every vertex. The error is relative to max(vm, 1 % of the field's
+    largest vm): float16 tensors carry about 5e-4 relative error per component, which a near-zero vm cannot resolve.
+    Raises FEError beyond tol (a wrong component grouping, or a mirror applied to some bases only)."""
+    B = [np.fromfile(Path(fp), dtype="<f2").astype(float).reshape(-1, 6) for fp in tensor_files]
+    ref = np.fromfile(Path(vm_ref), dtype="<f2").astype(float) if isinstance(vm_ref, (str, Path)) else np.asarray(vm_ref, float)
+    if any(len(b) != len(ref) for b in B):
+        raise FEError(f"superposition self-check: tensor files hold {[len(b) for b in B]} vertices, vm holds {len(ref)}")
+    comb = sum(w * b for w, b in zip(ref_weights, B))
+    v = vm_of(comb)
+    ok = np.isfinite(ref) & np.isfinite(v)
+    den = np.maximum(ref[ok], 0.01 * float(ref[ok].max() if ok.any() else 1.0))
+    err = np.abs(v[ok] - ref[ok]) / np.maximum(den, 1e-12)
+    worst = float(err.max()) if err.size else 0.0
+    out = {"max_rel_err": round(worst, 6), "tol": tol, "n_vertices": int(ok.sum()),
+           "ref_weights": [float(w) for w in ref_weights], "pass": bool(worst <= tol)}
+    if not out["pass"]:
+        iv = int(np.nonzero(ok)[0][int(np.argmax(err))])
+        raise FEError(f"superposition self-check failed: vM of the reference combination differs from the exported "
+                      f"vm by {100 * worst:.2f} % at vertex {iv} (tolerance {100 * tol:.1f} %): wrong tensor order "
+                      "or a mirror missing on some bases")
+    return out
+
+
 def _normalise_scaling(result: dict, scaling: dict | None) -> dict | None:
     if not result["linear"]:
         note = (scaling or {}).get("note") or "nonlinear contact/plastic — baked at ref load"
@@ -1265,25 +1312,40 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                     bnodes[:, 1] = 2.0 * float(mirror_y0) - bnodes[:, 1]
                 if mirror_z is not None:
                     bnodes[:, 2] = 2.0 * float(mirror_z) - bnodes[:, 2]
+                bnodes += t_B      # GPU-2: same shift as the main solve's nodes (translate_B)
                 btets = fb["tets"][fb["body"] == int(b_copy.get("body", body))]
                 bstress, _ = interpolate(bnodes, btets, fb["stress"].astype(float), X_q)
+                # GPU-2: a mirror flips the shear terms with one mirrored index (TENSOR_ORDER xx yy zz xy yz zx):
+                # y -> xy, yz; z -> yz, zx; a sym_y half model the same on its reflected vertices
+                bstress = _mirror_tensor(bstress, mirror_y=bool(mirror_y), mirror_z=mirror_z is not None)
+                if sym_y is not None:
+                    bstress[ref_mask] = _mirror_tensor(bstress[ref_mask], mirror_y=True, mirror_z=False)
                 tname = f"{name}_basis_{idx_b}.stress.f16"
                 (d / tname).write_bytes(bstress.astype("<f2").tobytes())
                 b_copy["tensor_f16"] = tname
                 if want_dmesh and dm is not None and surf_nodes is not None:
                     if len(bnodes) == len(nodes) and np.allclose(bnodes[surf_nodes], dm["pos_f64"], atol=1e-4):
                         bstress_dm = fb["stress"][surf_nodes].astype(float).copy()
-                        if mirror_y:
-                            bstress_dm[:, [3, 4]] *= -1.0
                     else:
                         bstress_dm, _ = interpolate(bnodes, btets, fb["stress"].astype(float), dm["pos_f64"])
-                        if mirror_y:
-                            bstress_dm[:, [3, 4]] *= -1.0
+                    bstress_dm = _mirror_tensor(bstress_dm, mirror_y=bool(mirror_y), mirror_z=mirror_z is not None)
                     dm_tname = f"{name}_basis_{idx_b}.dmesh.stress.f16"
                     (d / dm_tname).write_bytes(bstress_dm.astype("<f2").tobytes())
                     b_copy["dmesh_tensor_f16"] = dm_tname
             basis_out.append(b_copy)
         norm_scaling["basis"] = basis_out
+        # GPU-2 export self-check: vM of the reference combination of the written tensors equals the written vm
+        if all(b.get("tensor_f16") for b in basis_out):
+            ref_w = [float(b.get("ref_weight", 1.0)) for b in basis_out]
+            if want_dmesh and dm is not None and all(b.get("dmesh_tensor_f16") for b in basis_out):
+                sup_check = superposition_selfcheck([d / b["dmesh_tensor_f16"] for b in basis_out], ref_w, d / dm_vm_file)
+            else:
+                # twin vertices: .vm is the nodal vm interpolated, the tensors are interpolated then combined, so the
+                # like-for-like reference is vM of the main solve's tensors interpolated the same way
+                main_s, _ = interpolate(nodes, tets, f["stress"].astype(float), X_q)
+                main_s = _mirror_tensor(main_s, mirror_y=bool(mirror_y), mirror_z=mirror_z is not None)
+                sup_check = superposition_selfcheck([d / b["tensor_f16"] for b in basis_out], ref_w, vm_of(main_s))
+            norm_scaling["selfcheck"] = sup_check
     if norm_scaling and norm_scaling.get("mode") == "moving":
         if dm is None:
             raise FEError(f"moving scaling for '{part}' needs the display mesh (display_mesh true, no sym_y)")
@@ -1355,6 +1417,8 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
                        "NOT linear (contact, plasticity or large displacement): valid at this load only")),
         scaling=norm_scaling,
         not_converged=nc_list,
+        tensor_order=TENSOR_ORDER,
+        tensor_units=TENSOR_UNITS,
         governing_peak=gov_peak,
         part_max=dict(vm_MPa=round(float(vmv[ig]), 2), at_B=[round(float(v), 3) for v in X[ig]],
                       note="highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"),

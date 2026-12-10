@@ -190,6 +190,15 @@ def discover_fe_fields(
                         "u": _url_with_k(part_dir, u_file),
                     },
                 }
+                sc0 = meta.get("scaling") if isinstance(meta.get("scaling"), dict) else {}
+                if sc0.get("mode") == "superposition":
+                    # GPU-2: twin-vertex basis tensors (TENSOR_ORDER, MPa) and the shader's 1 / allowable
+                    tw = [b.get("tensor_f16") for b in (sc0.get("basis") or []) if isinstance(b, dict)]
+                    if tw and all(t and (part_dir / t).is_file() for t in tw):
+                        summary["urls"]["basis"] = [_url_with_k(part_dir, t) for t in tw]
+                    if isinstance(meta.get("allowable_MPa"), (int, float)) and meta["allowable_MPa"] > 0:
+                        summary["superposition_inv_allow"] = 1.0 / float(meta["allowable_MPa"])
+                    summary["tensor_order"] = meta.get("tensor_order", TENSOR_ORDER)
                 acc = meta.get("accuracy") or accuracy.get((meta["part"], meta.get("load_case", stem)))
                 if acc:  # VIEW-BLACK: only a field that carries it gets the key (others unchanged)
                     summary["accuracy"] = acc
@@ -406,6 +415,222 @@ def _moving_entry_from_pins(
     }
 
 
+# ---------------------------------------------------------------- GPU-2: multi-load (superposition) fields
+# Copied from docs/fe/twin_gpu/fe_backend_reference.py (verified there against brute force within 1.1e-7).
+# von Mises squared is a quadratic form: vM^2(s) = s^T M s, s = [xx, yy, zz, xy, yz, zx] (TENSOR_ORDER).
+# For s = sum_k w_k s_k:  vM^2 = sum_ij w_i w_j <s_i, s_j>_M: the K x K products per vertex are built once per field,
+# every sample is then one small matrix product.
+TENSOR_ORDER = ["xx", "yy", "zz", "xy", "yz", "zx"]
+TENSOR_UNITS = "MPa"
+_M = np.zeros((6, 6))
+_M[:3, :3] = 1.5 * np.eye(3) - 0.5      # 1 on the diagonal, -0.5 off it
+_M[3:, 3:] = 3.0 * np.eye(3)
+REVERSED_REASON = "load direction reversed: field not valid for this sample"
+NO_TENSOR_REASON = "multi-load field without basis tensors: shown at its baked load"
+
+
+def gram(B: np.ndarray, allow: float):
+    """B (K, V, 6) basis stresses in MPa. Returns the packed upper triangle (V, K(K+1)/2), already divided by
+    allowable^2 and with off-diagonal terms doubled, plus the index pairs. Pass only the vertices that count."""
+    K = B.shape[0]
+    iu, ju = np.triu_indices(K)
+    BM = B @ _M                                               # (K, V, 6)
+    G = np.einsum("pva,pva->pv", BM[iu], B[ju]).T / allow**2   # (V, P)
+    mult = np.where(iu == ju, 1.0, 2.0)
+    return (G * mult).astype(np.float32), iu, ju
+
+
+def peak_u(Gp: np.ndarray, iu, ju, W: np.ndarray, chunk: int = 32):
+    """W (S, K) signed weights per sample. Returns the peak u per sample (S,) and the vertex index where it sits
+    (index into the rows of Gp, i.e. the kept vertices)."""
+    W = np.asarray(W, float)
+    Phi = (W[:, iu] * W[:, ju]).astype(np.float32)            # (S, P)
+    pk = np.empty(len(W))
+    at = np.empty(len(W), int)
+    for a in range(0, len(W), chunk):                         # chunked: (chunk, V) floats at a time
+        u2 = Phi[a:a + chunk] @ Gp.T
+        at[a:a + chunk] = u2.argmax(1)
+        pk[a:a + chunk] = np.sqrt(np.maximum(u2.max(1), 0.0))
+    return pk, at
+
+
+def vm_of(s: np.ndarray) -> np.ndarray:
+    """Brute-force von Mises of (..., 6) stresses in TENSOR_ORDER (tests and the export self-check)."""
+    d = s[..., :3] - np.roll(s[..., :3], -1, axis=-1)
+    return np.sqrt(0.5 * (d**2).sum(-1) + 3.0 * (s[..., 3:] ** 2).sum(-1))
+
+
+def superposition_weights(scaling: dict[str, Any], loads: dict[str, Any]) -> tuple[list[float], bool, list[str]]:
+    """Per basis entry: live load / ref_load_N. A basis entry with "signed": true keeps the load's sign; without it
+    the weight is the magnitude, and a negative load on it is listed in the third value (load reversed)."""
+    weights: list[float] = []
+    any_present = False
+    reversed_chs: list[str] = []
+    for b in scaling.get("basis") or []:
+        ch = b["channel"]
+        ref_b = float(b["ref_load_N"])
+        if ch in loads and ref_b > 0:
+            any_present = True
+            val = float(loads[ch]["value"])
+            if b.get("signed"):
+                weights.append(round(val / ref_b, 6))
+            else:
+                if val < 0.0 and abs(val) > 1e-9 * ref_b:
+                    reversed_chs.append(ch)
+                weights.append(round(abs(val) / ref_b, 6))
+        else:
+            weights.append(0.0)
+    return weights, any_present, reversed_chs
+
+
+def reference_weights(scaling: dict[str, Any]) -> list[float]:
+    """The weights of the exported reference field (.u/.vm): each basis entry's "ref_weight", default 1 (the basis
+    was solved at its ref_load_N and the reference field is their sum)."""
+    return [float(b.get("ref_weight", 1.0)) for b in scaling.get("basis") or []]
+
+
+def superposition_entry(scaling: dict[str, Any], weights: list[float], any_present: bool, reversed_chs: list[str],
+                        u_peak: float | None, u_ref: float, has_tensors: bool) -> dict[str, Any]:
+    """One sample's answer. "scale" is the largest weight (kept for old readers), not a peak factor: the peak is
+    u_peak_live, exact over the field's kept vertices (gram/peak_u)."""
+    valid_u_max = float(scaling.get("valid_u_max", 1.0))
+    if not any_present:
+        return {
+            "scale": 1.0,
+            "weights": reference_weights(scaling),
+            "live_load_N": None,
+            "ref_load_N": None,
+            "u_peak_live": round(u_ref, 4),
+            "status": "no_load",
+            "reason": "no live superposition loads in this phase — showing baked reference",
+        }
+    max_w = max((abs(w) for w in weights), default=1.0)
+    if not has_tensors:
+        return {
+            "scale": round(max_w, 6),
+            "weights": weights,
+            "live_load_N": None,
+            "ref_load_N": None,
+            "u_peak_live": round(u_ref, 4),
+            "status": "not_scalable",
+            "reason": NO_TENSOR_REASON,
+        }
+    if reversed_chs:
+        return {
+            "scale": round(max_w, 6),
+            "weights": weights,
+            "live_load_N": None,
+            "ref_load_N": None,
+            "u_peak_live": None,
+            "status": "ratio_drift",
+            "reason": REVERSED_REASON,
+        }
+    up = float(u_peak if u_peak is not None else 0.0)
+    if up > valid_u_max:
+        status, reason = "past_yield", "linear extrapolation past yield"
+    else:
+        status, reason = "scaled", "linear superposition weights"
+    return {
+        "scale": round(max_w, 6),
+        "weights": weights,
+        "live_load_N": None,
+        "ref_load_N": None,
+        "u_peak_live": round(up, 4),
+        "status": status,
+        "reason": reason,
+    }
+
+
+def _vertex_mask_lists(meta: dict[str, Any], dmesh: bool) -> list[int]:
+    """Vertices left out of the live peak: not_converged entries and, when the field lists them, held-face vertices
+    ("held_vertices" / "dmesh_held_vertices": plain index lists)."""
+    nc = meta.get("dmesh_not_converged" if dmesh else "not_converged") or []
+    out = {int(v) for e in nc if isinstance(e, dict) for v in (e.get("vertices") or [])}
+    out |= {int(v) for v in (meta.get("dmesh_held_vertices" if dmesh else "held_vertices") or [])}
+    return sorted(out)
+
+
+def superposition_tensor_files(meta: dict[str, Any], part_dir: Path) -> tuple[list[Path], bool] | None:
+    """The basis tensor files the live peak uses: the display-mesh ones when the field has a display mesh and every
+    basis entry has one, else the twin-vertex ones; None when a basis entry has no tensor file (v1.1 field)."""
+    basis = (meta.get("scaling") or {}).get("basis") or []
+    if not basis:
+        return None
+    if meta.get("display_mesh"):
+        ps = [part_dir / b["dmesh_tensor_f16"] for b in basis if isinstance(b, dict) and b.get("dmesh_tensor_f16")]
+        if len(ps) == len(basis) and all(p.is_file() for p in ps):
+            return ps, True
+    ps = [part_dir / b["tensor_f16"] for b in basis if isinstance(b, dict) and b.get("tensor_f16")]
+    if len(ps) == len(basis) and all(p.is_file() for p in ps):
+        return ps, False
+    return None
+
+
+_SUP_GRAM_CACHE: "OrderedDict[tuple, dict[str, Any] | None]" = OrderedDict()
+_SUP_GRAM_MAX = 8
+_SUP_LOCK = threading.Lock()
+
+
+def superposition_gram(meta: dict[str, Any], part_dir: Path) -> dict[str, Any] | None:
+    """Load a field's basis tensors once (cached by file path, size and mtime, allowable and mask) and build gram()
+    over the kept vertices (finite in every basis, not not_converged, not held). None without tensor files."""
+    found = superposition_tensor_files(meta, Path(part_dir))
+    al = meta.get("allowable_MPa")
+    if found is None or not isinstance(al, (int, float)) or al <= 0:
+        return None
+    paths, dmesh = found
+    masked = _vertex_mask_lists(meta, dmesh)
+    key = (tuple((str(p.resolve()), p.stat().st_size, p.stat().st_mtime_ns) for p in paths), float(al), tuple(masked))
+    with _SUP_LOCK:
+        if key in _SUP_GRAM_CACHE:
+            _SUP_GRAM_CACHE.move_to_end(key)
+            return _SUP_GRAM_CACHE[key]
+    arrs = [np.fromfile(p, dtype="<f2") for p in paths]
+    if any(a.size % 6 for a in arrs) or len({a.size for a in arrs}) != 1:
+        rec = None
+    else:
+        B = np.stack([a.reshape(-1, 6).astype(np.float64) for a in arrs])   # (K, V, 6) MPa, TENSOR_ORDER
+        keep = np.isfinite(B).all(axis=(0, 2))
+        if masked:
+            mi = np.asarray([v for v in masked if 0 <= v < B.shape[1]], dtype=int)
+            keep[mi] = False
+        idx = np.nonzero(keep)[0]
+        if len(idx) == 0:
+            rec = None
+        else:
+            Gp, iu, ju = gram(B[:, idx], float(al))
+            rec = {"Gp": Gp, "iu": iu, "ju": ju, "vertices": idx, "dmesh": dmesh, "K": B.shape[0], "key": key}
+        del B
+    with _SUP_LOCK:
+        _SUP_GRAM_CACHE[key] = rec
+        _SUP_GRAM_CACHE.move_to_end(key)
+        while len(_SUP_GRAM_CACHE) > _SUP_GRAM_MAX:
+            _SUP_GRAM_CACHE.popitem(last=False)
+    return rec
+
+
+def _superposition_samples(meta: dict[str, Any], part_dir: Path, per_sample: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """All samples of one superposition field with ONE peak_u call (cached by gram key and weight rows)."""
+    scaling = meta.get("scaling") or {}
+    u_ref = float((meta.get("governing_peak") or {}).get("twin_u") or 0.0)
+    g = superposition_gram(meta, part_dir)
+    rows = [superposition_weights(scaling, sl) for sl in per_sample]
+    live = [i for i, (w, present, rev) in enumerate(rows) if present and not rev]
+    peaks: dict[int, float] = {}
+    if g is not None and live:
+        W = np.asarray([rows[i][0] for i in live], dtype=float)
+        ck = ("sup", g["key"], W.tobytes(), W.shape)
+        hit = _mv_cache_get(ck)
+        if hit is None:
+            pk, _ = peak_u(g["Gp"], g["iu"], g["ju"], W)
+            hit = [{"u": float(v)} for v in pk]
+            _mv_cache_put(ck, hit)
+        peaks = {i: e["u"] for i, e in zip(live, hit)}
+    return [superposition_entry(scaling, w, present, rev, peaks.get(i), u_ref, g is not None)
+            for i, (w, present, rev) in enumerate(rows)]
+
+
+
 def evaluate_field_scale(
     meta: dict[str, Any],
     loads: dict[str, dict[str, Any]],
@@ -495,42 +720,13 @@ def evaluate_field_scale(
         }
 
     if mode == "superposition":
-        basis = scaling.get("basis") or []
-        weights: list[float] = []
-        any_present = False
-        for b in basis:
-            ch = b["channel"]
-            ref_b = float(b["ref_load_N"])
-            if ch in loads and ref_b > 0:
-                any_present = True
-                weights.append(round(abs(float(loads[ch]["value"])) / ref_b, 6))
-            else:
-                weights.append(0.0)
-        if not any_present:
-            return {
-                "scale": 1.0,
-                "weights": [1.0 if i == 0 else 0.0 for i in range(len(basis))],
-                "live_load_N": None,
-                "ref_load_N": None,
-                "u_peak_live": round(u_ref, 4),
-                "status": "no_load",
-                "reason": "no live superposition loads in this phase — showing baked reference",
-            }
-        max_w = max(weights) if weights else 1.0
-        u_peak_live = u_ref * max_w
-        if u_peak_live > valid_u_max:
-            status, reason = "past_yield", "linear extrapolation past yield"
-        else:
-            status, reason = "scaled", "linear superposition weights"
-        return {
-            "scale": round(max_w, 6),
-            "weights": weights,
-            "live_load_N": None,
-            "ref_load_N": None,
-            "u_peak_live": round(u_peak_live, 4),
-            "status": status,
-            "reason": reason,
-        }
+        # GPU-2: the exact peak over the field's kept vertices (gram/peak_u), never u_ref times a weight
+        weights, any_present, reversed_chs = superposition_weights(scaling, loads)
+        g = superposition_gram(meta, Path(part_dir)) if part_dir is not None else None
+        u_peak = None
+        if g is not None and any_present and not reversed_chs:
+            u_peak = float(peak_u(g["Gp"], g["iu"], g["ju"], np.asarray([weights], float))[0][0])
+        return superposition_entry(scaling, weights, any_present, reversed_chs, u_peak, u_ref, g is not None)
 
     if mode == "moving":
         ref = scaling.get("ref_load_N")
@@ -688,6 +884,22 @@ def compute_fe_scales(
                     else evaluate_field_scale(meta, {}, base_dir=base, part_dir=part_dir)
                 )
             )
+            entry = {"peak": peak_entry}
+            if include_samples:
+                entry["samples"] = samples_eval
+            if sample_index is not None and 0 <= sample_index < len(samples_eval):
+                entry["sample"] = samples_eval[sample_index]
+            out_fields[summary["id"]] = entry
+            continue
+        if bool(meta.get("scales_linearly", False)) and isinstance(scaling, dict) and scaling.get("mode") == "superposition":
+            # GPU-2: one peak_u call for all samples; the peak entry is the sample with the highest live peak
+            samples_eval = _superposition_samples(meta, part_dir, per_sample)
+            ranked = [e for e in samples_eval if isinstance(e.get("u_peak_live"), (int, float)) and e["status"] != "no_load"]
+            if ranked:
+                peak_entry = max(ranked, key=lambda e: float(e["u_peak_live"]))
+            else:
+                pk_loads = _peak_loads_for_field(meta, per_sample, per_point)
+                peak_entry = evaluate_field_scale(meta, pk_loads, base_dir=base, part_dir=part_dir)
             entry = {"peak": peak_entry}
             if include_samples:
                 entry["samples"] = samples_eval
