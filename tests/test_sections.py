@@ -111,7 +111,9 @@ def test_existing_modes_bit_identical_to_draw_force():
 
 
 def test_schema_accepts_new_mode_and_keeps_default():
-    assert LimbsStringsSpec().section_mode == "scaled_25mm"
+    # LIMB-CLEAN (12-10, acceptance: "Schema defaults ... no longer describe the old limb"): the default is the
+    # build's stadium; it was scaled_25mm, and CORE-08 adding ripped_one_edge still leaves it untouched.
+    assert LimbsStringsSpec().section_mode == "stadium"
     assert LimbsStringsSpec(section_mode="ripped_one_edge").section_mode == "ripped_one_edge"
     with pytest.raises(ValidationError):
         LimbsStringsSpec(section_mode="ripped_two_edges")
