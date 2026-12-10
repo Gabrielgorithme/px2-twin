@@ -13,7 +13,9 @@ line, one "Held faces" box in the part panel, both only while the fade is on or 
   still `governing_peak` (`uBaked = governing_peak.twin_u`).
 - **Smooth band edges** (default **off**, remembered in `px2.va.feedge`): More menu, row "Smooth band edges"
   (`va_look.js setFeEdge` -> `FEStressView.setEdgeAA`), uniform `uFeEdgeAA` (1/0); always 0 on a `*check=1` page, even
-  with the option on; only with the 12 bands on. Optional darker band-edge line: `uFeEdgeLine` (0 = off, the default; e.g. 0.35 darkens edges by 35 %).
+  with the option on; only with the 12 bands on. Optional darker band-edge line: `uFeEdgeLine` (0 = off, the default; e.g. 0.35 darkens edges by 35 %), active only
+  while the option is on: the edge code is compiled under `#define FE_EDGE`, set on the FE materials by the option
+  (legend-true likewise under `FE_TRUE`), so with the options off the colour code is main's.
 - **Legend-true colours** (default **off**, remembered in `px2.va.fetrue`): More menu, row "Legend-true colours".
   On: the FE colour is drawn unlit (`uFeTrue`, chunk `FE_TRUE_CHUNK` before `opaque_fragment`) and the FE materials get
   `toneMapped = false`, so a pixel is its legend swatch in both looks. A look choice for Gabriel: built, left off.
@@ -90,6 +92,14 @@ Browser, self-check section 10 (`gpu3Checks`, run alone with `?fecheck=1&fegpu3o
   the swatch only when the ambient is exactly 1, which no look has. Replacing `outgoingLight` by the FE colour (plus the
   selection glow) is exact in both looks. `toneMapped` is part of three's program key, so switching compiles each FE
   material once on the switch; no compile and no upload per sample (counted over 60 steps).
+- **Option shader code behind compile-time defines (continuation 6).** The edge-smoothing code (`fwidth`, a second
+  LUT fetch) and the legend-true line are compiled only under `#define FE_EDGE` / `FE_TRUE`, which
+  `setEdgeAA` / `setLegendTrue` (and new FE materials) set or clear (`setFeDefine`, keeps three's `STANDARD`;
+  `customProgramCacheKey` carries `-e`/`-t`). With the options off the FE fragment code is main's text, so the
+  default picture and its per-frame cost equal main's. Cost: one compile per FE material on a switch, never per
+  sample (legend-true already compiled on the switch through `toneMapped`). Alternative kept before: uniform-gated
+  code in every program; rejected because, on SwiftShader (the self-check's CPU renderer), the extra code runs on
+  the CPU each frame and the only branch-specific failures left were the two load-sensitive timings.
 - **Status badge (spec's 12-08 addition) not done:** it is not in the frozen acceptance lines; left for a later task.
 
 ## Next steps
