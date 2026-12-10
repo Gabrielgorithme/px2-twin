@@ -31,6 +31,8 @@ from __future__ import annotations
 import math
 from typing import Any
 
+import numpy as np
+
 VERSION = "1.3.0"  # TWIN-COCK: iglidur cushions posed on their pins along the slot. 1.2.0 STR-HAND: hand-over drawn by px2_twin.core.string_handover (draw included). In the twin service's answer key: a change here serves no stale answer
 DENSE_TOL_MM = 1.0  # stated: drawn shot motion within 1 mm of shot_dynamics' native samples (straight-line blend)
 DENSE_ARM_MM = 40.0  # lever arm turning the cam and tip angles into mm for the thinning (assumed part size)
@@ -260,17 +262,18 @@ def cushion_poses(rear_xz, tilt_deg: float, front_c, closer_c, arc_c, arc_r: flo
     a_front = -math.degrees(math.atan2(dx, dz)) if dx > 0.0 and abs(math.hypot(dx, dz) - arc_r) <= ON_ARC_MM else 0.0
     a_closer = 0.0
     if abs(tilt_deg) > 1e-9 and len(closer_path) >= 2:
-        best = None
-        for (x0, z0), (x1, z1) in zip(closer_path[:-1], closer_path[1:]):
-            ux, uz = x1 - x0, z1 - z0
-            L2 = ux * ux + uz * uz
-            if L2 <= 0.0:
-                continue
-            t = min(1.0, max(0.0, ((closer[0] - x0) * ux + (closer[1] - z0) * uz) / L2))
-            d = math.hypot(x0 + t * ux - closer[0], z0 + t * uz - closer[1])
-            if best is None or d < best[0]:
-                best = (d, ux, uz)
-        if best is not None:
-            a_closer = _deg(best[1], best[2])
+        # nearest segment of the path (the first one on a tie; zero-length segments skipped), vectorised (FIX-FETEX:
+        # the per-sample Python loop cost ~20 s per smooth timeline); pass an (n, 2) array to skip the conversion
+        P = np.asarray(closer_path, dtype=float)
+        x0, z0 = P[:-1, 0], P[:-1, 1]
+        ux, uz = P[1:, 0] - x0, P[1:, 1] - z0
+        L2 = ux * ux + uz * uz
+        ok = L2 > 0.0
+        if ok.any():
+            with np.errstate(divide="ignore", invalid="ignore"):
+                t = np.clip(((closer[0] - x0) * ux + (closer[1] - z0) * uz) / L2, 0.0, 1.0)
+            d = np.where(ok, np.hypot(x0 + t * ux - closer[0], z0 + t * uz - closer[1]), np.inf)
+            j = int(np.argmin(d))
+            a_closer = _deg(float(ux[j]), float(uz[j]))
     return {"cushion_rear": ((float(rear_xz[0]), float(rear_xz[1])), 0.0),
             "cushion_front": (front, a_front), "cushion_closer": (closer, a_closer)}

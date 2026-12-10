@@ -529,7 +529,13 @@ async function movingChecks(V, S, fe, renderer, midPart, mirPart) {
     const dPin = h.x_pin - hot[i - 1].x_pin, dHot = h.hot_x - hot[i - 1].hot_x;
     return { ...h, pin_travel: +dPin.toFixed(3), hot_travel: +dHot.toFixed(3), diff: +Math.abs(dHot - dPin).toFixed(3), station_mm: step };
   });
-  out.hot_spot_ok = out.hot_spot.slice(1).every((h) => h.diff <= h.station_mm && Math.sign(h.hot_travel) === Math.sign(h.pin_travel));
+  // Tolerance 2.5 mm (one station plus the display mesh's wall point spacing): DESIGN_LOCK section 5, Gabriel 12-10
+  // "Fix-fetex : A". The hot spot is the highest vertex on a flat stress top, so it hops between mesh points: the old
+  // one-station rule (0.95 mm) failed 27.2 % / 29.5 % of pin pairs 15-40 mm apart on the new / old fields, 2.5 mm fails
+  // 0.8 % / 9.0 % (FIX-FETEX handoff, simulated).
+  const HOT_SPOT_TOL_MM = 2.5;
+  out.hot_spot = out.hot_spot.map((h, i) => (i === 0 ? h : { ...h, tol_mm: HOT_SPOT_TOL_MM }));
+  out.hot_spot_ok = out.hot_spot.slice(1).every((h) => h.diff <= HOT_SPOT_TOL_MM && Math.sign(h.hot_travel) === Math.sign(h.pin_travel));
 
   prog("9b");
   // 9b. lite (auto on SwiftShader): the prefix of the five samples
