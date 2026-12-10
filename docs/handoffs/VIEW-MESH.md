@@ -154,6 +154,11 @@ Measured 12-09 on a loaded PC (`audit_out/view_mesh_browser.json`):
    every assertion unchanged). On a loaded PC the first 120 s run drew 34 of 40 parts before the loop ended; the 600 s
    run drew 40 of 40 in 8.5 s. The existing FE-TEX and perf waits were not touched (DESIGN_LOCK section 5).
 
+9. **FIX-FETEX's cushion-pose fix is not carried on this branch** (continuation 2). It was applied to the working tree
+   only to measure the two browser gates, then reverted. Alternatives: cherry-pick `aafb8f3c` here (another task's code;
+   the fe_tex gate still fails on `moving.hot_spot_ok`, so it buys nothing) or touch `hot_spot_ok` (redefining a check,
+   which FIX-FETEX already sent to Gabriel). VIEW-MESH's own code is done; its gate turns green when main does.
+
 ## Checks run
 
 - `pytest tests/test_line_endings.py px2_twin/web/3d/test_view_mesh.py -k "not browser"`: 8 passed (continuation 1).
@@ -186,6 +191,23 @@ Measured 12-09 on a loaded PC (`audit_out/view_mesh_browser.json`):
   (`requests_off` 0) and the server's FE catalogue is unchanged (`test_default_catalogue_references_no_mesh_file`).
   The budgets are therefore not re-measured in a browser here; the argument above is static plus `requests_off`.
 
+- **Continuation 2 (12-10 04:14-04:40, PC at 22 % CPU, measured).** With FIX-FETEX's cause-1 fix (`aafb8f3c`,
+  `cycle_adapters.py` + `cycle_smooth.py`) applied to the working tree only, and with the mesh toggle off as by default:
+  - `test_fe_tex.py::test_fe_tex_browser_selftest`: page ready **36.6 s**; every `fe_check` key true except
+    **`moving.hot_spot_ok`** (hot-spot travel **diff 1.066 mm vs the 0.95 mm station**, sample 82 -> 107), so
+    `moving_ok` and `pass` are false. That is exactly main's red as FIX-FETEX measured it (same key, same 1.066 mm).
+    `sample_step_ratio` 1.126 (`sample_ratio_ok` true), `fe_live.fallback_ok` true, `console_errors` [].
+    Log: `scratch/vm_fe_tex.log`.
+  - `test_perf.py::test_perf_harness_desktop_and_phone`: **pass** (`pass: true`, `console_errors` []; desktop
+    colours_off whole step median 439 ms on SwiftShader). Log: `scratch/vm_perf.log`.
+  - Without that fix (the branch as committed, = main's code) the page needs up to 336 s to reach ready under load, so
+    the perf harness's 180 s wait and the orchestrator's 900 s targeted budget can run out (the "timeout" in the
+    rework note).
+  - Non-browser, branch as committed: `tests/test_line_endings.py` 4 passed, `test_view_mesh.py -k "not browser"`
+    4 passed, `test_fe_tex.py -k "not browser"` 14 passed, `test_perf.py -k "not harness"` 3 passed.
+  So with the toggle off the FE self-test and the perf budgets behave exactly as on main. The targeted gate fails
+  only on main's own red key, which FIX-FETEX has sent to Gabriel (status `needs_human`).
+
 ## Look lock (coordinator, Gabriel 12-09 ~21:45, tag `twin-look-2026-12-09`)
 
 Options added: the **Mesh** row (Off / On) in More, the "FE mesh (solved element edges)" overlay checkbox (the same
@@ -194,8 +216,8 @@ as at the tag; the More panel gains the one Mesh row, in the Colour / Outlines r
 
 ## Next steps
 
-Done: exporter and data, overlay, toggle, data tests, browser check (passed, numbers above), the PX2V export fix.
-Left, for whoever has an idle PC (or after FIX-FETEX merges and this branch is rebased on it):
-`python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py > scratch/fe_tex.log 2>&1` and
-`python -m pytest -q -s px2_twin/web/3d/test_perf.py > scratch/perf.log 2>&1`, both expected to pass; on failure,
-read `va-fe-check` (`error`, false keys) or the perf budget table in the log.
+Done: exporter and data, overlay, toggle, data tests, mesh browser check (passed), the PX2V export fix, and both
+FE gates measured on this branch (continuation 2 above: only main's `moving.hot_spot_ok` red remains).
+Left: nothing in VIEW-MESH's code. Once Gabriel settles FIX-FETEX and it merges, merge main into `run2/VIEW-MESH`
+and rerun the targeted tests unchanged:
+`python -m pytest -q -s tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py`.
