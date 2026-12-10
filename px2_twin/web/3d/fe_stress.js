@@ -90,7 +90,7 @@ varying vec2 vFeMark;
 vec3 feLut(float x) { return texture2D(uFeLut, vec2((x * 1000.0 + 0.5) / 1001.0, 0.5)).rgb; }
 vec3 feColour(float u) {
   float xb = max(u, 0.0) * uFeBands;
-  float w = fwidth(xb);
+  float w = (uFeEdgeAA > 0.5 || uFeEdgeLine > 0.0) ? fwidth(xb) : 0.0; // uniform branch: no derivative work with the options off
   if (u > 1.0) return uFeOver;
   float x = max(u, 0.0);
   if (uFeBands > 0.5) {
