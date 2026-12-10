@@ -298,6 +298,9 @@ def mirror_case(case: dict, right_part: str) -> dict:
 
 # session 4: Winder is away (coordinator 12-09 07:00); PX2_FE_WHERE=local runs on the MSI (a local solve has its own cache key)
 WHERE = __import__("os").environ.get("PX2_FE_WHERE", "winder")
+# FE-RISER2 session 5: the client wait includes the Winder queue (pass 1 came back 11 s after a 3720 s wait);
+# PX2_FE_TIMEOUT raises it without changing the cache key (the timeout is not part of the case)
+TIMEOUT_S = float(__import__("os").environ.get("PX2_FE_TIMEOUT", "3600"))
 
 
 def solve_retry(slot: str, case: dict, tries: int = 5):
@@ -305,7 +308,7 @@ def solve_retry(slot: str, case: dict, tries: int = 5):
     import time
     for k in range(tries):
         try:
-            return fe.checkpoint_solve(CKPT, slot, case, post_fn=post_spots, where=WHERE)
+            return fe.checkpoint_solve(CKPT, slot, case, post_fn=post_spots, where=WHERE, timeout_s=TIMEOUT_S)
         except fe.FEError as e:
             if "unreachable" not in str(e) or k == tries - 1:
                 raise
