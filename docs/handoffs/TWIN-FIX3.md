@@ -163,8 +163,8 @@ force cap, not a build state.
    already found (0.91). No CAD or screw change (spec).
 
 ## Tests run
-- `python -m pytest tests/test_line_endings.py tests/test_drift.py tests/test_cycle_contract.py px2_twin/sims/carriage_statics/test_sim.py tests/test_api.py`
-- `python -m pytest tests/test_twin_ui.py tests/test_twin_api.py::test_builds_lists_the_definitions_with_notes`
-- `python -m pytest px2_twin/web/3d/test_twin11.py::test_3d_button_opens_the_twin_build_by_default px2_twin/web/3d/ws_v/a/test_ws_v_a.py` (static tests) `tests/test_fe_export.py`: passed
-
-Counts are in the result block.
+- `python -m pytest tests/test_line_endings.py tests/test_drift.py tests/test_cycle_contract.py px2_twin/sims/carriage_statics/test_sim.py tests/test_api.py`: 167 passed, 1 skipped (exit 0)
+- `python -m pytest tests/test_twin_ui.py tests/test_twin_api.py::test_builds_lists_the_definitions_with_notes`: 6 passed
+- `python -m pytest px2_twin/web/3d/test_twin11.py::test_3d_button_opens_the_twin_build_by_default` + the three static
+  `test_ws_v_a.py` tests + `tests/test_fe_export.py`: 100 passed
+- Not run: the browser self-tests (`twin_server` fixture). They open p2_pick by name; the merge suite runs them.
