@@ -57,6 +57,8 @@ def client(service):
 
 
 def _post(client, **body) -> dict:
+    # TWIN-FIX3: the default build is p2_sized now; these checks are on p2_pick (the warmed reference), named explicitly
+    body.setdefault("build", "p2_pick")
     r = client.post("/api/twin/timeline", json=body)
     assert r.status_code == 200, r.text
     return r.json()

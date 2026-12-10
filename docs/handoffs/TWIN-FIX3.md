@@ -44,6 +44,7 @@ the old seat) and `after.json` (p2_sized with the tooth seat).
 | **Dashboard** (the coordinator's 8765 dashboard, `run2/`) | does not read the twin's default | nothing to do (and `run2/` is read-only) |
 | `run_info`, `latch_geometry`, `mechanism_geometry` | default p2_pick | default p2_sized. p2_sized has the same latch spec, lever profile and plates (STR-MODEL changed only strings), so the geometry answers are the same apart from the string seat |
 | tests checking "the default" | p2_pick | `tests/test_api.py` (redirect), `tests/test_twin_api.py` (`builds()['default']`), `test_ws_v_a.py` (page default), `test_twin11.py` (3D button). Tests that open p2_pick on purpose keep it |
+| tests posting to `/api/twin/timeline` without a build (rework after merge) | answered on warmed p2_pick | `tests/test_twin_api.py` and `tests/test_twin_consistency.py` `_post` now name `build="p2_pick"` (their warmed reference, compared to `run_build('p2_pick')`); the 202-while-warming check expects `DEFAULT_BUILD`; the disk-hit check calls `timeline(build="p2_pick", ...)`. No assertion or threshold changed |
 | docs | — | `web/3d/README.md` default lines |
 
 Look: layout, panels, colours and controls are unchanged. No option was added and the default view is the tag's look.
@@ -168,3 +169,4 @@ force cap, not a build state.
 - `python -m pytest px2_twin/web/3d/test_twin11.py::test_3d_button_opens_the_twin_build_by_default` + the three static
   `test_ws_v_a.py` tests + `tests/test_fe_export.py`: 100 passed
 - Not run: the browser self-tests (`twin_server` fixture). They open p2_pick by name; the merge suite runs them.
+- Rework (merge failures, 6 tests that posted without a build and got 202 for cold p2_sized): `python -m pytest tests/test_twin_api.py tests/test_twin_consistency.py::test_effort_is_opt_in_and_changes_nothing_else`: all pass except one wall-clock miss (cached 1.12 s vs 1.0 s on a loaded PC); that test re-run alone passed (cached 0.16 s). Targeted set re-run: 99 passed, 1 skipped

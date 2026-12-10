@@ -20,6 +20,7 @@ from fastapi.testclient import TestClient
 from px2_twin.api.server import app
 from px2_twin.core.cycle_adapters import CycleModel
 from px2_twin.twin import service as svc
+from px2_twin.twin.defaults import DEFAULT_BUILD
 from px2_twin.twin.build import _v, build_design, cam_mass_overrides, cam_polylines, load_definition, run_build
 
 EXTRA = ("shot", "build", "cache", "twin_request")
@@ -67,6 +68,8 @@ def direct():
 
 
 def _post(client, **body) -> dict:
+    # TWIN-FIX3: the default build is p2_sized now; these checks are on p2_pick (the warmed reference), named explicitly
+    body.setdefault("build", "p2_pick")
     r = client.post("/api/twin/timeline", json=body)
     assert r.status_code == 200, r.text
     return r.json()
@@ -187,8 +190,8 @@ def test_answers_202_while_warming(monkeypatch, tmp_path):
     r = TestClient(app).post("/api/twin/timeline", json={})
     assert r.status_code == 202
     j = r.json()
-    assert j["status"] == "warming" and j["build"] == "p2_pick" and j["progress"]
-    assert cold.state("p2_pick") == "warming"
+    assert j["status"] == "warming" and j["build"] == DEFAULT_BUILD and j["progress"]  # TWIN-FIX3: p2_sized
+    assert cold.state(DEFAULT_BUILD) == "warming"
 
 
 def test_cache_memory_disk_and_timings(client, service, tmp_path):
@@ -205,7 +208,7 @@ def test_cache_memory_disk_and_timings(client, service, tmp_path):
     # a fresh service on the same disk cache, the build already in memory: a disk hit, same answer
     other = svc.TwinService(answer_dir=service.answer_dir)
     other._builds = service._builds
-    r = json.loads(other.timeline(bolt_gr=377))
+    r = json.loads(other.timeline(build="p2_pick", bolt_gr=377))
     assert r["cache"]["status"] == "hit (disk)" and _strip(r) == _strip(p)
     assert list(service.answer_dir.glob("p2_pick_*.json"))
     print(f"\nTWIN-6 timings: new mass 377 gr {t_new:.2f} s, cached {t_hit:.3f} s (HTTP, TestClient)")
