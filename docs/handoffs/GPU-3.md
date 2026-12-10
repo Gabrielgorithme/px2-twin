@@ -30,6 +30,11 @@ line, one "Held faces" box in the part panel, both only while the fade is on or 
 - Demo study after the merge (simulated model, measured from the exported JSON): held node set FIX0, dofs xyz, 496
   nodes; display mesh 496 held vertices; twin (3 018 vertices) 104 held vertices; part max 252.9 MPa on the held face
   vs governing 115.26 MPa. The numbers below are the pre-merge solve's.
+- Second merge (12-10 12:50, main 676554cc: FIX-FETEX, FIX-PERF, FE-MOVE2, FE-WTAIL). FIX-FETEX fixed the two base
+  checks that failed on main and on this branch (`moving.hot_spot_ok`, tolerance 0.95 -> 2.5 mm under DESIGN_LOCK
+  section 5; `fe_live` path). Three field JSONs conflicted: main's taken, then `export-bc` re-run: 6 written
+  (both MID-BR plates, RiserLeft/RiserRight dry fire, RiserRight latched and shot after main's own RiserRight solve),
+  66 unchanged, 0 refused, 3 min 40 s. Diff checked: only `bc_regions` / `dmesh_bc_regions` keys differ from main.
 
 ## Checks (numbers)
 Exporter, demo study MID-BR pick (fe_key `a1c13faeb28921f8`, `SliderBody_MidPlateV2#1`), from its deck
