@@ -21,7 +21,7 @@ Labels: the meshes are `simulated` artefacts (the solves as registered); every d
   `fe_mesh.json` (index: part -> load case -> mesh id, per-mesh counts, the checks) and per mesh
   `fmesh_<id>.pos.f32` (corner nodes, float32) + `fmesh_<id>.edge.u16` (endpoint pairs). The id is a hash of the
   bytes, so a mesh shared by several cases (the retainers' and holders' three cases, the knobs) is written and fetched
-  once. **54 meshes for 40 parts, 11.62 MB in total** (largest: a clipped riser, 57,278 edges).
+  once. **56 meshes for 40 parts, 12.78 MB in total** (largest: a clipped riser, 61,424 edges; re-exported 12-10 after main's FE-RISER2 dry-fire case and MidPlateV2 re-solve).
 - `px2_twin/web/3d/fe_mesh.js`: on the first toggle it fetches `fe_mesh.json`, then each part's mesh as it is needed.
   Lines are WebGL 1-pixel `LineSegments` (crisp at any zoom), in their own group; before every render their matrix is
   copied from the part mesh's matrix, the same pose path as the TWIN-EDGE outlines (`looks.js syncOutlines`), so the
@@ -57,7 +57,7 @@ Labels: the meshes are `simulated` artefacts (the solves as registered); every d
 | MirrorLeftCam#1 | 3 (3) | 21696/19851/21732 | 0.0052 / 0.0786 / 0.4441 | ok | pass |
 | MirrorLimbClamp#1 (clipped) | 1 (1) | 21630 | 0.0000 / 0.0252 / 0.4045 | ok | pass |
 | MirrorLimbClamp1_Lower#1 (clipped) | 1 (1) | 21630 | 0.0000 / 0.0256 / 0.4045 | ok | pass |
-| MirrorSliderBody_MidPlateV2#1 | 1 (1) | 33507 | 0.0000 / 0.0144 / 0.3065 | ok | pass |
+| MirrorSliderBody_MidPlateV2#1 | 1 (1) | 44148 | 0.0000 / 0.0102 / 0.3065 | ok | pass |
 | MirrorSliderBody_OutPlateV2#1 | 1 (1) | 21735 | 0.0000 / 0.0159 / 1.8060 | ok | FAIL (known: FE corners off the final plate) |
 | NutV2#1 | 1 (1) | 10194 | 0.0000 / 0.0218 / 0.1774 | ok | pass |
 | PlateArm#1 | 1 (1) | 24441 | 0.0000 / 0.0363 / 0.3317 | ok | pass |
@@ -68,12 +68,12 @@ Labels: the meshes are `simulated` artefacts (the solves as registered); every d
 | PlateSliderV3_M#1 | 1 (1) | 18726 | 0.0000 / 0.0139 / 0.0542 | ok | pass |
 | RearLimbHolder#1 | 3 (3) | 34071/34791/34461 | 0.0000 / 0.0239 / 0.0858 | ok | pass |
 | RearLimbHolder#2 | 3 (3) | 34806/34443/34155 | 0.0000 / 0.0239 / 0.0858 | ok | pass |
-| RiserLeft#1 (clipped) | 2 (2) | 56283/57278 | 0.0004 / 0.1350 / 0.4807 | ok | pass |
-| RiserRight#1 (clipped) | 2 (2) | 57278/56283 | 0.0004 / 0.1350 / 0.4807 | ok | pass |
+| RiserLeft#1 (clipped) | 3 (3) | 56283/57278/61309 | 0.0004 / 0.1350 / 0.4807 | ok | pass |
+| RiserRight#1 (clipped) | 3 (3) | 57240/56649/61424 | 0.0003 / 0.1347 / 0.4747 | ok | pass |
 | Sear#1 | 1 (1) | 10782 | 0.0005 / 0.1009 / 0.7049 | ok | pass |
 | SliderBody_MidPlate2#1 | 1 (1) | 39111 | 0.0000 / 0.0097 / 1.8410 | ok | FAIL (known: FE corners off the final plate) |
 | SliderBody_MidPlate2#2 | 1 (1) | 39111 | 0.0000 / 0.0097 / 1.8410 | ok | FAIL (known, as #1) |
-| SliderBody_MidPlateV2#1 | 1 (1) | 33507 | 0.0000 / 0.0144 / 0.3065 | ok | pass |
+| SliderBody_MidPlateV2#1 | 1 (1) | 44148 | 0.0000 / 0.0102 / 0.3065 | ok | pass |
 | SliderBody_OutPlateV2#1 | 1 (1) | 21735 | 0.0000 / 0.0159 / 1.8060 | ok | FAIL (known, as the mirror) |
 | Tensioner#1 | 3 (3) | 40908/26337/40842 | 0.0002 / 0.5940 / 2.3579 | ok | FAIL (coarse twin, see below) |
 | TopCylLimbRetainer#1 | 1 (3) | 23649 | 0.0055 / 0.0219 / 0.0733 | ok | pass |
@@ -83,7 +83,7 @@ Labels: the meshes are `simulated` artefacts (the solves as registered); every d
 | TriggerReleaseBlock#1 | 1 (1) | 4182 | 0.0002 / 0.0139 / 0.0494 | ok | pass |
 | TriggerRight#1 | 1 (1) | 15741 | 0.0000 / 0.1796 / 1.7328 | ok | FAIL (known: FE body +1 % area vs its GLB) |
 
-**Count: 54 of 54 meshes pass. Position: 32 of 40 parts pass; 8 fail on max (6 of them pass p95), with the median
+**Count: 56 of 56 meshes pass. Position: 32 of 40 parts pass; 8 fail on max (6 of them pass p95), with the median
 <= 0.0062 mm on all 40**, so no pose, mirror or shift error exists anywhere. The 8 failures are the FE bodies
 FE-EXPORT already documents as differing from the twin part (its coverage table, `display_mesh_note`): ArmSpacer
 (+4.4 % area), OutPlateV2 x2 (FE corners up to 0.86 mm off the final plate), MidPlate2 x2 (1.62 mm), TriggerRight
