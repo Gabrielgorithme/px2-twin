@@ -1,4 +1,4 @@
-# FE-RISER2: the riser solves that waited for Winder (sessions 1-3)
+# FE-RISER2: the riser solves that waited for Winder (sessions 1-6, handed in)
 
 **Plain summary (for Gabriel).** Every number is `simulated` (CalculiX on Winder) unless marked. Loads, supports and
 the fused-assembly model are FE-RISER's, unchanged (`docs/handoffs/FE-RISER.md` §2-3). Riser bodies quoted at
@@ -34,7 +34,13 @@ the fused-assembly model are FE-RISER's, unchanged (`docs/handoffs/FE-RISER.md` 
   rule again (p95 4.0 %, max 33.7 % of the peak at support-model spots), so the shot is now its own solved field
   too (`manifest.d/FE-RISER2.json`, no approximate tag). The unmasked 475.8 MPa at (-342.29, -57.19, 28.64) is the
   mirror of the singular rear corner (masked, FE-RISER §4b).
-- **RiserRight dry fire:** see `## Next steps` (own solve launched in session 3).
+- **RiserRight dry fire stays the mirrored RiserLeft field, tagged approximate** (coordinator 05:20, decision 14).
+  Its own solve (key b79bbefd629a3999, ~15 min of Winder) is the first of the Next steps. The mirror is justified by
+  the two RiserRight states solved on their own: governing peaks agree within **-0.4 %** (latched, 25.9 vs 26.0 MPa,
+  2.0 mm apart) and **+0.3 %** (shot, 31.1 vs 31.0 MPa, 0.045 mm apart); p95 vertex difference 3.8 % and 4.0 % of
+  the peak; the vertex maxima (48 % and 34 % of the peak) sit only at support-model spots (flange ring, bonded seat
+  corner), not at the slot end that governs the dry fire. So RiserRight's dry-fire slot end is quoted as the
+  mirror of RiserLeft's: **346.7 MPa, margin 1.45 at Sy 503** (`simulated` on RiserLeft, mirrored to RiserRight).
   Every RiserRight stress in latched and shot is under 7 % of Sy 503 at the governing spot; nothing there is near a
   limit.
 
@@ -119,78 +125,26 @@ applied 3790 N, equilibrium 0.00 %.
    several agents; the RiserRight pair (about 30 min each, three passes at 12 GB) did not fit this session after
    the queue, so it goes to the next session rather than being killed half-way on Winder.
 
+14. **(Session 6) Hand in with RiserRight's dry fire as the tagged mirror** (coordinator 05:20 under DESIGN_LOCK
+    section 0, acceptance narrowed). The whole-riser dry fire is solved and converged, RiserRight latched and shot are
+    their own solved fields, and their peak agreement (-0.4 %, +0.3 %) carries the mirror for the dry fire. Not queued
+    behind FE-MOVE2's ~2 h of solves. The `PX2_FE_TIMEOUT` override (decision 13) stays in the riser client; the
+    `tools/fe` default wait is unchanged. Alternative: hold the session for the solve (past its ceiling, see 13).
+
 ## Next steps
 
-Session 5 (04:00-): queue had no request for d77bae93; FE-MOVE2's s83 (03:52) ran 4002 s. The first submit (04:01,
-default 3600 s) timed out in the queue at 05:03:21; Winder finished that pass 1 at 05:03:32 (264 s, 13.2 GB) for nobody.
-Re-submitted 05:05 as `PX2_FE_TIMEOUT=10800 python -u docs/fe/riser/run_fe_riser.py --stage s3:right:dry_fire_EA300_E40
-> scratch/right_dry.log 2>&1` (key **b79bbefd629a3999**), queued behind FE-MOVE2's s38 draw (started 05:03) and one
-FE-MOVE2 convergence solve. By 05:15 FE-MOVE2 had also queued `femove2_conv_s83_h0p5_fh0p25` and a second
-`femove2_ss4_s83_draw` behind it, which put pass 2 after ~07:30, past this session's ceiling. At 05:16 session 5
-stopped its client (PID 1712) and moved its request `req_1796875541726_1712_f6ea6634.json` to `_winder_queue/_archive/`.
-No RiserRight dry-fire result exists yet (`b79bbefd629a3999/progress.json` shows a dead pid: stale).
+1. **RiserRight dry fire own solve, in the next Winder window** (key **b79bbefd629a3999**, ~1 min meshing, then
+   3 passes of ~265 s CalculiX, 13.2 GB on Winder; cannot run on the MSI). First check that
+   `C:/PX2work/fe_cache/_winder_queue/req_*` holds no request with that key (none at 05:20 on 12-10; a `pid` in
+   `C:/PX2work/fe_cache/b79bbefd629a3999/progress.json` that is no longer running is stale). Then, in the background:
+   `PX2_FE_TIMEOUT=10800 python -u docs/fe/riser/run_fe_riser.py --stage s3:right:dry_fire_EA300_E40 > scratch/right_dry.log 2>&1`
+   (the override lets the client wait up to 3 h in the queue). Never launch it twice while one runs.
+2. Then `python docs/fe/riser/compare_right.py` (keeps latched and shot, compares the dry fire),
+   `python docs/fe/riser/register_fields.py` (registers the solved field if the vertex rule fails, as for latched and
+   shot, which drops the last *approximate* tag on RiserRight), `python -m tools.fe export-all` twice (second run
+   0 exported), and `python -m pytest tests/test_line_endings.py tests/test_fe_riser.py`. Quote the RiserRight
+   slot-end peak at Sy 503 next to RiserLeft's 346.7 MPa.
 
-**Next session:** start only when the Winder queue (`C:/PX2work/fe_cache/_winder_queue/req_*`) is empty or holds
-short jobs, i.e. once FE-MOVE2's big solves are done (best: the coordinator gives this task Winder's next idle stretch
-of ~25 min). Check there is no `req_*` with `b79bbefd629a3999` in it, then run in the background
-`PX2_FE_TIMEOUT=10800 python -u docs/fe/riser/run_fe_riser.py --stage s3:right:dry_fire_EA300_E40 > scratch/right_dry.log 2>&1`
-(about 1 min meshing, then 3 passes of ~265 s CalculiX each, 13.2 GB on Winder). The client now waits up to 3 h in the
-queue, so a long queue no longer kills it; it only needs a session that lives until the third pass is back. Then the
-post steps below.
-
-Session 4 (03:05-04:35): Winder queue only, no new result. Session 3's client was gone but its request
-(`req_1796865827510_23752_*`) was still in `C:/PX2work/fe_cache/_winder_queue`: the runner would have solved it for
-nobody, so session 4 moved it to `_winder_queue/_archive/` and re-asked the same command (client PID 15788, request
-`req_1796868513785_15788_70c31c46`, queued 03:08). Ahead of it were three FE-MOVE2 solves of about 3.3M nodes
-(femove2 s38 draw took 3304 s, 02:23-03:18; then s107 latch, s83 draw, and a second s38 draw request from 02:41).
-s107 took 2068 s (03:18-03:52); s83 started 03:52. The RiserRight dry fire could not start before roughly
-04:30-04:50, with no room left for three passes, so at 04:00 session 4 stopped its own client (PIDs 21716/15788)
-and moved its request to `_winder_queue/_archive/` (a client that has stopped leaves its request behind, and the
-runner would solve it for nobody). By then the second s38 request had been withdrawn: once s83 is done the queue
-is empty.
-
-**Next session, first thing:** check that no `req_*` for `d77bae93db29836a` is still in
-`C:/PX2work/fe_cache/_winder_queue` (also check `progress.json`: a `pid` that is no longer running is stale), then run
-`python -u docs/fe/riser/run_fe_riser.py --stage s3:right:dry_fire_EA300_E40 > scratch/right_dry.log 2>&1` in the
-background. It meshes in about 4 min, then 3 passes of about 5 min each on a free Winder (pass 1: 287 s of
-CalculiX). Watch for `solve start|done` in `C:/PX2work/run2_state/winder_runner.log`. `python -m tools.fe winder`
-prints "unreachable" whenever the runner is busy with a long solve (the ping waits in the queue for 30 s and times
-out). Read the heartbeat `winder_ok` in `_winder_queue/runner_alive.json` instead. After the solve: the steps below.
-
-Session 3 (committed): RiserRight shot re-solved with the dense flange-ring mask, converged (4154930fc8d03446,
-31.1 MPa, +1.0 %), compared (fails the vertex rule like latched) and registered as its own field; export-all run
-twice (1 then 0 exported); targeted tests 17 pass. Latched and shot of RiserRight are now solved fields with no
-approximate tag. Only the RiserRight **dry fire** is still the tagged mirror.
-Left:
-- RiserRight dry fire own solve: `riser_right_case(dry_fire_EA300_E40)` now carries the mirrored slot-end balls
-  (refine h 0.3, peak_in, h_peak 0.15) and the dense ring mask; cache key **d77bae93db29836a**. Session 3 launched
-  `python docs/fe/riser/run_fe_riser.py --stage s3:right:dry_fire_EA300_E40` (pass 1 back at 02:22, pass 2 sent to
-  Winder 02:23). Pass 2 had not come back after 41 min (pass 1: 287 s of CalculiX; the runner heartbeat was fresh
-  and no request was left in the queue, so it was probably queued behind another agent's job). Session 3 stopped its
-  client at 03:05 at the end of its budget: passes do not resume, so the next session solves from pass 1 again (about
-  25-35 min if Winder is free; Winder is back only until 12-10 10:00). Re-ask the same command: `tools/fe` returns the cached result or resumes; never launch it twice
-  while one is running (check `C:/PX2work/fe_cache/d77bae93db29836a/progress.json`). Then
-  `python docs/fe/riser/compare_right.py` (keeps latched and shot, compares dry fire),
-  `python docs/fe/riser/register_fields.py`, `python -m tools.fe export-all` twice, targeted tests. If the mirror
-  fails the vertex rule (likely: latched and shot both did) the dry fire becomes its own field and the approximate
-  tag is gone from RiserRight entirely. Quote the RiserRight slot-end peak at Sy 503 next to the left 346.7 MPa.
-
-### Session 1 notes
-
-Done in session 1 (committed): the converged whole-riser dry fire (508ec309ab445a78) recorded and quoted at Sy 503,
-its RiserLeft field and the RiserRight mirror registered in `manifest.d/FE-RISER2.json` and exported (`export-all`:
-2 exported). The code for the rest is in place and tested.
-
-Left (Winder until 12-10 10:00; each whole-riser solve is 12.6 GB and about 30 min on Winder, it cannot run on the
-MSI):
-1. ~~RiserClamp dry fire~~: done in session 2 (039cefc0597ad924, 43.0 MPa, margin 6.43, +1.0 %); every targeted
-   test passes.
-2. **RiserRight's own solves**: `python docs/fe/riser/run_fe_riser.py --stage s3:right:latched_E40,shot_154gr_E40`
-   (cache keys 7c3070cfe0b150e9 latched, 3beeac592c37e423 shot; PARDISO on Winder, nothing cached yet). Then
-   `python docs/fe/riser/compare_right.py` (writes `right_vs_mirror.json`), then
-   `python docs/fe/riser/register_fields.py` and `python -m tools.fe export-all` twice (second run 0 exported).
-   If both states agree within 5 % the approximate tag is dropped on all three RiserRight entries (the mirror
-   holds); otherwise the solved latched/shot fields replace the mirrors (dry fire stays the tagged mirror, or solve
-   `riser_right_case(dry_fire_EA300_E40)` too, key 543db0569681a238, after adding the slot balls of
-   `riser_dry_case`).
-3. Targeted tests: `python -m pytest tests/test_line_endings.py tests/test_fe_riser.py`.
+Session history: sessions 3-5 each queued this solve and released it behind FE-MOVE2's 55-67 min solves (one pass 1
+finished on Winder for nobody after the client's 3720 s wait ran out: decision 13). Every stopped client's request
+went to `_winder_queue/_archive/`. Older detail is in this file's git history (`git log -p docs/handoffs/FE-RISER2.md`).
