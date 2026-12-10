@@ -103,8 +103,52 @@ three fixed samples: on the old, finer wall mesh the rule fails just as often), 
 0.95 mm. DESIGN_LOCK section 1 forbids redefining a check and the addendum forbids moving 0.95 mm, so this part goes
 to Gabriel (see the result block's decision card).
 
+## Session 3 (12-10): Gabriel's answer applied
+Gabriel 12-10 ~08:35, "Fix-fetex : A" (DESIGN_LOCK section 5, quoted in commit 7082792a): the `moving.hot_spot_ok`
+tolerance in `ws_v/a/fe_check.js` 9a goes from one station (0.95 mm) to **2.5 mm**, constant `HOT_SPOT_TOL_MM` with a
+comment citing section 5 and the 27.2 / 29.5 % vs 0.8 / 9.0 % numbers. The sign check (hot spot travels the same way as
+the pin), every other key, the 600 s wait and every other threshold are unchanged. Each hot_spot row now also reports
+`tol_mm`. The TWIN-COCK cost fix (cause 1) is kept. Branch rebased on main 76df67f5 first, so the run below uses
+FE-MOVE2's re-solved moving field.
+
+**Offline on main's FE-MOVE2 field** (dmesh aad5d3b983b3, `_check/moving_5samples.f32`, same argmax as the page;
+simulated): hot - pin at sample 82 = -0.488 mm; diff 82->92 = 0.545 mm, 92->107 = **1.181 mm**. So the 0.95 mm rule
+fails on the FE-MOVE2 data too, at the other pair this time; 2.5 mm passes with 1.32 mm to spare. The signs agree.
+
+**Test output.** Run 1 on the rebased branch (09:08-09:37, `scratch/fetex_run2.log`) timed out on the 600 s
+`#va-fe-check` wait. That was a cold build of the rebased tree, with my targeted tests running alongside and the PC at
+100 % CPU (13 Edge and 32 Python processes from other sessions). No fe_check key was produced, so it says nothing about
+hot_spot. Run 2 was alone from this session (09:38-09:59, `scratch/fetex_run3.log`):
+`python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py` -> **15 passed, exit 0**. Extract of `va-fe-check`:
+
+```
+"phase_s": {..., "before_9": 353.3, "end": 532.7},
+"fe_live": {"fallback_scale_calls": 1, "fallback_ok": true, ...},
+"dmesh": {"sample_step_ratio": 1.145, ...},
+"moving": {"hot_spot": [{"sample": 82, ...},
+                        {"sample": 92, "pin_travel": -18.785, "hot_travel": -19.33, "diff": 0.545, "station_mm": 0.95, "tol_mm": 2.5},
+                        {"sample": 107, "pin_travel": -33.681, "hot_travel": -32.501, "diff": 1.18, "station_mm": 0.95, "tol_mm": 2.5}],
+           "hot_spot_ok": true, "frame_ratio": 1.029, ..., "pass": true},
+"moving_ok": true,
+"console_errors": [],
+"pass": true
+```
+
+The page and the offline numbers agree (1.18 vs 1.181 mm). Caveat: `sample_step_ratio` 1.145 is within 0.005 of its
+1.15 limit under this load (1.111 and 1.116 in the earlier runs). That is the load-sensitive key named in MAIN_RED, not
+something this task changed. The run also used a build warmed by run 1, so it does not prove that a cold merge run
+under load fits the 600 s wait.
+
+Targeted: `python -m pytest -q -p no:warnings tests/test_line_endings.py tests/test_twin_motion_check.py
+tests/test_cycle_contract.py` -> 51 passed, 1 skipped, exit 0 (TWIN-COCK's motion checks pass).
+
 ## Decisions
-- **Hot-spot failure: stop for Gabriel, change nothing.** Alternatives: re-pick the display mesh or the five samples
+- **Section 5 edit applied exactly, nothing else.** Only the tolerance number changed; the argmax pick, the three
+  samples and the sign rule stay. Alternatives (centre of the top band, profile-shift fit) were measured in session 2
+  and are worse, see above.
+- **Rebased on main before the browser run.** FE-MOVE2 re-solved the moving field after session 2; the run has to be on
+  the data it will merge with.
+- **Hot-spot failure (session 2): stop for Gabriel, change nothing.** Answered by Gabriel as option (a) above. Alternatives: re-pick the display mesh or the five samples
   until the argmax passes (gaming three fixed points; fails ~28 % of pin positions anyway), relax the tolerance or
   replace the argmax (a check change, section 1). The evidence above shows the check, not the twin, is what fails, so
   the choice between keeping, loosening or dropping this one sub-check is his (or the coordinator's under section 5).
