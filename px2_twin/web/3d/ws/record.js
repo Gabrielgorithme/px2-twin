@@ -3,7 +3,7 @@
 // table. Deterministic: at(t) sets the timeline, the camera and the caption for time t (s), so a frame grabber
 // (checks/ws_record.py) can step it at any frame rate; play() runs it in real time for a screen recorder.
 // Captions show the payload's values at the cursor (sampleValue), never typed-in numbers.
-import { sampleValue, fmt } from "./series.js";
+import { sampleValue, fmt, measuredOf } from "./series.js";
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -72,13 +72,13 @@ export class Record {
     const row = P.shot?.row;
     const t = i === null ? null : sampleValue(P, i, "t");
     const C = {
-      intro: ["PX2 reverse-draw crossbow: digital twin", `${Object.keys(P.validation?.sims || {}).length} coupled simulations · nothing measured yet`],
+      intro: ["PX2 reverse-draw crossbow: digital twin", `${Object.keys(P.validation?.sims || {}).length} coupled simulations · ${measuredOf(P).phrase}`],
       draw: ["Cocking: the lever pulls the string back", `draw ${v("draw", 1)} mm · string ${v("F", 0)} N · hand ${v("hand", 1)} N`],
       latch: ["Latched and stowed: the nut holds the string", `nut on sear ${v("Nns", 0)} N · sear on trigger ${v("Nst", 0)} N`],
       push: ["Next: the trigger group, under the string", `nut on sear ${v("Nns", 0)} N`],
       pull: ["Trigger pull, in section: the sear lets the nut go", `finger ${v("finger", 1)} N · sear on trigger ${v("Nst", 0)} N`],
       shot: ["The shot, in slow motion", `${t ? fmt(t.value * 1000, 2) : "—"} ms · bolt ${v("v", 1)} m/s · string ${v("Tp", 0)} N`],
-      matrix: ["Validation: what is checked, what is open", `${n("PASS")}/${ch.length} checks pass · ${n("WARN")} warnings shown · ${row ? `bolt ${fmt(row.v_bolt_mps, 1)} m/s` : ""} · 0 bench tests yet`],
+      matrix: ["Validation: what is checked, what is open", `${n("PASS")}/${ch.length} checks pass · ${n("WARN")} warnings shown · ${row ? `bolt ${fmt(row.v_bolt_mps, 1)} m/s` : ""} · ${measuredOf(P).phrase}`],
     }[key];
     if (!this.cap || !C) return;
     this.cap.hidden = false;

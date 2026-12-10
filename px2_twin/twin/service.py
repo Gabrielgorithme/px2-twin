@@ -27,6 +27,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+from px2_twin.twin.measured import measured_inputs
+from px2_twin.twin.slot_geometry import carriage_slots
 from px2_twin.twin.build import (CACHE_DIR, _v, build_design, cache_key, cam_mass_overrides, cam_polylines, list_builds, nock_kink,
                                  load_definition, run_build)
 from px2_twin.twin.fe_fields import gz_hit_body
@@ -209,6 +211,9 @@ class TwinService:
                            "pin_bending_limit_MPa": lim.pin_bending_limit_MPa,
                            "provenance": "assumed (preset limits)"},
                 "rear_pin": b.defn.get("rear_pin"), "slots": slots, "cam": cam,
+                # TWIN-MEAS: the MidPlate's cuts as centrelines (stow curve and closer branch included), for the 2D
+                # carriage and linkage sections (px2_twin/twin/slot_geometry.py)
+                "slot_paths": carriage_slots(design.carriage),
                 "slider_beam": {**{k: sb.get(k) for k in ("path_max", "rear_pin", "rear_pin_points",
                                                           "worst_flank_peak_MPa", "evaluated_draw_mm")},
                                 # SLIDE-CHK: the per-slider result without its point series (those are in the samples)
@@ -407,6 +412,11 @@ class TwinService:
                         tmp.write_text(body, encoding="utf-8", newline="\n")
                         tmp.replace(path)
                     status = "computed"
+        # TWIN-MEAS: the measured inputs in force for this build (data/twin/measured_inputs.json, the preset's
+        # E_provenance, data/string_spec.json's provenance), added on every serve and not kept in the cached answer,
+        # whose key does not cover those files. Labels only: no number of the answer depends on them.
+        mi = json.dumps(measured_inputs(b.res.design, b.defn), separators=(",", ":"), allow_nan=False)
+        body = body[:-1] + ',"measured_inputs":' + mi + "}"
         parsed = None
         eff = fs = sig = None
         if fe:
