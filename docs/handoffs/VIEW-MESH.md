@@ -271,3 +271,18 @@ assertions; result in `scratch/fe_diag.json`, measured 11:56-12:10 at 100 % CPU)
     100 % CPU and the load changes between runs, so it would not settle anything. The gate should be rerun when the PC
     is quieter (the orchestrator's merge run). Alternative not taken: ending `continue` to rerun later; a new session
     would rerun the same code and depend on the same load.
+
+## Continuation 5 (12-10 13:51): targeted gate rerun, FE self-test green
+
+The rework note's failure was `test_fe_tex_browser_selftest` with `pass` false and `moving_ok` true (the quoted tail
+shows no failing key; continuation 4 found the keys that time out under load: `fe_live.fallback_ok` and step 8a).
+No code changed. Rerun of the FE self-test alone, unchanged (13:53-14:08, PC at 96 % CPU, 38 python and 21 browser
+processes from other agents, 4.1 GB free, measured): **passed**, `pass` true, every key true (`fe_live_ok`,
+`dmesh_ok`, `moving_ok`, `outlines_ok`, `screen_pixel_ok`, `guards_ok`, `live_ok`), `console_errors` [],
+`fe_live.fallback_ok` true (timeline fetch old median 1361 ms against 17.2 s in continuation 4), page ready 22 s,
+check end 713 s page time, `frame_time_off` median 1154 ms. Log: `scratch/fetex3.log`. With the mesh toggle off (the
+default) the FE self-test passes on this branch; the earlier failures were the load-sensitive in-page waits.
+
+12. **No code or check change; rerun only.** The diagnosis in continuation 4 (fixed in-page waits outrun by a slow
+    server) predicted that a rerun under lighter server load passes, and it did. Alternative: lengthen the waits
+    (a check change, forbidden).
