@@ -85,6 +85,12 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **Dowel pins (coordinator, 12-04 06:45, from TWIN-12):** every Ø3 dowel in the lever, midarm and carriage (3x27, 3x33 and the rest) is a **hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa)**, not generic alloy steel. TWIN-12: the 3x27 crank pin reaches 581 MPa at the rear stop at E40, which is 0.94 of generic alloy steel (620 MPa) and 0.45 of a hardened dowel. Buy lists, CAD materials and the twin's allowables use the hardened dowel. Gabriel may veto.
 
 ## 5. Authorised test edits
+**12-10 ~08:35 (Gabriel, his own words): "Fix-fetex : A".** He answered FIX-FETEX's card with option (a): "Authorise one test edit: the hot-spot tolerance becomes 2.5 mm (one station plus the mesh's point spacing), everything else in the test unchanged".
+- Scope: in FIX-FETEX only, the `moving.hot_spot_ok` tolerance in the FE-TEX browser self-check (`fe_check.js`, run by `test_fe_tex.py`) goes from 0.95 mm to **2.5 mm**.
+- Every other key, wait and threshold stays as it is.
+- Reason, measured by FIX-FETEX: the hot-spot pick is the highest vertex on a flat stress top. The 0.95 mm rule failed 27.2 % / 29.5 % of pin pairs on the new and old fields. At 2.5 mm it fails 0.8 % / 9.0 %.
+- Quote this paragraph in the commit message.
+
 **12-09 (Gabriel, his own words):** "Test change approved for failing riser". FE-RISER may exempt exactly the recorded RiserLeft dry-fire slot-end spot from `test_every_solve_in_equilibrium_and_quoted_peaks_converged`'s u < 1 check. Every other solve keeps u < 1, and the equilibrium and convergence checks stay. The coordinator's change to the `test_fe_tex` self-test page wait (300 s to 600 s, every assertion unchanged) was left to the coordinator by Gabriel the same morning.
 
 **12-02 08:30 (Gabriel):**
