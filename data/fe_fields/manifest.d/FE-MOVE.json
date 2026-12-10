@@ -38,7 +38,7 @@
    "not_converged": [],
    "accuracy": {
     "level": "approximate",
-    "note": "FE-MOVE2 option (b) field b7aa265e (front screw hole edges refined to h 0.25): slow-slide check pending, its three truth frames are on Winder's queue. On the previous field (051d2348) frame 83 failed the far-field limit, max |du| 0.0329 > 0.03, at 2 of 44,830 far vertices on the front lower screw hole edge (8.1, 3.5, 1.7); peaks within 0.6 % (frame 107: +4.30 %), bridge +0.49 %; front slot rear end reads up to 7.5 % low at h 0.5 vs h 0.25; the governing peak at the CAD groove edge (2.36, 6.20, 10.72) is not converged: 85.7 / 109.8 / 121.3 MPa over three halvings (+9.4 % last)"
+    "note": "FE-MOVE2 option (b) field b7aa265e (front screw hole edges refined to h 0.25), slow-slide check: frame 107 FAILS the 5 % governing-peak limit, bridge-window peak live 0.0575 vs contact 0.0535, +7.49 % at the CAD groove edge (2.27, 6.20, 10.69), a singular corner that is not converged (station study 85.7 / 109.8 / 121.3 MPa over three halvings, +9.4 % last); far field 0.0113 (limit 0.03) and far-field peak +3.59 % pass; frames 38 and 83 not yet solved on this mesh. On the previous field (051d2348) frame 83 failed the far field (0.0329 > 0.03 at the front lower screw hole edge, now refined: front-hole max du 0.0012 in frame 107) and frame 107's bridge peak read +0.49 %; front slot rear end reads up to 7.5 % low at h 0.5 vs h 0.25"
    },
    "peak_to_nearest_vertex": "fe_node"
   }

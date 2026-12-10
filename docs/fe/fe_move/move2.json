@@ -95,170 +95,15 @@
   "note": "first truth mesh: groove-edge ball r 1.5 h 0.15 at (2.23, 6.20, 10.70), coarser than the station mesh's own (r 0.63, h 0.105); superseded by slow_slide"
  },
  "slow_slide": {
-  "method": "FE-MOVE step 6 on the station model: both final-CAD plates (MID-BR pick supports and tie) + 2 iglidur sliders, frictional contact mu 0.2, slider pitch free; station-mesh refinement incl. the two spots at h 0.5, groove-edge ball h 0.15; live_u decoded from the exported data/fe_fields mv_* files with backend pins",
-  "field_fe_key": "051d2348a7a76a2e",
-  "station_cache": "moving_midplate_v4",
+  "method": "FE-MOVE step 6 on the station model: both final-CAD plates (MID-BR pick supports and tie) + 2 iglidur sliders, frictional contact mu 0.2, slider pitch free; station-mesh refinement incl. the two spots at h 0.5, the four front-hole face balls at h 0.25 and the station study's groove-edge ball; live_u decoded from the exported data/fe_fields mv_* files with backend pins",
+  "field_fe_key": "b7aa265e1bdf282f",
+  "station_cache": "moving_midplate_v5",
   "exported_files": {
-   "coarse": "mv_05d340289e8b.coarse.rgba16f",
-   "fine": "mv_05d340289e8b.fine.rgba16f",
-   "row": "mv_05d340289e8b.row.f32",
-   "fine2": "mv_05d340289e8b.fine2.rgba16f"
+   "coarse": "mv_cd76ecc1af68.coarse.rgba16f",
+   "fine": "mv_cd76ecc1af68.fine.rgba16f",
+   "row": "mv_cd76ecc1af68.row.f32"
   },
   "frames": [
-   {
-    "sample_index": 38,
-    "phase": "draw/draw",
-    "xF_mm": -35.135,
-    "xR_mm": -55.135,
-    "N1_N": 8.678,
-    "N2_N": -3.205,
-    "fe_key": "759d4a49defdd18c",
-    "n_nodes": 198664,
-    "solve_s": 679.865,
-    "plates_support_reaction_xyz_N": [
-     1.19,
-     -0.01,
-     2.74
-    ],
-    "expected_xyz_N": [
-     1.19,
-     0.0,
-     2.74
-    ],
-    "pins_backend": [
-     [
-      19.09,
-      8.678
-     ],
-     [
-      259.93,
-      3.205
-     ]
-    ],
-    "far_max_du": 0.00433,
-    "far_worst_at_B": [
-     2.27,
-     6.2,
-     10.69
-    ],
-    "far_worst_live_contact": [
-     0.01956,
-     0.02389
-    ],
-    "governing_peak_live_u": 0.0247,
-    "governing_peak_contact_u": 0.02464,
-    "governing_peak_diff_pct": 0.24,
-    "far_peak_live_u": 0.0247,
-    "far_peak_contact_u": 0.02464,
-    "far_peak_diff_pct": 0.24,
-    "far_peak_at_B": [
-     2.36,
-     6.2,
-     10.76
-    ],
-    "contact_zone_max_du": 0.00062,
-    "contact_zone_worst_at_B": [
-     -36.7,
-     3.5,
-     14.52
-    ],
-    "spots": {
-     "front_slot_rear_end": {
-      "max_du": 0.0007,
-      "peak_live_contact": [
-       0.01658,
-       0.01671
-      ]
-     },
-     "rear_hole_186_16": {
-      "max_du": 0.0004,
-      "peak_live_contact": [
-       0.0104,
-       0.01087
-      ]
-     }
-    },
-    "pass_far_0p03": true,
-    "pass_governing_peak_5pct": true,
-    "pass_far_peak_5pct": true
-   },
-   {
-    "sample_index": 83,
-    "phase": "draw/draw",
-    "xF_mm": -109.897,
-    "xR_mm": -129.897,
-    "N1_N": 135.368,
-    "N2_N": 11.636,
-    "fe_key": "5f233d35b5c3e45e",
-    "n_nodes": 198642,
-    "solve_s": 872.704,
-    "plates_support_reaction_xyz_N": [
-     14.68,
-     -0.41,
-     73.5
-    ],
-    "expected_xyz_N": [
-     14.7,
-     0.0,
-     73.5
-    ],
-    "pins_backend": [
-     [
-      97.786,
-      135.368
-     ],
-     [
-      194.207,
-      11.636
-     ]
-    ],
-    "far_max_du": 0.0329,
-    "far_worst_at_B": [
-     8.06,
-     3.5,
-     1.68
-    ],
-    "far_worst_live_contact": [
-     0.01429,
-     0.04719
-    ],
-    "governing_peak_live_u": 0.22042,
-    "governing_peak_contact_u": 0.21923,
-    "governing_peak_diff_pct": 0.54,
-    "far_peak_live_u": 0.38348,
-    "far_peak_contact_u": 0.3841,
-    "far_peak_diff_pct": -0.16,
-    "far_peak_at_B": [
-     -180.26,
-     5.4,
-     15.0
-    ],
-    "contact_zone_max_du": 0.012,
-    "contact_zone_worst_at_B": [
-     -111.24,
-     7.5,
-     14.47
-    ],
-    "spots": {
-     "front_slot_rear_end": {
-      "max_du": 0.02172,
-      "peak_live_contact": [
-       0.38348,
-       0.3841
-      ]
-     },
-     "rear_hole_186_16": {
-      "max_du": 0.01179,
-      "peak_live_contact": [
-       0.31447,
-       0.31628
-      ]
-     }
-    },
-    "pass_far_0p03": false,
-    "pass_governing_peak_5pct": true,
-    "pass_far_peak_5pct": true
-   },
    {
     "sample_index": 107,
     "phase": "latch/close",
@@ -266,11 +111,11 @@
     "xR_mm": -180.701,
     "N1_N": 356.089,
     "N2_N": -111.092,
-    "fe_key": "68038fd46aa29003",
-    "n_nodes": 198031,
-    "solve_s": 499.792,
+    "fe_key": "26914db5ffd5f083",
+    "n_nodes": 220945,
+    "solve_s": 2048.875,
     "plates_support_reaction_xyz_N": [
-     43.08,
+     43.07,
      -5.83,
      122.5
     ],
@@ -289,28 +134,28 @@
       111.092
      ]
     ],
-    "far_max_du": 0.00961,
+    "far_max_du": 0.01127,
     "far_worst_at_B": [
-     -197.64,
-     5.5,
-     11.48
+     2.27,
+     6.2,
+     10.69
     ],
     "far_worst_live_contact": [
-     0.03042,
-     0.04003
+     0.05377,
+     0.0425
     ],
-    "governing_peak_live_u": 0.05494,
-    "governing_peak_contact_u": 0.05468,
-    "governing_peak_diff_pct": 0.49,
-    "far_peak_live_u": 0.14657,
-    "far_peak_contact_u": 0.14052,
-    "far_peak_diff_pct": 4.3,
+    "governing_peak_live_u": 0.05751,
+    "governing_peak_contact_u": 0.0535,
+    "governing_peak_diff_pct": 7.49,
+    "far_peak_live_u": 0.1456,
+    "far_peak_contact_u": 0.14055,
+    "far_peak_diff_pct": 3.59,
     "far_peak_at_B": [
      -173.28,
      7.11,
      14.9
     ],
-    "contact_zone_max_du": 0.03561,
+    "contact_zone_max_du": 0.03563,
     "contact_zone_worst_at_B": [
      -180.56,
      5.83,
@@ -318,26 +163,43 @@
     ],
     "spots": {
      "front_slot_rear_end": {
-      "max_du": 0.03561,
+      "max_du": 0.03563,
       "peak_live_contact": [
-       0.41498,
-       0.41224
+       0.41492,
+       0.41228
       ]
      },
      "rear_hole_186_16": {
-      "max_du": 0.00945,
+      "max_du": 0.00858,
       "peak_live_contact": [
-       0.3956,
-       0.35475
+       0.39445,
+       0.35031
+      ]
+     },
+     "front_hole_10.28_18": {
+      "max_du": 0.00063,
+      "peak_live_contact": [
+       0.00643,
+       0.00626
+      ]
+     },
+     "front_hole_9.5_0.97": {
+      "max_du": 0.00119,
+      "peak_live_contact": [
+       0.00493,
+       0.00462
       ]
      }
     },
     "pass_far_0p03": true,
-    "pass_governing_peak_5pct": true,
+    "pass_governing_peak_5pct": false,
     "pass_far_peak_5pct": true
    }
   ],
-  "frames_missing": [],
+  "frames_missing": [
+   38,
+   83
+  ],
   "pass_all": false
  },
  "convergence": {

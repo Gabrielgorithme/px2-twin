@@ -208,8 +208,55 @@ def solve_bg(which: str, only: list[str] | None = None) -> None:
     for slot, case in _jobs(which):
         if only and slot not in only:
             continue
-        r = fe.solve(case, where="winder", background=True, quiet=True, timeout_s=5400.0)
+        # 7200 s: the runner's cap; the client's wait (timeout + 120 s) includes the queue time, and at 5400 s two
+        # of the three truth frames timed out in the queue and were solved with nobody reading them (continuation 3)
+        r = fe.solve(case, where="winder", background=True, quiet=True, timeout_s=7200.0)
         print(slot, r.get("status"), r.get("key"), flush=True)
+
+
+RUNNER_LOG = Path("C:/PX2work/run2_state/winder_runner.log")
+
+
+def finish_from_frd(slot: str) -> None:
+    """Build result.json for a slot whose solve Winder finished after its tools/fe client had stopped waiting (the
+    runner unpacks <job>.frd/.dat/.log into the cache folder, but nobody reads them). Runs tools/fe's own solve on the
+    same case with the runner call replaced by the runner's logged CCX_DONE line, after checking that the regenerated
+    .inp is byte-identical to the one Winder solved (same mesh, same case); every post-processing check of run_ccx and
+    solve runs unchanged. Nothing is sent to Winder."""
+    import hashlib
+    import os
+    import re
+    from tools.fe import ccx
+    from tools.fe.case import settings
+    case = dict(_jobs("truth") + _jobs("convf") + _jobs("conv"))[slot]
+    key = _key(case)
+    d = settings()["cache"] / key
+    if fe.is_cached(key):
+        print(slot, key, "already cached")
+        return
+    job = case["name"]
+    inp, frd = d / f"{job}.inp", d / f"{job}.frd"
+    if not (frd.is_file() and inp.is_file()):
+        raise SystemExit(f"{slot} {key}: no {job}.frd in the cache folder (not solved yet)")
+    h0 = hashlib.sha256(inp.read_bytes()).hexdigest()
+    done = [ln for ln in RUNNER_LOG.read_text(encoding="utf-8", errors="replace").splitlines()
+            if "solve done" in ln and f" {job}.inp " in ln]
+    starts = [ln for ln in RUNNER_LOG.read_text(encoding="utf-8", errors="replace").splitlines()
+              if "solve start" in ln and str(inp).lower() in ln.lower()]
+    if not done or not starts:
+        raise SystemExit(f"{slot}: no runner 'solve done' line for {inp}")
+    out = re.search(r"CCX_DONE -?\d+ \d+ \d+", done[-1]).group(0) + "\n"
+
+    def fake_runner(op, wait_s, **payload):
+        p = Path(payload["inp_path"])
+        if p.resolve() != inp.resolve() or hashlib.sha256(p.read_bytes()).hexdigest() != h0:
+            raise ccx.FEError("regenerated .inp differs from the one Winder solved: not finishing")
+        return {"ok": True, "out": out}
+
+    ccx._via_runner = fake_runner
+    os.environ["PX2_FE_CHILD"] = "1"           # the original client may still be waiting on its own request
+    r = fe.solve(case, where="winder", quiet=False, timeout_s=5400.0)
+    print(slot, key, r.get("status"), "from", done[-1][:60], flush=True)
 
 
 def _spot_masks(X: np.ndarray) -> dict:
@@ -425,6 +472,9 @@ if __name__ == "__main__":
         conv()
     elif cmd == "convf":
         convf()
+    elif cmd == "finish":
+        for sl in sys.argv[2:]:
+            finish_from_frd(sl)
     elif cmd == "check":
         check(sys.argv[2] if len(sys.argv) > 2 else None)
     elif cmd == "show":

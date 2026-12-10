@@ -1,11 +1,37 @@
 # FE-MOVE2: finer station mesh at the front slot's rear end and the rear hole, re-solve, slow-slide check
 
-**Status (continuation 2, 12-10 02:45): option (b) under way, slow-slide check not yet run.** Coordinator 12-10
-01:45 chose option (b): refine the mesh at the front screw holes, re-solve, check again at the SAME limits. Done here:
-the refined station study `b7aa265e1bdf282f` (solved), its 387 stations `moving_midplate_v5` (computed), the re-export
-on it, and the coincident-point test fix. Still on Winder's queue: the three truth frames on the refined mesh and the
-front-hole convergence pair (see ## Next steps for keys). The first run's tables below (051d2348) are kept as its
-record; the frame-83 fail they show is what option (b) answers.
+**Status (continuation 3, 12-10 04:00): FAIL, needs_human.** On the option (b) field (b7aa265e / `moving_midplate_v5`)
+frame 107 fails the 5 % governing-peak limit: **+7.49 %** at the CAD groove edge (limits unchanged, nothing retuned).
+Frames 38 and 83 are not solved yet on this mesh (see Continuation 3 and Next steps). The accuracy tag in
+`manifest.d/FE-MOVE.json` stays, its note rewritten to these numbers.
+
+## Continuation 3: slow-slide check on b7aa265e (`move2.json` `slow_slide`, `simulated`)
+`python docs/fe/fe_move/move2.py check` against the committed export `mv_cd76ecc1af68.*`. Limits unchanged: far field
+max |du| <= 0.03; plate peak (far field) and bridge-window (governing) peak within 5 %.
+
+| Sample | xF, xR (mm) | N1, N2 (N) | Far field max abs du (limit 0.03) | worst vertex (B, mm), live / contact | Far-field peak live vs contact (limit 5 %) | Bridge-window (governing) peak live vs contact (limit 5 %) | Front holes max du (lower / upper) | Spots max du: slot rear end / rear hole | Support reaction vs expected (N) | Truth key, nodes, Winder s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 38 | -35.1, -55.1 | 8.68, -3.21 | not solved (see Next steps) | | | | | | | 2b74af08d7031dfd |
+| 83 | -109.9, -129.9 | 135.37, 11.64 | not solved (queued) | | | | | | | dd773fbd7626445a |
+| 107 | -160.7, -180.7 | 356.09, -111.09 | **0.0113 pass** (051d2348: 0.0096) | (2.27, 6.2, 10.69) groove edge, 0.0538 / 0.0425 | 0.1456 vs 0.1406 at (-173.3, 7.1, 14.9), **+3.59 % pass** | 0.0575 vs 0.0535 at the groove edge, **+7.49 % FAIL** (051d2348: +0.49 %) | 0.0012 / 0.0006 | 0.0356 (inside the rear contact zone) / 0.0086 | (43.07, -5.83, 122.50) vs (46.72, 0, 122.50) | 26914db5, 220,945, 2,049 |
+
+Margins (frame 107): far field 62 % under its limit; far-field peak 28 % under; **governing peak 50 % over** (7.49 vs
+5 %). The front screw hole edges that failed frame 83 on 051d2348 now read du <= 0.0012 in frame 107.
+
+**What fails.** The governing peak sits on the groove-edge corner (2.27, 6.2, 10.69), the station study's own singular
+point (85.7 / 109.8 / 121.3 MPa over three halvings, +9.4 % last). The truth mesh carries the same groove ball as the
+station mesh (h 0.105 vs the station's pass C h 0.106 mm, same centre: `groove_ball()`), but gmsh does not mesh
+twice alike (below), so the two fields sample that corner on different node sets; at a corner that moves 9 % per
+halving, 7.5 % between two meshes of the same nominal size is the expected scatter. At frame 107 the value there is
+small (u 0.054 to 0.058, under half the far-field peak of 0.146). It is still a fail under the frozen check.
+
+**Queue finding.** tools/fe's client waits `timeout_s + 120 s` from submission, queue time included. At 5,400 s,
+frame 107's client got its answer with one minute left; frame 83's timed out at 03:53, one minute after Winder started
+it (that solve runs on with nobody reading it, to about 04:30); frame 38 was solved from an earlier submission whose
+client was gone. An orphan's `.frd` cannot be read back safely: `move2.py finish <slot>` (added) rebuilds the result
+only when the re-meshed `.inp` is byte-identical to the solved one, and for frame 38 it is not (18,468,517 vs
+18,437,597 bytes: gmsh with several threads is not repeatable), so it refused and wrote nothing. `move2.py bg` now
+uses 7,200 s (the runner's cap).
 
 ## Continuation 2: option (b), front screw holes refined (`move2.py` `FRONT_BALLS`, all `simulated` unless marked)
 - **Where the fail sat.** Frame 83's two far vertices over 0.03 lie on the front lower screw hole's wall where it meets
@@ -184,23 +210,19 @@ Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
    few percent of the 617 s. The cost is section 9 plus a loaded PC, not this branch: the earlier timeout was the
    25-min multi-test run. Not fixed here (it is GPU-MOVE's section and FIX-FETEX's test); see Next steps.
 
-## Next steps
-Collect by key (never relaunch a cached or running solve; `python docs/fe/fe_move/move2.py bg truth` re-asks and
-starts only what is neither cached nor running):
-1. Truth frames on the refined mesh, detached tools/fe background solves (83 and 107 queued at 02:20, 38 at 02:42
-   behind them and another agent's riser solve; about 20 to 30 min each on Winder tonight): frame 38
-   `2b74af08d7031dfd`, 83 `dd773fbd7626445a`, 107 `26914db5ffd5f083` (222,121 / 221,996 / 220,945 nodes). `fe.is_cached(key)`
-   tells when each is done; `move2.py bg truth` only re-asks. When all three are cached: `python docs/fe/fe_move/move2.py check` (reads the exported field in
-   `data/fe_fields`, writes `move2.json` `slow_slide`), then put the table in this handoff in place of the first run's.
-2. Front-hole convergence pair, NOT queued yet (stopped at 02:22 to free 1.8 GB of commit and let the truth frames
-   go first; their request files are in `C:/PX2work/fe_cache/_winder_queue/_archive/`): after the truth frames,
-   `python docs/fe/fe_move/move2.py bg convf` (keys f69554c6311862dc, be26a6588f043041 for sample 83, h 0.25 / 0.125;
-   3e0a62ccc89320c8, bc43e144a6c01550 for 107), then `python docs/fe/fe_move/move2.py convf` (writes
-   `move2.json` `convergence_front_holes`). The h 0.125 cases have about 307,000 nodes. Each queued tools/fe
-   process holds about 0.45 GB here while it waits, so queue no more than two at a time.
-3. On a pass of all three frames (far <= 0.03, peaks <= 5 %): delete `accuracy` from
-   `data/fe_fields/manifest.d/FE-MOVE.json`; on a fail: rewrite its note with the new numbers and stop with
-   needs_human (the question becomes option (a), with the new numbers).
-4. Browser self-check: the coordinator's "find the cost" is answered in Decision 11. Making it cheaper is section 9's
-   work (GPU-MOVE) and the test is red on main for hot_spot_ok (FIX-FETEX).
+12. **Frame 107's +7.49 % governing-peak fail is reported as is, and the task stops before frames 38 and 83**
+   (continuation 3). One frame over a limit already decides the check; the frozen acceptance says stop with the
+   table. Not done: comparing the groove corner on a narrower window, a coarser corner sample, or re-meshing until the
+   number lands under 5 % (each would be a retune). `move2.py finish` only accepts a byte-identical `.inp`, so no
+   result can come from a different mesh than the one solved. Frame 83 stays queued so the table can be completed.
 
+## Next steps
+The check fails (frame 107, governing peak +7.49 %): the task stops at needs_human. For the full table:
+1. Frame 83 is re-queued (detached tools/fe client, 7,200 s wait, key `dd773fbd7626445a`), behind its own orphan
+   solve on Winder (started 03:52, about 35 to 55 min). `fe.is_cached('dd773fbd7626445a')` tells when it is in.
+2. Frame 38 (`2b74af08d7031dfd`) is not queued and has no result. Queue it with
+   `python docs/fe/fe_move/move2.py bg truth truth4_38` once frame 83 has started on Winder (see
+   `C:/PX2work/run2_state/winder_runner.log`), so its 2 h wait covers the queue. Always name the slot.
+3. Then `python docs/fe/fe_move/move2.py check` (writes `move2.json` `slow_slide`) and fill the table above.
+4. Front-hole convergence pair (keys f69554c6311862dc, be26a6588f043041 for sample 83, h 0.25 / 0.125;
+   3e0a62ccc89320c8, bc43e144a6c01550 for 107): not queued; `move2.py bg convf` then `move2.py convf`.
