@@ -60,13 +60,18 @@ count) and 269 label records (overlay, class, text, position): **0 mismatches, m
 Frame off -> hidden; on again -> the same objects (uuids) and its 4 labels. Force pick at 60 % of the longest arrow
 returns that arrow (`strings_on_axle_left`); the part pick at the same pixel is `LeftCam#1` with and without the arrows.
 
-**Overlay stage time** (`setU.overlays`, median ms per step):
-| | PERF-0 baseline (`perf_baseline.json`, desktop) | after PERF-2 | change |
+**Overlay stage time** (`setU.overlays`, median ms per step, desktop 1576 x 908; "after" from the `test_perf.py` run
+of 2026-12-10, same harness and flags as PERF-0, PC shared with other agents):
+| | before | after PERF-2 | change |
 |---|---:|---:|---:|
-| colours_off | 4.1 | TEST_A | |
-| effort | 3.8 | TEST_B | |
-| fe_stress | 4.1 | TEST_C | |
-| same run, legacy rebuild vs pooled (3 rounds x 60 steps) | 1.857 | 0.260 | **-86.0 %** |
+| colours_off (before = PERF-0 baseline, `perf_baseline.json`) | 4.1 | 0.4 | **-90 %** |
+| effort (PERF-0 baseline) | 3.8 | 0.3 | **-92 %** |
+| fe_stress (PERF-0 baseline) | 4.1 | 0.3 | **-93 %** |
+| same run, legacy rebuild vs pooled, 3 rounds x 60 steps (test run) | 5.812 | 0.417 | **-92.8 %** |
+| same run, legacy rebuild vs pooled (dev run) | 1.857 | 0.260 | -86.0 % |
+
+Overlay allocations per step in the three playback scenarios (`overlay_allocations_per_step`): geometries / materials /
+labels 0 / 0 / 0 (PERF-5 ceiling was 30.5 / 24.0 / 5.5 over a rebuild at every step).
 
 Where the pooled time went (per step, 60 steps, dev profile): force overlay 1.14 -> 0.09-0.27 ms, frame 0.30 -> 0 ms,
 check-badge panel 0.68-0.85 -> ~0 ms (it rebuilt its whole `innerHTML` at every step; now only when the contract, its
