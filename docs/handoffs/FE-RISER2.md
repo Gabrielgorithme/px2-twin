@@ -20,7 +20,18 @@ the fused-assembly model are FE-RISER's, unchanged (`docs/handoffs/FE-RISER.md` 
 - **The riser clamp holds the converged dry-fire seat load easily** (session 2): 2406 N per side (was 2390 N),
   clamp peak **43.0 MPa** (was 42.9), u 0.156 of 276 MPa, **margin 6.43** on 6061-T6, +1.0 % from local h 0.188 to
   0.094 mm (key 039cefc0597ad924, 3 passes, 1.9 GB). Field still held back (FE-RISER decision 19).
-- **RiserRight's own solve**: see `## Next steps`.
+- **RiserRight solved on Winder (session 2).** Full draw (latched, 7c3070cfe0b150e9): converged -4.9 %
+  (h 0.525 -> 0.263 mm), peak **25.9 MPa** vs the mirrored RiserLeft 26.0 MPa (-0.4 %), twin +1.3 %, reactions
+  within 2 %, the singular rear corner 374.6 vs 369.0 MPa (masked). Vertex by vertex the mirror does *not* pass the
+  frozen 5 % rule: p95 difference 3.8 % of the peak but max 12.3 MPa (48 % of a 26 MPa peak) on 62 vertices around
+  the flange ring (-270, -70) and the bonded body-seat corner (-306, -17), steep-gradient support-model spots.
+  So RiserRight's latched field is now its own solve (moved to `manifest.d/FE-RISER2.json`, no approximate tag).
+- **RiserRight shot (3beeac592c37e423) did not converge**: peak 41.9 MPa at (-274.82, -58.46, 20.92), +22.8 %
+  per halving, 1.45 mm from a ball of the 30-deg flange-ring chain (`riser_not_converged`), i.e. in a gap of that
+  chain at the ring edge (the dry fire hit the same gap; `riser_flange_ring_dense` closed it). The left shot reads
+  31.0 MPa converged at the mid-thickness spot. Not recorded in `results.json` (tests require every recorded
+  solve converged); numbers kept in `right_vs_mirror.json`. RiserRight shot and dry fire stay the tagged mirrors.
+  Every RiserRight stress is under 10 % of Sy 503 at the governing spot; nothing here is near a limit.
 
 ## Dry-fire spots at Sy 503 MPa (7075-T6 riser body)
 
@@ -52,6 +63,17 @@ applied 3790 N, equilibrium 0.00 %.
 
 ## Decisions
 
+7. **(Session 2) The strict vertex rule stands; RiserRight latched uses its own solved field.** The peaks agree
+   (-0.4 %), but 62 vertices near the flange ring and the bonded seat corner differ by up to 48 % of the peak.
+   Alternatives: widen the masks or loosen the rule until the mirror passes (that redefines a frozen check), or keep
+   the mirror tagged (throws away a converged solve). Registering the solve disturbs nothing else.
+8. **(Session 2) The unconverged RiserRight shot record is left out of `results.json`** and the shot keeps the
+   tagged mirror until a re-solve with the dense flange-ring balls. Alternative: record it (two tests fail on an
+   unconverged record) or quote 41.9 MPa (a ring-edge value, not a converged stress).
+9. **(Session 2) `tools/fe/ccx.py` retries the Winder heartbeat read for ~5 s.** One colliding read made the client
+   drop a request the runner had already taken (the pass solved on Winder for nobody). Alternative: leave it (each
+   whole-riser pass risks being solved twice).
+
 1. **PARDISO on Winder, iterative Cholesky only locally.** The iterative solver was FE-RISER's way to fit the MSI;
    on Winder the direct solver is faster and is what the latched and shot riser solves used, so the dry fire and
    RiserRight are solved the same way. Alternative: keep the iterative key (also on Winder: slower, a different
@@ -72,6 +94,18 @@ applied 3790 N, equilibrium 0.00 %.
    the queue, so it goes to the next session rather than being killed half-way on Winder.
 
 ## Next steps
+
+Session 2 (committed): clamp dry fire done; RiserRight latched solved and registered as its own field; RiserRight
+shot solved but unconverged (see above); targeted tests 65 pass.
+Left:
+- RiserRight shot: in `riser_right_case`, for the shot state use the mirrored `riser_flange_ring_dense()` balls
+  (as `riser_dry_case` does) in `not_converged` so peak_in skips the ring edge, re-solve
+  `--stage s3:right:shot_154gr_E40` on Winder (new key; about 20 min, 4 passes), then `compare_right.py`,
+  `register_fields.py`, `python -m tools.fe export-all` twice, targeted tests. If the converged peak is within 5 % of
+  31.0 MPa and the field fails only near the same masked spots, still register the solved field (the rule is frozen).
+- Optional: RiserRight dry fire own solve (key 543db0569681a238 after adding the slot balls), about 35 min.
+
+### Session 1 notes
 
 Done in session 1 (committed): the converged whole-riser dry fire (508ec309ab445a78) recorded and quoted at Sy 503,
 its RiserLeft field and the RiserRight mirror registered in `manifest.d/FE-RISER2.json` and exported (`export-all`:

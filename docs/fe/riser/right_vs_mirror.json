@@ -1,0 +1,103 @@
+{
+ "format": "px2.fe_riser_right_vs_mirror",
+ "mirror_plane_y": -0.05,
+ "tol_pct": 5.0,
+ "states": {
+  "latched_E40": {
+   "state": "latched_E40",
+   "right_fe_key": "7c3070cfe0b150e9",
+   "mirror_fe_key": "9abccd86303280ac",
+   "right_fe_peak_MPa": 25.91,
+   "mirror_fe_peak_MPa": 26.01,
+   "fe_peak_diff_pct": -0.38,
+   "right_twin_peak_MPa": 25.9,
+   "mirror_twin_peak_MPa": 25.57,
+   "twin_peak_diff_pct": 1.29,
+   "right_peak_at_B": [
+    -267.749,
+    -63.383,
+    23.769
+   ],
+   "mirror_peak_at_B": [
+    -268.784,
+    -64.914,
+    24.572
+   ],
+   "peak_distance_mm": 2.015,
+   "element_size_at_peak_mm": 0.403,
+   "n_vertices_compared": 6205,
+   "max_abs_diff_MPa": 12.344,
+   "max_diff_pct_of_peak": 48.27,
+   "p95_diff_pct_of_peak": 3.79,
+   "n_vertices_above_half_peak": 1285,
+   "max_rel_diff_pct_above_half_peak": 28.46,
+   "right_twin_check": {
+    "nearest_vertex_to_fe_peak_mm": 2.132,
+    "peak_gap_mm": 0.004,
+    "peak_surface_dist_mm": 0.0043,
+    "element_size_at_peak_mm": 0.403,
+    "peak_within_one_element": true,
+    "peak_value_diff_pct": -0.0,
+    "peak_value_within_5pct": true,
+    "peak_projected_to_vertex": false,
+    "n_matching_points": 488,
+    "n_surface_points": 6376,
+    "max_rel_diff_pct": 0.03,
+    "p95_rel_diff_pct": 0.0,
+    "median_vertex_to_fe_mm": 0.0,
+    "max_vertex_to_fe_mm": 0.093
+   },
+   "right_converged": true,
+   "right_change_pct": -4.867079465589634,
+   "agrees": false
+  },
+  "shot_154gr_E40": {
+   "state": "shot_154gr_E40",
+   "right_fe_key": "3beeac592c37e423",
+   "mirror_fe_key": "187d6b9e4ad2e1cc",
+   "right_fe_peak_MPa": 41.87,
+   "mirror_fe_peak_MPa": 31.0,
+   "fe_peak_diff_pct": 35.06,
+   "right_twin_peak_MPa": 61.56,
+   "mirror_twin_peak_MPa": 31.0,
+   "twin_peak_diff_pct": 98.58,
+   "right_peak_at_B": [
+    -274.819,
+    -58.464,
+    20.919
+   ],
+   "mirror_peak_at_B": [
+    -267.561,
+    -63.385,
+    23.133
+   ],
+   "peak_distance_mm": 9.044,
+   "element_size_at_peak_mm": 0.315,
+   "n_vertices_compared": 6205,
+   "max_abs_diff_MPa": 25.797,
+   "max_diff_pct_of_peak": 83.22,
+   "p95_diff_pct_of_peak": 4.56,
+   "n_vertices_above_half_peak": 1546,
+   "max_rel_diff_pct_above_half_peak": 83.17,
+   "right_twin_check": {
+    "nearest_vertex_to_fe_peak_mm": 0.412,
+    "peak_gap_mm": 0.781,
+    "peak_surface_dist_mm": 0.1454,
+    "element_size_at_peak_mm": 0.315,
+    "peak_within_one_element": false,
+    "peak_value_diff_pct": 47.03,
+    "peak_value_within_5pct": false,
+    "peak_projected_to_vertex": false,
+    "n_matching_points": 607,
+    "n_surface_points": 6375,
+    "max_rel_diff_pct": 0.02,
+    "p95_rel_diff_pct": 0.0,
+    "median_vertex_to_fe_mm": 0.0,
+    "max_vertex_to_fe_mm": 0.093
+   },
+   "right_converged": false,
+   "right_change_pct": 22.844429270984595,
+   "agrees": false
+  }
+ }
+}
