@@ -376,3 +376,20 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
     runs out (PERF-5 measured main's own FE self-test at 834 s against the 600 s wait). Lengthening a wait or loosening
     a ratio would change a check, which is forbidden. Alternative: keep rerunning until a quiet window comes. That
     spends about 45 min of a shared CPU per try, and the result depends on the load, not on this code.
+
+## Continuation 9 (12-10 21:42-): main merged, browser tasks held, targeted tests rerun, no code change
+
+- Main `075452c4` (BROWSER-LOCK queued, a DESIGN_LOCK 5 note: `run2/` files only) merged without conflicts.
+- Targeted command, unchanged (21:43-22:07; PERF-2/GPU-3/GPU-2 held, PC still at 81-99 % CPU from TWIN-FIX3 and
+  others, measured): **23 passed, 1 failed** (`scratch/targeted_c9.log`).
+  - `test_perf_harness_desktop_and_phone`: **passed**.
+  - `test_fe_tex_browser_selftest`: the page finished inside the wait this time (no `TimeoutError`). Its only false
+    key is `dmesh.sample_ratio_ok`: `sample_step_ratio` **1.168** against main's FE-DMESH limit 1.15
+    (`fe_check.js:1328`, a file this branch does not change), with `sample_step_off_ms` 1531.6 and
+    `sample_step_on_ms` 1789.2 on the software renderer. Steps of 1.5 s instead of milliseconds show that this ratio
+    measured the CPU load. Every VIEW-MESH key and every other FE key read true (`console_errors` [] too).
+
+16. **No change to the check or the code.** `sample_ratio_ok` is FE-DMESH's timing ratio, the same kind as the perf
+    `fe_on_vs_off` 1.15 ratio that missed in continuation 6 at 1.1504 and passed at 1.053 on a rerun. Editing the
+    limit is forbidden. With the toggle off VIEW-MESH adds no draw, no fetch and no state read by `fe_check.js`. One
+    solo rerun of the self-test was made (below).
