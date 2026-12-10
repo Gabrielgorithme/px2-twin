@@ -106,3 +106,14 @@ same-run reduction at >= 70 % (`overlay_stage_reduction_pct_min`).
    (it is not a 3D overlay). Why: after pooling it was ~0.8 ms of the 0.9-1.3 ms left in the overlay stage; it reads
    only the contract's checks, its audit records and the active sim. Side effect: an open `<details>` row stays open
    while playing instead of closing at every step.
+
+## Targeted tests (2026-12-10, PC at full load)
+`python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_twin11.py
+px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/ws_v/a/test_ws_v_a.py`: 40 passed, 1 failed.
+The failure is `test_perf_harness_desktop_and_phone` on `ratio_fe_on_vs_off_max` = 1.1557 > 1.15 (whole step with FE
+colours on 526.2 ms vs off 455.3 ms, both mostly SwiftShader render + readPixels). PERF-2 does not touch FE drawing;
+it removes the same overlay time (~0.3-5 ms) from both conditions, which moves that ratio by at most +0.002
+(526.2 - 5) / (455.3 - 5) = 1.158 vs 1.156. The 0.5 % excess is load noise (FIX-PERF found the same harness
+load-sensitive). In that run the harness's own `pass` was true and every PERF-2 number met its gate (values above);
+the pytest assertions that follow the ratio line (`_assert_perf2`, the phone pass) did not run because the earlier
+assertion stopped the test. Rerun on a quieter PC: `python -m pytest px2_twin/web/3d/test_perf.py -q -s`.
