@@ -86,6 +86,10 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **Dowel pins (coordinator, 12-04 06:45, from TWIN-12):** every Ø3 dowel in the lever, midarm and carriage (3x27, 3x33 and the rest) is a **hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa)**, not generic alloy steel. TWIN-12: the 3x27 crank pin reaches 581 MPa at the rear stop at E40, which is 0.94 of generic alloy steel (620 MPa) and 0.45 of a hardened dowel. Buy lists, CAD materials and the twin's allowables use the hardened dowel. Gabriel may veto.
 
 ## 5. Authorised test edits
+**12-10 ~21:20 (Gabriel): "Use your best judgment, make things efficient"**, in reply to the proposal of a machine-wide headless-browser lock in the test harness (BROWSER-LOCK).
+- This is not a threshold edit: every wait, timeout, budget and check stays as it is.
+- Each browser test now waits its turn before its browser starts, so its clocks run on the CPU it was calibrated on.
+
 **12-10 ~08:35 (Gabriel, his own words): "Fix-fetex : A".** He answered FIX-FETEX's card with option (a): "Authorise one test edit: the hot-spot tolerance becomes 2.5 mm (one station plus the mesh's point spacing), everything else in the test unchanged".
 - Scope: in FIX-FETEX only, the `moving.hot_spot_ok` tolerance in the FE-TEX browser self-check (`fe_check.js`, run by `test_fe_tex.py`) goes from 0.95 mm to **2.5 mm**.
 - Every other key, wait and threshold stays as it is.
