@@ -89,6 +89,15 @@ applied 3790 N, equilibrium 0.00 %.
    drop a request the runner had already taken (the pass solved on Winder for nobody). Alternative: leave it (each
    whole-riser pass risks being solved twice).
 
+13. **(Session 5) `PX2_FE_TIMEOUT` raises the riser client's wait; the session ran past its 90-min budget.** The
+    client waits `timeout_s + 120 s` from submission, queue included: pass 1 came back at 05:03:32, 11 s after the
+    client gave up (3720 s, 04:01-05:03, behind FE-MOVE2's 4002 s s83 draw). The timeout is not part of the case, so the
+    key (b79bbefd629a3999, this worktree's path in the STEP name; d77bae93db29836a was the same case from w2) is
+    unchanged. Passes do not resume, so a handover restarts at pass 1 and loses the queue place again (sessions 3 and 4
+    did exactly that); staying until the 180-min ceiling while the solve moves is the option that finishes.
+    Alternatives: edit `tools/fe` to reuse a finished .frd (shared tool, more risk than a 5-min re-solve), solve
+    locally (12.6 GB, over the 3 GB cap).
+
 1. **PARDISO on Winder, iterative Cholesky only locally.** The iterative solver was FE-RISER's way to fit the MSI;
    on Winder the direct solver is faster and is what the latched and shot riser solves used, so the dry fire and
    RiserRight are solved the same way. Alternative: keep the iterative key (also on Winder: slower, a different
@@ -109,6 +118,14 @@ applied 3790 N, equilibrium 0.00 %.
    the queue, so it goes to the next session rather than being killed half-way on Winder.
 
 ## Next steps
+
+Session 5 (04:00-): queue had no request for d77bae93; FE-MOVE2's s83 (03:52) ran 4002 s. The first submit (04:01,
+default 3600 s) timed out in the queue at 05:03:21; Winder finished that pass 1 at 05:03:32 (264 s, 13.2 GB) for nobody.
+Re-submitted 05:05 as `PX2_FE_TIMEOUT=10800 python -u docs/fe/riser/run_fe_riser.py --stage s3:right:dry_fire_EA300_E40
+> scratch/right_dry.log 2>&1` (key **b79bbefd629a3999**), queued behind FE-MOVE2's s38 draw (started 05:03) and one
+FE-MOVE2 convergence solve. If this session ends before it is back: check `C:/PX2work/fe_cache/b79bbefd629a3999/progress.json`
+(a dead `pid` is stale) and the queue for a leftover `req_*` with that key (move it to `_winder_queue/_archive/`), then
+re-run the same command with `PX2_FE_TIMEOUT=10800`; then the post steps below.
 
 Session 4 (03:05-04:35): Winder queue only, no new result. Session 3's client was gone but its request
 (`req_1796865827510_23752_*`) was still in `C:/PX2work/fe_cache/_winder_queue`: the runner would have solved it for
