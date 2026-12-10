@@ -169,3 +169,17 @@ Continuation 4 (12-10 16:00-16:40):
 - Quick targeted tests 12-10 16:36: 23 passed, 2 deselected (`-k "not browser_selftest and not export_all"`).
 - Main moved since 676554cc only in `run2/` (LIMB-CLEAN queue/spec), so no merge was needed.
 - Nothing left for GPU-3.
+
+Continuation 5 (12-10 17:23-, after the orchestrator's merge with main failed `test_fe_tex_browser_selftest`):
+- Merged main 228ff659 (PERF-5: perf counters, peak/badge node swap in `workstation.js`, `?perf=1` entry) into the
+  branch, no conflict (d42f6540). PERF-5 touches no file GPU-3 changed; `fe_check.js` reads the peak with
+  `querySelector(".fe-peak-u")`, so PERF-5's node swap does not affect it.
+- `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser_selftest -s` on the merged branch, 17:24-17:35: timed
+  out at the 600 s page wait (load), no result.
+- Same page driven by a scratch script with a 1 700 s wait (test file untouched; `scratch/fe_diag.py`), merged branch,
+  17:39-18:05, CPU 65-88 % from other sessions, page result at 1 554 s (an idle run takes ~250 s): **`gpu3_ok` true, no
+  console error**; false only `fe_live.fallback_ok` (`fallback_scale_calls` 0) and `dmesh.sample_ratio_ok`
+  (1 445.7 / 1 202 ms = 1.203 > 1.15), measured. That is the load-sensitive pair FIX-FETEX and PERF-5 name (PERF-5's
+  A/B: main and its branch both had `fe_live_ok` false at 100 % CPU). The other `false` values in the JSON are
+  informational (`gpu3.defaults_off.*` false = options off as required; `baked_peak_vertex.on_drawn_vertex`,
+  `dmesh.legacy_fallback_flat_shading` are not in `pass`).
