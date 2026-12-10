@@ -231,3 +231,15 @@ Continuation 6 (12-10 18:41-, the A/B with main asked above):
 - Quick targeted tests 12-10 18:52: 23 passed (`tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py
   px2_twin/web/3d/ws_v/a/test_va_look.py -k "not browser_selftest and not export_all"`).
 - Thresholds, the 600 s test wait and the 2 s fallback wait unchanged.
+- **Where the fallback's 2 s goes** (temporary timing probe in the check's fetch wrapper, not committed; branch run
+  19:25-19:36, page ~667 s, measured, ms after `fe.scales = null`): timeline request 11, answer 513; scale request
+  sent 1 565 (the page's payload handling); `setBolt` resolved 1 728; the check's 100 x 20 ms wait ended at 4 751
+  (stretched by load) with no answer; **scale answer 11 387**; count 1 by 14 064. So the page makes the one fallback
+  call as it should; it misses the window because the server took 9.8 s to answer it under load (0.85 s in-process,
+  equal on both trees). Same run: `sample_step_ratio` 1.105 (passes), `gpu3_ok` true, no console error.
+
+## Next steps (after continuation 6)
+- Nothing GPU-3 adds affects the two load-sensitive checks: main fails the same pair under the same load, and the
+  fallback call is made, answered late by the server. The merge suite should be run on a quiet PC (or the check's
+  fallback wait made to follow the answer rather than a fixed 2 s; that is the owner's call, FIX-FETEX / FE-LIVE,
+  not GPU-3's, and was not edited here).
