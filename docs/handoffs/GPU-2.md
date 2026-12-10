@@ -92,6 +92,14 @@ the plate's `.u.f16` x 455, loaded through the page's own loader from blob: URLs
   cold (of which `compute_fe_scales` 11 s, disk cold) and `compute_fe_scales` alone 0.8-1.6 s warm, with no
   multi-load field on disk, so GPU-2's backend path costs nothing for the real fields; section 10 runs last and is
   a few hundred ms of CPU work on 14,690 vertices.
+- Session 2 driver run (`scratch/drive_fecheck.py`, same load): page ready 34 s, but sections 1-8 reach 645 s
+  (section 2 FE on + compile 163 s, 3 67 s, 8c-8e 238 s), section 9 177 s, section 10 (GPU-2) starts at 822 s and
+  ends ~3 s later. So the 600 s wait runs out before GPU-2's section begins; nothing GPU-2 adds can move that.
+  Section 10: `superposition.pass` true, same numbers as above (1.49e-7 / 1.49e-7 / 1.64e-7, vs `.u.f16` 2.22e-4,
+  swap 0/114, baked 1.19e-7, 0 uploads, mode-2 programs 2, per part 4). `guards_ok`, `fe_live_ok`, `moving_ok`
+  (hot spot under FIX-FETEX's 2.5 mm) true; `pass` false only through `dmesh.sample_step_ratio` 1.215 (limit 1.15),
+  a timing ratio of display-mesh vs twin sample steps that both go through the same `paint()` path (1.116-1.145 in
+  FIX-FETEX's quieter runs, true in session 1's runs here). The browser test needs a quieter PC to pass its wait.
 
 ## Decisions
 1. **Field without basis tensors (v1.1) answers `not_scalable`, shown baked, instead of the old u_ref x max weight.**
