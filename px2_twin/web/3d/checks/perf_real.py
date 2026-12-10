@@ -27,6 +27,7 @@ import psutil
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from headless_dump import WARM_TIMEOUT_S, alive, kill_profile, kill_tree, wait_build  # noqa: E402
+from browser_lock import browser_lock  # noqa: E402
 from render_checks import BROWSERS, CDP, QUIET_FLAGS, REPO, free_port, wait_http  # noqa: E402
 
 SCRATCH = REPO / "scratch"
@@ -116,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     base = a.url.rstrip("/") if a.url else None
     prof = tempfile.mkdtemp(prefix="px2real_", dir=str(SCRATCH))
     proc = None
+    blk = browser_lock("perf_real")
     cdp_port = free_port()
     result: dict = {}
     err_msg: str | None = None
@@ -151,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
             cmd.append("--no-sandbox")
         cmd.append("about:blank")
 
+        blk.acquire()  # BROWSER-LOCK: one browser at a time machine-wide; released once its processes are gone
         proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         wait_http(f"http://127.0.0.1:{cdp_port}/json/version", timeout=60.0)
         targets = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{cdp_port}/json", timeout=5.0).read())
@@ -210,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:
         kill_profile(prof, wait_s=2.0)
         if alive(prof):
             kill_profile(prof, wait_s=0.5)
+        blk.release()
         if srv is not None:
             kill_tree(srv)
         prof_alive = alive(prof)
