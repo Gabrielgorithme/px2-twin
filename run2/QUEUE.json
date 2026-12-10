@@ -2609,6 +2609,21 @@
    ]
   },
   {
+   "id": "FE-WTAIL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_riser.py tests/test_fe_move.py",
+   "title": "Winder's last hours (until 10:00): RiserRight dry fire own solve (FE-RISER2's first next step) and FE-MOVE2's pending frame-83 and convergence rows from the cache",
+   "spec": "run2/specs/FE-WTAIL.md; docs/handoffs/FE-RISER2.md; docs/handoffs/FE-MOVE2.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "RiserRight dry fire solved and quoted at Sy 503 with the mirror comparison, or reported pending by 09:45.",
+    "FE-MOVE2 frame-83 and convergence rows filled (label stays approximate), or reported pending.",
+    "docs/handoffs/FE-WTAIL.md with ## Decisions."
+   ]
+  },
+  {
    "id": "VIEW-MESH",
    "tier": 2,
    "mode": "auto",
