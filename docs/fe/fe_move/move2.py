@@ -208,9 +208,10 @@ def solve_bg(which: str, only: list[str] | None = None) -> None:
     for slot, case in _jobs(which):
         if only and slot not in only:
             continue
-        # 7200 s: the runner's cap; the client's wait (timeout + 120 s) includes the queue time, and at 5400 s two
-        # of the three truth frames timed out in the queue and were solved with nobody reading them (continuation 3)
-        r = fe.solve(case, where="winder", background=True, quiet=True, timeout_s=7200.0)
+        # 14400 s: the client's wait (timeout + 120 s) includes the queue time, and at 5400 s two of the three truth
+        # frames timed out in the queue and were solved with nobody reading them (continuation 3); the runner
+        # clamps the solve itself to 7200 s (run2/coord/winder_runner.py), so only the wait grows (continuation 4)
+        r = fe.solve(case, where="winder", background=True, quiet=True, timeout_s=14400.0)
         print(slot, r.get("status"), r.get("key"), flush=True)
 
 
