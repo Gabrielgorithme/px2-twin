@@ -2624,6 +2624,21 @@
    ]
   },
   {
+   "id": "FIX-PERF",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py tests/test_fe_move.py",
+   "title": "Main red: test_perf.py fails on main since FE-MOVE2 (moving_midplate_v5, fine texture split 2 x 31.88 MB); find the cause by number and fix it in code/data, budgets unchanged",
+   "spec": "run2/specs/FIX-PERF.md; run2_state/MAIN_RED.md; docs/handoffs/FE-MOVE2.md; docs/handoffs/FE-EXPORT.md; docs/handoffs/PERF-3.md",
+   "acceptance": [
+    "px2_twin/web/3d/test_perf.py passes in full on the branch, run alone; output quoted in the handoff.",
+    "Cause named with numbers (8a1baf2c90 vs main); no budget, wait or check changed; test_fe_move.py passes; twin look unchanged.",
+    "docs/handoffs/FIX-PERF.md with ## Decisions."
+   ]
+  },
+  {
    "id": "VIEW-MESH",
    "tier": 2,
    "mode": "auto",
