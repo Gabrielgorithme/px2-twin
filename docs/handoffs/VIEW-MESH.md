@@ -246,7 +246,7 @@ Main (with FIX-FETEX, `676554cc`) merged into `run2/VIEW-MESH` without conflicts
 
 Targeted command, unchanged (11:11-11:54, PC at 97-100 % CPU, 38 python processes from other agents, 3.9 GB free of
 15.8, measured): `python -m pytest -q tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py`
-gives **24 passed, 1 failed**. `test_perf.py` passes 6 of 6, including `test_perf_harness_desktop_and_phone` (the
+gives **22 passed, 1 failed**. `test_perf.py` passes 4 of 4, including `test_perf_harness_desktop_and_phone` (the
 perf budgets with the toggle off). The failure is `test_fe_tex_browser_selftest`, a `TimeoutError` on its 600 s wait
 for `#va-fe-check`. Log: `scratch/targeted.log`.
 
