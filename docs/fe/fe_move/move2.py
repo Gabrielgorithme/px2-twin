@@ -262,6 +262,61 @@ def conv() -> dict:
     return rows
 
 
+def _front_masks(X: np.ndarray) -> dict:
+    """Plate surface within 2.0 mm of each front hole's axis (x, z): the hole wall and its face corners."""
+    return {f"front_hole_{cx:g}_{cz:g}": np.hypot(X[:, 0] - cx, X[:, 2] - cz) <= 2.0 for (cx, cz), _ in MB.FRONT_HOLES}
+
+
+def convf() -> dict:
+    """Two densities at the front holes (FRONT_BALLS at h 0.25, the station and truth meshes, vs h 0.125): each mesh's
+    own surface-node peak around each hole, the fine field interpolated onto the h 0.25 nodes, and the same away from
+    the hole-edge rings (>= 0.3 mm from the hole wall's face corners, where the singular corner lives)."""
+    from tools.fe.twin import fe_surface
+    rows = []
+    cases = dict(_jobs("convf"))
+    for idx in (83, 107):
+        r1 = fe.load(_key(cases[f"convf_{idx}_fh{H_FRONT:g}"]))
+        r2 = fe.load(_key(cases[f"convf_{idx}_fh{H_FRONT / 2:g}"]))
+        f1, f2 = r1.fields(), r2.fields()
+        t1 = f1["tets"][f1["body"] == 0]
+        _, used = fe_surface(t1, full=False)
+        X = f1["nodes"][used].astype(float)
+        u1 = f1["vm"][used] / S.ALLOWABLE_MPA
+        t2 = f2["tets"][f2["body"] == 0]
+        vm2, _ = interpolate(f2["nodes"], t2, f2["vm"], X)
+        u2 = np.maximum(vm2, 0.0) / S.ALLOWABLE_MPA
+        _, used2 = fe_surface(t2, full=False)
+        X2 = f2["nodes"][used2].astype(float)
+        u2o = f2["vm"][used2] / S.ALLOWABLE_MPA
+        m2s = _front_masks(X2)
+        for name, m in _front_masks(X).items():
+            (cx, cz), rh = [(h, r) for h, r in MB.FRONT_HOLES if name == f"front_hole_{h[0]:g}_{h[1]:g}"][0]
+            d_ring = np.minimum(np.abs(X[:, 1] - 3.5), np.abs(X[:, 1] - 7.5))
+            d_wall = np.abs(np.hypot(X[:, 0] - cx, X[:, 2] - cz) - rh)
+            off = m & ~((d_ring < 0.3) & (d_wall < 0.3))
+            p1 = float(u1[m].max())
+            j2 = int(np.nonzero(m2s[name])[0][np.argmax(u2o[m2s[name]])])
+            i1 = int(np.nonzero(m)[0][np.argmax(u1[m])])
+            p2o = float(u2o[j2])
+            rows.append(dict(sample=idx, spot=name, n_surface_nodes=int(m.sum()),
+                             peak_u_h0p25=round(p1, 5), peak_u_h0p125_own=round(p2o, 5),
+                             peak_change_own_pct=round(100 * (p1 / p2o - 1), 2),
+                             peak_at_h0p25=[round(float(v), 2) for v in X[i1]],
+                             peak_at_h0p125=[round(float(v), 2) for v in X2[j2]],
+                             max_pointwise_du=round(float(np.abs(u1[m] - u2[m]).max()), 5),
+                             max_pointwise_du_off_edge_rings=round(float(np.abs(u1[off] - u2[off]).max()), 5),
+                             keys=[r1["key"], r2["key"]], n_nodes=[r1["n_nodes"], r2["n_nodes"]]))
+            print(json.dumps(rows[-1]), flush=True)
+        del f1, f2
+        gc.collect()
+    _write("convergence_front_holes", dict(
+        method="station model with sample 83 / 107 pins as flat 3 mm patches (as conv), spots h 0.5, FRONT_BALLS "
+               "(r 2.0 on each front hole axis at y 3.5 and 7.5) at h 0.25 vs h 0.125; u = vm / 455; surface within "
+               "2.0 mm of the hole axis; off_edge_rings drops nodes within 0.3 mm of both a face and the hole wall",
+        rows=rows))
+    return rows
+
+
 def _write(k: str, v) -> None:
     d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.is_file() else {}
     d[k] = v
@@ -292,9 +347,11 @@ def check(fields_dir: Path | None = None) -> dict:
                & (X_surf[:, 2] >= br["z"][0]) & (X_surf[:, 2] <= br["z"][1]))
     frames = []
     missing = []
+    gb = groove_ball()
+    fmasks = _front_masks(X_surf)
     for idx in FRAMES:
         s, xF, n1, xR, n2 = _pin_rows(samps, idx)
-        case, zr_con = truth_case(f"s{idx}_{s['phase']}", xF, n1, xR, n2)
+        case, zr_con = truth_case(f"s{idx}_{s['phase']}", xF, n1, xR, n2, groove_ball=gb)
         key = _key(case)
         if not fe.is_cached(key):
             missing.append(idx)
@@ -321,6 +378,9 @@ def check(fields_dir: Path | None = None) -> dict:
         for name, m in _spot_masks(X_surf).items():
             spots[name] = dict(max_du=round(float(du[m & (d_holes > 2.5)].max()), 5),
                                peak_live_contact=[round(float(u_live[m].max()), 5), round(float(u_contact[m].max()), 5)])
+        for name, m in fmasks.items():
+            spots[name] = dict(max_du=round(float(du[m].max()), 5),
+                               peak_live_contact=[round(float(u_live[m].max()), 5), round(float(u_contact[m].max()), 5)])
         reac = sum(np.asarray(v, dtype=float) for k, v in r["reactions"].items() if k in ("FIX0", "FIX1"))
         frames.append(dict(
             sample_index=idx, phase=f"{s['phase']}/{s['segment']}", xF_mm=round(xF, 3), xR_mm=round(xR, 3),
@@ -346,7 +406,7 @@ def check(fields_dir: Path | None = None) -> dict:
         gc.collect()
     out = dict(method="FE-MOVE step 6 on the station model: both final-CAD plates (MID-BR pick supports and tie) + 2 "
                       "iglidur sliders, frictional contact mu 0.2, slider pitch free; station-mesh refinement incl. the "
-                      "two spots at h 0.5, groove-edge ball h 0.15; live_u decoded from the exported data/fe_fields "
+                      "two spots at h 0.5, the four front-hole face balls at h 0.25 and the station study's groove-edge ball; live_u decoded from the exported data/fe_fields "
                       "mv_* files with backend pins",
                field_fe_key=meta_j["fe_key"], station_cache=scaling["station_cache"], exported_files=mvf, frames=frames,
                frames_missing=missing,
@@ -363,6 +423,8 @@ if __name__ == "__main__":
         solve_bg(sys.argv[2], sys.argv[3:] or None)
     elif cmd == "conv":
         conv()
+    elif cmd == "convf":
+        convf()
     elif cmd == "check":
         check(sys.argv[2] if len(sys.argv) > 2 else None)
     elif cmd == "show":

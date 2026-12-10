@@ -79,6 +79,29 @@ def load_mesh(final_cad: bool = False, move2: bool = False):
     return case, r, fd, nodes, t0, t1, m_tools, surf_nodes, int(len(used_lite))
 
 
+class LowRankTieSolver:
+    """(K + C diag(alpha) C^T)^-1 from K's PARDISO factor by the Woodbury identity:
+    x = y - Z (diag(1/alpha) + C^T Z)^-1 C^T y, with y = K^-1 b and Z = K^-1 C (C: one column per tied dof)."""
+
+    def __init__(self, base, U, C: np.ndarray, alpha: np.ndarray):
+        self.base, self.C, self.alpha = base, C, alpha
+        self.Z = np.asarray(base.solve(U, C)).reshape(C.shape)
+        self.M = np.diag(1.0 / alpha) + C.T @ self.Z
+
+    def solve(self, U, b):
+        y = np.asarray(self.base.solve(U, b))
+        y2 = y.reshape(len(y), -1)
+        return (y2 - self.Z @ np.linalg.solve(self.M, self.C.T @ y2)).reshape(y.shape)
+
+    def apply_ties(self, x):
+        """C diag(alpha) C^T x: the tie part of K x (for the residual check)."""
+        x2 = x.reshape(len(x), -1)
+        return (self.C @ (self.alpha[:, None] * (self.C.T @ x2))).reshape(x.shape)
+
+    def free_memory(self, everything: bool = False):
+        self.base.free_memory(everything=everything)
+
+
 def factorize(case, nodes, t0, t1, m_tools):
     import pypardiso
     import scipy.sparse as sp
@@ -99,9 +122,12 @@ def factorize(case, nodes, t0, t1, m_tools):
     used = np.zeros(len(nodes), bool)
     used[np.unique(np.concatenate([t0.ravel(), t1.ravel()]))] = True
     assert used.all(), "nodes outside both bodies"
-    # ties: mean u over ring a = mean u over ring b per dof, as a penalty alpha * c c^T
+    # ties: mean u over ring a = mean u over ring b per dof, as a penalty alpha * c c^T. Each term is rank one, so it is
+    # applied exactly by the Woodbury identity (LowRankTieSolver) instead of being added to K: as a dense block over
+    # both rings it filled the factor (FE-MOVE2: the h 0.25 front-hole balls made the rings ~2.6x denser and the
+    # factorisation ran this PC out of commit). Same penalty, same alpha, same solution.
     dmax = float(K.diagonal().max())
-    rows, cols, vals = [], [], []
+    cols_c, alphas = [], []
     n_ties = 0
     for i, t in enumerate(case.get("ties", [])):
         na = np.unique(m_tools.bfaces[faces_or_fail(m_tools, t["a"], f"tie {i} a")])
@@ -110,13 +136,11 @@ def factorize(case, nodes, t0, t1, m_tools):
         for d in t["dofs"]:
             idx = np.concatenate([3 * na + DOF[d], 3 * nb + DOF[d]])
             w = np.concatenate([np.full(len(na), 1.0 / len(na)), np.full(len(nb), -1.0 / len(nb))])
-            alpha = PENALTY * dmax / float((w * w).sum())
-            rows.append(np.repeat(idx, len(idx)))
-            cols.append(np.tile(idx, len(idx)))
-            vals.append(alpha * np.outer(w, w).ravel())
+            alphas.append(PENALTY * dmax / float((w * w).sum()))
+            c = np.zeros(ndof)
+            c[idx] = w
+            cols_c.append(c)
             n_ties += 1
-    K = K + sp.coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))),
-                          shape=(ndof, ndof)).tocsr()
     free = np.ones(ndof, bool)
     free[fixed] = False
     idx_free = np.flatnonzero(free)
@@ -128,6 +152,9 @@ def factorize(case, nodes, t0, t1, m_tools):
     gc.collect()
     solver = pypardiso.PyPardisoSolver(mtype=2)
     solver.factorize(U_ff)
+    if cols_c:
+        C = np.stack([c[idx_free] for c in cols_c], axis=1)
+        solver = LowRankTieSolver(solver, U_ff, C, np.asarray(alphas))
     return solver, U_ff, idx_free, m0, time.perf_counter() - t_start, int(len(fixed)), n_ties
 
 
@@ -187,6 +214,8 @@ def run(force: bool = False, final_cad: bool = False, move2: bool = False) -> di
     b = F_ref_front[idx_free]
     x = solver.solve(U_ff, b)
     Kx = U_ff @ x + U_ff.T @ x - U_ff.diagonal() * x
+    if hasattr(solver, "apply_ties"):
+        Kx = Kx + solver.apply_ties(x)
     print(f"  relative residual |Kx-F|/|F| = {np.linalg.norm(Kx - b) / np.linalg.norm(b):.3e}; max |u| {np.abs(x).max():.4e} mm/N",
           flush=True)
     combo = S.REF_FRONT_N1 * s2[:, :, 0] + S.REF_REAR_N2 * s2[:, :, 1]

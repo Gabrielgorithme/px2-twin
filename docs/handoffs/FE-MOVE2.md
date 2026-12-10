@@ -1,9 +1,28 @@
 # FE-MOVE2: finer station mesh at the front slot's rear end and the rear hole, re-solve, slow-slide check
 
-**Result: FAIL, needs_human.** Frame 83 misses the far-field limit: max |du| `0.0329` > `0.03` (`simulated`), at 2 of
-44,830 far vertices, both on the front lower screw hole edge. Frames 38 and 107 pass all limits; every peak is within
-`5 %`. Limits and check unchanged (acceptance: a fail stops with needs_human). The field is re-exported and committed;
-the accuracy tag stays, with its numbers updated.
+**Status (continuation 2, 12-10 ~03:00): option (b) under way, slow-slide check not yet run.** Coordinator 12-10
+01:45 chose option (b): refine the mesh at the front screw holes, re-solve, check again at the SAME limits. Done here:
+the refined station study `b7aa265e1bdf282f` (solved), its 387 stations `moving_midplate_v5` (computed), the re-export
+on it, and the coincident-point test fix. Still on Winder's queue: the three truth frames on the refined mesh and the
+front-hole convergence pair (see ## Next steps for keys). The first run's tables below (051d2348) are kept as its
+record; the frame-83 fail they show is what option (b) answers.
+
+## Continuation 2: option (b), front screw holes refined (`move2.py` `FRONT_BALLS`, all `simulated` unless marked)
+- **Where the fail sat.** Frame 83's two far vertices over 0.03 lie on the front lower screw hole's wall where it meets
+  the plate face y 3.5. MID-BR's h 0.4 front-hole balls (r 2.0, centred at y 5.5) end 2.53 mm from that edge ring, so
+  the ring was meshed at the plate's h. `FRONT_BALLS`: one r 2.0 ball on each front hole axis at each mid-plate face
+  (y 3.5 and 7.5), h `0.25`, in the station mesh and in the truth mesh alike (Decision 8).
+- **Station study** `b7aa265e1bdf282f` (`move2.station_case()`, checkpoint slot `stations_fh`): 3 passes, `207,366`
+  nodes (051d2348: 183,002), Winder 626 s, 9.4 GB on Winder. Pass A's peak sits on the same groove-edge point as
+  051d2348's (so the truth frames keep the same groove ball, `move2.groove_ball()` checks it). Governing peak at the
+  groove edge `121.27 MPa` (051d2348: 116.96, +3.7 %), still not converged: 85.7 / 109.8 / 121.3 MPa over three
+  halvings (+9.4 % last), the singular corner FE-EXPORT already flags; the mesh change 12 mm away moves the sampled
+  value there, not the physics.
+- **Stations** `moving_midplate_v5` (`stations_midplate.py --move2`): `58,838` surface vertices (`14,690` lite);
+  the tie to OutPlateV2 now applied by the Woodbury identity (Decision 9): factorised in `30 s` at `3.57 GB` RSS
+  (`measured`; v4: 169 s, 4.9 GB); reference pick load vs CalculiX's own solution of b7aa265e in the bridge window
+  `121.348` vs `121.266 MPa`, **+0.07 %** (guard 2 %; p95 node difference 0.07 %; v4 +0.96 %).
+- **Export**: EXPORT_PLACEHOLDER
 
 ## What changed since the spec was written
 The spec starts from FE-MOVE's field on `a1c13faeb28921f8` (MidPlate alone, ungrooved). FE-EXPORT (12-09) moved the
@@ -31,7 +50,7 @@ no longer the comparison (they had a different support model).
    and the station study's own groove-edge ball (r 0.63, h 0.105; the first run had r 1.5, h 0.15, Decision 3).
    Same metrics and limits as `study.run_slow_slide`.
 
-## Slow-slide check against the re-exported field (`move2.json` `slow_slide`, all `simulated`)
+## First run: slow-slide check on 051d2348 (`move2.json` `slow_slide` until the refined frames replace it, all `simulated`)
 Limits unchanged: far field max |du| <= 0.03; plate peak (far field) and bridge-window peak within 5 %. Truth frames:
 FE-MOVE's step-6 contact model on the station model, with the station mesh's groove-edge ball copied (Decision 3).
 Field: 051d2348 / `moving_midplate_v4`, files `mv_05d340289e8b.*` in `data/fe_fields`. Run:
@@ -54,7 +73,7 @@ worst vertex read 0.047 / 0.035 / 0.015 / 0.007. Leaving 2.5 mm around the two f
 (as the check already does around the rear holes) gives 0.0217. That would be a narrower check, so it is not applied:
 the fail stands and goes to Gabriel.
 
-## Two-density convergence at the refined spots (`move2.json` `convergence`, `simulated`)
+## First run: two-density convergence at the two spots (`move2.json` `convergence`, `simulated`)
 `move2.conv_case`: the station model loaded by sample 83's and 107's pins as linear 3 mm patches, both spot balls at
 h 0.5 (the station mesh) and h 0.25. Run: `python docs/fe/fe_move/move2.py conv`. u = vm / 455.
 
@@ -70,7 +89,7 @@ interpolating onto a curved wall (Decision 6). The front slot rear end reads 3.7
 at sample 83, 0.411 vs 0.427 at 107, all far under 1). This is non-conservative there by up to 7.5 %, at u <= 0.43.
 Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
 
-## Export (committed)
+## First run: export on 051d2348 (superseded by the b7aa265e export above)
 `python -m tools.fe export-all` on 051d2348 / `moving_midplate_v4`: `2 exported, 88 skipped`; second run
 `0 exported, 90 skipped` (writes nothing; checked by content hash too).
 - Self-check 1: decoded vs all 387 station tensors `0.003339` (comp) / `0.003378` (vm) MPa/N <= 2 eps `0.008518`: pass.
@@ -119,29 +138,55 @@ Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
    Alternative: report only the interpolated numbers (they would call a converged spot unconverged).
 7. **Frame 83's fail is reported as is.** No narrower far field, no retuned limit, no further solve to explain it away
    (frozen acceptance). The accuracy tag in `manifest.d/FE-MOVE.json` stays, with its note rewritten to these numbers.
+8. **Front-hole refinement as four r 2.0 face balls, not two r 3.0 balls through the thickness** (continuation 2). The
+   first try (r 3.0 at y 5.5, h 0.25) gave pass A `250,809` nodes, which would have taken the local station
+   factorisation to an estimated 8 to 10 GB on a 16 GB PC shared with three agents; it was stopped after pass A (its
+   Winder pass ran to the end, unused). The face balls cover the hole-edge rings where the fail sat (ring r 1.55, ball
+   r 2.0) at a quarter of the volume: 207,366 nodes. Same balls in the truth mesh, so both fields see the same
+   discretisation of that singular corner. Alternatives: refine only the lower hole (the upper hole is the same
+   detail under the same tie; it costs little); h 0.2 (more nodes for a corner that does not converge anyway).
+9. **The tie penalty is applied by the Woodbury identity** (`stations_midplate.LowRankTieSolver`). Each tie term
+   alpha c c^T is rank one; adding it to K made a dense block over both rings that filled the PARDISO factor. With
+   the finer rings the run ran this PC out of commit twice (a watchdog stopped it at 0.3 and 1.45 GB free).
+   Factorising K alone and correcting with the four rank-one terms is exact for the same penalty: reference vs
+   CalculiX +0.07 % (the dense form gave -0.58 / -1.34 / +0.96 % on earlier meshes, FE-EXPORT's "1 % solver
+   noise"), 30 s and 3.6 GB instead of 169 s and 4.9 GB. Alternatives: run the old form when the PC is quiet
+   (8+ GB); a coarser tie ring (changes the support model).
+10. **Exporter check 2 reads the mapped values before the peak projection** (`tools/fe/twin.py`). The 34.74 % outlier
+   of `test_fe_field_demo_export` was not a mapping error. With `peak_to_nearest_vertex: "fe_node"` (FE-COCK) the
+   exporter raises the twin vertex nearest the FE peak, which in that mode is an FE node, to the FE peak (86.8 ->
+   116.96 MPa on 051d2348's groove edge, `peak_vertex_lifted_from_MPa`), and check 2 then compared that lifted value
+   with the same node's own 86.8: +34.7 % by construction. Without the lift the worst coinciding point reads 0.08 %
+   (`measured` on the committed field). Check 2 now compares the interpolated values as mapped (its purpose: do
+   twin vertices on FE nodes carry the FE nodal values); the lift stays recorded in the check and is tested by check
+   1. The 5 % limit and the test are unchanged. Alternatives: drop `fe_node` for this field (the twin would show a
+   peak 26 % under the FE's); exclude the lifted vertex from check 2 (same effect, one point fewer).
+11. **The browser self-check is not changed** (continuation 2, measured on this PC with other agents running). Run
+   alone it fails only `moving.hot_spot_ok`, which is red on main too (FIX-FETEX, awaiting Gabriel; not touched); it did
+   not time out: the check page ended 617 s after navigation (`res.phase_s`): viewer ready 31, FE off 19, FE switch-on
+   and compile 119, probes and upload sweep 48, sections 4 to 8b 82, 8c to 8e (sample-step ratio and the next two
+   checks) 122, 8f to 9 13, section 9 (GPU-MOVE's moving checks, added 12-09 14:14 after the wait was set to 600 s)
+   183. Frame time with FE off was 1.25 s at 1576 x 908 (FE-COCK, idle: ~0.65 s per step even at 320 x 200). The
+   field this branch exports is 14 % larger than main's (50,950 vs 44,650 vertices) and v5 adds 15 % more; that is a
+   few percent of the 617 s. The cost is section 9 plus a loaded PC, not this branch: the earlier timeout was the
+   25-min multi-test run. Not fixed here (it is GPU-MOVE's section and FIX-FETEX's test); see Next steps.
 
-## Next steps (for Gabriel's decision)
-- (a) Accept: leave the front screw holes out of the far field, as the rear holes already are, which needs Gabriel's
-  OK to change the check. Frame 83 then reads 0.0217 and the accuracy tag can go (delete `accuracy` from
-  `data/fe_fields/manifest.d/FE-MOVE.json`).
-- (b) Refine: add h ~0.25 balls at the two front screw holes in both the station study and the truth frames (edit
-  `move2.station_case` / `truth_case`), re-solve the station study (about 3 min on Winder, 4.9 GB), recompute the
-  stations (about 12 min locally), re-export, and re-solve the three truth frames (about 15 min each on Winder). Then run
-  `move2.py check`.
-- (c) Keep the field as it is with the updated accuracy tag (the twin already shows it as approximate).
-Cached keys to reuse: station 051d2348a7a76a2e; truth 759d4a49defdd18c (38), 5f233d35b5c3e45e (83), 68038fd46aa29003
-(107); conv 863fa7575701d3ec, 252ae001657c1126, 64144b3f29f8e10b, ba3832bf3aafe1ec.
+## Next steps
+Collect by key (never relaunch a cached or running solve; `python docs/fe/fe_move/move2.py bg truth` re-asks and
+starts only what is neither cached nor running):
+1. Truth frames on the refined mesh (queued on Winder at 02:20, about 20 to 30 min each with tonight's queue):
+   frame 38 `2b74af08d7031dfd` (slot `truth4_38`, via `scratch/move2/batch_b.py`), 83 `dd773fbd7626445a`, 107
+   `26914db5ffd5f083`. When all three are cached: `python docs/fe/fe_move/move2.py check` (reads the exported field in
+   `data/fe_fields`, writes `move2.json` `slow_slide`), then put the table in this handoff in place of the first run's.
+2. Front-hole convergence pair, NOT queued yet (stopped at 02:22 to free 1.8 GB of commit and let the truth frames
+   go first; their request files are in `C:/PX2work/fe_cache/_winder_queue/_archive/`): after the truth frames,
+   `python docs/fe/fe_move/move2.py bg convf` (keys f69554c6311862dc, be26a6588f043041 for sample 83, h 0.25 / 0.125;
+   3e0a62ccc89320c8, bc43e144a6c01550 for 107), then `python docs/fe/fe_move/move2.py convf` (writes
+   `move2.json` `convergence_front_holes`). The h 0.125 cases have about 307,000 nodes. Each queued tools/fe
+   process holds about 0.45 GB here while it waits, so queue no more than two at a time.
+3. On a pass of all three frames (far <= 0.03, peaks <= 5 %): delete `accuracy` from
+   `data/fe_fields/manifest.d/FE-MOVE.json`; on a fail: rewrite its note with the new numbers and stop with
+   needs_human (the question becomes option (a), with the new numbers).
+4. Browser self-check: the coordinator's "find the cost" is answered in Decision 11. Making it cheaper is section 9's
+   work (GPU-MOVE) and the test is red on main for hot_spot_ok (FIX-FETEX).
 
-## Open test failures on this branch (found at the end of the session, not fixed)
-Run: `python -m pytest tests/test_fe_export.py tests/test_fe_dmesh.py tests/test_fe_live.py px2_twin/web/3d/test_fe_tex.py
-px2_twin/web/3d/ws_v/a/test_va_black.py tools/fe/test_fe.py`: **169 passed, 2 failed** (25 min). The targeted
-`tests/test_line_endings.py tests/test_fe_move.py` pass (11).
-- `tools/fe/test_fe.py::test_fe_field_demo_export`: the re-exported MidPlate field's twin-vs-FE coincident-point check
-  reads `max_rel_diff_pct 34.74` (limit 5; main's field: 0.07) at one of 180 matching points (`p95_rel_diff_pct 0.0`).
-  It comes from the 051d2348 export itself (the export kept in scratch by the last session has the same check block), not
-  from the file split. Next: find that point (`tools/fe/twin.py` check block, coincident points within the new h 0.5
-  balls or the groove ball), then decide whether it is a node on a singular corner or an export defect. Do not loosen
-  the check.
-- `px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest`: timed out waiting for `#va-fe-check` text (browser
-  self-check page). Not diagnosed: it may be this branch's `fe_stress.js` two-file fetch, the new field's check data, or
-  load on the PC (the run took 25 min). Re-run it alone first.
