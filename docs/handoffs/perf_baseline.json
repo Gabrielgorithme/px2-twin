@@ -97,6 +97,10 @@
     "paired_refresh_effort_reduction_pct_min": {
       "min": 60.0,
       "reason": "PERF-1: same-run paired refreshEffort speedup vs legacy path stays at least 60%."
+    },
+    "overlay_stage_reduction_pct_min": {
+      "min": 70.0,
+      "reason": "PERF-2: setU.overlays median at least 70 % below the PERF-0 medians in this file (colours_off / effort / fe_stress), and at least 70 % below the legacy rebuild in the same run (pooled force arrows and labels, static grid/axes built once)."
     }
   },
   "active_workers": 4,

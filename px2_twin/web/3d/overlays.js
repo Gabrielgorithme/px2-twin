@@ -19,6 +19,13 @@ export function provChip(prov) {
   return `<span class="prov ${PROV_CLASS[p] || "prov-assumed"}">${p}</span>`;
 }
 
+// PERF-2: an overlay definition may also carry
+//   sync(ctx, api)   updates pooled objects in place at every step (force arrows): api.arrow(i, pool) returns the
+//                    i-th pooled arrow (made once), api.place(parent, list) sets a parent's children to exactly `list`
+//                    (pooled objects left out are detached, kept for later, never disposed); labels are pooled too.
+//   signature(ctx)   a string; `update` runs again only when it changes (grid, axes, scale bar: static).
+// A definition with neither is rebuilt at every update, as before PERF-2. `legacy = true` forces that old rebuild
+// for every overlay (the same-run parity and timing check in ws_v/a/perf2_check.js).
 export class OverlayRegistry {
   constructor(scene, labelLayer) {
     this.scene = scene;
@@ -26,9 +33,15 @@ export class OverlayRegistry {
     this.defs = [];
     this.state = {};
     this.groups = {};
-    this.labels = [];
+    this.labels = []; // the labels on screen now: { el, pos, key }, read by positionLabels
     this.lastCtx = null;
     this.onChange = () => {};
+    this.legacy = false;
+    this.builds = {}; // key -> number of `update` (re)builds, for the checks
+    this._lpool = {}; // key -> { items: [{ el, pos, html, cls, want }], used, built }
+    this._apool = {}; // key -> pool name -> [arrow groups]
+    this._mode = {}; // key -> "update" | "sync": what filled the group last
+    this._sig = {}; // key -> signature of the last `update` build
   }
 
   register(def) {
@@ -38,6 +51,8 @@ export class OverlayRegistry {
     this.scene.add(g);
     this.groups[def.key] = g;
     this.state[def.key] = { enabled: !!def.defaultOn, ok: false, reason: "" };
+    this._lpool[def.key] = { items: [], used: 0, built: 0 };
+    this._apool[def.key] = {};
     this.defs.push(def);
   }
 
@@ -52,33 +67,86 @@ export class OverlayRegistry {
     return this.defs.filter((d) => this.state[d.key].enabled && this.state[d.key].ok).map((d) => d.key);
   }
 
+  materialsCreated() {
+    return arrowMaterialsCreated();
+  }
+
+  // Empties a group. Objects built by an `update` are disposed as before; pooled ones (userData.pooled) are kept.
+  _clear(g) {
+    const keep = [];
+    while (g.children.length) {
+      const c = g.children.pop();
+      c.parent = null;
+      c.traverse?.((o) => {
+        if (o.userData?.pooled) return;
+        o.geometry?.dispose?.();
+        if (o.userData?.ownMaterial) o.material?.dispose?.();
+      });
+      if (c.userData?.pooled) keep.push(c);
+    }
+    return keep;
+  }
+
   update(ctx) {
     this.lastCtx = ctx;
-    this.labels.forEach((l) => l.el.remove());
-    this.labels = [];
+    const shown = [];
     for (const d of this.defs) {
       const st = this.state[d.key];
       const av = d.available(ctx);
       st.ok = av.ok;
       st.reason = av.reason || "";
       const g = this.groups[d.key];
-      while (g.children.length) {
-        const c = g.children.pop();
-        c.traverse?.((o) => {
-          o.geometry?.dispose?.();
-          if (o.userData?.ownMaterial) o.material?.dispose?.();
-        });
+      const lp = this._lpool[d.key];
+      const on = st.enabled && st.ok;
+      const mode = d.sync && !this.legacy ? "sync" : "update";
+      const sig = d.signature && !this.legacy ? d.signature(ctx) : null;
+      if (this._mode[d.key] && this._mode[d.key] !== mode) {
+        this._clear(g); // switching between the old rebuild and the pool: start from an empty group
+        this._sig[d.key] = undefined;
       }
-      g.visible = st.enabled && st.ok;
-      if (g.visible) {
-        d.update(ctx, {
-          group: g,
-          addLabel: (pos, html, cls = "") => this.addLabel(d.key, pos, html, cls),
-        });
+      g.visible = on;
+      let changed = false;
+      if (!on) {
+        if (mode === "update" && sig === null) {
+          this._clear(g); // as before PERF-2: an overlay that is off holds nothing
+          this._sig[d.key] = undefined;
+        }
+        lp.used = 0;
+      } else if (mode === "sync") {
+        lp.used = 0;
+        const g0 = UNIT_GEOMS_MADE;
+        const m0 = ARROW_MATS.size;
+        d.sync(ctx, this._api(d.key, g));
+        this._mode[d.key] = "sync";
+        changed = true;
+        if (perf.on) {
+          // pooled: count what this step created (0 after warm-up), not what the group holds
+          perf.count("overlay:geometries", UNIT_GEOMS_MADE - g0);
+          perf.count("overlay:materials", ARROW_MATS.size - m0);
+        }
+      } else if (sig === null || sig !== this._sig[d.key] || this._mode[d.key] !== "update") {
+        this._clear(g);
+        lp.used = 0;
+        if (this.legacy) this._dropLabels(d.key); // the old code made new label elements at every update
+        d.update(ctx, this._api(d.key, g));
+        this.builds[d.key] = (this.builds[d.key] || 0) + 1;
+        this._sig[d.key] = sig;
+        this._mode[d.key] = "update";
+        changed = true;
+      }
+      else {
+        // static and unchanged: its objects stay as they are, its labels are shown again as built
+        lp.used = lp.built;
+        for (let i = 0; i < lp.used; i++) this._showLabel(lp.items[i]);
+      }
+      if (on && mode === "update") lp.built = lp.used;
+      this._hideUnusedLabels(d.key);
+      for (let i = 0; i < lp.used; i++) shown.push(lp.items[i]);
+      if (changed) {
         // TWIN-11: world matrices of the new objects now, not at the next render, so a pick, a hover or a
         // localToWorld between two frames sees the arrows where they are drawn
         g.updateMatrixWorld(true);
-        if (perf.on) {
+        if (perf.on && mode === "update") {
           const geoms = new Set();
           const mats = new Set();
           g.traverse((o) => {
@@ -92,18 +160,83 @@ export class OverlayRegistry {
           perf.count("overlay:materials", mats.size);
         }
       }
-      if (d.onToggle) d.onToggle(st.enabled && st.ok, ctx);
+      if (d.onToggle) d.onToggle(on, ctx);
+    }
+    this.labels = shown;
+  }
+
+  _api(key, g) {
+    const pools = this._apool[key];
+    return {
+      group: g,
+      addLabel: (pos, html, cls = "") => this.addLabel(key, pos, html, cls),
+      // the i-th pooled arrow of pool `name`, made on first use (shared unit geometries, cached materials)
+      arrow: (i, name = "main") => {
+        const p = (pools[name] ||= []);
+        while (p.length <= i) p.push(pooledArrow());
+        return p[i];
+      },
+      // a pooled plain object (e.g. a sub-group), made once by `make`
+      keep: (name, make) => {
+        const p = (pools[`keep:${name}`] ||= []);
+        if (!p.length) {
+          const o = make();
+          o.userData.pooled = true;
+          p.push(o);
+        }
+        return p[0];
+      },
+      place: setChildren,
+    };
+  }
+
+  // A label of overlay `key`: the next pooled element, written only where its text or class changed.
+  addLabel(key, pos, html, cls) {
+    const lp = this._lpool[key];
+    const fullCls = `ov-label ${cls}`;
+    let it = lp.items[lp.used];
+    if (!it) {
+      if (perf.on) perf.count("overlay:labels");
+      const el = document.createElement("div");
+      el.dataset.overlay = key;
+      this.labelLayer.appendChild(el);
+      it = { el, pos: new THREE.Vector3(), html: null, cls: null, want: null, key };
+      lp.items.push(it);
+    }
+    lp.used++;
+    it.want = fullCls;
+    this._showLabel(it);
+    if (it.html !== html) {
+      it.el.innerHTML = html;
+      it.html = html;
+    }
+    it.pos.set(pos[0], pos[1], pos[2]);
+  }
+
+  _showLabel(it) {
+    if (it.cls === it.want) return;
+    it.el.className = it.want;
+    it.cls = it.want;
+    it.el.style.display = ""; // positionLabels hides it again if it is behind the camera
+  }
+
+  // Pooled labels beyond the ones used: hidden, and out of every `.ov-label` query (class ov-pool), not removed.
+  _hideUnusedLabels(key) {
+    const lp = this._lpool[key];
+    for (let i = lp.used; i < lp.items.length; i++) {
+      const it = lp.items[i];
+      if (it.cls === "ov-pool") continue;
+      it.el.className = "ov-pool";
+      it.cls = "ov-pool";
+      it.el.style.display = "none";
     }
   }
 
-  addLabel(key, pos, html, cls) {
-    if (perf.on) perf.count("overlay:labels");
-    const el = document.createElement("div");
-    el.className = `ov-label ${cls}`;
-    el.dataset.overlay = key;
-    el.innerHTML = html;
-    this.labelLayer.appendChild(el);
-    this.labels.push({ el, pos: new THREE.Vector3(...pos) });
+  _dropLabels(key) {
+    const lp = this._lpool[key];
+    lp.items.forEach((it) => it.el.remove());
+    lp.items = [];
+    lp.used = 0;
   }
 
   positionLabels(camera, width, height) {
@@ -114,6 +247,22 @@ export class OverlayRegistry {
       l.el.style.display = vis ? "" : "none";
       l.el.style.transform = `translate(${((v.x + 1) / 2) * width}px, ${((1 - v.y) / 2) * height}px)`;
     }
+  }
+}
+
+// Sets `parent`'s children to exactly `list`, in that order. Objects left out are detached, not disposed.
+function setChildren(parent, list) {
+  const ch = parent.children;
+  let same = ch.length === list.length;
+  for (let i = 0; same && i < list.length; i++) same = ch[i] === list[i];
+  if (same) return;
+  const keep = new Set(list);
+  for (const c of ch) if (!keep.has(c)) c.parent = null;
+  ch.length = 0;
+  for (const o of list) {
+    if (o.parent && o.parent !== parent) o.parent.remove(o);
+    o.parent = parent;
+    ch.push(o);
   }
 }
 
@@ -165,6 +314,12 @@ export const FORCE_FAMILIES = [
   { key: "finger", label: "Trigger finger", re: /^trigger_finger$/ },
 ];
 export const OTHER_FAMILY = { key: "other", label: "Other forces" };
+const _fdir = new THREE.Vector3();
+function nearForces(frame) {
+  const m = {};
+  for (const f of frame.forces) m[f.key] = f;
+  return m;
+}
 export function familyOf(key) {
   return (FORCE_FAMILIES.find((f) => f.re.test(key)) || OTHER_FAMILY).key;
 }
@@ -181,6 +336,8 @@ export function legendFor(scale) {
 }
 
 // A 3D arrow: cylinder shaft + cone head along `dir`, total length `len` mm from `origin`.
+// Before PERF-2 every step built these with their own geometries and material; the force overlay now uses
+// pooledArrow() + setArrow() below (same shape, same material parameters). forceArrow stays for the legacy path.
 export function forceArrow(origin, dir, len, color, opacity = 1) {
   const g = new THREE.Group();
   const head = Math.min(len, Math.min(8, Math.max(1.5, len * 0.25)));
@@ -209,9 +366,81 @@ export function forceArrow(origin, dir, len, color, opacity = 1) {
   return g;
 }
 
-// Length of an arrow built above, read back from its geometry (shaft height + head height).
+// PERF-2: two unit geometries shared by every pooled arrow (same segment counts as forceArrow), scaled per arrow:
+// shaft radius 0.7, head radius 1.8, heights from the same head-length rule.
+let UNIT_SHAFT = null;
+let UNIT_HEAD = null;
+let UNIT_GEOMS_MADE = 0;
+const ARROW_MATS = new Map(); // `${colour}|${opacity}` -> MeshStandardMaterial, made once
+const Y_UP = new THREE.Vector3(0, 1, 0);
+const _dir = new THREE.Vector3();
+
+export function arrowMaterialsCreated() {
+  return ARROW_MATS.size;
+}
+
+function arrowMaterial(color, opacity) {
+  const k = `${color}|${opacity}`;
+  let m = ARROW_MATS.get(k);
+  if (!m) {
+    m = new THREE.MeshStandardMaterial({
+      color, emissive: color, emissiveIntensity: 0.35, roughness: 0.5, metalness: 0,
+      depthTest: false, transparent: opacity < 1, opacity,
+    });
+    m.userData.shared = true;
+    ARROW_MATS.set(k, m);
+  }
+  return m;
+}
+
+// An arrow group (shaft, head) on the shared geometries; shown and shaped by setArrow.
+export function pooledArrow() {
+  if (!UNIT_SHAFT) {
+    UNIT_SHAFT = new THREE.CylinderGeometry(1, 1, 1, 20);
+    UNIT_HEAD = new THREE.ConeGeometry(1, 1, 28);
+    UNIT_GEOMS_MADE += 2;
+  }
+  const g = new THREE.Group();
+  const mat = arrowMaterial(0xffffff, 1);
+  const shaft = new THREE.Mesh(UNIT_SHAFT, mat);
+  const head = new THREE.Mesh(UNIT_HEAD, mat);
+  for (const m of [shaft, head]) {
+    m.renderOrder = 11;
+    m.userData.pooled = true;
+  }
+  g.userData.pooled = true;
+  g.add(shaft, head);
+  g._px2parts = { shaft, head };
+  return g;
+}
+
+// Gives a pooled arrow the shape forceArrow(origin, dir, len, color, opacity) has. dir: array or Vector3.
+// userData is reset to { pooled, length_mm } (callers add their keys after), as a fresh forceArrow's.
+export function setArrow(g, origin, dir, len, color, opacity = 1) {
+  const { shaft, head } = g._px2parts;
+  const hl = Math.min(len, Math.min(8, Math.max(1.5, len * 0.25)));
+  const sl = len - hl;
+  const mat = arrowMaterial(color, opacity);
+  if (sl > 1e-6) {
+    shaft.scale.set(0.7, sl, 0.7);
+    shaft.position.y = sl / 2;
+    shaft.material = mat;
+    setChildren(g, [shaft, head]);
+  } else setChildren(g, [head]); // no shaft drawn, as forceArrow (a zero-height mesh would not invert for picking)
+  head.scale.set(1.8, hl, 1.8);
+  head.position.y = sl + hl / 2;
+  head.material = mat;
+  if (Array.isArray(dir)) _dir.set(dir[0], dir[1], dir[2]);
+  else _dir.copy(dir);
+  g.quaternion.setFromUnitVectors(Y_UP, _dir.normalize());
+  g.position.set(origin[0], origin[1], origin[2]);
+  g.userData = { pooled: true, length_mm: sl + hl };
+  return g;
+}
+
+// Length of an arrow built above, read back from its meshes (shaft height + head height, scale included).
 export function arrowLength(g) {
-  return g.children.reduce((a, m) => a + (m.geometry?.parameters?.height || 0), 0);
+  return g.children.reduce((a, m) => a + (m.geometry?.parameters?.height || 0) * (m.scale?.y ?? 1), 0);
 }
 
 export function registerDefaultOverlays(reg) {
@@ -220,6 +449,8 @@ export function registerDefaultOverlays(reg) {
     label: "Frame B axes, 10 mm grid, 50 mm scale",
     defaultOn: true,
     available: () => ({ ok: true }),
+    // PERF-2: static; rebuilt only when what it reads changes (ground height, look: scale bar colour)
+    signature: (ctx) => `${ctx.groundZ ?? -210}|${ctx.look}`,
     update: (ctx, api) => {
       const L = 50;
       const axes = [
@@ -337,6 +568,69 @@ export function registerDefaultOverlays(reg) {
       la.userData.N = lg.N;
       api.group.add(la);
       api.addLabel([at[0] + lg.length_mm + 3, at[1], at[2]], `${lg.N} N`, "scale");
+      if (ctx.onLegend) ctx.onLegend({ scale, ...lg });
+    },
+    // PERF-2: the same arrows and labels as `update` above (kept for the legacy path and the parity check), on
+    // pooled arrows: shared unit geometries, cached materials, nothing made or disposed at a step.
+    sync: (ctx, api) => {
+      const scale = ctx.forceScale || DEFAULT_FORCE_SCALE;
+      const df = ctx.drawFrame || ctx.frame;
+      const near = nearForces(ctx.frame);
+      const off = ctx.forceFamiliesOff || new Set();
+      const main = [];
+      for (const f of df.forces) {
+        if (off.has(familyOf(f.key))) continue;
+        const n = near[f.key] || f;
+        const drawN = f.drawN ?? f.N;
+        const len = Math.abs(drawN) * scale;
+        if (len < MIN_ARROW_MM) continue;
+        const dir = _fdir.set(f.dir_B[0], f.dir_B[1], f.dir_B[2]).normalize();
+        if (drawN < 0) dir.negate();
+        const simBasis = !n.basis || n.basis === "sim" || n.basis === "derived";
+        const col = simBasis ? FORCE_COLOURS[n.on] ?? FORCE_COLOUR_OTHER : NOT_SIM_COLOUR;
+        const a = setArrow(api.arrow(main.length), f.at_B, dir, len, col, simBasis ? 1 : 0.55);
+        a.name = `force:${f.key}`;
+        a.userData.forceKey = f.key;
+        a.userData.N = drawN;
+        a.userData.basis = n.basis || "sim";
+        a.userData.colour = col;
+        main.push(a);
+        if (ctx.pinnedForce === f.key) {
+          const tip = new THREE.Vector3(...f.at_B).addScaledVector(dir, len);
+          api.addLabel(tip.toArray(), forceLabel(n), `force${simBasis ? "" : " derived"}`);
+        }
+      }
+      const extra = api.keep("force-extra", () => {
+        const e = new THREE.Group();
+        e.name = "force-extra";
+        return e;
+      });
+      const ex = [];
+      for (const x of ctx.extraForces || []) {
+        if (off.has(x.family)) continue;
+        const len = Math.abs(x.N) * scale;
+        if (len < MIN_ARROW_MM) continue;
+        const simBasis = !x.basis || x.basis === "sim" || x.basis === "derived";
+        const col = x.placed ? NOT_SIM_COLOUR : simBasis ? FORCE_COLOURS[x.on] ?? FORCE_COLOUR_OTHER : NOT_SIM_COLOUR;
+        const a = setArrow(api.arrow(ex.length, "extra"), x.at_B, x.dir_B, len, col, simBasis && !x.placed ? 1 : 0.7);
+        a.name = `force:${x.key}`;
+        Object.assign(a.userData, { extraKey: x.key, family: x.family, N: x.N, basis: x.basis || "sim", colour: col, placed: !!x.placed, label: x.label });
+        ex.push(a);
+        if (ctx.pinnedForce === x.key) {
+          const tip = new THREE.Vector3(...x.at_B).addScaledVector(new THREE.Vector3(...x.dir_B).normalize(), len);
+          api.addLabel(tip.toArray(), x.label, "force derived");
+        }
+      }
+      api.place(extra, ex);
+      const lg = legendFor(scale);
+      const z = ctx.groundZ ?? -210;
+      const at = [-350, -135, z - 15];
+      const la = setArrow(api.arrow(0, "legend"), at, [1, 0, 0], lg.length_mm, ctx.look === "engineering" ? 0x111827 : 0xffffff);
+      la.name = "force-legend";
+      la.userData.N = lg.N;
+      api.addLabel([at[0] + lg.length_mm + 3, at[1], at[2]], `${lg.N} N`, "scale");
+      main.push(extra, la);
+      api.place(api.group, main);
       if (ctx.onLegend) ctx.onLegend({ scale, ...lg });
     },
   });
