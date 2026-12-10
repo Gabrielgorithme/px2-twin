@@ -221,3 +221,20 @@ FE gates measured on this branch (continuation 2 above: only main's `moving.hot_
 Left: nothing in VIEW-MESH's code. Once Gabriel settles FIX-FETEX and it merges, merge main into `run2/VIEW-MESH`
 and rerun the targeted tests unchanged:
 `python -m pytest -q -s tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py`.
+
+## Continuation 3 (12-10 05:03): blocked on FIX-FETEX's open question
+
+The rework note's failure is `test_fe_tex_browser_selftest` with `moving_ok` false: the `moving` keys it quotes
+(`frame_ratio_ok`, `lite_ok`, `programs_ok` true, `console_errors` []) match main's own red, `moving.hot_spot_ok`.
+`run2/FIX-FETEX` (27966da5, not merged) measured that red: the check takes an argmax over display-mesh points on a flat
+top, so it fails for about 27 % of pin-position pairs on the current field and 29.5 % on the old one, and the final-CAD
+re-export landed on a failing pair (1.066 mm against 0.95 mm). FIX-FETEX sent the choice to keep, loosen or drop that
+sub-check to Gabriel. The spec also says VIEW-MESH is held until FIX-FETEX merges. This branch changes no file on that
+path (`git diff --stat main...HEAD`: no `fe_check.js`, no moving field, no display mesh). It adds only the mesh data
+files, `fe_mesh.js`, `mesh_edges.py`, its test, and small hooks in `viewer.js`, `overlays.js` and `va_look.js`.
+
+10. **No browser rerun, no check change.** Rerunning the FE self-test here would cost about 30 min and give the same
+    1.066 mm (the field and the check are main's, unchanged). Editing the check or its 0.95 mm is forbidden (DESIGN_LOCK
+    section 5, and the FIX-FETEX addendum). Ending `needs_human`, which points to the same decision, stops a rework
+    loop that cannot go green. Once FIX-FETEX's question is settled and merged, merge main in and rerun the targeted
+    command in "Next steps".
