@@ -6,12 +6,12 @@ The limb bends through its thickness about the mid-thickness axis. All modes are
 
 | Mode | Section | I | w 20, t 5 | w 20, t 6 |
 |---|---|---|---|---|
-| `scaled_25mm` (default) | 25×t stadium, I scaled by w/25 and (t/5)³; not a real section at w ≠ 25 | I₂₅·(w/25)·(t/5)³ | 191.21 | 330.41 |
-| `stadium` | flat w−t + two half-round ends | (w−t)t³/12 + πt⁴/64 | 186.93 | 315.62 |
+| `scaled_25mm` (legacy: frozen and history presets) | 25×t stadium, I scaled by w/25 and (t/5)³; not a real section at w ≠ 25 | I₂₅·(w/25)·(t/5)³ | 191.21 | 330.41 |
+| `stadium` (default; the build) | flat w−t + two half-round ends | (w−t)t³/12 + πt⁴/64 | 186.93 | 315.62 |
 | `ripped_one_edge` (CORE-08) | 25 mm stadium stock ripped on one edge to w: flat w−t/2 + one half-round end | (w−t/2)t³/12 + πt⁴/128 | **197.63** | 337.81 |
 | `rectangular` | both round edges ripped off | wt³/12 | 208.33 | 360.00 |
 
-All values `simulated` (closed-form geometry, no measurement).
+All values `simulated` (closed-form geometry, no measurement). The picked build (`p2_pick`, preset `str03_pick_camD_30x5`) is the 30 × 5 full-width `stadium` strip, no rip: I 291.1 mm⁴ per limb, the same as the measured 30 × 5 blank (`docs/tests/limb_bending_2026-12-09.md`). The 20 mm columns above are the worked example from CORE-08 (the old ripped plan, history).
 
 ## `ripped_one_edge` derivation
 
