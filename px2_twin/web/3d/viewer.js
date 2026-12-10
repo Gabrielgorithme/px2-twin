@@ -341,7 +341,7 @@ async function loadGeometry() {
   stage.fit(bbox, bbox.min.z - 2);
   shadowDirty();
   looks.buildEdges(S.parts);
-  S.feStress = new FEStressView({ onReady: () => { S._feReadyGen = (S._feReadyGen || 0) + 1; refreshEffort(); } });
+  S.feStress = new FEStressView({ onReady: onFeReady });
   await S.feStress.loadCatalog(id, BUILD);
   await loadPartMap(id);
   shadowDirty();
@@ -929,7 +929,27 @@ function onFeStressOverlay(on) {
   const want = !!on && !!S.feStress?.hasFields();
   if (want === S.feStressOn) return;
   S.feStressOn = want;
+  if (want && S._feReadyMissed) {
+    S._feReadyMissed = false;
+    S._feReadyGen = (S._feReadyGen || 0) + 1; // data that landed while FE colours were off
+  }
   queueMicrotask(refreshEffort);
+}
+
+// FIX-PERF: an FE field, its moving lines or the load scales landed (fe_stress.js onReady). FE loads started while FE
+// colours were on keep landing after they are switched off (on a loaded PC, seconds later); with FE colours off nothing
+// on screen reads FE data (appearance, legend, panel and the workstation contour all gate on S.feStressOn), so the
+// arrival is only noted, and turning FE colours on repaints with it. Before, each late arrival ran the frame hooks and
+// a full repaint in the middle of whatever the user was doing (6 frame hooks instead of 1 in the PERF-1 input burst).
+function onFeReady() {
+  perf.count("fe.ready");
+  if (!S.feStressOn) {
+    S._feReadyMissed = true;
+    perf.count("fe.ready.off");
+    return;
+  }
+  S._feReadyGen = (S._feReadyGen || 0) + 1;
+  refreshEffort();
 }
 
 // ---------------------------------------------------------------- TWIN-10: arrows the frame forces do not carry
