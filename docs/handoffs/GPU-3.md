@@ -143,3 +143,18 @@ Continuation 3 (12-10 12:48-):
   `fwidth(xb)`; it is now computed only when the uniform switch `uFeEdgeAA`/`uFeEdgeLine` is on (uniform control
   flow, so legal before the `u > 1` return). No per-sample JavaScript was added (setFadeHeld/EdgeAA/LegendTrue run on
   toggle only). The threshold is not edited (rule 6).
+- Browser runs after the fwidth change (`python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser_selftest`):
+  13:17 timed out at the test's 600 s `va-fe-check` wait (PC 100 % CPU); 13:32 completed: `gpu3_ok` true, no console
+  error, failing only `dmesh.sample_ratio_ok` 1.154 (745 / 645.5 ms; limit 1.15; was 1.208 before the fwidth change)
+  and `fe_live.fallback_ok` (`fallback_scale_calls` 0), the load-sensitive pair FIX-FETEX names; 13:44 and 13:56
+  timed out at the 600 s wait (13:44 shared the PC with my quick tests; 13:56 at ~13 % CPU start load).
+- Quick targeted tests 12-10 13:16: 23 passed (`-k "not browser_selftest"`, export_all deselected);
+  `test_export_all_idempotent_and_never_solves` passed in the 12:53 run.
+
+## Next steps (after continuation 3)
+- Done: main merged, bc_regions re-exported, own test updated, fwidth gated. Section 10 (GPU-3) passes every time the
+  check completes.
+- Left: a clean `test_fe_tex_browser_selftest` pass. Re-run it alone on a quiet PC. If `sample_ratio_ok` still fails
+  around 1.15, A/B the same run on a detached copy of main 676554cc (scratch worktree) in the same quiet window: if
+  main also sits at about 1.15 the check is load-bound (FE-DMESH / FIX-FETEX owners); if main is clearly lower, A/B
+  this branch with `FE_FRAG_MAIN` reverted to main's `feColour` to measure the shader's share. Do not edit the threshold.
