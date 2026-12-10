@@ -54,7 +54,9 @@ export function vertexProbe(geom, mode, U, R = window.PX2V.S.looks.renderer) {
 export function rampProbe(bands, mark, R = window.PX2V.S.looks.renderer, opts = {}) {
   const W = 1400, U = feUniforms(); U.uFeBands.value = bands; U.uFeHeldDim.value = opts.heldDim ?? 0;
   U.uFeEdgeAA.value = opts.edgeAA ?? 0; U.uFeEdgeLine.value = opts.edgeLine ?? 0;
-  const mat = new THREE.ShaderMaterial({ uniforms: { ...U, uMark: { value: new THREE.Vector2(mark, opts.held ? 1 : 0) } },
+  // GPU-3: the edge code is compiled only under FE_EDGE (as on the twin's materials while the option is on)
+  const mat = new THREE.ShaderMaterial({ defines: opts.edgeAA || opts.edgeLine ? { FE_EDGE: "" } : {},
+    uniforms: { ...U, uMark: { value: new THREE.Vector2(mark, opts.held ? 1 : 0) } },
     vertexShader: `varying float vFeU;\nvarying vec2 vFeMark;\nuniform vec2 uMark;\nvoid main() {\n  vFeU = mix(-0.1, 1.3, uv.x);\n  vFeMark = uMark;\n  gl_Position = vec4(position.xy, 0.0, 1.0);\n}`,
     fragmentShader: `${FE_FRAG_PARS}\nvec3 oetf(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }\nvoid main() {\n  vec4 diffuseColor = vec4(1.0);${FE_FRAG_MAIN}\n  gl_FragColor = vec4(oetf(diffuseColor.rgb), 1.0);\n}` });
   const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); q.frustumCulled = false;

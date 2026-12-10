@@ -76,6 +76,9 @@ ${FE_MV_VERT_MAIN}
 // edge (box filter on fwidth(x * bands)): a pixel whose centre is more than half a pixel from an edge is unchanged.
 // uFeEdgeLine (0 = off, the default) darkens the band edges by up to that fraction. uFeHeldDim fades flag-2 (held)
 // vertices toward grey (FE_HELD_DIM when "Fade support artefacts" is on). uFeTrue: legend-true colours (FE_TRUE_CHUNK).
+// The edge code is compiled only under #define FE_EDGE (set on the materials while "Smooth band edges" is on, never on a
+// check page): with the option off the colour code is main's text, so the off picture and its per-frame cost are
+// unchanged (one compile on the switch, none per sample). uFeEdgeLine therefore acts only with FE_EDGE defined.
 export const FE_FRAG_PARS = `
 uniform sampler2D uFeLut;
 uniform float uFeBands;
@@ -89,10 +92,16 @@ varying float vFeU;
 varying vec2 vFeMark;
 vec3 feLut(float x) { return texture2D(uFeLut, vec2((x * 1000.0 + 0.5) / 1001.0, 0.5)).rgb; }
 vec3 feColour(float u) {
+#ifdef FE_EDGE
   float xb = max(u, 0.0) * uFeBands;
-  float w = (uFeEdgeAA > 0.5 || uFeEdgeLine > 0.0) ? fwidth(xb) : 0.0; // uniform branch: no derivative work with the options off
+  float w = fwidth(xb); // before any return: derivatives in uniform control flow
+#endif
   if (u > 1.0) return uFeOver;
   float x = max(u, 0.0);
+#ifndef FE_EDGE
+  if (uFeBands > 0.5) x = min(uFeBands - 1.0, floor(x * uFeBands)) / max(uFeBands - 1.0, 1.0);
+  return texture2D(uFeLut, vec2((x * 1000.0 + 0.5) / 1001.0, 0.5)).rgb;
+#else
   if (uFeBands > 0.5) {
     float k = min(uFeBands - 1.0, floor(xb));
     float den = max(uFeBands - 1.0, 1.0);
@@ -109,6 +118,7 @@ vec3 feColour(float u) {
     return c;
   }
   return feLut(x);
+#endif
 }`;
 export const FE_FRAG_MAIN = `
   vec3 feCol = feColour(vFeU);
@@ -118,7 +128,18 @@ export const FE_FRAG_MAIN = `
 // GPU-3 legend-true: just before the output the lit colour is replaced by the FE colour (plus the selection glow), and
 // the material is drawn with toneMapped = false (FEStressView.setLegendTrue), so the screen pixel is the legend swatch.
 export const FE_TRUE_CHUNK = `
-  if (uFeTrue > 0.5) outgoingLight = diffuseColor.rgb + totalEmissiveRadiance;`;
+#ifdef FE_TRUE
+  if (uFeTrue > 0.5) outgoingLight = diffuseColor.rgb + totalEmissiveRadiance;
+#endif`;
+// GPU-3: set or clear one compile-time switch on a material (keeps three's own defines, e.g. STANDARD); true if changed.
+export function setFeDefine(m, name, on) {
+  const has = !!(m.defines && name in m.defines);
+  if (has === !!on) return false;
+  if (on) m.defines = { ...(m.defines || {}), [name]: "" };
+  else { const d = { ...m.defines }; delete d[name]; m.defines = d; }
+  m.needsUpdate = true;
+  return true;
+}
 export const FE_HELD_DIM = 0.7; // the fade of held (support) vertices when the toggle is on
 // The check flag: a *check=1 page (the exact-pixel self-checks) draws band edges hard (uFeEdgeAA 0).
 export const feCheckPage = () => typeof location !== "undefined" && [...new URLSearchParams(location.search).keys()].some((k) => /check$/.test(k));
@@ -151,7 +172,7 @@ export function patchFe(m, mode) {
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FE_FRAG_PARS).replace('#include <color_fragment>', '#include <color_fragment>\n' + FE_FRAG_MAIN)
       .replace('#include <opaque_fragment>', FE_TRUE_CHUNK + '\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = () => `px2-fe-${mode}`;
+  m.customProgramCacheKey = () => `px2-fe-${mode}${m.defines && "FE_EDGE" in m.defines ? "-e" : ""}${m.defines && "FE_TRUE" in m.defines ? "-t" : ""}`;
   return m;
 }
 
@@ -433,7 +454,7 @@ export class FEStressView {
   setEdgeAA(on) {
     this.edgeAA = !!on;
     const v = this.edgeAA && !feCheckPage() ? 1 : 0;
-    for (const m of this.mats.values()) m.userData.fe.uFeEdgeAA.value = v;
+    for (const m of this.mats.values()) { m.userData.fe.uFeEdgeAA.value = v; setFeDefine(m, "FE_EDGE", v === 1); }
   }
 
   setFadeHeld(on) {
@@ -447,6 +468,7 @@ export class FEStressView {
     this.legendTrue = !!on;
     for (const m of this.mats.values()) {
       m.userData.fe.uFeTrue.value = this.legendTrue ? 1 : 0;
+      setFeDefine(m, "FE_TRUE", this.legendTrue);
       if (m.toneMapped === this.legendTrue) { m.toneMapped = !this.legendTrue; m.needsUpdate = true; }
     }
   }
@@ -912,6 +934,8 @@ export class FEStressView {
           : new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide, flatShading: !!flat });
         base.userData = { look, feStress: true, flatShading: !!flat };
         base.toneMapped = !this.legendTrue;
+        if (this.legendTrue) setFeDefine(base, "FE_TRUE", true);
+        if (this.edgeAA && !feCheckPage()) setFeDefine(base, "FE_EDGE", true);
         m = patchFe(base, mode);
         this.mats.set(key, m);
       }
