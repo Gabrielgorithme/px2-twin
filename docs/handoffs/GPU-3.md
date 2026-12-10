@@ -158,3 +158,14 @@ Continuation 3 (12-10 12:48-):
   around 1.15, A/B the same run on a detached copy of main 676554cc (scratch worktree) in the same quiet window: if
   main also sits at about 1.15 the check is load-bound (FE-DMESH / FIX-FETEX owners); if main is clearly lower, A/B
   this branch with `FE_FRAG_MAIN` reverted to main's `feColour` to measure the shader's share. Do not edit the threshold.
+
+Continuation 4 (12-10 16:00-16:40):
+- **Clean browser pass.** `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser_selftest` run alone, 12-10
+  16:01-16:11 (CPU ~31 % at start): **passed**, every assertion true, including `dmesh.sample_ratio_ok` (<= 1.15) and
+  `fe_live.fallback_ok` (measured). That run was without `-s`, so the ratio value itself was not printed. So the A/B
+  against main was not needed: the earlier 1.154-1.208 readings were PC load, as FIX-FETEX said.
+- A second run with `-s` (16:22-16:34) timed out at the test's 600 s `va-fe-check` wait, with the CPU at 94 % from other
+  sessions. That is the known load timeout, not an assertion failure. Threshold and wait were not edited.
+- Quick targeted tests 12-10 16:36: 23 passed, 2 deselected (`-k "not browser_selftest and not export_all"`).
+- Main moved since 676554cc only in `run2/` (LIMB-CLEAN queue/spec), so no merge was needed.
+- Nothing left for GPU-3.
