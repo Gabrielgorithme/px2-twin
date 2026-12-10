@@ -393,3 +393,7 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
     `fe_on_vs_off` 1.15 ratio that missed in continuation 6 at 1.1504 and passed at 1.053 on a rerun. Editing the
     limit is forbidden. With the toggle off VIEW-MESH adds no draw, no fetch and no state read by `fe_check.js`. One
     solo rerun of the self-test was made (below).
+- FE self-test rerun alone (22:08-22:19, PC at 85 % CPU falling to 28 %, measured): **passed, exit 0**
+  (`scratch/fetex_c9b.log`). `sample_step_ratio` **1.122** (≤ 1.15, steps 647.7 / 726.9 ms), `dmesh_ok` true,
+  `pass` true, `console_errors` []. Over this session all **24 of 24** targeted tests have passed: 23 in the full
+  targeted run, plus the self-test alone.
