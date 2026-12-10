@@ -286,3 +286,14 @@ default) the FE self-test passes on this branch; the earlier failures were the l
 12. **No code or check change; rerun only.** The diagnosis in continuation 4 (fixed in-page waits outrun by a slow
     server) predicted that a rerun under lighter server load passes, and it did. Alternative: lengthen the waits
     (a check change, forbidden).
+
+Then the exact targeted command, unchanged (14:21-14:50, same load, measured):
+`python -m pytest -q tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py` gives
+**22 passed, 1 failed**: `test_perf.py` 4 of 4 (perf budgets, toggle off), `test_fe_tex.py` 14 of 15, the browser
+self-test hitting its 600 s wait for `#va-fe-check` (`TimeoutError`, test_fe_tex.py:282). Log: `scratch/targeted3.log`.
+So on this PC under three other agents' load the FE self-test passes or misses its harness wait from one run to the
+next (solo run 13:53 passed with the check ending at 713 s of page time; the in-suite run missed it). With the
+toggle off this branch requests no mesh data and `fe_check.js` reads no mesh state, so the margin is the load's, not
+VIEW-MESH's. A split run (FE browser test deselected) also showed that `test_perf_harness_desktop_and_phone` depends
+on the FE test having warmed the 250 gr timeline first: alone on a cold server it timed out at its 180 s ready wait
+(`scratch/targeted2.log`). Recorded as an idea, not acted on.
