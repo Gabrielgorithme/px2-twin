@@ -1,0 +1,92 @@
+# GPU-2: multi-load FE fields shown live and judged on their true peak
+
+## Plain summary (for Gabriel)
+- A part pushed by several forces whose ratio changes (a cam: string and cable) now gets its live "how close to
+  yield" number from the exact peak of the combined stress, at every timeline sample, instead of "reference peak x
+  the largest load ratio" (which is only right when the ratio has not moved). The past-yield warning uses that number.
+- The 3D view draws such a part live: the graphics card mixes the stored stress of each load with the server's
+  weights every frame. Changing the ratio changes the picture, not just its brightness.
+- No real multi-load field exists yet (FE-CAM's successor will make the first one). Everything here was checked on
+  generated test fields and on a real cached solve (MidPlateV2) split into two half loads.
+
+## What a multi-load field must contain to work (for FE-CAM's successor)
+Export with `tools.fe.twin.map_to_twin(..., scaling={"mode": "superposition", "valid_u_max": 1.0, "basis": [...]})`:
+- one basis entry per load: `{"channel": <twin load key, e.g. "Tp_N">, "ref_load_N": <load that basis was solved at>,
+  "fe_key": <that basis's solve>, "signed": true only if the load really reverses in the twin and the solve covers it,
+  "ref_weight": <weight of that basis in the reference field, default 1>}`;
+- the main `result` passed to `map_to_twin` is the reference field: `sum ref_weight_k * basis_k`. The export refuses
+  (self-check) when it is not, within 0.5 %;
+- the exporter then writes `<case>_basis_<k>.stress.f16` (+ `.dmesh.stress.f16` with a display mesh), 6 float16 per
+  vertex in `tensor_order` `["xx","yy","zz","xy","yz","zx"]`, MPa, mirror shear signs applied, and
+  `scaling.selfcheck` (`max_rel_err`, `pass`);
+- at most 8 basis loads (`FE_KMAX`); held-face vertices to leave out of the peak may be listed as `held_vertices` /
+  `dmesh_held_vertices` (index lists), `not_converged` is already honoured.
+
+## What changed
+- `px2_twin/twin/fe_fields.py`: `gram`, `peak_u` copied from `docs/fe/twin_gpu/fe_backend_reference.py`;
+  `superposition_weights` (signed / unsigned, reversed loads listed), `superposition_entry`,
+  `superposition_gram` (basis tensors loaded once, LRU 8, keyed by path/size/mtime + allowable + mask; display-mesh
+  tensors when the field has a display mesh, else twin tensors), `_superposition_samples` (one `peak_u` call per field
+  for all samples, result cached in the existing 16-entry LRU). `evaluate_field_scale` and `compute_fe_scales` use
+  them; the `u_ref * max(weights)` shortcut is gone. Catalogue: `urls.basis`, `superposition_inv_allow`,
+  `tensor_order`. Peak entry = the sample with the highest exact live peak.
+- `tools/fe/twin.py` (metadata and tensors only): `tensor_order` / `tensor_units` on every field, `_mirror_tensor`
+  applied to the twin-vertex tensors too (before: only the display-mesh ones, y only), basis nodes shifted by
+  `translate_B` like the main solve, `superposition_selfcheck` run at export.
+- `px2_twin/web/3d/fe_stress.js`: `basisTextureFromBits` (raw half-float bits copied, no conversion), `bindBasis`,
+  `_basisRec` / `_attachBasis` (fetch basis files once per URL set and level, lite by Range prefix, keep the tensors
+  of 256 evenly spaced vertices), `paint()` mode 2 with the server's `weights` and `u_peak_live`; GPU-1's
+  superposition guard in `scaleFor()` removed. "Baked (1.0x)" stays mode 1 with `.u.f16`.
+- `px2_twin/web/3d/ws_v/a/fe_check.js`: section 10 `superpositionChecks` (below); the 6c guard now expects the
+  "basis tensors not loaded" text.
+- Tests: `tests/test_fe_superposition.py` (new, 8 tests), `tests/test_fe_live.py::test_multi_load_compact_answer_same_numbers`.
+- `docs/fe/CALCULIX.md`: "Multi-load fields" section (signed flag, tensor order, self-check, live peak, compact answer).
+
+## Checks (numbers)
+Backend (`tests/test_fe_superposition.py`, generated fields = synthetic test data unless said):
+- `peak_u` vs brute-force numpy peak, two bases x 2,000 vertices, 50 random weight pairs in [-0.3, 1.6]:
+  max abs error 9.7e-8 (limit 1e-5). End to end through `evaluate_field_scale` (rounded to 4 decimals): within 6e-5.
+- Ratio change moves the peak: weights (1, 0.1) peak at vertex 11, (0.1, 1) at vertex 1500.
+- Signed basis keeps a negative weight (-0.5) and the peak follows it; a negative load on an unsigned basis:
+  `ratio_drift`, "load direction reversed: field not valid for this sample".
+- v1.1 field without tensor files: answers `not_scalable`, "multi-load field without basis tensors: shown at its baked load".
+- One `peak_u` call (41 rows) for 41 samples; second request of the same setting: zero calls. Compact block expands
+  to identical JSON. Real timeline (`test_fe_live`, p2_pick 250 gr): compact `/api/fe_fields/scale` expands to the
+  default answer; `weights` and `u_peak_live` are columns.
+- Real cached solve 0be9d9e03202f3f8 (MidPlateV2, simulated) exported as two half bases: self-check max error
+  0.092 % on 44,650 display-mesh nodes, 0.051 % on 3,018 twin vertices (limit 0.5 %); live peak at the reference
+  weights 0.5558 vs highest kept exported u 0.5557.
+- Wrong component grouping and a mirror on one basis only: both refused by the self-check.
+- Timing (shared PC under load, measured): K = 2, 39,768 vertices, 241 samples: gram 26 ms once, peak_u 156 ms;
+  K = 3: 51 ms, 449 ms (the reference's 81 ms was on an idle PC).
+
+Viewer (`?fecheck=1`, headless Edge SwiftShader): BROWSER_NUMBERS
+
+## Decisions
+1. **Field without basis tensors (v1.1) answers `not_scalable`, shown baked, instead of the old u_ref x max weight.**
+   Alternatives: keep the shortcut for those files (the spec's "answers as before"); refuse the field. Why: the
+   acceptance removes the shortcut, no such field exists on disk (`git grep superposition data/fe_fields` is empty),
+   and the answer keeps every old key (`scale`, `weights`, `u_peak_live`, `status`, `reason`), so old readers still load it.
+2. **Reversed load on an unsigned basis: `u_peak_live: null`, past-yield not judged.** Alternatives: report the peak
+   with magnitudes. Why: the field is not valid for that sample; a number would look trustworthy. Past-yield wins over
+   ratio_drift only when a peak exists (same order as linear fields otherwise).
+3. **`no_load` sends the reference weights** (each `ref_weight`, default 1) instead of `[1, 0, ...]`, so a mode-2 draw at
+   that sample shows the reference field (equal to `.u.f16`), consistent with `u_peak_live = u_ref`.
+4. **Reference combination = `sum ref_weight_k * basis_k`, `ref_weight` default 1** (new optional key). The spec names
+   "the reference combination" without defining it; this is the natural meaning when each basis is solved at its
+   `ref_load_N` and the reference solve carries all loads.
+5. **Self-check tolerance relative to `max(vm, 1 % of the field's largest vm)`; twin vertices checked against vM of the
+   main solve's tensors interpolated the same way.** Alternatives: plain relative error against `.vm.f16` at every
+   vertex. Why: float16 tensors carry ~5e-4 relative error per component, which a near-zero vm cannot resolve; and on
+   twin vertices `.vm.f16` is interpolated nodal vM, not vM of interpolated tensors, so a plain comparison fails
+   correct exports. On display-mesh nodes the check is against `.dmesh.vm.f16` itself (node values, exact).
+6. **Mirror signs fixed on the twin-vertex tensors (and z mirrors), basis nodes shifted by `translate_B`.** Before, only
+   the display-mesh tensors were flipped, for y only, and translated parts interpolated basis stress off the part.
+   A mirror on all bases keeps vM, so the self-check cannot see it; the sign matters once a signed basis reverses.
+7. **Outline contrast of a mode-2 part from the baked histogram stretched to the server's `u_peak_live`** instead of
+   the spec's `lumFromProbes` (vM of the 256 probe tensors in page code). Why: the page must compute no stress
+   (GPU-1's static check forbids it); the outline is cosmetic. The 256 probe tensors are still kept (tests).
+8. **While a multi-load field's basis loads, the part shows the baked field at 1.0x with "basis tensors not loaded,
+   shown at its baked load"** rather than the server's live status next to a baked picture.
+9. **`scale` of a multi-load answer is the largest |weight|** (documented "not a peak factor"); the page never uses it
+   for a multi-load field (mode 2 uses `weights`, mode 1 draws it at 1.0x).
