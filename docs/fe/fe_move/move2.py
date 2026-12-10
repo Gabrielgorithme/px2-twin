@@ -48,10 +48,12 @@ GROOVE_BALL = dict(at=[2.341525784131383, 6.249681426126188, 10.765903340107807]
 FRAMES = [38, 83, 107]                  # FE-MOVE step-6 samples (p2_pick, 250 gr, EA 300, n 241)
 # Option (b) (coordinator 12-10 01:45): frame 83's far-field fail sat on the front lower screw hole's wall where it meets
 # the plate face y 3.5 (singular: the hole carries the y hold and the tie). MID-BR's h 0.4 front-hole balls (r 2.0 at
-# y 5.5) stop 2.53 mm short of that corner; FRONT_BALLS (r 3.0, h H_FRONT) cover both face corners of both front holes,
-# in the station mesh and the truth mesh alike.
+# y 5.5) stop 2.53 mm short of that hole-edge ring. FRONT_BALLS: one r 2.0 ball on each hole axis at each mid-plate face
+# (y 3.5, 7.5), covering the edge ring (r 1.55) with 0.45 mm to spare, at h H_FRONT, in the station mesh and the truth
+# mesh alike. (r 3.0 balls through the whole thickness took pass A to 250,809 nodes: too big for the local station
+# factorisation, which took 4.9 GB at 183,002.)
 H_FRONT = 0.25
-FRONT_BALLS = [dict(at=[cx, 5.5, cz], r=3.0) for (cx, cz), _ in MB.FRONT_HOLES]
+FRONT_BALLS = [dict(at=[cx, y, cz], r=2.0) for (cx, cz), _ in MB.FRONT_HOLES for y in (3.5, 7.5)]
 
 
 def station_case(h_spot: float = H_SPOT, h_front: float | None = H_FRONT) -> dict:

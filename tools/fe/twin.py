@@ -1111,6 +1111,10 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     dv_min = float(dv[valid_v].min())
     peak_projected = False
     lifted_from = None
+    # check 2 compares the mapping itself: the interpolated values before the peak projection below (a projected vertex
+    # is raised to the FE peak on purpose; in "fe_node" mode it is an FE node, so check 2 would compare the lift with
+    # that node's own value; FE-MOVE2: +34.7 % at the groove edge). The lift is recorded in the check instead.
+    vmv_mapped = vmv.copy()
     if peak_to_nearest_vertex:
         # opt-in (manifest "peak_to_nearest_vertex", FE-CAM): a converged R0.2 fillet peak between coarse twin vertices.
         # The nearest unmasked twin vertex is not an FE node and reads > 5 % low -> carry the FE peak onto that one vertex
@@ -1176,9 +1180,9 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     fe_valid_nodes = used[~nc_fe_mask] if (~nc_fe_mask).any() else used
     d_nn, i_nn = cKDTree(nodes[fe_valid_nodes]).query(X_q)
     near = d_nn < 1e-3        # coinciding: twin vertex and FE node within 1 micron
-    hi = vmv > 0.2 * fe_peak_vm
+    hi = vmv_mapped > 0.2 * fe_peak_vm
     pick = near & hi & valid_v
-    rel = np.abs(vmv[pick] - vm[fe_valid_nodes][i_nn[pick]]) / vm[fe_valid_nodes][i_nn[pick]] if pick.any() else np.array([np.nan])
+    rel = np.abs(vmv_mapped[pick] - vm[fe_valid_nodes][i_nn[pick]]) / vm[fe_valid_nodes][i_nn[pick]] if pick.any() else np.array([np.nan])
     d = Path(out_dir) if out_dir else FIELDS / _safe(part)
     d.mkdir(parents=True, exist_ok=True)
     name = re.sub(r"[^\w\-]+", "_", load_case).strip("_")

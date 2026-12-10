@@ -5,8 +5,9 @@ the field's fe_key, so FE-MOVE's cache moving_midplate_v1 (ungrooved MidPlate al
 Two studies, both MID-BR's pick case with the front screw rings held in y (docs/fe/crosscheck/mid_br.py pick_case):
   default  d1c49d1a973acd20: 12-04 MidPlateV2 minus MID-BR's drawn groove prism -> cache moving_midplate_v2
   --final  the same case on the px2_2026-12-07_final plates (the CAD's own groove) -> cache moving_midplate_v3
-  --move2  FE-MOVE2: --final plus h 0.5 balls at the front slot's rear end and the rear hole (move2.station_case)
-           -> cache moving_midplate_v4
+  --move2  FE-MOVE2: --final plus h 0.5 balls at the front slot's rear end and the rear hole and h 0.25 balls at the
+           two front screw holes (move2.station_case, checkpoint slot stations_fh) -> cache moving_midplate_v5
+           (v4: the first FE-MOVE2 study 051d2348, without the front-hole balls)
 MidPlateV2 (7075-T6) is tied to OutPlateV2 (6061-T6) at the two front screws by mean ring displacement in x and z (a
 penalty on the mean-displacement constraint, 1e3 x the largest stiffness diagonal: 1e6 ill-conditioned the factor),
 both rings held in y, rear holes of both plates held. One PARDISO factorization; the three paths of FE-MOVE
@@ -60,7 +61,7 @@ def load_mesh(final_cad: bool = False, move2: bool = False):
     if move2:
         import move2 as M2
         case = M2.station_case()
-        r = fe.load(json.loads(M2.CKPT.read_text(encoding="utf-8"))["slots"]["stations"]["key"])   # solved by move2.py
+        r = fe.load(json.loads(M2.CKPT.read_text(encoding="utf-8"))["slots"]["stations_fh"]["key"])   # solved by move2.py
         assert r["name"] == case["name"]
     else:
         case = MB.pick_case(front_y_held=True, final_cad=True) if final_cad else MB.pick_case(front_y_held=True, drawn=True)
@@ -135,7 +136,7 @@ def run(force: bool = False, final_cad: bool = False, move2: bool = False) -> di
     paths = S._path_defs(L_patch)
     case, r, fd, nodes, t0, t1, m_tools, surf_nodes, n_lite = load_mesh(final_cad, move2)
     fe_key = r["key"]
-    cache_name = "moving_midplate_v4" if move2 else "moving_midplate_v3" if final_cad else CACHE_NAME
+    cache_name = "moving_midplate_v5" if move2 else "moving_midplate_v3" if final_cad else CACHE_NAME
     print(f"{fe_key} ({case['name']}): {len(nodes)} nodes, body0 {len(t0)} tets, body1 {len(t1)} tets, surface {len(surf_nodes)} "
           f"(lite {n_lite}); rss {_rss_gb():.2f} GB", flush=True)
     # wall faces on the mid plate (body 0) only
