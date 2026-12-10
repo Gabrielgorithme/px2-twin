@@ -298,6 +298,9 @@ def mirror_case(case: dict, right_part: str) -> dict:
 
 # session 4: Winder is away (coordinator 12-09 07:00); PX2_FE_WHERE=local runs on the MSI (a local solve has its own cache key)
 WHERE = __import__("os").environ.get("PX2_FE_WHERE", "winder")
+# FE-RISER2 session 5: the client wait includes the Winder queue (pass 1 came back 11 s after a 3720 s wait);
+# PX2_FE_TIMEOUT raises it without changing the cache key (the timeout is not part of the case)
+TIMEOUT_S = float(__import__("os").environ.get("PX2_FE_TIMEOUT", "3600"))
 
 
 def solve_retry(slot: str, case: dict, tries: int = 5):
@@ -305,7 +308,7 @@ def solve_retry(slot: str, case: dict, tries: int = 5):
     import time
     for k in range(tries):
         try:
-            return fe.checkpoint_solve(CKPT, slot, case, post_fn=post_spots, where=WHERE)
+            return fe.checkpoint_solve(CKPT, slot, case, post_fn=post_spots, where=WHERE, timeout_s=TIMEOUT_S)
         except fe.FEError as e:
             if "unreachable" not in str(e) or k == tries - 1:
                 raise
@@ -517,8 +520,16 @@ def riser_right_case(lc: dict) -> dict:
     c["loads"] = [dict(ld, on=_msel(ld["on"]), force=_mv(ld["force"])) for ld in base["loads"]]
     c["refine"] = [dict(r, at=_mp(r["at"])) for r in base["refine"]]
     c["peak_in"] = [_msel(sel) for sel in base["peak_in"]]
-    c["not_converged"] = [dict(n, at_B=_mp(n["at_B"])) for n in base["not_converged"]]
-    c["solver"] = "ITERATIVE CHOLESKY"  # session 4: fits the MSI (PARDISO needed ~13 GB)
+    # FE-RISER2 session 3: the shot solve (3beeac592c37e423) peaked in a gap of the 30-deg flange-ring chain, as the
+    # left dry fire did: the shot (and dry fire) mask the ring densely like riser_dry_case; latched keeps its solved key
+    nc = base["not_converged"] if lc["name"] == "latched_E40" else riser_flange_ring_dense()
+    c["not_converged"] = [dict(n, at_B=_mp(n["at_B"])) for n in nc]
+    if lc["name"] == "dry_fire_EA300_E40":  # the slot ends of riser_dry_case, mirrored (the dry fire's governing spot)
+        c["refine"] = list(c["refine"]) + [{"at": _mp(p_), "r": 2.5, "h": 0.3} for p_ in RISER_SLOT_SPOTS]
+        c["peak_in"] = list(c["peak_in"]) + [{"ball": [*_mp(p_), 3.0]} for p_ in RISER_SLOT_SPOTS]
+        c["h_peak"] = 0.15
+    if WHERE == "local":  # session 4: fits the MSI (PARDISO needed ~13 GB); FE-RISER2: PARDISO on Winder
+        c["solver"] = "ITERATIVE CHOLESKY"
     return c
 
 
@@ -552,7 +563,8 @@ def riser_dry_case(lc: dict) -> dict:
     c["h_peak"] = 0.15
     # session 4: on the MSI (<= 3 GB per script) PARDISO needs ~12 GB for this model; ccx's iterative Cholesky solver
     # keeps only the matrix and its incomplete factor
-    c["solver"] = "ITERATIVE CHOLESKY"
+    if WHERE == "local":  # FE-RISER2: on Winder the default PARDISO (direct, the solver of every other riser solve)
+        c["solver"] = "ITERATIVE CHOLESKY"
     return c
 
 
