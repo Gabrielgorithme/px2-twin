@@ -132,6 +132,23 @@ export function basisTexture(bases, n) {
   return { tex: t, W, K, bits: d };
 }
 
+// GPU-2: the same texture from the files' raw half-float bits (copied, never converted): raws[k] is the Uint16Array
+// of _basis_<k>(.dmesh).stress.f16, 6 values per vertex in the order xx yy zz xy yz zx (tensor_order), MPa.
+export function basisTextureFromBits(raws, n) {
+  const K = raws.length, W = 2048, H = Math.max(1, Math.ceil((n * 2 * K) / W)), d = new Uint16Array(W * H * 4);
+  for (let v = 0; v < n; v++) for (let k = 0; k < K; k++) { const o = 4 * (v * 2 * K + 2 * k), r = raws[k], a = 6 * v;
+    d[o] = r[a]; d[o + 1] = r[a + 1]; d[o + 2] = r[a + 2]; d[o + 4] = r[a + 3]; d[o + 5] = r[a + 4]; d[o + 6] = r[a + 5]; }
+  const t = new THREE.DataTexture(d, W, H, THREE.RGBAFormat, THREE.HalfFloatType);
+  t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true;
+  return { tex: t, W, K, bits: d };
+}
+
+// GPU-2: mode-2 uniforms from a basis record; the 1 / allowable is the server's (summary.superposition_inv_allow).
+export function bindBasis(U, b) {
+  const src = { uFeBasis: b.tex, uFeK: b.K, uFeTexW: b.W, uFeInvAllow: b.invAllow };
+  for (const k of Object.keys(src)) U[k].value = src[k];
+}
+
 let _lum = null;
 let _lumNc = 0;
 function ensureLum() {
@@ -638,6 +655,7 @@ export class FEStressView {
             notConverged: ncList,
           });
           this._dmeshData.set(ck, rec);
+          this._attachBasis(summary, rec, dm.urls.basis, nVerts, lvl);
           // GPU-MOVE: the baked field shows at once; the moving lines (lite 10.6 MB, full 42.3 MB) attach when they
           // arrive, and the next paint draws the loaded samples in mode 3.
           this._movingRec(summary, lvl, nVerts).then((mv) => {
@@ -670,6 +688,7 @@ export class FEStressView {
         const flags = new Uint8Array(u.length);
         const rec = this._buildRecord(meta, u, flags, null, { isDmesh: false });
         this.data.set(summary.id, rec);
+        this._attachBasis(summary, rec, summary.urls?.basis, u.length, "twin");
         if (priority || this._state[summary.part]?.summary?.id === summary.id) this.onReady();
         return rec;
       })
@@ -716,17 +735,46 @@ export class FEStressView {
     return p;
   }
 
+  // GPU-2: a multi-load field's basis tensors at this level (lite: the prefix of each file, by Range), packed once
+  // into one texture from the raw half-float bits; keeps the tensors of up to 256 evenly spaced vertices (probes).
+  _basisRec(summary, urls, nVerts, lvl) {
+    const invAllow = summary?.superposition_inv_allow;
+    if (summary?.scaling?.mode !== "superposition" || !Array.isArray(urls) || !urls.length || typeof invAllow !== "number") return Promise.resolve(null);
+    const K = urls.length;
+    if (K > FE_KMAX || K !== (summary.scaling.basis || []).length) return Promise.resolve(null);
+    const key = `${urls.join("|")}|${lvl}|${nVerts}`;
+    this.basisCache ||= new Map();
+    if (this.basisCache.has(key)) return this.basisCache.get(key);
+    const len = 12 * nVerts;
+    const opts = lvl === "lite" ? { headers: { Range: `bytes=0-${len - 1}` } } : undefined;
+    const p = Promise.all(urls.map((u) => fetch(u, opts).then((r) => (r.ok ? r.arrayBuffer() : null))))
+      .then((bufs) => {
+        if (bufs.some((b) => !b || b.byteLength < len)) return null;
+        const raws = bufs.map((b) => new Uint16Array(b, 0, 6 * nVerts));
+        const bt = basisTextureFromBits(raws, nVerts);
+        const nP = Math.min(256, nVerts), idx = new Uint32Array(nP), probe = new Float32Array(nP * K * 6);
+        for (let i = 0; i < nP; i++) {
+          const v = Math.floor((i * nVerts) / nP); idx[i] = v;
+          for (let k = 0; k < K; k++) for (let c = 0; c < 6; c++) probe[(i * K + k) * 6 + c] = THREE.DataUtils.fromHalfFloat(raws[k][6 * v + c]);
+        }
+        return { ...bt, invAllow, n: nVerts, level: lvl, probe: { idx, s: probe }, bytes: bufs.reduce((a, b) => a + b.byteLength, 0), uploaded: false };
+      })
+      .catch(() => null);
+    this.basisCache.set(key, p);
+    p.then((rec) => { if (!rec) this.basisCache.delete(key); });
+    return p;
+  }
+
+  _attachBasis(summary, rec, urls, nVerts, lvl) {
+    if (summary?.scaling?.mode !== "superposition") return;
+    this._basisRec(summary, urls, nVerts, lvl).then((b) => {
+      if (!b) return;
+      rec.basis = b;
+      if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+    });
+  }
+
   scaleFor(summary, sampleIdx) {
-    if (summary?.scaling?.mode === "superposition") {
-      return {
-        scale: 1.0,
-        live_load_N: null,
-        ref_load_N: summary?.scaling?.ref_load_N ?? null,
-        u_peak_live: summary?.governing_peak?.twin_u ?? null,
-        status: "not_scalable",
-        reason: "multi-load field: shown at its baked load (live view not built yet)",
-      };
-    }
     if (this.scaleMode === "baked") {
       const ref = summary?.scaling?.ref_load_N ?? null;
       return {
@@ -824,7 +872,12 @@ export class FEStressView {
       // GPU-MOVE: the sample's pins (server) -> mode 3 on the moving lines; no pins (no_load) -> the baked field, mode 1.
       const mv = fd.moving && sum.scaling?.mode === "moving" && this.scaleMode === "live" ? fd.moving : null;
       const pins = mv && Array.isArray(sc.pins) && sc.pins.length > 0 && sc.pins.length <= FE_MV_PINS ? sc.pins : null;
-      const mode = pins ? 3 : 1;
+      // GPU-2: a multi-load field in live mode draws the weighted basis tensors (mode 2) with the server's weights;
+      // until its basis is loaded (or for a field without tensors) it shows its baked load in mode 1 at 1.0x.
+      const sup = sum.scaling?.mode === "superposition";
+      const bs = sup && this.scaleMode === "live" && fd.basis && fd.basis.n === fd.u.length && Array.isArray(sc.weights)
+        && sc.weights.length === fd.basis.K ? fd.basis : null;
+      const mode = pins ? 3 : bs ? 2 : 1;
       const flat = fd.isDmesh ? 1 : 0;
       const key = `${p.node}|${look}|${mode}|${flat}`;
       let m = this.mats.get(key);
@@ -850,10 +903,22 @@ export class FEStressView {
         if (R?.initTexture) { R.initTexture(mv.tex.coarse.tex); R.initTexture(mv.tex.fine.tex); mv.uploaded = true; }
       }
       if (p.mesh.material !== m) p.mesh.material = m;
+      if (bs && !bs.uploaded) {
+        // the basis texture goes to the card when the field is first shown, not on a sample step
+        const R = typeof window !== "undefined" ? window.PX2V?.S?.looks?.renderer : null;
+        if (R?.initTexture) { R.initTexture(bs.tex); bs.uploaded = true; }
+      }
       const U = m.userData.fe;
       U.uFeBands.value = bands;
-      U.uFeScale.value = scale;
-      if (pins) {
+      U.uFeScale.value = sup ? 1.0 : scale;
+      if (bs) {
+        bindBasis(U, bs);
+        U.uFeW.value.fill(0);
+        U.uFeW.value.set(sc.weights);
+        // outline contrast: the baked histogram stretched to the server's live peak (no stress computed here)
+        const k = typeof sc.u_peak_live === "number" && fd.hist.uMax > 0 ? sc.u_peak_live / fd.hist.uMax : 1.0;
+        m.userData.outlineLum = lumFromHist(fd.hist, k, bands);
+      } else if (pins) {
         bindMoving(U, mv);
         setPins(U, pins);
         m.userData.outlineLum = lumFromU(mvU(mv.meta, mv.lines, pins, mv.invAllow), mv.lines.map((L) => L.v), fd.flags, bands);
@@ -871,15 +936,20 @@ export class FEStressView {
       }
 
       const uBaked = fd.meta.governing_peak?.twin_u ?? null;
-      const uLive = pins ? (typeof sc.u_peak_live === "number" ? sc.u_peak_live : null)
+      const uLive = pins || bs ? (typeof sc.u_peak_live === "number" ? sc.u_peak_live : null)
+        : sup ? uBaked
         : typeof uBaked === "number" ? Number((uBaked * scale).toFixed(4)) : null;
+      const scInfo = sup && !bs && this.scaleMode === "live" && sc.status !== "no_load" && sc.status !== "not_scalable"
+        ? { ...sc, scale: 1.0, u_peak_live: uBaked, status: "not_scalable", reason: "multi-load field: basis tensors not loaded, shown at its baked load" }
+        : sc;
       this._state[p.node] = {
         kind: "fe",
         id: sum.id,
         summary: sum,
         meta: fd.meta,
-        scaleInfo: sc,
-        scale,
+        scaleInfo: scInfo,
+        scale: sup ? 1.0 : scale,
+        weights: bs ? sc.weights.slice() : null,
         uBaked,
         uLive,
         usingDmesh: !!fd.isDmesh,
