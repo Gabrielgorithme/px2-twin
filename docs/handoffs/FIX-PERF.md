@@ -67,6 +67,20 @@ of the 600 s warm limit.**
    the v5 display mesh adds 14 % triangles in the FE view (319,697 vs 280,505), which lengthens the FE scenario a
    little. The spec's suspect, the 2 x 31.88 MB split texture, is not fetched at all (item 5).
 
+## Result on the branch (`measured`, 12-10 09:41 to 09:52, run alone, build cache warm)
+`C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest -q -s tests/test_line_endings.py
+px2_twin/web/3d/test_perf.py tests/test_fe_move.py` -> exit 0, progress `.......` (report print) `........`: **15 passed,
+0 failed** (line endings, the four `test_perf.py` tests, all of `tests/test_fe_move.py`; 1 unrelated starlette
+deprecation warning). Quoted from the harness report:
+
+| view | `input_burst_coalescing` slider / strip hooks | effort step median (ms) | fe_stress step median (ms) | setU.refreshEffort effort / fe_stress (ms) | console errors | `pass` |
+|---|---|---|---|---|---|---|
+| desktop | 1 / 1 | 451.5 | 483.2 | 0.3 / 1.3 | [] | true |
+| phone 375 | 1 / 1 | 389.6 | 417.0 | 0.3 / 0.7 | [] | true |
+
+The step medians match the pre-fix passing run (desktop 461.1 / 489.0, phone 370.1 / 400.2): the fix costs nothing
+measurable. Log: `scratch/fixperf_targeted.log` (ignored by git).
+
 ## Decisions
 1. **Fix: with FE colours off, an FE data arrival is only noted (`S._feReadyMissed`), with no frame hooks and no
    repaint; turning FE colours on bumps `_feReadyGen` once and repaints with everything that landed.** With FE
