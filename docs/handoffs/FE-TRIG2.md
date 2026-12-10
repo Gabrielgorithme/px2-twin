@@ -1,5 +1,9 @@
 # FE-TRIG2: release-block twin model vs the field check's 20 coinciding points
 
+**Outcome.** Coordinator 01:50 (DESIGN_LOCK section 0) chose to leave the block's "approximate" tag as is: no check
+change, no re-run (Gabriel 12-09 "hobby project, don't overcomplicate"; TRIG-NOBLOCK, queued, may remove the release
+block altogether). This file is the task's result; nothing else in the repository changed.
+
 **Plain summary (for Gabriel).** The release block's field check still fails at its unchanged limit, so the field
 keeps its "approximate" tag and nothing in the twin changed. A finer twin model cannot fix it. Drawing the block 25 times
 more finely still gives only 14 of the 20 check points the check needs. The check counts twin points that sit exactly
@@ -42,16 +46,22 @@ passes through the surface-point branch (twin 160.8 MPa, −2.3 %, limit 5 %), a
   does not authorise, and FE-EXPORT turned the trigger display meshes off for the FE-TEX frame-time limit (ratio 1.51
   against 1.15 with 13 of them on), which would need rechecking.
   The acceptance says a fail stops with needs_human, so I stopped here.
+- **D4. Coordinator 01:50: leave the tag, no check change, no re-run.** The finding stands as the result. What it
+  means for the twin: the block's colours top out at about 118 MPa on the drawn vertices (117.6 MPa today) while the FE
+  peak is 164.6 MPa inside the dowel bore, so the twin under-shows the block's peak by about 28 %. The peak itself is
+  correct in the field's metadata and passes the peak check (160.8 MPa surface point, −2.3 %). Route (b) below is kept
+  written up in case TRIG-NOBLOCK keeps the block.
 - **D3. Nothing in the twin, the manifest or the tests changed.** `manifest.d/FE-TRIG.json` keeps the
   `accuracy: approximate` entry and `tests/test_fe_trig.py` keeps asserting it (10 points).
 
-## Next steps
+## Next steps (only if TRIG-NOBLOCK keeps the release block)
 
-Depending on Gabriel's answer:
-- (b) display mesh: set `"display_mesh": true` on the `TriggerReleaseBlock#1` entry, allow check 2 to run on the
-  display-mesh vertices for a field that has one (a check change he approves by name), run
-  `python -m tools.fe export-all`, re-run the FE-TEX self-test (sample-step ratio <= 1.15), then drop the tag and update
-  `tests/test_fe_trig.py` to expect >= 20 points and no tag.
-- (a) embedded nodes: add point/edge embedding to `tools/fe/mesh.py`, re-solve `post_trigger_block.field_case()` with the
-  block's GLB vertices embedded (new key), confirm the peak against 164.6 MPa (h 0.28 → 0.14 pair), export, drop the tag.
-- Neither: close the task; the field stays approximate.
+Route (b), display mesh, is the one worth doing: it shows the real 165 MPa peak instead of ~118 MPa.
+- Set `"display_mesh": true` on the `TriggerReleaseBlock#1` entry of `data/fe_fields/manifest.d/FE-TRIG.json`.
+- Let `tools/fe/twin.py` check 2 count display-mesh vertices for a field that has one (a check change Gabriel approves
+  by name; 1064 of 1394 corner nodes are above 32.9 MPa, so it passes).
+- `python -m tools.fe export-all`, then re-run the FE-TEX self-test (sample-step ratio <= 1.15; FE-EXPORT measured 1.51
+  with 13 trigger display meshes on, so one mesh should be checked, not assumed).
+- Drop the tag and update `tests/test_fe_trig.py` to expect >= 20 points and no tag.
+- Route (a), embedded FE nodes at the twin's vertices, would pass the count without showing anything new: not
+  recommended.
