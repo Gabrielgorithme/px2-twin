@@ -235,6 +235,35 @@ function tick() {
 
 // ------------------------------------------------------------------ boot
 initLookUi();
+if (params.get("perf") === "1") {
+  const pop = $("va-more");
+  if (pop) {
+    const row = document.createElement("div");
+    row.className = "va-pg";
+    row.id = "va-perf-row";
+    row.innerHTML = `<div class="va-pk">Measure</div><div class="va-links"><button type="button" class="va-lk" id="va-perf-measure">Measure (10 s × 4)</button></div>`;
+    pop.append(row);
+    $("va-perf-measure").addEventListener("click", async () => {
+      toggleMore(false);
+      const { openPerfMeasureModal } = await import("./perf_real.js");
+      await openPerfMeasureModal();
+    });
+  }
+  window.PX2PerfReal = {
+    openModal: async (opts) => {
+      const { openPerfMeasureModal } = await import("./perf_real.js");
+      return openPerfMeasureModal(opts);
+    },
+    run: async (opts) => {
+      const { runRealPerf } = await import("./perf_real.js");
+      return runRealPerf(opts);
+    },
+    lastResult: async () => {
+      const { getLastRealPerf } = await import("./perf_real.js");
+      return getLastRealPerf();
+    },
+  };
+}
 async function boot() {
   for (let k = 0; k < 1200 && !(window.PX2V?.ready && body.dataset.wsReady === "1"); k++) await new Promise((r) => setTimeout(r, 50));
   bootLook();
@@ -253,7 +282,7 @@ async function boot() {
   if (params.has("fecheck")) await feCheck(); // FE-TEX
   if (params.has("acccheck")) await accCheck(); // VIEW-BLACK
   if (params.has("w2dcheck")) await w2dCheck(); // PERF-W2D
-  if (params.has("perfcheck")) await perfCheck(); // PERF-0
+  if (params.has("perfcheck")) await perfCheck(params.get("perfcheck")); // PERF-0
 }
 
 // ------------------------------------------------------------------ TWIN-EDGE: ?themecheck=1 and ?edgecheck=1 (test_va_theme.py, test_va_edge.py)
@@ -302,10 +331,10 @@ async function w2dCheck() {
   putCheck("va-w2d-check", await runW2dCheck());
 }
 
-// ------------------------------------------------------------------ PERF-0: ?perfcheck=1 (test_perf.py)
-async function perfCheck() {
+// ------------------------------------------------------------------ PERF-0: ?perfcheck=1|phone (test_perf.py)
+async function perfCheck(mode = "1") {
   const { runPerfCheck } = await import("./perf_check.js");
-  putCheck("va-perf-check", await runPerfCheck());
+  putCheck("va-perf-check", await runPerfCheck(mode));
 }
 
 // ------------------------------------------------------------------ ?vacheck=1: what the test reads
