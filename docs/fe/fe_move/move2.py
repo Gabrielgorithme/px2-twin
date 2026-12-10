@@ -46,12 +46,22 @@ SPOTS = [dict(name="front_slot_rear_end", at=[-181.0, 5.5, 15.5], r=3.5),
 GROOVE_BALL = dict(at=[2.341525784131383, 6.249681426126188, 10.765903340107807], r=0.6298534511404685,
                    h=0.6298534511404685 / 6.0)
 FRAMES = [38, 83, 107]                  # FE-MOVE step-6 samples (p2_pick, 250 gr, EA 300, n 241)
+# Option (b) (coordinator 12-10 01:45): frame 83's far-field fail sat on the front lower screw hole's wall where it meets
+# the plate face y 3.5 (singular: the hole carries the y hold and the tie). MID-BR's h 0.4 front-hole balls (r 2.0 at
+# y 5.5) stop 2.53 mm short of that corner; FRONT_BALLS (r 3.0, h H_FRONT) cover both face corners of both front holes,
+# in the station mesh and the truth mesh alike.
+H_FRONT = 0.25
+FRONT_BALLS = [dict(at=[cx, 5.5, cz], r=3.0) for (cx, cz), _ in MB.FRONT_HOLES]
 
 
-def station_case(h_spot: float = H_SPOT) -> dict:
+def station_case(h_spot: float = H_SPOT, h_front: float | None = H_FRONT) -> dict:
+    """h_front None: the first FE-MOVE2 station study (051d2348, no front-hole balls)."""
     c = MB.pick_case(True, final_cad=True)
     c["name"] = f"midbr_pick_final_fronty_mv2_h{h_spot:g}".replace(".", "p")
     c["refine"] = c["refine"] + [dict(at=s["at"], r=s["r"], h=h_spot) for s in SPOTS]
+    if h_front is not None:
+        c["name"] += f"_fh{h_front:g}".replace(".", "p")
+        c["refine"] = c["refine"] + [dict(b, h=h_front) for b in FRONT_BALLS]
     return c
 
 
@@ -65,10 +75,13 @@ def _rear_wall(n2: float) -> str:
     return "rear_low" if n2 >= 0.0 else "rear_up"
 
 
-def conv_case(tag: str, xF: float, n1: float, xR: float, n2: float, h_spot: float) -> dict:
-    """The station model (supports, tie, mesh) loaded by the frame's two pins as flat 3 mm patches (linear)."""
-    c = station_case(h_spot)
-    c["name"] = f"femove2_conv_{tag}_h{h_spot:g}".replace(".", "p")
+def conv_case(tag: str, xF: float, n1: float, xR: float, n2: float, h_spot: float,
+              h_front: float | None = None) -> dict:
+    """The station model (supports, tie, mesh) loaded by the frame's two pins as flat 3 mm patches (linear).
+    h_front None: the first study's cases (cached); a value adds FRONT_BALLS at that h (front-hole convergence)."""
+    c = station_case(h_spot, h_front)
+    c["name"] = f"femove2_conv_{tag}_h{h_spot:g}".replace(".", "p") + (
+        f"_fh{h_front:g}".replace(".", "p") if h_front is not None else "")
     a2 = abs(n2)
     c["refine"] = [r for r in c["refine"] if r.get("r") != 2.5] + [
         dict(at=[xF, 5.5, 14.9], r=2.5, h=0.5), dict(at=[xR, 5.5, MB.Z_FLANK[_rear_wall(n2)]], r=2.5, h=0.5)]
@@ -79,7 +92,8 @@ def conv_case(tag: str, xF: float, n1: float, xR: float, n2: float, h_spot: floa
     return c
 
 
-def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: float = -0.05) -> tuple[dict, float]:
+def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: float = -0.05,
+               h_front: float | None = H_FRONT, groove_ball: dict | None = None) -> tuple[dict, float]:
     """FE-MOVE's slow-slide frame (S._slow_slide_case) on the station model: both final-CAD plates, rear holes held,
     front rings held in y and tied (x, z), the station mesh's refinement (spots, front holes, bridge ball, and its
     groove-edge ball GROOVE_BALL), sliders as bodies 2 and 3."""
@@ -115,9 +129,12 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
         material=["7075-T6", "6061-T6", S.IGLIDUR_W300, S.IGLIDUR_W300],
         allowable=[S.ALLOWABLE_MPA, 276.0, 60.0, 60.0],
         refine=[r for r in pk["refine"] if r.get("r") != 2.5] + [dict(at=s["at"], r=s["r"], h=H_SPOT) for s in SPOTS]
-        + [r for r in c0["refine"] if r["r"] != 14.0] + [dict(GROOVE_BALL)],
+        + [r for r in c0["refine"] if r["r"] != 14.0] + [dict(groove_ball or GROOVE_BALL)]
+        + ([dict(b, h=h_front) for b in FRONT_BALLS] if h_front is not None else []),
         fix=fixes, loads=loads, contacts=contacts, ties=pk["ties"],
     )
+    if h_front is not None:
+        c["name"] = f"femove2_ss4_{tag}"
     return c, zr_con
 
 
@@ -126,21 +143,9 @@ def _timeline_samples() -> list:
 
 
 def solve_all(where: str = "winder", which: str = "all") -> None:
-    """Winder batch, in the order the next steps need them; each slot resumes from the FE cache."""
-    samps = _timeline_samples()
-    jobs = []
-    if which in ("all", "stations"):
-        jobs.append(("stations", station_case()))
-    if which in ("all", "truth"):
-        for idx in FRAMES:
-            s, xF, n1, xR, n2 = _pin_rows(samps, idx)
-            jobs.append((f"truth_{idx}", truth_case(f"s{idx}_{s['phase']}", xF, n1, xR, n2)[0]))
-    if which in ("all", "conv"):
-        for idx in (83, 107):
-            s, xF, n1, xR, n2 = _pin_rows(samps, idx)
-            for h in (0.5, 0.25):
-                jobs.append((f"conv_{idx}_h{h:g}", conv_case(f"s{idx}", xF, n1, xR, n2, h)))
-    for slot, case in jobs:
+    """Winder batch, in the order the next steps need them; each slot resumes from the FE cache (a cached solve is
+    never relaunched). The truth frames need the station study first (they copy its groove-edge ball)."""
+    for slot, case in _jobs(which):
         t0 = time.time()
         r = fe.checkpoint_solve(CKPT, slot, case, where=where, quiet=True, timeout_s=5400.0)
         print(f"{time.strftime('%H:%M:%S')} {slot}: {r.get('status')} key {r.get('key')} nodes {r.get('n_nodes')} "
@@ -148,6 +153,17 @@ def solve_all(where: str = "winder", which: str = "all") -> None:
               f"({time.time() - t0:.0f} s)", flush=True)
         del r
         gc.collect()
+
+
+def groove_ball() -> dict:
+    """The station study's groove-edge ball (convergence pass C at pass A's peak, r 6 hp, h hp). The front-hole balls
+    leave the groove mesh as it was: pass A's peak must sit where 051d2348's did, else stop (re-derive by hand)."""
+    r = fe.load(_ckpt_key("stations_fh"))
+    at = np.array(r["peaks_by_pass"][0]["at"], dtype=float)
+    d = float(np.linalg.norm(at - np.array(GROOVE_BALL["at"])))
+    if d > 0.05:
+        raise SystemExit(f"stations_fh pass-A peak moved {d:.3f} mm from 051d2348's: groove ball must be re-derived")
+    return dict(GROOVE_BALL, at=[float(v) for v in at])
 
 
 def _ckpt_key(slot: str) -> str:
@@ -160,19 +176,27 @@ def _key(case: dict) -> str:
 
 
 def _jobs(which: str) -> list:
+    """Slots of the front-hole re-run (option (b)). The first run's slots (stations, truth_*, conv_*) stay in the
+    checkpoint as its record; those cases are still built by station_case(h_front=None) / conv_case(h_front=None)."""
     samps = _timeline_samples()
     jobs = []
     if which in ("all", "stations"):
-        jobs.append(("stations", station_case()))
+        jobs.append(("stations_fh", station_case()))
     if which in ("all", "truth"):
+        gb = groove_ball()
         for idx in FRAMES:
             s, xF, n1, xR, n2 = _pin_rows(samps, idx)
-            jobs.append((f"truth_{idx}", truth_case(f"s{idx}_{s['phase']}", xF, n1, xR, n2)[0]))
+            jobs.append((f"truth4_{idx}", truth_case(f"s{idx}_{s['phase']}", xF, n1, xR, n2, groove_ball=gb)[0]))
     if which in ("all", "conv"):
         for idx in (83, 107):
             s, xF, n1, xR, n2 = _pin_rows(samps, idx)
             for h in (0.5, 0.25):
                 jobs.append((f"conv_{idx}_h{h:g}", conv_case(f"s{idx}", xF, n1, xR, n2, h)))
+    if which in ("all", "convf"):
+        for idx in (83, 107):
+            s, xF, n1, xR, n2 = _pin_rows(samps, idx)
+            for hf in (H_FRONT, H_FRONT / 2):
+                jobs.append((f"convf_{idx}_fh{hf:g}", conv_case(f"s{idx}", xF, n1, xR, n2, H_SPOT, hf)))
     return jobs
 
 
