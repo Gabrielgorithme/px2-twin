@@ -740,11 +740,15 @@ async function superpositionChecks(V, S, fe, renderer, midPart) {
     out.baked_err = +eb.toExponential(3);
     V.setFeScaleMode("live");
     // no upload per sample: 60 steps, new weights on every sample, both looks compiled first
-    const progs = () => renderer.info.programs.filter((pr) => /px2-fe-[12]/.test(pr.cacheKey || "")).length;
+    const progs = (re) => renderer.info.programs.filter((pr) => re.test(pr.cacheKey || "")).length;
     const keepLook = S.look;
     for (const lk of ["engineering", "realistic"]) { if (V.setLook) V.setLook(lk); fe.paint(S.parts, S.look, S.selected, idx, S.payload); renderer.render(S.looks.scene, V.camera); }
     if (V.setLook) V.setLook(keepLook);
-    out.fe_programs_mode12 = progs();
+    // page total of mode 1 + 2 programs, and the ones mode 2 adds (FE-DMESH's flat display meshes already give mode 1
+    // four variants: 2 looks x smooth/flat); a multi-load part draws with 2 looks x 2 modes = 4 programs at most
+    out.fe_programs_mode12 = progs(/px2-fe-[12]/);
+    out.fe_programs_mode2 = progs(/px2-fe-2/);
+    out.fe_programs_per_part = out.fe_programs_mode2 + 2;
     for (let i = 0; i < nS; i++) rows.samples[i] = { scale: 1, weights: [0.5 + (i % 7) / 7, 1 - (i % 5) / 5, (i % 3) / 3], live_load_N: null, ref_load_N: null, u_peak_live: 0.5, status: "scaled", reason: "linear superposition weights" };
     fe.paint(S.parts, S.look, S.selected, 0, S.payload); renderer.render(S.looks.scene, V.camera);
     const names = ["bufferData", "bufferSubData", "texImage2D", "texSubImage2D", "texStorage2D", "compileShader"], orig = {}, cnt = {};
@@ -755,7 +759,7 @@ async function superpositionChecks(V, S, fe, renderer, midPart) {
     } finally { for (const k of names) gl[k] = orig[k]; }
     out.uploads_60_steps = cnt;
     out.uploads_ok = cnt.texImage2D === 0 && cnt.texSubImage2D === 0 && cnt.texStorage2D === 0 && cnt.compileShader === 0 && fe.state[MID]?.feMode === 2;
-    out.programs_ok = out.fe_programs_mode12 <= 4;
+    out.programs_ok = out.fe_programs_mode2 <= 2 && out.fe_programs_per_part <= 4;
     out.pass = out.basis_loaded && out.probe_ok && out.swap_ok && out.baked_mode === 1 && out.baked_err <= 2e-3 && out.uploads_ok && out.programs_ok;
   } catch (err) {
     out.error = String(err && err.stack ? err.stack : err).slice(0, 600);
@@ -795,7 +799,7 @@ export async function runFeCheck() {
   const res = { build: S.run?.build?.build || "p2_pick", viewport: [innerWidth, innerHeight] };
   // seconds since navigation at each step (diagnostic only: where the self-test spends its time)
   res.phase_s = { ready: +(performance.now() / 1000).toFixed(1) };
-  const mark = (k) => { res.phase_s[k] = +(performance.now() / 1000).toFixed(1); };
+  const mark = (k) => { res.phase_s[k] = +(performance.now() / 1000).toFixed(1); window.__feCheckPhase = res.phase_s; };
   try {
   if (new URLSearchParams(location.search).get("femoveonly") === "1") {
     // development aid: section 9 alone (the test runs the whole check)
