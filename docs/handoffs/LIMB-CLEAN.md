@@ -73,6 +73,10 @@ No number of any preset or build changes: this task changes defaults nothing rea
    change for no physical gain.
 4. **drift.py document rows keep their quoted values (25.0 / 5.0).** They compare CAD-02 against what the 2026-11-29
    TRANSLATION_SHEET says; changing the value to 30 would make those rows false. They are labelled as the 11-29 quote instead.
+5. **No `established` / `superseded` lines in the result block (rework 1).** This Tier 1 task gets no audit, so a facts
+   file would be written as "audit round 0 passed", which `tests/test_twin_ui.py::test_audits_parse_the_established_first_lines`
+   rightly refuses (`docs/established/` holds audited facts only; that caused the merge-suite failure). The facts stay in
+   this handoff (the 30 × 5 stadium defaults, the unchanged build hashes above).
 
 ## DESIGN_LOCK lines for the coordinator (I do not write `run2/`)
 - §2 "**Limb width:** the widest limb that holds 0.77 % and 600 N; show 25 mm and 30 mm full-width builds side by side.
