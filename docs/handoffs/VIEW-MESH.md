@@ -407,3 +407,26 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
   ratio has read 1.053-1.158 on unchanged code, so the load sets it, not VIEW-MESH.
 
 17. **Rerun only, no change to the check or the code**, for the reasons in decisions 13-16.
+
+## Continuation 11 (12-11 00:04-00:30): main merged, perf A/B against clean main, no code change
+
+- Main `5a81c8da` (`CLAUDE.md` and `run2/` only) merged without conflicts.
+- `test_perf.py` alone at **7 % CPU** (00:05-00:10, measured): **failed**, `fe_on_vs_off` **1.1898** > 1.15
+  (`scratch/perf_c11.log`), so load alone did not explain it. Same-time A/B against a clean detached `main`
+  (temporary `git worktree` under `scratch/`, removed afterwards), `test_perf_harness_desktop_and_phone`, measured:
+
+  | run | branch `fe_on_vs_off` | clean main `fe_on_vs_off` |
+  |---|---|---|
+  | 1 (00:05-00:20) | 1.1898 (fail) | **1.3848 (fail)** (`scratch/perf_main_c11.log`) |
+  | 2, back to back (00:20-00:28) | **1.1113 (pass)** (`scratch/perf_c11b.log`) | **1.1846 (fail)** (`scratch/perf_main_c11b.log`) |
+
+  In run 2 the B (effort) / C (FE) medians were 193.2 / 214.7 ms on the branch and 187.4 / 222.0 ms on main. The perf
+  ratio gate is red on main itself, and this branch measured lower than main in both pairs. With the toggle off,
+  VIEW-MESH adds no draw, no fetch and no per-frame work beyond one skipped `if (S.feMesh?.on)`.
+
+18. **No change to the check or the code. The red is main's.** The 1.15 limit (`docs/handoffs/perf_baseline.json`,
+    GPU-1 / FE-DMESH) sits inside the run-to-run spread of the FE-on/FE-off median on this PC's SwiftShader, on clean
+    main too (1.18-1.38 tonight). Editing it is forbidden here. It belongs to whoever owns the perf baseline: two
+    options are to raise it, or to take the median over more steps. That fix is listed under ideas, not done here.
+    Another rerun loop on this branch cannot settle a gate that clean main does not pass.
+- `tests/test_line_endings.py`: 4 passed.
