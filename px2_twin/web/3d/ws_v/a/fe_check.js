@@ -754,6 +754,7 @@ async function superpositionChecks(V, S, fe, renderer, midPart) {
     // four variants: 2 looks x smooth/flat); a multi-load part draws with 2 looks x 2 modes = 4 programs at most
     out.fe_programs_mode12 = progs(/px2-fe-[12]/);
     out.fe_programs_mode2 = progs(/px2-fe-2/);
+    out.fe_programs_mode1 = progs(/px2-fe-1/);
     out.fe_programs_per_part = out.fe_programs_mode2 + 2;
     for (let i = 0; i < nS; i++) rows.samples[i] = { scale: 1, weights: [0.5 + (i % 7) / 7, 1 - (i % 5) / 5, (i % 3) / 3], live_load_N: null, ref_load_N: null, u_peak_live: 0.5, status: "scaled", reason: "linear superposition weights" };
     fe.paint(S.parts, S.look, S.selected, 0, S.payload); renderer.render(S.looks.scene, V.camera);
