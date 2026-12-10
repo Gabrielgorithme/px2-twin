@@ -207,3 +207,38 @@ def test_export_selfcheck_catches_grouping_and_partial_mirror(tmp_path):
     # mirroring every basis the same way keeps vM: y flips xy and yz, z flips yz and zx
     m = T._mirror_tensor(np.arange(12.0).reshape(2, 6), True, True)
     assert m[0].tolist() == [0, 1, 2, -3, 4, -5]
+
+
+@pytest.mark.parametrize("display_mesh", [True, False])
+def test_export_real_study_two_half_bases(tmp_path, display_mesh):
+    """Exporter on a cached solve (MidPlateV2, key 0be9d9e03202f3f8): two basis entries pointing at the same study with
+    ref_weight 0.5 each must reproduce the exported field (self-check passes, tensor metadata written), and the live
+    peak at the reference weights equals the highest kept vertex of the exported u within float16 rounding."""
+    from tools.fe import api as fe_api
+
+    try:
+        r0 = fe_api.load("0be9d9e03202f3f8")
+    except Exception as exc:  # pragma: no cover - cache missing on this PC
+        pytest.skip(f"FE cache not available: {exc}")
+    out_dir = tmp_path / "SliderBody_MidPlateV2"
+    sc = {"mode": "superposition", "valid_u_max": 1.0, "basis": [
+        {"channel": "Tp_N", "ref_load_N": 100.0, "fe_key": "0be9d9e03202f3f8", "ref_weight": 0.5},
+        {"channel": "Ts_N", "ref_load_N": 100.0, "fe_key": "0be9d9e03202f3f8", "ref_weight": 0.5, "signed": True},
+    ]}
+    meta = T.map_to_twin(r0, "SliderBody_MidPlateV2#1", load_case="sup", load="synthetic two-basis check",
+                         allowable=455.0, out_dir=out_dir, quiet=True, scaling=sc, display_mesh=display_mesh)
+    assert meta["tensor_order"] == ["xx", "yy", "zz", "xy", "yz", "zx"] and meta["tensor_units"] == "MPa"
+    chk = meta["scaling"]["selfcheck"]
+    print(f"display_mesh={display_mesh}: self-check {chk}")
+    assert chk["pass"] and chk["max_rel_err"] <= 0.005
+    assert all(b.get("tensor_f16") for b in meta["scaling"]["basis"])
+    assert bool(meta.get("display_mesh")) == display_mesh
+    e = F.evaluate_field_scale(meta, _loads(50.0, 50.0), part_dir=out_dir)
+    ufile = meta["files"]["dmesh_u"] if display_mesh else meta["files"]["u"]
+    u = np.fromfile(out_dir / ufile, dtype="<f2").astype(float)
+    keep = np.ones(len(u), bool)
+    for nc in (meta.get("dmesh_not_converged") if display_mesh else meta.get("not_converged")) or []:
+        keep[nc.get("vertices") or []] = False
+    print(f"  live peak at the reference weights {e['u_peak_live']} vs exported u max {u[keep].max():.4f}")
+    assert e["status"] in ("scaled", "past_yield")
+    assert abs(e["u_peak_live"] - u[keep].max()) <= 0.005 * u[keep].max() + 2e-4
