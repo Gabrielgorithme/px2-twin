@@ -173,7 +173,7 @@ def test_limits_are_refused(client, body):
 
 def test_builds_lists_the_definitions_with_notes(client):
     j = client.get("/api/twin/builds").json()
-    assert j["default"] == "p2_pick" and j["limits"] == {"bolt_gr": [100, 600], "bolt_gr_step": 1,
+    assert j["default"] == "p2_sized" and j["limits"] == {"bolt_gr": [100, 600], "bolt_gr_step": 1,
                                                          "ea_kN": [75.0, 300.0, 1200.0]}
     b = next(x for x in j["builds"] if x["name"] == "p2_pick")
     assert b["state"] == "ready" and b["definition"] == load_definition("p2_pick") and b["label"]
