@@ -297,3 +297,39 @@ toggle off this branch requests no mesh data and `fe_check.js` reads no mesh sta
 VIEW-MESH's. A split run (FE browser test deselected) also showed that `test_perf_harness_desktop_and_phone` depends
 on the FE test having warmed the 250 gr timeline first: alone on a cold server it timed out at its 180 s ready wait
 (`scratch/targeted2.log`). Recorded as an idea, not acted on.
+
+## Continuation 6 (12-10 17:02-18:05): main (PERF-5, FE-RISER2) merged, mesh re-exported, gates rerun
+
+- Main `228ff659` merged without conflicts (`cb8d5181`); the `window.PX2V` line still carries `setFeScaleMode` and
+  `refreshEffort`.
+- **Stale index found and fixed.** Main's FE-RISER2 registered a new `dry_fire_EA300_E40` case on the risers,
+  retainers and holders, and re-solved MidPlateV2, so `test_fe_mesh_index_covers_every_target_and_files_match` failed
+  (`KeyError: 'dry_fire_EA300_E40'`). `python -m tools.fe.mesh_edges` was rerun unchanged (no solve, thresholds
+  unchanged): **56 meshes, 40 parts, 12.78 MB**, count 56 of 56, position the same 32 of 40 parts with the same 8
+  known failures; the table above was updated in place (risers 3 meshes, MidPlateV2 44,148 edges, p95 0.0102 mm).
+  `test_view_mesh.py -k "not browser"` + `tests/test_line_endings.py`: **8 passed** (`628be782`).
+- Targeted command, unchanged (17:04-17:23, PC at 100 % CPU, 44 python and 13 browser processes from other agents,
+  measured): **21 passed, 2 failed** (`scratch/targeted4.log`):
+  - `test_fe_tex_browser_selftest`: the check wrote its result inside the 600 s wait (page ready 23.2 s,
+    `frame_time_off` median 1129 ms) with `pass` false; the key is cut off in the non-`-s` log. Rerun with `-s`
+    (17:40-17:51): `TimeoutError` at the 600 s wait (`scratch/fetex4.log`).
+  - `test_perf_harness_desktop_and_phone`: `ratio_fe_on_vs_off` **1.1504** against 1.15 (PERF-5 recorded 1.129 on main).
+    Rerun alone (17:23-17:28): **1.1581**. A/B at the same time (17:29-17:39): this branch **passed**
+    (`fe_on_vs_off` **1.1155**, `scen_d_vs_c` 0.9387, `scratch/perf_branch_ab.log`); a clean detached `main`
+    (`228ff659`, temporary worktree under `scratch/`, removed) **did not get past the server warm-up** (`p2_pick did
+    not warm`, `scratch/perf_main_ab.log`), as PERF-5's own A/B of main did under load.
+- So on the same code the FE on/off ratio moved 1.116-1.158 between runs, a same-run timing ratio under 100 % CPU.
+  With the toggle off VIEW-MESH adds an invisible empty `THREE.Group`, one registered overlay with a no-op `update`,
+  and one skipped `if (S.feMesh?.on)` per frame. A per-frame cost that is the same with FE on and FE off would also
+  *lower* the FE-on/FE-off ratio, not raise it. PERF-5 measured main's FE self-test over 600 s under this load
+  (main 834 s, PERF-5 827 s, its handoff). No check, wait or threshold was changed.
+
+- Mesh browser check on the new index (`test_view_mesh_browser`, 17:52-18:02, same load, measured): **passed**;
+  `requests_off` 0, **40 of 40** parts drawn, `count_bad` [] and `case_bad` [], pose `max_matrix_diff` 0 at the three
+  samples, **8.24 MB** fetched, all meshes in 142 s at 100 % CPU (8.5 s on 12-09). Frame time (SwiftShader, measured):
+  off median 3377 ms (p95 5427), on median 3932 ms (p95 4145), x1.16 with the mesh on. Log: `scratch/vm_browser4.log`.
+
+13. **Hand in on the code and the A/B, not on another rerun.** Two more full reruns would cost about 35 min of a
+    100 % CPU and depend on the same load. The default-load evidence that does not depend on timing stands: 0 mesh
+    requests with the toggle off, the FE catalogue byte-identical, and the perf harness passing on this branch in the
+    A/B run. Alternative: lengthen the waits or loosen the ratio (a check change, forbidden).
