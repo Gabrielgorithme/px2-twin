@@ -355,3 +355,24 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
 - FE self-test rerun alone (19:22-19:31, measured): same `TimeoutError` at the 600 s wait (`scratch/fetex_c7b.log`).
   Not rerun again: under this PC's shared load it misses the wait both alone and in the suite; at merge the
   orchestrator reruns it.
+
+## Continuation 8 (12-10 19:54-20:50): main merged again, targeted tests rerun, no code change
+
+- Main `b878702c` (LIMB-CLEAN, the DESIGN_LOCK 1 `p2_sized` front-page line, TWIN-FIX3 queued but not done) merged
+  without conflicts. Nothing in it touches the viewer, FE or mesh files.
+- Targeted command, unchanged (19:54-20:44; PC at 40 % CPU at the start and 100 % from about 20:06 because of other
+  agents, measured): **21 passed, 2 failed** (`scratch/targeted_c8.log`). Both failures are harness waits for the
+  page's result element, not failing keys:
+  - `test_fe_tex_browser_selftest`: `TimeoutError` at the 600 s wait for `#va-fe-check` (test_fe_tex.py:282).
+  - `test_perf_harness_desktop_and_phone`: `TimeoutError` waiting for `#va-perf-check` (test_perf.py:463). An earlier
+    pass in the same test printed `pass` true with `fe_on_vs_off` **1.0883** (against 1.15) before the wait ran out.
+- I looked for a server-side cost of this branch's 112 `fmesh_*` files under `data/fe_fields/`:
+  `discover_fe_fields` iterates only the part subfolders (`iterdir`, `is_dir`), and the mesh files sit at the top
+  level, so they cost one skipped entry each (173 entries). With the toggle off the client fetches none of them
+  (`requests_off` 0, continuation 6).
+
+15. **Hand in as Gabriel decided in continuation 4 ("merge main, re-run the targeted tests and hand in; your work
+    stands").** This is the eighth run in which the only failures are fixed waits that a 100 % CPU from other agents
+    runs out (PERF-5 measured main's own FE self-test at 834 s against the 600 s wait). Lengthening a wait or loosening
+    a ratio would change a check, which is forbidden. Alternative: keep rerunning until a quiet window comes. That
+    spends about 45 min of a shared CPU per try, and the result depends on the load, not on this code.
