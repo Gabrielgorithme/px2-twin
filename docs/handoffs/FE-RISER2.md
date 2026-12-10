@@ -110,6 +110,13 @@ applied 3790 N, equilibrium 0.00 %.
 
 ## Next steps
 
+Session 4 (03:05-04:35): Winder queue only, no new result. Session 3's client was gone but its request
+(`req_1796865827510_23752_*`) was still in `C:/PX2work/fe_cache/_winder_queue`: the runner would have solved it for
+nobody, so session 4 moved it to `_winder_queue/_archive/` and re-asked the same command (client PID 15788, request
+`req_1796868513785_15788_70c31c46`, queued 03:08). Ahead of it were three FE-MOVE2 solves of about 3.3M nodes
+(femove2 s38 draw took 3304 s, 02:23-03:18; then s107 latch, s83 draw, and a second s38 draw request from 02:41).
+At about 55 min each, the RiserRight dry fire could not start inside this session's budget.
+
 Session 3 (committed): RiserRight shot re-solved with the dense flange-ring mask, converged (4154930fc8d03446,
 31.1 MPa, +1.0 %), compared (fails the vertex rule like latched) and registered as its own field; export-all run
 twice (1 then 0 exported); targeted tests 17 pass. Latched and shot of RiserRight are now solved fields with no
