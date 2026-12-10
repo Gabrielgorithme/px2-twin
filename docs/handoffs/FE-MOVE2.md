@@ -233,12 +233,20 @@ Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
    on main on its own, and FIX-FETEX is queued for it. Not changed here.
 
 ## Next steps
-The check fails (frame 107, governing peak +7.49 %): the task stops at needs_human. For the full table:
-1. Frame 83 is re-queued (detached tools/fe client, 7,200 s wait, key `dd773fbd7626445a`), behind its own orphan
-   solve on Winder (started 03:52, about 35 to 55 min). `fe.is_cached('dd773fbd7626445a')` tells when it is in.
-2. Frame 38 (`2b74af08d7031dfd`) is not queued and has no result. Queue it with
-   `python docs/fe/fe_move/move2.py bg truth truth4_38` once frame 83 has started on Winder (see
-   `C:/PX2work/run2_state/winder_runner.log`), so its 2 h wait covers the queue. Always name the slot.
-3. Then `python docs/fe/fe_move/move2.py check` (writes `move2.json` `slow_slide`) and fill the table above.
-4. Front-hole convergence pair (keys f69554c6311862dc, be26a6588f043041 for sample 83, h 0.25 / 0.125;
-   3e0a62ccc89320c8, bc43e144a6c01550 for 107): not queued; `move2.py bg convf` then `move2.py convf`.
+Option (a) is applied (Decision 13); what is left is to complete the table and the front-hole convergence pair on this
+mesh, deadline 08:30 (Winder is ours until 10:00). State at 04:50, continuation 4 (Winder queue in order):
+1. Frame 83, orphan solve on Winder since 03:52 (its client is gone; result unusable, Decision 12).
+2. Frame 83 again, `dd773fbd7626445a`, client PID 29008 (previous session), whose wait ends at about **05:58**. If the
+   solve ends before that, `fe.is_cached('dd773fbd7626445a')` turns true. If not, it is orphaned again: after the runner
+   logs its `solve done`, re-queue with `python docs/fe/fe_move/move2.py bg truth truth4_83` (14,400 s wait now,
+   Decision 14). Do not re-queue while PID 29008 is alive: re-meshing overwrites the `.inp` that client's mesh
+   belongs to.
+3. FE-RISER2's dry fire (`b79bbefd629a3999`, not ours).
+4. Frame 38, `2b74af08d7031dfd`, client 14156, wait 14,400 s from 04:05 (to about 08:07).
+5. Front-hole convergence pair, sample 83: `f69554c6311862dc` (h 0.25, 198,358 nodes) and `be26a6588f043041` (h 0.125,
+   308,028 nodes), clients 22128 / 19448, wait 14,400 s from 04:07.
+Then: `python docs/fe/fe_move/move2.py check` (fills `move2.json` `slow_slide`; missing frames are listed in
+`frames_missing`), fill the Continuation 3 table, update the `accuracy` note in `data/fe_fields/manifest.d/FE-MOVE.json`
+with the new frames' numbers (it stays `approximate`: frame 107 fails). Sample 107's pair (`3e0a62ccc89320c8`,
+`bc43e144a6c01550`): `move2.py bg convf convf_107_fh0.25 convf_107_fh0.125` once 83's pair is solved (at most two
+meshing locally at once), then `move2.py convf`. Anything not solved by 08:30 is reported as pending.
