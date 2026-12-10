@@ -218,12 +218,71 @@ def solve_bg(which: str, only: list[str] | None = None) -> None:
 RUNNER_LOG = Path("C:/PX2work/run2_state/winder_runner.log")
 
 
+CLOAD_TOL_N = 1e-5   # per nodal load component; the bearing loads are recomputed from %.9g coordinates (107: 2.65e-6 N)
+
+
+def inp_same_but_cload(a: Path, b: Path) -> float:
+    """Max |difference| of *CLOAD values between two .inp files that must be identical line for line otherwise
+    (same mesh, sets, contacts, steps; same node and dof in every load line). Raises if anything else differs or
+    a load differs by more than CLOAD_TOL_N."""
+    from tools.fe import ccx
+    la = a.read_text(encoding="utf-8").splitlines()
+    lb = b.read_text(encoding="utf-8").splitlines()
+    if len(la) != len(lb):
+        raise ccx.FEError(f"rewritten .inp has {len(lb)} lines, the solved one {len(la)}: not finishing")
+    d_max, block = 0.0, None
+    for x, y in zip(la, lb):
+        if x.startswith("*"):
+            block = x.upper().split(",")[0]
+        if x == y:
+            continue
+        if block != "*CLOAD" or x.rsplit(",", 1)[0] != y.rsplit(",", 1)[0]:
+            raise ccx.FEError(f"rewritten .inp differs outside *CLOAD ({x[:40]!r} vs {y[:40]!r}): not finishing")
+        d_max = max(d_max, abs(float(x.rsplit(",", 1)[1]) - float(y.rsplit(",", 1)[1])))
+    if d_max > CLOAD_TOL_N:
+        raise ccx.FEError(f"rewritten .inp loads differ by {d_max:.3g} N > {CLOAD_TOL_N:g} N: not finishing")
+    return d_max
+
+
+def mesh_from_inp(inp: Path):
+    """The tools/fe Mesh a .inp was written from: nodes (*NODE, %.9g), C3D10 elements per *ELEMENT ELSET=B<body>
+    (element ids are the mesh's own order + 1), boundary faces rebuilt by tools.fe.mesh.finish. Used by
+    finish_from_frd so an orphaned solve is read back on the exact mesh Winder solved, not on a re-mesh (gmsh with
+    several threads does not mesh twice alike); write_inp of this mesh must give the same bytes, which the caller
+    checks."""
+    from tools.fe.mesh import finish
+    nodes, els, block, bi = [], [], None, -1
+    with open(inp, encoding="utf-8") as f:
+        for ln in f:
+            if ln.startswith("*"):
+                u = ln.upper()
+                if u.startswith("*NODE,") and "NSET=NALL" in u:
+                    block = "n"
+                elif u.startswith("*ELEMENT,") and "TYPE=C3D10" in u:
+                    block, bi = "e", int(u.split("ELSET=B")[1].split(",")[0])
+                else:
+                    block = None
+                continue
+            if block == "n":
+                nodes.append(ln)
+            elif block == "e":
+                els.append(f"{bi},{ln}")
+    X = np.loadtxt(nodes, delimiter=",")
+    assert np.array_equal(X[:, 0], np.arange(1, len(X) + 1)), "node ids are not 1..N"
+    E = np.loadtxt(els, delimiter=",", dtype=np.int64)
+    order = np.argsort(E[:, 1])
+    E = E[order]
+    assert np.array_equal(E[:, 1], np.arange(1, len(E) + 1)), "element ids are not 1..M"
+    return finish(X[:, 1:4].copy(), (E[:, 2:12] - 1).astype(np.int32), E[:, 0].astype(E.dtype))
+
+
 def finish_from_frd(slot: str) -> None:
     """Build result.json for a slot whose solve Winder finished after its tools/fe client had stopped waiting (the
     runner unpacks <job>.frd/.dat/.log into the cache folder, but nobody reads them). Runs tools/fe's own solve on the
-    same case with the runner call replaced by the runner's logged CCX_DONE line, after checking that the regenerated
-    .inp is byte-identical to the one Winder solved (same mesh, same case); every post-processing check of run_ccx and
-    solve runs unchanged. Nothing is sent to Winder."""
+    same case with the runner call replaced by the runner's logged CCX_DONE line. The mesh is read back from the solved
+    .inp (mesh_from_inp), which must predate that request's logged start, and write_inp must rewrite it identically
+    except *CLOAD values within CLOAD_TOL_N (inp_same_but_cload); every post-processing check of run_ccx and solve
+    runs unchanged. Nothing is sent to Winder."""
     import hashlib
     import os
     import re
@@ -247,16 +306,41 @@ def finish_from_frd(slot: str) -> None:
     if not done or not starts:
         raise SystemExit(f"{slot}: no runner 'solve done' line for {inp}")
     out = re.search(r"CCX_DONE -?\d+ \d+ \d+", done[-1]).group(0) + "\n"
+    # the .frd must come from the .inp on disk: that request's start was logged after the .inp was last written
+    # (frame 83's orphan started 03:52 on an .inp a later client re-meshed at 03:56: refused)
+    from datetime import datetime
+    rid = done[-1].split("solve done")[1].split(":")[0].strip()
+    st = [ln for ln in starts if f"solve start {rid}:" in ln]
+    if not st:
+        raise SystemExit(f"{slot}: no 'solve start {rid}' line for {inp}")
+    t_start = datetime.fromisoformat(st[-1][1:st[-1].index("]")]).timestamp()
+    if inp.stat().st_mtime > t_start:
+        raise SystemExit(f"{slot}: {inp.name} was written after Winder started solve {rid}: its .frd belongs to an "
+                         "earlier mesh, not finishing")
 
     def fake_runner(op, wait_s, **payload):
         p = Path(payload["inp_path"])
-        if p.resolve() != inp.resolve() or hashlib.sha256(p.read_bytes()).hexdigest() != h0:
-            raise ccx.FEError("regenerated .inp differs from the one Winder solved: not finishing")
+        if p.resolve() != inp.resolve():
+            raise ccx.FEError("regenerated .inp is not the solved one's path: not finishing")
+        if hashlib.sha256(p.read_bytes()).hexdigest() != h0:
+            d_max = inp_same_but_cload(inp.with_suffix(".inp.solved"), p)
+            print(f"{slot}: rewritten .inp identical to the solved one except *CLOAD values, max diff {d_max:.3g} N "
+                  f"(limit {CLOAD_TOL_N:g} N)", flush=True)
         return {"ok": True, "out": out}
 
+    # mesh read back from the solved .inp (kept as <job>.inp.solved), not re-meshed: write_inp then rewrites the
+    # same file and fake_runner proves it byte for byte (continuation 4; a re-mesh never matched, Decision 12)
+    import shutil
+    from tools.fe import api as fe_api
+    shutil.copy2(inp, inp.with_suffix(".inp.solved"))
+    mesh0 = mesh_from_inp(inp)
+    fe_api.build_mesh = lambda c, h, balls: (mesh0, h)
     ccx._via_runner = fake_runner
     os.environ["PX2_FE_CHILD"] = "1"           # the original client may still be waiting on its own request
-    r = fe.solve(case, where="winder", quiet=False, timeout_s=5400.0)
+    try:
+        r = fe.solve(case, where="winder", quiet=False, timeout_s=5400.0)
+    finally:
+        shutil.copy2(inp.with_suffix(".inp.solved"), inp)    # the cache keeps the .inp Winder actually solved
     print(slot, key, r.get("status"), "from", done[-1][:60], flush=True)
 
 
