@@ -333,3 +333,22 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
     100 % CPU and depend on the same load. The default-load evidence that does not depend on timing stands: 0 mesh
     requests with the toggle off, the FE catalogue byte-identical, and the perf harness passing on this branch in the
     A/B run. Alternative: lengthen the waits or loosen the ratio (a check change, forbidden).
+
+## Continuation 7 (12-10 18:35-19:20): rework on the perf failure, targeted tests rerun, no code change
+
+- The rework note quotes `test_perf_harness_desktop_and_phone` failing with every printed key true (`pass` true in
+  the in-page JSON), i.e. the Python-side ratio assert seen in continuation 6 (`ratio_fe_on_vs_off` 1.1504 against
+  1.15 at 100 % CPU). Main's only new commit since (`93938b5d`) touches `run2/` files only; not merged.
+- `test_perf.py` alone, unchanged (18:36-18:53, measured): **passed, exit 0**, `fe_on_vs_off` **1.0532**,
+  `scen_d_vs_c` 0.8776, `orbit_draw_calls_per_step` 506, `console_errors` [] (`scratch/perf_c7.log`). Against
+  1.116-1.158 in continuation 6: the ratio is the load's, as recorded there.
+- `tests/test_line_endings.py` + `test_fe_tex.py` (18:54-19:19, PC 30-62 % CPU, 32-34 python and 13 browser
+  processes from other agents, measured): **18 passed, 1 failed**; the failure is again `test_fe_tex_browser_selftest`
+  hitting its 600 s wait for `#va-fe-check` (`TimeoutError`, `scratch/fetex_c7.log`). It passed alone in continuation
+  5 (check end 713 s page time is the same order as the wait); PERF-5 measured main's own self-test at 834 s under
+  this load. With the toggle off VIEW-MESH requests no mesh file and `fe_check.js` reads no mesh state.
+- Combined over this session: **23 passed, 1 failed** of the 24 targeted tests, the failure being main's
+  load-sensitive harness wait, not a VIEW-MESH key.
+
+14. **Rerun, no check change.** Same reasoning as decisions 12 and 13: the waits and the 1.15 ratio are checks
+    (forbidden to edit); the code path with the toggle off is unchanged.
