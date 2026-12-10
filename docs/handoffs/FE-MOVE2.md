@@ -216,6 +216,22 @@ Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
    number lands under 5 % (each would be a retune). `move2.py finish` only accepts a byte-identical `.inp`, so no
    result can come from a different mesh than the one solved. Frame 83 stays queued so the table can be completed.
 
+13. **Option (a), by the coordinator for Gabriel (12-10 04:05, DESIGN_LOCK section 0).** The refined field v5
+   (b7aa265e / `moving_midplate_v5`, front screw-hole edges now pass) stays in the twin with its `approximate` label
+   and the check's numbers in its note; no check change, no CAD change. Option (b), a small fillet on the groove-edge
+   corner where frame 107's +7.49 % sits, is recorded for Gabriel's next mid-plate CAD pass. Frames 83 and 38 are
+   finished on this mesh if Winder solves them by 08:30, else reported as pending.
+14. **`move2.py bg` gives the client a 14,400 s wait** (continuation 4). tools/fe's client waits `timeout_s + 120 s`
+   from submission, queue included, and the runner clamps every solve to 7,200 s (`run2/coord/winder_runner.py`),
+   so a 7,200 s client behind two 35 to 55 min frames would be orphaned again, and an orphan cannot be read back
+   (gmsh re-meshes differently, `finish` refuses). The longer wait changes nothing on Winder. Alternative: queue only
+   when the queue is empty (would need someone at the PC).
+15. **The two related test failures** (Gabriel: fix them or show they are the known main-red one). The demo-export
+   outlier is fixed by Decision 10: `tools/fe/test_fe.py::test_fe_field_demo_export` passes on this branch (1 passed,
+   1.9 s, 12-10 04:06). The browser self-check is `px2_twin/web/3d/test_fe_tex.py`, whose only failing check run
+   alone is `moving.hot_spot_ok` (Decision 11): that file is listed in `run2_state/MAIN_RED.md` (12-10 03:30) as red
+   on main on its own, and FIX-FETEX is queued for it. Not changed here.
+
 ## Next steps
 The check fails (frame 107, governing peak +7.49 %): the task stops at needs_human. For the full table:
 1. Frame 83 is re-queued (detached tools/fe client, 7,200 s wait, key `dd773fbd7626445a`), behind its own orphan
