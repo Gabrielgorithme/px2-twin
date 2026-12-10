@@ -55,7 +55,52 @@ partly on disk from the failing run before it, so this run does not prove that a
 above is the proof that the TWIN-COCK cost is gone. If a cold run under load is still slow, the next thing to look at
 is the 90 s in section 2 (`before_2` -> `before_3`).
 
+## Second cause (coordinator addendum 12-10): `moving.hot_spot_ok`, after FE-EXPORT's re-export
+Session 2 (12-10, branch rebased on main 19528999). Scripts in the session scratchpad; every number below is
+`simulated` (computed from the committed field files), checked against the page's own numbers.
+
+**Reproduced offline, exactly.** The check (`ws_v/a/fe_check.js` 9a, GPU-MOVE Decision 2) takes the highest-u vertex
+within 5 mm of the front pin's point on the lower wall (|x - x_pin| <= 5, |z - 14.9| <= 5) at samples 82, 92 and 107,
+and requires its travel between samples to match the pin's within one station (0.95 mm). From
+`_check/moving_5samples.f32` and `dmesh_77e3592d0e12.pos.f32`:
+
+| data | sample 82 | 92 | 107 | diff 82->92 | diff 92->107 |
+|---|---|---|---|---|---|
+| main now (FE-EXPORT v3 field, dmesh 77e3592d0e12) | hot - pin -0.642 mm | +0.155 | -0.911 | 0.798 | **1.066** (> 0.95) |
+| before FE-EXPORT (6450b136^, field mv_9dc8ef79c64d, dmesh 944c0ad69b2c) | -0.700 | -1.122 | -0.201 | 0.422 | 0.921 |
+
+The 0.422 / 0.921 row is GPU-MOVE's own measured pass, so the offline method matches the page.
+
+**Not the mapping, not the rear pin.** The check file equals `live_u` recomputed from the moving textures to 0.0; the
+card already matches it (probe max |err| 1.2e-7). Inside the window the field is the front pin's alone: rear-pin-only
+u <= 0.002 against 0.06-0.13 at the hot vertex, and the front-pin-only argmax is the same vertex at all three samples.
+
+**The cause: the argmax is a mesh-point pick on a flat top, and it passed before by 0.029 mm.** Sweeping the front
+pin over stations 95-155 (every 0.25 station) and taking the check's argmax each time:
+- the hot vertex sits -4.1 to +1.3 mm from the pin (sd 0.63 mm) on the new data, -5.0 to +1.0 mm (sd 1.03 mm) on the
+  old; it hops between display-mesh vertices (new wall-face spacing 0.62 mm median, 0.71 mm max; old 0.23 / 0.56);
+- over every pair of pin positions 15-40 mm apart (the check's pairs are 18.8 and 33.7 mm apart), the 0.95 mm rule
+  fails for **27.2 % of pairs on the new data and 29.5 % on the old**. With 2.5 mm it fails 0.8 % (new) / 9.0 % (old).
+- At sample 92 the top three wall values are within 0.6 % of each other over 2.1 mm (0.12337 at x -126.865,
+  0.12278 at -125.621, 0.12265 at -124.914): which of them wins decides the result.
+
+So FE-EXPORT's re-solve on the final CAD (new mesh, the tie to OutPlateV2, a coarser wall face in the display mesh)
+moved the pick at sample 92 by 1.28 mm and at 107 by 0.71 mm. Neither the old nor the new field is wrong there; the
+check is a coin toss at roughly 3 to 1 in favour on either data, and the old data drew a pass. I tried two steadier
+measures offline to have one ready: the centre of the top-10 % band (fails, 1.6-2.0 mm on both data) and a fitted shift
+of the whole wall profile (fails 68-77 % of pairs: the profile changes shape as the pin moves, not only place). Neither
+is a better check.
+
+**Not changed:** no data re-export or re-pick of the display mesh to land a pass (that would be tuning the data to
+three fixed samples: on the old, finer wall mesh the rule fails just as often), and no change to the check or its
+0.95 mm. DESIGN_LOCK section 1 forbids redefining a check and the addendum forbids moving 0.95 mm, so this part goes
+to Gabriel (see the result block's decision card).
+
 ## Decisions
+- **Hot-spot failure: stop for Gabriel, change nothing.** Alternatives: re-pick the display mesh or the five samples
+  until the argmax passes (gaming three fixed points; fails ~28 % of pin positions anyway), relax the tolerance or
+  replace the argmax (a check change, section 1). The evidence above shows the check, not the twin, is what fails, so
+  the choice between keeping, loosening or dropping this one sub-check is his (or the coordinator's under section 5).
 - **Fix the cost, not the wait.** Alternatives: raise the 600 s wait (forbidden, DESIGN_LOCK section 5), or compute
   the cushions only on request (changes TWIN-COCK's answer contract). I chose to make the same computation cheap. It
   disturbs nothing: the poses are bit-identical, with no new key and no version bump.
