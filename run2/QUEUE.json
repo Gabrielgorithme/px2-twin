@@ -2644,7 +2644,7 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [],
-   "tests": "tests/test_line_endings.py tests\test_drift.py tests\test_drift_classification.py tests/test_cycle_contract.py",
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py tests/test_cycle_contract.py",
    "title": "Clean out the old limb numbers (Gabriel 12-10): schema defaults 20 mm / scaled_25mm, drift docs '25x5'/'20 mm ripped', anything current quoting 20/25 mm; frozen and history files untouched; p2_pick byte-identical",
    "spec": "run2/specs/LIMB-CLEAN.md; run2/DESIGN_LOCK.md section 1 (frozen files) and 2; docs/tests/limb_bending_2026-12-09.md; docs/handoffs/FE-LIMB.md",
    "acceptance": [
