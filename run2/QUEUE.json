@@ -2654,6 +2654,22 @@
    ]
   },
   {
+   "id": "TWIN-FIX3",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": ["LIMB-CLEAN"],
+   "tests": "tests/test_line_endings.py tests/test_twin_ui.py tests/test_drift.py tests/test_cycle_contract.py px2_twin/sims/carriage_statics/test_sim.py",
+   "title": "Fix three twin mismatches (Gabriel 12-10): front page opens on p2_sized not p2_pick; carriage string seat y +-10 -> CAR-W tooth y +-3.9-5.9; carriage side load 197.5 vs CAR-W 142.9 N reconciled and joint preload margin re-checked",
+   "spec": "run2/specs/TWIN-FIX3.md; run2/DESIGN_LOCK.md section 1 (front-page build, look lock); C:/PX2work/run2_state/APPROXIMATIONS_2026-12-10.md; docs/handoffs/TWIN-SNAP.md; docs/established/CAR-W.md; docs/handoffs/STR-MODEL.md",
+   "acceptance": [
+    "The twin and the default API build open on p2_sized, p2_pick still selectable; every dependency on the default listed and handled; no budget loosened; front-page headline numbers before/after stated; look unchanged.",
+    "Carriage string seat moved to the CAD tooth, with before/after rear-stop force, hand force, cocking strain and any margin using them.",
+    "Carriage side load reconciled (both derivations shown) and the joint preload margin re-checked; a margin under 1.0 stated in the handoff's first lines; no CAD or screw change.",
+    "docs/handoffs/TWIN-FIX3.md with ## Decisions and before/after tables."
+   ]
+  },
+  {
    "id": "VIEW-MESH",
    "tier": 2,
    "mode": "auto",
