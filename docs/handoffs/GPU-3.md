@@ -183,3 +183,20 @@ Continuation 5 (12-10 17:23-, after the orchestrator's merge with main failed `t
   A/B: main and its branch both had `fe_live_ok` false at 100 % CPU). The other `false` values in the JSON are
   informational (`gpu3.defaults_off.*` false = options off as required; `baked_peak_vertex.on_drawn_vertex`,
   `dmesh.legacy_fallback_flat_shading` are not in `pass`).
+- A/B with the same script on main 228ff659 (`C:/PX2work/main` checkout, nothing written there but ignored scratch),
+  18:06-18:22: page result at ~685 s, **passed** (`fallback_scale_calls` 1, `sample_step_ratio` 1.143, measured).
+- Merged branch again, 18:23-18:40 (CPU 88 %; a pytest quick run of mine shared the first minutes): page result at
+  ~990 s, same pair false (`fallback_scale_calls` 0, ratio 1.185), `gpu3_ok` true, no console error (measured).
+- Quick targeted tests 12-10 18:30: 19 passed (`tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py
+  -k "not browser_selftest and not export_all"`).
+
+## Next steps (after continuation 5)
+- Branch 2 of 2 runs failed {fallback_ok, sample_ratio_ok}, main 1 of 1 passed, but the branch runs were slower
+  (1 554 s and ~990 s vs ~685 s page time), so load is not separated from the branch yet. Before 228ff659 the branch
+  passed alone (16:01). Do not edit the thresholds or the 2 s fallback wait.
+- Next: run `scratch/fe_diag.py` (re-create from this note: the test's page and setup, wait 1 700 s, prints `FALSE`
+  keys; args `<repo> <out.json>`) on the branch and on `C:/PX2work/main` back to back in one quiet window, twice each.
+  If main passes and the branch fails at equal page times, the fallback miss is the branch's: check what GPU-3's
+  `fe_stress.js` does on `V.shot.setBolt` with `fe.scales = null` (fe_check.js 1307-1346: the `/api/fe_fields/scale`
+  call must happen within 100 x 20 ms) and whether `setLegendTrue`/held-line HTML runs on a shot change; with the
+  three options off nothing GPU-3 added should run there.
