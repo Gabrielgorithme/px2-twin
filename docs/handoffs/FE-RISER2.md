@@ -1,4 +1,4 @@
-# FE-RISER2: the riser solves that waited for Winder (sessions 1-2)
+# FE-RISER2: the riser solves that waited for Winder (sessions 1-3)
 
 **Plain summary (for Gabriel).** Every number is `simulated` (CalculiX on Winder) unless marked. Loads, supports and
 the fused-assembly model are FE-RISER's, unchanged (`docs/handoffs/FE-RISER.md` §2-3). Riser bodies quoted at
@@ -26,12 +26,17 @@ the fused-assembly model are FE-RISER's, unchanged (`docs/handoffs/FE-RISER.md` 
   frozen 5 % rule: p95 difference 3.8 % of the peak but max 12.3 MPa (48 % of a 26 MPa peak) on 62 vertices around
   the flange ring (-270, -70) and the bonded body-seat corner (-306, -17), steep-gradient support-model spots.
   So RiserRight's latched field is now its own solve (moved to `manifest.d/FE-RISER2.json`, no approximate tag).
-- **RiserRight shot (3beeac592c37e423) did not converge**: peak 41.9 MPa at (-274.82, -58.46, 20.92), +22.8 %
-  per halving, 1.45 mm from a ball of the 30-deg flange-ring chain (`riser_not_converged`), i.e. in a gap of that
-  chain at the ring edge (the dry fire hit the same gap; `riser_flange_ring_dense` closed it). The left shot reads
-  31.0 MPa converged at the mid-thickness spot. Not recorded in `results.json` (tests require every recorded
-  solve converged); numbers kept in `right_vs_mirror.json`. RiserRight shot and dry fire stay the tagged mirrors.
-  Every RiserRight stress is under 10 % of Sy 503 at the governing spot; nothing here is near a limit.
+- **RiserRight shot solved and converged (session 3, 4154930fc8d03446).** The first shot solve (3beeac592c37e423)
+  peaked at 41.9 MPa in a gap of the 30-deg flange-ring mask (+22.8 %, not converged); with the dense 10-deg ring
+  mask of the dry fire (`riser_flange_ring_dense`) it converges: peak **31.1 MPa** at (-267.53, -63.39, 23.16),
+  +1.0 % from local h 0.37 to 0.185 mm (3 passes, 460k nodes, 11.75 GB), vs the mirrored RiserLeft shot 31.0 MPa
+  (**+0.3 %**, 0.045 mm apart), twin +0.3 %, u 0.062 of Sy 503. Vertex by vertex the mirror fails the frozen 5 %
+  rule again (p95 4.0 %, max 33.7 % of the peak at support-model spots), so the shot is now its own solved field
+  too (`manifest.d/FE-RISER2.json`, no approximate tag). The unmasked 475.8 MPa at (-342.29, -57.19, 28.64) is the
+  mirror of the singular rear corner (masked, FE-RISER §4b).
+- **RiserRight dry fire:** see `## Next steps` (own solve launched in session 3).
+  Every RiserRight stress in latched and shot is under 7 % of Sy 503 at the governing spot; nothing there is near a
+  limit.
 
 ## Dry-fire spots at Sy 503 MPa (7075-T6 riser body)
 
@@ -63,13 +68,23 @@ applied 3790 N, equilibrium 0.00 %.
 
 ## Decisions
 
+10. **(Session 3) RiserRight shot and dry fire mask the flange ring densely; latched keeps its 30-deg mask.** The
+    shot peak sat in a gap of the 30-deg chain, exactly as the left dry fire did; the dense ring is the fix FE-RISER2
+    already used there. Latched converged with the 30-deg chain, so it keeps its solved key (7c3070cfe0b150e9).
+    `compare_right.py` and the own-solve twin entries use each solved case's own mask. Alternative: dense ring for
+    every state (re-solves latched for nothing).
+11. **(Session 3) `compare_right.py` keeps a state already compared with the same solve key.** Once a failing state
+    registers its own solve, the twin field is that solve: re-comparing would compare it with itself and "agree".
+12. **(Session 3) RiserRight shot registered from its own solve** (frozen vertex rule fails, peaks agree within
+    0.3 %), same as decision 7.
+
 7. **(Session 2) The strict vertex rule stands; RiserRight latched uses its own solved field.** The peaks agree
    (-0.4 %), but 62 vertices near the flange ring and the bonded seat corner differ by up to 48 % of the peak.
    Alternatives: widen the masks or loosen the rule until the mirror passes (that redefines a frozen check), or keep
    the mirror tagged (throws away a converged solve). Registering the solve disturbs nothing else.
 8. **(Session 2) The unconverged RiserRight shot record is left out of `results.json`** and the shot keeps the
    tagged mirror until a re-solve with the dense flange-ring balls. Alternative: record it (two tests fail on an
-   unconverged record) or quote 41.9 MPa (a ring-edge value, not a converged stress).
+   unconverged record) or quote 41.9 MPa (a ring-edge value, not a converged stress). Superseded by decision 12 (session 3: the re-solve converged).
 9. **(Session 2) `tools/fe/ccx.py` retries the Winder heartbeat read for ~5 s.** One colliding read made the client
    drop a request the runner had already taken (the pass solved on Winder for nobody). Alternative: leave it (each
    whole-riser pass risks being solved twice).
