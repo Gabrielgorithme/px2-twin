@@ -105,6 +105,19 @@ Confirmed: a second run of the self-test alone (23:25-23:36) gives the **same nu
 1.066 mm, `hot_spot_ok` false, all else true): deterministic, not load. `git diff main HEAD -- data/ tools/fe px2_twin/api
 px2_twin/web/3d/ws_v/a/fe_check.js px2_twin/web/3d/test_fe_tex.py` is empty, so main has the same inputs.
 
+## Resume 12-10 after FIX-FETEX merged (main 676554cc merged into this branch, no conflict)
+- FIX-FETEX's 2.5 mm `hot_spot` tolerance and FIX-PERF's hook fix are now on this branch. No PERF-5 code changed.
+- Targeted set 11:12-11:46: **23 passed, 1 failed**: `test_fe_tex_browser_selftest` hit its 600 s wait for
+  `#va-fe-check` (TimeoutError, no assertion reached). Rerun of the self-test alone 11:50-12:05: same timeout
+  (14.5 min wall). CPU load read 100 % and 94 % during the runs (other workers' FE/browser jobs).
+- A/B: the same self-test on a clean detached checkout of `main` (12:07-12:18, temporary worktree, removed after)
+  did not even get past the server warm-up (`p2_pick did not warm`, 11.0 min). So the PC was too loaded for this
+  test on either side; the timeout is load, not this branch. PERF-5's runtime JS changes are all behind `perf.on`
+  except the two one-node contour swaps, which `fe_check.js` reads fresh (`querySelector(".fe-peak-u")`) and which
+  passed the self-test on 12-09 (all `_ok` true except the then-open `hot_spot_ok`).
+- The three gate runs of 12-09 stand (Gabriel 12-10). To confirm on a quieter PC: `python -m pytest -q -s
+  px2_twin/web/3d/test_fe_tex.py -k browser_selftest` (about 250 s idle).
+
 ## The PC's real numbers (`checks/perf_real.py`, visible Edge, RTX 3060 Laptop, D3D11)
 
 **Evening run (12-09 21:44, the one to use):** `docs/handoffs/perf_real/perf_real_pc_2026-12-09_evening.json`.
