@@ -368,6 +368,10 @@ class TwinService:
 
         req = {"service": SERVICE_VERSION, "build_key": b.key, "contract": CONTRACT_VERSION,
                "shot_sim": SHOT_SIM.version, "bolt_gr": bolt_gr, "ea_kN": ea_kN, "n": n, "shapes": include_shapes}
+        # TWIN-MEAS: the answer's build block carries the measured inputs in force (labels read from
+        # data/twin/measured_inputs.json, the preset, data/string_spec.json); their digest keeps a cached answer honest
+        req["measured"] = hashlib.sha256(json.dumps(measured_inputs(b.res.design, b.defn), sort_keys=True)
+                                         .encode("utf-8")).hexdigest()[:16]
         if ringdown:  # TWIN-RING: only then, so that every earlier answer keeps its key
             from px2_twin.twin.ring import RING_VERSION
 
@@ -412,11 +416,6 @@ class TwinService:
                         tmp.write_text(body, encoding="utf-8", newline="\n")
                         tmp.replace(path)
                     status = "computed"
-        # TWIN-MEAS: the measured inputs in force for this build (data/twin/measured_inputs.json, the preset's
-        # E_provenance, data/string_spec.json's provenance), added on every serve and not kept in the cached answer,
-        # whose key does not cover those files. Labels only: no number of the answer depends on them.
-        mi = json.dumps(measured_inputs(b.res.design, b.defn), separators=(",", ":"), allow_nan=False)
-        body = body[:-1] + ',"measured_inputs":' + mi + "}"
         parsed = None
         eff = fs = sig = None
         if fe:
@@ -505,7 +504,10 @@ class TwinService:
         bs = b.res.summary.get("build", {})
         body["build"] = {"name": b.name, "label": b.defn.get("label"), "definition_file": bs.get("definition"),
                          "definition": b.defn, "notes": list(b.defn.get("notes", [])), "cache_key": b.key,
-                         "provenance": bs.get("provenance")}
+                         "provenance": bs.get("provenance"),
+                         # TWIN-MEAS: the measured inputs in force (count, names, sources; px2_twin/twin/measured.py).
+                         # Labels only: no number of the answer depends on them.
+                         "measured_inputs": measured_inputs(b.res.design, b.defn)}
         body["twin_request"] = {"build": b.name, "bolt_gr": bolt_gr, "dry_fire": bolt_gr is None, "ea_kN": ea_kN,
                                 "n": n, "include_shapes": include_shapes, "service_version": SERVICE_VERSION}
         if ringdown:

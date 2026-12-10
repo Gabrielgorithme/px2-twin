@@ -24,9 +24,9 @@ Build `p2_pick` (the twin's default), 250 gr, EA 300 kN, smooth answer n 241. Fr
 | first damage | 0.78 % (260 N measured, strain derived) | `data/twin/measured_inputs.json`; cited in the presets' `limb_strain_target` note (same generator) | same doc; Gabriel kept 0.77 % |
 | string datasheet | Dynaflight 97 6700 ft/lb (0.2221 g/m per strand), Halo .017 / .030 serving d, break, g/m | `data/string_spec.json` `materials.string.provenance` (measured: fibre, ft/lb, g/m) and `materials.servings.*.provenance`, written by `docs/strings/str_size.py` (output identical apart from the labels, checked) | BCY Bowstring / Crossbow / Serving pages |
 
-- The answer carries `measured_inputs` (count, names, items with value, what was measured, source, why it is in force),
-  built by `px2_twin/twin/measured.py` on every serve. It is not stored in the cached answer, because the answer's key does not
-  cover those files. It adds labels only.
+- The answer's `build` block carries `measured_inputs` (count, names, items with value, what was measured, source, why it
+  is in force), built by `px2_twin/twin/measured.py`. A digest of that block is part of the answer's request key, so a
+  cached answer can never show stale labels. It adds labels only.
 - `draw_force`'s `draw_brace_tension` note now names the bench test when E is measured at 35.0. An assumed E keeps the
   old note word for word. **No `validation_level` flipped**: since STR-06 the draw_force rows are `simulated` whatever
   `E_provenance` is (a computed force is not a measurement). That rule stays.
@@ -103,3 +103,10 @@ full-draw strain 0.761 % against 0.77 % (PASS, simulated). **No validation_level
   in `slider_outlines`).
 - **Window.** The close-up's window now extends down to the lowest pin (the stowed front pin is at z -4.1), so in the
   stow the view zooms out slightly. Upright, the window is unchanged.
+- **`measured_inputs` lives in the answer's `build` block, not at the top level** (rework after the merge suite failed).
+  The first attempt spliced a top-level `measured_inputs` key into every served answer. `tests/test_twin_api.py` compares
+  the answer, minus its service blocks (`shot`, `build`, `cache`, `twin_request`), field for field with
+  `CycleModel.timeline()`, so the extra key failed 5 tests. The alternative was to add the key to the test's list of
+  service blocks, but rule 6 forbids editing a test so that it passes, and the labels describe the build anyway. They now
+  sit in `build.measured_inputs` (`series.js` `measuredOf` reads them there), and their digest joins the request key.
+  Cost: each answer cached on disk before this change is computed once more. No number changes.

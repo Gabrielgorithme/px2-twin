@@ -100,10 +100,10 @@ export function niceTicks(lo, hi, n = 4) {
   return t;
 }
 
-// TWIN-MEAS: the measured inputs in force, from the answer's measured_inputs (px2_twin/twin/measured.py; DESIGN_LOCK 2):
+// TWIN-MEAS: the measured inputs in force, from the answer's build.measured_inputs (px2_twin/twin/measured.py; DESIGN_LOCK 2):
 // count, names, a short phrase and a tooltip with each item's measurement and source. No answer block: none measured.
 export function measuredOf(P) {
-  const items = P?.measured_inputs?.items || [];
+  const items = P?.build?.measured_inputs?.items || [];
   const names = items.map((x) => x.name);
   const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   return {
