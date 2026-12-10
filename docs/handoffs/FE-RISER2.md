@@ -118,7 +118,10 @@ Left:
 - RiserRight dry fire own solve: `riser_right_case(dry_fire_EA300_E40)` now carries the mirrored slot-end balls
   (refine h 0.3, peak_in, h_peak 0.15) and the dense ring mask; cache key **d77bae93db29836a**. Session 3 launched
   `python docs/fe/riser/run_fe_riser.py --stage s3:right:dry_fire_EA300_E40` (pass 1 back at 02:22, pass 2 sent to
-  Winder 02:23). Re-ask the same command: `tools/fe` returns the cached result or resumes; never launch it twice
+  Winder 02:23). Pass 2 had not come back after 41 min (pass 1: 287 s of CalculiX; the runner heartbeat was fresh
+  and no request was left in the queue, so it was probably queued behind another agent's job). Session 3 stopped its
+  client at 03:05 at the end of its budget: passes do not resume, so the next session solves from pass 1 again (about
+  25-35 min if Winder is free; Winder is back only until 12-10 10:00). Re-ask the same command: `tools/fe` returns the cached result or resumes; never launch it twice
   while one is running (check `C:/PX2work/fe_cache/d77bae93db29836a/progress.json`). Then
   `python docs/fe/riser/compare_right.py` (keeps latched and shot, compares dry fire),
   `python docs/fe/riser/register_fields.py`, `python -m tools.fe export-all` twice, targeted tests. If the mirror
