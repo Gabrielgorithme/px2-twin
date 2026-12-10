@@ -397,3 +397,13 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
   (`scratch/fetex_c9b.log`). `sample_step_ratio` **1.122** (≤ 1.15, steps 647.7 / 726.9 ms), `dmesh_ok` true,
   `pass` true, `console_errors` []. Over this session all **24 of 24** targeted tests have passed: 23 in the full
   targeted run, plus the self-test alone.
+
+## Continuation 10 (12-10 22:41-22:50): perf rework rerun, no code change
+
+- The rework note quotes `test_perf_harness_desktop_and_phone` failing on a Python-side assert while the in-page JSON
+  reads `pass` true and `console_errors` [], the same-run timing ratio seen in continuation 6. Main has no new commits.
+- `test_perf.py` alone, unchanged (22:42-22:46, PC at 91 % CPU at the start, measured): **4 passed, exit 0**,
+  `fe_on_vs_off` **1.1221** (limit 1.15), `scen_d_vs_c` **0.9458** (`scratch/perf_c10.log`). Across sessions this
+  ratio has read 1.053-1.158 on unchanged code, so the load sets it, not VIEW-MESH.
+
+17. **Rerun only, no change to the check or the code**, for the reasons in decisions 13-16.
