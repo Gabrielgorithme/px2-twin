@@ -678,6 +678,12 @@ export function registerDefaultOverlays(reg) {
       if (!el) return;
       el.hidden = !on;
       if (!on || !ctx.contract) return;
+      // PERF-2: the panel reads only the contract's checks, its audit records and the active sim; rebuilt only when one of them changed
+      // (was at every step: ~0.8 ms, the largest part of the overlay stage after the arrows were pooled)
+      const sig = `${ctx.frame?.sim}|${ctx.contract.checks.length}|${JSON.stringify(ctx.contract.audit || null)}`;
+      if (el._px2Contract === ctx.contract && el._px2Sig === sig && el.childElementCount) return;
+      el._px2Contract = ctx.contract;
+      el._px2Sig = sig;
       const bySim = {};
       for (const c of ctx.contract.checks) {
         const s = (bySim[c.sim] ||= { PASS: 0, WARN: 0, FAIL: 0, list: [] });

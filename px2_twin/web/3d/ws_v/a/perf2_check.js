@@ -146,7 +146,7 @@ export async function measurePerf2Checks(V, renderer, ref) {
     const forceMats = new Set();
     for (let k = 5; k < 205; k++) {
       V.setSample(steps[k]);
-      if (k % 20 === 0) V.draw(); // uploads happen at render: count them
+      V.draw(); // uploads and disposals both settle at render: count after it
       const g = memGeoms(renderer);
       gMin = Math.min(gMin, g); gMax = Math.max(gMax, g);
       mMax = Math.max(mMax, reg.materialsCreated());
