@@ -60,7 +60,27 @@ Backend (`tests/test_fe_superposition.py`, generated fields = synthetic test dat
 - Timing (shared PC under load, measured): K = 2, 39,768 vertices, 241 samples: gram 26 ms once, peak_u 156 ms;
   K = 3: 51 ms, 449 ms (the reference's 81 ms was on an idle PC).
 
-Viewer (`?fecheck=1`, headless Edge SwiftShader): BROWSER_NUMBERS
+Viewer (`?fecheck=1`, headless Edge SwiftShader): section 10 of `fe_check.js` (`res.superposition`), on the mid plate's
+drawn display mesh (14,690 vertices), three generated basis sets (synthetic test data) whose reference combination is
+the plate's `.u.f16` x 455, loaded through the page's own loader from blob: URLs:
+- GPU `u` vs the CPU reference `vM(sum w_k s_k) / 455` at every vertex: reference weights (1, 1, 1) 1.49e-7,
+  changed ratio (1.4, 0.5, 1.0) 1.49e-7, a zero weight (1.2, 0, 0.8) 1.64e-7 (limit 2e-3); all drawn in mode 2,
+  14,690 / 14,690 points. Reference combination vs `.u.f16`: 2.2e-4 (limit 2e-3).
+- A changed ratio changes the picture: probe vertices 0 and 114 swap order (u 0.0108 < 0.0413 at the reference,
+  0.1681 > 0.0155 at the changed ratio).
+- "Baked (1.0x)": mode 1, vs `.u.f16` 1.19e-7.
+- 60 sample steps with new weights each: 0 bufferData, 0 bufferSubData, 0 texImage2D, 0 texSubImage2D,
+  0 texStorage2D, 0 compileShader (the basis texture goes to the card when the field is first shown).
+- Programs: mode 2 adds 2 (one per look); a multi-load part draws with 2 looks x 2 modes = 4. The page total of
+  mode 1 + 2 programs is 6, because FE-DMESH's flat display meshes already give mode 1 four variants (2 looks x
+  smooth twin parts / flat display meshes); see decision 10.
+- Old guard 6c (multi-load summary without a basis): drawn baked, scale 1, peak diff 1.5e-8, reason "multi-load field:
+  basis tensors not loaded, shown at its baked load". Every other GPU-1 / FE-DMESH / FE-LIVE flag stays true.
+- The whole page check still reports `pass: false` because of `moving.hot_spot_ok` (frame 107: hot spot 1.18 mm from
+  the pin, station 0.95 mm), which is red on main too (FE-MOVE2 handoff, `run2_state/MAIN_RED.md`, FIX-FETEX); GPU-2
+  does not touch moving fields.
+- Timing: on the shared PC (merge suite and other agents running) the page took 393 s to boot, so the test's 600 s
+  wait ran out before the check finished; my own driver (`scratch/drive_fecheck.py`, 1,100 s wait) got the result.
 
 ## Decisions
 1. **Field without basis tensors (v1.1) answers `not_scalable`, shown baked, instead of the old u_ref x max weight.**
@@ -90,3 +110,7 @@ Viewer (`?fecheck=1`, headless Edge SwiftShader): BROWSER_NUMBERS
    shown at its baked load"** rather than the server's live status next to a baked picture.
 9. **`scale` of a multi-load answer is the largest |weight|** (documented "not a peak factor"); the page never uses it
    for a multi-load field (mode 2 uses `weights`, mode 1 draws it at 1.0x).
+10. **"At most 4 FE shader programs" read per part: mode 2 adds at most 2 (one per look), so a multi-load part uses
+    2 looks x 2 modes = 4.** The page total of mode 1 + 2 programs is 6, because FE-DMESH draws display meshes flat
+    and twin parts smooth (two mode-1 variants per look). The spec's "<= 4 in total" predates that split; merging the
+    variants would change FE-DMESH's shading, outside this task. GPU-MOVE's moving check already counts 5 the same way.
