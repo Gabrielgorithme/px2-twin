@@ -41,6 +41,10 @@ No test file needed an edit: all their launches go through `dump_dom` or `Headle
    cleanly; a 0.25 s poll is simple. Cost: no FIFO order, so with 4+ waiters one can lose several turns in a row.
 5. **Re-entry is per process, not per thread.** The harness is single-threaded; per process is what the spec asks.
 6. **`release()` logs before it unlocks**, so the `.log`'s order is the lock's order (the unit test checks it).
+7. **No `established` lines in the result (rework 12-10).** This task is Tier 1, so it is never audited. When the result
+   listed facts, the merge wrote `docs/established/BROWSER-LOCK.md` with "audit round 0 passed", and
+   `tests/test_twin_ui.py::test_audits_parse_the_established_first_lines` rejected it (correctly: no audit passed).
+   The fix is to report no facts. The test is left unchanged. This handoff keeps the facts.
 
 ## No threshold, wait, budget or check changed
 `git diff main -- px2_twin` touches only `checks/{browser_lock,test_browser_lock,headless_dump,browser_life,
