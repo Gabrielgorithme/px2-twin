@@ -210,3 +210,24 @@ Continuation 5 (12-10 17:23-, after the orchestrator's merge with main failed `t
   `fe_stress.js` does on `V.shot.setBolt` with `fe.scales = null` (fe_check.js 1307-1346: the `/api/fe_fields/scale`
   call must happen within 100 x 20 ms) and whether `setLegendTrue`/held-line HTML runs on a shot change; with the
   three options off nothing GPU-3 added should run there.
+
+Continuation 6 (12-10 18:41-, the A/B with main asked above):
+- **Server side ruled out (measured).** `discover_fe_fields` (read on every `/api/fe_fields/scale` call) interleaved 3x
+  per tree: branch 79-98 ms, main 79-102 ms median. bc_regions grow the field JSONs from 1.13 to 1.44 MB in all, but
+  JSON decoding is ~17 ms of a ~125 ms call (file stats dominate), and the 3.4 MB scale answer is byte-identical in
+  size on both trees (bc_regions are not in it). Endpoint under load: branch 0.84-0.95 s (one 3.4 s outlier),
+  main 0.72-0.85 s. Negligible, checked.
+- **Off-path shader made identical to main's** (decision above, commit c99c0206): edge-smoothing and legend-true code
+  only under `FE_EDGE` / `FE_TRUE`. Section 10 alone after the change (`scratch/g3run.py`, 18:50-18:54, measured):
+  pass, no console error; edge 8 px changed, 0 further than 1 px, check-page uniform 0; legend-true pixel = swatch
+  (0, 185, 255) at 0/255 in both looks, off-on-off hash identical (8491eda1 / 8d8220a9); 60-step sweep no compile,
+  no upload; defaults off.
+- **Full self-check A/B in one loaded window** (`scratch/fe_diag.py`, CPU 70-100 % from other sessions, measured):
+  branch c99c0206 18:55-19:08, page ~774 s: false only `fe_live.fallback_ok` (`fallback_scale_calls` 0);
+  `dmesh.sample_step_ratio` 1.135 (passes 1.15); `gpu3_ok` true, no console error.
+  Main 93938b5d (`C:/PX2work/main`) 19:08-19:25, page ~978 s: **false `fallback_ok` (0 calls) and `sample_ratio_ok`
+  (1.39)**, the same pair. So the pair fails on main too under this load; it is not GPU-3's. The other false keys in
+  both JSONs are informational (not in `pass`), as noted for continuation 5.
+- Quick targeted tests 12-10 18:52: 23 passed (`tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py
+  px2_twin/web/3d/ws_v/a/test_va_look.py -k "not browser_selftest and not export_all"`).
+- Thresholds, the 600 s test wait and the 2 s fallback wait unchanged.
