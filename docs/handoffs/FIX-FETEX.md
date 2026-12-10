@@ -91,6 +91,13 @@ measures offline to have one ready: the centre of the top-10 % band (fails, 1.6-
 of the whole wall profile (fails 68-77 % of pairs: the profile changes shape as the pin moves, not only place). Neither
 is a better check.
 
+**Browser run on the rebased branch** (`python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py`, 12-10 01:01-01:30,
+log `scratch/fetex_run1.log`): 14 passed, 1 failed (`test_fe_tex_browser_selftest`). The only false keys are
+`moving.hot_spot_ok` (and the `pass` flags above it): hot_spot diff 0.798 / **1.066** mm, the same as the offline
+numbers. Everything else is true: `dmesh.sample_step_ratio` **1.116** (<= 1.15), `fe_live.fallback_scale_calls` 1
+with `fallback_ok` true, 0 console errors, self-test `end` at 705.3 s on the page clock (`before_9` 412.1 s), finished
+inside the test's wait. So the TWIN-COCK timeline cost (cause 1) is gone and hot_spot is the only thing left.
+
 **Not changed:** no data re-export or re-pick of the display mesh to land a pass (that would be tuning the data to
 three fixed samples: on the old, finer wall mesh the rule fails just as often), and no change to the check or its
 0.95 mm. DESIGN_LOCK section 1 forbids redefining a check and the addendum forbids moving 0.95 mm, so this part goes
