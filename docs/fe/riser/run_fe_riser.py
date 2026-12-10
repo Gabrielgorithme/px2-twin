@@ -521,6 +521,10 @@ def riser_right_case(lc: dict) -> dict:
     # left dry fire did: the shot (and dry fire) mask the ring densely like riser_dry_case; latched keeps its solved key
     nc = base["not_converged"] if lc["name"] == "latched_E40" else riser_flange_ring_dense()
     c["not_converged"] = [dict(n, at_B=_mp(n["at_B"])) for n in nc]
+    if lc["name"] == "dry_fire_EA300_E40":  # the slot ends of riser_dry_case, mirrored (the dry fire's governing spot)
+        c["refine"] = list(c["refine"]) + [{"at": _mp(p_), "r": 2.5, "h": 0.3} for p_ in RISER_SLOT_SPOTS]
+        c["peak_in"] = list(c["peak_in"]) + [{"ball": [*_mp(p_), 3.0]} for p_ in RISER_SLOT_SPOTS]
+        c["h_peak"] = 0.15
     if WHERE == "local":  # session 4: fits the MSI (PARDISO needed ~13 GB); FE-RISER2: PARDISO on Winder
         c["solver"] = "ITERATIVE CHOLESKY"
     return c
