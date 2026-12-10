@@ -412,5 +412,76 @@
     ]
    }
   ]
+ },
+ "convergence_front_holes_first": {
+  "method": "station model with the sample's pins as flat 3 mm patches (as conv), spots h 0.5; coarse: the first run's conv_<idx>_h0.5 (front holes: MID-BR's h 0.4 balls only, edge rings at the plate h); fine: convf_<idx>_fh0.25 (FRONT_BALLS r 2.0 at h 0.25); u = vm / 455; surface within 2.0 mm of the hole axis; peak_change_own_pct: each mesh's own surface-node peak; off_edge_rings drops nodes within 0.3 mm of both a face and the hole wall; the h 0.125 partner failed on Winder (out of memory)",
+  "rows": [
+   {
+    "sample": 83,
+    "spot": "front_hole_10.28_18",
+    "n_surface_nodes": 406,
+    "peak_u_coarse": 0.04036,
+    "peak_u_fh0p25_own": 0.02208,
+    "peak_change_own_pct": 82.79,
+    "peak_at_coarse": [
+     9.68,
+     7.5,
+     19.46
+    ],
+    "peak_at_fh0p25": [
+     9.68,
+     7.5,
+     19.46
+    ],
+    "max_pointwise_du": 0.01828,
+    "max_pointwise_du_off_edge_rings": 0.00194,
+    "keys": [
+     "863fa7575701d3ec",
+     "f69554c6311862dc"
+    ],
+    "n_nodes": [
+     174626,
+     198425
+    ]
+   },
+   {
+    "sample": 83,
+    "spot": "front_hole_9.5_0.97",
+    "n_surface_nodes": 350,
+    "peak_u_coarse": 0.04031,
+    "peak_u_fh0p25_own": 0.01565,
+    "peak_change_own_pct": 157.51,
+    "peak_at_coarse": [
+     8.12,
+     3.5,
+     1.79
+    ],
+    "peak_at_fh0p25": [
+     11.0,
+     7.5,
+     0.43
+    ],
+    "max_pointwise_du": 0.02835,
+    "max_pointwise_du_off_edge_rings": 0.00254,
+    "keys": [
+     "863fa7575701d3ec",
+     "f69554c6311862dc"
+    ],
+    "n_nodes": [
+     174626,
+     198425
+    ]
+   }
+  ],
+  "pending": [
+   {
+    "sample": 107,
+    "keys": [
+     "64144b3f29f8e10b",
+     "3e0a62ccc89320c8"
+    ],
+    "why": "no finished result in the cache under key 3e0a62ccc89320c8 (C:\\PX2work\\fe_cache\\3e0a62ccc89320c8)"
+   }
+  ]
  }
 }

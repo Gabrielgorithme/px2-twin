@@ -449,6 +449,63 @@ def convf() -> dict:
     return rows
 
 
+def convf_first() -> list:
+    """Front-hole two-density pair from cached solves only (continuation 6): the h 0.125 partner failed on Winder
+    (CalculiX u_realloc while building the matrix structure, 308,028 nodes), so the coarse partner is the first run's
+    conv_<idx>_h0.5 (same pins and spots; front holes only MID-BR's h 0.4 balls at y 5.5, so the hole-edge rings at
+    the plate's h) and the fine one convf_<idx>_fh0.25 (FRONT_BALLS at h 0.25, the station and truth meshes).
+    Same metrics as convf; samples whose two solves are not both cached are listed as pending."""
+    from tools.fe.twin import fe_surface
+    rows, pending = [], []
+    c0, cf = dict(_jobs("conv")), dict(_jobs("convf"))
+    for idx in (83, 107):
+        k1, k2 = _key(c0[f"conv_{idx}_h0.5"]), _key(cf[f"convf_{idx}_fh{H_FRONT:g}"])
+        try:
+            r1, r2 = fe.load(k1), fe.load(k2)
+        except Exception as e:                                  # not cached: pending, never solved from here
+            pending.append(dict(sample=idx, keys=[k1, k2], why=str(e)[:120]))
+            continue
+        f1, f2 = r1.fields(), r2.fields()
+        t1 = f1["tets"][f1["body"] == 0]
+        _, used = fe_surface(t1, full=False)
+        X = f1["nodes"][used].astype(float)
+        u1 = f1["vm"][used] / S.ALLOWABLE_MPA
+        t2 = f2["tets"][f2["body"] == 0]
+        vm2, _ = interpolate(f2["nodes"], t2, f2["vm"], X)
+        u2 = np.maximum(vm2, 0.0) / S.ALLOWABLE_MPA
+        _, used2 = fe_surface(t2, full=False)
+        X2 = f2["nodes"][used2].astype(float)
+        u2o = f2["vm"][used2] / S.ALLOWABLE_MPA
+        m2s = _front_masks(X2)
+        for name, m in _front_masks(X).items():
+            (cx, cz), rh = [(h, r) for h, r in MB.FRONT_HOLES if name == f"front_hole_{h[0]:g}_{h[1]:g}"][0]
+            d_ring = np.minimum(np.abs(X[:, 1] - 3.5), np.abs(X[:, 1] - 7.5))
+            d_wall = np.abs(np.hypot(X[:, 0] - cx, X[:, 2] - cz) - rh)
+            off = m & ~((d_ring < 0.3) & (d_wall < 0.3))
+            i1 = int(np.nonzero(m)[0][np.argmax(u1[m])])
+            j2 = int(np.nonzero(m2s[name])[0][np.argmax(u2o[m2s[name]])])
+            p1, p2o = float(u1[i1]), float(u2o[j2])
+            rows.append(dict(sample=idx, spot=name, n_surface_nodes=int(m.sum()),
+                             peak_u_coarse=round(p1, 5), peak_u_fh0p25_own=round(p2o, 5),
+                             peak_change_own_pct=round(100 * (p1 / p2o - 1), 2),
+                             peak_at_coarse=[round(float(v), 2) for v in X[i1]],
+                             peak_at_fh0p25=[round(float(v), 2) for v in X2[j2]],
+                             max_pointwise_du=round(float(np.abs(u1[m] - u2[m]).max()), 5),
+                             max_pointwise_du_off_edge_rings=round(float(np.abs(u1[off] - u2[off]).max()), 5),
+                             keys=[r1["key"], r2["key"]], n_nodes=[r1["n_nodes"], r2["n_nodes"]]))
+            print(json.dumps(rows[-1]), flush=True)
+        del f1, f2
+        gc.collect()
+    _write("convergence_front_holes_first", dict(
+        method="station model with the sample's pins as flat 3 mm patches (as conv), spots h 0.5; coarse: the first "
+               "run's conv_<idx>_h0.5 (front holes: MID-BR's h 0.4 balls only, edge rings at the plate h); fine: "
+               "convf_<idx>_fh0.25 (FRONT_BALLS r 2.0 at h 0.25); u = vm / 455; surface within 2.0 mm of the hole "
+               "axis; peak_change_own_pct: each mesh's own surface-node peak; off_edge_rings drops nodes within "
+               "0.3 mm of both a face and the hole wall; the h 0.125 partner failed on Winder (out of memory)",
+        rows=rows, pending=pending))
+    return rows
+
+
 def _write(k: str, v) -> None:
     d = json.loads(OUT.read_text(encoding="utf-8")) if OUT.is_file() else {}
     d[k] = v
@@ -557,6 +614,8 @@ if __name__ == "__main__":
         conv()
     elif cmd == "convf":
         convf()
+    elif cmd == "convf_first":
+        convf_first()
     elif cmd == "finish":
         for sl in sys.argv[2:]:
             finish_from_frd(sl)
