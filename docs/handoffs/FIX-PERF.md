@@ -1,9 +1,11 @@
 # FIX-PERF: test_perf.py red on main since FE-MOVE2
 
-**Status: continue. No code or data changed yet. FE-MOVE2's data does not move any number the test checks (A/B
-below). Main's code passed the browser test once and failed it once, on the same branch: the failing check is the
-load-sensitive PERF-1 input-burst coalescing (`slider_hooks` 6, `strip_hooks` 6, required 1), not a size or frame
-budget. A cold build cache (FE-MOVE2 changed the build key) adds a second failure mode, the 600 s warm limit.**
+**Status: fixed in code (`px2_twin/web/3d/viewer.js`, `onFeReady`). No budget, wait, check, data or test changed.
+The red is the PERF-1 input-burst check (`slider_hooks`/`strip_hooks` must be 1), which fails only on a loaded PC:
+FE loads started in the FE-stress scenario land after the check has switched FE colours off, and each arrival ran
+the frame hooks and a full repaint inside the burst window. FE-MOVE2's data is neutral on every number the test
+checks (A/B below); a cold build cache after FE-MOVE2 (the build key changed) is a second, separate failure mode
+of the 600 s warm limit.**
 
 ## What was measured (all `measured`, this PC, 12-10 08:05 to 09:10, CPU load about 60 % from other agents)
 
@@ -41,25 +43,56 @@ budget. A cold build cache (FE-MOVE2 changed the build key) adds a second failur
    fetches less moving data than at 8a1baf2c90, not more.
 
 ## Cause
-The spec's suspect (the 2 x 31.88 MB split) is ruled out by (4) and (5). The reproducible failure mode is (1)+(2): the
-first server after FE-MOVE2 has to rebuild p2_pick, and on this loaded PC that exceeds the fixture's 600 s warm limit.
-The background suite runs with the persistent cache (`suite_persist_builds: true`, entry written 07:14, before its
-07:20 start), so its red is not explained by a cold build; no failure tail of that run was kept, and the file is
-744.7 s long in `suite_durations.json`, which points to a load-sensitive run under the chunk's load. I could not
-reproduce a red with a warm cache, with either data set.
+1. **The failing check, by number (`measured`, this worktree, desktop perf-check page with Chrome
+   `Emulation.setCPUThrottlingRate` 4x to stand in for the loaded PC, `scratch/fixperf_throttle.py`):**
+
+   | viewer.js | slider_hooks | strip_hooks | required | report `pass` | fe_stress step median (ms) | wall (s) |
+   |---|---|---|---|---|---|---|
+   | main (689eb1de, = 8a1baf2c90 for this file) | 3 | 2 | 1 | false | 611.9 | 511 |
+   | this branch (aac0a535) | 1 | 1 | 1 | true | 643.2 | 576 |
+
+   Every other desktop check passed in both runs; the burst is the only failing key, as in the loaded run 5b below
+   (6 and 6 there, PC at about 60 % load from other agents).
+2. **Mechanism (read in code, confirmed by the A/B above):** `perf_check.js` scenario C turns FE colours on and
+   waits only until the mid-plate field and the scales are in, then measures and switches back to effort colours.
+   FE loads still in flight (priority field loads, `loadScales`, the moving lines) land later and call
+   `FEStressView.onReady`, which on main was `() => { _feReadyGen++; refreshEffort(); }`: `refreshEffort` runs
+   `runHooks("frame")` and `draw()` unconditionally. On an idle PC they have all landed before the burst
+   (unthrottled probe `scratch/fixperf_probe.py`: 0 arrivals and 1 hook in 32 bursts, old and new code alike); on a
+   loaded PC each arrival inside the two-frame burst window adds one `hook:frame`.
+3. **Why it showed up at FE-MOVE2:** the race is older than FE-MOVE2 (main's `viewer.js` path is unchanged from
+   8a1baf2c90). FE-MOVE2 moved nothing the test measures on a quiet PC (A/B in item 4 below: fe_stress 482.7 vs
+   489.0 ms/step, +1.3 %; refreshEffort 1.2 vs 1.3 ms) but it changed the build key, so the first runs after the
+   merge rebuilt p2_pick and ran this file under the heaviest load of the run (744.7 s in `suite_durations.json`);
+   the v5 display mesh adds 14 % triangles in the FE view (319,697 vs 280,505), which lengthens the FE scenario a
+   little. The spec's suspect, the 2 x 31.88 MB split texture, is not fetched at all (item 5).
 
 ## Decisions
-1. **No code, data, budget, wait or check change.** Alternatives: (a) lazy-load or float16-shrink the fine moving
+1. **Fix: with FE colours off, an FE data arrival is only noted (`S._feReadyMissed`), with no frame hooks and no
+   repaint; turning FE colours on bumps `_feReadyGen` once and repaints with everything that landed.** With FE
+   colours on, `onReady` behaves exactly as before (gen++, `refreshEffort()`). Checked first that nothing on screen
+   reads FE data with FE colours off: `applyAppearance` paints FE only under `S.feStressOn`, `renderEffortLegend`
+   and `effortPanel` build FE html only under it, and the workstation contour (`ws/workstation.js` `renderContour`)
+   draws FE only when `feStressOn`. So the twin's look is unchanged in both modes. Two `perf.count` keys
+   (`fe.ready`, `fe.ready.off`) are added; they only count when `perf.on` (the perf-off check still sees an empty
+   report). Alternatives: (a) coalesce `onReady` to one call per animation frame also with FE on (previous note) -
+   rejected: not needed for this failure, and it would delay FE repaints that `fe_check.js` / `test_fe_tex.py` time
+   against; (b) wait in `perf_check.js` until all FE loads land - forbidden (changes a wait/check); (c) cancel the
+   in-flight FE fetches when FE colours go off - more code, loses data the user will want on the next toggle.
+2. **No data, budget, wait or check change.** Alternatives: (a) lazy-load or float16-shrink the fine moving
    texture (spec routes) - rejected: the split files are not fetched by the twin, and the live fine file is already
-   one 10.66 MB file read by a Range prefix in lite; changing it would move the twin's look/accuracy for no gain;
-   (b) raise `WARM_TIMEOUT_S` - forbidden (DESIGN_LOCK section 1/5, task rule 6); (c) drop the display-only modules
-   `fe_fields.py`/`fe_moving.py` from the build fingerprint so an FE-display edit no longer forces a cold build - a
-   real improvement but it narrows a correctness guard and is outside this task: listed as an idea.
-2. **A/B by data swap, not a second worktree at 8a1baf2c90:** the only browser-relevant code diffs between the two
-   commits are the `fine2` branches in `fe_stress.js` / `fe_fields.py`, inert for an unsplit field, so swapping the 13
-   modified FE files isolates FE-MOVE2's data at the cost of one run (12 min) instead of a 500 MB checkout plus a
-   cold build.
+   one 10.66 MB file read by a Range prefix in lite; (b) raise `WARM_TIMEOUT_S` - forbidden (DESIGN_LOCK section
+   1/5, task rule 6); (c) drop the display-only modules `fe_fields.py`/`fe_moving.py` from the build fingerprint so
+   an FE-display edit no longer forces a cold build - a real improvement but it narrows a correctness guard and is
+   outside this task: listed as an idea.
+3. **Load stood in by CPU throttling** (`Emulation.setCPUThrottlingRate` 4x) rather than waiting for the PC to be
+   busy: it makes the race reproducible on demand and the A/B fair (same rate, same cached build, only `viewer.js`
+   differs).
+4. **A/B of FE-MOVE2's data by data swap, not a second worktree at 8a1baf2c90** (previous session): the only
+   browser-relevant code diffs between the two commits are the `fine2` branches in `fe_stress.js` /
+   `fe_fields.py`, inert for an unsplit field.
 
+## Earlier runs (previous session, before the fix)
 5b. **Third run, full targeted set alone** (`pytest -q -s tests/test_line_endings.py px2_twin/web/3d/test_perf.py
    tests/test_fe_move.py`, cache warm, main's data): **FAILED** `test_perf_harness_desktop_and_phone`
    (`assert res["pass"] is True`, desktop). Everything in the desktop report passes except
@@ -68,24 +101,3 @@ reproduce a red with a warm cache, with either data set.
    progress lines `.......` then `F.......`: 14 passed (line endings, the three static perf tests, all of
    `tests/test_fe_move.py`), 1 failed. Other desktop checks: refreshEffort paired reduction 92.3 % (>= 60), tree mismatches 0, console errors none, shadow checks pass.
 
-## Next steps
-Cause candidate for the 6 hooks (read in code, not yet proven by a run): `viewer.js:344` builds the FE view with
-`onReady: () => { ...; refreshEffort(); }`, and `refreshEffort()` (`viewer.js:910`) calls `runHooks("frame")` and
-`draw()` unconditionally. The FE view's background prefetch (`fe_stress.js` `_schedulePrefetch`, and the moving
-record attach at `fe_stress.js:643-646`) calls `onReady` when each field lands, even with the FE colour mode off. The
-burst check (`ws_v/a/perf_check.js:698-733`) resets the counters and waits two animation frames; under load the
-prefetch is still landing then, and each arrival adds one `hook:frame`. On an idle PC it has finished long before
-(runs 3 and 4: 1 and 1).
-1. Prove it: count `hook:frame` from `onReady` separately (temporary `perf.count("feReady")` in the onReady arrow) and
-   run the harness once (`-k harness`, about 12 min with the build cache warm).
-2. Fix candidate that keeps the look: coalesce `onReady` to one call per animation frame (rAF flag), and when FE
-   colour mode is off (`!S.feStressOn`) let a data arrival update state without `runHooks("frame")`/`draw()` (nothing
-   on screen reads FE data then; check `applyAppearance` and the frame hooks for FE reads before doing this).
-   No budget, wait or check changes.
-3. Build cache: copy `C:/PX2work/run2_state/twin_build_cache/p2_pick_f83307256b0246cfc79d331f*` into
-   `scratch/twin_cache/` before running (a cold build alone exceeded the fixture's 600 s on this PC). Any edit under
-   `px2_twin/{core,twin,sims,effort}/*.py` changes the key again; viewer JS edits do not.
-4. Then run the targeted set alone and quote its output here.
-
-Logs of this session (ignored by git): `scratch/perf_main.log` (cold, warm timeout), `scratch/perf_main2.log`
-(pass), `scratch/perf_olddata.log` (A/B pass), `scratch/perf_final.log` (burst fail).
