@@ -101,6 +101,13 @@ the plate's `.u.f16` x 455, loaded through the page's own loader from blob: URLs
   a timing ratio of display-mesh vs twin sample steps that both go through the same `paint()` path (1.116-1.145 in
   FIX-FETEX's quieter runs, true in session 1's runs here). The browser test needs a quieter PC to pass its wait.
 
+- Session 3 (12-10 13:22-13:45, branch unchanged, main not moved since session 2): backend targeted tests pass again
+  (`test_line_endings`, `test_effort_timeline`, `test_fe_superposition`, `test_fe_live`, exit 0). The browser
+  self-test timed out a third time on the 600 s page wait (CPU 91-100 %, 34-36 python processes from other sessions,
+  measured). `run2_state/MAIN_RED.md` (08:03 today) lists `test_fe_tex.py` red on main as well, so the wait failure
+  is not this branch's: GPU-2 code runs only in section 10 (~3 s) and in no path of the real fields (none is
+  multi-load). The test needs a quieter PC; section 10's numbers above come from the 1,100 s driver run.
+
 ## Decisions
 1. **Field without basis tensors (v1.1) answers `not_scalable`, shown baked, instead of the old u_ref x max weight.**
    Alternatives: keep the shortcut for those files (the spec's "answers as before"); refuse the field. Why: the
