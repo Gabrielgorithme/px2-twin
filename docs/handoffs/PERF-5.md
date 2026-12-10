@@ -118,6 +118,22 @@ px2_twin/web/3d/ws_v/a/fe_check.js px2_twin/web/3d/test_fe_tex.py` is empty, so 
 - The three gate runs of 12-09 stand (Gabriel 12-10). To confirm on a quieter PC: `python -m pytest -q -s
   px2_twin/web/3d/test_fe_tex.py -k browser_selftest` (about 250 s idle).
 
+## Resume 12-10 afternoon: the fe_tex self-test timeout is load, shown side by side with main
+- Targeted re-run of `test_fe_tex.py -k browser_selftest` (14:39-14:53, CPU 100 %, 42 python and 13 Edge processes of
+  other workers): same `TimeoutError` at the 600 s wait (call 645 s, setup 131 s).
+- A/B at the same time on the same PC (`scratch/fe_probe.py`: own server per checkout, the test's exact URL and
+  pre-warm, a debugger sample of where `fe_check` is every 45 s): this branch vs a clean detached `main` at
+  `bc6b2526` (temporary worktree with a copy of the twin cache, removed after).
+  | | server warm | `runFeCheck` started | last stage (line 1573) | result written | not ok |
+  |---|---|---|---|---|---|
+  | main | 18 s | 111 s | 635 s | **834 s** | `fe_live_ok` |
+  | PERF-5 | 20 s | 116 s | — | **827 s** | `fe_live_ok` |
+  Both pass every other `_ok`, both leave 0 browser processes. Both exceed the test's 600 s by the same ~230 s and fail
+  the same timing-based item (`fe_live_ok` includes `speedup_ok`, an old/new ms ratio ≥ 3, which is wall-clock), so
+  the failure is the PC's load and identical on main. PERF-5 changes no file `fe_check.js` depends on except the
+  contour legend's node swap, which it re-reads by selector. No threshold or wait changed.
+- To confirm on a quieter PC: `python -m pytest -q -s px2_twin/web/3d/test_fe_tex.py -k browser_selftest`.
+
 ## The PC's real numbers (`checks/perf_real.py`, visible Edge, RTX 3060 Laptop, D3D11)
 
 **Evening run (12-09 21:44, the one to use):** `docs/handoffs/perf_real/perf_real_pc_2026-12-09_evening.json`.
