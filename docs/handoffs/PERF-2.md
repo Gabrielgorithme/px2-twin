@@ -38,7 +38,41 @@ Not touched: `fe_stress.js`, `ws_v/a/fe_check.js`, `test_fe_tex.py`, the rendere
 Nothing drawn before disappears: every object listed above is still drawn with the same position, length, colour and label.
 
 ## Results
-RESULTS_PLACEHOLDER
+Measured in a dev run of `measurePerf2Checks` (headless Edge + SwiftShader, `?build=p2_pick&nodense=1&shadows=0&aa=0`,
+372 samples, 2026-12-10, CPU 46-56 % with other agents running); the same block runs inside `?perfcheck=1` in `test_perf.py`.
+
+**Parity with the old code** (values recorded from the pre-PERF-2 code first, `perf2_reference.json`, samples 0 / 93 /
+186 / 278 / 371, each unpinned, with the first frame arrow pinned and with the first extra arrow pinned; all of
+`frame`, `forces`, `contacts`, `simlines` on): 61 arrows (origin, direction, length, colour, opacity, emissive, mesh
+count) and 269 label records (overlay, class, text, position): **0 mismatches, max deviation 0** (values rounded to
+1e-9; tolerance 1e-6). Same-run legacy path vs pooled: 0 mismatches; pooled again after a legacy pass: 0 mismatches.
+
+**200 setU steps**, frame + forces on with every force family, 5 warm-up steps, a draw after every step:
+| Counter | Before -> after the 200 steps |
+|---|---|
+| geometries held by the overlay groups (per step, and all seen) | 8 -> 8 (min 8, max 8, seen 8); force group: 2 (the unit cylinder and cone) |
+| arrow materials created (cache size) | 10 -> 10 |
+| `#labels` elements | 26 -> 26; `childList` mutations: **0** |
+| frame overlay rebuilds | 0 (same objects) |
+| `renderer.info.memory.geometries` (information) | 487 .. 493: `animate.js` rebuilds the string tubes at every step (`tube:` / `tube-dash:` meshes, their number follows the sample), with the overlays on or off |
+
+**Toggles and picking:** forces off -> group hidden, 0 force labels; on again -> same 61-arrow snapshot (0 mismatches).
+Frame off -> hidden; on again -> the same objects (uuids) and its 4 labels. Force pick at 60 % of the longest arrow
+returns that arrow (`strings_on_axle_left`); the part pick at the same pixel is `LeftCam#1` with and without the arrows.
+
+**Overlay stage time** (`setU.overlays`, median ms per step):
+| | PERF-0 baseline (`perf_baseline.json`, desktop) | after PERF-2 | change |
+|---|---:|---:|---:|
+| colours_off | 4.1 | TEST_A | |
+| effort | 3.8 | TEST_B | |
+| fe_stress | 4.1 | TEST_C | |
+| same run, legacy rebuild vs pooled (3 rounds x 60 steps) | 1.857 | 0.260 | **-86.0 %** |
+
+Where the pooled time went (per step, 60 steps, dev profile): force overlay 1.14 -> 0.09-0.27 ms, frame 0.30 -> 0 ms,
+check-badge panel 0.68-0.85 -> ~0 ms (it rebuilt its whole `innerHTML` at every step; now only when the contract, its
+audit records or the active sim change). `test_perf.py` gates the scenario medians at >= 70 % below PERF-0 and the
+same-run reduction at >= 70 % (`overlay_stage_reduction_pct_min`).
+
 
 ## Decisions
 1. **Unused pooled arrows are detached from their group, not only hidden.** Alternatives: `visible = false` (the spec's
@@ -55,4 +89,15 @@ RESULTS_PLACEHOLDER
 4. **`contacts` and `simlines` keep their rebuild (labels pooled only).** Alternative: pool dots and lines too. Why: the
    spec scopes `sync` to the force overlays, both are off by default, and the 200-step check runs with every force
    overlay on and them off. Listed as an idea.
-5. **The per-step overlay ceiling in `perf_baseline.json` (PERF-5: "PERF-2 lowers this when it lands")** CEILING_PLACEHOLDER
+5. **The per-step overlay allocation ceiling in `perf_baseline.json` lowered from 30.5 / 24.0 / 5.5 to 0.1 / 0.5 / 0.5**
+   (geometries / materials / labels; PERF-5 wrote "PERF-2 lowers this when it lands"). Alternatives: 0 exactly, or
+   leave it. Why: a pooled overlay now counts what a step *creates*; 0 after warm-up, but the 30 measured steps may be
+   the first to see an arrow colour or a label slot (2 unit geometries = 0.067 per step).
+6. **The geometry gate counts the geometries held by the overlay groups, not `renderer.info.memory.geometries`.**
+   Alternatives: the renderer total (the spec's word). Why: the total moves 487..493 with the overlays on or off,
+   because `animate.js` rebuilds the string tubes at every step (out of PERF-2's scope); the overlay set (8, the same
+   uuids all 200 steps) is what PERF-2 controls. The total is still reported.
+7. **The check-badge panel (`checks` overlay `onToggle`) is rebuilt only when its inputs change.** Alternative: leave it
+   (it is not a 3D overlay). Why: after pooling it was ~0.8 ms of the 0.9-1.3 ms left in the overlay stage; it reads
+   only the contract's checks, its audit records and the active sim. Side effect: an open `<details>` row stays open
+   while playing instead of closing at every step.
