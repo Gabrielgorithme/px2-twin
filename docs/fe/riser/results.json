@@ -2634,6 +2634,106 @@
    "u_6061": 0.11267436125771627,
    "allowable_MPa": 503.0,
    "material": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
+  },
+  "riser_RiserRightAsm_dry_fire_EA300_E40": {
+   "part": "RiserRight#1",
+   "state": "dry_fire_EA300_E40",
+   "fe_key": "a5dae517d31dbcd2",
+   "load": {
+    "name": "dry_fire_EA300_E40",
+    "case_group": "dry_fire",
+    "E_GPa": 40.0,
+    "why": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb",
+    "crown_N": 200.22094477958547,
+    "rear_N": 156.69693160841706,
+    "crown_s": 16.314532538486137,
+    "strain_root_pct": 0.1980397600423802,
+    "source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.brace",
+    "axial_N": 1894.5,
+    "axial_source": "DRY-PAST case (b) EA 300 kN peak 'tip on limb 3789 N' (not E-scaled)",
+    "clamp_N_cam": 3789.0
+   },
+   "mirror_of": "RiserLeft#1",
+   "peak_vm": 347.25737512487933,
+   "peak_at": [
+    -285.5624627668508,
+    -24.3778761476,
+    26.029850931289793
+   ],
+   "u": 0.6903725151588058,
+   "converged": true,
+   "change_pct": 0.049859951817704196,
+   "eq_err_pct": 1.0601120094834582e-05,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": 557.1269250880449,
+    "at": [
+     -342.3920658962741,
+     -57.58203926279244,
+     18.274818816656868
+    ]
+   },
+   "reaction_audit": {
+    "applied_N": [
+     -3637.3632687532963,
+     1064.7472986650057,
+     0.0
+    ],
+    "applied_mag_N": 3789.999783494729,
+    "ref_load_N": 3789.999783494729,
+    "ref_kind": "applied_resultant",
+    "total_reaction_N": [
+     3637.363,
+     -1064.747,
+     6.684883e-10
+    ],
+    "total_reaction_mag_N": 3789.9994416593254,
+    "equilibrium_residual_N": [
+     -0.0002687532964955608,
+     0.00029866500563002774,
+     6.684883e-10
+    ],
+    "equilibrium_error_N": 0.00040178242864224686,
+    "equilibrium_error_pct": 1.0601120094834582e-05,
+    "equilibrium_ok": true,
+    "per_fix": {
+     "FIX0": {
+      "index": 0,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 3130,
+      "stabilizer": false,
+      "force_N": [
+       1372.243,
+       -1987.284,
+       198.177
+      ],
+      "mag_N": 2423.1431387835923,
+      "pct_of_applied": 63.935178818116746
+     },
+     "FIX1": {
+      "index": 1,
+      "label": null,
+      "dofs": "xyz",
+      "n_nodes": 2820,
+      "stabilizer": false,
+      "force_N": [
+       2265.12,
+       922.537,
+       -198.177
+      ],
+      "mag_N": 2453.7964981020737,
+      "pct_of_applied": 64.74397462470162
+     }
+    },
+    "leaking_stabilizers": []
+   },
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 557.1 MPa at (-342.39, -57.58, 18.27) mm (dist clamp 54.11 mm, contact n/a) EXCEEDS peak_in 347.3 MPa \u2014 check peak_in selector bounds"
+   ],
+   "u_6061": 1.2581788953799975,
+   "allowable_MPa": 503.0,
+   "material": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass); solved with E 68.9 GPa (6061-T6 case dict), E 71.7 GPa moves the riser-body stresses by 0 to +4.1 % (FE-RISER-MAT)"
   }
  }
 }

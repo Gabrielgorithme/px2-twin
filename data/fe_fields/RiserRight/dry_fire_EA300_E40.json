@@ -9,7 +9,7 @@
  "vertices_sha256": "92c6dc41d692db1e40bddb4732e054be69e24ca6e5b85e403140b56da2b28548",
  "load_case": "dry_fire_EA300_E40",
  "case_group": "dry_fire",
- "load_applied": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb: both right limbs (mirror of the left side), crown 200.2 N per retainer, rear 156.7 N per flat, butt push 1894.5 N per limb, through the fused retainers and holders",
+ "load_applied": "DRY-PAST (b) EA 300 peak 6 mm past brace: brace pair bounds the bending, 3789 N tip push along the limb: both right limbs (loads mirrored), crown 200.2 N per retainer, rear 156.7 N per flat, butt push 1894.5 N per limb, through the fused retainers and holders",
  "allowable_MPa": 503.0,
  "allowable_name": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass; solved at E 68.9 GPa, E 71.7 GPa moves the stresses 0 to +4.1 %)",
  "units": {
@@ -1310,14 +1310,14 @@
   }
  ],
  "governing_peak": {
-  "fe_vm_MPa": 346.66,
+  "fe_vm_MPa": 347.26,
   "fe_at_B": [
-   -285.592,
-   -24.322,
-   26.026
+   -285.562,
+   -24.378,
+   26.03
   ],
-  "twin_vm_MPa": 339.53,
-  "twin_u": 0.675,
+  "twin_vm_MPa": 338.59,
+  "twin_u": 0.6731,
   "twin_at_B": [
    -285.441,
    -24.646,
@@ -1327,7 +1327,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 892.1,
+  "vm_MPa": 1133.31,
   "at_B": [
    -306.077,
    -17.75,
@@ -1335,30 +1335,29 @@
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "FE-RISER (docs/fe/riser/run_fe_riser.py, dry_fire_EA300_E40), RiserLeft field mirrored onto RiserRight",
- "fe_case": "riser_RiserLeftAsmSlot_dry_fire_EA300_E40",
- "fe_key": "508ec309ab445a78",
+ "source_study": "FE-RISER2 (docs/fe/riser/run_fe_riser.py riser_right_case, dry_fire_EA300_E40)",
+ "fe_case": "riser_RiserRightAsm_dry_fire_EA300_E40",
+ "fe_key": "a5dae517d31dbcd2",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.364,
+  "nearest_vertex_to_fe_peak_mm": 0.301,
   "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.0211,
+  "peak_surface_dist_mm": 0.0204,
   "element_size_at_peak_mm": 0.167,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": -2.06,
+  "peak_value_diff_pct": -2.49,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
   "n_matching_points": 187,
-  "n_surface_points": 6374,
+  "n_surface_points": 6377,
   "max_rel_diff_pct": 0.0,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.093
  },
- "mirror_y0": -0.05,
  "unmasked_part_max": {
-  "vm_MPa": 339.53,
+  "vm_MPa": 338.59,
   "at_B": [
    -285.441,
    -24.646,
