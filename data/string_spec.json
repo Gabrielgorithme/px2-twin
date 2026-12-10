@@ -1,7 +1,7 @@
 {
  "task": "STR-SIZE",
  "date": "2026-12-04",
- "label": "assumed (material data cited or typical) / loads simulated (BAL-04)",
+ "label": "measured (maker datasheet values, DESIGN_LOCK 2) / assumed (retailer and typical material data) / loads simulated (BAL-04); per field in materials.string.provenance and materials.servings.*.provenance",
  "source": "docs/strings/str_size.py; docs/handoffs/STR-SIZE.md",
  "materials": {
   "string": {
@@ -17,20 +17,35 @@
     20.67
    ],
    "strand_EA_label": "typical (SK75 116 GPa x 0.50/0.70/0.85 of fibre modulus kept in a twisted string), not published",
-   "strand_diameter": "not published (BCY: strands are flat); bundle diameter from mass and packing (0.75, 0.82, 0.9) (typical)"
+   "strand_diameter": "not published (BCY: strands are flat); bundle diameter from mass and packing (0.75, 0.82, 0.9) (typical)",
+   "provenance": {
+    "measured": [
+     "fibre",
+     "ft_per_lb_waxed",
+     "g_per_m_per_strand"
+    ],
+    "assumed": [
+     "strand_break_N",
+     "strand_EA_kN",
+     "strand_diameter"
+    ],
+    "rule": "run2/DESIGN_LOCK.md section 2 (Gabriel 12-09): the maker's datasheet values (BCY) count as measured; the retailer's strand break and the typical values (EA, packing, wax, densities) stay assumed (TWIN-MEAS)"
+   }
   },
   "servings": {
    "halo_017": {
     "d_mm": 0.432,
     "break_N": 334,
     "g_per_m": 0.2126,
-    "source": "BCY Serving.php"
+    "source": "BCY Serving.php",
+    "provenance": "measured (maker datasheet, DESIGN_LOCK 2)"
    },
    "halo_030": {
     "d_mm": 0.762,
     "break_N": 956,
     "g_per_m": 0.5222,
-    "source": "BCY Serving.php / Crossbow.php"
+    "source": "BCY Serving.php / Crossbow.php",
+    "provenance": "measured (maker datasheet, DESIGN_LOCK 2)"
    }
   }
  },

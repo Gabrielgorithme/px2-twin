@@ -3,7 +3,7 @@
 //   paint:    every colour the figures paint in dark, as WCAG contrast against the paper (text 4.5, strokes and series 3)
 //   effort:   the effort scale passes through untouched
 //   dom:      every visible text of the page, contrast against its effective background, in each pop-out state
-import { EFFORT_STOPS, OVER_LIMIT, NO_MODEL, effortColour } from "../../effort.js";
+import { EFFORT_BANDS, EFFORT_STOPS, OVER_LIMIT, NO_MODEL, effortColour } from "../../effort.js";
 import { DARK, PAPER_DARK, paint, paper as curPaper, seen, themedContext } from "../../ws/theme.js";
 
 const lin = (v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
@@ -227,8 +227,8 @@ export async function measureTheme({ body, phone, black = false }) {
   res.canvases_after = canvases();
   res.paint = paintContrast();
   res.effort = effortPass();
-  // colours no entry maps must all be effort colours (data): the 10 contour bands, the scale stops, over-limit, no-model
-  const data = new Set([...Array.from({ length: 10 }, (_, k) => effortColour((k + 0.5) / 10)), ...EFFORT_STOPS.map((s) => s[1]), OVER_LIMIT, NO_MODEL].map((c) => c.toLowerCase()));
+  // colours no entry maps must all be effort colours (data): the 12 contour bands, the scale stops, over-limit, no-model
+  const data = new Set([...Array.from({ length: EFFORT_BANDS }, (_, k) => effortColour((k + 0.5) / EFFORT_BANDS)), ...EFFORT_STOPS.map((s) => s[1]), OVER_LIMIT, NO_MODEL].map((c) => c.toLowerCase()));
   res.unmapped = [...seen].filter((c) => !data.has(c));
   const bad = Object.entries(res.canvases_after).filter(([, v]) => v.paper_lum > 0.05 || v.light_px_pct > 25 || (v.top_white_px_pct || 0) > 0);
   res.canvas_offenders = bad.map(([k, v]) => `${k} paper ${v.paper} lum ${v.paper_lum} light ${v.light_px_pct}% top_white ${v.top_white_px_pct || 0}%`);

@@ -2120,7 +2120,8 @@
    "deps": [
     "FE-DMESH",
     "FE-CAM",
-    "FE-TRIG"
+    "FE-TRIG",
+    "FE-MOVE2"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/twin/test_effort_timeline.py tests/test_fe_superposition.py",
    "title": "Twin multi-load FE fields (several forces whose ratio changes): live picture from weighted basis tensors on the graphics card, and the true live peak from the backend",
@@ -2141,7 +2142,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "PERF-3"
+    "PERF-3",
+    "PERF-5"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_twin11.py px2_twin/web/3d/test_viewer3d.py",
    "title": "Twin speed: force arrows, labels and static overlays reused instead of rebuilt on every step",
@@ -2478,6 +2480,21 @@
    ]
   },
   {
+   "id": "FE-RISER2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_riser.py",
+   "title": "Riser solves that waited for Winder (Winder back until 12-10 10:00): whole-riser dry fire converged and quoted at 7075 Sy 503, RiserRight's own solve vs the mirror, RiserClamp twin fields if time allows",
+   "spec": "run2/specs/FE-RISER2.md; docs/handoffs/FE-RISER.md; docs/handoffs/FE-RISER-MAT.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "Dry-fire riser solve converged on Winder (two densities) or plainly reported with its residual; dry-fire spots quoted at Sy 503.",
+    "RiserRight solved; mirror agreement by number; 'approximate' tag dropped or replaced by the solved fields.",
+    "docs/handoffs/FE-RISER2.md with ## Decisions."
+   ]
+  },
+  {
    "id": "FE-MOVE2",
    "tier": 3,
    "mode": "auto",
@@ -2559,6 +2576,66 @@
     "px2_twin/web/3d/test_fe_tex.py passes in full on the branch, run alone; output quoted in the handoff with pass: true and sample_step_ratio.",
     "Cause named with evidence (main vs 53aba6ef9d); no wait, threshold or check changed; TWIN-COCK's motion checks still pass.",
     "docs/handoffs/FIX-FETEX.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-MEAS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_cycle_contract.py tests/test_twin_motion_check.py",
+   "title": "Twin (Gabriel 12-09): measured inputs shown for real (limb E and first damage from the 12-09 bench tests, string datasheet) instead of 'measured 0, bench tests pending'; carriage close-up draws the curved CAD slots like the 3D view",
+   "spec": "run2/specs/TWIN-MEAS.md; run2/DESIGN_LOCK.md section 2 (What counts as measured); docs/tests/limb_bending_2026-12-09.md; docs/handoffs/TWIN-COCK.md",
+   "acceptance": [
+    "Header and panels show the measured inputs (count, names, sources) from the payload; limb E, first damage and string datasheet provenance = measured; results numerically identical before/after.",
+    "Carriage close-up slots follow the CAD slot paths incl. curves, pins on them at every sample; deviations by number against stated thresholds.",
+    "docs/handoffs/TWIN-MEAS.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "TRIG-NOBLOCK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Trigger without the hardened release block (Gabriel 12-09, hobby project): can the trigger be all 7075 with the roller on aluminium; else a cheap hardened stand-in (dowel/needle in a reamed hole); else how loose the block's dowel hole can be so Gabriel makes it at home. Study + recommendation, no CAD change",
+   "spec": "run2/specs/TRIG-NOBLOCK.md; run2/DESIGN_LOCK.md section 3; docs/handoffs/TRIG-MFG.md; docs/handoffs/TRIG-CHK1.md; docs/handoffs/FE-TRIG.md; docs/fe/trig/",
+   "acceptance": [
+    "docs/handoffs/TRIG-NOBLOCK.md answers options 1 (all 7075), 2 (stand-in) and 3 (home-made block, hole tolerance) with the contact pressure against a limit stated up front, the trigger pull still in the section 3 window, labels on every number.",
+    "A recommended option with a short how-to-make list for anything home-made, and an exact CAD edit list for a follow-up if one is needed (no CAD change in this task); nut and sear pivot untouched.",
+    "docs/handoffs/TRIG-NOBLOCK.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-WTAIL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_fe_riser.py tests/test_fe_move.py",
+   "title": "Winder's last hours (until 10:00): RiserRight dry fire own solve (FE-RISER2's first next step) and FE-MOVE2's pending frame-83 and convergence rows from the cache",
+   "spec": "run2/specs/FE-WTAIL.md; docs/handoffs/FE-RISER2.md; docs/handoffs/FE-MOVE2.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "RiserRight dry fire solved and quoted at Sy 503 with the mirror comparison, or reported pending by 09:45.",
+    "FE-MOVE2 frame-83 and convergence rows filled (label stays approximate), or reported pending.",
+    "docs/handoffs/FE-WTAIL.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "FIX-PERF",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py tests/test_fe_move.py",
+   "title": "Main red: test_perf.py fails on main since FE-MOVE2 (moving_midplate_v5, fine texture split 2 x 31.88 MB); find the cause by number and fix it in code/data, budgets unchanged",
+   "spec": "run2/specs/FIX-PERF.md; run2_state/MAIN_RED.md; docs/handoffs/FE-MOVE2.md; docs/handoffs/FE-EXPORT.md; docs/handoffs/PERF-3.md",
+   "acceptance": [
+    "px2_twin/web/3d/test_perf.py passes in full on the branch, run alone; output quoted in the handoff.",
+    "Cause named with numbers (8a1baf2c90 vs main); no budget, wait or check changed; test_fe_move.py passes; twin look unchanged.",
+    "docs/handoffs/FIX-PERF.md with ## Decisions."
    ]
   },
   {

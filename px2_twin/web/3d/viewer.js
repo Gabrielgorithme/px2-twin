@@ -10,7 +10,7 @@ import { GLTFLoader } from "three/addons/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, ENGINEERING, realAppearance } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
-import { EffortView, effortColour, effortBands, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio } from "./effort.js";
+import { EffortView, effortColour, effortBands, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio, tagText } from "./effort.js";
 import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
 import { FEMeshView } from "./fe_mesh.js"; // VIEW-MESH
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
@@ -343,7 +343,7 @@ async function loadGeometry() {
   stage.fit(bbox, bbox.min.z - 2);
   shadowDirty();
   looks.buildEdges(S.parts);
-  S.feStress = new FEStressView({ onReady: () => { S._feReadyGen = (S._feReadyGen || 0) + 1; refreshEffort(); } });
+  S.feStress = new FEStressView({ onReady: onFeReady });
   await S.feStress.loadCatalog(id, BUILD);
   S.feMesh = new FEMeshView(scene, { onReady: () => draw() }); // VIEW-MESH: fetches nothing until the overlay is on
   await loadPartMap(id);
@@ -791,7 +791,7 @@ function syncTreeLi(li, node, st) {
   m.textContent = x.tag;
   m.dataset.u = x.kind === "value" ? String(x.u) : "";
   m.style.background = x.kind === "value" ? x.colour : NO_SIM_CSS; // no value = plain grey (Gabriel 12-09)
-  m.style.color = x.kind === "value" && x.u > 0.45 && x.u <= 1 ? "#111" : "#fff"; // white on the no-value grey #6f747c (4.7:1)
+  m.style.color = x.kind === "value" ? tagText(x.colour) : "#fff"; // black or white per colour (>= 4.5:1); white on the no-value grey #6f747c (4.7:1)
   m.title = x.kind === "value" ? `${x.part} · ${x.row}` : x.kind === "none" ? `modelled (${x.parts.join(", ")}), no value here: ${x.why}` : `no model${x.group ? `: ${x.group}` : ""}`;
 }
 
@@ -949,7 +949,27 @@ function onFeStressOverlay(on) {
   const want = !!on && !!S.feStress?.hasFields();
   if (want === S.feStressOn) return;
   S.feStressOn = want;
+  if (want && S._feReadyMissed) {
+    S._feReadyMissed = false;
+    S._feReadyGen = (S._feReadyGen || 0) + 1; // data that landed while FE colours were off
+  }
   queueMicrotask(refreshEffort);
+}
+
+// FIX-PERF: an FE field, its moving lines or the load scales landed (fe_stress.js onReady). FE loads started while FE
+// colours were on keep landing after they are switched off (on a loaded PC, seconds later); with FE colours off nothing
+// on screen reads FE data (appearance, legend, panel and the workstation contour all gate on S.feStressOn), so the
+// arrival is only noted, and turning FE colours on repaints with it. Before, each late arrival ran the frame hooks and
+// a full repaint in the middle of whatever the user was doing (6 frame hooks instead of 1 in the PERF-1 input burst).
+function onFeReady() {
+  perf.count("fe.ready");
+  if (!S.feStressOn) {
+    S._feReadyMissed = true;
+    perf.count("fe.ready.off");
+    return;
+  }
+  S._feReadyGen = (S._feReadyGen || 0) + 1;
+  refreshEffort();
 }
 
 // ---------------------------------------------------------------- TWIN-10: arrows the frame forces do not carry

@@ -19,7 +19,7 @@
 // Geometry: GET /api/twin/mechanism_geometry (copies of the build's design and run outputs). Values: the payload
 // sample under the cursor. Nothing is computed here but placement (rotation by a pose angle) and drawing.
 import { fmt, slidersOf } from "./series.js";
-import { Section2D, K, SANS_S, loadFill, placeUV } from "./sec2d.js";
+import { Section2D, K, SANS_S, loadFill, placeUV, NO_SIM_STYLE } from "./sec2d.js";
 
 const C = { string: "#d95319", cable: "#7e2f8e", force: "#1d2228", friction: "#7a828c" };
 const sc = (s, k) => s?.scalars?.[k]?.value;
@@ -41,7 +41,9 @@ export function camSampleAt(P, i, s) {
 // the string layer above; rim filled, groove bottom dashed, holes cut; the build's tracks (mechanism geometry, the
 // sims' cam) as thin lines on top. mirror: the right cam (the left one mirrored in y, placed with its own pose).
 // Without the CAD outline: the tracks only, as before.
-export function drawCamPlan(sec, CO, M, pose, { mirror = false, fill = "#dfe3e8", tracks = true, lw = 1 } = {}) {
+// fill: the cam's effort colour (callers pass loadFill(u of "cams")), the no-sim grey when it has none (Gabriel 12-09;
+// was a fixed light grey #dfe3e8, read as the old no-value grey)
+export function drawCamPlan(sec, CO, M, pose, { mirror = false, fill = K.noModel, tracks = true, lw = 1 } = {}) {
   const g = sec.g;
   const [ax, ay] = pose.origin_B;
   const phi = (pose.angle_deg * Math.PI) / 180;
@@ -67,6 +69,53 @@ export function drawCamPlan(sec, CO, M, pose, { mirror = false, fill = "#dfe3e8"
     }
   }
   return toB;
+}
+
+// TWIN-MEAS: the carriage pins in frame B (x, z) at a sample, placed as the 3D view places them: the carriage pose
+// (origin = rear pin, angle = tilt, from +X toward +Z) applied to the pins in the carriage frame (preset dx, zF - zR,
+// closer_rod_C). Each slider's long axis: the payload's cushion pose (TWIN-COCK: along the slot at its pin) when the
+// answer has it, else along +X. Placement only.
+export function carriagePins(s, cg) {
+  const pose = s?.poses?.carriage;
+  if (!pose) return null;
+  const xR = pose.origin_B[0], zR = pose.origin_B[2];
+  const t = ((pose.angle_deg || 0) * Math.PI) / 180, c = Math.cos(t), sn = Math.sin(t);
+  const toB = (p, q) => [xR + p * c - q * sn, zR + p * sn + q * c];
+  const axis = (id) => (s.poses?.[id] ? (s.poses[id].angle_deg * Math.PI) / 180 : 0);
+  const cr = cg.has_closer_rod && cg.closer_rod_C ? cg.closer_rod_C : null;
+  return {
+    tilt: t,
+    rear: { p: [xR, zR], axis: axis("cushion_rear") },
+    front: { p: toB(cg.dx, cg.zF - cg.zR), axis: axis("cushion_front") },
+    closer: cr ? { p: toB(cr[0], cr[1]), axis: axis("cushion_closer") } : null,
+    toB,
+  };
+}
+
+// TWIN-MEAS: the plate's slot cuts as the CAD has them (mechanism geometry slot_paths: rear slot, front slot, stow
+// curve, closer branch), each its centreline swept by a disc of half its width: an ink stroke 2 px wider under a white
+// one, round caps. The rear slot is the as-built one of the mesh read (SO.slots.rear_mid, CAD-C 6.2) when given.
+// Returns false when the geometry has no slot_paths (the caller draws its old straight bands).
+export function slotCuts(M, SO = null) {
+  const out = [];
+  for (const sl of M?.slot_paths?.slots || []) {
+    let pts = sl.centreline_B_xz, w = sl.width_mm;
+    const r = SO?.slots?.rear_mid;
+    if (sl.id === "rear" && r) { w = r.width_mm; pts = [[r.rear_extremity_x_B + w / 2, r.z_B], [r.front_extremity_x_B - w / 2, r.z_B]]; }
+    out.push({ id: sl.id, pts, w });
+  }
+  return out;
+}
+export function drawSlots(sec, M, SO = null) {
+  const cuts = slotCuts(M, SO);
+  if (!cuts.length) return false;
+  const g = sec.g;
+  g.lineCap = "round"; g.lineJoin = "round";
+  for (const [col, extra] of [[K.ink, 2], ["#ffffff", 0]]) {
+    for (const c of cuts) { sec.path(c.pts, false); g.strokeStyle = col; g.lineWidth = c.w * sec.sc + extra; g.stroke(); }
+  }
+  g.lineCap = "butt"; g.lineJoin = "miter";
+  return true;
 }
 
 // ---------------------------------------------------------------- carriage in its slots (side section, XZ)
@@ -95,7 +144,8 @@ export class CarriageSection extends Section2D {
         fs += `|${id}:${f.point_B[0]},${f.point_B[2]}:${f.direction_B[0]},${f.direction_B[2]}:${f.value_N}`;
       }
     }
-    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[2]}|${SL.mode}|${p1 ?? ""},${p2 ?? ""}|${h1 ?? ""},${h2 ?? ""}|${onCar ? 1 : 0}:${sx ?? ""},${sz ?? ""}|${sc(s, "draw_mm") ?? ""}${fs}`;
+    const ax = ["cushion_rear", "cushion_front", "cushion_closer"].map((k) => s.poses?.[k]?.angle_deg ?? "").join(",");
+    return `${this.baseSig()}|${pose.origin_B[0]},${pose.origin_B[2]},${pose.angle_deg}|${ax}|${SL.mode}|${p1 ?? ""},${p2 ?? ""}|${h1 ?? ""},${h2 ?? ""}|${onCar ? 1 : 0}:${sx ?? ""},${sz ?? ""}|${sc(s, "draw_mm") ?? ""}${fs}`;
   }
 
   update(sample, eff) {
@@ -112,33 +162,39 @@ export class CarriageSection extends Section2D {
     const cg = M.carriage, ps = M.plates_sliders, lim = M.limits;
     const pose = s.poses?.carriage;
     if (!pose) { this.text("no carriage pose in this sample", 10, 20); return; }
-    const xR = pose.origin_B[0], zR = pose.origin_B[2];
-    const xF = xR + cg.dx, zF = cg.zF;
+    // TWIN-MEAS: the pins where the 3D view puts them (carriage pose with its tilt), in the CAD's slots (curves included)
+    const PN = carriagePins(s, cg);
+    const [xR, zR] = PN.rear.p, [xF, zF] = PN.front.p;
     const hw = ps.slot_width_mm / 2;
     const SO = this.SO, rsl = SO?.slots?.rear_mid;
     const hwR = rsl ? rsl.width_mm / 2 : hw; // as built (CAD-C, 6.2) when the CAD cut is there; else the preset's
-    this.fit({ a0: xR + cg.dx / 2 - 30, a1: xR + cg.dx / 2 + 30, b0: zR - hwR - 5, b1: zF + hw + 9 }, { x: 6, y: 26, w: this.w - 12, h: this.h - 26 - 34 });
+    const zLo = Math.min(zR - hwR, zF - hw, PN.closer ? PN.closer.p[1] - hw : Infinity) - 5;
+    const zHi = Math.max(cg.zF + hw + 9, zF + hw + 9);
+    this.fit({ a0: (xR + xF) / 2 - 30, a1: (xR + xF) / 2 + 30, b0: zLo, b1: zHi }, { x: 6, y: 26, w: this.w - 12, h: this.h - 26 - 34 });
     this.clip();
     const V = this.view;
-    // plates (hatched, world-anchored), the two slots cut out (carriage_statics' slot width), rear slot end from CAD
-    this.rect(V.a0 - 1, zR - hwR - 4, V.a1 + 1, zF + hw + 4, { fill: K.plate, hatch: true, stroke: null });
-    const rs = M.slots?.plates?.["SliderBody_MidPlateV2-1"]?.rear_slot;
-    const rEnd = rsl ? rsl.rear_extremity_x_B + hwR : rs ? rs.end_arc_centres_x[0] : null;
-    const slot = (z, a0, h) => {
-      g.fillStyle = "#ffffff";
-      g.beginPath();
-      if (a0 !== null) { g.arc(this.X(a0), this.Y(z), h * this.sc, Math.PI / 2, -Math.PI / 2); g.lineTo(this.X(V.a1 + 1), this.Y(z + h)); g.lineTo(this.X(V.a1 + 1), this.Y(z - h)); g.closePath(); }
-      else g.rect(this.X(V.a0 - 1), this.Y(z + h), (V.a1 - V.a0 + 2) * this.sc, 2 * h * this.sc);
-      g.fill(); g.strokeStyle = K.ink; g.lineWidth = 1; g.stroke();
-    };
-    slot(zR, rEnd, hwR);
-    slot(zF, null, hw);
+    // plates (hatched, world-anchored), the slots cut out as the CAD cuts them (slot_paths); without them the old
+    // straight bands (carriage_statics' slot width, rear slot end from CAD)
+    this.rect(V.a0 - 1, V.b0 - 1, V.a1 + 1, V.b1 + 1, { fill: K.plate, hatch: true, stroke: null });
+    if (!drawSlots(this, M, SO)) {
+      const rs = M.slots?.plates?.["SliderBody_MidPlateV2-1"]?.rear_slot;
+      const rEnd = rsl ? rsl.rear_extremity_x_B + hwR : rs ? rs.end_arc_centres_x[0] : null;
+      const slot = (z, a0, h) => {
+        g.fillStyle = "#ffffff";
+        g.beginPath();
+        if (a0 !== null) { g.arc(this.X(a0), this.Y(z), h * this.sc, Math.PI / 2, -Math.PI / 2); g.lineTo(this.X(V.a1 + 1), this.Y(z + h)); g.lineTo(this.X(V.a1 + 1), this.Y(z - h)); g.closePath(); }
+        else g.rect(this.X(V.a0 - 1), this.Y(z + h), (V.a1 - V.a0 + 2) * this.sc, 2 * h * this.sc);
+        g.fill(); g.strokeStyle = K.ink; g.lineWidth = 1; g.stroke();
+      };
+      slot(cg.zR, rEnd, hwR);
+      slot(cg.zF, null, hw);
+    }
     // rear stop: the rear pin's centre at the stop
     this.line(cg.rear_stop_x_B, zR - hwR - 4, cg.rear_stop_x_B, zR + hwR + 2, { col: "#c62828", dash: [4, 3] });
     if (cg.rear_stop_x_B > V.a0 && cg.rear_stop_x_B < V.a1) this.text("rear stop", this.X(cg.rear_stop_x_B) - 3, this.Y(zR + hwR + 2) + 10, { col: "#c62828", font: SANS_S, align: "right" });
     // carriage (schematic: pin and string-seat centres)
-    const seat = [xR + cg.hx, cg.zs];
-    this.poly([[xR, zR], [xF, zF], seat], { fill: "#dfe3e8", alpha: 0.75, stroke: K.ink2, lw: 1 });
+    const seat = PN.toB(cg.hx, cg.zs - cg.zR);
+    this.poly([[xR, zR], [xF, zF], seat], { fill: loadFill(u(this.eff, "carriage")) || K.noModel, alpha: 0.75, stroke: K.ink2, lw: 1 }); // its effort colour, or the no-sim grey (was a fixed #dfe3e8)
     // sliders: the model's flat (slider_flat x across flats), fill = p / iglidur W300 static limit
     const SL = slidersOf(s);
     const pinMax = (pin) => { const v = SL.sliders.filter((c) => c.on_pin === pin).map((c) => c.p_peak_MPa); return v.length ? Math.max(...v) : undefined; };
@@ -147,18 +203,20 @@ export class CarriageSection extends Section2D {
     const heldOf = (k) => (s.scalars?.[k]?.basis === "held" ? s.scalars[k].held_from : null);
     const h1 = SL.mode === "per-pin" ? heldOf("carriage_p1_MPa") : null, h2 = SL.mode === "per-pin" ? heldOf("carriage_p2_MPa") : null;
     const half = (pin) => (SO?.sliders?.[pin] ? SO.sliders[pin].across_flats_mm / 2 : ps.slider_across_flats_mm / 2);
-    const slider = (x, z, p, pin, held) => {
+    const slider = (x, z, p, pin, held, ang) => {
       const f = loadFill(typeof p === "number" ? p / lim.w300_static_limit_MPa : null);
-      const st = f ? { fill: f, lw: 1.2 } : { fill: "#f1f3f5", hatch: true, lw: 1.2 };
+      const st = f ? { fill: f, lw: 1.2 } : { ...NO_SIM_STYLE, lw: 1.2 };
       const so = SO?.sliders?.[pin];
-      // the CAD oblong in its slot (u along the slot: +x here); a rectangle only when the CAD cut is missing
-      if (so) this.poly(placeUV(so.outline_uv, x, z, 0), st);
+      // the CAD oblong in its slot (u along the slot at its pin, TWIN-COCK); a rectangle only when the CAD cut is missing
+      if (so) this.poly(placeUV(so.outline_uv, x, z, ang), st);
       else this.rect(x - ps.slider_flat_mm / 2, z - ps.slider_across_flats_mm / 2, x + ps.slider_flat_mm / 2, z + ps.slider_across_flats_mm / 2, st);
-      if (held !== null && so) { this.path(placeUV(so.outline_uv, x, z, 0)); g.setLineDash([3, 2]); g.strokeStyle = "#a86500"; g.lineWidth = 1.6; g.stroke(); g.setLineDash([]); }
+      if (held !== null && so) { this.path(placeUV(so.outline_uv, x, z, ang)); g.setLineDash([3, 2]); g.strokeStyle = "#a86500"; g.lineWidth = 1.6; g.stroke(); g.setLineDash([]); }
       this.circle(x, z, (so ? so.bore_d_mm : ps.dowel_d_mm) / 2, { fill: K.steel, stroke: K.ink });
     };
-    slider(xF, zF, p1, "front_pin", h1);
-    slider(xR, zR, p2, "rear_pin", h2);
+    slider(xF, zF, p1, "front_pin", h1, PN.front.axis);
+    slider(xR, zR, p2, "rear_pin", h2, PN.rear.axis);
+    // the closer rod in its branch (TWIN-COCK: it rides the front slot upright, the closer branch in the stow)
+    if (PN.closer) this.circle(PN.closer.p[0], PN.closer.p[1], ps.dowel_d_mm / 2, { fill: K.steel, stroke: K.ink });
     // the string at the hooks, cut by the section: a disc of the string's diameter on the payload's string point
     const sx = sc(s, "string_x_B"), sz = sc(s, "string_z_B");
     if (this.str?.primary && typeof sx === "number" && typeof sz === "number" && s.string_holder === "carriage") this.circle(sx, sz, this.str.primary.d_mm / 2, { fill: C.string, stroke: K.ink, minPx: 1.5 });
@@ -273,7 +331,7 @@ export class PinSection extends Section2D {
       const [y0, y1] = c.y_range_B;
       const p = live(c);
       const f = typeof p === "number" ? loadFill(p / lim.w300_static_limit_MPa) : null;
-      this.rect(y0, z - af / 2, y1, z + af / 2, f ? { fill: f, lw: 1.1 } : { fill: "#f1f3f5", hatch: true, lw: 1.1 });
+      this.rect(y0, z - af / 2, y1, z + af / 2, f ? { fill: f, lw: 1.1 } : { ...NO_SIM_STYLE, lw: 1.1 });
     }
     // dowels across
     for (const z of [zR, zF]) this.rect(-yOut, z - ps.dowel_d_mm / 2, yOut, z + ps.dowel_d_mm / 2, { fill: K.steel, alpha: 0.55, stroke: K.ink, lw: 1 });
@@ -357,7 +415,7 @@ export class CamSection extends Section2D {
       g.strokeStyle = f; g.lineWidth = Math.max(2, 5 * this.sc); g.stroke();
     }
     // the cam: CAD outline and the build's tracks, turned by the cam angle (cam frame -> B)
-    const toB = drawCamPlan(this, this.CO, M, pose);
+    const toB = drawCamPlan(this, this.CO, M, pose, { fill: loadFill(u(this.eff, "cams")) || K.noModel });
     const post = this.CO?.layers?.string?.holes?.find((h) => Math.hypot(h.centre[0], h.centre[1]) > 10 && h.r_equiv_mm < 4.5);
     if (post) { const [px, py] = toB(post.centre); this.text("post hole", this.X(px) + 7, this.Y(py) - 7, { col: K.ink2, font: SANS_S }); }
     // legs to the tangent points (draw_force's shapes)
@@ -407,7 +465,8 @@ export class LinkageSection extends Section2D {
     for (const s of P?.samples || []) {
       const j = s.poses?.midarm?.origin_B, q = s.poses?.carriage?.origin_B;
       if (j) pts.push([j[0], j[2]]);
-      if (q) pts.push([q[0], q[2]], [q[0] + M.carriage.dx, M.carriage.zF]);
+      const pn = carriagePins(s, M.carriage); // TWIN-MEAS: the front pin and closer rod turned with the tilt
+      if (q && pn) pts.push(pn.rear.p, pn.front.p, ...(pn.closer ? [pn.closer.p] : []));
     }
     const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
     this.wbox = { a0: Math.min(...xs) - 10, a1: Math.max(...xs) + 10, b0: Math.min(...zs) - 10, b1: Math.max(...zs) + 14 };
@@ -421,7 +480,7 @@ export class LinkageSection extends Section2D {
     const fC = force(s, "midarm_on_carriage");
     const fKey = fC && fC.point_B && fC.direction_B && fC.value_N > 0.5 && Q
       ? `${fC.point_B[0]},${fC.point_B[2]}:${fC.direction_B[0]},${fC.direction_B[2]}:${fC.value_N}` : "";
-    return `${this.baseSig()}|${J ? `${J[0]},${J[2]}` : ""}|${Q ? `${Q[0]},${Q[2]}` : ""}|${u(eff, "carriage") ?? ""},${u(eff, "lever") ?? ""},${u(eff, "midarm") ?? ""}|${fKey}|${sc(s, "carriage_lever_angle_deg") ?? ""},${sc(s, "carriage_hand_N") ?? ""}`;
+    return `${this.baseSig()}|${J ? `${J[0]},${J[2]}` : ""}|${Q ? `${Q[0]},${Q[2]},${s.poses.carriage.angle_deg}` : ""}|${u(eff, "carriage") ?? ""},${u(eff, "lever") ?? ""},${u(eff, "midarm") ?? ""}|${fKey}|${sc(s, "carriage_lever_angle_deg") ?? ""},${sc(s, "carriage_hand_N") ?? ""}`;
   }
 
   update(sample, eff) {
@@ -441,24 +500,31 @@ export class LinkageSection extends Section2D {
     this.grid(20);
     const hw = ps.slot_width_mm / 2;
     const V = this.view;
-    this.rect(V.a0 - 1, cg.zR - hw - 3, V.a1 + 1, cg.zF + hw + 3, { fill: K.plate, hatch: true, stroke: null });
-    for (const z of [cg.zR, cg.zF]) { g.fillStyle = "#ffffff"; g.fillRect(this.X(V.a0 - 1), this.Y(z + hw), (V.a1 - V.a0 + 2) * this.sc, 2 * hw * this.sc); }
+    // TWIN-MEAS: the plates' slots as the CAD cuts them (stow curve, closer branch); old straight bands without them
+    if (M.slot_paths) {
+      this.rect(V.a0 - 1, Math.max(V.b0 - 1, -9), V.a1 + 1, cg.zF + hw + 3, { fill: K.plate, hatch: true, stroke: null });
+      drawSlots(this, M, null);
+    } else {
+      this.rect(V.a0 - 1, cg.zR - hw - 3, V.a1 + 1, cg.zF + hw + 3, { fill: K.plate, hatch: true, stroke: null });
+      for (const z of [cg.zR, cg.zF]) { g.fillStyle = "#ffffff"; g.fillRect(this.X(V.a0 - 1), this.Y(z + hw), (V.a1 - V.a0 + 2) * this.sc, 2 * hw * this.sc); }
+    }
     this.line(cg.rear_stop_x_B, cg.zR - hw - 3, cg.rear_stop_x_B, cg.zF + hw + 3, { col: "#c62828", dash: [4, 3] });
     this.text("rear stop", this.X(cg.rear_stop_x_B) - 3, this.Y(cg.zF + hw + 3) - 3, { col: "#c62828", font: SANS_S, align: "right" });
     const P = lv.pivot_B;
     const J = s.poses?.midarm?.origin_B;
     const Q = s.poses?.carriage?.origin_B;
     const bar = (a, b, part, w = 5) => {
-      const f = loadFill(u(this.eff, part)) || "#c9ced5";
+      const f = loadFill(u(this.eff, part)) || K.noModel;
       this.line(a[0], a[1], b[0], b[1], { col: K.ink, lw: w + 2 });
       this.line(a[0], a[1], b[0], b[1], { col: f, lw: w });
     };
-    if (Q) this.poly([[Q[0], Q[2]], [Q[0] + cg.dx, cg.zF], [Q[0] + cg.hx, cg.zs]], { fill: loadFill(u(this.eff, "carriage")) || "#dfe3e8", alpha: 0.85, stroke: K.ink, lw: 1 });
+    const PN = carriagePins(s, cg); // TWIN-MEAS: pins and seat turned with the carriage's tilt, as in 3D
+    if (PN) this.poly([PN.rear.p, PN.front.p, PN.toB(cg.hx, cg.zs - cg.zR)], { fill: loadFill(u(this.eff, "carriage")) || K.noModel, alpha: 0.85, stroke: K.ink, lw: 1 });
     if (J) bar([P[0], P[1]], [J[0], J[2]], "lever");
     if (J && Q) bar([J[0], J[2]], [Q[0], Q[2]], "midarm", 4);
     this.pivot(P[0], P[1]);
     if (J) this.pivot(J[0], J[2]);
-    if (Q) { this.circle(Q[0], Q[2], ps.dowel_d_mm / 2, { fill: K.steel }); this.circle(Q[0] + cg.dx, cg.zF, ps.dowel_d_mm / 2, { fill: K.steel }); }
+    if (PN) for (const k of ["rear", "front", "closer"]) if (PN[k]) this.circle(PN[k].p[0], PN[k].p[1], ps.dowel_d_mm / 2, { fill: K.steel });
     const fC = force(s, "midarm_on_carriage");
     if (fC && fC.point_B && fC.direction_B && fC.value_N > 0.5 && Q) {
       const t = this.arrowTo(fC.point_B[0], fC.point_B[2], fC.direction_B[0], fC.direction_B[2], fC.value_N * 0.06);
@@ -565,7 +631,7 @@ export class TopSection extends Section2D {
         g.strokeStyle = fLimb; g.lineWidth = Math.max(2, 5 * this.sc); g.stroke();
       }
       const pose = s.poses?.[`cam_${side}`];
-      if (pose) { drawCamPlan(this, this.CO, M, pose, { mirror: side === "right", lw: 0.8 }); this.pivot(pose.origin_B[0], pose.origin_B[1]); }
+      if (pose) { drawCamPlan(this, this.CO, M, pose, { mirror: side === "right", lw: 0.8, fill: loadFill(u(this.eff, "cams")) || K.noModel }); this.pivot(pose.origin_B[0], pose.origin_B[1]); }
       for (const [k, col, run] of [[`cable_secondary_${side}`, C.cable, this.str?.cable], [`string_primary_${side}`, C.string, this.str?.primary]]) {
         const pts = s.shapes?.[k]?.points_B;
         if (!pts || pts.length < 2) continue;

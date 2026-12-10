@@ -3,13 +3,13 @@
 // The windows draw payload values only (rule TWIN-PLAN 3.2): curves are the payload's samples (the dense answer for
 // the traces), the cursor values are the one payload sample under the cursor, the same the read-out shows.
 import * as THREE from "three";
-import { readChannels, sampleValue, pairs, fmt, CHANNELS } from "./series.js";
+import { readChannels, sampleValue, pairs, fmt, CHANNELS, measuredOf } from "./series.js";
 import { Plot, C } from "./plot.js";
 import { TriggerSection, ARROW } from "./section.js";
 import { CarriageSection, PinSection, CamSection, LinkageSection, PlanAndPins } from "./mech.js";
 import { renderEnergy, renderMatrix } from "./panels.js";
 import { Record } from "./record.js";
-import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND } from "../effort.js";
+import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND, EFFORT_BANDS } from "../effort.js";
 import { stringRun } from "../animate.js";
 import { decorateLegend } from "../fe_accuracy.js"; // VIEW-BLACK
 
@@ -18,8 +18,10 @@ const $ = (id) => document.getElementById(id);
 // one colour per entity, the same in every window
 export const COL = { F: C.blue, hand: C.green, Tp: C.orange, Ts: C.purple, strain: C.cyan, E: C.cyan, Nns: ARROW.nut_sear, Nst: ARROW.sear_trigger, finger: C.grey, v: C.blue, axle: C.blue, clamp: C.cyan, pF: C.orange, pR: C.purple, t: C.grey };
 const PHASE_LABEL = { return: "rest", catch: "catch", draw: "draw", latch: "latch", stow: "stow", trigger_pull: "trigger pull", release: "release", launch: "launch", after_shot: "after" };
-export const BANDS = 10;
-setEffortBands(BANDS); // contour-plot bands: the 3D parts, the sections and the legend share the same ten swatches
+export const BANDS = EFFORT_BANDS; // 12, the FE stress scale's bands (Gabriel 12-09, "Yes, same rainbow"; was 10 viridis bands)
+setEffortBands(BANDS); // contour-plot bands: the 3D parts, the sections and the legend share the same twelve swatches
+// ticks on every third band edge (0, 0.25, 0.5, 0.75, 1.0), as the FE contour: 13 labels do not fit beside 12 swatches
+const TICKS = Array.from({ length: 5 }, (_, k) => `<span>${(k / 4).toFixed(2)}</span>`).join("");
 
 const W = {
   S: null,
@@ -267,7 +269,7 @@ function renderContour(i) {
   const wantCmax = best ? `max ${fmt(best[1].u, 2)} ${best[0].replace(/_/g, " ")}${typeof best[1].held_from === "number" ? " (held)" : ""}` : "no load value at this sample";
   if (legacy) {
     const bands = Array.from({ length: BANDS }, (_, k) => `<i style="background:${effortColour((k + 0.5) / BANDS)}"></i>`).join("");
-    const ticks = Array.from({ length: BANDS + 1 }, (_, k) => `<span>${(k / BANDS).toFixed(1)}</span>`).join("");
+    const ticks = TICKS;
     el.innerHTML = `<div class="ct">Load / allowable (u)</div>
     <div class="cbar"><div class="cbands">${bands}</div><div class="cticks">${ticks}</div></div>
     <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span class="nosim" title="no model, or no value at this sample: the part's tag and panel say which"><i class="sw" style="background:${NO_SIM_CSS}"></i>${NO_SIM_LEGEND}</span></div>
@@ -281,7 +283,7 @@ function renderContour(i) {
   if (structSig !== W.lastContourStructSig || W._contourRefs?.mode !== "eff") {
     W.lastContourStructSig = structSig;
     const bands = Array.from({ length: BANDS }, (_, k) => `<i style="background:${effortColour((k + 0.5) / BANDS)}"></i>`).join("");
-    const ticks = Array.from({ length: BANDS + 1 }, (_, k) => `<span>${(k / BANDS).toFixed(1)}</span>`).join("");
+    const ticks = TICKS;
     el.innerHTML = `<div class="ct">Load / allowable (u)</div>
     <div class="cbar"><div class="cbands">${bands}</div><div class="cticks">${ticks}</div></div>
     <div class="cx"><span><i class="sw" style="background:${OVER_LIMIT}"></i>above 1.0</span><span class="nosim" title="no model, or no value at this sample: the part's tag and panel say which"><i class="sw" style="background:${NO_SIM_CSS}"></i>${NO_SIM_LEGEND}</span></div>
@@ -388,12 +390,19 @@ function renderHead() {
   const n = (st) => ch.filter((c) => c.status === st).length;
   const row = W.P.shot?.row;
   const nSims = Object.keys(W.P.validation?.sims || {}).length;
+  // TWIN-MEAS: the measured inputs in force, from the answer (was a fixed "0 / bench tests pending")
+  const ms = measuredOf(W.P);
+  // the page's static "simulated on assumed inputs, nothing measured yet" (subtitle, brand tooltips) follows the answer
+  const said = (t) => t.replace(/simulated on assumed inputs, nothing measured yet/, `simulated on assumed inputs and ${ms.n ? ms.phrase : "nothing measured yet"}`);
+  const sub = $("ws-sub");
+  if (sub) { sub.dataset.static ??= sub.textContent; sub.textContent = said(sub.dataset.static); }
+  for (const t of document.querySelectorAll(".va-name[title], .vb-brand[title]")) { t.dataset.static ??= t.title; t.title = said(t.dataset.static); }
   el.innerHTML = `
    <div class="hl"><span class="k">shot energy</span><span class="v">${fmt(W.P.shot?.E_shot_J, 2)}</span><span class="u">J</span></div>
    <div class="hl"><span class="k">${W.P.shot?.mode === "dry_fire" ? "dry fire" : `bolt speed, ${fmt(W.P.shot?.bolt_gr, 0)} gr`}</span><span class="v">${row ? fmt(row.v_bolt_mps, 1) : "—"}</span><span class="u">m/s</span></div>
    <div class="hl"><span class="k">checks passed</span><span class="v">${n("PASS")}<small>/${ch.length}</small></span><span class="u">${n("WARN")} warn · ${n("FAIL")} fail</span></div>
    <div class="hl"><span class="k">simulations</span><span class="v">${nSims}</span><span class="u">coupled</span></div>
-   <div class="hl"><span class="k">measured</span><span class="v">0</span><span class="u">bench tests pending</span></div>`;
+   <div class="hl" title="${ms.tip}"><span class="k">measured</span><span class="v">${ms.n}</span><span class="u">${ms.n ? ms.names.join(", ") : "nothing measured yet"}</span></div>`;
 }
 
 function renderStatic() {

@@ -31,6 +31,13 @@ MAT = {
     "halo_017": dict(d_in=0.017, break_lbf=75, ft_per_lb=7000, src="BCY Serving.php"),
     "halo_030": dict(d_in=0.030, break_lbf=215, ft_per_lb=2850, src="BCY Serving.php / Crossbow.php"),
 }
+# TWIN-MEAS: DESIGN_LOCK 2 (Gabriel 12-09): the string maker's datasheet values count as measured. The BCY figures
+# above are; the retailer's strand break (BCY no longer publishes one) and the typical values stay assumed.
+DATASHEET_PROVENANCE = dict(
+    measured=["fibre", "ft_per_lb_waxed", "g_per_m_per_strand"],
+    assumed=["strand_break_N", "strand_EA_kN", "strand_diameter"],
+    rule="run2/DESIGN_LOCK.md section 2 (Gabriel 12-09): the maker's datasheet values (BCY) count as measured; the "
+         "retailer's strand break and the typical values (EA, packing, wax, densities) stay assumed (TWIN-MEAS)")
 PACK = (0.75, 0.82, 0.90)  # bundle packing fraction, twisted under tension: (loose, nominal, tight); typical
 SERV_K = (0.80, 0.90, 1.00)  # fraction of the serving thread diameter a tight serving adds per side; typical
 ETA_ASSY = 0.75  # realised fraction of the strand sum in a made endless string (load sharing, throats); typical
@@ -241,7 +248,9 @@ def main() -> dict:
             build=BUILD[run](n),
             seats=r["rows"]))
     spec = dict(
-        task="STR-SIZE", date="2026-12-04", label="assumed (material data cited or typical) / loads simulated (BAL-04)",
+        task="STR-SIZE", date="2026-12-04",
+        label="measured (maker datasheet values, DESIGN_LOCK 2) / assumed (retailer and typical material data) / loads "
+              "simulated (BAL-04); per field in materials.string.provenance and materials.servings.*.provenance",
         source="docs/strings/str_size.py; docs/handoffs/STR-SIZE.md",
         materials=dict(
             string=dict(name="BCY Dynaflight 97", fibre=m["fibre"], ft_per_lb_waxed=m["ft_per_lb_waxed"],
@@ -250,9 +259,10 @@ def main() -> dict:
                         strand_EA_kN=[round(x, 2) for x in STRAND_EA_KN], strand_EA_label="typical (SK75 116 GPa x "
                         "0.50/0.70/0.85 of fibre modulus kept in a twisted string), not published",
                         strand_diameter="not published (BCY: strands are flat); bundle diameter from mass and packing "
-                        f"{PACK} (typical)"),
+                        f"{PACK} (typical)", provenance=DATASHEET_PROVENANCE),
             servings={k: dict(d_mm=round(v["d_in"] * IN2MM, 3), break_N=round(v["break_lbf"] * LB2N),
-                              g_per_m=round(453.592 / (v["ft_per_lb"] * FT2M), 4), source=v["src"])
+                              g_per_m=round(453.592 / (v["ft_per_lb"] * FT2M), 4), source=v["src"],
+                              provenance="measured (maker datasheet, DESIGN_LOCK 2)")
                       for k, v in MAT.items() if k.startswith("halo")}),
         rules=dict(eta_assembly=ETA_ASSY, bend_eff="1 - 0.5/sqrt(D/d), 0.50 below D/d 1 (typical)",
                    sf_shot_min=SF_SHOT, sf_dry_min=SF_DRY, creep_static_max=CREEP_MAX,

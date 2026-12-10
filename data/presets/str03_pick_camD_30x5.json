@@ -1,12 +1,12 @@
 {
   "name": "str03_pick_camD_30x5",
-  "description": "STR-03 build on STR-14's cam D (cable R11 circle on the axle, today's primary track; docs/strings/cam_proposal.md section 3). asbuilt_2026_12_01_gabriel_limits with, and nothing else: limbs 30 x 5.0 mm full-width stadium strip (section_mode stadium), delta_Lp 65.7628 mm per half on the CAD Load string 164.81 (sized to 0.770 % at full draw, kink y 3.5236), delta_Ls 0. The DesignSpec holds no cam: solve this preset only through px2_twin.sims.string_opt.build_pick.solve_build, which passes cam D as cam_polylines. Through the engine alone it runs on the snapshot's frozen cam, which is NOT this build (slack at brace). Values simulated (strain sizing) or assumed (E 35, limits); docs/handoffs/STR-03.md.",
+  "description": "STR-03 build on STR-14's cam D (cable R11 circle on the axle, today's primary track; docs/strings/cam_proposal.md section 3). asbuilt_2026_12_01_gabriel_limits with, and nothing else: limbs 30 x 5.0 mm full-width stadium strip (section_mode stadium), delta_Lp 65.7628 mm per half on the CAD Load string 164.81 (sized to 0.770 % at full draw, kink y 3.5236), delta_Ls 0. The DesignSpec holds no cam: solve this preset only through px2_twin.sims.string_opt.build_pick.solve_build, which passes cam D as cam_polylines. Through the engine alone it runs on the snapshot's frozen cam, which is NOT this build (slack at brace). Values simulated (strain sizing), measured (E 35: docs/tests/limb_bending_2026-12-09.md, Instron 35.5 GPa, nominal 35 kept; TWIN-MEAS) or assumed (limits); docs/handoffs/STR-03.md.",
   "limbs_strings": {
     "limb_width_mm": 30.0,
     "limb_thickness_mm": 5.0,
     "limbs_per_cam": 2,
     "E_GPa": 35.0,
-    "E_provenance": "assumed",
+    "E_provenance": "measured",
     "section_mode": "stadium",
     "delta_Lp_mm": 65.7628,
     "delta_Ls_mm": 0.0,
@@ -75,7 +75,8 @@
     "lever_tip_x_B": 0.0,
     "lever_top_z_B": -2.4,
     "cad_lever_tip_x_B": -3.042,
-    "cad_lever_top_z_B": -1.743
+    "cad_lever_top_z_B": -1.743,
+    "arc_centre_x_B": null
   },
   "latch": {
     "nut_pivot_B": [
@@ -126,7 +127,7 @@
       "unit": "%",
       "provenance": "assumed",
       "source": "ops/requests/done/gabriel-answers-2026-12-01.md, 'Strain limit (item 3)': 0.77 % at full draw (1e5 cycles, factor 10 on life), replaces the 1.0 % default; Gabriel's decision of 2026-12-01",
-      "note": "TWIN-CHK (2026-12-04): one limit, one source. run2/DESIGN_LOCK.md section 2 makes 0.77 % at full draw a hard limit ('never relaxed'), so this build's draw_strain row (draw_force, full draw) warns and fails at it: limb_strain_warn_pct = limb_strain_fail_pct = 0.77 (were the CORE-20 base's 1.2 / 1.5). The lock judges strain at full draw only (STR-03, STR-08): the rear-stop row draw_strain_rear_stop (carriage_statics) WARNs above it and FAILs above the rear-stop fail limit 1.5 %, its limit before TWIN-CHK. Number from docs/strings/fatigue.md (STR-05): 1e5-cycle limit, factor 10 on life, median of nine literature materials 0.77 % (0.40-1.23), assumed (literature), free span."
+      "note": "TWIN-CHK (2026-12-04): one limit, one source. run2/DESIGN_LOCK.md section 2 makes 0.77 % at full draw a hard limit ('never relaxed'), so this build's draw_strain row (draw_force, full draw) warns and fails at it: limb_strain_warn_pct = limb_strain_fail_pct = 0.77 (were the CORE-20 base's 1.2 / 1.5). The lock judges strain at full draw only (STR-03, STR-08): the rear-stop row draw_strain_rear_stop (carriage_statics) WARNs above it and FAILs above the rear-stop fail limit 1.5 %, its limit before TWIN-CHK. Number from docs/strings/fatigue.md (STR-05): 1e5-cycle limit, factor 10 on life, median of nine literature materials 0.77 % (0.40-1.23), assumed (literature), free span. Bench test 2026-12-09 (docs/tests/limb_bending_2026-12-09.md, measured): first damage at 0.78 % strain on a 25 x 5 blank; Gabriel kept 0.77 % (DESIGN_LOCK 2)."
     },
     "lever_rear_stop_cap": {
       "value": 140.0,
