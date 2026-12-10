@@ -1,6 +1,6 @@
 # FE-MOVE2: finer station mesh at the front slot's rear end and the rear hole, re-solve, slow-slide check
 
-**Status (continuation 2, 12-10 ~03:00): option (b) under way, slow-slide check not yet run.** Coordinator 12-10
+**Status (continuation 2, 12-10 02:45): option (b) under way, slow-slide check not yet run.** Coordinator 12-10
 01:45 chose option (b): refine the mesh at the front screw holes, re-solve, check again at the SAME limits. Done here:
 the refined station study `b7aa265e1bdf282f` (solved), its 387 stations `moving_midplate_v5` (computed), the re-export
 on it, and the coincident-point test fix. Still on Winder's queue: the three truth frames on the refined mesh and the
@@ -187,9 +187,10 @@ Nodes: 172,800 to 174,626 (h 0.5), 275,667 to 278,222 (h 0.25).
 ## Next steps
 Collect by key (never relaunch a cached or running solve; `python docs/fe/fe_move/move2.py bg truth` re-asks and
 starts only what is neither cached nor running):
-1. Truth frames on the refined mesh (queued on Winder at 02:20, about 20 to 30 min each with tonight's queue):
-   frame 38 `2b74af08d7031dfd` (slot `truth4_38`, via `scratch/move2/batch_b.py`), 83 `dd773fbd7626445a`, 107
-   `26914db5ffd5f083`. When all three are cached: `python docs/fe/fe_move/move2.py check` (reads the exported field in
+1. Truth frames on the refined mesh, detached tools/fe background solves (83 and 107 queued at 02:20, 38 at 02:42
+   behind them and another agent's riser solve; about 20 to 30 min each on Winder tonight): frame 38
+   `2b74af08d7031dfd`, 83 `dd773fbd7626445a`, 107 `26914db5ffd5f083` (222,121 / 221,996 / 220,945 nodes). `fe.is_cached(key)`
+   tells when each is done; `move2.py bg truth` only re-asks. When all three are cached: `python docs/fe/fe_move/move2.py check` (reads the exported field in
    `data/fe_fields`, writes `move2.json` `slow_slide`), then put the table in this handoff in place of the first run's.
 2. Front-hole convergence pair, NOT queued yet (stopped at 02:22 to free 1.8 GB of commit and let the truth frames
    go first; their request files are in `C:/PX2work/fe_cache/_winder_queue/_archive/`): after the truth frames,
