@@ -84,6 +84,14 @@ the plate's `.u.f16` x 455, loaded through the page's own loader from blob: URLs
   the PC was loaded; true in the first run). GPU-2 changes no part of that path for the real fields (none is multi-load).
 - Timing: on the shared PC (merge suite and other agents running) the page took 393 s to boot, so the test's 600 s
   wait ran out before the check finished; my own driver (`scratch/drive_fecheck.py`, 1,100 s wait) got the result.
+- Session 2 (12-10, after rebasing on main with FIX-FETEX and FIX-PERF): backend targeted tests pass
+  (`test_line_endings`, `test_effort_timeline`, `test_fe_superposition`, `test_fe_live`, exit 0); 14 of 15
+  `test_fe_tex.py` tests pass. The browser self-test timed out twice on harness waits, with CPU at 52-70 % and 43-44
+  python processes from other sessions: once on the 180 s warm-up `/api/twin/timeline` request (before the browser
+  started), once on the 600 s page wait. Measured on this branch in-process: the same warm-up timeline takes 67 s
+  cold (of which `compute_fe_scales` 11 s, disk cold) and `compute_fe_scales` alone 0.8-1.6 s warm, with no
+  multi-load field on disk, so GPU-2's backend path costs nothing for the real fields; section 10 runs last and is
+  a few hundred ms of CPU work on 14,690 vertices.
 
 ## Decisions
 1. **Field without basis tensors (v1.1) answers `not_scalable`, shown baked, instead of the old u_ref x max weight.**
