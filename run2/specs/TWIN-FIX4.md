@@ -4,6 +4,16 @@ Added 2026-12-11 by the coordinator. These are display and accuracy follow-ups f
 audit (`run2_state/IDEAS.md` 12-11, TWIN-GAB4 entries). They are batched to save merge time.
 
 ## Do
+0. **First, Gabriel's bug report 12-11 21:10.** He wrote: "Big error with the position of the string at the knob.
+   To correct in interface and if sim if needed too". Screenshots: `docs/twin/TWIN-FIX4/refs/gabriel_knob_string_overview.webp`
+   and `gabriel_knob_string_top.png`. They show TWIN-GAB4's cable eye loops drawn round the CableKnobs, with the cable
+   lines leaving from a place that does not match the loop.
+   - Find by numbers where each one sits in frame B: the knob centres and groove radius (CAD mesh), the eye loop as
+     drawn, the drawn cable line's end, and the sim's `secondary_post_B` (−188.187, 27.677; `cad_import.py:230`).
+   - Decide which is right: the sim post may be the cable's tangent point on the knob rather than its centre.
+   - Then fix the drawing so the loop and the line are one continuous cable on the knob groove, at the CAD height.
+   - If the sim's post is what's wrong, item 3 below covers the sim fix with its before/after table.
+   - Check left and right, at brace, latch and through the shot.
 1. **Sear, trigger and release block at latch samples 127–129** (p2_sized):
    - The nut holds the string there, but latch_contact does not evaluate N_ns_N / N_st_N. The fields show 0
      "unloaded", while `cycle_adapters.py` says the sear reaction exists.
@@ -39,5 +49,6 @@ audit (`run2_state/IDEAS.md` 12-11, TWIN-GAB4 entries). They are batched to save
 - No test sprawl: at most one small check per item.
 
 ## Acceptance
-- Items 1–4 done with numbers.
+- Item 0 fixed and shown by numbers: loop, line and knob groove coincide within 0.5 mm on both sides, every phase.
+- Items 1–5 done with numbers.
 - `docs/handoffs/TWIN-FIX4.md` with the plain verdict first and `## Decisions`.

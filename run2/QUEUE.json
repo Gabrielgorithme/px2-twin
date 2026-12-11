@@ -2559,10 +2559,10 @@
     "LIMB-ROOT-TWIN"
    ],
    "tests": "tests/test_line_endings.py tests/test_fe_trig.py",
-   "title": "Twin follow-ups from TWIN-GAB4's audit: sear/trigger/block load at latch samples 127-129, cheaper /api/fe_fields/scale, cable post re-read from CAD (11 mm off, deltas reported), string end eyes round the cam posts; release block allowable 503 (Gabriel 12-11 authorised test_fe_trig edit)",
+   "title": "Twin follow-ups: FIRST Gabriel 12-11 bug, cable at the knob drawn in the wrong place (display and sim if needed); then from TWIN-GAB4's audit: sear/trigger/block load at latch samples 127-129, cheaper /api/fe_fields/scale, cable post re-read from CAD (11 mm off, deltas reported), string end eyes round the cam posts; release block allowable 503 (Gabriel 12-11 authorised test_fe_trig edit)",
    "spec": "run2/specs/TWIN-FIX4.md; docs/handoffs/TWIN-GAB4.md; run2/DESIGN_LOCK.md section 1",
    "acceptance": [
-    "Items 1-4 of the spec done with numbers; cable post before/after table for every moved check, needs_human if any check crosses its limit; no gate, threshold or test changed except the authorised test_fe_trig release-block value (spec item 5).",
+    "Item 0 (cable at the knob, Gabriel 12-11) fixed: loop, line and knob groove coincide within 0.5 mm both sides every phase; items 1-4 of the spec done with numbers; cable post before/after table for every moved check, needs_human if any check crosses its limit; no gate, threshold or test changed except the authorised test_fe_trig release-block value (spec item 5).",
     "docs/handoffs/TWIN-FIX4.md with plain verdict first and ## Decisions."
    ]
   },
