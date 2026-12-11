@@ -263,3 +263,27 @@ Continuation 7 (12-10 20:10-21:20, after the orchestrator's targeted run timed o
 - Nothing left in GPU-3's code. The browser self-test needs a quiet PC (it passed alone at 16:01 with CPU ~31 %).
   Run the merge suite's browser tests when no other agent is loading the PC, or have the check's owners (FE-LIVE /
   FIX-FETEX) make the 600 s page wait follow progress; not GPU-3's to change.
+
+Continuation 8 (12-11 01:11-, after the orchestrator's targeted run failed `assert res["pass"]` with `gpu3_ok` true):
+- Merged main 3279ca8f (BROWSER-LOCK: one headless browser at a time, run2 timeouts 2700/4800 s; TWIN-FIX3: front page
+  default build p2_sized), no conflict, no file GPU-3 changed. The self-check page sets `build=p2_pick` explicitly, so
+  the new default does not reach it.
+- `test_fe_tex_browser_selftest` alone, 01:11-01:22, CPU 34 % at start, 97 % during (measured): browser lock waited
+  0 s; the page check completed. **Only `dmesh.sample_ratio_ok` false: step on/off 732.4 / 632.3 ms = 1.158 > 1.15.**
+  `fe_live.fallback_ok` true (1 call), `gpu3_ok` true, no console error. The other `false` keys are informational
+  (defaults off, `on_drawn_vertex`, `legacy_fallback_flat_shading`), not in `pass`.
+- Why this is not GPU-3's: the step loop (`fe_check.js` 1472-1511: `setSample`, `syncOutlines`, render at 320x200,
+  1 px read) on the default options runs main's FE fragment text (edge/legend-true code compiled out, decision above);
+  the extra uniforms `uFeEdgeAA/uFeEdgeLine/uFeTrue` are not used in that program, so three never uploads them. The ratio on
+  this branch has read 1.105, 1.135, 1.158 and on main 1.143 and 1.39 under comparable load (continuations 5-6), so
+  the 1.15 limit sits inside the load noise of both trees. Threshold not edited (rule 6).
+- Second run, same command, 01:24-01:40, CPU 97 % at start, browser lock waited 308 s for another agent's browser
+  (measured): **passed**, `pass` true, `sample_step_ratio` 645.1 -> 735.2 ms = 1.140, `fallback_ok` true, `gpu3_ok`
+  true, no console error.
+
+## Next steps (after continuation 8)
+- None for GPU-3. The browser self-test passes on this branch (01:40); its `sample_step_ratio` limit (1.15) is within
+  the load noise of main and branch alike (1.105-1.158 here, 1.143-1.39 on main), which is FIX-FETEX / FE-DMESH's to
+  steady, not GPU-3's.
+- Rest of the targeted tests 12-11 02:10-02:20 (measured): 24 passed, 1 deselected (`tests/test_line_endings.py
+  px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/ws_v/a/test_va_look.py -k "not browser_selftest"`).
