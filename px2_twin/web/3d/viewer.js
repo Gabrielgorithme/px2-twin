@@ -2912,8 +2912,12 @@ async function selftestEffort() {
   const expColour = (E, node) => {
     const m = S.effort.byNode[node];
     if (!m || !m.parts.length) return NO_MODEL;
-    const us = m.parts.map((q) => E[q]?.u).filter((u) => typeof u === "number");
-    return us.length ? effortColour(Math.max(...us)) : NO_VALUE;
+    // TWIN-GAB4: the governing part is the one with the highest judged u; its colour is on its display u when it has
+    // one (the limbs' 0.78 %, display only), as effort.js nodeState
+    const es = m.parts.map((q) => E[q]).filter((e) => typeof e?.u === "number");
+    if (!es.length) return NO_VALUE;
+    const g = es.reduce((b, e) => (e.u > b.u ? e : b));
+    return effortColour(typeof g.u_display === "number" ? g.u_display : g.u);
   };
   const sh = S.shot;
   const hadOpenL = document.body.classList.contains("open-left");

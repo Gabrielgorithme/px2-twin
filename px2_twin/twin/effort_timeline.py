@@ -29,7 +29,7 @@ from typing import Any, Iterable
 
 from px2_twin.effort import all_rows, parts_without_model, row_value, utilisation
 
-EFFORT_TIMELINE_VERSION = "1.2.0"  # TWIN-8; 1.2.0 TWIN-GAB4: display-only allowable (limbs 0.78 %: u is the colour u, u_rule the judged one); 1.1.0 TWIN-10: sample_rows (every row's value per sample)
+EFFORT_TIMELINE_VERSION = "1.2.0"  # TWIN-8; 1.2.0 TWIN-GAB4: display-only allowable (limbs 0.78 %): u_display beside the judged u, the page colours on it; 1.1.0 TWIN-10: sample_rows (every row's value per sample)
 
 # (load name, kind, id, field, note). kind: scalar (sample.scalars[id].value), force (sample.forces[id=..].value_N),
 # contact (sample.contacts[id=..].normal_force_N, only where the sim evaluated it).
@@ -150,8 +150,8 @@ def _entry(res: dict | None, loads: dict[str, dict]) -> dict:
     out = {"u": res["u"], "row": res["id"], "stress": res["stress"], "allowable": res["allowable"], "tag": res["tag"],
            "unit": res["stress_unit"], "load": res["load"], "load_value": res["load_value"],
            "load_basis": ld.get("basis"), "load_provenance": ld.get("provenance")}
-    if res.get("display_allowable"):  # TWIN-GAB4: the colour's u is the display one; the judged u is kept beside it
-        out.update(u=res["u_display"], u_rule=res["u"], display_allowable=res["display_allowable"],
+    if res.get("display_allowable"):  # TWIN-GAB4: u stays the judged one; the page colours on u_display
+        out.update(u_display=res["u_display"], display_allowable=res["display_allowable"],
                    display_basis=res.get("display_basis"))
     return out
 

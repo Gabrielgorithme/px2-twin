@@ -89,8 +89,13 @@ before and labelled "not scalable".
   - The effort row block adds "· colour 0.95 (/ 0.780 %, display only)", with the basis in its tooltip.
   - The FE panel's allowable line adds "· colour: display only, strain / 0.78 %", with the basis in its tooltip.
 - **Where.** The server owns the number (`rows.json` `display_allowable` 0.78 + `display_basis`). `model.row_value`
-  adds `u_display`. `effort_timeline._entry` gives the colour u plus `u_rule` and `display_allowable` (effort block
-  version 1.2.0). `fe_fields.py` sends `u_display_factor` 0.987179 = 0.77 / 0.78 and `display_allowable_pct`. These
+  adds `u_display`. `effort_timeline._entry` keeps `u` as the judged value (so peaks, governing and
+  `test_twin_consistency::test_d_no_effort_without_a_row` still see `row_value` u) and adds `u_display`,
+  `display_allowable` and `display_basis` (effort block version 1.2.0). `effort.js nodeState` and the legend list
+  colour on `u_display` when it is there. The tag, "over the allowable" and the sort order stay on the judged u. The
+  viewer's own self-test (`viewer.js expColour`) now expects the same colour: the governing part by judged u,
+  coloured on its display u. Acceptance line 2 authorises that change to the expected colour, and nothing else in the
+  self-test changed. `fe_fields.py` sends `u_display_factor` 0.987179 = 0.77 / 0.78 and `display_allowable_pct`. These
   go to the FE fields whose `allowable_name` cites `rows.json limb_strain`, which is the 25 mm limb fields only.
   `fe_stress.js` multiplies the shown u by that factor. The MPa shown stays the load-scaled stress (`state.scale` is
   the load scale; `displayFactor` is kept beside it).
@@ -176,7 +181,27 @@ block is no stiffer):
   ≤ 0.5 mm and frame-time numbers. It continues in a new session from the notes below.
 
 ## Tests
-(filled in below)
+- `tests/test_line_endings.py tests/test_fe_trig.py tests/test_fe_limb.py px2_twin/effort`: **367 passed** (after
+  items 2-5).
+- Background run `tests/test_twin_ui.py tests/test_twin_consistency.py px2_twin/web/3d/test_view_mesh.py
+  px2_twin/web/3d/test_twin_ui2.py px2_twin/web/3d/test_fe_tex.py`, first pass:
+  - test_twin_ui 5/5 passed.
+  - test_twin_consistency 13/17: the 4 parametrizations of `test_d_no_effort_without_a_row` failed. The effort entry's
+    `u` was then the display u, and the test requires `row_value` u. Fixed afterwards by keeping `u` judged and adding
+    `u_display` (above). A rerun (`-k "test_d_no_effort or opt_in"`) did not finish in 590 s, because every edit under
+    `px2_twin/twin` changes the build cache fingerprint and the builds rebuild cold on a loaded PC. **It must be rerun.**
+  - test_view_mesh 5/5 passed. The browser numbers are below.
+  - test_twin_ui2 all passed.
+  - test_fe_tex was still running at handover. The page under test was the first-pass one, with the mesh following
+    FE stress.
+- **Mesh numbers** (`audit_out/view_mesh_browser.json`, headless SwiftShader software rendering on a PC shared with a
+  merge suite, so only the ratio means anything):
+  - Turning the mesh on fetches 82 requests and 8.24 MB, and all 40 FE parts draw in 8.7 s.
+  - Frame median: 2830 ms off, 3939 ms on (×1.39 in software rendering; VIEW-MESH measured ×1.092 on the GPU).
+  - **Open-time cost in FE stress = those fetches (8.2 MB, 82 requests) once.** It is paid only when the twin opens
+    in FE stress (`?fe=1` or a remembered FE colour). The default page (Effort) fetches nothing (`requests_off` 0).
+  - No budget was edited. The perf budgets (`test_perf.py`, not targeted) were not run here. `perf_check.js` switches
+    to FE stress, which now also loads the mesh: check `fe_on_vs_off` there at merge.
 
 ## Next steps (item 1: strings round the cams and knobs)
 Nothing is written yet. What the next session needs:
@@ -187,18 +212,37 @@ Nothing is written yet. What the next session needs:
 - **The drawn string ends today at the cam tangent point.** That is the last point of `string_primary_<side>`, and of
   `cable_secondary_<side>` from `secondary_post_B` (`core/cycle_adapters.py` ~1310-1361; the notes say "cam wrap not
   drawn").
-- **The model's wrapped length** is `s_wrap` in `sims/draw_force/sim.py _primary_wrap / _secondary_wrap`: the arc
-  length on the track from the tangent station to the track end (the anchor). The ≤ 0.5 mm check is drawn wrap
+- **The model's wrapped length** is `s_wrap` in `sims/draw_force/sim.py _primary_wrap / _secondary_wrap`. It is the
+  cumulative arc length `s_cum` at the tangent station (`_tangent_from_point_cam`). So the wrapped part is the track
+  from its first point (index 0, the anchor) to the tangent point, in the cam frame. The cam pose that moves the cam
+  mesh is `cam_left` = RigidPose(origin axle_xy, angle cam_phi_deg) (`core/cycle_adapters.py` ~1281 and ~1723); the
+  right cam is the mirror (angle −phi). The ≤ 0.5 mm check is drawn wrap
   polyline length vs `s_wrap` (or vs `string_model` lengths `p_brace/p_load/s_brace/s_load`,
   `core/string_model.py` ~163-186).
 - **Plan:**
   1. In `animate.js`, after `drawTube` gets its points, append the track points from the tangent station to the
      anchor end. Transform them with the cam part's posed matrix: `S.anim.rigid` cam entry `M` composed with the cam's
      CAD pose, which keeps "pose from the twin's own posed geometry" so a CAD-GAB3 export needs no code change. Use the
-     primary track z for the string and the secondary z for the cable.
+     primary track z for the string and the secondary z for the cable. Do not append the wrap to the contract
+     shape `string_primary_<side>` on the server: `_tension_forces` takes the leg direction from `lp[-2]`, and the
+     tests count the shape's points. Draw it as a separate polyline per tube on the page instead.
   2. Knob: the cable's fixed end is a point post in draw_force. Its wrap round the CableKnob groove comes from
      `docs/cad/CAD-STR/string_geometry.json`, posed with the knob part's matrix.
   3. Numbers: wrap angle (track tangent turn between the tangent station and the anchor) at brace, full draw and rear
      stop; drawn vs model length; frame time before and after (`V.frameTime(20, true)` as in `test_view_mesh`).
+- **Preliminary numbers** (`scratch/wrap_probe.py`, not committed; p2_sized, left cam). The method: the tangent point
+  of each shape is taken into the cam frame with the `cam_left` pose, then located on the served track. The wrap
+  length is the arc from the track's first point to there, and the angle is the turn of the track's direction over
+  that arc. Unchecked: verify the anchor end and the angle method against `_primary_wrap` before quoting them.
+
+  | State (sample) | String wrap | Cable wrap | Tangent point off the served track |
+  |---|---|---|---|
+  | brace (0) | 95.03 mm, 199.8° | 17.62 mm, 94.7° | 0.77 / 0.69 mm |
+  | latch close (92) | 92.24 mm, 179.8° | 27.41 mm, 147.6° | 0.000 |
+  | full draw latched (206) | 88.38 mm, 151.4° | 34.21 mm, 183.6° | 0.000 |
+
+  The brace tangent sits 0.7-0.8 mm off the served (decimated, ≤ 360 points) track while the drawn states sit on it.
+  Find out why first (decimation, or the brace shape built from another cam phi), because it is above the 0.5 mm
+  length tolerance.
 - Tests to add: a browser check in the style of `test_view_mesh.py` that reads the tube vertices (numbers, no
   screenshots).
