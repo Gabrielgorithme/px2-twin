@@ -26,7 +26,7 @@ Branch `run2/LIMB-ROOT-TWIN`. Spec `run2/specs/LIMB-ROOT-TWIN.md`. No CAD, no so
   hashes (a test refuses a stale pack).
 - `px2_twin/web/3d/fe_limb_root.js` (`LimbRootView`): per limb rig of the animator, one root patch and one tip patch
   round the 30 × 5 stadium (25 mm flats + R 2.5 rounds, 18 points per ring, 0.012 mm outside the face, polygon offset)
-  at the grid columns that carry the field (decision 9), all eight patches in one mesh drawn with the FE view's own
+  at the grid columns that carry the field (decisions 9-10: 62 per limb), all eight patches in one mesh drawn with the FE view's own
   material (decision 8); each vertex has a station on the CAD limb centreline and an offset, and goes through the limb's
   own rule (`Animator.poseLimbPoints`, the code `deformLimb` now uses for the limb mesh itself), re-posed whenever the
   limb is. The 2D value at the vertex's n is used on the flats and the rounds (constant across the width).
@@ -137,6 +137,32 @@ same order as the limb mesh's own deformation. Nothing is synced while FE stress
    hiding the patches in the self-check pages like TWIN-GAB4 did for the mesh (rejected: the patches are part of the FE
    colours that budget measures); loosening 1.15 (not authorised).
 
+10. **The patches' step cost is per triangle; columns cut where the patch rides rigidly (continuation 2).** A same-page
+   A/B driver (the 8c step code verbatim, 4 rounds × 15 steps, FE off / FE on / FE on with the patch group hidden,
+   `scratch/test_zz_lrprof.py` + `_lrprof.js`, not committed) split the cost (ms, medians, SwiftShader, loaded PC):
+
+   | Variant (100 columns, 7,200 vertices, 42,336 indices) | FE on with patches | patches hidden | patch cost |
+   |---|---|---|---|
+   | as committed (two runs) | 785.5 / 826.6 | 752.9 / 805.8 | +33 / +21 |
+   | draw range 6 indices (draw call alone) | 810.8 | 814.5 | −4 |
+   | patch scaled to a point (vertices, no pixels) | 845.7 | 808.8 | +37 |
+   | half the triangles | 815.2 | 803.8 | +11 |
+   | polygon offset off | 831.6 | 802.6 | +29 |
+   | the limb's own FE material object | 838.6 | 814.3 | +24 |
+
+   So the cost scales with the triangles sent (vertex / primitive work), not with the draw call, the pixels, the
+   polygon offset or the material object. And FE on **without** the patches already reads 1.105-1.153 × FE off on this
+   PC (7 runs, mean 1.13): the 1.15 gate leaves the patches about 2 % (~14 ms). Change: the 2 mm span cap now applies
+   only where the limb bends (root s > 0, tip a < 0); where the patch rides rigidly (root s ≤ 0 stays at the CAD pose,
+   tip a ≥ 0 rides the tip) a span is kept while the CAD centreline sags < 0.01 mm from its chord (checked every
+   0.25 mm); the boundary column (s 0, a 0) is always kept; the linearity tolerance goes 0.001 → 0.003 % strain (0.38 %
+   of the 0.78 % colour scale, 1/22 of a band; each state's max and min column still kept, so the drawn peaks are
+   still the tables'). Columns per limb 100 → 62 (4,464 vertices, 25,920 indices). Measured after (two runs): FE on
+   797.4 / 811.2 ms with the patches, 799.4 / 800.6 hidden: patch cost −2 / +11 ms, i.e. at the noise; ratio 1.128 /
+   1.143. Alternatives: fewer ring points on the R 2.5 rounds (9 → 5 per round would sag 0.19 mm inside the round,
+   against the patch-to-limb p50 / p95 limits 0.05 / 0.25 mm); hiding the patches on check pages (rejected in
+   decision 9); loosening 1.15 (not authorised).
+
 ## Tests
 Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader):
 - `px2_twin/web/3d/test_limb_root_twin.py -k browser` on commit "eight patches in one mesh": **passed** (20 min,
@@ -154,6 +180,7 @@ Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader
   | FE material + thinned columns | 4 | 806 / 697 = 1.156 (fail) |
   | + one mesh (a queued browser test was warming its server meanwhile) | 4 | 824 / 690 = 1.195 (fail) |
   | + patches drawn first (renderOrder −1) | 4 | 779 / 660 = 1.181 (fail) |
+  | continuation 2: 62 columns, rigid spans by CAD sag (decision 10) | 4 | 801.2 / 689.1 = 1.163 (fail) |
 
 - `px2_twin/web/3d/test_limb_root_twin.py`: 3 data tests pass. Its browser test was run through the same JS
   (`JS_RUN`) by a driver with stage logging (`scratch/lr_drive.py`; the pytest run hit its 25 min timeout on a first
@@ -166,6 +193,14 @@ Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader
   but it is not verified either.
 - The browser tests of test_view_mesh / test_fe_tex were not run (each 5–10 min of shared browser time).
 
+- Continuation 2, on commit 6afd7709 (62 columns): `px2_twin/web/3d/test_limb_root_twin.py -k browser` **passed**
+  (8 min 46 s): drawn peaks equal the tables at the three samples (root full 0.687981 / −0.842679 % at s 17.40 / 16.50,
+  tip 0.125255 / −0.176728 %); patch to posed limb p50 0.023-0.029, p95 0.062-0.086, max 0.849-0.860 mm over the 12
+  limb-samples (limits 0.05 / 0.25 / 1.0, unchanged from the 100-column version); re-pose 22 ms.
+  `test_fe_tex.py -k browser`: **failed** on `dmesh.sample_ratio_ok` alone, 801.2 / 689.1 = 1.163 (programs 4 / 4).
+  Non-browser: `tests/test_line_endings.py tests/test_fe_limb.py px2_twin/web/3d/test_limb_root_twin.py -k "not
+  browser"` 21 passed; `tests/test_twin_ui.py px2_twin/web/3d/test_view_mesh.py -k "not browser"` 9 passed.
+
 ## Reproduce
 ```
 PYTHONPATH=. python -m tools.fe.limb_root_twin         # data/fe_fields/limb_root/twin_limb_root.json (no solve)
@@ -173,22 +208,32 @@ python -m pytest px2_twin/web/3d/test_limb_root_twin.py  # data checks + browser
 ```
 
 ## Next steps
-Done: everything in the acceptance except one gate. `test_fe_tex_browser_selftest` still fails on
-`dmesh.sample_ratio_ok` (FE-on / FE-off sample step 1.156-1.195 with the patches; 1.112 with the overlay stubbed off;
-limit 1.15, not to be loosened). `programs_ok` is fixed (4 / 4). Every other gate passes. `test_limb_root_twin.py`
-passes (data and browser) and the non-browser targeted tests pass (30).
+Done: everything in the acceptance except one gate, `test_fe_tex_browser_selftest` `dmesh.sample_ratio_ok`
+(FE-on / FE-off sample step, limit 1.15, not to be loosened). Last run (commit 6afd7709, 62 columns): 1.163, fail;
+programs 4 / 4 pass. Every other gate passes (the other names in its "false flags" line are expected-false values,
+as before). Data tests pass (21, see Tests).
 
-Left: find what the patches add to a sample step in `fe_check.js` 8c (`measureSteps`: `V.setSample` then a direct
-`renderer.render` at 320 × 200, no `drawNow`, so `LimbRootView.sync` does not run inside the step). Tried and ruled
-out as the main cost: vertex count (442 → 100 columns), draw calls (8 → 1), overdraw (renderOrder −1). Still to check:
-1. Profile the step with and without the overlay (TWIN-GAB4's profiling driver pattern: the test's page URL
-   `ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&fecheck=1`, CPU profile through CDP), or read `perf` timings:
-   per step `setU.refreshEffort` → `applyAppearance` now calls `LimbRootView.applyLook` →
-   `FEStressView.overlayMaterial` (sets five uniforms, scans `this.mats`), cheap in theory but per step.
-2. Whether the overlay's FE material forces three.js to re-upload or re-validate something each render (the patch
-   mesh's material is shared in program but not in object with the parts; uniforms upload per object).
-3. Run the stub comparison twice more to see the noise: the reference 1.112 is a single run.
-   The stub is one line in `viewer.js` `drawNow`: `if (false && S.limbRoot && (S.feStressOn ...` (do not commit it).
-Command: `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -x -s`
-(10-20 min on the shared PC; grep its log for `sample_step_` and `false flags`). Do not run a second browser test at
-the same time: its server warm-up loads the CPU during the measurement.
+What continuation 2 established (decision 10, same-page A/B, numbers there): the patches' cost is proportional to the
+triangles sent (half the triangles: half the cost; a 6-index draw: nothing; no pixels: full cost); the patches now
+cost at the noise (−2 / +11 ms); but FE on **without** the patches reads 1.105-1.153 × FE off on this loaded PC
+(7 runs, mean 1.13). FE-COCK (decision 12) saw the same spread on main (1.112-1.155) and met the gate by removing
+FE-only triangles (2 × 14,490). The patches still send 8,640 triangles (4 limbs × 62 columns × 18 ring points × 2,
+index 25,920) drawn only with FE on.
+
+Left (pick one, record it as decision 11):
+1. Cut the patch triangles further, toward ~2,000:
+   - ring: 9 → 5 points per R 2.5 round (18 → 10 per ring). Check the patch-to-limb distance (p50 / p95 / max limits
+     0.05 / 0.25 / 1.0 mm in `test_limb_root_twin.py -k browser`); a 5-point round sags 0.19 mm inside the circle, so
+     place the round vertices on the GLB limb's own round (read its section) rather than on the ideal R 2.5;
+   - free-length cap (2 mm, `THIN_MAX_MM`): derive it from the posed limb's largest curvature over the cycle
+     (`lb.posed`, `along`) instead of the fixed 0.01 mm-sag guess; root s 0..30 alone forces 15 columns. Estimate:
+     the bending part of the curvature is ε / c ≤ 0.0085 / 2.5 mm = 0.0034 /mm, so sag κL²/8 ≤ 0.01 mm allows
+     L ≈ 4.8 mm from bending alone; add the CAD centreline's own curvature (the GLB limb is not straight: x 284 mm,
+     y 32 mm extents) before using it;
+   - tolerance 0.003 → 0.01 % strain (1/6 of a band) gives root 26 / tip 8 columns without the cap (`scratch/thin.py`
+     ports `thinColumns` to Python for counts: `python scratch/thin.py`).
+2. Measure, don't guess: the A/B driver is `scratch/test_zz_lrprof.py` + `scratch/_lrprof.js` (copy both into
+   `px2_twin/web/3d/` to run, never commit; `LRMODES=base,base python -m pytest px2_twin/web/3d/test_zz_lrprof.py -s`,
+   ~8 min, prints `LR <mode> {off, on, hidden, r_on, r_hidden}`; modes base / tiny / half / nofrag / nooffset /
+   partmat). Then the gate: `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -x -s` (~11 min; grep
+   `sample_step_` and `false flags`). Never two browser tests at once.
