@@ -2451,6 +2451,22 @@
    ]
   },
   {
+   "id": "TWIN-DRYFIRE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-GAB4"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_ui.py px2_twin/web/3d/test_fe_tex.py",
+   "title": "Twin bug (Gabriel 12-11): in dry fire the FE colours on cams, riser, tensioner and others stay at their peak; make every FE part follow its load frame by frame (no test sprawl)",
+   "spec": "run2/specs/TWIN-DRYFIRE.md; docs/handoffs/TWIN-GAB4.md (item 4, the sear fix)",
+   "acceptance": [
+    "In dry fire every FE part's stress follows its load per frame; before/after table at about five frames for cam, riser, tensioner.",
+    "At most one small regression check; nothing loosened; docs/handoffs/TWIN-DRYFIRE.md with ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
