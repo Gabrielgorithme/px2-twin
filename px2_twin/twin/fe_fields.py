@@ -683,6 +683,37 @@ def _unloaded_entry(ref: Any, why: str) -> dict[str, Any]:
             "u_peak_live": 0.0, "status": "unloaded", "reason": why}
 
 
+def _dry_fire_follow(meta: dict[str, Any], entry: dict[str, Any], loads: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """TWIN-DRYFIRE: a dry-fire field baked at one load (mode none) follows its channel frame by frame.
+
+    Before, every sample of a dry fire got scale 1.0 (the field's baked peak) for the whole cycle. Now:
+    - an elastic field (baked u <= valid_u_max: riser, rear limb holders, baked at the event's load pair) is scaled by
+      live / ref of its channel, labelled approximate (the load pair is not exactly proportional off the peak);
+    - an elastic-plastic field (baked u > valid_u_max: cams, tensioner) is valid only at its reference load and is
+      not scaled (1.0). The page shows it only at the samples where the part's linear shot field passes yield
+      (fe_stress.js pickSummary); below that the linear field, which follows the load, is shown;
+    - no live channel at a sample: zero load (rest colour), not the baked peak."""
+    if entry.get("status") != "not_scalable":
+        return entry
+    scaling = meta.get("scaling") or {}
+    ch, ref = scaling.get("channel"), scaling.get("ref_load_N")
+    if not ch or not isinstance(ref, (int, float)) or ref <= 0:
+        return entry
+    if ch not in loads:
+        return _unloaded_entry(ref, f"dry fire: no live {ch} at this sample - rest colour")
+    u_ref = float((meta.get("governing_peak") or {}).get("twin_u") or 0.0)
+    valid = float(scaling.get("valid_u_max", 1.0))
+    live = abs(float(loads[ch]["value"]))
+    f = live / float(ref)
+    if u_ref > valid:
+        return {**entry, "live_load_N": round(live, 3),
+                "reason": f"elastic-plastic, baked at {float(ref):.1f} N (not scaled); shown where the linear shot field passes yield"}
+    u_live = u_ref * f
+    return {"scale": round(f, 6), "live_load_N": round(live, 3), "ref_load_N": round(float(ref), 3),
+            "u_peak_live": round(u_live, 4), "status": "past_yield" if u_live > valid else "approximate",
+            "reason": f"approximate: baked at {float(ref):.1f} N, scaled {f:.2f}x with live {ch} (dry fire, follows the load)"}
+
+
 def evaluate_field_scale(
     meta: dict[str, Any],
     loads: dict[str, dict[str, Any]],
@@ -877,6 +908,7 @@ def compute_fe_scales(
     samples = payload.get("samples") or []
     per_sample = [sample_loads(s) for s in samples]
     per_point = [point_loads(pr) for pr in (payload.get("point_results") or [])]
+    dry = (payload.get("shot") or {}).get("mode") == "dry_fire"
 
     out_fields: dict[str, Any] = {}
     for summary in cat["fields"]:
@@ -969,8 +1001,12 @@ def compute_fe_scales(
         entry: dict[str, Any] = {"peak": evaluate_field_scale(meta, pk_loads)}
         if include_samples:  # TWIN-GAB4: the sample goes with its loads (latch-chain fields read its string holder)
             entry["samples"] = [evaluate_field_scale(meta, sl, sample=s) for sl, s in zip(per_sample, samples)]
+            if dry and meta.get("case_group") == "dry_fire":  # TWIN-DRYFIRE: follow the load, not the baked peak
+                entry["samples"] = [_dry_fire_follow(meta, e, sl) for e, sl in zip(entry["samples"], per_sample)]
         if sample_index is not None and 0 <= sample_index < len(per_sample):
             entry["sample"] = evaluate_field_scale(meta, per_sample[sample_index], sample=samples[sample_index])
+            if dry and meta.get("case_group") == "dry_fire":
+                entry["sample"] = _dry_fire_follow(meta, entry["sample"], per_sample[sample_index])
         out_fields[summary["id"]] = entry
 
     return {
