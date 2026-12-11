@@ -47,7 +47,7 @@ def test_page_loads_the_shared_modules_unchanged():
     page = (HERE / "index.html").read_text(encoding="utf-8")
     assert '<script type="module" src="/web/3d/viewer.js"></script>' in page
     assert '<script type="module" src="/web/3d/ws/workstation.js"></script>' in page
-    assert 'searchParams.set("build", "p2_pick")' in page  # default build as ws.html
+    assert 'searchParams.set("build", "p2_sized")' in page  # default build as ws.html (TWIN-FIX3: was p2_pick)
     im = json.loads(re.search(r'<script type="importmap">(.*?)</script>', page, re.S).group(1))["imports"]
     assert im["three"] == "/web/3d/vendor/three/three.module.min.js"
 

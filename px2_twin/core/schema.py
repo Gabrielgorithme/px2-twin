@@ -103,14 +103,16 @@ class CadSnapshot(BaseModel):
 # ---- Layer 2: Tunable Design Specification ----
 
 class LimbsStringsSpec(BaseModel):
-    limb_width_mm: float = 20.0
+    # Defaults are the picked build's limb (LIMB-CLEAN, 12-10): 30 x 5 full-width stadium strip, no rip
+    # (str03_pick_camD_30x5, CAD-Z 12-07). Every preset states both fields; none relies on these defaults.
+    limb_width_mm: float = 30.0
     limb_thickness_mm: float = 5.0
     limbs_per_cam: int = 2
     E_GPa: float = 35.0
     E_provenance: Provenance = "assumed"
-    # Section formulas: px2_twin/core/sections.py. 'ripped_one_edge' (CORE-08) = 25 mm stadium
-    # strip ripped to width: flat (w - t/2) + one half-round end.
-    section_mode: Literal["scaled_25mm", "stadium", "rectangular", "ripped_one_edge"] = "scaled_25mm"
+    # Section formulas: px2_twin/core/sections.py. 'scaled_25mm' and 'ripped_one_edge' (CORE-08, a 25 mm
+    # stadium strip ripped to width) are kept for the frozen and history presets only.
+    section_mode: Literal["scaled_25mm", "stadium", "rectangular", "ripped_one_edge"] = "stadium"
     delta_Lp_mm: float = 20.0
     delta_Ls_mm: float = 0.0
     secondary_post_B: tuple[float, float] = (-188.187, 27.677)

@@ -34,7 +34,7 @@ from px2_twin.twin.build import (CACHE_DIR, _v, build_design, cache_key, cam_mas
 from px2_twin.twin.fe_fields import gz_hit_body
 
 SERVICE_VERSION = "1.0.0"  # TWIN-6 (TWIN-8 adds the opt-in effort block; the answer without it is unchanged)
-DEFAULT_BUILD = "p2_pick"
+from px2_twin.twin.defaults import DEFAULT_BUILD  # TWIN-FIX3: p2_sized (was p2_pick)
 BOLT_GR_MIN, BOLT_GR_MAX = 100, 600  # TWIN-PLAN 7 TWIN-6: 100 to 600 gr, step 1 gr
 EA_KN_ALLOWED = (75.0, 300.0, 1200.0)  # BAL-04's string EA band (assumed): 75 / 300 (nominal) / 1200 kN
 ANSWER_DIR = CACHE_DIR / "answers"

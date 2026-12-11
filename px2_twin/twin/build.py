@@ -28,7 +28,7 @@ Besides the DAG, the hook-held cocking (STR-03's hand force, string on the hook 
 Disk cache: ``scratch/twin_cache/<name>_<key>.json``, key = sha256 of the definition, the latch spec, the preset,
 the snapshot and the sim versions.
 
-    python -m px2_twin.twin.build p2_pick            # warms the cache, prints a summary
+    python -m px2_twin.twin.build p2_sized           # warms the cache, prints a summary (default: p2_sized)
     python -m px2_twin.twin.build p2_pick --no-cache
 """
 
@@ -55,6 +55,7 @@ BUILDS_DIR = REPO / "data" / "twin" / "builds"
 # computed by the code under test (the key below holds the sims' version strings, not their code: in a folder that
 # outlives a code change, an edit without a version bump would be answered from the old result).
 CACHE_ENV = "PX2_TWIN_CACHE_DIR"
+from px2_twin.twin.defaults import DEFAULT_BUILD  # noqa: E402  TWIN-FIX3: p2_sized
 CACHE_DIR = Path(os.environ.get(CACHE_ENV) or REPO / "scratch" / "twin_cache")
 BUILD_VERSION = "1.6.0"  # STR-HAND: latch_contact frames carry the hand-over model (string_handover); 1.5.0 STR-MODEL: string_model (sized cords: cam centreline offsets, nock seat, carriage seat, string mass); 1.4.0 STR-SEAT: string_seat (sims on the sliders / nut seats), summary['build']['seat']; 1.3.0 TWIN-CHK: core target row bolt_energy_floor_target, Run 2 strain limits (cache refresh); TWIN-1; 1.1.0 TWIN-1B: rear pin, nut-sear contact limit, lever profile, latch steps; 1.2.0 TWIN-1C: cam mass record
 DATA_SUFFIXES = ("_latch_spec", "_lever_profile")  # data files next to the definitions, not builds
@@ -471,7 +472,7 @@ def _seat_summary(seats: dict[str, Any], df: Any, latched: dict[str, Any] | None
     }
 
 
-def run_build(name: str = "p2_pick", use_cache: bool = True, engine: TwinEngine | None = None) -> TwinResult:
+def run_build(name: str = DEFAULT_BUILD, use_cache: bool = True, engine: TwinEngine | None = None) -> TwinResult:
     """TwinResult of the named build (data/twin/builds/<name>.json); disk-cached under scratch/twin_cache/."""
     defn = load_definition(name)
     engine = engine or TwinEngine()
@@ -504,7 +505,7 @@ def run_build(name: str = "p2_pick", use_cache: bool = True, engine: TwinEngine 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("name", nargs="?", default="p2_pick")
+    ap.add_argument("name", nargs="?", default=DEFAULT_BUILD)
     ap.add_argument("--no-cache", action="store_true")
     a = ap.parse_args()
     t = time.time()

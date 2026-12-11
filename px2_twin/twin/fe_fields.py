@@ -22,6 +22,7 @@ from typing import Any
 import numpy as np
 
 from px2_twin.core.paths import DATA_DIR, WEB_DIR
+from px2_twin.twin.defaults import DEFAULT_BUILD
 from px2_twin.twin.effort_timeline import point_loads, sample_loads
 from px2_twin.twin.fe_moving import live_u, live_u_peaks, load_moving_encoded
 
@@ -41,7 +42,7 @@ def active_mesh_info(mesh_set: str | None = None, build: str | None = None) -> d
     if not idx_path.exists():
         return {"mesh_set": mesh_set, "glb_sha256": None}
     idx = json.loads(idx_path.read_text(encoding="utf-8"))
-    ms = mesh_set or idx.get("builds", {}).get(build or "p2_pick") or idx.get("default")
+    ms = mesh_set or idx.get("builds", {}).get(build or DEFAULT_BUILD) or idx.get("default")
     glb = MESHES_DIR / str(ms) / "px2.glb"
     if not glb.exists():
         return {"mesh_set": ms, "glb_sha256": None}

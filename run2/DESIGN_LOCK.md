@@ -25,6 +25,7 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
   - New information in an existing panel stays in that panel's current style.
   - Exceptions are only what Gabriel asks for by name, and corrections where the twin shows something wrong. Examples: TWIN-MEAS (the measured count, the curved slots) and the removal of an "approximate" tag once a field is solved.
   - Speed work (PERF-*, GPU-*) must leave the picture unchanged.
+  - **Front-page build (Gabriel 12-10, "Queue a task to fix the three things"):** the twin opens on `p2_sized`, the BCY-sized strings at EA 222.5 kN, instead of `p2_pick` with its 300 kN placeholder. `p2_pick` stays selectable. The numbers change; the look does not (TWIN-FIX3).
   - Say in the handoff which options were added and that the default view is unchanged.
 - **Never delete.** Superseded files move to an `_archive/` folder next to them. Committed files stay under 50 MB.
 - **Frozen files stay frozen:** `frozen_*`, `cad_baseline`, `2026-11-29_baseline.json`, `OneDrive\PX2\Handoff_2026-11-29`. New values go in new presets.
@@ -41,7 +42,7 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **Hard limit at the nut: peak string force ≤ 600 N at E 40 GPa**, 517 N nominal, judged at full draw and at the rear stop. The latch is sized for 517 / 600 N and that is never relaxed.
 - **600 N is not a wall for the carriage.** If the chosen build loads hooks, pins or sliders above 600 N, those parts are resized: list each one with its load. ~~Today's build puts 628.6 N on the hooks at the rear stop (E 35, `simulated`).~~ Superseded (coordinator 12-08): on STR-03's pick the worst hook force is 443.5 N at the E40 rear stop (`simulated`, `docs/established/STR-03.md`).
 - **Hand force ≤ 120 N** at the ArmSpacer grip, hook-held value. Crank 140°. Rear-stop over-travel 1.8 mm.
-- **Limb width:** the widest limb that holds 0.77 % and 600 N; show 25 mm and 30 mm full-width builds side by side. Prefer no rip. Widening the limb stack is allowed if needed.
+- **Limb width (picked, STR-03):** 30 × 5 full-width stadium strip with R2.5 edges, no rip (`p2_pick`, preset `str03_pick_camD_30x5`), I 291.1 mm⁴ per limb, the same as the measured blank (CAD-A2 12-03, CAD-Z 12-07). The 25 × 5 full-width build stays as the comparison row (`str03_fallback_camD_25x5`). The `asbuilt_*` presets and `trigger_v3_candidate`'s limb fields are history (the 20 mm ripped plan, 11-29); no build reads them (LIMB-CLEAN, 12-10).
 - **Bolts:** 154, 250 and about 400 gr, always side by side.
 - **Nut:** NutV2, 3 mm string groove; as ordered it is 6.625 mm wide (CAD-D1, width band 6.60-6.65; the build pick used 6.8). Today's CAD string (164.81 mm per half) is the build's.
 - **Limb root:** the 0.85 mm squeeze (0.35 crown + 0.50 TPU) is intended preload. Tip clamp: fit clearance on the 5.0 mm slot and both exit edges radiused.
@@ -85,6 +86,10 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **Dowel pins (coordinator, 12-04 06:45, from TWIN-12):** every Ø3 dowel in the lever, midarm and carriage (3x27, 3x33 and the rest) is a **hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa)**, not generic alloy steel. TWIN-12: the 3x27 crank pin reaches 581 MPa at the rear stop at E40, which is 0.94 of generic alloy steel (620 MPa) and 0.45 of a hardened dowel. Buy lists, CAD materials and the twin's allowables use the hardened dowel. Gabriel may veto.
 
 ## 5. Authorised test edits
+**12-10 ~21:20 (Gabriel): "Use your best judgment, make things efficient"**, in reply to the proposal of a machine-wide headless-browser lock in the test harness (BROWSER-LOCK).
+- This is not a threshold edit: every wait, timeout, budget and check stays as it is.
+- Each browser test now waits its turn before its browser starts, so its clocks run on the CPU it was calibrated on.
+
 **12-10 ~08:35 (Gabriel, his own words): "Fix-fetex : A".** He answered FIX-FETEX's card with option (a): "Authorise one test edit: the hot-spot tolerance becomes 2.5 mm (one station plus the mesh's point spacing), everything else in the test unchanged".
 - Scope: in FIX-FETEX only, the `moving.hot_spot_ok` tolerance in the FE-TEX browser self-check (`fe_check.js`, run by `test_fe_tex.py`) goes from 0.95 mm to **2.5 mm**.
 - Every other key, wait and threshold stays as it is.

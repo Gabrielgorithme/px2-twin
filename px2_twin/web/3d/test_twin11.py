@@ -1,6 +1,6 @@
 """TWIN-11: polish of the 3D twin (docs/handoffs/TWIN-11.md).
 
-- The main app's 3D button opens the twin on p2_pick (its default run); another preset or a sidebar override still
+- The main app's 3D button opens the twin on p2_sized (its default run; p2_pick until TWIN-FIX3); another preset or a sidebar override still
   reaches the 3D view as before; the 2D panels are unchanged.
 - docs/twin/HOWTO.md covers start, rebuilding the mesh set and the part map after a CAD change, adding an effort row,
   adding a build; the screenshots under docs/show/twin/ are each under 1 MB; the handoff states the frame times.
@@ -40,7 +40,7 @@ def test_3d_button_opens_the_twin_build_by_default():
     app = (WEB / "app.js").read_text(encoding="utf-8")
     m = re.search(r'const APP_DEFAULT_PRESET = "(\w+)"', sw)
     assert m and f'currentPreset: "{m.group(1)}"' in app, "view_switch's default preset must be app.js's"
-    assert 'const TWIN_BUILD = "p2_pick"' in sw and "&build=${TWIN_BUILD}" in sw
+    assert 'const TWIN_BUILD = "p2_sized"' in sw and "&build=${TWIN_BUILD}" in sw
     # another preset or an override: the preset view of that run, as before (render step 13 runs it)
     assert "&preset=${encodeURIComponent(preset)}" in sw and "&overrides=${encodeURIComponent(JSON.stringify(overrides))}" in sw
 

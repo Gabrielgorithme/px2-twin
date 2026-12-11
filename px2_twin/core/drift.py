@@ -1057,8 +1057,10 @@ def read_cad(snapshot_dir: Path | None = None, exports_dir: Path | None = None) 
     doc("slot_wall_clearance", 0.05, "mm", f"{DOC_CHANGES} sec. 2 (outer wall at sqrt(r^2+1.5^2) + 2.05 + 0.05, straights 2.1 = 2.05 + 0.05)")
     doc("front_curve_arc_doc", 104.0, "deg", f"{DOC_CHANGES} sec. 2 (PinPaths: arc R17 about c0, clockwise over 104 deg, ending at (1.285, -4.113))", tol=0.05)
     doc("groove_floor_z", 22.5, "mm", f"{DOC_CHANGES} sec. 10 (NutV2 groove floor at z_B 22.5, latched)")
-    doc("limb_width_doc", 25.0, "mm", f"{DOC_TRANSLATION} (25mm Limb-1..4, stadium 25x5); 2026-11-29_baseline.json limb.base_width_mm", note="limb parts not changed in the CAD change log")
-    doc("limb_thickness_doc", 5.0, "mm", f"{DOC_TRANSLATION} (25mm Limb, stadium 25x5)")
+    doc("limb_width_doc", 25.0, "mm", f"{DOC_TRANSLATION} (25mm Limb-1..4, stadium 25x5); 2026-11-29_baseline.json limb.base_width_mm",
+        note="the 2026-11-29 CAD limb as quoted (history); CAD-A2 (12-03), exported by CAD-Z (12-07) made it the 30 x 5 stadium of the build, "
+             "not yet in the snapshots this tool reads")
+    doc("limb_thickness_doc", 5.0, "mm", f"{DOC_TRANSLATION} (25mm Limb, stadium 25x5; the 2026-11-29 quote, thickness unchanged in the 30 x 5 build)")
     doc("limb_E_doc", 40.0, "GPa", f"{DOC_TRANSLATION} (material 'GFRP UD glass-epoxy (bow limb)' EX 40 GPa, PX2 Materials.sldmat)", note="a material card, not a measurement")
     doc("primary_delta", 0.0, "mm", f"{DOC_TRANSLATION} (LoadPrimaryString^PX2 half-length 166.50 = the twin's zero, i.e. the twin's delta is "
         "counted from the 2026-11-29 sketch). The CAD sketch itself has changed since (CAD-02: 164.81 per half); that is compared in the "
@@ -1132,14 +1134,17 @@ def _legacy_nut_thickness(_v_, d: DesignSpec):
 FIELD_MAP: dict[str, Cad | NotCad] = {
     # ---- limbs and strings ----
     "limbs_strings.limb_width_mm": Cad(["limb_width"], _v("limb_width"), tol=SIZE_TOL,
-                                       note="CAD: the sweep profile of 25mm Limb (the 25 mm strip). The target build is 20 mm ripped strips"),
+                                       note="CAD: the sweep profile of the part '25mm Limb' (a file name; 25 x 5 in the snapshots this tool reads). "
+                                            "The build is the 30 x 5 full-width stadium, no rip (str03_pick_camD_30x5), "
+                                            "drawn in the CAD by CAD-A2 (12-03), exported by CAD-Z (12-07)"),
     "limbs_strings.limb_thickness_mm": Cad(["limb_thickness"], _v("limb_thickness"), tol=SIZE_TOL),
     "limbs_strings.limbs_per_cam": Cad(["limbs_pos"], _v("limbs_pos"), tol=0, unit="",
                                        note="counted on the +y side; the -y side is the row derived:limbs_per_cam_neg"),
     "limbs_strings.E_GPa": Cad(["limb_E"], _v("limb_E"), tol=0.0, unit="GPa",
                                note="CAD side is the material card typed into the CAD (assumed, not measured)"),
     "limbs_strings.E_provenance": NotCad("model", "provenance label of E, not a geometric value"),
-    "limbs_strings.section_mode": NotCad("model", "choice of section formula; the CAD limb is a 25x5 stadium (TRANSLATION_SHEET)"),
+    "limbs_strings.section_mode": NotCad("model", "choice of section formula; the CAD limb is a stadium (25x5 in the TRANSLATION_SHEET "
+                                                   "and CAD-02, 30x5 since CAD-A2 12-03, CAD-Z 12-07)"),
     "limbs_strings.delta_Lp_mm": Cad(["primary_delta"], _v("primary_delta")),
     "limbs_strings.delta_Ls_mm": Cad(["secondary_delta"], _v("secondary_delta")),
     "limbs_strings.secondary_post_B": Cad(["post_pos"], _v("post_pos")),
@@ -1303,8 +1308,10 @@ EXPLAINED: list[Explained] = [
               "no latch geometry or pivot is changed by the drift tool.", "TRIG-14"),
     Explained("limbs_strings.limb_width_mm", 20.0, 25.0,
               "Gabriel's decision 2026-11-29 (HANDOFF sec. 3.1): rip the 25 mm strips to 20 mm. The CAD limb is the 25 mm strip: "
-              "CAD-02 reads the sweep profile D2@Sketch3@25mm Limb 20.0 + 2 x D1@Sketch3 2.5 = 25.0 x 5.0 stadium; the target build is 20 mm ripped.",
-              "CAD lane (limb parts not yet updated)"),
+              "CAD-02 reads the sweep profile D2@Sketch3@25mm Limb 20.0 + 2 x D1@Sketch3 2.5 = 25.0 x 5.0 stadium; the target build was then 20 mm ripped. "
+              "History: superseded by STR-03's pick, the 30 x 5 full-width stadium with no rip (str03_pick_camD_30x5), which CAD-A2 (12-03) / "
+              "CAD-Z (12-07) drew and exported (D2@Sketch3 25 + 2 x 2.5 = 30 x 5).",
+              "CAD lane (limb parts updated by CAD-A2 12-03; not yet in the snapshots this tool reads)"),
     Explained("limbs_strings.E_GPa", 35.0, 40.0,
               "Both assumed. Gabriel's decision (HANDOFF sec. 3.1): assume 35 GPa for the AliExpress pultrusion; the CAD material card says 40. "
               "Fix #33 hang test will measure it.", "CORE-03 (calibration) after fix #33"),

@@ -5,6 +5,7 @@
 // An overlay with no data source stays in the list, disabled, with the reason as tooltip.
 import * as THREE from "three";
 import { auditBadge } from "./cycle.js";
+import { perf } from "./perf.js";
 
 const PROV_CLASS = { assumed: "prov-assumed", simulated: "prov-simulated", measured: "prov-measured" };
 
@@ -77,12 +78,26 @@ export class OverlayRegistry {
         // TWIN-11: world matrices of the new objects now, not at the next render, so a pick, a hover or a
         // localToWorld between two frames sees the arrows where they are drawn
         g.updateMatrixWorld(true);
+        if (perf.on) {
+          const geoms = new Set();
+          const mats = new Set();
+          g.traverse((o) => {
+            if (o.geometry) geoms.add(o.geometry);
+            if (o.material) {
+              if (Array.isArray(o.material)) o.material.forEach((m) => mats.add(m));
+              else mats.add(o.material);
+            }
+          });
+          perf.count("overlay:geometries", geoms.size);
+          perf.count("overlay:materials", mats.size);
+        }
       }
       if (d.onToggle) d.onToggle(st.enabled && st.ok, ctx);
     }
   }
 
   addLabel(key, pos, html, cls) {
+    if (perf.on) perf.count("overlay:labels");
     const el = document.createElement("div");
     el.className = `ov-label ${cls}`;
     el.dataset.overlay = key;

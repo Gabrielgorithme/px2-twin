@@ -241,9 +241,14 @@ function renderContour(i) {
       const peakU = typeof entry?.uLive === "number" ? entry.uLive : sum?.governing_peak?.twin_u;
       const peakTxt = fmtU(peakU);
       const peakAttr = typeof peakU === "number" ? String(peakU) : "";
-      if (refs.peakEl) {
-        if (refs.peakEl.textContent !== peakTxt) refs.peakEl.textContent = peakTxt;
-        if ((refs.peakEl.dataset.u || "") !== peakAttr) refs.peakEl.dataset.u = peakAttr;
+      // PERF-5: the peak (text + exact data-u) and the status badge (class + text) each change as ONE node swap,
+      // built detached, so a sample step costs at most three mutation records (peak, load, badge; TWIN-GPU spec).
+      if (refs.peakEl && (refs.peakEl.textContent !== peakTxt || (refs.peakEl.dataset.u || "") !== peakAttr)) {
+        const nb = refs.peakEl.cloneNode(false);
+        nb.dataset.u = peakAttr;
+        nb.textContent = peakTxt;
+        refs.peakEl.replaceWith(nb);
+        refs.peakEl = nb;
       }
       if (refs.loadNode) {
         const refN = sc.ref_load_N ?? sum?.scaling?.ref_load_N;
@@ -258,8 +263,13 @@ function renderContour(i) {
         const statusCls = sum?.stale || sc.status === "ratio_drift" || sc.status === "not_scalable" ? "warn" : sc.status === "past_yield" ? "fail" : "ok";
         const statusTxt = sum?.stale ? "STALE (glb_sha256 mismatch)" : (sc.reason || "at reference load");
         const wantCls = `badge ${statusCls} fe-status`;
-        if (refs.statusEl.className !== wantCls) refs.statusEl.className = wantCls;
-        if (refs.statusEl.textContent !== statusTxt) refs.statusEl.textContent = statusTxt;
+        if (refs.statusEl.className !== wantCls || refs.statusEl.textContent !== statusTxt) {
+          const nb = refs.statusEl.cloneNode(false);
+          nb.className = wantCls;
+          nb.textContent = statusTxt;
+          refs.statusEl.replaceWith(nb);
+          refs.statusEl = nb;
+        }
       }
     }
     return;
@@ -495,7 +505,7 @@ async function boot() {
   for (let k = 0; k < 400 && !(window.PX2V && window.PX2V.S && window.PX2V.S.hooks); k++) await new Promise((r) => setTimeout(r, 25));
   const S = window.PX2V.S;
   W.S = S;
-  const build = params.get("build") || "p2_pick";
+  const build = params.get("build") || "p2_sized";
   const mk = (id, Cls) => { const el = $(id); return el ? new Cls(el) : null; };
   W.sec.trigger = mk("ws-section", TriggerSection);
   W.sec.carriage = mk("ws-m-carriage", CarriageSection);

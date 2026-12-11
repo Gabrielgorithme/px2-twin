@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import psutil  # noqa: E402
 
 from browser_life import _procs_with  # noqa: E402  (TWIN-UI's profile-based finder)
+from browser_lock import browser_lock  # noqa: E402  (BROWSER-LOCK)
 
 
 def kill_tree(proc: subprocess.Popen | None, timeout: float = 5.0) -> int:
@@ -85,22 +86,23 @@ def dump_dom(args: list[str], profile: str | Path, timeout: float) -> str:
     """``args`` is the full browser command line (it must contain ``--user-data-dir=<profile>``); returns stdout,
     or what was printed before ``timeout`` if the page never finished."""
     assert any(a == f"--user-data-dir={profile}" for a in args), "the profile must be the one on the command line"
-    proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
-                            errors="replace")
-    out = ""
-    try:
-        out, _ = proc.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        pass
-    finally:
-        kill_profile(profile)
-        if proc.poll() is None:
-            proc.kill()
-        if not out:
-            try:  # the pipe closes once every process of the profile is gone
-                out, _ = proc.communicate(timeout=10)
-            except (subprocess.TimeoutExpired, ValueError):
-                out = out or ""
+    with browser_lock("dump_dom"):  # BROWSER-LOCK: one browser at a time; ``timeout`` starts after it
+        proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
+                                errors="replace")
+        out = ""
+        try:
+            out, _ = proc.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            pass
+        finally:
+            kill_profile(profile)
+            if proc.poll() is None:
+                proc.kill()
+            if not out:
+                try:  # the pipe closes once every process of the profile is gone
+                    out, _ = proc.communicate(timeout=10)
+                except (subprocess.TimeoutExpired, ValueError):
+                    out = out or ""
     return out or ""
 
 

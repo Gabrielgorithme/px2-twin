@@ -8,9 +8,11 @@ extreme fibre stays at t/2. Strain = M * (t/2) / (E * I) is unchanged in form.
 Modes (``LimbsStringsSpec.section_mode``):
 
 - ``scaled_25mm``: the 25 x t stadium's I scaled linearly by width/25 and by
-  (t/5)^3. Legacy default; not a real section for any width other than 25.
+  (t/5)^3. Legacy (the frozen and history presets use it); not a real section
+  for any width other than 25.
 - ``stadium``: full stadium of width w: flat (w - t) plus two half-round ends
-  of radius t/2.
+  of radius t/2. The schema default and the picked build's section (30 x 5,
+  I 291.1 mm^4 per limb; LIMB-CLEAN 12-10).
 - ``rectangular``: w x t rectangle (both rounded edges ripped off).
 - ``ripped_one_edge``: a stadium stock strip ripped along one edge to width w.
   What is left is a flat of (w - t/2) with one sawn square edge, plus one
@@ -40,7 +42,7 @@ from __future__ import annotations
 
 import math
 
-STOCK_WIDTH_MM = 25.0  # the pultruded stadium strip the limbs are ripped from
+STOCK_WIDTH_MM = 25.0  # the 25 mm stock the 'ripped_one_edge' mode assumes (history; the build is 30 x 5, no rip)
 
 SECTION_MODES = ("scaled_25mm", "stadium", "rectangular", "ripped_one_edge")
 
