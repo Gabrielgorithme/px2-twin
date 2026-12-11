@@ -200,6 +200,9 @@ export class LimbRootView {
     mesh.matrixAutoUpdate = false;
     mesh.raycast = noRaycast; // picking stays on the limb
     mesh.frustumCulled = false;
+    // drawn before the opaque parts: the limb's pixels under the patch then fail the depth test instead of being shaded
+    // twice (in SwiftShader that second shading, not the vertices or the draw call, was the patches' step cost)
+    mesh.renderOrder = -1;
     this.group.add(mesh);
     this.patchMesh = mesh;
     this.patchList = P;

@@ -26,7 +26,8 @@ Branch `run2/LIMB-ROOT-TWIN`. Spec `run2/specs/LIMB-ROOT-TWIN.md`. No CAD, no so
   hashes (a test refuses a stale pack).
 - `px2_twin/web/3d/fe_limb_root.js` (`LimbRootView`): per limb rig of the animator, one root patch and one tip patch
   round the 30 × 5 stadium (25 mm flats + R 2.5 rounds, 18 points per ring, 0.012 mm outside the face, polygon offset)
-  at every grid column; each vertex has a station on the CAD limb centreline and an offset, and goes through the limb's
+  at the grid columns that carry the field (decision 9), all eight patches in one mesh drawn with the FE view's own
+  material (decision 8); each vertex has a station on the CAD limb centreline and an offset, and goes through the limb's
   own rule (`Animator.poseLimbPoints`, the code `deformLimb` now uses for the limb mesh itself), re-posed whenever the
   limb is. The 2D value at the vertex's n is used on the flats and the rounds (constant across the width).
 - Which state: the one beside the FE-LIMB case the FE view picks for that limb at the sample (`case_map`):
@@ -117,6 +118,24 @@ same order as the limb mesh's own deformation. Nothing is synced while FE stress
    FE panel still lists FE-LIMB's masked regions, with LIMB-ROOT's line below saying what is drawn over them.
 7. **No budget touched.** The perf budgets (`test_perf.py`) and every threshold are unchanged; the patches are synced
    only while FE stress or the mesh view is on, and re-posed only when the limb is.
+8. **The patches use the FE view's own baked-mode material (continuation, pre-audit failure).** The first version
+   coloured the patches through their own vertex-colour Lambert material. The FE self-check (`test_fe_tex` browser,
+   `?fecheck=1`) then counted 5 FE shader programs against its limit of 4 (`programs_ok`). Now
+   `FEStressView.overlayMaterial(look)` gives a mode-1 FE material made by the same code as the parts' (`_newMat`),
+   with the shading of a mode-1 material the parts already use in that look, so three.js reuses that program; the
+   patch carries `feU` = |eps| / 0.78 % and `feFlag` 0, `uFeScale` stays 1. The colours, bands, edge smoothing and
+   legend-true switch are now the FE view's by construction. Measured: 4 programs, limit 4. Alternatives: pre-compile
+   the old material at load (hides the cost from the gate without removing it); unlit colours (still a new program).
+9. **Fewer columns and one draw call (same failure, `dmesh.sample_ratio_ok`).** With the patches on, the check's
+   FE-on / FE-off sample step was 812 / 699 ms = 1.162 against 1.15. A run with the overlay switched off (local stub,
+   not committed) gave 773 / 696 = 1.112, so the patches cost ~35 ms a step in SwiftShader. Thinning the columns
+   (`thinColumns`: drop a column where every state's field is linear to 0.001 % strain at every n level, spans ≤ 2 mm so
+   the chord sags < 0.01 mm under the 0.012 mm lift, each state's max and min column always kept, so the drawn peaks
+   stay the tables') cut the columns from 442 to 100 per limb (root 361 → 76, tip 81 → 24) but the step only to 806 ms (1.156): the
+   cost was per draw call, not per vertex. The eight patches are now one mesh (one draw; its index holds the shown
+   patches only). The 0.001 % tolerance is 0.13 % of the 0.78 % colour scale (a band is 1/12 of it). Alternatives:
+   hiding the patches in the self-check pages like TWIN-GAB4 did for the mesh (rejected: the patches are part of the FE
+   colours that budget measures); loosening 1.15 (not authorised).
 
 ## Tests
 - `px2_twin/web/3d/test_limb_root_twin.py`: 3 data tests pass. Its browser test was run through the same JS
