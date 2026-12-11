@@ -2467,6 +2467,24 @@
    ]
   },
   {
+   "id": "CAD-SYNC2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "BOLT-VANES"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_twin_partmap.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "CAD into the twin again: classify and re-validate the ~20 cad_sync guard refusals (CAD-E, CAD-STOW, CAD-GAB2, Tensioner, CAD-GAB3, BOLT-VANES), complete the registry, hand the accept list to the coordinator, then update the mesh set",
+   "spec": "run2/specs/CAD-SYNC2.md; docs/handoffs/CAD-GAB3.md (Export section); docs/cad/CAD_SYNC.md; data/cad_sim_deps.json; docs/handoffs/CAD-SYNC.md",
+   "acceptance": [
+    "Every guard refusal classified (cosmetic with read values, re-validated with its verdict, or registry gap filled); a failing re-validation stops with needs_human.",
+    "Phase 1 ends with needs_human and one accept command per group with its reason; reference.json not written by the task.",
+    "Phase 2: guard passes, mesh set and part map updated, record committed, twin checked by numbers (left cam, cables, reliefs, block material); CAD files identical.",
+    "docs/handoffs/CAD-SYNC2.md with ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
