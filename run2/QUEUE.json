@@ -2474,7 +2474,8 @@
    "deps": [
     "BOLT-VANES",
     "LIMB-CROWN",
-    "BOLT-NOCK"
+    "BOLT-NOCK",
+    "LIMB-CROWN2"
    ],
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_twin_partmap.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "CAD into the twin again: classify and re-validate the ~20 cad_sync guard refusals (CAD-E, CAD-STOW, CAD-GAB2, Tensioner, CAD-GAB3, BOLT-VANES), complete the registry, hand the accept list to the coordinator, then update the mesh set",
@@ -2563,6 +2564,22 @@
    "acceptance": [
     "Items 1-4 of the spec done with numbers; cable post before/after table for every moved check, needs_human if any check crosses its limit; no gate, threshold or test changed except the authorised test_fe_trig release-block value (spec item 5).",
     "docs/handoffs/TWIN-FIX4.md with plain verdict first and ## Decisions."
+   ]
+  },
+  {
+   "id": "LIMB-CROWN2",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "LIMB-CROWN"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Retainer crown, more margin (Gabriel 12-11 '3% margin is a bit too low'): one-sided rocker oriented forward on Top and Bottom (widen the boss only if needed and clear), compression face <= 0.70 % at full draw, drawn in CAD, root fields regenerated",
+   "spec": "run2/specs/LIMB-CROWN2.md; docs/handoffs/LIMB-CROWN.md; docs/cad/LIMB-CROWN.md; docs/handoffs/LIMB-ROOT.md; DESIGN_LOCK section 2 limb root lines",
+   "acceptance": [
+    "Options table (one-sided variants, widened boss if needed) with full-draw and rear-stop compression, shear, pressure, slope spare; converged verdict <= -0.70 % at full draw or needs_human with best numbers.",
+    "Pick drawn in SolidWorks (sketches defined, 0 rebuild errors), gentle side forward on both Top and Bottom proven by assembly numbers, STEP + snapshot classified, root fields regenerated; docs/handoffs/LIMB-CROWN2.md with plain verdict first and ## Decisions."
    ]
   },
   {
