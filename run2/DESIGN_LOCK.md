@@ -26,6 +26,8 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
   - Exceptions are only what Gabriel asks for by name, and corrections where the twin shows something wrong. Examples: TWIN-MEAS (the measured count, the curved slots) and the removal of an "approximate" tag once a field is solved.
   - Speed work (PERF-*, GPU-*) must leave the picture unchanged.
   - **Front-page build (Gabriel 12-10, "Queue a task to fix the three things"):** the twin opens on `p2_sized`, the BCY-sized strings at EA 222.5 kN, instead of `p2_pick` with its 300 kN placeholder. `p2_pick` stays selectable. The numbers change; the look does not (TWIN-FIX3).
+  - **FE mesh default (Gabriel 12-11, by name):** "MESH should be on by default in the twin when viewing FE stress, off by default when you switch to another viewing mode. Mesh should be white or black selectable" (TWIN-GAB4).
+  - **Strings round the cams and knobs, and a limb display allowable of 0.78 % (Gabriel 12-10, by name, queued 12-11):** TWIN-GAB4. The 0.78 is for the colour scale only. The limb design rule stays 0.77 % at full draw (section 2).
   - Say in the handoff which options were added and that the default view is unchanged.
 - **Never delete.** Superseded files move to an `_archive/` folder next to them. Committed files stay under 50 MB.
 - **Frozen files stay frozen:** `frozen_*`, `cad_baseline`, `2026-11-29_baseline.json`, `OneDrive\PX2\Handoff_2026-11-29`. New values go in new presets.
@@ -75,7 +77,11 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
   - The release block, `TriggerReleaseBlock` (O1/D2 58–62 HRC), is "almost impossible to make at home and very expensive to order". Study TRIG-NOBLOCK finds out whether the trigger can be **all 7075 without it**. If a hardened contact surface is still needed, the study finds out whether the block, or a simpler stand-in, can be made at home with relaxed tolerances (e.g. its dowel hole).
   - Keep it simple: no new test programme.
 - **Oil:** allowed on the sear–trigger contact. **Rejected on the nut–sear contact.**
-- **Materials (updated 12-06 by the coordinator; the lines above and below are the decisions):** nut = one bought D2 part, 58-61 HRC (frozen, next line); sear 4140 Q&T; sear nose dowel, pivot pins and every Ø3 dowel = hardened ISO 8734 steel (section 4); trigger halves 7075-T6; release block hardened steel (line on the insert above). The twin export's `parts.json` (mesh set px2_2026-12-04) still tags the pivot pins and the release block as aluminium: use steel.
+- **Materials (updated 12-06 by the coordinator; the lines above and below are the decisions):** nut = one bought D2 part, 58-61 HRC (frozen, next line); sear 4140 Q&T; sear nose dowel, pivot pins and every Ø3 dowel = hardened ISO 8734 steel (section 4); trigger halves 7075-T6; ~~release block hardened steel (line on the insert above)~~ **release block 7075-T6 (Gabriel 12-11, line below)**. The twin export's `parts.json` (mesh set px2_2026-12-04) still tags the pivot pins as aluminium: use steel. Its aluminium tag on the release block is now right.
+- **Release block in 7075 (Gabriel 12-11, "Trigger release block : Fix the material in CAD, I'll keep it a separate block for now so I can swap it out if needed"):**
+  - TRIG-NOBLOCK option 1: `TriggerReleaseBlock` becomes 7075-T6, milled by Gabriel. The geometry and the Ø1 dowel are unchanged; the dowel hole becomes Ø1.10 drilled; push the block onto its pocket end wall before fitting the dowel. Peak contact pressure is 906 MPa at 600 N against the 1162 MPa shakedown limit (`assumed`, docs/handoffs/TRIG-NOBLOCK.md).
+  - It **stays a separate part**, so a hardened block can be swapped in later. The halves keep their recess.
+  - CAD-GAB3 makes the CAD edit (TRIG-NOBLOCK §6). TWIN-GAB4 moves the block allowables in `docs/fe/trig/loads.py` to 7075.
 - **Trigger nut FROZEN (Gabriel ordered it from PCBWay, 12-04 ~09:45):** `NutV2.SLDPRT` as of 2026-12-03 20:25 (SHA-256 9614f194...), quote pack `OneDrive\PX2\Quotes\TriggerNut\` (STEP 26183262..., drawing rev B), D2 at 58-61 HRC, bore Ø3.02 ±0.01. It is the fixed reference: **no task changes the nut's geometry, material or bore.** If anything later doesn't fit or fails at the nut (latch, sear, midarm, trigger halves, safety, pins), the fix goes on the other parts; a nut change needs Gabriel (it means a new paid order). Agents that touch the latch area check against this nut and say so in their handoff.
 
 ## 4. Carriage pin (CAD-16 → TRIG-22)
@@ -84,6 +90,8 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - Gabriel, 12-02 08:37: going to Ø4 or Ø5 needs a slight redesign of the slotted plates and a new iglidur cushion for the new slot.
 - TRIG-22 therefore compares Ø4, Ø5 and the fallback A6 with every part change each one forces, and recommends one. Any loaded wall under 2.0 mm is flagged with its number.
 - **Dowel pins (coordinator, 12-04 06:45, from TWIN-12):** every Ø3 dowel in the lever, midarm and carriage (3x27, 3x33 and the rest) is a **hardened ISO 8734 dowel (m6, through-hardened, Rm about 1300 MPa)**, not generic alloy steel. TWIN-12: the 3x27 crank pin reaches 581 MPa at the rear stop at E40, which is 0.94 of generic alloy steel (620 MPa) and 0.45 of a hardened dowel. Buy lists, CAD materials and the twin's allowables use the hardened dowel. Gabriel may veto.
+
+- **Carriage head–spacer–plate screw, M2.5x16 12.9 (CAR-W §2a): assemble oiled (Gabriel 12-11, "Oiled thread").** Oil the thread and under the head, and tighten to 0.57 N·m. The no-gap margin at the E40 rear stop is 1.08 oiled and 0.96 dry (TWIN-FIX3, preload band `assumed`). This is a build-sheet rule; no CAD change.
 
 ## 5. Authorised test edits
 **12-10 ~21:20 (Gabriel): "Use your best judgment, make things efficient"**, in reply to the proposal of a machine-wide headless-browser lock in the test harness (BROWSER-LOCK).

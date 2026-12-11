@@ -2353,6 +2353,53 @@
    ]
   },
   {
+   "id": "CAD-GAB3",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_drift.py tests/test_drift_classification.py tests/test_cad_sync.py tests/test_twin_partmap.py",
+   "title": "SolidWorks (Gabriel 12-11): left cam assembly tilt, string off the knob groove, the four GAB-RELIEFS reliefs, release block to 7075 (stays a separate part); export into the twin",
+   "spec": "run2/specs/CAD-GAB3.md; docs/cad/CAD-GAB3/refs/ (Gabriel's screenshots); docs/handoffs/CAD-Z.md; docs/handoffs/CAD-STR.md; docs/cad/CAD-STR/HOWTO.md; docs/handoffs/TRIG-NOBLOCK.md section 6; docs/cad/CAD_SYNC.md; docs/cad/toolbox/CAD_TOOLBOX.md; DESIGN_LOCK sections 3 and 6.",
+   "acceptance": [
+    "Left cam not tilted (angle before/after, both cams Load and Preload); each cable in its knob groove on both sides (offset <= 0.05 mm, span and clearances before/after).",
+    "The four reliefs drawn (midarm sear-boss, nut-closing, stow; handle crank relief and 3x27 dowel re-centred) with CAD-Z's pose interference 0 for each and no new clash; flat_mill_check on edited plates; smallest loaded wall stated.",
+    "TriggerReleaseBlock 7075-T6, dowel hole 1.10, a separate part, drawing notes per TRIG-NOBLOCK section 6; nut, sear, halves untouched.",
+    "DESIGN_LOCK section 6 in full (backup, zero rebuild errors, no missing mates, inventory_diff explained); cad_sync export done; docs/cad/CAD-GAB3.md and docs/handoffs/CAD-GAB3.md with ## Decisions, anything left for Gabriel in its first lines."
+   ]
+  },
+  {
+   "id": "TWIN-GAB4",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_twin_ui.py tests/test_twin_consistency.py tests/test_fe_limb.py tests/test_fe_trig.py px2_twin/web/3d/test_view_mesh.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_twin_ui2.py",
+   "title": "Twin (Gabriel 12-10/12-11): strings wrapped round cams and knobs; limb colour scale at 0.78 % (display only); FE mesh on by default in FE stress view, off in other modes, white/black; sear stress that stays after the shot fixed; release block allowables to 7075",
+   "spec": "run2/specs/TWIN-GAB4.md; run2/DESIGN_LOCK.md sections 1-3; docs/handoffs/VIEW-MESH.md; docs/handoffs/STR-HAND.md; docs/handoffs/TWIN-SNAP.md; docs/handoffs/CAD-STR.md; docs/handoffs/FE-TRIG.md; docs/handoffs/TRIG-NOBLOCK.md",
+   "acceptance": [
+    "Strings drawn round each cam and knob following the posed geometry every frame; wrap angles and drawn-vs-model length (<= 0.5 mm) stated; frame time before/after, no budget loosened.",
+    "Limb display utilisation = strain/0.78 %, labelled as display only; limb check rows still judge 0.77 %.",
+    "Mesh on when entering FE stress view, off on other modes, user toggle within a mode kept; white/black edge choice; lazy loading kept; open-time cost stated.",
+    "Sear stress after the shot explained with load and peak at latched, release, +1/+5/+20 ms and rest, fixed to follow its real load; other latch parts checked.",
+    "Release block allowables in docs/fe/trig/loads.py set to 7075-T6 with sources; FE-TRIG block stress against them.",
+    "docs/handoffs/TWIN-GAB4.md with ## Decisions and before/after tables; default-view changes listed."
+   ]
+  },
+  {
+   "id": "BOLT-WING",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Study (Gabriel 12-10): winglets on the bolt: where they fit, 2-3 options with mass, speed and stability, one recommendation and a follow-up edit list (docs only)",
+   "spec": "run2/specs/BOLT-WING.md; docs/cad/BOLT-G_design.md",
+   "acceptance": [
+    "docs/handoffs/BOLT-WING.md: clearance table, options table with labels, recommendation, follow-up CAD/twin edit list, ## Decisions. Docs only."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
@@ -2361,16 +2408,14 @@
     "CAD-Z",
     "STR-HAND",
     "PERF-5",
-    "GPU-MOVE"
+    "GPU-MOVE",
+    "CAD-GAB3"
    ],
    "tests": "",
-   "title": "Gabriel's post-twin pre-machining CAD reliefs (PlateMidarmV2 sear-boss + nut-closing + stow relief, HandleLeft/Right 140 deg crank relief, 3x27 Dowel-1 centering; then: run2.py done GAB-RELIEFS)",
-   "spec": "docs/handoffs/CAD-Z.md; data/cad_exports/2026-12-07_p2/README.md; DESIGN_LOCK section 6.",
+   "title": "Gabriel: check CAD-GAB3's fixes in SolidWorks (left cam, knob string, four reliefs, 7075 release block) and do anything it handed back (then: run2.py done GAB-RELIEFS)",
+   "spec": "docs/handoffs/CAD-GAB3.md (its first lines list what is left for Gabriel); docs/handoffs/CAD-Z.md; DESIGN_LOCK section 6.",
    "acceptance": [
-    "PlateMidarmV2 / PlateMidarmV2_M: ~0.8 mm sear-boss clearance relief at rear-stop over-travel (was 1.05 mm3/side clash with Sear-1 R3.05 pivot boss in final 0.5 mm).",
-    "PlateMidarmV2 / PlateMidarmV2_M: ~0.7 mm top-edge nut-closing relief at rear stop (was 1.8867 mm3/side, 0.367 mm deep clash with frozen NutV2-1 blocking closing at +0.84 deg; blendable with the adjacent ~0.8 mm sear-boss relief).",
-    "PlateMidarmV2 / PlateMidarmV2_M: 4.0 deg, >= 2.47 mm top-edge stow relief (was 25.9 / 17.2 mm3 mesh clash with SliderBody_MidPlateV2).",
-    "HandleLeft / HandleRight: 140 deg crank relief for PlateArm / _M (was 0.14 / 58.5 mm3/side at full draw / rear stop) and re-center 3x27 Dowel-1 (was 9.1 mm3 protrusion past HandleLeft-1 pocket wall).",
+    "Gabriel 12-11: 'From GAB RELIEF, task an agent/agents to do the fixes they can themselves.' CAD-GAB3 does them; this card is Gabriel's look in SolidWorks plus whatever CAD-GAB3 left.",
     "When finished in SolidWorks: run2.py done GAB-RELIEFS."
    ]
   },
