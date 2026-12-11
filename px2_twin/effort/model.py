@@ -137,6 +137,13 @@ def row_value(row: dict, loads: dict) -> dict:
         return out
     out["u"] = stress / float(allow)
     out["margin"] = float(allow) / stress if stress > 0.0 else None
+    # TWIN-GAB4: a row may carry a display-only allowable (the limbs' 0.78 %, Gabriel 12-10): the twin's colour uses
+    # u_display; u and margin keep judging the allowable
+    da = row.get("display_allowable")
+    out["u_display"] = stress / float(da) if da else out["u"]
+    if da:
+        out["display_allowable"] = float(da)
+        out["display_basis"] = row.get("display_basis")
     return out
 
 

@@ -967,6 +967,10 @@ export async function runFeCheck() {
     };
   }
   const S = V.S;
+  // TWIN-GAB4: the FE mesh overlay now turns on with the FE stress view. This check's probes (screen pixel, shader
+  // programs, dmesh FE on/off step ratio) measure the FE colours alone, as when their limits were set: the mesh is held
+  // off here. Its own fetches, pixels and frame cost are test_view_mesh.py's (VIEW-MESH), stated in TWIN-GAB4.md.
+  V.overlays.holdOff("fe_mesh");
   const fe = S.feStress;
   const renderer = S.looks.renderer;
   const err0 = S.consoleErrors.length;
@@ -1466,7 +1470,9 @@ export async function runFeCheck() {
       return resp;
     };
     await V.shot.setBolt(300);
-    for (let k = 0; k < 100 && !(fallbackScaleDone && fe.scales); k++) await wait(20);
+    // TWIN-GAB4: wait up to 10 s (was 2 s) for the fallback /api/fe_fields/scale answer: harness time only, on a PC loaded
+    // by other agents the server can take > 2 s; fallback_ok (exactly one call, max diff < 1e-6) is unchanged.
+    for (let k = 0; k < 500 && !(fallbackScaleDone && fe.scales); k++) await wait(20);
     await wait(80);
     window.fetch = origFetch;
     V.setSample(checkSampleIdx);

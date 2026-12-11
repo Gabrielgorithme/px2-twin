@@ -967,7 +967,11 @@ export class FEStressView {
         continue;
       }
       const sc = this.scaleFor(sum, sampleIdx);
-      const scale = typeof sc.scale === "number" && Number.isFinite(sc.scale) ? sc.scale : 1.0;
+      // TWIN-GAB4: a display-only allowable (limbs: strain / 0.78 %, Gabriel 12-10) is the server's factor
+      // allowable / display allowable on the shown u; the field's allowable_MPa and every check keep 0.77 %
+      const dispF = typeof sum.u_display_factor === "number" && sum.u_display_factor > 0 ? sum.u_display_factor : 1.0;
+      const rawScale = typeof sc.scale === "number" && Number.isFinite(sc.scale) ? sc.scale : 1.0;
+      const scale = rawScale * dispF;
 
       // GPU-MOVE: the sample's pins (server) -> mode 3 on the moving lines; no pins (no_load) -> the baked field, mode 1.
       const mv = fd.moving && sum.scaling?.mode === "moving" && this.scaleMode === "live" ? fd.moving : null;
@@ -1054,7 +1058,8 @@ export class FEStressView {
         summary: sum,
         meta: fd.meta,
         scaleInfo: scInfo,
-        scale: sup ? 1.0 : scale,
+        scale: sup ? 1.0 : rawScale, // the load scale (MPa); uLive carries the display factor too
+        displayFactor: dispF,
         weights: bs ? sc.weights.slice() : null,
         uBaked,
         uLive,
@@ -1124,7 +1129,8 @@ export class FEStressView {
     const sum = entry?.summary;
     if (!sum) return `<div class="muted">No FE fields exported under data/fe_fields/.</div>`;
     const sc = entry.scaleInfo || {};
-    const allowTxt = `${Number(sum.allowable_MPa).toFixed(0)} MPa${sum.allowable_name ? ` (${esc(sum.allowable_name)})` : ""}`;
+    const allowTxt = `${Number(sum.allowable_MPa).toFixed(0)} MPa${sum.allowable_name ? ` (${esc(sum.allowable_name)})` : ""}` +
+      `${sum.display_note ? ` <span class="muted fe-disp" title="${esc(sum.display_note)}">· colour: display only, strain / ${sum.display_allowable_pct} %</span>` : ""}`; // TWIN-GAB4
     const refN = sc.ref_load_N ?? sum.scaling?.ref_load_N;
     const liveN = sc.live_load_N;
     const loadTxt = refN != null
@@ -1219,7 +1225,7 @@ export class FEStressView {
       ? `${(sum.governing_peak.twin_vm_MPa * st.scale).toFixed(1)} MPa` : "—";
     return `<div class="fe-panel">` +
       `<div><b>Case:</b> <span class="mono">${esc(sum.load_case)}</span> <span class="prov prov-simulated">${esc(sum.label || "simulated")}</span></div>` +
-      `<div><b>Allowable:</b> ${Number(sum.allowable_MPa).toFixed(0)} MPa (${esc(sum.allowable_name || "")})</div>` +
+      `<div><b>Allowable:</b> ${Number(sum.allowable_MPa).toFixed(0)} MPa (${esc(sum.allowable_name || "")})${sum.display_note ? ` <span class="muted fe-disp" title="${esc(sum.display_note)}">· colour: display only, strain / ${sum.display_allowable_pct} %</span>` : ""}</div>` + // TWIN-GAB4
       `<div><b>Baked peak:</b> ${sum.governing_peak?.twin_vm_MPa ?? "—"} MPa (u ${fmtU(sum.governing_peak?.twin_u)}) · <b>Live:</b> ${vmLive} (u ${fmtU(st.uLive)})</div>` +
       `<div><b>Scaling:</b> ${esc(sc.reason || st.reason || "—")}</div>` +
       (st.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +

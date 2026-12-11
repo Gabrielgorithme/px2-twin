@@ -319,6 +319,16 @@ def test_fe_tex_browser_selftest(twin_server):
             kill_profile(hb.prof)
     assert alive(hb.prof) == []
     print("va-fe-check:", json.dumps(res, indent=1))
+    # TWIN-GAB4: the false flags last, so a log cut to its tail still names what failed (diagnostic only)
+    def _false(d, pre=""):
+        out = []
+        for k, v in (d.items() if isinstance(d, dict) else []):
+            if isinstance(v, dict):
+                out += _false(v, pre + k + ".")
+            elif v is False:
+                out.append(pre + k)
+        return out
+    print("va-fe-check false flags:", _false(res), "error:", res.get("error"))
     assert res["pass"] is True, res
     assert res["vertex_probe_ok"] is True
     assert res["ramp_probe_ok"] is True

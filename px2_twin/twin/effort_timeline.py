@@ -29,7 +29,7 @@ from typing import Any, Iterable
 
 from px2_twin.effort import all_rows, parts_without_model, row_value, utilisation
 
-EFFORT_TIMELINE_VERSION = "1.1.0"  # TWIN-8; 1.1.0 TWIN-10: sample_rows (every row's value per sample)
+EFFORT_TIMELINE_VERSION = "1.2.0"  # TWIN-8; 1.2.0 TWIN-GAB4: display-only allowable (limbs 0.78 %): u_display beside the judged u, the page colours on it; 1.1.0 TWIN-10: sample_rows (every row's value per sample)
 
 # (load name, kind, id, field, note). kind: scalar (sample.scalars[id].value), force (sample.forces[id=..].value_N),
 # contact (sample.contacts[id=..].normal_force_N, only where the sim evaluated it).
@@ -147,9 +147,13 @@ def _entry(res: dict | None, loads: dict[str, dict]) -> dict:
     if res is None:
         return {"u": None, "row": None, "stress": None, "allowable": None, "tag": None}
     ld = loads.get(res["load"], {})
-    return {"u": res["u"], "row": res["id"], "stress": res["stress"], "allowable": res["allowable"], "tag": res["tag"],
-            "unit": res["stress_unit"], "load": res["load"], "load_value": res["load_value"],
-            "load_basis": ld.get("basis"), "load_provenance": ld.get("provenance")}
+    out = {"u": res["u"], "row": res["id"], "stress": res["stress"], "allowable": res["allowable"], "tag": res["tag"],
+           "unit": res["stress_unit"], "load": res["load"], "load_value": res["load_value"],
+           "load_basis": ld.get("basis"), "load_provenance": ld.get("provenance")}
+    if res.get("display_allowable"):  # TWIN-GAB4: u stays the judged one; the page colours on u_display
+        out.update(u_display=res["u_display"], display_allowable=res["display_allowable"],
+                   display_basis=res.get("display_basis"))
+    return out
 
 
 def _evaluate(rows: list[dict], loads: dict[str, dict]) -> dict[str, dict]:
@@ -172,6 +176,8 @@ def _row_values(rows: list[dict], loads: dict[str, dict]) -> dict[str, dict]:
         v = row_value(r, vals)
         if v["stress"] is not None:
             out[r["id"]] = {"u": v["u"], "stress": v["stress"], "load_value": v["load_value"]}
+            if v.get("display_allowable"):  # TWIN-GAB4: display-only colour u beside the judged u
+                out[r["id"]]["u_display"] = v["u_display"]
     return out
 
 

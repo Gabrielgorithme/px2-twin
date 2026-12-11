@@ -42,6 +42,7 @@ export class OverlayRegistry {
     this._apool = {}; // key -> pool name -> [arrow groups]
     this._mode = {}; // key -> "update" | "sync": what filled the group last
     this._sig = {}; // key -> signature of the last `update` build
+    this.held = new Set(); // TWIN-GAB4: keys held off against their followsMode (holdOff)
   }
 
   register(def) {
@@ -58,7 +59,23 @@ export class OverlayRegistry {
 
   setEnabled(key, on) {
     if (!(key in this.state)) return;
+    const changed = this.state[key].enabled !== !!on;
     this.state[key].enabled = !!on;
+    // TWIN-GAB4 (Gabriel 12-11): an overlay with `followsMode: k` is set to k's new state whenever k changes (a view
+    // mode change). A user toggle of the follower itself is kept until k's next change.
+    if (changed) for (const d of this.defs) if (d.followsMode === key && !this.held.has(d.key)) this.state[d.key].enabled = !!on;
+    this.held.delete(key); // an explicit toggle of a held overlay is the user's choice: the hold ends
+    if (this.lastCtx) this.update(this.lastCtx);
+    this.onChange();
+  }
+
+  // TWIN-GAB4: hold an overlay off whatever its followsMode does (?femesh=0, and the FE / perf self-check pages, whose
+  // budgets and pixel probes measure the FE colours alone; the mesh's own cost is VIEW-MESH's check). An explicit
+  // setEnabled of the held key ends the hold.
+  holdOff(key) {
+    if (!(key in this.state)) return;
+    this.state[key].enabled = false;
+    this.held.add(key);
     if (this.lastCtx) this.update(this.lastCtx);
     this.onChange();
   }
@@ -742,10 +759,12 @@ export function registerDefaultOverlays(reg) {
 
   // VIEW-MESH: the solved FE mesh's outer element edges on every part with an FE field (fe_mesh.js). Off by default;
   // nothing is fetched until it is turned on.
+  // TWIN-GAB4 (Gabriel 12-11): on when the FE stress view is entered, off when it is left; a toggle inside a mode stays.
   reg.register({
     key: "fe_mesh",
     label: "FE mesh (solved element edges)",
     defaultOn: false,
+    followsMode: "fe_stress",
     available: (ctx) =>
       ctx.feAvailable
         ? { ok: true }

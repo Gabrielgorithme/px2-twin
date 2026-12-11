@@ -27,6 +27,26 @@ from px2_twin.twin.effort_timeline import point_loads, sample_loads
 from px2_twin.twin.fe_moving import live_u, live_u_peaks, load_moving_encoded
 
 FE_FIELDS_DIR = DATA_DIR / "fe_fields"
+
+
+@lru_cache(maxsize=1)
+def _display_allowables() -> dict[str, tuple[float, float, str]]:
+    """TWIN-GAB4: {effort row id: (allowable, display_allowable, basis)} of the effort rows with a display-only
+    allowable (the limbs' 0.78 %, Gabriel 12-10). An FE field whose allowable cites that row ("rows.json <id>") is
+    coloured on the display allowable: the server sends u_display_factor = allowable / display_allowable."""
+    from px2_twin.effort.model import all_rows
+
+    return {r["id"]: (float(r["allowable"]), float(r["display_allowable"]), r.get("display_basis") or "")
+            for r in all_rows() if r.get("display_allowable") and r.get("allowable")}
+
+
+def display_factor(meta: dict) -> tuple[float, str, float] | None:
+    """(u_display_factor, note, display allowable %) for a field whose allowable_name cites an effort row with a display allowable."""
+    name = str(meta.get("allowable_name") or "")
+    for rid, (al, da, basis) in _display_allowables().items():
+        if f"rows.json {rid}" in name:
+            return al / da, f"colour on the display allowable {da:g} % (strain / {da:g} %), {basis}", da
+    return None
 MESHES_DIR = WEB_DIR / "3d" / "meshes"
 ALLOWED_SUFFIXES = {".json", ".f16", ".f32", ".u16", ".u32", ".rgba16f"}
 
@@ -203,6 +223,10 @@ def discover_fe_fields(
                 acc = meta.get("accuracy") or accuracy.get((meta["part"], meta.get("load_case", stem)))
                 if acc:  # VIEW-BLACK: only a field that carries it gets the key (others unchanged)
                     summary["accuracy"] = acc
+                dfac = display_factor(meta)
+                if dfac:  # TWIN-GAB4: display-only allowable (limbs 0.78 %); allowable_MPa still the judged one
+                    summary["u_display_factor"], summary["display_note"] = round(dfac[0], 6), dfac[1]
+                    summary["display_allowable_pct"] = dfac[2]
                 dm_rel = meta.get("display_mesh")
                 dmesh_u_file = files.get("dmesh_u")
                 if dm_rel and dmesh_u_file and (part_dir / dm_rel).is_file() and (part_dir / dmesh_u_file).is_file():
@@ -632,6 +656,33 @@ def _superposition_samples(meta: dict[str, Any], part_dir: Path, per_sample: lis
 
 
 
+# TWIN-GAB4 (Gabriel 12-11, "the sear shows big and persistent stress right after shooting"): the latch chain's
+# channels. latch_contact exports N_ns_N (nut on sear) and N_st_N (sear on trigger roller) on every sample where the
+# sear holds the nut (latch pull-away, stow, trigger pull) and nut_string_N where the string sits on the nut. Outside
+# those samples the chain carries no string load: before the latch closes the nut is open, and from the release frame
+# on the sear has tipped off the nut (the nut turns free, then the string leaves it). An absent latch channel there
+# is a zero load, not "show the baked 600 N reference" (the old no_load fallback, which painted the sear at u 0.70 from
+# the release through the whole after-shot, twice its latched 0.35). The springs left on the sear and trigger are a
+# few newtons against the 380-1012 N references (under 1 % of the scale): shown as unloaded, the rest colour.
+LATCH_CHANNELS = ("N_ns_N", "N_st_N", "nut_string_N")
+
+
+def _latch_unloaded(ch: str, loads: dict, sample: dict | None) -> str | None:
+    """Why a latch-chain field is unloaded at this sample, or None when it carries load."""
+    if ch not in LATCH_CHANNELS:
+        return None
+    if ch not in loads:
+        return f"latch unloaded: no {ch} in this phase (sear not holding the nut) - rest colour"
+    if ch == "nut_string_N" and sample is not None and sample.get("string_holder") not in (None, "nut"):
+        return f"latch unloaded: the string is off the nut (string holder '{sample.get('string_holder')}') - rest colour"
+    return None
+
+
+def _unloaded_entry(ref: Any, why: str) -> dict[str, Any]:
+    return {"scale": 0.0, "live_load_N": 0.0, "ref_load_N": round(float(ref), 3) if isinstance(ref, (int, float)) else None,
+            "u_peak_live": 0.0, "status": "unloaded", "reason": why}
+
+
 def evaluate_field_scale(
     meta: dict[str, Any],
     loads: dict[str, dict[str, Any]],
@@ -647,6 +698,9 @@ def evaluate_field_scale(
 
     if not scales_lin or (isinstance(scaling, dict) and scaling.get("mode") == "none"):
         ref = scaling.get("ref_load_N") if isinstance(scaling, dict) else None
+        why = _latch_unloaded(scaling.get("channel"), loads, sample) if isinstance(scaling, dict) and scaling.get("channel") else None
+        if why:  # TWIN-GAB4: a latch-chain field off its load is at rest, not at its baked reference
+            return _unloaded_entry(ref, why)
         ref_txt = f"{float(ref):.1f}" if isinstance(ref, (int, float)) else "reference"
         return {
             "scale": 1.0,
@@ -673,6 +727,9 @@ def evaluate_field_scale(
     if mode == "linear":
         ch = scaling["channel"]
         ref = float(scaling["ref_load_N"])
+        why = _latch_unloaded(ch, loads, sample)
+        if why:  # TWIN-GAB4: the latch chain off its load is at rest (was: no_load, the baked reference at 1.0x)
+            return _unloaded_entry(ref, why)
         if ch not in loads:
             return {
                 "scale": 1.0,
@@ -910,10 +967,10 @@ def compute_fe_scales(
             continue
         pk_loads = _peak_loads_for_field(meta, per_sample, per_point)
         entry: dict[str, Any] = {"peak": evaluate_field_scale(meta, pk_loads)}
-        if include_samples:
-            entry["samples"] = [evaluate_field_scale(meta, sl) for sl in per_sample]
+        if include_samples:  # TWIN-GAB4: the sample goes with its loads (latch-chain fields read its string holder)
+            entry["samples"] = [evaluate_field_scale(meta, sl, sample=s) for sl, s in zip(per_sample, samples)]
         if sample_index is not None and 0 <= sample_index < len(per_sample):
-            entry["sample"] = evaluate_field_scale(meta, per_sample[sample_index])
+            entry["sample"] = evaluate_field_scale(meta, per_sample[sample_index], sample=samples[sample_index])
         out_fields[summary["id"]] = entry
 
     return {

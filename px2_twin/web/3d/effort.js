@@ -206,7 +206,9 @@ export class EffortView {
       return { kind: "none", colour: NO_VALUE, parts: m.parts, why: whys[0] || "no value", tag: "no value here" };
     }
     const held = typeof best.held_from === "number";
-    return { kind: "value", colour: effortColour(best.u), u: best.u, part: best.part, row: best.row, over: best.u > 1, held, heldFrom: held ? best.held_from : null, tag: `u ${fmtU(best.u)}${held ? " held" : ""}` };
+    // TWIN-GAB4: a display-only allowable (limbs 0.78 %, Gabriel 12-10) sets the colour; u, the tag and "over" stay judged
+    const uc = typeof best.u_display === "number" ? best.u_display : best.u;
+    return { kind: "value", colour: effortColour(uc), u: best.u, uColour: uc, part: best.part, row: best.row, over: best.u > 1, held, heldFrom: held ? best.held_from : null, tag: `u ${fmtU(best.u)}${held ? " held" : ""}` };
   }
 
   _ensureMat(node, look, selected) {
@@ -288,10 +290,10 @@ export class EffortView {
     parts.sort((a, b) => (b.e?.u ?? -1) - (a.e?.u ?? -1));
     const list = parts.map(({ part, e }) => {
       const u = e?.u;
-      const col = typeof u === "number" ? effortColour(u) : NO_SIM_CSS;
+      const col = typeof u === "number" ? effortColour(typeof e.u_display === "number" ? e.u_display : u) : NO_SIM_CSS; // TWIN-GAB4
       const at = this.mode === "peak" && e?.at ? ` · at ${e.at.kind === "sample" ? `sample ${e.at.index + 1} (${e.at.phase})` : `${e.at.sim} run maxima (${e.at.phase})`}` : "";
       return `<li data-part="${part}" data-u="${typeof u === "number" ? u : ""}"><i class="sw" style="background:${col}"></i><b>${part}</b> <span class="v">${fmtU(u)}</span>` +
-        ` <span class="muted">${typeof u === "number" ? esc(e.row) : `no value here (${esc(e?.why || "")})`}${typeof e?.held_from === "number" ? ` · held from sample ${e.held_from + 1} (outside the sim's table)` : ""}${at}</span></li>`;
+        ` <span class="muted">${typeof u === "number" ? esc(e.row) : `no value here (${esc(e?.why || "")})`}${typeof e?.display_allowable === "number" ? ` · colour ${fmtU(e.u_display)} on ${e.display_allowable} % (display only; the check judges u ${fmtU(u)})` : ""}${typeof e?.held_from === "number" ? ` · held from sample ${e.held_from + 1} (outside the sim's table)` : ""}${at}</span></li>`;
     }).join("");
     const gov = this.E?.governing;
     return `<div class="ef-modes">${modes}</div>` +
@@ -365,7 +367,11 @@ export class EffortView {
           `<div class="chk" title="${esc(`${r.valid_for} · placed: ${r.placement}${r.note ? ` · ${r.note}` : ""}`)}">${esc(r.check)}${ref ? ' <span class="muted">(reference row, does not colour)</span>' : ""}</div>` +
           `<div class="nums"><span class="load">${esc(r.load)} ${fmtS(v?.load_value, loadUnit(r.load))}</span> · ` +
           `<span class="stress">${fmtS(v?.stress, unit)}</span> / <span class="allow">${typeof r.allowable === "number" ? fmtS(r.allowable, unit) : "—"}</span> = ` +
-          `<b class="u" ${typeof u === "number" && u > 1 ? `style="color:${OVER_LIMIT}"` : ""}>${uTxt}</b></div>` +
+          `<b class="u" ${typeof u === "number" && u > 1 ? `style="color:${OVER_LIMIT}"` : ""}>${uTxt}</b>` +
+          // TWIN-GAB4: a display-only allowable (limbs 0.78 %, Gabriel 12-10): the colour's u, the check keeps u above
+          (typeof r.display_allowable === "number" && typeof v?.u_display === "number"
+            ? ` <span class="muted disp" title="${esc(r.display_basis || "")}">· colour ${fmtU(v.u_display)} (/ ${fmtS(r.display_allowable, unit)}, display only)</span>` : "") +
+          `</div>` +
           `<div class="meta"><span class="src" title="${esc(`${r.source_key} · ${r.allowable_basis}`)}">${esc(r.source_file)}</span> ` +
           `<span class="prov ${tagClass(r.tag)} tag">${esc(r.tag)}</span></div></div>`;
       }).join("");

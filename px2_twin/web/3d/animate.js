@@ -61,6 +61,30 @@ function blendPose(a, b, t) {
 }
 
 // ------------------------------------------------------------------ polylines
+// TWIN-GAB4: wrap tubes are drawn with a fixed point count (geometry kept from frame to frame)
+const WRAP_N = 96;
+
+function polyLen(P) {
+  let L = 0;
+  for (let j = 1; j < P.length; j++) L += Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1], (P[j][2] ?? 0) - (P[j - 1][2] ?? 0));
+  return L;
+}
+
+// n points along polyline C (2D) at equal arc-length steps, ends kept.
+function resample(C, n) {
+  const L = [0];
+  for (let j = 1; j < C.length; j++) L.push(L[j - 1] + Math.hypot(C[j][0] - C[j - 1][0], C[j][1] - C[j - 1][1]));
+  const tot = L[L.length - 1], out = [];
+  let j = 1;
+  for (let m = 0; m < n; m++) {
+    const s = (tot * m) / (n - 1);
+    while (j < C.length - 1 && L[j] < s) j++;
+    const seg = L[j] - L[j - 1], t = seg > 0 ? Math.min(1, Math.max(0, (s - L[j - 1]) / seg)) : 0;
+    out.push([C[j - 1][0] + t * (C[j][0] - C[j - 1][0]), C[j - 1][1] + t * (C[j][1] - C[j - 1][1])]);
+  }
+  return out;
+}
+
 function cumLen(pts) {
   const L = [0];
   for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -295,6 +319,9 @@ export class Animator {
     this.rules = {}; // TWIN-UI4-C: parts turned by a stated display rule (not a sim): id -> { nodes, pivot, table, M, deg }
     this.tubeRadial = 16;
     this.look = "realistic";
+    this.wrapGeo = null; // TWIN-GAB4: mechanism_geometry cam tracks (cam frame) + knob_eye (CAD-STR); null = no wrap drawn
+    this.wraps = {}; // key -> { key, part: "cam" | "knob", kind, tb, side, mesh, n, points, length_mm, angle_deg }
+    this.knobs = null; // side -> knob centre [x, y, z] of the mesh's CableKnob bodies (static parts)
     for (const [id, p] of Object.entries(map.parts)) {
       const nodes = p.nodes.map((n) => byNode[n]).filter(Boolean);
       const plane = Math.abs(p.cad_pose?.axis_B?.[2] ?? 0) > 0.5 ? "XY" : "XZ";
@@ -439,6 +466,186 @@ export class Animator {
         this.tubes[sid] = { sid, node: b.node, role: b.role, mesh, line, n: 0, diameter: run.d_mm, cadDiameter: b.diameter_mm, placeholder: run.placeholder, basis: null, held: false, points: null };
       }
     }
+    this.buildWraps();
+  }
+
+  // ---------------------------------------------------------------- TWIN-GAB4 item 1: strings round the cams and knobs
+  // The contract's string and cable shapes end at the cam tangent point (and the cable starts at the knob post). The
+  // wrapped parts are drawn as their own tubes, so the contract tubes stay exactly the served shapes:
+  //   - cam: the cam track the run solved with (GET mechanism_geometry cam.primary / cam.cable, cam frame, left cam;
+  //     the right cam is its y-mirror), from the tangent station of this frame's shape to the track's anchor end
+  //     (index 0: draw_force's s_wrap is the track's arc length from there), placed by this frame's contract pose
+  //     cam_<side> (the pose that moves the cam mesh), at the z of the shape's last point;
+  //   - knob: the cable's eye round its CableKnob (mechanism_geometry knob_eye from CAD-STR: groove radius, throat
+  //     distance on the span line, eye z step), about the centre of the mesh's own knob body, opened toward this
+  //     frame's cam tangent point.
+  setWrapGeometry(mg) {
+    this.wrapGeo = mg?.cam?.primary?.length > 1 && mg?.cam?.cable?.length > 1
+      ? { primary: mg.cam.primary, cable: mg.cam.cable, knob: mg.knob_eye || null } : null;
+    this.buildWraps();
+  }
+
+  buildWraps() {
+    for (const w of Object.values(this.wraps)) {
+      this.group.remove(w.mesh);
+      w.mesh.geometry.dispose();
+    }
+    this.wraps = {};
+    if (!this.wrapGeo) return;
+    for (const tb of Object.values(this.tubes)) {
+      const side = tb.sid.endsWith("_left") ? "left" : tb.sid.endsWith("_right") ? "right" : null;
+      const kind = tb.role === "string_primary" ? "primary" : tb.role === "cable_secondary" ? "cable" : null;
+      if (!side || !kind) continue;
+      const list = [{ key: `wrap:${tb.sid}`, part: "cam" }];
+      if (kind === "cable" && this.wrapGeo.knob && this.knobCentre(side)) list.push({ key: `knob:${tb.sid}`, part: "knob" });
+      for (const w of list) {
+        const mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.tubeMaterial(true));
+        mesh.name = `tube:${w.key}`;
+        mesh.userData = { wrapOf: tb.sid, part: w.part };
+        mesh.visible = false;
+        this.group.add(mesh);
+        this.wraps[w.key] = { ...w, kind, tb, side, mesh, n: 0, points: null, length_mm: null, angle_deg: null };
+      }
+    }
+  }
+
+  // Centre of the mesh's CableKnob body on this side (static part: its CAD placement), or null.
+  knobCentre(side) {
+    if (!this.knobs) {
+      this.knobs = {};
+      const box = new THREE.Box3(), c = new THREE.Vector3();
+      for (const [node, p] of Object.entries(this.byNode)) {
+        if (!/cableknob/i.test(node) || !p.mesh?.geometry) continue;
+        p.mesh.geometry.computeBoundingBox();
+        box.copy(p.mesh.geometry.boundingBox).applyMatrix4(p.mesh.matrixWorld).getCenter(c);
+        this.knobs[c.y >= 0 ? "left" : "right"] = [c.x, c.y, c.z];
+      }
+    }
+    return this.knobs[side] || null;
+  }
+
+  camPose(side, i, bl) {
+    const id = `cam_${side}`;
+    const got = this.pose(id, i);
+    if (!got) return null;
+    if (bl && got.from === i) {
+      const pa = this.payload.samples[bl.a.idx].poses?.[id], pb = this.payload.samples[bl.b.idx].poses?.[id];
+      if (pa && pb) return blendPose(pa, pb, bl.t);
+    }
+    return got.pose;
+  }
+
+  updateWraps(i, bl) {
+    for (const w of Object.values(this.wraps)) {
+      const tb = w.tb;
+      const pts = this.wrapsOn !== false && tb.mesh.visible && tb.points?.length >= 2 ? (w.part === "cam" ? this.camWrap(w, i, bl) : this.knobEye(w)) : null;
+      if (!pts) {
+        w.mesh.visible = false;
+        w.points = null;
+        continue;
+      }
+      if (w.n !== pts.length || w.d !== tb.diameter) {
+        w.mesh.geometry.dispose();
+        w.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
+        w.n = pts.length;
+        w.d = tb.diameter;
+      }
+      const g = w.mesh.geometry;
+      tubePositions(pts, tb.diameter / 2, this.tubeRadial, g.attributes.position.array);
+      g.attributes.position.needsUpdate = true;
+      g.computeVertexNormals();
+      g.computeBoundingSphere();
+      w.mesh.material = tb.mesh.material; // same look and basis as the string it belongs to
+      w.mesh.visible = true;
+      w.points = pts;
+    }
+  }
+
+  // Numbers of the wraps as drawn at the last update (no screenshots needed to check them).
+  wrapReport() {
+    const out = {};
+    for (const w of Object.values(this.wraps)) {
+      const P = w.points;
+      out[w.key] = {
+        part: w.part, side: w.side, kind: w.kind, visible: w.mesh.visible, n: P ? P.length : 0,
+        drawn_mm: P ? w.length_mm : null, model_mm: P ? w.track_len_mm : null, angle_deg: P ? w.angle_deg : null,
+        offset_mm: P ? w.offset_mm : null, first: P ? P[0] : null, last: P ? P[P.length - 1] : null,
+        shape_end: w.tb.points ? (w.part === "cam" ? w.tb.points[w.tb.points.length - 1] : w.tb.points[0]) : null,
+        pose: P && w.pose ? { origin_B: w.pose.origin_B, angle_deg: w.pose.angle_deg } : null,
+      };
+    }
+    return { idx: this.state.idx, wraps: out };
+  }
+
+  // Cam wrap: the track from this frame's tangent station to its anchor end, resampled to a fixed count by arc length.
+  camWrap(w, i, bl) {
+    const pose = this.camPose(w.side, i, bl);
+    const tr = this.wrapGeo[w.kind];
+    if (!pose || !tr) return null;
+    const sg = w.side === "right" ? -1 : 1;
+    const tp = w.tb.points[w.tb.points.length - 1];
+    w.pose = pose; // the pose used (held from an earlier sample where this one has none, as the cam mesh)
+    const M = poseMatrix(pose), Mi = M.clone().invert();
+    const q = new THREE.Vector3(tp[0], tp[1], pose.origin_B[2]).applyMatrix4(Mi);
+    const qx = q.x, qy = sg * q.y;
+    let best = Infinity, k = 0, f = 0;
+    for (let j = 0; j + 1 < tr.length; j++) {
+      const ax = tr[j][0], ay = tr[j][1], dx = tr[j + 1][0] - ax, dy = tr[j + 1][1] - ay;
+      const L2 = dx * dx + dy * dy || 1e-12;
+      const t = Math.min(1, Math.max(0, ((qx - ax) * dx + (qy - ay) * dy) / L2));
+      const ex = ax + t * dx - qx, ey = ay + t * dy - qy, d2 = ex * ex + ey * ey;
+      if (d2 < best) { best = d2; k = j; f = t; }
+    }
+    // cam-frame polyline: tangent station, then back along the track to index 0
+    const C = [[tr[k][0] + f * (tr[k + 1][0] - tr[k][0]), tr[k][1] + f * (tr[k + 1][1] - tr[k][1])]];
+    for (let j = k; j >= 0; j--) C.push(tr[j]);
+    let len = 0, turn = 0;
+    for (let j = 1; j < C.length; j++) len += Math.hypot(C[j][0] - C[j - 1][0], C[j][1] - C[j - 1][1]);
+    for (let j = 2; j < C.length; j++) {
+      const a0 = Math.atan2(C[j - 1][1] - C[j - 2][1], C[j - 1][0] - C[j - 2][0]), a1 = Math.atan2(C[j][1] - C[j - 1][1], C[j][0] - C[j - 1][0]);
+      if (Math.hypot(C[j - 1][0] - C[j - 2][0], C[j - 1][1] - C[j - 2][1]) < 1e-9) continue;
+      let da = a1 - a0;
+      da -= 2 * Math.PI * Math.round(da / (2 * Math.PI));
+      turn += da;
+    }
+    w.track_len_mm = len; // the track's own arc length (the model's s_wrap on the served track)
+    w.angle_deg = Math.abs(THREE.MathUtils.radToDeg(turn));
+    w.offset_mm = Math.sqrt(best); // tangent point of the shape to the served track
+    const R = resample(C, WRAP_N);
+    const v = new THREE.Vector3();
+    const out = R.map((p) => {
+      v.set(p[0], sg * p[1], 0).applyMatrix4(M);
+      return [v.x, v.y, tp[2]];
+    });
+    w.length_mm = polyLen(out);
+    return out;
+  }
+
+  // Knob eye: throat on the line knob centre -> cam tangent point, tangent legs to the groove circle, arc round the
+  // far side (the CAD-STR teardrop, rigid: its length is the CAD-STR knob_eye_loop).
+  knobEye(w) {
+    const K = this.knobCentre(w.side), e = this.wrapGeo.knob;
+    if (!K || !e) return null;
+    const P = w.tb.points;
+    const T = P[P.length - 1], z = P[0][2] + (e.dz_mm || 0);
+    let ux = T[0] - K[0], uy = T[1] - K[1];
+    const un = Math.hypot(ux, uy) || 1;
+    ux /= un; uy /= un;
+    const d = e.throat_mm, r = e.r_mm, beta = Math.acos(Math.min(1, r / d));
+    const F = [K[0] + d * ux, K[1] + d * uy, z];
+    const a0 = Math.atan2(uy, ux);
+    const out = [F];
+    const nArc = WRAP_N - 2;
+    for (let j = 0; j <= nArc; j++) {
+      const a = a0 + beta + (2 * Math.PI - 2 * beta) * (j / nArc);
+      out.push([K[0] + r * Math.cos(a), K[1] + r * Math.sin(a), z]);
+    }
+    out.push([...F]);
+    w.length_mm = polyLen(out);
+    w.track_len_mm = e.loop_mm;
+    w.angle_deg = 360 - 2 * THREE.MathUtils.radToDeg(beta);
+    w.offset_mm = Math.hypot(K[0] - P[0][0], K[1] - P[0][1]); // mesh knob centre to the contract's cable post
+    return out;
   }
 
   // TWIN-UI2: the strings' diameters from the string spec (stringRun); the next frame redraws the tubes with them.
@@ -558,6 +765,7 @@ export class Animator {
       else if (!isSim(tb.basis)) notSim.push(`${tb.sid} (${tb.basis})`);
       this.drawTube(tb, pts, this.payload.samples[got.from]);
     }
+    this.updateWraps(i, bl);
     this.state = { idx: i, held, notSim, cadPose };
     return this.state;
   }
@@ -673,6 +881,7 @@ export class Animator {
     for (const d of Object.values(this.rules)) this.applyRule(d);
     for (const lb of Object.values(this.limbs)) this.restoreLimb(lb);
     for (const tb of Object.values(this.tubes)) tb.mesh.visible = tb.line.visible = false;
+    for (const w of Object.values(this.wraps)) w.mesh.visible = false;
     this.state = { idx: null, held: [], notSim: [], cadPose: Object.keys(this.rigid) };
     return this.state;
   }

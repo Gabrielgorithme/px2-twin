@@ -1190,6 +1190,8 @@ function buildOverlayToggles() {
     cb.checked = st.enabled;
     cb.addEventListener("change", () => {
       overlays.setEnabled(d.key, cb.checked);
+      // TWIN-GAB4: a follower (FE mesh follows FE stress) may have changed too: every checkbox shows its state
+      box.querySelectorAll("input[data-overlay]").forEach((o) => (o.checked = !!overlays.state[o.dataset.overlay]?.enabled));
       renderLegend();
       draw();
     });
@@ -1637,6 +1639,36 @@ async function fillBuildSelect(shot) {
   });
 }
 
+// TWIN-GAB4 item 1: the cam tracks and the knob eye the wrapped strings are drawn from (animate.js setWrapGeometry),
+// fetched once per build after its answer (the build is warm by then; 202 retried). Until they arrive, or on an error,
+// the strings end at the cam tangent points as before (S.wrapError says why).
+async function loadWrapGeometry(p) {
+  const b = p?.twin_request?.build;
+  if (!S.anim || !b || S._wrapBuild === b) return;
+  S._wrapBuild = b;
+  try {
+    for (let k = 0; k < 90; k++) {
+      const r = await fetch(`/api/twin/mechanism_geometry?build=${encodeURIComponent(b)}`);
+      if (r.status === 202) {
+        await new Promise((ok) => setTimeout(ok, 2000));
+        continue;
+      }
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const mg = await r.json();
+      if (S._wrapBuild !== b) return;
+      S.anim.setWrapGeometry(mg);
+      S.wrapError = S.anim.wrapGeo ? null : "no cam tracks for this build";
+      if (S.cur && S.anim.payload && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame);
+      shadowDirty();
+      return;
+    }
+    throw new Error("still warming");
+  } catch (e) {
+    S.wrapError = `string wrap not drawn: ${e.message}`;
+    S._wrapBuild = null;
+  }
+}
+
 // A twin answer arrived (first load or a new shot setting): re-read it; the cursor keeps its u.
 function applyPayload(p) {
   S._answerGen = (S._answerGen || 0) + 1;
@@ -1648,6 +1680,7 @@ function applyPayload(p) {
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
   if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request, p.fe_scales);
   if (S.anim) S.anim.usePayload(p);
+  loadWrapGeometry(p);
   shadowDirty();
   runHooks("payload", p);
   if (timelineWired) {
@@ -1717,7 +1750,10 @@ async function loadPresetRun() {
   S.contract = got.contract;
   S.payload = got.payload;
   S.bands = buildTimeline(S.contract);
-  if (S.anim && S.contract.kind === "v1" && S.payload) S.anim.usePayload(S.payload);
+  if (S.anim && S.contract.kind === "v1" && S.payload) {
+    S.anim.usePayload(S.payload);
+    loadWrapGeometry(S.payload);
+  }
   fillBuildSelect(null);
 }
 
@@ -2910,8 +2946,12 @@ async function selftestEffort() {
   const expColour = (E, node) => {
     const m = S.effort.byNode[node];
     if (!m || !m.parts.length) return NO_MODEL;
-    const us = m.parts.map((q) => E[q]?.u).filter((u) => typeof u === "number");
-    return us.length ? effortColour(Math.max(...us)) : NO_VALUE;
+    // TWIN-GAB4: the governing part is the one with the highest judged u; its colour is on its display u when it has
+    // one (the limbs' 0.78 %, display only), as effort.js nodeState
+    const es = m.parts.map((q) => E[q]).filter((e) => typeof e?.u === "number");
+    if (!es.length) return NO_VALUE;
+    const g = es.reduce((b, e) => (e.u > b.u ? e : b));
+    return effortColour(typeof g.u_display === "number" ? g.u_display : g.u);
   };
   const sh = S.shot;
   const hadOpenL = document.body.classList.contains("open-left");
@@ -3258,8 +3298,10 @@ async function boot() {
     }
     if (params.get("fe") === "1" || params.get("colour") === "fe") {
       overlays.state.fe_stress.enabled = true;
+      overlays.state.fe_mesh.enabled = true; // TWIN-GAB4: the FE stress view opens with its mesh on
     }
     if (params.get("femesh") === "1") overlays.state.fe_mesh.enabled = true; // VIEW-MESH
+    if (params.get("femesh") === "0") overlays.holdOff("fe_mesh"); // TWIN-GAB4: FE view without the mesh (held through mode changes)
     if (params.has("hide")) {
       const hide = params.get("hide").split(",");
       S.parts.filter((p) => hide.includes(p.assembly) || hide.includes(p.product)).forEach((p) => setPartVisible(p, false));
@@ -3282,6 +3324,7 @@ async function boot() {
     window.PX2V = { S, ready: true, select, setLook, setU, queueScrubU, flushDrawers, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),
       feStress: S.feStress, setFeStress: (on) => overlays.setEnabled("fe_stress", !!on), setFeCase, setFeScaleMode, refreshEffort,
       feMesh: () => (S.feMesh ? S.feMesh.state() : null), setFeMesh: (on) => overlays.setEnabled("fe_mesh", !!on), // VIEW-MESH
+      setFeMeshEdge: (e) => { S.feMesh?.setEdge(e); draw(); }, // TWIN-GAB4: "auto" | "white" | "black"
       feState: () => (S.feStress ? JSON.parse(JSON.stringify(S.feStress.state)) : {}),
       fitSelected: (view = "iso", pad = 20) => S.selected && setView(view, new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(pad)),
       // TWIN-11
@@ -3298,7 +3341,11 @@ async function boot() {
       frameTime: (n = 120, moving = true) => measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} }),
       plainError: (m) => plainError(new Error(m)),
       // TWIN-UI4-C: what the trigger and the HandleSwivel do at the cursor
-      motion: () => motionState() };
+      motion: () => motionState(),
+      // TWIN-GAB4 item 1: the wrapped strings at the cursor (numbers for test_string_wrap.py); wrapsOn(false) draws the
+      // strings as before (to time a frame without the wraps)
+      wraps: () => (S.anim ? { error: S.wrapError || null, geo: !!S.anim.wrapGeo, ...S.anim.wrapReport() } : null),
+      wrapsOn: (on) => { if (S.anim) { S.anim.wrapsOn = on !== false; if (S.cur && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame); } } };
     document.body.dataset.ready = "1";
     if (params.get("selftest") === "motion") await selftestMotion();
   } catch (err) {
