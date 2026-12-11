@@ -253,6 +253,37 @@ def test_live_scaling_and_honesty_guards(tmp_path):
     assert drift["status"] == "ratio_drift" and "approximate (load ratio shifted)" in drift["reason"]
 
 
+NL = chr(10)
+
+
+def test_held_node_sets_read_from_the_solve_deck(tmp_path):
+    # GPU-3: bc_regions come from the solve's own *NSET=FIX<i> blocks, with the dofs its *BOUNDARY lines hold
+    from tools.fe.twin import held_node_sets
+    deck = "".join(line + NL for line in [
+        "*NODE, NSET=NALL", "1,0,0,0", "2,1,0,0", "3,0,1,0", "4,0,0,1", "*ELEMENT, TYPE=C3D10, ELSET=B0",
+        "*NSET, NSET=FIX0", "1,2", "*NSET, NSET=FIX1", "3", "*NSET, NSET=FIXALL", "1,2,3", "*TRANSFORM, NSET=FIX1, TYPE=C",
+        "0,0,0,0,0,1", "*BOUNDARY", "FIX0,1,1", "*BOUNDARY", "FIX0,2,2", "*BOUNDARY", "FIX0,3,3", "*BOUNDARY", "FIX1,1,1",
+        "*NODE PRINT, NSET=FIX0, TOTALS=ONLY", "RF"])
+    (tmp_path / "job.inp").write_text(deck, encoding="utf-8", newline=NL)
+    sets = held_node_sets({"dir": str(tmp_path), "name": "job"}, 4)
+    assert [(s["id"], s["dofs"], s["cyl"], s["nodes"].tolist()) for s in sets] == [("FIX0", "xyz", False, [0, 1]), ("FIX1", "x", True, [2])]
+    assert held_node_sets({"dir": str(tmp_path), "name": "job"}, 5) == []  # node count must match the fields
+    assert held_node_sets({"dir": str(tmp_path / "none"), "name": "job"}) == []
+
+
+def test_demo_field_bc_regions_are_its_held_node_set():
+    # GPU-3: MID-BR pick (fe_key b7aa265e1bdf282f since FE-MOVE2's finer re-solve, 12-10) holds FIX0 (xyz, 948 FE nodes on the plate); the display mesh's held
+    # vertices are exactly those nodes, the twin's lie on those faces (numbers in docs/handoffs/GPU-3.md)
+    for part in ("SliderBody_MidPlateV2", "MirrorSliderBody_MidPlateV2"):
+        meta = json.loads((REPO / "data" / "fe_fields" / part / "L1_cocking_MID_BR_pick_7075.json").read_text(encoding="utf-8"))
+        bt, bd = meta["bc_regions"], meta["dmesh_bc_regions"]
+        assert [(b["kind"], b["fix"], b["dofs"], b["n_fe_nodes"]) for b in bt] == [("held", "FIX0", "xyz", 948)]
+        assert len(bd) == 1 and len(bd[0]["vertices"]) == 948 == bd[0]["n_fe_nodes"]
+        assert 0 < len(bt[0]["vertices"]) < meta["n_vertices"] and max(bt[0]["vertices"]) < meta["n_vertices"]
+        gp = meta["governing_peak"]
+        assert gp["twin_u"] > 0  # the legend peak stays governing_peak (unchanged by bc_regions)
+
+
 @pytest.mark.skipif(BROWSER is None, reason="no Edge/Chrome for the headless self-test")
 def test_fe_tex_browser_selftest(twin_server):
     # Pre-warm the default 250 gr timeline before launching the browser so a cold PX2_TWIN_CACHE_DIR merge run
@@ -326,6 +357,17 @@ def test_fe_tex_browser_selftest(twin_server):
     assert mv["frame_ratio_ok"] is True and mv["frame_ratio"] <= 1.15
     assert mv["lite_ok"] is True and mv["moving_lite_ratio"] <= 0.30
     assert res["moving_ok"] is True
+    # GPU-3: held faces faded (exporter bc_regions), band-edge smoothing, legend-true colours (docs/handoffs/GPU-3.md)
+    g = res["gpu3"]
+    assert g["held_probe_ok"] is True, g["held_probe"]
+    assert g["mid_held_ok"] is True and g["legacy_no_flag2"] is True, g["mid_held"]
+    assert g["legend_line"] and g["panel_names"] and g["legend_line_gone_when_off"] and g["peak_ok"], g["peak"]
+    assert g["edge_aa_ok"] is True and g["edge_aa"]["changed_further_than_1px"] == 0, g["edge_aa"]
+    for look in ("engineering", "realistic"):
+        lt = g["legend_true"][look]
+        assert lt["on_diff_255"] <= 2 and lt["hash_off_before"] == lt["hash_off_after"], (look, lt)
+    assert g["sweep_on_ok"] is True, g["sweep_on"]
+    assert res["gpu3_ok"] is True
     assert res["synthetic_paint_ms"]["n_parts"] >= 20
     assert res["synthetic_paint_ms"]["total_verts"] >= 100000
     assert res["synthetic_paint_ms"]["label"] == "synthetic test data"

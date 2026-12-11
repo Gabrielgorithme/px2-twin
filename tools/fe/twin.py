@@ -810,6 +810,145 @@ def build_display_surface(nodes: np.ndarray, tets_body: np.ndarray, twin_mesh_me
     )
 
 
+_DOF_LETTER = {1: "x", 2: "y", 3: "z"}
+
+
+def held_node_sets(result: dict, n_nodes: int | None = None) -> list[dict]:
+    """The solve's own held node sets (GPU-3): the *NSET, NSET=FIX<i> blocks of the CalculiX deck it ran (the deck in
+    the result's cache folder whose node count matches the fields), 0-based, with the dofs its *BOUNDARY lines hold
+    and whether a cylindrical *TRANSFORM (a pin) applies. Labels come from the case's fix(label=) when the folder
+    keeps case.json. [] when no deck is kept (the field then simply has no bc_regions)."""
+    d = Path(str(result.get("dir") or ""))
+    if not d.is_dir():
+        return []
+    decks = [d / f"{result.get('name')}.inp"] + sorted(d.glob("*.inp"))
+    labels: dict[int, str] = {}
+    cj = d / "case.json"
+    if cj.is_file():
+        try:
+            for i, fx in enumerate(json.loads(cj.read_text(encoding="utf-8")).get("fix") or []):
+                if isinstance(fx, dict) and fx.get("label"):
+                    labels[i] = str(fx["label"])
+        except (ValueError, OSError):
+            pass
+    seen = set()
+    for inp in decks:
+        if inp in seen or not inp.is_file():
+            continue
+        seen.add(inp)
+        sets: dict[str, list[int]] = {}
+        dofs: dict[str, set] = {}
+        cyl: set = set()
+        n_deck, cur = 0, None
+        with open(inp, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                if line.startswith("*"):
+                    up = line.upper().replace(" ", "").strip()
+                    cur = None
+                    m = re.match(r"\*NSET,NSET=(FIX\d+)$", up)
+                    if m:
+                        cur = m.group(1)
+                        sets[cur] = []
+                    elif up.startswith("*BOUNDARY"):
+                        cur = "*bnd"
+                    elif up.startswith("*NODE,") and "NSET=NALL" in up:
+                        cur = "*node"
+                    else:
+                        m = re.match(r"\*TRANSFORM,NSET=(FIX\d+),TYPE=C", up)
+                        if m:
+                            cyl.add(m.group(1))
+                    continue
+                if cur == "*node":
+                    n_deck += 1
+                elif cur == "*bnd":
+                    tok = [s.strip().upper() for s in line.split(",")]
+                    if len(tok) >= 3 and tok[0] in sets:
+                        dofs.setdefault(tok[0], set()).update(range(int(tok[1]), int(tok[2]) + 1))
+                elif cur is not None and cur in sets:
+                    sets[cur].extend(int(s) - 1 for s in line.split(",") if s.strip())
+        if n_nodes is not None and n_deck != n_nodes:
+            continue
+        out = []
+        for nm, ids in sets.items():
+            i = int(nm[3:])
+            dl = "".join(_DOF_LETTER[k] for k in sorted(dofs.get(nm, set())) if k in _DOF_LETTER)
+            out.append(dict(id=nm, index=i, label=labels.get(i), dofs=dl, cyl=nm in cyl,
+                            nodes=np.unique(np.asarray(ids, dtype=np.int64))))
+        return sorted(out, key=lambda s: s["index"])
+    return []
+
+
+def held_regions(result: dict, nodes: np.ndarray, tets_body: np.ndarray, X_q: np.ndarray, tol_mm: float,
+                 surf_nodes: np.ndarray | None = None) -> tuple[list[dict], list[dict]]:
+    """bc_regions (GPU-3): each held node set of the solve (held_node_sets) on the target body, resolved on the twin
+    vertices X_q (frame B, as the field was mapped: mirrored nodes, sym_y-reflected queries) and, when given, on the
+    display-mesh vertices (surf_nodes: FE node index of each display vertex). Held = a clamp (2 or 3 dofs, the rule
+    the solve's governing peak uses for its clamp_skip) or a cylindrical pin; a one-dof plane (symmetry, slide) is not
+    a held face. A twin vertex is held when it lies within tol_mm of a held boundary face of the FE mesh (exact point
+    to triangle distance; a single-node hold: within tol_mm of that node). A display vertex is held when its FE node is
+    in the set (exact). Returns (twin regions, display regions); regions with no vertex anywhere are left out."""
+    from types import SimpleNamespace
+
+    from scipy.spatial import cKDTree
+
+    sets = held_node_sets(result, len(nodes))
+    if not sets:
+        return [], []
+    used = np.unique(tets_body)
+    tri_full, _ = fe_surface(tets_body, full=True)
+    twin_out, dm_out = [], []
+    for s in sets:
+        if not (len(s["dofs"]) >= 2 or s["cyl"]):
+            continue
+        ids = np.intersect1d(s["nodes"], used)
+        if len(ids) == 0:
+            continue
+        held = np.zeros(len(nodes), dtype=bool)
+        held[ids] = True
+        P = nodes[ids]
+        tri = tri_full[held[tri_full].all(axis=1)]
+        c = P.mean(axis=0)
+        rad = max(float(np.linalg.norm(P - c, axis=1).max()), float(tol_mm))
+        tree = cKDTree(P)
+        if len(tri):
+            T = nodes[tri]
+            reach = float(np.linalg.norm(T - np.roll(T, 1, axis=1), axis=2).max()) + float(tol_mm)
+        else:
+            reach = float(tol_mm)
+        cand = np.nonzero(np.isfinite(tree.query(X_q, distance_upper_bound=reach)[0]))[0]
+        if len(cand) and len(tri):
+            dd = _point_to_mesh_distance(SimpleNamespace(triangles=T, vertices=P), X_q[cand])
+        elif len(cand):
+            dd = tree.query(X_q[cand])[0]
+        else:
+            dd = np.zeros(0)
+        tv = cand[dd <= tol_mm]
+        where = s["label"] or (f"pin {s['id']}" if s["cyl"] and len(s["dofs"]) < 2 else f"held face {s['id']}")
+        base = dict(kind="held", where=where, fix=s["id"], dofs=s["dofs"] + (" (cylindrical)" if s["cyl"] else ""),
+                    at_B=[round(float(v), 3) for v in c], radius_mm=round(rad, 3), n_fe_nodes=int(len(ids)),
+                    note="support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)")
+        dv = np.nonzero(held[surf_nodes])[0] if surf_nodes is not None else np.zeros(0, dtype=np.int64)
+        if len(tv) == 0 and len(dv) == 0:
+            continue
+        twin_out.append(dict(base, vertices=[int(v) for v in tv]))
+        if surf_nodes is not None:
+            dm_out.append(dict(base, vertices=[int(v) for v in dv]))
+    return twin_out, dm_out
+
+
+def _dmesh_surf_nodes(tets_body: np.ndarray) -> np.ndarray:
+    """FE node index of each display vertex, in build_display_surface's order (lite corners first, then mid-sides)."""
+    _, used_full = fe_surface(tets_body, full=True)
+    _, used_lite = fe_surface(tets_body, full=False)
+    return np.concatenate([used_lite, np.setdiff1d(used_full, used_lite)]).astype(np.int64)
+
+
+def _bc_tol(dist: np.ndarray) -> float:
+    """Twin vertex to held face tolerance (mm): 0.1 mm, or twice the median twin-to-FE distance when the twin mesh
+    sits further off the FE surface (a CAD mismatch)."""
+    return max(0.1, 2.0 * float(np.median(dist))) if len(dist) else 0.1
+
+
 def _nc_translated(nc, t_B, mirror_y: bool, mirror_z) -> list | None:
     """not_converged entries with at_B moved so that, once mirrored, they land translate_B further (FE-EXPORT)."""
     if nc is None or t_B is None or not np.any(t_B):
@@ -1433,6 +1572,13 @@ def map_to_twin(result, part: str, load_case: str, load: str, mesh_set: str | No
     if want_dmesh and dm_json_file:
         meta["display_mesh"] = dm_json_file
         meta["dmesh_not_converged"] = dmesh_nc_list
+    # GPU-3: the solve's held faces on the twin (and display) vertices; additive, absent when the cache keeps no deck
+    bc_twin, bc_dm = held_regions(result, nodes, tets, X_q, _bc_tol(dist),
+                                  surf_nodes=surf_nodes if (want_dmesh and dm_json_file) else None)
+    if bc_twin or bc_dm:
+        meta["bc_regions"] = bc_twin
+        if want_dmesh and dm_json_file:
+            meta["dmesh_bc_regions"] = bc_dm
     if nc_list:
         ig_unmasked = int(np.argmax(np.where(valid_v, vmv, -1.0)))
         meta["unmasked_part_max"] = dict(
@@ -1673,3 +1819,85 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
             exported.append(f"{_safe(part)}/{name}")
     return {"mesh_set": ms["id"], "glb_sha256": ms["glb_sha256"], "exported": exported, "skipped": skipped,
             "total": len(exported) + len(skipped)}
+
+
+def export_bc(manifest_path: Path | None = None, out_root: Path | None = None, quiet: bool = False) -> dict:
+    """GPU-3: add bc_regions (and dmesh_bc_regions) to the field JSONs already exported, from each study's cached solve,
+    without re-mapping anything: the .f16 files, the display mesh and every other key stay as they are. A field
+    whose vertex count or display mesh no longer matches is left alone (listed in 'refused')."""
+    from scipy.spatial import cKDTree
+
+    from . import api
+    root = Path(out_root) if out_root else FIELDS
+    done, unchanged, refused = [], [], []
+    loaded: dict[str, object] = {}
+    for entry in manifest_entries(manifest_path):
+        if entry.get("beam_field") or not entry.get("fe_key"):
+            continue
+        targets = [(entry["part"], bool(entry.get("mirror_y", False)), entry.get("mirror_z"), float(entry.get("mirror_y0", 0.0)),
+                    entry.get("translate_B"))]
+        for mp_item in entry.get("mirror_parts", []):
+            if isinstance(mp_item, str):
+                targets.append((mp_item, True, None, 0.0, None))
+            else:
+                targets.append((mp_item["part"], bool(mp_item.get("mirror_y", False)), mp_item.get("mirror_z"),
+                                float(mp_item.get("mirror_y0", 0.0)), mp_item.get("translate_B")))
+        name = re.sub(r"[^\w\-]+", "_", entry["load_case"]).strip("_")
+        for part, mirror_y, mirror_z, mirror_y0, t_target in targets:
+            jp = root / _safe(part) / f"{name}.json"
+            tag = f"{_safe(part)}/{name}"
+            if not jp.is_file():
+                continue
+            meta = json.loads(jp.read_text(encoding="utf-8"))
+            key = entry["fe_key"]
+            try:
+                if key not in loaded:
+                    loaded[key] = api.load(key)
+            except FEError as e:
+                refused.append(f"{tag}: {e}")
+                continue
+            r = loaded[key]
+            f = r.fields()
+            nodes = np.array(f["nodes"], dtype=float, copy=True)
+            if mirror_y:
+                nodes[:, 1] = 2.0 * float(mirror_y0) - nodes[:, 1]
+            if mirror_z is not None:
+                nodes[:, 2] = 2.0 * float(mirror_z) - nodes[:, 2]
+            if t_target is not None:
+                nodes += np.asarray(t_target, dtype=float).reshape(3)
+            tets = f["tets"][f["body"] == int(entry.get("body", 0))]
+            X = np.asarray(part_mesh(part, meta.get("mesh_set"), merged=False).vertices, float)
+            if len(X) != int(meta.get("n_vertices") or -1):
+                refused.append(f"{tag}: twin vertex count {len(X)} != field {meta.get('n_vertices')}")
+                continue
+            X_q = X.copy()
+            if entry.get("sym_y") is not None:
+                sy = float(entry["sym_y"])
+                rm = X_q[:, 1] < sy
+                X_q[rm, 1] = 2.0 * sy - X_q[rm, 1]
+            surf = None
+            if meta.get("display_mesh"):
+                surf = _dmesh_surf_nodes(tets)
+                dmj = jp.parent / meta["display_mesh"]
+                n_full = json.loads(dmj.read_text(encoding="utf-8")).get("n_full") if dmj.is_file() else None
+                if n_full != len(surf):
+                    refused.append(f"{tag}: display mesh {n_full} vertices != FE surface {len(surf)}")
+                    continue
+            dist = cKDTree(nodes[np.unique(tets)]).query(X_q)[0]
+            bc_twin, bc_dm = held_regions(r, nodes, tets, X_q, _bc_tol(dist), surf_nodes=surf)
+            new = dict(meta)
+            new.pop("bc_regions", None)
+            new.pop("dmesh_bc_regions", None)
+            if bc_twin or bc_dm:
+                new["bc_regions"] = bc_twin
+                if surf is not None:
+                    new["dmesh_bc_regions"] = bc_dm
+            if new == meta:
+                unchanged.append(tag)
+                continue
+            jp.write_text(json.dumps(new, indent=1), encoding="utf-8", newline="\n")
+            done.append(tag)
+            if not quiet:
+                print(f"bc_regions {tag}: " + "; ".join(f"{b['where']} {len(b['vertices'])} twin verts" for b in bc_twin)
+                      + (f" | display {sum(len(b['vertices']) for b in bc_dm)} verts" if surf is not None else ""))
+    return {"written": done, "unchanged": unchanged, "refused": refused}
