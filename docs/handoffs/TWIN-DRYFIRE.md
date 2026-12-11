@@ -61,3 +61,7 @@ dry-fire field: its per-sample scale equals live Ts / ref and varies along the d
   check steps a normal shot, where none of this task's code runs (`pickSummary`'s new branch needs a dry-fire payload,
   the server change needs `shot.mode == "dry_fire"`). Re-run unchanged on 12-11 22:18: ratio 1.106 (703 / 778 ms per
   step), `test_fe_tex_browser_selftest` passes. Code and check left as they are; no threshold touched.
+- **Merge rework (12-12): the failure was the harness's build timeout, not this change.** `test_fe_tex_browser_selftest`
+  timed out in `headless_dump` waiting for p2_sized to warm: any code change starts the build cache cold, a cold
+  p2_sized takes about 1100 s on this PC and the browser test waits 600 s. Fixed in the orchestrator (a7f23a75: the
+  suite pre-warms p2_sized and p2_pick before the shards). No code or test changed here; no cold build run.
