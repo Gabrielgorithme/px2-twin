@@ -32,7 +32,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: not remembered */ } },
 };
 
-export const look = { theme: "light", colour: "effort", outlines: "on", feheld: "off", feedge: "off", fetrue: "off", lightBg: null, darkBg: null, blackBg: null };
+export const look = { theme: "light", colour: "effort", mesh: "off", outlines: "on", feheld: "off", feedge: "off", fetrue: "off", lightBg: null, darkBg: null, blackBg: null };
 
 function gradientTex(top, bottom) {
   const c = document.createElement("canvas");
@@ -95,6 +95,15 @@ export function setColour(c, remember = false) {
   if (look.colour === "materials" && V.S.look !== "realistic") V.setLook("realistic");
 }
 
+// VIEW-MESH: the solved FE mesh edges (fe_mesh.js), off by default and not remembered: the mesh files are fetched
+// only when it is turned on. The Inspect drawer's "FE mesh" overlay checkbox is the same switch.
+export function setMesh(v) {
+  look.mesh = v === "on" || v === "1" ? "on" : "off";
+  mark("mesh", look.mesh);
+  const V = window.PX2V;
+  if (V?.overlays?.state?.fe_mesh) V.overlays.setEnabled("fe_mesh", look.mesh === "on");
+}
+
 // TWIN-EDGE: thin part outlines (looks.js), on by default
 export function setOutlines(v, remember = false) {
   look.outlines = v === "off" || v === "0" ? "off" : "on";
@@ -142,6 +151,11 @@ function follow() {
   const feOn = !!V?.overlays?.state?.fe_stress?.enabled && !!V?.overlays?.state?.fe_stress?.ok;
   const on = !!V?.overlays?.state?.stress?.enabled;
   const want = feOn ? "fe" : on ? "effort" : "materials";
+  const meshWant = V?.overlays?.state?.fe_mesh?.enabled ? "on" : "off"; // VIEW-MESH
+  if (meshWant !== look.mesh) {
+    look.mesh = meshWant;
+    mark("mesh", meshWant);
+  }
   if (want !== look.colour) {
     look.colour = want;
     body.classList.toggle("va-mat", want === "materials");
@@ -161,6 +175,7 @@ export function initLookUi() {
     seg("Colour", "colour", [["effort", "Effort", "parts coloured by load / allowable (stress / allowable)"],
       ["fe", "FE stress", "per-vertex 3D FE stress / allowable (CalculiX); parts without a field keep effort colour"],
       ["materials", "Materials", "effort colours off: the real CAD materials (limbs black), for a render"]], look.colour, setColour),
+    seg("Mesh", "mesh", [["off", "Off", "no FE mesh"], ["on", "On", "the solved FE mesh's outer element edges on every part with an FE field (CalculiX C3D10 corner edges), like Ansys Show Mesh; loaded when turned on"]], look.mesh, setMesh),
     seg("Fade support artefacts", "feheld", [["off", "Off", "FE stress: held faces in full colour"],
       ["on", "On", "FE stress: the model's held faces (supports) drawn faded, values kept (remembered)"]], look.feheld, setFeHeld),
     seg("Smooth band edges", "feedge", [["off", "Off", "FE stress: hard band edges"],
@@ -173,6 +188,7 @@ export function initLookUi() {
   const t = params.get("theme") || store.get(KEY_THEME) || "light";
   setTheme(t, false);
   mark("colour", look.colour);
+  mark("mesh", look.mesh); // VIEW-MESH
 }
 
 // after the viewer and the workstation are ready
@@ -180,6 +196,7 @@ export function bootLook() {
   setTheme(look.theme, false); // the 3D background, now that the viewer exists
   const c = params.get("fe") === "1" ? "fe" : params.get("colour") || store.get(KEY_COLOUR) || "effort";
   setColour(c, false);
+  if (params.get("femesh") === "1") setMesh("on"); // VIEW-MESH
   setOutlines(params.get("outlines") || store.get(KEY_OUTLINES) || "on", false);
   setFeHeld(store.get(KEY_FEHELD) || "off", false);
   setFeEdge(store.get(KEY_FEEDGE) || "off", false);
