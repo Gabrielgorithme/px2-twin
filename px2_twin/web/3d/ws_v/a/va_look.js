@@ -8,6 +8,11 @@
 //   - VIEW-BLACK (Gabriel 12-08, OLED): Black is Dark with every background at true black (#000000): page, panels,
 //     3D viewport, 2D figure paper (ws/theme.js PAPER_BLACK). The body carries both va-dark and va-black, so every
 //     dark rule applies and a.css swaps only the surfaces.
+//   - GPU-3, three FE picture choices under Colour, all off by default (Gabriel 12-09: the look is locked at tag
+//     twin-look-2026-12-09, any visual change is an option): "Fade support artefacts" (the FE model's held faces,
+//     exporter bc_regions, drawn faded toward grey, never hidden), "Smooth band edges" (half a pixel of blend each side
+//     of a band edge) and "Legend-true colours" (FE colours unlit and not tone mapped, so a pixel is its legend swatch).
+//     Remembered ("px2.va.feheld", "px2.va.feedge", "px2.va.fetrue").
 // Both choices are remembered in localStorage ("px2.va.theme", "px2.va.colour"). ?theme=dark|black|light and
 // ?colour=effort|materials override them for one visit (screenshots, links) without being remembered.
 import * as THREE from "three";
@@ -16,6 +21,9 @@ import { setPaintTheme } from "../../ws/theme.js"; // TWIN-EDGE: the 2D figures 
 const KEY_THEME = "px2.va.theme";
 const KEY_COLOUR = "px2.va.colour";
 const KEY_OUTLINES = "px2.va.outlines"; // TWIN-EDGE
+const KEY_FEHELD = "px2.va.feheld"; // GPU-3
+const KEY_FETRUE = "px2.va.fetrue"; // GPU-3
+const KEY_FEEDGE = "px2.va.feedge"; // GPU-3
 const params = new URLSearchParams(location.search);
 const body = document.body;
 
@@ -24,7 +32,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: not remembered */ } },
 };
 
-export const look = { theme: "light", colour: "effort", mesh: "off", outlines: "on", lightBg: null, darkBg: null, blackBg: null };
+export const look = { theme: "light", colour: "effort", mesh: "off", outlines: "on", feheld: "off", feedge: "off", fetrue: "off", lightBg: null, darkBg: null, blackBg: null };
 
 function gradientTex(top, bottom) {
   const c = document.createElement("canvas");
@@ -107,6 +115,36 @@ export function setOutlines(v, remember = false) {
   V.requestDraw?.();
 }
 
+// GPU-3: fade the FE model's held faces / smooth band edges / legend-true FE colours (all off by default)
+export function setFeHeld(v, remember = false) {
+  look.feheld = v === "on" || v === "1" ? "on" : "off";
+  mark("feheld", look.feheld);
+  if (remember) store.set(KEY_FEHELD, look.feheld);
+  const V = window.PX2V;
+  if (!V?.S?.feStress) return;
+  V.S.feStress.setFadeHeld(look.feheld === "on");
+  V.refreshEffort?.();
+  V.requestDraw?.();
+}
+export function setFeEdge(v, remember = false) {
+  look.feedge = v === "on" || v === "1" ? "on" : "off";
+  mark("feedge", look.feedge);
+  if (remember) store.set(KEY_FEEDGE, look.feedge);
+  const V = window.PX2V;
+  if (!V?.S?.feStress) return;
+  V.S.feStress.setEdgeAA(look.feedge === "on");
+  V.requestDraw?.();
+}
+export function setFeTrue(v, remember = false) {
+  look.fetrue = v === "on" || v === "1" ? "on" : "off";
+  mark("fetrue", look.fetrue);
+  if (remember) store.set(KEY_FETRUE, look.fetrue);
+  const V = window.PX2V;
+  if (!V?.S?.feStress) return;
+  V.S.feStress.setLegendTrue(look.fetrue === "on");
+  V.requestDraw?.();
+}
+
 // the Inspect drawer's overlay checkbox is the same switch: follow it
 function follow() {
   const V = window.PX2V;
@@ -138,6 +176,12 @@ export function initLookUi() {
       ["fe", "FE stress", "per-vertex 3D FE stress / allowable (CalculiX); parts without a field keep effort colour"],
       ["materials", "Materials", "effort colours off: the real CAD materials (limbs black), for a render"]], look.colour, setColour),
     seg("Mesh", "mesh", [["off", "Off", "no FE mesh"], ["on", "On", "the solved FE mesh's outer element edges on every part with an FE field (CalculiX C3D10 corner edges), like Ansys Show Mesh; loaded when turned on"]], look.mesh, setMesh),
+    seg("Fade support artefacts", "feheld", [["off", "Off", "FE stress: held faces in full colour"],
+      ["on", "On", "FE stress: the model's held faces (supports) drawn faded, values kept (remembered)"]], look.feheld, setFeHeld),
+    seg("Smooth band edges", "feedge", [["off", "Off", "FE stress: hard band edges"],
+      ["on", "On", "FE stress: band edges blended over one pixel (remembered)"]], look.feedge, setFeEdge),
+    seg("Legend-true colours", "fetrue", [["off", "Off", "FE stress lit like the other parts"],
+      ["on", "On", "FE stress unlit and not tone mapped: each pixel is its legend colour (remembered)"]], look.fetrue, setFeTrue),
     seg("Outlines", "outlines", [["on", "On", "thin part outlines, to tell touching parts apart"], ["off", "Off", "no outlines"]], look.outlines, setOutlines),
   ];
   if (pop) for (const r of rows) pop.insertBefore(r, first);
@@ -154,6 +198,9 @@ export function bootLook() {
   setColour(c, false);
   if (params.get("femesh") === "1") setMesh("on"); // VIEW-MESH
   setOutlines(params.get("outlines") || store.get(KEY_OUTLINES) || "on", false);
+  setFeHeld(store.get(KEY_FEHELD) || "off", false);
+  setFeEdge(store.get(KEY_FEEDGE) || "off", false);
+  setFeTrue(store.get(KEY_FETRUE) || "off", false);
   document.getElementById("overlay-toggles")?.addEventListener("change", () => setTimeout(follow, 0));
 }
 
