@@ -9,7 +9,7 @@ Files changed (mtime check against the whole PX2 tree at the start): `Assemblies
 `STEP/TriggerReleaseBlock.step` re-exported. Nothing else. `NutV2.SLDPRT` SHA-256 `9614f194cbad90b3...` before and after.
 
 Session 2 (backup `OneDrive\PX2\_backups\PX2_backup_2026-12-11_CAD-GAB3_run2_round2.zip`): reliefs 1–3 of spec item 3
-drawn in `PlateMidarmV2` (the `_M` mirror follows). Relief 4 (handles, 3x27 dowel) is **not drawn yet**: §3.4 and the
+drawn in `PlateMidarmV2` (the `_M` mirror follows). Relief 4 (handles, 3x27 dowel): designed and verified in session 3, lost in a SolidWorks crash before saving: §3.4 and the
 handoff's Next steps. Files changed in session 2: `Components/PlateMidarmV2.SLDPRT`, `Components/PlateMidarmV2_M.SLDPRT`
 (rebuilt from the master and saved). `PX2.SLDASM` was opened and checked, not saved (it re-solves M3x8-2 on open).
 
@@ -163,17 +163,73 @@ The design CAD-03 drew for Gabriel (DESIGN_LOCK §6: 4.0°, ≥ 2.47 mm), in the
   (max 3.3e-8 m, solver noise). M3x8-2 re-solved onto the moved hole at open.
 - Pose check (scratch pack, all six poses): `unexpected` empty in every pose; the midarm rows are all 0. What remains is
   only relief 4 (handles, dowel).
-- **Open (next session):** at the rear zone, x −46 … −43, z 0 … 3, the plate's +y-side edge moved 9.19 → 8.58 (0.6 mm more
-  material, measured on STL exports of the round-2 backup and of the saved part). The stowed MidPlateV2 gap there went
-  0.865 → 0.267 mm (no clash). I have not found which feature does it (Sketch15's `Line8` reads unchanged); see the
-  handoff.
+- **Rear zone explained (session 3).** At x −46 … −43, z 0 … 3 the z 0…3 layer's edge moved 9.19 → 8.58 (0.6 mm more
+  material toward the stowed MidPlateV2, gap 0.865 → 0.267 mm, no clash). Cause: `Sketch15` is a zero-offset copy of model
+  edges (`D1 = 0`, relations "offset edge"). Its line there was `Line8`, on the plate outline (Sketch1 `Line29` extended,
+  y 9.236 at x −44.99). After the session-2 Sketch1 edit, the segment is `Line122`, offset from `Line121`, which is the
+  tangent edge of `Fillet10` (R0.6) on the z = 0 face: edge (−44.99, 9.238, −0.6) → (−45.057, 8.641, 0), faces
+  `Fillet10`/`Cut-Extrude8`. So Cut-Extrude8 now follows the fillet's tangent line, 0.6 inside the outline. In the
+  round-2 backup the same place is one `Boss-Extrude1` face from z −0.95 to 3.0 at y 9.236 (no step). Unintended; restore
+  it (D11, Next steps).
 
-### 3.4 Handles and 3x27 dowel: not drawn yet (next session)
+### 3.4 Handles and 3x27 dowel (session 3: designed and checked; the CAD edits were lost in a SolidWorks crash)
 
-Clash bodies mapped into each handle's part frame (`scratch`, from CAD-Z's pose tool): HandleLeft vs PlateArm-1 at
-rear_stop x 14.94…19.62, y −39.98…−16.05, z −25.91…−4.76 (58.51 mm³; 0.138 at full draw); HandleRight vs PlateArm_M x
-20.56…25.26, y −81.50…−57.57, z −13.74…7.41 (58.47); 3x27 Dowel-1 vs HandleLeft 9.11 mm³ at full_draw and rear_stop
-(dowel spans frame B y −14.5 … +16.5; HandleLeft starts at y +10.5).
+**What clashes.** It is not the crank tip. The PlateArm side edge near the lever pivot (17…47 mm from it) turns past
+the handles' lever-pocket wall. That wall is HandleStock `Sketch2` Line134 at `D2` = 45° (B line (−250.646, 12.241) →
+(−276.171, −13.284), then 47.4° to (−300.97, −40.32)). At α = 140° the plate edge lies at **47.0°**: a sliver 0.1…1.07 mm
+deep (simulated, meshes of the 2026-12-07 pack + session-2 midarm). Sweep (rear_x → crank angle → overlap per side):
+−180.79 → 133.6° 0.138 mm³; −181.5 → 135.1° 2.63; −182.5 → 137.3° 14.3; −183.52 → 139.7° 58.5; −184.0 → 140.9° 273.
+
+Layer by layer along the 140° edge (s from the corner; e = normal distance, + into the handle):
+- s < 30 mm (near the pivot): the plate is full thickness up to y 16.9; the wall sits at e −1.07 … −0.10.
+- s ≥ 30 mm: the plate only occupies y ≤ 14.0 (e 0 … −0.1); the wall is at e 0 … +0.15. At y ≥ 15 the handle steps in
+  (e −1 … −4) where the plate is absent, so a straight full-depth cut there would remove material for nothing.
+
+**Relief (both handles, same plan profile in frame B x-z, mirror pair).** Local cuts in `HandleLeft` and `HandleRight`
+(not HandleStock: its `D2` flips below 42°). A constant-width band along the plate outline at α = 140.0°, from **0.3 mm
+outside** it to 1.5 mm inside it (the inner side is void):
+- plate side edge at 140°: through (−268.9202, −5.7563), direction (0.6820, 0.73135) (47.0°);
+- plate tip corner: centre (−247.8603, 11.6731), R3.5155 (fit, tangent to both edges within 0.0001); band arcs
+  **R3.8155** / R2.0155;
+- plate top edge: direction (0.9744, −0.2249).
+- Points (band outer, B): T1 (−250.6508, 14.2753), T2 (−247.0022, 15.3909), E (−240.5, 13.8901); inner T1i
+  (−249.3343, 13.0477), T2i (−247.407, 13.637), Ei (−240.5, 12.0428); zone split at s = 30 from T1; far end x −303.0.
+- **Zone A** (corner, top edge and the first 30 mm of the side edge): frame B y 10.0 → 17.2 (HandleLeft part x
+  12.72116 → 19.92116; HandleRight part x 20.26028 → 27.46028).
+- **Zone B** (the side edge from s = 30 to x −303): y 10.0 → 14.0 (HandleLeft x 12.72116 → 16.72116; HandleRight x
+  23.46028 → 27.46028).
+- Part-frame points of both handles: `docs/cad/CAD-GAB3/relief/part_pts.json`; generator `cutpoly.py`; slice check
+  `checkzones.py` (same folder).
+
+Results of the session-3 build (SolidWorks, before the crash; meshes exported and checked):
+- Sketches on each handle's `Front Plane` (normal = part x), `CrankRelief140_A_Sketch` / `_B_Sketch`, fully defined by
+  `sketch_define` (nothing moved); cuts `CrankRelief140_A` / `_B` (FeatureCut4, start offset, Dir = True).
+- Material removed: HandleLeft 230.894 + 42.228 = **273.1 mm³** (62875.527 → 62602.405 mm³); HandleRight 227.265 +
+  40.573 = **267.8 mm³** (60840.28 → 60572.442). Slice prediction 269.9 / 269.2 mm³. 0 rebuild errors in context.
+- Pose check (scratch pack `scratch/p2_gab3`, new handle STLs + the plain dowel): **REAL_CAD 0 and `unexpected` empty in
+  all six poses**; no handle or dowel row left. Clearances (simulated, meshes): PlateArm↔HandleLeft / PlateArm_M↔HandleRight
+  **0.7 / 0.8 mm at full draw, 0.3 / 0.3 mm at the rear stop (139.7°)**; at α = 140.0° the band leaves 0.3 mm.
+- Walls behind the new faces (normal rays, 7 layers): HandleLeft ≥ **2.98 mm**; HandleRight 0.88 mm at (−301.46, −40.21),
+  which is the existing ligament between the pocket wall and the `Ø7.5 (7.5) Diameter Hole1` (0.87–0.88 before the cut
+  too: the band does not reach it). Smallest wall the cut creates or thins: **2.98 mm** (≥ 2.0).
+- Flat-millable: the new faces are straight lines and arcs parallel to part x, milled from the handle's inner face; the
+  band meets the old 45° wall at an obtuse corner (176–178°); the zone-B floor at y 14.0 is a flat step (end-mill corner).
+
+**3x27 Dowel-1 (relief 4b).** The CAD part was a headed pin with a modelled E-clip: head Ø5×1 at local z 0…−1, Ø3 shank
+to −31, clip Ø6×0.5 at −28…−28.5 (`D7` = 27 grip), and a 2.5 mm tail past the clip (`D2`). In A. Arm the head sits on
+PlateArm_M (y −13.5, `Coincident18`) and the clip on PlateArm-1 (+13.5), so it could not slide: the tail reached
+y +16.5, 1.3 mm past HandleLeft's wall at 15.2. DESIGN_LOCK §4: every Ø3 lever dowel is a **plain hardened ISO 8734**
+pin. Edit (lost in the crash, to redo): `3x27 Dowel.SLDPRT` (used only by `A. Arm-1/3x27 Dowel-1`), new
+`ISO8734_Trim_Sketch` on Front Plane (rectangles sketch-y −1…+2 and −28…−33, x ±5) + `ISO8734_Trim` (through all, both
+directions). Body: plain Ø3 × 27, local z −1…−28, **190.852 mm³** (= π·1.5²·27). `Coincident18` re-pointed to the new
+end face at local z −1, alignment 1 → 0 (aligned): error 0, transform unchanged, the pin spans **y −13.5 … +13.5**,
+flush with both PlateArm faces. Gaps to HandleLeft / HandleRight 1.7 / 1.8 mm (simulated). Shank Ø3 and axis position
+unchanged, so the drift key `crank_pin_d` and TWIN-12's crank-pin row (simply supported in the plates) do not change.
+
+**Crash.** At about 12:12 SolidWorks 2025 (PID 19096) showed "SOLIDWORKS 2025 has encountered a problem and needs to close",
+during `SaveAs3` of the dowel STL. Nothing had been saved: HandleLeft, HandleRight, `3x27 Dowel` and A. Arm are unchanged
+on disk (backup `PX2_backup_2026-12-11_CAD-GAB3_run2_round3.zip` still matches). The crash dialog was still "generating
+crash report" at 12:30; I did not kill the process (not mine).
 
 ## 4. TriggerReleaseBlock in 7075-T6 (TRIG-NOBLOCK §6, DESIGN_LOCK §3)
 
