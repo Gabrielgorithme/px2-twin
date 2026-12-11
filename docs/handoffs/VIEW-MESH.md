@@ -485,3 +485,7 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
     the same numbers (1820 against 1840 ms). The 2 s in-page wait in `fe_check.js` is shorter than a 1.8 s timeline
     fetch plus the scale call on this PC. Lengthening it is a check change (forbidden here) and belongs to the owner of
     `fe_check.js` (FE-LIVE). Listed under ideas.
+- The rest of the targeted set, unchanged (04:20-04:30, measured): `test_fe_tex.py -k "not browser"` and `test_perf.py`
+  pass, exit 0 (`scratch/perf_c13.log`); `fe_on_vs_off` **1.149** (limit 1.15), `scen_d_vs_c` 0.8987. With
+  `tests/test_line_endings.py` (4 passed), this session's targeted total is **22 of 23**. The one failure is the FE
+  self-test's `fallback_ok`, which clean main fails too (above).
