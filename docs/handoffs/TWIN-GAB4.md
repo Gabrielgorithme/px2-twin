@@ -268,7 +268,7 @@ Continuation 1, on this branch (PC shared with a merge suite and other agents th
   This includes the 4 `test_d_no_effort_without_a_row` cases that failed in the first session (fixed by keeping the
   effort `u` judged).
 - `px2_twin/web/3d/test_string_wrap.py` (new, item 1): passed.
-- `px2_twin/web/3d/test_twin_ui2.py px2_twin/web/3d/test_fe_tex.py`: TWIN_UI2_FE_TEX_RESULT
+- `px2_twin/web/3d/test_twin_ui2.py px2_twin/web/3d/test_fe_tex.py`: **21 passed, 1 failed**: `test_fe_tex_browser_selftest`, a timeout (the harness waited 600 s for `#va-fe-check`; see the next point).
 - **`test_fe_tex_browser_selftest` and the mesh (the first session's open question).** The same check page, timed by a
   scratch run (`scratch/fecheck_time.py`) on this branch with the FE mesh held **off** (the overlay's follow rule
   removed before the check started; read back `fe_mesh` off):
