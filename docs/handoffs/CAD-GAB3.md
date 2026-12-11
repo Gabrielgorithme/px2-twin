@@ -117,6 +117,16 @@ Clashes to remove (CAD-Z `data/cad_exports/2026-12-07_p2/pose_interference.json`
 | 4a | HandleLeft-1 / HandleRight-1 | PlateArm-1 / PlateArm_ M-1 | full_draw / rear_stop | 0.138 / 0.1385; 58.5145 / 58.4736 mm³ | crank sweep to 140° | 140° crank relief |
 | 4b | HandleLeft-1 | 3x27 Dowel-1 (A. Arm) | full_draw, rear_stop | 9.1145 mm³ | pin end at y +16.5 vs pocket wall y +15.2 | re-centre the dowel (mate in A. Arm) |
 
+Read in session 1 (read-only, 12-11):
+- **`PlateMidarmV2`** has no stow relief yet: the tree ends `... Cut-Extrude8, Fillet_EyeJunction, TriggerPocketSketch,
+  TriggerPocket`, so Gabriel has not drawn it.
+- **`PlateMidarmV2_M`** = `PlateMidarmV21` (Stock of the master's body) → `Mirror1` → its own `Cut-Extrude1/2`,
+  `Chamfer1`, `Fillet1`. Draw reliefs 1–3 once in the master (as one top-edge sketch or `TriggerPocket`-style cuts);
+  the mirror follows. Then check that `_M` rebuilds with a body and that its own cuts still find their faces.
+- **`HandleLeft` / `HandleRight`** = `HandleStock` Stock with their own local cuts. HandleRight has `Mirror1`,
+  `Cut-Extrude1..3` and holes. Put the 140° crank relief as a local cut in each handle, not in `HandleStock`, whose
+  Sketch2 must not be driven.
+
 Before editing:
 - Check whether Gabriel already drew the stow relief (GAB-EDITS listed it). Look in the `PlateMidarmV2` feature tree
   for a top-edge cut.
