@@ -2503,6 +2503,20 @@
    ]
   },
   {
+   "id": "NOCK-CHK",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Study (Gabriel 12-11): can the string slip over or under the bolt's flat 4 mm tab? String z-band and tolerance stack along the stroke, nut-release kick, friction margin; flat vs shallow groove vs half-moon vs clip-on on our geometry; recommendation (docs only)",
+   "spec": "run2/specs/NOCK-CHK.md; docs/bolt/nock_research_2026-12-11.md; px2_twin/sims/bolt/design.py; px2_twin/sims/bolt/bolts_v1.json; docs/cad/BOLT-G_design.md; docs/handoffs/TRIG-FIX.md; docs/handoffs/STR-HAND.md; docs/handoffs/STR-MODEL.md; docs/handoffs/DRY-PAST.md; DESIGN_LOCK sections 2 and 3",
+   "acceptance": [
+    "Z-band table (string centre vs tab band) at the latch and along the stroke with the tolerance stack; nut-release vertical kick; friction margin for mu 0.1-0.3.",
+    "Four options (flat, shallow groove, half-moon, clip-on vs the frozen nut) compared with numbers; one recommendation and a bench check; docs/handoffs/NOCK-CHK.md with plain verdict first and ## Decisions. Docs only."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
