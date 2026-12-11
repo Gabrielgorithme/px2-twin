@@ -203,7 +203,15 @@ block is no stiffer):
   - No budget was edited. The perf budgets (`test_perf.py`, not targeted) were not run here. `perf_check.js` switches
     to FE stress, which now also loads the mesh: check `fe_on_vs_off` there at merge.
 
-## Next steps (item 1: strings round the cams and knobs)
+## Next steps
+**First, rerun the targeted tests** on this branch (the build caches rebuild cold after the `px2_twin/twin` edits):
+`C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest tests/test_line_endings.py tests/test_twin_ui.py
+tests/test_twin_consistency.py tests/test_fe_limb.py tests/test_fe_trig.py px2_twin/web/3d/test_view_mesh.py
+px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_twin_ui2.py px2_twin/effort px2_twin/twin/test_effort_timeline.py`.
+`test_d_no_effort_without_a_row` should pass now that the effort `u` is the judged one. `test_fe_tex` did not finish
+in this session.
+
+### Item 1: strings round the cams and knobs
 Nothing is written yet. What the next session needs:
 - **Cam tracks in the cam frame are already served.** `GET /api/twin/mechanism_geometry` → `cam.primary` and
   `cam.cable` are point lists in the cam frame, with point_B = axle_B + R(cam_phi) p. The left cam is served and the
