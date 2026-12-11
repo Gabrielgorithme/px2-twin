@@ -2551,7 +2551,7 @@
   },
   {
    "id": "TWIN-FIX4",
-   "tier": 2,
+   "tier": 3,
    "mode": "auto",
    "needs_sw": false,
    "deps": [
