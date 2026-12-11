@@ -14,6 +14,18 @@ audit (`run2_state/IDEAS.md` 12-11, TWIN-GAB4 entries). They are batched to save
    - Then fix the drawing so the loop and the line are one continuous cable on the knob groove, at the CAD height.
    - If the sim's post is what's wrong, item 3 below covers the sim fix with its before/after table.
    - Check left and right, at brace, latch and through the shot.
+0b. **Second, Gabriel's report 12-11 21:15:** "Also the issue with the arm not tucking in fully and the sliders not
+   following the grooves in back".
+   - TWIN-COCK (`docs/handoffs/TWIN-COCK.md`) fixed this on `p2_pick`: the stow path came from the brace instead of the
+     machined curve. The front page now opens on `p2_sized` (TWIN-FIX3), and CAD-GAB3 changed the midarm and handle
+     since then.
+   - Run `tools/twin_motion_check.py --cock` on the build and mesh the front page actually shows. Find each cause by
+     number: build-dependent brace, rear slot path, an old mesh, or the cushions' slot axis.
+   - Then fix it: the lever tucks to the CAD's stowed angle, and every pin and cushion stays on its slot centreline,
+     front and rear, over the whole cocking and stow motion, on every build the selector offers.
+   - TWIN-COCK's thresholds are unchanged. The 1.0 mm crank-margin limit stays.
+   - If the only cause is a mesh the twin hasn't received yet (the CAD-SYNC backlog), say so with the numbers and do the
+     kinematic part anyway.
 1. **Sear, trigger and release block at latch samples 127–129** (p2_sized):
    - The nut holds the string there, but latch_contact does not evaluate N_ns_N / N_st_N. The fields show 0
      "unloaded", while `cycle_adapters.py` says the sear reaction exists.
@@ -50,5 +62,6 @@ audit (`run2_state/IDEAS.md` 12-11, TWIN-GAB4 entries). They are batched to save
 
 ## Acceptance
 - Item 0 fixed and shown by numbers: loop, line and knob groove coincide within 0.5 mm on both sides, every phase.
+- Item 0b: twin_motion_check --cock passes on p2_sized and every selectable build (tuck and slot-path numbers in the handoff).
 - Items 1–5 done with numbers.
 - `docs/handoffs/TWIN-FIX4.md` with the plain verdict first and `## Decisions`.
