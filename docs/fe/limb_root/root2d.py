@@ -223,11 +223,15 @@ class CadCrown:
 def root_geometry(geo="cad"):
     if geo == "cad":
         return CadCrown()
+    if geo != "r40":  # LIMB-CROWN candidate profiles (docs/fe/limb_crown/crowns.py)
+        sys.path.insert(0, str(HERE.parent / "limb_crown"))
+        import crowns
+        return crowns.OPTIONS[geo]()
     from px2_twin.sims.draw_force.root import RootGeometry
     return RootGeometry(crown_R=CROWN_R)
 
 
-def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad", ref=1):
+def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad", ref=1, cushion=None):
     """ref > 1: third mesh (rework 12-11) = dens mesh plus the crown contact zone refined ref times along s and the
     limb / crown graded toward the contact face (t**1.4: first limb layer 0.04 mm at dens 2)."""
     loads = loads or json.loads((HERE / "loads.json").read_text(encoding="utf-8"))
@@ -239,7 +243,7 @@ def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad", 
     hf = 0.10 / dens
     cf = g.crown_face_s()
     zones = [(-45.0, -38.0, hf * 1.5), (cf[0] - 0.5, g.crown_edge_s[1] + 0.3, hf)]
-    if geo == "cad":
+    if geo != "r40":
         zones[1] = (g.crown_apex_s - 0.5, g.crown_edge_s[1], hf)
     hc = hf / ref
     if ref > 1:
@@ -252,7 +256,7 @@ def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad", 
                 grade=(lambda t: t ** 1.4) if ref > 1 else None)
     # crown block: its top is the crown surface where defined (blends to 45 deg), bottom n -7.0 (post axis)
     e0, e1 = g.crown_edge_s
-    if geo == "cad":
+    if geo != "r40":
         sc_lo, sc_hi = e0, e1
     else:
         sc_lo, sc_hi = e0 + 1.0 - 1.0 * 0.7071 + 1e-4, e1 - 1.0 + 1.0 * 0.7071 - 1e-4
@@ -264,6 +268,11 @@ def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad", 
     s_rh = grid1d(-56.3 + 1e-6, -43.0 + 9.0, [(-45.0, -38.0, hf * 1.5)], 0.6 / dens)
     H = d.block("HOLDER", s_rh, lambda x: np.full_like(x, 7.0), lambda x: np.minimum(g.rear_n(x)[0], 6.0), max(6, int(6 * dens)))
     nL = len(d.nodes)
+    # LIMB-CROWN: pre-squeezed TPU cushion (Gabriel 12-11), face n +2.0 over s 8.435..15.435 as the CAD has it,
+    # 7.5 mm thick to its seat (held there), 5.0 mm wide (z). cushion = dict(E=MPa, nu=...)
+    if cushion:
+        s_cu = grid1d(CUSHION["s"][0], CUSHION["s"][1], [], 0.25 / dens)
+        CU = d.block("CUSH", s_cu, lambda x: np.full_like(x, CUSHION["n"] + 7.5), lambda x: np.full_like(x, CUSHION["n"]), 8)
     # cut nodes (limb, last column), butt centre node
     cut_col = L[-1, :]
     ys = np.array([d.nodes[i - 1][1] for i in cut_col])
@@ -279,6 +288,15 @@ def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad", 
         b.append(f"*SOLID SECTION, ELSET=LIMB, MATERIAL=LIMBM\n{B_EFF:.6g}\n")
         b.append(f"*SOLID SECTION, ELSET=CROWN, MATERIAL=AL\n{B_EFF:.6g}\n")
         b.append(f"*SOLID SECTION, ELSET=HOLDER, MATERIAL=AL\n{B_EFF:.6g}\n")
+        if cushion:
+            b.append(f"*MATERIAL, NAME=TPU\n*ELASTIC\n{cushion['E']},{cushion['nu']}\n")
+            b.append("*SOLID SECTION, ELSET=CUSH, MATERIAL=TPU\n5.0\n")
+            b.append(surface_lines("CUBOT", off["CUSH"], d.surf["CUSH"]["bot"], 1))
+            kcu = 20.0 * cushion["E"]
+            b.append(f"*SURFACE INTERACTION, NAME=SICU\n*SURFACE BEHAVIOR, PRESSURE-OVERCLOSURE=LINEAR\n{kcu:.6g}\n")
+            b.append("*CONTACT PAIR, INTERACTION=SICU, TYPE=SURFACE TO SURFACE\nLTOP,CUBOT\n")
+            fixu = sorted(set(int(v) for v in CU[:, -1] if v > 0))
+            b.append("*NSET, NSET=FIXU\n" + "".join(f"{v},\n" for v in fixu) + "*BOUNDARY\nFIXU,1,2\n")
         b.append(surface_lines("LBOT", off["LIMB"], d.surf["LIMB"]["bot"], 1))
         b.append(surface_lines("LTOP", off["LIMB"], d.surf["LIMB"]["top"], 3))
         b.append(surface_lines("CTOP", off["CROWN"], d.surf["CROWN"]["top"], 3))
@@ -301,12 +319,15 @@ def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad", 
         b.append("*STEP, INC=400\n*STATIC\n0.05,1.0,1e-6,0.1\n")
         b.append("*CLOAD\n" + "".join(f"{int(nid)},1,{fx:.9g}\n{int(nid)},2,{fy:.9g}\n" for nid, (fx, fy) in zip(cut_col, fn)))
         b.append("*NODE FILE\nU\n*EL FILE\nS\n*CONTACT FILE\nCDIS,CSTR\n*NODE PRINT, NSET=FIXC, TOTALS=ONLY\nRF\n"
-                 "*NODE PRINT, NSET=FIXH, TOTALS=ONLY\nRF\n*EL PRINT, ELSET=ESPR\nS\n*END STEP\n")
+                 "*NODE PRINT, NSET=FIXH, TOTALS=ONLY\nRF\n" + ("*NODE PRINT, NSET=FIXU, TOTALS=ONLY\nRF\n" if cushion else "")
+                 + "*EL PRINT, ELSET=ESPR\nS\n*END STEP\n")
         return "".join(b)
     meta = dict(kind="root", state=state, mu=mu, mat=mat, dens=dens, E1=E1, geo=geo, **({"ref": ref} if ref > 1 else {}),
-                crown="CAD 12-11: R 40 apex +-0.55, Fillet2 5.0/1.0 blends" if geo == "cad" else "pure R 40 (STR-08)")
+                **({"cushion": cushion} if cushion else {}),
+                crown=("CAD 12-11: R 40 apex +-0.55, Fillet2 5.0/1.0 blends" if geo == "cad" else
+                       "pure R 40 (STR-08)" if geo == "r40" else g.desc))
     key = hashlib.sha256(json.dumps([meta, st["root_cut"], len(d.nodes)], sort_keys=True).encode()).hexdigest()[:12]
-    name = f"root_{geo}_{state}_{mat}_mu{int(mu*100):02d}_d{dens}{f'r{ref}' if ref > 1 else ''}_{key}"
+    name = f"root_{geo}_{state}_{mat}_mu{int(mu*100):02d}_d{dens}{f'r{ref}' if ref > 1 else ''}{'_cu' if cushion else ''}_{key}"
     WORK.mkdir(parents=True, exist_ok=True)
     inp = WORK / f"{name}.inp"
     off = d.write(inp, body)

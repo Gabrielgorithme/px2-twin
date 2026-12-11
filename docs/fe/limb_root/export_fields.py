@@ -5,7 +5,10 @@ For LIMB-ROOT-TWIN: the limb's root lies on the root frame (s along (cos15, sin1
 n = (-sin15, cos15), mirrored like FE-LIMB's mirror_parts); the tip grid is in the clamp frame (a from the exit, s =
 182 + a along the deformed limb). Fibre strain eps_x in %, sig_n (through-thickness) and tau (interlaminar shear,
 s-n plane) in MPa, contact pressure on the faces in MPa on the 25 mm flat. Label: simulated (loads), assumed (material).
-Run: PYTHONPATH=. python docs/fe/limb_root/export_fields.py
+LIMB-CROWN (12-11): the root files are on the chosen crown ROOT_GEO (docs/fe/limb_crown/crowns.py, rocker b3_R140);
+their summary comes from docs/fe/limb_crown/results.json and their contact_strain block from LIMB-ROOT 5d's
+decomposition on that crown (docs/fe/limb_crown/post.py). The tip files do not depend on the crown (twin loads).
+Run: PYTHONPATH=. python docs/fe/limb_root/export_fields.py [root|tip ...]
 """
 from __future__ import annotations
 
@@ -22,6 +25,23 @@ import tip2d as TP  # noqa: E402
 
 OUTD = R.REPO / "data" / "fe_fields" / "limb_root"
 STATES = ["brace", "full", "rear_stop", "shot", "full_E40", "rear_stop_E40"]
+ROOT_GEO = "b3_drawn"  # LIMB-CROWN pick as drawn (was "cad": R 40 + Fillet2 blends)
+CROWN_RES = HERE.parent / "limb_crown" / "results.json"
+
+
+def crown_contact_strain(stn):
+    """LIMB-CROWN: compression face under the crown contact on the chosen crown (bending fit + orthotropic
+    half-plane term on the FE pressure, LIMB-ROOT 5d's method, which matched its converged third mesh within 0.3 %)."""
+    sys.path.insert(0, str(HERE.parent / "limb_crown"))
+    import post
+    o = post.decompose(state=stn, geo=ROOT_GEO)
+    return dict(note="compression face under the crown contact = bending + the contact's own surface stress "
+                     "(orthotropic Hertz: d eps = -(sqrt(E1/E2) - nu12) p / E1). DESIGN_LOCK 2 (12-11): 0.77 % applies at "
+                     "full draw; rear stop WARN only. Crown: LIMB-CROWN rocker " + ROOT_GEO,
+                hertz_total_min_pct=round(o["comp_total_pct"], 4), bending_part_pct=round(o["bending_pct"], 4),
+                contact_part_pct=round(o["contact_part_pct"], 4), base_grid_min_pct=round(o["fe_min_pct"], 4),
+                contact_s=[round(v, 3) for v in o["contact_s"]], limit_pct=0.77,
+                verdict=("PASS" if -o["comp_total_pct"] <= 0.77 else ("WARN" if stn.startswith("rear_stop") else "FAIL")))
 
 
 def grid_field(c, x_lo, x_hi, dx, ny=11):
@@ -70,18 +90,27 @@ def contact_strain(res, stn):
     return out
 
 
-def main():
+def main(kinds=("root", "tip")):
     OUTD.mkdir(parents=True, exist_ok=True)
     res = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
-    for kind, mk, lo, hi in (("root", R.root_case, -58.0, 44.0), ("tip", TP.tip_case, -24.0, 17.0)):
+    cres = json.loads(CROWN_RES.read_text(encoding="utf-8")) if CROWN_RES.exists() else {}
+    for kind, mk, lo, hi in (("root", lambda st: R.root_case(st, geo=ROOT_GEO), -58.0, 44.0),
+                             ("tip", TP.tip_case, -24.0, 17.0)):
+        if kind not in kinds:
+            continue
         for stn in STATES:
             c = mk(stn)
             xs, ns, eps, sn, tau = grid_field(c, lo, hi, 0.25)
-            row = next((o for o in res.get(kind, []) if o.get("state") == stn and o.get("mat", "nom") == "nom"
-                        and o.get("mu") == 0.2 and o.get("dens", 1) == 1), None)
+            if kind == "root":
+                row = cres.get(f"geo={ROOT_GEO}|state={stn}")
+            else:
+                row = next((o for o in res.get(kind, []) if o.get("state") == stn and o.get("mat", "nom") == "nom"
+                            and o.get("mu") == 0.2 and o.get("dens", 1) == 1), None)
             rnd = lambda a, k=5: [[None if not np.isfinite(v) else round(float(v), k) for v in rr] for rr in a]
-            js = dict(format="px2.fe_field2d", version=1, source="LIMB-ROOT", kind=kind, state=stn,
-                      label="simulated (twin p2_sized loads), material assumed (nominal), geometry CAD",
+            js = dict(format="px2.fe_field2d", version=1, source="LIMB-CROWN" if kind == "root" else "LIMB-ROOT",
+                      kind=kind, state=stn,
+                      label="simulated (twin p2_sized loads), material assumed (nominal), geometry CAD"
+                            + (f" (crown: LIMB-CROWN {ROOT_GEO})" if kind == "root" else ""),
                       frame=("root: s along (cos15, sin15) from the clamp point B(-286.43, 72.74), n = (-sin15, cos15) "
                              "= tension face" if kind == "root" else
                              "tip: a along the LimbClamp slot from the exit (s 182), + into the slot; n as the root"),
@@ -90,7 +119,7 @@ def main():
                       faces=row["profile"] if row and "profile" in row else None,
                       summary={k: v for k, v in (row or {}).items() if k != "profile"},
                       allowable=dict(strain_pct=0.77, name="limb life strain 0.77 % (DESIGN_LOCK 2); display 0.78 %"),
-                      contact_strain=(contact_strain(res, stn) if kind == "root" else None),
+                      contact_strain=(crown_contact_strain(stn) if kind == "root" else None),
                       masked=dict(
                           regions=[],
                           note="the cut ends (root s > 39, tip a < -19) are load-introduction zones: use FE-LIMB's beam field there"))
@@ -100,4 +129,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(tuple(sys.argv[1:]) or ("root", "tip"))
