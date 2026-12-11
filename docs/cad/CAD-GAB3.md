@@ -172,7 +172,7 @@ The design CAD-03 drew for Gabriel (DESIGN_LOCK §6: 4.0°, ≥ 2.47 mm), in the
   round-2 backup the same place is one `Boss-Extrude1` face from z −0.95 to 3.0 at y 9.236 (no step). Unintended; restore
   it (D11, Next steps).
 
-### 3.4 Handles and 3x27 dowel (session 3: designed and checked; the CAD edits were lost in a SolidWorks crash)
+### 3.4 Handles and 3x27 dowel (designed in session 3, lost in a crash, re-applied and saved in session 4)
 
 **What clashes.** It is not the crank tip. The PlateArm side edge near the lever pivot (17…47 mm from it) turns past
 the handles' lever-pocket wall. That wall is HandleStock `Sketch2` Line134 at `D2` = 45° (B line (−250.646, 12.241) →
@@ -230,6 +230,46 @@ unchanged, so the drift key `crank_pin_d` and TWIN-12's crank-pin row (simply su
 during `SaveAs3` of the dowel STL. Nothing had been saved: HandleLeft, HandleRight, `3x27 Dowel` and A. Arm are unchanged
 on disk (backup `PX2_backup_2026-12-11_CAD-GAB3_run2_round3.zip` still matches). The crash dialog was still "generating
 crash report" at 12:30; I did not kill the process (not mine).
+
+**Session 4: re-applied and saved** (backup `PX2_backup_2026-12-11_CAD-GAB3_run2_round4.zip`, made before any edit).
+- Handles: the same sketches and cuts from `part_pts.json`. Removal is identical to session 3, to the 0.001 mm³:
+  HandleLeft 230.894 + 42.228, HandleRight 227.265 + 40.573 mm³. Sketches fully defined by `sketch_define` (nothing moved).
+- **New: HandleLeft `CrankRelief140_DogBone`** (Ø1.5 circle on Front Plane, centre part (y, z) (−14.6326, −27.4917),
+  0.75 mm along the bisector from PA_o, cut over zone A's x 12.721…19.921). `flat_mill_check` found one FAIL that the
+  relief added: a sharp 90° pocket corner along the tool at PA_o (18.32, −13.88, −27.52), 3.20 mm long. That is where
+  zone A goes deeper than zone B (x 16.72…19.92). The dog-bone turns it into a WARN (R0.75, needs a mill of Ø1.5 or less;
+  the 1.8 mm band already needs one). It only removes material (1.242 mm³), so it cannot add a clash. It cuts at most
+  0.75·(1 − cos 45°) = 0.22 mm into the band's walls at that corner, so the smallest wall the relief leaves is
+  **≥ 2.76 mm** (2.98 − 0.22, conservative; ≥ 2.0). On HandleRight, `flat_mill_check` reports no FAIL at the
+  matching corner, so it has no dog-bone.
+- 3x27 Dowel: `ISO8734_Trim` as planned. Box (±1.5, ±1.5, −28…−1) mm, **190.852 mm³**. `Coincident18` re-pointed
+  (error 48 → 0, alignment 1 → 0), dowel transform unchanged (Δ 0.0), T = (86.4, −14.5, 0) mm in A. Arm.
+- Checks: `part_check` clean on HandleLeft (62601.163 mm³), HandleRight (60572.442 mm³) and the dowel. `flat_mill_check`
+  best axis x on both handles: HandleLeft has 6 FAIL, all pre-existing `HandleStock`, plus the dog-bone WARN; HandleRight
+  has 12 FAIL, all pre-existing (`Mirror1` 6, `Fillet1` 6). PX2 reopened from disk: Load and Preload have no mate errors
+  in PX2 or any of the 7 subassemblies, and What's Wrong is empty.
+- Pose check on SolidWorks STLs of the saved parts (scratch copy of the 2026-12-07 pack, `scratch/p2_gab3`): **REAL_CAD 0
+  and `unexpected` 0 in all six poses** (stowed, catch, mid_stroke, full_draw, full_draw_latched, rear_stop). The
+  dog-bone mesh was not re-run: it only removes material.
+- Saved: HandleLeft, HandleRight, `3x27 Dowel`, A. Arm (`save_verified`, 0 errors). Not saved: PX2 (only
+  configuration-switch noise). STEPs: `STEP/HandleLeft.step`, `HandleRight.step`, `3x27 Dowel.step`,
+  `PlateMidarmV2.step`, `PlateMidarmV2_M.step` (the midarm pair as saved in session 2).
+- Record: `data/cad_snapshots/2026-12-11_CAD-GAB3_handles_dowel.json`.
+
+### 3.5 Rear zone of PlateMidarmV2 (D11): tried, discarded, kept as saved in session 2
+
+- Tried: in `Sketch15`, deleted `Line122`, `Arc19` and `Arc302` (their end points are locked by the offset-entities group,
+  so a relation edit was over-defined) and redrew arc–line–arc on Sketch1 `Line29` extended. Line29 extended is exactly
+  tangent to Arc19's circle: distance 6.6499 mm = R 6.6499, at Line29's own start point. Result: rebuild clean,
+  −11.6 mm³, and the Cut-Extrude8 wall coplanar with the outline face (n·p 4.1688 vs 4.1687 mm).
+- **It did not restore the gap.** The stow gap to `SliderBody_MidPlateV2-1` stayed **0.266 mm** (before the edit 0.266;
+  round-2 pack 0.864; exact point-to-triangle distance on the meshes, `scratch/gap_s4b.py`). The closest point is
+  (−45.06, 8.64, 0) in the part frame. That is the end of `Fillet10`'s R0.6 round on the z = 0 pocket floor, not the
+  z 0…3 wall that Sketch15 drives. So session 3's diagnosis (Sketch15 alone) was incomplete: the step comes from
+  Fillet10's round, which now runs along this edge after the session-2 Sketch1 tilt.
+- Discarded: `ReloadOrReplace` from disk. PlateMidarmV2 7775.004 mm³ and PlateMidarmV2_M 7575.706 mm³, as saved in session
+  2. 0.266 mm gap at stow, no clash in any pose (D11 revised).
+
 
 ## 4. TriggerReleaseBlock in 7075-T6 (TRIG-NOBLOCK §6, DESIGN_LOCK §3)
 

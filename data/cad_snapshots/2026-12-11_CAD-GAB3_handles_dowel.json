@@ -1,0 +1,171 @@
+{
+ "task": "CAD-GAB3",
+ "session": 4,
+ "date": "2026-12-11",
+ "label": "cad_read / simulated (mesh pose check)",
+ "backup": "OneDrive/PX2/_backups/PX2_backup_2026-12-11_CAD-GAB3_run2_round4.zip",
+ "files_saved": [
+  "Components/HandleLeft.SLDPRT",
+  "Components/HandleRight.SLDPRT",
+  "Fasteners/3mm/3x27 Dowel.SLDPRT",
+  "Assemblies/A. Arm.SLDASM"
+ ],
+ "HandleLeft": {
+  "features_added": [
+   "CrankRelief140_A_Sketch",
+   "CrankRelief140_B_Sketch",
+   "CrankRelief140_A",
+   "CrankRelief140_B",
+   "CrankRelief140_DogBone_Sketch",
+   "CrankRelief140_DogBone"
+  ],
+  "cut_x_part_mm": {
+   "A": [
+    12.721,
+    19.921
+   ],
+   "B": [
+    12.721,
+    16.721
+   ],
+   "DogBone": [
+    12.721,
+    19.921
+   ]
+  },
+  "band_R_mm": [
+   2.0155,
+   3.8155
+  ],
+  "dogbone_d_mm": 1.5,
+  "dogbone_centre_part_yz_mm": [
+   -14.6326,
+   -27.4917
+  ],
+  "volume_mm3": {
+   "before": 62875.527,
+   "after_A": 62644.633,
+   "after_B": 62602.405,
+   "after": 62601.163
+  },
+  "flat_mill_best_axis": "x",
+  "flat_mill_new": "WARN R0.75 (DogBone, needs a mill of D1.5 or less); FAIL count back to the 6 pre-existing HandleStock items"
+ },
+ "HandleRight": {
+  "features_added": [
+   "CrankRelief140_A_Sketch",
+   "CrankRelief140_B_Sketch",
+   "CrankRelief140_A",
+   "CrankRelief140_B"
+  ],
+  "cut_x_part_mm": {
+   "A": [
+    20.26,
+    27.46
+   ],
+   "B": [
+    23.46,
+    27.46
+   ]
+  },
+  "volume_mm3": {
+   "before": 60840.28,
+   "after_A": 60613.015,
+   "after": 60572.442
+  },
+  "flat_mill_best_axis": "x",
+  "flat_mill_new": "none (12 FAIL pre-existing: Mirror1 6, Fillet1 6)"
+ },
+ "3x27 Dowel": {
+  "features_added": [
+   "ISO8734_Trim_Sketch",
+   "ISO8734_Trim"
+  ],
+  "body_box_part_mm": {
+   "before": [
+    -3.0,
+    -2.5,
+    -31.0,
+    3.0,
+    3.0,
+    0.0
+   ],
+   "after": [
+    -1.5,
+    -1.5,
+    -28.0,
+    1.5,
+    1.5,
+    -1.0
+   ]
+  },
+  "volume_mm3": {
+   "before": 237.719,
+   "after": 190.852
+  },
+  "form": "plain ISO 8734 D3x27 (head, clip groove and tail removed)"
+ },
+ "A. Arm": {
+  "Coincident18": {
+   "entity_1": "3x27 Dowel end face at part z -1.0 (was the removed head underside, same plane)",
+   "MateAlignment": {
+    "before": 1,
+    "after": 0
+   },
+   "error": {
+    "before": 48,
+    "after": 0
+   },
+   "dowel_T_mm": [
+    86.4,
+    -14.5,
+    0.0
+   ],
+   "dowel_moved_mm": 0.0
+  }
+ },
+ "PlateMidarmV2_rear_zone": {
+  "status": "unchanged from session 2 (D11 restore tried, discarded)",
+  "stow_gap_to_MidPlateV2_mm": {
+   "round2_pack": 0.864,
+   "now": 0.266
+  },
+  "closest_point_part_mm": [
+   -45.06,
+   8.64,
+   0.0
+  ],
+  "cause": "Fillet10 R0.6 tangent edge at the z=0 pocket floor"
+ },
+ "pose_interference": {
+  "pack": "scratch copy of 2026-12-07_p2 with SolidWorks STLs of the edited parts",
+  "poses": [
+   "stowed",
+   "catch",
+   "mid_stroke",
+   "full_draw",
+   "full_draw_latched",
+   "rear_stop"
+  ],
+  "real_cad": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "unexpected": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "asm_check": {
+  "Load": "0 mate errors, What's Wrong empty",
+  "Preload": "0 mate errors, What's Wrong empty (32 mates)"
+ }
+}

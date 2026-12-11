@@ -1,4 +1,4 @@
-# CAD-GAB3 handoff (2026-12-11, sessions 1–3)
+# CAD-GAB3 handoff (2026-12-11, sessions 1–4)
 
 **Left for Gabriel / the coordinator:**
 - **Guard accepts (`data/cad_sync/reference.json`).** The export ran, but the guard refused, so the twin's meshes are
@@ -8,20 +8,24 @@
 - **CAD-SYNC backlog from earlier tasks.** About 20 more refusals come from earlier tasks' unsynced changes (CAD-E,
   CAD-STOW, CAD-GAB2, STR-MODEL-CAD, the Tensioner touch-up). They need their own catch-up task before any export can
   update the twin. Export section below.
-- **Session 3: SolidWorks crashed before anything was saved** ("SOLIDWORKS 2025 has encountered a problem and needs to
-  close", PID 19096, about 12:12, during an STL export). The handle crank relief and the dowel were built, checked
-  (pose interference 0 everywhere) and then lost; the files on disk are unchanged. Session 4 redoes them from the exact
-  scripts and numbers below (about 15 min), then exports. If SolidWorks is still frozen on the crash dialog, someone
-  must close it and restart SolidWorks.
-- **Item 3: midarm reliefs drawn and saved (session 2); handle relief and dowel designed and verified (session 3), to be
-  re-applied and saved.** `docs/cad/CAD-GAB3.md` §3.3–3.4.
+- **Gabriel, to look at: the midarm keeps a 0.266 mm gap to the stowed MidPlateV2 at its rear zone** (0.864 mm before
+  the session-2 stow relief; no clash in any pose). Session 4 tried the planned Sketch15 fix and found it is the wrong
+  lever: the closest point is the end of the R0.6 `Fillet10` round on the pocket floor, so the edit was discarded (D11,
+  revised). If 0.27 mm at stow is too tight for the real parts, a follow-up CAD task can re-select or drop Fillet10
+  there. Its flat-mill FAIL predates this task.
+- **Item 3 done:** midarm reliefs (session 2), and the handle crank relief + plain 3x27 dowel re-applied and saved in
+  session 4 (the session-3 build was lost in a SolidWorks crash). Pose clashes are 0 in all six poses.
+  `docs/cad/CAD-GAB3.md` §3.3–3.5.
+- **New in session 4: HandleLeft has a Ø1.5 dog-bone** at the deep end of the relief band (D15). The band already needs
+  a Ø1.5 mill or smaller.
 - **The 3x27 crank dowel becomes a plain ISO 8734 Ø3×27 pin in the CAD** (DESIGN_LOCK §4), flush with both lever plates.
   The CAD model was a headed pin with a modelled E-clip and a 2.5 mm tail, which is what hit the handle (D13).
 - **Gabriel, to look at:** the nut relief takes the whole bottom of the rear lobe up to the eye's tangent (lobe edge
   ~1.4 mm higher than before, not a 0.7 mm notch; D6). If the lobe has a job I could not find in the record, say so.
 
-Change log with every number: `docs/cad/CAD-GAB3.md`. Record: `data/cad_snapshots/2026-12-11_CAD-GAB3_cam_strings_block.json`.
-Backup: `OneDrive\PX2\_backups\PX2_backup_2026-12-11_CAD-GAB3_run2.zip`.
+Change log with every number: `docs/cad/CAD-GAB3.md`. Records: `data/cad_snapshots/2026-12-11_CAD-GAB3_cam_strings_block.json`,
+`..._midarm_reliefs.json`, `..._handles_dowel.json`. Backups: `OneDrive\PX2\_backups\PX2_backup_2026-12-11_CAD-GAB3_run2.zip`
+(session 1), `_round2`, `_round3`, `_round4` (before each session's first edit).
 
 ## Done
 
@@ -42,7 +46,24 @@ Backup: `OneDrive\PX2\_backups\PX2_backup_2026-12-11_CAD-GAB3_run2.zip`.
    - No new interference. Cable to knob: 0.
 3. **Release block:** 7075-T6 (SN), hole Ø1.10 at the same centre, still a separate part, notes per TRIG-NOBLOCK §6.
    Mass 0.305 → 0.111 g.
+5. **The four reliefs** (`docs/cad/CAD-GAB3.md` §3):
+   - midarm sear-boss + nut-closing (Sketch6 post 0.75 mm from the pin) and stow (Sketch1 top edge 4.0° to the pin
+     line), PlateMidarmV2/_M, session 2;
+   - handle crank relief at 140° (`CrankRelief140_A/B` in HandleLeft/Right, −273.1 / −267.8 mm³, HandleLeft dog-bone
+     −1.24 mm³), session 4;
+   - 3x27 dowel trimmed to a plain ISO 8734 Ø3×27, flush with both plates (`Coincident18` repaired), session 4.
+   - CAD-Z pose interference (simulated, meshes): REAL_CAD 0 and `unexpected` 0 in all six poses. No new clash.
+   - Clearances at the rear stop: handles 0.3 mm. At stow: midarm to MidPlateV2 0.266 mm.
+   - Smallest loaded wall the reliefs leave: midarm rear eye ring 2.2 mm (session 2); handles ≥ 2.76 mm.
+   - `flat_mill_check`: no new FAIL on the edited plates and handles; one new WARN R0.75 (dog-bone).
 4. **DESIGN_LOCK §6:**
+   - (session 4) backup `_round4` first; `part_check` clean on HandleLeft, HandleRight and the dowel; PX2 reopened from
+     disk with no mate errors in Load and Preload (PX2 + 7 subassemblies); What's Wrong empty; nothing moved (dowel
+     Δ 0.0). `inventory_diff` was not run in session 4: no before-inventory was taken, and the backup copies share
+     the open parts' file names. Every edit is an added feature at the end of the tree (listed in
+     `..._handles_dowel.json`: handles +6 / +4, dowel +2), plus the one mate entity in A. Arm. Volumes before and after
+     are recorded. The auditor's `inventory_diff` against `_round4` should show exactly those.
+
    - backup made first;
    - edits are in the original features (sketch dimension, material, the string path sketches);
    - every sketch is fully defined;
@@ -134,7 +155,13 @@ Clearing them needs a CAD-SYNC catch-up task (see ideas).
 - **D10. Split again.** The midarm took the session (Sketch1 needed a reload after a drag in the wrong sketch axes; no
   file was saved in that state). The handles are independent parts: session 3 draws them, then exports once.
 
-- **D11. Rear-zone edge of PlateMidarmV2: restore it** (session 4, small). The 0.6 mm step is an unintended side effect
+- **D11 (revised in session 4). Rear-zone edge of PlateMidarmV2: kept as saved in session 2, 0.266 mm gap at stow.**
+  Session 4 redrew Sketch15's arc–line–arc on Line29 extended. The wall moved onto the outline plane, but the gap stayed
+  0.266 mm, because the closest point is Fillet10's R0.6 round on the z = 0 floor (−45.06, 8.64, 0). The edit was
+  discarded (reload from disk): it broke three offset references and bought nothing. Alternatives: re-select or drop
+  Fillet10 there. That changes another feature whose flat-mill FAIL predates this task, and it is outside this task's
+  four reliefs: flagged for Gabriel in the first lines. Session 3's original reasoning follows.
+- *(session 3)* **D11. Rear-zone edge of PlateMidarmV2: restore it** (session 4, small). The 0.6 mm step is an unintended side effect
   of the session-2 Sketch1 edit: Sketch15's zero-offset line re-attached to Fillet10's tangent edge instead of the plate
   outline (change log §3.3). Alternative: keep it (0.267 mm gap at stow, no clash). Why restore: it was never designed,
   it costs 0.6 mm of clearance to a moving part, and the round-2 state is the audited one.
@@ -155,50 +182,18 @@ Clearing them needs a CAD-SYNC catch-up task (see ideas).
   matches the bought part. The file is used only by `A. Arm-1/3x27 Dowel-1`. Two trim cuts keep the original features
   (no sketch surgery). Shank Ø3 and axis unchanged, so no sim input moves. Gaps to the handles: 1.7 / 1.8 mm. Axial
   retention of a flush dowel is the handles' walls (1.7 mm each side), as for the other plain dowels.
+- **D15. HandleLeft dog-bone Ø1.5 at the band's zone-A/zone-B corner (session 4).** `flat_mill_check` flagged a
+  sharp 90° pocket corner along the tool (3.2 mm long), added by the relief. Alternatives:
+  - a sketch fillet in cut A: it leaves an uncut sliver in zone B, inside the arm's sweep;
+  - rounding the band end: it removes less material near the 0.3 mm clearance.
+  - Why the dog-bone: it only removes material (1.24 mm³), so it cannot add a clash, and a Ø1.5 cutter already fits the
+    1.8 mm band. Walls stay ≥ 2.76 mm.
 - **D14. Split again (crash).** I did not restart SolidWorks or kill its process: the process is not mine, and the
   crash dialog was still generating its report. The verified design is in the repo (`docs/cad/CAD-GAB3/relief/`), so
   the redo is mechanical.
 
-## Next steps (session 4: re-apply the handle relief and dowel, restore the rear zone, then export)
+## Next steps
 
-Start: `sw_ping`; if SolidWorks is still on the crash dialog ("generating crash report"), it has to be closed and
-SolidWorks restarted (not by killing it from a script). Backup `_backups/PX2_backup_2026-12-11_CAD-GAB3_run2_round3.zip`
-still matches the disk (nothing was saved in session 3); make the round-4 backup as usual.
-
-1. **Open PX2 first** (`OpenDoc6(".../Assemblies/PX2.SLDASM", 2, 1, "", 0, 0)`), so that HandleStock is loaded. A
-   HandleLeft opened alone shows Cut-Extrude1/2 errors (71) on a forced rebuild, because its references are out of
-   context; in context it rebuilds clean. Then `OpenDoc6` each handle and **`swApp.ActivateDoc3("HandleLeft.SLDPRT",
-   False, 0, 0)` and assert `active_doc().GetTitle()`**: OpenDoc6 of an already loaded part leaves PX2 active (session 3
-   drew sketches in PX2 that way once and deleted them; PX2 was not saved).
-2. **Handles.** Points: `docs/cad/CAD-GAB3/relief/part_pts.json` (`L`, `R`: `pts` in part mm, `xA`, `xB`). For each
-   handle, on `Front Plane` (its transform rows [0,1,0],[0,0,1],[1,0,0]: sketch x = part y, sketch y = part z; NOT
-   "Right Plane", which is normal to part y here):
-   - sketch A = lines PA_o→T1, arc cc T1→T2 (CCW), T2→E, E→Ei, Ei→T2i, arc cc T1i→T2i (CCW), T1i→PA_i, PA_i→PA_o;
-     sketch B = Pb→PA_o→PA_i→Pbi→Pb. `AddToDB=True`, then merge coincident endpoints (`sgMERGEPOINTS`), then
-     `sketch_define(doc, sketches=[...])`. Names `CrankRelief140_A_Sketch` / `_B_Sketch`.
-   - cuts: `fm.FeatureCut4(True, False, True, 0, 0, (x1-x0)/1000, 0, False×4, 0, 0, False×9, 3, x0/1000, False, False)`
-     with (x0, x1) = `xA` for A and `xB` for B. Expected removal: HandleLeft 230.894 + 42.228 mm³, HandleRight
-     227.265 + 40.573 mm³.
-   - **Before any `SaveAs3` (STL or STEP), `doc.ClearSelection2(True)`**: with a feature selected, SolidWorks exports only
-     the selection (27-triangle file in session 3).
-3. **Dowel.** Open `Fasteners/3mm/3x27 Dowel.SLDPRT`, activate it, sketch on Front Plane: corner rectangles (−0.005,
-   0.002)–(0.005, −0.001) and (−0.005, −0.028)–(0.005, −0.033) m, `sketch_define`, `FeatureCut4(False, False, False, 1,
-   1, ...)` (through all, both sides). Expect box (±1.5, ±1.5, −28…−1) mm, 190.852 mm³. Then in A. Arm repair
-   `Coincident18`: entity 1 → the dowel face whose `GetBox()[2]` is −1.0 mm (from `comp.GetBodies3(0)`),
-   `MateAlignment = 0`, `ModifyDefinition`, `EditRebuild3`; expect error 0 and an unchanged dowel transform
-   (T = (86.4, −14.5, 0) mm in A. Arm).
-4. **Rear zone (D11).** In PlateMidarmV2 `Sketch15`, `Line122` (offset of Fillet10's tangent edge `Line121`) must go back
-   to the outline (y 9.236 at x −44.99, = Sketch1 `Line29` extended). Simplest: delete Line122's offset-edge relation,
-   make it collinear with Sketch1 `Line29` (or convert that outline edge), keep its end points on Arc302 / Arc19, rebuild,
-   check the volume against the round-2 backup's rear zone and the MidPlateV2 gap (expect 0.865 mm again). Rebuild
-   `PlateMidarmV2_M`.
-5. **Verify** with fresh STLs of all edited parts in `scratch/p2_gab3/meshes/` (this worktree already holds the
-   session-3 handle meshes and a generated Ø3×27 dowel mesh there; replace them with the SolidWorks exports), then the
-   pose command:
-   `python -c "import sys; sys.path.insert(0,'.'); import data.cad_exports.tools.cadz_pose_interference as m, pathlib; m.PACK=pathlib.Path('scratch/p2_gab3'); m.main()"`.
-   Session 3 result to match: REAL_CAD 0 and `unexpected` 0 in all six poses.
-6. **Then:** `part_check` + `flat_mill_check` on HandleLeft, HandleRight and PlateMidarmV2; `asm_check` Load and Preload;
-   save (handles, dowel, A. Arm, midarm pair; not PX2 unless it needs it); re-export the STEPs of the edited parts;
-   `python -m tools.cad_sync cosmetic` (~8 min). Expected guard lines: HandleLeft/Right mass −0.4 %, `3x27 Dowel` volume
-   −19.7 % (no sim reads its length: drift `crank_pin_d` reads the shank, TWIN-12 reads the plate span). Then the snapshot,
-   change log §3.4 "saved", this file.
+Nothing left in CAD for this task. The coordinator or Gabriel:
+- runs the guard accepts listed in the first lines and in the Export section;
+- clears the CAD-SYNC backlog from earlier tasks with its own task.
