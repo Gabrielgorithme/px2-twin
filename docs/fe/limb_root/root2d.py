@@ -227,7 +227,9 @@ def root_geometry(geo="cad"):
     return RootGeometry(crown_R=CROWN_R)
 
 
-def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad"):
+def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad", ref=1):
+    """ref > 1: third mesh (rework 12-11) = dens mesh plus the crown contact zone refined ref times along s and the
+    limb / crown graded toward the contact face (t**1.4: first limb layer 0.04 mm at dens 2)."""
     loads = loads or json.loads((HERE / "loads.json").read_text(encoding="utf-8"))
     st = loads["states"][state]
     E1 = E1 or st["E_MPa"]
@@ -239,21 +241,25 @@ def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad"):
     zones = [(-45.0, -38.0, hf * 1.5), (cf[0] - 0.5, g.crown_edge_s[1] + 0.3, hf)]
     if geo == "cad":
         zones[1] = (g.crown_apex_s - 0.5, g.crown_edge_s[1], hf)
+    hc = hf / ref
+    if ref > 1:
+        zones[1] = (zones[1][0], zones[1][1], hc)
     s_limb = grid1d(s_lo, s_hi, zones, 1.0 / dens)
     ny = int(16 * dens)
     d = Deck()
-    # limb, uniform through the thickness
-    L = d.block("LIMB", s_limb, lambda x: np.full_like(x, T / 2), lambda x: np.full_like(x, -T / 2), ny)
+    # limb, uniform through the thickness (ref > 1: graded toward the crown face, j = 0)
+    L = d.block("LIMB", s_limb, lambda x: np.full_like(x, T / 2), lambda x: np.full_like(x, -T / 2), ny,
+                grade=(lambda t: t ** 1.4) if ref > 1 else None)
     # crown block: its top is the crown surface where defined (blends to 45 deg), bottom n -7.0 (post axis)
     e0, e1 = g.crown_edge_s
     if geo == "cad":
         sc_lo, sc_hi = e0, e1
     else:
         sc_lo, sc_hi = e0 + 1.0 - 1.0 * 0.7071 + 1e-4, e1 - 1.0 + 1.0 * 0.7071 - 1e-4
-    s_cr = grid1d(sc_lo, sc_hi, [(g.crown_apex_s - 0.5, e1, hf * 1.2)], 0.5)
+    s_cr = grid1d(sc_lo, sc_hi, [(g.crown_apex_s - 0.5, e1, hc * 1.2)], 0.5)
     crown_top = lambda x: g.crown_n(x)[0]
     C = d.block("CROWN", s_cr, crown_top, lambda x: np.full_like(x, -7.0), max(6, int(8 * dens)),
-                grade=lambda t: t)  # nodes j=top at index -1
+                grade=(lambda t: 1 - (1 - t) ** 1.4) if ref > 1 else (lambda t: t))  # nodes j=top at index -1
     # rear holder block: bottom = holder surface, top n +7
     s_rh = grid1d(-56.3 + 1e-6, -43.0 + 9.0, [(-45.0, -38.0, hf * 1.5)], 0.6 / dens)
     H = d.block("HOLDER", s_rh, lambda x: np.full_like(x, 7.0), lambda x: np.minimum(g.rear_n(x)[0], 6.0), max(6, int(6 * dens)))
@@ -297,10 +303,10 @@ def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad"):
         b.append("*NODE FILE\nU\n*EL FILE\nS\n*CONTACT FILE\nCDIS,CSTR\n*NODE PRINT, NSET=FIXC, TOTALS=ONLY\nRF\n"
                  "*NODE PRINT, NSET=FIXH, TOTALS=ONLY\nRF\n*EL PRINT, ELSET=ESPR\nS\n*END STEP\n")
         return "".join(b)
-    meta = dict(kind="root", state=state, mu=mu, mat=mat, dens=dens, E1=E1, geo=geo,
+    meta = dict(kind="root", state=state, mu=mu, mat=mat, dens=dens, E1=E1, geo=geo, **({"ref": ref} if ref > 1 else {}),
                 crown="CAD 12-11: R 40 apex +-0.55, Fillet2 5.0/1.0 blends" if geo == "cad" else "pure R 40 (STR-08)")
     key = hashlib.sha256(json.dumps([meta, st["root_cut"], len(d.nodes)], sort_keys=True).encode()).hexdigest()[:12]
-    name = f"root_{geo}_{state}_{mat}_mu{int(mu*100):02d}_d{dens}_{key}"
+    name = f"root_{geo}_{state}_{mat}_mu{int(mu*100):02d}_d{dens}{f'r{ref}' if ref > 1 else ''}_{key}"
     WORK.mkdir(parents=True, exist_ok=True)
     inp = WORK / f"{name}.inp"
     off = d.write(inp, body)
