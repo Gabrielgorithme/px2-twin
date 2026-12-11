@@ -56,3 +56,8 @@ dry-fire field: its per-sample scale equals live Ts / ref and varies along the d
   the least wrong per-frame picture and is labelled so (warn badge), not passed off as exact.
 - **Dry-fire only.** The normal-shot riser shot field (mode none, u 0.06) has the same held value; it is outside this
   task (look lock) and listed as an idea.
+- **Browser self-test failure before audit (attempt 1) was a timing flag, not this change.** The only gating false
+  flag was `dmesh.sample_ratio_ok` (FE-on / FE-off sample-step time <= 1.15, measured in one run on a shared PC); the
+  check steps a normal shot, where none of this task's code runs (`pickSummary`'s new branch needs a dry-fire payload,
+  the server change needs `shot.mode == "dry_fire"`). Re-run unchanged on 12-11 22:18: ratio 1.106 (703 / 778 ms per
+  step), `test_fe_tex_browser_selftest` passes. Code and check left as they are; no threshold touched.
