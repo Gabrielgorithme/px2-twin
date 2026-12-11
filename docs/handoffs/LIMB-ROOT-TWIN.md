@@ -76,7 +76,7 @@ distance from the patch vertices (every 37th, root and tip) to the limb's own po
   cushion side on all four).
 - Peak positions (Limb#2, full): root tension max at s 17.40 (B frame −270.11, 79.39), compression min at s 16.50
   on the crown side; tip at a −2.66 / +1.48. They are LIMB-ROOT's positions.
-- Mesh view: 15,548 line segments per limb (root 187 element columns and 16 layers, tip 76 columns, 44 beam rings),
+- Mesh view: 15,548 line segments per limb (root 186 element columns and 16 layers, tip 97 columns, 50 beam rings),
   visible with the toggle, hidden when it is off.
 
 ### Frame time (`V.frameTime(20, true)`, the cursor stepping one sample per frame; PC shared with other agents, so only the ratio in one run means anything)
