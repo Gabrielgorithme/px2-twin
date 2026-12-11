@@ -156,7 +156,7 @@ def run_deck(inp: Path):
     from tools.fe import ccx
     from tools.fe.case import settings
     s = settings()
-    out = ccx._run_local(s["ccx_local"], inp.parent, inp.stem, 4, 900.0)
+    out = ccx._run_local(s["ccx_local"], inp.parent, inp.stem, 2, 1800.0)
     log = (inp.parent / f"{inp.stem}.log").read_text(errors="replace") if (inp.parent / f"{inp.stem}.log").exists() else ""
     if not out.startswith("CCX_DONE 0") or "*ERROR" in log or not (inp.parent / f"{inp.stem}.frd").exists():
         bad = next((ln for ln in log.splitlines() if "*ERROR" in ln), out)
@@ -172,33 +172,85 @@ def strain_x(S, m, E1):
 # ------------------------------------------------------------------------------------------- root model
 CROWN_R = 40.0
 CUSHION = dict(n=2.0, s=(8.4345, 15.4345))
+# CylLimbRetainerStock as saved by Gabriel (read 2026-12-11, SolidWorks, read-only): Sketch4 crown R 40.0 (D1), but
+# Fillet2 (asymmetric, 5.0 / 1.0) blends it into the 20 deg side faces from 0.55 mm either side of the apex. The
+# profile seen by the limb, sampled on the face at mid-width (z 20): (s from the apex, radial distance from the post
+# axis), mm. Symmetric to 1e-3. Apex 4.85 above the post axis (n -7.00) = n -2.150, unchanged.
+CAD_CROWN = [(0.0, 4.85), (0.17, 4.8496), (0.339, 4.8486), (0.509, 4.8468), (0.645, 4.8445), (0.773, 4.8411),
+             (0.902, 4.8364), (1.03, 4.8304), (1.158, 4.8231), (1.286, 4.8146), (1.414, 4.8048), (1.541, 4.7939),
+             (1.667, 4.7817), (1.793, 4.7683), (1.917, 4.7538), (2.041, 4.7381), (2.163, 4.7214), (2.283, 4.7035),
+             (2.403, 4.6846), (2.52, 4.6648), (2.636, 4.644), (2.75, 4.6222), (2.861, 4.5996), (2.971, 4.5762),
+             (3.078, 4.5521), (3.183, 4.5273), (3.285, 4.5018), (3.384, 4.4758), (3.481, 4.4493), (3.575, 4.4223),
+             (3.666, 4.3951)]
 
 
-def root_geometry():
+class CadCrown:
+    """Root geometry with the CAD crown profile (else RootGeometry's rear holder, cushion, apex)."""
+
+    def __init__(self):
+        from px2_twin.sims.draw_force.root import RootGeometry
+        self.base = RootGeometry(crown_R=CROWN_R)
+        self.crown_apex_s = self.base.crown_apex_s
+        a = np.array(CAD_CROWN)
+        ds = np.concatenate([-a[:0:-1, 0], a[:, 0]])
+        x = np.concatenate([a[:0:-1, 1], a[:, 1]])
+        from scipy.interpolate import CubicSpline
+        self._sp = CubicSpline(ds, x)
+        self.half = float(a[-1, 0])
+        self.crown_edge_s = (self.crown_apex_s - self.half, self.crown_apex_s + self.half)
+
+    def crown_n(self, s):
+        s = np.asarray(s, float)
+        ds = np.clip(s - self.crown_apex_s, -self.half, self.half)
+        n = -7.0 + self._sp(ds)
+        return n, self._sp(ds, 1)
+
+    def crown_face_s(self):
+        return self.crown_edge_s
+
+    def front_tangent_deg(self):
+        return math.degrees(math.atan(-float(self._sp(self.half, 1))))
+
+    def local_radius(self, s):
+        ds = float(s) - self.crown_apex_s
+        d1, d2 = float(self._sp(ds, 1)), float(self._sp(ds, 2))
+        return (1 + d1 * d1) ** 1.5 / abs(d2) if d2 else float("inf")
+
+    def rear_n(self, s):
+        return self.base.rear_n(s)
+
+
+def root_geometry(geo="cad"):
+    if geo == "cad":
+        return CadCrown()
     from px2_twin.sims.draw_force.root import RootGeometry
     return RootGeometry(crown_R=CROWN_R)
 
 
-def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None):
+def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None, geo="cad"):
     loads = loads or json.loads((HERE / "loads.json").read_text(encoding="utf-8"))
     st = loads["states"][state]
     E1 = E1 or st["E_MPa"]
     m = MATERIALS[mat]
-    g = root_geometry()
+    g = root_geometry(geo)
     s_lo, s_hi = -58.0, loads["s_cut_root"]
     hf = 0.10 / dens
     cf = g.crown_face_s()
     zones = [(-45.0, -38.0, hf * 1.5), (cf[0] - 0.5, g.crown_edge_s[1] + 0.3, hf)]
+    if geo == "cad":
+        zones[1] = (g.crown_apex_s - 0.5, g.crown_edge_s[1], hf)
     s_limb = grid1d(s_lo, s_hi, zones, 1.0 / dens)
     ny = int(16 * dens)
     d = Deck()
-    # limb, through-thickness graded toward both faces (contact stresses sit within ~1 mm of the face)
-    grade = lambda t: 0.5 - 0.5 * np.cos(np.pi * t) * 0.6 / 0.6 if False else t
+    # limb, uniform through the thickness
     L = d.block("LIMB", s_limb, lambda x: np.full_like(x, T / 2), lambda x: np.full_like(x, -T / 2), ny)
     # crown block: its top is the crown surface where defined (blends to 45 deg), bottom n -7.0 (post axis)
     e0, e1 = g.crown_edge_s
-    sc_lo, sc_hi = e0 + 1.0 - 1.0 * 0.7071 + 1e-4, e1 - 1.0 + 1.0 * 0.7071 - 1e-4
-    s_cr = grid1d(sc_lo, sc_hi, [(cf[0], g.crown_edge_s[1], hf * 1.2)], 0.5)
+    if geo == "cad":
+        sc_lo, sc_hi = e0, e1
+    else:
+        sc_lo, sc_hi = e0 + 1.0 - 1.0 * 0.7071 + 1e-4, e1 - 1.0 + 1.0 * 0.7071 - 1e-4
+    s_cr = grid1d(sc_lo, sc_hi, [(g.crown_apex_s - 0.5, e1, hf * 1.2)], 0.5)
     crown_top = lambda x: g.crown_n(x)[0]
     C = d.block("CROWN", s_cr, crown_top, lambda x: np.full_like(x, -7.0), max(6, int(8 * dens)),
                 grade=lambda t: t)  # nodes j=top at index -1
@@ -245,9 +297,10 @@ def root_case(state, mu=0.2, mat="nom", dens=1, E1=None, loads=None):
         b.append("*NODE FILE\nU\n*EL FILE\nS\n*CONTACT FILE\nCDIS,CSTR\n*NODE PRINT, NSET=FIXC, TOTALS=ONLY\nRF\n"
                  "*NODE PRINT, NSET=FIXH, TOTALS=ONLY\nRF\n*EL PRINT, ELSET=ESPR\nS\n*END STEP\n")
         return "".join(b)
-    meta = dict(kind="root", state=state, mu=mu, mat=mat, dens=dens, E1=E1, crown_R=CROWN_R)
+    meta = dict(kind="root", state=state, mu=mu, mat=mat, dens=dens, E1=E1, geo=geo,
+                crown="CAD 12-11: R 40 apex +-0.55, Fillet2 5.0/1.0 blends" if geo == "cad" else "pure R 40 (STR-08)")
     key = hashlib.sha256(json.dumps([meta, st["root_cut"], len(d.nodes)], sort_keys=True).encode()).hexdigest()[:12]
-    name = f"root_{state}_{mat}_mu{int(mu*100):02d}_d{dens}_{key}"
+    name = f"root_{geo}_{state}_{mat}_mu{int(mu*100):02d}_d{dens}_{key}"
     WORK.mkdir(parents=True, exist_ok=True)
     inp = WORK / f"{name}.inp"
     off = d.write(inp, body)
@@ -298,7 +351,9 @@ def post_root(c):
         rot = -math.degrees(math.atan2(xb[j + 2, 1] - xb[j - 2, 1], xb[j + 2, 0] - xb[j - 2, 0]))
     else:
         rot = float("nan")
-    front_tangent = math.degrees(math.asin((crown_hi - g.crown_apex_s) / CROWN_R))
+    front_tangent = g.front_tangent_deg() if hasattr(g, "front_tangent_deg") else         math.degrees(math.asin((crown_hi - g.crown_apex_s) / CROWN_R))
+    p_s = float(sb[int(np.argmax(cp_b))])
+    r_loc = g.local_radius(p_s) if hasattr(g, "local_radius") else CROWN_R
     zone = (sb > -45) & (sb < 40)
     ib = int(np.argmin(np.where(zone, eps_b, 1e9)))
     it = int(np.argmax(np.where(zone, eps_t, -1e9)))
@@ -321,7 +376,7 @@ def post_root(c):
         sig_n_min_MPa=float(Sl[k_syc, 1]), sig_n_min_at=[float(xl[k_syc, 0]), float(xl[k_syc, 1])],
         cushion_gap_min_mm=float(gap.min()), cushion_gap_max_mm=float(gap.max()),
         limb_tangent_at_contact_deg=rot, crown_front_tangent_deg=front_tangent,
-        crown_margin_deg=front_tangent - rot,
+        crown_margin_deg=front_tangent - rot, crown_local_radius_at_peak_mm=float(r_loc),
         n_nodes=len(d.nodes),
         profile=dict(s_top=[round(float(v), 3) for v in st_], eps_top=[round(float(v), 5) for v in eps_t],
                      s_bot=[round(float(v), 3) for v in sb], eps_bot=[round(float(v), 5) for v in eps_b],
@@ -337,12 +392,12 @@ def post_root(c):
     return out
 
 
-def solve_root(state, **kw):
+def solve_root(state, **kw):  # noqa: D103
     c = root_case(state, **kw)
     o = post_root(c)
     print(f"{o['state']:10s} {o['mat']:5s} mu {o['mu']:.2f} d{o['dens']}: peak {o['peak_abs_pct']:.4f} % "
           f"(top {o['top_max_pct']:.4f} @ {o['top_max_s']:.2f}, bot {o['bot_min_pct']:.4f} @ {o['bot_min_s']:.2f}) "
-          f"contact {o['crown_contact_s']} on {o['on']} margin {o['crown_margin_mm']} p {o['p_crown_max_flat_MPa']:.1f} MPa "
+          f"contact {o['crown_contact_s']} on {o['on']} R_loc {o['crown_local_radius_at_peak_mm']:.1f} margin {o['crown_margin_mm']} p {o['p_crown_max_flat_MPa']:.1f} MPa "
           f"holder {o['p_holder_max_MPa']:.1f}; tau {o['tau_max_MPa']:.1f}; sn {o['sig_n_min_MPa']:.1f}/{o['sig_n_max_MPa']:.1f}; "
           f"gap {o['cushion_gap_min_mm']:.3f}..{o['cushion_gap_max_mm']:.3f}; tangent {o['limb_tangent_at_contact_deg']:.2f} (margin {o['crown_margin_deg']:.2f} deg); "
           f"beam s30 {o['beam_check_s30']['diff_pct']:+.2f} %; n {o['n_nodes']}", flush=True)
