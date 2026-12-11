@@ -2473,7 +2473,8 @@
    "needs_sw": true,
    "deps": [
     "BOLT-VANES",
-    "LIMB-CROWN"
+    "LIMB-CROWN",
+    "BOLT-NOCK"
    ],
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_twin_partmap.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "CAD into the twin again: classify and re-validate the ~20 cad_sync guard refusals (CAD-E, CAD-STOW, CAD-GAB2, Tensioner, CAD-GAB3, BOLT-VANES), complete the registry, hand the accept list to the coordinator, then update the mesh set",
@@ -2514,6 +2515,54 @@
    "acceptance": [
     "Z-band table (string centre vs tab band) at the latch and along the stroke with the tolerance stack; nut-release vertical kick; friction margin for mu 0.1-0.3.",
     "Four options (flat, shallow groove, half-moon, clip-on vs the frozen nut) compared with numbers; one recommendation and a bench check; docs/handoffs/NOCK-CHK.md with plain verdict first and ## Decisions. Docs only."
+   ]
+  },
+  {
+   "id": "BOLT-NOCK",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "LIMB-CROWN",
+    "TWIN-GAB4"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/bolt/test_sim.py",
+   "title": "Bolt (coordinator 12-11, NOCK-CHK option b): R1.5 x 0.35 cross groove in the nock tab in CAD (all configs) and twin; twin saddle flat cut as in CAD (fletch ~0.75 g), rod lengths re-netted in twin and CAD; bolt display pose on the tang rear face; BOLT-G floor line +0.053",
+   "spec": "run2/specs/BOLT-NOCK.md; docs/handoffs/NOCK-CHK.md; docs/handoffs/BOLT-VANES.md; docs/cad/BOLT-VANES.md; docs/cad/BOLT-G_design.md",
+   "acceptance": [
+    "Groove in Bolt_B250 B154/B250/B400 with masses and latch gaps read in SolidWorks, STEP, snapshot classified; twin draws groove and CAD saddle, fletch within 0.02 g of CAD, complete masses 154/250/400 gr +-0.5 %, display pose within 0.05 mm of CAD, BOLT-G line corrected.",
+    "Speeds before/after table; NutV2 untouched; docs/handoffs/BOLT-NOCK.md with plain verdict first and ## Decisions."
+   ]
+  },
+  {
+   "id": "SHOT-FLEX",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Study (coordinator 12-11): launch efficiency on p2_sized: BAL-11's four losses run on p2_sized (3 bolts x 3 EA), limb flex off the static path (hand-over loss), eta/KE band vs the 11 J floor, recommendation for the twin (docs only)",
+   "spec": "run2/specs/SHOT-FLEX.md; docs/ballistics/efficiency_gap_2026-12-10.md; docs/ballistics/losses.md; docs/ballistics/shot_dynamics.md; docs/ballistics/efficiency_evidence.md; DESIGN_LOCK section 2",
+   "acceptance": [
+    "Loss table on p2_sized (4 losses x 3 bolts x 3 EA); flex model converged and reducing to BAL-03 when rigid; eta/KE band vs 11 J with the 154 gr margin.",
+    "Recommendation (twin floor check, flex model follow-up list, what the chronograph test settles); docs/handoffs/SHOT-FLEX.md with plain verdict first and ## Decisions. Docs only, no twin change."
+   ]
+  },
+  {
+   "id": "TWIN-FIX4",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-DRYFIRE",
+    "LIMB-ROOT-TWIN"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Twin follow-ups from TWIN-GAB4's audit: sear/trigger/block load at latch samples 127-129, cheaper /api/fe_fields/scale, cable post re-read from CAD (11 mm off, deltas reported), string end eyes round the cam posts",
+   "spec": "run2/specs/TWIN-FIX4.md; docs/handoffs/TWIN-GAB4.md; run2/DESIGN_LOCK.md section 1",
+   "acceptance": [
+    "Items 1-4 of the spec done with numbers; cable post before/after table for every moved check, needs_human if any check crosses its limit; no gate, threshold or test changed.",
+    "docs/handoffs/TWIN-FIX4.md with plain verdict first and ## Decisions."
    ]
   },
   {
