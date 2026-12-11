@@ -462,3 +462,6 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
     conditions. The `fe_mesh` overlay's `update` does nothing, and nothing is fetched. A ratio that clean main misses
     cannot be made green from this branch without editing a check, which is forbidden. Re-baselining the ratio belongs
     to the owner of `docs/handoffs/perf_baseline.json` (listed as an idea).
+- `test_fe_tex.py -k browser` on the branch (02:56-03:05, measured): **passed, exit 0**. `pass` true,
+  `sample_step_ratio` **1.134** (limit 1.15) (`scratch/fetex_c12.log`). This session's targeted total: **23 of 24**
+  (line endings 4, fe_tex 15, perf 4 of 5). The one failure is the perf ratio that clean main also fails.
