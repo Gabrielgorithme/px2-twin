@@ -18,19 +18,18 @@ validated. No CAD change (SolidWorks was read only; the three part documents ope
 - **Tension face (the face that failed in your bench test): fine.** 0.69 % at full draw, 0.72 % at the rear stop
   (0.77 % rule, margin 1.12 at full draw). That is lower than the twin's rigid-clamp 0.75 / 0.78 %, because the peak
   sits over the crown, not at the clamp point.
-- **Limit exceeded, locally: the compression face right under the crown contact.** The fibre strain there is
-  −0.84 % at full draw and −0.88 % at the rear stop (−0.83 to −0.90 % over friction 0.1–0.3 and the material range).
-  That is above the 0.77 % figure, on a compressed spot 0.5 mm long that a beam cannot see (the twin shows −0.73 %
-  there). A plain R 40 gives −0.80 % on the same spot. Glass fibre does not break in compression at this strain
-  (`assumed` 1.5–2 %). The 0.77 % rule came from tension-side life, so whether it applies to this spot is your call.
-  It is reported, not escalated; nothing is resized (Run 3 rule).
+- **Compression face under the crown: 0.72 % at full draw, 0.75 % at the rear stop, converged, under 0.77 %
+  (margin 1.08 / 1.03).** These are read 0.3 mm outside the contact, the same on two meshes within 0.2 %. Right at
+  the edge of the 0.5 mm contact the surface value is higher and keeps rising as the mesh is refined (−0.84 → −0.91 %
+  at full draw). That is the usual contact-edge singularity, not a real strain. It is masked in the twin fields and
+  is not judged against 0.77 %. For comparison, the twin's beam shows −0.73 % at that section.
 - **Closest material limit: surface shear under the crown contact, 21–24 MPa** (up to 27 MPa as an upper bound once
   spread on the 25 mm flat). The interlaminar strength is unknown: 25 MPa if the resin is polyester, 35 vinylester,
   55 epoxy (`assumed`). With polyester it is at the limit; with the others there is margin 1.3–2.3. That points to
   surface wear or skin damage on the crown side over many shots, not a fracture. A one-afternoon short-beam test on
   your Instron would settle it (section 3).
-- **Tip in the LimbClamp: comfortable.** The R 1.5 exit edge presses about 56 MPa on the limb at the rear stop (STR-08's
-  hand estimate was 146 MPa), the end face 3.7 MPa, and the limb strain at the exit is 0.13–0.19 %.
+- **Tip in the LimbClamp: comfortable.** The R 1.5 exit edge presses about 56 MPa on the limb at the rear stop, 69 MPa at E 40 (STR-08's
+  hand estimate was 146 / 159 MPa), the end face 3.7 MPa, and the limb strain at the exit is 0.13–0.19 %.
 - **Cushion: it is not an open contact as drawn.** At every state the limb's tension face sits 0.85–1.13 mm into the
   cushion's face (cushion flat at n +2.0, limb face at n +2.9 to +3.1 once it rests on the crown). As drawn, the
   cushion is squeezed all the time, including during the draw, so it is flagged. If it really carries load, STR-08
@@ -89,7 +88,64 @@ What varies across the width, and why 2D is enough:
   Rigid-clamp twin strain at the clamp: 0.1966 / 0.7522 / 0.7815 / 0.1727 % (brace / full / rear stop / shot).
 - Cushion: not in the stiffness (Gabriel 12-11: a contact that stays open); its gap is read from the solved limb.
 
-@@TABLES@@
+## 2b. Results
+
+Root, CAD crown, nominal material, mu 0.2, base mesh
+| State | Tension face max, % (s) | Compression face min, % (s) | Contact s | Peak p on the 25 mm flat, MPa (s, local crown R) | Limb tangent / crown end slope, deg | Rear holder p, MPa | tau max, MPa | sig_n min / max, MPa | Cushion gap min..max, mm | Beam check s 30 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| brace | 0.1811 (16.4) | -0.2245 (15.8) | 15.40..15.90 | 22.1 (15.70, R 34.3) | 0.55 / 16.9 | 15.5 | 6.3 | -20.6 / 1.3 | -0.884..-0.849 | -0.5 % |
+| full | 0.6880 (17.4) | -0.8427 (16.5) | 16.20..16.70 | 72.0 (16.40, R 12.8) | 3.04 / 16.9 | 30.7 | 21.4 | -65.0 / 2.1 | -1.111..-0.875 | -2.1 % |
+| rear_stop | 0.7150 (17.4) | -0.8766 (16.6) | 16.20..16.70 | 71.4 (16.50, R 14.8) | 3.16 / 16.9 | 30.7 | 20.7 | -64.8 / 2.2 | -1.123..-0.877 | -2.2 % |
+| shot | 0.1591 (16.3) | -0.1969 (15.7) | 15.40..15.80 | 19.0 (15.60, R 44.6) | 0.43 / 16.9 | 14.4 | 5.3 | -17.3 / 1.3 | -0.875..-0.849 | -0.5 % |
+| full_E40 | 0.6890 (17.3) | -0.8462 (16.6) | 16.20..16.70 | 77.4 (16.40, R 12.8) | 3.08 / 16.9 | 32.9 | 23.1 | -69.6 / 2.2 | -1.111..-0.875 | -2.1 % |
+| rear_stop_E40 | 0.7161 (17.4) | -0.8803 (16.6) | 16.30..16.70 | 77.4 (16.50, R 14.8) | 3.20 / 16.9 | 33.1 | 21.2 | -69.8 / 2.0 | -1.124..-0.877 | -2.2 % |
+
+Root sensitivity (CAD crown): mu, material ends, mesh density
+| Case | Tension max, % | Compression min, % | p max flat, MPa | tau max, MPa | sig_n min, MPa | contact s | change of p vs base |
+|---|---|---|---|---|---|---|---|
+| full, base | 0.6880 | -0.8427 | 72.0 | 21.4 | -65.0 | 16.20..16.70 | +0.0 % |
+| full, mu 0.1 | 0.6887 | -0.8315 | 71.4 | 19.1 | -64.7 | 16.30..16.70 | -0.9 % |
+| full, mu 0.3 | 0.6873 | -0.8633 | 72.5 | 23.2 | -65.1 | 16.20..16.70 | +0.7 % |
+| full, soft (E2 6.5, G12 2.8) | 0.6903 | -0.8544 | 63.2 | 18.1 | -56.6 | 16.10..16.70 | -12.2 % |
+| full, stiff (E2 12, G12 4.8) | 0.6868 | -0.8317 | 80.2 | 21.3 | -73.0 | 16.20..16.70 | +11.3 % |
+| full, mesh x2 | 0.6882 | -0.9071 | 71.9 | 20.0 | -65.0 | 16.20..16.65 | -0.1 % |
+| rear_stop, base | 0.7150 | -0.8766 | 71.4 | 20.7 | -64.8 | 16.20..16.70 | +0.0 % |
+| rear_stop, mu 0.1 | 0.7158 | -0.8593 | 72.0 | 17.1 | -65.3 | 16.20..16.70 | +0.9 % |
+| rear_stop, mu 0.3 | 0.7143 | -0.8980 | 71.9 | 24.0 | -64.5 | 16.20..16.70 | +0.8 % |
+| rear_stop, soft (E2 6.5, G12 2.8) | 0.7174 | -0.8887 | 63.7 | 17.7 | -57.3 | 16.20..16.80 | -10.7 % |
+| rear_stop, stiff (E2 12, G12 4.8) | 0.7138 | -0.8661 | 79.1 | 23.8 | -72.0 | 16.20..16.70 | +10.9 % |
+| rear_stop, mesh x2 | 0.7153 | -0.9397 | 73.2 | 20.5 | -66.1 | 16.20..16.65 | +2.6 % |
+
+Cross-check: pure R 40 (STR-08's geometry) in this model vs STR-08 tables P2/P5 (str03 build, E2 12 GPa half-space)
+| State | Tension max, % | Compression min, % | Contact s | Tangent, deg | p max flat, MPa | tau max | mesh x2 p |
+|---|---|---|---|---|---|---|---|
+| brace | 0.1811 | -0.2238 | 15.39..15.79 | 0.51 | 21.4 | 5.7 | – |
+| full | 0.6861 | -0.7989 | 17.09..17.69 | 3.03 | 39.7 | 11.0 | – |
+| rear_stop | 0.7131 | -0.8286 | 17.09..17.89 | 3.18 | 40.2 | 11.2 | – |
+| shot | 0.1591 | -0.1977 | 15.49..15.89 | 0.44 | 19.9 | 5.3 | – |
+
+Tip in the LimbClamp (nominal, mu 0.2)
+| Case | Exit zone tension max, % (a) | Exit zone compression min, % (a) | Twin strain at the exit (beam), % | Exit edge p on the flat, MPa (a) | Far-end p, MPa (a) | End face p, MPa | tau max, MPa (a, n) | sig_n min / max, MPa | Beam check a -15 |
+|---|---|---|---|---|---|---|---|---|---|
+| brace | 0.0317 (-2.66) | -0.0459 (1.48) | 0.0297 | 10.9 (1.48) | 0.7 (5.94) | 0.7 | 3.8 (1.48, -2.50) | -8.4 / 0.4 | -1.7 % |
+| full | 0.1253 (-2.66) | -0.1767 (1.48) | 0.1173 | 53.6 (1.48) | 2.7 (5.94) | 3.5 | 11.9 (1.48, -2.50) | -32.3 / 0.5 | -2.3 % |
+| rear_stop | 0.1314 (-2.66) | -0.1851 (1.48) | 0.1230 | 55.8 (1.48) | 2.9 (5.94) | 3.7 | 12.2 (1.44, -2.50) | -34.2 / 0.4 | -2.3 % |
+| shot | 0.0278 (-2.66) | -0.0403 (1.48) | 0.0260 | 10.2 (1.48) | 0.6 (5.94) | 0.6 | 3.4 (1.48, -2.50) | -7.4 / 0.3 | -1.7 % |
+| full_E40 | 0.1253 (-2.66) | -0.1756 (1.48) | 0.1173 | 56.2 (1.48) | 2.8 (5.94) | 4.5 | 12.4 (1.44, -2.50) | -34.4 / 0.3 | -2.3 % |
+| rear_stop_E40 | 0.1454 (-2.66) | -0.2111 (1.48) | 0.1230 | 69.0 (1.48) | 3.3 (5.94) | 4.8 | 16.0 (1.44, -2.50) | -45.5 / 0.4 | 1.1 % |
+| rear_stop mu 0.1 | 0.1315 (-2.66) | -0.1794 (1.56) | 0.1230 | 58.3 (1.48) | 2.9 (5.94) | 3.8 | 11.6 (1.44, -2.50) | -36.0 / 0.6 | -2.3 % |
+| rear_stop mu 0.3 | 0.1313 (-2.66) | -0.1931 (1.48) | 0.1230 | 53.5 (1.48) | 2.8 (5.94) | 3.7 | 13.4 (1.48, -2.50) | -32.5 / 0.2 | -2.3 % |
+| rear_stop soft | 0.1316 (-2.66) | -0.1844 (1.48) | 0.1230 | 45.6 (1.48) | 2.3 (5.94) | 5.0 | 10.5 (1.44, -2.50) | -29.0 / 0.5 | -2.3 % |
+| rear_stop stiff | 0.1313 (-2.66) | -0.1835 (1.48) | 0.1230 | 65.5 (1.48) | 3.3 (5.94) | 2.9 | 14.2 (1.48, -2.50) | -39.0 / 1.0 | -2.3 % |
+| rear_stop mesh x2 | 0.1328 (-3.00) | -0.2167 (1.48) | 0.1230 | 53.7 (1.48) | 2.8 (5.86) | 3.7 | 14.9 (1.46, -2.50) | -43.5 / 0.4 | -2.3 % |
+
+Notes on the tables. Strains and pressures are `simulated` on `assumed` material. "Compression face min" is the
+surface node at the contact edge: not converged, see the verdict and decision 7. The converged value 0.3 mm outside
+the contact is −0.716 % (full) and −0.747 % (rear stop) on both meshes. Contact-local p, τ and σn are per 27.95 mm
+width; p is also given on the 25 mm flat (upper bound). The peak |τ| sits on the contact surface (friction traction
+plus local contact shear); at mid-thickness the shear is about 5 MPa (holder side 10 MPa). Tip "exit edge p" is on
+rigid-backed walls. The tip strain peak away from the clamp is the free limb's beam strain (FE-LIMB's field).
+
 
 ## 3. Limb material, inferred from the 12-09 tests
 
@@ -154,7 +210,44 @@ strain, +47 % crown pressure, contact still on the crown.
 
 ## 5. Cross-checks
 
-@@XCHECK@@
+**(a) Against the twin's beam (FE-LIMB method, rigid clamp, same p2_sized loads), away from the contact.** The
+tension face at s 30 differs by −2.1 % (full, rear stop: −2.2 %) and −0.5 % at brace and shot. At the crown section
+(s 17.4) the FE tension face reads 0.688 / 0.715 % against the beam's 0.704 / 0.733 % (−2.3 / −2.5 %). The
+converged compression face at s 16.5 reads −0.716 % against −0.719 % (full). All are within 5 %. Against FE-LIMB's
+committed field (p2_pick, 300 kN string): the latched clamp strain 0.764 % becomes 0.752 % on p2_sized (−1.6 %, the
+softer string), and the root peak moves from the clamp point (s 0) to the crown section (s 17). There the moment is
+6 % lower, which is why the root reads 0.69 % and not 0.75 %.
+
+**(b) Against STR-08's R 40 tables (P2, P5; str03 build, 300 kN string, half-space contact with E2 12 GPa), using
+this model with a plain R 40.**
+
+| State | Quantity | STR-08 | This model, plain R 40 | Difference | Why (over 5 %) |
+|---|---|---|---|---|---|
+| brace | contact s | 15.54..15.90 | 15.39..15.79 | −0.15 mm | – |
+| brace | limb tangent | 0.54° | 0.51° | −6 % | 0.03°, within the 0.1 mm mesh |
+| brace | p max | 24.7 MPa | 21.4 MPa | −13 % | E2 9 vs 12 GPa (Hertz p ∝ √E*: −10 %) and the smaller p2_sized brace load |
+| brace | tension face max | 0.1970 % | 0.1811 % | −8 % | loads: the twin's p2_sized beam gives 0.180 % at that section; STR-08's build had a larger brace moment |
+| full | contact s | 17.13..17.82 | 17.09..17.69 | −0.1 mm | – |
+| full | limb tangent | 3.05° | 3.03° | −0.7 % | – |
+| full | p max | 42.7 MPa | 39.7 MPa | −7 % | E2 (−10 %); the flat ×1.118 scaling adds +5 % back |
+| full | tension face max | 0.7210 % | 0.6861 % | −4.8 % | – |
+| rear stop | contact s | 17.29..17.99 | 17.09..17.89 | −0.2 mm | – |
+| rear stop | limb tangent | 3.29° | 3.18° | −3.3 % | – |
+| rear stop | p max | 43.5 MPa | 40.2 MPa | −7.6 % | as full |
+| rear stop | tension face max | 0.7688 % | 0.7131 % | −7.2 % | loads: p2_sized's rigid-clamp rear-stop strain is 0.7815 % against STR-03's 0.819 % (−4.6 %); the rest (−2.5 %) is the local spreading at the crown seen in (a) |
+
+STR-08's beam-plus-half-space method and this 2D elasticity model agree on where the limb sits and how far it turns,
+within 0.2 mm and 0.1°. The pressures differ by the assumed E2, as expected.
+
+**(c) Mesh convergence (two densities, base 0.10 mm × 16 through the thickness against 0.05 mm × 32).**
+CAD crown, full / rear stop: pressure 72.0 → 71.9 / 71.4 → 73.2 MPa (−0.1 / +2.6 %); tension face 0.6880 → 0.6882 /
+0.7150 → 0.7153 %; |τ| 21.4 → 20.0 / 20.7 → 20.5 MPa; σn −65.0 → −65.0 / −64.8 → −66.1 MPa; contact span unchanged
+within one element. Converged, except the compression-face node at the contact edge (decision 7). Tip, rear stop:
+exit-edge pressure 55.8 → 53.7 MPa (−3.8 %), end face 3.7 → 3.7 MPa; the edge-node compression strain −0.185 →
+−0.217 % is the same kind of edge singularity, far below any limit. The plain-R 40 fine-mesh run was still solving
+when the session ended and was stopped. Its base-mesh rows rest on the CAD-crown convergence (same mesh rule).
+**Sensitivity:** μ moves the pressure by under 1 % and |τ| by ±13 % (17–24 MPa). The material range moves the pressure
+by −12 / +11 % and |τ| by −16 / +11 %. E 40 adds 7.5 % to the pressure (√E). Each was run at both ends.
 
 ## 6. Twin-ready fields
 
@@ -189,9 +282,10 @@ manifest.d entry would need a twin mesh mapping this task does not build). Regen
    effect is bounded by STR-08 P3, and the conflict is flagged first (section 4).
 6. **Tip modelled line-to-line in the slot** (0.05 mm clearance per side ignored: at most 0.34° of extra rotation).
    Walls rigid-backed (held on their outer faces), which gives an upper bound on the edge pressure.
-7. **Compression-face local strain above 0.77 % reported as an exceedance, not reinterpreted.** The limit is
-   Gabriel's (DESIGN_LOCK §0). Run 3 does not resize, so it is not escalated as `needs_human`. It is the first line of
-   the verdict that needs his reading.
+7. **The compression-face strain is judged 0.3 mm outside the contact, where it is mesh-converged (−0.716 / −0.747 %
+   at full draw / rear stop, d1 vs d2 within 0.2 %).** The surface node at the contact edge rises with refinement
+   (−0.84 → −0.91 %, a stick/slip edge singularity), so it is masked rather than read. Alternative: judge the peak
+   node, which would report a mesh artefact as a limit breach.
 8. **Fields saved as px2.fe_field2d files, not registered in a manifest.** Mapping onto the twin's GLB is
    LIMB-ROOT-TWIN's job. A manifest entry without a mapping would break export-all.
 9. **SolidWorks read-only once CAD-GAB3 was done** (spec §1 allows it). The first read script waited about 4 min on

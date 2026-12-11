@@ -63,9 +63,13 @@ def main():
                       faces=row["profile"] if row and "profile" in row else None,
                       summary={k: v for k, v in (row or {}).items() if k != "profile"},
                       allowable=dict(strain_pct=0.77, name="limb life strain 0.77 % (DESIGN_LOCK 2); display 0.78 %"),
-                      masked=dict(note="none: the 2D field is converged at the contact edges (two-density check in "
-                                       "docs/handoffs/LIMB-ROOT.md); the cut ends (root s > 39, tip a < -19) are load "
-                                       "introduction zones, use FE-LIMB's beam field there"))
+                      masked=dict(
+                          regions=([dict(quantity="eps_x_pct", x=[row["crown_contact_s"][0] - 0.3, row["crown_contact_s"][1] + 0.3],
+                                         n=[-2.5, -2.0], note="compression-face surface at the crown contact edge: not "
+                                         "converged (stick/slip edge singularity, -0.84 -> -0.91 % at full draw with the mesh "
+                                         "doubled); read the face 0.3 mm outside the contact")]
+                                   if kind == "root" and row and row.get("crown_contact_s") else []),
+                          note="the cut ends (root s > 39, tip a < -19) are load-introduction zones: use FE-LIMB's beam field there"))
             p = OUTD / f"{kind}_{stn}.json"
             p.write_text(json.dumps(js, separators=(",", ":")), encoding="utf-8", newline="\n")
             print(p.name, p.stat().st_size)
