@@ -8,14 +8,15 @@
 // take the value at their n), as the 2D model defines it.
 // Pose: every overlay vertex has a station on the CAD limb centreline and an offset from it, and goes through the
 // limb's own rule (Animator.poseLimbPoints), re-posed whenever the limb is (poseSerial), so it moves with the limb.
-// Colour: |eps| / 0.78 % (TWIN-GAB4's display allowable on the limbs), the FE scale and bands (uToLinearRGB).
+// Colour: |eps| / 0.78 % (TWIN-GAB4's display allowable on the limbs) as the overlay's feU, drawn by the FE view's own
+// baked-mode material for the look (FEStressView.overlayMaterial: the same shader program as the parts, so turning the
+// fields on compiles nothing new; same scale, bands, edge smoothing and legend-true colours as the rest of the FE view).
 // Which state: the one beside the FE-LIMB case the FE view picks for the limb at this sample (case_map); a limb case
 // with no LIMB-ROOT state (dry fire) keeps the mask.
 // Mesh view (same toggle and line colours as fe_mesh.js): the 2D element edges at the root and tip (column lines across
 // the flats and round the R 2.5 ends, layer lines along the ends), and the beam's element stations along the free
 // length as section rings.
 import * as THREE from "three";
-import { uToLinearRGB, feBands } from "./fe_stress.js";
 
 const HW = 12.5; // half-width of the 25 mm flat
 const RR = 2.5; // edge round radius (= half the thickness)
@@ -38,6 +39,59 @@ function ring(lift = LIFT) {
   return out;
 }
 
+// Columns of the patch: the union grid thinned where every state's field is linear along the limb to within
+// THIN_TOL_PCT at every n level (a fraction of a colour band), with spans of at most THIN_MAX_MM (the chord of the
+// posed limb then sags under 0.01 mm, inside the 0.012 mm lift), keeping each state's own max and min column, so the
+// drawn peaks stay the tables'. LIMB-ROOT-TWIN: the full 0.25 mm grid (442 columns per limb) took the FE-on sample
+// step to 1.162x FE-off in SwiftShader against the 1.15 limit (fe_check dmesh.sample_ratio_ok).
+const THIN_TOL_PCT = 0.001;
+const THIN_MAX_MM = 2.0;
+
+export function thinColumns(X, D, kind) {
+  const nX = X.length;
+  if (nX < 3) return X;
+  const V = []; // [state][level] -> Float64Array over X
+  const keep = new Set([0, nX - 1]);
+  for (const st of Object.values(D.states)) {
+    const x = st[kind].x, E = st[kind].eps_pct;
+    let best = -Infinity, worst = Infinity, iB = 0, iW = 0;
+    const rows = E.map((row) => {
+      const out = new Float64Array(nX);
+      let k = 0;
+      for (let i = 0; i < nX; i++) {
+        while (k < x.length - 2 && x[k + 1] < X[i]) k++;
+        const t = Math.max(0, Math.min(1, (X[i] - x[k]) / (x[k + 1] - x[k])));
+        const v = row[k] + (row[k + 1] - row[k]) * t;
+        out[i] = v;
+        if (v > best) { best = v; iB = i; }
+        if (v < worst) { worst = v; iW = i; }
+      }
+      return out;
+    });
+    keep.add(iB);
+    keep.add(iW);
+    V.push(rows);
+  }
+  const ok = (i, j) => {
+    if (X[j] - X[i] > THIN_MAX_MM + 1e-9) return false;
+    for (let q = i + 1; q < j; q++) {
+      if (keep.has(q)) return false;
+      const t = (X[q] - X[i]) / (X[j] - X[i]);
+      for (const rows of V) for (const r of rows) if (Math.abs(r[i] + (r[j] - r[i]) * t - r[q]) > THIN_TOL_PCT) return false;
+    }
+    return true;
+  };
+  const out = [X[0]];
+  let i = 0;
+  while (i < nX - 1) {
+    let j = i + 1;
+    while (j + 1 < nX && !keep.has(j) && ok(i, j + 1)) j++;
+    out.push(X[j]);
+    i = j;
+  }
+  return out;
+}
+
 const noRaycast = () => {};
 
 export class LimbRootView {
@@ -54,8 +108,8 @@ export class LimbRootView {
     this.meshGroup.name = "limb-root-mesh";
     scene.add(this.group, this.meshGroup);
     this.group.visible = this.meshGroup.visible = false;
-    this.mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-    this.mat.toneMapped = false;
+    this.mat = null; // FEStressView.overlayMaterial(look), set by applyLook
+    this.smooth = false; // the material's shading is smooth: the posed patches need vertex normals
     this.lastPoseMs = 0;
     this.poses = 0;
     this._state = {};
@@ -105,7 +159,7 @@ export class LimbRootView {
     // the states' columns differ only by the tables' extrema inserted at their own s: the patch takes their union
     const all = new Set();
     for (const stn of Object.keys(D.states)) for (const x of D.states[stn][kind].x) all.add(x);
-    const X = [...all].sort((a, b) => a - b);
+    const X = thinColumns([...all].sort((a, b) => a - b), D, kind);
     const R = ring();
     const base = kind === "root" ? lb.s0 : lb.sT;
     const list = [];
@@ -113,7 +167,8 @@ export class LimbRootView {
     const pts = this._points(anim, lb, sign, list);
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(pts.P0), 3));
-    g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(list.length * 3), 3));
+    g.setAttribute("feU", new THREE.BufferAttribute(new Float32Array(list.length), 1)); // |eps| / display allowable
+    g.setAttribute("feFlag", new THREE.BufferAttribute(new Float32Array(list.length), 1)); // 0: plain (not held, not masked)
     const m = R.length;
     const ix = [];
     for (let i = 0; i + 1 < X.length; i++) {
@@ -124,7 +179,8 @@ export class LimbRootView {
       }
     }
     g.setIndex(ix);
-    const mesh = new THREE.Mesh(g, this.mat);
+    const mesh = new THREE.Mesh(g, this.mat || undefined);
+    mesh.visible = false;
     mesh.name = `limbroot:${kind}:${lb.node}`;
     mesh.matrixAutoUpdate = false;
     mesh.raycast = noRaycast; // picking stays on the limb
@@ -197,12 +253,12 @@ export class LimbRootView {
   }
 
   // ---------------------------------------------------------------- painting
-  _paint(p, stn, bands) {
-    const key = `${stn}|${bands}`;
+  _paint(p, stn) {
+    const key = stn; // bands, edge and legend-true are the material's uniforms: a repaint only on a state change
     if (p.painted === key) return;
     const F = this.data.states[stn][p.kind];
     const x = F.x, E = F.eps_pct, nLev = this.data.n;
-    const col = p.mesh.geometry.attributes.color.array;
+    const fu = p.mesh.geometry.attributes.feU.array;
     const m = p.ringN.length;
     const disp = this.data.display_allowable_pct;
     let vMax = -Infinity, vMin = Infinity, iMax = 0, iMin = 0;
@@ -223,24 +279,25 @@ export class LimbRootView {
         const v = i * m + j;
         if (eps > vMax) { vMax = eps; iMax = v; }
         if (eps < vMin) { vMin = eps; iMin = v; }
-        uToLinearRGB(Math.abs(eps) / disp, col, 3 * v, bands);
+        fu[v] = Math.abs(eps) / disp;
       }
     }
-    p.mesh.geometry.attributes.color.needsUpdate = true;
+    p.mesh.geometry.attributes.feU.needsUpdate = true;
     p.painted = key;
     p.drawn = { state: stn, max_pct: vMax, min_pct: vMin, iMax, iMin };
   }
 
   _pose(anim, r) {
     const lb = r.lb;
-    if (r.serial === lb.poseSerial) return false;
+    if (r.serial === lb.poseSerial && (!this.smooth || r.normals)) return false;
     for (const p of Object.values(r.patches)) {
       const a = p.mesh.geometry.attributes.position;
       anim.poseLimbPoints(lb, p.P0, p.st, p.off, a.array);
       a.needsUpdate = true;
-      p.mesh.geometry.computeVertexNormals();
-      p.mesh.geometry.computeBoundingSphere();
+      // flat shading (the FE view's choice when its parts draw flat) takes its normals from the screen: none to compute
+      if (this.smooth) p.mesh.geometry.computeVertexNormals();
     }
+    r.normals = this.smooth;
     const la = r.lines.line.geometry.attributes.position;
     anim.poseLimbPoints(lb, r.lines.P0, r.lines.st, r.lines.off, la.array);
     la.needsUpdate = true;
@@ -248,8 +305,17 @@ export class LimbRootView {
     return true;
   }
 
+  // The FE view's overlay material for this look on the patches (also called when the look changes, before any render).
+  applyLook(look, feStress) {
+    const m = feStress?.overlayMaterial ? feStress.overlayMaterial(look) : null;
+    if (!m) return;
+    this.mat = m;
+    this.smooth = !m.flatShading;
+    for (const r of this.rigs.values()) for (const p of Object.values(r.patches)) if (p.mesh.material !== m) p.mesh.material = m;
+  }
+
   // Before every render. feOn: the FE stress colours are shown; mesh: the FE mesh overlay's material, or null (off).
-  sync({ anim, feOn, mesh, feStress, payload, sampleIdx }) {
+  sync({ anim, feOn, mesh, feStress, payload, sampleIdx, look }) {
     const want = (feOn || !!mesh) && anim && Object.keys(anim.limbs || {}).length > 0;
     if (!want) {
       this.group.visible = this.meshGroup.visible = false;
@@ -262,17 +328,17 @@ export class LimbRootView {
     }
     const t0 = performance.now();
     this._attach(anim);
-    const bands = feBands();
+    if (feOn) this.applyLook(look, feStress);
     let posed = false;
     this._state = {};
     for (const r of this.rigs.values()) {
       const sum = feStress?.pickSummary?.(r.node, payload, sampleIdx) || null;
       const stn = sum ? this.data.case_map[sum.load_case] || null : null;
       const vis = r.lb.part.mesh.visible && !r.lb.part.hiddenFor;
-      const show = feOn && !!stn && vis;
+      const show = feOn && !!stn && vis && !!this.mat;
       for (const p of Object.values(r.patches)) {
         p.mesh.visible = show;
-        if (show) this._paint(p, stn, bands);
+        if (show) this._paint(p, stn);
       }
       r.lines.line.visible = !!mesh && vis;
       if (mesh && r.lines.line.material !== mesh) r.lines.line.material = mesh;

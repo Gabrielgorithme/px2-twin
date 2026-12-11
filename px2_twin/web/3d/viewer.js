@@ -715,8 +715,10 @@ function applyAppearance() {
     perf.time("appearance.looks", () => looks.apply(S.look, S.parts, S.selected));
     if (S.effortOn && S.payload?.effort && i !== null) perf.time("appearance.effort", () => S.effort.paint(S.parts, S.look, S.selected, i));
     else S.effort.state = {};
-    if (S.feStressOn && S.feStress?.hasFields()) perf.time("appearance.feStress", () => S.feStress.paint(S.parts, S.look, S.selected, i ?? 0, S.payload));
-    else if (S.feStress) S.feStress.state = {};
+    if (S.feStressOn && S.feStress?.hasFields()) {
+      perf.time("appearance.feStress", () => S.feStress.paint(S.parts, S.look, S.selected, i ?? 0, S.payload));
+      if (S.limbRoot?.rigs.size) S.limbRoot.applyLook(S.look, S.feStress); // LIMB-ROOT-TWIN: the overlay follows the look
+    } else if (S.feStress) S.feStress.state = {};
     perf.time("appearance.markEffortTree", () => markEffortTree(null));
   } else {
     let changed = null;
@@ -947,7 +949,7 @@ function syncLimbRoot() {
   const i = S.cur?.frame ? S.cur.frameIndex : 0;
   const feOn = !!(S.feStressOn && S.feStress?.hasFields());
   const mesh = S.feMesh?.on ? S.feMesh.mat[S.feMesh.drawnAs] : null;
-  S.limbRoot.sync({ anim: S.anim, feOn, mesh, feStress: S.feStress, payload: S.payload, sampleIdx: i });
+  S.limbRoot.sync({ anim: S.anim, feOn, mesh, feStress: S.feStress, payload: S.payload, sampleIdx: i, look: S.look });
 }
 
 function onFeMeshOverlay(on) {

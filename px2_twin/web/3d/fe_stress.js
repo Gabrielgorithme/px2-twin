@@ -903,6 +903,50 @@ export class FEStressView {
   }
 
   // Paint every CAD part that has a field for the shown case; parts without one keep their existing colour.
+  // One FE material (look, mode, flat): the parts' and LIMB-ROOT-TWIN's overlay share this code, so the same key
+  // gives the same shader program (no extra program when the limb root / tip fields are on).
+  _newMat(look, mode, flat) {
+    const base = look === "engineering"
+      ? new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide, flatShading: !!flat })
+      : new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide, flatShading: !!flat });
+    base.userData = { look, feStress: true, flatShading: !!flat };
+    base.toneMapped = !this.legendTrue;
+    if (this.legendTrue) setFeDefine(base, "FE_TRUE", true);
+    if (this.edgeAA && !feCheckPage()) setFeDefine(base, "FE_EDGE", true);
+    return patchFe(base, mode);
+  }
+
+  // LIMB-ROOT-TWIN: a baked-mode (1) FE material for the limb root / tip overlay in this look, with the shading
+  // (flat or smooth) of a mode-1 material the parts already use in it, so its program is one the scene has; its
+  // uniforms follow the parts' (bands, edge, legend-true, held fade) and uFeScale stays 1 (the overlay's feU is the
+  // LIMB-ROOT state's |strain| / display allowable).
+  overlayMaterial(look) {
+    let flat = 0;
+    let have = false;
+    for (const k of this.mats.keys()) {
+      const f = k.split("|");
+      if (f[1] === look && f[2] === "1") { flat = +f[3]; have = true; if (flat === 0) break; }
+    }
+    const key = `overlay|${look}|1|${flat}`; // the GPU-3 setters above keep its defines with the parts'
+    let m = this.mats.get(key);
+    if (!m) {
+      m = this._newMat(look, 1, flat);
+      m.userData.overlay = true;
+      m.polygonOffset = true; // drawn just over the limb face (polygonOffset is a render state, not a program key)
+      m.polygonOffsetFactor = -2;
+      m.polygonOffsetUnits = -4;
+      this.mats.set(key, m);
+    }
+    const U = m.userData.fe;
+    U.uFeBands.value = feBands();
+    U.uFeScale.value = 1.0;
+    U.uFeHeldDim.value = this.fadeHeld ? FE_HELD_DIM : 0;
+    U.uFeEdgeAA.value = this.edgeAA && !feCheckPage() ? 1 : 0;
+    U.uFeTrue.value = this.legendTrue ? 1 : 0;
+    m.userData.sharesProgram = have;
+    return m;
+  }
+
   paint(parts, look, selected, sampleIdx, payload) {
     const t0 = performance.now();
     this._state = {};
@@ -986,14 +1030,7 @@ export class FEStressView {
       const key = `${p.node}|${look}|${mode}|${flat}`;
       let m = this.mats.get(key);
       if (!m) {
-        const base = look === "engineering"
-          ? new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide, flatShading: !!flat })
-          : new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide, flatShading: !!flat });
-        base.userData = { look, feStress: true, flatShading: !!flat };
-        base.toneMapped = !this.legendTrue;
-        if (this.legendTrue) setFeDefine(base, "FE_TRUE", true);
-        if (this.edgeAA && !feCheckPage()) setFeDefine(base, "FE_EDGE", true);
-        m = patchFe(base, mode);
+        m = this._newMat(look, mode, flat);
         this.mats.set(key, m);
       }
       const b = this.bound.get(p.node);
