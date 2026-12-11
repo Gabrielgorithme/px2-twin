@@ -54,11 +54,32 @@ The knob eye is rigid: the same loop at every frame, turning with the cable's di
 **Drawn vs model length (tolerance 0.5 mm, stated before the check).**
 - The served track (≤ 360-ish points) against the full track: the arc to the tangent station differs by at most
   0.008 mm (string) and 0.002 mm (cable) over all 326 samples of p2_sized.
-- The browser check `px2_twin/web/3d/test_string_wrap.py` (p2_pick, all samples): see `## Tests` for the drawn tube
-  length against the full-track `s_wrap` recomputed in Python, and the eye against CAD-STR's 55.596 mm.
+- The browser check `px2_twin/web/3d/test_string_wrap.py` (p2_pick, all 326 samples, both sides, `audit_out/string_wrap_browser.json`):
+  - the drawn cam-wrap tube length against the full-track `s_wrap` recomputed in Python: **at most 0.020 mm** off. The
+    shortfall is the 96-point resampling;
+  - the drawn knob eye against CAD-STR's 55.596 mm: **at most 0.003 mm** off;
+  - the wrap starts at most 0.73 mm from the contract shape's tangent point (ring-down frames, below).
+
+  | p2_pick, both sides equal | Brace (0) | Full draw latched (206) | Rear stop (127) |
+  |---|---|---|---|
+  | String on cam: drawn / model, angle | 93.858 / 93.872 mm, 188.6° | 88.985 / 88.994 mm, 154.2° | 88.883 / 88.893 mm, 152.0° |
+  | Cable on cam: drawn / model, angle | 18.244 / 18.245 mm, 94.7° | 35.243 / 35.245 mm, 183.5° | 35.403 / 35.405 mm, 184.3° |
+  | Cable eye on knob: drawn / CAD-STR, angle | 55.593 / 55.596 mm, 244.6° | the same | the same |
 - The tangent point of the contract shape lies on the track (0.000-0.001 mm) at every sample except a few ring-down
   frames (after_shot, e.g. sample 235: 1.06 mm string, 0.91 mm cable). There the shot model's tangent point is not
   exactly on the track. The wrap then starts at the nearest track point, and the joint has a gap of that size.
+
+**Frame time** (`V.frameTime(20, true)`, the cursor stepping one sample per frame, headless SwiftShader on a PC shared
+with a merge suite and two other agents, so only the ratio means anything):
+- wraps off: 2594 ms median;
+- wraps on: 2881 ms median (×1.11; 6 more tubes of 96 × 16 vertices rebuilt each frame).
+- No budget was edited. The perf budgets (`test_perf.py`) are not in the targeted list and were not run here.
+
+**Found on the way: the twin's cable post is 11 mm from the CAD knob.** The mesh's CableKnob centres are at
+(−190.50, ±38.50) (the same as CAD-STR knob "b"). draw_force's `secondary_post_B` is (−188.187, 27.677), from the
+12-01 snapshot (`cad_import.py`). So the contract cable leg starts 11.07 / 11.16 mm (left / right) from the knob the
+eye is drawn round, and the twin shows that gap honestly. Moving the post would change draw_force's cable geometry and
+every number downstream of it, which is outside this task. Listed in ideas.
 
 ### Item 4: the latch parts through the shot (p2_sized, 250 gr, twin answer n 241 with ring-down, `simulated` loads)
 The load and peak come from the twin's own channels (`sample_loads` of each sample). They are run through
