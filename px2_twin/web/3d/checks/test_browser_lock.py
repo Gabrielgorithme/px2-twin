@@ -1,0 +1,129 @@
+"""BROWSER-LOCK: the machine-wide browser lock, without a browser (subprocesses hold it on a private lock file)."""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import browser_lock as bl  # noqa: E402
+
+HELPER = str(HERE / "browser_lock.py")
+PROBE = ("import sys; sys.path.insert(0, sys.argv[1]); import browser_lock as bl; "
+         "fh = open(bl.lock_path(), 'a+b'); print('FREE' if bl._try_lock(fh) else 'BUSY')")
+
+
+def _env(lock: Path | str) -> dict:
+    return {**os.environ, bl.ENV: str(lock)}
+
+
+def _start(lock: Path, hold: str) -> subprocess.Popen:
+    return subprocess.Popen([sys.executable, HELPER, hold], env=_env(lock), stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE, text=True)
+
+
+def _read_until(p: subprocess.Popen, word: str) -> list[str]:
+    lines = []
+    while True:
+        ln = p.stdout.readline()
+        if not ln:
+            p.kill()
+            raise AssertionError(f"{word} never printed: {lines}")
+        lines.append(ln.rstrip())
+        if ln.strip() == word:
+            return lines
+
+
+def _holder(lock: Path, hold: str) -> subprocess.Popen:
+    """A subprocess that takes the lock and holds it (``hold`` s, or until its stdin closes). Returns once it holds."""
+    p = _start(lock, hold)
+    _read_until(p, "HELD")
+    return p
+
+
+def _probe(lock: Path) -> str:
+    return subprocess.run([sys.executable, "-c", PROBE, str(HERE)], env=_env(lock), capture_output=True, text=True,
+                          timeout=60).stdout.strip()
+
+
+def test_second_process_waits_for_the_first(tmp_path):
+    lock = tmp_path / "px2_browser.lock"
+    a = _holder(lock, "stdin")
+    b = _start(lock, "0")
+    try:
+        _read_until(b, "TRYING")  # B is about to ask for the lock
+        time.sleep(2.0)
+        assert b.poll() is None  # B, holding for 0 s, would have exited had it got the lock
+        a.stdin.close()  # A releases
+        b_lines = _read_until(b, "HELD")
+        b_rest, _ = b.communicate(timeout=30)
+        a.wait(30)
+    finally:
+        for p in (a, b):
+            if p.poll() is None:
+                p.kill()
+    assert a.returncode == 0 and b.returncode == 0
+    waited = [ln for ln in b_lines if ln.startswith("browser lock: waited")]
+    assert waited and float(waited[0].split()[3]) >= 1.0, b_lines  # B waited at least the 2 s A still held it
+    log = [ln.split(" ", 3)[2:] for ln in (tmp_path / "px2_browser.lock.log").read_text(encoding="utf-8").splitlines()]
+    order = [(pid, msg.split()[2]) for pid, msg in log]
+    p1, p2 = order[0][0], order[2][0]  # (the venv's python.exe is a launcher: its child's pid is not a.pid)
+    assert p1 != p2 and order == [(p1, "waited"), (p1, "released"), (p2, "waited"), (p2, "released")], order
+
+
+def test_killed_holder_frees_the_lock(tmp_path, monkeypatch):
+    lock = tmp_path / "px2_browser.lock"
+    a = _holder(lock, "120")
+    assert _probe(lock) == "BUSY"
+    a.kill()
+    a.wait(30)
+    monkeypatch.setenv(bl.ENV, str(lock))
+    t0 = time.time()
+    with bl.browser_lock("after kill") as lk:
+        assert lk.held
+    assert time.time() - t0 < 10.0
+
+
+def test_reentrant_in_one_process(tmp_path, monkeypatch, capsys):
+    lock = tmp_path / "px2_browser.lock"
+    monkeypatch.setenv(bl.ENV, str(lock))
+    with bl.browser_lock("outer") as outer:
+        with bl.browser_lock("inner") as inner:  # would deadlock if not re-entrant
+            assert outer.held and inner.held and bl._depth == 2
+        assert bl._depth == 1
+        assert _probe(lock) == "BUSY"  # the outer hold still blocks other processes
+    assert bl._depth == 0 and bl._fh is None
+    assert _probe(lock) == "FREE"
+    out = capsys.readouterr().out
+    assert "re-entered (depth 2) (inner" in out
+    lk = bl.browser_lock("twice")
+    lk.acquire()
+    lk.release()
+    lk.release()  # idempotent: a second close() does not unbalance the count
+    assert bl._depth == 0
+
+
+def test_off_disables_it(tmp_path, monkeypatch, capsys):
+    lock = tmp_path / "px2_browser.lock"
+    a = _holder(lock, "30")
+    try:
+        monkeypatch.setenv(bl.ENV, "off")
+        t0 = time.time()
+        with bl.browser_lock("solo") as lk:
+            assert not lk.held
+        assert time.time() - t0 < 1.0  # did not wait for the holder
+        assert "browser lock: off (solo" in capsys.readouterr().out
+    finally:
+        a.kill()
+        a.wait(30)
+
+
+def test_default_path_is_shared_temp(monkeypatch):
+    monkeypatch.delenv(bl.ENV, raising=False)
+    import tempfile
+    assert bl.lock_path() == Path(tempfile.gettempdir()) / "px2_browser.lock"

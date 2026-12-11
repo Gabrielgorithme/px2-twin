@@ -54,6 +54,9 @@
  "string_seat": {
   "value": "px2_twin.core.string_seat",
   "shot_nut": "seat",
+  "sliders_edge_y_B": 5.9,
+  "sliders_edge_r_mm": 1.5,
+  "sliders_edge_source": "TWIN-FIX3 (Gabriel 12-10): the carriage seat on the CAR-W tooth as drawn (docs/cad/CAR-W_design.md section 3, docs/established/CAR-W.md, TWIN-SNAP Decision 5 read on mesh px2_2026-12-07_final): PlateSliderV3 / _M tooth |y| 3.90-5.90, the string turns round the vertical R1.5 on its outer-rear edge, centre |y| 4.40 (tangent to the outer face |y| 5.90). With the served offset 1.336 the cocking kink is (4.40, 2.836) instead of the pre-CAR-W plate edge (10.0, 1.336). from CAD; served offset assumed (STR-SIZE). p2_pick keeps the |y| 10 seat as the comparison row.",
   "source": "STR-SEAT seats (docs/handoffs/STR-SEAT.md) with the served cord; STR-MODEL: shot_nut 'seat', so the shot's nut-held energy is on the nut seat too (served cord round the R0.5 roll-out), not BAL-04's Ø3 kink 3.5236. STR-SEAT (docs/handoffs/STR-SEAT.md): the string on the carriage sliders (PlateSliderV3 outer faces |y| 10.0, sharp edge) while cocking, from brace to the rear stop and back to the hand-over; on the frozen nut (side faces |y| 3.3125, R0.5 roll-out) once latched; STR-SIZE's served cord (centreline offset 1.336) at both. draw_force's points and latched probe go on the nut seat, hook_points and overtravel_points on the sliders seat. shot_nut 'nut_kink_y': the shot keeps BAL-04's nut kink 3.5236, as p2_pick_strbal does, so that p2_pick still differs from strbal only in the cam's mass (TWIN-1C). On the nut seat the nut-held energy is summary['build']['seat']['nut']['latched']['dU_J'] (14.94 J against 15.07 J, -0.84 %, bolt speed -0.3 %). nut_kink_y above feeds the shot (BAL-04's basis) and, with hook_kink_y, the STR-03 reproduction in summary['build'] (STR-03's own holders).",
   "provenance": "assumed"
  },

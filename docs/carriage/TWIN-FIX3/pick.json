@@ -1,0 +1,297 @@
+{
+ "task": "TWIN-FIX3",
+ "labels": {
+  "forces, strains": "simulated (twin sims on assumed inputs)",
+  "E40 scaling 40/35, friction, preload band": "assumed",
+  "joint section, seat geometry": "from CAD (CAR-W)"
+ },
+ "joint_check_reproduces_CAR_W_1094_N": 1094.5,
+ "joint_linear_coefficients": {
+  "a_per_Fx": 2.9726,
+  "b_per_Fy": 3.4093
+ },
+ "builds": {
+  "p2_pick": {
+   "build": "p2_pick",
+   "seat_in_definition": {
+    "sliders_edge_y_B": null,
+    "sliders_edge_r_mm": null
+   },
+   "overtravel_kink_y_B": 10.0,
+   "hook_kink": {
+    "kink_y_B": 2.8125,
+    "overtravel_kink_y_B": 10.0,
+    "string_length_kink_y_B": 3.5236,
+    "hook_kink_y_B": 10.0,
+    "kink_r_mm": 1.836,
+    "overtravel_kink_r_mm": 1.336
+   },
+   "E35": {
+    "rear_stop_F_N": 387.4341646903626,
+    "rear_stop_hand_N": 53.74687943799243,
+    "rear_stop_C_N": 563.6812084611201,
+    "rear_stop_N1_N": 418.507806749898,
+    "rear_stop_N2_N": -167.25244647873927,
+    "worst_hand_hook_N": 92.24204820140105,
+    "worst_hand_overtravel_N": 61.777697420816864,
+    "worst_hand_N_brace_to_full": 82.59684740991146,
+    "overtravel_strain_pct": 0.8116330586991585,
+    "overtravel_strain_total_pct": 0.8190197947964306,
+    "Tp_rear_stop_N": 194.9817781620757,
+    "worst_hand_hook_cs_N": 92.24204820140105,
+    "hand_peak_whole_travel_N": 92.24204820140105,
+    "hand_peak_kink_y_B": 10.0,
+    "draw_force_peak_strain_pct": 0.7609165680958233,
+    "stored_energy_J": 15.108254982404329
+   },
+   "E40": {
+    "rear_stop_F_N": 442.7819025032715,
+    "rear_stop_hand_N": 61.42500507199135,
+    "worst_hand_overtravel_N": 70.60308276664784
+   },
+   "side_load_per_side": {
+    "A_fe_cock": {
+     "Tp_N": 194.9818,
+     "ux": 0.9935,
+     "uy": 0.1137,
+     "Fx_N": 193.7171,
+     "Fy_N": 172.81,
+     "picked_point": {
+      "pin_x_B": -182.307,
+      "string_x_B": -183.643,
+      "note": "fe_cock.py: sorted(overtravel_points, key=string_x_B)[-1] = the LEAST drawn point"
+     },
+     "Fx_E35_N": 193.72,
+     "Fy_E35_N": 172.81,
+     "Fx_E40_N": 221.4,
+     "Fy_E40_N": 197.5,
+     "preload_needed_E40_N": 1331.0,
+     "margin_min_preload": 0.843,
+     "margin_dry": 0.751
+    },
+    "B_car_w": {
+     "Tp_N": 203.0475,
+     "ux": 0.954,
+     "uy": 0.2997,
+     "Fx_N": 193.7171,
+     "Fy_N": 142.2037,
+     "draw_force_point": {
+      "pin_x_B": -184.984,
+      "string_x_B": -186.32000000000002,
+      "hook_N": 387.4341646903626,
+      "kink_y_B": 10.0,
+      "kink_r_mm": 1.336,
+      "strain_total_pct": 0.8190197947964306
+     },
+     "Fx_E35_N": 193.72,
+     "Fy_E35_N": 142.2,
+     "Fx_E40_N": 221.4,
+     "Fy_E40_N": 162.5,
+     "preload_needed_E40_N": 1212.0,
+     "margin_min_preload": 0.926,
+     "margin_dry": 0.825
+    }
+   },
+   "summary_hooks": {
+    "ok": true,
+    "kink_y": 10.0,
+    "hand_peak_N": 92.35978815200266,
+    "hand_peak_draw_mm": 112.69964261845188,
+    "hand_peak_in": "draw",
+    "hand_rear_stop_N": 53.82823877080059,
+    "F_rear_stop_N": 388.020643114336,
+    "rear_stop_string_x": -186.32000000000002,
+    "F_full_N": 370.726138669417,
+    "strain_total_full": 0.8003739293067432,
+    "ov_strain_total": 0.8193690245850186,
+    "dU_J": 16.83126302364016,
+    "brace_x": -42.650560071476534
+   },
+   "headline": {
+    "E_shot_J": 15.067705616551006,
+    "shot_250gr": {
+     "bolt_gr": 250.0,
+     "bolt_g": 16.1997275,
+     "v_bolt_mps": 41.22103536698511,
+     "v_bolt_fps": 135.23961734575167,
+     "KE_bolt_J": 13.76307591705817,
+     "efficiency": 0.9134155038136812,
+     "t_exit_ms": 8.079499999997754,
+     "exit_draw_mm": -16.093041173621728,
+     "separations": 1,
+     "Tp_peak_launch_N": 419.2547529131119,
+     "Tp_peak_launch_draw_mm": 1.1169120281270097,
+     "Ts_peak_launch_N": 838.1981129239977,
+     "axle_peak_launch_N": 1102.9654106633407,
+     "Tp_peak_N": 437.8438229657968,
+     "Tp_peak_t_ms": 8.182999999997858,
+     "Tp_peak_draw_mm": -2.9289286225531064,
+     "Ts_peak_N": 870.4535874844449,
+     "Ts_peak_t_ms": 8.180999999997855,
+     "axle_peak_N": 1145.6888429931903,
+     "axle_peak_t_ms": 8.180999999997855,
+     "axle_peak_draw_mm": -2.858332662264166,
+     "t_end_ms": 8.49649999999817,
+     "T_release_N": 0.0,
+     "axle_release_N": 129.30396697772062,
+     "slack_ms": 0.9509999999999696,
+     "t_first_taut_ms": 0.47850000000000836,
+     "exit_partition_J": {
+      "bolt_J": 13.763622074228522,
+      "nock_string_KE_J": 0.3917726808528701,
+      "bow_KE_J": 0.006542488602068874,
+      "bow_PE_above_brace_J": -0.09025588867147116,
+      "string_stretch_J": 0.7614128251549521,
+      "damping_and_limb_loss_J": 0.07078041231949113,
+      "rail_friction_free_J": 0.0,
+      "recontact_loss_J": 0.0,
+      "released_at_release_J": 0.1638327786531555
+     },
+     "left_in_bow_J": 1.06947210593842,
+     "energy_residual_max_J": 3.3803703569645904e-06,
+     "free_recoil_mps": 0.3550473685063305,
+     "free_recoil_J": 0.11854490901065776,
+     "bal02_v_mps": 40.98008205268251,
+     "bal02_diff_pct": 0.5879766516641904,
+     "bal02_diff_same_E_pct": -0.13520829217326114,
+     "cam_load_peak_N": 1215.4573969178127,
+     "cam_load_peak_launch_N": 1168.3984271565735,
+     "clamp_peak_N": 957.8355028993119,
+     "clamp_peak_launch_N": 944.3045807632309,
+     "clamp_peak_t_ms": 8.179999999997854,
+     "limb_end_peak_N": 900.9767638951557,
+     "Ts_min_N": 85.21939700042728,
+     "at_brace": {
+      "Tp": 428.10823109485966,
+      "Ts": 852.875363773131,
+      "cam": 1190.1518473673457,
+      "pin": 1122.4984476639436,
+      "clamp": 939.5080698183863,
+      "limb_end": 875.7385432160952,
+      "t_ms": 8.106238737149345,
+      "v_mps": 40.582117510303895
+     },
+     "release_loads": {
+      "Tp": 0.0,
+      "Ts": 90.35738431797346,
+      "cam": 90.35737924759052,
+      "pin": 129.30396697772062,
+      "clamp": 227.13926042058188,
+      "limb_end": 286.4987479110404
+     },
+     "stop_peaks": {
+      "Tp": 437.8438229657968,
+      "Ts": 870.4535874844449,
+      "cam": 1215.4573969178127,
+      "pin": 1145.6888429931903,
+      "clamp": 957.8355028993119,
+      "limb_end": 893.108570601957
+     },
+     "stop_peaks_t_ms": {
+      "Tp": 8.182999999997858,
+      "Ts": 8.180999999997855,
+      "cam": 8.181499999997856,
+      "pin": 8.180999999997855,
+      "clamp": 8.179999999997854,
+      "limb_end": 8.180499999997854
+     },
+     "stop_peaks_draw_mm": {
+      "Tp": -2.9289286225531064,
+      "Ts": -2.858332662264166,
+      "cam": -2.8760148025973904,
+      "pin": -2.858332662264166,
+      "clamp": -2.822902452581767,
+      "limb_end": -2.8406285248483814
+     },
+     "stroke_peaks": {
+      "Tp": 350.0513459738413,
+      "Ts": 787.0473585987673,
+      "cam": 1057.109103565099,
+      "pin": 1028.129721761779,
+      "clamp": 944.3045807632309,
+      "limb_end": 900.9767638951557
+     },
+     "stroke_peaks_t_ms": {
+      "Tp": 7.615999999997631,
+      "Ts": 7.635999999997616,
+      "cam": 7.635999999997616,
+      "pin": 7.635999999997616,
+      "clamp": 7.635999999997616,
+      "limb_end": 7.635999999997616
+     },
+     "stroke_peaks_draw_mm": {
+      "Tp": 19.949703485309353,
+      "Ts": 19.1551407663733,
+      "cam": 19.1551407663733,
+      "pin": 19.1551407663733,
+      "clamp": 19.1551407663733,
+      "limb_end": 19.1551407663733
+     },
+     "peak_phase": {
+      "Tp": "stop",
+      "Ts": "stop",
+      "cam": "stop",
+      "pin": "stop",
+      "clamp": "stop",
+      "limb_end": "stroke"
+     },
+     "end_partition_J": {
+      "bolt_J": 13.76307591705817,
+      "nock_string_KE_J": 5.474415826072392e-08,
+      "bow_KE_J": 0.7773546997479723,
+      "bow_PE_above_brace_J": -0.03182551801046507,
+      "string_stretch_J": 0.2711922919066836,
+      "damping_and_limb_loss_J": 0.12353101967832501,
+      "rail_friction_free_J": 0.0005461571703520718,
+      "recontact_loss_J": 0.0,
+      "released_at_release_J": 0.1638327786531555
+     }
+    },
+    "checks_total": 54,
+    "PASS": 48,
+    "WARN": 6,
+    "FAIL": 0,
+    "warn_fail": [
+     [
+      "Lever opening angle at full draw",
+      "WARN",
+      133.7
+     ],
+     [
+      "Peak limb surface strain, full draw to rear stop",
+      "WARN",
+      0.812
+     ],
+     [
+      "Physical rear-end latch test",
+      "WARN",
+      "pending"
+     ],
+     [
+      "Bolt energy at the North Star's assumed 65 % efficiency against the 11 J floor",
+      "WARN",
+      9.65
+     ],
+     [
+      "BoltSpring on the bolt (lowest underside over the bolt)",
+      "WARN",
+      0.677
+     ],
+     [
+      "String clear of the BoltGuide walls",
+      "WARN",
+      -1.8609
+     ]
+    ],
+    "measured": {
+     "count": 3,
+     "names": [
+      "limb E",
+      "first damage",
+      "string datasheet"
+     ]
+    }
+   }
+  }
+ }
+}

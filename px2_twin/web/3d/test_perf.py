@@ -253,7 +253,48 @@ def _assert_report(res: dict, limits: dict, label: str) -> None:
     assert p3["pose_shadow_pixel"]["diff"] >= 15, p3["pose_shadow_pixel"]
     assert p3["hide_show_shadow_pixel"]["hide_diff"] >= 15, p3["hide_show_shadow_pixel"]
     assert p3["hide_show_shadow_pixel"]["restore_diff"] <= 1, p3["hide_show_shadow_pixel"]
+    _assert_perf2(res, limits, label)
     assert res["pass"] is True, f"{label}: harness pass=False: {res}"
+
+
+def _assert_perf2(res: dict, limits: dict, label: str) -> None:
+    """PERF-2: pooled force arrows and labels, static overlays built once, overlay stage >= 70 % below PERF-0."""
+    p2 = res["perf2_checks"]
+    # the old code's values at five samples (perf2_reference.json, recorded before PERF-2) and the same-run legacy path
+    ref = p2["reference"]
+    assert ref["arrows"] > 0 and ref["labels"] > 0, ref
+    if ref["timeline_match"]:
+        assert p2["parity_reference"]["mismatches"] == 0, (label, p2["parity_reference"])
+        assert p2["parity_reference"]["max_abs_dev"] <= 1e-6, (label, p2["parity_reference"])
+    else:
+        print(f"{label}: perf2_reference.json timeline no longer matches the payload; same-run legacy parity gates", ref)
+    for k in ("parity_legacy_same_run", "parity_after_switch"):
+        assert p2[k]["mismatches"] == 0 and p2[k]["max_abs_dev"] <= 1e-6, (label, k, p2[k])
+    # 200 setU steps, every force overlay on: geometries, materials and label elements constant after warm-up
+    s = p2["steps_200"]
+    assert s["steps"] == 200 and s["warmup"] == 5, s
+    # geometries held by the overlay groups after each draw: the same set all along (renderer.info.memory.geometries
+    # is reported only: animate.js rebuilds the string tubes at every step, their number follows the sample)
+    n0 = s["overlay_geometries_before"]
+    assert s["overlay_geometries_min"] == s["overlay_geometries_max"] == s["overlay_geometries_seen"] == n0 > 0, (label, s)
+    assert s["force_geometries_seen"] == 2, (label, s)
+    assert s["materials_created_max"] == s["materials_created_before"], (label, s)
+    assert s["label_elements_max"] == s["label_elements_before"] and s["labels_childlist_mutations"] == 0, (label, s)
+    assert s["frame_rebuilds"] == 0 and s["frame_same_objects"] is True, (label, s)
+    t = p2["toggles"]
+    assert t["forces_off_hidden"] is True and t["forces_back_equal"]["mismatches"] == 0, (label, t)
+    assert t["frame_off_hidden"] is True and t["frame_back_same_objects"] is True, (label, t)
+    assert t["pick"]["force"] == t["pick"]["expected"] is not None, (label, t["pick"])
+    assert t["pick"]["part"] == t["pick"]["part_without_arrows"], (label, t["pick"])
+    # overlay stage time: same-run paired, and against the PERF-0 baseline medians
+    red_min = limits["overlay_stage_reduction_pct_min"]["min"]
+    assert p2["paired_overlays"]["reduction_pct"] >= red_min, (label, p2["paired_overlays"])
+    base = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))["desktop"]["scenarios"]
+    for sc in ("colours_off", "effort", "fe_stress"):
+        b = base[sc]["stages"]["setU.overlays"]["median_ms"]
+        a = res["scenarios"][sc]["stages"]["setU.overlays"]["median_ms"]
+        print(f"{label} {sc}: setU.overlays median {b} ms (PERF-0) -> {a} ms")
+        assert a <= b * (1 - red_min / 100), f"{label} {sc}: setU.overlays {a} ms not {red_min} % below PERF-0 {b} ms"
 
 
 def _assert_phone_report(res: dict, limits: dict) -> None:

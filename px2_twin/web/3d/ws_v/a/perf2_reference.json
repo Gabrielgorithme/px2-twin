@@ -1,0 +1,4109 @@
+{
+ "recorded_from": "pre-PERF-2 overlays.js (main 0bb3ec9a)",
+ "url": "?build=p2_pick&nodense=1&shadows=0&aa=0",
+ "n_samples": 372,
+ "five": [
+  {
+   "idx": 0,
+   "u": 0,
+   "unpinned": {
+    "visible": true,
+    "arrows": [
+     {
+      "kind": "frame",
+      "name": "force:strings_on_axle_left",
+      "key": "strings_on_axle_left",
+      "N": 105.79487215718405,
+      "o": [
+       -70.501498766,
+       125.434739871,
+       23.279
+      ],
+      "d": [
+       -0.552702685,
+       -0.83337851,
+       0
+      ],
+      "len": 2.115897443,
+      "meshes": 2,
+      "colour": 689407,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 689407,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:strings_on_axle_right",
+      "key": "strings_on_axle_right",
+      "N": 105.79487215718405,
+      "o": [
+       -70.501498766,
+       -125.434739871,
+       23.279
+      ],
+      "d": [
+       -0.552702685,
+       0.83337851,
+       0
+      ],
+      "len": 2.115897443,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:string_tension_left",
+      "key": "string_tension_left",
+      "N": 32.018090294730186,
+      "o": [
+       -42.650560071,
+       136.709830888,
+       25.51
+      ],
+      "d": [
+       0,
+       -1,
+       0
+      ],
+      "len": 0.640361806,
+      "meshes": 1,
+      "colour": 689407,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 689407,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:string_tension_right",
+      "key": "string_tension_right",
+      "N": 32.018090294730186,
+      "o": [
+       -42.650560071,
+       -136.709830888,
+       25.51
+      ],
+      "d": [
+       0,
+       1,
+       0
+      ],
+      "len": 0.640361806,
+      "meshes": 1,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:cable_tension_left",
+      "key": "cable_tension_left",
+      "N": 81.06678773478124,
+      "o": [
+       -78.111366656,
+       133.377651902,
+       21.29
+      ],
+      "d": [
+       -0.721295509,
+       -0.692627453,
+       0
+      ],
+      "len": 1.621335755,
+      "meshes": 2,
+      "colour": 689407,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 689407,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:cable_tension_right",
+      "key": "cable_tension_right",
+      "N": 81.06678773478124,
+      "o": [
+       -78.111366656,
+       -133.377651902,
+       21.29
+      ],
+      "d": [
+       -0.721295509,
+       0.692627453,
+       0
+      ],
+      "len": 1.621335755,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:pin_load_left",
+      "key": "pin_load_left",
+      "N": 105.79487215718405,
+      "o": [
+       -70.501498766,
+       125.434739871,
+       23.279
+      ],
+      "d": [
+       -0.552702685,
+       -0.83337851,
+       0
+      ],
+      "len": 2.115897443,
+      "meshes": 2,
+      "colour": 5949690,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 5949690,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:pin_load_right",
+      "key": "pin_load_right",
+      "N": 105.79487215718405,
+      "o": [
+       -70.501498766,
+       -125.434739871,
+       23.279
+      ],
+      "d": [
+       -0.552702685,
+       0.83337851,
+       0
+      ],
+      "len": 2.115897443,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:tip_on_limb_left",
+      "key": "tip_on_limb_left",
+      "N": 105.79487215718405,
+      "o": [
+       -108.49,
+       110.69,
+       23.279
+      ],
+      "d": [
+       -0.552702685,
+       -0.83337851,
+       0
+      ],
+      "len": 2.115897443,
+      "meshes": 2,
+      "colour": 16723285,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16723285,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:tip_on_limb_right",
+      "key": "tip_on_limb_right",
+      "N": 105.79487215718405,
+      "o": [
+       -108.49,
+       -110.69,
+       23.279
+      ],
+      "d": [
+       -0.552702685,
+       0.83337851,
+       0
+      ],
+      "len": 2.115897443,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "legend",
+      "name": "force-legend",
+      "key": null,
+      "N": 2000,
+      "o": [
+       -350,
+       -135,
+       -143.228034973
+      ],
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "len": 40,
+      "meshes": 2,
+      "colour": 16777215,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16777215,
+      "ei": 0.35,
+      "depthTest": false
+     }
+    ],
+    "labels": [
+     "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-78.111366656,133.377651902,21.29]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-78.111366656,-133.377651902,21.29]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cam_left <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-70.502531434,125.438905735,23.279]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_lower: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,93.57,4.3]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_upper: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,93.57,42.5]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,-93.57,4.3]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,-93.57,42.5]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_tip_left <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-108.487647876,110.696160778,23.279]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nut <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-185.9867,0,16]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"sear <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-195.43266,0,9.59015]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-42.675924582,1.25,24.952]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-42.675924582,-1.25,24.952]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"trigger <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-215.89,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"carriage\",\"pos\":[-19.177660228,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"lever\",\"pos\":[-229.89,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"midarm\",\"pos\":[-144.134485702,0,-4.533364488]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nock\",\"pos\":[-42.650560071,0,25.5]}"
+    ]
+   },
+   "pin_frame": {
+    "key": "strings_on_axle_left",
+    "snap": {
+     "visible": true,
+     "arrows": [
+      {
+       "kind": "frame",
+       "name": "force:strings_on_axle_left",
+       "key": "strings_on_axle_left",
+       "N": 105.79487215718405,
+       "o": [
+        -70.501498766,
+        125.434739871,
+        23.279
+       ],
+       "d": [
+        -0.552702685,
+        -0.83337851,
+        0
+       ],
+       "len": 2.115897443,
+       "meshes": 2,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:strings_on_axle_right",
+       "key": "strings_on_axle_right",
+       "N": 105.79487215718405,
+       "o": [
+        -70.501498766,
+        -125.434739871,
+        23.279
+       ],
+       "d": [
+        -0.552702685,
+        0.83337851,
+        0
+       ],
+       "len": 2.115897443,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_left",
+       "key": "string_tension_left",
+       "N": 32.018090294730186,
+       "o": [
+        -42.650560071,
+        136.709830888,
+        25.51
+       ],
+       "d": [
+        0,
+        -1,
+        0
+       ],
+       "len": 0.640361806,
+       "meshes": 1,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_right",
+       "key": "string_tension_right",
+       "N": 32.018090294730186,
+       "o": [
+        -42.650560071,
+        -136.709830888,
+        25.51
+       ],
+       "d": [
+        0,
+        1,
+        0
+       ],
+       "len": 0.640361806,
+       "meshes": 1,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_left",
+       "key": "cable_tension_left",
+       "N": 81.06678773478124,
+       "o": [
+        -78.111366656,
+        133.377651902,
+        21.29
+       ],
+       "d": [
+        -0.721295509,
+        -0.692627453,
+        0
+       ],
+       "len": 1.621335755,
+       "meshes": 2,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_right",
+       "key": "cable_tension_right",
+       "N": 81.06678773478124,
+       "o": [
+        -78.111366656,
+        -133.377651902,
+        21.29
+       ],
+       "d": [
+        -0.721295509,
+        0.692627453,
+        0
+       ],
+       "len": 1.621335755,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_left",
+       "key": "pin_load_left",
+       "N": 105.79487215718405,
+       "o": [
+        -70.501498766,
+        125.434739871,
+        23.279
+       ],
+       "d": [
+        -0.552702685,
+        -0.83337851,
+        0
+       ],
+       "len": 2.115897443,
+       "meshes": 2,
+       "colour": 5949690,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 5949690,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_right",
+       "key": "pin_load_right",
+       "N": 105.79487215718405,
+       "o": [
+        -70.501498766,
+        -125.434739871,
+        23.279
+       ],
+       "d": [
+        -0.552702685,
+        0.83337851,
+        0
+       ],
+       "len": 2.115897443,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_left",
+       "key": "tip_on_limb_left",
+       "N": 105.79487215718405,
+       "o": [
+        -108.49,
+        110.69,
+        23.279
+       ],
+       "d": [
+        -0.552702685,
+        -0.83337851,
+        0
+       ],
+       "len": 2.115897443,
+       "meshes": 2,
+       "colour": 16723285,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16723285,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_right",
+       "key": "tip_on_limb_right",
+       "N": 105.79487215718405,
+       "o": [
+        -108.49,
+        -110.69,
+        23.279
+       ],
+       "d": [
+        -0.552702685,
+        0.83337851,
+        0
+       ],
+       "len": 2.115897443,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "legend",
+       "name": "force-legend",
+       "key": null,
+       "N": 2000,
+       "o": [
+        -350,
+        -135,
+        -143.228034973
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 40,
+       "meshes": 2,
+       "colour": 16777215,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16777215,
+       "ei": 0.35,
+       "depthTest": false
+      }
+     ],
+     "labels": [
+      "{\"ov\":\"forces\",\"cls\":\"ov-label force\",\"html\":\"strings_on_axle_left <span class=\\\"muted\\\">on cam_left</span>: 105.8 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-71.670960964,123.671396411,23.279]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-78.111366656,133.377651902,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-78.111366656,-133.377651902,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cam_left <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-70.502531434,125.438905735,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_lower: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,93.57,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_upper: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,93.57,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,-93.57,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,-93.57,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_tip_left <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-108.487647876,110.696160778,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nut <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-185.9867,0,16]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"sear <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-195.43266,0,9.59015]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-42.675924582,1.25,24.952]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-42.675924582,-1.25,24.952]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"trigger <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-215.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"carriage\",\"pos\":[-19.177660228,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"lever\",\"pos\":[-229.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"midarm\",\"pos\":[-144.134485702,0,-4.533364488]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nock\",\"pos\":[-42.650560071,0,25.5]}"
+     ]
+    }
+   },
+   "pin_extra": {
+    "key": null,
+    "snap": null
+   }
+  },
+  {
+   "idx": 93,
+   "u": 0.3875,
+   "unpinned": {
+    "visible": true,
+    "arrows": [
+     {
+      "kind": "frame",
+      "name": "force:strings_on_axle_left",
+      "key": "strings_on_axle_left",
+      "N": 440.53963160719354,
+      "o": [
+       -66.073004634,
+       100.460298742,
+       23.279
+      ],
+      "d": [
+       -0.817870342,
+       -0.575402558,
+       0
+      ],
+      "len": 8.810792632,
+      "meshes": 2,
+      "colour": 689407,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 689407,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:strings_on_axle_right",
+      "key": "strings_on_axle_right",
+      "N": 440.53963160719354,
+      "o": [
+       -66.073004634,
+       -100.460298742,
+       23.279
+      ],
+      "d": [
+       -0.817870342,
+       0.575402558,
+       0
+      ],
+      "len": 8.810792632,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:string_tension_left",
+      "key": "string_tension_left",
+      "N": 119.62687491647762,
+      "o": [
+       -42.938353836,
+       80.610604576,
+       25.51
+      ],
+      "d": [
+       -0.844917753,
+       -0.534896244,
+       0
+      ],
+      "len": 2.392537498,
+      "meshes": 2,
+      "colour": 689407,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 689407,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:string_tension_right",
+      "key": "string_tension_right",
+      "N": 119.62687491647762,
+      "o": [
+       -42.938353836,
+       -80.610604576,
+       25.51
+      ],
+      "d": [
+       -0.844917753,
+       0.534896244,
+       0
+      ],
+      "len": 2.392537498,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:cable_tension_left",
+      "key": "cable_tension_left",
+      "N": 320.9150929394277,
+      "o": [
+       -72.408853965,
+       109.452339956,
+       21.29
+      ],
+      "d": [
+       -0.816803004,
+       -0.576916677,
+       0
+      ],
+      "len": 6.418301859,
+      "meshes": 2,
+      "colour": 689407,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 689407,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:cable_tension_right",
+      "key": "cable_tension_right",
+      "N": 320.9150929394277,
+      "o": [
+       -72.408853965,
+       -109.452339956,
+       21.29
+      ],
+      "d": [
+       -0.816803004,
+       0.576916677,
+       0
+      ],
+      "len": 6.418301859,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:pin_load_left",
+      "key": "pin_load_left",
+      "N": 440.53963160719354,
+      "o": [
+       -66.073004634,
+       100.460298742,
+       23.279
+      ],
+      "d": [
+       -0.817870342,
+       -0.575402558,
+       0
+      ],
+      "len": 8.810792632,
+      "meshes": 2,
+      "colour": 5949690,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 5949690,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:pin_load_right",
+      "key": "pin_load_right",
+      "N": 440.53963160719354,
+      "o": [
+       -66.073004634,
+       -100.460298742,
+       23.279
+      ],
+      "d": [
+       -0.817870342,
+       0.575402558,
+       0
+      ],
+      "len": 8.810792632,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:tip_on_limb_left",
+      "key": "tip_on_limb_left",
+      "N": 440.53963160719354,
+      "o": [
+       -105.97656,
+       92.23152,
+       23.279
+      ],
+      "d": [
+       -0.817870342,
+       -0.575402558,
+       0
+      ],
+      "len": 8.810792632,
+      "meshes": 2,
+      "colour": 16723285,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16723285,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:tip_on_limb_right",
+      "key": "tip_on_limb_right",
+      "N": 440.53963160719354,
+      "o": [
+       -105.97656,
+       -92.23152,
+       23.279
+      ],
+      "d": [
+       -0.817870342,
+       0.575402558,
+       0
+      ],
+      "len": 8.810792632,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:string_on_hooks",
+      "key": "string_on_hooks",
+      "N": 199.6714570675147,
+      "o": [
+       -154.195,
+       0,
+       25.5
+      ],
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "len": 3.993429141,
+      "meshes": 2,
+      "colour": 16729402,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16729402,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:midarm_on_carriage",
+      "key": "midarm_on_carriage",
+      "N": 334.77710430454306,
+      "o": [
+       -151.395,
+       0,
+       6
+      ],
+      "d": [
+       -0.73256834,
+       0,
+       -0.68069349
+      ],
+      "len": 6.695542086,
+      "meshes": 2,
+      "colour": 16729402,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16729402,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:front_pin_slot_normal",
+      "key": "front_pin_slot_normal",
+      "N": 213.36425592831984,
+      "o": [
+       -131.395,
+       0,
+       14.9
+      ],
+      "d": [
+       0,
+       0,
+       1
+      ],
+      "len": 4.267285119,
+      "meshes": 2,
+      "colour": 16729402,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16729402,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:front_pin_slot_friction",
+      "key": "front_pin_slot_friction",
+      "N": 42.67285118566397,
+      "o": [
+       -131.395,
+       0,
+       14.9
+      ],
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "len": 0.853457024,
+      "meshes": 1,
+      "colour": 16729402,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16729402,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:rear_pin_slot_normal",
+      "key": "rear_pin_slot_normal",
+      "N": 14.515880482260018,
+      "o": [
+       -151.395,
+       0,
+       3.9
+      ],
+      "d": [
+       0,
+       0,
+       1
+      ],
+      "len": 0.29031761,
+      "meshes": 1,
+      "colour": 16729402,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16729402,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:rear_pin_slot_friction",
+      "key": "rear_pin_slot_friction",
+      "N": 2.903176096452004,
+      "o": [
+       -151.395,
+       0,
+       3.9
+      ],
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "len": 0.058063522,
+      "meshes": 1,
+      "colour": 16729402,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16729402,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "extra",
+      "name": "force:hand_on_lever",
+      "key": "hand_on_lever",
+      "N": 82.51730157409405,
+      "o": [
+       -249.393683507,
+       0,
+       -209.890803949
+      ],
+      "d": [
+       -0.995944106,
+       0,
+       0.08997409
+      ],
+      "len": 1.650346031,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.7,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "legend",
+      "name": "force-legend",
+      "key": null,
+      "N": 2000,
+      "o": [
+       -350,
+       -135,
+       -143.228034973
+      ],
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "len": 40,
+      "meshes": 2,
+      "colour": 16777215,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16777215,
+      "ei": 0.35,
+      "depthTest": false
+     }
+    ],
+    "labels": [
+     "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"front_pin_slot 213 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-131.395,0,14.9]}",
+     "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"hook_string 196 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-153.315,0,24.806]}",
+     "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"rear_pin_slot 15 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-151.395,0,3.9]}",
+     "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-72.408853965,-109.452339956,21.29]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.86656,-88.2028,4.3]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.86656,-88.2028,42.5]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-153.8611998,-5.834875335,25.5]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"cam_left\",\"pos\":[-66.073004634,100.460298742,23.279]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"carriage\",\"pos\":[-151.395,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"lever\",\"pos\":[-229.89,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"limb_tip_left\",\"pos\":[-105.97656,92.23152,23.279]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"midarm\",\"pos\":[-243.258590197,0,-79.359479826]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nock\",\"pos\":[-153.315,0,24.806]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nut\",\"pos\":[-185.9867,0,16]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"sear\",\"pos\":[-195.43266,0,9.59015]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"trigger\",\"pos\":[-215.89,0,6]}"
+    ]
+   },
+   "pin_frame": {
+    "key": "strings_on_axle_left",
+    "snap": {
+     "visible": true,
+     "arrows": [
+      {
+       "kind": "frame",
+       "name": "force:strings_on_axle_left",
+       "key": "strings_on_axle_left",
+       "N": 440.53963160719354,
+       "o": [
+        -66.073004634,
+        100.460298742,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        -0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:strings_on_axle_right",
+       "key": "strings_on_axle_right",
+       "N": 440.53963160719354,
+       "o": [
+        -66.073004634,
+        -100.460298742,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_left",
+       "key": "string_tension_left",
+       "N": 119.62687491647762,
+       "o": [
+        -42.938353836,
+        80.610604576,
+        25.51
+       ],
+       "d": [
+        -0.844917753,
+        -0.534896244,
+        0
+       ],
+       "len": 2.392537498,
+       "meshes": 2,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_right",
+       "key": "string_tension_right",
+       "N": 119.62687491647762,
+       "o": [
+        -42.938353836,
+        -80.610604576,
+        25.51
+       ],
+       "d": [
+        -0.844917753,
+        0.534896244,
+        0
+       ],
+       "len": 2.392537498,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_left",
+       "key": "cable_tension_left",
+       "N": 320.9150929394277,
+       "o": [
+        -72.408853965,
+        109.452339956,
+        21.29
+       ],
+       "d": [
+        -0.816803004,
+        -0.576916677,
+        0
+       ],
+       "len": 6.418301859,
+       "meshes": 2,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_right",
+       "key": "cable_tension_right",
+       "N": 320.9150929394277,
+       "o": [
+        -72.408853965,
+        -109.452339956,
+        21.29
+       ],
+       "d": [
+        -0.816803004,
+        0.576916677,
+        0
+       ],
+       "len": 6.418301859,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_left",
+       "key": "pin_load_left",
+       "N": 440.53963160719354,
+       "o": [
+        -66.073004634,
+        100.460298742,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        -0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 5949690,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 5949690,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_right",
+       "key": "pin_load_right",
+       "N": 440.53963160719354,
+       "o": [
+        -66.073004634,
+        -100.460298742,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_left",
+       "key": "tip_on_limb_left",
+       "N": 440.53963160719354,
+       "o": [
+        -105.97656,
+        92.23152,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        -0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 16723285,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16723285,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_right",
+       "key": "tip_on_limb_right",
+       "N": 440.53963160719354,
+       "o": [
+        -105.97656,
+        -92.23152,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_on_hooks",
+       "key": "string_on_hooks",
+       "N": 199.6714570675147,
+       "o": [
+        -154.195,
+        0,
+        25.5
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 3.993429141,
+       "meshes": 2,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:midarm_on_carriage",
+       "key": "midarm_on_carriage",
+       "N": 334.77710430454306,
+       "o": [
+        -151.395,
+        0,
+        6
+       ],
+       "d": [
+        -0.73256834,
+        0,
+        -0.68069349
+       ],
+       "len": 6.695542086,
+       "meshes": 2,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:front_pin_slot_normal",
+       "key": "front_pin_slot_normal",
+       "N": 213.36425592831984,
+       "o": [
+        -131.395,
+        0,
+        14.9
+       ],
+       "d": [
+        0,
+        0,
+        1
+       ],
+       "len": 4.267285119,
+       "meshes": 2,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:front_pin_slot_friction",
+       "key": "front_pin_slot_friction",
+       "N": 42.67285118566397,
+       "o": [
+        -131.395,
+        0,
+        14.9
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.853457024,
+       "meshes": 1,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:rear_pin_slot_normal",
+       "key": "rear_pin_slot_normal",
+       "N": 14.515880482260018,
+       "o": [
+        -151.395,
+        0,
+        3.9
+       ],
+       "d": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.29031761,
+       "meshes": 1,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:rear_pin_slot_friction",
+       "key": "rear_pin_slot_friction",
+       "N": 2.903176096452004,
+       "o": [
+        -151.395,
+        0,
+        3.9
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.058063522,
+       "meshes": 1,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "extra",
+       "name": "force:hand_on_lever",
+       "key": "hand_on_lever",
+       "N": 82.51730157409405,
+       "o": [
+        -249.393683507,
+        0,
+        -209.890803949
+       ],
+       "d": [
+        -0.995944106,
+        0,
+        0.08997409
+       ],
+       "len": 1.650346031,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.7,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "legend",
+       "name": "force-legend",
+       "key": null,
+       "N": 2000,
+       "o": [
+        -350,
+        -135,
+        -143.228034973
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 40,
+       "meshes": 2,
+       "colour": 16777215,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16777215,
+       "ei": 0.35,
+       "depthTest": false
+      }
+     ],
+     "labels": [
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"front_pin_slot 213 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-131.395,0,14.9]}",
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"hook_string 196 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-153.315,0,24.806]}",
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"rear_pin_slot 15 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-151.395,0,3.9]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label force\",\"html\":\"strings_on_axle_left <span class=\\\"muted\\\">on cam_left</span>: 440.5 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-73.27909062,95.390546128,23.279]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-72.408853965,-109.452339956,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.86656,-88.2028,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.86656,-88.2028,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-153.8611998,-5.834875335,25.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"cam_left\",\"pos\":[-66.073004634,100.460298742,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"carriage\",\"pos\":[-151.395,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"lever\",\"pos\":[-229.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"limb_tip_left\",\"pos\":[-105.97656,92.23152,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"midarm\",\"pos\":[-243.258590197,0,-79.359479826]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nock\",\"pos\":[-153.315,0,24.806]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nut\",\"pos\":[-185.9867,0,16]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"sear\",\"pos\":[-195.43266,0,9.59015]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"trigger\",\"pos\":[-215.89,0,6]}"
+     ]
+    }
+   },
+   "pin_extra": {
+    "key": "hand_on_lever",
+    "snap": {
+     "visible": true,
+     "arrows": [
+      {
+       "kind": "frame",
+       "name": "force:strings_on_axle_left",
+       "key": "strings_on_axle_left",
+       "N": 440.53963160719354,
+       "o": [
+        -66.073004634,
+        100.460298742,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        -0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:strings_on_axle_right",
+       "key": "strings_on_axle_right",
+       "N": 440.53963160719354,
+       "o": [
+        -66.073004634,
+        -100.460298742,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_left",
+       "key": "string_tension_left",
+       "N": 119.62687491647762,
+       "o": [
+        -42.938353836,
+        80.610604576,
+        25.51
+       ],
+       "d": [
+        -0.844917753,
+        -0.534896244,
+        0
+       ],
+       "len": 2.392537498,
+       "meshes": 2,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_right",
+       "key": "string_tension_right",
+       "N": 119.62687491647762,
+       "o": [
+        -42.938353836,
+        -80.610604576,
+        25.51
+       ],
+       "d": [
+        -0.844917753,
+        0.534896244,
+        0
+       ],
+       "len": 2.392537498,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_left",
+       "key": "cable_tension_left",
+       "N": 320.9150929394277,
+       "o": [
+        -72.408853965,
+        109.452339956,
+        21.29
+       ],
+       "d": [
+        -0.816803004,
+        -0.576916677,
+        0
+       ],
+       "len": 6.418301859,
+       "meshes": 2,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_right",
+       "key": "cable_tension_right",
+       "N": 320.9150929394277,
+       "o": [
+        -72.408853965,
+        -109.452339956,
+        21.29
+       ],
+       "d": [
+        -0.816803004,
+        0.576916677,
+        0
+       ],
+       "len": 6.418301859,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_left",
+       "key": "pin_load_left",
+       "N": 440.53963160719354,
+       "o": [
+        -66.073004634,
+        100.460298742,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        -0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 5949690,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 5949690,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_right",
+       "key": "pin_load_right",
+       "N": 440.53963160719354,
+       "o": [
+        -66.073004634,
+        -100.460298742,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_left",
+       "key": "tip_on_limb_left",
+       "N": 440.53963160719354,
+       "o": [
+        -105.97656,
+        92.23152,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        -0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 16723285,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16723285,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_right",
+       "key": "tip_on_limb_right",
+       "N": 440.53963160719354,
+       "o": [
+        -105.97656,
+        -92.23152,
+        23.279
+       ],
+       "d": [
+        -0.817870342,
+        0.575402558,
+        0
+       ],
+       "len": 8.810792632,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_on_hooks",
+       "key": "string_on_hooks",
+       "N": 199.6714570675147,
+       "o": [
+        -154.195,
+        0,
+        25.5
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 3.993429141,
+       "meshes": 2,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:midarm_on_carriage",
+       "key": "midarm_on_carriage",
+       "N": 334.77710430454306,
+       "o": [
+        -151.395,
+        0,
+        6
+       ],
+       "d": [
+        -0.73256834,
+        0,
+        -0.68069349
+       ],
+       "len": 6.695542086,
+       "meshes": 2,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:front_pin_slot_normal",
+       "key": "front_pin_slot_normal",
+       "N": 213.36425592831984,
+       "o": [
+        -131.395,
+        0,
+        14.9
+       ],
+       "d": [
+        0,
+        0,
+        1
+       ],
+       "len": 4.267285119,
+       "meshes": 2,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:front_pin_slot_friction",
+       "key": "front_pin_slot_friction",
+       "N": 42.67285118566397,
+       "o": [
+        -131.395,
+        0,
+        14.9
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.853457024,
+       "meshes": 1,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:rear_pin_slot_normal",
+       "key": "rear_pin_slot_normal",
+       "N": 14.515880482260018,
+       "o": [
+        -151.395,
+        0,
+        3.9
+       ],
+       "d": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.29031761,
+       "meshes": 1,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:rear_pin_slot_friction",
+       "key": "rear_pin_slot_friction",
+       "N": 2.903176096452004,
+       "o": [
+        -151.395,
+        0,
+        3.9
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.058063522,
+       "meshes": 1,
+       "colour": 16729402,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16729402,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "extra",
+       "name": "force:hand_on_lever",
+       "key": "hand_on_lever",
+       "N": 82.51730157409405,
+       "o": [
+        -249.393683507,
+        0,
+        -209.890803949
+       ],
+       "d": [
+        -0.995944106,
+        0,
+        0.08997409
+       ],
+       "len": 1.650346031,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.7,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "legend",
+       "name": "force-legend",
+       "key": null,
+       "N": 2000,
+       "o": [
+        -350,
+        -135,
+        -143.228034973
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 40,
+       "meshes": 2,
+       "colour": 16777215,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16777215,
+       "ei": 0.35,
+       "depthTest": false
+      }
+     ],
+     "labels": [
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"front_pin_slot 213 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-131.395,0,14.9]}",
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"hook_string 196 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-153.315,0,24.806]}",
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"rear_pin_slot 15 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-151.395,0,3.9]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label force derived\",\"html\":\"hand_on_lever <span class=\\\"muted\\\">on lever</span>: 82.5 N <span class=\\\"prov prov-simulated\\\">simulated</span> <span class=\\\"muted\\\">arrow placed by the viewer (grip radius 216.77 mm through the ArmSpacer, normal to the lever, cocking sense) <span class=\\\"prov prov-assumed\\\">assumed</span></span>\",\"pos\":[-251.03733591,0,-209.742315566]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-72.408853965,-109.452339956,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.86656,-88.2028,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.86656,-88.2028,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-153.8611998,-5.834875335,25.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"cam_left\",\"pos\":[-66.073004634,100.460298742,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"carriage\",\"pos\":[-151.395,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"lever\",\"pos\":[-229.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"limb_tip_left\",\"pos\":[-105.97656,92.23152,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"midarm\",\"pos\":[-243.258590197,0,-79.359479826]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nock\",\"pos\":[-153.315,0,24.806]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nut\",\"pos\":[-185.9867,0,16]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"sear\",\"pos\":[-195.43266,0,9.59015]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"trigger\",\"pos\":[-215.89,0,6]}"
+     ]
+    }
+   }
+  },
+  {
+   "idx": 186,
+   "u": 0.775,
+   "unpinned": {
+    "visible": true,
+    "arrows": [
+     {
+      "kind": "frame",
+      "name": "force:string_on_nut",
+      "key": "string_on_nut",
+      "N": 326.8712940730738,
+      "o": [
+       -182.863,
+       0,
+       24.952
+      ],
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "len": 6.537425881,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:strings_on_axle_left",
+      "key": "strings_on_axle_left",
+      "N": 669.0451666428337,
+      "o": [
+       -65.09565858,
+       85.607092084,
+       23.279
+      ],
+      "d": [
+       -0.884091663,
+       -0.467313526,
+       0
+      ],
+      "len": 13.380903333,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:strings_on_axle_right",
+      "key": "strings_on_axle_right",
+      "N": 669.0451666428337,
+      "o": [
+       -65.09565858,
+       -85.607092084,
+       23.279
+      ],
+      "d": [
+       -0.884091663,
+       0.467313526,
+       0
+      ],
+      "len": 13.380903333,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:string_tension_left",
+      "key": "string_tension_left",
+      "N": 176.67307677190718,
+      "o": [
+       -55.362836188,
+       56.388680677,
+       25.51
+      ],
+      "d": [
+       -0.925073089,
+       -0.379789126,
+       0
+      ],
+      "len": 3.533461535,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:string_tension_right",
+      "key": "string_tension_right",
+      "N": 176.67307677190718,
+      "o": [
+       -55.362836188,
+       -56.388680677,
+       25.51
+      ],
+      "d": [
+       -0.925073089,
+       0.379789126,
+       0
+      ],
+      "len": 3.533461535,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:cable_tension_left",
+      "key": "cable_tension_left",
+      "N": 493.4924397432258,
+      "o": [
+       -70.558298338,
+       95.154834139,
+       21.29
+      ],
+      "d": [
+       -0.867411469,
+       -0.497591543,
+       0
+      ],
+      "len": 9.869848795,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:cable_tension_right",
+      "key": "cable_tension_right",
+      "N": 493.4924397432258,
+      "o": [
+       -70.558298338,
+       -95.154834139,
+       21.29
+      ],
+      "d": [
+       -0.867411469,
+       0.497591543,
+       0
+      ],
+      "len": 9.869848795,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:pin_load_left",
+      "key": "pin_load_left",
+      "N": 669.0451666428337,
+      "o": [
+       -65.09565858,
+       85.607092084,
+       23.279
+      ],
+      "d": [
+       -0.884091663,
+       -0.467313526,
+       0
+      ],
+      "len": 13.380903333,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:pin_load_right",
+      "key": "pin_load_right",
+      "N": 669.0451666428337,
+      "o": [
+       -65.09565858,
+       -85.607092084,
+       23.279
+      ],
+      "d": [
+       -0.884091663,
+       0.467313526,
+       0
+      ],
+      "len": 13.380903333,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:tip_on_limb_left",
+      "key": "tip_on_limb_left",
+      "N": 669.0451666428337,
+      "o": [
+       -105.62,
+       81.392,
+       23.279
+      ],
+      "d": [
+       -0.884091663,
+       -0.467313526,
+       0
+      ],
+      "len": 13.380903333,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:tip_on_limb_right",
+      "key": "tip_on_limb_right",
+      "N": 669.0451666428337,
+      "o": [
+       -105.62,
+       -81.392,
+       23.279
+      ],
+      "d": [
+       -0.884091663,
+       0.467313526,
+       0
+      ],
+      "len": 13.380903333,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "extra",
+      "name": "force:nut_sear",
+      "key": "nut_sear",
+      "N": 524.8,
+      "o": [
+       -192.036,
+       0,
+       13.694
+      ],
+      "d": [
+       -0.042799301,
+       0,
+       0.99908369
+      ],
+      "len": 10.496,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.7,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "extra",
+      "name": "force:sear_trigger",
+      "key": "sear_trigger",
+      "N": 190.1,
+      "o": [
+       -198.973,
+       0,
+       -0.149
+      ],
+      "d": [
+       0.963748222,
+       0,
+       -0.26681335
+      ],
+      "len": 3.802,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.7,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "legend",
+      "name": "force-legend",
+      "key": null,
+      "N": 2000,
+      "o": [
+       -350,
+       -135,
+       -143.228034973
+      ],
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "len": 40,
+      "meshes": 2,
+      "colour": 16777215,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16777215,
+      "ei": 0.35,
+      "depthTest": false
+     }
+    ],
+    "labels": [
+     "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"nut_sear 525 N <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-192.036,0,13.694]}",
+     "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"nut_string 328 N <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-182.863,0,24.952]}",
+     "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"sear_trigger 190 N <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-198.973,0,-0.149]}",
+     "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-70.558298338,95.154834139,21.29]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-70.558298338,-95.154834139,21.29]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cam_left <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-65.09565858,85.607092084,23.279]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_lower: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,85.158,4.3]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_upper: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,85.158,42.5]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,-85.158,4.3]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,-85.158,42.5]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_tip_left <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-105.62,81.392,23.279]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nock <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-182.863,0,24.952]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nut <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-185.9867,0,16]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"sear <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-195.43266,0,9.59015]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-182.820005365,3.835483289,24.950854533]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-182.820005365,-3.835483289,24.950854533]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"trigger <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-215.89,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"carriage\",\"pos\":[-19.611754444,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"lever\",\"pos\":[-229.89,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"midarm\",\"pos\":[-144.391996051,0,-6.45190135]}"
+    ]
+   },
+   "pin_frame": {
+    "key": "string_on_nut",
+    "snap": {
+     "visible": true,
+     "arrows": [
+      {
+       "kind": "frame",
+       "name": "force:string_on_nut",
+       "key": "string_on_nut",
+       "N": 326.8712940730738,
+       "o": [
+        -182.863,
+        0,
+        24.952
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 6.537425881,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:strings_on_axle_left",
+       "key": "strings_on_axle_left",
+       "N": 669.0451666428337,
+       "o": [
+        -65.09565858,
+        85.607092084,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        -0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:strings_on_axle_right",
+       "key": "strings_on_axle_right",
+       "N": 669.0451666428337,
+       "o": [
+        -65.09565858,
+        -85.607092084,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_left",
+       "key": "string_tension_left",
+       "N": 176.67307677190718,
+       "o": [
+        -55.362836188,
+        56.388680677,
+        25.51
+       ],
+       "d": [
+        -0.925073089,
+        -0.379789126,
+        0
+       ],
+       "len": 3.533461535,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_right",
+       "key": "string_tension_right",
+       "N": 176.67307677190718,
+       "o": [
+        -55.362836188,
+        -56.388680677,
+        25.51
+       ],
+       "d": [
+        -0.925073089,
+        0.379789126,
+        0
+       ],
+       "len": 3.533461535,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_left",
+       "key": "cable_tension_left",
+       "N": 493.4924397432258,
+       "o": [
+        -70.558298338,
+        95.154834139,
+        21.29
+       ],
+       "d": [
+        -0.867411469,
+        -0.497591543,
+        0
+       ],
+       "len": 9.869848795,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_right",
+       "key": "cable_tension_right",
+       "N": 493.4924397432258,
+       "o": [
+        -70.558298338,
+        -95.154834139,
+        21.29
+       ],
+       "d": [
+        -0.867411469,
+        0.497591543,
+        0
+       ],
+       "len": 9.869848795,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_left",
+       "key": "pin_load_left",
+       "N": 669.0451666428337,
+       "o": [
+        -65.09565858,
+        85.607092084,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        -0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_right",
+       "key": "pin_load_right",
+       "N": 669.0451666428337,
+       "o": [
+        -65.09565858,
+        -85.607092084,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_left",
+       "key": "tip_on_limb_left",
+       "N": 669.0451666428337,
+       "o": [
+        -105.62,
+        81.392,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        -0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_right",
+       "key": "tip_on_limb_right",
+       "N": 669.0451666428337,
+       "o": [
+        -105.62,
+        -81.392,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "extra",
+       "name": "force:nut_sear",
+       "key": "nut_sear",
+       "N": 524.8,
+       "o": [
+        -192.036,
+        0,
+        13.694
+       ],
+       "d": [
+        -0.042799301,
+        0,
+        0.99908369
+       ],
+       "len": 10.496,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.7,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "extra",
+       "name": "force:sear_trigger",
+       "key": "sear_trigger",
+       "N": 190.1,
+       "o": [
+        -198.973,
+        0,
+        -0.149
+       ],
+       "d": [
+        0.963748222,
+        0,
+        -0.26681335
+       ],
+       "len": 3.802,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.7,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "legend",
+       "name": "force-legend",
+       "key": null,
+       "N": 2000,
+       "o": [
+        -350,
+        -135,
+        -143.228034973
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 40,
+       "meshes": 2,
+       "colour": 16777215,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16777215,
+       "ei": 0.35,
+       "depthTest": false
+      }
+     ],
+     "labels": [
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"nut_sear 525 N <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-192.036,0,13.694]}",
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"nut_string 328 N <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-182.863,0,24.952]}",
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"sear_trigger 190 N <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-198.973,0,-0.149]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label force derived\",\"html\":\"string_on_nut <span class=\\\"muted\\\">on nut</span>: 326.9 N <span class=\\\"prov prov-assumed\\\">assumed</span> <span class=\\\"muted\\\">held</span>\",\"pos\":[-176.325574119,0,24.952]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-70.558298338,95.154834139,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-70.558298338,-95.154834139,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cam_left <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-65.09565858,85.607092084,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_lower: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,85.158,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_upper: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,85.158,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,-85.158,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,-85.158,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_tip_left <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-105.62,81.392,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nock <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-182.863,0,24.952]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nut <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-185.9867,0,16]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"sear <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-195.43266,0,9.59015]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-182.820005365,3.835483289,24.950854533]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-182.820005365,-3.835483289,24.950854533]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"trigger <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-215.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"carriage\",\"pos\":[-19.611754444,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"lever\",\"pos\":[-229.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"midarm\",\"pos\":[-144.391996051,0,-6.45190135]}"
+     ]
+    }
+   },
+   "pin_extra": {
+    "key": "nut_sear",
+    "snap": {
+     "visible": true,
+     "arrows": [
+      {
+       "kind": "frame",
+       "name": "force:string_on_nut",
+       "key": "string_on_nut",
+       "N": 326.8712940730738,
+       "o": [
+        -182.863,
+        0,
+        24.952
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 6.537425881,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:strings_on_axle_left",
+       "key": "strings_on_axle_left",
+       "N": 669.0451666428337,
+       "o": [
+        -65.09565858,
+        85.607092084,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        -0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:strings_on_axle_right",
+       "key": "strings_on_axle_right",
+       "N": 669.0451666428337,
+       "o": [
+        -65.09565858,
+        -85.607092084,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_left",
+       "key": "string_tension_left",
+       "N": 176.67307677190718,
+       "o": [
+        -55.362836188,
+        56.388680677,
+        25.51
+       ],
+       "d": [
+        -0.925073089,
+        -0.379789126,
+        0
+       ],
+       "len": 3.533461535,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_right",
+       "key": "string_tension_right",
+       "N": 176.67307677190718,
+       "o": [
+        -55.362836188,
+        -56.388680677,
+        25.51
+       ],
+       "d": [
+        -0.925073089,
+        0.379789126,
+        0
+       ],
+       "len": 3.533461535,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_left",
+       "key": "cable_tension_left",
+       "N": 493.4924397432258,
+       "o": [
+        -70.558298338,
+        95.154834139,
+        21.29
+       ],
+       "d": [
+        -0.867411469,
+        -0.497591543,
+        0
+       ],
+       "len": 9.869848795,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_right",
+       "key": "cable_tension_right",
+       "N": 493.4924397432258,
+       "o": [
+        -70.558298338,
+        -95.154834139,
+        21.29
+       ],
+       "d": [
+        -0.867411469,
+        0.497591543,
+        0
+       ],
+       "len": 9.869848795,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_left",
+       "key": "pin_load_left",
+       "N": 669.0451666428337,
+       "o": [
+        -65.09565858,
+        85.607092084,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        -0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_right",
+       "key": "pin_load_right",
+       "N": 669.0451666428337,
+       "o": [
+        -65.09565858,
+        -85.607092084,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_left",
+       "key": "tip_on_limb_left",
+       "N": 669.0451666428337,
+       "o": [
+        -105.62,
+        81.392,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        -0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_right",
+       "key": "tip_on_limb_right",
+       "N": 669.0451666428337,
+       "o": [
+        -105.62,
+        -81.392,
+        23.279
+       ],
+       "d": [
+        -0.884091663,
+        0.467313526,
+        0
+       ],
+       "len": 13.380903333,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "extra",
+       "name": "force:nut_sear",
+       "key": "nut_sear",
+       "N": 524.8,
+       "o": [
+        -192.036,
+        0,
+        13.694
+       ],
+       "d": [
+        -0.042799301,
+        0,
+        0.99908369
+       ],
+       "len": 10.496,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.7,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "extra",
+       "name": "force:sear_trigger",
+       "key": "sear_trigger",
+       "N": 190.1,
+       "o": [
+        -198.973,
+        0,
+        -0.149
+       ],
+       "d": [
+        0.963748222,
+        0,
+        -0.26681335
+       ],
+       "len": 3.802,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.7,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "legend",
+       "name": "force-legend",
+       "key": null,
+       "N": 2000,
+       "o": [
+        -350,
+        -135,
+        -143.228034973
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 40,
+       "meshes": 2,
+       "colour": 16777215,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16777215,
+       "ei": 0.35,
+       "depthTest": false
+      }
+     ],
+     "labels": [
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"nut_sear 525 N <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-192.036,0,13.694]}",
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"nut_string 328 N <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-182.863,0,24.952]}",
+      "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"sear_trigger 190 N <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-198.973,0,-0.149]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label force derived\",\"html\":\"nut_sear <span class=\\\"muted\\\">normal on sear</span>: 524.8 N <span class=\\\"prov prov-assumed\\\">assumed</span> <span class=\\\"muted\\\">held</span>\",\"pos\":[-192.485221467,0,24.180382411]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-70.558298338,95.154834139,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-70.558298338,-95.154834139,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cam_left <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-65.09565858,85.607092084,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_lower: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,85.158,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_upper: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,85.158,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,-85.158,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-196.49,-85.158,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_tip_left <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-105.62,81.392,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nock <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-182.863,0,24.952]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nut <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-185.9867,0,16]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"sear <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-195.43266,0,9.59015]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-182.820005365,3.835483289,24.950854533]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-182.820005365,-3.835483289,24.950854533]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"trigger <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-215.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"carriage\",\"pos\":[-19.611754444,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"lever\",\"pos\":[-229.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"midarm\",\"pos\":[-144.391996051,0,-6.45190135]}"
+     ]
+    }
+   }
+  },
+  {
+   "idx": 278,
+   "u": 0.9689795288397834,
+   "unpinned": {
+    "visible": true,
+    "arrows": [
+     {
+      "kind": "frame",
+      "name": "force:string_tension_left",
+      "key": "string_tension_left",
+      "N": 39.37852134701608,
+      "o": [
+       -42.386381553,
+       134.945168892,
+       25.51
+      ],
+      "d": [
+       -0.11943466,
+       -0.992842063,
+       0
+      ],
+      "len": 0.787570427,
+      "meshes": 1,
+      "colour": 689407,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 689407,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:string_tension_right",
+      "key": "string_tension_right",
+      "N": 39.37852134701608,
+      "o": [
+       -42.386381553,
+       -134.945168892,
+       25.51
+      ],
+      "d": [
+       -0.11943466,
+       0.992842063,
+       0
+      ],
+      "len": 0.787570427,
+      "meshes": 1,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:cable_tension_left",
+      "key": "cable_tension_left",
+      "N": 92.55376690203808,
+      "o": [
+       -77.988193126,
+       132.977302922,
+       21.29
+      ],
+      "d": [
+       -0.722993247,
+       -0.690855097,
+       0
+      ],
+      "len": 1.851075338,
+      "meshes": 2,
+      "colour": 689407,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 689407,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:cable_tension_right",
+      "key": "cable_tension_right",
+      "N": 92.55376690203808,
+      "o": [
+       -77.988193126,
+       -132.977302922,
+       21.29
+      ],
+      "d": [
+       -0.722993247,
+       0.690855097,
+       0
+      ],
+      "len": 1.851075338,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:pin_load_left",
+      "key": "pin_load_left",
+      "N": 124.43554482583315,
+      "o": [
+       -70.397844212,
+       125.015739901,
+       23.279
+      ],
+      "d": [
+       -0.58178865,
+       -0.813340007,
+       0
+      ],
+      "len": 2.488710897,
+      "meshes": 2,
+      "colour": 5949690,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 5949690,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:pin_load_right",
+      "key": "pin_load_right",
+      "N": 124.43554482583315,
+      "o": [
+       -70.397844212,
+       -125.015739901,
+       23.279
+      ],
+      "d": [
+       -0.58178865,
+       0.813340007,
+       0
+      ],
+      "len": 2.488710897,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:tip_on_limb_left",
+      "key": "tip_on_limb_left",
+      "N": 121.55381065288508,
+      "o": [
+       -108.424,
+       110.377,
+       23.279
+      ],
+      "d": [
+       -0.600935098,
+       -0.799297822,
+       0
+      ],
+      "len": 2.431076213,
+      "meshes": 2,
+      "colour": 16723285,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16723285,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:tip_on_limb_right",
+      "key": "tip_on_limb_right",
+      "N": 121.55381065288508,
+      "o": [
+       -108.424,
+       -110.377,
+       23.279
+      ],
+      "d": [
+       -0.600935098,
+       0.799297822,
+       0
+      ],
+      "len": 2.431076213,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "legend",
+      "name": "force-legend",
+      "key": null,
+      "N": 2000,
+      "o": [
+       -350,
+       -135,
+       -143.228034973
+      ],
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "len": 40,
+      "meshes": 2,
+      "colour": 16777215,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16777215,
+      "ei": 0.35,
+      "depthTest": false
+     }
+    ],
+    "labels": [
+     "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-77.988193126,-132.977302922,21.29]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"carriage <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-19.177660228,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"lever <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-229.89,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.84,-93.48,4.3]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.84,-93.48,42.5]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"midarm <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-144.134485702,0,-4.533364488]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nut <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-185.9867,0,16]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"sear <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-195.43266,0,9.59015]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-58.552001785,-1.25,24.952]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"trigger <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-215.89,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"cam_left\",\"pos\":[-70.397844212,125.015739901,23.279]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"limb_tip_left\",\"pos\":[-108.424,110.377,23.279]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nock\",\"pos\":[-58.552001785,0,24.952]}"
+    ]
+   },
+   "pin_frame": {
+    "key": "string_tension_left",
+    "snap": {
+     "visible": true,
+     "arrows": [
+      {
+       "kind": "frame",
+       "name": "force:string_tension_left",
+       "key": "string_tension_left",
+       "N": 39.37852134701608,
+       "o": [
+        -42.386381553,
+        134.945168892,
+        25.51
+       ],
+       "d": [
+        -0.11943466,
+        -0.992842063,
+        0
+       ],
+       "len": 0.787570427,
+       "meshes": 1,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_right",
+       "key": "string_tension_right",
+       "N": 39.37852134701608,
+       "o": [
+        -42.386381553,
+        -134.945168892,
+        25.51
+       ],
+       "d": [
+        -0.11943466,
+        0.992842063,
+        0
+       ],
+       "len": 0.787570427,
+       "meshes": 1,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_left",
+       "key": "cable_tension_left",
+       "N": 92.55376690203808,
+       "o": [
+        -77.988193126,
+        132.977302922,
+        21.29
+       ],
+       "d": [
+        -0.722993247,
+        -0.690855097,
+        0
+       ],
+       "len": 1.851075338,
+       "meshes": 2,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_right",
+       "key": "cable_tension_right",
+       "N": 92.55376690203808,
+       "o": [
+        -77.988193126,
+        -132.977302922,
+        21.29
+       ],
+       "d": [
+        -0.722993247,
+        0.690855097,
+        0
+       ],
+       "len": 1.851075338,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_left",
+       "key": "pin_load_left",
+       "N": 124.43554482583315,
+       "o": [
+        -70.397844212,
+        125.015739901,
+        23.279
+       ],
+       "d": [
+        -0.58178865,
+        -0.813340007,
+        0
+       ],
+       "len": 2.488710897,
+       "meshes": 2,
+       "colour": 5949690,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 5949690,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_right",
+       "key": "pin_load_right",
+       "N": 124.43554482583315,
+       "o": [
+        -70.397844212,
+        -125.015739901,
+        23.279
+       ],
+       "d": [
+        -0.58178865,
+        0.813340007,
+        0
+       ],
+       "len": 2.488710897,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_left",
+       "key": "tip_on_limb_left",
+       "N": 121.55381065288508,
+       "o": [
+        -108.424,
+        110.377,
+        23.279
+       ],
+       "d": [
+        -0.600935098,
+        -0.799297822,
+        0
+       ],
+       "len": 2.431076213,
+       "meshes": 2,
+       "colour": 16723285,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16723285,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_right",
+       "key": "tip_on_limb_right",
+       "N": 121.55381065288508,
+       "o": [
+        -108.424,
+        -110.377,
+        23.279
+       ],
+       "d": [
+        -0.600935098,
+        0.799297822,
+        0
+       ],
+       "len": 2.431076213,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "legend",
+       "name": "force-legend",
+       "key": null,
+       "N": 2000,
+       "o": [
+        -350,
+        -135,
+        -143.228034973
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 40,
+       "meshes": 2,
+       "colour": 16777215,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16777215,
+       "ei": 0.35,
+       "depthTest": false
+      }
+     ],
+     "labels": [
+      "{\"ov\":\"forces\",\"cls\":\"ov-label force\",\"html\":\"string_tension_left <span class=\\\"muted\\\">on cam_left</span>: 39.4 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-42.48044476,134.163235845,25.51]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-77.988193126,-132.977302922,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"carriage <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-19.177660228,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"lever <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-229.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.84,-93.48,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.84,-93.48,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"midarm <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-144.134485702,0,-4.533364488]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nut <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-185.9867,0,16]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"sear <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-195.43266,0,9.59015]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-58.552001785,-1.25,24.952]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"trigger <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-215.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"cam_left\",\"pos\":[-70.397844212,125.015739901,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"limb_tip_left\",\"pos\":[-108.424,110.377,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nock\",\"pos\":[-58.552001785,0,24.952]}"
+     ]
+    }
+   },
+   "pin_extra": {
+    "key": null,
+    "snap": null
+   }
+  },
+  {
+   "idx": 371,
+   "u": 1,
+   "unpinned": {
+    "visible": true,
+    "arrows": [
+     {
+      "kind": "frame",
+      "name": "force:string_tension_left",
+      "key": "string_tension_left",
+      "N": 34.242199366724826,
+      "o": [
+       -42.650560071,
+       136.709830888,
+       25.51
+      ],
+      "d": [
+       0,
+       -1,
+       0
+      ],
+      "len": 0.684843987,
+      "meshes": 1,
+      "colour": 689407,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 689407,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:string_tension_right",
+      "key": "string_tension_right",
+      "N": 34.242199366724826,
+      "o": [
+       -42.650560071,
+       -136.709830888,
+       25.51
+      ],
+      "d": [
+       0,
+       1,
+       0
+      ],
+      "len": 0.684843987,
+      "meshes": 1,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:cable_tension_left",
+      "key": "cable_tension_left",
+      "N": 85.39427661925474,
+      "o": [
+       -78.111366656,
+       133.377651902,
+       21.29
+      ],
+      "d": [
+       -0.721295509,
+       -0.692627453,
+       0
+      ],
+      "len": 1.707885532,
+      "meshes": 2,
+      "colour": 689407,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 689407,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:cable_tension_right",
+      "key": "cable_tension_right",
+      "N": 85.39427661925474,
+      "o": [
+       -78.111366656,
+       -133.377651902,
+       21.29
+      ],
+      "d": [
+       -0.721295509,
+       0.692627453,
+       0
+      ],
+      "len": 1.707885532,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:pin_load_left",
+      "key": "pin_load_left",
+      "N": 111.47729758373666,
+      "o": [
+       -70.502531434,
+       125.438905735,
+       23.279
+      ],
+      "d": [
+       -0.556157354,
+       -0.831077011,
+       0
+      ],
+      "len": 2.229545952,
+      "meshes": 2,
+      "colour": 5949690,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 5949690,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:pin_load_right",
+      "key": "pin_load_right",
+      "N": 111.47729758373666,
+      "o": [
+       -70.502531434,
+       -125.438905735,
+       23.279
+      ],
+      "d": [
+       -0.556157354,
+       0.831077011,
+       0
+      ],
+      "len": 2.229545952,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:tip_on_limb_left",
+      "key": "tip_on_limb_left",
+      "N": 110.16244328424449,
+      "o": [
+       -108.487647876,
+       110.696160778,
+       23.279
+      ],
+      "d": [
+       -0.566390425,
+       -0.824137055,
+       0
+      ],
+      "len": 2.203248866,
+      "meshes": 2,
+      "colour": 16723285,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16723285,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "frame",
+      "name": "force:tip_on_limb_right",
+      "key": "tip_on_limb_right",
+      "N": 110.16244328424449,
+      "o": [
+       -108.487647876,
+       -110.696160778,
+       23.279
+      ],
+      "d": [
+       -0.566390425,
+       0.824137055,
+       0
+      ],
+      "len": 2.203248866,
+      "meshes": 2,
+      "colour": 16098596,
+      "opacity": 0.55,
+      "transparent": true,
+      "emissive": 16098596,
+      "ei": 0.35,
+      "depthTest": false
+     },
+     {
+      "kind": "legend",
+      "name": "force-legend",
+      "key": null,
+      "N": 2000,
+      "o": [
+       -350,
+       -135,
+       -143.228034973
+      ],
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "len": 40,
+      "meshes": 2,
+      "colour": 16777215,
+      "opacity": 1,
+      "transparent": false,
+      "emissive": 16777215,
+      "ei": 0.35,
+      "depthTest": false
+     }
+    ],
+    "labels": [
+     "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+     "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-78.111366656,133.377651902,21.29]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-78.111366656,-133.377651902,21.29]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"carriage <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-19.177660228,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"lever <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-229.89,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_lower: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,93.57,4.3]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_upper: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,93.57,42.5]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,-93.57,4.3]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,-93.57,42.5]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"midarm <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-144.134485702,0,-4.533364488]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nut <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-185.9867,0,16]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"sear <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-195.43266,0,9.59015]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-42.675924582,1.25,24.952]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-42.675924582,-1.25,24.952]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"trigger <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-215.89,0,6]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"cam_left\",\"pos\":[-70.502531434,125.438905735,23.279]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"limb_tip_left\",\"pos\":[-108.487647876,110.696160778,23.279]}",
+     "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nock\",\"pos\":[-42.675924582,0,24.952]}"
+    ]
+   },
+   "pin_frame": {
+    "key": "string_tension_left",
+    "snap": {
+     "visible": true,
+     "arrows": [
+      {
+       "kind": "frame",
+       "name": "force:string_tension_left",
+       "key": "string_tension_left",
+       "N": 34.242199366724826,
+       "o": [
+        -42.650560071,
+        136.709830888,
+        25.51
+       ],
+       "d": [
+        0,
+        -1,
+        0
+       ],
+       "len": 0.684843987,
+       "meshes": 1,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:string_tension_right",
+       "key": "string_tension_right",
+       "N": 34.242199366724826,
+       "o": [
+        -42.650560071,
+        -136.709830888,
+        25.51
+       ],
+       "d": [
+        0,
+        1,
+        0
+       ],
+       "len": 0.684843987,
+       "meshes": 1,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_left",
+       "key": "cable_tension_left",
+       "N": 85.39427661925474,
+       "o": [
+        -78.111366656,
+        133.377651902,
+        21.29
+       ],
+       "d": [
+        -0.721295509,
+        -0.692627453,
+        0
+       ],
+       "len": 1.707885532,
+       "meshes": 2,
+       "colour": 689407,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 689407,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:cable_tension_right",
+       "key": "cable_tension_right",
+       "N": 85.39427661925474,
+       "o": [
+        -78.111366656,
+        -133.377651902,
+        21.29
+       ],
+       "d": [
+        -0.721295509,
+        0.692627453,
+        0
+       ],
+       "len": 1.707885532,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_left",
+       "key": "pin_load_left",
+       "N": 111.47729758373666,
+       "o": [
+        -70.502531434,
+        125.438905735,
+        23.279
+       ],
+       "d": [
+        -0.556157354,
+        -0.831077011,
+        0
+       ],
+       "len": 2.229545952,
+       "meshes": 2,
+       "colour": 5949690,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 5949690,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:pin_load_right",
+       "key": "pin_load_right",
+       "N": 111.47729758373666,
+       "o": [
+        -70.502531434,
+        -125.438905735,
+        23.279
+       ],
+       "d": [
+        -0.556157354,
+        0.831077011,
+        0
+       ],
+       "len": 2.229545952,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_left",
+       "key": "tip_on_limb_left",
+       "N": 110.16244328424449,
+       "o": [
+        -108.487647876,
+        110.696160778,
+        23.279
+       ],
+       "d": [
+        -0.566390425,
+        -0.824137055,
+        0
+       ],
+       "len": 2.203248866,
+       "meshes": 2,
+       "colour": 16723285,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16723285,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "frame",
+       "name": "force:tip_on_limb_right",
+       "key": "tip_on_limb_right",
+       "N": 110.16244328424449,
+       "o": [
+        -108.487647876,
+        -110.696160778,
+        23.279
+       ],
+       "d": [
+        -0.566390425,
+        0.824137055,
+        0
+       ],
+       "len": 2.203248866,
+       "meshes": 2,
+       "colour": 16098596,
+       "opacity": 0.55,
+       "transparent": true,
+       "emissive": 16098596,
+       "ei": 0.35,
+       "depthTest": false
+      },
+      {
+       "kind": "legend",
+       "name": "force-legend",
+       "key": null,
+       "N": 2000,
+       "o": [
+        -350,
+        -135,
+        -143.228034973
+       ],
+       "d": [
+        1,
+        0,
+        0
+       ],
+       "len": 40,
+       "meshes": 2,
+       "colour": 16777215,
+       "opacity": 1,
+       "transparent": false,
+       "emissive": 16777215,
+       "ei": 0.35,
+       "depthTest": false
+      }
+     ],
+     "labels": [
+      "{\"ov\":\"forces\",\"cls\":\"ov-label force\",\"html\":\"string_tension_left <span class=\\\"muted\\\">on cam_left</span>: 34.2 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-42.650560071,136.0249869,25.51]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Z up\",\"pos\":[0,0,50]}",
+      "{\"ov\":\"frame\",\"cls\":\"ov-label scale\",\"html\":\"50 mm\",\"pos\":[-325,-110,-128.228034973]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-78.111366656,133.377651902,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"cable_secondary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-78.111366656,-133.377651902,21.29]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"carriage <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-19.177660228,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"lever <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-229.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_lower: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,93.57,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_left_upper: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,93.57,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_lower: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,-93.57,4.3]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"limb_right_upper: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-197.86,-93.57,42.5]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"midarm <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-144.134485702,0,-4.533364488]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"nut <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-185.9867,0,16]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"sear <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-195.43266,0,9.59015]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_left: held: a sim output shown where that sim did not solve <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-42.675924582,1.25,24.952]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"string_primary_right: mirror of +Y (symmetry assumed) <span class=\\\"prov prov-assumed\\\">assumed</span>\",\"pos\":[-42.675924582,-1.25,24.952]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt derived\",\"html\":\"trigger <small title=\\\"held: a sim output shown where that sim did not solve\\\">\u00b7 held <span class=\\\"prov prov-assumed\\\">assumed</span></small>\",\"pos\":[-215.89,0,6]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"cam_left\",\"pos\":[-70.502531434,125.438905735,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"limb_tip_left\",\"pos\":[-108.487647876,110.696160778,23.279]}",
+      "{\"ov\":\"simlines\",\"cls\":\"ov-label pt\",\"html\":\"nock\",\"pos\":[-42.675924582,0,24.952]}"
+     ]
+    }
+   },
+   "pin_extra": {
+    "key": null,
+    "snap": null
+   }
+  }
+ ]
+}
