@@ -51,8 +51,8 @@ def main():
                                                  "ea_kN": float(info["ea_kN"]["default"])}).json()
         S = tl["samples"]
         withpose = [s for s in S if "bolt" in s.get("poses", {})]
-        latch = next(s for s in withpose if s["phase"] == "trigger_pull")
         launch = [s for s in withpose if s["phase"] in ("launch", "after_shot")]
+        latch = launch[0]  # release, t = 0: the bolt still at the latch (no bolt pose in trigger_pull frames)
         # exit: the launch sample nearest the shot's exit time (hud.js shotPoint: point_results of shot_dynamics)
         sp = next((p for p in tl.get("point_results", []) if p.get("sim") == "shot_dynamics"), None)
         texit = sp["values"]["t_exit_ms"]["value"] / 1e3 if sp and "t_exit_ms" in sp.get("values", {}) else None
@@ -61,7 +61,7 @@ def main():
         d = rows_info[min(rows_info, key=lambda g: abs(g - gr))]
         L.append(f"## {gr} gr shot -> drawn design {d['id']} (length {d['length_mm']}, complete {d['mass_gr']:.1f} gr, "
                  f"vanes {d['vane_mass_g']:.3f} g, margin {d['static_margin_cal']:.2f} cal / {d['static_margin_pct_L']:.1f} % L)")
-        for lab, s in (("latch (first trigger_pull frame)", latch), ("exit" + (f" t {texit * 1e3:.3f} ms" if texit else ""), ex)):
+        for lab, s in (("latch (first launch sample, t 0)", latch), ("exit" + (f" t {texit * 1e3:.3f} ms" if texit else ""), ex)):
             P = s["poses"]["bolt"]
             R = rot(P["axis_B"], P["angle_deg"])
             o = np.array(P["origin_B"], float)
