@@ -114,6 +114,20 @@ the plate's `.u.f16` x 455, loaded through the page's own loader from blob: URLs
   360 s on this PC (measured, `scratch/warm.py`: p2_sized ready 420 s, p2_pick 445 s) where its own message expects
   ~70 s. Once that build's disk cache existed, `test_fe_tex.py -k browser_selftest` **passed** (1 passed, 10 min 16 s,
   exit 0) with no wait or threshold changed.
+- Session 5 (12-11 03:04-): the merge gate failed again on `p2_sized did not warm` (conftest's 600 s warm-up, before
+  any browser or GPU-2 code runs). Measured cold `run_build("p2_sized")` in an empty `PX2_TWIN_CACHE_DIR` on a quiet
+  PC (CPU 14 %): 530.6 s under cProfile, of which `string_handover.table` 369 s (`handover_window` 253 s, `sweep`
+  116 s), all in `draw_force` `fsolve` (402 s), `shot_dynamics` 68 s, `latch_contact` 42 s. No GPU-2 file is on that
+  path (`fe_fields` is not called by `run_build`). So every merge of a task that runs the `web/3d` browser tests
+  cold-builds `p2_sized` (the default since TWIN-FIX3, hand-over table since STR-HAND) against a 600 s limit, and
+  fails whenever the PC is loaded. Not changed here (a harness wait and the build's speed belong to main; rule 6).
+  Main (PERF-2) merged in, no conflict. `git diff main -- px2_twin/twin/build.py px2_twin/twin/service.py
+  px2_twin/sims px2_twin/core` is empty: the build is main's code. Merge-like rerun (fresh `PX2_TWIN_CACHE_DIR`,
+  targeted files + `test_fe_live`, 03:15-03:40): every test before the browser self-test passed (18), then its
+  fixture failed `p2_sized did not warm` after 601.95 s (measured); `p2_sized` had only its `.claim` in the cache.
+  So `test_fe_tex.py` cannot pass from a cold cache on this PC on main either, until the hand-over table is cached
+  or computed faster, or the fixture waits longer for a cold default build (coordinator's call, as on 12-09). With a
+  warm cache the self-test passed (session 4).
 
 ## Decisions
 1. **Field without basis tensors (v1.1) answers `not_scalable`, shown baked, instead of the old u_ref x max weight.**
