@@ -149,7 +149,7 @@ window.__lr = null; window.__lrStage = "start";
       const dd = [], far = [];
       for (const kind of ["root", "tip"]) {
         const p = r.patches[kind];
-        const a = p.mesh.geometry.attributes.position.array;
+        const a = p.positions(); // the patch's vertices in the shared patch mesh
         const pts = [];
         const idx = [];
         for (let i = 0; i < p.st.length; i += 37) { pts.push([a[3 * i], a[3 * i + 1], a[3 * i + 2]]); idx.push(i); }

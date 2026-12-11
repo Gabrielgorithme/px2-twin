@@ -165,10 +165,6 @@ export class LimbRootView {
     const list = [];
     for (const x of X) for (const [nf, dz] of R) list.push([base + x, nf, dz]);
     const pts = this._points(anim, lb, sign, list);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(pts.P0), 3));
-    g.setAttribute("feU", new THREE.BufferAttribute(new Float32Array(list.length), 1)); // |eps| / display allowable
-    g.setAttribute("feFlag", new THREE.BufferAttribute(new Float32Array(list.length), 1)); // 0: plain (not held, not masked)
     const m = R.length;
     const ix = [];
     for (let i = 0; i + 1 < X.length; i++) {
@@ -178,15 +174,50 @@ export class LimbRootView {
         ix.push(a, c, b, b, c, d);
       }
     }
-    g.setIndex(ix);
+    // placed in the shared patch mesh by _merge (v0: its first vertex there)
+    const p = { kind, node: lb.node, X, ringN: R.map((r) => Math.max(-RR, Math.min(RR, r[0] / (RR + LIFT) * RR))), ...pts, ix, v0: 0, visible: false, painted: null };
+    p.positions = () => this.patchMesh.geometry.attributes.position.array.subarray(3 * p.v0, 3 * (p.v0 + p.st.length));
+    return p;
+  }
+
+  // All the limbs' root and tip patches in ONE mesh (one draw call: in SwiftShader each extra draw of the FE material
+  // cost ~4 ms of a sample step, LIMB-ROOT-TWIN decision 9); the index holds the shown patches only.
+  _merge() {
+    const P = [];
+    for (const r of this.rigs.values()) P.push(r.patches.root, r.patches.tip);
+    let n = 0;
+    for (const p of P) { p.v0 = n; n += p.st.length; p.painted = null; }
+    const pos = new Float32Array(3 * n);
+    for (const p of P) pos.set(p.P0, 3 * p.v0);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("feU", new THREE.BufferAttribute(new Float32Array(n), 1)); // |eps| / display allowable
+    g.setAttribute("feFlag", new THREE.BufferAttribute(new Float32Array(n), 1)); // 0: plain (not held, not masked)
+    if (this.patchMesh) { this.group.remove(this.patchMesh); this.patchMesh.geometry.dispose(); }
     const mesh = new THREE.Mesh(g, this.mat || undefined);
     mesh.visible = false;
-    mesh.name = `limbroot:${kind}:${lb.node}`;
+    mesh.name = "limbroot:patches";
     mesh.matrixAutoUpdate = false;
     mesh.raycast = noRaycast; // picking stays on the limb
     mesh.frustumCulled = false;
     this.group.add(mesh);
-    return { kind, mesh, X, ringN: R.map((r) => Math.max(-RR, Math.min(RR, r[0] / (RR + LIFT) * RR))), ...pts, painted: null };
+    this.patchMesh = mesh;
+    this.patchList = P;
+    this.indexKey = null;
+    for (const r of this.rigs.values()) { r.serial = -1; r.normals = false; }
+  }
+
+  _setIndex() {
+    const key = this.patchList.map((p) => (p.visible ? 1 : 0)).join("");
+    if (key === this.indexKey) return false;
+    let len = 0;
+    for (const p of this.patchList) if (p.visible) len += p.ix.length;
+    const I = new Uint32Array(len);
+    let o = 0;
+    for (const p of this.patchList) if (p.visible) { for (let i = 0; i < p.ix.length; i++) I[o + i] = p.ix[i] + p.v0; o += p.ix.length; }
+    this.patchMesh.geometry.setIndex(new THREE.BufferAttribute(I, 1));
+    this.indexKey = key;
+    return true;
   }
 
   _lines(anim, lb, sign) {
@@ -233,9 +264,11 @@ export class LimbRootView {
 
   _attach(anim) {
     const limbs = anim?.limbs || {};
+    let changed = false;
     for (const [sid, lb] of Object.entries(limbs)) {
       const r = this.rigs.get(sid);
       if (r && r.lb === lb) continue;
+      changed = true;
       if (r) this._dispose(r);
       const sign = this._sign(anim, lb);
       this.rigs.set(sid, {
@@ -244,10 +277,10 @@ export class LimbRootView {
         lines: this._lines(anim, lb, sign),
       });
     }
+    if (changed) this._merge();
   }
 
   _dispose(r) {
-    for (const p of Object.values(r.patches)) { this.group.remove(p.mesh); p.mesh.geometry.dispose(); }
     this.meshGroup.remove(r.lines.line);
     r.lines.line.geometry.dispose();
   }
@@ -258,7 +291,7 @@ export class LimbRootView {
     if (p.painted === key) return;
     const F = this.data.states[stn][p.kind];
     const x = F.x, E = F.eps_pct, nLev = this.data.n;
-    const fu = p.mesh.geometry.attributes.feU.array;
+    const fu = this.patchMesh.geometry.attributes.feU.array.subarray(p.v0, p.v0 + p.st.length);
     const m = p.ringN.length;
     const disp = this.data.display_allowable_pct;
     let vMax = -Infinity, vMin = Infinity, iMax = 0, iMin = 0;
@@ -282,7 +315,7 @@ export class LimbRootView {
         fu[v] = Math.abs(eps) / disp;
       }
     }
-    p.mesh.geometry.attributes.feU.needsUpdate = true;
+    this.patchMesh.geometry.attributes.feU.needsUpdate = true;
     p.painted = key;
     p.drawn = { state: stn, max_pct: vMax, min_pct: vMin, iMax, iMin };
   }
@@ -290,13 +323,10 @@ export class LimbRootView {
   _pose(anim, r) {
     const lb = r.lb;
     if (r.serial === lb.poseSerial && (!this.smooth || r.normals)) return false;
-    for (const p of Object.values(r.patches)) {
-      const a = p.mesh.geometry.attributes.position;
-      anim.poseLimbPoints(lb, p.P0, p.st, p.off, a.array);
-      a.needsUpdate = true;
-      // flat shading (the FE view's choice when its parts draw flat) takes its normals from the screen: none to compute
-      if (this.smooth) p.mesh.geometry.computeVertexNormals();
-    }
+    for (const p of Object.values(r.patches)) anim.poseLimbPoints(lb, p.P0, p.st, p.off, p.positions());
+    this.patchMesh.geometry.attributes.position.needsUpdate = true;
+    // flat shading (the FE view's choice when its parts draw flat) takes its normals from the screen: none to compute;
+    // smooth: the shared mesh's normals once per sync (sync), after every limb is posed
     r.normals = this.smooth;
     const la = r.lines.line.geometry.attributes.position;
     anim.poseLimbPoints(lb, r.lines.P0, r.lines.st, r.lines.off, la.array);
@@ -311,7 +341,7 @@ export class LimbRootView {
     if (!m) return;
     this.mat = m;
     this.smooth = !m.flatShading;
-    for (const r of this.rigs.values()) for (const p of Object.values(r.patches)) if (p.mesh.material !== m) p.mesh.material = m;
+    if (this.patchMesh && this.patchMesh.material !== m) this.patchMesh.material = m;
   }
 
   // Before every render. feOn: the FE stress colours are shown; mesh: the FE mesh overlay's material, or null (off).
@@ -337,7 +367,7 @@ export class LimbRootView {
       const vis = r.lb.part.mesh.visible && !r.lb.part.hiddenFor;
       const show = feOn && !!stn && vis && !!this.mat;
       for (const p of Object.values(r.patches)) {
-        p.mesh.visible = show;
+        p.visible = show;
         if (show) this._paint(p, stn);
       }
       r.lines.line.visible = !!mesh && vis;
@@ -346,6 +376,9 @@ export class LimbRootView {
       this._state[r.node] = { limb: r.sid, case: sum?.load_case ?? null, state: stn, shown: show, sign: r.sign,
         reason: feOn && !stn ? `no LIMB-ROOT state beside ${sum?.load_case ?? "this case"}: root and tip stay masked (dark grey)` : null };
     }
+    const reindexed = this._setIndex();
+    this.patchMesh.visible = this.patchList.some((p) => p.visible);
+    if ((posed || reindexed) && this.smooth && this.patchMesh.visible) this.patchMesh.geometry.computeVertexNormals();
     this.group.visible = !!feOn;
     this.meshGroup.visible = !!mesh;
     if (posed) {
@@ -376,9 +409,9 @@ export class LimbRootView {
     for (const r of this.rigs.values()) {
       const P = {};
       for (const [k, p] of Object.entries(r.patches)) {
-        const a = p.mesh.geometry.attributes.position.array;
+        const a = p.positions();
         const at = (i) => (i == null ? null : [a[3 * i], a[3 * i + 1], a[3 * i + 2]].map((v) => Number(v.toFixed(3))));
-        P[k] = { visible: p.mesh.visible, n_vertices: p.st.length, drawn: p.drawn ? { state: p.drawn.state, max_pct: p.drawn.max_pct, min_pct: p.drawn.min_pct, at_max: at(p.drawn.iMax), at_min: at(p.drawn.iMin), st_max: p.st[p.drawn.iMax] - (k === "root" ? r.lb.s0 : r.lb.sT), st_min: p.st[p.drawn.iMin] - (k === "root" ? r.lb.s0 : r.lb.sT) } : null };
+        P[k] = { visible: p.visible, n_vertices: p.st.length, drawn: p.drawn ? { state: p.drawn.state, max_pct: p.drawn.max_pct, min_pct: p.drawn.min_pct, at_max: at(p.drawn.iMax), at_min: at(p.drawn.iMin), st_max: p.st[p.drawn.iMax] - (k === "root" ? r.lb.s0 : r.lb.sT), st_min: p.st[p.drawn.iMin] - (k === "root" ? r.lb.s0 : r.lb.sT) } : null };
       }
       limbs[r.node] = { sid: r.sid, sign: r.sign, serial: r.serial, lines: { visible: r.lines.line.visible, n_segments: r.lines.nSegments }, patches: P, ...this._state[r.node] };
     }
