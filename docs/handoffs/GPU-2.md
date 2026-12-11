@@ -128,6 +128,15 @@ the plate's `.u.f16` x 455, loaded through the page's own loader from blob: URLs
   So `test_fe_tex.py` cannot pass from a cold cache on this PC on main either, until the hand-over table is cached
   or computed faster, or the fixture waits longer for a cold default build (coordinator's call, as on 12-09). With a
   warm cache the self-test passed (session 4).
+- Session 6 (12-11 04:04-): main (GPU-3: held-face fade, band-edge smoothing, legend-true colours) merged in. Two
+  conflicts, both sides kept: `fe_stress.js` sets GPU-3's uniforms (`uFeHeldDim`, `uFeEdgeAA`, `uFeTrue`) on every
+  material and keeps GPU-2's mode-2 branch (`uFeScale` 1.0 for a multi-load field, basis bound, weights set);
+  `fe_check.js` keeps both check functions, GPU-2's `superpositionChecks` as section 10 and GPU-3's `gpu3Checks` as
+  section 11, both required by `res.pass`. GPU-3's options are off by default, so the program counts GPU-2 checks
+  (`px2-fe-[12]` cache keys) are unchanged; with an option on the key gains `-e`/`-t` and still matches.
+  Targeted files: 31 passed; the browser self-test's fixture failed `p2_sized did not warm` once more (cold build of
+  main's code, 600 s wait; the build finished at 04:53, just after). Rerun on that warm cache:
+  `test_fe_tex.py -k browser_selftest` **passed** (1 passed, 874 s, exit 0), `superposition_ok` and `gpu3_ok` both true.
 
 ## Decisions
 1. **Field without basis tensors (v1.1) answers `not_scalable`, shown baked, instead of the old u_ref x max weight.**
