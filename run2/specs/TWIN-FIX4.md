@@ -22,11 +22,19 @@ audit (`run2_state/IDEAS.md` 12-11, TWIN-GAB4 entries). They are batched to save
 4. **String end eyes round the cam posts** (primary end eye, cable H1 eye; CAD-STR, in the cam frame). This is a
    visual addition that Gabriel asked for in TWIN-GAB4 item 1 (strings round the cams), so it is allowed in the default
    view.
-5. **[Only if the coordinator adds Gabriel's quoted word here] Test edits:** none yet. Do not edit any test.
+5. **Release block allowable 1000 → 503 MPa (7075-T6), authorised test edit.** Gabriel 12-11, quoted: "Release
+   block value should be updated."
+   - Re-export the twin's TriggerReleaseBlock field with allowable_MPa 503.
+   - Update the pinned 1000.0 in `tests/test_fe_trig.py` line 21 (TriggerReleaseBlock#1) to 503.
+   - Line 150 (`release_block_vm < 1000.0`) judges the same block against the old steel. Set it to 503 as well.
+   - If the block's stress then exceeds 503, do not loosen anything: stop with `needs_human` and the numbers.
+   - The NutV2 row and the other 1000 values stay: they are other parts.
+   - Gabriel 12-11: "Let's not add another test for the mesh". So no mesh-on speed check. No other test edit is
+     authorised.
 
 ## Rules
 - The twin look is locked (DESIGN_LOCK §1): nothing else visual changes by default.
-- No threshold, gate or test changed.
+- No threshold, gate or test changed, except item 5.
 - Labels honest.
 - No test sprawl: at most one small check per item.
 
