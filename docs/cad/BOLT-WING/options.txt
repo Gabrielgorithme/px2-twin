@@ -1,0 +1,51 @@
+BOLT-WING options, twin build p2_sized; latched x -182.863 (latch_contact of this preset, first trigger_pull frame (simulated)); E_shot 14.308 J; EA 300 kN, zeta 0.05. Vane trailing edge xi 28.0 (x_B -153.635).
+
+## String reach at the vane station (simulated, draw_force string path, brace to full draw)
+  string centre x at the nock over the stroke -183.64 .. -45.14; string half leaves the nock swept 1.0 .. 66.7 deg forward of the y axis
+  |y|   3.0: string centreline reaches xi    1.26 at most -> gap to the vane trailing edge  25.24 (cord radius 1.5 taken off)
+  |y|   6.0: string centreline reaches xi    8.21 at most -> gap to the vane trailing edge  18.29 (cord radius 1.5 taken off)
+  |y|  10.0: string centreline reaches xi   17.48 at most -> gap to the vane trailing edge   9.02 (cord radius 1.5 taken off)
+  |y|  12.5: string centreline reaches xi   23.27 at most -> gap to the vane trailing edge   3.23 (cord radius 1.5 taken off)
+
+## Options (vane geometry and mass assumed)
+  A: Trident, printed: 3 vanes at 0 / +60 / -60 deg on a printed half-shell (PLA, PX2 Materials card 1.24)
+     vanes 3 at (0, 60, -60) deg, root chord 36.0, tip chord 12.0, height 8.0, thickness 0.8, rho 1.24; area 192 mm2 each; base 0.240 g; total 0.871 g (13.4 gr); tip radius 10.5; xi 28.0..64.0
+     make: FDM print on its back (vanes up), 0.4 nozzle, 2 perimeters; slide-fit on the shaft, CA glue
+     smallest gap vane surface to string over the stroke (simulated path, string centre 0.11 below the axis): 4.14
+  B: Trident, bought: 3 cut-down 1.5 in. moulded vanes at 0 / +60 / -60 deg, glued in a printed jig
+     vanes 3 at (0, 60, -60) deg, root chord 38.0, tip chord 12.0, height 8.0, thickness 0.6, rho 1.2; area 200 mm2 each; base 0.000 g; total 0.492 g (7.6 gr); tip radius 10.5; xi 28.0..66.0
+     make: buy 1.5 in. low-profile vanes, trim height to 8 with scissors on a printed template, CA in a printed 3-slot jig
+     smallest gap vane surface to string over the stroke (simulated path, string centre 0.11 below the axis): 4.24
+  C: V pair, film: 2 PET film vanes at +45 / -45 deg on a folded 3 mm base tab
+     vanes 2 at (45, -45) deg, root chord 45.0, tip chord 18.0, height 10.0, thickness 0.25, rho 1.39; area 315 mm2 each; base 0.094 g; total 0.353 g (5.4 gr); tip radius 12.5; xi 28.0..73.0
+     make: cut 0.25 PET film (overhead-sheet class) on a printed template, fold a 3 mm tab, CA in a printed 2-slot jig
+     smallest gap vane surface to string over the stroke (simulated path, string centre 0.11 below the axis): 6.66
+
+## Per bolt: mass, launch speed (simulated), stability (assumed Barrowman)
+  bolt  option  mass g   gr     v m/s   dv m/s  dv %  dv direct  KE J | CG from tip  CP from tip  margin cal  % L  FOC %  | with body lift a 5 deg: margin cal  % L
+  B154  -        9.979  154.0    48.62    0.00   0.00    0.00  11.796 |       97.3         6.7     -18.13 -46.1   0.48 |      -3.51  -8.9
+  B154  A       10.850  167.4    47.18   -1.44  -2.97   -1.45  12.075 |      102.0       134.4       6.49  16.5  -1.90 |       4.99  12.7
+  B154  B       10.471  161.6    47.79   -0.83  -1.71   -0.83  11.958 |      100.0       133.6       6.71  17.1  -0.90 |       5.25  13.3
+  B154  C       10.332  159.4    48.02   -0.60  -1.23   -0.60  11.914 |       99.2       129.8       6.12  15.6  -0.47 |       4.86  12.4
+  B250  -       16.202  250.0    40.27    0.00   0.00    0.00  13.139 |      100.0         6.7     -18.67 -46.2   0.47 |      -3.54  -8.8
+  B250  A       17.073  263.5    39.38   -0.89  -2.21   -0.90  13.240 |      103.1       139.3       7.24  17.9  -1.07 |       5.59  13.9
+  B250  B       16.694  257.6    39.76   -0.51  -1.26   -0.51  13.198 |      101.8       138.4       7.33  18.1  -0.41 |       5.72  14.2
+  B250  C       16.555  255.5    39.91   -0.37  -0.91   -0.37  13.182 |      101.2       134.6       6.68  16.5  -0.13 |       5.29  13.1
+  B400  -       25.920  400.0    32.60    0.00   0.00    0.00  13.770 |       91.0         6.7     -16.86 -45.9   0.50 |      -3.45  -9.4
+  B400  A       26.791  413.4    32.09   -0.51  -1.55   -0.51  13.794 |       92.7       123.0       6.08  16.5  -0.41 |       4.88  13.3
+  B400  B       26.412  407.6    32.31   -0.29  -0.88   -0.29  13.784 |       91.9       122.2       6.05  16.5  -0.01 |       4.89  13.3
+  B400  C       26.273  405.4    32.39   -0.21  -0.64   -0.21  13.780 |       91.6       118.3       5.34  14.5   0.15 |       4.38  11.9
+
+## Complete bolt held at its target mass: rod shortened by the vane mass (length_for_mass), option A
+  B154: length 196.5 -> 180.7 (-15.8), complete 9.979 g (154.0 gr), v 48.62 m/s (the twin's row), margin 5.29 cal / 14.6 % L, with body lift 4.17 cal / 11.5 % L
+  B250: length 201.9 -> 191.9 (-10.0), complete 16.202 g (250.0 gr), v 40.27 m/s (the twin's row), margin 6.46 cal / 16.8 % L, with body lift 5.07 cal / 13.2 % L
+  B400: length 183.8 -> 178.1 (-5.7), complete 25.920 g (400.0 gr), v 32.60 m/s (the twin's row), margin 5.63 cal / 15.8 % L, with body lift 4.57 cal / 12.8 % L
+
+## Sensitivity (B250, option A): one input at a time over its real spread
+  height 8 -> 6              margin   5.60 cal ( -22.6 %), v  39.53 m/s (+0.36 %)
+  height 8 -> 10             margin   8.07 cal ( +11.5 %), v  39.24 m/s (-0.36 %)
+  root chord 36 -> 28        margin   7.97 cal ( +10.1 %), v  39.48 m/s (+0.24 %)
+  thickness 0.8 -> 1.2       margin   7.05 cal (  -2.6 %), v  39.10 m/s (-0.71 %)
+  vane station xi 28 -> 40   margin   5.20 cal ( -28.1 %), v  39.38 m/s (+0.00 %)
+  string EA 150 kN: B250 bare 38.96, with A 38.23 m/s (dv -0.73)
+  string EA 600 kN: B250 bare 41.02, with A 40.03 m/s (dv -0.99)
