@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<rect x="5" y="5" width="287" height="200" fill="white" stroke="#000" stroke-width="0.5"/>
+<text x="10.00" y="13.00" font-family="Arial" font-size="4.2" text-anchor="start" font-weight="bold">PX2 BoltFletch: print and glue (BOLT-VANES, 2026-12-11)</text>
+<text x="10.00" y="18.00" font-family="Arial" font-size="2.6" text-anchor="start">PLA, 0.4 nozzle, 0.12 layers, 2 perimeters (the 0.6 wall and 0.8 vanes are solid), 100 % infill; part 556 mm³ ≈ 0.69 g + ≈ 0.06 g CA. Fits every bolt (B154 / B250 / B400: same Ø5 shaft).</text>
+<polygon points="71.948,81.000 71.772,80.507 71.575,80.021 71.358,79.544 71.121,79.077 70.865,78.619 70.590,78.173 70.297,77.739 69.986,77.317 69.658,76.908 69.313,76.514 68.953,76.134 68.576,75.769 68.185,75.421 67.780,75.088 67.361,74.774 66.929,74.476 66.486,74.197 66.031,73.937 65.566,73.696 65.091,73.474 64.607,73.272 64.115,73.091 63.617,72.930 63.112,72.790 62.601,72.671 62.087,72.574 61.568,72.498 61.047,72.444 60.524,72.411 60.000,72.400 59.476,72.411 58.953,72.444 58.432,72.498 57.913,72.574 57.399,72.671 56.888,72.790 56.383,72.930 55.885,73.091 55.393,73.272 54.909,73.474 54.434,73.696 53.969,73.937 53.514,74.197 53.071,74.476 52.639,74.774 52.220,75.088 51.815,75.421 51.424,75.769 51.047,76.134 50.687,76.514 50.342,76.908 50.014,77.317 49.703,77.739 49.410,78.173 49.135,78.619 48.879,79.077 48.642,79.544 48.425,80.021 48.228,80.507 48.052,81.000 50.617,81.000 50.780,80.638 50.957,80.282 51.147,79.934 51.351,79.593 51.568,79.261 51.798,78.937 52.040,78.622 52.294,78.317 52.560,78.023 52.837,77.738 53.125,77.465 53.424,77.203 53.732,76.953 54.050,76.715 54.377,76.490 54.712,76.278 55.056,76.078 55.407,75.893 55.765,75.721 56.129,75.563 56.499,75.420 56.875,75.291 57.255,75.176 57.639,75.077 58.027,74.993 58.418,74.923 58.812,74.869 59.207,74.831 59.603,74.808 60.000,74.800 60.397,74.808 60.793,74.831 61.188,74.869 61.582,74.923 61.973,74.993 62.361,75.077 62.745,75.176 63.125,75.291 63.501,75.420 63.871,75.563 64.235,75.721 64.593,75.893 64.944,76.078 65.288,76.278 65.623,76.490 65.950,76.715 66.268,76.953 66.576,77.203 66.875,77.465 67.163,77.738 67.440,78.023 67.706,78.317 67.960,78.622 68.202,78.937 68.432,79.261 68.649,79.593 68.853,79.934 69.043,80.282 69.220,80.638 69.383,81.000" fill="#f4c7a8" stroke="#000" stroke-width="0.3"/>
+<polygon points="58.400,72.600 58.400,43.000 61.600,43.000 61.600,72.600" fill="#f4c7a8" stroke="#000" stroke-width="0.3"/>
+<polygon points="69.939,77.414 95.573,62.614 97.173,65.386 71.539,80.186" fill="#f4c7a8" stroke="#000" stroke-width="0.3"/>
+<polygon points="48.461,80.186 22.827,65.386 24.427,62.614 50.061,77.414" fill="#f4c7a8" stroke="#000" stroke-width="0.3"/>
+<circle cx="60" cy="85" r="10.0" fill="none" stroke="#555" stroke-width="0.2" stroke-dasharray="1,0.6"/>
+<line x1="12.000" y1="85.000" x2="108.000" y2="85.000" stroke="#555" stroke-width="0.15" stroke-dasharray="3,1,0.5,1"/>
+<line x1="60.000" y1="101.000" x2="60.000" y2="37.000" stroke="#555" stroke-width="0.15" stroke-dasharray="3,1,0.5,1"/>
+<line x1="42.000" y1="81.000" x2="78.000" y2="81.000" stroke="#1f5fa8" stroke-width="0.4"/>
+<text x="78.80" y="82.00" font-family="Arial" font-size="2.2" text-anchor="start">print bed (flat faces, 1.0 above axis)</text>
+<text x="60.00" y="105.00" font-family="Arial" font-size="2.8" text-anchor="middle" font-weight="bold">Section A-A, looking forward, scale 4:1</text>
+<text x="73.20" y="76.20" font-family="Arial" font-size="2.2" text-anchor="start">bore Ø5.1, wall 0.6</text>
+<text x="62.40" y="41.40" font-family="Arial" font-size="2.2" text-anchor="start">top vane, r 10.5</text>
+<text x="91.60" y="62.60" font-family="Arial" font-size="2.2" text-anchor="start">60°</text>
+<text x="20.80" y="62.60" font-family="Arial" font-size="2.2" text-anchor="start">60°</text>
+<text x="16.00" y="94.60" font-family="Arial" font-size="2.2" text-anchor="start">vanes 0.8 thick, root fused into the saddle wall</text>
+<line x1="125.000" y1="58.000" x2="161.000" y2="58.000" stroke="#000" stroke-width="0.25"/>
+<line x1="125.000" y1="66.000" x2="161.000" y2="66.000" stroke="#000" stroke-width="0.25"/>
+<line x1="161.000" y1="57.000" x2="265.000" y2="57.000" stroke="#000" stroke-width="0.25"/>
+<line x1="161.000" y1="67.000" x2="265.000" y2="67.000" stroke="#000" stroke-width="0.25"/>
+<line x1="161.000" y1="57.000" x2="161.000" y2="67.000" stroke="#000" stroke-width="0.25"/>
+<line x1="125.000" y1="58.000" x2="125.000" y2="66.000" stroke="#000" stroke-width="0.4"/>
+<line x1="265.000" y1="57.000" x2="265.000" y2="67.000" stroke="#000" stroke-width="0.15" stroke-dasharray="1,1"/>
+<text x="143.00" y="63.00" font-family="Arial" font-size="2.0" text-anchor="middle">tang (flats vertical)</text>
+<polygon points="183.000,60.000 255.000,60.000 255.000,55.700 183.000,55.700" fill="#f4c7a8" stroke="#000" stroke-width="0.3"/>
+<polygon points="183.000,55.700 183.000,41.000 207.000,41.000 251.100,55.700" fill="#f4c7a8" stroke="#000" stroke-width="0.3"/>
+<line x1="122.000" y1="62.000" x2="269.000" y2="62.000" stroke="#555" stroke-width="0.15" stroke-dasharray="3,1,0.5,1"/>
+<line x1="125.000" y1="58.000" x2="125.000" y2="34.000" stroke="#000" stroke-width="0.15"/>
+<line x1="183.000" y1="41.000" x2="183.000" y2="34.000" stroke="#000" stroke-width="0.15"/>
+<line x1="125.000" y1="35.000" x2="183.000" y2="35.000" stroke="#000" stroke-width="0.2"/>
+<text x="154.00" y="34.00" font-family="Arial" font-size="2.3" text-anchor="middle" font-weight="bold">29.0 tang rear face → saddle and vane trailing edges</text>
+<line x1="255.000" y1="55.700" x2="255.000" y2="39.000" stroke="#000" stroke-width="0.15"/>
+<line x1="183.000" y1="39.000" x2="255.000" y2="39.000" stroke="#000" stroke-width="0.2"/>
+<text x="219.00" y="38.40" font-family="Arial" font-size="2.2" text-anchor="middle">saddle 36.0</text>
+<text x="195.00" y="40.00" font-family="Arial" font-size="2.2" text-anchor="middle">tip chord 12.0</text>
+<text x="184.00" y="49.00" font-family="Arial" font-size="2.2" text-anchor="start">8 high</text>
+<text x="197.00" y="72.00" font-family="Arial" font-size="2.8" text-anchor="middle" font-weight="bold">Side view (bolt in its gauge position), scale 2:1; ±60° vanes hidden</text>
+<polygon points="44.000,160.000 110.000,160.000 110.000,157.100 52.000,157.100 52.000,142.000 44.000,142.000" fill="#d8e4f2" stroke="#000" stroke-width="0.3"/>
+<polygon points="110.000,145.200 120.000,145.200 120.000,134.000 104.000,134.000 104.000,145.200" fill="#d8e4f2" stroke="#000" stroke-width="0.3"/>
+<line x1="104.000" y1="145.200" x2="104.000" y2="157.100" stroke="#000" stroke-width="0.3"/>
+<line x1="49.000" y1="152.000" x2="124.000" y2="152.000" stroke="#555" stroke-width="0.15" stroke-dasharray="3,1,0.5,1"/>
+<text x="48.00" y="140.50" font-family="Arial" font-size="2.1" text-anchor="middle">end wall at 0; rear 18: slot 2.6 wide, floor 2.05 below axis (tang flats)</text>
+<text x="81.00" y="161.10" font-family="Arial" font-size="2.1" text-anchor="middle">U channel R2.55 (Ø5.1), floor on the axis −2.55</text>
+<text x="112.00" y="132.50" font-family="Arial" font-size="2.1" text-anchor="middle">two teeth, slot 0.9 for the top vane</text>
+<line x1="52.000" y1="163.000" x2="110.000" y2="163.000" stroke="#000" stroke-width="0.2"/>
+<text x="81.00" y="167.00" font-family="Arial" font-size="2.3" text-anchor="middle" font-weight="bold">29.0 end wall → front face (= ξ 29)</text>
+<text x="81.00" y="172.00" font-family="Arial" font-size="2.8" text-anchor="middle" font-weight="bold">Stop gauge (print in PLA, open side up), centre section, scale 2:1</text>
+<text x="125.00" y="100.00" font-family="Arial" font-size="2.35" text-anchor="start">1. Print the fletch standing on its two flat faces (arch and vanes up). No supports.</text>
+<text x="125.00" y="105.00" font-family="Arial" font-size="2.35" text-anchor="start">2. Bore check: it must slide on a Ø5 shaft with light friction; open it with a hand-held 5.1 drill if tight.</text>
+<text x="125.00" y="110.00" font-family="Arial" font-size="2.35" text-anchor="start">   (the opening below is 4.69 wide: slide the saddle on over the bolt tip, do not snap it over the shaft)</text>
+<text x="125.00" y="115.00" font-family="Arial" font-size="2.35" text-anchor="start">3. Print the stop gauge. Lay the bolt in it: tang in the end-wall slot (flats vertical),</text>
+<text x="125.00" y="120.00" font-family="Arial" font-size="2.35" text-anchor="start">   rear face against the end wall, shaft in the U channel.</text>
+<text x="125.00" y="125.00" font-family="Arial" font-size="2.35" text-anchor="start">4. Degrease the shaft from 29 to 65 mm ahead of the rear face (IPA).</text>
+<text x="125.00" y="130.00" font-family="Arial" font-size="2.35" text-anchor="start">5. Slide the fletch on from the tip, top vane up, back until its rear face touches the</text>
+<text x="125.00" y="135.00" font-family="Arial" font-size="2.35" text-anchor="start">   gauge front face with the top vane in the 0.9 slot between the teeth: ξ 29.0, top vane</text>
+<text x="125.00" y="140.00" font-family="Arial" font-size="2.35" text-anchor="start">   on the tang flats, ±60° vanes follow by themselves.</text>
+<text x="125.00" y="145.00" font-family="Arial" font-size="2.35" text-anchor="start">6. Wick thin CA at both saddle ends (≈ 0.02 g per vane in the mass count), 1 min, lift out.</text>
+<text x="125.00" y="150.00" font-family="Arial" font-size="2.35" text-anchor="start">7. Check: trailing edges 29.0 ± 0.3 from the rear face (calipers); top vane plane = tang flat plane.</text>
+<text x="125.00" y="155.00" font-family="Arial" font-size="2.35" text-anchor="start">8. Weigh: complete bolt 154 / 250 / 400 gr ± 2 % (rod cut net of the fletch).</text>
+<text x="125.00" y="168.00" font-family="Arial" font-size="2.2" text-anchor="start">Clearances in PX2 Load (CAD): BoltHoldArm 2.13, NutV2 26.8 static (≥ 21.5 swept),</text>
+<text x="125.00" y="172.00" font-family="Arial" font-size="2.2" text-anchor="start">string 7.13 at the latch, BoltGuide 1.66 minimum over the whole stroke.</text>
+</svg>

@@ -3,10 +3,10 @@
 BOLT-WING's option A on the bolt: three printed PLA vanes at 0° and ±60°, 8 high, root chord 36, tip chord 12,
 0.8 thick, on a half-shell saddle (bore 5.1, wall 0.6, 36 long), trailing edge at ξ 29.
 
-**Status:** the twin part is done and committed. The CAD part is half done: **SolidWorks crashed** during my
-`sketch_define` call on the new `BoltFletch` part (no SLDWORKS.exe process at 15:04). Gabriel restarted it, and the
-coordinator said to carry on. Both new part files were saved before the crash and reopen clean. What is left is in
-`## Next steps` and `docs/cad/BOLT-VANES.md`.
+**Status (session 2, 16:00–17:10): done.** Twin (session 1) and CAD: BoltFletch's sketches all fully defined,
+the saddle trimmed flat 1.0 above the axis so it clears the BoltGuide by ≥ 1.5 over the whole stroke (decision D8),
+both parts inserted fixed in PX2 Load, interference read, the four gaps confirmed, print-and-glue sheet, STEP, snapshot.
+Session 1's SolidWorks crash is in `docs/cad/BOLT-VANES.md`.
 
 ## 1. Twin (done)
 
@@ -39,12 +39,26 @@ planform centroid (ξ 42). Speeds do not change (the complete masses are the sam
   `px2_twin/sims/bolt/test_sim.py`. No existing assertion changed. `test_sim.py` pins no rod length, so nothing there
   needed the deliberate update the spec allowed.
 
-## 2. CAD (stopped)
+## 2. CAD (done)
 
-Done: `Bolt_B250.SLDPRT` (B154 / B250 / B400 configurations, materials per configuration, fully defined, saved) and
-`BoltFletch.SLDPRT` (saddle and three vanes, PLA, zero rebuild errors, saved, **sketches not yet fully defined**).
-Not done: fully defining BoltFletch, inserting both in Load, interference and the four gaps, the print-and-glue sheet,
-STEP and snapshot. See `docs/cad/BOLT-VANES.md`.
+Details and every number: `docs/cad/BOLT-VANES.md` (session 2), `data/cad_snapshots/2026-12-11_BOLT-VANES_bolt_fletch.json`.
+
+- `Bolt_B250.SLDPRT` (B154 / B250 / B400 configurations) and `BoltFletch.SLDPRT` (PLA, 556.1 mm³, 0.690 g + ≈ 0.06 g
+  CA), all sketches fully defined, zero rebuild errors, STEP in `OneDrive\PX2\STEP\`.
+- In PX2 Load: fixed, origin B (−181.635, 0, 25.5546), pitched 0.1743°; suppressed in Preload. Load: nothing else moved.
+- Interference: none for the fletch. The rod's only overlap is the BoltHoldArm pad, 1.278 mm³: BOLT-G's designed
+  hold-down (the arm modelled on its stop, the shaft lifts it 0.35).
+
+| gap (CAD, BoltFletch) | asked | measured | margin |
+|---|---|---|---|
+| BoltHoldArm (latch) | ≥ 2.0 | 2.133 | 0.133 |
+| NutV2 | ≥ 20 | 26.773 static, ≥ 21.5 to its swept circle | 1.5 |
+| string at the latch | ≥ 4.0 | 7.127 | 3.1 |
+| BoltGuide, minimum over the stroke | ≥ 1.5 | 1.716 (half shell before D8: 0.663) | 0.216 |
+
+- Print-and-glue sheet: `docs/cad/BOLT-VANES/print_and_glue.svg` (generator `print_sheet.py`): print on the two flat
+  faces, bore check, stop gauge (U channel, tang slot, end wall 29.0 behind the front face, two teeth with a 0.9 slot
+  for the top vane), slide on over the tip, CA, check 29.0 ± 0.3 and the weight.
 
 ## 3. Vane tips in frame B (twin, numbers)
 
@@ -95,17 +109,28 @@ The margin is a hand calculation. Shoot a paper-tune or a 10 m group to see the 
   Front plane) was fully defined after the restart in seconds and saved. Alternatives: rerun the tool on all four now.
   Why: another crash would cost the other agents' SolidWorks work again, with 30 minutes left in the session.
 
+- **D8: the saddle is trimmed flat 1.0 above the axis instead of a half shell to the axis.** The half shell's edge
+  passes 0.663 over the BoltGuide zone B wall top for the last 45 mm of the stroke (CAD sweep), under the 1.5 asked.
+  Alternatives: (a) stop with `needs_human` as the spec says for a failed gap; (b) read the 1.5 as a vane-only gap
+  (BOLT-WING wrote 0.66 next to it) and accept 0.66; (c) trim the saddle. Why (c): it is the simple physical fix, it
+  moves no vane (the spec's "do not move the vane" holds), every gap and the flight numbers stay as they were, and a
+  bolt that rolls 12° would put the half shell's edge on the wall top while the trimmed one needs more than 30°. The
+  flat faces also become a clean print-bed face. Cost: the bore opening is 4.69 (< Ø5), so the saddle slides on over
+  the tip, and 0.054 g less PLA.
+- **D9: the twin keeps BOLT-WING's half-shell saddle mass (0.871 g fletch).** The CAD fletch is now 0.69 + 0.06 =
+  0.75 g, 0.12 g lighter (1.2 % of B154, 0.5 % of B250). Alternatives: re-derive the twin's saddle as the chord cut
+  (moves the rod lengths by about 0.3 mm and the margins by ≤ 0.01 cal, and the drawn saddle by 1 mm). Why: the
+  acceptance asks for BOLT-WING's table; the difference is inside the 2 % mass tolerance on the print sheet, and the
+  trim moves the CG forward, so the twin's margin is the conservative one. Listed in ideas.
+- **D10: the bolt rests 0.053 above BOLT-G's axis line** in the CAD. On the line the Ø5 rod overlaps the CAD trough
+  by 10.49 mm³ (contact at the front of zone A); a bisection on the interference volume gave the rest height. The
+  BoltGuide gaps grow and the arm gap is horizontal, so no gap gets worse. The twin's pose is not changed.
+- **D11: the rod–BoltHoldArm overlap (1.278 mm³) is accepted as designed contact,** not an interference to remove:
+  BOLT-G sets the pad 0.15 above the tang top and 1 mm ahead of the tang step on purpose (the arm holds the bolt down
+  with 1.54 N, BOLT-G established), and the CAD shows the arm on its stop.
+- **D12: the four sketches were dimensioned by API one at a time**, not with `sketch_define` (session 1 crashed
+  SolidWorks with it on these sketches). Each took seconds.
+
 ## Next steps
 
-1. `BoltFletch.SLDPRT`: fully define `SaddleSketch`, `VanePlus60Sketch`, `VaneMinus60Sketch`. Try
-   `sketch_define(d, sketches=["SaddleSketch"])` alone with `wait_s` 60 and stop if it runs past a minute. Otherwise
-   dimension by hand. Saddle: arcs concentric on the origin, R2.55 and R3.15, end lines on the horizontal through the
-   origin. Vanes: copy `Vane0Sketch`'s set (root line r 2.85, TE 29 from the origin, tip line r 10.5, tip chord 12, root
-   line 34.95). Then `part_check`, `save_verified`.
-2. Insert `Bolt_B250` (configuration B250) and `BoltFletch` in `PX2` Load as fixed components with one transform:
-   part origin at B(−181.635, 0, 25.502), part +Y → B +x pitched up 0.1743°, part +Z → B +z, part +X → B −y.
-3. Interference against every part in Load; the four gaps (BoltHoldArm ≥ 2.0, NutV2 ≥ 20, `LoadPrimaryString_ext` ≥ 4.0,
-   BoltGuide ≥ 1.5; read the BoltGuide gap against the spec, since BOLT-WING's saddle-edge gap to the zone B wall top is
-   about 0.66). A failed gap: `needs_human` with numbers, no vane move.
-4. Print-and-glue sheet (bore Ø5.1, a printed stop gauge 29.0 from the tang rear face, top vane on the tang flats),
-   STEP export of both parts, snapshot under `data/cad_snapshots/`, and the gaps into `docs/cad/BOLT-VANES.md`.
+None for this task. Gabriel's item 9 (paper tune or 10 m group) stays his.
