@@ -11,6 +11,7 @@ import { perf } from "../../perf.js";
 import { FEStressView, basisTexture, patchFe } from "../../fe_stress.js";
 import { isSoftwareRenderer } from "../../polish.js";
 import { buildSyntheticSet, scaleTest15 } from "./fe_check.js";
+import { measurePerf2Checks } from "./perf2_check.js";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const DOM_IDS = ["tree", "effort-legend", "effort-panel", "ws-contour", "labels"];
@@ -1037,6 +1038,18 @@ async function runPhonePerfCheck(V, renderer, gl, steps10, err0, drawBuf, gpu) {
   };
 }
 
+// PERF-2: overlay pooling gates, against the values recorded from the pre-PERF-2 code (perf2_reference.json)
+async function runPerf2(V, renderer) {
+  let ref = null;
+  try {
+    const r = await fetch("/web/3d/ws_v/a/perf2_reference.json", { cache: "no-store" });
+    if (r.ok) ref = await r.json();
+  } catch {
+    ref = null;
+  }
+  return measurePerf2Checks(V, renderer, ref);
+}
+
 export async function runPerfCheck(mode = "1") {
   const V = window.PX2V;
   const S = V.S;
@@ -1052,6 +1065,7 @@ export async function runPerfCheck(mode = "1") {
   const drawBuf = renderer.getDrawingBufferSize(new THREE.Vector2());
 
   perf.on = true;
+  if (mode === "perf2") return { perf2_checks: await runPerf2(V, renderer), console_errors: S.consoleErrors.slice(err0) };
   if (mode === "phone") {
     return runPhonePerfCheck(V, renderer, gl, steps10, err0, drawBuf, gpu);
   }
@@ -1274,6 +1288,7 @@ export async function runPerfCheck(mode = "1") {
   };
 
   const perf3Checks = measurePerf3Checks(V, renderer, gl, steps30, drawIdx);
+  const perf2Checks = await runPerf2(V, renderer);
 
   const feUploadsDelta = {
     fe_stress: deltaUploads(scenC, scenB),
@@ -1307,6 +1322,7 @@ export async function runPerfCheck(mode = "1") {
     draw_call_split: drawSplit,
     perf1_checks: perf1Checks,
     perf3_checks: perf3Checks,
+    perf2_checks: perf2Checks,
     console_errors: consoleErrors,
     pass: !!(
       feActive &&
@@ -1347,7 +1363,8 @@ export async function runPerfCheck(mode = "1") {
       perf3Checks.geom_swap_marks_dirty &&
       (perf3Checks.pose_shadow_pixel?.diff ?? 0) >= 15 &&
       (perf3Checks.hide_show_shadow_pixel?.hide_diff ?? 0) >= 15 &&
-      (perf3Checks.hide_show_shadow_pixel?.restore_diff ?? 999) <= 1
+      (perf3Checks.hide_show_shadow_pixel?.restore_diff ?? 999) <= 1 &&
+      perf2Checks.pass
     ) && consoleErrors.length === 0,
   };
 }
