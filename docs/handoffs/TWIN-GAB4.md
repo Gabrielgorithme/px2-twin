@@ -192,8 +192,17 @@ block is no stiffer):
     `px2_twin/twin` changes the build cache fingerprint and the builds rebuild cold on a loaded PC. **It must be rerun.**
   - test_view_mesh 5/5 passed. The browser numbers are below.
   - test_twin_ui2 all passed.
-  - test_fe_tex was still running at handover. The page under test was the first-pass one, with the mesh following
-    FE stress.
+  - test_fe_tex: the non-browser tests passed. **`test_fe_tex_browser_selftest` FAILED with a timeout.** `#va-fe-check`
+    was still empty after the harness's 600 s wait. The run total was 5 failed, 44 passed in 2953 s, on a PC also
+    running a merge suite and other agents. The cause is not known yet. Candidates:
+    (a) the fe check now enters FE stress with the mesh on, adding 8.2 MB of fetches and slower frames (×1.39 in
+    SwiftShader), on top of a check FE-COCK measured at 303-321 s under load;
+    (b) the load on the PC alone;
+    (c) `effort.js` / `viewer.js` were edited (the u_display rework, commit f7521e58) while this test was loading its
+    page.
+    Next session: rerun it alone. If (a) holds, the spec's rule applies: hand in `needs_human` with the numbers, and do
+    not edit the 600 s wait. The alternative would be to keep the mesh off on the check page only, which is a choice
+    for Gabriel.
 - **Mesh numbers** (`audit_out/view_mesh_browser.json`, headless SwiftShader software rendering on a PC shared with a
   merge suite, so only the ratio means anything):
   - Turning the mesh on fetches 82 requests and 8.24 MB, and all 40 FE parts draw in 8.7 s.
@@ -208,8 +217,8 @@ block is no stiffer):
 `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest tests/test_line_endings.py tests/test_twin_ui.py
 tests/test_twin_consistency.py tests/test_fe_limb.py tests/test_fe_trig.py px2_twin/web/3d/test_view_mesh.py
 px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_twin_ui2.py px2_twin/effort px2_twin/twin/test_effort_timeline.py`.
-`test_d_no_effort_without_a_row` should pass now that the effort `u` is the judged one. `test_fe_tex` did not finish
-in this session.
+`test_d_no_effort_without_a_row` should pass now that the effort `u` is the judged one. `test_fe_tex_browser_selftest`
+timed out in this session: diagnose it as described under `## Tests` before item 1.
 
 ### Item 1: strings round the cams and knobs
 Nothing is written yet. What the next session needs:
