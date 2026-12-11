@@ -303,6 +303,11 @@ block is no stiffer):
   Rejected: it fails whenever three agents load the PC, independent of this task.
 
 ## Tests
+Continuation 4 (after D15): the full targeted set (`tests/test_line_endings.py tests/test_twin_ui.py
+tests/test_twin_consistency.py tests/test_fe_limb.py tests/test_fe_trig.py px2_twin/web/3d/test_view_mesh.py
+px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_twin_ui2.py`): **74 passed, 0 failed** (exit 0), PC shared with
+other agents. `test_fe_tex_browser_selftest` alone before D15, unchanged code: passed (fallback 1 call, diff 0).
+
 Continuation 3: `px2_twin/web/3d/test_string_wrap.py` on a trial merge with main (`git merge --no-commit main`, then
 aborted): **passed**. Worst drawn vs model: cam 0.020 mm, knob 0.003 mm, join 0.73 mm. Knob eye throat 14.000 mm,
 wrap 244.58 deg. Frame median 2678 ms wraps off, 2702 ms on (SwiftShader, loaded PC).
