@@ -2400,6 +2400,40 @@
    ]
   },
   {
+   "id": "LIMB-ROOT",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-GAB3"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_limb.py",
+   "title": "Limb root and tip (Gabriel 12-11): new retainer and LimbClamp geometry from CAD, 2D contact FE (CalculiX, local) of the limb surface at brace / full draw / rear stop / shot, material ranges inferred from the 12-09 tests, cushion gap; 3D only if the width matters",
+   "spec": "run2/specs/LIMB-ROOT.md; docs/handoffs/FE-LIMB.md; docs/strings/clamp_edge.md; px2_twin/sims/draw_force/root.py; docs/tests/limb_bending_2026-12-09.md; docs/handoffs/CAD-GAB3.md; docs/fe/CALCULIX.md; DESIGN_LOCK sections 2 and 6",
+   "acceptance": [
+    "Geometry table from CAD (new crown radius stated); width effects listed with the 2D-or-3D reason.",
+    "2D contact model converged, root and tip, at brace, full draw, rear stop and shot, mu swept; cross-checked against STR-08 R40 and FE-LIMB (differences over 5 % explained).",
+    "Material ranges inferred from the measured tests with cited assumed sources, run at both ends; cushion gap shown at every state.",
+    "Plain verdict for Gabriel first; twin-ready fields under data/fe_fields/; docs/handoffs/LIMB-ROOT.md with ## Decisions. No CAD change."
+   ]
+  },
+  {
+   "id": "LIMB-ROOT-TWIN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "LIMB-ROOT",
+    "TWIN-GAB4"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_limb.py tests/test_twin_ui.py px2_twin/web/3d/test_view_mesh.py px2_twin/web/3d/test_fe_tex.py",
+   "title": "Twin: LIMB-ROOT's solved root and tip replace the magenta mask on the limbs; limbs in the mesh view",
+   "spec": "run2/specs/LIMB-ROOT-TWIN.md; docs/handoffs/LIMB-ROOT.md; docs/handoffs/FE-LIMB.md; docs/handoffs/VIEW-MESH.md; docs/handoffs/TWIN-GAB4.md; DESIGN_LOCK section 1",
+   "acceptance": [
+    "Root and tip fields drawn from LIMB-ROOT's data, posed every frame, peaks equal to its tables; limbs show their elements in the mesh view; no budget loosened; docs/handoffs/LIMB-ROOT-TWIN.md with ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
