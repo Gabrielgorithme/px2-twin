@@ -79,12 +79,13 @@ def test_twin_file_served_and_not_a_field():
 
 # ------------------------------------------------------------------------------------------------ browser
 JS_RUN = r"""
-window.__lr = null;
+window.__lr = null; window.__lrStage = "start";
 (async () => {
   const V = window.PX2V, S = V.S, out = {};
   const raf2 = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const js = await (await fetch("/api/fe_fields/limb_root/twin_limb_root.json")).json();
   out.requests_before_fe = performance.getEntriesByType("resource").filter((e) => /twin_limb_root/.test(e.name)).length;
+  const tw = performance.now();
+  while (performance.now() - tw < 300000 && !(S.anim && Object.keys(S.anim.limbs || {}).length >= 4)) await new Promise((r) => setTimeout(r, 500));
   V.setFeStress(true);
   const t0 = performance.now();
   while (performance.now() - t0 < 300000) {
@@ -93,6 +94,7 @@ window.__lr = null;
     if (st && st.loaded && Object.keys(st.limbs).length >= 4 && Object.values(st.limbs).every((l) => l.patches.root.visible)) break;
   }
   out.load_ms = Math.round(performance.now() - t0);
+  window.__lrStage = "loaded " + JSON.stringify(V.limbRoot()).slice(0, 600);
   const ns = S.payload.samples.length;
   const ph = (i) => S.payload.samples[i].phase;
   let latched = 0;
@@ -159,15 +161,18 @@ window.__lr = null;
         tip_moved: tipT ? +Math.hypot(tipT[12], tipT[13], tipT[14]).toFixed(2) : null };
     }
     out.samples.push(row);
+    window.__lrStage = "sample " + k;
   }
   // frame time, FE colours on, mesh off: without and with the root / tip patches (same page, same run)
   V.setSample(latched); V.draw(); await raf2();
   const LR = S.limbRoot;
   S.limbRoot = null; LR.group.visible = false; LR.meshGroup.visible = false;
+  window.__lrStage = "frame";
   out.frame_without = (await V.frameTime(20, true)).frame;
   S.limbRoot = LR;
   out.frame_with = (await V.frameTime(20, true)).frame;
   // mesh view: the limbs' element lines
+  window.__lrStage = "mesh";
   V.setFeMesh(true);
   const t1 = performance.now();
   while (performance.now() - t1 < 120000) {
@@ -178,6 +183,9 @@ window.__lr = null;
   const st = V.limbRoot();
   out.mesh = Object.fromEntries(Object.entries(st.limbs).map(([n, l]) => [n, l.lines]));
   out.frame_mesh_on = (await V.frameTime(20, true)).frame;
+  S.limbRoot = null; LR.group.visible = false; LR.meshGroup.visible = false;
+  out.frame_mesh_on_without = (await V.frameTime(20, true)).frame;
+  S.limbRoot = LR;
   V.setFeMesh(false); V.draw(); await raf2();
   out.mesh_off_hides = !S.limbRoot.meshGroup.visible;
   out.poses = V.limbRoot().poses; out.last_pose_ms = V.limbRoot().lastPoseMs;
