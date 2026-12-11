@@ -3301,7 +3301,7 @@ async function boot() {
       overlays.state.fe_mesh.enabled = true; // TWIN-GAB4: the FE stress view opens with its mesh on
     }
     if (params.get("femesh") === "1") overlays.state.fe_mesh.enabled = true; // VIEW-MESH
-    if (params.get("femesh") === "0") overlays.state.fe_mesh.enabled = false; // TWIN-GAB4: FE view without the mesh
+    if (params.get("femesh") === "0") overlays.holdOff("fe_mesh"); // TWIN-GAB4: FE view without the mesh (held through mode changes)
     if (params.has("hide")) {
       const hide = params.get("hide").split(",");
       S.parts.filter((p) => hide.includes(p.assembly) || hide.includes(p.product)).forEach((p) => setPartVisible(p, false));

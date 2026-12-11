@@ -967,6 +967,10 @@ export async function runFeCheck() {
     };
   }
   const S = V.S;
+  // TWIN-GAB4: the FE mesh overlay now turns on with the FE stress view. This check's probes (screen pixel, shader
+  // programs, dmesh FE on/off step ratio) measure the FE colours alone, as when their limits were set: the mesh is held
+  // off here. Its own fetches, pixels and frame cost are test_view_mesh.py's (VIEW-MESH), stated in TWIN-GAB4.md.
+  V.overlays.holdOff("fe_mesh");
   const fe = S.feStress;
   const renderer = S.looks.renderer;
   const err0 = S.consoleErrors.length;

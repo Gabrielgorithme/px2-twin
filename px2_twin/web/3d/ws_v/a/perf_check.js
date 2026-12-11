@@ -1053,6 +1053,9 @@ async function runPerf2(V, renderer) {
 export async function runPerfCheck(mode = "1") {
   const V = window.PX2V;
   const S = V.S;
+  // TWIN-GAB4: the FE mesh overlay follows the FE stress view; ratio_fe_on_vs_off_max (GPU-1 / FE-DMESH) is the FE
+  // colours' cost, so the mesh is held off here (its cost is VIEW-MESH's check, stated in TWIN-GAB4.md).
+  V.overlays.holdOff("fe_mesh");
   const renderer = S.looks.renderer;
   const gl = renderer.getContext();
   const err0 = S.consoleErrors.length;

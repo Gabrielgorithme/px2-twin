@@ -399,9 +399,16 @@ export async function measureFrameTime({ renderer, renderFrame, frame = () => {}
   };
 }
 
+// TWIN-GAB4: the answer is cached per GL context (a context's renderer name never changes). Each uncached call was a
+// synchronous getParameter round trip to the GPU process, and FE paint asks it every frame: 236 s of the FE self-check
+// under SwiftShader (profile in TWIN-GAB4.md).
+const SOFTWARE_GL = new WeakMap();
 export function isSoftwareRenderer(renderer) {
   const gl = renderer.getContext();
+  if (SOFTWARE_GL.has(gl)) return SOFTWARE_GL.get(gl);
   const dbg = gl.getExtension("WEBGL_debug_renderer_info");
   const name = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
-  return /swiftshader|llvmpipe|software|basic render/i.test(name);
+  const sw = /swiftshader|llvmpipe|software|basic render/i.test(name);
+  SOFTWARE_GL.set(gl, sw);
+  return sw;
 }
