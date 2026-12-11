@@ -1,4 +1,4 @@
-# CAD-GAB3 handoff (2026-12-11, session 1)
+# CAD-GAB3 handoff (2026-12-11, sessions 1–2)
 
 **Left for Gabriel / the coordinator:**
 - **Guard accepts (`data/cad_sync/reference.json`).** The export ran, but the guard refused, so the twin's meshes are
@@ -8,8 +8,11 @@
 - **CAD-SYNC backlog from earlier tasks.** About 20 more refusals come from earlier tasks' unsynced changes (CAD-E,
   CAD-STOW, CAD-GAB2, STR-MODEL-CAD, the Tensioner touch-up). They need their own catch-up task before any export can
   update the twin. Export section below.
-- **Item 3 is not drawn yet.** The four GAB-RELIEFS reliefs go to the next session of this task (Next steps).
-  Items 1 (left cam), 2 (cable at the knob) and 4 (release block) are done and saved.
+- **Item 3: midarm reliefs drawn (session 2), handles not yet.** Sear-boss, nut-closing and stow reliefs are in
+  `PlateMidarmV2` / `_M`, all three clashes 0 (`docs/cad/CAD-GAB3.md` §3). The handle crank relief and the 3x27 dowel
+  re-centring go to session 3 (Next steps). Items 1, 2 and 4 are done and saved.
+- **Gabriel, to look at:** the nut relief takes the whole bottom of the rear lobe up to the eye's tangent (lobe edge
+  ~1.4 mm higher than before, not a 0.7 mm notch; D6). If the lobe has a job I could not find in the record, say so.
 
 Change log with every number: `docs/cad/CAD-GAB3.md`. Record: `data/cad_snapshots/2026-12-11_CAD-GAB3_cam_strings_block.json`.
 Backup: `OneDrive\PX2\_backups\PX2_backup_2026-12-11_CAD-GAB3_run2.zip`.
@@ -102,56 +105,56 @@ Clearing them needs a CAD-SYNC catch-up task (see ideas).
   are the next session's whole job.
 - **D5. Guard verdicts, not accepts.** The cables (no_sim_use) and the release block (re-validated by TRIG-NOBLOCK) qualify for `accept`. Writing the reference was blocked in this session, so the commands are listed for the coordinator. The other refusals belong to earlier tasks and are not this task's to accept.
 
-## Next steps (session 2: item 3, then a second export)
+- **D6. Nut and sear reliefs as one Sketch6 edit: the R4 post moved to 0.75 mm from the rear pin centre (on its R8
+  circle), so the eye→post tangent rises and the lobe bottom sits at the eye's own tangent.**
+  - Alternatives:
+    - a ~0.7 mm notch at the nut corner plus a smaller post radius for the sear (R3.85 gives 0.45 to the sear):
+      the nut corner is 0.46 mm from the R4.75 eye circle at x −53, so a notch clearing it by 0.3 leaves a concave
+      corner (flat-mill R ≥ 1.1 needed) and cuts the loaded eye ring below 2.0 mm;
+    - a line not tangent to the eye (offset 4.1 from the pin): nut gap 0.36 but eye-ring wall 1.55 < 2.0.
+  - Why: one convex outline, no new internal corner, eye ring 2.20 untouched, nut gap 0.314 over the whole closing
+    sweep and sear gap 2.42 (`simulated`). Cost: about 54 mm³ of 7075 (0.15 g).
+- **D7. Stow relief exactly as CAD-03 designed it (4.0° to the pin line, D6 length replaced by an angle, R81.72003 held
+  by its own dimension), in Sketch1.** Alternative: 4.72° (flush with the inclined Boss-Extrude1 face, CAD-03's
+  "sliver" option). DESIGN_LOCK §6 records Gabriel's 4.0°; the 0.72° step it leaves is a stepped profile like the
+  one the plate already had under the old chamfer (narrower layer on the z < 2 side, milled from that side), not a
+  free sliver. Gap at stow 0.817 nominal, ≥ 0.75 at STOW-01's worst case.
+- **D8. Fillet7 deleted.** Its two edges no longer exist after the tilt; it was the plate's only flat-mill FAIL besides
+  Fillet10. Re-creating a 3D R1.5 round there has no face pair to sit on.
+- **D9. CAD-Z's pose tool: crash fix and a closing sweep** (`data/cad_exports/tools/cadz_pose_interference.py`). With the
+  nut clash at 0 the depth code took `argmin` of an empty array, and the blocking-angle bisection reported 0.0° (it has
+  nothing to find). Now the depth is 0, and a 0…4.58° sweep (0.1° steps, both plates) decides: the blocking angle is
+  `None` when no step touches. The pack itself (2026-12-07_p2) is not rewritten: the tool was run on a scratch copy.
+- **D10. Split again.** The midarm took the session (Sketch1 needed a reload after a drag in the wrong sketch axes; no
+  file was saved in that state). The handles are independent parts: session 3 draws them, then exports once.
 
-Start: SolidWorks open, `dialogs()` empty. A `swBalloonTip` appears after each part save. It has no text and is not
-modal, but it makes `quiet()` refuse. Hide it with `win32gui.ShowWindow(hwnd, SW_HIDE)`.
+## Next steps (session 3: handles + dowel, the rear-zone check, then the export)
 
-Clashes to remove (CAD-Z `data/cad_exports/2026-12-07_p2/pose_interference.json`, frame B, Load geometry):
+Start: SolidWorks open, `dialogs()` empty. After each part save a `swBalloonTip` appears; hide it
+(`win32gui.ShowWindow(h, 0)`), and close a "What's Wrong" window with `PostMessage(h, 0x10, 0, 0)` (STL export of a part
+with a feature error opens one). STL export: `swApp.SetUserPreferenceToggle(C.swSTLDontTranslateToPositive, True)`
+first, else the mesh is shifted to positive space. Sketch1 of PlateMidarmV2 has sketch axes (x_sk, y_sk) = (part y,
+−part x): `ISketchPoint.SetCoords` takes sketch coordinates.
 
-| # | part (both sides) | against | pose | now | where (bbox, mm) | target |
-|---|---|---|---|---|---|---|
-| 1 | PlateMidarmV2-2 / _M-1 | Sear-1 R3.05 pivot boss (pivot B −195.4327, 9.5901) | rear_stop, last 0.5 mm (x_B −183.00..−183.52) | 1.0458 / 1.0459 mm³ | x −194.62..−192.93, \|y\| 0..2.5, z 6.44..7.86 | ~0.8 mm clearance relief |
-| 2 | PlateMidarmV2-2 / _M-1 | frozen NutV2-1 | true rear stop, nut th_twin −4.58° (rot_B_CCW +4.58°) | 1.8867 mm³/side, 0.367 deep; blocks closing at +0.84° | x −189.75..−187.39, \|y\| 0..2.5, z 8.75..9.73 | ~0.7 mm top-edge relief, blended with #1 |
-| 3 | PlateMidarmV2-2 / _M-1 | SliderBody_MidPlateV2 / mirror | stowed | 25.9062 / 17.1974 mm³ | top edge | Gabriel's 4.0°, ≥ 2.47 mm top-edge relief (DESIGN_LOCK §6) |
-| 4a | HandleLeft-1 / HandleRight-1 | PlateArm-1 / PlateArm_ M-1 | full_draw / rear_stop | 0.138 / 0.1385; 58.5145 / 58.4736 mm³ | crank sweep to 140° | 140° crank relief |
-| 4b | HandleLeft-1 | 3x27 Dowel-1 (A. Arm) | full_draw, rear_stop | 9.1145 mm³ | pin end at y +16.5 vs pocket wall y +15.2 | re-centre the dowel (mate in A. Arm) |
-
-Read in session 1 (read-only, 12-11):
-- **`PlateMidarmV2`** has no stow relief yet: the tree ends `... Cut-Extrude8, Fillet_EyeJunction, TriggerPocketSketch,
-  TriggerPocket`, so Gabriel has not drawn it.
-- **`PlateMidarmV2_M`** = `PlateMidarmV21` (Stock of the master's body) → `Mirror1` → its own `Cut-Extrude1/2`,
-  `Chamfer1`, `Fillet1`. Draw reliefs 1–3 once in the master (as one top-edge sketch or `TriggerPocket`-style cuts);
-  the mirror follows. Then check that `_M` rebuilds with a body and that its own cuts still find their faces.
-- **`HandleLeft` / `HandleRight`** = `HandleStock` Stock with their own local cuts. HandleRight has `Mirror1`,
-  `Cut-Extrude1..3` and holes. Put the 140° crank relief as a local cut in each handle, not in `HandleStock`, whose
-  Sketch2 must not be driven.
-
-Before editing:
-- Check whether Gabriel already drew the stow relief (GAB-EDITS listed it). Look in the `PlateMidarmV2` feature tree
-  for a top-edge cut.
-- Read whether `PlateMidarmV2_M` is derived (InsertPart / mirror). If it is, rebuild it after the master edit and check
-  that it has a body.
-- Handles: `HandleStock` Sketch2's `D2@Sketch2` 45° line flips below 42°. Do not drive it. Add the crank relief as its
-  own cut where that is a separate milling operation, and record fillets (`fillet_record`) first.
-
-Rules:
-- Every wall ≥ 2.0 mm on a loaded section; state the smallest.
-- `flat_mill_check(d, "all")` on each edited part, internal corners ≥ R1.1.
-
-Verify with CAD-Z's pose tool on swapped meshes. Don't write into the 2026-12-07_p2 pack, because the tool writes
-`pose_interference.json` and `checks.json` into its `PACK`:
-1. Copy `data/cad_exports/2026-12-07_p2/` to `scratch/p2_gab3/`.
-2. Export the edited parts as STL in their part frame, in mm like the pack. Check one unedited part against its pack
-   STL bbox first. Overwrite `meshes/PlateMidarmV2__Default.stl`, `PlateMidarmV2_M__Default.stl`,
-   `HandleLeft__Default.stl` and `HandleRight__Default.stl`. If the dowel mate changes, also update the dowel's
-   `transforms.json` entry (`A. Arm-1/3x27 Dowel-1`).
-3. Run it with the pack swapped:
-   `python -c "import data.cad_exports.tools.cadz_pose_interference as m, pathlib; m.PACK=pathlib.Path('scratch/p2_gab3'); m.main()"`
-4. Each row above must be 0, and `unexpected` must stay empty.
-
-Then:
-- `asm_check`, save each part, re-export STEPs.
-- `python -m tools.cad_sync cosmetic` again. The midarm and handle masses move a little; the midarm is read by
-  `latch_contact` / the twin, so expect the guard to ask for `sim` on it.
-- Update `docs/cad/CAD-GAB3.md` (add §3) and this file.
+1. **Rear-zone check (PlateMidarmV2, 15 min).** STL of the round-2 backup (`scratch/gab3/bak/bak.stl` was made from it)
+   vs the saved part: at x −46 … −43, z 0 … 3, the +y-side edge is at y 9.19 before, 8.58 after. Find the feature
+   (`Sketch15` offsets of model edges / `Fillet10` R0.6 / `Cut-Extrude8`): open the part alone, select the face at
+   (−44.6, 8.58, 1.5) mm in the PART window (my probe hit PX2 because the part window was not active). If it is a
+   re-attached offset edge, repair it in Sketch15; MidPlateV2 gap there is 0.267 mm today (no clash).
+2. **Handles (relief 4a).** Clash bodies in part frames: `docs/cad/CAD-GAB3.md` §3.4. Handle part x = frame B y (thickness),
+   part (y, z) = frame B (−x, z). Put the crank relief as a local cut in HandleLeft and in HandleRight (not HandleStock,
+   whose Sketch2 `D2` 45° flips below 42°). Envelope the PlateArm crank end in each handle's frame over rear_x from
+   full_draw (−180.79) to rear_stop (−183.52) plus ~0.5 mm; R ≥ 1.1 internal corners; walls ≥ 2.0 on loaded sections.
+   Tools: `scratch/gab3/diag.py` (dumps clash bodies and the other part in the edited part's frame; add the handles to its
+   `O_` dump filter), `scratch/gab3/gap.py` (min gaps), `scratch/gab3/edge2.py` (edge profile by slabs). These are
+   git-ignored: copy them from this worktree's `scratch/` if the next session runs in the same worktree, else they are
+   short to rewrite from the descriptions here.
+3. **3x27 Dowel-1 (relief 4b):** it spans frame B y −14.5 … +16.5 (PlateArm-1 to y 16.9, PlateArm_M to −16.9); its +y end
+   enters HandleLeft (y ≥ 10.5, pocket wall at y 15.2) by 9.11 mm³. Re-centre it on the plate stack with its mate in
+   `A. Arm` (stack centre y 0: ends at ±13.5), then update `A. Arm-1/3x27 Dowel-1` in the scratch `transforms.json`.
+4. **Verify:** `scratch/p2_gab3/` already holds the new midarm meshes and the moved M3x8-2. Swap in the handle STLs, then
+   `python -c "import sys; sys.path.insert(0,'.'); import data.cad_exports.tools.cadz_pose_interference as m, pathlib; m.PACK=pathlib.Path('scratch/p2_gab3'); m.main()"`.
+   Every REAL_CAD row must be 0 and `unexpected` empty.
+5. **Then:** `asm_check` (Load, Preload), save, re-export STEPs of the edited parts, `python -m tools.cad_sync cosmetic`
+   (~8 min; the midarm and handle masses move: expect the guard to ask for `sim` on PlateMidarmV2), snapshot, change log
+   §3.4, this file.
