@@ -2434,6 +2434,23 @@
    ]
   },
   {
+   "id": "BOLT-VANES",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-GAB3"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/bolt/test_sim.py px2_twin/web/3d/test_shot.py tests/test_twin_consistency.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "Bolt vanes (Gabriel 12-11, BOLT-WING option A): three printed PLA vanes in the twin's bolt model (mass, FOC, static margin WARN, drawn on the bolt) and in the CAD (BoltFletch and Bolt_B250 parts, gaps confirmed, print sheet)",
+   "spec": "run2/specs/BOLT-VANES.md; docs/handoffs/BOLT-WING.md (section 4); docs/cad/BOLT-WING/; docs/cad/BOLT-G_design.md; DESIGN_LOCK sections 1, 2 and 6",
+   "acceptance": [
+    "Twin bolt rows carry vane mass, FOC and Barrowman margin (assumed) matching BOLT-WING, WARN check at 2 cal / 10 % L, gr targets as the complete bolt, vanes drawn with tip positions checked by numbers.",
+    "CAD: BoltFletch and Bolt_B250 (B154/B400 configs) inserted in Load, interference clean, the four gaps confirmed, print-and-glue sheet; DESIGN_LOCK section 6 in full.",
+    "docs/handoffs/BOLT-VANES.md with ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
