@@ -489,3 +489,18 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
   pass, exit 0 (`scratch/perf_c13.log`); `fe_on_vs_off` **1.149** (limit 1.15), `scen_d_vs_c` 0.8987. With
   `tests/test_line_endings.py` (4 passed), this session's targeted total is **22 of 23**. The one failure is the FE
   self-test's `fallback_ok`, which clean main fails too (above).
+
+## Continuation 14 (12-11 05:02): merge main, conflict in `va_look.js`
+
+- `git merge main`: one conflict, `px2_twin/web/3d/ws_v/a/va_look.js`. Main (GPU-3) added the `feheld`, `feedge` and
+  `fetrue` fields to `look` and three FE-stress rows to More; this branch added `mesh` and the Mesh row in the same
+  places.
+
+21. **Kept both sides.** `look` carries `mesh` plus the three GPU-3 fields; the Mesh row sits first, followed by GPU-3's
+    three rows and then Outlines. Neither side's setter or boot code changed. The alternative was to move the Mesh
+    row below the GPU-3 rows. That would make no functional difference, and keeping it beside the FE rows, where
+    it already was, changes the least.
+- Targeted tests after the merge (measured): line endings 4 and `test_fe_tex.py` 15 passed, including the browser
+  self-test, in one run that the session's 20 min tool limit stopped during `test_perf.py`. `test_perf.py` rerun alone:
+  **5 passed** (main added a fifth test), `fe_on_vs_off` **1.1439** (limit 1.15), `scen_d_vs_c` 0.8878
+  (`scratch/perf_c14.log`). Targeted total: **24 of 24**. Package test `test_view_mesh.py` after the merge: passed, exit 0 (`scratch/viewmesh_c14.log`).
