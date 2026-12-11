@@ -284,6 +284,10 @@ block is no stiffer):
   `## Tests`, not assumed.
 
 ## Tests
+Continuation 2 (after D12 / D13): `tests/test_line_endings.py tests/test_fe_trig.py tests/test_fe_limb.py` all passed
+(25); `px2_twin/web/3d/test_view_mesh.py tests/test_twin_ui.py tests/test_twin_consistency.py` exit 0, no failures;
+`px2_twin/web/3d/test_fe_tex.py`: 1 failed (`fe_live.fallback_ok`, see below), run with `-x`.
+
 Continuation 1, on this branch (PC shared with a merge suite and other agents throughout):
 - `tests/test_line_endings.py tests/test_fe_trig.py tests/test_fe_limb.py`: all passed (25).
 - `tests/test_twin_consistency.py tests/test_twin_ui.py px2_twin/web/3d/test_view_mesh.py`: **27 passed, 0 failed**.
