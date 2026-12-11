@@ -504,3 +504,17 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
   self-test, in one run that the session's 20 min tool limit stopped during `test_perf.py`. `test_perf.py` rerun alone:
   **5 passed** (main added a fifth test), `fe_on_vs_off` **1.1439** (limit 1.15), `scen_d_vs_c` 0.8878
   (`scratch/perf_c14.log`). Targeted total: **24 of 24**. Package test `test_view_mesh.py` after the merge: passed, exit 0 (`scratch/viewmesh_c14.log`).
+
+## Continuation 15 (12-11 07:24-): main (GPU-2) merged, targeted tests rerun, no code change
+
+- The rework note quotes `test_perf_harness_desktop_and_phone` failing on a Python-side assert after a merge with
+  main, while the quoted in-page JSON reads `pass` true and `console_errors` []. That is the same-run timing ratio of
+  decisions 18-19 again.
+- `git merge main` (GPU-2: `fe_stress.js`, `fe_check.js`, `fe_fields.py`, `tools/fe/twin.py`, tests): no conflicts.
+  This branch touches none of those files.
+- `test_perf.py` alone after the merge, unchanged (07:25-07:39, measured): **exit 0, all passed**, `fe_on_vs_off`
+  **1.092** (limit 1.15), `scen_d_vs_c` **0.9158** (`scratch/perf_c15.log`).
+
+22. **No change to the check or the code (as decisions 18-19).** The failing assert in the note is the FE-on/FE-off
+    median ratio, which has read 1.09-1.20 on this branch and 1.15-1.38 on clean main across sessions. With the toggle
+    off, VIEW-MESH adds one skipped `if (S.feMesh?.on)` per frame and fetches nothing.
