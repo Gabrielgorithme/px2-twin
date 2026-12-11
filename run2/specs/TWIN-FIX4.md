@@ -41,7 +41,18 @@ audit (`run2_state/IDEAS.md` 12-11, TWIN-GAB4 entries). They are batched to save
    - Report before/after for draw force, latch force, stored energy, bolt speeds, limb strain and every check that
      moves.
    - If any check crosses its limit, stop with `needs_human` and the numbers. Don't switch it.
-4. **String end eyes round the cam posts** (primary end eye, cable H1 eye; CAD-STR, in the cam frame). This is a
+4. **The main string wraps the cam all the way to its attach point.** Gabriel 12-11 21:20: "And the main string doesn't
+   fully wrap around the cam and come to its attach point".
+   - Draw the primary from its tangent point along the cam's track groove, over the whole wrapped arc, to the end eye
+     on its post, in the cam frame from CAD-STR and the string model. Do the same for the cable on its H1 track.
+   - Check by numbers, both sides, at brace, latch and every shot frame:
+     - the drawn wrap lies on the track groove within 0.5 mm;
+     - the wrap angle matches the string model's;
+     - the eye ends on the post.
+   - This is part of the strings round the cams that Gabriel asked for (TWIN-GAB4 item 1), so it is allowed in the
+     default view.
+   Then:
+   **String end eyes round the cam posts** (primary end eye, cable H1 eye; CAD-STR, in the cam frame). This is a
    visual addition that Gabriel asked for in TWIN-GAB4 item 1 (strings round the cams), so it is allowed in the default
    view.
 5. **Release block allowable 1000 → 503 MPa (7075-T6), authorised test edit.** Gabriel 12-11, quoted: "Release
@@ -63,5 +74,6 @@ audit (`run2_state/IDEAS.md` 12-11, TWIN-GAB4 entries). They are batched to save
 ## Acceptance
 - Item 0 fixed and shown by numbers: loop, line and knob groove coincide within 0.5 mm on both sides, every phase.
 - Item 0b: twin_motion_check --cock passes on p2_sized and every selectable build (tuck and slot-path numbers in the handoff).
+- Item 4: primary and cable wraps on their track grooves to the post, within 0.5 mm, both sides, every phase.
 - Items 1–5 done with numbers.
 - `docs/handoffs/TWIN-FIX4.md` with the plain verdict first and `## Decisions`.
