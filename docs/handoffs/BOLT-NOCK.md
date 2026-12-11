@@ -85,8 +85,9 @@ front of zone A, so the rest line is z 23.6073 + 0.003043 x + 2.5. The twin draw
 
 ## Tests
 
-`python -m pytest tests/test_line_endings.py px2_twin/sims/bolt/test_sim.py tests/test_drift_classification.py`: all
-pass. New: `test_nock_groove_and_cad_saddle`, which checks the groove volume against SolidWorks' 0.494, the rod masses
+`python -m pytest tests/test_line_endings.py px2_twin/sims/bolt/test_sim.py tests/test_drift_classification.py`: 42
+passed. `px2_twin/web/3d/test_shot.py` was started too and stopped at the 10 min limit while warming the cold
+`p2_pick` build (the bolt sim's version bump invalidates its cache), before any assertion ran: left to the merge suite. New: `test_nock_groove_and_cad_saddle`, which checks the groove volume against SolidWorks' 0.494, the rod masses
 against the SW reads, the fletch solid against 556.1 mm³, the drawn saddle flat at z 1.0, and the drawn groove 0.35 deep
 at z −0.45. Edited, as the acceptance requires, in `test_vanes_match_bolt_wing` and `test_static_margin_warns`:
 
