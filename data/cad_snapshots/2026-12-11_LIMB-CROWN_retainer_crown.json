@@ -1,0 +1,279 @@
+{
+ "task": "LIMB-CROWN",
+ "date": "2026-12-11",
+ "label": "cad_read (SolidWorks 33.5, nominal geometry): the retainer crown as drawn and read back from the saved part",
+ "backup": "OneDrive/PX2/_backups/PX2_backup_2026-12-11_LIMB-CROWN_run2.zip",
+ "files_saved": [
+  "Components/CylLimbRetainerStock.SLDPRT",
+  "Components/TopCylLimbRetainer.SLDPRT",
+  "Components/BottomCylLimbRetainer.SLDPRT"
+ ],
+ "step": [
+  "STEP/CylLimbRetainerStock.step",
+  "STEP/TopCylLimbRetainer.step",
+  "STEP/BottomCylLimbRetainer.step"
+ ],
+ "frame": "Sketch4 of CylLimbRetainerStock: x = height above the post axis (root n + 7.00), y = s - 15.3429 (symmetric, so the sign of y does not matter); mm",
+ "crown": {
+  "profile": "symmetric rocker, tangent arcs only: Arc6 R 10 (centre on the axis, apex h 4.85 = n -2.150 unchanged) to slope 2.000 deg (D6); Arc7/Arc10 R 140 to 3.700 deg (D7 = 176.3 deg to the axis); Arc8/Arc11 R 15 to 5.938 deg; Arc9/Arc12 R 0.6 tangent to the 10-deg side lines Line1/Line3 (D2 = 20 deg included, unchanged), which end at y +-5.610",
+  "dims": {
+   "D1@Sketch4 (Arc6 R)": 10.0,
+   "D3@Sketch4 (Arc7 R)": 140.0,
+   "D4@Sketch4 (Arc8 R)": 15.0,
+   "D5@Sketch4 (Arc9 R)": 0.6,
+   "D6@Sketch4 (A/B junction slope, deg)": 2.0,
+   "D7@Sketch4 (B/C junction, deg to the axis = 180 - 3.7)": 176.3,
+   "D2@Sketch4 (side lines included angle, deg)": 20.0
+  },
+  "sketch_entities": [
+   {
+    "name": "Arc6",
+    "R": 10.0,
+    "centre": [
+     -5.15,
+     -0.0
+    ],
+    "p0": [
+     4.84391,
+     -0.34899
+    ],
+    "p1": [
+     4.84391,
+     0.34899
+    ]
+   },
+   {
+    "name": "Arc7",
+    "R": 140.0,
+    "centre": [
+     -135.07081,
+     -4.53693
+    ],
+    "p0": [
+     4.84391,
+     0.34899
+    ],
+    "p1": [
+     4.63738,
+     4.49759
+    ]
+   },
+   {
+    "name": "Arc8",
+    "R": 15.0,
+    "centre": [
+     -10.33136,
+     3.5296
+    ],
+    "p0": [
+     4.63738,
+     4.49759
+    ],
+    "p1": [
+     4.58816,
+     5.08142
+    ]
+   },
+   {
+    "name": "Arc9",
+    "R": 0.6,
+    "centre": [
+     3.99138,
+     5.01935
+    ],
+    "p0": [
+     4.58816,
+     5.08142
+    ],
+    "p1": [
+     3.88719,
+     5.61024
+    ]
+   },
+   {
+    "name": "Arc10",
+    "R": 140.0,
+    "centre": [
+     -135.07081,
+     4.53693
+    ],
+    "p0": [
+     4.63738,
+     -4.49759
+    ],
+    "p1": [
+     4.84391,
+     -0.34899
+    ]
+   },
+   {
+    "name": "Arc11",
+    "R": 15.0,
+    "centre": [
+     -10.33136,
+     -3.5296
+    ],
+    "p0": [
+     4.58816,
+     -5.08142
+    ],
+    "p1": [
+     4.63738,
+     -4.49759
+    ]
+   },
+   {
+    "name": "Arc12",
+    "R": 0.6,
+    "centre": [
+     3.99138,
+     -5.01935
+    ],
+    "p0": [
+     3.88719,
+     -5.61024
+    ],
+    "p1": [
+     4.58816,
+     -5.08142
+    ]
+   },
+   {
+    "name": "Line1",
+    "line": true,
+    "constr": false,
+    "p0": [
+     -0.84219,
+     4.77632
+    ],
+    "p1": [
+     3.88719,
+     5.61024
+    ]
+   },
+   {
+    "name": "Line2",
+    "line": true,
+    "constr": true,
+    "p0": [
+     4.85,
+     0.0
+    ],
+    "p1": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "Line3",
+    "line": true,
+    "constr": false,
+    "p0": [
+     -0.84219,
+     -4.77632
+    ],
+    "p1": [
+     3.88719,
+     -5.61024
+    ]
+   },
+   {
+    "name": "Line4",
+    "line": true,
+    "constr": false,
+    "p0": [
+     -0.84219,
+     4.77632
+    ],
+    "p1": [
+     -0.84219,
+     -4.77632
+    ]
+   },
+   {
+    "name": "Line5",
+    "line": true,
+    "constr": true,
+    "p0": [
+     -5.15,
+     -0.0
+    ],
+    "p1": [
+     4.84391,
+     0.34899
+    ]
+   },
+   {
+    "name": "Line6",
+    "line": true,
+    "constr": true,
+    "p0": [
+     -135.07081,
+     -4.53693
+    ],
+    "p1": [
+     4.63738,
+     4.49759
+    ]
+   }
+  ],
+  "removed": "Fillet2 (asymmetric 5.0/1.0 blend of the old R 40 crown into the side lines): its two corners no longer exist (the R 0.6 arcs are tangent to the side lines)",
+  "was": "Sketch4 R 40 (D1) symmetric arcs to y +-5.708, Fillet2 5.0/1.0; LIMB-ROOT's sampled face R 40 apex +-0.55 then R 13-16 blends"
+ },
+ "parts": {
+  "CylLimbRetainerStock": {
+   "volume_mm3": [
+    4491.735,
+    4584.555
+   ],
+   "mass_g": [
+    12.128,
+    12.378
+   ]
+  },
+  "TopCylLimbRetainer": {
+   "volume_mm3": [
+    3564.177,
+    3656.989
+   ],
+   "mass_g": [
+    9.623,
+    9.874
+   ]
+  },
+  "BottomCylLimbRetainer": {
+   "volume_mm3": [
+    4001.981,
+    4094.848
+   ],
+   "mass_g": [
+    10.805,
+    11.056
+   ]
+  },
+  "material": "6061-T6 (SS), unchanged"
+ },
+ "checks": {
+  "rebuild_errors": 0,
+  "sketches": "Sketch4 fully defined (sketch_describe: totalement contrainte); no under-defined sketch in the three parts",
+  "fillets": "Fillet1 R 2.6: 2 edges (as before, re-applied); CrownEndBreak R 0.5: 7 edges (the same width-end edge, now split across the 7 crown faces; was 1)",
+  "inventory_diff": {
+   "CylLimbRetainerStock": [
+    "Fillet Fillet2 disappeared (2 edges, 5.0 mm)",
+    "body 0: blend faces 4 -> 0",
+    "body 0: bspline faces 2 -> 0",
+    "body 0: convex R40.000 faces 1 -> 0"
+   ],
+   "TopCylLimbRetainer": [
+    "body 0: blend faces 4 -> 0",
+    "body 0: bspline faces 2 -> 0",
+    "body 0: convex R40.000 faces 1 -> 0"
+   ],
+   "BottomCylLimbRetainer": [
+    "body 0: convex R1.000 faces 2 -> 0",
+    "body 0: convex R40.000 faces 1 -> 0"
+   ]
+  }
+ },
+ "assembly": "PX2.SLDASM not saved by this task (it loads the three parts; no mate or position changes: the boss outline, apex and holes are unchanged)"
+}
