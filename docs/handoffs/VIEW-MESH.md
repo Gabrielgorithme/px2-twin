@@ -438,3 +438,27 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
   spread. The toggle-off path that `fe_check.js` times is unchanged on this branch.
 - So both of main's timing ratios (`fe_on_vs_off` 1.15 and `sample_step_ratio` 1.15) sit at the edge of their limits
   on this PC, on main as on the branch. Every VIEW-MESH key, every count check and `console_errors` [] stayed green.
+
+## Continuation 12 (12-11 02:05-03:00): main (PERF-2, BROWSER-LOCK, TWIN-FIX3) merged, perf A/B again, no code change
+
+- Main `9f1c75c3` merged without conflicts. The `window.PX2V` line still carries `setFeScaleMode`, `refreshEffort`,
+  `feMesh` and `setFeMesh`. `tests/test_line_endings.py` + `test_view_mesh.py -k "not browser"`: **8 passed**;
+  `test_fe_tex.py -k "not browser"`: **14 passed** (the mesh index still matches every manifest target, so no
+  re-export was needed).
+- `test_perf.py`, unchanged, on the branch (PC at 36 % CPU, measured):
+  - First run: `TimeoutError: p2_sized did not warm` at the 600 s server warm-up, before any measurement
+    (`scratch/perf_c12.log`). TWIN-FIX3 made `p2_sized` the default build, so its timeline was cold.
+  - Second run (02:27-02:36): **3 passed, 1 failed**. `fe_on_vs_off` **1.2013** > 1.15 (B 175.4 / C 210.7 ms),
+    `scen_d_vs_c` 0.9241, the in-page `pass` true, `console_errors` [] (`scratch/perf_c12c.log`).
+- The same test on a clean detached `main` `9f1c75c3`, right after (temporary worktree under `scratch/`, removed):
+  the first run again hit `p2_sized did not warm` (`scratch/perf_main_c12.log`). The second run (02:48-02:55) **failed**
+  with `fe_on_vs_off` **1.1767** > 1.15 (B 182.2 / C 214.4 ms) and an assert before that one,
+  `compile_shader_after_warmup` 0.067 > 0 (`scratch/perf_main_c12b.log`). PERF-2's own merge run read 1.1557 (its
+  handoff).
+
+19. **No change to the check or the code (as decision 18).** This is the third session in a row where clean main fails
+    the 1.15 FE-on/FE-off ratio (1.18-1.38 in continuation 11, 1.1767 now, 1.1557 at PERF-2's merge). On this branch,
+    with the toggle off, the only per-frame work added is `if (S.feMesh?.on)`, which runs in both the FE-off and FE-on
+    conditions. The `fe_mesh` overlay's `update` does nothing, and nothing is fetched. A ratio that clean main misses
+    cannot be made green from this branch without editing a check, which is forbidden. Re-baselining the ratio belongs
+    to the owner of `docs/handoffs/perf_baseline.json` (listed as an idea).
