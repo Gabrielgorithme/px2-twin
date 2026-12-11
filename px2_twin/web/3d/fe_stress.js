@@ -72,25 +72,77 @@ ${FE_MV_VERT_MAIN}
   vFeU = sqrt(0.5 * dot(d, d) + 3.0 * dot(ss, ss)) * uFeInvAllow;
 #endif
   vFeMark = vec2(feFlag == 1.0 ? 1.0 : 0.0, feFlag == 2.0 ? 1.0 : 0.0);`;
+// GPU-3: uFeEdgeAA (1 on, 0 off) blends the two neighbouring band colours over the half pixel each side of a band
+// edge (box filter on fwidth(x * bands)): a pixel whose centre is more than half a pixel from an edge is unchanged.
+// uFeEdgeLine (0 = off, the default) darkens the band edges by up to that fraction. uFeHeldDim fades flag-2 (held)
+// vertices toward grey (FE_HELD_DIM when "Fade support artefacts" is on). uFeTrue: legend-true colours (FE_TRUE_CHUNK).
+// The edge code is compiled only under #define FE_EDGE (set on the materials while "Smooth band edges" is on, never on a
+// check page): with the option off the colour code is main's text, so the off picture and its per-frame cost are
+// unchanged (one compile on the switch, none per sample). uFeEdgeLine therefore acts only with FE_EDGE defined.
 export const FE_FRAG_PARS = `
 uniform sampler2D uFeLut;
 uniform float uFeBands;
 uniform vec3 uFeOver;
 uniform vec3 uFeNc;
 uniform float uFeHeldDim;
+uniform float uFeEdgeAA;
+uniform float uFeEdgeLine;
+uniform float uFeTrue;
 varying float vFeU;
 varying vec2 vFeMark;
+vec3 feLut(float x) { return texture2D(uFeLut, vec2((x * 1000.0 + 0.5) / 1001.0, 0.5)).rgb; }
 vec3 feColour(float u) {
+#ifdef FE_EDGE
+  float xb = max(u, 0.0) * uFeBands;
+  float w = fwidth(xb); // before any return: derivatives in uniform control flow
+#endif
   if (u > 1.0) return uFeOver;
   float x = max(u, 0.0);
+#ifndef FE_EDGE
   if (uFeBands > 0.5) x = min(uFeBands - 1.0, floor(x * uFeBands)) / max(uFeBands - 1.0, 1.0);
   return texture2D(uFeLut, vec2((x * 1000.0 + 0.5) / 1001.0, 0.5)).rgb;
+#else
+  if (uFeBands > 0.5) {
+    float k = min(uFeBands - 1.0, floor(xb));
+    float den = max(uFeBands - 1.0, 1.0);
+    vec3 c = feLut(k / den);
+    if ((uFeEdgeAA > 0.5 || uFeEdgeLine > 0.0) && w > 0.0) {
+      float f = xb - k;
+      float d = min(f, 1.0 - f);
+      float nb = f < 0.5 ? k - 1.0 : k + 1.0;
+      if (nb >= 0.0 && nb <= uFeBands - 1.0) {
+        if (uFeEdgeAA > 0.5) c = mix(c, feLut(nb / den), clamp(0.5 - d / w, 0.0, 0.5));
+        c *= 1.0 - uFeEdgeLine * clamp(1.0 - d / w, 0.0, 1.0);
+      }
+    }
+    return c;
+  }
+  return feLut(x);
+#endif
 }`;
 export const FE_FRAG_MAIN = `
   vec3 feCol = feColour(vFeU);
   if (vFeMark.y > 0.0) feCol = mix(feCol, vec3(0.35), uFeHeldDim);
   if (vFeMark.x > 0.0) feCol = uFeNc;
   diffuseColor.rgb = feCol;`;
+// GPU-3 legend-true: just before the output the lit colour is replaced by the FE colour (plus the selection glow), and
+// the material is drawn with toneMapped = false (FEStressView.setLegendTrue), so the screen pixel is the legend swatch.
+export const FE_TRUE_CHUNK = `
+#ifdef FE_TRUE
+  if (uFeTrue > 0.5) outgoingLight = diffuseColor.rgb + totalEmissiveRadiance;
+#endif`;
+// GPU-3: set or clear one compile-time switch on a material (keeps three's own defines, e.g. STANDARD); true if changed.
+export function setFeDefine(m, name, on) {
+  const has = !!(m.defines && name in m.defines);
+  if (has === !!on) return false;
+  if (on) m.defines = { ...(m.defines || {}), [name]: "" };
+  else { const d = { ...m.defines }; delete d[name]; m.defines = d; }
+  m.needsUpdate = true;
+  return true;
+}
+export const FE_HELD_DIM = 0.7; // the fade of held (support) vertices when the toggle is on
+// The check flag: a *check=1 page (the exact-pixel self-checks) draws band edges hard (uFeEdgeAA 0).
+export const feCheckPage = () => typeof location !== "undefined" && [...new URLSearchParams(location.search).keys()].some((k) => /check$/.test(k));
 
 let _lut = null;
 // Shared colour table (one for the whole page, made on first use).
@@ -105,7 +157,7 @@ export function makeLut() {
 }
 
 export const feUniforms = () => ({ uFeScale: { value: 1 }, uFeLut: { value: makeLut() }, uFeBands: { value: 0 }, uFeOver: { value: new THREE.Color(FE_OVER_LIMIT) }, uFeNc: { value: new THREE.Color(NOT_CONVERGED_COLOUR) },
-  uFeHeldDim: { value: 0 }, uFeBasis: { value: null }, uFeK: { value: 0 }, uFeTexW: { value: 1 }, uFeW: { value: new Float32Array(FE_KMAX) }, uFeInvAllow: { value: 0 },
+  uFeHeldDim: { value: 0 }, uFeEdgeAA: { value: 0 }, uFeEdgeLine: { value: 0 }, uFeTrue: { value: 0 }, uFeBasis: { value: null }, uFeK: { value: 0 }, uFeTexW: { value: 1 }, uFeW: { value: new Float32Array(FE_KMAX) }, uFeInvAllow: { value: 0 },
   // mode 3 (GPU-MOVE): moving loads; textures and dimensions from bindMoving, pins from setPins
   uFeMvC: { value: null }, uFeMvF: { value: null }, uFeMvDim: { value: [1, 1, 2, 2] }, uFeMvRatio: { value: 1 }, uFeMvLast: { value: 0 },
   uFeMvPins: { value: 0 }, uFeMvPin: { value: new Float32Array(2 * FE_MV_PINS) } });
@@ -117,9 +169,10 @@ export function patchFe(m, mode) {
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + FE_VERT_PARS).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + FE_VERT_MAIN);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FE_FRAG_PARS).replace('#include <color_fragment>', '#include <color_fragment>\n' + FE_FRAG_MAIN);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FE_FRAG_PARS).replace('#include <color_fragment>', '#include <color_fragment>\n' + FE_FRAG_MAIN)
+      .replace('#include <opaque_fragment>', FE_TRUE_CHUNK + '\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = () => `px2-fe-${mode}`;
+  m.customProgramCacheKey = () => `px2-fe-${mode}${m.defines && "FE_EDGE" in m.defines ? "-e" : ""}${m.defines && "FE_TRUE" in m.defines ? "-t" : ""}`;
   return m;
 }
 
@@ -324,6 +377,11 @@ export class FEStressView {
     this.scaleMode = "live"; // "live" | "baked"
     this._state = {}; // node -> state shown now
     this.lastPaintMs = 0;
+    // GPU-3 picture options, all off by default (Gabriel 12-09: the twin's look is locked at tag twin-look-2026-12-09,
+    // any visual change is an option); ws_v/a/va_look.js sets them from the remembered choices.
+    this.fadeHeld = false; // "Fade support artefacts"
+    this.edgeAA = false; // "Smooth band edges" (never on a *check=1 page: the exact-pixel checks draw hard edges)
+    this.legendTrue = false; // GPU-3: "Legend-true colours" (off by default: a look choice for Gabriel)
   }
 
   get state() {
@@ -392,6 +450,38 @@ export class FEStressView {
     this.bound.clear();
   }
 
+  // GPU-3 toggles: set on every FE material made so far (no upload, no new program); later ones read them in paint().
+  setEdgeAA(on) {
+    this.edgeAA = !!on;
+    const v = this.edgeAA && !feCheckPage() ? 1 : 0;
+    for (const m of this.mats.values()) { m.userData.fe.uFeEdgeAA.value = v; setFeDefine(m, "FE_EDGE", v === 1); }
+  }
+
+  setFadeHeld(on) {
+    this.fadeHeld = !!on;
+    for (const m of this.mats.values()) m.userData.fe.uFeHeldDim.value = this.fadeHeld ? FE_HELD_DIM : 0;
+  }
+
+  // Legend-true colours: unlit FE colour and no tone mapping. toneMapped is part of three's program key, so turning it
+  // on or off compiles each FE material once (on the switch, never per sample).
+  setLegendTrue(on) {
+    this.legendTrue = !!on;
+    for (const m of this.mats.values()) {
+      m.userData.fe.uFeTrue.value = this.legendTrue ? 1 : 0;
+      setFeDefine(m, "FE_TRUE", this.legendTrue);
+      if (m.toneMapped === this.legendTrue) { m.toneMapped = !this.legendTrue; m.needsUpdate = true; }
+    }
+  }
+
+  // Shown fields with held regions: [{ part, regions }]
+  heldShown() {
+    const out = [];
+    for (const [node, st] of Object.entries(this.state)) {
+      if (st?.kind === "fe" && st.bcRegions?.length) out.push({ part: node, regions: st.bcRegions });
+    }
+    return out;
+  }
+
   hasFields() {
     return !!(this.catalog && this.catalog.fields && this.catalog.fields.length > 0);
   }
@@ -428,6 +518,14 @@ export class FEStressView {
     const u = uArr instanceof Float32Array ? uArr : new Float32Array(uArr);
     const flags = flagArr instanceof Uint8Array ? flagArr : new Uint8Array(u.length);
     const ncList = extra?.notConverged ?? meta?.not_converged ?? [];
+    // GPU-3: the solve's held faces (exporter bc_regions) -> flag 2, faded by uFeHeldDim; a not-converged vertex keeps
+    // flag 1 (dark grey). A field without bc_regions loads as before (no flag 2).
+    const bcList = extra?.bcRegions ?? meta?.bc_regions ?? [];
+    for (const bc of bcList) {
+      for (const vi of bc.vertices || []) {
+        if (vi >= 0 && vi < flags.length && flags[vi] === 0) flags[vi] = 2;
+      }
+    }
     for (const nc of ncList) {
       for (const vi of nc.vertices || []) {
         if (vi >= 0 && vi < flags.length) flags[vi] = 1;
@@ -448,6 +546,7 @@ export class FEStressView {
       hist: buildHist(u, flags),
       bases,
       notConverged: ncList,
+      bcRegions: bcList,
       isDmesh: !!extra?.isDmesh,
       level: extra?.level || null,
       dmeshKey: extra?.dmeshKey || null,
@@ -636,6 +735,7 @@ export class FEStressView {
             dmeshKey: dm.key,
             dmeshGeom: geomRec.geometry,
             notConverged: ncList,
+            bcRegions: meta?.dmesh_bc_regions ?? [],
           });
           this._dmeshData.set(ck, rec);
           // GPU-MOVE: the baked field shows at once; the moving lines (lite 10.6 MB, full 42.3 MB) attach when they
@@ -833,6 +933,9 @@ export class FEStressView {
           ? new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide, flatShading: !!flat })
           : new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide, flatShading: !!flat });
         base.userData = { look, feStress: true, flatShading: !!flat };
+        base.toneMapped = !this.legendTrue;
+        if (this.legendTrue) setFeDefine(base, "FE_TRUE", true);
+        if (this.edgeAA && !feCheckPage()) setFeDefine(base, "FE_EDGE", true);
         m = patchFe(base, mode);
         this.mats.set(key, m);
       }
@@ -853,6 +956,9 @@ export class FEStressView {
       const U = m.userData.fe;
       U.uFeBands.value = bands;
       U.uFeScale.value = scale;
+      U.uFeHeldDim.value = this.fadeHeld ? FE_HELD_DIM : 0;
+      U.uFeEdgeAA.value = this.edgeAA && !feCheckPage() ? 1 : 0;
+      U.uFeTrue.value = this.legendTrue ? 1 : 0;
       if (pins) {
         bindMoving(U, mv);
         setPins(U, pins);
@@ -888,6 +994,7 @@ export class FEStressView {
         moving: !!pins,
         feMode: mode,
         notConverged: fd.notConverged || fd.meta.not_converged || [],
+        bcRegions: (fd.bcRegions || []).filter((b) => (b.vertices || []).length > 0),
       };
     }
     if (this.priorityLoading.size === 0) this._schedulePrefetch();
@@ -931,6 +1038,12 @@ export class FEStressView {
       ` <label>Scaling <select class="fe-scale-mode" aria-label="FE scaling">` +
       `<option value="live" ${this.scaleMode === "live" ? "selected" : ""}>Live</option>` +
       `<option value="baked" ${this.scaleMode === "baked" ? "selected" : ""}>Baked (1.0x)</option></select></label></div></details>`;
+  }
+
+  // GPU-3: one muted line when a shown field has held regions and the fade is on (the peak stays governing_peak).
+  _heldLine() {
+    if (!this.fadeHeld || !this.heldShown().length) return "";
+    return `<div class="muted fe-held-line"><i class="sw" style="background:#a1a1a1"></i> faded: held faces (model artefact)</div>`;
   }
 
   _feDebug() {
@@ -986,6 +1099,7 @@ export class FEStressView {
       `<div class="cx"><span><i class="sw" style="background:${FE_OVER_LIMIT}"></i>above 1.0</span>` +
       `<span class="fe-nc"><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i>not converged</span>` +
       `<span class="muted">others: effort colour</span></div>` +
+      this._heldLine() +
       (sum ? `<div class="cmax fe-cmax">peak u <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b> · ${esc(sum.load_case)} · allow ${allow}<br>${loads} · <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span>${entry?.moving ? `<br><span class="muted fe-mv-note">${esc(FE_MV_NOTE)}</span>` : ""}</div>` : `<div class="cmax">no FE field</div>`) +
       (this._feDebug() ? this._controlsHtml() : "");
   }
@@ -1010,6 +1124,7 @@ export class FEStressView {
       `<div class="ef-cap">FE stress / allowable (3D per-vertex)</div>` +
       `<div class="ef-sw"><span><i class="sw" style="background:${FE_OVER_LIMIT}"></i> above 1.0</span>` +
       ` <span><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i> not converged (excluded)</span></div>` +
+      this._heldLine() +
       `<div class="muted">Parts without an FE field keep their effort colour.</div>` +
       this._controlsHtml() +
       this._metaLines(entry) +
@@ -1027,6 +1142,9 @@ export class FEStressView {
     const ncRows = (sum.not_converged || []).map((nc) =>
       `<li><b>${esc(nc.where)}</b> (r=${nc.radius_mm} mm, ${(nc.vertices || []).length} verts): ${esc(nc.note || "not converged — excluded from value colour")}</li>`
     ).join("");
+    const heldRows = (st.bcRegions || []).map((b) =>
+      `<li><b>${esc(b.where)}</b> (${esc(b.dofs || "held")}, ${(b.vertices || []).length} verts, r=${b.radius_mm} mm)</li>`
+    ).join("");
     const vmLive = !st.moving && typeof sum.governing_peak?.twin_vm_MPa === "number" && typeof st.scale === "number"
       ? `${(sum.governing_peak.twin_vm_MPa * st.scale).toFixed(1)} MPa` : "—";
     return `<div class="fe-panel">` +
@@ -1037,6 +1155,8 @@ export class FEStressView {
       (st.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
       `<div><b>Source:</b> ${esc(sum.source_study)}</div>` +
       (ncRows ? `<div class="fe-nc-box"><b>Not converged (excluded, marked dark grey):</b><ul>${ncRows}</ul></div>` : "") +
+      (heldRows ? `<div class="fe-held-box"><b>Held faces (FE supports, model artefact${this.fadeHeld ? ", faded" : ""}; values kept, peak is the governing one):</b><ul>${heldRows}</ul>` +
+        (sum.part_max?.vm_MPa != null ? `<div class="muted">part max ${sum.part_max.vm_MPa} MPa (may sit on a held face) · governing ${sum.governing_peak?.twin_vm_MPa ?? "—"} MPa</div>` : "") + `</div>` : "") +
       `</div>`;
   }
 }

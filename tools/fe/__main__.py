@@ -3,6 +3,7 @@
     python -m tools.fe solve CASE [--where winder|local] [--no-cache] [--background]
     python -m tools.fe map CASE --part NODE --load-case NAME --load "TEXT" [--source STUDY]
     python -m tools.fe export-all [--mesh-set NAME] [--manifest PATH] [--force]
+    python -m tools.fe export-bc [--manifest PATH]   (GPU-3: add bc_regions to the exported field JSONs)
     python -m tools.fe describe [NODE]
     python -m tools.fe winder
 
@@ -54,6 +55,8 @@ def main(argv=None) -> int:
     ea.add_argument("--mesh-set", default=None)
     ea.add_argument("--manifest", default=None)
     ea.add_argument("--force", action="store_true")
+    eb = sub.add_parser("export-bc")
+    eb.add_argument("--manifest", default=None)
     sub.add_parser("winder")
     a = ap.parse_args(argv)
     from . import api, twin
@@ -64,6 +67,11 @@ def main(argv=None) -> int:
         elif a.cmd == "export-all":
             res = twin.export_all(manifest_path=a.manifest, mesh_set=a.mesh_set, force=a.force)
             print(f"export-all [{res['mesh_set']}]: {len(res['exported'])} exported, {len(res['skipped'])} skipped")
+        elif a.cmd == "export-bc":
+            res = twin.export_bc(manifest_path=a.manifest)
+            print(f"export-bc: {len(res['written'])} written, {len(res['unchanged'])} unchanged, {len(res['refused'])} refused")
+            for x in res["refused"]:
+                print("  refused:", x)
         elif a.cmd == "winder":
             print("Winder reachable" if winder_ok() else "Winder unreachable: check it is on and on the network")
         else:

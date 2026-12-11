@@ -65,6 +65,21 @@ Additive fields on top of v1.0 (`part`, `mesh_set`, `glb_sha256`, `n_vertices`, 
 - `case_group`: `"latched" | "shot_peak" | "dry_fire"` so the viewer auto-selects the case for the active twin phase.
 - `allowable_name`: e.g. `"7075-T6 Sy 455 MPa (MID-BR D1)"`.
 - `not_converged`: list of singular/mesh-divergent regions `[{"where": ..., "at_B": [x,y,z], "radius_mm": r, "vertices": [i,...], "values_MPa": [...], "note": ...}]`; if `vertices` is omitted (or `mirror_y=True`), `map_to_twin` / `fe.mask_not_converged` resolves vertex indices within `radius_mm` of `at_B` (mirroring `y -> -y` automatically). Masked vertices are excluded from `governing_peak` and `check` (strict `peak_within_one_element`, zero fallback hacks); if `result["peak_at"]` sat inside a `not_converged` region, `map_to_twin` recomputes the unmasked FE governing peak on that body. You may also pass `not_converged=[...]` directly in `case` to `fe.solve()` so two-density refinement targets the real governing fillet instead of a sharp CAD singularity. The viewer marks these vertices in magenta (`#ff00ff`) and never colours them as a stress value.
+- `bc_regions` (GPU-3, additive; absent = as before): the solve's own held faces, read from the `*NSET, NSET=FIX<i>`
+  blocks of the CalculiX deck kept in its cache folder (the deck whose node count matches `fields.npz`; dofs from its
+  `*BOUNDARY` lines, a pin from `*TRANSFORM ... TYPE=C`), never guessed from stress values:
+  `[{"kind": "held", "where": "<fix label, or held face FIX<i>>", "fix": "FIX<i>", "dofs": "xyz", "at_B": [x,y,z],
+  "radius_mm": r, "n_fe_nodes": n, "note": ..., "vertices": [twin vertex indices]}]`. Held = a clamp (2-3 dofs, the
+  rule `_peak`'s `clamp_skip` uses) or a cylindrical pin; a one-dof plane (symmetry, slide) is not a held face. A twin
+  vertex is held when it lies within 0.1 mm (or twice the median twin-to-FE distance, if larger) of a held boundary face
+  of the FE mesh on the target body. `dmesh_bc_regions` (same entries) lists display-mesh vertices: exactly the held FE
+  nodes on the surface. The viewer gives them flag 2 and fades them toward grey (`uFeHeldDim` 0.7, toggle "Fade support
+  artefacts", on by default); a not-converged vertex keeps flag 1 (magenta). Values are kept and `governing_peak` stays
+  the legend's peak; `part_max` may sit on a held face. `map_to_twin` writes them on every new export; for fields
+  already exported, `python -m tools.fe export-bc [--manifest PATH]` adds them to the JSONs from the cached solves
+  without re-mapping (the `.f16` files and the display mesh are untouched; a field whose vertex count or display mesh
+  no longer matches is refused). Demo (MID-BR pick, fe_key a1c13faeb28921f8): FIX0 xyz, 416 FE nodes on the plate =
+  416 display vertices, 90 twin vertices.
 - `scaling`:
   - `{"mode": "linear", "channel": "<load key>", "ref_load_N": float, "ref_source": str, "ratio_check": {"other_channel": str, "ref_ratio": float, "tol": float} | null, "valid_u_max": float, "note": str}`
   - `{"mode": "superposition", "basis": [{"channel": str, "ref_load_N": float, "fe_key": str, "tensor_f16": str}], ...}`
