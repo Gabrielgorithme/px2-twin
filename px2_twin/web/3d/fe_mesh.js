@@ -10,7 +10,12 @@ const PULL = 0.9985; // view-space pull toward the eye (0.15 % of the distance):
 export const FE_MESH_COLOURS = {
   dark: { color: 0xcfd6de, opacity: 0.55 }, // dark and black themes: light edges
   light: { color: 0x1b2129, opacity: 0.5 }, // light backgrounds: dark edges
+  white: { color: 0xffffff, opacity: 0.6 }, // TWIN-GAB4: the user's choice, any theme
+  black: { color: 0x000000, opacity: 0.55 },
 };
+// TWIN-GAB4 (Gabriel 12-11, "Mesh should be white or black selectable"): "auto" (the default) is light edges on the
+// dark and black themes and dark edges on the light theme (VIEW-MESH's pick); "white" / "black" force one colour.
+export const FE_MESH_EDGES = ["auto", "white", "black"];
 
 function meshMaterial({ color, opacity }) {
   const m = new THREE.LineBasicMaterial({ color, opacity, transparent: true, depthWrite: false, toneMapped: false });
@@ -39,9 +44,16 @@ export class FEMeshView {
     this.group = new THREE.Group();
     this.group.name = "fe-mesh";
     this.group.visible = false;
-    this.mat = { dark: meshMaterial(FE_MESH_COLOURS.dark), light: meshMaterial(FE_MESH_COLOURS.light) };
+    this.mat = {};
+    for (const k of Object.keys(FE_MESH_COLOURS)) this.mat[k] = meshMaterial(FE_MESH_COLOURS[k]);
     this.theme = "light";
+    this.edge = "auto"; // TWIN-GAB4
+    this.drawnAs = "light"; // the material key the lines use now
     scene.add(this.group);
+  }
+
+  setEdge(e) {
+    this.edge = FE_MESH_EDGES.includes(e) ? e : "auto";
   }
 
   setOn(on) {
@@ -119,7 +131,7 @@ export class FEMeshView {
         continue;
       }
       if (!line) {
-        line = new THREE.LineSegments(g, this.mat[this.theme]);
+        line = new THREE.LineSegments(g, this.mat[this.drawnAs]);
         line.name = `femesh:${p.node}`;
         line.matrixAutoUpdate = false;
         line.raycast = noRaycast; // picking stays on the parts
@@ -138,7 +150,8 @@ export class FEMeshView {
     if (!this.on) return;
     const theme = darkBg ? "dark" : "light";
     this.theme = theme;
-    const mat = this.mat[theme];
+    this.drawnAs = this.edge === "auto" ? theme : this.edge;
+    const mat = this.mat[this.drawnAs];
     for (const line of this.lines.values()) {
       const p = line.userData.part;
       if (!p || !line.userData.meshId || !this.geoms.has(line.userData.meshId)) {
@@ -157,6 +170,6 @@ export class FEMeshView {
     for (const [node, line] of this.lines) {
       parts[node] = { mesh: line.userData.meshId || null, visible: !!line.visible, n_edges: line.geometry?.index ? line.geometry.index.count / 2 : 0 };
     }
-    return { on: this.on, indexLoaded: !!this.index, requests: this.requests, bytesFetched: this.bytesFetched, theme: this.theme, parts };
+    return { on: this.on, indexLoaded: !!this.index, requests: this.requests, bytesFetched: this.bytesFetched, theme: this.theme, edge: this.edge, drawnAs: this.drawnAs, parts };
   }
 }

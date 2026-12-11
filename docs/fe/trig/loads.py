@@ -42,8 +42,14 @@ ALLOWABLES = {
     "al_Sy": 503.0,                # 7075-T6 Sy
     "al_shear": 290.4,             # 7075-T6 Sy / sqrt(3)
     "al_bearing": 250.0,           # 7075-T6 bearing allowable
-    "block_static": 1000.0,        # O1/D2 58-62 HRC
-    "block_fatigue": 763.5,
+    # TWIN-GAB4 (DESIGN_LOCK 3, Gabriel 12-11: TriggerReleaseBlock is 7075-T6, TRIG-NOBLOCK option 1); was O1/D2
+    # 58-62 HRC at 1000 / 763.5. Static: 7075-T6 Sy 503 MPa (assumed, handbook: ASM / MatWeb typical, the al_Sy above).
+    # Fatigue: largest max stress at 1e5 cycles, R = 0 (each shot loads and unloads the block), machined surface:
+    # Basquin sf' 1466 MPa, b -0.143 (Dowling Table 9.1, 7075-T6) -> sigma_ar 255.9 MPa; Marin ka 0.838 (Shigley,
+    # machined, Su 572) -> 214.6 MPa; SWT smax = sqrt(2) x 214.6 = 303.4 MPa (Goodman gives 312.1: SWT is the lower).
+    # assumed; the same model as px2_twin/sims/carriage_statics/plate_notch_fe.py fatigue_7075.
+    "block_static": 503.0,         # 7075-T6 Sy (assumed, handbook)
+    "block_fatigue": 303.4,        # 7075-T6, 1e5 cycles R = 0, machined, SWT (assumed)
     "block_dowel_bend": 1500.0,
     "block_dowel_shear": 600.0,
 }

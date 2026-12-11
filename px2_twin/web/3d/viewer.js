@@ -1190,6 +1190,8 @@ function buildOverlayToggles() {
     cb.checked = st.enabled;
     cb.addEventListener("change", () => {
       overlays.setEnabled(d.key, cb.checked);
+      // TWIN-GAB4: a follower (FE mesh follows FE stress) may have changed too: every checkbox shows its state
+      box.querySelectorAll("input[data-overlay]").forEach((o) => (o.checked = !!overlays.state[o.dataset.overlay]?.enabled));
       renderLegend();
       draw();
     });
@@ -3258,8 +3260,10 @@ async function boot() {
     }
     if (params.get("fe") === "1" || params.get("colour") === "fe") {
       overlays.state.fe_stress.enabled = true;
+      overlays.state.fe_mesh.enabled = true; // TWIN-GAB4: the FE stress view opens with its mesh on
     }
     if (params.get("femesh") === "1") overlays.state.fe_mesh.enabled = true; // VIEW-MESH
+    if (params.get("femesh") === "0") overlays.state.fe_mesh.enabled = false; // TWIN-GAB4: FE view without the mesh
     if (params.has("hide")) {
       const hide = params.get("hide").split(",");
       S.parts.filter((p) => hide.includes(p.assembly) || hide.includes(p.product)).forEach((p) => setPartVisible(p, false));
@@ -3282,6 +3286,7 @@ async function boot() {
     window.PX2V = { S, ready: true, select, setLook, setU, queueScrubU, flushDrawers, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),
       feStress: S.feStress, setFeStress: (on) => overlays.setEnabled("fe_stress", !!on), setFeCase, setFeScaleMode, refreshEffort,
       feMesh: () => (S.feMesh ? S.feMesh.state() : null), setFeMesh: (on) => overlays.setEnabled("fe_mesh", !!on), // VIEW-MESH
+      setFeMeshEdge: (e) => { S.feMesh?.setEdge(e); draw(); }, // TWIN-GAB4: "auto" | "white" | "black"
       feState: () => (S.feStress ? JSON.parse(JSON.stringify(S.feStress.state)) : {}),
       fitSelected: (view = "iso", pad = 20) => S.selected && setView(view, new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(pad)),
       // TWIN-11

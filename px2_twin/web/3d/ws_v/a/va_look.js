@@ -20,6 +20,7 @@ import { setPaintTheme } from "../../ws/theme.js"; // TWIN-EDGE: the 2D figures 
 
 const KEY_THEME = "px2.va.theme";
 const KEY_COLOUR = "px2.va.colour";
+const KEY_MESHEDGE = "px2.va.meshedge"; // TWIN-GAB4
 const KEY_OUTLINES = "px2.va.outlines"; // TWIN-EDGE
 const KEY_FEHELD = "px2.va.feheld"; // GPU-3
 const KEY_FETRUE = "px2.va.fetrue"; // GPU-3
@@ -32,7 +33,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: not remembered */ } },
 };
 
-export const look = { theme: "light", colour: "effort", mesh: "off", outlines: "on", feheld: "off", feedge: "off", fetrue: "off", lightBg: null, darkBg: null, blackBg: null };
+export const look = { theme: "light", colour: "effort", mesh: "off", meshedge: "auto", outlines: "on", feheld: "off", feedge: "off", fetrue: "off", lightBg: null, darkBg: null, blackBg: null };
 
 function gradientTex(top, bottom) {
   const c = document.createElement("canvas");
@@ -91,6 +92,9 @@ export function setColour(c, remember = false) {
   if (!V?.overlays) return;
   V.overlays.setEnabled("stress", look.colour === "effort" || look.colour === "fe");
   if (V.overlays.state.fe_stress) V.overlays.setEnabled("fe_stress", look.colour === "fe");
+  // TWIN-GAB4: the FE mesh follows the mode (overlays.js followsMode): show its new state on the Mesh row
+  const meshNow = V.overlays.state.fe_mesh?.enabled ? "on" : "off";
+  if (meshNow !== look.mesh) { look.mesh = meshNow; mark("mesh", meshNow); }
   // a render with the real materials: the realistic look (the engineering look is flat colour by class)
   if (look.colour === "materials" && V.S.look !== "realistic") V.setLook("realistic");
 }
@@ -102,6 +106,14 @@ export function setMesh(v) {
   mark("mesh", look.mesh);
   const V = window.PX2V;
   if (V?.overlays?.state?.fe_mesh) V.overlays.setEnabled("fe_mesh", look.mesh === "on");
+}
+
+// TWIN-GAB4 (Gabriel 12-11): the mesh edge colour. Auto = light edges on Dark / Black, dark edges on Light.
+export function setMeshEdge(v, remember = false) {
+  look.meshedge = v === "white" || v === "black" ? v : "auto";
+  mark("meshedge", look.meshedge);
+  if (remember) store.set(KEY_MESHEDGE, look.meshedge);
+  window.PX2V?.setFeMeshEdge?.(look.meshedge);
 }
 
 // TWIN-EDGE: thin part outlines (looks.js), on by default
@@ -175,7 +187,9 @@ export function initLookUi() {
     seg("Colour", "colour", [["effort", "Effort", "parts coloured by load / allowable (stress / allowable)"],
       ["fe", "FE stress", "per-vertex 3D FE stress / allowable (CalculiX); parts without a field keep effort colour"],
       ["materials", "Materials", "effort colours off: the real CAD materials (limbs black), for a render"]], look.colour, setColour),
-    seg("Mesh", "mesh", [["off", "Off", "no FE mesh"], ["on", "On", "the solved FE mesh's outer element edges on every part with an FE field (CalculiX C3D10 corner edges), like Ansys Show Mesh; loaded when turned on"]], look.mesh, setMesh),
+    seg("Mesh", "mesh", [["off", "Off", "no FE mesh"], ["on", "On", "the solved FE mesh's outer element edges on every part with an FE field (CalculiX C3D10 corner edges), like Ansys Show Mesh; loaded when turned on. On when you enter FE stress, off when you leave it"]], look.mesh, setMesh),
+    seg("Mesh edges", "meshedge", [["auto", "Auto", "light edges on Dark and Black, dark edges on Light"], ["white", "White", "white mesh edges (remembered)"],
+      ["black", "Black", "black mesh edges (remembered)"]], look.meshedge, setMeshEdge),
     seg("Fade support artefacts", "feheld", [["off", "Off", "FE stress: held faces in full colour"],
       ["on", "On", "FE stress: the model's held faces (supports) drawn faded, values kept (remembered)"]], look.feheld, setFeHeld),
     seg("Smooth band edges", "feedge", [["off", "Off", "FE stress: hard band edges"],
@@ -189,6 +203,7 @@ export function initLookUi() {
   setTheme(t, false);
   mark("colour", look.colour);
   mark("mesh", look.mesh); // VIEW-MESH
+  mark("meshedge", look.meshedge); // TWIN-GAB4
 }
 
 // after the viewer and the workstation are ready
@@ -197,6 +212,8 @@ export function bootLook() {
   const c = params.get("fe") === "1" ? "fe" : params.get("colour") || store.get(KEY_COLOUR) || "effort";
   setColour(c, false);
   if (params.get("femesh") === "1") setMesh("on"); // VIEW-MESH
+  if (params.get("femesh") === "0") setMesh("off"); // TWIN-GAB4: the FE view without its mesh
+  setMeshEdge(params.get("meshedge") || store.get(KEY_MESHEDGE) || "auto", false);
   setOutlines(params.get("outlines") || store.get(KEY_OUTLINES) || "on", false);
   setFeHeld(store.get(KEY_FEHELD) || "off", false);
   setFeEdge(store.get(KEY_FEEDGE) || "off", false);

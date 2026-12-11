@@ -58,7 +58,11 @@ export class OverlayRegistry {
 
   setEnabled(key, on) {
     if (!(key in this.state)) return;
+    const changed = this.state[key].enabled !== !!on;
     this.state[key].enabled = !!on;
+    // TWIN-GAB4 (Gabriel 12-11): an overlay with `followsMode: k` is set to k's new state whenever k changes (a view
+    // mode change). A user toggle of the follower itself is kept until k's next change.
+    if (changed) for (const d of this.defs) if (d.followsMode === key) this.state[d.key].enabled = !!on;
     if (this.lastCtx) this.update(this.lastCtx);
     this.onChange();
   }
@@ -742,10 +746,12 @@ export function registerDefaultOverlays(reg) {
 
   // VIEW-MESH: the solved FE mesh's outer element edges on every part with an FE field (fe_mesh.js). Off by default;
   // nothing is fetched until it is turned on.
+  // TWIN-GAB4 (Gabriel 12-11): on when the FE stress view is entered, off when it is left; a toggle inside a mode stays.
   reg.register({
     key: "fe_mesh",
     label: "FE mesh (solved element edges)",
     defaultOn: false,
+    followsMode: "fe_stress",
     available: (ctx) =>
       ctx.feAvailable
         ? { ok: true }

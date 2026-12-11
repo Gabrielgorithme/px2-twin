@@ -1372,6 +1372,8 @@
    "stress_unit": "%",
    "allowable": 0.77,
    "allowable_basis": "strain limit 0.77 % at full draw (10^5 cycles, factor 10 on life), DESIGN_LOCK section 2; preset limits.limb_strain_target",
+   "display_allowable": 0.78,
+   "display_basis": "display only (Gabriel 12-10, TWIN-GAB4): the colour scale divides by 0.78 %, the measured first-damage strain (12-09 bench, docs/tests/limb_bending_2026-12-09.md); u, the margin and every check still judge 0.77 %",
    "material": "glass/epoxy limb (30 x 5)",
    "source_file": "data/presets/str03_pick_camD_30x5.json",
    "source_key": "limits.limb_strain_target.value",
