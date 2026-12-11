@@ -40,18 +40,23 @@ function ring(lift = LIFT) {
 }
 
 // Columns of the patch: the union grid thinned where every state's field is linear along the limb to within
-// THIN_TOL_PCT at every n level (a fraction of a colour band), with spans of at most THIN_MAX_MM (the chord of the
-// posed limb then sags under 0.01 mm, inside the 0.012 mm lift), keeping each state's own max and min column, so the
-// drawn peaks stay the tables'. LIMB-ROOT-TWIN: the full 0.25 mm grid (442 columns per limb) took the FE-on sample
-// step to 1.162x FE-off in SwiftShader against the 1.15 limit (fe_check dmesh.sample_ratio_ok).
-const THIN_TOL_PCT = 0.001;
+// THIN_TOL_PCT at every n level (a fraction of a colour band), keeping each state's own max and min column, so the
+// drawn peaks stay the tables', and the column at the pose rule's boundary (root s 0, tip a 0). Span length: at most
+// THIN_MAX_MM where the limb bends (root s > 0, tip a < 0: the chord of the posed limb then sags under 0.01 mm);
+// where the patch rides rigidly (root s <= 0 stays at the CAD pose, tip a >= 0 rides the tip) a span is kept while the
+// CAD centreline sags under THIN_SAG_MM from its chord (spanOk). LIMB-ROOT-TWIN: the patches' share of the FE-on sample
+// step is proportional to their triangles (SwiftShader, fe_check dmesh.sample_ratio_ok, decision 10).
+const THIN_TOL_PCT = 0.003;
 const THIN_MAX_MM = 2.0;
+const THIN_SAG_MM = 0.01;
 
-export function thinColumns(X, D, kind) {
+export function thinColumns(X, D, kind, spanOk = null) {
   const nX = X.length;
   if (nX < 3) return X;
   const V = []; // [state][level] -> Float64Array over X
   const keep = new Set([0, nX - 1]);
+  const free = kind === "root" ? (a, b) => b > 1e-9 : (a, b) => a < -1e-9; // the span touches the bending length
+  for (let i = 0; i < nX; i++) if (Math.abs(X[i]) < 1e-9) keep.add(i); // the pose rule's boundary column
   for (const st of Object.values(D.states)) {
     const x = st[kind].x, E = st[kind].eps_pct;
     let best = -Infinity, worst = Infinity, iB = 0, iW = 0;
@@ -73,7 +78,8 @@ export function thinColumns(X, D, kind) {
     V.push(rows);
   }
   const ok = (i, j) => {
-    if (X[j] - X[i] > THIN_MAX_MM + 1e-9) return false;
+    if (free(X[i], X[j]) || !spanOk) { if (X[j] - X[i] > THIN_MAX_MM + 1e-9) return false; }
+    else if (!spanOk(X[i], X[j])) return false;
     for (let q = i + 1; q < j; q++) {
       if (keep.has(q)) return false;
       const t = (X[q] - X[i]) / (X[j] - X[i]);
@@ -159,9 +165,21 @@ export class LimbRootView {
     // the states' columns differ only by the tables' extrema inserted at their own s: the patch takes their union
     const all = new Set();
     for (const stn of Object.keys(D.states)) for (const x of D.states[stn][kind].x) all.add(x);
-    const X = thinColumns([...all].sort((a, b) => a - b), D, kind);
-    const R = ring();
     const base = kind === "root" ? lb.s0 : lb.sT;
+    // rigid spans: the CAD centreline's sag from the chord, sampled every 0.25 mm (the field grid)
+    const spanOk = (x0, x1) => {
+      const a = anim.cadLimbPoint(lb, base + x0, 0), b = anim.cadLimbPoint(lb, base + x1, 0);
+      const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+      if (L < 1e-9) return true;
+      const n = Math.max(2, Math.ceil((x1 - x0) / 0.25));
+      for (let k = 1; k < n; k++) {
+        const q = anim.cadLimbPoint(lb, base + x0 + ((x1 - x0) * k) / n, 0);
+        if (Math.abs((q[0] - a[0]) * dy - (q[1] - a[1]) * dx) / L > THIN_SAG_MM) return false;
+      }
+      return true;
+    };
+    const X = thinColumns([...all].sort((a, b) => a - b), D, kind, spanOk);
+    const R = ring();
     const list = [];
     for (const x of X) for (const [nf, dz] of R) list.push([base + x, nf, dz]);
     const pts = this._points(anim, lb, sign, list);
