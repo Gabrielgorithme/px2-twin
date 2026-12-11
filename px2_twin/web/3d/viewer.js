@@ -13,6 +13,7 @@ import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLe
 import { EffortView, effortColour, effortBands, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio, tagText } from "./effort.js";
 import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
 import { FEMeshView } from "./fe_mesh.js"; // VIEW-MESH
+import { LimbRootView } from "./fe_limb_root.js"; // LIMB-ROOT-TWIN
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
@@ -185,6 +186,8 @@ function drawNow() {
   if (geomChanged) shadowDirty();
   perf.time("draw.syncOutlines", () => looks.syncOutlines(S.parts)); // TWIN-EDGE
   if (S.feMesh?.on) perf.time("draw.syncFeMesh", syncFeMesh); // VIEW-MESH: nothing at all while the overlay is off
+  // LIMB-ROOT-TWIN: the limbs' root / tip fields (FE stress) and elements (mesh view); nothing while both are off
+  if (S.limbRoot && (S.feStressOn || S.feMesh?.on || S.limbRoot.group.visible || S.limbRoot.meshGroup.visible)) perf.time("draw.syncLimbRoot", syncLimbRoot);
   perf.time("draw.render", () => renderer.render(scene, camera));
   perf.time("draw.positionLabels", () => overlays.positionLabels(camera, host.clientWidth, host.clientHeight));
   S.rendered = (S.rendered || 0) + 1;
@@ -346,6 +349,7 @@ async function loadGeometry() {
   S.feStress = new FEStressView({ onReady: onFeReady });
   await S.feStress.loadCatalog(id, BUILD);
   S.feMesh = new FEMeshView(scene, { onReady: () => draw() }); // VIEW-MESH: fetches nothing until the overlay is on
+  S.limbRoot = new LimbRootView(scene, { onReady: () => draw() }); // LIMB-ROOT-TWIN: fetches nothing until FE or mesh is on
   await loadPartMap(id);
   shadowDirty();
   $("geom-badge").textContent = `CAD: ${S.manifest.source.file} (${S.manifest.source.step_header_time?.slice(0, 10) ?? "?"}) · ${S.parts.length} parts · frame ${S.manifest.frame} ${S.manifest.frame_check.status}`;
@@ -728,7 +732,7 @@ function effortPanel() {
   const i = S.cur?.frame ? S.cur.frameIndex : 0;
   let html = "";
   if (S.feStressOn && S.feStress?.hasFields() && S.selected) {
-    html += `<h3>FE stress (3D)</h3>${S.feStress.panelHtml(S.selected, i, S.payload)}`;
+    html += `<h3>FE stress (3D)</h3>${S.feStress.panelHtml(S.selected, i, S.payload)}${S.limbRoot?.panelHtml(S.selected) ?? ""}`;
   }
   if (S.effortOn && S.payload?.effort && S.selected && S.cur?.frame) {
     html += `<h3>Effort</h3>${S.effort.panelHtml(S.selected, S.cur.frameIndex)}`;
@@ -936,6 +940,14 @@ function syncFeMesh() {
   const bg = scene.background;
   const dark = bg?.isColor ? 0.2126 * bg.r + 0.7152 * bg.g + 0.0722 * bg.b < 0.35 : document.body.classList.contains("va-dark");
   S.feMesh.sync(dark);
+}
+
+// LIMB-ROOT-TWIN: LIMB-ROOT's root and tip fields on the limbs (FE stress), their elements (mesh view), posed with the limb.
+function syncLimbRoot() {
+  const i = S.cur?.frame ? S.cur.frameIndex : 0;
+  const feOn = !!(S.feStressOn && S.feStress?.hasFields());
+  const mesh = S.feMesh?.on ? S.feMesh.mat[S.feMesh.drawnAs] : null;
+  S.limbRoot.sync({ anim: S.anim, feOn, mesh, feStress: S.feStress, payload: S.payload, sampleIdx: i });
 }
 
 function onFeMeshOverlay(on) {
@@ -3323,6 +3335,7 @@ async function boot() {
     drawNow();
     window.PX2V = { S, ready: true, select, setLook, setU, queueScrubU, flushDrawers, setView, pickAt, selftest, overlays, camera, controls, draw: drawNow, requestDraw: draw, uOfFrame, auditState, readouts, sampleIndex, setSample, playback, pinForce, partMatrix, anim: S.anim, namedSamples, shot: S.shot, hud: () => (S.hud ? JSON.parse(JSON.stringify(S.hud)) : null), effort: S.effort, setEffortMode, setForceFamily, effortState: () => JSON.parse(JSON.stringify(S.effort.state)),
       feStress: S.feStress, setFeStress: (on) => overlays.setEnabled("fe_stress", !!on), setFeCase, setFeScaleMode, refreshEffort,
+      limbRoot: () => (S.limbRoot ? JSON.parse(JSON.stringify(S.limbRoot.state())) : null), // LIMB-ROOT-TWIN
       feMesh: () => (S.feMesh ? S.feMesh.state() : null), setFeMesh: (on) => overlays.setEnabled("fe_mesh", !!on), // VIEW-MESH
       setFeMeshEdge: (e) => { S.feMesh?.setEdge(e); draw(); }, // TWIN-GAB4: "auto" | "white" | "black"
       feState: () => (S.feStress ? JSON.parse(JSON.stringify(S.feStress.state)) : {}),

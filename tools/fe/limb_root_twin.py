@@ -1,0 +1,172 @@
+"""LIMB-ROOT-TWIN: LIMB-ROOT's solved 2D root and tip fields packed for the twin (no solve).
+
+Reads data/fe_fields/limb_root/<root|tip>_<state>.json (px2.fe_field2d v1, LIMB-ROOT), the 2D decks' limb element
+columns (docs/fe/limb_root root2d.root_case / tip2d.tip_case: the deck is built, never solved) and FE-LIMB's beam
+stations (docs/fe/limb/fe_limb_results.json), and writes data/fe_fields/limb_root/twin_limb_root.json
+(format px2.limb_root_twin v1), which px2_twin/web/3d/fe_limb_root.js draws on the four limbs.
+
+What is drawn where (limb arc length s from the clamp point B, the twin rig's contract root point):
+- root: LIMB-ROOT's root field over s -58 (butt) .. ROOT_S_MAX (30, LIMB-ROOT's beam check station, -0.5..-2.2 %
+  against the twin's beam there); FE-LIMB's beam field beyond.
+- tip: LIMB-ROOT's tip field over a -2.663 (the first node column of LIMB-ROOT's exit zone a >= -3, tip2d.py) .. 17 (the limb end
+  on the slot floor), a = s - 182; FE-LIMB's beam field before.
+- The field is LIMB-ROOT's 0.25 mm x 11-level grid plus, at their own s, the face extrema of LIMB-ROOT's tables (FE
+  node values, the grid's columns fall up to 0.125 mm beside them), so the drawn peaks equal the tables exactly.
+Run: PYTHONPATH=. python -m tools.fe.limb_root_twin
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[2]
+SRC = REPO / "data" / "fe_fields" / "limb_root"
+OUT = SRC / "twin_limb_root.json"
+STATES = ["brace", "full", "rear_stop", "shot", "full_E40", "rear_stop_E40"]
+ROOT_S_MAX = 30.0
+EXIT_ZONE_A = -3.0  # LIMB-ROOT's tip exit zone: a >= -3 (tip2d.py); the drawn tip starts at its first node column
+FREE_LENGTH = 182.0
+# the FE-LIMB limb field (load_case) each LIMB-ROOT state stands beside; dry fire has no LIMB-ROOT state
+CASE_MAP = {"latched_E35": "full", "latched_E40": "full_E40", "shot_peak_154gr_E35": "shot", "brace_E35": "brace"}
+
+
+def _grid(js):
+    e = np.array([[np.nan if v is None else v for v in r] for r in js["eps_x_pct"]], float)
+    return np.asarray(js["x"], float), np.asarray(js["n"], float), e
+
+
+def _insert(x, e, xs, face_row, val):
+    """Insert a column at xs (linear in x between its neighbours), its face value set to the table's node value."""
+    if np.any(np.abs(x - xs) < 1e-6):
+        k = int(np.argmin(np.abs(x - xs)))
+        e[face_row, k] = val
+        return x, e
+    k = int(np.searchsorted(x, xs))
+    t = (xs - x[k - 1]) / (x[k] - x[k - 1])
+    col = e[:, k - 1] + t * (e[:, k] - e[:, k - 1])
+    col[face_row] = val
+    return np.insert(x, k, xs), np.insert(e, k, col, axis=1)
+
+
+def _cut(x, e, lo, hi):
+    """The grid restricted to [lo, hi], with end columns interpolated at lo and hi."""
+    out_x, cols = [], []
+    for v in (lo, hi):
+        if v < x[0] - 1e-9 or v > x[-1] + 1e-9:
+            raise ValueError(f"cut {v} outside the grid {x[0]}..{x[-1]}")
+    keep = (x > lo + 1e-9) & (x < hi - 1e-9)
+    for v in (lo,):
+        k = min(max(int(np.searchsorted(x, v)), 1), len(x) - 1)
+        t = (v - x[k - 1]) / (x[k] - x[k - 1])
+        out_x.append(v)
+        cols.append(e[:, k - 1] + t * (e[:, k] - e[:, k - 1]))
+    out_x += list(x[keep])
+    cols += [e[:, i] for i in np.nonzero(keep)[0]]
+    k = min(max(int(np.searchsorted(x, hi)), 1), len(x) - 1)
+    t = (hi - x[k - 1]) / (x[k] - x[k - 1])
+    out_x.append(hi)
+    cols.append(e[:, k - 1] + t * (e[:, k] - e[:, k - 1]))
+    return np.asarray(out_x), np.column_stack(cols)
+
+
+def mesh_columns():
+    """Corner s (root) and a (tip) of LIMB-ROOT's limb element columns (dens 1, the base mesh the fields come from),
+    and the layers through the thickness. Read from the deck builders (no solve)."""
+    sys.path.insert(0, str(REPO / "docs" / "fe" / "limb_root"))
+    import root2d as R  # noqa: E402
+    import tip2d as TP  # noqa: E402
+    out = {}
+    for kind, mk in (("root", R.root_case), ("tip", TP.tip_case)):
+        c = mk("full")
+        L = c["L"]
+        X = np.asarray(c["deck"].nodes, float)
+        cols = X[L[0::2, 0] - 1, 0]
+        layers = X[L[0, 0::2] - 1, 1]
+        out[kind] = dict(cols=[round(float(v), 5) for v in cols], n_layers=int(len(layers) - 1),
+                         layer_n=[round(float(v), 5) for v in layers])
+    return out
+
+
+def build():
+    mesh = mesh_columns()
+    tip_a_min = min(c for c in mesh["tip"]["cols"] if c >= EXIT_ZONE_A - 1e-9)
+    files = {}
+    states = {}
+    for stn in STATES:
+        rec = {}
+        for kind in ("root", "tip"):
+            p = SRC / f"{kind}_{stn}.json"
+            raw = p.read_bytes()
+            files[p.name] = hashlib.sha256(raw).hexdigest()[:16]
+            js = json.loads(raw)
+            x, n, e = _grid(js)
+            sm = js["summary"]
+            top, bot = len(n) - 1, 0
+            assert abs(n[top] - 2.5) < 1e-9 and abs(n[bot] + 2.5) < 1e-9
+            if kind == "root":
+                lo, hi = float(x[0]), ROOT_S_MAX
+                peaks = dict(top_max_pct=sm["top_max_pct"], top_at=sm["top_max_s"],
+                             bot_min_pct=sm["bot_min_pct"], bot_at=sm["bot_min_s"])
+            else:
+                lo, hi = tip_a_min, float(x[-1])
+                ez = sm["exit_zone"]
+                peaks = dict(top_max_pct=ez["top_max_pct"], top_at=ez["top_at"],
+                             bot_min_pct=ez["bot_min_pct"], bot_at=ez["bot_at"])
+            xc, ec = _cut(x, e, lo, hi)
+            g_max, g_min = float(np.nanmax(ec)), float(np.nanmin(ec))
+            # the grid never exceeds the table's extrema (both read the same nodal solution)
+            if g_max > peaks["top_max_pct"] + 2e-5 or g_min < peaks["bot_min_pct"] - 2e-5:
+                raise ValueError(f"{kind} {stn}: grid {g_min:.5f}..{g_max:.5f} beyond the table's "
+                                 f"{peaks['bot_min_pct']:.5f}..{peaks['top_max_pct']:.5f}")
+            xc, ec = _insert(xc, ec, peaks["top_at"], top, peaks["top_max_pct"])
+            xc, ec = _insert(xc, ec, peaks["bot_at"], bot, peaks["bot_min_pct"])
+            assert np.all(np.diff(xc) > 0) and not np.isnan(ec).any()
+            rec[kind] = dict(x=[round(float(v), 5) for v in xc],
+                             eps_pct=[[round(float(v), 6) for v in row] for row in ec],
+                             peaks={k: round(float(v), 6) for k, v in peaks.items()},
+                             drawn_max_pct=round(float(ec.max()), 6), drawn_min_pct=round(float(ec.min()), 6))
+            if kind == "root":
+                cs = js.get("contact_strain") or {}
+                rec[kind]["contact_strain"] = {k: cs.get(k) for k in ("converged_min_pct", "converged_at_s",
+                                                                       "hertz_total_min_pct", "base_grid_under_reads_by_pct")}
+            rec["E_MPa"] = float(sm["E1"])
+        states[stn] = rec
+    res = json.loads((REPO / "docs" / "fe" / "limb" / "fe_limb_results.json").read_text(encoding="utf-8"))
+    s_b = [round(float(v), 4) for v in res["states"]["latched"]["field"]["s"]]
+    return dict(
+        format="px2.limb_root_twin", version=1, source="LIMB-ROOT (docs/handoffs/LIMB-ROOT.md, data/fe_fields/limb_root)",
+        label="simulated (twin p2_sized loads), material assumed (nominal, mu 0.2), geometry CAD; 2D plane-stress "
+              "section result, constant across the width",
+        material_range=("E2 6.5-12 GPa, G12 2.8-4.8 GPa (assumed): contact pressure -12..+11 %; compression face under "
+                        "the crown -0.96..-1.01 % full, -0.99..-1.04 % rear stop (LIMB-ROOT 5d)"),
+        frame=("s: arc length along the limb from the clamp point B (the twin rig's contract root point; LIMB-ROOT's "
+               "root frame); a = s - 182 (tip, + into the LimbClamp slot); n: offset toward the tension face"),
+        n=[-2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5],
+        root_s_range=[-58.0, ROOT_S_MAX], tip_a_range=[tip_a_min, 17.0], free_length_mm=FREE_LENGTH,
+        handover=(f"root s > 30 and tip a < {tip_a_min}: FE-LIMB's beam field (LIMB-ROOT beam checks: root s 30 -0.5..-2.2 %, "
+                  "tip a -15 -1.7..-2.3 %; the tip's exit zone starts at a -3)"),
+        case_map=CASE_MAP,
+        allowable_pct=0.77, display_allowable_pct=0.78,
+        states=states,
+        mesh=dict(mesh, beam_stations_s=s_b,
+                  note="root/tip: LIMB-ROOT's base-mesh CPS8R limb columns and 16 layers (the mesh the fields come "
+                       "from); free length: FE-LIMB's beam element stations (draw_force elastica, 60 elements)"),
+        source_files=files,
+    )
+
+
+def main():
+    js = build()
+    OUT.write_text(json.dumps(js, separators=(",", ":")), encoding="utf-8", newline="\n")
+    print(OUT, OUT.stat().st_size, "bytes")
+    for stn, r in js["states"].items():
+        print(stn, {k: (r[k]["drawn_max_pct"], r[k]["drawn_min_pct"], len(r[k]["x"])) for k in ("root", "tip")})
+    print("mesh cols", {k: len(v["cols"]) for k, v in js["mesh"].items() if isinstance(v, dict)})
+
+
+if __name__ == "__main__":
+    main()

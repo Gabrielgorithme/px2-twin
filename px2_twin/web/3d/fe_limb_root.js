@@ -1,0 +1,321 @@
+// LIMB-ROOT-TWIN (Gabriel asked for the root to be shown): LIMB-ROOT's solved 2D root and tip fields on the four
+// limbs, in place of FE-LIMB's dark-grey (formerly magenta) mask, and the limbs' elements in the mesh view.
+//
+// Data: GET /api/fe_fields/limb_root/twin_limb_root.json (tools/fe/limb_root_twin.py, px2.limb_root_twin v1): per
+// LIMB-ROOT state the fibre strain on its (s, n) grid (root s -58..30 from the clamp point; tip a -2.66..17, a = s - 182),
+// with the tables' face extrema at their own s, the limb element columns of LIMB-ROOT's 2D decks and FE-LIMB's beam
+// stations. A 2D plane-stress section result: the same value across the width (the 25 mm flats and the R 2.5 rounds
+// take the value at their n), as the 2D model defines it.
+// Pose: every overlay vertex has a station on the CAD limb centreline and an offset from it, and goes through the
+// limb's own rule (Animator.poseLimbPoints), re-posed whenever the limb is (poseSerial), so it moves with the limb.
+// Colour: |eps| / 0.78 % (TWIN-GAB4's display allowable on the limbs), the FE scale and bands (uToLinearRGB).
+// Which state: the one beside the FE-LIMB case the FE view picks for the limb at this sample (case_map); a limb case
+// with no LIMB-ROOT state (dry fire) keeps the mask.
+// Mesh view (same toggle and line colours as fe_mesh.js): the 2D element edges at the root and tip (column lines across
+// the flats and round the R 2.5 ends, layer lines along the ends), and the beam's element stations along the free
+// length as section rings.
+import * as THREE from "three";
+import { uToLinearRGB, feBands } from "./fe_stress.js";
+
+const HW = 12.5; // half-width of the 25 mm flat
+const RR = 2.5; // edge round radius (= half the thickness)
+const NR = 9; // points on each R 2.5 round
+const LIFT = 0.012; // mm outward: the overlay sits on the limb's face without fighting it
+const TAU = Math.PI;
+
+// the stadium ring at the CAD section: [n, dz] (round + from top to bottom, round - from bottom to top)
+function ring(lift = LIFT) {
+  const r = RR + lift;
+  const out = [];
+  for (let k = 0; k < NR; k++) {
+    const p = (TAU * k) / (NR - 1);
+    out.push([r * Math.cos(p), HW + r * Math.sin(p)]);
+  }
+  for (let k = 0; k < NR; k++) {
+    const p = TAU + (TAU * k) / (NR - 1);
+    out.push([r * Math.cos(p), -HW + r * Math.sin(p)]);
+  }
+  return out;
+}
+
+const noRaycast = () => {};
+
+export class LimbRootView {
+  constructor(scene, { base = "/api/fe_fields", onReady = () => {} } = {}) {
+    this.base = base;
+    this.onReady = onReady;
+    this.data = null;
+    this.loading = null;
+    this.error = null;
+    this.rigs = new Map(); // limb shape id -> { lb, sign, patches, lines, serial }
+    this.group = new THREE.Group();
+    this.group.name = "limb-root-fe";
+    this.meshGroup = new THREE.Group();
+    this.meshGroup.name = "limb-root-mesh";
+    scene.add(this.group, this.meshGroup);
+    this.group.visible = this.meshGroup.visible = false;
+    this.mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    this.mat.toneMapped = false;
+    this.lastPoseMs = 0;
+    this.poses = 0;
+    this._state = {};
+  }
+
+  ensure() {
+    if (this.data || this.loading) return this.loading;
+    this.loading = fetch(`${this.base}/limb_root/twin_limb_root.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (j && j.format === "px2.limb_root_twin") this.data = j;
+        else this.error = "no twin_limb_root.json";
+        this.onReady();
+      })
+      .catch((e) => { this.error = String(e); });
+    return this.loading;
+  }
+
+  // ---------------------------------------------------------------- building (CAD pose, once per limb rig)
+  _sign(anim, lb) {
+    // LIMB-ROOT's n points to the tension face: (-sin15, +cos15) on the y > 0 limbs, mirrored in y on the others
+    const q = anim.cadLimbPoint(lb, lb.s0, 0);
+    const a = (15 * Math.PI) / 180;
+    const ny = q[1] >= 0 ? Math.cos(a) : -Math.cos(a);
+    return q[2] * -Math.sin(a) + q[3] * ny >= 0 ? 1 : -1;
+  }
+
+  // vertices at (station on the CAD centreline, field n, dz) -> P0, st, off (offset along the rig's left normal)
+  _points(anim, lb, sign, list) {
+    const n = list.length;
+    const P0 = new Float32Array(3 * n), st = new Float64Array(n), off = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const [s, nf, dz] = list[i];
+      const o = sign * nf;
+      const q = anim.cadLimbPoint(lb, s, o);
+      P0[3 * i] = q[0];
+      P0[3 * i + 1] = q[1];
+      P0[3 * i + 2] = lb.zc + dz;
+      st[i] = s;
+      off[i] = o;
+    }
+    return { P0, st, off };
+  }
+
+  _patch(anim, lb, sign, kind) {
+    const D = this.data;
+    // the states' columns differ only by the tables' extrema inserted at their own s: the patch takes their union
+    const all = new Set();
+    for (const stn of Object.keys(D.states)) for (const x of D.states[stn][kind].x) all.add(x);
+    const X = [...all].sort((a, b) => a - b);
+    const R = ring();
+    const base = kind === "root" ? lb.s0 : lb.sT;
+    const list = [];
+    for (const x of X) for (const [nf, dz] of R) list.push([base + x, nf, dz]);
+    const pts = this._points(anim, lb, sign, list);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(pts.P0), 3));
+    g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(list.length * 3), 3));
+    const m = R.length;
+    const ix = [];
+    for (let i = 0; i + 1 < X.length; i++) {
+      for (let j = 0; j < m; j++) {
+        const j2 = (j + 1) % m;
+        const a = i * m + j, b = i * m + j2, c = (i + 1) * m + j, d = (i + 1) * m + j2;
+        ix.push(a, c, b, b, c, d);
+      }
+    }
+    g.setIndex(ix);
+    const mesh = new THREE.Mesh(g, this.mat);
+    mesh.name = `limbroot:${kind}:${lb.node}`;
+    mesh.matrixAutoUpdate = false;
+    mesh.raycast = noRaycast; // picking stays on the limb
+    mesh.frustumCulled = false;
+    this.group.add(mesh);
+    return { kind, mesh, X, ringN: R.map((r) => Math.max(-RR, Math.min(RR, r[0] / (RR + LIFT) * RR))), ...pts, painted: null };
+  }
+
+  _lines(anim, lb, sign) {
+    const D = this.data;
+    const R = ring(0.02);
+    const segs = [];
+    const addCol = (s) => { // one column: across both flats and round both ends
+      for (let j = 0; j < R.length; j++) {
+        const a = R[j], b = R[(j + 1) % R.length];
+        segs.push([s, a[0], a[1]], [s, b[0], b[1]]);
+      }
+    };
+    for (const kind of ["root", "tip"]) {
+      const M = D.mesh[kind];
+      const lo = kind === "root" ? D.root_s_range[0] : D.tip_a_range[0];
+      const hi = kind === "root" ? D.root_s_range[1] : D.tip_a_range[1];
+      const base = kind === "root" ? lb.s0 : lb.sT;
+      const cols = M.cols.filter((c) => c >= lo - 1e-6 && c <= hi + 1e-6);
+      for (const c of cols) addCol(base + c);
+      // layer lines along both round ends (the 2D section's element rows), column to column
+      for (const nl of M.layer_n) {
+        const c2 = Math.min(1, Math.max(-1, nl / RR));
+        const w = Math.sqrt(Math.max(0, 1 - c2 * c2)) * (RR + 0.02);
+        const nn = c2 * (RR + 0.02);
+        for (const dz of [HW + w, -HW - w]) {
+          for (let i = 0; i + 1 < cols.length; i++) segs.push([base + cols[i], nn, dz], [base + cols[i + 1], nn, dz]);
+        }
+      }
+    }
+    // the beam's element stations on the free length between the root and tip fields
+    const sHi = D.free_length_mm + D.tip_a_range[0];
+    for (const s of D.mesh.beam_stations_s) if (s > D.root_s_range[1] + 1e-6 && s < sHi - 1e-6) addCol(lb.s0 + s * (lb.Lcad / D.free_length_mm));
+    const pts = this._points(anim, lb, sign, segs);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(pts.P0), 3));
+    const line = new THREE.LineSegments(g, null);
+    line.name = `limbroot-mesh:${lb.node}`;
+    line.matrixAutoUpdate = false;
+    line.raycast = noRaycast;
+    line.frustumCulled = false;
+    this.meshGroup.add(line);
+    return { line, ...pts, nSegments: segs.length / 2 };
+  }
+
+  _attach(anim) {
+    const limbs = anim?.limbs || {};
+    for (const [sid, lb] of Object.entries(limbs)) {
+      const r = this.rigs.get(sid);
+      if (r && r.lb === lb) continue;
+      if (r) this._dispose(r);
+      const sign = this._sign(anim, lb);
+      this.rigs.set(sid, {
+        sid, lb, sign, node: lb.node, serial: -1,
+        patches: { root: this._patch(anim, lb, sign, "root"), tip: this._patch(anim, lb, sign, "tip") },
+        lines: this._lines(anim, lb, sign),
+      });
+    }
+  }
+
+  _dispose(r) {
+    for (const p of Object.values(r.patches)) { this.group.remove(p.mesh); p.mesh.geometry.dispose(); }
+    this.meshGroup.remove(r.lines.line);
+    r.lines.line.geometry.dispose();
+  }
+
+  // ---------------------------------------------------------------- painting
+  _paint(p, stn, bands) {
+    const key = `${stn}|${bands}`;
+    if (p.painted === key) return;
+    const F = this.data.states[stn][p.kind];
+    const x = F.x, E = F.eps_pct, nLev = this.data.n;
+    const col = p.mesh.geometry.attributes.color.array;
+    const m = p.ringN.length;
+    const disp = this.data.display_allowable_pct;
+    let vMax = -Infinity, vMin = Infinity, iMax = 0, iMin = 0;
+    let k = 0;
+    for (let i = 0; i < p.X.length; i++) {
+      // column of this state at X[i] (states share most columns; linear between the state's own otherwise)
+      const xi = p.X[i];
+      while (k < x.length - 2 && x[k + 1] < xi) k++;
+      const t = Math.max(0, Math.min(1, (xi - x[k]) / (x[k + 1] - x[k])));
+      for (let j = 0; j < m; j++) {
+        const nf = p.ringN[j];
+        const f = (nf - nLev[0]) / (nLev[1] - nLev[0]);
+        const r0 = Math.max(0, Math.min(nLev.length - 2, Math.floor(f)));
+        const tr = Math.max(0, Math.min(1, f - r0));
+        const a = E[r0][k] + (E[r0][k + 1] - E[r0][k]) * t;
+        const b = E[r0 + 1][k] + (E[r0 + 1][k + 1] - E[r0 + 1][k]) * t;
+        const eps = a + (b - a) * tr;
+        const v = i * m + j;
+        if (eps > vMax) { vMax = eps; iMax = v; }
+        if (eps < vMin) { vMin = eps; iMin = v; }
+        uToLinearRGB(Math.abs(eps) / disp, col, 3 * v, bands);
+      }
+    }
+    p.mesh.geometry.attributes.color.needsUpdate = true;
+    p.painted = key;
+    p.drawn = { state: stn, max_pct: vMax, min_pct: vMin, iMax, iMin };
+  }
+
+  _pose(anim, r) {
+    const lb = r.lb;
+    if (r.serial === lb.poseSerial) return false;
+    for (const p of Object.values(r.patches)) {
+      const a = p.mesh.geometry.attributes.position;
+      anim.poseLimbPoints(lb, p.P0, p.st, p.off, a.array);
+      a.needsUpdate = true;
+      p.mesh.geometry.computeVertexNormals();
+      p.mesh.geometry.computeBoundingSphere();
+    }
+    const la = r.lines.line.geometry.attributes.position;
+    anim.poseLimbPoints(lb, r.lines.P0, r.lines.st, r.lines.off, la.array);
+    la.needsUpdate = true;
+    r.serial = lb.poseSerial;
+    return true;
+  }
+
+  // Before every render. feOn: the FE stress colours are shown; mesh: the FE mesh overlay's material, or null (off).
+  sync({ anim, feOn, mesh, feStress, payload, sampleIdx }) {
+    const want = (feOn || !!mesh) && anim && Object.keys(anim.limbs || {}).length > 0;
+    if (!want) {
+      this.group.visible = this.meshGroup.visible = false;
+      return;
+    }
+    if (!this.data) {
+      this.ensure();
+      this.group.visible = this.meshGroup.visible = false;
+      return;
+    }
+    const t0 = performance.now();
+    this._attach(anim);
+    const bands = feBands();
+    let posed = false;
+    this._state = {};
+    for (const r of this.rigs.values()) {
+      const sum = feStress?.pickSummary?.(r.node, payload, sampleIdx) || null;
+      const stn = sum ? this.data.case_map[sum.load_case] || null : null;
+      const vis = r.lb.part.mesh.visible && !r.lb.part.hiddenFor;
+      const show = feOn && !!stn && vis;
+      for (const p of Object.values(r.patches)) {
+        p.mesh.visible = show;
+        if (show) this._paint(p, stn, bands);
+      }
+      r.lines.line.visible = !!mesh && vis;
+      if (mesh && r.lines.line.material !== mesh) r.lines.line.material = mesh;
+      if (show || (mesh && vis)) posed = this._pose(anim, r) || posed;
+      this._state[r.node] = { limb: r.sid, case: sum?.load_case ?? null, state: stn, shown: show, sign: r.sign,
+        reason: feOn && !stn ? `no LIMB-ROOT state beside ${sum?.load_case ?? "this case"}: root and tip stay masked (dark grey)` : null };
+    }
+    this.group.visible = !!feOn;
+    this.meshGroup.visible = !!mesh;
+    if (posed) {
+      this.lastPoseMs = performance.now() - t0;
+      this.poses += 1;
+    }
+  }
+
+  // The FE panel's lines for a limb (what the root and tip show, labelled).
+  panelHtml(node) {
+    const st = this._state[node];
+    if (!st || !this.data) return "";
+    if (!st.state) return st.reason ? `<div class="muted fe-limbroot">Root / tip: ${st.reason}</div>` : "";
+    const S = this.data.states[st.state];
+    const f = (v) => (typeof v === "number" ? v.toFixed(4) : "—");
+    const cs = S.root.contact_strain || {};
+    return `<div class="fe-limbroot"><b>Root and tip (LIMB-ROOT, ${st.state}):</b> 2D plane-stress section result, the same across the width; ` +
+      `<span class="prov prov-simulated">simulated</span> loads (p2_sized), material assumed (nominal; ${this.data.material_range}). ` +
+      `Root s ${this.data.root_s_range[0]}..${this.data.root_s_range[1]} mm: tension face ${f(S.root.peaks.top_max_pct)} % (s ${S.root.peaks.top_at.toFixed(2)}), ` +
+      `compression face ${f(S.root.peaks.bot_min_pct)} % (s ${S.root.peaks.bot_at.toFixed(2)}, base mesh` +
+      (cs.converged_min_pct != null ? `; converged under the crown ${f(cs.converged_min_pct)} %, over 0.77 % if the rule applies` : "") + `). ` +
+      `Tip a ${this.data.tip_a_range[0].toFixed(2)}..${this.data.tip_a_range[1]} mm: ${f(S.tip.peaks.top_max_pct)} / ${f(S.tip.peaks.bot_min_pct)} %. ` +
+      `Colour |strain| / 0.78 % (display only).</div>`;
+  }
+
+  state() {
+    const limbs = {};
+    for (const r of this.rigs.values()) {
+      const P = {};
+      for (const [k, p] of Object.entries(r.patches)) {
+        const a = p.mesh.geometry.attributes.position.array;
+        const at = (i) => (i == null ? null : [a[3 * i], a[3 * i + 1], a[3 * i + 2]].map((v) => Number(v.toFixed(3))));
+        P[k] = { visible: p.mesh.visible, n_vertices: p.st.length, drawn: p.drawn ? { state: p.drawn.state, max_pct: p.drawn.max_pct, min_pct: p.drawn.min_pct, at_max: at(p.drawn.iMax), at_min: at(p.drawn.iMin), st_max: p.st[p.drawn.iMax] - (k === "root" ? r.lb.s0 : r.lb.sT), st_min: p.st[p.drawn.iMin] - (k === "root" ? r.lb.s0 : r.lb.sT) } : null };
+      }
+      limbs[r.node] = { sid: r.sid, sign: r.sign, serial: r.serial, lines: { visible: r.lines.line.visible, n_segments: r.lines.nSegments }, patches: P, ...this._state[r.node] };
+    }
+    return { loaded: !!this.data, error: this.error, poses: this.poses, lastPoseMs: this.lastPoseMs, limbs };
+  }
+}

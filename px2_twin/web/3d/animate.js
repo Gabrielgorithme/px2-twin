@@ -781,16 +781,34 @@ export class Animator {
   deformLimb(lb, pts) {
     const C = pts.map((p) => [p[0], p[1]]);
     const LS = cumLen(C);
-    const T = nodeTangents(C);
     lb.Lsim = LS[LS.length - 1];
-    const k = lb.Lsim / lb.Lcad;
+    lb.posed = { C, LS, T: nodeTangents(C), k: lb.Lsim / lb.Lcad }; // LIMB-ROOT-TWIN: the root/tip overlays reuse it
+    lb.poseSerial = (lb.poseSerial || 0) + 1;
     const pos = lb.part.mesh.geometry.attributes.position;
-    const a = pos.array;
-    const P0 = lb.P0;
+    this.poseLimbPoints(lb, lb.P0, lb.st, lb.off, pos.array);
+    pos.needsUpdate = true;
+    const g = lb.part.mesh.geometry;
+    g.computeVertexNormals();
+    g.computeBoundingSphere();
+    g.computeBoundingBox();
+    lb.part.mesh.matrix.identity();
+    lb.part.mesh.matrixWorld.identity();
+  }
+
+  // The limb rule on any points given at the CAD pose by station st (on the CAD centreline) and offset off:
+  // root (st <= s0) stays, tip (st >= sT) rides the limb-tip pose, the free length is re-placed on the shape.
+  // LIMB-ROOT-TWIN: the limb mesh and the root / tip overlays (fe_limb_root.js) go through this one rule.
+  poseLimbPoints(lb, P0, st, off, a) {
+    const ps = lb.posed;
+    if (!ps) {
+      a.set(P0);
+      return;
+    }
+    const { C, LS, T, k } = ps;
     const Mt = lb.tip?.M;
     const e = Mt ? Mt.elements : null;
-    for (let v = 0; v < lb.st.length; v++) {
-      const s = lb.st[v];
+    for (let v = 0; v < st.length; v++) {
+      const s = st[v];
       const x0 = P0[3 * v], y0 = P0[3 * v + 1], z0 = P0[3 * v + 2];
       if (s <= lb.s0) {
         a[3 * v] = x0;
@@ -802,22 +820,29 @@ export class Animator {
         a[3 * v + 2] = e[2] * x0 + e[6] * y0 + e[10] * z0 + e[14];
       } else {
         const q = along(C, LS, T, Math.min(lb.Lsim, (s - lb.s0) * k));
-        const n = lb.off[v];
+        const n = off[v];
         a[3 * v] = q[0] + n * q[2];
         a[3 * v + 1] = q[1] + n * q[3];
         a[3 * v + 2] = z0;
       }
     }
-    pos.needsUpdate = true;
-    const g = lb.part.mesh.geometry;
-    g.computeVertexNormals();
-    g.computeBoundingSphere();
-    g.computeBoundingBox();
-    lb.part.mesh.matrix.identity();
-    lb.part.mesh.matrixWorld.identity();
+  }
+
+  // LIMB-ROOT-TWIN: the CAD-pose point at station st (on the CAD centreline, extended straight past its ends) and
+  // left-normal offset off: [x, y, nx, ny].
+  cadLimbPoint(lb, st, off) {
+    if (!lb._cad) {
+      const C = lb.centreline;
+      lb._cad = { C, L: cumLen(C), T: nodeTangents(C) };
+    }
+    const { C, L, T } = lb._cad;
+    const q = along(C, L, T, st);
+    return [q[0] + off * q[2], q[1] + off * q[3], q[2], q[3]];
   }
 
   restoreLimb(lb) {
+    lb.posed = null;
+    lb.poseSerial = (lb.poseSerial || 0) + 1;
     const pos = lb.part.mesh.geometry.attributes.position;
     pos.array.set(lb.P0);
     pos.needsUpdate = true;
