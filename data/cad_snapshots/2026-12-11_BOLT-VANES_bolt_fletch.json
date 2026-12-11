@@ -1,0 +1,138 @@
+{
+ "task": "BOLT-VANES",
+ "session": 2,
+ "date": "2026-12-11",
+ "label": "cad_read (SolidWorks 33.5, nominal geometry); gauge and saddle trim assumed design",
+ "backup": "OneDrive/PX2/_backups/PX2_backup_2026-12-11_BOLT-VANES_run2_round2.zip",
+ "files_saved": [
+  "Components/BoltFletch.SLDPRT",
+  "Assemblies/PX2.SLDASM"
+ ],
+ "files_new_session1": [
+  "Components/Bolt_B250.SLDPRT",
+  "Components/BoltFletch.SLDPRT"
+ ],
+ "step": [
+  "STEP/BoltFletch.step",
+  "STEP/Bolt_B250.step"
+ ],
+ "BoltFletch": {
+  "material": "PLA black (3D printed)",
+  "volume_mm3": 556.1,
+  "mass_g": 0.69,
+  "volume_before_trim_mm3": 600.251,
+  "saddle": {
+   "bore_mm": 5.1,
+   "wall_mm": 0.6,
+   "length_mm": 36.0,
+   "xi_te_mm": 29.0,
+   "flat_cut_above_axis_mm": 1.0,
+   "opening_mm": 4.69
+  },
+  "vanes": {
+   "phi_deg": [
+    0,
+    60,
+    -60
+   ],
+   "thickness_mm": 0.8,
+   "tip_radius_mm": 10.5,
+   "tip_chord_mm": 12.0,
+   "root_line_r_mm": 2.85,
+   "root_line_len_mm": 34.95
+  },
+  "sketches": {
+   "Vane0Sketch": "fully defined",
+   "VanePlus60Sketch": "fully defined",
+   "VaneMinus60Sketch": "fully defined",
+   "SaddleSketch": "fully defined"
+  },
+  "body_box_part_mm": [
+   -9.293,
+   29.0,
+   1.0,
+   9.293,
+   65.0,
+   10.5
+  ]
+ },
+ "Bolt_B250": {
+  "B154": [
+   3241.025,
+   9.107,
+   "7075-T6, Plate (SS)"
+  ],
+  "B250": [
+   3460.936,
+   15.328,
+   "Ti-6Al-4V STA (SS)"
+  ],
+  "B400": [
+   3189.974,
+   25.041,
+   "AISI 1045 cold drawn"
+  ]
+ },
+ "placement_Load": {
+  "components": [
+   "Bolt_B250-1 (B250)",
+   "BoltFletch-1"
+  ],
+  "fixed": true,
+  "suppressed_in": "Preload",
+  "origin_B_mm": [
+   -181.635,
+   0.0,
+   25.5546
+  ],
+  "pitch_deg": 0.1743,
+  "rest_correction_above_BOLT_G_axis_mm": 0.053,
+  "transform_rows": "part X -> B -y; part Y -> B (cos p, 0, sin p); part Z -> B (-sin p, 0, cos p)"
+ },
+ "interference_Load_mm3": {
+  "Bolt_B250 vs BoltHoldArm": 1.278,
+  "Bolt_B250 vs BoltGuide": 0.0,
+  "Bolt_B250 vs LoadPrimaryString_ext": 0.0,
+  "BoltFletch vs all": 0.0,
+  "note": "rod vs BoltHoldArm is BOLT-G's designed hold-down contact (arm on its stop, shaft lifts the pad 0.35)"
+ },
+ "gaps_BoltFletch_mm": {
+  "BoltHoldArm": {
+   "asked": 2.0,
+   "cad": 2.133
+  },
+  "NutV2": {
+   "asked": 20.0,
+   "cad_static": 26.773,
+   "to_swept_circle_min": 21.5
+  },
+  "string_latch": {
+   "asked": 4.0,
+   "cad": 7.127
+  },
+  "BoltGuide_swept_min": {
+   "asked": 1.5,
+   "cad": 1.716,
+   "half_shell_before_trim": 0.663,
+   "latch": 3.236
+  }
+ },
+ "sweep_before_rest_correction_per_part_min_mm": {
+  "BoltGuide": 1.663,
+  "BoltHoldArm": 2.133,
+  "MidPlateV2": 3.626,
+  "FrontLock": 4.074,
+  "PlateSliderV3": 4.344,
+  "IgliCoating": 5.593,
+  "FrontSpacer": 6.012,
+  "OutPlateV2": 7.093,
+  "LoadPrimaryString_ext": 7.095,
+  "PlateArm": 23.699,
+  "25mm Limb": 64.84
+ },
+ "nothing_moved": {
+  "Load": "nothing",
+  "Preload": "38 components <= 2.6 um / 4.9e-5 rad (config-switch re-solve, subassemblies not saved)"
+ },
+ "print_sheet": "docs/cad/BOLT-VANES/print_and_glue.svg"
+}

@@ -26,6 +26,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const BOLT_COLOUR = { "7075-T6": 0xc9ced6, "Ti-6Al-4V": 0x9aa0a8, "carbon steel": 0x6c7078 };
+const FLETCH_COLOUR = 0xc8642a; // BOLT-VANES: printed PLA vanes and saddle (a correction under DESIGN_LOCK section 1)
 
 export class ShotMode {
   // onPayload(payload): the viewer re-reads the timeline; onWait(text): progress while the build warms.
@@ -209,7 +210,19 @@ export class ShotMode {
     const tip = new THREE.Mesh(new THREE.ConeGeometry(r, Lp, 24), mat);
     tip.rotation.z = -Math.PI / 2;
     tip.position.set(d.length_mm - Lp / 2, 0, 0);
-    for (const m of [end, tang, shaft, tip]) {
+    const parts = [end, tang, shaft, tip];
+    // BOLT-VANES: the printed fletch (saddle + three vanes), the bolt sim's own mesh in this local frame, drawn as is
+    const F = B.fletch;
+    if (F?.positions?.length && F?.indices?.length) {
+      const fg = new THREE.BufferGeometry();
+      fg.setAttribute("position", new THREE.Float32BufferAttribute(F.positions, 3));
+      fg.setIndex(F.indices);
+      fg.computeVertexNormals();
+      const fm = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: FLETCH_COLOUR, metalness: 0.0, roughness: 0.7, side: THREE.DoubleSide }));
+      fm.name = "bolt_fletch";
+      parts.push(fm);
+    }
+    for (const m of parts) {
       m.userData.bolt = true;
       g.add(m);
     }

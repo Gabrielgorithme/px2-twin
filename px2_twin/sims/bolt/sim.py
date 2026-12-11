@@ -30,10 +30,13 @@ from px2_twin.sims.bolt.design import (
     floor_z_at,
     GuideClearance,
     load_designs,
+    MARGIN_MIN_CAL,
+    MARGIN_MIN_PCT_L,
     read_guide,
     read_nut,
     read_spring,
     slack_at_release,
+    static_margin,
     string_samples,
     string_shaft_clearance,
     string_z_at_nock,
@@ -104,7 +107,7 @@ class BoltSim(SimModule):
     name = "bolt"
     label = "Bolt and nock (BAL-08)"
     plane = "XZ"
-    version = "1.0.0"
+    version = "1.1.0"  # BOLT-VANES: complete bolt with the vanes, static margin
     requires = ["draw_force", "latch_contact", "shot_energy"]
     design_sections = ("limbs_strings", "solver", "latch")
     OutputModel = BoltOutput
@@ -270,9 +273,11 @@ class BoltSim(SimModule):
             sig_t = F_DESIGN_N / A_t + F_DESIGN_N * e_t / (b.t * b.h ** 2 / 6.0)
             p_t = math.pi ** 2 * b.E_GPa * 1e3 * (b.h * b.t ** 3 / 12.0) / (2.0 * b.lt) ** 2
             target = [d for d in doc["designs"] if d["id"] == b.id][0]["target_gr"]
+            sm, sm5 = static_margin(b), static_margin(b, 5.0)
+            fins = b.vanes is not None
             rows.append(BoltRow(
                 id=b.id, material=b.material, target_gr=target, length_mm=b.length, mass_g=m, mass_gr=m / GRAIN_G,
-                mass_provenance="assumed (design volume x handbook density)",
+                mass_provenance="assumed (design volume x handbook density; rod + PLA vanes, glue and saddle)",
                 com_from_nock_mm=b.com_from_rear(), foc_pct=b.foc_pct(), tip_x_B=x_r + b.length, shaft_free_length_mm=free,
                 E_shot_J=E, v_mps=float(r["v_mps"]), v_fps=float(r["v_fps"]), KE_bolt_J=float(r["KE_bolt_J"]),
                 efficiency=float(r["efficiency"]), method=str(r["method"]), left_in_bow_J=float(r["E_left_in_bow_J"]),
@@ -280,6 +285,14 @@ class BoltSim(SimModule):
                 euler_const_N=euler_pinned(b.E_GPa, b.od, free), euler_linear_N=euler_linear(b.E_GPa, b.od, free),
                 F_latch_N=F_latch, tang_stress_MPa=sig_t, tang_buckling_N=p_t, yield_MPa=b.yield_MPa,
                 string_shaft_clearance_mm=c_stroke, spring_gap_mm=spring_gap_for(b.h),
+                rod_mass_g=b.rod_mass_g(), vane_mass_g=b.vane_mass_g(),
+                rod_foc_pct=100.0 * (b.rod_com_from_rear() - 0.5 * b.length) / b.length,
+                static_margin_cal=sm["margin_cal"], static_margin_pct_L=sm["margin_pct_L"],
+                static_margin_body5_cal=sm5["margin_cal"], static_margin_body5_pct_L=sm5["margin_pct_L"],
+                cg_from_tip_mm=sm["cg_tip"], cp_from_tip_mm=sm["cp_tip"],
+                static_margin_provenance=("assumed: Barrowman hand calculation (BOLT-WING options.py, moved to "
+                                          "bolt.design.static_margin), weaker plane, "
+                                          + ("vanes of bolts_v1.json" if fins else "bare rod, no vanes")),
             ))
 
         nock = NockDesign(
@@ -389,9 +402,14 @@ class BoltSim(SimModule):
             string_at_nock=at_nock, spring_hump_xz_B=(hx, hz), spring_lip_bottom_z_B=spring["lip_bottom_z"],
             spring_gap_mm=spring_gap, spring_string_clearance_mm=(ss_drawn, ss_cut), E_shot_strain_pct=strain,
             findings=findings, notes=notes,
+            fletch=({**bolts[0].vanes.mesh_local(), "mass_g": bolts[0].vanes.mass_g(),
+                     "tip_radius_mm": bolts[0].vanes.tip_radius(), "source": "bolts_v1.json vanes (BOLT-WING option A)"}
+                    if bolts and bolts[0].vanes is not None else None),
         )
 
         mass_err = max(abs(r.mass_gr - r.target_gr) / r.target_gr for r in rows)
+        sm_min_cal = min(r.static_margin_cal for r in rows)
+        sm_min_pct = min(r.static_margin_pct_L for r in rows)
         checks = [
             _check("bolt_nock_fits_groove", "Nock tang fits the NutV2 groove (worst case per side)", c_pos, 0.0, "mm",
                    c_pos > 0.0, "assumed", nock.fit),
@@ -404,8 +422,16 @@ class BoltSim(SimModule):
                    f"the trough, less {eb} edge break; latch only {z_margin_latch:.2f}, walls cut {z_margin_cut:.2f}"),
             _check("bolt_string_clears_shaft", "String clears the shaft's rear end, latch to brace", c_stroke, 0.0, "mm",
                    c_stroke > 0.0, "simulated", f"CAD drawn pose {c_cad:.2f} mm (not the build string)"),
-            _check("bolt_mass_on_target", "Bolt masses on 154 / 250 / 400 gr", 100.0 * mass_err, 100.0 * MASS_TOL, "%",
+            _check("bolt_mass_on_target", "Bolt masses on 154 / 250 / 400 gr (complete, with the vanes)", 100.0 * mass_err, 100.0 * MASS_TOL, "%",
                    mass_err <= MASS_TOL, "assumed", ", ".join(f"{r.id} {r.mass_gr:.1f} gr" for r in rows)),
+            _check("bolt_static_margin", f"Static margin >= {MARGIN_MIN_CAL:g} cal and >= {MARGIN_MIN_PCT_L:g} % L "
+                   "(Barrowman, weakest bolt)", sm_min_cal, MARGIN_MIN_CAL, "cal",
+                   sm_min_cal >= MARGIN_MIN_CAL and sm_min_pct >= MARGIN_MIN_PCT_L, "assumed",
+                   "criterion assumed (slender-body rule of thumb, BOLT-WING); margins "
+                   + ", ".join(f"{r.id} {r.static_margin_cal:.2f} cal / {r.static_margin_pct_L:.1f} % L "
+                               f"(body lift a 5 deg {r.static_margin_body5_cal:.2f} / {r.static_margin_body5_pct_L:.1f} %)"
+                               for r in rows)
+                   + f"; least % L {sm_min_pct:.1f}. Flight is Gabriel's paper-tune / 10 m group", warn_only=True),
             _check("bolt_spring_reaches_bolt", "BoltSpring on the bolt (lowest underside over the bolt)", spring_gap, 0.0,
                    "mm", spring_gap <= 0.0,
                    "assumed", findings[0] if spring_gap > 0 else "", warn_only=True),

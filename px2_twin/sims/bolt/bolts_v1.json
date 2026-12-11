@@ -33,12 +33,23 @@
     "Ti-6Al-4V": {"density_g_cm3": 4.43, "E_GPa": 113.8, "yield_MPa": 880.0, "provenance": "assumed", "source": "handbook, annealed grade 5; the density BAL-02 uses for titanium"},
     "carbon steel": {"density_g_cm3": 7.85, "E_GPa": 205.0, "yield_MPa": 350.0, "provenance": "assumed", "source": "handbook, C45 / silver-steel class, yield taken low (normalised); the twin's steel is 7.7-7.85 g/cm3"}
   },
+  "vanes": {
+    "option": "A (BOLT-WING): printed trident",
+    "count": 3, "angles_deg": [0.0, 60.0, -60.0],
+    "angle_convention": "phi from straight up (+z), positive towards +y, about the bolt axis",
+    "trailing_edge_xi_mm": 29.0, "root_chord_mm": 36.0, "tip_chord_mm": 12.0, "height_mm": 8.0, "thickness_mm": 0.8,
+    "root_radius_mm": 2.5,
+    "saddle_wall_mm": 0.6, "saddle_bore_mm": 5.1, "saddle_length_mm": 36.0, "saddle_arc_deg": 180.0,
+    "material": "PLA", "density_g_cm3": 1.24, "glue_g_per_vane": 0.02,
+    "provenance": "assumed",
+    "source": "docs/handoffs/BOLT-WING.md section 3 (option A) and section 4 item 1; docs/cad/BOLT-WING/options.py. Three PLA vanes at 0 and +-60 deg on a printed half-shell saddle over the upper half of the shaft (phi -90..+90, xi 29..65), trailing edges in line at xi 29 (2.17 ahead of the BoltHoldArm front at the CAD latch), leading edge swept; height from the shaft surface (r 2.5 to 10.5, as BOLT-WING's Barrowman and clearance study). Vane mass: full trapezoid area x thickness x density + CA, as BOLT-WING; saddle: half tube bore 5.1, wall 0.6, 36 long. The 154 / 250 / 400 gr targets are the complete bolt including this block (DESIGN_LOCK section 2, coordinator 12-11): length_mm in designs is the rod net of the vanes (BOLT-VANES). Static stability is a hand calculation (Barrowman, assumed); flight is Gabriel's paper-tune / 10 m group (BOLT-WING item 9)."
+  },
   "designs": [
-    {"id": "B154", "target_gr": 154.0, "material": "7075-T6", "length_mm": 196.5,
-     "source": "the handoff's 154 gr (fix list #20) as a solid 7075 rod: length set to the target mass"},
-    {"id": "B250", "target_gr": 250.0, "material": "Ti-6Al-4V", "length_mm": 201.9,
-     "source": "same drawing in titanium: length set to the target mass"},
-    {"id": "B400", "target_gr": 400.0, "material": "carbon steel", "length_mm": 183.8,
-     "source": "same drawing in steel: length set to the target mass (Gabriel: ~400 gr)"}
+    {"id": "B154", "target_gr": 154.0, "material": "7075-T6", "length_mm": 180.7,
+     "source": "the handoff's 154 gr (fix list #20) as a solid 7075 rod: length set to the target mass; BOLT-VANES: 196.5 -> 180.7, the complete bolt with the vanes on target"},
+    {"id": "B250", "target_gr": 250.0, "material": "Ti-6Al-4V", "length_mm": 191.9,
+     "source": "same drawing in titanium: length set to the target mass; BOLT-VANES: 201.9 -> 191.9, the complete bolt with the vanes on target"},
+    {"id": "B400", "target_gr": 400.0, "material": "carbon steel", "length_mm": 178.1,
+     "source": "same drawing in steel: length set to the target mass (Gabriel: ~400 gr); BOLT-VANES: 183.8 -> 178.1, the complete bolt with the vanes on target"}
   ]
 }

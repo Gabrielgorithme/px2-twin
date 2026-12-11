@@ -1,0 +1,37 @@
+BOLT-VANES vane tips in frame B as drawn by the twin, build p2_sized (mesh: bolt sim fletch, assumed geometry; pose: the timeline's bolt pose, shot.js updateBolt)
+
+mesh: 92 vertices, 168 triangles; local extents x 29.00..65.00, y -9.293..9.293, z 0.000..10.500; largest radius 10.508 (design tip radius 10.5, plus half the 0.8 thickness at the tip corners)
+
+## 154 gr shot -> drawn design B154 (length 180.7, complete 154.0 gr, vanes 0.871 g, margin 5.15 cal / 14.3 % L)
+  latch (first launch sample, t 0): bolt origin_B (-183.135, 0.000, 24.952), angle 0.000 deg; fletch x -154.135..-118.135, top z 35.452, lowest z 24.952
+     vane phi    +0: tip TE ( -154.135,   0.000,  35.452)  tip LE ( -142.135,   0.000,  35.452)  r from axis 10.500
+     vane phi   +60: tip TE ( -154.135,   9.093,  30.202)  tip LE ( -142.135,   9.093,  30.202)  r from axis 10.500
+     vane phi   -60: tip TE ( -154.135,  -9.093,  30.202)  tip LE ( -142.135,  -9.093,  30.202)  r from axis 10.500
+     trailing edges x -154.135: +0.665 ahead of the BoltHoldArm front x -154.8 (BOLT-WING: 2.17 at the CAD latch, >= 2.0 asked)
+  exit t 7.586 ms: bolt origin_B (-43.844, 0.000, 24.952), angle 0.000 deg; fletch x -14.844..21.156, top z 35.452, lowest z 24.952
+     vane phi    +0: tip TE (  -14.844,   0.000,  35.452)  tip LE (   -2.844,   0.000,  35.452)  r from axis 10.500
+     vane phi   +60: tip TE (  -14.844,   9.093,  30.202)  tip LE (   -2.844,   9.093,  30.202)  r from axis 10.500
+     vane phi   -60: tip TE (  -14.844,  -9.093,  30.202)  tip LE (   -2.844,  -9.093,  30.202)  r from axis 10.500
+
+## 250 gr shot -> drawn design B250 (length 191.9, complete 250.1 gr, vanes 0.871 g, margin 6.31 cal / 16.4 % L)
+  latch (first launch sample, t 0): bolt origin_B (-183.135, 0.000, 24.952), angle 0.000 deg; fletch x -154.135..-118.135, top z 35.452, lowest z 24.952
+     vane phi    +0: tip TE ( -154.135,   0.000,  35.452)  tip LE ( -142.135,   0.000,  35.452)  r from axis 10.500
+     vane phi   +60: tip TE ( -154.135,   9.093,  30.202)  tip LE ( -142.135,   9.093,  30.202)  r from axis 10.500
+     vane phi   -60: tip TE ( -154.135,  -9.093,  30.202)  tip LE ( -142.135,  -9.093,  30.202)  r from axis 10.500
+     trailing edges x -154.135: +0.665 ahead of the BoltHoldArm front x -154.8 (BOLT-WING: 2.17 at the CAD latch, >= 2.0 asked)
+  exit t 8.165 ms: bolt origin_B (-43.618, 0.000, 24.952), angle 0.000 deg; fletch x -14.618..21.382, top z 35.452, lowest z 24.952
+     vane phi    +0: tip TE (  -14.618,   0.000,  35.452)  tip LE (   -2.618,   0.000,  35.452)  r from axis 10.500
+     vane phi   +60: tip TE (  -14.618,   9.093,  30.202)  tip LE (   -2.618,   9.093,  30.202)  r from axis 10.500
+     vane phi   -60: tip TE (  -14.618,  -9.093,  30.202)  tip LE (   -2.618,  -9.093,  30.202)  r from axis 10.500
+
+## 400 gr shot -> drawn design B400 (length 178.1, complete 399.9 gr, vanes 0.871 g, margin 5.47 cal / 15.3 % L)
+  latch (first launch sample, t 0): bolt origin_B (-183.135, 0.000, 24.952), angle 0.000 deg; fletch x -154.135..-118.135, top z 35.452, lowest z 24.952
+     vane phi    +0: tip TE ( -154.135,   0.000,  35.452)  tip LE ( -142.135,   0.000,  35.452)  r from axis 10.500
+     vane phi   +60: tip TE ( -154.135,   9.093,  30.202)  tip LE ( -142.135,   9.093,  30.202)  r from axis 10.500
+     vane phi   -60: tip TE ( -154.135,  -9.093,  30.202)  tip LE ( -142.135,  -9.093,  30.202)  r from axis 10.500
+     trailing edges x -154.135: +0.665 ahead of the BoltHoldArm front x -154.8 (BOLT-WING: 2.17 at the CAD latch, >= 2.0 asked)
+  exit t 8.973 ms: bolt origin_B (-43.554, 0.000, 24.952), angle 0.000 deg; fletch x -14.554..21.446, top z 35.452, lowest z 24.952
+     vane phi    +0: tip TE (  -14.554,   0.000,  35.452)  tip LE (   -2.554,   0.000,  35.452)  r from axis 10.500
+     vane phi   +60: tip TE (  -14.554,   9.093,  30.202)  tip LE (   -2.554,   9.093,  30.202)  r from axis 10.500
+     vane phi   -60: tip TE (  -14.554,  -9.093,  30.202)  tip LE (   -2.554,  -9.093,  30.202)  r from axis 10.500
+

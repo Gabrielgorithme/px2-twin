@@ -78,6 +78,17 @@ class BoltRow(BaseModel):
     foc_pct: float
     tip_x_B: float
     shaft_free_length_mm: float
+    # BOLT-VANES: the printed fletch (BOLT-WING option A), part of the complete bolt; assumed
+    rod_mass_g: float = 0.0
+    vane_mass_g: float = 0.0  # vanes + CA + saddle
+    rod_foc_pct: float = 0.0  # the bare rod, for comparison
+    static_margin_cal: float | None = None  # Barrowman, weaker plane, assumed
+    static_margin_pct_L: float | None = None
+    static_margin_body5_cal: float | None = None  # with slender-body lift at alpha 5 deg (BOLT-WING's pessimistic case)
+    static_margin_body5_pct_L: float | None = None
+    cg_from_tip_mm: float | None = None
+    cp_from_tip_mm: float | None = None
+    static_margin_provenance: str = ""
     # launch, energy balance (shot_energy.launch); simulated on assumed masses, EA, zeta and limb E
     E_shot_J: float
     v_mps: float
@@ -120,3 +131,5 @@ class BoltOutput(BaseModel):
     E_shot_strain_pct: tuple[float, float] | None  # limb strain of the energy case: bending, with membrane (None: not the STR-11 case)
     findings: list[str]
     notes: list[str]
+    # BOLT-VANES: the fletch in the bolt's local frame (mesh the twin draws, tip corners, mass), assumed; None = bare rods
+    fletch: dict | None = None
