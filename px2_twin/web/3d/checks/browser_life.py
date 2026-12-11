@@ -24,6 +24,7 @@ import urllib.request
 
 import psutil
 
+from browser_lock import browser_lock
 from render_checks import CDP, REPO, free_port, wait_http
 
 SCRATCH = REPO / "scratch"
@@ -55,10 +56,16 @@ class Headless:
         SCRATCH.mkdir(exist_ok=True)
         self.prof = tempfile.mkdtemp(prefix=tag, dir=str(SCRATCH))
         self.port = free_port()
-        self.proc = subprocess.Popen(
-            [exe, "--headless=new", f"--remote-debugging-port={self.port}", f"--user-data-dir={self.prof}", *gpu,
-             "--hide-scrollbars", *quiet, f"--window-size={width},{height}", "--no-first-run", "about:blank"],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # BROWSER-LOCK: wait for this machine's one browser turn before the launch; released at the end of close()
+        self.lock = browser_lock(tag.rstrip("_")).acquire()
+        try:
+            self.proc = subprocess.Popen(
+                [exe, "--headless=new", f"--remote-debugging-port={self.port}", f"--user-data-dir={self.prof}", *gpu,
+                 "--hide-scrollbars", *quiet, f"--window-size={width},{height}", "--no-first-run", "about:blank"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except BaseException:
+            self.lock.release()
+            raise
 
     def __enter__(self):
         return self
@@ -74,7 +81,14 @@ class Headless:
         return CDP(t["webSocketDebuggerUrl"])
 
     def close(self, wait_s: float = 5.0) -> int:
-        """Browser.close, wait, then kill what is left of this profile's processes. Returns how many were killed."""
+        """Browser.close, wait, then kill what is left of this profile's processes. Returns how many were killed.
+        Releases the browser lock last (BROWSER-LOCK), once nothing of this browser is left."""
+        try:
+            return self._close(wait_s)
+        finally:
+            self.lock.release()
+
+    def _close(self, wait_s: float) -> int:
         try:
             ver = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{self.port}/json/version", timeout=2).read())
             b = CDP(ver["webSocketDebuggerUrl"])

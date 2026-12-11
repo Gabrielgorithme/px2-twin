@@ -2295,8 +2295,10 @@ def note_main_red(st: dict, files: list[str], ids: list[str], sha: str = "") -> 
     else:
         say(f"MAIN IS RED: {', '.join(files)} fail on main {sha[:10]} (background full suite, also when run alone); "
             "merges are judged without them. See run2_state/MAIN_RED.md")
+    at = sha or main_sha()
     with STATE_LOCK:
         st["main_red"] = sorted(set(st.get("main_red") or []) | set(files))
+        st["main_red_at"] = dict(st.get("main_red_at") or {}, **{f: at for f in files})   # main last judged on, per file
         if sha:
             st["main_red_sha"] = sha
         save_state_unlocked(st)
@@ -2326,17 +2328,45 @@ def write_main_red(st: dict) -> None:
         pass
 
 
-def clear_main_red(st: dict, files: list[str]) -> None:
-    """These files passed on main again (background full suite): off the red list."""
+def clear_main_red(st: dict, files: list[str], sha: str) -> None:
+    """These files passed on main `sha` again (background full suite): off the red list."""
     with STATE_LOCK:
         st["main_red"] = [f for f in (st.get("main_red") or []) if f not in files]
+        st["main_red_at"] = {f: s for f, s in (st.get("main_red_at") or {}).items() if f in st["main_red"]}
         if not st["main_red"]:
             st.pop("main_red", None)
             st.pop("main_red_sha", None)
+            st.pop("main_red_at", None)
         save_state_unlocked(st)
-    say(f"main is green again for {', '.join(files)} (background full suite)"
+    say(f"background full suite: {', '.join(files)} green again on main {sha[:10]}"
         + ("" if st.get("main_red") else "; MAIN_RED.md removed"))
     write_main_red(st)
+
+
+def bg_red_recheck(settings: dict, st: dict, sha: str, due: list[str]) -> str:
+    """Main moved since these red files were judged: they alone run on it (FULL_WT, TEST_LOCK held) before the cycle
+    goes on. A file that passes is off the red list; one that fails (or a run that ends otherwise) stays red, judged
+    at `sha`, and is not run again until main moves again."""
+    here = [f for f in due if os.path.isfile(os.path.join(FULL_WT, *f.split("/")))]
+    cyc = st.get("full_bg") or {}
+    BG_FULL.update(sha=sha[:10], files=len(here), left=len(cyc.get("todo") or []), of=cyc.get("n", 0), since=now_iso(),
+                   recheck=True)
+    failed: list[str] = []
+    res, _, _ = ("pass", 0.0, "") if not here else run_tests(
+        settings, FULL_WT, None, settings["suite_timeout_s"], failed, only_files=here, lock_held=True)
+    if res == "stopped":
+        return "stopped"
+    still = [] if res == "pass" else [f for f in (failed or here) if f in here] if res == "fail" else here
+    if still:
+        with STATE_LOCK:
+            st["main_red_at"] = dict(st.get("main_red_at") or {}, **{f: sha for f in still})
+            save_state_unlocked(st)
+        say(f"background full suite: {', '.join(still)} still red on main {sha[:10]}"
+            + ("" if res == "fail" else f" (the re-check ended '{res}')"))
+    back = [f for f in due if f not in still]
+    if back:
+        clear_main_red(st, back, sha)
+    return "ran"
 
 
 # ---------------------------------------------------------------- background full suite
@@ -2393,6 +2423,10 @@ def bg_full_step(settings: dict, st: dict) -> str:
             cyc = dict(st.get("full_bg") or {})
         git_out(FULL_WT, "checkout", "-f", "--detach", sha)
         times = load_suite_times()
+        at = st.get("main_red_at") or {}
+        due = [f for f in (st.get("main_red") or []) if at.get(f) != sha]
+        if cyc.get("todo") and due:     # main moved since they were judged: the red files first (a new cycle starts with them)
+            return bg_red_recheck(settings, st, sha, due)
         if not cyc.get("todo"):
             if sha in (cyc.get("last_sha"), st.get("green_sha")):
                 return "idle"
@@ -2404,7 +2438,8 @@ def bg_full_step(settings: dict, st: dict) -> str:
                     st["full_bg"] = cyc
                     save_state_unlocked(st)
                 return "ran"
-            files.sort(key=lambda f: -times.get(f, 0.0))
+            red = set(st.get("main_red") or [])
+            files.sort(key=lambda f: (f not in red, -times.get(f, 0.0)))     # the red files first, then longest first
             cyc = {"sha0": sha, "started": now_iso(), "t0": time.time(), "n": len(files), "todo": files, "red": [],
                    "flaky": [], "last_sha": cyc.get("last_sha", ""), "chunks": 0}
             say(f"background full suite: {len(files)} test files of main {sha[:10]}, a chunk at a time between merges")
@@ -2450,7 +2485,7 @@ def bg_full_step(settings: dict, st: dict) -> str:
         cyc.pop("tries", None)
         back = [f for f in (st.get("main_red") or []) if f in here and f not in still and res in ("pass", "fail")]
         if back:
-            clear_main_red(st, back)
+            clear_main_red(st, back, sha)
         cyc["todo"] = [f for f in cyc["todo"] if f not in chunk]
         cyc["chunks"] = cyc.get("chunks", 0) + 1
         if not cyc["todo"]:
@@ -2634,6 +2669,7 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             st["green_sha"] = sha
             if st.pop("main_red", None):        # a full run passed: main is green again
                 st.pop("main_red_sha", None)
+                st.pop("main_red_at", None)
                 try:
                     os.remove(os.path.join(STATE, "MAIN_RED.md"))
                 except OSError:

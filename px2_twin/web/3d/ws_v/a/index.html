@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="/web/3d/viewer.css">
 <link rel="stylesheet" href="/web/3d/ws/ws.css">
 <link rel="stylesheet" href="/web/3d/ws_v/a/a.css">
-<script>/* TWIN-UI3-A: default build p2_pick (as ws.html); runs before the module scripts read the URL. */
-if (!new URLSearchParams(location.search).has("build")) { const u = new URL(location.href); u.searchParams.set("build", "p2_pick"); history.replaceState(null, "", u); }
+<script>/* TWIN-UI3-A: default build p2_sized (TWIN-FIX3; was p2_pick), as ws.html; runs before the module scripts read the URL. */
+if (!new URLSearchParams(location.search).has("build")) { const u = new URL(location.href); u.searchParams.set("build", "p2_sized"); history.replaceState(null, "", u); }
 document.documentElement.classList.add("va-html");</script>
 <script type="importmap">
 {
@@ -72,7 +72,7 @@ document.documentElement.classList.add("va-html");</script>
   <div class="va-pg"><div class="va-pk">Panels</div>
     <div class="va-links"><button type="button" class="va-lk" data-open="energy">Shot energy split</button><button type="button" class="va-lk" data-open="matrix">Validation status</button><button type="button" class="va-lk" id="va-hide-panels">Hide panels (3D only)</button></div></div>
   <div class="va-pg"><div class="va-pk">Modes</div>
-    <div class="va-links"><a class="link" href="?build=p2_pick&amp;present=">Presentation 16:9</a><a class="link" href="?build=p2_pick&amp;present=trigger">Trigger</a><a class="link" href="?build=p2_pick&amp;present=shot">Shot</a><a class="link" href="?build=p2_pick&amp;present=45">4:5</a><a class="link" href="?build=p2_pick&amp;record">Record tour</a><a class="link" href="/web/3d/ws.html?build=p2_pick">Classic workstation</a><a class="link" href="/panels" target="_top">2D panels</a></div></div>
+    <div class="va-links"><a class="link" href="?build=p2_sized&amp;present=">Presentation 16:9</a><a class="link" href="?build=p2_sized&amp;present=trigger">Trigger</a><a class="link" href="?build=p2_sized&amp;present=shot">Shot</a><a class="link" href="?build=p2_sized&amp;present=45">4:5</a><a class="link" href="?build=p2_sized&amp;record">Record tour</a><a class="link" href="/web/3d/ws.html?build=p2_sized">Classic workstation</a><a class="link" href="/panels" target="_top">2D panels</a></div></div>
 </div>
 
 <!-- left rail: the mechanism in 2D, anchored to its parts in 3D by a leader -->

@@ -6,6 +6,7 @@
   "px2_2026-12-07_final"
  ],
  "builds": {
-  "p2_pick": "px2_2026-12-07_final"
+  "p2_pick": "px2_2026-12-07_final",
+  "p2_sized": "px2_2026-12-07_final"
  }
 }

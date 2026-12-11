@@ -239,11 +239,14 @@ def main(argv=None) -> int:
     prof = tempfile.mkdtemp(prefix="px2v_", dir=str(REPO / "scratch"))
     dport = free_port()
     browser = None
+    from browser_lock import browser_lock  # BROWSER-LOCK: one browser at a time machine-wide (checks/browser_lock.py)
+    blk = browser_lock("render_checks")
     results: dict = {"base": base, "browser": browser_exe, "window": [W, H], "phone": phone, "lite": a.lite, "backend": a.backend,
                      "cpu_load_pct_start": cpu_load(), "steps": []}
     ok_all = True
     try:
         wait_http(f"{base}/web/3d/index.html")
+        results["browser_lock_waited_s"] = round(blk.acquire().waited_s, 1)
         browser = subprocess.Popen(
             [browser_exe, "--headless=new", f"--remote-debugging-port={dport}", f"--user-data-dir={prof}",
              *(["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] if a.backend == "swiftshader"
@@ -883,6 +886,7 @@ def main(argv=None) -> int:
             if browser.poll() is None:
                 browser.kill()
             results["browser_procs_left"] = len(alive(prof))
+        blk.release()
         if server:  # the venv's python.exe is a launcher: kill the server's whole process tree
             from headless_dump import kill_tree
             results["server_procs_killed"] = kill_tree(server)

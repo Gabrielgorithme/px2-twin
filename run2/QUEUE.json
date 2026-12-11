@@ -24,8 +24,8 @@
   "omp_threads": 4,
   "task_timeout_s": 5400,
   "audit_timeout_s": 2700,
-  "targeted_timeout_s": 1800,
-  "suite_timeout_s": 3600,
+  "targeted_timeout_s": 2700,
+  "suite_timeout_s": 4800,
   "full_suite_every": 5,
   "full_suite_background": true,
   "full_bg_chunk_s": 480,
@@ -2667,6 +2667,21 @@
     "Carriage string seat moved to the CAD tooth, with before/after rear-stop force, hand force, cocking strain and any margin using them.",
     "Carriage side load reconciled (both derivations shown) and the joint preload margin re-checked; a margin under 1.0 stated in the handoff's first lines; no CAD or screw change.",
     "docs/handoffs/TWIN-FIX3.md with ## Decisions and before/after tables."
+   ]
+  },
+  {
+   "id": "BROWSER-LOCK",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/checks/test_browser_lock.py px2_twin/web/3d/ws_v/a/test_va_black.py",
+   "title": "One headless browser at a time, machine-wide: a lock around every headless-browser launch in the test harness, so browser tests stop missing their waits at 100 % CPU; no wait, threshold or check changed",
+   "spec": "run2/specs/BROWSER-LOCK.md; run2/DESIGN_LOCK.md section 5 (Gabriel 12-10 'Use your best judgment, make things efficient')",
+   "acceptance": [
+    "checks/browser_lock.py (cross-process, OS-released on death, re-entrant, PX2_BROWSER_LOCK override/off) with its unit test passing; every headless launch site wrapped and its wait logged.",
+    "No test threshold, wait, budget or check changed (diff shows it); a browser test passes under the lock.",
+    "docs/handoffs/BROWSER-LOCK.md with ## Decisions, the launch-site list and recommended run2 targeted/suite timeouts."
    ]
   },
   {

@@ -10,11 +10,11 @@ from px2_twin.api.server import app
 def test_api_routes():
     client = TestClient(app)
 
-    # TWIN-UI4-A (Gabriel 12-05): "/" opens the workstation variation A on build p2_pick; the classic workstation
+    # TWIN-UI4-A (Gabriel 12-05): "/" opens the workstation variation A on the default build p2_sized (TWIN-FIX3; p2_pick before); the classic workstation
     # stays reachable at its own URL
     r_red = client.get("/", follow_redirects=False)
     assert r_red.status_code in (302, 307)
-    assert r_red.headers["location"] == "/web/3d/ws_v/a/index.html?build=p2_pick"
+    assert r_red.headers["location"] == "/web/3d/ws_v/a/index.html?build=p2_sized"
     r_idx = client.get("/")
     assert r_idx.status_code == 200
     assert "PX2 twin" in r_idx.text and 'id="ws-m-pins"' in r_idx.text

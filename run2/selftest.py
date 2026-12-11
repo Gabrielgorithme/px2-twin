@@ -1670,6 +1670,113 @@ def T70_background_full_suite_green_sets_green_sha_and_clears_a_fixed_red_file()
     assert not st.get("main_red") and not os.path.exists(os.path.join(c.root, "run2_state", "MAIN_RED.md")), st.get("main_red")
 
 
+def bg_unit(name: str, files: dict[str, bool], st: dict):
+    """run2 loaded in-process for bg_full_step alone: git, the clock of main and pytest are stand-ins. `files` maps
+    each test file of main to whether it passes; returns (module, list of the only_files of each test run, main sha
+    holder: set [0] to move main)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f"run2_{name}", os.path.join(KIT, "run2.py"))
+    r2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r2)
+    d = os.path.join(BASE, name)
+    r2.STATE, r2.FULL_WT = os.path.join(d, "run2_state"), os.path.join(d, "full")
+    for f in files:
+        os.makedirs(os.path.dirname(os.path.join(r2.FULL_WT, f)), exist_ok=True)
+        open(os.path.join(r2.FULL_WT, f), "w").write("")
+    os.makedirs(r2.STATE, exist_ok=True)
+    runs: list[list[str]] = []
+    head = ["sha1" + "0" * 36]
+
+    def fake_tests(settings, cwd, tests, timeout_s, failed_files=None, only_files=None, **kw):
+        runs.append(list(only_files))
+        bad = [f for f in only_files if not files[f]]
+        if failed_files is not None:
+            failed_files.extend(bad)
+        return ("fail" if bad else "pass"), 1.0, ""
+    r2.run_tests, r2.main_sha, r2.git_out = fake_tests, lambda: head[0], lambda *a: (0, "")
+    r2.collect_test_files = lambda s, cwd: sorted(files)
+    r2.load_suite_times = lambda quick=False: {f: 10.0 * (i + 1) for i, f in enumerate(sorted(files))}
+    st.setdefault("tasks", {})
+    if st.get("main_red"):
+        r2.write_main_red(st)
+    return r2, runs, head
+
+
+BG_S = dict(suite_timeout_s=60, full_bg_chunk_s=25)
+
+
+@test
+def T71_red_files_are_re_checked_alone_as_soon_as_main_moves():
+    st = {"main_red": ["tests/test_broken.py", "tests/test_fixed.py"],
+          "main_red_at": {"tests/test_fixed.py": "sha0", "tests/test_broken.py": "sha0"}, "main_red_sha": "sha0",
+          "full_bg": {"sha0": "sha0", "n": 4, "todo": ["tests/test_c.py", "tests/test_d.py"], "red": [], "flaky": [],
+                      "last_sha": "", "chunks": 3, "t0": time.time()}}
+    files = {"tests/test_fixed.py": True, "tests/test_broken.py": False, "tests/test_c.py": True, "tests/test_d.py": True}
+    r2, runs, head = bg_unit("t71", files, st)
+    import contextlib, io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        r = r2.bg_full_step(BG_S, st)
+    assert r == "ran" and runs == [["tests/test_broken.py", "tests/test_fixed.py"]], (r, runs)
+    assert st["main_red"] == ["tests/test_broken.py"] and st["main_red_at"] == {"tests/test_broken.py": head[0]}, st
+    assert st["full_bg"]["todo"] == ["tests/test_c.py", "tests/test_d.py"], ("the cycle walk waits", st["full_bg"])
+    log = out.getvalue()
+    assert re.search(r"background full suite: tests/test_fixed\.py green again on main sha1", log), log
+    assert "tests/test_broken.py still red on main sha1" in log, log
+    red_md = open(os.path.join(r2.STATE, "MAIN_RED.md")).read()
+    assert "test_broken.py" in red_md and "test_fixed.py" not in red_md, red_md
+    saved = json.load(open(os.path.join(r2.STATE, "state.json")))
+    assert saved["main_red"] == ["tests/test_broken.py"], saved
+    # main has not moved: no second re-check, the cycle goes on
+    with contextlib.redirect_stdout(io.StringIO()):
+        r2.bg_full_step(BG_S, st)
+    assert runs[1:] == [["tests/test_c.py"]], runs
+    # main moves and the last red file is fixed: cleared, MAIN_RED.md removed
+    head[0], files["tests/test_broken.py"] = "sha2" + "0" * 36, True
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        r2.bg_full_step(BG_S, st)
+    assert runs[2:] == [["tests/test_broken.py"]], runs
+    assert not st.get("main_red") and not st.get("main_red_at"), st
+    assert not os.path.exists(os.path.join(r2.STATE, "MAIN_RED.md"))
+    assert "green again on main sha2" in out.getvalue() and "MAIN_RED.md removed" in out.getvalue(), out.getvalue()
+
+
+@test
+def T72_no_re_check_while_main_has_not_moved():
+    sha = "sha1" + "0" * 36
+    st = {"main_red": ["tests/test_broken.py"], "main_red_at": {"tests/test_broken.py": sha},
+          "full_bg": {"sha0": sha, "n": 3, "todo": ["tests/test_a.py", "tests/test_b.py"], "red": [], "flaky": [],
+                      "last_sha": "", "chunks": 1, "t0": time.time()}}
+    files = {"tests/test_broken.py": False, "tests/test_a.py": True, "tests/test_b.py": True}
+    r2, runs, head = bg_unit("t72", files, st)
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        r2.bg_full_step(BG_S, st)
+        r2.bg_full_step(BG_S, st)
+    assert runs == [["tests/test_a.py"], ["tests/test_b.py"]], runs
+    assert st["main_red"] == ["tests/test_broken.py"], st
+
+
+@test
+def T73_a_new_cycle_runs_the_red_files_first():
+    st = {"main_red": ["tests/test_a_red.py"], "main_red_at": {"tests/test_a_red.py": "sha0"},
+          "full_bg": {"last_sha": "sha0", "todo": []}}
+    # load_suite_times: the later the name, the longer: longest first would put test_a_red.py last
+    files = {"tests/test_a_red.py": False, "tests/test_b.py": True, "tests/test_c.py": True}
+    r2, runs, head = bg_unit("t73", files, st)
+    import contextlib, io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        r2.bg_full_step(BG_S, st)
+    assert runs[0] == ["tests/test_a_red.py"], runs
+    assert st["full_bg"]["todo"] == ["tests/test_c.py", "tests/test_b.py"], st["full_bg"]
+    assert st["main_red"] == ["tests/test_a_red.py"] and st["main_red_at"] == {"tests/test_a_red.py": head[0]}, st
+    with contextlib.redirect_stdout(io.StringIO()):
+        r2.bg_full_step(BG_S, st)
+    assert runs[2:] == [["tests/test_c.py"]], ("red again on this main: not re-checked, the cycle goes on", runs)
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []

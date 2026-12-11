@@ -102,8 +102,8 @@ them, with the CAD export's outlines (cam, limb width, plates).
 
 ## Shot mode on a twin build (TWIN-9)
 
-`index.html?build=p2_pick` (or `?build`, default `p2_pick`) opens a twin build instead of a preset. The header's
-**Build** selector lists `data/twin/builds/` (default `p2_pick`); the **Preset** selector goes back to the preset
+`index.html?build=p2_pick` (or `?build`, default `p2_sized` since TWIN-FIX3, was `p2_pick`) opens a twin build instead of a preset. The header's
+**Build** selector lists `data/twin/builds/` (default `p2_sized`; `p2_pick` stays listed); the **Preset** selector goes back to the preset
 view, which stays the page's default without parameters (the 2D app, `?preset=`, `?overrides=`, the existing tests).
 
 - Data: `GET /api/twin/run_info?build=` (the build's checks and the bolt sim's design data) and
