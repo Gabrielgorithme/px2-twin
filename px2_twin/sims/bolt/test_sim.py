@@ -256,3 +256,59 @@ def test_ea_sweep_file_and_the_diameter_pick():
     f_snap = F[c & (tr < 0.99)].max()
     assert abs(f_snap - float(row[4].split("@")[0])) < 1.0
     assert f_snap > 600.0  # the stiff end of the band exceeds the 600 N nut-overload case (bolt.md section 5)
+
+
+# ------------------------------------------------------------------ BOLT-VANES
+# BOLT-WING's tables (docs/cad/BOLT-WING/options.txt, "Complete bolt held at its target mass", option A), assumed
+BOLT_WING_A = {"B154": (180.7, 5.13, 14.2, 4.04, 11.2), "B250": (191.9, 6.29, 16.4, 4.94, 12.9),
+               "B400": (178.1, 5.46, 15.3, 4.44, 12.4)}
+
+
+def test_vanes_match_bolt_wing():
+    from px2_twin.sims.bolt.design import static_margin
+
+    doc = load_designs()
+    for b in bolts_from(doc):
+        L, cal, pct, cal5, pct5 = BOLT_WING_A[b.id]
+        assert b.length == pytest.approx(L, abs=0.05)
+        assert b.vane_mass_g() == pytest.approx(0.871, abs=1e-3)  # 13.4 gr, BOLT-WING option A
+        assert b.mass_g() == pytest.approx(b.rod_mass_g() + b.vane_mass_g(), rel=1e-12)
+        sm, sm5 = static_margin(b), static_margin(b, 5.0)
+        # the saddle's mass at its own mid-length (BOLT-WING lumped it at the vane centroid): within 0.05 cal
+        assert sm["margin_cal"] == pytest.approx(cal, abs=0.05) and sm["margin_pct_L"] == pytest.approx(pct, abs=0.15)
+        assert sm5["margin_cal"] == pytest.approx(cal5, abs=0.05) and sm5["margin_pct_L"] == pytest.approx(pct5, abs=0.15)
+        assert b.foc_pct() < 0.0  # the vanes bring the CG behind the middle
+    # the bare rods are unstable (BOLT-WING: -16.9 to -18.7 cal at the old lengths)
+    assert all(static_margin(b)["margin_cal"] < -15.0 for b in bolts_from(doc, with_vanes=False))
+
+
+def test_fletch_mesh_tips():
+    b = bolts_from(load_designs())[0]
+    m = b.vanes.mesh_local()
+    V = np.array(m["positions"]).reshape(-1, 3)
+    assert len(m["indices"]) % 3 == 0 and max(m["indices"]) == len(V) - 1
+    r = np.hypot(V[:, 1], V[:, 2])
+    assert r.max() == pytest.approx(np.hypot(10.5, 0.4), abs=1e-3)  # tip radius 2.5 + 8, half the 0.8 thickness
+    assert V[:, 2].min() >= -0.4 - 1e-9  # upper half only: the saddle's edges at phi +-90 deg, nothing below the axis
+    assert V[:, 0].min() == pytest.approx(29.0) and V[:, 0].max() == pytest.approx(65.0)
+    tips = {t["phi_deg"]: t for t in m["tips"]}
+    assert tips[0.0]["tip_te"] == pytest.approx((29.0, 0.0, 10.5))
+    assert tips[60.0]["tip_le"] == pytest.approx((41.0, 10.5 * np.sin(np.pi / 3), 5.25))
+
+
+def test_static_margin_warns(frozen, tmp_path):
+    design, cad, out = frozen
+    res, ch = SIM.run(design, cad, _up(out))
+    st = {c.id: c for c in ch}
+    assert st["bolt_static_margin"].status == "PASS" and st["bolt_static_margin"].value > 5.0
+    assert res.fletch is not None and all(r.static_margin_cal > 5.0 and r.vane_mass_g > 0.8 for r in res.rows)
+    # vanes 2 high: the margin falls under 2 cal -> WARN only (the criterion is assumed), never FAIL
+    doc = json.loads(DESIGN_FILE.read_text(encoding="utf-8"))
+    doc["vanes"]["height_mm"] = 2.0
+    p = tmp_path / "bolts_small_vanes.json"
+    p.write_text(json.dumps(doc), encoding="utf-8")
+    s = BoltSim()
+    s.design_file = p
+    _, ch = s.run(design, cad, _up(out))
+    c = {c.id: c for c in ch}["bolt_static_margin"]
+    assert c.status == "WARN" and c.value < 2.0

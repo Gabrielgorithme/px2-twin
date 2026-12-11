@@ -107,10 +107,21 @@ def bolt_body(b: Bolt, n_tang: int = 12, n_shaft: int = 60, n_cone: int = 10) ->
     rho = b.rho * 1e-3  # g/mm^3
     m_el = rho * A * le
     # mass from the design's own volumes (tang round end, exact cone); distribute the difference on the tang
-    m_true = b.mass_g()
+    m_true = b.rod_mass_g()
     tang = mid < b.lt
     if tang.any():
         m_el[tang] += (m_true - m_el.sum()) * m_el[tang] / m_el[tang].sum()
+    v = b.vanes
+    if v is not None:
+        # BOLT-VANES: the PLA fletch rides on the shaft over xi_te .. xi_te + c_r; its mass goes on those elements by
+        # the vane planform's height at each xi (full s over the tip chord, falling to 0 at the root leading edge)
+        # plus the saddle, uniform over its length; stiffness is the rod's (the printed saddle adds none)
+        rel = mid - v.xi_te
+        hgt = np.where((rel >= 0) & (rel <= v.c_t), v.s,
+                       np.where((rel > v.c_t) & (rel <= v.c_r), v.s * (v.c_r - rel) / (v.c_r - v.c_t), 0.0))
+        sad = ((rel >= 0) & (rel <= v.saddle_len)).astype(float)
+        if (hgt * le).sum() > 0 and (sad * le).sum() > 0:
+            m_el = m_el + v.vanes_g() * hgt * le / (hgt * le).sum() + v.saddle_g() * sad * le / (sad * le).sum()
     xg = float((m_el * mid).sum() / m_el.sum())
     Ig = float((m_el * ((mid - xg) ** 2 + le ** 2 / 12.0)).sum())
     return BoltBody(b, xi, A, Iz, Iy, cz, m_el, float(m_el.sum()), xg, Ig)

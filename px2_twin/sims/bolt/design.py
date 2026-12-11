@@ -276,6 +276,131 @@ def load_designs(path: Path = DESIGN_FILE) -> dict[str, Any]:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+@dataclass(frozen=True)
+class Vanes:
+    """BOLT-VANES (BOLT-WING option A): printed vanes on a half-shell saddle, bolt-local xi from the tang's rear face.
+    All values assumed (bolts_v1.json ``vanes``). Trailing edges in line at ``xi_te``, leading edge swept; vane height
+    ``s`` from the shaft surface (radius ``r0``)."""
+
+    phis: tuple[float, ...]  # deg from straight up (+z), positive towards +y
+    xi_te: float
+    c_r: float
+    c_t: float
+    s: float
+    t: float
+    r0: float
+    rho: float  # g/cm^3
+    glue_g: float  # per vane
+    saddle_bore: float
+    saddle_wall: float
+    saddle_len: float
+    saddle_arc_deg: float
+
+    @classmethod
+    def from_doc(cls, v: dict[str, Any]) -> "Vanes":
+        return cls(tuple(float(a) for a in v["angles_deg"]), float(v["trailing_edge_xi_mm"]), float(v["root_chord_mm"]),
+                   float(v["tip_chord_mm"]), float(v["height_mm"]), float(v["thickness_mm"]), float(v["root_radius_mm"]),
+                   float(v["density_g_cm3"]), float(v["glue_g_per_vane"]), float(v["saddle_bore_mm"]),
+                   float(v["saddle_wall_mm"]), float(v["saddle_length_mm"]), float(v["saddle_arc_deg"]))
+
+    def vane_area(self) -> float:
+        return 0.5 * (self.c_r + self.c_t) * self.s
+
+    def vane_xi_centroid(self) -> float:
+        """Planform centroid of one vane (rectangle c_t x s at the trailing edge + triangle behind the leading edge)."""
+        a1, x1 = self.c_t * self.s, 0.5 * self.c_t
+        a2, x2 = 0.5 * (self.c_r - self.c_t) * self.s, self.c_t + (self.c_r - self.c_t) / 3.0
+        return self.xi_te + (a1 * x1 + a2 * x2) / (a1 + a2)
+
+    def saddle_volume(self) -> float:
+        ri = 0.5 * self.saddle_bore
+        ro = ri + self.saddle_wall
+        return (self.saddle_arc_deg / 360.0) * math.pi * (ro ** 2 - ri ** 2) * self.saddle_len
+
+    def vanes_g(self) -> float:
+        """The vanes and their glue (no saddle)."""
+        return len(self.phis) * (self.vane_area() * self.t * self.rho * 1e-3 + self.glue_g)
+
+    def saddle_g(self) -> float:
+        return self.saddle_volume() * self.rho * 1e-3
+
+    def mass_g(self) -> float:
+        return self.vanes_g() + self.saddle_g()
+
+    def xi_com(self) -> float:
+        """Centre of mass of vanes + glue (at the planform centroid) and saddle (at its mid-length)."""
+        mv, ms = self.vanes_g(), self.saddle_g()
+        return (mv * self.vane_xi_centroid() + ms * (self.xi_te + 0.5 * self.saddle_len)) / (mv + ms)
+
+    def tip_radius(self) -> float:
+        return self.r0 + self.s
+
+    def tips_local(self) -> list[dict[str, Any]]:
+        """Tip edge of each vane in the bolt's local frame (xi, y, z): trailing and leading tip corners."""
+        out = []
+        for ph in self.phis:
+            sn, cs = math.sin(math.radians(ph)), math.cos(math.radians(ph))
+            R = self.tip_radius()
+            out.append({"phi_deg": ph, "tip_te": (self.xi_te, R * sn, R * cs),
+                        "tip_le": (self.xi_te + self.c_t, R * sn, R * cs)})
+        return out
+
+    def mesh_local(self, n_arc: int = 16) -> dict[str, Any]:
+        """Triangle mesh of the fletch (saddle half tube + three vanes 0.8 thick) in the bolt's local frame: +x along
+        the bolt from the tang's rear face, axis at y = z = 0, +z up. The vanes are drawn from the saddle's outer
+        surface to the tip radius (the part inside the saddle wall is the saddle), chord linear in r from the root
+        radius. The twin draws this mesh as is (shot.js buildBolt), so its tip vertices are the drawn tips."""
+        P: list[tuple[float, float, float]] = []
+        F: list[tuple[int, int, int]] = []
+
+        def quad(a: int, b: int, c: int, d: int) -> None:
+            F.extend([(a, b, c), (a, c, d)])
+
+        # saddle: half tube about +z, phi -arc/2 .. +arc/2, xi_te .. xi_te + L
+        ri = 0.5 * self.saddle_bore
+        ro = ri + self.saddle_wall
+        x0, x1 = self.xi_te, self.xi_te + self.saddle_len
+        h = math.radians(self.saddle_arc_deg) / 2.0
+        base = len(P)
+        for k in range(n_arc + 1):
+            ph = -h + 2.0 * h * k / n_arc
+            sn, cs = math.sin(ph), math.cos(ph)
+            for x in (x0, x1):
+                for r in (ro, ri):
+                    P.append((x, r * sn, r * cs))
+
+        def sv(k: int, j: int, m: int) -> int:  # arc step k, end j (0 rear, 1 front), m (0 outer, 1 inner)
+            return base + 4 * k + 2 * j + m
+
+        for k in range(n_arc):
+            quad(sv(k, 0, 0), sv(k + 1, 0, 0), sv(k + 1, 1, 0), sv(k, 1, 0))  # outer
+            quad(sv(k, 0, 1), sv(k, 1, 1), sv(k + 1, 1, 1), sv(k + 1, 0, 1))  # inner
+            quad(sv(k, 0, 0), sv(k, 0, 1), sv(k + 1, 0, 1), sv(k + 1, 0, 0))  # rear end
+            quad(sv(k, 1, 0), sv(k + 1, 1, 0), sv(k + 1, 1, 1), sv(k, 1, 1))  # front end
+        # the two long edges of the shell
+        quad(sv(0, 0, 0), sv(0, 1, 0), sv(0, 1, 1), sv(0, 0, 1))
+        quad(sv(n_arc, 0, 0), sv(n_arc, 0, 1), sv(n_arc, 1, 1), sv(n_arc, 1, 0))
+        # vanes: prism of the trapezoid (root at the saddle's outer radius), half thickness each side of its plane
+        rb, rt = ro, self.tip_radius()
+        cb = self.c_r + (self.c_t - self.c_r) * (rb - self.r0) / self.s
+        for ph in self.phis:
+            sn, cs = math.sin(math.radians(ph)), math.cos(math.radians(ph))
+            n = (cs, -sn)  # in-plane (y, z) normal of the vane plane
+            outline = [(self.xi_te, rb), (self.xi_te + cb, rb), (self.xi_te + self.c_t, rt), (self.xi_te, rt)]
+            b0 = len(P)
+            for side in (-0.5, 0.5):
+                for x, r in outline:
+                    P.append((x, r * sn + side * self.t * n[0], r * cs + side * self.t * n[1]))
+            quad(b0, b0 + 1, b0 + 2, b0 + 3)
+            quad(b0 + 4, b0 + 7, b0 + 6, b0 + 5)
+            for i in range(4):
+                j = (i + 1) % 4
+                quad(b0 + i, b0 + 4 + i, b0 + 4 + j, b0 + j)
+        return {"frame": "bolt local: +x from the tang's rear face along the bolt, axis y = z = 0, +z up (mm)",
+                "positions": [round(c, 4) for p in P for c in p], "indices": [i for f in F for i in f],
+                "tips": self.tips_local(), "provenance": "assumed (bolts_v1.json vanes, BOLT-WING option A)"}
+
+
 @dataclass
 class Bolt:
     id: str
@@ -289,12 +414,13 @@ class Bolt:
     h: float  # tang height (z)
     lt: float  # tang length (x)
     lc: float  # point (cone) length
+    vanes: Vanes | None = None  # BOLT-VANES: the printed fletch (its own material), part of the complete bolt
 
     @property
     def shaft_len(self) -> float:
         return self.length - self.lt - self.lc
 
-    def volumes(self) -> dict[str, float]:
+    def rod_volumes(self) -> dict[str, float]:
         a = 0.5 * self.t
         round_off = (self.t * a - 0.5 * math.pi * a * a) * self.h  # full-round end in plan
         return {
@@ -303,34 +429,100 @@ class Bolt:
             "point": math.pi / 12.0 * self.od ** 2 * self.lc,
         }
 
-    def mass_g(self) -> float:
-        return sum(self.volumes().values()) * self.rho * 1e-3
+    def volumes(self) -> dict[str, float]:
+        """Rod volumes (tang, shaft, point; the rod's material) and, with vanes, the vanes and saddle (PLA)."""
+        v = self.rod_volumes()
+        if self.vanes is not None:
+            v["vanes"] = len(self.vanes.phis) * self.vanes.vane_area() * self.vanes.t
+            v["saddle"] = self.vanes.saddle_volume()
+        return v
 
-    def com_from_rear(self) -> float:
-        v = self.volumes()
+    def rod_mass_g(self) -> float:
+        return sum(self.rod_volumes().values()) * self.rho * 1e-3
+
+    def vane_mass_g(self) -> float:
+        return self.vanes.mass_g() if self.vanes is not None else 0.0
+
+    def mass_g(self) -> float:
+        """The complete bolt: rod + vanes, glue and saddle (DESIGN_LOCK section 2: the gr targets include the vanes)."""
+        return self.rod_mass_g() + self.vane_mass_g()
+
+    def rod_com_from_rear(self) -> float:
+        v = self.rod_volumes()
         xs = {"tang": 0.5 * self.lt, "shaft": self.lt + 0.5 * self.shaft_len, "point": self.lt + self.shaft_len + 0.25 * self.lc}
         return sum(v[k] * xs[k] for k in v) / sum(v.values())
+
+    def com_from_rear(self) -> float:
+        mr = self.rod_mass_g()
+        if self.vanes is None:
+            return self.rod_com_from_rear()
+        mv = self.vanes.mass_g()
+        return (mr * self.rod_com_from_rear() + mv * self.vanes.xi_com()) / (mr + mv)
 
     def foc_pct(self) -> float:
         return 100.0 * (self.com_from_rear() - 0.5 * self.length) / self.length
 
 
-def bolts_from(doc: dict[str, Any]) -> list[Bolt]:
+def bolts_from(doc: dict[str, Any], with_vanes: bool = True) -> list[Bolt]:
+    """The designs of the file; with its ``vanes`` block on each bolt unless ``with_vanes`` is False (bare rods)."""
     out = []
+    vn = Vanes.from_doc(doc["vanes"]) if with_vanes and doc.get("vanes") else None
     for d in doc["designs"]:
         m = doc["materials"][d["material"]]
         out.append(Bolt(d["id"], d["material"], m["density_g_cm3"], m["E_GPa"], m["yield_MPa"], doc["shaft"]["od_mm"],
                         d["length_mm"], doc["tang"]["thickness_mm"], doc["tang"]["height_mm"], doc["tang"]["length_mm"],
-                        doc["point"]["length_mm"]))
+                        doc["point"]["length_mm"], vn))
     return out
 
 
 def length_for_mass(b: Bolt, target_g: float) -> float:
-    """Overall length that gives the target mass (the shaft is the only length that changes)."""
-    v = b.volumes()
-    fixed = (v["tang"] + v["point"]) * b.rho * 1e-3
+    """Overall length that gives the target mass of the complete bolt (the shaft is the only length that changes;
+    the vanes, glue and saddle are netted out, BOLT-VANES)."""
+    v = b.rod_volumes()
+    fixed = (v["tang"] + v["point"]) * b.rho * 1e-3 + b.vane_mass_g()
     per_mm = 0.25 * math.pi * b.od ** 2 * b.rho * 1e-3
     return b.lt + b.lc + (target_g - fixed) / per_mm
+
+
+# Static stability (BOLT-WING docs/cad/BOLT-WING/options.py ``barrowman``, moved here): assumed hand calculation.
+MARGIN_MIN_CAL = 2.0  # assumed criterion (slender-body rocketry rule of thumb), WARN only
+MARGIN_MIN_PCT_L = 10.0
+
+
+def static_margin(b: Bolt, alpha_body_deg: float | None = None) -> dict[str, Any]:
+    """Barrowman static margin of the complete bolt in its weaker plane (J. Barrowman 1967; NAR TIR-33): nose cone
+    C_Na 2 at 2/3 of its length; fins with the Barrowman fin term and the body interference factor 1 + r/(s + r),
+    a fin at angle phi counting cos^2(phi) in yaw and sin^2(phi) in pitch; optional slender-body crossflow lift
+    (Galejs, K 1.5) at ``alpha_body_deg`` at the planform centroid (BOLT-WING's pessimistic case). CG from the
+    complete bolt (vanes and saddle at their own centres). Positions from the tip (mm). Assumed."""
+    L, d, Ln = b.length, b.od, b.lc
+    cg_tip = L - b.com_from_rear()
+    terms = [(2.0, (2.0 / 3.0) * Ln)]
+    out: dict[str, Any] = {}
+    v = b.vanes
+    if v is not None:
+        r = 0.5 * d
+        cr, ct, s = v.c_r, v.c_t, v.s
+        xt = cr - ct
+        lm = math.hypot(s, xt + ct / 2 - cr / 2)
+        k = 1 + r / (s + r)
+        units = {"yaw": sum(math.cos(math.radians(p)) ** 2 for p in v.phis),
+                 "pitch": sum(math.sin(math.radians(p)) ** 2 for p in v.phis)}
+        u = min(units.values())
+        cna_f = k * 8.0 * u * (s / d) ** 2 / (1 + math.sqrt(1 + (2 * lm / (cr + ct)) ** 2))
+        x_le = L - (v.xi_te + cr)
+        xf = x_le + xt * (cr + 2 * ct) / (3 * (cr + ct)) + (cr + ct - cr * ct / (cr + ct)) / 6
+        terms.append((cna_f, xf))
+        out.update(units=units, cna_fins=cna_f, xf_tip=xf)
+    if alpha_body_deg:
+        cna_b = 1.5 * d * (L - Ln) / (math.pi * d * d / 4) * math.radians(alpha_body_deg)
+        terms.append((cna_b, Ln + (L - Ln) / 2))
+        out["cna_body"] = cna_b
+    cna = sum(t[0] for t in terms)
+    cp = sum(t[0] * t[1] for t in terms) / cna
+    out.update(cg_tip=cg_tip, cp_tip=cp, margin_mm=cp - cg_tip, margin_cal=(cp - cg_tip) / d,
+               margin_pct_L=100 * (cp - cg_tip) / L)
+    return out
 
 
 # ---------------------------------------------------------------- geometry of the fit

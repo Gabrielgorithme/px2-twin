@@ -153,9 +153,13 @@ class TwinService:
                 "design_file": design_file.relative_to(PROJECT_DIR).as_posix(),
                 "provenance": bolt.get("provenance"),
                 "rows": [{k: r.get(k) for k in ("id", "material", "target_gr", "length_mm", "mass_g", "mass_gr",
-                                                 "com_from_nock_mm", "shaft_free_length_mm")} for r in bolt.get("rows", [])],
+                                                 "com_from_nock_mm", "shaft_free_length_mm", "foc_pct", "rod_mass_g",
+                                                 "vane_mass_g", "static_margin_cal", "static_margin_pct_L")}
+                         for r in bolt.get("rows", [])],
                 "nock": bolt.get("nock"),
                 "shaft": des.get("shaft"), "tang": des.get("tang"), "point": des.get("point"),
+                # BOLT-VANES: the vanes' design data and the bolt sim's fletch mesh (bolt-local frame), drawn as is
+                "vanes": des.get("vanes"), "fletch": bolt.get("fletch"),
             },
         }
 
