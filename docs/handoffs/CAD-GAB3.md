@@ -5,6 +5,9 @@
   not updated. Two of my parts are ready to accept, and the permission guard did not let me write the reference:
   - `python -m tools.cad_sync accept LoadCableP_ext LoadCableM_ext --by CAD-GAB3` (no sim reads them);
   - `python -m tools.cad_sync accept TriggerReleaseBlock --by TRIG-NOBLOCK`.
+- **Session-4 export: guard refused again** (backlog). This task adds `3x27 Dowel` (−19.7 %, intended plain pin) and
+  the midarm pair (−4.3 %, session-2 reliefs: needs TWIN-12's midarm row re-run before accepting). Details in the
+  Export section.
 - **CAD-SYNC backlog from earlier tasks.** About 20 more refusals come from earlier tasks' unsynced changes (CAD-E,
   CAD-STOW, CAD-GAB2, STR-MODEL-CAD, the Tensioner touch-up). They need their own catch-up task before any export can
   update the twin. Export section below.
@@ -106,6 +109,20 @@ The other refusals predate this task. They are changes that earlier tasks made i
 None of these moved because of this task: my before/after snapshot of every component found nothing moved in Load.
 Clearing them needs a CAD-SYNC catch-up task (see ideas).
 
+### Session 4 export (`cad_sync cosmetic`, 13:30–13:40, after the session-4 saves)
+
+- PX2 reopened from disk in Load: rebuild OK, What's Wrong nothing, cam axle B (−65.0912, 84.9132) (unchanged).
+- 111 parts read; `STEP\PX2_2026-12-11_b.STEP` written. The 166 CAD files were identical before and after.
+- Record moved to `scratch/cad_sync_records/2026-12-11_sync_s4.json` (git-ignored), for the same backlog reason as
+  session 1: committed in `data/cad_sync/records/` it fails the two `test_cad_sync` coverage tests.
+- **Guard: REFUSE again** (the backlog above, plus these lines from this task):
+
+| part | guard line | verdict |
+|---|---|---|
+| `HandleLeft` / `HandleRight` | mass −0.436 % / −0.440 %, CoM 0.20 mm | within 1 %, no action |
+| `3x27 Dowel` | mass 1.830 → 1.470 g (−19.7 %); the r 3.0 clip cylinder is gone, the shank stays (2 cylinders → 1); "re-run TWIN-12's crank pin row" | Intended (D13). Shank Ø3 and axis are unchanged, so `crank_pin_d` and `cad00_crank_pin_stow` read the same. TWIN-12 models the pin simply supported in the plates, span 27 mm (unchanged). **Safe to accept** after a look at TWIN-12's row. |
+| `PlateMidarmV2` / `_M` | mass −4.27 % / −4.45 %; the M3 tap hole r 1.25 moved (38.44, 2.57) → (37.07, 4.22) and one more cylinder on `_M`; placement 0.0003 mm | Session-2 reliefs (§3.1–3.2). Pins and `D14` (midarm L 125.4) unchanged. **Needs a short task:** re-read the midarm drift keys and re-run TWIN-12's midarm shank row on the relieved outline (the stow relief thins the shank's top edge; the smallest loaded wall, 2.2 mm at the rear eye ring, is in the session-2 record). |
+
 ## Decisions
 
 - **D1. Left cam: a Preload-only Parallel mate between the clamp's inner flat and the limb's side face (`ClampRollPreload`).**
@@ -195,5 +212,6 @@ Clearing them needs a CAD-SYNC catch-up task (see ideas).
 ## Next steps
 
 Nothing left in CAD for this task. The coordinator or Gabriel:
-- runs the guard accepts listed in the first lines and in the Export section;
+- runs the guard accepts listed in the first lines and in the Export section (`3x27 Dowel` after a look at TWIN-12's
+  crank-pin row; the midarm pair after a TWIN-12 midarm-row re-run);
 - clears the CAD-SYNC backlog from earlier tasks with its own task.
