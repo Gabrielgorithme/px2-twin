@@ -141,6 +141,12 @@ first, else the mesh is shifted to positive space. Sketch1 of PlateMidarmV2 has 
    (`Sketch15` offsets of model edges / `Fillet10` R0.6 / `Cut-Extrude8`): open the part alone, select the face at
    (−44.6, 8.58, 1.5) mm in the PART window (my probe hit PX2 because the part window was not active). If it is a
    re-attached offset edge, repair it in Sketch15; MidPlateV2 gap there is 0.267 mm today (no clash).
+   What I found at the end of session 2: the old edge there is `Sketch15` `Line8` (= Sketch1 `Line29` extended, slope
+   −0.1119, y 9.19 at x −44.6), i.e. Cut-Extrude8 used to remove z 0…3 up to Line8. The new edge is parallel to it,
+   0.61 lower (8.86 / 8.58 / 8.41 at x −46 / −44.6 / −43), so Cut-Extrude8 now stops 0.61 short of Line8 there.
+   `SelectByID2(.., "FACE", x, y, z)` picks the first face along the view ray, not the face at the point: use
+   `body.GetFaces` filtered by `GetBox` around the point instead (a few faces only; never loop over every face,
+   CAD-03 crashed SolidWorks that way).
 2. **Handles (relief 4a).** Clash bodies in part frames: `docs/cad/CAD-GAB3.md` §3.4. Handle part x = frame B y (thickness),
    part (y, z) = frame B (−x, z). Put the crank relief as a local cut in HandleLeft and in HandleRight (not HandleStock,
    whose Sketch2 `D2` 45° flips below 42°). Envelope the PlateArm crank end in each handle's frame over rear_x from
