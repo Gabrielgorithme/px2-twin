@@ -1,9 +1,11 @@
 # TWIN-GAB4: Gabriel's twin requests of 12-10 and 12-11
 
-Branch `run2/TWIN-GAB4`. Spec: `run2/specs/TWIN-GAB4.md`. Items 2 to 5 are done. Item 1 (strings drawn round the cams
-and knobs) is not started; see `## Next steps`.
+Branch `run2/TWIN-GAB4`. Spec: `run2/specs/TWIN-GAB4.md`. Items 1 to 5 are done (item 1 in continuation 1).
 
 ## Plain summary
+- **Strings round the cams and knobs (item 1).** Each string and cable now runs on round its cam, along the groove the
+  simulation uses, from where it leaves the cam to where it is tied on, at every frame. Each cable also has its eye
+  drawn round its knob. The drawn wrap is the model's wrap length to within 0.01 mm.
 - **Sear stress after the shot (item 4), found and fixed.** The twin colours a latch part from its FE field, which was
   solved at 600 N latched, scaled by the live latch force. After the release the latch force is not in the twin's
   answer at all, and the old fallback then showed the field **at its full 600 N reference**. So the sear went from its
@@ -19,6 +21,44 @@ and knobs) is not started; see `## Next steps`.
   fatigue. FE-TRIG's 172.6 MPa uses 34 % and 57 % of them.
 
 ## Before / after tables
+
+### Item 1: strings round the cams and knobs
+**How.** The contract shapes still end at the cam tangent point (the tests pin the tubes to the shapes). The page adds
+one tube per wrap beside them (`animate.js setWrapGeometry / updateWraps`, same diameter and material as its string):
+- **Cam wrap.** The cam track the run solved with (`GET /api/twin/mechanism_geometry` `cam.primary` / `cam.cable`,
+  cam frame, left cam; the right one is its y-mirror). It runs from this frame's tangent station to the track's anchor
+  end (index 0). That is where draw_force's `s_wrap` is measured from (`_tangent_from_point_cam` returns `s_cum` at
+  the tangent). It is placed by this frame's contract pose `cam_<side>`, the pose that moves the cam mesh, so a new CAD
+  export with a new cam pose is followed with no code change. It sits at the z of the shape's last point (primary
+  track z for the string, secondary track z for the cable) and is resampled to 96 points (geometry kept between frames).
+- **Knob eye.** The cable's eye round its CableKnob, from CAD-STR (`docs/cad/CAD-STR/string_geometry.json`
+  `LoadCableP_ext` `Path_EyeKnob`): groove centreline radius 7.479 mm, throat 14.000 mm from the knob centre on the span
+  line, eye 1.217 mm below the span plane. These are served by `server.py knob_eye()` inside `mechanism_geometry`.
+  The eye is drawn about the centre of the mesh's own `CableKnob` body (a CAD export that moves the knob moves the eye),
+  opened toward this frame's cam tangent point.
+- Fetched once per build after its answer (`viewer.js loadWrapGeometry`). Without them the strings end at the tangent
+  points as before, and `S.wrapError` says why.
+
+**Wrap angles and lengths, default build p2_sized, left side** (`simulated`: draw_force tangent points and cam poses;
+the length is the arc of the full-resolution track, 4291 / 2516 points, from its first point to the tangent point;
+the angle is the turn of the track's direction over that arc; `scratch/wrap_probe.py`). The right side is the mirror.
+
+| State (sample) | Cam φ | String on cam: length, angle | Cable on cam: length, angle | Cable on knob (CAD-STR eye) |
+|---|---|---|---|---|
+| Brace (0) | 278.71° | 93.46 mm, 189.6° | 17.59 mm, 94.8° | 55.60 mm, 244.6° |
+| Full draw, latched (206) | 175.39° | 88.38 mm, 152.5° | 34.21 mm, 184.5° | 55.60 mm, 244.6° |
+| Rear stop (127, smallest φ) | 174.40° | 88.28 mm, 151.7° | 34.37 mm, 185.3° | 55.60 mm, 244.6° |
+
+The knob eye is rigid: the same loop at every frame, turning with the cable's direction.
+
+**Drawn vs model length (tolerance 0.5 mm, stated before the check).**
+- The served track (≤ 360-ish points) against the full track: the arc to the tangent station differs by at most
+  0.008 mm (string) and 0.002 mm (cable) over all 326 samples of p2_sized.
+- The browser check `px2_twin/web/3d/test_string_wrap.py` (p2_pick, all samples): see `## Tests` for the drawn tube
+  length against the full-track `s_wrap` recomputed in Python, and the eye against CAD-STR's 55.596 mm.
+- The tangent point of the contract shape lies on the track (0.000-0.001 mm) at every sample except a few ring-down
+  frames (after_shot, e.g. sample 235: 1.06 mm string, 0.91 mm cable). There the shot model's tangent point is not
+  exactly on the track. The wrap then starts at the nearest track point, and the joint has a gap of that size.
 
 ### Item 4: the latch parts through the shot (p2_sized, 250 gr, twin answer n 241 with ring-down, `simulated` loads)
 The load and peak come from the twin's own channels (`sample_loads` of each sample). They are run through
@@ -144,8 +184,10 @@ block is no stiffer):
 - The 906 MPa roller-contact pressure against the 1162 MPa shakedown limit is TRIG-NOBLOCK's and is unchanged.
 
 ## Default-view changes (DESIGN_LOCK 1)
-- With the page opened as before (Effort, Light, no URL flags), the picture is unchanged except for one thing: the
-  limbs' effort colour is computed on 0.78 % (u 0.966 → 0.954 latched). It stays the same red band.
+- With the page opened as before (Effort, Light, no URL flags), the picture changes in two ways:
+  - The strings and cables now continue round both cams to their anchors, and each cable has its eye drawn round its
+    knob (item 1). These are 6 more tubes, in the strings' own colour.
+  - The limbs' effort colour is computed on 0.78 % (u 0.966 → 0.954 latched). It stays the same red band.
 - Asked for by name:
   - FE stress now opens with the mesh on.
   - The More panel has one new row, "Mesh edges" (Auto by default, which is the old look).
@@ -176,9 +218,27 @@ block is no stiffer):
   `allowable_MPa` to 503 needs a re-export and an edit of `tests/test_fe_trig.py`'s pinned 1000, which the acceptance
   does not authorise. Its colour would go from u 0.074 to 0.146 at the latched load (lower bands either way). Listed
   in ideas.
-- **D7. Item 1 handed over, not shrunk.** Items 2 to 5 were finished and tested first, because they were small and
-  fully specified. Item 1 is the largest: wrap polylines on both cams and both knobs, posed per frame, a length check
-  ≤ 0.5 mm and frame-time numbers. It continues in a new session from the notes below.
+- **D7. Item 1 done in continuation 1.** Items 2 to 5 were finished and tested first, because they were small and fully
+  specified.
+- **D8. Wraps are drawn as their own tubes on the page, not appended to the contract shapes.** `test_animate` pins each
+  string tube to its served shape (`points_vs_shape_mm < 1e-9`). `_tension_forces` takes the leg direction from the
+  shape's second-last point. Appending on the server would move both. The alternative, a new `string_wrap_*` contract
+  shape, adds payload to every answer and was not needed: the page already has the tracks (`mechanism_geometry`) and
+  the poses.
+- **D9. The cam wrap follows the simulation's track, posed by the contract cam pose. It does not follow the CAD
+  groove.** The track is what the model's length is measured on, so the ≤ 0.5 mm check is meaningful. CAD-STR built
+  the CAD string paths on the same tracks. The cam pose comes from the same contract pose that moves the cam mesh, so a
+  new export (CAD-GAB3) is followed. The alternative was to read the groove from the CAD mesh at load. That would be a
+  new geometry reader for a sub-millimetre difference.
+- **D10. Knob eye from CAD-STR, about the mesh's knob, with the contract's leg left as served.** draw_force models the
+  cable's knob end as a point post at the knob (`secondary_post_B`). So there is no model wrap at the knob. The real
+  cable ends in an eye round the knob groove, and CAD-STR gives its shape and length (55.596 mm). The contract's
+  straight leg still starts at the post (the tube-equals-shape test), so its first ~14 mm run inside the eye loop.
+  The alternatives were to cut the leg at the throat (breaks the tube-equals-shape test and the shape's meaning) or to
+  draw no eye (misses Gabriel's "knobs").
+- **D11. The ends' eyes round the cam posts are not drawn.** The primary string's end eye and the cable's H1 eye loop
+  round posts on the cam. They are not part of the wrap (the track's anchor is where the model's wrap ends), and the
+  spec asks for the wrap round the cams. Listed in ideas.
 
 ## Tests
 - `tests/test_line_endings.py tests/test_fe_trig.py tests/test_fe_limb.py px2_twin/effort`: **367 passed** (after

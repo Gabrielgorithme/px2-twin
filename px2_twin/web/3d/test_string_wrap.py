@@ -114,13 +114,12 @@ def test_string_wrap_browser(twin_server):
     worst = {"cam": 0.0, "knob": 0.0, "join": 0.0}
     rows = []
     for row in res["samples"]:
-        s = S[row["i"]]
         for key, w in row["wraps"].items():
             if not w["visible"]:
                 continue
             if w["part"] == "cam":
                 sg = -1.0 if w["side"] == "right" else 1.0
-                po = s["poses"][f"cam_{w['side']}"]
+                po = w["pose"]  # the cam pose the page drew with (the contract's, held like the cam mesh where absent)
                 a = math.radians(po["angle_deg"])
                 o = po["origin_B"]
                 tp = w["shape_end"]

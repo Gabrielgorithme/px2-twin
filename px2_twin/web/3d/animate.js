@@ -571,6 +571,7 @@ export class Animator {
         drawn_mm: P ? w.length_mm : null, model_mm: P ? w.track_len_mm : null, angle_deg: P ? w.angle_deg : null,
         offset_mm: P ? w.offset_mm : null, first: P ? P[0] : null, last: P ? P[P.length - 1] : null,
         shape_end: w.tb.points ? (w.part === "cam" ? w.tb.points[w.tb.points.length - 1] : w.tb.points[0]) : null,
+        pose: P && w.pose ? { origin_B: w.pose.origin_B, angle_deg: w.pose.angle_deg } : null,
       };
     }
     return { idx: this.state.idx, wraps: out };
@@ -583,6 +584,7 @@ export class Animator {
     if (!pose || !tr) return null;
     const sg = w.side === "right" ? -1 : 1;
     const tp = w.tb.points[w.tb.points.length - 1];
+    w.pose = pose; // the pose used (held from an earlier sample where this one has none, as the cam mesh)
     const M = poseMatrix(pose), Mi = M.clone().invert();
     const q = new THREE.Vector3(tp[0], tp[1], pose.origin_B[2]).applyMatrix4(Mi);
     const qx = q.x, qy = sg * q.y;
