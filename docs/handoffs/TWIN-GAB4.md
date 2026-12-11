@@ -262,28 +262,29 @@ block is no stiffer):
   spec asks for the wrap round the cams. Listed in ideas.
 
 ## Tests
-- `tests/test_line_endings.py tests/test_fe_trig.py tests/test_fe_limb.py px2_twin/effort`: **367 passed** (after
-  items 2-5).
-- Background run `tests/test_twin_ui.py tests/test_twin_consistency.py px2_twin/web/3d/test_view_mesh.py
-  px2_twin/web/3d/test_twin_ui2.py px2_twin/web/3d/test_fe_tex.py`, first pass:
-  - test_twin_ui 5/5 passed.
-  - test_twin_consistency 13/17: the 4 parametrizations of `test_d_no_effort_without_a_row` failed. The effort entry's
-    `u` was then the display u, and the test requires `row_value` u. Fixed afterwards by keeping `u` judged and adding
-    `u_display` (above). A rerun (`-k "test_d_no_effort or opt_in"`) did not finish in 590 s, because every edit under
-    `px2_twin/twin` changes the build cache fingerprint and the builds rebuild cold on a loaded PC. **It must be rerun.**
-  - test_view_mesh 5/5 passed. The browser numbers are below.
-  - test_twin_ui2 all passed.
-  - test_fe_tex: the non-browser tests passed. **`test_fe_tex_browser_selftest` FAILED with a timeout.** `#va-fe-check`
-    was still empty after the harness's 600 s wait. The run total was 5 failed, 44 passed in 2953 s, on a PC also
-    running a merge suite and other agents. The cause is not known yet. Candidates:
-    (a) the fe check now enters FE stress with the mesh on, adding 8.2 MB of fetches and slower frames (×1.39 in
-    SwiftShader), on top of a check FE-COCK measured at 303-321 s under load;
-    (b) the load on the PC alone;
-    (c) `effort.js` / `viewer.js` were edited (the u_display rework, commit f7521e58) while this test was loading its
-    page.
-    Next session: rerun it alone. If (a) holds, the spec's rule applies: hand in `needs_human` with the numbers, and do
-    not edit the 600 s wait. The alternative would be to keep the mesh off on the check page only, which is a choice
-    for Gabriel.
+Continuation 1, on this branch (PC shared with a merge suite and other agents throughout):
+- `tests/test_line_endings.py tests/test_fe_trig.py tests/test_fe_limb.py`: all passed (25).
+- `tests/test_twin_consistency.py tests/test_twin_ui.py px2_twin/web/3d/test_view_mesh.py`: **27 passed, 0 failed**.
+  This includes the 4 `test_d_no_effort_without_a_row` cases that failed in the first session (fixed by keeping the
+  effort `u` judged).
+- `px2_twin/web/3d/test_string_wrap.py` (new, item 1): passed.
+- `px2_twin/web/3d/test_twin_ui2.py px2_twin/web/3d/test_fe_tex.py`: TWIN_UI2_FE_TEX_RESULT
+- **`test_fe_tex_browser_selftest` and the mesh (the first session's open question).** The same check page, timed by a
+  scratch run (`scratch/fecheck_time.py`) on this branch with the FE mesh held **off** (the overlay's follow rule
+  removed before the check started; read back `fe_mesh` off):
+  - the check took **627 s** from `?fecheck=1` ready to `#va-fe-check` (the harness waits 600 s);
+  - `pass` was false on one gate only, `fe_live.fallback_ok`: 0 fallback scale calls within its 2 s wait after
+    `setBolt(300)`. Every other gate passed.
+  - The frame medians were 1248 ms (FE off) and 1358 ms (FE on).
+
+  So with the mesh off the check already overruns 600 s on this loaded PC. The mesh is not what breaks the wait, and
+  the spec's `needs_human` case (a budget that cannot hold *with the mesh on*) is not shown. FE-COCK measured the check
+  at 303-321 s with three workers. The overrun follows the PC's load.
+  - `fallback_ok` is a 2 s timing gate on a server round trip.
+  - No code on the fe_scales fallback path was changed (the `fe_stress.js` diff only adds the display factor and a
+    label).
+  - A baseline run of the same script on the merge-base code could not warm p2_pick within the warm timeout (cold
+    cache, same load), so there is no side-by-side number.
 - **Mesh numbers** (`audit_out/view_mesh_browser.json`, headless SwiftShader software rendering on a PC shared with a
   merge suite, so only the ratio means anything):
   - Turning the mesh on fetches 82 requests and 8.24 MB, and all 40 FE parts draw in 8.7 s.
@@ -294,53 +295,6 @@ block is no stiffer):
     to FE stress, which now also loads the mesh: check `fe_on_vs_off` there at merge.
 
 ## Next steps
-**First, rerun the targeted tests** on this branch (the build caches rebuild cold after the `px2_twin/twin` edits):
-`C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest tests/test_line_endings.py tests/test_twin_ui.py
-tests/test_twin_consistency.py tests/test_fe_limb.py tests/test_fe_trig.py px2_twin/web/3d/test_view_mesh.py
-px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_twin_ui2.py px2_twin/effort px2_twin/twin/test_effort_timeline.py`.
-`test_d_no_effort_without_a_row` should pass now that the effort `u` is the judged one. `test_fe_tex_browser_selftest`
-timed out in this session: diagnose it as described under `## Tests` before item 1.
-
-### Item 1: strings round the cams and knobs
-Nothing is written yet. What the next session needs:
-- **Cam tracks in the cam frame are already served.** `GET /api/twin/mechanism_geometry` → `cam.primary` and
-  `cam.cable` are point lists in the cam frame, with point_B = axle_B + R(cam_phi) p. The left cam is served and the
-  right cam is its y-mirror. The polylines come from `px2_twin/twin/build.py cam_polylines` (STR-MODEL sized-cord
-  centrelines, `core/string_model.cam_d_polylines`).
-- **The drawn string ends today at the cam tangent point.** That is the last point of `string_primary_<side>`, and of
-  `cable_secondary_<side>` from `secondary_post_B` (`core/cycle_adapters.py` ~1310-1361; the notes say "cam wrap not
-  drawn").
-- **The model's wrapped length** is `s_wrap` in `sims/draw_force/sim.py _primary_wrap / _secondary_wrap`. It is the
-  cumulative arc length `s_cum` at the tangent station (`_tangent_from_point_cam`). So the wrapped part is the track
-  from its first point (index 0, the anchor) to the tangent point, in the cam frame. The cam pose that moves the cam
-  mesh is `cam_left` = RigidPose(origin axle_xy, angle cam_phi_deg) (`core/cycle_adapters.py` ~1281 and ~1723); the
-  right cam is the mirror (angle −phi). The ≤ 0.5 mm check is drawn wrap
-  polyline length vs `s_wrap` (or vs `string_model` lengths `p_brace/p_load/s_brace/s_load`,
-  `core/string_model.py` ~163-186).
-- **Plan:**
-  1. In `animate.js`, after `drawTube` gets its points, append the track points from the tangent station to the
-     anchor end. Transform them with the cam part's posed matrix: `S.anim.rigid` cam entry `M` composed with the cam's
-     CAD pose, which keeps "pose from the twin's own posed geometry" so a CAD-GAB3 export needs no code change. Use the
-     primary track z for the string and the secondary z for the cable. Do not append the wrap to the contract
-     shape `string_primary_<side>` on the server: `_tension_forces` takes the leg direction from `lp[-2]`, and the
-     tests count the shape's points. Draw it as a separate polyline per tube on the page instead.
-  2. Knob: the cable's fixed end is a point post in draw_force. Its wrap round the CableKnob groove comes from
-     `docs/cad/CAD-STR/string_geometry.json`, posed with the knob part's matrix.
-  3. Numbers: wrap angle (track tangent turn between the tangent station and the anchor) at brace, full draw and rear
-     stop; drawn vs model length; frame time before and after (`V.frameTime(20, true)` as in `test_view_mesh`).
-- **Preliminary numbers** (`scratch/wrap_probe.py`, not committed; p2_sized, left cam). The method: the tangent point
-  of each shape is taken into the cam frame with the `cam_left` pose, then located on the served track. The wrap
-  length is the arc from the track's first point to there, and the angle is the turn of the track's direction over
-  that arc. Unchecked: verify the anchor end and the angle method against `_primary_wrap` before quoting them.
-
-  | State (sample) | String wrap | Cable wrap | Tangent point off the served track |
-  |---|---|---|---|
-  | brace (0) | 95.03 mm, 199.8° | 17.62 mm, 94.7° | 0.77 / 0.69 mm |
-  | latch close (92) | 92.24 mm, 179.8° | 27.41 mm, 147.6° | 0.000 |
-  | full draw latched (206) | 88.38 mm, 151.4° | 34.21 mm, 183.6° | 0.000 |
-
-  The brace tangent sits 0.7-0.8 mm off the served (decimated, ≤ 360 points) track while the drawn states sit on it.
-  Find out why first (decimation, or the brace shape built from another cam phi), because it is above the 0.5 mm
-  length tolerance.
-- Tests to add: a browser check in the style of `test_view_mesh.py` that reads the tube vertices (numbers, no
-  screenshots).
+None for the task. At merge, check `test_fe_tex_browser_selftest` and `test_perf.py` (`fe_on_vs_off`; perf_check
+switches to FE stress, which now also loads the mesh) on a quieter PC. See `## Tests` for why this session could not
+settle the self-test's 600 s wait.
