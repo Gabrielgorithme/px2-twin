@@ -107,6 +107,13 @@ the plate's `.u.f16` x 455, loaded through the page's own loader from blob: URLs
   measured). `run2_state/MAIN_RED.md` (08:03 today) lists `test_fe_tex.py` red on main as well, so the wait failure
   is not this branch's: GPU-2 code runs only in section 10 (~3 s) and in no path of the real fields (none is
   multi-load). The test needs a quieter PC; section 10's numbers above come from the 1,100 s driver run.
+- Session 4 (12-11 01:11-02:20): main merged in (BROWSER-LOCK, TWIN-FIX3; no conflict, no GPU-2 code changed).
+  Backend targeted tests pass (`test_line_endings`, `test_effort_timeline`, `test_fe_superposition`, `test_fe_live`,
+  exit 0). `test_fe_tex.py`: 14 non-browser tests pass; the browser self-test failed twice in its server warm-up
+  (`p2_sized did not warm`, 600 s), because TWIN-FIX3 made `p2_sized` the default build and its first cold build took
+  360 s on this PC (measured, `scratch/warm.py`: p2_sized ready 420 s, p2_pick 445 s) where its own message expects
+  ~70 s. Once that build's disk cache existed, `test_fe_tex.py -k browser_selftest` **passed** (1 passed, 10 min 16 s,
+  exit 0) with no wait or threshold changed.
 
 ## Decisions
 1. **Field without basis tensors (v1.1) answers `not_scalable`, shown baked, instead of the old u_ref x max weight.**
