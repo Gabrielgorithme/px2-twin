@@ -39,7 +39,7 @@ from px2_twin.sims.shot_energy.masses import load_mass_model, virtual_mass
 
 HERE = Path(__file__).resolve().parent
 BUILD = "p2_sized"  # the twin's default build (px2_twin/twin/defaults.py)
-XI_V = 28.0  # vane trailing edge from the tang rear face: x_B -153.635, 1.2 ahead of the BoltHoldArm front (-154.80)
+XI_V = 29.0  # vane trailing edge from the tang rear face: x_B -152.635, 2.17 ahead of the BoltHoldArm front (-154.80)
 R = 2.5
 GLUE_G = 0.02  # CA per vane, assumed
 
@@ -274,7 +274,7 @@ def main():
     ref = barrowman(b, a0, None)["margin_cal"]
     v0 = speed(b.mass_g() + a0.mass_g())[0]
     for lab, kw in (("height 8 -> 6", {"s": 6.0}), ("height 8 -> 10", {"s": 10.0}), ("root chord 36 -> 28", {"c_r": 28.0}),
-                    ("thickness 0.8 -> 1.2", {"t": 1.2}), ("vane station xi 28 -> 40", None)):
+                    ("thickness 0.8 -> 1.2", {"t": 1.2}), ("vane station xi 29 -> 40", None)):
         if kw is None:
             old = XI_V
             XI_V = 40.0
