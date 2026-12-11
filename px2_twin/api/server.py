@@ -267,13 +267,16 @@ def knob_eye() -> dict:
         sk = {s["name"]: s for s in part["sketches"]}
         eye, span = sk["Path_EyeKnob"], sk["Path_Span"]
         arc = next(s for s in eye["segs"] if s["k"] == "A")
-        throat = span["segs"][0]["p0"]
+        # The throat is where the free span leaves the eye. CAD-GAB3 (12-11) moved that straight leg out of Path_Span
+        # into the 3D line Path_SpanFree (eye plane z -> cam plane); older files keep it as Path_Span's first L segment.
+        free = sk.get("Path_SpanFree")
+        throat = (free["segs"][0]["p0"][:2] if free else next(s for s in span["segs"] if s["k"] == "L")["p0"])
         d = math.dist(throat, arc["c"])
         _KNOB_EYE = {
             "r_mm": float(arc["r"]), "throat_mm": float(d), "loop_mm": float(g["lengths"]["LoadCableP_ext"]["knob_eye_loop"]),
             "dz_mm": float(eye["z"]) - float(span["z"]),
             "wrap_deg": 360.0 - 2.0 * math.degrees(math.acos(float(arc["r"]) / d)),
-            "source": "docs/cad/CAD-STR/string_geometry.json LoadCableP_ext (Path_EyeKnob, Path_Span, lengths.knob_eye_loop)",
+            "source": "docs/cad/CAD-STR/string_geometry.json LoadCableP_ext (Path_EyeKnob, Path_SpanFree or Path_Span, lengths.knob_eye_loop)",
             "provenance": "assumed (CAD-STR cord centreline on the R7.5 x R1.5 knob groove)",
         }
     return _KNOB_EYE
