@@ -1,0 +1,267 @@
+BOLT-WING clearance scan (CAD 2026-12-07_p2 Load; pad 0.5 mm round each vane point). x_last = the vane's
+rear end at the latch must be ahead of this x (B) at that ray point; tang rear face x -181.635, shaft from -163.635.
+
+phi   +0 deg:
+  r   2.6 (y  +0.00, z  +2.60) x_last  -160.44  BoltHoldArm-1
+  r   3.0 (y  +0.00, z  +3.00) x_last  -160.03  BoltHoldArm-1
+  r   4.0 (y  +0.00, z  +4.00) x_last  -159.03  BoltHoldArm-1
+  r   5.0 (y  +0.00, z  +5.00) x_last  -158.03  BoltHoldArm-1
+  r   6.0 (y  +0.00, z  +6.00) x_last  -157.03  BoltHoldArm-1
+  r   7.0 (y  +0.00, z  +7.00) x_last  -156.00  BoltHoldArm-1
+  r   8.0 (y  +0.00, z  +8.00) x_last  -154.80  BoltHoldArm-1
+  r   9.0 (y  +0.00, z  +9.00) x_last  -154.80  BoltHoldArm-1
+  r  10.0 (y  +0.00, z +10.00) x_last  -154.80  BoltHoldArm-1
+  r  11.0 (y  +0.00, z +11.00) x_last  -154.80  BoltHoldArm-1
+  r  12.0 (y  +0.00, z +12.00) x_last     free  -
+  r  13.0 (y  +0.00, z +13.00) x_last     free  -
+  r  14.0 (y  +0.00, z +14.00) x_last     free  -
+  r  15.0 (y  +0.00, z +15.00) x_last     free  -
+  r  16.0 (y  +0.00, z +16.00) x_last     free  -
+phi  +30 deg:
+  r   2.6 (y  +1.30, z  +2.25) x_last  -160.84  BoltHoldArm-1
+  r   3.0 (y  +1.50, z  +2.60) x_last  -160.60  BoltHoldArm-1
+  r   4.0 (y  +2.00, z  +3.46) x_last     free  -
+  r   5.0 (y  +2.50, z  +4.33) x_last     free  -
+  r   6.0 (y  +3.00, z  +5.20) x_last     free  -
+  r   7.0 (y  +3.50, z  +6.06) x_last     free  -
+  r   8.0 (y  +4.00, z  +6.93) x_last     free  -
+  r   9.0 (y  +4.50, z  +7.79) x_last     free  -
+  r  10.0 (y  +5.00, z  +8.66) x_last     free  -
+  r  11.0 (y  +5.50, z  +9.53) x_last     free  -
+  r  12.0 (y  +6.00, z +10.39) x_last     free  -
+  r  13.0 (y  +6.50, z +11.26) x_last     free  -
+  r  14.0 (y  +7.00, z +12.12) x_last     free  -
+  r  15.0 (y  +7.50, z +12.99) x_last     free  -
+  r  16.0 (y  +8.00, z +13.86) x_last     free  -
+phi  +45 deg:
+  r   2.6 (y  +1.84, z  +1.84) x_last  -180.02  NutV2-1
+  r   3.0 (y  +2.12, z  +2.12) x_last  -180.18  NutV2-1
+  r   4.0 (y  +2.83, z  +2.83) x_last  -180.81  NutV2-1
+  r   5.0 (y  +3.54, z  +3.54) x_last     free  -
+  r   6.0 (y  +4.24, z  +4.24) x_last     free  -
+  r   7.0 (y  +4.95, z  +4.95) x_last     free  -
+  r   8.0 (y  +5.66, z  +5.66) x_last     free  -
+  r   9.0 (y  +6.36, z  +6.36) x_last     free  -
+  r  10.0 (y  +7.07, z  +7.07) x_last     free  -
+  r  11.0 (y  +7.78, z  +7.78) x_last     free  -
+  r  12.0 (y  +8.48, z  +8.48) x_last     free  -
+  r  13.0 (y  +9.19, z  +9.19) x_last     free  -
+  r  14.0 (y  +9.90, z  +9.90) x_last     free  -
+  r  15.0 (y +10.61, z +10.61) x_last     free  -
+  r  16.0 (y +11.31, z +11.31) x_last     free  -
+phi  +60 deg:
+  r   2.6 (y  +2.25, z  +1.30) x_last  -179.75  NutV2-1
+  r   3.0 (y  +2.60, z  +1.50) x_last  -179.83  NutV2-1
+  r   4.0 (y  +3.46, z  +2.00) x_last  -180.20  NutV2-1
+  r   5.0 (y  +4.33, z  +2.50) x_last     free  -
+  r   6.0 (y  +5.20, z  +3.00) x_last     free  -
+  r   7.0 (y  +6.06, z  +3.50) x_last     free  -
+  r   8.0 (y  +6.93, z  +4.00) x_last     free  -
+  r   9.0 (y  +7.79, z  +4.50) x_last     free  -
+  r  10.0 (y  +8.66, z  +5.00) x_last     free  -
+  r  11.0 (y  +9.53, z  +5.50) x_last     free  -
+  r  12.0 (y +10.39, z  +6.00) x_last     free  -
+  r  13.0 (y +11.26, z  +6.50) x_last     free  -
+  r  14.0 (y +12.12, z  +7.00) x_last     free  -
+  r  15.0 (y +12.99, z  +7.50) x_last     free  -
+  r  16.0 (y +13.86, z  +8.00) x_last     free  -
+phi  +90 deg:
+  r   2.6 (y  +2.60, z  +0.00) x_last  -179.40  NutV2-1
+  r   3.0 (y  +3.00, z  +0.00) x_last  -179.40  NutV2-1
+  r   4.0 (y  +4.00, z  +0.00) x_last     free  -
+  r   5.0 (y  +5.00, z  +0.00) x_last     free  -
+  r   6.0 (y  +6.00, z  +0.00) x_last     free  -
+  r   7.0 (y  +7.00, z  +0.00) x_last     free  -
+  r   8.0 (y  +8.00, z  +0.00) x_last     free  -
+  r   9.0 (y  +9.00, z  +0.00) x_last     free  -
+  r  10.0 (y +10.00, z  +0.00) x_last     free  -
+  r  11.0 (y +11.00, z  +0.00) x_last     free  -
+  r  12.0 (y +12.00, z  +0.00) x_last     free  -
+  r  13.0 (y +13.00, z  +0.00) x_last     free  -
+  r  14.0 (y +14.00, z  +0.00) x_last     free  -
+  r  15.0 (y +15.00, z  +0.00) x_last     free  -
+  r  16.0 (y +16.00, z  +0.00) x_last     free  -
+phi +120 deg:
+  r   2.6 (y  +2.25, z  -1.30) x_last   -13.44  BoltGuide-1
+  r   3.0 (y  +2.60, z  -1.50) x_last   -13.22  BoltGuide-1
+  r   4.0 (y  +3.46, z  -2.00) x_last   -12.89  BoltGuide-1
+  r   5.0 (y  +4.33, z  -2.50) x_last   -24.32  SliderBody_MidPlateV2-1
+  r   6.0 (y  +5.20, z  -3.00) x_last    10.88  SliderBody_MidPlateV2-1
+  r   7.0 (y  +6.06, z  -3.50) x_last    11.81  SliderBody_MidPlateV2-1
+  r   8.0 (y  +6.93, z  -4.00) x_last    12.46  SliderBody_MidPlateV2-1
+  r   9.0 (y  +7.79, z  -4.50) x_last    12.92  FrontSpacer-1
+  r  10.0 (y  +8.66, z  -5.00) x_last    13.27  FrontSpacer-1
+  r  11.0 (y  +9.53, z  -5.50) x_last    13.53  FrontSpacer-1
+  r  12.0 (y +10.39, z  -6.00) x_last    13.73  FrontSpacer-1
+  r  13.0 (y +11.26, z  -6.50) x_last    13.86  SliderBody_OutPlateV2-1
+  r  14.0 (y +12.12, z  -7.00) x_last    13.92  SliderBody_OutPlateV2-1
+  r  15.0 (y +12.99, z  -7.50) x_last    13.92  SliderBody_OutPlateV2-1
+  r  16.0 (y +13.86, z  -8.00) x_last    13.04  M3x25-1
+phi +135 deg:
+  r   2.6 (y  +1.84, z  -1.84) x_last   -12.89  BoltGuide-1
+  r   3.0 (y  +2.12, z  -2.12) x_last   -12.65  BoltGuide-1
+  r   4.0 (y  +2.83, z  -2.83) x_last    10.51  FrontLock-1
+  r   5.0 (y  +3.54, z  -3.54) x_last    11.86  SliderBody_MidPlateV2-1
+  r   6.0 (y  +4.24, z  -4.24) x_last    12.68  SliderBody_MidPlateV2-1
+  r   7.0 (y  +4.95, z  -4.95) x_last    13.22  SliderBody_MidPlateV2-1
+  r   8.0 (y  +5.66, z  -5.66) x_last    13.56  SliderBody_MidPlateV2-1
+  r   9.0 (y  +6.36, z  -6.36) x_last    13.84  SliderBody_MidPlateV2-1
+  r  10.0 (y  +7.07, z  -7.07) x_last    13.93  SliderBody_MidPlateV2-1
+  r  11.0 (y  +7.78, z  -7.78) x_last    14.00  SliderBody_MidPlateV2-1
+  r  12.0 (y  +8.48, z  -8.48) x_last    14.00  FrontSpacer-1
+  r  13.0 (y  +9.19, z  -9.19) x_last    14.00  FrontSpacer-1
+  r  14.0 (y  +9.90, z  -9.90) x_last    14.00  FrontSpacer-1
+  r  15.0 (y +10.61, z -10.61) x_last    14.00  SliderBody_OutPlateV2-1
+  r  16.0 (y +11.31, z -11.31) x_last    14.00  SliderBody_OutPlateV2-1
+phi +150 deg:
+  r   2.6 (y  +1.30, z  -2.25) x_last   -12.56  BoltGuide-1
+  r   3.0 (y  +1.50, z  -2.60) x_last     9.24  FrontLock-1
+  r   4.0 (y  +2.00, z  -3.46) x_last    11.81  FrontLock-1
+  r   5.0 (y  +2.50, z  -4.33) x_last    12.77  FrontLock-1
+  r   6.0 (y  +3.00, z  -5.20) x_last    13.38  FrontLock-1
+  r   7.0 (y  +3.50, z  -6.06) x_last    13.75  FrontLock-1
+  r   8.0 (y  +4.00, z  -6.93) x_last    13.91  SliderBody_MidPlateV2-1
+  r   9.0 (y  +4.50, z  -7.79) x_last    14.00  SliderBody_MidPlateV2-1
+  r  10.0 (y  +5.00, z  -8.66) x_last    14.00  SliderBody_MidPlateV2-1
+  r  11.0 (y  +5.50, z  -9.53) x_last    14.00  SliderBody_MidPlateV2-1
+  r  12.0 (y  +6.00, z -10.39) x_last    14.00  SliderBody_MidPlateV2-1
+  r  13.0 (y  +6.50, z -11.26) x_last    14.00  SliderBody_MidPlateV2-1
+  r  14.0 (y  +7.00, z -12.12) x_last    14.00  SliderBody_MidPlateV2-1
+  r  15.0 (y  +7.50, z -12.99) x_last    14.00  SliderBody_MidPlateV2-1
+  r  16.0 (y  +8.00, z -13.86) x_last    14.00  FrontSpacer-1
+phi +180 deg:
+  r   2.6 (y  +0.00, z  -2.60) x_last     9.27  FrontLock-1
+  r   3.0 (y  +0.00, z  -3.00) x_last    10.98  FrontLock-1
+  r   4.0 (y  +0.00, z  -4.00) x_last    12.47  FrontLock-1
+  r   5.0 (y  +0.00, z  -5.00) x_last    13.27  FrontLock-1
+  r   6.0 (y  +0.00, z  -6.00) x_last    13.73  FrontLock-1
+  r   7.0 (y  +0.00, z  -7.00) x_last    13.96  FrontLock-1
+  r   8.0 (y  +0.00, z  -8.00) x_last    14.00  FrontLock-1
+  r   9.0 (y  +0.00, z  -9.00) x_last    14.00  FrontLock-1
+  r  10.0 (y  +0.00, z -10.00) x_last    14.00  FrontLock-1
+  r  11.0 (y  +0.00, z -11.00) x_last    14.00  FrontLock-1
+  r  12.0 (y  +0.00, z -12.00) x_last    14.00  FrontLock-1
+  r  13.0 (y  +0.00, z -13.00) x_last    14.00  FrontLock-1
+  r  14.0 (y  +0.00, z -14.00) x_last    14.00  FrontLock-1
+  r  15.0 (y  +0.00, z -15.00) x_last    14.00  FrontLock-1
+  r  16.0 (y  +0.00, z -16.00) x_last    14.00  FrontLock-1
+phi  -30 deg:
+  r   2.6 (y  -1.30, z  +2.25) x_last  -160.83  BoltHoldArm-1
+  r   3.0 (y  -1.50, z  +2.60) x_last  -160.54  BoltHoldArm-1
+  r   4.0 (y  -2.00, z  +3.46) x_last  -160.17  BoltHoldArm-1
+  r   5.0 (y  -2.50, z  +4.33) x_last     free  -
+  r   6.0 (y  -3.00, z  +5.20) x_last     free  -
+  r   7.0 (y  -3.50, z  +6.06) x_last     free  -
+  r   8.0 (y  -4.00, z  +6.93) x_last     free  -
+  r   9.0 (y  -4.50, z  +7.79) x_last     free  -
+  r  10.0 (y  -5.00, z  +8.66) x_last     free  -
+  r  11.0 (y  -5.50, z  +9.53) x_last     free  -
+  r  12.0 (y  -6.00, z +10.39) x_last     free  -
+  r  13.0 (y  -6.50, z +11.26) x_last     free  -
+  r  14.0 (y  -7.00, z +12.12) x_last     free  -
+  r  15.0 (y  -7.50, z +12.99) x_last     free  -
+  r  16.0 (y  -8.00, z +13.86) x_last     free  -
+phi  -45 deg:
+  r   2.6 (y  -1.84, z  +1.84) x_last  -180.02  NutV2-1
+  r   3.0 (y  -2.12, z  +2.12) x_last  -180.18  NutV2-1
+  r   4.0 (y  -2.83, z  +2.83) x_last  -180.81  NutV2-1
+  r   5.0 (y  -3.54, z  +3.54) x_last     free  -
+  r   6.0 (y  -4.24, z  +4.24) x_last     free  -
+  r   7.0 (y  -4.95, z  +4.95) x_last     free  -
+  r   8.0 (y  -5.66, z  +5.66) x_last     free  -
+  r   9.0 (y  -6.36, z  +6.36) x_last     free  -
+  r  10.0 (y  -7.07, z  +7.07) x_last     free  -
+  r  11.0 (y  -7.78, z  +7.78) x_last     free  -
+  r  12.0 (y  -8.48, z  +8.48) x_last     free  -
+  r  13.0 (y  -9.19, z  +9.19) x_last     free  -
+  r  14.0 (y  -9.90, z  +9.90) x_last     free  -
+  r  15.0 (y -10.61, z +10.61) x_last     free  -
+  r  16.0 (y -11.31, z +11.31) x_last     free  -
+phi  -60 deg:
+  r   2.6 (y  -2.25, z  +1.30) x_last  -179.75  NutV2-1
+  r   3.0 (y  -2.60, z  +1.50) x_last  -179.83  NutV2-1
+  r   4.0 (y  -3.46, z  +2.00) x_last  -180.20  NutV2-1
+  r   5.0 (y  -4.33, z  +2.50) x_last     free  -
+  r   6.0 (y  -5.20, z  +3.00) x_last     free  -
+  r   7.0 (y  -6.06, z  +3.50) x_last     free  -
+  r   8.0 (y  -6.93, z  +4.00) x_last     free  -
+  r   9.0 (y  -7.79, z  +4.50) x_last     free  -
+  r  10.0 (y  -8.66, z  +5.00) x_last     free  -
+  r  11.0 (y  -9.53, z  +5.50) x_last     free  -
+  r  12.0 (y -10.39, z  +6.00) x_last     free  -
+  r  13.0 (y -11.26, z  +6.50) x_last     free  -
+  r  14.0 (y -12.12, z  +7.00) x_last     free  -
+  r  15.0 (y -12.99, z  +7.50) x_last     free  -
+  r  16.0 (y -13.86, z  +8.00) x_last     free  -
+phi  -90 deg:
+  r   2.6 (y  -2.60, z  +0.00) x_last  -179.39  NutV2-1
+  r   3.0 (y  -3.00, z  +0.00) x_last  -179.39  NutV2-1
+  r   4.0 (y  -4.00, z  +0.00) x_last     free  -
+  r   5.0 (y  -5.00, z  +0.00) x_last     free  -
+  r   6.0 (y  -6.00, z  +0.00) x_last     free  -
+  r   7.0 (y  -7.00, z  +0.00) x_last     free  -
+  r   8.0 (y  -8.00, z  +0.00) x_last     free  -
+  r   9.0 (y  -9.00, z  +0.00) x_last     free  -
+  r  10.0 (y -10.00, z  +0.00) x_last     free  -
+  r  11.0 (y -11.00, z  +0.00) x_last     free  -
+  r  12.0 (y -12.00, z  +0.00) x_last     free  -
+  r  13.0 (y -13.00, z  +0.00) x_last     free  -
+  r  14.0 (y -14.00, z  +0.00) x_last     free  -
+  r  15.0 (y -15.00, z  +0.00) x_last     free  -
+  r  16.0 (y -16.00, z  +0.00) x_last     free  -
+phi -120 deg:
+  r   2.6 (y  -2.25, z  -1.30) x_last   -13.44  BoltGuide-1
+  r   3.0 (y  -2.60, z  -1.50) x_last   -13.21  BoltGuide-1
+  r   4.0 (y  -3.46, z  -2.00) x_last   -12.89  BoltGuide-1
+  r   5.0 (y  -4.33, z  -2.50) x_last   -24.32  MirrorSliderBody_MidPlateV2-2
+  r   6.0 (y  -5.20, z  -3.00) x_last    10.88  MirrorSliderBody_MidPlateV2-2
+  r   7.0 (y  -6.06, z  -3.50) x_last    11.81  MirrorSliderBody_MidPlateV2-2
+  r   8.0 (y  -6.93, z  -4.00) x_last    12.46  MirrorSliderBody_MidPlateV2-2
+  r   9.0 (y  -7.79, z  -4.50) x_last    12.92  FrontSpacer-2
+  r  10.0 (y  -8.66, z  -5.00) x_last    13.27  FrontSpacer-2
+  r  11.0 (y  -9.53, z  -5.50) x_last    13.53  FrontSpacer-2
+  r  12.0 (y -10.39, z  -6.00) x_last    13.73  FrontSpacer-2
+  r  13.0 (y -11.26, z  -6.50) x_last    13.86  MirrorSliderBody_OutPlateV2-2
+  r  14.0 (y -12.12, z  -7.00) x_last    13.92  MirrorSliderBody_OutPlateV2-2
+  r  15.0 (y -12.99, z  -7.50) x_last    13.92  MirrorSliderBody_OutPlateV2-2
+  r  16.0 (y -13.86, z  -8.00) x_last    13.41  M3 Nut-1
+phi -135 deg:
+  r   2.6 (y  -1.84, z  -1.84) x_last   -12.89  BoltGuide-1
+  r   3.0 (y  -2.12, z  -2.12) x_last   -12.65  BoltGuide-1
+  r   4.0 (y  -2.83, z  -2.83) x_last    10.51  FrontLock-1
+  r   5.0 (y  -3.54, z  -3.54) x_last    11.86  MirrorSliderBody_MidPlateV2-2
+  r   6.0 (y  -4.24, z  -4.24) x_last    12.68  MirrorSliderBody_MidPlateV2-2
+  r   7.0 (y  -4.95, z  -4.95) x_last    13.22  MirrorSliderBody_MidPlateV2-2
+  r   8.0 (y  -5.66, z  -5.66) x_last    13.56  MirrorSliderBody_MidPlateV2-2
+  r   9.0 (y  -6.36, z  -6.36) x_last    13.84  MirrorSliderBody_MidPlateV2-2
+  r  10.0 (y  -7.07, z  -7.07) x_last    13.93  MirrorSliderBody_MidPlateV2-2
+  r  11.0 (y  -7.78, z  -7.78) x_last    14.00  FrontSpacer-2
+  r  12.0 (y  -8.48, z  -8.48) x_last    14.00  FrontSpacer-2
+  r  13.0 (y  -9.19, z  -9.19) x_last    14.00  FrontSpacer-2
+  r  14.0 (y  -9.90, z  -9.90) x_last    14.00  FrontSpacer-2
+  r  15.0 (y -10.61, z -10.61) x_last    14.00  MirrorSliderBody_OutPlateV2-2
+  r  16.0 (y -11.31, z -11.31) x_last    14.00  MirrorSliderBody_OutPlateV2-2
+phi -150 deg:
+  r   2.6 (y  -1.30, z  -2.25) x_last   -12.56  BoltGuide-1
+  r   3.0 (y  -1.50, z  -2.60) x_last     9.24  FrontLock-1
+  r   4.0 (y  -2.00, z  -3.46) x_last    11.81  FrontLock-1
+  r   5.0 (y  -2.50, z  -4.33) x_last    12.77  FrontLock-1
+  r   6.0 (y  -3.00, z  -5.20) x_last    13.38  FrontLock-1
+  r   7.0 (y  -3.50, z  -6.06) x_last    13.75  FrontLock-1
+  r   8.0 (y  -4.00, z  -6.93) x_last    13.91  MirrorSliderBody_MidPlateV2-2
+  r   9.0 (y  -4.50, z  -7.79) x_last    14.00  MirrorSliderBody_MidPlateV2-2
+  r  10.0 (y  -5.00, z  -8.66) x_last    14.00  MirrorSliderBody_MidPlateV2-2
+  r  11.0 (y  -5.50, z  -9.53) x_last    14.00  MirrorSliderBody_MidPlateV2-2
+  r  12.0 (y  -6.00, z -10.39) x_last    14.00  MirrorSliderBody_MidPlateV2-2
+  r  13.0 (y  -6.50, z -11.26) x_last    14.00  MirrorSliderBody_MidPlateV2-2
+  r  14.0 (y  -7.00, z -12.12) x_last    14.00  FrontSpacer-2
+  r  15.0 (y  -7.50, z -12.99) x_last    14.00  MirrorSliderBody_MidPlateV2-2
+  r  16.0 (y  -8.00, z -13.86) x_last    14.00  FrontSpacer-2
+
+strings and cables (bolt-local z, x range, nearest distance to the bolt axis between x -186.6 and 40):
+  Load:LoadCableP_ext-1                    z   -6.99..  -3.17  x   -199.4..  -50.2  min dist 31.00
+  Load:LoadPrimaryString_ext-1             z   -1.87..  +1.26  x   -184.8..  -31.4  min dist 2.81
+  Load:LoadCableM_ext-1                    z   -6.99..  -3.17  x   -199.4..  -50.2  min dist 31.09
+  Preload:PreloadPrimaryString_ext-1       z   -1.81..  +1.04  x   -104.1..  -41.5  min dist 50.00
+  Preload:PreloadCableP_ext-1              z   -6.99..  -3.14  x   -199.4..  -41.8  min dist 30.95
+  Preload:PreloadCableM_ext-1              z   -6.99..  -3.14  x   -199.4..  -41.8  min dist 31.05
