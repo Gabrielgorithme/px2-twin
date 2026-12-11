@@ -1639,6 +1639,36 @@ async function fillBuildSelect(shot) {
   });
 }
 
+// TWIN-GAB4 item 1: the cam tracks and the knob eye the wrapped strings are drawn from (animate.js setWrapGeometry),
+// fetched once per build after its answer (the build is warm by then; 202 retried). Until they arrive, or on an error,
+// the strings end at the cam tangent points as before (S.wrapError says why).
+async function loadWrapGeometry(p) {
+  const b = p?.twin_request?.build;
+  if (!S.anim || !b || S._wrapBuild === b) return;
+  S._wrapBuild = b;
+  try {
+    for (let k = 0; k < 90; k++) {
+      const r = await fetch(`/api/twin/mechanism_geometry?build=${encodeURIComponent(b)}`);
+      if (r.status === 202) {
+        await new Promise((ok) => setTimeout(ok, 2000));
+        continue;
+      }
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const mg = await r.json();
+      if (S._wrapBuild !== b) return;
+      S.anim.setWrapGeometry(mg);
+      S.wrapError = S.anim.wrapGeo ? null : "no cam tracks for this build";
+      if (S.cur && S.anim.payload && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame);
+      shadowDirty();
+      return;
+    }
+    throw new Error("still warming");
+  } catch (e) {
+    S.wrapError = `string wrap not drawn: ${e.message}`;
+    S._wrapBuild = null;
+  }
+}
+
 // A twin answer arrived (first load or a new shot setting): re-read it; the cursor keeps its u.
 function applyPayload(p) {
   S._answerGen = (S._answerGen || 0) + 1;
@@ -1650,6 +1680,7 @@ function applyPayload(p) {
   S.effort.setPayload(p, S.parts); // TWIN-10: rows and grey list of this answer onto the CAD parts
   if (S.feStress?.hasFields() && p?.twin_request) S.feStress.loadScales(p.twin_request, p.fe_scales);
   if (S.anim) S.anim.usePayload(p);
+  loadWrapGeometry(p);
   shadowDirty();
   runHooks("payload", p);
   if (timelineWired) {
@@ -1719,7 +1750,10 @@ async function loadPresetRun() {
   S.contract = got.contract;
   S.payload = got.payload;
   S.bands = buildTimeline(S.contract);
-  if (S.anim && S.contract.kind === "v1" && S.payload) S.anim.usePayload(S.payload);
+  if (S.anim && S.contract.kind === "v1" && S.payload) {
+    S.anim.usePayload(S.payload);
+    loadWrapGeometry(S.payload);
+  }
   fillBuildSelect(null);
 }
 
@@ -3307,7 +3341,11 @@ async function boot() {
       frameTime: (n = 120, moving = true) => measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} }),
       plainError: (m) => plainError(new Error(m)),
       // TWIN-UI4-C: what the trigger and the HandleSwivel do at the cursor
-      motion: () => motionState() };
+      motion: () => motionState(),
+      // TWIN-GAB4 item 1: the wrapped strings at the cursor (numbers for test_string_wrap.py); wrapsOn(false) draws the
+      // strings as before (to time a frame without the wraps)
+      wraps: () => (S.anim ? { error: S.wrapError || null, geo: !!S.anim.wrapGeo, ...S.anim.wrapReport() } : null),
+      wrapsOn: (on) => { if (S.anim) { S.anim.wrapsOn = on !== false; if (S.cur && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame); } } };
     document.body.dataset.ready = "1";
     if (params.get("selftest") === "motion") await selftestMotion();
   } catch (err) {

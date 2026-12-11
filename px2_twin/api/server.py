@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 from contextlib import asynccontextmanager
@@ -250,6 +251,34 @@ def twin_latch_geometry(build: str = DEFAULT_BUILD):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+_KNOB_EYE: dict | None = None
+
+
+def knob_eye() -> dict:
+    """TWIN-GAB4 item 1: the cable's eye round its CableKnob, from CAD-STR (docs/cad/CAD-STR/string_geometry.json,
+    LoadCableP_ext Path_EyeKnob): groove centreline radius, knob centre to the eye's throat on the span line, the loop
+    length and the eye's z step from the span. The page draws the eye about the knob of its own mesh (follows a CAD
+    export); the cam wrap comes from the cam tracks above."""
+    global _KNOB_EYE
+    if _KNOB_EYE is None:
+        src = Path(__file__).resolve().parents[2] / "docs" / "cad" / "CAD-STR" / "string_geometry.json"
+        g = json.loads(src.read_text(encoding="utf-8"))
+        part = g["parts"]["LoadCableP_ext"]
+        sk = {s["name"]: s for s in part["sketches"]}
+        eye, span = sk["Path_EyeKnob"], sk["Path_Span"]
+        arc = next(s for s in eye["segs"] if s["k"] == "A")
+        throat = span["segs"][0]["p0"]
+        d = math.dist(throat, arc["c"])
+        _KNOB_EYE = {
+            "r_mm": float(arc["r"]), "throat_mm": float(d), "loop_mm": float(g["lengths"]["LoadCableP_ext"]["knob_eye_loop"]),
+            "dz_mm": float(eye["z"]) - float(span["z"]),
+            "wrap_deg": 360.0 - 2.0 * math.degrees(math.acos(float(arc["r"]) / d)),
+            "source": "docs/cad/CAD-STR/string_geometry.json LoadCableP_ext (Path_EyeKnob, Path_Span, lengths.knob_eye_loop)",
+            "provenance": "assumed (CAD-STR cord centreline on the R7.5 x R1.5 knob groove)",
+        }
+    return _KNOB_EYE
+
+
 @app.get("/api/twin/mechanism_geometry")
 def twin_mechanism_geometry(build: str = DEFAULT_BUILD):
     """TWIN-UI: the 2D inputs of the workstation's mechanism sections (carriage, plates and sliders, lever, slots,
@@ -257,7 +286,7 @@ def twin_mechanism_geometry(build: str = DEFAULT_BUILD):
     from px2_twin.twin.service import SERVICE, NotReady
 
     try:
-        return SERVICE.mechanism_geometry(build)
+        return {**SERVICE.mechanism_geometry(build), "knob_eye": knob_eye()}
     except NotReady as exc:
         return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
                                                       "progress": exc.progress, "retry_after_s": 2})
