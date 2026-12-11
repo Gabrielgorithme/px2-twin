@@ -48,6 +48,17 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **Bolts:** 154, 250 and about 400 gr, always side by side. **These are complete-bolt masses, including the vanes** (coordinator 12-11 under section 0, BOLT-WING's recommendation; Gabriel queued the vanes, "Yes, queue it"). The rod is shortened to hold the target (BOLT-VANES), so the twin's speeds don't change. Gabriel may veto.
 - **Nut:** NutV2, 3 mm string groove; as ordered it is 6.625 mm wide (CAD-D1, width band 6.60-6.65; the build pick used 6.8). Today's CAD string (164.81 mm per half) is the build's.
 - **Limb root:** the 0.85 mm squeeze (0.35 crown + 0.50 TPU) is intended preload. Tip clamp: fit clearance on the 5.0 mm slot and both exit edges radiused.
+  - **TPU cushion pre-squeezed (Gabriel 12-11, "Yes the tpu is pre squeezed"):** it touches the limb at rest. It damps the wobble after the shot; it is not a draw-load support. LIMB-ROOT read 0.85–1.13 mm of overlap in the CAD against the 0.50 above. LIMB-CROWN models the cushion as preloaded and states which value the CAD really has.
+  - **Local squeeze under the retainer crown (coordinator 12-11 under section 0; Gabriel: "I'll let you decide on the local squeeze at limb root. Use your best engineering knowledge"):** the 0.77 % limit also applies to the limb's compression face under the crown contact (bending plus contact), at full draw.
+    - Why:
+      - pultruded UD glass is usually weaker in compression than in tension (fibre microbuckling, worst with polyester resin);
+      - this limb was never tested in compression;
+      - repeated rolling contact adds surface wear;
+      - the fix is a small retainer part.
+    - LIMB-ROOT reads 0.99 % at full draw and 1.02 % at the rear stop (simulated), so it fails.
+    - The interlaminar shear under the crown is held to ≤ 15 MPa (0.6 × the 25 MPa polyester value, `assumed`, because the resin is unknown).
+    - The rear-stop cocking peak follows Gabriel's 12-05 brief-peak acceptance: report it and WARN on it, never FAIL.
+    - LIMB-CROWN designs the gentler contact.
 - **Dry fire (Gabriel, 12-03 morning):** PX2 survives one accidental dry fire with no yield and no fracture, at the worst end of BAL-04's string-stiffness band (EA 1200 kN) where a sensible size allows it; AS-SIZE sizes the parts nobody sized (CableKnob, Tensioner, tip clamp, axle bores, cam posts).
   - **No resize during Run 3 (Gabriel 12-08):** "Let's not resize anything right now. After the twin is complete I'll see for myself what I want to resize and how." FE tasks report stresses and margins on today's geometry, including failures; they propose no resize options and change no part.
   - **Run 3 priority: animated FE first, accuracy later (Gabriel 12-08):** "My main priority is trigger system, cams, carriage and arm in cool looking FEA that looks good animated. Then I'll have weeks of Claude Ultra to make it all accurate. I'm fine with accuracy warnings as long as they don't clog the view and are elegantly placed to keep the design minimalistic."

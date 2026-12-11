@@ -2472,7 +2472,8 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "BOLT-VANES"
+    "BOLT-VANES",
+    "LIMB-CROWN"
    ],
    "tests": "tests/test_line_endings.py tests/test_cad_sync.py tests/test_twin_partmap.py tests/test_drift.py tests/test_drift_classification.py",
    "title": "CAD into the twin again: classify and re-validate the ~20 cad_sync guard refusals (CAD-E, CAD-STOW, CAD-GAB2, Tensioner, CAD-GAB3, BOLT-VANES), complete the registry, hand the accept list to the coordinator, then update the mesh set",
@@ -2482,6 +2483,23 @@
     "Phase 1 ends with needs_human and one accept command per group with its reason; reference.json not written by the task.",
     "Phase 2: guard passes, mesh set and part map updated, record committed, twin checked by numbers (left cam, cables, reliefs, block material); CAD files identical.",
     "docs/handoffs/CAD-SYNC2.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "LIMB-CROWN",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "BOLT-VANES"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_limb.py tests/test_drift.py tests/test_drift_classification.py",
+   "title": "Gentler retainer crown (coordinator 12-11 by Gabriel's delegation): limb compression face under the crown 0.99 % -> <= 0.77 % at full draw and contact shear <= 15 MPa; options in LIMB-ROOT's 2D model, the pick drawn in Top/BottomCylLimbRetainer, fields regenerated",
+   "spec": "run2/specs/LIMB-CROWN.md; docs/handoffs/LIMB-ROOT.md; docs/strings/clamp_edge.md; docs/fe/CALCULIX.md; DESIGN_LOCK sections 2 and 6",
+   "acceptance": [
+    "Options table (larger radius, rocker, pad) against every criterion: compression face <= 0.77 % at full draw (rear stop WARN), tension face <= 0.77 %, shear <= 15 MPa, >= 2 deg slope spare, root preload, cushion preloaded with its real CAD overlap.",
+    "Chosen crown drawn in the retainers per DESIGN_LOCK section 6; re-run on the drawn geometry passes; draw force, energy and speed before/after.",
+    "data/fe_fields/limb_root regenerated; docs/handoffs/LIMB-CROWN.md with ## Decisions, plain verdict first."
    ]
   },
   {
