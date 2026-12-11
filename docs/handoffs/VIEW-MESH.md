@@ -518,3 +518,7 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
 22. **No change to the check or the code (as decisions 18-19).** The failing assert in the note is the FE-on/FE-off
     median ratio, which has read 1.09-1.20 on this branch and 1.15-1.38 on clean main across sessions. With the toggle
     off, VIEW-MESH adds one skipped `if (S.feMesh?.on)` per frame and fetches nothing.
+- `tests/test_line_endings.py` + `test_fe_tex.py` after the merge (07:40-07:54, measured): **exit 0, all passed**,
+  including the browser self-test (`fallback_ok` true, `sample_step_ratio` **1.136**, limit 1.15;
+  `scratch/fetex_c15.log`). Package test `test_view_mesh.py` (07:55-08:00): **exit 0** (`scratch/viewmesh_c15.log`).
+  Targeted total this session: **24 of 24**.
