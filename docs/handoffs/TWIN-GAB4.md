@@ -283,7 +283,22 @@ block is no stiffer):
   next sync point (`readRenderTargetPixels`, 244 s) may take back part of that wait, so the gain is measured under
   `## Tests`, not assumed.
 
+- **D14. Knob eye throat read from `Path_SpanFree` (continuation 3, merge failure).** The orchestrator's merge with
+  main failed `test_string_wrap_browser`. CAD-GAB3 (on main, 12-11) moved the cable's straight span out of
+  `Path_Span` into a 3D line `Path_SpanFree` (eye plane z 20.0 -> cam plane z 21.2172). `server.knob_eye()` took the
+  throat from `Path_Span.segs[0]`, which became the cam arc: throat 133.32 mm and wrap 186.4 deg instead of 14.00 mm
+  and 244.6 deg. Now it reads `Path_SpanFree`'s first point when present and Path_Span's first straight segment
+  otherwise. The eye's z step stays `Path_EyeKnob.z - Path_Span.z` (-1.217 mm, the CAD's `span_rise_mm`). It gives the
+  same eye from the branch's file and from main's (throat 14.000 mm, wrap 244.58 deg, loop 55.596 mm). Alternative:
+  merge main into the branch. Rejected: the orchestrator merges, and the reader has to handle both file versions anyway.
+
 ## Tests
+Continuation 3: `px2_twin/web/3d/test_string_wrap.py` on a trial merge with main (`git merge --no-commit main`, then
+aborted): **passed**. Worst drawn vs model: cam 0.020 mm, knob 0.003 mm, join 0.73 mm. Knob eye throat 14.000 mm,
+wrap 244.58 deg. Frame median 2678 ms wraps off, 2702 ms on (SwiftShader, loaded PC).
+`tests/test_line_endings.py tests/test_twin_consistency.py tests/test_twin_ui.py tests/test_fe_trig.py
+tests/test_fe_limb.py` on the branch: **47 passed**.
+
 Continuation 2 (after D12 / D13): `tests/test_line_endings.py tests/test_fe_trig.py tests/test_fe_limb.py` all passed
 (25); `px2_twin/web/3d/test_view_mesh.py tests/test_twin_ui.py tests/test_twin_consistency.py` exit 0, no failures;
 `px2_twin/web/3d/test_fe_tex.py`: 1 failed (`fe_live.fallback_ok`, see below), run with `-x`.
