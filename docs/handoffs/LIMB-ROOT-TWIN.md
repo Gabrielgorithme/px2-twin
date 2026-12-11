@@ -60,7 +60,34 @@ crown converges to −0.9919 % (full) / −1.0218 % (rear stop) on LIMB-ROOT's t
 base-mesh value and its flag against 0.77 %. The colour is the same either way (u 1.08 or 1.27 on the 0.78 % scale:
 the over-limit colour).
 
-BROWSER_TABLES
+### In the page (p2_pick, `audit_out/limb_root_twin_browser.json`, headless SwiftShader, measured)
+Every limb at three samples: state picked, drawn peaks (computed by the page from the vertices it coloured), and the
+distance from the patch vertices (every 37th, root and tip) to the limb's own posed GLB surface.
+
+| Sample (phase) | FE-LIMB case → state | Root max / min, % | Tip max / min, % | Distance to the posed limb p50 / p95 / max, mm (Limb#1,#2 / #3,#4) |
+|---|---|---|---|---|
+| 0 (return; the tip 62.9 mm from its CAD pose) | latched_E35 → full | 0.687981 / −0.842679 | 0.125255 / −0.176728 | 0.022 / 0.060 / 0.849 · 0.028 / 0.088 / 0.860 |
+| 206 (latched, trigger pull) | latched_E35 → full | 0.687981 / −0.842679 | 0.125255 / −0.176728 | 0.021 / 0.056 / 0.849 · 0.028 / 0.089 / 0.860 |
+| 216 (launch) | shot_peak_154gr_E35 → shot | 0.159095 / −0.196878 | 0.027759 / −0.040331 | 0.021 / 0.056 / 0.849 · 0.028 / 0.089 / 0.860 |
+
+- The distance limits are VIEW-MESH's (p95 ≤ 0.25, max ≤ 1.0 mm, median ~0). The max sits where the GLB's faceted
+  R 2.5 rounds and end corners meet the patch's 9-point rounds; the 0.012 mm lift is in the median. A pose error would
+  move the median by millimetres. The right limbs carry the mirrored n (sign −1, checked: the tension face is the
+  cushion side on all four).
+- Peak positions (Limb#2, full): root tension max at s 17.40 (B frame −270.11, 79.39), compression min at s 16.50
+  on the crown side; tip at a −2.66 / +1.48. They are LIMB-ROOT's positions.
+- Mesh view: 15,548 line segments per limb (root 187 element columns and 16 layers, tip 76 columns, 44 beam rings),
+  visible with the toggle, hidden when it is off.
+
+### Frame time (`V.frameTime(20, true)`, the cursor stepping one sample per frame; PC shared with other agents, so only the ratio in one run means anything)
+| Run | FE stress, without → with the patches (median ms) | FE stress + mesh, without → with the limb lines (median ms) |
+|---|---|---|
+| run A | 2737.5 → 2793.3 (×1.020) | 3807.0 → 3928.9 (×1.032) |
+| run B | 4871.3 (p95 7462: a load spike on the PC) → 2789.7 | 3942.9 → 4119.2 (×1.045) |
+
+Re-posing the four limbs' patches and lines when the limb moves takes 59–94 ms (`lastPoseMs`, SwiftShader), the
+same order as the limb mesh's own deformation. Nothing is synced while FE stress and the mesh view are both off
+(the default Effort view). No budget was edited; `test_perf.py` is not in the targeted list and was not run.
 
 ## Decisions
 1. **Overlay patches posed by the limb's own rule, not a colour change on the GLB limb.** The limb GLB has a vertex
@@ -92,7 +119,16 @@ BROWSER_TABLES
    only while FE stress or the mesh view is on, and re-posed only when the limb is.
 
 ## Tests
-TESTS_LINE
+- `px2_twin/web/3d/test_limb_root_twin.py`: 3 data tests pass. Its browser test was run through the same JS
+  (`JS_RUN`) by a driver with stage logging (`scratch/lr_drive.py`; the pytest run hit its 25 min timeout on a first
+  version whose FE toggle could land before the FE catalogue). Its assertions, checked on the saved result, pass.
+- Targeted (non-browser parts): `tests/test_line_endings.py` 4 passed, `tests/test_fe_limb.py` 14 passed,
+  `tests/test_twin_ui.py` passed, `px2_twin/web/3d/test_view_mesh.py` passed, `px2_twin/web/3d/test_fe_tex.py`: one
+  failure, `test_export_all_idempotent_and_never_solves`. That test re-exports every registered FE field and asserts a
+  re-run under 2 s. This task changes no manifest, no `tools/fe/twin.py` / `export_all` and no field. A re-run alone
+  hit a 15 min timeout on the loaded PC, so the failure message was not captured. It is not attributed to this task,
+  but it is not verified either.
+- The browser tests of test_view_mesh / test_fe_tex were not run (each 5–10 min of shared browser time).
 
 ## Reproduce
 ```

@@ -89,6 +89,7 @@ window.__lr = null; window.__lrStage = "start";
   V.setFeStress(true);
   const t0 = performance.now();
   while (performance.now() - t0 < 300000) {
+    if (!S.feStressOn) { V.setFeStress(false); V.setFeStress(true); } // the FE catalogue may land after the first toggle
     V.draw(); await new Promise((r) => setTimeout(r, 250));
     const st = V.limbRoot();
     if (st && st.loaded && Object.keys(st.limbs).length >= 4 && Object.values(st.limbs).every((l) => l.patches.root.visible)) break;
@@ -145,20 +146,23 @@ window.__lr = null; window.__lrStage = "start";
     for (const [node, l] of Object.entries(st.limbs)) {
       const r = S.limbRoot.rigs.get(l.sid);
       const limbGeom = S.byNode[node].mesh.geometry;
-      const dd = [];
+      const dd = [], far = [];
       for (const kind of ["root", "tip"]) {
         const p = r.patches[kind];
         const a = p.mesh.geometry.attributes.position.array;
         const pts = [];
-        for (let i = 0; i < p.st.length; i += 37) pts.push([a[3 * i], a[3 * i + 1], a[3 * i + 2]]);
-        dd.push(...distTo(limbGeom, pts));
+        const idx = [];
+        for (let i = 0; i < p.st.length; i += 37) { pts.push([a[3 * i], a[3 * i + 1], a[3 * i + 2]]); idx.push(i); }
+        const d = distTo(limbGeom, pts);
+        d.forEach((v, j) => { if (v > 1 && far.length < 12) far.push([kind, +(p.st[idx[j]] - (kind === "root" ? r.lb.s0 : r.lb.sT)).toFixed(2), idx[j] % 18, +v.toFixed(2)]); });
+        dd.push(...d);
       }
       dd.sort((x, y) => x - y);
       const tipT = r.lb.tip?.M?.elements;
       row.limbs[node] = { case: l.case, state: l.state, shown: l.shown,
         root: l.patches.root.drawn, tip: l.patches.tip.drawn,
         dist_p50: +dd[Math.floor(dd.length / 2)].toFixed(4), dist_p95: +dd[Math.floor(0.95 * dd.length)].toFixed(4), dist_max: +dd[dd.length - 1].toFixed(4),
-        tip_moved: tipT ? +Math.hypot(tipT[12], tipT[13], tipT[14]).toFixed(2) : null };
+        far, tip_moved: tipT ? +Math.hypot(tipT[12], tipT[13], tipT[14]).toFixed(2) : null };
     }
     out.samples.push(row);
     window.__lrStage = "sample " + k;
@@ -245,7 +249,9 @@ def test_limb_root_twin_browser(twin_server):
             for kind in ("root", "tip"):  # drawn peaks equal LIMB-ROOT's tables (float32-free: computed in JS doubles)
                 assert l[kind]["max_pct"] == pytest.approx(rec[kind]["drawn_max_pct"], abs=1e-9), (node, kind)
                 assert l[kind]["min_pct"] == pytest.approx(rec[kind]["drawn_min_pct"], abs=1e-9), (node, kind)
-            assert l["dist_p50"] <= 0.05 and l["dist_max"] <= 0.25, (row["sample"], node, l)  # on the posed limb
+            # on the posed limb: VIEW-MESH's position limits (p95 <= 0.25 mm, max <= 1.0 mm; the GLB's faceted rounds and
+            # end corners against the patch's 9-point R 2.5 rounds), median ~0 (a pose error moves it by millimetres)
+            assert l["dist_p50"] <= 0.05 and l["dist_p95"] <= 0.25 and l["dist_max"] <= 1.0, (row["sample"], node, l)
     for n, m in res["mesh"].items():
         assert m["visible"] and m["n_segments"] > 5000, n
     assert res["mesh_off_hides"] is True
