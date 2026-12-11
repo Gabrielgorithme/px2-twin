@@ -659,6 +659,137 @@ async function movingChecks(V, S, fe, renderer, midPart, mirPart) {
   return out;
 }
 
+// GPU-2: a multi-load field drawn live (mode 2). Synthetic test data on the mid plate's drawn geometry: three basis
+// tensor sets (MPa, xx yy zz xy yz zx) whose reference combination (weights 1, 1, 1) is the plate's baked .u.f16 x 455,
+// served from blob: URLs through the page's own loader (_basisRec: fetch, raw half-float bits into the texture).
+// Checks: GPU u vs the CPU reference at every vertex for three weight sets (reference, changed ratio, a zero weight),
+// the reference also vs .u.f16; two probe vertices whose order swaps; no upload over 60 sample steps; FE programs.
+async function superpositionChecks(V, S, fe, renderer, midPart) {
+  const out = { label: "synthetic test data" };
+  const MID = "SliderBody_MidPlateV2#1";
+  const gl = renderer.getContext();
+  const st = fe.state[MID];
+  const sum = fe.byId[st?.id];
+  const fd = fe.data.get(st?.id);
+  const keep = { scaling: sum.scaling, inv: sum.superposition_inv_allow, entry: fe.scales.fields[sum.id], basis: fd.basis, mode: fe.scaleMode };
+  const urls = [];
+  const H = THREE.DataUtils.fromHalfFloat;
+  const ALLOW = 455;
+  try {
+    const n = fd.u.length;
+    out.n = n;
+    const pos = midPart.mesh.geometry.attributes.position;
+    const raws = [0, 1, 2].map(() => new Uint16Array(6 * n));
+    const T = THREE.DataUtils.toHalfFloat;
+    for (let v = 0; v < n; v++) {
+      const sig = fd.u[v] * ALLOW, x = pos.getX(v), y = pos.getY(v);
+      const pp = 60 * Math.sin(x / 7), c = 40 * Math.cos(y / 9);
+      raws[0][6 * v] = T(0.5 * sig + pp);
+      raws[1][6 * v] = T(0.5 * sig - pp - c);
+      raws[2][6 * v] = T(c);
+      raws[2][6 * v + 3] = T(0); // shear slots stay zero: the reference combination is uniaxial, vM = |sum xx|
+    }
+    for (const r of raws) urls.push(URL.createObjectURL(new Blob([r.buffer])));
+    sum.scaling = { mode: "superposition", valid_u_max: 1.0, basis: [0, 1, 2].map((k) => ({ channel: `syn_${k}`, ref_load_N: 100, ref_weight: 1 })) };
+    sum.superposition_inv_allow = 1 / ALLOW; // in a real field the server sends it (catalogue)
+    const b = await fe._basisRec(sum, urls, n, "probe");
+    out.basis_loaded = !!b && b.K === 3 && b.n === n && b.probe.idx.length === Math.min(256, n);
+    fd.basis = b;
+    V.setFeScaleMode("live");
+    const idx = V.sampleIndex();
+    const rows = fe.scales.fields[sum.id] = { peak: { scale: 1, weights: [1, 1, 1], u_peak_live: null, status: "scaled", reason: "linear superposition weights" }, samples: [] };
+    const nS = S.payload.samples.length;
+    const setW = (w) => { for (let i = 0; i < nS; i++) rows.samples[i] = { scale: Math.max(...w), weights: w.slice(), live_load_N: null, ref_load_N: null, u_peak_live: 0.5, status: "scaled", reason: "linear superposition weights" }; };
+    const sets = { reference: [1, 1, 1], ratio: [1.4, 0.5, 1.0], zero: [1.2, 0, 0.8] };
+    const cpu = (w) => {
+      const u = new Float32Array(n);
+      for (let v = 0; v < n; v++) {
+        const s = [0, 0, 0, 0, 0, 0];
+        for (let k = 0; k < 3; k++) for (let c = 0; c < 6; c++) s[c] += w[k] * H(raws[k][6 * v + c]);
+        u[v] = Math.sqrt(0.5 * ((s[0] - s[1]) ** 2 + (s[1] - s[2]) ** 2 + (s[2] - s[0]) ** 2) + 3 * (s[3] ** 2 + s[4] ** 2 + s[5] ** 2)) / ALLOW;
+      }
+      return u;
+    };
+    const gpuU = {};
+    out.probe = {};
+    for (const [name, w] of Object.entries(sets)) {
+      setW(w);
+      fe.paint(S.parts, S.look, S.selected, idx, S.payload);
+      const stw = fe.state[MID];
+      const vp = vertexProbe(midPart.mesh.geometry, 2, midPart.mesh.material.userData.fe, renderer);
+      const ref = cpu(w);
+      let e = 0, eBaked = 0;
+      for (let v = 0; v < n; v++) {
+        if (fd.flags[v] === 1) continue;
+        e = Math.max(e, Math.abs(vp.u[v] - ref[v]));
+        if (name === "reference") eBaked = Math.max(eBaked, Math.abs(vp.u[v] - fd.u[v]));
+      }
+      gpuU[name] = vp.u;
+      out.probe[name] = { weights: w, fe_mode: stw?.feMode, max_abs_err: +e.toExponential(3), points_drawn: vp.drawn };
+      if (name === "reference") out.probe[name].vs_u_f16 = +eBaked.toExponential(3);
+    }
+    out.probe_ok = Object.values(out.probe).every((r) => r.fe_mode === 2 && r.max_abs_err <= 2e-3) && out.probe.reference.vs_u_f16 <= 2e-3;
+    // two probe vertices (of the kept 256) whose order of u swaps between the reference and the changed ratio
+    const pi = b.probe.idx;
+    let swap = null;
+    for (let i = 0; i < pi.length && !swap; i++) for (let j = i + 1; j < pi.length; j++) {
+      const a = pi[i], c = pi[j];
+      const d0 = gpuU.reference[a] - gpuU.reference[c], d1 = gpuU.ratio[a] - gpuU.ratio[c];
+      if (Math.abs(d0) > 0.01 && Math.abs(d1) > 0.01 && Math.sign(d0) !== Math.sign(d1)) {
+        swap = { a, b: c, u_ref: [+gpuU.reference[a].toFixed(4), +gpuU.reference[c].toFixed(4)], u_ratio: [+gpuU.ratio[a].toFixed(4), +gpuU.ratio[c].toFixed(4)] };
+        break;
+      }
+    }
+    out.swap = swap;
+    out.swap_ok = !!swap;
+    // baked (1.0x) still draws mode 1 and .u.f16
+    V.setFeScaleMode("baked");
+    fe.paint(S.parts, S.look, S.selected, idx, S.payload);
+    out.baked_mode = fe.state[MID]?.feMode;
+    const vpB = vertexProbe(midPart.mesh.geometry, 1, midPart.mesh.material.userData.fe, renderer);
+    let eb = 0; for (let v = 0; v < n; v++) if (fd.flags[v] !== 1) eb = Math.max(eb, Math.abs(vpB.u[v] - fd.u[v]));
+    out.baked_err = +eb.toExponential(3);
+    V.setFeScaleMode("live");
+    // no upload per sample: 60 steps, new weights on every sample, both looks compiled first
+    const progs = (re) => renderer.info.programs.filter((pr) => re.test(pr.cacheKey || "")).length;
+    const keepLook = S.look;
+    for (const lk of ["engineering", "realistic"]) { if (V.setLook) V.setLook(lk); fe.paint(S.parts, S.look, S.selected, idx, S.payload); renderer.render(S.looks.scene, V.camera); }
+    if (V.setLook) V.setLook(keepLook);
+    // page total of mode 1 + 2 programs, and the ones mode 2 adds (FE-DMESH's flat display meshes already give mode 1
+    // four variants: 2 looks x smooth/flat); a multi-load part draws with 2 looks x 2 modes = 4 programs at most
+    out.fe_programs_mode12 = progs(/px2-fe-[12]/);
+    out.fe_programs_mode2 = progs(/px2-fe-2/);
+    out.fe_programs_mode1 = progs(/px2-fe-1/);
+    out.fe_programs_per_part = out.fe_programs_mode2 + 2;
+    for (let i = 0; i < nS; i++) rows.samples[i] = { scale: 1, weights: [0.5 + (i % 7) / 7, 1 - (i % 5) / 5, (i % 3) / 3], live_load_N: null, ref_load_N: null, u_peak_live: 0.5, status: "scaled", reason: "linear superposition weights" };
+    fe.paint(S.parts, S.look, S.selected, 0, S.payload); renderer.render(S.looks.scene, V.camera);
+    const names = ["bufferData", "bufferSubData", "texImage2D", "texSubImage2D", "texStorage2D", "compileShader"], orig = {}, cnt = {};
+    for (const k of names) { orig[k] = gl[k]; cnt[k] = 0; gl[k] = function (...a) { cnt[k]++; return orig[k].apply(this, a); }; }
+    try {
+      for (let i = 0; i < 60; i++) { const k = (i * 4) % nS; fe.paint(S.parts, S.look, S.selected, k, S.payload); renderer.render(S.looks.scene, V.camera); }
+      gl.finish();
+    } finally { for (const k of names) gl[k] = orig[k]; }
+    out.uploads_60_steps = cnt;
+    out.uploads_ok = cnt.texImage2D === 0 && cnt.texSubImage2D === 0 && cnt.texStorage2D === 0 && cnt.compileShader === 0 && fe.state[MID]?.feMode === 2;
+    out.programs_ok = out.fe_programs_mode2 <= 2 && out.fe_programs_per_part <= 4;
+    out.pass = out.basis_loaded && out.probe_ok && out.swap_ok && out.baked_mode === 1 && out.baked_err <= 2e-3 && out.uploads_ok && out.programs_ok;
+  } catch (err) {
+    out.error = String(err && err.stack ? err.stack : err).slice(0, 600);
+    out.pass = false;
+  } finally {
+    sum.scaling = keep.scaling;
+    if (keep.inv === undefined) delete sum.superposition_inv_allow; else sum.superposition_inv_allow = keep.inv;
+    fe.scales.fields[sum.id] = keep.entry;
+    if (fd.basis?.tex && fd.basis !== keep.basis) fd.basis.tex.dispose();
+    fd.basis = keep.basis;
+    fe.basisCache?.clear();
+    for (const u of urls) URL.revokeObjectURL(u);
+    V.setFeScaleMode(keep.mode);
+    fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
+  }
+  return out;
+}
+
 // ------------------------------------------------------------------ GPU-3: held faces, band-edge smoothing, legend-true
 const s2l = (b) => { const c = b / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
 const l2s = (c) => Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055));
@@ -842,7 +973,7 @@ export async function runFeCheck() {
   const res = { build: S.run?.build?.build || "p2_pick", viewport: [innerWidth, innerHeight] };
   // seconds since navigation at each step (diagnostic only: where the self-test spends its time)
   res.phase_s = { ready: +(performance.now() / 1000).toFixed(1) };
-  const mark = (k) => { res.phase_s[k] = +(performance.now() / 1000).toFixed(1); };
+  const mark = (k) => { res.phase_s[k] = +(performance.now() / 1000).toFixed(1); window.__feCheckPhase = res.phase_s; };
   try {
   if (new URLSearchParams(location.search).get("femoveonly") === "1") {
     // development aid: section 9 alone (the test runs the whole check)
@@ -1261,7 +1392,7 @@ export async function runFeCheck() {
     /nonlinear/i.test(res.guards.nonlinear_reason || "") &&
     res.guards.superposition_scale === 1 &&
     res.guards.superposition_peak_diff < 1e-4 &&
-    res.guards.superposition_reason === "multi-load field: shown at its baked load (live view not built yet)" &&
+    res.guards.superposition_reason === "multi-load field: basis tensors not loaded, shown at its baked load" &&
     res.guards.stale_state === "stale" &&
     res.guards.stale_keeps_effort;
 
@@ -1757,7 +1888,12 @@ export async function runFeCheck() {
   res.moving_ok = res.moving.pass === true;
 
   mark("before_10");
-  // 10. GPU-3: held faces faded (exporter bc_regions), band-edge smoothing, legend-true colours (numbers in docs/handoffs/GPU-3.md)
+  // 10. GPU-2: multi-load field drawn live from weighted basis tensors (mode 2), numbers in docs/handoffs/GPU-2.md
+  res.superposition = await superpositionChecks(V, S, fe, renderer, midPart);
+  res.superposition_ok = res.superposition.pass === true;
+
+  mark("before_11");
+  // 11. GPU-3: held faces faded (exporter bc_regions), band-edge smoothing, legend-true colours (numbers in docs/handoffs/GPU-3.md)
   res.gpu3 = await gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, res.uploads_off);
   res.gpu3_ok = res.gpu3.pass === true;
 
@@ -1780,6 +1916,7 @@ export async function runFeCheck() {
     res.fe_live_ok &&
     res.dmesh_ok &&
     res.moving_ok &&
+    res.superposition_ok &&
     res.gpu3_ok &&
     res.synthetic_paint_ms.n_parts >= 20 &&
     res.synthetic_paint_ms.total_verts >= 100000 &&

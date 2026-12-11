@@ -321,3 +321,39 @@ def test_fe_fields_cache_header_and_path_guards(client):
     ):
         r_bad = client.get(f"/api/fe_fields/{bad}")
         assert r_bad.status_code in (403, 404)
+
+
+def test_multi_load_compact_answer_same_numbers(client, service, tmp_path, monkeypatch):
+    """GPU-2: a generated multi-load field with basis tensors (synthetic test data) on the real p2_pick timeline: the
+    compact /api/fe_fields/scale answer expands to the old form's numbers, u_peak_live is the exact peak (not
+    u_ref x the largest weight) and arrives with the weights as a column."""
+    payload = json.loads(service.timeline("p2_pick", bolt_gr=250, ea_kN=300, n=241, ringdown=True, smooth=True))
+    chans = sorted({c for s in payload["samples"] for c in sample_loads(s)})
+    live = [c for c in chans if sum(1 for s in payload["samples"] if abs(float(sample_loads(s).get(c, {}).get("value", 0.0))) > 1.0) > 20]
+    assert len(live) >= 2
+    rng = __import__("numpy").random.default_rng(9)
+    d = tmp_path / "SynCam"
+    d.mkdir(parents=True)
+    basis = []
+    for k in range(2):
+        fn = f"sup_basis_{k}.stress.f16"
+        (d / fn).write_bytes(rng.normal(0.0, 30.0, (300, 6)).astype("<f2").tobytes())
+        basis.append({"channel": live[k], "ref_load_N": 100.0, "tensor_f16": fn, "signed": True})
+    meta = {"format": "px2.fe_field", "version": "1.1", "part": "SynCam#1", "n_vertices": 300, "load_case": "sup",
+            "case_group": "shot_peak", "allowable_MPa": 455.0, "scales_linearly": True, "label": "synthetic test data",
+            "governing_peak": {"twin_u": 0.3}, "tensor_order": ["xx", "yy", "zz", "xy", "yz", "zx"], "tensor_units": "MPa",
+            "scaling": {"mode": "superposition", "valid_u_max": 1.0, "basis": basis}}
+    (d / "sup.json").write_text(json.dumps(meta), encoding="utf-8", newline="\n")
+    (d / "sup.u.f16").write_bytes(b"\x00\x00" * 300)
+    (d / "sup.vm.f16").write_bytes(b"\x00\x00" * 300)
+    monkeypatch.setattr(F, "FE_FIELDS_DIR", tmp_path)
+    req = {"build": "p2_pick", "bolt_gr": 250, "ea_kN": 300, "n": 241, "ringdown": True, "smooth": True, "include_samples": True}
+    full = client.post("/api/fe_fields/scale", json=req).json()
+    comp = client.post("/api/fe_fields/scale", json={**req, "compact": True}).json()
+    assert F.expand_scales(comp)["fields"] == full["fields"]
+    e = full["fields"]["SynCam/sup"]
+    t = comp["fields"]["SynCam/sup"]["samples_t"]
+    assert "weights" in t["cols"] and "u_peak_live" in t["cols"]
+    rows = [s for s in e["samples"] if s["status"] in ("scaled", "past_yield")]
+    assert len(rows) > 20
+    assert any(abs(s["u_peak_live"] - 0.3 * max(abs(w) for w in s["weights"])) > 1e-3 for s in rows)

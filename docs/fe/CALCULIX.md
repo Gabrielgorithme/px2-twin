@@ -82,9 +82,42 @@ Additive fields on top of v1.0 (`part`, `mesh_set`, `glb_sha256`, `n_vertices`, 
   416 display vertices, 90 twin vertices.
 - `scaling`:
   - `{"mode": "linear", "channel": "<load key>", "ref_load_N": float, "ref_source": str, "ratio_check": {"other_channel": str, "ref_ratio": float, "tol": float} | null, "valid_u_max": float, "note": str}`
-  - `{"mode": "superposition", "basis": [{"channel": str, "ref_load_N": float, "fe_key": str, "tensor_f16": str}], ...}`
+  - `{"mode": "superposition", "basis": [{"channel": str, "ref_load_N": float, "fe_key": str, "tensor_f16": str, "signed": bool}], ...}` (see "Multi-load fields" below)
   - `{"mode": "none", "note": "nonlinear contact/plastic — baked at ref load"}` (enforced automatically whenever `result["linear"]` is false).
 - Staleness: if `glb_sha256` does not match the active `px2.glb`, the API marks `stale: true` and the viewer refuses to paint it onto the mesh.
+
+### Multi-load fields (`mode: "superposition"`, GPU-2)
+A part loaded by several forces whose ratio changes (a cam: string and cable). One stress tensor set per basis load;
+the live stress is `sum_k w_k * s_k`, `w_k = live load / ref_load_N`.
+- **Basis entry:** `{"channel", "ref_load_N", "fe_key", "tensor_f16", "dmesh_tensor_f16", "signed": bool, "ref_weight": float}`.
+  `"signed": true`: the weight keeps the load's sign (a load that really reverses, solved as such). Without it the
+  weight is the magnitude, and a negative live load on that basis answers `status: "ratio_drift"`,
+  `reason: "load direction reversed: field not valid for this sample"`, `u_peak_live: null`. `ref_weight` (default 1):
+  the weight of that basis in the exported reference field (`.u.f16` / `.vm.f16`); the default means each basis was
+  solved at its `ref_load_N` and the reference field is their sum.
+- **Tensor files:** `<case>_basis_<k>.stress.f16` (twin vertices) and `<case>_basis_<k>.dmesh.stress.f16` (display
+  mesh nodes), float16 little-endian, 6 per vertex. Additive metadata in `<case>.json`:
+  `"tensor_order": ["xx","yy","zz","xy","yz","zx"]`, `"tensor_units": "MPa"` (CalculiX order). Mirror parts flip the
+  shear terms with one mirrored index (y: xy, yz; z: yz, zx), on both tensor sets.
+- **Export self-check** (`superposition_selfcheck`, result in `scaling.selfcheck`): vM of the reference combination of
+  the written tensors vs the written vm at every vertex, within 0.5 % of `max(vm, 1 % of the field's largest vm)`
+  (display mesh: against `.dmesh.vm.f16`, node values; twin vertices: against vM of the main solve's tensors
+  interpolated the same way, since `.vm.f16` there is interpolated nodal vM). Fails the export on a wrong component
+  grouping or a mirror on some bases only.
+- **Live peak (backend, `fe_fields.py`):** `u_peak_live` is exact: `gram()` (K x K von Mises products per vertex, built
+  once per field and cached by file path/size/mtime, allowable and mask) and `peak_u()` (one matrix product for all
+  samples, one call per field per setting, cached). Display-mesh tensors when the field has a display mesh, else twin
+  tensors; `not_converged` vertices and `held_vertices` / `dmesh_held_vertices` (plain index lists, when the field
+  has them) are left out. `past_yield` comes from that number. `scale` stays in the answer for old readers: it is the
+  largest weight, **not a peak factor**. `no_load` sends the reference weights. A field without tensor files (v1.1)
+  answers `not_scalable`, `"multi-load field without basis tensors: shown at its baked load"`.
+- **Catalogue:** `urls.basis` (twin tensors) and `display_mesh.urls.basis` (with `?k=`), `superposition_inv_allow`
+  (the shader's 1 / allowable: the page divides by nothing), `tensor_order`.
+- **Compact answer:** unchanged format (`px2.fe_scales`, above): a multi-load field's `weights` travel as a column of
+  `samples_t.cols`, `u_peak_live` as another; `POST /api/fe_fields/scale` with `"compact": true` returns the same
+  numbers as the default form.
+- **Viewer:** live mode draws mode 2 (`FE_MODE 2`, weighted basis texture packed once from the raw f16 bits, uniforms
+  only per sample); "Baked (1.0x)" and a field whose basis is not loaded (or has none) draw mode 1 with `.u.f16`.
 
 ### Live scale transport (`fe_scales`) and field file caching (`?k=`) (FE-LIVE)
 - **Where `fe_scales` travels:** `POST /api/twin/timeline` accepts `fe: bool = False` (sent `true` by the 3D viewer's `loadTwinTimeline`). When `fe` is `true`, the server evaluates `compact_scales(compute_fe_scales(parsed, build=build))` once per `(request_key, fields_signature)` from the same parsed answer as `effort`, caches it in memory (dropping it whenever `fields_signature` changes on `.json` add/remove/rewrite or mesh-set change, cached for 1 s), and splices it into the shot answer as `"fe_scales"`. On memory/disk cache hits with `Accept-Encoding: gzip`, `TwinService.timeline_gz` serves pre-compressed gzip level-6 bytes (`self._gz`) directly without re-compressing.
