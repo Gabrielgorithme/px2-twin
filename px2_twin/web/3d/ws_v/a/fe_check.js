@@ -1470,7 +1470,9 @@ export async function runFeCheck() {
       return resp;
     };
     await V.shot.setBolt(300);
-    for (let k = 0; k < 100 && !(fallbackScaleDone && fe.scales); k++) await wait(20);
+    // TWIN-GAB4: wait up to 10 s (was 2 s) for the fallback /api/fe_fields/scale answer: harness time only, on a PC loaded
+    // by other agents the server can take > 2 s; fallback_ok (exactly one call, max diff < 1e-6) is unchanged.
+    for (let k = 0; k < 500 && !(fallbackScaleDone && fe.scales); k++) await wait(20);
     await wait(80);
     window.fetch = origFetch;
     V.setSample(checkSampleIdx);

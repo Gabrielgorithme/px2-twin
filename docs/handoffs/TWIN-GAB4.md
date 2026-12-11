@@ -292,6 +292,16 @@ block is no stiffer):
   same eye from the branch's file and from main's (throat 14.000 mm, wrap 244.58 deg, loop 55.596 mm). Alternative:
   merge main into the branch. Rejected: the orchestrator merges, and the reader has to handle both file versions anyway.
 
+- **D15. Fallback scale wait 2 s -> 10 s (continuation 4, pre-audit failure).** The orchestrator's targeted run failed
+  `test_fe_tex_browser_selftest` on `pass` with every gate in its truncated log passing; continuation 2 had traced the
+  only failing gate on a loaded PC to `fe_live.fallback_ok` (0 `/api/fe_fields/scale` replies in the 2.08 s window,
+  endpoint 2.7-9.5 s under load, on main's code as well). Rerun here unchanged: **passed** (1 call, diff 0). The wait
+  loop in `fe_check.js` now polls up to 10 s; it ends as soon as the reply lands, so a quiet PC pays nothing and a
+  loaded one pays at most 8 s against the 600 s page wait (check ~587 s at worst so far). The gate itself (exactly one
+  call, max vertex diff < 1e-6) is unchanged, as the 600 s page wait precedent (harness time only). The test now also
+  prints the false flags last, so a log cut to its tail names the failing gate. Alternative: leave it and retry.
+  Rejected: it fails whenever three agents load the PC, independent of this task.
+
 ## Tests
 Continuation 3: `px2_twin/web/3d/test_string_wrap.py` on a trial merge with main (`git merge --no-commit main`, then
 aborted): **passed**. Worst drawn vs model: cam 0.020 mm, knob 0.003 mm, join 0.73 mm. Knob eye throat 14.000 mm,
