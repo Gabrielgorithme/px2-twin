@@ -6,6 +6,20 @@ validated. No CAD change (SolidWorks was read only; the three part documents ope
 
 ## Plain verdict for Gabriel
 
+- **FLAG: the compression face under the crown is over 0.77 %. It is about 0.99 % at full draw and 1.02 % at the
+  rear stop** (simulated, converged; −0.96 to −1.01 % and −0.99 to −1.04 % over the material range). This is a real
+  strain in the limb's skin right under the crown contact, about 0.5 mm long, not a mesh artefact. It is the bending
+  (−0.68 / −0.71 %) plus the crown pressing into the surface (−0.31 %). The fibres run along the surface, so the
+  surface layer is squeezed lengthwise about twice the contact pressure (orthotropic contact, section 5d). Three meshes
+  and an independent hand estimate agree: the finest mesh gives −0.992 / −1.022 %, the hand estimate −0.989 / −1.019 %.
+  The earlier "0.72 % and under 0.77 %" was read beside the contact and is withdrawn. A plain R 40 would not clear it
+  either: −0.85 / −0.87 % (hand estimate on the base-mesh pressure).
+  **Question for you:** does the 0.77 % rule cover this local squeeze? The rule comes from your tension-face bending
+  test, and nobody has measured this kind of loading. If the rule covers it, the crown fails it by a factor of about
+  1.3 and needs a gentler contact. A rough estimate is a single radius of about 140 mm or more, with no tight blend,
+  or a conforming pad (section 5d). If it does not cover it, the face sits well below the glass fibres' usual
+  compressive failure strain (about 1.5–2 %, `assumed`), but this specimen has not been tested in compression. This
+  task does not decide it (the hard limit is yours) and changes no CAD.
 - **Your new retainer crown is not a plain R 40.** The sketch says R 40, but the Fillet2 blend (5.0 / 1.0) leaves the
   R 40 only 0.55 mm either side of the apex. Beyond that the face is a smooth blend whose curvature is tighter, a local
   radius of about 13–16 mm.
@@ -18,12 +32,7 @@ validated. No CAD change (SolidWorks was read only; the three part documents ope
 - **Tension face (the face that failed in your bench test): fine.** 0.69 % at full draw, 0.72 % at the rear stop
   (0.77 % rule, margin 1.12 at full draw). That is lower than the twin's rigid-clamp 0.75 / 0.78 %, because the peak
   sits over the crown, not at the clamp point.
-- **Compression face under the crown: 0.72 % at full draw, 0.75 % at the rear stop, converged, under 0.77 %
-  (margin 1.08 / 1.03).** These are read 0.3 mm outside the contact, the same on two meshes within 0.2 %. Right at
-  the edge of the 0.5 mm contact the surface value is higher and keeps rising as the mesh is refined (−0.84 → −0.91 %
-  at full draw). That is the usual contact-edge singularity, not a real strain. It is masked in the twin fields and
-  is not judged against 0.77 %. For comparison, the twin's beam shows −0.73 % at that section.
-- **Closest material limit: surface shear under the crown contact, 21–24 MPa** (up to 27 MPa as an upper bound once
+- **Closest material-strength limit (apart from the flag above): surface shear under the crown contact, 21–24 MPa** (up to 27 MPa as an upper bound once
   spread on the 25 mm flat). The interlaminar strength is unknown: 25 MPa if the resin is polyester, 35 vinylester,
   55 epoxy (`assumed`). With polyester it is at the limit; with the others there is margin 1.3–2.3. That points to
   surface wear or skin damage on the crown side over many shots, not a fracture. A one-afternoon short-beam test on
@@ -140,8 +149,9 @@ Tip in the LimbClamp (nominal, mu 0.2)
 | rear_stop mesh x2 | 0.1328 (-3.00) | -0.2167 (1.48) | 0.1230 | 53.7 (1.48) | 2.8 (5.86) | 3.7 | 14.9 (1.46, -2.50) | -43.5 / 0.4 | -2.3 % |
 
 Notes on the tables. Strains and pressures are `simulated` on `assumed` material. "Compression face min" is the
-surface node at the contact edge: not converged, see the verdict and decision 7. The converged value 0.3 mm outside
-the contact is −0.716 % (full) and −0.747 % (rear stop) on both meshes. Contact-local p, τ and σn are per 27.95 mm
+compression-face minimum on the base mesh, at the middle of the crown contact. It is a real local contact strain that
+the base mesh under-reads by 0.15 points. The converged values are in section 5d: −0.992 % full, −1.022 % rear stop.
+Beside the contact (0.3 mm outside) the face reads −0.716 / −0.747 %. That is the bending alone, not the peak. Contact-local p, τ and σn are per 27.95 mm
 width; p is also given on the 25 mm flat (upper bound). The peak |τ| sits on the contact surface (friction traction
 plus local contact shear); at mid-thickness the shear is about 5 MPa (holder side 10 MPa). Tip "exit edge p" is on
 rigid-backed walls. The tip strain peak away from the clamp is the free limb's beam strain (FE-LIMB's field).
@@ -213,7 +223,8 @@ strain, +47 % crown pressure, contact still on the crown.
 **(a) Against the twin's beam (FE-LIMB method, rigid clamp, same p2_sized loads), away from the contact.** The
 tension face at s 30 differs by −2.1 % (full, rear stop: −2.2 %) and −0.5 % at brace and shot. At the crown section
 (s 17.4) the FE tension face reads 0.688 / 0.715 % against the beam's 0.704 / 0.733 % (−2.3 / −2.5 %). The
-converged compression face at s 16.5 reads −0.716 % against −0.719 % (full). All are within 5 %. Against FE-LIMB's
+compression face 0.3 mm outside the contact (s 17.0) reads −0.716 / −0.723 % (d2 / d1) against the beam's −0.718 % there (full). All
+are within 5 %. Under the contact the beam has no counterpart: the contact adds −0.31 points (5d). Against FE-LIMB's
 committed field (p2_pick, 300 kN string): the latched clamp strain 0.764 % becomes 0.752 % on p2_sized (−1.6 %, the
 softer string), and the root peak moves from the clamp point (s 0) to the crown section (s 17). There the moment is
 6 % lower, which is why the root reads 0.69 % and not 0.75 %.
@@ -242,12 +253,47 @@ within 0.2 mm and 0.1°. The pressures differ by the assumed E2, as expected.
 **(c) Mesh convergence (two densities, base 0.10 mm × 16 through the thickness against 0.05 mm × 32).**
 CAD crown, full / rear stop: pressure 72.0 → 71.9 / 71.4 → 73.2 MPa (−0.1 / +2.6 %); tension face 0.6880 → 0.6882 /
 0.7150 → 0.7153 %; |τ| 21.4 → 20.0 / 20.7 → 20.5 MPa; σn −65.0 → −65.0 / −64.8 → −66.1 MPa; contact span unchanged
-within one element. Converged, except the compression-face node at the contact edge (decision 7). Tip, rear stop:
-exit-edge pressure 55.8 → 53.7 MPa (−3.8 %), end face 3.7 → 3.7 MPa; the edge-node compression strain −0.185 →
-−0.217 % is the same kind of edge singularity, far below any limit. The plain-R 40 fine-mesh run was still solving
+within one element. The compression face under the contact needed a third mesh (5d): −0.843 → −0.907 → −0.992 %
+(full). Tip, rear stop: exit-edge pressure 55.8 → 53.7 MPa (−3.8 %), end face 3.7 → 3.7 MPa. The compression strain
+under the R 1.5 exit edge, −0.185 → −0.217 %, is the same kind of local contact strain (not refined further). It is
+far below any limit: even doubled it stays under 0.45 %. The plain-R 40 fine-mesh run was still solving
 when the session ended and was stopped. Its base-mesh rows rest on the CAD-crown convergence (same mesh rule).
 **Sensitivity:** μ moves the pressure by under 1 % and |τ| by ±13 % (17–24 MPa). The material range moves the pressure
 by −12 / +11 % and |τ| by −16 / +11 %. E 40 adds 7.5 % to the pressure (√E). Each was run at both ends.
+
+**(d) Compression face under the crown contact: a real local strain, converged with a third mesh and a hand
+estimate.** `contact_strain.py` → `results.json["contact_strain"]`. Third mesh `d2r2` (`mesh3.py`): the d2 mesh plus
+the contact zone at 0.025 mm along s, with the limb graded toward the crown face (first layer 0.039 mm). That gives
+20 elements across the 0.45 mm contact, against 5 (d1) and 10 (d2). The bending part is a quadratic fit of the face
+strain 1.5–4 mm either side of the contact. The contact part is the rest. Hand estimate: on an orthotropic
+half-plane (Lekhnitskii; fibre along the surface, contact half-width 0.23 mm ≪ 5 mm thickness) a surface pressure p
+gives a surface fibre stress σs = −√(E1/E2)·p = −1.97 p (isotropic Hertz: −p). So the extra fibre strain is
+Δε = −(√(E1/E2) − ν12)·p/E1 = −0.0048 % per MPa (nominal material).
+
+| State, mesh | h in the contact, mm | FE min, % (s) | p there / max, MPa (27.95 width) | bending part, % | contact part, % | hand estimate total, % |
+|---|---|---|---|---|---|---|
+| full, d1 | 0.100 | −0.8427 (16.50) | 58.7 / 64.4 | −0.680 | −0.163 | −0.987 |
+| full, d2 | 0.050 | −0.9071 (16.50) | 59.6 / 64.3 | −0.679 | −0.228 | −0.986 |
+| full, d2r2 | 0.025 | **−0.9919** (16.53) | 56.8 / 64.6 | −0.681 | −0.311 | **−0.989** |
+| rear stop, d1 | 0.100 | −0.8766 (16.60) | 44.1 / 63.8 | −0.708 | −0.169 | −1.012 |
+| rear stop, d2 | 0.050 | −0.9397 (16.55) | 57.2 / 65.5 | −0.707 | −0.233 | −1.019 |
+| rear stop, d2r2 | 0.025 | **−1.0218** (16.56) | 58.7 / 65.4 | −0.707 | −0.315 | **−1.019** |
+| plain R 40 full, d1 | 0.100 | −0.7989 (17.59) | 29.1 / 35.5 | −0.677 | −0.122 | −0.845 |
+| plain R 40 rear stop, d1 | 0.100 | −0.8286 (17.69) | 29.4 / 36.0 | −0.703 | −0.125 | −0.874 |
+
+The finest FE mesh and the hand estimate agree within 0.3 % (full) and 0.3 % (rear stop). The pressure, tension face
+and contact span did not move on the third mesh (72.2 / 73.1 MPa on the flat, 0.688 / 0.715 %). The coarse meshes
+under-read the contact part because 5–10 elements cannot resolve a 0.45 mm pressure bump on the surface. The minimum
+is in the middle of the contact (the pressure peak), not at its edge, and the profile is smooth: no singularity.
+Converged value: **−0.99 % full draw, −1.02 % rear stop** (`simulated`, nominal material, μ 0.2). Over the ranges,
+using the hand estimate on each run's pressure: soft material −0.33 / stiff −0.28 points of contact part, so
+−0.96…−1.01 % full and −0.99…−1.04 % rear stop. μ 0.1–0.3 moves the FE value ±0.02 points. E 40: −0.31 points, the
+same. Brace and shot: about −0.27 % and −0.24 % (bending −0.18 / −0.16 plus −0.09 / −0.08, hand estimate), far from any limit.
+Against 0.77 % the margin is 0.78 (full) and 0.75 (rear stop): **it fails if the rule applies**. That is Gabriel's
+question (verdict). What would bring it under 0.77 % at full draw: the contact part must drop below 0.09 points, so
+p ≲ 19 MPa on the FE width. For a line contact p ∝ 1/√R, which from the plain R 40 (36 MPa) means R ≳ 140 mm across
+the whole contact, with no tight blend (a rough estimate, `assumed` scaling; not modelled). A conforming seat would
+also do it. Both are CAD changes, outside this task.
 
 ## 6. Twin-ready fields
 
@@ -255,7 +301,9 @@ by −12 / +11 % and |τ| by −16 / +11 %. E 40 adds 7.5 % to the pressure (√
 rear_stop, shot, full_E40, rear_stop_E40), nominal material, μ 0.2: fibre strain (%), through-thickness stress and
 interlaminar shear (MPa) on a regular (s, n) grid (0.25 mm × 11 levels), plus the face strains and contact pressures
 along both faces and the summary numbers. FE-LIMB's beam field stays the field for the free limb; these files fill
-its masked root and tip zones. They are not registered in a manifest: the GLB mapping is LIMB-ROOT-TWIN's (the
+its masked root and tip zones. Nothing is masked in them. The root files carry a `contact_strain` block: the base
+grid under-reads the compression face under the crown by 0.15 points, so the block gives the converged value, the
+meshes and the hand estimate, flagged against 0.77 %. They are not registered in a manifest: the GLB mapping is LIMB-ROOT-TWIN's (the
 manifest.d entry would need a twin mesh mapping this task does not build). Regenerate without re-solving:
 `PYTHONPATH=. python docs/fe/limb_root/export_fields.py` (reads the cached decks in `scratch/limb_root`).
 
@@ -282,10 +330,13 @@ manifest.d entry would need a twin mesh mapping this task does not build). Regen
    effect is bounded by STR-08 P3, and the conflict is flagged first (section 4).
 6. **Tip modelled line-to-line in the slot** (0.05 mm clearance per side ignored: at most 0.34° of extra rotation).
    Walls rigid-backed (held on their outer faces), which gives an upper bound on the edge pressure.
-7. **The compression-face strain is judged 0.3 mm outside the contact, where it is mesh-converged (−0.716 / −0.747 %
-   at full draw / rear stop, d1 vs d2 within 0.2 %).** The surface node at the contact edge rises with refinement
-   (−0.84 → −0.91 %, a stick/slip edge singularity), so it is masked rather than read. Alternative: judge the peak
-   node, which would report a mesh artefact as a limit breach.
+7. **The compression-face strain under the crown is reported as a real local contact strain, converged with a third
+   mesh (−0.992 / −1.022 %) and matched by an orthotropic half-plane hand estimate (−0.989 / −1.019 %). It is flagged
+   against 0.77 % in the verdict, and Gabriel decides whether the rule applies.** (Rework of audit round 1. The first
+   version called the edge value a singularity and masked it. That was wrong: the profile is smooth, with its
+   minimum mid-contact.) Alternatives: argue that 0.77 % does not govern contact compression. Rejected here, because
+   that would relax a hard limit (DESIGN_LOCK §0, Gabriel's call). Judging the face beside the contact (−0.72 %) is
+   also rejected: it is the bending alone and misses the peak.
 8. **Fields saved as px2.fe_field2d files, not registered in a manifest.** Mapping onto the twin's GLB is
    LIMB-ROOT-TWIN's job. A manifest entry without a mapping would break export-all.
 9. **SolidWorks read-only once CAD-GAB3 was done** (spec §1 allows it). The first read script waited about 4 min on
@@ -296,6 +347,8 @@ manifest.d entry would need a twin mesh mapping this task does not build). Regen
 ```
 PYTHONPATH=. python docs/fe/limb_root/loads.py            # twin states on p2_sized -> loads.json (~1 min)
 PYTHONPATH=. python docs/fe/limb_root/study.py root tip   # 32 local CalculiX solves, 4 workers (~15 min) -> results.json
+PYTHONPATH=. python docs/fe/limb_root/mesh3.py           # third root mesh, full + rear stop (2 solves, ~30 min)
+PYTHONPATH=. python docs/fe/limb_root/contact_strain.py  # compression-face decomposition + hand estimate (section 5d)
 python docs/fe/limb_root/tables.py                         # the tables above
 PYTHONPATH=. python docs/fe/limb_root/export_fields.py    # data/fe_fields/limb_root/*.json
 ```
