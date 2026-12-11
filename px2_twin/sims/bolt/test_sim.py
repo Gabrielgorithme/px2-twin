@@ -262,6 +262,11 @@ def test_ea_sweep_file_and_the_diameter_pick():
 # BOLT-WING's tables (docs/cad/BOLT-WING/options.txt, "Complete bolt held at its target mass", option A), assumed
 BOLT_WING_A = {"B154": (180.7, 5.13, 14.2, 4.04, 11.2), "B250": (191.9, 6.29, 16.4, 4.94, 12.9),
                "B400": (178.1, 5.46, 15.3, 4.44, 12.4)}
+# BOLT-NOCK (acceptance: fletch within 0.02 g of the CAD, rods re-netted to 154 / 250 / 400 gr): rod length and the
+# margins with the CAD fletch (saddle cut flat 1.0 above the axis, vanes counted outside the saddle) and the groove
+BOLT_NOCK = {"B154": (183.0, 5.43, 14.8, 4.29, 11.7), "B250": (193.3, 6.49, 16.8, 5.11, 13.2),
+             "B400": (179.0, 5.58, 15.6, 4.53, 12.7)}
+CAD_FLETCH_G = 0.690 + 0.06  # BoltFletch 556.1 mm3 PLA + CA (measured, CAD; BOLT-VANES)
 
 
 def test_vanes_match_bolt_wing():
@@ -269,14 +274,16 @@ def test_vanes_match_bolt_wing():
 
     doc = load_designs()
     for b in bolts_from(doc):
-        L, cal, pct, cal5, pct5 = BOLT_WING_A[b.id]
+        L, cal, pct, cal5, pct5 = BOLT_NOCK[b.id]
         assert b.length == pytest.approx(L, abs=0.05)
-        assert b.vane_mass_g() == pytest.approx(0.871, abs=1e-3)  # 13.4 gr, BOLT-WING option A
+        assert b.vane_mass_g() == pytest.approx(CAD_FLETCH_G, abs=0.02)  # BOLT-NOCK: the CAD fletch (was 0.871)
+        assert b.mass_g() / GRAIN_G == pytest.approx({"B154": 154.0, "B250": 250.0, "B400": 400.0}[b.id], rel=0.005)
         assert b.mass_g() == pytest.approx(b.rod_mass_g() + b.vane_mass_g(), rel=1e-12)
         sm, sm5 = static_margin(b), static_margin(b, 5.0)
-        # the saddle's mass at its own mid-length (BOLT-WING lumped it at the vane centroid): within 0.05 cal
         assert sm["margin_cal"] == pytest.approx(cal, abs=0.05) and sm["margin_pct_L"] == pytest.approx(pct, abs=0.15)
         assert sm5["margin_cal"] == pytest.approx(cal5, abs=0.05) and sm5["margin_pct_L"] == pytest.approx(pct5, abs=0.15)
+        # the lighter fletch and longer rod move the CG forward: never below BOLT-WING's option A table
+        assert sm["margin_cal"] >= BOLT_WING_A[b.id][1] and sm5["margin_cal"] >= BOLT_WING_A[b.id][3]
         assert b.foc_pct() < 0.0  # the vanes bring the CG behind the middle
     # the bare rods are unstable (BOLT-WING: -16.9 to -18.7 cal at the old lengths)
     assert all(static_margin(b)["margin_cal"] < -15.0 for b in bolts_from(doc, with_vanes=False))
@@ -301,7 +308,7 @@ def test_static_margin_warns(frozen, tmp_path):
     res, ch = SIM.run(design, cad, _up(out))
     st = {c.id: c for c in ch}
     assert st["bolt_static_margin"].status == "PASS" and st["bolt_static_margin"].value > 5.0
-    assert res.fletch is not None and all(r.static_margin_cal > 5.0 and r.vane_mass_g > 0.8 for r in res.rows)
+    assert res.fletch is not None and all(r.static_margin_cal > 5.0 and r.vane_mass_g > 0.7 for r in res.rows)
     # vanes 2 high: the margin falls under 2 cal -> WARN only (the criterion is assumed), never FAIL
     doc = json.loads(DESIGN_FILE.read_text(encoding="utf-8"))
     doc["vanes"]["height_mm"] = 2.0
@@ -312,3 +319,29 @@ def test_static_margin_warns(frozen, tmp_path):
     _, ch = s.run(design, cad, _up(out))
     c = {c.id: c for c in ch}["bolt_static_margin"]
     assert c.status == "WARN" and c.value < 2.0
+
+
+def test_nock_groove_and_cad_saddle():
+    """BOLT-NOCK: the groove and the flat-cut saddle against the SolidWorks reads (measured, CAD 2026-12-11)."""
+    doc = load_designs()
+    bs = {b.id: b for b in bolts_from(doc)}
+    b = bs["B250"]
+    vg, xg = b.groove_cut()
+    assert vg == pytest.approx(3460.936 - 3460.442, abs=0.01)  # Cut-NockGroove removed 0.494 mm3 in SolidWorks
+    assert 0.0 < xg < 0.35
+    # rod masses as SolidWorks reads them (same densities except Ti 4.43 vs 4.4288)
+    for k, g in (("B154", 9.2328), ("B250", 15.4473), ("B400", 25.1761)):
+        assert bs[k].rod_mass_g() == pytest.approx(g, rel=5e-4)
+    # the fletch solid as the CAD counts it: saddle above the flat + vanes outside the saddle = 556.1 mm3
+    v = b.vanes
+    assert v.saddle_volume() + len(v.phis) * v.vane_volume() == pytest.approx(556.1, abs=1.5)
+    m = v.mesh_local()
+    V = np.array(m["positions"]).reshape(-1, 3)
+    assert V[:, 2].min() == pytest.approx(1.0, abs=1e-3)  # the drawn saddle ends on the CAD's flat 1.0 above the axis
+    # the drawn tang end: groove 0.35 deep at z -0.45, the round end's apex at xi 0 elsewhere
+    t = b.tang_end_mesh_local()
+    T = np.array(t["positions"]).reshape(-1, 3)
+    mid = T[np.abs(T[:, 1]) < 1e-9]
+    assert mid[np.argmin(np.abs(mid[:, 2] + 0.45)), 0] == pytest.approx(0.35, abs=1e-6)
+    assert mid[np.argmin(np.abs(mid[:, 2] - 1.5)), 0] == pytest.approx(0.0, abs=1e-9)
+    assert T[:, 0].max() == pytest.approx(0.5 * b.t) and np.abs(T[:, 2]).max() == pytest.approx(0.5 * b.h)

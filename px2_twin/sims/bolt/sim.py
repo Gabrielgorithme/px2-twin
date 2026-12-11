@@ -18,6 +18,7 @@ from px2_twin.core.registry import SimModule
 from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec
 from px2_twin.sims.bolt.design import (
     DESIGN_FILE,
+    BOLT_REST_DZ,
     GRAIN_G,
     STR11_METRICS,
     STRING_R,
@@ -107,7 +108,7 @@ class BoltSim(SimModule):
     name = "bolt"
     label = "Bolt and nock (BAL-08)"
     plane = "XZ"
-    version = "1.1.0"  # BOLT-VANES: complete bolt with the vanes, static margin
+    version = "1.2.0"  # BOLT-NOCK: nock groove, CAD saddle and fletch mass, rest line +0.053, display pose
     requires = ["draw_force", "latch_contact", "shot_energy"]
     design_sections = ("limbs_strings", "solver", "latch")
     OutputModel = BoltOutput
@@ -146,6 +147,10 @@ class BoltSim(SimModule):
         od = doc["shaft"]["od_mm"]
 
         def z_axis(x: float) -> float:
+            # BAL-08's nock checks stay on BOLT-G's fitted floor line + r. BOLT-NOCK: the CAD bolt rests BOLT_REST_DZ
+            # higher (display_pose below); on that line the floor and string-on-tang margins grow by 0.053, the spring gap
+            # WARN shrinks by 0.053, and
+            # the latch offset below the axis is 0.627 instead of 0.574 (docs/handoffs/BOLT-NOCK.md D4)
             return guide["bottom_z0"] + guide["bottom_slope"] * x + 0.5 * od
 
         za = z_axis(x_r)
@@ -402,6 +407,14 @@ class BoltSim(SimModule):
             string_at_nock=at_nock, spring_hump_xz_B=(hx, hz), spring_lip_bottom_z_B=spring["lip_bottom_z"],
             spring_gap_mm=spring_gap, spring_string_clearance_mm=(ss_drawn, ss_cut), E_shot_strain_pct=strain,
             findings=findings, notes=notes,
+            tang_end=bolts[0].tang_end_mesh_local() if bolts else None,
+            display_pose={
+                "rear_face_dx_mm": STRING_R, "axis_z0_mm": guide["bottom_z0"] + 0.5 * od + BOLT_REST_DZ,
+                "axis_slope": guide["bottom_slope"], "pitch_deg": math.degrees(math.atan(guide["bottom_slope"])),
+                "source": "BOLT-NOCK: the drawn bolt's local origin (tang rear face on the axis) sits STRING_R ahead of "
+                          "the payload's bolt origin (the string centre, shot_dynamics bolt_x_B), on the bolt's rest line "
+                          "z = BOLT-G floor line + r + 0.053 (the CAD pose, BOLT-VANES D10), pitched with the line. "
+                          "At the latch: rear face B (-181.635, 0, 25.5546) as the CAD Load pose."},
             fletch=({**bolts[0].vanes.mesh_local(), "mass_g": bolts[0].vanes.mass_g(),
                      "tip_radius_mm": bolts[0].vanes.tip_radius(), "source": "bolts_v1.json vanes (BOLT-WING option A)"}
                     if bolts and bolts[0].vanes is not None else None),

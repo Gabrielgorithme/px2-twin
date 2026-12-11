@@ -160,6 +160,8 @@ class TwinService:
                 "shaft": des.get("shaft"), "tang": des.get("tang"), "point": des.get("point"),
                 # BOLT-VANES: the vanes' design data and the bolt sim's fletch mesh (bolt-local frame), drawn as is
                 "vanes": des.get("vanes"), "fletch": bolt.get("fletch"),
+                # BOLT-NOCK: the drawn bolt on its CAD rest line (shot.js updateBolt)
+                "display_pose": bolt.get("display_pose"), "tang_end": bolt.get("tang_end"),
             },
         }
 

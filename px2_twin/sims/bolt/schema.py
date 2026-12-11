@@ -133,3 +133,7 @@ class BoltOutput(BaseModel):
     notes: list[str]
     # BOLT-VANES: the fletch in the bolt's local frame (mesh the twin draws, tip corners, mass), assumed; None = bare rods
     fletch: dict | None = None
+    # BOLT-NOCK: where the twin draws the bolt from the payload's bolt pose (string centre): rear-face offset, rest line
+    display_pose: dict | None = None
+    # BOLT-NOCK: the tang's round rear end with the cross groove, bolt-local mesh (drawn as is), assumed
+    tang_end: dict | None = None

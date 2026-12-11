@@ -1,0 +1,134 @@
+{
+ "task": "BOLT-NOCK",
+ "date": "2026-12-11",
+ "label": "cad_read (SolidWorks 33.5, nominal geometry); groove and lengths assumed design (NOCK-CHK (b), twin re-net)",
+ "backup": "OneDrive/PX2/_backups/PX2_backup_2026-12-11_BOLT-NOCK_run2.zip",
+ "files_saved": [
+  "Components/Bolt_B250.SLDPRT"
+ ],
+ "files_not_saved": [
+  "Assemblies/PX2.SLDASM (only rebuilt in memory; nothing in it changed)"
+ ],
+ "step": [
+  "STEP/Bolt_B250.step (B250)",
+  "STEP/Bolt_B250_B154.step",
+  "STEP/Bolt_B250_B400.step"
+ ],
+ "Bolt_B250": {
+  "new_features": {
+   "NockGrooveSketch": "Front Plane (part YZ): circle R1.5, centre 1.15 behind and 0.45 below the origin (tang rear face apex on the axis); fully defined (diameter 3, horizontal 1.15, vertical 0.45)",
+   "Cut-NockGroove": "cut-extrude through all, both directions (along part X = frame B y), all configurations"
+  },
+  "groove_removed_mm3": 0.494,
+  "D3_RodProfileSketch_mm": {
+   "B154": 183.0,
+   "B250": 193.3,
+   "B400": 179.0
+  },
+  "D3_before_mm": {
+   "B154": 180.7,
+   "B250": 191.9,
+   "B400": 178.1
+  },
+  "per_configuration": {
+   "B154": {
+    "material": "7075-T6, Plate (SS)",
+    "volume_mm3": 3285.691,
+    "mass_g": 9.2328,
+    "com_y_mm": 92.447,
+    "box_y_mm": [
+     0.0,
+     183.0
+    ]
+   },
+   "B250": {
+    "material": "Ti-6Al-4V STA (SS), 4.4288 g/cm3",
+    "volume_mm3": 3487.93,
+    "mass_g": 15.4473,
+    "com_y_mm": 97.61,
+    "box_y_mm": [
+     0.0,
+     193.3
+    ]
+   },
+   "B400": {
+    "material": "AISI 1045 cold drawn",
+    "volume_mm3": 3207.151,
+    "mass_g": 25.1761,
+    "com_y_mm": 90.442,
+    "box_y_mm": [
+     0.0,
+     179.0
+    ]
+   }
+  },
+  "before_per_configuration_volume_mm3": {
+   "B154": 3241.025,
+   "B250": 3460.936,
+   "B400": 3189.974
+  },
+  "sketches": {
+   "RodProfileSketch": "fully defined",
+   "TangHeightSketch": "fully defined",
+   "TangPlanSketch": "fully defined",
+   "NockGrooveSketch": "fully defined"
+  },
+  "rebuild_errors": 0
+ },
+ "complete_bolt_cad_g": {
+  "note": "rod + BoltFletch 0.690 g PLA + 0.06 g CA (BOLT-VANES)",
+  "B154": [
+   9.983,
+   154.06
+  ],
+  "B250": [
+   16.197,
+   249.97
+  ],
+  "B400": [
+   25.926,
+   400.1
+  ]
+ },
+ "latch_gaps_Load_mm": {
+  "note": "PX2 Load, Bolt_B250-1 (configuration B250, fixed at B (-181.635, 0, 25.5546)), IMeasure minimum distance after the groove and D3 change; before = BOLT-VANES session 2",
+  "NutV2": {
+   "after": 0.1434,
+   "before": 0.143
+  },
+  "LoadPrimaryString_ext": {
+   "after": 0.6468,
+   "before": 0.539
+  },
+  "MidPlateV2 (both)": {
+   "after": 1.8656,
+   "before": 1.866
+  },
+  "FrontLock": {
+   "after": 1.7544,
+   "before": 2.094,
+   "why": "rod 1.4 mm longer at the tip (D3 191.9 -> 193.3)"
+  },
+  "Tensioner": {
+   "after": 20.9157,
+   "before": 20.9
+  },
+  "FrontSpacer (both)": {
+   "after": 6.6041
+  },
+  "BoltFletch": {
+   "after": 0.05,
+   "why": "saddle bore 5.1 on the Ø5 shaft"
+  },
+  "BoltHoldArm_interference_mm3": {
+   "after": 1.2781,
+   "before": 1.278,
+   "why": "BOLT-G designed hold-down (BOLT-VANES D11)"
+  },
+  "BoltGuide_interference_mm3": {
+   "after": 0.0,
+   "before": 0.0
+  }
+ },
+ "NutV2": "untouched (frozen)"
+}
