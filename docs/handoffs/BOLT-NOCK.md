@@ -98,6 +98,14 @@ at z −0.45. Edited, as the acceptance requires, in `test_vanes_match_bolt_wing
 Added: complete mass within 0.5 % of 154 / 250 / 400 gr, and a margin never below BOLT-WING's table. No check
 threshold changed.
 
+Merge rework (12-12): the first merge failed because the browser tests in shard 3 hit `TimeoutError: p2_sized did not warm`
+(`headless_dump.wait_build`, 600 s). A cold build of `p2_sized` (fresh `PX2_TWIN_CACHE_DIR`, `TwinService.warm`, then
+`run_info`), with this branch and with main run side by side on the loaded PC (CPU 100 %): branch 1098.1 s, main
+1099.3 s (measured). Neither raised an error, and the branch's `run_info` answers with `display_pose`. So the code does not
+fail: any code change resets the build cache (`cache_key` holds the code fingerprint and the sim versions), and a cold
+build on the loaded PC takes longer than the 600 s warm limit. No test or timeout changed; the warm-up at merge is for the
+harness to handle (coordinator told).
+
 ## Decisions
 
 - **D1: rod lengths 183.0 / 193.3 / 179.0, rounded to 0.1 mm** (`length_for_mass` gives 182.955 / 193.294 / 178.966).
