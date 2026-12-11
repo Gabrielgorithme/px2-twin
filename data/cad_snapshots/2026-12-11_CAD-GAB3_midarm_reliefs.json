@@ -1,0 +1,140 @@
+{
+ "task": "CAD-GAB3",
+ "session": 2,
+ "date": "2026-12-11",
+ "label": "cad_read / simulated (mesh pose check)",
+ "backup": "OneDrive/PX2/_backups/PX2_backup_2026-12-11_CAD-GAB3_run2_round2.zip",
+ "files_saved": [
+  "Components/PlateMidarmV2.SLDPRT",
+  "Components/PlateMidarmV2_M.SLDPRT"
+ ],
+ "PlateMidarmV2": {
+  "Sketch6": {
+   "before": {
+    "post_centre_part_mm": [
+     -47.201,
+     1.339
+    ],
+    "R_post": 4.0,
+    "Arc3_R": 6.588,
+    "status": "under-defined"
+   },
+   "after": {
+    "post_centre_part_mm": [
+     -46.951,
+     4.206
+    ],
+    "R_post": 4.0,
+    "D3_post_offset_from_eye_mm": 0.75,
+    "Arc3_R": 6.6475,
+    "status": "fully defined"
+   }
+  },
+  "Sketch1": {
+   "top_edge_to_pin_line_deg": {
+    "before": -1.66,
+    "after": 4.0
+   },
+   "D22_deg": 176.0,
+   "Arc13_R_held": 81.72003,
+   "tangent_pt_part_mm": {
+    "before": [
+     70.431,
+     -3.678
+    ],
+    "after": [
+     70.086,
+     -3.661
+    ]
+   },
+   "line_end_part_mm": {
+    "before": [
+     42.431,
+     -3.678
+    ],
+    "after": [
+     38.46,
+     -0.526
+    ]
+   }
+  },
+  "Fillet7": "deleted (edges gone after the tilt; was flat-mill FAIL)",
+  "M3_tap_hole_part_mm": {
+   "before": [
+    38.44,
+    2.57
+   ],
+   "after": [
+    37.07,
+    4.22
+   ]
+  },
+  "volume_mm3": {
+   "before": 8121.641,
+   "after_lobe": 8067.705,
+   "after": 7775.004
+  },
+  "mass_g": {
+   "before": 22.822,
+   "after": 21.848
+  },
+  "smallest_loaded_wall_mm": {
+   "rear_eye_ring": 2.2,
+   "crank_eye_ligament_preexisting": 1.95
+  },
+  "flat_mill_z": "FAIL Fillet10 R0.6, WARN Fillet_EyeJunction R1.0 (both pre-existing); Fillet7 FAIL removed"
+ },
+ "PlateMidarmV2_M": {
+  "volume_mm3_after": 7575.706,
+  "errors": 0
+ },
+ "M3x8-2_B_mm": {
+  "before": [
+   -112.039,
+   -6.45,
+   -3.664
+  ],
+  "after": [
+   -110.489,
+   -6.45,
+   -5.152
+  ]
+ },
+ "pose_check_simulated": {
+  "sear_boss_mm3": {
+   "before": 1.0458,
+   "after": 0.0,
+   "min_gap_mm": 2.42
+  },
+  "nut_closing_mm3_at_4p58": {
+   "before": 1.8867,
+   "after": 0.0,
+   "min_gap_mm_sweep_0_4p58": 0.314,
+   "blocking_deg": null
+  },
+  "stow_MidPlateV2_mm3": {
+   "before": [
+    25.9062,
+    17.1974
+   ],
+   "after": [
+    0.0,
+    0.0
+   ],
+   "min_gap_relief_zone_mm": 0.817
+  },
+  "unexpected": "none in any pose",
+  "open": "rear zone x -46..-43 z 0..3: plate edge 9.19 -> 8.58 (unexplained), stowed MidPlateV2 gap 0.865 -> 0.267 mm"
+ },
+ "PX2": {
+  "mate_errors_Load": 0,
+  "mate_errors_Preload": 0,
+  "whats_wrong": [],
+  "moved_on_rebuild_max_m": 3.3e-08
+ },
+ "not_done": [
+  "HandleLeft/HandleRight 140 deg crank relief",
+  "3x27 Dowel-1 re-centre",
+  "cad_sync export of session 2"
+ ]
+}

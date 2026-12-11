@@ -1,0 +1,229 @@
+{
+ "task": "CAD-GAB3",
+ "date": "2026-12-11",
+ "frame": "B (PX2 world), mm, deg",
+ "label": "cad_read (SolidWorks 33.5.0) unless noted",
+ "backup_zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-11_CAD-GAB3_run2.zip (335 entries, testzip OK)",
+ "files_changed": [
+  "Assemblies/PX2.SLDASM",
+  "Components/TriggerReleaseBlock.SLDPRT",
+  "Components/Strings/LoadCableP_ext.SLDPRT",
+  "Components/Strings/LoadCableM_ext.SLDPRT",
+  "Components/Strings/PreloadCableP_ext.SLDPRT",
+  "Components/Strings/PreloadCableM_ext.SLDPRT",
+  "STEP/TriggerReleaseBlock.step"
+ ],
+ "nut_sha256_prefix_before_after": [
+  "9614f194cbad90b3",
+  "9614f194cbad90b3"
+ ],
+ "left_cam_tilt": {
+  "cause": "A. Cam-1 (LeftCam, +y) is a flexible subassembly; in Preload its only PX2 mates were Concentric10 (LimbClamp-1 R2.55 groove on the limb's R2.5 edge), Coincident18 (clamp end face) and AnglePreloadCam (cam to limb). The clamp's roll about the limb axis and the cam's turn on its axle are two freedoms for one angle mate: under-defined, the solver rolled the clamp. MirrorA. Cam-3 is rigid, so its angle mate fixes the roll.",
+  "fix": "PX2 mate ClampRollPreload: Parallel, LimbClamp-1 inner flat (the face Coincident24 uses in Load) to 25mm Limb Preload-1's outer side face; suppressed in Load, active in Preload. Coincident was refused (over-defined): the clamp face sits 2.55 from the groove axis and the limb face 2.50, a 0.05 gap.",
+  "preload_before": {
+   "LeftCam_z_axis": [
+    -0.0298,
+    0.1651,
+    0.9858
+   ],
+   "tilt_deg": 9.66,
+   "LeftCam_origin": [
+    -70.213,
+    123.809,
+    22.18
+   ],
+   "A_Cam_1_constrained_status": "under-defined (CAD-GND onward)"
+  },
+  "preload_after": {
+   "LeftCam_z_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tilt_deg": 0.0,
+   "LeftCam_origin": [
+    -70.5048,
+    125.4277,
+    23.3499
+   ],
+   "A_Cam_1_constrained_status": 3
+  },
+  "preload_right_reference": {
+   "MirrorLeftCam_z_axis": [
+    -0.000165,
+    -0.000912,
+    -1.0
+   ],
+   "tilt_deg": 0.053,
+   "origin": [
+    -70.5063,
+    -125.5361,
+    23.3571
+   ]
+  },
+  "load_before_after": {
+   "LeftCam_z_axis": [
+    -2e-06,
+    0.0,
+    1.0
+   ],
+   "MirrorLeftCam_z_axis": [
+    2e-06,
+    0.0,
+    -1.0
+   ],
+   "LeftCam_origin": [
+    -65.0912,
+    84.9132,
+    23.4003
+   ],
+   "MirrorLeftCam_origin": [
+    -65.0912,
+    -85.0132,
+    23.4003
+   ],
+   "moved": "nothing"
+  },
+  "axle_coaxial_with_clamp_bore": {
+   "Load": [
+    true,
+    true
+   ],
+   "Preload": [
+    true,
+    true
+   ]
+  },
+  "moved_in_preload": "only A. Cam-1 and its 26 children (cam origin 1.619 mm, outer clamp screws up to 8.28 mm: the 9.66 deg roll undone); nothing in Load",
+  "string_paths_Preload_axle": [
+   -70.5048,
+   125.4277
+  ]
+ },
+ "knob_string": {
+  "cause": "string_geometry drew the cable span (knob throat -> R11 tangent) in the cam cable plane z_cable (21.2172 Load / 21.2499 Preload) while the knob eye is in the knob groove plane z_knob 20.0: the span started 1.217 / 1.250 mm above the eye at the knob throat (CAD-A3's step).",
+  "fix": "Path_SpanFree: one 3D-sketch line from the knob eye throat (z 20.0) to the R11 tangent point (z_cable), ends coincident with Path_EyeKnob and Path_Span, swept at the cable body diameter 2.243; Path_Span keeps the R11 wrap and lead.",
+  "knob_eye_centre_to_groove_centre_mm": {
+   "before": {
+    "Load": [
+     0.0002,
+     0.0002
+    ],
+    "Preload": [
+     0.0,
+     0.0
+    ]
+   },
+   "after": {
+    "Load": [
+     0.0002,
+     0.0002
+    ],
+    "Preload": [
+     0.0,
+     0.0
+    ]
+   },
+   "note": "[+y, -y]; cord centreline R7.479 vs groove R7.5, cord inner edge 6.0005 vs groove bottom 6.000"
+  },
+  "span_to_eye_step_at_knob_throat_mm": {
+   "before": {
+    "Load": 1.217,
+    "Preload": 1.25
+   },
+   "after": {
+    "Load": 0.0,
+    "Preload": 0.0
+   }
+  },
+  "span_lengths_mm": {
+   "LoadCableP": {
+    "before_plan": 151.095,
+    "after": "119.324 (3D) + 31.777"
+   },
+   "LoadCableM": {
+    "after": "119.289 (3D) + 31.770"
+   },
+   "PreloadCableP": {
+    "after": "133.795 (3D) + 15.282"
+   },
+   "PreloadCableM": {
+    "after": "133.736 (3D) + 15.277"
+   },
+   "3d_excess_each": 0.006,
+   "knob_centre_to_fixed_point_unchanged": {
+    "LoadP": 156.894,
+    "LoadM": 156.852,
+    "PreloadP": 154.87,
+    "PreloadM": 154.806
+   }
+  },
+  "interference_mm3_after": {
+   "Load": {
+    "LoadCableP vs LeftCam": [
+     0.7024,
+     0.0085
+    ],
+    "LoadCableM vs MirrorLeftCam": [
+     0.6227,
+     0.1822,
+     0.0366,
+     0.0287
+    ],
+    "cable vs CableKnob": 0,
+    "cable vs anything else": 0
+   },
+   "Preload": {
+    "PreloadCableP vs LeftCam": [
+     0.0002,
+     0.0
+    ],
+    "PreloadCableM vs MirrorLeftCam": [
+     1.423,
+     0.8329,
+     0.0614
+    ],
+    "PreloadPrimary vs MirrorLeftCam": [
+     10.2537,
+     0.3771
+    ],
+    "PreloadPrimary vs LeftCam": [
+     0.1018
+    ],
+    "cable vs CableKnob": 0,
+    "anything else": 0
+   }
+  },
+  "interference_before": "STR-MODEL-CAD.md section 4: Load CableM/MirrorLeftCam 0.649/0.182/0.037, Preload CableM 1.423/0.894, Preload primary/MirrorLeftCam 10.254/0.377 (the right cam 0.108 mm off the mirrored pose), knob 0.0002/0.0: unchanged"
+ },
+ "release_block": {
+  "material": [
+   "1.2842 (90MnCrV8)",
+   "7075-T6 (SN)"
+  ],
+  "dowel_hole_dia": [
+   1.05,
+   1.1
+  ],
+  "hole_centre_part_mm": [
+   17.6209,
+   7.3304
+  ],
+  "width": 7.0,
+  "volume_mm3": [
+   40.066,
+   39.475
+  ],
+  "mass_g": [
+   0.305,
+   0.111
+  ],
+  "least_wall_hole_to_profile_mm": [
+   0.425,
+   0.4
+  ],
+  "flat_mill_check_z": "0 FAIL 0 WARN",
+  "inventory_diff": "body 0: concave R0.525 faces 1 -> 0 (the hole is now R0.55)",
+  "rebuild_errors": 0
+ }
+}

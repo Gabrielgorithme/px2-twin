@@ -402,13 +402,16 @@ def main() -> None:
             bb_pos = inter_pos.bounding_box()
 
             pts2 = np.asarray(inter_pos.to_mesh().vert_properties)[:, [0, 2]]
-            i_min = int(np.argmin(pts2[:, 0]))
-            i_max = int(np.argmax(pts2[:, 0]))
-            ch = pts2[i_max] - pts2[i_min]
-            ch_u = ch / np.linalg.norm(ch)
-            ch_n = np.array([-ch_u[1], ch_u[0]])
-            perp = (pts2 - pts2[i_min]) @ ch_n
-            perp_depth = float(perp.max() - perp.min())
+            if len(pts2) == 0:  # no clash left (CAD-GAB3 relief): depth 0
+                perp_depth = 0.0
+            else:
+                i_min = int(np.argmin(pts2[:, 0]))
+                i_max = int(np.argmax(pts2[:, 0]))
+                ch = pts2[i_max] - pts2[i_min]
+                ch_u = ch / np.linalg.norm(ch)
+                ch_n = np.array([-ch_u[1], ch_u[0]])
+                perp = (pts2 - pts2[i_min]) @ ch_n
+                perp_depth = float(perp.max() - perp.min())
 
             lo, hi = -1.0, 0.0
             for _ in range(25):
@@ -425,7 +428,17 @@ def main() -> None:
             clearances["PlateMidarmV2_M_vs_NutV2_at_minus4p58deg_mm3"] = round(v_neg, 4)
             clearances["PlateMidarmV2_vs_NutV2_at_minus4p58deg_depth_mm"] = round(perp_depth, 4)
             clearances["PlateMidarmV2_vs_NutV2_at_minus4p58deg_bbox_B_mm"] = [round(float(x), 4) for x in bb_pos]
-            clearances["PlateMidarmV2_vs_NutV2_blocking_th_twin_deg"] = round(-lo, 4)
+            # CAD-GAB3: sweep the whole closing range 0..4.58 deg; with no clash anywhere the
+            # bisection above has nothing to find, so report None (= closing not blocked).
+            sweep_hit = []
+            for k in range(0, 47):
+                a_deg = min(0.1 * k, 4.58)
+                nut_k = manifolds["A. Slider-1/NutV2-1"].transform(rot_xz_4x3(math.radians(a_deg), nut_piv).tolist())
+                for side in ("A. Arm-1/PlateMidarmV2-2", "A. Arm-1/PlateMidarmV2_M-1"):
+                    if float((pose_mf[side] ^ nut_k).volume()) > 1e-7:
+                        sweep_hit.append(a_deg)
+            clearances["PlateMidarmV2_pair_vs_NutV2_closing_sweep_0_to_4p58deg_hits"] = sorted(set(sweep_hit))
+            clearances["PlateMidarmV2_vs_NutV2_blocking_th_twin_deg"] = round(-lo, 4) if (sweep_hit or v_pos > 1e-7) else None
             clearances["NutV2_at_minus4p58deg_vs_sear_nose_dowel_mm3"] = round(v_dowel_rs, 4)
 
         if non_manifold and moving_names:

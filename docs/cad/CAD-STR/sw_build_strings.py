@@ -8,6 +8,7 @@
 #     print(build_string_part("LoadPrimaryString_ext"))            # new part, saved under OUT_DIR
 #     print(rebuild_string_part("LoadPrimaryString_ext"))          # existing part: redraw its path sketches in place
 #
+# Since CAD-GAB3 (12-11) a cable's straight span is a 3D sketch (Path_SpanFree, see _draw_3d).
 # Each part: one offset plane per cord plane (parallel to the Front plane = PX2's XY = frame B xy), one 2D sketch per
 # path (true lines and arcs, coincident and tangent at every joint, fully defined by sketch_define), one sweep per
 # path with SolidWorks' circular profile (cord diameter CORD_D), bodies not merged (eyes overlap the span at the
@@ -142,7 +143,7 @@ def build_string_part(name, save=True, define=True):
     rep = {"part": name, "sketches": {}}
     with quiet():
         planes = {}
-        for sk in spec["sketches"]:
+        for sk in _planar(spec):
             z = round(sk["z"], 4)
             pname = "Plane_z%.4f" % z
             if pname not in planes:
@@ -151,9 +152,10 @@ def build_string_part(name, save=True, define=True):
             rep["sketches"][sk["name"]] = {"segs": len(sk["segs"]), "len_mm": sk["len"]}
         if define:
             rep["define"] = _define(d)
-        for sk in spec["sketches"]:
+        for sk in _planar(spec):
             pf = _feat(d, sk["name"])
-            _sweep(d, pf, "Cord_" + sk["name"].replace("Path_", ""))
+            _sweep(d, pf, "Cord_" + sk["name"].replace("Path_", ""), sk.get("d"))
+        _do_3d(d, spec, rep)
         d.ForceRebuild3(False)
     rep["check"] = measure(d, spec)
     if save:
@@ -213,7 +215,7 @@ def rebuild_string_part(name, path=None, save=True):
     with quiet():
         # planes: one per distinct z, in the order the sketches use them
         zs = []
-        for sk in spec["sketches"]:
+        for sk in _planar(spec):
             z = round(sk["z"], 4)
             if z not in zs:
                 zs.append(z)
@@ -228,7 +230,7 @@ def rebuild_string_part(name, path=None, save=True):
                 assert pf.ModifyDefinition(data, d, None), ("plane edit refused", pf.Name)
             pf.Name = "Plane_z%.4f" % z
             pmap[z] = pf
-        for sk in spec["sketches"]:
+        for sk in _planar(spec):
             f = _feat(d, sk["name"])
             assert f is not None, ("missing sketch", sk["name"])
             d.ClearSelection2(True)
@@ -246,6 +248,7 @@ def rebuild_string_part(name, path=None, save=True):
             d.SketchManager.InsertSketch(True)
             rep["sketches"][sk["name"]] = {"segs": len(sk["segs"]), "len_mm": sk["len"]}
         rep["define"] = _define(d)
+        _do_3d(d, spec, rep)
         d.ForceRebuild3(False)
     rep["check"] = measure(d, spec)
     if save:
@@ -280,7 +283,7 @@ def resize_string_part(name, path=None, save=True):
     rep = {"part": name, "path": path, "sketches": {}, "sweeps": {}}
     with quiet():
         zs = []
-        for sk in spec["sketches"]:
+        for sk in _planar(spec):
             z = round(sk["z"], 4)
             if z not in zs:
                 zs.append(z)
@@ -296,7 +299,7 @@ def resize_string_part(name, path=None, save=True):
             pf.Name = "Plane_z%.4f" % z
             pmap[z] = pf
         new = []
-        for sk in spec["sketches"]:
+        for sk in _planar(spec):
             f = _feat(d, sk["name"])
             if f is None:
                 _draw_sketch(d, pmap[round(sk["z"], 4)], sk["name"], sk["segs"])
@@ -318,7 +321,7 @@ def resize_string_part(name, path=None, save=True):
             d.SketchManager.InsertSketch(True)
             rep["sketches"][sk["name"]] = {"segs": len(sk["segs"]), "len_mm": sk["len"]}
         rep["define"] = _define(d)
-        for sk in spec["sketches"]:
+        for sk in _planar(spec):
             cname = "Cord_" + sk["name"].replace("Path_", "")
             cf = _feat(d, cname)
             if cf is None:
@@ -326,11 +329,95 @@ def resize_string_part(name, path=None, save=True):
                 rep["sweeps"][cname] = {"new": True, "d_mm": sk["d"]}
             else:
                 rep["sweeps"][cname] = {"d_mm": _sweep_diameter(d, cf, sk["d"])}
+        _do_3d(d, spec, rep)
         d.ForceRebuild3(False)
     rep["check"] = measure(d, spec)
     if save:
         rep["saved"] = save_verified(d)
     return rep
+
+
+# ---- 3D path sketches (CAD-GAB3, 12-11): the cable's straight span from the knob eye's throat (z_knob) to the R11
+# tangent point (z_cable). One 3D sketch, one line, its two ends coincident with the first points of the sketches
+# named in "joins" (fully defined by those two relations, no coordinates). Drawn after every 2D sketch.
+def _sketch_point_near(f, xyz_mm, tol_mm=1e-3):
+    """The sketch point of 2D sketch feature f that lies at model xyz (mm)."""
+    s = cast(f.GetSpecificFeature2(), "ISketch")
+    inv = cast(cast(s.ModelToSketchTransform, "IMathTransform").Inverse(), "IMathTransform").ArrayData
+    best = None
+    for pt in (s.GetSketchPoints2() or []):
+        pt = cast(pt, "ISketchPoint")
+        x, y, z = pt.X, pt.Y, pt.Z
+        m = [x * inv[0] + y * inv[3] + z * inv[6] + inv[9], x * inv[1] + y * inv[4] + z * inv[7] + inv[10],
+             x * inv[2] + y * inv[5] + z * inv[8] + inv[11]]
+        dd = _math.dist([v * 1e3 for v in m], xyz_mm)
+        if best is None or dd < best[0]:
+            best = (dd, pt)
+    assert best is not None and best[0] < tol_mm, ("no sketch point at", f.Name, xyz_mm, best and best[0])
+    return best[1]
+
+
+def _draw_3d(d, sk):
+    """Create (or clear and redraw) the 3D sketch sk["name"]; returns (feature, constrained status)."""
+    skm = d.SketchManager
+    f = _feat(d, sk["name"])
+    d.ClearSelection2(True)
+    if f is None:
+        skm.Insert3DSketch(True)
+    else:
+        f.Select2(False, 0)
+        d.EditSketch()
+        s = cast(skm.ActiveSketch, "ISketch")
+        d.ClearSelection2(True)
+        for e in (s.GetSketchSegments() or []):
+            cast(e, "ISketchSegment").Select4(True, None)
+        d.EditDelete()
+    skm.AddToDB = True
+    skm.DisplayWhenAdded = False
+    try:
+        g = sk["segs"][0]
+        assert len(sk["segs"]) == 1 and g["k"] == "L3", "3D sketches hold one line"
+        a, b = [v * 1e-3 for v in g["p0"]], [v * 1e-3 for v in g["p1"]]
+        ln = skm.CreateLine(a[0], a[1], a[2], b[0], b[1], b[2])
+        assert ln is not None, ("3D line refused", sk["name"])
+    finally:
+        skm.AddToDB = False
+        skm.DisplayWhenAdded = True
+    ln = cast(ln, "ISketchLine")
+    ends = (cast(ln.GetStartPoint2(), "ISketchPoint"), cast(ln.GetEndPoint2(), "ISketchPoint"))
+    for (other, _end), mine, q in zip(sk["joins"], ends, (g["p0"], g["p1"])):
+        d.ClearSelection2(True)
+        mine.Select4(False, None)
+        _sketch_point_near(_feat(d, other), q).Select4(True, None)
+        d.SketchAddConstraints("sgCOINCIDENT")
+    d.ClearSelection2(True)
+    s = cast(skm.ActiveSketch, "ISketch")
+    status = s.GetConstrainedStatus()
+    skm.Insert3DSketch(True)
+    f = _feat(d, sk["name"]) or cast(d.FeatureByPositionReverse(0), "IFeature")
+    if f.Name != sk["name"]:
+        f.Name = sk["name"]
+    return f, status
+
+
+def _planar(spec):
+    return [sk for sk in spec["sketches"] if not sk.get("sketch3d")]
+
+
+def _do_3d(d, spec, rep):
+    """Draw every 3D sketch of spec and give it its sweep (created if missing, diameter set otherwise)."""
+    for sk in spec["sketches"]:
+        if not sk.get("sketch3d"):
+            continue
+        f, st = _draw_3d(d, sk)
+        cname = "Cord_" + sk["name"].replace("Path_", "")
+        cf = _feat(d, cname)
+        if cf is None:
+            _sweep(d, f, cname, sk.get("d"))
+            sw = {"new": True, "d_mm": sk.get("d")}
+        else:
+            sw = {"d_mm": _sweep_diameter(d, cf, sk["d"])}
+        rep["sketches"][sk["name"]] = {"segs": 1, "len_mm": sk["len"], "constrained": st, "sweep": sw}
 
 
 def _features(d):

@@ -6,8 +6,11 @@ Every chain is checked here against string_paths.py's lengths before anything is
 
 Parts (one per string and per cable, per pose):
     <Pose>PrimaryString_ext   one sketch plane z_primary: main chain throat(-y) -> centre -> throat(+y), two eyes
-    <Pose>Cable{P,M}_ext      plane z_cable: span from the knob throat, R11 wrap, lead, H1 eye;
-                              plane z_knob: the knob eye (the 1.2 mm step is taken at the knob throat, as CAD-A3)
+    <Pose>Cable{P,M}_ext      plane z_cable: R11 wrap, lead, H1 eye; plane z_knob: the knob eye;
+                              3D sketch Path_SpanFree: the straight span, from the knob eye's throat at z_knob
+                              to the R11 tangent point at z_cable (CAD-GAB3, 12-11: it rises 1.22 mm over about
+                              120 mm; before, the 1.2 mm step was taken at the knob throat, so the span sat
+                              1.2 mm above the knob eye there, Gabriel's screenshot)
 
 Coordinates written to the JSON are the part's own (= PX2 world in that configuration): B for Load, B shifted by
 PRELOAD_DX in x for Preload (PX2's Preload world, CAD-A3 change log).
@@ -45,7 +48,7 @@ def A(c, r, p0, p1, ccw):
 
 
 def seg_len(s):
-    if s["k"] == "L":
+    if s["k"] in ("L", "L3"):
         return math.dist(s["p0"], s["p1"])
     return sp.arc_len(s["r"], ang(s["c"], s["p0"]), ang(s["c"], s["p1"]), s["ccw"])
 
@@ -172,16 +175,21 @@ def cable_part(pose_name, knob, side):
     w_ccw = ((S[0] - Ax[0]) * d[1] - (S[1] - Ax[1]) * d[0]) > 0
     u = unit(H, F); Ht = (H[0] + sp.THROAT_H1 * u[0], H[1] + sp.THROAT_H1 * u[1])
     span = [L(Kt, S), A(Ax, sp.R11, S, F, w_ccw), L(F, Ht)]
+    free = {"k": "L3", "p0": [Kt[0], Kt[1], pose["z_knob"]], "p1": [S[0], S[1], pose["z_cable"]]}
     lead = unit(F, Ht)
     h_ccw = (lead[0] * (H[1] - Ht[1]) - lead[1] * (H[0] - Ht[0])) > 0
     k_in = unit(S, Kt)
     k_ccw = (k_in[0] * (knob[1] - Kt[1]) - k_in[1] * (knob[0] - Kt[0])) > 0
     dd = sp.CORD_D or {}
-    return {"sketches": [{"name": "Path_Span", "z": pose["z_cable"], "segs": span, "d": dd.get("cable_body", 3.0), "zone": "cable_body"},
+    return {"sketches": [{"name": "Path_Span", "z": pose["z_cable"], "segs": span[1:], "d": dd.get("cable_body", 3.0), "zone": "cable_body"},
                          {"name": "Path_EyeH1", "z": pose["z_cable"], "segs": eye(Ht, H, sp.R_H1, h_ccw),
                           "d": dd.get("cable_eye_cam", 3.0), "zone": "cable_eye_cam"},
                          {"name": "Path_EyeKnob", "z": pose["z_knob"], "segs": eye(Kt, knob, sp.KNOB_R, k_ccw),
-                          "d": dd.get("cable_eye_knob", 3.0), "zone": "cable_eye_knob"}],
+                          "d": dd.get("cable_eye_knob", 3.0), "zone": "cable_eye_knob"},
+                         # 3D sketch: its ends are joined by coincident relations to Path_EyeKnob's first point
+                         # (the knob throat) and Path_Span's first point (the R11 tangent point)
+                         {"name": "Path_SpanFree", "sketch3d": True, "segs": [free], "d": dd.get("cable_body", 3.0),
+                          "zone": "cable_body", "joins": [["Path_EyeKnob", "p0"], ["Path_Span", "p0"]]}],
             "check": {"knobcentre_to_fixedpoint": res["knobcentre_to_fixedpoint"],
                       "knobcentre_to_cam_throat": res["knobcentre_to_cam_throat"],
                       "cam_eye_loop": res["cam_eye_loop"], "knob_eye_loop": res["knob_eye_loop"]}}
@@ -249,7 +257,7 @@ def shift(segs, dx):
         t = dict(s)
         for k in ("p0", "p1", "c"):
             if k in t:
-                t[k] = [t[k][0] + dx, t[k][1]]
+                t[k] = [t[k][0] + dx] + list(t[k][1:])
         o.append(t)
     return o
 
@@ -267,8 +275,13 @@ def build(knob_key="b"):
             sk["len"] = sum(seg_len(s) for s in sk["segs"])
             assert not check_chain(sk["segs"]), (name, sk["name"], check_chain(sk["segs"]))  # joined and tangent
             for g in sk["segs"]:  # arc ends on the radius (SolidWorks refuses an arc whose ends are not)
-                assert g["k"] == "L" or max(abs(math.dist(g["c"], g[e]) - g["r"]) for e in ("p0", "p1")) < 1e-9, (name, g)
+                assert g["k"] in ("L", "L3") or max(abs(math.dist(g["c"], g[e]) - g["r"]) for e in ("p0", "p1")) < 1e-9, (name, g)
             sk["segs"] = shift(sk["segs"], dx)
+        byname = {k["name"]: k for k in p["sketches"]}
+        for sk in p["sketches"]:  # a 3D path's ends sit on the first points of the sketches it joins
+            for (other, end), q in zip(sk.get("joins", []), (sk["segs"][0]["p0"], sk["segs"][-1]["p1"])):
+                o = byname[other]
+                assert math.dist(o["segs"][0][end][:2], q[:2]) < 1e-9 and abs(o["z"] - q[2]) < 1e-9, (name, sk["name"], other)
         p["config"] = name.split("Primary")[0].split("Cable")[0]
     return parts
 
@@ -292,9 +305,13 @@ def lengths(parts):
                          "eye_loop": sk["Path_EyePlus"]["len"], "finished_with_eyes": sum(seg_len(g) for g in main)
                          + sk["Path_EyePlus"]["len"] + sk["Path_EyeMinus"]["len"]}
         else:
-            span = sk["Path_Span"]["segs"]
-            t = seg_len(span[0]) + sp.THROAT_KNOB + seg_len(span[1])
-            out[name] = {"knob_centre_to_fixed_point": t, "knob_centre_to_H1_throat": t + seg_len(span[2]),
+            span = sk["Path_Span"]["segs"]; fr = sk["Path_SpanFree"]["segs"][0]
+            # string_paths.py's lengths are plan (xy) lengths: compare on the plan length of the free span, and
+            # give the 3D excess (the 1.2 mm rise) separately
+            plan = math.dist(fr["p0"][:2], fr["p1"][:2])
+            t = plan + sp.THROAT_KNOB + seg_len(span[0])
+            out[name] = {"knob_centre_to_fixed_point": t, "knob_centre_to_H1_throat": t + seg_len(span[1]),
+                         "span_rise_mm": fr["p1"][2] - fr["p0"][2], "span_3d_excess_mm": seg_len(fr) - plan,
                          "H1_eye_loop": sk["Path_EyeH1"]["len"], "knob_eye_loop": sk["Path_EyeKnob"]["len"]}
     return out
 
