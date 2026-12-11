@@ -74,17 +74,11 @@
     },
     "overlay_allocations_per_step": {
       "max": {
-        "geometries": 30.5,
-        "materials": 24.0,
-        "labels": 5.5
+        "geometries": 0.1,
+        "materials": 0.5,
+        "labels": 0.5
       },
-      "observed_per_step": {
-        "geometries": 27.4,
-        "materials": 21.667,
-        "labels": 4.967
-      },
-      "headroom_pct": 10,
-      "reason": "PERF-5: regression ceiling only (recorded 2026-12-09 + 10%, the count moves ~3% with the sampled steps): overlays still rebuild every setU; the real target (0, plan section 7) belongs to PERF-2, which lowers this when it lands."
+      "reason": "PERF-2 (was 30.5 / 24.0 / 5.5, PERF-5 regression ceiling over a rebuild at every setU): force arrows are pooled (2 shared unit geometries, materials cached by colour and opacity, labels pooled) and the grid/axes are built once, so a step creates nothing once each arrow colour and label slot has been seen; the ceiling leaves room for those first uses inside the 30 measured steps (2 unit geometries = 0.067 per step; at most ~10 arrow colours and a few label slots)."
     },
     "ratio_fe_on_vs_off_max": {
       "max": 1.15,
@@ -97,6 +91,10 @@
     "paired_refresh_effort_reduction_pct_min": {
       "min": 60.0,
       "reason": "PERF-1: same-run paired refreshEffort speedup vs legacy path stays at least 60%."
+    },
+    "overlay_stage_reduction_pct_min": {
+      "min": 70.0,
+      "reason": "PERF-2: setU.overlays median at least 70 % below the PERF-0 medians in this file (colours_off / effort / fe_stress), and at least 70 % below the legacy rebuild in the same run (pooled force arrows and labels, static grid/axes built once)."
     }
   },
   "active_workers": 4,
