@@ -465,3 +465,23 @@ on the FE test having warmed the 250 gr timeline first: alone on a cold server i
 - `test_fe_tex.py -k browser` on the branch (02:56-03:05, measured): **passed, exit 0**. `pass` true,
   `sample_step_ratio` **1.134** (limit 1.15) (`scratch/fetex_c12.log`). This session's targeted total: **22 of 23**
   (line endings 4, fe_tex 15, perf 3 of 4). The one failure is the perf ratio that clean main also fails.
+
+## Continuation 13 (12-11 03:37-04:20): FE self-test A/B against clean main, no code change
+
+- Main has no new commits since `9f1c75c3` (merged in continuation 12).
+- The rework note quotes `test_fe_tex_browser_selftest` with top-level `pass` false and only true keys in the quoted
+  `moving` tail. Rerun on the branch with `-s` (03:38-03:47, PC at ~48 % CPU, measured): **failed**, and the only
+  false key is `fe_live.fallback_ok` (so `fe_live_ok` false). `fallback_scale_calls` 0 and `old_median_ms` **1820.4**.
+  The check gives the simulated old-server `/api/fe_fields/scale` call 100 x 20 ms = 2 s after `setBolt(300)`
+  (`ws_v/a/fe_check.js:1155`, not changed on this branch), and the timeline fetch that comes first alone took a median
+  of 1.82 s. `sample_step_ratio` 1.09 (limit 1.15), every `dmesh`, `moving` and VIEW-MESH key true, `console_errors` []
+  (`scratch/fetex_c13.log`).
+- The same test on a clean detached `main` `9f1c75c3` (temporary `git worktree` under `scratch/`, removed afterwards).
+  The first run hit `p2_pick did not warm` (`scratch/fetex_main_c13.log`). The second run (04:04-04:13, measured)
+  **failed the same way**: only `fe_live.fallback_ok` false, `fallback_scale_calls` 0, `old_median_ms` **1839.8**,
+  `sample_step_ratio` 1.141 (`scratch/fetex_main_c13b.log`).
+
+20. **No change to the check or the code. This red is main's.** Clean main fails the same key at the same time with
+    the same numbers (1820 against 1840 ms). The 2 s in-page wait in `fe_check.js` is shorter than a 1.8 s timeline
+    fetch plus the scale call on this PC. Lengthening it is a check change (forbidden here) and belongs to the owner of
+    `fe_check.js` (FE-LIVE). Listed under ideas.
