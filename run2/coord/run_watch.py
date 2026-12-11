@@ -14,6 +14,8 @@ It polls every 30 s. At start it prints one STATE line, then only changes:
   WINDER_KILLED          winder_runner.log says it killed a Winder solve
   MEMORY_LOW             free RAM or free commit below 0.5 GB, two readings in a row
   DASHBOARD_DOWN / _UP   http://127.0.0.1:8765 did not answer twice in a row
+  SW_CRASH / SW_OK       SolidWorks' crash window (SLDEXITAPP) is up, or SLDWORKS has not responded for two readings;
+                         the run cannot recover from that by itself (12-11): kill both, start one SLDWORKS, tell the CAD worker
   IDLE_WORKER            fewer tasks running than workers and nothing ready, two readings in a row
   FULL_BG <text>         the background full suite on main: a green cycle, red files, load-sensitive files, a problem
   MILESTONE              every task named in --milestone is done (Run 3: the part FE tasks; push to Gabriel)
@@ -59,6 +61,18 @@ def memory():
         return None
 
 
+SW_PS = ("$x=@(Get-Process SLDEXITAPP -ErrorAction SilentlyContinue).Count;"
+         "$h=@(Get-Process SLDWORKS -ErrorAction SilentlyContinue | Where-Object { -not $_.Responding }).Count;'{0} {1}' -f $x,$h")
+
+
+def sw_state():
+    try:
+        out = subprocess.run(["powershell", "-NoProfile", "-Command", SW_PS], capture_output=True, text=True).stdout.split()
+        return int(out[0]), int(out[1])
+    except Exception:
+        return None
+
+
 def dashboard_ok() -> bool:
     try:
         with urllib.request.urlopen("http://127.0.0.1:8765/", timeout=10) as r:
@@ -80,7 +94,8 @@ def main() -> None:
     say("STATE " + " ".join(f"{k}:{s}" for k, s in sorted(prev.items()) if s not in ("done", "todo")))
     red_m = mtime(f"{STATE}/MAIN_RED.md")
     run_up, runner_ok, dash_ok, away = True, True, True, None
-    mem_bad = dash_bad = idle_n = 0
+    mem_bad = dash_bad = idle_n = sw_bad = 0
+    sw_ok = True
     lp0 = f"{STATE}/winder_runner.log"
     log_size = os.path.getsize(lp0) if os.path.exists(lp0) else 0
     fe_announced = not MILESTONE or all(prev.get(t) == "done" for t in MILESTONE)
@@ -161,6 +176,18 @@ def main() -> None:
                 mem_bad = mem_bad + 1 if (ram < 0.5 or commit < 0.5) else 0
                 if mem_bad == 2:
                     say(f"MEMORY_LOW free RAM {ram:.1f} GB, free commit {commit:.1f} GB")
+
+            sw = sw_state()
+            if sw:
+                crash_win, hung = sw
+                sw_bad = sw_bad + 1 if (crash_win or hung) else 0
+                if sw_ok and sw_bad == 2:
+                    say(f"SW_CRASH SolidWorks crash window {crash_win}, not responding {hung}: kill SLDWORKS and SLDEXITAPP, "
+                        "start one SLDWORKS, message the CAD worker")
+                    sw_ok = False
+                elif sw_bad == 0 and not sw_ok:
+                    say("SW_OK")
+                    sw_ok = True
 
             d = dashboard_ok()
             dash_bad = 0 if d else dash_bad + 1
