@@ -131,13 +131,30 @@ same order as the limb mesh's own deformation. Nothing is synced while FE stress
    not committed) gave 773 / 696 = 1.112, so the patches cost ~35 ms a step in SwiftShader. Thinning the columns
    (`thinColumns`: drop a column where every state's field is linear to 0.001 % strain at every n level, spans ≤ 2 mm so
    the chord sags < 0.01 mm under the 0.012 mm lift, each state's max and min column always kept, so the drawn peaks
-   stay the tables') cut the columns from 442 to 100 per limb (root 361 → 76, tip 81 → 24) but the step only to 806 ms (1.156): the
-   cost was per draw call, not per vertex. The eight patches are now one mesh (one draw; its index holds the shown
-   patches only). The 0.001 % tolerance is 0.13 % of the 0.78 % colour scale (a band is 1/12 of it). Alternatives:
+   stay the tables') cut the columns from 442 to 100 per limb (root 361 → 76, tip 81 → 24) but the step only to 806 ms (1.156). The eight patches are now one mesh (one draw; its index holds the shown
+   patches only) and drawn before the parts (renderOrder −1); neither moved the ratio beyond the run-to-run noise
+   (1.195, 1.181). So the cost is not vertices, draw calls or overdraw as tried: **open, see Next steps.** The 0.001 % tolerance is 0.13 % of the 0.78 % colour scale (a band is 1/12 of it). Alternatives:
    hiding the patches in the self-check pages like TWIN-GAB4 did for the mesh (rejected: the patches are part of the FE
    colours that budget measures); loosening 1.15 (not authorised).
 
 ## Tests
+Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader):
+- `px2_twin/web/3d/test_limb_root_twin.py -k browser` on commit "eight patches in one mesh": **passed** (20 min,
+  9 min of it waiting for the browser lock). Drawn peaks equal the tables (1e-9) at samples 0 / 206 / 216; patch to
+  posed limb p50 0.022-0.028, p95 0.068-0.099, max 0.849-0.860 mm (limits 0.05 / 0.25 / 1.0). Re-posing the four limbs'
+  patches and lines: 13.6 ms (was 59-94 ms: no normals to compute with the FE view's flat-shaded material). Frame time
+  (`V.frameTime`, one run): FE stress 4058 → 4298 ms with the patches (×1.059); mesh on 3807 → 4308 ms with the limb
+  lines (×1.13; the mesh view has its own budget in `test_view_mesh.py`, not in the FE colour gates).
+- `test_fe_tex_browser_selftest`, the gates this continuation fixes:
+
+  | Code | FE programs (limit 4) | FE-on / FE-off sample step, ms (limit 1.15) |
+  |---|---|---|
+  | first version (own Lambert material, full grid, 8 meshes) | 5 (fail) | 812 / 699 = 1.162 (fail) |
+  | overlay switched off (local stub, reference) | 4 | 773 / 696 = 1.112 |
+  | FE material + thinned columns | 4 | 806 / 697 = 1.156 (fail) |
+  | + one mesh (a queued browser test was warming its server meanwhile) | 4 | 824 / 690 = 1.195 (fail) |
+  | + patches drawn first (renderOrder −1) | 4 | 779 / 660 = 1.181 (fail) |
+
 - `px2_twin/web/3d/test_limb_root_twin.py`: 3 data tests pass. Its browser test was run through the same JS
   (`JS_RUN`) by a driver with stage logging (`scratch/lr_drive.py`; the pytest run hit its 25 min timeout on a first
   version whose FE toggle could land before the FE catalogue). Its assertions, checked on the saved result, pass.
@@ -154,3 +171,24 @@ same order as the limb mesh's own deformation. Nothing is synced while FE stress
 PYTHONPATH=. python -m tools.fe.limb_root_twin         # data/fe_fields/limb_root/twin_limb_root.json (no solve)
 python -m pytest px2_twin/web/3d/test_limb_root_twin.py  # data checks + browser check (audit_out/limb_root_twin_browser.json)
 ```
+
+## Next steps
+Done: everything in the acceptance except one gate. `test_fe_tex_browser_selftest` still fails on
+`dmesh.sample_ratio_ok` (FE-on / FE-off sample step 1.156-1.195 with the patches; 1.112 with the overlay stubbed off;
+limit 1.15, not to be loosened). `programs_ok` is fixed (4 / 4). Every other gate passes. `test_limb_root_twin.py`
+passes (data and browser) and the non-browser targeted tests pass (30).
+
+Left: find what the patches add to a sample step in `fe_check.js` 8c (`measureSteps`: `V.setSample` then a direct
+`renderer.render` at 320 × 200, no `drawNow`, so `LimbRootView.sync` does not run inside the step). Tried and ruled
+out as the main cost: vertex count (442 → 100 columns), draw calls (8 → 1), overdraw (renderOrder −1). Still to check:
+1. Profile the step with and without the overlay (TWIN-GAB4's profiling driver pattern: the test's page URL
+   `ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&fecheck=1`, CPU profile through CDP), or read `perf` timings:
+   per step `setU.refreshEffort` → `applyAppearance` now calls `LimbRootView.applyLook` →
+   `FEStressView.overlayMaterial` (sets five uniforms, scans `this.mats`), cheap in theory but per step.
+2. Whether the overlay's FE material forces three.js to re-upload or re-validate something each render (the patch
+   mesh's material is shared in program but not in object with the parts; uniforms upload per object).
+3. Run the stub comparison twice more to see the noise: the reference 1.112 is a single run.
+   The stub is one line in `viewer.js` `drawNow`: `if (false && S.limbRoot && (S.feStressOn ...` (do not commit it).
+Command: `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -x -s`
+(10-20 min on the shared PC; grep its log for `sample_step_` and `false flags`). Do not run a second browser test at
+the same time: its server warm-up loads the CPU during the measurement.
