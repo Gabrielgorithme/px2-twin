@@ -10,6 +10,14 @@ Two different questions, always answered separately:
 - **No break:** a part may take a permanent mark but nothing cracks, folds or lets go of the string, and the bow is safe to
   uncock and inspect.
 
+## 0. Inputs (coordinator 12-13 00:40)
+- **The cam is FE-1212's trial 7**, final on stress (357.2 MPa, margin 1.41 in the 154 gr shot, simulated). FE-1212 is not merged
+  (it waits for Gabriel's CAD edit), so read from its branch: `git show run2/FE-1212:docs/fe/inputs/LeftCam_2026-12-12_trial7.step`,
+  `docs/fe/fe1212/cam1212_trial7.json`, `run_cam1212.py` and the session 8-9 notes in `docs/handoffs/FE-1212.md`. Copy
+  what you need into `docs/dryfire/`; don't merge that branch and don't edit its files.
+- **Winder** solves until 08:30 on 12-13; no long solve there after 07:30, then solves run on this PC (memory limits below). Do the
+  big cam solves first. FE-1212 may use the same runner: one solve at a time.
+
 ## 1. Today's parts, at DRY-LOADS' true peak loads
 - The cam as Gabriel last saved it (or FE-1212's approved shape), the Tensioner of 12-12, and the LimbClamp wall (until
   now a hand calculation). Riser, cable knob and cables: scale the existing converged results, re-solve only if a scaled

@@ -2713,8 +2713,7 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "DRY-LOADS",
-    "FE-1212"
+    "DRY-LOADS"
    ],
    "tests": "tests/test_line_endings.py tools/fe/test_fe.py",
    "title": "Dry fire, part 2 (Gabriel 12-12): do the final cam, the Tensioner and the limb clamp bend or break, and the smallest change that makes the bow survive",
