@@ -1,5 +1,6 @@
 """LIMB-ROOT-TWIN: LIMB-ROOT's solved 2D root and tip fields packed for the twin (no solve).
-The root files are on LIMB-CROWN's drawn rocker crown since 12-11 (their summary rows: docs/fe/limb_crown/results.json).
+The root files are on LIMB-CROWN2's retainer crown f_R300e since 12-12 (R 300 face, head 23.3 mm; LIMB-CROWN's method,
+summary rows docs/fe/limb_crown/results.json).
 
 Reads data/fe_fields/limb_root/<root|tip>_<state>.json (px2.fe_field2d v1, LIMB-ROOT), the 2D decks' limb element
 columns (docs/fe/limb_root root2d.root_case / tip2d.tip_case: the deck is built, never solved) and FE-LIMB's beam
@@ -81,7 +82,7 @@ def mesh_columns():
     import root2d as R  # noqa: E402
     import tip2d as TP  # noqa: E402
     out = {}
-    # LIMB-CROWN (12-11): the root fields are on the drawn rocker crown (the field file's summary.geo): same deck
+    # LIMB-CROWN2 (12-12): the root fields are on the retainer crown f_R300e (the field file's summary.geo): same deck
     geo = json.loads((SRC / "root_full.json").read_text(encoding="utf-8"))["summary"].get("geo", "cad")
     for kind, mk in (("root", lambda st: R.root_case(st, geo=geo)), ("tip", TP.tip_case)):
         c = mk("full")
@@ -137,7 +138,7 @@ def build():
                              drawn_max_pct=round(float(ec.max()), 6), drawn_min_pct=round(float(ec.min()), 6))
             if kind == "root":
                 cs = js.get("contact_strain") or {}
-                # LIMB-CROWN: bending + the contact's own surface term on the drawn crown, its verdict against 0.77 %
+                # LIMB-CROWN2 (f_R300e): bending + the contact's own surface term on the drawn crown, its verdict against 0.77 %
                 rec[kind]["contact_strain"] = {k: cs.get(k) for k in ("hertz_total_min_pct", "bending_part_pct",
                                                                        "contact_part_pct", "base_grid_min_pct",
                                                                        "contact_s", "limit_pct", "verdict")}
@@ -148,12 +149,12 @@ def build():
     res = json.loads((REPO / "docs" / "fe" / "limb" / "fe_limb_results.json").read_text(encoding="utf-8"))
     s_b = [round(float(v), 4) for v in res["states"]["latched"]["field"]["s"]]
     return dict(
-        format="px2.limb_root_twin", version=1, source=("LIMB-ROOT (docs/handoffs/LIMB-ROOT.md, data/fe_fields/limb_root); root on LIMB-CROWN's drawn rocker "
-                "crown (docs/handoffs/LIMB-CROWN.md, docs/fe/limb_crown/results.json)"),
+        format="px2.limb_root_twin", version=1, source=("LIMB-ROOT (docs/handoffs/LIMB-ROOT.md, data/fe_fields/limb_root); root on LIMB-CROWN2's retainer "
+                "crown f_R300e (docs/handoffs/LIMB-CROWN2.md, docs/fe/limb_crown/results.json)"),
         label="simulated (twin p2_sized loads), material assumed (nominal, mu 0.2), geometry CAD; 2D plane-stress "
               "section result, constant across the width",
-        material_range=("E2 6.5-12 GPa, G12 2.8-4.8 GPa (assumed): compression face under the crown -0.746..-0.755 % "
-                        "at full draw (LIMB-CROWN section 1)"),
+        material_range=("E2 6.5-12 GPa, G12 2.8-4.8 GPa (assumed): compression face under the crown -0.693..-0.695 % "
+                        "at full draw (LIMB-CROWN2 section 1b)"),
         frame=("s: arc length along the limb from the clamp point B (the twin rig's contract root point; LIMB-ROOT's "
                "root frame); a = s - 182 (tip, + into the LimbClamp slot); n: offset toward the tension face"),
         n=[-2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5],

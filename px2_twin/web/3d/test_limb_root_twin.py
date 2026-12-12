@@ -35,11 +35,12 @@ def test_twin_file_is_current_and_peaks_equal_tables():
     for name, h in js["source_files"].items():
         assert hashlib.sha256((SRC / name).read_bytes()).hexdigest()[:16] == h, f"{name} changed: python -m tools.fe.limb_root_twin"
     res = json.loads((REPO / "docs" / "fe" / "limb_root" / "results.json").read_text(encoding="utf-8"))
-    # LIMB-CROWN (12-11) re-solved the root on the drawn rocker crown: its table rows are the root's tables now
+    # LIMB-CROWN2 (12-12) re-solved the root on the retainer crown f_R300e (LIMB-CROWN's method and results file): its
+    # table rows are the root's tables now
     crown = json.loads((REPO / "docs" / "fe" / "limb_crown" / "results.json").read_text(encoding="utf-8"))
     for stn, rec in js["states"].items():
         r, t = rec["root"], rec["tip"]
-        assert r["source"] == "LIMB-CROWN" and r["geo"] == "b3_drawn", stn
+        assert r["source"] == "LIMB-CROWN" and r["geo"] == "f_R300e", stn
         row = {"root": crown[f"geo={r['geo']}|state={stn}"],
                "tip": next(o for o in res["tip"] if o["state"] == stn and o.get("mat", "nom") == "nom" and o.get("mu") == 0.2
                            and o.get("dens", 1) == 1 and o.get("geo", "cad") == "cad")}
@@ -51,9 +52,9 @@ def test_twin_file_is_current_and_peaks_equal_tables():
         assert max(max(c) for c in r["eps_pct"]) == r["drawn_max_pct"] and min(min(c) for c in r["eps_pct"]) == r["drawn_min_pct"]
         assert r["x"][0] == -58.0 and r["x"][-1] == js["root_s_range"][1] == 30.0
         assert t["x"][0] == js["tip_a_range"][0] >= -3.0 and t["x"][-1] == 17.0
-    # the compression face under the crown with its contact term is carried for the label (LIMB-CROWN established)
-    assert js["states"]["full"]["root"]["contact_strain"]["hertz_total_min_pct"] == pytest.approx(-0.750, abs=1e-4)
-    assert js["states"]["rear_stop"]["root"]["contact_strain"]["hertz_total_min_pct"] == pytest.approx(-0.777, abs=1e-3)
+    # the compression face under the crown with its contact term is carried for the label (LIMB-CROWN2 established)
+    assert js["states"]["full"]["root"]["contact_strain"]["hertz_total_min_pct"] == pytest.approx(-0.694, abs=1e-3)
+    assert js["states"]["rear_stop"]["root"]["contact_strain"]["hertz_total_min_pct"] == pytest.approx(-0.717, abs=1e-3)
     assert js["states"]["full"]["root"]["contact_strain"]["verdict"] == "PASS"
     # FE-LIMB cases -> LIMB-ROOT states (dry fire: none)
     man = json.loads((REPO / "data" / "fe_fields" / "manifest.d" / "FE-LIMB.json").read_text(encoding="utf-8"))
