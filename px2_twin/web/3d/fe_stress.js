@@ -141,6 +141,48 @@ export function setFeDefine(m, name, on) {
   return true;
 }
 export const FE_HELD_DIM = 0.7; // the fade of held (support) vertices when the toggle is on
+// PERF-FE3 (Gabriel 12-12, option b): FE-coloured parts skip their hidden back faces when their mesh is closed and
+// outward-wound (feClosed). Set false to draw every FE part double-sided again (the pre-PERF-FE3 picture).
+export const FE_CULL_BACK = true;
+// FE parts kept double-sided even when closed (the PERF-FE3 per-part pixel check found their cull reaching past the rim)
+export const FE_CULL_KEEP = new Set([]);
+const closedCache = new WeakMap();
+// closed = every edge (vertices merged by position) shared by exactly two triangles walking it in opposite directions,
+// and the enclosed signed volume positive (outward winding); null for an empty geometry
+export const feClosedInfo = (geom) => {
+  const pos = geom.attributes.position, idx = geom.index, nT = idx ? idx.count / 3 : pos.count / 3;
+  if (!nT) return null;
+  geom.computeBoundingBox();
+  const bb = geom.boundingBox, q = Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z) * 1e-6 || 1e-9;
+  const ids = new Map(), vid = new Int32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) {
+    const k = `${Math.round(pos.getX(i) / q)},${Math.round(pos.getY(i) / q)},${Math.round(pos.getZ(i) / q)}`;
+    let v = ids.get(k); if (v === undefined) { v = ids.size; ids.set(k, v); } vid[i] = v;
+  }
+  const nV = ids.size, dir = new Map(); let degenerate = 0, vol = 0;
+  for (let t = 0; t < nT; t++) {
+    const i0 = idx ? idx.getX(3 * t) : 3 * t, i1 = idx ? idx.getX(3 * t + 1) : 3 * t + 1, i2 = idx ? idx.getX(3 * t + 2) : 3 * t + 2;
+    const a = vid[i0], b = vid[i1], c = vid[i2];
+    if (a === b || b === c || a === c) { degenerate++; continue; }
+    const ax = pos.getX(i0), ay = pos.getY(i0), az = pos.getZ(i0), bx = pos.getX(i1), by = pos.getY(i1), bz = pos.getZ(i1);
+    const cx = pos.getX(i2), cy = pos.getY(i2), cz = pos.getZ(i2);
+    vol += (ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)) / 6;
+    for (const [u, w] of [[a, b], [b, c], [c, a]]) { const k = u * nV + w; dir.set(k, (dir.get(k) || 0) + 1); }
+  }
+  let open = 0, nonManifold = 0, flipped = 0;
+  for (const [k, n] of dir) {
+    const u = Math.floor(k / nV), w = k - u * nV, back = dir.get(w * nV + u) || 0;
+    if (n > 1) nonManifold++;
+    if (back === 0) open++;
+    else if (n !== back) flipped++;
+  }
+  return { tris: nT, verts: nV, degenerate, open, nonManifold, flipped, volume: vol, closed: open === 0 && nonManifold === 0 && flipped === 0 && vol > 0 };
+};
+export const feClosed = (geom) => {
+  let c = closedCache.get(geom);
+  if (c === undefined) { c = !!feClosedInfo(geom)?.closed; closedCache.set(geom, c); }
+  return c;
+};
 // The check flag: a *check=1 page (the exact-pixel self-checks) draws band edges hard (uFeEdgeAA 0).
 export const feCheckPage = () => typeof location !== "undefined" && [...new URLSearchParams(location.search).keys()].some((k) => /check$/.test(k));
 
@@ -999,12 +1041,13 @@ export class FEStressView {
         && sc.weights.length === fd.basis.K ? fd.basis : null;
       const mode = pins ? 3 : bs ? 2 : 1;
       const flat = fd.isDmesh ? 1 : 0;
-      const key = `${p.node}|${look}|${mode}|${flat}`;
+      const cull = FE_CULL_BACK && !FE_CULL_KEEP.has(p.node) && feClosed(geom) ? 1 : 0;
+      const key = `${p.node}|${look}|${mode}|${flat}|${cull}`;
       let m = this.mats.get(key);
       if (!m) {
         const base = look === "engineering"
-          ? new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide, flatShading: !!flat })
-          : new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide, flatShading: !!flat });
+          ? new THREE.MeshLambertMaterial({ color: 0xffffff, side: cull ? THREE.FrontSide : THREE.DoubleSide, flatShading: !!flat })
+          : new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: cull ? THREE.FrontSide : THREE.DoubleSide, flatShading: !!flat });
         base.userData = { look, feStress: true, flatShading: !!flat };
         base.toneMapped = !this.legendTrue;
         if (this.legendTrue) setFeDefine(base, "FE_TRUE", true);
