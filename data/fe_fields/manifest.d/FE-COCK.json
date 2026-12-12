@@ -258,7 +258,7 @@
   },
   {
    "part": "PlateMidarmV2#1",
-   "fe_key": "b70b7d7a90aef1d2",
+   "fe_key": "49d8925cc60e15fe",
    "body": 0,
    "load_case": "latched_rear_stop_E40_cock",
    "case_group": "latched",
@@ -277,7 +277,7 @@
    },
    "not_converged": [
     {
-     "where": "fe1212_midarm_v2_rear_stop_e40 peak (sharp CAD corner: two-density change 5.27 %)",
+     "where": "fe1212_midarm_v2_rear_stop_e40 peak (sharp CAD corner: two-density change 5.26 %)",
      "at_B": [
       -33.397,
       5.5,
@@ -286,7 +286,7 @@
      "radius_mm": 1.0,
      "values_MPa": [
       150.56,
-      151.66,
+      151.67,
       160.1
      ],
      "note": "singular sharp corner, value grows with refinement: not a finite stress"
@@ -298,7 +298,7 @@
   },
   {
    "part": "PlateMidarmV2_M#1",
-   "fe_key": "1cbb9da7f0007fc0",
+   "fe_key": "3c7524d702edc8a7",
    "body": 0,
    "load_case": "latched_rear_stop_E40_cock",
    "case_group": "latched",
@@ -317,7 +317,7 @@
    },
    "not_converged": [
     {
-     "where": "fe1212_midarm_v2_m_rear_stop_e40 peak (sharp CAD corner: two-density change 9.03 %)",
+     "where": "fe1212_midarm_v2_m_rear_stop_e40 peak (sharp CAD corner: two-density change 8.44 %)",
      "at_B": [
       -33.397,
       -5.5,
@@ -326,8 +326,8 @@
      "radius_mm": 1.0,
      "values_MPa": [
       149.53,
-      151.55,
-      166.6
+      152.56,
+      166.62
      ],
      "note": "singular sharp corner, value grows with refinement: not a finite stress"
     }

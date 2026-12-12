@@ -34,7 +34,7 @@
  },
  "not_converged": [
   {
-   "where": "fe1212_midarm_v2_rear_stop_e40 peak (sharp CAD corner: two-density change 5.27 %)",
+   "where": "fe1212_midarm_v2_rear_stop_e40 peak (sharp CAD corner: two-density change 5.26 %)",
    "at_B": [
     -33.397,
     5.5,
@@ -43,7 +43,7 @@
    "radius_mm": 1.0,
    "values_MPa": [
     150.56,
-    151.66,
+    151.67,
     160.1
    ],
    "note": "singular sharp corner, value grows with refinement: not a finite stress",
@@ -65,14 +65,14 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 125.98,
+  "fe_vm_MPa": 125.67,
   "fe_at_B": [
    -32.988,
    2.5,
    -0.091
   ],
-  "twin_vm_MPa": 125.98,
-  "twin_u": 0.2505,
+  "twin_vm_MPa": 125.67,
+  "twin_u": 0.2498,
   "twin_at_B": [
    -33.165,
    2.5,
@@ -82,7 +82,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 125.98,
+  "vm_MPa": 125.67,
   "at_B": [
    -33.165,
    2.5,
@@ -92,7 +92,7 @@
  },
  "source_study": "FE-1212 on the 12-12 relieved midarm (CAD-GAB3), FE-COCK's case (docs/fe/fe1212/run_fe1212.py, fe1212_midarm_v2_rear_stop_e40)",
  "fe_case": "fe1212_midarm_v2_rear_stop_e40",
- "fe_key": "b70b7d7a90aef1d2",
+ "fe_key": "49d8925cc60e15fe",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
@@ -105,13 +105,13 @@
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": true,
   "n_matching_points": 89,
-  "n_surface_points": 2258,
+  "n_surface_points": 2260,
   "max_rel_diff_pct": 0.0,
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0008,
   "max_vertex_to_fe_mm": 0.375,
   "peak_projection_mode": "fe_node",
-  "peak_vertex_lifted_from_MPa": 85.02
+  "peak_vertex_lifted_from_MPa": 84.62
  },
  "bc_regions": [
   {
@@ -240,7 +240,7 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 125.98,
+  "vm_MPa": 125.67,
   "at_B": [
    -33.165,
    2.5,

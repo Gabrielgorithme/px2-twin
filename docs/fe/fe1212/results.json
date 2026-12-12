@@ -371,6 +371,126 @@
    "warnings": [
     "peak_in blind spot on body 2: unmasked interior peak 255.2 MPa at (-197.60, 0.72, -1.13) mm (dist clamp 18.83 mm, contact n/a) EXCEEDS peak_in 184.8 MPa \u2014 check peak_in selector bounds"
    ]
+  },
+  "fe1212_trig_600_service_b28_block_hole": {
+   "part": "TriggerReleaseBlock#1",
+   "fe_key": "45c37b05ec1afc56",
+   "where": "winder",
+   "peak_vm": 173.17544077925714,
+   "peak_at": [
+    -197.95533291130283,
+    1.1390111349345204,
+    -0.33723348270803555
+   ],
+   "u": 0.17317544077925714,
+   "converged": null,
+   "change_pct": null,
+   "eq_err_pct": 1.5339081637824003e-05,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": 209.6566344347691,
+    "at": [
+     -197.6410157413173,
+     1.0466837918804828,
+     -1.1718329578480202
+    ]
+   },
+   "n_nodes": 71382,
+   "peaks_by_pass": [
+    173.18
+   ],
+   "window_peaks": {
+    "0": {
+     "vm_MPa": 50.0,
+     "u": 0.099,
+     "at_B": [
+      -197.574,
+      0.098,
+      -2.086
+     ]
+    },
+    "1": {
+     "vm_MPa": 39.9,
+     "u": 0.079,
+     "at_B": [
+      -197.549,
+      -0.098,
+      -2.069
+     ]
+    },
+    "2": {
+     "vm_MPa": 173.2,
+     "u": 0.344,
+     "at_B": [
+      -197.955,
+      1.139,
+      -0.337
+     ]
+    }
+   },
+   "warnings": [
+    "peak_in blind spot on body 2: unmasked interior peak 209.7 MPa at (-197.64, 1.05, -1.17) mm (dist clamp 18.73 mm, contact n/a) EXCEEDS peak_in 173.2 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "fe1212_trig_600_service_b14_block_hole": {
+   "part": "TriggerReleaseBlock#1",
+   "fe_key": "60548a50f21a299b",
+   "where": "winder",
+   "peak_vm": 179.40014367187337,
+   "peak_at": [
+    -197.9604594324373,
+    -1.7097792329098602,
+    -0.32266627425873984
+   ],
+   "u": 0.17940014367187337,
+   "converged": null,
+   "change_pct": null,
+   "eq_err_pct": 1.533908197128998e-05,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": 230.5972252008659,
+    "at": [
+     -197.67743406261582,
+     0.29953671746949606,
+     -1.2348433684608633
+    ]
+   },
+   "n_nodes": 78271,
+   "peaks_by_pass": [
+    179.4
+   ],
+   "window_peaks": {
+    "0": {
+     "vm_MPa": 40.3,
+     "u": 0.08,
+     "at_B": [
+      -197.265,
+      0.0,
+      -2.079
+     ]
+    },
+    "1": {
+     "vm_MPa": 44.1,
+     "u": 0.088,
+     "at_B": [
+      -197.016,
+      0.0,
+      -2.091
+     ]
+    },
+    "2": {
+     "vm_MPa": 179.4,
+     "u": 0.357,
+     "at_B": [
+      -197.96,
+      -1.71,
+      -0.323
+     ]
+    }
+   },
+   "warnings": [
+    "peak_in blind spot on body 2: unmasked interior peak 230.6 MPa at (-197.68, 0.30, -1.23) mm (dist clamp 18.92 mm, contact n/a) EXCEEDS peak_in 179.4 MPa \u2014 check peak_in selector bounds"
+   ]
   }
  }
 }

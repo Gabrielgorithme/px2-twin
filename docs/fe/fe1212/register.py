@@ -45,7 +45,7 @@ def new_entries() -> dict[str, list[dict]]:
             band = f"s {S0:.1f}..{S1:.1f}"
             n["load"] = (e["load"].replace("at s 19.97 on the crown face", f"on the R300 crown face over the contact band {band}")
                          .replace("637.3 N at s 19.97", f"637.3 N over the R300 contact band {band}"))
-            if n["load"] == e["load"]:
+            if n["load"] == e["load"] and "contact band s " not in n["load"]:   # idempotent on a second --apply
                 n["load"] += f" [12-12 shape: crown load spread over LIMB-CROWN2's E40 contact band {band} mm]"
             # the twin mask needs a twin vertex inside each ball: the band-end balls get r 1.6 mm on the twin (the
             # nearest twin vertex of the outer two sits 1.51-1.53 mm away; the solve's own mask stays r 1.5)
@@ -72,18 +72,21 @@ def new_entries() -> dict[str, list[dict]]:
                                                              "not a finite stress")]
         out.setdefault("FE-COCK.json", []).append(n)
     # --- release block (FE-TRIG.json)
-    if "fe1212_trig_600_service_b14_block" not in res or "fe1212_trig_600_service_b28_block" not in res:
+    # the one-ball pair (trig_block_ball.py, converged 3.46 %) replaces the plain pair (+18.4 %, not converged)
+    sfx = "_hole" if "fe1212_trig_600_service_b14_block_hole" in res else ""
+    if f"fe1212_trig_600_service_b14_block{sfx}" not in res or f"fe1212_trig_600_service_b28_block{sfx}" not in res:
         print("release block not solved yet: its entry is left as it is", flush=True)
         return out
     trig = json.loads((MD / "FE-TRIG.json").read_text(encoding="utf-8"))["entries"]
-    s = res["fe1212_trig_600_service_b14_block"]
-    s28 = res["fe1212_trig_600_service_b28_block"]
+    s = res[f"fe1212_trig_600_service_b14_block{sfx}"]
+    s28 = res[f"fe1212_trig_600_service_b28_block{sfx}"]
     b14, b28 = s["window_peaks"]["2"]["vm_MPa"], s28["window_peaks"]["2"]["vm_MPa"]
     e = next(x for x in trig if x["part"] == "TriggerReleaseBlock#1")
     n = copy.deepcopy(e)
     n["fe_key"] = s["fe_key"]
     n["source"] = (f"FE-1212: FE-TRIG's 3D trigger service sub-model with the block cut from the 12-12 STEP "
-                   f"(docs/fe/fe1212/trig_block.py, fe1212_trig_600_service_b14_block); same balls, holds, peak_in; "
+                   f"(docs/fe/fe1212/trig_block{'_ball' if sfx else ''}.py, fe1212_trig_600_service_b14_block{sfx}); same balls"
+                   f"{' plus one r 0.35 ball at the hole edge' if sfx else ''}, holds, peak_in; "
                    f"two-density {b28:.1f} -> {b14:.1f} MPa ({100 * (b14 - b28) / b14:+.2f} %) against h 0.28 ({s28['fe_key']})")
     out.setdefault("FE-TRIG.json", []).append(n)
     return out

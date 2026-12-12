@@ -1130,227 +1130,57 @@
   },
   "midarm_v2_rear_stop_e40": {
    "name": "midarm_v2_rear_stop_e40",
-   "key": "03618310bd9d947f",
+   "key": "49d8925cc60e15fe",
    "where": "winder",
-   "n_nodes": 160641,
-   "n_elements": 102572,
-   "h": 2.5,
-   "h_at_peak": 0.2353,
-   "peak_vm_MPa": 148.16,
+   "n_nodes": 156683,
+   "peak_vm_MPa": 160.1,
    "peak_at_B": [
-    -33.715,
-    2.5,
-    -0.792
+    -33.397,
+    5.5,
+    -0.274
    ],
    "allowable_MPa": 503.0,
-   "u": 0.2946,
-   "margin_SF": 3.395,
+   "u": 0.3183,
+   "margin_SF": 3.142,
    "converged": false,
-   "change_pct": 10.04,
-   "convergence": "+10.0 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "change_pct": 5.26,
+   "convergence": "+5.3 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): the sharp step corner of the 12-12 relieved midarm (singular), quoted through its region maxima as FE-COCK did",
    "peaks_by_pass": [
-    {
-     "vm": 131.4083569780975,
-     "at": [
-      -33.625159686449166,
-      2.4999999999999987,
-      -0.7087952150998065
-     ],
-     "nodes": 153944
-    },
-    {
-     "vm": 133.2823073013354,
-     "at": [
-      -33.63385752929216,
-      2.4999999999999987,
-      -0.7169741484821797
-     ],
-     "nodes": 153764
-    },
-    {
-     "vm": 148.1647294541815,
-     "at": [
-      -33.71541208443426,
-      2.499999999999999,
-      -0.7923337501648484
-     ],
-     "nodes": 160641
-    }
+    150.56,
+    151.67,
+    160.1
    ],
-   "applied_N": [
-    320.962,
-    0.0,
-    27.097
-   ],
-   "reactions_N": {
-    "FIX0": [
-     -320.962,
-     0.069,
-     -27.097
-    ],
-    "FIX1": [
-     -2.283,
-     -0.16,
-     -0.223
-    ]
-   },
-   "eq_err_pct": 0.04974,
-   "eq_residual_N": [
-    0.0,
-    -0.1602,
-    -0.0
-   ],
-   "max_disp_mm": 0.3376,
+   "C_N": 644.21,
+   "eq_err_pct": 0.04844,
    "linear": true,
-   "solve_s": 174.0,
-   "mem_GB": 3.938,
-   "spots": {
-    "midarm_shank": {
-     "vm_MPa": 148.16,
-     "p95_vm_MPa": 61.61,
-     "mean_vm_MPa": 20.11,
-     "at_B": [
-      -33.715,
-      2.5,
-      -0.792
-     ],
-     "n_nodes": 94644
-    },
-    "rear_eye": {
-     "vm_MPa": 85.62,
-     "p95_vm_MPa": 49.43,
-     "mean_vm_MPa": 27.2,
-     "at_B": [
-      -18.823,
-      1.38,
-      8.524
-     ],
-     "n_nodes": 24365
-    },
-    "crank_eye": {
-     "vm_MPa": 17.82,
-     "p95_vm_MPa": 10.05,
-     "mean_vm_MPa": 4.49,
-     "at_B": [
-      -143.31,
-      6.45,
-      -3.237
-     ],
-     "n_nodes": 41632
-    }
-   }
+   "source": "FE-1212: FE-COCK's case verbatim on the 12-12 STEP (CAD-GAB3 relieved midarm), docs/fe/fe1212/run_fe1212.py slot fe1212_midarm_v2_rear_stop_e40, solved on Winder 12-12 23:16-23:40; simulated"
   },
   "midarm_v2_m_rear_stop_e40": {
    "name": "midarm_v2_m_rear_stop_e40",
-   "key": "884a8861b68ab001",
+   "key": "3c7524d702edc8a7",
    "where": "winder",
-   "n_nodes": 158605,
-   "n_elements": 101165,
-   "h": 2.5,
-   "h_at_peak": 0.261,
-   "peak_vm_MPa": 145.94,
+   "n_nodes": 158101,
+   "peak_vm_MPa": 166.62,
    "peak_at_B": [
-    -33.502,
-    -2.5,
-    -0.803
+    -33.397,
+    -5.5,
+    -0.274
    ],
    "allowable_MPa": 503.0,
-   "u": 0.2901,
-   "margin_SF": 3.447,
+   "u": 0.3312,
+   "margin_SF": 3.019,
    "converged": false,
-   "change_pct": 7.94,
-   "convergence": "+7.9 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "change_pct": 8.44,
+   "convergence": "+8.4 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): the sharp step corner of the 12-12 relieved midarm (singular), quoted through its region maxima as FE-COCK did",
    "peaks_by_pass": [
-    {
-     "vm": 130.78826545391829,
-     "at": [
-      -33.625159686441606,
-      -2.500000000000001,
-      -0.7087952150943932
-     ],
-     "nodes": 151847
-    },
-    {
-     "vm": 134.35208751676433,
-     "at": [
-      -33.63385752928457,
-      -2.500000000000001,
-      -0.716974148476754
-     ],
-     "nodes": 152163
-    },
-    {
-     "vm": 145.94242328435553,
-     "at": [
-      -33.50247205864848,
-      -2.4999999999999902,
-      -0.802537878087986
-     ],
-     "nodes": 158605
-    }
+    149.53,
+    152.56,
+    166.62
    ],
-   "applied_N": [
-    320.962,
-    0.0,
-    27.097
-   ],
-   "reactions_N": {
-    "FIX0": [
-     -320.962,
-     -0.056,
-     -27.097
-    ],
-    "FIX1": [
-     -2.332,
-     0.16,
-     -0.233
-    ]
-   },
-   "eq_err_pct": 0.04975,
-   "eq_residual_N": [
-    0.0,
-    0.1602,
-    -0.0
-   ],
-   "max_disp_mm": 0.35244,
+   "C_N": 644.21,
+   "eq_err_pct": 0.0482,
    "linear": true,
-   "solve_s": 168.2,
-   "mem_GB": 3.796,
-   "spots": {
-    "midarm_shank": {
-     "vm_MPa": 145.94,
-     "p95_vm_MPa": 61.71,
-     "mean_vm_MPa": 20.47,
-     "at_B": [
-      -33.502,
-      -2.5,
-      -0.803
-     ],
-     "n_nodes": 92597
-    },
-    "rear_eye": {
-     "vm_MPa": 84.71,
-     "p95_vm_MPa": 49.53,
-     "mean_vm_MPa": 27.11,
-     "at_B": [
-      -18.835,
-      -1.679,
-      8.525
-     ],
-     "n_nodes": 24611
-    },
-    "crank_eye": {
-     "vm_MPa": 18.13,
-     "p95_vm_MPa": 10.04,
-     "mean_vm_MPa": 4.51,
-     "at_B": [
-      -143.036,
-      -6.45,
-      -5.645
-     ],
-     "n_nodes": 41397
-    }
-   }
+   "source": "FE-1212: FE-COCK's case verbatim on the 12-12 STEP (CAD-GAB3 relieved midarm), docs/fe/fe1212/run_fe1212.py slot fe1212_midarm_v2_m_rear_stop_e40, solved on Winder 12-12 23:16-23:40; simulated"
   },
   "midarm_v2_sens_crank_loaded": {
    "name": "midarm_v2_sens_crank_loaded",
@@ -1552,6 +1382,232 @@
      "n_nodes": 3016
     }
    }
+  },
+  "midarm_v2_rear_stop_e40_fe_cock_1207": {
+   "name": "midarm_v2_rear_stop_e40",
+   "key": "03618310bd9d947f",
+   "where": "winder",
+   "n_nodes": 160641,
+   "n_elements": 102572,
+   "h": 2.5,
+   "h_at_peak": 0.2353,
+   "peak_vm_MPa": 148.16,
+   "peak_at_B": [
+    -33.715,
+    2.5,
+    -0.792
+   ],
+   "allowable_MPa": 503.0,
+   "u": 0.2946,
+   "margin_SF": 3.395,
+   "converged": false,
+   "change_pct": 10.04,
+   "convergence": "+10.0 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 131.4083569780975,
+     "at": [
+      -33.625159686449166,
+      2.4999999999999987,
+      -0.7087952150998065
+     ],
+     "nodes": 153944
+    },
+    {
+     "vm": 133.2823073013354,
+     "at": [
+      -33.63385752929216,
+      2.4999999999999987,
+      -0.7169741484821797
+     ],
+     "nodes": 153764
+    },
+    {
+     "vm": 148.1647294541815,
+     "at": [
+      -33.71541208443426,
+      2.499999999999999,
+      -0.7923337501648484
+     ],
+     "nodes": 160641
+    }
+   ],
+   "applied_N": [
+    320.962,
+    0.0,
+    27.097
+   ],
+   "reactions_N": {
+    "FIX0": [
+     -320.962,
+     0.069,
+     -27.097
+    ],
+    "FIX1": [
+     -2.283,
+     -0.16,
+     -0.223
+    ]
+   },
+   "eq_err_pct": 0.04974,
+   "eq_residual_N": [
+    0.0,
+    -0.1602,
+    -0.0
+   ],
+   "max_disp_mm": 0.3376,
+   "linear": true,
+   "solve_s": 174.0,
+   "mem_GB": 3.938,
+   "spots": {
+    "midarm_shank": {
+     "vm_MPa": 148.16,
+     "p95_vm_MPa": 61.61,
+     "mean_vm_MPa": 20.11,
+     "at_B": [
+      -33.715,
+      2.5,
+      -0.792
+     ],
+     "n_nodes": 94644
+    },
+    "rear_eye": {
+     "vm_MPa": 85.62,
+     "p95_vm_MPa": 49.43,
+     "mean_vm_MPa": 27.2,
+     "at_B": [
+      -18.823,
+      1.38,
+      8.524
+     ],
+     "n_nodes": 24365
+    },
+    "crank_eye": {
+     "vm_MPa": 17.82,
+     "p95_vm_MPa": 10.05,
+     "mean_vm_MPa": 4.49,
+     "at_B": [
+      -143.31,
+      6.45,
+      -3.237
+     ],
+     "n_nodes": 41632
+    }
+   },
+   "superseded_by": "midarm_v2_rear_stop_e40 (FE-1212, 12-12 STEP, key 49d8925cc60e15fe)"
+  },
+  "midarm_v2_m_rear_stop_e40_fe_cock_1207": {
+   "name": "midarm_v2_m_rear_stop_e40",
+   "key": "884a8861b68ab001",
+   "where": "winder",
+   "n_nodes": 158605,
+   "n_elements": 101165,
+   "h": 2.5,
+   "h_at_peak": 0.261,
+   "peak_vm_MPa": 145.94,
+   "peak_at_B": [
+    -33.502,
+    -2.5,
+    -0.803
+   ],
+   "allowable_MPa": 503.0,
+   "u": 0.2901,
+   "margin_SF": 3.447,
+   "converged": false,
+   "change_pct": 7.94,
+   "convergence": "+7.9 % from local h 0.5 to 0.25 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    {
+     "vm": 130.78826545391829,
+     "at": [
+      -33.625159686441606,
+      -2.500000000000001,
+      -0.7087952150943932
+     ],
+     "nodes": 151847
+    },
+    {
+     "vm": 134.35208751676433,
+     "at": [
+      -33.63385752928457,
+      -2.500000000000001,
+      -0.716974148476754
+     ],
+     "nodes": 152163
+    },
+    {
+     "vm": 145.94242328435553,
+     "at": [
+      -33.50247205864848,
+      -2.4999999999999902,
+      -0.802537878087986
+     ],
+     "nodes": 158605
+    }
+   ],
+   "applied_N": [
+    320.962,
+    0.0,
+    27.097
+   ],
+   "reactions_N": {
+    "FIX0": [
+     -320.962,
+     -0.056,
+     -27.097
+    ],
+    "FIX1": [
+     -2.332,
+     0.16,
+     -0.233
+    ]
+   },
+   "eq_err_pct": 0.04975,
+   "eq_residual_N": [
+    0.0,
+    0.1602,
+    -0.0
+   ],
+   "max_disp_mm": 0.35244,
+   "linear": true,
+   "solve_s": 168.2,
+   "mem_GB": 3.796,
+   "spots": {
+    "midarm_shank": {
+     "vm_MPa": 145.94,
+     "p95_vm_MPa": 61.71,
+     "mean_vm_MPa": 20.47,
+     "at_B": [
+      -33.502,
+      -2.5,
+      -0.803
+     ],
+     "n_nodes": 92597
+    },
+    "rear_eye": {
+     "vm_MPa": 84.71,
+     "p95_vm_MPa": 49.53,
+     "mean_vm_MPa": 27.11,
+     "at_B": [
+      -18.835,
+      -1.679,
+      8.525
+     ],
+     "n_nodes": 24611
+    },
+    "crank_eye": {
+     "vm_MPa": 18.13,
+     "p95_vm_MPa": 10.04,
+     "mean_vm_MPa": 4.51,
+     "at_B": [
+      -143.036,
+      -6.45,
+      -5.645
+     ],
+     "n_nodes": 41397
+    }
+   },
+   "superseded_by": "midarm_v2_m_rear_stop_e40 (FE-1212, 12-12 STEP, key 3c7524d702edc8a7)"
   }
  },
  "mirror_checks": {
