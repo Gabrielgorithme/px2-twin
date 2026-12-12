@@ -256,7 +256,11 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
 
 - **test_fe_tex red after merging main: fixed** (Decision 14, commit 3222778a). The extra program was the bolt's
   realistic material drawn under the engineering look; the twin's per-limb overlays and the cord shader were not
-  involved. Results of the targeted run below.
+  involved. After the fix (12-13, merge suite running on the PC):
+  `python -m pytest px2_twin/web/3d/test_fe_tex.py -v`: **17 passed** (1041 s, browser self-test included);
+  `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_perf.py`: **9 passed** (448 s), run after the last
+  code change (the bolt colour; a colour is a uniform and does not change a program key). An earlier combined run hit
+  this session's own 25 min command timeout (no failure before the cut) and is not counted.
 
 ## Next steps (not done here)
 - Root: re-measure the crown edges against the retainer in the page as the spec's section 2 asks (the root frame was not
