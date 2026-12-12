@@ -791,28 +791,48 @@
   "pull_deg_part": 266.1,
   "throat_distance_mm": 12.0,
   "today_tangent_points_deg": [
-   195.6,
-   336.6
+   194.7,
+   337.5
   ],
-  "today_leg_clearance_mm": 2.784,
-  "R_max_bearing_arc_only": {
+  "today_cord_leaves_flange_deg": [
+   246.1,
+   286.1
+  ],
+  "today_groove_free_arc_deg": [
+   251.1,
+   281.1
+  ],
+  "today_leg_clearance_mm": 2.876,
+  "R_max_groove_on_cord_arc": {
    "c0.1": {
-    "R_flange": 4.648,
-    "limited_at_theta_deg": 202.0,
-    "leg_clearance_mm": 2.393,
-    "post_flange_to_neighbour_gap_mm": 3.068
+    "R_flange": 4.394,
+    "limited_at_theta_deg": 216.0,
+    "groove_free_arc_deg": [
+     250.5,
+     281.7
+    ],
+    "leg_clearance_mm": 2.65,
+    "post_flange_to_neighbour_gap_mm": 3.322
    },
    "c0.2": {
-    "R_flange": 4.333,
-    "limited_at_theta_deg": 202.0,
-    "leg_clearance_mm": 2.587,
-    "post_flange_to_neighbour_gap_mm": 3.383
+    "R_flange": 4.094,
+    "limited_at_theta_deg": 216.0,
+    "groove_free_arc_deg": [
+     250.9,
+     281.3
+    ],
+    "leg_clearance_mm": 2.824,
+    "post_flange_to_neighbour_gap_mm": 3.623
    },
    "c0.3": {
-    "R_flange": 4.101,
-    "limited_at_theta_deg": 200.0,
-    "leg_clearance_mm": 2.726,
-    "post_flange_to_neighbour_gap_mm": 3.615
+    "R_flange": 3.794,
+    "limited_at_theta_deg": 216.0,
+    "groove_free_arc_deg": [
+     251.5,
+     280.7
+    ],
+    "leg_clearance_mm": 2.991,
+    "post_flange_to_neighbour_gap_mm": 3.923
    }
   }
  },
@@ -1607,28 +1627,48 @@
   "pull_deg_part": 262.01,
   "throat_distance_mm": 19.998,
   "today_tangent_points_deg": [
-   195.6,
-   328.4
+   194.4,
+   329.6
   ],
-  "today_leg_clearance_mm": -0.831,
-  "R_max_bearing_arc_only": {
+  "today_cord_leaves_flange_deg": [
+   230.1,
+   294.0
+  ],
+  "today_groove_free_arc_deg": [
+   235.1,
+   289.0
+  ],
+  "today_leg_clearance_mm": -0.743,
+  "R_max_groove_on_cord_arc": {
    "c0.1": {
-    "R_flange": 9.474,
-    "limited_at_theta_deg": 320.0,
-    "leg_clearance_mm": -1.121,
-    "post_flange_to_neighbour_gap_mm": 2.349
+    "R_flange": 8.508,
+    "limited_at_theta_deg": 292.0,
+    "groove_free_arc_deg": [
+     235.5,
+     288.5
+    ],
+    "leg_clearance_mm": -0.863,
+    "post_flange_to_neighbour_gap_mm": 3.316
    },
    "c0.2": {
-    "R_flange": 9.152,
-    "limited_at_theta_deg": 320.0,
-    "leg_clearance_mm": -1.121,
-    "post_flange_to_neighbour_gap_mm": 2.671
+    "R_flange": 8.207,
+    "limited_at_theta_deg": 292.0,
+    "groove_free_arc_deg": [
+     235.2,
+     288.8
+    ],
+    "leg_clearance_mm": -0.789,
+    "post_flange_to_neighbour_gap_mm": 3.616
    },
    "c0.3": {
-    "R_flange": 9.031,
-    "limited_at_theta_deg": 322.0,
-    "leg_clearance_mm": -1.1,
-    "post_flange_to_neighbour_gap_mm": 2.792
+    "R_flange": 7.906,
+    "limited_at_theta_deg": 292.0,
+    "groove_free_arc_deg": [
+     235.0,
+     289.0
+    ],
+    "leg_clearance_mm": -0.723,
+    "post_flange_to_neighbour_gap_mm": 3.917
    }
   }
  }

@@ -33,6 +33,27 @@ POSTS = {  # centre (fitted below), flange R, groove root R, groove z (lo, hi), 
 }
 
 
+def cord_leaves_flange(name, cen, R):
+    """The cord seated in the groove (centreline r_c = R - 1.5 + cord radius) leaves it at the tangent points from the
+    throat, but each straight leg's cord band stays inside the flange circle R for another ~35-50 deg. Returns the
+    tangent half-angle and the two angles (deg, relative to the pull direction, low side negative) where the legs' cord
+    bands leave the flange circle: the groove must run at least that far (plus RUNOUT_DEG)."""
+    tx, ty = THROAT[name]
+    D = float(np.hypot(tx - cen[0], ty - cen[1]))
+    pull = float(np.degrees(np.arctan2(ty - cen[1], tx - cen[0])))
+    rc = R - 1.5 + CORD_R[name]
+    h = float(np.degrees(np.arccos(rc / D)))
+    ends = []
+    for sgn in (-1, 1):
+        a = np.radians(pull + sgn * h)
+        tp = (cen[0] + rc * np.cos(a), cen[1] + rc * np.sin(a))
+        band = LineString([tp, (tx, ty)]).buffer(CORD_R[name], 64).intersection(Point(cen).buffer(R, 512))
+        xy = np.array(band.exterior.coords)
+        rel = (np.degrees(np.arctan2(xy[:, 1] - cen[1], xy[:, 0] - cen[0])) - pull + 180.0) % 360.0 - 180.0
+        ends.append(float(rel.max() if sgn < 0 else rel.min()))
+    return h, ends
+
+
 def section(m, z):
     s = m.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
     lines = [LineString(s.vertices[e.points][:, :2]) for e in s.entities]
@@ -111,24 +132,32 @@ def main(stl, out):
         s2, h2, f2 = clearances(p["R"] + 1.2, 0.2)
         ok = np.minimum(np.minimum(s2, h2), f2) >= 0.2
         rec["at_R_plus_1.2_c0.2"] = {"blocked_theta_deg": th[~ok].tolist(), "min_clear": round(float(np.minimum(np.minimum(s2, h2), f2).min()), 3)}
-        # Groove on the eye's bearing arc only: the legs leave the post at the tangent points from the throat,
-        # T = pull +- acos(R / D); the side facing the throat carries no cord and needs no groove.
+        # Groove on the eye's arc only. The cord sits in the groove (centreline at r_c = R - 1.5 + cord radius) and
+        # leaves it at the tangent points from the throat; past each tangent point the straight leg to the throat
+        # stays inside the flange radius R for another ~35-50 deg (audit 12-12), so the groove must run on to where
+        # the leg's cord band clears the flange circle, plus RUNOUT_DEG. Free (no groove needed) = what is left
+        # round the pull direction.
         tx, ty = THROAT[name]
         D = float(np.hypot(tx - cen[0], ty - cen[1]))
         pull = float(np.degrees(np.arctan2(ty - cen[1], tx - cen[0]))) % 360.0
 
+        def cord_in_flange(R):
+            return cord_leaves_flange(name, cen, R)
+
         def free_arc(R):
-            h = float(np.degrees(np.arccos(R / D))) - RUNOUT_DEG
-            return h, np.abs(((th - pull + 180.0) % 360.0) - 180.0) < h  # True where no groove is needed
+            _h, (e_lo, e_hi) = cord_in_flange(R)
+            rel = ((th - pull + 180.0) % 360.0) - 180.0
+            return (e_lo, e_hi), (rel > e_lo + RUNOUT_DEG) & (rel < e_hi - RUNOUT_DEG)  # True where no groove is needed
 
         def leg_clear(R, z_list):
             """Least distance from the two leg centrelines (tangent point -> throat) to other material, minus the cord
             radius, over the groove heights."""
-            h = float(np.degrees(np.arccos(R / D)))
+            rc = R - 1.5 + CORD_R[name]
+            h = float(np.degrees(np.arccos(rc / D)))
             out = 99.0
             for sgn in (-1, 1):
                 a = np.radians(pull + sgn * h)
-                tp = (cen[0] + R * np.cos(a), cen[1] + R * np.sin(a))
+                tp = (cen[0] + rc * np.cos(a), cen[1] + rc * np.sin(a))
                 leg = LineString([tp, (tx, ty)])
                 for z in z_list:
                     out = min(out, leg.distance(others[round(float(z), 3)]) - CORD_R[name])
@@ -137,10 +166,13 @@ def main(stl, out):
         zc = [z for z in zg if abs(z - zmid) < 0.9]  # the cord's own height band in the groove
         rec["pull_deg_part"] = round(pull, 2)
         rec["throat_distance_mm"] = round(D, 3)
-        h0, fa0 = free_arc(p["R"])
-        rec["today_tangent_points_deg"] = [round((pull - h0 - RUNOUT_DEG) % 360, 1), round((pull + h0 + RUNOUT_DEG) % 360, 1)]
+        h0, ends0 = cord_in_flange(p["R"])
+        rec["today_tangent_points_deg"] = [round((pull - h0) % 360, 1), round((pull + h0) % 360, 1)]
+        rec["today_cord_leaves_flange_deg"] = [round((pull + e) % 360, 1) for e in ends0]
+        rec["today_groove_free_arc_deg"] = [round((pull + ends0[0] + RUNOUT_DEG) % 360, 1),
+                                            round((pull + ends0[1] - RUNOUT_DEG) % 360, 1)]
         rec["today_leg_clearance_mm"] = round(leg_clear(p["R"], zc), 3)
-        rec["R_max_bearing_arc_only"] = {}
+        rec["R_max_groove_on_cord_arc"] = {}
         for c in (0.1, 0.2, 0.3):
             lo, hi = p["R"] - 1.0, p["R"] + 4.0
             for _ in range(22):
@@ -153,13 +185,15 @@ def main(stl, out):
                 else:
                     hi = mid
             s_, h_, _f = clearances(lo, c)
-            _, fa = free_arc(lo)
+            ends, fa = free_arc(lo)
             cl = np.where(fa, 99.0, np.minimum(s_, h_))
-            rec["R_max_bearing_arc_only"][f"c{c}"] = {"R_flange": round(lo, 3), "limited_at_theta_deg": float(th[int(np.argmin(cl))]),
+            rec["R_max_groove_on_cord_arc"][f"c{c}"] = {"R_flange": round(lo, 3), "limited_at_theta_deg": float(th[int(np.argmin(cl))]),
+                                                      "groove_free_arc_deg": [round((pull + ends[0] + RUNOUT_DEG) % 360, 1),
+                                                                              round((pull + ends[1] - RUNOUT_DEG) % 360, 1)],
                                                       "leg_clearance_mm": round(leg_clear(lo, zc), 3),
                                                       "post_flange_to_neighbour_gap_mm": round(float(min(Point(cen).buffer(lo, 256).distance(others[round(float(z), 3)]) for z in p["z_shank"])), 3)}
-        print(name, "pull", rec["pull_deg_part"], "D", rec["throat_distance_mm"], "tangent pts", rec["today_tangent_points_deg"],
-              "leg clear", rec["today_leg_clearance_mm"], rec["R_max_bearing_arc_only"], flush=True)
+        print(name, "pull", rec["pull_deg_part"], "D", rec["throat_distance_mm"], "tangent pts", rec["today_tangent_points_deg"], "free arc", rec["today_groove_free_arc_deg"],
+              "leg clear", rec["today_leg_clearance_mm"], rec["R_max_groove_on_cord_arc"], flush=True)
         res[name] = rec
         print(name, rec["centre_part"], rec["flange_R_fit"], rec["tightest_c02"], "gap", rec["free_gap_flange_to_neighbour_min_mm"],
               rec["R_max"], "R+1.2 blocked", (th[~ok].min(), th[~ok].max()) if (~ok).any() else None, flush=True)

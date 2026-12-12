@@ -5,7 +5,8 @@
 The post keeps its centre, flange radius R and groove on the side facing the throat (the legs leave it at the same
 tangent points, so the string beyond the throat is unchanged; the eye is made longer by the stretch on each leg). It is
 stretched by L along the pull's opposite direction. The cutter runs on the stadium offset by 1.5 + c (shank), head
-Rh = 3.0 + c; same clearance rules as cutter_envelope.py, on the bearing arc only. Root section modulus about the
+Rh = 3.0 + c; same clearance rules as cutter_envelope.py, on the groove's whole arc (all but the gap between the legs, next to
+the throat). Root section modulus about the
 bending axis (load along the stadium's long axis) against the R4 circle: closed form, solid stadium, labelled scaled
 (DRY-PAST's k = 2.11 for the post root was a 1/r^3 scaling too).
 """
@@ -20,7 +21,7 @@ from shapely.geometry import LineString, Point
 from shapely.ops import unary_union
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0] if "/" in __file__ else ".")
-from cutter_envelope import POSTS, THROAT, section  # noqa: E402
+from cutter_envelope import POSTS, RUNOUT_DEG, THROAT, cord_leaves_flange, section  # noqa: E402
 
 CEN = {"main": (12.581, 8.559), "H1": (-8.115, 21.332)}
 
@@ -48,8 +49,9 @@ def main(stl, out):
             reg = section(m, float(z))
             oth[round(float(z), 3)] = unary_union([g for g in getattr(reg, "geoms", [reg]) if g.distance(C) > 1e-6])
         R = p["R"]
-        D = math.hypot(tx - cen[0], ty - cen[1])
-        half_free = math.degrees(math.acos(R / D)) - 5.0
+        # the near (throat) side is today's post, so the legs and the groove's free arc are today's (audit 12-12:
+        # the groove runs on to where the legs' cord leaves the flange circle, not only to the tangent points)
+        _h, (e_lo, e_hi) = cord_leaves_flange(name, cen, R)
         rows = []
         for L in np.arange(0.0, 12.01, 0.5):
             seg = LineString([cen, (cen[0] + L * math.cos(math.radians(away)), cen[1] + L * math.sin(math.radians(away)))]) if L > 0 else C
@@ -61,8 +63,9 @@ def main(stl, out):
                 for k in range(0, 720):
                     q = path.interpolate(k / 720.0, normalized=True)
                     ang = math.degrees(math.atan2(q.y - cen[1], q.x - cen[0]))
-                    if abs(((ang - pull + 180.0) % 360.0) - 180.0) < half_free:
-                        continue  # the throat side: no groove there
+                    rel = ((ang - pull + 180.0) % 360.0) - 180.0
+                    if e_lo + RUNOUT_DEG < rel < e_hi - RUNOUT_DEG:
+                        continue  # between the legs, next to the throat: no groove there
                     s_ = min(q.distance(oth[round(float(z), 3)]) for z in p["z_shank"]) - 1.5
                     h_ = min(q.distance(oth[round(float(z), 3)]) - (1.5 + c + math.sqrt(max(2.25 - (z - zmid) ** 2, 0.0))) for z in zg)
                     v = min(s_, h_)

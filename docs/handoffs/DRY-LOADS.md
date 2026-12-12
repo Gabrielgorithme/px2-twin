@@ -22,12 +22,14 @@ twin, a test or a limit was changed. Data and scripts: `docs/dryfire/`.
 - **The cutter:** your 3 mm shank (with the smallest head that can reach the groove root, Ø6.4) fits round today's
   string post with 0.29 mm per side at the tightest place, the narrow gap between the post and the cam lobe: 0.2 mm
   per side works, 0.3 just fails. With 0.2 mm clearance per side the post can only
-  grow from R4.0 to R4.09 if the groove keeps going all the way round. **But the string's eye never touches the side
-  of the post that faces that gap.** If the groove is cut only on the side the eye wraps (about 230 degrees, cutter in
-  and out from the open side), the post can go to **R4.33** (R4.65 with 0.1 mm clearance). A 2 mm shank would add
-  about 1 mm more. An oval post stretched away from the pull, where the cam has 10 mm of room, keeps the cutter happy
-  for any length and gives the strength of DRY-PAST's R5.2 at **4.5-5.6 mm of stretch**; it makes the eye 4.5-5.6 mm
-  longer per leg and must clear the cam's swept space.
+  grow from R4.0 to **R4.09** (R4.39 with 0.1 mm clearance). Leaving the groove out where the string does not need it
+  does not help: the eye's two straight legs stay inside the post's outline for about 50 degrees past where they leave
+  the post, right across the tight gap, so the groove has to run there too (it can only be left out over the last
+  30 degrees next to the throat, which is not where the gap is). A 2 mm shank adds 1.0 mm (main post R5.09). **The way
+  to a stronger post with your 3 mm shank is an oval post stretched away from the pull**, where the cam has 10 mm of
+  room: the side near the gap stays as it is (0.29 mm per side, as today) for any length, and it gives the strength of
+  DRY-PAST's R5.2 at **5.7 mm of stretch** (enough for an unstopped dry fire from about 4.3-4.6 mm); it makes the eye
+  longer by the stretch on each leg and must clear the cam's swept space.
 - **A stop:** in a normal shot almost nothing is left to stop (154 gr: 0.25 J in the limbs and cams after the bolt
   leaves); in a dry fire about 10 J is. The place that works is **at the limb tips** (a pad the tip clamp hits about
   1.4-1.9 mm past its rest position). A stiff pad there cuts the cable load from 2750 to 1340-2160 N but the string
@@ -35,10 +37,10 @@ twin, a test or a limit was changed. Data and scripts: `docs/dryfire/`.
   Pads further down the limb barely work (the limb moves too little there). A pad that catches the string in the
   middle (a string stopper beside the bolt, at the front of the bolt guide) does nothing on its own, but **together
   with the tip pads it brings a dry fire down to 1120 N per string half and 1570 N on the cable** (from 1390 / 2750),
-  and the axle from 3590 to 2060 N. With that, the string post at **R4.33** (the eye's-arc groove, fits the 3 mm
-  shank) reaches margin 1.0 (scaled), and the Tensioner 1.7. Both pads touch in normal shots after the bolt has left:
-  no bolt speed lost (checked), and they lower the shot loads a little too. This pair, plus R4.33, is what DRY-FIX
-  should solve.
+  and the axle from 3590 to 2060 N. With that, the string post reaches margin 1.0 (scaled) as an oval stretched
+  about **3.2 mm** (a round post that the 3 mm shank can still go round, R4.09, reaches only 0.86), and the Tensioner
+  1.7. Both pads touch in normal shots after the bolt has left: no bolt speed lost (checked), and they lower the shot
+  loads a little too. This pair, plus the stretched post, is what DRY-FIX should solve.
 - **A blocker that cannot fire without a bolt** fits best on the sear (not the frozen nut): a spring-loaded finger
   the bolt presses down when it is seated, linked to a pawl that keeps the sear from turning. Concept page in C.4.
 
@@ -164,7 +166,8 @@ filled R4.5 corner are below the groove's lower edge (z 0.6) and away from both 
 | cutter comes from | +z (open top; the shank passes the upper flange z 3.6-4.2) | -z (the shank passes the lower flange z -3.6 to -4.2) |
 | head needed (full-radius T-slot, 3.0 thick, R1.5 edges) | Rh >= 3.0 + c (shank 1.5 + clearance c + groove depth 1.5): **Ø6.4 at c 0.2; works from Ø6.2 to about Ø6.5** (above that the head edge meets the lobe) | same rule: Ø6.4 at c 0.2; the head-side limit is the R11 disc, works from Ø6.2 to about Ø6.6 |
 | cord pull direction (part frame), throat | 266.1 deg, eye throat 12.0 mm away (cam_geom POST_THROAT) | 262.0 deg, toward the R11 disc (cable fixed point 20.0 mm away) |
-| arc the eye bears on | from 336.6 via 90 to 195.6 deg (legs' tangent points + 5 deg run-out): 221 deg | 328.4 via 90 to 195.6 deg: 227 deg |
+| arc the eye bears on | from 337.5 via 90 to 194.7 deg (legs' tangent points, cord seated at R2.50 + 1.336) | 329.6 via 90 to 194.4 deg |
+| arc the groove must cover | all but **251-281 deg**: each straight leg's cord band stays inside the flange circle to 246.1 / 286.1 deg (audit 12-12), plus 5 deg run-out: 330 deg | all but **235-289 deg** (cord inside the flange to 230.1 / 294.0 deg): 306 deg |
 | in / out | plunge outside the cam where 3.4 mm of head clearance exists all round: main 0-80, 100-108, 132-140, 260-356 deg; H1 4-256, 336-356 deg; feed radially to the path circle, run the arc, back out the same way | |
 
 ### B.2 Free gap round each post at the shank's heights
@@ -187,40 +190,43 @@ shank radius (shank layer) or the head's radius at that height (groove layer); n
 
 ### B.3 Largest post radius (centre fixed, groove depth 1.5, R1.5 root profile and cord kept)
 
-| clearance per side | main, groove all round | **main, groove on the eye's arc only** | H1, all round | H1, eye's arc only |
+| clearance per side | main, groove all round | main, groove on the cord's arc (all but 251-281 deg) | H1, all round | H1, cord's arc (all but 235-289 deg) |
 |---|---|---|---|---|
-| 0.1 | R4.39 | **R4.65** | R8.51 | R9.47 |
-| **0.2 (assumed)** | **R4.09** | **R4.33** | **R8.21** | **R9.15** |
-| 0.3 | R3.79 (today's R4.0 does not fit) | R4.10 | R7.91 (today's R8.0 does not fit) | R9.03 |
+| 0.1 | R4.39 | R4.39 | R8.51 | R8.51 |
+| **0.2 (assumed)** | **R4.09** | **R4.09** | **R8.21** | **R8.21** |
+| 0.3 | R3.79 (today's R4.0 does not fit) | R3.79 | R7.91 (today's R8.0 does not fit) | R7.91 |
 
-All limited by the head at the end of the arc next to the tight spot (main 200-216 deg, H1 292-322 deg). Against
-DRY-PAST's wish R5.2 for the main post: not reachable with a round post and a 3 mm shank. In strength terms (post-root
-bending ~ 1/R^3, scaled): R4.33 gives x1.27, so the root margin at today's dry-fire peak goes 0.64 -> 0.81 (b E35);
-surviving the unstopped dry fire needs R4.64 (b E35) to R4.74 (worst E40). The H1 boss at R9.15 gives x1.50 on the
-boss-root section, against x2.2-2.4 needed, and FE-CAM found the H1 limit is also in the lobe and the z 0 step:
-the H1 side needs a stop, not only a bigger boss.
+All limited by the head at the tight spot itself (main 216 deg, H1 292 deg), which lies inside the arc the groove must
+cover: past each tangent point the straight leg to the throat stays inside the flange radius for another 51 deg (main)
+/ 36 deg (H1), so the cord crosses the uncut post at main 195-246 / 286-338 deg and H1 194-230 / 294-330 deg. Leaving
+the groove out between the legs (main 251-281, H1 235-289 deg) therefore gains nothing; the first version of this table
+(R4.33 / R9.15, "groove on the eye's bearing arc only") stopped the groove at the tangent points and was wrong (audit
+12-12). Against DRY-PAST's wish R5.2 for the main post: not reachable with a round post and a 3 mm shank. In strength
+terms (post-root bending ~ 1/R^3, scaled): R4.09 gives x1.07, so the root margin at today's dry-fire peak goes 0.64 ->
+0.69 (b E35); surviving the unstopped dry fire needs R4.64 (b E35) to R4.74 (worst E40), i.e. x1.56-1.66. The H1 boss at
+R8.21 gives x1.08 on the boss-root section, against x2.2-2.4 needed, and FE-CAM found the H1 limit is also in the lobe
+and the z 0 step: the H1 side needs a stop, not only a bigger boss.
 
-On the eye's arc only, the main post's leg clearance (cord centreline to the lobe, minus 1.336) stays 2.4-2.8 mm, and
-the bare post flange to the lobe stays 3.07-3.62 mm on the side the eye does not touch. The H1 cable is designed to
-run straight onto the R11 disc, so a straight-leg clearance there means nothing (reported as negative in the JSON).
+At R4.09 the main post's leg clearance (cord centreline to the lobe, minus 1.336) is 2.8 mm, and the bare post flange
+to the lobe 3.62 mm. The H1 cable is designed to run straight onto the R11 disc, so a straight-leg clearance there
+means nothing (reported as negative in the JSON).
 
 ### B.4 What would allow more
 
 | change | gain | cost |
 |---|---|---|
-| **groove on the eye's arc only** (cutter in and out from the open side, never through the tight spot) | main R4.09 -> 4.33; H1 8.21 -> 9.15 | a CAM path change only; the eye must not slip round to the ungrooved side (it cannot: the throat is fixed on the cam) |
-| **oval / stadium post stretched away from the pull** (main toward 86 deg, H1 toward 82 deg), near side unchanged, `docs/dryfire/stadium_post.py` | cutter clearance unchanged for any stretch to 12 mm (0.56-0.59 mm, c 0.2): the far side is free. Main root section modulus (scaled, solid stadium): x1.47 at 4 mm, **x1.67 at 4.5 mm (enough for today's 222.5 kN peak at E40), x2.11 at 5.6 mm (= R5.2)**; H1 needs 11 mm for x2.05 | eye longer by the stretch on each leg (string maker); mass about +0.5 g (+3 %), I +2 %; must clear the cam's swept envelope (limbs, tip clamps, cable) at every pose, not checked here; the R0.2 root at the far end is now the tension side (FE) |
+| **oval / stadium post stretched away from the pull** (main toward 86 deg, H1 toward 82 deg), near side unchanged, `docs/dryfire/stadium_post.py` (main option) | cutter clearance unchanged for any stretch to 12 mm: main 0.29 mm, H1 0.40 mm at c 0.2 (today's tight spots, on the unchanged side; fits at 0.2 per side, main not at 0.3); the far side is free. Main root section modulus (scaled, solid stadium): x1.25 at 3.2 mm (margin 1.0 with the stop pair), x1.56-1.66 at 4.3-4.6 mm (enough for today's unstopped 222.5 kN peak, b E35 to E40), x2.11 at 5.7 mm (= R5.2); H1 x1.23 at 6.2 mm, x2.11 at 11.3 mm | eye longer by the stretch on each leg (string maker); mass about +0.5 g (+3 %), I +2 %; must clear the cam's swept envelope (limbs, tip clamps, cable) at every pose, not checked here; the R0.2 root at the far end is now the tension side (FE) |
 | move the neighbouring wall (lobe rim at 190-240 deg for the main post, R11 disc at 270-320 deg for H1) | about 1:1 in R per mm moved | the main post's neighbour is the primary track entry (R10 dead-end corner), the H1's is the cable disc: both change the string paths; re-solve draw_force |
-| shallower groove arc | covered by "eye's arc only" (221-227 deg is what the cord needs) | - |
+| groove only on the cord's arc (leave it out between the legs) | none: the arc it may skip (main 251-281, H1 235-289 deg) is not where the tight spot is (216 / 292 deg) | - |
 | cutting in another order (groove before the neighbouring wall is finished) | none for the shank (it still has to pass the finished wall's flange layer) unless the wall is cut after the groove, which means the wall's own groove is cut later with the post standing: same gap | not useful |
-| **2 mm shank** | every clearance term holds the shank radius once, so the largest R grows by 1.0 mm: main R5.33 (eye's arc), R5.09 (all round); H1 +1.0 (geometric, same model) | bending of a carbide Ø2 neck, 6 mm reach, at a 21 N cutting force (Kc 700 MPa x 3 mm x 0.01 mm chip, assumed): 3.2 um (Ø3: 0.6 um); at 10 mm reach 15 um; bending stress 160 MPa: fine, but chatter-prone on a hobby spindle; a standard catalogue item only for small heads (check the Ø6.4 x 3.0 full-radius head on a Ø2 neck exists) |
+| **2 mm shank** | every clearance term holds the shank radius once, so the largest R grows by 1.0 mm: main R5.09 (x2.07, about DRY-PAST's R5.2; enough for the unstopped dry fire), H1 R9.21 (x1.52) (geometric, same model) | bending of a carbide Ø2 neck, 6 mm reach, at a 21 N cutting force (Kc 700 MPa x 3 mm x 0.01 mm chip, assumed): 3.2 um (Ø3: 0.6 um); at 10 mm reach 15 um; bending stress 160 MPa: fine, but chatter-prone on a hobby spindle; a standard catalogue item only for small heads (check the Ø6.4 x 3.0 full-radius head on a Ø2 neck exists) |
 
 ### B.5 A wider post and the string
 
-The eye loop (throat -> round the post -> throat, D = 12 mm): R4.0 37.92 mm; R4.33 39.18 (+1.26); R4.65 40.33
-(+2.41); R5.2 42.63 (+4.71); stadium: +2 x stretch. If the eye is made to the new size the throat stays where it is,
+The eye loop (throat -> round the post -> throat, D = 12 mm): R4.0 37.92 mm; R4.09 38.27 (+0.35); R4.39 39.43
+(+1.51); R5.2 42.63 (+4.71); stadium: +2 x stretch (3.2 mm: +6.4). If the eye is made to the new size the throat stays where it is,
 and the string beyond it, the draw curve and the brace are unchanged. If the old string is fitted, the throat moves
-toward the track by about half the loop change: -0.63 mm (R4.33) to -2.36 mm (R5.2) per primary half, which pushes
+toward the track by about half the loop change: -0.18 mm (R4.09) to -2.36 mm (R5.2), -3.2 mm (stadium 3.2) per primary half, which pushes
 the limb strain up (0.77 % hard limit at full draw: TWIN-FIX4 measured 0.0226 %/mm on the cable; the primary is of the
 same order). To re-solve after any post change: draw_force (brace, full-draw and rear-stop strain, hand force),
 shot_dynamics (the post-to-R10 tangent changes slightly), the cam mass properties, FE-CAM on the new post, and the
@@ -314,9 +320,9 @@ stop: with the stiffest tip pad Tp is still 1192 N, 1.8x the shot's 664 N.
   the bolt speed is unchanged to 0.02 m/s, and the shot's peaks drop (154 gr Ts 1369 -> 1150 N, axle 1772 -> 1496 N).
   Gabriel's "touch only gently": 0.5-1.2 kN of pad force per touch is wear and noise, not a load issue (DRY-FIX: pad
   life).
-- Scaled margins with the pair (2000 / 4 + 2000 / 3) at (b) E35 222.5: post root 0.80 at R4.0, **1.01 at R4.33**
-  (eye's-arc groove); H1 root 0.81 at R8 (x1.50 section available at R9.15: about 1.2, FE needed: FE-CAM's lobe and
-  step); Tensioner wing (b) 1.69, C 1.29 at C E40's 1626 N; CableKnob 1.45 / 1.43; LimbClamp wall 1.40 at axle 2061 N, 1.36 at 2118 N.
+- Scaled margins with the pair (2000 / 4 + 2000 / 3) at (b) E35 222.5: post root 0.80 at R4.0, 0.86 at R4.09 (the
+  largest round post the 3 mm shank allows), **1.0 as a stadium stretched 3.2 mm**; H1 root 0.81 at R8, 0.87 at R8.21
+  (stadium 6.2 mm for 1.0; FE needed: FE-CAM's lobe and step); Tensioner wing (b) 1.69, C 1.29 at C E40's 1626 N; CableKnob 1.45 / 1.43; LimbClamp wall 1.40 at axle 2061 N, 1.36 at 2118 N.
 - Where the string stopper sits: the string centre passes over the BoltGuide (string bottom z 24.0); pads beside the
   bolt (abs y 3-8, z 23-26.5) at 4 mm in front of the brace string (x about -38.6), on the BoltGuide front or the
   mid plates' top (SliderBody_MidPlateV2, z top 23.0). They must clear the bolt's vanes (BoltFletch z from 26.64: 0.1
@@ -363,8 +369,12 @@ stop: with the stiffest tip pad Tp is still 1192 N, 1.8x the shot's 664 N.
 6. **Cutter model: full-radius T-slot head of the minimum size for the shank**, Rh = 3.0 + c. A larger head only
    moves the axis out and loses clearance; a smaller one cannot pass the flange. "Other material" = slice regions not
    containing the post centre (robust to faceting; the first version with a fitted disc reported mesh slivers).
-7. **The groove needs only the eye's bearing arc** (pull direction fixed on the cam by the throat). This is the
-   option that disturbs least (CAM path only) and it moves the tight spot out of the cutter's way.
+7. **The groove runs wherever the eye's cord is inside the flange circle, plus 5 deg run-out** (the eye's bearing
+   arc and each straight leg until its cord band clears the flange: main all but 251-281 deg, H1 all but 235-289 deg).
+   The first version stopped the groove at the legs' tangent points and claimed R4.33 / R9.15 (audit 12-12: the legs
+   cross the uncut post at the tight spot). With the tight spot inside the groove's arc, the round post stays at R4.09
+   / R8.21 and **the stadium stretched away from the pull becomes the main option** (near side, legs and tight spot
+   unchanged). Alternatives: a 2 mm shank (R5.09, a tooling question) or moving the lobe / disc (changes string paths).
 8. **Stop modelled as a pad on the limbs entering the bow's potential, spring only**; the string stopper through the
    existing `drag` hook. No change to the model code. Alternative: a new model term with damping (not needed for the
    inbound peak; a damper only lowers it).
@@ -383,9 +393,11 @@ stop: with the stiffest tip pad Tp is still 1192 N, 1.8x the shot's 664 N.
    the gap tolerance (1 mm of beta = 0.46 mm at the tip moves Ts by 250-500 N); swept envelope of limbs and cams.
 3. **Then the string stopper**: its seat (BoltGuide front or mid plates), clearance to the vanes (0.1 mm today) and to
    the carriage teeth when the carriage picks up the string at brace; 3.1 kN into its mount.
-4. **Then the cam post** at Tp 1119-1135 N: R4.33 round with the groove on the eye's arc only (the 3 mm shank fits with
-   0.2 mm per side), FE; fallback the stadium stretched about 1-2 mm toward 86 deg.
-5. **Then the H1 boss and lobe** at Ts 1574-1626 N: R9.15 boss on the eye's arc, plus FE-CAM's z 0 step fillet; FE.
+4. **Then the cam post** at Tp 1119-1135 N: the stadium stretched about 3.2-3.5 mm toward 86 deg (near side unchanged,
+   the 3 mm shank fits with 0.29 mm per side; eye +3.2-3.5 mm per leg; swept-envelope check), FE. A round post only
+   reaches R4.09 with the 3 mm shank (margin 0.86 scaled); R5.09 if a 2 mm shank is accepted.
+5. **Then the H1 boss and lobe** at Ts 1574-1626 N: R8.21 is the round limit (x1.08); a stadium boss toward 82 deg
+   (6.2 mm for x1.23) or the stop alone, plus FE-CAM's z 0 step fillet; FE.
 6. **Tensioner, CableKnob, LimbClamp wall** re-checked at Ts 1626 / axle 2118 N (scaled: 1.29 / 1.43 / 1.36).
 7. **The no-bolt blocker** (C.4): pawl on the sear, finger in the BoltGuide floor, latch checks at 517 / 600 N.
 8. Shot loads with both pads touching (154 gr Ts 1150 N) are lower than today's 1404: the cam may keep its shot design.
