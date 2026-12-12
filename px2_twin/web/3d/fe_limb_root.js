@@ -40,15 +40,22 @@ function ring(lift = LIFT) {
 }
 
 // Columns of the patch: the union grid thinned where every state's field is linear along the limb to within
-// THIN_TOL_PCT at every n level (a fraction of a colour band), keeping each state's own max and min column, so the
-// drawn peaks stay the tables', and the column at the pose rule's boundary (root s 0, tip a 0). Span length: at most
-// THIN_MAX_MM where the limb bends (root s > 0, tip a < 0: the chord of the posed limb then sags under 0.01 mm);
-// where the patch rides rigidly (root s <= 0 stays at the CAD pose, tip a >= 0 rides the tip) a span is kept while the
-// CAD centreline sags under THIN_SAG_MM from its chord (spanOk). LIMB-ROOT-TWIN: the patches' share of the FE-on sample
-// step is proportional to their triangles (SwiftShader, fe_check dmesh.sample_ratio_ok, decision 10).
-const THIN_TOL_PCT = 0.003;
-const THIN_MAX_MM = 2.0;
-const THIN_SAG_MM = 0.01;
+// THIN_TOL_PCT at every n level (1/6 of a 0.06 % colour band: a band edge moves by at most a sixth of a band), keeping
+// each state's own max and min column, so the drawn peaks stay the tables', and the column at the pose rule's boundary
+// (root s 0, tip a 0). Span length: a span is kept while the posed limb sags from its chord by no more than
+// THIN_SAG_MM, the patch ring's own chord sag across the R 2.5 rounds (the same faceting along the limb as across it):
+// the CAD centreline's sag (spanOk, sampled on the posed-at-CAD limb) plus, where the limb bends (root s > 0,
+// tip a < 0), the bending sag kappa L^2 / 8 with kappa = the largest |eps| of every state / c (LIMB-ROOT's own data,
+// 0.88 % / 2.5 mm = 0.0035 /mm). LIMB-ROOT-TWIN: the patches' share of the FE-on sample step is proportional to their
+// triangles (SwiftShader, fe_check dmesh.sample_ratio_ok, decisions 10-11).
+const THIN_TOL_PCT = 0.01;
+const THIN_SAG_MM = (RR + LIFT) * (1 - Math.cos(TAU / (2 * (NR - 1)))); // 0.048 mm
+
+export function bendKappa(D) {
+  let e = 0;
+  for (const st of Object.values(D.states)) for (const k of ["root", "tip"]) for (const r of st[k].eps_pct) for (const v of r) e = Math.max(e, Math.abs(v));
+  return e / 100 / RR;
+}
 
 export function thinColumns(X, D, kind, spanOk = null) {
   const nX = X.length;
@@ -77,9 +84,12 @@ export function thinColumns(X, D, kind, spanOk = null) {
     keep.add(iW);
     V.push(rows);
   }
+  const kappa = bendKappa(D);
   const ok = (i, j) => {
-    if (free(X[i], X[j]) || !spanOk) { if (X[j] - X[i] > THIN_MAX_MM + 1e-9) return false; }
-    else if (!spanOk(X[i], X[j])) return false;
+    const L = X[j] - X[i];
+    const budget = THIN_SAG_MM - (free(X[i], X[j]) ? (kappa * L * L) / 8 : 0);
+    if (budget < 0) return false;
+    if (spanOk && !spanOk(X[i], X[j], budget)) return false;
     for (let q = i + 1; q < j; q++) {
       if (keep.has(q)) return false;
       const t = (X[q] - X[i]) / (X[j] - X[i]);
@@ -166,15 +176,15 @@ export class LimbRootView {
     const all = new Set();
     for (const stn of Object.keys(D.states)) for (const x of D.states[stn][kind].x) all.add(x);
     const base = kind === "root" ? lb.s0 : lb.sT;
-    // rigid spans: the CAD centreline's sag from the chord, sampled every 0.25 mm (the field grid)
-    const spanOk = (x0, x1) => {
+    // the CAD centreline's sag from the chord within the budget, sampled every 0.25 mm (the field grid)
+    const spanOk = (x0, x1, budget) => {
       const a = anim.cadLimbPoint(lb, base + x0, 0), b = anim.cadLimbPoint(lb, base + x1, 0);
       const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
       if (L < 1e-9) return true;
       const n = Math.max(2, Math.ceil((x1 - x0) / 0.25));
       for (let k = 1; k < n; k++) {
         const q = anim.cadLimbPoint(lb, base + x0 + ((x1 - x0) * k) / n, 0);
-        if (Math.abs((q[0] - a[0]) * dy - (q[1] - a[1]) * dx) / L > THIN_SAG_MM) return false;
+        if (Math.abs((q[0] - a[0]) * dy - (q[1] - a[1]) * dx) / L > budget) return false;
       }
       return true;
     };
