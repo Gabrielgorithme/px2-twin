@@ -134,9 +134,8 @@ Done: options (table), f_R300e drawn, saved, STEP, snapshot classified, machinin
 f_R300 full, mesh ×2, rear stop, soft (the reason for the switch).
 
 Left (session 3):
-1. Check the queue first: `f300e_soft` (f_R300e full, soft material) was submitted at 04:02; its result may already be
-   cached under `C:\PX2work\fe_cache\limb_crown2_<hash>\`. Re-running a batch never relaunches a finished solve that was
-   copied back. A solve the runner finished after this session stopped is not copied back; it is solved again.
+1. f_R300e full with soft material is done (−0.693 %, in the table; cached). This session left only two f_R300
+   requests (stiff, cushion) on Winder from a stopped batch; they are no longer needed.
 2. Verification on Winder: `PYTHONPATH=. python docs/fe/limb_crown/run_options.py f300e_ver 2` (mesh ×2, soft cached,
    stiff, cushion, rear stop soft), then `f300e_fields` (brace, shot, full_E40, rear_stop_E40). Verdict: every full-draw case
    ≤ −0.70 % by the decomposition. If soft or E 40 fails, `needs_human` with the numbers (or a 4.3° face if it still
