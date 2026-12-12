@@ -183,6 +183,25 @@ same order as the limb mesh's own deformation. Nothing is synced while FE stress
    for the p50 ≤ 0.05 mm limit, so the limb would show through along the rounds, beyond what the polygon offset
    covers); 7 points (−22 % triangles, sag 0.085 mm: not needed once the gate passed); loosening 1.15 (not authorised).
 
+12. **The end pole found on the extended centreline, not from the limb rig's stations (continuation 4).** The "race"
+   of continuation 3 was not a race in the run diagnosed here. A probe in the browser check showed the off vertex
+   (root s −42.75 and tip a +1, both column 2, ring point 1) belonged to a column whose 18 ring points all had
+   offset n = 0: decision 11 (c) had squeezed the whole column flat. `Animator`'s `project2` clamps every station
+   to the CAD centreline's own length, and that centreline stops short of both limb ends (the end pairs are
+   dropped). So `min / max(lb.st)` were the centreline's ends: s −28 at the root (x −313.5) and about a +1 at the tip,
+   not the poles. Every root column behind s −28 and every tip column past a ≈ 1 became a zero-width ribbon inside
+   the limb, which showed through there. Fix: `LimbRootView._endPole` projects the CAD limb's vertices on the
+   centreline extended straight past its ends (`cadLimbPoint`'s own extension). Root pole at s −58.004 (Python check
+   on the GLB, `scratch/ringprobe.py`), so only the columns within R 2.5 of it are squeezed, as 11 (c) meant. The
+   tip pole lies beyond a 17 (limb end x −58.6), so no tip column is squeezed. At the CAD pose the full ring of
+   these columns lies on the GLB limb within 0.1-0.2 mm (surface sampled at ~0.3 mm).
+   Alternatives: unclamp `project2` (rejected: it also drives the limb's own pose stations, outside this fix); drop
+   the squeeze (rejected: the s −58 corners stand 0.85 mm proud again).
+   `LimbRootView.state()` now also reports per limb whether the patch rig is the animator's current one
+   (`diag.current`, serials, centreline start), and the browser check keeps it in each row, so a real rig race (run 1
+   of continuation 3, on 79cab31a before 11 (c), had the whole tip patch 11-16 mm off) would now show as
+   `current: false`.
+
 ## Tests
 Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader):
 - `px2_twin/web/3d/test_limb_root_twin.py -k browser` on commit "eight patches in one mesh": **passed** (20 min,

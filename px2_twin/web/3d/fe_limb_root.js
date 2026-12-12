@@ -178,11 +178,14 @@ export class LimbRootView {
     anim.cadLimbPoint(lb, 0, 0);
     const L = lb._cad.L;
     const sR = kind === "root" ? 0 : L[L.length - 1];
-    const q = anim.cadLimbPoint(lb, sR, 0);
+    // the extension's direction (+s), from two of its points (cadLimbPoint's [2], [3] are the normal, not the tangent)
+    const q = anim.cadLimbPoint(lb, sR, 0), b = anim.cadLimbPoint(lb, kind === "root" ? sR - 1 : sR + 1, 0);
+    const k = kind === "root" ? 1 : -1;
+    const ux = k * (q[0] - b[0]), uy = k * (q[1] - b[1]);
     const P = lb.P0;
     let e = kind === "root" ? Infinity : -Infinity;
     for (let v = 0; v < P.length / 3; v++) {
-      const s = sR + (P[3 * v] - q[0]) * q[2] + (P[3 * v + 1] - q[1]) * q[3];
+      const s = sR + (P[3 * v] - q[0]) * ux + (P[3 * v + 1] - q[1]) * uy;
       e = kind === "root" ? Math.min(e, s) : Math.max(e, s);
     }
     return e;
