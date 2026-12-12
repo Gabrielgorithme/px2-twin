@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -275,11 +276,79 @@ def knob_eye() -> dict:
         _KNOB_EYE = {
             "r_mm": float(arc["r"]), "throat_mm": float(d), "loop_mm": float(g["lengths"]["LoadCableP_ext"]["knob_eye_loop"]),
             "dz_mm": float(eye["z"]) - float(span["z"]),
+            "z_mm": float(eye["z"]),  # TWIN-FIX4: the eye's (and the throat's) CAD height, the knob groove mid-plane
             "wrap_deg": 360.0 - 2.0 * math.degrees(math.acos(float(arc["r"]) / d)),
             "source": "docs/cad/CAD-STR/string_geometry.json LoadCableP_ext (Path_EyeKnob, Path_SpanFree or Path_Span, lengths.knob_eye_loop)",
             "provenance": "assumed (CAD-STR cord centreline on the R7.5 x R1.5 knob groove)",
         }
     return _KNOB_EYE
+
+
+_CAM_ENDS: dict | None = None
+# CAD-STR's Load pose (docs/established/CAD-STR.md): full draw, axle B(-65.0747, 84.2725), cam angle 175.0747 deg.
+# The *_ext string paths are drawn in that pose, so p_cam = R(-phi) (p_B - axle) brings them into the cam frame.
+_CADSTR_LOAD_AXLE = (-65.0747, 84.2725)
+_CADSTR_LOAD_PHI = 175.0747
+
+
+def cam_ends() -> dict:
+    """TWIN-FIX4 item 4 (Gabriel 12-11 "the main string doesn't fully wrap around the cam and come to its attach
+    point"): the string ends past the cam tracks, in the cam frame (left cam; the right one is its mirror in y), from
+    CAD-STR (docs/cad/CAD-STR/string_geometry.json, Load configuration):
+      primary: Path_EndPlus after the R32.836 track arc (the R9.836 turn and the straight to the eye's throat), then
+               Path_EyePlus round the R3.559 end post;
+      cable:   Path_EyeH1 round the R7.682 H1 post, its throat at the served cable track's anchor end.
+    The page draws each from the served track's anchor end (index 0, where the string model's wrap ends) to the throat,
+    then the eye: tangent legs from the throat to the post circle and the arc round its far side."""
+    global _CAM_ENDS
+    if _CAM_ENDS is None:
+        src = Path(__file__).resolve().parents[2] / "docs" / "cad" / "CAD-STR" / "string_geometry.json"
+        g = json.loads(src.read_text(encoding="utf-8"))
+        ax, ay = _CADSTR_LOAD_AXLE
+        ph = math.radians(_CADSTR_LOAD_PHI)
+        c, s = math.cos(ph), math.sin(ph)
+
+        def tc(p):
+            x, y = p[0] - ax, p[1] - ay
+            return [round(x * c + y * s, 4), round(-x * s + y * c, 4)]
+
+        def sk(part):
+            return {k["name"]: k for k in g["parts"][part]["sketches"]}
+
+        def arc_pts(sg, n=24):
+            cx, cy = sg["c"][:2]
+            a0 = math.atan2(sg["p0"][1] - cy, sg["p0"][0] - cx)
+            a1 = math.atan2(sg["p1"][1] - cy, sg["p1"][0] - cx)
+            da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi  # the short way (these turns are < 180 deg)
+            return [tc((cx + sg["r"] * math.cos(a0 + da * k / n), cy + sg["r"] * math.sin(a0 + da * k / n))) for k in range(n + 1)]
+
+        def eye(e):
+            a = next(x for x in e["segs"] if x["k"] == "A")
+            return {"throat": tc(e["segs"][0]["p0"]), "post_c": tc(a["c"]), "post_r": float(a["r"])}
+
+        pr = sk("LoadPrimaryString_ext")
+        segs = pr["Path_EndPlus"]["segs"]
+        it = next(i for i, x in enumerate(segs) if x["k"] == "A" and abs(x["r"] - 32.836) < 0.01)
+        tail: list = []
+        for x in segs[it + 1:]:
+            pts = arc_pts(x) if x["k"] == "A" else [tc(x["p0"]), tc(x["p1"])]
+            tail.extend(pts if not tail else pts[1:])
+        prim = {"tail": tail, "track_end_cad": tc(segs[it]["p1"]), **eye(pr["Path_EyePlus"])}
+        ca = sk("LoadCableP_ext")
+        # The twin's cable track runs on round the disc past the point where the CAD cable leaves it for the H1 eye
+        # (its anchor end is 4.0-4.1 mm from the CAD throat, 11.8 mm from the post centre against the CAD's 12.0): a
+        # straight back to the CAD throat would fold the cable back on itself. The eye starts at the model's anchor
+        # (the track end, where the string model's cable ends) and goes round the CAD H1 post.
+        cab = {"tail": [], "throat_at_track_end": True, **eye(ca["Path_EyeH1"])}
+        _CAM_ENDS = {
+            "primary": prim, "cable": cab,
+            "z_from": "the string's own plane (its tube's z at the tangent point), as the cam wrap",
+            "pose": {"axle_B": list(_CADSTR_LOAD_AXLE), "phi_deg": _CADSTR_LOAD_PHI},
+            "source": "docs/cad/CAD-STR/string_geometry.json (LoadPrimaryString_ext Path_EndPlus / Path_EyePlus, "
+                      "LoadCableP_ext Path_EyeH1), in the cam frame through CAD-STR's Load pose",
+            "provenance": "from CAD (CAD-STR cord centrelines)",
+        }
+    return _CAM_ENDS
 
 
 @app.get("/api/twin/mechanism_geometry")
@@ -289,7 +358,7 @@ def twin_mechanism_geometry(build: str = DEFAULT_BUILD):
     from px2_twin.twin.service import SERVICE, NotReady
 
     try:
-        return {**SERVICE.mechanism_geometry(build), "knob_eye": knob_eye()}
+        return {**SERVICE.mechanism_geometry(build), "knob_eye": knob_eye(), "cam_ends": cam_ends()}
     except NotReady as exc:
         return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
                                                       "progress": exc.progress, "retry_after_s": 2})
@@ -383,6 +452,14 @@ def fe_fields_scale(req: FEScaleRequest):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+    # TWIN-FIX4 item 2: compute_fe_scales took 1.8-4.7 s in-process under load. Its answer depends only on the
+    # timeline body (the build's answer for this request), the request and the FE field files, so it is kept by
+    # (request, body hash, field-file signature); the FE self-check's fallback asks again what the page asked first.
+    key = (req.model_dump_json(), hashlib.sha1(body.encode("utf-8") if isinstance(body, str) else body).hexdigest(),
+           _fe_files_signature())
+    hit = _FE_SCALE_CACHE.get(key)
+    if hit is not None:
+        return hit
     payload = json.loads(body)
     res = compute_fe_scales(
         payload, sample_index=req.sample_index, include_samples=req.include_samples,
@@ -391,8 +468,33 @@ def fe_fields_scale(req: FEScaleRequest):
     if req.compact:
         from px2_twin.twin.fe_fields import compact_scales
 
-        return compact_scales(res)
+        res = compact_scales(res)
+    while len(_FE_SCALE_CACHE) >= 16:
+        _FE_SCALE_CACHE.pop(next(iter(_FE_SCALE_CACHE)))
+    _FE_SCALE_CACHE[key] = res
     return res
+
+
+_FE_SCALE_CACHE: dict[tuple, Any] = {}
+
+
+_FE_SIG: list = [0.0, None]
+
+
+def _fe_files_signature() -> tuple:
+    """Size and mtime of every field meta file and manifest (a re-exported field changes the key). Stat-ing the 320
+    files takes 0.3-0.4 s on a loaded PC, so the signature is re-read at most every 10 s."""
+    import time
+
+    from px2_twin.twin.fe_fields import FE_FIELDS_DIR
+
+    now = time.monotonic()
+    if _FE_SIG[1] is None or now - _FE_SIG[0] > 10.0:
+        files = [*FE_FIELDS_DIR.glob("*/*.json"), *FE_FIELDS_DIR.glob("*/*.f16"), *FE_FIELDS_DIR.glob("manifest*.json"),
+                 *FE_FIELDS_DIR.glob("manifest.d/*.json")]
+        _FE_SIG[1] = tuple(sorted((f.name, f.parent.name, st.st_size, st.st_mtime_ns) for f in files for st in (f.stat(),)))
+        _FE_SIG[0] = now
+    return _FE_SIG[1]
 
 
 @app.get("/api/fe_check/{part_dir}/{name}")

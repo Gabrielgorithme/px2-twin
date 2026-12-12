@@ -321,6 +321,7 @@ export class Animator {
     this.look = "realistic";
     this.wrapGeo = null; // TWIN-GAB4: mechanism_geometry cam tracks (cam frame) + knob_eye (CAD-STR); null = no wrap drawn
     this.wraps = {}; // key -> { key, part: "cam" | "knob", kind, tb, side, mesh, n, points, length_mm, angle_deg }
+    this.ends = {}; // TWIN-FIX4 item 4: key -> { key, kind, tb, side, mesh, n, points, wrap } (string end to its cam post eye)
     this.knobs = null; // side -> knob centre [x, y, z] of the mesh's CableKnob bodies (static parts)
     for (const [id, p] of Object.entries(map.parts)) {
       const nodes = p.nodes.map((n) => byNode[n]).filter(Boolean);
@@ -481,7 +482,7 @@ export class Animator {
   //     frame's cam tangent point.
   setWrapGeometry(mg) {
     this.wrapGeo = mg?.cam?.primary?.length > 1 && mg?.cam?.cable?.length > 1
-      ? { primary: mg.cam.primary, cable: mg.cam.cable, knob: mg.knob_eye || null } : null;
+      ? { primary: mg.cam.primary, cable: mg.cam.cable, knob: mg.knob_eye || null, ends: mg.cam_ends || null } : null;
     this.buildWraps();
   }
 
@@ -491,6 +492,11 @@ export class Animator {
       w.mesh.geometry.dispose();
     }
     this.wraps = {};
+    for (const e of Object.values(this.ends || {})) {
+      this.group.remove(e.mesh);
+      e.mesh.geometry.dispose();
+    }
+    this.ends = {};
     if (!this.wrapGeo) return;
     for (const tb of Object.values(this.tubes)) {
       const side = tb.sid.endsWith("_left") ? "left" : tb.sid.endsWith("_right") ? "right" : null;
@@ -505,6 +511,16 @@ export class Animator {
         mesh.visible = false;
         this.group.add(mesh);
         this.wraps[w.key] = { ...w, kind, tb, side, mesh, n: 0, points: null, length_mm: null, angle_deg: null };
+      }
+      // TWIN-FIX4 item 4: the string's end past the track (CAD-STR), to its eye round the cam post. Kept out of
+      // this.wraps so the wrap tubes (and their length check against the string model) are unchanged.
+      if (this.wrapGeo.ends?.[kind]) {
+        const mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.tubeMaterial(true));
+        mesh.name = `tube:end:${tb.sid}`;
+        mesh.userData = { endOf: tb.sid, part: "cam_end" };
+        mesh.visible = false;
+        this.group.add(mesh);
+        this.ends[`end:${tb.sid}`] = { key: `end:${tb.sid}`, kind, tb, side, mesh, n: 0, points: null, wrap: `wrap:${tb.sid}` };
       }
     }
   }
@@ -559,6 +575,91 @@ export class Animator {
       w.mesh.visible = true;
       w.points = pts;
     }
+    for (const e of Object.values(this.ends || {})) {
+      const w = this.wraps[e.wrap];
+      const pts = w && w.points && w.mesh.visible ? this.camEnd(e, w) : null;
+      if (!pts) {
+        e.mesh.visible = false;
+        e.points = null;
+        continue;
+      }
+      if (e.n !== pts.length || e.d !== e.tb.diameter) {
+        e.mesh.geometry.dispose();
+        e.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
+        e.n = pts.length;
+        e.d = e.tb.diameter;
+      }
+      const g = e.mesh.geometry;
+      tubePositions(pts, e.tb.diameter / 2, this.tubeRadial, g.attributes.position.array);
+      g.attributes.position.needsUpdate = true;
+      g.computeVertexNormals();
+      g.computeBoundingSphere();
+      e.mesh.material = e.tb.mesh.material;
+      e.mesh.visible = true;
+      e.points = pts;
+    }
+  }
+
+  // TWIN-FIX4 item 4 (Gabriel 12-11): the string from the track's anchor end (index 0, where the cam wrap and the
+  // string model's wrap end) to its eye on the cam post, in the cam frame from CAD-STR (server cam_ends): the CAD
+  // path past the track (primary: the R9.836 turn and the straight to the throat), its start shifted onto the served
+  // track's end and the shift faded to 0 at the throat; then the eye: tangent legs from the throat to the post circle
+  // and the arc round its far side (as the knob eye). Placed by the same cam pose as the wrap, mirrored for the right.
+  camEnd(e, w) {
+    const E = this.wrapGeo.ends[e.kind], tr = this.wrapGeo[e.kind];
+    if (!E || !tr || !w.M) return null;
+    const t0 = tr[0], T = E.tail || [], Kc = E.post_c, r = E.post_r;
+    const F = E.throat_at_track_end ? [t0[0], t0[1]] : E.throat; // cable: the eye starts at the model's anchor
+    const C = [[t0[0], t0[1]]];
+    if (E.throat_at_track_end) {
+      e.shift_mm = Math.hypot(t0[0] - E.throat[0], t0[1] - E.throat[1]); // model anchor to the CAD throat
+    } else if (T.length) {
+      const dx = t0[0] - T[0][0], dy = t0[1] - T[0][1];
+      const L = [0];
+      for (let j = 1; j < T.length; j++) L.push(L[j - 1] + Math.hypot(T[j][0] - T[j - 1][0], T[j][1] - T[j - 1][1]));
+      const tot = L[L.length - 1] || 1;
+      for (let j = 1; j < T.length; j++) C.push([T[j][0] + dx * (1 - L[j] / tot), T[j][1] + dy * (1 - L[j] / tot)]);
+      e.shift_mm = Math.hypot(dx, dy);
+    } else {
+      C.push([F[0], F[1]]);
+      e.shift_mm = 0;
+    }
+    e.lead_n = C.length; // points up to the throat
+    let ux = F[0] - Kc[0], uy = F[1] - Kc[1];
+    const d = Math.hypot(ux, uy) || 1;
+    ux /= d;
+    uy /= d;
+    const beta = Math.acos(Math.min(1, r / d)), a0 = Math.atan2(uy, ux), nArc = 40;
+    for (let j = 0; j <= nArc; j++) {
+      const a = a0 + beta + (2 * Math.PI - 2 * beta) * (j / nArc);
+      C.push([Kc[0] + r * Math.cos(a), Kc[1] + r * Math.sin(a)]);
+    }
+    C.push([F[0], F[1]]);
+    const sg = w.sg, z = w.z, v = new THREE.Vector3();
+    const out = C.map((p) => {
+      v.set(p[0], sg * p[1], 0).applyMatrix4(w.M);
+      return [v.x, v.y, z];
+    });
+    v.set(Kc[0], sg * Kc[1], 0).applyMatrix4(w.M);
+    e.post_B = [v.x, v.y, z];
+    e.post_r = r;
+    e.length_mm = polyLen(out);
+    return out;
+  }
+
+  // Numbers of the string ends as drawn at the last update (TWIN-FIX4 item 4).
+  endReport() {
+    const out = {};
+    for (const e of Object.values(this.ends || {})) {
+      const P = e.points, w = this.wraps[e.wrap];
+      out[e.key] = {
+        side: e.side, kind: e.kind, visible: e.mesh.visible, n: P ? P.length : 0, drawn_mm: P ? e.length_mm : null,
+        first: P ? P[0] : null, wrap_last: w && w.points ? w.points[w.points.length - 1] : null,
+        throat: P ? P[e.lead_n - 1] : null, post_B: P ? e.post_B : null, post_r: P ? e.post_r : null,
+        eye: P ? P.slice(e.lead_n, P.length - 1) : null, shift_mm: P ? e.shift_mm : null,
+      };
+    }
+    return { idx: this.state.idx, ends: out };
   }
 
   // Numbers of the wraps as drawn at the last update (no screenshots needed to check them).
@@ -572,6 +673,8 @@ export class Animator {
         offset_mm: P ? w.offset_mm : null, first: P ? P[0] : null, last: P ? P[P.length - 1] : null,
         shape_end: w.tb.points ? (w.part === "cam" ? w.tb.points[w.tb.points.length - 1] : w.tb.points[0]) : null,
         pose: P && w.pose ? { origin_B: w.pose.origin_B, angle_deg: w.pose.angle_deg } : null,
+        sim_post: w.part === "knob" ? w.tb.simPost || null : undefined,
+        throat: P && w.part === "knob" ? w.throat : undefined, knob_centre: P && w.part === "knob" ? w.knob_centre : undefined,
       };
     }
     return { idx: this.state.idx, wraps: out };
@@ -586,6 +689,9 @@ export class Animator {
     const tp = w.tb.points[w.tb.points.length - 1];
     w.pose = pose; // the pose used (held from an earlier sample where this one has none, as the cam mesh)
     const M = poseMatrix(pose), Mi = M.clone().invert();
+    w.M = M; // TWIN-FIX4 item 4: the string end (camEnd) is placed by the same pose, side and plane
+    w.sg = sg;
+    w.z = tp[2];
     const q = new THREE.Vector3(tp[0], tp[1], pose.origin_B[2]).applyMatrix4(Mi);
     const qx = q.x, qy = sg * q.y;
     let best = Infinity, k = 0, f = 0;
@@ -624,15 +730,11 @@ export class Animator {
   // Knob eye: throat on the line knob centre -> cam tangent point, tangent legs to the groove circle, arc round the
   // far side (the CAD-STR teardrop, rigid: its length is the CAD-STR knob_eye_loop).
   knobEye(w) {
-    const K = this.knobCentre(w.side), e = this.wrapGeo.knob;
-    if (!K || !e) return null;
     const P = w.tb.points;
-    const T = P[P.length - 1], z = P[0][2] + (e.dz_mm || 0);
-    let ux = T[0] - K[0], uy = T[1] - K[1];
-    const un = Math.hypot(ux, uy) || 1;
-    ux /= un; uy /= un;
+    const th = this.knobThroat(w.side, P[P.length - 1], w.tb.simPost || P[0]);
+    if (!th) return null;
+    const { K, F, ux, uy, z } = th, e = this.wrapGeo.knob;
     const d = e.throat_mm, r = e.r_mm, beta = Math.acos(Math.min(1, r / d));
-    const F = [K[0] + d * ux, K[1] + d * uy, z];
     const a0 = Math.atan2(uy, ux);
     const out = [F];
     const nArc = WRAP_N - 2;
@@ -644,8 +746,25 @@ export class Animator {
     w.length_mm = polyLen(out);
     w.track_len_mm = e.loop_mm;
     w.angle_deg = 360 - 2 * THREE.MathUtils.radToDeg(beta);
-    w.offset_mm = Math.hypot(K[0] - P[0][0], K[1] - P[0][1]); // mesh knob centre to the contract's cable post
+    const sp = w.tb.simPost || P[0];
+    w.offset_mm = Math.hypot(K[0] - sp[0], K[1] - sp[1]); // mesh knob centre to the contract's cable post (sim)
+    w.throat = F;
+    w.knob_centre = K;
     return out;
+  }
+
+  // TWIN-FIX4 item 0 (Gabriel 12-11): the eye's throat, where the cable's free span leaves the eye. The eye turns
+  // about the knob, so its throat lies on the line knob centre -> cam tangent point T, throat_mm out from the centre,
+  // at the eye's CAD height (CAD-STR Path_EyeKnob z, the knob groove's mid-plane). Both the eye and the drawn cable
+  // leg start there, so loop, line and knob groove are one cable. null without the knob mesh or the CAD-STR eye.
+  knobThroat(side, T, post) {
+    const K = this.knobCentre(side), e = this.wrapGeo?.knob;
+    if (!K || !e || !T) return null;
+    let ux = T[0] - K[0], uy = T[1] - K[1];
+    const un = Math.hypot(ux, uy) || 1;
+    ux /= un; uy /= un;
+    const z = typeof e.z_mm === "number" ? e.z_mm : (post ? post[2] : T[2]) + (e.dz_mm || 0);
+    return { K, ux, uy, z, F: [K[0] + e.throat_mm * ux, K[1] + e.throat_mm * uy, z] };
   }
 
   // TWIN-UI2: the strings' diameters from the string spec (stringRun); the next frame redraws the tubes with them.
@@ -763,6 +882,17 @@ export class Animator {
       tb.basis = tb.held ? "held" : got.shape.basis;
       if (tb.held) held.push(tb.sid);
       else if (!isSim(tb.basis)) notSim.push(`${tb.sid} (${tb.basis})`);
+      // TWIN-FIX4 item 0: with the knob eye drawn, the cable leg starts at the eye's throat on the CAD knob (the
+      // contract leg starts at draw_force's point post; tb.simPost keeps it for the reports).
+      tb.simPost = null;
+      if (tb.role === "cable_secondary" && this.wrapsOn !== false && pts.length >= 2 && this.wrapGeo?.knob) {
+        const side = tb.sid.endsWith("_left") ? "left" : tb.sid.endsWith("_right") ? "right" : null;
+        const th = side ? this.knobThroat(side, pts[pts.length - 1], pts[0]) : null;
+        if (th) {
+          tb.simPost = [...pts[0]];
+          pts = [th.F, ...pts.slice(1)];
+        }
+      }
       this.drawTube(tb, pts, this.payload.samples[got.from]);
     }
     this.updateWraps(i, bl);
@@ -907,6 +1037,7 @@ export class Animator {
     for (const lb of Object.values(this.limbs)) this.restoreLimb(lb);
     for (const tb of Object.values(this.tubes)) tb.mesh.visible = tb.line.visible = false;
     for (const w of Object.values(this.wraps)) w.mesh.visible = false;
+    for (const e of Object.values(this.ends || {})) e.mesh.visible = false;
     this.state = { idx: null, held: [], notSim: [], cadPose: Object.keys(this.rigid) };
     return this.state;
   }

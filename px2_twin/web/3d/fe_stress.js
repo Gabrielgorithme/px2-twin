@@ -141,6 +141,76 @@ export function setFeDefine(m, name, on) {
   return true;
 }
 export const FE_HELD_DIM = 0.7; // the fade of held (support) vertices when the toggle is on
+// PERF-FE3 (Gabriel 12-12, option b): FE-coloured parts skip their hidden back faces when their mesh is closed and
+// outward-wound (feClosed). Set false to draw every FE part double-sided again (the pre-PERF-FE3 picture).
+export const FE_CULL_BACK = true;
+// FE parts kept double-sided even when closed (the PERF-FE3 per-part pixel check found their cull reaching past the rim)
+export const FE_CULL_KEEP = new Set([]);
+const closedCache = new WeakMap();
+const FE_CLOSED_TOL = 1e-6; // vertices closer than this fraction of the part's largest box side are one vertex
+// closed = the mesh bounds a solid with outward winding, which is what makes skipping back faces lossless: every
+// edge (vertices merged by position) is walked as often in one direction as in the other (edges where two lumps touch
+// may carry 4 or 6 triangles), an edge left unmatched is a T-junction crack (it lies along unmatched edges walked the
+// other way, so the crack has no width), and the enclosed signed volume is positive; null for an empty geometry
+export const feClosedInfo = (geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) => {
+  const pos = geom.attributes.position, idx = geom.index, nT = idx ? idx.count / 3 : pos.count / 3;
+  if (!nT) return null;
+  geom.computeBoundingBox();
+  const bb = geom.boundingBox, size = Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z), q = size * tol || 1e-9;
+  const ids = new Map(), vid = new Int32Array(pos.count), P = [];
+  for (let i = 0; i < pos.count; i++) {
+    const k = `${Math.round(pos.getX(i) / q)},${Math.round(pos.getY(i) / q)},${Math.round(pos.getZ(i) / q)}`;
+    let v = ids.get(k); if (v === undefined) { v = ids.size; ids.set(k, v); P.push([pos.getX(i), pos.getY(i), pos.getZ(i)]); } vid[i] = v;
+  }
+  const nV = ids.size, dir = new Map(); let degenerate = 0, vol = 0;
+  for (let t = 0; t < nT; t++) {
+    const i0 = idx ? idx.getX(3 * t) : 3 * t, i1 = idx ? idx.getX(3 * t + 1) : 3 * t + 1, i2 = idx ? idx.getX(3 * t + 2) : 3 * t + 2;
+    const a = vid[i0], b = vid[i1], c = vid[i2];
+    if (a === b || b === c || a === c) { degenerate++; continue; }
+    const [ax, ay, az] = P[a], [bx, by, bz] = P[b], [cx, cy, cz] = P[c];
+    vol += (ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)) / 6;
+    for (const [u, w] of [[a, b], [b, c], [c, a]]) { const k = u * nV + w; dir.set(k, (dir.get(k) || 0) + 1); }
+  }
+  let nonManifold = 0, flipped = 0; const loose = []; // unmatched directed edges [u, w] (one per unmatched walk)
+  for (const [k, n] of dir) {
+    const u = Math.floor(k / nV), w = k - u * nV, back = dir.get(w * nV + u) || 0;
+    if (n > 1 || back > 1) nonManifold++;
+    if (n > back) { for (let j = 0; j < n - back; j++) loose.push([u, w]); if (back) flipped++; }
+  }
+  // T-junction test: each unmatched edge u->w is covered, over its whole length, by unmatched edges walked w->u side
+  // that lie on its line (within 1e-4 of the part's size)
+  const eps = size * crackTol; let cracks = 0, open = 0;
+  const sub = (A, B) => [A[0] - B[0], A[1] - B[1], A[2] - B[2]], dot = (A, B) => A[0] * B[0] + A[1] * B[1] + A[2] * B[2];
+  for (const [u, w] of loose) {
+    const A = P[u], D = sub(P[w], A), L2 = dot(D, D), L = Math.hypot(D[0], D[1], D[2]), iv = [];
+    const onLine = (X) => { const r = sub(X, A), t = dot(r, D) / L2, e = sub(r, D.map((d) => d * t)); return dot(e, e) <= eps * eps ? t : null; };
+    for (const [u2, w2] of loose) {
+      if (u2 === u && w2 === w) continue;
+      const t0 = onLine(P[u2]), t1 = onLine(P[w2]);
+      if (t0 === null || t1 === null || t1 >= t0) continue; // collinear and walked the other way
+      iv.push([Math.max(0, t1), Math.min(1, t0)]);
+    }
+    iv.sort((x, y) => x[0] - y[0]); let reach = 0;
+    for (const [s0, s1] of iv) { if (s0 * L > reach * L + eps) break; reach = Math.max(reach, s1); }
+    if (reach * L >= L - eps) cracks++; else open++;
+  }
+  return { tris: nT, verts: nV, degenerate, open, cracks, nonManifold, flipped, volume: vol, closed: open === 0 && vol > 0 };
+};
+// The FE materials stay DoubleSide, so their shader programs (keyed on side) are the same with or without the cull and
+// whether or not a part is closed. A culled part's material turns to FrontSide only around its own draw call, once its
+// program exists: three.js reads side for the face-culling state after it has picked the program, and a front face
+// shades the same in the DOUBLE_SIDED program (face direction +1).
+function feCullBefore(renderer, scene, camera, geometry, object) {
+  if (this.userData.feCull && renderer.properties.get(this).currentProgram) { this.side = THREE.FrontSide; object.onAfterRender = feCullAfter; }
+}
+function feCullAfter(renderer, scene, camera, geometry, material) {
+  if (material && material.userData?.feStress) material.side = THREE.DoubleSide;
+}
+export const feClosed = (geom) => {
+  let c = closedCache.get(geom);
+  if (c === undefined) { c = !!feClosedInfo(geom)?.closed; closedCache.set(geom, c); }
+  return c;
+};
 // The check flag: a *check=1 page (the exact-pixel self-checks) draws band edges hard (uFeEdgeAA 0).
 export const feCheckPage = () => typeof location !== "undefined" && [...new URLSearchParams(location.search).keys()].some((k) => /check$/.test(k));
 
@@ -1043,10 +1113,13 @@ export class FEStressView {
         && sc.weights.length === fd.basis.K ? fd.basis : null;
       const mode = pins ? 3 : bs ? 2 : 1;
       const flat = fd.isDmesh ? 1 : 0;
-      const key = `${p.node}|${look}|${mode}|${flat}`;
+      const cull = FE_CULL_BACK && !FE_CULL_KEEP.has(p.node) && feClosed(geom) ? 1 : 0;
+      const key = `${p.node}|${look}|${mode}|${flat}|${cull}`;
       let m = this.mats.get(key);
       if (!m) {
         m = this._newMat(look, mode, flat);
+        m.userData.feCull = cull;
+        m.onBeforeRender = feCullBefore;
         this.mats.set(key, m);
       }
       const b = this.bound.get(p.node);
