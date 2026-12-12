@@ -61,5 +61,10 @@
 <text x="125.00" y="150.00" font-family="Arial" font-size="2.35" text-anchor="start">7. Check: trailing edges 29.0 ± 0.3 from the rear face (calipers); top vane plane = tang flat plane.</text>
 <text x="125.00" y="155.00" font-family="Arial" font-size="2.35" text-anchor="start">8. Weigh: complete bolt 154 / 250 / 400 gr ± 2 % (rod cut net of the fletch).</text>
 <text x="125.00" y="168.00" font-family="Arial" font-size="2.2" text-anchor="start">Clearances in PX2 Load (CAD): BoltHoldArm 2.13, NutV2 26.8 static (≥ 21.5 swept),</text>
-<text x="125.00" y="172.00" font-family="Arial" font-size="2.2" text-anchor="start">string 7.13 at the latch, BoltGuide 1.66 minimum over the whole stroke.</text>
+<text x="125.00" y="172.00" font-family="Arial" font-size="2.2" text-anchor="start">string 7.13 at the latch, BoltGuide 1.72 minimum over the whole stroke.</text>
+<text x="10.00" y="178.00" font-family="Arial" font-size="2.4" text-anchor="start" font-weight="bold">Rod machining (Bolt_B250, BOLT-NOCK 2026-12-11): overall length rear face to tip, Ø5, cone 10, tang 18 long, 2.5 thick (flats), 4.0 high, R1.25 full-round rear end in plan</text>
+<text x="10.00" y="183.00" font-family="Arial" font-size="2.4" text-anchor="start">B154 7075-T6: 183.0  ·  B250 Ti-6Al-4V: 193.3  ·  B400 C45 / 1045: 179.0 mm (± 0.2). Rod 9.23 / 15.45 / 25.18 g; with the fletch (0.75 g) 154 / 250 / 400 gr.</text>
+<text x="10.00" y="188.00" font-family="Arial" font-size="2.4" text-anchor="start">Nock groove (all three): tang lying on a flat, Ø3 end mill (tool axis across the flats), side cut into the rear face: groove R1.5, 0.35 deep at the apex,</text>
+<text x="10.00" y="193.00" font-family="Arial" font-size="2.4" text-anchor="start">tool axis 0.45 below the bolt axis (toward the BoltGuide side) and 1.15 behind the rear face apex; chord z -1.41..+0.51 about the axis, runs out at |y| 0.87.</text>
+<text x="10.00" y="198.00" font-family="Arial" font-size="2.4" text-anchor="start">Break both groove edges ≈ R0.2 (stone or fine file), no burr on the string side. Check: groove centre 0.45 ± 0.1 below the axis (loupe / height gauge on the flats).</text>
 </svg>

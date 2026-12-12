@@ -1,0 +1,64 @@
+# SHOT-FLEX on p2_sized, E_shot 14.394 J, latched x -183.135, dt 0.5 us unless said. Simulated on assumed inputs.
+
+## 1. BAL-03 (twin, model.simulate) against BAL-11 'off' (seam), and BAL-11's four losses one at a time
+EA kN | bolt gr | BAL-03 eta | off eta | d(off) | modes | string 8 | axle 0.15 | hyst | all four | all: KE J | all: v m/s | res max mJ
+158.9 | 154 | 0.7704 | 0.7704 | +0.0e+00 | -0.0004 | -0.0088 | -0.0153 | -0.0033 | -0.0270 | 10.701 | 46.311 | 7.69
+158.9 | 250 | 0.8684 | 0.8684 | +0.0e+00 | -0.0009 | -0.0082 | -0.0212 | -0.0040 | -0.0335 | 12.017 | 38.518 | 0.64
+158.9 | 400 | 0.9294 | 0.9294 | +0.0e+00 | -0.0006 | -0.0054 | -0.0264 | -0.0044 | -0.0363 | 12.855 | 31.494 | 1.30
+222.5 | 154 | 0.8144 | 0.8144 | +0.0e+00 | -0.0017 | -0.0085 | -0.0177 | -0.0036 | -0.0309 | 11.277 | 47.541 | 1.14
+222.5 | 250 | 0.8977 | 0.8977 | +0.0e+00 | -0.0023 | -0.0100 | -0.0230 | -0.0041 | -0.0385 | 12.367 | 39.074 | 1.40
+222.5 | 400 | 0.9431 | 0.9431 | +0.0e+00 | -0.0003 | -0.0052 | -0.0279 | -0.0046 | -0.0378 | 13.030 | 31.709 | 2.47
+270.2 | 154 | 0.8353 | 0.8353 | +0.0e+00 | -0.0025 | -0.0075 | -0.0190 | -0.0037 | -0.0318 | 11.565 | 48.144 | 1.86
+270.2 | 250 | 0.9136 | 0.9136 | +0.0e+00 | -0.0043 | -0.0122 | -0.0248 | -0.0043 | -0.0426 | 12.537 | 39.342 | 2.40
+270.2 | 400 | 0.9518 | 0.9518 | +0.0e+00 | -0.0007 | -0.0045 | -0.0283 | -0.0046 | -0.0368 | 13.170 | 31.878 | 3.23
+
+## 2. Flex off the static path: tip-free modes (flex.py) in place of BAL-11's clamped-tip modes
+EA kN | bolt gr | off eta | flex only d | clamped modes d | flex + string + axle + hyst: eta | KE J | v m/s | margin to 11 J | vib at exit J | res mJ
+158.9 | 154 | 0.7704 | -0.0008 | -0.0004 | 0.7428 | 10.691 | 46.290 | -0.309 | 0.0415 | 7.74
+158.9 | 250 | 0.8684 | -0.0006 | -0.0009 | 0.8350 | 12.019 | 38.521 | +1.019 | 0.0172 | 1.03
+158.9 | 400 | 0.9294 | -0.0009 | -0.0006 | 0.8927 | 12.849 | 31.487 | +1.849 | 0.0111 | 1.66
+222.5 | 154 | 0.8144 | -0.0012 | -0.0017 | 0.7840 | 11.284 | 47.556 | +0.284 | 0.0441 | 1.17
+222.5 | 250 | 0.8977 | -0.0009 | -0.0023 | 0.8603 | 12.382 | 39.098 | +1.382 | 0.0212 | 1.73
+222.5 | 400 | 0.9431 | -0.0010 | -0.0003 | 0.9052 | 13.029 | 31.707 | +2.029 | 0.0119 | 2.43
+270.2 | 154 | 0.8353 | -0.0014 | -0.0025 | 0.8043 | 11.577 | 48.170 | +0.577 | 0.0437 | 1.86
+270.2 | 250 | 0.9136 | -0.0012 | -0.0043 | 0.8720 | 12.551 | 39.365 | +1.551 | 0.0212 | 2.67
+270.2 | 400 | 0.9518 | -0.0010 | -0.0007 | 0.9138 | 13.153 | 31.857 | +2.153 | 0.0128 | 3.70
+tip-free modes (ref beta 37.6 mm): 321, 1016, 2164, 3866 Hz; tip body 88.71 g; n_F in the tip frame [-0.8138681162634845, -0.5810496444622674]; largest share of the static path's KE captured by the modes 0.135
+
+## 3. Flex model convergence and cross-checks (154 gr, EA 222.5, flex only = tip-free modes, no other loss)
+  modes              2      154 gr: eta 0.81344, d vs off -0.00097, vib 0.0392 J, res 0.099 mJ, f1 321 Hz
+  modes              4      154 gr: eta 0.81325, d vs off -0.00116, vib 0.0450 J, res 0.013 mJ, f1 321 Hz
+  modes              8      154 gr: eta 0.81316, d vs off -0.00126, vib 0.0434 J, res 0.009 mJ, f1 321 Hz
+  dt us              0.125  154 gr: eta 0.81325, d vs off -0.00116, vib 0.0450 J, res 0.008 mJ, f1 321 Hz
+  dt us              0.25   154 gr: eta 0.81325, d vs off -0.00116, vib 0.0450 J, res 0.030 mJ, f1 321 Hz
+  dt us              0.5    154 gr: eta 0.81325, d vs off -0.00116, vib 0.0450 J, res 0.013 mJ, f1 321 Hz
+  elements           20     154 gr: eta 0.81324, d vs off -0.00117, vib 0.0440 J, res 0.010 mJ, f1 321 Hz
+  elements           80     154 gr: eta 0.81325, d vs off -0.00116, vib 0.0453 J, res 0.015 mJ, f1 321 Hz
+  ref beta / stroke  0.3    154 gr: eta 0.81307, d vs off -0.00134, vib 0.0532 J, res 0.059 mJ, f1 320 Hz
+  ref beta / stroke  0.8    154 gr: eta 0.81334, d vs off -0.00108, vib 0.0411 J, res 0.105 mJ, f1 322 Hz
+  ref beta / stroke  1.0    154 gr: eta 0.81335, d vs off -0.00106, vib 0.0409 J, res 0.033 mJ, f1 322 Hz
+  EI x               10.0   154 gr: eta 0.81418, d vs off -0.00023, vib 0.0082 J, res 0.037 mJ, f1 1014 Hz
+  EI x               100.0  154 gr: eta 0.81435, d vs off -0.00006, vib 0.0008 J, res 0.068 mJ, f1 3207 Hz
+  EI x               1000.0 154 gr: eta 0.81439, d vs off -0.00002, vib 0.0000 J, res 0.092 mJ, f1 10140 Hz
+  clamped interface  None   154 gr: eta 0.81267, d vs off -0.00174, vib 0.0351 J, res 0.095 mJ, f1 655 Hz
+  modal eta x3       3      154 gr: eta 0.81308, d vs off -0.00133, vib 0.0430 J, res 0.017 mJ, f1 321 Hz
+  modal eta x3       3      250 gr: eta 0.89658, d vs off -0.00108, vib 0.0221 J, res 0.023 mJ, f1 321 Hz
+  modal eta x3       3      400 gr: eta 0.94215, d vs off -0.00095, vib 0.0106 J, res 0.004 mJ, f1 321 Hz
+  BAL-03 0.81441; BAL-11 off 0.81441; BAL-11 clamped modes 4 0.81267
+
+## 3b. Sensitivity of the largest modelled terms (154 gr, EA 222.5, every other loss nominal)
+  sens_axle 0.0500: eta 0.7951 (11.444 J), d vs all-nominal +0.0116, res 1.54 mJ
+  sens_axle 0.3000: eta 0.7663 (11.030 J), d vs all-nominal -0.0171, res 1.29 mJ
+  sens_hyst 0.0324: eta 0.7639 (10.995 J), d vs all-nominal -0.0196, res 1.53 mJ
+
+## 4. eta / KE band against the 11 J floor (needs eta >= 0.7642 on E_shot)
+  unmodelled terms (assumed, EFFICIENCY_GAP 3c at 154 gr): central -0.045, worst -0.120; scaled to the heavier bolts by the bow's share of the hand-over (x 0.6 at 250 gr, x 0.35 at 400 gr, assumed)
+  154 gr EA 158.9: simulated 0.7428 (10.69 J, -0.31); with unmodelled central 0.698 (10.04 J, -0.96); worst 0.623 (8.96 J); v 44.87 m/s central
+  154 gr EA 222.5: simulated 0.7840 (11.28 J, +0.28); with unmodelled central 0.739 (10.64 J, -0.36); worst 0.664 (9.56 J); v 46.17 m/s central
+  154 gr EA 270.2: simulated 0.8043 (11.58 J, +0.58); with unmodelled central 0.759 (10.93 J, -0.07); worst 0.684 (9.85 J); v 46.80 m/s central
+  250 gr EA 158.9: simulated 0.8350 (12.02 J, +1.02); with unmodelled central 0.808 (11.63 J, +0.63); worst 0.763 (10.98 J); v 37.89 m/s central
+  250 gr EA 222.5: simulated 0.8603 (12.38 J, +1.38); with unmodelled central 0.833 (11.99 J, +0.99); worst 0.788 (11.35 J); v 38.48 m/s central
+  250 gr EA 270.2: simulated 0.8720 (12.55 J, +1.55); with unmodelled central 0.845 (12.16 J, +1.16); worst 0.800 (11.52 J); v 38.75 m/s central
+  400 gr EA 158.9: simulated 0.8927 (12.85 J, +1.85); with unmodelled central 0.877 (12.62 J, +1.62); worst 0.851 (12.24 J); v 31.21 m/s central
+  400 gr EA 222.5: simulated 0.9052 (13.03 J, +2.03); with unmodelled central 0.889 (12.80 J, +1.80); worst 0.863 (12.42 J); v 31.43 m/s central
+  400 gr EA 270.2: simulated 0.9138 (13.15 J, +2.15); with unmodelled central 0.898 (12.93 J, +1.93); worst 0.872 (12.55 J); v 31.58 m/s central
