@@ -18,7 +18,11 @@ EA 222.5 kN, the smooth timeline the viewer plays (n 241 + ring-down, 326 sample
   front page since TWIN-FIX3, still placed the curve from its brace, about 5 mm short. Before the fix, the lever
   stowed at −16.60° against the CAD's −7.01°, with the pins and cushions up to 4.97 mm off their slots. `p2_sized`
   now has the same machined curve. Its stow crank margin goes from 6.05 to 1.09 mm (limit 1.0): this is the CAD
-  geometry's own value, the same one TWIN-COCK found on p2_pick. The motion check's "after" numbers are in item 0b.
+  geometry's own value, the same one TWIN-COCK found on p2_pick. After the fix the lever tucks to −7.003° (CAD
+  −7.013°), and every pin and cushion stays within 0.018 mm of its slot centreline (tuck PASS, paths PASS). One
+  check still fails by a hair: at a single in-between frame where the carriage starts to tilt, the front cushion is
+  turned 1.18° from the slot (limit 1.0°). That is how the frames fall at the start of the curve, not a wrong
+  position (see item 0b).
 - **Release block allowable 1000 → 503 MPa (7075-T6), done.** The twin's field now colours the block on 503 MPa. The
   peak goes from u 0.161 to 0.320, i.e. 160.8 MPa against 503. The two authorised lines of `tests/test_fe_trig.py`
   were changed and pass.
@@ -70,11 +74,22 @@ direction by up to 4.59° (brace 3.7°, latched / launch 4.5–4.6°). The cable
 
 | | Before (main) | After |
 |---|---|---|
-| Held stowed pose (sample 188), lever | −16.5996° vs CAD −7.0134° (−9.586°) | see "after" below |
-| Rear pin / midarm joint off the stowed pose | 4.966 / 14.440 mm | |
-| Worst off slot centreline | front cushion 4.974 mm (catch), closer cushion 3.986 mm, closer pin 3.981 mm | |
-| Worst cushion axis vs slot tangent | front 17.00°, closer 15.24° | |
-| Verdict tuck / paths / axis | FAIL / FAIL / FAIL | |
+| Held stowed pose (sample 188), lever | −16.5996° vs CAD −7.0134° (−9.586°) | −7.0026° vs −7.0134° (+0.011°) |
+| Rear pin / midarm joint off the stowed pose | 4.966 / 14.440 mm | 0.000 / 0.016 mm |
+| Last stow sample (187), lever | −16.6845° (−9.671°) | −7.2287° (−0.215°; the held pose 188 is the tuck the check judges, as TWIN-COCK) |
+| Worst off slot centreline | front cushion 4.974 mm (catch), closer cushion 3.986 mm, closer pin 3.981 mm | front cushion 0.016 mm, closer cushion 0.018 mm, pins ≤ 0.016 mm, rear 0.000 |
+| Worst cushion axis vs slot tangent | front 17.00°, closer 15.24° | **front 1.18°** (stow.tilt, midpoint 166 → 167), closer 0.33°, rear 0.00° |
+| Verdict tuck / paths / axis | FAIL / FAIL / FAIL | **PASS / PASS / FAIL** |
+| Hand-over check (draw → stow) | fail 0 | fail 0 (unchanged) |
+| Jumps | 1 (trigger at release, 11.53 mm, pre-existing) | the same |
+
+**The remaining 1.18°.** It is at one blend midpoint (w 0.5) between samples 166 and 167, nowhere else. At 166 the
+front cushion is at x −16.000, still on the straight slot (the curve starts at −15.2097). At 167 it is at −14.508,
+2.364° into the curve. The midpoint pin (−15.254) is still on the straight (tangent 0°), but the pose blend gives the
+cushion −1.18°. On p2_pick the same midpoint read 0.95° (TWIN-COCK), just under the limit, because there the samples
+fall elsewhere relative to the curve start. The positions are right (0.007 mm). The fix is a sample at the curve
+entry, or a blend that follows the slot. Both change the timeline's sample grid or the playback blend, which sample
+indices across tests and specs depend on, so it is in Next steps and the 1.0° limit is unchanged.
 
 **Cause, by number.** It is the build, not the mesh. `p2_sized.json` had no `stow.arc_centre_x_B`, so stow_kinematics
 placed the curve by its brace rule (catch + dx). The other three candidates:
@@ -199,7 +214,11 @@ CAD's Load pose and still have to be brought into the cam frame. Next steps belo
      (the trial cache is `scratch/twin_cache/trial_sized_postb_4c629512…json`).
    - **(c)** Size the cable shortening that restores the brace (or the energy), then set it with the post. Check
      `limb_strain_target` (0.749 % now, limit 0.77).
-2. Item 0b on `p2_pick` and `p2_pick_strbal`:
+2. Item 0b, the cushion axis at the curve entry: add a stow.tilt sample at the stow_progress where the front pin
+   reaches x −15.2097 (`cycle_adapters.py` table ("stow","tilt") keys, `stow_keys`, and the timeline grid in
+   `px2_twin/core/cycle.py`), or blend the cushion angle by the slot tangent at the blended pin in `playback.js`
+   and `tools/twin_motion_check.py` alike. Then re-run `--cock` on p2_sized (about 5 min when the build is cached).
+   Also item 0b on `p2_pick` and `p2_pick_strbal`:
    `python -m tools.twin_motion_check --build p2_pick --ea-kN 300` (and `--build p2_pick_strbal`), about 30 min each
    under load.
 3. Item 1: in `px2_twin/sims/latch_contact/sim.py move_to`, find why `self.latched` turns on only at t 2.91 when
