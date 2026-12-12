@@ -34,47 +34,24 @@
  },
  "not_converged": [
   {
-   "where": "midarm_v2_m_rear_stop_e40 peak (sharp CAD corner: two-density change 7.94 %)",
+   "where": "fe1212_midarm_v2_m_rear_stop_e40 peak (sharp CAD corner: two-density change 9.03 %)",
    "at_B": [
-    -33.502,
-    -2.5,
-    -0.803
+    -33.397,
+    -5.5,
+    -0.274
    ],
    "radius_mm": 1.0,
    "values_MPa": [
-    {
-     "vm": 130.78826545391829,
-     "at": [
-      -33.625159686441606,
-      -2.500000000000001,
-      -0.7087952150943932
-     ],
-     "nodes": 151847
-    },
-    {
-     "vm": 134.35208751676433,
-     "at": [
-      -33.63385752928457,
-      -2.500000000000001,
-      -0.716974148476754
-     ],
-     "nodes": 152163
-    },
-    {
-     "vm": 145.94242328435553,
-     "at": [
-      -33.50247205864848,
-      -2.4999999999999902,
-      -0.802537878087986
-     ],
-     "nodes": 158605
-    }
+    149.53,
+    151.55,
+    166.6
    ],
    "note": "singular sharp corner, value grows with refinement: not a finite stress",
    "vertices": [
-    1268,
-    1272,
-    1540
+    1250,
+    1274,
+    1439,
+    1448
    ]
   }
  ],
@@ -88,54 +65,52 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 132.58,
+  "fe_vm_MPa": 126.53,
   "fe_at_B": [
-   -32.435,
-   -2.5,
-   -0.769
+   -34.171,
+   -5.5,
+   -1.073
   ],
-  "twin_vm_MPa": 90.19,
-  "twin_u": 0.1793,
+  "twin_vm_MPa": 126.53,
+  "twin_u": 0.2515,
   "twin_at_B": [
-   -32.471,
-   -2.5,
-   0.469
+   -34.382,
+   -5.5,
+   -1.353
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 103.87,
+  "vm_MPa": 126.53,
   "at_B": [
-   -33.165,
-   -2.5,
-   -0.274
+   -34.382,
+   -5.5,
+   -1.353
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "FE-COCK (docs/fe/cocking/fe_cock.py), midarm_v2_m_rear_stop_e40",
- "fe_case": "midarm_v2_m_rear_stop_e40",
- "fe_key": "884a8861b68ab001",
+ "source_study": "FE-1212 on the 12-12 relieved midarm (CAD-GAB3), FE-COCK's case (docs/fe/fe1212/run_fe1212.py, fe1212_midarm_v2_m_rear_stop_e40)",
+ "fe_case": "fe1212_midarm_v2_m_rear_stop_e40",
+ "fe_key": "1cbb9da7f0007fc0",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 1.238,
+  "nearest_vertex_to_fe_peak_mm": 0.35,
   "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.4965,
-  "element_size_at_peak_mm": 0.297,
+  "peak_surface_dist_mm": 0.0,
+  "element_size_at_peak_mm": 0.248,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": -31.97,
-  "peak_value_within_5pct": false,
-  "peak_projected_to_vertex": false,
-  "n_matching_points": 44,
-  "n_surface_points": 2344,
-  "max_rel_diff_pct": 0.02,
-  "p95_rel_diff_pct": 0.01,
-  "median_vertex_to_fe_mm": 0.0016,
-  "max_vertex_to_fe_mm": 1.549,
-  "peak_projection_mode": "fe_node",
-  "cad_glb_mismatch": true,
-  "cad_glb_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+  "peak_value_diff_pct": 0.0,
+  "peak_value_within_5pct": true,
+  "peak_projected_to_vertex": true,
+  "n_matching_points": 134,
+  "n_surface_points": 2492,
+  "max_rel_diff_pct": 0.01,
+  "p95_rel_diff_pct": 0.0,
+  "median_vertex_to_fe_mm": 0.0001,
+  "max_vertex_to_fe_mm": 0.335,
+  "peak_projection_mode": "fe_node"
  },
  "bc_regions": [
   {
@@ -144,9 +119,9 @@
    "fix": "FIX0",
    "dofs": "xz",
    "at_B": [
-    -144.116,
+    -144.115,
     -3.226,
-    -4.542
+    -4.541
    ],
    "radius_mm": 3.587,
    "n_fe_nodes": 2624,
@@ -264,12 +239,12 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 103.56,
+  "vm_MPa": 126.53,
   "at_B": [
-   -36.606,
+   -34.382,
    -5.5,
-   -0.812
+   -1.353
   ],
-  "n_masked_vertices": 3
+  "n_masked_vertices": 4
  }
 }

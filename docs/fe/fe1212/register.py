@@ -45,9 +45,12 @@ def new_entries() -> dict[str, list[dict]]:
             band = f"s {S0:.1f}..{S1:.1f}"
             n["load"] = (e["load"].replace("at s 19.97 on the crown face", f"on the R300 crown face over the contact band {band}")
                          .replace("637.3 N at s 19.97", f"637.3 N over the R300 contact band {band}"))
-            if "1212" not in n["load"]:
+            if n["load"] == e["load"]:
                 n["load"] += f" [12-12 shape: crown load spread over LIMB-CROWN2's E40 contact band {band} mm]"
-            n["not_converged"] = c["not_converged"]
+            # the twin mask needs a twin vertex inside each ball: the band-end balls get r 1.6 mm on the twin (the
+            # nearest twin vertex of the outer two sits 1.51-1.53 mm away; the solve's own mask stays r 1.5)
+            n["not_converged"] = [dict(x, radius_mm=1.6) if x["where"].startswith("end of the crown band") else x
+                                  for x in c["not_converged"]]
             out.setdefault("FE-RISER.json", []).append(n)
     # --- midarm pair (FE-COCK.json)
     cock = json.loads((MD / "FE-COCK.json").read_text(encoding="utf-8"))["entries"]
@@ -69,6 +72,9 @@ def new_entries() -> dict[str, list[dict]]:
                                                              "not a finite stress")]
         out.setdefault("FE-COCK.json", []).append(n)
     # --- release block (FE-TRIG.json)
+    if "fe1212_trig_600_service_b14_block" not in res or "fe1212_trig_600_service_b28_block" not in res:
+        print("release block not solved yet: its entry is left as it is", flush=True)
+        return out
     trig = json.loads((MD / "FE-TRIG.json").read_text(encoding="utf-8"))["entries"]
     s = res["fe1212_trig_600_service_b14_block"]
     s28 = res["fe1212_trig_600_service_b28_block"]

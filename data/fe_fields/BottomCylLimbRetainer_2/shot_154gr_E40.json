@@ -9,7 +9,7 @@
  "vertices_sha256": "c86d6de2f8ad1eed649d4ad2da00e1db16bfe752d846327ee3eea9be56f99be7",
  "load_case": "shot_154gr_E40",
  "case_group": "shot_peak",
- "load_applied": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+ "load_applied": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt) [12-12 shape: crown load spread over LIMB-CROWN2's E40 contact band s 20.2..24.5 mm]",
  "allowable_MPa": 276.0,
  "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
  "units": {
@@ -34,17 +34,46 @@
  },
  "not_converged": [
   {
-   "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+   "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
    "at_B": [
-    -266.584,
-    -75.932,
+    -265.921,
+    -75.893,
     13.8
    ],
-   "radius_mm": 1.5,
-   "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress",
+   "radius_mm": 1.6,
+   "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress",
    "vertices": [
     1342,
     1497
+   ]
+  },
+  {
+   "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+   "at_B": [
+    -264.208,
+    -76.259,
+    13.8
+   ],
+   "radius_mm": 1.6,
+   "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress",
+   "vertices": [
+    1341,
+    1496,
+    1516
+   ]
+  },
+  {
+   "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+   "at_B": [
+    -262.489,
+    -76.605,
+    13.8
+   ],
+   "radius_mm": 1.6,
+   "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress",
+   "vertices": [
+    1341,
+    1496
    ]
   },
   {
@@ -161,51 +190,51 @@
  ],
  "tensor_units": "MPa",
  "governing_peak": {
-  "fe_vm_MPa": 111.04,
+  "fe_vm_MPa": 100.54,
   "fe_at_B": [
-   -268.067,
-   -75.495,
-   14.934
+   -259.906,
+   -75.374,
+   14.741
   ],
-  "twin_vm_MPa": 112.28,
-  "twin_u": 0.4068,
+  "twin_vm_MPa": 100.06,
+  "twin_u": 0.3625,
   "twin_at_B": [
-   -267.578,
-   -75.595,
-   14.883
+   -259.916,
+   -75.379,
+   14.666
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 112.59,
+  "vm_MPa": 116.18,
   "at_B": [
-   -270.087,
-   -65.143,
-   14.878
+   -282.214,
+   -70.637,
+   16.9
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
- "source_study": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
- "fe_case": "riser_BottomRet2_latched_E40",
- "fe_key": "820d2fe4c6767fcb",
+ "source_study": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_BottomRet2_latched_E40)",
+ "fe_case": "fe1212_BottomRet2_latched_E40",
+ "fe_key": "67522287e4536be1",
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.502,
+  "nearest_vertex_to_fe_peak_mm": 0.076,
   "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.0075,
-  "element_size_at_peak_mm": 0.103,
+  "peak_surface_dist_mm": 0.0002,
+  "element_size_at_peak_mm": 0.09,
   "peak_within_one_element": true,
-  "peak_value_diff_pct": 1.12,
+  "peak_value_diff_pct": -0.48,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 3,
-  "n_surface_points": 1251,
+  "n_matching_points": 106,
+  "n_surface_points": 1993,
   "max_rel_diff_pct": 0.0,
   "p95_rel_diff_pct": 0.0,
-  "median_vertex_to_fe_mm": 0.0043,
-  "max_vertex_to_fe_mm": 6.308
+  "median_vertex_to_fe_mm": 0.0,
+  "max_vertex_to_fe_mm": 0.054
  },
  "bc_regions": [
   {
@@ -214,12 +243,12 @@
    "fix": "FIX0",
    "dofs": "xyz",
    "at_B": [
-    -269.81,
-    -69.935,
+    -269.726,
+    -69.903,
     20.9
    ],
-   "radius_mm": 12.465,
-   "n_fe_nodes": 2307,
+   "radius_mm": 12.515,
+   "n_fe_nodes": 2287,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
     154,
@@ -560,12 +589,12 @@
    "fix": "FIX1",
    "dofs": "xyz",
    "at_B": [
-    -269.756,
-    -70.063,
-    18.896
+    -268.551,
+    -71.905,
+    18.621
    ],
-   "radius_mm": 12.559,
-   "n_fe_nodes": 1748,
+   "radius_mm": 14.765,
+   "n_fe_nodes": 2396,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
     154,
@@ -1106,12 +1135,12 @@
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 112.59,
+  "vm_MPa": 116.18,
   "at_B": [
-   -270.087,
-   -65.143,
-   14.878
+   -282.214,
+   -70.637,
+   16.9
   ],
-  "n_masked_vertices": 69
+  "n_masked_vertices": 72
  }
 }

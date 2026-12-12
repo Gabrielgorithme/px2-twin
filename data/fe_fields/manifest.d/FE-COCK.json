@@ -258,14 +258,14 @@
   },
   {
    "part": "PlateMidarmV2#1",
-   "fe_key": "03618310bd9d947f",
+   "fe_key": "b70b7d7a90aef1d2",
    "body": 0,
    "load_case": "latched_rear_stop_E40_cock",
    "case_group": "latched",
    "load": "midarm link tension C/2 322.1 N per plate along the pin line; E40 rear stop",
    "allowable_MPa": 503.0,
    "allowable_name": "7075-T6 Sy 503 MPa (rows_hand.json)",
-   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), midarm_v2_rear_stop_e40",
+   "source": "FE-1212 on the 12-12 relieved midarm (CAD-GAB3), FE-COCK's case (docs/fe/fe1212/run_fe1212.py, fe1212_midarm_v2_rear_stop_e40)",
    "scaling": {
     "mode": "linear",
     "channel": "midarm_N",
@@ -277,59 +277,35 @@
    },
    "not_converged": [
     {
-     "where": "midarm_v2_rear_stop_e40 peak (sharp CAD corner: two-density change 10.04 %)",
+     "where": "fe1212_midarm_v2_rear_stop_e40 peak (sharp CAD corner: two-density change 5.27 %)",
      "at_B": [
-      -33.715,
-      2.5,
-      -0.792
+      -33.397,
+      5.5,
+      -0.274
      ],
      "radius_mm": 1.0,
      "values_MPa": [
-      {
-       "vm": 131.4083569780975,
-       "at": [
-        -33.625159686449166,
-        2.4999999999999987,
-        -0.7087952150998065
-       ],
-       "nodes": 153944
-      },
-      {
-       "vm": 133.2823073013354,
-       "at": [
-        -33.63385752929216,
-        2.4999999999999987,
-        -0.7169741484821797
-       ],
-       "nodes": 153764
-      },
-      {
-       "vm": 148.1647294541815,
-       "at": [
-        -33.71541208443426,
-        2.499999999999999,
-        -0.7923337501648484
-       ],
-       "nodes": 160641
-      }
+      150.56,
+      151.66,
+      160.1
      ],
      "note": "singular sharp corner, value grows with refinement: not a finite stress"
     }
    ],
    "peak_to_nearest_vertex": "fe_node",
    "allow_cad_mismatch": true,
-   "cad_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+   "cad_mismatch_note": "FE on the 12-12 assembly STEP (PX2_2026-12-12_b), the same CAD as mesh set px2_2026-12-12"
   },
   {
    "part": "PlateMidarmV2_M#1",
-   "fe_key": "884a8861b68ab001",
+   "fe_key": "1cbb9da7f0007fc0",
    "body": 0,
    "load_case": "latched_rear_stop_E40_cock",
    "case_group": "latched",
    "load": "midarm link tension C/2 322.1 N per plate along the pin line; E40 rear stop",
    "allowable_MPa": 503.0,
    "allowable_name": "7075-T6 Sy 503 MPa (rows_hand.json)",
-   "source": "FE-COCK (docs/fe/cocking/fe_cock.py), midarm_v2_m_rear_stop_e40",
+   "source": "FE-1212 on the 12-12 relieved midarm (CAD-GAB3), FE-COCK's case (docs/fe/fe1212/run_fe1212.py, fe1212_midarm_v2_m_rear_stop_e40)",
    "scaling": {
     "mode": "linear",
     "channel": "midarm_N",
@@ -341,48 +317,24 @@
    },
    "not_converged": [
     {
-     "where": "midarm_v2_m_rear_stop_e40 peak (sharp CAD corner: two-density change 7.94 %)",
+     "where": "fe1212_midarm_v2_m_rear_stop_e40 peak (sharp CAD corner: two-density change 9.03 %)",
      "at_B": [
-      -33.502,
-      -2.5,
-      -0.803
+      -33.397,
+      -5.5,
+      -0.274
      ],
      "radius_mm": 1.0,
      "values_MPa": [
-      {
-       "vm": 130.78826545391829,
-       "at": [
-        -33.625159686441606,
-        -2.500000000000001,
-        -0.7087952150943932
-       ],
-       "nodes": 151847
-      },
-      {
-       "vm": 134.35208751676433,
-       "at": [
-        -33.63385752928457,
-        -2.500000000000001,
-        -0.716974148476754
-       ],
-       "nodes": 152163
-      },
-      {
-       "vm": 145.94242328435553,
-       "at": [
-        -33.50247205864848,
-        -2.4999999999999902,
-        -0.802537878087986
-       ],
-       "nodes": 158605
-      }
+      149.53,
+      151.55,
+      166.6
      ],
      "note": "singular sharp corner, value grows with refinement: not a finite stress"
     }
    ],
    "peak_to_nearest_vertex": "fe_node",
    "allow_cad_mismatch": true,
-   "cad_mismatch_note": "FE on the PX2_2026-12-05_b STEP; px2_2026-12-04 GLB differs (re-export on px2_2026-12-07_final at FE-EXPORT)"
+   "cad_mismatch_note": "FE on the 12-12 assembly STEP (PX2_2026-12-12_b), the same CAD as mesh set px2_2026-12-12"
   }
  ]
 }
