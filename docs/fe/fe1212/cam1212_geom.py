@@ -15,9 +15,11 @@ REPO = Path(__file__).resolve().parents[3]
 STEP_1212 = REPO / "docs" / "fe" / "inputs" / "LeftCam_2026-12-12_b.step"
 
 
-def build_leftcam1212_B(gmsh) -> None:
+def build_leftcam1212_B(gmsh, step: str | None = None) -> None:
+    """`step`: another LeftCam STEP in the same part frame (repo-relative or absolute); default the 12-12 b export."""
     occ = gmsh.model.occ
-    imported = occ.importShapes(str(STEP_1212))
+    path = STEP_1212 if not step else (Path(step) if Path(step).is_absolute() else REPO / step)
+    imported = occ.importShapes(str(path))
     vols = [d for d in imported if d[0] == 3]
     if not vols:
         occ.synchronize()

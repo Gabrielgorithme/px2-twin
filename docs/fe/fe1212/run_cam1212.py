@@ -14,6 +14,7 @@ same balls at h 0.03 (tools/fe's own rule: R = 6 h_peak, 2 h_peak then h_peak), 
 moved more than R/2. Each spot is then checked by tools/fe check_convergence (refinement verified, 5 % rule).
 
   python docs/fe/fe1212/run_cam1212.py [E35|E40|both]
+  new STEP: PX2_CAM_STEP=docs/fe/inputs/<new>.step PX2_CAM_OUT=cam1212_<tag>.json python docs/fe/fe1212/run_cam1212.py E35
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from __future__ import annotations
 import copy
 import gc
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -36,8 +38,10 @@ from docs.fe.cam import run_fe_cam as C  # noqa: E402
 from docs.fe.cam.cam_geom import B_to_part, H1_C_PART, POST_C_PART, part_to_B  # noqa: E402
 from docs.fe.cam.cam_loads import AXLE_B, H1_C_B, POST_C_B, Z_B0  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "cam1212.json"
+OUT = Path(__file__).resolve().parent / (os.environ.get("PX2_CAM_OUT") or "cam1212.json")
 GEOM = "docs.fe.fe1212.cam1212_geom:build_leftcam1212_B"
+# another LeftCam STEP (same part frame): PX2_CAM_STEP=docs/fe/inputs/<new>.step; it enters the case, so the cache key
+CAM_STEP = os.environ.get("PX2_CAM_STEP") or None
 SY = 503.0
 HP = 0.030
 R_BALL = 6.0 * HP
@@ -138,7 +142,8 @@ SLIVER_BALLS: list[dict] = []
 def make(name: str, lc: dict, balls: list[dict]) -> tuple[dict, np.ndarray]:
     loads, tf = cam_loads.build_loads_list(lc, mode="full_wrapped")
     p_anchor = part_to_B([H1_C_PART[0], H1_C_PART[1] - 8.15, -0.15]).tolist()
-    case = dict(name=name, geometry={"py": GEOM}, material="7075-T6", h=2.5, h_peak=None, curvature=0,
+    geometry = {"py": GEOM, "args": {"step": CAM_STEP}} if CAM_STEP else {"py": GEOM}
+    case = dict(name=name, geometry=geometry, material="7075-T6", h=2.5, h_peak=None, curvature=0,
                 second_order_linear=1, high_order_optimize=0,
                 refine=[{"at": p_anchor, "r": 0.08, "h": 0.08}] + SLIVER_BALLS + balls, fields=mesh_fields(),
                 fix=cam_loads.build_fix_list(mode="frictionless_pin"), loads=loads, peak_in=peak_in_sel(),
@@ -213,7 +218,7 @@ def mass_props() -> dict:
         gmsh.initialize()
         gmsh.option.setNumber("General.Terminal", 0)
         try:
-            b(gmsh)
+            b(gmsh, step=CAM_STEP) if b is build_leftcam1212_B and CAM_STEP else b(gmsh)
             v = gmsh.model.getEntities(3)[0][1]
             vol = float(gmsh.model.occ.getMass(3, v))
             com = np.array(gmsh.model.occ.getCenterOfMass(3, v), float)
