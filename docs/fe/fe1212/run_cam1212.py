@@ -62,7 +62,13 @@ def spot_masks(X_part: np.ndarray) -> dict[str, np.ndarray]:
     d_po = np.hypot(x - POST_C_PART[0], y - POST_C_PART[1])
     d_ax = np.hypot(x, y)
     ang = np.degrees(np.arctan2(y, x))
-    return {
+    extra = {}
+    v = CAM_VARIANT or ""
+    if v.startswith("c") and "_" in v and v.split("_", 1)[0][1:].isdigit():
+        # session 5: corner 1's real surfaces below the floor-only fill's z 0.5 steps (those are FE artefacts of
+        # filling z 0..0.5 only; the CAD edit rounds the whole height): the new round's bottom edge, the blend under it
+        extra["r22_corner1_real"] = (np.hypot(x - R22_C1[0], y - R22_C1[1]) < 3.0) & (z > -0.62) & (z < 0.3)
+    return extra | {
         "h1_root_R05": (d_h1 > 7.95) & (d_h1 < 8.56) & (z > -0.56) & (z < 0.02),
         "hub_step_R05": (d_ax > 10.95) & (d_ax < 11.56) & (z > -0.56) & (z < 0.02),
         "post_root_R05": (d_po > 3.95) & (d_po < 4.56) & (z > 0.08) & (z < 0.63),
