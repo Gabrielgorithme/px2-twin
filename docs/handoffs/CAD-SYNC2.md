@@ -82,6 +82,20 @@ Levels: L0 54885 / L1 97031 / L2 142043 TET10, peak memory 2.85 GB, 51 min in al
   cases (0.2-4.4 %), so this is not a re-entrant edge. A targeted check settles it (next section).
 
 
+### Targeted convergence check (L2p): converged, worst margin 1.07
+
+Same L2 mesh, plus h 0.15 balls (r 1.5) at the two L2 peaks that lay off the fine balls. The job is
+`docs/cad/CAD-SYNC2/tens_L2p_job.json`, run with `docs/tens_root/root_fe.py`: 147060 TET10, about 32 min on the
+loaded PC. It is a separate tag, so the `sim` cache stays untouched. Results are in `tens_fe_1113.json`,
+`L2p_targeted_check`.
+- **All 16 rows within 5 %** between L2 and L2p. The three open rows came down: c rear stop wing -2.2 %
+  (margin 2.42), c leg2 rear stop wing -3.2 % (2.74), c L rear stop root -4.9 % (2.11, at -218.49, 10.57, 17.9).
+- Governing rows on the finer mesh: **c leg2 brace root 471 MPa, margin 1.07** (+1.1 %); c L brace root 1.12; c brace
+  1.18 / 1.18; c leg2 brace wing 1.15. At knob (b), where the twin's knob is: root 1.84, wing 1.65.
+- **Verdict: PASS, converged, every case margin >= 1.07** against the loads checked (which cover main's by
+  0.82-0.98, below). `sim`'s own table says NOT CONVERGED on the three rear-stop rows, because its refinement
+  centres sit on the L0 peaks. L2p is the halving at the spots where those peaks actually are.
+
 ### Do the load cases cover the cable loads now on main (TWIN-FIX4)?
 
 The twin's knob is at (b) (-190.5, 38.5). TWIN-FIX4's re-sized cable at E35 (the twin's nominal, DESIGN_LOCK):
@@ -146,6 +160,21 @@ The s4-based classification of session 1 follows unchanged except the BoltGuide 
 
 The Tensioner FE was started on today's STEP copy and stopped by me after the identity check above: an 80-min
 repeat of a run on the same geometry would buy nothing.
+
+## Accept commands, session 3 (for the coordinator)
+
+Run from the repository root, on the sync2 record (dry run: `docs/cad/CAD-SYNC2/dry_accept2.py`; guard PASS after
+both, nothing missing from the reference):
+
+```
+python -m tools.cad_sync accept M4x14 SearNeedle --by CAD-SYNC2-placement --record data/cad_sync/records/2026-12-12_sync2.json
+python -m tools.cad_sync accept Tensioner --by CAD-SYNC2-tensioner-fe --record data/cad_sync/records/2026-12-12_sync2.json
+```
+1. Placement noise again: the needle ring turned 0.90 deg on its own axle (centre and R1.5 unchanged); the M4x14
+   screws spun about their own axis (moved <= 0.00002 mm).
+2. Gabriel's 11:13 Tensioner: root chamfer removed, root fillet full height as CAD-A3. FE on the part converged,
+   every case margin >= 1.07 (worst c leg2 brace root, 471 MPa; A3 1.10). The load cases cover TWIN-FIX4's cable
+   loads (1404 / 1457 N at E35, 1605 / 1665 N at E40, against 1708 / 1701 N checked).
 
 ## Midarm reliefs (PlateMidarmV2 pair): TWIN-12's shank row re-run
 
@@ -298,6 +327,13 @@ chamfer). Gabriel looks at the chamfer himself (coordinator 12-12 09:00); the CA
 10. **The sync2 needle and screw refusals are cosmetic again, accepted by the same reason as session 2.** Each read
    catches these free-spinning parts at a slightly different angle. Changing the guard to skip them would be a
    check redefinition, which is not allowed, so they go on the accept list with the read values.
+
+11. **The three rear-stop rows that `sim` called NOT CONVERGED were settled by one targeted level (L2p), not by
+   an accept over them and not by changing the convergence rule.** Their L2 peaks lay about 1 mm off the
+   refinement balls. L2p puts h 0.15 balls on them: all rows within 5 % (-4.9 % worst), margins 2.11-2.74.
+   Alternatives: a full L3 (past the 3 GB memory cap), or calling 6-8 % on rows with margin >= 2 "good enough" (a
+   check redefinition, not allowed). `sim`'s own table is left as it printed. The accept is by name
+   (`CAD-SYNC2-tensioner-fe`), and it points here.
 
 ## Next steps (phase 2)
 
