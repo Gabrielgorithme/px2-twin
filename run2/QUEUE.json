@@ -2690,6 +2690,42 @@
    ]
   },
   {
+   "id": "DRY-LOADS",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-FIX4"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/shot_dynamics/test_past_brace.py px2_twin/sims/shot_dynamics/test_sim.py",
+   "title": "Dry fire, part 1 (Gabriel 12-12): the true peak loads on today's bow, how wide the cam posts can get with a 3 mm cutter shank going round them, and where a stop could go",
+   "spec": "run2/specs/DRY-LOADS.md; docs/handoffs/DRY-PAST.md; docs/handoffs/TWIN-FIX4.md; docs/handoffs/FE-CAM.md; docs/handoffs/STR-SIZE.md; run2/DESIGN_LOCK.md section 2",
+   "acceptance": [
+    "One table that settles the dry-fire and normal-shot peak loads (crossing against true peak) on p2_sized at EA 158.9 / 222.5 / 270.2 kN, and the list of verdicts that used the lower load.",
+    "For both cam posts: the tightest gap for the cutter's 3 mm shank, the largest post radius it allows, and what would allow more.",
+    "The two best places for a stop, with the remaining string and cable loads and clearance in normal shots; a one-page view on a latch that blocks without a bolt.",
+    "Nothing changed on the CAD, the twin's numbers, a test or a limit; docs/handoffs/DRY-LOADS.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "DRY-FIX",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "DRY-LOADS",
+    "FE-1212"
+   ],
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py",
+   "title": "Dry fire, part 2 (Gabriel 12-12): do the final cam, the Tensioner and the limb clamp bend or break, and the smallest change that makes the bow survive",
+   "spec": "run2/specs/DRY-FIX.md; run2/specs/DRY-LOADS.md; docs/handoffs/DRY-LOADS.md; docs/handoffs/FE-1212.md; docs/handoffs/FE-CAM.md; docs/handoffs/FE-BOW.md; docs/handoffs/TENS-ROOT2.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "Cam, Tensioner and LimbClamp at the true dry-fire peak: no-yield and no-break answered separately, two mesh densities on every deciding number.",
+    "The options compared in one table (cam within the cutter's envelope, steel pin post, Tensioner and clamp, stop, bolt-blocked latch) with margin, mass, bolt energy, machinability and functions kept; one recommended package converged.",
+    "Nothing applied to the CAD, the twin, a test or a limit; docs/handoffs/DRY-FIX.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
