@@ -1181,6 +1181,7 @@ function setLook(look) {
   S.look = look === "engineering" ? "engineering" : "realistic";
   applyAppearance();
   if (S.anim) S.anim.setLook(S.look);
+  if (S.shot) S.shot.setLook(S.look); // TWIN-GAB5: the bolt follows the look
   document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", b.dataset.look === S.look));
   document.body.dataset.look = S.look;
   stage.setLook(S.look);
@@ -1599,6 +1600,7 @@ async function loadBuild() {
   loadCard.step("info", `Asking the server for build ${BUILD}`);
   const shot = new ShotMode({ build: BUILD, scene, onPayload: applyPayload, onWait: wait, draw });
   S.shot = shot;
+  shot.setLook(S.look);
   S.overrides = {};
   document.body.classList.add("build-mode");
   await fillBuildSelect(shot);

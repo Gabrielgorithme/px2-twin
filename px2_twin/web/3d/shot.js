@@ -47,6 +47,19 @@ export class ShotMode {
     this.T = [];
     this.bolt = null; // { group, design }
     this.boltVisible = false;
+    this.look = "realistic";
+  }
+
+  // TWIN-GAB5: the bolt follows the look like every part (looks.js): its metal / PLA materials in the realistic look,
+  // a double-sided Lambert of the same colour in the engineering look. Its realistic materials drawn under the
+  // engineering look (no environment map) needed shader programs of their own that nothing else uses.
+  setLook(look) {
+    this.look = look === "engineering" ? "engineering" : "realistic";
+    if (!this.bolt) return;
+    this.bolt.drawn.traverse((o) => {
+      const ms = o.userData.boltMats;
+      if (ms) o.material = ms[this.look];
+    });
   }
 
   // ---------------------------------------------------------------- data
@@ -240,8 +253,12 @@ export class ShotMode {
     const drawn = new THREE.Group();
     drawn.name = "bolt_drawn";
     drawn.matrixAutoUpdate = false;
+    const eng = new Map();
     for (const m of parts) {
       m.userData.bolt = true;
+      if (!eng.has(m.material)) eng.set(m.material, new THREE.MeshLambertMaterial({ color: m.material.color, side: THREE.DoubleSide }));
+      m.userData.boltMats = { realistic: m.material, engineering: eng.get(m.material) };
+      m.material = m.userData.boltMats[this.look];
       drawn.add(m);
     }
     g.add(drawn);
