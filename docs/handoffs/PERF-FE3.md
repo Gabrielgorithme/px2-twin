@@ -61,7 +61,9 @@ footprints (non-antialiased depth pass):
 |---|---|---|---|---|
 | main + PERF-FE3 | 1 | passed | 699.8 / 668.8 | **0.956** |
 | main + PERF-FE3 (side-switch version, first try, superseded) | – | failed `programs_ok` | – | 0.976 |
-GATE_ROWS
+| main + PERF-FE3 | 2 | passed | 701.2 / 684.9 | **0.977** |
+| main + PERF-FE3 | 3–5 | running at handover (loop `scratch/gate_loop.sh`, logs `scratch/gate_main2_<n>.log`) | – | – |
+| main + LIMB-ROOT-TWIN + PERF-FE3 | – | not run: the scratch worktree's twin cache was cold and its server did not warm `p2_sized` within the harness's 600 s, twice | – | – |
 Before (session 1, same gate, no cull): 1.105–1.153 over seven LIMB-ROOT-TWIN runs, 1.088 / 1.123 from the probe on main.
 
 ## Session 2 findings (kept for the record) (simulated: SwiftShader software WebGL on the MSI; CPU at 100 % from other agents, load not isolated)
@@ -201,4 +203,22 @@ nor the 44 distinct materials stands out above the noise.
    proof. Dropping the parts with those pixels (risers, plates, clamps) would put back mixed programs and most of the
    cost for no visible gain.
 
-NEXT_STEPS
+## Next steps
+Done: the cull and its guard, committed. Main: 2 of the ≥ 5 runs (0.956, 0.977, both passed). The non-browser
+`test_fe_tex` tests and the line-ending tests pass.
+Left:
+1. Main: three or more further `test_fe_tex -k browser` runs on this branch (≤ 1.08, read `dmesh.sample_step_ratio`).
+   Use `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -s -q`,
+   or `bash scratch/gate_loop.sh <worktree> <tag> <n>` (rewrite it if `scratch/` is gone: it is a pytest loop that
+   greps the ratio, one log per run).
+2. LIMB-ROOT-TWIN: scratch worktree `C:/PX2work/wt2/scr_perffe3_lrt`, detached at `d8c6c9f2` (run2/LIMB-ROOT-TWIN with
+   main merged). It carries the cull uncommitted in `px2_twin/web/3d/fe_stress.js`: the same block, plus `cull` passed
+   to `_newMat`. The limb overlay material stays double-sided with feCull 0, as LIMB-ROOT-TWIN measured it. **Warm its
+   twin cache first**: start `python -m uvicorn px2_twin.api.server:app --port 18734` from that worktree and wait until
+   `/api/twin/run_info` and `/api/twin/run_info?build=p2_pick` answer 200. A cold build takes longer than the test's
+   600 s warm limit under load. Then run ≥ 5 × `test_fe_tex -k browser` there (≤ 1.10).
+3. `test_perf.py` (browser harness), not yet run with the cull. Session 2 saw
+   `compile_shader_after_warmup=0.067 > 0` on main without any change. The cull keeps the program set unchanged, so it
+   should not move that.
+4. If a run fails `programs_ok`, check guard.js's `progs` / `sidesAfter` columns: `sidesAfter` must be 0, which means
+   every material is back to DoubleSide after its draw.
