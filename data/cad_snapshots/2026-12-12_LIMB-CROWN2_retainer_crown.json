@@ -1,7 +1,7 @@
 {
  "task": "LIMB-CROWN2",
  "date": "2026-12-12",
- "label": "cad_read (SolidWorks 33.5, nominal geometry): the widened symmetric retainer crown f_R300 as drawn, read back from the live part before saving",
+ "label": "cad_read (SolidWorks 33.5, nominal geometry): the widened symmetric retainer crown f_R300e as drawn and saved (an intermediate f_R300 was drawn and saved first in the same session, then replaced)",
  "backup": "OneDrive/PX2/_backups/PX2_backup_2026-12-12_LIMB-CROWN2_run2_round2.zip",
  "files_saved": [
   "Components/CylLimbRetainerStock.SLDPRT",
@@ -15,15 +15,15 @@
  ],
  "frame": "Sketch4 of CylLimbRetainerStock: x = height above the post axis (root n + 7.00), y = s - 15.3429 (symmetric); mm",
  "crown": {
-  "profile": "symmetric wide rocker f_R300, tangent arcs: Arc6 R 10 (centre on the axis, apex h 4.85 = n -2.150 unchanged) to 2.000 deg (D6); Arc7/Arc10 R 300 (D3) to 3.600 deg (D7 = 176.4); Arc8/Arc11 R 15 (D4) to 5.938 deg; Arc9/Arc12 R 0.6 (D5) tangent to the side lines Line1/Line3, still tangent to the post circle (R 4.85), now 85.276 deg included (D2, was 20): boss half-width 9.706 at h 3.381 (was 5.610 at h 3.887)",
+  "profile": "symmetric wide rocker f_R300e, tangent arcs: Arc6 R 10 (centre on the axis, apex h 4.85 = n -2.150 unchanged) to 2.000 deg (D6); Arc7/Arc10 R 300 (D3) to 4.000 deg (D7 = 176.0); Arc8/Arc11 R 15 (D4) to 5.938 deg; Arc9/Arc12 R 0.6 (D5) tangent to the side lines Line1/Line3, still tangent to the post circle (R 4.85), now 101.885 deg included (D2, was 20): boss half-width 11.628 at h 3.189 (was 5.610 at h 3.887); envelope radius about the post axis 12.06",
   "dims": {
    "D1@Sketch4 (Arc6 R)": 10.0,
    "D3@Sketch4 (Arc7 R)": 300.0,
    "D4@Sketch4 (Arc8 R)": 15.0,
    "D5@Sketch4 (Arc9 R)": 0.6,
    "D6@Sketch4 (deg)": 2.0,
-   "D7@Sketch4 (deg, 180 - 3.6)": 176.4,
-   "D2@Sketch4 (side lines included, deg)": 85.27563660399773
+   "D7@Sketch4 (deg, 180 - 4.0)": 176.0,
+   "D2@Sketch4 (side lines included, deg)": 101.88505107935117
   },
   "was": {
    "D3@Sketch4": 140.0,
@@ -59,40 +59,40 @@
      0.349
     ],
     "p1": [
-     4.4347,
-     8.7163
+     4.2959,
+     10.8061
     ]
    },
    {
     "name": "Arc8",
     "R": 15.0,
     "centre": [
-     -10.5357,
-     7.7744
+     -10.6676,
+     9.7597
     ],
     "p0": [
-     4.4347,
-     8.7163
+     4.2959,
+     10.8061
     ],
     "p1": [
-     4.3838,
-     9.3262
+     4.2519,
+     11.3115
     ]
    },
    {
     "name": "Arc9",
     "R": 0.6,
     "centre": [
-     3.787,
-     9.2642
+     3.6552,
+     11.2495
     ],
     "p0": [
-     4.3838,
-     9.3262
+     4.2519,
+     11.3115
     ],
     "p1": [
-     3.3806,
-     9.7055
+     3.1892,
+     11.6275
     ]
    },
    {
@@ -103,8 +103,8 @@
      10.1209
     ],
     "p0": [
-     4.4347,
-     -8.7163
+     4.2959,
+     -10.8061
     ],
     "p1": [
      4.8439,
@@ -115,65 +115,65 @@
     "name": "Arc11",
     "R": 15.0,
     "centre": [
-     -10.5357,
-     -7.7744
+     -10.6676,
+     -9.7597
     ],
     "p0": [
-     4.3838,
-     -9.3262
+     4.2519,
+     -11.3115
     ],
     "p1": [
-     4.4347,
-     -8.7163
+     4.2959,
+     -10.8061
     ]
    },
    {
     "name": "Arc12",
     "R": 0.6,
     "centre": [
-     3.787,
-     -9.2642
+     3.6552,
+     -11.2495
     ],
     "p0": [
-     3.3806,
-     -9.7055
+     3.1892,
+     -11.6275
     ],
     "p1": [
-     4.3838,
-     -9.3262
+     4.2519,
+     -11.3115
     ]
    },
    {
     "name": "Line1",
     "p0": [
-     -3.2852,
-     3.5679
+     -3.7661,
+     3.056
     ],
     "p1": [
-     3.3806,
-     9.7055
+     3.1892,
+     11.6275
     ]
    },
    {
     "name": "Line3",
     "p0": [
-     -3.2852,
-     -3.5679
+     -3.7661,
+     -3.056
     ],
     "p1": [
-     3.3806,
-     -9.7055
+     3.1892,
+     -11.6275
     ]
    },
    {
     "name": "Line4",
     "p0": [
-     -3.2852,
-     3.5679
+     -3.7661,
+     3.056
     ],
     "p1": [
-     -3.2852,
-     -3.5679
+     -3.7661,
+     -3.056
     ]
    }
   ],
@@ -183,31 +183,31 @@
   "CylLimbRetainerStock": {
    "mass_g": [
     12.378,
-    13.484
+    14.006
    ],
    "volume_mm3": [
     4584.6,
-    4994.2
+    5187.5
    ]
   },
   "TopCylLimbRetainer": {
    "mass_g": [
     9.874,
-    10.98
+    11.502
    ],
    "volume_mm3": [
     3657.1,
-    4066.8
+    4260.1
    ]
   },
   "BottomCylLimbRetainer": {
    "mass_g": [
     11.056,
-    12.162
+    12.684
    ],
    "volume_mm3": [
     4094.9,
-    4504.6
+    4697.9
    ]
   },
   "material": "6061-T6, unchanged"
@@ -227,10 +227,10 @@
    },
    "after": {
     "retainer-limb (intended crown squeeze, straight CAD limb), mm3": [
-     296.8,
-     298.7
+     342.3,
+     344.2
     ],
-    "Bottom-1 / Top-2 duplicate instance": 4066.7,
+    "Bottom-1 / Top-2 duplicate instance": 4260.1,
     "Bottom-1/-2 vs M5x50": 40.1
    },
    "new partners": "none (riser, holders, cushions, screws, clamp: no interference)"

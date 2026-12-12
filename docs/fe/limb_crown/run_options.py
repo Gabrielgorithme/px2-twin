@@ -36,6 +36,11 @@ BATCHES = {
                  dict(state="full", geo="f_R300", cushion=True), dict(state="full_E40", geo="f_R300")],
     "f300_more": [dict(state=s, geo="f_R300") for s in ("brace", "shot", "rear_stop_E40")],
     "f300e": [dict(state=s, geo="f_R300e") for s in ("full", "rear_stop")],
+    # verification of the drawn pick f_R300e (session 3): mesh x2, material range, cushion, then every field state
+    "f300e_ver": [dict(state="full", geo="f_R300e", dens=2), dict(state="full", geo="f_R300e", mat="soft"),
+                  dict(state="full", geo="f_R300e", mat="stiff"), dict(state="full", geo="f_R300e", cushion=True),
+                  dict(state="rear_stop", geo="f_R300e", mat="soft")],
+    "f300e_fields": [dict(state=s, geo="f_R300e") for s in ("brace", "shot", "full_E40", "rear_stop_E40")],
     "collect": [],  # filled in main: every case of every batch, re-read from the cached solves (no new solve)
     "round2": [dict(state=s, geo=g) for g in ("b2_R150", "b2_R160") for s in ("full", "rear_stop")],
 }
