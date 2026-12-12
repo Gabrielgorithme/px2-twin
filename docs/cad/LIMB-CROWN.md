@@ -48,3 +48,36 @@ The post and flange stay turned (Revolve1). The crown is a 2D profile running st
 The R 140 face is nearly flat (0.07 mm drop over ±4.5 mm), so the toolpath must follow the CAD profile, not an
 approximation. Check: the limb must rock on it without a visible flat or ridge. A profile gauge or a feeler under a
 straight edge is enough; no precision metrology is needed.
+
+# LIMB-CROWN2: wider symmetric crown (CylLimbRetainerStock Sketch4, 2026-12-12)
+
+Backup before the edit: `OneDrive/PX2/_backups/PX2_backup_2026-12-12_LIMB-CROWN2_run2_round2.zip`. Record:
+`data/cad_snapshots/2026-12-12_LIMB-CROWN2_retainer_crown.json`. Why and the numbers: `docs/handoffs/LIMB-CROWN2.md`.
+
+| Part | Feature | Was (LIMB-CROWN) | Now |
+|---|---|---|---|
+| CylLimbRetainerStock | Sketch4 | R 10 to 2.0°, **R 140** (D3) to **3.7°** (D7 176.3), R 15 to 5.938°, R 0.6; side lines 20° included (D2), tangent to the post circle, ending at y ±5.610 | R 10 to 2.0° (unchanged), **R 300** (D3) to **3.6°** (D7 176.4), R 15 to 5.938°, R 0.6; side lines **85.276°** included (D2), still tangent to the post circle (R 4.85), ending at y **±9.706**, h 3.381. Apex 4.85 above the post axis (n −2.150), so the 0.35 mm crown squeeze is unchanged. Three dimensions changed in place, no feature added; fully defined |
+| same | Fillet1, CrownEndBreak | – | unchanged, error code 0 (same edges, longer) |
+| Top/BottomCylLimbRetainer | Stock feature (derived, unmirrored) | – | follow the stock; rebuilt, 0 errors, saved |
+
+Masses (6061-T6): stock 12.378 → 13.484 g; Top 9.874 → 10.980 g; Bottom 11.056 → 12.162 g.
+STEP re-exported after the save: `STEP/CylLimbRetainerStock.step`, `STEP/TopCylLimbRetainer.step`,
+`STEP/BottomCylLimbRetainer.step`. PX2.SLDASM and A. Riser not saved: no mate or position change.
+
+Checks (A. Riser, live, after rebuild): interference partners unchanged (retainer vs its limb = the intended crown
+squeeze against the straight CAD limb, 184 → 297 mm³; the pre-existing Bottom-1/Top-2 duplicate and M5x50 overlaps);
+riser, holders, cushions, clamp and screws not touched; clearances unchanged: FrontLimbHolder 3.154 mm, LimbCushion
+3.659 mm, RearLimbHolder 32.37 mm. The crown head's envelope radius about the post axis is now 10.28 mm (corner at
+h 3.381, y 9.706), under the riser's R 12.5 counterbore, so the retainer still goes in from the flange side.
+
+## How Gabriel cuts it (replaces the LIMB-CROWN note)
+
+- Turn from Ø25 bar: flange as before, then leave **Ø21 (≥ Ø20.6)** over the crown length (the old crown fitted in
+  the Ø9.7 post plus a 5.6 mm boss; the new head is 19.4 mm wide), post Ø9.7 beyond it as before.
+- Hold by the flange in a collet block or soft jaws, post axis along X. Rough the head with a Ø4–6 flat end mill:
+  the two 42.6° flanks from the post tangent up to the R 0.6 edges, then the crown top.
+- Finish the crown with a **Ø6 ball end mill, parallel passes along X, 0.05–0.1 mm step-over** across the profile
+  (all convex: R 10 apex, R 300 faces, R 15, R 0.6 breaks in one toolpath). The R 300 face drops only 0.41 mm over
+  8.4 mm: follow the CAD profile, not an approximation.
+- Deburr the width ends (CrownEndBreak R 0.5) and polish along X with 600 grit on a flat block. Check with a straight
+  edge and feeler: the limb must rock on it with no visible flat or ridge.

@@ -1,130 +1,141 @@
-# LIMB-CROWN2: more margin under the retainer crown (session 1 of 2: options, orientation; CAD and fields next)
+# LIMB-CROWN2: more margin under the retainer crown (session 2 of 3: pick drawn, verification and fields next)
 
 Labels: loads `simulated` (twin p2_sized states, LIMB-ROOT `loads.json`), limb E `measured` (35), other limb properties
-and TPU `assumed`, stresses `simulated`, assembly orientation `CAD read` (SolidWorks 33.5, read-only, 2026-12-12).
-Nothing is validated. Nothing was changed in CAD in this session.
+and TPU `assumed`, stresses `simulated`, CAD numbers `CAD read` (SolidWorks 33.5, 2026-12-12). Nothing is validated.
 
 ## Plain verdict for Gabriel
 
-- **Not finished yet: the options are known, the crown is not drawn.** This session found what the crown can and
-  cannot do, and one trap in the assembly. The next session draws the pick and regenerates the root fields.
-- **Under the crown, about 0.675 % of the squeeze is the limb bending itself, whatever the crown looks like**
-  (every option, simulated). Only the remaining part, the local dent from the contact pressure, depends on the crown.
-  The 0.70 % target leaves 0.025 % for that dent. Today's rocker spends 0.076 %.
-- **A one-sided rocker inside today's boss gets close but not to 0.70 %:** R 200 gives −0.730 %, R 250 −0.716 %
-  (simulated, see the table). R 300 and R 350 are the largest that fit. They could not be solved this session (the PC
-  was saturated, section 1), and the trend points to about −0.70 to −0.71 %, i.e. at the target, not safely under it.
-  It also brings the rear-stop (cocking) squeeze **under 0.77 % for the first time** (−0.754 / −0.739 %).
-- **The trap: a one-sided crown faces backwards on two of the four retainers.** The four retainers are one Top and
-  one Bottom part, copied to the other limbs by SolidWorks "mirror components" that rotate the part instead of making
-  a left-hand copy. Read from the assembly: the stock part's +y side points forward on the left lower and right upper
-  retainers and **backward on the left upper and right lower** ones. A one-sided crown would need left-hand copies of
-  both parts and changes to the mirror features in A. Riser.
-- **The way round it: keep the crown symmetric and widen the boss** (the spec's fallback). With the apex left on the
-  post axis, a large radius on both sides keeps one stock part for all four retainers. Its cost is a wider boss (about
-  19 mm for R 300, 27 mm for R 450, instead of 11.4 mm) under the limb, where the assembly shows nothing but the limb
-  itself (the cushion and front holder are on the other face). It is modelled, not solved yet.
+- **The crown now meets the 0.70 % target at full draw, and it is drawn.** The retainer's rocking face is
+  wider and flatter: R 300 instead of R 140, on a head 19.4 mm wide instead of 11.2 mm. The limb's compression face
+  under it at full draw is **−0.692 %** (simulated, mesh ×2 −0.692 %), margin 1.11 on the 0.77 % limit (was −0.750 %,
+  1.03).
+- **It stays symmetric, so one part still serves all four retainers.** A one-sided crown would face backwards on two
+  of the four retainers (they are rotated copies, not left-hand copies), and inside today's boss it did not reach the
+  target anyway: the best one-sided option gives −0.703 %. Symmetric means the gentle side faces forward on every
+  retainer; this was checked in the assembly.
+- **Nothing else in the assembly moved or got closer.** The wider head sits under the limb where nothing else is.
+  Interference and clearances are the same as before (3.15 mm to the front holder, 3.66 mm to the cushion). The part
+  gains 1.1 g. Machining: turn the head section to Ø21 instead of Ø9.7, then mill the profile as before
+  (`docs/cad/LIMB-CROWN.md`).
+- **Not finished: the rear stop (cocking) got slightly worse, −0.785 % against −0.777 % today (WARN only, as
+  before).** The cause is that the flat face ends right where the limb sits at full draw: at the rear stop the limb rolls
+  a little further and rides onto the tighter end arc. A variant with the flat face carried a bit further (to 4.0°, head
+  23.3 mm) is being solved and should fix both. The next session picks between the two, runs the remaining checks
+  and regenerates the root fields.
 
 ## 1. Options (LIMB-ROOT's 2D CalculiX model, LIMB-CROWN's method, nominal material, mu 0.2, base mesh)
 
 Verdict value = bending part (quadratic fit of the face strain 1.5–4 mm either side of the contact) + contact part
-(orthotropic half-plane term −(√(E1/E2) − ν12)·p/E1 on the FE pressure), LIMB-ROOT 5d, as LIMB-CROWN. "Apex shift" =
-how far the apex moves rearward on the boss (the post stays): the brace contact moves rearward by that much.
-"Smooth end" = end of the R 15 (5.94°), as LIMB-CROWN decision 4. Source: `docs/fe/limb_crown/tables2.py` →
-`summary2.json`; profiles in `docs/fe/limb_crown/crowns.py`.
+(orthotropic half-plane term on the FE pressure), LIMB-ROOT 5d, as LIMB-CROWN. Source: `results.json` (`decomp`),
+`tables2.py` → `summary2.json`; profiles in `crowns.py`. Session 2 solves ran on Winder (section 4).
 
-| Crown | Apex shift rearward, mm | Fits the 11.4 mm boss | State | Compression face, % (bending + contact) | FE grid min, % | Tension face, % | p max FE / flat, MPa | τ max, MPa | Contact s, mm | Tangent / smooth end, deg (spare) | Verdict |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| today: b3 drawn (LIMB-CROWN) | 0 | yes | full | −0.750 (−0.674 −0.076) | −0.746 | 0.685 | 16.1 / 18.0 | 10.2 | 17.10..18.70 | 3.08 / 5.94 (2.86) | over 0.70, PASS 0.77 |
-| today: b3 drawn | 0 | yes | rear stop | −0.777 (−0.701 −0.076) | – | 0.711 | 16.1 / 18.0 | 9.9 | – | 3.24 / 5.94 (2.70) | WARN |
-| c_R200 one-sided | 1.46 | yes | full | −0.730 (−0.675 −0.055) | −0.731 | 0.686 | 11.6 / 13.0 | 10.0 | 16.19..18.39 | 3.11 / 5.94 (2.83) | over 0.70, PASS 0.77 |
-| c_R200 one-sided | 1.46 | yes | rear stop | −0.754 (−0.700 −0.054) | −0.757 | 0.712 | 11.4 / 12.8 | 10.4 | 16.79..19.09 | 3.31 / 5.94 (2.63) | under 0.77 |
-| c_R250 one-sided | 2.85 | yes | full | −0.716 (−0.676 −0.040) | −0.721 | 0.686 | 8.7 / 9.7 | 9.8 | 15.24..18.14 | 3.15 / 5.94 (2.79) | over 0.70, PASS 0.77 |
-| c_R250 one-sided | 2.85 | yes | rear stop | −0.739 (−0.701 −0.039) | −0.746 | 0.712 | 8.4 / 9.4 | 10.1 | 16.04..19.14 | 3.38 / 5.94 (2.56) | under 0.77 |
-| c_R300 one-sided | 4.00 | yes | full / rear stop | not solved: CCX_TIMEOUT (see below) | | | | | | | |
-| c_R350 one-sided | 4.47 | yes | full / rear stop | not solved | | | | | | | |
-| f_R300, f_R450 symmetric wide | 0 | no (19 / 27.5 mm boss) | full | not solved (stopped at 5–10 % of the load) | | | | | | | |
+| Crown | Boss width, mm | State | Compression face, % (bending + contact) | FE grid min, % | Tension face, % | p max FE / flat, MPa | τ max, MPa | Contact s, mm | Limb tangent / smooth end, deg (spare) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| today: b3 drawn (LIMB-CROWN) | 11.2 | full | −0.750 (−0.674 −0.076) | −0.746 | 0.685 | 16.1 / 18.0 | 10.2 | 17.10..18.70 | 3.08 / 5.94 (2.86) | over 0.70 |
+| today: b3 drawn | 11.2 | rear stop | −0.777 (−0.701 −0.076) | – | 0.711 | 16.1 / 18.0 | 9.9 | – | 3.24 / 5.94 (2.70) | WARN |
+| c_R200 one-sided (apex 1.46 rearward) | 11.2 | full | −0.730 (−0.675 −0.055) | −0.731 | 0.686 | 11.6 / 13.0 | 10.0 | 16.19..18.39 | 3.11 / 5.94 (2.83) | over 0.70 |
+| c_R200 | 11.2 | rear stop | −0.754 (−0.700 −0.054) | −0.757 | 0.712 | 11.4 / 12.8 | 10.4 | 16.79..19.09 | 3.31 / 5.94 (2.63) | under 0.77 |
+| c_R250 one-sided (2.85) | 11.2 | full | −0.716 (−0.676 −0.040) | −0.721 | 0.686 | 8.7 / 9.7 | 9.8 | 15.24..18.14 | 3.15 / 5.94 (2.79) | over 0.70 |
+| c_R250 | 11.2 | rear stop | −0.739 (−0.701 −0.039) | −0.746 | 0.712 | 8.4 / 9.4 | 10.1 | 16.04..19.14 | 3.38 / 5.94 (2.56) | under 0.77 |
+| c_R300 one-sided (4.00) | 11.2 | full | **−0.703** (−0.677 −0.026) | −0.710 | – | 5.9 / – | – | 14.30..18.50 | – | over 0.70 |
+| **f_R300 symmetric wide (pick, drawn)** | **19.4** | **full** | **−0.692** (−0.666 −0.026) | −0.700 | 0.675 | 5.9 / 6.6 | 9.2 | 20.20..24.20 | 3.58 / 5.94 (2.36) | **PASS 0.70**, τ ok, slope ok |
+| f_R300, mesh ×2 | 19.4 | full | −0.692 (−0.665 −0.026) | −0.701 | 0.675 | 5.9 / 6.6 | 11.0 | 20.25..24.20 | 3.58 / 5.94 (2.36) | converged (Δ 0.0006) |
+| f_R300 | 19.4 | rear stop | −0.785 (−0.696 −0.089) | −0.761 | 0.701 | 18.7 / 20.9 | 9.2 | 21.70..24.40 | 3.75 / 5.94 (2.19) | WARN (contact on the R 15) |
+| f_R450 symmetric wide | 27.5 | full | −0.841 (−0.657 −0.184) | −0.631 | – | 38.5 / – | – | 27.60..28.70 | 4.00 / 5.94 | over 0.77: contact on the R 15 |
+| f_R300e (R 300 to 4.0°) | 23.3 | full, rear stop | queued on Winder (section 4) | | | | | | | |
 
-**Why four rows are empty:** from about 02:20 a browser test run elsewhere on the PC took about 8 cores. The local
-solves fell from 36 s to about 4 min per load increment, and `root2d.run_deck` kills a solve after 1800 s
-(`CCX_TIMEOUT`, c_R300 full at 45 % of the load). The rest would have timed out too, so they were stopped by PID
-before the session ended. Their failure entries in `results.json` are not results.
+| c_R350 one-sided (4.47) | 11.2 | full | −0.718 (−0.680 −0.038) | −0.714 | 0.681 | 7.9 / 8.9 | 10.3 | 13.58..19.98 | – | over 0.70: contact reaches the R 15 |
 
-Profiles (front of the apex unless named; all tangent arcs, then an R 0.6 break into the side line):
-- `c_R…` one-sided: R 10 to 2.0°, R 200/250/300/350 to 3.6/3.6/3.55/3.4°, R 15 to 5.94°, R 0.6; apex moved rearward
-  so the front chain ends where today's crown ends (5.61 from the post axis); rear R 10 to 5° then R 0.6.
-- `w_R450`: the same with R 450 to 3.6° (apex 8.4 mm rearward: the boss must grow 3.8 mm rearward). Not solved yet.
-- `f_R…` symmetric wide: R 10 to 2.0°, R 300/450/600 to 3.6°, R 15 to 5.94°, R 0.6, mirrored; apex stays on the post
-  axis, boss half-width 9.6 / 13.8 / 17.9 mm. The full-draw contact moves forward (about s 21–27 instead of 17–18).
+The one-sided family inside the boss bottoms out at c_R300 (−0.703 %): the bending part does not move (−0.677..−0.680)
+and at R 350 the gentle face is too short (3.4°), so the contact reaches the R 15 again.
 
-What the numbers say (rule 2, sensitivity): the bending part is −0.674 to −0.676 % on every crown at full draw
-(and −0.700/−0.701 at the rear stop): the crown shape does not move it. The contact part falls with the radius
-(−0.076 → −0.055 → −0.040 for R 140 → 200 → 250, about R^−1.2, faster than the Hertz R^−0.5 because the limb's own
-bending curvature, radius about 370 mm, makes the contact conform). LIMB-CROWN measured the material range at
-−0.004/+0.005 points, E 40 −0.001, the preloaded cushion +0.005, mesh ×2 +0.001: all negligible, checked, and not
-re-run here for the options (the pick gets its own mesh ×2 and material runs).
+What the numbers say (rule 2, sensitivity): the bending part is set by where the contact sits, not by the crown's
+radius: −0.674..−0.677 % for contacts at s 15–18, −0.666 % at s 20–24 (f_R300, the contact moves forward onto the
+wider face where the limb's bending moment is lower). The contact part falls with the radius as long as the contact
+stays on the gentle face (R 140 −0.076, R 200 −0.055, R 250 −0.040, R 300 −0.026) and jumps as soon as the limb's
+tangent passes the end of the gentle face and the contact rides onto the R 15 (f_R450 full −0.184, f_R300 rear stop
+−0.089). That edge is the governing sensitivity: f_R300's full-draw tangent is 3.58° against its 3.6° junction.
+Hence f_R300e. Mesh ×2: Δ 0.0006 points (negligible, checked). The material range, E 40 and the preloaded cushion
+moved LIMB-CROWN's verdict by −0.004/+0.005 points; for f_R300 they are queued because they could move the contact
+across the 3.6° edge.
 
-## 2. Orientation of the four retainers (read from PX2.SLDASM, Load configuration, 2026-12-12)
+## 2. Orientation (read from A. Riser, 2026-12-12)
 
-TopCylLimbRetainer and BottomCylLimbRetainer derive from CylLimbRetainerStock with a pure translation (Stock feature,
-sketches at (7.6, −20.2, 4.4) mm, no rotation, no mirror): the stock's +y is each part's +y. In A. Riser, Top-2, Top-3
-and Bottom-2 are MirrorComponent instances (`IsMirrored` true), not opposite-hand copies. Root frame per limb: s along
-(cos 15°, ±sin 15°) from B(−286.43, ±72.74). Top-1's post axis reads s 15.38, n −7.03 (CAD-09: 15.343, −7.00).
+Session 1 found the four retainers are one Top and one Bottom part placed by SolidWorks mirror-component instances
+that rotate the part: the part's +y faces forward on two and backward on two (table below), so a one-sided crown would
+need left-hand copies of both parts and the A. Riser mirror features changed in the UI.
 
-| Instance | Limb | Part +y in frame B | Part +y · limb +s | One-sided crown drawn toward stock +y would face |
-|---|---|---|---|---|
-| TopCylLimbRetainer-1 | left (+y), upper | (−0.966, −0.259, 0) | −1.000 | backward |
-| BottomCylLimbRetainer-1 | left, lower | (+0.966, +0.259, 0) | +1.000 | forward |
-| TopCylLimbRetainer-2 (mirror instance, same place as Bottom-1) | left, lower | (+0.966, +0.259, 0) | +1.000 | forward |
-| TopCylLimbRetainer-3 (mirror instance) | right (−y), upper | (+0.966, −0.259, 0) | +1.000 | forward |
-| BottomCylLimbRetainer-2 (mirror instance) | right, lower | (−0.966, +0.259, 0) | −1.000 | backward |
+| Instance | Limb | Part +y · limb +s (session 1) |
+|---|---|---|
+| TopCylLimbRetainer-1 | left upper | −1 |
+| BottomCylLimbRetainer-1 / TopCylLimbRetainer-2 (duplicate) | left lower | +1 |
+| TopCylLimbRetainer-3 | right upper | +1 |
+| BottomCylLimbRetainer-2 | right lower | −1 |
 
-So no single file, configuration or derivation of today's parts can face forward on all four: Top-1 and Top-3 are
-the same file in opposite senses. A one-sided crown needs left-hand copies (mirrored derived parts) of Top and Bottom
-and the A. Riser mirror features switched to opposite hand (an edit SolidWorks only allows in the UI). A symmetric
-crown needs none of it.
+With the symmetric pick, every instance (all five) shows **two R 300 cylindrical faces whose axes lie 294.97 mm from
+the post axis, 20.24 mm apart along the limb's 15° line, symmetric about the post axis** (read from the rebuilt
+assembly): the gentle face is on the forward side of all four retainers whatever their mirror sense. No part file,
+configuration or mirror feature was added.
 
-Side finding (not touched): TopCylLimbRetainer-2 sits exactly on BottomCylLimbRetainer-1 (same transform, measured
-overlap): the left lower limb has two retainers in the model.
+## 3. CAD (done)
 
-Clearances read (IMeasure, A. Riser, today's boss): the retainer touches its riser and the limb (the crown squeeze),
-3.15 mm to FrontLimbHolder and 3.66 mm to LimbCushion (both on the limb's tension face, the other side), 32 mm to
-RearLimbHolder. The boss runs along the limb width (z 30–60 for the upper limb), under the limb's compression face,
-where nothing else sits; a wider boss must still be checked by interference once drawn.
+CylLimbRetainerStock Sketch4 edited in place, three dimensions: D3 R 140 → 300, D7 176.3 → 176.4° (junction 3.6°),
+D2 20 → 85.276° (side lines still tangent to the post circle; the R 15 then ends at 5.938° as modelled). Read back:
+matches the model to 0.1 µm; fully defined; 0 rebuild errors on the stock, Top and Bottom; Fillet1 and CrownEndBreak
+unchanged (error 0). Saved (backup `PX2_backup_2026-12-12_LIMB-CROWN2_run2_round2.zip`), STEP re-exported, snapshot
+`data/cad_snapshots/2026-12-12_LIMB-CROWN2_retainer_crown.json`, classified in `classification.json`. Interference
+and clearances: `docs/cad/LIMB-CROWN.md` (LIMB-CROWN2 section) and the snapshot; no new partner, clearances unchanged.
+A. Riser and PX2 not saved (no mate or position change). Masses +1.106 g per part.
+
+## 4. How the solves run now
+
+The PC is saturated (three agents and the merge suite), so `root2d.run_deck` now sends each deck to Winder through
+`tools/fe`'s queue (`ccx.run_ccx(where="winder")`): the deck is copied to `C:\PX2work\fe_cache\limb_crown2_<hash>\`
+(the runner only takes decks under the cache), solved, and `.frd/.dat/.sta/.log/.cvg` copied back next to the local
+deck. Local only if Winder fails (`PX2_ROOT2D_LOCAL=1` forces it). A cached `.frd` counts only if its `.log` shows
+CalculiX finished (`solve_finished`), so the part-written decks from session 1 are re-solved, never read. Same deck,
+same method. About 5 min per solve on Winder. Nothing in `fe_cache` was deleted (the coordinator cleans it).
+Caveat: several `run_options.py` batches running at once each rewrite `results.json` with what they read at start, so
+some entries got lost (c_R300 full lost its non-decomposition fields, f_R450 its entry): `tables2.py` re-reads every
+finished solve from the cache and is the source for the table.
 
 ## Decisions
 
-1. **One-sided rocker modelled by moving the apex rearward on the existing boss, not by moving the post.** The post is
-   in the riser; the spec asks to give the forward side the room the rear used. The brace contact moves rearward by
-   the shift (1.5–4.5 mm), the full-draw contact stays at about s 16–18 as today.
-2. **Rear-stop rows are reported but the options were ranked on full draw**: the 0.77 % rule is the full-draw rule and
-   the rear stop stays WARN-only (DESIGN_LOCK 2). Two rear-stop solves (c_R300, c_R350) were stopped to give the CPU
-   to the symmetric wide options when the PC slowed to about 4 min per load increment.
-3. **Orientation: prefer the symmetric wide boss over handed parts if it reaches −0.70 %.** It keeps one stock part
-   and no assembly restructuring (DESIGN_LOCK 0: disturb the least). Handed parts would add two part files and change
-   A. Riser's mirror features, which the API cannot do. To be confirmed with the pending numbers (next steps).
+1. **Symmetric wide boss (f_R300) over a one-sided rocker.** One-sided inside the boss levels off at −0.703 %
+   (c_R300) and would need left-hand copies of Top and Bottom plus mirror-feature changes in A. Riser. The wide
+   symmetric crown reaches −0.692 % with one part and no assembly change (DESIGN_LOCK 0: the option that works and
+   disturbs the least). Gabriel's "slowly get further apart" intent is kept: the R 300 face falls away from the limb
+   gently on both sides.
+2. **R 300, not R 450.** R 450's face is so flat that the full-draw contact runs past its end onto the R 15
+   (−0.841 %). Bigger is not better beyond the point where the limb's tangent leaves the gentle face.
+3. **Widened head drawn by changing the side-line angle (D2), keeping the side lines tangent to the post circle.**
+   Alternatives: vertical walls (would break the tangency relation to the post and need new relations), a separate
+   boss feature (a patch, against the spec). Changing three existing dimensions keeps the sketch, the fillets and the
+   relations as they were.
+4. **Drawn before the full verification batch** because the drawing is three dimensions and cheap to change, while
+   Winder time is the bottleneck. If f_R300e wins, the redraw is D7 176.0°, D2 101.885° (head 23.3 mm, envelope
+   R 12.06 under the R 12.5 counterbore).
+5. **Solves moved to Winder** (coordinator 12-12) with the deck staged under `fe_cache`; nothing else in the method
+   changed.
 
 ## Next steps
 
-Done: the one-sided and wide-boss crown models (`crowns.py`: `onesided()`, `c_R200..c_R350`, `w_R450`,
-`f_R300..f_R600`), batches in `run_options.py` (`crown2`, `crown2w`, `crown2w_more`), the table script `tables2.py`,
-the orientation read above. Committed on `run2/LIMB-CROWN2`.
+Done: options (table), f_R300 drawn, saved, STEP, snapshot classified, machining note; f_R300 full, mesh ×2, rear stop.
 
 Left:
-1. Solve the missing cases on a quiet PC (check `Get-Process` CPU first; a busy PC hits the 1800 s timeout in
-   `root2d.run_deck`). c_R200 and c_R250 are cached in `scratch/limb_root` (finished `.frd`, `.sta` at 1.0); c_R300,
-   c_R350 and the f_ decks were stopped part-way: their .frd files are incomplete and must be re-solved. Run
-   `PYTHONPATH=. python docs/fe/limb_crown/run_options.py crown2w 4` (f_R450, f_R300 full) first, then `crown2w_more`
-   (w_R450, f_R600 full, c_R300/c_R350 rear stop). Then add a c_R300/c_R350 full batch, or drop it if f_ passes. Read
-   everything with `PYTHONPATH=. python docs/fe/limb_crown/tables2.py` → `summary2.json` (only finished solves are
-   read). Since this session, `run_options._one` also stores the decomposition in `results.json` (`decomp`).
-2. Pick: the smallest symmetric wide crown (`f_R…`) at or under −0.70 % at full draw. If none, the one-sided with
-   handed parts, or `needs_human` with the best numbers. Then run on the pick: rear_stop, brace, shot, full_E40,
-   rear_stop_E40, mesh ×2 (dens 2), soft/stiff material, cushion (copy LIMB-CROWN's `b3_sens` / `drawn` batches with
-   the new geo name).
-3. Draw it in CylLimbRetainerStock Sketch4 (edit the sketch: Arc6 R 10 stays, Arc7/10 to the new R and 3.6°, Arc8/11
-   R 15 to 5.94°, Arc9/12 R 0.6, side lines moved out to the new half-width; fully defined; 0 rebuild errors), rebuild
-   Top and Bottom, interference check in PX2 (retainer vs limb, cushion, holders, riser, screws), STEP, snapshot
-   `data/cad_snapshots/2026-12-1x_LIMB-CROWN2_retainer_crown.json`, `docs/cad/LIMB-CROWN.md` machining note.
-4. Add the drawn profile to `crowns.py` (`*_drawn`), set `ROOT_GEO` in `docs/fe/limb_root/export_fields.py`, run
-   `PYTHONPATH=. python docs/fe/limb_root/export_fields.py root`, and `twin_compare.py` for draw / energy / speed.
+1. Read what the queue finished: `PYTHONPATH=. python docs/fe/limb_crown/tables2.py` (only finished solves are read,
+   nothing is launched by it) → `summary2.json`, plus `results.json` decomp of the `f300_ver` cases (soft, stiff,
+   cushion, full_E40) and `f300e` (f_R300e full, rear stop). If any is missing, re-run the same batch
+   (`run_options.py f300_ver 2`, `run_options.py f300e 2`): finished solves are cached and not relaunched.
+2. Pick: **f_R300e if its full draw is ≤ −0.70 % and its rear stop is better than f_R300's −0.785 %** (expected: both
+   contacts on the R 300). Otherwise keep f_R300 if the material/E40/cushion cases stay ≤ −0.70 %.
+   - If f_R300e: in CylLimbRetainerStock set D7@Sketch4 = 176.0°, D2@Sketch4 = 101.88505°, rebuild stock, Top,
+     Bottom, A. Riser; interference (`IInterferenceDetectionMgr`, expect the same partners), clearances, R 300 faces
+     per instance; save the three parts, STEP, update the snapshot and `docs/cad/LIMB-CROWN.md` (Ø25 blank, head Ø≥24.2,
+     close to the R 12.5 counterbore: check it).
+   - Verification batch on the pick: copy `f300_ver` / `f300_more` with the new geo (mesh ×2, soft, stiff, cushion,
+     full_E40, brace, shot, rear_stop_E40).
+3. Fields: set `ROOT_GEO` in `docs/fe/limb_root/export_fields.py` to the pick (needs all six STATES solved: brace,
+   full, rear_stop, shot, full_E40, rear_stop_E40), run `PYTHONPATH=. python docs/fe/limb_root/export_fields.py root`.
+4. `PYTHONPATH=. python docs/fe/limb_crown/twin_compare.py cad b3_drawn <pick>` for draw / energy / speed (it took
+   over 10 min on the loaded PC; run it in the background with a log).

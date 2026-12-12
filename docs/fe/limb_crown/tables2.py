@@ -19,7 +19,7 @@ row = _ct.row
 import crowns  # noqa: E402
 
 TARGET, LIM = 0.70, 0.77
-GEOS = ["b3_drawn", "c_R200", "c_R250", "c_R300", "c_R350", "w_R450", "w_R600", "f_R300", "f_R450", "f_R600"]
+GEOS = ["b3_drawn", "c_R200", "c_R250", "c_R300", "c_R350", "w_R450", "w_R600", "f_R300", "f_R300e", "f_R450", "f_R600"]
 
 
 def main():
