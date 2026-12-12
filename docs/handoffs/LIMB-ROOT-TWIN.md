@@ -324,6 +324,20 @@ Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader
     `px2_twin/web/3d/test_fe_tex.py -k "not browser and not export_all"` 15 passed. `test_limb_root_twin -k browser`
     and `test_view_mesh -k browser` not re-run after the merge (browser time went to the gate A/B).
 
+- Continuation 6 (main merged: PERF-FE3, LIMB-CROWN2; decision 14), PC shared, SwiftShader, patches on:
+  - `test_fe_tex.py -k browser`, three runs on commit 2d0499ae: **3 passed**. `dmesh.sample_ratio_ok` FE-on / FE-off
+    sample step 691.9 / 720.1 = **0.961**, 685.8 / 714.5 = **0.960**, 669.4 / 691.6 = **0.968** (limit 1.15, unchanged;
+    median 0.961, margin 0.18). Programs 4 / 4. False flags: the five expected-false names only. Run times 18.6, 16.3,
+    10.5 min. PERF-FE3's own runs with this branch's patches read 0.926-0.974; these agree.
+  - Non-browser: `tests/test_line_endings.py tests/test_fe_limb.py px2_twin/web/3d/test_view_mesh.py
+    px2_twin/web/3d/test_limb_root_twin.py -k "not browser"` 25 passed.
+  - `test_limb_root_twin.py -k browser`: **passed** (11 min 30 s). At samples 0 / 206 (latched_E35 → full) and 216
+    (shot_peak_154gr_E35 → shot), the four limbs draw root 0.675110 / −0.700137 % (s 23.50 / 23.40) and tip
+    0.125255 / −0.176728 % at full, 0.159249 / −0.210198 and 0.027759 / −0.040331 % at shot: equal to the tables above.
+    Patch to posed limb p50 0.019-0.026, p95 = max 0.033-0.038 mm (limits 0.05 / 0.25 / 1.0, unchanged); the tip moves
+    62.85 mm between samples. Mesh lines 19,500 segments per limb (root deck f_R300e: 278 columns), mesh off hides them.
+    Frame time (one run, reported only): FE on 3014.5 → 3076.2 ms with the patches (×1.020), mesh on 4313.8 → 4344.4 ms.
+
 ## Reproduce
 ```
 PYTHONPATH=. python -m tools.fe.limb_root_twin         # data/fe_fields/limb_root/twin_limb_root.json (no solve)
@@ -331,15 +345,12 @@ python -m pytest px2_twin/web/3d/test_limb_root_twin.py  # data checks + browser
 ```
 
 ## Next steps
-Continuation 5 stops for a decision (see the closing card): the FE-on sample-step gate (`dmesh.sample_ratio_ok`,
-1.15) measured 1.144 on the merged page **without** this task's overlay, and 1.172 with it, with run-to-run noise
-larger than the overlay's cost. Done: main merged (LIMB-CROWN's root fields), pack rebuilt and its data tests green,
-panel on LIMB-CROWN's figure, handoff numbers. Left, whichever way it is decided:
-- Re-run `test_fe_tex.py -k browser` (12-13 min, use a 40 min background timeout) and `test_limb_root_twin.py -k
-  browser` (9 min; checks the drawn peaks against the new tables in the page: root full 0.684956 / −0.746242 %).
-- If the gate stays at 1.15 and the patches must shrink: the triangles are columns × 36 (18-point ring, the GLB
-  round has ~11 facets per half, so fewer ring points sink the patch into the limb); thinning tolerance 0.01 %
-  (decision 11) is the lever, at the cost of colour accuracy.
+Nothing required. Continuation 6 (after PERF-FE3 and LIMB-CROWN2, Gabriel's option (d)) merged main, rebuilt the pack
+on f_R300e and passed the 1.15 gate three times out of three with the patches on (see Tests).
+
+## Earlier next steps (continuation 5)
+Continuation 5 stopped for a decision: the FE-on sample-step gate measured 1.144 without the overlay and 1.172 with
+it. Resolved by PERF-FE3 (decided 12-12 06:05, option (d)).
 
 ## Earlier next steps (continuation 4)
 Done: everything in the acceptance. The flaky browser failure of continuation 3 was decision 11 (c) squeezing whole
