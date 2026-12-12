@@ -12,7 +12,8 @@ Nothing is validated. Nothing was changed in CAD in this session.
   (every option, simulated). Only the remaining part, the local dent from the contact pressure, depends on the crown.
   The 0.70 % target leaves 0.025 % for that dent. Today's rocker spends 0.076 %.
 - **A one-sided rocker inside today's boss gets close but not to 0.70 %:** R 200 gives −0.730 %, R 250 −0.716 %
-  (simulated, see the table). R 300 and R 350 are the largest that fit; their numbers are in the table when solved.
+  (simulated, see the table). R 300 and R 350 are the largest that fit. They could not be solved this session (the PC
+  was saturated, section 1), and the trend points to about −0.70 to −0.71 %, i.e. at the target, not safely under it.
   It also brings the rear-stop (cocking) squeeze **under 0.77 % for the first time** (−0.754 / −0.739 %).
 - **The trap: a one-sided crown faces backwards on two of the four retainers.** The four retainers are one Top and
   one Bottom part, copied to the other limbs by SolidWorks "mirror components" that rotate the part instead of making
@@ -22,7 +23,7 @@ Nothing is validated. Nothing was changed in CAD in this session.
 - **The way round it: keep the crown symmetric and widen the boss** (the spec's fallback). With the apex left on the
   post axis, a large radius on both sides keeps one stock part for all four retainers. Its cost is a wider boss (about
   19 mm for R 300, 27 mm for R 450, instead of 11.4 mm) under the limb, where the assembly shows nothing but the limb
-  itself (the cushion and front holder are on the other face). Numbers in the table when solved.
+  itself (the cushion and front holder are on the other face). It is modelled, not solved yet.
 
 ## 1. Options (LIMB-ROOT's 2D CalculiX model, LIMB-CROWN's method, nominal material, mu 0.2, base mesh)
 
@@ -40,7 +41,14 @@ how far the apex moves rearward on the boss (the post stays): the brace contact 
 | c_R200 one-sided | 1.46 | yes | rear stop | −0.754 (−0.700 −0.054) | −0.757 | 0.712 | 11.4 / 12.8 | 10.4 | 16.79..19.09 | 3.31 / 5.94 (2.63) | under 0.77 |
 | c_R250 one-sided | 2.85 | yes | full | −0.716 (−0.676 −0.040) | −0.721 | 0.686 | 8.7 / 9.7 | 9.8 | 15.24..18.14 | 3.15 / 5.94 (2.79) | over 0.70, PASS 0.77 |
 | c_R250 one-sided | 2.85 | yes | rear stop | −0.739 (−0.701 −0.039) | −0.746 | 0.712 | 8.4 / 9.4 | 10.1 | 16.04..19.14 | 3.38 / 5.94 (2.56) | under 0.77 |
-ROWS_PENDING
+| c_R300 one-sided | 4.00 | yes | full / rear stop | not solved: CCX_TIMEOUT (see below) | | | | | | | |
+| c_R350 one-sided | 4.47 | yes | full / rear stop | not solved | | | | | | | |
+| f_R300, f_R450 symmetric wide | 0 | no (19 / 27.5 mm boss) | full | not solved (stopped at 5–10 % of the load) | | | | | | | |
+
+**Why four rows are empty:** from about 02:20 a browser test run elsewhere on the PC took about 8 cores. The local
+solves fell from 36 s to about 4 min per load increment, and `root2d.run_deck` kills a solve after 1800 s
+(`CCX_TIMEOUT`, c_R300 full at 45 % of the load). The rest would have timed out too, so they were stopped by PID
+before the session ended. Their failure entries in `results.json` are not results.
 
 Profiles (front of the apex unless named; all tangent arcs, then an R 0.6 break into the side line):
 - `c_R…` one-sided: R 10 to 2.0°, R 200/250/300/350 to 3.6/3.6/3.55/3.4°, R 15 to 5.94°, R 0.6; apex moved rearward
@@ -103,10 +111,13 @@ Done: the one-sided and wide-boss crown models (`crowns.py`: `onesided()`, `c_R2
 the orientation read above. Committed on `run2/LIMB-CROWN2`.
 
 Left:
-1. Read the pending solves (cached by deck hash in `scratch/limb_root`, never re-launch a finished one):
-   `PYTHONPATH=. python docs/fe/limb_crown/tables2.py` (prints the table, writes `summary2.json`). If the cache is
-   gone, `python docs/fe/limb_crown/run_options.py crown2` / `crown2w` / `crown2w_more` re-solve (about 12 min per
-   case at 4 workers on a quiet PC).
+1. Solve the missing cases on a quiet PC (check `Get-Process` CPU first; a busy PC hits the 1800 s timeout in
+   `root2d.run_deck`). c_R200 and c_R250 are cached in `scratch/limb_root` (finished `.frd`, `.sta` at 1.0); c_R300,
+   c_R350 and the f_ decks were stopped part-way: their .frd files are incomplete and must be re-solved. Run
+   `PYTHONPATH=. python docs/fe/limb_crown/run_options.py crown2w 4` (f_R450, f_R300 full) first, then `crown2w_more`
+   (w_R450, f_R600 full, c_R300/c_R350 rear stop). Then add a c_R300/c_R350 full batch, or drop it if f_ passes. Read
+   everything with `PYTHONPATH=. python docs/fe/limb_crown/tables2.py` → `summary2.json` (only finished solves are
+   read). Since this session, `run_options._one` also stores the decomposition in `results.json` (`decomp`).
 2. Pick: the smallest symmetric wide crown (`f_R…`) at or under −0.70 % at full draw. If none, the one-sided with
    handed parts, or `needs_human` with the best numbers. Then run on the pick: rear_stop, brace, shot, full_E40,
    rear_stop_E40, mesh ×2 (dens 2), soft/stiff material, cushion (copy LIMB-CROWN's `b3_sens` / `drawn` batches with
