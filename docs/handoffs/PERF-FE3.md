@@ -1,12 +1,13 @@
-# PERF-FE3: FE stress view headroom (session 3: culling shipped under Gabriel's guard; LIMB-ROOT-TWIN runs left)
+# PERF-FE3: FE stress view headroom (session 4: main done; LIMB-ROOT-TWIN runs in progress)
 
-**Verdict: on main the gate now has headroom; the runs with LIMB-ROOT-TWIN's patches are not done yet.** Gabriel picked
-back-face culling (option b) with a guard. The FE-coloured parts now skip their hidden back faces. That is 43 of the 44
-parts, every one whose mesh is closed. `LeftCam#1` has a real slit, up to about 0.19 mm wide, so it stays double-sided.
-The first full self-check on main passed with `dmesh.sample_step_ratio` **0.956** (FE off 699.8 ms, FE on 668.8 ms per
-step; limit 1.15, target ≤ 1.08). Runs 2 and 3 passed at 0.977 and 0.955. Runs 4–5 on main and the ≥ 5 runs with LIMB-ROOT-TWIN are listed under
-"Gate runs" and "Next steps" below. No budget, threshold, gate, check or test was changed. Culling switches off with one
-constant: `FE_CULL_BACK` in `px2_twin/web/3d/fe_stress.js`.
+**Verdict: main is done: a median of 0.955 over 5 runs (0.921–0.977, target ≤ 1.08). With LIMB-ROOT-TWIN's patches, 3 of the ≥ 5 runs are done: median 0.960 (0.926–0.963, target ≤ 1.10).**
+Gabriel picked back-face culling (option b) with a guard. The FE-coloured parts now skip their hidden back faces. That
+is 43 of the 44 parts, every one whose mesh is closed. `LeftCam#1` has a real slit, up to about 0.19 mm wide, so it stays
+double-sided. Numbers are simulated (SwiftShader software WebGL on the MSI) under load: 3 other agents, the orchestrator's
+merge suite (browser shard from 10:08), and this session's own overlapping runs (main run 5 beside LIMB-ROOT-TWIN run 1,
+`test_perf` beside LIMB-ROOT-TWIN runs 2–4). The gate interleaves FE off and FE on, so load raises both sides alike. No
+budget, threshold, gate, check or test was changed. Culling switches off with one constant: `FE_CULL_BACK` in
+`px2_twin/web/3d/fe_stress.js`. `test_perf.py` passed with the cull (5 of 5, harness included).
 
 ## What changed (session 3)
 - `fe_stress.js`: `FE_CULL_BACK = true` and `FE_CULL_KEEP` (an empty deny-list), plus `feClosedInfo` / `feClosed`
@@ -63,8 +64,14 @@ footprints (non-antialiased depth pass):
 | main + PERF-FE3 (side-switch version, first try, superseded) | – | failed `programs_ok` | – | 0.976 |
 | main + PERF-FE3 | 2 | passed | 701.2 / 684.9 | **0.977** |
 | main + PERF-FE3 | 3 | passed | 694.6 / 663.0 | **0.955** |
-| main + PERF-FE3 | 4–5 | stopped at the end of the session's budget | – | – |
-| main + LIMB-ROOT-TWIN + PERF-FE3 | – | not run: the scratch worktree's twin cache was cold and its server did not warm `p2_sized` within the harness's 600 s, twice | – | – |
+| main + PERF-FE3 | 4 | passed | 682.4 / 628.8 | **0.921** |
+| main + PERF-FE3 | 5 | passed | 686.4 / 647.8 | **0.944** |
+| main + LIMB-ROOT-TWIN + PERF-FE3 | 1 | passed | 680 / 629.5 | **0.926** |
+| main + LIMB-ROOT-TWIN + PERF-FE3 | 2 | passed | 656 / 629.5 | **0.960** |
+| main + LIMB-ROOT-TWIN + PERF-FE3 | 3 | passed | 660.5 / 636 | **0.963** |
+| **main + PERF-FE3: median of 5** | | | | **0.955** (spread 0.056) |
+| **main + LIMB-ROOT-TWIN + PERF-FE3: median of 3** | | | | **0.960** (spread 0.037) |
+LIMB-ROOT-TWIN tree: scratch worktree at `d8c6c9f2` (run2/LIMB-ROOT-TWIN with main merged) with this branch's `fe_stress.js` cull applied; its limb overlay material stays double-sided (feCull 0).
 Before (session 1, same gate, no cull): 1.105–1.153 over seven LIMB-ROOT-TWIN runs, 1.088 / 1.123 from the probe on main.
 
 ## Session 2 findings (kept for the record) (simulated: SwiftShader software WebGL on the MSI; CPU at 100 % from other agents, load not isolated)
@@ -204,22 +211,18 @@ nor the 44 distinct materials stands out above the noise.
    proof. Dropping the parts with those pixels (risers, plates, clamps) would put back mixed programs and most of the
    cost for no visible gain.
 
+10. **Session 4: warm the LIMB-ROOT-TWIN tree by copying main's `p2_pick` cache file, after checking its key.** The
+   alternative was waiting for a cold build: it had already gone past the harness's 600 s twice. `cache_key("p2_pick")`
+   computed in that tree is `40bbba49f63b4a54c8210548`, the same as a file in this worktree's cache (same definition, code
+   fingerprint and data), so the copied file is exactly what the build would write. `p2_sized` (`607e79a7…`) had
+   finished there by itself.
+11. **Session 4: run the two trees' gate runs side by side, and `test_perf` beside them.** The alternative was strictly
+   one browser at a time, which does not fit the budget (10–17 min per run under load). The gate interleaves FE off and
+   FE on within each run, so shared load scales both sides. The overlapping runs (0.921–0.963) sit in the same band as
+   the session-3 runs taken alone (0.955–0.977).
+
 ## Next steps
-Done: the cull and its guard, committed. Main: 3 of the ≥ 5 runs (0.956, 0.977, 0.955, all passed; median 0.956, spread 0.022). The non-browser
-`test_fe_tex` tests and the line-ending tests pass.
-Left:
-1. Main: two or more further `test_fe_tex -k browser` runs on this branch (≤ 1.08, read `dmesh.sample_step_ratio`).
-   Use `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -s -q`,
-   or `bash scratch/gate_loop.sh <worktree> <tag> <n>` (rewrite it if `scratch/` is gone: it is a pytest loop that
-   greps the ratio, one log per run).
-2. LIMB-ROOT-TWIN: scratch worktree `C:/PX2work/wt2/scr_perffe3_lrt`, detached at `d8c6c9f2` (run2/LIMB-ROOT-TWIN with
-   main merged). It carries the cull uncommitted in `px2_twin/web/3d/fe_stress.js`: the same block, plus `cull` passed
-   to `_newMat`. The limb overlay material stays double-sided with feCull 0, as LIMB-ROOT-TWIN measured it. **Warm its
-   twin cache first**: start `python -m uvicorn px2_twin.api.server:app --port 18734` from that worktree and wait until
-   `/api/twin/run_info` and `/api/twin/run_info?build=p2_pick` answer 200. A cold build takes longer than the test's
-   600 s warm limit under load. Then run ≥ 5 × `test_fe_tex -k browser` there (≤ 1.10).
-3. `test_perf.py` (browser harness), not yet run with the cull. Session 2 saw
-   `compile_shader_after_warmup=0.067 > 0` on main without any change. The cull keeps the program set unchanged, so it
-   should not move that.
-4. If a run fails `programs_ok`, check guard.js's `progs` / `sidesAfter` columns: `sidesAfter` must be 0, which means
-   every material is back to DoubleSide after its draw.
+1. Finish the LIMB-ROOT-TWIN runs (3 of 5 done) in `C:/PX2work/wt2/scr_perffe3_lrt` (its twin cache is warm: `p2_pick`
+   key `40bbba49f63b4a54c8210548` was copied from this worktree's cache, `p2_sized` `607e79a7c5b5e22d23f9c640` built there).
+   `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -s -q`, read
+   `"sample_step_ratio"` in the output (about 10–17 min per run under load).
