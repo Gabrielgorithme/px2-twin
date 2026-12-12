@@ -17,6 +17,7 @@ not just a note in one session.
 | `winder_runner.py` | Serializes every worker's CalculiX solves through `fe_cache\_winder_queue` (req/resp JSON, `runner_alive.json` heartbeat). With `winder_away.json` (`from`, `kill_at`, `note`) it serves solves on this PC from `from`, and at `kill_at` it kills a Winder solve still running and redoes it here. | Started by `start_run.ps1`. Log: `run2_state\winder_runner.log`. To swap a running runner: wait for a "solve done" line, kill the old pid, start the new one at once. |
 | `mem_guard.py` | Memory numbers and the top users by program. | `python -I C:/PX2work/main/run2/coord/mem_guard.py --once` (without `--once` it exits on an alarm; `run_watch.py` covers that now). |
 | `watch_agent.py` | Follow one worker's session live, in plain text. | `python C:\PX2work\main\run2\coord\watch_agent.py <TASK-ID>` |
+| `clean_profiles.py` | Removes leftover headless-Edge profiles of the browser tests from the worktrees' scratch (98 GB in four days, 12-12). Strict checks, list only unless `--delete`. Deleting needs Gabriel's yes. | `python -I C:/PX2work/main/run2/coord/clean_profiles.py --before "YYYY-MM-DD HH:MM"`, read the list, then add `--delete`. |
 | `sw_windows.ps1` | Lists SolidWorks windows: a dialog (class #32770 with a title) versus a frozen or solver-busy process. | From the PowerShell tool (`powershell -File` from Bash is blocked by the execution policy). |
 
 State and logs stay in `C:\PX2work\run2_state` (not in git): `state.json`, `live.json`, `STATUS.md`,
