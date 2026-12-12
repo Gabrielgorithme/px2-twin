@@ -47,9 +47,12 @@ try:
         time.sleep(5)
     rc = rc or proc.returncode
 finally:
-    if proc and proc.poll() is None:
-        for c in psutil.Process(proc.pid).children(recursive=True): c.kill()
-        proc.kill()
+    try:  # session 8: the runner may already be gone (a crash here left the lock behind at 22:44)
+        if proc and proc.poll() is None:
+            for c in psutil.Process(proc.pid).children(recursive=True): c.kill()
+            proc.kill()
+    except psutil.Error:
+        pass
     try: os.remove(LOCK); log("lock removed")
     except FileNotFoundError: pass
 log("runner rc", rc)
