@@ -31,6 +31,10 @@ def ball_case(hb: float) -> dict:
     c = block_case(hb)
     c["name"] = c["name"] + "_hole"
     c["refine"] = list(c["refine"]) + [{"at": list(NEW_PEAK_BALL), "r": 0.35, "h": hb}]
+    # 12-12 23:50: gmsh's high-order optimisation aborted on the hole edge ("Failed to reach critical value in
+    # pass 1 for measure(s): ScaledJac"). Straight mid-edge nodes and no optimisation, as the cam cases do.
+    c["second_order_linear"] = 1
+    c["high_order_optimize"] = 0
     return c
 
 
