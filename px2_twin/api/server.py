@@ -284,6 +284,69 @@ def knob_eye() -> dict:
     return _KNOB_EYE
 
 
+_CAM_ENDS: dict | None = None
+# CAD-STR's Load pose (docs/established/CAD-STR.md): full draw, axle B(-65.0747, 84.2725), cam angle 175.0747 deg.
+# The *_ext string paths are drawn in that pose, so p_cam = R(-phi) (p_B - axle) brings them into the cam frame.
+_CADSTR_LOAD_AXLE = (-65.0747, 84.2725)
+_CADSTR_LOAD_PHI = 175.0747
+
+
+def cam_ends() -> dict:
+    """TWIN-FIX4 item 4 (Gabriel 12-11 "the main string doesn't fully wrap around the cam and come to its attach
+    point"): the string ends past the cam tracks, in the cam frame (left cam; the right one is its mirror in y), from
+    CAD-STR (docs/cad/CAD-STR/string_geometry.json, Load configuration):
+      primary: Path_EndPlus after the R32.836 track arc (the R9.836 turn and the straight to the eye's throat), then
+               Path_EyePlus round the R3.559 end post;
+      cable:   Path_EyeH1 round the R7.682 H1 post (throat where Path_Span's straight leaves the disc toward it).
+    The page draws each from the served track's anchor end (index 0, where the string model's wrap ends) to the throat,
+    then the eye: tangent legs from the throat to the post circle and the arc round its far side."""
+    global _CAM_ENDS
+    if _CAM_ENDS is None:
+        src = Path(__file__).resolve().parents[2] / "docs" / "cad" / "CAD-STR" / "string_geometry.json"
+        g = json.loads(src.read_text(encoding="utf-8"))
+        ax, ay = _CADSTR_LOAD_AXLE
+        ph = math.radians(_CADSTR_LOAD_PHI)
+        c, s = math.cos(ph), math.sin(ph)
+
+        def tc(p):
+            x, y = p[0] - ax, p[1] - ay
+            return [round(x * c + y * s, 4), round(-x * s + y * c, 4)]
+
+        def sk(part):
+            return {k["name"]: k for k in g["parts"][part]["sketches"]}
+
+        def arc_pts(sg, n=24):
+            cx, cy = sg["c"][:2]
+            a0 = math.atan2(sg["p0"][1] - cy, sg["p0"][0] - cx)
+            a1 = math.atan2(sg["p1"][1] - cy, sg["p1"][0] - cx)
+            da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi  # the short way (these turns are < 180 deg)
+            return [tc((cx + sg["r"] * math.cos(a0 + da * k / n), cy + sg["r"] * math.sin(a0 + da * k / n))) for k in range(n + 1)]
+
+        def eye(e):
+            a = next(x for x in e["segs"] if x["k"] == "A")
+            return {"throat": tc(e["segs"][0]["p0"]), "post_c": tc(a["c"]), "post_r": float(a["r"])}
+
+        pr = sk("LoadPrimaryString_ext")
+        segs = pr["Path_EndPlus"]["segs"]
+        it = next(i for i, x in enumerate(segs) if x["k"] == "A" and abs(x["r"] - 32.836) < 0.01)
+        tail: list = []
+        for x in segs[it + 1:]:
+            pts = arc_pts(x) if x["k"] == "A" else [tc(x["p0"]), tc(x["p1"])]
+            tail.extend(pts if not tail else pts[1:])
+        prim = {"tail": tail, "track_end_cad": tc(segs[it]["p1"]), **eye(pr["Path_EyePlus"])}
+        ca = sk("LoadCableP_ext")
+        cab = {"tail": [], **eye(ca["Path_EyeH1"])}
+        _CAM_ENDS = {
+            "primary": prim, "cable": cab,
+            "z_from": "the string's own plane (its tube's z at the tangent point), as the cam wrap",
+            "pose": {"axle_B": list(_CADSTR_LOAD_AXLE), "phi_deg": _CADSTR_LOAD_PHI},
+            "source": "docs/cad/CAD-STR/string_geometry.json (LoadPrimaryString_ext Path_EndPlus / Path_EyePlus, "
+                      "LoadCableP_ext Path_EyeH1), in the cam frame through CAD-STR's Load pose",
+            "provenance": "from CAD (CAD-STR cord centrelines)",
+        }
+    return _CAM_ENDS
+
+
 @app.get("/api/twin/mechanism_geometry")
 def twin_mechanism_geometry(build: str = DEFAULT_BUILD):
     """TWIN-UI: the 2D inputs of the workstation's mechanism sections (carriage, plates and sliders, lever, slots,
@@ -291,7 +354,7 @@ def twin_mechanism_geometry(build: str = DEFAULT_BUILD):
     from px2_twin.twin.service import SERVICE, NotReady
 
     try:
-        return {**SERVICE.mechanism_geometry(build), "knob_eye": knob_eye()}
+        return {**SERVICE.mechanism_geometry(build), "knob_eye": knob_eye(), "cam_ends": cam_ends()}
     except NotReady as exc:
         return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
                                                       "progress": exc.progress, "retry_after_s": 2})

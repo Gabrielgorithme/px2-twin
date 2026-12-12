@@ -321,6 +321,7 @@ export class Animator {
     this.look = "realistic";
     this.wrapGeo = null; // TWIN-GAB4: mechanism_geometry cam tracks (cam frame) + knob_eye (CAD-STR); null = no wrap drawn
     this.wraps = {}; // key -> { key, part: "cam" | "knob", kind, tb, side, mesh, n, points, length_mm, angle_deg }
+    this.ends = {}; // TWIN-FIX4 item 4: key -> { key, kind, tb, side, mesh, n, points, wrap } (string end to its cam post eye)
     this.knobs = null; // side -> knob centre [x, y, z] of the mesh's CableKnob bodies (static parts)
     for (const [id, p] of Object.entries(map.parts)) {
       const nodes = p.nodes.map((n) => byNode[n]).filter(Boolean);
@@ -481,7 +482,7 @@ export class Animator {
   //     frame's cam tangent point.
   setWrapGeometry(mg) {
     this.wrapGeo = mg?.cam?.primary?.length > 1 && mg?.cam?.cable?.length > 1
-      ? { primary: mg.cam.primary, cable: mg.cam.cable, knob: mg.knob_eye || null } : null;
+      ? { primary: mg.cam.primary, cable: mg.cam.cable, knob: mg.knob_eye || null, ends: mg.cam_ends || null } : null;
     this.buildWraps();
   }
 
@@ -491,6 +492,11 @@ export class Animator {
       w.mesh.geometry.dispose();
     }
     this.wraps = {};
+    for (const e of Object.values(this.ends || {})) {
+      this.group.remove(e.mesh);
+      e.mesh.geometry.dispose();
+    }
+    this.ends = {};
     if (!this.wrapGeo) return;
     for (const tb of Object.values(this.tubes)) {
       const side = tb.sid.endsWith("_left") ? "left" : tb.sid.endsWith("_right") ? "right" : null;
@@ -505,6 +511,16 @@ export class Animator {
         mesh.visible = false;
         this.group.add(mesh);
         this.wraps[w.key] = { ...w, kind, tb, side, mesh, n: 0, points: null, length_mm: null, angle_deg: null };
+      }
+      // TWIN-FIX4 item 4: the string's end past the track (CAD-STR), to its eye round the cam post. Kept out of
+      // this.wraps so the wrap tubes (and their length check against the string model) are unchanged.
+      if (this.wrapGeo.ends?.[kind]) {
+        const mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.tubeMaterial(true));
+        mesh.name = `tube:end:${tb.sid}`;
+        mesh.userData = { endOf: tb.sid, part: "cam_end" };
+        mesh.visible = false;
+        this.group.add(mesh);
+        this.ends[`end:${tb.sid}`] = { key: `end:${tb.sid}`, kind, tb, side, mesh, n: 0, points: null, wrap: `wrap:${tb.sid}` };
       }
     }
   }
@@ -559,6 +575,88 @@ export class Animator {
       w.mesh.visible = true;
       w.points = pts;
     }
+    for (const e of Object.values(this.ends || {})) {
+      const w = this.wraps[e.wrap];
+      const pts = w && w.points && w.mesh.visible ? this.camEnd(e, w) : null;
+      if (!pts) {
+        e.mesh.visible = false;
+        e.points = null;
+        continue;
+      }
+      if (e.n !== pts.length || e.d !== e.tb.diameter) {
+        e.mesh.geometry.dispose();
+        e.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
+        e.n = pts.length;
+        e.d = e.tb.diameter;
+      }
+      const g = e.mesh.geometry;
+      tubePositions(pts, e.tb.diameter / 2, this.tubeRadial, g.attributes.position.array);
+      g.attributes.position.needsUpdate = true;
+      g.computeVertexNormals();
+      g.computeBoundingSphere();
+      e.mesh.material = e.tb.mesh.material;
+      e.mesh.visible = true;
+      e.points = pts;
+    }
+  }
+
+  // TWIN-FIX4 item 4 (Gabriel 12-11): the string from the track's anchor end (index 0, where the cam wrap and the
+  // string model's wrap end) to its eye on the cam post, in the cam frame from CAD-STR (server cam_ends): the CAD
+  // path past the track (primary: the R9.836 turn and the straight to the throat), its start shifted onto the served
+  // track's end and the shift faded to 0 at the throat; then the eye: tangent legs from the throat to the post circle
+  // and the arc round its far side (as the knob eye). Placed by the same cam pose as the wrap, mirrored for the right.
+  camEnd(e, w) {
+    const E = this.wrapGeo.ends[e.kind], tr = this.wrapGeo[e.kind];
+    if (!E || !tr || !w.M) return null;
+    const t0 = tr[0], T = E.tail || [], F = E.throat, Kc = E.post_c, r = E.post_r;
+    const C = [[t0[0], t0[1]]];
+    if (T.length) {
+      const dx = t0[0] - T[0][0], dy = t0[1] - T[0][1];
+      const L = [0];
+      for (let j = 1; j < T.length; j++) L.push(L[j - 1] + Math.hypot(T[j][0] - T[j - 1][0], T[j][1] - T[j - 1][1]));
+      const tot = L[L.length - 1] || 1;
+      for (let j = 1; j < T.length; j++) C.push([T[j][0] + dx * (1 - L[j] / tot), T[j][1] + dy * (1 - L[j] / tot)]);
+      e.shift_mm = Math.hypot(dx, dy);
+    } else {
+      C.push([F[0], F[1]]);
+      e.shift_mm = 0;
+    }
+    e.lead_n = C.length; // points up to the throat
+    let ux = F[0] - Kc[0], uy = F[1] - Kc[1];
+    const d = Math.hypot(ux, uy) || 1;
+    ux /= d;
+    uy /= d;
+    const beta = Math.acos(Math.min(1, r / d)), a0 = Math.atan2(uy, ux), nArc = 40;
+    for (let j = 0; j <= nArc; j++) {
+      const a = a0 + beta + (2 * Math.PI - 2 * beta) * (j / nArc);
+      C.push([Kc[0] + r * Math.cos(a), Kc[1] + r * Math.sin(a)]);
+    }
+    C.push([F[0], F[1]]);
+    const sg = w.sg, z = w.z, v = new THREE.Vector3();
+    const out = C.map((p) => {
+      v.set(p[0], sg * p[1], 0).applyMatrix4(w.M);
+      return [v.x, v.y, z];
+    });
+    v.set(Kc[0], sg * Kc[1], 0).applyMatrix4(w.M);
+    e.post_B = [v.x, v.y, z];
+    e.post_r = r;
+    e.length_mm = polyLen(out);
+    return out;
+  }
+
+  // Numbers of the string ends as drawn at the last update (TWIN-FIX4 item 4).
+  endReport() {
+    const out = {};
+    for (const e of Object.values(this.ends || {})) {
+      const P = e.points, w = this.wraps[e.wrap];
+      out[e.key] = {
+        side: e.side, kind: e.kind, visible: e.mesh.visible, n: P ? P.length : 0, drawn_mm: P ? e.length_mm : null,
+        first: P ? P[0] : null, wrap_last: w && w.points ? w.points[w.points.length - 1] : null,
+        throat: P ? P[e.lead_n - 1] : null, post_B: P ? e.post_B : null, post_r: P ? e.post_r : null,
+        eye: P ? P.slice(e.lead_n, P.length - 1) : null, shift_mm: P ? e.shift_mm : null,
+      };
+    }
+    return { idx: this.state.idx, ends: out };
   }
 
   // Numbers of the wraps as drawn at the last update (no screenshots needed to check them).
@@ -588,6 +686,9 @@ export class Animator {
     const tp = w.tb.points[w.tb.points.length - 1];
     w.pose = pose; // the pose used (held from an earlier sample where this one has none, as the cam mesh)
     const M = poseMatrix(pose), Mi = M.clone().invert();
+    w.M = M; // TWIN-FIX4 item 4: the string end (camEnd) is placed by the same pose, side and plane
+    w.sg = sg;
+    w.z = tp[2];
     const q = new THREE.Vector3(tp[0], tp[1], pose.origin_B[2]).applyMatrix4(Mi);
     const qx = q.x, qy = sg * q.y;
     let best = Infinity, k = 0, f = 0;
@@ -908,6 +1009,7 @@ export class Animator {
     for (const lb of Object.values(this.limbs)) this.restoreLimb(lb);
     for (const tb of Object.values(this.tubes)) tb.mesh.visible = tb.line.visible = false;
     for (const w of Object.values(this.wraps)) w.mesh.visible = false;
+    for (const e of Object.values(this.ends || {})) e.mesh.visible = false;
     this.state = { idx: null, held: [], notSim: [], cadPose: Object.keys(this.rigid) };
     return this.state;
   }

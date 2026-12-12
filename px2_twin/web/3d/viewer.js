@@ -3345,6 +3345,7 @@ async function boot() {
       // TWIN-GAB4 item 1: the wrapped strings at the cursor (numbers for test_string_wrap.py); wrapsOn(false) draws the
       // strings as before (to time a frame without the wraps)
       wraps: () => (S.anim ? { error: S.wrapError || null, geo: !!S.anim.wrapGeo, ...S.anim.wrapReport() } : null),
+      ends: () => (S.anim ? S.anim.endReport() : null), // TWIN-FIX4 item 4: string ends to their cam post eyes
       wrapsOn: (on) => { if (S.anim) { S.anim.wrapsOn = on !== false; if (S.cur && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame); } } };
     document.body.dataset.ready = "1";
     if (params.get("selftest") === "motion") await selftestMotion();

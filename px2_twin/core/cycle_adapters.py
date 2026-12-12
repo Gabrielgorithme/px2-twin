@@ -1959,6 +1959,33 @@ class CycleModel:
                            f"static state); after: shot_dynamics E_shot_J at its latched x "
                            f"{x_l:.3f}, basis: {sd['E_shot_basis']}{same_x}"))]
 
+    def _snap_curve_entry(self, samples: list[CycleSample]) -> list[CycleSample]:
+        """TWIN-FIX4 item 0b: in each stow_progress segment (catch.unstow, stow.tilt), the uniform sample nearest the
+        front stow curve's entry (stow_kinematics' last upright key: the front pin at the curve's top, tilt 0) is taken
+        at that key instead. The carriage tilt is 0 up to the entry and grows from there, so a sample pair straddling
+        it blended the cushion's angle linearly into the straight slot (front cushion 1.18 deg off the slot tangent at
+        the 166 -> 167 midpoint on p2_sized, limit 1.0). Same count and order of samples; only that sample's u moves
+        (by under half a grid step)."""
+        rows = self.sk.by_progress.rows
+        up = [r for r in rows if abs(float(r["tilt_deg"])) < 1e-12]
+        if not up or len(up) == len(rows):
+            return samples
+        c_in = float(up[-1]["progress"])
+        out = list(samples)
+        for seg in self.segs:
+            if seg.meta.coord_name != "stow_progress" or not seg.meta.simulated:
+                continue
+            u_in = self._u_of(seg, c_in)
+            idx = [i for i, s in enumerate(out) if seg.meta.u0 < s.u < seg.meta.u1]
+            if not idx:
+                continue
+            i = min(idx, key=lambda k: abs(out[k].u - u_in))
+            lo = out[i - 1].u if i > 0 else seg.meta.u0
+            hi = out[i + 1].u if i + 1 < len(out) else seg.meta.u1
+            if lo < u_in < hi and abs(out[i].u - u_in) > 1e-12:
+                out[i] = self.sample_segment(seg, c_in)
+        return out
+
     def _dense_shot(self, samples: list[CycleSample]) -> list[CycleSample]:
         """TWIN-SMOOTH: shot_dynamics' own samples added inside the timed shot segments (launch, after-shot, ring-down),
         thinned to DENSE_TOL_MM (cycle_smooth.thin_keys), merged in u order with the uniform ones."""
@@ -1993,6 +2020,7 @@ class CycleModel:
             n = max(2, int(n))
             samples = [self.sample(i / (n - 1)) for i in range(n)]
             if self.smooth:
+                samples = self._snap_curve_entry(samples)
                 samples = self._dense_shot(samples)
         events: list[CycleEvent] = []
         prev = None

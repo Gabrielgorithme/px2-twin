@@ -45,7 +45,9 @@ window.__sw = null;
     A.update({ frameIndex: i, blend: null }, null);
     const r = V.wraps();
     const cam = P[i].poses && P[i].poses.cam_left;
-    out.samples.push({ i, phase: P[i].phase, holder: P[i].string_holder, phi: cam ? cam.angle_deg : null, wraps: r.wraps });
+    const en = V.ends ? V.ends() : null;
+    out.samples.push({ i, phase: P[i].phase, holder: P[i].string_holder, phi: cam ? cam.angle_deg : null, wraps: r.wraps,
+                       ends: en ? en.ends : null });
   }
   V.setU(S.u);
   V.wrapsOn(false);
@@ -113,6 +115,7 @@ def test_string_wrap_browser(twin_server):
     assert len(res["samples"]) == len(S)
     worst = {"cam": 0.0, "knob": 0.0, "join": 0.0}
     rows = []
+    ends_seen: set = set()
     for row in res["samples"]:
         for key, w in row["wraps"].items():
             if not w["visible"]:
@@ -138,6 +141,15 @@ def test_string_wrap_browser(twin_server):
                 cad = (-190.496, 38.499 if w["side"] == "left" else -38.599)
                 worst["knob_join"] = max(worst.get("knob_join", 0.0), math.dist(w["shape_end"], th), math.dist(w["first"], th),
                                          math.dist(K[:2], cad), abs(K[2] - th[2]))
+        # TWIN-FIX4 item 4 (Gabriel 12-11): each string goes on from its cam wrap's end to its eye round the cam post
+        # (CAD-STR): the end starts where the wrap ends, and the eye lies on the post's groove circle.
+        for key, e in (row.get("ends") or {}).items():
+            if not e["visible"]:
+                continue
+            ends_seen.add(key)
+            worst["end_join"] = max(worst.get("end_join", 0.0), math.dist(e["first"], e["wrap_last"]))
+            worst["eye_on_post"] = max(worst.get("eye_on_post", 0.0),
+                                       max(abs(math.dist(p[:2], e["post_B"][:2]) - e["post_r"]) for p in e["eye"]))
         rows.append(row)
 
     def pick(pred):
@@ -159,6 +171,7 @@ def test_string_wrap_browser(twin_server):
     assert res["visible_on"] == 6  # two cam wraps per side (string, cable) + two knob eyes
     assert worst["cam"] <= TOL_MM and worst["knob"] <= TOL_MM
     assert worst["knob_join"] <= TOL_MM, worst  # TWIN-FIX4 item 0
+    assert len(ends_seen) == 4 and worst["end_join"] <= TOL_MM and worst["eye_on_post"] <= TOL_MM, worst  # item 4
     assert worst["join"] <= 1.5  # wrap starts at the tangent point (ring-down frames sit up to ~1.1 mm off the track)
     for k in ("brace", "full_draw_latched", "rear_stop"):
         assert all(v["angle_deg"] > 30 for v in table[k].values() if isinstance(v, dict)), k
