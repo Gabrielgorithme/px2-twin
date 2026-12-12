@@ -2611,6 +2611,22 @@
    ]
   },
   {
+   "id": "FE-1212",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-SYNC2"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_export.py tools/fe/test_fe.py tests/test_fe_trig.py",
+   "title": "Stress fields on today's CAD, then the twin switches to it (CAD-SYNC2 follow-up 12-12): re-solve the 5 limb retainers, the midarm pair and the release block on the 12-12 shapes, solve the cam's 154 gr shot at the new cable load, move the default mesh set to px2_2026-12-12",
+   "spec": "run2/specs/FE-1212.md; docs/handoffs/CAD-SYNC2.md (session 4, decision 12); docs/handoffs/FE-CAM.md; docs/handoffs/TWIN-FIX4.md (item 3); run2/DESIGN_LOCK.md section 1",
+   "acceptance": [
+    "The 8 fields re-solved on the 12-12 shapes and converged, old/new table; the cam's 154 gr shot peak solved at today's loads (report only, no resize).",
+    "Default mesh set px2_2026-12-12 with no stale field; test_fe_*, tools/fe/test_fe.py and px2_twin/web/3d tests pass; the one FINAL constant in tests/test_fe_export.py changed only with Gabriel's quoted word, no other test or threshold changed; docs/handoffs/FE-1212.md with plain verdict first and ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
