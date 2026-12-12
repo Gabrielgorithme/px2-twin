@@ -159,8 +159,18 @@ def run_deck(inp: Path):
     from tools.fe import ccx
     from tools.fe.case import settings
     if os.environ.get("PX2_ROOT2D_LOCAL") != "1":
-        try:
-            ccx.run_ccx(inp, where="winder", timeout_s=5400.0)
+        try:  # the runner only takes decks under the FE cache: own sub-folder there, results copied back
+            import hashlib
+            import shutil
+            h = hashlib.sha256(inp.read_bytes()).hexdigest()[:10]
+            jd = Path(settings()["cache"]) / f"limb_crown2_{h}"
+            jd.mkdir(parents=True, exist_ok=True)
+            jinp = jd / inp.name
+            shutil.copyfile(inp, jinp)
+            ccx.run_ccx(jinp, where="winder", timeout_s=5400.0)
+            for ext in (".frd", ".dat", ".sta", ".log", ".cvg"):
+                if (jd / f"{inp.stem}{ext}").exists():
+                    shutil.copyfile(jd / f"{inp.stem}{ext}", inp.with_suffix(ext))
             return "CCX_DONE 0 winder"
         except Exception as e:  # noqa: BLE001
             print(f"winder failed for {inp.name} ({str(e)[:160]}); solving locally", flush=True)

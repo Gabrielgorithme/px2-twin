@@ -30,6 +30,12 @@ BATCHES = {
     + [dict(state="rear_stop", geo=g) for g in ("c_R300", "c_R350")],
     # session 2 (Winder): the decisive full-draw cases first
     "crown2s2": [dict(state="full", geo=g) for g in ("f_R450", "f_R300", "c_R300", "c_R350")],
+    # verification of the pick f_R300 (method of b3_sens / drawn: rear stop, mesh x2, material range, cushion, E 40)
+    "f300_ver": [dict(state="full", geo="f_R300", dens=2), dict(state="rear_stop", geo="f_R300"),
+                 dict(state="full", geo="f_R300", mat="soft"), dict(state="full", geo="f_R300", mat="stiff"),
+                 dict(state="full", geo="f_R300", cushion=True), dict(state="full_E40", geo="f_R300")],
+    "f300_more": [dict(state=s, geo="f_R300") for s in ("brace", "shot", "rear_stop_E40")],
+    "f300e": [dict(state=s, geo="f_R300e") for s in ("full", "rear_stop")],
     "collect": [],  # filled in main: every case of every batch, re-read from the cached solves (no new solve)
     "round2": [dict(state=s, geo=g) for g in ("b2_R150", "b2_R160") for s in ("full", "rear_stop")],
 }

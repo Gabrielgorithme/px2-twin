@@ -215,6 +215,11 @@ OPTIONS = {
     "f_R300": lambda: ArcCrown("f_R300", [(10.0, 2.0), (300.0, 3.6), (15.0, 5.938), (0.6, 30.0)],
                                "(f) symmetric wide rocker: R 10 to 2.0 deg, R 300 to 3.6 deg, R 15 to 5.94 deg, R 0.6; "
                                "apex on the post axis, boss widened", smooth_pieces=3, symmetric=True),
+    # session 2: f_R300's full-draw contact tangent (3.58 deg) sits at its R 300 / R 15 junction (3.6) and the rear stop
+    # (3.75) rides onto the R 15: the R 300 face carried on to 4.0 deg keeps both contacts on the gentle face
+    "f_R300e": lambda: ArcCrown("f_R300e", [(10.0, 2.0), (300.0, 4.0), (15.0, 5.938), (0.6, 30.0)],
+                                "(f) symmetric wide rocker: R 10 to 2.0 deg, R 300 to 4.0 deg, R 15 to 5.94 deg, R 0.6; "
+                                "apex on the post axis, boss widened", smooth_pieces=3, symmetric=True),
     "f_R450": lambda: ArcCrown("f_R450", [(10.0, 2.0), (450.0, 3.6), (15.0, 5.938), (0.6, 30.0)],
                                "(f) symmetric wide rocker: R 10 to 2.0 deg, R 450 to 3.6 deg, R 15 to 5.94 deg, R 0.6; "
                                "apex on the post axis, boss widened", smooth_pieces=3, symmetric=True),
