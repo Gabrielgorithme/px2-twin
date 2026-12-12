@@ -207,13 +207,32 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
 12. **New look items** (Gabriel asked by name): the FE scale row and the merged Mesh row. With Margin (default) the
     colours are unchanged except the limbs, which now follow the load (the bug fix asked for).
 
+13. **The limb's brace / latched / shot fields load together** (`fe_stress.js`), and `ensureFieldData` returns the
+    load already in flight instead of null. Found in the rework: test_perf failed on a count, not a time ratio:
+    `desktop fe_stress: fe_uploads_per_step_vs_off[bufferData] = 0.067 > 0` (2 uploads in 30 steps), intermittent
+    (passed on its own at 21:05, failed at 21:12 and in the orchestrator's 20:45 run). Measured in the page
+    (`scratch/gab5_bd*.py`): the only FE-only uploads were the limbs' `feU` (4296 B) + `feFlag` (1074 B) of
+    `brace_E35`, which now shows mid-cycle. It was fetched lazily on first show, so it could arrive during the measured
+    steps and be uploaded there; the harness's preload got `null` for a load already running and did not wait.
+    Alternatives: an interleaved per-limb field buffer (larger change); harness change (not allowed). No test or limit
+    changed.
+
 ## Tests
 - `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_limb_load.py px2_twin/web/3d/test_limb_root_twin.py -k "not browser"`: 10 passed.
 - `python -m pytest px2_twin/web/3d/test_fe_tex.py` (after section 2): 17 passed, browser self-test included (FE programs and the sample-step gate).
 - `python -m pytest px2_twin/web/3d/test_perf.py`: 5 passed (FE draw budget and the 0-upload gate included; one earlier run errored on "p2_pick did not warm", a server warm-up timeout while local CalculiX ran).
 - Page check `scratch/gab5_browser.py` (one server, one browser, closed): numbers above, `audit_out/twin_gab5_browser.json`.
 
+- Rework (12-12 evening): test_perf alone at 21:05: 5 passed; at 21:12: failed on the count above (bufferData 0.067).
+  After the fix and merging main (TWIN-STRINGS, 3f9672ec), 22:39-23:21 with FE-1212's solve running:
+  `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_limb_load.py`:
+  test_perf passed (all 5); **test_fe_tex browser self-test failed**: new_fe_programs 5 > 4, baked_peak_vertex index 3789
+  (not a limb), dmesh legacy flat shading, gpu3 defaults_off. The same test passed on this branch before the merge
+  (17 passed) and is red on main by itself (coordinator, 22:52): it comes from main (the merge brought only TWIN-STRINGS'
+  animate.js into the twin), not from this task. No test or limit changed.
+
 ## Next steps (not done here)
+- Once main's test_fe_tex is green again, merge main and re-run the targeted tests (test_perf already passes on the merged branch).
 - Root: re-measure the crown edges against the retainer in the page as the spec's section 2 asks (the root frame was not
   moved; LIMB-ROOT-TWIN placed it).
 - The tip's mu / material / mesh sensitivity rows at the new exit (`tip2d.solve_tip(state, loads=..., mu=..)`, decks cached
