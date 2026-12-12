@@ -39,6 +39,218 @@
    "warnings": [
     "peak_in blind spot on body 0: unmasked interior peak 106.5 MPa at (-270.45, 64.89, 31.45) mm (dist clamp 5.55 mm, contact n/a) EXCEEDS peak_in 105.5 MPa \u2014 check peak_in selector bounds"
    ]
+  },
+  "fe1212_BottomRet1_latched_E40": {
+   "part": "BottomCylLimbRetainer#1",
+   "fe_key": "4a348e0d7ca0d47e",
+   "where": "local",
+   "crown_N": 637.3381254911505,
+   "contact_s": [
+    20.2,
+    24.5
+   ],
+   "load_source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full; band from data/fe_fields/limb_root/root_full_E40.json",
+   "peak_vm": 99.97196027444645,
+   "peak_at": [
+    -259.907588217934,
+    75.27476194255982,
+    14.72885523437389
+   ],
+   "u": 0.36221724737118277,
+   "converged": true,
+   "change_pct": 0.18423533058471508,
+   "eq_err_pct": 9.936191725548164e-06,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": 102.22254356782204,
+    "at": [
+     -270.90384798039054,
+     65.15426558280649,
+     14.947347555648529
+    ]
+   },
+   "n_nodes": 110542,
+   "peaks_by_pass": [
+    98.9,
+    99.79,
+    99.97
+   ],
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 102.2 MPa at (-270.90, 65.15, 14.95) mm (dist clamp 5.95 mm, contact n/a) EXCEEDS peak_in 100.0 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "fe1212_TopRet2_latched_E40": {
+   "part": "TopCylLimbRetainer#2",
+   "fe_key": "1395786afa54ec9b",
+   "where": "local",
+   "crown_N": 637.3381254911505,
+   "contact_s": [
+    20.2,
+    24.5
+   ],
+   "load_source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full; band from data/fe_fields/limb_root/root_full_E40.json",
+   "peak_vm": 104.21397339686966,
+   "peak_at": [
+    -259.9075882179332,
+    75.27476194255938,
+    14.728855234277766
+   ],
+   "u": 0.3775868601335857,
+   "converged": true,
+   "change_pct": 0.21145598770559987,
+   "eq_err_pct": 9.936191801061037e-06,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": 104.64791483001464,
+    "at": [
+     -270.0658577651753,
+     64.82904526132756,
+     15.451998400825378
+    ]
+   },
+   "n_nodes": 107774,
+   "peaks_by_pass": [
+    103.09,
+    103.99,
+    104.21
+   ],
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 104.6 MPa at (-270.07, 64.83, 15.45) mm (dist clamp 5.45 mm, contact n/a) EXCEEDS peak_in 104.2 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "fe1212_TopRet3_latched_E40": {
+   "part": "TopCylLimbRetainer#3",
+   "fe_key": "8ddaf6886a01bb44",
+   "where": "local",
+   "crown_N": 637.3381254911505,
+   "contact_s": [
+    20.2,
+    24.5
+   ],
+   "load_source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full; band from data/fe_fields/limb_root/root_full_E40.json",
+   "peak_vm": 103.42141458921398,
+   "peak_at": [
+    -259.9076197470725,
+    -75.3747627011787,
+    32.07103777774046
+   ],
+   "u": 0.3747152702507753,
+   "converged": true,
+   "change_pct": 0.2095616684349513,
+   "eq_err_pct": 9.936191841688288e-06,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": 105.09499888341594,
+    "at": [
+     -269.78483677711307,
+     -65.03609612204976,
+     31.591304597987417
+    ]
+   },
+   "n_nodes": 107964,
+   "peaks_by_pass": [
+    102.27,
+    103.2,
+    103.42
+   ],
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 105.1 MPa at (-269.78, -65.04, 31.59) mm (dist clamp 5.70 mm, contact n/a) EXCEEDS peak_in 103.4 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "fe1212_BottomRet2_latched_E40": {
+   "part": "BottomCylLimbRetainer#2",
+   "fe_key": "67522287e4536be1",
+   "where": "local",
+   "crown_N": 637.3381254911505,
+   "contact_s": [
+    20.2,
+    24.5
+   ],
+   "load_source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full; band from data/fe_fields/limb_root/root_full_E40.json",
+   "peak_vm": 100.53897247312415,
+   "peak_at": [
+    -259.90571913236903,
+    -75.37375170779107,
+    14.741048833461027
+   ],
+   "u": 0.3642716393953773,
+   "converged": true,
+   "change_pct": 0.1471466681733338,
+   "eq_err_pct": 9.936191744713688e-06,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": 104.67073228361546,
+    "at": [
+     -270.16147552434836,
+     -65.09846228623479,
+     15.104488175614321
+    ]
+   },
+   "n_nodes": 109563,
+   "peaks_by_pass": [
+    98.8,
+    100.39,
+    100.54
+   ],
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 104.7 MPa at (-270.16, -65.10, 15.10) mm (dist clamp 5.80 mm, contact n/a) EXCEEDS peak_in 100.5 MPa \u2014 check peak_in selector bounds"
+   ]
+  },
+  "fe1212_midarm_v2_rear_stop_e40": {
+   "part": "PlateMidarmV2#1",
+   "fe_key": "b70b7d7a90aef1d2",
+   "where": "local",
+   "C_N": 644.2070953841372,
+   "peak_vm": 160.09668513553956,
+   "peak_at": [
+    -33.39722426969857,
+    5.5,
+    -0.2740291864212683
+   ],
+   "u": 0.31828366826151006,
+   "converged": false,
+   "change_pct": 5.269277402335381,
+   "eq_err_pct": 0.04872495394064425,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": null,
+    "at": null
+   },
+   "n_nodes": 156848,
+   "peaks_by_pass": [
+    150.56,
+    151.66,
+    160.1
+   ],
+   "warnings": []
+  },
+  "fe1212_midarm_v2_m_rear_stop_e40": {
+   "part": "PlateMidarmV2_M#1",
+   "fe_key": "1cbb9da7f0007fc0",
+   "where": "local",
+   "C_N": 644.2070953841372,
+   "peak_vm": 166.59679494181512,
+   "peak_at": [
+    -33.39722426969857,
+    -5.5,
+    -0.2740291864212683
+   ],
+   "u": 0.3312063517729923,
+   "converged": false,
+   "change_pct": 9.034322887186848,
+   "eq_err_pct": 0.048198384966655544,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": null,
+    "at": null
+   },
+   "n_nodes": 158058,
+   "peaks_by_pass": [
+    149.53,
+    151.55,
+    166.6
+   ],
+   "warnings": []
   }
  }
 }

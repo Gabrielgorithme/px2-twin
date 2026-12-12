@@ -1,6 +1,6 @@
 """FE-EXPORT: every registered FE study has a non-stale twin field on the default mesh set (no solving).
 
-The default mesh set is the p2_pick build's in px2_twin/web/3d/meshes/index.json (px2_2026-12-07_final since
+The default mesh set is the p2_pick build's in px2_twin/web/3d/meshes/index.json (px2_2026-12-12 since FE-1212, px2_2026-12-07_final since
 FE-EXPORT). For every target of every manifest entry (manifest.json + manifest.d/*.json, mirror_parts included):
 the field JSON exists, carries the set's glb_sha256 and the entry's fe_key, lists max_vertex_to_fe_mm, its value
 files exist with one value per twin vertex, and the display mesh named by the field exists on the same GLB.
@@ -18,7 +18,7 @@ import pytest
 from tools.fe import api as fe_api
 from tools.fe import twin
 
-FINAL = "px2_2026-12-07_final"
+FINAL = "px2_2026-12-12"
 
 
 @functools.lru_cache(maxsize=4)
