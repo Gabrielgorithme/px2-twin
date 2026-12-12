@@ -93,7 +93,7 @@ def main(out_path: str) -> None:
                                                        "pin": round(rr.stop_peaks["pin"], 1), "beta_min": round(bmin, 3),
                                                        "pad_peak_N_per_side": round(f_pad, 1),
                                                        "pad_energy_J_both": round(1e-3 * k_pad * (r * max(0.0, -gap_beta - bmin)) ** 2, 3),
-                                                       "v_exit_mps": round(float(rr.v_exit_mps), 3) if gr else None}
+                                                       "v_exit_mps": round(float(rr.v_bolt_mps), 3) if gr else None}
         res["runs"].append(row)
         print(row, f"{time.time() - t0:.0f}s", flush=True)
 

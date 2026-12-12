@@ -72,7 +72,7 @@ def summ(r, past: bool) -> dict:
                      "clamp": round(r.clamp_peak_N, 2), "cam": round(r.cam_load_peak_N, 2)},
            "whole_t_ms": {"Tp": round(r.Tp_peak_t_ms, 4), "Ts": round(r.Ts_peak_t_ms, 4)},
            "beta_min_mm": round(float(h["beta_mm"].min()), 3), "s_min_mm": round(float(h["s_mm"].min()), 3),
-           "v_exit_mps": round(float(getattr(r, "v_exit_mps", 0.0) or 0.0), 3),
+           "v_bolt_mps": round(float(r.v_bolt_mps), 3),
            "t_end_ms": round(float(r.t_end_ms), 4), "residual_mJ": round(1e3 * float(r.energy_residual_max_J), 3),
            "past_brace_solved": past}
     if past:
