@@ -190,8 +190,17 @@ export class LimbRootView {
     };
     const X = thinColumns([...all].sort((a, b) => a - b), D, kind, spanOk);
     const R = ring();
+    // the limb's ends are full R 2.5 rounds in plan (GLB): a column within RR of the end pole has its n squeezed to the
+    // round's half-thickness there, so the patch does not stand proud of the rounded end (root s -58 sits 0.27 mm
+    // behind the pole: its flat corners were 0.85 mm off the limb)
+    let sEnd = kind === "root" ? Infinity : -Infinity;
+    for (let i = 0; i < lb.st.length; i++) sEnd = kind === "root" ? Math.min(sEnd, lb.st[i]) : Math.max(sEnd, lb.st[i]);
     const list = [];
-    for (const x of X) for (const [nf, dz] of R) list.push([base + x, nf, dz]);
+    for (const x of X) {
+      const d = kind === "root" ? base + x - sEnd : sEnd - (base + x);
+      const h = d >= RR ? 1 : Math.sqrt(Math.max(0, RR * RR - (RR - Math.max(0, d)) ** 2)) / RR;
+      for (const [nf, dz] of R) list.push([base + x, nf * h, dz]);
+    }
     const pts = this._points(anim, lb, sign, list);
     const m = R.length;
     const ix = [];
