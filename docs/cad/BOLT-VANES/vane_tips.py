@@ -18,6 +18,9 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 BUILD = "p2_sized"
 HOLDARM_FRONT_X = -154.80  # BoltHoldArm front x_B over the shaft (CAD 2026-12-07_p2; BOLT-WING section 1)
+# BOLT-NOCK: CAD Load pose of the bolt (BOLT-VANES session 2, measured): tang rear face on the axis, top vane TE tip
+CAD_REAR_FACE_B = (-181.635, 0.0, 25.5546)
+CAD_TOP_TE_TIP_X = -152.667
 
 
 def rot(axis, ang_deg):
@@ -65,6 +68,11 @@ def main():
             P = s["poses"]["bolt"]
             R = rot(P["axis_B"], P["angle_deg"])
             o = np.array(P["origin_B"], float)
+            dp = info["bolt"].get("display_pose")
+            if dp:  # BOLT-NOCK: as shot.js updateBolt: rear face STRING_R ahead, on the CAD rest line, pitched with it
+                xr = o[0] + dp["rear_face_dx_mm"]
+                o = np.array([xr, o[1], dp["axis_z0_mm"] + dp["axis_slope"] * xr])
+                R = R @ rot((0.0, 1.0, 0.0), -dp["pitch_deg"])
             W = V @ R.T + o
             L.append(f"  {lab}: bolt origin_B ({o[0]:.3f}, {o[1]:.3f}, {o[2]:.3f}), angle {P['angle_deg']:.3f} deg; "
                      f"fletch x {W[:, 0].min():.3f}..{W[:, 0].max():.3f}, top z {W[:, 2].max():.3f}, lowest z {W[:, 2].min():.3f}")
@@ -72,10 +80,14 @@ def main():
                 te = R @ np.array(t["tip_te"]) + o
                 le = R @ np.array(t["tip_le"]) + o
                 L.append(f"     vane phi {t['phi_deg']:+5.0f}: tip TE ({te[0]:9.3f}, {te[1]:7.3f}, {te[2]:7.3f})  "
-                         f"tip LE ({le[0]:9.3f}, {le[1]:7.3f}, {le[2]:7.3f})  r from axis {math.hypot(te[1] - o[1], te[2] - o[2]):.3f}")
+                         f"tip LE ({le[0]:9.3f}, {le[1]:7.3f}, {le[2]:7.3f})  r from axis {math.hypot(*(R.T @ (te - o))[1:]):.3f}")
             if s is latch:
                 L.append(f"     trailing edges x {W[:, 0].min():.3f}: {W[:, 0].min() - HOLDARM_FRONT_X:+.3f} ahead of the "
-                         f"BoltHoldArm front x {HOLDARM_FRONT_X} (BOLT-WING: 2.17 at the CAD latch, >= 2.0 asked)")
+                         f"BoltHoldArm front x {HOLDARM_FRONT_X} (CAD {CAD_TOP_TE_TIP_X - HOLDARM_FRONT_X:.3f}; BOLT-WING 2.17 "
+                         f"unpitched; >= 2.0 asked)")
+                dc = o - np.array(CAD_REAR_FACE_B)
+                L.append(f"     drawn rear face vs CAD Load pose {CAD_REAR_FACE_B}: dx {dc[0]:+.4f} dy {dc[1]:+.4f} "
+                         f"dz {dc[2]:+.4f} mm; top TE tip x vs CAD {W[:, 0].min() - CAD_TOP_TE_TIP_X:+.4f} mm")
         L.append("")
     (HERE / "vane_tips.txt").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(L))

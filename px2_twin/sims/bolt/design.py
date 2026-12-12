@@ -38,6 +38,10 @@ STRING_R = 1.5  # Ø3 cord, CAD (HANDOFF section 2; groove 3 x 1.5)
 STRING_Z_LATCH_SIM = 24.928
 STRING_Z_CAD_SKETCH = 25.3888
 GRAIN_G = 0.06479891
+# BOLT-NOCK: the bolt's rest line is BOLT-G's trough floor line + r + this. On the line itself the Ø5 rod overlaps the
+# CAD BoltGuide trough at the front of zone A (x -12.8) by 10.49 mm3; the CAD bolt rests 0.053 higher (bisection on the
+# interference volume, 0.0525..0.0528; measured, CAD; docs/cad/BOLT-VANES.md, BOLT-VANES D10).
+BOLT_REST_DZ = 0.053
 
 
 # ---------------------------------------------------------------- CAD reads
@@ -295,31 +299,59 @@ class Vanes:
     saddle_wall: float
     saddle_len: float
     saddle_arc_deg: float
+    saddle_flat_z: float | None = None  # BOLT-NOCK: saddle cut flat at this height above the axis (CAD); None = arc
 
     @classmethod
     def from_doc(cls, v: dict[str, Any]) -> "Vanes":
         return cls(tuple(float(a) for a in v["angles_deg"]), float(v["trailing_edge_xi_mm"]), float(v["root_chord_mm"]),
                    float(v["tip_chord_mm"]), float(v["height_mm"]), float(v["thickness_mm"]), float(v["root_radius_mm"]),
                    float(v["density_g_cm3"]), float(v["glue_g_per_vane"]), float(v["saddle_bore_mm"]),
-                   float(v["saddle_wall_mm"]), float(v["saddle_length_mm"]), float(v["saddle_arc_deg"]))
+                   float(v["saddle_wall_mm"]), float(v["saddle_length_mm"]), float(v["saddle_arc_deg"]),
+                   float(v["saddle_flat_z_mm"]) if v.get("saddle_flat_z_mm") is not None else None)
 
     def vane_area(self) -> float:
+        """Aerodynamic planform of one vane (root chord at the shaft surface r0): the Barrowman area."""
         return 0.5 * (self.c_r + self.c_t) * self.s
 
+    def saddle_ro(self) -> float:
+        return 0.5 * self.saddle_bore + self.saddle_wall
+
+    def _solid_vane(self) -> tuple[float, float, float]:
+        """The vane's own solid, outside the saddle (BOLT-NOCK: the CAD solid counts the vane-saddle overlap once):
+        root chord at the saddle's outer radius (chord linear in r from c_r at r0), tip c_t at r0 + s, trailing edge
+        in line. Returns (root chord there, height, planform area)."""
+        rb = self.saddle_ro()
+        cb = self.c_r + (self.c_t - self.c_r) * (rb - self.r0) / self.s
+        h = self.r0 + self.s - rb
+        return cb, h, 0.5 * (cb + self.c_t) * h
+
     def vane_xi_centroid(self) -> float:
-        """Planform centroid of one vane (rectangle c_t x s at the trailing edge + triangle behind the leading edge)."""
-        a1, x1 = self.c_t * self.s, 0.5 * self.c_t
-        a2, x2 = 0.5 * (self.c_r - self.c_t) * self.s, self.c_t + (self.c_r - self.c_t) / 3.0
+        """Centroid of one vane's solid planform (rectangle c_t x h at the trailing edge + triangle behind it)."""
+        cb, h, _ = self._solid_vane()
+        a1, x1 = self.c_t * h, 0.5 * self.c_t
+        a2, x2 = 0.5 * (cb - self.c_t) * h, self.c_t + (cb - self.c_t) / 3.0
         return self.xi_te + (a1 * x1 + a2 * x2) / (a1 + a2)
+
+    def vane_volume(self) -> float:
+        """One vane's solid volume (outside the saddle), mm^3."""
+        return self._solid_vane()[2] * self.t
 
     def saddle_volume(self) -> float:
         ri = 0.5 * self.saddle_bore
         ro = ri + self.saddle_wall
+        if self.saddle_flat_z is not None:
+            # BOLT-NOCK: the CAD saddle (BOLT-VANES D8): the tube wall above the flat at z = c
+            c = self.saddle_flat_z
+
+            def seg(r: float) -> float:
+                return r * r * math.acos(c / r) - c * math.sqrt(r * r - c * c)
+
+            return (seg(ro) - seg(ri)) * self.saddle_len
         return (self.saddle_arc_deg / 360.0) * math.pi * (ro ** 2 - ri ** 2) * self.saddle_len
 
     def vanes_g(self) -> float:
         """The vanes and their glue (no saddle)."""
-        return len(self.phis) * (self.vane_area() * self.t * self.rho * 1e-3 + self.glue_g)
+        return len(self.phis) * (self.vane_volume() * self.rho * 1e-3 + self.glue_g)
 
     def saddle_g(self) -> float:
         return self.saddle_volume() * self.rho * 1e-3
@@ -360,14 +392,15 @@ class Vanes:
         ri = 0.5 * self.saddle_bore
         ro = ri + self.saddle_wall
         x0, x1 = self.xi_te, self.xi_te + self.saddle_len
-        h = math.radians(self.saddle_arc_deg) / 2.0
+        h0 = math.radians(self.saddle_arc_deg) / 2.0
         base = len(P)
         for k in range(n_arc + 1):
-            ph = -h + 2.0 * h * k / n_arc
-            sn, cs = math.sin(ph), math.cos(ph)
             for x in (x0, x1):
                 for r in (ro, ri):
-                    P.append((x, r * sn, r * cs))
+                    # BOLT-NOCK: with the flat cut each ring ends where it meets z = saddle_flat_z (the CAD saddle)
+                    h = math.acos(self.saddle_flat_z / r) if self.saddle_flat_z is not None else h0
+                    ph = -h + 2.0 * h * k / n_arc
+                    P.append((x, r * math.sin(ph), r * math.cos(ph)))
 
         def sv(k: int, j: int, m: int) -> int:  # arc step k, end j (0 rear, 1 front), m (0 outer, 1 inner)
             return base + 4 * k + 2 * j + m
@@ -415,6 +448,57 @@ class Bolt:
     lt: float  # tang length (x)
     lc: float  # point (cone) length
     vanes: Vanes | None = None  # BOLT-VANES: the printed fletch (its own material), part of the complete bolt
+    groove: dict[str, float] | None = None  # BOLT-NOCK: tang rear_groove (r_mm, depth_mm, axis_below_bolt_axis_mm)
+
+    def groove_cut(self, n: int = 2001) -> tuple[float, float]:
+        """BOLT-NOCK cross groove in the tang's rear face: a cylinder R r, axis along y, (r - depth) behind the rear
+        face apex, cut through the full-round end (plan radius t/2). Returns (volume mm^3, centroid xi from the rear
+        face). Per y: the circular segment of the groove beyond the end face xi_f(y) = a - sqrt(a^2 - y^2)."""
+        if not self.groove:
+            return 0.0, 0.0
+        R, dep = float(self.groove["r_mm"]), float(self.groove["depth_mm"])
+        a = 0.5 * self.t
+        y = np.linspace(-a, a, n)
+        d = (a - np.sqrt(np.maximum(a * a - y * y, 0.0))) + (R - dep)  # face to groove axis, per y
+        d = np.minimum(d, R)
+        A = R * R * np.arccos(d / R) - d * np.sqrt(R * R - d * d)
+        c = np.where(A > 0, 2.0 * (R * R - d * d) ** 1.5 / (3.0 * np.where(A > 0, A, 1.0)), 0.0)  # from the axis
+        V = float(np.trapezoid(A, y))
+        xi = float(np.trapezoid(A * (c - (R - dep)), y) / V) if V > 0 else 0.0
+        return V, xi
+
+    def tang_end_mesh_local(self, n_theta: int = 33, dz: float = 0.05) -> dict[str, Any]:
+        """BOLT-NOCK: triangle mesh of the tang's round rear end (xi 0 .. t/2) with the cross groove, in the bolt's
+        local frame (+x from the rear face apex along the bolt, +z up). The rear surface is xi(y, z) = max(round end
+        a - sqrt(a^2 - y^2), groove circle xc + sqrt(R^2 - (z - zc)^2)); top and bottom caps at z = +-h/2 close it
+        against the box tang drawn from xi = a. The twin draws it as is (shot.js buildBolt)."""
+        a, h2 = 0.5 * self.t, 0.5 * self.h
+        g = self.groove or {}
+        R = float(g.get("r_mm", 0.0))
+        xc = -(R - float(g.get("depth_mm", 0.0))) if g else 0.0
+        zc = -float(g.get("axis_below_bolt_axis_mm", 0.0))
+        th = np.linspace(-0.5 * math.pi, 0.5 * math.pi, n_theta)
+        ys = a * np.sin(th)
+        zs = np.unique(np.r_[np.arange(-h2, h2 + 1e-9, dz), [-h2, h2]])
+        P: list[tuple[float, float, float]] = []
+        F: list[tuple[int, int, int]] = []
+        for z in zs:
+            gz = xc + math.sqrt(R * R - (z - zc) ** 2) if g and abs(z - zc) < R else -math.inf
+            for y, t_ in zip(ys, th):
+                P.append((max(a - a * math.cos(t_), gz), float(y), float(z)))
+        nt = len(ys)
+        for i in range(len(zs) - 1):
+            for j in range(nt - 1):
+                p0, p1, p2, p3 = i * nt + j, i * nt + j + 1, (i + 1) * nt + j + 1, (i + 1) * nt + j
+                F.extend([(p0, p2, p1), (p0, p3, p2)])
+        for row, z in ((0, -h2), (len(zs) - 1, h2)):  # caps: fan from (a, 0, z)
+            c = len(P)
+            P.append((a, 0.0, float(z)))
+            for j in range(nt - 1):
+                F.append((c, row * nt + j, row * nt + j + 1) if z > 0 else (c, row * nt + j + 1, row * nt + j))
+        return {"frame": "bolt local: +x from the tang's rear face apex along the bolt, axis y = z = 0, +z up (mm)",
+                "positions": [round(c, 4) for p in P for c in p], "indices": [i for f in F for i in f],
+                "groove": dict(g) if g else None, "provenance": "assumed (bolts_v1.json tang, rear_groove: NOCK-CHK (b))"}
 
     @property
     def shaft_len(self) -> float:
@@ -424,7 +508,7 @@ class Bolt:
         a = 0.5 * self.t
         round_off = (self.t * a - 0.5 * math.pi * a * a) * self.h  # full-round end in plan
         return {
-            "tang": self.t * self.h * self.lt - round_off,
+            "tang": self.t * self.h * self.lt - round_off - self.groove_cut()[0],
             "shaft": 0.25 * math.pi * self.od ** 2 * self.shaft_len,
             "point": math.pi / 12.0 * self.od ** 2 * self.lc,
         }
@@ -433,7 +517,7 @@ class Bolt:
         """Rod volumes (tang, shaft, point; the rod's material) and, with vanes, the vanes and saddle (PLA)."""
         v = self.rod_volumes()
         if self.vanes is not None:
-            v["vanes"] = len(self.vanes.phis) * self.vanes.vane_area() * self.vanes.t
+            v["vanes"] = len(self.vanes.phis) * self.vanes.vane_volume()
             v["saddle"] = self.vanes.saddle_volume()
         return v
 
@@ -449,7 +533,9 @@ class Bolt:
 
     def rod_com_from_rear(self) -> float:
         v = self.rod_volumes()
-        xs = {"tang": 0.5 * self.lt, "shaft": self.lt + 0.5 * self.shaft_len, "point": self.lt + self.shaft_len + 0.25 * self.lc}
+        vg, xg = self.groove_cut()
+        xt = (0.5 * self.lt * (v["tang"] + vg) - xg * vg) / v["tang"]  # tang centroid with the groove taken out
+        xs = {"tang": xt, "shaft": self.lt + 0.5 * self.shaft_len, "point": self.lt + self.shaft_len + 0.25 * self.lc}
         return sum(v[k] * xs[k] for k in v) / sum(v.values())
 
     def com_from_rear(self) -> float:
@@ -471,7 +557,7 @@ def bolts_from(doc: dict[str, Any], with_vanes: bool = True) -> list[Bolt]:
         m = doc["materials"][d["material"]]
         out.append(Bolt(d["id"], d["material"], m["density_g_cm3"], m["E_GPa"], m["yield_MPa"], doc["shaft"]["od_mm"],
                         d["length_mm"], doc["tang"]["thickness_mm"], doc["tang"]["height_mm"], doc["tang"]["length_mm"],
-                        doc["point"]["length_mm"], vn))
+                        doc["point"]["length_mm"], vn, doc["tang"].get("rear_groove")))
     return out
 
 
