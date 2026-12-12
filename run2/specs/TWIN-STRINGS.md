@@ -27,6 +27,9 @@ strings and cables only.
 ## Rules
 - **No test, budget, threshold or gate changed** (not authorised): `test_perf.py` and `test_string_wrap.py` pass as is.
 - No sim number changes. Only strings and cables change look.
+- **Draw budget (FIX-PERF2, 12-12):** with the FE view on the twin draws 517 calls, exactly its 517 limit, and 0 buffer
+  uploads per step are allowed. Add no draw call and no per-step buffer upload: merge into existing meshes, and use
+  uniforms or textures. See docs/handoffs/FIX-PERF2.md.
 
 ## Acceptance
 - Screenshots: whole bow at brace and full draw; close-ups of the served centre at the nut, the string in the cam groove,

@@ -73,6 +73,9 @@ Do:
   with `needs_human`, the exact lines and the reason.
 - `test_perf.py` is in this task's tests. The limbs now repaint as they load: keep the frame cost inside the budgets.
 - LIMB-ROOT's and FE-LIMB's published root results do not change.
+- **Draw budget (FIX-PERF2, 12-12):** with the FE view on the twin draws 517 calls, exactly its 517 limit, and 0 buffer
+  uploads per step are allowed. Add no draw call and no per-step buffer upload: merge into existing meshes, and use
+  uniforms or textures. See docs/handoffs/FIX-PERF2.md.
 
 ## Acceptance
 - The four checks above with numbers; screenshots at brace, mid draw and full draw in both colour modes, and a close-up of
