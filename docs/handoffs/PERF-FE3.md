@@ -1,6 +1,6 @@
-# PERF-FE3: FE stress view headroom (session 4: main done; LIMB-ROOT-TWIN runs in progress)
+# PERF-FE3: FE stress view headroom (session 4: gate runs done on main and with LIMB-ROOT-TWIN's patches)
 
-**Verdict: main is done: a median of 0.955 over 5 runs (0.921–0.977, target ≤ 1.08). With LIMB-ROOT-TWIN's patches, 3 of the ≥ 5 runs are done: median 0.960 (0.926–0.963, target ≤ 1.10).**
+**Verdict: done. With back-face culling the 1.15 gate reads a median of 0.955 on main (5 runs, 0.921–0.977) and 0.960 with LIMB-ROOT-TWIN's patches (5 runs, 0.926–0.974). The targets were ≤ 1.08 and ≤ 1.10.** Every run passed the full self-check.
 Gabriel picked back-face culling (option b) with a guard. The FE-coloured parts now skip their hidden back faces. That
 is 43 of the 44 parts, every one whose mesh is closed. `LeftCam#1` has a real slit, up to about 0.19 mm wide, so it stays
 double-sided. Numbers are simulated (SwiftShader software WebGL on the MSI) under load: 3 other agents, the orchestrator's
@@ -222,7 +222,6 @@ nor the 44 distinct materials stands out above the noise.
    the session-3 runs taken alone (0.955–0.977).
 
 ## Next steps
-1. Finish the LIMB-ROOT-TWIN runs (3 of 5 done) in `C:/PX2work/wt2/scr_perffe3_lrt` (its twin cache is warm: `p2_pick`
-   key `40bbba49f63b4a54c8210548` was copied from this worktree's cache, `p2_sized` `607e79a7c5b5e22d23f9c640` built there).
-   `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -s -q`, read
-   `"sample_step_ratio"` in the output (about 10–17 min per run under load).
+None for PERF-FE3. For whoever merges LIMB-ROOT-TWIN after this branch: `_newMat` gains a `cull` argument, so LIMB-ROOT-TWIN's
+`_newMat` call for the limb overlay keeps the default `cull = 0`. The scratch worktree `C:/PX2work/wt2/scr_perffe3_lrt` shows
+the merged form (uncommitted diff in `px2_twin/web/3d/fe_stress.js`).
