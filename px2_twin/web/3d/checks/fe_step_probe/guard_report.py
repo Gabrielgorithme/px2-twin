@@ -13,7 +13,7 @@ for n, c in sorted(cl.items()):
         print(" ", n, {k: c[k] for k in ("tris", "open", "nonManifold", "flipped", "degenerate", "volume", "mirrored", "side", "dmesh", "normalsInwardTris") if k in c})
 tot = sum(v["changed"] for v in res["views"]); inte = sum(v["interior"] for v in res["views"])
 print("views", len(res["views"]), "changed px", tot, "interior", inte, "max", max(v["max"] for v in res["views"]))
-for v in res["views"]: print(" ", v)
+for v in res["views"]: print(" ", {k: v[k] for k in v if k != "interiorAt"}); [print("     at", a) for a in v.get("interiorAt", [])[:8]]
 print("per part (px over all views, max channel diff, interior):")
 for n, r in sorted(res["parts"].items(), key=lambda kv: -kv[1]["px"]): print(f"  {n:45s} {r['px']:6d} {r['max']:4d} {r['interior']:4d}")
 for k, c in enumerate(res["crops"]):
