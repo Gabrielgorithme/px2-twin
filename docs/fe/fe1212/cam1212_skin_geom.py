@@ -12,6 +12,8 @@ so the lobe and its R0.5 root stay whole.
                   skin's, i.e. the R2.2 round; 0.1 mm under the string groove at z 0.6).
   variants "web2" / "floor03" (session 4): the floor in the WIDE sector (polar 90..116, r 7.6..13.6) raised to z 0.5 /
                   0.3, outside the lobe columns: no step inside the floor (screening geometry, cam1212_screen.py).
+  variant "blend" (session 4): the hub step R0.5 under the floor replaced at polar 88..124 by an asymmetric blend 0.6 mm
+                  down the hub wall x 1.5 mm along the underside ("blend_web2": plus web2's floor).
 """
 
 from __future__ import annotations
@@ -47,7 +49,44 @@ def skin_piece(occ, cam, **sec):
     return piece
 
 
-def build_leftcam1212_skinfix_B(gmsh, variant: str = "open", web_top: float = 0.5, web_bottom: float = 0.0) -> None:
+LEDGE_P = (4.99, -9.56)  # part frame: the 0.006 mm plane ledge at z 0.6 (faces 103/106) where gmsh leaves a flat tet
+
+
+def _ledge_pad(occ, vols):
+    """FE-only: a 0.4 x 0.4 mm block, z 0.45..0.6, centred on the ledge and aligned radially, fused so the ledge corner
+    is filled up to its own z 0.6 plane (< 0.024 mm3; polar -62 deg, far from every spot at polar 90..116 deg)."""
+    import math as _m
+    box = occ.addBox(-0.2, -0.2, 0.45, 0.4, 0.4, 0.15)
+    occ.rotate([(3, box)], 0, 0, 0, 0, 0, 1, _m.atan2(LEDGE_P[1], LEDGE_P[0]))
+    occ.translate([(3, box)], LEDGE_P[0], LEDGE_P[1], 0.0)
+    out, _ = occ.fuse(vols, [(3, box)])
+    return out
+
+
+BLEND_A0, BLEND_A1, BLEND_W, BLEND_H, HUB_R = 88.0, 124.0, 1.5, 0.6, 11.0
+
+
+def _hub_blend(occ, cam):
+    """r-z profile: the box r HUB_R..HUB_R+W, z -H..0 minus the ellipse centred (HUB_R+W, -H), semi-axes W, H; revolved over
+    polar BLEND_A0..A1 and cut to the columns under the existing z 0..0.05 floor (r > 10.9), so it never hangs into a
+    window. The old R0.5 lies inside it."""
+    import math as _m
+    rect = occ.addRectangle(HUB_R - 0.05, -BLEND_H, 0, BLEND_W + 0.05, BLEND_H)
+    ell = occ.addDisk(HUB_R + BLEND_W, -BLEND_H, 0, BLEND_W, BLEND_H)
+    prof, _ = occ.cut([(2, rect)], [(2, ell)])
+    occ.rotate(prof, 0, 0, 0, 1, 0, 0, _m.pi / 2)  # (r, z, 0) -> (r, 0, z)
+    rev = occ.revolve(prof, 0, 0, 0, 0, 0, 1, _m.radians(BLEND_A1 - BLEND_A0))
+    vols = [d for d in rev if d[0] == 3]
+    occ.rotate(vols, 0, 0, 0, 0, 0, 1, _m.radians(BLEND_A0))
+    cp = occ.copy(cam)
+    cols, _ = occ.intersect(cp, _sector(occ, 0.0, 0.05, a0=BLEND_A0, a1=BLEND_A1, r0=10.9, r1=R1))
+    occ.dilate(cols, 0, 0, 0.05, 1.0, 1.0, (0.05 + BLEND_H + 0.02) / 0.05)
+    bl, _ = occ.intersect(vols, cols)
+    return [d for d in bl if d[0] == 3]
+
+
+def build_leftcam1212_skinfix_B(gmsh, variant: str = "open", web_top: float = 0.5, web_bottom: float = 0.0,
+                                ledge_pad: bool = False) -> None:
     occ = gmsh.model.occ
     cam = [d for d in occ.importShapes(str(STEP_1212)) if d[0] == 3]
     piece = skin_piece(occ, cam)
@@ -62,6 +101,8 @@ def build_leftcam1212_skinfix_B(gmsh, variant: str = "open", web_top: float = 0.
         occ.dilate(wall, 0, 0, 0.6, 1.0, 1.0, 12.0)
         cutp, _ = occ.cut(body, wall)
         out, _ = occ.cut(cam, cutp)
+        if ledge_pad:
+            out = _ledge_pad(occ, [d for d in out if d[0] == 3])
     elif variant in ("web2", "floor03"):
         # the string-side floor in the wide sector raised from z 0.1 to z 0.5 ("web2") or 0.3 ("floor03")
         occ.remove(piece, recursive=True)
@@ -69,6 +110,18 @@ def build_leftcam1212_skinfix_B(gmsh, variant: str = "open", web_top: float = 0.
         wp = skin_piece(occ, cam, **WIDE)
         occ.dilate(wp, 0, 0, 0, 1.0, 1.0, top / 0.1)
         out, _ = occ.fuse(cam, list(wp))
+    elif variant in ("blend", "blend_web2"):
+        # session 4, own idea: the hub step's R0.5 under the floor (peak band polar 100..112 on web2) replaced in polar
+        # BLEND_A0..A1 by an asymmetric (elliptic) blend 0.6 mm down the hub wall (to the groove top, z -0.6) and
+        # BLEND_W out along the floor's underside, kept under existing floor only. "blend_web2" adds web2's floor.
+        occ.remove(piece, recursive=True)
+        bl = _hub_blend(occ, cam)
+        out, _ = occ.fuse(cam, bl)
+        if variant == "blend_web2":
+            out = [d for d in out if d[0] == 3]
+            wp = skin_piece(occ, out, **WIDE)
+            occ.dilate(wp, 0, 0, 0, 1.0, 1.0, 5.0)
+            out, _ = occ.fuse(out, list(wp))
     elif variant == "web":
         occ.dilate(piece, 0, 0, 0, 1.0, 1.0, web_top / 0.1)
         parts = list(piece)

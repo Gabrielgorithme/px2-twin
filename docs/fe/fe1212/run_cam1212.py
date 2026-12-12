@@ -148,17 +148,20 @@ def load_case(tag: str) -> dict:
 
 
 # Gabriel's R0.2 window-corner faces next to the 0.1 mm z 0.5..0.6 band (0.07 / 0.22 mm2 faces): flat tets at default size
-# mesh tuning for "open" (session 4): PX2_CAM_C2H = corner-2 ball h (default 0.08), PX2_CAM_SLIVER=0 drops the ledge ball
+# mesh tuning for "open" (session 4): PX2_CAM_C2H = corner-2 ball h (default 0.08); the ledge ball only with PX2_CAM_SLIVER=1
 C2_H = float(os.environ.get("PX2_CAM_C2H") or 0.08)
 SLIVER_BALLS: list[dict] = ([{"at": part_to_B([4.99, -9.56, 0.55]).tolist(), "r": 0.4, "h": 0.04}]
-                             if CAM_VARIANT == "open" and os.environ.get("PX2_CAM_SLIVER", "1") != "0" else [])  # the 0.006 mm window ledge: flat tets in "open" only
+                             if CAM_VARIANT == "open" and os.environ.get("PX2_CAM_SLIVER", "0") != "0" else [])  # the 0.006 mm window ledge: flat tets in "open" only
 
 
 def make(name: str, lc: dict, balls: list[dict]) -> tuple[dict, np.ndarray]:
     loads, tf = cam_loads.build_loads_list(lc, mode="full_wrapped")
     p_anchor = part_to_B([H1_C_PART[0], H1_C_PART[1] - 8.15, -0.15]).tolist()
     if CAM_VARIANT:
-        geometry = {"py": "docs.fe.fe1212.cam1212_skin_geom:build_leftcam1212_skinfix_B", "args": {"variant": CAM_VARIANT}}
+        args = {"variant": CAM_VARIANT}
+        if CAM_VARIANT == "open":  # session 4: the ledge filled in the FE geometry (+0.013 mm3) instead of refined
+            args["ledge_pad"] = True
+        geometry = {"py": "docs.fe.fe1212.cam1212_skin_geom:build_leftcam1212_skinfix_B", "args": args}
     else:
         geometry = {"py": GEOM, "args": {"step": CAM_STEP}} if CAM_STEP else {"py": GEOM}
     case = dict(name=name, geometry=geometry, material="7075-T6", h=2.5, h_peak=None, curvature=int(os.environ.get("PX2_CAM_CURV") or 0),
