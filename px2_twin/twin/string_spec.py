@@ -17,6 +17,7 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
 SPEC_PATH = REPO / "data" / "string_spec.json"
+LOOK_PATH = REPO / "data" / "string_look.json"  # TWIN-STRINGS: colours and serving places (display only)
 PLACEHOLDER_D_MM = 2.0
 ROLES = ("string_primary", "cable_secondary")
 
@@ -60,8 +61,11 @@ def string_spec(path: Path | None = None) -> dict[str, Any]:
         runs[role] = {"role": role, "id": r.get("id"), "d_mm": d_mm, "d_bare_mm": bare, "d_served_mm": served,
                       "offset_mm": max(offs.values()) if offs else d_mm / 2, "centreline_offset_mm": offs, "placeholder": False}
     any_ph = any(v["placeholder"] for v in runs.values())
+    look = None  # TWIN-STRINGS: colours and servings for the realistic look (display only), or None when absent
+    if LOOK_PATH.exists() and (path is None or p == SPEC_PATH):
+        look = json.loads(LOOK_PATH.read_text(encoding="utf-8"))
     src = p.resolve()
     src = src.relative_to(REPO) if src.is_relative_to(REPO) else src  # a file outside the repo (tests) keeps its path
     return {"placeholder": any_ph, "source": str(src).replace("\\", "/"),
             "provenance": d.get("provenance", "see the file") if isinstance(d.get("provenance"), str) else "see the file",
-            "runs": runs}
+            "runs": runs, "look": look}

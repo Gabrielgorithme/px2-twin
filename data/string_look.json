@@ -1,0 +1,43 @@
+{
+ "task": "TWIN-STRINGS",
+ "date": "2026-12-12",
+ "purpose": "How the twin draws the strings and cables (realistic look): colours, the servings along each cord and the strand / thread detail. Display only: no simulation reads this file. Gabriel can change any colour here (hex) and reload the page.",
+ "label": "diameters from data/string_spec.json (STR-SIZE, assumed); serving places from STR-SIZE section 4 build sheet; colours assumed (Gabriel has not named them: black default, TWIN-STRINGS spec)",
+ "u_axis": "u = mm along the cord's own centreline, 0 at the cam-end eye throat, growing toward the string centre (primary, each half) or the CableKnob eye throat (cable). Eye loops lie at u < 0 (cam end) and u > L (knob end). Each frame the free span is scaled so the far end (string centre / knob throat) sits at L: the detail stays on the cord as it bends, wraps and stretches.",
+ "colours": {
+  "primary": {"cord": "#151515", "serving_end": "#0d0d0d", "serving_centre": "#0d0d0d", "serving_loop": "#0d0d0d"},
+  "cable": {"cord": "#151515", "serving_cam_loop": "#0d0d0d", "serving_binding": "#0d0d0d", "serving_knob_loop": "#0d0d0d"}
+ },
+ "sheen": {"cord_roughness": 0.55, "serving_roughness": 0.38, "label": "assumed (enough sheen to read the thread on black)"},
+ "threads": {"halo_017": 0.432, "halo_030": 0.762, "source": "BCY Serving.php thread diameters (data/string_spec.json materials.servings; measured per DESIGN_LOCK 2)"},
+ "detail": {
+  "strand_twist_mm_per_turn": 30.0,
+  "strand_twist_label": "assumed (strings are twisted to length, STR-03 section 8; no twist count given)",
+  "serving_pitch": "close-wound: one thread diameter per turn (Halo .017 0.432 mm, Halo .030 0.762 mm, BCY datasheet, measured per DESIGN_LOCK 2)"
+ },
+ "runs": {
+  "string_primary": {
+   "L_mm": 265.42,
+   "L_source": "data/string_spec.json runs[primary].build.half_twin_pitch_mm (eye throat to string centre on the twin's pitch line)",
+   "strands": 10,
+   "zones": [
+    {"name": "eye loop, two legs", "u_end_mm": 0.0, "kind": "served", "thread": "halo_017", "d_key": "loop", "colour": "serving_loop", "source": "STR-SIZE section 4: the whole loop round the R4.0 post, legs served before closing the throat"},
+    {"name": "end serving", "u_end_mm": 139.0, "kind": "served", "thread": "halo_017", "d_key": "end", "colour": "serving_end", "source": "STR-SIZE section 4: 139 mm from the eye throat over the tail and the whole cam track to 10 mm past the brace tangent point"},
+    {"name": "bare", "u_end_mm": "L-50", "kind": "bare", "d_key": "bare", "colour": "cord", "source": "STR-SIZE section 4: bare between the servings"},
+    {"name": "centre serving", "u_end_mm": "L", "kind": "served", "thread": "halo_017", "d_key": "centre", "colour": "serving_centre", "source": "STR-SIZE section 4: centre 100 mm, +-50 mm about the middle (nock, nut claws, carriage hooks)"}
+   ]
+  },
+  "cable_secondary": {
+   "L_mm": 151.58,
+   "L_source": "data/string_spec.json runs[cable].build.twin_pitch_mm 165.58 (knob centre to cam eye throat) less the CAD-STR knob eye throat 14.0 from the knob centre",
+   "strands": 14,
+   "zones": [
+    {"name": "cam (H1) eye loop, two legs", "u_end_mm": 0.0, "kind": "served", "thread": "halo_017", "d_key": "loop_cam", "colour": "serving_cam_loop", "source": "STR-SIZE section 4: Halo .017 over the whole H1 loop"},
+    {"name": "cam throat binding", "u_end_mm": 5.0, "kind": "served", "thread": "halo_017", "d_mm": 3.021, "d_label": "assumed: bare 2.243 + 2 x 0.9 x 0.432 (STR-SIZE's serving rule; its section 3 gives 3.02 for a served 14-strand body)", "colour": "serving_binding", "source": "STR-SIZE section 4: 5 mm Halo .017 binding each throat"},
+    {"name": "bare body", "u_end_mm": "L-5", "kind": "bare", "d_key": "bare", "colour": "cord", "source": "STR-SIZE section 4: the body between the eyes stays bare (R11 groove)"},
+    {"name": "knob throat binding", "u_end_mm": "L", "kind": "served", "thread": "halo_017", "d_mm": 3.021, "d_label": "assumed, as the cam throat binding", "colour": "serving_binding", "source": "STR-SIZE section 4: 5 mm Halo .017 binding each throat"},
+    {"name": "CableKnob eye loop, two legs", "u_end_mm": "inf", "kind": "served", "thread": "halo_030", "d_key": "loop_knob", "colour": "serving_knob_loop", "source": "STR-SIZE section 4: Halo .030 over the whole knob loop"}
+   ]
+  }
+ }
+}
