@@ -209,7 +209,7 @@ def mass_props() -> dict:
     from docs.fe.cam.cam_geom import build_leftcam_B
     from docs.fe.fe1212.cam1212_geom import build_leftcam1212_B
     out = {}
-    for tag, b in (("old_LeftCam.step", build_leftcam_B), ("new_12-12_fillets", build_leftcam1212_B)):
+    for tag, b in (("old_LeftCam.step", build_leftcam_B), ("new_LeftCam_2026-12-12_b", build_leftcam1212_B)):
         gmsh.initialize()
         gmsh.option.setNumber("General.Terminal", 0)
         try:
