@@ -164,18 +164,6 @@ window.__lr = null; window.__lrStage = "start";
         dist_p50: +dd[Math.floor(dd.length / 2)].toFixed(4), dist_p95: +dd[Math.floor(0.95 * dd.length)].toFixed(4), dist_max: +dd[dd.length - 1].toFixed(4),
         far, diag: l.diag, tip_moved: tipT ? +Math.hypot(tipT[12], tipT[13], tipT[14]).toFixed(2) : null };
     }
-    if (k === 0) { // diagnostic: one limb's patch column 2 (every ring point) and the limb geometry it is measured on
-      const [node0, l0] = Object.entries(st.limbs)[0];
-      const r0 = S.limbRoot.rigs.get(l0.sid), g0 = S.byNode[node0].mesh.geometry;
-      out.probe = { node: node0, limb_vertices: g0.attributes.position.count, indexed: !!g0.index };
-      for (const kind of ["root", "tip"]) {
-        const p = r0.patches[kind], a = p.positions();
-        const ids = [...Array(18).keys()].map((j) => 36 + j);
-        const pts = ids.map((i) => [a[3 * i], a[3 * i + 1], a[3 * i + 2]]);
-        out.probe[kind] = { st: p.st[37], off: ids.map((i) => +p.off[i].toFixed(3)), p0_37: [...p.P0.slice(111, 114)].map((v) => +v.toFixed(3)),
-          pos_37: pts[1].map((v) => +v.toFixed(3)), d: distTo(g0, pts).map((v) => +v.toFixed(3)) };
-      }
-    }
     out.samples.push(row);
     window.__lrStage = "sample " + k;
   }

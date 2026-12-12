@@ -170,6 +170,24 @@ export class LimbRootView {
     return { P0, st, off };
   }
 
+  // The station of the limb's end pole on the CAD centreline extended straight past its ends (cadLimbPoint's own
+  // extension). Not min / max of lb.st: Animator's projection clamps to the centreline, which stops short of both ends
+  // (the end pairs are dropped), so those were the centreline's ends and squeezed whole columns to n = 0 (root s < -28,
+  // tip a > ~1: zero-width ribbons inside the limb, the 1.53 mm vertex of the browser check, continuation 4).
+  _endPole(anim, lb, kind) {
+    anim.cadLimbPoint(lb, 0, 0);
+    const L = lb._cad.L;
+    const sR = kind === "root" ? 0 : L[L.length - 1];
+    const q = anim.cadLimbPoint(lb, sR, 0);
+    const P = lb.P0;
+    let e = kind === "root" ? Infinity : -Infinity;
+    for (let v = 0; v < P.length / 3; v++) {
+      const s = sR + (P[3 * v] - q[0]) * q[2] + (P[3 * v + 1] - q[1]) * q[3];
+      e = kind === "root" ? Math.min(e, s) : Math.max(e, s);
+    }
+    return e;
+  }
+
   _patch(anim, lb, sign, kind) {
     const D = this.data;
     // the states' columns differ only by the tables' extrema inserted at their own s: the patch takes their union
@@ -193,8 +211,7 @@ export class LimbRootView {
     // the limb's ends are full R 2.5 rounds in plan (GLB): a column within RR of the end pole has its n squeezed to the
     // round's half-thickness there, so the patch does not stand proud of the rounded end (root s -58 sits 0.27 mm
     // behind the pole: its flat corners were 0.85 mm off the limb)
-    let sEnd = kind === "root" ? Infinity : -Infinity;
-    for (let i = 0; i < lb.st.length; i++) sEnd = kind === "root" ? Math.min(sEnd, lb.st[i]) : Math.max(sEnd, lb.st[i]);
+    const sEnd = this._endPole(anim, lb, kind);
     const list = [];
     for (const x of X) {
       const d = kind === "root" ? base + x - sEnd : sEnd - (base + x);
