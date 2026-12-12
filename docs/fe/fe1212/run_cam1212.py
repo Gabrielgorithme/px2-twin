@@ -51,6 +51,8 @@ TRIAL = tuple(float(v) for v in os.environ["PX2_CAM_TRIAL"].split(",")) if os.en
 # session 7: optional 4th value of PX2_CAM_TRIAL = the raised floor's top z (default 0.4, trial 1); the floor/lobe round
 # then has R = 0.6 - top (it ends at the groove edge z 0.6), and its mask / tube follow it
 TRIAL_TOP = TRIAL[3] if TRIAL and len(TRIAL) > 3 else 0.4
+# optional 5th value: that round's radius when it is not 0.6 - top (trial 3: z 0.4 with R0.3, the round's top at z 0.7)
+TRIAL_RF = TRIAL[4] if TRIAL and len(TRIAL) > 4 else 0.6 - TRIAL_TOP
 TRIAL_N25, TRIAL_P25 = (0.9285235117199617, -0.37127360286348143), (-0.6866853389699643, 18.361781511028245)  # lobe wall plane (CAD)
 SY = 503.0
 HP = 0.030
@@ -81,7 +83,7 @@ def spot_masks(X_part: np.ndarray) -> dict[str, np.ndarray]:
         dc = np.hypot(x - cx, y - cy)
         extra["corner1_new"] = (np.abs(dc - rr) < 0.3) & (z > -0.62) & (z < TRIAL_TOP + 0.02) & (x > -1.5) & (x < 4.0) & (y > 11.0) & (y < 18.0)
         s25 = TRIAL_N25[0] * (x - TRIAL_P25[0]) + TRIAL_N25[1] * (y - TRIAL_P25[1])
-        extra["floor_lobe_R02"] = (s25 > -0.05) & (s25 < 0.6) & (z > TRIAL_TOP - 0.05) & (z < 0.65) & (y > 12.5) & (y < 17.8)
+        extra["floor_lobe_R02"] = (s25 > -0.05) & (s25 < 0.6) & (z > TRIAL_TOP - 0.05) & (z < TRIAL_TOP + TRIAL_RF + 0.05) & (y > 12.5) & (y < 17.8)
     return extra | {
         "h1_root_R05": (d_h1 > 7.95) & (d_h1 < 8.56) & (z > -0.56) & (z < 0.02),
         "hub_step_R05": (d_ax > 10.95) & (d_ax < 11.56) & (z > -0.56) & (z < 0.02),
@@ -159,7 +161,7 @@ def _trial_tubes(xp: str, yp: str, slope: float) -> list[str]:
           f"+{_sector(xp, yp, -1.5, 4.0, 11.0, 18.0)})")
     n, p = TRIAL_N25, TRIAL_P25
     s25 = f"({n[0]:.8f}*({xp}-({p[0]:.6f}))+({n[1]:.8f})*({yp}-({p[1]:.6f})))"
-    d2 = f"Sqrt(({s25}-{0.6 - TRIAL_TOP:g})^2+(z-({Z_B0 + 0.6:.6f}))^2+{_sector(xp, yp, -3.2, -0.6, 12.5, 17.8)})"
+    d2 = f"Sqrt(({s25}-{TRIAL_RF:g})^2+(z-({Z_B0 + TRIAL_TOP + TRIAL_RF:.6f}))^2+{_sector(xp, yp, -3.2, -0.6, 12.5, 17.8)})"
     return [f"{2 * HP:.4f}+{slope:.3f}*Max(0,{d}-{R_BALL:.4f})" for d in (d1, d2)]
 
 
