@@ -205,7 +205,9 @@ CAD's Load pose and still have to be brought into the cam frame. Next steps belo
 
 ## Tests
 - `tests/test_line_endings.py tests/test_fe_trig.py`: 11 passed (after item 5).
-- Further runs: see the result block.
+- `tests/test_line_endings.py tests/test_fe_trig.py tests/test_fe_live.py`: 18 passed (15:57 under the merge load, after all changes).
+- Not run: `px2_twin/web/3d/test_string_wrap.py` (browser; carries the new item 0 check), `test_twin_api.py`, `test_twin1b.py`.
+- `tools/twin_motion_check.py --cock` on p2_sized: before / after above (`audit_out/twin_motion/p2_sized_{before,after}.json`).
 
 ## Next steps
 1. Gabriel's answer to the item 3 card.
