@@ -1,0 +1,108 @@
+{
+ "b E35 EA222.5": {
+  "E_shot_J": 15.15447915912181,
+  "partition": {
+   "dry": {
+    "bolt_J": 0.0,
+    "nock_string_KE_J": 2.835,
+    "bow_KE_J": 9.8971,
+    "bow_PE_above_brace_J": -0.1047,
+    "string_stretch_J": 1.7407,
+    "damping_and_limb_loss_J": 0.5106,
+    "rail_friction_free_J": 0.0,
+    "recontact_loss_J": 0.0,
+    "released_at_release_J": 0.2755,
+    "KE_bolt_J": 0.0
+   },
+   "154gr": {
+    "bolt_J": 12.0302,
+    "nock_string_KE_J": 0.4858,
+    "bow_KE_J": 0.2523,
+    "bow_PE_above_brace_J": -0.1078,
+    "string_stretch_J": 2.0871,
+    "damping_and_limb_loss_J": 0.1314,
+    "rail_friction_free_J": 0.0,
+    "recontact_loss_J": 0.0,
+    "released_at_release_J": 0.2755,
+    "KE_bolt_J": 12.0299
+   },
+   "250gr": {
+    "bolt_J": 13.392,
+    "nock_string_KE_J": 0.3332,
+    "bow_KE_J": 0.0227,
+    "bow_PE_above_brace_J": -0.096,
+    "string_stretch_J": 1.1572,
+    "damping_and_limb_loss_J": 0.0699,
+    "rail_friction_free_J": 0.0,
+    "recontact_loss_J": 0.0,
+    "released_at_release_J": 0.2755,
+    "KE_bolt_J": 13.3916
+   },
+   "400gr": {
+    "bolt_J": 14.1931,
+    "nock_string_KE_J": 0.2207,
+    "bow_KE_J": 0.0007,
+    "bow_PE_above_brace_J": -0.0707,
+    "string_stretch_J": 0.4834,
+    "damping_and_limb_loss_J": 0.0518,
+    "rail_friction_free_J": 0.0,
+    "recontact_loss_J": 0.0,
+    "released_at_release_J": 0.2755,
+    "KE_bolt_J": 14.1924
+   }
+  }
+ },
+ "C E40 EA222.5": {
+  "E_shot_J": 17.694539328569334,
+  "partition": {
+   "dry": {
+    "bolt_J": 0.0,
+    "nock_string_KE_J": 3.0281,
+    "bow_KE_J": 11.9262,
+    "bow_PE_above_brace_J": -0.109,
+    "string_stretch_J": 1.8548,
+    "damping_and_limb_loss_J": 0.5855,
+    "rail_friction_free_J": 0.0,
+    "recontact_loss_J": 0.0,
+    "released_at_release_J": 0.4091,
+    "KE_bolt_J": 0.0
+   },
+   "154gr": {
+    "bolt_J": 13.4135,
+    "nock_string_KE_J": 0.5434,
+    "bow_KE_J": 0.4812,
+    "bow_PE_above_brace_J": -0.1121,
+    "string_stretch_J": 2.7748,
+    "damping_and_limb_loss_J": 0.1847,
+    "rail_friction_free_J": 0.0,
+    "recontact_loss_J": 0.0,
+    "released_at_release_J": 0.4091,
+    "KE_bolt_J": 13.4133
+   },
+   "250gr": {
+    "bolt_J": 15.1889,
+    "nock_string_KE_J": 0.379,
+    "bow_KE_J": 0.0607,
+    "bow_PE_above_brace_J": -0.1077,
+    "string_stretch_J": 1.678,
+    "damping_and_limb_loss_J": 0.0865,
+    "rail_friction_free_J": 0.0,
+    "recontact_loss_J": 0.0,
+    "released_at_release_J": 0.4091,
+    "KE_bolt_J": 15.1886
+   },
+   "400gr": {
+    "bolt_J": 16.3372,
+    "nock_string_KE_J": 0.2548,
+    "bow_KE_J": 0.0009,
+    "bow_PE_above_brace_J": -0.0857,
+    "string_stretch_J": 0.736,
+    "damping_and_limb_loss_J": 0.0422,
+    "rail_friction_free_J": 0.0,
+    "recontact_loss_J": 0.0,
+    "released_at_release_J": 0.4091,
+    "KE_bolt_J": 16.3365
+   }
+  }
+ }
+}
