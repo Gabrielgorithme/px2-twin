@@ -126,5 +126,40 @@ def apply() -> None:
         print("wrote", p, len(rep), "entries replaced", flush=True)
 
 
+def record_riser() -> None:
+    """FE-RISER's results.json holds every retainer solve its test checks (equilibrium, convergence, mirrors): add the
+    five 12-12 solves as their own cases (state 'latched_E40_1212', so they pair with each other in the mirror check
+    and the 12-05 cases stay as history)."""
+    from tools import fe
+    from docs.fe.fe1212.run_fe1212 import RET_PARTS, ret_case_1212
+    from docs.fe.riser.loads import load_cases
+    from docs.fe.riser.run_fe_riser import RIGHT_OF
+    p = REPO / "docs" / "fe" / "riser" / "results.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    lc = load_cases()["latched_E40"]
+    res = json.loads(RES.read_text(encoding="utf-8"))["solves"]
+    for part in RET_PARTS:
+        c = ret_case_1212(part, lc)
+        r = fe.load(res[c["name"]]["fe_key"])
+        ra = r.get("reaction_audit") or {}
+        up = r.get("unmasked_peak") or {}
+        rec = dict(part=part, state="latched_E40_1212", fe_key=r["key"], load=lc, cushion=None, peak_vm=r["peak_vm"],
+                   peak_at=r["peak_at"], u=r["u"], converged=r["converged"], change_pct=r.get("change_pct"),
+                   eq_err_pct=ra.get("equilibrium_error_pct"), eq_ok=ra.get("equilibrium_ok"),
+                   unmasked=dict(vm=up.get("vm"), at=up.get("at")), reaction_audit=ra, warnings=r.get("warnings") or [],
+                   geometry="12-12 STEP (docs/fe/inputs/fe1212), R300 crown; crown load over the contact band s 20.2..24.5 "
+                            "(FE-1212, docs/fe/fe1212/run_fe1212.py)", where=r["where"], allowable_MPa=r["allowable"])
+        if part in RIGHT_OF:
+            rec = dict(rec, mirror_of=RIGHT_OF[part])
+        d["cases"][c["name"]] = rec
+    p.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print("recorded", len(RET_PARTS), "retainer cases in", p, flush=True)
+
+
 if __name__ == "__main__":
-    apply() if "--apply" in sys.argv else dry_run()
+    if "--record-riser" in sys.argv:
+        record_riser()
+    elif "--apply" in sys.argv:
+        apply()
+    else:
+        dry_run()
