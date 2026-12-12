@@ -268,8 +268,12 @@ Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader
     unchanged). Drawn peaks equal the tables (root 0.687981 / −0.842679 %, tip 0.125255 / −0.176728 % at full;
     0.159095 / −0.196878 and 0.027759 / −0.040331 % at sample 216). Mesh lines 15,548 segments per limb; mesh off
     hides them. Re-pose 16.3 ms. Frame time (one run): FE on 2905 → 2932 ms with the patches, mesh on 4111 → 4075 ms.
+  - `test_fe_tex.py -k browser` on the same code: **passed** (10 min 35 s): `dmesh.sample_ratio_ok` 773.7 / 689.1 ms
+    = **1.123** (limit 1.15, unchanged), programs 4 / 4, false flags the five expected names as before.
   - Non-browser: `tests/test_line_endings.py tests/test_fe_limb.py px2_twin/web/3d/test_limb_root_twin.py -k "not
-    browser"` 21 passed.
+    browser"` 21 passed; `tests/test_line_endings.py tests/test_twin_ui.py px2_twin/web/3d/test_view_mesh.py -k "not
+    browser"` 13 passed. `test_fe_tex.py`'s non-browser `test_export_all_idempotent_and_never_solves` not re-run (see
+    continuation 1: 15 min on the loaded PC, touches nothing of this task).
 
 ## Reproduce
 ```
