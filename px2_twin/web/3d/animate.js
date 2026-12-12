@@ -725,10 +725,12 @@ export class Animator {
         w.d = tb.diameter;
       }
       const g = w.mesh.geometry;
-      tubePositions(pts, tb.diameter / 2, this.tubeRadial, tubeArray(g));
-      g.attributes.position.needsUpdate = true;
-      g.computeVertexNormals();
-      g.computeBoundingSphere();
+      if (!this.cordLook?.[tb.role]) { // TWIN-STRINGS: with the cord look, dressCords writes the rings (one write a frame)
+        tubePositions(pts, tb.diameter / 2, this.tubeRadial, tubeArray(g));
+        g.attributes.position.needsUpdate = true;
+        g.computeVertexNormals();
+        g.computeBoundingSphere();
+      }
       w.mesh.material = tb.mesh.material; // same look and basis as the string it belongs to
       w.mesh.visible = true;
       w.points = pts;
@@ -748,10 +750,12 @@ export class Animator {
         e.d = e.tb.diameter;
       }
       const g = e.mesh.geometry;
-      tubePositions(pts, e.tb.diameter / 2, this.tubeRadial, tubeArray(g));
-      g.attributes.position.needsUpdate = true;
-      g.computeVertexNormals();
-      g.computeBoundingSphere();
+      if (!this.cordLook?.[e.tb.role]) {
+        tubePositions(pts, e.tb.diameter / 2, this.tubeRadial, tubeArray(g));
+        g.attributes.position.needsUpdate = true;
+        g.computeVertexNormals();
+        g.computeBoundingSphere();
+      }
       e.mesh.material = e.tb.mesh.material;
       e.mesh.visible = true;
       e.points = pts;
@@ -1190,10 +1194,12 @@ export class Animator {
       tb.n = n;
     }
     const g = tb.mesh.geometry;
-    tubePositions(pts, tb.diameter / 2, this.tubeRadial, tubeArray(g));
-    g.attributes.position.needsUpdate = true;
-    g.computeVertexNormals();
-    g.computeBoundingSphere();
+    if (!this.cordLook?.[tb.role]) { // TWIN-STRINGS: dressCords writes the rings after the wraps (one write a frame)
+      tubePositions(pts, tb.diameter / 2, this.tubeRadial, tubeArray(g));
+      g.attributes.position.needsUpdate = true;
+      g.computeVertexNormals();
+      g.computeBoundingSphere();
+    }
     const sim = isSim(tb.basis);
     tb.mesh.material = this.tubeMaterial(sim, tb.role);
     tb.mesh.visible = true;
@@ -1243,12 +1249,17 @@ export class Animator {
 
   writeCord(o, pts, u, run) {
     const g = o.mesh.geometry;
-    if (!g.attributes.position || g.attributes.position.count !== pts.length * this.tubeRadial) return;
+    let g2 = g;
+    if (!g.attributes.position || g.attributes.position.count !== pts.length * this.tubeRadial) {
+      g.dispose();
+      g2 = o.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
+      o.n = pts.length;
+    }
     const r = u.map((x) => cordZone(run, x).d / 2);
-    tubePositions(pts, r, this.tubeRadial, tubeArray(g), u);
-    g.attributes.position.needsUpdate = true;
-    g.computeVertexNormals();
-    g.computeBoundingSphere();
+    tubePositions(pts, r, this.tubeRadial, tubeArray(g2), u);
+    g2.attributes.position.needsUpdate = true;
+    g2.computeVertexNormals();
+    g2.computeBoundingSphere();
     o.cordU = u;
     o.cordR = r;
   }
