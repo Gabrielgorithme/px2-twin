@@ -153,8 +153,17 @@ def cut_loads(ys, ids_col, M, Fs, Fn, b=B_EFF):
 
 
 def run_deck(inp: Path):
+    """Solve one deck. LIMB-CROWN2 (12-12, coordinator): on Winder through tools/fe's queue (one job at a time), local
+    only if Winder fails (the shared PC saturates and hit the 1800 s local timeout). Same deck, same method."""
+    import os
     from tools.fe import ccx
     from tools.fe.case import settings
+    if os.environ.get("PX2_ROOT2D_LOCAL") != "1":
+        try:
+            ccx.run_ccx(inp, where="winder", timeout_s=5400.0)
+            return "CCX_DONE 0 winder"
+        except Exception as e:  # noqa: BLE001
+            print(f"winder failed for {inp.name} ({str(e)[:160]}); solving locally", flush=True)
     s = settings()
     out = ccx._run_local(s["ccx_local"], inp.parent, inp.stem, 2, 1800.0)
     log = (inp.parent / f"{inp.stem}.log").read_text(errors="replace") if (inp.parent / f"{inp.stem}.log").exists() else ""
@@ -162,6 +171,16 @@ def run_deck(inp: Path):
         bad = next((ln for ln in log.splitlines() if "*ERROR" in ln), out)
         raise RuntimeError(f"ccx failed for {inp.name}: {bad}")
     return out
+
+
+def solve_finished(inp: Path) -> bool:
+    """A cached .frd counts only if CalculiX finished it (a stopped local solve leaves a part-written .frd)."""
+    frd, log = inp.with_suffix(".frd"), inp.with_suffix(".log")
+    if not frd.exists():
+        return False
+    if log.exists():
+        return "Total CalculiX Time" in log.read_text(errors="replace")[-4000:]
+    return True  # older Winder results: no local .log, the .frd came back only from a finished solve
 
 
 def strain_x(S, m, E1):
@@ -338,7 +357,7 @@ def post_root(c):
     from tools.fe.ccx import read_frd
     inp, d, L = c["inp"], c["deck"], c["L"]
     frd = inp.with_suffix(".frd")
-    if not frd.exists():
+    if not solve_finished(inp):
         run_deck(inp)
     r = read_frd(frd, len(d.nodes))
     X = np.array(d.nodes)

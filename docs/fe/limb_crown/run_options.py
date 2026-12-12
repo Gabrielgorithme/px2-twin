@@ -28,6 +28,8 @@ BATCHES = {
     "crown2w": [dict(state="full", geo=g) for g in ("f_R450", "f_R300")],
     "crown2w_more": [dict(state="full", geo=g) for g in ("w_R450", "f_R600")]
     + [dict(state="rear_stop", geo=g) for g in ("c_R300", "c_R350")],
+    # session 2 (Winder): the decisive full-draw cases first
+    "crown2s2": [dict(state="full", geo=g) for g in ("f_R450", "f_R300", "c_R300", "c_R350")],
     "collect": [],  # filled in main: every case of every batch, re-read from the cached solves (no new solve)
     "round2": [dict(state=s, geo=g) for g in ("b2_R150", "b2_R160") for s in ("full", "rear_stop")],
 }
