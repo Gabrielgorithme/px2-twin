@@ -2424,7 +2424,8 @@
    "needs_sw": false,
    "deps": [
     "LIMB-ROOT",
-    "TWIN-GAB4"
+    "TWIN-GAB4",
+    "PERF-FE3"
    ],
    "tests": "tests/test_line_endings.py tests/test_fe_limb.py tests/test_twin_ui.py px2_twin/web/3d/test_view_mesh.py px2_twin/web/3d/test_fe_tex.py",
    "title": "Twin: LIMB-ROOT's solved root and tip replace the magenta mask on the limbs; limbs in the mesh view",
@@ -2555,8 +2556,7 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "TWIN-DRYFIRE",
-    "LIMB-ROOT-TWIN"
+    "TWIN-DRYFIRE"
    ],
    "tests": "tests/test_line_endings.py tests/test_fe_trig.py",
    "title": "Twin follow-ups: FIRST Gabriel 12-11 bug, cable at the knob drawn in the wrong place (display and sim if needed), and the lever not tucking fully and the sliders off the rear grooves (TWIN-COCK regression on p2_sized), and the main string not wrapping the cam to its attach point; then from TWIN-GAB4's audit: sear/trigger/block load at latch samples 127-129, cheaper /api/fe_fields/scale, cable post re-read from CAD (11 mm off, deltas reported), string end eyes round the cam posts; release block allowable 503 (Gabriel 12-11 authorised test_fe_trig edit)",
@@ -2594,6 +2594,20 @@
    "acceptance": [
     "test_twin11.py green on the branch, cause named (commit and line) and fixed in code/data; no test edited.",
     "docs/handoffs/FIX-TWIN11.md with plain verdict first and ## Decisions."
+   ]
+  },
+  {
+   "id": "PERF-FE3",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py",
+   "title": "FE stress view headroom (coordinator 12-12, LIMB-ROOT-TWIN card option d): cut the FE-on frame cost so the 1.15 gate reads <= 1.08 median on main and <= 1.10 with LIMB-ROOT-TWIN's patches; no budget or check changed, no visual change",
+   "spec": "run2/specs/PERF-FE3.md; branch run2/LIMB-ROOT-TWIN docs/handoffs/LIMB-ROOT-TWIN.md; run2/DESIGN_LOCK.md section 1",
+   "acceptance": [
+    "Gate dmesh.sample_ratio_ok medians <= 1.08 on main and <= 1.10 with LIMB-ROOT-TWIN's patches (>= 5 runs each, spreads and load stated); what the view shows unchanged by numbers.",
+    "test_fe_tex, test_perf and changed-code view tests pass; no budget, threshold, gate or test changed; docs/handoffs/PERF-FE3.md with plain verdict first and ## Decisions."
    ]
   },
   {

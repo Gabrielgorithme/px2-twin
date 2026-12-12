@@ -234,14 +234,21 @@ export class ShotMode {
       fm.name = "bolt_fletch";
       parts.push(fm);
     }
+    // FIX-TWIN11: the group carries the payload's bolt pose (the string centre, as the shot and smooth self-tests read
+    // it); BOLT-NOCK's display offset (display_pose) is the inner group's matrix, so the meshes are drawn where 6ce335e9
+    // drew them while the group stays on the payload pose (the cycle contract, BOLT-NOCK D3)
+    const drawn = new THREE.Group();
+    drawn.name = "bolt_drawn";
+    drawn.matrixAutoUpdate = false;
     for (const m of parts) {
       m.userData.bolt = true;
-      g.add(m);
+      drawn.add(m);
     }
+    g.add(drawn);
     g.matrixAutoUpdate = false;
     g.visible = false;
     this.scene.add(g);
-    this.bolt = { group: g, design: d };
+    this.bolt = { group: g, drawn, design: d };
   }
 
   // Place the bolt at the sample's pose (drawing: blended between two samples of one segment).
@@ -264,18 +271,22 @@ export class ShotMode {
       const pb = P[bl.b.idx].poses?.bolt;
       if (pa && pb) o = [0, 1, 2].map((k) => pa.origin_B[k] + (pb.origin_B[k] - pa.origin_B[k]) * bl.t);
     }
-    const m = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...pose.axis_B).normalize(), THREE.MathUtils.degToRad(pose.angle_deg));
+    const rot = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...pose.axis_B).normalize(), THREE.MathUtils.degToRad(pose.angle_deg));
+    const m = rot.clone().setPosition(o[0], o[1], o[2]); // the payload's bolt pose (group)
     // BOLT-NOCK: the payload's bolt origin is the string centre; the drawn bolt's origin is the tang's rear face on the
     // axis, STRING_R ahead, on the CAD rest line (BOLT-G floor + r + 0.053), pitched with it (bolt sim display_pose)
     const dp = this.info.bolt?.display_pose;
+    const local = new THREE.Matrix4(); // identity: no display pose, drawn at the payload pose
     if (dp) {
       const xr = o[0] + dp.rear_face_dx_mm;
-      o = [xr, o[1], dp.axis_z0_mm + dp.axis_slope * xr];
-      m.multiply(new THREE.Matrix4().makeRotationY(-THREE.MathUtils.degToRad(dp.pitch_deg))); // nose up
+      const w = rot.clone().multiply(new THREE.Matrix4().makeRotationY(-THREE.MathUtils.degToRad(dp.pitch_deg))); // nose up
+      w.setPosition(xr, o[1], dp.axis_z0_mm + dp.axis_slope * xr); // the drawn pose in the scene, as 6ce335e9
+      local.copy(m).invert().multiply(w); // FIX-TWIN11: group (payload pose) x local = drawn pose
     }
-    m.setPosition(o[0], o[1], o[2]);
     this.bolt.group.matrix.copy(m);
+    this.bolt.drawn.matrix.copy(local);
     this.bolt.group.matrixWorldNeedsUpdate = true;
+    this.bolt.drawn.matrixWorldNeedsUpdate = true;
   }
 
   // ---------------------------------------------------------------- UI
