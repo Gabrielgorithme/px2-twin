@@ -182,8 +182,8 @@ export const feClosedInfo = (geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) => {
   const eps = size * crackTol; let cracks = 0, open = 0;
   const sub = (A, B) => [A[0] - B[0], A[1] - B[1], A[2] - B[2]], dot = (A, B) => A[0] * B[0] + A[1] * B[1] + A[2] * B[2];
   for (const [u, w] of loose) {
-    const A = P[u], D = sub(P[w], A), L2 = dot(D, D), L = Math.sqrt(L2), iv = [];
-    const onLine = (X) => { const r = sub(X, A), t = dot(r, D) / L2, e = sub(r, D.map((d) => d * t)); return Math.sqrt(dot(e, e)) <= eps ? t : null; };
+    const A = P[u], D = sub(P[w], A), L2 = dot(D, D), L = Math.hypot(D[0], D[1], D[2]), iv = [];
+    const onLine = (X) => { const r = sub(X, A), t = dot(r, D) / L2, e = sub(r, D.map((d) => d * t)); return dot(e, e) <= eps * eps ? t : null; };
     for (const [u2, w2] of loose) {
       if (u2 === u && w2 === w) continue;
       const t0 = onLine(P[u2]), t1 = onLine(P[w2]);

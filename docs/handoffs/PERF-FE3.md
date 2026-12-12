@@ -1,15 +1,70 @@
-# PERF-FE3: FE stress view headroom (sessions 1–2: needs Gabriel's call)
+# PERF-FE3: FE stress view headroom (session 3: culling shipped under Gabriel's guard; LIMB-ROOT-TWIN runs left)
 
-**Verdict: not done, and it cannot be done without a small change to the picture. Gabriel's call.** Almost all of
-the FE-on extra cost behind the 1.15 gate `dmesh.sample_ratio_ok` is the extra triangles of the three FE display
-meshes (the fine meshes that show the stress on the two slider mid plates and the nut). Every lever that leaves the
-picture pixel-identical moves the step by less than the noise. The one lever that clears the target is skipping the
-hidden back faces of the display meshes (or of all FE parts), and that changes a thin rim of pixels at those parts'
-edges. DESIGN_LOCK §1 says speed work must leave the picture unchanged, so this goes to Gabriel. No view code is
-changed on this branch (the session-2 draw-order trial was reverted: no gain). No budget, threshold, gate, check or
-test was touched. The ≥ 5 + 5 acceptance runs were not made: no lossless candidate was worth them.
+**Verdict: on main the gate now has headroom; the runs with LIMB-ROOT-TWIN's patches are not done yet.** Gabriel picked
+back-face culling (option b) with a guard. The FE-coloured parts now skip their hidden back faces. That is 43 of the 44
+parts, every one whose mesh is closed. `LeftCam#1` has a real slit, up to about 0.19 mm wide, so it stays double-sided.
+The first full self-check on main passed with `dmesh.sample_step_ratio` **0.956** (FE off 699.8 ms, FE on 668.8 ms per
+step; limit 1.15, target ≤ 1.08). The other main runs and the ≥ 5 runs with LIMB-ROOT-TWIN are listed under
+"Gate runs" and "Next steps" below. No budget, threshold, gate, check or test was changed. Culling switches off with one
+constant: `FE_CULL_BACK` in `px2_twin/web/3d/fe_stress.js`.
 
-## Session 2 findings (simulated: SwiftShader software WebGL on the MSI; CPU at 100 % from other agents, load not isolated)
+## What changed (session 3)
+- `fe_stress.js`: `FE_CULL_BACK = true` and `FE_CULL_KEEP` (an empty deny-list), plus `feClosedInfo` / `feClosed`
+  (cached per geometry). A part is culled when its drawn geometry is closed, as defined in Decision 7. Every FE material
+  stays `DoubleSide`, so the shader programs are the same ones as before (three.js puts `side` in the program key). A
+  culled part's material switches to `FrontSide` only around its own draw call (`onBeforeRender` →
+  `object.onAfterRender`), and only once its program exists. three.js reads `side` for the cull state after it has
+  picked the program. A front face shades the same in the DOUBLE_SIDED program (face direction +1).
+- `checks/fe_step_probe/guard.js` + `guard_report.py`: the guard probe. `closure_tol.js`: closure at looser
+  tolerances. Crops are in `docs/twin/PERF-FE3/`.
+
+## Guard (Gabriel 12-12), numbers (simulated: SwiftShader, MSI, other agents running)
+**(1) Closure of the 44 FE meshes as drawn** (the three display meshes on their lite level). Vertices are merged at
+1e-6 of each part's size:
+- 41 meshes: every edge is shared by exactly two triangles walking it in opposite directions, and the enclosed volume
+  is positive (outward winding). None is mirrored. Vertex normals point inward on 0 triangles, except
+  `MirrorLeftCam#1`, which has 1. Normals only affect lighting; culling uses winding.
+- `MirrorLeftCam#1`: 325 unmatched edges, all of them zero-width T-junction cracks. Each lies along unmatched edges
+  walked the other way, within 1e-4 of the part's size. Longest 0.057 mm. The mesh is closed.
+- `Sear#1`: 132 edges carry 4 triangles (lumps touching along an edge), and the 24 duplicate triangles are balanced in
+  direction. The mesh is closed.
+- `LeftCam#1`: 34 unmatched edges. 4 are cracks, and 30 stay open until the collinearity tolerance reaches 3e-3 of
+  62.45 mm. That is a real slit of about 0.06–0.19 mm (longest open edge 1.01 mm, 16.9 mm in all). **Stays
+  double-sided.** The cause is not flipped winding, so the display data was not changed.
+- **No part has flipped winding.** No display data was changed.
+
+**(2) Pixels**, culled vs all double-sided. 800 × 500 px, 2 looks × samples 0 / 40 / 100 × 3 camera azimuths (0, 120 and
+240° about the FE parts' centre), 18 views × 400 000 px. A changed pixel counts as "rim" when its 3 × 3 neighbourhood,
+in an ID render of the FE parts, holds another part, an antialiased pixel, or a depth jump larger than 4 pixel
+footprints (non-antialiased depth pass):
+- changed: **18 383 px in all (0.26 % of the 7.2 M px examined)**, max channel difference 108 / 255. Rim: 18 261.
+  Not classed as rim: **122 (0.7 % of the changes)**, max 32 there.
+- The 122 are short runs of 1–3 px along part edges, where the step in depth is smaller than the 4-footprint threshold
+  (for example `PlateArm_ M#1` at x 457–482 px, `PlateMidarmV2_M#1` x 492 px y 237–239 px, `LimbClamp#1`,
+  `TopCylLimbRetainer#3`). None sits on a face away from an edge.
+- Why no hole or inside can show: for a closed, outward-wound mesh, the first surface a ray from the camera meets is a
+  front face. A back face can only reach a pixel through the antialiasing samples at a contour edge, where front faces
+  turn into back faces. That includes the part's contours over itself, and the 122 are such contours. Hence the
+  closure test is the gate for culling, and the pixel scan is the cross-check.
+- Per part (px summed over the 18 views, max channel diff), largest first, from the session-3 guard run:
+  `MirrorSliderBody_OutPlateV2#1` ~3 000 / 65, the four `25mm Limb` ~1 200–1 950 / 78–109, `RearLimbHolder#1/#2`
+  ~1 550 / 62–82, `RiserRight#1` ~1 580 / 71, the mid plates ~1 500 / 76–79, … `NutV2#1` 46 / 52,
+  `TriggerReleaseBlock#1` 42 / 35. The full table is printed by
+  `python px2_twin/web/3d/checks/fe_step_probe/guard_report.py <guard log> <out dir>`. A boundary pixel is counted for
+  each part next to it.
+- Crops (32 × 32 px, shown ×4: before | after | diff ×4): `docs/twin/PERF-FE3/crop1..5_*.png`. Four of them are at the
+  same spot (x 317, y 172 px, az 240°) in both looks and at several samples. The fifth is at x 471, y 99 px. Each diff
+  is a scatter of single pixels along vertical part edges.
+
+## Gate runs (test_fe_tex -k browser, the real 8c gate; simulated: SwiftShader on the MSI, CPU 70–100 % from 3 other agents and their servers)
+| tree | run | result | off / on ms per step | ratio |
+|---|---|---|---|---|
+| main + PERF-FE3 | 1 | passed | 699.8 / 668.8 | **0.956** |
+| main + PERF-FE3 (side-switch version, first try, superseded) | – | failed `programs_ok` | – | 0.976 |
+GATE_ROWS
+Before (session 1, same gate, no cull): 1.105–1.153 over seven LIMB-ROOT-TWIN runs, 1.088 / 1.123 from the probe on main.
+
+## Session 2 findings (kept for the record) (simulated: SwiftShader software WebGL on the MSI; CPU at 100 % from other agents, load not isolated)
 All with `px2_twin/web/3d/checks/fe_step_probe/probe.py` (gate state: `fe_mesh` held off, auto detail, sample 40 for
 the single-render splits). Medians of 11 renders per value; run-to-run noise about ±20 ms.
 
@@ -124,24 +179,26 @@ nor the 44 distinct materials stands out above the noise.
 5. **Draw-order patch reverted.** It showed no gain (finding 3) and moved a few tie pixels; code that does nothing
    would disturb what is done for no benefit.
 
-## Next steps
-Waiting on Gabriel's card (result block). If he picks culling:
-- In `px2_twin/web/3d/fe_stress.js`, FE material creation (`side: THREE.DoubleSide`): `THREE.FrontSide` for the
-  `flat` (display-mesh) materials only, or for all FE materials (his option). On `run2/LIMB-ROOT-TWIN` the creation is
-  in `_newMat`; keep its limb overlay material (polygon offset) as measured before changing it.
-- Then 5 × `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -s` with the venv interpreter on this branch
-  (≤ 1.08, read `dmesh.sample_step_ratio`) and 5 × in the scratch worktree `C:/PX2work/wt2/scr_perffe3_lrt`
-  (detached: `run2/LIMB-ROOT-TWIN` + main merged + the session-1 commit; re-apply the side change there; ≤ 1.10).
-  Then `test_perf.py` and `tests/test_line_endings.py`.
-- Server: `python -m uvicorn px2_twin.api.server:app --host 127.0.0.1 --port 18733` from the worktree root, started
-  with a background timeout of 1 h or more (the 10-min default killed it once and made probe pages fail). Probe:
-  `EXP=px2_twin/web/3d/checks/fe_step_probe/cull_sides.js python -u px2_twin/web/3d/checks/fe_step_probe/probe.py . http://127.0.0.1:18733 1`
-  (~3 min); `PRE=<file.js>` injects code before the gate-state probe.
-If Gabriel or the coordinator prefers a gate change instead, the numbers above are the basis.
+6. **Session 3: cull every closed FE part (43 of 44) and keep LeftCam#1 double-sided** (Gabriel's guard). The
+   alternatives were the three display meshes only (smaller gain, and LIMB-ROOT-TWIN's margin was the reason for the
+   task), or welding LeftCam's slit in the display data. The weld is a geometry change Gabriel did not authorise: he
+   allowed fixing flipped winding only, and there is none.
+7. **"Closed" means balanced directed edges, zero-width T-junction cracks allowed, positive volume.** The alternative
+   was strict two-triangles-per-edge. Under it, MirrorLeftCam's 325 hairline T-junctions and Sear's 4-way edges would
+   count as open, although neither leaves a gap anything could be seen through. The rule culling needs is "the mesh
+   bounds a solid with outward winding", and balanced edges plus covered cracks are exactly that. A real slit
+   (LeftCam) still fails.
+8. **Cull via a per-draw side switch on DoubleSide materials, not `side: FrontSide`.** The first version used FrontSide
+   materials. It cleared the gate (0.976) but failed the self-check's `programs_ok` and `moving.programs_ok`, because
+   LeftCam's double-sided program sat beside the front-sided ones (side is part of three.js's program key). Changing the
+   check is forbidden. The switch keeps exactly the old programs and shading. It relies on two facts about the vendored
+   three.js: `side` is not in its needs-program-change test, and the cull state is set after the program is picked.
+   Both were read in `vendor/three/three.module.min.js`. A three.js upgrade must re-check them (guard.js's `progs` and
+   `sidesAfter` columns do).
+9. **The pixel guard uses a depth-jump rim test and reports what it cannot class, rather than dropping parts over it.**
+   The 1-px ID test alone called 791 px "interior". They were the parts' contours over themselves, where the same ID
+   sits on both sides of the edge. The depth test brings that to 122, all on edges. The closure argument above is the
+   proof. Dropping the parts with those pixels (risers, plates, clamps) would put back mixed programs and most of the
+   cost for no visible gain.
 
-## Tests (session 2)
-`python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py -k "not browser"`:
-24 passed, 1 failed. The failure is `test_perf.py::test_perf_harness_desktop_and_phone`:
-`desktop fe_stress: compile_shader_after_warmup=0.067 > 0`. This branch changes no view code (`git diff main..HEAD`
-touches only `checks/fe_step_probe/` and this file), so the failure belongs to main, run with the CPU at 100 %. It was
-not investigated (out of scope). The `-k browser` self-checks were not run: no view code changed.
+NEXT_STEPS
