@@ -14,6 +14,7 @@ same balls at h 0.03 (tools/fe's own rule: R = 6 h_peak, 2 h_peak then h_peak), 
 moved more than R/2. Each spot is then checked by tools/fe check_convergence (refinement verified, 5 % rule).
 
   python docs/fe/fe1212/run_cam1212.py [E35|E40|both]
+  skin fixes: PX2_CAM_VARIANT=open PX2_CAM_OUT=cam1212_open.json python docs/fe/fe1212/run_cam1212.py E35 (and =web)
   new STEP: PX2_CAM_STEP=docs/fe/inputs/<new>.step PX2_CAM_OUT=cam1212_<tag>.json python docs/fe/fe1212/run_cam1212.py E35
 """
 
@@ -42,6 +43,9 @@ OUT = Path(__file__).resolve().parent / (os.environ.get("PX2_CAM_OUT") or "cam12
 GEOM = "docs.fe.fe1212.cam1212_geom:build_leftcam1212_B"
 # another LeftCam STEP (same part frame): PX2_CAM_STEP=docs/fe/inputs/<new>.step; it enters the case, so the cache key
 CAM_STEP = os.environ.get("PX2_CAM_STEP") or None
+# FE-only skin fixes on the b STEP (coordinator 17:08): PX2_CAM_VARIANT=open | web (cam1212_skin_geom.py)
+CAM_VARIANT = os.environ.get("PX2_CAM_VARIANT") or None
+R22_C1, R22_C2 = (-0.361, 13.251), (7.960, -10.530)  # Fillet10's two vertical R2.2 corner rounds (part frame)
 SY = 503.0
 HP = 0.030
 R_BALL = 6.0 * HP
@@ -68,6 +72,9 @@ def spot_masks(X_part: np.ndarray) -> dict[str, np.ndarray]:
         "groove_lip_07": (d_ax > 9.3) & (d_ax < 10.95) & (z > -0.62) & (z < 0.12),
         # the hub wall under the step where Cut-Revolve3 extended the groove (polar 81.7..~172 deg, off the cable wrap)
         "groove_wall_ext": (d_ax > 9.4) & (d_ax < 11.05) & (z > -2.2) & (z < -0.6) & (ang > 75.0) & (ang < 172.0),
+        # the skin region / Fillet10's R2.2 corner rounds, all material within 3 mm of each corner axis (z -0.6..0.7)
+        "r22_corner1": (np.hypot(x - R22_C1[0], y - R22_C1[1]) < 3.0) & (z > -0.62) & (z < 0.72),
+        "r22_corner2": (np.hypot(x - R22_C2[0], y - R22_C2[1]) < 3.0) & (z > -0.62) & (z < 0.72),
     }
 
 
@@ -112,7 +119,12 @@ def mesh_fields(h_in: float = 0.12, slope: float = 1.30) -> list[str]:
         skin(AXLE_B, 8.0, 0.6, 0.5, 0.15, 0.06, _sector(xp, yp, 1.0, 13.0, -7.0, 9.0)),
         # the 0.7 mm lip over the cable groove (r 9.5..11, z -0.6..0.1), h 0.2 (the groove wall below grows from it)
         ring_box(AXLE_B, 9.5, 11.0, -0.6, 0.1, 0.25, _sector(xp, yp, -12.0, 3.0, -6.0, None)),
-    ]
+    ] + ([] if not (CAM_VARIANT or os.environ.get("PX2_CAM_R22")) else [
+        # h 0.12 balls r 0.8 at the two R2.2 hot spots read on b pass 2: corner 1's round at the skin top edge
+        # (-2.32, 12.24, 0.1), 791 MPa; corner 2 (5.81, -10.08, 0.1), 263 MPa on a 0.54 mm mesh
+        f"{hb:.2f}+{slope:.3f}*Max(0,Sqrt((x-({part_to_B(p)[0]:.6f}))^2+(y-({part_to_B(p)[1]:.6f}))^2"
+        f"+(z-({part_to_B(p)[2]:.6f}))^2)-0.80)" for p, hb in (([-2.32, 12.24, 0.1], 0.12), ([5.81, -10.08, 0.1], 0.08))])
+    # (corner 2 at h 0.08: at 0.12 gmsh left flat tets on the 0.006 mm window ledge at part (5.0, -9.56, 0.55))
 
 
 def peak_in_sel() -> list[dict]:
@@ -136,13 +148,17 @@ def load_case(tag: str) -> dict:
 
 
 # Gabriel's R0.2 window-corner faces next to the 0.1 mm z 0.5..0.6 band (0.07 / 0.22 mm2 faces): flat tets at default size
-SLIVER_BALLS: list[dict] = []
+SLIVER_BALLS: list[dict] = ([{"at": part_to_B([4.99, -9.56, 0.55]).tolist(), "r": 0.4, "h": 0.04}]
+                             if CAM_VARIANT == "open" else [])  # the 0.006 mm window ledge: flat tets in "open" only
 
 
 def make(name: str, lc: dict, balls: list[dict]) -> tuple[dict, np.ndarray]:
     loads, tf = cam_loads.build_loads_list(lc, mode="full_wrapped")
     p_anchor = part_to_B([H1_C_PART[0], H1_C_PART[1] - 8.15, -0.15]).tolist()
-    geometry = {"py": GEOM, "args": {"step": CAM_STEP}} if CAM_STEP else {"py": GEOM}
+    if CAM_VARIANT:
+        geometry = {"py": "docs.fe.fe1212.cam1212_skin_geom:build_leftcam1212_skinfix_B", "args": {"variant": CAM_VARIANT}}
+    else:
+        geometry = {"py": GEOM, "args": {"step": CAM_STEP}} if CAM_STEP else {"py": GEOM}
     case = dict(name=name, geometry=geometry, material="7075-T6", h=2.5, h_peak=None, curvature=0,
                 second_order_linear=1, high_order_optimize=0,
                 refine=[{"at": p_anchor, "r": 0.08, "h": 0.08}] + SLIVER_BALLS + balls, fields=mesh_fields(),
@@ -167,7 +183,7 @@ def spots(r) -> dict:
 
 def run(tag: str) -> dict:
     lc = load_case(tag)
-    base = f"fe1212_cam1212_154gr_{tag}"
+    base = f"fe1212_cam1212_154gr_{tag}" + (f"_{CAM_VARIANT}" if CAM_VARIANT else "")
     c0, tf = make(base + "_p0", lc, [])
     r0 = fe.solve(c0, where="local", timeout_s=1800)
     s0 = spots(r0)
