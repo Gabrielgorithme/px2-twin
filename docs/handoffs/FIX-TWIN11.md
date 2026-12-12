@@ -32,7 +32,10 @@ matched. On a quiet PC the other 11 tests in the file passed.
 
 ## Tests
 - `tests/test_line_endings.py px2_twin/web/3d/test_twin11.py px2_twin/web/3d/test_shot.py
-  px2_twin/web/3d/test_motion.py::test_smooth_selftest_in_headless_browser`: results in the session report.
+  px2_twin/web/3d/test_motion.py::test_smooth_selftest_in_headless_browser`: **22 passed** in 890 s after the fix
+  (warm build caches, other agents running on the PC). Before the fix, test_twin11.py was 11 passed and 1 failed.
+  test_shot.py's own browser self-test checks the same `bolt_ok`. It also passes now. It had not run to the end since
+  6ce335e9 (BOLT-NOCK's warm timeout). Both polish self-tests (follow the bolt) pass with D2.
 
 ## Decisions
 - **D1: move the display offset into a child transform instead of the bolt group's matrix.**
