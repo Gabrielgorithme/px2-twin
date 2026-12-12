@@ -4,7 +4,7 @@
 back-face culling (option b) with a guard. The FE-coloured parts now skip their hidden back faces. That is 43 of the 44
 parts, every one whose mesh is closed. `LeftCam#1` has a real slit, up to about 0.19 mm wide, so it stays double-sided.
 The first full self-check on main passed with `dmesh.sample_step_ratio` **0.956** (FE off 699.8 ms, FE on 668.8 ms per
-step; limit 1.15, target ≤ 1.08). The other main runs and the ≥ 5 runs with LIMB-ROOT-TWIN are listed under
+step; limit 1.15, target ≤ 1.08). Runs 2 and 3 passed at 0.977 and 0.955. Runs 4–5 on main and the ≥ 5 runs with LIMB-ROOT-TWIN are listed under
 "Gate runs" and "Next steps" below. No budget, threshold, gate, check or test was changed. Culling switches off with one
 constant: `FE_CULL_BACK` in `px2_twin/web/3d/fe_stress.js`.
 
@@ -62,7 +62,8 @@ footprints (non-antialiased depth pass):
 | main + PERF-FE3 | 1 | passed | 699.8 / 668.8 | **0.956** |
 | main + PERF-FE3 (side-switch version, first try, superseded) | – | failed `programs_ok` | – | 0.976 |
 | main + PERF-FE3 | 2 | passed | 701.2 / 684.9 | **0.977** |
-| main + PERF-FE3 | 3–5 | running at handover (loop `scratch/gate_loop.sh`, logs `scratch/gate_main2_<n>.log`) | – | – |
+| main + PERF-FE3 | 3 | passed | 694.6 / 663.0 | **0.955** |
+| main + PERF-FE3 | 4–5 | stopped at the end of the session's budget | – | – |
 | main + LIMB-ROOT-TWIN + PERF-FE3 | – | not run: the scratch worktree's twin cache was cold and its server did not warm `p2_sized` within the harness's 600 s, twice | – | – |
 Before (session 1, same gate, no cull): 1.105–1.153 over seven LIMB-ROOT-TWIN runs, 1.088 / 1.123 from the probe on main.
 
@@ -204,10 +205,10 @@ nor the 44 distinct materials stands out above the noise.
    cost for no visible gain.
 
 ## Next steps
-Done: the cull and its guard, committed. Main: 2 of the ≥ 5 runs (0.956, 0.977, both passed). The non-browser
+Done: the cull and its guard, committed. Main: 3 of the ≥ 5 runs (0.956, 0.977, 0.955, all passed; median 0.956, spread 0.022). The non-browser
 `test_fe_tex` tests and the line-ending tests pass.
 Left:
-1. Main: three or more further `test_fe_tex -k browser` runs on this branch (≤ 1.08, read `dmesh.sample_step_ratio`).
+1. Main: two or more further `test_fe_tex -k browser` runs on this branch (≤ 1.08, read `dmesh.sample_step_ratio`).
    Use `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -s -q`,
    or `bash scratch/gate_loop.sh <worktree> <tag> <n>` (rewrite it if `scratch/` is gone: it is a pytest loop that
    greps the ratio, one log per run).
