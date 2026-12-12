@@ -11,7 +11,7 @@ import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { LookManager, ENGINEERING, realAppearance } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
 import { EffortView, effortColour, effortBands, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio, tagText } from "./effort.js";
-import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
+import { FEStressView, NOT_CONVERGED_COLOUR, feOpaqueSort } from "./fe_stress.js";
 import { FEMeshView } from "./fe_mesh.js"; // VIEW-MESH
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH } from "./cycle.js";
@@ -125,6 +125,7 @@ try {
 renderer.setPixelRatio(Math.min(PIXEL_RATIO_CAP, window.devicePixelRatio || 1));
 setHatchPixelRatio(renderer.getPixelRatio()); // TWIN-UI4-B: the no-value hatch is ~2 css px stripes at any ratio
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setOpaqueSort(feOpaqueSort); // PERF-FE3: FE parts front to back among themselves (three's order otherwise)
 host.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();

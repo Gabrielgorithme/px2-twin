@@ -41,6 +41,7 @@ window.__res = null; window.__p = "start";
     for (const k in b) b[k] = +(b[k] / n).toFixed(3);
     brk.push(b); return arr;
   };
+  PRE_JS
   V.overlays.holdOff('fe_mesh'); window.__p = 'clickFe'; await clickFe(true); window.__p = 'fe on'; await wait(500);
   const keepW = renderer.domElement.clientWidth || 1600, keepH = renderer.domElement.clientHeight || 1000;
   const out = [];
@@ -65,7 +66,7 @@ window.__res = null; window.__p = "start";
   return out;
 })().then((r) => { window.__res = JSON.stringify(r); }, (e) => { window.__res = JSON.stringify({ err: String(e && e.stack || e) }); });
 0
-""".replace("REPS", str(reps))
+""".replace("REPS", str(reps)).replace("PRE_JS", open(os.environ["PRE"]).read() if os.environ.get("PRE") else "")
 gpu = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
 for r in range(nrun):
     hb = Headless(BROWSER, 1600, 1000, gpu, QUIET_FLAGS, tag="px2fe3_")
