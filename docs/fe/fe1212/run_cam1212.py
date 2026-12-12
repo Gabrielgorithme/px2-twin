@@ -55,6 +55,9 @@ TRIAL_TOP = TRIAL[3] if TRIAL and len(TRIAL) > 3 else 0.4
 TRIAL_RF = TRIAL[4] if TRIAL and len(TRIAL) > 4 else 0.6 - TRIAL_TOP
 TRIAL_N25, TRIAL_P25 = (0.9285235117199617, -0.37127360286348143), (-0.6866853389699643, 18.361781511028245)  # lobe wall plane (CAD)
 SY = 503.0
+# session 8: PX2_FE_WHERE=winder (Winder back 12-12 22:56, coordinator); the record carries where
+WHERE = os.environ.get("PX2_FE_WHERE", "local")
+TIMEOUT = 7200 if WHERE == "winder" else 1800
 HP = 0.030
 R_BALL = 6.0 * HP
 LOADS = {  # simulated, run_build('p2_sized') shot_dynamics 154 gr row; E40 with limbs_strings.E_GPa = 40
@@ -245,13 +248,13 @@ def run(tag: str) -> dict:
     lc = load_case(tag)
     base = f"fe1212_cam1212_154gr_{tag}" + (f"_{CAM_VARIANT}" if CAM_VARIANT else "")
     c0, tf = make(base + "_p0", lc, [])
-    r0 = fe.solve(c0, where="local", timeout_s=1800)
+    r0 = fe.solve(c0, where=WHERE, timeout_s=TIMEOUT)
     s0 = spots(r0)
     print(f"[{tag}] pass 0 {r0['key']} nodes {r0['n_nodes']} mem {r0['mem_GB']} GB: "
           + ", ".join(f"{k} {v['vm_MPa']}" for k, v in s0.items()), flush=True)
     b1 = [dict(at=v["at_B"], r=R_BALL, h=2 * HP) for v in s0.values()]
     c1, _ = make(base + "_p1", lc, b1)
-    r1 = fe.solve(c1, where="local", timeout_s=1800)
+    r1 = fe.solve(c1, where=WHERE, timeout_s=TIMEOUT)
     s1 = spots(r1)
     print(f"[{tag}] pass 1 {r1['key']} nodes {r1['n_nodes']} mem {r1['mem_GB']} GB: "
           + ", ".join(f"{k} {v['vm_MPa']}" for k, v in s1.items()), flush=True)
@@ -265,7 +268,7 @@ def run(tag: str) -> dict:
         if np.linalg.norm(np.array(s1[k]["at_B"]) - np.array(s0[k]["at_B"])) > R_BALL / 2:
             b2.append(dict(at=s1[k]["at_B"], r=R_BALL, h=HP))
     c2, _ = make(base + "_p2", lc, b2)
-    r2 = fe.solve(c2, where="local", timeout_s=1800)
+    r2 = fe.solve(c2, where=WHERE, timeout_s=TIMEOUT)
     s2 = spots(r2)
     print(f"[{tag}] pass 2 {r2['key']} nodes {r2['n_nodes']} mem {r2['mem_GB']} GB: "
           + ", ".join(f"{k} {v['vm_MPa']}" for k, v in s2.items()), flush=True)
@@ -282,6 +285,7 @@ def run(tag: str) -> dict:
         conv[k]["margin_on_503"] = round(SY / s2[k]["vm_MPa"], 4)
     eq = C.check_equilibrium(r2, tf, lc, c2["loads"], fix_mode="frictionless_pin")
     res = dict(tag=tag, loads=LOADS[tag], keys=[r0["key"], r1["key"], r2["key"]],
+               where=[r0.get("where"), r1.get("where"), r2.get("where")],
                n_nodes=[r0["n_nodes"], r1["n_nodes"], r2["n_nodes"]], mem_GB=[r0["mem_GB"], r1["mem_GB"], r2["mem_GB"]],
                peak_in_peak_MPa=round(float(r2["peak_vm"]), 2), unmasked_peak=r2.get("unmasked_peak"),
                spots_pass0=s0, spots_pass1=s1, spots_pass2=s2, convergence=conv, equilibrium=eq, label="simulated")
