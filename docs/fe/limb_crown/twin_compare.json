@@ -53,6 +53,32 @@
    "d_peak_hook_pct": 0.7598269479032416,
    "d_energy_pct": -0.01346856366661875,
    "d_speed_pct": -0.006734508601335953
+  },
+  "b3_drawn": {
+   "prof": "b3_drawn",
+   "peak_hook_N": 315.0237200146335,
+   "stored_energy_J": 14.631423562224825,
+   "peak_strain_pct": 0.7129848156226091,
+   "latched_hook_N": 312.38801519768276,
+   "crown_R_N_per_limb": 556.0477419011197,
+   "rear_R_N_per_limb": 481.27075226330624,
+   "brace_crown_N": 176.98873872455945,
+   "d_peak_hook_pct": 0.7598269320205242,
+   "d_energy_pct": -0.013468555106710411,
+   "d_speed_pct": -0.006734504321093127
+  },
+  "f_R300e": {
+   "prof": "f_R300e",
+   "peak_hook_N": 320.0194110782165,
+   "stored_energy_J": 14.722045747175452,
+   "peak_strain_pct": 0.7168118017933617,
+   "latched_hook_N": 317.40460255796904,
+   "crown_R_N_per_limb": 532.7485467103182,
+   "rear_R_N_per_limb": 456.64830319606654,
+   "brace_crown_N": 176.988737604169,
+   "d_peak_hook_pct": 2.3576906324081603,
+   "d_energy_pct": 0.6058148595682766,
+   "d_speed_pct": 0.30245004962154987
   }
  }
 }

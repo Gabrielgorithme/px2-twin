@@ -23,6 +23,25 @@ BATCHES = {
                 dict(state="full", geo="b3_R140", cushion=True), dict(state="rear_stop", geo="b3_R140", cushion=True),
                 dict(state="full", geo="b3_R140", dens=2), dict(state="full", geo="cad", cushion=True)],
     "drawn": [dict(state=s, geo="b3_drawn") for s in ("full", "rear_stop", "brace", "shot", "full_E40", "rear_stop_E40")],
+    # LIMB-CROWN2 (12-12): one-sided rockers on the same boss
+    "crown2": [dict(state=s, geo=g) for g in ("c_R200", "c_R250", "c_R300", "c_R350") for s in ("full", "rear_stop")],
+    "crown2w": [dict(state="full", geo=g) for g in ("f_R450", "f_R300")],
+    "crown2w_more": [dict(state="full", geo=g) for g in ("w_R450", "f_R600")]
+    + [dict(state="rear_stop", geo=g) for g in ("c_R300", "c_R350")],
+    # session 2 (Winder): the decisive full-draw cases first
+    "crown2s2": [dict(state="full", geo=g) for g in ("f_R450", "f_R300", "c_R300", "c_R350")],
+    # verification of the pick f_R300 (method of b3_sens / drawn: rear stop, mesh x2, material range, cushion, E 40)
+    "f300_ver": [dict(state="full", geo="f_R300", dens=2), dict(state="rear_stop", geo="f_R300"),
+                 dict(state="full", geo="f_R300", mat="soft"), dict(state="full", geo="f_R300", mat="stiff"),
+                 dict(state="full", geo="f_R300", cushion=True), dict(state="full_E40", geo="f_R300")],
+    "f300_more": [dict(state=s, geo="f_R300") for s in ("brace", "shot", "rear_stop_E40")],
+    "f300e": [dict(state=s, geo="f_R300e") for s in ("full", "rear_stop")],
+    # verification of the drawn pick f_R300e (session 3): mesh x2, material range, cushion, then every field state
+    "f300e_ver": [dict(state="full", geo="f_R300e", dens=2), dict(state="full", geo="f_R300e", mat="soft"),
+                  dict(state="full", geo="f_R300e", mat="stiff"), dict(state="full", geo="f_R300e", cushion=True),
+                  dict(state="rear_stop", geo="f_R300e", mat="soft")],
+    "f300e_soft": [dict(state="full", geo="f_R300e", mat="soft")],
+    "f300e_fields": [dict(state=s, geo="f_R300e") for s in ("brace", "shot", "full_E40", "rear_stop_E40")],
     "collect": [],  # filled in main: every case of every batch, re-read from the cached solves (no new solve)
     "round2": [dict(state=s, geo=g) for g in ("b2_R150", "b2_R160") for s in ("full", "rear_stop")],
 }
@@ -37,6 +56,12 @@ def _one(kw):
     import root2d
     o = root2d.solve_root(**kw)
     o["case"] = key(kw)
+    try:  # LIMB-CROWN2: keep the verdict decomposition in results.json (the .frd caches live in scratch only)
+        sys.path.insert(0, str(HERE))
+        import post
+        o["decomp"] = post.decompose(**kw)
+    except Exception as e:  # noqa: BLE001
+        o["decomp"] = dict(failed=str(e))
     dat = Path(str(o.get("_inp", ""))) if o.get("_inp") else None
     return o
 
