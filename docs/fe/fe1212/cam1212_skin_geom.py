@@ -13,7 +13,10 @@ so the lobe and its R0.5 root stay whole.
   variants "web2" / "floor03" (session 4): the floor in the WIDE sector (polar 90..116, r 7.6..13.6) raised to z 0.5 /
                   0.3, outside the lobe columns: no step inside the floor (screening geometry, cam1212_screen.py).
   variant "blend" (session 4): the hub step R0.5 under the floor replaced at polar 88..124 by an asymmetric blend 0.6 mm
-                  down the hub wall x 1.5 mm along the underside ("blend_web2": plus web2's floor).
+                  down the hub wall x 1.5 mm along the underside ("blend_web2": plus web2's floor). "blend2_web2": the blend
+                  2.0 mm out over polar 84..128, web2's floor (the R0.5 where the floor top meets the lobe wall is tried; OCC
+                  fails on it, so that edge stays sharp and its maxima are not quotable). "blend2_floor03": the same with the
+                  floor at z 0.3 (Gabriel 12-12: R0.2 allowed there, 0.3 mm under the groove edge at z 0.6).
 """
 
 from __future__ import annotations
@@ -66,23 +69,56 @@ def _ledge_pad(occ, vols):
 BLEND_A0, BLEND_A1, BLEND_W, BLEND_H, HUB_R = 88.0, 124.0, 1.5, 0.6, 11.0
 
 
-def _hub_blend(occ, cam):
+def _hub_blend(occ, cam, a0: float = None, a1: float = None, w: float = None):
     """r-z profile: the box r HUB_R..HUB_R+W, z -H..0 minus the ellipse centred (HUB_R+W, -H), semi-axes W, H; revolved over
     polar BLEND_A0..A1 and cut to the columns under the existing z 0..0.05 floor (r > 10.9), so it never hangs into a
     window. The old R0.5 lies inside it."""
     import math as _m
-    rect = occ.addRectangle(HUB_R - 0.05, -BLEND_H, 0, BLEND_W + 0.05, BLEND_H)
-    ell = occ.addDisk(HUB_R + BLEND_W, -BLEND_H, 0, BLEND_W, BLEND_H)
+    a0 = BLEND_A0 if a0 is None else a0
+    a1 = BLEND_A1 if a1 is None else a1
+    w = BLEND_W if w is None else w
+    rect = occ.addRectangle(HUB_R - 0.05, -BLEND_H, 0, w + 0.05, BLEND_H)
+    ell = occ.addDisk(HUB_R + w, -BLEND_H, 0, w, BLEND_H)
     prof, _ = occ.cut([(2, rect)], [(2, ell)])
     occ.rotate(prof, 0, 0, 0, 1, 0, 0, _m.pi / 2)  # (r, z, 0) -> (r, 0, z)
-    rev = occ.revolve(prof, 0, 0, 0, 0, 0, 1, _m.radians(BLEND_A1 - BLEND_A0))
+    rev = occ.revolve(prof, 0, 0, 0, 0, 0, 1, _m.radians(a1 - a0))
     vols = [d for d in rev if d[0] == 3]
-    occ.rotate(vols, 0, 0, 0, 0, 0, 1, _m.radians(BLEND_A0))
+    occ.rotate(vols, 0, 0, 0, 0, 0, 1, _m.radians(a0))
     cp = occ.copy(cam)
-    cols, _ = occ.intersect(cp, _sector(occ, 0.0, 0.05, a0=BLEND_A0, a1=BLEND_A1, r0=10.9, r1=R1))
+    cols, _ = occ.intersect(cp, _sector(occ, 0.0, 0.05, a0=a0, a1=a1, r0=10.9, r1=R1))
     occ.dilate(cols, 0, 0, 0.05, 1.0, 1.0, (0.05 + BLEND_H + 0.02) / 0.05)
     bl, _ = occ.intersect(vols, cols)
     return [d for d in bl if d[0] == 3]
+
+
+BLEND2_A0, BLEND2_A1, BLEND2_W, FLOOR_LOBE_R = 84.0, 128.0, 2.0, 0.5
+
+
+def _fillet_floor_lobe(gmsh, vols, radius, top: float = 0.5):
+    """Fillet the concave edges at z 0.5 inside the WIDE sector: edges lying in z = 0.5 with material just above them
+    (the lobe wall side). Convex edges (the raised floor's window edges) are left sharp."""
+    import math as _m
+    occ = gmsh.model.occ
+    occ.synchronize()
+    vt = vols[0][1]
+    picked = []
+    for _, e in gmsh.model.getEntitiesInBoundingBox(-16, -2, top - 0.01, 6, 16, top + 0.01, dim=1):
+        lo, hi = gmsh.model.getParametrizationBounds(1, e)
+        x, y, z = gmsh.model.getValue(1, e, [0.5 * (lo[0] + hi[0])])
+        ang = _m.degrees(_m.atan2(y, x))
+        if not (WIDE["a0"] - 1 <= ang <= WIDE["a1"] + 1 and _m.hypot(x, y) > 9.0):
+            continue
+        if any(gmsh.model.isInside(3, vt, [x + 0.08 * _m.cos(t), y + 0.08 * _m.sin(t), z + 0.08])
+               for t in [k * _m.pi / 6 for k in range(12)]):
+            picked.append(e)
+    if not picked:
+        return vols
+    try:  # OCC cannot fillet these STEP BSpline faces (session 4: R0.5 and R0.3 both fail): the edge then stays sharp
+        out = occ.fillet([vt], picked, [radius], removeVolume=False)
+    except Exception:
+        return vols
+    occ.remove(vols, recursive=True)
+    return [d for d in out if d[0] == 3]
 
 
 def build_leftcam1212_skinfix_B(gmsh, variant: str = "open", web_top: float = 0.5, web_bottom: float = 0.0,
@@ -122,6 +158,18 @@ def build_leftcam1212_skinfix_B(gmsh, variant: str = "open", web_top: float = 0.
             wp = skin_piece(occ, out, **WIDE)
             occ.dilate(wp, 0, 0, 0, 1.0, 1.0, 5.0)
             out, _ = occ.fuse(out, list(wp))
+    elif variant in ("blend2_web2", "blend2_floor03"):
+        # coordinator 18:14: blend run out to BLEND2_W along the underside over polar BLEND2_A0..A1, web2's floor, and
+        # an R0.5 (as a cutter leaves it) on the concave edges where the z 0.5 floor top meets the lobe wall
+        occ.remove(piece, recursive=True)
+        bl = _hub_blend(occ, cam, BLEND2_A0, BLEND2_A1, BLEND2_W)
+        out, _ = occ.fuse(cam, bl)
+        out = [d for d in out if d[0] == 3]
+        wp = skin_piece(occ, out, **WIDE)
+        top = 0.5 if variant == "blend2_web2" else 0.3
+        occ.dilate(wp, 0, 0, 0, 1.0, 1.0, top / 0.1)
+        out, _ = occ.fuse(out, list(wp))
+        out = _fillet_floor_lobe(gmsh, [d for d in out if d[0] == 3], FLOOR_LOBE_R, top)
     elif variant == "web":
         occ.dilate(piece, 0, 0, 0, 1.0, 1.0, web_top / 0.1)
         parts = list(piece)
