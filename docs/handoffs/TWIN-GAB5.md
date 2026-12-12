@@ -228,7 +228,15 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
     still on the cords during section 1's engineering render, compiled that same key and hid the bolt's need;
     TWIN-STRINGS restyles the cords to Lambert at once on a look change, so the key became the bolt's alone. After the
     fix the probe counts 4 (2 x `physical FE_MODE 1`, 2 x `lambert FE_MODE 1`), no bolt program. Nothing was removed
-    from the realistic look; the bolt in the engineering look is now shaded like the parts (same colour hex).
+    from the realistic look.
+    **Visual change (engineering look only): the bolt is drawn with a Lambert material instead of its metal / PLA
+    MeshStandard materials.** Its colour is darkened (x0.77 linear, `BOLT_ENG_SHADE` in shot.js) so the mean drawn
+    colour matches the old one. Page measurement (`scratch/gab5_bolt.py`, sample 166 "stow", same camera, mean
+    over the bolt's pixels): engineering old RGB 108.9 / 87.7 / 77.2 (41 722 px), new 108.6 / 90.1 / 79.7
+    (44 492 px; the double-sided Lambert also draws a few faces the single-sided shaft material culled). Realistic
+    look unchanged: the same MeshStandard material objects as before (colours 9aa0a8 / c8642a, sides as built), mean
+    174.1 / 153.5 / 141.9. Pictures, same camera and sample: `TWIN-GAB5/bolt_eng_old.png` (what main draws: the
+    realistic materials put back under the engineering look) and `TWIN-GAB5/bolt_eng_new.png` (this branch).
     Alternatives: single-sided bolt end and fletch (the bolt sim's meshes are drawn as is, winding not checked); compile
     the program before the count (forbidden by the coordinator); edit the check (not allowed).
 
