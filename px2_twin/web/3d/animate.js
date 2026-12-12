@@ -372,6 +372,19 @@ export class Animator {
     }
     this.buildLimbs();
     this.buildTubes();
+    this.hideCadBolt();
+  }
+
+  // CAD-SYNC2: the CAD bolt and its printed fletch (Bolt_B250@B250, BoltFletch, in the CAD since BOLT-VANES) are static
+  // CAD bodies at the rest pose. shot.js already draws that bolt, nock groove and vanes from the bolt sim's own meshes
+  // and moves it with the payload, so the CAD copies stay hidden (as the twin was before they were in the mesh set).
+  hideCadBolt() {
+    for (const p of Object.values(this.byNode)) {
+      if (!/^Bolt_B\d+|^BoltFletch$/.test(p.product || "")) continue;
+      p.mesh.visible = false;
+      if (p.edges) p.edges.visible = false;
+      p.hiddenFor = "shot";
+    }
   }
 
   pose(id, i) {

@@ -1,0 +1,75 @@
+{
+ "about": "CAD-SYNC2: TWIN-12 midarm shank scan (f = 1/A + |e| c / I per station, 1/mm2) on the 12-07 twin mesh (before CAD-GAB3 reliefs, mapped to the part frame by the reference placement) and on STEP copies of the CAD of 2026-12-12 (after). Same method both sides; docs/cad/CAD-SYNC2/midarm_old2.py. simulated (geometry from CAD).",
+ "PlateMidarmV2#1": {
+  "icp_residual_mm": 0.1928,
+  "volume_old_mm3": 8110.51,
+  "volume_new_mm3": 7773.65,
+  "old": {
+   "worst": {
+    "f": 0.3141,
+    "s": 105.25,
+    "A": 45.9946,
+    "e": -11.0493,
+    "I": 220.8043,
+    "c": 5.8431
+   },
+   "least_area": {
+    "A": 38.49,
+    "s": 120.6,
+    "f": 0.0482
+   }
+  },
+  "new": {
+   "worst": {
+    "f": 0.3164,
+    "s": 105.35,
+    "A": 45.7692,
+    "e": -11.023,
+    "I": 217.403,
+    "c": 5.8087
+   },
+   "least_area": {
+    "A": 34.2953,
+    "s": 120.6,
+    "f": 0.0681
+   }
+  },
+  "worst_f_ratio_new_old": 1.0071
+ },
+ "PlateMidarmV2_M#1": {
+  "icp_residual_mm": 0.1892,
+  "volume_old_mm3": 7919.04,
+  "volume_new_mm3": 7575.69,
+  "old": {
+   "worst": {
+    "f": 0.3139,
+    "s": 105.15,
+    "A": 46.0962,
+    "e": -11.0767,
+    "I": 222.8633,
+    "c": 5.8788
+   },
+   "least_area": {
+    "A": 36.0586,
+    "s": 31.7,
+    "f": 0.0597
+   }
+  },
+  "new": {
+   "worst": {
+    "f": 0.3164,
+    "s": 105.35,
+    "A": 45.7692,
+    "e": -11.0229,
+    "I": 217.4047,
+    "c": 5.8086
+   },
+   "least_area": {
+    "A": 25.9124,
+    "s": 33.0,
+    "f": 0.1182
+   }
+  },
+  "worst_f_ratio_new_old": 1.0079
+ }
+}

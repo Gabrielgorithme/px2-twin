@@ -1,0 +1,83 @@
+{
+ "what": "CAD-SYNC2 2026-12-12: BoltGuide re-validation on the fresh read (record 2026-12-12_sync.json). SolidWorks reads are read-only; PX2 closed without saving; CAD file list identical (cad_identical).",
+ "part": {
+  "volume_mm3_today": 3147.4177,
+  "mass_g_today": 8.498,
+  "volume_mm3_CAD-E": 3062.345,
+  "mass_g_CAD-E": 8.268,
+  "file_saved": "Components/BoltGuide.SLDPRT 2026-12-06 20:49 (after CAD-E's 19:51 commit, before CAD-STOW 23:06, BOLT-VANES 12-11, BOLT-NOCK 12-11)",
+  "features_today": [
+   "Boss-Extrude1",
+   "Boss-Lugs",
+   "Cut-ZoneA",
+   "Cut-LugReliefs",
+   "Chamfer1",
+   "Sketch_RearArc (no Cut-RearArc)",
+   "Fillet1",
+   "Fillet2",
+   "Fillet3"
+  ],
+  "label": "cad_read"
+ },
+ "geometry_diff_vs_CAD-E_STEP (gmsh 0.08-0.2 mm, trimesh boolean, part frame)": {
+  "added_mm3": 86.5,
+  "removed_mm3": 1.45,
+  "front_end_x_part": {
+   "CAD-E": 157.1,
+   "today": 161.46,
+   "B_x_today": -11.64,
+   "note": "zone B cradle 4.36 mm longer forward at the same 1.78 height (pre-CAD-E reference also ended at 157.10)"
+  },
+  "zone_A_to_B_step": "concave fillet ~R1.5 on the walls (1<|y|<3) from part x 147.3 to 149.1 (B x -25.8 to -24.0); centre band |y|<=1 unchanged",
+  "zone_A_x_2_to_146": "unchanged (differences <= 0.03 mm = faceting)",
+  "rear": "1.45 mm3 trimmed in x 0.96-17.14, z <= 0.3 (material only removed: NutV2 swept-circle clearance not reduced)",
+  "label": "cad_read"
+ },
+ "clearances_today_IMeasure_mm": {
+  "Load: BoltGuide-1 vs A. Strings-1/LoadPrimaryString_ext-1": 4.1668,
+  "Load: BoltGuide-1 vs A. Strings-1/LoadCableP_ext-1": 30.6564,
+  "Load: BoltGuide-1 vs A. Strings-1/LoadCableM_ext-1": 30.745,
+  "Load: BoltGuide-1 vs BoltFletch-1": 3.2364,
+  "Load: BoltGuide-1 vs Bolt_B250-1": -1000.0,
+  "Preload: BoltGuide-1 vs A. Strings-1/PreloadPrimaryString_ext-1": 0.4672
+ },
+ "clearances_CAD-E_mm": {
+  "LoadPrimaryString_ext": 0.402,
+  "PreloadPrimaryString_ext": 0.3,
+  "mid-shot \u00d83 (simulated, zone A)": 0.237,
+  "NutV2 swept circle": 1.093
+ },
+ "interference_and_distances": {
+  "Load interference with BoltGuide-1 (mm3)": [],
+  "Load min distance BoltGuide-1 to (mm, -1000 = touching)": {
+   "A. Handles-1/BoltHoldBracket-1": 30.8623,
+   "A. Handles-1/BoltHoldArm-1": 4.3246,
+   "A. Slider-1/SliderBody_MidPlateV2-1": -1000.0,
+   "A. Slider-1/FrontSpacer-1": 18.4959,
+   "A. Slider-1/FrontLock-1": 18.0358,
+   "A. Slider-1/NutV2-1": 7.0909,
+   "A. Slider-1/FrontSpacer-2": 18.4959,
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2": -1000.0
+  },
+  "Preload interference with BoltGuide-1 (mm3)": [],
+  "Preload min distance BoltGuide-1 to (mm, -1000 = touching)": {
+   "A. Handles-1/BoltHoldArm-1": 4.3243,
+   "A. Handles-1/BoltHoldBracket-1": 30.8623,
+   "A. Slider-1/FrontSpacer-1": 18.4959,
+   "A. Slider-1/SliderBody_MidPlateV2-1": -1000.0,
+   "A. Slider-1/FrontLock-1": 18.0358,
+   "A. Slider-1/NutV2-1": 7.0909,
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2": -1000.0,
+   "A. Slider-1/FrontSpacer-2": 18.4959
+  },
+  "cad_identical": true
+ },
+ "dry_fire_string_vs_step_fillet": {
+  "string": "farthest dry-fire string centre B x -27.14, r 1.5, bottom 0.26 above zone A (BOLT-G F15, DRY-PAST C)",
+  "min_gap_to_fillet_mm": 0.82,
+  "min_gap_below_string_mm": 0.26,
+  "CAD-E_gap_to_step_mm": 1.64,
+  "label": "simulated (2D x-z, fillet profile read from today's STEP)"
+ },
+ "verdict": "PASS: every string clearance >= CAD-E's (Load 4.167, Preload 0.467, mid-shot zone A unchanged so 0.237 holds); no interference in Load or Preload; front extension >= 18.0 mm from FrontLock/FrontSpacer; already the geometry BOLT-VANES (fletch 1.716) and CAD-STOW swept."
+}

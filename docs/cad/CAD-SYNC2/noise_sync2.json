@@ -1,0 +1,77 @@
+{
+ "SearNeedle": {
+  "centre_sync": [
+   -201.8643,
+   0.6511
+  ],
+  "centre_sync2": [
+   -201.8643,
+   0.6511
+  ],
+  "r_sync": 1.5,
+  "r_sync2": 1.5,
+  "fit_resid_mm": 0.0,
+  "moved_mm": [
+   0.0235,
+   0.0235,
+   0.0235,
+   0.0235,
+   0.0235,
+   0.0235,
+   0.0235,
+   0.0235,
+   0.0235
+  ],
+  "ring_turn_deg": 0.899
+ },
+ "M4x14": [
+  {
+   "name": "A. Cam-1/M4x14-1",
+   "moved_mm": 0.0,
+   "z_axis_dot": 1.0000000088,
+   "z_axis_dot_col": 0.9999999759
+  },
+  {
+   "name": "A. Cam-1/M4x14-2",
+   "moved_mm": 0.0,
+   "z_axis_dot": 1.0000000088,
+   "z_axis_dot_col": 0.9999999759
+  },
+  {
+   "name": "A. Cam-1/M4x14-3",
+   "moved_mm": 0.0,
+   "z_axis_dot": 1.0000000088,
+   "z_axis_dot_col": 0.9999999675
+  },
+  {
+   "name": "A. Cam-1/M4x14-4",
+   "moved_mm": 0.0,
+   "z_axis_dot": 1.0000000088,
+   "z_axis_dot_col": 0.9999999675
+  },
+  {
+   "name": "MirrorA. Cam-3/M4x14-25",
+   "moved_mm": 2e-05,
+   "z_axis_dot": 1.0000000088,
+   "z_axis_dot_col": 1.0000000034
+  },
+  {
+   "name": "MirrorA. Cam-3/M4x14-26",
+   "moved_mm": 2e-05,
+   "z_axis_dot": 1.0000000088,
+   "z_axis_dot_col": 1.0000000034
+  },
+  {
+   "name": "MirrorA. Cam-3/M4x14-27",
+   "moved_mm": 2e-05,
+   "z_axis_dot": 1.0000000088,
+   "z_axis_dot_col": 1.0000000015
+  },
+  {
+   "name": "MirrorA. Cam-3/M4x14-28",
+   "moved_mm": 1e-05,
+   "z_axis_dot": 1.0000000088,
+   "z_axis_dot_col": 1.0000000015
+  }
+ ]
+}

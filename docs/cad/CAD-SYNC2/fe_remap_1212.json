@@ -1,0 +1,616 @@
+{
+ "what": "every registered FE study (67 manifest entries) mapped onto px2_2026-12-12 into scratch with tools.fe.twin.export_all (no solve); fields whose part changed or whose twin check fails on the new mesh. [old 12-07_final, new 12-12]",
+ "label": "simulated (FE cache) mapped on the measured CAD mesh",
+ "n_entries": 67,
+ "n_mapped": 67,
+ "fields": {
+  "BottomCylLimbRetainer/dry_fire_EA300_E40.json": {
+   "n_vertices": [
+    1916,
+    1997
+   ],
+   "max_vertex_to_fe_mm": [
+    0.03,
+    6.328
+   ],
+   "part_max_vm_MPa": [
+    114.73,
+    114.13
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "BottomCylLimbRetainer/latched_E40.json": {
+   "n_vertices": [
+    1916,
+    1997
+   ],
+   "max_vertex_to_fe_mm": [
+    0.03,
+    6.328
+   ],
+   "part_max_vm_MPa": [
+    114.73,
+    114.13
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "BottomCylLimbRetainer/shot_154gr_E40.json": {
+   "n_vertices": [
+    1916,
+    1997
+   ],
+   "max_vertex_to_fe_mm": [
+    0.03,
+    6.328
+   ],
+   "part_max_vm_MPa": [
+    114.73,
+    114.13
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "BottomCylLimbRetainer_2/dry_fire_EA300_E40.json": {
+   "n_vertices": [
+    1916,
+    1997
+   ],
+   "max_vertex_to_fe_mm": [
+    0.034,
+    6.308
+   ],
+   "part_max_vm_MPa": [
+    113.48,
+    112.59
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "BottomCylLimbRetainer_2/latched_E40.json": {
+   "n_vertices": [
+    1916,
+    1997
+   ],
+   "max_vertex_to_fe_mm": [
+    0.034,
+    6.308
+   ],
+   "part_max_vm_MPa": [
+    113.48,
+    112.59
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "BottomCylLimbRetainer_2/shot_154gr_E40.json": {
+   "n_vertices": [
+    1916,
+    1997
+   ],
+   "max_vertex_to_fe_mm": [
+    0.034,
+    6.308
+   ],
+   "part_max_vm_MPa": [
+    113.48,
+    112.59
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "LeftCam/dry_fire_EA300_b_plastic.json": {
+   "n_vertices": [
+    11599,
+    11599
+   ],
+   "max_vertex_to_fe_mm": [
+    0.655,
+    0.655
+   ],
+   "part_max_vm_MPa": [
+    572.52,
+    572.52
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "LeftCam/latched_E35_p2_sized.json": {
+   "n_vertices": [
+    11599,
+    11599
+   ],
+   "max_vertex_to_fe_mm": [
+    0.655,
+    0.655
+   ],
+   "part_max_vm_MPa": [
+    207.63,
+    207.63
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "LeftCam/shot_154gr_E35_p2_sized.json": {
+   "n_vertices": [
+    11599,
+    11599
+   ],
+   "max_vertex_to_fe_mm": [
+    0.655,
+    0.655
+   ],
+   "part_max_vm_MPa": [
+    595.6,
+    595.6
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "MirrorLeftCam/dry_fire_EA300_b_plastic.json": {
+   "n_vertices": [
+    12073,
+    12073
+   ],
+   "max_vertex_to_fe_mm": [
+    0.855,
+    0.855
+   ],
+   "part_max_vm_MPa": [
+    572.52,
+    572.52
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "MirrorLeftCam/latched_E35_p2_sized.json": {
+   "n_vertices": [
+    12073,
+    12073
+   ],
+   "max_vertex_to_fe_mm": [
+    0.855,
+    0.855
+   ],
+   "part_max_vm_MPa": [
+    207.63,
+    207.63
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "MirrorLeftCam/shot_154gr_E35_p2_sized.json": {
+   "n_vertices": [
+    12073,
+    12073
+   ],
+   "max_vertex_to_fe_mm": [
+    0.855,
+    0.855
+   ],
+   "part_max_vm_MPa": [
+    595.6,
+    595.6
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "MirrorSliderBody_OutPlateV2/latched_rear_stop_E40_cock.json": {
+   "n_vertices": [
+    2494,
+    2494
+   ],
+   "max_vertex_to_fe_mm": [
+    0.528,
+    0.528
+   ],
+   "part_max_vm_MPa": [
+    170.59,
+    170.59
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "PlateArm/latched_rear_stop_E40_cock.json": {
+   "n_vertices": [
+    2802,
+    2808
+   ],
+   "max_vertex_to_fe_mm": [
+    0.465,
+    0.465
+   ],
+   "part_max_vm_MPa": [
+    84.04,
+    84.04
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "PlateArm__M/latched_hand_peak_E40_cock.json": {
+   "n_vertices": [
+    3191,
+    3191
+   ],
+   "max_vertex_to_fe_mm": [
+    0.712,
+    0.712
+   ],
+   "part_max_vm_MPa": [
+    120.49,
+    120.52
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "PlateMidarmV2/latched_rear_stop_E40_cock.json": {
+   "n_vertices": [
+    2752,
+    2694
+   ],
+   "max_vertex_to_fe_mm": [
+    0.375,
+    0.799
+   ],
+   "part_max_vm_MPa": [
+    130.8,
+    103.75
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": false
+  },
+  "PlateMidarmV2_M/latched_rear_stop_E40_cock.json": {
+   "n_vertices": [
+    3060,
+    2924
+   ],
+   "max_vertex_to_fe_mm": [
+    0.407,
+    1.549
+   ],
+   "part_max_vm_MPa": [
+    132.58,
+    103.87
+   ],
+   "cad_glb_mismatch": [
+    false,
+    true
+   ],
+   "peak_check_ok_new": true
+  },
+  "SliderBody_OutPlateV2/latched_rear_stop_E40_cock.json": {
+   "n_vertices": [
+    2494,
+    2494
+   ],
+   "max_vertex_to_fe_mm": [
+    0.528,
+    0.528
+   ],
+   "part_max_vm_MPa": [
+    170.59,
+    170.59
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "Tensioner/dry_fire_2300N_ep_c_leg2.json": {
+   "n_vertices": [
+    3793,
+    3730
+   ],
+   "max_vertex_to_fe_mm": [
+    0.446,
+    0.446
+   ],
+   "part_max_vm_MPa": [
+    539.99,
+    539.99
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "Tensioner/latched_rear_stop_E40_c.json": {
+   "n_vertices": [
+    3793,
+    3730
+   ],
+   "max_vertex_to_fe_mm": [
+    0.442,
+    0.442
+   ],
+   "part_max_vm_MPa": [
+    258.36,
+    258.36
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "Tensioner/shot_peak_154gr_E40_c_leg2.json": {
+   "n_vertices": [
+    3793,
+    3730
+   ],
+   "max_vertex_to_fe_mm": [
+    0.442,
+    0.442
+   ],
+   "part_max_vm_MPa": [
+    435.98,
+    435.98
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "TopCylLimbRetainer/dry_fire_EA300_E40.json": {
+   "n_vertices": [
+    2080,
+    2118
+   ],
+   "max_vertex_to_fe_mm": [
+    0.032,
+    6.323
+   ],
+   "part_max_vm_MPa": [
+    120.83,
+    116.97
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "TopCylLimbRetainer/latched_E40.json": {
+   "n_vertices": [
+    2080,
+    2118
+   ],
+   "max_vertex_to_fe_mm": [
+    0.032,
+    6.323
+   ],
+   "part_max_vm_MPa": [
+    120.83,
+    116.97
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "TopCylLimbRetainer/shot_154gr_E40.json": {
+   "n_vertices": [
+    2080,
+    2118
+   ],
+   "max_vertex_to_fe_mm": [
+    0.032,
+    6.323
+   ],
+   "part_max_vm_MPa": [
+    120.83,
+    116.97
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  },
+  "TopCylLimbRetainer_2/dry_fire_EA300_E40.json": {
+   "n_vertices": [
+    2080,
+    2118
+   ],
+   "max_vertex_to_fe_mm": [
+    0.031,
+    6.318
+   ],
+   "part_max_vm_MPa": [
+    118.77,
+    117.74
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": false
+  },
+  "TopCylLimbRetainer_2/latched_E40.json": {
+   "n_vertices": [
+    2080,
+    2118
+   ],
+   "max_vertex_to_fe_mm": [
+    0.031,
+    6.318
+   ],
+   "part_max_vm_MPa": [
+    118.77,
+    117.74
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": false
+  },
+  "TopCylLimbRetainer_2/shot_154gr_E40.json": {
+   "n_vertices": [
+    2080,
+    2118
+   ],
+   "max_vertex_to_fe_mm": [
+    0.031,
+    6.318
+   ],
+   "part_max_vm_MPa": [
+    118.77,
+    117.74
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": false
+  },
+  "TopCylLimbRetainer_3/dry_fire_EA300_E40.json": {
+   "n_vertices": [
+    2080,
+    2118
+   ],
+   "max_vertex_to_fe_mm": [
+    0.034,
+    6.329
+   ],
+   "part_max_vm_MPa": [
+    120.26,
+    117.63
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": false
+  },
+  "TopCylLimbRetainer_3/latched_E40.json": {
+   "n_vertices": [
+    2080,
+    2118
+   ],
+   "max_vertex_to_fe_mm": [
+    0.034,
+    6.329
+   ],
+   "part_max_vm_MPa": [
+    120.26,
+    117.63
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": false
+  },
+  "TopCylLimbRetainer_3/shot_154gr_E40.json": {
+   "n_vertices": [
+    2080,
+    2118
+   ],
+   "max_vertex_to_fe_mm": [
+    0.034,
+    6.329
+   ],
+   "part_max_vm_MPa": [
+    120.26,
+    117.63
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": false
+  },
+  "TriggerReleaseBlock/L2_latched_600N_mu030_O1_D2.json": {
+   "n_vertices": [
+    242,
+    242
+   ],
+   "max_vertex_to_fe_mm": [
+    0.018,
+    0.003
+   ],
+   "part_max_vm_MPa": [
+    117.63,
+    105.23
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": false
+  },
+  "TriggerRight/L2_latched_600N_mu030_7075.json": {
+   "n_vertices": [
+    2640,
+    2640
+   ],
+   "max_vertex_to_fe_mm": [
+    0.777,
+    0.777
+   ],
+   "part_max_vm_MPa": [
+    200.04,
+    200.04
+   ],
+   "cad_glb_mismatch": [
+    false,
+    false
+   ],
+   "peak_check_ok_new": true
+  }
+ }
+}
