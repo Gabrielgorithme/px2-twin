@@ -351,7 +351,7 @@ async function loadGeometry() {
   S.feMesh = new FEMeshView(scene, { onReady: () => draw() }); // VIEW-MESH: fetches nothing until the overlay is on
   S.limbRoot = new LimbRootView(scene, { onReady: () => draw() }); // LIMB-ROOT-TWIN: fetches nothing until FE or mesh is on
   // TWIN-GAB5 Weak point: a limb's maximum includes its root / tip patches (null: not loaded yet, asked again later)
-  S.feStress.weakExtra = (node, payload) => (!S.feStress.byPart[node]?.some((f) => f.beam_field) ? 0
+  S.feStress.weakExtra = (node, payload) => (!S.feStress.byPart[node]?.some((f) => f.load_case === "brace_E35" || f.load_case === "latched_E35") ? 0
     : S.limbRoot?.data ? S.limbRoot.cycleMaxU(node, payload, S.feStress) : null);
   await loadPartMap(id);
   shadowDirty();

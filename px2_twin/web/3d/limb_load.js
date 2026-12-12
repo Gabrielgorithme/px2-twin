@@ -55,7 +55,8 @@ function nearest(eps, keys, names) {
 // FE-LIMB case for a limb at this sample: { field, key, eps, scale } or null (keep the old rule). list: the limb's FE fields.
 export function limbFieldAt(list, payload, sampleIdx) {
   const eps = limbStrainAt(payload, sampleIdx);
-  if (eps == null || !Array.isArray(list) || !list.some((f) => f.beam_field)) return null;
+  // a limb: one of its fields is an FE-LIMB case with a key (the served catalogue does not carry beam_field)
+  if (eps == null || !Array.isArray(list) || !list.some((f) => f.load_case in FE_LIMB_KEY_PCT)) return null;
   const ph = payload?.samples?.[sampleIdx]?.phase;
   const shooting = SHOOTING.has(ph);
   if (shooting && payload?.shot?.mode === "dry_fire") return null; // dry fire's launch keeps its own rule (TWIN-DRYFIRE)

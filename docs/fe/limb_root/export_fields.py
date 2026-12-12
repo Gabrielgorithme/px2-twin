@@ -27,6 +27,12 @@ OUTD = R.REPO / "data" / "fe_fields" / "limb_root"
 STATES = ["brace", "full", "rear_stop", "shot", "full_E40", "rear_stop_E40"]
 ROOT_GEO = "f_R300e"  # LIMB-CROWN2 pick as drawn (R 300 to 4.0 deg, head 23.3 mm; was "b3_drawn", before that "cad")
 CROWN_RES = HERE.parent / "limb_crown" / "results.json"
+# TWIN-GAB5: the tip is solved with the loads at the CAD clamp mouth (tip_cad.py; a = 0 at s TIP_EXIT_S)
+TIP_LOADS_FILE = HERE / "loads_tip_cad.json"
+
+
+def _tip_loads():
+    return json.loads(TIP_LOADS_FILE.read_text(encoding="utf-8")) if TIP_LOADS_FILE.exists() else None
 
 
 def crown_contact_strain(stn):
@@ -95,7 +101,7 @@ def main(kinds=("root", "tip")):
     res = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
     cres = json.loads(CROWN_RES.read_text(encoding="utf-8")) if CROWN_RES.exists() else {}
     for kind, mk, lo, hi in (("root", lambda st: R.root_case(st, geo=ROOT_GEO), -58.0, 44.0),
-                             ("tip", TP.tip_case, -24.0, 17.0)):
+                             ("tip", lambda st: TP.tip_case(st, loads=_tip_loads()), -24.0, 17.0)):
         if kind not in kinds:
             continue
         for stn in STATES:
@@ -113,7 +119,8 @@ def main(kinds=("root", "tip")):
                             + (f" (crown: LIMB-CROWN {ROOT_GEO})" if kind == "root" else ""),
                       frame=("root: s along (cos15, sin15) from the clamp point B(-286.43, 72.74), n = (-sin15, cos15) "
                              "= tension face" if kind == "root" else
-                             "tip: a along the LimbClamp slot from the exit (s 182), + into the slot; n as the root"),
+                             f"tip: a along the LimbClamp slot from the exit (s {(_tip_loads() or {}).get('tip_exit_s', 182.0):g}), "
+                             "+ into the slot; n as the root"),
                       x_name="s_mm" if kind == "root" else "a_mm", x=xs.tolist(), n=ns.round(4).tolist(),
                       eps_x_pct=rnd(eps), sig_n_MPa=rnd(sn, 3), tau_MPa=rnd(tau, 3),
                       faces=row["profile"] if row and "profile" in row else None,

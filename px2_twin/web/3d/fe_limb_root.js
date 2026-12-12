@@ -111,6 +111,17 @@ export function thinColumns(X, D, kind, spanOk = null) {
 
 const noRaycast = () => {};
 
+// TWIN-GAB5: where each patch's x = 0 sits on the limb: root at the clamp point (s0); the grip band (beam strain from the
+// free length to the tip field) at s 182 (sT); the tip field's a = 0 at the CAD clamp mouth (tip_exit_s_mm, 212.158 on
+// px2_2026-12-12; LIMB-ROOT's original 182 if a pack has none). Past sT the limb rides the tip pose rigidly and
+// cadLimbPoint extends the CAD centreline straight, so the mouth is sT + (exit - 182) in CAD mm.
+export function patchBase(D, lb, kind) {
+  if (kind === "root") return lb.s0;
+  if (kind === "grip") return lb.sT;
+  return lb.sT + ((D.tip_exit_s_mm ?? D.free_length_mm) - D.free_length_mm);
+}
+export const patchKinds = (D) => (D?.states && Object.values(D.states).every((st) => st.grip) ? ["root", "grip", "tip"] : ["root", "tip"]);
+
 export class LimbRootView {
   constructor(scene, { base = "/api/fe_fields", onReady = () => {} } = {}) {
     this.base = base;
@@ -199,7 +210,7 @@ export class LimbRootView {
     // the states' columns differ only by the tables' extrema inserted at their own s: the patch takes their union
     const all = new Set();
     for (const stn of Object.keys(D.states)) for (const x of D.states[stn][kind].x) all.add(x);
-    const base = kind === "root" ? lb.s0 : lb.sT;
+    const base = patchBase(D, lb, kind);
     // the CAD centreline's sag from the chord within the budget, sampled every 0.25 mm (the field grid)
     const spanOk = (x0, x1, budget) => {
       const a = anim.cadLimbPoint(lb, base + x0, 0), b = anim.cadLimbPoint(lb, base + x1, 0);
@@ -212,7 +223,8 @@ export class LimbRootView {
       }
       return true;
     };
-    const X = thinColumns([...all].sort((a, b) => a - b), D, kind, spanOk);
+    // the grip band keeps every beam station: its |strain| changes slope where the moment crosses zero (TWIN-GAB5)
+    const X = kind === "grip" ? [...all].sort((a, b) => a - b) : thinColumns([...all].sort((a, b) => a - b), D, kind, spanOk);
     const R = ring();
     // the limb's ends are full R 2.5 rounds in plan (GLB): a column within RR of the end pole has its n squeezed to the
     // round's half-thickness there, so the patch does not stand proud of the rounded end (root s -58 sits 0.27 mm
@@ -280,7 +292,7 @@ export class LimbRootView {
     this.patchList = [];
     const states = Object.keys(this.data.states);
     for (const r of this.rigs.values()) {
-      const P = [r.patches.root, r.patches.tip];
+      const P = Object.values(r.patches); // root, (grip,) tip
       let n = 0;
       for (const p of P) { p.v0 = n; n += p.st.length; p.painted = null; p.drawn = null; }
       const ext = this._extend(r.lb, n);
@@ -322,7 +334,7 @@ export class LimbRootView {
   }
 
   _setIndex(r) {
-    const P = [r.patches.root, r.patches.tip];
+    const P = Object.values(r.patches); // root, (grip,) tip
     const key = P.map((p) => (p.visible ? 1 : 0)).join("");
     if (key === r.indexKey) return false;
     let len = 0;
@@ -340,7 +352,7 @@ export class LimbRootView {
   // Smooth shading: the patches' vertex normals (area-weighted face normals, as BufferGeometry.computeVertexNormals),
   // written to the tail of the limb's normal buffer only (computeVertexNormals would zero the limb's own normals).
   _normals(r) {
-    const P = [r.patches.root, r.patches.tip];
+    const P = Object.values(r.patches); // root, (grip,) tip
     const A = P[0].pos.array, N = P[0].nor.array;
     for (const p of P) N.fill(0, 3 * (p.base + p.v0), 3 * (p.base + p.v0 + p.st.length));
     const ab = new THREE.Vector3(), cb = new THREE.Vector3(), pa = new THREE.Vector3(), pb = new THREE.Vector3(), pc = new THREE.Vector3();
@@ -378,7 +390,7 @@ export class LimbRootView {
       const M = D.mesh[kind];
       const lo = kind === "root" ? D.root_s_range[0] : D.tip_a_range[0];
       const hi = kind === "root" ? D.root_s_range[1] : D.tip_a_range[1];
-      const base = kind === "root" ? lb.s0 : lb.sT;
+      const base = patchBase(D, lb, kind);
       const cols = M.cols.filter((c) => c >= lo - 1e-6 && c <= hi + 1e-6);
       for (const c of cols) addCol(base + c);
       // layer lines along both round ends (the 2D section's element rows), column to column
@@ -392,8 +404,11 @@ export class LimbRootView {
       }
     }
     // the beam's element stations on the free length between the root and tip fields
-    const sHi = D.free_length_mm + D.tip_a_range[0];
+    const hasGrip = patchKinds(D).includes("grip");
+    const sHi = hasGrip ? D.free_length_mm : D.free_length_mm + D.tip_a_range[0];
     for (const s of D.mesh.beam_stations_s) if (s > D.root_s_range[1] + 1e-6 && s < sHi - 1e-6) addCol(lb.s0 + s * (lb.Lcad / D.free_length_mm));
+    // TWIN-GAB5: the grip band's beam stations (every 2 mm, s 182 to the tip field)
+    if (hasGrip) for (const x of Object.values(D.states)[0].grip.x) addCol(lb.sT + x);
     const pts = this._points(anim, lb, sign, segs);
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(pts.P0), 3));
@@ -417,7 +432,7 @@ export class LimbRootView {
       const sign = this._sign(anim, lb);
       this.rigs.set(sid, {
         sid, lb, sign, node: lb.node, serial: -1,
-        patches: { root: this._patch(anim, lb, sign, "root"), tip: this._patch(anim, lb, sign, "tip") },
+        patches: Object.fromEntries(patchKinds(this.data).map((k) => [k, this._patch(anim, lb, sign, k)])),
         lines: this._lines(anim, lb, sign),
       });
     }
@@ -572,7 +587,7 @@ export class LimbRootView {
       const S = this.data.states[stn];
       if (!S) continue;
       const k = ls && stn === ls.name ? ls.scale : 1.0;
-      for (const kind of ["root", "tip"]) {
+      for (const kind of patchKinds(this.data)) {
         const e = Math.max(Math.abs(S[kind].drawn_max_pct), Math.abs(S[kind].drawn_min_pct));
         best = Math.max(best, (e * k) / disp);
       }
@@ -606,7 +621,8 @@ export class LimbRootView {
       for (const [k, p] of Object.entries(r.patches)) {
         const a = p.positions();
         const at = (i) => (i == null ? null : [a[3 * i], a[3 * i + 1], a[3 * i + 2]].map((v) => Number(v.toFixed(3))));
-        P[k] = { visible: p.visible, n_vertices: p.st.length, drawn: p.drawn ? { state: p.drawn.state, max_pct: p.drawn.max_pct, min_pct: p.drawn.min_pct, at_max: at(p.drawn.iMax), at_min: at(p.drawn.iMin), st_max: p.st[p.drawn.iMax] - (k === "root" ? r.lb.s0 : r.lb.sT), st_min: p.st[p.drawn.iMin] - (k === "root" ? r.lb.s0 : r.lb.sT) } : null };
+        P[k] = { visible: p.visible, n_vertices: p.st.length, drawn: p.drawn ? { state: p.drawn.state, max_pct: p.drawn.max_pct, min_pct: p.drawn.min_pct, at_max: at(p.drawn.iMax), at_min: at(p.drawn.iMin), st_max: p.st[p.drawn.iMax] - patchBase(this.data, r.lb, k), st_min: p.st[p.drawn.iMin] - patchBase(this.data, r.lb, k) } : null,
+          x0_station: patchBase(this.data, r.lb, k), x_range: [p.X[0], p.X[p.X.length - 1]] };
       }
       const cur = this.anim?.limbs?.[r.sid];
       const part = typeof window !== "undefined" ? window.PX2V?.S?.byNode?.[r.node] : null;
@@ -616,6 +632,6 @@ export class LimbRootView {
         geom_same: part ? part.mesh.geometry === r.lb.part.mesh.geometry : null };
       limbs[r.node] = { sid: r.sid, sign: r.sign, serial: r.serial, diag, lines: { visible: r.lines.line.visible, n_segments: r.lines.nSegments }, patches: P, ...this._state[r.node] };
     }
-    return { loaded: !!this.data, error: this.error, poses: this.poses, lastPoseMs: this.lastPoseMs, limbs };
+    return { loaded: !!this.data, error: this.error, poses: this.poses, lastPoseMs: this.lastPoseMs, tip_exit_s_mm: this.data?.tip_exit_s_mm ?? null, limbs };
   }
 }

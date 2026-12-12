@@ -95,8 +95,43 @@ def mesh_columns():
     return out
 
 
+def _tip_exit_s():
+    """s of the tip field's exit edge (a = 0): the CAD clamp mouth since TWIN-GAB5 (the tip field file's summary exit_s),
+    182 for LIMB-ROOT's original fields."""
+    js = json.loads((SRC / "tip_full.json").read_text(encoding="utf-8"))
+    return float(js["summary"].get("exit_s", FREE_LENGTH))
+
+
+def _grip(stn, exit_s, a_min, n):
+    """TWIN-GAB5: the limb's beam strain between the free length (s 182) and the tip field's first column (exit_s + a_min):
+    the straight tip carries the same end force, M(s) = M(182) - Fn (s - 182) (docs/fe/limb_root/tip_cad.py), bending
+    linear through the thickness, every 2 mm (the stations drawn in the mesh view). x: s - 182."""
+    sys.path.insert(0, str(REPO / "docs" / "fe" / "limb_root"))
+    import tip_cad  # noqa: E402
+    L = json.loads((REPO / "docs" / "fe" / "limb_root" / "loads_tip_cad.json").read_text(encoding="utf-8"))
+    L0 = json.loads((REPO / "docs" / "fe" / "limb_root" / "loads.json").read_text(encoding="utf-8"))
+    st, st0 = L["states"][stn], L0["states"][stn]
+    hi = exit_s + a_min - FREE_LENGTH
+    xs = sorted(set([0.0] + [float(v) for v in np.arange(2.0, hi, 2.0)] + [round(hi, 5)]))
+    m182 = st0["tip_exit"]["M_Nmm"]
+    top0, bot0 = st0["tip_exit"]["top_pct"], st0["tip_exit"]["bot_pct"]
+    rows = []
+    for nn in n:
+        r = []
+        for x in xs:
+            k = tip_cad.m_at(st, FREE_LENGTH + x) / m182
+            top, bot = top0 * k, bot0 * k
+            r.append(round((top + bot) / 2 + (top - bot) / 2 * nn / 2.5, 6))
+        rows.append(r)
+    E = np.array(rows)
+    return dict(x=[round(x, 5) for x in xs], eps_pct=rows, drawn_max_pct=round(float(E.max()), 6),
+                drawn_min_pct=round(float(E.min()), 6),
+                source="beam: M(182) - Fn (s - 182) on the straight tip, bending linear in n (TWIN-GAB5, tip_cad.py)")
+
+
 def build():
     mesh = mesh_columns()
+    exit_s = _tip_exit_s()
     tip_a_min = min(c for c in mesh["tip"]["cols"] if c >= EXIT_ZONE_A - 1e-9)
     files = {}
     states = {}
@@ -120,6 +155,7 @@ def build():
                 ez = sm["exit_zone"]
                 peaks = dict(top_max_pct=ez["top_max_pct"], top_at=ez["top_at"],
                              bot_min_pct=ez["bot_min_pct"], bot_at=ez["bot_at"])
+                faces = (ez.get("max_face", "top"), ez.get("min_face", "bot"))  # TWIN-GAB5: the face each extreme is on
             xc, ec = _cut(x, e, lo, hi)
             g_max, g_min = float(np.nanmax(ec)), float(np.nanmin(ec))
             # the grid never exceeds the table's extrema (both read the same nodal solution)
@@ -129,8 +165,9 @@ def build():
             # the field files round the grid to 5 decimals: a grid value at the peak node can read up to 5e-6 points
             # over the table's 6+ decimal extremum (rear_stop_E40 0.71228 vs 0.712275); clip that rounding back
             ec = np.clip(ec, peaks["bot_min_pct"], peaks["top_max_pct"])
-            xc, ec = _insert(xc, ec, peaks["top_at"], top, peaks["top_max_pct"])
-            xc, ec = _insert(xc, ec, peaks["bot_at"], bot, peaks["bot_min_pct"])
+            fmax, fmin = faces if kind == "tip" else ("top", "bot")
+            xc, ec = _insert(xc, ec, peaks["top_at"], top if fmax == "top" else bot, peaks["top_max_pct"])
+            xc, ec = _insert(xc, ec, peaks["bot_at"], bot if fmin == "bot" else top, peaks["bot_min_pct"])
             assert np.all(np.diff(xc) > 0) and not np.isnan(ec).any()
             rec[kind] = dict(x=[round(float(v), 5) for v in xc],
                              eps_pct=[[round(float(v), 6) for v in row] for row in ec],
@@ -145,6 +182,8 @@ def build():
                 rec[kind]["source"] = js.get("source")
                 rec[kind]["geo"] = sm.get("geo")
             rec["E_MPa"] = float(sm["E1"])
+        if exit_s > FREE_LENGTH + 1e-6:
+            rec["grip"] = _grip(stn, exit_s, tip_a_min, [-2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5])
         states[stn] = rec
     res = json.loads((REPO / "docs" / "fe" / "limb" / "fe_limb_results.json").read_text(encoding="utf-8"))
     s_b = [round(float(v), 4) for v in res["states"]["latched"]["field"]["s"]]
@@ -156,9 +195,11 @@ def build():
         material_range=("E2 6.5-12 GPa, G12 2.8-4.8 GPa (assumed): compression face under the crown -0.693..-0.695 % "
                         "at full draw (LIMB-CROWN2 section 1b)"),
         frame=("s: arc length along the limb from the clamp point B (the twin rig's contract root point; LIMB-ROOT's "
-               "root frame); a = s - 182 (tip, + into the LimbClamp slot); n: offset toward the tension face"),
+               f"root frame); a = s - {exit_s:g} (tip, from the LimbClamp mouth, + into the slot); grip: x = s - 182 "
+               "(beam, between the free length and the tip field); n: offset toward the tension face"),
         n=[-2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5],
         root_s_range=[-58.0, ROOT_S_MAX], tip_a_range=[tip_a_min, 17.0], free_length_mm=FREE_LENGTH,
+        tip_exit_s_mm=exit_s,  # TWIN-GAB5: the tip field's a = 0 (the CAD clamp mouth)
         handover=(f"root s > 30 and tip a < {tip_a_min}: FE-LIMB's beam field (LIMB-ROOT beam checks: root s 30 -0.5..-2.2 %, "
                   "tip a -15 -1.7..-2.3 %; the tip's exit zone starts at a -3)"),
         case_map=CASE_MAP,

@@ -98,10 +98,61 @@ def solve():
     return rows
 
 
+def publish():
+    """Put the re-solved base rows in results.json["tip"] (what the twin pack and its test read) and keep LIMB-ROOT's
+    s-182 rows, sensitivity rows included, under results.json["tip_s182"] (never deleted). Adds the beam check at
+    a = -15 on the new frame (tip2d's own check reads the profile at the fixed s 167, which is a = -45 here)."""
+    res_p = HERE / "results.json"
+    res = json.loads(res_p.read_text(encoding="utf-8"))
+    new = json.loads(OUT_RES.read_text(encoding="utf-8"))["tip"]
+    L = json.loads(OUT_LOADS.read_text(encoding="utf-8"))
+    if "tip_s182" not in res:
+        res["tip_s182"] = res["tip"]
+    rows = []
+    for o in new:
+        o = dict(o)
+        o.pop("geo", None)  # the base geometry (CAD), now at the CAD mouth: exit_s says where a = 0 is
+        prof = L["states"][o["state"]]["profile"]
+        s_chk = EXIT_CAD - 15.0
+        tw = float(np.interp(s_chk, prof["s"], prof["top_pct"]))
+        fe = float(np.interp(-15.0, o["profile"]["a_top"], o["profile"]["eps_top"]))
+        o["beam_check_a-15"] = dict(s=s_chk, twin_top_pct=tw, fe_top_pct=fe, diff_pct=float((fe - tw) / tw * 100) if tw else None,
+                                    note="TWIN-GAB5: at s exit - 15 on the straight tip (beam M(182) - Fn (s - 182))")
+        # at the CAD mouth the moment is near zero and each face has both signs (the exit-round contact compresses the top
+        # face at a 1.5): the exit-zone extremes are taken over both faces, with the face named; LIMB-ROOT's face-only
+        # values (top face max, bottom face min) are kept as exit_zone_faces
+        pr, ez = o["profile"], dict(o["exit_zone"])
+        o["exit_zone_faces"] = ez
+        cand = []
+        for face in ("top", "bot"):
+            a, e = np.array(pr[f"a_{face}"]), np.array(pr[f"eps_{face}"])
+            z = (a >= -3.0) & (a <= 17.0)
+            i, j = int(np.argmax(np.where(z, e, -np.inf))), int(np.argmin(np.where(z, e, np.inf)))
+            cand.append((face, float(e[i]), float(a[i]), float(e[j]), float(a[j])))
+        mx = max(cand, key=lambda c: c[1])
+        mn = min(cand, key=lambda c: c[3])
+        # the profile stores a to 3 decimals: a peak on the first exit-zone column (a -2.66295) reads -2.663; put it back
+        snap = lambda a: -2.66295 if -2.6635 < a < -2.66295 else a  # noqa: E731
+        mx, mn = (mx[0], mx[1], snap(mx[2]), mx[3], mx[4]), (mn[0], mn[1], mn[2], mn[3], snap(mn[4]))
+        o["exit_zone"] = dict(ez, top_max_pct=mx[1], top_at=mx[2], max_face=mx[0], bot_min_pct=mn[3], bot_at=mn[4], min_face=mn[0],
+                              note="TWIN-GAB5: max and min over both faces in a -3..17 (top_max_pct / bot_min_pct keep their "
+                                   "names for the readers; max_face / min_face say which face)")
+        rows.append(o)
+    res["tip"] = rows
+    res["tip_note"] = (f"TWIN-GAB5 (12-12): tip re-solved with the loads at the CAD clamp mouth s {EXIT_CAD} "
+                       "(docs/fe/limb_root/tip_cad.py); LIMB-ROOT's rows at s 182 (with its mu / material / mesh rows) "
+                       "are under tip_s182")
+    res_p.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+    return rows
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "loads"
     if what == "solve":
         solve()
+    elif what == "publish":
+        for o in publish():
+            print(o["state"], o["exit_zone"]["top_max_pct"], o["exit_zone"]["bot_min_pct"], o["beam_check_a-15"]["diff_pct"])
     else:
         L = build_loads()
         old = json.loads((HERE / "loads.json").read_text(encoding="utf-8"))["states"]
