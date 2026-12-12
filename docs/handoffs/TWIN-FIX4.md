@@ -21,10 +21,16 @@ holds; what changed is marked.
   was wrong and is fixed.** In those frames the string touches the nut, but the nut is still being turned shut (−4.2° →
   0°) and the sear still rides it (2.0° → 0.04°): the sear engages at latch t 2.60. The hand-over model has the carriage
   teeth carrying the whole string there (≈ 330 N on the teeth, 0 N on the nut). So there is no sear load to evaluate.
-  The reason text that said "the reaction at the sear exists physically" now says this. Cycle peak 0.352 unchanged (no
-  force changed).
+  The reason text that said "the reaction at the sear exists physically" now says this. Item 1 changes no force. The
+  sear's cycle peak goes 0.352 → 0.406 because of item 3 (latched sear load 503 → 581 N), not item 1.
 - **Front cushion at the stow curve entry (item 0b): fixed in the sample path, limit 1.0° unchanged.** The stow
-  timeline now takes the sample nearest the curve entry exactly at the entry (same count of samples). {AXIS}
+  timeline now takes the sample nearest the curve entry exactly at the entry (same count of samples). Front cushion axis 1.18° → 0.03°. `twin_motion_check --cock` now passes tuck, slot paths and axis on p2_sized, p2_pick and p2_pick_strbal. The last one failed only because it opened on the old 11-15 mesh, and it now opens on the current mesh.
+- **One margin to know about (not a build check, not a design-lock hard limit): the cam at a 154 gr shot.** The
+  re-sized cable carries 13 % more at the shot peak (154 gr: 1245 → 1404 N). The twin's cam field for that shot is
+  linear, 498.3 MPa at 1245 N (u 0.991, FE-CAM), so it reads about 562 MPa (u ≈ 1.12) against 7075-T6's 503 MPa at the
+  new load: the H1 boss root would yield locally with the lightest bolt. At the default 250 gr it reads u 0.78 (983 N).
+  This was already only 1 % from the limit before. It is the load the CAD's knob position and TENS-OPT's cable always
+  implied, now shown, and the cam's own task owns it (ideas). Bolt speeds rise slightly: 250 gr 39.94 → 40.66 m/s.
 - Items 0 (knob cable drawing), 2 (scale cache) and 5 (release block 503 MPa) are as session 1 left them.
 
 ## Item 0: the cable at the knob
@@ -86,7 +92,25 @@ front cushion is at x −16.000, still on the straight slot (the curve starts at
 cushion −1.18°. On p2_pick the same midpoint read 0.95° (TWIN-COCK), just under the limit, because there the samples
 fall elsewhere relative to the curve start. The positions are right (0.007 mm). The fix is a sample at the curve
 entry, or a blend that follows the slot. Both change the timeline's sample grid or the playback blend, which sample
-indices across tests and specs depend on, so it is in Next steps and the 1.0° limit is unchanged.
+indices across tests and specs depend on, so session 1 left it.
+
+**Session 2: fixed.** `cycle_adapters.py _snap_curve_entry`: on the smooth timeline, in each stow_progress segment
+(catch.unstow, stow.tilt), the uniform sample nearest the curve entry is taken exactly at stow_kinematics' last
+upright key (front pin at the top of the curve, tilt 0). The number and order of samples are unchanged, and only that
+sample's u moves. The 1.0° limit is unchanged. Re-run after all session 2 changes (post and cable included):
+
+| Build (mesh) | tuck: held stowed lever vs CAD | worst off slot | worst cushion axis | hand-over | verdict tuck / paths / axis |
+|---|---|---|---|---|---|
+| p2_sized (12-07_final) | −7.0026 vs −7.0134° (+0.011) | 0.018 mm (closer cushion) | front **0.03°**, closer 0.11°, rear 0.00° | fail 0 | PASS / PASS / PASS |
+| p2_pick (12-07_final) | −7.0026 vs −7.0134° (+0.011) | 0.018 mm | front 0.03°, closer 0.11° | fail 0 | PASS / PASS / PASS |
+| p2_pick_strbal (11-15, as served before) | −7.0026 vs −119.6433° (the 11-15 mesh's lever, drawn before the stow existed) | pins 0.016 mm (the old mesh has no cushions) | none to measure | fail 97 (old sliders) | FAIL / PASS / FAIL |
+| p2_pick_strbal (12-07_final, as served now) | −7.0026 vs −7.0134° (+0.011) | 0.018 mm | front 0.03°, closer 0.11° | fail 0 | PASS / PASS / PASS |
+
+`audit_out/twin_motion/{p2_sized,p2_pick,p2_pick_strbal}_fix4b.json`, `p2_pick_strbal_finalmesh.json`. The only cause
+on p2_pick_strbal was its mesh. `meshes/index.json` gave it no entry, so the page fell back to the 11-15 export (CAD-01,
+before the stow and the cushions). Its kinematics equal p2_pick's (it differs only in the cam's mass in the shot), so
+it now opens on `px2_2026-12-07_final` like the other two builds (Decision 12). Jumps: 1 per build (the trigger at
+release, 11.3–11.7 mm), pre-existing.
 
 **Cause, by number.** It is the build, not the mesh. `p2_sized.json` had no `stow.arc_centre_x_B`, so stow_kinematics
 placed the curve by its brace rule (catch + dx). The other three candidates:
@@ -109,9 +133,7 @@ The crank margin 1.09 mm is the CAD curve's own value (Run 1 docs/stow/stow.md 1
 It is 9 % above its 1.0 mm limit, which is unchanged.
 
 **Every selectable build.** The selector offers `p2_pick`, `p2_pick_strbal` and `p2_sized` (`build.list_builds`).
-p2_pick and p2_pick_strbal already carry the machined curve (TWIN-COCK passed on p2_pick). The check on p2_sized "after" is
-recorded below. One motion check takes 28.5 min on this PC under the merge load, so the p2_pick and p2_pick_strbal
-re-runs are in Next steps.
+All three pass after session 2 (table above).
 
 ## Item 3: the cable post from the CAD, cable re-sized (option (c), done)
 **Session 1** (kept): the post at the CAD knob with the same cable makes the bow 16 % weaker (stored 14.55 → 12.22 J)
@@ -254,7 +276,13 @@ teeth. The sear, trigger and release block carry no load at samples 127–130: t
 Fixed: the reason text in `px2_twin/core/cycle_adapters.py` (the frames where latch_contact does not evaluate the
 trigger group and names the nut) now says the string touches the nut, the nut is not latched yet, the teeth carry the
 string, with the hand-over's force on the nut. TWIN-GAB4's handoff line 118 ("before the latch closes the channel
-is absent") is right as written and is unchanged. Cycle peak 0.352: no force or field changed, so it cannot move.
+is absent") is right as written and is unchanged. Cycle peak: item 1 changes no force or field. The sear's
+peak u was 0.352. With item 3's cable it is 0.406 (first latched frame, sample 130; held 0.391), in proportion to the
+latched N_ns 503 → 581 N (`scratch/fix4/fe_peak.py`, the page's own `compute_fe_scales` on the new p2_sized timeline).
+
+One inconsistency is left, as an idea. The NutV2 field is already loaded at samples 127–128 (u 0.459), because the
+contract's `string_on_nut` force follows latch_contact's "nut" holder (draw_force's string force) while the hand-over
+puts 0 N on the nut. That overstates the nut, so it errs on the safe side. The nut's peak is the same held value.
 
 ## Item 4: the strings round the cams to their attach points, end eyes (done)
 `px2_twin/api/server.py cam_ends()` serves CAD-STR's string ends in the cam frame. They are read from
@@ -287,7 +315,7 @@ post circles clear the tracks (primary post edge 13.5–13.7 mm from its track, 
 Checks (stated 0.5 mm): end start = wrap end (0 by construction: both are the track's index 0 under the same pose); eye
 points on the post circle (0 by construction); one check added to `px2_twin/web/3d/test_string_wrap.py` (`end_join`,
 `eye_on_post` ≤ 0.5 mm over every sample, 4 ends seen). The wrap angle and drawn-on-track checks are the existing
-ones (unchanged). {BROWSER}
+ones (unchanged). Browser run (session 2, p2_pick, every sample, both sides): `end_join` 2e-14 mm, `eye_on_post` 3e-14 mm, 4 ends seen; the existing wrap checks still pass (cam wrap vs string model 0.020 mm, knob loop 0.003 mm, knob join 0.0003 mm, 6 wrap tubes visible) (`audit_out/string_wrap_browser.json`).
 
 ## Decisions
 1. **Item 0: correct the drawing now, keep the sim post (item 3 stopped).** Alternatives were (a) to wait for item 3
@@ -330,6 +358,15 @@ ones (unchanged). {BROWSER}
     cushion angle along the slot, has to be ported to both `playback.js` and the motion check. Snapping keeps the sample
     count and indices; only that sample's u moves, by less than half a grid step, and only on the smooth timeline the
     viewer plays.
+12. **Item 0b: p2_pick_strbal opens on the current mesh.** It had no entry in `meshes/index.json` and fell back to the
+    11-15 export, which was drawn before the stow and the cushions existed. Its tuck, slot and axis numbers on the current
+    mesh equal p2_pick's (it differs from p2_pick only in the cam's mass in the shot). The alternative was to report
+    "mesh only" and leave the selector showing an untucked lever on that build. Gabriel asked for every selectable build.
+13. **Item 3: switch despite the cam field at 154 gr.** The coordinator's stop rule names the hard checks and the floor.
+    All hard checks pass, the floor is 12.03 J and the design-lock hard limits hold (nut force at E40 about 419 N at
+    full draw and 456 N at the rear stop against 600 N; strain 0.749 %; hand 85.4 N). The cam's u ≈ 1.12 at a 154 gr
+    shot is the physical bow's load (the CAD's knob with the cable TENS-OPT sized), not a twin artefact. Keeping the old
+    post would hide it. It is reported first in the verdict and goes to the cam owner.
 
 ## Tests
 Session 1:
@@ -337,7 +374,13 @@ Session 1:
 - `tools/twin_motion_check.py --cock` on p2_sized, before / after the stow curve (`audit_out/twin_motion/p2_sized_{before,after}.json`).
 
 Session 2:
-{TESTS2}
+- `tests/test_line_endings.py tests/test_fe_trig.py tests/test_twin_motion_check.py tests/test_build_cache_key.py
+  tests/test_string_model.py`: 28 passed.
+- `px2_twin/web/3d/test_string_wrap.py` (browser, carries the item 0 and item 4 checks): 1 passed.
+- `tests/test_twin_ui.py -k "mechanism or cam_frame"` (server.py's mechanism_geometry with cam_ends): 2 passed.
+- `tools/twin_motion_check.py` (cock + hand-over) on p2_sized, p2_pick, p2_pick_strbal: all PASS (item 0b table).
+- p2_sized build with the new post and cable: 48 PASS, 6 WARN, 1 FAIL (`latch_convergence`, the same on main).
 
 ## Next steps
-{NEXT}
+Nothing is left in this task's acceptance. Follow-ups outside it are in the result block's ideas: the cam H1 root at a
+154 gr shot (u about 1.12 with the CAD-true cable), and the NutV2 field loaded at 127–128 while the teeth hold the string.
