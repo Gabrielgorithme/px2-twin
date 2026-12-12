@@ -25,7 +25,7 @@ import tip2d as TP  # noqa: E402
 
 OUTD = R.REPO / "data" / "fe_fields" / "limb_root"
 STATES = ["brace", "full", "rear_stop", "shot", "full_E40", "rear_stop_E40"]
-ROOT_GEO = "b3_drawn"  # LIMB-CROWN pick as drawn (was "cad": R 40 + Fillet2 blends)
+ROOT_GEO = "f_R300e"  # LIMB-CROWN2 pick as drawn (R 300 to 4.0 deg, head 23.3 mm; was "b3_drawn", before that "cad")
 CROWN_RES = HERE.parent / "limb_crown" / "results.json"
 
 
