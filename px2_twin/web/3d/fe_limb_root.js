@@ -272,7 +272,8 @@ export class LimbRootView {
     if (key === this.indexKey) return false;
     let len = 0;
     for (const p of this.patchList) if (p.visible) len += p.ix.length;
-    const I = new Uint32Array(len);
+    // 16-bit indices when they fit (four limbs' patches: ~2,600 vertices): gl.UNSIGNED_SHORT, half the index bytes
+    const I = this.patchMesh.geometry.attributes.position.count < 65536 ? new Uint16Array(len) : new Uint32Array(len);
     let o = 0;
     for (const p of this.patchList) if (p.visible) { for (let i = 0; i < p.ix.length; i++) I[o + i] = p.ix[i] + p.v0; o += p.ix.length; }
     this.patchMesh.geometry.setIndex(new THREE.BufferAttribute(I, 1));
