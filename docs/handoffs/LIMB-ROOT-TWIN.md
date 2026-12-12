@@ -207,6 +207,21 @@ same order as the limb mesh's own deformation. Nothing is synced while FE stress
    of continuation 3, on 79cab31a before 11 (c), had the whole tip patch 11-16 mm off) would now show as
    `current: false`.
 
+13. **The root drawn on LIMB-CROWN's crown, its tables from LIMB-CROWN (continuation 5, after the merge failure).**
+   While this branch waited, LIMB-CROWN merged: it re-solved the root on the drawn rocker crown and rewrote
+   `data/fe_fields/limb_root/root_<state>.json` (source "LIMB-CROWN", `summary.geo` b3_drawn, summary rows from
+   `docs/fe/limb_crown/results.json`, `contact_strain` now LIMB-CROWN's bending + surface-term decomposition with a
+   verdict, no converged third-mesh value any more). Main was merged into this branch and the pack rebuilt from those
+   files: the root's tables are now LIMB-CROWN's rows (`test_twin_file_is_current_and_peaks_equal_tables` reads them
+   there; the tip still from LIMB-ROOT's `results.json`), the root mesh lines come from the same b3_drawn deck, and the
+   panel quotes LIMB-CROWN's crown figure and verdict instead of the superseded −0.99 % "over 0.77 % if the rule
+   applies". The field files round the grid to 5 decimals, which put one grid value 5e-6 points over its table's
+   extremum (rear_stop_E40 0.71228 against 0.712275): the builder clips the grid to the table extrema before inserting
+   them. Alternatives: keep LIMB-ROOT's R 40 tables (rejected: LIMB-CROWN's established file supersedes them and the
+   field files on main are the new crown's); quote both crowns (rejected: the R 40 crown no longer exists in the CAD).
+   The patch index is 16-bit (four limbs' patches hold about 2,600 vertices), a free halving of the index bytes on the
+   FE-on step.
+
 ## Tests
 Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader):
 - `px2_twin/web/3d/test_limb_root_twin.py -k browser` on commit "eight patches in one mesh": **passed** (20 min,
