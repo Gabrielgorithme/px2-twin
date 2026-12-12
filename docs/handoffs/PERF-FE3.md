@@ -69,8 +69,10 @@ footprints (non-antialiased depth pass):
 | main + LIMB-ROOT-TWIN + PERF-FE3 | 1 | passed | 680 / 629.5 | **0.926** |
 | main + LIMB-ROOT-TWIN + PERF-FE3 | 2 | passed | 656 / 629.5 | **0.960** |
 | main + LIMB-ROOT-TWIN + PERF-FE3 | 3 | passed | 660.5 / 636 | **0.963** |
+| main + LIMB-ROOT-TWIN + PERF-FE3 | 4 | passed | 662.5 / 632.1 | **0.954** |
+| main + LIMB-ROOT-TWIN + PERF-FE3 | 5 | passed | 648.5 / 631.5 | **0.974** |
 | **main + PERF-FE3: median of 5** | | | | **0.955** (spread 0.056) |
-| **main + LIMB-ROOT-TWIN + PERF-FE3: median of 3** | | | | **0.960** (spread 0.037) |
+| **main + LIMB-ROOT-TWIN + PERF-FE3: median of 5** | | | | **0.960** (spread 0.048) |
 LIMB-ROOT-TWIN tree: scratch worktree at `d8c6c9f2` (run2/LIMB-ROOT-TWIN with main merged) with this branch's `fe_stress.js` cull applied; its limb overlay material stays double-sided (feCull 0).
 Before (session 1, same gate, no cull): 1.105–1.153 over seven LIMB-ROOT-TWIN runs, 1.088 / 1.123 from the probe on main.
 
