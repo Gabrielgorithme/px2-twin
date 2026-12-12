@@ -273,7 +273,7 @@ function setCutaway(name) {
 function boltPoint() {
   const b = S.shot?.bolt;
   if (!b || !S.shot.boltVisible) return null;
-  return new THREE.Vector3(b.design.length_mm / 2, 0, 0).applyMatrix4(b.group.matrix).toArray();
+  return new THREE.Vector3(b.design.length_mm / 2, 0, 0).applyMatrix4(b.drawn ? b.drawn.matrix : new THREE.Matrix4()).applyMatrix4(b.group.matrix).toArray(); // FIX-TWIN11: the drawn bolt (display pose)
 }
 
 // ---------------------------------------------------------------- geometry
