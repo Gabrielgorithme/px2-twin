@@ -128,6 +128,8 @@ export class LimbRootView {
     this.smooth = false; // the material's shading is smooth: the posed patches need vertex normals
     this.lastPoseMs = 0;
     this.poses = 0;
+    this.patchMeshes = []; // one per limb (FIX-PERF2), built by _merge
+    this.patchList = [];
     this._state = {};
   }
 
@@ -233,52 +235,132 @@ export class LimbRootView {
     }
     // placed in the shared patch mesh by _merge (v0: its first vertex there)
     const p = { kind, node: lb.node, X, ringN: R.map((r) => Math.max(-RR, Math.min(RR, r[0] / (RR + LIFT) * RR))), ...pts, ix, v0: 0, visible: false, painted: null };
-    p.positions = () => this.patchMesh.geometry.attributes.position.array.subarray(3 * p.v0, 3 * (p.v0 + p.st.length));
+    p.positions = () => p.pos.array.subarray(3 * (p.base + p.v0), 3 * (p.base + p.v0 + p.st.length));
     return p;
   }
 
-  // All the limbs' root and tip patches in ONE mesh (one draw call: in SwiftShader each extra draw of the FE material
-  // cost ~4 ms of a sample step, LIMB-ROOT-TWIN decision 9); the index holds the shown patches only.
-  _merge() {
-    const P = [];
-    for (const r of this.rigs.values()) P.push(r.patches.root, r.patches.tip);
-    let n = 0;
-    for (const p of P) { p.v0 = n; n += p.st.length; p.painted = null; }
-    const pos = new Float32Array(3 * n);
-    for (const p of P) pos.set(p.P0, 3 * p.v0);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    g.setAttribute("feU", new THREE.BufferAttribute(new Float32Array(n), 1)); // |eps| / display allowable
-    g.setAttribute("feFlag", new THREE.BufferAttribute(new Float32Array(n), 1)); // 0: plain (not held, not masked)
-    if (this.patchMesh) { this.group.remove(this.patchMesh); this.patchMesh.geometry.dispose(); }
-    const mesh = new THREE.Mesh(g, this.mat || undefined);
-    mesh.visible = false;
-    mesh.name = "limbroot:patches";
-    mesh.matrixAutoUpdate = false;
-    mesh.raycast = noRaycast; // picking stays on the limb
-    mesh.frustumCulled = false;
-    // drawn before the opaque parts: the limb's pixels under the patch then fail the depth test instead of being shaded
-    // twice (in SwiftShader that second shading, not the vertices or the draw call, was the patches' step cost)
-    mesh.renderOrder = -1;
-    this.group.add(mesh);
-    this.patchMesh = mesh;
-    this.patchList = P;
-    this.indexKey = null;
-    for (const r of this.rigs.values()) { r.serial = -1; r.normals = false; }
+  // FIX-PERF2: each limb's root and tip patches ride in the tail of that limb's OWN position and normal buffers, which
+  // the limb's deformation uploads at every sample step anyway; the attributes keep count = the limb's vertices, so the
+  // limb (its draw, normals, bounds, picking, FE field) sees only its own vertices, and the patch mesh draws the tail by
+  // its index. Posing the patches then adds no GL upload to a sample step (perf gate fe_uploads_per_step_vs_off = 0:
+  // a separate patch buffer cost 2 bufferSubData per step, position + normal). null when the limb's buffers do not
+  // match its rig (the patches then get their own buffers, as before).
+  _extend(lb, m) {
+    const g = lb.part.mesh.geometry;
+    const nL = lb.st.length;
+    const pos0 = g.attributes.position;
+    let ext = g.userData.limbRootExt;
+    if (ext && ext.nL === nL && ext.m === m && pos0 === ext.pos && g.attributes.normal === ext.nor) return ext;
+    if (!pos0 || pos0.count !== nL || pos0.isInterleavedBufferAttribute) return null;
+    const P = new Float32Array(3 * (nL + m));
+    P.set(pos0.array.subarray(0, 3 * nL));
+    const n0 = g.attributes.normal;
+    const N = new Float32Array(3 * (nL + m));
+    if (n0 && n0.count === nL && !n0.isInterleavedBufferAttribute) N.set(n0.array.subarray(0, 3 * nL));
+    const pos = new THREE.BufferAttribute(P, 3).setUsage(pos0.usage);
+    const nor = new THREE.BufferAttribute(N, 3);
+    if (n0) nor.setUsage(n0.usage);
+    pos.count = nL; // the limb's own vertices; the tail is the patches'
+    nor.count = nL;
+    g.setAttribute("position", pos);
+    g.setAttribute("normal", nor);
+    if (!n0 || n0.count !== nL) g.computeVertexNormals();
+    ext = { nL, m, pos, nor };
+    g.userData.limbRootExt = ext;
+    return ext;
   }
 
-  _setIndex() {
-    const key = this.patchList.map((p) => (p.visible ? 1 : 0)).join("");
-    if (key === this.indexKey) return false;
+  // One patch mesh per limb (its root and tip; the limb's buffers are per limb, so one draw call each). The colour of
+  // every LIMB-ROOT state is laid out once in one interleaved buffer (stride = the number of states); a state change
+  // switches the feU attribute's offset, which uploads nothing (a repaint was a bufferSubData at each state change).
+  _merge() {
+    for (const m of this.patchMeshes) this.group.remove(m); // geometries share the limbs' buffers: never disposed
+    this.patchMeshes = [];
+    this.patchList = [];
+    const states = Object.keys(this.data.states);
+    for (const r of this.rigs.values()) {
+      const P = [r.patches.root, r.patches.tip];
+      let n = 0;
+      for (const p of P) { p.v0 = n; n += p.st.length; p.painted = null; p.drawn = null; }
+      const ext = this._extend(r.lb, n);
+      const base = ext ? ext.nL : 0;
+      const pos = ext ? ext.pos : new THREE.BufferAttribute(new Float32Array(3 * n), 3);
+      const nor = ext ? ext.nor : new THREE.BufferAttribute(new Float32Array(3 * n), 3);
+      for (const p of P) { p.base = base; p.pos = pos; p.nor = nor; pos.array.set(p.P0, 3 * (base + p.v0)); }
+      pos.needsUpdate = true;
+      const nV = base + n;
+      const ib = new THREE.InterleavedBuffer(new Float32Array(nV * states.length), states.length); // |eps| / display allowable
+      r.feU = {};
+      states.forEach((stn, k) => {
+        for (const p of P) this._paint(p, stn, ib.array, k, states.length);
+        r.feU[stn] = new THREE.InterleavedBufferAttribute(ib, 1, k);
+      });
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", pos);
+      g.setAttribute("normal", nor);
+      g.setAttribute("feU", r.feU[states[0]]);
+      g.setAttribute("feFlag", new THREE.BufferAttribute(new Float32Array(nV), 1)); // 0: plain (not held, not masked)
+      const mesh = new THREE.Mesh(g, this.mat || undefined);
+      mesh.visible = false;
+      mesh.name = `limbroot:patches:${r.node}`;
+      mesh.matrixAutoUpdate = false;
+      mesh.raycast = noRaycast; // picking stays on the limb
+      mesh.frustumCulled = false;
+      // drawn before the opaque parts: the limb's pixels under the patch then fail the depth test instead of being shaded
+      // twice (in SwiftShader that second shading, not the vertices or the draw call, was the patches' step cost)
+      mesh.renderOrder = -1;
+      this.group.add(mesh);
+      this.patchMeshes.push(mesh);
+      this.patchList.push(...P);
+      r.patchMesh = mesh;
+      r.shownState = states[0];
+      r.indexKey = null;
+      r.serial = -1;
+      r.normals = false;
+    }
+  }
+
+  _setIndex(r) {
+    const P = [r.patches.root, r.patches.tip];
+    const key = P.map((p) => (p.visible ? 1 : 0)).join("");
+    if (key === r.indexKey) return false;
     let len = 0;
-    for (const p of this.patchList) if (p.visible) len += p.ix.length;
-    // 16-bit indices when they fit (four limbs' patches: ~2,600 vertices): gl.UNSIGNED_SHORT, half the index bytes
-    const I = this.patchMesh.geometry.attributes.position.count < 65536 ? new Uint16Array(len) : new Uint32Array(len);
+    for (const p of P) if (p.visible) len += p.ix.length;
+    const g = r.patchMesh.geometry;
+    // 16-bit indices when they fit: gl.UNSIGNED_SHORT, half the index bytes
+    const I = g.attributes.feFlag.count < 65536 ? new Uint16Array(len) : new Uint32Array(len);
     let o = 0;
-    for (const p of this.patchList) if (p.visible) { for (let i = 0; i < p.ix.length; i++) I[o + i] = p.ix[i] + p.v0; o += p.ix.length; }
-    this.patchMesh.geometry.setIndex(new THREE.BufferAttribute(I, 1));
-    this.indexKey = key;
+    for (const p of P) if (p.visible) { const b = p.base + p.v0; for (let i = 0; i < p.ix.length; i++) I[o + i] = p.ix[i] + b; o += p.ix.length; }
+    g.setIndex(new THREE.BufferAttribute(I, 1));
+    r.indexKey = key;
     return true;
+  }
+
+  // Smooth shading: the patches' vertex normals (area-weighted face normals, as BufferGeometry.computeVertexNormals),
+  // written to the tail of the limb's normal buffer only (computeVertexNormals would zero the limb's own normals).
+  _normals(r) {
+    const P = [r.patches.root, r.patches.tip];
+    const A = P[0].pos.array, N = P[0].nor.array;
+    for (const p of P) N.fill(0, 3 * (p.base + p.v0), 3 * (p.base + p.v0 + p.st.length));
+    const ab = new THREE.Vector3(), cb = new THREE.Vector3(), pa = new THREE.Vector3(), pb = new THREE.Vector3(), pc = new THREE.Vector3();
+    for (const p of P) {
+      if (!p.visible) continue;
+      const b = p.base + p.v0, ix = p.ix;
+      for (let i = 0; i < ix.length; i += 3) {
+        const va = b + ix[i], vb = b + ix[i + 1], vc = b + ix[i + 2];
+        pa.fromArray(A, 3 * va); pb.fromArray(A, 3 * vb); pc.fromArray(A, 3 * vc);
+        cb.subVectors(pc, pb); ab.subVectors(pa, pb); cb.cross(ab);
+        for (const v of [va, vb, vc]) { N[3 * v] += cb.x; N[3 * v + 1] += cb.y; N[3 * v + 2] += cb.z; }
+      }
+    }
+    for (const p of P) {
+      for (let v = p.base + p.v0, e = v + p.st.length; v < e; v++) {
+        const x = N[3 * v], y = N[3 * v + 1], z = N[3 * v + 2], l = Math.hypot(x, y, z);
+        const q = l || 1; // Vector3.normalize()
+        N[3 * v] = x / q; N[3 * v + 1] = y / q; N[3 * v + 2] = z / q;
+      }
+    }
+    P[0].nor.needsUpdate = true;
   }
 
   _lines(anim, lb, sign) {
@@ -347,12 +429,13 @@ export class LimbRootView {
   }
 
   // ---------------------------------------------------------------- painting
-  _paint(p, stn) {
-    const key = stn; // bands, edge and legend-true are the material's uniforms: a repaint only on a state change
-    if (p.painted === key) return;
+  // State stn's |eps| / display allowable at the patch's vertices, into slot k of the rig's interleaved feU buffer (A,
+  // stride S); called once per state when the patch mesh is built (_merge). Bands, edge and legend-true are the
+  // material's uniforms.
+  _paint(p, stn, A, k0, S) {
     const F = this.data.states[stn][p.kind];
     const x = F.x, E = F.eps_pct, nLev = this.data.n;
-    const fu = this.patchMesh.geometry.attributes.feU.array.subarray(p.v0, p.v0 + p.st.length);
+    const o = p.base + p.v0;
     const m = p.ringN.length;
     const disp = this.data.display_allowable_pct;
     let vMax = -Infinity, vMin = Infinity, iMax = 0, iMin = 0;
@@ -373,21 +456,31 @@ export class LimbRootView {
         const v = i * m + j;
         if (eps > vMax) { vMax = eps; iMax = v; }
         if (eps < vMin) { vMin = eps; iMin = v; }
-        fu[v] = Math.abs(eps) / disp;
+        A[(o + v) * S + k0] = Math.abs(eps) / disp;
       }
     }
-    this.patchMesh.geometry.attributes.feU.needsUpdate = true;
-    p.painted = key;
-    p.drawn = { state: stn, max_pct: vMax, min_pct: vMin, iMax, iMin };
+    (p.drawnBy ||= {})[stn] = { state: stn, max_pct: vMax, min_pct: vMin, iMax, iMin };
+  }
+
+  // Show state stn on the rig's patches: the feU attribute at that state's offset (no upload), and its drawn extrema.
+  _showState(r, stn) {
+    if (r.shownState !== stn) {
+      r.patchMesh.geometry.setAttribute("feU", r.feU[stn]);
+      r.shownState = stn;
+    }
+    for (const p of Object.values(r.patches)) {
+      p.painted = stn;
+      p.drawn = p.drawnBy[stn];
+    }
   }
 
   _pose(anim, r) {
     const lb = r.lb;
     if (r.serial === lb.poseSerial && (!this.smooth || r.normals)) return false;
     for (const p of Object.values(r.patches)) anim.poseLimbPoints(lb, p.P0, p.st, p.off, p.positions());
-    this.patchMesh.geometry.attributes.position.needsUpdate = true;
+    r.patches.root.pos.needsUpdate = true; // the limb's own position buffer (FIX-PERF2): one upload with the limb's
     // flat shading (the FE view's choice when its parts draw flat) takes its normals from the screen: none to compute;
-    // smooth: the shared mesh's normals once per sync (sync), after every limb is posed
+    // smooth: this rig's patch normals in sync (_normals), after it is posed
     r.normals = this.smooth;
     const la = r.lines.line.geometry.attributes.position;
     anim.poseLimbPoints(lb, r.lines.P0, r.lines.st, r.lines.off, la.array);
@@ -402,7 +495,7 @@ export class LimbRootView {
     if (!m) return;
     this.mat = m;
     this.smooth = !m.flatShading;
-    if (this.patchMesh && this.patchMesh.material !== m) this.patchMesh.material = m;
+    for (const pm of this.patchMeshes) if (pm.material !== m) pm.material = m;
   }
 
   // Before every render. feOn: the FE stress colours are shown; mesh: the FE mesh overlay's material, or null (off).
@@ -428,19 +521,18 @@ export class LimbRootView {
       const stn = sum ? this.data.case_map[sum.load_case] || null : null;
       const vis = r.lb.part.mesh.visible && !r.lb.part.hiddenFor;
       const show = feOn && !!stn && vis && !!this.mat;
-      for (const p of Object.values(r.patches)) {
-        p.visible = show;
-        if (show) this._paint(p, stn);
-      }
+      for (const p of Object.values(r.patches)) p.visible = show;
+      if (show) this._showState(r, stn);
       r.lines.line.visible = !!mesh && vis;
       if (mesh && r.lines.line.material !== mesh) r.lines.line.material = mesh;
-      if (show || (mesh && vis)) posed = this._pose(anim, r) || posed;
+      const rPosed = show || (mesh && vis) ? this._pose(anim, r) : false;
+      posed = rPosed || posed;
+      const reindexed = this._setIndex(r);
+      r.patchMesh.visible = show;
+      if ((rPosed || reindexed) && this.smooth && show) this._normals(r);
       this._state[r.node] = { limb: r.sid, case: sum?.load_case ?? null, state: stn, shown: show, sign: r.sign,
         reason: feOn && !stn ? `no LIMB-ROOT state beside ${sum?.load_case ?? "this case"}: root and tip stay masked (dark grey)` : null };
     }
-    const reindexed = this._setIndex();
-    this.patchMesh.visible = this.patchList.some((p) => p.visible);
-    if ((posed || reindexed) && this.smooth && this.patchMesh.visible) this.patchMesh.geometry.computeVertexNormals();
     this.group.visible = !!feOn;
     this.meshGroup.visible = !!mesh;
     if (posed) {

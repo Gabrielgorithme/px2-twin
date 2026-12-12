@@ -2627,6 +2627,69 @@
    ]
   },
   {
+   "id": "FIX-PERF2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py",
+   "title": "Main red on test_perf.py since 12-12 16:30: find the cause by number among PERF-FE3, CAD-SYNC2 and LIMB-ROOT-TWIN and fix it in code or data; no test or budget changed, no visual change",
+   "spec": "run2/specs/FIX-PERF2.md; run2_state/MAIN_RED.md; docs/handoffs/LIMB-ROOT-TWIN.md; docs/handoffs/PERF-FE3.md; run2/DESIGN_LOCK.md section 1",
+   "acceptance": [
+    "test_perf.py passes alone on the branch twice, with the failing assertion, its value before and after and the cause named; test_fe_tex.py passes and the FE gate ratio stays well under 1.15.",
+    "No test, budget, threshold or gate changed; what the view shows unchanged; docs/handoffs/FIX-PERF2.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-GAB5",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FIX-PERF2"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py",
+   "title": "Gabriel's twin list 12-12: limb colours ramp with the real load (stuck at full draw today); limb tip field and mesh moved about 30 mm to the CAD clamp; weak-point colour mode (each part against its own maximum); simpler menu (mesh Off/Auto/Black/White)",
+   "spec": "run2/specs/TWIN-GAB5.md; docs/handoffs/LIMB-ROOT-TWIN.md; docs/handoffs/LIMB-ROOT.md; docs/handoffs/FE-LIMB.md; docs/handoffs/TWIN-GAB4.md; run2/DESIGN_LOCK.md section 1",
+   "acceptance": [
+    "Limb colour at brace, mid draw, full draw and rear stop matches the twin's own limb strain at those samples (table); dense tip mesh within 0.5 mm of the CAD clamp mouth and limb end on all four limbs; tip re-solved with the loads at the real clamp exit (old/new table).",
+    "Weak-point mode with a legend that says it is not a margin; one mesh control Off/Auto/Black/White; nothing reachable today is lost; default colours otherwise unchanged.",
+    "No test, budget or threshold changed; test_perf.py passes; screenshots; docs/handoffs/TWIN-GAB5.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-STRINGS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FIX-PERF2"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_string_wrap.py px2_twin/web/3d/test_perf.py",
+   "title": "Strings and cables look like the real ones (Gabriel 12-12): twisted strands, servings with real thread and diameters at the real places, two-leg eyes, colours in one data file",
+   "spec": "run2/specs/TWIN-STRINGS.md; docs/handoffs/STR-SIZE.md; docs/handoffs/STR-MODEL-CAD.md; docs/handoffs/TWIN-FIX4.md; run2/DESIGN_LOCK.md section 1",
+   "acceptance": [
+    "Bare and served lengths drawn at STR-SIZE's diameters (within 2 %), serving start/end table with each source or 'assumed'; the detail does not slide along the cord as it moves.",
+    "Only strings and cables change look; no sim number, test or budget changed; test_perf.py and test_string_wrap.py pass; screenshots; docs/handoffs/TWIN-STRINGS.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-MOVE3",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-1212"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_fe_move.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py",
+   "title": "Moving loads on the two outer plates, as on the mid plates (Gabriel 12-12): influence lines along the slots plus the fixed pivot loads, on the 12-12 CAD",
+   "spec": "run2/specs/FE-MOVE3.md; docs/handoffs/FE-MOVE.md; docs/handoffs/FE-MOVE2.md; docs/handoffs/FE-COCK.md; docs/fe/CALCULIX.md",
+   "acceptance": [
+    "The outer plates' stress follows the pins through the cocking; slow-slide check at the unchanged limits, two densities at the peak, and the rear stop compared with FE-COCK's field (table).",
+    "Highest stress over the cycle with place, time and margin; no test, budget or threshold changed; docs/handoffs/FE-MOVE3.md with ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
