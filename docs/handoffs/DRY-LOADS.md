@@ -402,4 +402,4 @@ stop: with the stiffest tip pad Tp is still 1192 N, 1.8x the shot's 664 N.
 
 ## Tests
 
-`C:SERSGABRI.VENVSPX2-TWINSCRIPTSPYTHON.EXE -M PYTEST TESTS/TEST_LINE_ENDINGS.PY PX2_TWIN/SIMS/SHOT_DYNAMICS/TEST_PAST_BRACE.PY PX2_TWIN/SIMS/SHOT_DYNAMICS/TEST_SIM.PY`: 19 PASSED (197 S). NO PACKAGE CODE WAS CHANGED (SCRIPTS ONLY UNDER DOCS/DRYFIRE/), SO NO OTHER PACKAGE TESTS APPLY.
+`C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest tests/test_line_endings.py px2_twin/sims/shot_dynamics/test_past_brace.py px2_twin/sims/shot_dynamics/test_sim.py`: 19 passed (197 s). No package code was changed (scripts only under docs/dryfire/), so no other package tests apply.
