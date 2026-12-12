@@ -250,15 +250,28 @@ export function cadCentreline(loop, root, tip) {
 
 // ------------------------------------------------------------------ tubes
 // Tube along a 3D polyline, rings in the plane bisecting each corner (mitre, scale capped at 2).
-function tubePositions(pts, r, radial, out) {
+// TWIN-STRINGS: r is one radius or one per point (served / bare diameters); u (optional) is the cord's own
+// coordinate per point (mm, data/string_look.json u_axis), written as the 4th float of each vertex (TUBE_STRIDE), in the
+// same buffer as the position: the strand and serving detail costs no extra buffer upload.
+const TUBE_STRIDE = 4;
+function tubePositions(pts, r, radial, out, u = null) {
   const n = pts.length;
   const V = pts.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
   const T = [];
+  // TWIN-STRINGS: a repeated point (zero-length segment, e.g. the string centre in the return and shot samples) takes
+  // the direction of the nearest real segment on each side, so its ring is neither collapsed nor doubled by the mitre.
+  const seg = [];
+  for (let i = 0; i + 1 < n; i++) {
+    const d = V[i + 1].clone().sub(V[i]);
+    seg.push(d.lengthSq() > 1e-18 ? d.normalize() : null);
+  }
+  const prevDir = [], nextDir = [];
+  for (let i = 0, last = null; i < n; i++) { prevDir.push(last); if (i < n - 1 && seg[i]) last = seg[i]; }
+  for (let i = n - 1, last = null; i >= 0; i--) { nextDir[i] = last; if (i > 0 && seg[i - 1]) last = seg[i - 1]; }
   for (let i = 0; i < n; i++) {
-    const a = i > 0 ? V[i].clone().sub(V[i - 1]).normalize() : null;
-    const b = i < n - 1 ? V[i + 1].clone().sub(V[i]).normalize() : null;
-    T.push(a && b ? a.clone().add(b).normalize() : (a || b).clone());
-    if (T[i].lengthSq() < 1e-12) T[i] = (b || a).clone();
+    const a = prevDir[i], b = nextDir[i];
+    T.push(a && b ? a.clone().add(b).normalize() : (a || b || new THREE.Vector3(1, 0, 0)).clone());
+    if (T[i].lengthSq() < 1e-12) T[i] = (b || a || new THREE.Vector3(1, 0, 0)).clone();
   }
   // parallel-transported normal
   let N = Math.abs(T[0].z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
@@ -271,25 +284,35 @@ function tubePositions(pts, r, radial, out) {
       N.sub(T[i].clone().multiplyScalar(N.dot(T[i]))).normalize();
     }
     const Bn = T[i].clone().cross(N).normalize();
+    const ri = typeof r === "number" ? r : r[i], ui = u ? u[i] : 0;
     let sc = 1;
-    if (i > 0 && i < n - 1) {
-      const a = V[i].clone().sub(V[i - 1]).normalize();
+    if (i > 0 && i < n - 1 && prevDir[i] && nextDir[i]) {
+      const a = prevDir[i];
       const c = Math.abs(a.dot(T[i]));
       sc = c > 0.5 ? 1 / c : 2;
     }
     for (let j = 0; j < radial; j++) {
       const th = (2 * Math.PI * j) / radial;
-      const cx = Math.cos(th) * r * sc, cy = Math.sin(th) * r * sc;
+      const cx = Math.cos(th) * ri * sc, cy = Math.sin(th) * ri * sc;
       out[k++] = V[i].x + N.x * cx + Bn.x * cy;
       out[k++] = V[i].y + N.y * cx + Bn.y * cy;
       out[k++] = V[i].z + N.z * cx + Bn.z * cy;
+      out[k++] = ui;
     }
   }
 }
 
 function tubeGeometry(nPts, radial) {
   const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(nPts * radial * 3), 3));
+  const ib = new THREE.InterleavedBuffer(new Float32Array(nPts * radial * TUBE_STRIDE), TUBE_STRIDE);
+  g.setAttribute("position", new THREE.InterleavedBufferAttribute(ib, 3, 0));
+  g.setAttribute("aU", new THREE.InterleavedBufferAttribute(ib, 1, 3)); // TWIN-STRINGS: the cord coordinate
+  g.setIndex(tubeIndex(nPts, radial));
+  return g;
+}
+const tubeArray = (g) => g.attributes.position.data.array;
+
+function tubeIndex(nPts, radial) {
   const ix = [];
   for (let i = 0; i + 1 < nPts; i++) {
     for (let j = 0; j < radial; j++) {
@@ -297,8 +320,179 @@ function tubeGeometry(nPts, radial) {
       ix.push(a, c, b, b, c, d);
     }
   }
-  g.setIndex(ix);
-  return g;
+  return ix;
+}
+
+// ------------------------------------------------------------------ TWIN-STRINGS: how the cords look
+// Gabriel 12-12: "get the strings in the twin looking like how the actual strings will be, with serving and all".
+// cordLook(spec) turns GET /api/twin/string_spec's `look` (data/string_look.json, the one colour file) and the run
+// diameters (data/string_spec.json, STR-SIZE) into, per role: L (mm, the far throat / string centre on u) and the zones
+// along u, each { name, uEnd, d (mm), kind, pitch (thread diameter, 0 when bare), colour, rough, source }.
+// null without a look in the answer (the cords are then drawn as before).
+export const CORD_ZONES = 6;
+export function cordLook(spec) {
+  const look = spec?.look;
+  if (!look?.runs) return null;
+  const threads = look.threads || {}; // thread diameter (mm) by name: close-wound, one diameter per turn
+  const out = {};
+  for (const [role, lr] of Object.entries(look.runs)) {
+    const run = spec.runs?.[role];
+    if (!run || run.placeholder || !(lr.L_mm > 0) || !Array.isArray(lr.zones)) continue;
+    const L = lr.L_mm;
+    const cols = look.colours?.[role === "cable_secondary" ? "cable" : "primary"] || {};
+    const at = (v) => (v === "inf" ? 1e9 : v === "L" ? L : typeof v === "string" && /^L-/.test(v) ? L - Number(v.slice(2)) : Number(v));
+    const zones = lr.zones.slice(0, CORD_ZONES).map((z) => {
+      const d = typeof z.d_mm === "number" ? z.d_mm : z.d_key === "bare" ? run.d_bare_mm : run.d_served_mm?.[z.d_key];
+      const bare = z.kind === "bare";
+      return {
+        name: z.name, uEnd: at(z.u_end_mm), d: typeof d === "number" && d > 0 ? d : run.d_mm, kind: z.kind,
+        pitch: bare ? 0 : threads[z.thread] || 0.432, thread: z.thread || null,
+        colour: cols[z.colour] || "#151515", rough: bare ? look.sheen?.cord_roughness ?? 0.55 : look.sheen?.serving_roughness ?? 0.4,
+        source: z.source || "assumed", d_label: z.d_label || (z.d_key ? `string_spec ${z.d_key}` : null),
+      };
+    });
+    const edges = zones.slice(0, -1).map((z) => z.uEnd).filter((e) => e < 1e8);
+    out[role] = { L, strands: lr.strands || 10, twist: look.detail?.strand_twist_mm_per_turn || 30, zones, edges };
+  }
+  return Object.keys(out).length ? out : null;
+}
+export function cordZone(run, u) {
+  for (const z of run.zones) if (u < z.uEnd) return z;
+  return run.zones[run.zones.length - 1];
+}
+// TWIN-STRINGS: the drawn points of a cord piece with two extra points DELTA either side of every zone edge (so a serving
+// starts or ends in a 2 x DELTA step, not across a whole span), all on the same polyline (the centreline is unchanged).
+// Always 2 points per edge of the run: an edge that is not on this piece puts its pair inside the piece's longest
+// stretch instead, so the point count (and the geometry) stays the same from frame to frame.
+const CORD_DELTA = 0.05;
+function cordPoints(pts, u, edges) {
+  const cum = cumLen3(pts), tot = cum[cum.length - 1];
+  const ins = [];
+  let spare = 0;
+  for (const e of edges) {
+    let at = null;
+    for (let j = 1; j < u.length; j++) {
+      const a = u[j - 1], b = u[j];
+      if (a !== b && (a - e) * (b - e) <= 0) { at = cum[j - 1] + ((e - a) / (b - a)) * (cum[j] - cum[j - 1]); break; }
+    }
+    if (at === null) spare++;
+    else ins.push(at - CORD_DELTA, at + CORD_DELTA);
+  }
+  for (let m = 0; m < spare; m++) { const at = (tot * (m + 1)) / (spare + 1); ins.push(at - CORD_DELTA, at + CORD_DELTA); }
+  const eps = Math.min(2e-3, tot / 1e4);
+  const S = ins.map((x) => {
+    let v = Math.min(tot - eps, Math.max(eps, x));
+    for (const c of cum) if (Math.abs(v - c) < eps) v = c + (v >= c ? eps : -eps);
+    return v;
+  }).sort((a, b) => a - b);
+  const P = [], U = [];
+  let j = 1, k = 0;
+  for (let i = 0; i < pts.length; i++) {
+    while (k < S.length && S[k] < cum[i]) {
+      while (j < cum.length - 1 && cum[j] < S[k]) j++;
+      const seg = cum[j] - cum[j - 1], t = seg > 0 ? (S[k] - cum[j - 1]) / seg : 0;
+      P.push([0, 1, 2].map((c) => pts[j - 1][c] + t * (pts[j][c] - pts[j - 1][c])));
+      U.push(u[j - 1] + t * (u[j] - u[j - 1]));
+      k++;
+    }
+    P.push(pts[i]);
+    U.push(u[i]);
+  }
+  while (k < S.length) { P.push(pts[pts.length - 1]); U.push(u[u.length - 1]); k++; } // not reached (S < tot)
+  return { P, U };
+}
+function cumLen3(P) {
+  const L = [0];
+  for (let j = 1; j < P.length; j++) L.push(L[j - 1] + Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1], (P[j][2] ?? 0) - (P[j - 1][2] ?? 0)));
+  return L;
+}
+
+// The cord shader: MeshStandardMaterial with the zone colour and roughness by u, and a bump of either the twisted
+// strands (bare: n strands on a helix of the twist pitch) or the close-wound serving thread (one thread diameter per
+// turn), faded out where the pattern is finer than a pixel (no shimmer at whole-bow zoom). The angle round the tube
+// comes from the vertex index (ring-major, `radial` per ring), so the only per-vertex input is u.
+const CORD_VERT_HEAD = `attribute float aU;
+uniform float uRadial;
+varying float vU;
+varying vec2 vCS;
+`;
+const CORD_FRAG_HEAD = `uniform float uZEnd[${CORD_ZONES}];
+uniform vec3 uZCol[${CORD_ZONES}];
+uniform float uZPitch[${CORD_ZONES}];
+uniform float uZRough[${CORD_ZONES}];
+uniform float uStrands;
+uniform float uTwist;
+varying float vU;
+varying vec2 vCS;
+float cordH;
+float cordFade;
+int cordZone(float u) {
+  for (int i = 0; i < ${CORD_ZONES - 1}; i++) if (u < uZEnd[i]) return i;
+  return ${CORD_ZONES - 1};
+}
+`;
+function cordMaterial(run, radial) {
+  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0, roughness: 0.5, side: THREE.DoubleSide });
+  const n = run.zones.length;
+  const pad = (f, v) => Array.from({ length: CORD_ZONES }, (_, i) => (i < n ? f(run.zones[i]) : v));
+  const uniforms = {
+    uRadial: { value: radial },
+    uZEnd: { value: pad((z) => Math.min(z.uEnd, 1e9), 1e9) },
+    uZCol: { value: pad((z) => new THREE.Color(z.colour), new THREE.Color(0x151515)) },
+    uZPitch: { value: pad((z) => z.pitch, 0) },
+    uZRough: { value: pad((z) => z.rough, 0.5) },
+    uStrands: { value: run.strands },
+    uTwist: { value: run.twist },
+  };
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uniforms);
+    sh.vertexShader = CORD_VERT_HEAD + sh.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+  vU = aU;
+  float cordTh = 6.28318530718 * float(gl_VertexID % int(uRadial + 0.5)) / uRadial;
+  vCS = vec2(cos(cordTh), sin(cordTh));`);
+    sh.fragmentShader = CORD_FRAG_HEAD + sh.fragmentShader
+      .replace("#include <color_fragment>", `#include <color_fragment>
+  {
+    int zi = cordZone(vU);
+    float pitch = uZPitch[zi];
+    float th = atan(vCS.y, vCS.x) / 6.28318530718;
+    float fwU = fwidth(vU);
+    float fwT = length(fwidth(vCS)) / 6.28318530718;
+    if (pitch > 0.0) {
+      float ph = vU / pitch + th;
+      float f = 2.0 * fract(ph) - 1.0;
+      cordH = 0.5 * pitch * sqrt(max(0.0, 1.0 - f * f));
+      cordFade = 1.0 - smoothstep(0.12, 0.35, fwU / pitch);
+    } else {
+      float ph = uStrands * (th - vU / uTwist);
+      float f = 2.0 * fract(ph) - 1.0;
+      float w = 3.14159265 * 0.95 / uStrands;
+      cordH = 0.5 * w * sqrt(max(0.0, 1.0 - f * f));
+      cordFade = 1.0 - smoothstep(0.12, 0.35, max(fwT * uStrands, fwU * uStrands / uTwist));
+    }
+    float rel = cordH / max(1e-4, (pitch > 0.0 ? 0.5 * pitch : 0.5 * 3.14159265 * 0.95 / uStrands));
+    vec3 col = uZCol[zi] * mix(1.0, 0.45 + 0.55 * rel, cordFade);
+    // the step where a serving starts or ends: a fine dark ring at the zone edge
+    float edge = 1e9;
+    for (int i = 0; i < ${CORD_ZONES - 1}; i++) edge = min(edge, abs(vU - uZEnd[i]));
+    col *= mix(1.0, 0.35, 1.0 - smoothstep(0.08, 0.2, edge));
+    diffuseColor.rgb = col;
+  }`)
+      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+  roughnessFactor = uZRough[cordZone(vU)];`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+  if (cordFade > 0.0) {
+    vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition);
+    vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
+    float det = dot(sx, r1) * faceDirection;
+    vec2 dh = vec2(dFdx(cordH), dFdy(cordH)) * cordFade;
+    vec3 grad = sign(det) * (dh.x * r1 + dh.y * r2);
+    normal = normalize(abs(det) * normal - grad);
+  }`);
+  };
+  m.customProgramCacheKey = () => `px2-cord-1-${CORD_ZONES}`;
+  m.userData = { tube: true, sim: true, cord: true };
+  return m;
 }
 
 // ------------------------------------------------------------------ animator
@@ -323,6 +517,8 @@ export class Animator {
     this.wraps = {}; // key -> { key, part: "cam" | "knob", kind, tb, side, mesh, n, points, length_mm, angle_deg }
     this.ends = {}; // TWIN-FIX4 item 4: key -> { key, kind, tb, side, mesh, n, points, wrap } (string end to its cam post eye)
     this.knobs = null; // side -> knob centre [x, y, z] of the mesh's CableKnob bodies (static parts)
+    this.cordLook = null; // TWIN-STRINGS: cordLook(string spec) or null (cords drawn as before)
+    this.plainCords = false; // TWIN-STRINGS: true under the effort and FE stress views (the cords keep today's colour)
     for (const [id, p] of Object.entries(map.parts)) {
       const nodes = p.nodes.map((n) => byNode[n]).filter(Boolean);
       const plane = Math.abs(p.cad_pose?.axis_B?.[2] ?? 0) > 0.5 ? "XY" : "XZ";
@@ -573,17 +769,19 @@ export class Animator {
         w.points = null;
         continue;
       }
-      if (w.n !== pts.length || w.d !== tb.diameter) {
+      if ((w.n !== pts.length || w.d !== tb.diameter) && !this.cordLook?.[tb.role]) {
         w.mesh.geometry.dispose();
         w.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
         w.n = pts.length;
         w.d = tb.diameter;
       }
       const g = w.mesh.geometry;
-      tubePositions(pts, tb.diameter / 2, this.tubeRadial, g.attributes.position.array);
-      g.attributes.position.needsUpdate = true;
-      g.computeVertexNormals();
-      g.computeBoundingSphere();
+      if (!this.cordLook?.[tb.role]) { // TWIN-STRINGS: with the cord look, dressCords writes the rings (one write a frame)
+        tubePositions(pts, tb.diameter / 2, this.tubeRadial, tubeArray(g));
+        g.attributes.position.needsUpdate = true;
+        g.computeVertexNormals();
+        g.computeBoundingSphere();
+      }
       w.mesh.material = tb.mesh.material; // same look and basis as the string it belongs to
       w.mesh.visible = true;
       w.points = pts;
@@ -596,17 +794,19 @@ export class Animator {
         e.points = null;
         continue;
       }
-      if (e.n !== pts.length || e.d !== e.tb.diameter) {
+      if ((e.n !== pts.length || e.d !== e.tb.diameter) && !this.cordLook?.[e.tb.role]) {
         e.mesh.geometry.dispose();
         e.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
         e.n = pts.length;
         e.d = e.tb.diameter;
       }
       const g = e.mesh.geometry;
-      tubePositions(pts, e.tb.diameter / 2, this.tubeRadial, g.attributes.position.array);
-      g.attributes.position.needsUpdate = true;
-      g.computeVertexNormals();
-      g.computeBoundingSphere();
+      if (!this.cordLook?.[e.tb.role]) {
+        tubePositions(pts, e.tb.diameter / 2, this.tubeRadial, tubeArray(g));
+        g.attributes.position.needsUpdate = true;
+        g.computeVertexNormals();
+        g.computeBoundingSphere();
+      }
       e.mesh.material = e.tb.mesh.material;
       e.mesh.visible = true;
       e.points = pts;
@@ -783,6 +983,8 @@ export class Animator {
   // TWIN-UI2: the strings' diameters from the string spec (stringRun); the next frame redraws the tubes with them.
   setStringSpec(spec) {
     this.stringSpec = spec || null;
+    this.cordLook = cordLook(this.stringSpec);
+    this._cm = {};
     for (const tb of Object.values(this.tubes)) {
       const run = stringRun(this.stringSpec, tb.role);
       tb.diameter = run.d_mm;
@@ -791,7 +993,25 @@ export class Animator {
     }
   }
 
-  tubeMaterial(sim) {
+  tubeMaterial(sim, role = null) {
+    // TWIN-STRINGS: the served / stranded cord look, realistic look only, not under the effort and FE views
+    // (plainCords). An assumed shape (the mirrored -Y half) keeps its translucency and dashed line, with the cord look.
+    const run = role && this.cordLook?.[role];
+    if (run && this.look === "realistic" && !this.plainCords) {
+      this._cm ||= {};
+      const ck = `${role}:${sim}`;
+      if (!this._cm[ck]) {
+        const m = cordMaterial(run, this.tubeRadial);
+        if (!sim) {
+          m.transparent = true;
+          m.opacity = 0.4;
+          m.depthWrite = false;
+          m.userData.sim = false;
+        }
+        this._cm[ck] = m;
+      }
+      return this._cm[ck];
+    }
     const key = `${this.look}:${sim}`;
     this._tm ||= {};
     if (!this._tm[key]) {
@@ -812,7 +1032,20 @@ export class Animator {
 
   setLook(look) {
     this.look = look === "engineering" ? "engineering" : "realistic";
-    for (const tb of Object.values(this.tubes)) tb.mesh.material = this.tubeMaterial(isSim(tb.basis));
+    this.restyleCords();
+  }
+
+  // TWIN-STRINGS: the effort and FE stress views keep the cords' plain colour of today (viewer.js applyAppearance).
+  setPlainCords(on) {
+    if (this.plainCords === !!on) return;
+    this.plainCords = !!on;
+    this.restyleCords();
+  }
+
+  restyleCords() {
+    for (const tb of Object.values(this.tubes)) tb.mesh.material = this.tubeMaterial(isSim(tb.basis), tb.role);
+    for (const w of Object.values(this.wraps)) w.mesh.material = w.tb.mesh.material;
+    for (const e of Object.values(this.ends || {})) e.mesh.material = e.tb.mesh.material;
   }
 
   // ---------------------------------------------------------------- per frame
@@ -909,6 +1142,7 @@ export class Animator {
       this.drawTube(tb, pts, this.payload.samples[got.from]);
     }
     this.updateWraps(i, bl);
+    this.dressCords();
     this.state = { idx: i, held, notSim, cadPose };
     return this.state;
   }
@@ -1016,18 +1250,20 @@ export class Animator {
       tb.mesh.visible = tb.line.visible = false;
       return;
     }
-    if (tb.n !== n) {
+    if (tb.n !== n && !this.cordLook?.[tb.role]) {
       tb.mesh.geometry.dispose();
       tb.mesh.geometry = tubeGeometry(n, this.tubeRadial);
       tb.n = n;
     }
     const g = tb.mesh.geometry;
-    tubePositions(pts, tb.diameter / 2, this.tubeRadial, g.attributes.position.array);
-    g.attributes.position.needsUpdate = true;
-    g.computeVertexNormals();
-    g.computeBoundingSphere();
+    if (!this.cordLook?.[tb.role]) { // TWIN-STRINGS: dressCords writes the rings after the wraps (one write a frame)
+      tubePositions(pts, tb.diameter / 2, this.tubeRadial, tubeArray(g));
+      g.attributes.position.needsUpdate = true;
+      g.computeVertexNormals();
+      g.computeBoundingSphere();
+    }
     const sim = isSim(tb.basis);
-    tb.mesh.material = this.tubeMaterial(sim);
+    tb.mesh.material = this.tubeMaterial(sim, tb.role);
     tb.mesh.visible = true;
     tb.points = pts.map((p) => [...p]);
     // assumed shapes (mirrored, held, adapter): translucent tube with an amber dashed centre line
@@ -1037,6 +1273,88 @@ export class Animator {
       tb.line.geometry = new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(...p)));
       tb.line.computeLineDistances();
     }
+  }
+
+  // TWIN-STRINGS: the cord's own coordinate u on every drawn point (data/string_look.json u_axis) and the diameter of
+  // its zone (served / bare / eye legs, data/string_spec.json), rewritten into the same position buffers the frame
+  // already uploads. Chain per cord: the cam-end eye (u < 0), the tail to the track anchor, the cam wrap, the free span
+  // (scaled so the far end sits at L: the string centre or the knob throat), the knob eye (u > L). Centrelines and end
+  // points are unchanged; only the ring radii and the 4th float change.
+  dressCords() {
+    const C = this.cordLook;
+    if (!C) return;
+    for (const tb of Object.values(this.tubes)) {
+      const run = C[tb.role];
+      tb.cord = null;
+      if (!run || !tb.mesh.visible || !tb.points || tb.points.length < 2) continue;
+      const w = this.wraps[`wrap:${tb.sid}`], e = this.ends?.[`end:${tb.sid}`], kw = this.wraps[`knob:${tb.sid}`];
+      const P = tb.points, cP = cumLen3(P), Sl = cP[cP.length - 1];
+      let Ut = run.L - Sl, k = 1, lead = null, wl = null;
+      if (w && w.points && w.mesh.visible) {
+        lead = 0;
+        if (e && e.points && e.mesh.visible) {
+          const cE = cumLen3(e.points);
+          lead = cE[e.lead_n - 1];
+          this.writeCord(e, e.points, cE.map((c) => lead - c), run);
+        }
+        const cW = cumLen3(w.points);
+        wl = cW[cW.length - 1];
+        this.writeCord(w, w.points, cW.map((c) => lead + wl - c), run);
+        Ut = lead + wl;
+        k = Sl > 0 ? (run.L - Ut) / Sl : 1;
+      }
+      this.writeCord(tb, P, cP.map((c) => Ut + (Sl - c) * k), run);
+      if (kw && kw.points && kw.mesh.visible) this.writeCord(kw, kw.points, cumLen3(kw.points).map((c) => run.L + c), run);
+      tb.cord = { L: run.L, k, u_tangent: Ut, lead_mm: lead, wrap_mm: wl, span_mm: Sl, anchored: lead !== null };
+    }
+  }
+
+  writeCord(o, pts0, u0, run) {
+    const { P: pts, U: u } = cordPoints(pts0, u0, run.edges);
+    const g = o.mesh.geometry;
+    let g2 = g;
+    if (!g.attributes.position || g.attributes.position.count !== pts.length * this.tubeRadial) {
+      g.dispose();
+      g2 = o.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
+      o.n = pts.length;
+    }
+    const r = u.map((x) => cordZone(run, x).d / 2);
+    tubePositions(pts, r, this.tubeRadial, tubeArray(g2), u);
+    g2.attributes.position.needsUpdate = true;
+    g2.computeVertexNormals();
+    g2.computeBoundingSphere();
+    o.cordU = u;
+    o.cordR = r;
+    o.cordP = pts;
+  }
+
+  // Numbers of the cords as drawn (TWIN-STRINGS): per drawn piece, u and the drawn diameter at each point, the zone
+  // edges' positions in frame B (interpolated on the centreline) and the span scale k. No screenshots needed.
+  cordReport() {
+    const C = this.cordLook, out = {};
+    if (!C) return { idx: this.state.idx, look: false, cords: out };
+    const pieces = [...Object.values(this.tubes).map((t) => ({ key: `tube:${t.sid}`, o: t, tb: t, P: t.points })),
+      ...Object.values(this.wraps).map((w) => ({ key: w.key, o: w, tb: w.tb, P: w.points })),
+      ...Object.values(this.ends || {}).map((e) => ({ key: e.key, o: e, tb: e.tb, P: e.points }))];
+    for (const { key, o, tb, P: P0 } of pieces) {
+      const P = o.cordP || P0;
+      const run = C[tb.role];
+      if (!run || !o.mesh.visible || !P || !o.cordU) continue;
+      const u = o.cordU, edges = [];
+      for (const z of run.zones) {
+        for (let j = 1; j < u.length; j++) {
+          const a = u[j - 1], b = u[j];
+          if ((a - z.uEnd) * (b - z.uEnd) <= 0 && a !== b) {
+            const t = (z.uEnd - a) / (b - a);
+            edges.push({ zone: z.name, u: z.uEnd, at_B: [0, 1, 2].map((c) => P[j - 1][c] + t * (P[j][c] - P[j - 1][c])), seg_mm: Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1], P[j][2] - P[j - 1][2]) });
+            break;
+          }
+        }
+      }
+      out[key] = { role: tb.role, side: tb.sid.endsWith("_left") ? "left" : "right", u0: u[0], u1: u[u.length - 1], n: u.length,
+        d: o.cordR.map((r) => 2 * r), u, edges, cord: o === tb ? tb.cord : undefined, material: o.mesh.material.userData?.cord ? "cord" : "plain" };
+    }
+    return { idx: this.state.idx, look: true, cords: out };
   }
 
   reset() {

@@ -716,6 +716,7 @@ function applyAppearance() {
     lastAppSig = S._legacyAppearance ? null : sig;
     perf.count("looks.apply");
     perf.time("appearance.looks", () => looks.apply(S.look, S.parts, S.selected));
+    if (S.anim) S.anim.setPlainCords(!!(S.effortOn || S.feStressOn)); // TWIN-STRINGS: those views keep today's cord colour
     if (S.effortOn && S.payload?.effort && i !== null) perf.time("appearance.effort", () => S.effort.paint(S.parts, S.look, S.selected, i));
     else S.effort.state = {};
     if (S.feStressOn && S.feStress?.hasFields()) {

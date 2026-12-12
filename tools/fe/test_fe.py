@@ -205,6 +205,8 @@ def test_fe_field_demo_export():
               if (e.get("accuracy") or {}).get("level") == "approximate" and (e.get("accuracy") or {}).get("note")}
     for mp in metas:
         m = json.loads(mp.read_text(encoding="utf-8"))
+        if m.get("format") in ("px2.fe_field2d", "px2.limb_root_twin"):
+            continue  # LIMB-ROOT's 2D section data, not a 3D field: checked by test_limb_root_twin.py (Gabriel 12-12)
         for k in ("part", "mesh_set", "load_case", "load_applied", "allowable_MPa", "units", "source_study", "scales_linearly"):
             assert k in m
         vm = np.frombuffer((mp.parent / m["files"]["vm"]).read_bytes(), "<f2")
