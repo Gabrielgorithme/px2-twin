@@ -198,57 +198,57 @@
   },
   "fe1212_midarm_v2_rear_stop_e40": {
    "part": "PlateMidarmV2#1",
-   "fe_key": "b70b7d7a90aef1d2",
-   "where": "local",
+   "fe_key": "49d8925cc60e15fe",
+   "where": "winder",
    "C_N": 644.2070953841372,
-   "peak_vm": 160.09668513553956,
+   "peak_vm": 160.09879507880376,
    "peak_at": [
     -33.39722426969857,
     5.5,
     -0.2740291864212683
    ],
-   "u": 0.31828366826151006,
+   "u": 0.31828786297972916,
    "converged": false,
-   "change_pct": 5.269277402335381,
-   "eq_err_pct": 0.04872495394064425,
+   "change_pct": 5.264928218160202,
+   "eq_err_pct": 0.04844442225588178,
    "eq_ok": true,
    "unmasked": {
     "vm": null,
     "at": null
    },
-   "n_nodes": 156848,
+   "n_nodes": 156683,
    "peaks_by_pass": [
     150.56,
-    151.66,
+    151.67,
     160.1
    ],
    "warnings": []
   },
   "fe1212_midarm_v2_m_rear_stop_e40": {
    "part": "PlateMidarmV2_M#1",
-   "fe_key": "1cbb9da7f0007fc0",
-   "where": "local",
+   "fe_key": "3c7524d702edc8a7",
+   "where": "winder",
    "C_N": 644.2070953841372,
-   "peak_vm": 166.59679494181512,
+   "peak_vm": 166.61735051723605,
    "peak_at": [
     -33.39722426969857,
     -5.5,
     -0.2740291864212683
    ],
-   "u": 0.3312063517729923,
+   "u": 0.33124721772810345,
    "converged": false,
-   "change_pct": 9.034322887186848,
-   "eq_err_pct": 0.048198384966655544,
+   "change_pct": 8.436824434229084,
+   "eq_err_pct": 0.04819838496665564,
    "eq_ok": true,
    "unmasked": {
     "vm": null,
     "at": null
    },
-   "n_nodes": 158058,
+   "n_nodes": 158101,
    "peaks_by_pass": [
     149.53,
-    151.55,
-    166.6
+    152.56,
+    166.62
    ],
    "warnings": []
   },
