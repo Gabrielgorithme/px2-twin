@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { effortBands, fmtU } from "./effort.js";
 import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, SCALE_STOPS_255, scaleBandX, scaleColour } from "./colour_scale.js";
 import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
-import { limbFieldAt } from "./limb_load.js";
+import { FE_LIMB_KEY_PCT, limbFieldAt } from "./limb_load.js";
 // TWIN-GAB5: a field that cannot follow the cycle's load says so plainly in the panel
 const FIXED_LOAD_NOTE = " · the colour is for this one fixed load: it does not follow the cycle";
 import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMoving, mvU, setPins } from "./fe_moving.js";
@@ -454,6 +454,8 @@ export class FEStressView {
     this.savedMats = new Map(); // node -> non-FE Material
     this.loading = new Set();
     this.priorityLoading = new Set();
+    this._limbAsked = new Set(); // TWIN-GAB5: limbs whose brace / latched / shot fields were asked for together
+    this._pending = new Map(); // TWIN-GAB5: key -> the in-flight load's promise (a caller can wait for a load already running)
     this._prefetchScheduled = false;
     this._feActive = false;
     this.detailOverride = null; // null | "lite" | "full"
@@ -879,12 +881,12 @@ export class FEStressView {
         if (lvl === this.detailLevel()) this.data.set(summary.id, rec);
         return Promise.resolve(rec);
       }
-      if (this.loading.has(ck)) return null;
+      if (this.loading.has(ck)) return this._pending.get(ck) || null;
       this.loading.add(ck);
       if (priority) this.priorityLoading.add(ck);
       const nVerts = lvl === "lite" ? dm.n_lite : dm.n_full;
       const uOpts = lvl === "lite" ? { headers: { Range: `bytes=0-${2 * nVerts - 1}` } } : undefined;
-      return Promise.all([
+      const pr = Promise.all([
         this.ensureDmeshGeometry(summary.part, dm, lvl),
         fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
         fetch(dm.urls.u, uOpts).then((r) => (r.ok ? r.arrayBuffer() : null)),
@@ -918,15 +920,19 @@ export class FEStressView {
         .catch(() => null)
         .finally(() => {
           this.loading.delete(ck);
+          this._pending.delete(ck);
           if (priority) this.priorityLoading.delete(ck);
           if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
         });
+      this._pending.set(ck, pr);
+      return pr;
     }
 
-    if (this.data.has(summary.id) || this.loading.has(summary.id)) return null;
+    if (this.data.has(summary.id)) return null;
+    if (this.loading.has(summary.id)) return this._pending.get(summary.id) || null;
     this.loading.add(summary.id);
     if (priority) this.priorityLoading.add(summary.id);
-    return Promise.all([
+    const pr = Promise.all([
       fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
       fetch(summary.urls.u).then((r) => (r.ok ? r.arrayBuffer() : null)),
     ])
@@ -943,9 +949,12 @@ export class FEStressView {
       .catch(() => null)
       .finally(() => {
         this.loading.delete(summary.id);
+        this._pending.delete(summary.id);
         if (priority) this.priorityLoading.delete(summary.id);
         if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
       });
+    this._pending.set(summary.id, pr);
+    return pr;
   }
 
   // GPU-MOVE: a moving field's three files at this level (lite: the prefixes, by Range), built once per file set
@@ -1111,6 +1120,12 @@ export class FEStressView {
       if (!p.mesh.material?.userData?.feStress) this.savedMats.set(p.node, p.mesh.material);
       const sum = this.pickSummary(p.node, payload, sampleIdx);
       if (!sum) continue;
+      // TWIN-GAB5: a limb that follows its strain moves between its brace / latched / shot fields within the cycle:
+      // all of them are asked for with the first one (not each on first show), so none lands in the middle of the cycle
+      if (!this._limbAsked.has(p.node) && this.limbFollows(p.node, payload, sampleIdx)) {
+        this._limbAsked.add(p.node);
+        for (const f of this.byPart[p.node]) if (f.load_case in FE_LIMB_KEY_PCT && !f.stale) this.ensureFieldData(f, { level, priority: true });
+      }
       if (sum.stale) {
         this._restorePart(p);
         if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
