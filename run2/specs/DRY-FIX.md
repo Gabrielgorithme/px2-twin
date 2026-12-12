@@ -23,8 +23,20 @@ Two different questions, always answered separately:
 1. **Cam within the cutter's envelope** (DRY-LOADS B): the widest posts the 3 mm shank allows, the best root rounds, and the
    oval or teardrop post if it helps. FE-CAM's earlier try (post R5.2, H1 boss R10.2) helped the main post (989 → 515 MPa)
    and made the H1 root worse (1365 → 1508 MPa), because the sharp step beside it took the load. That step is rounded now.
-2. **A hard steel pin as the post**, with the groove on the pin. It avoids cutting round the post. It conflicts with "the
-   primary post stays solid" and with the fixture hole in H1, so it is an option for Gabriel, not a default.
+2. **Steel in the post, two forms** (Gabriel 12-13, "Oblong cam post is acceptable if it can help wisthand dry fire.  I was
+   also thinking steel pin in the post"). So the oval post is accepted if it helps, and steel in the post is his own idea: it is
+   to be studied, not decided. Coordinator hand figures below are beam estimates at the post root, not simulated:
+   - **(a) A steel core inside the aluminium post.** The groove root is R2.5, so a core above about 3.5 mm leaves under
+     0.75 mm of wall. Root stress drops only 3 % with a 3 mm core and 10 % with 4 mm (perfect bond assumed). The groove
+     section gains more. An oval post has room for a larger core or two pins: check that too.
+   - **(b) The whole post as a hard steel pin**, groove turned on the pin, pressed or bonded into the cam. Same nominal
+     stress at 8 mm as today, but steel takes 2-3 times as much, and nothing has to be cut round the post. The weak place moves to the
+     socket: check bearing and hoop stress, wall left round the hole, creeping or turning loose over many shots, what holds
+     the pin axially, and what keeps the string on it. Give the press fit or the glue with its source.
+   - For both: bought dowel or turned part, steel and hardness with a source, mass and inertia, his tools, and whether
+     the cam's fixture still works ("the primary post stays solid" was a fixture rule; list what replaces it).
+   - Compare (a), (b), the oval post and oval + steel at the same loads: unstopped, and with the stops.
+   - The same question for the H1 cable boss (the lowest margin, 0.46), where the fixture hole is.
 3. **Tensioner and LimbClamp:** the smallest thickness or root change; also the knob kept to the (b) end of the slot.
 4. **A stop**, at DRY-LOADS' best place: the loads that remain on each part, and the stress in the stop and its mount.
 5. **A latch that blocks without a bolt:** it makes a dry fire unlikely. It does not count as surviving one.
