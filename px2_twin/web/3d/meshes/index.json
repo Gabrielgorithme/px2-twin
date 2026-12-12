@@ -3,11 +3,12 @@
  "ids": [
   "px2_2026-11-15",
   "px2_2026-12-04",
-  "px2_2026-12-07_final"
+  "px2_2026-12-07_final",
+  "px2_2026-12-12"
  ],
  "builds": {
-  "p2_pick": "px2_2026-12-07_final",
-  "p2_sized": "px2_2026-12-07_final",
-  "p2_pick_strbal": "px2_2026-12-07_final"
+  "p2_pick": "px2_2026-12-12",
+  "p2_pick_strbal": "px2_2026-12-07_final",
+  "p2_sized": "px2_2026-12-07_final"
  }
 }

@@ -22,7 +22,8 @@ export const REALISTIC = {
 //   CAD-D (TriggerLeft/Right 7075-T6, Sear 1.7225 = 4140), CAD-D4 (TriggerPivotPin alloy steel), CAD-D5 (trigger small
 //   parts alloy steel, EccentricBush 7075-T6), CAD-A3 (Tensioner 7075-T6), CAD-GAB2 (LimbClampSpacer black PLA),
 //   DESIGN_LOCK section 3 (NutV2 is D2 tool steel 58-61 HRC, frozen; the CAD still says 7075-T6),
-//   section 4 (dowels: hardened ISO 8734). iglidur W300 is igus' yellow grade (the CAD's material, parts.json says G).
+//   section 4 (dowels: hardened ISO 8734), CAD-GAB3 (TriggerReleaseBlock 7075-T6), BOLT-VANES (bolt Ti-6Al-4V, fletch
+//   black PLA). iglidur W300 is igus' yellow grade (the CAD's material, parts.json says G).
 // Colours and finishes are display choices (assumed): bare machined aluminium, black-oxide socket screws, bright
 // zinc nuts and washers, ground dowels, natural POM. Strings keep the neutral Dyneema colour (no colour in the data).
 export const REAL_MATERIALS = {
@@ -40,6 +41,7 @@ export const REAL_MATERIALS = {
   toolsteel: { hex: "#8e9399", metalness: 1.0, roughness: 0.24, cad: "D2 tool steel 58-61 HRC (DESIGN_LOCK 3, frozen nut)", source: "display choice: hardened, ground" },
   steel4140: { hex: "#7d8288", metalness: 1.0, roughness: 0.3, cad: "1.7225 (42CrMo4 = 4140)", source: "display choice: hardened steel" },
   steel: { hex: "#a3a8ae", metalness: 1.0, roughness: 0.28, cad: "alloy steel", source: "display choice" },
+  ti64: { hex: "#8f9196", metalness: 1.0, roughness: 0.36, cad: "Ti-6Al-4V STA (Bolt_B250, CAD read 2026-12-12_sync2)", source: "display choice: bare titanium" },
   dyneema: { color: [0.93, 0.93, 0.9], metalness: 0.0, roughness: 0.85, cad: "Dyneema (UHMWPE fibre)", source: "neutral (the data gives no string colour)" },
 };
 export const REAL_RULES = [
@@ -50,13 +52,14 @@ export const REAL_RULES = [
   [/IgliCoating|Oblong Slider/, "iglidur"],
   [/Thick Spacer/, "pom"],
   [/^NutV2$/, "toolsteel"],
-  [/^TriggerReleaseBlock$/, "toolsteel"],
+  [/^BoltFletch$/, "pla"],
+  [/^Bolt_B\d+/, "ti64"],
   [/^Sear(Roller)?$/, "steel4140"],
   [/^(Trigger|Sear|BoltHold)Spring$|^(Safety)?DetentWire$/, "spring"],
   [/Dowel|^(Mirror)?6X25$|^StopPin|PivotPin$|Axle$|Needle$/, "dowel"],
   [/Nut$|Washer$/, "zinc"],
   [/^(Mirror)?M\d|^Safety(Stop)?Bolt$|^TriggerPlunger$/, "screw"],
-  [/^(Mirror)?LeftCam$|^PlateMidarmV2|^PlateSliderV3|^SliderSpacer$|^(Mirror)?LimbClamp|^Tensioner$|^Trigger(Left|Right)$|^EccentricBush$|^BoltHoldArm$|^(Mirror)?SliderBody_MidPlateV2$/, "al7075"],
+  [/^(Mirror)?LeftCam$|^PlateMidarmV2|^PlateSliderV3|^SliderSpacer$|^(Mirror)?LimbClamp|^Tensioner$|^Trigger(Left|Right)$|^EccentricBush$|^BoltHoldArm$|^TriggerReleaseBlock$|^(Mirror)?SliderBody_MidPlateV2$/, "al7075"],
 ];
 const CLASS_REAL = { aluminium: "al6061", steel: "steel", gfrp: "limb", dyneema: "dyneema", iglidur: "iglidur", tpu: "tpu" };
 const _realKeyCache = new Map();
