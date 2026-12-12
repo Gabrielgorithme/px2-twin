@@ -45,6 +45,7 @@ Verdict value = bending part (quadratic fit of the face strain 1.5–4 mm either
 | f_R300, soft material | 19.4 | full | −0.723 (−0.670 −0.053) | −0.710 | 0.676 | 9.0 / 10.1 | 8.3 | 20.30..24.30 | 3.66 / 5.94 | over 0.70: contact on the R 15 |
 | **f_R300e (R 300 to 4.0°, pick, drawn)** | **23.3** | **full** | **−0.694** (−0.668 −0.026) | −0.700 | 0.675 | 5.9 / 6.6 | 9.2 | 20.20..24.20 | 3.58 / 5.94 (2.36); R 300 runs to 4.0 | **PASS 0.70**, τ ok, slope ok |
 | **f_R300e** | **23.3** | **rear stop** | **−0.717** (−0.693 −0.024) | −0.724 | 0.700 | 5.4 / 6.1 | 9.2 | 21.50..25.80 | 3.88 / 5.94 (2.05) | **under 0.77** |
+| f_R300e, soft material | 23.3 | full | −0.693 (−0.667 −0.026) | −0.700 | 0.675 | 5.0 / 5.5 | 8.3 | 20.30..24.90 | 3.72 / 5.94; R 300 runs to 4.0 | PASS 0.70: contact stays on the R 300 |
 
 | c_R350 one-sided (4.47) | 11.2 | full | −0.718 (−0.680 −0.038) | −0.714 | 0.681 | 7.9 / 8.9 | 10.3 | 13.58..19.98 | – | over 0.70: contact reaches the R 15 |
 
@@ -136,8 +137,8 @@ Left (session 3):
 1. Check the queue first: `f300e_soft` (f_R300e full, soft material) was submitted at 04:02; its result may already be
    cached under `C:\PX2work\fe_cache\limb_crown2_<hash>\`. Re-running a batch never relaunches a finished solve that was
    copied back. A solve the runner finished after this session stopped is not copied back; it is solved again.
-2. Verification on Winder: `PYTHONPATH=. python docs/fe/limb_crown/run_options.py f300e_ver 2` (mesh ×2, soft, stiff,
-   cushion, rear stop soft), then `f300e_fields` (brace, shot, full_E40, rear_stop_E40). Verdict: every full-draw case
+2. Verification on Winder: `PYTHONPATH=. python docs/fe/limb_crown/run_options.py f300e_ver 2` (mesh ×2, soft cached,
+   stiff, cushion, rear stop soft), then `f300e_fields` (brace, shot, full_E40, rear_stop_E40). Verdict: every full-draw case
    ≤ −0.70 % by the decomposition. If soft or E 40 fails, `needs_human` with the numbers (or a 4.3° face if it still
    fits under the R 12.5 counterbore: check the envelope).
 3. Table: `PYTHONPATH=. python docs/fe/limb_crown/tables2.py '{"geo":"f_R300e","state":"full","dens":2}' '{"geo":"f_R300e","state":"full","mat":"soft"}' ...`
