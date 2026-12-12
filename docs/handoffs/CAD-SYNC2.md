@@ -1,9 +1,67 @@
-# CAD-SYNC2 handoff: the cad_sync refusal backlog, classified (phase 1, session 2)
+# CAD-SYNC2 handoff: the cad_sync refusal backlog, classified (phase 1, sessions 2-3)
 
-**Status: phase 1 ends at `needs_human`, as the acceptance asks.** The coordinator runs the accept commands below;
-the Tensioner stays refused (Gabriel looks at its chamfer himself). `data/cad_sync/reference.json` is untouched
-(sha256 `f03f48b9...` before and after every run). No SolidWorks document was saved: every read closed PX2 without
-saving and checked the CAD file list (168 files) identical before and after.
+**Status (session 3, 12-12 11:14): Gabriel's Tensioner edit re-validated, ends at `needs_human` with the last two
+accept commands for the coordinator.** Then phase 2 (mesh set) can run. This task did not write
+`data/cad_sync/reference.json` (sha256 `61ca71f9...`, the coordinator's 17556c62, before and after this session).
+No SolidWorks document was saved: each read checked the CAD file list (168 files) identical before and after.
+
+## Session 3 (12-12, 11:14): Gabriel's Tensioner, re-validated
+
+### Fresh read `2026-12-12_sync2` (after `git merge main`, TWIN-FIX4 on it)
+
+`python -m tools.cad_sync cosmetic --no-mesh --tag sync2` -> `data/cad_sync/records/2026-12-12_sync2.json`
+(STEP copy `OneDrive/PX2/STEP/PX2_2026-12-12_b.STEP`, rebuild OK with only the known `A. Riser-1` warning, CAD
+identical). The only SolidWorks file saved since the morning read is `Components/Tensioner.SLDPRT` (11:13).
+The guard refuses only placement noise against the reference the coordinator accepted this morning:
+- **SearNeedle (9):** each moved 0.0235 mm. Ring centre B(-201.8643, 0.6511) and radius 1.500 mm identical (fit
+  residual 0.0000 mm): the ring turned 0.90 deg about its own axle. Cosmetic, as in session 2.
+- **M4x14 (8):** rotation 1.81e-4 rad, moved <= 0.00002 mm. Screw axis dot 1.00000000: spun on its own axis. Cosmetic.
+  (`docs/cad/CAD-SYNC2/noise_sync2.py` -> `noise_sync2.json`.)
+- **Tensioner:** 44.249 -> 43.819 g (-0.97 %), so the guard's 1 % mass test lets it through as cosmetic. It is
+  re-validated anyway, below: a 1 % mass change can still hide a notch (the 12-04 reshape was -1.26 %).
+- For the record: HandleLeft/Right -0.44 %, IgliCoating -1.0 %: these are not new; the same values were in the morning record.
+
+### What Gabriel changed (geometry, `docs/cad/CAD-SYNC2/tens_diff.py`)
+
+STEP copy of the 11:13 part (read-only export, CAD identical):
+`data/cad_exports/2026-12-12_CAD-SYNC2_raw/Tensioner_2026-12-12_1113.step`, 15594.18 mm³. Placed in frame B as
+`sync_fe` does and compared by OCC booleans with the 12-04 reshape (15548.15 mm³) and with CAD-A3's part
+(15747.15 mm³), plus the faces within 2.5 mm of B(-217.67, 10.5, 17.99):
+- **The root notch is gone.** The 12-04 cone face (the ~1 mm chamfer, z 17.9-18.9) no longer exists. The take-up-leg
+  root fillet (cylinder x -219.79..-217.85, y 10.5..12.0) runs the **full height z 17.9 -> 23.0**, the same face as
+  CAD-A3's (12-04: z 18.9 -> 22.0). The y 10.5 leg face again reaches z 23.0. The faces at the root are now CAD-A3's set,
+  except for one small corner blend: A3 has a 0.12 mm³ B-spline vertex blend at the end of the R1.5 under-plate
+  fillet (y 11.6-14.2), which the new part does not have.
+- Against the 12-04 part: +5.89 mm³ per side at the root (the chamfer filled, z 12.9-18.9), +20.83 mm³ per side
+  along the leg top (x -250.7..-214.9, z 19.1-23.0: the 12-04 top chamfer of the leg removed), -3.69 mm³ per side
+  at x -203.6..-196.2, z 17.7-18.9 (the new `Chamfer1`, on the front of the lower block). The balance is +46.03 mm³,
+  which equals the volume change. (One spurious 15540 mm³ piece of the old-minus-new boolean is the coincident-face
+  failure; the balance closes without it.)
+- Against CAD-A3, everything else of the 12-04 reshape stays (about 176 mm³ lighter at x -217..-194, |y| 9-21).
+  The FE below covers it.
+
+### `sim Tensioner` on the 11:13 part (local, not Winder)
+
+`python -m tools.cad_sync sim Tensioner --record data/cad_sync/records/2026-12-12_sync2.json --step-part
+data/cad_exports/2026-12-12_CAD-SYNC2_raw/Tensioner_2026-12-12_1113.step --record-only --no-mesh`
+(TENS-ROOT2's model through `docs/tens_root/sync_fe.py`, TET10, L0-L2. `--record-only`, so the reference is not
+written. Log `scratch/tens_sim.log`; records `scratch/cad_sync/fe/Tensioner_2026-12-12_1113.jsonl`, cached by tag.)
+
+FE_TABLE
+
+### Do the load cases cover the cable loads now on main (TWIN-FIX4)?
+
+The twin's knob is at (b) (-190.5, 38.5). TWIN-FIX4's re-sized cable at E35 (the twin's nominal, DESIGN_LOCK):
+shot peak 1404 N (154 gr), dry fire 1457 N, 250 gr 983 N. The FE cases (TENS-ROOT2 loads, `report.loads()`, all at
+E40): (b) shot 1708 N, dry fire 1701 N, rear stop 753 N; (c) shot 1830 N, dry fire 1700 N.
+- At E35: shot 1404 / 1708 = **0.82**, dry fire 1457 / 1701 = **0.86** of the loads checked.
+- Scaled to E40 (x 40/35, the way TENS-OPT scales): shot 1605 N (**0.94**), dry fire 1665 N (**0.98**). Still covered.
+  The (c) cases (1830 N) cover them by more.
+- Rear stop: TWIN-FIX4 set the cable for 0.749 % limb strain at full draw, below TENS-OPT's 0.770 % that set the
+  753 / 805 N rear-stop loads. The rear-stop cable load is therefore no higher than the FE's. These rows have margin
+  >= 1.6 anyway.
+- So the margins below hold for main's loads, and they are conservative by the ratios above (stress is linear in
+  the load: at the twin's E35 peaks, the (b) margins are 1/0.82 higher).
 
 ## Session 2 (12-12, 08:41): the fresh record
 
@@ -196,21 +254,30 @@ chamfer). Gabriel looks at the chamfer himself (coordinator 12-12 09:00); the CA
    allowed), or keep the record uncommitted (the coordinator would not have it). The accept commands read it with
    `--record`. In phase 2 it moves to `data/cad_sync/records/` together with the reference update.
 
-## Next steps (phase 2, after the coordinator's accepts and Gabriel's Tensioner)
+8. **The Tensioner re-validated by FE although the guard passes it on mass (-0.97 %, inside 1 %).** Alternatives:
+   take the guard's cosmetic pass as is, or change the guard's mass rule. The first would have passed the 12-04
+   notch too, since a notch barely moves the mass. The second is a threshold change, which is not allowed. Kept: FE
+   as the coordinator asked, then an explicit `accept --by`, so the reference names the check behind it.
+9. **FE fed with a committed STEP copy (`--step-part`) and the sync2 record (`--record`, `--record-only`), not a
+   second SolidWorks export.** Alternative: `sim Tensioner` without options re-reads the whole assembly (7 min) and
+   writes the reference on a PASS. That write is for the coordinator to do, not this task. Same FE, same part bytes
+   (exported read-only at about 11:24 from the 11:13 save, which is the only CAD change since the morning read).
+10. **The sync2 needle and screw refusals are cosmetic again, accepted by the same reason as session 2.** Each read
+   catches these free-spinning parts at a slightly different angle. Changing the guard to skip them would be a
+   check redefinition, which is not allowed, so they go on the accept list with the read values.
 
-1. Coordinator: run the 11 accept commands above, copy the record to
-   `data/cad_sync/records/2026-12-12_sync.json` (so the newest read matches the reference) and run
-   `python -m tools.cad_sync guard --record docs/cad/CAD-SYNC2/2026-12-12_sync.json`. Expected: REFUSE on the
-   Tensioner only.
-2. Tensioner, per Gabriel. If he changes the CAD, the record has to be read again: run
-   `python -m tools.cad_sync sim Tensioner` (FE about 80 min, 3 GB), or `cosmetic --no-mesh --tag sync2` after a
-   revert to CAD-A3. Until then the guard refuses, and the mesh set cannot be built without overriding the guard.
-3. Once the guard passes: `python -m tools.cad_sync cosmetic --record <record>` builds the mesh set, part map and
-   viewer check. Then check the twin by numbers: left cam tilt, cables in the knob grooves, midarm and handle
-   reliefs, release block 7075 in `parts.json`. Commit the set.
+## Next steps (phase 2)
+
+1. Coordinator: run the two accept commands of session 3 (section "Accept commands, session 3"). Dry run on a copy
+   (`docs/cad/CAD-SYNC2/dry_accept2.py`): after them the guard on the sync2 record reads **PASS**, and no part of
+   the record is missing from the reference.
+2. Phase 2 (next session of this task): `python -m tools.cad_sync cosmetic --record
+   data/cad_sync/records/2026-12-12_sync2.json` builds the mesh set `px2_2026-12-12`, part map and viewer check from
+   `PX2_2026-12-12_b.STEP`. Then check the twin by numbers: left cam tilt, cables in the knob grooves, midarm and
+   handle reliefs, release block 7075 in `parts.json`. Commit the set; check the CAD file list identical.
 
 Scratch, git-ignored, reusable:
-- `scratch/BoltGuide_2026-12-12.step` (today's BoltGuide);
-- `scratch/Tensioner_2026-12-12.step`, `scratch/PlateMidarmV2*_2026-12-12.step` (read-only copies of today's
-  parts);
-- `scratch/sync_fresh2.log` (the full guard output of the fresh read).
+- `scratch/cad_sync/fe/Tensioner_2026-12-12_1113.jsonl` (the FE records: a re-run with the same tag reuses them);
+- `scratch/tens_sim.log`, `scratch/sync2.log` (full outputs of this session's runs);
+- `scratch/BoltGuide_2026-12-12.step`, `scratch/Tensioner_2026-12-12.step` (the 12-04 shape),
+  `scratch/PlateMidarmV2*_2026-12-12.step`.
