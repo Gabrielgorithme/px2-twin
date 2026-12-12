@@ -297,7 +297,7 @@ def cam_ends() -> dict:
     CAD-STR (docs/cad/CAD-STR/string_geometry.json, Load configuration):
       primary: Path_EndPlus after the R32.836 track arc (the R9.836 turn and the straight to the eye's throat), then
                Path_EyePlus round the R3.559 end post;
-      cable:   Path_EyeH1 round the R7.682 H1 post (throat where Path_Span's straight leaves the disc toward it).
+      cable:   Path_EyeH1 round the R7.682 H1 post, its throat at the served cable track's anchor end.
     The page draws each from the served track's anchor end (index 0, where the string model's wrap ends) to the throat,
     then the eye: tangent legs from the throat to the post circle and the arc round its far side."""
     global _CAM_ENDS
@@ -335,7 +335,11 @@ def cam_ends() -> dict:
             tail.extend(pts if not tail else pts[1:])
         prim = {"tail": tail, "track_end_cad": tc(segs[it]["p1"]), **eye(pr["Path_EyePlus"])}
         ca = sk("LoadCableP_ext")
-        cab = {"tail": [], **eye(ca["Path_EyeH1"])}
+        # The twin's cable track runs on round the disc past the point where the CAD cable leaves it for the H1 eye
+        # (its anchor end is 4.0-4.1 mm from the CAD throat, 11.8 mm from the post centre against the CAD's 12.0): a
+        # straight back to the CAD throat would fold the cable back on itself. The eye starts at the model's anchor
+        # (the track end, where the string model's cable ends) and goes round the CAD H1 post.
+        cab = {"tail": [], "throat_at_track_end": True, **eye(ca["Path_EyeH1"])}
         _CAM_ENDS = {
             "primary": prim, "cable": cab,
             "z_from": "the string's own plane (its tube's z at the tangent point), as the cam wrap",

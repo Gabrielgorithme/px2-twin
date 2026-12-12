@@ -608,9 +608,12 @@ export class Animator {
   camEnd(e, w) {
     const E = this.wrapGeo.ends[e.kind], tr = this.wrapGeo[e.kind];
     if (!E || !tr || !w.M) return null;
-    const t0 = tr[0], T = E.tail || [], F = E.throat, Kc = E.post_c, r = E.post_r;
+    const t0 = tr[0], T = E.tail || [], Kc = E.post_c, r = E.post_r;
+    const F = E.throat_at_track_end ? [t0[0], t0[1]] : E.throat; // cable: the eye starts at the model's anchor
     const C = [[t0[0], t0[1]]];
-    if (T.length) {
+    if (E.throat_at_track_end) {
+      e.shift_mm = Math.hypot(t0[0] - E.throat[0], t0[1] - E.throat[1]); // model anchor to the CAD throat
+    } else if (T.length) {
       const dx = t0[0] - T[0][0], dy = t0[1] - T[0][1];
       const L = [0];
       for (let j = 1; j < T.length; j++) L.push(L[j - 1] + Math.hypot(T[j][0] - T[j - 1][0], T[j][1] - T[j - 1][1]));
