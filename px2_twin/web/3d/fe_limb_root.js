@@ -397,6 +397,7 @@ export class LimbRootView {
       return;
     }
     const t0 = performance.now();
+    this.anim = anim;
     this._attach(anim);
     if (feOn) this.applyLook(look, feStress);
     let posed = false;
@@ -453,7 +454,13 @@ export class LimbRootView {
         const at = (i) => (i == null ? null : [a[3 * i], a[3 * i + 1], a[3 * i + 2]].map((v) => Number(v.toFixed(3))));
         P[k] = { visible: p.visible, n_vertices: p.st.length, drawn: p.drawn ? { state: p.drawn.state, max_pct: p.drawn.max_pct, min_pct: p.drawn.min_pct, at_max: at(p.drawn.iMax), at_min: at(p.drawn.iMin), st_max: p.st[p.drawn.iMax] - (k === "root" ? r.lb.s0 : r.lb.sT), st_min: p.st[p.drawn.iMin] - (k === "root" ? r.lb.s0 : r.lb.sT) } : null };
       }
-      limbs[r.node] = { sid: r.sid, sign: r.sign, serial: r.serial, lines: { visible: r.lines.line.visible, n_segments: r.lines.nSegments }, patches: P, ...this._state[r.node] };
+      const cur = this.anim?.limbs?.[r.sid];
+      const part = typeof window !== "undefined" ? window.PX2V?.S?.byNode?.[r.node] : null;
+      const diag = { current: cur === r.lb, posed: !!r.lb.posed, lb_serial: r.lb.poseSerial ?? null, s0: r.lb.s0, sT: r.lb.sT,
+        c0: r.lb.centreline[0], cur_s0: cur?.s0 ?? null, cur_c0: cur?.centreline?.[0] ?? null, cur_posed: !!cur?.posed,
+        cur_serial: cur?.poseSerial ?? null, part_same: part ? part === r.lb.part : null,
+        geom_same: part ? part.mesh.geometry === r.lb.part.mesh.geometry : null };
+      limbs[r.node] = { sid: r.sid, sign: r.sign, serial: r.serial, diag, lines: { visible: r.lines.line.visible, n_segments: r.lines.nSegments }, patches: P, ...this._state[r.node] };
     }
     return { loaded: !!this.data, error: this.error, poses: this.poses, lastPoseMs: this.lastPoseMs, limbs };
   }

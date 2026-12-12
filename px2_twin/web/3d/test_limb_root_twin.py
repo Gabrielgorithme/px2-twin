@@ -142,7 +142,7 @@ window.__lr = null; window.__lrStage = "start";
   for (const k of [0, latched, shot]) {
     V.setSample(k); V.draw(); await raf2();
     const st = V.limbRoot();
-    const row = { sample: k, phase: ph(k), limbs: {} };
+    const row = { sample: k, phase: ph(k), gen: S._answerGen ?? null, limbs: {} };
     for (const [node, l] of Object.entries(st.limbs)) {
       const r = S.limbRoot.rigs.get(l.sid);
       const limbGeom = S.byNode[node].mesh.geometry;
@@ -162,7 +162,7 @@ window.__lr = null; window.__lrStage = "start";
       row.limbs[node] = { case: l.case, state: l.state, shown: l.shown,
         root: l.patches.root.drawn, tip: l.patches.tip.drawn,
         dist_p50: +dd[Math.floor(dd.length / 2)].toFixed(4), dist_p95: +dd[Math.floor(0.95 * dd.length)].toFixed(4), dist_max: +dd[dd.length - 1].toFixed(4),
-        far, tip_moved: tipT ? +Math.hypot(tipT[12], tipT[13], tipT[14]).toFixed(2) : null };
+        far, diag: l.diag, tip_moved: tipT ? +Math.hypot(tipT[12], tipT[13], tipT[14]).toFixed(2) : null };
     }
     out.samples.push(row);
     window.__lrStage = "sample " + k;
