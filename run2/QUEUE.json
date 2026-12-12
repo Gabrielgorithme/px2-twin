@@ -2583,6 +2583,20 @@
    ]
   },
   {
+   "id": "FIX-TWIN11",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_twin11.py",
+   "title": "Main red: px2_twin/web/3d/test_twin11.py fails on main 46897143 (background full suite 04:11); find the cause by number and fix it in code/data, test unchanged",
+   "spec": "run2/specs/FIX-TWIN11.md; run2_state/MAIN_RED.md (C:\\PX2work\\run2_state)",
+   "acceptance": [
+    "test_twin11.py green on the branch, cause named (commit and line) and fixed in code/data; no test edited.",
+    "docs/handoffs/FIX-TWIN11.md with plain verdict first and ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
