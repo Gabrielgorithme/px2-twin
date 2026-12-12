@@ -17,6 +17,7 @@
 // the flats and round the R 2.5 ends, layer lines along the ends), and the beam's element stations along the free
 // length as section rings.
 import * as THREE from "three";
+import { limbRootStateAt } from "./limb_load.js";
 
 const HW = 12.5; // half-width of the 25 mm flat
 const RR = 2.5; // edge round radius (= half the thickness)
@@ -490,12 +491,16 @@ export class LimbRootView {
   }
 
   // The FE view's overlay material for this look on the patches (also called when the look changes, before any render).
+  // TWIN-GAB5: one material per limb (the same shader program: same key), so each limb's uFeScale follows its load.
   applyLook(look, feStress) {
     const m = feStress?.overlayMaterial ? feStress.overlayMaterial(look) : null;
     if (!m) return;
     this.mat = m;
     this.smooth = !m.flatShading;
-    for (const pm of this.patchMeshes) if (pm.material !== m) pm.material = m;
+    for (const r of this.rigs.values()) {
+      const mr = feStress.overlayMaterial(look, r.sid);
+      if (r.patchMesh && r.patchMesh.material !== mr) r.patchMesh.material = mr;
+    }
   }
 
   // Before every render. feOn: the FE stress colours are shown; mesh: the FE mesh overlay's material, or null (off).
@@ -518,7 +523,16 @@ export class LimbRootView {
     this._state = {};
     for (const r of this.rigs.values()) {
       const sum = feStress?.pickSummary?.(r.node, payload, sampleIdx) || null;
-      const stn = sum ? this.data.case_map[sum.load_case] || null : null;
+      // TWIN-GAB5: in the live Auto view the root and tip show the LIMB-ROOT state nearest to the sample's limb strain,
+      // scaled by strain / the state's (limb_load.js); a chosen case or the baked view keeps the case map at 1.0x
+      const auto = feStress && feStress.scaleMode === "live" && (!feStress.caseOverride || feStress.caseOverride === "auto");
+      const ls = auto && sum && feStress.limbFollows?.(r.node, payload, sampleIdx) ? limbRootStateAt(payload, sampleIdx, this.data.case_map[sum.load_case]) : null;
+      const stn = ls && this.data.states[ls.name] ? ls.name : sum ? this.data.case_map[sum.load_case] || null : null;
+      const kScale = ls && stn === ls.name ? ls.scale : 1.0;
+      const um = r.patchMesh.material?.userData?.fe;
+      // Weak point (TWIN-GAB5): the limb's own cycle maximum (beam and these patches, FEStressView.weakMax) is 1.0
+      const wk = feStress?.colourMode === "weak" ? (feStress._weakK?.get(r.node) ?? 1) : 1;
+      if (um && r.patchMesh.material !== this.mat) um.uFeScale.value = kScale * wk; // never the shared material
       const vis = r.lb.part.mesh.visible && !r.lb.part.hiddenFor;
       const show = feOn && !!stn && vis && !!this.mat;
       for (const p of Object.values(r.patches)) p.visible = show;
@@ -531,6 +545,7 @@ export class LimbRootView {
       r.patchMesh.visible = show;
       if ((rPosed || reindexed) && this.smooth && show) this._normals(r);
       this._state[r.node] = { limb: r.sid, case: sum?.load_case ?? null, state: stn, shown: show, sign: r.sign,
+        scale: kScale, limb_strain_pct: ls?.eps ?? null, key_strain_pct: ls?.key ?? null,
         reason: feOn && !stn ? `no LIMB-ROOT state beside ${sum?.load_case ?? "this case"}: root and tip stay masked (dark grey)` : null };
     }
     this.group.visible = !!feOn;
@@ -539,6 +554,30 @@ export class LimbRootView {
       this.lastPoseMs = performance.now() - t0;
       this.poses += 1;
     }
+  }
+
+  // TWIN-GAB5 Weak point: the highest |strain| / display allowable the root and tip patches show over the cycle for this
+  // limb (each sample's state and scale, as sync picks them), so the limb's own maximum includes its root and tip.
+  cycleMaxU(node, payload, feStress) {
+    if (!this.data || !payload?.samples) return 0;
+    const disp = this.data.display_allowable_pct;
+    let best = 0;
+    const auto = feStress && feStress.scaleMode === "live" && (!feStress.caseOverride || feStress.caseOverride === "auto");
+    for (let i = 0; i < payload.samples.length; i++) {
+      const sum = feStress?.pickSummary?.(node, payload, i);
+      const base = sum ? this.data.case_map[sum.load_case] : null;
+      if (!base) continue;
+      const ls = auto && feStress.limbFollows?.(node, payload, i) ? limbRootStateAt(payload, i, base) : null;
+      const stn = ls && this.data.states[ls.name] ? ls.name : base;
+      const S = this.data.states[stn];
+      if (!S) continue;
+      const k = ls && stn === ls.name ? ls.scale : 1.0;
+      for (const kind of ["root", "tip"]) {
+        const e = Math.max(Math.abs(S[kind].drawn_max_pct), Math.abs(S[kind].drawn_min_pct));
+        best = Math.max(best, (e * k) / disp);
+      }
+    }
+    return best;
   }
 
   // The FE panel's lines for a limb (what the root and tip show, labelled).
@@ -556,6 +595,7 @@ export class LimbRootView {
       (cs.hertz_total_min_pct != null ? `; under the crown contact with its surface term ${f(cs.hertz_total_min_pct)} % against 0.77 %: ${cs.verdict}` : "") +
       `; root on the retainer crown f_R300e, LIMB-CROWN2). ` +
       `Tip a ${this.data.tip_a_range[0].toFixed(2)}..${this.data.tip_a_range[1]} mm: ${f(S.tip.peaks.top_max_pct)} / ${f(S.tip.peaks.bot_min_pct)} %. ` +
+      (st.limb_strain_pct != null ? `Shown at ${st.scale.toFixed(3)} x this state: the sample's limb strain ${st.limb_strain_pct.toFixed(4)} % over the state's ${st.key_strain_pct.toFixed(4)} % (nearest solved state). ` : "") +
       `Colour |strain| / 0.78 % (display only).</div>`;
   }
 

@@ -122,6 +122,9 @@ class DrawForceTracks:
     cam_secondary_local_xy: list[list[float]]
     kink_y_B: float | None = None  # STR-SEAT: where `points` bend (their holder), for the string-shape note
     kink_r_mm: float | None = None
+    # TWIN-GAB5: draw_force's over-travel points (string past full draw toward the rear stop), key = -string_x_B;
+    # only the limb strain is read from it (the cams and limbs stay drawn at full draw there, as before)
+    overtravel: Track | None = None
 
 
 def adapt_draw_force(df: dict[str, Any]) -> DrawForceTracks:
@@ -149,7 +152,20 @@ def adapt_draw_force(df: dict[str, Any]) -> DrawForceTracks:
         cam_primary_local_xy=df.get("cam_primary_local_xy", []),
         cam_secondary_local_xy=df.get("cam_secondary_local_xy", []),
         kink_y_B=df.get("kink_y_B"), kink_r_mm=df.get("kink_r_mm"),
+        overtravel=_overtravel_track(df),
     )
+
+
+def _overtravel_track(df: dict[str, Any]) -> Track | None:
+    pts = [p for p in df.get("overtravel_points") or [] if p.get("strain_pct") is not None]
+    if len(pts) < 2:
+        return None
+    rows = sorted(({"string_x_B": float(p["string_x_B"]), "strain_pct": float(p["strain_pct"])} for p in pts),
+                  key=lambda r: -r["string_x_B"])
+    keys = [-r["string_x_B"] for r in rows]
+    if any(b <= a for a, b in zip(keys, keys[1:])):
+        return None
+    return Track("draw_force overtravel", keys, rows)
 
 
 def adapt_carriage_statics(cs: dict[str, Any]) -> Track:
@@ -1256,6 +1272,13 @@ class CycleModel:
         tr = df.by_string
         S, P, Sh = s.scalars, s.poses, s.shapes
         if not tr.in_range(-sx, tol=1e-6):
+            ot = df.overtravel
+            if ot is not None and ot.in_range(-sx, tol=1e-6):
+                # TWIN-GAB5: the limb strain of draw_force's solved over-travel state at this string x (the limb colours
+                # follow it to the rear stop); the drawn limbs and cams stay at full draw, as the missing item says
+                S["limb_strain_pct"] = Scalar(value=float(ot.at(-sx)["strain_pct"]), unit="%",
+                                              source="draw_force overtravel_points (string past full draw, toward the "
+                                              "rear stop)", **_pv("sim"))
             s.missing.append(Missing(
                 item="cams, limb tips, limbs, string legs, string force",
                 reason=f"string x {sx:.3f} outside draw_force range [{df.full_draw_string_x_B:.3f}, "
