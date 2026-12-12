@@ -48,6 +48,9 @@ CAM_VARIANT = os.environ.get("PX2_CAM_VARIANT") or None
 R22_C1, R22_C2 = (-0.361, 13.251), (7.960, -10.530)  # Fillet10's two vertical R2.2 corner rounds (part frame)
 # session 6: PX2_CAM_TRIAL="cx,cy,R" (part frame) = the SolidWorks trial's new corner-1 round; adds its masks and mesh tubes
 TRIAL = tuple(float(v) for v in os.environ["PX2_CAM_TRIAL"].split(",")) if os.environ.get("PX2_CAM_TRIAL") else None
+# session 7: optional 4th value of PX2_CAM_TRIAL = the raised floor's top z (default 0.4, trial 1); the floor/lobe round
+# then has R = 0.6 - top (it ends at the groove edge z 0.6), and its mask / tube follow it
+TRIAL_TOP = TRIAL[3] if TRIAL and len(TRIAL) > 3 else 0.4
 TRIAL_N25, TRIAL_P25 = (0.9285235117199617, -0.37127360286348143), (-0.6866853389699643, 18.361781511028245)  # lobe wall plane (CAD)
 SY = 503.0
 HP = 0.030
@@ -76,9 +79,9 @@ def spot_masks(X_part: np.ndarray) -> dict[str, np.ndarray]:
         # and the R0.2 round where the z 0.4 floor meets the lobe wall (line 25 of Fillet10's old tangent plane)
         (cx, cy), rr = TRIAL[:2], TRIAL[2]
         dc = np.hypot(x - cx, y - cy)
-        extra["corner1_new"] = (np.abs(dc - rr) < 0.3) & (z > -0.62) & (z < 0.42) & (x > -1.5) & (x < 4.0) & (y > 11.0) & (y < 18.0)
+        extra["corner1_new"] = (np.abs(dc - rr) < 0.3) & (z > -0.62) & (z < TRIAL_TOP + 0.02) & (x > -1.5) & (x < 4.0) & (y > 11.0) & (y < 18.0)
         s25 = TRIAL_N25[0] * (x - TRIAL_P25[0]) + TRIAL_N25[1] * (y - TRIAL_P25[1])
-        extra["floor_lobe_R02"] = (s25 > -0.05) & (s25 < 0.6) & (z > 0.35) & (z < 0.65) & (y > 12.5) & (y < 17.8)
+        extra["floor_lobe_R02"] = (s25 > -0.05) & (s25 < 0.6) & (z > TRIAL_TOP - 0.05) & (z < 0.65) & (y > 12.5) & (y < 17.8)
     return extra | {
         "h1_root_R05": (d_h1 > 7.95) & (d_h1 < 8.56) & (z > -0.56) & (z < 0.02),
         "hub_step_R05": (d_ax > 10.95) & (d_ax < 11.56) & (z > -0.56) & (z < 0.02),
@@ -156,7 +159,7 @@ def _trial_tubes(xp: str, yp: str, slope: float) -> list[str]:
           f"+{_sector(xp, yp, -1.5, 4.0, 11.0, 18.0)})")
     n, p = TRIAL_N25, TRIAL_P25
     s25 = f"({n[0]:.8f}*({xp}-({p[0]:.6f}))+({n[1]:.8f})*({yp}-({p[1]:.6f})))"
-    d2 = f"Sqrt(({s25}-0.2)^2+(z-({Z_B0 + 0.6:.6f}))^2+{_sector(xp, yp, -3.2, -0.6, 12.5, 17.8)})"
+    d2 = f"Sqrt(({s25}-{0.6 - TRIAL_TOP:g})^2+(z-({Z_B0 + 0.6:.6f}))^2+{_sector(xp, yp, -3.2, -0.6, 12.5, 17.8)})"
     return [f"{2 * HP:.4f}+{slope:.3f}*Max(0,{d}-{R_BALL:.4f})" for d in (d1, d2)]
 
 
