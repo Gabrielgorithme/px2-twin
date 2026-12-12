@@ -47,7 +47,7 @@ def top_maxima(f, n: int = 8, sep_mm: float = 0.6) -> list[dict]:
 
 
 def main() -> None:
-    var = R.CAM_VARIANT or "b"
+    var = R.CAM_VARIANT or (Path(R.CAM_STEP).stem if R.CAM_STEP else "b")
     b = json.loads((HERE / "cam1212.json").read_text(encoding="utf-8"))
     b = b.get("E35", b)
     lc = R.load_case("E35")

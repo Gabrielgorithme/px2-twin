@@ -46,6 +46,9 @@ CAM_STEP = os.environ.get("PX2_CAM_STEP") or None
 # FE-only skin fixes on the b STEP (coordinator 17:08): PX2_CAM_VARIANT=open | web (cam1212_skin_geom.py)
 CAM_VARIANT = os.environ.get("PX2_CAM_VARIANT") or None
 R22_C1, R22_C2 = (-0.361, 13.251), (7.960, -10.530)  # Fillet10's two vertical R2.2 corner rounds (part frame)
+# session 6: PX2_CAM_TRIAL="cx,cy,R" (part frame) = the SolidWorks trial's new corner-1 round; adds its masks and mesh tubes
+TRIAL = tuple(float(v) for v in os.environ["PX2_CAM_TRIAL"].split(",")) if os.environ.get("PX2_CAM_TRIAL") else None
+TRIAL_N25, TRIAL_P25 = (0.9285235117199617, -0.37127360286348143), (-0.6866853389699643, 18.361781511028245)  # lobe wall plane (CAD)
 SY = 503.0
 HP = 0.030
 R_BALL = 6.0 * HP
@@ -68,6 +71,14 @@ def spot_masks(X_part: np.ndarray) -> dict[str, np.ndarray]:
         # session 5: corner 1's real surfaces below the floor-only fill's z 0.5 steps (those are FE artefacts of
         # filling z 0..0.5 only; the CAD edit rounds the whole height): the new round's bottom edge, the blend under it
         extra["r22_corner1_real"] = (np.hypot(x - R22_C1[0], y - R22_C1[1]) < 3.0) & (z > -0.62) & (z < 0.3)
+    if TRIAL:
+        # session 6: the SolidWorks trial (LeftCam_TRIAL): the new corner round's surface below the raised floor's top,
+        # and the R0.2 round where the z 0.4 floor meets the lobe wall (line 25 of Fillet10's old tangent plane)
+        (cx, cy), rr = TRIAL[:2], TRIAL[2]
+        dc = np.hypot(x - cx, y - cy)
+        extra["corner1_new"] = (np.abs(dc - rr) < 0.3) & (z > -0.62) & (z < 0.42) & (x > -1.5) & (x < 4.0) & (y > 11.0) & (y < 18.0)
+        s25 = TRIAL_N25[0] * (x - TRIAL_P25[0]) + TRIAL_N25[1] * (y - TRIAL_P25[1])
+        extra["floor_lobe_R02"] = (s25 > -0.05) & (s25 < 0.6) & (z > 0.35) & (z < 0.65) & (y > 12.5) & (y < 17.8)
     return extra | {
         "h1_root_R05": (d_h1 > 7.95) & (d_h1 < 8.56) & (z > -0.56) & (z < 0.02),
         "hub_step_R05": (d_ax > 10.95) & (d_ax < 11.56) & (z > -0.56) & (z < 0.02),
@@ -125,13 +136,28 @@ def mesh_fields(h_in: float = 0.12, slope: float = 1.30) -> list[str]:
         skin(AXLE_B, 8.0, 0.6, 0.5, 0.15, 0.06, _sector(xp, yp, 1.0, 13.0, -7.0, 9.0)),
         # the 0.7 mm lip over the cable groove (r 9.5..11, z -0.6..0.1), h 0.2 (the groove wall below grows from it)
         ring_box(AXLE_B, 9.5, 11.0, -0.6, 0.1, 0.25, _sector(xp, yp, -12.0, 3.0, -6.0, None)),
-    ] + ([] if not (CAM_VARIANT or os.environ.get("PX2_CAM_R22")) else [
+    ] + _trial_tubes(xp, yp, slope) + ([] if not (CAM_VARIANT or os.environ.get("PX2_CAM_R22")) else [
         # h 0.12 balls r 0.8 at the two R2.2 hot spots read on b pass 2: corner 1's round at the skin top edge
         # (-2.32, 12.24, 0.1), 791 MPa; corner 2 (5.81, -10.08, 0.1), 263 MPa on a 0.54 mm mesh
         f"{hb:.2f}+{slope:.3f}*Max(0,Sqrt((x-({part_to_B(p)[0]:.6f}))^2+(y-({part_to_B(p)[1]:.6f}))^2"
         f"+(z-({part_to_B(p)[2]:.6f}))^2)-0.80)" for p, hb in (([-2.32, 12.24, 0.1], 0.12), ([5.81, -10.08, 0.1], C2_H))]
     ) + _corner1_tube(xp, yp, slope)
     # (corner 2 at h 0.08: at 0.12 gmsh left flat tets on the 0.006 mm window ledge at part (5.0, -9.56, 0.55))
+
+
+def _trial_tubes(xp: str, yp: str, slope: float) -> list[str]:
+    """Session 6, PX2_CAM_TRIAL only: h 2*HP within R_BALL of the new corner round's cable-side bottom edge (z 0) over the
+    arc, and h 2*HP within R_BALL of the z 0.4 floor's R0.2 round at the lobe wall (offset 0.2 from the wall, z 0.6)."""
+    if not TRIAL:
+        return []
+    (cx, cy), rr = TRIAL[:2], TRIAL[2]
+    cb = part_to_B([cx, cy, 0.0])
+    d1 = (f"Sqrt((Sqrt((x-({cb[0]:.6f}))^2+(y-({cb[1]:.6f}))^2)-{rr:.4f})^2+(z-({Z_B0:.6f}))^2"
+          f"+{_sector(xp, yp, -1.5, 4.0, 11.0, 18.0)})")
+    n, p = TRIAL_N25, TRIAL_P25
+    s25 = f"({n[0]:.8f}*({xp}-({p[0]:.6f}))+({n[1]:.8f})*({yp}-({p[1]:.6f})))"
+    d2 = f"Sqrt(({s25}-0.2)^2+(z-({Z_B0 + 0.6:.6f}))^2+{_sector(xp, yp, -3.2, -0.6, 12.5, 17.8)})"
+    return [f"{2 * HP:.4f}+{slope:.3f}*Max(0,{d}-{R_BALL:.4f})" for d in (d1, d2)]
 
 
 def _corner1_tube(xp: str, yp: str, slope: float) -> list[str]:
