@@ -25,7 +25,7 @@ SIDE_DEG = 20.0
 
 
 class ArcCrown:
-    def __init__(self, name, pieces, desc="", smooth_pieces=None, symmetric=False):
+    def __init__(self, name, pieces, desc="", smooth_pieces=None, symmetric=False, apex_shift=0.0, rear_pieces=None):
         import root2d as R  # noqa: F401  (CAD_CROWN for the rear half)
         from scipy.interpolate import CubicSpline
         a = np.array(R.CAD_CROWN)
@@ -53,18 +53,36 @@ class ArcCrown:
         if symmetric:  # rear half = the front mirrored (one stock part serves both retainers)
             self.rear_half = self.front_half
         self.fits_boss = ds <= BOSS_HALF + 1e-6
-        self.crown_apex_s = APEX_S
-        self.crown_edge_s = (APEX_S - self.rear_half, APEX_S + self.front_half)
+        # LIMB-CROWN2: one-sided rocker. The apex moves apex_shift mm REARWARD on the boss (the boss itself and the
+        # post stay where they are), the front gets the room; the rear is its own short arc chain (rear_pieces, walked
+        # rearward from the apex the same way), ending on the rear side line.
+        self.apex_shift = float(apex_shift)
+        self.rear_segs = None
+        if rear_pieces is not None:
+            rs, ds_r, h_r, th_r = [], 0.0, APEX_H, 0.0
+            for Rr, the in rear_pieces:
+                th1 = math.radians(the)
+                rs.append((ds_r, h_r, th_r, th1, Rr))
+                ds_r, h_r, th_r = ds_r + Rr * (math.sin(th1) - math.sin(th_r)), h_r - Rr * (math.cos(th_r) - math.cos(th1)), th1
+            self.rear_segs, self.rear_end = rs, ds_r
+            self.rear_half = ds_r + 0.6
+            self.rear_pieces = list(rear_pieces)
+        # boss room (part frame): front face ends at +BOSS_HALF from the boss centre, rear at -BOSS_HALF
+        self.fits_boss = (ds <= BOSS_HALF + self.apex_shift + 1e-6) and (
+            rear_pieces is None or self.rear_end <= BOSS_HALF - self.apex_shift + 1e-6)
+        self.crown_apex_s = APEX_S - self.apex_shift
+        self.crown_edge_s = (self.crown_apex_s - self.rear_half, self.crown_apex_s + self.front_half)
         from px2_twin.sims.draw_force.root import RootGeometry
         self.base = RootGeometry(crown_R=40.0)
 
-    def _front(self, ds):
+    def _front(self, ds, segs=None):
+        segs = self.segs if segs is None else segs
         ds = np.asarray(ds, float)
         h = np.empty_like(ds)
         sl = np.empty_like(ds)
         k2 = np.empty_like(ds)
         for i, x in np.ndenumerate(ds):
-            for (s0, h0, t0, t1, Rr) in self.segs:
+            for (s0, h0, t0, t1, Rr) in segs:
                 s1 = s0 + Rr * (math.sin(t1) - math.sin(t0))
                 if x <= s1 + 1e-12:
                     # arc centre: below the start point along the normal
@@ -73,7 +91,7 @@ class ArcCrown:
                     h[i], sl[i], k2[i] = cy + yy, -(x - cx) / yy, 1.0 / Rr
                     break
             else:  # straight side line beyond the last arc
-                s0, h0, t0, t1, Rr = self.segs[-1]
+                s0, h0, t0, t1, Rr = segs[-1]
                 s1 = s0 + Rr * (math.sin(t1) - math.sin(t0))
                 h1 = h0 - Rr * (math.cos(t0) - math.cos(t1))
                 h[i], sl[i], k2[i] = h1 - math.tan(t1) * (x - s1), -math.tan(t1), 0.0
@@ -81,11 +99,14 @@ class ArcCrown:
 
     def crown_n(self, s):
         s = np.asarray(s, float)
-        ds = s - APEX_S
+        ds = s - self.crown_apex_s
         n = np.empty_like(ds)
         dn = np.empty_like(ds)
         r = ds < 0
-        if self.symmetric:
+        if self.rear_segs is not None:
+            h, sl, _ = self._front(np.clip(-ds[r], 0, self.rear_half), self.rear_segs)
+            n[r], dn[r] = -7.0 + h, -sl
+        elif self.symmetric:
             h, sl, _ = self._front(np.clip(-ds[r], 0, self.front_half))
             n[r], dn[r] = -7.0 + h, -sl
         else:
@@ -103,7 +124,10 @@ class ArcCrown:
         return self.smooth_end_deg
 
     def local_radius(self, s):
-        ds = float(s) - APEX_S
+        ds = float(s) - self.crown_apex_s
+        if ds < 0 and self.rear_segs is not None:
+            k = float(self._front(np.array([-ds]), self.rear_segs)[2][0])
+            return 1.0 / k if k else float("inf")
         if ds < 0 and self.symmetric:
             ds = -ds
         if ds < 0:
@@ -143,6 +167,20 @@ def rocker(Ra, th1, Rb, th2, Rc=5.0, tag="", symmetric=False):
                     + (", symmetric" if symmetric else ""), symmetric=symmetric)
 
 
+def onesided(tag, Rb, th2, Rc=15.0, th3=5.938, Ra=10.0, th1=2.0, rear=((10.0, 5.0), (0.6, 30.0)), shift=None):
+    """LIMB-CROWN2 one-sided rocker: nose Ra to th1, gentle face Rb to th2, Rc to th3, R 0.6 break, all FORWARD of an
+    apex moved rearward on the boss just enough for the front chain to end where today's drawn crown ends (ds +5.610
+    from the boss centre, R 0.6 meeting the side line); rear = R 10 nose to 5 deg then an R 0.6 break."""
+    pieces = [(Ra, th1), (Rb, th2), (Rc, th3), (0.6, 30.0)]
+    if shift is None:  # front arc chain to the end of the R 0.6 break at 80 deg (side line) = 5.610 from the boss centre
+        ths = [0.0] + [math.radians(p[1]) for p in pieces[:-1]] + [math.radians(80.0)]
+        L = sum(r * (math.sin(b) - math.sin(a)) for (r, _), a, b in zip(pieces, ths[:-1], ths[1:]))
+        shift = round(L - 5.610, 3)
+    return ArcCrown(f"c_{tag}", pieces, f"(c2) one-sided rocker: R {Ra:g} to {th1:g} deg, R {Rb:g} to {th2:g} deg, "
+                    f"R {Rc:g} to {th3:g} deg, R 0.6 break; apex {shift:.2f} mm rearward on the boss; rear R 10 to 5 deg + R 0.6",
+                    smooth_pieces=3, apex_shift=shift, rear_pieces=list(rear))
+
+
 OPTIONS = {
     "a_R60": lambda: single(60.0),
     "a_R80": lambda: single(80.0),
@@ -164,4 +202,12 @@ OPTIONS = {
     "b3_drawn": lambda: ArcCrown("b3_drawn", [(10.0, 2.0), (140.0, 3.7), (15.0, 5.938), (0.6, 30.0)],
                                  "(b) rocker as drawn: R 10 to 2.0 deg, R 140 to 3.7 deg, R 15 to 5.94 deg, R 0.6 into "
                                  "the side line, symmetric (Sketch4 12-11)", smooth_pieces=3, symmetric=True),
+    # LIMB-CROWN2 (12-12): one-sided rockers, apex moved rearward on the same 11.4 mm boss (crown2 options)
+    "c_R200": lambda: onesided("R200", 200.0, 3.6),
+    "c_R250": lambda: onesided("R250", 250.0, 3.6),
+    "c_R300": lambda: onesided("R300", 300.0, 3.55),
+    "c_R350": lambda: onesided("R350", 350.0, 3.4),
+    # beyond the boss (the apex shift leaves no room for the rear nose): what a widened boss would buy
+    "w_R450": lambda: onesided("R450w", 450.0, 3.6),
+    "w_R600": lambda: onesided("R600w", 600.0, 3.6),
 }

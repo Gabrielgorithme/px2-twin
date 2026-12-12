@@ -1,0 +1,298 @@
+{
+ "geo=c_R200|state=full": {
+  "kind": "root",
+  "state": "full",
+  "mu": 0.2,
+  "mat": "nom",
+  "dens": 1,
+  "E1": 35000.0,
+  "geo": "c_R200",
+  "crown": "(c2) one-sided rocker: R 10 to 2 deg, R 200 to 3.6 deg, R 15 to 5.938 deg, R 0.6 break; apex 1.46 mm rearward on the boss; rear R 10 to 5 deg + R 0.6",
+  "top_max_pct": 0.6855826510857143,
+  "top_max_s": 18.392995621346145,
+  "bot_min_pct": -0.7308148571428571,
+  "bot_min_s": 17.792995621346137,
+  "peak_abs_pct": 0.7308148571428571,
+  "crown_contact_s": [
+   16.192995621346114,
+   18.392995621346145
+  ],
+  "crown_face_s": [
+   12.167636018172015,
+   21.26195379416977
+  ],
+  "crown_margin_mm": 2.868958172823625,
+  "on": "crown",
+  "p_crown_max_MPa": 11.5939,
+  "p_crown_max_flat_MPa": 12.9597749474688,
+  "p_crown_at_s": 17.29299562134613,
+  "p_holder_max_MPa": 30.2015,
+  "p_holder_at_s": -41.519415368347616,
+  "tau_max_MPa": 10.0338,
+  "tau_at": [
+   -41.21941536834762,
+   2.34375
+  ],
+  "sig_n_max_MPa": 1.39228,
+  "sig_n_max_at": [
+   -41.06941536834762,
+   2.5
+  ],
+  "sig_n_min_MPa": -30.9056,
+  "sig_n_min_at": [
+   -41.519415368347616,
+   2.5
+  ],
+  "cushion_gap_min_mm": -1.044959,
+  "cushion_gap_max_mm": -0.806187,
+  "limb_tangent_at_contact_deg": 3.109489980429417,
+  "crown_front_tangent_deg": 5.938,
+  "crown_margin_deg": 2.8285100195705826,
+  "crown_local_radius_at_peak_mm": 200.0,
+  "n_nodes": 15195,
+  "beam_check_s30": {
+   "twin_top_pct": 0.6744019139465876,
+   "fe_top_pct": 0.6601656409751596,
+   "diff_pct": -2.1109478898298977
+  },
+  "applied_N": [
+   -321.2536078695646,
+   -74.66949128551013
+  ],
+  "contact_s": [
+   16.192995621346114,
+   18.392995621346145
+  ],
+  "contact_len_mm": 2.2000000000000313,
+  "fe_min_pct": -0.7308148571428571,
+  "bending_pct": -0.6747040725195235,
+  "contact_part_pct": -0.05504932587103981,
+  "comp_total_pct": -0.7297533983905633,
+  "p_max_MPa": 11.5939,
+  "cushion_F_N": null,
+  "apex_shift_mm": 1.456,
+  "fits_boss": true
+ },
+ "geo=c_R200|state=rear_stop": {
+  "kind": "root",
+  "state": "rear_stop",
+  "mu": 0.2,
+  "mat": "nom",
+  "dens": 1,
+  "E1": 35000.0,
+  "geo": "c_R200",
+  "crown": "(c2) one-sided rocker: R 10 to 2 deg, R 200 to 3.6 deg, R 15 to 5.938 deg, R 0.6 break; apex 1.46 mm rearward on the boss; rear R 10 to 5 deg + R 0.6",
+  "top_max_pct": 0.7115165762857143,
+  "top_max_s": 18.992995621346154,
+  "bot_min_pct": -0.7569631085714285,
+  "bot_min_s": 18.492995621346147,
+  "peak_abs_pct": 0.7569631085714285,
+  "crown_contact_s": [
+   16.792995621346122,
+   19.092995621346155
+  ],
+  "crown_face_s": [
+   12.167636018172015,
+   21.26195379416977
+  ],
+  "crown_margin_mm": 2.168958172823615,
+  "on": "crown",
+  "p_crown_max_MPa": 11.4341,
+  "p_crown_max_flat_MPa": 12.781148942707203,
+  "p_crown_at_s": 17.892995621346138,
+  "p_holder_max_MPa": 30.8624,
+  "p_holder_at_s": -41.519415368347616,
+  "tau_max_MPa": 10.4305,
+  "tau_at": [
+   -41.21941536834762,
+   2.34375
+  ],
+  "sig_n_max_MPa": 1.51495,
+  "sig_n_max_at": [
+   -41.06941536834762,
+   2.5
+  ],
+  "sig_n_min_MPa": -31.6352,
+  "sig_n_min_at": [
+   -41.519415368347616,
+   2.5
+  ],
+  "cushion_gap_min_mm": -1.0546090000000001,
+  "cushion_gap_max_mm": -0.8090479999999998,
+  "limb_tangent_at_contact_deg": 3.305720692752622,
+  "crown_front_tangent_deg": 5.938,
+  "crown_margin_deg": 2.632279307247378,
+  "crown_local_radius_at_peak_mm": 200.0,
+  "n_nodes": 15195,
+  "beam_check_s30": {
+   "twin_top_pct": 0.7036541097922849,
+   "fe_top_pct": 0.6879602527006442,
+   "diff_pct": -2.230336876206617
+  },
+  "applied_N": [
+   -343.47587769733434,
+   -72.097355124313
+  ],
+  "contact_s": [
+   16.792995621346122,
+   19.092995621346155
+  ],
+  "contact_len_mm": 2.3000000000000327,
+  "fe_min_pct": -0.7569631085714285,
+  "bending_pct": -0.7001627405199653,
+  "contact_part_pct": -0.053962030862817464,
+  "comp_total_pct": -0.7541247713827828,
+  "p_max_MPa": 11.4341,
+  "cushion_F_N": null,
+  "apex_shift_mm": 1.456,
+  "fits_boss": true
+ },
+ "geo=c_R250|state=full": {
+  "kind": "root",
+  "state": "full",
+  "mu": 0.2,
+  "mat": "nom",
+  "dens": 1,
+  "E1": 35000.0,
+  "geo": "c_R250",
+  "crown": "(c2) one-sided rocker: R 10 to 2 deg, R 250 to 3.6 deg, R 15 to 5.938 deg, R 0.6 break; apex 2.85 mm rearward on the boss; rear R 10 to 5 deg + R 0.6",
+  "top_max_pct": 0.6862289973171428,
+  "top_max_s": 17.835404451554844,
+  "bot_min_pct": -0.7205182628571428,
+  "bot_min_s": 17.435404451554838,
+  "peak_abs_pct": 0.7205182628571428,
+  "crown_contact_s": [
+   15.23540445155482,
+   18.135404451554848
+  ],
+  "crown_face_s": [
+   10.773636018172013,
+   21.26250493551039
+  ],
+  "crown_margin_mm": 3.127100483955541,
+  "on": "crown",
+  "p_crown_max_MPa": 8.68598,
+  "p_crown_max_flat_MPa": 9.709273497116161,
+  "p_crown_at_s": 16.635404451554827,
+  "p_holder_max_MPa": 30.6034,
+  "p_holder_at_s": -41.669415368347615,
+  "tau_max_MPa": 9.8145,
+  "tau_at": [
+   -41.21941536834762,
+   2.1875
+  ],
+  "sig_n_max_MPa": 1.61198,
+  "sig_n_max_at": [
+   -42.11941536834761,
+   2.5
+  ],
+  "sig_n_min_MPa": -31.2018,
+  "sig_n_min_at": [
+   -41.669415368347615,
+   2.5
+  ],
+  "cushion_gap_min_mm": -0.995628,
+  "cushion_gap_max_mm": -0.7485759999999999,
+  "limb_tangent_at_contact_deg": 3.152967352042593,
+  "crown_front_tangent_deg": 5.938,
+  "crown_margin_deg": 2.7850326479574066,
+  "crown_local_radius_at_peak_mm": 250.0,
+  "n_nodes": 16081,
+  "beam_check_s30": {
+   "twin_top_pct": 0.6744019139465876,
+   "fe_top_pct": 0.660138313556274,
+   "diff_pct": -2.114999986705743
+  },
+  "applied_N": [
+   -321.2536078695646,
+   -74.66949128551013
+  ],
+  "contact_s": [
+   15.23540445155482,
+   18.135404451554848
+  ],
+  "contact_len_mm": 2.9000000000000288,
+  "fe_min_pct": -0.7205182628571428,
+  "bending_pct": -0.6758568620469911,
+  "contact_part_pct": -0.04044536787395836,
+  "comp_total_pct": -0.7163022299209495,
+  "p_max_MPa": 8.68598,
+  "cushion_F_N": null,
+  "apex_shift_mm": 2.85,
+  "fits_boss": true
+ },
+ "geo=c_R250|state=rear_stop": {
+  "kind": "root",
+  "state": "rear_stop",
+  "mu": 0.2,
+  "mat": "nom",
+  "dens": 1,
+  "E1": 35000.0,
+  "geo": "c_R250",
+  "crown": "(c2) one-sided rocker: R 10 to 2 deg, R 250 to 3.6 deg, R 15 to 5.938 deg, R 0.6 break; apex 2.85 mm rearward on the boss; rear R 10 to 5 deg + R 0.6",
+  "top_max_pct": 0.7115545259285715,
+  "top_max_s": 18.735404451554857,
+  "bot_min_pct": -0.7455097914285714,
+  "bot_min_s": 18.435404451554852,
+  "peak_abs_pct": 0.7455097914285714,
+  "crown_contact_s": [
+   16.035404451554818,
+   19.135404451554862
+  ],
+  "crown_face_s": [
+   10.773636018172013,
+   21.26250493551039
+  ],
+  "crown_margin_mm": 2.1271004839555268,
+  "on": "crown",
+  "p_crown_max_MPa": 8.38424,
+  "p_crown_max_flat_MPa": 9.371985570478081,
+  "p_crown_at_s": 17.53540445155484,
+  "p_holder_max_MPa": 30.5275,
+  "p_holder_at_s": -41.519415368347616,
+  "tau_max_MPa": 10.1029,
+  "tau_at": [
+   -41.21941536834762,
+   2.34375
+  ],
+  "sig_n_max_MPa": 1.30924,
+  "sig_n_max_at": [
+   -41.06941536834762,
+   2.5
+  ],
+  "sig_n_min_MPa": -31.2639,
+  "sig_n_min_at": [
+   -41.519415368347616,
+   2.5
+  ],
+  "cushion_gap_min_mm": -1.002703,
+  "cushion_gap_max_mm": -0.7502879999999998,
+  "limb_tangent_at_contact_deg": 3.3811280611000183,
+  "crown_front_tangent_deg": 5.938,
+  "crown_margin_deg": 2.5568719388999814,
+  "crown_local_radius_at_peak_mm": 250.0,
+  "n_nodes": 16081,
+  "beam_check_s30": {
+   "twin_top_pct": 0.7036541097922849,
+   "fe_top_pct": 0.6879378926931978,
+   "diff_pct": -2.2335145748990866
+  },
+  "applied_N": [
+   -343.47587769733434,
+   -72.097355124313
+  ],
+  "contact_s": [
+   16.035404451554818,
+   19.135404451554862
+  ],
+  "contact_len_mm": 3.100000000000044,
+  "fe_min_pct": -0.7455097914285714,
+  "bending_pct": -0.7005246023006442,
+  "contact_part_pct": -0.03856811195818043,
+  "comp_total_pct": -0.7390927142588246,
+  "p_max_MPa": 8.38424,
+  "cushion_F_N": null,
+  "apex_shift_mm": 2.85,
+  "fits_boss": true
+ }
+}

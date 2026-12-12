@@ -23,6 +23,9 @@ BATCHES = {
                 dict(state="full", geo="b3_R140", cushion=True), dict(state="rear_stop", geo="b3_R140", cushion=True),
                 dict(state="full", geo="b3_R140", dens=2), dict(state="full", geo="cad", cushion=True)],
     "drawn": [dict(state=s, geo="b3_drawn") for s in ("full", "rear_stop", "brace", "shot", "full_E40", "rear_stop_E40")],
+    # LIMB-CROWN2 (12-12): one-sided rockers on the same boss
+    "crown2": [dict(state=s, geo=g) for g in ("c_R200", "c_R250", "c_R300", "c_R350") for s in ("full", "rear_stop")],
+    "crown2w": [dict(state=s, geo=g) for g in ("w_R450", "w_R600") for s in ("full", "rear_stop")],
     "collect": [],  # filled in main: every case of every batch, re-read from the cached solves (no new solve)
     "round2": [dict(state=s, geo=g) for g in ("b2_R150", "b2_R160") for s in ("full", "rear_stop")],
 }
@@ -37,6 +40,12 @@ def _one(kw):
     import root2d
     o = root2d.solve_root(**kw)
     o["case"] = key(kw)
+    try:  # LIMB-CROWN2: keep the verdict decomposition in results.json (the .frd caches live in scratch only)
+        sys.path.insert(0, str(HERE))
+        import post
+        o["decomp"] = post.decompose(**kw)
+    except Exception as e:  # noqa: BLE001
+        o["decomp"] = dict(failed=str(e))
     dat = Path(str(o.get("_inp", ""))) if o.get("_inp") else None
     return o
 
