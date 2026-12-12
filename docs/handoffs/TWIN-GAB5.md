@@ -209,8 +209,8 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
 
 ## Tests
 - `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_limb_load.py px2_twin/web/3d/test_limb_root_twin.py -k "not browser"`: 10 passed.
-- `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py ... -k "not browser and not selftest"` (before section 2): passed.
-- PERFLINE
+- `python -m pytest px2_twin/web/3d/test_fe_tex.py` (after section 2): 17 passed, browser self-test included (FE programs and the sample-step gate).
+- `python -m pytest px2_twin/web/3d/test_perf.py`: 5 passed (FE draw budget and the 0-upload gate included; one earlier run errored on "p2_pick did not warm", a server warm-up timeout while local CalculiX ran).
 - Page check `scratch/gab5_browser.py` (one server, one browser, closed): numbers above, `audit_out/twin_gab5_browser.json`.
 
 ## Next steps (not done here)
