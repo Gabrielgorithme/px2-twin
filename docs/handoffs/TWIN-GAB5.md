@@ -231,6 +231,21 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
   (17 passed) and is red on main by itself (coordinator, 22:52): it comes from main (the merge brought only TWIN-STRINGS'
   animate.js into the twin), not from this task. No test or limit changed.
 
+- **test_fe_tex red after merging main (coordinator added it to this task at 23:25; not finished).** Only
+  `programs_ok` enters `res.pass`: new_fe_programs 5 > 4 (fe_check.js line 1051 counts every program first compiled
+  between FE off and FE on, both looks). The other false flags (gpu3.defaults_off.*, dmesh.legacy_fallback_flat_shading,
+  baked_peak_vertex.on_drawn_vertex) are false by design or informational (coordinator, fe_check.js lines 949, 1823,
+  1173/1577). Probe `scratch/gab5_prog.py` (p2_pick, effort baseline, both looks rendered, FE on, both looks again):
+  **4 new programs**: 2 x `physical,STANDARD,,FE_MODE,1,...` and 2 x `lambert,FE_MODE,1,...` (usedTimes 41 and 3:
+  the parts and a second variant). No px2-cord program; the cords sit on the plain tube material in effort and in FE
+  (`plainCords` true before and after). So the fifth program appears only in the check's full sequence
+  (`?fecheck=1`, which also waits for the MidPlate moving lines). Next: dump the full `renderer.info.programs[].cacheKey`
+  before and after in the same order as fe_check.js section 2 (add `&fecheck=1` to the probe URL, or copy the section-1
+  renders exactly). Suspects: (a) the per-limb overlay materials (this task, `overlayMaterial(look, sid)`) if a GPU-3
+  setter (smooth / edge / legend-true defines) reaches the shared overlay material but not the per-limb ones, which gives
+  a different define set and a new program; (b) a cord variant first compiled in that window (TWIN-STRINGS).
+  Fix the twin code so it keeps one program per look and shading mode; do not move compiles out of the counting window.
+
 ## Next steps (not done here)
 - Once main's test_fe_tex is green again, merge main and re-run the targeted tests (test_perf already passes on the merged branch).
 - Root: re-measure the crown edges against the retainer in the page as the spec's section 2 asks (the root frame was not
