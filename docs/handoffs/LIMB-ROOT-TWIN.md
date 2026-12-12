@@ -191,7 +191,9 @@ same order as the limb mesh's own deformation. Nothing is synced while FE stress
    dropped). So `min / max(lb.st)` were the centreline's ends: s −28 at the root (x −313.5) and about a +1 at the tip,
    not the poles. Every root column behind s −28 and every tip column past a ≈ 1 became a zero-width ribbon inside
    the limb, which showed through there. Fix: `LimbRootView._endPole` projects the CAD limb's vertices on the
-   centreline extended straight past its ends (`cadLimbPoint`'s own extension). Root pole at s −58.004 (Python check
+   centreline extended straight past its ends (`cadLimbPoint`'s own extension; its direction is taken from two
+   extension points, since `cadLimbPoint`'s [2], [3] are the left normal, not the tangent: a first version projected
+   on the normal and failed run 3 below). Root pole at s −58.004 (Python check
    on the GLB, `scratch/ringprobe.py`), so only the columns within R 2.5 of it are squeezed, as 11 (c) meant. The
    tip pole lies beyond a 17 (limb end x −58.6), so no tip column is squeezed. At the CAD pose the full ring of
    these columns lies on the GLB limb within 0.1-0.2 mm (surface sampled at ~0.3 mm).
@@ -256,6 +258,19 @@ Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader
   - Non-browser: `tests/test_line_endings.py tests/test_fe_limb.py px2_twin/web/3d/test_limb_root_twin.py -k "not
     browser"` 21 passed.
 
+- Continuation 4 (decision 12), PC shared, SwiftShader, `test_limb_root_twin.py -k browser`:
+  - run 1 (probe commit, before the fix) failed: every rig `current: true`, one payload, but p95 = max =
+    1.53 mm on all limbs: column 2 of both patches flat (n = 0, probe in run 2: the ring's 18 distances 2.48 / 1.53 /
+    0.72 / 0.17 / 0.02 mm, the degenerate ring against the R 2.5 round).
+  - run 3 (pole projected on the normal) failed: left limbs max 0.849 mm (the s −58 corner), right limbs 1.53 mm.
+  - run 4, commit "end pole projected along the centreline's extension": **passed** (9 min 13 s). Patch to posed limb
+    p50 0.018-0.026, p95 = max 0.033-0.038 mm on the four limbs at samples 0 / 206 / 216 (limits 0.05 / 0.25 / 1.0,
+    unchanged). Drawn peaks equal the tables (root 0.687981 / −0.842679 %, tip 0.125255 / −0.176728 % at full;
+    0.159095 / −0.196878 and 0.027759 / −0.040331 % at sample 216). Mesh lines 15,548 segments per limb; mesh off
+    hides them. Re-pose 16.3 ms. Frame time (one run): FE on 2905 → 2932 ms with the patches, mesh on 4111 → 4075 ms.
+  - Non-browser: `tests/test_line_endings.py tests/test_fe_limb.py px2_twin/web/3d/test_limb_root_twin.py -k "not
+    browser"` 21 passed.
+
 ## Reproduce
 ```
 PYTHONPATH=. python -m tools.fe.limb_root_twin         # data/fe_fields/limb_root/twin_limb_root.json (no solve)
@@ -263,22 +278,8 @@ python -m pytest px2_twin/web/3d/test_limb_root_twin.py  # data checks + browser
 ```
 
 ## Next steps
-Done: everything in the acceptance, and the FE colour gate `dmesh.sample_ratio_ok` now passes (1.146 / 1.15, decision
-11). Patches about 36 columns per limb (~4,900 triangles, was 8,640).
-
-Left: one flaky failure in `px2_twin/web/3d/test_limb_root_twin.py -k browser` (2 of 3 runs this session; numbers in
-Tests, continuation 3). Symptom: patch vertices in the static root region (s ≤ 0) 1.5 mm off the limb, the tip patch
-not following the limb between samples (its peak position constant, 11-16 mm off). So the patches (P0, from
-`Animator.cadLimbPoint`) were built on a limb rig other than the one drawn. Suspects, in order:
-1. `Animator` rebuilds `this.limbs` per payload (`animate.js` ~line 395-437). The rig's `root` comes from the payload's
-   first shape point and drives `cadCentreline`, `s0` and `sT`, so a second payload (the shot request, p2_pick EA)
-   changes the CAD centreline. Check whether the viewer hands `S.limbRoot.sync` a stale `anim`, or whether `_attach`
-   (`fe_limb_root.js`) misses the rebuild. It compares `r.lb === lb` per sid. Also `lb._cad` is cached on the rig
-   object, which is fine if the rig is new.
-2. Fix idea: key the rig on `lb` identity plus `lb.s0`, `lb.sT` and `lb.centreline`, and rebuild patches and lines
-   when any of them changes. Or have `_attach` rebuild when `anim` itself changes (keep `this.anim`).
-Verify: `python -m pytest px2_twin/web/3d/test_limb_root_twin.py -k browser -x -s` (10-17 min with the browser lock),
-twice in a row; then `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -x -s` once more (~13 min; grep
-`sample_step_` and `false flags`). Never two browser tests at once. Earlier sessions' A/B driver files
-(`scratch/test_zz_lrprof.py`, `_lrprof.js`) are not in this worktree's scratch. `scratch/thin2.py` (Python port of
-`thinColumns`, column counts per tolerance and span limit) is.
+Done: everything in the acceptance. The flaky browser failure of continuation 3 was decision 11 (c) squeezing whole
+columns flat (decision 12), fixed; `test_limb_root_twin -k browser` passes with p95 0.038 mm.
+Left: nothing required. If a run ever shows the whole tip patch off again (continuation 3 run 1, before 11 (c)),
+read `diag` in `audit_out/limb_root_twin_browser.json`: `current: false` would be a real rig race (`_attach` keys on
+`lb` identity; `Animator.buildLimbs` makes new rigs per payload).
