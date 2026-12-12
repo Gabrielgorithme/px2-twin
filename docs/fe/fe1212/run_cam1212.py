@@ -123,7 +123,7 @@ def mesh_fields(h_in: float = 0.12, slope: float = 1.30) -> list[str]:
         # h 0.12 balls r 0.8 at the two R2.2 hot spots read on b pass 2: corner 1's round at the skin top edge
         # (-2.32, 12.24, 0.1), 791 MPa; corner 2 (5.81, -10.08, 0.1), 263 MPa on a 0.54 mm mesh
         f"{hb:.2f}+{slope:.3f}*Max(0,Sqrt((x-({part_to_B(p)[0]:.6f}))^2+(y-({part_to_B(p)[1]:.6f}))^2"
-        f"+(z-({part_to_B(p)[2]:.6f}))^2)-0.80)" for p, hb in (([-2.32, 12.24, 0.1], 0.12), ([5.81, -10.08, 0.1], 0.08))])
+        f"+(z-({part_to_B(p)[2]:.6f}))^2)-0.80)" for p, hb in (([-2.32, 12.24, 0.1], 0.12), ([5.81, -10.08, 0.1], C2_H))])
     # (corner 2 at h 0.08: at 0.12 gmsh left flat tets on the 0.006 mm window ledge at part (5.0, -9.56, 0.55))
 
 
@@ -148,8 +148,10 @@ def load_case(tag: str) -> dict:
 
 
 # Gabriel's R0.2 window-corner faces next to the 0.1 mm z 0.5..0.6 band (0.07 / 0.22 mm2 faces): flat tets at default size
+# mesh tuning for "open" (session 4): PX2_CAM_C2H = corner-2 ball h (default 0.08), PX2_CAM_SLIVER=0 drops the ledge ball
+C2_H = float(os.environ.get("PX2_CAM_C2H") or 0.08)
 SLIVER_BALLS: list[dict] = ([{"at": part_to_B([4.99, -9.56, 0.55]).tolist(), "r": 0.4, "h": 0.04}]
-                             if CAM_VARIANT == "open" else [])  # the 0.006 mm window ledge: flat tets in "open" only
+                             if CAM_VARIANT == "open" and os.environ.get("PX2_CAM_SLIVER", "1") != "0" else [])  # the 0.006 mm window ledge: flat tets in "open" only
 
 
 def make(name: str, lc: dict, balls: list[dict]) -> tuple[dict, np.ndarray]:
@@ -159,7 +161,7 @@ def make(name: str, lc: dict, balls: list[dict]) -> tuple[dict, np.ndarray]:
         geometry = {"py": "docs.fe.fe1212.cam1212_skin_geom:build_leftcam1212_skinfix_B", "args": {"variant": CAM_VARIANT}}
     else:
         geometry = {"py": GEOM, "args": {"step": CAM_STEP}} if CAM_STEP else {"py": GEOM}
-    case = dict(name=name, geometry=geometry, material="7075-T6", h=2.5, h_peak=None, curvature=0,
+    case = dict(name=name, geometry=geometry, material="7075-T6", h=2.5, h_peak=None, curvature=int(os.environ.get("PX2_CAM_CURV") or 0),
                 second_order_linear=1, high_order_optimize=0,
                 refine=[{"at": p_anchor, "r": 0.08, "h": 0.08}] + SLIVER_BALLS + balls, fields=mesh_fields(),
                 fix=cam_loads.build_fix_list(mode="frictionless_pin"), loads=loads, peak_in=peak_in_sel(),

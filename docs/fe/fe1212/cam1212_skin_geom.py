@@ -10,6 +10,8 @@ so the lobe and its R0.5 root stay whole.
                   and the R11 disc; the R0.5 hub step fillet below z 0 stays.
   variant "web":  cam plus the skin piece stretched to z 0..`web_top` (default 0.5: a 0.5 mm web, its plan outline the
                   skin's, i.e. the R2.2 round; 0.1 mm under the string groove at z 0.6).
+  variants "web2" / "floor03" (session 4): the floor in the WIDE sector (polar 90..116, r 7.6..13.6) raised to z 0.5 /
+                  0.3, outside the lobe columns: no step inside the floor (screening geometry, cam1212_screen.py).
 """
 
 from __future__ import annotations
@@ -22,19 +24,24 @@ from docs.fe.fe1212.cam1212_geom import STEP_1212
 ANG0, ANG1, R0, R1 = 94.0, 108.0, 10.9, 13.6
 
 
-def _sector(occ, z0: float, z1: float):
-    outer = occ.addCylinder(0, 0, z0, 0, 0, z1 - z0, R1, angle=math.radians(ANG1 - ANG0))
-    inner = occ.addCylinder(0, 0, z0, 0, 0, z1 - z0, R0, angle=math.radians(ANG1 - ANG0))
+def _sector(occ, z0: float, z1: float, a0: float = ANG0, a1: float = ANG1, r0: float = R0, r1: float = R1):
+    outer = occ.addCylinder(0, 0, z0, 0, 0, z1 - z0, r1, angle=math.radians(a1 - a0))
+    inner = occ.addCylinder(0, 0, z0, 0, 0, z1 - z0, r0, angle=math.radians(a1 - a0))
     ring, _ = occ.cut([(3, outer)], [(3, inner)])
-    occ.rotate(ring, 0, 0, 0, 0, 0, 1, math.radians(ANG0))
+    occ.rotate(ring, 0, 0, 0, 0, 0, 1, math.radians(a0))
     return ring
 
 
-def skin_piece(occ, cam):
+# session 4 (coordinator 17:53): the wide sector of the floor variants. It starts at the string-side hub boss (r 7.6, R7.5
+# boss, r 7.5), so the raised floor has no step at r 10.9 (web's 773 MPa groove-lip spot sat on that step).
+WIDE = dict(a0=90.0, a1=116.0, r0=7.6, r1=R1)
+
+
+def skin_piece(occ, cam, **sec):
     cp = occ.copy(cam)
-    slab, _ = occ.intersect(cp, _sector(occ, 0.0, 0.1))
+    slab, _ = occ.intersect(cp, _sector(occ, 0.0, 0.1, **sec))
     cp2 = occ.copy(cam)
-    wall, _ = occ.intersect(cp2, _sector(occ, 0.45, 0.6))
+    wall, _ = occ.intersect(cp2, _sector(occ, 0.45, 0.6, **sec))
     occ.translate(wall, 0, 0, -0.5)
     piece, _ = occ.cut(slab, wall)
     return piece
@@ -55,6 +62,13 @@ def build_leftcam1212_skinfix_B(gmsh, variant: str = "open", web_top: float = 0.
         occ.dilate(wall, 0, 0, 0.6, 1.0, 1.0, 12.0)
         cutp, _ = occ.cut(body, wall)
         out, _ = occ.cut(cam, cutp)
+    elif variant in ("web2", "floor03"):
+        # the string-side floor in the wide sector raised from z 0.1 to z 0.5 ("web2") or 0.3 ("floor03")
+        occ.remove(piece, recursive=True)
+        top = 0.5 if variant == "web2" else 0.3
+        wp = skin_piece(occ, cam, **WIDE)
+        occ.dilate(wp, 0, 0, 0, 1.0, 1.0, top / 0.1)
+        out, _ = occ.fuse(cam, list(wp))
     elif variant == "web":
         occ.dilate(piece, 0, 0, 0, 1.0, 1.0, web_top / 0.1)
         parts = list(piece)
