@@ -1052,7 +1052,8 @@ class CycleModel:
                     why += (". The string touches the nut here, but the nut is not latched yet (still being turned "
                             "shut, the sear not engaged) and the carriage teeth carry the string (STR-HAND hand-over: "
                             f"{fr.get('F_nut_string_N', 0.0) or 0.0:.1f} N on the nut): the sear and the trigger carry "
-                            "no load, so the 0 N contacts are the physical state, not a missing value")
+                            "no load, so the 0 N contacts are the physical state; a latched sear reaction and break-away pull "
+                            "are not computed for this frame because the nut is not latched yet")
                 s.missing.append(Missing(
                     item="trigger finger / break-away force; nut_sear and sear_trigger contact forces",
                     reason=why, owner="latch_contact (TRIG)"))

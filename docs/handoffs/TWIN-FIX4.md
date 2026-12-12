@@ -288,7 +288,7 @@ teeth. The sear, trigger and release block carry no load at samples 127–130: t
 
 Fixed: the reason text in `px2_twin/core/cycle_adapters.py` (the frames where latch_contact does not evaluate the
 trigger group and names the nut) now says the string touches the nut, the nut is not latched yet, the teeth carry the
-string, with the hand-over's force on the nut. TWIN-GAB4's handoff line 118 ("before the latch closes the channel
+string, with the hand-over's force on the nut. Session 3 (merge failure): that text had dropped the words "not computed" which `tests/test_cycle_contract.py::test_contacts_not_evaluated_by_the_sim_say_so` (frozen, not edited) requires on nut-held placeholder frames; the text now ends "a latched sear reaction and break-away pull are not computed for this frame because the nut is not latched yet", which is true and keeps the check. TWIN-GAB4's handoff line 118 ("before the latch closes the channel
 is absent") is right as written and is unchanged. Cycle peak: item 1 changes no force or field. The sear's
 peak u was 0.352. With item 3's cable it is 0.406 (first latched frame, sample 130; held 0.391), in proportion to the
 latched N_ns 503 → 581 N (`scratch/fix4/fe_peak.py`, the page's own `compute_fe_scales` on the new p2_sized timeline).
@@ -399,6 +399,9 @@ Session 2:
 - `tests/test_twin_ui.py -k "mechanism or cam_frame"` (server.py's mechanism_geometry with cam_ends): 2 passed.
 - `tools/twin_motion_check.py` (cock + hand-over) on p2_sized, p2_pick, p2_pick_strbal: all PASS (item 0b table).
 - p2_sized build with the new post and cable: 48 PASS, 6 WARN, 1 FAIL (`latch_convergence`, the same on main).
+
+Session 3:
+- `tests/test_cycle_contract.py tests/test_line_endings.py tests/test_fe_trig.py`: 45 passed, 1 skipped (the merge failure `test_contacts_not_evaluated_by_the_sim_say_so` passes).
 
 ## Next steps
 Nothing is left in this task's acceptance. Follow-ups outside it are in the result block's ideas: the cam H1 root at a
