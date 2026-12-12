@@ -122,6 +122,9 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
         lc = string_lengths(defn, out)
         out.limbs_strings.delta_Lp_mm = float(out.limbs_strings.delta_Lp_mm) + lc["delta_Lp_correction_mm"]
         out.limbs_strings.delta_Ls_mm = float(out.limbs_strings.delta_Ls_mm) + lc["delta_Ls_correction_mm"]
+    cl = (defn.get("cable_post_B") or {}).get("cable_length_change_mm")
+    if cl is not None:  # TWIN-FIX4 item 3 (c): the cable re-sized for the CAD knob post (draw_force measures Ls from the snapshot post)
+        out.limbs_strings.delta_Ls_mm = float(out.limbs_strings.delta_Ls_mm) + float(cl["value"])
     return out
 
 

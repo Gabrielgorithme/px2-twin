@@ -1046,8 +1046,13 @@ class CycleModel:
                        "does so only once its nut is latched with the sear engaged, and in its trigger_pull "
                        "frames; its frame holds placeholders (0 N, no contact point)")
                 if st.holder == "nut":
-                    why += (". The nut already holds the string in this frame: the reaction at the sear and the "
-                            "break-away pull exist physically and are not computed")
+                    # TWIN-FIX4 item 1: latch_contact names the nut as holder once the string touches it (gap < 0.06
+                    # mm), while the carriage bushing is still turning the nut shut and the sear still rides it; the
+                    # hand-over model (STR-HAND) has the carriage teeth carrying the whole string there (nut 0 N).
+                    why += (". The string touches the nut here, but the nut is not latched yet (still being turned "
+                            "shut, the sear not engaged) and the carriage teeth carry the string (STR-HAND hand-over: "
+                            f"{fr.get('F_nut_string_N', 0.0) or 0.0:.1f} N on the nut): the sear and the trigger carry "
+                            "no load, so the 0 N contacts are the physical state, not a missing value")
                 s.missing.append(Missing(
                     item="trigger finger / break-away force; nut_sear and sear_trigger contact forces",
                     reason=why, owner="latch_contact (TRIG)"))

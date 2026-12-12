@@ -53,6 +53,19 @@
    "provenance": "from CAD"
   }
  },
+ "cable_post_B": {
+  "value": [
+   -190.4962,
+   38.4992
+  ],
+  "source": "TWIN-FIX4 item 3, Gabriel/coordinator 12-12 07:20 option (c): the cable post at the CableKnob-1 centre as the CAD has it since CAD-A3 (knobs at TENS-OPT (b); mesh px2_2026-12-07_final and docs/cad/CAD-STR/string_geometry.json Path_EyeKnob centre (-190.496, 38.499)); the eye turns about the knob, so the cable's span points at the knob centre. Replaces the preset's (-188.187, 27.677), 11.07 mm off, from before CAD-A3",
+  "provenance": "from CAD",
+  "cable_length_change_mm": {
+   "value": -3.3,
+   "source": "TWIN-FIX4 item 3 (c): the cable shortened as TENS-OPT sized it for this knob position (docs/tens_opt/slot_dial.json, cable set by the limb strain at full draw; its row at (-190.5, 38.5) dLs -3.29), here to today's full-draw strain 0.749 % (draw_force, interpolated between -3.0 and -3.7 mm trial solves, scratch/fix4/post_trial.py). Added to delta_Ls after the STR-MODEL length correction; the twin's cable Ls 170.224 -> 166.85 mm (draw_force Ls, snapshot post reference)",
+   "provenance": "simulated"
+  }
+ },
  "hook_kink_y": {
   "value": 10.0,
   "source": "STR-03 hook-held hand force: string on the hook plates, outer face y 10.0 (cam_variants.HOOK_KINK_Y[0])",
