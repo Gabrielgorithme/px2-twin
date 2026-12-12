@@ -1,6 +1,6 @@
 """FE-1212 (coordinator 12-12 16:05/16:06): the cam's 154 gr shot peak on Gabriel's saved LeftCam of 12-12 16:06.
 
-Geometry: docs/fe/inputs/LeftCam_2026-12-12_fillets.step (H1 post root R0.5, R11 hub step R0.5 all round, main post
+Geometry: docs/fe/inputs/LeftCam_2026-12-12_b.step (H1 post root R0.5, R11 hub step R0.5 all round, main post
 root R0.5, cable groove extended to polar 81.7 deg), frame B by FE-CAM's transform (cam1212_geom.py).
 Model: FE-CAM's (docs/fe/cam/run_fe_cam.py): full wrapped string loads, frictionless pin, 7075-T6 Sy 503 MPa,
 linear. Loads: today's p2_sized 154 gr shot row (E35: Tp 652.0 / Ts 1404.0 / axle 1798.5 N); E40 row from the same
@@ -48,7 +48,7 @@ LOADS = {  # simulated, run_build('p2_sized') shot_dynamics 154 gr row; E40 with
 
 
 def spot_masks(X_part: np.ndarray) -> dict[str, np.ndarray]:
-    """Node masks (part frame) of the four spots on the 12-12 shape."""
+    """Node masks (part frame) of the spots on the final 12-12 shape (string-side floor at z 0.1, roots R0.5)."""
     x, y, z = X_part[:, 0], X_part[:, 1], X_part[:, 2]
     d_h1 = np.hypot(x - H1_C_PART[0], y - H1_C_PART[1])
     d_po = np.hypot(x - POST_C_PART[0], y - POST_C_PART[1])
@@ -57,9 +57,13 @@ def spot_masks(X_part: np.ndarray) -> dict[str, np.ndarray]:
     return {
         "h1_root_R05": (d_h1 > 7.95) & (d_h1 < 8.56) & (z > -0.56) & (z < 0.02),
         "hub_step_R05": (d_ax > 10.95) & (d_ax < 11.56) & (z > -0.56) & (z < 0.02),
-        "post_root_R05": (d_po > 3.95) & (d_po < 4.52) & (z > 0.28) & (z < 0.63),
+        "post_root_R05": (d_po > 3.95) & (d_po < 4.56) & (z > 0.08) & (z < 0.63),
+        # FE-CAM's cam_post_lug row with its floor moved from z 0.3 to 0.1 (below the floor, x > 4, y > -2)
+        "post_lug": (z < 0.08) & (d_ax > 5.3) & (x > 4.0) & (y > -2.0) & ~((d_ax > 10.95) & (z > -0.56)),
+        # the 0.7 mm lip over the hub's cable groove (z -0.6..0.1, over the groove r 9.5..11), step fillet excluded
+        "groove_lip_07": (d_ax > 9.3) & (d_ax < 10.95) & (z > -0.62) & (z < 0.12),
         # the hub wall under the step where Cut-Revolve3 extended the groove (polar 81.7..~172 deg, off the cable wrap)
-        "groove_wall_ext": (d_ax > 9.4) & (d_ax < 11.05) & (z > -2.2) & (z < -0.49) & (ang > 75.0) & (ang < 172.0),
+        "groove_wall_ext": (d_ax > 9.4) & (d_ax < 11.05) & (z > -2.2) & (z < -0.6) & (ang > 75.0) & (ang < 172.0),
     }
 
 
@@ -72,23 +76,38 @@ def _sector(xp: str, yp: str, x0: float, x1: float, y0: float | None, y1: float 
     return "+".join(t)
 
 
-def mesh_fields(h_in: float = 0.08, slope: float = 1.30) -> list[str]:
+def mesh_fields(h_in: float = 0.12, slope: float = 1.30) -> list[str]:
+    """Skins of h_in on each R0.5 fillet (distance to the fillet's torus surface), a h 0.12 box on the 0.7 mm lip and
+    the groove wall under the step, FE-CAM's coarse post bands. Sizes grow by `slope` away from each skin."""
     xp, yp = C._part_xy_exprs()
 
-    def tube(c_B, r_ring, z_ring_part, pad, sec):
-        dr = f"(Sqrt((x-({c_B[0]:.6f}))^2+(y-({c_B[1]:.6f}))^2)-{r_ring:.4f})"
-        dz = f"(z-({Z_B0 + z_ring_part:.6f}))"
-        d = f"Sqrt({dr}^2+{dz}^2+{sec})"
-        return f"{h_in:.4f}+{slope:.3f}*Max(0,{d}-{pad:.4f})"
+    def skin(c_B, R_c, z_c_part, rho, h, pad, sec):
+        dr = f"(Sqrt((x-({c_B[0]:.6f}))^2+(y-({c_B[1]:.6f}))^2)-{R_c:.4f})"
+        dz = f"(z-({Z_B0 + z_c_part:.6f}))"
+        d = f"Sqrt((Sqrt({dr}^2+{dz}^2)-{rho:.4f})^2+{sec})"
+        return f"{h:.4f}+{slope:.3f}*Max(0,{d}-{pad:.4f})"
+
+    def ring_box(c_B, d0, d1, z0, z1, h, sec):
+        dd = f"Sqrt((x-({c_B[0]:.6f}))^2+(y-({c_B[1]:.6f}))^2)"
+        zz = "z"
+        d = (f"Sqrt(Max(0,({d0})-{dd})^2+Max(0,{dd}-({d1}))^2+Max(0,({Z_B0 + z0:.6f})-{zz})^2"
+             f"+Max(0,{zz}-({Z_B0 + z1:.6f}))^2+{sec})")
+        return f"{h:.4f}+{slope:.3f}*Max(0,{d})"
 
     return [
         # FE-CAM's coarse bands around the two posts (unchanged)
         f"1.10+0.5*Max(0,Sqrt((x-({H1_C_B[0]:.6f}))^2+(y-({H1_C_B[1]:.6f}))^2+(z-({Z_B0 - 1.5:.6f}))^2)-8.20)",
         f"1.05+0.5*Max(0,Sqrt((x-({POST_C_B[0]:.6f}))^2+(y-({POST_C_B[1]:.6f}))^2+(z-({Z_B0 + 1.5:.6f}))^2)-4.20)",
-        tube(H1_C_B, 8.25, -0.25, 0.45, _sector(xp, yp, -13.0, -2.0, None, 17.5)),
-        tube(AXLE_B, 11.25, -0.25, 0.45, _sector(xp, yp, -11.5, 2.0, 2.5, None)),
-        tube(POST_C_B, 4.23, 0.45, 0.40, _sector(xp, yp, 7.0, 16.5, None, 8.0)),
-        tube(AXLE_B, 10.30, -1.30, 0.95, _sector(xp, yp, -11.5, 2.5, 1.0, None)),
+        # H1 post root R0.5: torus centre circle d_H1 8.5, z -0.5 (loaded side, toward the hub)
+        skin(H1_C_B, 8.5, -0.5, 0.5, h_in, 0.08, _sector(xp, yp, -13.0, -2.0, None, 17.5)),
+        # R11 hub step R0.5: d_ax 11.5, z -0.5 (the side under the H1 post and the cable wrap)
+        skin(AXLE_B, 11.5, -0.5, 0.5, h_in, 0.08, _sector(xp, yp, -12.0, 1.0, -6.0, None)),
+        # main post root R0.5: d_post 4.5, z 0.6 (string side floor z 0.1)
+        skin(POST_C_B, 4.5, 0.6, 0.5, h_in, 0.08, _sector(xp, yp, 7.0, 16.5, None, 8.0)),
+        # R0.5 roots round the R7.5 hub on the string side (d_ax 8.0, z 0.6), on the post/lug side, coarser
+        skin(AXLE_B, 8.0, 0.6, 0.5, 0.15, 0.06, _sector(xp, yp, 1.0, 13.0, -7.0, 9.0)),
+        # the 0.7 mm lip over the cable groove (r 9.5..11, z -0.6..0.1), h 0.2 (the groove wall below grows from it)
+        ring_box(AXLE_B, 9.5, 11.0, -0.6, 0.1, 0.25, _sector(xp, yp, -12.0, 3.0, -6.0, None)),
     ]
 
 
@@ -98,8 +117,8 @@ def peak_in_sel() -> list[dict]:
     return [
         fe.cyl(H1_C_B.tolist(), zax, 8.25, tol=0.32, box=[[-big, -big, Z_B0 - 0.56], [big, big, Z_B0 + 0.02]]),
         fe.cyl(AXLE_B.tolist(), zax, 11.25, tol=0.32, box=[[-big, -big, Z_B0 - 0.56], [big, big, Z_B0 + 0.02]]),
-        fe.cyl(POST_C_B.tolist(), zax, 4.23, tol=0.30, box=[[-big, -big, Z_B0 + 0.28], [big, big, Z_B0 + 0.63]]),
-        fe.cyl(AXLE_B.tolist(), zax, 10.2, tol=0.85, box=[[-big, -big, Z_B0 - 2.2], [big, big, Z_B0 - 0.49]]),
+        fe.cyl(POST_C_B.tolist(), zax, 4.25, tol=0.32, box=[[-big, -big, Z_B0 + 0.08], [big, big, Z_B0 + 0.63]]),
+        fe.cyl(AXLE_B.tolist(), zax, 10.2, tol=0.85, box=[[-big, -big, Z_B0 - 2.2], [big, big, Z_B0 + 0.12]]),
     ]
 
 
@@ -112,12 +131,16 @@ def load_case(tag: str) -> dict:
     return lc
 
 
+# Gabriel's R0.2 window-corner faces next to the 0.1 mm z 0.5..0.6 band (0.07 / 0.22 mm2 faces): flat tets at default size
+SLIVER_BALLS: list[dict] = []
+
+
 def make(name: str, lc: dict, balls: list[dict]) -> tuple[dict, np.ndarray]:
     loads, tf = cam_loads.build_loads_list(lc, mode="full_wrapped")
     p_anchor = part_to_B([H1_C_PART[0], H1_C_PART[1] - 8.15, -0.15]).tolist()
     case = dict(name=name, geometry={"py": GEOM}, material="7075-T6", h=2.5, h_peak=None, curvature=0,
                 second_order_linear=1, high_order_optimize=0,
-                refine=[{"at": p_anchor, "r": 0.08, "h": 0.08}] + balls, fields=mesh_fields(),
+                refine=[{"at": p_anchor, "r": 0.08, "h": 0.08}] + SLIVER_BALLS + balls, fields=mesh_fields(),
                 fix=cam_loads.build_fix_list(mode="frictionless_pin"), loads=loads, peak_in=peak_in_sel(),
                 converge=False, tol_pct=5.0, first_inc=0.25, mesh_threads=1)
     return case, tf
@@ -210,7 +233,7 @@ def main() -> None:
     which = sys.argv[1] if len(sys.argv) > 1 else "E35"
     res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     res.update(task="FE-1212", what="cam 154 gr shot on Gabriel's saved LeftCam 12-12 16:06 (four R0.5/groove spots)",
-               step="docs/fe/inputs/LeftCam_2026-12-12_fillets.step", sy_MPa=SY, label="simulated")
+               step="docs/fe/inputs/LeftCam_2026-12-12_b.step", sy_MPa=SY, label="simulated")
     if "mass" not in res:
         res["mass"] = mass_props()
         print(json.dumps(res["mass"]), flush=True)
