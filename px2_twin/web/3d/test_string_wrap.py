@@ -131,6 +131,13 @@ def test_string_wrap_browser(twin_server):
                 w["model_full_mm"] = model
             else:
                 worst["knob"] = max(worst["knob"], abs(w["drawn_mm"] - res["knob"]["loop_mm"]))
+                # TWIN-FIX4 item 0 (Gabriel 12-11): loop, cable line and knob groove are one cable. The drawn cable
+                # leg starts at the eye's throat, the eye is centred on the CAD-STR knob (+y; -y 0.100 further out)
+                # and sits at the knob groove's mid-plane (the mesh knob's z centre).
+                K, th = w["knob_centre"], w["throat"]
+                cad = (-190.496, 38.499 if w["side"] == "left" else -38.599)
+                worst["knob_join"] = max(worst.get("knob_join", 0.0), math.dist(w["shape_end"], th), math.dist(w["first"], th),
+                                         math.dist(K[:2], cad), abs(K[2] - th[2]))
         rows.append(row)
 
     def pick(pred):
@@ -151,6 +158,7 @@ def test_string_wrap_browser(twin_server):
     dst.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     assert res["visible_on"] == 6  # two cam wraps per side (string, cable) + two knob eyes
     assert worst["cam"] <= TOL_MM and worst["knob"] <= TOL_MM
+    assert worst["knob_join"] <= TOL_MM, worst  # TWIN-FIX4 item 0
     assert worst["join"] <= 1.5  # wrap starts at the tangent point (ring-down frames sit up to ~1.1 mm off the track)
     for k in ("brace", "full_draw_latched", "rear_stop"):
         assert all(v["angle_deg"] > 30 for v in table[k].values() if isinstance(v, dict)), k
