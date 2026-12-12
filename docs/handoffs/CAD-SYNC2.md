@@ -47,7 +47,40 @@ data/cad_exports/2026-12-12_CAD-SYNC2_raw/Tensioner_2026-12-12_1113.step --recor
 (TENS-ROOT2's model through `docs/tens_root/sync_fe.py`, TET10, L0-L2. `--record-only`, so the reference is not
 written. Log `scratch/tens_sim.log`; records `scratch/cad_sync/fe/Tensioner_2026-12-12_1113.jsonl`, cached by tag.)
 
-FE_TABLE
+Levels: L0 54885 / L1 97031 / L2 142043 TET10, peak memory 2.85 GB, 51 min in all. Loads at E40 (TENS-ROOT2).
+7075-T6 yield 503 MPa. Numbers: `docs/cad/CAD-SYNC2/tens_fe_1113.json` (`tens_fe_summary.py`). Simulated.
+
+| case | part | MPa (L2) | margin 7075 | last halving % | CAD-A3 margin | at (frame B) |
+|---|---|---|---|---|---|---|
+| b brace | root | 273 | 1.84 | 4.4 | 1.87 | (-218.63, 10.54, 17.9) |
+| b brace | wing | 303 | 1.66 | -0.9 | 1.65 | (-188.28, 34.02, 18.0) |
+| b rear stop | root | 177 | 2.84 | 1.2 | 2.86 | (-218.63, 10.54, 17.9) |
+| b rear stop | wing | 144 | 3.48 | 2.8 | 3.6 | (-214.52, 21.01, 17.95) |
+| c brace | root | 429 | 1.17 | 0.7 | 1.17 | (-214.61, 20.68, 18.04) |
+| c brace | wing | 426 | 1.18 | 0.6 | 1.19 | (-203.62, 39.77, 17.0) |
+| c rear stop | root | 248 | 2.03 | 0.2 | 1.96 | (-218.63, 10.54, 17.9) |
+| c rear stop | wing | 212 | 2.37 | 6.3 | 2.51 | (-214.52, 21.01, 17.95) |
+| c leg2 brace | root | 466 | 1.08 | -0.1 | 1.1 | (-214.61, 20.68, 18.04) |
+| c leg2 brace | wing | 441 | 1.14 | 0.8 | 1.13 | (-203.81, 39.55, 17.0) |
+| c leg2 rear stop | root | 227 | 2.21 | 2.0 | 2.19 | (-218.63, 10.54, 17.9) |
+| c leg2 rear stop | wing | 189 | 2.66 | 6.4 | 2.82 | (-214.52, 21.01, 17.95) |
+| c L brace | root | 445 | 1.13 | -0.9 | 1.12 | (-214.61, 20.68, 18.04) |
+| c L brace | wing | 413 | 1.22 | 3.9 | 1.27 | (-214.52, 21.01, 17.95) |
+| c L rear stop | root | 251 | 2.01 | 8.4 | 2.1 | (-218.63, 10.54, 17.9) |
+| c L rear stop | wing | 157 | 3.21 | 2.0 | 3.35 | (-214.52, 21.01, 17.95) |
+
+- **Every margin >= 1.0. The worst is 1.08: c leg2 brace, root at B(-214.61, 20.68, 18.04), 466 MPa (CAD-A3 1.10).**
+  The worst wing is c leg2 brace, 1.14 (A3 1.13). Dry fire at the cam's limit: 1.16 or more. Every row is within
+  -0.15 / +0.07 of CAD-A3's margin. The 12-04 notch rows (0.81-0.87, +31-36 % per halving) are gone.
+- The old notch point B(-217.67, 10.5, 17.99) is no longer a peak. The root peaks now sit on the vertical root
+  fillet's foot (-218.63, 10.54, 17.9), A3's own spot (A3 -218.86, 10.55, 17.9), or at the leg2 point
+  (-214.61, 20.68, 18.04), A3's spot (-214.62, 20.67).
+- **Convergence: 13 of 16 rows changed < 5 % at the last halving. Three rear-stop rows did not:** c rear stop wing
+  +6.3 % (margin 2.37), c leg2 rear stop wing +6.4 % (2.66), c L rear stop root +8.4 % (2.01). Their L2 peaks moved
+  to (-218.63, 10.54, 17.9) and (-214.52, 21.01, 17.95). Those points are about 1 mm from the L0 peaks the L1/L2 balls were
+  centred on, so the fine mesh did not reach them. The same root point converges in the brace and other rear-stop
+  cases (0.2-4.4 %), so this is not a re-entrant edge. A targeted check settles it (next section).
+
 
 ### Do the load cases cover the cable loads now on main (TWIN-FIX4)?
 
