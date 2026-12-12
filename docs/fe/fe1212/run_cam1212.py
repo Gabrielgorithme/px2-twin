@@ -123,8 +123,26 @@ def mesh_fields(h_in: float = 0.12, slope: float = 1.30) -> list[str]:
         # h 0.12 balls r 0.8 at the two R2.2 hot spots read on b pass 2: corner 1's round at the skin top edge
         # (-2.32, 12.24, 0.1), 791 MPa; corner 2 (5.81, -10.08, 0.1), 263 MPa on a 0.54 mm mesh
         f"{hb:.2f}+{slope:.3f}*Max(0,Sqrt((x-({part_to_B(p)[0]:.6f}))^2+(y-({part_to_B(p)[1]:.6f}))^2"
-        f"+(z-({part_to_B(p)[2]:.6f}))^2)-0.80)" for p, hb in (([-2.32, 12.24, 0.1], 0.12), ([5.81, -10.08, 0.1], C2_H))])
+        f"+(z-({part_to_B(p)[2]:.6f}))^2)-0.80)" for p, hb in (([-2.32, 12.24, 0.1], 0.12), ([5.81, -10.08, 0.1], C2_H))]
+    ) + _corner1_tube(xp, yp, slope)
     # (corner 2 at h 0.08: at 0.12 gmsh left flat tets on the 0.006 mm window ledge at part (5.0, -9.56, 0.55))
+
+
+def _corner1_tube(xp: str, yp: str, slope: float) -> list[str]:
+    """Session 5, "c<RR>_..." variants only: h 2*HP (as the screen's balls at b's spots) within R_BALL of the new
+    corner-1 round's cable-side bottom edge (circle C', R', z 0), over part x -2.6..0.2, y 11.0..15.0 (the arc's
+    middle, where b's and blend2_web2's maxima sat)."""
+    v = CAM_VARIANT or ""
+    head = v.split("_", 1)[0]
+    if not (v.startswith("c") and "_" in v and head[1:].isdigit()):
+        return []
+    from docs.fe.fe1212.cam1212_skin_geom import corner1_circle
+    rp = int(head[1:]) / 10.0
+    cp, _ = corner1_circle(rp)
+    cb = part_to_B([cp[0], cp[1], 0.0])
+    d = (f"Sqrt((Sqrt((x-({cb[0]:.6f}))^2+(y-({cb[1]:.6f}))^2)-{rp:.4f})^2+(z-({Z_B0:.6f}))^2"
+         f"+{_sector(xp, yp, -2.6, 0.2, 11.0, 15.0)})")
+    return [f"{2 * HP:.4f}+{slope:.3f}*Max(0,{d}-{R_BALL:.4f})"]
 
 
 def peak_in_sel() -> list[dict]:

@@ -17,6 +17,11 @@ so the lobe and its R0.5 root stay whole.
                   2.0 mm out over polar 84..128, web2's floor (the R0.5 where the floor top meets the lobe wall is tried; OCC
                   fails on it, so that edge stays sharp and its maxima are not quotable). "blend2_floor03": the same with the
                   floor at z 0.3 (Gabriel 12-12: R0.2 allowed there, 0.3 mm under the groove edge at z 0.6).
+  variants "c<RR>_<base>" (session 5), e.g. "c35_blend2_web2": <base> plus window corner 1 (Fillet10's R2.2, axis
+                  (-0.361, 13.251)) re-rounded to R<RR>/10, tangent to the same two edges (the window's lobe-side straight
+                  edge, normal at 158.3 deg from the axis, probed straight out to r 16.4, and the R11.056 hub wall). The
+                  corner material between the old and the new round is added over z 0..floor top only (0.5 / 0.3), a
+                  conservative stand-in for the CAD edit (Fillet10 corner 1 through the whole height).
 """
 
 from __future__ import annotations
@@ -121,10 +126,59 @@ def _fillet_floor_lobe(gmsh, vols, radius, top: float = 0.5):
     return [d for d in out if d[0] == 3]
 
 
+CORNER1_C, CORNER1_R, CORNER1_NDEG = (-0.361, 13.251), 2.2, 158.3  # probed (session 5): the arc spans 158.3..276.8 deg
+
+
+def corner1_circle(rp: float) -> tuple[tuple[float, float], dict]:
+    """Centre of the R`rp` round tangent to the lobe-side straight edge and the hub wall circle (part frame), with
+    the tangent points and the old corner vertex."""
+    c = (CORNER1_C[0], CORNER1_C[1])
+    rh = math.hypot(*c) - CORNER1_R
+    n = (math.cos(math.radians(CORNER1_NDEG)), math.sin(math.radians(CORNER1_NDEG)))
+    t = (-n[1], n[0])
+    base = (c[0] + (CORNER1_R - rp) * n[0], c[1] + (CORNER1_R - rp) * n[1])
+    b = base[0] * t[0] + base[1] * t[1]
+    cc = base[0] ** 2 + base[1] ** 2 - (rh + rp) ** 2
+    cands = [(base[0] + s * t[0], base[1] + s * t[1]) for s in (-b + math.sqrt(b * b - cc), -b - math.sqrt(b * b - cc))]
+    cp = min(cands, key=lambda q: math.hypot(q[0] - c[0], q[1] - c[1]))  # the root next to the old corner (other: 25 mm)
+    tu = (cp[0] + rp * n[0], cp[1] + rp * n[1])
+    rc = math.hypot(*cp)
+    tl = (cp[0] * (1 - rp / rc), cp[1] * (1 - rp / rc))
+    # old corner vertex: the edge line p = c + R n + l t meets the hub circle |p| = rh, on the hub's side (l < 0)
+    q = (c[0] + CORNER1_R * n[0], c[1] + CORNER1_R * n[1])
+    bq = q[0] * t[0] + q[1] * t[1]
+    cq = q[0] ** 2 + q[1] ** 2 - rh ** 2
+    lv = -bq - math.sqrt(bq * bq - cq)
+    v = (q[0] + lv * t[0], q[1] + lv * t[1])
+    return cp, dict(t_up=tu, t_low=tl, vertex=v, n=n, r_hub=rh)
+
+
+def _corner1_fill(occ, rp: float, top: float):
+    """The material between the old R2.2 round and the new R`rp` round, z 0..top (part frame). Its sides on the
+    lobe edge and the hub sit 0.05 mm inside the existing material, so the fuse has no coincident faces."""
+    cp, g = corner1_circle(rp)
+    n, tu, tl, v = g["n"], g["t_up"], g["t_low"], g["vertex"]
+    e = 0.05
+    tl_in = (tl[0] * (1 - e / math.hypot(*tl)), tl[1] * (1 - e / math.hypot(*tl)))
+    pts = [cp, (tu[0] + e * n[0], tu[1] + e * n[1]), (v[0] + e * n[0], v[1] + e * n[1]), tl_in]
+    tags = [occ.addPoint(x, y, 0.0) for x, y in pts]
+    lines = [occ.addLine(tags[i], tags[(i + 1) % 4]) for i in range(4)]
+    quad = occ.addPlaneSurface([occ.addCurveLoop(lines)])
+    disk = occ.addDisk(cp[0], cp[1], 0.0, rp, rp)
+    reg, _ = occ.cut([(2, quad)], [(2, disk)])
+    ext = occ.extrude(reg, 0, 0, top)
+    return [d for d in ext if d[0] == 3]
+
+
 def build_leftcam1212_skinfix_B(gmsh, variant: str = "open", web_top: float = 0.5, web_bottom: float = 0.0,
                                 ledge_pad: bool = False) -> None:
     occ = gmsh.model.occ
     cam = [d for d in occ.importShapes(str(STEP_1212)) if d[0] == 3]
+    if variant.startswith("c") and "_" in variant and variant.split("_", 1)[0][1:].isdigit():
+        head, variant = variant.split("_", 1)
+        top = 0.3 if variant.endswith("floor03") else 0.5
+        out, _ = occ.fuse(cam, _corner1_fill(occ, int(head[1:]) / 10.0, top))
+        cam = [d for d in out if d[0] == 3]
     piece = skin_piece(occ, cam)
     if variant == "open":
         # everything in the sector from z 0 to 0.6 outside the lobe's vertical wall (its outline at z 0.55..0.6, above
