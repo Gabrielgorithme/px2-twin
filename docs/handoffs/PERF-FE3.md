@@ -138,3 +138,10 @@ Waiting on Gabriel's card (result block). If he picks culling:
   `EXP=px2_twin/web/3d/checks/fe_step_probe/cull_sides.js python -u px2_twin/web/3d/checks/fe_step_probe/probe.py . http://127.0.0.1:18733 1`
   (~3 min); `PRE=<file.js>` injects code before the gate-state probe.
 If Gabriel or the coordinator prefers a gate change instead, the numbers above are the basis.
+
+## Tests (session 2)
+`python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py -k "not browser"`:
+24 passed, 1 failed. The failure is `test_perf.py::test_perf_harness_desktop_and_phone`:
+`desktop fe_stress: compile_shader_after_warmup=0.067 > 0`. This branch changes no view code (`git diff main..HEAD`
+touches only `checks/fe_step_probe/` and this file), so the failure belongs to main, run with the CPU at 100 %. It was
+not investigated (out of scope). The `-k browser` self-checks were not run: no view code changed.
