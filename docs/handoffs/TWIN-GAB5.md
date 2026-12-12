@@ -216,6 +216,21 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
     steps and be uploaded there; the harness's preload got `null` for a load already running and did not wait.
     Alternatives: an interleaved per-limb field buffer (larger change); harness change (not allowed). No test or limit
     changed.
+14. **The bolt follows the look** (`shot.js` `setLook`, called from `viewer.js` `setLook`): its metal / PLA
+    MeshStandard materials in the realistic look, a double-sided Lambert of the same colour in the engineering look,
+    like every part (`looks.js`). Cause of test_fe_tex `programs_ok` (5 new programs > 4) after merging main: probe
+    `scratch/gab5_prog2.py` hooks `renderer.info.programs` push/splice inside fe_check's own run (`?fecheck=1`, no edit
+    to fe_check.js) and logs each compile with its phase and owning meshes. The fifth program was
+    `physical, no env map, flags 133122 (fog + double-sided + opaque)`, owned only by `bolt_tang_end` and
+    `bolt_fletch`: the bolt's realistic materials drawn under the engineering look (no environment there). The bolt is
+    hidden at the check's first sample and shows after the FE-off sample sweep, so it is first drawn in engineering in
+    section 2. Before TWIN-STRINGS the plain realistic cord material (also MeshStandard, double-sided, opaque) was
+    still on the cords during section 1's engineering render, compiled that same key and hid the bolt's need;
+    TWIN-STRINGS restyles the cords to Lambert at once on a look change, so the key became the bolt's alone. After the
+    fix the probe counts 4 (2 x `physical FE_MODE 1`, 2 x `lambert FE_MODE 1`), no bolt program. Nothing was removed
+    from the realistic look; the bolt in the engineering look is now shaded like the parts (same colour hex).
+    Alternatives: single-sided bolt end and fletch (the bolt sim's meshes are drawn as is, winding not checked); compile
+    the program before the count (forbidden by the coordinator); edit the check (not allowed).
 
 ## Tests
 - `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_limb_load.py px2_twin/web/3d/test_limb_root_twin.py -k "not browser"`: 10 passed.
@@ -231,23 +246,11 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
   (17 passed) and is red on main by itself (coordinator, 22:52): it comes from main (the merge brought only TWIN-STRINGS'
   animate.js into the twin), not from this task. No test or limit changed.
 
-- **test_fe_tex red after merging main (coordinator added it to this task at 23:25; not finished).** Only
-  `programs_ok` enters `res.pass`: new_fe_programs 5 > 4 (fe_check.js line 1051 counts every program first compiled
-  between FE off and FE on, both looks). The other false flags (gpu3.defaults_off.*, dmesh.legacy_fallback_flat_shading,
-  baked_peak_vertex.on_drawn_vertex) are false by design or informational (coordinator, fe_check.js lines 949, 1823,
-  1173/1577). Probe `scratch/gab5_prog.py` (p2_pick, effort baseline, both looks rendered, FE on, both looks again):
-  **4 new programs**: 2 x `physical,STANDARD,,FE_MODE,1,...` and 2 x `lambert,FE_MODE,1,...` (usedTimes 41 and 3:
-  the parts and a second variant). No px2-cord program; the cords sit on the plain tube material in effort and in FE
-  (`plainCords` true before and after). So the fifth program appears only in the check's full sequence
-  (`?fecheck=1`, which also waits for the MidPlate moving lines). Next: dump the full `renderer.info.programs[].cacheKey`
-  before and after in the same order as fe_check.js section 2 (add `&fecheck=1` to the probe URL, or copy the section-1
-  renders exactly). Suspects: (a) the per-limb overlay materials (this task, `overlayMaterial(look, sid)`) if a GPU-3
-  setter (smooth / edge / legend-true defines) reaches the shared overlay material but not the per-limb ones, which gives
-  a different define set and a new program; (b) a cord variant first compiled in that window (TWIN-STRINGS).
-  Fix the twin code so it keeps one program per look and shading mode; do not move compiles out of the counting window.
+- **test_fe_tex red after merging main: fixed** (Decision 14, commit 3222778a). The extra program was the bolt's
+  realistic material drawn under the engineering look; the twin's per-limb overlays and the cord shader were not
+  involved. Results of the targeted run below.
 
 ## Next steps (not done here)
-- Once main's test_fe_tex is green again, merge main and re-run the targeted tests (test_perf already passes on the merged branch).
 - Root: re-measure the crown edges against the retainer in the page as the spec's section 2 asks (the root frame was not
   moved; LIMB-ROOT-TWIN placed it).
 - The tip's mu / material / mesh sensitivity rows at the new exit (`tip2d.solve_tip(state, loads=..., mu=..)`, decks cached
