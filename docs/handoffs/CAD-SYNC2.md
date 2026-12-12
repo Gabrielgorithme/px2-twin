@@ -1,26 +1,36 @@
-# CAD-SYNC2 handoff: the cad_sync refusal backlog, classified (phase 1)
+# CAD-SYNC2 handoff: the cad_sync refusal backlog, classified (phase 1, session 2)
 
-**Status: phase 1 stopped at `needs_human`.** `data/cad_sync/reference.json` is untouched (sha256 checked before and
-after every run). The CAD is untouched: no SolidWorks document was saved. Only STEP copies of three parts went to
-`scratch/` (`SaveAs3` with the Copy option).
+**Status: phase 1 ends at `needs_human`, as the acceptance asks.** The coordinator runs the accept commands below;
+the Tensioner stays refused (Gabriel looks at its chamfer himself). `data/cad_sync/reference.json` is untouched
+(sha256 `f03f48b9...` before and after every run). No SolidWorks document was saved: every read closed PX2 without
+saving and checked the CAD file list (168 files) identical before and after.
 
-## Why there is no fresh export record
+## Session 2 (12-12, 08:41): the fresh record
 
-`python -m tools.cad_sync cosmetic --no-mesh` stopped at its own safety check: **26 documents have been open in
-SolidWorks with unsaved changes since 12-11 17:03** (PX2, A. Arm, A. Slider, A. Handles, A. Riser, A. Cam, MirrorA.
-Cam, A. Strings, HandleLeft/Right, RiserLeft/Right, Front/RearLimbHolder, RiserClamp, LimbCushion, Bolt_B250, 25mm
-Limb and fasteners). The tool never saves, so it asks for them to be closed or for `--discard-open`. I judged them to
-be leftovers from an earlier CAD session: the lock files date from 12-11 17:03, the CAD on disk is what the audited
-tasks saved, and the orchestrator backed it up at 05:25 (`_backups/PX2_backup_2026-12-12_CAD-SYNC2_run2.zip`).
-The session's permission guard blocked `--discard-open` as a destructive action, so I did not retry it.
+The coordinator closed the 26 leftover documents without saving (Gabriel: "Yes, close them"); SolidWorks crashed
+at 08:43 and was restarted at 08:45. My first export (08:42) died with the crash (RPC server unavailable, nothing
+written, only stale `~$` lock files left). The retry ran clean:
 
-So the classification below uses CAD-GAB3's session-4 record (`2026-12-11_sync_s4.json`, 111 parts, read 12-11
-13:42, copied to `scratch/rec/`, git-ignored), plus direct read-only reads of single parts. What changed in the CAD
-after that record:
-- **BOLT-VANES / BOLT-NOCK** (12-11): `Bolt_B250` and `BoltFletch` inserted in Load. They are now in the registry
-  (`Bolt_B250` with `also: BoltFletch`), so the guard reports them as new, not as refused.
-- **LIMB-CROWN2** (12-12): `TopCylLimbRetainer`, `BottomCylLimbRetainer` and `CylLimbRetainerStock` saved with the
-  new crown. LIMB-CROWN2 passed its audit, so its accept is `--by LIMB-CROWN2` on the fresh record.
+- `python -m tools.cad_sync cosmetic --no-mesh --tag sync` -> `data/cad_sync/records/2026-12-12_sync.json`, committed
+  as **`docs/cad/CAD-SYNC2/2026-12-12_sync.json`** (decision 7), STEP copy `OneDrive/PX2/STEP/PX2_2026-12-12.STEP`, rebuild OK with only the known `A. Riser-1`
+  warning, "168 SolidWorks files, size and time identical before and after".
+- **Same refusal set as the s4 classification, same verdicts.** No new refused part; the registry gaps filled in
+  session 1 (2x10 Dowel, BoltHold*, E-clip, set screw, Bolt_B250, BoltFletch) now show only as "new, for the
+  record". `BoltSpring` reads absent (replaced by the BoltHold arm, BOLT-G/CAD-E).
+- What moved against the s4 values, all re-checked on the fresh record, verdicts unchanged:
+  - **M4x14:** guard rotation 2.22e-3 (s4 2.02e-3), position moved 0.0000 mm. The part z axis (screw axis, cylinders r 2.0 / 3.5
+    on z) keeps dot 1.000000009: still a screw turned on its own axis.
+  - **SearNeedle:** each moved 0.0950 mm (s4 0.114-0.129). The 9 positions keep ring centre B(-201.8643, 0, 0.6511)
+    and radius 1.500 mm exactly: the ring turned 3.6 deg about its own axle.
+  - **PlateArm / ArmSpacer:** moved 0.0010 mm, guard rotation 9.15e-6 (x 120 mm = 0.0011 mm), total <= 0.0021 mm
+    against drift's 0.01 mm. PlateSliderV3 0.0002-0.0003 mm.
+  - **TopCylLimbRetainer +16.88 % (11.502 g), BottomCylLimbRetainer +15.07 % (12.684 g):** exactly the masses in
+    `data/cad_snapshots/2026-12-12_LIMB-CROWN2_retainer_crown.json`.
+  - Midarm pair, TriggerReleaseBlock, MidPlateV2 pair, 3x27 Dowel, LimbClampSpacer pair, FrontSpacer, strings,
+    Tensioner: same values as s4 (Tensioner 44.249 -> 43.690 g).
+- **BoltGuide, the open item of session 1, is now re-validated: PASS** (section below), so it joins the accept list.
+
+The s4-based classification of session 1 follows unchanged except the BoltGuide row.
 
 ## Classification of every refusal (s4 record against reference.json)
 
@@ -38,7 +48,7 @@ after that record:
 | DIN6799_EClip_2mm, M2x4 SetScrew | new, not in the registry | registry gap filled | `no_sim_use`: standard hold hardware, no sizing row | accept |
 | Bolt_B250, BoltFletch (after s4) | new | registry gap filled | registered (bolt seat, fletch gaps, fletch 0.690 g PLA) | accept `--by BOLT-VANES` |
 | LimbClampSpacer + mirror | material 6061 → PLA, 1.696 → 0.779 g | re-validated, **with one open check** | auto recipe `tip_mass`, record-only: tip assembly 71.27 → 69.44 g per side, inside the shot model's 55–70 g band (assumed 63 g): **PASS**. Its TO DO line stays: no model checks a PLA spacer under the M4 clamp preload (≈ 60 MPa at a usual 3.7 kN M4 8.8 preload vs PLA ≈ 50 MPa, both `assumed`) | accept `--by CAD-GAB2` for the twin; preload check = new task (ideas) |
-| BoltGuide | mass 9.339 → 8.498 g (−9.0 %) | re-validated by CAD-E, **one gap** | CAD-E drew BOLT-G option R, clearances read in CAD: Load string +0.402 mm, Preload +0.300, mid-shot +0.237 (Ø3) (`cad_read`/`simulated`); BOLT-VANES: fletch gap 1.716 mm. But the s4 volume is 3147.4 mm³ and CAD-E recorded 3062.3 mm³ (+85 mm³, origin not found in the docs) | re-read on the fresh record; if the volume is still 3147, re-measure the string clearance on the new mesh before accepting `--by CAD-E` |
+| BoltGuide | mass 9.339 → 8.498 g (−9.0 %) | re-validated (this task, session 2) | fresh read 3147.4 mm³ vs CAD-E's 3062.3: the part was saved again at 12-06 20:49, after CAD-E's commit; +86.5 mm³ = zone B 4.36 mm longer forward and an R1.5 fillet at the zone A→B step; zone A unchanged. String clearances read today: Load 4.167, Preload 0.467 mm (CAD-E 0.402 / 0.300); no interference in Load or Preload (section below) | accept `--by CAD-SYNC2-boltguide` |
 | TopCylLimbRetainer (and Bottom on the fresh read) | mass −2.21 % (s4), changed again 12-12 | re-validated (LIMB-CROWN2, audited 12-12) | LIMB-CROWN2: compression face ≤ 0.70 % at full draw, worst −0.695 %, drawn in CAD | accept `--by LIMB-CROWN2` on the fresh record |
 | PlateMidarmV2 / _M | mass −4.27 / −4.45 %; M3 tie hole moved (38.44, 2.57) → (37.07, 4.22), 2.14 mm; placement 0.0003 mm | re-validated (section scan, this task) | TWIN-12 shank f +0.71 / +0.79 %; drift's bores, L and levels unchanged (section below) | accept `--by CAD-SYNC2-midarm-scan` |
 | **Tensioner** | mass 44.249 → 43.690 g (−1.26 %) | **re-validation FAILS** | Gabriel's 12-04 reshape. `Tensioner.SLDPRT` has not been saved since 12-04 19:54. Today's copy reads 43.690 g, 15548.158 mm³: the same part CAD-SYNC ran on 12-05/06. Its `sim Tensioner` (TENS-ROOT2 FE, L0–L2): root peaks 580–623 MPa, **margin 0.81–0.87**, +31–36 % per mesh halving (not converging) at one sharp edge B(−217.67, 10.5, 17.99). That is where a new ~1 mm chamfer crosses the take-up-leg root fillet. CAD-A3's shape: 445 MPa, margin 1.13, converged (docs/handoffs/CAD-SYNC.md, docs/cad/CAD-SYNC/fe_summary.json) | **needs_human** (no recorded decision since 12-06) |
@@ -75,74 +85,132 @@ geometry from CAD).
   - The hole that moved, (38.44, 2.57) → (37.07, 4.22), is the M3 tie screw between the plates. No sim reads it.
 - **Verdict: re-validated, PASS.**
 
+## BoltGuide (session 2): re-validated on the fresh read, PASS
+
+Numbers: `docs/cad/CAD-SYNC2/boltguide_2026-12-12.json`. Scripts: `bg_export.py`, `bg_clear.py`, `bg_interf.py`
+(SolidWorks, read-only, CAD list identical after each) and `bg_step.py` (gmsh/trimesh), all in `docs/cad/CAD-SYNC2/`.
+
+- **Where the +85 mm³ comes from.** `BoltGuide.SLDPRT` was saved at 12-06 20:49, an hour after CAD-E's commit
+  (19:51, 3062.3 mm³ / 8.268 g); no handoff records that save. Its tree today has `Sketch_RearArc` but no
+  `Cut-RearArc`, plus `Fillet1-3`. Today's STEP copy against CAD-E's `STEP/BoltGuide.step` (boolean): **+86.5 mm³,
+  -1.45 mm³** (`cad_read`):
+  - zone B (cradle, 1.78 high) runs 4.36 mm further forward: part x 157.10 -> 161.46, B x -16.0 -> -11.64 (the
+    pre-CAD-E reference also ended at 157.10);
+  - an ~R1.5 concave fillet at the zone A -> B step on the walls (1 < |y| < 3), part x 147.3-149.1
+    (B x -25.8 to -24.0); the centre band |y| <= 1 is unchanged;
+  - zone A from x 2 to 146: unchanged (differences <= 0.03 mm, i.e. mesh faceting);
+  - 1.45 mm³ trimmed at the rear (x 0.96-17.1, z <= 0.3): material only removed, so CAD-E's 1.093 mm to the
+    NutV2 swept circle can only grow. Measured today at 0°: 7.091 mm.
+- **String clearances, IMeasure on today's CAD** (`cad_read`):
+  - Load string: **4.167 mm**. CAD-E had 0.402 before STR-MODEL-CAD redrew the strings and BOLT-NOCK moved the latch.
+  - Preload string (Ø3): **0.467 mm** (CAD-E 0.300).
+  - BoltFletch: 3.236 mm static. The swept minimum stays BOLT-VANES' 1.716, which was measured on this same
+    geometry on 12-11.
+  - Bolt_B250 rests on the guide, as designed.
+- **Mid-shot (CAD-E 0.237 mm with a Ø3 string, simulated over zone A):** zone A is unchanged, so the value holds.
+  The step fillet against the farthest dry-fire string (centre at B x -27.14, r 1.5, bottom 0.26 mm above zone A;
+  BOLT-G F15 / DRY-PAST C): smallest gap to the fillet **0.82 mm**, against CAD-E's 1.64 mm to the square step.
+  The governing gap is still the 0.26 mm under the string (`simulated`, 2D x-z, fillet profile read from the STEP).
+- **Interference** (SolidWorks interference detection, coincidence not counted): **none with BoltGuide-1** in Load
+  (155 interferences in PX2, none with the guide) or in Preload (144).
+  - Minimum distances: FrontLock 18.036 mm, FrontSpacers 18.496, BoltHoldArm 4.325, BoltHoldBracket 30.862,
+    NutV2 7.091. It touches the MidPlateV2 pair (the lugs sit in their pockets).
+  - CAD-STOW's stow sweep (12-06 23:06), BOLT-VANES and BOLT-NOCK (12-11) all ran after the 20:49 save, so their
+    audited gaps already include this shape.
+- **Verdict: re-validated, PASS.** One residual, not a limit: BOLT-G's x-z guidance model (F6, front hold bound
+  0.239 mm) used zone B ending at B x -16.0. The cradle now holds the bolt 4.36 mm longer; the effect is not
+  quantified (`ideas`).
+
 ## Accept commands for the coordinator (phase 1 → phase 2)
 
-Run them on the **fresh** record once SolidWorks can export, e.g. `--record data/cad_sync/records/<date>_sync.json`.
-Do not run them on the s4 record: it predates BOLT-VANES and LIMB-CROWN2.
+Run from the repository root, on the fresh record. Dry-run in memory on a copy of the reference
+(`docs/cad/CAD-SYNC2/dry_accept.py`): after these 11 commands the guard refuses **only the Tensioner**, and no part
+of the record is missing from the reference.
 
 ```
-python -m tools.cad_sync accept LoadCableP_ext LoadCableM_ext LoadPrimaryString_ext FrontSpacer DIN6799_EClip_2mm "M2x4 SetScrew" --by CAD-SYNC2-cosmetic
-python -m tools.cad_sync accept ArmSpacer PlateArm PlateSliderV3 M4x14 SearNeedle --by CAD-SYNC2-placement
-python -m tools.cad_sync accept TriggerReleaseBlock --by TRIG-NOBLOCK
-python -m tools.cad_sync accept SliderBody_MidPlateV2 --by CAD-STOW
-python -m tools.cad_sync accept "3x27 Dowel" --by CAD-GAB3
-python -m tools.cad_sync accept BoltHoldArm --by CAD-E
-python -m tools.cad_sync accept Bolt_B250 --by BOLT-VANES
-python -m tools.cad_sync accept LimbClampSpacer --by CAD-GAB2
-python -m tools.cad_sync accept TopCylLimbRetainer BottomCylLimbRetainer --by LIMB-CROWN2
-python -m tools.cad_sync accept PlateMidarmV2 --by CAD-SYNC2-midarm-scan
+python -m tools.cad_sync accept LoadCableP_ext LoadCableM_ext LoadPrimaryString_ext FrontSpacer DIN6799_EClip_2mm "M2x4 SetScrew" --by CAD-SYNC2-cosmetic --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
+python -m tools.cad_sync accept ArmSpacer PlateArm PlateSliderV3 M4x14 SearNeedle --by CAD-SYNC2-placement --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
+python -m tools.cad_sync accept TriggerReleaseBlock --by TRIG-NOBLOCK --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
+python -m tools.cad_sync accept SliderBody_MidPlateV2 --by CAD-STOW --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
+python -m tools.cad_sync accept "3x27 Dowel" --by CAD-GAB3 --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
+python -m tools.cad_sync accept BoltHoldArm --by CAD-E --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
+python -m tools.cad_sync accept Bolt_B250 --by BOLT-VANES --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
+python -m tools.cad_sync accept LimbClampSpacer --by CAD-GAB2 --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
+python -m tools.cad_sync accept TopCylLimbRetainer BottomCylLimbRetainer --by LIMB-CROWN2 --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
+python -m tools.cad_sync accept PlateMidarmV2 --by CAD-SYNC2-midarm-scan --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
+python -m tools.cad_sync accept BoltGuide --by CAD-SYNC2-boltguide --record docs/cad/CAD-SYNC2/2026-12-12_sync.json
 ```
+What each command takes, from the dry run. Registry `also` groups expand:
+- line 2 takes PlateArm_ M and PlateSliderV3_M;
+- line 4 takes the MidPlateV2 mirror, plus the OutPlateV2 pair and SliderBody_MidPlate2, which are identical to
+  the reference (only their source label changes);
+- line 6 takes 2x10 Dowel, BoltHoldBracket and BoltHoldSpring;
+- line 7 takes BoltFletch;
+- line 8 takes MirrorLimbClampSpacer;
+- line 10 takes PlateMidarmV2_M.
+
 Reasons, one line each:
 1. Cosmetic: no sim reads them (strings drawn from the sims, FrontSpacer with no model, standard hold hardware).
-2. Placement noise: ≤ 0.0008 mm, a screw spun on its axis, a needle ring turned on its own axle.
+2. Placement noise: ≤ 0.0021 mm, a screw spun on its own axis, a needle ring turned 3.6° on its own axle.
 3. Steel to 7075 block, re-validated by TRIG-NOBLOCK (audited).
 4. MidPlateV2 pair in 7075, slots unchanged, re-validated by CAD-STOW (audited).
 5. Plain ISO 8734 pin, same Ø3 shank: TWIN-12's crank pin row unchanged (u 0.447).
 6. CAD-E's bolt hold, designed and checked by BOLT-G.
 7. Bolt and fletch drawn by BOLT-VANES/BOLT-NOCK (audited).
 8. PLA spacer: tip mass PASS (69.44 g in 55–70 g); the preload check is a separate open item.
-9. Retainer crown re-validated by LIMB-CROWN2 (audited).
+9. Retainer crown re-validated by LIMB-CROWN2 (audited); masses equal its snapshot.
 10. Midarm reliefs: TWIN-12's shank scan +0.7 % (u 0.107 at E40), drift keys unchanged (section above).
+11. BoltGuide: string clearances ≥ CAD-E's, no interference, zone A unchanged (section above).
 
-**Not on the list:** BoltGuide (re-measure the string clearance on the fresh read, see the table) and the
-**Tensioner** (FAIL: Gabriel decides).
+**Not on the list: the Tensioner.** Its re-validation FAILS (root margin 0.81–0.87, not converging, at the new
+chamfer). Gabriel looks at the chamfer himself (coordinator 12-12 09:00); the CAD is not changed by this task.
 
 ## Decisions
 
-1. **Classified on CAD-GAB3's 12-11 record, not a fresh export.** The fresh export needs the 26 unsaved SolidWorks
-   documents dropped (`--discard-open`), and the permission guard refused that. Other options: save them (never
-   allowed: they are not this task's edits), or wait. Kept: the s4 record covers every refusal except the post-12-11
-   BOLT-VANES and LIMB-CROWN2 parts, which both have audited re-validations. The Tensioner and midarm parts were
-   re-read directly: STEP copies from the open, unmodified part documents, volumes equal to the record.
-2. **Tensioner not re-run.** The part is byte-for-byte the one CAD-SYNC failed: same SLDPRT save time (12-04
-   19:54) and the same volume to 0.001 mm³. The FAIL stands. Fixing the chamfer is Gabriel's call: it is his part,
-   and CAD-SYNC's coordinator note of 12-06 02:10 already reserved it for him.
+1. **Session 1 classified on CAD-GAB3's 12-11 record, not a fresh export.** The fresh export needed the 26 unsaved
+   SolidWorks documents dropped, and the permission guard refused that. In session 2 the coordinator closed
+   them, and the fresh record gives the same refusal set and verdicts (section "Session 2").
+2. **Tensioner not re-run, left refused.** The part is byte-for-byte the one CAD-SYNC failed: same SLDPRT save time
+   (12-04 19:54) and the same volume to 0.001 mm³. The FAIL stands, and Gabriel looks at the chamfer himself.
 3. **Registry entries for the bolt hold and bolt as `needs a task`, not `no_sim_use`.** BOLT-G's retention numbers
    and BOLT-VANES' gaps read their geometry. Alternative `no_sim_use`: rejected, because it would let a reshaped
    arm through the guard unchecked. The E-clip and set screw are `no_sim_use`, like the other standard fasteners.
-4. **Placement-noise refusals called cosmetic from the read values,** not by changing the guard's 1e-6 rad
-   rotation test (no threshold changes).
+4. **Placement-noise refusals called cosmetic from the read values,** not by changing the guard's 1e-6 rotation
+   test (no threshold changes).
 5. **Accept commands are grouped by reason, and they name product names**, so a registry `also` group does not
-   pull in a part that should stay out. Example: `TriggerReleaseBlock` alone, not `TriggerLeft`.
+   pull in a part that should stay out. Example: `TriggerReleaseBlock` alone, not `TriggerLeft`. Each command was
+   dry-run on a copy, so what it takes is listed above.
+6. **BoltGuide accepted on today's geometry, not sent back to CAD-E's shape.** Alternatives:
+   - (a) restore CAD-E's front end and remove the step fillet in the CAD: it would change saved CAD, which this
+     task must not do, and it would undo geometry that BOLT-VANES, BOLT-NOCK and CAD-STOW have measured on since
+     12-06;
+   - (b) leave it refused until someone explains the 20:49 save.
 
-## Next steps (phase 2, after the coordinator's unblock note)
+   Kept: every clearance it is checked for is equal or better (Load 4.167, Preload 0.467, mid-shot zone A
+   unchanged, dry-fire gap 0.26 under the string unchanged, no interference). The unexplained save is noted here
+   for the record.
+7. **The fresh record is committed as `docs/cad/CAD-SYNC2/2026-12-12_sync.json`, not in `data/cad_sync/records/`.**
+   `tests/test_cad_sync.py::test_reference_holds_every_part_of_the_newest_read` requires every part of the newest
+   record in `records/` to be in the reference. That holds only after the coordinator's accepts (which this task
+   must not run), so a record committed there now would fail the merge suite. Alternatives: edit the test (not
+   allowed), or keep the record uncommitted (the coordinator would not have it). The accept commands read it with
+   `--record`. In phase 2 it moves to `data/cad_sync/records/` together with the reference update.
 
-1. Close the 26 open SolidWorks documents without saving, or allow `--discard-open`. Then run
-   `python -m tools.cad_sync cosmetic --no-mesh --discard-open --tag sync`. That writes
-   `data/cad_sync/records/<date>_sync.json` and a new STEP. The registry is complete for every part of the s4 read
-   plus `Bolt_B250` / `BoltFletch`: check with `python -m tools.cad_sync registry`.
-2. On the fresh record: confirm that only the lines above refuse (plus the new retainer crown). Re-check the
-   BoltGuide volume (3147.4 vs CAD-E's 3062.3 mm³) and its string clearance on the new mesh.
-3. Coordinator: run the accept commands above, with `--record` set to the fresh record.
-4. Tensioner: per Gabriel's choice (decision card).
-   - (a) He fixes the root chamfer: re-run `sim Tensioner` (about 80 min, 3 GB).
-   - (b) He reverts to CAD-A3: re-export.
-   Until then the guard keeps refusing the Tensioner, and the mesh set cannot be updated without it.
-5. `python -m tools.cad_sync cosmetic --record <fresh record>`: mesh set, part map, viewer. Then the twin checks by
-   numbers: left cam tilt, cables in the knob grooves, midarm and handle reliefs, release block 7075 in `parts.json`.
-   Then commit the record and the set.
+## Next steps (phase 2, after the coordinator's accepts and Gabriel's Tensioner)
+
+1. Coordinator: run the 11 accept commands above, copy the record to
+   `data/cad_sync/records/2026-12-12_sync.json` (so the newest read matches the reference) and run
+   `python -m tools.cad_sync guard --record docs/cad/CAD-SYNC2/2026-12-12_sync.json`. Expected: REFUSE on the
+   Tensioner only.
+2. Tensioner, per Gabriel. If he changes the CAD, the record has to be read again: run
+   `python -m tools.cad_sync sim Tensioner` (FE about 80 min, 3 GB), or `cosmetic --no-mesh --tag sync2` after a
+   revert to CAD-A3. Until then the guard refuses, and the mesh set cannot be built without overriding the guard.
+3. Once the guard passes: `python -m tools.cad_sync cosmetic --record <record>` builds the mesh set, part map and
+   viewer check. Then check the twin by numbers: left cam tilt, cables in the knob grooves, midarm and handle
+   reliefs, release block 7075 in `parts.json`. Commit the set.
 
 Scratch, git-ignored, reusable:
-- `scratch/rec/2026-12-11_sync_s4.json` (CAD-GAB3's s4 read);
+- `scratch/BoltGuide_2026-12-12.step` (today's BoltGuide);
 - `scratch/Tensioner_2026-12-12.step`, `scratch/PlateMidarmV2*_2026-12-12.step` (read-only copies of today's
-  parts).
+  parts);
+- `scratch/sync_fresh2.log` (the full guard output of the fresh read).
