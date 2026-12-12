@@ -1,6 +1,6 @@
 """SHOT-FLEX batch: BAL-11's four losses and the tip-free flex modes on p2_sized, 3 bolts x 3 EA, with convergence.
 
-    PYTHONPATH=. python docs/ballistics/shot_flex/study.py <out.json> --workers 4
+    SHOT_FLEX_SD=scratch/twin_cache/<p2_sized run_build json> PYTHONPATH=. python docs/ballistics/shot_flex/study.py <out.json> --workers 4 [--only tags] [--merge earlier.json]
 
 One line per finished run on stdout. Everything simulated on assumed inputs (flex.py module doc).
 """
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 import time
@@ -16,11 +17,12 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from px2_twin.sims.shot_dynamics.losses import AXLE_MU_NOMINAL, limb_loss_from_eta  # noqa: E402
+from px2_twin.sims.shot_dynamics.losses import AXLE_MU_NOMINAL, ETA_CAP_HZ, eta_loss, limb_loss_from_eta  # noqa: E402
 
 BOLTS = (154.0, 250.0, 400.0)
 EAS = (158.9, 222.5, 270.2)  # p2_sized band (STR-MODEL, data/string_spec.json)
 HYST = limb_loss_from_eta(30.0)  # BAL-11 nominal, (pi/4) eta(30 Hz)
+HYST_HIGH = 0.5 * math.pi * eta_loss(ETA_CAP_HZ)  # BAL-11 'all, high': BAL-06's full loop at 320 Hz
 CONFIGS = {
     "off": dict(),
     "modes": dict(n_modes=4),
@@ -59,6 +61,10 @@ def jobs() -> list[dict]:
     for gr in BOLTS:  # high-damping flex: modal eta x 3 (full loop, upper)
         out.append(dict(tag="flex_eta3", gr=gr, ea=222.5, opts=dict(n_modes=4, modal_eta_scale=3.0),
                         flex=dict(n=4, eta3=True), k=3))
+    # sensitivity (rule 2): axle mu over its band and BAL-06's full-loop hysteresis, 154 gr, every other loss nominal
+    for mu in (0.05, 0.30):
+        out.append(dict(tag="sens_axle", gr=154.0, ea=222.5, opts=dict(CONFIGS["all"], axle_mu=mu), k=mu))
+    out.append(dict(tag="sens_hyst", gr=154.0, ea=222.5, opts=dict(CONFIGS["all"], limb_loss=HYST_HIGH), k=HYST_HIGH))
     return out
 
 
@@ -101,6 +107,7 @@ def main() -> None:
     ap.add_argument("out")
     ap.add_argument("--workers", type=int, required=True)
     ap.add_argument("--only", default=None, help="comma list of tags")
+    ap.add_argument("--merge", default=None, help="append the results to this earlier JSON at the end")
     a = ap.parse_args()
     js = jobs()
     if a.only:
@@ -118,6 +125,10 @@ def main() -> None:
                   f"[{time.time() - t0:.0f} s]", flush=True)
             with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
                 json.dump(res, fh, indent=1, default=float)
+    if a.merge:  # the sensitivity runs were added to the batch JSON this way (shot_flex_runs.json)
+        old = json.load(open(a.merge, encoding="utf-8"))
+        with open(a.merge, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(old + res, fh, indent=1, default=float)
 
 
 if __name__ == "__main__":
