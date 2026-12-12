@@ -126,4 +126,20 @@ lies between the span's end and the knob eye), so it is drawn by its edge pairs 
    throat as two legs. No new geometry was needed.
 
 ## Tests
-TESTS_PLACEHOLDER
+- `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_string_wrap.py`: 5 passed (browser wrap check
+  included). This run was on commit 63036e11. The commit after it changes only this handoff.
+- `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_perf.py`: 9 passed (draw-call, upload, compile
+  and frame-ratio gates as they are; no budget touched).
+- `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_twin_ui2.py -k "line or string_spec"`: passed
+  (the string_spec route still equals its reader, now with the `look` key).
+- The browser check above: `python px2_twin/web/3d/checks/string_look_check.py --shots DIR` (one server, one headless
+  browser, both closed at the end).
+
+## Files
+- `data/string_look.json` (new): colours, sheen, twist, thread diameters and the serving zones, one place.
+- `px2_twin/twin/string_spec.py`: also returns `look` (that file) in `GET /api/twin/string_spec`.
+- `px2_twin/web/3d/animate.js`: `cordLook`, `cordMaterial` (shader patch), `cordPoints`, `dressCords`, `writeCord`,
+  `cordReport`, `setPlainCords`. The tube buffer is now interleaved (stride 4). `tubePositions` takes a radius per
+  point and handles repeated points.
+- `px2_twin/web/3d/viewer.js`: one line in `applyAppearance` (plain cords under effort and FE).
+- `px2_twin/web/3d/checks/string_look_check.py` (new): the check above.
