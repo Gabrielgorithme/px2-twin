@@ -41114,5 +41114,20 @@
    -74.66949128551013
   ],
   "case": "geo=c_R250|state=full"
+ },
+ "geo=c_R300|state=rear_stop": {
+  "state": "rear_stop",
+  "geo": "c_R300",
+  "failed": "ccx failed for root_c_R300_rear_stop_nom_mu20_d1_14fa4863574b.inp: CCX_DONE 4294967295 653529088 814004"
+ },
+ "geo=c_R350|state=rear_stop": {
+  "state": "rear_stop",
+  "geo": "c_R350",
+  "failed": "ccx failed for root_c_R350_rear_stop_nom_mu20_d1_c4634b4b6afc.inp: CCX_DONE 4294967295 664825856 593822"
+ },
+ "geo=c_R300|state=full": {
+  "state": "full",
+  "geo": "c_R300",
+  "failed": "ccx failed for root_c_R300_full_nom_mu20_d1_9e754274466b.inp: CCX_TIMEOUT"
  }
 }

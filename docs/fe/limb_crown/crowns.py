@@ -210,4 +210,15 @@ OPTIONS = {
     # beyond the boss (the apex shift leaves no room for the rear nose): what a widened boss would buy
     "w_R450": lambda: onesided("R450w", 450.0, 3.6),
     "w_R600": lambda: onesided("R600w", 600.0, 3.6),
+    # symmetric, apex kept on the post axis, boss widened on both sides (one stock part still serves all four
+    # retainers, no handed parts): the full-draw contact moves forward instead of the brace contact moving rearward
+    "f_R300": lambda: ArcCrown("f_R300", [(10.0, 2.0), (300.0, 3.6), (15.0, 5.938), (0.6, 30.0)],
+                               "(f) symmetric wide rocker: R 10 to 2.0 deg, R 300 to 3.6 deg, R 15 to 5.94 deg, R 0.6; "
+                               "apex on the post axis, boss widened", smooth_pieces=3, symmetric=True),
+    "f_R450": lambda: ArcCrown("f_R450", [(10.0, 2.0), (450.0, 3.6), (15.0, 5.938), (0.6, 30.0)],
+                               "(f) symmetric wide rocker: R 10 to 2.0 deg, R 450 to 3.6 deg, R 15 to 5.94 deg, R 0.6; "
+                               "apex on the post axis, boss widened", smooth_pieces=3, symmetric=True),
+    "f_R600": lambda: ArcCrown("f_R600", [(10.0, 2.0), (600.0, 3.6), (15.0, 5.938), (0.6, 30.0)],
+                               "(f) symmetric wide rocker: R 10 to 2.0 deg, R 600 to 3.6 deg, R 15 to 5.94 deg, R 0.6; "
+                               "apex on the post axis, boss widened", smooth_pieces=3, symmetric=True),
 }

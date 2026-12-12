@@ -25,7 +25,9 @@ BATCHES = {
     "drawn": [dict(state=s, geo="b3_drawn") for s in ("full", "rear_stop", "brace", "shot", "full_E40", "rear_stop_E40")],
     # LIMB-CROWN2 (12-12): one-sided rockers on the same boss
     "crown2": [dict(state=s, geo=g) for g in ("c_R200", "c_R250", "c_R300", "c_R350") for s in ("full", "rear_stop")],
-    "crown2w": [dict(state=s, geo=g) for g in ("w_R450", "w_R600") for s in ("full", "rear_stop")],
+    "crown2w": [dict(state="full", geo=g) for g in ("f_R450", "f_R300")],
+    "crown2w_more": [dict(state="full", geo=g) for g in ("w_R450", "f_R600")]
+    + [dict(state="rear_stop", geo=g) for g in ("c_R300", "c_R350")],
     "collect": [],  # filled in main: every case of every batch, re-read from the cached solves (no new solve)
     "round2": [dict(state=s, geo=g) for g in ("b2_R150", "b2_R160") for s in ("full", "rear_stop")],
 }
