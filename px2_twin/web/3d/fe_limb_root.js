@@ -1,5 +1,5 @@
 // LIMB-ROOT-TWIN (Gabriel asked for the root to be shown): LIMB-ROOT's solved 2D root and tip fields on the four
-// limbs, in place of FE-LIMB's dark-grey (formerly magenta) mask, and the limbs' elements in the mesh view.
+// limbs (the root re-solved by LIMB-CROWN on the drawn rocker crown, 12-11), in place of FE-LIMB's dark-grey (formerly magenta) mask, and the limbs' elements in the mesh view.
 //
 // Data: GET /api/fe_fields/limb_root/twin_limb_root.json (tools/fe/limb_root_twin.py, px2.limb_root_twin v1): per
 // LIMB-ROOT state the fibre strain on its (s, n) grid (root s -58..30 from the clamp point; tip a -2.66..17, a = s - 182),
@@ -460,7 +460,8 @@ export class LimbRootView {
       `<span class="prov prov-simulated">simulated</span> loads (p2_sized), material assumed (nominal; ${this.data.material_range}). ` +
       `Root s ${this.data.root_s_range[0]}..${this.data.root_s_range[1]} mm: tension face ${f(S.root.peaks.top_max_pct)} % (s ${S.root.peaks.top_at.toFixed(2)}), ` +
       `compression face ${f(S.root.peaks.bot_min_pct)} % (s ${S.root.peaks.bot_at.toFixed(2)}, base mesh` +
-      (cs.converged_min_pct != null ? `; converged under the crown ${f(cs.converged_min_pct)} %, over 0.77 % if the rule applies` : "") + `). ` +
+      (cs.hertz_total_min_pct != null ? `; under the crown contact with its surface term ${f(cs.hertz_total_min_pct)} % against 0.77 %: ${cs.verdict}` : "") +
+      `; root on LIMB-CROWN's drawn rocker crown). ` +
       `Tip a ${this.data.tip_a_range[0].toFixed(2)}..${this.data.tip_a_range[1]} mm: ${f(S.tip.peaks.top_max_pct)} / ${f(S.tip.peaks.bot_min_pct)} %. ` +
       `Colour |strain| / 0.78 % (display only).</div>`;
   }
