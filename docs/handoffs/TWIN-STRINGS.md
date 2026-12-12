@@ -50,10 +50,53 @@ CAD-STR knob throat 14.0 from the knob centre):
 Twist pitch 30 mm per turn and the colours are `assumed`. The thread diameters are BCY's (measured per DESIGN_LOCK §2).
 
 ## Checks (numbers)
-RESULTS_PLACEHOLDER
+Browser check `px2_twin/web/3d/checks/string_look_check.py` (default page, p2_sized, all 352 timeline samples,
+SwiftShader; output `audit_out/string_look_check.json`, not committed). Ring diameter = mean distance of each ring's 16
+vertices to its centreline point, read from the tube buffers. Mitred corner rings and the rings on a zone edge are left
+out. Labels: simulated (the twin's drawing, checked against the `assumed` STR-SIZE diameters).
+
+| cord, zone | spec Ø mm | drawn Ø mm (median) | worst straight ring | rings |
+|---|---|---|---|---|
+| primary, end serving | 2.673 | 2.6733 | 0.03 % | 67,822 |
+| primary, bare | 1.895 | 1.8950 | 0.00 % | 1,408 |
+| primary, centre serving | 2.673 | 2.6736 | 0.03 % | 804 |
+| primary, cam post eye legs | 2.117 | 2.1170 | 0.03 % | 3,520 |
+| cable, H1 eye legs | 2.363 | 2.3630 | 0.00 % | 4,928 |
+| cable, cam throat binding | 3.021 | 3.0211 | 0.02 % | 14,364 |
+| cable, bare body | 2.243 | 2.2431 | 0.02 % | 58,652 |
+| cable, CableKnob eye legs | 2.957 | 2.9578 | 0.03 % | 71,808 |
+
+All are within the 2 % acceptance. The knob throat binding has no ring inside it away from its two edges (its 5 mm
+lies between the span's end and the knob eye), so it is drawn by its edge pairs only.
+
+- **Step width:** every serving edge is drawn as a 0.1 mm step (two points 0.05 mm either side, on the centreline).
+  The free spans are only 2–3 contract points long, up to 135 mm per segment, so without these points the step from
+  served to bare would have tapered over the whole span. Two points are added per edge on every piece, whether or not
+  the edge lies on it, so the point count and the geometry stay the same from frame to frame.
+- **No sliding on the cam:** the eye and serving edges that lie on the cam pieces (the end eyes, the H1 binding on
+  the R11 wrap) stay put in the cam frame over all 352 samples. Spread 0.000 mm, and 0.0014 mm for the H1 binding edge.
+- **Free-span scale k:** 0.983–1.032 over the timeline (brace 1.010 primary / 0.991 cable, full draw 0.996 / 0.990).
+  This is the drawn span against the twin pitch length L. A served edge on the span stays one material point; its
+  arc distance from the centre changes by the same 1.7 to 3.2 %, so up to 1.6 mm at the centre serving's 50 mm edge.
+  The cords are drawn as the contract gives them; their length is not changed.
+- **Where the end serving ends:** at brace the drawn tangent point is at u 126.6. The end serving (to u 139) runs
+  12.4 mm into the free span, against STR-SIZE's "10 mm past the brace tangent point". STR-SIZE measured from its build
+  length; the twin pitch is 0.79 mm longer.
+- **Repeated contract point:** in 137 of 352 samples (return, shot) the primary shape repeats the string-centre point.
+  The old ring frame then drew 1.68 mm and 5.35 mm rings there, a blob at the nock. `tubePositions` now takes the
+  nearest real segment's direction at a repeated point, so the rings are 2.673 mm. The centreline is unchanged.
+- **Materials by view:** workstation opens in its effort colour mode, where the cords stay plain (4 of 4 tubes).
+  In the materials colour mode the cord look is on for 4 of 4 (the mirrored −Y halves are translucent with the dashed
+  line, as before). Back in effort: plain again.
+- Screenshots (`docs/handoffs/TWIN-STRINGS/`, materials colour mode): `bow_brace`, `bow_full_draw`,
+  `closeup_centre_serving_nut` (latched), `closeup_cam_groove_string_primary_left`, `closeup_cam_post_eye_*` (primary
+  eye on the R4.0 post, cable eye on H1), `closeup_knob_eye_cable_secondary_left`. Close-ups hide the other parts in
+  the frame.
 
 ## Options and default view
 - No new toggle. Gabriel asked for this by name (DESIGN_LOCK §1 exception), so the realistic look's strings change.
+  **To see the thread and strands, pick the Materials colour mode.** The twin opens in the Effort mode, where the
+  spec keeps the cords' plain colour. The served diameters show in every mode.
   Everything else on the page is as before: layout, panels, other parts, the effort and FE views (cords plain there),
   the engineering look.
 - Draw calls: unchanged (no mesh added; the detail is in the material of the tubes that exist). Per-step buffer
@@ -76,7 +119,10 @@ RESULTS_PLACEHOLDER
 5. **Throat bindings drawn at 3.021 mm** (STR-SIZE's own rule, `assumed`), because STR-SIZE gives no diameter for them.
 6. **Effort and FE views keep today's plain cords.** The spec asks for this. The served diameters still show there,
    because they are geometry.
-7. **Eye legs are the existing loop polylines at the leg diameter.** The drawn loop already runs throat → post →
+7. **The mirrored −Y halves get the cord look too, still translucent with the dashed line.** Alternative: keep them
+   plain. Then half of each cord would show no serving. The translucency, the "assumed" marking of today, is kept.
+8. **Ring frame fix at repeated contract points** (see Checks): a correction of a wrong picture, not a look change.
+9. **Eye legs are the existing loop polylines at the leg diameter.** The drawn loop already runs throat → post →
    throat as two legs. No new geometry was needed.
 
 ## Tests
