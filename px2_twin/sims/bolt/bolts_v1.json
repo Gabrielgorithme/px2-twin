@@ -12,6 +12,9 @@
     "length_mm": 18.0,
     "plan_end_radius_mm": 1.25,
     "edge_break_mm": 0.2,
+    "rear_groove": {"r_mm": 1.5, "depth_mm": 0.35, "axis_below_bolt_axis_mm": 0.45, "edge_break_mm": 0.2,
+                    "provenance": "assumed",
+                    "source": "NOCK-CHK option (b), picked by the coordinator 12-11 (BOLT-NOCK): one cross groove in the tang's rear face, R1.5 (Ø3 tool), axis along y, 0.45 below the bolt axis (B z 25.05, where the cord sits in the nut cup) and 1.15 behind the rear face apex, so 0.35 deep; chord z -1.41..+0.51 about the axis; it cuts the R1.25 round end at |y| <= 0.87. Release drop from the claws 0.57 -> 0.18 mm (docs/handoffs/NOCK-CHK.md section 5). Drawn in CAD Bolt_B250 (Cut-NockGroove, all configurations)."},
     "provenance": "assumed",
     "source": "Thickness 2.5: the flat-tang nock named in CAD_CHANGES_2026-11-29 section 10 (2.5 x 12.0, not modelled in the CAD), kept after the checks of bolt.md section 2. Length 18.0, not 12.0: the string leaving the nock clears the Ø5 shaft end on every preset, by 0.32 on cad_baseline (CAD Load strings; -0.24 at 12) and 0.55 on the CAD drawn Load pose (-0.09 at 12). Height 4.0: four flats on the shaft stock, centred on the axis, bottom clear of the groove floor. Rear end full round in plan (R = half the thickness) so the string bends over R 1.25, not over two corners."
   },
@@ -39,17 +42,17 @@
     "angle_convention": "phi from straight up (+z), positive towards +y, about the bolt axis",
     "trailing_edge_xi_mm": 29.0, "root_chord_mm": 36.0, "tip_chord_mm": 12.0, "height_mm": 8.0, "thickness_mm": 0.8,
     "root_radius_mm": 2.5,
-    "saddle_wall_mm": 0.6, "saddle_bore_mm": 5.1, "saddle_length_mm": 36.0, "saddle_arc_deg": 180.0,
+    "saddle_wall_mm": 0.6, "saddle_bore_mm": 5.1, "saddle_length_mm": 36.0, "saddle_arc_deg": 180.0, "saddle_flat_z_mm": 1.0,
     "material": "PLA", "density_g_cm3": 1.24, "glue_g_per_vane": 0.02,
     "provenance": "assumed",
-    "source": "docs/handoffs/BOLT-WING.md section 3 (option A) and section 4 item 1; docs/cad/BOLT-WING/options.py. Three PLA vanes at 0 and +-60 deg on a printed half-shell saddle over the upper half of the shaft (phi -90..+90, xi 29..65), trailing edges in line at xi 29 (2.17 ahead of the BoltHoldArm front at the CAD latch), leading edge swept; height from the shaft surface (r 2.5 to 10.5, as BOLT-WING's Barrowman and clearance study). Vane mass: full trapezoid area x thickness x density + CA, as BOLT-WING; saddle: half tube bore 5.1, wall 0.6, 36 long. The 154 / 250 / 400 gr targets are the complete bolt including this block (DESIGN_LOCK section 2, coordinator 12-11): length_mm in designs is the rod net of the vanes (BOLT-VANES). Static stability is a hand calculation (Barrowman, assumed); flight is Gabriel's paper-tune / 10 m group (BOLT-WING item 9)."
+    "source": "docs/handoffs/BOLT-WING.md section 3 (option A) and section 4 item 1; docs/cad/BOLT-WING/options.py. Three PLA vanes at 0 and +-60 deg on a printed half-shell saddle over the upper half of the shaft (phi -90..+90, xi 29..65), trailing edges in line at xi 29 (2.17 ahead of the BoltHoldArm front at the CAD latch), leading edge swept; height from the shaft surface (r 2.5 to 10.5, as BOLT-WING's Barrowman and clearance study). Vane mass (BOLT-NOCK, as the CAD solid): each vane's solid outside the saddle (root chord at the saddle's outer radius 3.15, chord linear from 36 at r 2.5) x thickness x density + CA; saddle: tube bore 5.1, wall 0.6, 36 long, cut flat 1.0 above the axis (saddle_flat_z_mm; BOLT-VANES D8, CAD BoltFletch 556.1 mm3). The Barrowman fin area stays the full trapezoid from r 2.5 (BOLT-WING). The 154 / 250 / 400 gr targets are the complete bolt including this block (DESIGN_LOCK section 2, coordinator 12-11): length_mm in designs is the rod net of the vanes (BOLT-VANES). Static stability is a hand calculation (Barrowman, assumed); flight is Gabriel's paper-tune / 10 m group (BOLT-WING item 9)."
   },
   "designs": [
-    {"id": "B154", "target_gr": 154.0, "material": "7075-T6", "length_mm": 180.7,
-     "source": "the handoff's 154 gr (fix list #20) as a solid 7075 rod: length set to the target mass; BOLT-VANES: 196.5 -> 180.7, the complete bolt with the vanes on target"},
-    {"id": "B250", "target_gr": 250.0, "material": "Ti-6Al-4V", "length_mm": 191.9,
-     "source": "same drawing in titanium: length set to the target mass; BOLT-VANES: 201.9 -> 191.9, the complete bolt with the vanes on target"},
-    {"id": "B400", "target_gr": 400.0, "material": "carbon steel", "length_mm": 178.1,
-     "source": "same drawing in steel: length set to the target mass (Gabriel: ~400 gr); BOLT-VANES: 183.8 -> 178.1, the complete bolt with the vanes on target"}
+    {"id": "B154", "target_gr": 154.0, "material": "7075-T6", "length_mm": 183.0,
+     "source": "the handoff's 154 gr (fix list #20) as a solid 7075 rod: length set to the target mass; BOLT-VANES: 196.5 -> 180.7, the complete bolt with the vanes on target; BOLT-NOCK: 180.7 -> 183.0 (CAD fletch mass 0.749 g, groove), CAD D3 the same"},
+    {"id": "B250", "target_gr": 250.0, "material": "Ti-6Al-4V", "length_mm": 193.3,
+     "source": "same drawing in titanium: length set to the target mass; BOLT-VANES: 201.9 -> 191.9, the complete bolt with the vanes on target; BOLT-NOCK: 191.9 -> 193.3 (CAD fletch mass 0.749 g, groove), CAD D3 the same"},
+    {"id": "B400", "target_gr": 400.0, "material": "carbon steel", "length_mm": 179.0,
+     "source": "same drawing in steel: length set to the target mass (Gabriel: ~400 gr); BOLT-VANES: 183.8 -> 178.1, the complete bolt with the vanes on target; BOLT-NOCK: 178.1 -> 179.0 (CAD fletch mass 0.749 g, groove), CAD D3 the same"}
   ]
 }

@@ -198,9 +198,21 @@ export class ShotMode {
     const g = new THREE.Group();
     g.name = "bolt";
     // local frame: +X along the bolt from the nock's rear face (the payload's bolt origin), axis at y = z = 0
-    const end = new THREE.Mesh(new THREE.CylinderGeometry(tg.plan_end_radius_mm, tg.plan_end_radius_mm, tg.height_mm, 20), mat);
-    end.rotation.x = Math.PI / 2; // cylinder axis along z: the tang's round rear end in plan
-    end.position.set(tg.plan_end_radius_mm, 0, 0);
+    let end;
+    const TE = B.tang_end;
+    if (TE?.positions?.length && TE?.indices?.length) {
+      // BOLT-NOCK: the round rear end with the cross groove, the bolt sim's own mesh in this local frame, drawn as is
+      const eg = new THREE.BufferGeometry();
+      eg.setAttribute("position", new THREE.Float32BufferAttribute(TE.positions, 3));
+      eg.setIndex(TE.indices);
+      eg.computeVertexNormals();
+      end = new THREE.Mesh(eg, new THREE.MeshStandardMaterial({ color: mat.color, metalness: 0.6, roughness: 0.35, side: THREE.DoubleSide }));
+      end.name = "bolt_tang_end";
+    } else {
+      end = new THREE.Mesh(new THREE.CylinderGeometry(tg.plan_end_radius_mm, tg.plan_end_radius_mm, tg.height_mm, 20), mat);
+      end.rotation.x = Math.PI / 2; // cylinder axis along z: the tang's round rear end in plan
+      end.position.set(tg.plan_end_radius_mm, 0, 0);
+    }
     const tang = new THREE.Mesh(new THREE.BoxGeometry(tg.length_mm - tg.plan_end_radius_mm, tg.thickness_mm, tg.height_mm), mat);
     tang.position.set((tg.length_mm + tg.plan_end_radius_mm) / 2, 0, 0);
     const shaftL = d.length_mm - tg.length_mm - Lp;
@@ -253,6 +265,14 @@ export class ShotMode {
       if (pa && pb) o = [0, 1, 2].map((k) => pa.origin_B[k] + (pb.origin_B[k] - pa.origin_B[k]) * bl.t);
     }
     const m = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...pose.axis_B).normalize(), THREE.MathUtils.degToRad(pose.angle_deg));
+    // BOLT-NOCK: the payload's bolt origin is the string centre; the drawn bolt's origin is the tang's rear face on the
+    // axis, STRING_R ahead, on the CAD rest line (BOLT-G floor + r + 0.053), pitched with it (bolt sim display_pose)
+    const dp = this.info.bolt?.display_pose;
+    if (dp) {
+      const xr = o[0] + dp.rear_face_dx_mm;
+      o = [xr, o[1], dp.axis_z0_mm + dp.axis_slope * xr];
+      m.multiply(new THREE.Matrix4().makeRotationY(-THREE.MathUtils.degToRad(dp.pitch_deg))); // nose up
+    }
     m.setPosition(o[0], o[1], o[2]);
     this.bolt.group.matrix.copy(m);
     this.bolt.group.matrixWorldNeedsUpdate = true;

@@ -6,6 +6,7 @@ Writes print_and_glue.svg (A4 landscape, mm) next to this file. Every number is 
 (BoltFletch.SLDPRT, BOLT-VANES session 2): bore 5.1, wall 0.6, saddle cut flat 1.0 above the axis, 36 long,
 trailing edge xi 29.0 from the tang rear face, vanes 0.8 at 0 / +-60 deg, tip radius 10.5, tip chord 12, root
 chord 36 at r 2.5. Gauge geometry is this task's design (assumed).
+BOLT-NOCK (2026-12-11): rod machining block added (Bolt_B250 D3 per configuration, Cut-NockGroove).
 """
 from __future__ import annotations
 
@@ -152,7 +153,18 @@ def main():
     for i, s in enumerate(steps):
         text(125, 100 + 5.0 * i, s, 2.35)
     text(125, 168, "Clearances in PX2 Load (CAD): BoltHoldArm 2.13, NutV2 26.8 static (≥ 21.5 swept),", 2.2)
-    text(125, 172, "string 7.13 at the latch, BoltGuide 1.66 minimum over the whole stroke.", 2.2)
+    text(125, 172, "string 7.13 at the latch, BoltGuide 1.72 minimum over the whole stroke.", 2.2)
+    # BOLT-NOCK: the rod (Bolt_B250.SLDPRT, configurations B154 / B250 / B400)
+    text(10, 178, "Rod machining (Bolt_B250, BOLT-NOCK 2026-12-11): overall length rear face to tip, Ø5, cone 10, "
+         "tang 18 long, 2.5 thick (flats), 4.0 high, R1.25 full-round rear end in plan", 2.4, bold=True)
+    text(10, 183, "B154 7075-T6: 183.0  ·  B250 Ti-6Al-4V: 193.3  ·  B400 C45 / 1045: 179.0 mm (± 0.2). Rod 9.23 / "
+         "15.45 / 25.18 g; with the fletch (0.75 g) 154 / 250 / 400 gr.", 2.4)
+    text(10, 188, "Nock groove (all three): tang lying on a flat, Ø3 end mill (tool axis across the flats), side cut into "
+         "the rear face: groove R1.5, 0.35 deep at the apex,", 2.4)
+    text(10, 193, "tool axis 0.45 below the bolt axis (toward the BoltGuide side) and 1.15 behind the rear face apex; "
+         "chord z -1.41..+0.51 about the axis, runs out at |y| 0.87.", 2.4)
+    text(10, 198, "Break both groove edges ≈ R0.2 (stone or fine file), no burr on the string side. Check: groove "
+         "centre 0.45 ± 0.1 below the axis (loupe / height gauge on the flats).", 2.4)
     out.append("</svg>")
     (HERE / "print_and_glue.svg").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     print("wrote", HERE / "print_and_glue.svg")

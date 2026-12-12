@@ -1,0 +1,58 @@
+{
+ "twin_rigid_clamp": {
+  "peak_hook_N": 317.59195503185214,
+  "stored_energy_J": 14.554254777138286,
+  "speeds": {
+   "154.0": {
+    "v_bolt_mps": 48.47046730909594,
+    "v_bolt_fps": 159.02384287761134
+   },
+   "250.0": {
+    "v_bolt_mps": 39.939482812764,
+    "v_bolt_fps": 131.03504859830707
+   },
+   "400.0": {
+    "v_bolt_mps": 32.36421063203477,
+    "v_bolt_fps": 106.18179341218756
+   }
+  }
+ },
+ "runs": {
+  "rigid": {
+   "prof": "rigid",
+   "peak_hook_N": 317.59195503185214,
+   "stored_energy_J": 14.554254777138286,
+   "peak_strain_pct": 0.7491834008271785,
+   "latched_hook_N": 314.9302671012574,
+   "d_peak_hook_pct": 1.5812727451919306,
+   "d_energy_pct": -0.5408156805456921,
+   "d_speed_pct": -0.2707744342440477
+  },
+  "cad": {
+   "prof": "cad",
+   "peak_hook_N": 312.64813528031374,
+   "stored_energy_J": 14.633394469022868,
+   "peak_strain_pct": 0.7121526743085306,
+   "latched_hook_N": 310.09197201930135,
+   "crown_R_N_per_limb": 571.8087120495433,
+   "rear_R_N_per_limb": 497.63201177225335,
+   "brace_crown_N": 176.41059644232826,
+   "d_peak_hook_pct": 0.0,
+   "d_energy_pct": 0.0,
+   "d_speed_pct": 0.0
+  },
+  "b3_R140": {
+   "prof": "b3_R140",
+   "peak_hook_N": 315.02372006429056,
+   "stored_energy_J": 14.63142356097222,
+   "peak_strain_pct": 0.7129848157669764,
+   "latched_hook_N": 312.3880151358775,
+   "crown_R_N_per_limb": 556.0477468778365,
+   "rear_R_N_per_limb": 481.2707536426209,
+   "brace_crown_N": 176.9887374152692,
+   "d_peak_hook_pct": 0.7598269479032416,
+   "d_energy_pct": -0.01346856366661875,
+   "d_speed_pct": -0.006734508601335953
+  }
+ }
+}

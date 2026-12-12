@@ -28,6 +28,12 @@ assembly (floor slope 0.003043, from the MidPlateV2 pocket heights): every heigh
 - **Trough**: R **3.00** (Ø6 ball-nose along x, tool along z) instead of R3.568. Its bottom line is today's
   trough bottom: **2.61–2.64 above the bar bottom** (CAD sections). In B: z 23.5543 + 0.003043 x, unchanged.
   Design intent: the bolt axis does not move.
+  **Correction (BOLT-NOCK, 2026-12-11):** that line is a fit through sections at x −165…−25. The CAD trough at the
+  front of zone A (x −12.8) is **0.053 higher**: a Ø5 rod on the line overlaps it by 10.49 mm³ (BOLT-VANES D10,
+  bisection 0.0525…0.0528, measured). The bolt's rest line, where the bolt axis really sits, is therefore
+  **z 23.6073 + 0.003043 x + 2.5** (axis at the latch rear face x −181.635: 25.5546, the CAD Load pose). The twin draws
+  the bolt on it (bolt sim `display_pose`, `design.BOLT_REST_DZ`); BAL-08's nock checks stay on the fitted line
+  (docs/handoffs/BOLT-NOCK.md D4).
 - **Zone A (string path)**, from the rear end to **B x −24.00** (148.15 from the rear end along the bar):
   the top face is one plane across the full width, down to **0.30 above the trough bottom at the rear end**,
   falling in a straight line to **0.15 above it at x −24.00**. In B: z 23.330 at x −172.146, 23.631 at x −24.0.

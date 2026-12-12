@@ -204,6 +204,13 @@ def test_live_scaling_and_honesty_guards(tmp_path):
                 {"channel": "Ts_N", "ref_load_N": 800.0},
             ], "valid_u_max": 1.0},
         }),
+        ("riser_dry", {  # TWIN-DRYFIRE: an elastic dry-fire field baked at one load (mode none)
+            "format": "px2.fe_field", "version": "1.1", "part": "RiserLeft#1", "mesh_set": sc["mesh_set"],
+            "glb_sha256": sc["glb_sha256"], "n_vertices": 4, "load_case": "riser_dry", "case_group": "dry_fire",
+            "allowable_MPa": 503.0, "scales_linearly": False,
+            "governing_peak": {"twin_u": 0.6},
+            "scaling": {"mode": "none", "channel": "Ts_N", "ref_load_N": 3000.0, "note": "load pair baked"},
+        }),
         ("legacy_v10", {
             "format": "px2.fe_field", "version": "1.0", "part": "Sear#1", "mesh_set": sc["mesh_set"],
             "glb_sha256": sc["glb_sha256"], "n_vertices": 4, "load_case": "legacy_v10",
@@ -238,6 +245,11 @@ def test_live_scaling_and_honesty_guards(tmp_path):
         nl = res["LimbClamp/clamp_nl"]["peak"]
         assert nl["scale"] == 1.0 and nl["status"] == "not_scalable"
         assert "nonlinear — not scaled" in nl["reason"]
+
+    # TWIN-DRYFIRE: in a dry fire the dry-fire field follows its channel per sample (was 1.0 = its peak all cycle)
+    rd = compute_fe_scales(tl_dry, base_dir=tmp_path)["fields"]["RiserLeft/riser_dry"]["samples"]
+    assert all(abs(e["scale"] - e["live_load_N"] / 3000.0) < 1e-5 for e in rd if e["status"] != "unloaded")
+    assert max(e["scale"] for e in rd) > 2 * min(e["scale"] for e in rd)  # rises and falls, not held
 
     # Superposition + v1.0 readability
     assert len(s154["MirrorLeftCam/cam_sup"]["peak"]["weights"]) == 2

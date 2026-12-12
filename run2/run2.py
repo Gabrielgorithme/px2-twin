@@ -27,6 +27,7 @@ import argparse
 import ast
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import datetime as dt
+import glob
 import json
 import os
 import re
@@ -115,6 +116,12 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             "suite_persist_builds": False,
             "suite_build_cache_max": 20,
             "suite_browser_one_shard": True,
+            # Before the shards start, a sharded run with browser test files and a build cache (suite_fresh_builds /
+            # suite_persist_builds) warms these twin builds once into that cache (prewarm_builds), so the browser
+            # tests' 600 s warm-up wait (headless_dump.WARM_TIMEOUT_S) finds them on disk. A cold p2_sized takes about
+            # 1100 s on this PC. The conftest twin_server waits on p2_sized (the default build) and p2_pick. [] = off.
+            "suite_prewarm_builds": ["p2_sized", "p2_pick"],
+            "suite_prewarm_timeout_s": 2400,
             # Worker backend (run2/AGY_PORT.md): "claude" runs `claude -p`; "antigravity" starts a Gemini agent with
             # Antigravity's `agentapi new-conversation` and polls the language server until the agent is idle.
             "agent_backend": "claude",
@@ -1437,6 +1444,46 @@ def prune_build_cache(bdir: str, keep: int) -> None:
                 pass
 
 
+PREWARM_SCRIPT = ("import sys, time\n"
+                  "from px2_twin.twin.service import TwinService\n"
+                  "svc = TwinService()\n"
+                  "for name in sys.argv[1:]:\n"
+                  "    t = time.time()\n"
+                  "    svc.warm(name)\n"
+                  "    print(f'PREWARM {name} {time.time() - t:.1f}', flush=True)\n")
+
+
+def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float) -> tuple[str, float, str]:
+    """Warm `suite_prewarm_builds` once, in order, into env's PX2_TWIN_CACHE_DIR (TwinService().warm in a subprocess
+    in `cwd` with the shards' env), so the browser tests' app server finds them on disk instead of building them
+    under its 600 s warm-up limit. At most `suite_prewarm_timeout_s` and never past `deadline` (the caller gives it
+    its own budget and moves the suite deadline by the time it took). Advisory only: the
+    caller logs the result and runs the shards either way, so the tests stay the judge.
+    Returns (ok / failed / timeout / stopped / skipped, seconds, the builds warmed with their seconds)."""
+    builds = [str(b) for b in (settings.get("suite_prewarm_builds") or [])]
+    limit = min(float(settings.get("suite_prewarm_timeout_s") or 2400), deadline - time.time())
+    if not builds or limit <= 5:
+        return "skipped", 0.0, ""
+    t0 = time.time()
+    rc, out, err, flag = run_proc([settings["python"], "-c", PREWARM_SCRIPT, *builds], cwd, limit, env)
+    done = re.findall(r"^PREWARM (\S+) ([\d.]+)\r?$", out, re.M)
+    warmed = ", ".join(f"{b} {s} s" for b, s in done) or "none"
+    res = flag if flag != "ok" else ("ok" if rc == 0 and len(done) == len(builds) else "failed")
+    if res != "ok":
+        tail = (err or out).strip().splitlines()[-1:] or [f"rc={rc}"]
+        warmed += f"; {tail[0][:200]}"
+        # A pre-warm killed mid-build leaves the ".claim" files of what it was computing (node_cache.claim_or_wait);
+        # the shards would wait WAIT_S (300 s) on each. Only claims made since t0: no shard has started yet.
+        for d in (env.get("PX2_TWIN_CACHE_DIR"), env.get("PX2_TWIN_NODE_CACHE")):
+            for c in (glob.glob(os.path.join(d, "*.claim")) if d else []):
+                try:
+                    if os.path.getmtime(c) >= t0 - 1:
+                        os.remove(c)
+                except OSError:
+                    pass
+    return res, round(time.time() - t0, 1), warmed
+
+
 def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: list[str] | None = None,
                       only_files: list[str] | None = None,
                       exclude_pats: list[str] | None = None, marker: str = "") -> tuple[str, str] | None:
@@ -1499,6 +1546,13 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     elif temp_builds:
         env["PX2_TWIN_CACHE_DIR"] = os.path.join(cdir, "builds")
         os.makedirs(env["PX2_TWIN_CACHE_DIR"])
+    if env.get("PX2_TWIN_CACHE_DIR") and bpats and any(matches_any(bpats, f) for f in counts):
+        # The pre-warm has its own budget (suite_prewarm_timeout_s) and does not eat the suite's: the deadline moves
+        # by the time it took, so a cold build (about 1100 s per build at full load) cannot time the suite out.
+        pw, pw_s, pw_what = prewarm_builds(settings, cwd, env, time.time() + float(settings.get("suite_prewarm_timeout_s") or 2400))
+        deadline += pw_s
+        if pw != "skipped":
+            say(f"twin pre-warm {pw} in {pw_s:.0f} s ({pw_what}); running the shards")
     results: list[tuple[str, float, str]] = [("stopped", 0.0, "")] * len(shards)
 
     def one(i: int) -> None:

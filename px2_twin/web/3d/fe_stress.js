@@ -650,6 +650,22 @@ export class FEStressView {
       if (grp) return grp;
     }
     const want = this.targetGroup(payload, sampleIdx);
+    if (want === "dry_fire" && this.scaleMode === "live") {
+      // TWIN-DRYFIRE: the dry-fire fields were shown for the whole cycle at their baked peak. Now: loading phases (the
+      // same loads as a normal shot) use the latched field; launch / after-shot use the dry-fire field when it scales
+      // with the load, else the linear shot field while it is valid, and the baked elastic-plastic dry-fire field only
+      // at the samples where the linear field passes yield.
+      const ph = payload?.samples?.[sampleIdx]?.phase;
+      const D = list.find((f) => f.case_group === "dry_fire");
+      const Sh = list.find((f) => f.case_group === "shot_peak");
+      const L = list.find((f) => f.case_group === "latched");
+      if (ph !== "launch" && ph !== "after_shot") return L || Sh || D || list[0];
+      if (!D) return Sh || L || list[0];
+      const plastic = (D.governing_peak?.twin_u ?? 0) > (D.scaling?.valid_u_max ?? 1.0);
+      if (D.scales_linearly !== false && D.scaling?.mode !== "none" || !plastic) return D;
+      if (Sh && Sh.scales_linearly !== false && Sh.scaling?.mode === "linear" && this.scaleFor(Sh, sampleIdx).status !== "past_yield") return Sh;
+      return D;
+    }
     const order = want === "dry_fire" ? ["dry_fire", "shot_peak", "latched"] : want === "shot_peak" ? ["shot_peak", "latched"] : ["latched", "shot_peak"];
     for (const g of order) {
       const hit = list.find((f) => f.case_group === g);
@@ -1175,7 +1191,7 @@ export class FEStressView {
       : esc(sum.load_applied || "reference load");
     const peakU = typeof entry.uLive === "number" ? entry.uLive : sum.governing_peak?.twin_u;
     const isRefused = entry?.kind === "refused";
-    const statusCls = sc.status === "past_yield" ? "fail" : sc.status === "ratio_drift" || sc.status === "not_scalable" || sum.stale || isRefused ? "warn" : "ok";
+    const statusCls = sc.status === "past_yield" ? "fail" : sc.status === "ratio_drift" || sc.status === "approximate" || sc.status === "not_scalable" || sum.stale || isRefused ? "warn" : "ok";
     const statusTxt = sum.stale ? `STALE (${entry.reason || "glb_sha256 mismatch"})` : isRefused ? entry.reason : (sc.reason || sc.status || "exact");
     const ncCount = (sum.not_converged || []).length;
     return `<div class="fe-meta">` +
@@ -1199,7 +1215,7 @@ export class FEStressView {
     const sc = entry?.scaleInfo || {};
     const peakU = typeof entry?.uLive === "number" ? entry.uLive : sum?.governing_peak?.twin_u;
     const isRefused = entry?.kind === "refused";
-    const statusCls = sum?.stale || isRefused || sc.status === "ratio_drift" || sc.status === "not_scalable" ? "warn" : sc.status === "past_yield" ? "fail" : "ok";
+    const statusCls = sum?.stale || isRefused || sc.status === "ratio_drift" || sc.status === "approximate" || sc.status === "not_scalable" ? "warn" : sc.status === "past_yield" ? "fail" : "ok";
     const statusTxt = sum?.stale ? "STALE (glb_sha256 mismatch)" : isRefused ? entry.reason : (sc.reason || "at reference load");
     const allow = sum ? `${Number(sum.allowable_MPa).toFixed(0)} MPa${sum.allowable_name ? ` (${esc(sum.allowable_name)})` : ""}` : "—";
     const refN = sc.ref_load_N ?? sum?.scaling?.ref_load_N;
