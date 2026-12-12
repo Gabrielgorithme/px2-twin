@@ -24,7 +24,7 @@ MESH_SET = "px2_2026-12-12"
 OUT_DIR = REPO / "docs" / "fe" / "inputs" / "fe1212"
 CHECK = OUT_DIR / "geometry_check.json"
 PARTS = ["TopCylLimbRetainer#1", "BottomCylLimbRetainer#1", "TopCylLimbRetainer#2", "TopCylLimbRetainer#3",
-         "BottomCylLimbRetainer#2", "PlateMidarmV2#1", "PlateMidarmV2_M#1"]
+         "BottomCylLimbRetainer#2", "PlateMidarmV2#1", "PlateMidarmV2_M#1", "TriggerReleaseBlock#1"]
 
 
 def step_path(part: str) -> Path:

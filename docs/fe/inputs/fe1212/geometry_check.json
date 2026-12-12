@@ -71,70 +71,54 @@
    "box_err_mm": 0.0157,
    "twin_closed": false,
    "sha256": "ff635b11633072a75ee3f9e43d4a7df4c6f969000d0505b5baffa45ee6b28857"
+  },
+  "TriggerReleaseBlock#1": {
+   "file": "docs/fe/inputs/fe1212/TriggerReleaseBlock_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 39.48,
+   "volume_twin_mm3": 39.28,
+   "volume_diff_pct": 0.486,
+   "box_err_mm": 0.0035,
+   "twin_closed": true,
+   "sha256": "b704b510f27f7e1822b09d392cf6feb69cf7e809756ca4454f70deca56bbcbc2"
   }
  },
  "extract": {
   "TopCylLimbRetainer#1": {
-   "step_volume_tag": 124,
-   "box_err_mm": 0.7045,
-   "volume_step_mm3": 4259.77,
-   "volume_twin_mm3": 4267.49,
-   "volume_diff_pct": -0.181,
-   "twin_closed": true,
-   "match": true
+   "match": true,
+   "note": "already extracted"
   },
   "BottomCylLimbRetainer#1": {
-   "step_volume_tag": 125,
-   "box_err_mm": 0.7046,
-   "volume_step_mm3": 4697.58,
-   "volume_twin_mm3": 4702.69,
-   "volume_diff_pct": -0.109,
-   "twin_closed": true,
-   "match": true
+   "match": true,
+   "note": "already extracted"
   },
   "TopCylLimbRetainer#2": {
-   "step_volume_tag": 155,
-   "box_err_mm": 0.7046,
-   "volume_step_mm3": 4259.77,
-   "volume_twin_mm3": 4267.49,
-   "volume_diff_pct": -0.181,
-   "twin_closed": true,
-   "match": true
+   "match": true,
+   "note": "already extracted"
   },
   "TopCylLimbRetainer#3": {
-   "step_volume_tag": 161,
-   "box_err_mm": 0.7045,
-   "volume_step_mm3": 4259.77,
-   "volume_twin_mm3": 4267.49,
-   "volume_diff_pct": -0.181,
-   "twin_closed": true,
-   "match": true
+   "match": true,
+   "note": "already extracted"
   },
   "BottomCylLimbRetainer#2": {
-   "step_volume_tag": 179,
-   "box_err_mm": 0.7046,
-   "volume_step_mm3": 4697.58,
-   "volume_twin_mm3": 4702.69,
-   "volume_diff_pct": -0.109,
-   "twin_closed": true,
-   "match": true
+   "match": true,
+   "note": "already extracted"
   },
   "PlateMidarmV2#1": {
-   "step_volume_tag": 4,
-   "box_err_mm": 0.9467,
-   "volume_step_mm3": 7775.22,
-   "volume_twin_mm3": 7762.89,
-   "volume_diff_pct": 0.159,
-   "twin_closed": false,
-   "match": true
+   "match": true,
+   "note": "already extracted"
   },
   "PlateMidarmV2_M#1": {
-   "step_volume_tag": 5,
-   "box_err_mm": 0.9464,
-   "volume_step_mm3": 7576.34,
-   "volume_twin_mm3": 7566.44,
-   "volume_diff_pct": 0.131,
-   "twin_closed": false,
+   "match": true,
+   "note": "already extracted"
+  },
+  "TriggerReleaseBlock#1": {
+   "step_volume_tag": 64,
+   "box_err_mm": 0.0008,
+   "volume_step_mm3": 39.48,
+   "volume_twin_mm3": 39.28,
+   "volume_diff_pct": 0.486,
+   "twin_closed": true,
    "match": true
   }
  }
