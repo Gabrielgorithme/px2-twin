@@ -74,7 +74,7 @@ for r in range(nrun):
         c = hb.page(); c.call("Page.enable"); c.call("Runtime.enable"); c.keep_visible()
         c.goto(f"{base}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0")
         print(" nav", time.strftime("%H:%M:%S"), flush=True)
-        c.wait("document.body.dataset.vaReady === '1'", 300)
+        c.wait("!!document.body && document.body.dataset.vaReady === '1'", 300)
         time.sleep(2); print(" ready", time.strftime("%H:%M:%S"), flush=True)
         c.js(JS_EXP if os.environ.get("EXP") else JS, await_promise=False)
         last = None; t0 = time.time()

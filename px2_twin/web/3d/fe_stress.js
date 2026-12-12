@@ -144,24 +144,6 @@ export const FE_HELD_DIM = 0.7; // the fade of held (support) vertices when the 
 // The check flag: a *check=1 page (the exact-pixel self-checks) draws band edges hard (uFeEdgeAA 0).
 export const feCheckPage = () => typeof location !== "undefined" && [...new URLSearchParams(location.search).keys()].some((k) => /check$/.test(k));
 
-// PERF-FE3: three sorts opaque draws by material id, then depth. Each FE part has its own material (its own uFeScale),
-// so with the FE view on the FE parts were drawn in material-creation order, not front to back, and the software
-// rasteriser shaded every hidden FE pixel (the FE-off look materials are shared, so they keep their depth order).
-// This sort is three's own, except that all FE materials share one key (the lowest FE material id): the FE parts are
-// drawn front to back among themselves, at the place of the first FE material. Opaque draws only, depth-tested, so the
-// picture is the same; with no FE material in the list (FE off) the order is three's exactly.
-let _feSortKey = Infinity;
-export function noteFeSortMaterial(m) { if (m.id < _feSortKey) _feSortKey = m.id; }
-export function feOpaqueSort(a, b) {
-  if (a.groupOrder !== b.groupOrder) return a.groupOrder - b.groupOrder;
-  if (a.renderOrder !== b.renderOrder) return a.renderOrder - b.renderOrder;
-  const ka = a.material.userData?.feStress === true ? _feSortKey : a.material.id;
-  const kb = b.material.userData?.feStress === true ? _feSortKey : b.material.id;
-  if (ka !== kb) return ka - kb;
-  if (a.z !== b.z) return a.z - b.z;
-  return a.id - b.id;
-}
-
 let _lut = null;
 // Shared colour table (one for the whole page, made on first use).
 export function makeLut() {
@@ -1028,7 +1010,6 @@ export class FEStressView {
         if (this.legendTrue) setFeDefine(base, "FE_TRUE", true);
         if (this.edgeAA && !feCheckPage()) setFeDefine(base, "FE_EDGE", true);
         m = patchFe(base, mode);
-        noteFeSortMaterial(m); // PERF-FE3: FE parts drawn front to back among themselves
         this.mats.set(key, m);
       }
       const b = this.bound.get(p.node);

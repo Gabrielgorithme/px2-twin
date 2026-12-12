@@ -1,16 +1,68 @@
-# PERF-FE3: FE stress view headroom (session 1: diagnosis, handover)
+# PERF-FE3: FE stress view headroom (sessions 1–2: needs Gabriel's call)
 
-**Verdict: not done yet. No view code changed.** This session located the FE-on extra cost behind the 1.15 gate
-`dmesh.sample_ratio_ok` and built a 2-minute probe that reproduces the gate. It did not cut the cost, and it did not
-run the ≥ 5 + 5 acceptance runs: each full `test_fe_tex -k browser` run takes ~5–6 min, so those runs alone fill a
-session. No budget, threshold, gate, check or test was touched.
+**Verdict: not done, and it cannot be done without a small change to the picture. Gabriel's call.** Almost all of
+the FE-on extra cost behind the 1.15 gate `dmesh.sample_ratio_ok` is the extra triangles of the three FE display
+meshes (the fine meshes that show the stress on the two slider mid plates and the nut). Every lever that leaves the
+picture pixel-identical moves the step by less than the noise. The one lever that clears the target is skipping the
+hidden back faces of the display meshes (or of all FE parts), and that changes a thin rim of pixels at those parts'
+edges. DESIGN_LOCK §1 says speed work must leave the picture unchanged, so this goes to Gabriel. No view code is
+changed on this branch (the session-2 draw-order trial was reverted: no gain). No budget, threshold, gate, check or
+test was touched. The ≥ 5 + 5 acceptance runs were not made: no lossless candidate was worth them.
 
-## What the gate measures (fe_check.js 8c)
+## Session 2 findings (simulated: SwiftShader software WebGL on the MSI; CPU at 100 % from other agents, load not isolated)
+All with `px2_twin/web/3d/checks/fe_step_probe/probe.py` (gate state: `fe_mesh` held off, auto detail, sample 40 for
+the single-render splits). Medians of 11 renders per value; run-to-run noise about ±20 ms.
+
+**1. The cost is per triangle, not per pixel** (`resolution.js`, ms per render, FE off / FE on):
+
+| size | rep 1 | rep 2 |
+|---|---|---|
+| 80 × 50 (4 000 px) | 724 / 824 | 707 / 818 |
+| 320 × 200 (gate) | 685 / 719 | 676 / 720 |
+| 960 × 600 | 926 / 992 | 892 / 1002 |
+
+A 16× smaller frame costs the same: the software rasteriser is bound by vertex and triangle work.
+
+**2. The extra is the display-mesh geometry, not the FE shader** (`split_geometry.js`, 80 × 50, 3 reps, ms):
+
+| state | rep 1 | rep 2 | rep 3 |
+|---|---|---|---|
+| FE off | 709 | 713 | 735 |
+| FE on, as shipped | 811 | 825 | 829 |
+| FE parts with their look materials (display meshes kept) | 807 | 810 | 803 |
+| look materials and twin geometry (no display meshes) | 720 | 731 | 712 |
+
+FE shader and per-part materials: ~10 ms. Display meshes (+58 700 triangles, +20 %): ~87 ms. This supersedes session
+1's split (render-only at 320 × 200 with ±30 ms noise), which put the display meshes at ~15–25 ms.
+
+**3. Draw order does not help** (opaque sort drawing the FE parts front to back; probe, 1 browser × 3 reps each):
+default 1.114 / 1.129 / 1.126, sorted 1.112 / 1.136 / 1.137. Reverted (it also moved ~60 tie pixels at coplanar
+contacts in the engineering look).
+
+**4. Back-face culling is the only lever that clears the target** (`cull_sides.js`, 320 × 200, render only, 3 reps,
+ms; pixel diff at 800 × 500, FE on, samples 0 / 40 / 100, both looks; program count unchanged because the FE materials
+switch together):
+
+| variant | FE off | FE on | ratio | pixels changed (of 400 000) | max channel diff |
+|---|---|---|---|---|---|
+| as shipped (all double-sided) | 671 / 687 / 693 | 751 / 751 / 772 | 1.12 / 1.09 / 1.11 | 0 | 0 |
+| 3 display meshes front faces only | same | 707 / 722 / 745 | 1.05 / 1.05 / 1.08 | 167–203 (0.05 %) | 36–46 / 255 |
+| all 44 FE parts front faces only | same | 615 / 620 / 629 | 0.92 / 0.90 / 0.91 | 1 103–1 376 (0.3 %) | 57–87 / 255 |
+
+The changed pixels sit on the parts' outer rims (silhouettes and contacts), spread over almost every part (per-part
+scan: `MirrorSliderBody_OutPlateV2#1` worst at 248 px), not on a few broken meshes: the double-sided material paints
+grazing back faces into the edge's antialiasing samples. It is not a fix of something wrong, so it is a look change.
+These are render-only ratios; the gate adds ~25 ms of CPU per step to both sides, which pulls its ratio slightly
+toward 1. The real gate was not run on any variant.
+
+## Session 1 record
+
+### What the gate measures (fe_check.js 8c)
 60 interleaved steps (2 × 15 FE off, 2 × 15 FE on, 3 warm-up steps each). Each step is `setSample`, `syncOutlines`,
 `renderer.render` and a 1-pixel `readPixels`, at 320 × 200 on SwiftShader (software). The gate is the median on / median off.
 `fe_mesh` (the VIEW-MESH element overlay) is held off by the self-check (`V.overlays.holdOff("fe_mesh")`, line 973).
 
-## Numbers (simulated: SwiftShader software WebGL on the MSI, 3 other agents running, load not isolated)
+### Numbers (simulated: SwiftShader software WebGL on the MSI, 3 other agents running, load not isolated)
 Probe `px2_twin/web/3d/checks/fe_step_probe/probe.py` in the gate's state (fe_mesh held off), main `0070b5f4`:
 
 | quantity | FE off | FE on | ratio |
@@ -62,30 +114,27 @@ nor the 44 distinct materials stands out above the noise.
    FE material, no LUT, and look materials on the display mesh.
 3. **The display meshes stay at the lite level.** Coarsening them would change what the view shows (the FE values on
    the mid plates and nut), and the task forbids that.
+4. **Session 2: stop for Gabriel instead of shipping culling.** Alternatives: ship back-face culling on the display
+   meshes or on all FE parts (meets ≤ 1.08 in the render split, but changes 0.05–0.3 % of pixels at part rims);
+   ship it as an off-by-default option (DESIGN_LOCK §1's route for look changes, but the gate runs the default, so it
+   gains nothing); keep looking for a lossless lever. Why: §1 says speed work must leave the picture unchanged and the
+   acceptance says "unchanged by numbers"; finding 2 shows the cost is the display meshes' triangles, put there by an
+   earlier decision to show the stress finely, and no lossless lever is left that could cut ~45 ms of triangle work
+   (the whole FE shader is ~10 ms, draw order 0).
+5. **Draw-order patch reverted.** It showed no gain (finding 3) and moved a few tie pixels; code that does nothing
+   would disturb what is done for no benefit.
 
 ## Next steps
-Server: `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m uvicorn px2_twin.api.server:app --host 127.0.0.1 --port 18733`
-from the worktree root; wait until `/api/twin/run_info?build=p2_pick` answers 200. Then
-`python -u px2_twin/web/3d/checks/fe_step_probe/probe.py <worktree> http://127.0.0.1:18733 3 3` (3 browsers × 3 reps,
-~6 min) for a baseline. Use `EXP=px2_twin/web/3d/checks/fe_step_probe/split_materials.js ... 1` for the render split.
-
-Levers left to try, in order of expected gain against risk. Each one needs ≥ 3 probe runs, so the result clears the noise:
-1. **Per-draw state on the 44 FE parts.** Today each part has its own FE material (key `node|look|mode|flat`) only to
-   carry its own `uFeScale` and `outlineLum`. Instead, share one material per `look|mode|flat` and set `uFeScale` per
-   mesh in `onBeforeRender`, with `material.uniformsNeedUpdate = true` (three r170). Three.js caches uniforms, so only
-   that one float would be sent per draw. `outlineLum` would move to the part (`looks.syncOutlines` reads
-   `material.userData.outlineLum`). Check: `programs_ok`, `no_upload_ok`, `vertex_probe*`, `outline_hist_ok`,
-   `legend_true` diffs, `gpu3`.
-2. **Sort FE draws together.** Three sorts opaque draws by program, then material id. Check whether the FE program's
-   draws are split by the look materials' programs (`renderer.info.programs`, a gl.useProgram counter wrapped around
-   one render).
-3. **Vertex cost of the FE program.** Mode 1 only needs `feU`, `feFlag` and two varyings. Look for `#if` branches that
-   compile in unused code. The realistic look uses MeshStandard plus envmap for the FE parts, as for the look materials.
-4. If 1–3 together read ≤ 1.08 in the probe: run `test_fe_tex.py -k browser` 5 × on main (read `dmesh.sample_step_ratio`
-   from the printed `va-fe-check`), then 5 × in a scratch worktree of main + `run2/LIMB-ROOT-TWIN` with the patch
-   cherry-picked (≤ 1.10). Then run `test_perf.py` and the targeted tests.
-
-If no lever clears the noise, the honest finding is this: the FE-on extra cost (~15 %) is mostly the software
-rasteriser's work on 44 extra-shaded parts plus 3 denser display meshes. Below 1.08 then needs a view change (lite
-display mesh, or cheaper realistic shading on FE parts) or a different gate design. Both are Gabriel's or the
-coordinator's call: write a card.
+Waiting on Gabriel's card (result block). If he picks culling:
+- In `px2_twin/web/3d/fe_stress.js`, FE material creation (`side: THREE.DoubleSide`): `THREE.FrontSide` for the
+  `flat` (display-mesh) materials only, or for all FE materials (his option). On `run2/LIMB-ROOT-TWIN` the creation is
+  in `_newMat`; keep its limb overlay material (polygon offset) as measured before changing it.
+- Then 5 × `python -m pytest px2_twin/web/3d/test_fe_tex.py -k browser -s` with the venv interpreter on this branch
+  (≤ 1.08, read `dmesh.sample_step_ratio`) and 5 × in the scratch worktree `C:/PX2work/wt2/scr_perffe3_lrt`
+  (detached: `run2/LIMB-ROOT-TWIN` + main merged + the session-1 commit; re-apply the side change there; ≤ 1.10).
+  Then `test_perf.py` and `tests/test_line_endings.py`.
+- Server: `python -m uvicorn px2_twin.api.server:app --host 127.0.0.1 --port 18733` from the worktree root, started
+  with a background timeout of 1 h or more (the 10-min default killed it once and made probe pages fail). Probe:
+  `EXP=px2_twin/web/3d/checks/fe_step_probe/cull_sides.js python -u px2_twin/web/3d/checks/fe_step_probe/probe.py . http://127.0.0.1:18733 1`
+  (~3 min); `PRE=<file.js>` injects code before the gate-state probe.
+If Gabriel or the coordinator prefers a gate change instead, the numbers above are the basis.
