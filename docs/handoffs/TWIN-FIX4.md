@@ -12,7 +12,10 @@ holds; what changed is marked.
   3.30 mm shorter (the way TENS-OPT sized the cable for this knob: by the limb strain at full draw, here kept at
   today's 0.749 %). Bolt energy floor 12.03 J (was 11.72, limit 11.0), limb strain 0.749 % (limit 0.77, unchanged).
   The bow gets stiffer at the hand: full draw 366.9 N (was 317.6), hand force 85.4 N (limit 120 target / 150).
-  **Cable to make: the twin's cable 3.38 mm shorter than today's** (draw_force Ls 170.22 → 166.85 mm). Table in item 3.
+  **Cable to make: the CAD's cable as it is, no CAD change** (CableKnob centre → cam fixed point 157.58 mm, centre →
+  eye throat 165.58 mm, TENS-OPT S2'). The twin's cable (Ls 166.85 mm) is 0.71 mm shorter than TENS-OPT's twin Ls
+  167.56 for that same CAD cable, so it is the CAD cable with 0.71 mm taken up at the Tensioner (about 0.9 mm of slot).
+  Do not cut it shorter: the limb reaches 0.77 % at 1.64 mm of take-up. Table and numbers in item 3.
 - **The main string now goes round the cam to its end post (item 4, Gabriel's report).** Past the end of the cam track,
   the twin draws the rest of the string as the CAD has it (the R9.836 turn and the straight to the end post) and its eye
   round the R3.559 end post; the cable gets its eye round the H1 post. Both sides, every frame, placed by the cam's own
@@ -232,10 +235,20 @@ limit (TENS-OPT: no yield up to EA 271 kN at (b), with a cable set to 0.770 %) i
 latched sear load goes 503 → 581 N (nut/sear Hertz 1374 → 1476 MPa, limit 3000), and the trigger pull 11.2 → 12.3 N
 (limit 45).
 
-**Cable to make.** The twin's cable length (draw_force Ls, measured from the snapshot post at the CAD Load pose)
-goes from 170.224 to 166.85 mm: **3.38 mm shorter than the cable the twin had** (−3.30 mm on top of the build's length
-rule, which itself moves −0.08 mm with the post). In CAD-STR's own measure (knob centre to the cam's fixed point, Load
-157.943 mm at (b)) that is the same −3.38 mm.
+**Cable to make (absolute lengths, against the CAD).** The −3.38 mm above is a change of the *twin's* cable only
+(draw_force Ls 170.224 → 166.847 mm: −3.30 mm on top of the build's length rule, which itself moves −0.08 mm with the
+post). It catches the twin up with the cable the CAD already has; it is **not** a cut to make on the CAD cable.
+- The CAD cable at knob (b) already carries TENS-OPT's −3.29 mm: CableKnob centre → R11 fixed point 160.87 → **157.58 mm**,
+  centre → eye throat **165.58 mm** (`docs/handoffs/TENS-OPT.md` S2'; CAD-STR's poses close it at 157.573 / 157.574;
+  CAD-A3 reads 157.94 on CAD-A2's older full-draw pose). TENS-OPT's twin length for that cable is Ls 167.562 mm.
+- The twin's Ls 166.847 is 0.715 mm shorter, i.e. the same cable with 0.7 mm taken up: **156.87 mm centre → fixed point,
+  164.87 mm centre → throat** effective (the twin and the CAD differ by a constant here, since the post is now the CAD
+  knob centre). The Tensioner takes that up: 0.77 mm of cable per mm of slot (TENS-OPT), so about 0.9 mm of slot out of
+  0–2.6 mm.
+- **So: make the cable to the CAD's 157.58 / 165.58 mm, no CAD change,** and set it with the Tensioner. Strain is linear,
+  0.0226 %/mm of take-up (`simulated`): 0.733 % at the CAD length with no take-up, 0.749 % at the twin's 0.71 mm, and the
+  0.77 % hard limit at 1.64 mm of take-up (effective 155.94 / 163.94 mm). Cutting it 3.38 mm shorter than the CAD
+  would give about 0.81 % (> 0.77): never do that.
 
 **Not changed.** The right knob is mirrored from the left (the CAD's right knob is 0.100 mm further out, −38.5992):
 the sim is symmetric. `p2_pick` and `p2_pick_strbal` keep the preset's post (they are the comparison rows).
@@ -367,6 +380,12 @@ ones (unchanged). Browser run (session 2, p2_pick, every sample, both sides): `e
     full draw and 456 N at the rear stop against 600 N; strain 0.749 %; hand 85.4 N). The cam's u ≈ 1.12 at a 154 gr
     shot is the physical bow's load (the CAD's knob with the cable TENS-OPT sized), not a twin artefact. Keeping the old
     post would hide it. It is reported first in the verdict and goes to the cam owner.
+14. **Item 3: the cable to make is the CAD's cable (157.58 / 165.58 mm), not a 3.38 mm cut (audit round, 12-12).** The
+    twin's −3.38 mm only brings the twin's cable to the CAD's (TENS-OPT's −3.29 is already in the CAD). Alternatives:
+    (a) tell Gabriel a relative −3.38 mm, which on the CAD cable gives about 0.81 % strain, over the 0.77 % hard limit;
+    (b) change the CAD cable by −0.7 mm to match the twin exactly; (c) keep the CAD cable and take the 0.7 mm up at the
+    Tensioner. Chose (c): no CAD change, inside the Tensioner's 0–2.6 mm slot, and the 0.77 % limit stays 0.93 mm of
+    take-up away.
 
 ## Tests
 Session 1:
