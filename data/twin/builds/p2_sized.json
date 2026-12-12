@@ -46,6 +46,13 @@
   "source": "STR-11 latch_contact latched string x, used by STR-03 (cam_variants.LATCHED_X) and BAL-04 (X_LATCHED) for the latched force and the shot start",
   "provenance": "simulated"
  },
+ "stow": {
+  "arc_centre_x_B": {
+   "value": -15.2097,
+   "source": "TWIN-FIX4 (Gabriel 12-11 'the arm not tucking in fully and the sliders not following the grooves in back'): TWIN-COCK set this on p2_pick and p2_pick_strbal only; p2_sized (the front page since TWIN-FIX3) still had the sim's brace rule. TWIN-COCK: the front stow-curve centre as machined in the body plates (SliderBody_MidPlateV2 R14.9 / R19.166 walls, data/cad_snapshots/2026-12-01_asbuilt_2.json slots_all_plates; docs/stow/stow.md section 3). It puts the stowed carriage on the CAD's stowed pose (meshes px2_2026-12-04 and px2_2026-12-07_final: rear pin -19.1777, front pin (1.2853, -4.1127), tilt -55.109). The sim's rule (catch + dx, from this build's simulated brace -42.651) put it at -19.851, 4.641 mm behind the cut slot: the twin stowed the carriage 4.64 mm short and the lever 9.1 deg short of tucked",
+   "provenance": "from CAD"
+  }
+ },
  "hook_kink_y": {
   "value": 10.0,
   "source": "STR-03 hook-held hand force: string on the hook plates, outer face y 10.0 (cam_variants.HOOK_KINK_Y[0])",

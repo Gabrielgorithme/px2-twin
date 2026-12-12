@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -275,6 +276,7 @@ def knob_eye() -> dict:
         _KNOB_EYE = {
             "r_mm": float(arc["r"]), "throat_mm": float(d), "loop_mm": float(g["lengths"]["LoadCableP_ext"]["knob_eye_loop"]),
             "dz_mm": float(eye["z"]) - float(span["z"]),
+            "z_mm": float(eye["z"]),  # TWIN-FIX4: the eye's (and the throat's) CAD height, the knob groove mid-plane
             "wrap_deg": 360.0 - 2.0 * math.degrees(math.acos(float(arc["r"]) / d)),
             "source": "docs/cad/CAD-STR/string_geometry.json LoadCableP_ext (Path_EyeKnob, Path_SpanFree or Path_Span, lengths.knob_eye_loop)",
             "provenance": "assumed (CAD-STR cord centreline on the R7.5 x R1.5 knob groove)",
@@ -383,6 +385,14 @@ def fe_fields_scale(req: FEScaleRequest):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+    # TWIN-FIX4 item 2: compute_fe_scales took 1.8-4.7 s in-process under load. Its answer depends only on the
+    # timeline body (the build's answer for this request), the request and the FE field files, so it is kept by
+    # (request, body hash, field-file signature); the FE self-check's fallback asks again what the page asked first.
+    key = (req.model_dump_json(), hashlib.sha1(body.encode("utf-8") if isinstance(body, str) else body).hexdigest(),
+           _fe_files_signature())
+    hit = _FE_SCALE_CACHE.get(key)
+    if hit is not None:
+        return hit
     payload = json.loads(body)
     res = compute_fe_scales(
         payload, sample_index=req.sample_index, include_samples=req.include_samples,
@@ -391,8 +401,33 @@ def fe_fields_scale(req: FEScaleRequest):
     if req.compact:
         from px2_twin.twin.fe_fields import compact_scales
 
-        return compact_scales(res)
+        res = compact_scales(res)
+    while len(_FE_SCALE_CACHE) >= 16:
+        _FE_SCALE_CACHE.pop(next(iter(_FE_SCALE_CACHE)))
+    _FE_SCALE_CACHE[key] = res
     return res
+
+
+_FE_SCALE_CACHE: dict[tuple, Any] = {}
+
+
+_FE_SIG: list = [0.0, None]
+
+
+def _fe_files_signature() -> tuple:
+    """Size and mtime of every field meta file and manifest (a re-exported field changes the key). Stat-ing the 320
+    files takes 0.3-0.4 s on a loaded PC, so the signature is re-read at most every 10 s."""
+    import time
+
+    from px2_twin.twin.fe_fields import FE_FIELDS_DIR
+
+    now = time.monotonic()
+    if _FE_SIG[1] is None or now - _FE_SIG[0] > 10.0:
+        files = [*FE_FIELDS_DIR.glob("*/*.json"), *FE_FIELDS_DIR.glob("*/*.f16"), *FE_FIELDS_DIR.glob("manifest*.json"),
+                 *FE_FIELDS_DIR.glob("manifest.d/*.json")]
+        _FE_SIG[1] = tuple(sorted((f.name, f.parent.name, st.st_size, st.st_mtime_ns) for f in files for st in (f.stat(),)))
+        _FE_SIG[0] = now
+    return _FE_SIG[1]
 
 
 @app.get("/api/fe_check/{part_dir}/{name}")

@@ -572,6 +572,8 @@ export class Animator {
         offset_mm: P ? w.offset_mm : null, first: P ? P[0] : null, last: P ? P[P.length - 1] : null,
         shape_end: w.tb.points ? (w.part === "cam" ? w.tb.points[w.tb.points.length - 1] : w.tb.points[0]) : null,
         pose: P && w.pose ? { origin_B: w.pose.origin_B, angle_deg: w.pose.angle_deg } : null,
+        sim_post: w.part === "knob" ? w.tb.simPost || null : undefined,
+        throat: P && w.part === "knob" ? w.throat : undefined, knob_centre: P && w.part === "knob" ? w.knob_centre : undefined,
       };
     }
     return { idx: this.state.idx, wraps: out };
@@ -624,15 +626,11 @@ export class Animator {
   // Knob eye: throat on the line knob centre -> cam tangent point, tangent legs to the groove circle, arc round the
   // far side (the CAD-STR teardrop, rigid: its length is the CAD-STR knob_eye_loop).
   knobEye(w) {
-    const K = this.knobCentre(w.side), e = this.wrapGeo.knob;
-    if (!K || !e) return null;
     const P = w.tb.points;
-    const T = P[P.length - 1], z = P[0][2] + (e.dz_mm || 0);
-    let ux = T[0] - K[0], uy = T[1] - K[1];
-    const un = Math.hypot(ux, uy) || 1;
-    ux /= un; uy /= un;
+    const th = this.knobThroat(w.side, P[P.length - 1], w.tb.simPost || P[0]);
+    if (!th) return null;
+    const { K, F, ux, uy, z } = th, e = this.wrapGeo.knob;
     const d = e.throat_mm, r = e.r_mm, beta = Math.acos(Math.min(1, r / d));
-    const F = [K[0] + d * ux, K[1] + d * uy, z];
     const a0 = Math.atan2(uy, ux);
     const out = [F];
     const nArc = WRAP_N - 2;
@@ -644,8 +642,25 @@ export class Animator {
     w.length_mm = polyLen(out);
     w.track_len_mm = e.loop_mm;
     w.angle_deg = 360 - 2 * THREE.MathUtils.radToDeg(beta);
-    w.offset_mm = Math.hypot(K[0] - P[0][0], K[1] - P[0][1]); // mesh knob centre to the contract's cable post
+    const sp = w.tb.simPost || P[0];
+    w.offset_mm = Math.hypot(K[0] - sp[0], K[1] - sp[1]); // mesh knob centre to the contract's cable post (sim)
+    w.throat = F;
+    w.knob_centre = K;
     return out;
+  }
+
+  // TWIN-FIX4 item 0 (Gabriel 12-11): the eye's throat, where the cable's free span leaves the eye. The eye turns
+  // about the knob, so its throat lies on the line knob centre -> cam tangent point T, throat_mm out from the centre,
+  // at the eye's CAD height (CAD-STR Path_EyeKnob z, the knob groove's mid-plane). Both the eye and the drawn cable
+  // leg start there, so loop, line and knob groove are one cable. null without the knob mesh or the CAD-STR eye.
+  knobThroat(side, T, post) {
+    const K = this.knobCentre(side), e = this.wrapGeo?.knob;
+    if (!K || !e || !T) return null;
+    let ux = T[0] - K[0], uy = T[1] - K[1];
+    const un = Math.hypot(ux, uy) || 1;
+    ux /= un; uy /= un;
+    const z = typeof e.z_mm === "number" ? e.z_mm : (post ? post[2] : T[2]) + (e.dz_mm || 0);
+    return { K, ux, uy, z, F: [K[0] + e.throat_mm * ux, K[1] + e.throat_mm * uy, z] };
   }
 
   // TWIN-UI2: the strings' diameters from the string spec (stringRun); the next frame redraws the tubes with them.
@@ -763,6 +778,17 @@ export class Animator {
       tb.basis = tb.held ? "held" : got.shape.basis;
       if (tb.held) held.push(tb.sid);
       else if (!isSim(tb.basis)) notSim.push(`${tb.sid} (${tb.basis})`);
+      // TWIN-FIX4 item 0: with the knob eye drawn, the cable leg starts at the eye's throat on the CAD knob (the
+      // contract leg starts at draw_force's point post; tb.simPost keeps it for the reports).
+      tb.simPost = null;
+      if (tb.role === "cable_secondary" && this.wrapsOn !== false && pts.length >= 2 && this.wrapGeo?.knob) {
+        const side = tb.sid.endsWith("_left") ? "left" : tb.sid.endsWith("_right") ? "right" : null;
+        const th = side ? this.knobThroat(side, pts[pts.length - 1], pts[0]) : null;
+        if (th) {
+          tb.simPost = [...pts[0]];
+          pts = [th.F, ...pts.slice(1)];
+        }
+      }
       this.drawTube(tb, pts, this.payload.samples[got.from]);
     }
     this.updateWraps(i, bl);

@@ -111,6 +111,9 @@ def build_design(defn: dict[str, Any]) -> DesignSpec:
     ac = (defn.get("stow") or {}).get("arc_centre_x_B")
     if ac is not None:  # TWIN-COCK: the stow curve where the plates have it cut, not at the brace-derived rule
         d.stow.arc_centre_x_B = float(_v(defn["stow"], "arc_centre_x_B"))
+    cp = defn.get("cable_post_B")
+    if cp is not None:  # TWIN-FIX4 item 3: the cable post (CableKnob centre) read from the current CAD, not the preset's
+        d.limbs_strings.secondary_post_B = tuple(float(v) for v in _v(defn, "cable_post_B"))
     sm = string_model(defn)
     if sm is not None and "carriage" in sm["parts"]:  # STR-MODEL: the sized primary sits (1.5 - 1.336) cos 10.18 deg further forward in the notch
         d.carriage.hx = float(d.carriage.hx) + sm["carriage_hx_shift_mm"]
