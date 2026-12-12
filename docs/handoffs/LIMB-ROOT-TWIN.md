@@ -331,6 +331,8 @@ Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader
     10.5 min. PERF-FE3's own runs with this branch's patches read 0.926-0.974; these agree.
   - Non-browser: `tests/test_line_endings.py tests/test_fe_limb.py px2_twin/web/3d/test_view_mesh.py
     px2_twin/web/3d/test_limb_root_twin.py -k "not browser"` 25 passed.
+  - `tests/test_twin_ui.py px2_twin/web/3d/test_view_mesh.py` (browser included) 10 passed; `test_fe_tex.py -k "not
+    browser and not export_all"` 15 passed (`export_all` not run: 15 min, touches nothing of this task).
   - `test_limb_root_twin.py -k browser`: **passed** (11 min 30 s). At samples 0 / 206 (latched_E35 → full) and 216
     (shot_peak_154gr_E35 → shot), the four limbs draw root 0.675110 / −0.700137 % (s 23.50 / 23.40) and tip
     0.125255 / −0.176728 % at full, 0.159249 / −0.210198 and 0.027759 / −0.040331 % at shot: equal to the tables above.
