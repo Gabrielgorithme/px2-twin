@@ -213,8 +213,8 @@
    "load_case": "L2_latched_600N_mu030_O1_D2",
    "case_group": "latched",
    "load": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
-   "allowable_MPa": 1000.0,
-   "allowable_name": "O1/D2 hardened steel Sy 1000 MPa (DESIGN_LOCK)",
+   "allowable_MPa": 503.0,
+   "allowable_name": "7075-T6 Sy 503 MPa (assumed, handbook ASM / MatWeb typical; docs/fe/trig/loads.py block_static; Gabriel 12-11, TWIN-FIX4)",
    "source": "FE-TRIG 3D trigger service sub-model, local balls h 0.14 mm at the block hole and K-fillet, curvature sizing off (docs/fe/trig/post_trigger_block.py, trig_600_service_b14_block); peak_in = block zone >= 0.6 mm (Chebyshev, x-z) from the bonded seat and roller patches; two-density 170.0 -> 164.6 MPa (-3.28 %) against h 0.28 (f3e1b3901319f7bb)",
    "scaling": {
     "mode": "linear",

@@ -60,7 +60,7 @@ def window_peaks(r, sel) -> dict:
     nb[f["tets"].ravel()] = np.repeat(f["body"], 10)
     m = node_mask(X, sel)
     out = {}
-    for b, a in ((0, 503.0), (1, 503.0), (2, 1000.0)):
+    for b, a in ((0, 503.0), (1, 503.0), (2, 503.0)):  # block 7075-T6 (TWIN-FIX4)
         mm = m & (nb == b)
         i = int(np.argmax(np.where(mm, vm, -1.0)))
         out[str(b)] = {"vm_MPa": round(float(vm[i]), 1), "u": round(float(vm[i]) / a, 3), "at_B": [round(float(v), 3) for v in X[i]]}

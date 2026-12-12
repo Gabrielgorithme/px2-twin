@@ -18,7 +18,7 @@ EXPECTED_TRIG_PARTS = (
     ("Sear#1", "L2_latched_600N_mu030_4140", 655.0, True, "linear"),
     ("TriggerLeft#1", "L2_latched_600N_mu030_7075", 503.0, True, "linear"),
     ("TriggerRight#1", "L2_latched_600N_mu030_7075", 503.0, True, "linear"),
-    ("TriggerReleaseBlock#1", "L2_latched_600N_mu030_O1_D2", 1000.0, True, "linear"),
+    ("TriggerReleaseBlock#1", "L2_latched_600N_mu030_O1_D2", 503.0, True, "linear"),  # 7075-T6 (Gabriel 12-11, TWIN-FIX4)
 )
 
 
@@ -147,7 +147,7 @@ def test_trigger_results_service_and_dowel_bound():
         assert c["mem_GB"] <= 3.0
         assert abs(c["fix1_Rx_N"]) < 1.0  # rear-spine hold carries ~0 N (FE-TRIG D5)
         assert c["spots"]["neck_bend_7075"]["vm_MPa"] < 503.0
-        assert c["spots"]["release_block_vm"]["vm_MPa"] < 1000.0
+        assert c["spots"]["release_block_vm"]["vm_MPa"] < 503.0  # 7075-T6 (Gabriel 12-11, TWIN-FIX4)
     fine = d["service_600_mu030"]
     assert fine["equilibrium"]["rel_error_pct"] < 0.05
     # governing neck peak: h_pocket halves 0.56 -> 0.28 mm and the peak moves less than 5 %
