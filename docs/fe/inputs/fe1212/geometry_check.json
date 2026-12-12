@@ -1,0 +1,141 @@
+{
+ "source": "C:\\Users\\gabri\\OneDrive\\PX2\\STEP\\PX2_2026-12-12_b.STEP",
+ "mesh_set": "px2_2026-12-12",
+ "parts": {
+  "TopCylLimbRetainer#1": {
+   "file": "docs/fe/inputs/fe1212/TopCylLimbRetainer_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 4259.77,
+   "volume_twin_mm3": 4267.49,
+   "volume_diff_pct": -0.181,
+   "box_err_mm": 0.0127,
+   "twin_closed": true,
+   "sha256": "23e379a4eb102afe22a1a7bb4749411e55cffff26e0572b4d4abc644ccbbd5ce"
+  },
+  "BottomCylLimbRetainer#1": {
+   "file": "docs/fe/inputs/fe1212/BottomCylLimbRetainer_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 4697.58,
+   "volume_twin_mm3": 4702.69,
+   "volume_diff_pct": -0.109,
+   "box_err_mm": 0.0151,
+   "twin_closed": true,
+   "sha256": "483cbbed15da2ae70dee3ba666fd85d6c24572e842de0acd65448060b6cf94c1"
+  },
+  "TopCylLimbRetainer#2": {
+   "file": "docs/fe/inputs/fe1212/TopCylLimbRetainer_2.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 4259.77,
+   "volume_twin_mm3": 4267.49,
+   "volume_diff_pct": -0.181,
+   "box_err_mm": 0.0151,
+   "twin_closed": true,
+   "sha256": "dcf9c1dfe33e0782f618627fa429f1802f84158911511c30cfd8009091e11eb7"
+  },
+  "TopCylLimbRetainer#3": {
+   "file": "docs/fe/inputs/fe1212/TopCylLimbRetainer_3.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 4259.77,
+   "volume_twin_mm3": 4267.49,
+   "volume_diff_pct": -0.181,
+   "box_err_mm": 0.0151,
+   "twin_closed": true,
+   "sha256": "5ebcdf02059c1d4778e060072b0daa59bb278da4ab7c0b40f2c91a79431290a9"
+  },
+  "BottomCylLimbRetainer#2": {
+   "file": "docs/fe/inputs/fe1212/BottomCylLimbRetainer_2.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 4697.58,
+   "volume_twin_mm3": 4702.69,
+   "volume_diff_pct": -0.109,
+   "box_err_mm": 0.0127,
+   "twin_closed": true,
+   "sha256": "8b326f335d44d5de8204e23c2e7b848024b120c5dc47af2eb062077aba551978"
+  },
+  "PlateMidarmV2#1": {
+   "file": "docs/fe/inputs/fe1212/PlateMidarmV2_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 7775.22,
+   "volume_twin_mm3": 7762.89,
+   "volume_diff_pct": 0.159,
+   "box_err_mm": 0.0157,
+   "twin_closed": false,
+   "sha256": "a4659db375aa224f1832ccb77ef2ab0a64fcbe6f94a05b3221eb73067d70ecfa"
+  },
+  "PlateMidarmV2_M#1": {
+   "file": "docs/fe/inputs/fe1212/PlateMidarmV2_M_1.step",
+   "n_volumes": 1,
+   "volume_step_mm3": 7576.34,
+   "volume_twin_mm3": 7566.44,
+   "volume_diff_pct": 0.131,
+   "box_err_mm": 0.0157,
+   "twin_closed": false,
+   "sha256": "ff635b11633072a75ee3f9e43d4a7df4c6f969000d0505b5baffa45ee6b28857"
+  }
+ },
+ "extract": {
+  "TopCylLimbRetainer#1": {
+   "step_volume_tag": 124,
+   "box_err_mm": 0.7045,
+   "volume_step_mm3": 4259.77,
+   "volume_twin_mm3": 4267.49,
+   "volume_diff_pct": -0.181,
+   "twin_closed": true,
+   "match": true
+  },
+  "BottomCylLimbRetainer#1": {
+   "step_volume_tag": 125,
+   "box_err_mm": 0.7046,
+   "volume_step_mm3": 4697.58,
+   "volume_twin_mm3": 4702.69,
+   "volume_diff_pct": -0.109,
+   "twin_closed": true,
+   "match": true
+  },
+  "TopCylLimbRetainer#2": {
+   "step_volume_tag": 155,
+   "box_err_mm": 0.7046,
+   "volume_step_mm3": 4259.77,
+   "volume_twin_mm3": 4267.49,
+   "volume_diff_pct": -0.181,
+   "twin_closed": true,
+   "match": true
+  },
+  "TopCylLimbRetainer#3": {
+   "step_volume_tag": 161,
+   "box_err_mm": 0.7045,
+   "volume_step_mm3": 4259.77,
+   "volume_twin_mm3": 4267.49,
+   "volume_diff_pct": -0.181,
+   "twin_closed": true,
+   "match": true
+  },
+  "BottomCylLimbRetainer#2": {
+   "step_volume_tag": 179,
+   "box_err_mm": 0.7046,
+   "volume_step_mm3": 4697.58,
+   "volume_twin_mm3": 4702.69,
+   "volume_diff_pct": -0.109,
+   "twin_closed": true,
+   "match": true
+  },
+  "PlateMidarmV2#1": {
+   "step_volume_tag": 4,
+   "box_err_mm": 0.9467,
+   "volume_step_mm3": 7775.22,
+   "volume_twin_mm3": 7762.89,
+   "volume_diff_pct": 0.159,
+   "twin_closed": false,
+   "match": true
+  },
+  "PlateMidarmV2_M#1": {
+   "step_volume_tag": 5,
+   "box_err_mm": 0.9464,
+   "volume_step_mm3": 7576.34,
+   "volume_twin_mm3": 7566.44,
+   "volume_diff_pct": 0.131,
+   "twin_closed": false,
+   "match": true
+  }
+ }
+}
