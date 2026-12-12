@@ -4,34 +4,28 @@ Branch `run2/TWIN-FIX4`. Spec `run2/specs/TWIN-FIX4.md`. Frame B, mm, N, J, deg.
 EA 222.5 kN, the smooth timeline the viewer plays (n 241 + ring-down, 326 samples).
 
 ## Plain verdict
-- **The cable at the knob (Gabriel 12-11 21:10): fixed in the display.** The cable now leaves the knob from the
-  point where its eye closes (the throat, 14.0 mm from the knob centre, on the line to the cam), at the eye's CAD
-  height (z 20.0, the middle of the knob groove). The eye loop and the straight cable are one cable on the knob
-  groove, both sides, every frame. The knob in the twin's mesh sits where the CAD has it (0.0003 mm).
-- **The cable post in the simulation is a decision for Gabriel (needs_human).** The simulation still pulls the cable
-  from the old knob place (11.1 mm away, from before CAD-A3 moved the knobs). Moving it to the CAD knob with the same
-  cable makes the bow 16 % weaker (stored energy 14.55 → 12.22 J, 250 gr bolt 39.9 → 36.7 m/s). One check,
-  `bolt_energy_floor_target`, then drops under its limit (11.72 → 9.94 J, limit 11.0). The spec says to stop there,
-  so the twin's numbers are unchanged. See the card in the result block and item 3 below.
-- **Lever not tucking, sliders off the rear grooves (Gabriel 12-11 21:15): one cause, fixed in the simulation.**
-  TWIN-COCK gave the stow simulation the curve as machined on `p2_pick` and `p2_pick_strbal` only. `p2_sized`, the
-  front page since TWIN-FIX3, still placed the curve from its brace, about 5 mm short. Before the fix, the lever
-  stowed at −16.60° against the CAD's −7.01°, with the pins and cushions up to 4.97 mm off their slots. `p2_sized`
-  now has the same machined curve. Its stow crank margin goes from 6.05 to 1.09 mm (limit 1.0): this is the CAD
-  geometry's own value, the same one TWIN-COCK found on p2_pick. After the fix the lever tucks to −7.003° (CAD
-  −7.013°), and every pin and cushion stays within 0.018 mm of its slot centreline (tuck PASS, paths PASS). One
-  check still fails by a hair: at a single in-between frame where the carriage starts to tilt, the front cushion is
-  turned 1.18° from the slot (limit 1.0°). That is how the frames fall at the start of the curve, not a wrong
-  position (see item 0b).
-- **Release block allowable 1000 → 503 MPa (7075-T6), done.** The twin's field now colours the block on 503 MPa. The
-  peak goes from u 0.161 to 0.320, i.e. 160.8 MPa against 503. The two authorised lines of `tests/test_fe_trig.py`
-  were changed and pass.
-- **`/api/fe_fields/scale` is cached (item 2).** A repeated request no longer recomputes.
-- **Not done in this session: item 1 (sear load at samples 127–130) and item 4 (main string to its post, end eyes).**
-  Findings and next steps are below.
+Session 2 (12-12, after the coordinator's 07:20 decision, option (c)). Session 1's verdict is kept below where it still
+holds; what changed is marked.
 
-Options added: none. The default view is unchanged except the corrected cable leg at the knob. That correction is
-allowed by DESIGN_LOCK 1 ("corrections where the twin shows something wrong") and Gabriel named it.
+- **The cable post now matches the CAD, with the cable re-sized (item 3, option (c)): done, no limit crossed.** The
+  simulation pulls the cable from the CableKnob centre where the CAD has it (−190.4962, 38.4992), and the cable is
+  3.30 mm shorter (the way TENS-OPT sized the cable for this knob: by the limb strain at full draw, here kept at
+  today's 0.749 %). Bolt energy floor 12.03 J (was 11.72, limit 11.0), limb strain 0.749 % (limit 0.77, unchanged).
+  The bow gets stiffer at the hand: full draw 366.9 N (was 317.6), hand force 85.4 N (limit 120 target / 150).
+  **Cable to make: the twin's cable 3.38 mm shorter than today's** (draw_force Ls 170.22 → 166.85 mm). Table in item 3.
+- **The main string now goes round the cam to its end post (item 4, Gabriel's report).** Past the end of the cam track,
+  the twin draws the rest of the string as the CAD has it (the R9.836 turn and the straight to the end post) and its eye
+  round the R3.559 end post; the cable gets its eye round the H1 post. Both sides, every frame, placed by the cam's own
+  pose. The wrap tubes and their checks against the string model are unchanged.
+- **Sear, trigger and release block at latch samples 127–130 (item 1): the 0 N there is the physical state; the text
+  was wrong and is fixed.** In those frames the string touches the nut, but the nut is still being turned shut (−4.2° →
+  0°) and the sear still rides it (2.0° → 0.04°): the sear engages at latch t 2.60. The hand-over model has the carriage
+  teeth carrying the whole string there (≈ 330 N on the teeth, 0 N on the nut). So there is no sear load to evaluate.
+  The reason text that said "the reaction at the sear exists physically" now says this. Cycle peak 0.352 unchanged (no
+  force changed).
+- **Front cushion at the stow curve entry (item 0b): fixed in the sample path, limit 1.0° unchanged.** The stow
+  timeline now takes the sample nearest the curve entry exactly at the entry (same count of samples). {AXIS}
+- Items 0 (knob cable drawing), 2 (scale cache) and 5 (release block 503 MPa) are as session 1 left them.
 
 ## Item 0: the cable at the knob
 **What was wrong** (numbers, `scratch/fix4/knob_check.py` on the p2_sized timeline, 326 samples × 2 sides):
@@ -65,8 +59,11 @@ The browser test `test_string_wrap.py` gets one check for this item (`worst["kno
 start against the throat, knob centre against CAD-STR, eye z against the knob's z centre, ≤ 0.5 mm). It has not
 been run in this session (see Tests).
 
-**Honest label.** Until item 3 is decided, the drawn leg (throat → cam) and the sim's leg (post → cam) differ in
-direction by up to 4.59° (brace 3.7°, latched / launch 4.5–4.6°). The cable force arrows still follow the sim's leg.
+**Honest label.** Session 1: until item 3 was decided, the drawn leg (throat → cam) and the sim's leg (post → cam)
+differed in direction by up to 4.59°. Session 2: on p2_sized the sim's post is now the knob centre (item 3), so the
+sim's leg passes through the throat and the two coincide (the throat lies on the line knob centre → cam tangent point
+by construction; left side exact, right side within the CAD's 0.100 mm knob asymmetry). On p2_pick and p2_pick_strbal
+(the comparison rows) the old post and the 4.6° stay.
 
 ## Item 0b: lever tuck and slot paths on p2_sized
 `python -m tools.twin_motion_check --build p2_sized --ea-kN 222.5` (mesh `px2_2026-12-07_final`, the one
@@ -116,36 +113,110 @@ p2_pick and p2_pick_strbal already carry the machined curve (TWIN-COCK passed on
 recorded below. One motion check takes 28.5 min on this PC under the merge load, so the p2_pick and p2_pick_strbal
 re-runs are in Next steps.
 
-## Item 3: the cable post from the CAD (stopped: one check crosses its limit)
-The build definition can now carry `cable_post_B` (`build.py build_design`). No selectable build sets it. The trial
-is p2_sized with `cable_post_B` = (−190.4962, ±38.4992), the CableKnob-1 centre (cad_read, CAD-A3), the post at the
-knob centre (the eye pivots there, see item 0), and the same cable (`delta_Ls` from the build's own rule).
-`scratch/fix4/post_trial.py`, table `scratch/fix4/post_table.py` → `audit_out/post_table.md`. All values `simulated`.
+## Item 3: the cable post from the CAD, cable re-sized (option (c), done)
+**Session 1** (kept): the post at the CAD knob with the same cable makes the bow 16 % weaker (stored 14.55 → 12.22 J)
+and `bolt_energy_floor_target` drops to 9.94 J (< 11.0), because TENS-OPT chose knob (b) together with a shorter cable
+and the twin's cable was never changed with it. Stopped with needs_human.
 
-| Quantity / check | Before (post (−188.187, 27.677)) | After (CAD knob) | Limit | Status |
+**Coordinator 12-12 07:20, option (c):** move the post to the CAD knob eye, size the cable the way TENS-OPT did, solve,
+report; stop if a hard check fails or the floor drops below 11.62 J.
+
+**How the cable is sized.** TENS-OPT (`docs/tens_opt/slot_dial.json`, "cable re-set to 0.770 % at full draw at each
+knob position") set the cable by the limb strain at full draw. Its row at (−190.5, 38.5) needed dLs −3.29 mm. The
+twin's limb runs at 0.749 % today, so the cable is set to give 0.749 % again: the same limb load at full draw, the
+same margin to 0.77. Trial solves (`scratch/fix4/post_trial.py`, p2_sized with the post at the knob, cable change on
+top of the build's own length rule; all `simulated`):
+
+| Cable change | 0 (session 1) | −3.0 mm | −3.7 mm |
+|---|---|---|---|
+| draw_force Ls (mm) | 170.147 | 167.147 | 166.447 |
+| Stored energy, nut seat (J) | 12.219 | 15.042 | 15.741 |
+| Full draw / latched (N) | 315.0 / 311.7 | 361.9 / 358.4 | 373.6 / 370.1 |
+| `draw_strain` (%) | 0.674 | 0.742 | 0.758 |
+| `draw_strain_rear_stop` (%) | 0.702 | 0.770 | 0.786 (WARN) |
+| `bolt_energy_floor_target` (J) | 9.94 (WARN) | 11.84 | 12.29 |
+| Hand force (N) | 69.8 | 83.9 | 87.5 |
+
+Strain is linear in the cable change (0.0226 %/mm): 0.749 % at −3.30 mm. The build carries it as
+`cable_post_B.cable_length_change_mm` −3.30 (`data/twin/builds/p2_sized.json`, applied in `build.py build_design`
+after the STR-MODEL length correction). The final solve with it is the "after" column below.
+
+**Before / after** (before: main's p2_sized, post (−188.187, 27.677), today's cable; after: post at the CAD knob, cable
+−3.30 mm; `scratch/fix4/final_table.py` on the two cached results; all `simulated`, limb E assumed):
+
+| Quantity | Before | After |
+|---|---|---|
+| post | [-188.187, 27.677] | [-190.4962, 38.4992] |
+| delta_Ls_mm | 1.122 | -2.256 |
+| Ls_mm (draw_force) | 170.224 | 166.847 |
+| stored energy, nut seat (J) | 14.554 | 15.340 |
+| full draw / latched force (N) | 317.6 / 314.9 | 366.9 / 363.4 |
+| E_shot (J) | 14.394 | 15.154 |
+| bolt 154 gr (m/s) | 48.470 | 49.102 |
+| bolt 154 gr KE (J) | 11.722 | 12.030 |
+| Ts peak 154 gr (N) | 1245.426 | 1403.998 |
+| axle peak 154 gr (N) | 1633.211 | 1798.476 |
+| bolt 250 gr (m/s) | 39.939 | 40.661 |
+| bolt 250 gr KE (J) | 12.921 | 13.392 |
+| Ts peak 250 gr (N) | 859.252 | 983.398 |
+| axle peak 250 gr (N) | 1126.119 | 1259.294 |
+| bolt 400 gr (m/s) | 32.364 | 33.092 |
+| bolt 400 gr KE (J) | 13.575 | 14.192 |
+| Ts peak 400 gr (N) | 563.096 | 630.130 |
+| axle peak 400 gr (N) | 732.421 | 806.545 |
+| dry fire nock (m/s) | 119.085 | 118.679 |
+| latched N_ns / N_st (N) | 503.4 / 182.3 | 580.8 / 210.6 |
+
+| Check | Before | After | Limit | Status |
 |---|---|---|---|---|
-| Stored energy (nut seat) | 14.55 J | 12.22 J (−16.0 %) | — | |
-| Full draw / latched force | 317.6 / 314.9 N | 315.0 / 311.7 N | — | |
-| Bolt speed 154 / 250 / 400 gr | 48.47 / 39.94 / 32.36 m/s | 44.63 / 36.67 / 29.64 m/s | — | |
-| Dry fire nock | 119.09 m/s | 110.45 m/s | — | |
-| Brace cam angle (reference brace) | 278.7° | 265.7° | — | |
-| `draw_brace_tension` / `draw_brace_cable_tension` | 31.6 / 82.3 N | 15.1 / 42.2 N | > 0 | PASS → PASS |
-| `draw_strain` / `limb_strain_target` | 0.749 % | 0.674 % | 0.77 | PASS → PASS |
-| `draw_strain_rear_stop` | 0.775 % | 0.702 % | 1.5 (WARN above 0.77) | WARN → PASS |
-| `carriage_hand_force` (hooks) | 79.1 (81.6) N | 69.8 (72.2) N | 150 | PASS |
-| `stow_crank_margin` (old stow rule) | 6.05 mm | 5.79 mm | 1.0 | PASS |
-| `latch_nut_sear_stress` | 1374 MPa | 1367 MPa | 3000 | PASS |
-| `latch_trigger_pull` | 11.2 N | 11.1 N | 45 | PASS |
-| `shot_energy_bolt_floor` | 9.3 J | 7.78 J | 11.0 | WARN → WARN |
-| **`bolt_energy_floor_target`** | **11.72 J** | **9.94 J** | **11.0** | **PASS → WARN** |
-| Latch N_ns / N_st | 503.4 / 182.3 N | 498.2 / 180.4 N | — | |
+| Brace primary tension (no slack) (`draw_brace_tension`) | 31.6 | 26.2 | 0.0 N | PASS -> PASS |
+| Brace secondary (cable) tension (no slack) (`draw_brace_cable_tension`) | 82.3 | 70.7 | 0.0 N | PASS -> PASS |
+| Max iglidur flank pressure (concept) (`carriage_flank_pressure`) | 10.46 | 12.09 | 60.0 MPa | PASS -> PASS |
+| Max dowel bending stress (concept) (`carriage_pin_bending`) | 58.1 | 67.1 | 500.0 MPa | PASS -> PASS |
+| Max lever hand force (`carriage_hand_force`) | 79.1 | 85.4 | 150.0 N | PASS -> PASS |
+| Max iglidur flank pressure, full draw to rear stop (concept) (`carriage_flank_pressure_rear_stop`) | 11.3 | 13.18 | 60.0 MPa | PASS -> PASS |
+| Max dowel bending stress, full draw to rear stop (concept) (`carriage_pin_bending_rear_stop`) | 62.8 | 73.2 | 500.0 MPa | PASS -> PASS |
+| Max lever hand force, full draw to rear stop (`carriage_hand_force_rear_stop`) | 54.2 | 62.9 | 150.0 N | PASS -> PASS |
+| Peak limb surface strain, full draw to rear stop (`draw_strain_rear_stop`) | 0.775 | 0.777 | 1.5 % | WARN -> WARN |
+| Max lever hand force, brace to rear stop, string on the hooks (`carriage_hand_force_hooks`) | 81.6 | 88.4 | 150.0 N | PASS -> PASS |
+| Min plate-to-string clearance on return (`stow_return_clearance`) | 7.86 | 7.61 | 0.0 mm | PASS -> PASS |
+| Peak Winkler flank pressure (D1/D2) (`beam_flank_peak`) | 17.73 | 20.48 | 60.0 MPa | PASS -> PASS |
+| Peak dowel bending stress (Winkler) (`beam_dowel_bending`) | 114.6 | 132.3 | 500.0 MPa | PASS -> PASS |
+| Peak Winkler flank pressure (D1/D2), max over points (`beam_flank_peak_path`) | 19.96 | 22.52 | 60.0 MPa | PASS -> PASS |
+| Peak dowel bending stress (Winkler), max over points (`beam_dowel_bending_path`) | 120.3 | 136.9 | 500.0 MPa | PASS -> PASS |
+| Peak Winkler flank pressure (D1/D2), max over hooks_to_rear_stop (`beam_flank_peak_hooks`) | 20.6 | 23.34 | 60.0 MPa | PASS -> PASS |
+| Peak dowel bending stress (Winkler), max over hooks_to_rear_stop (`beam_dowel_bending_hooks`) | 124.2 | 142.0 | 500.0 MPa | PASS -> PASS |
+| Rear pin bending, x and z planes, stiff plate support, brace to rear stop (`rear_pin_bending_stiff`) | 75.1 | 87.6 | 500.0 MPa | PASS -> PASS |
+| Rear pin bending, x and z planes, loose plate support, brace to rear stop (`rear_pin_bending_loose`) | 167.4 | 195.1 | 500.0 MPa | PASS -> PASS |
+| Nut/sear Hertzian contact stress (`latch_nut_sear_stress`) | 1373.7 | 1475.6 | 3000.0 MPa | PASS -> PASS |
+| Peak trigger pull force (`latch_trigger_pull`) | 11.2 | 12.3 | 45.0 N | PASS -> PASS |
+| Contact distance to nearest convex corner (nominal) (`latch_corner_contact`) | 0.545 | 0.565 | 0.3 mm | PASS -> PASS |
+| Bolt energy at the North Star's assumed 65 % efficiency against the 11 J floor (`shot_energy_bolt_floor`) | 9.3 | 9.79 | 11.0 J | WARN -> WARN |
+| String clears the shaft's rear end, latch to brace (`bolt_string_clears_shaft`) | 5.669 | 5.591 | 0.0 mm | PASS -> PASS |
+| Bolt speed against BAL-02 (shot_energy) at the same bolt (`shot_dynamics_vs_energy_balance`) | -0.83 | -2.3 | 5.0 % | PASS -> PASS |
+| Max lever hand force vs design target (`hand_force_target`) | 79.123 | 85.417 | 120.0 N | PASS -> PASS |
+| Bolt energy (shot_dynamics, least of the 154 / 250 / 400 gr shots) vs the 11 J floor (`bolt_energy_floor_target`) | 11.7223 | 12.0299 | 11.0 J | PASS -> PASS |
 
-Twelve more carriage, beam and pin checks move by under 4 % and stay far from their limits (`audit_out/post_table.md`).
+Also (same two results): `draw_strain` / `limb_strain_target` 0.7492 → 0.7492 % (limit 0.77, matched by design);
+dry fire nock 119.09 → 118.68 m/s, dry-fire cable peak Ts 1381.6 → 1457.1 N, axle 1796 → 1852 N; checks that do not
+move (`stow_crank_margin` 1.09 mm, `lever_full_draw_angle` 134° WARN, the bolt-guide WARNs) are as before.
+`latch_convergence` FAILs on both (the R14 half-step sear-break bracket, 3.780 → 3.551° here): it is on main and not
+caused by this change.
 
-**Why it weakens.** The knob at (b) is 2.9 mm closer to the cam along the cable. With the same cable, the brace is
-slacker (brace cable tension halves), so the limbs start the draw with less preload. TENS-OPT chose (b) **together
-with** a cable 3.70 mm shorter (`docs/tens_opt/slot_dial.json` row (b), `dLs` −3.698). The twin's cable was never
-changed with it.
+**Cam and knob loads.** The cable (knob) load at the shot peak rises 13 % (154 gr: 1245 → 1404 N) and in a dry fire 5 %
+(1382 → 1457 N). The cam axle load rises 10 % / 3 %. The tensioner was checked at knob (b) with TENS-OPT's own cable
+(TENS-ROOT2, E40): shot 1708 N, margin 1.56; dry fire 1701 N. Both new peaks are below those loads. The cams' dry-fire
+limit (TENS-OPT: no yield up to EA 271 kN at (b), with a cable set to 0.770 %) is above the twin's 222.5 kN. The
+latched sear load goes 503 → 581 N (nut/sear Hertz 1374 → 1476 MPa, limit 3000), and the trigger pull 11.2 → 12.3 N
+(limit 45).
+
+**Cable to make.** The twin's cable length (draw_force Ls, measured from the snapshot post at the CAD Load pose)
+goes from 170.224 to 166.85 mm: **3.38 mm shorter than the cable the twin had** (−3.30 mm on top of the build's length
+rule, which itself moves −0.08 mm with the post). In CAD-STR's own measure (knob centre to the cam's fixed point, Load
+157.943 mm at (b)) that is the same −3.38 mm.
+
+**Not changed.** The right knob is mirrored from the left (the CAD's right knob is 0.100 mm further out, −38.5992):
+the sim is symmetric. `p2_pick` and `p2_pick_strbal` keep the preset's post (they are the comparison rows).
 
 ## Item 5: release block 7075-T6
 - `data/fe_fields/TriggerReleaseBlock/L2_latched_600N_mu030_O1_D2.json`: `allowable_MPa` 1000 → 503, with its
@@ -163,26 +234,60 @@ signature (name, size, mtime) of every field meta, f16 and manifest file. Stat-i
 on this PC, so the signature is re-read at most every 10 s. A repeated request (the FE self-check's fallback asks
 what the page asked) skips `compute_fe_scales` (1.8–4.7 s) and the JSON parse. Gates are unchanged.
 
-## Item 1: sear, trigger and release block at latch samples 127–130 (not done; findings)
-p2_sized timeline (`scratch/fix4/probe_latch.py`):
+## Item 1: sear, trigger and release block at latch samples 127–130 (done: text corrected, no force changed)
+latch_contact frames of the p2_sized build (pull_away, `scratch/fix4/probe_lc.py`):
 
-| Sample | latch t (mm) | Holder (contract) | Seat channel | string_on_nut | nut_string_torque | nut_sear / sear_trigger contact |
-|---|---|---|---|---|---|---|
-| 126 | 1.59 | carriage | teeth | — | 0 | not evaluated |
-| 127–130 | 1.85–2.65 | nut | teeth | 317.3 → 314 N | **0.0 N·mm** | **not evaluated (0 N)** |
-| 131 | 2.91 | nut | teeth | 313.5 N | 0.0 N·mm | evaluated: 492.0 / 140.1 N |
-| 132 | 3.53 | nut | nut | 313.5 N | 619 N·mm | 492.0 / 140.1 N |
+| latch t (mm) | holder (latch_contact) | nut (deg) | sear (deg) | N_ns / N_st (N) | hand-over: teeth / nut (N) |
+|---|---|---|---|---|---|
+| 1.70 | slider | −4.581 | 2.000 | 0 / 0 | 333.2 / 0 |
+| 1.75–2.35 | nut | −4.58 → −1.21 | 2.000 | 0 / 0 | 332.9 → 329.6 / 0 |
+| 2.40–2.55 | nut | −0.91 → −0.005 | 1.55 → 0.04 | 0 / 0 | 329.3 → 328.5 / 0 |
+| 2.60 | nut | +0.050 (shut) | −0.018 (engaged) | 516.9 / 147.3 | 328.2 / 0 |
+| 2.70 on | nut | +0.050 | −0.018 | 492.0 / 140.1 | 327.7 / 0 |
 
-The contract puts the string on the nut from 127. But latch_contact sets `latched` (and evaluates the equilibrium in
-`move_to`) only from 131, and the seat channel and the hand-over check (theory and drawn) put the hand-over at 132.
-So the samples are inconsistent with one another. Either the nut is loaded at 127–130 (and the sear carries about
-490 N) or the teeth still hold the string there (and string_on_nut should be 0). Deciding which one needs latch_contact's contact
-state at those frames. The fix has to keep the cycle peak 0.352. Next steps below.
+latch_contact calls the nut the holder as soon as the string is within 0.06 mm of it. At that point the carriage
+bushing is still turning the nut shut and the sear has not dropped behind it. A nut that is not shut cannot push on the
+sear, and the hand-over model (STR-HAND, the newer contact model on the CAR-W teeth) puts the whole string on the
+teeth. The sear, trigger and release block carry no load at samples 127–130: the fields' 0 is right. The spec's premise
+("the nut holds the string there") does not hold, so nothing is evaluated there (Decision 8).
 
-## Item 4: main string to its attach point, end eyes (not done)
-The CAD-STR paths are read (`LoadPrimaryString_ext` Path_EndPlus/Minus: line, R9.836, R32.836 (the track), R5.836,
-R7.836 arcs, then Path_EyePlus round the R3.559 post; `LoadCableP_ext` Path_EyeH1 round H1 R7.682). They are in the
-CAD's Load pose and still have to be brought into the cam frame. Next steps below.
+Fixed: the reason text in `px2_twin/core/cycle_adapters.py` (the frames where latch_contact does not evaluate the
+trigger group and names the nut) now says the string touches the nut, the nut is not latched yet, the teeth carry the
+string, with the hand-over's force on the nut. TWIN-GAB4's handoff line 118 ("before the latch closes the channel
+is absent") is right as written and is unchanged. Cycle peak 0.352: no force or field changed, so it cannot move.
+
+## Item 4: the strings round the cams to their attach points, end eyes (done)
+`px2_twin/api/server.py cam_ends()` serves CAD-STR's string ends in the cam frame. They are read from
+`docs/cad/CAD-STR/string_geometry.json`, Load configuration, and brought into the cam frame through CAD-STR's Load pose
+(axle (−65.0747, 84.2725), φ 175.0747°, `docs/established/CAD-STR.md`):
+- **primary**: Path_EndPlus after the R32.836 track arc (the R9.836 turn, then the straight to the eye's throat), and
+  Path_EyePlus round the R3.559 end post (centre (12.721, 7.770) in the cam frame);
+- **cable**: Path_EyeH1 round the R7.682 H1 post (centre (−7.870, 20.710)).
+
+`animate.js camEnd()` draws each one as its own tube (`tube:end:<string>`), from the served track's anchor end (index 0,
+where the cam wrap and the string model's wrap end) to the throat, then the teardrop round the post (tangent legs, arc
+round the far side). It is placed by the same cam pose, side mirror and string plane as the wrap. The wrap tubes are
+not touched, so their length check against the string model (`test_string_wrap.py`, 0.5 mm) still applies to them.
+`V.ends()` reports the numbers.
+
+How the CAD path fits the twin's tracks (`scratch/fix4/ends_check.py`, cam frame):
+
+| | track anchor end | CAD path there | handled as |
+|---|---|---|---|
+| CAD R32.836 arc vs served primary track | | 0.07–0.69 mm off along the arc | (the twin's track is the served cord, 0.164 deeper, on cam D) |
+| primary end, p2_sized | (0.439, −32.343) | CAD arc end 0.716 mm away | CAD tail shifted onto the track end, the shift faded to 0 at the throat (34.60 mm on) |
+| primary end, p2_pick / strbal | (0.439, −32.507) | 0.559 mm | same |
+| cable end, p2_sized | (−5.311, 9.198) | CAD throat 4.12 mm away (11.8 mm from the H1 post centre, CAD 12.0) | the eye starts at the track end (the model's anchor) |
+| cable end, p2_pick / strbal | (−5.500, 9.526) | 3.97 mm | same |
+
+The twin's cable track runs on round the disc about 4 mm past where the CAD cable leaves it for H1. A straight back to
+the CAD throat would fold the cable back on itself, so the H1 eye starts at the model's anchor (Decision 9). The end
+post circles clear the tracks (primary post edge 13.5–13.7 mm from its track, H1 post 3.8–4.1 mm from the disc track).
+
+Checks (stated 0.5 mm): end start = wrap end (0 by construction: both are the track's index 0 under the same pose); eye
+points on the post circle (0 by construction); one check added to `px2_twin/web/3d/test_string_wrap.py` (`end_join`,
+`eye_on_post` ≤ 0.5 mm over every sample, 4 ends seen). The wrap angle and drawn-on-track checks are the existing
+ones (unchanged). {BROWSER}
 
 ## Decisions
 1. **Item 0: correct the drawing now, keep the sim post (item 3 stopped).** Alternatives were (a) to wait for item 3
@@ -193,7 +298,7 @@ CAD's Load pose and still have to be brought into the cam frame. Next steps belo
    points at the knob centre and leaves at the throat. A point post at the centre gives exactly that line. The cable
    length counts from the knob centre, as CAD-STR and TENS-OPT do. The 14 mm to the throat is a constant inside
    the cable length.
-3. **Item 3: the trial keeps the cable length.** The spec says "re-read the post"; changing the cable length too
+3. **Item 3 (session 1, superseded by the coordinator's option (c), Decision 7): the trial keeps the cable length.** The spec says "re-read the post"; changing the cable length too
    would be a new design choice. The result crosses `bolt_energy_floor_target`, so per the spec the post is not
    switched and the choice goes to Gabriel (card).
 4. **Item 0b: copy TWIN-COCK's machined curve into p2_sized.** This is the same value and source as p2_pick. The
@@ -202,33 +307,37 @@ CAD's Load pose and still have to be brought into the cam frame. Next steps belo
    allowable exactly. A re-solve on Winder would give the same vm.
 6. **Item 2: cache rather than precompute.** The answer depends on the request and the build's answer, so a key on
    both is exact. Precomputing every build × bolt × EA would cost more than it saves.
+7. **Item 3 (session 2): the cable is sized to today's full-draw limb strain (0.749 %), −3.30 mm.** The coordinator's
+   rule was "size it the way the tensioner study did". TENS-OPT set the cable by the full-draw strain (to 0.770). The
+   alternatives were: (a) TENS-OPT's own target, 0.770 %, which puts the limb on its limit; (b) keep the latched force
+   (315 N), cable change about −0.2 mm, floor about 10 J, fails; (c) keep the brace cable tension (82 N), beyond −3.7 mm,
+   strain above 0.758 % and rising toward the limit. Matching today's strain keeps the limb's margin exactly where it
+   was, and lands within 0.01 mm of TENS-OPT's own −3.29 at this knob. The cost is a stiffer draw (full draw +15 %,
+   hand force +6 N), all under its limits.
+8. **Item 1: correct the text, evaluate nothing.** The spec assumed the nut holds the string at 127–129. The frames show
+   the nut still turning shut and the sear not engaged, and the hand-over model has the teeth carrying the string. Forcing
+   the sear equilibrium there would put a load on a part that does not carry one (DESIGN_LOCK 0: rethink a premise the
+   evidence disproves). The alternative was to make the contract's holder follow the hand-over (teeth until 2.60). That
+   changes `string_holder` and the force arrows in many samples that tests and specs index, for a label only, so it is
+   left as an idea.
+9. **Item 4: the cable's H1 eye starts at the model's track anchor, not the CAD throat.** The twin's cable track goes
+   about 4 mm further round the disc than the CAD's cable. A straight back to the CAD throat makes a hairpin. Starting
+   the eye at the anchor keeps one smooth cable on the post. The primary's CAD tail (34.6 mm) is drawn as the CAD has
+   it, shifted 0.56–0.72 mm at its start onto the twin's track end.
+10. **Item 4: the string ends are separate tubes.** Putting them into the wrap tubes would change those tubes' lengths
+    and break their check against the string model, which is a test change the spec does not allow.
+11. **Item 0b: snap one sample to the stow curve entry instead of changing the blend.** The other fix, blending the
+    cushion angle along the slot, has to be ported to both `playback.js` and the motion check. Snapping keeps the sample
+    count and indices; only that sample's u moves, by less than half a grid step, and only on the smooth timeline the
+    viewer plays.
 
 ## Tests
-- `tests/test_line_endings.py tests/test_fe_trig.py`: 11 passed (after item 5).
-- `tests/test_line_endings.py tests/test_fe_trig.py tests/test_fe_live.py`: 18 passed (15:57 under the merge load, after all changes).
-- Not run: `px2_twin/web/3d/test_string_wrap.py` (browser; carries the new item 0 check), `test_twin_api.py`, `test_twin1b.py`.
-- `tools/twin_motion_check.py --cock` on p2_sized: before / after above (`audit_out/twin_motion/p2_sized_{before,after}.json`).
+Session 1:
+- `tests/test_line_endings.py tests/test_fe_trig.py`: 11 passed (after item 5); with `tests/test_fe_live.py`: 18 passed.
+- `tools/twin_motion_check.py --cock` on p2_sized, before / after the stow curve (`audit_out/twin_motion/p2_sized_{before,after}.json`).
+
+Session 2:
+{TESTS2}
 
 ## Next steps
-1. Gabriel's answer to the item 3 card.
-   - **(a)** Nothing to do.
-   - **(b)** Set `cable_post_B` {value [−190.4962, 38.4992], provenance "from CAD"} in `data/twin/builds/p2_sized.json`
-     (the trial cache is `scratch/twin_cache/trial_sized_postb_4c629512…json`).
-   - **(c)** Size the cable shortening that restores the brace (or the energy), then set it with the post. Check
-     `limb_strain_target` (0.749 % now, limit 0.77).
-2. Item 0b, the cushion axis at the curve entry: add a stow.tilt sample at the stow_progress where the front pin
-   reaches x −15.2097 (`cycle_adapters.py` table ("stow","tilt") keys, `stow_keys`, and the timeline grid in
-   `px2_twin/core/cycle.py`), or blend the cushion angle by the slot tangent at the blended pin in `playback.js`
-   and `tools/twin_motion_check.py` alike. Then re-run `--cock` on p2_sized (about 5 min when the build is cached).
-   Also item 0b on `p2_pick` and `p2_pick_strbal`:
-   `python -m tools.twin_motion_check --build p2_pick --ea-kN 300` (and `--build p2_pick_strbal`), about 30 min each
-   under load.
-3. Item 1: in `px2_twin/sims/latch_contact/sim.py move_to`, find why `self.latched` turns on only at t 2.91 when
-   holder is "nut" from t 1.85. Check `relax`'s `held` against the nut-string contact, and whether the string torque
-   0.0 N·mm at 127–131 means the teeth hold the string. Then either evaluate `_eval_trigger_forces` there or make the
-   contract's holder follow the seat. Check that the cycle peak 0.352 is unchanged. Then fix the reason text in
-   `cycle_adapters.py` (around line 1043, "The nut already holds the string …") and TWIN-GAB4 handoff line 118.
-4. Item 4: carry the CAD-STR Path_End*/Path_Eye* (Load config) into the cam frame through the CAD-STR Load cam pose
-   (axle (−65.0747, 84.2725), φ 175.0747, `docs/established/CAD-STR.md`). Then extend `animate.js camWrap` past track
-   index 0 to the end eye, and the cable to its H1 eye. Check on the groove (≤ 0.5 mm), wrap angle, eye on post.
-5. Run `px2_twin/web/3d/test_string_wrap.py` (browser) for the item 0 check.
+{NEXT}
