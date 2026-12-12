@@ -49,6 +49,22 @@ was at risk; this session never used it.
   groove and vanes from the bolt sim and moves it; `animate.js hideCadBolt()` keeps the CAD copies hidden, so the
   twin looks as it did.
 
+### Viewer (`scratch/viewer2.py`: one app server, p2_pick warmed in 2390 s on a saturated PC)
+- Anim self-test `index.html?build=p2_pick&mesh=px2_2026-12-12&selftest=anim`: **pass true**, mesh_id
+  `px2_2026-12-12`, 232 parts loaded, 0 missing, badge "geometry: CAD of 2026-12-12 ... matches this build",
+  simulated full-draw axle vs CAD axle 0.296 mm (limit 1.0). It runs the edited `animate.js` / `looks.js`.
+- `swivel_rule_px2_2026-12-12.json` (`checks/swivel_clearance.py`): rear stop -87.0 deg against TopHandle, clash onset
+  -138.55 deg, as on 12-07_final; the 248 lever angles both tables share give the same swivel angle (0.0 deg
+  difference); 18 more rows (lever -7.5 to -16.5 deg) come from today's p2_pick timeline.
+- TWIN-FIX4 (knob cable and string ends from CAD-STR): the knobs did not move (0.0000 mm) and the CAD cable loop sits
+  on CAD-STR's groove (table above), so it holds. PERF-FE3 (back-face cull on closed FE meshes): the FE layer of
+  the default view is unchanged (default on 12-07_final); on the new set it holds only after the FE refit.
+
+Tests: `tests/test_line_endings.py tests/test_cad_sync.py tests/test_twin_partmap.py tests/test_drift.py
+tests/test_drift_classification.py` 187 passed, 0 failed; `px2_twin/web/3d/ws_v/a/test_va_look.py -k "not dark_cue"`
+3 passed (the browser test was stopped: it waits for the same 40-min warm-up). The 12-12 parts all get a realistic
+key (none magenta; block al7075, bolt ti64, fletch pla).
+
 ### FE fields on the new set (`docs/cad/CAD-SYNC2/fe_remap_probe.py`, result `fe_remap_1212.json`)
 All 67 registered studies map onto `px2_2026-12-12` from the FE cache (no solve, into `scratch/`, nothing written in
 `data/fe_fields/`). Fields that would be wrong on the new CAD (simulated on the old shape):
@@ -412,14 +428,11 @@ chamfer). Gabriel looks at the chamfer himself (coordinator 12-12 09:00); the CA
 ## Next steps (after the coordinator's answer)
 
 Done and committed: mesh set `px2_2026-12-12` (`data/meshes/`, `px2_twin/web/3d/meshes/`), `partmap_`,
-`cam_outline_`, `slider_outlines_px2_2026-12-12.json`, `index.json` ids, looks, sync2 record (committed by the
+`cam_outline_`, `slider_outlines_`, `swivel_rule_px2_2026-12-12.json`, `index.json` ids, looks, sync2 record (committed by the
 coordinator).
 
 Left:
-1. `swivel_rule_px2_2026-12-12.json`: `python px2_twin/web/3d/checks/swivel_clearance.py --url <server> --mesh
-   px2_2026-12-12` (needs a warm app server; `scratch/viewer2.py` does it and the viewer's anim self-test with one
-   server). Needed before `p2_pick` moves: `test_motion.py` reads the rule of the p2_pick mesh.
-2. If the coordinator picks the FE refit: re-solve (or re-tag) FE-COCK's midarm rear-stop pair, the five limb
+1. If the coordinator picks the FE refit: re-solve (or re-tag) FE-COCK's midarm rear-stop pair, the five limb
    retainer studies (crown R300) and FE-TRIG's release block L2 on the 12-12 shapes; then `python -m tools.fe
    export-all` with `p2_pick` moved to `px2_2026-12-12`, `python -m tools.fe.mesh_edges`, and the one-line change
    of `FINAL` in `tests/test_fe_export.py` (authorised by the coordinator), then `test_fe_*`, `tools/fe/test_fe.py`,
