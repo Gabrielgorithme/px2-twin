@@ -2627,6 +2627,20 @@
    ]
   },
   {
+   "id": "FIX-PERF2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py",
+   "title": "Main red on test_perf.py since 12-12 16:30: find the cause by number among PERF-FE3, CAD-SYNC2 and LIMB-ROOT-TWIN and fix it in code or data; no test or budget changed, no visual change",
+   "spec": "run2/specs/FIX-PERF2.md; run2_state/MAIN_RED.md; docs/handoffs/LIMB-ROOT-TWIN.md; docs/handoffs/PERF-FE3.md; run2/DESIGN_LOCK.md section 1",
+   "acceptance": [
+    "test_perf.py passes alone on the branch twice, with the failing assertion, its value before and after and the cause named; test_fe_tex.py passes and the FE gate ratio stays well under 1.15.",
+    "No test, budget, threshold or gate changed; what the view shows unchanged; docs/handoffs/FIX-PERF2.md with ## Decisions."
+   ]
+  },
+  {
    "id": "GAB-RELIEFS",
    "tier": 1,
    "mode": "manual",
