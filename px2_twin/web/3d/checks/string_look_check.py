@@ -43,6 +43,11 @@ window.__sl = null;
   for (let k = 0; k < 600 && !A.wrapGeo && !S.wrapError; k++) await new Promise((r) => setTimeout(r, 100));
   out.error = S.wrapError || null;
   out.look = A.cordLook;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const mats = () => Object.values(A.tubes).map((t) => (t.mesh.material.userData.cord ? "cord" : "plain"));
+  const colour = async (on) => { V.overlays.setEnabled("stress", on); if (V.overlays.state.fe_stress) V.overlays.setEnabled("fe_stress", false); V.requestDraw(); await wait(400); V.draw(); };
+  out.materials_effort_view = mats(); // the workstation opens in its effort colour mode
+  await colour(false); // the materials colour mode (real materials)
   out.named = V.namedSamples();
   const P = S.payload.samples, R = A.tubeRadial;
   const pieces = () => [...Object.values(A.tubes).map((t) => [`tube:${t.sid}`, t, t.points]), ...Object.values(A.wraps).map((w) => [w.key, w, w.points]),
@@ -51,9 +56,10 @@ window.__sl = null;
     A.update({ frameIndex: i, blend: null }, null);
     const rep = A.cordReport();
     const row = { i, phase: P[i].phase, cords: {} };
-    for (const [key, o, pts] of pieces()) {
+    for (const [key, o, pts0] of pieces()) {
       const c = rep.cords[key];
       if (!c) continue;
+      const pts = o.cordP || pts0;
       const arr = o.mesh.geometry.attributes.position.data.array, st = 4;
       const ring = [];
       for (let j = 0; j < pts.length; j++) {
@@ -78,26 +84,32 @@ window.__sl = null;
     }
     out.samples.push(row);
   }
-  // the effort / FE views keep the plain cords
-  const mats = (on) => Object.values(A.tubes).map((t) => t.mesh.material.userData.cord ? "cord" : "plain");
-  out.materials_default = mats();
-  S.effortOn = true; V.requestDraw(); A.setPlainCords(true); out.materials_effort = mats(); A.setPlainCords(false); S.effortOn = false;
+  out.materials_default = mats(); // materials colour mode
+  out.tube_basis = Object.values(A.tubes).map((t) => [t.sid, t.basis, t.mesh.material.userData.cord ? "cord" : "plain"]);
+  await colour(true);
+  out.materials_effort = mats(); // back in the effort mode: plain, as today
+  await colour(false);
+  out.effort_on_after = S.effortOn;
   return JSON.stringify(out);
 })().then((r) => { window.__sl = r; }, (e) => { window.__sl = JSON.stringify({ error: String(e && e.stack || e) }); });
 """
 
 # Camera on a point, looking down -Z (top), parts above the string plane over the window hidden; restored after.
 JS_CAM = r"""
-((cx, cy, cz, half, dirx, diry, dirz, hide) => {
-  const V = window.PX2V, S = V.S, cam = V.camera;
+((cx, cy, cz, half, dirx, diry, dirz, keep) => {
+  const V = window.PX2V, S = V.S, A = S.anim, cam = V.camera;
   for (const p of S.parts) if (p._slHidden) { p.mesh.visible = true; p._slHidden = false; }
-  if (hide) {
-    for (const p of S.parts) {
-      if (!p.mesh.visible || p.hiddenFor) continue;
-      p.mesh.geometry.computeBoundingBox();
-      const b = p.mesh.geometry.boundingBox.clone().applyMatrix4(p.mesh.matrixWorld);
-      if (b.min.z > cz + 0.3 && b.max.x > cx - half && b.min.x < cx + half && b.max.y > cy - half && b.min.y < cy + half) { p.mesh.visible = false; p._slHidden = true; }
-    }
+  const scene = A.group.parent;
+  for (const ch of scene.children) if (ch._slH) { ch.visible = true; ch._slH = false; }
+  const roots = new Set([A.group]);
+  for (const p of S.parts) { let r = p.mesh; while (r.parent && r.parent !== scene) r = r.parent; roots.add(r); }
+  for (const ch of scene.children) if (!roots.has(ch) && ch.visible && !ch.isLight) { ch.visible = false; ch._slH = true; }
+  const re = new RegExp(keep);
+  for (const p of S.parts) {
+    if (!p.mesh.visible || p.hiddenFor || re.test(p.node)) continue;
+    p.mesh.geometry.computeBoundingBox();
+    const b = p.mesh.geometry.boundingBox.clone().applyMatrix4(p.mesh.matrixWorld);
+    if (b.max.x > cx - 3 * half && b.min.x < cx + 3 * half && b.max.y > cy - 3 * half && b.min.y < cy + 3 * half) { p.mesh.visible = false; p._slHidden = true; }
   }
   const d = half / Math.tan((cam.fov * Math.PI) / 360);
   const n = Math.hypot(dirx, diry, dirz);
@@ -126,8 +138,8 @@ def analyse(res: dict) -> dict:
             if c.get("cord"):
                 ks.append(c["cord"]["k"])
             for d, bend, u in c["ring"]:
-                if bend > 0.05:
-                    continue
+                if bend > 0.05 or any(abs(u - z["uEnd"]) < 0.06 for z in zones[c["role"]]):
+                    continue  # mitred corner ring, or a ring on a zone edge (the 0.1 mm step itself)
                 z = next((z for z in zones[c["role"]] if u < z["uEnd"]), zones[c["role"]][-1])
                 drawn.setdefault((c["role"], z["name"]), []).append(d / z["d"])
             if not key.startswith("tube:"):
@@ -180,13 +192,12 @@ def main() -> int:
         c.wait("!!window.__sl", 1200)
         raw = c.js("window.__sl")
         (REPO / "audit_out").mkdir(exist_ok=True)
-        (REPO / "audit_out" / "string_look_raw.json").write_text(raw, encoding="utf-8", newline="
-")
+        (REPO / "audit_out" / "string_look_raw.json").write_text(raw, encoding="utf-8", newline=chr(10))
         res = json.loads(raw)
         if res.get("error"):
             print("ERROR", res["error"])
         out = {"analysis": analyse(res), "named": res.get("named"), "materials_default": res.get("materials_default"),
-               "materials_effort": res.get("materials_effort"), "look": res.get("look")}
+               "materials_effort": res.get("materials_effort"), "tube_basis": res.get("tube_basis"), "look": res.get("look")}
         # per-sample edges, compact
         nm = res.get("named") or {}
         out["edges_at"] = {}
@@ -200,7 +211,7 @@ def main() -> int:
         dst.parent.mkdir(exist_ok=True)
         dst.write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
         print(json.dumps(out["analysis"], indent=1))
-        print("materials", out["materials_default"], out["materials_effort"])
+        print("materials (effort view at open / materials mode / effort again)", res.get("materials_effort_view"), out["materials_default"], out["materials_effort"])
         if a.shots:
             a.shots.mkdir(parents=True, exist_ok=True)
             shots(c, res, a.shots)
@@ -237,7 +248,7 @@ def shots(c, res, folder: Path) -> None:
     tl = next(v for k, v in el.items() if k.startswith("tube:") and v["role"] == "string_primary")
     x, y, z = tl["centre"]
     at(nm["latched"])
-    c.js(f"{JS_CAM}({x}, {y}, {z}, 9, 0.35, -0.5, 1, true)")
+    c.js(f"{JS_CAM}({x}, {y}, {z}, 7, 0.35, -0.5, 1, 'NutV2')")
     snap("closeup_centre_serving_nut")
     at(nm["brace"])
     w = next(v for k, v in eb.items() if k.startswith("wrap:") and v["role"] == "string_primary" and v["side"] == "left")
@@ -252,7 +263,8 @@ def shots(c, res, folder: Path) -> None:
                 "closeup_knob_eye_" if key.startswith("knob:") else "closeup_cam_post_eye_") + key.split(":")[-1]
         if key.startswith("wrap:cable"):
             continue
-        c.js(f"{JS_CAM}({pt[0]}, {pt[1]}, {pt[2]}, {10 if key.startswith('wrap:') else 9}, 0.3, -0.45, 1, true)")
+        keep = "CableKnob" if key.startswith("knob:") else "LeftCam"
+        c.js(f"{JS_CAM}({pt[0]}, {pt[1]}, {pt[2]}, {8 if key.startswith('wrap:') else 7}, 0.3, -0.45, 1, '{keep}')")
         snap(name)
     del p, e0
 

@@ -258,11 +258,20 @@ function tubePositions(pts, r, radial, out, u = null) {
   const n = pts.length;
   const V = pts.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
   const T = [];
+  // TWIN-STRINGS: a repeated point (zero-length segment, e.g. the string centre in the return and shot samples) takes
+  // the direction of the nearest real segment on each side, so its ring is neither collapsed nor doubled by the mitre.
+  const seg = [];
+  for (let i = 0; i + 1 < n; i++) {
+    const d = V[i + 1].clone().sub(V[i]);
+    seg.push(d.lengthSq() > 1e-18 ? d.normalize() : null);
+  }
+  const prevDir = [], nextDir = [];
+  for (let i = 0, last = null; i < n; i++) { prevDir.push(last); if (i < n - 1 && seg[i]) last = seg[i]; }
+  for (let i = n - 1, last = null; i >= 0; i--) { nextDir[i] = last; if (i > 0 && seg[i - 1]) last = seg[i - 1]; }
   for (let i = 0; i < n; i++) {
-    const a = i > 0 ? V[i].clone().sub(V[i - 1]).normalize() : null;
-    const b = i < n - 1 ? V[i + 1].clone().sub(V[i]).normalize() : null;
-    T.push(a && b ? a.clone().add(b).normalize() : (a || b).clone());
-    if (T[i].lengthSq() < 1e-12) T[i] = (b || a).clone();
+    const a = prevDir[i], b = nextDir[i];
+    T.push(a && b ? a.clone().add(b).normalize() : (a || b || new THREE.Vector3(1, 0, 0)).clone());
+    if (T[i].lengthSq() < 1e-12) T[i] = (b || a || new THREE.Vector3(1, 0, 0)).clone();
   }
   // parallel-transported normal
   let N = Math.abs(T[0].z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
@@ -277,8 +286,8 @@ function tubePositions(pts, r, radial, out, u = null) {
     const Bn = T[i].clone().cross(N).normalize();
     const ri = typeof r === "number" ? r : r[i], ui = u ? u[i] : 0;
     let sc = 1;
-    if (i > 0 && i < n - 1) {
-      const a = V[i].clone().sub(V[i - 1]).normalize();
+    if (i > 0 && i < n - 1 && prevDir[i] && nextDir[i]) {
+      const a = prevDir[i];
       const c = Math.abs(a.dot(T[i]));
       sc = c > 0.5 ? 1 / c : 2;
     }
@@ -342,13 +351,55 @@ export function cordLook(spec) {
         source: z.source || "assumed", d_label: z.d_label || (z.d_key ? `string_spec ${z.d_key}` : null),
       };
     });
-    out[role] = { L, strands: lr.strands || 10, twist: look.detail?.strand_twist_mm_per_turn || 30, zones };
+    const edges = zones.slice(0, -1).map((z) => z.uEnd).filter((e) => e < 1e8);
+    out[role] = { L, strands: lr.strands || 10, twist: look.detail?.strand_twist_mm_per_turn || 30, zones, edges };
   }
   return Object.keys(out).length ? out : null;
 }
 export function cordZone(run, u) {
   for (const z of run.zones) if (u < z.uEnd) return z;
   return run.zones[run.zones.length - 1];
+}
+// TWIN-STRINGS: the drawn points of a cord piece with two extra points DELTA either side of every zone edge (so a serving
+// starts or ends in a 2 x DELTA step, not across a whole span), all on the same polyline (the centreline is unchanged).
+// Always 2 points per edge of the run: an edge that is not on this piece puts its pair inside the piece's longest
+// stretch instead, so the point count (and the geometry) stays the same from frame to frame.
+const CORD_DELTA = 0.05;
+function cordPoints(pts, u, edges) {
+  const cum = cumLen3(pts), tot = cum[cum.length - 1];
+  const ins = [];
+  let spare = 0;
+  for (const e of edges) {
+    let at = null;
+    for (let j = 1; j < u.length; j++) {
+      const a = u[j - 1], b = u[j];
+      if (a !== b && (a - e) * (b - e) <= 0) { at = cum[j - 1] + ((e - a) / (b - a)) * (cum[j] - cum[j - 1]); break; }
+    }
+    if (at === null) spare++;
+    else ins.push(at - CORD_DELTA, at + CORD_DELTA);
+  }
+  for (let m = 0; m < spare; m++) { const at = (tot * (m + 1)) / (spare + 1); ins.push(at - CORD_DELTA, at + CORD_DELTA); }
+  const eps = Math.min(2e-3, tot / 1e4);
+  const S = ins.map((x) => {
+    let v = Math.min(tot - eps, Math.max(eps, x));
+    for (const c of cum) if (Math.abs(v - c) < eps) v = c + (v >= c ? eps : -eps);
+    return v;
+  }).sort((a, b) => a - b);
+  const P = [], U = [];
+  let j = 1, k = 0;
+  for (let i = 0; i < pts.length; i++) {
+    while (k < S.length && S[k] < cum[i]) {
+      while (j < cum.length - 1 && cum[j] < S[k]) j++;
+      const seg = cum[j] - cum[j - 1], t = seg > 0 ? (S[k] - cum[j - 1]) / seg : 0;
+      P.push([0, 1, 2].map((c) => pts[j - 1][c] + t * (pts[j][c] - pts[j - 1][c])));
+      U.push(u[j - 1] + t * (u[j] - u[j - 1]));
+      k++;
+    }
+    P.push(pts[i]);
+    U.push(u[i]);
+  }
+  while (k < S.length) { P.push(pts[pts.length - 1]); U.push(u[u.length - 1]); k++; } // not reached (S < tot)
+  return { P, U };
 }
 function cumLen3(P) {
   const L = [0];
@@ -718,7 +769,7 @@ export class Animator {
         w.points = null;
         continue;
       }
-      if (w.n !== pts.length || w.d !== tb.diameter) {
+      if ((w.n !== pts.length || w.d !== tb.diameter) && !this.cordLook?.[tb.role]) {
         w.mesh.geometry.dispose();
         w.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
         w.n = pts.length;
@@ -743,7 +794,7 @@ export class Animator {
         e.points = null;
         continue;
       }
-      if (e.n !== pts.length || e.d !== e.tb.diameter) {
+      if ((e.n !== pts.length || e.d !== e.tb.diameter) && !this.cordLook?.[e.tb.role]) {
         e.mesh.geometry.dispose();
         e.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
         e.n = pts.length;
@@ -943,12 +994,23 @@ export class Animator {
   }
 
   tubeMaterial(sim, role = null) {
-    // TWIN-STRINGS: the served / stranded cord look, realistic look only, simulated shapes only (an assumed shape keeps
-    // its translucent tube and dashed line), not under the effort and FE views (plainCords).
+    // TWIN-STRINGS: the served / stranded cord look, realistic look only, not under the effort and FE views
+    // (plainCords). An assumed shape (the mirrored -Y half) keeps its translucency and dashed line, with the cord look.
     const run = role && this.cordLook?.[role];
-    if (run && sim && this.look === "realistic" && !this.plainCords) {
+    if (run && this.look === "realistic" && !this.plainCords) {
       this._cm ||= {};
-      return (this._cm[role] ||= cordMaterial(run, this.tubeRadial));
+      const ck = `${role}:${sim}`;
+      if (!this._cm[ck]) {
+        const m = cordMaterial(run, this.tubeRadial);
+        if (!sim) {
+          m.transparent = true;
+          m.opacity = 0.4;
+          m.depthWrite = false;
+          m.userData.sim = false;
+        }
+        this._cm[ck] = m;
+      }
+      return this._cm[ck];
     }
     const key = `${this.look}:${sim}`;
     this._tm ||= {};
@@ -1188,7 +1250,7 @@ export class Animator {
       tb.mesh.visible = tb.line.visible = false;
       return;
     }
-    if (tb.n !== n) {
+    if (tb.n !== n && !this.cordLook?.[tb.role]) {
       tb.mesh.geometry.dispose();
       tb.mesh.geometry = tubeGeometry(n, this.tubeRadial);
       tb.n = n;
@@ -1247,7 +1309,8 @@ export class Animator {
     }
   }
 
-  writeCord(o, pts, u, run) {
+  writeCord(o, pts0, u0, run) {
+    const { P: pts, U: u } = cordPoints(pts0, u0, run.edges);
     const g = o.mesh.geometry;
     let g2 = g;
     if (!g.attributes.position || g.attributes.position.count !== pts.length * this.tubeRadial) {
@@ -1262,6 +1325,7 @@ export class Animator {
     g2.computeBoundingSphere();
     o.cordU = u;
     o.cordR = r;
+    o.cordP = pts;
   }
 
   // Numbers of the cords as drawn (TWIN-STRINGS): per drawn piece, u and the drawn diameter at each point, the zone
@@ -1272,7 +1336,8 @@ export class Animator {
     const pieces = [...Object.values(this.tubes).map((t) => ({ key: `tube:${t.sid}`, o: t, tb: t, P: t.points })),
       ...Object.values(this.wraps).map((w) => ({ key: w.key, o: w, tb: w.tb, P: w.points })),
       ...Object.values(this.ends || {}).map((e) => ({ key: e.key, o: e, tb: e.tb, P: e.points }))];
-    for (const { key, o, tb, P } of pieces) {
+    for (const { key, o, tb, P: P0 } of pieces) {
+      const P = o.cordP || P0;
       const run = C[tb.role];
       if (!run || !o.mesh.visible || !P || !o.cordU) continue;
       const u = o.cordU, edges = [];
