@@ -293,6 +293,23 @@ Continuation (decisions 8-9; PC shared with other agents throughout, SwiftShader
     browser"` 13 passed. `test_fe_tex.py`'s non-browser `test_export_all_idempotent_and_never_solves` not re-run (see
     continuation 1: 15 min on the loaded PC, touches nothing of this task).
 
+- Continuation 5 (after the merge failure; main merged into the branch, decision 13), PC shared, SwiftShader:
+  - `test_fe_tex.py -k browser` on the merged branch (patches on, 16-bit index): **failed** on `dmesh.sample_ratio_ok`
+    alone, FE-on / FE-off sample step 791.3 / 675.0 ms = **1.172** (limit 1.15, unchanged); programs 4 / 4; every other
+    flag as before (the other false names are the five expected-false ones plus `dmesh_ok` / `pass`, which follow).
+  - Same test, same merged code, the limb-root overlay switched off (local stub `S.limbRoot = null` in viewer.js, not
+    committed, reverted): 802.7 / 701.5 ms = **1.144**, passes by 0.006. Note the FE-on step itself was *longer* without
+    the patches (802.7 vs 791.3 ms): run-to-run noise (here mostly the FE-off step, 675 vs 701 ms) is larger than the
+    patches' cost, which is not resolvable from these runs. By triangle share the patches are 4,900 of about 282,000
+    scene triangles (1.7 %), ~10 ms of a ~790 ms step; decision 10's same-page A/B put them at −2..+11 ms.
+  - History of the gate on this task: with patches 1.162, 1.156, 1.195, 1.181, 1.163, 1.146 (pass), 1.123 (pass),
+    1.172; without patches 1.112, decision 10's seven runs 1.105-1.153 (mean 1.13), 1.144 today. The FE view on main
+    alone sits at the gate within its noise, so any addition to the FE-on frame passes or fails by chance.
+  - Non-browser: `tests/test_line_endings.py tests/test_fe_limb.py tests/test_twin_ui.py
+    px2_twin/web/3d/test_view_mesh.py px2_twin/web/3d/test_limb_root_twin.py -k "not browser"` 30 passed;
+    `px2_twin/web/3d/test_fe_tex.py -k "not browser and not export_all"` 15 passed. `test_limb_root_twin -k browser`
+    and `test_view_mesh -k browser` not re-run after the merge (browser time went to the gate A/B).
+
 ## Reproduce
 ```
 PYTHONPATH=. python -m tools.fe.limb_root_twin         # data/fe_fields/limb_root/twin_limb_root.json (no solve)
@@ -300,6 +317,17 @@ python -m pytest px2_twin/web/3d/test_limb_root_twin.py  # data checks + browser
 ```
 
 ## Next steps
+Continuation 5 stops for a decision (see the closing card): the FE-on sample-step gate (`dmesh.sample_ratio_ok`,
+1.15) measured 1.144 on the merged page **without** this task's overlay, and 1.172 with it, with run-to-run noise
+larger than the overlay's cost. Done: main merged (LIMB-CROWN's root fields), pack rebuilt and its data tests green,
+panel on LIMB-CROWN's figure, handoff numbers. Left, whichever way it is decided:
+- Re-run `test_fe_tex.py -k browser` (12-13 min, use a 40 min background timeout) and `test_limb_root_twin.py -k
+  browser` (9 min; checks the drawn peaks against the new tables in the page: root full 0.684956 / −0.746242 %).
+- If the gate stays at 1.15 and the patches must shrink: the triangles are columns × 36 (18-point ring, the GLB
+  round has ~11 facets per half, so fewer ring points sink the patch into the limb); thinning tolerance 0.01 %
+  (decision 11) is the lever, at the cost of colour accuracy.
+
+## Earlier next steps (continuation 4)
 Done: everything in the acceptance. The flaky browser failure of continuation 3 was decision 11 (c) squeezing whole
 columns flat (decision 12), fixed; `test_limb_root_twin -k browser` passes with p95 0.038 mm.
 Left: nothing required. If a run ever shows the whole tip patch off again (continuation 3 run 1, before 11 (c)),
