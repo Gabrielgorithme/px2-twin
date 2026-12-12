@@ -255,6 +255,11 @@ def run(tag: str) -> dict:
     s1 = spots(r1)
     print(f"[{tag}] pass 1 {r1['key']} nodes {r1['n_nodes']} mem {r1['mem_GB']} GB: "
           + ", ".join(f"{k} {v['vm_MPa']}" for k, v in s1.items()), flush=True)
+    if os.environ.get("PX2_CAM_PASSES") == "1":  # session 8: pass 2 of the full model is not run (coordinator 22:30)
+        res = dict(tag=tag, loads=LOADS[tag], keys=[r0["key"], r1["key"]], n_nodes=[r0["n_nodes"], r1["n_nodes"]],
+                   mem_GB=[r0["mem_GB"], r1["mem_GB"]], spots_pass0=s0, spots_pass1=s1,
+                   label="simulated, passes 0-1 only (pass 1 = h 0.06 balls at the pass-0 spots; not converged)")
+        return res
     b2 = [dict(at=v["at_B"], r=R_BALL, h=HP) for v in s0.values()]
     for k in s0:
         if np.linalg.norm(np.array(s1[k]["at_B"]) - np.array(s0[k]["at_B"])) > R_BALL / 2:

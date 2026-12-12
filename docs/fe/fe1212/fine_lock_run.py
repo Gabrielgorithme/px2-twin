@@ -30,9 +30,12 @@ with open(LOCK, "w", newline="\n") as f: f.write(f"FE-1212, pid {os.getpid()}, {
 log("lock written")
 proc=None; rc=None
 try:
-    env=dict(os.environ, PX2_CAM_STEP="docs/fe/inputs/LeftCam_2026-12-12_trial4.step",
-             PX2_CAM_TRIAL="3.214034,15.996704,4.5,0.5,0.3", PX2_CAM_OUT="cam1212_trial4.json")
-    proc=subprocess.Popen([PY,"docs/fe/fe1212/run_cam1212.py","E35"], env=env)
+    env=dict(os.environ)  # session 8: the caller's PX2_CAM_* win; the defaults are trial 4's
+    env.setdefault("PX2_CAM_STEP", "docs/fe/inputs/LeftCam_2026-12-12_trial4.step")
+    env.setdefault("PX2_CAM_TRIAL", "3.214034,15.996704,4.5,0.5,0.3")
+    env.setdefault("PX2_CAM_OUT", "cam1212_trial4.json")
+    cmd = sys.argv[1:] or ["docs/fe/fe1212/run_cam1212.py", "E35"]  # or another script (the submodel runner)
+    proc=subprocess.Popen([PY, *cmd], env=env)
     log("runner pid", proc.pid)
     while proc.poll() is None:
         ram, com = free()
