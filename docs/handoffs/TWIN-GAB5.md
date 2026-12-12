@@ -13,7 +13,11 @@ from the CAD GLB `px2_2026-12-12`; distances, counts and frame costs read in the
   sample to the release.
 - **The rear-stop samples** (15 of 352) had no limb strain in the twin; they now carry draw_force's solved over-travel
   strain (the limbs are still drawn at full draw there, as before).
-- **Tip at the clamp:** see section 2 below.
+- **Tip at the clamp:** the tip field and its mesh now start at the CAD clamp mouth (s 212.16, was drawn at s 182),
+  re-solved with the loads there. The end force passes about 2 mm before the mouth, so the clamp sees little bending:
+  at full draw the tip's exit zone reads +0.014 / -0.054 % (was +0.125 / -0.177 %), and the band between s 182 and the
+  mouth shows the beam strain (0.136 % at s 182 falling to about 0). Dense columns within 0.12 mm of the mouth and
+  0.25 mm of the limb end on all four limbs.
 - **Weak point** (new choice "FE scale: Margin | Weak point" under Colour in More): each part against its own maximum
   over the shown cycle, same 12-band rainbow, no dark red; the legend says it is not a margin; the selected part's panel
   gives its maximum (MPa, limbs % strain) and its margin. Margin stays the default.
@@ -37,7 +41,20 @@ from the CAD GLB `px2_2026-12-12`; distances, counts and frame costs read in the
 `scratch/gab5_ramp.py` (the rule mirrored in Python on `SERVICE.timeline`), `scratch/gab5_table.py`. The painted clamp
 value is key x scale, equal to the twin's strain by construction; the columns show what each part of the limb paints.
 
-TABLE_RAMP
+| Sample (phase) | Twin limb strain, % | Free length: FE-LIMB case x scale (page) | Limb u peak (page, /0.78) | Root / tip: LIMB-ROOT state x scale (page) | Root max / min, % | Tip min, % |
+|---|---|---|---|---|---|---|
+| 0 brace (return) | 0.1555 | brace_E35 x 0.7943 | 0.200 | brace x 0.7942 | 0.144 / -0.187 | (new tip) |
+| 87 mid draw | 0.4483 | brace_E35 x 2.2898 | 0.577 | brace x 2.2896 | 0.415 / -0.540 | |
+| 144 full draw (stow, latched) | 0.7436 | latched_E35 x 0.9817 | 0.961 | full x 0.9970 | 0.673 / -0.698 | |
+| 120 rear stop (latch) | 0.7714 | latched_E35 x 1.0184 | 0.997 | rear_stop x 0.9957 | 0.697 / -0.721 | |
+| 225 launch | 0.5274 | latched_E35 x 0.6962 | 0.682 | full x 0.7071 | 0.477 / -0.495 | |
+| 351 after the shot | 0.1557 | shot_peak_154gr_E35 x 0.8771 | 0.201 | shot x 0.9054 | 0.144 / -0.190 | |
+
+Read in the page (`scratch/gab5_browser.py` -> `audit_out/twin_gab5_browser.json`, p2_sized, headless SwiftShader): the
+same cases and scales on all four limbs (status `follows_limb_strain`), the limb material's `uFeScale` = scale x 0.987
+(TWIN-GAB4's 0.77/0.78 display factor) and each limb's own patch material at the root/tip scale (never the shared one).
+Before (same page, before the fix): `latched_E35` x 1.0 (u 0.979) at every sample from 0 to the release, `shot_peak`
+(u 0.229) in the launch and after the shot.
 
 All 352 samples carry a limb strain now (337 before; the 15 rear-stop samples 112-126 had none). Phases: return / catch
 0.1555 % (brace), draw 0.1555 -> 0.4895 %, latch 0.5095 -> 0.7714 % (rear stop), stow / trigger / release 0.7436 %,
@@ -47,7 +64,13 @@ launch 0.7460 -> 0.1670 %, after the shot 0.1555..0.2688 % (ring-down).
 At a solved state the scale is 1 and the field is that state's solved field exactly (brace, full draw, rear stop, shot).
 Between states the shape error is bounded by a neighbouring solved field scaled to the other's clamp strain:
 
-TABLE_ERR
+| Neighbour scaled -> solved state | Free length (beam) max error | Root tension max | Root compression min | Tip |
+|---|---|---|---|---|
+| brace x 3.869 -> full draw | 0.058 pts at s 82 (7.7 % of peak) | +2.3 % | -28 % (crown preload) | -3.5 / +1.0 % |
+| full x 0.263 -> brace | 0.015 pts (7.7 %) | -2.3 % | +22 % | +3.7 / -1.0 % |
+| full x 1.039 -> rear stop | — (same FE-LIMB field) | +0.2 % | -0.4 % | -1.0 / +0.8 % |
+| shot x 1.139 -> brace | 0.0002 pts (0.1 %) | 0.0 % | -1.4 % | -0.4 / 0.0 % |
+(tip column on LIMB-ROOT's s-182 tip fields, before section 2.)
 
 With the switch at the mid strain (0.47 %) the error at the switch is about half of the end-to-end figures: beam free
 length about 0.03 points (3.8 %), root tension face about 1 %, root compression face under the crown up to about 0.06
@@ -76,7 +99,55 @@ panel status now ends with "the colour is for this one fixed load: it does not f
 
 ## 2. Tip field and mesh at the CAD clamp
 
-SECTION2
+### Where the clamp is (CAD GLB px2_2026-12-12, `scratch/gab5_clamp.py`)
+The limb and LimbClamp vertices projected on the limb's straight tip axis: the clamp mouth is 30.158 mm past the
+viewer's s-182 point (s 212.158) and the limb end 16.85 mm inside it (s 229.009), identical on the four limbs. LIMB-ROOT's
+tip model has its slot floor at a = 17: 0.15 mm from the CAD end. (The CAD grip, free length 212, is STR-10's; the
+sizing model keeps 182, STR-03.)
+
+### Loads at the real clamp exit (`docs/fe/limb_root/tip_cad.py`, statics, no fit)
+On the straight tip the moment is M(s) = M(182) - Fn (s - 182) with the same end force; dM/ds = -Fn matches the
+elastica's own 157 -> 182 slope within 1.2 % (ratio 0.987-0.998). The end force's line crosses the limb at s 209.8-209.97
+(full, rear stop), 214.5 (brace, shot): about 2 mm before the CAD mouth at full draw. So at the mouth the bending
+moment is almost zero (full draw +391 N mm, was -5001 at s 182). `rear_stop_E40`: LIMB-ROOT scaled its moments by
+40/35 but not the end force tip2d loads with; scaled here too (decision 6).
+
+### Tip re-solved: old / new (LIMB-ROOT tip2d base case, nominal material, mu 0.2, base mesh; 6 CalculiX 2D solves, local)
+| State | M at exit, N mm: old (s 182) / new (s 212.16) | Exit zone max / min %, old | new (face) | Exit-round pressure, MPa old / new | Interlaminar tau max, MPa old / new | Beam check a -15 |
+|---|---|---|---|---|---|---|
+| brace | -1241 / -88 | 0.0317 / -0.0459 | 0.0039 (top) / -0.0053 (bot) | 0.6 / 2.3 | 3.8 / 0.8 | -2.3 % |
+| full | -5001 / 391 | 0.1253 / -0.1767 | 0.0135 (bot) / -0.0536 (top) | 2.4 / 17.2 | 11.9 / 6.9 | -5.9 % |
+| rear_stop | -5252 / 439 | 0.1314 / -0.1851 | 0.0148 (bot) / -0.0576 (top) | 2.6 / 19.5 | 12.2 / 7.4 | -6.0 % |
+| shot | -1087 / -77 | 0.0278 / -0.0403 | 0.0034 (top) / -0.0047 (bot) | 0.5 / 2.1 | 3.4 / 0.7 | -2.4 % |
+| full_E40 | -5716 / 447 | 0.1253 / -0.1756 | 0.0141 (bot) / -0.0547 (top) | 2.5 / 20.7 | 12.4 / 7.7 | -5.9 % |
+| rear_stop_E40 | -6003 / 502 | 0.1454 / -0.2111 | 0.0154 (bot) / -0.0589 (top) | 3.0 / 23.2 | 16.0 / 8.2 | -6.0 % |
+
+- The exit-zone strain drops by about 3x at full draw (the bending at the mouth is nearly gone); the largest value is
+  now the top face's compression where the limb bears on the exit round (a 1.5, pressure 17.2 MPa at full draw,
+  was 2.4). The exit-zone table now takes the max and min over both faces and names the face (decision 7);
+  LIMB-ROOT's face-only values are kept (`exit_zone_faces`), and the s-182 rows with their mu / material / mesh rows
+  are kept under `results.json` `tip_s182`; the old field files under `data/fe_fields/limb_root/_archive/`.
+- The beam check at a -15 (s 197.2, 10 mm from the loaded cut) reads -2.3 % (brace) to -6.0 % (rear stop) against the
+  beam; LIMB-ROOT's at s 167 read -1.7..-2.3 %. Larger because the moment there is small and the cut's St Venant zone
+  (a < -19) is closer to it in relative terms; the drawn tip starts at a -2.66, far from it.
+- The mu / material / mesh sensitivity rows were not re-run at the new exit (not needed for the picture; idea below).
+
+### Drawn
+- The tip field's a = 0 is at the CAD mouth (pack `tip_exit_s_mm` 212.158; `fe_limb_root.js` `patchBase`).
+- New grip band between s 182 and the tip field's first column (s 209.5): the beam strain from the same end force,
+  linear through the thickness, beam stations every 2 mm (drawn in the mesh view as section rings). Full draw: 0.136 /
+  -0.124 % at s 182 falling to about 0 at s 209.5. It is a third patch in the same limb mesh (no draw call) and goes
+  through the same per-limb scale.
+
+### Check: dense tip columns against the CAD (page, all four limbs)
+| Pose | a = 0 column to the CAD mouth | a = 17 column (slot floor) to the CAD limb end |
+|---|---|---|
+| before, CAD pose and full draw | 30.149 mm | 30.000 mm |
+| now, CAD pose | 0.122 mm | 0.246 mm |
+| now, full draw (posed, against the LimbClamp's own pose) | 0.122 mm | 0.246 mm |
+(0.246 = the 0.15 mm slot-floor difference plus the 0.1 mm of the measured mouth; both within 0.5 mm.) The root was not
+moved: its frame is the twin rig's contract root point, checked by LIMB-ROOT-TWIN (crown edges on the retainer);
+not re-measured here (next steps).
 
 ## 3. Weak point
 - `FEStressView.setColourMode("weak")` (PX2V `setFeColourMode`, More > "FE scale", URL `?fescale=weak`).
@@ -90,7 +161,10 @@ SECTION2
   stress / its own maximum over this cycle. NOT a margin". The selected part's FE panel: "Weak point: ... maximum
   X MPa (limbs: X % strain), u, margin, at sample N".
 
-WEAK_NUMBERS
+Page numbers (p2_sized, Weak point on): 44 parts painted; each part's shown peak is 1.000 at its own maximum sample and
+below elsewhere (limb #1: 0.201 at brace, 0.578 mid draw, 0.964 latched; its maximum is the rear stop, u 1.01 on 0.77 %
+= 0.778 % strain, margin 0.99, sample 120: the accepted brief cocking peak). Over-limit colour in Weak point #ff0000
+(top band), back to #8b0000 in Margin. Legend text contains "NOT a margin".
 
 ## 4. Menu: before / after
 | Before | After |
@@ -105,10 +179,45 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
 `PX2V.setFeMesh` / `setFeMeshEdge` unchanged.
 
 ## Decisions
-DECISIONS
+1. **Limb colour = nearest solved state scaled by the twin's own clamp strain** (uniform only). Alternatives: a true
+   blend of brace and full draw (two states per vertex and a mix: a new shader program against the FE self-check's
+   limit of 4, or a per-step texture upload against FIX-PERF2's 0 uploads); re-solving every sample (not available in
+   the page). The rule is exact at each solved state; the worst shape error between them is under one colour band.
+2. **Key = bending strain at the clamp**, not total (bending + membrane): the twin's scalar is bending only (draw_force
+   `strain_pct`), so both sides of the ratio are the same quantity (0.4-0.9 % difference otherwise).
+3. **Root, tip and free length show the same solved state**; LIMB-ROOT's rear stop is used beside full draw when it is
+   nearer (FE-LIMB has no rear-stop field).
+4. **The rear-stop samples get draw_force's over-travel strain** (a scalar only; the drawn limbs stay at full draw there,
+   as before). Without it the 15 rear-stop samples had no strain and kept the old picture.
+5. **A chosen case or the baked view keeps the old behaviour** (that case at 1.0x), so nothing reachable before is lost.
+6. **rear_stop_E40's end force scaled by 40/35 in the new tip loads**, as LIMB-ROOT scaled its moments: the old pair
+   (scaled moment, unscaled force) gave a slope check of 1.128 instead of 0.987.
+7. **Tip exit-zone extremes over both faces** (with the face named): at the mouth both faces carry both signs; the
+   face-only values would understate the drawn field (-0.0072 vs -0.0536 % at full draw) and the pack refused them.
+   The keys keep their names (`top_max_pct`, `bot_min_pct`) so the readers and the pinned test read the same thing;
+   LIMB-ROOT's face-only values are kept beside them.
+8. **Local CalculiX for the six 2D tip decks**: Winder was away (runner `winder_ok: False`); root2d's own local fallback
+   (`PX2_ROOT2D_LOCAL=1`), the same deck. The coordinator cleared the 2D solve.
+9. **Weak point max = the governing converged u over the shown cycle** (plus the limb's root/tip patches), computed once
+   per payload; a part with no load is drawn neutral. Not remembered across visits (Margin always opens).
+10. **Mesh row keeps `data-mesh="on"` for Auto** so `test_view_mesh.py` (which clicks it) is untouched.
+11. **Numbers instead of screenshots.** The acceptance names screenshots; CLAUDE.md (Gabriel 12-05) says no pictures of
+    what he can see in the twin, check with numbers. Every visual claim above is a number read from the page
+    (`audit_out/twin_gab5_browser.json`); no screenshot was taken.
+12. **New look items** (Gabriel asked by name): the FE scale row and the merged Mesh row. With Margin (default) the
+    colours are unchanged except the limbs, which now follow the load (the bug fix asked for).
 
 ## Tests
-TESTS
+- `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_limb_load.py px2_twin/web/3d/test_limb_root_twin.py -k "not browser"`: 10 passed.
+- `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py ... -k "not browser and not selftest"` (before section 2): passed.
+- PERFLINE
+- Page check `scratch/gab5_browser.py` (one server, one browser, closed): numbers above, `audit_out/twin_gab5_browser.json`.
+
+## Next steps (not done here)
+- Root: re-measure the crown edges against the retainer in the page as the spec's section 2 asks (the root frame was not
+  moved; LIMB-ROOT-TWIN placed it).
+- The tip's mu / material / mesh sensitivity rows at the new exit (`tip2d.solve_tip(state, loads=..., mu=..)`, decks cached
+  by hash under scratch/limb_root).
 
 ## Ideas (not done)
 - Re-solve FE-LIMB's and LIMB-ROOT's brace on today's p2_sized (0.1555 % at the clamp, not 0.196 %), so the brace
