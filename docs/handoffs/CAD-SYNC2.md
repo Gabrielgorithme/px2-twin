@@ -1,9 +1,66 @@
-# CAD-SYNC2 handoff: the cad_sync refusal backlog, classified (phase 1, sessions 2-3)
+# CAD-SYNC2 handoff: the cad_sync refusal backlog, classified (phase 1), and the mesh set (phase 2)
 
-**Status (session 3, 12-12 11:14): Gabriel's Tensioner edit re-validated, ends at `needs_human` with the last two
-accept commands for the coordinator.** Then phase 2 (mesh set) can run. This task did not write
-`data/cad_sync/reference.json` (sha256 `61ca71f9...`, the coordinator's 17556c62, before and after this session).
-No SolidWorks document was saved: each read checked the CAD file list (168 files) identical before and after.
+**Status (session 4, 12-12 12:54): phase 2 built and checked; ends at `needs_human` on one point.** The mesh set
+`px2_2026-12-12` (guard PASS on `data/cad_sync/records/2026-12-12_sync2.json`), its part map, cam and slider outlines
+are committed, and the twin is checked by numbers below. The twin's **default** (`builds.p2_pick` in
+`px2_twin/web/3d/meshes/index.json`) is left on `px2_2026-12-07_final`: on the new CAD the FE stress fields of the
+parts whose shape changed (relieved midarms, R300 limb retainers, release block) no longer pass their own field check,
+and `tests/test_fe_export.py` pins the default to `px2_2026-12-07_final` (a test this task may not edit). See
+"Session 4" and the decision card. This task did not write `data/cad_sync/reference.json`. No SolidWorks document
+was opened or saved: the CAD file list (168 files, sha256 `aaf66470...`) is identical to the sync2 read's.
+
+## Session 4 (12-12, 12:54): phase 2
+
+`git merge main` first (PERF-FE3 on it). SolidWorks: running, 0 documents open (sw_ping), so nothing of Gabriel's
+was at risk; this session never used it.
+
+### Mesh set and part map
+- `python -m tools.cad_sync cosmetic --record data/cad_sync/records/2026-12-12_sync2.json`: guard **PASS** (113 parts
+  read, 114 in the reference: `BoltSpring` left the CAD); mesh set `px2_2026-12-12`, 232 parts, 280 457 faces, frame
+  check PASS 0.0003 mm; part map 232/232 nodes, residuals as on 12-07_final (lever 0.0033, nut 0.2983, sear 0.0237,
+  cams 0.0003, limb tips 0.06 mm; trigger 1.552 mm, animated false, as before, TWIN-13). Its own viewer check timed
+  out (`p2_pick did not warm` in 600 s on a loaded PC); rerun with one server, see "Viewer".
+- `python -m tools.twin_cushions --mesh px2_2026-12-12 --build p2_pick`: TWIN-COCK's three cushion parts (the
+  cad_sync map step does not run it). Every rigid part's nodes and `cad_pose` equal 12-07_final's to 0.0002 mm / 0.0002 deg.
+- `checks/cam_outline.py`, `checks/slider_outlines.py --mesh px2_2026-12-12` (as TWIN-EXP2 did for 12-07_final):
+  rear slot 6.2 mm, front bore 2.988, rear bore 4.981 (unchanged); the rear cushion's position along its pin moved
+  0.034 mm (re-tessellation).
+- New nodes: `Bolt_B250_B250#1`, `BoltFletch#1` (BOLT-VANES' bolt, now in the CAD). Removed: none.
+
+### The twin by numbers (`docs/cad/CAD-SYNC2/phase2_mesh_checks.py`, measured on the GLB)
+| check | old set 12-07_final | new set 12-12 | CAD read (sync2) |
+|---|---|---|---|
+| left / right cam plane tilt | 0.029 / 0.047 deg | 0.029 / 0.047 deg | the 9.66 deg roll was Preload only (CAD-GAB3); the twin's mesh is the Load pose: not tilted |
+| CableKnob centres | (-190.4962, +38.4992 / -38.5992, 20.0002) | same, moved 0.0000 mm | CAD-STR Path_EyeKnob (-190.496, +38.499 / -38.599) |
+| cable loop at the knob | - | r 6.000-8.958 mm (centre 7.479), z 18.53-21.47 (centre 20.00) | CAD-STR groove centreline r 7.479, z 20.0: **in the groove** |
+| midarm reliefs PlateMidarmV2 / _M | 8110.5 / 7919.0 mm3 | 7762.9 / 7566.4 (-347.6 / -352.6) | 7775.0 / 7575.7 (mesh -0.16 / -0.12 %) |
+| handle crank relief HandleLeft / Right | 62832.7 / 60806.1 mm3 | 62557.8 / 60537.8 (-274.9 / -268.4) | CAD-GAB3 -274.3 / -267.8 |
+| 3x27 dowel trimmed | 235.8 mm3 | 189.0 | 190.9 |
+| R300 limb retainers Top / Bottom | 3640.9 / 4075.7 mm3 | 4267.5 / 4702.7 (+627) | 4259.9 / 4697.7 |
+| Tensioner (Gabriel's 11:13 root) | 15551.6 mm3 | 15597.5 (+46) | 15594.1 |
+| release block | class aluminium (name rule), look **tool steel** | class aluminium, look **7075** (`looks.js`) | 7075-T6 (SN), 39.48 mm3 (mesh 39.28) |
+| bolt + fletch | not in the mesh | 3455.0 + 556.6 mm3, hidden (shot.js draws them) | 3487.9 Ti-6Al-4V + 556.1 PLA |
+
+- `parts.json` has no alloy, only name-rule classes: the release block is `aluminium` (it was already, by the
+  `Trigger` rule); the 7075 shows in the realistic look, where `looks.js` had kept `TriggerReleaseBlock` on tool
+  steel. Changed to `al7075`.
+- The bolt and fletch had no class (magenta, and `test_va_look` forbids that): realistic keys `ti64` (new, display
+  choice) and `pla`. They are static CAD bodies at the rest pose, while `shot.js` already draws the same bolt, nock
+  groove and vanes from the bolt sim and moves it; `animate.js hideCadBolt()` keeps the CAD copies hidden, so the
+  twin looks as it did.
+
+### FE fields on the new set (`docs/cad/CAD-SYNC2/fe_remap_probe.py`, result `fe_remap_1212.json`)
+All 67 registered studies map onto `px2_2026-12-12` from the FE cache (no solve, into `scratch/`, nothing written in
+`data/fe_fields/`). Fields that would be wrong on the new CAD (simulated on the old shape):
+- **5 limb retainers** (Top x3, Bottom x2): the FE solid is the pre-R300 crown; twin vertices up to 6.3 mm from it
+  (0.03 mm on 12-07_final); Top_2/Top_3 fail the peak-value check (> 5 %).
+- **PlateMidarmV2 / _M** (FE-COCK rear stop): the relieved outline; part max 130.8 -> 103.8 MPa on the twin,
+  `_M` flagged `cad_glb_mismatch` (1.55 mm), `PlateMidarmV2` fails the peak-value check.
+- **TriggerReleaseBlock** (FE-TRIG L2): fails the peak-value check (117.6 -> 105.2 MPa on the twin mesh).
+- Tensioner: still within the tests' 0.5 mm (0.446 mm max) on the TENS-ROOT2 field; the 11:13 FE (margin 1.07) is
+  not a registered field.
+`tools/fe/test_fe.py` would fail on these, and `tests/test_fe_export.py::test_default_mesh_set_is_the_final_cad`
+pins `px2_2026-12-07_final`. So flipping `p2_pick` now breaks the merge suite in tests this task may not change.
 
 ## Session 3 (12-12, 11:14): Gabriel's Tensioner, re-validated
 
@@ -335,18 +392,39 @@ chamfer). Gabriel looks at the chamfer himself (coordinator 12-12 09:00); the CA
    check redefinition, not allowed). `sim`'s own table is left as it printed. The accept is by name
    (`CAD-SYNC2-tensioner-fe`), and it points here.
 
-## Next steps (phase 2)
+12. **Session 4: the twin's default left on `px2_2026-12-07_final`; the new set is committed and listed, not made the
+   default.** Alternatives: (a) flip `builds.p2_pick` and commit the 67 fields re-mapped onto the new set. That shows
+   stresses simulated on the old midarm, retainer and release-block shapes on the new ones (6.3 mm off at the
+   retainers), and it fails `tools/fe/test_fe.py` and `tests/test_fe_export.py` at merge, tests this task may not
+   edit; (b) flip and leave the fields stale: the FE colours go dark on every part. Kept: what passes every test and
+   changes nothing in the default view. Moving the default needs an FE refit of three studies and one test constant,
+   which is the coordinator's call (decision card).
+13. **The CAD bolt and fletch hidden in the viewer, not drawn as static CAD.** `shot.js` already draws that bolt from
+   the bolt sim (BOLT-NOCK groove, BOLT-VANES fletch) and moves it through the shot; a static CAD copy would stay on
+   the rail after the bolt leaves. Alternative: a hide group in the part map (`tools/twin_partmap.py`), which changes
+   the map format every committed map and `test_twin_partmap` read. Kept: a product-name rule in `animate.js`, like
+   the strings' `hide`. They also get realistic keys (`ti64`, `pla`) so no part is magenta.
+14. **The release block's realistic look is set to 7075, from the CAD read.** `looks.js` still had it on tool steel
+   (the 90MnCrV8 block). This is the CAD material change the lock allows; no other look changed.
+15. **Cushion parts and cam/slider outlines rebuilt for the new set** with their own tools (`twin_cushions`,
+   `cam_outline`, `slider_outlines`), as TWIN-COCK and TWIN-EXP2 did, since `cad_sync`'s map step does not run them.
 
-1. Coordinator: run the two accept commands of session 3 (section "Accept commands, session 3"). Dry run on a copy
-   (`docs/cad/CAD-SYNC2/dry_accept2.py`): after them the guard on the sync2 record reads **PASS**, and no part of
-   the record is missing from the reference.
-2. Phase 2 (next session of this task): `python -m tools.cad_sync cosmetic --record
-   data/cad_sync/records/2026-12-12_sync2.json` builds the mesh set `px2_2026-12-12`, part map and viewer check from
-   `PX2_2026-12-12_b.STEP`. Then check the twin by numbers: left cam tilt, cables in the knob grooves, midarm and
-   handle reliefs, release block 7075 in `parts.json`. Commit the set; check the CAD file list identical.
+## Next steps (after the coordinator's answer)
 
-Scratch, git-ignored, reusable:
-- `scratch/cad_sync/fe/Tensioner_2026-12-12_1113.jsonl` (the FE records: a re-run with the same tag reuses them);
-- `scratch/tens_sim.log`, `scratch/sync2.log` (full outputs of this session's runs);
-- `scratch/BoltGuide_2026-12-12.step`, `scratch/Tensioner_2026-12-12.step` (the 12-04 shape),
-  `scratch/PlateMidarmV2*_2026-12-12.step`.
+Done and committed: mesh set `px2_2026-12-12` (`data/meshes/`, `px2_twin/web/3d/meshes/`), `partmap_`,
+`cam_outline_`, `slider_outlines_px2_2026-12-12.json`, `index.json` ids, looks, sync2 record (committed by the
+coordinator).
+
+Left:
+1. `swivel_rule_px2_2026-12-12.json`: `python px2_twin/web/3d/checks/swivel_clearance.py --url <server> --mesh
+   px2_2026-12-12` (needs a warm app server; `scratch/viewer2.py` does it and the viewer's anim self-test with one
+   server). Needed before `p2_pick` moves: `test_motion.py` reads the rule of the p2_pick mesh.
+2. If the coordinator picks the FE refit: re-solve (or re-tag) FE-COCK's midarm rear-stop pair, the five limb
+   retainer studies (crown R300) and FE-TRIG's release block L2 on the 12-12 shapes; then `python -m tools.fe
+   export-all` with `p2_pick` moved to `px2_2026-12-12`, `python -m tools.fe.mesh_edges`, and the one-line change
+   of `FINAL` in `tests/test_fe_export.py` (authorised by the coordinator), then `test_fe_*`, `tools/fe/test_fe.py`,
+   `px2_twin/web/3d` tests. The scratch re-map (`docs/cad/CAD-SYNC2/fe_remap_probe.py`, about 15 min, no solve) shows
+   the other 59 fields map as before.
+
+Scratch, git-ignored, reusable: `scratch/fe_remap/out/` (the 67 fields on 12-12), `scratch/phase2.log`,
+`scratch/viewer2.log`.
