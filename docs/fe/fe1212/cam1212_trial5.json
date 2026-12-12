@@ -1,7 +1,7 @@
 {
  "task": "FE-1212",
- "what": "cam 154 gr shot on Gabriel's saved LeftCam 12-12 16:06 (four R0.5/groove spots)",
- "step": "docs/fe/inputs/LeftCam_2026-12-12_b.step",
+ "what": "cam 154 gr shot on LeftCam_2026-12-12_trial5.step (PX2_CAM_TRIAL=3.214034,15.996704,4.5,0.6,0.3)",
+ "step": "docs/fe/inputs/LeftCam_2026-12-12_trial5.step",
  "sy_MPa": 503.0,
  "label": "simulated",
  "mass": {
@@ -17,7 +17,7 @@
    "Izz_com_g_mm2": 5808.66,
    "Izz_axle_g_mm2": 6557.03
   },
-  "new_LeftCam_2026-12-12_b": {
+  "new_LeftCam_2026-12-12_trial5": {
    "volume_mm3": 6240.359,
    "mass_g": 17.5354,
    "com_part_mm": [

@@ -299,7 +299,7 @@ def mass_props() -> dict:
     from docs.fe.cam.cam_geom import build_leftcam_B
     from docs.fe.fe1212.cam1212_geom import build_leftcam1212_B
     out = {}
-    for tag, b in (("old_LeftCam.step", build_leftcam_B), ("new_LeftCam_2026-12-12_b", build_leftcam1212_B)):
+    for tag, b in (("old_LeftCam.step", build_leftcam_B), ("new_" + (Path(CAM_STEP).stem if CAM_STEP else "LeftCam_2026-12-12_b"), build_leftcam1212_B)):
         gmsh.initialize()
         gmsh.option.setNumber("General.Terminal", 0)
         try:
@@ -322,8 +322,10 @@ def mass_props() -> dict:
 def main() -> None:
     which = sys.argv[1] if len(sys.argv) > 1 else "E35"
     res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    res.update(task="FE-1212", what="cam 154 gr shot on Gabriel's saved LeftCam 12-12 16:06 (four R0.5/groove spots)",
-               step="docs/fe/inputs/LeftCam_2026-12-12_b.step", sy_MPa=SY, label="simulated")
+    res.update(task="FE-1212", what=("cam 154 gr shot on Gabriel's saved LeftCam 12-12 16:06 (four R0.5/groove spots)"
+                                     if not CAM_STEP else f"cam 154 gr shot on {Path(CAM_STEP).name}"
+                                     + (f" (PX2_CAM_TRIAL={os.environ.get('PX2_CAM_TRIAL')})" if TRIAL else "")),
+               step=CAM_STEP or "docs/fe/inputs/LeftCam_2026-12-12_b.step", sy_MPa=SY, label="simulated")
     if "mass" not in res:
         res["mass"] = mass_props()
         print(json.dumps(res["mass"]), flush=True)
