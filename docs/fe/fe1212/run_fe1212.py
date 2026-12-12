@@ -111,12 +111,15 @@ def _save(key: str, val: dict) -> None:
     OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
 
 
-def run_ret() -> None:
+def run_ret(parts=RET_PARTS) -> None:
     lc = load_cases()["latched_E40"]
-    for part in RET_PARTS:
+    for part in parts:
         c = ret_case_1212(part, lc)
         print(f"--- {c['name']}", flush=True)
         r = fe.checkpoint_solve(CKPT, c["name"], c, where=WHERE, post_fn=post, timeout_s=5400)
+        if r.get("status") != "ok":  # another process of this task is solving it: leave it to that one
+            print(f"    {c['name']}: {r.get('status')} elsewhere, skipped here", flush=True)
+            continue
         _save(c["name"], dict(part=part, fe_key=r["key"], where=WHERE, crown_N=lc["crown_N"], contact_s=[S0, S1],
                               load_source=lc["source"] + "; band from data/fe_fields/limb_root/root_full_E40.json",
                               **post(r), warnings=r.get("warnings") or []))
@@ -169,6 +172,8 @@ if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
     if which in ("ret", "all"):
         run_ret()
+    if which == "ret_parts":
+        run_ret(tuple(sys.argv[2:]))
     if which in ("midarm", "all"):
         run_midarm()
     print("=== done", flush=True)

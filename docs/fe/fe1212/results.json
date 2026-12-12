@@ -1,0 +1,44 @@
+{
+ "task": "FE-1212",
+ "solves": {
+  "fe1212_TopRet1_latched_E40": {
+   "part": "TopCylLimbRetainer#1",
+   "fe_key": "dd8db87c049ed2a5",
+   "where": "local",
+   "crown_N": 637.3381254911505,
+   "contact_s": [
+    20.2,
+    24.5
+   ],
+   "load_source": "docs/strings/clamp_edge_pick_results.json results.asis_E40.states.full; band from data/fe_fields/limb_root/root_full_E40.json",
+   "peak_vm": 105.46200805495835,
+   "peak_at": [
+    -259.90575073718855,
+    75.27375253127836,
+    32.05884473095826
+   ],
+   "u": 0.3821087248368056,
+   "converged": true,
+   "change_pct": 0.12018518656269173,
+   "eq_err_pct": 9.936191631425744e-06,
+   "eq_ok": true,
+   "unmasked": {
+    "vm": 106.52762767056628,
+    "at": [
+     -270.4458136250357,
+     64.89109790592573,
+     31.449083227558038
+    ]
+   },
+   "n_nodes": 106520,
+   "peaks_by_pass": [
+    103.63,
+    105.34,
+    105.46
+   ],
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 106.5 MPa at (-270.45, 64.89, 31.45) mm (dist clamp 5.55 mm, contact n/a) EXCEEDS peak_in 105.5 MPa \u2014 check peak_in selector bounds"
+   ]
+  }
+ }
+}
