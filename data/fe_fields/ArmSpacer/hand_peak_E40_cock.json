@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "ArmSpacer#1",
- "mesh_set": "px2_2026-12-07_final",
- "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "mesh_set": "px2_2026-12-12",
+ "glb_sha256": "eaccb1adf0314ff3a39e92401973b271e44c9fdecb1e9a80af64b8e5128b2ebb",
  "n_vertices": 552,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "e56805d0a8c136de7e02d3470ab09f1538234f093ec278f0bf5211557c3ca1d6",
+ "vertices_sha256": "95623bee9a594912d6db353bc5745f7f8029bf4aa377c70d80d7fe863038d061",
  "load_case": "hand_peak_E40_cock",
  "case_group": "latched",
  "load_applied": "hand force 105.4 N on the top face (fingers pulling the lever), both end faces clamped to the lever plates; carriage_statics p2_pick hand peak, E35 x 40/35",
@@ -185,6 +185,15 @@
    ]
   }
  ],
+ "tensor_order": [
+  "xx",
+  "yy",
+  "zz",
+  "xy",
+  "yz",
+  "zx"
+ ],
+ "tensor_units": "MPa",
  "governing_peak": {
   "fe_vm_MPa": 2.57,
   "fe_at_B": [
@@ -221,7 +230,7 @@
  "check": {
   "nearest_vertex_to_fe_peak_mm": 1.545,
   "peak_gap_mm": 0.005,
-  "peak_surface_dist_mm": 0.0049,
+  "peak_surface_dist_mm": 0.0048,
   "element_size_at_peak_mm": 0.391,
   "peak_within_one_element": true,
   "peak_value_diff_pct": 0.02,
@@ -229,19 +238,10 @@
   "peak_projected_to_vertex": false,
   "n_matching_points": 50,
   "n_surface_points": 527,
-  "max_rel_diff_pct": 0.08,
-  "p95_rel_diff_pct": 0.08,
+  "max_rel_diff_pct": 0.02,
+  "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.126
- },
- "unmasked_part_max": {
-  "vm_MPa": 4.87,
-  "at_B": [
-   -5.97,
-   -4.5,
-   -1.801
-  ],
-  "n_masked_vertices": 25
  },
  "bc_regions": [
   {
@@ -332,8 +332,6 @@
     99,
     100,
     101,
-    102,
-    103,
     104,
     105,
     106,
@@ -451,13 +449,9 @@
     218,
     219,
     220,
-    221,
-    222,
     223,
     224,
     225,
-    226,
-    227,
     228,
     229,
     230,
@@ -490,7 +484,6 @@
     257,
     258,
     259,
-    260,
     261,
     262,
     263,
@@ -546,7 +539,6 @@
     313,
     314,
     315,
-    316,
     317,
     318,
     319,
@@ -583,8 +575,6 @@
     350,
     351,
     352,
-    353,
-    354,
     355,
     356,
     357,
@@ -704,5 +694,14 @@
     551
    ]
   }
- ]
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 4.87,
+  "at_B": [
+   -5.97,
+   -4.5,
+   -1.801
+  ],
+  "n_masked_vertices": 25
+ }
 }
