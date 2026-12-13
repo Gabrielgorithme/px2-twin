@@ -4,6 +4,16 @@
 
 This file is the only place where Gabriel's decisions live for Run 2. A decision written here stays decided: do not re-derive it for its own sake. It is reopened only under section 0, when your own result shows it no longer holds.
 
+## Gabriel's own rules (12-13)
+Gabriel, 12-13: "my rules are : scientifically honest, looks like I want. You can take care of formalizing them, but those
+formalized rules shouldn't override mine later".
+1. **Scientifically honest.** Numbers say what was computed, measured or assumed, and how sure they are; a failing or
+   unconverged result is reported as it is.
+2. **Looks like he wants.** The twin's look is his (the 12-09 lock).
+The rest of this file is a formalization of these two rules and of his decisions about the bow. When a formalized rule
+seems to work against either of them, or against something he asks for directly, bring it to him with the conflict in
+plain words: he decides, and the formal rule does not win by default.
+
 ## 0. How choices get made (Gabriel, 12-03)
 **Current goal (Gabriel, 12-03 20:15):** a 3D digital twin with plenty of important simulations, all correct, with components optimised and ready to manufacture. Things that don't matter for the twin's simulations are set aside for now (shop logistics, ordering, the low-load test trigger, bench paperwork beyond what calibrates the twin). When a task has a choice of where to spend effort, spend it on simulation correctness and component optimisation.
 
