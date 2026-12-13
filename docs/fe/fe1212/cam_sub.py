@@ -42,11 +42,27 @@ if os.environ.get("PX2_SUB_BOX"):  # session 15: "x0,y0,x1,y1" frame B; density 
     _bx = [float(v) for v in os.environ["PX2_SUB_BOX"].split(",")]
     BOX = [[_bx[0], _bx[1], Z_LO], [_bx[2], _bx[3], Z_HI]]
     BOX_OUT = [[_bx[0] - 1.0, _bx[1] - 1.0, Z_LO], [_bx[2] + 1.0, _bx[3] + 1.0, Z_HI]]
-R_H1CUT = 8.1
+R_H1CUT = float(os.environ.get("PX2_SUB_RH1", "8.1"))
+# session 21: PX2_SUB_ZSTEP (part z) stops the H1 cylinder cut at that height: above it the submodel keeps the solid
+# inside r_h1 and the cut is the plane z = ZSTEP (inside r_h1). The edge-211 spot (part z ~0) lies 0.09-0.16 mm off
+# the r 8.1 cylinder; the cable load (item 12) sits at part z <= -0.62, so a step at -0.62 keeps it out.
+Z_STEP = (ZB0 + float(os.environ["PX2_SUB_ZSTEP"])) if os.environ.get("PX2_SUB_ZSTEP") else None
+
+
+def d_h1_cut(X: np.ndarray, r_h1: float = R_H1CUT, z_step: float | None = None) -> np.ndarray:
+    """Distance (mm) from frame-B points to the H1 cut: the cylinder r_h1, or with z_step the cylinder below z_step
+    and the plane z_step inside r_h1 (points in the kept solid only)."""
+    z_step = Z_STEP if z_step is None else z_step
+    rr = np.hypot(X[:, 0] - R.H1_C_B[0], X[:, 1] - R.H1_C_B[1]) - r_h1
+    if z_step is None:
+        return np.abs(rr)
+    dz = X[:, 2] - z_step
+    return np.where(dz <= 0, np.abs(rr), np.where(rr <= 0, np.abs(dz), np.hypot(rr, dz)))
+EXTRA_KEEP_MM = 0.5  # session 21: extra-ball readings skip nodes this close to a cut face
 SUB_SPOTS = ("floor_lobe_R02", "corner1_new", "r22_corner1")
 
 
-def build_cam_sub(gmsh, step: str, box: list, r_h1: float = R_H1CUT) -> None:
+def build_cam_sub(gmsh, step: str, box: list, r_h1: float = R_H1CUT, z_step: float | None = None) -> None:
     from docs.fe.fe1212.cam1212_geom import build_leftcam1212_B
     occ = gmsh.model.occ
     build_leftcam1212_B(gmsh, step=step)
@@ -54,7 +70,8 @@ def build_cam_sub(gmsh, step: str, box: list, r_h1: float = R_H1CUT) -> None:
     (x0, y0, z0), (x1, y1, z1) = box
     b = occ.addBox(x0, y0, z0, x1 - x0, y1 - y0, z1 - z0)
     h1 = R.H1_C_B
-    c = occ.addCylinder(float(h1[0]), float(h1[1]), z0, 0.0, 0.0, z1 - z0, r_h1)
+    zt = (z_step if z_step is not None else z1)
+    c = occ.addCylinder(float(h1[0]), float(h1[1]), z0, 0.0, 0.0, zt - z0, r_h1)
     cut, _ = occ.cut([(3, b)], [(3, c)])
     out, _ = occ.intersect(vols, cut)
     occ.synchronize()
@@ -77,7 +94,7 @@ def _planes_cut(box: list, r_h1: float) -> set:
         gmsh.initialize()
         gmsh.option.setNumber("General.Terminal", 0)
         try:
-            build_cam_sub(gmsh, R.CAM_STEP, box, r_h1)
+            build_cam_sub(gmsh, R.CAM_STEP, box, r_h1, Z_STEP)
             found = set()
             for _, tag in gmsh.model.getEntities(2):
                 bb = gmsh.model.getBoundingBox(2, tag)
@@ -98,7 +115,12 @@ def cut_faces(box: list, r_h1: float = R_H1CUT) -> list[dict]:
     lo, hi = [x0 - 0.1, y0 - 0.1, z0 - 0.1], [x1 + 0.1, y1 + 0.1, z1 + 0.1]
     planes = [(a, v) for a, v in (("x", x0), ("x", x1), ("y", y0), ("y", y1)) if (a, v) in _planes_cut(box, r_h1)]
     sel = [{"plane": [a, v], "tol": 0.02, "box": [lo, hi]} for a, v in planes]
-    sel.append({"cyl": [R.H1_C_B.tolist(), [0.0, 0.0, 1.0], r_h1], "tol": 0.02, "box": [lo, hi]})
+    if Z_STEP is None:
+        sel.append({"cyl": [R.H1_C_B.tolist(), [0.0, 0.0, 1.0], r_h1], "tol": 0.02, "box": [lo, hi]})
+    else:
+        sel.append({"cyl": [R.H1_C_B.tolist(), [0.0, 0.0, 1.0], r_h1], "tol": 0.02,
+                    "box": [lo, [hi[0], hi[1], Z_STEP + 0.005]]})
+        sel.append({"plane": ["z", Z_STEP], "tol": 0.005, "box": [lo, hi]})
     return sel
 
 
@@ -110,7 +132,10 @@ def check_no_loads(box: list, r_h1: float = R_H1CUT) -> list[str]:
     fixes = R.cam_loads.build_fix_list(mode="frictionless_pin")
     (x0, y0, z0), (x1, y1, z1) = box
     g = np.mgrid[x0:x1:0.1, y0:y1:0.1, ZB0 - 4.5:ZB0 + 4.5:0.1].reshape(3, -1).T
-    g = g[np.hypot(g[:, 0] - R.H1_C_B[0], g[:, 1] - R.H1_C_B[1]) >= r_h1]
+    keep = np.hypot(g[:, 0] - R.H1_C_B[0], g[:, 1] - R.H1_C_B[1]) >= r_h1
+    if Z_STEP is not None:
+        keep |= g[:, 2] > Z_STEP
+    g = g[keep]
     hits = []
 
     def takes(s: dict) -> np.ndarray:
@@ -162,7 +187,9 @@ def surface_tubes(h: float, slope: float = 1.30, half: float = 0.05) -> list[str
 def make_sub(name: str, gkey: str, box: list, balls: list[dict]) -> dict:
     return dict(
         name=name,
-        geometry={"py": "docs.fe.fe1212.cam_sub:build_cam_sub", "args": {"step": R.CAM_STEP, "box": box}},
+        geometry={"py": "docs.fe.fe1212.cam_sub:build_cam_sub", "args": dict(step=R.CAM_STEP, box=box, **(
+            {} if R_H1CUT == 8.1 else {"r_h1": R_H1CUT}), **({} if Z_STEP is None else {"z_step": Z_STEP}))},
+        # r_h1 / z_step only off-default: the old cache keys hold
         material="7075-T6", h=0.6, h_peak=None, curvature=0, second_order_linear=1, high_order_optimize=0,
         # session 15: PX2_SUB_TUBES_A=1 keeps density A's tubes for B (B halves h in the balls only): halving the
         # tubes along the whole round took B past 9 GB even in a 3 x 3.9 mm box
@@ -179,8 +206,7 @@ def spots(r, box: list, keep_mm: float = 0.8) -> dict:
     f = r.fields()
     X = f["nodes"]
     (x0, y0, _), (x1, y1, _) = box
-    dcut = np.minimum.reduce([X[:, 0] - x0, x1 - X[:, 0], X[:, 1] - y0, y1 - X[:, 1],
-                              np.hypot(X[:, 0] - R.H1_C_B[0], X[:, 1] - R.H1_C_B[1]) - R_H1CUT])
+    dcut = np.minimum.reduce([X[:, 0] - x0, x1 - X[:, 0], X[:, 1] - y0, y1 - X[:, 1], d_h1_cut(X)])
     Xp = R.B_to_part(X)
     out = {}
     for k, m in R.spot_masks(Xp).items():
@@ -203,7 +229,7 @@ def cut_stress(r, g, box: list) -> dict:
     X = f["nodes"]
     (x0, y0, _), (x1, y1, _) = box
     dcut = np.minimum.reduce([np.abs(X[:, 0] - x0), np.abs(x1 - X[:, 0]), np.abs(X[:, 1] - y0), np.abs(y1 - X[:, 1]),
-                              np.abs(np.hypot(X[:, 0] - R.H1_C_B[0], X[:, 1] - R.H1_C_B[1]) - R_H1CUT)])
+                              d_h1_cut(X)])
     idx = np.nonzero(dcut < 0.02)[0]
     fg = g.fields()
     _, jg = cKDTree(fg["nodes"]).query(X[idx])
@@ -248,12 +274,18 @@ def main() -> None:
         if extra:
             ff = r.fields()
             res[dens]["extra_spots"] = []
+            # session 21: the nodes on or near a cut face carry the imposed global displacement and read high (the
+            # trial 17 edge-211 "456 -> 1001 MPa" sat on the H1 cut, d_cut 0.000): leave them out, as spots() does
+            Xe = ff["nodes"]
+            dcut_e = np.minimum.reduce([Xe[:, 0] - box[0][0], box[1][0] - Xe[:, 0], Xe[:, 1] - box[0][1],
+                                        box[1][1] - Xe[:, 1], d_h1_cut(Xe)])
             for e, eb in zip(extra, extra_B):
                 d = np.linalg.norm(ff["nodes"] - np.array(eb), axis=1)
-                idx = np.nonzero(d < 0.3)[0]
+                idx = np.nonzero((d < 0.3) & (dcut_e > EXTRA_KEEP_MM))[0]
                 j = int(idx[np.argmax(ff["vm"][idx])]) if len(idx) else None
                 res[dens]["extra_spots"].append(dict(
-                    centre_part=e, n_nodes=int(len(idx)),
+                    centre_part=e, n_nodes=int(len(idx)), keep_mm=EXTRA_KEEP_MM,
+                    d_cut_mm=round(float(dcut_e[j]), 3) if j is not None else None,
                     vm_MPa=round(float(ff["vm"][j]), 2) if j is not None else None,
                     at_B=[round(float(v), 4) for v in ff["nodes"][j]] if j is not None else None,
                     at_part=[round(float(v), 3) for v in R.B_to_part(ff["nodes"][j:j + 1])[0]] if j is not None else None))
