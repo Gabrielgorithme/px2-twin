@@ -9,6 +9,7 @@ trial 13's cached pass 1 (7d722f28235479d0), rebuilt here and checked by its key
   dry_fire_EA300_b_plastic: the pass-0 mesh, FE-CAM's DRY-PAST b EA 300 loads, 7075-T6 plastic, one mesh (as FE-CAM)
 
   run under the lock: PX2_LOCK_COMMIT_GB=6 python docs/fe/fe1212/fine_lock_run.py docs/fe/fe1212/cam_twin_fields.py
+  dry fire on Winder: PX2_DRY_WHERE=winder python docs/fe/fe1212/cam_twin_fields.py
   key check only:     python docs/fe/fe1212/cam_twin_fields.py --keys
 """
 
@@ -74,9 +75,10 @@ def main() -> None:
                note="Gabriel's LeftCam_2026-12-13_gabriel.step = trial 13 STEP (same solid); shot = trial 13 pass 1")
     for name in ("shot_154gr_E35_p2_sized", "latched_E35_p2_sized", "dry_fire_EA300_b_plastic"):
         c, tf, lc = cs[name]
-        if name in res.get("cases", {}) and res["cases"][name]["fe_key"] == keys[name]:
+        w = os.environ.get("PX2_DRY_WHERE", where) if name.startswith("dry") else where  # coordinator 17:28: Winder back
+        if name in res.get("cases", {}) and res["cases"][name]["fe_key"] == case_key(c, where=w):
             continue
-        r = fe.solve(c, where=where, timeout_s=R.TIMEOUT)
+        r = fe.solve(c, where=w, timeout_s=7200 if w == "winder" else R.TIMEOUT)
         eq = C.check_equilibrium(r, tf, lc, c["loads"], fix_mode="frictionless_pin")
         sp = R.spots(r)
         rec = dict(fe_key=r["key"], name=c["name"], where=r.get("where"), n_nodes=r["n_nodes"], mem_GB=round(float(r["mem_GB"]), 2),
