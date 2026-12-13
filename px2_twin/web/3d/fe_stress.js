@@ -75,10 +75,12 @@ export const FE_VERT_MAIN = `
 #if FE_MODE == 1
   vFeU = feU * uFeScale;
 #elif FE_MODE == 13
-  if (uFeMv > 0.5) {
+  vFeU = feU * uFeScale;
+  // the moving code sits in a loop that runs once for a moving material (uFeMv 1) and never for a baked one: a loop
+  // header is a real jump even where both sides of an if run under lane masks (SwiftShader), so a baked material
+  // does no texel fetch and draws at mode 1's cost
+  for (int feMvOn = 0; feMvOn < int(uFeMv + 0.5); feMvOn++) {
 ${FE_MV_VERT_MAIN}
-  } else {
-    vFeU = feU * uFeScale;
   }
 #elif FE_MODE == 3
 ${FE_MV_VERT_MAIN}
