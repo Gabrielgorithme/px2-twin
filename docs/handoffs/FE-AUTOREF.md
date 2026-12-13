@@ -13,19 +13,23 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
 - **Sharp corners are not chased:** a sharp step gives 167.5 → 327.6 → 567.1 MPa as h goes 4.1 → 0.82 → 0.20 mm.
   The loop records it as `not_converged`, masks it and converges on what is left. If the final peak sits right at the
   edge of such a spot, the convergence line says it is the corner's tail, not a fillet value.
-- **Real cases:** not finished. Both ran on this PC (Winder had FE-MOVE3's queue ahead of every round) and both stopped
-  at this PC's memory cap (140 000 nodes, about 3 GB) before the loop's own 3 % check:
+- **Real cases (simulated, this PC; Winder's queue held other tasks' solves for the whole session):**
   - **FE-CAM shot (154 gr E35 p2_sized), hand-tuned 498.3 MPa at the H1 root (key 13c2067c4c68972d, 88 485 nodes,
-    Winder 177 s, 2.06 GB):** adaptive 246.0 → 377.6 → 491.8 MPa in 3 rounds, peak 0.43 mm from the hand one, −1.3 %
-    (at the hand peak's spot −1.7 %; at the adaptive spot the two meshes agree to 0.4 %). h at the peak 0.063 mm;
-    94 212 nodes, 2.26 GB, 570 s in all on this PC. The next round needs ~263 000 nodes: Winder.
+    Winder 177 s, 2.06 GB): the loop converged by itself**, 246.0 → 377.6 → 491.8 → 499.5 → 497.1 MPa in 5 rounds,
+    −0.48 % between h 0.042 and 0.026 mm at the peak. **497.1 MPa, −0.24 % from the hand peak, 0.15 mm from it** (the
+    hand mesh at the same spot: 498.3). Final round 138 723 nodes, **3.21 GB** ccx (a little over the 3 GB guide: the
+    local `max_nodes` 140 000 is just at the edge), **1 283 s in all** (5 rounds, this PC) against the hand run's 177 s
+    on Winder. Final key 25f656b7a6436323.
   - **FE-1212 trial 13 shot, hand-tuned 334.3 MPa at the H1 root (key 7d722f28235479d0, 190 279 nodes, this PC 290 s,
-    3.93 GB):** adaptive 309.4 → 305.6 MPa in 2 rounds (53 678 nodes, 0.91 GB, 75 s). Round 1 refined the spot at
-    (−69.93, 95.39, 23.32) first (305.6 MPa; the hand mesh there 323.3); the H1 root is still at 294.7 (−11.9 %): not
-    refined yet. The next round needs ~179 000 nodes: Winder.
-  So the hand-free loop reaches FE-CAM's converged peak in the right place, but the acceptance line (both cases within
-  3 % *and* converged by the loop) is not met yet. The adaptive meshes are 2–3× larger than the hand tubes for the
-  same accuracy (the size field refines every element above 0.6 × the peak; the tubes only the fillet line).
+    3.93 GB):** **not converged yet.** 309.4 → 305.6 → 326.5 MPa (round 2
+    found the H1 root, focused) → round 3 (focused, 72 592 nodes, 1.26 GB, 208 s) reads **331.7 MPa at the H1 root
+    (−0.8 % from the hand value; +1.6 % from round 2)** but its peak, 443.9 MPa at (−65.19, 68.45, 23.32), is a mesh
+    artifact next to a small CAD face where gmsh made slivers (the hand mesh there: 271.0, round 2: 287.5). Rounds
+    0–3: 401 s in all, max 1.26 GB. The run was stopped before round 4 at the coordinator's request (no local solve
+    that may pass 3 GB; Winder is free until 12-15 17:00). `results.json` still holds the earlier 2-round FE-1212
+    entry; the numbers here are from the round caches (keys below).
+  - Both runs flag a `peak_in` blind spot at (−63.05, 73.70, 23.32) (FE-CAM 582 MPa adaptive, 612.7 MPa on the hand
+    mesh): the case's own `peak_in` leaves that spot out, so it is the case's choice, not the loop's.
 
 ## What was built
 - `tools/fe/adapt.py`: the loop, the per-element estimate, the size field (gmsh PostView background field from a size
@@ -71,20 +75,44 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
 8. **The real cases ran on this PC, not Winder:** three FE-MOVE3 solves were queued ahead of every one of my rounds.
    The node cap here keeps ccx near 3 GB (CLAUDE.md), and that cap is what stopped both cases.
 
-## Next steps
-Done and committed: the loop, the tests, the CALCULIX.md section, the proof script; textbook proofs and the partial
-real cases in `docs/fe/autoref/results.json`. Left: the two real cases run to the loop's own convergence, on Winder.
+9. **Focus instead of stopping when a round is too heavy (continuation 1).** When the next round would need more than
+   `max_nodes`, the loop now refines only elements at >= 0.75 x peak, by a halving (`focus_frac`, `focus_cut`), and
+   stops only if even that is too big. Offline on FE-CAM's round 2: plain round 3 ~350 000 raw (≈217 000 corrected),
+   halving only 188 000, frac 0.75 + halving 144 000 raw; it took 70 721. Alternatives: change the default `frac` or
+   `min_cut` (rejected: it changes the textbook rounds; a first version that focused from the second round on moved
+   the Kirsch peak node 0.076 mm off the hole edge, failing the 0.05 mm test, which stays as it is), or wait for
+   Winder (its queue held other tasks' solves all session). Below `max_nodes` nothing changes, so the five textbook
+   checks keep their rounds and keys.
+10. **No same-place condition on focus, and "same place" includes the last round's ridge.** On FE-CAM the peak walks
+    along the H1 fillet root as h shrinks (−61.15 → −59.65 → −60.23 → −59.93 mm in x, 0.3–1.5 mm a round) while the
+    value settles (499.5 → 497.1 MPa); the old rule (within 3 h, 0.13 mm at the end) never called two rounds the same
+    spot. Now two peaks are also the same spot when the last round's mesh already had >= (1 − tol) x its peak within
+    its own h of the new peak. A wrong spot would show a drop there, so it does not pass a moving hot spot off as
+    converged. Alternative: a fixed 1 mm radius (rejected: arbitrary, and too wide for the textbook bars).
+11. **The node estimate is corrected by the measured/raw ratio** of the last round (the first version divided by the
+    already-corrected estimate, which compounded).
+12. **Sliver re-mesh: a slight size change (×0.8, 1.6, 0.6, 1.25, 0.5 from the round's own field), not repeated
+    halving.** On FE-1212 round 3, halving four times grew the flat elements at (−64.85, 69.13, 23.32) from 38 to 2 392;
+    the hand case had two 0.06 mm balls ~1 mm from there for the same small CAD face. The CALCULIX.md advice for a flat
+    element is "change h slightly".
+13. **`ADAPT_VERSION` 1.7**: each loop-logic change above bumped it, so no stale loop record replays (one did, once,
+    with the same version: the first focus test replayed a record of the abandoned variant).
 
-1. When Winder's queue is short (`C:/PX2work/fe_cache/_winder_queue/`), from the worktree:
-   `PYTHONPATH=. C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -u -m docs.fe.autoref.run_proof cam fe1212 > scratch/autoref_winder.log 2>&1`
-   (Winder is the default there, `max_nodes` 420 000, about 15 GB on Winder). Winder rounds have their own keys (local
-   ones carry "local" in the key), so they start at round 0: about 4–5 rounds each, a few minutes a round.
-2. FE-1212 needs its geometry module and STEP: from main once FE-1212 merges, else
-   `git show run2/FE-1212:docs/fe/fe1212/cam1212_geom.py > scratch/fe1212/cam1212_geom.py` and
-   `git show run2/FE-1212:docs/fe/inputs/LeftCam_2026-12-12_trial13.step > scratch/fe1212/LeftCam_2026-12-12_trial13.step`.
-3. Local round keys (this PC): FE-CAM e14d00634014ed15 → d9c990843507c201 → d4c8f65e07c50e43; FE-1212
-   8c3d5be17868272f → b24131621308e7bd.
-4. If the loop is still too heavy on Winder, the lever is `frac` (0.6 → 0.75 cut FE-CAM's round-2 estimate from
-   ~167 000 to ~120 000 nodes, offline check) or a smaller cut per round (`min_cut` 0.25 → 0.4). Change a default only
-   with the textbook tests re-run.
-5. Then put the converged numbers, time and memory against the hand runs in the summary above.
+## Next steps
+Done and committed: the loop, focus fallback, ridge rule, sliver re-mesh, tests (53 passed, 4 Winder-only skipped),
+CALCULIX.md; Kirsch, fillet, sharp step and **FE-CAM converged by the loop (497.1 MPa, −0.24 %)**. Left: FE-1212.
+
+1. FE-1212 on Winder only (coordinator 12-13 20:10: nothing over ~3 GB locally; the runner is free until 12-15 17:00):
+   `PYTHONPATH=. C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -u -m docs.fe.autoref.run_proof fe1212 > scratch/autoref_1212.log 2>&1`
+   (Winder default, `max_nodes` 420 000; its rounds have their own keys, round 0 starts fresh). Geometry: from main
+   once FE-1212 merges, else `git show run2/FE-1212:docs/fe/fe1212/cam1212_geom.py > scratch/fe1212/cam1212_geom.py`
+   and `git show run2/FE-1212:docs/fe/inputs/LeftCam_2026-12-12_trial13.step > scratch/fe1212/LeftCam_2026-12-12_trial13.step`
+   (both are in this worktree's scratch/ now).
+2. Watch the spot (−65.19, 68.45, 23.32): if the loop keeps chasing it, it is the sliver face (hand mesh 271 MPa).
+   The fix to try is in `_SLIVER_FACTORS` / `_patch_size_field` (tools/fe/adapt.py): e.g. after a sliver patch, keep
+   that spot's elements out of the next round's candidates, or exclude flat-neighbour elements from the peak read.
+   The H1 root (−60.72, 71.16, 23.30) must end within 3 % of 334.3 MPa.
+3. Local round keys (this PC): FE-CAM e14d00634014ed15 → d9c990843507c201 → d4c8f65e07c50e43 → 0caa994e53fd4d35 →
+   25f656b7a6436323 (converged); FE-1212 8c3d5be17868272f → b24131621308e7bd → 2d5335f652d77220 → 40dbcbe6ed5af619.
+4. Then put FE-1212's converged number, time and memory in the summary above, and re-run
+   `python -m docs.fe.autoref.run_proof fe1212` once more so `results.json` holds it.

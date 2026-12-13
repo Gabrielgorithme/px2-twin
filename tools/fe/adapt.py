@@ -41,6 +41,7 @@ ADAPT_VERSION = "1.7"  # part of the loop record's key (_adapt/<key>/adapt.json)
 DEFAULT_ADAPT = dict(tol_pct=3.0, max_rounds=7, h_min=None, frac=0.6, tau=0.03, grade=0.8, max_nodes=700_000,
                      min_cut=0.25, peak_halo=3.0, singular_ratio=0.6, focus_frac=0.75, focus_cut=0.5)
 _EDGES = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
+_SLIVER_FACTORS = (0.8, 1.6, 0.6, 1.25, 0.5)   # size scale at a sliver, per re-mesh attempt
 
 
 def _sf_dir() -> Path:
@@ -78,14 +79,14 @@ def _save_size_field(xyz: np.ndarray, hh: np.ndarray) -> str:
     return sha
 
 
-def _patch_size_field(sha: str, at, n_h: float = 3.0) -> str:
-    """Halve the sizes of size field `sha` within n_h local sizes of `at` (a sliver there); returns the new sha."""
+def _patch_size_field(sha: str, at, n_h: float = 3.0, factor: float = 0.5) -> str:
+    """Scale the sizes of size field `sha` within n_h local sizes of `at` (a sliver there); returns the new sha."""
     with np.load(_sf_dir() / f"{sha}.npz") as z:
         xyz, hh = z["xyz"].astype(np.float64), z["h"].astype(np.float64)
     d = np.linalg.norm(xyz - np.asarray(at, float), axis=2)
     h_loc = float(hh.ravel()[int(np.argmin(d))])
     near = d <= max(n_h * h_loc, 1e-6)
-    hh[near] *= 0.5
+    hh[near] *= factor
     return _save_size_field(xyz, hh)
 
 
@@ -230,20 +231,24 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
         if nc:
             ck["not_converged"] = nc
         halved = False
-        for attempt in range(3):
+        sha0 = sha
+        for attempt in range(6):
             try:
                 r = solve(ck, where=where, cache=cache, quiet=True, timeout_s=timeout_s)
                 break
             except FEError as e:
                 msg = str(e)
                 m_flat = re.search(r"flat element\(s\) near \[([-0-9.eE]+), ([-0-9.eE]+), ([-0-9.eE]+)\]", msg)
-                if sha and m_flat and attempt < 2:
+                if sha0 and m_flat and attempt < 5:
                     # a sliver tet of the new size field: halve the sizes around it and mesh again (what CALCULIX.md
                     # tells a person to do with a refine ball)
                     at = [float(m_flat.group(i)) for i in (1, 2, 3)]
-                    sha = _patch_size_field(sha, at)
+                    # a slight change of the sizes there, each from the round's own field (CALCULIX.md: "change h
+                    # slightly"); halving again and again made it worse on FE-1212 (38 -> 2392 flat elements)
+                    fct = _SLIVER_FACTORS[attempt]
+                    sha = _patch_size_field(sha0, at, factor=fct)
                     ck["size_field"] = sha
-                    mesh_notes.append(f"round {k}: sliver near {at}: sizes halved within 3 local h, re-meshed")
+                    mesh_notes.append(f"round {k}: sliver near {at}: sizes x{fct:g} within 3 local h, re-meshed")
                     if not quiet:
                         print(f"[adapt] {mesh_notes[-1]}", flush=True)
                     continue
