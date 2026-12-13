@@ -1,6 +1,6 @@
 # FE-MOVE3: moving loads on the two outer plates (SliderBody_OutPlateV2 and its mirror)
 
-**Status (session 2, 12-13 20:15): cycle peak converged in CalculiX (264.9 MPa, u 0.960, margin 1.04); backend format extended for the pivot and the latched pins and checked against the cycle; the slow-slide frames 107 / 83 / 38 and the mid half of the stiffness pair are queued on Winder; twin export still waits for FE-1212 (not on `main` at 20:15).** The spec: "don't export against the old GLB". Everything below is `simulated` unless marked.
+**Status (session 3, 12-13 21:10): the slow-slide frames' non-convergence is diagnosed and fixed (the sliders sat 1.2 um off the STEP's slot walls: decision 11); the fixed frames 107 / 83 / 38 are queued on Winder behind the old frame 83 (doomed, times out about 22:16) and the mid stiffness half; twin export still waits for FE-1212 (not on `main` at 21:10). Cycle peak unchanged: 264.9 MPa, u 0.960, margin 1.04 (CalculiX, converged).** The spec: "don't export against the old GLB". Everything below is `simulated` unless marked.
 
 ## Result
 
@@ -73,7 +73,7 @@ than a flat 3 mm patch.
 | in-house stations vs CalculiX, same mesh and load | 2 % at the peak | -0.10 % (p95 node 1.0 %) | pass |
 | two densities at the station study's peak (rear slot flank) | tools/fe converged | +0.6 % h 0.5 -> 0.25 | pass |
 | rear stop: moving field vs FE-COCK's field | report | 135.7 vs 137.6 MPa (-1.4 %), same spot | reported |
-| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | **107 did not converge**: CCX_TIMEOUT on Winder after 7207 s (20:11), increment 1 cut back 5 times to 0.0625, 60 iterations each, 15,057-15,283 contact elements, displacement correction 100 % throughout (`.sta`/`.cvg` in `fe_cache/39dbabb4c72d9bc1`); 83 and 38 queued 19:41 (`req_..._24960_d58e8b24`, `req_..._21720_a3cc64b6`), 83 solving on Winder since 20:16, 38 next | **pending** |
+| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | **not yet solved.** Session 2's frames could not converge: the STEP's slot walls sit 1.2 um below nominal (14.8988039 / 2.89880386 / 9.09880386) and the sliders were built at 14.90 / 2.90 / 9.10. Frame 83 (both sliders on lower walls, 1.2 um open gap): **0 contact elements** in every iteration on Winder (`fe_jobs/femove3_ss_s83_189386367` .cvg), the sliders free in z. Frame 107 (rear slider on the upper wall, 1.2 um overclosed, x 70000 N/mm^3 = 84 MPa, about 700 N against a 55.5 N pin load): contact count chattering 15,283 -> 10,933, CCX_TIMEOUT after 7207 s (`fe_cache/39dbabb4c72d9bc1`). Frame 38 had both defects (archived unsolved). Fixed (decision 11) and checked on the written `.inp` (slider and wall faces both at z 14.8988039 and 9.09880386, `docs/fe/fe_move/move3_gapcheck.py`); queued 20:54-21:01: 107 `0fdadc75d1df69a2` (`req_1797191680343_3016_0ff81578`), 83 (`req_1797191751696_7372_42ea7d85`), 38 (`req_1797192137811_18896_9c824c7f`) | **pending** |
 | two densities at the cycle peak (front slot end, sample 94) | tools/fe converged | CalculiX `f67a2c9891e01fb7` (local, FE-COCK-style flat 3 mm patches, share 0.5, mu 0.2, half the pivot force): **264.9 MPa at (-165.69, 11.63, 15.03), u 0.960, converged +1.3 % h 0.5 -> 0.25 at the peak**, equilibrium ok; stations 262 MPa there (-1.1 %: the station mesh, h 0.5 at the slot end, against the converged h 0.25; the patch shape moves it only -0.01 % here) | pass |
 | stiffness share outer / mid | report, bound kept | outer half solved (`9179c7d874082782`, max disp 0.503 mm at 100 N); mid half queued on Winder 20:08 (`req_..._12784_8e2bb485`) | **pending** |
 
@@ -132,29 +132,34 @@ Outer-plate colours following the cocking in the twin: not exported yet (waits f
    it stopped (PID 18384, 20:07). It is back in the Winder queue. Rule from then on (coordinator 20:08): Winder only, wait
    on the queue. `move3.py peak` keeps an optional `where` argument (default winder).
 
+11. **Slow-slide sliders built on the STEP's real slot walls, zero initial gap** (session 3, `move3.py` `DZ_STEP = -0.00119614`).
+   The plate STEP's slot walls are 1.2 um below the nominal z (every wall node in the mesh: 14.8988039, 19.0988039,
+   2.89880386, 9.09880386). A 1.2 um open gap is beyond CalculiX's contact-generation distance for the linear
+   pressure-overclosure law (frame 83: 0 contact elements, so nothing held the sliders in z), and a 1.2 um overclosure at the
+   penalty 70000 N/mm^3 (tools/fe default, 20 x E of W300) is an 84 MPa preload that throws the slider off its own pin load
+   (frame 107). FE-MOVE2's mid plate has its walls on nominal, which is why its frame 107 converged with the same tools/fe
+   contact. Alternatives: CalculiX's `ADJUST` on the contact pair (tools/fe does not write it: a tools/fe change shared by
+   every task), or a softer penalty (changes the contact law, and does not fix an open gap). Why: a one-line geometry fix
+   in this task's own case, no shared code touched, checked on the written `.inp` before spending Winder hours.
+
 ## Next steps
-Done in session 2: the cycle peak in CalculiX, converged (`peak_94`, `f67a2c9891e01fb7`, 264.9 MPa, u 0.960); the backend
-format for the pivot and the latched pins (decisions 8, 9; `move3_pins_check.py`); station meta respec
-(`stations_outplate.py --respec`); the outer half of the stiffness pair (`9179c7d874082782`).
+Done in session 3: frames 83 and 107 diagnosed from their `.cvg` (decision 11), the fix checked on frame 107's written
+`.inp`, the fixed frames queued on Winder, session 2's unsolved frame-38 request moved to `_winder_queue/_archive`.
 
 Left, in this order (all Winder, never local, decision 10):
-1. **Read back the Winder solves whose clients stopped** (this session's clients end with it), each once the runner log
-   `C:/PX2work/run2_state/winder_runner.log` shows its `solve done` for that `.inp`. Never relaunch: a re-mesh changes the `.inp`.
-   - frame 107 **timed out without converging** (see the checks table). Before queuing it again, find out why: 15k contact
-     elements is far more than two 4.2 x 3 mm slider faces at h 0.5 should give (count the slave/master faces tools/fe
-     selected in `femove3_ss_s107.inp`), and at this frame both sliders sit at the slot ends (front master box reaches
-     x -165.2, the slot end centre is -165.3; rear box -185.2 against the rear stop at -184.8), so the master boxes may take
-     the rounded ends. Likely fix: master boxes clipped to the straight wall (x within the slot's flat part), as FE-MOVE2's
-     frame 107 on the mid plate (converged, 2068 s). If 83 and 38 converge, that points at the slot-end geometry, not the model.
-     A changed case gets a new cache key: queue it once with `move3.py truth 107`.
-   - frames 83 / 38 (`femove3_ss_s83`, `femove3_ss_s38`, queued 19:41): `move3.py finish truth_83`, `finish truth_38`.
-   - mid stiffness `femove3_stiff_mid_x135p8` (queued 20:08): `move3.py finish femove3_stiff_mid_x135p8`, then
-     `python docs/fe/fe_move/move3_share.py` (writes `move3.json` `stiffness_share`; report only, the bound stays).
-      Session 2's targeted tests: test_line_endings + test_fe_move 12 passed; test_perf + test_fe_tex 20 passed, 2 errors at
-   fixture setup (`p2_sized did not warm`, the server warm-up timed out while the PC was near its memory limit): re-run
-   those two before handing in.
-   Then `python docs/fe/fe_move/move3_check.py` for the slow-slide table (far 0.03, peaks 5 %, unchanged) and fill the checks
-   table above.
+1. **Read back the Winder solves once each shows `solve done` in `C:/PX2work/run2_state/winder_runner.log`.** Never relaunch:
+   the clients of this session end with it, the runner still serves their requests (as frame 107 in session 2).
+   - Queue at 21:02: old frame 83 `e69ec1ae7ebcba34` (running since 20:16, cannot converge, times out about 22:16: ignore its
+     result), mid stiffness `femove3_stiff_mid_x135p8` (`req_..._12784_8e2bb485`), then the fixed frames 107
+     (`0fdadc75d1df69a2`), 83, 38. Each fixed frame: `python docs/fe/fe_move/move3.py finish truth_107` (then `truth_83`,
+     `truth_38`); the case is rebuilt from `truth_case`, so the key follows. FE-MOVE2's mid-plate frame 107 took 2068 s.
+     Progress can be read (read only) with `ssh -F C:/PX2work/run2_state/winder/ssh_config winder 'cmd /c type C:\PX2work\fe_jobs\<job dir>\<job>.cvg'`
+     from Git Bash, single quotes (`... winder 'cmd /c dir /b /o-d C:\PX2work\fe_jobs'` names the job dir): the CONT. EL. column must be non-zero and the residual must fall.
+   - If a fixed frame still does not converge, look at its `.cvg` first (contact count, residual) before any re-queue.
+   - Mid stiffness: `move3.py finish femove3_stiff_mid_x135p8`, then `python docs/fe/fe_move/move3_share.py`
+     (writes `move3.json` `stiffness_share`; report only, the bound stays).
+   - Then `python docs/fe/fe_move/move3_check.py` for the slow-slide table (far 0.03, peaks 5 %, unchanged) and fill the
+     checks table above.
 2. **Export, only after FE-1212 is on main** (`git log main --oneline | grep FE-1212`): merge main; write
    `data/fe_fields/manifest.d/FE-MOVE3.json` like FE-MOVE.json's mid-plate entry: part `SliderBody_OutPlateV2#1`, mirror
    `MirrorSliderBody_OutPlateV2#1` (FE-COCK: exact mirror, Hausdorff 0.000 mm), fe_key `5df67c466280d984` (the station
