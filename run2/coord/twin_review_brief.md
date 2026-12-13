@@ -8,6 +8,12 @@ bow from the CAD, moves it through the cocking and shooting cycle with simulated
 Gabriel looks at it from his phone and PC. It was built over many agent tasks; nobody has looked at it as a whole for a
 while.
 
+Keep its purpose in mind when you judge it. It is a showpiece: a good-looking, enjoyable interface for one person's
+hobby bow, which has to hold its weight scientifically (honest numbers, clear about what is simulated and what is
+assumed, physics that agrees with itself). It is not certification software. Weigh your suggestions by what makes it
+better to use and more convincing, and leave out process or rigour that would only make sense for a product many people
+depend on.
+
 ## What to look at
 - Read `ops/NORTH_STAR.md` (what he wants), `run2/DESIGN_LOCK.md` (his decisions), `AGENT_GUIDE.md`, and skim
   `docs/established/` (one short file per finished task).
