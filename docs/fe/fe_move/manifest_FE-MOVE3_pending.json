@@ -1,0 +1,61 @@
+{
+ "entries": [
+  {
+   "part": "SliderBody_OutPlateV2#1",
+   "mirror_parts": [
+    "MirrorSliderBody_OutPlateV2#1"
+   ],
+   "fe_key": "5df67c466280d984",
+   "body": 0,
+   "load_case": "moving_cocking_outplate_E40",
+   "case_group": "latched",
+   "load": "FE-COCK's E40 rear stop on OutPlateV2 as reference: front pin on the front slot's lower wall at x -163.52 (N1 478.3 N), rear pin on the rear slot's upper wall at x -183.52 (N2 -191.1 N), share 0.5 per plate, mu 0.2, lever pivot 313.9 N per plate at 31.81 deg; moving: slot pins along the slots, pivot by angle, trigger/sear/nut pins from the latched statics",
+   "allowable_MPa": 276.0,
+   "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
+   "source": "FE-MOVE3: station study 5df67c466280d984 (docs/fe/fe_move/move3.py station, FE-COCK's OutPlateV2 rear-stop model on the STEP, h 1.25, h 0.5 balls at the slot ends, flanks and pin bores, converged +0.6 %), stations docs/fe/fe_move/stations_outplate.py",
+   "scaling": {
+    "mode": "moving",
+    "station_cache": "moving_outplate_v1",
+    "ratio": 8,
+    "w_chunk": 32,
+    "max_live_force_N": 379.3,
+    "ref_load_N": 478.2946362855977,
+    "ref_pins": [
+     {
+      "id": "front_pin_lower_wall",
+      "p_mm": -163.52,
+      "force_N": 478.2946362855977
+     },
+     {
+      "id": "rear_pin_upper_wall",
+      "p_mm": -183.52,
+      "force_N": 191.14565311855915
+     },
+     {
+      "id": "lever_pivot",
+      "p_mm": 31.8052,
+      "force_N": 313.89058485933555
+     }
+    ],
+    "valid_u_max": 1.0,
+    "note": "Linear elastic OutPlateV2 moving-load influence lines along the front lower, rear lower and rear upper slot walls (387 stations, slider pressure profile, share 0.5, mu 0.2), the lever pivot as a bearing path in angle (49 stations, 7.5 deg) and the trigger, sear and nut pins as fixed loads (FE-MOVE3)."
+   },
+   "not_converged": [],
+   "accuracy": {
+    "level": "approximate",
+    "note": "near the outline corner by the front screws: within 0.04 of the allowable there, next to a corner that is sharp in the CAD and gets a 1.1 mm radius on the real plate; the peak stress there agrees within 1 %",
+    "region": {
+     "center_B_mm": [
+      -3.31,
+      11.5,
+      0.0
+     ],
+     "radius_mm": 2.0
+    }
+   },
+   "peak_to_nearest_vertex": "fe_node",
+   "governing_peak_note": "cycle peak 264.9 MPa, u 0.960, margin 1.04 at the front slot's round rear end (-165.69, 11.63, 15.03), sample 94 (latch/close), CalculiX f67a2c9891e01fb7 converged +1.3 %, bound share 0.5",
+   "accuracy_detail": "FE-MOVE3 slow-slide check, frame 83 FAILS the far-field limit 0.03 (0.040 seen, live u 0.325 vs truth 0.365 at (-3.33, 11.08, -0.61) frame B, 0.6 mm below the outline's sharp inner corner at x -3.31, z 0, near the front screws, STEP edge 176); each mesh's own peak within 1 mm of the corner agrees within 1 % (frame 83 +0.76 %, frame 38 -1.32 %); the corner is singular (h 0.25 truth 6ec23434 reads +76 %). Frames 38 and 107 pass (far field 0.0025 / 0.0251, peaks within 5 %). Coordinator 12-13 23:10 decision (a), limit 0.03 unchanged."
+  }
+ ]
+}

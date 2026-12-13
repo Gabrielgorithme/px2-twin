@@ -460,3 +460,20 @@ def test_outplate_fixed_and_pivot_load_specs():
     (q, f), = F._moving_pins_for_sample({"loads": [piv]}, s, {})
     assert abs(q - 14.0) < 1e-9 and abs(f - 100.0) < 1e-9
     assert F._moving_pins_for_sample({"loads": [piv]}, {"scalars": {}}, {}) == []
+
+
+def test_accuracy_region_passes_through(tmp_path):
+    """FE-MOVE3 (coordinator 12-13, decision 13): an approximate field may say where it is approximate, as a ball in
+    the part's study frame; the registry keeps a well-formed one with the tag and drops a malformed one."""
+    note = "within 0.04 of the allowable here (test)"
+    good = {"level": "approximate", "note": note, "region": {"center_B_mm": [-3.31, 11.5, 0.0], "radius_mm": 2.0}}
+    bad = {"level": "approximate", "note": note, "region": {"center_B_mm": [1.0, 2.0], "radius_mm": 2.0}}
+    (tmp_path / "manifest.json").write_text('{"entries": []}', encoding="utf-8", newline="\n")
+    (tmp_path / "manifest.d").mkdir()
+    ents = [{"part": "P#1", "mirror_parts": ["MirrorP#1"], "load_case": "c", "accuracy": good},
+            {"part": "Q#1", "load_case": "c", "accuracy": bad}]
+    (tmp_path / "manifest.d" / "T.json").write_text(json.dumps({"entries": ents}), encoding="utf-8", newline="\n")
+    reg = F.registry_accuracy(tmp_path)
+    want = {"level": "approximate", "note": note, "region": {"center_B_mm": [-3.31, 11.5, 0.0], "radius_mm": 2.0}}
+    assert reg[("P#1", "c")] == want and reg[("MirrorP#1", "c")] == want
+    assert reg[("Q#1", "c")] == {"level": "approximate", "note": note}

@@ -118,7 +118,24 @@ def _resolve_moving_file(part_dir: Path, base_dir: Path, filename: str) -> tuple
     return base_dir / filename, filename
 
 
-def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dict[str, str]]:
+def _accuracy_region(reg: Any) -> dict[str, Any] | None:
+    """FE-MOVE3: the optional place an approximate field is approximate, ``{"center_B_mm": [x, y, z], "radius_mm": r}``
+    in the study frame of the entry's part (frame B; a mirror part carries the same corner mirrored). Kept only when
+    well formed; the plain-language note says the same in words."""
+    if not isinstance(reg, dict):
+        return None
+    c, r = reg.get("center_B_mm"), reg.get("radius_mm")
+    try:
+        c = [float(v) for v in c]
+        r = float(r)
+    except (TypeError, ValueError):
+        return None
+    if len(c) != 3 or not r > 0:
+        return None
+    return {"center_B_mm": c, "radius_mm": r}
+
+
+def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dict[str, Any]]:
     """VIEW-BLACK: ``(part, load_case) -> {"level", "note"}`` for every registered study whose manifest entry carries
     ``"accuracy"`` (DESIGN_LOCK: a field Gabriel lets in despite a failed accuracy check), read from ``manifest.json``
     and ``manifest.d/*.json`` (tools/fe/twin.py ``manifest_entries`` format), mirror parts included. Tolerant: an
@@ -128,7 +145,7 @@ def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dic
     d = base / "manifest.d"
     if d.is_dir():
         files += sorted(d.glob("*.json"))
-    out: dict[tuple[str, str], dict[str, str]] = {}
+    out: dict[tuple[str, str], dict[str, Any]] = {}
     for f in files:
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
@@ -141,6 +158,9 @@ def registry_accuracy(base_dir: Path | None = None) -> dict[tuple[str, str], dic
             if not isinstance(acc, dict) or not acc.get("level"):
                 continue
             tag = {"level": str(acc["level"]), "note": str(acc.get("note", ""))}
+            reg = _accuracy_region(acc.get("region"))
+            if reg:
+                tag["region"] = reg
             for part in [e.get("part"), *(e.get("mirror_parts") or [])]:
                 if isinstance(part, dict):  # dict form {part, mirror_y, mirror_z} (tools/fe/twin.py, LimbClamp entry)
                     part = part.get("part")

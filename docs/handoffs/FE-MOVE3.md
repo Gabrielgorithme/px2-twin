@@ -1,6 +1,6 @@
 # FE-MOVE3: moving loads on the two outer plates (SliderBody_OutPlateV2 and its mirror)
 
-**Status (session 4, 12-13 22:25): all solves and checks done; one check fails at its frozen limit and the spec stops there (needs_human). Slow slide: 38 and 107 pass; 83 fails the far-field limit (0.040 against 0.03) at one vertex 0.6 mm below a sharp inner corner of the plate outline at (-3.31, 0) (a CAD corner the lock's R1.1 rule says the real plate can't have). There the two fields' own peaks agree within 0.8 %; the miss comes from sampling a singular corner on two different node sets. Stiffness share solved: outer 0.567 of its side (report only, the bound stays). Cycle peak unchanged: 264.9 MPa, u 0.960, margin 1.04 (CalculiX, converged). Twin export still waits for FE-1212 (not on `main` at 22:25).** The spec: "don't export against the old GLB". Everything below is `simulated` unless marked.
+**Status (session 5, 12-13 23:20): all solves and checks done. Frame 83's far-field check is recorded as FAILED at the frozen 0.03 (0.040 seen); the field goes into the twin marked approximate near that corner, with a quiet mark that explains itself only when clicked (coordinator 12-13 23:10 option (a) and 23:15 with Gabriel's word, decision 13). Slow slide: 38 and 107 pass; 83 fails the far field at one vertex 0.6 mm below a sharp inner corner of the plate outline at (-3.31, 0), where the two fields' own peaks agree within 1 % (+0.76 %). Cycle peak unchanged: 264.9 MPa, u 0.960, margin 1.04 (CalculiX, converged). The twin export still waits for FE-1212 (not on `main` at 23:20); the manifest entry is ready in `docs/fe/fe_move/manifest_FE-MOVE3_pending.json` and the twin passes the approximate region through (`fe_fields.registry_accuracy`, `accuracy.region`).** The spec: "don't export against the old GLB". Everything below is `simulated` unless marked.
 
 ## Result
 
@@ -78,7 +78,7 @@ than a flat 3 mm patch.
 | two densities at the cycle peak (front slot end, sample 94) | tools/fe converged | CalculiX `f67a2c9891e01fb7` (local, FE-COCK-style flat 3 mm patches, share 0.5, mu 0.2, half the pivot force): **264.9 MPa at (-165.69, 11.63, 15.03), u 0.960, converged +1.3 % h 0.5 -> 0.25 at the peak**, equilibrium ok; stations 262 MPa there (-1.1 %: the station mesh, h 0.5 at the slot end, against the converged h 0.25; the patch shape moves it only -0.01 % here) | pass |
 | stiffness share outer / mid | report, bound kept | 100 N on the front slot's lower wall at x -135.77 (sample 94), each plate on its own model: outer `790f1f3afccaf083` k 271.6 N/mm, mid `fd8b5f054af05836` (FE-MOVE2's two-plate model, Winder, session 4) k 207.8 N/mm -> **outer plate 0.567 of its side (0.283 N1), mid 0.433** (`move3.json` `stiffness_share`, linear, each plate alone on its supports). The margins keep the bound, 0.5 N1 per outer plate: with the derived share the pin part of the cycle peak would read about 0.57 of its value | reported |
 
-Outer-plate colours following the cocking in the twin: not exported yet (waits for FE-1212, per the spec).
+Outer-plate colours following the cocking in the twin: not exported yet (waits for FE-1212, per the spec); entry ready (decision 13).
 
 ## Decisions
 1. **Share 0.5 of N1 / N2 per outer plate, i.e. all of one side's pin normal, as FE-COCK's `SLOT_SHARE`.** The spec
@@ -154,29 +154,56 @@ Outer-plate colours following the cocking in the twin: not exported yet (waits f
    allowed). Why: the spec says a miss stops with the table, and the physical fix is a CAD radius Gabriel's rule already
    requires.
 
-## Next steps
-Done in session 4: frame 83's miss diagnosed (decision 12, second density at the corner `6ec23434ac2a1553`), mid stiffness
-half `fd8b5f054af05836` solved on Winder and `move3_share.py` run (`stiffness_share`: outer 0.567 of its side, report only).
-Every FE solve of the task is done and cached. Nothing is running.
+13. **Frame 83's miss: the field goes in, marked approximate near the corner, the check stays FAILED** (coordinator 12-13
+   23:10, option (a), under Gabriel's standing rule for these cards and his rule 1; 23:15, Gabriel: "Be careful about the
+   approximate warning, should be explained if I click on it but not put a bunch of text all over the interface"). The
+   0.03 limit is not changed and the check is not removed or loosened: `move3.json` keeps frame 83 at far du 0.0399, fail.
+   The entry carries `"accuracy": {"level": "approximate", "note", "region"}`. The mark is the twin's existing quiet one
+   (VIEW-BLACK, `fe_accuracy.js`, unchanged): a small muted "≈" after the part's name and the FE legend title, its note
+   shown only on hover or click. The note is the plain explanation only: "near the outline corner by the front screws:
+   within 0.04 of the allowable there, next to a corner that is sharp in the CAD and gets a 1.1 mm radius on the real
+   plate; the peak stress there agrees within 1 %". The numbers sit in the entry's `accuracy_detail` (not displayed):
+   live u 0.325 vs truth 0.365 at (-3.33, 11.08, -0.61), own corner peaks +0.76 % (frame 83) and -1.32 % (frame 38),
+   h 0.25 truth +76 % (singular). `region` is a 2 mm ball around the corner, centre (-3.31, 11.5, 0.0) frame B (the mirror
+   plate has the same corner mirrored), kept as data for a later on-model mark. Twin side: `registry_accuracy` passes a
+   well-formed `region` through with the tag (optional; entries without it read as before;
+   `tests/test_fe_move.py::test_accuracy_region_passes_through`); `fe_accuracy.js` builds its text from `level` and
+   `note` only, so the region adds no visible text. Panel check with numbers after the export: the outer plates gain one
+   "≈" element each and nothing else (to be counted in the export session, item 4 below).
+   Alternatives: grey the corner as `not_converged` (would drop it from the live peak and hide its colour; the corner
+   never governs, u 0.42 there against 0.96 at the slot end); a ring drawn in the 3D view (new overlay, against VIEW-BLACK's
+   quiet design and Gabriel's 23:15 word); the full numbers in the note (the text he asked not to have). Why: the existing
+   quiet mark already does what Gabriel asked; the least change.
 
-Left:
-1. **Gabriel's pick on the frame-83 miss** (needs_human card). If (a), export with an `accuracy` note like FE-MOVE's 12-08
-   one: "far field off by up to 0.04 of allowable 0.6 mm from the sharp outline corner at (-3.31, 0); both fields' own
-   corner peaks agree within 0.8 %". If (b), the CAD gets R1.1 at that corner (STEP edge 176), then the station study,
-   the stations (`stations_outplate.py`, 3.2 GB local or the lock file) and the three truth frames are solved again.
-2. **Export, only after FE-1212 is on main** (`git log main --oneline | grep FE-1212`): merge main; write
-   `data/fe_fields/manifest.d/FE-MOVE3.json` like FE-MOVE.json's mid-plate entry: part `SliderBody_OutPlateV2#1`, mirror
-   `MirrorSliderBody_OutPlateV2#1` (FE-COCK: exact mirror, Hausdorff 0.000 mm), fe_key `5df67c466280d984` (the station
-   study, FE-COCK's rear-stop load), body 0, allowable 276 (6061-T6), scaling `moving`, station_cache `moving_outplate_v1`,
-   ratio 8, w_chunk 32, `max_live_force_N` 379.3 (the nut pin; front pin 356.1, pivot 236.3, sear 361.4: `move3_pins_check.py`),
-   `ref_pins` = the station study's own load: front_pin_lower_wall at p -163.52 with N1 478.3, rear_pin_upper_wall at
-   -183.52 with |N2| 191.1, lever_pivot at its angle (deg) with 313.9 N (`move3_cycle.rear_stop` has the vector). Self-check 2
-   allows 2 %: the moving field reads -1.71 % at that peak (slider profile vs flat patches), so it passes but with little
-   room; if the twin mesh moves it past 2 %, report it, don't widen the check. The load specs are already in the station
-   meta (`stations_outplate.py --respec`). Replace FE-COCK's OutPlateV2 entry only once the moving one is in (keep its
-   file). Run `test_perf.py` with the two new parts (budgets unchanged).
-3. Optional: frame 107's partial stick (x reaction 35.0 vs 46.7 N) with a larger slide (ux -0.2); the stations' full slip
-   is the conservative side.
+## CAD follow-up (for Gabriel; his CAD is not edited)
+The inner corner of the outer plate's outline near the front screws has no machining radius in the plate CAD: a sharp
+vertical edge through the 2 mm thickness at x -3.31, z 0.0 frame B (y 10.5 to 12.5), edge 176 of
+`docs/fe/inputs/SliderBody_OutPlateV2_frameB.step` (the frame-B export of the 12-12 CAD, which CAD-SYNC2 accepted as
+unchanged for this pair). Files: `C:\Users\gabri\OneDrive\PX2\Components\SliderBody_OutPlateV2.SLDPRT` and its mirror
+`MirrorSliderBody_OutPlateV2.SLDPRT` (same folder; FE-COCK: exact mirror), in the outline sketch of the plate's profile.
+DESIGN_LOCK (Gabriel 12-03) asks for R1.1 there (R0.6 strict minimum; a relief instead if a square part sits in the
+corner). With the radius, the station study, the stations and the three slow-slide frames would be solved again and the
+approximate mark could go.
+
+## Next steps
+Done in session 5: decision 13 (the coordinator's option (a) with Gabriel's 23:15 word on the mark), the CAD follow-up
+above, the twin's `accuracy.region` passthrough with its test, and the full manifest entry in
+`docs/fe/fe_move/manifest_FE-MOVE3_pending.json` (not in `manifest.d/` yet, so nothing exports against the old GLB).
+Every FE solve is done and cached; nothing is running.
+
+Left (only after FE-1212 is on main: `git log main --oneline | grep "run2(FE-1212)"`):
+1. `git merge main`; `git mv docs/fe/fe_move/manifest_FE-MOVE3_pending.json data/fe_fields/manifest.d/FE-MOVE3.json`;
+   check its `load_case` name and fields against what the exporter wants on the 12-12 mesh set (as FE-MOVE.json's
+   mid-plate entry; the load specs are already in the station meta, `stations_outplate.py --respec`).
+2. Export it (tools/fe twin export, as FE-MOVE2 did for the mid plate; station cache `moving_outplate_v1`). Self-check 2
+   allows 2 %: the moving field reads -1.71 % at the station study's peak (slider profile vs flat patches); if the twin
+   mesh pushes it past 2 %, report it, don't widen the check.
+3. Remove FE-COCK's OutPlateV2 entry from `manifest.d/FE-COCK.json` only once the moving one exports (keep its files).
+4. Count the panel with numbers: the `/api/fe_fields` summaries of every other part unchanged, the two outer plates
+   carry `accuracy` (level, short note, region) and the page adds one `.acc-mark` per outer plate, no other text.
+5. Run the targeted tests, `test_perf.py` with the two new parts (budgets unchanged), and `px2_twin/web/3d/ws_v/a/test_va_black.py`.
+6. Optional: frame 107's partial stick (x reaction 35.0 vs 46.7 N) with a larger slide (ux -0.2); the stations' full
+   slip is the conservative side.
 
 Note: two `checkpoint_solve` clients on the same checkpoint file overwrite each other's slot (each reads the file at the
 start). After running two at once, run `move3.py stiff` again (cached, nothing sent) to put the slot back.
