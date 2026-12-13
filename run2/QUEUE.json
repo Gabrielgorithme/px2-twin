@@ -3119,6 +3119,22 @@
     "Three rear handle sketches in docs/handles/ (PNG: side view and section, dimensions, mounting points, hand outline to scale, mass) and docs/handles/HANDLE_SKETCHES.md with each concept's numbers, pros and cons.",
     "Nothing applied to the CAD, the twin, a test or a limit; docs/handoffs/REAR-HANDLE.md with a plain summary first and ## Decisions."
    ]
+  },
+  {
+   "id": "REAR-HANDLE-3D",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Rear handle in 3D (Gabriel 12-13): simple 3D concepts on the real bow (rear fold, side fold, one new one; no hook-on), renders and a GIF each",
+   "spec": "run2/specs/REAR-HANDLE-3D.md; docs/handoffs/REAR-HANDLE.md; docs/handles/HANDLE_SKETCHES.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Three concepts (A rear fold, C side fold, one new one needing neither hook-on nor a side fold) as simple 3D solids with real dimensions, checked against the cocking arm sweep.",
+    "For each: 3/4 and side renders when shooting, a 3/4 render when cocking, a pivot/latch close-up and one short GIF, on the real bow parts with a hand to scale, in docs/handles/3d/.",
+    "docs/handles/3d/REAR_HANDLE_3D.md with one plain sentence per concept on how you cock and shoot, then mass, arm clearance, latch and how it is made.",
+    "Nothing applied to the CAD, the twin, a test or a limit; docs/handoffs/REAR-HANDLE-3D.md with a plain summary first and ## Decisions."
+   ]
   }
  ]
 }
