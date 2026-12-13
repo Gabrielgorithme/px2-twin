@@ -5,7 +5,7 @@
   **A** folds back on a pin, **C** folds to the right on a hinge, and a new one, **D**, splits down the middle: you pull
   the two wooden halves apart, the arm passes between them, and you squeeze them shut again. No hook-on anywhere.
 - All three clear the arm by at least 2 mm in 3D (A's folded grip by 21.7 mm) and hit nothing on the bow along their
-  motion. Masses DSUMMARY, against 245 g for today's swivel and lower cheeks.
+  motion. Masses A 153 g, C 137 g, D 186 g (simulated volumes, assumed densities), against 245 g for today's swivel and lower cheeks.
 - For each: shooting 3/4 and side views, cocking 3/4, a pivot and latch close-up and a GIF, in `docs/handles/3d/`;
   one sentence per concept on how you use it, numbers and how it is made in `docs/handles/3d/REAR_HANDLE_3D.md`.
 - Nothing was changed in the CAD, the twin, a test or a limit. The pick (or a mix) is yours.

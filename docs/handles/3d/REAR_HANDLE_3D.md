@@ -46,13 +46,13 @@ part is measured to it. The rule is 2 mm (REAR-HANDLE, TWIN-UI4-C). Source: `rea
 | Grip to the arm when shooting (arm at rest) | 26.2 mm | 26.2 mm | 26.2 mm |
 | Moved grip to the arm's sweep | 21.7 mm | 2.1 mm | 2.0 mm |
 | Fixed new parts to the sweep | 2.0 mm (pin ears, latch lug) | 2.0 mm (knuckles, leaf, latch lug) | 2.5 mm (block) |
-| Latch pin pulled out (11 mm), to the sweep | 2.1 mm | 2.1 mm | – (no plunger; pins 4.2 mm) |
+| Latch pin pulled out (11 mm), to the sweep | 2.1 mm | 2.1 mm | – (no plunger); open pins 4.2 mm, 7.1 mm still in the block |
 | Hits on the bow's parts along the motion (3D vertex check every 5° or 1 mm) | none | none | none |
 | Where it sits when moved | behind and above the TopHandle, to x −447, z +34 | to the right, out to y −140, z −67…−24 | halves at y ±18.9…±34.9 (ears to ±38.9) |
-| Mass (maple + 6061 + steel + bought parts) | **DMASSA** | **DMASSC** | **DMASSD** |
-| Saved against today's 245 g | SAVEA | SAVEC | SAVED |
+| Mass (maple + 6061 + steel + bought parts) | **153 g** (grip with tongue 115, ears + lug 19, pin 8, plunger 12) | **137 g** (grip 103, hinge leaf, knuckles + lug 15, pin 7, plunger 12) | **186 g** (halves with ears 125, block 30, four pins 23, detents and bushes 8) |
+| Saved against today's 245 g | 92 g | 108 g | 59 g |
 | Latch | Ø6 index plunger with pull knob in a 5 mm 6061 lug on the left cheek, into a bush in the grip's side; 85 N at the 100 N design load (wood bearing margin 5.7, REAR-HANDLE) | the same plunger and lug; 155 N at 100 N (margin 4.2, REAR-HANDLE); the hinge takes the main loads | a spring-ball detent in the block clicks into two grooves on one pin of each half (closed, open); about 15 N to open (assumed); the hand's squeeze keeps the grip shut |
-| Pin / hinge load at 100 N | pivot pin as REAR-HANDLE | hinge pin as REAR-HANDLE | DPINLOAD |
+| Pin / hinge load at 100 N | pivot pin as REAR-HANDLE | hinge pin as REAR-HANDLE | 243 N per Ø5 pin (100 N fore-aft at mid-grip on one half alone); in a Ø8 × 12 mm bush in maple 2.5 MPa, margin 4.0 against 10.1 MPa (HANDLES rule: 2) |
 
 Labels: geometry CAD; the arm sweep simulated geometry (CAD arm turned about its pivot); the hand sourced (ANSUR II
 95th % male, schematic); the 100 N design load, the maple density (0.706 g/cm³, Wood Handbook) and the bought-part

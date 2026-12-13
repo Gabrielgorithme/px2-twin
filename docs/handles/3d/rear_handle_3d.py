@@ -163,8 +163,8 @@ def sweep_clear(points, xz_region=SWEEP, band=BAND):
     """3D distance from points to the swept volume (x-z region of the arm's sweep) x (|y| <= band)."""
     p = np.asarray(points)
     d_y = np.maximum(0.0, np.abs(p[:, 1]) - band)
-    out = d_y.copy()  # points more than 10 mm outside the band keep d_y (a lower bound; never the minimum here)
-    near = d_y < 10.0
+    out = d_y.copy()  # points more than 40 mm outside the band keep d_y (a lower bound, far above every minimum)
+    near = d_y < 40.0
     d_xz = shapely.distance(shapely.points(p[near, 0], p[near, 2]), xz_region)
     out[near] = np.sqrt(d_xz ** 2 + d_y[near] ** 2)
     return out

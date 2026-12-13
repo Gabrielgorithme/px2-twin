@@ -107,7 +107,9 @@
    ]
   ],
   "pin_dia_mm": 5.0,
-  "pin_len_mm": 25.0,
+  "pin_len_mm": 38.0,
+  "ear_width_mm": 40.0,
+  "pin_engagement_in_block_open_mm": 7.1,
   "halves_closed_to_arm_at_rest_mm": 26.2,
   "open_halves_to_sweep_mm": 2.0,
   "fixed_block_to_sweep_mm": 2.5,
@@ -120,15 +122,15 @@
    13.5
   ],
   "mass_g": {
-   "halves_maple": 117.8,
+   "halves_maple": 124.7,
    "block_6061": 29.7,
-   "pins_steel": 14.1,
+   "pins_steel": 23.2,
    "detents_bushes_assumed": 8.0,
-   "total": 170.0
+   "total": 186.0
   },
   "pin_load_N_at_100N": 243.0,
-  "pin_bush_bearing_MPa_8x9": 3.37,
-  "pin_bush_bearing_margin_maple": 3.0
+  "pin_bush_bearing_MPa_8x12": 2.53,
+  "pin_bush_bearing_margin_maple": 4.0
  },
  "sensitivity_min_clearance_mm": {
   "A": {
