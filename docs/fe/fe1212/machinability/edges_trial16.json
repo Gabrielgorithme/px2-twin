@@ -1,0 +1,144 @@
+{
+ "step": "docs/fe/inputs/LeftCam_2026-12-12_trial16.step",
+ "box": [
+  -2.4,
+  -0.9,
+  15.3,
+  17.4,
+  -0.7,
+  0.2
+ ],
+ "rho_mm": 0.03,
+ "n_edges": 25,
+ "flagged": [
+  {
+   "edge": 162,
+   "length_mm": 0.1409,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    -1.286,
+    16.011,
+    0.0
+   ],
+   "wedge_max_deg": 112.5,
+   "at_max": [
+    -1.284,
+    16.124,
+    0.0
+   ]
+  },
+  {
+   "edge": 257,
+   "length_mm": 0.2579,
+   "wedge_min_deg": 142.5,
+   "at_min": [
+    -1.262,
+    16.824,
+    0.0
+   ],
+   "wedge_max_deg": 180.0,
+   "at_max": [
+    -1.228,
+    17.001,
+    0.0
+   ]
+  },
+  {
+   "edge": 229,
+   "length_mm": 0.2746,
+   "wedge_min_deg": 187.5,
+   "at_min": [
+    -1.222,
+    17.024,
+    -0.001
+   ],
+   "wedge_max_deg": 232.5,
+   "at_max": [
+    -1.282,
+    16.873,
+    -0.025
+   ]
+  },
+  {
+   "edge": 230,
+   "length_mm": 0.1488,
+   "wedge_min_deg": 187.5,
+   "at_min": [
+    -1.358,
+    16.682,
+    -0.091
+   ],
+   "wedge_max_deg": 232.5,
+   "at_max": [
+    -1.316,
+    16.787,
+    -0.053
+   ]
+  },
+  {
+   "edge": 669,
+   "length_mm": 0.0681,
+   "wedge_min_deg": 187.5,
+   "at_min": [
+    -1.302,
+    16.8,
+    -0.039
+   ],
+   "wedge_max_deg": 202.5,
+   "at_max": [
+    -1.306,
+    16.8,
+    -0.043
+   ]
+  },
+  {
+   "edge": 224,
+   "length_mm": 0.1043,
+   "wedge_min_deg": 225.0,
+   "at_min": [
+    -1.824,
+    16.39,
+    -0.548
+   ],
+   "wedge_max_deg": 232.5,
+   "at_max": [
+    -1.78,
+    16.447,
+    -0.505
+   ]
+  },
+  {
+   "edge": 225,
+   "length_mm": 0.0716,
+   "wedge_min_deg": 225.0,
+   "at_min": [
+    -1.834,
+    16.378,
+    -0.552
+   ],
+   "wedge_max_deg": 225.0,
+   "at_max": [
+    -1.834,
+    16.378,
+    -0.552
+   ]
+  },
+  {
+   "edge": 226,
+   "length_mm": 0.062,
+   "wedge_min_deg": 225.0,
+   "at_min": [
+    -1.876,
+    16.324,
+    -0.539
+   ],
+   "wedge_max_deg": 255.0,
+   "at_max": [
+    -1.893,
+    16.303,
+    -0.513
+   ]
+  }
+ ],
+ "label": "geometry check of the CAD (STEP), not a simulation"
+}
