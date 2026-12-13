@@ -174,9 +174,9 @@ is the two-density check). Give the case `h` (the global size) and `peak_in`; le
   a selector written against a hand mesh (a support ball off the part that only a coarse face reaches) may need its
   ~1 mm load-zone sizing balls kept in `fields` (FE-AUTOREF did that for FE-CAM and FE-1212).
 - Not with `background=True`: run the script itself in the background, one line per round is printed (`[adapt] ...`).
-- Checks (`tools/fe/test_fe.py`, `tools/fe/adapt_cases.py`): Kirsch with no hand ball, Kt 3.060 vs 3.03 (+0.9 %),
+- Checks (`tools/fe/test_fe.py`, `tools/fe/adapt_cases.py`): Kirsch with no hand ball, Kt 3.061 vs 3.03 (+1.0 %),
   3 rounds; stepped bar shoulder fillet r 5, 214.6 MPa = Kt 2.146 vs Peterson 2.09 (+2.7 %) and vs the hand mesh at
-  h 0.06 -0.01 %; sharp step: 167.5 -> 319.9 -> 591.8 MPa flagged singular. Real cases: `docs/fe/autoref/results.json`.
+  h 0.06 -0.04 %; sharp step: 167.5 -> 327.6 -> 567.1 MPa flagged singular. Real cases: `docs/fe/autoref/results.json`.
 
 ## Defaults, settings and what to report
 - Mesh: h = diagonal/25 unless given; `refine=[{"at", "r", "h"}]` local sizes; `fields=["gmsh MathEval expr"]`.
