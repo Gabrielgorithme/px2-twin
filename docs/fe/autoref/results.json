@@ -168,8 +168,8 @@
   },
   "fe1212_trial13_shot": {
    "adaptive": {
-    "status": "converged",
-    "reason": "+1.57 % from h 0.17 to 0.0979 mm at the peak (tol 3 %)",
+    "status": "not_converged",
+    "reason": "superseded (FE-AUTOREF rework 12-13): rounds 0-3 of the earlier loop, which masked round 3's 443.9 MPa as a sliver artifact. That spot is a sharp 270 deg edge of the model (trial 13 STEP edge 211, part (-1.448, 16.458, 0.000)), singular as modelled, on well-shaped elements (q >= 0.29). The H1 root reads 331.7 MPa at round 3, +1.57 % from 326.5 at round 2 (h 0.17 -> 0.098 mm): a converged pair at the hand peak's place, not a loop verdict",
     "final_key": "40dbcbe6ed5af619",
     "peak_vm": 331.7324523925781,
     "peak_at": [
@@ -183,8 +183,8 @@
     "max_mem_GB": 1.2594108581542969,
     "not_converged": [
      {
-      "where": "adaptive: peak at a sliver-patched spot (mesh artifact at a small CAD face)",
-      "kind": "sliver",
+      "where": "sharp 270 deg CAD edge (trial 13 STEP edge 211, part (-1.448, 16.458, 0.000)): singular as modelled, not a mesh artifact",
+      "kind": "singular_edge",
       "at_B": [
        -65.18862107215894,
        68.44720726941097,
@@ -201,7 +201,7 @@
        23.32
       ],
       "round": 3,
-      "note": "not chased: registered and masked by tools/fe adapt"
+      "note": "corrected 12-13 (audit): first recorded as a sliver artifact; rises 287.5 -> 443.9 MPa as h 0.075 -> 0.031 mm (~h^-0.49; 270 deg notch r^-0.456)"
      }
     ],
     "rounds": [
@@ -430,7 +430,8 @@
     }
    ],
    "spot_radius_mm": 0.15,
-   "label": "simulated"
+   "label": "simulated",
+   "note": "H1 root values (331.7 MPa, -0.8 % from hand 334.3) stand; the loop verdict 'converged' was withdrawn (see adaptive.reason)"
   },
   "kirsch": {
    "adaptive": {
