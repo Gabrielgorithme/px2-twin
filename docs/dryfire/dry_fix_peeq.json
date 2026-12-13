@@ -1,0 +1,162 @@
+{
+ "tens_b_E35_ep_A": {
+  "root": {
+   "peeq_max": 0.0,
+   "at": [
+    -202.78,
+    12.15,
+    23.0
+   ],
+   "n_nodes_gt_0p2pct": 0,
+   "extent_mm": 0.0
+  },
+  "wing": {
+   "peeq_max": 0.00045,
+   "at": [
+    -186.81,
+    35.76,
+    17.87
+   ],
+   "n_nodes_gt_0p2pct": 0,
+   "extent_mm": 0.0
+  },
+  "bearing_zone": {
+   "peeq_max": 0.00432,
+   "at": [
+    -187.55,
+    36.53,
+    17.0
+   ],
+   "n_nodes_gt_0p2pct": 87,
+   "extent_mm": 1.38
+  }
+ },
+ "tens_b_E35_ep_B": {
+  "root": {
+   "peeq_max": 0.0,
+   "at": [
+    -202.78,
+    12.15,
+    23.0
+   ],
+   "n_nodes_gt_0p2pct": 0,
+   "extent_mm": 0.0
+  },
+  "wing": {
+   "peeq_max": 0.00081,
+   "at": [
+    -187.14,
+    35.5,
+    18.0
+   ],
+   "n_nodes_gt_0p2pct": 0,
+   "extent_mm": 0.0
+  },
+  "bearing_zone": {
+   "peeq_max": 0.00448,
+   "at": [
+    -187.6,
+    36.47,
+    16.88
+   ],
+   "n_nodes_gt_0p2pct": 370,
+   "extent_mm": 1.49
+  }
+ },
+ "tens_C_E40_ep_A": {
+  "root": {
+   "peeq_max": 0.00326,
+   "at": [
+    -217.25,
+    12.81,
+    17.84
+   ],
+   "n_nodes_gt_0p2pct": 24,
+   "extent_mm": 8.35
+  },
+  "wing": {
+   "peeq_max": 0.01863,
+   "at": [
+    -199.56,
+    35.2,
+    12.9
+   ],
+   "n_nodes_gt_0p2pct": 18,
+   "extent_mm": 7.33
+  },
+  "bearing_zone": {
+   "peeq_max": 0.01766,
+   "at": [
+    -198.27,
+    35.87,
+    12.9
+   ],
+   "n_nodes_gt_0p2pct": 13,
+   "extent_mm": 1.94
+  }
+ },
+ "tens_C_E40_ep_B": {
+  "root": {
+   "peeq_max": 0.00313,
+   "at": [
+    -217.32,
+    12.7,
+    17.87
+   ],
+   "n_nodes_gt_0p2pct": 61,
+   "extent_mm": 8.53
+  },
+  "wing": {
+   "peeq_max": 0.0166,
+   "at": [
+    -198.61,
+    35.69,
+    12.9
+   ],
+   "n_nodes_gt_0p2pct": 25,
+   "extent_mm": 7.66
+  },
+  "bearing_zone": {
+   "peeq_max": 0.0162,
+   "at": [
+    -198.27,
+    35.87,
+    12.9
+   ],
+   "n_nodes_gt_0p2pct": 52,
+   "extent_mm": 7.9
+  }
+ },
+ "tens_b_x1p5_ep_A": {
+  "root": {
+   "peeq_max": 0.00252,
+   "at": [
+    -218.63,
+    10.87,
+    17.9
+   ],
+   "n_nodes_gt_0p2pct": 4,
+   "extent_mm": 0.82
+  },
+  "wing": {
+   "peeq_max": 0.00691,
+   "at": [
+    -187.17,
+    35.41,
+    17.72
+   ],
+   "n_nodes_gt_0p2pct": 246,
+   "extent_mm": 3.45
+  },
+  "bearing_zone": {
+   "peeq_max": 0.01427,
+   "at": [
+    -187.55,
+    36.53,
+    17.0
+   ],
+   "n_nodes_gt_0p2pct": 490,
+   "extent_mm": 2.85
+  }
+ }
+}

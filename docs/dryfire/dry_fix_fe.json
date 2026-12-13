@@ -136,5 +136,97 @@
    "knob_zone_disp_mm": 0.6347
   },
   "load_N": 3098.78
+ },
+ "tens_C_E40_ep_B": {
+  "status": "ok",
+  "key": "1c48dec915fb6770",
+  "n_nodes": 105454,
+  "linear": false,
+  "peak_vm": 589.46,
+  "peak_at": [
+   -196.983,
+   36.539,
+   13.365
+  ],
+  "h_at_peak": 0.8348094713601992,
+  "max_peeq": null,
+  "mem_GB": 3.1190757751464844,
+  "solve_s": 605.219,
+  "eq_err_pct": 1.1091750114963117e-05,
+  "post": {
+   "root": {
+    "vm_MPa": 554.79,
+    "at_B": [
+     -213.7,
+     20.33,
+     18.16
+    ]
+   },
+   "wing": {
+    "vm_MPa": 574.5,
+    "at_B": [
+     -187.26,
+     37.0,
+     17.0
+    ]
+   },
+   "bearing_zone": {
+    "vm_MPa": 589.46,
+    "at_B": [
+     -196.98,
+     36.54,
+     13.37
+    ]
+   },
+   "max_disp_mm": 0.8656,
+   "knob_zone_disp_mm": 0.6592
+  },
+  "load_N": 3098.78
+ },
+ "tens_b_x1p5_ep_A": {
+  "status": "ok",
+  "key": "2af8711a4da31597",
+  "n_nodes": 55311,
+  "linear": false,
+  "peak_vm": 578.46,
+  "peak_at": [
+   -188.418,
+   41.0,
+   17.0
+  ],
+  "h_at_peak": 1.0419431927348217,
+  "max_peeq": null,
+  "mem_GB": 1.3006973266601562,
+  "solve_s": 163.302,
+  "eq_err_pct": 8.519085957663841e-06,
+  "post": {
+   "root": {
+    "vm_MPa": 546.88,
+    "at_B": [
+     -217.39,
+     12.76,
+     17.86
+    ]
+   },
+   "wing": {
+    "vm_MPa": 553.59,
+    "at_B": [
+     -197.25,
+     43.03,
+     17.0
+    ]
+   },
+   "bearing_zone": {
+    "vm_MPa": 578.46,
+    "at_B": [
+     -188.42,
+     41.0,
+     17.0
+    ]
+   },
+   "max_disp_mm": 0.823,
+   "knob_zone_disp_mm": 0.444
+  },
+  "load_N": 4123.755
  }
 }

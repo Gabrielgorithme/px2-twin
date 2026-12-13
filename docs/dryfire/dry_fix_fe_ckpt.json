@@ -61,6 +61,46 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-13T01:01:38"
+  },
+  "tens_C_E40_ep_B": {
+   "slot": "tens_C_E40_ep_B",
+   "key": "1c48dec915fb6770",
+   "name": "dryfix_tens_C_E40_ep_B",
+   "where": "winder",
+   "peak_vm": 589.4574624599641,
+   "peak_at": [
+    -196.98261100867222,
+    36.53908047857701,
+    13.365318530164648
+   ],
+   "u": 1.1718836231808432,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 1.1091750114963117e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T01:13:17"
+  },
+  "tens_b_x1p5_ep_A": {
+   "slot": "tens_b_x1p5_ep_A",
+   "key": "2af8711a4da31597",
+   "name": "dryfix_tens_b_x1p5_ep_A",
+   "where": "winder",
+   "peak_vm": 578.4564512904925,
+   "peak_at": [
+    -188.4184879116541,
+    40.999958014539494,
+    16.999999999999947
+   ],
+   "u": 1.1500128256272217,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 8.519085957663841e-06,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T01:16:34"
   }
  }
 }
