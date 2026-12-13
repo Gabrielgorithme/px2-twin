@@ -25,9 +25,54 @@ What the builds were (the picker's three names):
 
 ## Proof (numbers, headless Edge, SwiftShader)
 
-Filled from `scratch/new_probe.json` / `scratch/base.json` (probe: `px2_twin/web/3d/ws_v/a/boot_check.js`, runner `?bootcheck=`).
+Probe: `px2_twin/web/3d/ws_v/a/boot_check.js` (`?bootcheck=`), regression test `ws_v/a/test_va_boot.py`. Measured on the page (headless), not simulated.
 
-PROOF_TABLES
+**Colours unchanged** (`?bootcheck=fp`, iso view, sample 100, 48 × 30 downsample of the 3D canvas; before = the probe on the old code, commit 612786d8, after = this branch):
+
+| theme / colour | mean RGB before | mean RGB after | picture hash equal | 3D background | part materials changed | tone mapping, exposure |
+|---|---|---|---|---|---|---|
+| light/materials | [227.04, 229.43, 232.38] | [227.04, 229.43, 232.38] | yes | #eceef1 → #eceef1 | 0 of 230 | ACES, 0.75 |
+| light/effort | [230.96, 230.88, 232.74] | [230.96, 230.88, 232.74] | yes | #eceef1 → #eceef1 | 0 of 230 | ACES, 0.75 |
+| light/fe | [226.22, 230.01, 233.02] | [226.22, 230.01, 233.02] | yes | #eceef1 → #eceef1 | 0 of 230 | ACES, 0.75 |
+| dark/materials | [34.33, 38.11, 43.35] | [34.33, 38.11, 43.35] | yes | #1e2227 → #1e2227 | 0 of 230 | ACES, 0.75 |
+| dark/effort | [38.25, 39.56, 43.71] | [38.25, 39.56, 43.71] | yes | #1e2227 → #1e2227 | 0 of 230 | ACES, 0.75 |
+| dark/fe | [37.51, 42.69, 47.94] | [37.51, 42.69, 47.94] | yes | #1e2227 → #1e2227 | 0 of 230 | ACES, 0.75 |
+
+**Settings at load** (`?bootcheck=set:...` clicks the controls; the next visit on the same browser profile only reads; slow = the run held back 70 s with `?slowload`, beyond the old 60 s wait; phone = 390 × 844 window, 492 px inner width in headless Edge):
+
+| visit | theme | colour | mesh | outlines | smooth edges / legend-true | 3D background read | mesh line read | all six match | panels booted |
+|---|---|---|---|---|---|---|---|---|---|
+| s1 click | dark | fe | black | off | on / on | #1e2227 | #000000 | yes | 1 |
+| s1 reload | dark | fe | black | off | on / on | #1e2227 | #000000 | yes | 1 |
+| s1 reload, slow | dark | fe | black | off | on / on | #1e2227 | #000000 | yes | error |
+| s1 reload, slow, phone | dark | fe | black | off | on / on | #1e2227 | #000000 | yes | error |
+| s2 click | black | materials | white | on | off / off | #000000 | #ffffff | yes | 1 |
+| s2 reload, slow | black | materials | off | on | off / off | #000000 | off | yes | 1 |
+| s3 click | light | fe | on | on | off / off | #eceef1 | #1b2129 | yes | 1 |
+| s3 reload, slow, phone | light | fe | on | on | off / off | #eceef1 | #1b2129 | yes | 1 |
+| s4 click | dark | effort | off | on | off / off | #1e2227 | off | yes | 1 |
+| s4 reload, slow | dark | effort | off | on | off / off | #1e2227 | off | yes | 1 |
+
+Mesh on/off is not remembered by design (TWIN-GAB4: on when entering FE stress, off in other modes); its colour is. Before this task the same reload passed on a fast start (base run, `scratch/base.json`); the failure needed a start slower than 60 s, which the s1 slow rows reproduce. The s1 slow rows were taken before the workstation fix (`wsReady` error: its own 30 s waits, now unbounded); s2 to s4 after it (`1`).
+
+**View cube** (`?bootcheck=cube`: the camera turned so the cell shows, a click event at the cell's screen centre, the move finished, the camera direction target → camera read):
+
+| cell | camera direction after the click | error deg | faces shown after |
+|---|---|---|---|
+| front | [1, 0, 0] | 0 | front |
+| back | [-1, 0, 0] | 0 | back |
+| left | [0, 1, 0] | 0 | left |
+| right | [0, -1, 0] | 0 | right |
+| top | [-0.002, 0, 1] | 0 | top, back |
+| bottom | [0.002, 0, -1] | 0 | bottom, front |
+| front-top | [0.7071, 0, 0.7071] | 0 | front, top |
+| right-top | [0, -0.7071, 0.7071] | 0 | right, top |
+| back-left | [-0.7071, 0.7071, 0] | 0 | back, left |
+| front-right-top | [0.5774, -0.5774, 0.5774] | 0 | front, right, top |
+| back-left-bottom | [-0.5774, 0.5774, -0.5774] | 0 | back, left, bottom |
+| front-left-bottom | [0.5774, 0.5774, -0.5774] | 0 | front, left, bottom |
+
+Home button: 0° from the hero preset direction (view `hero`). The same 12 clicks pass at phone size. Every click point is reachable (`elementFromPoint` is the cube). Controls left in the page: camera buttons ['trigger'], look buttons 0 (`button[data-look]`), no `build-3d`, no Fade row, no Fit. These numbers are from the first cube run (desktop 96 px, phone 84 px, edge band 26 %); the phone cube was then enlarged to 100 px and the band to 28 % for fingers (the smallest foreshortened corner cell in the hero view was 6.3 px on the phone), re-checked by `test_va_boot.py`.
 
 ## Decisions
 
@@ -56,6 +101,12 @@ PROOF_TABLES
    (#fbfcfd to #dde1e6, the workstation's stops), so Light looks as before.
 7. **A test-only `?slowload=ms` hook** in `viewer.js` holds the run back to reproduce a slow start (70 s, beyond the old
    60 s wait) in the startup check.
+
+8. **The workstation panels now wait for the run as long as it takes** (`ws/workstation.js`; they gave up after 30 s and
+   then failed to boot, `wsReady = error`, on the same slow start). Same root cause as the settings, found by the slow
+   visits; the fix only removes the time limit (it still stops if the viewer reports an error).
+9. **The mesh's on/off is still not remembered** (TWIN-GAB4: it follows the colour mode); its colour (Auto / Black /
+   White) is, and is now applied at load.
 
 ## Test changes (only tests of removed controls)
 
