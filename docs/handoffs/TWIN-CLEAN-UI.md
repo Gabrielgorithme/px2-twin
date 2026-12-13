@@ -146,22 +146,15 @@ tap, losing no honesty:
 
 ## Next steps
 
-Done and committed: all five items, the probe (`ws_v/a/boot_check.js`), `test_va_boot.py`, this handoff. Measured on the
-page: colours identical before and after, settings match the scene at load (fast, 70 s slow, phone), 12 cube clicks at 0°.
-
-Left (session ran out of time while the browser tests queued behind other agents' browser lock):
-- Targeted run on this branch: the first 36 tests passed except **`test_viewer3d.py::test_viewer_selftest_in_headless_browser`**
-  and **`test_perf.py::test_perf_harness_desktop_and_phone`** (failure details: `scratch/fail2.log` if it finished;
-  re-run those two alone with `--tb=short`). Not yet run on the final code: `test_fe_tex.py`, `tests/test_twin_ui.py`
-  (static part passed), `ws_v/a/` (static part passed), `test_twin11.py`.
-- Found at the end: the self-test's overall `pass` still required `eng_material` / `eng_edges_visible` (undefined
-  once the engineering look went, so `pass` dropped out of the JSON: `KeyError: 'pass'`; every other assertion of that
-  test passed). Fixed in `viewer.js selftest` (now `real_material === "MeshStandardMaterial"`), not yet re-run.
-  test_perf failed with `TimeoutError: va-perf-check` (the perf self-check page never wrote its result): look in
-  `ws_v/a/perf_check.js` for a step that still reads an engineering-look result or the removed buttons and throws.
-- Earlier suspects (if those two are not the cause): (1) the self-test runs on the classic `index.html`, where the cube is now drawn inside
-  `section.center` (top right); an orbit drag or click-pick point under the cube would be swallowed by its canvas;
-  (2) test_perf counts per-frame stages and DOM/canvas work: `S.cube.update()` runs in `drawNow` after the render
-  (it only redraws when the camera turned; during the perf sweep the camera is still, so it should cost a quaternion
-  compare). If (1), move the pick / drag points or let the self-test pass `?nocube`; never relax a limit.
-- Command: `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest -q --tb=short tests/test_line_endings.py px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py tests/test_twin_ui.py px2_twin/web/3d/ws_v/a/ px2_twin/web/3d/test_twin11.py`
+Continuation 1 (12-13/14):
+- Root cause of the two browser failures: `ws_v/a/fe_check.js` line 756, where a `// TWIN-CLEAN-UI` line comment swallowed the
+  body of a one-line `for` loop, so `fe_check.js` (and `perf_check.js`, which imports it) never parsed:
+  `SyntaxError: Unexpected token 'catch'`. Fixed (block comment), commit 8c19a21a. Perf self-check then finished in 189 s.
+- Targeted run with ws_v/a and test_twin11 (78 tests): 77 passed, 1 failed, `test_fe_tex_browser_selftest`, on
+  `moving.programs_ok` (6 FE programs, limit <= 5; main logged 5). `baked_peak_vertex.on_drawn_vertex` false is
+  informative only (not in `pass`, by FE-EXPORT Decision 11). Cause: the 5e pixel probe now uses legend-true colours
+  instead of the engineering look, and three.js keeps that FE_TRUE program on the material. Fix: dispose
+  MidPlateV2's material after 5e so the next draw recompiles the normal program. The <= 5 limit is unchanged.
+- If test_fe_tex still fails on programs_ok: print `renderer.info.programs.map(p=>p.cacheKey)` before `movingChecks`
+  (fe_check.js line ~1889) and compare it with main. Command:
+  `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest -q --tb=short "px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest"`
