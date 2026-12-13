@@ -19,9 +19,10 @@ handles"). This file only says which part the rear handle is and what it carries
 - **The riser screws alone are enough (recommended Tensioner mount, option B).** The two M4x12 countersunk screws
   into the riser lip carry the whole cable load: margin 2.5 in a normal shot and 1.26 in the worst dry fire with
   ordinary 8.8 screws, 2.16 with 12.9 screws. The lip itself has margins of 3.6 or more. So: **drop the M4x30 front
-  cross screw, fit 12.9 countersunk screws, and trim the side handles' front tips back about 3 mm.** The Tensioner
-  is then independent of the side handles. It also gets room for a larger round at its root, the spot DRY-FIX could
-  not fix (FE below). This also removes the screw that SAFE-NEW said had to move for its plunger.
+  cross screw and fit 12.9 countersunk screws (M4x12, ISO 10642). Nothing gets machined.** The Tensioner
+  is then independent of the side handles. The FE shows its stresses don't change at all (within 0.2 %), so
+  DRY-FIX's wing result stands as it is. This also removes the screw that SAFE-NEW said had to move for its plunger.
+  The tips don't need trimming. A larger root round, tried in the FE, made the root worse.
 - **Your idea (a tongue clamped between the riser and HandleMiddle) works but needs more.** A 3 mm tongue has to go
   full width, so HandleMiddle's top and both MidPlate2 plates lose 3 mm over 41 mm. Friction holds it in a normal
   shot (1.23) but not in a dry fire (0.61), so it would also need two dowels into the riser. It ties the Tensioner to
@@ -118,7 +119,7 @@ Checks with the Tensioner on the riser (option B), `wood_checks` (hand calculati
 
 | part | wood? | why | changes it needs | mass 6061 → walnut / maple |
 |---|---|---|---|---|
-| HandleLeft, HandleRight | **yes, with changes** | with the Tensioner on the riser it carries the plate share (≤ 314 N), the hand (≤ 120 N) and the clamp: all margins ≥ 4.4 when the four bolts share. One bolt alone gives 1.1-1.7, hence the sleeves. | (1) Tensioner on the riser (option B): no screw in the front tip, tip trimmed; (2) the four cross bolts in steel sleeves Ø6/Ø4 (or 16 mm washers) and lock nuts / spring washers, since preload under a small washer is limited to about 170-250 N and drops when the wood shrinks; (3) grain along the grip axis (or birch plywood); (4) the outer riser M4x18 left out (as on the prototype) or in M4 inserts; (5) the TopHandle M6 in a threaded insert (no load). | 333.6 g → 76 / 87 g |
+| HandleLeft, HandleRight | **yes, with changes** | with the Tensioner on the riser it carries the plate share (≤ 314 N), the hand (≤ 120 N) and the clamp: all margins ≥ 4.4 when the four bolts share. One bolt alone gives 1.1-1.7, hence the sleeves. | (1) Tensioner on the riser (option B): no screw in the front tip; (2) the four cross bolts in steel sleeves Ø6/Ø4 (or 16 mm washers) and lock nuts / spring washers, since preload under a small washer is limited to about 170-250 N and drops when the wood shrinks; (3) grain along the grip axis (or birch plywood); (4) the outer riser M4x18 left out (as on the prototype) or in M4 inserts; (5) the TopHandle M6 in a threaded insert (no load). | 333.6 g → 76 / 87 g |
 | HandleSwivel (rear grip) | **yes** | hand only (≤ 120 N), pivot bearing margin ≥ 6.7 | brass or steel sleeve in the pivot hole for wear; grain along the grip; the shape comes from REAR-HANDLE | 95.7 → 22 / 25 g |
 | TopHandle | **yes** | no load from any simulation; swivel stop | through holes for its 3 M6 (unchanged); grain across its 90 mm width | 81.7 → 19 / 21 g |
 | HandleMiddle | **no** (keep 6061) | sets the rear spacing of the trigger plate pair (nut side clearance 0.19 mm against about 0.3 mm of seasonal movement); holds the four riser M4 threads; passes 600-628 N to the riser | none | 94.2 g (would be 22-25 g) |
@@ -139,7 +140,49 @@ aluminium (about 380 g in maple).
 
 ## 3. A Tensioner that doesn't need the side handles
 
-FE_PLACEHOLDER
+### 3.1 The options (hand calculation, `tensioner_paths` and `option_a`)
+
+| | **B: riser lip only (recommended)** | A: tongue clamped between riser and HandleMiddle (Gabriel's idea) | today: riser lip + cross screw through the cheeks |
+|---|---|---|---|
+| load path | cable → Tensioner rear block → 2 M4 countersunk screws (x -241.6, y ±5.2; each riser half takes its own side) → riser lip (7075, 4 mm) → riser | cable → 3 mm tongue (x -292..-250.6) → friction on the riser face from the 4 inner M4x18, then those screws in bearing (their threads are in HandleMiddle) → riser | both paths in parallel, split unknown |
+| shot C E40 (2556 N total) | screw 8.8 / 12.9: **2.54 / 4.36**; lip bearing 9.45, tear-out 7.27 | tongue 7.08; friction holds (1.23) | cheek tip 1.69 if it took all |
+| dry fire C E40 EA 270 (5150 N) | screw 8.8 / 12.9: **1.26 / 2.16**; lip bearing 4.69, tear-out 3.61 | tongue 3.52; friction slips (0.61) → screws bend into HandleMiddle unless 2 dowels into the riser are added | cheek tip **0.84** if it took all |
+| Tensioner shape / mass | unchanged; the M4x30 cross hole is left unused (or dropped); 53.5 g (DRY-FIX T5) | + tongue 41 x 21 x 3 mm: +6.8 g | 53.5 g |
+| riser / HandleMiddle / plates | none (the countersunk holes exist) | HandleMiddle top pocket 3 mm; both SliderBody_MidPlate2 top edges down 3 mm over x -292..-250.6 (4.7 mm left over the M4x30 cross hole at z 13); riser: 2 reamed dowel holes for a dry fire; the inner M4x18 keep 6 of 9 mm of thread | - |
+| side handles | M4x30-7 and its nut removed (-3 g); tips may be trimmed | same | in the path |
+| cable path, knob, slot, take-up | unchanged | unchanged | - |
+| assembly | Tensioner screwed up into the riser from the top (as today), independently of the handles; the riser-screw heads are reachable beside the RiserClamp | the Tensioner must be in place before the riser goes onto the handle stack | - |
+| machining (his tools) | nothing new; buy M4x12 countersunk 12.9 (ISO 10642) | a pocket and two plate-edge cuts, flat, Ø2+ end mill; 2 dowel holes drilled under and reamed | - |
+| SAFE-NEW | removes the cross screw that had to move for its Ø3 plunger (wall -0.01) | same | conflict stays |
+| DRY-FIX wing +2.5 mm | independent (wing and lower layer; the mount is the rear block's top face) | independent | - |
+
+A third option was screened and dropped: move the Tensioner block onto a riser key or shoulder. The cable pulls
+forward, so a key would need a pocket in the 4 mm riser lip. That is weaker than B's two screws and adds machining.
+
+### 3.2 FE of option B (`tens_mount_fe.py`, TENS-ROOT2 / DRY-FIX TET10 model, T5 geometry, per kN of cable, simulated)
+
+Support M1 = the two riser screw-hole walls fixed and the top face under the riser lip held in z. The cheek face is
+free and there is no cross screw. DRY-FIX's T5 row is the same part and mesh rules with today's cheek-clamp support.
+Linear elastic, so the stress per kN is the same in 7075. Solver residual 1e-10, peak memory 1.74 GB.
+
+| MPa per kN | C root | C leg2 root | C wing | b root | b wing | max disp. µm (C) |
+|---|---|---|---|---|---|---|
+| T5, today's cheek clamp (DRY-FIX L0 / L1) | 214.5 / 212.8 | 227.8 / 231.9 | 155.3 / 158.4 | 140.9 / 144.0 | 112.6 / 114.2 | 147.2 |
+| **M1, riser screws only, L0** | **214.2** | 227.7 | 155.4 | 140.8 | 112.6 | 151.5 |
+| M1, L1 (0.3 mm balls on the L0 peaks) | L1_PENDING | | | | | |
+| M2, riser only + root corner R4 (cheek tips cut back), L0 | 253.4 | 271.3 | 157.5 | 160.0 | 113.9 | 150.1 |
+
+- **The Tensioner does not care which way it is held.** Taking the cheek clamp away changes the root and wing peaks
+  by under 0.2 %. They sit 20-45 mm from either support, so only the resultant reaches them. The block around the
+  riser screws stays below about 101 MPa/kN, under the part's sixth-highest peak. So option B changes none of DRY-FIX's
+  Tensioner numbers. At C E40 EA 270.2 (Ts 3343 N) the root is 716 MPa (margin 0.70, the small mark Gabriel accepted
+  on 12-13 at 11:50) and the wing 520 MPa (0.97). In a normal shot at C E40 (1659 N) the root is 355 MPa (1.42).
+- **A larger root round does not help in this model (M2).** Rounding only the upper layer's plan corner to R4
+  creates a new step where the upper layer overhangs the lower block's edge at z 17.9 (peak at -217.7, 12.9, 17.8).
+  It makes things worse: 253 against 214 MPa/kN. Rounding both layers together failed to build in OCC above R4 (R5
+  fails the fillet). This is no reason to cut the side handles' tips. Option B without a root change is the
+  recommendation.
+- Margins at the mount itself (hand calculation, 3.1): 12.9 screws 2.16, lip 3.61 in the worst dry fire.
 
 ## Decisions
 
@@ -150,8 +193,8 @@ FE_PLACEHOLDER
   parallel and the split depends on hole clearances nobody has measured. Each path is checked as if it carried
   everything. That is the conservative answer for each part, and enough to pick the mount.
 - **Recommended mount: option B (riser lip only), over Gabriel's tongue (option A).** B needs no new geometry for
-  the strength path: the screws are already there. It frees the root corner and removes the screw SAFE-NEW had to
-  move. A needs pockets in HandleMiddle and both MidPlate2, and dowels for a dry fire. Both keep the knob's slot and
+  the strength path: the screws are already there. Its FE leaves every Tensioner stress within 0.2 % of today, and it removes the screw
+  SAFE-NEW had to move. A needs pockets in HandleMiddle and both MidPlate2, and dowels for a dry fire. Both keep the knob's slot and
   take-up. B is the least disturbance (section 0).
 - **HandleMiddle stays aluminium.** It is the datum of the trigger plate spacing, and wood's seasonal movement (about
   0.3 mm) is larger than the nut's side clearance (0.19 mm). The 22 g saving is not worth a stack that changes with
