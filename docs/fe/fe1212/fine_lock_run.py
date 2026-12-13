@@ -18,10 +18,11 @@ def browser():
                 return True
         except Exception: pass
     return False
+NEED=float(os.environ.get("PX2_LOCK_COMMIT_GB", "8.5"))  # session 11: the submodel (< 4 GB) waits for less
 t0=time.time(); ok=0
 while True:
     ram, com = free(); br = browser()
-    ok = ok+10 if (com>=8.5 and ram>=4 and not br and not os.path.exists(LOCK)) else 0
+    ok = ok+10 if (com>=NEED and ram>=min(4, NEED) and not br and not os.path.exists(LOCK)) else 0
     if int(time.time()-t0) % 60 < 10: log(f"wait ram {ram:.1f} commit {com:.1f} browser {br} held {ok}s")
     if ok >= 20: break
     if time.time()-t0 > 3000: log("TIMEOUT waiting"); sys.exit(3)
