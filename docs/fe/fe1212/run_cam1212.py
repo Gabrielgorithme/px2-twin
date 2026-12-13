@@ -252,6 +252,11 @@ def run(tag: str) -> dict:
     s0 = spots(r0)
     print(f"[{tag}] pass 0 {r0['key']} nodes {r0['n_nodes']} mem {r0['mem_GB']} GB: "
           + ", ".join(f"{k} {v['vm_MPa']}" for k, v in s0.items()), flush=True)
+    if os.environ.get("PX2_CAM_PASSES") == "0":  # session 12: pass 0 only, a like-for-like screen against trial 7's pass 0
+        res = dict(tag=tag, loads=LOADS[tag], keys=[r0["key"]], n_nodes=[r0["n_nodes"]], mem_GB=[r0["mem_GB"]],
+                   spots_pass0=s0, label="simulated, pass 0 only (coarse screen)")
+        print(json.dumps(res, default=float), flush=True)
+        return res
     b1 = [dict(at=v["at_B"], r=R_BALL, h=2 * HP) for v in s0.values()]
     c1, _ = make(base + "_p1", lc, b1)
     r1 = fe.solve(c1, where=WHERE, timeout_s=TIMEOUT)
