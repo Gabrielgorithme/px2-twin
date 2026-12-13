@@ -98,8 +98,16 @@ def _case_from_log(key: str) -> dict:
 
 def _real(out, slot, ref_key, geometry=None, extra_spots=()):
     c = _case_from_log(ref_key)
-    hand_tubes = dict(refine=len(c.get("refine") or []), fields=len(c.get("fields") or []), h_peak=c.get("h_peak"))
+    # hand tubes: every refine ball, h_peak and every MathEval field whose finest size is under 0.5 mm (the tubes
+    # aimed at hot spots). The ~1 mm load-zone sizing balls stay (Decision 3): the loads' and supports' selectors were
+    # written against them (a support patch of FE-CAM's matches a face only on a coarse mesh, 1.5 mm off the part).
+    fields = list(c.get("fields") or [])
+    kept = [f for f in fields if float(f.split("+", 1)[0]) >= 0.5]
+    hand_tubes = dict(refine=c.get("refine") or [], fields_removed=[f for f in fields if f not in kept],
+                      fields_kept=kept, h_peak=c.get("h_peak"))
     c = {k: v for k, v in c.items() if k not in ("refine", "fields", "h_peak", "converge", "tol_pct")}
+    if kept:
+        c["fields"] = kept
     c["name"] = c["name"][:48] + "_adapt"
     if geometry:
         c["geometry"] = geometry

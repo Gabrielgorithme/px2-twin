@@ -1,0 +1,292 @@
+{
+ "format": "px2.fe_autoref_proof",
+ "cases": {
+  "kirsch": {
+   "adaptive": {
+    "status": "converged",
+    "reason": "+0.01 % from h 0.461 to 0.167 mm at the peak (tol 3 %)",
+    "final_key": "4d171dd69947d88e",
+    "peak_vm": 304.83321914516256,
+    "peak_at": [
+     -5.535807543703003e-14,
+     5.0,
+     0.16812098864706793
+    ],
+    "h_at_peak": 0.1670847623607387,
+    "n_nodes": 16657,
+    "total_s": 7.766313791275024,
+    "max_mem_GB": 0.18326950073242188,
+    "not_converged": [],
+    "rounds": [
+     {
+      "round": 0,
+      "key": "8259260f8480ef1c",
+      "n_nodes": 4973,
+      "peak_vm": 263.42061105592836,
+      "peak_at": [
+       1.2940952255125748,
+       4.829629131445349,
+       0.5
+      ],
+      "h_at_peak": 2.5751324078989217,
+      "change_pct": null,
+      "total_s": 1.8765697479248047,
+      "solve_s": 0.914,
+      "mem_GB": 0.058139801025390625
+     },
+     {
+      "round": 1,
+      "key": "cba94bfbe3a8ae98",
+      "n_nodes": 9277,
+      "peak_vm": 304.80415173783473,
+      "peak_at": [
+       -5.535807543703003e-14,
+       5.0,
+       0.2512673780368738
+      ],
+      "h_at_peak": 0.46061135856783403,
+      "change_pct": 13.577092190496405,
+      "total_s": 2.0298075675964355,
+      "solve_s": 1.209,
+      "mem_GB": 0.10050201416015625
+     },
+     {
+      "round": 2,
+      "key": "4d171dd69947d88e",
+      "n_nodes": 16657,
+      "peak_vm": 304.83321914516256,
+      "peak_at": [
+       -5.535807543703003e-14,
+       5.0,
+       0.16812098864706793
+      ],
+      "h_at_peak": 0.1670847623607387,
+      "change_pct": 0.009535511716650425,
+      "total_s": 3.744443416595459,
+      "solve_s": 2.116,
+      "mem_GB": 0.18326950073242188
+     }
+    ]
+   },
+   "kt_adaptive": 3.0604901123046875,
+   "kt_finite_width": 3.0322222222222224,
+   "kt_err_pct": 0.9322499477544266,
+   "hand": {
+    "key": "ab6df488aa11cb3e",
+    "peak_vm": 304.8826787565727,
+    "n_nodes": 8361,
+    "total_s": 6.321143388748169,
+    "mem_GB": 0.100006103515625
+   },
+   "label": "simulated vs closed form (Heywood finite width)"
+  },
+  "fillet": {
+   "adaptive": {
+    "status": "converged",
+    "reason": "-0.03 % from h 0.604 to 0.239 mm at the peak (tol 3 %)",
+    "final_key": "0ec9aba3e7e79ddb",
+    "peak_vm": 214.62560590375776,
+    "peak_at": [
+     63.68080658326546,
+     20.177165902786594,
+     0.0
+    ],
+    "h_at_peak": 0.23931971494987234,
+    "n_nodes": 13489,
+    "total_s": 6.053698301315308,
+    "max_mem_GB": 0.15221786499023438,
+    "not_converged": [],
+    "rounds": [
+     {
+      "round": 0,
+      "key": "7b182c20a544a27e",
+      "n_nodes": 2634,
+      "peak_vm": 201.40898529285897,
+      "peak_at": [
+       63.705904774487394,
+       20.17037086855466,
+       0.5
+      ],
+      "h_at_peak": 2.4011870643654647,
+      "change_pct": null,
+      "total_s": 1.26643967628479,
+      "solve_s": 0.509,
+      "mem_GB": 0.032955169677734375
+     },
+     {
+      "round": 1,
+      "key": "cdb75162bc036e3a",
+      "n_nodes": 6683,
+      "peak_vm": 214.6919829788457,
+      "peak_at": [
+       63.72632610295202,
+       20.164945211894842,
+       0.2522956772309618
+      ],
+      "h_at_peak": 0.6042971087671967,
+      "change_pct": 6.187002188756873,
+      "total_s": 1.5178022384643555,
+      "solve_s": 0.907,
+      "mem_GB": 0.07305908203125
+     },
+     {
+      "round": 2,
+      "key": "0ec9aba3e7e79ddb",
+      "n_nodes": 13489,
+      "peak_vm": 214.62560590375776,
+      "peak_at": [
+       63.68080658326546,
+       20.177165902786594,
+       0.0
+      ],
+      "h_at_peak": 0.23931971494987234,
+      "change_pct": -0.03092691331419829,
+      "total_s": 3.1967856884002686,
+      "solve_s": 1.811,
+      "mem_GB": 0.15221786499023438
+     }
+    ]
+   },
+   "kt_adaptive": 2.1462560590375777,
+   "kt_peterson": 2.089823460816525,
+   "kt_err_pct": 2.7003524115383204,
+   "hand": {
+    "key": "b7196be89ebaa1e3",
+    "peak_vm": 214.65484750873705,
+    "peak_at": [
+     63.68936674074332,
+     20.1748325977506,
+     0.0
+    ],
+    "convergence": "+0.0 % from local h 0.12 to 0.06 mm -> converged",
+    "n_nodes": 16052,
+    "total_s": 15.40557074546814,
+    "mem_GB": 0.2502174377441406
+   },
+   "adaptive_vs_hand_pct": -0.013622615710129349,
+   "label": "simulated vs Peterson curve fit (chart 3.1) and vs hand-refined mesh"
+  },
+  "sharp": {
+   "adaptive": {
+    "status": "converged",
+    "reason": "+0.20 % from h 0.339 to 0.244 mm at the peak (tol 3 %); the peak sits 1.70 mm from the singular spot at [60.07, 20.0, 0.45] (its tail, not a fillet value)",
+    "final_key": "c8dd3145729bc8ec",
+    "peak_vm": 160.44066920368027,
+    "peak_at": [
+     61.51338307760791,
+     19.2919777753627,
+     1.0
+    ],
+    "h_at_peak": 0.24429853283485944,
+    "n_nodes": 31588,
+    "total_s": 18.48746657371521,
+    "max_mem_GB": 0.39034271240234375,
+    "not_converged": [
+     {
+      "where": "adaptive: peak keeps rising as h shrinks (sharp corner, singular)",
+      "at_B": [
+       60.066954199908,
+       20.0,
+       0.4490827810955358
+      ],
+      "radius_mm": 1.688644573785032,
+      "values_MPa": [
+       167.55,
+       319.85,
+       591.76
+      ],
+      "h_mm": [
+       4.1474,
+       0.8443,
+       0.1945
+      ],
+      "note": "not chased: registered and masked by tools/fe adapt"
+     }
+    ],
+    "rounds": [
+     {
+      "round": 0,
+      "key": "7205f6d1c9a705ef",
+      "n_nodes": 2294,
+      "peak_vm": 167.54512676227762,
+      "peak_at": [
+       62.5,
+       20.0,
+       0.5
+      ],
+      "h_at_peak": 4.147381730414552,
+      "change_pct": null,
+      "total_s": 0.6089658737182617,
+      "solve_s": 0.409,
+      "mem_GB": 0.029514312744140625
+     },
+     {
+      "round": 1,
+      "key": "7251d1c5fe4f8a91",
+      "n_nodes": 6581,
+      "peak_vm": 319.8502996535198,
+      "peak_at": [
+       60.287586286229015,
+       20.0,
+       0.25000857387711584
+      ],
+      "h_at_peak": 0.844322286892516,
+      "change_pct": 47.61764270855081,
+      "total_s": 1.5167922973632812,
+      "solve_s": 0.908,
+      "mem_GB": 0.0715789794921875
+     },
+     {
+      "round": 2,
+      "key": "87e3879482551f83",
+      "n_nodes": 14275,
+      "peak_vm": 591.7644222367763,
+      "peak_at": [
+       60.066954199908,
+       20.0,
+       0.4490827810955358
+      ],
+      "h_at_peak": 0.19450801513421498,
+      "change_pct": 45.94972464810642,
+      "total_s": 3.4344358444213867,
+      "solve_s": 1.914,
+      "mem_GB": 0.16345596313476562
+     },
+     {
+      "round": 3,
+      "key": "c03a5af6715ed5ed",
+      "n_nodes": 19244,
+      "peak_vm": 160.11212717061878,
+      "peak_at": [
+       61.621035777846075,
+       19.626191996926877,
+       1.0
+      ],
+      "h_at_peak": 0.338504688047562,
+      "change_pct": -269.5937545106624,
+      "total_s": 4.740068435668945,
+      "solve_s": 2.516,
+      "mem_GB": 0.21025848388671875
+     },
+     {
+      "round": 4,
+      "key": "c8dd3145729bc8ec",
+      "n_nodes": 31588,
+      "peak_vm": 160.44066920368027,
+      "peak_at": [
+       61.51338307760791,
+       19.2919777753627,
+       1.0
+      ],
+      "h_at_peak": 0.24429853283485944,
+      "change_pct": 0.20477478353347528,
+      "total_s": 8.187204122543335,
+      "solve_s": 4.723,
+      "mem_GB": 0.39034271240234375
+     }
+    ]
+   },
+   "label": "simulated: re-entrant corner, singular"
+  }
+ }
+}

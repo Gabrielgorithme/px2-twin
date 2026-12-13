@@ -30,6 +30,7 @@ import numpy as np
 
 from .case import FEError, cache_key, normalise, settings
 
+ADAPT_VERSION = "1.1"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
 DEFAULT_ADAPT = dict(tol_pct=3.0, max_rounds=7, h_min=None, frac=0.6, tau=0.03, grade=0.4, max_nodes=700_000,
                      min_cut=0.25, peak_halo=3.0, singular_ratio=0.6)
 _EDGES = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
@@ -163,7 +164,7 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
     if c0.get("size_field"):
         raise FEError("adapt= builds its own size_field: do not pass one in the case")
     # the whole loop's record, keyed by the base case + adapt settings: a rerun replays it from the round caches
-    akey = hashlib.sha256(json.dumps([cache_key(c0, where), a], sort_keys=True).encode()).hexdigest()[:16]
+    akey = hashlib.sha256(json.dumps([ADAPT_VERSION, cache_key(c0, where), a], sort_keys=True).encode()).hexdigest()[:16]
     adir = settings()["cache"] / "_adapt" / akey
     aj = adir / "adapt.json"
     if cache and aj.is_file():
@@ -182,6 +183,7 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
     h_min = a["h_min"]
     sha = None
     r = None
+    h_start_note: list[str] = []
     for k in range(int(a["max_rounds"])):
         just_masked = False
         ck = dict(base)
@@ -191,7 +193,21 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
                 ck["h"] = h_glob
         if nc:
             ck["not_converged"] = nc
-        r = solve(ck, where=where, cache=cache, quiet=True, timeout_s=timeout_s)
+        for attempt in range(2):
+            try:
+                r = solve(ck, where=where, cache=cache, quiet=True, timeout_s=timeout_s)
+                break
+            except FEError as e:
+                # round 0 too coarse for a small load or support patch (no face centroid inside it): halve the
+                # global size and start again; a global size is not a hand-placed tube
+                if k > 0 or attempt == 1 or not ("matches no face" in str(e) or "matched no boundary" in str(e)):
+                    raise
+                if ck.get("h") is None:
+                    raise FEError(f"adaptive round 0: {e}; give the case an explicit 'h' so it can be halved") from None
+                ck["h"] = base["h"] = float(ck["h"]) / 2.0
+                h_start_note.append(f"round 0 at h {2 * ck['h']:.3g} mm missed a selector: h {ck['h']:.3g} mm")
+                if not quiet:
+                    print(f"[adapt] {h_start_note[-1]}", flush=True)
         if r.get("status") != "ok":
             raise FEError(f"adaptive round {k} did not finish: {r.get('status')}")
         if k == 0:
@@ -252,7 +268,7 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
                 np.subtract(r["peak_at"], ent["at_B"])) <= 1.5 * float(ent["radius_mm"]):
             reason += (f"; the peak sits {np.linalg.norm(np.subtract(r['peak_at'], ent['at_B'])):.2f} mm from the "
                        f"singular spot at {[round(v, 2) for v in ent['at_B']]} (its tail, not a fillet value)")
-    rec = dict(format="px2.fe_adapt", version="1.0", adapt=a, h_min=h_min, status=status, reason=reason,
+    rec = dict(format="px2.fe_adapt", version="1.0", adapt=a, h_min=h_min, status=status, reason=reason, h_start=h_start_note,
                converged=status == "converged", rounds=rounds, not_converged=nc, final_key=r["key"],
                total_s=time.time() - t0 if not all(x["cached"] for x in rounds) else sum(x["total_s"] for x in rounds),
                max_mem_GB=max(x["mem_GB"] for x in rounds), max_nodes_used=max(x["n_nodes"] for x in rounds))

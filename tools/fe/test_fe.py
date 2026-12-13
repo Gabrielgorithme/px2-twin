@@ -846,3 +846,66 @@ def test_mirror_y0_plane_for_not_converged_and_staleness():
     assert mask0.tolist() == [True, True, False] and out0[0]["at_B"] == [0.0, -1.95, 0.0]
     assert twin._nc_matches(out, nc, True, mirror_y0=-0.025)
     assert not twin._nc_matches(out, nc, True)
+
+
+# ------------------------------------------------------------------ adaptive refinement (FE-AUTOREF)
+def test_adapt_off_keeps_every_existing_key():
+    """adapt= is off by default and adds nothing to a case: the closed-form checks keep their keys (taken before
+    FE-AUTOREF changed tools/fe)."""
+    want = {"cantilever": ("b785fd64d103c748", "e0f8e5bcec417d43"), "kirsch": ("ea93ed8615c7aa3e", "ab6df488aa11cb3e"),
+            "hertz": ("aa909235fc38278d", "cd98297789bb28ab"), "tied_bars": ("54067d3367bf75ef", "0d18d7c46bd94ccf"),
+            "lame": ("770c63b0551ade13", "2a1fd43354400ce1")}
+    for name, (kw, kl) in want.items():
+        c = getattr(cases, name)()[0]
+        assert (fe.case_key(c), fe.case_key(c, "local")) == (kw, kl), name
+        assert "size_field" not in fe.case.normalise(c)
+
+
+def test_adapt_bad_settings_are_one_line():
+    c, _ = cases.cantilever()
+    for kw, msg in [(dict(adapt={"tol": 3}), "unknown adapt key"), (dict(adapt=True, background=True), "adapt=")]:
+        with pytest.raises(FEError) as e:
+            fe.solve(c, where="local", quiet=True, **kw)
+        assert msg in str(e.value) and "\n" not in str(e.value)
+
+
+def test_adapt_kirsch_no_hand_refinement():
+    """Kirsch hole with the hand ball and h_peak removed: the loop finds the hole edge by itself."""
+    _where("local")
+    c, cf = cases.kirsch()
+    c = {k: v for k, v in c.items() if k not in ("refine", "h_peak")}
+    r = fe.solve(c, where="local", adapt=True, quiet=True)
+    f = r.fields()
+    at = np.linalg.norm(f["nodes"][:, :2] - np.array(cf["at"]), axis=1) < 1e-6
+    kt = float(f["stress"][at, 0].max()) / cf["sigma"]
+    assert r["converged"] and r["adapt"]["status"] == "converged"
+    assert abs(r["adapt"]["rounds"][-1]["change_pct"]) <= 3.0
+    assert abs(kt / cf["kt_finite"] - 1) < 0.02          # Kt 3.03 (finite width) within 2 %, as the hand mesh
+    assert np.linalg.norm(np.subtract(r["peak_at"][:2], cf["at"])) < 0.05
+    assert len({x["key"] for x in r["adapt"]["rounds"]}) == len(r["adapt"]["rounds"])   # one cache entry per round
+
+
+def test_adapt_fillet_known_kt():
+    """Stepped flat bar, shoulder fillet r 5 (D/d 1.5): Peterson Kt 2.09; no hand refinement."""
+    _where("local")
+    from tools.fe import adapt_cases
+    c, cf = adapt_cases.step_fillet()
+    r = fe.solve(c, where="local", adapt=True, quiet=True)
+    assert r["converged"]
+    assert abs(r["peak_vm"] / cf["sigma"] / cf["kt"] - 1) < 0.03
+    assert abs(r["peak_at"][0] - 63.7) < 0.5 and abs(r["peak_at"][1] - 20.2) < 0.5   # on the fillet, narrow side
+
+
+def test_adapt_sharp_corner_reported_not_chased():
+    """A sharp re-entrant step: the peak rises round after round at the corner; the loop registers it as
+    not_converged (rising values) and does not quote it."""
+    _where("local")
+    from tools.fe import adapt_cases
+    c, _ = adapt_cases.step_sharp()
+    r = fe.solve(c, where="local", adapt=True, quiet=True)
+    nc = [e for e in r["adapt"]["not_converged"] if e["where"].startswith("adaptive")]
+    assert nc and np.linalg.norm(np.subtract(nc[0]["at_B"][:2], [60.0, 20.0])) < 0.2
+    v = nc[0]["values_MPa"]
+    assert len(v) >= 3 and all(b > a for a, b in zip(v, v[1:]))
+    assert r["peak_vm"] < v[-1]                          # the quoted peak is not the singular value
+    assert r["not_converged"] == r["adapt"]["not_converged"]
