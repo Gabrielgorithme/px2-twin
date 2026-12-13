@@ -263,6 +263,44 @@ def peak_and_stiff(i_peak: int = 94):
 
 
 
+def jobs() -> dict:
+    """Every Winder case of this task by checkpoint slot (for finish)."""
+    sys.path.insert(0, str(HERE))
+    import move3_cycle as MC
+    samps = timeline()
+    out = {"station": station_case()}
+    for idx in FRAMES:
+        s, xF, n1, xR, n2 = frame_rows(samps, idx)
+        out[f"truth_{idx}"] = truth_case(f"s{idx}", xF, n1, xR, n2)[0]
+    s, xF, n1, xR, n2 = frame_rows(samps, 94)
+    F, _ = MC.pivot_force(s)
+    out["peak_94"] = peak_case("s94", xF, n1, xR, n2, piv_xz=(0.5 * F).tolist(),
+                               peak_box=[[-172.0, 10.0, 11.0], [-158.0, 13.0, 23.0]])
+    for cc in stiff_cases(xF):
+        out[cc["name"]] = cc
+    return out
+
+
+def finish(slot: str):
+    """Read back a solve Winder finished after its client stopped waiting: FE-MOVE2's move2.finish_from_frd (mesh read
+    from the solved .inp, every tools/fe check unchanged, nothing sent to Winder), then record the checkpoint slot."""
+    sys.path.insert(0, str(HERE))
+    import move2 as M2
+    js = jobs()
+    M2._jobs = lambda which: list(js.items())
+    M2.finish_from_frd(slot)
+    r = fe.checkpoint_solve(CKPT, slot, js[slot], where="winder", quiet=True)   # cached now: records the slot only
+    print(slot, r.get("key"), r.get("status"), r.get("peak_vm"), flush=True)
+
+
+def stiff(i_peak: int = 94):
+    samps = timeline()
+    s, xF, n1, xR, n2 = frame_rows(samps, i_peak)
+    for cc in stiff_cases(xF):
+        r = fe.checkpoint_solve(CKPT, cc["name"], cc, where="winder", timeout_s=7200.0, quiet=True)
+        print(f"  {cc['name']}: {r.get('status')} key {r.get('key')} max disp {r.get('max_disp')}", flush=True)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "station"
     if cmd == "meshcount":
@@ -271,6 +309,10 @@ if __name__ == "__main__":
         station()
     elif cmd == "peak":
         peak_and_stiff(int(sys.argv[2]) if len(sys.argv) > 2 else 94)
+    elif cmd == "stiff":
+        stiff()
+    elif cmd == "finish":
+        finish(sys.argv[2])
     elif cmd == "truth":
         truth([int(a) for a in sys.argv[2:]] or None)
     else:

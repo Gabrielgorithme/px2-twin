@@ -4369,5 +4369,71 @@
    ]
   },
   "far_zone": "more than 6.5 mm from both pin contacts, 4.5 mm from the pivot axis, 2.5 mm from the held holes"
+ },
+ "sensitivity_s94": {
+  "label": "simulated (in-house, station mesh)",
+  "sample": 94,
+  "cases": {
+   "mu0_profile": {
+    "u_at_slot_end": 0.9686,
+    "u_max": 0.9686,
+    "at": [
+     -165.66,
+     12.09,
+     15.02
+    ],
+    "vs_base_pct": 2.07
+   },
+   "mu0_flat3": {
+    "u_at_slot_end": 0.9685,
+    "u_max": 0.9685,
+    "at": [
+     -165.66,
+     12.09,
+     15.02
+    ],
+    "vs_base_pct": 2.05
+   },
+   "mu0.2_profile": {
+    "u_at_slot_end": 0.949,
+    "u_max": 0.949,
+    "at": [
+     -165.66,
+     12.09,
+     15.02
+    ],
+    "vs_base_pct": 0.0
+   },
+   "mu0.2_flat3": {
+    "u_at_slot_end": 0.9489,
+    "u_max": 0.9489,
+    "at": [
+     -165.66,
+     12.09,
+     15.02
+    ],
+    "vs_base_pct": -0.01
+   },
+   "mu0.3_profile": {
+    "u_at_slot_end": 0.9392,
+    "u_max": 0.9392,
+    "at": [
+     -165.66,
+     12.09,
+     15.02
+    ],
+    "vs_base_pct": -1.03
+   },
+   "mu0.3_flat3": {
+    "u_at_slot_end": 0.939,
+    "u_max": 0.939,
+    "at": [
+     -165.66,
+     12.09,
+     15.02
+    ],
+    "vs_base_pct": -1.05
+   }
+  }
  }
 }
