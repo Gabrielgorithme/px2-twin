@@ -135,7 +135,16 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
   `docs/fe/autoref/results.json`. Expected: round 3's peak sits on STEP edge 211, rises in rounds 4–5 and is
   registered singular. The round is re-read at the H1 root, and that pair converges by round 6–8 near 331.7 MPa. The
   run started 12-13 21:02 (this session's clock), behind Winder's queue: the runner gave no response from 20:16 on.
-  This session stopped its run at 21:23, still waiting on the queue (no round started). Re-run the command; finished rounds are cached by input hash. Until it ends, results.json
+  This session stopped its run at 21:23, still waiting on the queue (no round started). Continuation 1 (21:24–21:35)
+  did not launch it: the runner was solving femove3_ss_s83 (started 20:16, timeout 7200 s; the s107 case before it
+  hit CCX_TIMEOUT at 7207 s), with four femove3 requests and the orphaned FE-1212 round-0 request (key
+  e1d0574d9f242b05, its client pid 25380 gone; harmless, a 29 643-node solve) behind it, i.e. up to ~8 h of Winder
+  time. The running s83 and the queued req_1797189025221 (stiff_out_x135p8) have no live client (pids 24960, 12784
+  gone): coordinator's call to clear them. Local is not an option (rounds 4–5 at the 140 000-node cap ≈ 3.2 GB,
+  over the 3 GB rule while Winder is free). Start the next session only once `req_*.json` in
+  `fe_cache/_winder_queue` is empty or nearly so, or from 12-15 17:00 when the runner serves solves on this PC.
+  The singular rule needs three same-place rising rounds (adapt.py: c1, c2 > tol and c2 ≥ 0.6 c1), so rounds 4 and 5
+  at edge 211 must be solved; it cannot be settled from the cached rounds 2–3 (the round-3 jump is not same-place). Re-run the command; finished rounds are cached by input hash. Until it ends, results.json
   carries the corrected local record (status not_converged, edge 211 as `singular_edge`, the H1 root values kept).
 - Local round keys (this PC): FE-CAM e14d00634014ed15 → d9c990843507c201 → d4c8f65e07c50e43 → 0caa994e53fd4d35 →
   25f656b7a6436323; FE-1212 8c3d5be17868272f → b24131621308e7bd → 2d5335f652d77220 → 40dbcbe6ed5af619 (round 3 after
