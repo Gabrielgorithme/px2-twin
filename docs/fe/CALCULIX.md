@@ -168,6 +168,13 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
   (`at_B`, `radius_mm`, rising `values_MPa`, `h_mm`), masked, the same round's peak is read again without it, and the
   loop goes on refining around that peak. If the final peak sits just outside such a spot, the convergence line says
   so: that value is the singularity's tail, not a fillet value.
+- **Unresolved at h_min:** a peak that still moves by more than `tol_pct` while the mesh there is at `h_min` (default
+  1 % of the global h) is put in `r["not_converged"]` with `kind: "unresolved_at_h_min"` and masked; the mask starts at
+  the spread of the streak's peaks + 3 h and doubles (up to 2 mm) while the peak read again sits on its rim (the next
+  node along the same sharp edge); then the loop goes on around the new peak (needs 2 rounds left, else it stops not
+  converged as before). A sharp edge at h_min gives values that jump with node placement instead of rising, so the
+  singular rule above cannot fire there. FE-1212 trial 13 STEP edge 211 (270 deg, no round): 443.9 -> 371.6 -> 351.3 MPa
+  at h 0.032 -> 0.035 -> 0.029 mm, masked r 0.74 mm at round 5, then the H1 root converged (332.2 MPa, -1.03 %).
 - **Slivers:** when a round's mesh has flat elements, the loop scales its sizes there slightly (x0.8, 1.6, 0.6, 1.25,
   0.5 per attempt) and meshes again. A peak near such a patch is masked as a mesh artifact (`kind: "sliver"`) **only
   when it sits on a flat element** (tet quality 6 sqrt(2) V / l_rms^3 < 0.1 among its own elements or within 2 local h),
@@ -190,7 +197,7 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
 - Checks (`tools/fe/test_fe.py`, `tools/fe/adapt_cases.py`): Kirsch with no hand ball, Kt 3.061 vs 3.03 (+1.0 %),
   3 rounds; stepped bar shoulder fillet r 5, 214.6 MPa = Kt 2.146 vs Peterson 2.09 (+2.7 %) and vs the hand mesh at
   h 0.06 -0.04 %; sharp step: 167.5 -> 327.6 -> 567.1 MPa flagged singular. Real cases (`docs/fe/autoref/results.json`): FE-CAM
-  497.1 MPa vs hand 498.3 (-0.24 %), FE-1212 331.7 MPa vs hand 334.3 (-0.8 %), both at the hand peak's place.
+  497.1 MPa vs hand 498.3 (-0.24 %), FE-1212 332.2 MPa vs hand 334.3 (-0.6 %, 0.50 mm away on the same H1 root; 9 rounds on Winder, 295 s, 90 421 nodes, 1.67 GB; edge 211 masked as unresolved at h_min), both at the hand peak's place.
 
 ## Defaults, settings and what to report
 - Mesh: h = diagonal/25 unless given; `refine=[{"at", "r", "h"}]` local sizes; `fields=["gmsh MathEval expr"]`.

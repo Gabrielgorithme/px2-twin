@@ -32,10 +32,20 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
     tool radius left there (FE-1212's side). At round 3 the H1 root reads 331.7 MPa, +1.57 % from round 2's 326.5 between
     h 0.17 and 0.098 mm, −0.8 % from the hand peak, 0.17 mm from it. That is a converged pair at the hand peak's place,
     but the earlier statement "the loop converged FE-1212 to 331.7 MPa" was wrong: the loop reached it only by masking
-    the edge as a sliver. The loop's own verdict on FE-1212 under the corrected rule is the
-    Winder run below (Next steps).
+    the edge as a sliver.
+    **Under the corrected rule, on Winder (continuation 2, 12-13), the loop converged FE-1212 by itself: 332.2 MPa at the
+    H1 root, −1.03 % between h 0.109 and 0.055 mm at the peak, −0.6 % from the hand peak and 0.50 mm from it along the
+    same root** (the adaptive mesh reads 332.1 MPa at the hand peak's own place, −0.7 %). 9 rounds 309.4 → 305.6 → 326.5
+    → 443.9 → 371.6 → (304.6 re-read) → 328.3 → 335.6 → 332.2 MPa, **295 s of Winder time in all** (80 s in CalculiX),
+    largest round 90 421 nodes, **1.67 GB** ccx, against the hand run's 190 279 nodes, 3.93 GB. Final key
+    d53a10fee4cfaae6. Edge 211 never rose round on round: with the mesh there at h_min (0.025 mm) its nodal value jumped
+    with node placement (443.9 → 371.6 → 351.3 MPa at h 0.032 → 0.035 → 0.029 mm), so it is now registered as
+    `unresolved_at_h_min` (masked r 0.74 mm, the edge is 1.46 mm long) and the loop went back to the H1 root (Decision
+    18). Its stress is not quoted: as modelled it has no finite value.
   - Both runs flag a `peak_in` blind spot at (−63.05, 73.70, 23.32) (FE-CAM 582 MPa adaptive, 612.7 MPa on the hand
     mesh): the case's own `peak_in` leaves that spot out, so it is the case's choice, not the loop's.
+    FE-1212 flags one at (−65.37, 70.21, 23.92): 338.7 MPa adaptive, 338.8 MPa on the hand mesh, the same; again the
+    case's `peak_in`, not the loop.
 
 ## What was built
 - `tools/fe/adapt.py`: the loop, the per-element estimate, the size field (gmsh PostView background field from a size
@@ -46,7 +56,7 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
 - `tools/fe/mesh.py`: adds the size field to gmsh's Min of fields when the case has one.
 - `tools/fe/adapt_cases.py`: the fillet and sharp-step checks (a separate file: the closed-form checks' keys hash
   `cases.py`).
-- `tools/fe/test_fe.py`: five new tests (keys unchanged, bad settings, Kirsch, fillet, sharp corner).
+- `tools/fe/test_fe.py`: new tests (keys unchanged, bad settings, Kirsch, fillet, sharp corner, sliver rule, unresolved-at-h_min mask).
 - `docs/fe/autoref/run_proof.py` → `docs/fe/autoref/results.json`: every number above and below.
 - `docs/fe/CALCULIX.md`: "Adaptive refinement" section.
 
@@ -129,25 +139,25 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
     test) and the measured exponent settle it as singular as modelled. The coordinator (12-13 21:05) confirmed the
     same edge, and FE-1212 is adding the real tool radius there. FE-1212's files are not touched here.
 
+18. **A peak still moving by more than 3 % with the mesh at h_min is registered `unresolved_at_h_min`, masked and the
+    loop goes on (continuation 2, 12-13; `ADAPT_VERSION` 2.2).** The Winder run under the v2.1 rule stopped at round 5
+    with "h_min reached at the peak without converging" and never got back to the H1 root: at edge 211 the mesh cannot
+    get finer than h_min, so the singular rule (three rising rounds) never fires; the values jump with node placement
+    instead (443.9, 371.6, 351.3 MPa). A peak that does not settle at h_min (0.025 mm here, an eighth of the smallest
+    corner radius his end mills leave, r 0.2, DESIGN_LOCK) is a singularity or a feature below what the mesh resolves: either way not a finite peak. The mask
+    starts at the streak's spread + 3 h and doubles, up to 2 mm, while the re-read peak sits on its rim (the next node
+    along the same edge); the stop "h_min reached" stays when fewer than 2 rounds are left, when the change is within
+    tol (stable at h_min), or when nothing off the rim is found within 2 mm. Alternatives: lower h_min (rejected: an
+    edge has no finite value, so it only costs rounds), or grow singular masks the same way (not done: not needed by
+    any case so far, and it would change the sharp-step check). The value is reported, never quoted.
+19. **FE-1212's geometry restored into `scratch/fe1212/` from `run2/FE-1212`** (`docs/fe/fe1212/cam1212_geom.py` and
+    `docs/fe/inputs/LeftCam_2026-12-12_trial13.step`): the ignored folder was gone from this worktree. Both files are
+    byte-identical (sha256) to the copy in another worktree, and round 0 reproduced the recorded local round 0 exactly
+    (29 643 nodes, 309.4 MPa at the same place). `run_proof` still reads it from `scratch/` until FE-1212 merges.
+
 ## Next steps
-- **FE-1212 under the corrected rule, on Winder:** `PX2_PROOF_WHERE=winder PX2_PROOF_MAX_NODES=140000 python -u -m
-  docs.fe.autoref.run_proof fe1212 > scratch/autoref/fe1212_winder.log`. It rewrites the `fe1212_trial13_shot` slot of
-  `docs/fe/autoref/results.json`. Expected: round 3's peak sits on STEP edge 211, rises in rounds 4–5 and is
-  registered singular. The round is re-read at the H1 root, and that pair converges by round 6–8 near 331.7 MPa. The
-  run started 12-13 21:02 (this session's clock), behind Winder's queue: the runner gave no response from 20:16 on.
-  This session stopped its run at 21:23, still waiting on the queue (no round started). Continuation 1 (21:24–21:35)
-  did not launch it: the runner was solving femove3_ss_s83 (started 20:16, timeout 7200 s; the s107 case before it
-  hit CCX_TIMEOUT at 7207 s), with four femove3 requests and the orphaned FE-1212 round-0 request (key
-  e1d0574d9f242b05, its client pid 25380 gone; harmless, a 29 643-node solve) behind it, i.e. up to ~8 h of Winder
-  time. The running s83 and the queued req_1797189025221 (stiff_out_x135p8) have no live client (pids 24960, 12784
-  gone): coordinator's call to clear them. Local is not an option (rounds 4–5 at the 140 000-node cap ≈ 3.2 GB,
-  over the 3 GB rule while Winder is free). Start the next session only once `req_*.json` in
-  `fe_cache/_winder_queue` is empty or nearly so, or from 12-15 17:00 when the runner serves solves on this PC.
-  The singular rule needs three same-place rising rounds (adapt.py: c1, c2 > tol and c2 ≥ 0.6 c1), so rounds 4 and 5
-  at edge 211 must be solved; it cannot be settled from the cached rounds 2–3 (the round-3 jump is not same-place). Re-run the command; finished rounds are cached by input hash. Until it ends, results.json
-  carries the corrected local record (status not_converged, edge 211 as `singular_edge`, the H1 root values kept).
-- Local round keys (this PC): FE-CAM e14d00634014ed15 → d9c990843507c201 → d4c8f65e07c50e43 → 0caa994e53fd4d35 →
-  25f656b7a6436323; FE-1212 8c3d5be17868272f → b24131621308e7bd → 2d5335f652d77220 → 40dbcbe6ed5af619 (round 3 after
-  one sliver re-mesh; the unpatched round-3 field af587e63e1ce66bb failed in meshing). FE-1212's geometry is read from
-  `scratch/fe1212/` (from run2/FE-1212) until FE-1212 merges.
-- FE-CAM is not affected by the rework: its loop never patched a sliver, and its rounds never flagged a singular spot.
+- None for the loop. FE-1212 converged by itself on Winder (above); FE-CAM converged earlier and is unaffected by
+  Decision 18 (its loop never reached h_min at its peak). Rerunning `python -m docs.fe.autoref.run_proof fe1212` with
+  `PX2_PROOF_WHERE=winder PX2_PROOF_MAX_NODES=140000` replays from cache (round keys b7cc31f00227c694 → c0e7efa55fa30e3b
+  → 3959390df2000fcd → 10ee60264837df03 → b3f01e56326a7c7e → 976312613786e942 → 49512cf33cf63acd → 3a4d32599a035ac3
+  → d53a10fee4cfaae6).

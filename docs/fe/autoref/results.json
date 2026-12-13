@@ -168,46 +168,44 @@
   },
   "fe1212_trial13_shot": {
    "adaptive": {
-    "status": "not_converged",
-    "reason": "superseded (FE-AUTOREF rework 12-13): rounds 0-3 of the earlier loop, which masked round 3's 443.9 MPa as a sliver artifact. That spot is a sharp 270 deg edge of the model (trial 13 STEP edge 211, part (-1.448, 16.458, 0.000)), singular as modelled, on well-shaped elements (q >= 0.29). The H1 root reads 331.7 MPa at round 3, +1.57 % from 326.5 at round 2 (h 0.17 -> 0.098 mm): a converged pair at the hand peak's place, not a loop verdict",
-    "final_key": "40dbcbe6ed5af619",
-    "peak_vm": 331.7324523925781,
+    "status": "converged",
+    "reason": "-1.03 % from h 0.109 to 0.055 mm at the peak (tol 3 %)",
+    "final_key": "d53a10fee4cfaae6",
+    "peak_vm": 332.2070755917809,
     "peak_at": [
-     -60.50793373673544,
-     71.18461433396149,
-     23.296258911546097
+     -60.18572010944344,
+     71.25423443453847,
+     23.300951043151947
     ],
-    "h_at_peak": 0.09793633581660827,
-    "n_nodes": 72592,
-    "total_s": 400.8816692829132,
-    "max_mem_GB": 1.2594108581542969,
+    "h_at_peak": 0.05495826716121239,
+    "n_nodes": 90421,
+    "total_s": 108.11621236801147,
+    "max_mem_GB": 1.6703071594238281,
     "not_converged": [
      {
-      "where": "sharp 270 deg CAD edge (trial 13 STEP edge 211, part (-1.448, 16.458, 0.000)): singular as modelled, not a mesh artifact",
-      "kind": "singular_edge",
+      "where": "adaptive: peak still moving with the mesh at h_min (sharp edge or unresolved feature)",
+      "kind": "unresolved_at_h_min",
       "at_B": [
-       -65.18862107215894,
-       68.44720726941097,
+       -65.08266971788433,
+       68.67634658144704,
        23.317207
       ],
-      "radius_mm": 1.0,
+      "radius_mm": 0.7448825883514545,
       "values_MPa": [
-       443.86
+       371.6,
+       351.32
       ],
-      "prev_round_MPa": 363.52,
-      "sliver_at": [
-       -64.82,
-       69.15,
-       23.32
+      "h_mm": [
+       0.0349,
+       0.0288
       ],
-      "round": 3,
-      "note": "corrected 12-13 (audit): first recorded as a sliver artifact; rises 287.5 -> 443.9 MPa as h 0.075 -> 0.031 mm (~h^-0.49; 270 deg notch r^-0.456)"
+      "note": "not chased: registered and masked by tools/fe adapt"
      }
     ],
     "rounds": [
      {
       "round": 0,
-      "key": "8c3d5be17868272f",
+      "key": "b7cc31f00227c694",
       "n_nodes": 29643,
       "peak_vm": 309.39163694405187,
       "peak_at": [
@@ -217,13 +215,13 @@
       ],
       "h_at_peak": 0.9424950200838129,
       "change_pct": null,
-      "total_s": 94.55780792236328,
-      "solve_s": 55.997,
-      "mem_GB": 0.42816162109375
+      "total_s": 97.135014295578,
+      "solve_s": 4.271,
+      "mem_GB": 0.43094635009765625
      },
      {
       "round": 1,
-      "key": "b24131621308e7bd",
+      "key": "c0e7efa55fa30e3b",
       "n_nodes": 53678,
       "peak_vm": 305.57020010028447,
       "peak_at": [
@@ -233,13 +231,13 @@
       ],
       "h_at_peak": 0.11293234988812105,
       "change_pct": -1.2505921200801817,
-      "total_s": 67.40182828903198,
-      "solve_s": 43.866,
-      "mem_GB": 0.9092636108398438
+      "total_s": 26.089558839797974,
+      "solve_s": 8.619,
+      "mem_GB": 0.9119377136230469
      },
      {
       "round": 2,
-      "key": "2d5335f652d77220",
+      "key": "3959390df2000fcd",
       "n_nodes": 51737,
       "peak_vm": 326.51142789211576,
       "peak_at": [
@@ -249,25 +247,105 @@
       ],
       "h_at_peak": 0.16968214256322567,
       "change_pct": 6.413627825225949,
-      "total_s": 31.12160062789917,
-      "solve_s": 20.688,
-      "mem_GB": 0.8149223327636719
+      "total_s": 19.999589204788208,
+      "solve_s": 7.947,
+      "mem_GB": 0.817474365234375
      },
      {
       "round": 3,
-      "key": "40dbcbe6ed5af619",
+      "key": "10ee60264837df03",
       "n_nodes": 72592,
-      "peak_vm": 331.7324523925781,
+      "peak_vm": 443.85734028847605,
       "peak_at": [
-       -60.50793373673544,
-       71.18461433396149,
-       23.296258911546097
+       -65.18862107215894,
+       68.44720726941097,
+       23.317207
       ],
-      "h_at_peak": 0.09793633581660827,
-      "change_pct": 1.5738660667071875,
-      "total_s": 207.80043244361877,
-      "solve_s": 117.051,
-      "mem_GB": 1.2594108581542969
+      "h_at_peak": 0.03148402026241572,
+      "change_pct": 26.437754148685183,
+      "total_s": 28.88109040260315,
+      "solve_s": 12.434,
+      "mem_GB": 1.2624740600585938
+     },
+     {
+      "round": 4,
+      "key": "b3f01e56326a7c7e",
+      "n_nodes": 34931,
+      "peak_vm": 371.60385562371386,
+      "peak_at": [
+       -65.07754511824699,
+       68.68066991915728,
+       23.317207
+      ],
+      "h_at_peak": 0.03489357628846824,
+      "change_pct": -19.443685411576055,
+      "total_s": 24.221827507019043,
+      "solve_s": 5.885,
+      "mem_GB": 0.5206527709960938
+     },
+     {
+      "round": 5,
+      "key": "976312613786e942",
+      "n_nodes": 49152,
+      "peak_vm": 304.5968322753906,
+      "peak_at": [
+       -69.96500897316218,
+       95.4150049280201,
+       23.317207
+      ],
+      "h_at_peak": 0.10799739182020786,
+      "change_pct": -5.772226507120028,
+      "total_s": 23.979944229125977,
+      "solve_s": 8.125,
+      "mem_GB": 0.8151359558105469
+     },
+     {
+      "round": 6,
+      "key": "49512cf33cf63acd",
+      "n_nodes": 43969,
+      "peak_vm": 328.3421899982152,
+      "peak_at": [
+       -60.05592475668821,
+       71.24818180175826,
+       23.294562219082863
+      ],
+      "h_at_peak": 0.19083325551014574,
+      "change_pct": 7.2318935690091,
+      "total_s": 18.70984983444214,
+      "solve_s": 6.664,
+      "mem_GB": 0.6791305541992188
+     },
+     {
+      "round": 7,
+      "key": "3a4d32599a035ac3",
+      "n_nodes": 61214,
+      "peak_vm": 335.62745465831057,
+      "peak_at": [
+       -60.735332011009824,
+       71.1372828548918,
+       23.29543437530643
+      ],
+      "h_at_peak": 0.10856435181182252,
+      "change_pct": 2.170640261689029,
+      "total_s": 22.741686820983887,
+      "solve_s": 10.173,
+      "mem_GB": 1.0503463745117188
+     },
+     {
+      "round": 8,
+      "key": "d53a10fee4cfaae6",
+      "n_nodes": 90421,
+      "peak_vm": 332.2070755917809,
+      "peak_at": [
+       -60.18572010944344,
+       71.25423443453847,
+       23.300951043151947
+      ],
+      "h_at_peak": 0.05495826716121239,
+      "change_pct": -1.0295924794608138,
+      "total_s": 33.03276586532593,
+      "solve_s": 15.778,
+      "mem_GB": 1.6703071594238281
      }
     ]
    },
@@ -403,8 +481,8 @@
      "h_peak": null
     }
    },
-   "peak_diff_pct": -0.7803299587817336,
-   "peak_moved_mm": 0.16660094482574248,
+   "peak_diff_pct": -0.6383723152676213,
+   "peak_moved_mm": 0.496240791142962,
    "spots": [
     {
      "where": "hand peak",
@@ -413,25 +491,24 @@
       71.1451,
       23.2927
      ],
-     "adaptive_MPa": 331.5469665527344,
+     "adaptive_MPa": 332.0704040527344,
      "hand_MPa": 334.3414306640625,
-     "diff_pct": -0.835811495385963
+     "diff_pct": -0.6792537218069161
     },
     {
      "where": "adaptive peak",
      "at_B": [
-      -60.5079,
-      71.1846,
-      23.2963
+      -60.1857,
+      71.2542,
+      23.301
      ],
-     "adaptive_MPa": 331.7324523925781,
-     "hand_MPa": 329.66229248046875,
-     "diff_pct": 0.6279638161019063
+     "adaptive_MPa": 332.2070617675781,
+     "hand_MPa": 328.29486083984375,
+     "diff_pct": 1.1916729118836011
     }
    ],
    "spot_radius_mm": 0.15,
-   "label": "simulated",
-   "note": "H1 root values (331.7 MPa, -0.8 % from hand 334.3) stand; the loop verdict 'converged' was withdrawn (see adaptive.reason)"
+   "label": "simulated"
   },
   "kirsch": {
    "adaptive": {

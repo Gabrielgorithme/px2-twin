@@ -949,3 +949,33 @@ def test_adapt_sliver_artifact_rule():
     assert _sliver_artifact(row, sl, on_flat, _Prev(440.0), 3.0) is None     # already there: a real peak
     far = dict(row, peak_at=[5.0, 0.0, 0.0])
     assert _sliver_artifact(far, sl, on_flat, _Prev(287.5), 3.0) is None     # not near any patch
+
+
+def test_adapt_unresolved_at_h_min_masked_and_grown(monkeypatch):
+    """A peak still moving by more than tol with the mesh at h_min (FE-1212 edge 211: 371.6 -> 351.3 MPa at h 0.035
+    -> 0.029 mm) is registered as not_converged (kind unresolved_at_h_min) and masked. The mask grows while the re-read
+    peak sits on its rim (the next node along the same sharp edge), then the peak is read elsewhere (the H1 root). If
+    no peak off the rim is found within the 2 mm cap, nothing is masked and the loop stops as before."""
+    from tools.fe import adapt
+
+    edge0, root = np.array([0.0, 0.0, 0.0]), [5.0, 2.0, 0.0]
+
+    def fake_reread(c, r, edge_len=1.0):
+        rad = c["not_converged"][-1]["radius_mm"]
+        if rad < edge_len:                       # the edge goes on past the mask: its next node is on the rim
+            return 360.0, [float(rad + 0.01), 0.0, 0.0], 0.03
+        return 330.0, root, 0.1
+
+    monkeypatch.setattr(adapt, "normalise", lambda c: c)
+    monkeypatch.setattr(adapt, "_reread_peak", fake_reread)
+    streak = [dict(peak_vm=371.6, peak_at=[0.0, 0.0, 0.0], h_at_peak=0.035),
+              dict(peak_vm=351.3, peak_at=list(edge0), h_at_peak=0.029)]
+    nc: list = []
+    ent, pv = adapt._mask_unresolved({}, nc, None, streak, 0.025)
+    assert ent is not None and ent["kind"] == "unresolved_at_h_min" and nc == [ent]
+    assert ent["values_MPa"] == [371.6, 351.3] and 1.0 <= ent["radius_mm"] <= adapt._UNRESOLVED_R_MAX_MM
+    assert pv[0] == 330.0 and pv[1] == root
+    # an edge longer than the cap: never off the rim -> not masked (the loop then stops, not converged)
+    monkeypatch.setattr(adapt, "_reread_peak", lambda c, r: fake_reread(c, r, edge_len=10.0))
+    nc2: list = []
+    assert adapt._mask_unresolved({}, nc2, None, streak, 0.025) == (None, None) and nc2 == []
