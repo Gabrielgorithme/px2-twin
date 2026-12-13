@@ -98,3 +98,27 @@ PLACEHOLDER_CHECKS
    clients while Winder still had their requests. Frame 107 (a contact solve) is read back with FE-MOVE2's
    `move2.finish_from_frd` (mesh from the solved `.inp`, nothing sent again: `move3.py finish truth_107`). The linear
    peak case's pass A was queued again (about 30 s on Winder) because its convergence passes need a live client.
+
+## Next steps
+Done this session: station study (Winder, converged), stations `moving_outplate_v1`, cycle sweep with the cycle peak,
+rear-stop comparison with FE-COCK, sensitivity (mu, patch shape). Commands: `python docs/fe/fe_move/move3_cycle.py`,
+`move3_sens.py`, `move3_check.py` (slow-slide table into `move3.json` `slow_slide`).
+
+Left, in this order:
+1. **Slow-slide frames.** Frame 107 `femove3_ss_s107` (cache `39dbabb4c72d9bc1`, request 1797181884069_25744 started on
+   Winder 18:11) and frames 83, 38 (`move3.py truth 83 38`). A frame whose client stopped is read back with
+   `python docs/fe/fe_move/move3.py finish truth_<idx>` once the runner log shows its `solve done` (never relaunch it:
+   a re-mesh changes the `.inp`). Then `python docs/fe/fe_move/move3_check.py`, limits unchanged (far 0.03, peaks 5 %).
+2. **Cycle peak in CalculiX, two densities** `move3.py peak 94` (slot `peak_94`, linear, convergence passes at the
+   front slot end, peak_in box x -172..-158), and the stiffness pair `femove3_stiff_out_x135p8` /
+   `femove3_stiff_mid_x135p8` (100 N on the front slot's lower wall at x -135.77 on each plate's own model): share of the
+   side on the outer plate = (1/d_out) / (1/d_out + 1/d_mid) from the mean z deflection of each loaded patch. Report it,
+   keep the 0.5 bound for margins.
+3. **Export, only after FE-1212 is on main** (`git log main --oneline | grep FE-1212`): merge main; register
+   `data/fe_fields/manifest.d/FE-MOVE3.json` for `SliderBody_OutPlateV2#1` with `MirrorSliderBody_OutPlateV2#1` as
+   mirror (FE-COCK checked the pair exact, Hausdorff 0.000 mm), scaling mode `moving`, station_cache
+   `moving_outplate_v1`, allowable 276, loads: the three slot paths as the mid plate's (same scalars and positions); the
+   pivot path needs two per-sample scalars the cycle does not carry yet (pivot force per outer plate and its angle,
+   computed as `move3_cycle.pivot_force`), and a way for the latched pins to take `string_on_nut` scaled by the TRIG-HW
+   ratios. FE_MV_PINS is 4: at most front + rear + pivot (+ one latched set) at once, so it fits. Replace FE-COCK's
+   OutPlateV2 entry only when the moving one is in (keep its file). `test_perf.py` must stay green with the two parts.
