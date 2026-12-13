@@ -242,7 +242,7 @@ def main() -> None:
         if dens not in want:
             continue
         balls = [dict(at=c, r=R.R_BALL, h=h) for c in centres]
-        r = fe.solve(make_sub(f"fe1212_camsub_{tag}_{dens}", gkey, box, balls), where="local", timeout_s=1800)
+        r = fe.solve(make_sub(f"fe1212_camsub_{tag}_{dens}", gkey, box, balls), where=R.WHERE, timeout_s=R.TIMEOUT)
         runs[dens] = r
         res[dens] = dict(key=r["key"], n_nodes=r["n_nodes"], mem_GB=r["mem_GB"], h_ball=h, spots=spots(r, box))
         if extra:
