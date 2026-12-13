@@ -124,7 +124,6 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
     import study as S
     zf_bot, h_f, flat_f, bore_rf = 14.90, 4.10, 3.00, 1.50
     zf_c = zf_bot + h_f / 2.0
-    stl_f = S._make_slider_stl(f"mv3_{tag}_front", xF, zf_bot, h_f, flat_f, bore_rf, y0=Y0, y1=Y1)
     h_r, flat_r, bore_rr = 6.10, 3.00, 2.50
     if n2 >= 0.0:
         zr_bot = 2.90
@@ -138,8 +137,6 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
         slave_r = {"box": [[xR - 2.1, 10.0, zr_top - 0.25], [xR + 2.1, 13.0, zr_top + 0.05]], "normal": [0, 0, 1.0], "tol": 0.05, "body": 2}
         master_r = {"box": [[xR - 4.5, 10.0, zr_top - 0.05], [xR + 4.5, 13.0, zr_top + 0.05]], "normal": [0, 0, -1.0], "tol": 0.05, "body": 0}
     zr_c = zr_bot + h_r / 2.0
-    stl_r = S._make_slider_stl(f"mv3_{tag}_rear", xR, zr_bot, h_r, flat_r, bore_rr, y0=Y0, y1=Y1)
-    rel = lambda p: str(p.relative_to(REPO)).replace("\\", "/")  # noqa: E731
     bore_f = {"cyl": [[xF, 0.0, zf_c], [0.0, 1.0, 0.0], bore_rf], "tol": 0.03, "body": 1}
     bore_r = {"cyl": [[xR, 0.0, zr_c], [0.0, 1.0, 0.0], bore_rr], "tol": 0.03, "body": 2}
     bore_f_ymid = {**bore_f, "box": [[xF - 5.0, 11.1, zf_c - 5.0], [xF + 5.0, 11.9, zf_c + 5.0]], "tol": 0.05, "centroid": True}
@@ -151,7 +148,10 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
     holes = [fe.cyl([cx, 0, cz], [0, 1, 0], r, tol=t, body=0) for (cx, cz), r, t in BODY_HOLES]
     case = dict(
         name=f"femove3_ss_{tag}",
-        geometry={"step": STEP, "also": [{"stl": rel(stl_f)}, {"stl": rel(stl_r)}]},
+        geometry={"py": "docs.fe.fe_move.move3_geom:plate_and_sliders",
+                  "args": {"step": STEP, "sliders": [
+                      dict(xc=xF, z0=zf_bot, h_across=h_f, flat=flat_f, bore_r=bore_rf, y0=Y0, y1=Y1),
+                      dict(xc=xR, z0=zr_bot, h_across=h_r, flat=flat_r, bore_r=bore_rr, y0=Y0, y1=Y1)]}},
         material=["6061-T6", S.IGLIDUR_W300, S.IGLIDUR_W300],
         allowable=[ALLOWABLE, 60.0, 60.0],
         h=H_GLOBAL,
