@@ -1327,6 +1327,9 @@ export async function runFeCheck() {
     V.camera.updateMatrixWorld();
     V.setLook(keepLook);
     fe.setLegendTrue(keepLegendTrue);
+    // TWIN-CLEAN-UI: release the legend-true program variant 5e compiled (three.js keeps it on the material until dispose),
+    // so the later program counts (moving.programs_ok <= 5) see the page as before; the next draw recompiles the normal one
+    if (!keepLegendTrue && !Array.isArray(midPart.mesh.material)) midPart.mesh.material.dispose();
     V.setFeScaleMode(keepScaleMode);
     if (keepSelected) V.select(keepSelected);
     V.draw();
