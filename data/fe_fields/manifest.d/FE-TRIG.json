@@ -227,7 +227,7 @@
    "not_converged": [],
    "accuracy": {
     "level": "approximate",
-    "note": "coarse twin model: 10 of 20 check points coincide; peak 161 vs 165 MPa FE (-2.3 %)"
+    "note": "coarse twin model (242 vertices): 6 of 20 check points coincide (exact, 0.0 %); peak 179 vs 179 MPa FE (-0.2 %); the colours under-show the small hole-edge hot spot (highest vertex 112 MPa, nearest vertex to the FE peak 1.8 mm away)"
    }
   }
  ]
