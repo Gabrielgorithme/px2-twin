@@ -909,3 +909,25 @@ def test_adapt_sharp_corner_reported_not_chased():
     assert len(v) >= 3 and all(b > a for a, b in zip(v, v[1:]))
     assert r["peak_vm"] < v[-1]                          # the quoted peak is not the singular value
     assert r["not_converged"] == r["adapt"]["not_converged"]
+
+
+def test_adapt_sliver_artifact_rule():
+    """A peak that appears on a sliver-patched small CAD face is flagged; one far from it, or already there the round
+    before at the same level, is not (FE-1212 round 3: 443.9 MPa 0.79 mm from the patch, 287.5 there before)."""
+    from tools.fe.adapt import _sliver_artifact
+
+    class _Prev:
+        def __init__(self, v):
+            self.v = v
+
+        def fields(self):
+            return dict(nodes=np.array([[0.0, 0.0, 0.0], [0.5, 0.0, 0.0], [9.0, 0.0, 0.0]]),
+                        vm=np.array([self.v, self.v, 100.0]))
+
+    sl = [dict(at=[0.0, 0.0, 0.0], radius_mm=0.15, round=3, factor=0.8)]
+    row = dict(peak_at=[0.79, 0.0, 0.0], peak_vm=443.9, h_at_peak=0.03)
+    hit = _sliver_artifact(row, sl, _Prev(287.5), 3.0)
+    assert hit is not None and hit["prev_round_MPa"] == pytest.approx(287.5)
+    assert _sliver_artifact(row, sl, _Prev(440.0), 3.0) is None           # already there: a real peak
+    far = dict(row, peak_at=[5.0, 0.0, 0.0])
+    assert _sliver_artifact(far, sl, _Prev(287.5), 3.0) is None           # not near any patch

@@ -167,6 +167,12 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
   at least `singular_ratio` (0.6) of the first, is a sharp corner: it is put in `r["not_converged"]`
   (`at_B`, `radius_mm`, rising `values_MPa`, `h_mm`), masked, and the loop goes on with the next peak. If the final peak
   sits just outside such a spot, the convergence line says so: that value is the singularity's tail, not a fillet value.
+- **Slivers and their artifacts:** when a round's mesh has flat elements, the loop scales its sizes there slightly
+  (x0.8, 1.6, 0.6, 1.25, 0.5 per attempt) and meshes again. If that round's peak then sits within 1 mm of such a
+  patch and the round before had less than (1 - `tol_pct`) x that peak there, it is a mesh artifact at a small CAD
+  face: registered in `r["not_converged"]` with `kind: "sliver"` (value, the round-before value), masked, and the
+  peak is read again from the same round (summary line `artifact`). FE-1212 round 3: 443.9 MPa at a small face
+  (363.5 the round before, 271.0 on the hand mesh) masked, the H1 root 331.7 MPa read again.
 - **Cache:** every round is an ordinary cached solve (its case = yours + `size_field`: the sha of
   `<cache>/_sizefields/<sha>.npz`); the loop's record is `<cache>/_adapt/<key>/adapt.json`, so a rerun replays at once.
 - **Settings** (`tools/fe/adapt.py` `DEFAULT_ADAPT`): `tol_pct` 3, `max_rounds` 7, `h_min`, `frac` 0.6, `tau` 0.03,
@@ -180,7 +186,8 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
 - Not with `background=True`: run the script itself in the background, one line per round is printed (`[adapt] ...`).
 - Checks (`tools/fe/test_fe.py`, `tools/fe/adapt_cases.py`): Kirsch with no hand ball, Kt 3.061 vs 3.03 (+1.0 %),
   3 rounds; stepped bar shoulder fillet r 5, 214.6 MPa = Kt 2.146 vs Peterson 2.09 (+2.7 %) and vs the hand mesh at
-  h 0.06 -0.04 %; sharp step: 167.5 -> 327.6 -> 567.1 MPa flagged singular. Real cases: `docs/fe/autoref/results.json`.
+  h 0.06 -0.04 %; sharp step: 167.5 -> 327.6 -> 567.1 MPa flagged singular. Real cases (`docs/fe/autoref/results.json`): FE-CAM
+  497.1 MPa vs hand 498.3 (-0.24 %), FE-1212 331.7 MPa vs hand 334.3 (-0.8 %), both at the hand peak's place.
 
 ## Defaults, settings and what to report
 - Mesh: h = diagonal/25 unless given; `refine=[{"at", "r", "h"}]` local sizes; `fields=["gmsh MathEval expr"]`.

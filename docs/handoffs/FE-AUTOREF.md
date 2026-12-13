@@ -21,13 +21,13 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
     local `max_nodes` 140 000 is just at the edge), **1 283 s in all** (5 rounds, this PC) against the hand run's 177 s
     on Winder. Final key 25f656b7a6436323.
   - **FE-1212 trial 13 shot, hand-tuned 334.3 MPa at the H1 root (key 7d722f28235479d0, 190 279 nodes, this PC 290 s,
-    3.93 GB):** **not converged yet.** 309.4 → 305.6 → 326.5 MPa (round 2
-    found the H1 root, focused) → round 3 (focused, 72 592 nodes, 1.26 GB, 208 s) reads **331.7 MPa at the H1 root
-    (−0.8 % from the hand value; +1.6 % from round 2)** but its peak, 443.9 MPa at (−65.19, 68.45, 23.32), is a mesh
-    artifact next to a small CAD face where gmsh made slivers (the hand mesh there: 271.0, round 2: 287.5). Rounds
-    0–3: 401 s in all, max 1.26 GB. The run was stopped before round 4 at the coordinator's request (no local solve
-    that may pass 3 GB; Winder is free until 12-15 17:00). `results.json` still holds the earlier 2-round FE-1212
-    entry; the numbers here are from the round caches (keys below).
+    3.93 GB): the loop converged by itself**, 309.4 → 305.6 → 326.5 → 331.7 MPa in 4 rounds, +1.57 % between h 0.17
+    and 0.098 mm at the peak. **331.7 MPa at (−60.51, 71.18, 23.30), −0.8 % from the hand peak, 0.17 mm from it**
+    (adaptive value at the hand peak's place 331.5 MPa, −0.84 %). Final round 72 592 nodes, **1.26 GB** ccx, **401 s in
+    all** (4 rounds, this PC) against the hand run's 290 s and 3.93 GB. Final key 40dbcbe6ed5af619. Round 3's raw peak,
+    443.9 MPa at (−65.19, 68.45, 23.32), sits on a small CAD face where gmsh made slivers that the loop had re-meshed
+    (363.5 MPa there the round before, 271.0 on the hand mesh): registered as a `not_converged` sliver artifact and
+    masked (Decision 14), not quoted as a stress.
   - Both runs flag a `peak_in` blind spot at (−63.05, 73.70, 23.32) (FE-CAM 582 MPa adaptive, 612.7 MPa on the hand
     mesh): the case's own `peak_in` leaves that spot out, so it is the case's choice, not the loop's.
 
@@ -95,24 +95,25 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
     halving.** On FE-1212 round 3, halving four times grew the flat elements at (−64.85, 69.13, 23.32) from 38 to 2 392;
     the hand case had two 0.06 mm balls ~1 mm from there for the same small CAD face. The CALCULIX.md advice for a flat
     element is "change h slightly".
-13. **`ADAPT_VERSION` 1.7**: each loop-logic change above bumped it, so no stale loop record replays (one did, once,
+13. **`ADAPT_VERSION` 2.0**: each loop-logic change above bumped it, so no stale loop record replays (one did, once,
     with the same version: the first focus test replayed a record of the abandoned variant).
+14. **A peak on a sliver patch is a mesh artifact, masked and reported (continuation 2).** Rule: the round re-meshed a
+    sliver, its peak sits within 1 mm of that patch, and the round before had less than (1 − tol) x that peak within
+    the same radius. Then the spot goes into `not_converged` with `kind: "sliver"`, its value and the round-before value,
+    and the peak is read again from the same round's fields (utilisation too, also when the record replays). 1 mm:
+    the flat elements' centre (−64.82, 69.15) sits on the small face and the stress artifact on its edge, 0.79 mm away;
+    the hand case put its 0.06 mm balls ~1 mm from there for the same face; the patch radius alone (3 local h,
+    ~0.15 mm) missed it. Alternatives: keep sliver-patched elements out of the next round's candidates (rejected: the
+    artifact would still be read as this round's peak and the loop would chase or stop on it), or a mesh-quality filter
+    in the peak read of every solve (rejected: changes existing results and keys). Only acts after a sliver patch, so
+    FE-CAM and the textbook rounds (no patch) are unchanged; unit test `test_adapt_sliver_artifact_rule`.
+15. **FE-1212's proof comes from this PC's cached rounds, not a fresh Winder run.** With Decision 14 the loop converges
+    on rounds 0–3 already solved here (max 1.26 GB, under the 3 GB guide), so no new solve was needed; a Winder rerun
+    would repeat the same four rounds under other keys for no new information.
 
 ## Next steps
-Done and committed: the loop, focus fallback, ridge rule, sliver re-mesh, tests (53 passed, 4 Winder-only skipped),
-CALCULIX.md; Kirsch, fillet, sharp step and **FE-CAM converged by the loop (497.1 MPa, −0.24 %)**. Left: FE-1212.
-
-1. FE-1212 on Winder only (coordinator 12-13 20:10: nothing over ~3 GB locally; the runner is free until 12-15 17:00):
-   `PYTHONPATH=. C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -u -m docs.fe.autoref.run_proof fe1212 > scratch/autoref_1212.log 2>&1`
-   (Winder default, `max_nodes` 420 000; its rounds have their own keys, round 0 starts fresh). Geometry: from main
-   once FE-1212 merges, else `git show run2/FE-1212:docs/fe/fe1212/cam1212_geom.py > scratch/fe1212/cam1212_geom.py`
-   and `git show run2/FE-1212:docs/fe/inputs/LeftCam_2026-12-12_trial13.step > scratch/fe1212/LeftCam_2026-12-12_trial13.step`
-   (both are in this worktree's scratch/ now).
-2. Watch the spot (−65.19, 68.45, 23.32): if the loop keeps chasing it, it is the sliver face (hand mesh 271 MPa).
-   The fix to try is in `_SLIVER_FACTORS` / `_patch_size_field` (tools/fe/adapt.py): e.g. after a sliver patch, keep
-   that spot's elements out of the next round's candidates, or exclude flat-neighbour elements from the peak read.
-   The H1 root (−60.72, 71.16, 23.30) must end within 3 % of 334.3 MPa.
-3. Local round keys (this PC): FE-CAM e14d00634014ed15 → d9c990843507c201 → d4c8f65e07c50e43 → 0caa994e53fd4d35 →
-   25f656b7a6436323 (converged); FE-1212 8c3d5be17868272f → b24131621308e7bd → 2d5335f652d77220 → 40dbcbe6ed5af619.
-4. Then put FE-1212's converged number, time and memory in the summary above, and re-run
-   `python -m docs.fe.autoref.run_proof fe1212` once more so `results.json` holds it.
+None for this task: both real cases and the three textbook checks converge by the loop; `results.json` holds every
+number (`PX2_PROOF_WHERE=local python -m docs.fe.autoref.run_proof fe1212` replays FE-1212 from cache at once).
+Local round keys (this PC): FE-CAM e14d00634014ed15 → d9c990843507c201 → d4c8f65e07c50e43 → 0caa994e53fd4d35 →
+25f656b7a6436323; FE-1212 8c3d5be17868272f → b24131621308e7bd → 2d5335f652d77220 → 40dbcbe6ed5af619. FE-1212's
+geometry is read from `scratch/fe1212/` (from run2/FE-1212) until FE-1212 merges.

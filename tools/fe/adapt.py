@@ -37,11 +37,13 @@ import numpy as np
 
 from .case import FEError, cache_key, normalise, settings
 
-ADAPT_VERSION = "1.7"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
+ADAPT_VERSION = "2.0"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
 DEFAULT_ADAPT = dict(tol_pct=3.0, max_rounds=7, h_min=None, frac=0.6, tau=0.03, grade=0.8, max_nodes=700_000,
                      min_cut=0.25, peak_halo=3.0, singular_ratio=0.6, focus_frac=0.75, focus_cut=0.5)
 _EDGES = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
 _SLIVER_FACTORS = (0.8, 1.6, 0.6, 1.25, 0.5)   # size scale at a sliver, per re-mesh attempt
+_SLIVER_REACH_MM = 1.0   # a peak this close to a patched sliver may be its artifact: the flat elements' centre sits
+                         # on the small CAD face, the stress artifact on that face's edge (FE-1212 round 3: 0.79 mm)
 
 
 def _sf_dir() -> Path:
@@ -79,15 +81,53 @@ def _save_size_field(xyz: np.ndarray, hh: np.ndarray) -> str:
     return sha
 
 
-def _patch_size_field(sha: str, at, n_h: float = 3.0, factor: float = 0.5) -> str:
-    """Scale the sizes of size field `sha` within n_h local sizes of `at` (a sliver there); returns the new sha."""
+def _patch_size_field(sha: str, at, n_h: float = 3.0, factor: float = 0.5) -> tuple[str, float]:
+    """Scale the sizes of size field `sha` within n_h local sizes of `at` (a sliver there); returns (new sha, the
+    patch radius in mm)."""
     with np.load(_sf_dir() / f"{sha}.npz") as z:
         xyz, hh = z["xyz"].astype(np.float64), z["h"].astype(np.float64)
     d = np.linalg.norm(xyz - np.asarray(at, float), axis=2)
     h_loc = float(hh.ravel()[int(np.argmin(d))])
     near = d <= max(n_h * h_loc, 1e-6)
     hh[near] *= factor
-    return _save_size_field(xyz, hh)
+    return _save_size_field(xyz, hh), float(max(n_h * h_loc, 1e-6))
+
+
+def _sliver_artifact(row: dict, slivers: list[dict], r_prev, tol_pct: float):
+    """The sliver patch this round's peak sits on, if the peak is new there: the last round's mesh had less than
+    (1 - tol) x this peak within the patch radius (FE-1212 round 3: 443.9 MPa at a patched small CAD face, 287.5 there
+    the round before, 271.0 on the hand mesh). None otherwise."""
+    pk = np.asarray(row["peak_at"], float)
+    for s_ in slivers:
+        rad = max(float(s_["radius_mm"]), _SLIVER_REACH_MM, 2.0 * float(row["h_at_peak"]))
+        if np.linalg.norm(pk - np.asarray(s_["at"], float)) > rad:
+            continue
+        v_prev = None
+        if r_prev is not None:
+            f = r_prev.fields()
+            near = np.linalg.norm(f["nodes"].astype(np.float64) - pk, axis=1) <= rad
+            v_prev = float(np.nanmax(f["vm"][near])) if near.any() else 0.0
+            del f
+        if v_prev is None or v_prev < (1.0 - tol_pct / 100.0) * float(row["peak_vm"]):
+            return dict(s_, radius_mm=rad, prev_round_MPa=v_prev)
+    return None
+
+
+def _reread_peak(c: dict, r) -> tuple[float, list, float]:
+    """Peak von Mises in the zone of case c (its not_converged masks included) read again from result r's fields:
+    (value, at, local h). By von Mises, which is the governing score for a single-material part."""
+    from .mesh import finish
+
+    f = r.fields()
+    nodes, tets, vm = f["nodes"].astype(np.float64), f["tets"].astype(np.int64), f["vm"].astype(np.float64)
+    mesh = finish(nodes, tets, f["body"])
+    ok = _peak_zone_mask(c, mesh, float(r["clamp_skip"])) & np.isfinite(vm)
+    if not ok.any():
+        raise FEError("adaptive: no node left to read the peak from after masking a sliver artifact")
+    i = int(np.argmax(np.where(ok, vm, -1.0)))
+    out = float(vm[i]), [float(v) for v in nodes[i]], float(mesh.edge_len(i))
+    del f, mesh
+    return out
 
 
 def _elem_h(nodes: np.ndarray, tets: np.ndarray) -> np.ndarray:
@@ -220,6 +260,7 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
     r = None
     h_start_note: list[str] = []
     mesh_notes: list[str] = []
+    slivers: list[dict] = []           # sliver patches made so far: a peak that appears on one is a mesh artifact
     for k in range(int(a["max_rounds"])):
         just_masked = False
         r_prev = r
@@ -246,7 +287,8 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
                     # a slight change of the sizes there, each from the round's own field (CALCULIX.md: "change h
                     # slightly"); halving again and again made it worse on FE-1212 (38 -> 2392 flat elements)
                     fct = _SLIVER_FACTORS[attempt]
-                    sha = _patch_size_field(sha0, at, factor=fct)
+                    sha, rad = _patch_size_field(sha0, at, factor=fct)
+                    slivers.append(dict(at=at, radius_mm=rad, round=k, factor=fct))
                     ck["size_field"] = sha
                     mesh_notes.append(f"round {k}: sliver near {at}: sizes x{fct:g} within 3 local h, re-meshed")
                     if not quiet:
@@ -272,6 +314,26 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
         row = dict(round=k, key=r["key"], n_nodes=r["n_nodes"], n_elements=r["n_elements"], peak_vm=r["peak_vm"],
                    peak_at=r["peak_at"], h_at_peak=r["h_at_peak"], solve_s=r["solve_s"], total_s=r["total_s"],
                    mem_GB=r["mem_GB"], cached=bool(r.get("cached")), change_pct=None, same_place=None)
+        art = _sliver_artifact(row, slivers, r_prev, a["tol_pct"]) if slivers else None
+        if art is not None:
+            # the peak sits on a small CAD face whose sizes the sliver patch set, and it was not there the round
+            # before: register it (values kept), mask it and read the peak again from the same round's fields
+            ent = dict(where="adaptive: peak at a sliver-patched spot (mesh artifact at a small CAD face)",
+                       kind="sliver", at_B=[float(v) for v in row["peak_at"]], radius_mm=float(art["radius_mm"]),
+                       values_MPa=[round(float(row["peak_vm"]), 2)], prev_round_MPa=(
+                           round(art["prev_round_MPa"], 2) if art["prev_round_MPa"] is not None else None),
+                       sliver_at=art["at"], round=k, note="not chased: registered and masked by tools/fe adapt")
+            nc.append(ent)
+            row["sliver_masked"] = dict(peak_vm=row["peak_vm"], peak_at=row["peak_at"], h_at_peak=row["h_at_peak"])
+            pv, pa, ph = _reread_peak(normalise(dict(ck, not_converged=nc)), r)
+            row["peak_vm"], row["peak_at"], row["h_at_peak"] = pv, pa, ph
+            if r.get("u") and r.get("allowable"):
+                r["u"] = pv / float(r["allowable"])
+            r["peak_vm"], r["peak_at"], r["h_at_peak"] = pv, pa, ph
+            if not quiet:
+                print(f"[adapt] round {k}: peak {ent['values_MPa'][0]:.1f} MPa at {[round(v, 2) for v in ent['at_B']]} "
+                      f"sits on a sliver patch (last round {ent['prev_round_MPa']} MPa there) -> not_converged, "
+                      f"masked; peak read again: {pv:.1f} MPa at {[round(v, 2) for v in pa]}", flush=True)
         if rounds:
             prev = rounds[-1]
             row["change_pct"] = 100.0 * (row["peak_vm"] - prev["peak_vm"]) / row["peak_vm"]
@@ -332,7 +394,7 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
                                                f"{a['max_nodes']}): stopped")
             break
     for ent in nc:   # a peak read just outside a masked singular spot is the tail of that singularity, say so
-        if str(ent.get("where", "")).startswith("adaptive") and np.linalg.norm(
+        if str(ent.get("where", "")).startswith("adaptive") and ent.get("kind") != "sliver" and np.linalg.norm(
                 np.subtract(r["peak_at"], ent["at_B"])) <= 1.5 * float(ent["radius_mm"]):
             reason += (f"; the peak sits {np.linalg.norm(np.subtract(r['peak_at'], ent['at_B'])):.2f} mm from the "
                        f"singular spot at {[round(v, 2) for v in ent['at_B']]} (its tail, not a fillet value)")
@@ -352,6 +414,10 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
 
 def _apply(r, rec: dict) -> None:
     rd = rec["rounds"]
+    if rd[-1].get("sliver_masked") and r["peak_vm"] != rd[-1]["peak_vm"]:   # replay: the peak read again after the mask
+        if r.get("u") and r.get("allowable"):
+            r["u"] = rd[-1]["peak_vm"] / float(r["allowable"])
+        r["peak_vm"], r["peak_at"], r["h_at_peak"] = rd[-1]["peak_vm"], rd[-1]["peak_at"], rd[-1]["h_at_peak"]
     r["adapt"] = rec
     r["converged"] = rec["converged"]
     r["change_pct"] = rd[-1]["change_pct"]

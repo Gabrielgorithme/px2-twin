@@ -173,7 +173,11 @@ def _summary(r: dict) -> str:
                  f"max ccx memory {ad['max_mem_GB']:.2f} GB; rounds " + ", ".join(x["key"] for x in ad["rounds"]))
         for nc in ad.get("not_converged") or []:
             if str(nc.get("where", "")).startswith("adaptive"):
-                L.append(f" singular   : at {_v(nc['at_B'])} mm, {nc['values_MPa']} MPa as h shrinks: not_converged, masked")
+                if nc.get("kind") == "sliver":
+                    L.append(f" artifact   : at {_v(nc['at_B'])} mm, {nc['values_MPa']} MPa on a sliver-patched small CAD "
+                             f"face ({nc.get('prev_round_MPa')} MPa there the round before): not_converged, masked")
+                else:
+                    L.append(f" singular   : at {_v(nc['at_B'])} mm, {nc['values_MPa']} MPa as h shrinks: not_converged, masked")
     L.append(f" cost       : {r['n_solves']} solve(s), {r['solve_s']:.1f} s in CalculiX, {r['total_s']:.1f} s in all, peak memory {r['mem_GB']:.2f} GB")
     L.append(f" files      : {r['dir']} (log.txt, fields.npz, {r['name']}.inp/.frd)")
     for w in r.get("warnings") or []:
