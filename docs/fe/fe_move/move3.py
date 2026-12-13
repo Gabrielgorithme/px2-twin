@@ -245,7 +245,7 @@ def stiff_cases(xF: float) -> tuple[dict, dict]:
     return co, cm
 
 
-def peak_and_stiff(i_peak: int = 94):
+def peak_and_stiff(i_peak: int = 94, where: str = "winder"):
     sys.path.insert(0, str(HERE))
     import move3_cycle as MC
     samps = timeline()
@@ -254,11 +254,11 @@ def peak_and_stiff(i_peak: int = 94):
     c = peak_case(f"s{i_peak}", xF, n1, xR, n2, piv_xz=(0.5 * F).tolist(),
                   peak_box=[[-172.0, 10.0, 11.0], [-158.0, 13.0, 23.0]])
     print(f"peak case {c['name']}: xF {xF:.2f} N1 {n1:.2f} xR {xR:.2f} N2 {n2:.2f} pivot {(0.5 * F).round(2)}", flush=True)
-    r = fe.checkpoint_solve(CKPT, f"peak_{i_peak}", c, where="winder", timeout_s=7200.0, quiet=True)
+    r = fe.checkpoint_solve(CKPT, f"peak_{i_peak}", c, where=where, timeout_s=7200.0, quiet=True)
     print(f"  {r.get('status')} key {r.get('key')} peak {r.get('peak_vm')} at {r.get('peak_at')} conv {r.get('change_pct')}",
           flush=True)
     for cc in stiff_cases(xF):
-        r = fe.checkpoint_solve(CKPT, cc["name"], cc, where="winder", timeout_s=7200.0, quiet=True)
+        r = fe.checkpoint_solve(CKPT, cc["name"], cc, where=where, timeout_s=7200.0, quiet=True)
         print(f"  {cc['name']}: {r.get('status')} key {r.get('key')} max disp {r.get('max_disp')}", flush=True)
 
 
@@ -308,7 +308,7 @@ if __name__ == "__main__":
     elif cmd == "station":
         station()
     elif cmd == "peak":
-        peak_and_stiff(int(sys.argv[2]) if len(sys.argv) > 2 else 94)
+        peak_and_stiff(int(sys.argv[2]) if len(sys.argv) > 2 else 94, sys.argv[3] if len(sys.argv) > 3 else "winder")
     elif cmd == "stiff":
         stiff()
     elif cmd == "finish":
