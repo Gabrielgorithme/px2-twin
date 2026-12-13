@@ -1,6 +1,347 @@
 {
  "label_note": "simulated = FE of this task or FE-1212; scaled = linear from those; assumed = hand inputs",
- "cam_spots": {},
+ "cam_spots": {
+  "corner1_new": {
+   "shot_p0": 341.39,
+   "dry_p0": 692.42,
+   "dry_p1": 702.75,
+   "ratio_dry_to_shot": 2.028,
+   "a_MPa_per_kN_Tp": 211.38,
+   "b_MPa_per_kN_Ts": 144.99,
+   "shot_converged": 344.61,
+   "stop_b_E35_MPa": 469.1,
+   "stop_b_E35_margin": 1.072,
+   "stop_C_E40_MPa": 480.2,
+   "stop_C_E40_margin": 1.048,
+   "dry_margin_b_E35": 0.716,
+   "dry_margin_C_E40_scaled": 0.65
+  },
+  "floor_lobe_R02": {
+   "shot_p0": 330.2,
+   "dry_p0": 663.96,
+   "dry_p1": 719.56,
+   "ratio_dry_to_shot": 2.011,
+   "a_MPa_per_kN_Tp": 153.56,
+   "b_MPa_per_kN_Ts": 163.87,
+   "shot_converged": 357.17,
+   "stop_b_E35_MPa": 464.9,
+   "stop_b_E35_margin": 1.082,
+   "stop_C_E40_MPa": 476.8,
+   "stop_C_E40_margin": 1.055,
+   "dry_margin_b_E35": 0.699,
+   "dry_margin_C_E40_scaled": 0.631
+  },
+  "h1_root_R05": {
+   "shot_p0": 332.04,
+   "dry_p0": 653.25,
+   "dry_p1": 658.4,
+   "ratio_dry_to_shot": 1.967,
+   "a_MPa_per_kN_Tp": 27.21,
+   "b_MPa_per_kN_Ts": 223.86,
+   "shot_converged": 334.74,
+   "stop_b_E35_MPa": 385.9,
+   "stop_b_E35_margin": 1.303,
+   "stop_C_E40_MPa": 398.1,
+   "stop_C_E40_margin": 1.264,
+   "dry_margin_b_E35": 0.764,
+   "dry_margin_C_E40_scaled": 0.68
+  },
+  "hub_step_R05": {
+   "shot_p0": 312.9,
+   "dry_p0": 619.81,
+   "dry_p1": 691.39,
+   "ratio_dry_to_shot": 1.981,
+   "a_MPa_per_kN_Tp": 62.86,
+   "b_MPa_per_kN_Ts": 193.67,
+   "shot_converged": 351.81,
+   "stop_b_E35_MPa": 421.8,
+   "stop_b_E35_margin": 1.192,
+   "stop_C_E40_MPa": 434.3,
+   "stop_C_E40_margin": 1.158,
+   "dry_margin_b_E35": 0.728,
+   "dry_margin_C_E40_scaled": 0.65
+  },
+  "post_root_R05": {
+   "shot_p0": 324.65,
+   "dry_p0": 690.25,
+   "dry_p1": 691.36,
+   "ratio_dry_to_shot": 2.126,
+   "a_MPa_per_kN_Tp": 481.59,
+   "b_MPa_per_kN_Ts": 7.59,
+   "shot_converged": 326.18,
+   "stop_b_E35_MPa": 553.4,
+   "stop_b_E35_margin": 0.909,
+   "stop_C_E40_MPa": 561.6,
+   "stop_C_E40_margin": 0.896,
+   "dry_margin_b_E35": 0.728,
+   "dry_margin_C_E40_scaled": 0.682
+  },
+  "post_lug": {
+   "shot_p0": 177.8,
+   "dry_p0": 377.89,
+   "dry_p1": 453.66,
+   "ratio_dry_to_shot": 2.125,
+   "a_MPa_per_kN_Tp": 262.54,
+   "b_MPa_per_kN_Ts": 4.72,
+   "shot_converged": 213.1,
+   "stop_b_E35_MPa": 361.0,
+   "stop_b_E35_margin": 1.393,
+   "stop_C_E40_MPa": 366.3,
+   "stop_C_E40_margin": 1.373,
+   "dry_margin_b_E35": 1.109,
+   "dry_margin_C_E40_scaled": 1.039
+  },
+  "groove_lip_07": {
+   "shot_p0": 220.49,
+   "dry_p0": 469.22,
+   "dry_p1": 472.72,
+   "ratio_dry_to_shot": 2.128,
+   "a_MPa_per_kN_Tp": 330.86,
+   "b_MPa_per_kN_Ts": 3.4,
+   "shot_converged": 223.7,
+   "stop_b_E35_MPa": 381.0,
+   "stop_b_E35_margin": 1.32,
+   "stop_C_E40_MPa": 386.6,
+   "stop_C_E40_margin": 1.301,
+   "dry_margin_b_E35": 1.064,
+   "dry_margin_C_E40_scaled": 0.998
+  },
+  "groove_wall_ext": {
+   "shot_p0": 219.77,
+   "dry_p0": 432.68,
+   "dry_p1": 428.19,
+   "ratio_dry_to_shot": 1.969,
+   "a_MPa_per_kN_Tp": 20.73,
+   "b_MPa_per_kN_Ts": 146.9,
+   "shot_converged": 216.24,
+   "stop_b_E35_MPa": 250.3,
+   "stop_b_E35_margin": 2.009,
+   "stop_C_E40_MPa": 258.2,
+   "stop_C_E40_margin": 1.948,
+   "dry_margin_b_E35": 1.175,
+   "dry_margin_C_E40_scaled": 1.046
+  },
+  "r22_corner1": {
+   "shot_p0": 341.39,
+   "dry_p0": 692.42,
+   "dry_p1": 719.56,
+   "ratio_dry_to_shot": 2.028,
+   "a_MPa_per_kN_Tp": 211.38,
+   "b_MPa_per_kN_Ts": 144.99,
+   "shot_converged": 357.17,
+   "stop_b_E35_MPa": 486.2,
+   "stop_b_E35_margin": 1.034,
+   "stop_C_E40_MPa": 497.7,
+   "stop_C_E40_margin": 1.011,
+   "dry_margin_b_E35": 0.699,
+   "dry_margin_C_E40_scaled": 0.635
+  },
+  "r22_corner2": {
+   "shot_p0": 274.67,
+   "dry_p0": 595.07,
+   "dry_p1": 691.39,
+   "ratio_dry_to_shot": 2.166,
+   "a_MPa_per_kN_Tp": 505.3,
+   "b_MPa_per_kN_Ts": -39.02,
+   "shot_converged": 325.67,
+   "stop_b_E35_MPa": 597.6,
+   "stop_b_E35_margin": 0.842,
+   "stop_C_E40_MPa": 604.8,
+   "stop_C_E40_margin": 0.832,
+   "dry_margin_b_E35": 0.728,
+   "dry_margin_C_E40_scaled": 0.69
+  }
+ },
+ "fe_screens": {
+  "base_dry": {
+   "corner1_new": {
+    "vm_MPa": 692.42,
+    "margin": 0.726,
+    "vs_base": 1.0
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 663.96,
+    "margin": 0.758,
+    "vs_base": 1.0
+   },
+   "h1_root_R05": {
+    "vm_MPa": 653.25,
+    "margin": 0.77,
+    "vs_base": 1.0
+   },
+   "hub_step_R05": {
+    "vm_MPa": 619.81,
+    "margin": 0.812,
+    "vs_base": 1.0
+   },
+   "post_root_R05": {
+    "vm_MPa": 690.25,
+    "margin": 0.729,
+    "vs_base": 1.0
+   },
+   "post_root_any": {
+    "vm_MPa": 690.25,
+    "margin": 0.729,
+    "vs_base": 1.0
+   },
+   "r22_corner2": {
+    "vm_MPa": 595.07,
+    "margin": 0.845,
+    "vs_base": 1.0
+   },
+   "worst": [
+    0.726,
+    "corner1_new"
+   ],
+   "label": "simulated (p0 mesh screen)"
+  },
+  "base_stop": {
+   "corner1_new": {
+    "vm_MPa": 426.87,
+    "margin": 1.178,
+    "vs_base": 1.0
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 403.98,
+    "margin": 1.245,
+    "vs_base": 1.0
+   },
+   "h1_root_R05": {
+    "vm_MPa": 376.31,
+    "margin": 1.337,
+    "vs_base": 1.0
+   },
+   "hub_step_R05": {
+    "vm_MPa": 394.14,
+    "margin": 1.276,
+    "vs_base": 1.0
+   },
+   "post_root_R05": {
+    "vm_MPa": 548.78,
+    "margin": 0.917,
+    "vs_base": 1.0
+   },
+   "post_root_any": {
+    "vm_MPa": 548.78,
+    "margin": 0.917,
+    "vs_base": 1.0
+   },
+   "r22_corner2": {
+    "vm_MPa": 502.86,
+    "margin": 1.0,
+    "vs_base": 1.0
+   },
+   "worst": [
+    0.917,
+    "post_root_any"
+   ],
+   "label": "simulated (p0 mesh screen)"
+  },
+  "oval32_dry": {
+   "corner1_new": {
+    "vm_MPa": 711.25,
+    "margin": 0.707,
+    "vs_base": 1.027
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 666.22,
+    "margin": 0.755,
+    "vs_base": 1.003
+   },
+   "h1_root_R05": {
+    "vm_MPa": 652.34,
+    "margin": 0.771,
+    "vs_base": 0.999
+   },
+   "hub_step_R05": {
+    "vm_MPa": 659.24,
+    "margin": 0.763,
+    "vs_base": 1.064
+   },
+   "post_root_R05": {
+    "vm_MPa": 735.66,
+    "margin": 0.684,
+    "vs_base": 1.066
+   },
+   "post_root_any": {
+    "vm_MPa": 766.78,
+    "margin": 0.656,
+    "vs_base": 1.111
+   },
+   "r22_corner2": {
+    "vm_MPa": 387.51,
+    "margin": 1.298,
+    "vs_base": 0.651
+   },
+   "worst": [
+    0.656,
+    "post_root_any"
+   ],
+   "label": "simulated (p0 mesh screen)"
+  },
+  "oval32_stop": {
+   "status": "error",
+   "error": "bad geometry: gmsh made no tetrahedra in body [1] (thin web or too fine a local size)"
+  },
+  "core4_dry": {
+   "status": "error",
+   "error": "bad geometry: gmsh made no tetrahedra in body [2] (thin web or too fine a local size)"
+  },
+  "core4_stop": {
+   "status": "error",
+   "error": "bad geometry: gmsh made no tetrahedra in body [2] (thin web or too fine a local size)"
+  },
+  "steelpost_dry": {
+   "status": "error",
+   "error": "bad geometry: gmsh could not mesh it at h 2.5 mm (Invalid boundary mesh (overlapping facets) on surface 974 surface 927)"
+  },
+  "steelpost_stop": {
+   "status": "error",
+   "error": "bad geometry: gmsh could not mesh it at h 2.5 mm (Invalid boundary mesh (overlapping facets) on surface 974 surface 927)"
+  },
+  "h1insert_dry": {
+   "corner1_new": {
+    "vm_MPa": 692.29,
+    "margin": 0.727,
+    "vs_base": 1.0
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 663.91,
+    "margin": 0.758,
+    "vs_base": 1.0
+   },
+   "h1_root_R05": {
+    "vm_MPa": 653.93,
+    "margin": 0.769,
+    "vs_base": 1.001
+   },
+   "hub_step_R05": {
+    "vm_MPa": 619.65,
+    "margin": 0.812,
+    "vs_base": 1.0
+   },
+   "post_root_R05": {
+    "vm_MPa": 691.32,
+    "margin": 0.728,
+    "vs_base": 1.002
+   },
+   "post_root_any": {
+    "vm_MPa": 691.32,
+    "margin": 0.728,
+    "vs_base": 1.002
+   },
+   "r22_corner2": {
+    "vm_MPa": 596.12,
+    "margin": 0.844,
+    "vs_base": 1.002
+   },
+   "worst": [
+    0.727,
+    "corner1_new"
+   ],
+   "label": "simulated (p0 mesh screen)"
+  }
+ },
  "steel_hand": {
   "main_post_R4_core_d3_drop": 0.034,
   "main_post_R4_core_d4_drop": 0.101,

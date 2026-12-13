@@ -65,6 +65,48 @@
     "peak_in blind spot on body 0: unmasked interior peak 692.3 MPa at (-65.34, 69.96, 23.92) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 691.3 MPa \u2014 check peak_in selector bounds"
    ],
    "updated_at": "2026-12-13T02:32:01"
+  },
+  "h1insert_stop": {
+   "slot": "h1insert_stop",
+   "key": "7009dc27fe8b56f6",
+   "name": "dryfix_scr_h1insert_stop",
+   "where": "winder",
+   "peak_vm": 550.0112091177416,
+   "peak_at": [
+    -76.83842655413125,
+    81.67945924659233,
+    23.442350273101965
+   ],
+   "u": 1.0934616483454107,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 1.2953850869197077,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T02:35:21"
+  },
+  "oval32_dry": {
+   "slot": "oval32_dry",
+   "key": "46c5fc1399b275e5",
+   "name": "dryfix_scr_oval32_dry",
+   "where": "winder",
+   "peak_vm": 735.6603274403956,
+   "peak_at": [
+    -76.39331939311788,
+    81.46986478223008,
+    23.44509602669191
+   ],
+   "u": 1.4625453825852794,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.026690650028243505,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 3808.9 MPa at (-75.95, 77.22, 25.42) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 735.7 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-13T02:46:01"
   }
  }
 }
