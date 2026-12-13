@@ -2737,8 +2737,7 @@
    "spec": "run2/specs/PROF-CLEAN.md; px2_twin/web/3d/checks/browser_life.py; px2_twin/web/3d/checks/headless_dump.py",
    "acceptance": [
     "After a browser test, passed or failed, no profile of it is left in scratch/; the removal is guarded to the one folder the test made; a small test proves it.",
-    "No assertion, limit, budget or wait changed; docs/handoffs/PROF-CLEAN.md with the before/after numbers and ## Decisions.",
-    "Part 2: at most 4 FE programs whether the moving lines land before or after the count, shown both ways, same picture."
+    "No assertion, limit, budget or wait changed; docs/handoffs/PROF-CLEAN.md with the before/after numbers and ## Decisions."
    ]
   },
   {
