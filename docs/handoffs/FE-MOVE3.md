@@ -73,9 +73,9 @@ than a flat 3 mm patch.
 | in-house stations vs CalculiX, same mesh and load | 2 % at the peak | -0.10 % (p95 node 1.0 %) | pass |
 | two densities at the station study's peak (rear slot flank) | tools/fe converged | +0.6 % h 0.5 -> 0.25 | pass |
 | rear stop: moving field vs FE-COCK's field | report | 135.7 vs 137.6 MPa (-1.4 %), same spot | reported |
-| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | **107 did not converge**: CCX_TIMEOUT on Winder after 7207 s (20:11), increment 1 cut back 5 times to 0.0625, 60 iterations each, 15,057-15,283 contact elements, displacement correction 100 % throughout (`.sta`/`.cvg` in `fe_cache/39dbabb4c72d9bc1`); 83 and 38 queued 19:41 (`req_..._24960_d58e8b24`, `req_..._21720_a3cc64b6`), behind two cam_shot solves of another task | **pending** |
+| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | **107 did not converge**: CCX_TIMEOUT on Winder after 7207 s (20:11), increment 1 cut back 5 times to 0.0625, 60 iterations each, 15,057-15,283 contact elements, displacement correction 100 % throughout (`.sta`/`.cvg` in `fe_cache/39dbabb4c72d9bc1`); 83 and 38 queued 19:41 (`req_..._24960_d58e8b24`, `req_..._21720_a3cc64b6`), 83 solving on Winder since 20:16, 38 next | **pending** |
 | two densities at the cycle peak (front slot end, sample 94) | tools/fe converged | CalculiX `f67a2c9891e01fb7` (local, FE-COCK-style flat 3 mm patches, share 0.5, mu 0.2, half the pivot force): **264.9 MPa at (-165.69, 11.63, 15.03), u 0.960, converged +1.3 % h 0.5 -> 0.25 at the peak**, equilibrium ok; stations 262 MPa there (-1.1 %: the station mesh, h 0.5 at the slot end, against the converged h 0.25; the patch shape moves it only -0.01 % here) | pass |
-| stiffness share outer / mid | report, bound kept | outer half solved (`9179c7d874082782`, max disp 0.503 mm at 100 N); mid half queued on Winder 20:08 | **pending** |
+| stiffness share outer / mid | report, bound kept | outer half solved (`9179c7d874082782`, max disp 0.503 mm at 100 N); mid half queued on Winder 20:08 (`req_..._12784_8e2bb485`) | **pending** |
 
 Outer-plate colours following the cocking in the twin: not exported yet (waits for FE-1212, per the spec).
 
@@ -150,6 +150,9 @@ Left, in this order (all Winder, never local, decision 10):
    - frames 83 / 38 (`femove3_ss_s83`, `femove3_ss_s38`, queued 19:41): `move3.py finish truth_83`, `finish truth_38`.
    - mid stiffness `femove3_stiff_mid_x135p8` (queued 20:08): `move3.py finish femove3_stiff_mid_x135p8`, then
      `python docs/fe/fe_move/move3_share.py` (writes `move3.json` `stiffness_share`; report only, the bound stays).
+      Session 2's targeted tests: test_line_endings + test_fe_move 12 passed; test_perf + test_fe_tex 20 passed, 2 errors at
+   fixture setup (`p2_sized did not warm`, the server warm-up timed out while the PC was near its memory limit): re-run
+   those two before handing in.
    Then `python docs/fe/fe_move/move3_check.py` for the slow-slide table (far 0.03, peaks 5 %, unchanged) and fill the checks
    table above.
 2. **Export, only after FE-1212 is on main** (`git log main --oneline | grep FE-1212`): merge main; write
