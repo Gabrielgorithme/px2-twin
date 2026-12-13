@@ -26,6 +26,9 @@ const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const BOLT_COLOUR = { "7075-T6": 0xc9ced6, "Ti-6Al-4V": 0x9aa0a8, "carbon steel": 0x6c7078 };
+// TWIN-GAB5: the engineering-look Lambert of the bolt, darkened (linear) so its mean drawn colour matches the metal
+// material it replaced in that look (page measurement, docs/handoffs/TWIN-GAB5.md decision 14)
+const BOLT_ENG_SHADE = 0.77;
 const FLETCH_COLOUR = 0xc8642a; // BOLT-VANES: printed PLA vanes and saddle (a correction under DESIGN_LOCK section 1)
 
 export class ShotMode {
@@ -47,6 +50,19 @@ export class ShotMode {
     this.T = [];
     this.bolt = null; // { group, design }
     this.boltVisible = false;
+    this.look = "realistic";
+  }
+
+  // TWIN-GAB5: the bolt follows the look like every part (looks.js): its metal / PLA materials in the realistic look,
+  // a double-sided Lambert of the same colour in the engineering look. Its realistic materials drawn under the
+  // engineering look (no environment map) needed shader programs of their own that nothing else uses.
+  setLook(look) {
+    this.look = look === "engineering" ? "engineering" : "realistic";
+    if (!this.bolt) return;
+    this.bolt.drawn.traverse((o) => {
+      const ms = o.userData.boltMats;
+      if (ms) o.material = ms[this.look];
+    });
   }
 
   // ---------------------------------------------------------------- data
@@ -240,8 +256,12 @@ export class ShotMode {
     const drawn = new THREE.Group();
     drawn.name = "bolt_drawn";
     drawn.matrixAutoUpdate = false;
+    const eng = new Map();
     for (const m of parts) {
       m.userData.bolt = true;
+      if (!eng.has(m.material)) eng.set(m.material, new THREE.MeshLambertMaterial({ color: m.material.color.clone().multiplyScalar(BOLT_ENG_SHADE), side: THREE.DoubleSide }));
+      m.userData.boltMats = { realistic: m.material, engineering: eng.get(m.material) };
+      m.material = m.userData.boltMats[this.look];
       drawn.add(m);
     }
     g.add(drawn);

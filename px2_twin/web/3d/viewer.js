@@ -350,6 +350,9 @@ async function loadGeometry() {
   await S.feStress.loadCatalog(id, BUILD);
   S.feMesh = new FEMeshView(scene, { onReady: () => draw() }); // VIEW-MESH: fetches nothing until the overlay is on
   S.limbRoot = new LimbRootView(scene, { onReady: () => draw() }); // LIMB-ROOT-TWIN: fetches nothing until FE or mesh is on
+  // TWIN-GAB5 Weak point: a limb's maximum includes its root / tip patches (null: not loaded yet, asked again later)
+  S.feStress.weakExtra = (node, payload) => (!S.feStress.byPart[node]?.some((f) => f.load_case === "brace_E35" || f.load_case === "latched_E35") ? 0
+    : S.limbRoot?.data ? S.limbRoot.cycleMaxU(node, payload, S.feStress) : null);
   await loadPartMap(id);
   shadowDirty();
   $("geom-badge").textContent = `CAD: ${S.manifest.source.file} (${S.manifest.source.step_header_time?.slice(0, 10) ?? "?"}) · ${S.parts.length} parts · frame ${S.manifest.frame} ${S.manifest.frame_check.status}`;
@@ -1178,6 +1181,7 @@ function setLook(look) {
   S.look = look === "engineering" ? "engineering" : "realistic";
   applyAppearance();
   if (S.anim) S.anim.setLook(S.look);
+  if (S.shot) S.shot.setLook(S.look); // TWIN-GAB5: the bolt follows the look
   document.querySelectorAll("[data-look]").forEach((b) => b.classList.toggle("on", b.dataset.look === S.look));
   document.body.dataset.look = S.look;
   stage.setLook(S.look);
@@ -1596,6 +1600,7 @@ async function loadBuild() {
   loadCard.step("info", `Asking the server for build ${BUILD}`);
   const shot = new ShotMode({ build: BUILD, scene, onPayload: applyPayload, onWait: wait, draw });
   S.shot = shot;
+  shot.setLook(S.look);
   S.overrides = {};
   document.body.classList.add("build-mode");
   await fillBuildSelect(shot);
@@ -3341,6 +3346,7 @@ async function boot() {
       limbRoot: () => (S.limbRoot ? JSON.parse(JSON.stringify(S.limbRoot.state())) : null), // LIMB-ROOT-TWIN
       feMesh: () => (S.feMesh ? S.feMesh.state() : null), setFeMesh: (on) => overlays.setEnabled("fe_mesh", !!on), // VIEW-MESH
       setFeMeshEdge: (e) => { S.feMesh?.setEdge(e); draw(); }, // TWIN-GAB4: "auto" | "white" | "black"
+      setFeColourMode: (m) => { S.feStress?.setColourMode(m); refreshEffort(); draw(); }, // TWIN-GAB5: "margin" | "weak"
       feState: () => (S.feStress ? JSON.parse(JSON.stringify(S.feStress.state)) : {}),
       fitSelected: (view = "iso", pad = 20) => S.selected && setView(view, new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(pad)),
       // TWIN-11

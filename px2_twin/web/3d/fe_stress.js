@@ -6,6 +6,9 @@ import * as THREE from "three";
 import { effortBands, fmtU } from "./effort.js";
 import { SCALE_BANDS, SCALE_OVER_LIMIT, SCALE_STOPS, SCALE_STOPS_255, scaleBandX, scaleColour } from "./colour_scale.js";
 import { isSmallScreen, isSoftwareRenderer } from "./polish.js";
+import { FE_LIMB_KEY_PCT, limbFieldAt } from "./limb_load.js";
+// TWIN-GAB5: a field that cannot follow the cycle's load says so plainly in the panel
+const FIXED_LOAD_NOTE = " · the colour is for this one fixed load: it does not follow the cycle";
 import { FE_MV_PINS, FE_MV_VERT_MAIN, FE_MV_VERT_PARS, FE_MV_WMAX, bindMoving, buildMoving, mvU, setPins } from "./fe_moving.js";
 export { FE_MV_PINS } from "./fe_moving.js";
 
@@ -21,6 +24,7 @@ export const NOT_CONVERGED_COLOUR = "#3a3a3a"; // distinct mark for singular/not
 // band's red. The shader table (makeLut), the outline luminance, the legend, the contour swatches and the self-check
 // (ws_v/a/fe_check.js) all read this one table, so the legend is the picture.
 export const FE_STOPS = SCALE_STOPS;
+const WEAK_TOP = SCALE_STOPS[SCALE_STOPS.length - 1][1]; // TWIN-GAB5: Weak point has no over-limit colour (top band red)
 export const FE_OVER_LIMIT = SCALE_OVER_LIMIT; // u > 1.0: stress above the allowable
 export const FE_BANDS = SCALE_BANDS;
 export const feBands = () => (effortBands() ? FE_BANDS : 0); // banded with the effort scale's switch, 12 bands
@@ -450,6 +454,8 @@ export class FEStressView {
     this.savedMats = new Map(); // node -> non-FE Material
     this.loading = new Set();
     this.priorityLoading = new Set();
+    this._limbAsked = new Set(); // TWIN-GAB5: limbs whose brace / latched / shot fields were asked for together
+    this._pending = new Map(); // TWIN-GAB5: key -> the in-flight load's promise (a caller can wait for a load already running)
     this._prefetchScheduled = false;
     this._feActive = false;
     this.detailOverride = null; // null | "lite" | "full"
@@ -468,6 +474,9 @@ export class FEStressView {
     // any visual change is an option); ws_v/a/va_look.js sets them from the remembered choices.
     this.fadeHeld = false; // "Fade support artefacts"
     this.edgeAA = false; // "Smooth band edges" (never on a *check=1 page: the exact-pixel checks draw hard edges)
+    this.colourMode = "margin"; // TWIN-GAB5: "margin" (stress / allowable, default) | "weak" (each part / its own cycle maximum)
+    this._weakMax = null; // TWIN-GAB5: { sig, max: Map node -> { u, at, sample } } for the shown payload
+    this._weakK = new Map(); // TWIN-GAB5: node -> the weak-point factor 1 / max painted this frame (1 in Margin)
     this.legendTrue = false; // GPU-3: "Legend-true colours" (off by default: a look choice for Gabriel)
   }
 
@@ -542,6 +551,52 @@ export class FEStressView {
     this.edgeAA = !!on;
     const v = this.edgeAA && !feCheckPage() ? 1 : 0;
     for (const m of this.mats.values()) { m.userData.fe.uFeEdgeAA.value = v; setFeDefine(m, "FE_EDGE", v === 1); }
+  }
+
+  // TWIN-GAB5 (Gabriel 12-12): "a display mode that shows the color relative to max stress for each part, so even the
+  // parts far from their margins light up ... so we can clearly see the weak point in any of them".
+  setColourMode(m) {
+    this.colourMode = m === "weak" ? "weak" : "margin";
+    const over = new THREE.Color(this.colourMode === "weak" ? WEAK_TOP : FE_OVER_LIMIT);
+    for (const mm of this.mats.values()) mm.userData.fe?.uFeOver?.value?.copy(over); // no dark red in Weak point
+  }
+
+  // The part's highest converged governing u over the whole shown cycle (every sample, the field and scale the view
+  // picks there; not-converged spots are not in governing_peak). Computed once per payload / scales / case choice from
+  // data the page already has (the payload and /api/fe_fields/scale's samples): no request per frame.
+  weakMax(node, payload) {
+    const sig = `${payload?.build ?? ""}|${payload?.samples?.length ?? 0}|${this.scaleMode}|${this.caseOverride}`;
+    if (!this._weakMax || this._weakMax.sig !== sig || this._weakMax.payload !== payload || this._weakMax.scales !== this.scales) {
+      this._weakMax = { sig, payload, scales: this.scales, max: new Map() };
+    }
+    const memo = this._weakMax.max;
+    if (memo.has(node)) return memo.get(node);
+    let best = { u: 0, sample: null, field: null };
+    const n = payload?.samples?.length || 0;
+    for (let i = 0; i < n; i++) {
+      const sum = this.pickSummary(node, payload, i);
+      if (!sum || sum.stale) continue;
+      const u = this.liveU(node, sum, payload, i);
+      if (typeof u === "number" && u > best.u) best = { u, sample: i, field: sum.load_case };
+    }
+    // a part drawn with extra patches (the limbs' LIMB-ROOT root and tip, set by the viewer) counts their peaks too
+    const ex = typeof this.weakExtra === "function" ? this.weakExtra(node, payload) : 0;
+    if (ex > best.u) best = { u: ex, sample: best.sample, field: `${best.field ?? ""} (root / tip patch)` };
+    if (ex !== null) memo.set(node, best);
+    return best;
+  }
+
+  // The governing converged u of a part's field at a sample (the colour scale's own number: display factor included).
+  liveU(node, sum, payload, i) {
+    const dispF = typeof sum.u_display_factor === "number" && sum.u_display_factor > 0 ? sum.u_display_factor : 1.0;
+    const uB = sum.governing_peak?.twin_u;
+    const lf = this.limbFollows(node, payload, i) ? limbFieldAt(this.byPart[node], payload, i) : null;
+    if (lf && lf.field === sum) return typeof uB === "number" ? uB * lf.scale * dispF : null;
+    const sc = this.scaleFor(sum, i);
+    const multi = sum.scaling?.mode === "superposition" || sum.scaling?.mode === "moving";
+    if (multi && this.scaleMode === "live" && typeof sc.u_peak_live === "number") return sc.u_peak_live;
+    const k = typeof sc.scale === "number" && Number.isFinite(sc.scale) ? sc.scale : 1.0;
+    return typeof uB === "number" ? uB * (sum.scaling?.mode === "superposition" ? 1.0 : k) * dispF : null;
   }
 
   setFadeHeld(on) {
@@ -710,6 +765,12 @@ export class FEStressView {
     return "latched";
   }
 
+  // TWIN-GAB5: true when this limb's field at this sample is chosen and scaled by its own limb strain (limb_load.js)
+  limbFollows(node, payload, sampleIdx) {
+    if (this.scaleMode !== "live" || (this.caseOverride && this.caseOverride !== "auto")) return false;
+    return !!limbFieldAt(this.byPart[node], payload, sampleIdx);
+  }
+
   pickSummary(node, payload, sampleIdx) {
     const list = this.byPart[node];
     if (!list || !list.length) return null;
@@ -719,6 +780,9 @@ export class FEStressView {
       const grp = list.find((f) => f.case_group === this.caseOverride);
       if (grp) return grp;
     }
+    // TWIN-GAB5: a limb shows the solved state nearest to the sample's own limb strain (limb_load.js)
+    const lf = this.scaleMode === "live" ? limbFieldAt(list, payload, sampleIdx) : null;
+    if (lf?.field) return lf.field;
     const want = this.targetGroup(payload, sampleIdx);
     if (want === "dry_fire" && this.scaleMode === "live") {
       // TWIN-DRYFIRE: the dry-fire fields were shown for the whole cycle at their baked peak. Now: loading phases (the
@@ -817,12 +881,12 @@ export class FEStressView {
         if (lvl === this.detailLevel()) this.data.set(summary.id, rec);
         return Promise.resolve(rec);
       }
-      if (this.loading.has(ck)) return null;
+      if (this.loading.has(ck)) return this._pending.get(ck) || null;
       this.loading.add(ck);
       if (priority) this.priorityLoading.add(ck);
       const nVerts = lvl === "lite" ? dm.n_lite : dm.n_full;
       const uOpts = lvl === "lite" ? { headers: { Range: `bytes=0-${2 * nVerts - 1}` } } : undefined;
-      return Promise.all([
+      const pr = Promise.all([
         this.ensureDmeshGeometry(summary.part, dm, lvl),
         fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
         fetch(dm.urls.u, uOpts).then((r) => (r.ok ? r.arrayBuffer() : null)),
@@ -856,15 +920,19 @@ export class FEStressView {
         .catch(() => null)
         .finally(() => {
           this.loading.delete(ck);
+          this._pending.delete(ck);
           if (priority) this.priorityLoading.delete(ck);
           if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
         });
+      this._pending.set(ck, pr);
+      return pr;
     }
 
-    if (this.data.has(summary.id) || this.loading.has(summary.id)) return null;
+    if (this.data.has(summary.id)) return null;
+    if (this.loading.has(summary.id)) return this._pending.get(summary.id) || null;
     this.loading.add(summary.id);
     if (priority) this.priorityLoading.add(summary.id);
-    return Promise.all([
+    const pr = Promise.all([
       fetch(summary.urls.meta).then((r) => (r.ok ? r.json() : null)),
       fetch(summary.urls.u).then((r) => (r.ok ? r.arrayBuffer() : null)),
     ])
@@ -881,9 +949,12 @@ export class FEStressView {
       .catch(() => null)
       .finally(() => {
         this.loading.delete(summary.id);
+        this._pending.delete(summary.id);
         if (priority) this.priorityLoading.delete(summary.id);
         if (this._feActive && this.priorityLoading.size === 0) this._schedulePrefetch();
       });
+    this._pending.set(summary.id, pr);
+    return pr;
   }
 
   // GPU-MOVE: a moving field's three files at this level (lite: the prefixes, by Range), built once per file set
@@ -1006,14 +1077,14 @@ export class FEStressView {
   // (flat or smooth) of a mode-1 material the parts already use in it, so its program is one the scene has; its
   // uniforms follow the parts' (bands, edge, legend-true, held fade) and uFeScale stays 1 (the overlay's feU is the
   // LIMB-ROOT state's |strain| / display allowable).
-  overlayMaterial(look) {
+  overlayMaterial(look, tag = "") {
     let flat = 0;
     let have = false;
     for (const k of this.mats.keys()) {
       const f = k.split("|");
       if (f[1] === look && f[2] === "1") { flat = +f[3]; have = true; if (flat === 0) break; }
     }
-    const key = `overlay|${look}|1|${flat}`; // the GPU-3 setters above keep its defines with the parts'
+    const key = `overlay|${look}|1|${flat}${tag ? `|${tag}` : ""}`; // the GPU-3 setters above keep its defines with the parts'
     let m = this.mats.get(key);
     if (!m) {
       m = this._newMat(look, 1, flat);
@@ -1025,7 +1096,8 @@ export class FEStressView {
     }
     const U = m.userData.fe;
     U.uFeBands.value = feBands();
-    U.uFeScale.value = 1.0;
+    U.uFeOver.value.set(this.colourMode === "weak" ? WEAK_TOP : FE_OVER_LIMIT);
+    if (!tag) U.uFeScale.value = 1.0; // a limb's own material keeps the scale its sync set (TWIN-GAB5)
     U.uFeHeldDim.value = this.fadeHeld ? FE_HELD_DIM : 0;
     U.uFeEdgeAA.value = this.edgeAA && !feCheckPage() ? 1 : 0;
     U.uFeTrue.value = this.legendTrue ? 1 : 0;
@@ -1048,6 +1120,12 @@ export class FEStressView {
       if (!p.mesh.material?.userData?.feStress) this.savedMats.set(p.node, p.mesh.material);
       const sum = this.pickSummary(p.node, payload, sampleIdx);
       if (!sum) continue;
+      // TWIN-GAB5: a limb that follows its strain moves between its brace / latched / shot fields within the cycle:
+      // all of them are asked for with the first one (not each on first show), so none lands in the middle of the cycle
+      if (!this._limbAsked.has(p.node) && this.limbFollows(p.node, payload, sampleIdx)) {
+        this._limbAsked.add(p.node);
+        for (const f of this.byPart[p.node]) if (f.load_case in FE_LIMB_KEY_PCT && !f.stale) this.ensureFieldData(f, { level, priority: true });
+      }
       if (sum.stale) {
         this._restorePart(p);
         if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
@@ -1096,7 +1174,13 @@ export class FEStressView {
         };
         continue;
       }
-      const sc = this.scaleFor(sum, sampleIdx);
+      let sc = this.scaleFor(sum, sampleIdx);
+      // TWIN-GAB5: the limb's field scaled by its own strain over the state's (uniform only; at a solved state 1.0)
+      const lf = this.scaleMode === "live" && (!this.caseOverride || this.caseOverride === "auto") ? limbFieldAt(this.byPart[p.node], payload, sampleIdx) : null;
+      if (lf && lf.field === sum) {
+        sc = { ...sc, scale: lf.scale, status: "follows_limb_strain", limb_strain_pct: lf.eps, key_strain_pct: lf.key,
+          reason: `${sum.load_case} x ${lf.scale.toFixed(3)}: the sample's limb strain ${lf.eps.toFixed(4)} % over the solved state's ${lf.key.toFixed(4)} % (nearest solved state, TWIN-GAB5)` };
+      }
       // TWIN-GAB4: a display-only allowable (limbs: strain / 0.78 %, Gabriel 12-10) is the server's factor
       // allowable / display allowable on the shown u; the field's allowable_MPa and every check keep 0.77 %
       const dispF = typeof sum.u_display_factor === "number" && sum.u_display_factor > 0 ? sum.u_display_factor : 1.0;
@@ -1142,13 +1226,25 @@ export class FEStressView {
         if (R?.initTexture) { R.initTexture(bs.tex); bs.uploaded = true; }
       }
       const U = m.userData.fe;
+      // TWIN-GAB5 weak point: the part's own cycle maximum is 1.0 (a uniform; mode 2 / 3 through uFeInvAllow below)
+      const wm = this.colourMode === "weak" ? this.weakMax(p.node, payload) : null;
+      const wk = wm ? (wm.u > 1e-9 ? 1 / wm.u : 0) : 1;
+      this._weakK.set(p.node, wk);
+      if (wm && wk === 0) { // no load anywhere in the cycle: neutral (its non-FE colour), not a fake 0
+        this._restorePart(p);
+        if (this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._state[p.node] = { kind: "refused", summary: sum, usingDmesh: false, reason: "Weak point: no load on this part in the shown cycle (neutral)" };
+        continue;
+      }
+      U.uFeOver.value.set(this.colourMode === "weak" ? WEAK_TOP : FE_OVER_LIMIT);
       U.uFeBands.value = bands;
-      U.uFeScale.value = sup ? 1.0 : scale;
+      U.uFeScale.value = (sup ? 1.0 : scale) * wk;
       U.uFeHeldDim.value = this.fadeHeld ? FE_HELD_DIM : 0;
       U.uFeEdgeAA.value = this.edgeAA && !feCheckPage() ? 1 : 0;
       U.uFeTrue.value = this.legendTrue ? 1 : 0;
       if (bs) {
         bindBasis(U, bs);
+        U.uFeInvAllow.value *= wk;
         U.uFeW.value.fill(0);
         U.uFeW.value.set(sc.weights);
         // outline contrast: the baked histogram stretched to the server's live peak (no stress computed here)
@@ -1156,6 +1252,7 @@ export class FEStressView {
         m.userData.outlineLum = lumFromHist(fd.hist, k, bands);
       } else if (pins) {
         bindMoving(U, mv);
+        U.uFeInvAllow.value *= wk;
         setPins(U, pins);
         m.userData.outlineLum = lumFromU(mvU(mv.meta, mv.lines, pins, mv.invAllow), mv.lines.map((L) => L.v), fd.flags, bands);
       } else {
@@ -1194,6 +1291,7 @@ export class FEStressView {
         dmeshKey: fd.dmeshKey || null,
         moving: !!pins,
         feMode: mode,
+        weak: wm ? { max_u: wm.u, at_sample: wm.sample, case: wm.field, factor: wk } : null, // TWIN-GAB5
         notConverged: fd.notConverged || fd.meta.not_converged || [],
         bcRegions: (fd.bcRegions || []).filter((b) => (b.vertices || []).length > 0),
       };
@@ -1265,7 +1363,7 @@ export class FEStressView {
     const peakU = typeof entry.uLive === "number" ? entry.uLive : sum.governing_peak?.twin_u;
     const isRefused = entry?.kind === "refused";
     const statusCls = sc.status === "past_yield" ? "fail" : sc.status === "ratio_drift" || sc.status === "approximate" || sc.status === "not_scalable" || sum.stale || isRefused ? "warn" : "ok";
-    const statusTxt = sum.stale ? `STALE (${entry.reason || "glb_sha256 mismatch"})` : isRefused ? entry.reason : (sc.reason || sc.status || "exact");
+    const statusTxt = sum.stale ? `STALE (${entry.reason || "glb_sha256 mismatch"})` : isRefused ? entry.reason : (sc.reason || sc.status || "exact") + (sc.status === "not_scalable" ? FIXED_LOAD_NOTE : "");
     const ncCount = (sum.not_converged || []).length;
     return `<div class="fe-meta">` +
       `<div><b>Case:</b> <span class="mono">${esc(sum.load_case)}</span> <span class="prov prov-simulated">${esc(sum.label || "simulated")}</span></div>` +
@@ -1289,16 +1387,18 @@ export class FEStressView {
     const peakU = typeof entry?.uLive === "number" ? entry.uLive : sum?.governing_peak?.twin_u;
     const isRefused = entry?.kind === "refused";
     const statusCls = sum?.stale || isRefused || sc.status === "ratio_drift" || sc.status === "approximate" || sc.status === "not_scalable" ? "warn" : sc.status === "past_yield" ? "fail" : "ok";
-    const statusTxt = sum?.stale ? "STALE (glb_sha256 mismatch)" : isRefused ? entry.reason : (sc.reason || "at reference load");
+    const statusTxt = sum?.stale ? "STALE (glb_sha256 mismatch)" : isRefused ? entry.reason : (sc.reason || "at reference load") + (sc.status === "not_scalable" ? FIXED_LOAD_NOTE : "");
     const allow = sum ? `${Number(sum.allowable_MPa).toFixed(0)} MPa${sum.allowable_name ? ` (${esc(sum.allowable_name)})` : ""}` : "—";
     const refN = sc.ref_load_N ?? sum?.scaling?.ref_load_N;
     const liveN = sc.live_load_N;
     const loads = refN != null
       ? `baked ${Number(refN).toFixed(1)} N · live ${liveN != null ? `${Number(liveN).toFixed(1)} N` : "—"}`
       : "baked reference";
-    return `<div class="ct">FE stress / allowable (u) <span class="prov prov-simulated">${esc(sum?.label || "simulated")}</span></div>` +
+    const weak = this.colourMode === "weak"; // TWIN-GAB5
+    return (weak ? `<div class="ct fe-weak-cap">Weak point: stress / each part's own cycle maximum · not a margin</div>`
+      : `<div class="ct">FE stress / allowable (u) <span class="prov prov-simulated">${esc(sum?.label || "simulated")}</span></div>`) +
       `<div class="cbar"><div class="cbands">${bandSwatches}</div><div class="cticks">${ticks}</div></div>` +
-      `<div class="cx"><span><i class="sw" style="background:${FE_OVER_LIMIT}"></i>above 1.0</span>` +
+      `<div class="cx">${weak ? "" : `<span><i class="sw" style="background:${FE_OVER_LIMIT}"></i>above 1.0</span>`}` +
       `<span class="fe-nc"><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i>not converged</span>` +
       `<span class="muted">others: effort colour</span></div>` +
       this._heldLine() +
@@ -1323,8 +1423,11 @@ export class FEStressView {
     }).join("");
     return `<div class="fe-leg">` +
       `<div class="ef-bar" style="background:linear-gradient(to right, ${grad})"></div>` +
-      `<div class="ef-cap">FE stress / allowable (3D per-vertex)</div>` +
-      `<div class="ef-sw"><span><i class="sw" style="background:${FE_OVER_LIMIT}"></i> above 1.0</span>` +
+      (this.colourMode === "weak"
+        ? `<div class="ef-cap fe-weak-cap">Weak point: each part's stress / its own maximum over this cycle. NOT a margin: red is each part's own peak, whatever its margin</div>` +
+          `<div class="ef-sw">`
+        : `<div class="ef-cap">FE stress / allowable (3D per-vertex)</div>` +
+          `<div class="ef-sw"><span><i class="sw" style="background:${FE_OVER_LIMIT}"></i> above 1.0</span>`) +
       ` <span><i class="sw" style="background:${NOT_CONVERGED_COLOUR}"></i> not converged (excluded)</span></div>` +
       this._heldLine() +
       `<div class="muted">Parts without an FE field keep their effort colour.</div>` +
@@ -1334,6 +1437,18 @@ export class FEStressView {
   }
 
   // Selection panel section for one CAD part.
+  // TWIN-GAB5: the selected part's own maximum over the cycle, in MPa (limbs: strain %) and as a margin.
+  _weakLine(st, sum) {
+    const w = st?.weak;
+    if (!w || !(w.max_u > 0)) return "";
+    const dispF = typeof sum.u_display_factor === "number" && sum.u_display_factor > 0 ? sum.u_display_factor : 1.0;
+    const uA = w.max_u / dispF; // against the real allowable (every check's)
+    const val = sum.display_allowable_pct ? `${(w.max_u * sum.display_allowable_pct).toFixed(3)} % strain`
+      : `${(uA * Number(sum.allowable_MPa)).toFixed(1)} MPa`;
+    return `<div class="fe-weak"><b>Weak point:</b> colour = this part / its maximum over the cycle, ${val} (u ${fmtU(uA)}, ` +
+      `margin ${(1 / uA).toFixed(2)} on ${esc(sum.allowable_name ? sum.allowable_name.split(" (")[0] : "the allowable")}) at sample ${w.at_sample}, ${esc(w.case || "")}</div>`;
+  }
+
   panelHtml(node, sampleIdx, payload) {
     const st = this.state[node];
     if (!st) {
@@ -1354,6 +1469,7 @@ export class FEStressView {
       `<div><b>Allowable:</b> ${Number(sum.allowable_MPa).toFixed(0)} MPa (${esc(sum.allowable_name || "")})${sum.display_note ? ` <span class="muted fe-disp" title="${esc(sum.display_note)}">· colour: display only, strain / ${sum.display_allowable_pct} %</span>` : ""}</div>` + // TWIN-GAB4
       `<div><b>Baked peak:</b> ${sum.governing_peak?.twin_vm_MPa ?? "—"} MPa (u ${fmtU(sum.governing_peak?.twin_u)}) · <b>Live:</b> ${vmLive} (u ${fmtU(st.uLive)})</div>` +
       `<div><b>Scaling:</b> ${esc(sc.reason || st.reason || "—")}</div>` +
+      this._weakLine(st, sum) +
       (st.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
       `<div><b>Source:</b> ${esc(sum.source_study)}</div>` +
       (ncRows ? `<div class="fe-nc-box"><b>Not converged (excluded, marked dark grey):</b><ul>${ncRows}</ul></div>` : "") +
