@@ -135,7 +135,7 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
   `docs/fe/autoref/results.json`. Expected: round 3's peak sits on STEP edge 211, rises in rounds 4–5 and is
   registered singular. The round is re-read at the H1 root, and that pair converges by round 6–8 near 331.7 MPa. The
   run started 12-13 21:02 (this session's clock), behind Winder's queue: the runner gave no response from 20:16 on.
-  Its rounds are cached by input hash on Winder, so re-asking replays the finished ones. Until it ends, results.json
+  This session stopped its run at 21:23, still waiting on the queue (no round started). Re-run the command; finished rounds are cached by input hash. Until it ends, results.json
   carries the corrected local record (status not_converged, edge 211 as `singular_edge`, the H1 root values kept).
 - Local round keys (this PC): FE-CAM e14d00634014ed15 → d9c990843507c201 → d4c8f65e07c50e43 → 0caa994e53fd4d35 →
   25f656b7a6436323; FE-1212 8c3d5be17868272f → b24131621308e7bd → 2d5335f652d77220 → 40dbcbe6ed5af619 (round 3 after
