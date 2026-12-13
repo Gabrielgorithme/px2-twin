@@ -53,3 +53,8 @@ the folded grip finds no hits for A or C.
   every wood bearing margin is 4 or more against the HANDLES rule of 2 on the mean.
 - **No card.** Choosing between A, B and C, or a mix, is Gabriel's call (the spec says so). If I had to pick, I would
   take C, because it gives a handle exactly when cocking needs one. I have not acted on that.
+- **No "established" or "superseded" lines in the result block (rework 12-13).** This Tier 1 task has no audit, and
+  when such lines are given the orchestrator writes `docs/established/REAR-HANDLE.md` with "audit round 0", which
+  fails `tests/test_twin_ui.py::test_audits_parse_the_established_first_lines` at merge. The numbers stay in
+  `docs/handles/HANDLE_SKETCHES.md` and `rear_handle_numbers.json`. The alternative was to edit the test or the
+  orchestrator, but both are off limits.
