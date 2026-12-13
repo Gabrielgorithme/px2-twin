@@ -20,6 +20,18 @@ all parts."
 - Never put personal data (his name, town, address, email) in a search, URL or file. "Shipping to France" is enough.
 - Prices are what an individual in France pays: VAT included (he can't recover it) plus shipping to France, in euros,
   with the date seen. Mark each price "seen on <date>"; prices move.
+- **Getting to the shops (Gabriel 12-13: "I just remembered Claude can't access Amazon directly I think, don't hesitate
+  to use the browser extension or whatever is practical").** Plain web fetches are often blocked by Amazon and
+  AliExpress. Use a real browser: the built-in browser pane (`mcp__Claude_Browser__*`) first, or Claude in Chrome
+  (`mcp__claude-in-chrome__*`, his real Chrome) if the pane is refused or shows no prices. In either one:
+  - read pages only (search results and product pages, with get_page_text / read_page rather than screenshots);
+  - never add to cart, never sign in or out, never accept terms, never change his location or account settings;
+    decline non-essential cookies;
+  - in Chrome, work in a new tab you open and close it when done; don't touch his other tabs;
+  - a CAPTCHA or a login wall: stop on that site, note it, and move on to the next source (never solve one);
+  - if his browser shows prices for his own delivery address, that's fine to record, but write only "France" in files.
+  If no browser tool is available in your session, say so in the handoff and use web search results with the
+  listing's own text, marked "from search listing".
 
 ## Work
 1. **The list of parts to buy.** Every spring in the trigger system, and every specific hardware part in the crossbow
