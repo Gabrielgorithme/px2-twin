@@ -110,6 +110,22 @@ Outer-plate colours following the cocking in the twin: not exported yet (waits f
    `move2.finish_from_frd` (mesh from the solved `.inp`, nothing sent again: `move3.py finish truth_107`). The linear
    peak case's pass A was queued again (about 30 s on Winder) because its convergence passes need a live client.
 
+8. **The format carries the fixed loads with two optional fields, not a new mode** (session 2). A moving-load entry
+   already treats a path with no position as a load at its first station (`_moving_pins_for_sample`), so the trigger,
+   sear and nut pins only needed `force.scale` and `force.offset_N`: force = scale x `nut_string_N` + offset, the
+   TRIG-HW latched statics (linear in the string force plus the trigger's 45 N x 1.2 finger term) times the 0.5 share
+   (trigger 0.317 x + 27.0 N, sear 1.0924 x, nut 1.1466 x). Old entries have neither field and read as before.
+   Alternative: a separate "fixed" scaling block next to the moving one, which the page and the cache key would both
+   have to learn. Why: one backend line, no change to the page (it gets pins, never computes them) or the shader.
+9. **The pivot's force and angle are derived in the backend from the sample's own forces**
+   (`px2_twin/twin/plate_loads.py`, scalars `lever_pivot_per_outplate_N` and `lever_pivot_angle_deg_B`, read by
+   `fe_fields` like any sample scalar), not added to carriage_statics' output. Alternative: new scalars in the sim,
+   which would touch a sim and its tests for a quantity only this field uses. The code is move3_cycle's `pivot_force`;
+   over all 372 timeline samples the backend pins match the cycle rows within 0.0005 N and 0.005 deg (pivot) and
+   0.04 N (latched pins, pin_forces rounds to 0.1 N), and give no load on a sample the cycle had none on
+   (`docs/fe/fe_move/move3_pins_check.py`). The pivot path runs in degrees: tools/fe/twin.py
+   takes `p0_deg`/`step_deg` when a path has no `p0_mm`/`step_mm`, and step 0 for a fixed load.
+
 ## Next steps
 Done this session: station study (Winder, converged), stations `moving_outplate_v1`, cycle sweep with the cycle peak,
 rear-stop comparison with FE-COCK, sensitivity (mu, patch shape). Commands: `python docs/fe/fe_move/move3_cycle.py`,
