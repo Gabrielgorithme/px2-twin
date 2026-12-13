@@ -31,3 +31,11 @@ plates carry moving influence lines: the pins' positions and loads come from the
 ## Acceptance
 - The outer plates' colours follow the cocking like the mid plates'; the checks of item 4 as a table.
 - `docs/handoffs/FE-MOVE3.md` with `## Decisions`.
+
+## Start now, export after FE-1212 (coordinator 12-13 17:55)
+Gabriel freed Winder until 12-15 17:00 and reminded us of this task ("There's also FE-MOVE 3"). The plates don't depend on
+the cam, so start now and do the solves on Winder (the long part). FE-1212 is still rebuilding the twin mesh set
+`px2_2026-12-12` in place for the new cam, which changes the GLB hashes the fields record. So: solve and check now. Merge
+main and export or register the twin fields only after FE-1212 has merged (`git log main --oneline | grep "FE-1212"`). If
+your solves are done before that, hand in with "continue" and a note saying so; don't export against the old GLB.
+Touch no FE-1212 file.
