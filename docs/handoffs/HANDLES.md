@@ -36,7 +36,7 @@ handles"). This file only says which part the rear handle is and what it carries
   - **HandleMiddle: no, keep it aluminium.** It sets the spacing of the trigger plates: the nut has 0.19 mm of
     side clearance, and 15 mm of wood swells or shrinks about 0.3 mm with the seasons. It also holds the four riser
     screw threads and passes the latched 600 N to the riser.
-  - Total saved with walnut: about 410 g of the bow's 1.99 kg.
+  - Total saved with walnut: about 395 g of the bow's 1.99 kg (HandleMiddle kept in aluminium).
 
 ## 1. What each handle carries
 
@@ -169,11 +169,12 @@ Linear elastic, so the stress per kN is the same in 7075. Solver residual 1e-10,
 |---|---|---|---|---|---|---|
 | T5, today's cheek clamp (DRY-FIX L0 / L1) | 214.5 / 212.8 | 227.8 / 231.9 | 155.3 / 158.4 | 140.9 / 144.0 | 112.6 / 114.2 | 147.2 |
 | **M1, riser screws only, L0** | **214.2** | 227.7 | 155.4 | 140.8 | 112.6 | 151.5 |
-| M1, L1 (0.3 mm balls on the L0 peaks) | L1_PENDING | | | | | |
+| M1, L1 (0.3 mm balls on the L0 peaks, 124k tets) | 209.0 | 228.9 | 159.0 | 141.7 | 113.2 | - |
 | M2, riser only + root corner R4 (cheek tips cut back), L0 | 253.4 | 271.3 | 157.5 | 160.0 | 113.9 | 150.1 |
 
 - **The Tensioner does not care which way it is held.** Taking the cheek clamp away changes the root and wing peaks
-  by under 0.2 %. They sit 20-45 mm from either support, so only the resultant reaches them. The block around the
+  by under 0.2 % on L0, and by under 1.8 % between the two L1 meshes. M1 L0 → L1 moves -2.4 % / +0.5 % / +2.3 % (C root / leg2
+  root / wing): converged within DRY-FIX's own L0 → L1 spread. They sit 20-45 mm from either support, so only the resultant reaches them. The block around the
   riser screws stays below about 101 MPa/kN, under the part's sixth-highest peak. So option B changes none of DRY-FIX's
   Tensioner numbers. At C E40 EA 270.2 (Ts 3343 N) the root is 716 MPa (margin 0.70, the small mark Gabriel accepted
   on 12-13 at 11:50) and the wing 520 MPa (0.97). In a normal shot at C E40 (1659 N) the root is 355 MPa (1.42).
