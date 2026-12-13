@@ -19,8 +19,16 @@ full". The old ones are cleared by the coordinator (`run2/coord/clean_profiles.p
    profile size and test time before and after. Keep it only if the rendered results are the same.
 5. An environment variable (`PX2_KEEP_PROFILE=1`) keeps the profile, for debugging.
 
-## Part 2: moved
-The race between the moving lines and the speed test's program count went into TWIN-GAB5 (coordinator 12-13 06:40), because its merge failed on it twice. If TWIN-GAB5 lands without fixing it, do it here as written in git history (243e03bb).
+## Part 2: the speed test must not depend on when the moving lines arrive (coordinator 12-13)
+`test_perf.py` is a race on a busy PC. GPU-MOVE's moving lines (10.6 MB) load in the background after the baked field
+(`_movingRec` in the twin's FE code; neither `ensureFieldData` nor the harness's preload waits for them). If they land before the harness counts shader
+programs, their mode-3 program makes 5 against a limit of 4. TWIN-GAB5 measured it (handoff decision 15,
+probe `wt2/w1` or `wt2/w2` `scratch/perf_prog.py`); it failed 3 of 3 runs when the lines landed early.
+6. Fix it in the twin, not in the test: the same number of programs whether the lines land early or late, and never above
+   4. For example, one program for the baked and the moving mode of the same look, or the baked one released when
+   the moving one takes over. The picture must stay the same. Only starting the download later is not a fix.
+7. Prove it both ways: lines forced to land before the count, and after it. `test_perf.py` and `test_fe_tex.py` pass in both.
+   If 4 can't hold with the lines in, stop and write a decision card with the numbers; don't change the limit.
 
 ## Limits
 - No assertion, limit, budget or wait changes. A new small test for the cleanup is fine: it removes its own folder, leaves
