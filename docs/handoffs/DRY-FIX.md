@@ -14,7 +14,28 @@ steel-core screen, the stop pair on the p1 mesh, the stop settings by superposit
 the LimbClamp elastic-plastic solve, the stop arm by hand, and the decision card. Still open: the blended SolidWorks
 cam trial for the no-mark package (b), only needed if Gabriel picks (b) (Next steps).
 
-## Plain summary (for Gabriel, after your 12-13 10:15 answer: no stops, rework the cam and the Tensioner only)
+## Plain summary (for Gabriel, after your 12-13 11:50 answer: keep the 7075 cam, wing +2.5 mm, oval post if easy)
+
+- **Tensioner wing +2.5 mm: built on a copy of your part, one number.** In `Tensioner.SLDPRT`, `Boss-Extrude5`
+  (the wing and the lower root block) depth **5.0 → 7.5 mm**: the wing's bottom face moves 2.5 mm down (frame B z
+  12.9 → 10.4). On a scratch copy it rebuilds with no error or warning, all 180 faces kept (every round and chamfer
+  follows), the slot still cuts through, mass **43.8 → 53.5 g (+9.7 g)**. Your file was copied, never edited or
+  saved.
+- **Knob screw: M6x16 → M6x20 countersunk (10.9).** The washer and nut move down 2.5 mm with the face. An M6x20 keeps
+  the full 5 mm of nut thread, with its tip 1.4 mm below the nut (an M6x18 would hold 4.4 mm). Nothing else comes
+  within 3 mm of the washer, nut or screw tip anywhere along the slot (F, C, 2 mm down the leg, leg end). The knob's
+  slot and travel are unchanged.
+- **Strength (two meshes).** The thicker wing alone brings it from 805 MPa today to **530 MPa** at the worst corner
+  (knob at C, limbs E40, the stiffest string): **margin 0.95**, a very small mark at the end of the slot by the leg
+  end. At the nominal string it is **491 MPa, margin 1.03 (no mark)**, and with the knob at (b) 1.35. **A slightly larger round at the leg end (R9.45 → R10.45, the largest your sketch accepts, about +1.2 g) closes the gap on the first mesh: 502 MPa, margin 1.00 at the worst corner, 1.08 at the nominal string.** Its second mesh is queued behind FE-1212's solve (this PC runs one at a time). In the CAD it is `Sketch10` D3 9.45 → 10.45, and `Chamfer1` loses one edge that has to be re-picked. **Recommended: the wing +2.5 mm (built, two meshes) plus that R10.45 round once its second mesh confirms it.** Without the round, the worst corner leaves a very small mark at the slot end, the same kind you accepted on the cam.
+- **Oval post: dropped, not easy.** On the cam the post's string groove is turned around the round post's own axis,
+  and the post stands right at the edge of the cam. An oval means re-making that groove as a different kind of cut and
+  growing the cam's outline by 3.2 mm under the post, which moves the cord anchor. That is more than the post's own
+  sketch and rounds. A converged cam solve also needs 8.5 GB of free memory, and this PC had 0.9-5 GB all session.
+- **Cam:** 7075 as you chose. After a dry fire it can keep a small permanent mark at the five spots in section 3.1.
+  Nothing breaks: the largest permanent strain is under 1 %. Inspect the cam after any dry fire.
+
+## Earlier summary (after Gabriel's 12-13 10:15 answer: no stops, rework the cam and the Tensioner only)
 
 - **The cam cannot be made to stay elastic in an unstopped dry fire, in 7075, with your tools.** Today it goes about
   40 % past yield at five spots at once at the nominal string (EA 222.5) and about 70 % past at the top of the string
@@ -98,6 +119,65 @@ z 20, so the couple's arm grows with the wing (conservative). Simulated, one mes
   at C** (best 0.78 at C E40 EA 270, 0.84 at EA 222.5, T4, one mesh). **With the knob at (b) it does**: T2 1.01, T4
   1.17 at b E40 EA 270 (wing 1.48 / 1.44). So a Tensioner elastic in a dry fire at the band top needs the knob kept
   at the (b) end, which gives up the take-up to C (a function Gabriel asked to keep): his call, in the card.
+
+## 4. Continuation 3 (12-13 11:50): card (a), the Tensioner wing in the CAD, the oval post
+
+### 4.1 Wing +2.5 mm in Gabriel's CAD (scratch copy `scratch/sw/Tensioner_DRYFIX_T2.SLDPRT`, closed unsaved)
+
+CAD steps for Gabriel (frame B; his part's own frame has the 10.1 mm thickness along -y, top face y 0):
+1. `Boss-Extrude5` (wing + lower root block, Direction 1 from the plate's underside z 17.9 down, Direction 2 0.1 mm
+   up): **Direction 1 depth D1 5.00 → 7.50 mm**. Nothing else in the part.
+2. Rebuild. Expected: 0 errors and 0 warnings, 180 faces, **53.49 g** at the part's material (43.82 g today), 19036.1 mm³
+   (15594.1), body box y -12.6 … 0 (was -10.1 … 0). `Cut-Extrude1` (the slot) runs to y -12.6. `Fillet22` and
+   `Chamfer1` follow the new bottom edges. This is what the scratch copy gave (SolidWorks 2025, 12-13 11:59).
+3. Assembly: both knob screws **M6x16 → M6x20 countersunk 10.9**. The M6 washers and nuts move 2.5 mm down with the
+   face (their mates are to that face).
+4. Machining: the stock needs 2.5 mm more, ≥ 15 mm 7075-T651 plate instead of ≥ 12 (finished 12.6 mm instead of 10.1). Set-up 2 faces the
+   bottom at the new depth. No new feature, cutter or set-up.
+
+STEP of the scratch copy: `scratch/sw/Tensioner_DRYFIX_T5.step` (not committed, ignored by git).
+
+**Fit** (`dry_fix_tens_knobfit.py` → `.json`, CAD export pack Load and Preload, simulated geometry): today the washer
+sits at z 11.4-12.9, the nut at 6.4-11.4, and the screw tip at 6.5 (flush with the nut). With the wing at z 10.4 they
+sit at washer 8.9-10.4, nut 3.9-8.9, and tip 2.5 (M6x20, 5.0 mm engaged) or 4.5 (M6x18, 4.4 mm). No part comes within the 3 mm
+search window at F/(b), C, C+2 mm or L, mirrored. The wing's added slab meets only the knob's own screw and nut
+(session of 10:11, `dry_fix_tens_clear.json`), and the slider out-plate stays 1.65 mm clear in plan.
+
+**Model match:** the added volume is 3442.0 mm³ in the CAD copy and 3440.6 mm³ in TENS-ROOT2's OCC model
+(`geom_occ`, 2 × 1720.3), so the wing plan the FE uses is the CAD's. Gabriel's part carries the 12-04 chamfers
+that CAD-SYNC2 left open (a sharp edge at B(-217.67, 10.5, 17.99)). This change neither touches nor resolves it.
+
+### 4.2 Strength, FE on two meshes (`dry_fix_tens.py T5 0|1`, linear TET10, per kN; simulated)
+
+| | C wing | C root | C+2 wing | b wing | b root | wing at C E40 EA 270.2 (Ts 3342.8 N) | C E40 EA 222.5 (Ts 3099) | b E40 EA 270.2 (Ts 3257) |
+|---|---|---|---|---|---|---|---|---|
+| T5 L0 (81 456 tets) | 155.3 | 214.5 | 169.2 | 112.6 | 140.9 | 519 (0.97) | 481 (1.05) | 367 (1.37) |
+| T5 L1 (146 256 tets) | **158.4** | 212.8 | 162.2 | 114.2 | 144.0 | **530 (0.95)** | **491 (1.03)** | 372 (1.35) |
+| L0 → L1 | +2.0 % | -0.8 % | -4.1 % | +1.4 % | +2.2 % | | | |
+| T6 L0 (T5 + leg-end round R10.45; 81 831 tets) | 150.2 | 221.3 | 161.4 | 114.1 | 141.8 | 502 (**1.00**) | 465 (1.08) | 372 (1.35) |
+| T6 L1 | queued (heavy_solve.lock held by FE-1212 from 12:40) | | | | | | | |
+
+- T5's wing peak sits in two places within 2 % of each other: the slot's end round at L, top edge (-203.7, 39.7, 17.7),
+  and the r_out foot by the root block (-215.4, 21.0, 18.0). L1 puts 0.3 mm balls on both, and they converge within
+  2.2 %.
+- The knob 2 mm down the leg (C+2, the (c) cable cut long) gives 162.2 → 542 MPa (0.93) at EA 270. That knob position
+  exists only with the (c) cable.
+- The root at C stays as before (212.8 → 711 MPa, 0.71 at EA 270): the root takes a mark with the knob at C, as the
+  card said. With the knob at (b) the root holds 1.07 (144.0 → 469 MPa, EA 270).
+- Mass (whole part): +9.67 g in both the CAD and the FE model. Knob screws +0.9 g each (assumed, steel M6 +4 mm).
+- **T6** (`Sketch10` D3 9.45 → 10.45, his sketch's limit; R10.95 and above self-intersect): the round lowers the slot-end spot 155.0 → 143.4 and the r_out foot 155.3 → 150.2 (L0). That puts the wing at 1.00 at C E40 EA 270 on L0. T5's L0 → L1 moved the r_out foot -0.9 % and the slot end +2.2 %, so T6 L1 should land at about 149-150 (margin about 1.00-1.01). Estimated, not solved. Mass +1.15 g on T5 (FE model, whole part). Root at C 221.3 (0.68): the larger round sends a little more moment to the root, which takes a mark at C in any case. CAD: the boss rebuilds with R10.45 on the scratch copy, but `Chamfer1` reports a lost edge (re-pick the leg-end top and bottom edges). The copy was not finished: SolidWorks crashed at 12:13 when it was being closed.
+
+### 4.3 Oval post on trial 9: dropped (Gabriel's "easy" test not met)
+
+Trial 9 (FE-1212, `docs/fe/inputs/LeftCam_2026-12-12_trial9.step`) changed only `Sketch_FloorCorner` from trial 8,
+which changed only radii from trial 7. Its post is still trial 7's: one extrude, with the string groove
+`Cut-Revolve1` turned about the post's axis (decision 9). The post also stands on the cam's outline (decision 6:
+no aluminium beyond r 3.5-4.0 toward 86°). An oval post therefore needs (i) the groove re-made as a swept cut
+along the stadium with run-outs, not a change to the post's own sketch, and (ii) the cam outline grown 3.2 mm under
+the stretch, which moves the cord anchor's eye (+6.4 mm). Both break the "post's own sketch and rounds only; string
+path and cord anchor unchanged" rule. The ≥ 5 % proof also needs a converged cam solve at ≥ 8.5 GB free commit. This
+PC showed 0.9-5.1 GB all session, FE-1212 is queued on the lock for trial 9, and SolidWorks crashed at 11:21 and 12:13.
+Not built, not solved.
 
 ## Earlier summary (sessions 1-3, before Gabriel's 10:15 answer; stops were still an option)
 
@@ -414,8 +494,29 @@ bolts (M4 12.9: 8.5 kN, M5 12.9: 13.8 kN).
    (Winder away). Variant numbers are one mesh (L0); the second mesh (L1) waits for the variant worth drawing.
 15. **Wing thickened downward, not outward**: downward meets only the knob's own screw and nut (longer screw), keeps
    the slot, knob travel and the cable height; outward growth of the nose was already used by TENS-ROOT2.
+16. **Continuation 3: Gabriel's 12-13 11:50 answer replaces the 10:15 card.** He picked (a): 7075 cam with a mark,
+   wing +2.5 mm with a longer knob screw, knob keeps its full slot, and the oval post only if easy.
+17. **The wing change is one dimension in his part (Boss-Extrude5 D1 5.0 → 7.5), built as T5 (thickness only), not
+   T2.** T2's leg-end round R11.45 does not build in his `Sketch10`: at R10.95 and above the C arc between the slot
+   rounds flips and the contour self-intersects. His card also named only the thickness. Alternative: T2 with a
+   reworked Sketch10 (more than one edit; T2 L1 was stopped unfinished for this reason).
+18. **Knob screw M6x20, not M6x18.** M6x20 keeps the nut's full thread (5.0 mm against 4.4); its tip 1.4 mm below the
+   nut meets nothing within 3 mm. "2.5 mm longer" is not a stock length.
+19. **Oval post dropped** (section 4.3): the groove is a revolve about the round post, and the post sits on the cam
+   outline, so an oval changes more than the post's own sketch and rounds and moves the cord anchor. Gabriel's rule
+   for "easy" fails before any solve.
+20. **Tensioner FE stays on TENS-ROOT2's OCC model, not a mesh of the CAD STEP**: its mesh rules are converged (balls
+   on the peaks), and the added volume matches the CAD to 0.04 % (3440.6 against 3442.0 mm³). Alternative: mesh the
+   STEP (new mesh rules, a new convergence study, the 12-04 chamfer edge CAD-SYNC2 left open).
+21. **SolidWorks:** scratch copies only (`scratch/sw/Tensioner_DRYFIX_T2.SLDPRT`, `_N.SLDPRT`), never saved. SolidWorks
+   crashed at 12:13 while the second copy was being closed unsaved; nothing was lost, and the coordinator restarted it.
+   Gabriel's `Tensioner.SLDPRT` keeps its 12-12 11:13 save.
 
 ## Next steps
+
+Continuation 3 (12-13 11:53-): done: T5 (wing +2.5 mm) in the CAD on a scratch copy, knob fit, FE L0 + L1; T6 L0; oval post dropped. Left:
+1. **T6 L1** (second mesh of the wing + R10.45): `python docs/dryfire/dry_fix_locked.py T6 1` (waits for `C:/PX2work/fe_cache/heavy_solve.lock`, takes it, runs `docs/dryfire/dry_fix_tens.py T6 1`, about 26 min and 2.3 GB, appends to `dry_fix_tens.jsonl`). If C wing ≤ 150.4 MPa/kN (502.9 MPa at Ts 3342.8 N), T6 passes at the band top: write it into section 4.2 and the plain summary as the recommended Tensioner. If not, T5 stands and the wing keeps 0.95 at the band top.
+2. CAD check of T6 on a fresh scratch copy (`Boss-Extrude5` D1 7.5, `Sketch10` D3 10.45, re-pick `Chamfer1`'s lost edge, rebuild: 0 errors, mass), then close it unsaved. SolidWorks crashed twice on 12-13, so keep the session short.
 
 Continuation 2 (12-13 10:11-11:41): left for after Gabriel's card answer.
 1. If he keeps 7075 and the mark (recommended): the Tensioner can still be made elastic at the wing (T2, margin 1.04
