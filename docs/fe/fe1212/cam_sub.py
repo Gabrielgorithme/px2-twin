@@ -61,10 +61,39 @@ def build_cam_sub(gmsh, step: str, box: list, r_h1: float = R_H1CUT) -> None:
     occ.synchronize()
 
 
+_PLANES: dict = {}
+
+
+def _planes_cut(box: list, r_h1: float) -> set:
+    """Session 11: the box planes the trimmed solid really reaches (the H1 cylinder can take a whole side, e.g.
+    y 66 on trial 9: a selector on a missing plane makes fe stop with 'matches no face')."""
+    k = (json.dumps(box), r_h1)
+    if k not in _PLANES:
+        import gmsh
+        gmsh.initialize()
+        gmsh.option.setNumber("General.Terminal", 0)
+        try:
+            build_cam_sub(gmsh, R.CAM_STEP, box, r_h1)
+            found = set()
+            for _, tag in gmsh.model.getEntities(2):
+                bb = gmsh.model.getBoundingBox(2, tag)
+                for i, a in enumerate("xy"):
+                    if bb[3 + i] - bb[i] < 1e-4:
+                        found.add((a, round(bb[i], 6)))
+            (x0, y0, _), (x1, y1, _) = box
+            _PLANES[k] = {(a, v) for a, v in (("x", x0), ("x", x1), ("y", y0), ("y", y1))
+                          if any(fa == a and abs(fv - v) < 1e-3 for fa, fv in found)}
+        finally:
+            gmsh.finalize()
+        print("cut planes reached:", sorted(_PLANES[k]), flush=True)
+    return _PLANES[k]
+
+
 def cut_faces(box: list, r_h1: float = R_H1CUT) -> list[dict]:
     (x0, y0, z0), (x1, y1, z1) = box
     lo, hi = [x0 - 0.1, y0 - 0.1, z0 - 0.1], [x1 + 0.1, y1 + 0.1, z1 + 0.1]
-    sel = [{"plane": [a, v], "tol": 0.02, "box": [lo, hi]} for a, v in (("x", x0), ("x", x1), ("y", y0), ("y", y1))]
+    planes = [(a, v) for a, v in (("x", x0), ("x", x1), ("y", y0), ("y", y1)) if (a, v) in _planes_cut(box, r_h1)]
+    sel = [{"plane": [a, v], "tol": 0.02, "box": [lo, hi]} for a, v in planes]
     sel.append({"cyl": [R.H1_C_B.tolist(), [0.0, 0.0, 1.0], r_h1], "tol": 0.02, "box": [lo, hi]})
     return sel
 
@@ -196,7 +225,10 @@ def main() -> None:
     res = dict(task="FE-1212", global_key=gkey, step=R.CAM_STEP, trial=os.environ.get("PX2_CAM_TRIAL"), box=BOX,
                box_out=BOX_OUT, r_h1_cut=R_H1CUT, loads_inside=hits, global_spots=sg, label="simulated")
     runs = {}
+    want = os.environ.get("PX2_SUB_DENS", "A,B,B_out").split(",")  # session 11: A alone as a screen when memory is short
     for dens, h, box in (("A", R.HP, BOX), ("B", R.HP / 2, BOX), ("B_out", R.HP / 2, BOX_OUT)):
+        if dens not in want:
+            continue
         balls = [dict(at=c, r=R.R_BALL, h=h) for c in centres]
         r = fe.solve(make_sub(f"fe1212_camsub_{tag}_{dens}", gkey, box, balls), where="local", timeout_s=1800)
         runs[dens] = r
@@ -205,6 +237,10 @@ def main() -> None:
               + ", ".join(f"{k} {v['vm_MPa']}" for k, v in res[dens]["spots"].items()), flush=True)
         out_p.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
     res["cut_stress_A"] = cut_stress(runs["A"], g, BOX)
+    if "B" not in runs:
+        out_p.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
+        print("cut stress A:", res["cut_stress_A"], flush=True)
+        return
     conv = {}
     for k, v in res["B"]["spots"].items():
         try:
