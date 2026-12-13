@@ -101,12 +101,17 @@ def _planes_cut(box: list, r_h1: float) -> set:
                 for i, a in enumerate("xy"):
                     if bb[3 + i] - bb[i] < 1e-4:
                         found.add((a, round(bb[i], 6)))
+                if gmsh.model.getType(2, tag) == "Cylinder":  # session 21: the H1 cut face, if the solid reaches it
+                    lo_, hi_ = gmsh.model.getParametrizationBounds(2, tag)
+                    q = gmsh.model.getValue(2, tag, [(lo_[0] + hi_[0]) / 2, (lo_[1] + hi_[1]) / 2])
+                    if abs(np.hypot(q[0] - R.H1_C_B[0], q[1] - R.H1_C_B[1]) - r_h1) < 1e-3:
+                        found.add(("cyl", r_h1))
             (x0, y0, _), (x1, y1, _) = box
             _PLANES[k] = {(a, v) for a, v in (("x", x0), ("x", x1), ("y", y0), ("y", y1))
-                          if any(fa == a and abs(fv - v) < 1e-3 for fa, fv in found)}
+                          if any(fa == a and abs(fv - v) < 1e-3 for fa, fv in found)} | (found & {("cyl", r_h1)})
         finally:
             gmsh.finalize()
-        print("cut planes reached:", sorted(_PLANES[k]), flush=True)
+        print("cut planes reached:", sorted(_PLANES[k], key=str), flush=True)
     return _PLANES[k]
 
 
@@ -118,8 +123,9 @@ def cut_faces(box: list, r_h1: float = R_H1CUT) -> list[dict]:
     if Z_STEP is None:
         sel.append({"cyl": [R.H1_C_B.tolist(), [0.0, 0.0, 1.0], r_h1], "tol": 0.02, "box": [lo, hi]})
     else:
-        sel.append({"cyl": [R.H1_C_B.tolist(), [0.0, 0.0, 1.0], r_h1], "tol": 0.02,
-                    "box": [lo, [hi[0], hi[1], Z_STEP + 0.005]]})
+        if ("cyl", r_h1) in _planes_cut(box, r_h1):  # session 21: below the step the box may hold no solid at r_h1
+            sel.append({"cyl": [R.H1_C_B.tolist(), [0.0, 0.0, 1.0], r_h1], "tol": 0.02,
+                        "box": [lo, [hi[0], hi[1], Z_STEP + 0.005]]})
         sel.append({"plane": ["z", Z_STEP], "tol": 0.005, "box": [lo, hi]})
     return sel
 
