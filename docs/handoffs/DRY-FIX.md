@@ -51,7 +51,7 @@ linear mesh + h 0.25 balls (101-105 k nodes). Simulated.
 | (b) x1.5 | 4124 | A `2af8711a4da31597` | 553.6 / 0.69 % | 546.9 / 0.25 % | 1.43 % | 0.823 | **no fold at 1.5 x** |
 | C E40 | 3099 | A `d7192b51722a5ef0` | 581.3 / 1.86 % | 557.8 / 0.33 % | 1.77 % | 0.873 | yields, holds |
 | C E40 | 3099 | B `1c48dec915fb6770` | 574.5 / 1.66 % (-11 %) | 554.8 / 0.31 % | 1.62 % | 0.866 | same |
-| C x1.5 | 4648 | A | queued / running at the session's end | | | | fold probe |
+| C x1.5 | 4648 | A `eddc569a8280d1e0` | not finished: on Winder from 01:17, still cutting back at 01:45 (> 25 min against 3-4 min for the converged cases) | | | | fold at C lies between 3099 N (held, two meshes) and 4648 N; probably not far above 3099 |
 
 - **No yield:** fails at (b) by a hair: elastic 535 MPa scaled from FE-BOW's converged b_shot_E40 (442.1 MPa at
   1708 N, +0.04 %), margin 0.94; first yield at about 2585 N (EA about 200 kN). At C E40 the elastic stress is about
@@ -156,7 +156,11 @@ Winder batch, resumes from its checkpoint (`docs/dryfire/dry_fix_fe_ckpt.json`; 
    elastic p1 / EP p1 at b E35 (cord directions at the peak pose). Then `dry_fix_post.py` (PEEQ) and
    `dry_fix_options.py`, which splits each cam spot into Tp and Ts shares from the p0 pair (shot vs dry, same mesh)
    and evaluates the stop pair: this settles row 4 and whether the oval is needed.
-2. `dry_fix_fe.py tens` finishes `tens_C_x1p5_ep_A` (fold at C) if it was cut.
+2. `tens_C_x1p5_ep_A` (key `eddc569a8280d1e0`) was still on Winder when this session ended; its client was stopped and the
+   runner's own timeout is 5400 s (about 02:47). This session cannot reach Winder by ssh (only through the runner queue), so
+   it could not read the solve's `.sta` or stop it. If it is not cached when the next session starts, do not resubmit it
+   as is: give the fold probes `timeout_s` 900 and a load ramp (1.1 x, 1.2 x, 1.3 x of C E40) to bracket the fold, after
+   the cam (coordinator order).
 3. `docs/dryfire/dry_fix_clamp.py` (Winder): LimbClamp EP at b E35 (h_blind 0.25, 0.18) and C E40.
 4. FE screens at the stop pair's loads (coordinator's order): oval post 3.2 mm (geometry from
    `stadium_post.py`), steel core Ø3/Ø4 (two-body tie), whole steel post, H1 insert; then the stop arm on the riser.
