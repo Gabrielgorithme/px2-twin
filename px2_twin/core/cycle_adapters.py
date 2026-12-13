@@ -1274,9 +1274,10 @@ class CycleModel:
         if not tr.in_range(-sx, tol=1e-6):
             ot = df.overtravel
             if ot is not None and ot.in_range(-sx, tol=1e-6):
-                # TWIN-GAB5: the limb strain of draw_force's solved over-travel state at this string x (the limb colours
-                # follow it to the rear stop); the drawn limbs and cams stay at full draw, as the missing item says
-                S["limb_strain_pct"] = Scalar(value=float(ot.at(-sx)["strain_pct"]), unit="%",
+                # TWIN-GAB5: the limb strain of draw_force's solved over-travel state at this string x (the FE limb colours
+                # follow it to the rear stop); the drawn limbs and cams stay at full draw, as the missing item says. Its own
+                # name, not limb_strain_pct: the effort rows, their peaks and the HUD keep main's range-gap hold here.
+                S["limb_strain_overtravel_pct"] = Scalar(value=float(ot.at(-sx)["strain_pct"]), unit="%",
                                               source="draw_force overtravel_points (string past full draw, toward the "
                                               "rear stop)", **_pv("sim"))
             s.missing.append(Missing(

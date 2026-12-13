@@ -37,7 +37,10 @@ const SHOOTING = new Set(["launch", "after_shot"]);
 
 // The sample's own limb strain (%), or null when the payload has none at this sample.
 export function limbStrainAt(payload, sampleIdx) {
-  const x = payload?.samples?.[sampleIdx]?.scalars?.limb_strain_pct;
+  // limb_strain_overtravel_pct: draw_force's over-travel strain on the rear-stop samples (cycle_adapters.py), kept out of
+  // limb_strain_pct so the effort rows keep their range-gap hold there
+  const sc = payload?.samples?.[sampleIdx]?.scalars;
+  const x = sc?.limb_strain_pct ?? sc?.limb_strain_overtravel_pct;
   const v = x && typeof x === "object" ? (typeof x.value === "number" ? x.value : x.v) : x;
   return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null;
 }
