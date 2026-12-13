@@ -32,7 +32,8 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
     tool radius left there (FE-1212's side). At round 3 the H1 root reads 331.7 MPa, +1.57 % from round 2's 326.5 between
     h 0.17 and 0.098 mm, −0.8 % from the hand peak, 0.17 mm from it. That is a converged pair at the hand peak's place,
     but the earlier statement "the loop converged FE-1212 to 331.7 MPa" was wrong: the loop reached it only by masking
-    the edge as a sliver. FE1212_WINDER_RESULT
+    the edge as a sliver. The loop's own verdict on FE-1212 under the corrected rule is the
+    Winder run below (Next steps).
   - Both runs flag a `peak_in` blind spot at (−63.05, 73.70, 23.32) (FE-CAM 582 MPa adaptive, 612.7 MPa on the hand
     mesh): the case's own `peak_in` leaves that spot out, so it is the case's choice, not the loop's.
 
@@ -129,8 +130,15 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
     same edge, and FE-1212 is adding the real tool radius there. FE-1212's files are not touched here.
 
 ## Next steps
-None for this task: both real cases and the three textbook checks converge by the loop; `results.json` holds every
-number (`PX2_PROOF_WHERE=local python -m docs.fe.autoref.run_proof fe1212` replays FE-1212 from cache at once).
-Local round keys (this PC): FE-CAM e14d00634014ed15 → d9c990843507c201 → d4c8f65e07c50e43 → 0caa994e53fd4d35 →
-25f656b7a6436323; FE-1212 8c3d5be17868272f → b24131621308e7bd → 2d5335f652d77220 → 40dbcbe6ed5af619. FE-1212's
-geometry is read from `scratch/fe1212/` (from run2/FE-1212) until FE-1212 merges.
+- **FE-1212 under the corrected rule, on Winder:** `PX2_PROOF_WHERE=winder PX2_PROOF_MAX_NODES=140000 python -u -m
+  docs.fe.autoref.run_proof fe1212 > scratch/autoref/fe1212_winder.log`. It rewrites the `fe1212_trial13_shot` slot of
+  `docs/fe/autoref/results.json`. Expected: round 3's peak sits on STEP edge 211, rises in rounds 4–5 and is
+  registered singular. The round is re-read at the H1 root, and that pair converges by round 6–8 near 331.7 MPa. The
+  run started 12-13 21:02 (this session's clock), behind Winder's queue: the runner gave no response from 20:16 on.
+  Its rounds are cached by input hash on Winder, so re-asking replays the finished ones. Until it ends, results.json
+  carries the corrected local record (status not_converged, edge 211 as `singular_edge`, the H1 root values kept).
+- Local round keys (this PC): FE-CAM e14d00634014ed15 → d9c990843507c201 → d4c8f65e07c50e43 → 0caa994e53fd4d35 →
+  25f656b7a6436323; FE-1212 8c3d5be17868272f → b24131621308e7bd → 2d5335f652d77220 → 40dbcbe6ed5af619 (round 3 after
+  one sliver re-mesh; the unpatched round-3 field af587e63e1ce66bb failed in meshing). FE-1212's geometry is read from
+  `scratch/fe1212/` (from run2/FE-1212) until FE-1212 merges.
+- FE-CAM is not affected by the rework: its loop never patched a sliver, and its rounds never flagged a singular spot.
