@@ -97,7 +97,7 @@ def _case_from_log(key: str) -> dict:
     return json.loads(lines[1])
 
 
-def _real(out, slot, ref_key, geometry=None, extra_spots=()):
+def _real(out, slot, ref_key, geometry=None, extra_spots=(), adapt_extra=None):
     c = _case_from_log(ref_key)
     # hand tubes: every refine ball, h_peak and every MathEval field whose finest size is under 0.5 mm (the tubes
     # aimed at hot spots). The ~1 mm load-zone sizing balls stay (Decision 3): the loads' and supports' selectors were
@@ -114,7 +114,9 @@ def _real(out, slot, ref_key, geometry=None, extra_spots=()):
         c["geometry"] = geometry
     # Winder by default; PX2_PROOF_WHERE=local on this PC with the node cap that keeps ccx near 3 GB (CLAUDE.md)
     where = os.environ.get("PX2_PROOF_WHERE", "winder")
-    r = fe.solve(c, where=where, adapt=dict(max_nodes=420_000 if where == "winder" else 140_000))
+    # PX2_PROOF_MAX_NODES: the node cap (140 000 on Winder too reproduces this PC's rounds, FE-AUTOREF rework 12-13)
+    mx = int(os.environ.get("PX2_PROOF_MAX_NODES", 420_000 if where == "winder" else 140_000))
+    r = fe.solve(c, where=where, adapt=dict(dict(max_nodes=mx), **(adapt_extra or {})))
     ref = fe.load(ref_key)
     fa, fr = r.fields(), ref.fields()
     spots = [("hand peak", ref["peak_at"]), ("adaptive peak", r["peak_at"])] + list(extra_spots)
@@ -141,7 +143,10 @@ def cam(out):
 def fe1212(out):
     step = str((REPO / "scratch" / "fe1212" / "LeftCam_2026-12-12_trial13.step").resolve())
     _real(out, "fe1212_trial13_shot", "7d722f28235479d0",
-          geometry={"py": "scratch.fe1212.cam1212_geom:build_leftcam1212_B", "args": {"step": step}})
+          geometry={"py": "scratch.fe1212.cam1212_geom:build_leftcam1212_B", "args": {"step": step}},
+          # 9 rounds: the sharp 270 deg edge at part (-1.45, 16.46, 0) (STEP edge 211) takes rounds 3-5 to be
+          # recognised as singular, then the H1 root needs two more rounds of its own (Decision 16)
+          adapt_extra=dict(max_rounds=9))
 
 
 def main(argv) -> None:

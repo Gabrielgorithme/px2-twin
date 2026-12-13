@@ -912,8 +912,10 @@ def test_adapt_sharp_corner_reported_not_chased():
 
 
 def test_adapt_sliver_artifact_rule():
-    """A peak that appears on a sliver-patched small CAD face is flagged; one far from it, or already there the round
-    before at the same level, is not (FE-1212 round 3: 443.9 MPa 0.79 mm from the patch, 287.5 there before)."""
+    """A peak that appears on a sliver-patched small CAD face is masked only when it sits on a flat element; a
+    well-shaped peak that rises near the patch is NOT masked (FE-1212 round 3: 443.9 MPa on elements of quality >= 0.29
+    at a sharp 270 deg edge, flat elements 0.64 mm away: a singular spot, not an artifact). Also not masked: a peak far
+    from any patch, or one already there the round before at the same level."""
     from tools.fe.adapt import _sliver_artifact
 
     class _Prev:
@@ -924,10 +926,26 @@ def test_adapt_sliver_artifact_rule():
             return dict(nodes=np.array([[0.0, 0.0, 0.0], [0.5, 0.0, 0.0], [9.0, 0.0, 0.0]]),
                         vm=np.array([self.v, self.v, 100.0]))
 
+    class _Cur:
+        """Round mesh: a regular tet on the peak node (0.79, 0, 0) and a flat tet at `flat_at`."""
+        def __init__(self, flat_at):
+            self.flat_at = np.asarray(flat_at, float)
+
+        def fields(self):
+            p, s_ = np.array([0.79, 0.0, 0.0]), 0.03
+            good = [p, p + [s_, 0, 0], p + [s_ / 2, s_ * 0.866, 0], p + [s_ / 2, s_ * 0.289, s_ * 0.816]]
+            q = self.flat_at
+            flat = [q, q + [s_, 0, 0], q + [0, s_, 0], q + [s_ / 2, s_ / 2, 1e-4]]
+            nodes = np.array(good + flat)
+            return dict(nodes=nodes, tets=np.array([[0, 1, 2, 3], [4, 5, 6, 7]]))
+
     sl = [dict(at=[0.0, 0.0, 0.0], radius_mm=0.15, round=3, factor=0.8)]
     row = dict(peak_at=[0.79, 0.0, 0.0], peak_vm=443.9, h_at_peak=0.03)
-    hit = _sliver_artifact(row, sl, _Prev(287.5), 3.0)
-    assert hit is not None and hit["prev_round_MPa"] == pytest.approx(287.5)
-    assert _sliver_artifact(row, sl, _Prev(440.0), 3.0) is None           # already there: a real peak
+    on_flat = _Cur([0.80, 0.01, 0.0])                    # a flat element within 2 local h of the peak node
+    hit = _sliver_artifact(row, sl, on_flat, _Prev(287.5), 3.0)
+    assert hit is not None and hit["prev_round_MPa"] == pytest.approx(287.5) and hit["q_min"] < 0.1
+    # well-shaped rising peak near the patch, the flat element 0.64 mm away (FE-1212 round 3): must NOT be masked
+    assert _sliver_artifact(row, sl, _Cur([0.15, 0.0, 0.0]), _Prev(287.5), 3.0) is None
+    assert _sliver_artifact(row, sl, on_flat, _Prev(440.0), 3.0) is None     # already there: a real peak
     far = dict(row, peak_at=[5.0, 0.0, 0.0])
-    assert _sliver_artifact(far, sl, _Prev(287.5), 3.0) is None           # not near any patch
+    assert _sliver_artifact(far, sl, on_flat, _Prev(287.5), 3.0) is None     # not near any patch
