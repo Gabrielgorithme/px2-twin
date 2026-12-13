@@ -91,7 +91,15 @@
    "step_deg": 7.5,
    "n": 49,
    "note": "1 N bearing ON the plate at angle theta (deg) from +x toward +z, frame B",
-   "start": 408
+   "start": 408,
+   "force": {
+    "scalar": "lever_pivot_per_outplate_N",
+    "sign": "positive"
+   },
+   "position": {
+    "coord": "lever_pivot_angle_deg_B",
+    "offset_mm": 0.0
+   }
   },
   {
    "id": "trigger_pin",
@@ -106,7 +114,14 @@
    ],
    "n": 9,
    "note": "1 N bearing ON the plate in the latched-statics direction (TRIG-HW pin_forces)",
-   "start": 464
+   "start": 464,
+   "force": {
+    "scalar": "nut_string_N",
+    "sign": "positive",
+    "scale": 0.317,
+    "offset_N": 27.0
+   },
+   "position": null
   },
   {
    "id": "sear_pin",
@@ -121,7 +136,14 @@
    ],
    "n": 9,
    "note": "1 N bearing ON the plate in the latched-statics direction (TRIG-HW pin_forces)",
-   "start": 480
+   "start": 480,
+   "force": {
+    "scalar": "nut_string_N",
+    "sign": "positive",
+    "scale": 1.092417,
+    "offset_N": 0.0
+   },
+   "position": null
   },
   {
    "id": "nut_pin",
@@ -136,7 +158,14 @@
    ],
    "n": 9,
    "note": "1 N bearing ON the plate in the latched-statics direction (TRIG-HW pin_forces)",
-   "start": 496
+   "start": 496,
+   "force": {
+    "scalar": "nut_string_N",
+    "sign": "positive",
+    "scale": 1.146583,
+    "offset_N": 0.0
+   },
+   "position": null
   }
  ],
  "supports": "FE-COCK outplate model: four rear body holes and the two front screw holes held xyz",

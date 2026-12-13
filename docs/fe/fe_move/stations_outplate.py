@@ -19,6 +19,7 @@ Check: the in-house solve of the study's own reference load (FE-COCK's E40 rear-
 Mises on the same mesh (plate peak and p95 node difference).
 
     python docs/fe/fe_move/stations_outplate.py [--force]
+    python docs/fe/fe_move/stations_outplate.py --respec    (the backend load specs only, tensors unchanged)
 """
 
 from __future__ import annotations
@@ -52,6 +53,38 @@ E_OUT, NU_OUT = 68900.0, 0.33          # 6061-T6 (tools/fe material table)
 PIVOT_STEP_DEG = 7.5
 PIVOT_N = 49                            # 0 .. 360 deg
 FIXED_COPIES = S.RATIO + 1
+
+
+def load_specs() -> dict:
+    """What the backend scales the non-slot paths by (px2_twin/twin/fe_fields._moving_pins_for_sample): the lever pivot
+    by its per-plate force at its angle (px2_twin/twin/plate_loads derived scalars), each latched pin by the string on
+    the nut through TRIG-HW's latched statics (pin_forces: linear in the string force plus the trigger's finger term),
+    0.5 per outer plate (M3.SHARE), so force = scale * nut_string_N + offset_N."""
+    sys.path.insert(0, str(REPO / "docs" / "trigger_hw"))
+    import trig_hw
+    f0, f1 = trig_hw.pin_forces(0.0), trig_hw.pin_forces(600.0)
+    out = {"lever_pivot": dict(force={"scalar": "lever_pivot_per_outplate_N", "sign": "positive"},
+                               position={"coord": "lever_pivot_angle_deg_B", "offset_mm": 0.0})}
+    for name in ("trigger", "sear", "nut"):
+        k = f"{name}_N"
+        out[f"{name}_pin"] = dict(force={"scalar": "nut_string_N", "sign": "positive",
+                                         "scale": round(M3.SHARE * (f1[k] - f0[k]) / 600.0, 6),
+                                         "offset_N": round(M3.SHARE * f0[k], 3)},
+                                  position=None)
+    return out
+
+
+def respec() -> dict:
+    """Write load_specs() into the cached meta.json (and the summary) without touching the station tensors."""
+    cdir = settings()["cache"] / CACHE_NAME
+    meta = json.loads((cdir / "meta.json").read_text(encoding="utf-8"))
+    specs = load_specs()
+    for pm in meta["paths"]:
+        pm.update(specs.get(pm["id"], {}))
+    (cdir / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8", newline="\n")
+    (HERE / "stations_outplate_summary.json").write_text(json.dumps(meta, indent=1), encoding="utf-8", newline="\n")
+    print(json.dumps(specs))
+    return meta
 
 
 def _rss_gb() -> float:
@@ -273,7 +306,7 @@ def run(force: bool = False) -> dict:
     meta = dict(
         station_cache=CACHE_NAME, mesh_fe_key=fe_key, case=case["name"], n_vertices=int(len(surf_nodes)), n_lite=n_lite,
         ratio=S.RATIO, allowable_MPa=M3.ALLOWABLE, patch_length_mm=L_patch, starts=starts,
-        paths=[pm | {"start": st} for pm, st in zip(path_meta, starts)],
+        paths=[pm | load_specs().get(pm["id"], {}) | {"start": st} for pm, st in zip(path_meta, starts)],
         supports="FE-COCK outplate model: four rear body holes and the two front screw holes held xyz",
         t_factorize_s=round(t_fac, 2), t_solve_all_s=round(t_all, 2), reference_vs_ccx=ref,
     )
@@ -284,4 +317,7 @@ def run(force: bool = False) -> dict:
 
 
 if __name__ == "__main__":
-    run(force="--force" in sys.argv[1:])
+    if "--respec" in sys.argv[1:]:
+        respec()
+    else:
+        run(force="--force" in sys.argv[1:])

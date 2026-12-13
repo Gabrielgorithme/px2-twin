@@ -427,3 +427,36 @@ def test_gpu_move_catalog_inv_allow_and_check_only_endpoint():
         assert client.get(f"/api/fe_check/{bad}").status_code in (403, 404)
     assert client.get("/api/fe_check/NoSuchPart/moving_5samples.json").status_code == 404
     assert client.get("/api/fe_fields/SliderBody_MidPlateV2/_check/moving_5samples.json").status_code == 403
+
+
+def test_outplate_fixed_and_pivot_load_specs():
+    """FE-MOVE3: a fixed load scaled from another load (scale, offset_N) sits at its first station; the lever pivot is
+    a path in degrees driven by the derived scalars of px2_twin/twin/plate_loads (per-plate force, angle on the plate)."""
+    import math
+
+    from px2_twin.twin import plate_loads as PL
+
+    fixed = {"id": "nut_pin", "force": {"scalar": "nut_string_N", "sign": "positive", "scale": 1.5, "offset_N": 2.0},
+             "position": None, "path": {"station0": 40, "n": 9, "p0_mm": 0.0, "step_mm": 0.0}}
+    assert F._moving_pins_for_sample({"loads": [fixed]}, None, {"nut_string_N": {"value": 100.0}}) == [(40.0, 152.0)]
+    assert F._moving_pins_for_sample({"loads": [fixed]}, None, {}) == []
+
+    # a sample with no hand force: the pin force on the plates is the midarm force C along u = -direction
+    th = math.radians(30.0)
+    P = PL.PIVOT_XZ
+    J = (P[0] + 40.0, P[1] - 60.0)                               # joint below and ahead of the pivot
+    Q = (J[0] + 125.0 * math.cos(th), J[1] + 125.0 * math.sin(th))
+    lever = abs(math.degrees(math.atan2(J[1] - P[1], J[0] - P[0])))
+    s = {"forces": [{"id": "midarm_on_carriage", "value_N": 200.0, "point_B": [Q[0], 0.0, Q[1]],
+                     "direction_B": [-math.cos(th), 0.0, -math.sin(th)]}],
+         "scalars": {"carriage_lever_angle_deg": {"value": lever}, "carriage_hand_N": {"value": 0.0}}}
+    (fx, fz), info = PL.lever_pivot_on_plates(s)
+    assert abs(info["midarm_len_mm"] - 125.0) < 1e-6
+    assert abs(PL.derived_scalar(s, "lever_pivot_per_outplate_N") - 100.0) < 1e-9
+    assert abs(PL.derived_scalar(s, "lever_pivot_angle_deg_B") - 30.0) < 1e-9
+    piv = {"id": "lever_pivot", "force": {"scalar": "lever_pivot_per_outplate_N", "sign": "positive"},
+           "position": {"coord": "lever_pivot_angle_deg_B", "offset_mm": 0.0},
+           "path": {"station0": 10, "n": 49, "p0_mm": 0.0, "step_mm": 7.5}}
+    (q, f), = F._moving_pins_for_sample({"loads": [piv]}, s, {})
+    assert abs(q - 14.0) < 1e-9 and abs(f - 100.0) < 1e-9
+    assert F._moving_pins_for_sample({"loads": [piv]}, {"scalars": {}}, {}) == []

@@ -25,6 +25,7 @@ from px2_twin.core.paths import DATA_DIR, WEB_DIR
 from px2_twin.twin.defaults import DEFAULT_BUILD
 from px2_twin.twin.effort_timeline import point_loads, sample_loads
 from px2_twin.twin.fe_moving import live_u, live_u_peaks, load_moving_encoded
+from px2_twin.twin.plate_loads import DERIVED as DERIVED_SCALARS, derived_scalar
 
 FE_FIELDS_DIR = DATA_DIR / "fe_fields"
 
@@ -310,6 +311,8 @@ def _sample_coord(sample: dict[str, Any] | None, coord_name: str | None,
                   loads: dict[str, Any] | None = None) -> float | None:
     if not coord_name:
         return None
+    if coord_name in DERIVED_SCALARS:
+        return derived_scalar(sample, coord_name)
     if sample is not None:
         if sample.get("coord_name") == coord_name and sample.get("coord_value") is not None:
             v = float(sample["coord_value"])
@@ -335,6 +338,8 @@ def _sample_coord(sample: dict[str, Any] | None, coord_name: str | None,
 def _sample_scalar(sample: dict[str, Any] | None, loads: dict[str, Any], name: str | None) -> float | None:
     if not name:
         return None
+    if name in DERIVED_SCALARS:
+        return derived_scalar(sample, name)
     if sample is not None:
         sc = (sample.get("scalars") or {}).get(name)
         if isinstance(sc, dict) and sc.get("value") is not None:
@@ -365,7 +370,10 @@ def _moving_pins_for_sample(
             continue
         if sign == "negative" and val >= 0.0:
             continue
-        force_mag = abs(float(val))
+        # FE-MOVE3: a load proportional to another one (latched pins from the string on the nut): scale and offset
+        force_mag = abs(float(val)) * float(f_spec.get("scale", 1.0)) + float(f_spec.get("offset_N", 0.0))
+        if force_mag <= 0.0:
+            continue
 
         path = ld.get("path") or {}
         s0 = float(path.get("station0", 0))
