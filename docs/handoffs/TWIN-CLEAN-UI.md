@@ -127,3 +127,20 @@ Same for the Model/mesh picking option I'm not sure if I need it".
 - `viewer.js selftestPolish` (test_twin11): a preset without a button (hero, side, top, cam) counts as "on" when it is
   the current view (`S.view`); its pose checks are unchanged.
 - test_perf: no change, limits kept.
+
+## Next steps
+
+Done and committed: all five items, the probe (`ws_v/a/boot_check.js`), `test_va_boot.py`, this handoff. Measured on the
+page: colours identical before and after, settings match the scene at load (fast, 70 s slow, phone), 12 cube clicks at 0°.
+
+Left (session ran out of time while the browser tests queued behind other agents' browser lock):
+- Targeted run on this branch: the first 36 tests passed except **`test_viewer3d.py::test_viewer_selftest_in_headless_browser`**
+  and **`test_perf.py::test_perf_harness_desktop_and_phone`** (failure details: `scratch/fail2.log` if it finished;
+  re-run those two alone with `--tb=short`). Not yet run on the final code: `test_fe_tex.py`, `tests/test_twin_ui.py`
+  (static part passed), `ws_v/a/` (static part passed), `test_twin11.py`.
+- Suspects to check first: (1) the self-test runs on the classic `index.html`, where the cube is now drawn inside
+  `section.center` (top right); an orbit drag or click-pick point under the cube would be swallowed by its canvas;
+  (2) test_perf counts per-frame stages and DOM/canvas work: `S.cube.update()` runs in `drawNow` after the render
+  (it only redraws when the camera turned; during the perf sweep the camera is still, so it should cost a quaternion
+  compare). If (1), move the pick / drag points or let the self-test pass `?nocube`; never relax a limit.
+- Command: `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest -q --tb=short tests/test_line_endings.py px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py tests/test_twin_ui.py px2_twin/web/3d/ws_v/a/ px2_twin/web/3d/test_twin11.py`
