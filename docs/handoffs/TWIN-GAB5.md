@@ -240,6 +240,19 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
     Alternatives: single-sided bolt end and fletch (the bolt sim's meshes are drawn as is, winding not checked); compile
     the program before the count (forbidden by the coordinator); edit the check (not allowed).
 
+15. **A following limb shows its colours only once all its load states are in** (`fe_stress.js` `apply`). Cause of
+    the run's test_perf failure at 01:20 (12-13; the orchestrator keeps only the last 1500 characters, so its number is
+    lost, but it fell after the desktop checks passed, so it was a phone_375 gate). The harness's `preloadAllFeFields`
+    skips the bending limbs, and `waitFeReady` returns once each limb shows *one* field. The limb's other brace /
+    latched / shot fields, asked for at the same time (decision 13), could still be in flight on a loaded PC. They
+    landed during the counted steps and their `feU` attribute was uploaded mid-cycle. Now a following limb stays
+    "loading" (its own colours) while any of those loads is still running; a failed load does not hold it back.
+    Visible effect: the limb's colours appear when the last of its three fields arrives, not the first (a few hundred ms).
+    Rerun before the fix (01:36, passed): desktop fe_stress draw calls 517 (limit 517; the other playback scenarios 513,
+    the 4 limb-patch meshes), fe_on_vs_off 1.0009 (limit 1.15), scen_d_vs_c 0.94 (1.3), phone fe_stress upload delta 0,
+    calls 513. Alternatives: preload the limb fields in the harness or wait longer (harness change, not allowed).
+    No test or limit changed.
+
 ## Tests
 - `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_limb_load.py px2_twin/web/3d/test_limb_root_twin.py -k "not browser"`: 10 passed.
 - `python -m pytest px2_twin/web/3d/test_fe_tex.py` (after section 2): 17 passed, browser self-test included (FE programs and the sample-step gate).

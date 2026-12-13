@@ -1122,9 +1122,21 @@ export class FEStressView {
       if (!sum) continue;
       // TWIN-GAB5: a limb that follows its strain moves between its brace / latched / shot fields within the cycle:
       // all of them are asked for with the first one (not each on first show), so none lands in the middle of the cycle
-      if (!this._limbAsked.has(p.node) && this.limbFollows(p.node, payload, sampleIdx)) {
+      // (asked for whatever the sample: a limb that does not follow at this sample will a few samples on)
+      const limbKeys = this.scaleMode === "live" && (!this.caseOverride || this.caseOverride === "auto")
+        ? this.byPart[p.node].filter((f) => f.load_case in FE_LIMB_KEY_PCT && !f.stale) : [];
+      if (!this._limbAsked.has(p.node) && limbKeys.length) {
         this._limbAsked.add(p.node);
-        for (const f of this.byPart[p.node]) if (f.load_case in FE_LIMB_KEY_PCT && !f.stale) this.ensureFieldData(f, { level, priority: true });
+        for (const f of limbKeys) this.ensureFieldData(f, { level, priority: true });
+      }
+      // ... and the limb stays "loading" (its own colours) while any of them is still in flight, at every sample, so the
+      // first colours drawn already have every state the cycle moves through (a slow PC landed one in the middle of the cycle:
+      // test_perf phone fe_stress bufferData, 12-13). A load that failed does not hold the limb back.
+      if (limbKeys.some((f) => this.loading.has(f.display_mesh ? `${f.id}|${level}` : f.id))) {
+        this._restorePart(p);
+        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._state[p.node] = { kind: "loading", summary: sum, usingDmesh: false };
+        continue;
       }
       if (sum.stale) {
         this._restorePart(p);
