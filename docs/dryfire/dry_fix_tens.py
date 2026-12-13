@@ -31,6 +31,9 @@ VARIANTS = {
     "T1": dict(z_wb=11.4, geom=WL),                                            # wing + lower block 1.5 mm thicker
     "T2": dict(z_wb=10.4, geom={**WL, "nose_r": [7.45, 7.45, 11.45]}),         # 2.5 mm thicker, nose R11.45 at L
     "T3": dict(z_wb=10.9, geom=WL),                                            # 2.0 mm thicker
+    # T2's wing and the central plate + top root block 1.5 mm taller (top face z 23 -> 24.5): the root (plate bending
+    # at the rear block's front face) did not move with the wing (T1, T2)
+    "T4": dict(z_wb=10.4, z_ct=24.5, geom={**WL, "nose_r": [7.45, 7.45, 11.45]}),
 }
 # L1 balls: WLf's L1 centres (TENS-ROOT2) at the top face and the same xy on the new bottom face
 BALLS_TOP = [[-201.12, 12.46, 18.18], [-218.06, 11.51, 18.47], [-203.63, 39.76, 18.0], [-215.51, 21.0, 18.0],
@@ -40,6 +43,7 @@ BALLS_TOP = [[-201.12, 12.46, 18.18], [-218.06, 11.51, 18.47], [-203.63, 39.76, 
 def main(name, level):
     v = VARIANTS[name]
     geom_occ.Z_WB = v["z_wb"]
+    geom_occ.Z_CT = v.get("z_ct", 23.0)
     root_fe.Z_BOT = v["z_wb"]
     root_fe.Z_MID = 0.5 * (root_fe.Z_TOP + v["z_wb"])  # cable stays at z 20: the couple's arm grows with the wing
     balls = []
@@ -47,7 +51,7 @@ def main(name, level):
         balls = [[x, y, z, 3.0, 0.3] for x, y, z in BALLS_TOP] + \
                 [[x, y, v["z_wb"], 3.0, 0.3] for x, y, z in BALLS_TOP] + [[*root2.KL, 18.0, 4.0, 0.3]]
     tag = f"{name}|L{level}"
-    job = dict(tag=tag, variant=name, z_wb=v["z_wb"], level=level, geometry={"occ": v["geom"]}, knob=root2.KC,
+    job = dict(tag=tag, variant=name, z_wb=v["z_wb"], z_ct=v.get("z_ct", 23.0), level=level, geometry={"occ": v["geom"]}, knob=root2.KC,
                cases=CASES, h_root=0.6, balls=balls, support="clamp", out=str(OUT))
     r = root_fe.run(job)
     with open(OUT, "a", encoding="utf-8", newline="\n") as fh:

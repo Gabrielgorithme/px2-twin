@@ -14,7 +14,83 @@ steel-core screen, the stop pair on the p1 mesh, the stop settings by superposit
 the LimbClamp elastic-plastic solve, the stop arm by hand, and the decision card. Still open: the blended SolidWorks
 cam trial for the no-mark package (b), only needed if Gabriel picks (b) (Next steps).
 
-## Plain summary (for Gabriel)
+## Plain summary (for Gabriel, after your 12-13 10:15 answer: no stops, rework the cam and the Tensioner only)
+
+- **The cam cannot be made to stay elastic in an unstopped dry fire, in 7075, with your tools.** Today it goes about
+  40 % past yield at five spots at once at the nominal string (EA 222.5) and about 70 % past at the top of the string
+  band (EA 270, knob at C, limbs E40). The levers that fit the T-cutter and your r 0.2 / 0.5 / 0.75 cutters buy at most
+  about 5 % at the hub corner (its round is capped by the cable track) and about 30 % at the floor corner (the floor can
+  only rise to the T-cutter's window, and R0.3 is the largest round SolidWorks builds there). **Best cam margin found:
+  about 0.76 at the nominal string, 0.64 at the band top (1.0 is needed).** Nothing breaks: the cam's peak permanent
+  strain stays under 1 % (sessions 1-3, two meshes).
+- **The only cam change found that would stay elastic is a titanium cam** (Ti-6Al-4V, same shape): margin 1.15 at
+  the nominal string with knob (b), 1.03 at C E40, 0.95 at the band top. It is 58 % heavier (about 27.7 g) and turns
+  harder, so the shot speed and the dry-fire loads themselves would have to be recomputed, and it is not something your
+  mill and cutters make easily. That is your call (money and making), hence the card.
+- **The Tensioner can be fixed at the wing, not yet at the root.** Today at C E40 EA 270 the wing reaches 805 MPa
+  (margin 0.63) and the root 705 MPa (0.71). Making the wing 2.5 mm thicker downward (the knob screw gets 2.5 mm
+  longer, nothing else is in the way) with a larger round at the end of the take-up leg brings the wing to 486 MPa
+  (1.04) at the worst case. The root (where the plate meets the block that bolts to the handle) does not move with the
+  wing: it needs about 40 % more strength, and the plate cannot grow downward (the slider plates are 0.3 mm under it)
+  nor upward everywhere (the riser and the handle sit on it). A local block on top of the root only is the remaining
+  way; see the T4 line in section 3 (it raises the whole plate, as a screen of whether the root responds).
+- **So today's bow cannot be made to survive an unstopped dry fire without yielding by reworking only the cam and
+  the Tensioner in 7075.** It still survives without breaking. Your pick is in the card: keep the small permanent
+  mark (recommended), or a titanium cam, or reopen the stops.
+
+## 3. Continuation 2 (12-13 10:15): no stops, cam and Tensioner rework only
+
+Judging corners: knob (b) and C, limb E35 and E40, string EA 222.5 and 270.2 kN; loads DRY-LOADS `dry solved/stop`
+(simulated): worst C E40 EA 270.2: Tp 1587.3 / Ts 3342.8 N (the cable load on the Tensioner is Ts).
+
+### 3.1 Cam at the unstopped corners (`dry_fix_unstopped.py` → `dry_fix_unstopped.json`; p1 superposed, simulated)
+
+| corner | floor/lobe | R4.5 corner | H1 root | hub step (corner 2) | post root | worst margin |
+|---|---|---|---|---|---|---|
+| b E35 EA 222.5 | 719.6 | 702.8 | 658.4 | 691.4 | 691.4 | 0.70 |
+| b E35 EA 270.2 | 805.1 | 786.1 | 737.1 | 769.2 | 770.1 | 0.62 |
+| b E40 EA 270.2 | 851.7 | 831.8 | 779.5 | 817.0 | 817.3 | 0.59 |
+| C E40 EA 222.5 | 804.8 | 784.0 | 741.4 | 771.2 | 738.5 | 0.63 |
+| C E40 EA 270.2 | **867.5** | 844.8 | 799.7 | 831.5 | 791.7 | **0.58** |
+
+At C E40 EA 270 three more spots pass yield too (groove lip 541, post lug 520, groove wall 519 MPa). The superposition
+is exact for the linear model at fixed cord directions; the two solved load pairs bracket Tp/Ts here only loosely
+(extrapolated to Ts 3343 from 2749: the pin contact patch is assumed unchanged).
+
+**Reach (`dry_fix_cam_reach.py` → `.json`, hand factors from measured FE levers, `assumed`):** floor/lobe and R4.5
+corner x1.30 (floor z 0.5 → 0.8, the T-cutter window floor; FE-1212 measured x1.13 per 0.1 mm; R0.3 is the largest
+round that builds), H1 root x1.15 (R0.5 → R0.75), hub step x1.05 (fillet capped about R0.6 by the cable track at
+z -0.6, R2.2 corner that SolidWorks will not grow), post root x1.47 (R4.09 cutter limit, R0.75, 3.2 mm oval; generous,
+the oval's FE screen was inconclusive). Best margin, min over spots: **0.76 (b E35 EA 222.5) to 0.64 (C E40 EA 270),
+set by the hub step**; even if the hub step were solved, the floor/lobe corner stops at 0.91 / 0.75. No CAD trial was
+built: no candidate reaches 1.0 even with generous factors, and the SolidWorks connection was down this session.
+Ti-6Al-4V (Sy ≥ 828 MPa, FE-CAM's handbook value, `assumed`), today's shape: 1.15 / 1.07 / 1.03 / 0.97 / 0.95 from
+the mildest to the worst corner; mass and Izz +58 % (FE-CAM: 27.3 g, 10 340 g·mm²), shot and dry-fire loads to redo.
+
+### 3.2 Tensioner rework (`dry_fix_tens.py` → `dry_fix_tens.jsonl`; TENS-ROOT2's OCC part and linear TET10 model)
+
+Per-kN peaks (MPa/kN) on TENS-ROOT2's L0 mesh rules (today's WL is converged: L0 → L2 within 1.3 % at both spots).
+Variants: T1 wing + lower root block 1.5 mm thicker downward (bottom z 12.9 → 11.4); T2 2.5 mm (z 10.4) and nose
+R11.45 round the leg end; T4 = T2 + central plate and top root block 1.5 mm taller (z 23 → 24.5). The cable stays at
+z 20, so the couple's arm grows with the wing (conservative). Simulated, one mesh (L0) for the variants.
+
+| variant (half mass g) | C wing | C root | C leg2 root | b wing | b root | C E40 EA 270 wing / root (margin) | b E40 EA 270 wing / root |
+|---|---|---|---|---|---|---|---|
+| today WL (22.6, TENS-ROOT2 L2) | 240.7 | 210.8 | 226.5 | 188.5 | 136.4 | 805 (0.63) / 705 (0.71) | 614 (0.82) / 444 (1.13) |
+| T1 (25.4) | 181.9 | 213.6 | 233.3 | 135.7 | 140.3 | 608 (0.83) / 714 (0.70) | 442 (1.14) / 457 (1.10) |
+| T2 (28.7) | 145.3 | 225.3 | 240.9 | 104.7 | 152.6 | **486 (1.04)** / 753 (0.67) | 341 (1.48) / 497 (1.01) |
+| T4 | see note | | | | | | |
+
+- The wing responds to thickness (241 → 182 → 145 MPa/kN); the root does not (211 → 214 → 225: the thicker lower
+  block stiffens the wing side and sends more moment into the root). The root peak sits at (-218.3, 11.2, 18.5), the
+  plate's underside where it meets the rear block's front face: plate bending of the whole arm.
+- Clearance (`dry_fix_tens_clear.py` → `.json`, Load and Preload poses): downward, only the knob's own M6x16
+  countersunk screw and M6 nut are in the way (they move down: an M6x18 / M6x20 screw); the slider out-plate stays
+  1.65 mm clear in plan. Upward, the whole upper layer at z 24.5 hits the risers (x -250) and the handle (x -226);
+  a raise limited to the root (x -220.9..-201, y 10.5..19.5) meets only the Tensioner's own M3x8 plate screws (to be
+  lengthened). The T4 result says whether such a local raise is worth drawing.
+
+## Earlier summary (sessions 1-3, before Gabriel's 10:15 answer; stops were still an option)
 
 - **Does it break? No.** In one unstopped dry fire today's cam, Tensioner and clamp all hold. The cam's worst
   permanent stretch is about 0.5-0.7 % (two meshes) against the 7 % that 7075-T6 stretches before it cracks; the

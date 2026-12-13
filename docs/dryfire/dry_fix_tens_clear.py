@@ -49,6 +49,11 @@ def main(zs):
         wash = C.dist_to_parts(W, skip=SKIP)
         out[str(z_wb)] = dict(slab_nearest=dict(list(slab.items())[:6]), washer_nearest=dict(list(wash.items())[:6]))
         print(z_wb, list(slab.items())[:3], list(wash.items())[:3], flush=True)
+    # T4: the upper layer (central plate + top root block) 1.5 mm taller, z 23 -> 24.5
+    P = grid(pl["upper"], np.arange(23.1, 24.5, 0.4))
+    top = C.dist_to_parts(np.vstack([P, P * np.array([1, -1, 1]) + np.array([0, 2 * O.Y_SYM, 0])]), skip=SKIP)
+    out["top 24.5"] = dict(slab_nearest=dict(list(top.items())[:8]))
+    print("top 24.5", list(top.items())[:8], flush=True)
     (HERE / "dry_fix_tens_clear.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
