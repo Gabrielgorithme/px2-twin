@@ -30,6 +30,16 @@ Check what reads that geometry (carriage pins, slot clearances in the sims).
 - The strings and cables: a string material (Dyneema/UHMWPE, density and modulus from a sourced figure) and a string
   appearance.
 
+## 2b. The limb against the TPU pad (Gabriel 12-13, added)
+His words: "To add to the cad touchups : limb should be clipping the TPU instead of the limb retainer, same in the twin".
+Today the limb overlaps (clips into) the limb retainer. It should press into the TPU pad instead, as the real soft pad
+takes the limb, with the retainer clear of it. Measure the limb's overlap with the retainer and with the TPU in the CAD,
+at rest and at full draw, and in the twin through the cycle. Fix the CAD by the smallest change (the limb's or the
+pad's position or mate, or the retainer's pocket) so the limb meets the TPU and stays clear of the retainer. Then make
+the twin show the same: no limb-retainer overlap at any sample, and the limb against or into the TPU. Report the
+distances before and after. If this changes the limb's pivot or support point that the draw-force sims use, say so and
+show what moves.
+
 ## 3. Twin side
 - Re-read the CAD into the twin (`tools/cad_sync.py` and the steps it needs) so masses and materials follow. Report
   every mass, centre of mass or inertia that changes by more than 0.5 %, and say whether any simulation uses it (the shot

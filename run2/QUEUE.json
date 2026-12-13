@@ -3158,10 +3158,11 @@
     "FE-1212"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py",
-   "title": "CAD touch-ups (Gabriel 12-13): IgliCoating vs MidPlate interference, spacers black PLA, 7075 parts set to 7075, string material, colourful look colours every part with neighbours different",
+   "title": "CAD touch-ups (Gabriel 12-13): IgliCoating vs MidPlate interference, spacers black PLA, 7075 parts set to 7075, string material, limb on the TPU pad not the retainer, colourful look colours every part with neighbours different",
    "spec": "run2/specs/CAD-TOUCH.md; run2/DESIGN_LOCK.md; docs/handoffs/HANDLES.md",
    "acceptance": [
     "Backup zip of every saved file; IgliCoating-MidPlate interference measured and fixed (zero after); spacers black PLA; every 7075 part set to 7075-T6 with masses before/after; strings and cables with a string material and appearance; every saved file listed.",
+    "Limb presses into the TPU pad, not the limb retainer, in the CAD and in the twin: overlaps measured before and after (rest, full draw, every twin sample), zero limb-retainer overlap after.",
     "CAD re-read into the twin; every mass/COM/inertia change over 0.5 % listed with the sims that use it, those sims re-run, old vs new shown.",
     "Colourful look: every part coloured, no neighbouring pair sharing a colour (listed by numbers), stable between loads; other looks unchanged.",
     "docs/handoffs/CAD-TOUCH.md with a plain summary first and ## Decisions."
