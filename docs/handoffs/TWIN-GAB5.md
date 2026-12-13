@@ -30,11 +30,11 @@ from the CAD GLB `px2_2026-12-12`; distances, counts and frame costs read in the
   (draw_force `strain_pct` and shot_dynamics `limb_strain_pct` are bending only); each solved state's key is the same
   quantity from its own solver: FE-LIMB `peak_bending_pct` (fe_limb_results.json, peak at s 0), LIMB-ROOT
   (|clamp.top| + |clamp.bot|) / 2 (loads.json). `test_limb_load.py` pins the keys to those files.
-- Choice: nearest key among brace / full draw while loading (plus LIMB-ROOT's rear stop beside full draw for the root
-  and tip), plus the shot state in the launch and after the shot. Scale = sample strain / key: a uniform (`uFeScale`) on
+- Choice: nearest key among brace / full draw while loading (LIMB-ROOT's rear stop for the root and tip on the rear-stop samples, decision 16),
+  plus the shot state in the launch and after the shot. Scale = sample strain / key: a uniform (`uFeScale`) on
   the limb's own material and on each limb's own patch material (same shader program): no upload, no draw, no program.
 - Root, tip and free length always show the same solved state (the patch state is the FE-LIMB case's `case_map` state,
-  or LIMB-ROOT's rear stop when it is nearer than full draw).
+  or LIMB-ROOT's rear stop on the rear-stop samples themselves, where the string is past full draw; decision 16).
 - A chosen case (case selector) or the baked view keeps the old behaviour (that case at 1.0x).
 
 ### Check: colour value against the twin's own limb strain (p2_sized, 250 gr, the twin's default request, 352 samples)
@@ -271,6 +271,13 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
     to it. The FE limb colours ramp to the rear stop as in section 1 (same numbers in its table); the effort rows, their
     peaks and the HUD's limb strain are main's again on those samples (held). Alternatives: change the self-test's pick
     (not allowed); drop the rear-stop strain (loses the acceptance's rear-stop row). After: the test passed (13 min).
+    Second failure, test_limb_root_twin_browser: at p2_pick's first launch sample (216) the limb strain was nearer
+    LIMB-ROOT's rear-stop key (0.7748 %) than full draw's (0.7458 %), so the root and tip showed `rear_stop` while the
+    case map (LIMB-ROOT-TWIN's contract) says `full`. The launch starts from full draw, not from the stop, so that pick
+    was wrong physically too. Rule now: the rear-stop state replaces full draw only on the rear-stop samples (the sample
+    carries the over-travel strain, `atRearStop` in limb_load.js); everywhere else the case map's state, scaled. Section
+    1's table is unchanged (sample 120 is a rear-stop sample: rear_stop x 0.9957; 144 and 225 were already `full`).
+    Alternative: nearest of the two keys everywhere (the old rule: breaks the case-map contract in the launch).
 
 ## Tests
 - `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_limb_load.py px2_twin/web/3d/test_limb_root_twin.py -k "not browser"`: 10 passed.
