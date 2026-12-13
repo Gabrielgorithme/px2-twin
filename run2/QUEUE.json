@@ -2678,7 +2678,9 @@
    "tier": 3,
    "mode": "auto",
    "needs_sw": false,
-   "deps": [],
+   "deps": [
+    "FE-1212"
+   ],
    "tests": "tests/test_line_endings.py tests/test_fe_move.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py",
    "title": "Moving loads on the two outer plates, as on the mid plates (Gabriel 12-12): influence lines along the slots plus the fixed pivot loads, on the 12-12 CAD",
    "spec": "run2/specs/FE-MOVE3.md; docs/handoffs/FE-MOVE.md; docs/handoffs/FE-MOVE2.md; docs/handoffs/FE-COCK.md; docs/fe/CALCULIX.md",
