@@ -56,7 +56,8 @@ same cases and scales on all four limbs (status `follows_limb_strain`), the limb
 Before (same page, before the fix): `latched_E35` x 1.0 (u 0.979) at every sample from 0 to the release, `shot_peak`
 (u 0.229) in the launch and after the shot.
 
-All 352 samples carry a limb strain now (337 before; the 15 rear-stop samples 112-126 had none). Phases: return / catch
+All 352 samples carry a limb strain now (337 before; the 15 rear-stop samples 112-126 had none; those 15 carry it as
+`limb_strain_overtravel_pct`, decision 16). Phases: return / catch
 0.1555 % (brace), draw 0.1555 -> 0.4895 %, latch 0.5095 -> 0.7714 % (rear stop), stow / trigger / release 0.7436 %,
 launch 0.7460 -> 0.1670 %, after the shot 0.1555..0.2688 % (ring-down).
 
@@ -259,6 +260,17 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
     where they land before the count, the twin's own mode-3 program is counted; on a slow or loaded PC that is a
     race. It is in GPU-MOVE's loading, not in this task's limb code, so it is left as an idea (no limit, test or harness
     changed; the harness's count and "compile before the count" are not mine to change).
+
+16. **Merge failure of 12-13 04:09 (test_effort_selftest_at_390): the rear-stop limb strain gets its own scalar,
+    `limb_strain_overtravel_pct`.** Section 1 had put draw_force's over-travel strain into `limb_strain_pct` on the 15
+    rear-stop samples (112-126), which main leaves empty (the "outside draw_force range" gap). `limb_strain_pct` is also
+    the effort row's load: the limbs' effort peak moved to sample 120 (rear stop, 0.7714 %, the cycle maximum), and the
+    effort self-test checks its "latch" pick (the limbs' peak sample) against the raw payload, while the page there
+    shows TWIN-UI2's held values for the other parts: 10 of 15 legend parts differed at i 120 (`parts_shown` 5). Fix: the
+    over-travel strain is written as `limb_strain_overtravel_pct`; `limb_load.js` reads `limb_strain_pct` and falls back
+    to it. The FE limb colours ramp to the rear stop as in section 1 (same numbers in its table); the effort rows, their
+    peaks and the HUD's limb strain are main's again on those samples (held). Alternatives: change the self-test's pick
+    (not allowed); drop the rear-stop strain (loses the acceptance's rear-stop row). After: the test passed (13 min).
 
 ## Tests
 - `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_limb_load.py px2_twin/web/3d/test_limb_root_twin.py -k "not browser"`: 10 passed.

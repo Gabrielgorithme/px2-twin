@@ -71,11 +71,18 @@ export function limbFieldAt(list, payload, sampleIdx) {
 }
 
 // LIMB-ROOT state for a limb at this sample, beside the FE-LIMB case the limb shows (base: its case_map state, so the
-// root, tip and free length always show the same solved state; full draw also has LIMB-ROOT's rear stop, the nearer of
-// the two is shown): { name, key, eps, scale } or null.
+// root, tip and free length always show the same solved state): { name, key, eps, scale } or null. LIMB-ROOT's rear stop
+// replaces full draw only on the rear-stop samples themselves (the string past full draw: the sample's strain is
+// draw_force's over-travel strain); anywhere else, the launch included (it starts from full draw, not from the stop),
+// the state is the case map's, as LIMB-ROOT-TWIN draws it.
+export const atRearStop = (payload, sampleIdx) => {
+  const sc = payload?.samples?.[sampleIdx]?.scalars;
+  return !!sc && sc.limb_strain_pct == null && sc.limb_strain_overtravel_pct != null;
+};
 export function limbRootStateAt(payload, sampleIdx, base) {
   const eps = limbStrainAt(payload, sampleIdx);
   if (eps == null || !base) return null;
-  const names = base === "full" ? ["full", "rear_stop"] : base === "full_E40" ? ["full_E40", "rear_stop_E40"] : [base];
+  const stop = atRearStop(payload, sampleIdx);
+  const names = stop && base === "full" ? ["rear_stop"] : stop && base === "full_E40" ? ["rear_stop_E40"] : [base];
   return nearest(eps, LIMB_ROOT_KEY_PCT, names);
 }
