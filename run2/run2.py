@@ -1258,6 +1258,20 @@ class _Wanted:
         return False
 
 
+def _failed_tests_tail(text: str) -> str:
+    """The last 1500 characters of a failed targeted run, with its assertion lines in front and the full output in a
+    file (12-13: a test_perf failure's number was lost because the harness prints a long report after it)."""
+    asserts = "\n".join(ln[:300] for ln in text.splitlines() if re.match(r"E  +\S", ln))[:1500]
+    path = ""
+    try:
+        path = os.path.join(STATE, "logs", f"tests_failed_{time.strftime('%Y%m%d_%H%M%S')}.txt")
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+    except OSError:
+        path = "(could not be written)"
+    return f"Full output: {path}\n{asserts}\n...\n{text[-1500:]}"
+
+
 def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
               failed_files: list[str] | None = None, only_files: list[str] | None = None,
               exclude_pats: list[str] | None = None, marker: str = "", lock_held: bool = False) -> tuple[str, float, str]:
@@ -1288,7 +1302,7 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
         rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *mk, *cmd_files], cwd,
                                       max(t1 + timeout_s - time.time(), 1), compute_env(settings))
     res = flag if flag != "ok" else ("pass" if rc == 0 or (marker and rc == 5) else "fail")
-    return res, round(time.time() - t0, 1), (out + err)[-1500:]
+    return res, round(time.time() - t0, 1), (out + err)[-1500:] if res == "pass" else _failed_tests_tail(out + err)
 
 
 def suite_times_path(quick: bool = False) -> str:
