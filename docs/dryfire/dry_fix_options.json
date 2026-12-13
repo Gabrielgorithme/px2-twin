@@ -322,12 +322,88 @@
    "label": "simulated (p0 mesh screen)"
   },
   "core4_dry": {
-   "status": "error",
-   "error": "bad geometry: gmsh made no tetrahedra in body [2] (thin web or too fine a local size)"
+   "corner1_new": {
+    "vm_MPa": 691.08,
+    "margin": 0.728,
+    "vs_base": 0.998
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 661.65,
+    "margin": 0.76,
+    "vs_base": 0.997
+   },
+   "h1_root_R05": {
+    "vm_MPa": 654.3,
+    "margin": 0.769,
+    "vs_base": 1.002
+   },
+   "hub_step_R05": {
+    "vm_MPa": 619.03,
+    "margin": 0.813,
+    "vs_base": 0.999
+   },
+   "post_root_R05": {
+    "vm_MPa": 663.11,
+    "margin": 0.759,
+    "vs_base": 0.961
+   },
+   "post_root_any": {
+    "vm_MPa": 663.11,
+    "margin": 0.759,
+    "vs_base": 0.961
+   },
+   "r22_corner2": {
+    "vm_MPa": 591.03,
+    "margin": 0.851,
+    "vs_base": 0.993
+   },
+   "worst": [
+    0.728,
+    "corner1_new"
+   ],
+   "label": "simulated (p0 mesh screen)"
   },
   "core4_stop": {
-   "status": "error",
-   "error": "bad geometry: gmsh made no tetrahedra in body [2] (thin web or too fine a local size)"
+   "corner1_new": {
+    "vm_MPa": 426.02,
+    "margin": 1.181,
+    "vs_base": 0.998
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 402.45,
+    "margin": 1.25,
+    "vs_base": 0.996
+   },
+   "h1_root_R05": {
+    "vm_MPa": 376.81,
+    "margin": 1.335,
+    "vs_base": 1.001
+   },
+   "hub_step_R05": {
+    "vm_MPa": 391.3,
+    "margin": 1.285,
+    "vs_base": 0.993
+   },
+   "post_root_R05": {
+    "vm_MPa": 527.22,
+    "margin": 0.954,
+    "vs_base": 0.961
+   },
+   "post_root_any": {
+    "vm_MPa": 527.22,
+    "margin": 0.954,
+    "vs_base": 0.961
+   },
+   "r22_corner2": {
+    "vm_MPa": 499.5,
+    "margin": 1.007,
+    "vs_base": 0.993
+   },
+   "worst": [
+    0.954,
+    "post_root_any"
+   ],
+   "label": "simulated (p0 mesh screen)"
   },
   "steelpost_dry": {
    "corner1_new": {
@@ -452,6 +528,48 @@
    "worst": [
     0.727,
     "corner1_new"
+   ],
+   "label": "simulated (p0 mesh screen)"
+  },
+  "base_stop_p1": {
+   "corner1_new": {
+    "vm_MPa": 432.9,
+    "margin": 1.162,
+    "vs_base": 1.0
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 435.72,
+    "margin": 1.154,
+    "vs_base": 1.0
+   },
+   "h1_root_R05": {
+    "vm_MPa": 379.84,
+    "margin": 1.324,
+    "vs_base": 1.0
+   },
+   "hub_step_R05": {
+    "vm_MPa": 585.04,
+    "margin": 0.86,
+    "vs_base": 1.0
+   },
+   "post_root_R05": {
+    "vm_MPa": 549.63,
+    "margin": 0.915,
+    "vs_base": 1.0
+   },
+   "post_root_any": {
+    "vm_MPa": 549.63,
+    "margin": 0.915,
+    "vs_base": 1.0
+   },
+   "r22_corner2": {
+    "vm_MPa": 585.04,
+    "margin": 0.86,
+    "vs_base": 1.0
+   },
+   "worst": [
+    0.86,
+    "hub_step_R05"
    ],
    "label": "simulated (p0 mesh screen)"
   }

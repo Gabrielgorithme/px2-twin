@@ -170,6 +170,68 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-13T03:02:22"
+  },
+  "core4_dry": {
+   "slot": "core4_dry",
+   "key": "0de81d905fb89724",
+   "name": "dryfix_scr_core4_dry",
+   "where": "winder",
+   "peak_vm": 663.1127641036177,
+   "peak_at": [
+    -76.80723866901218,
+    81.7191120293593,
+    23.42729136605038
+   ],
+   "u": 1.3183156344008304,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.029166214875850874,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 1: unmasked interior peak 691.1 MPa at (-65.34, 69.96, 23.92) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 663.1 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-13T03:05:17"
+  },
+  "core4_stop": {
+   "slot": "core4_stop",
+   "key": "3b5a3e6989d019b6",
+   "name": "dryfix_scr_core4_stop",
+   "where": "winder",
+   "peak_vm": 527.22065120584,
+   "peak_at": [
+    -76.80723866901218,
+    81.7191120293593,
+    23.42729136605038
+   ],
+   "u": 1.048152388083181,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.07060365949795795,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T03:06:30"
+  },
+  "base_stop_p1": {
+   "slot": "base_stop_p1",
+   "key": "247358bfc05c288b",
+   "name": "dryfix_scr_base_stop_p1",
+   "where": "winder",
+   "peak_vm": 585.042845545345,
+   "peak_at": [
+    -69.95394944887235,
+    95.38207877653491,
+    23.317207
+   ],
+   "u": 1.1631070487979027,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.06601564354229002,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T03:08:24"
   }
  }
 }
