@@ -73,7 +73,7 @@ than a flat 3 mm patch.
 | in-house stations vs CalculiX, same mesh and load | 2 % at the peak | -0.10 % (p95 node 1.0 %) | pass |
 | two densities at the station study's peak (rear slot flank) | tools/fe converged | +0.6 % h 0.5 -> 0.25 | pass |
 | rear stop: moving field vs FE-COCK's field | report | 135.7 vs 137.6 MPa (-1.4 %), same spot | reported |
-| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | 107 (`39dbabb4c72d9bc1`) solving on Winder since 18:11 (runner timeout 7200 s at 20:11); 83 and 38 queued 19:41 (`req_..._24960_d58e8b24`, `req_..._21720_a3cc64b6`), behind two cam_shot solves of another task | **pending** |
+| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | **107 did not converge**: CCX_TIMEOUT on Winder after 7207 s (20:11), increment 1 cut back 5 times to 0.0625, 60 iterations each, 15,057-15,283 contact elements, displacement correction 100 % throughout (`.sta`/`.cvg` in `fe_cache/39dbabb4c72d9bc1`); 83 and 38 queued 19:41 (`req_..._24960_d58e8b24`, `req_..._21720_a3cc64b6`), behind two cam_shot solves of another task | **pending** |
 | two densities at the cycle peak (front slot end, sample 94) | tools/fe converged | CalculiX `f67a2c9891e01fb7` (local, FE-COCK-style flat 3 mm patches, share 0.5, mu 0.2, half the pivot force): **264.9 MPa at (-165.69, 11.63, 15.03), u 0.960, converged +1.3 % h 0.5 -> 0.25 at the peak**, equilibrium ok; stations 262 MPa there (-1.1 %: the station mesh, h 0.5 at the slot end, against the converged h 0.25; the patch shape moves it only -0.01 % here) | pass |
 | stiffness share outer / mid | report, bound kept | outer half solved (`9179c7d874082782`, max disp 0.503 mm at 100 N); mid half queued on Winder 20:08 | **pending** |
 
@@ -140,9 +140,13 @@ format for the pivot and the latched pins (decisions 8, 9; `move3_pins_check.py`
 Left, in this order (all Winder, never local, decision 10):
 1. **Read back the Winder solves whose clients stopped** (this session's clients end with it), each once the runner log
    `C:/PX2work/run2_state/winder_runner.log` shows its `solve done` for that `.inp`. Never relaunch: a re-mesh changes the `.inp`.
-   - frame 107 `femove3_ss_s107` (`39dbabb4c72d9bc1`, started 18:11, runner timeout 7200 s): `python docs/fe/fe_move/move3.py finish truth_107`.
-     If the runner logged a timeout instead, its contact solve needs a longer timeout or a lighter contact (look at the
-     `.sta` in the cache folder first), then queue it once with `move3.py truth 107`.
+   - frame 107 **timed out without converging** (see the checks table). Before queuing it again, find out why: 15k contact
+     elements is far more than two 4.2 x 3 mm slider faces at h 0.5 should give (count the slave/master faces tools/fe
+     selected in `femove3_ss_s107.inp`), and at this frame both sliders sit at the slot ends (front master box reaches
+     x -165.2, the slot end centre is -165.3; rear box -185.2 against the rear stop at -184.8), so the master boxes may take
+     the rounded ends. Likely fix: master boxes clipped to the straight wall (x within the slot's flat part), as FE-MOVE2's
+     frame 107 on the mid plate (converged, 2068 s). If 83 and 38 converge, that points at the slot-end geometry, not the model.
+     A changed case gets a new cache key: queue it once with `move3.py truth 107`.
    - frames 83 / 38 (`femove3_ss_s83`, `femove3_ss_s38`, queued 19:41): `move3.py finish truth_83`, `finish truth_38`.
    - mid stiffness `femove3_stiff_mid_x135p8` (queued 20:08): `move3.py finish femove3_stiff_mid_x135p8`, then
      `python docs/fe/fe_move/move3_share.py` (writes `move3.json` `stiffness_share`; report only, the bound stays).
