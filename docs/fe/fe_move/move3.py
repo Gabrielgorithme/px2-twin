@@ -113,6 +113,12 @@ FRAMES = [38, 83, 107]                  # FE-MOVE / FE-MOVE2's step-6 samples (p
 # copied its groove ball, so both fields sample the rear slot flank on the same discretisation
 PEAK_BALL = dict(at=[-184.86069353453536, 11.92223470081839, 9.04195487165711], r=1.5, h=0.25)
 Y0, Y1 = 10.5, 12.5
+# The STEP plate's slot walls sit 1.2 um below nominal (mesh nodes: 14.8988039, 19.0988039, 2.89880386, 9.09880386).
+# Sliders built at the nominal 14.90 / 2.90 / 9.10 started with a 1.2 um open gap (above CalculiX's default ~1 um
+# contact-generation distance for the linear law: 0 contact elements, sliders free in z, frame 83 diverged) or a 1.2 um
+# overclosure (x 70000 N/mm^3 = 84 MPa preload against a 55 N pin load: frame 107 chattered and timed out). Session 3:
+# the sliders now sit on the STEP's real walls, zero gap.
+DZ_STEP = -0.00119614
 
 
 def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: float = -0.05) -> tuple[dict, float]:
@@ -122,16 +128,16 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
     mu 0.2, driven along x at their bore's horizontal diameter (pitch free), y held on a mid band, pin force 0.5 N1 /
     0.5 N2 (share 0.5) as bearing loads."""
     import study as S
-    zf_bot, h_f, flat_f, bore_rf = 14.90, 4.10, 3.00, 1.50
+    zf_bot, h_f, flat_f, bore_rf = 14.90 + DZ_STEP, 4.10, 3.00, 1.50
     zf_c = zf_bot + h_f / 2.0
     h_r, flat_r, bore_rr = 6.10, 3.00, 2.50
     if n2 >= 0.0:
-        zr_bot = 2.90
+        zr_bot = 2.90 + DZ_STEP
         zr_con = zr_bot
         slave_r = {"box": [[xR - 2.1, 10.0, zr_bot - 0.05], [xR + 2.1, 13.0, zr_bot + 0.25]], "normal": [0, 0, -1.0], "tol": 0.05, "body": 2}
         master_r = {"box": [[xR - 4.5, 10.0, zr_bot - 0.05], [xR + 4.5, 13.0, zr_bot + 0.05]], "normal": [0, 0, 1.0], "tol": 0.05, "body": 0}
     else:
-        zr_top = 9.10
+        zr_top = 9.10 + DZ_STEP
         zr_bot = zr_top - h_r
         zr_con = zr_top
         slave_r = {"box": [[xR - 2.1, 10.0, zr_top - 0.25], [xR + 2.1, 13.0, zr_top + 0.05]], "normal": [0, 0, 1.0], "tol": 0.05, "body": 2}
