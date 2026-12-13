@@ -3164,7 +3164,7 @@
     "Backup zip of every saved file; IgliCoating-MidPlate interference measured and fixed (zero after); spacers black PLA; every 7075 part set to 7075-T6 with masses before/after; strings and cables with a string material and appearance; every saved file listed.",
     "Limb presses into the TPU pad, not the limb retainer, in the CAD and in the twin: overlaps measured before and after (rest, full draw, every twin sample), zero limb-retainer overlap after.",
     "CAD re-read into the twin; every mass/COM/inertia change over 0.5 % listed with the sims that use it, those sims re-run, old vs new shown.",
-    "Colourful display state in SolidWorks: every component coloured, no touching pair sharing a colour (listed), other display states unchanged; a card if no such display state exists.",
+    "Colourful display state in SolidWorks: every component coloured, no touching pair sharing a colour (listed), other display states unchanged.",
     "docs/handoffs/CAD-TOUCH.md with a plain summary first and ## Decisions."
    ]
   },
@@ -3212,12 +3212,13 @@
    "needs_sw": false,
    "deps": [],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py tests/test_twin_ui.py",
-   "title": "Cleaner twin interface (Gabriel 12-13): remove the engineering look, a Fusion-style view cube instead of the orthographic buttons, remove Fade support and the build picker",
+   "title": "Cleaner twin interface (Gabriel 12-13): remove the engineering look, a Fusion-style view cube instead of the orthographic buttons, remove Fade support and the build picker, settings applied at startup",
    "spec": "run2/specs/TWIN-CLEAN-UI.md; run2/DESIGN_LOCK.md",
    "acceptance": [
     "Engineering look gone (button, ENGINEERING, every branch); realistic and FE colours unchanged by numbers.",
     "A view cube (labelled faces; face, edge and corner clicks; follows the camera; home; touch-friendly) replaces the camera buttons; only the Trigger close-up button stays; camera direction after each click checked.",
     "Fade support artefacts and the build picker removed from the interface (p2_sized shown; other builds still in the API); one plain line per build in the handoff.",
+    "Every setting (theme/background, mesh colour and the rest) applied at load as on a click; per setting, set, reload and read the scene's colours to match the control, also on a slow load and phone size.",
     "Only tests of removed controls changed, each listed with his words quoted; test_perf limits kept; docs/handoffs/TWIN-CLEAN-UI.md with a plain summary first and ## Decisions."
    ]
   }

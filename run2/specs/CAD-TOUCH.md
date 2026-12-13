@@ -1,4 +1,4 @@
-# CAD-TOUCH: small CAD touch-ups and the twin's colourful look
+# CAD-TOUCH: small CAD touch-ups and the colourful display state
 
 Gabriel 12-13, his words: "Small cad touchups :
  Iglicoating interferes with midplate
@@ -44,11 +44,9 @@ show what moves.
 - Re-read the CAD into the twin (`tools/cad_sync.py` and the steps it needs) so masses and materials follow. Report
   every mass, centre of mass or inertia that changes by more than 0.5 %, and say whether any simulation uses it (the shot
   dynamics uses the cams' inertia). Re-run any simulation whose input changed. If a result moves, show old vs new.
-- **Colourful mode (in SolidWorks, not the twin).** His "Colorful mode" is listed with the CAD touch-ups, and the
-  twin has no such mode (its multi-colour look, "engineering", is being removed at his request). So it is most likely
-  a display state of his assembly. Look for a display state with per-part colours in the top assembly and
-  sub-assemblies. In it, give every component a colour, including recently added ones, so that components that touch or
+- **Colourful display state (in SolidWorks).** His "Colorful" display state of the assembly (and its sub-assemblies, if
+  they have one). In it, give every component a colour, including recently added ones, so that components that touch or
   sit next to each other differ (graph colouring over mates or interference proximity, with a fixed palette). The other
-  display states stay unchanged. If no such display state exists, stop that item and ask with a short card.
+  display states stay unchanged. Gabriel confirmed 12-13: "Yes, colorful is a display state in Solidworks".
 
 Hand in `docs/handoffs/CAD-TOUCH.md`: a plain summary first, the table of edits and masses, then `## Decisions`.

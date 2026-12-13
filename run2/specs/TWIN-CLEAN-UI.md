@@ -33,6 +33,16 @@ He doesn't know what they are. p2_sized is the current, sized design (the defaul
 variants kept for comparison. Remove the picker from the interface and show p2_sized. Keep the other builds available
 through the API (tests and studies use them). Write one plain line per build in the handoff, so he knows what they were.
 
+## 5. Settings applied at startup
+Gabriel 12-13: "at startup the settings aren't respected, like it starts in dark mode but the background is white, starts
+with black mesh but it displays white, gets only updated when I click the option again".
+Every saved or default setting (dark/light theme and background, mesh colour Off/Auto/Black/White, and every other
+option the interface keeps) must be applied to the scene at load, not only when its control is clicked. Find why
+(controls restored after the scene's first draw, a handler never run on load, a race with the GLB loading). Fix it once
+for all settings: one apply-all on load that runs the same code as a click. Prove it with numbers for each setting: set
+it, reload, read the background colour and the mesh line colour from the scene, and check they match the control,
+including on a slow load and on the phone size.
+
 ## Rules
 - Tests that check removed controls change with his request: drop or adapt only those parts, quote his words in the
   commit, and list each test change in the handoff. No limit changes.
