@@ -1,0 +1,128 @@
+{
+ "step": "docs/fe/inputs/LeftCam_2026-12-12_b.step",
+ "box": [
+  -9,
+  6,
+  5,
+  19,
+  -1.2,
+  1.4
+ ],
+ "rho_mm": 0.03,
+ "n_edges": 50,
+ "flagged": [
+  {
+   "edge": 504,
+   "length_mm": 0.2183,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    -1.449,
+    11.34,
+    -0.005
+   ],
+   "wedge_max_deg": 105.0,
+   "at_max": [
+    -1.373,
+    11.298,
+    -0.014
+   ]
+  },
+  {
+   "edge": 506,
+   "length_mm": 0.2522,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    -2.484,
+    12.674,
+    0.103
+   ],
+   "wedge_max_deg": 105.0,
+   "at_max": [
+    -2.513,
+    12.796,
+    0.117
+   ]
+  },
+  {
+   "edge": 158,
+   "length_mm": 0.1,
+   "wedge_min_deg": 180.0,
+   "at_min": [
+    -1.31,
+    10.922,
+    -0.51
+   ],
+   "wedge_max_deg": 180.0,
+   "at_max": [
+    -1.31,
+    10.922,
+    -0.51
+   ]
+  },
+  {
+   "edge": 22,
+   "length_mm": 0.0933,
+   "wedge_min_deg": 270.0,
+   "at_min": [
+    0.55,
+    7.219,
+    0.622
+   ],
+   "wedge_max_deg": 270.0,
+   "at_max": [
+    0.55,
+    7.219,
+    0.622
+   ]
+  },
+  {
+   "edge": 26,
+   "length_mm": 0.1703,
+   "wedge_min_deg": 270.0,
+   "at_min": [
+    0.554,
+    7.319,
+    0.608
+   ],
+   "wedge_max_deg": 270.0,
+   "at_max": [
+    0.554,
+    7.319,
+    0.608
+   ]
+  },
+  {
+   "edge": 343,
+   "length_mm": 0.0069,
+   "wedge_min_deg": 277.5,
+   "at_min": [
+    -0.687,
+    18.362,
+    0.6
+   ],
+   "wedge_max_deg": 277.5,
+   "at_max": [
+    -0.687,
+    18.362,
+    0.6
+   ]
+  },
+  {
+   "edge": 424,
+   "length_mm": 0.0069,
+   "wedge_min_deg": 277.5,
+   "at_min": [
+    0.564,
+    7.478,
+    0.6
+   ],
+   "wedge_max_deg": 277.5,
+   "at_max": [
+    0.564,
+    7.478,
+    0.6
+   ]
+  }
+ ],
+ "label": "geometry check of the CAD (STEP), not a simulation"
+}
