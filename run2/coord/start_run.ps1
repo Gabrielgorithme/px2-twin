@@ -31,7 +31,7 @@ if (Test-Path $alive) {
 }
 if (-not $fresh) {
     Write-Log 'starting the Winder FE runner'
-    Start-Process $py -ArgumentList '-I', 'C:\PX2work\main\run2\coord\winder_runner.py' -WindowStyle Minimized
+    Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\PX2work\main\run2\coord\keep_runner.ps1'
     Start-Sleep -Seconds 8
 }
 
