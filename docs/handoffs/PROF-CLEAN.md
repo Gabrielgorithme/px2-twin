@@ -32,8 +32,12 @@ counts and times below are `measured` on the MSI on 12-13 (shared PC, other agen
 ### Numbers
 | | before (old code / `PX2_KEEP_PROFILE=1`) | after |
 |---|---|---|
-| profiles left in `scratch/` by one run of `test_perf.py` | 1 (93 MB, run A 07:31-07:53, kept with the variable) | FINAL_COUNT |
-| `scratch/` profiles of this worktree at the start | 0 | |
+| profiles left in `scratch/` by one run of `test_perf.py` | 1 (93 MB; run A 07:31-07:53, kept with the variable) | 0 |
+| profiles left by the whole targeted run (test_perf, test_fe_tex, test_string_wrap, 08:00-08:26) | 3 | 0 |
+| profiles left by this session's probes (2 x comp, 4 x race) | 6 | 0 (`profile_removed: true` each) |
+
+Test time: test_perf's browser test took 416 s (run A, profile kept) and 401 s (final run, profile removed). The
+removal takes well under a second, inside the noise.
 
 The 98 GB of old profiles in the main checkout are the coordinator's (`run2/coord/clean_profiles.py`): not touched.
 
@@ -69,10 +73,25 @@ test_perf's own desktop page (`?perfcheck=1`), an init script wrapping `FEStress
 test edit): **early** makes every field load wait for its moving lines, so they are in before the count; **late** holds
 the lines until the page's report is written. The report is judged with test_perf's own `_assert_report` and limits.
 
-RACE_TABLE
+| run | code | lines landed | FE programs (limit 4) | FE compiles seen | fe_on_vs_off (limit 1.15) | b / c median ms | `_assert_report` |
+|---|---|---|---|---|---|---|---|
+| early 07:57 | fix | before the first FE compile (t 51.5 s) | 4 | 1, 1m, 1, 1m | 1.037 | 217 / 225 | pass |
+| late 08:06 | fix | after the report (t 168 s) | 4 | 1, 1m, 1, 1m | **1.169** | 191 / 223 | **fail on the ratio** (final pytest running beside it) |
+| late 08:26 | fix | after the report (t 150 s) | 4 | 1, 1m, 1, 1m | 1.130 | 177 / 200 | pass |
+| late 08:33 | pre-fix fe_stress.js (put back after) | after the report | 4 | 1, 1, 1, 1 | 0.922 | 194 / 179 | pass |
+| TWIN-GAB5 01:20-02:16 | pre-fix, lines early | before the count | **5** (3 of 3 runs) | + realistic FE_MODE 3 | | | fail on programs |
+
+The two `fe: false` compiles after the report (`px2-fe-1`, `px2-fe-2`) are the scale15 check's own materials.
+The program count holds at 4 both ways with the fix. **The frame ratio is not settled**: the late runs with the fix
+read 1.169 and 1.130 against 1.15, the one pre-fix late run 0.922, the early run 1.037. The FE-off median alone moved
+from 177 to 217 ms between runs, so one run each cannot separate the shared program's cost from the PC's load; but
+the FE-on medians with the fix (200-225 ms) sit above the pre-fix one (179 ms). See Next steps.
 
 ## Tests
-FINAL_TESTS
+`python -m pytest -q -rA tests/test_line_endings.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py
+px2_twin/web/3d/test_string_wrap.py px2_twin/web/3d/checks/test_profile_clean.py px2_twin/web/3d/checks/test_browser_lock.py`
+(the px2-twin venv, 08:00-08:26, fix in): **37 passed, 0 failed**; 0 profiles left after it.
+Run A (07:31-07:53, `PX2_KEEP_PROFILE=1`, fix in): test_perf.py passed.
 
 ## Decisions
 1. **One guarded helper, used by every profile maker in `scratch/`** (`remove_profile` in browser_life.py), rather than
@@ -87,6 +106,18 @@ FINAL_TESTS
    baked program when the moving one takes over (other display-mesh parts without moving lines still need the baked
    one, and the engineering look would add its own mode-3 program) or loading the lines before the count (not a fix:
    forbidden). Cost: the baked branch carries the moving declarations (two unused samplers bound to three's empty
-   texture, one unused attribute); test_perf's FE-on/off frame ratio stays within its limit (numbers above).
+   texture, one unused attribute). Whether that costs frame time on SwiftShader is still open (table above, Next steps).
 4. **Started from the coordinator's message** (12-13, main `23e6630d`, spec part 2 back in this task) after checking
    main's spec text; merged main first.
+
+## Next steps
+Part 1 is done. Part 2's program count is fixed and proved both ways. What is left is the frame cost of the fix:
+1. Measure it in one page, interleaved as fe_check's 9e does: the display-mesh parts drawn with `px2-fe-1m` (uFeMv 0)
+   against plain `FE_MODE 1` flat, same sample, 10 rounds, median frame ms. If it is under about 3 %, the 1.13-1.17
+   readings are the PC's noise: write that down with the number.
+2. If it costs more: SwiftShader probably runs both branches under lane masks. Make the baked branch cheap inside the
+   same program: no texel fetch outside the pin loop (the `nWin` fetch in `feMoving` is the only one), so a baked
+   material (`uFeMvPins` 0) leaves the moving code before any fetch.
+3. Re-run `scratch/profclean/race_probe.py early|late <server_url>` (server: `python -m uvicorn
+   px2_twin.api.server:app --port 8977`, warm-up 2-15 min) and the targeted tests above. The probe results are in
+   `scratch/profclean/race_*.json` (git-ignored).
