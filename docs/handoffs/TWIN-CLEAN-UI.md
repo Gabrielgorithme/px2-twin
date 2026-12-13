@@ -128,6 +128,22 @@ Same for the Model/mesh picking option I'm not sure if I need it".
   the current view (`S.view`); its pose checks are unchanged.
 - test_perf: no change, limits kept.
 
+## Proposals: always-visible caveats that could become click-to-explain (not changed here)
+
+Gabriel 12-13 (via the coordinator): warnings "should be explained if I click on it but not put a bunch of text all
+over the interface". This task adds no always-visible text: the view cube shows only its face labels, and the home
+button explains itself on hover (`title`). The `≈` mark (`fe_accuracy.js`) already works this way: a small mark, its note
+on hover or tap. These existing texts are always on screen and could become a small mark with the same text on click or
+tap, losing no honesty:
+- FE contour legend (`fe_stress.js contourHtml`): the scaling status sentence (`sc.reason`) plus
+  `FIXED_LOAD_NOTE` ("the colour is for this one fixed load: it does not follow the cycle") -> a coloured status badge
+  (ok / warn / fail kept), the sentence on click.
+- FE part panel (`fe_stress.js` meta block): `FE_MV_NOTE` ("under the pin the picture is the FE load patch ...") -> a
+  `≈`-style mark beside "Scaling".
+- Legend footer "others: effort colour" and the "not converged" swatch caption -> a legend `?` mark.
+- Status badges row (`#geom-badge`, `#mesh-badge`, `#run-badge`, `#nv-badge`): their long states could shorten to a
+  coloured dot with the full text on click (the "simulated on assumed inputs" line is already a tooltip on the PX2 name).
+
 ## Next steps
 
 Done and committed: all five items, the probe (`ws_v/a/boot_check.js`), `test_va_boot.py`, this handoff. Measured on the
