@@ -3133,6 +3133,21 @@
     "docs/handles/3d/REAR_HANDLE_3D.md with one plain sentence per concept on how you cock and shoot, then mass, arm clearance, latch and how it is made.",
     "Nothing applied to the CAD, the twin, a test or a limit; docs/handoffs/REAR-HANDLE-3D.md with a plain summary first and ## Decisions."
    ]
+  },
+  {
+   "id": "FE-AUTOREF",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py",
+   "title": "FE tools refine the mesh by themselves (Gabriel 12-13: \"Yes go ahead and have it queued\"): opt-in adaptive solve, no hand-placed tubes",
+   "spec": "run2/specs/FE-AUTOREF.md; docs/fe/CALCULIX.md; docs/handoffs/FE-CAM.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "fe.solve(..., adapt=...) loops solve / per-element error estimate / gmsh size field / re-solve until the peak in peak_in changes by 3 % or less; singular corners reported as not_converged; per-round cache; off by default, existing keys unchanged.",
+    "Kirsch hole and a known-Kt fillet converge with no hand refinement; FE-1212 trial 13's shot case and one FE-CAM case reach the hand-tuned converged peaks within 3 % at the same places, with time and memory reported.",
+    "No limit, threshold or test expectation changed; CALCULIX.md adaptive section; docs/handoffs/FE-AUTOREF.md with a plain summary first and ## Decisions."
+   ]
   }
  ]
 }
