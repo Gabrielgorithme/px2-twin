@@ -167,6 +167,13 @@ def _summary(r: dict) -> str:
     if r.get("peak_cpress") is not None:
         L.append(f" contact    : peak pressure {r['peak_cpress']:.1f} MPa, max penetration {r['max_penetration']:.2g} mm")
     L.append(" scaling    : " + ("linear: stresses scale with the load" if r["linear"] else "NOT linear (contact, plasticity or large displacement): re-run for another load"))
+    ad = r.get("adapt")
+    if ad:
+        L.append(f" adaptive   : {len(ad['rounds'])} rounds, {ad['total_s']:.0f} s in all, max {ad['max_nodes_used']} nodes, "
+                 f"max ccx memory {ad['max_mem_GB']:.2f} GB; rounds " + ", ".join(x["key"] for x in ad["rounds"]))
+        for nc in ad.get("not_converged") or []:
+            if str(nc.get("where", "")).startswith("adaptive"):
+                L.append(f" singular   : at {_v(nc['at_B'])} mm, {nc['values_MPa']} MPa as h shrinks: not_converged, masked")
     L.append(f" cost       : {r['n_solves']} solve(s), {r['solve_s']:.1f} s in CalculiX, {r['total_s']:.1f} s in all, peak memory {r['mem_GB']:.2f} GB")
     L.append(f" files      : {r['dir']} (log.txt, fields.npz, {r['name']}.inp/.frd)")
     for w in r.get("warnings") or []:
@@ -383,13 +390,21 @@ def load(key: str) -> Result:
 
 
 def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = False, background: bool = False,
-          timeout_s: float = 3600.0) -> Result:
+          timeout_s: float = 3600.0, adapt=None) -> Result:
     """One call from a case to its results. Prints about ten lines (unless quiet) and returns a Result.
 
     where: "winder" (default) or "local". cache: an unchanged case returns at once from the cache.
     background: start the solve in a separate process and return at once ({"status": "running", "progress": file});
     call solve(case) again later to get the result.
+    adapt: None (default, off) or True / a dict of settings (tools/fe/adapt.py DEFAULT_ADAPT): refine the mesh by
+    itself, round after round, until the peak in peak_in changes by tol_pct (3 %) or less; singular corners are
+    reported in r["not_converged"]; each round is its own cached solve; r["adapt"] holds the rounds.
     """
+    if adapt:
+        if background:
+            raise FEError("adapt= runs its rounds in this process: run the script itself in the background instead")
+        from .adapt import solve_adaptive
+        return solve_adaptive(case, adapt, where=where, cache=cache, quiet=quiet, timeout_s=timeout_s)
     t0 = time.time()
     c = normalise(case)
     key = cache_key(c, where)

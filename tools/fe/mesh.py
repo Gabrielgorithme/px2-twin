@@ -123,6 +123,11 @@ def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: fl
             i = f.add("MathEval")
             f.setString(i, "F", expr)
             ids.append(i)
+        hmin_sf = None
+        if c.get("size_field"):   # adaptive round (tools/fe/adapt.py): a size per node of the previous round's mesh
+            from .adapt import add_size_field
+            sid, hmin_sf = add_size_field(gmsh, c["size_field"], k)
+            ids.append(sid)
         if ids:
             fm = f.add("Min")
             f.setNumbers(fm, "FieldsList", ids)
@@ -130,7 +135,8 @@ def _build_mesh(c: dict, h: float | None, balls: list[dict], threads: int, k: fl
         gmsh.option.setNumber("Mesh.MeshSizeMax", h * k)
         # curvature sizing reads every facet of a twin part as a curve (5x the nodes): off for parts
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0 if "part" in c["geometry"] else c.get("curvature", 12))
-        gmsh.option.setNumber("Mesh.MeshSizeMin", min([h / 10.0] + [b["h"] * 0.7 for b in balls]))
+        gmsh.option.setNumber("Mesh.MeshSizeMin", min([h / 10.0] + [b["h"] * 0.7 for b in balls]
+                                                      + ([0.7 * hmin_sf] if hmin_sf else [])))
         gmsh.option.setNumber("Mesh.ElementOrder", 2)
         sol = c.get("second_order_linear", 1 if "part" in c["geometry"] else 0)
         hoo = c.get("high_order_optimize", 0 if "part" in c["geometry"] else 2)

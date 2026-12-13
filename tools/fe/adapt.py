@@ -1,0 +1,278 @@
+"""tools/fe adaptive refinement (FE-AUTOREF): fe.solve(case, adapt=True) refines the mesh by itself.
+
+Loop: solve -> error estimate per element -> a gmsh background size field (a size at each corner node of the last
+round's mesh, read by gmsh's PostView field) -> re-solve, until the peak inside `peak_in` changes by `tol_pct` (3 %)
+or less between the last two rounds at the same place, with the mesh there verifiably finer. Every round is an
+ordinary fe.solve() of the case plus a `size_field` key (the sha of the size file), so each round has its own
+input-hash cache entry; the size file itself lives in <cache>/_sizefields/<sha>.npz. Off by default: without
+adapt= nothing here runs and no case key changes.
+
+Error estimate (per element e, from the round's nodal von Mises): g_e = max - min of vm over its 10 nodes (the stress
+change across one element, a gradient x h measure) and s_e = max vm on its nodes. Elements that can hold the peak
+(any node inside peak_in, away from clamped faces and from registered not_converged spots, s_e >= frac x peak) get
+h_new = h_e x sqrt(tau x peak / g_e), clipped to [h_e / 4, h_e]; the elements around the current peak are always
+halved (so two rounds are a real two-density check); nothing goes below h_min. The node sizes are then graded so
+the size grows by at most `grade` mm per mm away from a fine spot.
+
+A peak that keeps rising at the same place while h shrinks (three rounds, the rise not shrinking: a sharp corner,
+stress ~ r^(lambda - 1)) is not chased: it is recorded as not_converged (at_B, radius_mm, values_MPa), masked, and
+the loop goes on with the next peak.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+
+from .case import FEError, cache_key, normalise, settings
+
+DEFAULT_ADAPT = dict(tol_pct=3.0, max_rounds=7, h_min=None, frac=0.6, tau=0.03, grade=0.4, max_nodes=700_000,
+                     min_cut=0.25, peak_halo=3.0, singular_ratio=0.6)
+_EDGES = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
+
+
+def _sf_dir() -> Path:
+    return settings()["cache"] / "_sizefields"
+
+
+def add_size_field(gmsh, sha: str, k: float = 1.0) -> tuple[int, float]:
+    """Add the size field <cache>/_sizefields/<sha>.npz as a gmsh PostView field. Returns (field id, smallest size)."""
+    p = _sf_dir() / f"{sha}.npz"
+    if not p.is_file():
+        raise FEError(f"adaptive size field {sha} not found in {p.parent} (its round must be re-run from round 0)")
+    with np.load(p) as z:
+        xyz = z["xyz"].astype(np.float64)        # (M, 4, 3) corner coordinates
+        hh = z["h"].astype(np.float64) * k       # (M, 4) size at each corner
+    v = gmsh.view.add("px2_adapt_size")
+    data = np.concatenate([xyz[:, :, 0], xyz[:, :, 1], xyz[:, :, 2], hh], axis=1).ravel()
+    gmsh.view.addListData(v, "SS", len(hh), data.tolist())
+    f = gmsh.model.mesh.field
+    i = f.add("PostView")
+    f.setNumber(i, "ViewTag", v)
+    return i, float(hh.min())
+
+
+def _save_size_field(xyz: np.ndarray, hh: np.ndarray) -> str:
+    xyz = np.ascontiguousarray(xyz, np.float32)
+    hh = np.ascontiguousarray(hh, np.float32)
+    sha = hashlib.sha256(xyz.tobytes() + hh.tobytes()).hexdigest()[:16]
+    d = _sf_dir()
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / f"{sha}.npz"
+    if not p.is_file():
+        tmp = d / f"{sha}.tmp.npz"
+        np.savez_compressed(tmp, xyz=xyz, h=hh)
+        tmp.replace(p)
+    return sha
+
+
+def _elem_h(nodes: np.ndarray, tets: np.ndarray) -> np.ndarray:
+    c = nodes[tets[:, :4]]
+    return np.mean([np.linalg.norm(c[:, i] - c[:, j], axis=1) for i, j in _EDGES], axis=0)
+
+
+def _peak_zone_mask(c: dict, mesh, skip: float) -> np.ndarray:
+    """Nodes where the peak may be read: the same rule as api._peak (peak_in, clamp skip, not_converged)."""
+    from scipy.spatial import cKDTree
+
+    from .api import _nc_fe_node_mask
+    from .mesh import fix_nodes_or_fail, node_mask
+
+    X = mesh.nodes
+    ok = ~_nc_fe_node_mask(X, c.get("not_converged"))
+    if c["peak_in"]:
+        ok &= node_mask(X, c["peak_in"])
+    lists = [fix_nodes_or_fail(mesh, fx["on"], f"fix {i}") for i, fx in enumerate(c["fix"]) if len(fx["dofs"]) >= 2]
+    if lists:
+        ids = np.unique(np.concatenate(lists))
+        if skip > 0:
+            ok &= cKDTree(X[ids]).query(X)[0] > skip
+    return ok
+
+
+def size_field_from(c: dict, r, a: dict, h_min: float, halo_on: bool = True) -> tuple[str, dict]:
+    """The next round's size field from round result r. Returns (sha, stats)."""
+    from .mesh import finish
+
+    f = r.fields()
+    nodes, tets, vm = f["nodes"].astype(np.float64), f["tets"].astype(np.int64), f["vm"].astype(np.float64)
+    mesh = finish(nodes, tets, f["body"])
+    he = _elem_h(nodes, tets)
+    peak = float(r["peak_vm"])
+    zone = _peak_zone_mask(c, mesh, float(r["clamp_skip"]))
+    vt = vm[tets]
+    s_e = np.nanmax(vt, axis=1)
+    g_e = np.nanmax(vt, axis=1) - np.nanmin(vt, axis=1)
+    cand = zone[tets].any(1) & (s_e >= a["frac"] * peak)
+    fac = np.ones(len(tets))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        want = np.sqrt(a["tau"] * peak / np.maximum(g_e, 1e-12))
+    fac[cand] = np.clip(want[cand], a["min_cut"], 1.0)
+    # always halve around the current peak: two rounds are then a real two-density check
+    pk = np.asarray(r["peak_at"], float)
+    halo = max(a["peak_halo"] * float(r["h_at_peak"]), 1e-9)
+    near = (np.linalg.norm(nodes[tets[:, :4]].mean(1) - pk, axis=1) <= halo) & halo_on
+    fac[near] = np.minimum(fac[near], 0.5)
+    ht = np.maximum(he * fac, h_min)
+    # node sizes: smallest wanted size of the elements around each corner node, then graded
+    corner = tets[:, :4]
+    hn = np.full(len(nodes), np.inf)
+    np.minimum.at(hn, corner.ravel(), np.repeat(ht, 4))
+    e = np.unique(np.sort(np.concatenate([corner[:, [i, j]] for i, j in _EDGES]), axis=1), axis=0)
+    L = np.linalg.norm(nodes[e[:, 0]] - nodes[e[:, 1]], axis=1)
+    for _ in range(200):
+        old = hn.copy()
+        np.minimum.at(hn, e[:, 0], hn[e[:, 1]] + a["grade"] * L)
+        np.minimum.at(hn, e[:, 1], hn[e[:, 0]] + a["grade"] * L)
+        if np.array_equal(old, hn):
+            break
+    hn = np.minimum(hn, float(r["h"]))
+    # node-count estimate: each old element splits into (h_e / h_new)^3 elements; C3D10 ~ 1.6 nodes per element
+    h_new_e = hn[corner].mean(1)
+    est_elems = float(np.sum(np.clip(he / h_new_e, 1.0, None) ** 3))
+    sha = _save_size_field(nodes[corner], hn[corner])
+    st = dict(n_candidates=int(cand.sum()), h_min_field=float(hn.min()),
+              est_nodes=int(1.6 * est_elems), h_peak_next=float(hn[corner[near]].min()) if near.any() else None)
+    del f, mesh, vt
+    return sha, st
+
+
+def _same_place(a: dict, b: dict) -> bool:
+    d = float(np.linalg.norm(np.asarray(a["peak_at"]) - np.asarray(b["peak_at"])))
+    return d <= max(3.0 * float(a["h_at_peak"]), 2.0 * float(b["h_at_peak"]), 1e-6)
+
+
+def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True, quiet: bool = False,
+                   timeout_s: float = 3600.0):
+    """The adaptive loop (see the module doc). Returns the last round's Result with r["adapt"] (the rounds, the
+    verdict, the not_converged spots) and r["converged"], r["convergence"], r["change_pct"] set from the loop."""
+    from .api import Result, _summary, load, solve
+
+    t0 = time.time()
+    a = dict(DEFAULT_ADAPT, **(adapt if isinstance(adapt, dict) else {}))
+    unknown = set(a) - set(DEFAULT_ADAPT)
+    if unknown:
+        raise FEError(f"unknown adapt key(s) {sorted(unknown)}; allowed: {', '.join(sorted(DEFAULT_ADAPT))}")
+    base = dict(case, converge=False)
+    base.pop("h_peak", None)
+    c0 = normalise(base)
+    if c0.get("size_field"):
+        raise FEError("adapt= builds its own size_field: do not pass one in the case")
+    # the whole loop's record, keyed by the base case + adapt settings: a rerun replays it from the round caches
+    akey = hashlib.sha256(json.dumps([cache_key(c0, where), a], sort_keys=True).encode()).hexdigest()[:16]
+    adir = settings()["cache"] / "_adapt" / akey
+    aj = adir / "adapt.json"
+    if cache and aj.is_file():
+        rec = json.loads(aj.read_text(encoding="utf-8"))
+        if (settings()["cache"] / rec["final_key"] / "result.json").is_file():
+            r = load(rec["final_key"])
+            _apply(r, rec)
+            if not quiet:
+                print(_summary(r) + "\n (adaptive record replayed from cache)")
+            return r
+
+    rounds: list[dict] = []
+    nc: list[dict] = list(c0.get("not_converged") or [])
+    streak: list[dict] = []            # rounds whose peak sits at the same place as the last one
+    status, reason = "not_converged", "max_rounds reached"
+    h_min = a["h_min"]
+    sha = None
+    r = None
+    for k in range(int(a["max_rounds"])):
+        just_masked = False
+        ck = dict(base)
+        if sha:
+            ck["size_field"] = sha
+            if c0["h"] is None:
+                ck["h"] = h_glob
+        if nc:
+            ck["not_converged"] = nc
+        r = solve(ck, where=where, cache=cache, quiet=True, timeout_s=timeout_s)
+        if r.get("status") != "ok":
+            raise FEError(f"adaptive round {k} did not finish: {r.get('status')}")
+        if k == 0:
+            h_glob = float(r["h"])
+            if h_min is None:
+                h_min = max(h_glob / 100.0, 0.005)
+        row = dict(round=k, key=r["key"], n_nodes=r["n_nodes"], n_elements=r["n_elements"], peak_vm=r["peak_vm"],
+                   peak_at=r["peak_at"], h_at_peak=r["h_at_peak"], solve_s=r["solve_s"], total_s=r["total_s"],
+                   mem_GB=r["mem_GB"], cached=bool(r.get("cached")), change_pct=None, same_place=None)
+        if rounds:
+            prev = rounds[-1]
+            row["change_pct"] = 100.0 * (row["peak_vm"] - prev["peak_vm"]) / row["peak_vm"]
+            row["same_place"] = _same_place(prev, row)
+            streak = (streak + [row]) if row["same_place"] else [row]
+        else:
+            streak = [row]
+        rounds.append(row)
+        if not quiet:
+            ch = f"{row['change_pct']:+.2f} %" if row["change_pct"] is not None else "-"
+            print(f"[adapt] round {k} [{row['key']}] {row['n_nodes']} nodes, peak {row['peak_vm']:.1f} MPa at "
+                  f"({', '.join(f'{v:.2f}' for v in row['peak_at'])}), h {row['h_at_peak']:.3g} mm, change {ch}, "
+                  f"{row['total_s']:.0f} s, {row['mem_GB']:.2f} GB" + (" (cached)" if row["cached"] else ""), flush=True)
+        if len(streak) >= 2:
+            p_, q_ = streak[-2], streak[-1]
+            finer = q_["h_at_peak"] < 0.9 * p_["h_at_peak"]
+            if finer and abs(q_["change_pct"]) <= a["tol_pct"]:
+                status, reason = "converged", (f"{q_['change_pct']:+.2f} % from h {p_['h_at_peak']:.3g} to "
+                                               f"{q_['h_at_peak']:.3g} mm at the peak (tol {a['tol_pct']:g} %)")
+                break
+            if len(streak) >= 3:
+                c1, c2 = streak[-2]["change_pct"], streak[-1]["change_pct"]
+                if c1 > a["tol_pct"] and c2 > a["tol_pct"] and c2 >= a["singular_ratio"] * c1:
+                    ent = dict(where="adaptive: peak keeps rising as h shrinks (sharp corner, singular)",
+                               at_B=[float(v) for v in q_["peak_at"]],
+                               radius_mm=float(max(2.0 * streak[-2]["h_at_peak"], 3.0 * q_["h_at_peak"])),
+                               values_MPa=[round(float(s["peak_vm"]), 2) for s in streak],
+                               h_mm=[round(float(s["h_at_peak"]), 4) for s in streak],
+                               note="not chased: registered and masked by tools/fe adapt")
+                    nc.append(ent)
+                    streak = []
+                    just_masked = True
+                    if not quiet:
+                        print(f"[adapt] singular spot at {ent['at_B']}: {ent['values_MPa']} MPa -> not_converged, masked")
+            if streak and q_["h_at_peak"] <= 1.2 * h_min and len(streak) >= 2:
+                status, reason = "not_converged", f"h_min {h_min:.3g} mm reached at the peak without converging"
+                break
+        if k == int(a["max_rounds"]) - 1:
+            break
+        c_r = normalise(dict(ck, not_converged=nc) if nc else ck)
+        sha, st = size_field_from(c_r, r, a, h_min, halo_on=not just_masked)
+        rounds[-1]["next"] = st
+        if st["est_nodes"] > a["max_nodes"]:
+            status, reason = "not_converged", (f"next round would need ~{st['est_nodes']} nodes (max_nodes "
+                                               f"{a['max_nodes']}): stopped")
+            break
+    for ent in nc:   # a peak read just outside a masked singular spot is the tail of that singularity, say so
+        if str(ent.get("where", "")).startswith("adaptive") and np.linalg.norm(
+                np.subtract(r["peak_at"], ent["at_B"])) <= 1.5 * float(ent["radius_mm"]):
+            reason += (f"; the peak sits {np.linalg.norm(np.subtract(r['peak_at'], ent['at_B'])):.2f} mm from the "
+                       f"singular spot at {[round(v, 2) for v in ent['at_B']]} (its tail, not a fillet value)")
+    rec = dict(format="px2.fe_adapt", version="1.0", adapt=a, h_min=h_min, status=status, reason=reason,
+               converged=status == "converged", rounds=rounds, not_converged=nc, final_key=r["key"],
+               total_s=time.time() - t0 if not all(x["cached"] for x in rounds) else sum(x["total_s"] for x in rounds),
+               max_mem_GB=max(x["mem_GB"] for x in rounds), max_nodes_used=max(x["n_nodes"] for x in rounds))
+    adir.mkdir(parents=True, exist_ok=True)
+    tmp = adir / "adapt.tmp"
+    tmp.write_text(json.dumps(rec, indent=1), encoding="utf-8", newline="\n")
+    tmp.replace(aj)
+    _apply(r, rec)
+    if not quiet:
+        print(_summary(r))
+    return r
+
+
+def _apply(r, rec: dict) -> None:
+    rd = rec["rounds"]
+    r["adapt"] = rec
+    r["converged"] = rec["converged"]
+    r["change_pct"] = rd[-1]["change_pct"]
+    r["n_solves"] = len(rd)
+    r["convergence"] = ("adaptive: " + ("converged, " if rec["converged"] else "NOT converged, ") + rec["reason"]
+                        + f"; {len(rd)} rounds, peaks " + " -> ".join(f"{x['peak_vm']:.1f}" for x in rd) + " MPa")
+    if rec["not_converged"]:
+        r["not_converged"] = rec["not_converged"]
