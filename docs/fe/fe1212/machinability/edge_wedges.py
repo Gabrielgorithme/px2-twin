@@ -10,6 +10,7 @@ Usage: python docs/fe/fe1212/machinability/edge_wedges.py <step> <out.json> [xmi
 import json
 import math
 import sys
+import time
 
 import gmsh
 import numpy as np
@@ -31,6 +32,7 @@ def main():
     vols = gmsh.model.getEntities(3)
     vtag = vols[0][1]
     rows = []
+    t0 = time.time()
     for _, et in gmsh.model.getEntities(1):
         bb = gmsh.model.getBoundingBox(1, et)
         if bb[3] < box[0] or bb[0] > box[1] or bb[4] < box[2] or bb[1] > box[3] or bb[5] < box[4] or bb[2] > box[5]:
@@ -61,6 +63,7 @@ def main():
                          at_min=[round(float(v), 3) for v in at_min] if at_min is not None else None,
                          wedge_max_deg=round(wmax, 1),
                          at_max=[round(float(v), 3) for v in at_max] if at_max is not None else None))
+        print("edge", et, "wmin", round(wmin, 1), "wmax", round(wmax, 1), "t", round(time.time() - t0, 1), flush=True)
     gmsh.finalize()
     flag = [r for r in rows if r["wedge_min_deg"] < WMIN or r["wedge_max_deg"] > 360 - WMIN or r["length_mm"] < LMIN]
     res = dict(step=step, box=box, rho_mm=RHO, n_edges=len(rows), flagged=sorted(flag, key=lambda r: r["wedge_min_deg"]),
