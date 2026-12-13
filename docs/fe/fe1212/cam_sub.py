@@ -38,6 +38,10 @@ ZB0 = float(R.Z_B0)
 Z_LO, Z_HI = ZB0 - 5.0, ZB0 + 6.0  # beyond the cam's faces: only the side planes and the cylinder cut
 BOX = [[-67.5, 66.0, Z_LO], [-61.5, 74.0, Z_HI]]       # frame B, around the floor/lobe line (-63.5, 71.8)..(-65.8, 67.3)
 BOX_OUT = [[-68.5, 65.0, Z_LO], [-60.5, 75.0, Z_HI]]   # every side plane 1 mm further out
+if os.environ.get("PX2_SUB_BOX"):  # session 15: "x0,y0,x1,y1" frame B; density B in the 6 x 8 mm box needs > 9 GB
+    _bx = [float(v) for v in os.environ["PX2_SUB_BOX"].split(",")]
+    BOX = [[_bx[0], _bx[1], Z_LO], [_bx[2], _bx[3], Z_HI]]
+    BOX_OUT = [[_bx[0] - 1.0, _bx[1] - 1.0, Z_LO], [_bx[2] + 1.0, _bx[3] + 1.0, Z_HI]]
 R_H1CUT = 8.1
 SUB_SPOTS = ("floor_lobe_R02", "corner1_new", "r22_corner1")
 
@@ -160,7 +164,10 @@ def make_sub(name: str, gkey: str, box: list, balls: list[dict]) -> dict:
         name=name,
         geometry={"py": "docs.fe.fe1212.cam_sub:build_cam_sub", "args": {"step": R.CAM_STEP, "box": box}},
         material="7075-T6", h=0.6, h_peak=None, curvature=0, second_order_linear=1, high_order_optimize=0,
-        refine=balls, fields=R.mesh_fields() + surface_tubes(2 * balls[0]["h"]),
+        # session 15: PX2_SUB_TUBES_A=1 keeps density A's tubes for B (B halves h in the balls only): halving the
+        # tubes along the whole round took B past 9 GB even in a 3 x 3.9 mm box
+        refine=balls, fields=R.mesh_fields() + surface_tubes(
+            2 * (R.HP if os.environ.get("PX2_SUB_TUBES_A") else balls[0]["h"])),
         fix=[fe.fix_field(cut_faces(box), gkey, label="submodel cut faces (global pass 1)")],
         loads=[], peak_in=[{"ball": [*b["at"], 0.6]} for b in balls], converge=False, tol_pct=5.0, first_inc=0.25,
         mesh_threads=1,
