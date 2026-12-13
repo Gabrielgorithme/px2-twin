@@ -283,6 +283,7 @@ async function boot() {
   if (params.has("acccheck")) await accCheck(); // VIEW-BLACK
   if (params.has("w2dcheck")) await w2dCheck(); // PERF-W2D
   if (params.has("perfcheck")) await perfCheck(params.get("perfcheck")); // PERF-0
+  if (params.has("bootcheck")) await (await import("./boot_check.js")).bootCheck(params.get("bootcheck") || "read"); // TWIN-CLEAN-UI
 }
 
 // ------------------------------------------------------------------ TWIN-EDGE: ?themecheck=1 and ?edgecheck=1 (test_va_theme.py, test_va_edge.py)
