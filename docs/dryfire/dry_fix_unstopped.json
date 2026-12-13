@@ -1,0 +1,873 @@
+{
+ "keys": [
+  "6d73cfe274a7bebe",
+  "247358bfc05c288b"
+ ],
+ "n_nodes": 193819,
+ "cases": {
+  "dry b E35 EA 222.5": {
+   "Tp_N": 1389.96,
+   "Ts_N": 2749.17,
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 702.8,
+     "margin": 0.716,
+     "at_part": [
+      -1.15,
+      14.91,
+      0.6
+     ]
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 719.6,
+     "margin": 0.699,
+     "at_part": [
+      -2.44,
+      13.47,
+      0.62
+     ]
+    },
+    "h1_root_R05": {
+     "vm_MPa": 658.4,
+     "margin": 0.764,
+     "at_part": [
+      -5.63,
+      13.37,
+      -0.03
+     ]
+    },
+    "hub_step_R05": {
+     "vm_MPa": 691.4,
+     "margin": 0.728,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    },
+    "post_root_R05": {
+     "vm_MPa": 691.4,
+     "margin": 0.728,
+     "at_part": [
+      11.38,
+      4.38,
+      0.12
+     ]
+    },
+    "post_lug": {
+     "vm_MPa": 453.7,
+     "margin": 1.109,
+     "at_part": [
+      11.27,
+      3.67,
+      -0.56
+     ]
+    },
+    "groove_lip_07": {
+     "vm_MPa": 472.7,
+     "margin": 1.064,
+     "at_part": [
+      9.52,
+      5.41,
+      0.11
+     ]
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 428.2,
+     "margin": 1.175,
+     "at_part": [
+      -3.31,
+      9.82,
+      -0.74
+     ]
+    },
+    "r22_corner1": {
+     "vm_MPa": 719.6,
+     "margin": 0.699,
+     "at_part": [
+      -2.44,
+      13.47,
+      0.62
+     ]
+    },
+    "r22_corner2": {
+     "vm_MPa": 691.4,
+     "margin": 0.728,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    }
+   },
+   "need_factor": {
+    "corner1_new": 1.397,
+    "floor_lobe_R02": 1.431,
+    "h1_root_R05": 1.309,
+    "hub_step_R05": 1.375,
+    "post_root_R05": 1.375,
+    "post_lug": 0.902,
+    "groove_lip_07": 0.94,
+    "groove_wall_ext": 0.851,
+    "r22_corner1": 1.431,
+    "r22_corner2": 1.375
+   }
+  },
+  "dry b E35 EA 270.2": {
+   "Tp_N": 1547.94,
+   "Ts_N": 3078.16,
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 786.1,
+     "margin": 0.64,
+     "at_part": [
+      -1.15,
+      14.91,
+      0.6
+     ]
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 805.1,
+     "margin": 0.625,
+     "at_part": [
+      -2.44,
+      13.47,
+      0.62
+     ]
+    },
+    "h1_root_R05": {
+     "vm_MPa": 737.1,
+     "margin": 0.682,
+     "at_part": [
+      -5.63,
+      13.37,
+      -0.03
+     ]
+    },
+    "hub_step_R05": {
+     "vm_MPa": 769.2,
+     "margin": 0.654,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    },
+    "post_root_R05": {
+     "vm_MPa": 770.1,
+     "margin": 0.653,
+     "at_part": [
+      11.38,
+      4.38,
+      0.12
+     ]
+    },
+    "post_lug": {
+     "vm_MPa": 505.4,
+     "margin": 0.995,
+     "at_part": [
+      11.27,
+      3.67,
+      -0.56
+     ]
+    },
+    "groove_lip_07": {
+     "vm_MPa": 526.6,
+     "margin": 0.955,
+     "at_part": [
+      9.52,
+      5.41,
+      0.11
+     ]
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 479.3,
+     "margin": 1.05,
+     "at_part": [
+      -3.31,
+      9.82,
+      -0.74
+     ]
+    },
+    "r22_corner1": {
+     "vm_MPa": 805.1,
+     "margin": 0.625,
+     "at_part": [
+      -2.44,
+      13.47,
+      0.62
+     ]
+    },
+    "r22_corner2": {
+     "vm_MPa": 769.2,
+     "margin": 0.654,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    }
+   },
+   "need_factor": {
+    "corner1_new": 1.563,
+    "floor_lobe_R02": 1.601,
+    "h1_root_R05": 1.465,
+    "hub_step_R05": 1.529,
+    "post_root_R05": 1.531,
+    "post_lug": 1.005,
+    "groove_lip_07": 1.047,
+    "groove_wall_ext": 0.953,
+    "r22_corner1": 1.601,
+    "r22_corner2": 1.529
+   }
+  },
+  "dry b E40 EA 222.5": {
+   "Tp_N": 1479.06,
+   "Ts_N": 2970.57,
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 757.2,
+     "margin": 0.664,
+     "at_part": [
+      -1.15,
+      14.91,
+      0.6
+     ]
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 775.8,
+     "margin": 0.648,
+     "at_part": [
+      -2.44,
+      13.47,
+      0.62
+     ]
+    },
+    "h1_root_R05": {
+     "vm_MPa": 711.2,
+     "margin": 0.707,
+     "at_part": [
+      -5.63,
+      13.37,
+      -0.03
+     ]
+    },
+    "hub_step_R05": {
+     "vm_MPa": 741.6,
+     "margin": 0.678,
+     "at_part": [
+      -3.07,
+      10.72,
+      -0.34
+     ]
+    },
+    "post_root_R05": {
+     "vm_MPa": 736.2,
+     "margin": 0.683,
+     "at_part": [
+      11.38,
+      4.38,
+      0.12
+     ]
+    },
+    "post_lug": {
+     "vm_MPa": 483.1,
+     "margin": 1.041,
+     "at_part": [
+      11.27,
+      3.67,
+      -0.56
+     ]
+    },
+    "groove_lip_07": {
+     "vm_MPa": 503.3,
+     "margin": 0.999,
+     "at_part": [
+      9.52,
+      5.41,
+      0.11
+     ]
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 462.2,
+     "margin": 1.088,
+     "at_part": [
+      -3.31,
+      9.82,
+      -0.74
+     ]
+    },
+    "r22_corner1": {
+     "vm_MPa": 775.8,
+     "margin": 0.648,
+     "at_part": [
+      -2.44,
+      13.47,
+      0.62
+     ]
+    },
+    "r22_corner2": {
+     "vm_MPa": 733.7,
+     "margin": 0.686,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    }
+   },
+   "need_factor": {
+    "corner1_new": 1.505,
+    "floor_lobe_R02": 1.542,
+    "h1_root_R05": 1.414,
+    "hub_step_R05": 1.474,
+    "post_root_R05": 1.464,
+    "post_lug": 0.96,
+    "groove_lip_07": 1.001,
+    "groove_wall_ext": 0.919,
+    "r22_corner1": 1.542,
+    "r22_corner2": 1.459
+   }
+  },
+  "dry b E40 EA 270.2": {
+   "Tp_N": 1643.02,
+   "Ts_N": 3254.84,
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 831.8,
+     "margin": 0.605,
+     "at_part": [
+      -1.15,
+      14.91,
+      0.6
+     ]
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 851.7,
+     "margin": 0.591,
+     "at_part": [
+      -2.44,
+      13.47,
+      0.62
+     ]
+    },
+    "h1_root_R05": {
+     "vm_MPa": 779.5,
+     "margin": 0.645,
+     "at_part": [
+      -5.63,
+      13.37,
+      -0.03
+     ]
+    },
+    "hub_step_R05": {
+     "vm_MPa": 817.0,
+     "margin": 0.616,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    },
+    "post_root_R05": {
+     "vm_MPa": 817.3,
+     "margin": 0.615,
+     "at_part": [
+      11.38,
+      4.38,
+      0.12
+     ]
+    },
+    "post_lug": {
+     "vm_MPa": 536.3,
+     "margin": 0.938,
+     "at_part": [
+      11.27,
+      3.67,
+      -0.56
+     ]
+    },
+    "groove_lip_07": {
+     "vm_MPa": 558.8,
+     "margin": 0.9,
+     "at_part": [
+      9.52,
+      5.41,
+      0.11
+     ]
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 506.9,
+     "margin": 0.992,
+     "at_part": [
+      -3.31,
+      9.82,
+      -0.74
+     ]
+    },
+    "r22_corner1": {
+     "vm_MPa": 851.7,
+     "margin": 0.591,
+     "at_part": [
+      -2.44,
+      13.47,
+      0.62
+     ]
+    },
+    "r22_corner2": {
+     "vm_MPa": 817.0,
+     "margin": 0.616,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    }
+   },
+   "need_factor": {
+    "corner1_new": 1.654,
+    "floor_lobe_R02": 1.693,
+    "h1_root_R05": 1.55,
+    "hub_step_R05": 1.624,
+    "post_root_R05": 1.625,
+    "post_lug": 1.066,
+    "groove_lip_07": 1.111,
+    "groove_wall_ext": 1.008,
+    "r22_corner1": 1.693,
+    "r22_corner2": 1.624
+   }
+  },
+  "dry C E35 EA 222.5": {
+   "Tp_N": 1359.24,
+   "Ts_N": 2858.42,
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 722.6,
+     "margin": 0.696,
+     "at_part": [
+      -1.15,
+      14.91,
+      0.6
+     ]
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 741.9,
+     "margin": 0.678,
+     "at_part": [
+      -2.5,
+      13.22,
+      0.61
+     ]
+    },
+    "h1_root_R05": {
+     "vm_MPa": 683.8,
+     "margin": 0.736,
+     "at_part": [
+      -5.63,
+      13.37,
+      -0.03
+     ]
+    },
+    "hub_step_R05": {
+     "vm_MPa": 711.1,
+     "margin": 0.707,
+     "at_part": [
+      -3.07,
+      10.72,
+      -0.34
+     ]
+    },
+    "post_root_R05": {
+     "vm_MPa": 677.9,
+     "margin": 0.742,
+     "at_part": [
+      11.38,
+      4.38,
+      0.12
+     ]
+    },
+    "post_lug": {
+     "vm_MPa": 445.1,
+     "margin": 1.13,
+     "at_part": [
+      11.27,
+      3.67,
+      -0.56
+     ]
+    },
+    "groove_lip_07": {
+     "vm_MPa": 463.4,
+     "margin": 1.086,
+     "at_part": [
+      9.52,
+      5.41,
+      0.11
+     ]
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 443.5,
+     "margin": 1.134,
+     "at_part": [
+      -3.31,
+      9.82,
+      -0.74
+     ]
+    },
+    "r22_corner1": {
+     "vm_MPa": 741.9,
+     "margin": 0.678,
+     "at_part": [
+      -2.5,
+      13.22,
+      0.61
+     ]
+    },
+    "r22_corner2": {
+     "vm_MPa": 668.6,
+     "margin": 0.752,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    }
+   },
+   "need_factor": {
+    "corner1_new": 1.437,
+    "floor_lobe_R02": 1.475,
+    "h1_root_R05": 1.359,
+    "hub_step_R05": 1.414,
+    "post_root_R05": 1.348,
+    "post_lug": 0.885,
+    "groove_lip_07": 0.921,
+    "groove_wall_ext": 0.882,
+    "r22_corner1": 1.475,
+    "r22_corner2": 1.329
+   }
+  },
+  "dry C E35 EA 270.2": {
+   "Tp_N": 1496.99,
+   "Ts_N": 3114.2,
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 788.7,
+     "margin": 0.638,
+     "at_part": [
+      -1.15,
+      14.91,
+      0.6
+     ]
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 809.4,
+     "margin": 0.621,
+     "at_part": [
+      -2.5,
+      13.22,
+      0.61
+     ]
+    },
+    "h1_root_R05": {
+     "vm_MPa": 745.1,
+     "margin": 0.675,
+     "at_part": [
+      -5.63,
+      13.37,
+      -0.03
+     ]
+    },
+    "hub_step_R05": {
+     "vm_MPa": 775.3,
+     "margin": 0.649,
+     "at_part": [
+      -3.07,
+      10.72,
+      -0.34
+     ]
+    },
+    "post_root_R05": {
+     "vm_MPa": 746.3,
+     "margin": 0.674,
+     "at_part": [
+      11.38,
+      4.38,
+      0.12
+     ]
+    },
+    "post_lug": {
+     "vm_MPa": 489.9,
+     "margin": 1.027,
+     "at_part": [
+      11.27,
+      3.67,
+      -0.56
+     ]
+    },
+    "groove_lip_07": {
+     "vm_MPa": 510.1,
+     "margin": 0.986,
+     "at_part": [
+      9.52,
+      5.41,
+      0.11
+     ]
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 483.5,
+     "margin": 1.04,
+     "at_part": [
+      -3.31,
+      9.82,
+      -0.74
+     ]
+    },
+    "r22_corner1": {
+     "vm_MPa": 809.4,
+     "margin": 0.621,
+     "at_part": [
+      -2.5,
+      13.22,
+      0.61
+     ]
+    },
+    "r22_corner2": {
+     "vm_MPa": 737.8,
+     "margin": 0.682,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    }
+   },
+   "need_factor": {
+    "corner1_new": 1.568,
+    "floor_lobe_R02": 1.609,
+    "h1_root_R05": 1.481,
+    "hub_step_R05": 1.541,
+    "post_root_R05": 1.484,
+    "post_lug": 0.974,
+    "groove_lip_07": 1.014,
+    "groove_wall_ext": 0.961,
+    "r22_corner1": 1.609,
+    "r22_corner2": 1.467
+   }
+  },
+  "dry C E40 EA 222.5": {
+   "Tp_N": 1480.97,
+   "Ts_N": 3098.78,
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 784.0,
+     "margin": 0.642,
+     "at_part": [
+      -1.15,
+      14.91,
+      0.6
+     ]
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 804.8,
+     "margin": 0.625,
+     "at_part": [
+      -2.5,
+      13.22,
+      0.61
+     ]
+    },
+    "h1_root_R05": {
+     "vm_MPa": 741.4,
+     "margin": 0.678,
+     "at_part": [
+      -5.63,
+      13.37,
+      -0.03
+     ]
+    },
+    "hub_step_R05": {
+     "vm_MPa": 771.2,
+     "margin": 0.652,
+     "at_part": [
+      -3.07,
+      10.72,
+      -0.34
+     ]
+    },
+    "post_root_R05": {
+     "vm_MPa": 738.5,
+     "margin": 0.681,
+     "at_part": [
+      11.38,
+      4.38,
+      0.12
+     ]
+    },
+    "post_lug": {
+     "vm_MPa": 484.8,
+     "margin": 1.038,
+     "at_part": [
+      11.27,
+      3.67,
+      -0.56
+     ]
+    },
+    "groove_lip_07": {
+     "vm_MPa": 504.8,
+     "margin": 0.997,
+     "at_part": [
+      9.52,
+      5.41,
+      0.11
+     ]
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 480.9,
+     "margin": 1.046,
+     "at_part": [
+      -3.31,
+      9.82,
+      -0.74
+     ]
+    },
+    "r22_corner1": {
+     "vm_MPa": 804.8,
+     "margin": 0.625,
+     "at_part": [
+      -2.5,
+      13.22,
+      0.61
+     ]
+    },
+    "r22_corner2": {
+     "vm_MPa": 729.1,
+     "margin": 0.69,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    }
+   },
+   "need_factor": {
+    "corner1_new": 1.559,
+    "floor_lobe_R02": 1.6,
+    "h1_root_R05": 1.474,
+    "hub_step_R05": 1.533,
+    "post_root_R05": 1.468,
+    "post_lug": 0.964,
+    "groove_lip_07": 1.004,
+    "groove_wall_ext": 0.956,
+    "r22_corner1": 1.6,
+    "r22_corner2": 1.45
+   }
+  },
+  "dry C E40 EA 270.2": {
+   "Tp_N": 1587.26,
+   "Ts_N": 3342.84,
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 844.8,
+     "margin": 0.595,
+     "at_part": [
+      -1.15,
+      14.91,
+      0.6
+     ]
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 867.5,
+     "margin": 0.58,
+     "at_part": [
+      -2.5,
+      13.22,
+      0.61
+     ]
+    },
+    "h1_root_R05": {
+     "vm_MPa": 799.7,
+     "margin": 0.629,
+     "at_part": [
+      -5.63,
+      13.37,
+      -0.03
+     ]
+    },
+    "hub_step_R05": {
+     "vm_MPa": 831.5,
+     "margin": 0.605,
+     "at_part": [
+      -3.07,
+      10.72,
+      -0.34
+     ]
+    },
+    "post_root_R05": {
+     "vm_MPa": 791.7,
+     "margin": 0.635,
+     "at_part": [
+      11.38,
+      4.38,
+      0.12
+     ]
+    },
+    "post_lug": {
+     "vm_MPa": 519.8,
+     "margin": 0.968,
+     "at_part": [
+      11.27,
+      3.67,
+      -0.56
+     ]
+    },
+    "groove_lip_07": {
+     "vm_MPa": 541.1,
+     "margin": 0.93,
+     "at_part": [
+      9.52,
+      5.41,
+      0.11
+     ]
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 518.6,
+     "margin": 0.97,
+     "at_part": [
+      -3.31,
+      9.82,
+      -0.74
+     ]
+    },
+    "r22_corner1": {
+     "vm_MPa": 867.5,
+     "margin": 0.58,
+     "at_part": [
+      -2.5,
+      13.22,
+      0.61
+     ]
+    },
+    "r22_corner2": {
+     "vm_MPa": 780.5,
+     "margin": 0.644,
+     "at_part": [
+      5.82,
+      -9.92,
+      0.0
+     ]
+    }
+   },
+   "need_factor": {
+    "corner1_new": 1.68,
+    "floor_lobe_R02": 1.725,
+    "h1_root_R05": 1.59,
+    "hub_step_R05": 1.653,
+    "post_root_R05": 1.574,
+    "post_lug": 1.033,
+    "groove_lip_07": 1.076,
+    "groove_wall_ext": 1.031,
+    "r22_corner1": 1.725,
+    "r22_corner2": 1.552
+   }
+  }
+ }
+}
