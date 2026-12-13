@@ -101,6 +101,72 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-13T01:16:34"
+  },
+  "cam_lin_p0": {
+   "slot": "cam_lin_p0",
+   "key": "0fb99e9bd8be71b2",
+   "name": "dryfix_cam_t7_b_E35_lin_p0",
+   "where": "winder",
+   "peak_vm": 690.2505656448244,
+   "peak_at": [
+    -76.83842655413125,
+    81.67945924659233,
+    23.442350273101965
+   ],
+   "u": 1.3722675261328516,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.028883225876241977,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 692.4 MPa at (-65.34, 69.96, 23.92) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 690.3 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-13T01:49:39"
+  },
+  "cam_ep_p0": {
+   "slot": "cam_ep_p0",
+   "key": "3ed5c87da0d1a625",
+   "name": "dryfix_cam_t7_b_E35_ep_p0",
+   "where": "winder",
+   "peak_vm": 569.8324694052367,
+   "peak_at": [
+    -59.11263596610747,
+    75.62492348945054,
+    22.92688828608493
+   ],
+   "u": 1.1328677324159775,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.028883225876241533,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 590.8 MPa at (-64.56, 72.40, 23.30) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 569.8 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-13T01:55:55"
+  },
+  "cam_lin_p1": {
+   "slot": "cam_lin_p1",
+   "key": "6d73cfe274a7bebe",
+   "name": "dryfix_cam_t7_b_E35_lin_p1",
+   "where": "winder",
+   "peak_vm": 691.3931783962123,
+   "peak_at": [
+    -69.95394944887235,
+    95.38207877653491,
+    23.317207
+   ],
+   "u": 1.3745391220600642,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.02728423203178764,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 719.6 MPa at (-63.92, 71.32, 23.94) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 691.4 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-13T01:57:21"
   }
  }
 }

@@ -130,10 +130,10 @@ def tens_case(name, knob, d, load, mesh, plastic=True):
     return c
 
 
-def run_one(slot, case, post):
+def run_one(slot, case, post, timeout_s=1800.0):
     t0 = time.time()
     try:
-        r = fe.checkpoint_solve(CKPT, slot, case, where=WHERE, timeout_s=5400.0, quiet=True)
+        r = fe.checkpoint_solve(CKPT, slot, case, where=WHERE, timeout_s=timeout_s, quiet=True)
     except fe.FEError as exc:
         frac = reached_fraction(str(exc))
         RESULTS[slot] = dict(status="no convergence", error=str(exc)[:300], fraction_reached=frac,
