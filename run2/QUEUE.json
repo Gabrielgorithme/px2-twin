@@ -1938,9 +1938,9 @@
    ],
    "tests": "tests/test_line_endings.py",
    "title": "Sim: the string's hand-over from the carriage teeth to the nut as a continuous contact phase (nut catching while the teeth still touch), latch sim and twin on it (Gabriel 12-05; detailed, last)",
-   "spec": "Gabriel 12-05: 'the source of the bad string behaviour at cocking is that the sim should be more detailed: it probably just switches instantly from the slider teeth position to the nut position, but in reality there is a transition phase where the nut starts catching while the string still contacts the sliders, so the string shape is more intricate. This cannot be fixed in the UI only. A costly, detail-oriented task, added last.' What exists: STR-SEAT (docs/handoffs/STR-SEAT.md \u00a75) solved the hand-over loads in draw_force with a corner model (nut 0 to 329.6 N over 16.5 mm of forward carriage travel), but latch_contact still switches holder in one frame and the twin draws that switch; TWIN-SNAP smoothed the drawing on the new CAD. 1) List the functions and numbers first (rule 8a): every sim and channel that uses the holder (latch_contact, draw_force hand-over, the seat function, the twin's string and seat channels, the latch and nut checks). 2) Model the phase in full on the as-built geometry (TWIN-EXP2's export: CAR-W's teeth with Gabriel's tooth edit, the nut's seat and its closing rotation, STR-MODEL's served string): from the nut first touching the string while it closes, through the contact set sliders only -> sliders and nut -> nut only as the carriage goes forward, to the latched pose. Per pose: which supports touch, the string's 3D path over them (wrap on the teeth's R1.5 rounds and the nut edge, served section), tension, the force on each support, and the nut's closing torque or any tendency to push the nut open. Converge it (pose step, contact tolerance) and cross-check its end points against STR-SEAT's \u00a75 table and the latched state. 3) Put latch_contact and the seat function on it (one model, no second copy), add the per-sample contact set and support forces to the twin channel, and make the twin's string drawing follow it. Run TWIN-SMOOTH's tools/twin_motion_check.py: no jump, no penetration, drawing = model. 4) Re-check what the new numbers touch (nut and latch loads, sear, carriage pins and iglidur, string sizing); a margin may drop and still pass with the reason; a failure stops with needs_human and the smallest fix proposed (the nut is frozen and ordered). 5) docs/handoffs/STR-HAND.md: plain lines for Gabriel at the top, the before/after table, the checks, ## Decisions. No pictures.",
+   "spec": "Gabriel 12-05: 'the source of the bad string behaviour at cocking is that the sim should be more detailed: it probably just switches instantly from the slider teeth position to the nut position, but in reality there is a transition phase where the nut starts catching while the string still contacts the sliders, so the string shape is more intricate. This cannot be fixed in the UI only. A costly, detail-oriented task, added last.' What exists: STR-SEAT (docs/handoffs/STR-SEAT.md §5) solved the hand-over loads in draw_force with a corner model (nut 0 to 329.6 N over 16.5 mm of forward carriage travel), but latch_contact still switches holder in one frame and the twin draws that switch; TWIN-SNAP smoothed the drawing on the new CAD. 1) List the functions and numbers first (rule 8a): every sim and channel that uses the holder (latch_contact, draw_force hand-over, the seat function, the twin's string and seat channels, the latch and nut checks). 2) Model the phase in full on the as-built geometry (TWIN-EXP2's export: CAR-W's teeth with Gabriel's tooth edit, the nut's seat and its closing rotation, STR-MODEL's served string): from the nut first touching the string while it closes, through the contact set sliders only -> sliders and nut -> nut only as the carriage goes forward, to the latched pose. Per pose: which supports touch, the string's 3D path over them (wrap on the teeth's R1.5 rounds and the nut edge, served section), tension, the force on each support, and the nut's closing torque or any tendency to push the nut open. Converge it (pose step, contact tolerance) and cross-check its end points against STR-SEAT's §5 table and the latched state. 3) Put latch_contact and the seat function on it (one model, no second copy), add the per-sample contact set and support forces to the twin channel, and make the twin's string drawing follow it. Run TWIN-SMOOTH's tools/twin_motion_check.py: no jump, no penetration, drawing = model. 4) Re-check what the new numbers touch (nut and latch loads, sear, carriage pins and iglidur, string sizing); a margin may drop and still pass with the reason; a failure stops with needs_human and the smallest fix proposed (the nut is frozen and ordered). 5) docs/handoffs/STR-HAND.md: plain lines for Gabriel at the top, the before/after table, the checks, ## Decisions. No pictures.",
    "acceptance": [
-    "Functions listed; continuous hand-over phase modelled on the as-built geometry and served string (contact set, 3D path, tension, per-support forces, nut torque per pose), converged and cross-checked against STR-SEAT \u00a75 and the latched state.",
+    "Functions listed; continuous hand-over phase modelled on the as-built geometry and served string (contact set, 3D path, tension, per-support forces, nut torque per pose), converged and cross-checked against STR-SEAT §5 and the latched state.",
     "latch_contact and the seat function use this one model; twin channel carries the contact set and support forces; string drawing follows it; twin_motion_check passes (no jump, no penetration, drawing = model).",
     "Margins re-checked with before/after numbers; docs/handoffs/STR-HAND.md with ## Decisions; no pictures."
    ]
@@ -3045,7 +3045,9 @@
    "tier": 2,
    "mode": "auto",
    "needs_sw": false,
-   "deps": ["LIMB-CLEAN"],
+   "deps": [
+    "LIMB-CLEAN"
+   ],
    "tests": "tests/test_line_endings.py tests/test_twin_ui.py tests/test_drift.py tests/test_cycle_contract.py px2_twin/sims/carriage_statics/test_sim.py",
    "title": "Fix three twin mismatches (Gabriel 12-10): front page opens on p2_sized not p2_pick; carriage string seat y +-10 -> CAR-W tooth y +-3.9-5.9; carriage side load 197.5 vs CAR-W 142.9 N reconciled and joint preload margin re-checked",
    "spec": "run2/specs/TWIN-FIX3.md; run2/DESIGN_LOCK.md section 1 (front-page build, look lock); C:/PX2work/run2_state/APPROXIMATIONS_2026-12-10.md; docs/handoffs/TWIN-SNAP.md; docs/established/CAR-W.md; docs/handoffs/STR-MODEL.md",
@@ -3086,6 +3088,22 @@
     "A Mesh toggle (off by default, visible next to the FE controls) shows the exact solved FE mesh's outer element edges on every part with an FE field, posed with the part, crisp at any zoom, in every theme; fetched only when turned on.",
     "Numbers: edge midpoints vs the twin part surface (p95/max) and edge count vs the solved mesh per part, against thresholds stated up front; default load byte-identical and FE self-test/perf budgets unchanged with the toggle off; frame time with it on stated.",
     "docs/handoffs/VIEW-MESH.md with ## Decisions."
+   ]
+  },
+  {
+   "id": "HANDLES",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Handles (Gabriel 12-13): what each handle carries, wood or not, a Tensioner independent of the handles, three rear handle sketches",
+   "spec": "run2/specs/HANDLES.md; run2/DESIGN_LOCK.md; docs/handoffs/DRY-LOADS.md; docs/handoffs/FE-BOW.md; docs/handoffs/TENS-ROOT2.md",
+   "acceptance": [
+    "Each handle's load in a normal shot, cocking, an unstopped dry fire and from the hand, and a wood yes/no/with-a-change for each, with sourced wood figures and inserts.",
+    "Tensioner mounting options independent of the side handles (Gabriel's riser + HandleMiddle clamp first) with load path, margins, mass and what changes; the best one checked by FE.",
+    "Three rear handle sketches (PNG, dimensions, hand outline, mass) and docs/handles/HANDLE_SKETCHES.md; today's rear handle measured against sourced hand data.",
+    "Nothing applied to the CAD, the twin, a test or a limit; docs/handoffs/HANDLES.md with a plain summary first and ## Decisions."
    ]
   }
  ]
