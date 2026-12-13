@@ -199,12 +199,78 @@ def truth(frames=None):
         print(f"  {r.get('status')} key {r.get('key')} nodes {r.get('n_nodes')} peak {r.get('peak_vm')}", flush=True)
 
 
+
+# ----------------------------------------------------------------- the cycle peak in CalculiX, and the stiffness share
+def out_flank(x0: float, z: float, nz: float) -> dict:
+    return {"box": [[x0 - 1.5, 10.0, z - 0.7], [x0 + 1.5, 13.0, z + 0.7]], "normal": [0, 0, nz], "tol": 0.02,
+            "centroid": True}
+
+
+def peak_case(tag: str, xF: float, n1: float, xR: float, n2: float, piv_xz=None, peak_box=None) -> dict:
+    """The station model loaded by one sample's pins as flat 3 mm patches (share 0.5, mu 0.2) and its pivot force,
+    tools/fe convergence passes at the peak inside peak_box (two densities at the peak)."""
+    c = station_case()
+    c["name"] = f"femove3_peak_{tag}"
+    a2 = abs(n2)
+    zr, nz = (2.9, 1.0) if n2 >= 0 else (9.1, -1.0)
+    c["refine"] = c["refine"] + [dict(at=[xF, Y_MID, 14.9], r=2.5, h=0.5), dict(at=[xR, Y_MID, zr], r=2.5, h=0.5)]
+    c["loads"] = [fe.force(out_flank(xF, 14.9, 1.0), [-MU * SHARE * n1, 0.0, -SHARE * n1]),
+                  fe.force(out_flank(xR, zr, nz), [-MU * SHARE * a2, 0.0, -nz * SHARE * a2])]
+    if piv_xz is not None:
+        c["loads"].append(fe.bearing(bore_sel(PIVOT), [piv_xz[0], 0.0, piv_xz[1]]))
+    if peak_box is not None:
+        c["peak_in"] = {"box": peak_box, "body": 0}
+    return c
+
+
+def stiff_cases(xF: float) -> tuple[dict, dict]:
+    """100 N down on the front slot's lower wall at xF (flat 3 mm patch): on the outer plate (station model) and on the
+    mid plate (FE-MOVE2's station model b7aa265e: tied to OutPlateV2 at the front screws, rear holes held), no
+    convergence passes. The share follows from the two pin-point deflections (parallel springs on one rigid pin)."""
+    import importlib
+    sys.path.insert(0, str(HERE))
+    sys.path.insert(0, str(REPO / "docs" / "fe" / "crosscheck"))
+    M2 = importlib.import_module("move2")
+    MB = importlib.import_module("mid_br")
+    co = station_case()
+    co["name"] = f"femove3_stiff_out_x{abs(xF):.1f}".replace(".", "p")
+    co["refine"] = co["refine"] + [dict(at=[xF, Y_MID, 14.9], r=2.5, h=0.5)]
+    co["loads"] = [fe.force(out_flank(xF, 14.9, 1.0), [0.0, 0.0, -100.0])]
+    co["converge"] = False
+    cm = M2.station_case()
+    cm["name"] = f"femove3_stiff_mid_x{abs(xF):.1f}".replace(".", "p")
+    cm["refine"] = cm["refine"] + [dict(at=[xF, 5.5, 14.9], r=2.5, h=0.5)]
+    cm["loads"] = [fe.force(dict(MB.flank(xF, "front_low"), body=0), [0.0, 0.0, -100.0])]
+    cm["converge"] = False
+    return co, cm
+
+
+def peak_and_stiff(i_peak: int = 94):
+    sys.path.insert(0, str(HERE))
+    import move3_cycle as MC
+    samps = timeline()
+    s, xF, n1, xR, n2 = frame_rows(samps, i_peak)
+    F, _ = MC.pivot_force(s)
+    c = peak_case(f"s{i_peak}", xF, n1, xR, n2, piv_xz=(0.5 * F).tolist(),
+                  peak_box=[[-172.0, 10.0, 11.0], [-158.0, 13.0, 23.0]])
+    print(f"peak case {c['name']}: xF {xF:.2f} N1 {n1:.2f} xR {xR:.2f} N2 {n2:.2f} pivot {(0.5 * F).round(2)}", flush=True)
+    r = fe.checkpoint_solve(CKPT, f"peak_{i_peak}", c, where="winder", timeout_s=7200.0, quiet=True)
+    print(f"  {r.get('status')} key {r.get('key')} peak {r.get('peak_vm')} at {r.get('peak_at')} conv {r.get('change_pct')}",
+          flush=True)
+    for cc in stiff_cases(xF):
+        r = fe.checkpoint_solve(CKPT, cc["name"], cc, where="winder", timeout_s=7200.0, quiet=True)
+        print(f"  {cc['name']}: {r.get('status')} key {r.get('key')} max disp {r.get('max_disp')}", flush=True)
+
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "station"
     if cmd == "meshcount":
         meshcount(float(sys.argv[2]) if len(sys.argv) > 2 else H_GLOBAL)
     elif cmd == "station":
         station()
+    elif cmd == "peak":
+        peak_and_stiff(int(sys.argv[2]) if len(sys.argv) > 2 else 94)
     elif cmd == "truth":
         truth([int(a) for a in sys.argv[2:]] or None)
     else:
