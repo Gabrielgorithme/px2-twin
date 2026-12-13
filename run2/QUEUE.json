@@ -3192,17 +3192,33 @@
    "needs_sw": false,
    "deps": [
     "FE-1212",
-    "FE-MOVE3"
+    "FE-MOVE3",
+    "TWIN-CLEAN-UI"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py tests/test_twin_consistency.py tools/fe/test_fe.py",
-   "title": "Remove the engineering look; twin stress colours follow the loads at every moment (Gabriel 12-13): riser frozen after the shot, plates wrong during the shot, a grey zone on the right limb, and every part x phase audited",
+   "title": "Twin stress colours follow the loads at every moment (Gabriel 12-13): riser frozen after the shot, plates wrong during the shot, a grey zone on the right limb, and every part x phase audited",
    "spec": "run2/specs/TWIN-FE-TIME.md; docs/handoffs/GPU-MOVE.md; docs/handoffs/FE-MOVE.md; docs/handoffs/TWIN-GAB5.md; run2/DESIGN_LOCK.md",
    "acceptance": [
-    "Engineering look removed (button, ENGINEERING, every branch); realistic and FE colours unchanged by numbers; only the tests of the removed look changed, each listed, with Gabriel's words quoted.",
     "Riser colours follow its loads through after_shot and ring_down; plate colours follow their loads through the shot; both proved per sample (scale factor vs sim load).",
     "The right limb's grey zone explained (which vertices, why) and fixed; grey only where no valid value exists, said in the panel; left and right limbs agree at the same moment.",
     "Every FE part x every phase audited in a table (OK / frozen / wrong channel / no data) before and after; every gap fixed with an honest rule or shown as no data or approximate.",
     "Look unchanged except colours following data; test_perf's program limit kept; docs/handoffs/TWIN-FE-TIME.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-CLEAN-UI",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py tests/test_twin_ui.py",
+   "title": "Cleaner twin interface (Gabriel 12-13): remove the engineering look, a Fusion-style view cube instead of the orthographic buttons, remove Fade support and the build picker",
+   "spec": "run2/specs/TWIN-CLEAN-UI.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Engineering look gone (button, ENGINEERING, every branch); realistic and FE colours unchanged by numbers.",
+    "A view cube (labelled faces; face, edge and corner clicks; follows the camera; home; touch-friendly) replaces the orthographic view buttons; camera direction after each click checked.",
+    "Fade support artefacts and the build picker removed from the interface (p2_sized shown; other builds still in the API); one plain line per build in the handoff.",
+    "Only tests of removed controls changed, each listed with his words quoted; test_perf limits kept; docs/handoffs/TWIN-CLEAN-UI.md with a plain summary first and ## Decisions."
    ]
   }
  ]

@@ -4,13 +4,8 @@ Gabriel 12-13, his words: "In the twin, riser fea doesn't scale with time after 
 also don't have their stress updated accurately during the shooting phase. Have a dedicated agent fix those and look for
 similar things"
 
-## 0. Remove the engineering look first
-Gabriel 12-13: "Also remove the "engineering" display mode from the twin, I never use it". Remove the Engineering button
-(`index.html`), the `ENGINEERING` look (`looks.js`) and every engineering branch (`animate.js`, `effort.js`,
-`fe_stress.js`, the check pages and probes). Realistic becomes the only look. Nothing else may change appearance: the
-realistic look, its colours and the FE colours stay identical (check with numbers: colours read from the scene before and
-after). Tests that exercise the engineering look go with the feature he removed: drop or adapt only those parts, quote
-his words in the commit, and list each test change in the handoff. Limits stay; the FE program count only goes down.
+## 0. The engineering look
+TWIN-CLEAN-UI removes it before this task starts (Gabriel 12-13). Work on the realistic look only.
 
 ## The things he saw
 1. **Riser after the shot.** In the bounce (after_shot and its ring_down segment, TWIN-RING), the riser's colours don't
