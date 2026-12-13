@@ -37,6 +37,8 @@ VARIANTS = {
     # Gabriel 12-13 11:50, card (a): the wing (and the lower block flush with it) 2.5 mm thicker, nothing else.
     # One dimension in his CAD (Boss-Extrude5 D1 5.0 -> 7.5); T2's nose R11.45 does not build in his Sketch10.
     "T5": dict(z_wb=10.4, geom=WL),
+    # T5 + the leg-end round R10.45 (the largest his Sketch10 builds: D3 9.45 -> 10.45; R10.95 self-intersects)
+    "T6": dict(z_wb=10.4, geom={**WL, "nose_r": [7.45, 7.45, 10.45]}),
 }
 # L1 balls: WLf's L1 centres (TENS-ROOT2) at the top face and the same xy on the new bottom face
 BALLS_TOP = [[-201.12, 12.46, 18.18], [-218.06, 11.51, 18.47], [-203.63, 39.76, 18.0], [-215.51, 21.0, 18.0],
