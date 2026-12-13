@@ -3195,10 +3195,11 @@
     "FE-MOVE3"
    ],
    "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py tests/test_twin_consistency.py tools/fe/test_fe.py",
-   "title": "Twin stress colours follow the loads at every moment (Gabriel 12-13): riser frozen after the shot, plates wrong during the shot, and every part x phase audited",
+   "title": "Twin stress colours follow the loads at every moment (Gabriel 12-13): riser frozen after the shot, plates wrong during the shot, a grey zone on the right limb, and every part x phase audited",
    "spec": "run2/specs/TWIN-FE-TIME.md; docs/handoffs/GPU-MOVE.md; docs/handoffs/FE-MOVE.md; docs/handoffs/TWIN-GAB5.md; run2/DESIGN_LOCK.md",
    "acceptance": [
     "Riser colours follow its loads through after_shot and ring_down; plate colours follow their loads through the shot; both proved per sample (scale factor vs sim load).",
+    "The right limb's grey zone explained (which vertices, why) and fixed; grey only where no valid value exists, said in the panel; left and right limbs agree at the same moment.",
     "Every FE part x every phase audited in a table (OK / frozen / wrong channel / no data) before and after; every gap fixed with an honest rule or shown as no data or approximate.",
     "Look unchanged except colours following data; test_perf's program limit kept; docs/handoffs/TWIN-FE-TIME.md with a plain summary first and ## Decisions."
    ]

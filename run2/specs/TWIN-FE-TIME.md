@@ -11,6 +11,12 @@ similar things"
 2. **Plates during the shot.** The plates' stress isn't updated accurately while the string runs forward. Their colours
    should follow the plate loads (pins, carriage, latch release, string) through the shot.
 
+3. **A grey zone on the right limb** (Gabriel 12-13: "And on the right limb there's a grey zone for some reason"). Find
+   which vertices are grey and why: masked root or tip vertices (`n_masked_vertices` in the limb's field), the 30 mm move of
+   the limb field and mesh in TWIN-GAB5, the mirror between the left and right limb, or a range gap. Fix the cause. Grey is
+   right only where there truly is no valid value (say so in the panel); otherwise show the value. Check both limbs agree
+   (mirror) at the same moment.
+
 ## Look for the same kind of fault everywhere
 For every part with an FE field (`data/fe_fields/manifest.d/*.json`: 46 `linear`, 1 `moving`, 16 `none` today) and every
 phase (rest, unstow, cocking, latched, the shot, after_shot / ring_down, the rear stop, a dry fire if the twin shows it):
