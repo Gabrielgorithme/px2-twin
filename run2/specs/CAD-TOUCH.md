@@ -44,10 +44,11 @@ show what moves.
 - Re-read the CAD into the twin (`tools/cad_sync.py` and the steps it needs) so masses and materials follow. Report
   every mass, centre of mass or inertia that changes by more than 0.5 %, and say whether any simulation uses it (the shot
   dynamics uses the cams' inertia). Re-run any simulation whose input changed. If a result moves, show old vs new.
-- **Colourful look.** Find the twin's colourful (multi-colour) display mode. Every part must get a colour (none left grey
-  or magenta, including recently added parts), and parts that touch or sit next to each other get different colours.
-  Use a graph colouring over neighbours (contacts or mates, or bounding-box proximity), with a fixed palette and a fixed
-  order so the colours don't change between loads. Gabriel asked for this by name, so it applies within that mode; the
-  other looks are unchanged. Check with numbers: list any neighbouring pairs that share a colour (should be none).
+- **Colourful mode (in SolidWorks, not the twin).** His "Colorful mode" is listed with the CAD touch-ups, and the
+  twin has no such mode (its multi-colour look, "engineering", is being removed at his request). So it is most likely
+  a display state of his assembly. Look for a display state with per-part colours in the top assembly and
+  sub-assemblies. In it, give every component a colour, including recently added ones, so that components that touch or
+  sit next to each other differ (graph colouring over mates or interference proximity, with a fixed palette). The other
+  display states stay unchanged. If no such display state exists, stop that item and ask with a short card.
 
 Hand in `docs/handoffs/CAD-TOUCH.md`: a plain summary first, the table of edits and masses, then `## Decisions`.
