@@ -9,9 +9,10 @@ changed. Scripts and data: `docs/dryfire/dry_fix_*` (`dry_fix_fe.py` cam/Tension
 `dry_fix_variants_geom.py` option screens, `dry_fix_options.py` table data).
 
 Session 1 (12-13 00:37-01:45) did the Tensioner; session 2 (01:45-03:10) the cam at the peak (elastic and
-elastic-plastic, two meshes), the fold probe's reading, and the FE screens of the options. Still open (Next steps):
-the LimbClamp's own elastic-plastic solve (scaled verdict below) and the second mesh of the options that were screened
-on one mesh.
+elastic-plastic, two meshes), the fold probe's reading, and the FE screens of the options. Session 3 (03:03-) the
+steel-core screen, the stop pair on the p1 mesh, the stop settings by superposition on p1 (`dry_fix_superpose.py`),
+the LimbClamp elastic-plastic solve, the stop arm by hand, and the decision card. Still open: the blended SolidWorks
+cam trial for the no-mark package (b), only needed if Gabriel picks (b) (Next steps).
 
 ## Plain summary (for Gabriel)
 
@@ -28,14 +29,23 @@ on one mesh.
   peak onto the joint between steel and aluminium at its foot; a steel plug in the cable boss hole changes nothing.
   The oval post could not be judged by this screen (the quick FE shape has sharp unrounded joins); it needs a proper
   rounded CAD trial. The steel core is still to be solved.
+- **A steel core in the post** (Ø4): the post root drops only 4 %; nothing else changes. Not enough either.
 - **What works best: the stop pair** (pads that catch the limb tips just past rest, plus a pad that catches the string
   in front of the bolt guide; they touch only after the bolt has left, so no speed is lost). It cuts the cable load by
   43 % and the string load by 20 %. Tensioner and clamp then stay elastic with margin 1.3 or more, and three of the
-  cam's five spots stop yielding; the string post root (margin 0.92) and the hub blend (about 0.86) still go a little
-  past yield. Those two need the post made stronger and the hub blend round opened within the cutter's reach.
-- **Recommended:** accept that an unstopped dry fire marks the cam but does not break anything (cheap: nothing, plus a
-  latch blocker to make a dry fire rare); if you want no permanent mark either, add the stop pair and strengthen the
-  post (see table); that package is not yet converged on two meshes.
+  cam's five spots stop yielding. Two spots still go past yield, now settled on two meshes: the corner where the cam
+  plate meets the hub on the cable side ("hub corner 2", 585 MPa, margin 0.86; 0.85 at knob C) and the string post
+  root (550 MPa, 0.92; 0.90 at C). Both follow the string load, which only the limb-tip pads reduce: even pads twice
+  as stiff leave hub corner 2 at 0.94. So no-mark needs the stop pair **and** two cam changes (post about 11 % and
+  hub corner about 18 % stronger), and those cam changes are not designed yet: the hub corner sits between the cable
+  track and a window corner that SolidWorks already could not round above R2.2.
+- **The string stiffness matters a lot here.** With a string 20 % stiffer than the nominal (the top of its known
+  range), the stopped cam reaches 666 MPa (0.76). A no-mark design has to cover that too, which is +32 % at hub
+  corner 2.
+- **Two answers for you (decision card):** (a) accept that a dry fire leaves a small permanent mark on the cam (and
+  the Tensioner at knob C), nothing breaks, and add the bolt-blocked latch so it is rare: small parts, about 3 g.
+  (b) no marks: two stop arms on the riser (about 30-40 g with pads), a string stopper on the bolt guide, and a
+  reworked cam (oval post and a stronger hub corner, still to be designed and proven). **Recommended: (a).**
 
 ## 1. Today's parts at the true dry-fire peak
 
@@ -131,17 +141,45 @@ aluminium post values.
 | 1b. oval post 3.2 mm (`2c3fbfb7`) | stop pair | 411.6 | 442.7 | 377.9 | 327.4 (?) | 582.9 (+6.2 %) | 624.6 at a junction | - | same pattern: no relief at the root |
 | 2b. whole steel post r 4.52, bonded (`4867bda3`) | dry b E35 | 662.6 | 691.7 | 652.2 | 591.9 | aluminium at r ≥ 4.54: 561.0 (-19 %); on the joint line 888 (mixed with steel) | | 0.73 (unchanged spots) | **no**: the four other spots move ±0.5 %; the post peak moves onto the steel-aluminium joint at the floor (bi-material corner, 561-888 MPa, mesh-dependent) and the groove lip on the joint rises 469 → 671 |
 | 2b. whole steel post (`970556fa`) | stop pair | 402.9 | 426.3 | 375.7 | 500.2 | aluminium at r ≥ 4.54: 445.9 (1.13); on the joint 705.9 (mixed) | | joint decides | with the stops the aluminium beside the joint clears (1.13), but the joint line itself (bi-material corner, groove lip 534) is unresolved |
-| 2a. steel core Ø4 | dry / stop | not solved this session | | | | | | | geometry fixed at 02:35, solve queued (Next steps) |
+| 2a. steel core Ø4, bonded (`0de81d90`, `3b5a3e69`) | dry / stop | 661.7 / 402.5 | 691.1 / 426.0 | 654.3 / 376.8 | 591.0 / 499.5 | aluminium at r ≥ 2.02: 663.1 / 527.2 (-3.9 %) | | 0.73 dry; stop: post 0.95, hub corner 2 about 0.86 | **no**: post root -3.9 % (hand said -10 %), other four spots ±0.7 % |
+| **unchanged, p1 mesh** (`247358bf`) | **stop pair** | 435.7 | 432.9 | 379.8 | **585.0** (p0→p1 +16.3 %) | **549.6** (+0.15 %) | | **0.86 hub corner 2; 0.92 post root** | settles the scaled 584: two meshes on both deciding spots |
 
 - Stop pair, unchanged cam: the post root stays the worst converged spot (p0→p1 +0.2 % in the dry solve), margin 0.92.
   The hub blend reads 502.9 on p0 but moved +16 % from p0 to p1 in the dry solve; with that ratio it is about 584
-  (margin about 0.86, `scaled`); `p1:base` (stop pair on p1) is queued to settle it.
+  (margin about 0.86, `scaled`); `p1:base` (stop pair on p1, session 3) gives 585.0: settled at 0.86 (two meshes,
+  +16.3 % p0→p1 as in the dry solve; FE-1212's three-mesh shot moved this spot 0.8 % from p1 to p2).
 - The oval screen is not usable as a verdict: the screen geometry sweeps the cam column under the post with the cam
   outline, which leaves unblended re-entrant corners where the swept outline meets today's (peaks of 767 MPa at
   (8.2, 12.1) and 3809 MPa in the groove at (10.1, 8.7, 2.1), both junction artefacts), and the wrapped-cord load
   faces change with the post (the hub blend dropping from 595 to 388 MPa, far from the post, says the load moved). It
   shows no relief at the original post root (736 against 690 MPa). An oval post has to be built in the CAD with its
   junctions blended before an FE verdict; DRY-LOADS' section ratio (x1.25 at 3.2 mm) stays a hand estimate.
+
+### 2.1b Stop settings on the p1 mesh, by superposition (`dry_fix_superpose.py` → `dry_fix_superpose_p1.json`)
+
+The cam model is linear elastic with the cord directions held at the peak pose, so every node's stress tensor is
+Tp·a + Ts·b. The p1 dry solve (`6d73cfe274a7bebe`) and the p1 stop solve (`247358bfc05c288b`) share the mesh (nodes
+identical, checked) and give a and b (it reproduces both input solves, which only checks the arithmetic). The
+frictionless pin contact is the one non-linearity; the new rows are interpolations between or near the two solved
+load pairs and were not checked by a third solve (`simulated`, superposed). Loads from
+`stop_study2.json` (simulated). MPa, margin at 503.
+
+| stop setting (string stopper k/gap, tip pad k/gap) | Tp / Ts N | hub corner 2 | post root | floor/lobe | R4.5 corner | H1 root |
+|---|---|---|---|---|---|---|
+| none, b E35 | 1390 / 2749 | 691.4 (0.73) | 691.4 (0.73) | 719.6 (0.70) | 702.8 | 658.4 |
+| 2000/4 + 2000/3, b E35 | 1119 / 1574 | 585.0 (0.86) | 549.6 (0.92) | 435.7 | 432.9 | 379.8 |
+| 2000/4 + 2000/3, **C E40** | 1135 / 1626 | **591.8 (0.85)** | **557.6 (0.90)** | 448.6 | 445.2 | 392.3 |
+| 2000/4 + **4000**/3, b E35 | 1016 / 1342 | 534.9 (0.94) | 497.9 (1.01) | 375.9 | 374.8 | 324.3 |
+| 2000/4 + 2000/3, b E35, **EA 270.2 kN** | 1284 / 1922 | 666.3 (0.76) | 632.0 (0.80) | 526.0 | 520.8 | 463.1 |
+
+- Both deciding spots follow Tp (tip 2000 → 4000: Tp -9 %, Ts -15 %, hub corner 2 -8.6 %, post root -9.4 %). The
+  string stopper does not lower Tp (alone it raises it 0-3 %, DRY-LOADS); only the tip pads do, so a stiffer stop
+  set cannot close the gap: the best setting studied leaves hub corner 2 at 0.94, and pads at 4.8 kN per side.
+- **Sensitivity (rule 2):** EA (string stiffness, 158.9-270.2 kN bracket in DRY-LOADS) moves the stopped cam +14 %
+  at the top of its range; knob C against (b) +1-1.5 %; tip pad stiffness ±9 %; the pin contact non-linearity
+  assumed small (the pin patch stays on the same side for both solved load pairs; not separately checked).
+- What the no-mark cam needs on top of the stop pair: hub corner 2 x1.18 and post root x1.11 at C E40 nominal EA;
+  x1.32 and x1.26 at EA 270.
 
 ### 2.2 The table
 
@@ -150,12 +188,13 @@ aluminium post values.
 | 0. today, unstopped | **0.70** (FE p1, b E35; 0.66-0.73 bounds), about 0.62-0.70 at C E40 | 0.94 el.; EP holds, 1.9 % PEEQ at C, no fold to ≥ 3431 N | 1.35-1.51 (scaled) | - | 12.08 J (49.21 m/s, simulated) | - | all | **no yield: fail; no break: pass** (cam PEEQ 0.54-0.67 %, FE two meshes) |
 | 1a. round post R4.09 (cutter limit) | post root only x1.07 (scaled); other four spots unchanged | - | - | +0.1 g | 0 | as today | all | does not reach no-yield |
 | 1b. oval post stretched 3.2 mm away from the pull | FE screen inconclusive (junction artefacts, no relief seen at the root); hand x1.25 at the root section | - | - | +0.55 g (FE geometry +194 mm³), I +2 % | < 0.05 J (assumed) | same cutter, longer eye; cam outline grows 3.2 mm at the post | all, eye +2 x stretch; swept clearance unchecked | alone: no (four other spots); with stops: needs a blended CAD trial |
-| 2a. steel core Ø3-4 in the post (bonded) | hand: post section -3.4 % (Ø3) / -10 % (Ø4), not at the other four spots; FE queued | - | - | +0.3 g | 0 | drill + press, bond | main post no longer solid | no (hand); FE to confirm |
+| 2a. steel core Ø4 in the post (bonded) | **0.73 unchanged** (FE p0: post root -3.9 %, other four ±0.7 %); with stops post 0.95, hub corner 2 0.86 | - | - | +0.3 g | 0 | drill + press, bond | main post no longer solid | **no** (FE screen) |
 | 2b. whole post a steel pin (r 4.52 incl. root round) | **0.73 unchanged** (FE p0: other four spots ±0.5 %; post peak moves onto the steel-aluminium joint, 561-888 MPa) | - | - | +1.5 g | 0 | socket at the cam edge (aluminium on one side only) | fixture post lost | **no** (FE screen) |
 | 2c. H1 boss steel plug in the Ø6.97 hole | **no change** (FE, ±0.3 % at every spot, dry and stopped) | - | - | +0.8 g | 0 | press-in | fixture hole lost | **no** |
 | 3. Tensioner wing +1 mm / knob kept at (b) | - | (b) 0.94 → about 1.1 (t² law, assumed) | - | +3 g | 0 | Gabriel's mill, one set-up | (b) only drops the slot's reach to C | partial; not needed with the stop pair |
-| **4. stop pair** (tip pads 2000 N/mm at 1.39 mm + string stopper 2000 N/mm at 4 mm) | **0.92** post root (FE p0, converged spot); hub blend about 0.86 (p0 x p1 ratio); other three 1.15-1.34 | elastic, ≥ 1.31 (scaled) | 2.55-2.62 (scaled) | two 7075 arms about 27 g + pads | 0 (pads touch after release, 49.209 m/s, simulated) | arms milled flat; PU pads bought | all; new parts | **recommended core** for no-yield; riser mount FE open |
-| 4 + post/hub change | needs post root x1.09 and hub blend x1.16 more | as 4 | as 4 | as 4 + post change | 0 | hub blend round opened within the cutter's reach (cam option), post: CAD trial | all | not converged (Next steps) |
+| **4. stop pair** (tip pads 2000 N/mm at 1.39 mm + string stopper 2000 N/mm at 4 mm) | **0.86** hub corner 2, **0.92** post root (FE p0 and p1); 0.85 / 0.90 at C E40; 0.76 / 0.80 at EA 270 (superposed); other three 1.15-1.34 | elastic, ≥ 1.31 (scaled) | 2.55-2.62 (scaled) | two 7075 arms about 27 g + pads | 0 (pads touch after release, 49.209 m/s, simulated) | arms milled flat; PU pads bought | all; new parts | **recommended core** for no-yield; riser mount FE open |
+| 4' stiffer tip pads (4000 N/mm) | 0.94 hub corner 2, 1.01 post root (superposed p1) | as 4 | as 4 | arms for 4.8 kN per side (h 14-16.5 mm, about 40-50 g) | 0 (49.208 m/s) | stiffer pad (harder or thinner PU) | all | does not close hub corner 2 |
+| 4 + post/hub change = **package (b)** | needs hub corner 2 x1.18 and post root x1.11 (C E40), x1.32 / x1.26 at EA 270 | as 4 | as 4 | as 4 + about 0.5 g cam | 0 | hub corner 2: between the cable track (z ≤ -0.6) and the R2.2 window corner that SolidWorks would not round above R2.2; post: oval with a swept groove | all (eye +6.4 mm, swept clearance to check) | **not designed** (Next steps) |
 | 5. latch blocked without a bolt (pawl on the sear) | makes a dry fire unlikely; survives none | - | - | about 3 g | 0; trigger pull +1-2 N (assumed) | two small parts | latch checks rerun | add-on, not a survival measure |
 
 Stop mounts (hand, `assumed`): a 7075 arm from the riser, 30 mm reach, 10 mm wide, needs 12 mm depth for margin 1.2 at
@@ -163,16 +202,42 @@ the 3.38 kN per side of C E40 (27 g for the pair); the string stopper puts 3.1 k
 (1.56 kN per pad, 19.5 MPa on a 10 x 8 mm PU pad, near the PU 90A limit). The riser's own stress under the arm load is
 not checked yet.
 
-**Recommended package (converged for no-break, not yet for no-yield):**
-- **No break: today's bow passes** (FE, two meshes: cam PEEQ 0.54-0.67 %, Tensioner 1.7-1.9 % at C and no fold to at
-  least 3431 N; clamp wall elastic, scaled). Package for no-break: nothing to change; add the latch blocker (5) so a
-  dry fire is rare.
-- **No yield: the stop pair (4) is the base** (only option that moves all five cam spots; Tensioner and clamp become
-  elastic). It leaves the post root at 0.92 and the hub blend at about 0.86: those two need a local change on top
-  (hub blend round opened within the cutter's envelope; post strengthened by a blended oval CAD trial). Neither steel
-  form nor the H1 plug acts on those spots (FE: H1 plug no change; whole steel pin leaves the other spots within
-  0.5 % and moves the post peak onto the steel-aluminium joint; the core is hand only, FE queued). No change
-  found reaches no-yield unstopped (best unstopped cam margin 0.70-0.73).
+**Stop arm on the riser (hand calculation, session 3, `assumed` geometry; not FE).** A 7075-T6 cantilever, 10 mm
+wide, foot bolted to the riser with two bolts at spacing s along the arm (the far bolt takes the root moment in
+tension, M/s; the heel bears on the riser face). Margin target 1.2 on Sy 503 for the arm, bolt proof load for the
+bolts (M4 12.9: 8.5 kN, M5 12.9: 13.8 kN).
+
+| pad force per side | reach L | arm depth needed | bolt tension (s 20 / 16 mm) | M4 margin | M5 margin |
+|---|---|---|---|---|---|
+| 2.93 kN (b E35) | 30 / 40 mm | 11.2 / 12.9 mm | 4.4-5.5 / 5.9-7.3 kN | 1.55-1.94 / 1.16-1.45 | 2.5-3.1 / 1.9-2.4 |
+| **3.38 kN (C E40)** | 30 / 40 mm | **12.0 / 13.9 mm** | 5.1-6.3 / 6.8-8.5 kN | 1.34-1.68 / **1.01-1.26** | 2.2-2.7 / **1.6-2.0** |
+| 4.77 kN (tip pad 4000 N/mm) | 30 / 40 mm | 14.3 / 16.5 mm | 7.2-8.9 / 9.5-11.9 kN | 0.95-1.19 / 0.71-0.89 | 1.5-1.9 / 1.2-1.5 |
+
+- Use M5 and s ≥ 20 mm: margin ≥ 1.6 at C E40 even at 40 mm reach (DRY-LOADS: no riser part within 40 mm of the
+  tip today). M5 in 7075 with 8 mm engagement strips at about 24 kN (0.6·π·5·8 mm² x 315 MPa shear, `assumed`):
+  margin about 3.5. Heel bearing (bolt pull plus pad force, about 10.2 kN at 40 mm reach) on 3 x 10 mm, 340 MPa: margin
+  about 2.2 on a 1.5·Sy bearing allowable.
+- Mass: about 27 g (30 mm reach) to 40 g (40 mm) for the pair, plus pads and four M5 screws.
+- Not checked: the riser wall's own bending under the bolt pull (needs the riser FE with the arm load; the riser's
+  dry-fire peak today is 346.7 MPa, margin 1.45, FE-RISER2, and the stops lower the limb loads it carries).
+
+**Recommended package: (a), converged.** Gabriel picks between (a) and (b) (decision card in the result block).
+- **(a) Accept a small permanent mark, nothing breaks, and block the latch without a bolt (5).** No-break is
+  converged on two meshes: cam PEEQ 0.54-0.67 %, Tensioner 1.7-1.9 % at C and no fold to at least 3431 N, LimbClamp
+  (section 1.3). Cost: the latch pawl, about 3 g, two small parts, the latch checks rerun; nothing else changes.
+- **(b) No mark: stop pair (4) + cam rework.** The stop pair is the only option that moves all five cam spots and
+  makes the Tensioner and clamp elastic; it leaves hub corner 2 at 0.86 (0.85 at C) and the post root at 0.92 (0.90),
+  two meshes. No stop setting closes that (stiffest studied: 0.94), and no steel option acts there (FE: H1 plug no
+  change, steel core -4 %, whole steel pin moves the peak onto the joint). The cam therefore needs hub corner 2 x1.18
+  and the post root x1.11 (x1.32 / x1.26 to cover the string-stiffness range), which no design reaches yet: an oval
+  post with a swept groove and a reshaped hub corner, both still to be built and solved (Next steps). Cost: two
+  riser arms with M5 screws and PU pads (about 30-40 g), a string stopper on the BoltGuide (3.1 kN into its plates,
+  PU near its limit), the riser checked under the arm load, a cam redesign. No change reaches no-yield unstopped
+  (best unstopped cam margin 0.70-0.73).
+- Why (a): it is the option that works and disturbs least (DESIGN_LOCK section 0): the break margin is large (cam
+  PEEQ at most 0.67 % against 3.5 %, Tensioner holds 1.1x at C and 1.5x at (b)), a dry fire is an accident the latch
+  blocker makes rare, and (b) adds parts and mass and still depends on a string stiffness that is not measured.
+  Whether a permanent mark is acceptable is Gabriel's goal, hence the card.
 
 ## Decisions
 
@@ -195,21 +260,36 @@ not checked yet.
 7. **`tools/fe` fix (session 1):** CalculiX writes the plastic strain block as `PE`, `tools/fe` looked only for
    `PEEQ`; `api.py` accepts both. No check or threshold changed.
 
+8. **Stop settings read by superposition on the p1 mesh** (session 3) instead of a solve per setting: the model is
+   linear elastic with fixed cord directions, and the two solved p1 cases share the mesh. Alternative: one solve per
+   setting (four more Winder solves for numbers that only rank settings). The superposed rows are labelled as such.
+9. **The blended SolidWorks cam trial was not built in session 3.** Trial 7's post is one extrude (Sketch2/Sketch5)
+   with the groove revolved about the post axis (Cut-Revolve1); an oval needs the groove re-made as a near-side sweep
+   with run-outs, the cam outline grown, and the joins re-filleted. Hub corner 2 (part (5.84, -9.88, 0), where the
+   R0.5 hub-step fillet under the plate meets the R2.2 corner of Fillet10) sits 0.1 mm above the cable track
+   (z <= -0.6) and beside a corner SolidWorks refuses above R2.2 (FE-1212 session 6). With two FE meshes behind the
+   clamp solves on Winder this could not finish in the session, and it is needed only for package (b). Decided: hand
+   (a)/(b) to Gabriel with (a) recommended, and specify (b)'s cam work in Next steps. Alternative: continue the CAD now
+   (about 2 h of SolidWorks plus FE, possibly wasted if he picks (a)).
+10. **Coordinator 12-13 03:05 order followed:** core4, p1:base, LimbClamp EP, then the cam trial if time, stop mount
+   by hand, the two answers (a)/(b) and a decision card.
+
 ## Next steps
 
-Done this session: cam at the peak (elastic and EP, p0/p1), fold reading at C, option screens: baseline dry and
-stopped, H1 plug, oval (inconclusive). Left, in order (Winder, one solve at a time):
+Done (sessions 1-3): Tensioner and cam at the true dry-fire peak (EP, two meshes, fold reading), option screens
+(baseline, stop pair, H1 plug, steel post, steel core, oval quick screen), stop pair on p1, stop settings by
+superposition, LimbClamp EP (section 1.3), stop arm by hand, decision card (a)/(b).
 
-1. `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe docs/dryfire/dry_fix_screens.py oval32 steelpost core4 p1:base p1:oval32`
-   resumes from `docs/dryfire/dry_fix_screens_ckpt.json` (cached: base_dry `a0b358fd27830f44`, base_stop
-   `7419ca6c063e4eff`, h1insert `1c822a6d37860a09` / `7009dc27fe8b56f6`, oval32_dry `46c5fc1399b275e5`). The geometry
-   module was fixed at 02:35 (no retag: `setTag` duplicated the volumes at tools/fe's final synchronize; steel post
-   r 4.52 to avoid the flange's coincident cylinder); steelpost solved with the fix (`4867bda34fd9f3f9`, `970556fa5c1875e5`); core4 is not solved (stopped at 03:03). oval32_stop is cached too
-   (`2c3fbfb7910cef2d`). Drop `p1:oval32` (the oval
-   needs a blended CAD trial first). Then `python docs/dryfire/dry_fix_options.py` (fe_screens block) and fill the
-   2a/2b rows.
-2. `p1:base` settles the hub blend under the stop pair (p0 502.9 MPa; scaled about 584).
-3. `docs/dryfire/dry_fix_clamp.py` (Winder, timeout 1800 s): LimbClamp EP at b E35 (h_blind 0.25, 0.18) and C E40.
-4. The package: stop pair + hub blend round opened within the cutter's envelope (`cutter_envelope.py`) + post change;
-   needs a SolidWorks trial of the cam (blended oval or larger hub round), then p0/p1 at the stop loads. Stop arm on
-   the riser: FE of the mount (hand: 12 mm deep arm, margin 1.2).
+Only if Gabriel picks (b):
+1. SolidWorks, on a scratch copy only (`scratch/sw/LeftCam_TRIAL8.SLDPRT` = copy of wt2/w2 `LeftCam_TRIAL7.SLDPRT`,
+   opened once and closed unsaved in session 3; never Gabriel's own files): (i) the oval post: Sketch2's R4 post arc
+   (sketch frame: model = (-sy, sx); centre sketch (8.559, -12.581)) becomes a stadium stretched 3.2 mm toward
+   part 86 deg, Sketch5 the same, Cut-Revolve1's groove replaced by a sweep cut of its R1.5 profile (Sketch6) along
+   the stadium's near side plus the cutter_envelope run-outs, the cam outline (Boss-Extrude1) grown under the
+   stretch, joins filleted R0.5/R0.3; (ii) hub corner 2: open the 0.1 mm step's R2.2 corner away from the hub-step
+   fillet (fill like trial 7's corner 1 boss) or thicken the ligament there; the hub-step fillet cannot grow past
+   about R0.6 (cable track at z -0.6). Target: every spot <= 503 MPa at the C E40 stop loads (Tp 1134.5 / Ts 1626.3 N;
+   today 591.8 hub corner 2 and 557.6 post root on p1), <= 503 at EA 270 to cover the string-stiffness range.
+2. FE: `dry_fix_screens.py`-style p0 solve of the new STEP at the stop loads; p1 only if every spot reaches 1.0 (coordinator).
+3. Riser FE with the arm load (hand margin above), string stopper's PU pad (19.5 MPa near its limit) and the latch
+   blocker's checks.
