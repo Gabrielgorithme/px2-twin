@@ -1,4 +1,4 @@
-# HANDLES: wood handles, a Tensioner that doesn't need the handles, and three rear handle sketches
+# HANDLES: wood handles and a Tensioner that doesn't need the handles
 
 Gabriel 12-13, his words:
 - "I've been thinking about doing the handles in wood. They're not really structural, in my current prototype I didn't even
@@ -41,15 +41,8 @@ clamp it between the riser and HandleMiddle. Add one or two others if they're be
 - how it fits with DRY-FIX's Tensioner wing result (`git show run2/DRY-FIX:docs/handoffs/DRY-FIX.md`; read only; don't
   edit DRY-FIX files).
 
-## 4. Three rear handle sketches
-Three different concepts, simple, cheap and easy to make (wood or simple aluminium, his mill). Each one a clear 2D
-drawing: side view and one section, main dimensions in mm, the mounting points on the existing parts, the hand drawn in
-outline to scale, and the mass. Size from sourced hand data: clear grip length at least 100 mm (110-120 better), a grip
-30-40 mm thick (100-125 mm around), slightly oval, a pistol angle of about 15-20 degrees from vertical, room for the
-knuckles. First measure today's rear handle against these numbers and say where it falls short. Concepts that can be
-combined are welcome. Plain matplotlib or SVG is enough; no rendering.
-Put the three PNGs and a one-page `HANDLE_SKETCHES.md` (each concept's numbers, pros and cons) in `docs/handles/`.
+## 4. Three rear handle sketc## 4. Rear handle: moved
+The rear handle sketches are their own task, REAR-HANDLE (Gabriel 12-13: "rear handle should be a separate task from tensioner and wood handles"). Here, only say which part is the rear handle and what it carries (section 1).
 
-## Hand in
-`docs/handoffs/HANDLES.md`: a plain summary first (a few short lines for Gabriel), then the tables, then `## Decisions`.
-A card only if something is his to pick; the pick between the sketches is his anyway, so just list them.
+DLES.md`: a plain summary first (a few short lines for Gabriel), then the tables, then `## Decisions`.
+A card only if something is his to pick.

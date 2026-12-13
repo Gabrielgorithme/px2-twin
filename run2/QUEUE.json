@@ -3097,13 +3097,27 @@
    "needs_sw": false,
    "deps": [],
    "tests": "tests/test_line_endings.py",
-   "title": "Handles (Gabriel 12-13): what each handle carries, wood or not, a Tensioner independent of the handles, three rear handle sketches",
+   "title": "Handles (Gabriel 12-13): what each handle carries, wood or not, a Tensioner independent of the handles",
    "spec": "run2/specs/HANDLES.md; run2/DESIGN_LOCK.md; docs/handoffs/DRY-LOADS.md; docs/handoffs/FE-BOW.md; docs/handoffs/TENS-ROOT2.md",
    "acceptance": [
     "Each handle's load in a normal shot, cocking, an unstopped dry fire and from the hand, and a wood yes/no/with-a-change for each, with sourced wood figures and inserts.",
     "Tensioner mounting options independent of the side handles (Gabriel's riser + HandleMiddle clamp first) with load path, margins, mass and what changes; the best one checked by FE.",
-    "Three rear handle sketches (PNG, dimensions, hand outline, mass) and docs/handles/HANDLE_SKETCHES.md; today's rear handle measured against sourced hand data.",
     "Nothing applied to the CAD, the twin, a test or a limit; docs/handoffs/HANDLES.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "REAR-HANDLE",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Rear handle (Gabriel 12-13): three cheap, easy sketches sized to his hand, to pick from or combine before CAD",
+   "spec": "run2/specs/REAR-HANDLE.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Today's rear handle measured against sourced hand data, with where it falls short.",
+    "Three rear handle sketches in docs/handles/ (PNG: side view and section, dimensions, mounting points, hand outline to scale, mass) and docs/handles/HANDLE_SKETCHES.md with each concept's numbers, pros and cons.",
+    "Nothing applied to the CAD, the twin, a test or a limit; docs/handoffs/REAR-HANDLE.md with a plain summary first and ## Decisions."
    ]
   }
  ]
