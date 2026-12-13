@@ -1,11 +1,10 @@
 # FE-MOVE3: moving loads on the two outer plates (SliderBody_OutPlateV2 and its mirror)
 
-**Status (session 1, 12-13 19:10): stations, cycle sweep, rear-stop comparison and sensitivity done; the slow-slide frames, the cycle-peak convergence and the stiffness share are pending on Winder; twin export waits for FE-1212** (the spec:
-"don't export against the old GLB"; FE-1212 is not on `main` yet). Everything below is `simulated` unless marked.
+**Status (session 2, 12-13 20:15): cycle peak converged in CalculiX (264.9 MPa, u 0.960, margin 1.04); backend format extended for the pivot and the latched pins and checked against the cycle; the slow-slide frames 107 / 83 / 38 and the mid half of the stiffness pair are queued on Winder; twin export still waits for FE-1212 (not on `main` at 20:15).** The spec: "don't export against the old GLB". Everything below is `simulated` unless marked.
 
 ## Result
 
-**Highest outer-plate stress over the cycle: u 0.949 (262 MPa of 276, margin 1.05)**, at the round rear end of the
+**Highest outer-plate stress over the cycle: 264.9 MPa, u 0.960, margin 1.04 (CalculiX, two densities, +1.3 %; the stations give 262 MPa, u 0.949, at the same spot)**, at the round rear end of the
 front slot, (-165.66, 12.09, 15.02) mm frame B, at timeline sample 94 (latch/close; rear pin x -155.77, front pin
 x -135.77, N1 231.6 N, N2 +9.1 N, half the lever-pivot reaction 155.9 N per plate). This assumes the bound share
 (each outer plate carries all of its side's slot-pin normal, 0.5 N1, FE-COCK's convention). Under u < 1, report only:
@@ -35,7 +34,7 @@ Sensitivity at sample 94 (`move3.json` `sensitivity_s94`, in-house on the statio
 | pin patch shape | slider profile vs flat 3 mm | 0.9490 vs 0.9489 | -0.01 %: negligible, checked |
 | share per outer plate | bound 0.5 N1 (all of a side) | 0.949 | linear in the share: see the stiffness share below |
 
-With mu 0 (lubricated, the worst case) the peak is u 0.969, margin 1.03. Rule 2's 10 % band around the limit applies, so
+With mu 0 (lubricated, the worst case) the peak is u 0.969 on the stations, about **u 0.980, margin 1.02** scaled to the converged CalculiX value (x 264.9 / 262). Rule 2's 10 % band around the limit applies, so
 the share and the convergence at this spot are checked (below).
 
 ## Rear stop: moving field vs FE-COCK (`move3.json` `rear_stop`)
@@ -74,9 +73,9 @@ than a flat 3 mm patch.
 | in-house stations vs CalculiX, same mesh and load | 2 % at the peak | -0.10 % (p95 node 1.0 %) | pass |
 | two densities at the station study's peak (rear slot flank) | tools/fe converged | +0.6 % h 0.5 -> 0.25 | pass |
 | rear stop: moving field vs FE-COCK's field | report | 135.7 vs 137.6 MPa (-1.4 %), same spot | reported |
-| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | frame 107 solving on Winder (cache 39dbabb4c72d9bc1, started 18:11, still running at 19:05); 83, 38 not yet queued | **pending** |
-| two densities at the cycle peak (front slot end, sample 94) | tools/fe converged | `peak_94` queued, client stopped at the session end | **pending** |
-| stiffness share outer / mid | report, bound kept | stiffness pair not yet solved | **pending** |
+| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | 107 (`39dbabb4c72d9bc1`) solving on Winder since 18:11 (runner timeout 7200 s at 20:11); 83 and 38 queued 19:41 (`req_..._24960_d58e8b24`, `req_..._21720_a3cc64b6`), behind two cam_shot solves of another task | **pending** |
+| two densities at the cycle peak (front slot end, sample 94) | tools/fe converged | CalculiX `f67a2c9891e01fb7` (local, FE-COCK-style flat 3 mm patches, share 0.5, mu 0.2, half the pivot force): **264.9 MPa at (-165.69, 11.63, 15.03), u 0.960, converged +1.3 % h 0.5 -> 0.25 at the peak**, equilibrium ok; stations 262 MPa there (-1.1 %: the station mesh, h 0.5 at the slot end, against the converged h 0.25; the patch shape moves it only -0.01 % here) | pass |
+| stiffness share outer / mid | report, bound kept | outer half solved (`9179c7d874082782`, max disp 0.503 mm at 100 N); mid half queued on Winder 20:08 | **pending** |
 
 Outer-plate colours following the cocking in the twin: not exported yet (waits for FE-1212, per the spec).
 
@@ -126,26 +125,37 @@ Outer-plate colours following the cocking in the twin: not exported yet (waits f
    (`docs/fe/fe_move/move3_pins_check.py`). The pivot path runs in degrees: tools/fe/twin.py
    takes `p0_deg`/`step_deg` when a path has no `p0_mm`/`step_mm`, and step 0 for a fixed load.
 
-## Next steps
-Done this session: station study (Winder, converged), stations `moving_outplate_v1`, cycle sweep with the cycle peak,
-rear-stop comparison with FE-COCK, sensitivity (mu, patch shape). Commands: `python docs/fe/fe_move/move3_cycle.py`,
-`move3_sens.py`, `move3_check.py` (slow-slide table into `move3.json` `slow_slide`).
+10. **The peak case ran locally once; everything else stays on Winder** (session 2). With frame 107 holding Winder past 90 min
+   and two other tasks' solves ahead, I swapped my own queued `peak_94` request (client stopped by PID, request moved to
+   `_winder_queue/_archive`) for a local run: 131k nodes, about 2 GB, done in 2 min (`f67a2c9891e01fb7`). The stiffness pair
+   followed in the same client; its mid half (FE-MOVE2's two-plate model) reached **11 GB on this PC** and the coordinator had
+   it stopped (PID 18384, 20:07). It is back in the Winder queue. Rule from then on (coordinator 20:08): Winder only, wait
+   on the queue. `move3.py peak` keeps an optional `where` argument (default winder).
 
-Left, in this order:
-1. **Slow-slide frames.** Frame 107 `femove3_ss_s107` (cache `39dbabb4c72d9bc1`, request 1797181884069_25744 started on
-   Winder 18:11) and frames 83, 38 (`move3.py truth 83 38`). A frame whose client stopped is read back with
-   `python docs/fe/fe_move/move3.py finish truth_<idx>` once the runner log shows its `solve done` (never relaunch it:
-   a re-mesh changes the `.inp`). Then `python docs/fe/fe_move/move3_check.py`, limits unchanged (far 0.03, peaks 5 %).
-2. **Cycle peak in CalculiX, two densities** `move3.py peak 94` (slot `peak_94`, linear, convergence passes at the
-   front slot end, peak_in box x -172..-158), and the stiffness pair `femove3_stiff_out_x135p8` /
-   `femove3_stiff_mid_x135p8` (100 N on the front slot's lower wall at x -135.77 on each plate's own model): share of the
-   side on the outer plate = (1/d_out) / (1/d_out + 1/d_mid) from the mean z deflection of each loaded patch. Report it,
-   keep the 0.5 bound for margins.
-3. **Export, only after FE-1212 is on main** (`git log main --oneline | grep FE-1212`): merge main; register
-   `data/fe_fields/manifest.d/FE-MOVE3.json` for `SliderBody_OutPlateV2#1` with `MirrorSliderBody_OutPlateV2#1` as
-   mirror (FE-COCK checked the pair exact, Hausdorff 0.000 mm), scaling mode `moving`, station_cache
-   `moving_outplate_v1`, allowable 276, loads: the three slot paths as the mid plate's (same scalars and positions); the
-   pivot path needs two per-sample scalars the cycle does not carry yet (pivot force per outer plate and its angle,
-   computed as `move3_cycle.pivot_force`), and a way for the latched pins to take `string_on_nut` scaled by the TRIG-HW
-   ratios. FE_MV_PINS is 4: at most front + rear + pivot (+ one latched set) at once, so it fits. Replace FE-COCK's
-   OutPlateV2 entry only when the moving one is in (keep its file). `test_perf.py` must stay green with the two parts.
+## Next steps
+Done in session 2: the cycle peak in CalculiX, converged (`peak_94`, `f67a2c9891e01fb7`, 264.9 MPa, u 0.960); the backend
+format for the pivot and the latched pins (decisions 8, 9; `move3_pins_check.py`); station meta respec
+(`stations_outplate.py --respec`); the outer half of the stiffness pair (`9179c7d874082782`).
+
+Left, in this order (all Winder, never local, decision 10):
+1. **Read back the Winder solves whose clients stopped** (this session's clients end with it), each once the runner log
+   `C:/PX2work/run2_state/winder_runner.log` shows its `solve done` for that `.inp`. Never relaunch: a re-mesh changes the `.inp`.
+   - frame 107 `femove3_ss_s107` (`39dbabb4c72d9bc1`, started 18:11, runner timeout 7200 s): `python docs/fe/fe_move/move3.py finish truth_107`.
+     If the runner logged a timeout instead, its contact solve needs a longer timeout or a lighter contact (look at the
+     `.sta` in the cache folder first), then queue it once with `move3.py truth 107`.
+   - frames 83 / 38 (`femove3_ss_s83`, `femove3_ss_s38`, queued 19:41): `move3.py finish truth_83`, `finish truth_38`.
+   - mid stiffness `femove3_stiff_mid_x135p8` (queued 20:08): `move3.py finish femove3_stiff_mid_x135p8`, then
+     `python docs/fe/fe_move/move3_share.py` (writes `move3.json` `stiffness_share`; report only, the bound stays).
+   Then `python docs/fe/fe_move/move3_check.py` for the slow-slide table (far 0.03, peaks 5 %, unchanged) and fill the checks
+   table above.
+2. **Export, only after FE-1212 is on main** (`git log main --oneline | grep FE-1212`): merge main; write
+   `data/fe_fields/manifest.d/FE-MOVE3.json` like FE-MOVE.json's mid-plate entry: part `SliderBody_OutPlateV2#1`, mirror
+   `MirrorSliderBody_OutPlateV2#1` (FE-COCK: exact mirror, Hausdorff 0.000 mm), fe_key `5df67c466280d984` (the station
+   study, FE-COCK's rear-stop load), body 0, allowable 276 (6061-T6), scaling `moving`, station_cache `moving_outplate_v1`,
+   ratio 8, w_chunk 32, `max_live_force_N` 379.3 (the nut pin; front pin 356.1, pivot 236.3, sear 361.4: `move3_pins_check.py`),
+   `ref_pins` = the station study's own load: front_pin_lower_wall at p -163.52 with N1 478.3, rear_pin_upper_wall at
+   -183.52 with |N2| 191.1, lever_pivot at its angle (deg) with 313.9 N (`move3_cycle.rear_stop` has the vector). Self-check 2
+   allows 2 %: the moving field reads -1.71 % at that peak (slider profile vs flat patches), so it passes but with little
+   room; if the twin mesh moves it past 2 %, report it, don't widen the check. The load specs are already in the station
+   meta (`stations_outplate.py --respec`). Replace FE-COCK's OutPlateV2 entry only once the moving one is in (keep its
+   file). Run `test_perf.py` with the two new parts (budgets unchanged).

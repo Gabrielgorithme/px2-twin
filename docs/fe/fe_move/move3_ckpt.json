@@ -21,6 +21,46 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-13T18:02:56"
+  },
+  "peak_94": {
+   "slot": "peak_94",
+   "key": "f67a2c9891e01fb7",
+   "name": "femove3_peak_s94",
+   "where": "local",
+   "peak_vm": 264.85534597726877,
+   "peak_at": [
+    -165.6904150158035,
+    11.62679602434037,
+    15.026338306385663
+   ],
+   "u": 0.9596208187582201,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 1.3141613640113492,
+   "equilibrium_error_pct": 4.623888807179597e-06,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T19:53:31"
+  },
+  "femove3_stiff_out_x135p8": {
+   "slot": "femove3_stiff_out_x135p8",
+   "key": "9179c7d874082782",
+   "name": "femove3_stiff_out_x135p8",
+   "where": "local",
+   "peak_vm": 231.27252757066663,
+   "peak_at": [
+    -165.80131557231238,
+    11.227806913200162,
+    15.070469395623588
+   ],
+   "u": 0.8379439404734298,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 1.2193709595117538e-08,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T19:55:42"
   }
  }
 }
