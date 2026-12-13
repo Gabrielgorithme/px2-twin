@@ -1,0 +1,130 @@
+{
+ "clamp_ep_b_E35_hb025": {
+  "status": "ok",
+  "key": "e0aea67540b6d464",
+  "n_nodes": 81967,
+  "axle_N": 3588.54,
+  "h_blind": 0.25,
+  "peak_vm": 320.8,
+  "max_peeq": 0.02522600069642067,
+  "mem_GB": 2.469207763671875,
+  "solve_s": 1179.607,
+  "eq_err_pct": 1.7492927644664725e-05,
+  "post": {
+   "wall": {
+    "vm_MPa": 298.3,
+    "at_loc": [
+     13.85,
+     -5.6,
+     -6.73
+    ],
+    "peeq_max": 0.0,
+    "peeq_at_loc": [
+     20.0,
+     -5.05,
+     -6.19
+    ],
+    "n_nodes_peeq_gt_0p2pct": 0,
+    "zone_radius_mm": 0.0
+   },
+   "blind_corner_1p5mm": {
+    "vm_MPa": 668.4,
+    "at_loc": [
+     11.76,
+     -5.29,
+     -9.21
+    ],
+    "peeq_max": 0.02523,
+    "peeq_at_loc": [
+     12.49,
+     -6.03,
+     -9.1
+    ],
+    "n_nodes_peeq_gt_0p2pct": 255,
+    "zone_radius_mm": 2.148
+   },
+   "clamp_body": {
+    "vm_MPa": 668.4,
+    "at_loc": [
+     11.76,
+     -5.29,
+     -9.21
+    ],
+    "peeq_max": 0.02523,
+    "peeq_at_loc": [
+     12.49,
+     -6.03,
+     -9.1
+    ],
+    "n_nodes_peeq_gt_0p2pct": 277,
+    "zone_radius_mm": 10.576
+   },
+   "max_disp_clamp_mm": 0.5618
+  },
+  "secs": 1280.6
+ },
+ "clamp_ep_b_E35_hb018": {
+  "status": "ok",
+  "key": "da49ed60b5c0b234",
+  "n_nodes": 85302,
+  "axle_N": 3588.54,
+  "h_blind": 0.18,
+  "peak_vm": 318.4,
+  "max_peeq": 0.05476230010390282,
+  "mem_GB": 2.581817626953125,
+  "solve_s": 1235.476,
+  "eq_err_pct": 1.7492927844060817e-05,
+  "post": {
+   "wall": {
+    "vm_MPa": 305.1,
+    "at_loc": [
+     14.47,
+     -5.6,
+     -6.73
+    ],
+    "peeq_max": 0.0,
+    "peeq_at_loc": [
+     20.0,
+     -5.05,
+     -6.19
+    ],
+    "n_nodes_peeq_gt_0p2pct": 0,
+    "zone_radius_mm": 0.0
+   },
+   "blind_corner_1p5mm": {
+    "vm_MPa": 631.6,
+    "at_loc": [
+     10.96,
+     -4.88,
+     -9.23
+    ],
+    "peeq_max": 0.03151,
+    "peeq_at_loc": [
+     12.62,
+     -6.23,
+     -9.1
+    ],
+    "n_nodes_peeq_gt_0p2pct": 553,
+    "zone_radius_mm": 2.372
+   },
+   "clamp_body": {
+    "vm_MPa": 631.6,
+    "at_loc": [
+     10.96,
+     -4.88,
+     -9.23
+    ],
+    "peeq_max": 0.05476,
+    "peeq_at_loc": [
+     12.92,
+     -6.96,
+     -9.24
+    ],
+    "n_nodes_peeq_gt_0p2pct": 583,
+    "zone_radius_mm": 9.603
+   },
+   "max_disp_clamp_mm": 0.5642
+  },
+  "secs": 1320.5
+ }
+}

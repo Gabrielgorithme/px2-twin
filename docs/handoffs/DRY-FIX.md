@@ -23,7 +23,9 @@ cam trial for the no-mark package (b), only needed if Gabriel picks (b) (Next st
 - **Does it bend (yield)? Yes, a little.** The cam goes about 40 % past yield at five places at once (the lobe floor
   corner, the hub blend, the R4.5 corner, the H1 boss root and the string post root, all within 10 % of each other);
   it would take a small permanent set there. The Tensioner yields just at knob (b) (3 % over) and more at C. The limb
-  clamp wall stays elastic.
+  clamp wall stays elastic (FE, two meshes, margin 1.65); only a small zone (about 2.4 mm) at the sharp step of its
+  blind pin bore yields, as it already does in a normal shot. How much that sharp step stretches depends on its real
+  corner radius, which the model does not have: put R0.3 or more on that step on the drawing (not applied).
 - **Your oval post and your steel pin:** neither fixes the cam on its own, because the post root is only one of the
   five places that yield. FE screens: a whole steel post leaves the other four places unchanged and moves the post's
   peak onto the joint between steel and aluminium at its foot; a steel plug in the cable boss hole changes nothing.
@@ -134,15 +136,29 @@ at the peak pose (DRY-PAST b: primary turned 6.4 deg, cable 5.3 deg from brace).
   von Mises in the EP solve reaches 570 MPa: that is extrapolation from the integration points to the nodes (570 MPa
   on the bilinear curve would be 4.9 % plastic, which no integration point has).
 
-### 1.3 LimbClamp (FE-BOW 3-body contact assembly): scaled; its EP solve is not run yet
+### 1.3 LimbClamp (FE-BOW 3-body contact assembly): elastic-plastic, two meshes at the blind corner
 
-FE-BOW's converged tension wall 184.61 MPa at its 1985 N axle-load case (+2.27 %), scaled with the axle load (the
-DRY-LOADS convention): b E35 333.8 MPa (**1.51**), C E40 372.3 (**1.35**): no yield in the wall (`scaled`; the contact
-assembly is close to linear: 0.298 mm). The blind-end bore corner is singular (628-818 MPa at 1985 N, growing with
-refinement): it already yields locally in a normal shot and is a model corner, not a margin. With the stop pair
-(axle 2061-2118 N): wall 192-197 MPa (2.55-2.62). The EP solve of the corner (plastic zone size at two mesh sizes) is
-ready in `dry_fix_clamp.py` (timeout now 1800 s) and was left for the next session (coordinator 12-13: Gabriel's two
-named options first).
+`dry_fix_clamp.py` (session 3): FE-BOW's clamp assembly at the dry-fire axle load, 7075-T6 bilinear (as the cam),
+steel pin elastic, NLGEOM, two blind-corner mesh sizes; PEEQ read by `scratch/clamp_peeq.py`-style post in
+`dry_fix_clamp.json`. Equilibrium error 0.00002 %. Simulated.
+
+| case | axle N | blind-corner h | key | wall vm / PEEQ | bore-step edge peak PEEQ | plastic zone (PEEQ > 0.2 %) at the corner | max disp |
+|---|---|---|---|---|---|---|---|
+| b E35 | 3589 | 0.25 (82 k nodes) | `e0aea67540b6d464` | 298.3 / 0 | 2.38 % | 255 nodes, radius 2.15 mm | 0.562 mm |
+| b E35 | 3589 | 0.18 (85 k nodes) | `da49ed60b5c0b234` | 305.1 (+2.3 %) / 0 | 5.48 % (+130 %) | 553 nodes, radius 2.37 mm (+10 %) | 0.564 mm |
+| C E40 | 4003 | 0.25 | CLAMP_C_KEY | CLAMP_C_ROW |
+
+- **No yield in the wall:** 298-305 MPa at b E35 (margin **1.65**, two meshes within 2.3 %), lower than the scaled
+  334 MPa (the corner's yielding sheds load); CLAMP_C_WALL.
+- **The Ø5/Ø6.05 blind-bore step edge** yields, as it already does in a normal shot (628-818 MPa elastic at 1985 N,
+  FE-BOW). Its peak plastic strain does not converge (2.4 % → 5.5 % from h 0.25 to 0.18): the model's step is a
+  sharp edge, so the number depends on the mesh, not on the part. The plastic zone does converge (2.15 → 2.37 mm,
+  +10 %), stays local, and the wall around it stays elastic, and the clamp's displacement changes 0.4 %: **no
+  collapse**. **No break cannot be answered for a sharp edge**: it depends on the real corner radius at the bore step
+  (a drill-point cone or a turned radius). Cheap fix, for the drawing (not applied): R0.3 or larger on the bore-step
+  corner, then one EP solve of that corner answers it. Until then the clamp's no-break rests on the contained zone
+  and on the strain at h 0.25-0.18 (2.4-5.5 %, inside 7 % but above the halved 3.5 % at the finer mesh).
+- With the stop pair (axle 2061-2118 N): wall 192-197 MPa (2.55-2.62, scaled).
 
 ## 2. Options, one table
 
@@ -210,7 +226,7 @@ load pairs and were not checked by a third solve (`simulated`, superposed). Load
 
 | option | cam worst margin | Tensioner | LimbClamp wall | mass / inertia | bolt energy (154 gr) | machinability | functions | status |
 |---|---|---|---|---|---|---|---|---|
-| 0. today, unstopped | **0.70** (FE p1, b E35; 0.66-0.73 bounds), about 0.62-0.70 at C E40 | 0.94 el.; EP holds, 1.9 % PEEQ at C, no fold to ≥ 3431 N | 1.35-1.51 (scaled) | - | 12.08 J (49.21 m/s, simulated) | - | all | **no yield: fail; no break: pass** (cam PEEQ 0.54-0.67 %, FE two meshes) |
+| 0. today, unstopped | **0.70** (FE p1, b E35; 0.66-0.73 bounds), about 0.62-0.70 at C E40 | 0.94 el.; EP holds, 1.9 % PEEQ at C, no fold to ≥ 3431 N | 1.65 (EP FE b E35, two meshes); bore-step edge yields locally (zone 2.2-2.4 mm, peak strain mesh-dependent) | - | 12.08 J (49.21 m/s, simulated) | - | all | **no yield: fail; no break: pass** (cam PEEQ 0.54-0.67 %, FE two meshes) |
 | 1a. round post R4.09 (cutter limit) | post root only x1.07 (scaled); other four spots unchanged | - | - | +0.1 g | 0 | as today | all | does not reach no-yield |
 | 1b. oval post stretched 3.2 mm away from the pull | FE screen inconclusive (junction artefacts, no relief seen at the root); hand x1.25 at the root section | - | - | +0.55 g (FE geometry +194 mm³), I +2 % | < 0.05 J (assumed) | same cutter, longer eye; cam outline grows 3.2 mm at the post | all, eye +2 x stretch; swept clearance unchecked | alone: no (four other spots); with stops: needs a blended CAD trial |
 | 2a. steel core Ø4 in the post (bonded) | **0.73 unchanged** (FE p0: post root -3.9 %, other four ±0.7 %); with stops post 0.95, hub corner 2 0.86 | - | - | +0.3 g | 0 | drill + press, bond | main post no longer solid | **no** (FE screen) |
@@ -274,7 +290,7 @@ bolts (M4 12.9: 8.5 kN, M5 12.9: 13.8 kN).
    history, not as a fold load.
 3. **Break criterion: PEEQ < 7 % minimum elongation, halved to 3.5 % for notch triaxiality** (`assumed`), plus no
    loss of equilibrium at 1.5 x for the fold. Alternative: a damage model (no data for this material lot).
-4. **LimbClamp scaled with the axle load** (DRY-LOADS' convention, conservative against the tip-on-limb load,
+4. **LimbClamp scaled with the axle load (sessions 1-2; replaced by its own EP solve in session 3, section 1.3)** (DRY-LOADS' convention, conservative against the tip-on-limb load,
    x1.81 against x1.53); its EP corner solve waits (coordinator order).
 5. **Option screens on one mesh (p0) as ratios to the unchanged cam on the same mesh**, two load sets; the package's
    deciding numbers get a p1 solve. Steel modelled bonded (upper bound): if a bonded steel part does not help, a
