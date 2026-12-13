@@ -305,6 +305,15 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
   final code (= 803b0dea's twin code) at 02:16: exit 0. test_fe_tex not re-run: the twin code is byte-identical to
   803b0dea, where it passed 17.
 
+- Rework 12-13 04:09 merge failure (decision 16), main merged (243e03bb), each run once, one at a time:
+  `python -m pytest px2_twin/web/3d/test_twin11.py::test_effort_selftest_at_390`: failed before the fix (i 120,
+  parts_shown 5), **passed** after 44e9c0ce. `python -m pytest px2_twin/web/3d/test_limb_root_twin.py`: failed on
+  44e9c0ce (sample 216, rear_stop vs full), **passed** on 37eb1812 (state = case map on all 4 limbs at 0 / 206 / 216,
+  drawn peaks = tables, distance p50 0.019-0.027, p95 0.147, max 0.147 mm; `audit_out/limb_root_twin_browser.json`).
+  On 37eb1812: `tests/test_line_endings.py px2_twin/web/3d/test_perf.py` **passed**; `px2_twin/web/3d/test_fe_tex.py`
+  **passed** (22 min); `tests/test_cycle_contract.py px2_twin/web/3d/test_limb_load.py -m "not slow"` 37 passed, 1 skipped.
+  (pyproject's `-q` plus `-q` prints no count line; pass = exit with no FAILED / E line.)
+
 ## Next steps (not done here)
 - Root: re-measure the crown edges against the retainer in the page as the spec's section 2 asks (the root frame was not
   moved; LIMB-ROOT-TWIN placed it).
