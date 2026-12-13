@@ -1,6 +1,6 @@
 # FE-MOVE3: moving loads on the two outer plates (SliderBody_OutPlateV2 and its mirror)
 
-**Status (session 1, 12-13): solves and checks done on Winder and locally. Twin export waits for FE-1212** (the spec:
+**Status (session 1, 12-13 19:10): stations, cycle sweep, rear-stop comparison and sensitivity done; the slow-slide frames, the cycle-peak convergence and the stiffness share are pending on Winder; twin export waits for FE-1212** (the spec:
 "don't export against the old GLB"; FE-1212 is not on `main` yet). Everything below is `simulated` unless marked.
 
 ## Result
@@ -67,7 +67,18 @@ than a flat 3 mm patch.
   fixed loads (9 copies each). Reference: the station study's own load in-house vs CalculiX on the same mesh **-0.10 %**
   at the peak (guard 2 %), p95 node difference 1.0 % (10,534 nodes, whole plate off the held holes).
 
-PLACEHOLDER_CHECKS
+## Checks (acceptance item 4)
+
+| check | limit (unchanged) | result | status |
+|---|---|---|---|
+| in-house stations vs CalculiX, same mesh and load | 2 % at the peak | -0.10 % (p95 node 1.0 %) | pass |
+| two densities at the station study's peak (rear slot flank) | tools/fe converged | +0.6 % h 0.5 -> 0.25 | pass |
+| rear stop: moving field vs FE-COCK's field | report | 135.7 vs 137.6 MPa (-1.4 %), same spot | reported |
+| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | frame 107 solving on Winder (cache 39dbabb4c72d9bc1, started 18:11, still running at 19:05); 83, 38 not yet queued | **pending** |
+| two densities at the cycle peak (front slot end, sample 94) | tools/fe converged | `peak_94` queued, client stopped at the session end | **pending** |
+| stiffness share outer / mid | report, bound kept | stiffness pair not yet solved | **pending** |
+
+Outer-plate colours following the cocking in the twin: not exported yet (waits for FE-1212, per the spec).
 
 ## Decisions
 1. **Share 0.5 of N1 / N2 per outer plate, i.e. all of one side's pin normal, as FE-COCK's `SLOT_SHARE`.** The spec
