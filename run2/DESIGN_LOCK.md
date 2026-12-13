@@ -6,10 +6,10 @@ This file is the only place where Gabriel's decisions live for Run 2. A decision
 
 ## Gabriel's own rules (12-13)
 Gabriel, 12-13: "my rules are : scientifically honest, looks like I want. You can take care of formalizing them, but those
-formalized rules shouldn't override mine later".
+formalized rules shouldn't override mine later". Corrected wording, 12-13: "looks like I want it to".
 1. **Scientifically honest.** Numbers say what was computed, measured or assumed, and how sure they are; a failing or
    unconverged result is reported as it is.
-2. **Looks like he wants.** The twin's look is his (the 12-09 lock).
+2. **Looks like he wants it to.** The twin's look is his (the 12-09 lock).
 The rest of this file is a formalization of these two rules and of his decisions about the bow. When a formalized rule
 seems to work against either of them, or against something he asks for directly, bring it to him with the conflict in
 plain words: he decides, and the formal rule does not win by default.
