@@ -6,6 +6,7 @@ unless stated. Coordinates are part (x, y, z) in mm. Trial 13 was built this way
 check values below. Every sketch ends fully defined.
 
 **Check at the end:** one body, **6240.38 mm³, 17.535 g** (7075, 2810 kg/m³), Izz about the axle 6568.7 g·mm².
+After step 10 (12-14): **6240.45 mm³** (+0.07 mm³, +0.2 mg).
 Today's part: 6227.28 mm³.
 
 **A step went wrong if:** a feature shows a red or yellow mark, a fillet asks for more or fewer edges than
@@ -82,6 +83,28 @@ listed, or the volume after the step is not the one given (± 0.01 mm³).
   `Plane_P138`: one point at r 11.0, z 0.
 - **Loft** `Loft_RunoutA_128_138` from the profile to the point, merge. Volume after: **6240.38 mm³**.
 
+### 10. Ledge fill under the window edge (cable side, −z), its end rounds, and the flank round (added 12-14, not yet in your LeftCam)
+Why: between (−1.753, 15.695) and (−1.211, 17.05), under the window edge, the flat strip at z 0 is only 0–0.31 mm
+wide. Its sharp inside corner cannot be cut with your corner-radius tools. This step fills it so the window wall
+carries on below z 0 as a 45° flank, then rounds the flank's inside edges.
+- Sketch `Sketch_LedgeFill` on **Top Plane**. Convert the raised floor's outline line (−1.284, 16.138) →
+  (−1.263, 16.798) and the arc from there to B (−1.211, 17.050). Then add lines B → B' (−2.139, 17.421) → A'
+  (−2.681, 16.066) → A (−1.753, 15.695) → (−1.284, 16.138). Define it fully: A on the vertex of the lobe wall's
+  edge at z 0; B'B and A'A perpendicular to that edge, 1.00 mm long; A'B' parallel to it.
+- **Boss-Extrude** `Boss_LedgeFill_45`, away from the string side (−z), **blind 0.58 mm, draft 45° inward**,
+  merge. Volume after: **6240.44 mm³** (6240.4390).
+- **Fillet** `Fillet_LedgeFillEnd_R04`, **R0.4**, 2 edges: the fill's end against the floor, (−1.284, 16.138, 0) →
+  (−1.753, 15.695, 0), and its A-side flank against the `Fillet_PostRoots` round, (−1.753, 15.695, 0) →
+  (−1.902, 16.293, −0.5). Volume after: **6240.45 mm³** (6240.4475).
+- **Fillet** `Fillet_FlankWall_R01`, **R0.1**, 3 edges, the inside edges along the top of the 45° flank:
+  (−1.211, 17.050, 0) → (−1.311, 16.800, −0.048) (against the window's R0.75 corner round),
+  (−1.311, 16.800, −0.048) → (−1.363, 16.669, −0.096) (against the lobe wall) and
+  (−1.363, 16.669, −0.096) → (−1.774, 16.454, −0.5) (against the `Fillet_PostRoots` round). R0.2 does not build
+  here. Volume after: **6240.45 mm³** (6240.4474; the change is under the display rounding).
+- Cut: the 45° flanks from −z with a 45° chamfer mill or the r0.2 ball's 3D contour. The R0.4 with the r0.2 ball's
+  3D contour, like `Fillet_FillUnder_R04`. The R0.1: the r0.2 ball leaves a larger round there, which is fine: the
+  stress was checked with the smaller R0.1 (simulated, 247 MPa there).
+
 **How it is cut** (top setup from +z, bottom setup from −z):
 
 | feature | tool, setup |
@@ -101,7 +124,8 @@ are no closer than before. String clearance on the track floor: 1.032 mm (simula
 **Stress (simulated, 154 gr shot, 1404 N cable load, 7075-T6 Sy 503 MPa, converged on two meshes):** highest
 **353 MPa (safety factor 1.43)**, in the R0.2 corner at the foot of the floor-drop step, where it meets the window
 wall. The R4.5 corner reads 337 (1.49), the floor round 333 (1.51), the hub blend 325 (1.55). Target 1.3: met
-everywhere.
+everywhere. **With step 10** (trial 18, 12-14, same method): highest **349 MPa (1.44)**, the same floor-drop corner;
+the floor round 340 (1.48), the R4.5 corner 338 (1.49), the new flank round 247 (2.04).
 
 **Edge check (geometry of the STEP, not a simulation):** no knife edge in the new window, floor-drop or blend
 features. One thin tip is left from the earlier floor (it was there in trial 7 too): where the R0.5 floor round
