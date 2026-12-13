@@ -36,34 +36,24 @@ document.documentElement.classList.add("va-html");</script>
   </div>
 </main>
 
-<!-- top: name and build, camera, the five headline numbers, three quiet buttons -->
+<!-- top: name, the Trigger close-up (the view cube sits in the 3D view), the five headline numbers, three quiet buttons -->
 <header class="va-top">
   <div class="va-id">
     <span class="va-name" title="PX2 Digital Twin, reverse-draw compound crossbow · frame B, mm, N · simulated on assumed inputs, nothing measured yet">PX2</span>
-    <label class="va-build" title="build"><select id="build-3d" aria-label="build"></select></label>
   </div>
   <div class="va-cams seg" role="group" aria-label="Camera presets" id="cam-presets">
-    <button type="button" data-cam="hero">Hero</button>
-    <button type="button" data-cam="side">Side</button>
-    <button type="button" data-cam="top">Top</button>
     <button type="button" data-cam="trigger" title="cut-away close-up on the latch: right-side parts in front hidden">Trigger</button>
-    <button type="button" data-cam="cam">Cam</button>
-    <button type="button" id="btn-fit-sel" title="fit the view to the selection (or the whole assembly)">Fit</button>
   </div>
   <div id="ws-headline" class="ws-headline va-head" title="click a number for its panel"></div>
   <div class="va-btns">
     <button type="button" class="va-ib drawer-btn" data-drawer="left" title="parts (CAD tree)">Parts</button>
     <button type="button" class="va-ib drawer-btn" data-drawer="right" title="selection, load colour, overlays, force arrows, notes">Inspect</button>
-    <button type="button" class="va-ib" id="va-more-btn" aria-expanded="false" title="look, views, presets, sources, modes">More</button>
+    <button type="button" class="va-ib" id="va-more-btn" aria-expanded="false" title="theme, colours, presets, sources, modes">More</button>
   </div>
 </header>
 
 <!-- More: everything of the old tool strip that is set once, not watched -->
 <div class="va-pop" id="va-more" hidden>
-  <div class="va-pg"><div class="va-pk">Look</div>
-    <div class="seg" role="group" aria-label="Look"><button type="button" data-look="realistic">Realistic</button><button type="button" data-look="engineering">Engineering</button></div></div>
-  <div class="va-pg"><div class="va-pk">Orthographic</div>
-    <div class="seg" role="group" aria-label="View"><button type="button" data-view="iso">Iso</button><button type="button" data-view="top">Top</button><button type="button" data-view="side">Side</button></div></div>
   <div class="va-pg"><div class="va-pk">Camera</div>
     <label class="follow" title="the camera rides with the bolt during the shot (orbit and zoom still work)"><input type="checkbox" id="follow-bolt"> follow the bolt</label></div>
   <div class="va-pg"><div class="va-pk">Preset</div><label class="psel"><select id="preset-3d" aria-label="preset"></select></label></div>

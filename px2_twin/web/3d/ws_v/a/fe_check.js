@@ -753,7 +753,7 @@ async function superpositionChecks(V, S, fe, renderer, midPart) {
     // no upload per sample: 60 steps, new weights on every sample, both looks compiled first
     const progs = (re) => renderer.info.programs.filter((pr) => re.test(pr.cacheKey || "")).length;
     const keepLook = S.look;
-    for (const lk of ["engineering", "realistic"]) { if (V.setLook) V.setLook(lk); fe.paint(S.parts, S.look, S.selected, idx, S.payload); renderer.render(S.looks.scene, V.camera); }
+    for (const lk of ["realistic"]) { // TWIN-CLEAN-UI: one look if (V.setLook) V.setLook(lk); fe.paint(S.parts, S.look, S.selected, idx, S.payload); renderer.render(S.looks.scene, V.camera); }
     if (V.setLook) V.setLook(keepLook);
     // page total of mode 1 + 2 programs, and the ones mode 2 adds (FE-DMESH's flat display meshes already give mode 1
     // four variants: 2 looks x smooth/flat); a multi-load part draws with 2 looks x 2 modes = 4 programs at most
@@ -904,7 +904,7 @@ async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uplo
     };
     const swatch = hex(feColour(fdMid.u[iPeak], feBands()));
     let progs0 = null;
-    for (const look of ["engineering", "realistic"]) {
+    for (const look of ["realistic"]) { // TWIN-CLEAN-UI: the engineering look is gone
       fe.setLegendTrue(false);
       V.setLook(look);
       fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
@@ -944,7 +944,7 @@ async function gpu3Checks(V, S, fe, renderer, midPart, stMid, fdMid, iPeak, uplo
   fe.paint(S.parts, S.look, S.selected, V.sampleIndex(), S.payload);
   tm("restored");
   const lt = out.legend_true;
-  out.legend_true_ok = ["engineering", "realistic"].every((k) => lt[k] && lt[k].on_diff_255 <= 2 && lt[k].hash_off_before === lt[k].hash_off_after);
+  out.legend_true_ok = ["realistic"].every((k) => lt[k] && lt[k].on_diff_255 <= 2 && lt[k].hash_off_before === lt[k].hash_off_after);
   out.sweep_on_ok = !!out.sweep_on && ["bufferData", "bufferSubData", "texImage2D", "texSubImage2D", "texStorage2D", "compileShader"].every((k) => out.sweep_on[k] <= (uploadsOff?.[k] ?? 0));
   out.defaults_off_ok = !out.defaults_off.fade && !out.defaults_off.edge && !out.defaults_off.legend_true;
   out.pass = out.defaults_off_ok && out.held_probe_ok && out.mid_held_ok && out.legacy_no_flag2 && out.legend_line && out.panel_names && out.legend_line_gone_when_off && out.peak_ok &&
@@ -1011,9 +1011,6 @@ export async function runFeCheck() {
   V.setLook("realistic");
   S.looks.syncOutlines(S.parts);
   renderer.render(S.looks.scene, V.camera);
-  V.setLook("engineering");
-  S.looks.syncOutlines(S.parts);
-  renderer.render(S.looks.scene, V.camera);
   V.setLook("realistic");
   S.looks.syncOutlines(S.parts);
   renderer.render(S.looks.scene, V.camera);
@@ -1041,9 +1038,6 @@ export async function runFeCheck() {
   await wait(80);
   res.fe_on = S.feStressOn;
   res.colour_remembered = (() => { try { return localStorage.getItem("px2.va.colour"); } catch { return null; } })();
-  V.setLook("engineering");
-  S.looks.syncOutlines(S.parts);
-  renderer.render(S.looks.scene, V.camera);
   V.setLook("realistic");
   S.looks.syncOutlines(S.parts);
   renderer.render(S.looks.scene, V.camera);
@@ -1263,8 +1257,9 @@ export async function runFeCheck() {
   res.outline_hist_ok = res.outline_hist.every((x) => x.diff < 0.02);
 
   mark("before_5e");
-  // 5e. One screen pixel: engineering look, flat light on FE material -> projected governing-peak vertex within 3/255
+  // 5e. One screen pixel: legend-true FE colours (unlit, not tone mapped; TWIN-CLEAN-UI: was the engineering look's flat light) -> projected governing-peak vertex within 3/255
   const keepLook = S.look;
+  const keepLegendTrue = fe.legendTrue;
   const keepScaleMode = fe.scaleMode;
   const keepOutlines = S.looks.outlines;
   const keepSelected = S.selected;
@@ -1279,7 +1274,7 @@ export async function runFeCheck() {
   const flatAmb = new THREE.AmbientLight(0xffffff, Math.PI);
   try {
     V.select(null);
-    V.setLook("engineering");
+    fe.setLegendTrue(true);
     V.setFeScaleMode("baked");
     S.looks.setOutlines(false);
     for (const p of S.parts) p.mesh.visible = p === midPart;
@@ -1331,6 +1326,7 @@ export async function runFeCheck() {
     V.controls.update();
     V.camera.updateMatrixWorld();
     V.setLook(keepLook);
+    fe.setLegendTrue(keepLegendTrue);
     V.setFeScaleMode(keepScaleMode);
     if (keepSelected) V.select(keepSelected);
     V.draw();
@@ -1813,7 +1809,7 @@ export async function runFeCheck() {
     legFe.setCatalog({ fields: [legSum] });
     await legFe.ensureFieldData(legSum);
     legFe.scales = fe.scales;
-    legFe.paint([{ node: "SliderBody_MidPlateV2#1", mesh: legMesh }], "engineering", null, V.sampleIndex(), S.payload);
+    legFe.paint([{ node: "SliderBody_MidPlateV2#1", mesh: legMesh }], "realistic", null, V.sampleIndex(), S.payload);
     const vpLeg = vertexProbe(legMesh.geometry, 1, legMesh.material.userData.fe, renderer);
     const legRec = legFe.data.get(legSum.id);
     const legSc = legMesh.material.userData.fe.uFeScale.value;

@@ -4,6 +4,9 @@
 //                   effort / FE / outline state, the FE picture options. `match` says, per setting, whether they agree.
 //   set:k=v,...   : click those controls (as Gabriel does: the choice is remembered), then read. A second visit with
 //                   ?bootcheck=read on the same browser profile proves the settings are applied at load.
+//   cube          : the view cube: for faces, edges and corners, turn the camera so the cell shows, click the cell's
+//                   screen centre (a real click event on the canvas), finish the eased move, and read the camera's
+//                   direction (target -> camera) against the cell's; the home button against the hero preset.
 //   fp            : colour fingerprint: for Light and Dark, Materials / Effort / FE stress, a fixed sample and the iso
 //                   view, the mean drawn RGB of the 3D canvas, a hash of a 48x30 downsample, and every part's material
 //                   colour. Run before and after a change: equal numbers = the picture did not change.
@@ -45,8 +48,8 @@ export function readBoot() {
       look: S.look, ready: !!V.ready, ws_ready: document.body.dataset.wsReady || null,
     },
     viewport: [innerWidth, innerHeight],
-    controls_present: Object.fromEntries(["build-3d", "cam-presets", "va-feheld", "va-viewcube", "va-cube-home"].map((id) => [id, !!document.getElementById(id)])),
-    look_buttons: document.querySelectorAll("[data-look]").length,
+    controls_present: Object.fromEntries(["build-3d", "cam-presets", "va-feheld", "btn-fit-sel", "viewcube", "cube-home"].map((id) => [id, !!document.getElementById(id)])),
+    look_buttons: document.querySelectorAll("button[data-look]").length,
     cam_buttons: [...document.querySelectorAll("[data-cam]")].map((b) => b.dataset.cam),
   };
   const c = out.controls, s = out.scene;
@@ -107,12 +110,62 @@ async function fingerprint() {
   return out;
 }
 
+async function cubeCheck() {
+  const V = window.PX2V;
+  const cube = V.cube();
+  if (!cube) return { error: "no cube" };
+  const { cubeDirection, cubeKey } = await import("/web/3d/viewcube.js");
+  const finish = () => { for (let k = 0; k < 5 && V.rig.move; k++) V.rig.step(performance.now() + 5000); V.draw(); };
+  const camDir = () => V.camera.position.clone().sub(V.controls.target).normalize();
+  const targets = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [1, 0, 1], [0, -1, 1], [-1, 1, 0], [1, -1, 1], [-1, 1, -1], [1, 1, -1]];
+  const rows = [];
+  for (const d of targets) {
+    const key = cubeKey(d);
+    const start = cubeDirection(d).multiplyScalar(2).add(new V.camera.position.constructor(0.31, 0.23, 0.27)).normalize();
+    await V.cubeView(start, "start", 0);
+    V.draw();
+    cube.update();
+    const c = cube.centreOf(key);
+    if (!c) { rows.push({ key, error: "cell not visible" }); continue; }
+    const r = cube.cv.getBoundingClientRect();
+    const x = r.left + c[0], y = r.top + c[1];
+    const top = document.elementFromPoint(x, y);
+    cube.cv.dispatchEvent(new MouseEvent("click", { clientX: x, clientY: y, bubbles: true }));
+    finish();
+    cube.update();
+    const want = cubeDirection(d);
+    const got = camDir();
+    const ang = THREE_DEG * Math.acos(Math.min(1, got.dot(want)));
+    // the cube follows: the face(s) of the cell now face the camera
+    rows.push({ key, got: got.toArray().map((v) => +v.toFixed(4)), want: want.toArray().map((v) => +v.toFixed(4)), deg: +ang.toFixed(4),
+      reachable: top === cube.cv, visible_faces: cube.state().visible, view: window.PX2V.S.view });
+  }
+  // home: the hero preset's direction
+  await V.cubeView(cubeDirection([0, 0, -1]), "start", 0);
+  document.getElementById("cube-home").click();
+  finish();
+  const P = V.CAM_PRESETS.hero.dir;
+  const hw = new V.camera.position.constructor(...P).normalize();
+  const home = { deg: +(THREE_DEG * Math.acos(Math.min(1, camDir().dot(hw)))).toFixed(4), view: V.S.view };
+  // touch: the smallest cell (edge / corner) on screen in the hero view, as the bounding box of its polygon
+  cube.update();
+  const minCell = Math.min(...cube.cells.map((c) => Math.min(Math.max(...c.poly.map((p) => p[0])) - Math.min(...c.poly.map((p) => p[0])),
+    Math.max(...c.poly.map((p) => p[1])) - Math.min(...c.poly.map((p) => p[1])))));
+  const hr = document.getElementById("cube-home").getBoundingClientRect();
+  const cr = cube.cv.getBoundingClientRect();
+  return { rows, home, cube_px: [cr.width, cr.height], cube_rect: [cr.left, cr.top, cr.right, cr.bottom].map(Math.round), home_px: [hr.width, hr.height],
+    min_cell_px: +minCell.toFixed(1), hero_faces: cube.state().visible, draws: cube.draws,
+    pass: rows.every((r) => r.deg < 0.5 && r.reachable) && home.deg < 0.5 };
+}
+const THREE_DEG = 180 / Math.PI;
+
 export async function bootCheck(mode) {
   let res;
   try {
     for (let k = 0; k < 600 && !(window.PX2V?.ready && document.body.dataset.wsReady); k++) await wait(100);
     await wait(1500);
     if (mode === "fp") res = { mode, fp: await fingerprint() };
+    else if (mode === "cube") res = { mode, ...(await cubeCheck()), ...{ controls_present: readBoot().controls_present, cam_buttons: readBoot().cam_buttons, look_buttons: readBoot().look_buttons } };
     else {
       if (mode.startsWith("set:")) await clickSet(mode.slice(4));
       await wait(1500);

@@ -22,7 +22,7 @@ window.__res = null; window.__p = "side2";
     }
     const W = 800, H = 500; const a = new Uint8Array(W * H * 4), b = new Uint8Array(W * H * 4);
     renderer.setSize(W, H, false);
-    for (const look of ["realistic", "engineering"]) { V.setLook(look); await wait(300); await clickFe(true);
+    for (const look of ["realistic"]) { V.setLook(look); await wait(300); await clickFe(true);
       for (const idx of [0, 40, 100]) { V.setSample(idx); S.looks.syncOutlines(S.parts);
         setSide(T3.DoubleSide, false); renderer.render(S.looks.scene, V.camera); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, a);
         setSide(T3.FrontSide, true); renderer.render(S.looks.scene, V.camera); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, b); setSide(T3.DoubleSide, false);

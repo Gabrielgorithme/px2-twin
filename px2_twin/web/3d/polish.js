@@ -220,9 +220,9 @@ export function stageLights(scene, renderer, { shadows = true, small = false } =
       ground.position.set(c.x, c.y, groundZ - 0.5);
       renderer.shadowMap.needsUpdate = true;
     },
-    // the look sets the shadow strength (light background: lighter shadow)
-    setLook(look) {
-      ground.material.opacity = look === "engineering" ? 0.16 : 0.3;
+    // the shadow strength of the realistic look (the only one since TWIN-CLEAN-UI)
+    setLook() {
+      ground.material.opacity = 0.3;
     },
   };
 }

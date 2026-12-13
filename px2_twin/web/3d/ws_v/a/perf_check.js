@@ -768,8 +768,6 @@ async function measureInterleavedBCD(V, renderer, gl, steps30, synSetup) {
       V.draw();
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
     }
-    V.setLook("engineering");
-    V.draw();
     V.setLook("realistic");
     V.draw();
   };

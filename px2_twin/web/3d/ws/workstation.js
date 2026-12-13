@@ -462,7 +462,8 @@ function lightViewport() {
   g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  S.looks.bg = { realistic: tex, engineering: tex };
+  if (S.looks.bgOwner) return; // TWIN-CLEAN-UI: a page with its own theme (ws_v/a va_look.js) keeps its background
+  S.looks.bg = { realistic: tex };
   if (window.PX2V.setLook) window.PX2V.setLook(S.look);
 }
 
@@ -519,8 +520,11 @@ async function boot() {
   const [map, audits, info, geo, mech] = await Promise.all([getJSON("/web/3d/ws/subsystems.json"), getJSON("/api/twin/audits"),
     getJSON(`/api/twin/run_info?${q}`), getJSON(`/api/twin/latch_geometry?${q}`), getJSON(`/api/twin/mechanism_geometry?${q}`)]);
   Object.assign(W.extra, { map, audits, checks: info.checks, geo, mech });
-  for (let k = 0; k < 600 && !S.payload; k++) await new Promise((r) => setTimeout(r, 50));
-  for (let k = 0; k < 600 && !(window.PX2V && window.PX2V.ready); k++) await new Promise((r) => setTimeout(r, 50));
+  // TWIN-CLEAN-UI: wait for the run and the viewer as long as they take (was 30 s each: on a slow start the panels
+  // then booted without a payload and failed); stop only if the viewer reports an error
+  const viewerFailed = () => !!(window.PX2V && window.PX2V.error);
+  while (!S.payload && !viewerFailed()) await new Promise((r) => setTimeout(r, 50));
+  while (!(window.PX2V && window.PX2V.ready) && !viewerFailed()) await new Promise((r) => setTimeout(r, 50));
   lightViewport();
   // TWIN-UI2: the sliders' CAD cut (oblong outlines, as-built slots) and the strings' diameters (string spec)
   let so = null;

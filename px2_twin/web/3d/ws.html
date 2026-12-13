@@ -30,22 +30,8 @@ if (!new URLSearchParams(location.search).has("build")) { const u = new URL(loca
 <nav class="toolstrip" aria-label="tools">
   <div class="tgroup">
     <div class="trow">
-      <div class="seg" role="group" aria-label="Look">
-        <button type="button" data-look="realistic">Realistic</button>
-        <button type="button" data-look="engineering">Engineering</button>
-      </div>
-      <div class="seg" role="group" aria-label="View">
-        <button type="button" data-view="iso">Iso</button>
-        <button type="button" data-view="top">Top</button>
-        <button type="button" data-view="side">Side</button>
-        <button type="button" id="btn-fit-sel">Fit</button>
-      </div>
       <div class="seg" role="group" aria-label="Camera presets" id="cam-presets">
-        <button type="button" data-cam="hero">Hero</button>
-        <button type="button" data-cam="side">Side</button>
-        <button type="button" data-cam="top">Top</button>
         <button type="button" data-cam="trigger" title="cut-away close-up on the latch: right-side parts in front hidden">Trigger</button>
-        <button type="button" data-cam="cam">Cam</button>
       </div>
       <label class="follow" title="the camera rides with the bolt during the shot (orbit and zoom still work)"><input type="checkbox" id="follow-bolt"> follow bolt</label>
     </div>
@@ -53,7 +39,6 @@ if (!new URLSearchParams(location.search).has("build")) { const u = new URL(loca
   </div>
   <div class="tgroup">
     <div class="trow">
-      <label class="bsel">Build <select id="build-3d"></select></label>
       <label class="psel">Preset <select id="preset-3d"></select></label>
       <button type="button" class="drawer-btn" data-drawer="left">Parts</button>
       <button type="button" class="drawer-btn" data-drawer="right">Inspector</button>

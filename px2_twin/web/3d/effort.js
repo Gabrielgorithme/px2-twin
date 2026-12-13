@@ -47,7 +47,7 @@ export const NO_SIM_LEGEND = "grey = no sim value (not a 0.0)";
 
 // The 3D cue: a screen-space 45 degree hatch, switched per material by userData.hatch.value (0 / 1). One shader for
 // every effort material (same cache key), so switching the cue never recompiles. Works on the standard (realistic)
-// and Lambert (engineering) materials: both have the color_fragment chunk.
+// materials (the color_fragment chunk).
 let HATCH_PX = 1; // the renderer's pixel ratio: gl_FragCoord counts device pixels
 export function setHatchPixelRatio(r) { HATCH_PX = r > 0 ? r : 1; }
 export function addHatch(m) {
@@ -215,9 +215,7 @@ export class EffortView {
     const key = `${node}|${look}`;
     let m = this.mats.get(key);
     if (!m) {
-      m = look === "engineering"
-        ? new THREE.MeshLambertMaterial({ side: THREE.DoubleSide })
-        : new THREE.MeshStandardMaterial({ metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide });
+      m = new THREE.MeshStandardMaterial({ metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide });
       m.userData = { look, effort: true };
       addHatch(m);
       this.mats.set(key, m);
@@ -239,7 +237,7 @@ export class EffortView {
   }
 
   // Paint the CAD parts. Called after the look manager set the look's own materials (looks.apply), so switching
-  // the overlay off is just looks.apply again. Engineering: flat colour; realistic: the PBR material tinted.
+  // the overlay off is just looks.apply again. The realistic PBR material, tinted.
   paint(parts, look, selected, i) {
     this._parts = parts;
     this._look = look;

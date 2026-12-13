@@ -101,6 +101,8 @@ for (const p of panels) {
 }
 let focusCam = null;
 function camBtn(name) { return document.querySelector(`#cam-presets [data-cam="${name}"]`); }
+// TWIN-CLEAN-UI: only Trigger keeps a button; the other presets (hero = the cube's home) are called directly
+function camGo(name) { const b = camBtn(name); if (b) b.click(); else window.PX2V?.camPreset?.(name); }
 function layoutFigures() {
   const ws = window.PX2WS;
   if (!ws) return;
@@ -122,9 +124,9 @@ function focusPanel(p) {
     p.querySelector(".va-x").textContent = "✕";
     body.classList.add("va-focus", p.closest(".va-left") ? "va-focus-l" : "va-focus-r");
     const cam = FOCUS_CAM[p.id];
-    if (cam && !phone()) { camBtn(cam)?.click(); focusCam = cam; }
-    else if (focusCam) { camBtn("hero")?.click(); focusCam = null; }
-  } else if (focusCam) { camBtn("hero")?.click(); focusCam = null; }
+    if (cam && !phone()) { camGo(cam); focusCam = cam; }
+    else if (focusCam) { camGo("hero"); focusCam = null; }
+  } else if (focusCam) { camGo("hero"); focusCam = null; }
   relayout();
   layoutFigures();
 }
@@ -235,6 +237,7 @@ function tick() {
 
 // ------------------------------------------------------------------ boot
 initLookUi();
+bootLook(); // TWIN-CLEAN-UI: the saved settings, applied now and again as the viewer and the workstation become ready
 if (params.get("perf") === "1") {
   const pop = $("va-more");
   if (pop) {
@@ -266,7 +269,6 @@ if (params.get("perf") === "1") {
 }
 async function boot() {
   for (let k = 0; k < 1200 && !(window.PX2V?.ready && body.dataset.wsReady === "1"); k++) await new Promise((r) => setTimeout(r, 50));
-  bootLook();
   relayout();
   requestAnimationFrame(tick);
   if (params.has("focus")) {
@@ -345,14 +347,15 @@ async function selfCheck() {
   const frame = () => new Promise((r) => setTimeout(() => { relayoutNow(); r(); }, 120));
   await frame();
   // every function of the workstation: its control is in the page (ids of ws.html)
-  const IDS = ["view", "build-3d", "preset-3d", "cam-presets", "btn-fit-sel", "follow-bolt", "tree", "tree-filter", "part-info", "effort-legend",
+  // TWIN-CLEAN-UI (Gabriel 12-13): build-3d and btn-fit-sel are gone (the view cube replaces the camera buttons)
+  const IDS = ["view", "preset-3d", "cam-presets", "viewcube", "cube-home", "follow-bolt", "tree", "tree-filter", "part-info", "effort-legend",
     "overlay-toggles", "force-scale", "force-families", "notes", "geom-badge", "mesh-badge", "run-badge", "nv-badge", "ws-headline",
     "ws-section", "ws-m-carriage", "ws-m-pins", "ws-m-cam", "ws-m-link", "ws-p-draw", "ws-p-hand", "ws-p-igl", "ws-p-strain", "ws-p-latch",
     "ws-p-shot", "ws-p-v", "ws-energy", "ws-matrix", "ws-contour", "ws-readouts", "ws-strip", "tl-prev", "tl-play", "tl-next", "tl-speed",
     "tl-loop", "tl-slider", "tl-bands", "tl-chips", "tl-readout", "btn-load", "btn-shoot", "btn-load-shoot", "slowmo", "bolt-gr", "dry-fire",
     "ea-kn", "ws-caption", "cutaway", "selftest"];
   res.missing_ids = IDS.filter((id) => !$(id));
-  res.has_looks = document.querySelectorAll("button[data-look]").length === 2 && document.querySelectorAll("button[data-view]").length === 3;
+  res.has_looks = document.querySelectorAll("button[data-look]").length === 0 && document.querySelectorAll("button[data-view]").length === 0; // TWIN-CLEAN-UI: no look toggle, no orthographic buttons
   // 2D and 3D together by default: the canvas and the sections are on screen, side by side
   const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 40 && r.height > 40 && getComputedStyle(el).display !== "none"; };
   const canv = $("view").querySelector("canvas");

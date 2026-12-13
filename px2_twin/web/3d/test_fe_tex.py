@@ -385,7 +385,7 @@ def test_fe_tex_browser_selftest(twin_server):
     assert g["mid_held_ok"] is True and g["legacy_no_flag2"] is True, g["mid_held"]
     assert g["legend_line"] and g["panel_names"] and g["legend_line_gone_when_off"] and g["peak_ok"], g["peak"]
     assert g["edge_aa_ok"] is True and g["edge_aa"]["changed_further_than_1px"] == 0, g["edge_aa"]
-    for look in ("engineering", "realistic"):
+    for look in ("realistic",):  # TWIN-CLEAN-UI (Gabriel 12-13: "remove the engineering display mode")
         lt = g["legend_true"][look]
         assert lt["on_diff_255"] <= 2 and lt["hash_off_before"] == lt["hash_off_after"], (look, lt)
     assert g["sweep_on_ok"] is True, g["sweep_on"]

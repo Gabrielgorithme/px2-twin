@@ -1,4 +1,5 @@
-// Looks: realistic and engineering. A look only changes appearance, never geometry.
+// Looks: realistic only since TWIN-CLEAN-UI (Gabriel 12-13: "remove the engineering display mode"). A look only
+// changes appearance, never geometry.
 import * as THREE from "three";
 
 // Realistic appearances per material class. Aluminium colour and roughness come from Gabriel's
@@ -83,17 +84,6 @@ export const realAppearance = (product, cls) => {
   return { key: k, ...(REAL_MATERIALS[k] || { ...REALISTIC.unassigned, cad: "none" }) };
 };
 
-// Engineering look: flat, light, colour by material class.
-export const ENGINEERING = {
-  aluminium: 0xb9c3cf,
-  steel: 0x7d8590,
-  gfrp: 0x9fd18b,
-  dyneema: 0xf2a33a,
-  iglidur: 0x5b6bd6,
-  tpu: 0x444444,
-  unassigned: 0xff00ff,
-};
-
 const SELECT_EMISSIVE = new THREE.Color(0xff6a00);
 
 // TWIN-EDGE (Gabriel 12-05): thin part outlines, on by default in both looks, so touching parts of one colour can be
@@ -167,7 +157,7 @@ export class LookManager {
     this.scene = scene;
     this.renderer = renderer;
     this.look = "realistic";
-    this.cache = { realistic: {}, engineering: {} };
+    this.cache = { realistic: {} };
     this.envTex = null;
     this.edgeGroup = new THREE.Group();
     this.edgeGroup.name = "edges";
@@ -186,25 +176,21 @@ export class LookManager {
     this.envTex = tex;
   }
 
-  // realistic: one material per CAD appearance (realKey of the product); engineering: one per material class
+  // one material per CAD appearance (realKey of the product)
   material(look, cls, product) {
-    const key = look === "realistic" ? realKey(product, cls) : cls in REALISTIC ? cls : "unassigned";
+    look = "realistic";
+    const key = realKey(product, cls);
     if (this.cache[look][key]) return this.cache[look][key];
-    let m;
-    if (look === "realistic") {
-      const r = REAL_MATERIALS[key] || REALISTIC.unassigned;
-      m = new THREE.MeshStandardMaterial({
-        color: r.hex ? new THREE.Color(r.hex) : new THREE.Color(...r.color),
-        metalness: r.metalness,
-        roughness: r.roughness,
-        envMapIntensity: 0.55,
-        side: THREE.DoubleSide,
-      });
-    } else {
-      m = new THREE.MeshLambertMaterial({ color: ENGINEERING[key], side: THREE.DoubleSide });
-    }
+    const r = REAL_MATERIALS[key] || REALISTIC.unassigned;
+    const m = new THREE.MeshStandardMaterial({
+      color: r.hex ? new THREE.Color(r.hex) : new THREE.Color(...r.color),
+      metalness: r.metalness,
+      roughness: r.roughness,
+      envMapIntensity: 0.55,
+      side: THREE.DoubleSide,
+    });
     this.materialsCreated += 1;
-    m.userData = { look, cls: look === "realistic" ? cls : key, real: look === "realistic" ? key : null };
+    m.userData = { look, cls, real: key };
     this.cache[look][key] = m;
     return m;
   }
@@ -248,12 +234,13 @@ export class LookManager {
   }
 
   apply(look, parts, selected) {
+    look = "realistic"; // TWIN-CLEAN-UI: the only look
     this.look = look;
     let usedSel = false;
     for (const p of parts) {
       let key = p._lookKey?.[look];
       if (key === undefined) {
-        key = look === "realistic" ? realKey(p.product, p.materialClass) : p.materialClass in REALISTIC ? p.materialClass : "unassigned";
+        key = realKey(p.product, p.materialClass);
         (p._lookKey ||= {})[look] = key;
       }
       const base = this.cache[look][key] || this.material(look, p.materialClass, p.product);
@@ -264,7 +251,7 @@ export class LookManager {
           const m = base.clone();
           this.materialsCreated += 1;
           m.emissive.copy(SELECT_EMISSIVE);
-          m.emissiveIntensity = look === "realistic" ? 0.55 : 0.6;
+          m.emissiveIntensity = 0.55;
           m.userData = { ...base.userData, selected: true };
           this._selMat = m;
           this._selBase = base;
@@ -281,17 +268,16 @@ export class LookManager {
       this._selBase = null;
       this._selLook = null;
     }
-    const realistic = look === "realistic";
-    this.scene.environment = realistic ? this.envTex : null;
-    const bg = (this.bg || {})[realistic ? "realistic" : "engineering"]; // TWIN-UI: optional page override
+    this.scene.environment = this.envTex;
+    const bg = (this.bg || {}).realistic; // TWIN-UI: optional page override
     if (bg && bg.isTexture) {
       this.scene.background = bg;
     } else {
-      this._bgColor.set(bg != null ? bg : realistic ? 0x15181c : 0xf4f5f7);
+      this._bgColor.set(bg != null ? bg : 0x15181c);
       this.scene.background = this._bgColor;
     }
-    this.renderer.toneMapping = realistic ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
-    this.renderer.toneMappingExposure = realistic ? 0.75 : 1.0;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 0.75;
     this.edgeGroup.visible = this.outlines;
   }
 }
