@@ -61,6 +61,66 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-13T19:55:42"
+  },
+  "truth_107": {
+   "slot": "truth_107",
+   "key": "0fdadc75d1df69a2",
+   "name": "femove3_ss_s107",
+   "where": "winder",
+   "peak_vm": 81.54017702427515,
+   "peak_at": [
+    -161.46166204037635,
+    11.471318396200884,
+    15.655833044841886
+   ],
+   "u": 1.359002950404586,
+   "allowable": 60.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.18034598455781362,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T21:33:23"
+  },
+  "truth_83": {
+   "slot": "truth_83",
+   "key": "f52ffa3f4d265500",
+   "name": "femove3_ss_s83",
+   "where": "winder",
+   "peak_vm": 179.4734247281633,
+   "peak_at": [
+    -165.41432901553682,
+    11.511500167768848,
+    14.946406192980243
+   ],
+   "u": 0.65026603162378,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.04389972305822379,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T21:40:27"
+  },
+  "truth_38": {
+   "slot": "truth_38",
+   "key": "e8518034d563afa9",
+   "name": "femove3_ss_s38",
+   "where": "winder",
+   "peak_vm": 2.3949074826471515,
+   "peak_at": [
+    -35.825917963859325,
+    10.5,
+    15.617320000268744
+   ],
+   "u": 0.03991512471078586,
+   "allowable": 60.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.024405848305797936,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T21:49:49"
   }
  }
 }
