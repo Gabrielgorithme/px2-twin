@@ -1,0 +1,378 @@
+{
+ "best_factor": {
+  "floor_lobe_R02": {
+   "factor": 1.3,
+   "lever": "floor z 0.5 -> 0.8 (top of the T-cutter's window floor, FE-1212 trial 4); FE-1212 measured x1.13 per +0.1 mm at z 0.4-0.5; R0.3 is the largest round SolidWorks builds there, r 0.5 tool does not fit"
+  },
+  "corner1_new": {
+   "factor": 1.3,
+   "lever": "same floor lever (FE-1212: z 0.3 -> 0.5 gave x1.20 at this corner)"
+  },
+  "h1_root_R05": {
+   "factor": 1.15,
+   "lever": "R0.5 -> R0.75 (Gabriel's largest corner-radius tool), Peterson-type r^0.3 on the peak"
+  },
+  "hub_step_R05": {
+   "factor": 1.05,
+   "lever": "hub-step fillet capped at about R0.6 by the cable track (z -0.6) and the R2.2 corner SolidWorks refuses to grow (FE-1212 session 6)"
+  },
+  "post_root_R05": {
+   "factor": 1.47,
+   "lever": "post R4.0 -> R4.09 cutter limit (x1.07) x root R0.75 (x1.10) x 3.2 mm oval (hand x1.25, FE screen inconclusive): generous, unproven"
+  }
+ },
+ "corners": {
+  "dry b E35 EA 222.5": {
+   "spots": {
+    "floor_lobe_R02": {
+     "vm": 719.6,
+     "need": 1.431,
+     "margin_today": 0.699,
+     "margin_best_7075": 0.909,
+     "margin_Ti64_today_geom": 1.151
+    },
+    "corner1_new": {
+     "vm": 702.8,
+     "need": 1.397,
+     "margin_today": 0.716,
+     "margin_best_7075": 0.93,
+     "margin_Ti64_today_geom": 1.178
+    },
+    "h1_root_R05": {
+     "vm": 658.4,
+     "need": 1.309,
+     "margin_today": 0.764,
+     "margin_best_7075": 0.879,
+     "margin_Ti64_today_geom": 1.258
+    },
+    "hub_step_R05": {
+     "vm": 691.4,
+     "need": 1.375,
+     "margin_today": 0.728,
+     "margin_best_7075": 0.764,
+     "margin_Ti64_today_geom": 1.198
+    },
+    "post_root_R05": {
+     "vm": 691.4,
+     "need": 1.375,
+     "margin_today": 0.728,
+     "margin_best_7075": 1.069,
+     "margin_Ti64_today_geom": 1.198
+    }
+   },
+   "best_7075": {
+    "spot": "hub_step_R05",
+    "margin": 0.764
+   },
+   "Ti64_today_geom": 1.151
+  },
+  "dry b E35 EA 270.2": {
+   "spots": {
+    "floor_lobe_R02": {
+     "vm": 805.1,
+     "need": 1.601,
+     "margin_today": 0.625,
+     "margin_best_7075": 0.812,
+     "margin_Ti64_today_geom": 1.028
+    },
+    "corner1_new": {
+     "vm": 786.1,
+     "need": 1.563,
+     "margin_today": 0.64,
+     "margin_best_7075": 0.832,
+     "margin_Ti64_today_geom": 1.053
+    },
+    "h1_root_R05": {
+     "vm": 737.1,
+     "need": 1.465,
+     "margin_today": 0.682,
+     "margin_best_7075": 0.785,
+     "margin_Ti64_today_geom": 1.123
+    },
+    "hub_step_R05": {
+     "vm": 769.2,
+     "need": 1.529,
+     "margin_today": 0.654,
+     "margin_best_7075": 0.687,
+     "margin_Ti64_today_geom": 1.076
+    },
+    "post_root_R05": {
+     "vm": 770.1,
+     "need": 1.531,
+     "margin_today": 0.653,
+     "margin_best_7075": 0.96,
+     "margin_Ti64_today_geom": 1.075
+    }
+   },
+   "best_7075": {
+    "spot": "hub_step_R05",
+    "margin": 0.687
+   },
+   "Ti64_today_geom": 1.028
+  },
+  "dry b E40 EA 222.5": {
+   "spots": {
+    "floor_lobe_R02": {
+     "vm": 775.8,
+     "need": 1.542,
+     "margin_today": 0.648,
+     "margin_best_7075": 0.843,
+     "margin_Ti64_today_geom": 1.067
+    },
+    "corner1_new": {
+     "vm": 757.2,
+     "need": 1.505,
+     "margin_today": 0.664,
+     "margin_best_7075": 0.864,
+     "margin_Ti64_today_geom": 1.094
+    },
+    "h1_root_R05": {
+     "vm": 711.2,
+     "need": 1.414,
+     "margin_today": 0.707,
+     "margin_best_7075": 0.813,
+     "margin_Ti64_today_geom": 1.164
+    },
+    "hub_step_R05": {
+     "vm": 741.6,
+     "need": 1.474,
+     "margin_today": 0.678,
+     "margin_best_7075": 0.712,
+     "margin_Ti64_today_geom": 1.117
+    },
+    "post_root_R05": {
+     "vm": 736.2,
+     "need": 1.464,
+     "margin_today": 0.683,
+     "margin_best_7075": 1.004,
+     "margin_Ti64_today_geom": 1.125
+    }
+   },
+   "best_7075": {
+    "spot": "hub_step_R05",
+    "margin": 0.712
+   },
+   "Ti64_today_geom": 1.067
+  },
+  "dry b E40 EA 270.2": {
+   "spots": {
+    "floor_lobe_R02": {
+     "vm": 851.7,
+     "need": 1.693,
+     "margin_today": 0.591,
+     "margin_best_7075": 0.768,
+     "margin_Ti64_today_geom": 0.972
+    },
+    "corner1_new": {
+     "vm": 831.8,
+     "need": 1.654,
+     "margin_today": 0.605,
+     "margin_best_7075": 0.786,
+     "margin_Ti64_today_geom": 0.995
+    },
+    "h1_root_R05": {
+     "vm": 779.5,
+     "need": 1.55,
+     "margin_today": 0.645,
+     "margin_best_7075": 0.742,
+     "margin_Ti64_today_geom": 1.062
+    },
+    "hub_step_R05": {
+     "vm": 817.0,
+     "need": 1.624,
+     "margin_today": 0.616,
+     "margin_best_7075": 0.646,
+     "margin_Ti64_today_geom": 1.013
+    },
+    "post_root_R05": {
+     "vm": 817.3,
+     "need": 1.625,
+     "margin_today": 0.615,
+     "margin_best_7075": 0.905,
+     "margin_Ti64_today_geom": 1.013
+    }
+   },
+   "best_7075": {
+    "spot": "hub_step_R05",
+    "margin": 0.646
+   },
+   "Ti64_today_geom": 0.972
+  },
+  "dry C E35 EA 222.5": {
+   "spots": {
+    "floor_lobe_R02": {
+     "vm": 741.9,
+     "need": 1.475,
+     "margin_today": 0.678,
+     "margin_best_7075": 0.881,
+     "margin_Ti64_today_geom": 1.116
+    },
+    "corner1_new": {
+     "vm": 722.6,
+     "need": 1.437,
+     "margin_today": 0.696,
+     "margin_best_7075": 0.905,
+     "margin_Ti64_today_geom": 1.146
+    },
+    "h1_root_R05": {
+     "vm": 683.8,
+     "need": 1.359,
+     "margin_today": 0.736,
+     "margin_best_7075": 0.846,
+     "margin_Ti64_today_geom": 1.211
+    },
+    "hub_step_R05": {
+     "vm": 711.1,
+     "need": 1.414,
+     "margin_today": 0.707,
+     "margin_best_7075": 0.743,
+     "margin_Ti64_today_geom": 1.164
+    },
+    "post_root_R05": {
+     "vm": 677.9,
+     "need": 1.348,
+     "margin_today": 0.742,
+     "margin_best_7075": 1.091,
+     "margin_Ti64_today_geom": 1.221
+    }
+   },
+   "best_7075": {
+    "spot": "hub_step_R05",
+    "margin": 0.743
+   },
+   "Ti64_today_geom": 1.116
+  },
+  "dry C E35 EA 270.2": {
+   "spots": {
+    "floor_lobe_R02": {
+     "vm": 809.4,
+     "need": 1.609,
+     "margin_today": 0.621,
+     "margin_best_7075": 0.808,
+     "margin_Ti64_today_geom": 1.023
+    },
+    "corner1_new": {
+     "vm": 788.7,
+     "need": 1.568,
+     "margin_today": 0.638,
+     "margin_best_7075": 0.829,
+     "margin_Ti64_today_geom": 1.05
+    },
+    "h1_root_R05": {
+     "vm": 745.1,
+     "need": 1.481,
+     "margin_today": 0.675,
+     "margin_best_7075": 0.776,
+     "margin_Ti64_today_geom": 1.111
+    },
+    "hub_step_R05": {
+     "vm": 775.3,
+     "need": 1.541,
+     "margin_today": 0.649,
+     "margin_best_7075": 0.681,
+     "margin_Ti64_today_geom": 1.068
+    },
+    "post_root_R05": {
+     "vm": 746.3,
+     "need": 1.484,
+     "margin_today": 0.674,
+     "margin_best_7075": 0.991,
+     "margin_Ti64_today_geom": 1.109
+    }
+   },
+   "best_7075": {
+    "spot": "hub_step_R05",
+    "margin": 0.681
+   },
+   "Ti64_today_geom": 1.023
+  },
+  "dry C E40 EA 222.5": {
+   "spots": {
+    "floor_lobe_R02": {
+     "vm": 804.8,
+     "need": 1.6,
+     "margin_today": 0.625,
+     "margin_best_7075": 0.812,
+     "margin_Ti64_today_geom": 1.029
+    },
+    "corner1_new": {
+     "vm": 784.0,
+     "need": 1.559,
+     "margin_today": 0.642,
+     "margin_best_7075": 0.834,
+     "margin_Ti64_today_geom": 1.056
+    },
+    "h1_root_R05": {
+     "vm": 741.4,
+     "need": 1.474,
+     "margin_today": 0.678,
+     "margin_best_7075": 0.78,
+     "margin_Ti64_today_geom": 1.117
+    },
+    "hub_step_R05": {
+     "vm": 771.2,
+     "need": 1.533,
+     "margin_today": 0.652,
+     "margin_best_7075": 0.685,
+     "margin_Ti64_today_geom": 1.074
+    },
+    "post_root_R05": {
+     "vm": 738.5,
+     "need": 1.468,
+     "margin_today": 0.681,
+     "margin_best_7075": 1.001,
+     "margin_Ti64_today_geom": 1.121
+    }
+   },
+   "best_7075": {
+    "spot": "hub_step_R05",
+    "margin": 0.685
+   },
+   "Ti64_today_geom": 1.029
+  },
+  "dry C E40 EA 270.2": {
+   "spots": {
+    "floor_lobe_R02": {
+     "vm": 867.5,
+     "need": 1.725,
+     "margin_today": 0.58,
+     "margin_best_7075": 0.754,
+     "margin_Ti64_today_geom": 0.954
+    },
+    "corner1_new": {
+     "vm": 844.8,
+     "need": 1.68,
+     "margin_today": 0.595,
+     "margin_best_7075": 0.774,
+     "margin_Ti64_today_geom": 0.98
+    },
+    "h1_root_R05": {
+     "vm": 799.7,
+     "need": 1.59,
+     "margin_today": 0.629,
+     "margin_best_7075": 0.723,
+     "margin_Ti64_today_geom": 1.035
+    },
+    "hub_step_R05": {
+     "vm": 831.5,
+     "need": 1.653,
+     "margin_today": 0.605,
+     "margin_best_7075": 0.635,
+     "margin_Ti64_today_geom": 0.996
+    },
+    "post_root_R05": {
+     "vm": 791.7,
+     "need": 1.574,
+     "margin_today": 0.635,
+     "margin_best_7075": 0.934,
+     "margin_Ti64_today_geom": 1.046
+    }
+   },
+   "best_7075": {
+    "spot": "hub_step_R05",
+    "margin": 0.635
+   },
+   "Ti64_today_geom": 0.954
+  }
+ }
+}
