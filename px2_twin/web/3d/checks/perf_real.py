@@ -14,11 +14,9 @@ import argparse
 import datetime as dt
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
-import time
 import urllib.request
 from pathlib import Path
 
@@ -28,6 +26,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from headless_dump import WARM_TIMEOUT_S, alive, kill_profile, kill_tree, wait_build  # noqa: E402
 from browser_lock import browser_lock  # noqa: E402
+from browser_life import remove_profile  # noqa: E402  (PROF-CLEAN)
 from render_checks import BROWSERS, CDP, QUIET_FLAGS, REPO, free_port, wait_http  # noqa: E402
 
 SCRATCH = REPO / "scratch"
@@ -213,16 +212,11 @@ def main(argv: list[str] | None = None) -> int:
         kill_profile(prof, wait_s=2.0)
         if alive(prof):
             kill_profile(prof, wait_s=0.5)
+        prof_alive = alive(prof)
+        remove_profile(prof, prof)  # PROF-CLEAN: guarded to this run's own folder in scratch/, before the lock goes
         blk.release()
         if srv is not None:
             kill_tree(srv)
-        prof_alive = alive(prof)
-        for _ in range(8):
-            if Path(prof).resolve().is_relative_to(SCRATCH.resolve()):
-                shutil.rmtree(prof, ignore_errors=True)
-            if not Path(prof).exists():
-                break
-            time.sleep(0.5)
 
     after_pids = _browser_pids()
     new_leftover_pids = sorted(set(after_pids) - set(before_pids))

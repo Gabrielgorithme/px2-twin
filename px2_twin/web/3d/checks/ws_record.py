@@ -46,12 +46,12 @@ def main(argv=None) -> int:
         return 3
     gpu = (["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] if a.backend == "swiftshader"
            else ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"])
-    hb = Headless(exe, W, H, gpu, QUIET_FLAGS, tag="px2rec_")
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     fdir = Path(a.frames_dir) if a.frames_dir else None
     if fdir:
         fdir.mkdir(parents=True, exist_ok=True)
+    hb = Headless(exe, W, H, gpu, QUIET_FLAGS, tag="px2rec_")  # PROF-CLEAN: right before its try, so close() runs
     enc = None
     try:
         wait_http(f"{a.url}/web/3d/ws.html")
