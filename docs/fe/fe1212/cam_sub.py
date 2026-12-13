@@ -222,6 +222,11 @@ def main() -> None:
     sg = spots(g, BOX)
     print("global spots:", {k: v["vm_MPa"] for k, v in sg.items()}, flush=True)
     centres = [sg[k]["at_B"] for k in SUB_SPOTS if k in sg]
+    # session 15: extra ball centres in part mm ("x,y,z;x,y,z"), e.g. the floor-end step corner, which the spot masks
+    # read under corner1_new and the global pass-1 mesh scatters (trial 13 316.6, trial 14 346.9 on the same shape)
+    extra = [[float(v) for v in t.split(",")] for t in os.environ.get("PX2_SUB_EXTRA", "").split(";") if t.strip()]
+    extra_B = [[float(v) for v in R.part_to_B(np.array([e], dtype=float))[0]] for e in extra]
+    centres += extra_B
     res = dict(task="FE-1212", global_key=gkey, step=R.CAM_STEP, trial=os.environ.get("PX2_CAM_TRIAL"), box=BOX,
                box_out=BOX_OUT, r_h1_cut=R_H1CUT, loads_inside=hits, global_spots=sg, label="simulated")
     runs = {}
@@ -233,6 +238,22 @@ def main() -> None:
         r = fe.solve(make_sub(f"fe1212_camsub_{tag}_{dens}", gkey, box, balls), where="local", timeout_s=1800)
         runs[dens] = r
         res[dens] = dict(key=r["key"], n_nodes=r["n_nodes"], mem_GB=r["mem_GB"], h_ball=h, spots=spots(r, box))
+        if extra:
+            ff = r.fields()
+            res[dens]["extra_spots"] = []
+            for e, eb in zip(extra, extra_B):
+                d = np.linalg.norm(ff["nodes"] - np.array(eb), axis=1)
+                idx = np.nonzero(d < 0.3)[0]
+                j = int(idx[np.argmax(ff["vm"][idx])]) if len(idx) else None
+                res[dens]["extra_spots"].append(dict(
+                    centre_part=e, n_nodes=int(len(idx)),
+                    vm_MPa=round(float(ff["vm"][j]), 2) if j is not None else None,
+                    at_B=[round(float(v), 4) for v in ff["nodes"][j]] if j is not None else None,
+                    at_part=[round(float(v), 3) for v in R.B_to_part(ff["nodes"][j:j + 1])[0]] if j is not None else None))
+            print(f"[{dens}] extra spots:", [(x["centre_part"], x["vm_MPa"], x["at_part"]) for x in res[dens]["extra_spots"]],
+                  flush=True)
+            del ff
+            gc.collect()
         print(f"[{dens}] {r['key']} nodes {r['n_nodes']} mem {r['mem_GB']:.2f} GB: "
               + ", ".join(f"{k} {v['vm_MPa']}" for k, v in res[dens]["spots"].items()), flush=True)
         out_p.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8", newline="\n")
@@ -249,7 +270,7 @@ def main() -> None:
                            vm_A=round(cc["vm_coarse_MPa"], 2), vm_B=round(cc["vm_fine_MPa"], 2))
         except fe.FEError as e:
             conv[k] = dict(converged=False, error=str(e)[:300])
-        vo = res["B_out"]["spots"].get(k, {}).get("vm_MPa")
+        vo = res.get("B_out", {}).get("spots", {}).get(k, {}).get("vm_MPa")  # session 15: B_out optional
         conv[k]["B_out_MPa"] = vo
         conv[k]["cut_move_pct"] = round(100 * (vo - v["vm_MPa"]) / v["vm_MPa"], 2) if vo else None
         conv[k]["margin_on_503"] = round(R.SY / v["vm_MPa"], 4)
