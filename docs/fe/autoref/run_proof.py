@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import gc
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -111,7 +112,9 @@ def _real(out, slot, ref_key, geometry=None, extra_spots=()):
     c["name"] = c["name"][:48] + "_adapt"
     if geometry:
         c["geometry"] = geometry
-    r = fe.solve(c, where="winder", adapt=dict(max_nodes=420_000))
+    # Winder by default; PX2_PROOF_WHERE=local on this PC with the node cap that keeps ccx near 3 GB (CLAUDE.md)
+    where = os.environ.get("PX2_PROOF_WHERE", "winder")
+    r = fe.solve(c, where=where, adapt=dict(max_nodes=420_000 if where == "winder" else 140_000))
     ref = fe.load(ref_key)
     fa, fr = r.fields(), ref.fields()
     spots = [("hand peak", ref["peak_at"]), ("adaptive peak", r["peak_at"])] + list(extra_spots)

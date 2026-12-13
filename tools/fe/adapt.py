@@ -11,7 +11,8 @@ Error estimate (per element e, from the round's nodal von Mises): g_e = max - mi
 change across one element, a gradient x h measure) and s_e = max vm on its nodes. Elements that can hold the peak
 (any node inside peak_in, away from clamped faces and from registered not_converged spots, s_e >= frac x peak) get
 h_new = h_e x sqrt(tau x peak / g_e), clipped to [h_e / 4, h_e]; the elements around the current peak are always
-halved (so two rounds are a real two-density check); nothing goes below h_min. The node sizes are then graded so
+halved (so two rounds are a real two-density check); nothing goes below h_min; every other element asks for the
+global h (gmsh then meshes it as in round 0). The node sizes are then graded so
 the size grows by at most `grade` mm per mm away from a fine spot.
 
 A peak that keeps rising at the same place while h shrinks (three rounds, the rise not shrinking: a sharp corner,
@@ -23,6 +24,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 from pathlib import Path
 
@@ -30,8 +32,8 @@ import numpy as np
 
 from .case import FEError, cache_key, normalise, settings
 
-ADAPT_VERSION = "1.1"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
-DEFAULT_ADAPT = dict(tol_pct=3.0, max_rounds=7, h_min=None, frac=0.6, tau=0.03, grade=0.4, max_nodes=700_000,
+ADAPT_VERSION = "1.3"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
+DEFAULT_ADAPT = dict(tol_pct=3.0, max_rounds=7, h_min=None, frac=0.6, tau=0.03, grade=0.8, max_nodes=700_000,
                      min_cut=0.25, peak_halo=3.0, singular_ratio=0.6)
 _EDGES = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
 
@@ -69,6 +71,17 @@ def _save_size_field(xyz: np.ndarray, hh: np.ndarray) -> str:
         np.savez_compressed(tmp, xyz=xyz, h=hh)
         tmp.replace(p)
     return sha
+
+
+def _patch_size_field(sha: str, at, n_h: float = 3.0) -> str:
+    """Halve the sizes of size field `sha` within n_h local sizes of `at` (a sliver there); returns the new sha."""
+    with np.load(_sf_dir() / f"{sha}.npz") as z:
+        xyz, hh = z["xyz"].astype(np.float64), z["h"].astype(np.float64)
+    d = np.linalg.norm(xyz - np.asarray(at, float), axis=2)
+    h_loc = float(hh.ravel()[int(np.argmin(d))])
+    near = d <= max(n_h * h_loc, 1e-6)
+    hh[near] *= 0.5
+    return _save_size_field(xyz, hh)
 
 
 def _elem_h(nodes: np.ndarray, tets: np.ndarray) -> np.ndarray:
@@ -119,6 +132,9 @@ def size_field_from(c: dict, r, a: dict, h_min: float, halo_on: bool = True) -> 
     near = (np.linalg.norm(nodes[tets[:, :4]].mean(1) - pk, axis=1) <= halo) & halo_on
     fac[near] = np.minimum(fac[near], 0.5)
     ht = np.maximum(he * fac, h_min)
+    # outside the zone that can hold the peak the field asks for nothing (the global h): there gmsh meshes as in
+    # round 0 (copying the last round's element sizes everywhere made sliver tets at small CAD faces, FE-CAM 12-13)
+    ht[~(cand | near)] = float(r["h"])
     # node sizes: smallest wanted size of the elements around each corner node, then graded
     corner = tets[:, :4]
     hn = np.full(len(nodes), np.inf)
@@ -184,6 +200,7 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
     sha = None
     r = None
     h_start_note: list[str] = []
+    mesh_notes: list[str] = []
     for k in range(int(a["max_rounds"])):
         just_masked = False
         ck = dict(base)
@@ -193,18 +210,32 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
                 ck["h"] = h_glob
         if nc:
             ck["not_converged"] = nc
-        for attempt in range(2):
+        halved = False
+        for attempt in range(3):
             try:
                 r = solve(ck, where=where, cache=cache, quiet=True, timeout_s=timeout_s)
                 break
             except FEError as e:
+                msg = str(e)
+                m_flat = re.search(r"flat element\(s\) near \[([-0-9.eE]+), ([-0-9.eE]+), ([-0-9.eE]+)\]", msg)
+                if sha and m_flat and attempt < 2:
+                    # a sliver tet of the new size field: halve the sizes around it and mesh again (what CALCULIX.md
+                    # tells a person to do with a refine ball)
+                    at = [float(m_flat.group(i)) for i in (1, 2, 3)]
+                    sha = _patch_size_field(sha, at)
+                    ck["size_field"] = sha
+                    mesh_notes.append(f"round {k}: sliver near {at}: sizes halved within 3 local h, re-meshed")
+                    if not quiet:
+                        print(f"[adapt] {mesh_notes[-1]}", flush=True)
+                    continue
                 # round 0 too coarse for a small load or support patch (no face centroid inside it): halve the
-                # global size and start again; a global size is not a hand-placed tube
-                if k > 0 or attempt == 1 or not ("matches no face" in str(e) or "matched no boundary" in str(e)):
+                # global size once and start again; a global size is not a hand-placed tube
+                if k > 0 or halved or not ("matches no face" in msg or "matched no boundary" in msg):
                     raise
                 if ck.get("h") is None:
                     raise FEError(f"adaptive round 0: {e}; give the case an explicit 'h' so it can be halved") from None
                 ck["h"] = base["h"] = float(ck["h"]) / 2.0
+                halved = True
                 h_start_note.append(f"round 0 at h {2 * ck['h']:.3g} mm missed a selector: h {ck['h']:.3g} mm")
                 if not quiet:
                     print(f"[adapt] {h_start_note[-1]}", flush=True)
@@ -258,6 +289,9 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
             break
         c_r = normalise(dict(ck, not_converged=nc) if nc else ck)
         sha, st = size_field_from(c_r, r, a, h_min, halo_on=not just_masked)
+        if len(rounds) >= 2 and rounds[-2].get("next"):   # the estimate, corrected by how the last one did
+            st["est_ratio"] = min(1.0, rounds[-1]["n_nodes"] / max(rounds[-2]["next"]["est_nodes"], 1))
+            st["est_nodes"] = int(st["est_nodes"] * st["est_ratio"])
         rounds[-1]["next"] = st
         if st["est_nodes"] > a["max_nodes"]:
             status, reason = "not_converged", (f"next round would need ~{st['est_nodes']} nodes (max_nodes "
@@ -268,7 +302,7 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
                 np.subtract(r["peak_at"], ent["at_B"])) <= 1.5 * float(ent["radius_mm"]):
             reason += (f"; the peak sits {np.linalg.norm(np.subtract(r['peak_at'], ent['at_B'])):.2f} mm from the "
                        f"singular spot at {[round(v, 2) for v in ent['at_B']]} (its tail, not a fillet value)")
-    rec = dict(format="px2.fe_adapt", version="1.0", adapt=a, h_min=h_min, status=status, reason=reason, h_start=h_start_note,
+    rec = dict(format="px2.fe_adapt", version="1.0", adapt=a, h_min=h_min, status=status, reason=reason, h_start=h_start_note, mesh_notes=mesh_notes,
                converged=status == "converged", rounds=rounds, not_converged=nc, final_key=r["key"],
                total_s=time.time() - t0 if not all(x["cached"] for x in rounds) else sum(x["total_s"] for x in rounds),
                max_mem_GB=max(x["mem_GB"] for x in rounds), max_nodes_used=max(x["n_nodes"] for x in rounds))
