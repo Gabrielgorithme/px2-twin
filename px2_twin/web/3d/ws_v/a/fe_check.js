@@ -753,7 +753,7 @@ async function superpositionChecks(V, S, fe, renderer, midPart) {
     // no upload per sample: 60 steps, new weights on every sample, both looks compiled first
     const progs = (re) => renderer.info.programs.filter((pr) => re.test(pr.cacheKey || "")).length;
     const keepLook = S.look;
-    for (const lk of ["realistic"]) { // TWIN-CLEAN-UI: one look if (V.setLook) V.setLook(lk); fe.paint(S.parts, S.look, S.selected, idx, S.payload); renderer.render(S.looks.scene, V.camera); }
+    for (const lk of ["realistic"]) { /* TWIN-CLEAN-UI: one look */ if (V.setLook) V.setLook(lk); fe.paint(S.parts, S.look, S.selected, idx, S.payload); renderer.render(S.looks.scene, V.camera); }
     if (V.setLook) V.setLook(keepLook);
     // page total of mode 1 + 2 programs, and the ones mode 2 adds (FE-DMESH's flat display meshes already give mode 1
     // four variants: 2 looks x smooth/flat); a multi-load part draws with 2 looks x 2 modes = 4 programs at most
