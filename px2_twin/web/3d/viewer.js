@@ -2076,8 +2076,7 @@ async function selftest() {
     res.parts_loaded === res.parts_in_manifest &&
     res.missing === 0 &&
     res.frame_check === "PASS" &&
-    res.eng_material !== res.real_material &&
-    res.eng_edges_visible &&
+    res.real_material === "MeshStandardMaterial" && // TWIN-CLEAN-UI: was the engineering material and its edges
     res.selected === target &&
     res.frames_total === res.frames_expected &&
     res.draw100_hook_N === res.draw100_hook_N_run &&

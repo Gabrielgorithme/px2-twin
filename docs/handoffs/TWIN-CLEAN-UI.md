@@ -138,7 +138,12 @@ Left (session ran out of time while the browser tests queued behind other agents
   and **`test_perf.py::test_perf_harness_desktop_and_phone`** (failure details: `scratch/fail2.log` if it finished;
   re-run those two alone with `--tb=short`). Not yet run on the final code: `test_fe_tex.py`, `tests/test_twin_ui.py`
   (static part passed), `ws_v/a/` (static part passed), `test_twin11.py`.
-- Suspects to check first: (1) the self-test runs on the classic `index.html`, where the cube is now drawn inside
+- Found at the end: the self-test's overall `pass` still required `eng_material` / `eng_edges_visible` (undefined
+  once the engineering look went, so `pass` dropped out of the JSON: `KeyError: 'pass'`; every other assertion of that
+  test passed). Fixed in `viewer.js selftest` (now `real_material === "MeshStandardMaterial"`), not yet re-run.
+  test_perf failed with `TimeoutError: va-perf-check` (the perf self-check page never wrote its result): look in
+  `ws_v/a/perf_check.js` for a step that still reads an engineering-look result or the removed buttons and throws.
+- Earlier suspects (if those two are not the cause): (1) the self-test runs on the classic `index.html`, where the cube is now drawn inside
   `section.center` (top right); an orbit drag or click-pick point under the cube would be swallowed by its canvas;
   (2) test_perf counts per-frame stages and DOM/canvas work: `S.cube.update()` runs in `drawNow` after the render
   (it only redraws when the camera turned; during the perf sweep the camera is still, so it should cost a quaternion
