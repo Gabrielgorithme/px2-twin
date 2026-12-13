@@ -21,8 +21,8 @@ A small 3D cube in a corner of the 3D view, like Fusion's ViewCube:
 - a click on a face gives that orthographic view, and a click on an edge or corner gives the view between;
 - the cube turns with the camera, and there is a small home button for the default (hero) view;
 - touch-friendly on the phone, light, and drawn in the same style as the rest of the interface.
-It replaces the orthographic view buttons (Side, Top and any other straight views). Close-up presets that aren't straight
-views (Trigger, Cam) may stay as a compact menu if they're useful; say what you kept and why.
+It replaces the camera buttons. Keep exactly one other: **Trigger** (Gabriel 12-13: "Trigger close up button I really want
+to keep, but that's the only one I use"). Hero, Side, Top, Cam and Fit sel. go; the cube's home button gives the hero view.
 
 ## 3. Remove "Fade support artefacts"
 Remove the option from the interface. Its default today is off, so the picture doesn't change. Remove the code path if

@@ -3216,7 +3216,7 @@
    "spec": "run2/specs/TWIN-CLEAN-UI.md; run2/DESIGN_LOCK.md",
    "acceptance": [
     "Engineering look gone (button, ENGINEERING, every branch); realistic and FE colours unchanged by numbers.",
-    "A view cube (labelled faces; face, edge and corner clicks; follows the camera; home; touch-friendly) replaces the orthographic view buttons; camera direction after each click checked.",
+    "A view cube (labelled faces; face, edge and corner clicks; follows the camera; home; touch-friendly) replaces the camera buttons; only the Trigger close-up button stays; camera direction after each click checked.",
     "Fade support artefacts and the build picker removed from the interface (p2_sized shown; other builds still in the API); one plain line per build in the handoff.",
     "Only tests of removed controls changed, each listed with his words quoted; test_perf limits kept; docs/handoffs/TWIN-CLEAN-UI.md with a plain summary first and ## Decisions."
    ]
