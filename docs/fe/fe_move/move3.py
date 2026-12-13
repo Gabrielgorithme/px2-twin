@@ -121,7 +121,8 @@ Y0, Y1 = 10.5, 12.5
 DZ_STEP = -0.00119614
 
 
-def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: float = -0.05) -> tuple[dict, float]:
+def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: float = -0.05,
+               extra_refine: tuple = ()) -> tuple[dict, float]:
     """FE-MOVE's step-6 slow slide on the outer plate: plate (station supports and mesh) + front slider (4.10 x 3.0,
     bore r 1.5) on the front slot's lower wall z 14.9 + rear slider (6.10 x 3.0, bore r 2.5) on the rear slot's
     lower wall z 2.9 (N2 >= 0) or upper wall z 9.1 (N2 < 0), both iglidur W300 in the plate's thickness y 10.5..12.5,
@@ -163,7 +164,8 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
         h=H_GLOBAL,
         refine=refine_balls() + [PEAK_BALL,
                                  dict(at=[xF, Y_MID, zf_bot], r=2.5, h=0.5), dict(at=[xR, Y_MID, zr_con], r=2.5, h=0.5),
-                                 dict(at=[xF, Y_MID, zf_c], r=4.0, h=0.7), dict(at=[xR, Y_MID, zr_c], r=5.0, h=0.7)],
+                                 dict(at=[xF, Y_MID, zf_c], r=4.0, h=0.7), dict(at=[xR, Y_MID, zr_c], r=5.0, h=0.7)]
+               + list(extra_refine),
         first_inc=1.0,
         converge=False,
         fix=[fe.fix(holes, "xyz", label="plate_holes"),
@@ -179,6 +181,20 @@ def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: f
         peak_in={"box": [[-270.0, 10.0, -11.0], [15.0, 13.0, 23.5]], "body": 0},
     )
     return case, zr_con
+
+
+# frame 83's far-field miss sits 0.6 mm below the sharp inner corner of the outline at (-3.3, 0) (session 4): the same
+# truth frame with that corner refined, h 0.25 in a 2.5 mm ball through the thickness (a second density at the spot)
+CORNER_BALL = dict(at=[-3.31, Y_MID, -0.0], r=2.5, h=0.25)
+
+
+def truth_corner(idx: int = 83):
+    samps = timeline()
+    s, xF, n1, xR, n2 = frame_rows(samps, idx)
+    c, _ = truth_case(f"s{idx}_corner", xF, n1, xR, n2, extra_refine=(CORNER_BALL,))
+    print(f"frame {idx} corner-refined -> {c['name']}", flush=True)
+    r = fe.checkpoint_solve(CKPT, f"truth_{idx}_corner", c, where="winder", timeout_s=7200.0, quiet=True)
+    print(f"  {r.get('status')} key {r.get('key')} nodes {r.get('n_nodes')} peak {r.get('peak_vm')}", flush=True)
 
 
 def frame_rows(samps: list, idx: int):
@@ -319,6 +335,8 @@ if __name__ == "__main__":
         stiff()
     elif cmd == "finish":
         finish(sys.argv[2])
+    elif cmd == "truth_corner":
+        truth_corner(int(sys.argv[2]) if len(sys.argv) > 2 else 83)
     elif cmd == "truth":
         truth([int(a) for a in sys.argv[2:]] or None)
     else:
