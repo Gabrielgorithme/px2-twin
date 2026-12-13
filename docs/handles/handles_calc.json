@@ -1,0 +1,280 @@
+{
+ "note": "hand calculations, HANDLES; loads simulated (sources in keys), wood means from Wood Handbook FPL-GTR-190 Table 5-3a / 5-6 / 5-7, metal allowables and screw/dowel strengths assumed",
+ "geometry": {
+  "cross bolt M4x30-7": "x -226.39 z 17.67, through HandleLeft tip | Tensioner rear block | HandleRight tip, nut y -14",
+  "cheek tip at the cross bolt": "y 10.5..12.5 (2.0 mm, counterbored for head/nut), hole edge x -224.35, tip x -220.9",
+  "riser screws into Tensioner": "2x M4x12 countersunk (A. Riser-1/M4x12 Countersunk-1/-2) at x -241.6, y +-5.2, z 26.9 -> 14.9: through the riser lip (z 23..27, 4 mm, countersunk 2.5) into the Tensioner rear block (z 13.5..23); hole edge to riser front x -235.6: 4.0 mm",
+  "riser to handle stack": "8x M4x18 vertical (A. Riser-1/M4x18-1..8) x -292.4/-284.4/-269.4/-262.4; inner four (y +-4.45) into HandleMiddle, outer four (y +-13.5) into HandleLeft/Right (Gabriel leaves the outer four out on his prototype)",
+  "plate stack": "HandleLeft | SliderBody_MidPlate2 (3 mm) | HandleMiddle (y +-7.45) | MidPlate2 | HandleRight, four M4x30 cross bolts x -272.6/-279.3/-290.3/-305.0; HandleMiddle's width sets the rear spacing of the trigger plate pair (MidPlateV2 inner faces y +-3.5, nut 6.625 wide: 0.19 mm a side)",
+  "grip": "HandleLeft/Right lower cheeks 8.3 mm thick (y 15.2..23.5) either side of HandleSwivel (30 mm, y +-15), grip 36-40 mm fore-aft at z -80, 47 mm wide overall, z -30 .. -126; swivel pivot M4x30-6 at x -304.7 z -36.9",
+  "cheek neck": "HandleLeft at z -35: x -310.1..-261.1 (49 mm) x 13 mm"
+ },
+ "Ts_N": {
+  "latched E35 (BAL-04 full draw, p2 pick)": 501.5,
+  "latched E40 (x40/35, assumed linear in E)": 573.1428571428571,
+  "shot 154 gr b E35 EA 222.5 (DRY-LOADS A.3)": 1404.0,
+  "shot 154 gr C E40 EA 222.5 (DRY-LOADS A.3)": 1659.0,
+  "dry fire b E35 EA 222.5 (DRY-LOADS A.2)": 2749.0,
+  "dry fire C E40 EA 270.2 (DRY-LOADS A.2, worst corner)": 3343.0
+ },
+ "cable_dx": {
+  "C brace": 0.7703,
+  "b brace": 0.7533,
+  "C rear stop": 0.9334
+ },
+ "wood": {
+  "hard maple (sugar maple)": {
+   "SG": 0.63,
+   "MOR": 109.0,
+   "E": 12600.0,
+   "c_par": 54.0,
+   "c_perp": 10.1,
+   "shear": 16.1,
+   "t_perp": null,
+   "hard_N": 6400,
+   "t_par": 108.2,
+   "rho_kg_m3": 706
+  },
+  "black walnut": {
+   "SG": 0.55,
+   "MOR": 101.0,
+   "E": 11600.0,
+   "c_par": 52.3,
+   "c_perp": 7.0,
+   "shear": 9.4,
+   "t_perp": 4.8,
+   "hard_N": 4500,
+   "t_par": null,
+   "rho_kg_m3": 616
+  },
+  "yellow birch": {
+   "SG": 0.62,
+   "MOR": 114.0,
+   "E": 13900.0,
+   "c_par": 56.3,
+   "c_perp": 6.7,
+   "shear": 13.0,
+   "t_perp": 6.3,
+   "hard_N": 5600,
+   "t_par": null,
+   "rho_kg_m3": 694
+  }
+ },
+ "wood_cov": {
+  "MOR": 0.16,
+  "c_par": 0.18,
+  "c_perp": 0.28,
+  "shear": 0.14,
+  "t_par": 0.25
+ },
+ "loads_by_case": [
+  {
+   "case": "holding (bow weight)",
+   "tensioner_forward_N": 0.0,
+   "tensioner_via_cheeks_bound_per_cheek_N": 0.0,
+   "plate_stack_N": 0.0,
+   "plate_share_per_cheek_bound_N": 0.0,
+   "grip_hand_N": 19.51,
+   "riser_joint_today_bound_N": 0.0,
+   "riser_joint_if_tensioner_on_riser_N": 0.0
+  },
+  {
+   "case": "latched, E40 limit (600 N at the nut)",
+   "tensioner_forward_N": 1069.94,
+   "tensioner_via_cheeks_bound_per_cheek_N": 534.97,
+   "plate_stack_N": 600.0,
+   "plate_share_per_cheek_bound_N": 300.0,
+   "grip_hand_N": 19.51,
+   "riser_joint_today_bound_N": 1669.94,
+   "riser_joint_if_tensioner_on_riser_N": 600.0
+  },
+  {
+   "case": "cocking, E40 rear stop",
+   "tensioner_forward_N": 1069.94,
+   "tensioner_via_cheeks_bound_per_cheek_N": 534.97,
+   "plate_stack_N": 627.8,
+   "plate_share_per_cheek_bound_N": 313.9,
+   "grip_hand_N": 120.0,
+   "riser_joint_today_bound_N": 1697.74,
+   "riser_joint_if_tensioner_on_riser_N": 627.8
+  },
+  {
+   "case": "shot 154 gr, C E40",
+   "tensioner_forward_N": 2555.86,
+   "tensioner_via_cheeks_bound_per_cheek_N": 1277.93,
+   "plate_stack_N": 0.0,
+   "plate_share_per_cheek_bound_N": 0.0,
+   "grip_hand_N": 19.51,
+   "riser_joint_today_bound_N": 2555.86,
+   "riser_joint_if_tensioner_on_riser_N": 0.0
+  },
+  {
+   "case": "unstopped dry fire, C E40 EA 270.2",
+   "tensioner_forward_N": 5150.23,
+   "tensioner_via_cheeks_bound_per_cheek_N": 2575.11,
+   "plate_stack_N": 0.0,
+   "plate_share_per_cheek_bound_N": 0.0,
+   "grip_hand_N": 19.51,
+   "riser_joint_today_bound_N": 5150.23,
+   "riser_joint_if_tensioner_on_riser_N": 0.0
+  }
+ ],
+ "tensioner_paths": {
+  "shot C E40": {
+   "P_per_side_N": 1277.93,
+   "cheek_tip_bearing_MPa": 159.74,
+   "cheek_tip_bearing_margin_6061": 2.59,
+   "cheek_tip_tearout_MPa": 93.97,
+   "cheek_tip_tearout_margin_6061": 1.69,
+   "cheek_tip_tearout_margin_hard maple (sugar maple)": 0.17,
+   "cheek_tip_tearout_margin_black walnut": 0.1,
+   "cheek_tip_tearout_margin_yellow birch": 0.14,
+   "lip_bearing_MPa": 79.87,
+   "lip_bearing_margin_7075": 9.45,
+   "lip_tearout_margin_7075": 7.27,
+   "M4_8.8_shear_margin_yield": 2.54,
+   "M4_12.9_shear_margin_yield": 4.36,
+   "dowel4_single_shear_margin_ult": 8.84
+  },
+  "dry C E40 EA270": {
+   "P_per_side_N": 2575.11,
+   "cheek_tip_bearing_MPa": 321.89,
+   "cheek_tip_bearing_margin_6061": 1.29,
+   "cheek_tip_tearout_MPa": 189.35,
+   "cheek_tip_tearout_margin_6061": 0.84,
+   "cheek_tip_tearout_margin_hard maple (sugar maple)": 0.09,
+   "cheek_tip_tearout_margin_black walnut": 0.05,
+   "cheek_tip_tearout_margin_yellow birch": 0.07,
+   "lip_bearing_MPa": 160.94,
+   "lip_bearing_margin_7075": 4.69,
+   "lip_tearout_margin_7075": 3.61,
+   "M4_8.8_shear_margin_yield": 1.26,
+   "M4_12.9_shear_margin_yield": 2.16,
+   "dowel4_single_shear_margin_ult": 4.39
+  },
+  "shot b E35": {
+   "P_per_side_N": 1057.63,
+   "cheek_tip_bearing_MPa": 132.2,
+   "cheek_tip_bearing_margin_6061": 3.13,
+   "cheek_tip_tearout_MPa": 77.77,
+   "cheek_tip_tearout_margin_6061": 2.05,
+   "cheek_tip_tearout_margin_hard maple (sugar maple)": 0.21,
+   "cheek_tip_tearout_margin_black walnut": 0.12,
+   "cheek_tip_tearout_margin_yellow birch": 0.17,
+   "lip_bearing_MPa": 66.1,
+   "lip_bearing_margin_7075": 11.41,
+   "lip_tearout_margin_7075": 8.78,
+   "M4_8.8_shear_margin_yield": 3.07,
+   "M4_12.9_shear_margin_yield": 5.27,
+   "dowel4_single_shear_margin_ult": 10.68
+  },
+  "dry b E35 EA222.5": {
+   "P_per_side_N": 2070.82,
+   "cheek_tip_bearing_MPa": 258.85,
+   "cheek_tip_bearing_margin_6061": 1.6,
+   "cheek_tip_tearout_MPa": 152.27,
+   "cheek_tip_tearout_margin_6061": 1.05,
+   "cheek_tip_tearout_margin_hard maple (sugar maple)": 0.11,
+   "cheek_tip_tearout_margin_black walnut": 0.06,
+   "cheek_tip_tearout_margin_yellow birch": 0.09,
+   "lip_bearing_MPa": 129.43,
+   "lip_bearing_margin_7075": 5.83,
+   "lip_tearout_margin_7075": 4.48,
+   "M4_8.8_shear_margin_yield": 1.57,
+   "M4_12.9_shear_margin_yield": 2.69,
+   "dowel4_single_shear_margin_ult": 5.46
+  }
+ },
+ "option_a": {
+  "tongue_mm": [
+   41.4,
+   21.0,
+   3.0
+  ],
+  "added_mass_g_7075": 6.79,
+  "net_section_mm2": 36.0,
+  "M4_preload_N": 3933.44,
+  "riser_face_slip_N": 3146.75,
+  "shot C E40": {
+   "FT_N": 2555.86,
+   "tongue_net_MPa": 71.0,
+   "tongue_margin_7075": 7.08,
+   "friction_carries": true,
+   "slip_margin": 1.23,
+   "thread_engagement_left_mm": 6.0
+  },
+  "dry C E40 EA270": {
+   "FT_N": 5150.23,
+   "tongue_net_MPa": 143.06,
+   "tongue_margin_7075": 3.52,
+   "friction_carries": false,
+   "slip_margin": 0.61,
+   "thread_engagement_left_mm": 6.0
+  }
+ },
+ "wood_checks": {
+  "hard maple (sugar maple)": {
+   "density_kg_m3": 706,
+   "neck_bending_MPa": 1.05,
+   "neck_margin_along_grain": 103.85,
+   "neck_margin_across_grain_t_perp": null,
+   "cheek_bolt_bearing_one_bolt_MPa": 6.04,
+   "cheek_bolt_bearing_margin_perp_one_bolt": 1.67,
+   "cheek_bolt_bearing_margin_perp_four_bolts": 6.69,
+   "max_preload_M4_washer9_N_at_half_c_perp": 247.93,
+   "max_preload_M4_washer16_N_at_half_c_perp": 942.03,
+   "swivel_pivot_bearing_MPa": 1.0,
+   "swivel_pivot_margin_perp": 10.1,
+   "mass_cheeks_g": 87.23,
+   "mass_swivel_g": 25.02,
+   "mass_tophandle_g": 21.36,
+   "mass_middle_g": 24.64
+  },
+  "black walnut": {
+   "density_kg_m3": 616,
+   "neck_bending_MPa": 1.05,
+   "neck_margin_along_grain": 96.23,
+   "neck_margin_across_grain_t_perp": 4.57,
+   "cheek_bolt_bearing_one_bolt_MPa": 6.04,
+   "cheek_bolt_bearing_margin_perp_one_bolt": 1.16,
+   "cheek_bolt_bearing_margin_perp_four_bolts": 4.64,
+   "max_preload_M4_washer9_N_at_half_c_perp": 171.83,
+   "max_preload_M4_washer16_N_at_half_c_perp": 652.89,
+   "swivel_pivot_bearing_MPa": 1.0,
+   "swivel_pivot_margin_perp": 7.0,
+   "mass_cheeks_g": 76.11,
+   "mass_swivel_g": 21.83,
+   "mass_tophandle_g": 18.64,
+   "mass_middle_g": 21.5
+  },
+  "yellow birch": {
+   "density_kg_m3": 694,
+   "neck_bending_MPa": 1.05,
+   "neck_margin_along_grain": 108.62,
+   "neck_margin_across_grain_t_perp": 6.0,
+   "cheek_bolt_bearing_one_bolt_MPa": 6.04,
+   "cheek_bolt_bearing_margin_perp_one_bolt": 1.11,
+   "cheek_bolt_bearing_margin_perp_four_bolts": 4.44,
+   "max_preload_M4_washer9_N_at_half_c_perp": 164.47,
+   "max_preload_M4_washer16_N_at_half_c_perp": 624.91,
+   "swivel_pivot_bearing_MPa": 1.0,
+   "swivel_pivot_margin_perp": 6.7,
+   "mass_cheeks_g": 85.75,
+   "mass_swivel_g": 24.59,
+   "mass_tophandle_g": 20.99,
+   "mass_middle_g": 24.22
+  }
+ },
+ "seasonal_movement": {
+  "per_13mm_cheek_mm": 0.27,
+  "per_14_9mm_middle_mm": 0.313,
+  "nut_side_clearance_mm": 0.188
+ },
+ "mass_6061_g": {
+  "HandleLeft": 169.53,
+  "HandleRight": 164.08,
+  "HandleMiddle": 94.23,
+  "HandleSwivel": 95.67,
+  "TopHandle": 81.68
+ }
+}
