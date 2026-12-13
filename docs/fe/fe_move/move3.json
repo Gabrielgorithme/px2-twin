@@ -4619,5 +4619,27 @@
     "pass_gov_peak_5pct": true
    }
   ]
+ },
+ "stiffness_share": {
+  "load": "100 N down, flat 3 mm patch on the front slot's lower wall at x -135.77 (sample 94)",
+  "outer": {
+   "key": "790f1f3afccaf083",
+   "n_nodes": 139,
+   "mean_uz_mm": -0.3681563138961792,
+   "min_uz_mm": -0.3828490078449249,
+   "k_N_per_mm": 271.62
+  },
+  "mid": {
+   "key": "fd8b5f054af05836",
+   "n_nodes": 267,
+   "mean_uz_mm": -0.4812912344932556,
+   "min_uz_mm": -0.4990690052509308,
+   "k_N_per_mm": 207.77
+  },
+  "share_outer": 0.5666,
+  "share_mid": 0.4334,
+  "share_of_N1_outer": 0.2833,
+  "bound_used_for_margins": "all of the side on the outer plate (0.5 N1, share of the side 1.0)",
+  "label": "simulated (linear, each plate alone on its own supports)"
  }
 }

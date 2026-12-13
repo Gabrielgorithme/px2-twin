@@ -32,6 +32,10 @@ from tools import fe  # noqa: E402
 from tools.fe.twin import interpolate  # noqa: E402
 
 GOV = dict(x=(-190.0, -178.0), z=(5.0, 13.0))
+# the outline's sharp inner corner near the front screws (frame 83's far-field worst vertex sits 0.6 mm below it):
+# each mesh's own surface-node peak within 1 mm is reported beside the interpolated du (FE-MOVE2 decision 6)
+CORNER = np.array([-3.31, 11.5, -0.35])
+EXTRA = [("truth_83_corner", 83, "truth mesh + h 0.25 ball r 2.5 at the corner (move3.CORNER_BALL)")]
 
 
 def live_pins(meta, paths, s) -> np.ndarray:
@@ -52,10 +56,11 @@ def run():
     ck = json.loads(M3.CKPT.read_text(encoding="utf-8"))["slots"]
     samps = M3.timeline()
     frames = []
-    for idx in M3.FRAMES:
-        slot = ck.get(f"truth_{idx}")
+    todo = [(f"truth_{i}", i, "station-like truth mesh") for i in M3.FRAMES] + EXTRA
+    for slot_name, idx, mesh_note in todo:
+        slot = ck.get(slot_name)
         if not slot:
-            frames.append(dict(sample_index=idx, status="pending"))
+            frames.append(dict(slot=slot_name, sample_index=idx, status="pending"))
             continue
         s, xF, n1, xR, n2 = M3.frame_rows(samps, idx)
         _, zr_con = M3.truth_case(f"s{idx}", xF, n1, xR, n2)
@@ -75,8 +80,12 @@ def run():
         (gl, gat_l), (gt, gat) = pk(u_l, g), pk(u_t, g)
         reac = np.asarray(r["reactions"]["FIX0"], float)
         exp = np.array([M3.SHARE * M3.MU * (abs(n1) + abs(n2)), 0.0, M3.SHARE * (n1 + n2)])
+        b0 = np.unique(fd["tets"][fd["body"] == 0])
+        mt = np.linalg.norm(fd["nodes"][b0] - CORNER, axis=1) < 1.0
+        ml = np.linalg.norm(X - CORNER, axis=1) < 1.0
+        corner_own = [round(float(u_l[ml].max()), 5), round(float(fd["vm"][b0][mt].max()) / M3.ALLOWABLE, 5)]
         frames.append(dict(
-            sample_index=idx, phase=f"{s['phase']}/{s['segment']}", xF_mm=round(xF, 3), xR_mm=round(xR, 3),
+            slot=slot_name, truth_mesh=mesh_note, sample_index=idx, phase=f"{s['phase']}/{s['segment']}", xF_mm=round(xF, 3), xR_mm=round(xR, 3),
             N1_N=round(n1, 3), N2_N=round(n2, 3), truth_key=slot["key"], n_nodes=r["n_nodes"],
             solve_s=r.get("total_s"), plate_reaction_N=reac.round(2).tolist(), expected_reaction_N=exp.round(2).tolist(),
             far_max_du=round(float(du[far].max()), 5), far_worst_at=X[i_far].round(2).tolist(),
@@ -85,6 +94,8 @@ def run():
             far_peak_diff_pct=round(100 * (fl / ft - 1), 2),
             gov_peak_live_u=round(gl, 5), gov_peak_truth_u=round(gt, 5), gov_peak_at_live=gat_l, gov_peak_at_truth=gat,
             gov_peak_diff_pct=round(100 * (gl / gt - 1), 2),
+            corner_own_peak_live_truth=corner_own,
+            corner_own_peak_diff_pct=round(100 * (corner_own[0] / corner_own[1] - 1), 2),
             contact_zone_max_du=round(float(du[~far & (d_hold > 2.5)].max()), 5),
             pass_far_0p03=bool(du[far].max() <= 0.03), pass_far_peak_5pct=bool(abs(fl / ft - 1) <= 0.05),
             pass_gov_peak_5pct=bool(abs(gl / gt - 1) <= 0.05)))

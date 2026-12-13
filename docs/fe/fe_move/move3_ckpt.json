@@ -44,23 +44,23 @@
   },
   "femove3_stiff_out_x135p8": {
    "slot": "femove3_stiff_out_x135p8",
-   "key": "9179c7d874082782",
+   "key": "790f1f3afccaf083",
    "name": "femove3_stiff_out_x135p8",
-   "where": "local",
-   "peak_vm": 231.27252757066663,
+   "where": "winder",
+   "peak_vm": 231.48377727186357,
    "peak_at": [
-    -165.80131557231238,
-    11.227806913200162,
-    15.070469395623588
+    -165.66423892317667,
+    11.201984344603925,
+    15.016970278727308
    ],
-   "u": 0.8379439404734298,
+   "u": 0.8387093379415347,
    "allowable": 276.0,
    "converged": null,
    "change_pct": null,
-   "equilibrium_error_pct": 1.2193709595117538e-08,
+   "equilibrium_error_pct": 1.9058490355277863e-08,
    "equilibrium_ok": true,
    "warnings": [],
-   "updated_at": "2026-12-13T19:55:42"
+   "updated_at": "2026-12-13T21:59:30"
   },
   "truth_107": {
    "slot": "truth_107",
@@ -121,6 +121,28 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-13T21:49:49"
+  },
+  "femove3_stiff_mid_x135p8": {
+   "slot": "femove3_stiff_mid_x135p8",
+   "key": "fd8b5f054af05836",
+   "name": "femove3_stiff_mid_x135p8",
+   "where": "winder",
+   "peak_vm": 46.559583766549075,
+   "peak_at": [
+    2.408996105194092,
+    6.199999809265137,
+    10.739270210266113
+   ],
+   "u": 0.10232875553087709,
+   "allowable": 455.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 9.334618207875831e-09,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 202.2 MPa at (-180.48, 6.18, 15.09) mm (dist clamp 4.09 mm, contact n/a) EXCEEDS peak_in 46.6 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-13T22:04:12"
   }
  }
 }
