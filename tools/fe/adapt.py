@@ -18,6 +18,11 @@ the size grows by at most `grade` mm per mm away from a fine spot.
 A peak that keeps rising at the same place while h shrinks (three rounds, the rise not shrinking: a sharp corner,
 stress ~ r^(lambda - 1)) is not chased: it is recorded as not_converged (at_B, radius_mm, values_MPa), masked, and
 the loop goes on with the next peak.
+
+Focus: when the next round would need more than max_nodes and the peak sat at the same place in the last two rounds
+(it has been found), the next round refines only elements at >= focus_frac (0.75) x peak, by at most focus_cut (a
+half), which is all the two-density check needs (FE-CAM 12-13: the 4x cut over every element above 0.6 x peak asked
+for ~263 000 nodes in round 3). Below max_nodes the loop is unchanged.
 """
 
 from __future__ import annotations
@@ -32,9 +37,9 @@ import numpy as np
 
 from .case import FEError, cache_key, normalise, settings
 
-ADAPT_VERSION = "1.3"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
+ADAPT_VERSION = "1.5"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
 DEFAULT_ADAPT = dict(tol_pct=3.0, max_rounds=7, h_min=None, frac=0.6, tau=0.03, grade=0.8, max_nodes=700_000,
-                     min_cut=0.25, peak_halo=3.0, singular_ratio=0.6)
+                     min_cut=0.25, peak_halo=3.0, singular_ratio=0.6, focus_frac=0.75, focus_cut=0.5)
 _EDGES = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
 
 
@@ -108,8 +113,9 @@ def _peak_zone_mask(c: dict, mesh, skip: float) -> np.ndarray:
     return ok
 
 
-def size_field_from(c: dict, r, a: dict, h_min: float, halo_on: bool = True) -> tuple[str, dict]:
-    """The next round's size field from round result r. Returns (sha, stats)."""
+def size_field_from(c: dict, r, a: dict, h_min: float, halo_on: bool = True, focus: bool = False) -> tuple[str, dict]:
+    """The next round's size field from round result r. Returns (sha, stats). focus (the peak sat at the same place
+    in the last two rounds): only elements >= focus_frac x peak are refined and by at most focus_cut per round."""
     from .mesh import finish
 
     f = r.fields()
@@ -121,11 +127,13 @@ def size_field_from(c: dict, r, a: dict, h_min: float, halo_on: bool = True) -> 
     vt = vm[tets]
     s_e = np.nanmax(vt, axis=1)
     g_e = np.nanmax(vt, axis=1) - np.nanmin(vt, axis=1)
-    cand = zone[tets].any(1) & (s_e >= a["frac"] * peak)
+    frac = max(a["frac"], a["focus_frac"]) if focus else a["frac"]
+    min_cut = max(a["min_cut"], a["focus_cut"]) if focus else a["min_cut"]
+    cand = zone[tets].any(1) & (s_e >= frac * peak)
     fac = np.ones(len(tets))
     with np.errstate(divide="ignore", invalid="ignore"):
         want = np.sqrt(a["tau"] * peak / np.maximum(g_e, 1e-12))
-    fac[cand] = np.clip(want[cand], a["min_cut"], 1.0)
+    fac[cand] = np.clip(want[cand], min_cut, 1.0)
     # always halve around the current peak: two rounds are then a real two-density check
     pk = np.asarray(r["peak_at"], float)
     halo = max(a["peak_halo"] * float(r["h_at_peak"]), 1e-9)
@@ -152,7 +160,7 @@ def size_field_from(c: dict, r, a: dict, h_min: float, halo_on: bool = True) -> 
     h_new_e = hn[corner].mean(1)
     est_elems = float(np.sum(np.clip(he / h_new_e, 1.0, None) ** 3))
     sha = _save_size_field(nodes[corner], hn[corner])
-    st = dict(n_candidates=int(cand.sum()), h_min_field=float(hn.min()),
+    st = dict(focus=bool(focus), n_candidates=int(cand.sum()), h_min_field=float(hn.min()),
               est_nodes=int(1.6 * est_elems), h_peak_next=float(hn[corner[near]].min()) if near.any() else None)
     del f, mesh, vt
     return sha, st
@@ -288,10 +296,20 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
         if k == int(a["max_rounds"]) - 1:
             break
         c_r = normalise(dict(ck, not_converged=nc) if nc else ck)
-        sha, st = size_field_from(c_r, r, a, h_min, halo_on=not just_masked)
+        ratio = 1.0
         if len(rounds) >= 2 and rounds[-2].get("next"):   # the estimate, corrected by how the last one did
-            st["est_ratio"] = min(1.0, rounds[-1]["n_nodes"] / max(rounds[-2]["next"]["est_nodes"], 1))
-            st["est_nodes"] = int(st["est_nodes"] * st["est_ratio"])
+            ratio = min(1.0, rounds[-1]["n_nodes"] / max(rounds[-2]["next"].get("est_raw", rounds[-2]["next"]["est_nodes"]), 1))
+        sha, st = size_field_from(c_r, r, a, h_min, halo_on=not just_masked)
+        if st["est_nodes"] * ratio > a["max_nodes"] and len(streak) >= 2:
+            # too heavy, and the peak has stayed put: refine only around it, a halving per round (Focus, module doc)
+            full = int(st["est_nodes"] * ratio)
+            sha, st = size_field_from(c_r, r, a, h_min, halo_on=True, focus=True)
+            st["est_unfocused"] = full
+            if not quiet:
+                print(f"[adapt] round {k + 1} would need ~{full} nodes: focus on the peak (frac {a['focus_frac']:g},"
+                      f" cut {a['focus_cut']:g})", flush=True)
+        st["est_raw"], st["est_ratio"] = st["est_nodes"], ratio
+        st["est_nodes"] = int(st["est_nodes"] * ratio)
         rounds[-1]["next"] = st
         if st["est_nodes"] > a["max_nodes"]:
             status, reason = "not_converged", (f"next round would need ~{st['est_nodes']} nodes (max_nodes "
