@@ -122,6 +122,26 @@
    "warnings": [],
    "updated_at": "2026-12-13T21:49:49"
   },
+  "truth_83_corner": {
+   "slot": "truth_83_corner",
+   "key": "6ec23434ac2a1553",
+   "name": "femove3_ss_s83_corner",
+   "where": "winder",
+   "peak_vm": 203.17739067236755,
+   "peak_at": [
+    -3.3099063727147366,
+    11.562498039539353,
+    -0.06505275368233447
+   ],
+   "u": 0.7361499662042302,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.12199009641926324,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T22:11:27"
+  },
   "femove3_stiff_mid_x135p8": {
    "slot": "femove3_stiff_mid_x135p8",
    "key": "fd8b5f054af05836",
@@ -142,7 +162,7 @@
    "warnings": [
     "peak_in blind spot on body 0: unmasked interior peak 202.2 MPa at (-180.48, 6.18, 15.09) mm (dist clamp 4.09 mm, contact n/a) EXCEEDS peak_in 46.6 MPa \u2014 check peak_in selector bounds"
    ],
-   "updated_at": "2026-12-13T22:04:12"
+   "updated_at": "2026-12-13T22:11:50"
   }
  }
 }

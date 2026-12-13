@@ -1,6 +1,6 @@
 # FE-MOVE3: moving loads on the two outer plates (SliderBody_OutPlateV2 and its mirror)
 
-**Status (session 3, 12-13 21:55): slow-slide frames 38 / 83 / 107 solved in CalculiX after the gap fix (decision 11; 151 to 321 s each on Winder, against a 2 h timeout before). 38 and 107 pass all three limits; 83 fails the far-field limit (0.040 against 0.03) at one spot near the front of the plate, to be looked at, limit unchanged. Twin export still waits for FE-1212 (not on `main` at 21:55). Cycle peak unchanged: 264.9 MPa, u 0.960, margin 1.04 (CalculiX, converged).** The spec: "don't export against the old GLB". Everything below is `simulated` unless marked.
+**Status (session 4, 12-13 22:25): all solves and checks done; one check fails at its frozen limit and the spec stops there (needs_human). Slow slide: 38 and 107 pass; 83 fails the far-field limit (0.040 against 0.03) at one vertex 0.6 mm below a sharp inner corner of the plate outline at (-3.31, 0) (a CAD corner the lock's R1.1 rule says the real plate can't have). There the two fields' own peaks agree within 0.8 %; the miss comes from sampling a singular corner on two different node sets. Stiffness share solved: outer 0.567 of its side (report only, the bound stays). Cycle peak unchanged: 264.9 MPa, u 0.960, margin 1.04 (CalculiX, converged). Twin export still waits for FE-1212 (not on `main` at 22:25).** The spec: "don't export against the old GLB". Everything below is `simulated` unless marked.
 
 ## Result
 
@@ -73,7 +73,8 @@ than a flat 3 mm patch.
 | in-house stations vs CalculiX, same mesh and load | 2 % at the peak | -0.10 % (p95 node 1.0 %) | pass |
 | two densities at the station study's peak (rear slot flank) | tools/fe converged | +0.6 % h 0.5 -> 0.25 | pass |
 | rear stop: moving field vs FE-COCK's field | report | 135.7 vs 137.6 MPa (-1.4 %), same spot | reported |
-| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | after the gap fix (decision 11), all three converged on Winder (107 `0fdadc75d1df69a2` 151 s, one increment, 6 iterations; 83 `f52ffa3f4d265500` 321 s; 38 `e8518034d563afa9`), `move3_check.py` -> `move3.json`. **38**: far du 0.0025, far peak -1.15 %, governing peak -1.43 %: pass. **107** (rear stop): far du 0.0251, far peak +0.41 %, governing peak (rear slot rear end) +3.13 %: pass. Its plate reaction in x is 35.0 N against 46.7 N for full slip (mu 0.2): the 0.05 mm slide leaves the contact partly sticking, so the truth carries about 25 % less friction than the stations (which take full slip, conservative). **83**: far peak +0.76 %, governing peak -0.07 %, but **far du 0.0399 > 0.03: fail**, at one spot (-3.33, 11.08, -0.61), live u 0.325 against truth 0.365. Frame 38 shows the same truth/live ratio (1.15) at the same spot, at a level too small to fail, so it follows the load linearly: a mesh difference at that spot (truth mesh vs station mesh, both h 1.25 there), not the pin model. Not yet shown, so the check stays failed (the limit is not changed) | **38, 107 pass; 83 fails far field** |
+| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | after the gap fix (decision 11), all three converged on Winder (107 `0fdadc75d1df69a2` 151 s, one increment, 6 iterations; 83 `f52ffa3f4d265500` 321 s; 38 `e8518034d563afa9`), `move3_check.py` -> `move3.json`. **38**: far du 0.0025, far peak -1.15 %, governing peak -1.43 %: pass. **107** (rear stop): far du 0.0251, far peak +0.41 %, governing peak (rear slot rear end) +3.13 %: pass. Its plate reaction in x is 35.0 N against 46.7 N for full slip (mu 0.2): the 0.05 mm slide leaves the contact partly sticking, so the truth carries about 25 % less friction than the stations (which take full slip, conservative). **83**: far peak +0.76 %, governing peak -0.07 %, but **far du 0.0399 > 0.03: fail**, at one spot (-3.33, 11.08, -0.61), live u 0.325 against truth 0.365. Frame 38 shows the same truth/live ratio (1.15) at the same spot, at a level too small to fail, so it follows the load linearly: a mesh difference at that spot (truth mesh vs station mesh, both h 1.25 there), not the pin model. **Session 4, found at that spot:** the vertex sits 0.6 mm below a sharp inner corner of the outline, edge 176 of the STEP, a straight line through the thickness at (-3.31, 0) with no fillet. u changes by about 0.27 per mm there. Each mesh's own surface-node peak within 1 mm of the corner (no interpolation) agrees: frame 83 live 0.4222 vs truth 0.4190 (+0.76 %), frame 38 -1.32 %, frame 107 +4.27 % (u 0.06). Second density: the same frame 83 truth with an h 0.25 ball r 2.5 at the corner (`6ec23434ac2a1553`, 158,227 nodes, Winder) reads 0.736 at the corner against 0.419 at h 1.25 (+76 %, singular: no converged value exists), worst far du 0.309 on the corner vertex itself; far-field peak +0.73 %, governing peak -0.12 %, reactions unchanged. So refining the truth only widens the gap, and refining the stations would chase a singularity. The check stays failed at 0.03 (frozen) | **38, 107 pass; 83 fails far field (sharp CAD corner)** |
+| corner (-3.31, 0) over the cycle | report | stations (h 1.25): highest u 0.421 at sample 84 (draw, xR -131.6, N1 140.7 N); times the h 0.25 corner factor 1.76 about u 0.74 (203 MPa) and still rising with refinement, because the CAD corner is sharp. The machined plate has R >= 1.1 there (DESIGN_LOCK, Gabriel 12-03: internal profile corners of plates R1.1, R0.6 strict minimum), which caps it. It does not govern: the slot-end peak is u 0.960 | reported |
 | two densities at the cycle peak (front slot end, sample 94) | tools/fe converged | CalculiX `f67a2c9891e01fb7` (local, FE-COCK-style flat 3 mm patches, share 0.5, mu 0.2, half the pivot force): **264.9 MPa at (-165.69, 11.63, 15.03), u 0.960, converged +1.3 % h 0.5 -> 0.25 at the peak**, equilibrium ok; stations 262 MPa there (-1.1 %: the station mesh, h 0.5 at the slot end, against the converged h 0.25; the patch shape moves it only -0.01 % here) | pass |
 | stiffness share outer / mid | report, bound kept | 100 N on the front slot's lower wall at x -135.77 (sample 94), each plate on its own model: outer `790f1f3afccaf083` k 271.6 N/mm, mid `fd8b5f054af05836` (FE-MOVE2's two-plate model, Winder, session 4) k 207.8 N/mm -> **outer plate 0.567 of its side (0.283 N1), mid 0.433** (`move3.json` `stiffness_share`, linear, each plate alone on its supports). The margins keep the bound, 0.5 N1 per outer plate: with the derived share the pin part of the cycle peak would read about 0.57 of its value | reported |
 
@@ -142,23 +143,28 @@ Outer-plate colours following the cocking in the twin: not exported yet (waits f
    every task), or a softer penalty (changes the contact law, and does not fix an open gap). Why: a one-line geometry fix
    in this task's own case, no shared code touched, checked on the written `.inp` before spending Winder hours.
 
-## Next steps
-Done in session 3: the slow-slide frames diagnosed (decision 11), fixed, solved on Winder and checked (`move3.json`, checks
-table). Session 2's doomed frame 83 was stopped by the coordinator; the unsolved frame-38 request was moved to `_archive`.
-The targeted tests pass: test_line_endings + test_fe_move 12 passed, test_perf + test_fe_tex 22 passed (1399 s).
+12. **Frame 83's far-field miss is diagnosed and left failed, not refined away** (session 4). The plan from session 3
+   was a refined truth at the spot. It ran (`6ec23434ac2a1553`) and showed the spot is a singular corner: the truth's own
+   corner value rises 76 % from h 1.25 to h 0.25. Neither mesh can converge there, so no mesh change makes the interpolated
+   du meet 0.03 honestly. Each mesh's own peak there agrees within 0.8 %. FE-MOVE2's decision 6 reports both numbers
+   side by side, and so does this one (`move3.json` `slow_slide` `corner_own_peak_*`, the refined frame as `truth_83_corner`).
+   Alternatives: refine the station mesh at the corner (a new 3+ GB station factorisation, then the stations and the truth
+   would both chase the singularity); round the corner in the CAD first (R1.1, as the lock already asks for plate profiles;
+   a CAD edit and a full re-solve, outside this task); leave the far field out near the corner (redefines the check: not
+   allowed). Why: the spec says a miss stops with the table, and the physical fix is a CAD radius Gabriel's rule already
+   requires.
 
-Left, in this order (all Winder, never local, decision 10):
-1. **Frame 83's far-field miss** (0.0399 against 0.03 at (-3.33, 11.08, -0.61)): find out what is there (an outline corner?)
-   and what the stations' and the truth's meshes do there. Compare the two meshes' h at that spot, and if they differ, solve the truth
-   once with an h 0.5 ball r 3 there (`truth_case` refine), a new key, about 6 min on Winder. If the truth and the stations then
-   agree within 0.03, record it as a mesh effect, with the two densities; if not, the stations need that spot refined
-   (`stations_outplate.py`, one local factorisation, 3.2 GB peak: use the lock file or Winder). Never widen the 0.03.
-2. **Mid stiffness half** `fd8b5f054af05836` (FE-MOVE2's two-plate model, 11 GB locally: Winder only):
-   `python docs/fe/fe_move/move3.py stiff` queues it (check it picks the mid case), then `move3.py finish femove3_stiff_mid_x135p8`
-   and `python docs/fe/fe_move/move3_share.py` (writes `move3.json` `stiffness_share`; report only, the bound stays).
-3. Optional: frame 107's partial stick (x reaction 35.0 vs 46.7 N) could be checked with a larger slide (ux -0.2), but
-   the stations' full slip is the conservative side, so it does not change the check.
-4. **Export, only after FE-1212 is on main** (`git log main --oneline | grep FE-1212`): merge main; write
+## Next steps
+Done in session 4: frame 83's miss diagnosed (decision 12, second density at the corner `6ec23434ac2a1553`), mid stiffness
+half `fd8b5f054af05836` solved on Winder and `move3_share.py` run (`stiffness_share`: outer 0.567 of its side, report only).
+Every FE solve of the task is done and cached. Nothing is running.
+
+Left:
+1. **Gabriel's pick on the frame-83 miss** (needs_human card). If (a), export with an `accuracy` note like FE-MOVE's 12-08
+   one: "far field off by up to 0.04 of allowable 0.6 mm from the sharp outline corner at (-3.31, 0); both fields' own
+   corner peaks agree within 0.8 %". If (b), the CAD gets R1.1 at that corner (STEP edge 176), then the station study,
+   the stations (`stations_outplate.py`, 3.2 GB local or the lock file) and the three truth frames are solved again.
+2. **Export, only after FE-1212 is on main** (`git log main --oneline | grep FE-1212`): merge main; write
    `data/fe_fields/manifest.d/FE-MOVE3.json` like FE-MOVE.json's mid-plate entry: part `SliderBody_OutPlateV2#1`, mirror
    `MirrorSliderBody_OutPlateV2#1` (FE-COCK: exact mirror, Hausdorff 0.000 mm), fe_key `5df67c466280d984` (the station
    study, FE-COCK's rear-stop load), body 0, allowable 276 (6061-T6), scaling `moving`, station_cache `moving_outplate_v1`,
@@ -169,3 +175,8 @@ Left, in this order (all Winder, never local, decision 10):
    room; if the twin mesh moves it past 2 %, report it, don't widen the check. The load specs are already in the station
    meta (`stations_outplate.py --respec`). Replace FE-COCK's OutPlateV2 entry only once the moving one is in (keep its
    file). Run `test_perf.py` with the two new parts (budgets unchanged).
+3. Optional: frame 107's partial stick (x reaction 35.0 vs 46.7 N) with a larger slide (ux -0.2); the stations' full slip
+   is the conservative side.
+
+Note: two `checkpoint_solve` clients on the same checkpoint file overwrite each other's slot (each reads the file at the
+start). After running two at once, run `move3.py stiff` again (cached, nothing sent) to put the slot back.

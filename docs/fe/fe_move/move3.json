@@ -4451,6 +4451,8 @@
   },
   "frames": [
    {
+    "slot": "truth_38",
+    "truth_mesh": "station-like truth mesh",
     "sample_index": 38,
     "phase": "draw/draw",
     "xF_mm": -35.135,
@@ -4501,12 +4503,19 @@
      9.01
     ],
     "gov_peak_diff_pct": -1.43,
+    "corner_own_peak_live_truth": [
+     0.02173,
+     0.02202
+    ],
+    "corner_own_peak_diff_pct": -1.32,
     "contact_zone_max_du": 0.00254,
     "pass_far_0p03": true,
     "pass_far_peak_5pct": true,
     "pass_gov_peak_5pct": true
    },
    {
+    "slot": "truth_83",
+    "truth_mesh": "station-like truth mesh",
     "sample_index": 83,
     "phase": "draw/draw",
     "xF_mm": -109.897,
@@ -4557,12 +4566,19 @@
      8.97
     ],
     "gov_peak_diff_pct": -0.07,
+    "corner_own_peak_live_truth": [
+     0.42221,
+     0.41903
+    ],
+    "corner_own_peak_diff_pct": 0.76,
     "contact_zone_max_du": 0.03623,
     "pass_far_0p03": false,
     "pass_far_peak_5pct": true,
     "pass_gov_peak_5pct": true
    },
    {
+    "slot": "truth_107",
+    "truth_mesh": "station-like truth mesh",
     "sample_index": 107,
     "phase": "latch/close",
     "xF_mm": -160.701,
@@ -4613,8 +4629,76 @@
      8.97
     ],
     "gov_peak_diff_pct": 3.13,
+    "corner_own_peak_live_truth": [
+     0.06028,
+     0.05781
+    ],
+    "corner_own_peak_diff_pct": 4.27,
     "contact_zone_max_du": 0.16929,
     "pass_far_0p03": true,
+    "pass_far_peak_5pct": true,
+    "pass_gov_peak_5pct": true
+   },
+   {
+    "slot": "truth_83_corner",
+    "truth_mesh": "truth mesh + h 0.25 ball r 2.5 at the corner (move3.CORNER_BALL)",
+    "sample_index": 83,
+    "phase": "draw/draw",
+    "xF_mm": -109.897,
+    "xR_mm": -129.897,
+    "N1_N": 135.368,
+    "N2_N": 11.636,
+    "truth_key": "6ec23434ac2a1553",
+    "n_nodes": 158227,
+    "solve_s": 675.2838542461395,
+    "plate_reaction_N": [
+     14.7,
+     0.0,
+     73.5
+    ],
+    "expected_reaction_N": [
+     14.7,
+     0.0,
+     73.5
+    ],
+    "far_max_du": 0.30916,
+    "far_worst_at": [
+     -3.31,
+     11.5,
+     -0.0
+    ],
+    "far_worst_live_truth": [
+     0.30198,
+     0.61114
+    ],
+    "far_peak_live_u": 0.6552,
+    "far_peak_truth_u": 0.65048,
+    "far_peak_at": [
+     -165.41,
+     11.51,
+     14.95
+    ],
+    "far_peak_diff_pct": 0.73,
+    "gov_peak_live_u": 0.26892,
+    "gov_peak_truth_u": 0.26925,
+    "gov_peak_at_live": [
+     -185.11,
+     11.31,
+     8.98
+    ],
+    "gov_peak_at_truth": [
+     -185.14,
+     11.43,
+     8.97
+    ],
+    "gov_peak_diff_pct": -0.12,
+    "corner_own_peak_live_truth": [
+     0.42221,
+     0.73615
+    ],
+    "corner_own_peak_diff_pct": -42.65,
+    "contact_zone_max_du": 0.03679,
+    "pass_far_0p03": false,
     "pass_far_peak_5pct": true,
     "pass_gov_peak_5pct": true
    }
