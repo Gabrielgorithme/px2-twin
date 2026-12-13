@@ -106,11 +106,106 @@ def station(where: str = "winder"):
     return r
 
 
+
+# ------------------------------------------------------------------------------------------- slow-slide truth frames
+FRAMES = [38, 83, 107]                  # FE-MOVE / FE-MOVE2's step-6 samples (p2_pick, 250 gr, EA 300, n 241)
+# tools/fe pass C ball of the station study (at pass A's peak, r 1.5, h 0.25): the truth mesh copies it, as FE-MOVE2
+# copied its groove ball, so both fields sample the rear slot flank on the same discretisation
+PEAK_BALL = dict(at=[-184.86069353453536, 11.92223470081839, 9.04195487165711], r=1.5, h=0.25)
+Y0, Y1 = 10.5, 12.5
+
+
+def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: float = -0.05) -> tuple[dict, float]:
+    """FE-MOVE's step-6 slow slide on the outer plate: plate (station supports and mesh) + front slider (4.10 x 3.0,
+    bore r 1.5) on the front slot's lower wall z 14.9 + rear slider (6.10 x 3.0, bore r 2.5) on the rear slot's
+    lower wall z 2.9 (N2 >= 0) or upper wall z 9.1 (N2 < 0), both iglidur W300 in the plate's thickness y 10.5..12.5,
+    mu 0.2, driven along x at their bore's horizontal diameter (pitch free), y held on a mid band, pin force 0.5 N1 /
+    0.5 N2 (share 0.5) as bearing loads."""
+    import study as S
+    zf_bot, h_f, flat_f, bore_rf = 14.90, 4.10, 3.00, 1.50
+    zf_c = zf_bot + h_f / 2.0
+    stl_f = S._make_slider_stl(f"mv3_{tag}_front", xF, zf_bot, h_f, flat_f, bore_rf, y0=Y0, y1=Y1)
+    h_r, flat_r, bore_rr = 6.10, 3.00, 2.50
+    if n2 >= 0.0:
+        zr_bot = 2.90
+        zr_con = zr_bot
+        slave_r = {"box": [[xR - 2.1, 10.0, zr_bot - 0.05], [xR + 2.1, 13.0, zr_bot + 0.25]], "normal": [0, 0, -1.0], "tol": 0.05, "body": 2}
+        master_r = {"box": [[xR - 4.5, 10.0, zr_bot - 0.05], [xR + 4.5, 13.0, zr_bot + 0.05]], "normal": [0, 0, 1.0], "tol": 0.05, "body": 0}
+    else:
+        zr_top = 9.10
+        zr_bot = zr_top - h_r
+        zr_con = zr_top
+        slave_r = {"box": [[xR - 2.1, 10.0, zr_top - 0.25], [xR + 2.1, 13.0, zr_top + 0.05]], "normal": [0, 0, 1.0], "tol": 0.05, "body": 2}
+        master_r = {"box": [[xR - 4.5, 10.0, zr_top - 0.05], [xR + 4.5, 13.0, zr_top + 0.05]], "normal": [0, 0, -1.0], "tol": 0.05, "body": 0}
+    zr_c = zr_bot + h_r / 2.0
+    stl_r = S._make_slider_stl(f"mv3_{tag}_rear", xR, zr_bot, h_r, flat_r, bore_rr, y0=Y0, y1=Y1)
+    rel = lambda p: str(p.relative_to(REPO)).replace("\\", "/")  # noqa: E731
+    bore_f = {"cyl": [[xF, 0.0, zf_c], [0.0, 1.0, 0.0], bore_rf], "tol": 0.03, "body": 1}
+    bore_r = {"cyl": [[xR, 0.0, zr_c], [0.0, 1.0, 0.0], bore_rr], "tol": 0.03, "body": 2}
+    bore_f_ymid = {**bore_f, "box": [[xF - 5.0, 11.1, zf_c - 5.0], [xF + 5.0, 11.9, zf_c + 5.0]], "tol": 0.05, "centroid": True}
+    bore_r_ymid = {**bore_r, "box": [[xR - 5.0, 11.1, zr_c - 5.0], [xR + 5.0, 11.9, zr_c + 5.0]], "tol": 0.05, "centroid": True}
+
+    def diam_pts(xc, zc, r, body):
+        return [fe.point([xc + sx * r, y, zc], body=body) for sx in (-1.0, 1.0) for y in (10.8, 11.5, 12.2)]
+
+    holes = [fe.cyl([cx, 0, cz], [0, 1, 0], r, tol=t, body=0) for (cx, cz), r, t in BODY_HOLES]
+    case = dict(
+        name=f"femove3_ss_{tag}",
+        geometry={"step": STEP, "also": [{"stl": rel(stl_f)}, {"stl": rel(stl_r)}]},
+        material=["6061-T6", S.IGLIDUR_W300, S.IGLIDUR_W300],
+        allowable=[ALLOWABLE, 60.0, 60.0],
+        h=H_GLOBAL,
+        refine=refine_balls() + [PEAK_BALL,
+                                 dict(at=[xF, Y_MID, zf_bot], r=2.5, h=0.5), dict(at=[xR, Y_MID, zr_con], r=2.5, h=0.5),
+                                 dict(at=[xF, Y_MID, zf_c], r=4.0, h=0.7), dict(at=[xR, Y_MID, zr_c], r=5.0, h=0.7)],
+        first_inc=1.0,
+        converge=False,
+        fix=[fe.fix(holes, "xyz", label="plate_holes"),
+             fe.fix(bore_f_ymid, "y", value=0.0, label="front_ymid"),
+             fe.fix(diam_pts(xF, zf_c, bore_rf, 1), "x", value=ux_slide, label="front_slide_x"),
+             fe.fix(bore_r_ymid, "y", value=0.0, label="rear_ymid"),
+             fe.fix(diam_pts(xR, zr_c, bore_rr, 2), "x", value=ux_slide, label="rear_slide_x")],
+        loads=[fe.bearing(bore_f, [0.0, 0.0, -SHARE * n1]), fe.bearing(bore_r, [0.0, 0.0, -SHARE * n2])],
+        contacts=[fe.contact({"box": [[xF - 2.1, 10.0, zf_bot - 0.05], [xF + 2.1, 13.0, zf_bot + 0.25]], "normal": [0, 0, -1.0], "tol": 0.05, "body": 1},
+                             {"box": [[xF - 4.5, 10.0, zf_bot - 0.05], [xF + 4.5, 13.0, zf_bot + 0.05]], "normal": [0, 0, 1.0], "tol": 0.05, "body": 0},
+                             mu=MU),
+                  fe.contact(slave_r, master_r, mu=MU)],
+        peak_in={"box": [[-270.0, 10.0, -11.0], [15.0, 13.0, 23.5]], "body": 0},
+    )
+    return case, zr_con
+
+
+def frame_rows(samps: list, idx: int):
+    s = samps[idx]
+    xR = float(s["poses"]["carriage"]["origin_B"][0])
+    return s, xR + 20.0, float(s["scalars"]["carriage_N1_N"]["value"]), xR, float(s["scalars"]["carriage_N2_N"]["value"])
+
+
+def timeline() -> list:
+    import study as S
+    sys.path.insert(0, str(HERE))
+    return S._default_timeline()["samples"]
+
+
+def truth(frames=None):
+    """Winder, one frame after the other, checkpointed (a cached frame is never relaunched)."""
+    sys.path.insert(0, str(HERE))
+    samps = timeline()
+    for idx in frames or FRAMES:
+        s, xF, n1, xR, n2 = frame_rows(samps, idx)
+        c, _ = truth_case(f"s{idx}", xF, n1, xR, n2)
+        print(f"frame {idx}: xF {xF:.2f} N1 {n1:.2f} xR {xR:.2f} N2 {n2:.2f} -> {c['name']}", flush=True)
+        r = fe.checkpoint_solve(CKPT, f"truth_{idx}", c, where="winder", timeout_s=7200.0, quiet=True)
+        print(f"  {r.get('status')} key {r.get('key')} nodes {r.get('n_nodes')} peak {r.get('peak_vm')}", flush=True)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "station"
     if cmd == "meshcount":
         meshcount(float(sys.argv[2]) if len(sys.argv) > 2 else H_GLOBAL)
     elif cmd == "station":
         station()
+    elif cmd == "truth":
+        truth([int(a) for a in sys.argv[2:]] or None)
     else:
         raise SystemExit(f"unknown command {cmd}")
