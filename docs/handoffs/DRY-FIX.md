@@ -47,6 +47,31 @@ cam trial for the no-mark package (b), only needed if Gabriel picks (b) (Next st
   (b) no marks: two stop arms on the riser (about 30-40 g with pads), a string stopper on the bolt guide, and a
   reworked cam (oval post and a stronger hub corner, still to be designed and proven). **Recommended: (a).**
 
+- **Your oval post has no valid FE answer yet.** The quick FE shape had sharp unrounded joins and moved the cord
+  loads, so it cannot judge it; a properly rounded CAD trial is needed. What is known: it can only help the string
+  post root (0.92 with the stops; it needs about 9 % less stress there, the hand estimate of a 3.2 mm oval is 25 %
+  less), and it does nothing for hub corner 2 (0.86), which needs its own change.
+- **What one dry fire was studied for:** one unstopped dry fire, not repeated ones (no numbers for more: each one adds
+  permanent strain at the same spots). Covered: string stiffness EA 222.5 kN (nominal) and limb E 35-40 GPa, knob at
+  (b) or at C. At the stiff end of the string band (EA 270 kN) the loads are about 12 % higher: the cam's break
+  margin stays large (Neuber hand estimate from the p1 peak 720 MPa x 1.12: plastic strain about 1.0 %, against 3.5 %; not solved), but
+  the Tensioner at knob C would reach about 3470 N, just over the 3431 N it is proven to hold (not proven beyond).
+  Only scaled from earlier audited solves, not solved here: the cable knob (1.05, DRY-LOADS), the riser (FE-RISER2's
+  dry fire, 3789 N tip push, above today's 3036 N: margin 1.45). Not checked by this task: the strings, the limbs, the
+  axle pin and the screws.
+- **(a) After a dry fire, before shooting again, look at:** the cam's five spots (the floor corner by the lobe, the
+  R4.5 window corner, the cable post root, the hub corner on the cable side, the string post root: cracks or a
+  shiny or rippled patch), the Tensioner wing and the knob seat (a dent, the knob sitting lower), the string and
+  cable (cut or flattened strands, the serving, the eye on the post), the limbs (cracks or delamination at the tips
+  and the clamp) and that the cam still turns freely on its axle. Replace anything cracked; a dull permanent mark
+  without a crack is what (a) accepts.
+- **(b) cost:** new parts: two 7075 stop arms (hand calculation: 12-14 mm deep, M5 x2 each), two PU tip pads, a
+  string stopper with two PU pads on the BoltGuide; about 30-40 g plus pads and four M5 screws; a cam redesign (oval
+  post with a swept groove, a hub-corner change), about 2-4 h of CAD trials; to re-solve: the cam on two meshes at
+  the stop loads, the riser with the arm load, the BoltGuide plates under the 3.1 kN stopper, the cutter clearance
+  and the cam's swept clearance at every pose, the twin's dry-fire fields; and it still has to cover the string-
+  stiffness range (+14 %).
+
 ## 1. Today's parts at the true dry-fire peak
 
 ### 1.1 Tensioner (CAD-A3 = TENS-ROOT2 design, `docs/fe/inputs/Tensioner.step`): solved, two meshes
