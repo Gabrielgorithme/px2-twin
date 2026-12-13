@@ -280,8 +280,46 @@
    "label": "simulated (p0 mesh screen)"
   },
   "oval32_stop": {
-   "status": "error",
-   "error": "bad geometry: gmsh made no tetrahedra in body [1] (thin web or too fine a local size)"
+   "corner1_new": {
+    "vm_MPa": 442.68,
+    "margin": 1.136,
+    "vs_base": 1.037
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 411.57,
+    "margin": 1.222,
+    "vs_base": 1.019
+   },
+   "h1_root_R05": {
+    "vm_MPa": 377.89,
+    "margin": 1.331,
+    "vs_base": 1.004
+   },
+   "hub_step_R05": {
+    "vm_MPa": 391.36,
+    "margin": 1.285,
+    "vs_base": 0.993
+   },
+   "post_root_R05": {
+    "vm_MPa": 582.87,
+    "margin": 0.863,
+    "vs_base": 1.062
+   },
+   "post_root_any": {
+    "vm_MPa": 624.63,
+    "margin": 0.805,
+    "vs_base": 1.138
+   },
+   "r22_corner2": {
+    "vm_MPa": 327.43,
+    "margin": 1.536,
+    "vs_base": 0.651
+   },
+   "worst": [
+    0.805,
+    "post_root_any"
+   ],
+   "label": "simulated (p0 mesh screen)"
   },
   "core4_dry": {
    "status": "error",
@@ -292,12 +330,88 @@
    "error": "bad geometry: gmsh made no tetrahedra in body [2] (thin web or too fine a local size)"
   },
   "steelpost_dry": {
-   "status": "error",
-   "error": "bad geometry: gmsh could not mesh it at h 2.5 mm (Invalid boundary mesh (overlapping facets) on surface 974 surface 927)"
+   "corner1_new": {
+    "vm_MPa": 691.65,
+    "margin": 0.727,
+    "vs_base": 0.999
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 662.55,
+    "margin": 0.759,
+    "vs_base": 0.998
+   },
+   "h1_root_R05": {
+    "vm_MPa": 652.15,
+    "margin": 0.771,
+    "vs_base": 0.998
+   },
+   "hub_step_R05": {
+    "vm_MPa": 619.35,
+    "margin": 0.812,
+    "vs_base": 0.999
+   },
+   "post_root_R05": {
+    "vm_MPa": 888.4,
+    "margin": 0.566,
+    "vs_base": 1.287
+   },
+   "post_root_any": {
+    "vm_MPa": 561.01,
+    "margin": 0.897,
+    "vs_base": 0.813
+   },
+   "r22_corner2": {
+    "vm_MPa": 591.91,
+    "margin": 0.85,
+    "vs_base": 0.995
+   },
+   "worst": [
+    0.727,
+    "corner1_new"
+   ],
+   "label": "simulated (p0 mesh screen)"
   },
   "steelpost_stop": {
-   "status": "error",
-   "error": "bad geometry: gmsh could not mesh it at h 2.5 mm (Invalid boundary mesh (overlapping facets) on surface 974 surface 927)"
+   "corner1_new": {
+    "vm_MPa": 426.29,
+    "margin": 1.18,
+    "vs_base": 0.999
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 402.92,
+    "margin": 1.248,
+    "vs_base": 0.997
+   },
+   "h1_root_R05": {
+    "vm_MPa": 375.7,
+    "margin": 1.339,
+    "vs_base": 0.998
+   },
+   "hub_step_R05": {
+    "vm_MPa": 392.08,
+    "margin": 1.283,
+    "vs_base": 0.995
+   },
+   "post_root_R05": {
+    "vm_MPa": 705.87,
+    "margin": 0.713,
+    "vs_base": 1.286
+   },
+   "post_root_any": {
+    "vm_MPa": 445.88,
+    "margin": 1.128,
+    "vs_base": 0.812
+   },
+   "r22_corner2": {
+    "vm_MPa": 500.2,
+    "margin": 1.006,
+    "vs_base": 0.995
+   },
+   "worst": [
+    1.006,
+    "r22_corner2"
+   ],
+   "label": "simulated (p0 mesh screen)"
   },
   "h1insert_dry": {
    "corner1_new": {

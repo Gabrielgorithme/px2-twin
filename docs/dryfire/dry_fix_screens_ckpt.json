@@ -107,6 +107,69 @@
     "peak_in blind spot on body 0: unmasked interior peak 3808.9 MPa at (-75.95, 77.22, 25.42) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 735.7 MPa \u2014 check peak_in selector bounds"
    ],
    "updated_at": "2026-12-13T02:46:01"
+  },
+  "oval32_stop": {
+   "slot": "oval32_stop",
+   "key": "2c3fbfb7910cef2d",
+   "name": "dryfix_scr_oval32_stop",
+   "where": "winder",
+   "peak_vm": 582.8661432415765,
+   "peak_at": [
+    -76.39331939311788,
+    81.46986478223008,
+    23.44509602669191
+   ],
+   "u": 1.158779608830172,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.06459451491581471,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 3066.2 MPa at (-75.95, 77.22, 25.42) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 582.9 MPa \u2014 check peak_in selector bounds",
+    "stabilizer reaction leakage on FIX1 (14 nodes): carries 56.85 N (2.3% > 2% of 2499.6 N load, vector (44.09, -35.89, 7.496e-05) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-13T02:57:58"
+  },
+  "steelpost_dry": {
+   "slot": "steelpost_dry",
+   "key": "4867bda34fd9f3f9",
+   "name": "dryfix_scr_steelpost_dry",
+   "where": "winder",
+   "peak_vm": 888.3951896925602,
+   "peak_at": [
+    -76.81912856345225,
+    81.84162535408781,
+    23.417206999999998
+   ],
+   "u": null,
+   "allowable": null,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.029424604438502956,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T03:01:07"
+  },
+  "steelpost_stop": {
+   "slot": "steelpost_stop",
+   "key": "970556fa5c1875e5",
+   "name": "dryfix_scr_steelpost_stop",
+   "where": "winder",
+   "peak_vm": 705.8693812980912,
+   "peak_at": [
+    -76.81912856345225,
+    81.84162535408781,
+    23.417206999999998
+   ],
+   "u": null,
+   "allowable": null,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.07120338841913439,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T03:02:22"
   }
  }
 }

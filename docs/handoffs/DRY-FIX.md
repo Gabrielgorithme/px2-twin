@@ -24,7 +24,10 @@ on one mesh.
   it would take a small permanent set there. The Tensioner yields just at knob (b) (3 % over) and more at C. The limb
   clamp wall stays elastic.
 - **Your oval post and your steel pin:** neither fixes the cam on its own, because the post root is only one of the
-  five places that yield. See the table for what each does where it acts (FE).
+  five places that yield. FE screens: a whole steel post leaves the other four places unchanged and moves the post's
+  peak onto the joint between steel and aluminium at its foot; a steel plug in the cable boss hole changes nothing.
+  The oval post could not be judged by this screen (the quick FE shape has sharp unrounded joins); it needs a proper
+  rounded CAD trial. The steel core is still to be solved.
 - **What works best: the stop pair** (pads that catch the limb tips just past rest, plus a pad that catches the string
   in front of the bolt guide; they touch only after the bolt has left, so no speed is lost). It cuts the cable load by
   43 % and the string load by 20 %. Tensioner and clamp then stay elastic with margin 1.3 or more, and three of the
@@ -125,7 +128,10 @@ aluminium post values.
 | unchanged (`7419ca6c`) | **stop pair** | 404.0 | 426.9 | 376.3 | 502.9 (x1.16 p1 → about 584) | **548.8** | 548.8 | **0.92 post root; about 0.86 hub blend** | three of five spots elastic |
 | 2c. H1 steel plug (`1c822a6d`, `7009dc27`) | dry / stop | 663.9 / 404.2 | 692.3 / 427.0 | 653.9 / 377.0 | 596.1 / 504.5 | 691.3 / 550.0 | | same as unchanged (±0.3 %) | **no effect**: the H1 root sits outside the plug's reach |
 | 1b. oval post 3.2 mm (`46c5fc13`, 446 k nodes) | dry b E35 | 666.2 | 711.3 | 652.3 | 387.5 (?) | 735.7 (+6.6 %) | 766.8 at a junction | - | **inconclusive** (below) |
-| 2a. steel core Ø4 / 2b. whole steel post | dry / stop | not solved this session | | | | | | | geometry fixed at 02:35, solve queued (Next steps) |
+| 1b. oval post 3.2 mm (`2c3fbfb7`) | stop pair | 411.6 | 442.7 | 377.9 | 327.4 (?) | 582.9 (+6.2 %) | 624.6 at a junction | - | same pattern: no relief at the root |
+| 2b. whole steel post r 4.52, bonded (`4867bda3`) | dry b E35 | 662.6 | 691.7 | 652.2 | 591.9 | aluminium at r ≥ 4.54: 561.0 (-19 %); on the joint line 888 (mixed with steel) | | 0.73 (unchanged spots) | **no**: the four other spots move ±0.5 %; the post peak moves onto the steel-aluminium joint at the floor (bi-material corner, 561-888 MPa, mesh-dependent) and the groove lip on the joint rises 469 → 671 |
+| 2b. whole steel post (`970556fa`) | stop pair | 402.9 | 426.3 | 375.7 | 500.2 | aluminium at r ≥ 4.54: 445.9 (1.13); on the joint 705.9 (mixed) | | joint decides | with the stops the aluminium beside the joint clears (1.13), but the joint line itself (bi-material corner, groove lip 534) is unresolved |
+| 2a. steel core Ø4 | dry / stop | not solved this session | | | | | | | geometry fixed at 02:35, solve queued (Next steps) |
 
 - Stop pair, unchanged cam: the post root stays the worst converged spot (p0→p1 +0.2 % in the dry solve), margin 0.92.
   The hub blend reads 502.9 on p0 but moved +16 % from p0 to p1 in the dry solve; with that ratio it is about 584
@@ -145,7 +151,7 @@ aluminium post values.
 | 1a. round post R4.09 (cutter limit) | post root only x1.07 (scaled); other four spots unchanged | - | - | +0.1 g | 0 | as today | all | does not reach no-yield |
 | 1b. oval post stretched 3.2 mm away from the pull | FE screen inconclusive (junction artefacts, no relief seen at the root); hand x1.25 at the root section | - | - | +0.55 g (FE geometry +194 mm³), I +2 % | < 0.05 J (assumed) | same cutter, longer eye; cam outline grows 3.2 mm at the post | all, eye +2 x stretch; swept clearance unchecked | alone: no (four other spots); with stops: needs a blended CAD trial |
 | 2a. steel core Ø3-4 in the post (bonded) | hand: post section -3.4 % (Ø3) / -10 % (Ø4), not at the other four spots; FE queued | - | - | +0.3 g | 0 | drill + press, bond | main post no longer solid | no (hand); FE to confirm |
-| 2b. whole post a steel pin (r 4.52 incl. root round) | hand: no gain at the four other spots; FE queued | - | - | +1.5 g | 0 | socket at the cam edge (aluminium on one side only) | fixture post lost | no (hand); FE to confirm |
+| 2b. whole post a steel pin (r 4.52 incl. root round) | **0.73 unchanged** (FE p0: other four spots ±0.5 %; post peak moves onto the steel-aluminium joint, 561-888 MPa) | - | - | +1.5 g | 0 | socket at the cam edge (aluminium on one side only) | fixture post lost | **no** (FE screen) |
 | 2c. H1 boss steel plug in the Ø6.97 hole | **no change** (FE, ±0.3 % at every spot, dry and stopped) | - | - | +0.8 g | 0 | press-in | fixture hole lost | **no** |
 | 3. Tensioner wing +1 mm / knob kept at (b) | - | (b) 0.94 → about 1.1 (t² law, assumed) | - | +3 g | 0 | Gabriel's mill, one set-up | (b) only drops the slot's reach to C | partial; not needed with the stop pair |
 | **4. stop pair** (tip pads 2000 N/mm at 1.39 mm + string stopper 2000 N/mm at 4 mm) | **0.92** post root (FE p0, converged spot); hub blend about 0.86 (p0 x p1 ratio); other three 1.15-1.34 | elastic, ≥ 1.31 (scaled) | 2.55-2.62 (scaled) | two 7075 arms about 27 g + pads | 0 (pads touch after release, 49.209 m/s, simulated) | arms milled flat; PU pads bought | all; new parts | **recommended core** for no-yield; riser mount FE open |
@@ -164,7 +170,8 @@ not checked yet.
 - **No yield: the stop pair (4) is the base** (only option that moves all five cam spots; Tensioner and clamp become
   elastic). It leaves the post root at 0.92 and the hub blend at about 0.86: those two need a local change on top
   (hub blend round opened within the cutter's envelope; post strengthened by a blended oval CAD trial). Neither steel
-  form nor the H1 plug acts on those spots (H1 plug FE: no change; core and whole pin: hand, FE queued). No change
+  form nor the H1 plug acts on those spots (FE: H1 plug no change; whole steel pin leaves the other spots within
+  0.5 % and moves the post peak onto the steel-aluminium joint; the core is hand only, FE queued). No change
   found reaches no-yield unstopped (best unstopped cam margin 0.70-0.73).
 
 ## Decisions
@@ -197,8 +204,8 @@ stopped, H1 plug, oval (inconclusive). Left, in order (Winder, one solve at a ti
    resumes from `docs/dryfire/dry_fix_screens_ckpt.json` (cached: base_dry `a0b358fd27830f44`, base_stop
    `7419ca6c063e4eff`, h1insert `1c822a6d37860a09` / `7009dc27fe8b56f6`, oval32_dry `46c5fc1399b275e5`). The geometry
    module was fixed at 02:35 (no retag: `setTag` duplicated the volumes at tools/fe's final synchronize; steel post
-   r 4.52 to avoid the flange's coincident cylinder); core4/steelpost have not yet meshed under tools/fe with the fix
-   (they build with 2 bodies and the right material order in a geometry-only check). Drop `p1:oval32` (the oval
+   r 4.52 to avoid the flange's coincident cylinder); steelpost solved with the fix (`4867bda34fd9f3f9`, `970556fa5c1875e5`); core4 is not solved (stopped at 03:03). oval32_stop is cached too
+   (`2c3fbfb7910cef2d`). Drop `p1:oval32` (the oval
    needs a blended CAD trial first). Then `python docs/dryfire/dry_fix_options.py` (fe_screens block) and fill the
    2a/2b rows.
 2. `p1:base` settles the hub blend under the stop pair (p0 502.9 MPa; scaled about 584).
