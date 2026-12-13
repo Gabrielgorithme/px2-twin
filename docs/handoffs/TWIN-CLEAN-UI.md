@@ -155,6 +155,7 @@ Continuation 1 (12-13/14):
   informative only (not in `pass`, by FE-EXPORT Decision 11). Cause: the 5e pixel probe now uses legend-true colours
   instead of the engineering look, and three.js keeps that FE_TRUE program on the material. Fix: dispose
   MidPlateV2's material after 5e so the next draw recompiles the normal program. The <= 5 limit is unchanged.
-- If test_fe_tex still fails on programs_ok: print `renderer.info.programs.map(p=>p.cacheKey)` before `movingChecks`
+- Re-run after the fix: `test_fe_tex_browser_selftest` 1 passed (00:10). All targeted tests now pass (77 in the full run + this one).
+- If test_fe_tex ever fails again on programs_ok: print `renderer.info.programs.map(p=>p.cacheKey)` before `movingChecks`
   (fe_check.js line ~1889) and compare it with main. Command:
   `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest -q --tb=short "px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest"`
