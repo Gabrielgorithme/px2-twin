@@ -509,6 +509,7 @@ def viewer_check(mesh_id: str, timeout: float = 600.0) -> dict:
     import tempfile
     sys.path.insert(0, str(REPO / "px2_twin" / "web" / "3d" / "checks"))
     from headless_dump import dump_dom, kill_tree, wait_build
+    from browser_life import remove_profile  # PROF-CLEAN: guarded removal of the profile this check made
     browsers = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
                 r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
                 r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
@@ -523,11 +524,15 @@ def viewer_check(mesh_id: str, timeout: float = 600.0) -> dict:
                            cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         wait_build(base, "p2_pick", timeout, srv)
-        with tempfile.TemporaryDirectory(dir=REPO / "scratch") as prof:
+        (REPO / "scratch").mkdir(exist_ok=True)
+        prof = tempfile.mkdtemp(prefix="px2sync_", dir=str(REPO / "scratch"))
+        try:
             html = dump_dom([browser, "--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
                              "--disable-sync", "--disable-extensions", f"--user-data-dir={prof}",
                              "--window-size=1400,900", "--virtual-time-budget=60000", "--dump-dom",
                              f"{base}/web/3d/index.html?build=p2_pick&mesh={mesh_id}&selftest=anim"], prof, timeout)
+        finally:
+            remove_profile(prof, prof, root=REPO / "scratch")
         m = re.search(r'<pre id="selftest"[^>]*>(.*?)</pre>', html, re.S)
         if not m or not m.group(1).strip():
             return dict(ok=False, why="the self-test did not run")

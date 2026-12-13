@@ -35,7 +35,6 @@ import base64
 import json
 import math
 import os
-import shutil
 import socket
 import subprocess
 import sys
@@ -886,16 +885,13 @@ def main(argv=None) -> int:
             if browser.poll() is None:
                 browser.kill()
             results["browser_procs_left"] = len(alive(prof))
+        # PROF-CLEAN: the profile goes before the lock, guarded to this run's own folder in scratch/ (browser_life.py)
+        from browser_life import remove_profile
+        results["profile_removed"] = remove_profile(prof, prof, retry_s=10.0)
         blk.release()
         if server:  # the venv's python.exe is a launcher: kill the server's whole process tree
             from headless_dump import kill_tree
             results["server_procs_killed"] = kill_tree(server)
-        for _ in range(10):  # the browser's child processes release the profile a moment after it exits
-            shutil.rmtree(prof, ignore_errors=True)
-            if not Path(prof).exists():
-                break
-            time.sleep(1.0)
-        results["profile_removed"] = not Path(prof).exists()
     results["pass"] = ok_all
     results["cpu_load_pct_end"] = cpu_load()
     results["elapsed_s"] = round(time.time() - t_run, 1)

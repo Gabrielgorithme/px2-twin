@@ -36,6 +36,10 @@ const STOPS_255 = SCALE_STOPS_255;
 export const feColour = (u, bands = 0) => scaleColour(u, bands);
 export const FE_KMAX = 8;
 
+// PROF-CLEAN part 2: FE_MODE 13 is the display meshes' (flat) program for both the baked field (mode 1) and the moving
+// lines (mode 3), chosen per material by the uniform uFeMv (0 baked, 1 moving): the same text as modes 1 and 3 in two
+// branches, so the picture is the same, and the lines arriving early or late add no shader program (they made a fifth,
+// realistic FE_MODE 3, when they landed before test_perf's count: TWIN-GAB5 decision 15).
 export const FE_VERT_PARS = `
 attribute float feFlag;
 varying float vFeU;
@@ -43,6 +47,16 @@ varying vec2 vFeMark;
 #if FE_MODE == 1
   attribute float feU;
   uniform float uFeScale;
+#elif FE_MODE == 13
+  attribute float feU;
+  uniform float uFeScale;
+  uniform float uFeMv;
+  #ifndef FE_MV_PINS
+  #define FE_MV_PINS ${FE_MV_PINS}
+  #endif
+  #define FE_MV_WMAX ${FE_MV_WMAX}
+  uniform float uFeInvAllow;
+${FE_MV_VERT_PARS}
 #elif FE_MODE == 3
   #ifndef FE_MV_PINS
   #define FE_MV_PINS ${FE_MV_PINS}
@@ -60,6 +74,12 @@ ${FE_MV_VERT_PARS}
 export const FE_VERT_MAIN = `
 #if FE_MODE == 1
   vFeU = feU * uFeScale;
+#elif FE_MODE == 13
+  if (uFeMv > 0.5) {
+${FE_MV_VERT_MAIN}
+  } else {
+    vFeU = feU * uFeScale;
+  }
 #elif FE_MODE == 3
 ${FE_MV_VERT_MAIN}
 #else
@@ -234,19 +254,22 @@ export const feUniforms = () => ({ uFeScale: { value: 1 }, uFeLut: { value: make
   uFeHeldDim: { value: 0 }, uFeEdgeAA: { value: 0 }, uFeEdgeLine: { value: 0 }, uFeTrue: { value: 0 }, uFeBasis: { value: null }, uFeK: { value: 0 }, uFeTexW: { value: 1 }, uFeW: { value: new Float32Array(FE_KMAX) }, uFeInvAllow: { value: 0 },
   // mode 3 (GPU-MOVE): moving loads; textures and dimensions from bindMoving, pins from setPins
   uFeMvC: { value: null }, uFeMvF: { value: null }, uFeMvDim: { value: [1, 1, 2, 2] }, uFeMvRatio: { value: 1 }, uFeMvLast: { value: 0 },
-  uFeMvPins: { value: 0 }, uFeMvPin: { value: new Float32Array(2 * FE_MV_PINS) } });
+  uFeMvPins: { value: 0 }, uFeMvPin: { value: new Float32Array(2 * FE_MV_PINS) }, uFeMv: { value: 0 } });
 
-export function patchFe(m, mode) {
+// shared: (mode 1 or 3, flat display mesh) -> one FE_MODE 13 program; the material's mode stays in uFeMv
+export function patchFe(m, mode, shared = false) {
   const U = feUniforms();
   m.userData.fe = U;
-  m.defines = { ...(m.defines || {}), FE_MODE: mode, FE_KMAX, FE_MV_PINS };
+  const prog = shared && (mode === 1 || mode === 3) ? 13 : mode;
+  U.uFeMv.value = prog === 13 && mode === 3 ? 1 : 0;
+  m.defines = { ...(m.defines || {}), FE_MODE: prog, FE_KMAX, FE_MV_PINS };
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + FE_VERT_PARS).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + FE_VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FE_FRAG_PARS).replace('#include <color_fragment>', '#include <color_fragment>\n' + FE_FRAG_MAIN)
       .replace('#include <opaque_fragment>', FE_TRUE_CHUNK + '\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = () => `px2-fe-${mode}${m.defines && "FE_EDGE" in m.defines ? "-e" : ""}${m.defines && "FE_TRUE" in m.defines ? "-t" : ""}`;
+  m.customProgramCacheKey = () => `px2-fe-${prog === 13 ? "1m" : mode}${m.defines && "FE_EDGE" in m.defines ? "-e" : ""}${m.defines && "FE_TRUE" in m.defines ? "-t" : ""}`;
   return m;
 }
 
@@ -1070,7 +1093,7 @@ export class FEStressView {
     base.toneMapped = !this.legendTrue;
     if (this.legendTrue) setFeDefine(base, "FE_TRUE", true);
     if (this.edgeAA && !feCheckPage()) setFeDefine(base, "FE_EDGE", true);
-    return patchFe(base, mode);
+    return patchFe(base, mode, !!flat); // PROF-CLEAN: display meshes share one program for the baked and moving modes
   }
 
   // LIMB-ROOT-TWIN: a baked-mode (1) FE material for the limb root / tip overlay in this look, with the shading
