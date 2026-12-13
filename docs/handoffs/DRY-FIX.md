@@ -391,8 +391,34 @@ bolts (M4 12.9: 8.5 kN, M5 12.9: 13.8 kN).
    (about 2 h of SolidWorks plus FE, possibly wasted if he picks (a)).
 10. **Coordinator 12-13 03:05 order followed:** core4, p1:base, LimbClamp EP, then the cam trial if time, stop mount
    by hand, the two answers (a)/(b) and a decision card.
+11. **Continuation 2: Gabriel's 12-13 10:15 answer replaces the (a)/(b) card** (no stops; cam and Tensioner rework
+   only). Package (b) and every stop row of section 2 are kept as record only.
+12. **No cam CAD trial built.** Even with generous hand factors from FE-1212's measured levers no spot set reaches
+   margin 1.0 (best 0.76 nominal, 0.64 band top, hub step deciding; floor/lobe alone 0.91 / 0.75). A CAD trial would
+   refine a "no" into a slightly better "no"; the SolidWorks connection was also down. Alternative: build the oval post
+   and floor raise anyway (2-4 h) to put an FE number on the best 7075 cam: worth it only if Gabriel keeps 7075 and
+   wants the best mark-limiting shape.
+13. **Titanium cam reported, not chosen**: the only cam change found that reaches about 1.0, but it changes mass,
+   inertia, the shot and the dry-fire loads, and the making (money, tooling): Gabriel's (DESIGN_LOCK section 0).
+14. **Tensioner judged with TENS-ROOT2's linear model (per kN)** rather than FE-BOW's EP model: no-yield is a linear
+   question, the model's mesh rules are converged on today's part (L0 → L2 within 1.3 %), and it runs on this PC
+   (Winder away). Variant numbers are one mesh (L0); the second mesh (L1) waits for the variant worth drawing.
+15. **Wing thickened downward, not outward**: downward meets only the knob's own screw and nut (longer screw), keeps
+   the slot, knob travel and the cable height; outward growth of the nose was already used by TENS-ROOT2.
 
 ## Next steps
+
+Continuation 2 (12-13 10:11-11:41): left for after Gabriel's card answer.
+1. If he keeps 7075 and the mark (recommended): the Tensioner can still be made elastic at the wing (T2, margin 1.04
+   at C E40 EA 270, L0). Solve T2 at L1 for the second mesh: `python docs/dryfire/dry_fix_tens.py T2 1` (about 2.3 GB,
+   20-30 min; needs free commit > 4 GB, coordinator 10:38). The root needs x1.40 at C E40 EA 270: if T4 (`T4 0`,
+   result in `dry_fix_tens.jsonl`) shows the root responding to a taller plate, add a variant with the raise limited
+   to x -220.9..-201, y 10.5..19.5 (geom_occ's upper layer split; the M3x8 plate screws lengthened) and solve L0 + L1.
+   Knob kept toward (b) is the other root lever (root 136 vs 211 MPa/kN), but it shortens the take-up.
+2. If he picks titanium: recompute DRY-LOADS with the Ti cam's mass and Izz (27.3 g, 10 340 g·mm²), the shot (BAL),
+   then the cam's p1 FE at the new peak.
+
+Earlier sessions:
 
 Done (sessions 1-3): Tensioner and cam at the true dry-fire peak (EP, two meshes, fold reading), option screens
 (baseline, stop pair, H1 plug, steel post, steel core, oval quick screen), stop pair on p1, stop settings by
