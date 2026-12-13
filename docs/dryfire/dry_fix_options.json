@@ -1,0 +1,25 @@
+{
+ "label_note": "simulated = FE of this task or FE-1212; scaled = linear from those; assumed = hand inputs",
+ "cam_spots": {},
+ "steel_hand": {
+  "main_post_R4_core_d3_drop": 0.034,
+  "main_post_R4_core_d4_drop": 0.101,
+  "main_post_groove_R2.5_core_d3_drop": 0.188,
+  "stadium_post_two_d3_pins_note": "an oval post 3.2 mm long fits two d3 cores; same per-pin share",
+  "H1_boss_R8_insert_d6.97_drop": 0.061,
+  "note": "stress drop in the aluminium at the outer fibre for a bonded core (beam, assumed). It acts on the post's own section; the FE peaks sit in the plate round the post and boss roots (spot coordinates), which a core does not reach."
+ },
+ "bolt_154gr_J": 12.08,
+ "tip_stop_arm_hand": {
+  "F_N": 3380.0,
+  "L_mm": 30.0,
+  "b_mm": 10.0,
+  "h_mm_for_margin_1p2": 12.0,
+  "mass_g_pair": 27.1,
+  "label": "assumed (hand beam)"
+ },
+ "string_stopper_hand": {
+  "F_N": 3125.0,
+  "note": "two pads, 1.56 kN each into the BoltGuide front / mid plates; bearing on a 10 x 8 mm PU pad 19.5 MPa (PU 90A limit ~20-30 MPa, assumed)"
+ }
+}

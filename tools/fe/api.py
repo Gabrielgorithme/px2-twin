@@ -539,8 +539,9 @@ def solve(case: dict, where: str = "winder", cache: bool = True, quiet: bool = F
                 i = int(np.nanargmax(fld["cpress"]))
                 r.update(peak_cpress=float(fld["cpress"][i]), peak_cpress_at=[float(v) for v in mesh.nodes[i]],
                          max_penetration=float(max(0.0, -np.nanmin(fld["copen"]))))
-        if "PEEQ" in frd:
-            fld["peeq"] = frd["PEEQ"][:, 0].astype(np.float32)
+        pe_key = "PEEQ" if "PEEQ" in frd else ("PE" if "PE" in frd else None)  # CalculiX's frd names the block "PE"
+        if pe_key:
+            fld["peeq"] = frd[pe_key][:, 0].astype(np.float32)
             r["max_peeq"] = float(np.nanmax(fld["peeq"]))
         np.savez_compressed(d / "fields.npz", **fld)
         r["total_s"] = time.time() - t0

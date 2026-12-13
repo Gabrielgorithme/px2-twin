@@ -1,0 +1,66 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "tens_b_E35_ep_A": {
+   "slot": "tens_b_E35_ep_A",
+   "key": "2ecdde92c9c58050",
+   "name": "dryfix_tens_b_E35_ep_A",
+   "where": "winder",
+   "peak_vm": 548.037070520745,
+   "peak_at": [
+    -187.0677700913413,
+    37.47367943909798,
+    15.77571595789556
+   ],
+   "u": 1.089536919524344,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 1.8889972932820167e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T00:49:32"
+  },
+  "tens_b_E35_ep_B": {
+   "slot": "tens_b_E35_ep_B",
+   "key": "3f34d4f910d33fc7",
+   "name": "dryfix_tens_b_E35_ep_B",
+   "where": "winder",
+   "peak_vm": 541.4211954103755,
+   "peak_at": [
+    -187.21572282305326,
+    37.09109671076086,
+    15.867183578323147
+   ],
+   "u": 1.0763840863029335,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 1.8889950648638604e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T00:57:50"
+  },
+  "tens_C_E40_ep_A": {
+   "slot": "tens_C_E40_ep_A",
+   "key": "d7192b51722a5ef0",
+   "name": "dryfix_tens_C_E40_ep_A",
+   "where": "winder",
+   "peak_vm": 581.2946128549532,
+   "peak_at": [
+    -199.44786769480157,
+    35.260120837332224,
+    13.484305085055992
+   ],
+   "u": 1.155655293946229,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 1.1091739765031465e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T01:01:38"
+  }
+ }
+}
