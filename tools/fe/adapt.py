@@ -39,7 +39,7 @@ import numpy as np
 
 from .case import FEError, cache_key, normalise, settings
 
-ADAPT_VERSION = "2.1"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
+ADAPT_VERSION = "2.2"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
 DEFAULT_ADAPT = dict(tol_pct=3.0, max_rounds=7, h_min=None, frac=0.6, tau=0.03, grade=0.8, max_nodes=700_000,
                      min_cut=0.25, peak_halo=3.0, singular_ratio=0.6, focus_frac=0.75, focus_cut=0.5)
 _EDGES = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
@@ -158,6 +158,35 @@ def _reread_peak(c: dict, r) -> tuple[float, list, float]:
     out = float(vm[i]), [float(v) for v in nodes[i]], float(mesh.edge_len(i))
     del f, mesh
     return out
+
+
+_UNRESOLVED_R_MAX_MM = 2.0   # largest mask grown around a spot unresolved at h_min
+
+
+def _mask_unresolved(ck: dict, nc: list, r, streak: list, h_min: float):
+    """Register the streak's spot (unresolved at h_min) in nc and read r's peak again without it. The mask starts at
+    the streak's spread + 3 h and doubles (up to _UNRESOLVED_R_MAX_MM) while the re-read peak sits on its rim (within
+    rim + 2 local h): that peak is the same spot's tail, e.g. the next node along a sharp edge. Returns (entry,
+    (peak, at, h)) or (None, None) when nothing is left to read or the mask would exceed the cap."""
+    q_ = streak[-1]
+    at = np.asarray(q_["peak_at"], float)
+    spread = max(float(np.linalg.norm(np.subtract(s["peak_at"], at))) for s in streak)
+    rad = spread + 3.0 * max(float(q_["h_at_peak"]), h_min)
+    while rad <= _UNRESOLVED_R_MAX_MM:
+        ent = dict(where="adaptive: peak still moving with the mesh at h_min (sharp edge or unresolved feature)",
+                   kind="unresolved_at_h_min", at_B=[float(v) for v in at], radius_mm=float(rad),
+                   values_MPa=[round(float(s["peak_vm"]), 2) for s in streak],
+                   h_mm=[round(float(s["h_at_peak"]), 4) for s in streak],
+                   note="not chased: registered and masked by tools/fe adapt")
+        try:
+            pv = _reread_peak(normalise(dict(ck, not_converged=nc + [ent])), r)
+        except FEError:
+            return None, None
+        if float(np.linalg.norm(np.subtract(pv[1], at))) > rad + 2.0 * pv[2]:
+            nc.append(ent)
+            return ent, pv
+        rad *= 2.0
+    return None, None
 
 
 def _elem_h(nodes: np.ndarray, tets: np.ndarray) -> np.ndarray:
@@ -416,8 +445,27 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
                             print(f"[adapt] round {k}: peak read again without it: {pv:.1f} MPa at "
                                   f"{[round(v, 2) for v in pa]}", flush=True)
             if streak and q_["h_at_peak"] <= 1.2 * h_min and len(streak) >= 2:
-                status, reason = "not_converged", f"h_min {h_min:.3g} mm reached at the peak without converging"
-                break
+                ent = None
+                if abs(q_["change_pct"]) > a["tol_pct"] and k < int(a["max_rounds"]) - 2:
+                    # still moving by more than tol with the mesh at h_min there: a sharp edge whose nodal value jumps
+                    # with node placement (FE-1212 edge 211: 443.9 -> 371.6 -> 351.3 MPa at h 0.032-0.029 mm) or a
+                    # feature below what h_min resolves. Not a finite peak either way: register it, mask it (grown
+                    # while the re-read peak sits on its rim, i.e. is the same spot's tail) and go on with the rest
+                    ent, pv = _mask_unresolved(ck, nc, r, streak, h_min)
+                if ent is None:
+                    status, reason = "not_converged", f"h_min {h_min:.3g} mm reached at the peak without converging"
+                    break
+                if not quiet:
+                    print(f"[adapt] round {k}: peak {ent['values_MPa'][-1]:.1f} MPa at "
+                          f"{[round(v, 2) for v in ent['at_B']]} unresolved at h_min ({ent['values_MPa']} MPa) -> "
+                          f"not_converged, masked r {ent['radius_mm']:.2f} mm; peak read again: {pv[0]:.1f} MPa at "
+                          f"{[round(v, 2) for v in pv[1]]}", flush=True)
+                q_["unresolved_masked"] = dict(peak_vm=q_["peak_vm"], peak_at=q_["peak_at"], h_at_peak=q_["h_at_peak"])
+                q_["peak_vm"], q_["peak_at"], q_["h_at_peak"] = pv
+                if r.get("u") and r.get("allowable"):
+                    r["u"] = pv[0] / float(r["allowable"])
+                r["peak_vm"], r["peak_at"], r["h_at_peak"] = pv
+                streak = [q_]
         if k == int(a["max_rounds"]) - 1:
             break
         c_r = normalise(dict(ck, not_converged=nc) if nc else ck)
