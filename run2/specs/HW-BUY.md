@@ -1,0 +1,45 @@
+# HW-BUY: a shopping list for the crossbow's hardware
+
+Gabriel 12-13, his words (his town left out of this public file): "New task : Hardware procurement
+For every spring in the trigger system and specific hardware in the crossbow, find a cost effective source.
+I live in [France] and am buying the materials as an indivdual, no VAT
+If the agents can't find a source for a hardware part such as spring, dowel, etc on :
+1) Amazon
+2) Aliexpress
+3) French website
+4) European website
+Then the component has to be replaced with an obtainable alternative.
+In the case of a french/european hardware website purchase, group them as much as possible. If a relatively easy
+substitution allows for buying higher on my sources list, substitute.
+No purchasings by agents of course, just a clearly labeled shopping list which directly says the purpose and mechanism of
+all parts."
+
+## Rules
+- Research only. No purchases, no carts, no accounts, no sign-ins, no forms, no messages to sellers. Read public product
+  pages only.
+- Never put personal data (his name, town, address, email) in a search, URL or file. "Shipping to France" is enough.
+- Prices are what an individual in France pays: VAT included (he can't recover it) plus shipping to France, in euros,
+  with the date seen. Mark each price "seen on <date>"; prices move.
+
+## Work
+1. **The list of parts to buy.** Every spring in the trigger system, and every specific hardware part in the crossbow
+   (dowels, pins, special screws, nuts, washers, bearings, bushings, e-clips, inserts, the 12.9 M4x12 countersunk screws
+   HANDLES recommends, the M6x20 knob screw from DRY-FIX). Take them from the CAD exports, the design lock and the
+   handoffs. Skip parts he machines or prints himself. For each: the exact spec (size, material, grade, spring rate,
+   free and working length, wire diameter, the force it must give, from the sims), quantity, and what it does.
+2. **Sources, in his order:** Amazon (amazon.fr) → AliExpress → a French website → a European website. Take the first
+   source on that list that sells the exact spec, or a spec the function allows. Give the link, the price, the pack size,
+   shipping, and the delivery time.
+3. **Substitutions.** If a part can't be found on any of the four, or if an easy change lets it be bought higher on his
+   list, propose the substitute. Check that the function still works: spring force at its working length against what
+   the trigger sims need (latch_contact, the sear and nut springs; quote the numbers), fit and clearance in the CAD, and
+   strength. Mark every substitution clearly, and list the CAD change it needs. Don't apply anything to the CAD, the twin
+   or a test. Applying substitutions is a later task once he has seen the list.
+4. **Grouping.** Group the French and European website purchases into as few orders as possible (one shop for many
+   parts beats the cheapest shop per part when shipping is counted). Show the total per order and the grand total.
+
+## Hand in
+- `docs/procurement/SHOPPING_LIST.md`: grouped by order (shop), each line with the part, its purpose and mechanism in one
+  plain sentence ("compression spring that pushes the sear back under the nut after the shot"), the spec, quantity, link,
+  price and pack size. Substitutions flagged at the top. A `shopping_list.csv` with the same rows.
+- `docs/handoffs/HW-BUY.md`: a plain summary first, then `## Decisions`.

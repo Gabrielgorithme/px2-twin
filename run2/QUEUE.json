@@ -3148,6 +3148,40 @@
     "Kirsch hole and a known-Kt fillet converge with no hand refinement; FE-1212 trial 13's shot case and one FE-CAM case reach the hand-tuned converged peaks within 3 % at the same places, with time and memory reported.",
     "No limit, threshold or test expectation changed; CALCULIX.md adaptive section; docs/handoffs/FE-AUTOREF.md with a plain summary first and ## Decisions."
    ]
+  },
+  {
+   "id": "CAD-TOUCH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "FE-1212"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py",
+   "title": "CAD touch-ups (Gabriel 12-13): IgliCoating vs MidPlate interference, spacers black PLA, 7075 parts set to 7075, string material, colourful look colours every part with neighbours different",
+   "spec": "run2/specs/CAD-TOUCH.md; run2/DESIGN_LOCK.md; docs/handoffs/HANDLES.md",
+   "acceptance": [
+    "Backup zip of every saved file; IgliCoating-MidPlate interference measured and fixed (zero after); spacers black PLA; every 7075 part set to 7075-T6 with masses before/after; strings and cables with a string material and appearance; every saved file listed.",
+    "CAD re-read into the twin; every mass/COM/inertia change over 0.5 % listed with the sims that use it, those sims re-run, old vs new shown.",
+    "Colourful look: every part coloured, no neighbouring pair sharing a colour (listed by numbers), stable between loads; other looks unchanged.",
+    "docs/handoffs/CAD-TOUCH.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "HW-BUY",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Hardware shopping list (Gabriel 12-13): every trigger spring and specific hardware part, sourced Amazon > AliExpress > French > European site, substitutions where needed, grouped orders",
+   "spec": "run2/specs/HW-BUY.md; run2/DESIGN_LOCK.md; docs/handoffs/HANDLES.md; docs/handoffs/DRY-FIX.md",
+   "acceptance": [
+    "Every spring in the trigger system and every specific hardware part listed with exact spec, quantity and purpose; sims' required spring forces quoted.",
+    "Each part sourced in Gabriel's order (Amazon, AliExpress, French site, European site) with link, VAT-inclusive price, pack, shipping to France and date seen; unobtainable parts replaced by checked substitutes (function, fit, strength) with the CAD change listed, nothing applied.",
+    "French/European orders grouped to as few shops as possible with totals; docs/procurement/SHOPPING_LIST.md (purpose and mechanism per line) + shopping_list.csv; no purchase, cart, account or personal data anywhere.",
+    "docs/handoffs/HW-BUY.md with a plain summary first and ## Decisions."
+   ]
   }
  ]
 }
