@@ -197,8 +197,9 @@ def fix_field(on, global_key: str, label: str | None = None) -> dict:
 
 
 def normalise(case: dict) -> dict:
-    # Optional additive keys ("ties", "not_converged") stay omitted when not passed so existing cache keys remain valid.
-    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged", "second_order_linear", "high_order_optimize", "mesh_threads", "solver"}
+    # Optional additive keys ("ties", "not_converged", "size_field": adaptive rounds) stay omitted when not passed so existing cache keys remain valid.
+    unknown = set(case) - set(DEFAULTS) - {"geometry", "ties", "not_converged", "second_order_linear", "high_order_optimize", "mesh_threads", "solver",
+                                                         "size_field"}
     if unknown:
         raise FEError(f"unknown case key(s) {sorted(unknown)}; allowed: geometry, {', '.join(sorted(DEFAULTS))}")
     if "geometry" not in case:
