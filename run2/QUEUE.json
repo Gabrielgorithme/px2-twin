@@ -3181,6 +3181,7 @@
     "Every spring in the trigger system and every specific hardware part listed with exact spec, quantity and purpose; sims' required spring forces quoted.",
     "Each part sourced in Gabriel's order (Amazon, AliExpress, French site, European site) with link, VAT-inclusive price, pack, shipping to France and date seen; unobtainable parts replaced by checked substitutes (function, fit, strength) with the CAD change listed, nothing applied.",
     "French/European orders grouped to as few shops as possible with totals; docs/procurement/SHOPPING_LIST.md (purpose and mechanism per line) + shopping_list.csv; no purchase, cart, account or personal data anywhere.",
+    "A separate tools list (docs/procurement/TOOLS_LIST.md + csv): reamers, taps, insert tools and so on that the parts need, sourced the same way; string tools and his end mills left out.",
     "docs/handoffs/HW-BUY.md with a plain summary first and ## Decisions."
    ]
   }

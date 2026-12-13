@@ -38,8 +38,17 @@ all parts."
 4. **Grouping.** Group the French and European website purchases into as few orders as possible (one shop for many
    parts beats the cheapest shop per part when shipping is counted). Show the total per order and the grand total.
 
+5. **Tools, a separate list** (Gabriel 12-13: "separate list if I need to buy a reamer or whatever. I already have the
+   string tools."). Every tool the parts need that a hobby machinist may not have: reamers for the press and slip fits
+   (dowel holes, bushing bores), taps (including for any threaded inserts), insert installation tools, special drills or
+   cutters, spring or e-clip pliers. Take them from the CAD's hole sizes and tolerances and the hardware chosen above.
+   Leave out string-making tools (he has them) and the corner-radius end mills and T-cutter he already uses (DESIGN_LOCK).
+   For each tool: what it's for (which holes or parts), the size and tolerance class, and the same sources, order and
+   price rules. Mark the ones he can skip with a workaround.
+
 ## Hand in
 - `docs/procurement/SHOPPING_LIST.md`: grouped by order (shop), each line with the part, its purpose and mechanism in one
   plain sentence ("compression spring that pushes the sear back under the nut after the shot"), the spec, quantity, link,
   price and pack size. Substitutions flagged at the top. A `shopping_list.csv` with the same rows.
+- `docs/procurement/TOOLS_LIST.md` + `tools_list.csv`: the tools, kept apart from the parts.
 - `docs/handoffs/HW-BUY.md`: a plain summary first, then `## Decisions`.
