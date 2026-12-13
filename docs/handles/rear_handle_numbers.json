@@ -1,0 +1,206 @@
+{
+ "provenance": "geometry measured on data/cad_exports/2026-12-07_p2 (CAD); hand data sourced (ANSUR II); loads, densities, section fill and reach target assumed",
+ "hand_data": {
+  "hand_length_p50": 193,
+  "hand_length_p95": 210,
+  "hand_breadth_p50": 88,
+  "hand_breadth_p95": 96
+ },
+ "targets": {
+  "clear_length_min": 100,
+  "clear_length_good": [
+   110,
+   120
+  ],
+  "thickness": [
+   30,
+   40
+  ],
+  "circumference": [
+   100,
+   125
+  ],
+  "rake_deg": [
+   15,
+   20
+  ],
+  "reach_mm_assumed": [
+   72,
+   80
+  ]
+ },
+ "today": {
+  "parts": "HandleSwivel (folding centre piece, never made) between the lower cheeks of HandleLeft/HandleRight",
+  "grip_x_range_at_z": {
+   "-35": [
+    -310.1,
+    -261.1
+   ],
+   "-50": [
+    -314.5,
+    -272.0
+   ],
+   "-80": [
+    -322.1,
+    -285.2
+   ],
+   "-110": [
+    -324.7,
+    -283.5
+   ]
+  },
+  "trigger_x_range_at_z": {
+   "-30": [
+    -227.6,
+    -216.1
+   ],
+   "-35": [
+    -223.4,
+    -214.2
+   ],
+   "-40": [
+    -217.8,
+    -211.1
+   ]
+  },
+  "z_bottom": -126.1,
+  "web_z_rear_notch": -30.0,
+  "clear_length_axis_mm": 97.7,
+  "finger_length_below_trigger_finger_mm": 77.0,
+  "depth_perp_z80": 36.3,
+  "sections": {
+   "-70": {
+    "width_y": 47.1,
+    "depth_x": 36.3,
+    "perimeter_hull": 147.8
+   },
+   "-80": {
+    "width_y": 47.1,
+    "depth_x": 37.0,
+    "perimeter_hull": 151.0
+   },
+   "-100": {
+    "width_y": 47.1,
+    "depth_x": 41.7,
+    "perimeter_hull": 168.1
+   }
+  },
+  "rake_rear_edge_deg": 9.6,
+  "rake_axis_deg": 10.3,
+  "reach_backstrap_to_trigger_mm": 95.9,
+  "finger_gap_grip_front_to_trigger_rear_z35": 37.7,
+  "swivel_pivot_clearance_to_arm_sweep_mm": 5.4,
+  "mass_g_6061": {
+   "HandleSwivel": 95.7,
+   "HandleLeft below z-28": 75.2,
+   "HandleRight below z-28": 74.5
+  },
+  "lock_in_shooting_position": "none: free hinge, +44.5 to -86 deg (TWIN-UI4-C)"
+ },
+ "arm": {
+  "pivot_B": [
+   -229.8867,
+   6.0
+  ],
+  "half_band_y_mm": 16.9,
+  "rear_stop_deg": -139.689,
+  "sweep_min_x_at_z": {
+   "-24": -285.5,
+   "-30": -291.0,
+   "-35": -295.6,
+   "-40": -300.3,
+   "-50": -305.8
+  },
+  "grip_area_in_sweep_frac": 1.0
+ },
+ "common_grip": {
+  "rake_deg": 18.0,
+  "reach_mm": 76.0,
+  "clear_length_mm": 115.0,
+  "depth_mm": 42.0,
+  "width_mm": 32.0,
+  "perimeter_mm": 116.8,
+  "z_range": [
+   -145.1,
+   -28.0
+  ],
+  "x_range": [
+   -329.0,
+   -240.8
+  ],
+  "mass_g_maple": 99.2,
+  "mass_g_if_6061": 379.3
+ },
+ "A": {
+  "pivot_B": [
+   -332.0,
+   -34.0
+  ],
+  "pivot_to_sweep_mm": 29.6,
+  "fold_deg": 130,
+  "fold_window_deg": [
+   118,
+   144
+  ],
+  "in_place_overlap_mm2": 0.04,
+  "folded_to_sweep_mm": 21.0,
+  "folded_to_static_mm": 9.2,
+  "folded_bounds_xz": [
+   -446.8,
+   -107.7,
+   -323.3,
+   35.1
+  ],
+  "ear_behind_backstrap_mm": 53.9,
+  "fold_path_clear": true,
+  "folded_3d_vertex_hits": {},
+  "mass_g_grip_maple": 117.6,
+  "hardware_g": 30,
+  "latch_load_N": 85.0,
+  "latch_bearing_MPa_6x8": 1.77,
+  "latch_bearing_margin": 5.7
+ },
+ "B": {
+  "hook_pin_B": [
+   -300.0,
+   -30.0
+  ],
+  "hook_pin_to_sweep_mm": 3.6,
+  "front_pin_B": [
+   -262.0,
+   -36.0
+  ],
+  "mass_g_grip_maple": 102.9,
+  "hardware_g": 20,
+  "front_pin_load_N": 165.2,
+  "front_pin_bearing_MPa": 0.89
+ },
+ "C": {
+  "hinge_axis": {
+   "y": -23.0,
+   "z": -28.0,
+   "x": [
+    -300,
+    -255
+   ]
+  },
+  "folded_box": {
+   "y": [
+    -140.1,
+    -23.0
+   ],
+   "z": [
+    -67.0,
+    -35.0
+   ]
+  },
+  "knuckle_clearance_to_arm_band_mm": 2.1,
+  "folded_3d_vertex_hits": {},
+  "mass_g_grip_maple": 103.2,
+  "hardware_g": 35,
+  "latch_load_N": 154.5,
+  "latch_bearing_MPa_8x8": 2.41,
+  "latch_bearing_margin": 4.2
+ },
+ "design_load_N": 100.0
+}
