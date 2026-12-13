@@ -163,6 +163,8 @@ def _check_answer(p: dict, ref: dict) -> dict:
                  **{k: brace[k] for k in ("Tp_N", "Ts_N", "Fx_N", "Fy_N", "sigma_MPa", "strain_pct", "U_J", "tip_deg",
                                           "phi_deg")}}
     t_df = Track([brace_row] + df["points"], lambda r: r["string_x_B"])
+    t_ot = Track([r for r in df.get("overtravel_points") or [] if r.get("strain_pct") is not None],
+                 lambda r: r["string_x_B"])
     t_cs = Track(cs["points"], lambda r: r["xR_B"])
     t_sk = Track(res.sims["stow_kinematics"]["samples"], lambda r: r["progress"])
     tl = sd["dry_fire_timeline"] if ref["dry"] else sd["timeline"]
@@ -198,6 +200,9 @@ def _check_answer(p: dict, ref: dict) -> dict:
             w = f"{tag} scalar {name} [{src}]"
             if src.startswith("draw_force") and name in DF_SCALARS:
                 check(w, v, t_df, sx, lambda r, k=DF_SCALARS[name]: r[k], "draw_force")
+            elif src.startswith("draw_force overtravel_points") and name == "limb_strain_overtravel_pct":
+                # TWIN-GAB5: over-travel limb strain on the rear-stop samples, checked against draw_force's overtravel table
+                check(w, v, t_ot, sx, lambda r: r["strain_pct"], "draw_force")
             elif src.startswith("draw_force") and name in ("string_x_B", "string_z_B", "string_holder"):
                 assert seg in ("rest", "unstow") and sc["source"] == "draw_force (brace)"
                 want = {"string_x_B": brace["x_B"], "string_z_B": float(res.design.carriage.zs), "string_holder": "brace"}
