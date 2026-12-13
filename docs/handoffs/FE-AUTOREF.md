@@ -21,13 +21,18 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
     local `max_nodes` 140 000 is just at the edge), **1 283 s in all** (5 rounds, this PC) against the hand run's 177 s
     on Winder. Final key 25f656b7a6436323.
   - **FE-1212 trial 13 shot, hand-tuned 334.3 MPa at the H1 root (key 7d722f28235479d0, 190 279 nodes, this PC 290 s,
-    3.93 GB): the loop converged by itself**, 309.4 → 305.6 → 326.5 → 331.7 MPa in 4 rounds, +1.57 % between h 0.17
-    and 0.098 mm at the peak. **331.7 MPa at (−60.51, 71.18, 23.30), −0.8 % from the hand peak, 0.17 mm from it**
-    (adaptive value at the hand peak's place 331.5 MPa, −0.84 %). Final round 72 592 nodes, **1.26 GB** ccx, **401 s in
-    all** (4 rounds, this PC) against the hand run's 290 s and 3.93 GB. Final key 40dbcbe6ed5af619. Round 3's raw peak,
-    443.9 MPa at (−65.19, 68.45, 23.32), sits on a small CAD face where gmsh made slivers that the loop had re-meshed
-    (363.5 MPa there the round before, 271.0 on the hand mesh): registered as a `not_converged` sliver artifact and
-    masked (Decision 14), not quoted as a stress.
+    3.93 GB).** Local rounds 309.4 → 305.6 → 326.5 MPa (rounds 0–2), then round 3's peak **443.9 MPa at
+    (−65.19, 68.45, 23.32)** (key 40dbcbe6ed5af619). **That spot is a sharp edge of the model, not a mesh artifact
+    (audit 12-13, corrected here):** the peak node sits on trial 13 STEP edge 211, part frame (−1.448, 16.458, 0.000),
+    where the cam's z 0 underside meets the lobe wall plane below z 0. That is a 270° inside edge with no round, 1.46 mm
+    long from F1 (−1.211, 17.050) to (−1.753, 15.695), where the R0.5 torus 243 begins. A point test 0.01 and 0.03 mm
+    off the edge finds material in 3 of the 4 quadrants. The value rose 287.5 → 443.9 MPa as h went 0.075 → 0.031 mm
+    (≈ h^−0.49; a 270° notch gives r^−0.456), on well-shaped elements (worst quality 0.29 within 0.1 mm). The flat
+    elements are 0.64 mm away. As modelled it is singular: it has no finite value, and the real part's value is set by the
+    tool radius left there (FE-1212's side). At round 3 the H1 root reads 331.7 MPa, +1.57 % from round 2's 326.5 between
+    h 0.17 and 0.098 mm, −0.8 % from the hand peak, 0.17 mm from it. That is a converged pair at the hand peak's place,
+    but the earlier statement "the loop converged FE-1212 to 331.7 MPa" was wrong: the loop reached it only by masking
+    the edge as a sliver. FE1212_WINDER_RESULT
   - Both runs flag a `peak_in` blind spot at (−63.05, 73.70, 23.32) (FE-CAM 582 MPa adaptive, 612.7 MPa on the hand
     mesh): the case's own `peak_in` leaves that spot out, so it is the case's choice, not the loop's.
 
@@ -97,19 +102,31 @@ fastest near the peak, makes the mesh finer there, and solves again. It stops wh
     element is "change h slightly".
 13. **`ADAPT_VERSION` 2.0**: each loop-logic change above bumped it, so no stale loop record replays (one did, once,
     with the same version: the first focus test replayed a record of the abandoned variant).
-14. **A peak on a sliver patch is a mesh artifact, masked and reported (continuation 2).** Rule: the round re-meshed a
-    sliver, its peak sits within 1 mm of that patch, and the round before had less than (1 − tol) x that peak within
-    the same radius. Then the spot goes into `not_converged` with `kind: "sliver"`, its value and the round-before value,
-    and the peak is read again from the same round's fields (utilisation too, also when the record replays). 1 mm:
-    the flat elements' centre (−64.82, 69.15) sits on the small face and the stress artifact on its edge, 0.79 mm away;
-    the hand case put its 0.06 mm balls ~1 mm from there for the same face; the patch radius alone (3 local h,
-    ~0.15 mm) missed it. Alternatives: keep sliver-patched elements out of the next round's candidates (rejected: the
-    artifact would still be read as this round's peak and the loop would chase or stop on it), or a mesh-quality filter
-    in the peak read of every solve (rejected: changes existing results and keys). Only acts after a sliver patch, so
-    FE-CAM and the textbook rounds (no patch) are unchanged; unit test `test_adapt_sliver_artifact_rule`.
-15. **FE-1212's proof comes from this PC's cached rounds, not a fresh Winder run.** With Decision 14 the loop converges
-    on rounds 0–3 already solved here (max 1.26 GB, under the 3 GB guide), so no new solve was needed; a Winder rerun
-    would repeat the same four rounds under other keys for no new information.
+14. **A peak on a sliver patch is masked as a mesh artifact only if it sits on a flat element (rework, audit 12-13;
+    replaces continuation 2's rule).** The rule now has three parts: the peak is within 1 mm of a sliver patch, it is new
+    there (the round before had < (1 − tol) × it within the reach), and one of the peak node's own elements, or one
+    whose centroid is within 2 local h, has tet quality 6√2·V/l_rms³ < 0.1. Continuation 2's rule had only the first
+    two parts. It hid FE-1212 round 3's 443.9 MPa, a real singular edge, and reported "converged": an unsafe mechanism.
+    0.1 is gmsh's usual bad-element level. In FE-1212 round 3 the elements at the peak have q ≥ 0.29 and the nearest
+    q < 0.1 element is 0.64 mm away, so the spot is now an ordinary peak. Alternatives: drop the sliver mask entirely
+    (rejected: a genuine artifact on a flat element would then be chased or stop the loop), or check only the peak
+    node's own elements (rejected: a flat neighbour one element away can still distort the nodal average).
+    `test_adapt_sliver_artifact_rule` now also covers a well-shaped rising peak 0.64 mm from a flat element, which must
+    not be masked.
+15. ~~FE-1212's proof comes from this PC's cached rounds~~ (withdrawn with Decision 14's old rule): the cached
+    rounds end on the singular edge, so the loop needs new rounds there. Those run on Winder (it is free until 12-15,
+    so no local solve), with the same node cap as this PC (`PX2_PROOF_MAX_NODES=140000`) so its rounds match the
+    recorded ones.
+16. **After a singular spot is masked, the loop reads the same round's peak again without it and refines around
+    that peak** (before: the halo was switched off for one round, and refinement elsewhere started again from round
+    0's mesh). This saves a round per singular spot. FE-1212's edge needs three readings (rounds 3–5) before it counts
+    as singular, so `run_proof` gives FE-1212 `max_rounds` 9 (default 7). The singular rule itself (two rises > 3 %, the
+    second ≥ 0.6 × the first) is unchanged. A rule seeded with the previous round's value at a new spot would classify
+    it one round earlier, but was rejected: FE-CAM's coarse rounds 246.0 → 377.6 → 491.8 rise in the ratio 0.66, which
+    such a rule could take for a singularity at a smooth fillet. `ADAPT_VERSION` 2.1.
+17. **Where the FE-1212 spot is: classified by geometry, not by more mesh.** The STEP check (edge 211, the quadrant
+    test) and the measured exponent settle it as singular as modelled. The coordinator (12-13 21:05) confirmed the
+    same edge, and FE-1212 is adding the real tool radius there. FE-1212's files are not touched here.
 
 ## Next steps
 None for this task: both real cases and the three textbook checks converge by the loop; `results.json` holds every

@@ -165,14 +165,17 @@ at least 97 % of its peak within its own h of the new peak; a fillet-root peak w
   FE-CAM on this PC: the plain round 3 asked for ~217 000 nodes, the focused one took 70 721.
 - **Singular corners:** a peak that rises by more than `tol_pct` in two rounds running at the same place, the second rise
   at least `singular_ratio` (0.6) of the first, is a sharp corner: it is put in `r["not_converged"]`
-  (`at_B`, `radius_mm`, rising `values_MPa`, `h_mm`), masked, and the loop goes on with the next peak. If the final peak
-  sits just outside such a spot, the convergence line says so: that value is the singularity's tail, not a fillet value.
-- **Slivers and their artifacts:** when a round's mesh has flat elements, the loop scales its sizes there slightly
-  (x0.8, 1.6, 0.6, 1.25, 0.5 per attempt) and meshes again. If that round's peak then sits within 1 mm of such a
-  patch and the round before had less than (1 - `tol_pct`) x that peak there, it is a mesh artifact at a small CAD
-  face: registered in `r["not_converged"]` with `kind: "sliver"` (value, the round-before value), masked, and the
-  peak is read again from the same round (summary line `artifact`). FE-1212 round 3: 443.9 MPa at a small face
-  (363.5 the round before, 271.0 on the hand mesh) masked, the H1 root 331.7 MPa read again.
+  (`at_B`, `radius_mm`, rising `values_MPa`, `h_mm`), masked, the same round's peak is read again without it, and the
+  loop goes on refining around that peak. If the final peak sits just outside such a spot, the convergence line says
+  so: that value is the singularity's tail, not a fillet value.
+- **Slivers:** when a round's mesh has flat elements, the loop scales its sizes there slightly (x0.8, 1.6, 0.6, 1.25,
+  0.5 per attempt) and meshes again. A peak near such a patch is masked as a mesh artifact (`kind: "sliver"`) **only
+  when it sits on a flat element** (tet quality 6 sqrt(2) V / l_rms^3 < 0.1 among its own elements or within 2 local h),
+  is within 1 mm of the patch and is new there (the round before had < (1 - `tol_pct`) x it). A well-shaped peak near a
+  patch is an ordinary peak: it converges or is found singular. FE-1212 round 3: 443.9 MPa near a patch, on elements of
+  quality >= 0.29 (flat ones 0.64 mm away), was **not** an artifact: it sits on a sharp 270 deg CAD edge (trial 13 STEP
+  edge 211, part (-1.45, 16.46, 0)), rising 287.5 -> 443.9 MPa as h 0.075 -> 0.031 mm (~h^-0.49; a 270 deg notch
+  gives r^-0.456).
 - **Cache:** every round is an ordinary cached solve (its case = yours + `size_field`: the sha of
   `<cache>/_sizefields/<sha>.npz`); the loop's record is `<cache>/_adapt/<key>/adapt.json`, so a rerun replays at once.
 - **Settings** (`tools/fe/adapt.py` `DEFAULT_ADAPT`): `tol_pct` 3, `max_rounds` 7, `h_min`, `frac` 0.6, `tau` 0.03,
