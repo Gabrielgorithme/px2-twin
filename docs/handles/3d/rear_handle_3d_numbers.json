@@ -1,0 +1,198 @@
+{
+ "provenance": "geometry CAD (export 2026-12-07_p2, frame B, Load pose); arm sweep simulated geometry (CAD arm turned about its pivot to the -139.7 deg rear stop); hand sourced (ANSUR II 95th % male); loads, densities and hardware masses assumed",
+ "arm_band_y_mm": 16.9,
+ "clearance_rule_mm": 2.0,
+ "grip_loft": {
+  "volume_cm3": 144.8,
+  "mass_g_maple": 102.2,
+  "watertight": true,
+  "z": [
+   -145.1,
+   -28.0
+  ],
+  "y": [
+   -16.0,
+   16.0
+  ]
+ },
+ "A": {
+  "pivot_B": [
+   -332.0,
+   -34.0
+  ],
+  "fold_deg": 130.0,
+  "grip_to_arm_at_rest_mm": 26.2,
+  "folded_grip_to_sweep_mm": 21.7,
+  "fixed_parts_to_sweep_mm": 2.0,
+  "pulled_latch_pin_to_sweep_mm": 2.1,
+  "fold_path_static_vertex_hits": {},
+  "folded_y_z_x": [
+   [
+    -16.0,
+    16.0
+   ],
+   [
+    -103.6,
+    33.5
+   ],
+   [
+    -446.7,
+    -323.5
+   ]
+  ],
+  "mass_g": {
+   "grip_maple": 114.8,
+   "ears_lug_6061": 18.7,
+   "pin_steel": 7.5,
+   "plunger_assumed": 12.0,
+   "total": 153.0
+  },
+  "latch_load_N_at_100N": 85.0
+ },
+ "C": {
+  "hinge_axis_y_z": [
+   -23.0,
+   -28.0
+  ],
+  "fold_deg": -90.0,
+  "grip_to_arm_at_rest_mm": 26.2,
+  "folded_grip_to_sweep_mm": 2.1,
+  "fixed_parts_to_sweep_mm": 2.0,
+  "pulled_latch_pin_to_sweep_mm": 2.1,
+  "fold_path_static_vertex_hits": {},
+  "folded_y_z_x": [
+   [
+    -140.1,
+    -19.0
+   ],
+   [
+    -67.0,
+    -24.0
+   ],
+   [
+    -328.4,
+    -242.6
+   ]
+  ],
+  "mass_g": {
+   "grip_maple": 102.8,
+   "hinge_leaf_knuckles_lug_6061": 14.8,
+   "hinge_pin_steel": 7.2,
+   "plunger_assumed": 12.0,
+   "total": 137.0
+  },
+  "latch_load_N_at_100N": 154.5
+ },
+ "D": {
+  "open_travel_each_half_mm": 18.9,
+  "open_width_mm": 69.8,
+  "pins_left_B": [
+   [
+    -301.0,
+    -31.0
+   ],
+   [
+    -318.0,
+    -52.0
+   ]
+  ],
+  "pins_right_B": [
+   [
+    -309.0,
+    -29.5
+   ],
+   [
+    -326.0,
+    -50.0
+   ]
+  ],
+  "pin_dia_mm": 5.0,
+  "pin_len_mm": 38.0,
+  "ear_width_mm": 40.0,
+  "pin_engagement_in_block_open_mm": 7.1,
+  "halves_closed_to_arm_at_rest_mm": 26.2,
+  "open_halves_to_sweep_mm": 2.0,
+  "fixed_block_to_sweep_mm": 2.5,
+  "slide_path_static_vertex_hits": {},
+  "open_pins_to_sweep_mm": 4.2,
+  "pin_points_to_sweep_xz_mm": [
+   4.1,
+   6.2,
+   11.0,
+   13.5
+  ],
+  "mass_g": {
+   "halves_maple": 124.7,
+   "block_6061": 29.7,
+   "pins_steel": 23.2,
+   "detents_bushes_assumed": 8.0,
+   "total": 186.0
+  },
+  "pin_load_N_at_100N": 243.0,
+  "pin_bush_bearing_MPa_8x12": 2.53,
+  "pin_bush_bearing_margin_maple": 4.0
+ },
+ "sensitivity_min_clearance_mm": {
+  "A": {
+   "fixed": {
+    "base": 2.0,
+    "overtravel_0p5deg": 2.0,
+    "overtravel_1deg": 2.0,
+    "band_plus_0p5": 1.5
+   },
+   "parked": {
+    "base": 21.7,
+    "overtravel_0p5deg": 20.1,
+    "overtravel_1deg": 18.6,
+    "band_plus_0p5": 21.7
+   },
+   "latch": {
+    "base": 2.1,
+    "overtravel_0p5deg": 2.1,
+    "overtravel_1deg": 2.1,
+    "band_plus_0p5": 1.6
+   }
+  },
+  "C": {
+   "fixed": {
+    "base": 2.0,
+    "overtravel_0p5deg": 2.0,
+    "overtravel_1deg": 2.0,
+    "band_plus_0p5": 1.5
+   },
+   "parked": {
+    "base": 2.1,
+    "overtravel_0p5deg": 2.1,
+    "overtravel_1deg": 2.1,
+    "band_plus_0p5": 1.6
+   },
+   "latch": {
+    "base": 2.1,
+    "overtravel_0p5deg": 2.1,
+    "overtravel_1deg": 2.1,
+    "band_plus_0p5": 1.6
+   }
+  },
+  "D": {
+   "fixed": {
+    "base": 2.5,
+    "overtravel_0p5deg": 2.0,
+    "overtravel_1deg": 1.1,
+    "band_plus_0p5": 2.5
+   },
+   "parked": {
+    "base": 2.0,
+    "overtravel_0p5deg": 2.0,
+    "overtravel_1deg": 2.0,
+    "band_plus_0p5": 1.5
+   },
+   "pins": {
+    "base": 4.2,
+    "overtravel_0p5deg": 3.5,
+    "overtravel_1deg": 2.8,
+    "band_plus_0p5": 4.2
+   }
+  }
+ },
+ "today_replaced_6061_g": 245.4
+}
