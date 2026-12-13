@@ -30,6 +30,10 @@ depend on.
    checked each one.
 4. What is slow, heavy or fragile (load time, memory, tests).
 5. Your top 5 suggestions, ranked by value for effort.
+6. Cool improvements or new features that fit the spirit (a showpiece that holds its weight scientifically), if you
+   can come up with any: things that would make the twin more fun to explore, more convincing, or show the bow's physics
+   in a way nobody has thought of yet. For each one: what it is, why it fits, and roughly how big a job it is. Only ideas
+   you'd actually want to see built; none is fine too.
 
 ## Rules
 - Read-only: no edits to the repo, CAD, tests, the run's state or any file outside your report. No commits, no pushes.
