@@ -2,7 +2,12 @@
 at every twin sample of the shot, the cocking stroke and the dry fire. Part frame of LeftCam."""
 import json, sys, numpy as np
 from scipy.spatial import cKDTree
-floor = np.load(sys.argv[1]); print('floor pts', len(floor), flush=True); tree = cKDTree(floor)
+import os
+floor = np.load(sys.argv[1])
+# ZMIN (FE-1212 session 11): keep only floor points above the track floor plane z 0.6. Points at or below it
+# (the flush top face, pocket edges) cannot touch a string that already rides on that plane.
+if os.environ.get('ZMIN'): floor = floor[floor[:,2] > float(os.environ['ZMIN'])]
+print('floor pts', len(floor), flush=True); tree = cKDTree(floor)
 R_STR = 2.845/2   # primary served end, upper band (string_spec.json)
 R_CAB = 2.522/2   # cable loop_cam served, upper band
 def seg_pts(P, step=0.1):
