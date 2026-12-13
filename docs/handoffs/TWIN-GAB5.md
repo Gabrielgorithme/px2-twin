@@ -240,18 +240,25 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
     Alternatives: single-sided bolt end and fletch (the bolt sim's meshes are drawn as is, winding not checked); compile
     the program before the count (forbidden by the coordinator); edit the check (not allowed).
 
-15. **A following limb shows its colours only once all its load states are in** (`fe_stress.js` `apply`). Cause of
-    the run's test_perf failure at 01:20 (12-13; the orchestrator keeps only the last 1500 characters, so its number is
-    lost, but it fell after the desktop checks passed, so it was a phone_375 gate). The harness's `preloadAllFeFields`
-    skips the bending limbs, and `waitFeReady` returns once each limb shows *one* field. The limb's other brace /
-    latched / shot fields, asked for at the same time (decision 13), could still be in flight on a loaded PC. They
-    landed during the counted steps and their `feU` attribute was uploaded mid-cycle. Now a following limb stays
-    "loading" (its own colours) while any of those loads is still running; a failed load does not hold it back.
-    Visible effect: the limb's colours appear when the last of its three fields arrives, not the first (a few hundred ms).
-    Rerun before the fix (01:36, passed): desktop fe_stress draw calls 517 (limit 517; the other playback scenarios 513,
-    the 4 limb-patch meshes), fe_on_vs_off 1.0009 (limit 1.15), scen_d_vs_c 0.94 (1.3), phone fe_stress upload delta 0,
-    calls 513. Alternatives: preload the limb fields in the harness or wait longer (harness change, not allowed).
-    No test or limit changed.
+15. **test_perf failure of 12-13 01:20: no code change kept; the cause is a load race outside this task's code.**
+    The orchestrator keeps only the last 1500 characters, so the failing number is lost. It fell after the desktop
+    checks passed (desktop asserts before the phone page loads), so it was a phone_375 gate or the harness's count.
+    Runs this session (same code as 803b0dea unless said): 01:24 error before measuring ("p2_sized did not warm", server
+    warm-up on the loaded PC); 01:36 **passed** (desktop fe_stress draw calls 517, limit 517, the 4 limb-patch meshes
+    over the other playback scenarios' 513; fe_on_vs_off 1.0009, limit 1.15; scen_d_vs_c 0.94, limit 1.3; FE programs
+    4, limit 4; phone fe_stress upload delta 0, calls 513); 02:16 after the revert **passed** (exit 0; desktop
+    fe_stress calls 517, FE programs 4, fe_on_vs_off 1.0256, scen_d_vs_c 1.0081, upload deltas 0; phone calls 513,
+    upload delta 0).
+    Tried and reverted (commit ff6fbe97, reverted after): a limb with brace / latched / shot fields stays "loading"
+    until all three are in (aimed at a late field uploading mid-cycle). It failed 3 of 3 runs on
+    **max_fe_shader_programs = 5 > 4**. Program probe (`scratch/perf_prog.py`, hooks `renderer.info.programs` on
+    the `?perfcheck=1` page, no edit to the harness): before the change 4 new programs after FE on (realistic and
+    engineering, FE_MODE 1 smooth + flat); with it a fifth, **realistic FE_MODE 3 (GPU-MOVE moving field)**. The
+    moving lines (10.6 MB lite) attach in the background after the baked field (`_movingRec`, not awaited by
+    `ensureFieldData` nor by the harness's preload). The longer wait let them arrive before the count. So on any run
+    where they land before the count, the twin's own mode-3 program is counted; on a slow or loaded PC that is a
+    race. It is in GPU-MOVE's loading, not in this task's limb code, so it is left as an idea (no limit, test or harness
+    changed; the harness's count and "compile before the count" are not mine to change).
 
 ## Tests
 - `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_limb_load.py px2_twin/web/3d/test_limb_root_twin.py -k "not browser"`: 10 passed.
@@ -275,6 +282,10 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
   code change (the bolt colour; a colour is a uniform and does not change a program key). An earlier combined run hit
   this session's own 25 min command timeout (no failure before the cut) and is not counted.
 
+- Rework 12-13 (decision 15): `python -m pytest px2_twin/web/3d/test_perf.py tests/test_line_endings.py -q -s` on the
+  final code (= 803b0dea's twin code) at 02:16: exit 0. test_fe_tex not re-run: the twin code is byte-identical to
+  803b0dea, where it passed 17.
+
 ## Next steps (not done here)
 - Root: re-measure the crown edges against the retainer in the page as the spec's section 2 asks (the root frame was not
   moved; LIMB-ROOT-TWIN placed it).
@@ -282,6 +293,9 @@ is lost: mesh on in the theme colour (Auto), white, black, off; the URL `?meshed
   by hash under scratch/limb_root).
 
 ## Ideas (not done)
+- GPU-MOVE: count or load the moving lines before a moving part first shows (or show mode 3 only once they are
+  in at warm-up), so test_perf's FE-program count does not depend on download speed (decision 15, probe
+  `scratch/perf_prog.py`).
 - Re-solve FE-LIMB's and LIMB-ROOT's brace on today's p2_sized (0.1555 % at the clamp, not 0.196 %), so the brace
   colour needs no scaling.
 - A true blend between brace and full draw (two states per vertex and a mix uniform) would remove the up-to-one-band
