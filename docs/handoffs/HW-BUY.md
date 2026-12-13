@@ -94,3 +94,24 @@ What's left (needs the browser pane `mcp__Claude_Browser__*` or Claude in Chrome
 4. Check that Rubix France sells to private buyers (P23), and whether it stocks 1.2210 Ø4 silver steel (P25). If not,
    find one European shop for both.
 5. Total orders A, B, C (and D) in both markdown files and give the grand total.
+
+### Session 2 (2026-12-14, 00:53-01:10): still no browser
+
+- This session had no browser tool either: no browser pane and no Claude in Chrome.
+- Fetching pages by script failed again:
+  - amazon.fr /dp/ pages: HTTP 503, twice each.
+  - 123roulement.com: HTTP 403.
+  - galaxus.at: timed out.
+- Only web-search snippets came back. They are leads, not prices read on the page, so none went into the CSVs:
+  - **Trigger spring (decision 1).** Searches turned up no 0.7 x 3.8 spring. Long 0.7 x 4.0 springs (120-305 mm) are a
+    common stock item (an eBay listing in 304 stainless; the AliExpress variant tables offer OD 4-11). S1 stands.
+  - **Hardened 3 x 24 dowels.** Galaxus (AT) lists DIN 6325 3 m6 x 24 hardened at about 0.44 EUR each incl. VAT, in
+    packs of 100. Galaxus is a European fallback if Amazon.fr has no DIZA 3 x 24 listing.
+  - **Not usable.** The RS PRO 3 x 24 pin (fr.rs-online.com, 5.20 EUR a bag) is mild steel, not ISO 8734 hardened, so
+    lock §4 rules it out.
+  - **Needles.** 123roulement.com (FR) sells INA NRA needle rollers. No snippet showed the 1 x 4.8 size. It is the
+    French fallback to check next to Rubix France (P23).
+  - **Rubix France.** No page says whether it sells to private buyers. Still open.
+- **What the next session needs.** Steps 1-5 above can only be done with a browser tool enabled. Without one, a
+  third session will hit the same wall. The orchestrator should start this task only in a session that has
+  `mcp__Claude_Browser__*` or `mcp__claude-in-chrome__*` available.
