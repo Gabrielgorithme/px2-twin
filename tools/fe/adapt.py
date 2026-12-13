@@ -19,10 +19,10 @@ A peak that keeps rising at the same place while h shrinks (three rounds, the ri
 stress ~ r^(lambda - 1)) is not chased: it is recorded as not_converged (at_B, radius_mm, values_MPa), masked, and
 the loop goes on with the next peak.
 
-Focus: when the next round would need more than max_nodes and the peak sat at the same place in the last two rounds
-(it has been found), the next round refines only elements at >= focus_frac (0.75) x peak, by at most focus_cut (a
-half), which is all the two-density check needs (FE-CAM 12-13: the 4x cut over every element above 0.6 x peak asked
-for ~263 000 nodes in round 3). Below max_nodes the loop is unchanged.
+Focus: when the next round would need more than max_nodes, it refines instead only elements at >= focus_frac (0.75)
+x peak, by at most focus_cut (a half), which is all the two-density check needs (no same-place condition: on a fillet
+root the peak walks along the root as h shrinks, 1.5 mm on FE-CAM between rounds 1 and 2). FE-CAM 12-13: the 4x cut
+over every element above 0.6 x peak asked for ~263 000 nodes in round 3. Below max_nodes the loop is unchanged.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ import numpy as np
 
 from .case import FEError, cache_key, normalise, settings
 
-ADAPT_VERSION = "1.5"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
+ADAPT_VERSION = "1.7"  # part of the loop record's key (_adapt/<key>/adapt.json): bump when the loop logic changes
 DEFAULT_ADAPT = dict(tol_pct=3.0, max_rounds=7, h_min=None, frac=0.6, tau=0.03, grade=0.8, max_nodes=700_000,
                      min_cut=0.25, peak_halo=3.0, singular_ratio=0.6, focus_frac=0.75, focus_cut=0.5)
 _EDGES = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
@@ -166,9 +166,19 @@ def size_field_from(c: dict, r, a: dict, h_min: float, halo_on: bool = True, foc
     return sha, st
 
 
-def _same_place(a: dict, b: dict) -> bool:
+def _same_place(a: dict, b: dict, r_prev=None, tol_pct: float = 3.0) -> bool:
+    """Same hot spot: within 3 h of the last peak, or on the same ridge (the last round's mesh already had at least
+    (1 - tol) x its peak within its own h of the new peak: a fillet-root peak walks along the root as h shrinks)."""
     d = float(np.linalg.norm(np.asarray(a["peak_at"]) - np.asarray(b["peak_at"])))
-    return d <= max(3.0 * float(a["h_at_peak"]), 2.0 * float(b["h_at_peak"]), 1e-6)
+    if d <= max(3.0 * float(a["h_at_peak"]), 2.0 * float(b["h_at_peak"]), 1e-6):
+        return True
+    if r_prev is None:
+        return False
+    f = r_prev.fields()
+    near = np.linalg.norm(f["nodes"].astype(np.float64) - np.asarray(b["peak_at"], float), axis=1) <= float(a["h_at_peak"])
+    v = float(np.nanmax(f["vm"][near])) if near.any() else 0.0
+    del f
+    return v >= (1.0 - tol_pct / 100.0) * float(a["peak_vm"])
 
 
 def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True, quiet: bool = False,
@@ -211,6 +221,7 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
     mesh_notes: list[str] = []
     for k in range(int(a["max_rounds"])):
         just_masked = False
+        r_prev = r
         ck = dict(base)
         if sha:
             ck["size_field"] = sha
@@ -259,7 +270,7 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
         if rounds:
             prev = rounds[-1]
             row["change_pct"] = 100.0 * (row["peak_vm"] - prev["peak_vm"]) / row["peak_vm"]
-            row["same_place"] = _same_place(prev, row)
+            row["same_place"] = _same_place(prev, row, r_prev, a["tol_pct"])
             streak = (streak + [row]) if row["same_place"] else [row]
         else:
             streak = [row]
@@ -300,8 +311,8 @@ def solve_adaptive(case: dict, adapt, where: str = "winder", cache: bool = True,
         if len(rounds) >= 2 and rounds[-2].get("next"):   # the estimate, corrected by how the last one did
             ratio = min(1.0, rounds[-1]["n_nodes"] / max(rounds[-2]["next"].get("est_raw", rounds[-2]["next"]["est_nodes"]), 1))
         sha, st = size_field_from(c_r, r, a, h_min, halo_on=not just_masked)
-        if st["est_nodes"] * ratio > a["max_nodes"] and len(streak) >= 2:
-            # too heavy, and the peak has stayed put: refine only around it, a halving per round (Focus, module doc)
+        if st["est_nodes"] * ratio > a["max_nodes"]:
+            # too heavy: refine only the elements near the peak value, a halving per round (Focus, module doc)
             full = int(st["est_nodes"] * ratio)
             sha, st = size_field_from(c_r, r, a, h_min, halo_on=True, focus=True)
             st["est_unfocused"] = full
