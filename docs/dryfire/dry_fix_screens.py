@@ -40,7 +40,7 @@ VARIANTS = {  # name: (geometry args or None for the baseline STEP, materials, s
     "base": (None, None, 0.0),
     "oval32": ({"variant": "oval", "L": 3.2}, None, 0.0),
     "core4": ({"variant": "core", "d": 4.0}, ["7075-T6", "steel"], 2.0),
-    "steelpost": ({"variant": "steelpost"}, ["7075-T6", "steel"], 4.0),
+    "steelpost": ({"variant": "steelpost"}, ["7075-T6", "steel"], 4.52),
     "h1insert": ({"variant": "h1insert"}, ["7075-T6", "steel"], 0.0),
 }
 RES: dict = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
@@ -96,13 +96,21 @@ def post_of(var):
     return f
 
 
-def make(var, tag):
+def p1_balls():
+    """cam_lin_p1's balls (dry_fix_fe.py): h 2*HP within R_BALL of each p0 spot of the dry-fire solve."""
+    fx = json.loads((HERE / "dry_fix_fe.json").read_text(encoding="utf-8"))
+    return [dict(at=v["at_B"], r=RC.R_BALL, h=2 * RC.HP) for v in fx["cam_lin_p0"]["post"].values()]
+
+
+def make(var, tag, mesh="p0"):
     gargs, mats, _ = VARIANTS[var]
-    c, _ = RC.make(f"dryfix_scr_{var}_{tag}", lc_of(tag), [])
+    c, _ = RC.make(f"dryfix_scr_{var}_{tag}" + ("" if mesh == "p0" else "_" + mesh), lc_of(tag),
+                   [] if mesh == "p0" else p1_balls())
     if gargs:
         c["geometry"] = {"py": "docs.dryfire.dry_fix_variants_geom:build", "args": gargs}
         if mats:
-            c["material"] = mats
+            st, n = VG.steel_bodies(**gargs)
+            c["material"] = ["steel" if i in st else "7075-T6" for i in range(n)]
         if gargs.get("variant") == "oval":
             a = math.radians(VG.AWAY_DEG)
             far = [VG.MAIN[0] + (gargs["L"] + 4.0) * math.cos(a), VG.MAIN[1] + (gargs["L"] + 4.0) * math.sin(a)]
@@ -115,14 +123,16 @@ def make(var, tag):
 
 
 def main(which):
-    for var in which:
-        for tag in ("dry", "stop"):
-            slot = f"{var}_{tag}"
+    for item in which:
+        mesh, _, var = item.rpartition(":")   # "p1:base" = the p1 mesh (cam_lin_p1's balls), else p0
+        mesh = mesh or "p0"
+        for tag in (("dry", "stop") if mesh == "p0" else ("stop",)):
+            slot = f"{var}_{tag}" + ("" if mesh == "p0" else "_" + mesh)
             if slot in RES and RES[slot].get("status") == "ok":
                 continue
             t0 = time.time()
             try:
-                r = fe.checkpoint_solve(CKPT, slot, make(var, tag), where=WHERE, timeout_s=900.0, quiet=True)
+                r = fe.checkpoint_solve(CKPT, slot, make(var, tag, mesh), where=WHERE, timeout_s=900.0, quiet=True)
             except fe.FEError as exc:
                 RES[slot] = dict(status="error", error=str(exc)[:400])
                 print(f"[{slot}] ERROR {str(exc)[:300]}", flush=True)

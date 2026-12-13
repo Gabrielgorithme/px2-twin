@@ -167,6 +167,26 @@
     "peak_in blind spot on body 0: unmasked interior peak 719.6 MPa at (-63.92, 71.32, 23.94) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 691.4 MPa \u2014 check peak_in selector bounds"
    ],
    "updated_at": "2026-12-13T01:57:21"
+  },
+  "cam_ep_p1": {
+   "slot": "cam_ep_p1",
+   "key": "b9a462f28e89587c",
+   "name": "dryfix_cam_t7_b_E35_ep_p1",
+   "where": "winder",
+   "peak_vm": 562.9627659188837,
+   "peak_at": [
+    -57.23591741903919,
+    71.17818633868714,
+    23.30810721499579
+   ],
+   "u": 1.1192102702164686,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.027284232031787658,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T02:07:44"
   }
  }
 }

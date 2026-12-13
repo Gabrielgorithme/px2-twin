@@ -1,0 +1,70 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "base_dry": {
+   "slot": "base_dry",
+   "key": "a0b358fd27830f44",
+   "name": "dryfix_scr_base_dry",
+   "where": "winder",
+   "peak_vm": 690.2505656448244,
+   "peak_at": [
+    -76.83842655413125,
+    81.67945924659233,
+    23.442350273101965
+   ],
+   "u": 1.3722675261328516,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.028883225876241977,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 692.4 MPa at (-65.34, 69.96, 23.92) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 690.3 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-13T02:08:33"
+  },
+  "base_stop": {
+   "slot": "base_stop",
+   "key": "7419ca6c063e4eff",
+   "name": "dryfix_scr_base_stop",
+   "where": "winder",
+   "peak_vm": 548.7834419093017,
+   "peak_at": [
+    -76.83842655413125,
+    81.67945924659233,
+    23.442350273101965
+   ],
+   "u": 1.0910207592630252,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.0699286707342131,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T02:11:23"
+  },
+  "h1insert_dry": {
+   "slot": "h1insert_dry",
+   "key": "1c822a6d37860a09",
+   "name": "dryfix_scr_h1insert_dry",
+   "where": "winder",
+   "peak_vm": 691.3169956134451,
+   "peak_at": [
+    -76.83842655413125,
+    81.67945924659233,
+    23.442350273101965
+   ],
+   "u": 1.3743876652354774,
+   "allowable": 503.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.5351838909205351,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 692.3 MPa at (-65.34, 69.96, 23.92) mm (dist clamp n/a, contact n/a) EXCEEDS peak_in 691.3 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-13T02:32:01"
+  }
+ }
+}

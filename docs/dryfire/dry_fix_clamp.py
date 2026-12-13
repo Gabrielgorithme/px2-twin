@@ -74,7 +74,7 @@ def main():
         c["first_inc"] = 0.2
         t0 = time.time()
         try:
-            r = fe.solve(c, where=WHERE, timeout_s=5400.0, quiet=True)
+            r = fe.solve(c, where=WHERE, timeout_s=1800.0, quiet=True)
             e = dict(status="ok", key=r["key"], n_nodes=r["n_nodes"], axle_N=AXLE[tag], h_blind=hb,
                      peak_vm=round(float(r["peak_vm"]), 1), max_peeq=r.get("max_peeq"), mem_GB=r.get("mem_GB"),
                      solve_s=r.get("solve_s"), eq_err_pct=(r.get("reaction_audit") or {}).get("equilibrium_error_pct"),

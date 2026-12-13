@@ -6,10 +6,11 @@ Variants (`variant` arg):
              aluminium beyond r 3.5 mm in the stretch direction at any z, probe 12-13), so the column of material within
              r_col of the post centre is swept, not the post alone: the cam outline grows by L there.
   core     : a steel core of diameter `d` through the main post, bonded (one conformal mesh, two bodies).
-  steelpost: the whole main post a steel pin r 4.0 through the cam's full thickness at the post, bonded (upper bound
-             of a pressed pin: the R0.5 root round outside r 4 stays aluminium).
+  steelpost: the whole main post a steel pin r 4.52 through the cam's full thickness at the post, bonded (upper bound
+             of a pressed pin): the post, its R0.5 root round and the column under it are steel; the aluminium
+             starts on the flat floor at r 4.52.
   h1insert : the H1 boss's d 6.97 fixture hole filled with a bonded steel plug.
-Bodies are retagged so body 0 is the aluminium cam and body 1 (if any) the steel part: material ["7075-T6", "steel"].
+steel_bodies() gives which bodies are steel, so the material list can be ordered to match.
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ MAIN = (12.581, 8.559)
 H1 = (-8.115, 21.332)
 AWAY_DEG = 86.1
 ZMIN, ZMAX = -4.25, 4.25
+R_PIN = 4.52  # steel post: the post, its R0.5 root round and the column under it (r 4.0 = flange: overlapping facets)
 
 
 def _to_B(gmsh, dims):
@@ -66,7 +68,7 @@ def build(gmsh, variant: str, L: float = 3.2, d: float = 4.0, r_col: float = 4.6
         if variant == "core":
             tool = occ.addCylinder(cx, cy, ZMIN, 0, 0, ZMAX - ZMIN, d / 2)
         elif variant == "steelpost":
-            tool = occ.addCylinder(cx, cy, ZMIN, 0, 0, ZMAX - ZMIN, 4.0)
+            tool = occ.addCylinder(cx, cy, ZMIN, 0, 0, ZMAX - ZMIN, R_PIN)
         else:
             tool = occ.addCylinder(H1[0], H1[1], ZMIN, 0, 0, ZMAX - ZMIN, 6.97 / 2)
         if variant == "h1insert":  # the through hole, filled over the boss's height (z -3.6..3.6, probe 12-13)
@@ -85,11 +87,26 @@ def build(gmsh, variant: str, L: float = 3.2, d: float = 4.0, r_col: float = 4.6
         cam = sorted({x for m in mp[:n_cam] for x in m if x[0] == 3} - set(steel) - degen)
     occ.synchronize()
     alls = cam + steel
+    # strays: any volume not in the result (defensive; the 12-13 duplicates came from setTag, now removed)
+    stray = [x for x in gmsh.model.getEntities(3) if x not in alls]
+    if stray:
+        occ.remove(stray, recursive=True)
+        occ.synchronize()
     _to_B(gmsh, alls)
     occ.synchronize()
-    # retag: cam volumes first (low tags), steel after
-    big = 10000
-    for i, (dm, t) in enumerate(alls):
-        gmsh.model.setTag(3, t, big + i)
-    for i in range(len(alls)):
-        gmsh.model.setTag(3, big + i, i + 1)
+    return [t for _, t in steel]
+
+
+def steel_bodies(**args) -> list[int]:
+    """Indices (in tools/fe's sorted-volume-tag order) of the steel bodies: build once in a fresh gmsh session (OCC
+    numbering is deterministic). Retagging model entities instead duplicates them at tools/fe's final synchronize."""
+    import gmsh
+    gmsh.initialize()
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        st = build(gmsh, **args)
+        gmsh.model.occ.synchronize()
+        vols = sorted(t for _, t in gmsh.model.getEntities(3))
+        return [vols.index(t) for t in st], len(vols)
+    finally:
+        gmsh.finalize()

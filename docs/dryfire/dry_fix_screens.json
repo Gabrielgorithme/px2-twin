@@ -1,0 +1,590 @@
+{
+ "base_dry": {
+  "status": "ok",
+  "key": "a0b358fd27830f44",
+  "n_nodes": 159083,
+  "loads": {
+   "Tp_N": 1389.96,
+   "Ts_N": 2749.17
+  },
+  "post": {
+   "corner1_new": {
+    "vm_MPa": 692.42,
+    "at_B": [
+     -65.3393,
+     69.9635,
+     23.9172
+    ],
+    "at_part": [
+     -1.158,
+     14.957,
+     0.6
+    ],
+    "n_nodes": 17660
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 663.96,
+    "at_B": [
+     -63.9498,
+     71.2468,
+     23.9435
+    ],
+    "at_part": [
+     -2.42,
+     13.549,
+     0.626
+    ],
+    "n_nodes": 551
+   },
+   "h1_root_R05": {
+    "vm_MPa": 653.25,
+    "at_B": [
+     -60.2761,
+     71.2277,
+     23.2959
+    ],
+    "at_part": [
+     -6.08,
+     13.223,
+     -0.021
+    ],
+    "n_nodes": 8069
+   },
+   "hub_step_R05": {
+    "vm_MPa": 619.81,
+    "at_B": [
+     -63.1214,
+     73.9428,
+     22.9981
+    ],
+    "at_part": [
+     -2.992,
+     10.787,
+     -0.319
+    ],
+    "n_nodes": 14216
+   },
+   "post_root_R05": {
+    "vm_MPa": 690.25,
+    "at_B": [
+     -76.8384,
+     81.6795,
+     23.4424
+    ],
+    "at_part": [
+     11.391,
+     4.373,
+     0.125
+    ],
+    "n_nodes": 4308
+   },
+   "post_lug": {
+    "vm_MPa": 377.89,
+    "at_B": [
+     -76.9156,
+     82.0569,
+     22.6688
+    ],
+    "at_part": [
+     11.504,
+     4.005,
+     -0.648
+    ],
+    "n_nodes": 10109
+   },
+   "groove_lip_07": {
+    "vm_MPa": 469.22,
+    "at_B": [
+     -75.0798,
+     80.4952,
+     23.4269
+    ],
+    "at_part": [
+     9.529,
+     5.387,
+     0.11
+    ],
+    "n_nodes": 20792
+   },
+   "groove_wall_ext": {
+    "vm_MPa": 432.68,
+    "at_B": [
+     -62.2957,
+     74.9268,
+     22.6017
+    ],
+    "at_part": [
+     -3.721,
+     9.73,
+     -0.716
+    ],
+    "n_nodes": 3067
+   },
+   "r22_corner1": {
+    "vm_MPa": 692.42,
+    "at_B": [
+     -65.3393,
+     69.9635,
+     23.9172
+    ],
+    "at_part": [
+     -1.158,
+     14.957,
+     0.6
+    ],
+    "n_nodes": 19214
+   },
+   "r22_corner2": {
+    "vm_MPa": 595.07,
+    "at_B": [
+     -69.9213,
+     95.5401,
+     23.4172
+    ],
+    "at_part": [
+     5.807,
+     -10.076,
+     0.1
+    ],
+    "n_nodes": 111
+   },
+   "post_root_any": {
+    "vm_MPa": 690.25,
+    "at_part": [
+     11.391,
+     4.373,
+     0.125
+    ],
+    "at_B": [
+     -76.8384,
+     81.6795,
+     23.4424
+    ],
+    "n_nodes": 4351
+   },
+   "post_zone_al": {
+    "vm_MPa": 690.25,
+    "at_part": [
+     11.391,
+     4.373,
+     0.125
+    ],
+    "at_B": [
+     -76.8384,
+     81.6795,
+     23.4424
+    ],
+    "n_nodes": 20451
+   }
+  },
+  "eq_err_pct": 0.028883225876241977
+ },
+ "base_stop": {
+  "status": "ok",
+  "key": "7419ca6c063e4eff",
+  "n_nodes": 159083,
+  "loads": {
+   "Tp_N": 1119.0,
+   "Ts_N": 1574.0
+  },
+  "post": {
+   "corner1_new": {
+    "vm_MPa": 426.87,
+    "at_B": [
+     -65.3393,
+     69.9635,
+     23.9172
+    ],
+    "at_part": [
+     -1.158,
+     14.957,
+     0.6
+    ],
+    "n_nodes": 17660
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 403.98,
+    "at_B": [
+     -63.9498,
+     71.2468,
+     23.9435
+    ],
+    "at_part": [
+     -2.42,
+     13.549,
+     0.626
+    ],
+    "n_nodes": 551
+   },
+   "h1_root_R05": {
+    "vm_MPa": 376.31,
+    "at_B": [
+     -60.2761,
+     71.2277,
+     23.2959
+    ],
+    "at_part": [
+     -6.08,
+     13.223,
+     -0.021
+    ],
+    "n_nodes": 8069
+   },
+   "hub_step_R05": {
+    "vm_MPa": 394.14,
+    "at_B": [
+     -69.9825,
+     95.3687,
+     23.3172
+    ],
+    "at_part": [
+     5.852,
+     -9.9,
+     0.0
+    ],
+    "n_nodes": 14216
+   },
+   "post_root_R05": {
+    "vm_MPa": 548.78,
+    "at_B": [
+     -76.8384,
+     81.6795,
+     23.4424
+    ],
+    "at_part": [
+     11.391,
+     4.373,
+     0.125
+    ],
+    "n_nodes": 4308
+   },
+   "post_lug": {
+    "vm_MPa": 299.89,
+    "at_B": [
+     -76.9156,
+     82.0569,
+     22.6688
+    ],
+    "at_part": [
+     11.504,
+     4.005,
+     -0.648
+    ],
+    "n_nodes": 10109
+   },
+   "groove_lip_07": {
+    "vm_MPa": 373.65,
+    "at_B": [
+     -75.0798,
+     80.4952,
+     23.4269
+    ],
+    "at_part": [
+     9.529,
+     5.387,
+     0.11
+    ],
+    "n_nodes": 20792
+   },
+   "groove_wall_ext": {
+    "vm_MPa": 254.0,
+    "at_B": [
+     -62.2957,
+     74.9268,
+     22.6017
+    ],
+    "at_part": [
+     -3.721,
+     9.73,
+     -0.716
+    ],
+    "n_nodes": 3067
+   },
+   "r22_corner1": {
+    "vm_MPa": 426.87,
+    "at_B": [
+     -65.3393,
+     69.9635,
+     23.9172
+    ],
+    "at_part": [
+     -1.158,
+     14.957,
+     0.6
+    ],
+    "n_nodes": 19214
+   },
+   "r22_corner2": {
+    "vm_MPa": 502.86,
+    "at_B": [
+     -69.9213,
+     95.5401,
+     23.4172
+    ],
+    "at_part": [
+     5.807,
+     -10.076,
+     0.1
+    ],
+    "n_nodes": 111
+   },
+   "post_root_any": {
+    "vm_MPa": 548.78,
+    "at_part": [
+     11.391,
+     4.373,
+     0.125
+    ],
+    "at_B": [
+     -76.8384,
+     81.6795,
+     23.4424
+    ],
+    "n_nodes": 4351
+   },
+   "post_zone_al": {
+    "vm_MPa": 548.78,
+    "at_part": [
+     11.391,
+     4.373,
+     0.125
+    ],
+    "at_B": [
+     -76.8384,
+     81.6795,
+     23.4424
+    ],
+    "n_nodes": 20451
+   }
+  },
+  "eq_err_pct": 0.0699286707342131
+ },
+ "oval32_dry": {
+  "status": "error",
+  "error": "bad geometry: gmsh made no tetrahedra in body [1] (thin web or too fine a local size)"
+ },
+ "oval32_stop": {
+  "status": "error",
+  "error": "bad geometry: gmsh made no tetrahedra in body [1] (thin web or too fine a local size)"
+ },
+ "core4_dry": {
+  "status": "error",
+  "error": "bad geometry: gmsh made no tetrahedra in body [2] (thin web or too fine a local size)"
+ },
+ "core4_stop": {
+  "status": "error",
+  "error": "bad geometry: gmsh made no tetrahedra in body [2] (thin web or too fine a local size)"
+ },
+ "steelpost_dry": {
+  "status": "error",
+  "error": "bad geometry: gmsh could not mesh it at h 2.5 mm (Invalid boundary mesh (overlapping facets) on surface 974 surface 927)"
+ },
+ "steelpost_stop": {
+  "status": "error",
+  "error": "bad geometry: gmsh could not mesh it at h 2.5 mm (Invalid boundary mesh (overlapping facets) on surface 974 surface 927)"
+ },
+ "h1insert_dry": {
+  "status": "ok",
+  "key": "1c822a6d37860a09",
+  "n_nodes": 160764,
+  "loads": {
+   "Tp_N": 1389.96,
+   "Ts_N": 2749.17
+  },
+  "post": {
+   "corner1_new": {
+    "vm_MPa": 692.29,
+    "at_B": [
+     -65.3393,
+     69.9635,
+     23.9172
+    ],
+    "at_part": [
+     -1.158,
+     14.957,
+     0.6
+    ],
+    "n_nodes": 17660,
+    "d_H1_bore": 9.436
+   },
+   "floor_lobe_R02": {
+    "vm_MPa": 663.91,
+    "at_B": [
+     -63.9498,
+     71.2468,
+     23.9435
+    ],
+    "at_part": [
+     -2.42,
+     13.549,
+     0.626
+    ],
+    "n_nodes": 551,
+    "d_H1_bore": 9.644
+   },
+   "h1_root_R05": {
+    "vm_MPa": 653.93,
+    "at_B": [
+     -60.2761,
+     71.2277,
+     23.2959
+    ],
+    "at_part": [
+     -6.08,
+     13.223,
+     -0.021
+    ],
+    "n_nodes": 8069,
+    "d_H1_bore": 8.36
+   },
+   "hub_step_R05": {
+    "vm_MPa": 619.65,
+    "at_B": [
+     -63.1214,
+     73.9428,
+     22.9981
+    ],
+    "at_part": [
+     -2.992,
+     10.787,
+     -0.319
+    ],
+    "n_nodes": 14235,
+    "d_H1_bore": 11.724
+   },
+   "post_root_R05": {
+    "vm_MPa": 691.32,
+    "at_B": [
+     -76.8384,
+     81.6795,
+     23.4424
+    ],
+    "at_part": [
+     11.391,
+     4.373,
+     0.125
+    ],
+    "n_nodes": 4309,
+    "d_H1_bore": 25.847
+   },
+   "post_lug": {
+    "vm_MPa": 378.45,
+    "at_B": [
+     -76.9156,
+     82.0569,
+     22.6688
+    ],
+    "at_part": [
+     11.504,
+     4.005,
+     -0.648
+    ],
+    "n_nodes": 10062,
+    "d_H1_bore": 26.175
+   },
+   "groove_lip_07": {
+    "vm_MPa": 470.09,
+    "at_B": [
+     -75.0798,
+     80.4952,
+     23.4269
+    ],
+    "at_part": [
+     9.529,
+     5.387,
+     0.11
+    ],
+    "n_nodes": 20740,
+    "d_H1_bore": 23.781
+   },
+   "groove_wall_ext": {
+    "vm_MPa": 431.56,
+    "at_B": [
+     -62.2957,
+     74.9268,
+     22.6017
+    ],
+    "at_part": [
+     -3.721,
+     9.73,
+     -0.716
+    ],
+    "n_nodes": 3001,
+    "d_H1_bore": 12.406
+   },
+   "r22_corner1": {
+    "vm_MPa": 692.29,
+    "at_B": [
+     -65.3393,
+     69.9635,
+     23.9172
+    ],
+    "at_part": [
+     -1.158,
+     14.957,
+     0.6
+    ],
+    "n_nodes": 19214,
+    "d_H1_bore": 9.436
+   },
+   "r22_corner2": {
+    "vm_MPa": 596.12,
+    "at_B": [
+     -69.9213,
+     95.5401,
+     23.4172
+    ],
+    "at_part": [
+     5.807,
+     -10.076,
+     0.1
+    ],
+    "n_nodes": 110,
+    "d_H1_bore": 34.355
+   },
+   "post_root_any": {
+    "vm_MPa": 691.32,
+    "at_part": [
+     11.391,
+     4.373,
+     0.125
+    ],
+    "at_B": [
+     -76.8384,
+     81.6795,
+     23.4424
+    ],
+    "n_nodes": 4352
+   },
+   "post_zone_al": {
+    "vm_MPa": 691.32,
+    "at_part": [
+     11.391,
+     4.373,
+     0.125
+    ],
+    "at_B": [
+     -76.8384,
+     81.6795,
+     23.4424
+    ],
+    "n_nodes": 20347
+   },
+   "h1_bore_al": {
+    "vm_MPa": 276.89,
+    "at_part": [
+     -4.615,
+     21.332,
+     -3.2
+    ],
+    "at_B": [
+     -62.4964,
+     63.2918,
+     20.1172
+    ],
+    "n_nodes": 1893
+   }
+  },
+  "eq_err_pct": 0.5351838909205351
+ }
+}

@@ -63,6 +63,29 @@ def main():
         cam[k] = e
     out["cam_spots"] = cam
 
+    # ---- FE screens (dry_fix_screens.py, p0 mesh, cord directions at the peak pose): each option against the baseline
+    scr = j("dry_fix_screens.json")
+    keys = ["corner1_new", "floor_lobe_R02", "h1_root_R05", "hub_step_R05", "post_root_R05", "post_root_any",
+            "r22_corner2"]
+    screens = {}
+    for slot, e in scr.items():
+        if e.get("status") != "ok":
+            screens[slot] = dict(status=e.get("status"), error=e.get("error"))
+            continue
+        var, tag = slot.split("_", 1)   # tag: dry | stop | stop_p1 (variant names have no "_")
+        base = (scr.get(f"base_{tag}") or {}).get("post") or {}
+        row = {}
+        for k in keys:
+            if k in e["post"]:
+                v = e["post"][k]["vm_MPa"]
+                row[k] = dict(vm_MPa=v, margin=round(SY / v, 3),
+                              vs_base=(round(v / base[k]["vm_MPa"], 3) if k in base else None))
+        cam_keys = [k for k in row if k != "post_root_R05" or "post_root_any" not in row]
+        row["worst"] = min(((row[k]["margin"], k) for k in cam_keys), default=None)
+        row["label"] = "simulated (p0 mesh screen)"
+        screens[slot] = row
+    out["fe_screens"] = screens
+
     # ---- steel in the cam (hand, perfect bond, beam share of bending stiffness at the section; assumed E 200 / 71.7)
     n = 200.0 / 71.7
     def drop(R_out, r_core):  # bonded core: aluminium outer-fibre stress drop = 1 - I_full / (I_al + n I_core)
