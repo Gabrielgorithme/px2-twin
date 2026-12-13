@@ -31,9 +31,11 @@ cam trial for the no-mark package (b), only needed if Gabriel picks (b) (Next st
   (margin 0.63) and the root 705 MPa (0.71). Making the wing 2.5 mm thicker downward (the knob screw gets 2.5 mm
   longer, nothing else is in the way) with a larger round at the end of the take-up leg brings the wing to 486 MPa
   (1.04) at the worst case. The root (where the plate meets the block that bolts to the handle) does not move with the
-  wing: it needs about 40 % more strength, and the plate cannot grow downward (the slider plates are 0.3 mm under it)
-  nor upward everywhere (the riser and the handle sit on it). A local block on top of the root only is the remaining
-  way; see the T4 line in section 3 (it raises the whole plate, as a screen of whether the root responds).
+  wing: it needs about 40 % more strength with the knob at C. A 1.5 mm taller plate buys only 14 % there (the peak is
+  a corner by the handle, whose round the handle caps), and the plate cannot grow downward (slider plates 0.3 mm under
+  it) nor upward except locally (riser and handle). **Best root margin at C: 0.78 at EA 270, 0.84 at EA 222.5.** With
+  the knob at the (b) end the reworked Tensioner does stay elastic (root 1.17, wing 1.44 at EA 270), but the slot
+  could then no longer take up to C.
 - **So today's bow cannot be made to survive an unstopped dry fire without yielding by reworking only the cam and
   the Tensioner in 7075.** It still survives without breaking. Your pick is in the card: keep the small permanent
   mark (recommended), or a titanium cam, or reopen the stops.
@@ -79,7 +81,7 @@ z 20, so the couple's arm grows with the wing (conservative). Simulated, one mes
 | today WL (22.6, TENS-ROOT2 L2) | 240.7 | 210.8 | 226.5 | 188.5 | 136.4 | 805 (0.63) / 705 (0.71) | 614 (0.82) / 444 (1.13) |
 | T1 (25.4) | 181.9 | 213.6 | 233.3 | 135.7 | 140.3 | 608 (0.83) / 714 (0.70) | 442 (1.14) / 457 (1.10) |
 | T2 (28.7) | 145.3 | 225.3 | 240.9 | 104.7 | 152.6 | **486 (1.04)** / 753 (0.67) | 341 (1.48) / 497 (1.01) |
-| T4 | see note | | | | | | |
+| T4 (31.5) | 140.2 | 192.7 | 199.0 | 107.0 | 131.6 | 469 (1.07) / 644 (0.78) | 348 (1.44) / 428 (1.17) |
 
 - The wing responds to thickness (241 → 182 → 145 MPa/kN); the root does not (211 → 214 → 225: the thicker lower
   block stiffens the wing side and sends more moment into the root). The root peak sits at (-218.3, 11.2, 18.5), the
@@ -88,7 +90,14 @@ z 20, so the couple's arm grows with the wing (conservative). Simulated, one mes
   countersunk screw and M6 nut are in the way (they move down: an M6x18 / M6x20 screw); the slider out-plate stays
   1.65 mm clear in plan. Upward, the whole upper layer at z 24.5 hits the risers (x -250) and the handle (x -226);
   a raise limited to the root (x -220.9..-201, y 10.5..19.5) meets only the Tensioner's own M3x8 plate screws (to be
-  lengthened). The T4 result says whether such a local raise is worth drawing.
+  lengthened).
+- **T4: the root responds weakly to a taller plate**: +1.5 mm on a 5.1 mm plate (x1.67 on t²) lowers the root only
+  14 % (225 → 193 MPa/kN): the peak is the concave plan corner by the handle cheek (r_rear R2.0, capped by the handle),
+  not plain plate bending. Reaching x1.40 at C would take several mm more over the whole root, and the plate can rise
+  only locally (risers, handle), which helps less than T4. **The Tensioner root does not reach no-yield with the knob
+  at C** (best 0.78 at C E40 EA 270, 0.84 at EA 222.5, T4, one mesh). **With the knob at (b) it does**: T2 1.01, T4
+  1.17 at b E40 EA 270 (wing 1.48 / 1.44). So a Tensioner elastic in a dry fire at the band top needs the knob kept
+  at the (b) end, which gives up the take-up to C (a function Gabriel asked to keep): his call, in the card.
 
 ## Earlier summary (sessions 1-3, before Gabriel's 10:15 answer; stops were still an option)
 
@@ -411,10 +420,9 @@ bolts (M4 12.9: 8.5 kN, M5 12.9: 13.8 kN).
 Continuation 2 (12-13 10:11-11:41): left for after Gabriel's card answer.
 1. If he keeps 7075 and the mark (recommended): the Tensioner can still be made elastic at the wing (T2, margin 1.04
    at C E40 EA 270, L0). Solve T2 at L1 for the second mesh: `python docs/dryfire/dry_fix_tens.py T2 1` (about 2.3 GB,
-   20-30 min; needs free commit > 4 GB, coordinator 10:38). The root needs x1.40 at C E40 EA 270: if T4 (`T4 0`,
-   result in `dry_fix_tens.jsonl`) shows the root responding to a taller plate, add a variant with the raise limited
-   to x -220.9..-201, y 10.5..19.5 (geom_occ's upper layer split; the M3x8 plate screws lengthened) and solve L0 + L1.
-   Knob kept toward (b) is the other root lever (root 136 vs 211 MPa/kN), but it shortens the take-up.
+   20-30 min; needs free commit > 4 GB, coordinator 10:38). The root at C does not reach 1.0 (T4: 0.78, only -14 %
+   for +1.5 mm on the whole plate); if Gabriel accepts the knob kept at the (b) end, T2 alone (root 1.01, wing 1.48 at
+   b E40 EA 270) is the smallest rework: converge it at L1 with knob cases at (b) and the limit of travel he keeps.
 2. If he picks titanium: recompute DRY-LOADS with the Ti cam's mass and Izz (27.3 g, 10 340 g·mm²), the shot (BAL),
    then the cam's p1 FE at the new peak.
 
