@@ -146,10 +146,10 @@ steel pin elastic, NLGEOM, two blind-corner mesh sizes; PEEQ read by `scratch/cl
 |---|---|---|---|---|---|---|---|
 | b E35 | 3589 | 0.25 (82 k nodes) | `e0aea67540b6d464` | 298.3 / 0 | 2.38 % | 255 nodes, radius 2.15 mm | 0.562 mm |
 | b E35 | 3589 | 0.18 (85 k nodes) | `da49ed60b5c0b234` | 305.1 (+2.3 %) / 0 | 5.48 % (+130 %) | 553 nodes, radius 2.37 mm (+10 %) | 0.564 mm |
-| C E40 | 4003 | 0.25 | CLAMP_C_KEY | CLAMP_C_ROW |
+| C E40 | 4003 | 0.25 (82 k nodes) | `e0a0056226469f62` | 327.8 / 0 | 3.51 % | 333 nodes, radius 1.93 mm (in the 1.5 mm ball) | 0.631 mm |
 
 - **No yield in the wall:** 298-305 MPa at b E35 (margin **1.65**, two meshes within 2.3 %), lower than the scaled
-  334 MPa (the corner's yielding sheds load); CLAMP_C_WALL.
+  334 MPa (the corner's yielding sheds load); C E40 327.8 MPa (**1.53**, one mesh; the wall moved 2.3 % between meshes at b).
 - **The Ø5/Ø6.05 blind-bore step edge** yields, as it already does in a normal shot (628-818 MPa elastic at 1985 N,
   FE-BOW). Its peak plastic strain does not converge (2.4 % → 5.5 % from h 0.25 to 0.18): the model's step is a
   sharp edge, so the number depends on the mesh, not on the part. The plastic zone does converge (2.15 → 2.37 mm,
@@ -157,7 +157,8 @@ steel pin elastic, NLGEOM, two blind-corner mesh sizes; PEEQ read by `scratch/cl
   collapse**. **No break cannot be answered for a sharp edge**: it depends on the real corner radius at the bore step
   (a drill-point cone or a turned radius). Cheap fix, for the drawing (not applied): R0.3 or larger on the bore-step
   corner, then one EP solve of that corner answers it. Until then the clamp's no-break rests on the contained zone
-  and on the strain at h 0.25-0.18 (2.4-5.5 %, inside 7 % but above the halved 3.5 % at the finer mesh).
+  and on the strain at h 0.25-0.18 (b E35: 2.4-5.5 %; C E40: 3.5 % at h 0.25, so more at h 0.18), inside 7 % but
+  above the halved 3.5 % at the finer mesh or at C.
 - With the stop pair (axle 2061-2118 N): wall 192-197 MPa (2.55-2.62, scaled).
 
 ## 2. Options, one table

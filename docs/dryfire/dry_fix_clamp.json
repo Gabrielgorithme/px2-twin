@@ -126,5 +126,69 @@
    "max_disp_clamp_mm": 0.5642
   },
   "secs": 1320.5
+ },
+ "clamp_ep_C_E40_hb025": {
+  "status": "ok",
+  "key": "e0a0056226469f62",
+  "n_nodes": 81904,
+  "axle_N": 4003.18,
+  "h_blind": 0.25,
+  "peak_vm": 358.1,
+  "max_peeq": 0.03507250174880028,
+  "mem_GB": 2.4101219177246094,
+  "solve_s": 1113.307,
+  "eq_err_pct": 2.0032724741111973e-05,
+  "post": {
+   "wall": {
+    "vm_MPa": 327.8,
+    "at_loc": [
+     14.16,
+     -5.6,
+     -6.73
+    ],
+    "peeq_max": 0.0,
+    "peeq_at_loc": [
+     20.0,
+     -5.05,
+     -6.19
+    ],
+    "n_nodes_peeq_gt_0p2pct": 0,
+    "zone_radius_mm": 0.0
+   },
+   "blind_corner_1p5mm": {
+    "vm_MPa": 666.8,
+    "at_loc": [
+     11.33,
+     -5.03,
+     -9.22
+    ],
+    "peeq_max": 0.03507,
+    "peeq_at_loc": [
+     12.34,
+     -5.83,
+     -9.11
+    ],
+    "n_nodes_peeq_gt_0p2pct": 333,
+    "zone_radius_mm": 1.933
+   },
+   "clamp_body": {
+    "vm_MPa": 666.8,
+    "at_loc": [
+     11.33,
+     -5.03,
+     -9.22
+    ],
+    "peeq_max": 0.03507,
+    "peeq_at_loc": [
+     12.34,
+     -5.83,
+     -9.11
+    ],
+    "n_nodes_peeq_gt_0p2pct": 386,
+    "zone_radius_mm": 10.698
+   },
+   "max_disp_clamp_mm": 0.6311
+  },
+  "secs": 1334.8
  }
 }
