@@ -115,6 +115,19 @@ Fatigue limit for a hardened dowel at R 0: σmax ≤ 743 MPa (Goodman with Se 52
 - **Sear:** 454-462 centres were scanned. Every one touches the trigger's sweep (0.0 mm). The best wall was 1.36 mm, at
   B(−205.25, 9.75).
 - With the strict 2.0 mm wall rule (stop_search.py) there were no candidates either.
+- **Lead found after the scan (nut):** a Ø3 dowel with a TPU sleeve OD 6 at **B(−191.8, 22.4)**, 2.34 mm from
+  today's nut-stop pin.
+  - Angles: the nut touches the sleeve at 45.2° and the bare pin at 56.6°. That is past the 31.5° string clearance,
+    with the sear still on the rim (which it rides to 60°).
+  - Sleeve clearances: sear sweep (to −46°) 0.52, Tensioner 7.35, midarm 10.41, trigger 16.1 mm.
+  - What is missing: plate material. The plates' top edge there is at z 23.0. A Ø3 hole with 1.5 mm walls needs the
+    edge at z 25.4, so all three plates on each side would need a local boss 2.4 mm higher between x −194.8 and
+    −188.8. TRIG-HW §3 names a carriage slot in this area, so the boss has to be checked against the carriage's
+    path. The carriage is not in the envelope snapshot these scans read.
+  - TPU strain with OD 6: 0.49 at 331 N (band 0.41-0.57) and 0.62 at 600 N, over the 0.40 / 0.60 limits. OD 7 at
+    B ≈ (−192.2, 22.8) (position estimated, not scanned) would bring it to 0.40 / 0.51 but needs about 0.5 mm more boss.
+- The fit scan's best sear centre, B(−205.25, 9.75), is not a real candidate: its sleeve touches the closed sear at
+  −3.3°. The scan's "near" filter has to be followed by a first-contact check from the closed pose.
 
 ## 4. Bench sheet (docs/trigger_hw/bench_sheet.md §4, corrected)
 - With the hard Ø2 pins, the model gives the following on the nut-stop pin (`simulated`):
@@ -152,9 +165,14 @@ static angles, and the CAD steps.
      sear stress at the pocket (SEAR-7075's FE key 1bed47fb85d23aa3 is the base mesh).
    - (b) a relief in the trigger halves (7075, his part, ≥ R1.1 corners) to clear an OD 7 sleeve.
    Size the pad with `stop_designs.solve_sleeve`: the Winkler law applies with the pad thickness as the wall.
-2. **Nut stop.** The clash is with the sear's sweep. Check whether trimming a non-working edge of the sear clears an
-   OD 6-7 sleeve at 45-50°, and grow the plate outline locally to restore ≥ 1.5 mm walls; the plates are not cut yet.
-   Then rerun TRIG-HW's capture rows at the new nut stop angle. TRIG-HW §3 did this at 51.3 and 51.9.
+2. **Nut stop.** Start from the lead in §3: Ø3 dowel + TPU OD 7 near B(−192.2, 22.8) (estimate: scan it), with a plate boss up to
+   z ≈ 25.9.
+   - Check the boss against the carriage (PlateSliderV3) and the string's path while cocking. The CAD has them: read
+     their sweep from SolidWorks or a fresh envelope export.
+   - If the boss collides, try a sear edge trim, or the OD 6 sleeve with TPU 95A at the stiff end of its band.
+   - Then rerun TRIG-HW's capture rows at the new 45° open angle (`docs/trigger_hw/hw_twin.py`; TRIG-HW §3 reran
+     them at 51.3 and 51.9). A smaller open angle can change how the string enters the nut when cocking.
+   - Add a first-contact-from-closed check to fit_scan.py before trusting any "best" centre.
 3. Rerun `python docs/trig_stops/release_model.py` (about 2 min). For each chosen sleeve, run
    `release_model.run(..., stop_curve=...)` with its F(δ) law to confirm the energy method, and add the nut-rebound
    check (does the nut come back under 20°).
