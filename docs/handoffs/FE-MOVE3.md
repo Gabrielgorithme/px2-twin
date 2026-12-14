@@ -275,6 +275,40 @@ Outer-plate colours following the cocking in the twin: exported (SliderBody_OutP
    10:17-10:30: 5 of 5 passed. Taken as load, as in decision 18 (that ratio has read 1.09 to 1.20 on main, and the
    harness measures the baked fields, which this change does not touch). No code, test or limit changed.
 
+21. **Second pre-audit failure of the browser selftest (session 12, 12-14): two causes in this branch, both fixed.**
+   The orchestrator's run failed on `moving.frame_ratio_ok` and, new, `moving.lite_ok` (the other false flags are
+   false by design, decision 19).
+   (a) `lite_ok`: check 9f filed the moving records by level only, so with two moving plates the last-loaded lite and
+   full records won, whichever plate they came from. Sizes from the exported metadata (`measured`, bytes): mid plate lite
+   14,759,400 / full 58,909,048 = 0.2505; outer plate 37,013,196 / 147,949,184 = 0.2502; but outer lite against mid
+   full = 0.628, which is what 9f reads when the outer plate's 148 MB full set has not finished loading (slow under load).
+   Fixed in `fe_check.js` 9f: records grouped per file set; the reported numbers are the mid plate's set (what the
+   check meant before FE-MOVE3), and every set with both levels loaded must also be <= 0.30. Threshold unchanged; the
+   check is stricter (it now covers the outer plate's set too), not looser.
+   (b) `frame_ratio`: in 9e the "plain" frame drew the outer plates with FE-COCK's fixed field on the twin's 2,494-vertex
+   mesh, the "moving" frame with the 16,051-vertex lite display mesh. So the ratio measured a mesh swap as well as the
+   moving shader, and decision 20's 1.139 (margin 1 %) did not survive a loaded PC. Chosen: decision 16's preference
+   holds in baked mode too (`pickSummary`, one condition removed): the outer plates show the moving entry in both modes,
+   in baked mode its own reference load, which is FE-COCK's E40 rear stop solved on the 12-12 shape (peak 137.74 MPa,
+   FE-COCK's own 137.4 to 137.9 MPa, table above), on the same display mesh as in live mode, as the mid plates do. 9e
+   then compares the moving shader against mode 1 on the same meshes, which is what it was written to time.
+   Alternatives: a coarser outer display mesh (a re-solve, decision 20); show the outer plates' moving field only on
+   request (undoes decision 16, Gabriel's 12-12 ask); keep FE-COCK's field in baked mode (an older shape, sharp corner,
+   and a 6x lighter mesh in only one of the two frames the check compares). FE-COCK's field stays selectable by its load
+   case; its manifest entry and test are untouched.
+   Measured (session 12, 12-14, commit 14d0e49c, PC at 70 to 100 % CPU from other sessions, same SwiftShader page):
+   | run | frame_moving_ms | frame_plain_ms | frame_ratio | lite ratios (mid, outer) | selftest | page end |
+   |---|---|---|---|---|---|---|
+   | session 11, before this change (decision 20) | 754.6 | 662.5 | 1.139 | not reported per set | pass | under 600 s |
+   | session 12, this change | 775.0 | 713.5 | **1.086** (limit 1.15, margin 5.6 %) | **0.2505, 0.2502** (limit 0.30) | **pass**, 0 console errors | 636.7 s |
+   The plain frame grew by 51 ms (the outer display mesh is now drawn in both frames), the gap fell from 92 to 62 ms: what
+   is left is the moving shader on four plates. Every other selftest flag kept its value; the false ones are the five
+   false by design (decision 19). Run through a copy of the test with a 1500 s wait (`scratch/`, deleted), because the
+   test's own run the same hour stopped at its 600 s harness wait: page phases `before_9` 354.2 s (FIX-FETEX on main:
+   353.6 s), section 9 194 s, sections 10 to 11 88 s, end 636.7 s. Sections 1 to 8 take main's time; the time over 600 s is the load
+   (section 9's frames are about 10 % slower with four moving plates); on a quieter PC the page ended inside 600 s (session 11). The 600 s wait is harness time
+   and stays as it is (rule 6); a loaded PC can still stop the test there, as in FE-COCK and TWIN-GAB4's handoffs.
+
 ## CAD follow-up
 None. Session 4 asked for an R1.1 radius at the outline corner by the front screws; the 12-12 CAD already has R1.5
 there (decision 14). The old part STEP `OneDrive/PX2/STEP/SliderBody_OutPlateV2.step` (12-04 17:48) is older than the
