@@ -40,8 +40,16 @@ saved here). SolidWorks 2025 via the CAD toolbox; every save after `save_verifie
   corner is **not yet signed off**: section 2 and Next steps 1.
 - **POM spacers (queue review item):** `LimbClampSpacer` and its mirror are now POM Acetal Copolymer, black
   (0.779 → 0.873 g each).
-- **Not done this session: the LeftCam ledge fill (spec item 1b, GABRIEL_CAM_EDIT step 10).** Your LeftCam is at
-  6240.379 mm³ (steps 1-9 in, as the edit sheet expects); it was opened and closed untouched. Next session.
+- **LeftCam ledge fill (spec 1b, GABRIEL_CAM_EDIT step 10): done (continuation 1).** Backup first
+  (`PX2_backup_2026-12-14_BOW-CAD_run2_round2.zip`, `unzip -t` clean, holds LeftCam as it was). Built in your LeftCam
+  exactly as the sheet says, after `Loft_RunoutA_128_138`: `Sketch_LedgeFill` (fully defined: A on the lobe-wall
+  vertex, B'B and A'A perpendicular to that edge and 1.00 mm, A'B' parallel), `Boss_LedgeFill_45` (−z, 0.58 mm,
+  45° inward draft), `Fillet_LedgeFillEnd_R04` (2 edges), `Fillet_FlankWall_R01` (3 edges). Volume after each step
+  **6240.4393 / 6240.4475 / 6240.4473 mm³** against the sheet's 6240.4390 / 6240.4475 / 6240.4474 (all within
+  0.01), one body, 0 errors, **17.5357 g**. MirrorLeftCam rebuilt and saved (6240.4402 mm³: the same −0.0071 mm³
+  mass-property offset to the parent it had before). PX2 rebuilds with What's Wrong empty; no interference on the
+  pin or the bearing. The stress of this exact shape is FE-1212's trial 18 (349 MPa, margin 1.44; the new flank
+  round 247 MPa), simulated there, not re-run here.
 
 ## 2. LimbClamp blind-bore corner R0.5: FE
 
