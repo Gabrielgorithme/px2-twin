@@ -108,6 +108,30 @@ def _max_curvature(gmsh, dim: int, tag: int, n: int = 7) -> float:
         return 0.0
 
 
+def orient_flips(v: np.ndarray, f: np.ndarray, g: np.ndarray) -> np.ndarray:
+    """Which triangles to reverse so every closed body of a part is wound consistently with outward normals.
+
+    gmsh's triangles follow each surface's own parametrisation, and the sign getBoundary gives did not make them
+    consistent: 199 of 231 parts of the first 12-14 set had the wrong volume (the limb -9041 mm3 for +41393). `f` indexes
+    the per-face vertices `v`; `g` is the same triangles in gmsh's global node tags (shared along B-rep edges), so the
+    merged mesh is connected across faces: trimesh's fix_winding makes neighbours agree, fix_inversion turns each body
+    outward."""
+    import trimesh
+
+    tags, inv = np.unique(g.ravel(), return_inverse=True)
+    vm = np.zeros((len(tags), 3))
+    vm[inv] = v[f.ravel()]
+    m = trimesh.Trimesh(vertices=vm, faces=inv.reshape(-1, 3), process=False)
+    before = m.faces.copy()
+    trimesh.repair.fix_winding(m)
+    trimesh.repair.fix_inversion(m, multibody=True)
+    after = m.faces
+    same = np.zeros(len(before), dtype=bool)
+    for k in range(3):  # a cyclic rotation is the same winding
+        same |= (np.roll(before, k, axis=1) == after).all(axis=1)
+    return ~same
+
+
 def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0.5,
                 size_max_mm: float = 20.0, size_min_mm: float = 0.2, threads: int = 1,
                 circle_points: int = 32, fine_mm: dict[str, float] | None = None,
@@ -186,18 +210,18 @@ def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0
                 local = np.vectorize(idx.__getitem__)(tri)
                 if st < 0:
                     local = local[:, ::-1]
+                    tri = tri[:, ::-1]
                 rec["v"].append(xyz)
                 rec["f"].append(local + rec["n"])
+                rec.setdefault("g", []).append(tri)
                 rec["n"] += len(xyz)
         res = {}
         for nauo, r in out.items():
             if not r["f"]:
                 continue
             v, f = np.vstack(r["v"]), np.vstack(r["f"])
-            # outward normals: the enclosed volume must come out positive
-            a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
-            if float(np.einsum("ij,ij->i", a, np.cross(b, c)).sum()) < 0:
-                f = f[:, ::-1]
+            flip = orient_flips(v, f, np.vstack(r["g"]))  # consistent outward winding per closed body
+            f[flip] = f[flip][:, ::-1]
             res[nauo] = {"product": r["product"], "vertices": v, "faces": f}
         return res
     finally:

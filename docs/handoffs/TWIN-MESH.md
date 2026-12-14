@@ -1,4 +1,4 @@
-# TWIN-MESH: the twin's meshes from the 12-14 CAD (session 1)
+# TWIN-MESH: the twin's meshes from the 12-14 CAD (sessions 1-2)
 
 ## Plain summary
 - **The 12-13 cam is now the twin's cam.** FE-1212's cam edit (+1.13 % mass, Gabriel approved, in his CAD) is accepted
@@ -63,45 +63,67 @@ drawn_cam or cad01"` 3 passed. `tests/test_twin_consistency.py` not run yet (it 
 6. **Looks follow the CAD materials only.** DESIGN_LOCK's "all plates 7075" (12-14) waits for PLATE-FIX to set the CAD;
    the plates keep their 6061 look until then. The spacers stay the PLA-black look the CAD names.
 
+## Session 2 (12-14 evening)
+| Step | Result | Label |
+|---|---|---|
+| `tools/step_gmsh.py` `FINE_MM`: a 0.65 mm size cap (2π·3.5/32 = 0.687 mm) on the curved faces and edges of LeftCam / MirrorLeftCam only, through `gmsh.model.mesh.setSizeCallback` | first rebuild: 696 816 triangles, 20.55 MB, cams 0.0004 mm; but `export-all` stopped: "display mesh self-check failed for SliderBody_MidPlateV2#1: corner vertex 0.5023 mm > 0.1 mm from twin surface" | |
+| `tol_linear` in the gmsh fallback (Decision 10): every curved curve / surface capped at √(8·r·0.05 mm) from its largest sampled curvature, as cascadio's 0.05 mm chordal deflection | | |
+| `cad_sync cosmetic --record data/cad_sync/records/2026-12-14_safesource.json` (final set, commit 8d9f476d) | guard PASS; 231 parts, **811 044 triangles, GLB 23.37 MB** (12-12 cascadio 280 457 / 8.4 MB; gmsh 32/32 everywhere 2.29 M / 60.6 MB); frame check PASS 0.0003 mm; part map: **cam_left 0.0004 / cam_right 0.0006 mm, animated** (12-12: 0.0003), sear 0.0246, nut 0.298, lever 0.0033, midarm / carriage 0, limb tips 0.06, unassigned 0; trigger 1.58 mm not animated (12-12: 1.552, not animated either); viewer: 231 loaded, 0 missing, pose check 0.296 mm, ok | from CAD (mesh) |
+| `tools.twin_cushions --mesh px2_2026-12-14` (axis area-weighted, Decision 8) | rear 0.01° / front −103.97° / closer −92.67° (area-weighted on 12-12's mesh: 0.00 / −104.00 / −92.79) | from CAD (mesh) |
+| `checks.cam_outline --mesh px2_2026-12-14` | holes R4.995 / R3.493 (CAD R5 / R3.5); build string track vs CAD rim median **0.002 mm**, max 0.010 (12-12: 0.012 / 0.024); cable track vs rim median 0.405 mm (12-12: 0.013), p90 1.932 and max 4.552 unchanged: the 12-13 edit (fillets at the post roots) moved the cable-layer rim, not the string track | from CAD (mesh) |
+| `checks.slider_outlines --mesh px2_2026-12-14` | slot extremities within 0.018 mm of 12-12 | from CAD (mesh) |
+| `meshes/index.json` | all three builds → `px2_2026-12-14` (Decision 7) | |
+| `docs/cad_touch/twin_limb_overlap.py --offset --mesh build` → `docs/twin_mesh/limb_overlap_<build>.json` | p2_sized: **0.000 mm into the retainer crown**, 1.017-1.114 mm into the TPU pads (min 0.780); p2_pick: 0.000 mm, 1.005-1.101 mm (min 0.778). CAD-TOUCH on the old mesh: 0 / 0.76-1.10 | simulated pose on CAD mesh |
+
+### Decisions (session 2)
+7. **All three builds on `px2_2026-12-14`.** It is the CAD as it is now for each of them (CAD-SYNC2 and FE-1212 kept
+   one set for the three). `tests/test_fe_export.py` `FINAL` follows the default set, as FE-1212 did at the 12-12
+   switch: the pinned mesh id is a pinned reference of the acceptance line ("pinned references regenerated").
+8. **Cushion axis area-weighted** (`tools/twin_cushions.py`). The vertex PCA leaned with the mesher's vertex density:
+   the closer cushion came out −95.99° on cascadio's 12-12 mesh and −90.09° on gmsh's 12-14 mesh of the same solid.
+   Triangle centres weighted by area give −92.79° / −92.60° (rear and front agree within 0.02° either way). The
+   committed 12-12 map is left as it was (no build uses it any more, no test re-checks it).
+10. **The gmsh fallback honours `tol_linear` (0.05 mm), the tolerance cascadio was given.** Without it the set was
+   20.6 MB but its big arcs sagged up to 0.5 mm and the FE display self-check (0.1 mm) refused SliderBody_MidPlateV2.
+   Loosening that check was not an option (rule 6); 32 points per circle everywhere costs 60 MB. The sag cap costs
+   +16 % triangles (697 k → 811 k, 23.4 MB) and brings the slot outlines to 0.018 mm of the cascadio set.
+11. **Triangle winding made consistent per body in the gmsh fallback** (`orient_flips`: merge on gmsh's global node
+   tags, trimesh `fix_winding` + `fix_inversion`). The 23.4 MB set of commit 8d9f476d had **199 of 231 nodes more
+   than 2 % off their CAD volume, many negative** (limbs −9 041 mm³ for +41 393; cascadio's 12-12 set: 1 of 232 over
+   2 %, none negative, `docs/twin_mesh/mesh_volume_check.py`). Frame check, part map and viewer self-test do not see
+   winding; the FE beam mapping of the limbs did (419 vertices outside the section, a false 111.9 MPa twin peak for
+   68.8 MPa). The session-1 sets had the same fault. Commit 8d9f476d's set is superseded by the rerun below.
+9. **Cam size cap by product name, not a check change.** The alternative (a twin_partmap hole fit on the section
+   vertices that lie on the CAD circle) would change a check; the cap changes only the mesh, and costs +1 % triangles.
+
 ## Next steps
-Done and committed: the cam accept, both builds switched, the cam re-run, the gmsh fallback, the looks. Left:
-1. **Mesh set with the cam fit, at a sane size.** Session 1 ran the gmsh set twice more:
-   - 32 points per circle for both `MinimumCirclePoints` and `MeshSizeFromCurvature`: **cams fit** (residual 0.0001 /
-     0.0008 mm; 12-12: 0.0003), sear 0.0104 mm, nut 0.298, lever 0.0033, midarm/carriage 0, limb tips 0.06, unassigned
-     nodes 0, frame check PASS (0.0003 mm). But **2 294 044 triangles, GLB 60.6 MB** (12-12 cascadio: 280 457, 8.4 MB):
-     too heavy to commit (two copies in git) or to draw. Not committed.
-   - 32 points on circle edges only, surface curvature at 13 (the setting now in the code): 687 994 triangles, GLB
-     20.3 MB, frame check PASS, sear 0.0405 mm, nut 0.294, but **the cam fit fails again** (hole circles off radius in
-     the section: the cylinder interiors still follow the 13-point curvature size).
-   - Meshing everything at 13 and then `gmsh.model.mesh.clear` + `generate(2)` on the cam bodies only: gmsh crashed
-     (access violation). Reverted.
-   - **Next to try:** a per-volume size field (gmsh `Field` "Constant" with `VolumesList` = the two cam volumes,
-     `VIn` ≈ 2π·3.5/32 ≈ 0.7 mm, combined with the curvature size by a "Min" field set as background mesh; or
-     `gmsh.model.mesh.setSizeCallback` returning the smaller size inside the cams' boxes), so the cams get 32 points
-     per circle and the rest stays at the 20 MB setting. Or, cheaper still, refit only: twin_partmap's hole fit could
-     use the section's vertices that lie on the CAD circle, but that is a check change and not authorised here.
-   Run
-   `python -m tools.cad_sync cosmetic --record data/cad_sync/records/2026-12-14_safesource.json` (≈ 15 min meshing,
-   one thread; ~1.5 GB). Check `cam_left` / `cam_right` residual ≈ 0.0003 mm and `animated True` as in
-   `partmap_px2_2026-12-12.json`, unassigned nodes 0, frame check PASS. Session 1 left `data/meshes/px2_2026-12-14/`,
-   its web mirror, `partmap_px2_2026-12-14.json` and `data/cad_snapshots/2026-12-14_CAD-SYNC_export.json` uncommitted
-   (the 20 MB set without the cam fit); the next run overwrites them. Each run is ~4-5 min at the 20 MB setting
-   (~12 min at 32/32), one thread, ~1.5 GB. Always use `--record data/cad_sync/records/2026-12-14_safesource.json`
-   (the newest file by name, which `accept` defaults to, is that record too, but be explicit).
-2. **CAD-SYNC2's phase-2 files for the new set.** The 12-12 set got, after the cad_sync run (`git show bd748123
-   --stat`, `docs/cad/CAD-SYNC2/phase2_mesh_checks.py`): the cushions in the part map (`cushion_rear/front/closer`,
-   residual 0; None in the new map), `cam_outline_<mesh>.json` (the new cam shape the viewer draws) and
-   `slider_outlines_<mesh>.json`, plus an animate.js hook. Redo them for `px2_2026-12-14`, then switch index.json's
-   `builds` to it (cad_sync's mirror does that; session 1 reverted it because the cam fit had failed).
-3. **Viewer check.** The first run timed out warming p2_pick (600 s) with p2_sized building beside it at 100 % CPU.
-   The p2_pick and p2_sized builds are now in `scratch/twin_cache` of this worktree (cache keys of commit 1b0affee);
-   run the viewer check on a quiet PC.
-4. `python docs/cad_touch/twin_limb_overlap.py --offset --mesh build --build p2_sized` (and `--build p2_pick`): the
-   `--mesh build` option added here reads the set index.json maps the build to. Expect 0 mm into the crown, 0.76-1.10 mm
-   into the TPU (CAD-TOUCH, old mesh).
-5. `px2_twin/web/3d/test_limb_root_twin.py` alone on a quiet PC; then `tests/test_twin_consistency.py`.
-6. Visual check by numbers (colour keys from looks.js per product in the new parts.json; cam outline vs the record's
-   box), one screenshot for the acceptance line, pinned references regenerated by their own code (mesh-pinned tests:
-   `px2_twin/web/3d/test_view_mesh.py` and the parts.json readers), old vs new in this file.
-7. Note: gmsh's set has 2.1× the triangles of cascadio's (586k vs 280k at 13 points per circle; more at 32). If
-   `test_perf` objects, raise `size_max_mm` or lower `circle_points` only as far as the cam fit allows.
+State at the end of session 2 (12-15 00:40). Committed: the cam accept and builds (session 1); in `tools/step_gmsh.py`
+the cam size cap, `tol_linear` and the winding fix; `tools/twin_cushions.py` area-weighted axis;
+`docs/twin_mesh/mesh_volume_check.py`. **The committed `px2_2026-12-14` set (commit 8d9f476d, with its part map, cam
+and slider outlines and `index.json` → 12-14) is the badly wound one: it must be replaced, not used.**
+The winding-fixed run did finish (811 044 triangles, frame check PASS 0.0003 mm, cams 0.0004 / 0.0006 mm, sear
+0.0246, unassigned 0; volume check: 0 negative, median −1.27 %, 5-95 % −2.68 / +0.40 %, worst DetentWire −6.9 % on
+1.7 mm³), but it ran past midnight and cad_sync named it `px2_2026-12-15`; it was moved to `scratch/set_1215/` (not
+the CAD's date, not committed). Left:
+1. Rerun with the CAD's date (≈ 15 min, one thread, ~1.5 GB):
+   `python -m tools.cad_sync cosmetic --record data/cad_sync/records/2026-12-14_safesource.json --date 2026-12-14`.
+   Check the figures above, then `python docs/twin_mesh/mesh_volume_check.py` (expect 0 negative, |median| < 2 %).
+   Put all three builds in `meshes/index.json` back on `px2_2026-12-14` if cad_sync maps only p2_pick (Decision 7).
+2. `python -m tools.twin_cushions --mesh px2_2026-12-14 --build p2_pick`,
+   `python -m px2_twin.web.3d.checks.cam_outline --mesh px2_2026-12-14`,
+   `python -m px2_twin.web.3d.checks.slider_outlines --mesh px2_2026-12-14` (the numbers in the session-2 table are
+   from the wound set; geometry did not change with winding, so expect the same to ~0.01 mm). Commit.
+3. `python -m tools.fe export-all` (background, log). Both runs this session **stopped silently after the limb beam
+   fields** (no traceback, no summary line; the first one before that raised the MidPlateV2 self-check, fixed by
+   `tol_linear`). Run it in the foreground with `-X faulthandler` to see where it dies. Check the limb fields again: on
+   the wound set they had 419 vertices outside the section and a 111.9 MPa twin peak for 68.8 MPa
+   (`governing_peak.peak_gap_mm` 35.5, was 0.015). If the gmsh limb mesh still maps badly (interior vertices of the
+   sweep faces, 8 069 vertices against cascadio's 1 074 on section lines), cap the limbs by product the way the cams
+   are capped, or mesh the limbs' sweep faces with a transfinite/structured setting, before touching tools/fe.
+   Then `tests/test_fe_export.py` with `FINAL = "px2_2026-12-14"` (Decision 7).
+4. `python docs/cad_touch/twin_limb_overlap.py --offset --mesh build --build p2_sized --out docs/twin_mesh/limb_overlap_p2_sized.json`
+   and `--build p2_pick`. On the wound set: 0.000 mm crown, 1.005-1.114 mm TPU (CAD-TOUCH 0 / 0.76-1.10).
+5. `px2_twin/web/3d/test_limb_root_twin.py` (its patches sat on the 12-07/12-12 limb vertices; the limb mesh is new),
+   `tests/test_twin_consistency.py` (passed this session on the wound set),
+   `tests/test_line_endings.py tests/test_cad_sync.py tests/test_twin_partmap.py`, `px2_twin/web/3d/ws_v/a/test_va_look.py`.
+6. Visual check by numbers and one screenshot (session 1 item 6), old vs new in this file.
