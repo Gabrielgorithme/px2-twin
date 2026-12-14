@@ -48,7 +48,9 @@
     side of the rib), the sear stops by 46.8° at 600 N: 2.2° inside the leg's −49.0° reach, on the soft end of the
     TPU band. The pin passes fatigue at the real load (532 MPa at 408 N, against 743).
   - Still open for session 4:
-    - the TPU is at 0.48 strain at 408 N, against 0.40 for long life (needs a harder grade, or a wear-part rule);
+    - the TPU 95A sleeve is at 0.48 strain at 408 N (0.40 for long life) and at 0.695 at 600 N on the soft end of its
+      band (0.60 maximum). A grade whose compressive modulus measures 93-146 MPa passes both and keeps the pin under
+      743 MPa (`sear_elastomer_grade.json`); with TPU 95A's spread and no measurement the window is only 93-98 MPa;
     - a stock source for the 1.3 mm spring;
     - the rib's place checked in SolidWorks (the CAD export pack puts the leg at y +1.2..+2.4, so the rib at
       +0.8..+2.8).
@@ -335,6 +337,20 @@ Set-up:
 - What is left is the elastomer: 0.48 at 408 N against the 0.40 long-life value.
 - The 408 N design energy includes the soft-string factor EA 160 kN (×1.48). Without it the strain is about 0.41.
 
+**The elastomer stiffness the lead needs** (docs/trig_stops/sear_elastomer_grade.py → sear_elastomer_grade.json).
+Method: the lead's design energies through the same energy method, for a range of nominal moduli, each with TPU 95A's
+relative band (−33 % / +50 %). Energies `simulated`, elastomer data `assumed`.
+- TPU 95A as assumed (E_c 60) also breaks the 0.60 maximum at 600 N on the soft end of its band: 0.695 (nominal 0.59).
+- At a nominal E_c of 93.4 MPa:
+  - 408 N is at 0.40 strain (band 0.34-0.47);
+  - the pin is at 629 MPa, 732 at the band's stiff end (under 743);
+  - 600 N is at 0.49 (0.41-0.58, under 0.60), with the pin at 852 / 990 MPa (one static load, under Rm 1300);
+  - the sear stops by 44.8° at 600 N, 4.2° inside the reach.
+- Above 97.5 MPa nominal, the band's stiff end puts the pin over 743 at 408 N. So with TPU 95A's spread the window
+  is only 93.4-97.5 MPa.
+- With the sleeve's modulus measured (no band), the window is 93.4-146.2 MPa.
+- So a harder grade works only with its modulus measured on the printed sleeve itself (Next steps 3).
+
 **A modelling point that matters for any longer leg: the leg is a Ø1.2 wire, not a line**
 (`wire_model_uncut` in the same JSON).
 - TRIG-HW's leg model, used throughout this task, puts the leg's centreline on the sear. The wire's surface meets
@@ -441,7 +457,8 @@ Until then the sear keeps TRIG-HW's hard Ø2 pin, which breaks on the first load
       stock spring with a 0.58 mm longer leg), leaves the Tensioner and the plates' outline alone, and changes only the
       sear, which Gabriel machines himself.
     - Its dynamics pass with OD 6.5 (46.8° at 600 N, 2.2° inside the reach; pin 532 MPa at 408 N). What it still lacks
-      is an elastomer life argument at 408 N.
+      is the elastomer: life at 408 N and the 0.60 maximum at 600 N on the soft end. An elastomer whose modulus
+      measures 93-146 MPa covers both (sear_elastomer_grade.json).
 15. **The leg is modelled as a Ø1.2 wire when a longer leg is sized** (the sear's outline grown by 0.6 mm).
     - TRIG-HW's line model under-reads the reach of any leg longer than CAD-D5's 6.42 mm (7.0 mm wire: −49.0°, against
       −38.5° as a line).
@@ -483,13 +500,18 @@ Left: the sear stop as a small sear-and-spring design. Lead: a **stepped lobe**.
      coil fits its pocket: 0.99 mm free today, about 0.89 with OD 5.6.
    - Fallback without a new spring: today's d 1.2 spring with the 7.0 mm leg at the 1.5 balance. That means 32.33
      N·mm at the latch (rerun the twin rows) and 1184 MPa (0.54 Rm).
-3. **Elastomer.**
+3. **Elastomer** (§4, sear_elastomer_grade.json).
    - The lead's sleeve (TPU 95A OD 6.5, 7.7 mm in two pieces) is at strain 0.40 / 0.48 / 0.59 at 331 / 408 / 600 N
      (design energies, which include the EA 160 kN factor). At 408 N that is over the 0.40 long-life value.
-   - Choose one, with data:
-     - a harder grade (TPU 98A or 64D; source its compressive modulus; strain scales as E_c^−0.4 and force as
-       E_c^0.4, so keep the Ø3 pin ≤ 743 MPa at 408 N, 532 MPa today);
-     - or a wear-part rule (inspect after each session, spare sleeves), as the nut sleeve already has.
+   - On the soft end of TPU 95A's band, 600 N reaches 0.695, over the 0.60 maximum.
+   - Needed: a compressive modulus of 93.4-146.2 MPa, measured on the printed sleeve. That gives 0.40 at 408 N, at most
+     0.49 at 600 N, and the pin ≤ 743 MPa at 408 N. Unmeasured, with TPU 95A's spread, the window is 93.4-97.5 MPa.
+   - So:
+     - write a bench compression test of a printed sleeve on a Ø3 pin (a known load, the deflection read with a dial
+       gauge or calipers, the modulus from `stop_designs.solve_sleeve`'s law);
+     - print a harder grade (TPU 98A or 64D) and keep the one that measures inside the window;
+     - if none does, use a wear-part rule (inspect after each session, spare sleeves), as the nut sleeve has. That still
+       leaves the 600 N proof test over 0.60 on the soft end.
 4. **End to end.**
    - Session 3's last run already has the lead's leg, spring and split sleeve (variant `OD6.5_w7.7_wire7.0_d1.3`):
      deepest 46.8° at 600 N, 2.2° inside the 7.0 mm wire leg's −49.0° reach. Rerun `sear_stepped_lobe.py` with the
@@ -525,6 +547,7 @@ python docs/trig_stops/stops_recommended.py  # design F and lead L end to end, l
 python docs/trig_stops/twin_rows.py          # latch twin rows at the new stop angles (3 workers, about 3 min)
 python docs/trig_stops/sear_seat_scan.py     # session 3: 7.5 mm leg, leg-tracked sleeve scan, the other concepts (about 4 min)
 python docs/trig_stops/sear_stepped_lobe.py  # session 3: stepped-lobe lead end to end, springs, wire-model legs (about 3 min)
+python docs/trig_stops/sear_elastomer_grade.py  # session 3: elastomer stiffness the sear lead needs (seconds)
 ```
 The BAL-03 inputs (Tp 178.5 N, ex 0.927, k 192.1 N/mm, mu 82.6 g, string term 2.02 g, the follow fit) come from
 p2_pick's family solved at the nut kink 3.5236 (`px2_twin.sims.shot_dynamics` family_setup + simulate, 1 µs
