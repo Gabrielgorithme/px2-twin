@@ -227,6 +227,18 @@ export const feClosedInfo = (geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) => {
 function feCullBefore(renderer, scene, camera, geometry, object) {
   if (this.userData.feCull && renderer.properties.get(this).currentProgram) { this.side = THREE.FrontSide; object.onAfterRender = feCullAfter; }
 }
+// TWIN-FE-TIME: dispose the FE materials whose switch changed (three.js keeps every program a material compiled until
+// dispose), then compile their new program at once, mesh by mesh with the scene's lights, so the next frame already has
+// it and the back-face cull above applies from that frame on (no double-sided first frame after a switch).
+function feRecompile(mats) {
+  if (!mats.size) return;
+  const V = typeof window !== "undefined" ? window.PX2V : null, R = V?.S?.looks?.renderer, scene = V?.S?.looks?.scene, cam = V?.camera;
+  const ok = !!(R && scene && cam && typeof R.compile === "function");
+  const drawn = new Set(ok ? [...mats].filter((m) => R.properties.get(m).currentProgram !== undefined) : []); // compiled before: re-made now
+  for (const m of mats) m.dispose();
+  if (!drawn.size) return;
+  scene.traverseVisible((o) => { if (o.isMesh && drawn.has(o.material) && R.properties.get(o.material).currentProgram === undefined) R.compile(o, cam, scene); });
+}
 function feCullAfter(renderer, scene, camera, geometry, material) {
   if (material && material.userData?.feStress) material.side = THREE.DoubleSide;
 }
@@ -573,7 +585,9 @@ export class FEStressView {
   setEdgeAA(on) {
     this.edgeAA = !!on;
     const v = this.edgeAA && !feCheckPage() ? 1 : 0;
-    for (const m of this.mats.values()) { m.userData.fe.uFeEdgeAA.value = v; if (setFeDefine(m, "FE_EDGE", v === 1)) m.dispose(); }
+    const gone = new Set();
+    for (const m of this.mats.values()) { m.userData.fe.uFeEdgeAA.value = v; if (setFeDefine(m, "FE_EDGE", v === 1)) gone.add(m); }
+    feRecompile(gone);
   }
 
   // TWIN-GAB5 (Gabriel 12-12): "a display mode that shows the color relative to max stress for each part, so even the
@@ -635,12 +649,14 @@ export class FEStressView {
   // (3 at a shot sample: px2-fe-1, px2-fe-1m, px2-fe-2), not one more per variant (10, then 14 after the edge toggle).
   setLegendTrue(on) {
     this.legendTrue = !!on;
+    const gone = new Set();
     for (const m of this.mats.values()) {
       m.userData.fe.uFeTrue.value = this.legendTrue ? 1 : 0;
       let changed = setFeDefine(m, "FE_TRUE", this.legendTrue);
       if (m.toneMapped === this.legendTrue) { m.toneMapped = !this.legendTrue; m.needsUpdate = true; changed = true; }
-      if (changed) m.dispose();
+      if (changed) gone.add(m);
     }
+    feRecompile(gone);
   }
 
   // Shown fields with held regions: [{ part, regions }]
