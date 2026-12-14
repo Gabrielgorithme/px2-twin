@@ -1,31 +1,66 @@
-# PX2 Prototype 2: hardware shopping list (HW-BUY, 2026-12-14)
+# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14)
 
 Research only. Nothing was bought, put in a cart or signed into. Same rows as `shopping_list.csv`, which also has the
-full spec, the requirement from the sims and the search term for every line.
+full spec, the requirement from the sims, the search term and, for every line, `in_totals` and `second_pass_change`.
+The screws are in `screws_from_kits.csv`. The Excel copy is built from these CSVs by `make_xlsx.py`, which checks every
+price in the workbook against the CSVs.
 
-Prices are VAT-inclusive (TTC) and were read on 2026-12-14 from the product or search pages of amazon.fr, amazon.de,
-schraubenluchs.de and 123roulement.com, rendered in a headless Chrome. No account was used. Amazon shows "Livraison GRATUITE" on every line below unless a shipping cost is
-given. Three prices come from the listing's default variant, not the one to pick (marked "variant"): check them in
-the basket.
+Prices are VAT-inclusive (TTC) and were read again on 2026-12-14 on the product pages of amazon.fr and
+schraubenluchs.de, rendered in a headless Chrome. No account was used. Every Amazon.fr line in the totals has free
+delivery. Two prices are the listing's default variant, not the one to pick (marked "variant"): check them in the
+basket.
 
 Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already ordered), sear plates, roller, safety
 stop bolt, release block (7075, milled), eccentric bushes, every aluminium part, the iglidur W300 sliders, limbs,
 strings, TPU cushions, PLA spacers.
 
+## What changed (second pass, Gabriel 12-14)
+
+"No Amazon.de; one dowel length if it's cheaper; screws only listed; sear roller and safety bolt fixed in design;
+make my life easier and save me money."
+
+| Order | First pass (HW-BUY) | Second pass |
+|---|---|---|
+| B Amazon.fr | 279.42 € | **125.02 €** (free delivery on every line) |
+| B2 Amazon.de | 15.78 € | **gone**: P16 moved to order C |
+| C Schraubenluchs.de | 79.93 € | **77.25 €** (57.25 € items + 20.00 € shipping, assumed) |
+| D 123roulement.com | 18.57 € | **out of the totals**: sear needles, being redesigned (SEAR-BEARING) |
+| **All orders** | **393.70 €** | **202.27 €** (−191.43 €, −49 %); 2 orders instead of 4 |
+
+Where the 191.43 € went:
+
+| Change | Saving € |
+|---|---|
+| Screws come from your kits: the M3-M6 kit and the M2.5, M3, M4, M5 and M6 packs are out (F01, F04-F07: 9.09 + 34.46 + 36.30 + 11.98 + 6.42) | 98.25 |
+| The M2 cone-point set screw (F02) moves to the "maybe" list | 8.92 |
+| Sear roller needles (order D) and the safety's Ø0.8 detent wire (P05) are out of the totals until SEAR-BEARING / SAFE-SOURCE finish | 18.57 + 7.55 |
+| Ø3 dowels: one 3 x 40 stock (35.82) instead of 3x24, 3x28, 3x40 and the Amazon 3x10 (the 3x40 costs 0.30 more at the French 20 % VAT) | 21.11 |
+| Ø2 dowels: one 2 x 25 pack instead of 2x25 + 2x11 | 7.40 |
+| No Amazon.de: P16 5 x 36 from Schraubenluchs (order C pays its shipping anyway), 15.78 → 10.94 | 4.84 |
+| E-clips: BGS 8039 DIN 6799 kit 1.5-22, delivered free (11.78), instead of the SIO kit at 11.50 + 13.30 shipping | 13.02 |
+| Loctite 648 5 ml (13.08) instead of 638 10 ml (21.90): same job for m6 pins in reamed H7 holes (S10) | 8.82 |
+| Generic medium threadlocker 20 g (6.95) instead of Loctite 243 5 ml (9.99) (S11) | 3.04 |
+| Price re-read: P17 6 x 26 10.40 → 10.49 | −0.09 |
+| **Total** | **191.43** |
+
+Looked at and kept as they are: P04 Ø0.5 wire (the cheaper coils cost more delivered: 5.20 + 15.00, or stainless 302
+at 6.37 + 10.93 with about 6 % less force); P02 sear spring; P19 Ø2 rod; P24 drill (skip it if your drill set already
+has a spare 2.8). Rejected: QUARKZMAN bearing-steel 3 x 40 pins at 10.59 / 50 (58-62 HRC but ±0.02 on the diameter,
+not m6 / ISO 8734, so not for the press-fit pivots). Order C stays: no ISO 8734 Ø3 longer than 10, Ø5 or Ø6 is
+sold on Amazon.fr (the 1.4034 family offers Ø3 only in 6, 7 and 10).
+
 ## Totals
 
 | Order | Shop | What | Total TTC incl. shipping |
 |---|---|---|---|
-| B | Amazon.fr, one basket (several sellers) | everything except the lines below | **279.42 €** (266.12 € items + 13.30 € shipping on F03); + 16.64 € optional (P07, H01) |
-| B2 | Amazon.de | P16 dowel 5 x 36 (not on Amazon.fr) | **15.78 €** (10.92 + 4.86 shipping to France) |
-| C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowels 3x24, 3x28, 3x40, 6x26 (P10, P13, P14, P17) | **79.93 €** (59.93 € items + 20.00 € shipping, assumed: France rate not published) |
-| D | 123roulement.com (France) | 12 needle rollers 1 x 5.8, ground to 4.8 (P23, S9) | **18.57 €** (13.08 € items + 5.49 € shipping, assumed: rate not published) |
-| open | none found | P25 silver steel Ø4 (optional) | not priced |
-| A | AliExpress | nothing: P01 moved to Amazon.fr (same spring) | 0 |
+| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1, Ø1.5 and Ø2 dowels, Ø2 rod, drill, e-clips, retaining compound, threadlocker | **125.02 €** (free delivery on every line); + 16.67 € optional (P07, H01) |
+| C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3), 5 x 36, 6 x 26 | **77.25 €** (57.25 € items + 20.00 € shipping, assumed: the France rate is not published) |
+| out | being redesigned | sear roller needles and axle (P22, P23: SEAR-BEARING); safety bolt stock and detent wire (P25, P05: SAFE-SOURCE) | not counted |
+| out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
-All orders: 279.42 + 15.78 + 79.93 + 18.57 = **393.70 €** (shipping on C and D assumed, see the rows).
+All orders: 125.02 + 77.25 = **202.27 €** (shipping on C assumed).
 
-Tools (separate list, `TOOLS_LIST.md`): 158.19 € for all eight, 79.73 € for the three that can't be skipped.
+Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.73 € for the three that can't be skipped.
 
 ## Substitutions (flagged: Gabriel sees them before anything changes; nothing is applied to the CAD, the twin or a test)
 
@@ -34,12 +69,14 @@ Tools (separate list, `TOOLS_LIST.md`): 158.19 € for all eight, 79.73 € for 
 | S1 | P01 trigger return spring | De 4.0 long spring (spring steel) cut to free length 31.5 (ends closed and ground), instead of a De 3.8 spring that isn't sold (Amazon.fr and AliExpress searched again 2026-12-14). The listing doesn't give the pitch, so the active coil count n is **counted after cutting** and the piece is accepted only if n is 17.5-25.9 (procedure below the substitution table) | rate 68.1/n N/mm; F at L 24.66 = 465.6/n N, band 18.0-31 N (130-225 N·mm); F at L 21.87 = 655.5/n ≤ 37.5 N so τ ≤ 0.5 Rm (1224 MPa, n ≥ 17.5); solid (n+2)·0.7 ≤ 19.5 < 21.87. At n 22.4 (pitch 1.34, assumed): 20.8 N, τ 955 MPa = 0.39 Rm | Trigger halves: spring section of the channel 3.9 → 4.3 wide, 1.95 → 2.15 deep per half; walls 1.0 |
 | S2 | P02 sear spring | Stock 1.2 mm, 3-coil, 180° spring, OD 6 (Di 3.6 instead of 3.0), legs cut and re-bent | rate −12.5 %; latch torque set to 34.6 N·mm by the bend; closing at −30° ≈ 92 N·mm, ratio to the cocking push ≈ 1.38 (needs > 1); safety tooth clearance 1.06 → 0.76 | SearSpring model only |
 | S3 | P03 bolt-hold spring | 2 coils hand-wound from Ø1.0 music wire instead of 3 coils | 3 coils are 4.0 long, the gap is 3.5; 2 coils: 66 N·mm on the stop, 108.8 at full lift, σ 1328 MPa = 0.60 Rm, lift push 3.1 → 3.7 N | BoltHoldSpring model only |
-| S4 | dowels of non-standard length (P11, P13-P18, P20-P22) | next standard length, end ground to size (P14: 3 x 40 ground to 33, 7 mm off, since no 3x35 or 3x36 is offered) | strength unchanged | none |
+| S4 | every dowel | one stock length per diameter, each dowel cut to size from its own stock piece (second pass): Ø2 from 2 x 25, Ø3 from 3 x 40 (P14 33 is 7 mm off), Ø5 from 5 x 36, Ø6 from 6 x 26, Ø1 and Ø1.5 from x 16. Abrasive cut-off wheel, face squared on a diamond plate, edge broken | strength unchanged: same diameter and the same hardened ground surface; only the end is cut | none |
 | S5 | P19 BoltHold pivot | soft Ø2 rod with a filed e-clip groove instead of a hardened dowel | carries under 4 N | none |
-| S6 | F02 BoltHold stop screw | stainless cone-point M2x4 instead of 45H steel | it only sets the foot height against a dowel, under 4 N, locked with 243 | none |
-| S7 | F04 M3 screws | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30; M3x8 countersunk in grade 10.9 | the lock asks 12.9 only for the M4x12 countersunk (tensioner); M3 countersunk joints carry no quoted load case | none |
-| S9 | P23 sear needles | Ø1 x 5.8 needles (123roulement NRA-1X5.80) ground to 4.80 −0.05 each, in a fixture: Ø1.05 blind hole 4.80 deep in a steel block, lap the protruding end flat on a diamond plate, break the edge. No Ø1 x 4.8 is sold to private buyers (Rubix lists INA NRA1X4,8-G2 for trade accounts only) | 1 x 5.8 as bought does not fit: the roller is 5.00 wide in a 5.2 slot (CAD-D2), so the needle must be ≤ 5.0. Ground to 4.8 the contact is the same Ø1 x 4.8 as designed (heaviest needle 194 N, TRIG-FIX); the end is flat instead of crowned, harmless at trigger speed | none |
-| S8 | P11, P12, P15, P18, P20-P22 dowels | 1.4034 stainless, hardened and ground, ISO 8734 (type C, 460-560 HV) instead of steel type A | ISO 8734 type C is about Rm 1500-1800 MPa, above the 1300 MPa the lock and TWIN-12 use (3x27 crank pin 581 MPa = 0.45 of 1300) | none |
+| S6 | F02 / K02 BoltHold stop screw (from your kits, or the maybe list) | stainless cone-point M2x4 instead of 45H steel | it only sets the foot height against a dowel, under 4 N, locked with 243 | none |
+| S7 | F04 / K03-K08 M3 screws (from your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30; M3x8 countersunk in grade 10.9 | the lock asks 12.9 only for the M4x12 countersunk (tensioner); M3 countersunk joints carry no quoted load case | none |
+| S9 | P23 sear needles (pending: being redesigned in SEAR-BEARING, out of the totals) | Ø1 x 5.8 needles (123roulement NRA-1X5.80) ground to 4.80 −0.05 each, in a fixture: Ø1.05 blind hole 4.80 deep in a steel block, lap the protruding end flat on a diamond plate, break the edge. No Ø1 x 4.8 is sold to private buyers (Rubix lists INA NRA1X4,8-G2 for trade accounts only) | 1 x 5.8 as bought does not fit: the roller is 5.00 wide in a 5.2 slot (CAD-D2), so the needle must be ≤ 5.0. Ground to 4.8 the contact is the same Ø1 x 4.8 as designed (heaviest needle 194 N, TRIG-FIX); the end is flat instead of crowned, harmless at trigger speed | none |
+| S8 | P11, P18, P20, P21 (and P22 if kept) dowels | 1.4034 stainless, hardened and ground, ISO 8734 (type C, 460-560 HV) instead of steel type A | ISO 8734 type C is about Rm 1500-1800 MPa, above the 1300 MPa the lock and TWIN-12 use (3x27 crank pin 581 MPa = 0.45 of 1300). Second pass: P12 and P15 are now hardened steel DIN 6325, cut from the P14 stock | none |
+| S10 | C01 retaining compound | Loctite 648 (5 ml) instead of 638 (10 ml) | the pins are m6 in reamed H7 holes (Ø3: at most 0.008 mm clearance), inside 648's close-fit range (gap up to about 0.15 mm); no analysis uses a 638 strength | none |
+| S11 | C02 threadlocker | generic medium (blue) threadlocker, INBUS 20 g, instead of Loctite 243 | it only locks the BoltHold set screw and the eccentric bushes after setting; no load case uses it | none |
 
 **S1 acceptance (P01, do this before fitting the spring).** Same stock, so the rate depends only on the active coil count:
 k = G d⁴ / (8 D³ n) = 68.1 / n N/mm (G 81.5 GPa, d 0.70, D 3.30; `assumed` material). The pitch of the bought spring is not
@@ -73,66 +110,110 @@ If n is out of band, the same three checks still decide with the measured L0:
 | P02 | Sear spring | Torsion spring on pin D; it pushes the sear back under the nut when cocking and holds it at latch. | 1.2 mm wire, 3 coils, 180°, OD 6 (S2) | 1 / 10 | [B0CM937H4G](https://www.amazon.fr/dp/B0CM937H4G) | 10 | 17.66 (variant) |
 | P03 | Bolt-hold spring | Turns the bolt-hold arm down so its foot holds the bolt seated before the shot. | wound from P06, 2 coils on a Ø3 rod (S3) | 1 / from P06 | see P06 | - | - |
 | P04 | Music wire Ø0.5 | Trigger detent wire pressing on the bolt (CAD-D5). | piano wire 0.5 | 1 / 1 coil | [B00KSMAC1M](https://www.amazon.fr/dp/B00KSMAC1M) | 250 g | 21.99 |
-| P05 | Music wire Ø0.8 | Safety detent: the leg clicks into the safety bolt's grooves (Safe / Fire). | Chapuis FIP8, 0.8 mm | 1 / 1 | [B077X9Q8KH](https://www.amazon.fr/dp/B077X9Q8KH) | 19 m | 7.55 |
 | P06 | Music wire Ø1.0 | Wire for the bolt-hold spring. | Chapuis FIP10, 1.0 mm | 1 / 1 | [B00AKA9I44](https://www.amazon.fr/dp/B00AKA9I44) | 12.3 m | 8.00 |
-| P07 | Music wire Ø1.2 (optional) | Wind the sear spring to the exact design if P02 doesn't suit. | Chapuis FIP12, 1.2 mm | optional | [B00AKA9ITO](https://www.amazon.fr/dp/B00AKA9ITO) | 8.5 m | 7.65 |
-| P11 | Dowel 2 x 24 | Stop pins of trigger, sear and nut, and spring pins C and D. | 2 x 25 ISO 8734 1.4034, ground to 24 (S4, S8) | 4 / 10 | [B08194YYGF](https://www.amazon.fr/dp/B08194YYGF) | 10 | 7.40 |
-| P12 | Dowel 3 x 10 | Sear nose dowel (latch contact), limb-tip cross pins, other 3x10s. | 3 x 10 ISO 8734 1.4034 (S8) | 5 / 10 | [family, variant Ø 3x10](https://www.amazon.fr/dp/B082M3DCJT) | 10 | 7.40 |
-| P15 | Dowel 3 x 7.5 | Short Ø3 dowels. | from the P12 pack, ground to 7.5 (S4) | 2 / in P12 | with P12 | - | 0 |
-| P18 | Dowel 2 x 10 | BoltHold stop pin; the set screw rests on it to set the foot height. | 2 x 11 ISO 8734 1.4034, ground to 10 (S4, S8) | 1 / 10 | [family, variant Ø 2x11](https://www.amazon.fr/dp/B082M3DCJT) | 10 | 7.40 |
-| P22 | Dowel 2 x 7 | Axle of the sear roller. | from the P18 pack, ground to 7 (S4) | 1 / in P18 | with P18 | - | 0 |
+| P07 | Music wire Ø1.2 (optional) | Wind the sear spring to the exact design if P02 doesn't suit. | Chapuis FIP12, 1.2 mm | optional | [B00AKA9ITO](https://www.amazon.fr/dp/B00AKA9ITO) | 8.5 m | 7.68 (not in the total) |
+| P11 | **Ø2 dowel stock 2 x 25** | Covers every Ø2 dowel: the stop pins of trigger, sear and nut and spring pins C and D (P11, 4 x 24), the BoltHold stop pin (P18, 2 x 10) and the roller axle (P22, 2 x 7, pending). | 2 x 25 ISO 8734 1.4034 hardened and ground (S8); cut plan below | 6 / 10 | [B08194YYGF](https://www.amazon.fr/dp/B08194YYGF) | 10 | 7.40 |
+| P18 | Dowel 2 x 10 | BoltHold stop pin; the set screw rests on it to set the foot height. | cut from the P11 stock | 1 / in P11 | with P11 | - | 0 |
 | P19 | Ø2 rod | BoltHold pivot; the arm turns on it and an e-clip holds it on. | Ø2 stainless, cut to 10, groove Ø1.48 x 0.44 (S5) | 1 / 10 rods | [B0D17N6XCW](https://www.amazon.fr/dp/B0D17N6XCW) | 10 x 300 mm | 7.99 |
-| P20 | Dowel 1 x 9.3 | Locates the release block in the trigger. | 1 x 16 ISO 8734 1.4034, cut to 9.30 (hole drilled 1.10) | 1 / 10 | [B082M3DCJT](https://www.amazon.fr/dp/B082M3DCJT) (4 left on 12-14) | 10 | 7.40 |
-| P21 | Dowel 1.5 x 10 | Sear lock pin: ties the centre plate and both cheeks together. | 1.5 x 16 ISO 8734 1.4034, ground to the stack length (10-10.5) | 1 / 10 | [B08194C5DD](https://www.amazon.fr/dp/B08194C5DD) | 10 | 7.40 |
-| P24 | HSS drill Ø2.8 | Its shank is cut into the trigger plunger, which carries the spring force to the bolt. | HSS 2.8, shank cut to 5.0 | 1 / 10 | [B0CSK1SR69](https://www.amazon.fr/dp/B0CSK1SR69) | 10 | 6.29 |
-| F01 | M2.5 x 16 12.9 | Clamps the carriage head, spacer and plate (oiled, 0.57 N·m). | DIN 912 12.9 black kit, has 20 x M2.5x16 | 1 / kit | [B0GSXC241N](https://www.amazon.fr/dp/B0GSXC241N) | 300 pcs | 9.09 |
-| F02 | M2 x 4 cone-point set screw | BoltHold stop: sets the foot height over the bolt. | M2x4 cone point, stainless (S6) | 1 / 20 | [B08KH8PZ7B](https://www.amazon.fr/dp/B08KH8PZ7B) | 20 | 8.92 |
-| F03 | E-clip DIN 6799 size 1.5 | Holds the BoltHold arm on its pivot. | DIN 6799 assortment; check RS 1.5 is in it | 1 / kit | [B0CNQ2X45N](https://www.amazon.fr/dp/B0CNQ2X45N) | 300 pcs | 11.50 + 13.30 shipping |
-| F04 | M3 screws, nuts, washers (and the shared kit) | General M3 fixing (trigger halves, clamps, BoltHold bracket); the kit also gives M4x8, M6x16 and the nuts and washers of F05 and F07. | 12.9 black kit M3-M6, 8/12/16/20 mm; M3x30 12.9 x70 cut to 25; M3x8 countersunk 10.9 (S7) | 37 / 3 packs | [kit B09DPF562R](https://www.amazon.fr/dp/B09DPF562R), [M3x30 B0DY786PDJ](https://www.amazon.fr/dp/B0DY786PDJ), [M3x8 csk B0DKSH5G4R](https://www.amazon.fr/dp/B0DKSH5G4R) | 720 + 70 + 100 | 14.99 + 10.98 + 8.49 |
-| F05 | M4 screws | Riser, handle and plate bolts; 2 x M4x12 countersunk 12.9 hold the tensioner on the riser lip. | M4x14 12.9 x50; M4x30 12.9; M4x12 countersunk 12.9; M4x18 cut from kit M4x20 | 51 / 3 packs + kit | [M4x14 B0F1XK383Z](https://www.amazon.fr/dp/B0F1XK383Z), [M4x30 B0GDTBCLJ3](https://www.amazon.fr/dp/B0GDTBCLJ3), [M4x12 csk B0GYPYBN1K](https://www.amazon.fr/dp/B0GYPYBN1K) | 50 + 20 + 50 | 10.06 + 10.45 (variant) + 15.79 (variant) |
-| F06 | M5 x 50 | Bottom limb retainer bolts. | DIN 912 black carbon steel; grade not stated: check the 12.9 head marking | 2 / 50 | [B0G58MJRLF](https://www.amazon.fr/dp/B0G58MJRLF) | 50 | 11.98 |
-| F07 | M6 x 20 countersunk | Tensioner knob (DRY-FIX: M6x20 countersunk, 5 mm nut engagement); M6x16, nuts and washers come from the F04 kit. | M6x20 countersunk A2 (A2-70 allowed for the knob) | 2 / 5 | [B0DFYNH9BL](https://www.amazon.fr/dp/B0DFYNH9BL) | 5 | 6.42 |
-| C01 | Loctite 638 10 ml | Retains the pins bonded into the plates. | 638 | 1 / 1 | [B01N5WAZV5](https://www.amazon.fr/dp/B01N5WAZV5) | 10 ml | 21.90 |
-| C02 | Loctite 243 | Locks the BoltHold set screw and the eccentric bushes. | 243 | 1 / 1 | [B00D1KV23U](https://www.amazon.fr/dp/B00D1KV23U) | 5 ml | 9.99 |
-| H01 | Wood-handle sleeves (optional) | Only if the handles are wood: steel sleeves round the cross bolts. M4 nyloc nuts and the M6 insert are not priced. | tube 6 x 4, 304 | optional | [B09ZV6ZJSF](https://www.amazon.fr/dp/B09ZV6ZJSF) | 2 x 250 mm | 8.99 |
+| P20 | Dowel 1 x 9.3 | Locates the release block in the trigger. | 1 x 16 ISO 8734 1.4034, cut to 9.30 (hole drilled 1.10) | 1 / 10 | [B08193XZDV](https://www.amazon.fr/dp/B08193XZDV) (4 left on 12-14) | 10 | 7.40 |
+| P21 | Dowel 1.5 x 10 | Sear lock pin: ties the centre plate and both cheeks together. | 1.5 x 16 ISO 8734 1.4034, cut to the stack length (10-10.5) | 1 / 10 | [B08194C5DD](https://www.amazon.fr/dp/B08194C5DD) | 10 | 7.40 |
+| P24 | HSS drill Ø2.8 | Its shank is cut into the trigger plunger, which carries the spring force to the bolt. | HSS 2.8, shank cut to 5.0; skip if your drill set has a spare 2.8 | 1 / 10 | [B0CSK1SR69](https://www.amazon.fr/dp/B0CSK1SR69) | 10 | 6.29 |
+| F03 | E-clip DIN 6799 size 1.5 | Holds the BoltHold arm on its pivot. | BGS 8039 DIN 6799 assortment, sizes 1.5-22 | 1 / kit | [B000PTZA1K](https://www.amazon.fr/dp/B000PTZA1K) | 300 pcs | 11.78 |
+| C01 | Loctite 648 5 ml | Retains the pins bonded into the plates. | 648 high-strength retaining compound (S10) | 1 / 1 | [B00I8C6SA8](https://www.amazon.fr/dp/B00I8C6SA8) | 5 ml | 13.08 |
+| C02 | Medium threadlocker (blue) | Locks the BoltHold set screw and the eccentric bushes after setting. Skip if you have any blue threadlocker. | INBUS Freinfilet normal (S11) | 1 / 1 | [B0BN6B1Y84](https://www.amazon.fr/dp/B0BN6B1Y84) | 20 g | 6.95 |
+| H01 | Wood-handle sleeves (optional) | Only if the handles are wood: steel sleeves round the cross bolts. M4 nyloc nuts and the M6 insert are not priced. | tube 6 x 4, 304 | optional | [B09ZV6ZJSF](https://www.amazon.fr/dp/B09ZV6ZJSF) | 2 x 250 mm | 8.99 (not in the total) |
+
+Total in the basket (without the optional P07 and H01): 9.08 + 17.66 + 21.99 + 8.00 + 7.40 + 7.99 + 7.40 + 7.40 + 6.29
++ 11.78 + 13.08 + 6.95 = **125.02 €**.
 
 Not sourced: the M3 x 4 and M5 x 4 POM spacers (cut from scrap POM).
 
-## Order B2: Amazon.de (one item)
-
-| ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
-|---|---|---|---|---|---|---|---|
-| P16 | Dowel 5 x 33 | Rear carriage pin: carries the string load into the slider plates. | Ganter DIN 6325 5 m6 x 36 steel, ground to 33 (S4) | 1 / 10 | [B0D3F9TJ2D](https://www.amazon.de/dp/B0D3F9TJ2D) | 10 | 10.92 + 4.86 shipping to France |
-
 ## Order C: Schraubenluchs.de (Germany, ships to France in 4-6 working days)
 
-All four are Reyher DIN 6325 m6 hardened steel (DIN 6325 is replaced by ISO 8734, same pin). Prices read on each
-variant page on 2026-12-14, "inkl. 20 % USt", the same VAT rate as France. The shop does not publish a shipping rate
-for France (its table lists only Austria, 20.00 €): 20.00 € is assumed, to be confirmed at checkout.
+All three are Reyher DIN 6325 m6 hardened steel (DIN 6325 is replaced by ISO 8734, same pin): the load-bearing pivots
+stay hardened and ground. Prices read on each variant page on 2026-12-14. The shop charges the VAT of the delivery
+country: the 3 x 40 page showed 35.52 "inkl. 19 % USt" (German default), which is 35.82 at the French 20 %; the other
+two showed 20 %. The shop does not publish a shipping rate for France (its table lists only Austria, 20.00 €):
+20.00 € is assumed, to be confirmed at checkout. Smaller packs (10-50) are listed but "not available" for all three.
 
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
-| P10 | Dowel 3 x 24 | Pivot pins of the nut, sear and trigger, bonded into the plates; the parts turn on them. | DIN 6325 / ISO 8734 3 m6 x 24 hardened | 3 / 100 | [art. 60800340050-100](https://www.schraubenluchs.de/index.php?a=442899) | 100 | 5.99 |
-| P13 | Dowel 3 x 27 | Crank pin of the cocking lever. | 3 m6 x 28, ground to 27 (S4) | 1 / 100 | [art. 60800340052-100](https://www.schraubenluchs.de/index.php?a=442901) | 100 | 8.02 |
-| P14 | Dowel 3 x 33 | Lever pivot and front carriage pin (2 in the 12-07 BOM). | 3 m6 x 40, ground to 33 (S4) | 2 / 500 | [art. 60800340055-500](https://www.schraubenluchs.de/index.php?a=442904) | 500 | 35.52 |
-| P17 | Dowel 6 x 25 | The 6x25 dowels of the cams. | 6 m6 x 26, ground to 25 (S4) | 2 / 100 | [art. 60800340106-100](https://www.schraubenluchs.de/index.php?a=442955) | 100 | 10.40 |
+| P14 | **Ø3 dowel stock 3 x 40** | Covers every Ø3 dowel: lever pivot and front carriage pin (P14, 2 x 33), crank pin (P13, 1 x 27), pivot pins of the nut, sear and trigger (P10, 3 x 24), sear nose dowel and limb-tip cross pins (P12, 5 x 10), short Ø3 dowels (P15, 2 x 7.5). | DIN 6325 / ISO 8734 3 m6 x 40 hardened; cut plan below | 13 / 500 | [art. 60800340055-500](https://www.schraubenluchs.de/index.php?a=442904) | 500 (smallest offered) | 35.82 |
+| P10 | Dowel 3 x 24 | Pivot pins of the nut, sear and trigger, bonded into the plates; the parts turn on them. | cut from the P14 stock | 3 / in P14 | with P14 | - | 0 |
+| P13 | Dowel 3 x 27 | Crank pin of the cocking lever. | cut from the P14 stock | 1 / in P14 | with P14 | - | 0 |
+| P12 | Dowel 3 x 10 | Sear nose dowel (latch contact), limb-tip cross pins, other 3x10s. | cut from the P14 stock (now hardened steel, 550-650 HV, instead of 1.4034 at 460-560 HV) | 5 / in P14 | with P14 | - | 0 |
+| P15 | Dowel 3 x 7.5 | Short Ø3 dowels. | cut from the P14 stock | 2 / in P14 | with P14 | - | 0 |
+| P16 | Dowel 5 x 33 | Rear carriage pin: carries the string load into the slider plates. | DIN 6325 / ISO 8734 5 m6 x 36, cut to 33 (S4) | 1 / 100 | [art. 60800340090-100](https://www.schraubenluchs.de/index.php?a=442939) | 100 | 10.94 |
+| P17 | Dowel 6 x 25 | The 6x25 dowels of the cams. | 6 m6 x 26, ground to 25 (S4) | 2 / 100 | [art. 60800340106-100](https://www.schraubenluchs.de/index.php?a=442955) | 100 | 10.49 |
 
-The same range has 5 m6 x 36 at 10.85 € / 100 ([art. 60800340090-100](https://www.schraubenluchs.de/index.php?a=442939)):
-P16 can move here from Amazon.de, which drops one order and saves 4.93 € (see Decisions in `docs/handoffs/HW-BUY.md`).
-The DIZA listings on amazon.fr were "Currently unavailable" again on 2026-12-14; if they come back, P10-P17 can return
-to order B.
+Items 35.82 + 10.94 + 10.49 = 57.25 €, + 20.00 € shipping (assumed) = **77.25 €**.
 
-## Order D: 123roulement.com (France)
+## Dowels: one stock length per diameter, cut to size
 
-| ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
-|---|---|---|---|---|---|---|---|
-| P23 | Needle rollers Ø1 x 4.8 | Nine needles under the sear roller, so it rolls on the nut instead of sliding. | NRA-1X5.80 (Ø1 x 5.8), ground to 4.80 (S9) | 9 / 12 | [NRA-1X5.80](https://www.123roulement.com/accessoires/billes-aiguilles/aiguilles/nra-1x5.80) | per piece, 1.09 (1-19); generic brand, grade not stated | 13.08 |
+Every length is cut from one stock length per diameter. Each cut costs about 1 mm (kerf of a thin wheel plus grinding
+the face square). Each dowel is cut from its own stock piece, so it keeps the factory chamfer on one end and only the
+cut end needs its edge broken. There is plenty of stock: 13 of the 500 Ø3 pieces and 6 of the 10 Ø2 pieces. No length
+is too short to cut from its stock (the longest Ø3, 33, leaves 6 mm after the 1 mm cut).
 
-Shipping: not published on the shop's delivery page (Colissimo, 2-3 days); the La Poste 2026 rate for a 250 g parcel
-to a home, 5.49 €, is assumed.
-
-## Open: silver steel Ø4 (optional)
-
-| ID | Part | Purpose and mechanism | Spec | Qty | Status on 2026-12-14 |
+| Ø | Stock bought | Lengths needed (qty) | Stock pieces used | Cuts | Cost before → now (€) |
 |---|---|---|---|---|---|
-| P25 | Silver steel Ø4 h8, 330 mm | Stock for the cross-bolt safety, if Gabriel turns and hardens it himself. | 1.2210, annealed | 1 | No shop selling to private buyers shows a price (amazon.fr/.de, French searches). Lead: [Ameco 115CrV3 Ø4 h9 x 500](https://eshop.ameco.cz/products/en/1630/559/g1433/64700400/), prices after login. A hardened m6 dowel is no substitute: m6 in an H7 hole is a transition fit and the bolt must slide. |
+| 1 | 1 x 16, 10 pcs (Amazon) | 9.3 (1) | 1 of 10 | 1 | 7.40 → 7.40 |
+| 1.5 | 1.5 x 16, 10 pcs (Amazon) | 10-10.5 (1) | 1 of 10 | 1 | 7.40 → 7.40 |
+| 2 | 2 x 25, 10 pcs (Amazon) | 24 (4), 10 (1), 7 (1, pending) | 6 of 10 | 2 (the 24s are only ground 1 mm) | 14.80 → **7.40** |
+| 3 | 3 x 40, 500 pcs (Schraubenluchs) | 33 (2), 27 (1), 24 (3), 10 (5), 7.5 (2) | 13 of 500 | 13 | 56.93 (today 57.35) → **35.82** |
+| 5 | 5 x 36, 100 pcs (Schraubenluchs) | 33 (1) | 1 of 100 | 1 (or grind 3 mm) | 15.78 (Amazon.de) → **10.94** |
+| 6 | 6 x 26, 100 pcs (Schraubenluchs) | 25 (2) | 2 of 100 | 0 (grind 1 mm) | 10.40 → 10.49 |
+| | | | | **18 cuts** | **112.71 → 79.45** |
+
+Cheaper than the first pass for Ø2 and Ø3; Ø1, Ø1.5, Ø5 and Ø6 already had one length each. The Ø3 one-length option
+wins because the 3 x 40 pack of 500 (the only one sold) was already needed for the two 3 x 33 pins. Today's re-read
+of the old mix: 6.04 (3 x 24) + 8.09 (3 x 28) + 35.82 (3 x 40) + 7.40 (3 x 10) = 57.35 €.
+
+**How to cut a hardened dowel at home:** hold it in a vice with a wet rag round it, cut it with a thin (0.8-1 mm)
+abrasive cut-off wheel on an angle grinder or rotary tool, then square the face and break the edge on a diamond plate.
+A hacksaw won't cut it.
+
+## Being redesigned for stock hardware (out of the totals)
+
+| ID | Part | Status | Was |
+|---|---|---|---|
+| P22 | Sear roller axle 2 x 7 | Being redesigned for stock hardware; see SEAR-BEARING. If the axle stays, it is a spare piece of the P11 stock (no cost). | from the 2 x 11 pack |
+| P23 | Sear roller needles Ø1 x 4.8 (9) | Being redesigned for stock hardware; see SEAR-BEARING (a stock bearing may replace the roller and its needles). | order D, 123roulement NRA-1X5.80 ground to 4.80 (S9), 13.08 + 5.49 = 18.57 € |
+| P25 | Safety bolt stock Ø4 silver steel | Being redesigned for stock hardware; see SAFE-SOURCE. | no source found |
+| P05 | Safety detent wire Ø0.8 (Chapuis FIP8) | Being redesigned for stock hardware; see SAFE-SOURCE (the new safety may click on a stock plunger instead). If the wire stays: [B077X9Q8KH](https://www.amazon.fr/dp/B077X9Q8KH), 19 m, 7.55 €. | in order B |
+
+Those tasks update this list when they finish.
+
+## Screws from your kits (not to buy)
+
+Not in any order or total. The same rows are in `screws_from_kits.csv` and the "Screws from kits" sheet. Grade "as
+drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two lines need a specific grade.
+
+| Id | Size | Head | Grade | Qty | Where it goes |
+|---|---|---|---|---|---|
+| K01 | M2.5 x 16 | socket head ISO 4762 | **12.9** | 1 | Clamps the carriage head, spacer and plate (oiled, 0.57 N·m) |
+| K02 | M2 x 4 | cone-point set screw ISO 4027 | stainless or 45H | 1 | BoltHold arm stop: sets the foot height on the Ø2 stop dowel; lock it with threadlocker |
+| K03-K07 | M3 x 4 (1), x 6 (1), x 8 (6), x 16 (6), x 25 (4) | socket head ISO 4762 | as drawn | 18 | General M3 fixing: trigger halves, clamps, BoltHold bracket. Cut M3 x 4 and x 6 from an M3 x 8, and x 25 from a x 30, if the kit lacks them (S7) |
+| K08 | M3 x 8 | countersunk ISO 10642 | any steel grade (no load case quoted, S7) | 13 | Countersunk M3 joints in the BOM |
+| K09 | M3 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 5 + 3 | With the M3 screws |
+| K10-K13 | M4 x 8 (10), x 14 (8), x 18 (8), x 30 (6) | socket head ISO 4762 | as drawn | 32 | Riser, handle and plate bolts (cut x 18 from a x 20 if needed) |
+| K14 | M4 x 12 | countersunk ISO 10642 | **12.9** (HANDLES: margin 2.16 in 12.9, 1.26 in 8.8) | 2 | Hold the tensioner on the riser lip |
+| K15 | M4 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 9 + 8 | With the M4 screws |
+| K16 | M5 x 50 | socket head ISO 4762 | as drawn | 2 | Bottom limb retainer bolts |
+| K17 | M6 x 20 | countersunk ISO 10642 | **10.9 or better** (AS-SIZE-FE: margin 1.31 / 1.07 at 5 kN preload, 0.92 at 8 kN in 10.9; A2-70 gives about 0.5-0.6: no stainless) | 2 | Tensioner knob (DRY-FIX: 5 mm nut engagement; replaces the CAD's M6 x 16) |
+| K18 | M6 x 16 | socket head ISO 4762 | as drawn | 3 | Other M6 fixings in the BOM |
+| K19 | M6 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 2 + 2 | With the M6 screws |
+
+### Maybe: special screws your kits may not have (check your kits first)
+
+Priced, not in the totals. Buy only what your kits lack.
+
+| Id | What | Why it may be missing | Link | Pack | Price TTC |
+|---|---|---|---|---|---|
+| K02 | M2 x 4 cone-point set screw, stainless | cone-point M2 set screws are rare in kits | [B08KH8PZ7B](https://www.amazon.fr/dp/B08KH8PZ7B) | 20 | 8.92 |
+| K14 | M4 x 12 countersunk 12.9 (black) | countersunk screws in kits are usually 8.8, 10.9 or A2 | [B0GYPYBN1K](https://www.amazon.fr/dp/B0GYPYBN1K), pick M4x12 | 50 | 15.79 (variant) |
+| K01 | M2.5 x 16 12.9 | M2.5 is often missing from M3-M8 kits | [B0GSXC241N](https://www.amazon.fr/dp/B0GSXC241N) (kit, 20 x M2.5x16) | 300 | 9.09 |
+| K16 | M5 x 50 socket head | kits often stop at 30-40 mm | [B0G58MJRLF](https://www.amazon.fr/dp/B0G58MJRLF) (grade not stated: check the head marking) | 50 | 11.98 |
+| K17 | M6 x 20 countersunk 10.9 or 12.9 (not A2) | countersunk M6 is often missing, and kit countersunk screws are often A2 | [B0GYPYBN1K](https://www.amazon.fr/dp/B0GYPYBN1K), pick M6x20 (same 12.9 black listing as K14; if it has no M6x20, any ISO 10642 M6x20 marked 10.9 or 12.9) | 50 | 15.79 (assumed: listing's default-variant price, M6x20 variant not re-read, Amazon.fr refused automated reads 12-14) |
+
+All five: 61.57 € (all Amazon.fr, free delivery; they join basket B).
