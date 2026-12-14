@@ -1,4 +1,4 @@
-"""FE-MOVE3: the outer plate's stress over the whole cycle from the stations (moving_outplate_v1), every timeline sample.
+"""FE-MOVE3: the outer plate's stress over the whole cycle from the stations (moving_outplate_v2, the 12-12 STEP), every timeline sample.
 
 Per sample (p2_pick, 250 gr, EA 300, n 241, the twin's default timeline; forces from the sample, nothing re-solved):
   front pin  0.5 N1 on the front slot's lower wall at rear pin x + 20 (station path 0, share 0.5 = one side's whole normal)
@@ -40,7 +40,7 @@ A_G = math.atan2(*(G0 - P)[::-1]) - math.atan2(*(CP0 - P)[::-1])
 
 
 def load_stations():
-    cdir = settings()["cache"] / "moving_outplate_v1"
+    cdir = settings()["cache"] / "moving_outplate_v2"   # the 12-12 STEP (decision 14)
     meta = json.loads((cdir / "meta.json").read_text(encoding="utf-8"))
     z = np.load(cdir / "stations.npz")
     paths = [z[f"path_{i}"].astype(np.float64) for i in range(len(meta["paths"]))]
@@ -141,7 +141,7 @@ def field(meta, paths, s: dict) -> tuple[np.ndarray, dict]:
 def rear_stop(meta, paths, surf_nodes, s_ref, X, away) -> dict:
     """FE-COCK's E40 rear-stop load (pins at x -163.52 / -183.52, N1 478.3 / N2 -191.1 N at share 0.5 with mu 0.2, half
     the pivot reaction) through the stations, against (a) CalculiX on the station mesh with FE-COCK's uniform 3 mm flank
-    patches (the station study 5df67c46 itself) and (b) FE-COCK's own STEP solve 33468b24 (its mesh, interpolated)."""
+    patches (the station study itself, meta mesh_fe_key) and (b) FE-COCK's own STEP solve 33468b24 (its mesh, interpolated)."""
     from tools import fe
     from tools.fe.twin import interpolate
     rs = M3.fe_cock_loads()
@@ -164,11 +164,11 @@ def rear_stop(meta, paths, surf_nodes, s_ref, X, away) -> dict:
     d_piv = np.hypot(X[:, 0] - M3.PIVOT[0], X[:, 2] - M3.PIVOT[1])
     far = away & (d_pins > 6.5) & (d_piv > 4.5)
     out = dict(load="FE-COCK E40 rear stop", pivot_N_per_plate=round(float(np.linalg.norm(Fh)), 2), pivot_deg=round(th, 2))
-    for name, v in (("moving_field", vm_mv), ("station_study_ccx_5df67c46", vm_5), ("inhouse_same_load", vm_ref),
+    for name, v in (("moving_field", vm_mv), ("station_study_ccx", vm_5), ("inhouse_same_load", vm_ref),
                     ("fe_cock_33468b24_interpolated", vm_c)):
         p_, at = pk(v)
         out[name] = dict(peak_MPa=p_, at=at, u=round(p_ / M3.ALLOWABLE, 4))
-    for name, v in (("station_study_ccx_5df67c46", vm_5), ("fe_cock_33468b24_interpolated", vm_c)):
+    for name, v in (("station_study_ccx", vm_5), ("fe_cock_33468b24_interpolated", vm_c)):
         du = np.abs(vm_mv - v)[far] / M3.ALLOWABLE
         out[name]["moving_vs_this_peak_pct"] = round(100 * (out["moving_field"]["peak_MPa"] / out[name]["peak_MPa"] - 1), 2)
         out[name]["far_max_du"] = round(float(du.max()), 4)

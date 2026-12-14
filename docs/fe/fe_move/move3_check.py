@@ -2,7 +2,7 @@
 field max |du| <= 0.03, far-field peak and governing peak within 5 %), and the convergence numbers at the peak.
 
 Truth: move3.truth_case (plate + two iglidur W300 sliders in frictional contact, mu 0.2, slider pitch free, 0.5 N1 /
-0.5 N2 as bearing loads), solved on Winder (move3.py truth). Live: the stations (moving_outplate_v1) at the same
+0.5 N2 as bearing loads), solved on Winder (move3.py truth). Live: the stations (moving_outplate_v2) at the same
 sample's pins, built exactly as move3_cycle.field does for the pins (no pivot or latched load: the truth frames carry
 none). u = vm / 276 MPa on the station mesh's surface nodes (truth interpolated onto them).
 Far field: farther than 3.55 + 3.0 mm from the front contact and 4.55 + 5.0 mm from the rear contact (FE-MOVE's
@@ -35,7 +35,8 @@ GOV = dict(x=(-190.0, -178.0), z=(5.0, 13.0))
 # the outline's sharp inner corner near the front screws (frame 83's far-field worst vertex sits 0.6 mm below it):
 # each mesh's own surface-node peak within 1 mm is reported beside the interpolated du (FE-MOVE2 decision 6)
 CORNER = np.array([-3.31, 11.5, -0.35])
-EXTRA = [("truth_83_corner", 83, "truth mesh + h 0.25 ball r 2.5 at the corner (move3.CORNER_BALL)")]
+# Session 6: on the 12-12 STEP the corner has its R1.5 radius; the h 0.25 corner truth (6ec23434, old STEP) is not re-run
+EXTRA = []
 
 
 def live_pins(meta, paths, s) -> np.ndarray:

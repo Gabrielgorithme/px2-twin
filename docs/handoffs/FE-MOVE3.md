@@ -175,15 +175,32 @@ Outer-plate colours following the cocking in the twin: not exported yet (waits f
    quiet design and Gabriel's 23:15 word); the full numbers in the note (the text he asked not to have). Why: the existing
    quiet mark already does what Gabriel asked; the least change.
 
-## CAD follow-up (for Gabriel; his CAD is not edited)
-The inner corner of the outer plate's outline near the front screws has no machining radius in the plate CAD: a sharp
-vertical edge through the 2 mm thickness at x -3.31, z 0.0 frame B (y 10.5 to 12.5), edge 176 of
-`docs/fe/inputs/SliderBody_OutPlateV2_frameB.step` (the frame-B export of the 12-12 CAD, which CAD-SYNC2 accepted as
-unchanged for this pair). Files: `C:\Users\gabri\OneDrive\PX2\Components\SliderBody_OutPlateV2.SLDPRT` and its mirror
-`MirrorSliderBody_OutPlateV2.SLDPRT` (same folder; FE-COCK: exact mirror), in the outline sketch of the plate's profile.
-DESIGN_LOCK (Gabriel 12-03) asks for R1.1 there (R0.6 strict minimum; a relief instead if a square part sits in the
-corner). With the radius, the station study, the stations and the three slow-slide frames would be solved again and the
-approximate mark could go.
+14. **The outer plate is re-solved on its 12-12 shape, which has an R1.5 radius at the corner that failed frame 83**
+   (session 6). The export (`python -m tools.fe export-all`, after `git merge main`) stopped on the exporter's own
+   self-check 3: "corner vertex distance 0.7085 mm > 0.1 mm from twin surface". Four FE surface nodes, all at the
+   outline corner by the front screws, sat off the twin's 12-12 GLB; every other node was within 0.028 mm. Reason: the
+   twin's plate (mesh set px2_2026-12-12, tessellated from `PX2_2026-12-12_b.STEP`, and already px2_2026-12-07_final) has
+   an R1.5 arc there (twin vertices from (-4.92, 0) to (-3.43, -1.5), centre (-4.92, -1.5)), while FE-COCK's input
+   `docs/fe/inputs/SliderBody_OutPlateV2.step` is the part STEP of 12-04 17:48 (`OneDrive/PX2/STEP`), and the SLDPRT was
+   saved again at 12-04 20:25. The raw part STEP has a straight line (edge 176) at the corner; the 12-12 assembly STEP has
+   the arc (its volume is 1.2 mm3 larger, an R1.5 x 2 mm fillet is 0.97 mm3). So the "sharp CAD corner" of decisions 12
+   and 13 was a stale FE input, not the CAD: Gabriel's plate already follows his R1.1 rule there.
+   Done: `docs/fe/fe_move/geom1212.py` cuts the plate out of `PX2_2026-12-12_b.STEP` (frame B, read-only) into
+   `docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1212.step` (volume -0.031 % vs the twin, every coarse surface node within
+   0.025 mm of the twin, `geometry_check.json`); its slot walls sit at nominal (the old STEP read 1.2 um low), so
+   `DZ_STEP` becomes -1e-7 and the sliders still sit on the real walls. `move3.py` points at it with its own checkpoint
+   `move3_1212_ckpt.json` (`move3_ckpt.json` keeps sessions 1-5's keys on the old STEP), stations cache
+   `moving_outplate_v2`, and the station study, stations, the three slow-slide frames, the cycle peak case and the outer
+   stiffness case are solved again; supports, loads, mesh sizes and every limit unchanged.
+   Alternatives: widen or skip the exporter's 0.1 mm check (redefines a check: not allowed); export the field without the
+   display mesh (the moving mode needs it: "moving scaling needs the display mesh"); add the radius to the old STEP by hand
+   (a guess of Gabriel's geometry when his own 12-12 STEP has it). Why: the only route that passes the check unchanged,
+   the twin and the FE then show the same plate, and it removes the singular corner behind frame 83's miss.
+
+## CAD follow-up
+None. Session 4 asked for an R1.1 radius at the outline corner by the front screws; the 12-12 CAD already has R1.5
+there (decision 14). The old part STEP `OneDrive/PX2/STEP/SliderBody_OutPlateV2.step` (12-04 17:48) is older than the
+SLDPRT (12-04 20:25); anything else still reading it reads the sharp corner.
 
 ## Next steps
 Done in session 5: decision 13 (the coordinator's option (a) with Gabriel's 23:15 word on the mark), the CAD follow-up
