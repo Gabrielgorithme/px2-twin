@@ -1,33 +1,34 @@
-# HW-BUY: hardware shopping list (session 1, 2026-12-14)
+# HW-BUY: hardware shopping list (sessions 1-3, 2026-12-14)
 
 ## Plain summary
 
-What's done:
-
-- **Parts list.** Every spring and bought hardware part of Prototype 2 is listed, taken from the 2026-12-07 CAD BOM,
-  the design lock and the handoffs: 33 lines in `docs/procurement/SHOPPING_LIST.md` and `shopping_list.csv`. Each line
-  has its purpose, spec, quantity, a link and the spring forces the sims need.
-- **Tools list.** Kept apart: 10 lines in `TOOLS_LIST.md` and `tools_list.csv`.
-- **Where to buy.** Almost everything comes from Amazon.fr, the first source on Gabriel's list. Only the trigger spring
-  comes from AliExpress. The 1 x 4.8 needle rollers come from a French site: they aren't on Amazon or AliExpress in that
-  length. The silver-steel stock for the safety bolt has no source yet.
+- **What's on the list.** Every spring and bought hardware part of Prototype 2: 33 lines in
+  `docs/procurement/SHOPPING_LIST.md` and `shopping_list.csv`. Each line has its purpose, spec, quantity, link, pack,
+  price and the spring forces the sims need. The tools are a separate list (`TOOLS_LIST.md`, `tools_list.csv`).
+- **Prices (session 3).** Read on 2026-12-14 on amazon.fr and amazon.de in a headless Chrome. No account, cart or
+  personal data was used.
+  - Amazon.fr basket: **279.42 €** incl. shipping (only one line pays shipping, 13.30 €), plus 16.64 € optional.
+  - Amazon.de: **15.78 €** (one dowel, 5 x 36, incl. shipping to France).
+  - Tools: **158.19 €** for all eight; 79.73 € for the three that can't be skipped.
+  - AliExpress: nothing. The trigger spring is on Amazon.fr too.
+- **Still open: six lines, one European order.** These are the hardened dowels 3x24, 3x28, 3x35 and 6x26, the
+  1 x 4.8 needle rollers and the Ø4 silver steel. Their Amazon listings (fr and de) have no offer today. The European
+  shops that may stock them (Galaxus, Rubix, 123roulement) refuse automated reads. Gabriel or a session with a real
+  browser has to read those prices. Ordering isn't urgent: Prototype 2 is months of machining away.
 - **Springs: none of the three can be bought exactly as designed.**
-  - Trigger spring: no 0.7 x 3.8 mm spring was found anywhere. A 0.7 x 4.0 long spring cut to length gives the same
-    force, but the spring channel in the trigger halves must widen 3.9 → 4.3.
-  - Sear spring: a stock 1.2 mm 3-coil spring fits after its legs are bent, at 12.5 % less stiffness, which still
-    passes.
+  - Trigger spring: no 0.7 x 3.8 spring is sold (Amazon and AliExpress searched again). A 0.7 x 4.0 long spring cut to
+    length gives the same force, but the trigger halves' spring channel must widen 3.9 → 4.3.
+  - Sear spring: a stock 1.2 mm 3-coil spring fits once its legs are bent. It is 12.5 % less stiff and still passes.
   - Bolt-hold spring: as specified (3 coils) it is 0.5 mm too long for its gap. Two coils hand-wound from 1 mm piano
     wire fit and give the same holding force.
-- Nothing was applied to the CAD, the twin or a test.
-
-What's not done: the prices. No browser tool was available in this session. Amazon.fr answered automated reads with
-HTTP 503, AliExpress pages came back empty, RS France returned 403, and Gutekunst's shop doesn't sell to private
-buyers. The links come from public search listings. The VAT-inclusive prices, shipping to France and order totals need
-a session with the browser pane or Claude in Chrome (Next steps).
+- **Other swaps.** Small dowels in hardened stainless ISO 8734 (stronger than the lock assumes). A few screws are cut
+  to length or bought in a lower grade where no load case asks for 12.9. Nothing was applied to the CAD, the twin or a
+  test.
 
 Labels: spring forces and torques are from the sims (TRIG-HW, BOLT-G: `simulated`). Substitute spring rates and
 stresses are hand calculations (`assumed` material: G 81.5 GPa, E 206 GPa, Rm from EN 10270-1 DH). The bolt-hold coil
-size and gap were measured on the CAD mesh `data/meshes/px2_2026-12-12/px2.glb`.
+size and gap were measured on the CAD mesh `data/meshes/px2_2026-12-12/px2.glb`. Prices were read on the pages
+(`measured`, 2026-12-14). Three of them are the listing's default variant (P02, F05 x2), marked "variant".
 
 ## Required spring forces (from the sims)
 
@@ -65,12 +66,37 @@ size and gap were measured on the CAD mesh `data/meshes/px2_2026-12-12/px2.glb`.
    - No CAD change. Hardened ISO 8734 is kept everywhere (lock §4).
 5. **BoltHold pivot cut from soft Ø2 304 rod (S5).**
    - A hardened dowel can't be grooved for the e-clip with hobby tools, and the pivot carries under 4 N.
-6. **All bought screws 12.9 black alloy steel.**
-   - This matches the CAD's "Alloy Steel" and HANDLES' 12.9 requirement for the M4x12 countersunk screws (margin 2.16
-     against 1.26 in 8.8).
+6. **Bought screws are 12.9 black alloy steel, with three exceptions where the lock asks nothing (session 3).**
+   - 12.9 matches the CAD's "Alloy Steel" and HANDLES' 12.9 requirement for the M4x12 countersunk screws (margin 2.16
+     against 1.26 in 8.8). Those stay 12.9.
+   - Exceptions: the M3x8 countersunk in 10.9 (S7); the M6x20 countersunk knob screws in A2 (the F07 spec already allows
+     A2-70); the M2x4 stop set screw in stainless (S6). The M5x50 listing doesn't state its grade: check the head
+     marking.
    - Head types follow the BOM names. Socket head is assumed where the name doesn't say.
 7. **The knob screws are M6x20 countersunk (DRY-FIX), not the CAD's M6x16.**
 8. **Plunger cut from a Ø2.8 HSS drill shank.** This is the TRIG-HW "drill blank" made from something sold on Amazon.
+9. **Trigger spring bought on Amazon.fr, not AliExpress (session 3).**
+   - The Amazon.fr listing B0DGQBSWB2 is the same S1 spring (spring steel, d 0.7 x OD 4 x 300 mm, 2 pieces, 9.08 €), so
+     Gabriel's order (Amazon first) puts it there. Order A (AliExpress) is now empty.
+   - AliExpress was searched again for 0.7 x 3.8: only 300 mm long springs in OD 3-6 and SUS304 short springs. S1 stands.
+10. **Small dowels in 1.4034 hardened and ground ISO 8734 (S8), not steel type A.**
+    - The DIZA steel family the session 1 links pointed to has no offer on Amazon.fr (12-14). The 1.4034 family
+      (B082M3DCJT, 7.40 € per 10, every size) is ISO 8734 type C, 460-560 HV, about Rm 1500-1800 MPa, which is above the
+      1300 MPa the lock (§4, dowel line) and TWIN-12 use. So it meets the lock's "hardened ISO 8734" rule.
+    - It covers P11, P12, P15, P18, P20, P21, P22. One 3x10 pack serves P12 and P15. One 2x11 pack serves P18 and P22.
+    - Alternatives: AliExpress GB119 "45#" hardened pins (hardness unstated, not ISO 8734); 304 pins (soft, ruled out by
+      the lock).
+    - The family has no 3x24, 3x28, 3x35, 5x35 or 6x26. Those go to the open European order (C+D).
+11. **The F04 and F05 screws come from one 12.9 M3-M6 kit plus single-size packs; odd lengths are cut down (S7).**
+    - The two per-size kits session 1 linked have no offer. The 720-piece 12.9 kit (14.99 €, 8/12/16/20 mm, with nuts
+      and washers) covers M3x8, M3x16, M4x8, M6x16 and every nut and washer. Single packs: M3x30 (cut to 25), M4x14,
+      M4x30, M4x12 countersunk 12.9. The one M3x4 and one M3x6 are cut from kit M3x8, and M4x18 from kit M4x20.
+    - Alternative: one pack per size (about 10 € each, 15 sizes, about 150 €) for parts worth cents.
+12. **Prices read with headless Chrome (session 3).**
+    - Sessions 1 and 2 had no browser tool, and plain fetches got 503 or 403. The PC's own Chrome in headless mode
+      (`--headless=new --dump-dom`, a throwaway profile in the session scratchpad, no sign-in, 30 s timeout per page)
+      renders amazon.fr, amazon.de and AliExpress search pages.
+    - Galaxus, Rubix France, 123roulement search and eBay.fr still refuse it or return no products.
 
 ## Findings for other tasks
 
@@ -78,40 +104,22 @@ size and gap were measured on the CAD mesh `data/meshes/px2_2026-12-12/px2.glb`.
   3.5 gap.
 - Gutekunst (federnshop.com): "Kein Verkauf an Privatpersonen" (no sales to private individuals). Their prices are net.
 
-## Next steps (status continue)
+## Next steps
 
-What's done: parts and specs, requirements, substitutions and their checks, tools, links, grouping plan. Files:
-`docs/procurement/*`. The CSVs were generated by a script kept in the session scratchpad; edit the CSVs directly.
+Done: every line has a spec, purpose, sim requirement and link; 27 lines and all 8 tools have a price read on the page
+(2026-12-14); orders grouped (Amazon.fr basket B, one Amazon.de item B2, one open European order C+D).
 
-What's left (needs the browser pane `mcp__Claude_Browser__*` or Claude in Chrome):
+Left, all in the open order C+D of `SHOPPING_LIST.md`:
 
-1. Open each `link` in `shopping_list.csv` and `tools_list.csv`. Read the VAT-inclusive price, pack and shipping to
-   France, and pick the variant named in `pack` / `spec`. Fill `price_eur_ttc` and `shipping_fr`, and set `date_seen`.
-2. Where a link is a search page, pick the first listing that matches the spec, and replace the link with its `/dp/`
-   URL.
-3. Check whether a 0.7 x 3.8 compression spring exists on AliExpress (decision 1). Check whether a 1.2 mm 3-coil
-   torsion spring with OD ≤ 5.4 exists (it would make S2 unnecessary).
-4. Check that Rubix France sells to private buyers (P23), and whether it stocks 1.2210 Ø4 silver steel (P25). If not,
-   find one European shop for both.
-5. Total orders A, B, C (and D) in both markdown files and give the grand total.
+1. Read a price for the hardened ISO 8734 dowels 3x24 (P10), 3x28 (P13), 3x35 (P14) and 6x26 (P17), the INA NRA1X4.8
+   needles (P23) and 1.2210 Ø4 silver steel (P25), ideally all from one shop. Try Galaxus first (DIN 6325 3x24 seen in
+   a snippet at about 0.44 € each, 100 pcs), then Rubix France or 123roulement. These sites refused headless Chrome and
+   plain fetches, so this needs a real browser (the browser pane or Claude in Chrome) or Gabriel.
+2. Recheck the DIZA listings on amazon.fr (B086DJN6Z4 and family). If they come back, P10-P17 return to basket B.
+3. In the basket, confirm the three "variant" prices (P02 1.2x6 180°; F05 M4x30 and M4x12 countersunk).
 
-### Session 2 (2026-12-14, 00:53-01:10): still no browser
-
-- This session had no browser tool either: no browser pane and no Claude in Chrome.
-- Fetching pages by script failed again:
-  - amazon.fr /dp/ pages: HTTP 503, twice each.
-  - 123roulement.com: HTTP 403.
-  - galaxus.at: timed out.
-- Only web-search snippets came back. They are leads, not prices read on the page, so none went into the CSVs:
-  - **Trigger spring (decision 1).** Searches turned up no 0.7 x 3.8 spring. Long 0.7 x 4.0 springs (120-305 mm) are a
-    common stock item (an eBay listing in 304 stainless; the AliExpress variant tables offer OD 4-11). S1 stands.
-  - **Hardened 3 x 24 dowels.** Galaxus (AT) lists DIN 6325 3 m6 x 24 hardened at about 0.44 EUR each incl. VAT, in
-    packs of 100. Galaxus is a European fallback if Amazon.fr has no DIZA 3 x 24 listing.
-  - **Not usable.** The RS PRO 3 x 24 pin (fr.rs-online.com, 5.20 EUR a bag) is mild steel, not ISO 8734 hardened, so
-    lock §4 rules it out.
-  - **Needles.** 123roulement.com (FR) sells INA NRA needle rollers. No snippet showed the 1 x 4.8 size. It is the
-    French fallback to check next to Rubix France (P23).
-  - **Rubix France.** No page says whether it sells to private buyers. Still open.
-- **What the next session needs.** Steps 1-5 above can only be done with a browser tool enabled. Without one, a
-  third session will hit the same wall. The orchestrator should start this task only in a session that has
-  `mcp__Claude_Browser__*` or `mcp__claude-in-chrome__*` available.
+To repeat a price read: the scratchpad scripts are not kept. The method is
+`chrome.exe --headless=new --disable-gpu --user-data-dir=<scratch profile> --lang=fr-FR --virtual-time-budget=6000
+--dump-dom <url>`, run with a 30 s timeout and killed by PID. Prices are in `"priceAmount":` (product pages) or
+`a-offscreen` (search cards). Delivery is in `data-csa-c-delivery-price`. "No offer" shows as no `priceAmount`
+together with "Actuellement indisponible". Never record the delivery location the page shows.
