@@ -97,9 +97,12 @@ def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0
         gmsh.model.occ.synchronize()
         # at least `circle_points` per full circle: at 13 (tol_angular 0.5) the chords of the mesh sections put the cam's
         # R3.5 / R5 holes 0.1-0.15 mm under radius and twin_partmap's hole fit (|dr| < 0.1) fails; 32 points sag 0.48 % (0.024 mm on R5)
-        n_circ = max(circle_points, int(math.ceil(2 * math.pi / tol_angular)))
-        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", n_circ)
-        gmsh.option.setNumber("Mesh.MinimumCirclePoints", n_circ)
+        # TWIN-MESH session 1: 32 for both options fitted the cams (residual 0.0001 / 0.0008 mm) but made 2.29 M
+        # triangles (60 MB GLB, 12-12 cascadio set 280 k / 8.4 MB). Now 32 on circle edges only, surface curvature at
+        # the angular tolerance's 13 points: NOT YET RUN, the next session checks the cam fit and the size.
+        n_curv = max(6, int(math.ceil(2 * math.pi / tol_angular)))
+        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", n_curv)
+        gmsh.option.setNumber("Mesh.MinimumCirclePoints", max(circle_points, n_curv))
         gmsh.option.setNumber("Mesh.MeshSizeMax", size_max_mm)
         gmsh.option.setNumber("Mesh.MeshSizeMin", size_min_mm)
         gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0)

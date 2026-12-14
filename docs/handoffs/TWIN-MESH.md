@@ -65,8 +65,15 @@ drawn_cam or cad01"` 3 passed. `tests/test_twin_consistency.py` not run yet (it 
 
 ## Next steps
 Done and committed: the cam accept, both builds switched, the cam re-run, the gmsh fallback, the looks. Left:
-1. **Mesh set with the cam fit.** `tools/step_gmsh.py` now meshes at ≥ 32 points per circle (sag 0.024 mm on R5; the
-   part map's hole fit needs |Δr| < 0.1 and Kåsa residual < 0.02). Run
+1. **Mesh set with the cam fit, at a sane size.** Session 1 ran the gmsh set twice more:
+   - 32 points per circle for both `MinimumCirclePoints` and `MeshSizeFromCurvature`: **cams fit** (residual 0.0001 /
+     0.0008 mm; 12-12: 0.0003), sear 0.0104 mm, nut 0.298, lever 0.0033, midarm/carriage 0, limb tips 0.06, unassigned
+     nodes 0, frame check PASS (0.0003 mm). But **2 294 044 triangles, GLB 60.6 MB** (12-12 cascadio: 280 457, 8.4 MB):
+     too heavy to commit (two copies in git) or to draw. Not committed.
+   - Now in the code (not yet verified when this was written; see the closing note): 32 points on circle edges only,
+     surface curvature at 13 points. Target: cams fit as above and the GLB near the 12-12 size (≤ ~20 MB). If the cam
+     fit fails at that setting, mesh the cam bodies alone finer (a per-volume size field on LeftCam/MirrorLeftCam).
+   Run
    `python -m tools.cad_sync cosmetic --record data/cad_sync/records/2026-12-14_safesource.json` (≈ 15 min meshing,
    one thread; ~1.5 GB). Check `cam_left` / `cam_right` residual ≈ 0.0003 mm and `animated True` as in
    `partmap_px2_2026-12-12.json`, unassigned nodes 0, frame check PASS. If the session-1 run of this command left
