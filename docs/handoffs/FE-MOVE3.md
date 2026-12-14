@@ -269,6 +269,11 @@ Outer-plate colours following the cocking in the twin: exported (SliderBody_OutP
    Measured (session 11, 12-14): 1.139, inside the expected range and under 1.15 (margin 0.011, 1 %), whole selftest
    `pass: true`, no console errors. So step (c) is not needed: decision 16 stays, and the outer plates keep showing
    the moving field in live mode.
+   `test_perf.py` on the same code (shader shared with the mid plates): first run at 09:40-09:50 failed on desktop
+   `fe_on_vs_off` 1.2134 (254.7 / 209.9 ms, limit 1.15) with the PC at 98 to 100 % CPU (another session held the
+   browser lock 219 s before it); waited for a quiet PC (CPU 81 to 100 % from 09:53 to 10:13, 57 % at 10:16), re-run
+   10:17-10:30: 5 of 5 passed. Taken as load, as in decision 18 (that ratio has read 1.09 to 1.20 on main, and the
+   harness measures the baked fields, which this change does not touch). No code, test or limit changed.
 
 ## CAD follow-up
 None. Session 4 asked for an R1.1 radius at the outline corner by the front screws; the 12-12 CAD already has R1.5
@@ -276,22 +281,19 @@ there (decision 14). The old part STEP `OneDrive/PX2/STEP/SliderBody_OutPlateV2.
 SLDPRT (12-04 20:25); anything else still reading it reads the sharp corner.
 
 ## Next steps
-Session 10 (12-14): decision 20. The shader row-scan fix is committed (b4ee3705), not yet measured in the browser.
-FE results, tables, export and every other check stand, and nothing needs re-solving (cache keys below).
-1. With the PC under about 80 % CPU and at least 4 GB of free commit, run alone, in the background, with a timeout of 45 min or more
-   (the browser lock can wait 18 min): `python -m pytest px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest -x -q -s -p no:cacheprovider > scratch/st.log 2>&1`.
-   The app server warms from its disk cache in about 1 min now, so no hand warm-up is needed.
-2. Read `frame_ratio`, `frame_moving_ms`, `frame_plain_ms`, `moving.synthetic.cases[].max_abs_err` (< 2e-4) and
-   `probe_full` / `probe_lite` (expected back at about 1e-7, as on bf2a6dbb), and fill the last row of decision 20's table.
-3. If the ratio is still over 1.15: step (b) is out (decision 20), so the next step is (c), reversing decision 16 (one
-   line in `fe_stress.js pickSummary`), with its explanation. The limit stays.
-4. Then `test_perf.py::test_perf_harness_desktop_and_phone` once (the shader is shared with the mid plates).
+Session 11 (12-14): none left for this task. Decision 20's fix is measured (browser selftest frame_ratio 1.139, pass)
+and `test_perf` passes on a quiet PC. Decision 16 stays. Ready for audit.
 
 Cached keys from session 9, for reuse only:
 `docs/fe/fe_move/move3_1212_ckpt.json` (station `02c10a050b1c7c43`, truths 38 `ee56cdc0fab24041`, 83
 `baf45e8bde738381`, 107 `59baafa033b0461c`, peak `c2f3396323157938`, stiffness `dae49182ec84a98c` / `fd8b5f054af05836`),
 stations cache `moving_outplate_v2`, moving texture `mv_236095576d9a`.
 
+
+Tests (session 11, 12-14): `tests/test_line_endings.py tests/test_fe_move.py` 12 passed (the 3.2 GB mid-plate export
+test deselected, left to the merge suite); `px2_twin/web/3d/test_fe_tex.py` 16 passed (15 + `test_fe_tex_browser_selftest`;
+`test_export_all_idempotent_and_never_solves` deselected, over 2 GB); `px2_twin/web/3d/test_perf.py` 5 passed (second run,
+quiet PC; first run failed under load, decision 20).
 
 Tests (session 8, 12-14): `tests/test_line_endings.py tests/test_fe_move.py` 13 passed; `px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone` passed on the committed code (decision 18); `test_fe_tex.py` not re-run this session (code unchanged since session 7's 15 passes).
 
