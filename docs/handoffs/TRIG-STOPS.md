@@ -207,16 +207,29 @@ B(−200.67, 13.02)) and loses it at **−38.75°** (`simulated`, TRIG-HW's leg 
 | the tail, roller end (arm up to 11 mm) | sear_tail_scan.py | No plate material (the plates' diagonal edge) and the midarm sweep: 216 candidates, best wall −0.34 mm, midarm 0.0 mm. |
 | today's pin centre with a sleeve | session 2 hand check (sleeve swept over −33..+2°) | The head would lose 2.0-2.35 mm (OD 6-7), cut into the part that carries the nose dowel to the pivot (SEAR-7075's upper cheek), within 3.2-3.7 mm of the pivot centre. Not done. |
 
-**What it needs:** one coordinated change that frees the valley or the Tensioner corner. Options for session 3, least
-disturbance first:
-- (a) **Move the sear spring** (pin D and the leg) so its seat is the lobe's lower flank or underside. The lobe's
-  top-left corner is then free for lead L's sleeve and trim, and the leg's reach goes past −45°. TRIG-HW's spring
-  (small stock part, Ø2 cross pin) and its 28.1 N·mm at the latch are matched, then the twin rows are rerun.
-- (b) **A local relief on the Tensioner's latch-side corner** (the part, near B(−202..−203, 17.9..18.9); his 12-14
-  decision keeps its mount and screws, not this corner). A sleeve then goes left of the head's flank, nearer the lobe
-  corner, on a plate boss like the nut's. First check that the contact arm there really is 7.5 mm or more: the boss
-  centres above the head only gave 1.1-2.5 mm.
-- (c) A 7.5 mm leg with re-tuned preload alone does not do it: lead L's trim still removes the seat.
+**Where the spring can go** (session 2, last check, `simulated`):
+- The sear spring's coil (OD 5.4 + 0.2 mm, on a Ø2 pin with 1.5 mm walls) has free space only in the pocket
+  x −211.5..−203.5, z 9.5..15.0, left of the lobe. The trigger's sweep is below it, the Tensioner above, pin C to the
+  left and the sear's sweep to the right. Today's pin D at (−208, 12) has 0.99 mm.
+- So moving the spring does not free the lobe's top-left corner: any leg from that pocket works on the lobe's left
+  flank and corner.
+- A coil closer than about 5.9 mm to lead L's sleeve centre also overlaps that sleeve.
+
+**What it needs:** three changes together. In session 3 they are checked as one design:
+1. **A 7.5 mm leg** (the same spring, its leg cut 0.5 mm longer). The reach goes to −47.75° and covers the soft
+   stop's travel (lead L reached 42.4° at 600 N). The tip then sits elsewhere on the lobe at the latch, so retune the
+   closing torque to TRIG-HW's 28.1 N·mm (the free angle or the coil count) and rerun the twin rows.
+2. **A sleeve that never takes the leg seat.** With the 7.5 mm leg the seat runs, in the sear's frame, from
+   B(−201.75, 11.36) at −31° to B(−200.21, 13.24) at −47.5°. That lobe corner must stay out of the sleeve at rest and
+   over the whole travel.
+   - Lead L's sleeve covers it, so the sleeve moves about 0.7 mm up or left.
+   - That takes it into the Tensioner (0.55 mm today).
+3. **A local relief of about 0.5-1 mm on the Tensioner's latch-side corner** (the part, near
+   B(−202..−203, 17.9..18.9)). Gabriel's 12-14 decision covers its mount and screws, not this corner. If the coordinator
+   reads that differently, it is Gabriel's call.
+   - A plate boss like the nut's may be needed if the hole leaves the plates.
+   - The close stop then comes from the untrimmed lobe corner meeting the sleeve: check it lands at ≥ +2.0° (twin rows
+     at 0.8-3.2° already pass).
 
 Until then the sear keeps TRIG-HW's hard Ø2 pin, which breaks on the first loaded release (1.4-1.7 kN, 3.0 GPa at
 331 N).
@@ -254,10 +267,11 @@ Until then the sear keeps TRIG-HW's hard Ø2 pin, which breaks on the first load
 7. **Spring-leg reach treated as a hard limit for the sear's travel** (−38.75° with the 7.0 mm leg). TRIG-HW's spring
    curve only covers −36..+2.5°. Beyond it, the leg can end up on the wrong side of the lobe, leaving the sear with no
    closing spring.
-8. **Status `continue`, not `needs_human`:** choosing between (a) moving the sear spring and (b) relieving the
-   Tensioner corner is a design choice section 0 leaves to the builder. It needs a session of geometry and twin
-   rows, not Gabriel. Option (b) touches his Tensioner part (not its mount). If (a) fails, session 3 should check that
-   with the coordinator before cutting into the Tensioner.
+8. **Status `continue`, not `needs_human`:** the sear stop needs one combined change: a 7.5 mm leg, a sleeve clear of
+   the leg seat, and a small relief on the Tensioner's latch-side corner. That is a design choice section 0 leaves to
+   the builder, and it needs a session of geometry and twin rows. The one point that may need Gabriel is the
+   Tensioner corner: his 12-14 line keeps the mount, and session 3 should confirm with the coordinator that a
+   0.5-1 mm corner relief is not covered by it.
 
 ## Next steps (session 3)
 Done:
@@ -267,17 +281,19 @@ Done:
 - the CAD steps for the nut;
 - the bench sheet.
 
-Left: the sear stop.
-1. **Option (a), sear spring moved.** Find a pin D position and leg whose tip bears on the lobe's lower flank or
-   underside from +2.5° to at least −45°.
-   - Use `trig_hw.leg_contact` with the sear rotated, as `stops_recommended.leg_reach` does.
-   - Match TRIG-HW's 28.1 N·mm closing at the latch (curve in trig_hw.json `sear_spring`).
-   - Keep the coil and leg clear of the trigger sweep, pin C and the Tensioner.
-   - Then rerun `sear_lobe_scan.evaluate((-202.0, 14.5), 6.0)`. Redefine SEAT and the spring envelope in
-     `env_all()`, because the old leg is gone.
-   - Lead L's trim becomes legal only once the leg no longer uses the lobe's top-left corner.
-2. **If (a) fails, option (b).** Scan like `sear_boss_scan.py` with the Tensioner's corner allowed to be relieved.
-   Report the relief as a polygon and the plate boss as for the nut.
+Left: the sear stop (§4, three changes together).
+1. **The 7.5 mm leg.**
+   - Set `trig_hw.LEG_S1 = 7.5`, then call `trig_hw.sear_spring_curve(hw_geom.sear_vs_nut_B())` to get the new tip
+     contact and lever at the latch.
+   - Choose the free angle (or coil count) that gives 28.1 N·mm closing at the latch, and check the wire stress at
+     −45° (TRIG-HW σ 1048 MPa at 139.9 N·mm; this session's estimate is 1252 MPa at 167 N·mm, Rm 2180).
+   - Rerun the twin rows with the new curve.
+2. **The sleeve.**
+   - Rescan with `sear_lobe_scan.py`, using SEAT = the 7.5 mm seat path. Recompute it with `trig_hw.leg_contact` as
+     `stops_recommended.leg_reach` does (its JSON keeps only the end points). Allow no trim within 0.5 mm of it.
+   - Let the Tensioner be relieved: drop it from `env_all()` and report the overlap polygon, i.e. the relief.
+   - Keep ≥ 0.2 mm to the coil, the leg sweep (redo it for 7.5 mm) and the trigger sweep. Note the plate wall or the
+     boss needed.
 3. For the chosen sear stop:
    - run `python docs/trig_stops/stops_recommended.py` with REC["sear"] updated (about 1 min);
    - the dynamic sear angle must stay inside the leg's reach with 1° margin at 600 N, soft end of the TPU band;
