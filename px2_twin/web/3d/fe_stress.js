@@ -616,7 +616,7 @@ export class FEStressView {
     const lf = this.limbFollows(node, payload, i) ? limbFieldAt(this.byPart[node], payload, i) : null;
     if (lf && lf.field === sum) return typeof uB === "number" ? uB * lf.scale * dispF : null;
     const sc = this.scaleFor(sum, i);
-    if (sc.status === "no_data") return null; // TWIN-FE-TIME: no valid value at this sample
+    if ((sc.no_data === true || sc.status === "no_data")) return null; // TWIN-FE-TIME: no valid value at this sample
     const multi = sum.scaling?.mode === "superposition" || sum.scaling?.mode === "moving";
     if (multi && this.scaleMode === "live" && typeof sc.u_peak_live === "number") return sc.u_peak_live;
     const k = typeof sc.scale === "number" && Number.isFinite(sc.scale) ? sc.scale : 1.0;
@@ -1216,7 +1216,7 @@ export class FEStressView {
       }
       // TWIN-FE-TIME: no valid value at this sample (the sims give no load for this field here): the part keeps its own
       // colour and the panel says why; never the field's baked reference or the last colour
-      if (sc.status === "no_data") {
+      if ((sc.no_data === true || sc.status === "no_data")) {
         this._restorePart(p);
         if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
         this._state[p.node] = { kind: "refused", summary: sum, usingDmesh: false, noData: true, scaleInfo: sc, reason: sc.reason || "no data at this sample" };

@@ -772,8 +772,10 @@ def fe_sample_loads(sample: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 
 def _no_data_entry(ref: Any, why: str) -> dict[str, Any]:
+    """No valid value at this sample. The status word stays "no_load" (the answer's status vocabulary, which the
+    scaling tests read); "no_data": true tells the page to show the part without FE colour, never the reference."""
     return {"scale": None, "live_load_N": None, "ref_load_N": round(float(ref), 3) if isinstance(ref, (int, float)) else None,
-            "u_peak_live": None, "status": "no_data", "reason": why}
+            "u_peak_live": None, "status": "no_load", "no_data": True, "reason": why}
 
 
 def _absent_channel_entry(ch: str, ref: Any, sample: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -794,7 +796,7 @@ def _approx_follow(meta: dict[str, Any], loads: dict[str, dict[str, Any]], sampl
     approximate, while it stays elastic (baked u <= valid_u_max); a mode-none field with no twin channel at all
     (EccentricBush) is no data. None: keep the old answer (elastic-plastic, limbs' beam fields, no string holder)."""
     sc = meta.get("scaling") or {}
-    if meta.get("field_kind") == "beam" or meta.get("case_group") == "dry_fire" or sample is None             or sample.get("string_holder") is None:  # dry fire keeps TWIN-DRYFIRE's rule (_dry_fire_follow)
+    if sc.get("mode") != "none" or meta.get("field_kind") == "beam" or meta.get("case_group") == "dry_fire" or sample is None             or sample.get("string_holder") is None:  # dry fire keeps TWIN-DRYFIRE's rule (_dry_fire_follow)
         return None
     ch, ref = sc.get("channel"), sc.get("ref_load_N")
     if not ch:  # no twin channel: unloaded where the field says its load is absent (scaling.unloaded_holders), else no data
@@ -1128,7 +1130,7 @@ def compute_fe_scales(
             # baked reference (a sample without a string holder keeps the old no_load answer)
             samples_eval = [_no_data_entry(None, "no data: the sims give none of this field's loads at this sample "
                                                  f"(string holder '{smp.get('string_holder')}', a range gap)")
-                            if e.get("status") == "no_load" and smp.get("string_holder") is not None else e
+                            if e.get("status") == "no_load" and not e.get("no_data") and smp.get("string_holder") is not None else e
                             for e, smp in zip(samples_eval, samples)]
             ranked = [e for e in samples_eval if isinstance(e.get("u_peak_live"), (int, float)) and e["status"] != "no_load"]
             if ranked:
