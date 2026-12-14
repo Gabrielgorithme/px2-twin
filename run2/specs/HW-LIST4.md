@@ -13,3 +13,12 @@ quote only).
 - Fix any line that says the bearings are already fitted or "you have them": nothing from this run is machined yet.
 - Regenerate the Excel via make_xlsx.py (read-back check). No CAD change.
 Browser rules as HW-BUY: read-only, no sign-in, no cart, no account. Hand in docs/handoffs/HW-LIST4.md, plain summary first.
+
+## Also (coordinator 12-14 15:35)
+BOW-PAPER merged before two corrections reached it. Fix them in the list and add a short "Correction (12-14)" note at the
+top of docs/handoffs/BOW-PAPER.md section 1 (don't rewrite the rest):
+- the cam axles are NRB 6 x 25 needle rollers (Gabriel), not ISO 8734 dowels, so the 0.48-0.68 "on the dowel" figures
+  don't apply; at the E37 design case with today's FE-1212 load (about 1.9 kN) the INA HK0608 is about 0.87, the Koyo
+  about 1.03 (docs/reviews/CAM_BEARING_2026-12-14.md);
+- P30 "HK0608 INA, 2 (you have them), no cost" becomes the Koyo purchase line (or the fallback);
+- the inspection rule's "turn the 6 mm dowel" becomes "turn the 6 mm needle-roller axle".
