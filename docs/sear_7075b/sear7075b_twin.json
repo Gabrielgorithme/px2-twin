@@ -1,0 +1,367 @@
+{
+ "provenance": "simulated (2D latch twin, TRIG-HOLD job, TRIG-NUT steel spec with the sear FE deflection as a fixed offset at the latched load: assumed method); springs, stops, d12 bands: design values (assumed)",
+ "offsets_mm": {
+  "4140_331": {
+   "tol_nose_dowel_B": [
+    -0.01796,
+    0.01934
+   ],
+   "tol_tail_dowel_B": [
+    -0.00097,
+    -0.00428
+   ]
+  },
+  "4140_408": {
+   "tol_nose_dowel_B": [
+    -0.02214,
+    0.02383
+   ],
+   "tol_tail_dowel_B": [
+    -0.00119,
+    -0.00527
+   ]
+  },
+  "4140_517": {
+   "tol_nose_dowel_B": [
+    -0.02806,
+    0.0302
+   ],
+   "tol_tail_dowel_B": [
+    -0.00151,
+    -0.00668
+   ]
+  },
+  "4140_600": {
+   "tol_nose_dowel_B": [
+    -0.03256,
+    0.03505
+   ],
+   "tol_tail_dowel_B": [
+    -0.00175,
+    -0.00775
+   ]
+  },
+  "7075_331": {
+   "tol_nose_dowel_B": [
+    -0.03988,
+    0.0371
+   ],
+   "tol_tail_dowel_B": [
+    0.00162,
+    -0.00777
+   ]
+  },
+  "7075_408": {
+   "tol_nose_dowel_B": [
+    -0.04916,
+    0.04573
+   ],
+   "tol_tail_dowel_B": [
+    0.00199,
+    -0.00958
+   ]
+  },
+  "7075_517": {
+   "tol_nose_dowel_B": [
+    -0.06229,
+    0.05795
+   ],
+   "tol_tail_dowel_B": [
+    0.00252,
+    -0.01214
+   ]
+  },
+  "7075_600": {
+   "tol_nose_dowel_B": [
+    -0.07229,
+    0.06725
+   ],
+   "tol_tail_dowel_B": [
+    0.00293,
+    -0.01409
+   ]
+  }
+ },
+ "rows": [
+  {
+   "case": "4140_d517_mu005_rest-0.33",
+   "load": "d517_mu005",
+   "rest": -0.33,
+   "mc": null,
+   "F": 517.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.32,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -1.9,
+   "R7_break_deg": 3.211,
+   "R8_lower_N": 16.85,
+   "R8_upper_N": 23.81,
+   "R1_mm": 1.361,
+   "R3_mm": 0.935,
+   "R4_mm": 0.657,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [],
+   "material": "4140"
+  },
+  {
+   "case": "4140_d517_mu030_rest-0.33",
+   "load": "d517_mu030",
+   "rest": -0.33,
+   "mc": null,
+   "F": 517.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.32,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -1.34,
+   "R7_break_deg": 3.657,
+   "R8_lower_N": 20.1,
+   "R8_upper_N": 28.43,
+   "R1_mm": 1.361,
+   "R3_mm": 0.935,
+   "R4_mm": 0.6179,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [],
+   "material": "4140"
+  },
+  {
+   "case": "4140_d600_mu005_rest-0.33",
+   "load": "d600_mu005",
+   "rest": -0.33,
+   "mc": null,
+   "F": 600.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.32,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -1.8,
+   "R7_break_deg": 3.099,
+   "R8_lower_N": 18.95,
+   "R8_upper_N": 26.81,
+   "R1_mm": 1.3579,
+   "R3_mm": 0.9343,
+   "R4_mm": 0.6676,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [],
+   "material": "4140"
+  },
+  {
+   "case": "7075_d517_mu005_rest-0.33",
+   "load": "d517_mu005",
+   "rest": -0.33,
+   "mc": null,
+   "F": 517.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.33,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -1.66,
+   "R7_break_deg": 3.237,
+   "R8_lower_N": 16.67,
+   "R8_upper_N": 23.58,
+   "R1_mm": 1.2409,
+   "R3_mm": 0.9335,
+   "R4_mm": 0.6563,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [],
+   "material": "7075"
+  },
+  {
+   "case": "7075_d517_mu030_rest-0.33",
+   "load": "d517_mu030",
+   "rest": -0.33,
+   "mc": null,
+   "F": 517.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.33,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -1.36,
+   "R7_break_deg": 3.706,
+   "R8_lower_N": 19.95,
+   "R8_upper_N": 28.26,
+   "R1_mm": 1.2409,
+   "R3_mm": 0.9335,
+   "R4_mm": 0.6151,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [],
+   "material": "7075"
+  },
+  {
+   "case": "7075_d600_mu005_rest-0.33",
+   "load": "d600_mu005",
+   "rest": -0.33,
+   "mc": null,
+   "F": 600.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.35,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -1.79,
+   "R7_break_deg": 3.126,
+   "R8_lower_N": 18.07,
+   "R8_upper_N": 25.61,
+   "R1_mm": 1.2342,
+   "R3_mm": 0.9325,
+   "R4_mm": 0.6669,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [],
+   "material": "7075"
+  },
+  {
+   "case": "7075_d600_mu030_rest-0.33",
+   "load": "d600_mu030",
+   "rest": -0.33,
+   "mc": null,
+   "F": 600.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.35,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -1.32,
+   "R7_break_deg": 3.548,
+   "R8_lower_N": 21.83,
+   "R8_upper_N": 30.97,
+   "R1_mm": 1.2342,
+   "R3_mm": 0.9325,
+   "R4_mm": 0.6299,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [],
+   "material": "7075"
+  },
+  {
+   "case": "7075_r331_mu005_rest-0.33",
+   "load": "r331_mu005",
+   "rest": -0.33,
+   "mc": null,
+   "F": 331.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.31,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -1.33,
+   "R7_break_deg": 3.709,
+   "R8_lower_N": 12.07,
+   "R8_upper_N": 16.99,
+   "R1_mm": 1.3523,
+   "R3_mm": 0.9356,
+   "R4_mm": 0.6127,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [],
+   "material": "7075"
+  },
+  {
+   "case": "7075_r331_mu030_rest-0.33",
+   "load": "r331_mu030",
+   "rest": -0.33,
+   "mc": null,
+   "F": 331.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.31,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -0.35,
+   "R7_break_deg": 4.381,
+   "R8_lower_N": 14.26,
+   "R8_upper_N": 20.1,
+   "R1_mm": 1.3523,
+   "R3_mm": 0.9356,
+   "R4_mm": 0.5539,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [
+    "R7"
+   ],
+   "material": "7075"
+  },
+  {
+   "case": "7075_r408_mu030_rest-0.33",
+   "load": "r408_mu030",
+   "rest": -0.33,
+   "mc": null,
+   "F": 408.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.32,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -0.77,
+   "R7_break_deg": 4.02,
+   "R8_lower_N": 16.62,
+   "R8_upper_N": 23.48,
+   "R1_mm": 1.3465,
+   "R3_mm": 0.9347,
+   "R4_mm": 0.5863,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [
+    "R7"
+   ],
+   "material": "7075"
+  },
+  {
+   "case": "rigid_d517_mu005_rest-0.33",
+   "load": "d517_mu005",
+   "rest": -0.33,
+   "mc": null,
+   "F": 517.0,
+   "mu": 0.05,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.26,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -1.85,
+   "R7_break_deg": 3.169,
+   "R8_lower_N": 16.94,
+   "R8_upper_N": 23.89,
+   "R1_mm": 1.3774,
+   "R3_mm": 0.9386,
+   "R4_mm": 0.6563,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [],
+   "material": "rigid"
+  },
+  {
+   "case": "rigid_d517_mu030_rest-0.33",
+   "load": "d517_mu030",
+   "rest": -0.33,
+   "mc": null,
+   "F": 517.0,
+   "mu": 0.3,
+   "captured": true,
+   "released": true,
+   "R6_hold_deg": -5.26,
+   "R6_ok": true,
+   "R6_status": "PASS",
+   "R6_least_self_closing_held_deg": -1.29,
+   "R7_break_deg": 3.594,
+   "R8_lower_N": 20.13,
+   "R8_upper_N": 28.4,
+   "R1_mm": 1.3774,
+   "R3_mm": 0.9386,
+   "R4_mm": 0.6191,
+   "R12_push_deg": 32.928770127612545,
+   "fails_TRIGFIX_rules": [],
+   "material": "rigid"
+  }
+ ]
+}

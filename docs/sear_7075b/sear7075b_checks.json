@@ -1,0 +1,513 @@
+{
+ "inputs": {
+  "N_cycles": 25000.0,
+  "smax_allow_R0_MPa": 369.8,
+  "smax_allow_1e5_MPa": 303.3,
+  "smax_allow_5000_MPa": 465.5,
+  "scatter": "factor 5 on life on the median Basquin curve (DESIGN_LOCK); equals 5^0.143 = 1.259 on stress. Dowling's constants are a fit to smooth-specimen data (median); no separate stress scatter band is added.",
+  "Sy_min": 460.0,
+  "Sy_typ": 503.0,
+  "Sy_min_src": "EN AW-7075 T651 plate 6-12.5 mm Rp0.2 >= 460 / Rm >= 540 (EN 485-2, as SEAR-7075 cited it); ASTM B209 / MMPDS T6 sheet 1-3.2 mm Fty >= 476: 460 governs both"
+ },
+ "rib_seat": {
+  "F_latch_N": 5.59,
+  "F_max_N": 22.59,
+  "flat_mm2_7075": 0.0154,
+  "flat_mm2_4140": 0.0078,
+  "label": "assumed (the sharp seat corner flattens until the area carries the leg force at the hardness, then shakes down)"
+ },
+ "rib_wear": {
+  "slide_per_shot_mm_bound": 10.29,
+  "F_avg_N": 14.09,
+  "track_mm": [
+   0.3,
+   5.15
+  ],
+  "cases": {
+   "7075_greased": {
+    "V_mm3_25000": 0.0247,
+    "depth_mm_25000": 0.016,
+    "depth_mm_5000": 0.0032
+   },
+   "7075_dry": {
+    "V_mm3_25000": 0.2466,
+    "depth_mm_25000": 0.1598,
+    "depth_mm_5000": 0.032
+   },
+   "4140_greased": {
+    "V_mm3_25000": 0.0012,
+    "depth_mm_25000": 0.0008,
+    "depth_mm_5000": 0.0002
+   },
+   "4140_dry": {
+    "V_mm3_25000": 0.0125,
+    "depth_mm_25000": 0.0081,
+    "depth_mm_5000": 0.0016
+   }
+  },
+  "leg_reach_margin": "2.0 deg at 600 N on the soft TPU end (TRIG-STOPS); 0.1 mm off the seat corner at r 6.3 mm is about 0.9 deg",
+  "label": "assumed (Archard, k order of magnitude as SEAR-7075 W1/W2)"
+ },
+ "impact": {
+  "contact_B": [
+   -195.481,
+   15.932
+  ],
+  "arm_mm": 5.561,
+  "plates_at_contact": "cheeks only (centre plate 3.19 mm below, generator; z <= 12.6, CAD-D2)",
+  "sleeve_covers_y": [
+   -5.25,
+   2.85
+  ],
+  "loaded_width_mm": 1.75,
+  "TRIG-STOPS_width_mm": 8.1,
+  "section": {
+   "z_mm": 13.6,
+   "b_mm": 7.49,
+   "M_per_F_mm": 0.87,
+   "sig_per_F_MPa_per_N_t1.75": 0.089
+  },
+  "cases": {
+   "4140_TPU95A_assumed": {
+    "331.0": {
+     "F_N": 541.1,
+     "cheek_bending_MPa": 48.2,
+     "line_load_N_per_mm_on_1.75": 309.2,
+     "line_load_N_per_mm_on_8.1": 66.8
+    },
+    "408.0": {
+     "F_N": 714.2,
+     "cheek_bending_MPa": 63.6,
+     "line_load_N_per_mm_on_1.75": 408.1,
+     "line_load_N_per_mm_on_8.1": 88.2
+    },
+    "600.0": {
+     "F_N": 954.5,
+     "cheek_bending_MPa": 85.0,
+     "line_load_N_per_mm_on_1.75": 545.4,
+     "line_load_N_per_mm_on_8.1": 117.8
+    }
+   },
+   "4140_measured_146.2": {
+    "331.0": {
+     "F_N": 757.3,
+     "cheek_bending_MPa": 67.4,
+     "line_load_N_per_mm_on_1.75": 432.7,
+     "line_load_N_per_mm_on_8.1": 93.5
+    },
+    "408.0": {
+     "F_N": 997.9,
+     "cheek_bending_MPa": 88.8,
+     "line_load_N_per_mm_on_1.75": 570.2,
+     "line_load_N_per_mm_on_8.1": 123.2
+    },
+    "600.0": {
+     "F_N": 1330.8,
+     "cheek_bending_MPa": 118.4,
+     "line_load_N_per_mm_on_1.75": 760.5,
+     "line_load_N_per_mm_on_8.1": 164.3
+    }
+   },
+   "7075_TPU95A_assumed": {
+    "331.0": {
+     "F_N": 539.2,
+     "cheek_bending_MPa": 48.0,
+     "line_load_N_per_mm_on_1.75": 308.1,
+     "line_load_N_per_mm_on_8.1": 66.6
+    },
+    "408.0": {
+     "F_N": 699.2,
+     "cheek_bending_MPa": 62.2,
+     "line_load_N_per_mm_on_1.75": 399.5,
+     "line_load_N_per_mm_on_8.1": 86.3
+    },
+    "600.0": {
+     "F_N": 832.6,
+     "cheek_bending_MPa": 74.1,
+     "line_load_N_per_mm_on_1.75": 475.8,
+     "line_load_N_per_mm_on_8.1": 102.8
+    }
+   },
+   "7075_measured_146.2": {
+    "331.0": {
+     "F_N": 754.7,
+     "cheek_bending_MPa": 67.2,
+     "line_load_N_per_mm_on_1.75": 431.3,
+     "line_load_N_per_mm_on_8.1": 93.2
+    },
+    "408.0": {
+     "F_N": 976.9,
+     "cheek_bending_MPa": 86.9,
+     "line_load_N_per_mm_on_1.75": 558.2,
+     "line_load_N_per_mm_on_8.1": 120.6
+    },
+    "600.0": {
+     "F_N": 1162.0,
+     "cheek_bending_MPa": 103.4,
+     "line_load_N_per_mm_on_1.75": 664.0,
+     "line_load_N_per_mm_on_8.1": 143.5
+    }
+   }
+  },
+  "label": "simulated release energies (TRIG-STOPS machinery), assumed TPU law; section by hand"
+ },
+ "nut_sleeve": {
+  "rule": "nut impact energy = max of the base and soft-string envelopes over 18 cases and both sear-sleeve moduli; sleeve design F, TPU at test 0b's floor 54.3 and the window 90.7-143.5 MPa",
+  "limits": "408 N: strain <= 0.40 (long life), pin <= 743 MPa (fatigue); 600 N: strain <= 0.60",
+  "TRIG-STOPS_design_E_J_steel": {
+   "408": 0.1043,
+   "600": 0.2457
+  },
+  "cases": {
+   "4140_408": {
+    "E_J": 0.1168,
+    "54.3": {
+     "strain": 0.399,
+     "pin_MPa": 333.7
+    },
+    "90.7": {
+     "strain": 0.323,
+     "pin_MPa": 406.5
+    },
+    "143.5": {
+     "strain": 0.267,
+     "pin_MPa": 483.4
+    }
+   },
+   "4140_600": {
+    "E_J": 0.3016,
+    "54.3": {
+     "strain": 0.581,
+     "pin_MPa": 587.7
+    },
+    "90.7": {
+     "strain": 0.471,
+     "pin_MPa": 714.7
+    },
+    "143.5": {
+     "strain": 0.388,
+     "pin_MPa": 848.2
+    }
+   },
+   "7075_408": {
+    "E_J": 0.1501,
+    "54.3": {
+     "strain": 0.441,
+     "pin_MPa": 387.6
+    },
+    "90.7": {
+     "strain": 0.357,
+     "pin_MPa": 472.0
+    },
+    "143.5": {
+     "strain": 0.295,
+     "pin_MPa": 560.9
+    }
+   },
+   "7075_600": {
+    "E_J": 0.3632,
+    "54.3": {
+     "strain": 0.626,
+     "pin_MPa": 656.6
+    },
+    "90.7": {
+     "strain": 0.507,
+     "pin_MPa": 798.2
+    },
+    "143.5": {
+     "strain": 0.418,
+     "pin_MPa": 946.9
+    }
+   }
+  },
+  "label": "simulated energies, assumed TPU law (TRIG-STOPS)"
+ },
+ "rows": [
+  {
+   "id": "S1",
+   "check": "cheek root bending at the nose dowel (R9d), 600 N +3 %",
+   "kind": "static",
+   "value": 169.5,
+   "limit": 460.0,
+   "u": 0.369,
+   "pass": true,
+   "note": "SEAR-7075 value; typical-Sy u 0.34",
+   "label": "assumed (hand, simulated load)"
+  },
+  {
+   "id": "S2",
+   "check": "nose-dowel hole bearing, 2 cheeks x 1.75 (R9b)",
+   "kind": "static",
+   "value": 96.8,
+   "limit": 250.0,
+   "u": 0.387,
+   "pass": true,
+   "note": "SEAR-7075 value; typical-Sy u 0.39",
+   "label": "assumed"
+  },
+  {
+   "id": "S3a",
+   "check": "lock-pin hole bearing, centre plate 7.0",
+   "kind": "static",
+   "value": 77.0,
+   "limit": 250.0,
+   "u": 0.308,
+   "pass": true,
+   "note": "SEAR-7075 value; typical-Sy u 0.31",
+   "label": "assumed"
+  },
+  {
+   "id": "S3b",
+   "check": "lock-pin hole bearing, each cheek 1.75 (double shear, 406 N)",
+   "kind": "static",
+   "value": 154.7,
+   "limit": 250.0,
+   "u": 0.619,
+   "pass": true,
+   "note": "SEAR-7075 value; typical-Sy u 0.62",
+   "label": "assumed"
+  },
+  {
+   "id": "S4",
+   "check": "lock-pin tear-out",
+   "kind": "static",
+   "value": 37.0,
+   "limit": 265.6,
+   "u": 0.139,
+   "pass": true,
+   "note": "SEAR-7075 value; typical-Sy u 0.14",
+   "label": "assumed"
+  },
+  {
+   "id": "S5",
+   "check": "pivot boss wall 1.525: lug net x Kt 3",
+   "kind": "static",
+   "value": 134.0,
+   "limit": 460.0,
+   "u": 0.291,
+   "pass": true,
+   "note": "SEAR-7075 value; typical-Sy u 0.27",
+   "label": "assumed"
+  },
+  {
+   "id": "S6",
+   "check": "pivot bore bearing, average over 10.5",
+   "kind": "static",
+   "value": 45.0,
+   "limit": 250.0,
+   "u": 0.18,
+   "pass": true,
+   "note": "SEAR-7075 value; typical-Sy u 0.18",
+   "label": "assumed"
+  },
+  {
+   "id": "S7",
+   "check": "roller lug ring 1.0 x fork walls 0.9: net x Kt 3",
+   "kind": "static",
+   "value": 316.7,
+   "limit": 460.0,
+   "u": 0.688,
+   "pass": true,
+   "note": "SEAR-7075 value; typical-Sy u 0.63",
+   "label": "assumed"
+  },
+  {
+   "id": "S8",
+   "check": "fork wall bearing on the \u00d82 axle",
+   "kind": "static",
+   "value": 105.7,
+   "limit": 250.0,
+   "u": 0.423,
+   "pass": true,
+   "note": "SEAR-7075 value; typical-Sy u 0.42",
+   "label": "assumed"
+  },
+  {
+   "id": "S9'",
+   "check": "upper cheek peak, 3D FE fine-mesh equivalent x 1.03 envelope, 600 N",
+   "kind": "static",
+   "value": 486.4,
+   "limit": 460.0,
+   "u": 1.057,
+   "pass": false,
+   "note": "typical-Sy u 0.967; cheeks 1.75 -> 1.85 (centre plate 7.0 -> 6.8, nut side clearance 0.35-0.40 -> 0.15-0.20 total) scales it by 1.75/1.85 to 460 (u 1.00): at the line, not a margin (assumed 1/t scaling)",
+   "label": "simulated (FE, SEAR-7075 key 1bed47fb85d23aa3)"
+  },
+  {
+   "id": "S10",
+   "check": "centre plate peak (3D FE), 600 N",
+   "kind": "static",
+   "value": 253.9,
+   "limit": 460.0,
+   "u": 0.552,
+   "pass": true,
+   "note": "",
+   "label": "simulated (FE)"
+  },
+  {
+   "id": "S11",
+   "check": "fork lug (3D FE), 600 N",
+   "kind": "static",
+   "value": 216.9,
+   "limit": 460.0,
+   "u": 0.472,
+   "pass": true,
+   "note": "",
+   "label": "simulated (FE)"
+  },
+  {
+   "id": "S12",
+   "check": "pivot bore, cheek interior, pin in contact (FE-TRIG steel value, upper bound for 7075), 600 N",
+   "kind": "static",
+   "value": 473.5,
+   "limit": 460.0,
+   "u": 1.029,
+   "pass": false,
+   "note": "first element layer 527.9 (u 1.15); typical-Sy u 0.94; 1.85 cheeks: 448",
+   "label": "simulated (FE-TRIG, steel) / assumed for 7075"
+  },
+  {
+   "id": "F1",
+   "check": "cheeks: largest max principal (3D FE, smooth), 517 N",
+   "kind": "fatigue",
+   "value": 189.5,
+   "limit": 369.8,
+   "u": 0.512,
+   "pass": true,
+   "note": "life 2.68e+06 cycles (1e5 limit 303.3: u 0.62)",
+   "label": "simulated (FE) / assumed S-N"
+  },
+  {
+   "id": "F2",
+   "check": "centre plate: largest max principal (3D FE), 517 N",
+   "kind": "fatigue",
+   "value": 221.8,
+   "limit": 369.8,
+   "u": 0.6,
+   "pass": true,
+   "note": "life 8.92e+05 cycles (1e5 limit 303.3: u 0.73)",
+   "label": "simulated (FE) / assumed S-N"
+  },
+  {
+   "id": "F3",
+   "check": "nose-dowel hole, cheek net (W 6.6, t 1.75), pressed dowel, 517 N, Kt 3 x fretting 1.5",
+   "kind": "fatigue",
+   "value": 311.5,
+   "limit": 369.8,
+   "u": 0.842,
+   "pass": true,
+   "note": "life 8.29e+04 cycles (1e5 limit 303.3: u 1.03); without the fretting factor: 208 MPa",
+   "label": "assumed (hand)"
+  },
+  {
+   "id": "F4",
+   "check": "lock-pin hole, cheek net (W 4.6, t 1.75), 406 N x 0.86, 517 N, Kt 3 x fretting 1.5",
+   "kind": "fatigue",
+   "value": 290.2,
+   "limit": 369.8,
+   "u": 0.785,
+   "pass": true,
+   "note": "life 1.36e+05 cycles (1e5 limit 303.3: u 0.96); without the fretting factor: 193 MPa",
+   "label": "assumed (hand)"
+  },
+  {
+   "id": "F5",
+   "check": "roller lug ring, net 2 x 1.0 x 0.9 per wall, pressed axle, 517 N, Kt 3 x fretting 1.5",
+   "kind": "fatigue",
+   "value": 409.4,
+   "limit": 369.8,
+   "u": 1.107,
+   "pass": false,
+   "note": "life 1.23e+04 cycles (1e5 limit 303.3: u 1.35); lug R2.5 (ring 1.5, the B2 outline): 273 MPa, u 0.74; without the fretting factor: 273 MPa",
+   "label": "assumed (hand)"
+  },
+  {
+   "id": "F6",
+   "check": "pivot boss wall 1.525, lug net (turning pin, no fretting factor), 517 N, Kt 3",
+   "kind": "fatigue",
+   "value": 116.3,
+   "limit": 369.8,
+   "u": 0.315,
+   "pass": true,
+   "note": "life 8.15e+07 cycles (1e5 limit 303.3: u 0.38)",
+   "label": "assumed (hand)"
+  },
+  {
+   "id": "D1",
+   "check": "design S rib under the spring leg: in-plane bending of the 1.33 mm step, cheek 1.75 alone, at T_max 158 N mm (22.6 N)",
+   "kind": "fatigue",
+   "value": 11.4,
+   "limit": 369.8,
+   "u": 0.031,
+   "pass": true,
+   "note": "latch leg force 5.6 N; bound: whole leg force tangential at the step's full depth",
+   "label": "assumed (hand; spring torque simulated, TRIG-STOPS)"
+  },
+  {
+   "id": "D2",
+   "check": "design S impact, -y cheek nose arm, bending at the worst cheek-only section, 517 N (stiff sleeve, TRIG-STOPS loads)",
+   "kind": "fatigue",
+   "value": 96.3,
+   "limit": 369.8,
+   "u": 0.26,
+   "pass": true,
+   "note": "steel sear the same row: 106 MPa; ON TRIG-STOPS' LOADS, which assume 8.1 mm of contact: on 1.75 mm the sleeve is 4.6x stiffer-loaded per mm and the law no longer holds (see impact)",
+   "label": "simulated loads / assumed section"
+  },
+  {
+   "id": "D3",
+   "check": "design S impact, cheek bending, 600 N once (stiff sleeve, TRIG-STOPS loads)",
+   "kind": "static",
+   "value": 103.4,
+   "limit": 460.0,
+   "u": 0.225,
+   "pass": true,
+   "note": "pivot reaction 1162 N < latch pivot load 1430 N (S5/S6 cover the boss)",
+   "label": "simulated loads / assumed section"
+  },
+  {
+   "id": "N1_4140",
+   "check": "design F nut sleeve, 408 N, strain at the window's soft end 90.7 MPa (sear 4140)",
+   "kind": "fatigue",
+   "value": 0.323,
+   "limit": 0.4,
+   "u": 0.807,
+   "pass": true,
+   "note": "E 0.1168 J; at test 0b's floor 54.3: 0.399; pin at 143.5: 483 MPa (743)",
+   "label": "simulated / assumed"
+  },
+  {
+   "id": "N2_4140",
+   "check": "design F nut sleeve, 600 N, strain at test 0b's floor 54.3 MPa (sear 4140)",
+   "kind": "static",
+   "value": 0.581,
+   "limit": 0.6,
+   "u": 0.968,
+   "pass": true,
+   "note": "E 0.3016 J; pin at 143.5: 848 MPa",
+   "label": "simulated / assumed"
+  },
+  {
+   "id": "N1_7075",
+   "check": "design F nut sleeve, 408 N, strain at the window's soft end 90.7 MPa (sear 7075)",
+   "kind": "fatigue",
+   "value": 0.357,
+   "limit": 0.4,
+   "u": 0.892,
+   "pass": true,
+   "note": "E 0.1501 J; at test 0b's floor 54.3: 0.441; pin at 143.5: 561 MPa (743)",
+   "label": "simulated / assumed"
+  },
+  {
+   "id": "N2_7075",
+   "check": "design F nut sleeve, 600 N, strain at test 0b's floor 54.3 MPa (sear 7075)",
+   "kind": "static",
+   "value": 0.626,
+   "limit": 0.6,
+   "u": 1.043,
+   "pass": false,
+   "note": "E 0.3632 J; pin at 143.5: 947 MPa",
+   "label": "simulated / assumed"
+  }
+ ]
+}
