@@ -3526,11 +3526,11 @@
     "CAD-TOUCH"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
-   "title": "Outer slider plates (SliderBody_OutPlateV2 + mirror, 6061, u about 1.01 at E37) made to pass: 7075-T6 first, a machinable geometry change only if needed; applied to his CAD",
+   "title": "Every plate to 7075-T6 in the CAD (Gabriel 12-14), plate verdicts re-judged at 7075, and three sharp corners (slider window, OutPlateV2 inner corner, riser rear end) re-solved at the real tool radius",
    "spec": "run2/specs/PLATE-FIX.md; docs/handoffs/FE-MOVE3.md; run2/DESIGN_LOCK.md",
    "acceptance": [
-    "Hot spot passes at E37 (and lubricated) with the chosen fix; fatigue, sliding pairing and mass checked.",
-    "Backup zip checked, CAD saved with zero rebuild errors, twin re-read; shopping list updated; handoff with ## Decisions."
+    "Plate materials listed and set to 7075-T6 with a checked backup, zero rebuild errors, twin re-read.",
+    "Verdict table old/new at 7075; three corners converged at the real tool radius with margins; handoff with ## Decisions."
    ]
   },
   {
