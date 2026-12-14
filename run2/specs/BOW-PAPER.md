@@ -22,22 +22,10 @@ item against its sources before acting.
 List, CSVs and Excel updated via make_xlsx.py where they change. No CAD change here. Hand in docs/handoffs/BOW-PAPER.md,
 plain summary first, then ## Decisions.
 
-## Added 12-14 14:05: the cam axles, and a better bearing (Gabriel)
+## Added 12-14 14:05: the cam axles (Gabriel)
 - **The cam axles are NRB 6 x 25 needle rollers, not ISO 8734 dowels** (Gabriel 12-14: "The cam axles are NRB-6X25
   needles, not a random dowel"). So the raceway is a hardened, ground needle: the 0.48-0.68 "on the dowel raceway"
   figures don't apply; use the full-hardness ratings (0.72-0.93 at 154 gr, about 1.40 at 250 gr, about 0.45 in a dry
   fire, if those were computed right). Correct the handoff and the list.
-- **Find a better bearing if there's an easy swap.** Gabriel: "it doesn't feel great knowing the margin is supposed to
-  be 3 and We're barely at 1, unless we have a reason to know it's fine. If there are alternatives bearings that make the
-  margin better and are an easy swap i'll take it." Compare, from the makers' data (INA/Schaeffler, SKF, IKO, and what's
-  sold on his source order), with C0, static safety at 154 gr / 250 gr / dry fire, price and the cam change each needs:
-  - a full-complement drawn cup (HN0608 or equivalent) in the same Ø10 x 8 bore;
-  - a wider drawn cup (HK/HN 0610, 0612...) or two HK0608 side by side, if the cam hub is wide enough (read the hub
-    width from the CAD exports or cad_sync, not SolidWorks);
-  - a needle bearing with a machined ring or another type that needs a slightly bigger bore, only if the cam's hub wall
-    and FE-1212's cam margins (1.43 at E35) still hold (say what the bore change does to them; a new solve belongs to
-    BOW-CAD);
-  - and give a straight reason if the current HK0608 is in fact fine (for example, what the static rating means for a
-    bearing that rotates under the load during the shot, with a cited source), so Gabriel can judge it.
-  Pick the easiest swap that clearly improves the margin, or say none is worth it and why. Write the CAD change as steps
-  for BOW-CAD.
+- **The search for a better bearing is done outside this task** (coordinator 12-14, Gabriel asked for a subagent).
+  Here: keep the HK0608 write-up honest with the needle-raceway numbers; BOW-CAD will get the chosen bearing in its spec.
