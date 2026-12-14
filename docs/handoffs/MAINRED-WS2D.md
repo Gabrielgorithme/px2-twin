@@ -20,3 +20,9 @@ px2_twin/web/3d/test_ws2d.py` 6 passed. test_viewer3d.py 15 passed, ws_v/a/test_
   The acceptance therefore does not allow any test edit. Alternatives: exclude `#viewcube` from `collect2dCanvases` in
   `ws_v/a/w2d_check.js`, or redraw it in `settleReadback`. Both edit the check, and the first would also narrow what it covers.
   `willReadFrequently` gives the cube consistent pixels at no visible cost (a 96 px canvas redrawn only when the camera turns).
+
+## Merge failure on attempt 1 (not the code)
+`tests/test_twin_ui.py::test_audits_parse_the_established_first_lines` failed at merge because the task was Tier 1 and its result
+listed "established" lines. The merge then wrote `docs/established/MAINRED-WS2D.md` with "audit round 0", which the test correctly
+rejects. The coordinator has since made the task Tier 2, so it gets an audit. No test or docs/established edit. Re-run 12-14:
+`tests/test_line_endings.py px2_twin/web/3d/test_ws2d.py tests/test_twin_ui.py` 11 passed.
