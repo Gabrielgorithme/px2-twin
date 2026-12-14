@@ -4,7 +4,8 @@
 carry only about 75-100 N without denting its own races. The roller carries 380 N at the 600 N latch limit, and 238 N
 at the real latched load. So every one of them is 2.4 to 5 times too weak. Two of them side by side still fall short by
 half. The smallest stock needle bearing is too big for the slot. A plain bushing would carry the load, but its
-friction pushes the trigger pull over the 30 N window, so the roller has to keep its needles.
+friction makes the break creep too far (over 4°) unless the journal friction stays under about 0.075, so the roller has
+to keep its needles (corrected 12-14 by TRIG-REVIEW-CHK: the window is 15-45 N, not 30 N; see §3).
 
 What does work with stock parts only: **a standard hardened drill bushing, DIN 179 A 4 x 7 x 8 (bore 4, outside 7,
 62 HRC, ground), used as the roller exactly as bought and cut to 5.0 wide.** It runs on today's nine Ø1 needles and Ø2
@@ -87,6 +88,12 @@ In the latch twin the roller is a contact with friction μ_st. A roller turning 
 - **Plain bushing:** a stock DIN 179 A 3 x 6 x 8 drill bush keeps OD 6 and carries the load easily: 25 MPa journal
   pressure on a Ø3 dowel. But it puts μ_st at 0.025-0.075, so the 600 N pull reaches 32.9-46.2 N against the 30 N
   window. Even an unusually good μ_j of 0.05 fails it. **Rejected.**
+- **Correction (TRIG-REVIEW-CHK, 12-14):** the pull window in force is 15-45 N (DESIGN_LOCK §3, 12-03 evening), not
+  15-30 N, so the R8 column above does not decide it. Judged on the 15-45 N window the plain bushing passes up to
+  μ_st 0.033 (35.05 N, R7 3.88°) and fails from about μ_st 0.038 on creep R7 (> 4°; linear between the 0.033 and
+  0.050 rows) and on hold R6 at 0.050. On the Ø3 journal (μ_st ≈ μ_j / 2) that is μ_j above about 0.075, against
+  0.05-0.15 for greased steel on steel. **The rejection stands, on creep and hold, not on the 30 N window**; a μ_j of
+  0.05 would pass. (simulated rows above; the μ_j band and the r_j/R conversion are `assumed`.)
 
 ## 4. The simplest stock alternative: DIN 179 A 4 x 7 x 8 bush as a Ø7 roller
 
@@ -215,6 +222,8 @@ CAD, frame B, by the SolidWorks rules of DESIGN_LOCK. Back up first.
      to take), or a bearing about 16 mm across (the latch redone). Both rejected.
 2. **Plain bushing rejected on feel**, not on load: μ_st 0.025-0.075 gives a 600 N pull of 32.9-46.2 N against the
    30 N window (simulated).
+   Corrected 12-14 (TRIG-REVIEW-CHK): the window is 15-45 N; the bushing still fails, on creep R7 and hold R6 above
+   μ_j ≈ 0.075 (§3).
 3. **Simplest stock alternative = the DIN 179 A 4 x 7 x 8 bush at its own OD 7, with the axle moved 0.5 (variant B2).**
    - Alternatives:
      - grind the bush to Ø6 (today's drawing): excluded by the 12-14 hobby rule, no turning or hardened grinding;

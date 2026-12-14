@@ -1,4 +1,4 @@
-# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14)
+# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14)
 
 Research only. Nothing was bought, put in a cart or signed into. Same rows as `shopping_list.csv`, which also has the
 full spec, the requirement from the sims, the search term and, for every line, `in_totals` and `second_pass_change`.
@@ -13,6 +13,20 @@ basket.
 Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already ordered), sear plates, roller, safety
 stop bolt, release block (7075, milled), eccentric bushes, every aluminium part, the iglidur W300 sliders, limbs,
 strings, TPU cushions, PLA spacers.
+
+## What changed after the trigger hardware review (TRIG-REVIEW-CHK, 12-14)
+
+Checked against the documents and the latch twin (`docs/handoffs/TRIG-REVIEW-CHK.md`):
+- **Pivot pins (P10) and sear nose dowel (P27) are now stock needle rollers** Ø3 x 23.8 and Ø3 x 9.8 from 123roulement
+  (order D). The m6 dowels are 0.002-0.008 over 3.000, so the sear and the trigger could bind on their own pivots in
+  reamed H7 bores; the needle rollers are the h-fit and the 58 HRC the design assumed. The nose needle needs an R7 nose
+  hole on the sear drawing (follow-up); until then the nose stays an m6 dowel.
+- **Retaining compound C01: Loctite 641 (removable) instead of 648**, moved to order D. The pins come out with a pin
+  punch, so the release block can be swapped.
+- **Springs accepted on a kitchen scale** (S1, S2). The old S1 band (n 17.5-25.9) with the stock sear spring let the
+  cocking balance fall to 1.07 against TRIG-HW's 1.5 rule (a bow that may not latch on cocking).
+- Order B: 125.02 → **111.94 €** (648 out). **Order D is now needed** (needle rollers and 641 for the trigger), but its
+  prices are not in the totals: 123roulement refuses automated reads, so nothing there was read.
 
 ## What changed (second pass, Gabriel 12-14)
 
@@ -54,12 +68,13 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 
 | Order | Shop | What | Total TTC incl. shipping |
 |---|---|---|---|
-| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1, Ø1.5 and Ø2 dowels, Ø2 rod, drill, e-clips, retaining compound, threadlocker | **125.02 €** (free delivery on every line); + 16.67 € optional (P07, H01) |
-| C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3), 5 x 36, 6 x 26 | **77.25 €** (57.25 € items + 20.00 € shipping, assumed: the France rate is not published) |
+| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1, Ø1.5 and Ø2 dowels, Ø2 rod, drill, e-clips, threadlocker | **111.94 €** (free delivery on every line); + 16.67 € optional (P07, H01) |
+| C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3 dowel), 5 x 36, 6 x 26 | **77.25 €** (57.25 € items + 20.00 € shipping, assumed: the France rate is not published) |
+| D | 123roulement.com (France) | needle rollers Ø3 x 23.8 (P10, 6) and Ø3 x 9.8 (P27, 4), Loctite 641 10 ml (C01) | **needed, not counted**: prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each; shipping 5.49 € assumed |
 | out | being redesigned | sear roller needles and axle (P22, P23: SEAR-BEARING); safety bolt stock and detent wire (P25, P05: SAFE-SOURCE) | not counted |
 | out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
-All orders: 125.02 + 77.25 = **202.27 €** (shipping on C assumed).
+All orders: 111.94 + 77.25 = **189.19 €** (shipping on C assumed), plus order D (not read).
 
 Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.73 € for the three that can't be skipped.
 
@@ -67,8 +82,8 @@ Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.
 
 | # | Part | Change | Function check (numbers) | CAD change it needs |
 |---|---|---|---|---|
-| S1 | P01 trigger return spring | De 4.0 long spring (spring steel) cut to free length 31.5 (ends closed and ground), instead of a De 3.8 spring that isn't sold (Amazon.fr and AliExpress searched again 2026-12-14). The listing doesn't give the pitch, so the active coil count n is **counted after cutting** and the piece is accepted only if n is 17.5-25.9 (procedure below the substitution table) | rate 68.1/n N/mm; F at L 24.66 = 465.6/n N, band 18.0-31 N (130-225 N·mm); F at L 21.87 = 655.5/n ≤ 37.5 N so τ ≤ 0.5 Rm (1224 MPa, n ≥ 17.5); solid (n+2)·0.7 ≤ 19.5 < 21.87. At n 22.4 (pitch 1.34, assumed): 20.8 N, τ 955 MPa = 0.39 Rm | Trigger halves: spring section of the channel 3.9 → 4.3 wide, 1.95 → 2.15 deep per half; walls 1.0 |
-| S2 | P02 sear spring | Stock 1.2 mm, 3-coil, 180° spring, OD 6 (Di 3.6 instead of 3.0), legs cut and re-bent | rate −12.5 %; latch torque set to 34.6 N·mm by the bend; closing at −30° ≈ 92 N·mm, ratio to the cocking push ≈ 1.38 (needs > 1); safety tooth clearance 1.06 → 0.76 | SearSpring model only |
+| S1 | P01 trigger return spring | De 4.0 long spring (spring steel) cut to a free length of about 31.5 (cut end ground flat), instead of a De 3.8 spring that isn't sold (Amazon.fr and AliExpress searched again 2026-12-14). **Accepted by force on a kitchen scale** (TRIG-REVIEW-CHK; replaces HW-BUY's count of n 17.5-25.9): 1.90-2.00 kg at L 24.66 and ≤ 2.68 kg at L 22.76 (procedure below the substitution table) | 18.6-19.6 N at L 24.66 (134-142 N·mm at rest): pull floor 15.04 N at 517 N μ 0.05 (twin, with the sear spring at 55 N·mm); the heavy end 19.6 N keeps the held trigger self-closing at the real 331 N latched load, μ 0.30 (twin −0.05° to −0.27° at 143.7 N·mm; the old 20.5 N end gave +0.01°, self-opening, audit round 1); ≤ 26.3 N at L 22.76: cocking balance ≥ 1.50 with the sear spring at 45 N·mm (TRIG-HW §4.2 rule); accepted pieces have n about 23.7-25.0, τ ≤ 0.39 Rm at L 21.87; solid ≤ 18.9 < 21.87 | Trigger halves: spring section of the channel 3.9 → 4.3 wide, 1.95 → 2.15 deep per half; walls 1.0 |
+| S2 | P02 sear spring | Stock 1.2 mm, 3-coil, 180° spring, OD 6 (Di 3.6 instead of 3.0), legs cut and re-bent **for 45-55 N·mm at latch** (TRIG-REVIEW-CHK; was 34.6), checked on a kitchen scale (S2 acceptance below) | rate −12.5 % (8.09 N·mm/°); with S1 accepted by force the cocking balance is ≥ 1.50 (TRIG-HW rule; at 34.6 N·mm it fell to 1.07 with a stiff S1, HW-BUY had judged 1.38 against "> 1"); wire ≤ 1066 MPa = 0.49 Rm; latch rows move ≤ 0.06 N (twin); safety tooth clearance 1.06 → 0.76 | SearSpring model only |
 | S3 | P03 bolt-hold spring | 2 coils hand-wound from Ø1.0 music wire instead of 3 coils | 3 coils are 4.0 long, the gap is 3.5; 2 coils: 66 N·mm on the stop, 108.8 at full lift, σ 1328 MPa = 0.60 Rm, lift push 3.1 → 3.7 N | BoltHoldSpring model only |
 | S4 | every dowel | one stock length per diameter, each dowel cut to size from its own stock piece (second pass): Ø2 from 2 x 25, Ø3 from 3 x 40 (P14 33 is 7 mm off), Ø5 from 5 x 36, Ø6 from 6 x 26, Ø1 and Ø1.5 from x 16. Abrasive cut-off wheel, face squared on a diamond plate, edge broken | strength unchanged: same diameter and the same hardened ground surface; only the end is cut | none |
 | S5 | P19 BoltHold pivot | soft Ø2 rod with a filed e-clip groove instead of a hardened dowel | carries under 4 N | none |
@@ -76,39 +91,41 @@ Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.
 | S7 | F04 / K03-K08 M3 screws (from your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30; M3x8 countersunk in grade 10.9 | the lock asks 12.9 only for the M4x12 countersunk (tensioner); M3 countersunk joints carry no quoted load case | none |
 | S9 | P23 sear needles (pending: being redesigned in SEAR-BEARING, out of the totals) | Ø1 x 5.8 needles (123roulement NRA-1X5.80) ground to 4.80 −0.05 each, in a fixture: Ø1.05 blind hole 4.80 deep in a steel block, lap the protruding end flat on a diamond plate, break the edge. No Ø1 x 4.8 is sold to private buyers (Rubix lists INA NRA1X4,8-G2 for trade accounts only) | 1 x 5.8 as bought does not fit: the roller is 5.00 wide in a 5.2 slot (CAD-D2), so the needle must be ≤ 5.0. Ground to 4.8 the contact is the same Ø1 x 4.8 as designed (heaviest needle 194 N, TRIG-FIX); the end is flat instead of crowned, harmless at trigger speed | none |
 | S8 | P11, P18, P20, P21 (and P22 if kept) dowels | 1.4034 stainless, hardened and ground, ISO 8734 (type C, 460-560 HV) instead of steel type A | ISO 8734 type C is about Rm 1500-1800 MPa, above the 1300 MPa the lock and TWIN-12 use (3x27 crank pin 581 MPa = 0.45 of 1300). Second pass: P12 and P15 are now hardened steel DIN 6325, cut from the P14 stock | none |
-| S10 | C01 retaining compound | Loctite 648 (5 ml) instead of 638 (10 ml) | the pins are m6 in reamed H7 holes (Ø3: at most 0.008 mm clearance), inside 648's close-fit range (gap up to about 0.15 mm); no analysis uses a 638 strength | none |
+| S10 | C01 retaining compound | **Loctite 641** (10 ml, medium strength, removable) instead of 648 / 638 (TRIG-REVIEW-CHK) | the bond carries no load (metal does, DESIGN_LOCK 3); it stops pins turning and walking: 641 derated to 2.4 MPa gives about 0.27 N·m and 180 N per pin against 0.30 N·m of friction at 600 N (a pin that turns only wears its hole) and grams of axial load. 648/638 need about 250 °C to release, bad for 7075-T6, and would lock the release block in | none |
 | S11 | C02 threadlocker | generic medium (blue) threadlocker, INBUS 20 g, instead of Loctite 243 | it only locks the BoltHold set screw and the eccentric bushes after setting; no load case uses it | none |
 
-**S1 acceptance (P01, do this before fitting the spring).** Same stock, so the rate depends only on the active coil count:
-k = G d⁴ / (8 D³ n) = 68.1 / n N/mm (G 81.5 GPa, d 0.70, D 3.30; `assumed` material). The pitch of the bought spring is not
-known, so:
+**S1 acceptance (P01, do this before fitting the spring): by force, on a kitchen scale (TRIG-REVIEW-CHK).**
+Counting coils does not fix the force: the 68.1/n rate assumes wire of exactly 0.70 and OD 4.00, and 0.02 mm of wire
+moves it by 11 %. Weigh it instead:
 
-1. Cut a piece a little long, close and grind both ends, and grind to free length L0 31.5.
-2. Count the active coils n: total turns minus the two closed end turns (one each end).
-3. Compute F_rest = 68.1/n × (L0 − 24.66) and F_work = 68.1/n × (L0 − 21.87). Accept only if F_rest is 18-31 N,
-   F_work ≤ 37.5 N (τ = 32.6 × F_work ≤ 1224 MPa = 0.5 Rm, Rm 2449 from EN 10270-1 DH, `assumed`) and the solid length
-   (n + 2) × 0.7 is below 21.87. At L0 31.5 this is **n from 17.5 to 25.9** (pitch about 1.16-1.72 mm).
+1. Cut a piece a little long and grind the cut end flat on the diamond plate (don't close it: closing a hard-drawn coil
+   needs heat, which softens it). Grind to a free length of about 31.5.
+2. Stand it in a Ø4.3 hole in a scrap block on the kitchen scale (tare the block) and press it down with the drill-press
+   or mill spindle nose. Read the scale at **L 24.66** (trigger at rest) and at **L 22.76** (trigger at 15.1°).
+3. Accept if it reads **1.90-2.00 kg at 24.66** (18.6-19.6 N) **and at most 2.68 kg at 22.76** (26.3 N).
+   - The band is only 1 N wide, about 0.3 mm of spring length: work in 0.1-0.2 mm steps.
+   - Too light: a 0.2 mm shim under the spring (a washer of shim stock) adds about 0.6 N.
+   - Too heavy: grind the free length 0.1-0.2 mm shorter and weigh again.
+   - Never squeeze it solid.
 
-| n at L0 31.5 | 15 | 17.5 | 20 | 22.4 | 25.9 | 27 |
-|---|---|---|---|---|---|---|
-| F_rest at 24.66 (N) | 31.0 | 26.6 | 23.3 | 20.8 | 18.0 | 17.2 |
-| F_work at 21.87 (N) | 43.7 | 37.5 | 32.8 | 29.3 | 25.3 | 24.3 |
-| τ at 21.87 / Rm | 0.58 ✗ | 0.50 | 0.44 | 0.39 | 0.34 | 0.32 |
-| solid (mm) | 11.9 | 13.7 | 15.4 | 17.1 | 19.5 | 20.3 |
-| verdict | reject | accept | accept | accept | accept | reject (weak) |
+Why these numbers (`docs/trig_review_chk/`): the light end keeps the pull floor ≥ 15 N at 517 N, μ 0.05 (twin
+15.04 N at 134 N·mm with the sear spring at 55 N·mm; 14.98 N at 132). The heavy end keeps the cocking balance ≥ 1.5 with
+the sear spring at its 45 N·mm low end (the trigger spring pushes the sear open while cocking, TRIG-HW §4.2), and keeps
+the held trigger from self-opening at the bow's real 331 N latched load, μ 0.30 (rule R6; twin worst −0.05° at 143.7
+N·mm, +0.01° at the old 151 N·mm end; margin within the twin's ±0.15° resolution, so bench test 2b checks it). Accepted
+pieces have n about 23.7-25.0, wire stress ≤ 0.39 Rm at full overtravel.
 
-If n is out of band, the same three checks still decide with the measured L0:
-- n < 17.5 (coarse pitch, too stiff): grind or cut the free length shorter and re-count. Example: pitch 2.0 cut to L0 29
-  gives n 13.8, F_rest 21.4 N, F_work 35.2 N, solid 11.1: accepted.
-- n > 25.9 (fine pitch, too weak): stretch the piece evenly to a longer free length and re-measure L0.
-- Never squeeze the spring solid: for n below 24.1 the stress at solid passes 0.5 Rm (0.58 Rm at n 22.4).
+**S2 acceptance (P02, the sear spring).** Cut the legs (S1 7.0, S2 about 8.5 from the coil axis), slide the coil on a
+Ø2 rod in a block with a stop for leg S2 at the installed angle (included angle 197.2°: print the angle on paper), and
+press leg S1 down to its installed position with the kitchen scale at 7.0 mm from the axis. Bend leg S2 until it reads
+**0.66-0.80 kg** (45-55 N·mm). More is better than less; never bend for less.
 
 ## Order B: Amazon.fr (one basket, several sellers)
 
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
-| P01 | Trigger return spring | Compression spring down the trigger blade; it pushes the plunger onto the bolt so the trigger springs back forward after the shot. | d 0.7 x OD 4.0 x 300 mm spring steel, cut to L0 31.5, ends closed and ground, accepted only if the counted active coils n are 17.5-25.9 (S1) | 1 / 2 long springs | [B0DGQBSWB2](https://www.amazon.fr/dp/B0DGQBSWB2) | 2 x 300 mm | 9.08 |
-| P02 | Sear spring | Torsion spring on pin D; it pushes the sear back under the nut when cocking and holds it at latch. | 1.2 mm wire, 3 coils, 180°, OD 6 (S2) | 1 / 10 | [B0CM937H4G](https://www.amazon.fr/dp/B0CM937H4G) | 10 | 17.66 (variant) |
+| P01 | Trigger return spring | Compression spring down the trigger blade; it pushes the plunger onto the bolt so the trigger springs back forward after the shot. | d 0.7 x OD 4.0 x 300 mm spring steel, cut to about L0 31.5, end ground flat, accepted on a kitchen scale: 1.90-2.00 kg at L 24.66 and ≤ 2.68 kg at L 22.76 (S1) | 1 / 2 long springs | [B0DGQBSWB2](https://www.amazon.fr/dp/B0DGQBSWB2) | 2 x 300 mm | 9.08 |
+| P02 | Sear spring | Torsion spring on pin D; it pushes the sear back under the nut when cocking and holds it at latch. | 1.2 mm wire, 3 coils, 180°, OD 6, bent for 0.66-0.80 kg at 7.0 mm (S2) | 1 / 10 | [B0CM937H4G](https://www.amazon.fr/dp/B0CM937H4G) | 10 | 17.66 (variant) |
 | P03 | Bolt-hold spring | Turns the bolt-hold arm down so its foot holds the bolt seated before the shot. | wound from P06, 2 coils on a Ø3 rod (S3) | 1 / from P06 | see P06 | - | - |
 | P04 | Music wire Ø0.5 | Trigger detent wire pressing on the bolt (CAD-D5). | piano wire 0.5 | 1 / 1 coil | [B00KSMAC1M](https://www.amazon.fr/dp/B00KSMAC1M) | 250 g | 21.99 |
 | P06 | Music wire Ø1.0 | Wire for the bolt-hold spring. | Chapuis FIP10, 1.0 mm | 1 / 1 | [B00AKA9I44](https://www.amazon.fr/dp/B00AKA9I44) | 12.3 m | 8.00 |
@@ -120,12 +137,11 @@ If n is out of band, the same three checks still decide with the measured L0:
 | P21 | Dowel 1.5 x 10 | Sear lock pin: ties the centre plate and both cheeks together. | 1.5 x 16 ISO 8734 1.4034, cut to the stack length (10-10.5) | 1 / 10 | [B08194C5DD](https://www.amazon.fr/dp/B08194C5DD) | 10 | 7.40 |
 | P24 | HSS drill Ø2.8 | Its shank is cut into the trigger plunger, which carries the spring force to the bolt. | HSS 2.8, shank cut to 5.0; skip if your drill set has a spare 2.8 | 1 / 10 | [B0CSK1SR69](https://www.amazon.fr/dp/B0CSK1SR69) | 10 | 6.29 |
 | F03 | E-clip DIN 6799 size 1.5 | Holds the BoltHold arm on its pivot. | BGS 8039 DIN 6799 assortment, sizes 1.5-22 | 1 / kit | [B000PTZA1K](https://www.amazon.fr/dp/B000PTZA1K) | 300 pcs | 11.78 |
-| C01 | Loctite 648 5 ml | Retains the pins bonded into the plates. | 648 high-strength retaining compound (S10) | 1 / 1 | [B00I8C6SA8](https://www.amazon.fr/dp/B00I8C6SA8) | 5 ml | 13.08 |
 | C02 | Medium threadlocker (blue) | Locks the BoltHold set screw and the eccentric bushes after setting. Skip if you have any blue threadlocker. | INBUS Freinfilet normal (S11) | 1 / 1 | [B0BN6B1Y84](https://www.amazon.fr/dp/B0BN6B1Y84) | 20 g | 6.95 |
 | H01 | Wood-handle sleeves (optional) | Only if the handles are wood: steel sleeves round the cross bolts. M4 nyloc nuts and the M6 insert are not priced. | tube 6 x 4, 304 | optional | [B09ZV6ZJSF](https://www.amazon.fr/dp/B09ZV6ZJSF) | 2 x 250 mm | 8.99 (not in the total) |
 
 Total in the basket (without the optional P07 and H01): 9.08 + 17.66 + 21.99 + 8.00 + 7.40 + 7.99 + 7.40 + 7.40 + 6.29
-+ 11.78 + 13.08 + 6.95 = **125.02 €**.
++ 11.78 + 6.95 = **111.94 €** (C01 moved to order D as Loctite 641, TRIG-REVIEW-CHK).
 
 Not sourced: the M3 x 4 and M5 x 4 POM spacers (cut from scrap POM).
 
@@ -139,10 +155,9 @@ two showed 20 %. The shop does not publish a shipping rate for France (its table
 
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
-| P14 | **Ø3 dowel stock 3 x 40** | Covers every Ø3 dowel: lever pivot and front carriage pin (P14, 2 x 33), crank pin (P13, 1 x 27), pivot pins of the nut, sear and trigger (P10, 3 x 24), sear nose dowel and limb-tip cross pins (P12, 5 x 10), short Ø3 dowels (P15, 2 x 7.5). | DIN 6325 / ISO 8734 3 m6 x 40 hardened; cut plan below | 13 / 500 | [art. 60800340055-500](https://www.schraubenluchs.de/index.php?a=442904) | 500 (smallest offered) | 35.82 |
-| P10 | Dowel 3 x 24 | Pivot pins of the nut, sear and trigger, bonded into the plates; the parts turn on them. | cut from the P14 stock | 3 / in P14 | with P14 | - | 0 |
+| P14 | **Ø3 dowel stock 3 x 40** | Covers every Ø3 dowel: lever pivot and front carriage pin (P14, 2 x 33), crank pin (P13, 1 x 27), limb-tip cross pins and other 3x10s (P12, 4 x 10), short Ø3 dowels (P15, 2 x 7.5). The trigger pivots and the sear nose are needle rollers (order D). | DIN 6325 / ISO 8734 3 m6 x 40 hardened; cut plan below | 9 / 500 | [art. 60800340055-500](https://www.schraubenluchs.de/index.php?a=442904) | 500 (smallest offered) | 35.82 |
 | P13 | Dowel 3 x 27 | Crank pin of the cocking lever. | cut from the P14 stock | 1 / in P14 | with P14 | - | 0 |
-| P12 | Dowel 3 x 10 | Sear nose dowel (latch contact), limb-tip cross pins, other 3x10s. | cut from the P14 stock (now hardened steel, 550-650 HV, instead of 1.4034 at 460-560 HV) | 5 / in P14 | with P14 | - | 0 |
+| P12 | Dowel 3 x 10 | Limb-tip cross pins, other 3x10s (the sear nose is now P27). | cut from the P14 stock (now hardened steel, 550-650 HV, instead of 1.4034 at 460-560 HV) | 4 / in P14 | with P14 | - | 0 |
 | P15 | Dowel 3 x 7.5 | Short Ø3 dowels. | cut from the P14 stock | 2 / in P14 | with P14 | - | 0 |
 | P16 | Dowel 5 x 33 | Rear carriage pin: carries the string load into the slider plates. | DIN 6325 / ISO 8734 5 m6 x 36, cut to 33 (S4) | 1 / 100 | [art. 60800340090-100](https://www.schraubenluchs.de/index.php?a=442939) | 100 | 10.94 |
 | P17 | Dowel 6 x 25 | The 6x25 dowels of the cams. | 6 m6 x 26, ground to 25 (S4) | 2 / 100 | [art. 60800340106-100](https://www.schraubenluchs.de/index.php?a=442955) | 100 | 10.49 |
@@ -199,6 +214,17 @@ of the old mix: 6.04 (3 x 24) + 8.09 (3 x 28) + 35.82 (3 x 40) + 7.40 (3 x 10) =
 **How to cut a hardened dowel at home:** hold it in a vice with a wet rag round it, cut it with a thin (0.8-1 mm)
 abrasive cut-off wheel on an angle grinder or rotary tool, then square the face and break the edge on a diamond plate.
 A hacksaw won't cut it.
+
+## Order D: 123roulement.com (France): needed, prices not read (TRIG-REVIEW-CHK)
+
+The shop's listing and product pages refuse automated reads (403 on 12-14), so no price here was read: read them in the
+basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Colissimo 250 g) assumed.
+
+| ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
+|---|---|---|---|---|---|---|---|
+| P10 | Needle roller 3 x 23.8 | Pivot pins of the nut, sear and trigger, bonded into the plates; the parts turn on them. | ISO 3096 / DIN 5402-3 NRB-3X23.80, Ø3 0/−0.010, ≥ 58 HRC, used as bought | 3 / 6 | [aiguilles](https://www.123roulement.com/accessoire/bille-aiguille/aiguille) (listed as AIGUILLE NRB-3X23.80-INA) | per piece | not read |
+| P27 | Needle roller 3 x 9.8 | Sear nose dowel: the latch contact the nut's catch pushes on. Pressed into an R7 nose hole (sear drawing, follow-up); until that drawing note exists, use an m6 dowel from P14 | ISO 3096 NRB-3X9.80, Ø3 0/−0.010, ≥ 58 HRC | 1 / 4 | same page | per piece | not read |
+| C01 | Loctite 641 10 ml | Retains the pins in the plates; removable with a pin punch (S10) | medium-strength retaining compound | 1 / 1 | 123roulement / 123bearing list it; not found on Amazon.fr | 10 ml | not read (about 14.20 € at Klium.be, search result) |
 
 ## Being redesigned for stock hardware (out of the totals)
 
