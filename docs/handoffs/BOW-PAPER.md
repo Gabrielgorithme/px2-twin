@@ -6,7 +6,8 @@ Frame B, mm, N, MPa. Hand checks only, no FE and no CAD change. Script `docs/bow
 
 ## Plain summary (for Gabriel)
 
-- **Cam bearing HK0608: it does not pass, and keeping it or swapping it is your call.** INA rates the HK0608 at
+- **Cam bearing HK0608: it does not pass, and it is kept (coordinator 12-14, decision (a) under your hobby rule
+  'make my life easier and save me money'; you can override).** INA rates the HK0608 at
   1650 N static (C0r; the figure comes from RS's listing of the INA part, `assumed` catalogue). A normal 154 gr shot
   pushes 1772-2298 N on each cam's bearing, so the static safety is 0.93 (E35) / 0.78 (E37) / 0.72 (E40). Schaeffler
   asks for at least 3 on drawn cups. A dry fire pushes 3589-4003 N, so 0.46-0.41. Your hardened dowel is the
@@ -16,7 +17,10 @@ Frame B, mm, N, MPa. Hand checks only, no FE and no CAD change. Script `docs/bow
   same spot on every shot, because the peak load always comes at the same cam position. Over shots the cam pivot
   gets notchy and its friction rises. A dry fire deepens the dents (contact pressure about 6.2 GPa against 4.0 GPa
   at the rating). The bearing was found missing from the CAD and the list: the list now has "HK0608 INA, 2 (you have
-  them)" (P30, no cost), and the CAD steps for BOW-CAD are in section 1.4.
+  them)" (P30, no cost), and the CAD steps for BOW-CAD are in section 1.4. **Inspection rule** (assembly notes):
+  after each session and after any dry fire, turn each cam by hand; when notchy, turn the 6 mm dowel a quarter turn
+  or replace it. **Fallback** (b): a solid CuSn8 bush 6/10 x 8 in the same Ø10 bore, bearing margin 3.29 at the
+  154 gr E40 shot (3.45 at AS-SIZE-FE's 8.4 length, scaled by 8.4/8), listed as P32, optional, price not read.
 - **CableKnob M6 x 20: tighten to 3.5-4.5 N·m (nominal 4) with blue threadlocker wet on the thread.** That gives
   2.9-4.7 kN of clamp. The sweep's "3-5 kN" holds; the torque band is set so that its ends stay inside the window
   that works, 2.33-5.45 kN. Below 2.33 kN the cord lifts the cone head (the loose case, which yields at 0.75).
@@ -168,10 +172,10 @@ for BOW-CAD (step 1.4.6).
 - `docs/bow_paper/bow_paper.py`, `bow_paper.json`: the checks.
 - `docs/procurement/SHOPPING_LIST.md`: header, "Not on this list", K10-K13 and K17 rows, C02 row, S11, new
   "Already on hand" (P30 HK0608, P31 POM) and "Assembly notes" sections.
-- `docs/procurement/shopping_list.csv`: P30 and P31 added (no cost, out of the totals); F05, F07 and C02 notes. F07's
+- `docs/procurement/shopping_list.csv`: P30, P31 and P32 (optional CuSn8 bush) added (no cost, out of the totals); F05, F07 and C02 notes. F07's
   last field had an unquoted comma that split it into a 20th column; it was rejoined, with the same text.
 - `docs/procurement/screws_from_kits.csv`: K11 and K17. K02 was re-quoted by the CSV writer, with the same text.
-- `C:\Users\gabri\OneDrive\PX2\SHOPPING_LIST_2026-12-14.xlsx` rebuilt by `make_xlsx.py`: 36 parts, 10 tools,
+- `C:\Users\gabri\OneDrive\PX2\SHOPPING_LIST_2026-12-14.xlsx` rebuilt by `make_xlsx.py`: 37 parts, 10 tools,
   19 screws, every price matches; totals unchanged (B 111.94, C 57.25, grand total 189.19 €).
 
 ## Decisions
@@ -185,10 +189,15 @@ for BOW-CAD (step 1.4.6).
    on heat: a black part in the sun passes 55 °C), 6061 as originally drawn (passes everything, but Gabriel picked
    the black look, and he offered POM himself), and a printed PETG or ABS spacer (not checked: POM was the option
    he named). POM keeps the look and the geometry and costs nothing.
-3. **HK0608: reported as a failed check, not decided.** S0 < 1 at every 154 gr shot. Accepting it is "accepting a
-   failed check" (DESIGN_LOCK §5, his word), and the alternative means pressing out bearings already fitted in his
-   cams and buying a bushing (money, his call). Hence the decision card. The list line and the CAD steps are done
-   either way: the bearing is real and in the cams.
+3. **HK0608: kept, as an accepted failed check (decision taken by the coordinator, 12-14 13:45, option (a) under
+   Gabriel's hobby rule; Gabriel informed and can override).** S0 0.72-0.93 at a 154 gr shot against Schaeffler's 3,
+   about 1.40 at 250 gr, 0.41-0.46 in a dry fire, 0.48-0.68 on the dowel raceway. The first session of this task
+   stopped on it because accepting a failed check and spending money are Gabriel's (DESIGN_LOCK section 0). What
+   this session added: the inspection rule (after each session and any dry fire, turn the cams by hand; notchy ->
+   quarter-turn or replace the dowel) in the assembly notes and on P30, and option (b), a solid CuSn8 bush 6/10 x 8
+   (bearing margin 3.29 at L 8 from AS-SIZE-FE's 3.45 at L 8.4), as optional line P32 in order D, out of the
+   totals, price not read (123roulement refuses automated reads; a search found no 6x10x8 price). Alternative
+   rejected: pressing out the fitted bearings now (costs a part and work for a pivot that only wears).
 4. **Loads judged at E40 (c) with E37 and E35 shown.** E37 is the design case since 12-14, but E37-SWITCH has not
    re-run the loads, so E37 is the E40 load scaled ×37/40 (`assumed`, as BAL-04 scales). The E40 rows are the
    conservative ones that the margins quote.

@@ -225,13 +225,14 @@ basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Coli
 |---|---|---|---|---|---|---|---|
 | P10 | Needle roller 3 x 23.8 | Pivot pins of the nut, sear and trigger, bonded into the plates; the parts turn on them. | ISO 3096 / DIN 5402-3 NRB-3X23.80, Ø3 0/−0.010, ≥ 58 HRC, used as bought | 3 / 6 | [aiguilles](https://www.123roulement.com/accessoire/bille-aiguille/aiguille) (listed as AIGUILLE NRB-3X23.80-INA) | per piece | not read |
 | P27 | Needle roller 3 x 9.8 | Sear nose dowel: the latch contact the nut's catch pushes on. Pressed into an R7 nose hole (sear drawing, follow-up); until that drawing note exists, use an m6 dowel from P14 | ISO 3096 NRB-3X9.80, Ø3 0/−0.010, ≥ 58 HRC | 1 / 4 | same page | per piece | not read |
+| P32 | Plain bush CuSn8 6/10 x 8 (optional) | Fallback for the HK0608 (P30) if the cam pivots get notchy: pressed into each cam's Ø10 bore instead of the needle bearing; the cam turns on the Ø6 dowel. | solid CuSn8 (not sintered, not wrapped), d 6 x D 10 x L 8; bearing margin 3.29 at a 154 gr shot E40 (3.45 at L 8.4, AS-SIZE-FE) | 2 / 2 | [bagues bronze](https://www.123roulement.com/accessoire/bague/bronze) | per piece | not read, not in the total (no 6 x 10 x 8 price found 12-14) |
 | C01 | Loctite 641 10 ml | Retains the pins in the plates; removable with a pin punch (S10) | medium-strength retaining compound | 1 / 1 | 123roulement / 123bearing list it; not found on Amazon.fr | 10 ml | not read (about 14.20 € at Klium.be, search result) |
 
 ## Already on hand (no cost, out of the totals)
 
 | ID | Part | Where | Status |
 |---|---|---|---|
-| P30 | Needle bearing **INA HK0608, 2 (you have them)** | One in each cam's Ø10 bore, on the Ø6 cam dowel (P17) | In the real cams; missing from the CAD (BOW-CAD inserts it). **Check failed (BOW-PAPER):** static safety 0.72 at a 154 gr shot (E40), 0.41 in a dry fire, against INA's 1650 N rating: the rollers dent the pin a little at every shot. Nothing breaks; the cam pivot gets notchy. Keep or swap is your call (BOW-PAPER handoff). Spares only if you want them. |
+| P30 | Needle bearing **INA HK0608, 2 (you have them)** | One in each cam's Ø10 bore, on the Ø6 cam dowel (P17) | In the real cams; missing from the CAD (BOW-CAD inserts it). **Kept, with a failed check (BOW-PAPER, coordinator 12-14 under your hobby rule):** static safety 0.72-0.93 at a 154 gr shot (Schaeffler asks ≥ 3), about 1.40 at 250 gr, 0.41-0.46 in a dry fire, against INA's 1650 N rating: the rollers dent the pin a little at every shot. Nothing breaks; the cam pivot gets notchy. Inspection rule in the assembly notes; fallback P32 (optional). Spares only if you want them. |
 | P31 | **Black POM plate**, ≥ 6 mm (your scrap) | The 4 LimbClampSpacers, milled to the CAD outline and faced to the measured slot width (5.10 nominal) | Replaces PLA (BOW-PAPER): PLA crushes at a normal hand torque and softens at 55-60 °C; POM passes at 1.0 N·m on the clamp screws |
 
 ## Assembly notes (BOW-PAPER, 12-14)
@@ -246,8 +247,10 @@ basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Coli
   Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.
 - **Cam bearings HK0608:** already pressed in the cams. Before fitting the cam dowel (P17, 6 m6), slide it through the
   bearing by hand: it should turn freely with no play you can feel. If it binds (an m6 pin can meet the bearing's
-  tightest bore, -0.002 mm), try the other dowels of the pack and keep the freest. After a dry fire, turn each cam by
-  hand: a notchy feel means dented rollers and pin; turn the dowel by a quarter turn (fresh raceway) or replace it.
+  tightest bore, -0.002 mm), try the other dowels of the pack and keep the freest. **After each shooting session and
+  after any dry fire**, unload the bow and turn each cam by hand: it must turn smoothly. A notchy feel means dented
+  rollers and pin (the bearing is kept below its static rating at every shot, BOW-PAPER): turn the 6 mm dowel a quarter
+  turn (fresh raceway) or replace it. If it comes back notchy quickly, swap to the CuSn8 bush (P32, optional).
 
 ## Being redesigned for stock hardware (out of the totals)
 
