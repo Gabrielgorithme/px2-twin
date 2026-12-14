@@ -77,6 +77,19 @@ as a custom made part."
   - **Gabriel 12-05: the brief peak while cocking is accepted.** With the string on the carriage the limbs go above 0.77 % on every cocking (STR-SEAT: 0.81 % at the rear stop today, 0.781 % with CAR-W's carriage; WARN in TWIN-CHK, FAIL above 1.5 %). His words: 'probably in the tens of thousands of shots, I don't care'. The 0.77 % rule stays on the latched/full-draw state on the nut; the cocking peak is reported, not a failure, and not escalated again unless it rises above today's 0.81 %.
 - **The cam is no longer frozen for the build pick** (Gabriel, 12-02 08:30). The build is picked on STR-14's optimised cam; the frozen cam stays as the comparison row. Frozen-cam reference at 0.77 %: 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`).
 - **Energy:** more than 11 J at the bolt is the floor. Efficiency first.
+- **Design life: 5 000 shots (Gabriel 12-14).** He said first: "this crossbow will never fire more than 500 times if
+  it's a huge success for me", then, asked for a target for something "real, not disposable": "5000 is good". Fatigue of
+  metal parts is judged at 5 000 shots with a scatter factor of 5 on life, so 25 000 cycles (was 20 000 shots / 10⁵
+  cycles). Strings and cables are consumables, replaced on condition. Static strength, the 600 N latch load, the
+  dry-fire "nothing breaks" rule and every one-off limit are unchanged. The limb strain rule (0.77 %, 10⁵ cycles) is
+  not changed. E37-SWITCH re-judges the fatigue verdicts at the new life.
+  - **Limbs confirmed (Gabriel 12-14):** "Let's keep current limb strain limit. If you look at the lab test we did,
+    you'll see they fail at 0.79. I accept getting this close because they only failed by a thin strip coming off the
+    surface with some fibers in it, and we could push way way past that and they kept bending, never snapping." The
+    0.77 % limit stays as written, next to the 0.79 % first damage measured on 12-09.
+- **No bigger cam bearing (Gabriel 12-14):** "Bigger bearing seems like a headache if current bearings should work."
+  The HK0608 stays (CAM_BEARING research: nothing better fits the 12-12 cam; HN0808 would need a new cam layout).
+  Koyo (JTEKT) HK0608 (C0 1.95 kN) is the preferred buy, as no part of this build is machined yet.
 - **Design case for limb stiffness: E 37 GPa (Gabriel 12-14, "E37"; was E40).** E40 dated from before the 12-09 bench
   measurement (35.5 GPa, one sample). E37 keeps about 5 % over the measured value for limb-to-limb scatter and cold. Every
   check that said "at E40" is judged at E37 from now on; results already computed at E40 stay valid (they are
@@ -143,6 +156,12 @@ as a custom made part."
 - **No bolt-blocked latch (Gabriel 12-14):** DRY-FIX option (a) mentioned one ("small parts, about 3 g"), never designed.
   Gabriel: "Bolt locked latch : I don't see how this system could be simple". Not pursued; dry fires stay rare by
   handling, and DRY-FIX's "nothing breaks" result stands.
+- **Trigger hold rule R6 (Gabriel 12-14):** asked about the −5…−2° hold window: "I don't care if the trigger pull force is
+  above some abritrary value, as long as it's reasonable for a trigger pull force. If i can get more safety within that I
+  want it." So R6 keeps only its safety end: hold ≤ −2° (the string pushes a part-pulled trigger back to rest, with
+  margin). The −5° end is dropped. A more negative hold (held more firmly) is preferred, up to the pull cap of 45 N
+  ("reasonable"; the 15 N floor stays) and the creep window R7 2-4°. TRIG-HOLD sets the rest stop for the most hold
+  within those.
 - **Sear plates (Gabriel 12-14):** SEAR-7075 says the sear stays steel (7075 fails fatigue at the pressed-pin hole edges
   and the 15 N pull floor). Gabriel: "I have steel plates at home, pretty hard. I can give it a try", then "I'll figure
   the sear machining out myself when I have time". So the sear is milled by him from his own steel plate; no quote
