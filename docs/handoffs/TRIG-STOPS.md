@@ -427,7 +427,7 @@ plane. On session 3's 7.0 mm wire-model leg (coil centred, as session 3 modelled
 
 **Where the coil really sits** (`coil`). The stock coil's bore is 3.6 mm, on a Ø2 pin D.
 - Both legs push it the same way. S1's reaction at the lobe and S2's under pin C are each perpendicular to their own
-  leg, and their sum points at 258° (down, slightly to −x) at the latch, and at 251° at −40°.
+  leg, and their sum points at 258° (down, slightly to −x) at the latch, and at 252° at −40°.
 - So the coil rests on the top of the pin, with its axis (Di − d_pin) / 2 below the pin's (friction neglected).
 
 | Pin D | Coil axis | Clear to the trigger sweep (≥ 0.2) | Reach, leg 6.9 / 7.0 / 7.1 mm | Latch closing at 1.5 (7.0 mm) | σ max (7.0 mm) |
