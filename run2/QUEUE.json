@@ -115,6 +115,21 @@
  },
  "tasks": [
   {
+   "id": "MAINRED-ANIM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_animate.py",
+   "title": "Main is red on px2_twin/web/3d/test_animate.py (12-14 16:17): find the cause (most likely FE-MOVE3 or CAD-TOUCH) and fix it, without loosening the test",
+   "spec": "run2/specs/MAINRED-ANIM.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "test_animate.py passes on the branch merged with main; the cause named.",
+    "No limit, tolerance or timeout loosened, no skip; any regenerated reference shown old vs new.",
+    "The other FE-MOVE3 web tests still pass; handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-NUTDWG",
    "tier": 2,
    "mode": "auto",
