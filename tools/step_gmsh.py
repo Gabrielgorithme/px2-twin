@@ -82,10 +82,20 @@ def assign_owners(names: list[str], occurrences: dict[str, dict]) -> list[tuple[
     return out  # type: ignore[return-value]
 
 
+# the cams' R3.5 hole at 32 points per circle: 2*pi*3.5/32 = 0.687 mm (twin_partmap's hole fit needs |dr| < 0.1 mm;
+# 13 points put the holes 0.1-0.15 mm under radius, 32 everywhere fitted them but made a 60 MB GLB)
+FINE_MM = {"LeftCam": 0.65, "MirrorLeftCam": 0.65}
+
+
 def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0.5,
                 size_max_mm: float = 20.0, size_min_mm: float = 0.2, threads: int = 1,
-                circle_points: int = 32) -> dict[str, dict]:
-    """{nauo: {"product": str, "vertices": (n,3) mm frame B, "faces": (m,3) int}} for every leaf occurrence."""
+                circle_points: int = 32, fine_mm: dict[str, float] | None = None) -> dict[str, dict]:
+    """{nauo: {"product": str, "vertices": (n,3) mm frame B, "faces": (m,3) int}} for every leaf occurrence.
+
+    `fine_mm` {product: size mm}: a size cap on the curved faces (and every edge) of that product's solids only, so
+    its holes come out round in the part map's sections without refining the whole assembly. Default FINE_MM."""
+    if fine_mm is None:
+        fine_mm = FINE_MM
     import gmsh
 
     gmsh.initialize(["gmsh", "-nopopup"])
@@ -99,7 +109,8 @@ def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0
         # R3.5 / R5 holes 0.1-0.15 mm under radius and twin_partmap's hole fit (|dr| < 0.1) fails; 32 points sag 0.48 % (0.024 mm on R5)
         # TWIN-MESH session 1: 32 for both options fitted the cams (residual 0.0001 / 0.0008 mm) but made 2.29 M
         # triangles (60 MB GLB, 12-12 cascadio set 280 k / 8.4 MB). Now 32 on circle edges only, surface curvature at
-        # the angular tolerance's 13 points: NOT YET RUN, the next session checks the cam fit and the size.
+        # the angular tolerance's 13 points: 688 k triangles, 20 MB, but the cam fit failed (cylinder interiors at 13).
+        # Session 2: plus the FINE_MM cap on the cams' curved faces only.
         n_curv = max(6, int(math.ceil(2 * math.pi / tol_angular)))
         gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", n_curv)
         gmsh.option.setNumber("Mesh.MinimumCirclePoints", max(circle_points, n_curv))
@@ -107,11 +118,25 @@ def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0
         gmsh.option.setNumber("Mesh.MeshSizeMin", size_min_mm)
         gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0)
         gmsh.option.setNumber("Mesh.Algorithm", 6)
+        vols = [vt for _, vt in gmsh.model.getEntities(3)]
+        owners = assign_owners([gmsh.model.getEntityName(3, vt) for vt in vols], occurrences)
+        # per-product size cap (TWIN-MESH session 2): only the cams need 32 points per circle on their hole cylinders
+        cap: dict[tuple[int, int], float] = {}
+        for vt, (_, product) in zip(vols, owners):
+            h = fine_mm.get(product)
+            if h is None:
+                continue
+            for _, st in gmsh.model.getBoundary([(3, vt)], oriented=False, recursive=False):
+                st = abs(st)
+                if gmsh.model.getType(2, st) != "Plane":
+                    cap[(2, st)] = min(h, cap.get((2, st), h))
+                for _, ct in gmsh.model.getBoundary([(2, st)], oriented=False, recursive=False):
+                    cap[(1, abs(ct))] = min(h, cap.get((1, abs(ct)), h))
+        if cap:
+            gmsh.model.mesh.setSizeCallback(lambda dim, tag, x, y, z, lc: min(lc, cap.get((dim, tag), lc)))
         gmsh.model.mesh.generate(2)
 
         out: dict[str, dict] = {}
-        vols = [vt for _, vt in gmsh.model.getEntities(3)]
-        owners = assign_owners([gmsh.model.getEntityName(3, vt) for vt in vols], occurrences)
         for vt, (nauo, product) in zip(vols, owners):
             rec = out.setdefault(nauo, {"product": product, "v": [], "f": [], "n": 0})
             for _, st in gmsh.model.getBoundary([(3, vt)], oriented=True, recursive=False):
