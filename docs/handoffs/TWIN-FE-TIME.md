@@ -112,7 +112,34 @@ no clamp force.
 
 ## Running-twin check
 
-(filled below from `scratch/probe_browser.json`.)
+`scratch/probe_browser.py` (headless SwiftShader, workstation page, default build p2_sized, FE colours on through the
+page's own menu; for each sample `V.setSample(i)` then `fe.paint` until the fields have loaded) reads from the running
+page: the part's state kind, its FE shader mode, the material's `uFeScale`, the superposition weights bound to the
+shader (`uFeW`), the panel's live peak u and the status. Rows (`scratch/probe_browser.json`):
+
+| sample | segment | Riser L / R (mode 2) weights, u | Rear holder u | PlateSliderV3, PlateMidarmV2 uFeScale | OutPlateV2 / MidPlateV2 uFeScale | LimbClamp uFeScale (approx) | Limb #1 / #3 uFeScale, u |
+|---|---|---|---|---|---|---|---|
+| 120 | pull-away, rear stop (range gap) | no data (part colour) | no data | no data | 1.0 / 1.0 (labelled approximate) | no data | 1.0054, 0.9974 / 0.9973 |
+| 143 | pull-away, latched | [1.028, -0.014], 0.156 / 0.158 | 0.298 | 0 / 0 | 1.0 (pins loading) / 1.0 | 0.382 | 0.969 / 0.969 |
+| 215 | release, string free | [1.029, -0.014], 0.156 | 0.298 | 0 / 0 | 0 / 0 | 0.382 | 0.969 |
+| 216 | launch, first frame | [1.667, -0.648], 0.222 / 0.222 | 0.281 | 0 / 0 | 0 / 0 | 0.112 | 0.972 |
+| 220 | launch | [1.465, -0.518], 0.195 | 0.260 | 0 | 0 | 0.140 | 0.904 |
+| 225 | launch, mid stroke | [1.079, -0.359], 0.144 | 0.197 | 0 | 0 | 0.122 | 0.687 |
+| 229 | launch | [0.414, 0.007], 0.065 | 0.124 | 0 | 0 | 0.164 | 1.557 (brace field), 0.397 |
+| 233 | launch, bolt exit | [-0.465, 0.693], 0.107 / 0.108 | 0.155 | 0 | 0 | 0.384 | 0.929 (shot field), 0.215 |
+| 234 | after_shot | [-0.798, 1.010], 0.152 / 0.154 | 0.209 | 0 | 0 | 0.513 | 0.865, 0.200 |
+| 239 | ring_down | [-0.654, 0.866], 0.132 | 0.183 | 0 | 0 | 0.452 | 0.865, 0.200 |
+| 241 | ring_down | [0.528, -0.212], 0.070 | 0.087 | 0 | 0 | 0.030 | 1.169 (brace), 0.298 |
+| 243 | ring_down | [0.611, -0.244], 0.081 | 0.101 | 0 | 0 | 0.036 | 1.356 (brace), 0.346 |
+| 247 | ring_down | [0.297, -0.065], 0.040 | 0.064 | 0 | 0 | 0.061 | 0.943, 0.218 |
+| 259 | ring_down | [0.412, -0.156], 0.055 | 0.071 | 0 | 0 | 0.032 | 0.949, 0.242 |
+| 351 | ring_down, last | [0.301, -0.089], 0.040 | 0.058 | 0 | 0 | 0.043 | 0.866, 0.201 |
+
+The page binds exactly the server's weights (same three decimals as the backend table above) and the riser is drawn in
+the superposition mode (2) from the first shot frame; the plates sit at scale 0 from the release on; the right limb's
+scale and peak equal the left's to 1e-4. At sample 143 the outer plate shows its baked field (mode 1, 1.0) because its
+moving lines were still loading in this probe (pre-existing loading order, GPU-MOVE): the server's answer there has the
+three latched pins.
 
 ## Decisions
 
