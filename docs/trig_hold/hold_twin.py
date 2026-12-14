@@ -57,7 +57,15 @@ def _job(task):
     if rest:
         hw_twin.REST[name] = rest
     hw_twin.RAW = RAW / "spec" / name      # one rotated-spec file per case: no two workers write the same file
-    extra = mc_devs()[mc] if mc is not None else {}
+    # "p<i>": only the pivot-position part (_piv) of d12 sample i. The full sample (int i) makes trigfix._spec_for
+    # regenerate TRIG-FIX's own geometry from its parameters, which drops the TRIG-NUT steel spec and the rest
+    # rotation (rows invalid: R3 2.8 mm, break identical at mu 0.05 and 0.30); _piv offsets apply to T.SPEC itself.
+    if mc is None:
+        extra = {}
+    elif isinstance(mc, str):
+        extra = {"_piv": mc_devs()[int(mc[1:])]["_piv"]}
+    else:
+        extra = mc_devs()[mc]
     orig = T._worker
 
     def worker(t):
@@ -74,6 +82,11 @@ def tasks_for(which):
     if which.startswith("mc"):     # mc:<rest>:<loads comma>:<n samples, first n of the seeded MC_N>
         _, rest, loads, n = which.split(":")
         return [(l, float(rest), i) for i in range(min(int(n), MC_N)) for l in loads.split(",")]
+    if which.startswith("rest:"):  # rest:<rest> -> nominal parts, every load
+        return [(l, float(which.split(":")[1]), None) for l in LOADS]
+    if which.startswith("piv"):    # piv:<rest>:<loads comma>:<n>
+        _, rest, loads, n = which.split(":")
+        return [(l, float(rest), f"p{i}") for i in range(min(int(n), MC_N)) for l in loads.split(",")]
     if which.startswith("one"):    # one:<load>:<rest>
         _, l, r = which.split(":")
         return [(l, float(r), None)]
@@ -129,12 +142,14 @@ def table():
         if l.strip():
             r = json.loads(l)
             rows[r["case"]] = r
-    out = [_row_summary(r) for r in rows.values()]
-    out.sort(key=lambda o: (o.get("mc") is not None, -(o.get("rest") or 0), o.get("load", ""), o.get("mc") or 0))
+    # full-sample d12 rows (integer mc) are invalid on this spec (see _job) and are left out
+    out = [_row_summary(r) for r in rows.values() if not isinstance(r.get("mc"), int)]
+    out.sort(key=lambda o: (o.get("mc") is not None, -(o.get("rest") or 0), o.get("load", ""),
+                            int(str(o.get("mc") or "p0")[1:])))
     OUT.write_text(json.dumps({"provenance": "simulated (2D latch twin, TRIG-NUT steel spec through TRIG-FIX rules, "
                                              "R6 one-sided); springs, stops, d12 tolerance bands: design values "
                                              "(assumed); nothing measured",
-                               "loads": LOADS, "mc": {"bands": "chk1.BANDS['d12']", "seed": MC_SEED},
+                               "loads": LOADS, "mc": {"bands": "chk1.BANDS['d12'] pivot part (_piv) only", "seed": MC_SEED},
                                "rows": out}, indent=1) + "\n", encoding="utf-8", newline="\n")
     for o in out:
         if "error" in o:
