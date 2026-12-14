@@ -22,3 +22,7 @@ top of docs/handoffs/BOW-PAPER.md section 1 (don't rewrite the rest):
   about 1.03 (docs/reviews/CAM_BEARING_2026-12-14.md);
 - P30 "HK0608 INA, 2 (you have them), no cost" becomes the Koyo purchase line (or the fallback);
 - the inspection rule's "turn the 6 mm dowel" becomes "turn the 6 mm needle-roller axle".
+
+## Added 12-14 17:30 from the queue review (docs/reviews/QUEUE_REVIEW_2026-12-14.md, model output, checked by the coordinator)
+- P17 "6 m6 x 26, ground to 25" is stale: the cam axles are NRB 6 x 25 needle rollers. Fix the line (or remove it if
+  the needle rollers are already listed).

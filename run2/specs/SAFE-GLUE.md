@@ -23,3 +23,11 @@ If every check passes, apply it to his CAD (the SafetyBolt part: core Ø2.5 → 
 first save, mem_guard before saves, zero rebuild errors, interference check, twin re-read. Update the shopping list and
 Excel (M2.5 rod P29 out, the Ø2 dowel and 648 in or already there; no tap needed). If a check fails, keep SAFE-SOURCE's
 tapped design and say why. Hand in docs/handoffs/SAFE-GLUE.md, plain summary first, then ## Decisions.
+
+## Added 12-14 17:30 from the queue review (docs/reviews/QUEUE_REVIEW_2026-12-14.md, model output, checked by the coordinator)
+- **The core stock:** the Ø2 x 25 dowels on the list (P11) are too short for a 31.0 core. Find a Ø2 hardened stock
+  part at least 32 long (ISO 8734 2 x 32 or 2 x 40, or similar) in his source order, cut with an abrasive disc if
+  needed (garage work), and add it to the list.
+- **The adhesive:** the list now has Loctite 641 (removable) for the trigger pins; 648 was dropped. Check whether 641
+  holds the sleeves at your worst push with margin; if yes, use it (one bottle, and the bolt can come apart). If not,
+  put 648 back on the list for this bond and say why.

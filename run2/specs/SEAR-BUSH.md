@@ -76,3 +76,16 @@ SEAR-BEARING's creep gate counted the sear as rigid. With the steel sear's own F
 docs/handoffs/SEAR-7075.md "Note for SEAR-BUSH", offsets in sear7075_fe.json), B2's stack goes 3.984 → 4.053°, over the
 4.0 limit; today's Ø6 roller goes 3.648 → 3.711°. Include the sear compliance offsets in every creep run and in the
 Monte Carlo. The 0.15° worst-case margin is measured with them in.
+
+## Added 12-14 17:30 from the queue review (docs/reviews/QUEUE_REVIEW_2026-12-14.md, model output, checked by the coordinator)
+- **Build on the stops.** TRIG-STOPS (docs/handoffs/TRIG-STOPS.md) and STOPS-CAD change the sear before you: design S
+  steps the sear's lobe with a 2.0 mm rib, adds a Ø3 dowel + TPU sleeve sear stop, grows pin D from Ø2 to Ø3, and fits
+  the stock sear spring with leg S1 cut to 7.0 and S2 bent to 194.6°. Start from that CAD. Where this spec says "move pin
+  C so the spring is not re-bent" or "pins C/D as Ø2 stock", treat it as an option to check against design S, not a
+  given: say which wins and why, with the latch rows.
+- **Hold rule R6 is one-sided now (DESIGN_LOCK, 12-14):** ≤ −2°, more hold preferred within pull 15-45 N and creep 2-4°.
+  Compare against TRIG-HOLD's rest setting (docs/handoffs/TRIG-HOLD.md), and re-run that rest setting if your bush
+  changes the geometry.
+- **Do the study first and stop before the CAD if a gate fails** (B2 creep with sear flex is 4.053° against 4.0;
+  the gate wants 0.15° margin): report and keep today's roller, rather than force a CAD change.
+- Add the latch tests the twin has for the trigger to your test run, one file at a time.

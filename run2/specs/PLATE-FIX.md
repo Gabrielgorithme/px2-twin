@@ -14,3 +14,6 @@ Fix it with the least change for him:
 Apply it to his CAD: backup zip of every file you'll save, checked before the first save; mem_guard before saves; zero
 rebuild errors; twin re-read (materials in parts.json). Update the shopping list stock line if the material changes.
 Hand in docs/handoffs/PLATE-FIX.md, plain summary first, then ## Decisions.
+
+## Added 12-14 17:30 from the queue review (docs/reviews/QUEUE_REVIEW_2026-12-14.md, model output, checked by the coordinator)
+- Judge at the design case E37, and fatigue at 25 000 cycles (design life 5 000 shots x 5, DESIGN_LOCK 12-14).

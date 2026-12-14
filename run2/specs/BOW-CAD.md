@@ -18,3 +18,11 @@ cover these edits.
 For every edit: a backup zip of every file you'll save, checked before the first save; mem_guard before saves (at least
 1.5 GB of free commit); zero rebuild errors; interference check; twin re-read for the changed parts. Hand in
 docs/handoffs/BOW-CAD.md, plain summary first, then ## Decisions.
+
+## Added 12-14 17:30 from the queue review (docs/reviews/QUEUE_REVIEW_2026-12-14.md, model output, checked by the coordinator)
+- **Limb-clamp spacers to black POM** (BOW-PAPER §1.4 step 6): set the spacer parts' material and appearance to POM,
+  black.
+- **The LimbClamp corner solve:** at the design case E37, worst dry fire and shot, and judge fatigue at 25 000 cycles
+  (design life 5 000 shots x 5, DESIGN_LOCK 12-14). Quote the load source.
+- **Limb-tip mass:** the bearing adds mass to the cam (69.79 g before it, band 55-70 g). Report the new mass and, if it
+  leaves the band, what that band protects and what changes; don't redesign the cam to get back in it.

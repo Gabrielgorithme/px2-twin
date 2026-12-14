@@ -3348,7 +3348,8 @@
     "CAD-TOUCH",
     "SAFE-SOURCE",
     "TRIG-REVIEW-CHK",
-    "TRIG-HOLD"
+    "TRIG-HOLD",
+    "STOPS-CAD"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Sear roller as a stock DIN 179 drill bush, every hardened part used as bought (Gabriel 12-14: 'Yes, queue the 7mm bushing ... avoid ... me having to make or modify precision hardened stuff'): stock bush and needle lengths, slot widened if needed, all trigger gates and a tolerance Monte Carlo with a real creep margin, then applied to his CAD",
@@ -3400,7 +3401,8 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-TOUCH"
+    "CAD-TOUCH",
+    "BOW-CAD"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Dowel and pivot simplifications (HW-SIMPLIFY I2, I3, I5, I8; Gabriel 12-14: 'mostly springs, dowels, rollers'): block dowel from music wire, BoltHold pivot on M2, dowels at bought length, eccentric bush fit note; checked properly, applied to his CAD",
@@ -3500,7 +3502,10 @@
    "needs_sw": false,
    "deps": [
     "FE-MOVE3",
-    "MAINRED-ANIM"
+    "MAINRED-ANIM",
+    "TWIN-MESH",
+    "BOW-CAD",
+    "PLATE-FIX"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Limb-stiffness design case E40 -> E37 everywhere (Gabriel 12-14): DESIGN_LOCK, twin presets and worst cases, margin tables, labels, established facts, pending acceptance texts; every changed verdict listed; fatigue re-judged at the 5 000-shot design life (25 000 cycles)",
@@ -3590,6 +3595,46 @@
     "Bond gap, bond strength at the stops, neck and S2 bending with a Ø2 core, stop geometry and clearances all checked against SAFE-SOURCE's rows.",
     "If all pass: CAD core Ø2, backup zip checked, zero rebuild errors, interference clean, twin re-read, list and Excel updated. If not: tapped design kept with the reason.",
     "Handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "STOPS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "TRIG-STOPS",
+    "TRIG-HOLD"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
+   "title": "Put TRIG-STOPS' elastomer stops into the CAD: nut stop (Ø3 dowel + TPU sleeve, boss on six frame plates) and sear stop design S (stepped lobe, Ø3 dowel + TPU, pin D Ø3, stock spring cut and bent); latch rows re-run",
+   "spec": "run2/specs/STOPS-CAD.md; docs/handoffs/TRIG-STOPS.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Handoff's CAD steps applied with a checked backup, zero rebuild errors, interference clean at rest/cocked/fired, sear millable.",
+    "Latch rows R1-R12 re-run on the new CAD and compared; list and twin updated; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "CUT-READY",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "STOPS-CAD",
+    "SEAR-BUSH",
+    "TRIG-STOCK",
+    "PINS-SIMPLE",
+    "BOW-CAD",
+    "PLATE-FIX",
+    "SAFE-GLUE",
+    "HW-LIST4",
+    "E37-SWITCH"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
+   "spec": "run2/specs/CUT-READY.md",
+   "acceptance": [
+    "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff."
    ]
   }
  ]
