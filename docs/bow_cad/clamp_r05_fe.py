@@ -122,12 +122,13 @@ def post(r):
 
 JOBS = [("shot_h012", F_SHOT, 0.12, False), ("shot_h008", F_SHOT, 0.08, False),
         ("dry_C_E40_ep_h012", F_DRY, 0.12, True), ("dry_C_E40_ep_h008", F_DRY, 0.08, True),
-        ("shot_h012_freeend", F_SHOT, 0.12, False)]
+        ("shot_h012_freeend", F_SHOT, 0.12, False), ("shot_h010", F_SHOT, 0.10, False)]
 
 
 def main(only=None):
     res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    for slot, F, hb, ep in JOBS:
+    jobs = sorted(JOBS, key=lambda j: only.index(j[0]) if only and j[0] in only else 99)  # run in the order asked
+    for slot, F, hb, ep in jobs:
         free_end = slot.endswith("_freeend")
         if only and slot not in only:
             continue
@@ -137,7 +138,7 @@ def main(only=None):
         c = case(F, hb, ep, "bowcad_clamp_r05_" + slot, free_end=free_end)
         t0 = time.time()
         try:
-            r = fe.solve(c, where=WHERE, timeout_s=2400.0, quiet=True)
+            r = fe.solve(c, where=WHERE, timeout_s=float(os.environ.get("CLAMP_TIMEOUT", "2400")), quiet=True)
             e = dict(status="ok", key=r["key"], n_nodes=r["n_nodes"], F_axle_N=F, h_blind=hb, ep=ep,
                      peak_vm_in_wall_box=round(float(r["peak_vm"]), 1), mem_GB=r.get("mem_GB"),
                      eq_err_pct=(r.get("reaction_audit") or {}).get("equilibrium_error_pct"), post=post(r))
