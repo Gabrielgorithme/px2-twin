@@ -3,14 +3,14 @@
   {
    "part": "TopCylLimbRetainer#1",
    "mirror_parts": [],
-   "fe_key": "13c09bb5cf4294d4",
+   "fe_key": "dd8db87c049ed2a5",
    "body": 0,
    "load_case": "latched_E40",
    "case_group": "latched",
-   "load": "latched E40: limb crown reaction 637.3 N per limb at s 19.97 on the crown face (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
+   "load": "latched E40: limb crown reaction 637.3 N per limb on the R300 crown face over the contact band s 20.2..24.5 (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet1_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -22,14 +22,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      75.83181543005568,
+      -265.9213738510484,
+      75.793053304896,
       33.0
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      76.15934308720729,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      76.50525183458387,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -68,14 +88,14 @@
   {
    "part": "TopCylLimbRetainer#1",
    "mirror_parts": [],
-   "fe_key": "13c09bb5cf4294d4",
+   "fe_key": "dd8db87c049ed2a5",
    "body": 0,
    "load_case": "shot_154gr_E40",
    "case_group": "shot_peak",
-   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt) [12-12 shape: crown load spread over LIMB-CROWN2's E40 contact band s 20.2..24.5 mm]",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet1_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -87,14 +107,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      75.83181543005568,
+      -265.9213738510484,
+      75.793053304896,
       33.0
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      76.15934308720729,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      76.50525183458387,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -133,14 +173,14 @@
   {
    "part": "TopCylLimbRetainer#1",
    "mirror_parts": [],
-   "fe_key": "13c09bb5cf4294d4",
+   "fe_key": "dd8db87c049ed2a5",
    "body": 0,
    "load_case": "dry_fire_EA300_E40",
    "case_group": "dry_fire",
-   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N over the R300 contact band s 20.2..24.5 (latched-pose field scaled by the limb strain)",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet1_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -152,14 +192,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      75.83181543005568,
+      -265.9213738510484,
+      75.793053304896,
       33.0
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      76.15934308720729,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      76.50525183458387,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -198,14 +258,14 @@
   {
    "part": "BottomCylLimbRetainer#1",
    "mirror_parts": [],
-   "fe_key": "84a028cc22a8ec23",
+   "fe_key": "4a348e0d7ca0d47e",
    "body": 0,
    "load_case": "latched_E40",
    "case_group": "latched",
-   "load": "latched E40: limb crown reaction 637.3 N per limb at s 19.97 on the crown face (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
+   "load": "latched E40: limb crown reaction 637.3 N per limb on the R300 crown face over the contact band s 20.2..24.5 (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_BottomRet1_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -217,14 +277,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      75.83181543005568,
+      -265.9213738510484,
+      75.793053304896,
       13.8
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      76.15934308720729,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      76.50525183458387,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -263,14 +343,14 @@
   {
    "part": "BottomCylLimbRetainer#1",
    "mirror_parts": [],
-   "fe_key": "84a028cc22a8ec23",
+   "fe_key": "4a348e0d7ca0d47e",
    "body": 0,
    "load_case": "shot_154gr_E40",
    "case_group": "shot_peak",
-   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt) [12-12 shape: crown load spread over LIMB-CROWN2's E40 contact band s 20.2..24.5 mm]",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_BottomRet1_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -282,14 +362,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      75.83181543005568,
+      -265.9213738510484,
+      75.793053304896,
       13.8
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      76.15934308720729,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      76.50525183458387,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -328,14 +428,14 @@
   {
    "part": "BottomCylLimbRetainer#1",
    "mirror_parts": [],
-   "fe_key": "84a028cc22a8ec23",
+   "fe_key": "4a348e0d7ca0d47e",
    "body": 0,
    "load_case": "dry_fire_EA300_E40",
    "case_group": "dry_fire",
-   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N over the R300 contact band s 20.2..24.5 (latched-pose field scaled by the limb strain)",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_BottomRet1_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -347,14 +447,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      75.83181543005568,
+      -265.9213738510484,
+      75.793053304896,
       13.8
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      76.15934308720729,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      76.50525183458387,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -393,14 +513,14 @@
   {
    "part": "TopCylLimbRetainer#2",
    "mirror_parts": [],
-   "fe_key": "a000cdc1df58179d",
+   "fe_key": "1395786afa54ec9b",
    "body": 0,
    "load_case": "latched_E40",
    "case_group": "latched",
-   "load": "latched E40: limb crown reaction 637.3 N per limb at s 19.97 on the crown face (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
+   "load": "latched E40: limb crown reaction 637.3 N per limb on the R300 crown face over the contact band s 20.2..24.5 (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet2_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -412,14 +532,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      75.83181543005568,
+      -265.9213738510484,
+      75.793053304896,
       13.8
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      76.15934308720729,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      76.50525183458387,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -458,14 +598,14 @@
   {
    "part": "TopCylLimbRetainer#2",
    "mirror_parts": [],
-   "fe_key": "a000cdc1df58179d",
+   "fe_key": "1395786afa54ec9b",
    "body": 0,
    "load_case": "shot_154gr_E40",
    "case_group": "shot_peak",
-   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt) [12-12 shape: crown load spread over LIMB-CROWN2's E40 contact band s 20.2..24.5 mm]",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet2_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -477,14 +617,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      75.83181543005568,
+      -265.9213738510484,
+      75.793053304896,
       13.8
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      76.15934308720729,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      76.50525183458387,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -523,14 +683,14 @@
   {
    "part": "TopCylLimbRetainer#2",
    "mirror_parts": [],
-   "fe_key": "a000cdc1df58179d",
+   "fe_key": "1395786afa54ec9b",
    "body": 0,
    "load_case": "dry_fire_EA300_E40",
    "case_group": "dry_fire",
-   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N over the R300 contact band s 20.2..24.5 (latched-pose field scaled by the limb strain)",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet2_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -542,14 +702,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      75.83181543005568,
+      -265.9213738510484,
+      75.793053304896,
       13.8
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      76.15934308720729,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      76.50525183458387,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -588,14 +768,14 @@
   {
    "part": "TopCylLimbRetainer#3",
    "mirror_parts": [],
-   "fe_key": "d042edef6429471e",
+   "fe_key": "8ddaf6886a01bb44",
    "body": 0,
    "load_case": "latched_E40",
    "case_group": "latched",
-   "load": "latched E40: limb crown reaction 637.3 N per limb at s 19.97 on the crown face (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
+   "load": "latched E40: limb crown reaction 637.3 N per limb on the R300 crown face over the contact band s 20.2..24.5 (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet3_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -607,14 +787,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      -75.93181543005568,
+      -265.9213738510484,
+      -75.893053304896,
       33.0
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      -76.25934308720728,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      -76.60525183458387,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -653,14 +853,14 @@
   {
    "part": "TopCylLimbRetainer#3",
    "mirror_parts": [],
-   "fe_key": "d042edef6429471e",
+   "fe_key": "8ddaf6886a01bb44",
    "body": 0,
    "load_case": "shot_154gr_E40",
    "case_group": "shot_peak",
-   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt) [12-12 shape: crown load spread over LIMB-CROWN2's E40 contact band s 20.2..24.5 mm]",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet3_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -672,14 +872,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      -75.93181543005568,
+      -265.9213738510484,
+      -75.893053304896,
       33.0
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      -76.25934308720728,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      -76.60525183458387,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -718,14 +938,14 @@
   {
    "part": "TopCylLimbRetainer#3",
    "mirror_parts": [],
-   "fe_key": "d042edef6429471e",
+   "fe_key": "8ddaf6886a01bb44",
    "body": 0,
    "load_case": "dry_fire_EA300_E40",
    "case_group": "dry_fire",
-   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N over the R300 contact band s 20.2..24.5 (latched-pose field scaled by the limb strain)",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet3_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -737,14 +957,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      -75.93181543005568,
+      -265.9213738510484,
+      -75.893053304896,
       33.0
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      -76.25934308720728,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      -76.60525183458387,
+      33.0
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -783,14 +1023,14 @@
   {
    "part": "BottomCylLimbRetainer#2",
    "mirror_parts": [],
-   "fe_key": "820d2fe4c6767fcb",
+   "fe_key": "67522287e4536be1",
    "body": 0,
    "load_case": "latched_E40",
    "case_group": "latched",
-   "load": "latched E40: limb crown reaction 637.3 N per limb at s 19.97 on the crown face (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
+   "load": "latched E40: limb crown reaction 637.3 N per limb on the R300 crown face over the contact band s 20.2..24.5 (STR-08 two-support root, pick); held bonded in the riser pocket (assumed)",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_BottomRet2_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -802,14 +1042,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      -75.93181543005568,
+      -265.9213738510484,
+      -75.893053304896,
       13.8
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      -76.25934308720728,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      -76.60525183458387,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -848,14 +1108,14 @@
   {
    "part": "BottomCylLimbRetainer#2",
    "mirror_parts": [],
-   "fe_key": "820d2fe4c6767fcb",
+   "fe_key": "67522287e4536be1",
    "body": 0,
    "load_case": "shot_154gr_E40",
    "case_group": "shot_peak",
-   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt)",
+   "load": "154 gr shot peak = release snap at the full-draw pose: the crown load is the latched one (the limb has not moved; the extra tip load is along the limb, into the butt) [12-12 shape: crown load spread over LIMB-CROWN2's E40 contact band s 20.2..24.5 mm]",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_BottomRet2_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -867,14 +1127,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      -75.93181543005568,
+      -265.9213738510484,
+      -75.893053304896,
       13.8
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      -76.25934308720728,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      -76.60525183458387,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",
@@ -913,14 +1193,14 @@
   {
    "part": "BottomCylLimbRetainer#2",
    "mirror_parts": [],
-   "fe_key": "820d2fe4c6767fcb",
+   "fe_key": "67522287e4536be1",
    "body": 0,
    "load_case": "dry_fire_EA300_E40",
    "case_group": "dry_fire",
-   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N at s 19.97 (latched-pose field scaled by the limb strain)",
+   "load": "dry fire (DRY-PAST b, EA 300) 6 mm past brace: bounded by the brace crown load 637.3 N over the R300 contact band s 20.2..24.5 (latched-pose field scaled by the limb strain)",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
-   "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)",
+   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_BottomRet2_latched_E40)",
    "scaling": {
     "mode": "linear",
     "channel": "limb_strain_pct",
@@ -932,14 +1212,34 @@
    },
    "not_converged": [
     {
-     "where": "end of the crown line load next to the post-root blend (load model, not geometry)",
+     "where": "end of the crown band load next to the post-root blend at s 20.60 (load model, not geometry)",
      "at_B": [
-      -266.5842256213208,
-      -75.93181543005568,
+      -265.9213738510484,
+      -75.893053304896,
       13.8
      ],
-     "radius_mm": 1.5,
-     "note": "the uniform line load stops here (limb edge assumed to clear the R~2 root blend): Top#1 latched 133.0 MPa at 0.66 mm from it, +9.9 % on refinement; depends on how the limb edge actually bears, never quoted as a stress"
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 22.35 (load model, not geometry)",
+     "at_B": [
+      -264.2077875866968,
+      -76.25934308720728,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
+    },
+    {
+     "where": "end of the crown band load next to the post-root blend at s 24.10 (load model, not geometry)",
+     "at_B": [
+      -262.4887402404936,
+      -76.60525183458387,
+      13.8
+     ],
+     "radius_mm": 1.6,
+     "note": "the uniform band load stops here (limb edge assumed to clear the root blend, as FE-RISER): depends on how the limb edge actually bears, never quoted as a stress"
     },
     {
      "where": "post root at the M3 screw-head relief cut (-165 deg about the post axis)",

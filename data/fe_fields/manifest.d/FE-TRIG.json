@@ -208,14 +208,14 @@
    "display_mesh": false,
    "display_mesh_note": "twin-vertex field: its display mesh passes the self-checks on px2_2026-12-07_final, but with the 13 display meshes FE-EXPORT first turned on the FE-TEX self-test FE-on/off sample-step ratio read 1.51 (limit 1.15), so it stays on the twin vertices as on main (FE-COCK decision 12, FE-EXPORT Decision 12)",
    "mirror_parts": [],
-   "fe_key": "42b850cdc6ae98d2",
+   "fe_key": "60548a50f21a299b",
    "body": 2,
    "load_case": "L2_latched_600N_mu030_O1_D2",
    "case_group": "latched",
    "load": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
    "allowable_MPa": 503.0,
    "allowable_name": "7075-T6 Sy 503 MPa (assumed, handbook ASM / MatWeb typical; docs/fe/trig/loads.py block_static; Gabriel 12-11, TWIN-FIX4)",
-   "source": "FE-TRIG 3D trigger service sub-model, local balls h 0.14 mm at the block hole and K-fillet, curvature sizing off (docs/fe/trig/post_trigger_block.py, trig_600_service_b14_block); peak_in = block zone >= 0.6 mm (Chebyshev, x-z) from the bonded seat and roller patches; two-density 170.0 -> 164.6 MPa (-3.28 %) against h 0.28 (f3e1b3901319f7bb)",
+   "source": "FE-1212: FE-TRIG's 3D trigger service sub-model with the block cut from the 12-12 STEP (docs/fe/fe1212/trig_block_ball.py, fe1212_trig_600_service_b14_block_hole); same balls plus one r 0.35 ball at the hole edge, holds, peak_in; two-density 173.2 -> 179.4 MPa (+3.46 %) against h 0.28 (45c37b05ec1afc56)",
    "scaling": {
     "mode": "linear",
     "channel": "N_st_N",
@@ -227,7 +227,7 @@
    "not_converged": [],
    "accuracy": {
     "level": "approximate",
-    "note": "coarse twin model: 10 of 20 check points coincide; peak 161 vs 165 MPa FE (-2.3 %)"
+    "note": "coarse twin model (242 vertices): 6 of 20 check points coincide (exact, 0.0 %); peak 179 vs 179 MPa FE (-0.2 %); the colours under-show the small hole-edge hot spot (highest vertex 112 MPa, nearest vertex to the FE peak 1.8 mm away)"
    }
   }
  ]

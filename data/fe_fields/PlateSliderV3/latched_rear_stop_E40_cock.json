@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "PlateSliderV3#1",
- "mesh_set": "px2_2026-12-07_final",
- "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "mesh_set": "px2_2026-12-12",
+ "glb_sha256": "eaccb1adf0314ff3a39e92401973b271e44c9fdecb1e9a80af64b8e5128b2ebb",
  "n_vertices": 2040,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "406bd49b48792e53572cc3ca82d5c63abce2c8a25364a1df8e597dd79d4ff02e",
+ "vertices_sha256": "bf887765f23c31d79d241a153030cd5c3864203149744c82cb29d4b08468c31f",
  "load_case": "latched_rear_stop_E40_cock",
  "case_group": "latched",
  "load_applied": "tooth seat Fx 221.4 N forward, Fy 197.5 N inward per side; E40 rear stop",
@@ -81,6 +81,15 @@
    ]
   }
  ],
+ "tensor_order": [
+  "xx",
+  "yy",
+  "zz",
+  "xy",
+  "yz",
+  "zx"
+ ],
+ "tensor_units": "MPa",
  "governing_peak": {
   "fe_vm_MPa": 239.88,
   "fe_at_B": [
@@ -99,7 +108,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 282.54,
+  "vm_MPa": 282.5,
   "at_B": [
    3.617,
    8.1,
@@ -123,21 +132,12 @@
   "peak_projected_to_vertex": true,
   "n_matching_points": 86,
   "n_surface_points": 2040,
-  "max_rel_diff_pct": 3.68,
-  "p95_rel_diff_pct": 0.24,
-  "median_vertex_to_fe_mm": 0.0,
+  "max_rel_diff_pct": 0.31,
+  "p95_rel_diff_pct": 0.03,
+  "median_vertex_to_fe_mm": 0.0001,
   "max_vertex_to_fe_mm": 0.044,
   "peak_projection_mode": "fe_node",
   "peak_vertex_lifted_from_MPa": 231.36
- },
- "unmasked_part_max": {
-  "vm_MPa": 239.88,
-  "at_B": [
-   4.633,
-   8.1,
-   8.604
-  ],
-  "n_masked_vertices": 6
  },
  "bc_regions": [
   {
@@ -388,5 +388,14 @@
     874
    ]
   }
- ]
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 239.88,
+  "at_B": [
+   4.633,
+   8.1,
+   8.604
+  ],
+  "n_masked_vertices": 6
+ }
 }
