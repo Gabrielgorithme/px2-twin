@@ -34,6 +34,14 @@ European site).
 5. **Save money and effort everywhere else.** Look again at every line: a cheaper pack, a smaller quantity, merging two
    lines into one stock item, dropping an order by moving its lines elsewhere. Note each saving.
 
+## Added 12-14 08:40: no precision work on hardened parts
+Gabriel: "especially me having to make or modify precision hardened stuff: that's not really in my abilities" (now
+in DESIGN_LOCK, hobby hardware). For dowels: a rough cut is fine where the length isn't critical (a pin in a through
+hole). Where today's list says "ground to" a precise length, buy the stock length that fits as is, or say which CAD
+hole depth or part would have to change so that a stock length fits, and list it for HW-SIMPLIFY. Don't tell him to
+grind a hardened part to a tolerance. The needle grinding (S9) and the roller now belong to SEAR-BUSH: leave them out
+of the totals.
+
 ## Hand in
 - The updated SHOPPING_LIST.md / shopping_list.csv / TOOLS_LIST.md / tools_list.csv, with a short "What changed (second
   pass)" section at the top, showing old vs new totals.
