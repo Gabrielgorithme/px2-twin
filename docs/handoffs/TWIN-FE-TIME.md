@@ -189,6 +189,19 @@ three latched pins.
     and the self-check to the scaling block, so a superposed field never compared equal to its manifest entry and was
     re-exported on every run (`test_export_all_writes_nothing_and_never_solves`). It now compares the block without
     those keys and requires the tensor files and a passed self-check.
+11. **Shader program limit kept by freeing stale variants, not by raising the limit** (continuation 1). The real
+    risers and rear limb holders now draw in GPU mode 2, and the browser self-test failed its program counts
+    (superposition mode-2 programs 3 > 2; moving FE programs 7 > 5, modes 1,1,1,1,1,2,2). Read from the running page
+    (`renderer.info.programs`, a shot sample): the normal page holds 3 FE programs (`px2-fe-1`, `px2-fe-1m`, `px2-fe-2`,
+    all three mode-2 parts share the one smooth `px2-fe-2`). The extra ones were the legend-true (`-t`) and smooth-edge
+    (`-e`) variants the self-test's switches compile: three.js keeps every program a material compiled until that
+    material is disposed, so one legend-true on/off took the page from 3 to 10 FE programs and an edge on/off to 14.
+    Now `setLegendTrue` / `setEdgeAA` dispose each FE material whose switch changed and compile its new program at once
+    (mesh by mesh, the scene's lights), so a toggled page holds 3 again and the back-face cull applies from the next
+    frame (a dispose alone left the first frame double-sided and changed the legend-true off-frame hash). Alternatives:
+    (a) draw superposition parts in mode 2 only when selected (the riser would freeze again when not selected, against
+    the acceptance); (b) raise the limits (not authorised). Cost: a switch recompiles its programs where it reused them
+    before, on a click only, never per sample.
 
 ## Files
 
@@ -196,7 +209,8 @@ three latched pins.
   (`_absent_channel_entry`), `_approx_follow` (mode-none fields), `_moving_no_pin` and the nut-string pins off the
   nut, superposition `mix` weights and range-gap no data.
 - `px2_twin/web/3d/fe_stress.js`: no-data samples shown without FE colour (`kind: refused`, reason in the panel); a
-  superposed field picked in every phase of a normal shot; the panel's grey note.
+  superposed field picked in every phase of a normal shot; the panel's grey note; legend-true and edge switches free
+  their stale shader variants (`feRecompile`, decision 11).
 - `tools/fe/beam.py`: `BOUNDARY_TOL_MM` 0.5 on the free-length ends. `tools/fe/twin.py`: superposition up-to-date
   check.
 - Data: the 20 limb beam fields re-exported (masks only); RiserLeft, RiserRight, RearLimbHolder #1/#2
@@ -211,13 +225,11 @@ three latched pins.
   tests/test_fe_move.py tests/test_fe_superposition.py tests/test_fe_export.py`: all pass after the fixes of
   decisions 9 and 10 (the first run caught the compact/expand key order and the export-all re-export).
 - `px2_twin/web/3d/test_perf.py`: 5 passed (the FE shader program limit is kept with the riser in mode 2).
-- `px2_twin/web/3d/test_fe_tex.py`: the non-browser tests pass. The browser self-test **fails**. It timed out twice at
-  600 s in pytest, with the PC's CPU at 99% from other sessions. A direct run of the same page with a longer wait
-  (`scratch/fecheck_diag.py`, 668 s) finished with no console errors, and every flag was true except the program counts:
-  `superposition.programs_ok` (mode-2 programs 3, limit 2) and `moving.programs_ok` (FE programs 7, modes
-  `1,1,1,1,1,2,2`, limit 5). Cause: the real risers and rear limb holders now draw in GPU mode 2 (decision on the
-  riser superposition), and their mode-2 materials compile 2 shader variants beside the check's synthetic MidPlate one.
-  I did not raise these limits. See Next steps.
+- `px2_twin/web/3d/test_fe_tex.py`: the non-browser tests pass. The browser self-test page (fe_check), run directly
+  with a longer wait (`scratch/fecheck_diag.py`, 725 s on a busy PC), passes with every flag true after decision 11:
+  moving FE programs 5 (modes `1,1,1,1,2`, limit 5), superposition mode-2 programs 2 (limit 2), legend-true off-frame
+  hash identical before and after the switch (`8eaf6948`), no console error. Before decision 11 the same page gave 7
+  and 3. In pytest its wait is 600 s, which a busy PC can exceed (see the result block for this session's run).
 - `px2_twin/web/3d/test_limb_root_twin.py` (not in the targeted list, run because the limb masks changed): the browser
   test fails on the LIMB-ROOT tip patch's distance to the posed limb (p50 0.175 mm > 0.05 at sample 0, far points
   15-17 mm at tip a 27.5-32.7 mm). Nothing here touches the limb pose, the patches or their data (the beam-field masks
@@ -226,10 +238,4 @@ three latched pins.
 
 ## Next steps
 
-1. Make the riser and rear-limb-holder mode-2 materials reuse the existing mode-2 program, so `fe_check` stays at
-   2 or fewer mode-2 programs and 5 or fewer FE programs. First read `renderer.info.programs` cache keys and parameters
-   in the page to see what differs: probably flat/smooth shading of the display mesh, or the `-e`/`-t` defines.
-   Alternatively, draw a superposition part in mode 2 only while it is selected or hot. Then re-run
-   `test_fe_tex.py::test_fe_tex_browser_selftest` on a quiet PC: it took ~670 s here at 99% CPU, above its 600 s wait.
-2. If shared programs are not possible, Gabriel or the coordinator decides whether a real mode-2 part may add programs.
-   That is a limit change, and this task's acceptance keeps the limit.
+None for this task. Decision 11 closed the program-count failure; the browser self-test page passes.
