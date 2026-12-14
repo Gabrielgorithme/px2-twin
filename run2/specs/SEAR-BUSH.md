@@ -10,7 +10,13 @@ and the creep margin is thin: worst build 3.98° against the 4° limit. **But B2
 8 to 5 mm and lap it, and the needles are still stock 1 x 5.8 ground to 4.8 (S9). Both are exactly the precision work on
 hardened parts he can't do. This task removes both.**
 
-## 1. Every hardened part used exactly as bought
+## 1. Every hardened part as bought, or garage work at most
+Refined by Gabriel 12-14: "I can do some cutting and sanding on hardened steel but it's only stuff anyone can do in their garage with modest tools and aptience" (DESIGN_LOCK, hobby hardware).
+Prefer as bought. A garage cut and sand of the bush's width (about ±0.1 mm, its end faces aren't rolling surfaces) is
+acceptable if it clearly beats the other options. Then say whether the 5.2 slot works with a ±0.1 width, and adjust
+the slot if not. Bringing nine Ø1 needles to 4.80 each is still out (a batch of tiny parts to size): use a stock needle
+length. Compare the as-bought layout and the one-cut layout in a short table (parts, his steps, cost, gate margins), and
+pick the easier one that passes.
 - Roller: a DIN 179 bush (or an equivalent stock hardened ground bush) at a stock length, uncut. Look up the real stock
   lengths for bore 4 / OD 7 (and nearby sizes, such as bore 3 / OD 6, if a length fits), from his sources.
 - Needles: a stock needle-roller length that fits inside the chosen bush, unground. For example NRA 1 x 5.8 in a 6 mm

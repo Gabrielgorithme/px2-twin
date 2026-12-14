@@ -33,11 +33,14 @@ as a custom made part."
   redesigned around stock hardware.
 - Make it easy and cheap: prefer a common stock part to a hand-made step, one stock length cut to size over several
   lengths, and fewer orders. Screws come from his kits: list them, don't buy them.
-- **No precision work on hardened parts (12-14):** "especially me having to make or modify precision hardened stuff:
-  that's not really in my abilities". Hardened parts (dowels, needles, bushes, springs) are used as bought. No grinding
-  to a tolerance, no lapping, no cutting a hardened part to a precise width. Change the design around the stock size
-  instead. The one exception is a rough cut of a dowel whose length isn't critical (his own 12-14 offer: "If I'm going
-  to cut dowels").
+- **Hardened parts: garage work only (12-14).** "especially me having to make or modify precision hardened stuff:
+  that's not really in my abilities". Gabriel 12-14, refining it: "I can do some cutting and sanding on hardened steel but it's only stuff anyone can do in
+  their garage with modest tools and aptience".
+  - OK: cutting with an abrasive disc or cut-off wheel, sanding or filing on a flat plate or a diamond plate, breaking
+    edges, checked with calipers. Plan for a tolerance of about ±0.1 mm on such a length or width, and a few parts at most.
+  - Not OK: anything needing a tolerance tighter than about 0.05 mm, a ground running surface (a raceway, a bore, an OD that
+    rolls), a jig-ground roundness, lapping to size, or a batch of tiny parts each brought to size.
+  - Prefer as bought. When garage work is used, say exactly what he does, with which tool, and to what tolerance.
 - Margins still hold: a simpler part is checked against the same loads and limits as the one it replaces.
 
 ## 1. Rules that never bend

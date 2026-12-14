@@ -42,6 +42,9 @@ hole depth or part would have to change so that a stock length fits, and list it
 grind a hardened part to a tolerance. The needle grinding (S9) and the roller now belong to SEAR-BUSH: leave them out
 of the totals.
 
+Refined 12-14: garage cutting and sanding of hardened steel is fine (about ±0.1 mm, a few parts, see DESIGN_LOCK).
+So cutting and sanding a dowel to a length with ±0.1 is OK; tighter than about 0.05 mm, or a batch of tiny parts to size, is not.
+
 ## Hand in
 - The updated SHOPPING_LIST.md / shopping_list.csv / TOOLS_LIST.md / tools_list.csv, with a short "What changed (second
   pass)" section at the top, showing old vs new totals.
