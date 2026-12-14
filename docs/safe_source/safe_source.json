@@ -1,0 +1,222 @@
+{
+ "provenance": "geometry = design values (CAD / SAFE-NEW outlines); break angle = simulated (hw_twin, via SAFE-NEW);\nstresses, material strengths, push force = assumed (hand models); nothing measured.",
+ "r_mm": 6.564,
+ "tolerance_shift_deg": 0.873,
+ "safe_stop_vs_tube_od": {
+  "4.000": {
+   "stop_nominal_deg": 1.034,
+   "stop_worst_deg": 1.947,
+   "margin_to_break_deg": 0.853
+  },
+  "3.995": {
+   "stop_nominal_deg": 1.086,
+   "stop_worst_deg": 1.999,
+   "margin_to_break_deg": 0.801
+  },
+  "3.990": {
+   "stop_nominal_deg": 1.138,
+   "stop_worst_deg": 2.051,
+   "margin_to_break_deg": 0.749
+  },
+  "3.985": {
+   "stop_nominal_deg": 1.19,
+   "stop_worst_deg": 2.103,
+   "margin_to_break_deg": 0.697
+  },
+  "3.980": {
+   "stop_nominal_deg": 1.242,
+   "stop_worst_deg": 2.155,
+   "margin_to_break_deg": 0.645
+  },
+  "3.970": {
+   "stop_nominal_deg": 1.346,
+   "stop_worst_deg": 2.259,
+   "margin_to_break_deg": 0.541
+  },
+  "3.950": {
+   "stop_nominal_deg": 1.553,
+   "stop_worst_deg": 2.466,
+   "margin_to_break_deg": 0.334
+  },
+  "3.920": {
+   "stop_nominal_deg": 1.867,
+   "stop_worst_deg": 2.78,
+   "margin_to_break_deg": 0.02
+  }
+ },
+ "loads": {
+  "yank_150N": {
+   "bolt_force_N": 734.952,
+   "plate_mid_layers (6.5, 11.5, -9.7)": {
+    "reactions_N": {
+     "6.5": -1071.48,
+     "11.5": 343.067,
+     "-9.7": -7.716
+    },
+    "M_Nmm": {
+     "S2 at the first support": 1712.378,
+     "S2 peak (y 2.55..14.5)": 1711.213,
+     "neck rod (y -8.55..2.55)": 94.523
+    },
+    "sigma_tube_alone_MPa": 321.388,
+    "sigma_tube_with_rod_MPa": 301.955,
+    "sigma_neck_rod_core_MPa": 133.304,
+    "deflection_at_load_mm": 0.005,
+    "bearing_MidPlateV2_2mm_MPa": 133.935,
+    "plate_shear_out_MPa": 107.148
+   },
+   "hole_edges (5.5, 12.5, -9.7)": {
+    "reactions_N": {
+     "5.5": -878.613,
+     "12.5": 147.296,
+     "-9.7": -4.811
+    },
+    "M_Nmm": {
+     "S2 at the first support": 1029.296,
+     "S2 peak (y 2.55..14.5)": 1027.063,
+     "neck rod (y -8.55..2.55)": 58.938
+    },
+    "sigma_tube_alone_MPa": 192.896,
+    "sigma_tube_with_rod_MPa": 181.232,
+    "sigma_neck_rod_core_MPa": 83.119,
+    "deflection_at_load_mm": 0.002,
+    "bearing_MidPlateV2_2mm_MPa": 109.827,
+    "plate_shear_out_MPa": 87.861
+   },
+   "no -y prop (6.5, 11.5)": {
+    "reactions_N": {
+     "6.5": -1104.216,
+     "11.5": 368.087
+    },
+    "M_Nmm": {
+     "S2 at the first support": 1837.38,
+     "S2 peak (y 2.55..14.5)": 1836.13,
+     "neck rod (y -8.55..2.55)": 0.0
+    },
+    "sigma_tube_alone_MPa": 344.849,
+    "sigma_tube_with_rod_MPa": 323.998,
+    "sigma_neck_rod_core_MPa": 0.0,
+    "deflection_at_load_mm": 0.005,
+    "bearing_MidPlateV2_2mm_MPa": 138.027,
+    "plate_shear_out_MPa": 110.422
+   },
+   "bearing_TriggerLeft_MPa": 73.495
+  },
+  "cap_45N": {
+   "bolt_force_N": 220.486,
+   "plate_mid_layers (6.5, 11.5, -9.7)": {
+    "reactions_N": {
+     "6.5": -321.444,
+     "11.5": 102.92,
+     "-9.7": -2.315
+    },
+    "M_Nmm": {
+     "S2 at the first support": 513.713,
+     "S2 peak (y 2.55..14.5)": 513.364,
+     "neck rod (y -8.55..2.55)": 28.357
+    },
+    "sigma_tube_alone_MPa": 96.416,
+    "sigma_tube_with_rod_MPa": 90.587,
+    "sigma_neck_rod_core_MPa": 39.991,
+    "deflection_at_load_mm": 0.001,
+    "bearing_MidPlateV2_2mm_MPa": 40.18,
+    "plate_shear_out_MPa": 32.144
+   },
+   "hole_edges (5.5, 12.5, -9.7)": {
+    "reactions_N": {
+     "5.5": -263.584,
+     "12.5": 44.189,
+     "-9.7": -1.443
+    },
+    "M_Nmm": {
+     "S2 at the first support": 308.789,
+     "S2 peak (y 2.55..14.5)": 308.119,
+     "neck rod (y -8.55..2.55)": 17.682
+    },
+    "sigma_tube_alone_MPa": 57.869,
+    "sigma_tube_with_rod_MPa": 54.37,
+    "sigma_neck_rod_core_MPa": 24.936,
+    "deflection_at_load_mm": 0.001,
+    "bearing_MidPlateV2_2mm_MPa": 32.948,
+    "plate_shear_out_MPa": 26.358
+   },
+   "no -y prop (6.5, 11.5)": {
+    "reactions_N": {
+     "6.5": -331.265,
+     "11.5": 110.427
+    },
+    "M_Nmm": {
+     "S2 at the first support": 551.214,
+     "S2 peak (y 2.55..14.5)": 550.839,
+     "neck rod (y -8.55..2.55)": 0.0
+    },
+    "sigma_tube_alone_MPa": 103.455,
+    "sigma_tube_with_rod_MPa": 97.199,
+    "sigma_neck_rod_core_MPa": 0.0,
+    "deflection_at_load_mm": 0.001,
+    "bearing_MidPlateV2_2mm_MPa": 41.408,
+    "plate_shear_out_MPa": 33.127
+   },
+   "bearing_TriggerLeft_MPa": 22.049
+  }
+ },
+ "materials_assumed": {
+  "tube E235+C (cold drawn, EN 10305-1)": {
+   "Rm_min": 480.0,
+   "Re": 384.0,
+   "note": "+C has no Re in the standard; 0.8 x Rm min, assumed"
+  },
+  "tube E235+N (normalised hydraulic tube)": {
+   "Rm_min": 340.0,
+   "Re": 235.0,
+   "note": "EN 10305-4 minimum"
+  },
+  "tube E355+C": {
+   "Rm_min": 640.0,
+   "Re": 512.0,
+   "note": "0.8 x Rm min, assumed"
+  },
+  "rod 8.8 (DIN 976-1)": {
+   "Rm_min": 800.0,
+   "Re": 640.0,
+   "note": "ISO 898-1"
+  },
+  "rod A2 (DIN 976-1, M2-M2.5)": {
+   "Rm_min": 500.0,
+   "Re": 210.0,
+   "note": "Rm from the seller page; Rp0.2 of annealed A2"
+  }
+ },
+ "allowables": {
+  "7075_bearing": 250.0,
+  "6061_shear_yield": 160.0
+ },
+ "detent": {
+  "wire_d": 0.8,
+  "free_leg_L": 12.0,
+  "k_N_per_mm": 7.191,
+  "preload_mm": 0.5,
+  "lift_to_pop_mm": 0.334,
+  "wire_force_seated_N": 3.595,
+  "wire_force_pop_N": 5.999,
+  "wire_sigma_MPa": 1432.24,
+  "sigma_over_Rm": 0.597,
+  "push_force_N": 9.017,
+  "travel_mm": 3.0,
+  "wire_centre_from_bolt_axis": 2.066
+ },
+ "detent_preload_0.3": {
+  "wire_d": 0.8,
+  "free_leg_L": 12.0,
+  "k_N_per_mm": 7.191,
+  "preload_mm": 0.3,
+  "lift_to_pop_mm": 0.334,
+  "wire_force_seated_N": 2.157,
+  "wire_force_pop_N": 4.561,
+  "wire_sigma_MPa": 1088.907,
+  "sigma_over_Rm": 0.454,
+  "push_force_N": 6.855,
+  "travel_mm": 3.0,
+  "wire_centre_from_bolt_axis": 2.066
+ }
+}
