@@ -31,7 +31,30 @@ saved here). SolidWorks 2025 via the CAD toolbox; every save after `save_verifie
   file, unlike DRY-FIX's crashed scratch copy). After step 1 the part matched DRY-FIX to the digit (19036.1 mm³,
   53.49 g); after step 2 it is **19772.8 mm³, 55.56 g** (43.82 g before).
 
-FE_SECTION_PLACEHOLDER
+- **LimbClamp strength with the R0.5 (Winder, CalculiX, FE-BOW's audited 3-body model on the new STEP):** at a
+  154 gr shot (axle 1985 N, E40, conservative for E37) the new round itself is only lightly pulled: largest
+  tension **184 MPa** (fatigue allowable at 25 000 cycles 359 MPa, **margin 1.95**). The sharp corner's
+  628 → 818 MPa that never converged is gone. What is left at that spot is the pin's end pressing on the bore wall
+  (compression, 645-700 MPa von Mises): see section 2 for what it is and what is still open.
+- **POM spacers (queue review item):** `LimbClampSpacer` and its mirror are now POM Acetal Copolymer, black
+  (0.779 → 0.873 g each).
+- **Not done this session: the LeftCam ledge fill (spec item 1b, GABRIEL_CAM_EDIT step 10).** Your LeftCam is at
+  6240.379 mm³ (steps 1-9 in, as the edit sheet expects); it was opened and closed untouched. Next session.
+
+## 2. LimbClamp blind-bore corner R0.5: FE
+
+Script `docs/bow_cad/clamp_r05_fe.py` → `docs/bow_cad/clamp_r05_fe.json` (FE-BOW's `clamp_assembly_case`:
+LimbClamp + fused spacer, steel 6X25 pin in frictionless contact, bolted ExtLimbClamp, split-face contact; loads
+1985 N shot = AS-SIZE-FE / FE-BOW's 154 gr E40 axle load, 4003.18 N dry fire = DRY-LOADS C E40 EA 222.5). Two geometry
+changes, both from the CAD: the clamp STEP with `BlindBoreCornerR0.5`, and the pin's own R0.5 end round (6X25.SLDPRT;
+FE-BOW's plain pin end would have cut 0.2 mm into the new fillet). Corner zones split by post-processing
+of the cached results, `docs/bow_cad/clamp_r05_zones.py` (fillet band z_loc -9.52 … -8.95; pin-end contact edge z_loc -9.9 … -9.52).
+
+FE_TABLE_PLACEHOLDER
+
+Fatigue allowable (assumed, the project's 7075 model: Basquin σf′ 1466 MPa, b −0.143, Dowling; Marin ka 0.838
+machined; R = 0): at **25 000 cycles** (5 000 shots x 5, DESIGN_LOCK 12-14) σmax 369.8 MPa (SWT) / **358.9 MPa
+(Goodman, the lower, used)**; at 10⁵ 303.3 / 311.9.
 
 ## 1. Tensioner T6 in Gabriel's part: what was checked
 
@@ -64,3 +87,54 @@ FE_SECTION_PLACEHOLDER
 - Knob screws: the assembly still shows the M6x16 parts; the shopping list already has M6x20 (DRY-FIX step 3). Screws
   are Gabriel's (DESIGN_LOCK hobby rules: list them): **M6x20 countersunk 10.9, 2 off, at the CableKnobs**.
   Stock: ≥ 15 mm 7075-T651 plate instead of ≥ 12 (finished 12.6 mm).
+
+## Decisions
+
+1. **Bearing inserted, not checked only.** Gabriel thought it was already in the assembly; it was not (A. Cam: 26
+   components, MirrorA. Cam: 26, the 12-12 and 12-14 BOMs and cad_sync reference: no HK0608). Per the spec's "only if
+   it is missing", it went in as a separate component in each cam sub-assembly; the cam parts were not edited.
+   Mates: Concentric with **Lock rotation** instead of BOW-PAPER's extra Parallel/Coincident: one mate fewer, same
+   result (fully defined). Not mated to the pin (BOW-PAPER step 2). In MirrorA. Cam it was mated directly to the
+   mirrored cam: that sub-assembly has standalone components, no MirrorComponent feature to regenerate.
+2. **Bearing material Alloy Steel on HK0608.SLDPRT** (BOW-PAPER step 3), mass as the part gives it (3.10 g, a solid
+   tube), not overridden to the real ~2 g: the distributor figures disagree (0.45-27 g listed; ~2 g the plausible one)
+   and no maker datasheet gives it, so the CAD keeps the geometric upper bound and the handoff states both.
+3. **Tip mass outside the band: reported, not fixed** (spec). 72.89 / 72.88 g per side in the CAD read (record
+   `2026-12-14_bowcad`, PLA spacers), +0.19 g with the POM spacers → about 73.1 g; the twin's shot model still uses
+   63 g (CAD-01 export), so no sim number moved. Scaled from CAD-TOUCH's re-run: about -0.3 % speed at 154 gr.
+   HK0608 added to `data/cad_sim_deps.json` (feeds the tip mass only) so the guard knows it.
+4. **Corner radius R0.5** out of his 0.2 / 0.5 / 0.75 corner radii: the largest that clears the 6X25's own R0.5 end
+   round with the pin seated 0.1 mm off the floor (R0.5: 0.015 mm clear; R0.75: 0.02 mm interference; R0.2 also
+   clears but concentrates more). Drawn as one Fillet feature (a separate machining result of the plunging
+   bull-nose cutter, DESIGN_LOCK §6). Alternative, a drill-point cone: rejected, the half-bore is milled, not drilled
+   (LimbClamp two-set-up exception).
+5. **The FE pin gets its CAD end round.** Without it the model's pin would overlap the new fillet by 0.2 mm. Every
+   other part of FE-BOW's audited assembly is unchanged (same supports, contacts, loads).
+6. **Tensioner: DRY-FIX's two numbers as written, nothing else.** Chamfer1 did not need a re-pick in his file. The
+   CAD's bigger leg-end strip (Line126 shifted 1.0 mm, +326 mm³ over the FE model) was kept: it is what his sketch
+   gives for R10.45 and it only adds material outside the FE outline, so DRY-FIX's margins are an upper bound on the
+   stress (not re-solved). Alternative: re-dimension Sketch10 to the FE's convex-hull outline: rejected, it changes
+   his design intent for no gain.
+7. **cad_sync reference not updated.** The guard refuses for this task's parts (Tensioner +26.8 %, HK0608 new, the
+   tip mass outside the band) and for other tasks' changes (LeftCam +1.13 % from FE-1212, SearNeedle ring 2.67 mm,
+   placement noise ≤ 0.0002 mm on the arm plates). Accepting only part of it would hide the tip-mass FAIL; the
+   Tensioner's automatic recipe (TENS-ROOT2 FE on the part's own STEP) is the right re-validation and is in Next steps.
+8. **Spec items beyond the frozen acceptance:** the POM spacers were done (two material swaps); the LeftCam ledge
+   fill (1b) was not started, to keep the session's time on the acceptance lines; it is the first next step.
+
+## Next steps
+
+Done and saved in Gabriel's CAD: HK0608 in A. Cam and MirrorA. Cam, HK0608 material, Tensioner T6, LimbClamp R0.5
+(+ both mirrors), POM black spacers. PX2 rebuilds with What's Wrong empty (cad_sync read). Left:
+
+1. **LimbClamp FE, finish the cases.** `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe docs/bow_cad/clamp_r05_fe.py`
+   skips finished slots and re-asks the rest from the cache (never relaunches a cached solve). Keys so far: shot h 0.12
+   `eabc54f0fa2839a0`, shot h 0.08 `7593d18b53db7922`, free-end shot h 0.12 `e07c1f62f87fe440`
+   (`CLAMP_OUT=clamp_r05_fe_freeend.json ... clamp_r05_fe.py shot_h012_freeend`). Zones of any key:
+   `python docs/bow_cad/clamp_r05_zones.py <key>`. Then the dry fire C E40 EP at h 0.12 and 0.08 (plastic strain at
+   the fillet and at the pin-end contact, against 7 % elongation / the halved 3.5 %).
+2. **LeftCam step 10** (spec 1b): GABRIEL_CAM_EDIT.md section 10 on his LeftCam (starts at 6240.379 mm³ as expected),
+   6240.44 then 6240.45 mm³ ± 0.01, one body, 0 errors; MirrorLeftCam follows. Backup round 2 zip first.
+3. **Tensioner re-validation on its own STEP:** `python -m tools.cad_sync sim Tensioner --record
+   data/cad_sync/records/2026-12-14_bowcad.json --step-part <Tensioner STEP>` (TENS-ROOT2's shot/rear-stop FE on the
+   CAD geometry; 3 levels, Winder) and a dry-fire T6 solve on the CAD STEP to replace the containment argument.

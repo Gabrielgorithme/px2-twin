@@ -33,7 +33,7 @@ from docs.fe.crosscheck import bow_geom as BG  # noqa: E402
 from docs.fe.crosscheck import fe_bow as FB  # noqa: E402
 
 STEP_R05 = REPO / "docs" / "fe" / "inputs" / "LimbClamp_R05.step"
-OUT = HERE / "clamp_r05_fe.json"
+OUT = HERE / os.environ.get("CLAMP_OUT", "clamp_r05_fe.json")  # a second process writes its own file
 WHERE = os.environ.get("PX2_FE_WHERE", "winder")
 R_FILLET = 0.5
 F_SHOT = 1985.0      # N, 154 gr E40 axle load (FE-BOW, AS-SIZE-FE)
@@ -64,8 +64,12 @@ def limb_clamp_assembly_r05(gmsh):
     occ.synchronize()
 
 
-def case(F, h_blind, ep, name):
+def case(F, h_blind, ep, name, free_end=False):
     c = FB.clamp_assembly_case(F_clamp=F, converge=False, h_blind=h_blind, name=name)
+    if free_end:
+        # sensitivity: FE-BOW holds the pin's blind end (z_loc -9.1) in x and y (assumed). The real pin end is free in the
+        # blind bore; it is held by the bore contact and, beyond z_loc -17, by the cam's bearing. Drop that support.
+        c["fix"] = [fx for fx in c["fix"] if fx.get("dofs") != "xy"]
     c["geometry"] = {"py": "docs.bow_cad.clamp_r05_fe:limb_clamp_assembly_r05"}
     # the corner ball: the fillet runs z_loc -9.0 .. -9.5 around the bore; refine a 1.2 mm ball on the loaded side
     for r in c["refine"]:
@@ -117,18 +121,20 @@ def post(r):
 
 
 JOBS = [("shot_h012", F_SHOT, 0.12, False), ("shot_h008", F_SHOT, 0.08, False),
-        ("dry_C_E40_ep_h012", F_DRY, 0.12, True), ("dry_C_E40_ep_h008", F_DRY, 0.08, True)]
+        ("dry_C_E40_ep_h012", F_DRY, 0.12, True), ("dry_C_E40_ep_h008", F_DRY, 0.08, True),
+        ("shot_h012_freeend", F_SHOT, 0.12, False)]
 
 
 def main(only=None):
     res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     for slot, F, hb, ep in JOBS:
+        free_end = slot.endswith("_freeend")
         if only and slot not in only:
             continue
         if res.get(slot, {}).get("status") == "ok" and not os.environ.get("REPOST"):  # REPOST=1: re-post from cache
             print(slot, "done", flush=True)
             continue
-        c = case(F, hb, ep, "bowcad_clamp_r05_" + slot)
+        c = case(F, hb, ep, "bowcad_clamp_r05_" + slot, free_end=free_end)
         t0 = time.time()
         try:
             r = fe.solve(c, where=WHERE, timeout_s=2400.0, quiet=True)
