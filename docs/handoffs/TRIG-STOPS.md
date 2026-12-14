@@ -547,8 +547,9 @@ goes over the 0.60 maximum at 600 N (0.68).
    - the inner plates' faces at the sear and at pin D are at y ±6.0 (assumed: the sear's ±5.25 plus 0.75 a side);
    - the sear spring's working leg S1 leaves the coil's +y end (export pack: coil y −2.4..+2.4, S1 at
      y +1.2..+2.4);
-   - with the coil moved to y +0.05..+4.85 (S1 at y +3.65..+4.85), run interference detection over the sear's swing
-     (+2..−50°) and the trigger's (−1.7..22.4°): detent wire, pin C, trigger halves and plates.
+   - with the coil moved to y +0.05..+4.85 (S1 at y +3.65..+4.85) and the sleeve modelled (y −6.0..+2.85), run
+     interference detection over the sear's swing (+2..−50°) and the trigger's (−1.7..22.4°): detent wire, pin C,
+     trigger halves and plates.
    - If anything crosses, use session 3's layout instead: coil where it is, rib at y +0.8..+2.8, the sleeve in two
      pieces (5.65 + 2.05 mm), and the step cut from both faces (two set-ups).
 2. **Plates (all six).** In the sketch that holds the stop holes (CAD-D5: OutPlateV2 Sketch7 / Cut-Extrude4, MidPlate2
@@ -773,7 +774,9 @@ For Gabriel or a CAD task (nothing here was applied):
    - PETG spacers and TPU sleeves (printed).
 3. Bench test 0b on a printed TPU 95A sleeve, then a harder grade if needed (window 90.7-143.5 MPa). Then tests 0c
    and 2 before any loaded release.
-4. If CAD step 1 of §4b finds that the coil cannot move along pin D, use session 3's layout. The rib goes at y
+4. When design S is applied, the latch twin's sear spring input (`latch.sear_spring_torque_Nmm`, TRIG-HW's 28.1)
+   becomes 39.2 N·mm. The rows at 43.4 and 56.0 already pass.
+5. If CAD step 1 of §4b finds that the coil cannot move along pin D, use session 3's layout. The rib goes at y
    +0.8..+2.8 and the sleeve in two pieces. Rerun `sear_session4.py` with `W_SLEEVE = 7.7`: that window was 93.4-146.2
    MPa in session 3.
 
