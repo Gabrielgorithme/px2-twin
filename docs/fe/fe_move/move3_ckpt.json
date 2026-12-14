@@ -1,0 +1,168 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "station": {
+   "slot": "station",
+   "key": "5df67c466280d984",
+   "name": "femove3_outplate_h1p25_s0p5",
+   "where": "winder",
+   "peak_vm": 138.0934806112989,
+   "peak_at": [
+    -184.85027119202533,
+    11.131940477583743,
+    9.043960308887284
+   ],
+   "u": 0.500338697867025,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 0.6462872591714414,
+   "equilibrium_error_pct": 1.6712994584200973e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T18:02:56"
+  },
+  "peak_94": {
+   "slot": "peak_94",
+   "key": "f67a2c9891e01fb7",
+   "name": "femove3_peak_s94",
+   "where": "local",
+   "peak_vm": 264.85534597726877,
+   "peak_at": [
+    -165.6904150158035,
+    11.62679602434037,
+    15.026338306385663
+   ],
+   "u": 0.9596208187582201,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 1.3141613640113492,
+   "equilibrium_error_pct": 4.623888807179597e-06,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T19:53:31"
+  },
+  "femove3_stiff_out_x135p8": {
+   "slot": "femove3_stiff_out_x135p8",
+   "key": "790f1f3afccaf083",
+   "name": "femove3_stiff_out_x135p8",
+   "where": "winder",
+   "peak_vm": 231.48377727186357,
+   "peak_at": [
+    -165.66423892317667,
+    11.201984344603925,
+    15.016970278727308
+   ],
+   "u": 0.8387093379415347,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 1.9058490355277863e-08,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T21:59:30"
+  },
+  "truth_107": {
+   "slot": "truth_107",
+   "key": "0fdadc75d1df69a2",
+   "name": "femove3_ss_s107",
+   "where": "winder",
+   "peak_vm": 81.54017702427515,
+   "peak_at": [
+    -161.46166204037635,
+    11.471318396200884,
+    15.655833044841886
+   ],
+   "u": 1.359002950404586,
+   "allowable": 60.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.18034598455781362,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T21:33:23"
+  },
+  "truth_83": {
+   "slot": "truth_83",
+   "key": "f52ffa3f4d265500",
+   "name": "femove3_ss_s83",
+   "where": "winder",
+   "peak_vm": 179.4734247281633,
+   "peak_at": [
+    -165.41432901553682,
+    11.511500167768848,
+    14.946406192980243
+   ],
+   "u": 0.65026603162378,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.04389972305822379,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T21:40:27"
+  },
+  "truth_38": {
+   "slot": "truth_38",
+   "key": "e8518034d563afa9",
+   "name": "femove3_ss_s38",
+   "where": "winder",
+   "peak_vm": 2.3949074826471515,
+   "peak_at": [
+    -35.825917963859325,
+    10.5,
+    15.617320000268744
+   ],
+   "u": 0.03991512471078586,
+   "allowable": 60.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.024405848305797936,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T21:49:49"
+  },
+  "truth_83_corner": {
+   "slot": "truth_83_corner",
+   "key": "6ec23434ac2a1553",
+   "name": "femove3_ss_s83_corner",
+   "where": "winder",
+   "peak_vm": 203.17739067236755,
+   "peak_at": [
+    -3.3099063727147366,
+    11.562498039539353,
+    -0.06505275368233447
+   ],
+   "u": 0.7361499662042302,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.12199009641926324,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-13T22:11:27"
+  },
+  "femove3_stiff_mid_x135p8": {
+   "slot": "femove3_stiff_mid_x135p8",
+   "key": "fd8b5f054af05836",
+   "name": "femove3_stiff_mid_x135p8",
+   "where": "winder",
+   "peak_vm": 46.559583766549075,
+   "peak_at": [
+    2.408996105194092,
+    6.199999809265137,
+    10.739270210266113
+   ],
+   "u": 0.10232875553087709,
+   "allowable": 455.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 9.334618207875831e-09,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 202.2 MPa at (-180.48, 6.18, 15.09) mm (dist clamp 4.09 mm, contact n/a) EXCEEDS peak_in 46.6 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-13T22:11:50"
+  }
+ }
+}

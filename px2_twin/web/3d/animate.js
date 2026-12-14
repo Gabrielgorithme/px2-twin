@@ -150,6 +150,20 @@ function along(pts, L, T, s) {
 }
 
 // ------------------------------------------------------------------ limb rig
+// CAD-TOUCH (Gabriel 12-13: "limb should be clipping the TPU instead of the limb retainer, same in the twin"): the sims
+// clamp the limb at the clamp exit and never see the retainer crown, so the drawn free length near the root went
+// 0.43-0.92 mm into the crown. Drawing only (no sim number changes): the free length is pushed away from the crown,
+// toward the TPU pad, by a raised-cosine offset of arc length s from the clamp exit (0 at s_start, amp from s_full to
+// s_hold, back to 0 at s_end). amp = the worst crown penetration over every p2_sized / p2_pick sample (0.932 mm) + 0.03 mm.
+// Checked at every sample by docs/cad_touch/twin_limb_overlap.py (crown 0 mm at every sample).
+export const LIMB_CROWN_OFFSET = { amp_mm: 0.96, s_start: 2.5, s_full: 15.0, s_hold: 28.0, s_end: 60.0 };
+export function limbCrownOffset(s) {
+  const o = LIMB_CROWN_OFFSET;
+  const up = Math.min(1, Math.max(0, (s - o.s_start) / (o.s_full - o.s_start)));
+  const dn = Math.min(1, Math.max(0, (o.s_end - s) / (o.s_end - o.s_hold)));
+  return o.amp_mm * Math.min(0.5 - 0.5 * Math.cos(Math.PI * up), 0.5 - 0.5 * Math.cos(Math.PI * dn));
+}
+
 // Mesh section by the plane z = zc: segments chained into loops, the longest returned (2D).
 function sectionLoop(geom, zc) {
   const pos = geom.attributes.position.array;
@@ -1157,6 +1171,12 @@ export class Animator {
     const LS = cumLen(C);
     lb.Lsim = LS[LS.length - 1];
     lb.posed = { C, LS, T: nodeTangents(C), k: lb.Lsim / lb.Lcad }; // LIMB-ROOT-TWIN: the root/tip overlays reuse it
+    // CAD-TOUCH: the crown is on the inside of the limb's bend, so the offset goes against the shape's turning
+    // (left normal times minus the sign of cross(first tangent, last tangent)).
+    const n0 = C.length - 1;
+    const tx0 = C[1][0] - C[0][0], ty0 = C[1][1] - C[0][1];
+    const tx1 = C[n0][0] - C[n0 - 1][0], ty1 = C[n0][1] - C[n0 - 1][1];
+    lb.posed.crownSign = -Math.sign(tx0 * ty1 - ty0 * tx1) || 0;
     lb.poseSerial = (lb.poseSerial || 0) + 1;
     const pos = lb.part.mesh.geometry.attributes.position;
     this.poseLimbPoints(lb, lb.P0, lb.st, lb.off, pos.array);
@@ -1178,7 +1198,7 @@ export class Animator {
       a.set(P0);
       return;
     }
-    const { C, LS, T, k } = ps;
+    const { C, LS, T, k, crownSign } = ps;
     const Mt = lb.tip?.M;
     const e = Mt ? Mt.elements : null;
     for (let v = 0; v < st.length; v++) {
@@ -1193,8 +1213,9 @@ export class Animator {
         a[3 * v + 1] = e[1] * x0 + e[5] * y0 + e[9] * z0 + e[13];
         a[3 * v + 2] = e[2] * x0 + e[6] * y0 + e[10] * z0 + e[14];
       } else {
-        const q = along(C, LS, T, Math.min(lb.Lsim, (s - lb.s0) * k));
-        const n = off[v];
+        const sd = Math.min(lb.Lsim, (s - lb.s0) * k);
+        const q = along(C, LS, T, sd);
+        const n = off[v] + (crownSign ? crownSign * limbCrownOffset(sd) : 0); // CAD-TOUCH crown clearance
         a[3 * v] = q[0] + n * q[2];
         a[3 * v + 1] = q[1] + n * q[3];
         a[3 * v + 2] = z0;

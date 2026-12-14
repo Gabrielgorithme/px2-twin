@@ -10,7 +10,7 @@
   "mid_dist_p95_mm": 0.25,
   "mid_dist_max_mm": 1.0
  },
- "total_bytes": 12959960,
+ "total_bytes": 13731080,
  "meshes": {
   "00fc41ee4cd9": {
    "id": "00fc41ee4cd9",
@@ -495,6 +495,27 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_BottomRet2_latched_E40)"
   },
+  "448d76c3d3c6": {
+   "id": "448d76c3d3c6",
+   "pos": "fmesh_448d76c3d3c6.pos.f32",
+   "edge": "fmesh_448d76c3d3c6.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 16051,
+   "n_edges": 48237,
+   "n_faces": 32158,
+   "bytes": 385560,
+   "n_border_edges": 0,
+   "edges_expected": 48237,
+   "fe_key": "02c10a050b1c7c43",
+   "body": 0,
+   "mirror_y": true,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": null,
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "FE-MOVE3: station study 02c10a050b1c7c43 (docs/fe/fe_move/move3.py station, FE-COCK's OutPlateV2 rear-stop model on the 12-12 shape cut from PX2_2026-12-12_b.STEP, docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1212.step, h 1.25, h 0.5 balls at the slot ends, flanks and pin bores, converged +1.2 %), stations docs/fe/fe_move/stations_outplate.py (moving_outplate_v2)"
+  },
   "4fd1c8e2535f": {
    "id": "4fd1c8e2535f",
    "pos": "fmesh_4fd1c8e2535f.pos.f32",
@@ -630,6 +651,27 @@
    "sym_y": null,
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)"
+  },
+  "6e8d40abf72e": {
+   "id": "6e8d40abf72e",
+   "pos": "fmesh_6e8d40abf72e.pos.f32",
+   "edge": "fmesh_6e8d40abf72e.edge.u16",
+   "edge_dtype": "u16",
+   "n_nodes": 16051,
+   "n_edges": 48237,
+   "n_faces": 32158,
+   "bytes": 385560,
+   "n_border_edges": 0,
+   "edges_expected": 48237,
+   "fe_key": "02c10a050b1c7c43",
+   "body": 0,
+   "mirror_y": false,
+   "mirror_y0": 0.0,
+   "mirror_z": null,
+   "translate_B": null,
+   "sym_y": null,
+   "n_sym_plane_faces_dropped": 0,
+   "source": "FE-MOVE3: station study 02c10a050b1c7c43 (docs/fe/fe_move/move3.py station, FE-COCK's OutPlateV2 rear-stop model on the 12-12 shape cut from PX2_2026-12-12_b.STEP, docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1212.step, h 1.25, h 0.5 balls at the slot ends, flanks and pin bores, converged +1.2 %), stations docs/fe/fe_move/stations_outplate.py (moving_outplate_v2)"
   },
   "72acd2175188": {
    "id": "72acd2175188",
@@ -1371,7 +1413,8 @@
    "L1_cocking_MID_BR_pick_7075": "d4df781a81de"
   },
   "MirrorSliderBody_OutPlateV2#1": {
-   "latched_rear_stop_E40_cock": "149a2cd3598e"
+   "latched_rear_stop_E40_cock": "149a2cd3598e",
+   "moving_cocking_outplate_E40": "448d76c3d3c6"
   },
   "NutV2#1": {
    "L2_latched_600N_mu030_D2": "153fcbcc17d2"
@@ -1427,7 +1470,8 @@
    "L1_cocking_MID_BR_pick_7075": "ae4fe841e143"
   },
   "SliderBody_OutPlateV2#1": {
-   "latched_rear_stop_E40_cock": "3828b579918a"
+   "latched_rear_stop_E40_cock": "3828b579918a",
+   "moving_cocking_outplate_E40": "6e8d40abf72e"
   },
   "Tensioner#1": {
    "dry_fire_2300N_ep_c_leg2": "85bc284d1ed3",
@@ -1797,6 +1841,19 @@
     "mid_dist_p95_mm": 0.0159,
     "mid_dist_max_mm": 1.806,
     "position_ok": false
+   },
+   {
+    "mesh": "448d76c3d3c6",
+    "n_edges": 48237,
+    "n_edges_read_back_unique": 48237,
+    "edges_expected": 48237,
+    "n_border_edges": 0,
+    "clipped": false,
+    "count_ok": true,
+    "mid_dist_p50_mm": 0.0,
+    "mid_dist_p95_mm": 0.0085,
+    "mid_dist_max_mm": 0.0633,
+    "position_ok": true
    }
   ],
   "NutV2#1": [
@@ -2141,6 +2198,19 @@
     "mid_dist_p95_mm": 0.0159,
     "mid_dist_max_mm": 1.806,
     "position_ok": false
+   },
+   {
+    "mesh": "6e8d40abf72e",
+    "n_edges": 48237,
+    "n_edges_read_back_unique": 48237,
+    "edges_expected": 48237,
+    "n_border_edges": 0,
+    "clipped": false,
+    "count_ok": true,
+    "mid_dist_p50_mm": 0.0,
+    "mid_dist_p95_mm": 0.0085,
+    "mid_dist_max_mm": 0.0633,
+    "position_ok": true
    }
   ],
   "Tensioner#1": [

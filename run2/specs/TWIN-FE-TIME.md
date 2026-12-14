@@ -44,3 +44,9 @@ nothing over about 3 GB locally).
 
 Hand in `docs/handoffs/TWIN-FE-TIME.md`: a plain summary first (what was frozen or wrong and what it does now), the
 part x phase table before and after, then `## Decisions`.
+
+## Added 12-14 13:05
+Gabriel 12-14: "In the twin, the riser FE stresses still don't scale during the shot and subsequent wobble." So item 1
+covers the riser **during the shot** as well as the bounce after it: from release through the power stroke, the bolt
+leaving, and the ring-down, the riser's colours follow its loads at each moment. Check it on the running twin frame by
+frame (first frame of the shot, mid stroke, bolt exit, a few ring-down frames), with screenshots in the handoff.

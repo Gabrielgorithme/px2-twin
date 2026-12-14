@@ -1100,8 +1100,9 @@ def _export_moving_field(
                 "path": {
                     "station0": int(st),
                     "n": int(pd["n"]),
-                    "p0_mm": float(pd["p0_mm"]),
-                    "step_mm": float(pd["step_mm"]),
+                    # FE-MOVE3: a bearing-direction path runs in degrees, a fixed load has no axis (step 0)
+                    "p0_mm": float(pd.get("p0_mm", pd.get("p0_deg", 0.0))),
+                    "step_mm": float(pd.get("step_mm", pd.get("step_deg", 0.0))),
                 },
             }
             for pd, st in zip(st_meta["paths"], starts)

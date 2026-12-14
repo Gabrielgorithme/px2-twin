@@ -1,0 +1,1555 @@
+{
+ "task": "CAD-TOUCH session 1",
+ "date": "2026-12-14",
+ "frame": "assembly (PX2.SLDASM, Load unless noted), mm, g",
+ "backup": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-14_CAD-TOUCH_run2.zip",
+  "copy": "C:/PX2work/_archive/cad_backup_2026-12-13_touch.zip",
+  "files": 220,
+  "sha256": "43fd106a0917ee060c1c92bba8386eb7931d4627b973f13a02c47fcd1d6617eb",
+  "testzip": "OK"
+ },
+ "materials_before_all_parts": {
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorExtLimbClamp.SLDPRT": {
+   "n": 2,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "MirrorA. Cam-3/MirrorExtLimbClamp-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\Mirror6X25.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "MirrorA. Cam-3/Mirror6X25-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\MirrorM4 Nut.SLDPRT": {
+   "n": 4,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "MirrorA. Cam-3/MirrorM4 Nut-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorLeftCam.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "MirrorA. Cam-3/MirrorLeftCam-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorLimbClamp.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "MirrorA. Cam-3/MirrorLimbClamp-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\MirrorM4 Washer.SLDPRT": {
+   "n": 4,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "MirrorA. Cam-3/MirrorM4 Washer-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4x14.SLDPRT": {
+   "n": 8,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "MirrorA. Cam-3/M4x14-26"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorLimbClampSpacer.SLDPRT": {
+   "n": 2,
+   "mat": "PLA black (3D printed)",
+   "cfg": "Default",
+   "name": "MirrorA. Cam-3/MirrorLimbClampSpacer-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\MirrorM3x8 Countersunk.SLDPRT": {
+   "n": 4,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "MirrorA. Cam-3/MirrorM3x8 Countersunk-4"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\SDSliderTest\\MirrorLimbClamp1.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Lower",
+   "name": "MirrorA. Cam-3/MirrorLimbClamp1-3"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x10 Dowel.SLDPRT": {
+   "n": 5,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "MirrorA. Cam-3/3x10 Dowel-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Bolt_B250.SLDPRT": {
+   "n": 1,
+   "mat": "Ti-6Al-4VSolution treated and aged (SS)",
+   "cfg": "B250",
+   "name": "Bolt_B250-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LeftCam.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "A. Cam-1/LeftCam-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\6X25.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Cam-1/6X25-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\ExtLimbClamp.SLDPRT": {
+   "n": 2,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Cam-1/ExtLimbClamp-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LimbClamp.SLDPRT": {
+   "n": 2,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "A. Cam-1/LimbClamp-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4 Washer.SLDPRT": {
+   "n": 4,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Cam-1/M4 Washer-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LimbClampSpacer.SLDPRT": {
+   "n": 2,
+   "mat": "PLA black (3D printed)",
+   "cfg": "Default",
+   "name": "A. Cam-1/LimbClampSpacer-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4 Nut.SLDPRT": {
+   "n": 5,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Cam-1/M4 Nut-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x8 Countersunk.SLDPRT": {
+   "n": 7,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Cam-1/M3x8 Countersunk-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4x30.SLDPRT": {
+   "n": 6,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Handles-1/M4x30-5"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\CableKnob.SLDPRT": {
+   "n": 2,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Handles-1/CableKnob-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M6\\M6x16 Countersunk.SLDPRT": {
+   "n": 2,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Handles-1/M6x16 Countersunk-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M6\\M6x16.SLDPRT": {
+   "n": 3,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Handles-1/M6x16-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M6\\M6 Nut.SLDPRT": {
+   "n": 2,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Handles-1/M6 Nut-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M6\\M6 Washer.SLDPRT": {
+   "n": 2,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Handles-1/M6 Washer-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BoltHoldSpring.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Handles-1/BoltHoldSpring-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M2\\2x10 Dowel.SLDPRT": {
+   "n": 2,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Handles-1/2x10 Dowel-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M2\\M2x4 SetScrew.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Handles-1/M2x4 SetScrew-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M2\\DIN6799_EClip_2mm.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Handles-1/DIN6799_EClip_2mm-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\HandleMiddle.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Handles-1/HandleMiddle-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Tensioner.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "A. Handles-1/Tensioner-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\HandleLeft.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Handles-1/HandleLeft-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\HandleRight.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Handles-1/HandleRight-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TopHandle.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Handles-1/TopHandle-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\HandleSwivel.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Handles-1/HandleSwivel-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BoltHoldBracket.SLDPRT": {
+   "n": 1,
+   "mat": "5052-H32",
+   "cfg": "Default",
+   "name": "A. Handles-1/BoltHoldBracket-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\HandleStock.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Handles-1/HandleStock-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BoltHoldArm.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6, Plate (SS)",
+   "cfg": "Default",
+   "name": "A. Handles-1/BoltHoldArm-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\ArmSpacer.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Arm-1/ArmSpacer-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateArm.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Arm-1/PlateArm-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateArm_ M.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Arm-1/PlateArm_ M-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateMidarmV2.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "A. Arm-1/PlateMidarmV2-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateMidarmV2_M.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "A. Arm-1/PlateMidarmV2_M-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x25.SLDPRT": {
+   "n": 4,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Arm-1/M3x25-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x27 Dowel.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Arm-1/3x27 Dowel-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x8.SLDPRT": {
+   "n": 6,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Arm-1/M3x8-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x33 Dowel.SLDPRT": {
+   "n": 2,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Arm-1/3x33 Dowel-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\2x2 Oblong Slider.SLDPRT": {
+   "n": 4,
+   "mat": "iglidur W300",
+   "cfg": "Default",
+   "name": "A. Slider-1/2x2 Oblong Slider-3"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorSliderBody_MidPlateV2.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6, Plate (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/MirrorSliderBody_MidPlateV2-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderBody_MidPlate2.SLDPRT": {
+   "n": 2,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/SliderBody_MidPlate2-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorSliderBody_OutPlateV2.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/MirrorSliderBody_OutPlateV2-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\4.3x0 Oblong Slider.SLDPRT": {
+   "n": 2,
+   "mat": "iglidur W300",
+   "cfg": "Default",
+   "name": "A. Slider-1/4.3x0 Oblong Slider-3"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\Mirror2x1 Oblong Slider Trimmed.SLDPRT": {
+   "n": 1,
+   "mat": "iglidur W300",
+   "cfg": "Default",
+   "name": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\FrontSpacer.SLDPRT": {
+   "n": 2,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/FrontSpacer-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearNeedle.SLDPRT": {
+   "n": 9,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/SearNeedle-4"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderBody_OutPlateV2.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/SliderBody_OutPlateV2-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderBody_MidPlateV2.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6, Plate (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/SliderBody_MidPlateV2-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BoltGuide.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/BoltGuide-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\FrontLock.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/FrontLock-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateSliderV3.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6, Plate (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/PlateSliderV3-4"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\2x1 Oblong Slider Trimmed.SLDPRT": {
+   "n": 1,
+   "mat": "iglidur W300",
+   "cfg": "Default",
+   "name": "A. Slider-1/2x1 Oblong Slider Trimmed-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerLeft.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "A. Slider-1/TriggerLeft-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\5mm\\5x33 Dowel.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/5x33 Dowel-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3 Nut.SLDPRT": {
+   "n": 5,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/M3 Nut-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\PlateSliderV3_M.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6, Plate (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/PlateSliderV3_M-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x6.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/M3x6-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M2.5\\M2.5x16.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/M2.5x16-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\3mm\\3x7.5 Dowel.SLDPRT": {
+   "n": 2,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/3x7.5 Dowel-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x4.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/M3x4-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerRight.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "A. Slider-1/TriggerRight-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Sear.SLDPRT": {
+   "n": 1,
+   "mat": "1.7225 (42CrMo4)",
+   "cfg": "Default",
+   "name": "A. Slider-1/Sear-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\NutV2.SLDPRT": {
+   "n": 1,
+   "mat": "AISI Type A2 Tool Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/NutV2-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SliderSpacer.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6, Plate (SS)",
+   "cfg": "Default",
+   "name": "A. Slider-1/SliderSpacer-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\IgliCoating.SLDPRT": {
+   "n": 4,
+   "mat": "iglidur W300",
+   "cfg": "Default",
+   "name": "A. Slider-1/IgliCoating-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3 4mm Thick Spacer.SLDPRT": {
+   "n": 1,
+   "mat": "POM Acetal Copolymer",
+   "cfg": "Default",
+   "name": "A. Slider-1/M3 4mm Thick Spacer-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M5\\M5 4mm Thick Spacer.SLDPRT": {
+   "n": 1,
+   "mat": "POM Acetal Copolymer",
+   "cfg": "Default",
+   "name": "A. Slider-1/M5 4mm Thick Spacer-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Bearings\\2x1 Oblong Slider.SLDPRT": {
+   "n": 2,
+   "mat": "iglidur W300",
+   "cfg": "Default",
+   "name": "A. Slider-1/2x1 Oblong Slider-5"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerPivotPin.SLDPRT": {
+   "n": 3,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/TriggerPivotPin-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerReleaseBlock.SLDPRT": {
+   "n": 1,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "A. Slider-1/TriggerReleaseBlock-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearRollerAxle.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/SearRollerAxle-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearRoller.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/SearRoller-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\StopPin2x24.SLDPRT": {
+   "n": 4,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/StopPin2x24-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerBlockDowel.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/TriggerBlockDowel-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\EccentricBush.SLDPRT": {
+   "n": 2,
+   "mat": "7075-T6 (SN)",
+   "cfg": "Default",
+   "name": "A. Slider-1/EccentricBush-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SafetyBolt.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/SafetyBolt-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SafetyStopBolt.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/SafetyStopBolt-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SearSpring.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/SearSpring-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerPlunger.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/TriggerPlunger-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TriggerSpring.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/TriggerSpring-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\DetentWire.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/DetentWire-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\SafetyDetentWire.SLDPRT": {
+   "n": 1,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Slider-1/SafetyDetentWire-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4x18.SLDPRT": {
+   "n": 8,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Riser-1/M4x18-3"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4x8.SLDPRT": {
+   "n": 10,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Riser-1/M4x8-5"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3x16.SLDPRT": {
+   "n": 6,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Riser-1/M3x16-3"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M3\\M3 Washer.SLDPRT": {
+   "n": 3,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Riser-1/M3 Washer-3"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LimbCushion.SLDPRT": {
+   "n": 4,
+   "mat": "TPU 95A",
+   "cfg": "Default",
+   "name": "A. Riser-1/LimbCushion-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\TopCylLimbRetainer.SLDPRT": {
+   "n": 3,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Riser-1/TopCylLimbRetainer-2"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\25mm Limb.SLDPRT": {
+   "n": 4,
+   "mat": "GFRP UD glass-epoxy (bow limb)",
+   "cfg": "Default",
+   "name": "A. Riser-1/25mm Limb-3"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\RiserRight.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Riser-1/RiserRight-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\FrontLimbHolder.SLDPRT": {
+   "n": 2,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Riser-1/FrontLimbHolder-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\RearLimbHolder.SLDPRT": {
+   "n": 2,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Riser-1/RearLimbHolder-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\RiserClamp.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Riser-1/RiserClamp-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\RiserLeft.SLDPRT": {
+   "n": 1,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Riser-1/RiserLeft-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BottomCylLimbRetainer.SLDPRT": {
+   "n": 2,
+   "mat": "6061-T6 (SS)",
+   "cfg": "Default",
+   "name": "A. Riser-1/BottomCylLimbRetainer-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M5\\M5x50.SLDPRT": {
+   "n": 2,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Riser-1/M5x50-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Fasteners\\M4\\M4x12 Countersunk.SLDPRT": {
+   "n": 2,
+   "mat": "Alloy Steel",
+   "cfg": "Default",
+   "name": "A. Riser-1/M4x12 Countersunk-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\LoadCableP_ext.SLDPRT": {
+   "n": 1,
+   "mat": "",
+   "cfg": "Default",
+   "name": "A. Strings-1/LoadCableP_ext-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\LoadPrimaryString_ext.SLDPRT": {
+   "n": 1,
+   "mat": "",
+   "cfg": "Default",
+   "name": "A. Strings-1/LoadPrimaryString_ext-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\LoadCableM_ext.SLDPRT": {
+   "n": 1,
+   "mat": "",
+   "cfg": "Default",
+   "name": "A. Strings-1/LoadCableM_ext-1"
+  },
+  "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\BoltFletch.SLDPRT": {
+   "n": 1,
+   "mat": "PLA black (3D printed)",
+   "cfg": "Default",
+   "name": "BoltFletch-1"
+  }
+ },
+ "material_edits": {
+  "MirrorExtLimbClamp": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorExtLimbClamp.SLDPRT",
+   "mat_after": "('7075-T6 (SN)', 'SOLIDWORKS Materials')",
+   "m0": [
+    1.8939277900133906,
+    [
+     3.146397626550695e-16,
+     -0.17050534568300743,
+     -1.3799270401666526e-15
+    ],
+    [
+     16.63457051818913,
+     75.0789758368183,
+     81.37043739656981
+    ]
+   ],
+   "m1": [
+    1.9710878110880103,
+    [
+     1.6583004932120835e-16,
+     -0.17050534568300738,
+     -1.4262818099535383e-15
+    ],
+    [
+     17.31227524300424,
+     78.13774892646613,
+     84.68552929050446
+    ]
+   ]
+  },
+  "ExtLimbClamp": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\ExtLimbClamp.SLDPRT",
+   "mat_after": "('7075-T6 (SN)', 'SOLIDWORKS Materials')",
+   "m0": [
+    1.893927790013391,
+    [
+     1.9593059681612623e-16,
+     -0.17050534568300738,
+     1.3894306878821586e-15
+    ],
+    [
+     16.634570518189125,
+     75.07897583681861,
+     81.37043739656956
+    ]
+   ],
+   "m1": [
+    1.97108781108801,
+    [
+     3.132345376067269e-16,
+     -0.1705053456830075,
+     1.402867573863424e-15
+    ],
+    [
+     17.312275243004244,
+     78.13774892646647,
+     84.68552929050416
+    ]
+   ]
+  },
+  "CableKnob": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\CableKnob.SLDPRT",
+   "mat_after": "('7075-T6 (SN)', 'SOLIDWORKS Materials')",
+   "m0": [
+    0.7961273714279654,
+    [
+     -9.62638684862195e-16,
+     8.046847159036204e-32,
+     1.5536680842211543
+    ],
+    [
+     13.679506635833153,
+     13.679506635833153,
+     25.106112331011687
+    ]
+   ],
+   "m1": [
+    0.8285621902639195,
+    [
+     -9.62638684862195e-16,
+     8.046847159036205e-32,
+     1.5536680842211545
+    ],
+    [
+     14.236819869144867,
+     14.236819869144867,
+     26.128953944497354
+    ]
+   ]
+  },
+  "RiserRight": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\RiserRight.SLDPRT",
+   "mat_after": "('7075-T6 (SN)', 'SOLIDWORKS Materials')",
+   "m0": [
+    93.26105096387005,
+    [
+     8.397713823776519,
+     45.90903954248359,
+     0.5516212471743823
+    ],
+    [
+     47783.10876684177,
+     62718.18894126227,
+     108459.82687434502
+    ]
+   ],
+   "m1": [
+    97.06057526239809,
+    [
+     8.397713823776519,
+     45.9090395424836,
+     0.5516212471743821
+    ],
+    [
+     49729.828012897866,
+     65273.374416647544,
+     112878.56056181819
+    ]
+   ]
+  },
+  "RiserLeft": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\RiserLeft.SLDPRT",
+   "mat_after": "('7075-T6 (SN)', 'SOLIDWORKS Materials')",
+   "m0": [
+    93.26020965178408,
+    [
+     8.397759522433725,
+     -45.90923067838372,
+     0.5515992917266036
+    ],
+    [
+     47782.892686404244,
+     62718.17040971636,
+     108459.53441076592
+    ]
+   ],
+   "m1": [
+    97.05969967463457,
+    [
+     8.397759522433727,
+     -45.90923067838373,
+     0.5515992917266036
+    ],
+    [
+     49729.603129183946,
+     65273.35513011192,
+     112878.25618305642
+    ]
+   ]
+  },
+  "LoadCableP_ext": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\LoadCableP_ext.SLDPRT",
+   "mat_after": "('Dyneema (UHMWPE fibre)', 'PX2 Materials')",
+   "m0": [
+    1.2123541602271257,
+    [
+     -124.86472061700769,
+     60.94184222382102,
+     20.597199789187705
+    ],
+    [
+     134.39027821698164,
+     3907.2158182374988,
+     4040.6434225511507
+    ]
+   ],
+   "m1": [
+    1.1820453062214478,
+    [
+     -124.86472061700769,
+     60.941842223821006,
+     20.597199789187705
+    ],
+    [
+     131.03052126155765,
+     3809.535422781593,
+     3939.6273369873375
+    ]
+   ]
+  },
+  "LoadPrimaryString_ext": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\LoadPrimaryString_ext.SLDPRT",
+   "mat_after": "('Dyneema (UHMWPE fibre)', 'PX2 Materials')",
+   "m0": [
+    2.800815985258236,
+    [
+     -85.03964722291835,
+     1.7339050444535828e-05,
+     25.417200092076005
+    ],
+    [
+     5966.884293302645,
+     15352.96871542487,
+     21317.625060738064
+    ]
+   ],
+   "m1": [
+    2.73079558562678,
+    [
+     -85.03964722291833,
+     1.7339050438626936e-05,
+     25.417200092076005
+    ],
+    [
+     5817.712185970076,
+     14969.144497539248,
+     20784.684434219627
+    ]
+   ]
+  },
+  "LoadCableM_ext": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\LoadCableM_ext.SLDPRT",
+   "mat_after": "('Dyneema (UHMWPE fibre)', 'PX2 Materials')",
+   "m0": [
+    1.2121880218555734,
+    [
+     -124.86390999358089,
+     -60.98950760911045,
+     20.597189568725838
+    ],
+    [
+     134.37917627670862,
+     3905.3428401789824,
+     4038.7594468189754
+    ]
+   ],
+   "m1": [
+    1.181883321309184,
+    [
+     -124.86390999358086,
+     -60.98950760911045,
+     20.597189568725838
+    ],
+    [
+     131.01969686979118,
+     3807.7092691744833,
+     3937.7904606485254
+    ]
+   ]
+  },
+  "PreloadCableM_ext": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\PreloadCableM_ext.SLDPRT",
+   "mat_after": "Dyneema (UHMWPE fibre)",
+   "m0": [
+    1.2041
+   ],
+   "m1": [
+    1.1739975321915397,
+    [
+     -129.87959950429723,
+     -85.73339097886362,
+     20.579326922416943
+    ],
+    [
+     34.86291301301347,
+     5196.87350306475,
+     5230.802675626885
+    ]
+   ]
+  },
+  "PreloadCableP_ext": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\PreloadCableP_ext.SLDPRT",
+   "mat_after": "Dyneema (UHMWPE fibre)",
+   "m0": [
+    1.2044
+   ],
+   "m1": [
+    1.1742449184763526,
+    [
+     -129.88058001369248,
+     85.68229643088021,
+     20.57934933647014
+    ],
+    [
+     34.89697931714875,
+     5201.123793711973,
+     5235.086882479786
+    ]
+   ]
+  },
+  "PreloadPrimaryString_ext": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\Strings\\PreloadPrimaryString_ext.SLDPRT",
+   "mat_after": "Dyneema (UHMWPE fibre)",
+   "m0": [
+    2.8029
+   ],
+   "m1": [
+    2.732871198935885,
+    [
+     -63.987850226723914,
+     -1.909551483893718e-05,
+     25.44989983147945
+    ],
+    [
+     1370.6337959308348,
+     35992.277871980434,
+     37360.738489379706
+    ]
+   ]
+  },
+  "MirrorLimbClampSpacer": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\MirrorLimbClampSpacer.SLDPRT",
+   "mat_after": "('PLA black (3D printed)', 'PX2 Materials')",
+   "m0": [
+    0.7790118478992129,
+    [
+     -0.9325550618240178,
+     -3.3512259104113324e-16,
+     -1.6458413988372003e-16
+    ],
+    [
+     6.222674030461966,
+     24.91907065598831,
+     27.639673719317784
+    ]
+   ],
+   "m1": [
+    0.7790118478992129,
+    [
+     -0.9325550618240178,
+     -3.3512259104113324e-16,
+     -1.6458413988372003e-16
+    ],
+    [
+     6.222674030461966,
+     24.91907065598831,
+     27.639673719317784
+    ]
+   ]
+  },
+  "LimbClampSpacer": {
+   "path": "C:\\Users\\gabri\\OneDrive\\PX2\\Components\\LimbClampSpacer.SLDPRT",
+   "mat_after": "('PLA black (3D printed)', 'PX2 Materials')",
+   "m0": [
+    0.7790118478992129,
+    [
+     -0.9325550618240181,
+     -2.8476747600602145e-16,
+     1.6458413988372003e-16
+    ],
+    [
+     6.222674030461966,
+     24.91907065598831,
+     27.639673719317784
+    ]
+   ],
+   "m1": [
+    0.7790118478992129,
+    [
+     -0.9325550618240181,
+     -2.8476747600602145e-16,
+     1.6458413988372003e-16
+    ],
+    [
+     6.222674030461966,
+     24.91907065598831,
+     27.639673719317784
+    ]
+   ]
+  }
+ },
+ "iglicoating": {
+  "interference_before": [
+   [
+    [
+     "A. Slider-1/SliderBody_MidPlate2-2",
+     "A. Slider-1/IgliCoating-7"
+    ],
+    56.960967013069784,
+    [
+     -191.84,
+     -8.0,
+     0.0,
+     -182.487,
+     -7.5,
+     23.0
+    ]
+   ],
+   [
+    [
+     "A. Slider-1/SliderBody_MidPlate2-1",
+     "A. Slider-1/IgliCoating-1"
+    ],
+    56.96096701299817,
+    [
+     -191.84,
+     10.0,
+     0.0,
+     -182.487,
+     10.5,
+     23.0
+    ]
+   ],
+   [
+    [
+     "A. Slider-1/SliderBody_MidPlate2-1",
+     "A. Slider-1/IgliCoating-5"
+    ],
+    56.96096701299234,
+    [
+     -191.84,
+     7.5,
+     0.0,
+     -182.487,
+     8.0,
+     23.0
+    ]
+   ],
+   [
+    [
+     "A. Slider-1/SliderBody_MidPlate2-2",
+     "A. Slider-1/IgliCoating-6"
+    ],
+    56.96096701288862,
+    [
+     -191.84,
+     -10.5,
+     0.0,
+     -182.487,
+     -10.0,
+     23.0
+    ]
+   ]
+  ],
+  "interference_after": [],
+  "mass": {
+   "m0": [
+    1.594710723693693,
+    1286.0570352368495
+   ],
+   "m1": [
+    1.7538212085717408,
+    1414.3719423965651
+   ]
+  },
+  "edit": "LinerRear D1 44.047->53.400, D3 190.84->181.487 (front edge fixed at 234.887); Cut-NutPinHole suppressed (cuts nothing after trim); Fillet2 R1.1 recreated on its remaining front edge (old 2 notch edges gone)",
+  "mass_after_g": 1.4830969,
+  "volume_after_mm3": 1196.0459
+ },
+ "limb_overlap_before": {
+  "load_full_draw": [
+   [
+    [
+     "A. Riser-1/BottomCylLimbRetainer-1",
+     "A. Riser-1/TopCylLimbRetainer-2"
+    ],
+    4260.0634,
+    [
+     -282.4,
+     57.6,
+     -13.25,
+     -257.45,
+     82.3,
+     22.15
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/25mm Limb-4",
+     "A. Riser-1/BottomCylLimbRetainer-2"
+    ],
+    344.1673,
+    [
+     -279.96,
+     -78.78,
+     -12.67,
+     -259.15,
+     -71.49,
+     17.39
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/BottomCylLimbRetainer-1",
+     "A. Riser-1/25mm Limb-2"
+    ],
+    344.1659,
+    [
+     -279.96,
+     71.39,
+     -12.67,
+     -259.15,
+     78.68,
+     17.39
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/TopCylLimbRetainer-1",
+     "A. Riser-1/25mm Limb-1"
+    ],
+    342.3277,
+    [
+     -279.7,
+     71.64,
+     29.71,
+     -259.15,
+     78.68,
+     59.55
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/25mm Limb-3",
+     "A. Riser-1/TopCylLimbRetainer-3"
+    ],
+    342.3195,
+    [
+     -279.7,
+     -78.78,
+     29.71,
+     -259.15,
+     -71.74,
+     59.55
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/TopCylLimbRetainer-2",
+     "A. Riser-1/25mm Limb-2"
+    ],
+    342.316,
+    [
+     -279.96,
+     71.39,
+     -12.67,
+     -259.15,
+     78.68,
+     17.39
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/25mm Limb-4",
+     "A. Riser-1/LimbCushion-4"
+    ],
+    17.7214,
+    [
+     -281.06,
+     -79.27,
+     1.35,
+     -270.94,
+     -76.69,
+     10.78
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/25mm Limb-2",
+     "A. Riser-1/LimbCushion-2"
+    ],
+    17.721,
+    [
+     -281.07,
+     76.58,
+     1.35,
+     -270.96,
+     79.16,
+     10.77
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/25mm Limb-3",
+     "A. Riser-1/LimbCushion-3"
+    ],
+    17.721,
+    [
+     -281.07,
+     -79.26,
+     36.03,
+     -270.96,
+     -76.68,
+     45.45
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/LimbCushion-1",
+     "A. Riser-1/25mm Limb-1"
+    ],
+    17.7208,
+    [
+     -281.07,
+     76.58,
+     36.03,
+     -270.96,
+     79.16,
+     45.45
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/25mm Limb-3",
+     "A. Riser-1/RearLimbHolder-2"
+    ],
+    1.4333,
+    [
+     -342.88,
+     -64.72,
+     29.83,
+     -326.12,
+     -57.53,
+     32.72
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/RearLimbHolder-1",
+     "A. Riser-1/25mm Limb-2"
+    ],
+    1.4318,
+    [
+     -342.88,
+     57.41,
+     14.08,
+     -326.15,
+     64.62,
+     16.97
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/25mm Limb-4",
+     "A. Riser-1/RearLimbHolder-2"
+    ],
+    1.4237,
+    [
+     -342.88,
+     -64.72,
+     14.08,
+     -326.15,
+     -57.51,
+     16.97
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/RearLimbHolder-1",
+     "A. Riser-1/25mm Limb-1"
+    ],
+    1.4215,
+    [
+     -342.88,
+     57.43,
+     29.83,
+     -326.12,
+     64.62,
+     32.72
+    ]
+   ]
+  ],
+  "preload_rest": [
+   [
+    [
+     "A. Riser-1/BottomCylLimbRetainer-1",
+     "A. Riser-1/TopCylLimbRetainer-2"
+    ],
+    4260.063,
+    [
+     -282.21,
+     57.6,
+     -13.25,
+     -257.45,
+     82.3,
+     22.15
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/TopCylLimbRetainer-1",
+     "A. Riser-1/25mm Limb Preload-1"
+    ],
+    135.0717,
+    [
+     -279.08,
+     71.8,
+     29.48,
+     -259.74,
+     78.4,
+     59.59
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/25mm Limb Preload-4",
+     "A. Riser-1/BottomCylLimbRetainer-2"
+    ],
+    135.0684,
+    [
+     -279.35,
+     -79.24,
+     -12.71,
+     -259.73,
+     -71.63,
+     17.42
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/BottomCylLimbRetainer-1",
+     "A. Riser-1/25mm Limb Preload-3"
+    ],
+    135.0654,
+    [
+     -279.35,
+     71.53,
+     -12.71,
+     -259.73,
+     79.14,
+     17.42
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/TopCylLimbRetainer-3",
+     "A. Riser-1/25mm Limb Preload-2"
+    ],
+    135.0505,
+    [
+     -279.35,
+     -79.24,
+     29.38,
+     -259.73,
+     -71.63,
+     59.51
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/TopCylLimbRetainer-2",
+     "A. Riser-1/25mm Limb Preload-3"
+    ],
+    135.0505,
+    [
+     -279.35,
+     71.53,
+     -12.71,
+     -259.73,
+     79.14,
+     17.42
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/25mm Limb Preload-1",
+     "A. Riser-1/LimbCushion-1"
+    ],
+    30.8474,
+    [
+     -281.18,
+     76.59,
+     36.25,
+     -270.11,
+     79.71,
+     45.68
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/LimbCushion-3",
+     "A. Riser-1/25mm Limb Preload-2"
+    ],
+    30.8474,
+    [
+     -281.18,
+     -79.81,
+     36.25,
+     -270.11,
+     -76.69,
+     45.68
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/LimbCushion-2",
+     "A. Riser-1/25mm Limb Preload-3"
+    ],
+    30.8474,
+    [
+     -281.18,
+     76.59,
+     1.11,
+     -270.11,
+     79.71,
+     10.55
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/LimbCushion-4",
+     "A. Riser-1/25mm Limb Preload-4"
+    ],
+    30.8474,
+    [
+     -281.18,
+     -79.81,
+     1.11,
+     -270.11,
+     -76.69,
+     10.6
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/RearLimbHolder-2",
+     "A. Riser-1/25mm Limb Preload-2"
+    ],
+    1.4319,
+    [
+     -342.66,
+     -64.72,
+     29.83,
+     -326.15,
+     -57.51,
+     32.72
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/RearLimbHolder-1",
+     "A. Riser-1/25mm Limb Preload-3"
+    ],
+    1.4319,
+    [
+     -342.66,
+     57.41,
+     14.08,
+     -326.15,
+     64.62,
+     16.97
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/RearLimbHolder-1",
+     "A. Riser-1/25mm Limb Preload-1"
+    ],
+    1.4214,
+    [
+     -342.66,
+     57.43,
+     29.83,
+     -326.12,
+     64.62,
+     32.72
+    ]
+   ],
+   [
+    [
+     "A. Riser-1/RearLimbHolder-2",
+     "A. Riser-1/25mm Limb Preload-4"
+    ],
+    1.4214,
+    [
+     -342.66,
+     -64.72,
+     14.08,
+     -326.12,
+     -57.53,
+     16.97
+    ]
+   ]
+  ],
+  "load_face_depth_mm": {
+   "retainer_crown_max_on_face": 0.81,
+   "retainer_x_part_mm": [
+    -85.2,
+    -64.6
+   ],
+   "tpu_max": 0.396,
+   "note": "depth from limb inner face R337.6 / outer R342.6, limb part frame; points at |z|>12.5 are on the R2.5 edge rounds"
+  }
+ }
+}

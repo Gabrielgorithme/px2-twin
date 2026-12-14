@@ -77,7 +77,24 @@ as a custom made part."
   - **Gabriel 12-05: the brief peak while cocking is accepted.** With the string on the carriage the limbs go above 0.77 % on every cocking (STR-SEAT: 0.81 % at the rear stop today, 0.781 % with CAR-W's carriage; WARN in TWIN-CHK, FAIL above 1.5 %). His words: 'probably in the tens of thousands of shots, I don't care'. The 0.77 % rule stays on the latched/full-draw state on the nut; the cocking peak is reported, not a failure, and not escalated again unless it rises above today's 0.81 %.
 - **The cam is no longer frozen for the build pick** (Gabriel, 12-02 08:30). The build is picked on STR-14's optimised cam; the frozen cam stays as the comparison row. Frozen-cam reference at 0.77 %: 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`).
 - **Energy:** more than 11 J at the bolt is the floor. Efficiency first.
-- **Hard limit at the nut: peak string force ≤ 600 N at E 40 GPa**, 517 N nominal, judged at full draw and at the rear stop. The latch is sized for 517 / 600 N and that is never relaxed.
+- **Design life: 5 000 shots (Gabriel 12-14).** He said first: "this crossbow will never fire more than 500 times if
+  it's a huge success for me", then, asked for a target for something "real, not disposable": "5000 is good". Fatigue of
+  metal parts is judged at 5 000 shots with a scatter factor of 5 on life, so 25 000 cycles (was 20 000 shots / 10⁵
+  cycles). Strings and cables are consumables, replaced on condition. Static strength, the 600 N latch load, the
+  dry-fire "nothing breaks" rule and every one-off limit are unchanged. The limb strain rule (0.77 %, 10⁵ cycles) is
+  not changed. E37-SWITCH re-judges the fatigue verdicts at the new life.
+  - **Limbs confirmed (Gabriel 12-14):** "Let's keep current limb strain limit. If you look at the lab test we did,
+    you'll see they fail at 0.79. I accept getting this close because they only failed by a thin strip coming off the
+    surface with some fibers in it, and we could push way way past that and they kept bending, never snapping." The
+    0.77 % limit stays as written, next to the 0.79 % first damage measured on 12-09.
+- **No bigger cam bearing (Gabriel 12-14):** "Bigger bearing seems like a headache if current bearings should work."
+  The HK0608 stays (CAM_BEARING research: nothing better fits the 12-12 cam; HN0808 would need a new cam layout).
+  Koyo (JTEKT) HK0608 (C0 1.95 kN) is the preferred buy, as no part of this build is machined yet.
+- **Design case for limb stiffness: E 37 GPa (Gabriel 12-14, "E37"; was E40).** E40 dated from before the 12-09 bench
+  measurement (35.5 GPa, one sample). E37 keeps about 5 % over the measured value for limb-to-limb scatter and cold. Every
+  check that said "at E40" is judged at E37 from now on; results already computed at E40 stay valid (they are
+  conservative) and are re-judged at E37 by E37-SWITCH. Nominal stays E35.
+- **Hard limit at the nut: peak string force ≤ 600 N at the design case (E37; written as E40 before 12-14)**, 517 N nominal, judged at full draw and at the rear stop. The latch is sized for 517 / 600 N and that is never relaxed.
 - **600 N is not a wall for the carriage.** If the chosen build loads hooks, pins or sliders above 600 N, those parts are resized: list each one with its load. ~~Today's build puts 628.6 N on the hooks at the rear stop (E 35, `simulated`).~~ Superseded (coordinator 12-08): on STR-03's pick the worst hook force is 443.5 N at the E40 rear stop (`simulated`, `docs/established/STR-03.md`).
 - **Hand force ≤ 120 N** at the ArmSpacer grip, hook-held value. Crank 140°. Rear-stop over-travel 1.8 mm.
 - **Limb width (picked, STR-03):** 30 × 5 full-width stadium strip with R2.5 edges, no rip (`p2_pick`, preset `str03_pick_camD_30x5`), I 291.1 mm⁴ per limb, the same as the measured blank (CAD-A2 12-03, CAD-Z 12-07). The 25 × 5 full-width build stays as the comparison row (`str03_fallback_camD_25x5`). The `asbuilt_*` presets and `trigger_v3_candidate`'s limb fields are history (the 20 mm ripped plan, 11-29); no build reads them (LIMB-CLEAN, 12-10).
@@ -106,6 +123,11 @@ as a custom made part."
     - **FE colour scale (Gabriel 12-09):** the classic Abaqus 12-band rainbow, blue → light blue → cyan → green → yellow → orange → red, with no purple; above 1.0 it shows dark red #8B0000. The effort scale is unchanged.
     - **Riser (Gabriel 12-09, FE-RISER):** "Test change approved for failing riser": the RiserLeft dry-fire slot end (344.7 MPa against yield 276 MPa, margin 0.80, converged) is recorded as a failing spot, and only that spot is exempt from the u < 1 test. No resize until the twin is complete. "Riser mirrored I don't see any issue with that": RiserRight shows RiserLeft's fields mirrored, tagged approximate. Its own solve and the global dry-fire record wait for Winder.
     - **Riser bodies 7075-T6 (Gabriel 12-09):** "In this case I'll make it 7075". RiserLeft and RiserRight use 7075-T6, Sy 503 MPa, so the slot end is about 345 / 503, margin about 1.46. The retainers, limb holders and RiserClamp stay 6061-T6. The CAD still says 6061-T6 until the next CAD pass: use 7075-T6. FE-RISER-MAT applies it.
+- **All plates 7075-T6 (Gabriel 12-14):** "all plates were always 7075 in my mind, and they have the darker shade
+  corresponding in CAD too." Every plate of the frame and slider (mid, outer, slider and arm plates, and their mirrors) is
+  7075-T6, Sy 503 MPa. The CAD material still says 6061-T6 on some of them; PLATE-FIX sets it. Analyses that judged a
+  plate at 6061 (FE-COCK, FE-HANDLE, FE-MOVE3 and others) are re-judged at 7075; CAD-TOUCH's "plates left at 6061" is
+  superseded.
 - **Cam: 7075-T6** (Gabriel, 12-03; the CAD's 6061-T6 was never confirmed). **Machining fixtures (Gabriel):** a 10 mm expanding pin in the bearing bore (bore stays ≥ Ø10) and one in a string post hole of at least Ø6: the H1 cable eye post keeps its Ø6.97 through hole; the R4.0 primary post stays solid.
 
 ## 3. Trigger (TRIG-14, TRIG-23 → TRIG-03 → TRIG-CHK1, TRIG-CHK2 → CAD)
@@ -126,6 +148,25 @@ as a custom made part."
   - Keep it simple: no new test programme.
 - **Oil:** allowed on the sear–trigger contact. **Rejected on the nut–sear contact.**
 - **Materials (updated 12-06 by the coordinator; the lines above and below are the decisions):** nut = one bought D2 part, 58-61 HRC (frozen, next line); sear 4140 Q&T; sear nose dowel, pivot pins and every Ø3 dowel = hardened ISO 8734 steel (section 4); trigger halves 7075-T6; ~~release block hardened steel (line on the insert above)~~ **release block 7075-T6 (Gabriel 12-11, line below)**. The twin export's `parts.json` (mesh set px2_2026-12-04) still tags the pivot pins as aluminium: use steel. Its aluminium tag on the release block is now right.
+- **Tensioner mount stays as is (Gabriel 12-14):** "Tensioner mount : let's keep it as is". The two M4 countersunk
+  screws into the riser lip and the M4x30 cross screw through the side handles' front tips both stay (HANDLES option B,
+  dropping the cross screw, not taken). HANDLES: the riser screws carry the load (2.5 shot, 1.26 dry fire with 8.8,
+  2.16 with 12.9); the 2 mm handle tips beside the cross screw would tear out in an unstopped dry fire in 6061 (0.84)
+  and in wood even in a normal shot (0.1), so wooden side handles would need that tip changed. No task changes the
+  mount; SAFE-SOURCE keeps the cross screw where it is.
+  - **No decorative cross screw (Gabriel 12-14):** "Let's just give up on the decorative screw, even with a slotted
+    hole I don't want a nut and screw head rubbing". So with metal side handles the mount stays as is; if the side
+    handles go wood, the front cross screw is dropped and the two riser screws carry the load alone (HANDLES option B:
+    2.5 shot, 2.16 dry fire with 12.9).
+- **No bolt-blocked latch (Gabriel 12-14):** DRY-FIX option (a) mentioned one ("small parts, about 3 g"), never designed.
+  Gabriel: "Bolt locked latch : I don't see how this system could be simple". Not pursued; dry fires stay rare by
+  handling, and DRY-FIX's "nothing breaks" result stands.
+- **Trigger hold rule R6 (Gabriel 12-14):** asked about the −5…−2° hold window: "I don't care if the trigger pull force is
+  above some abritrary value, as long as it's reasonable for a trigger pull force. If i can get more safety within that I
+  want it." So R6 keeps only its safety end: hold ≤ −2° (the string pushes a part-pulled trigger back to rest, with
+  margin). The −5° end is dropped. A more negative hold (held more firmly) is preferred, up to the pull cap of 45 N
+  ("reasonable"; the 15 N floor stays) and the creep window R7 2-4°. TRIG-HOLD sets the rest stop for the most hold
+  within those.
 - **Sear plates (Gabriel 12-14):** SEAR-7075 says the sear stays steel (7075 fails fatigue at the pressed-pin hole edges
   and the 15 N pull floor). Gabriel: "I have steel plates at home, pretty hard. I can give it a try", then "I'll figure
   the sear machining out myself when I have time". So the sear is milled by him from his own steel plate; no quote

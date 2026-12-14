@@ -1,0 +1,8583 @@
+{
+ "tol_mm": 0.1,
+ "n_components": 241,
+ "n_pairs": 1373,
+ "max_degree": 89,
+ "n_colours_used": 9,
+ "same_colour_touching_pairs": [],
+ "palette": {
+  "red": [
+   0.9,
+   0.1,
+   0.1
+  ],
+  "blue": [
+   0.1,
+   0.3,
+   0.9
+  ],
+  "yellow": [
+   0.98,
+   0.85,
+   0.1
+  ],
+  "green": [
+   0.1,
+   0.7,
+   0.2
+  ],
+  "orange": [
+   1.0,
+   0.5,
+   0.0
+  ],
+  "purple": [
+   0.55,
+   0.15,
+   0.75
+  ],
+  "cyan": [
+   0.0,
+   0.8,
+   0.85
+  ],
+  "magenta": [
+   0.95,
+   0.2,
+   0.65
+  ],
+  "lime": [
+   0.65,
+   0.95,
+   0.2
+  ],
+  "brown": [
+   0.55,
+   0.3,
+   0.1
+  ],
+  "navy": [
+   0.05,
+   0.1,
+   0.45
+  ],
+  "pink": [
+   1.0,
+   0.7,
+   0.75
+  ],
+  "teal": [
+   0.0,
+   0.45,
+   0.45
+  ],
+  "olive": [
+   0.5,
+   0.5,
+   0.0
+  ],
+  "grey": [
+   0.55,
+   0.55,
+   0.55
+  ],
+  "white": [
+   0.95,
+   0.95,
+   0.95
+  ],
+  "maroon": [
+   0.45,
+   0.0,
+   0.1
+  ],
+  "sky": [
+   0.55,
+   0.8,
+   1.0
+  ]
+ },
+ "colours": {
+  "A. Arm-1/3x27 Dowel-1": "yellow",
+  "A. Arm-1/3x33 Dowel-1": "yellow",
+  "A. Arm-1/ArmSpacer-1": "magenta",
+  "A. Arm-1/M3x25-1": "purple",
+  "A. Arm-1/M3x25-2": "red",
+  "A. Arm-1/M3x8-1": "red",
+  "A. Arm-1/M3x8-2": "yellow",
+  "A. Arm-1/PlateArm-1": "green",
+  "A. Arm-1/PlateArm_ M-1": "green",
+  "A. Arm-1/PlateMidarmV2-2": "cyan",
+  "A. Arm-1/PlateMidarmV2_M-1": "orange",
+  "A. Cam-1/3x10 Dowel-1": "yellow",
+  "A. Cam-1/3x10 Dowel-2": "yellow",
+  "A. Cam-1/6X25-1": "green",
+  "A. Cam-1/ExtLimbClamp-1": "yellow",
+  "A. Cam-1/ExtLimbClamp-2": "yellow",
+  "A. Cam-1/LeftCam-1": "blue",
+  "A. Cam-1/LimbClamp-1": "red",
+  "A. Cam-1/LimbClamp-2": "blue",
+  "A. Cam-1/LimbClampSpacer-1": "yellow",
+  "A. Cam-1/LimbClampSpacer-2": "yellow",
+  "A. Cam-1/M3x8 Countersunk-1": "orange",
+  "A. Cam-1/M3x8 Countersunk-2": "orange",
+  "A. Cam-1/M3x8 Countersunk-3": "orange",
+  "A. Cam-1/M3x8 Countersunk-4": "orange",
+  "A. Cam-1/M4 Nut-1": "purple",
+  "A. Cam-1/M4 Nut-2": "orange",
+  "A. Cam-1/M4 Nut-3": "orange",
+  "A. Cam-1/M4 Nut-4": "purple",
+  "A. Cam-1/M4 Washer-1": "orange",
+  "A. Cam-1/M4 Washer-2": "yellow",
+  "A. Cam-1/M4 Washer-3": "orange",
+  "A. Cam-1/M4 Washer-4": "yellow",
+  "A. Cam-1/M4x14-1": "green",
+  "A. Cam-1/M4x14-2": "green",
+  "A. Cam-1/M4x14-3": "green",
+  "A. Cam-1/M4x14-4": "green",
+  "A. Handles-1/2x10 Dowel-1": "yellow",
+  "A. Handles-1/2x10 Dowel-2": "yellow",
+  "A. Handles-1/BoltHoldArm-1": "blue",
+  "A. Handles-1/BoltHoldBracket-1": "red",
+  "A. Handles-1/BoltHoldSpring-1": "orange",
+  "A. Handles-1/CableKnob-1": "green",
+  "A. Handles-1/CableKnob-2": "green",
+  "A. Handles-1/DIN6799_EClip_2mm-1": "blue",
+  "A. Handles-1/HandleLeft-1": "magenta",
+  "A. Handles-1/HandleMiddle-1": "green",
+  "A. Handles-1/HandleRight-1": "magenta",
+  "A. Handles-1/HandleStock-1": "blue",
+  "A. Handles-1/HandleSwivel-1": "yellow",
+  "A. Handles-1/M2x4 SetScrew-1": "green",
+  "A. Handles-1/M3x8 Countersunk-1": "green",
+  "A. Handles-1/M3x8 Countersunk-4": "orange",
+  "A. Handles-1/M3x8 Countersunk-5": "orange",
+  "A. Handles-1/M4 Nut-1": "purple",
+  "A. Handles-1/M4x30-1": "orange",
+  "A. Handles-1/M4x30-3": "yellow",
+  "A. Handles-1/M4x30-4": "yellow",
+  "A. Handles-1/M4x30-5": "orange",
+  "A. Handles-1/M4x30-6": "red",
+  "A. Handles-1/M4x30-7": "orange",
+  "A. Handles-1/M6 Nut-1": "yellow",
+  "A. Handles-1/M6 Nut-2": "yellow",
+  "A. Handles-1/M6 Washer-1": "green",
+  "A. Handles-1/M6 Washer-2": "green",
+  "A. Handles-1/M6x16 Countersunk-1": "blue",
+  "A. Handles-1/M6x16 Countersunk-2": "blue",
+  "A. Handles-1/M6x16-1": "cyan",
+  "A. Handles-1/M6x16-2": "blue",
+  "A. Handles-1/M6x16-3": "blue",
+  "A. Handles-1/Tensioner-1": "yellow",
+  "A. Handles-1/TopHandle-1": "yellow",
+  "A. Riser-1/25mm Limb Preload-1": "blue",
+  "A. Riser-1/25mm Limb Preload-2": "yellow",
+  "A. Riser-1/25mm Limb Preload-3": "red",
+  "A. Riser-1/25mm Limb Preload-4": "red",
+  "A. Riser-1/25mm Limb-1": "blue",
+  "A. Riser-1/25mm Limb-2": "red",
+  "A. Riser-1/25mm Limb-3": "green",
+  "A. Riser-1/25mm Limb-4": "red",
+  "A. Riser-1/BottomCylLimbRetainer-1": "blue",
+  "A. Riser-1/BottomCylLimbRetainer-2": "yellow",
+  "A. Riser-1/FrontLimbHolder-1": "yellow",
+  "A. Riser-1/FrontLimbHolder-2": "blue",
+  "A. Riser-1/LimbCushion-1": "orange",
+  "A. Riser-1/LimbCushion-2": "orange",
+  "A. Riser-1/LimbCushion-3": "purple",
+  "A. Riser-1/LimbCushion-4": "orange",
+  "A. Riser-1/M3 Nut-1": "cyan",
+  "A. Riser-1/M3 Nut-2": "cyan",
+  "A. Riser-1/M3 Nut-3": "cyan",
+  "A. Riser-1/M3 Washer-1": "purple",
+  "A. Riser-1/M3 Washer-2": "purple",
+  "A. Riser-1/M3 Washer-3": "purple",
+  "A. Riser-1/M3x16-1": "green",
+  "A. Riser-1/M3x16-2": "green",
+  "A. Riser-1/M3x16-3": "green",
+  "A. Riser-1/M3x16-4": "purple",
+  "A. Riser-1/M3x16-5": "purple",
+  "A. Riser-1/M3x16-6": "purple",
+  "A. Riser-1/M3x8-1": "green",
+  "A. Riser-1/M3x8-2": "green",
+  "A. Riser-1/M3x8-3": "green",
+  "A. Riser-1/M3x8-4": "orange",
+  "A. Riser-1/M4x12 Countersunk-1": "cyan",
+  "A. Riser-1/M4x12 Countersunk-2": "purple",
+  "A. Riser-1/M4x18-1": "yellow",
+  "A. Riser-1/M4x18-2": "cyan",
+  "A. Riser-1/M4x18-3": "cyan",
+  "A. Riser-1/M4x18-4": "yellow",
+  "A. Riser-1/M4x18-5": "purple",
+  "A. Riser-1/M4x18-6": "yellow",
+  "A. Riser-1/M4x18-7": "blue",
+  "A. Riser-1/M4x18-8": "yellow",
+  "A. Riser-1/M4x8-1": "blue",
+  "A. Riser-1/M4x8-10": "red",
+  "A. Riser-1/M4x8-2": "purple",
+  "A. Riser-1/M4x8-3": "green",
+  "A. Riser-1/M4x8-4": "red",
+  "A. Riser-1/M4x8-5": "blue",
+  "A. Riser-1/M4x8-6": "purple",
+  "A. Riser-1/M4x8-7": "green",
+  "A. Riser-1/M4x8-8": "yellow",
+  "A. Riser-1/M4x8-9": "yellow",
+  "A. Riser-1/M5x50-1": "yellow",
+  "A. Riser-1/M5x50-2": "blue",
+  "A. Riser-1/RearLimbHolder-1": "yellow",
+  "A. Riser-1/RearLimbHolder-2": "blue",
+  "A. Riser-1/RiserClamp-1": "red",
+  "A. Riser-1/RiserLeft-1": "orange",
+  "A. Riser-1/RiserRight-1": "orange",
+  "A. Riser-1/TopCylLimbRetainer-1": "red",
+  "A. Riser-1/TopCylLimbRetainer-3": "red",
+  "A. Slider-1/2x1 Oblong Slider Trimmed-1": "purple",
+  "A. Slider-1/2x1 Oblong Slider-4": "green",
+  "A. Slider-1/2x1 Oblong Slider-5": "green",
+  "A. Slider-1/2x2 Oblong Slider-1": "yellow",
+  "A. Slider-1/2x2 Oblong Slider-2": "yellow",
+  "A. Slider-1/2x2 Oblong Slider-3": "yellow",
+  "A. Slider-1/2x2 Oblong Slider-4": "yellow",
+  "A. Slider-1/3x10 Dowel-1": "orange",
+  "A. Slider-1/3x33 Dowel-1": "red",
+  "A. Slider-1/3x7.5 Dowel-1": "red",
+  "A. Slider-1/3x7.5 Dowel-2": "red",
+  "A. Slider-1/4.3x0 Oblong Slider-2": "purple",
+  "A. Slider-1/4.3x0 Oblong Slider-3": "purple",
+  "A. Slider-1/5x33 Dowel-2": "red",
+  "A. Slider-1/BoltGuide-1": "green",
+  "A. Slider-1/DetentWire-1": "purple",
+  "A. Slider-1/EccentricBush-1": "orange",
+  "A. Slider-1/EccentricBush-2": "purple",
+  "A. Slider-1/FrontLock-1": "yellow",
+  "A. Slider-1/FrontSpacer-1": "green",
+  "A. Slider-1/FrontSpacer-2": "green",
+  "A. Slider-1/IgliCoating-1": "blue",
+  "A. Slider-1/IgliCoating-5": "orange",
+  "A. Slider-1/IgliCoating-6": "orange",
+  "A. Slider-1/IgliCoating-7": "orange",
+  "A. Slider-1/M2.5x16-1": "red",
+  "A. Slider-1/M3 4mm Thick Spacer-1": "blue",
+  "A. Slider-1/M3 Nut-1": "yellow",
+  "A. Slider-1/M3 Nut-2": "yellow",
+  "A. Slider-1/M3x25-1": "red",
+  "A. Slider-1/M3x25-2": "red",
+  "A. Slider-1/M3x4-1": "red",
+  "A. Slider-1/M3x6-1": "yellow",
+  "A. Slider-1/M5 4mm Thick Spacer-2": "blue",
+  "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2": "purple",
+  "A. Slider-1/MirrorSliderBody_MidPlateV2-2": "blue",
+  "A. Slider-1/MirrorSliderBody_OutPlateV2-2": "blue",
+  "A. Slider-1/NutV2-1": "green",
+  "A. Slider-1/PlateSliderV3-4": "yellow",
+  "A. Slider-1/PlateSliderV3_M-2": "yellow",
+  "A. Slider-1/SafetyBolt-1": "yellow",
+  "A. Slider-1/SafetyDetentWire-1": "blue",
+  "A. Slider-1/SafetyStopBolt-1": "yellow",
+  "A. Slider-1/Sear-1": "cyan",
+  "A. Slider-1/SearNeedle-1": "lime",
+  "A. Slider-1/SearNeedle-2": "magenta",
+  "A. Slider-1/SearNeedle-3": "green",
+  "A. Slider-1/SearNeedle-4": "magenta",
+  "A. Slider-1/SearNeedle-5": "green",
+  "A. Slider-1/SearNeedle-6": "magenta",
+  "A. Slider-1/SearNeedle-7": "green",
+  "A. Slider-1/SearNeedle-8": "magenta",
+  "A. Slider-1/SearNeedle-9": "green",
+  "A. Slider-1/SearRoller-1": "blue",
+  "A. Slider-1/SearRollerAxle-1": "yellow",
+  "A. Slider-1/SearSpring-1": "blue",
+  "A. Slider-1/SliderBody_MidPlate2-1": "purple",
+  "A. Slider-1/SliderBody_MidPlate2-2": "cyan",
+  "A. Slider-1/SliderBody_MidPlateV2-1": "blue",
+  "A. Slider-1/SliderBody_OutPlateV2-1": "cyan",
+  "A. Slider-1/SliderSpacer-1": "green",
+  "A. Slider-1/StopPin2x24-1": "orange",
+  "A. Slider-1/StopPin2x24-2": "red",
+  "A. Slider-1/StopPin2x24-3": "orange",
+  "A. Slider-1/StopPin2x24-4": "orange",
+  "A. Slider-1/TriggerBlockDowel-1": "yellow",
+  "A. Slider-1/TriggerLeft-1": "purple",
+  "A. Slider-1/TriggerPivotPin-1": "orange",
+  "A. Slider-1/TriggerPivotPin-2": "yellow",
+  "A. Slider-1/TriggerPivotPin-3": "yellow",
+  "A. Slider-1/TriggerPlunger-1": "red",
+  "A. Slider-1/TriggerReleaseBlock-1": "green",
+  "A. Slider-1/TriggerRight-1": "orange",
+  "A. Slider-1/TriggerSpring-1": "blue",
+  "A. Strings-1/LoadCableM_ext-1": "red",
+  "A. Strings-1/LoadCableP_ext-1": "red",
+  "A. Strings-1/LoadPrimaryString_ext-1": "yellow",
+  "A. Strings-1/PreloadCableM_ext-1": "red",
+  "A. Strings-1/PreloadCableP_ext-1": "red",
+  "A. Strings-1/PreloadPrimaryString_ext-1": "red",
+  "BoltFletch-1": "orange",
+  "Bolt_B250-1": "red",
+  "MirrorA. Cam-3/3x10 Dowel-1": "blue",
+  "MirrorA. Cam-3/3x10 Dowel-2": "blue",
+  "MirrorA. Cam-3/M4x14-25": "cyan",
+  "MirrorA. Cam-3/M4x14-26": "purple",
+  "MirrorA. Cam-3/M4x14-27": "purple",
+  "MirrorA. Cam-3/M4x14-28": "orange",
+  "MirrorA. Cam-3/Mirror6X25-1": "blue",
+  "MirrorA. Cam-3/MirrorExtLimbClamp-1": "orange",
+  "MirrorA. Cam-3/MirrorExtLimbClamp-2": "green",
+  "MirrorA. Cam-3/MirrorLeftCam-1": "green",
+  "MirrorA. Cam-3/MirrorLimbClamp-1": "red",
+  "MirrorA. Cam-3/MirrorLimbClamp1-3": "yellow",
+  "MirrorA. Cam-3/MirrorLimbClampSpacer-1": "blue",
+  "MirrorA. Cam-3/MirrorLimbClampSpacer-2": "blue",
+  "MirrorA. Cam-3/MirrorM3x8 Countersunk-1": "purple",
+  "MirrorA. Cam-3/MirrorM3x8 Countersunk-2": "purple",
+  "MirrorA. Cam-3/MirrorM3x8 Countersunk-3": "orange",
+  "MirrorA. Cam-3/MirrorM3x8 Countersunk-4": "orange",
+  "MirrorA. Cam-3/MirrorM4 Nut-1": "purple",
+  "MirrorA. Cam-3/MirrorM4 Nut-2": "blue",
+  "MirrorA. Cam-3/MirrorM4 Nut-3": "blue",
+  "MirrorA. Cam-3/MirrorM4 Nut-4": "orange",
+  "MirrorA. Cam-3/MirrorM4 Washer-1": "orange",
+  "MirrorA. Cam-3/MirrorM4 Washer-2": "orange",
+  "MirrorA. Cam-3/MirrorM4 Washer-3": "green",
+  "MirrorA. Cam-3/MirrorM4 Washer-4": "green"
+ },
+ "pairs": [
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Arm-1/PlateArm-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Arm-1/PlateArm_ M-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Arm-1/PlateMidarmV2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Riser-1/25mm Limb-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Slider-1/IgliCoating-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Slider-1/IgliCoating-5",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Slider-1/IgliCoating-6",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Slider-1/IgliCoating-7",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Arm-1/3x27 Dowel-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Arm-1/PlateArm-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Arm-1/PlateArm_ M-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Handles-1/HandleLeft-1",
+   "yellow",
+   "magenta"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Handles-1/HandleRight-1",
+   "yellow",
+   "magenta"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Handles-1/HandleStock-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Riser-1/25mm Limb-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Slider-1/EccentricBush-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Slider-1/EccentricBush-2",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Slider-1/TriggerLeft-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Arm-1/3x33 Dowel-1",
+   "A. Slider-1/TriggerRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Arm-1/M3x25-1",
+   "magenta",
+   "purple"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Arm-1/M3x25-2",
+   "magenta",
+   "red"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Arm-1/PlateArm-1",
+   "magenta",
+   "green"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Arm-1/PlateArm_ M-1",
+   "magenta",
+   "green"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Arm-1/PlateMidarmV2-2",
+   "magenta",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Slider-1/5x33 Dowel-2",
+   "magenta",
+   "red"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "magenta",
+   "blue"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/ArmSpacer-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "magenta",
+   "blue"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Arm-1/M3x25-2",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Arm-1/PlateArm-1",
+   "purple",
+   "green"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Arm-1/PlateArm_ M-1",
+   "purple",
+   "green"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Arm-1/PlateMidarmV2-2",
+   "purple",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Slider-1/IgliCoating-1",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Slider-1/IgliCoating-5",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Slider-1/IgliCoating-6",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Slider-1/IgliCoating-7",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Arm-1/M3x25-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "purple",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Arm-1/PlateArm-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Arm-1/PlateArm_ M-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Arm-1/PlateMidarmV2-2",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Slider-1/IgliCoating-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Slider-1/IgliCoating-5",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Slider-1/IgliCoating-6",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Slider-1/IgliCoating-7",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Slider-1/PlateSliderV3-4",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Arm-1/M3x25-2",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/M3x8-1",
+   "A. Arm-1/PlateArm-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Arm-1/M3x8-1",
+   "A. Arm-1/PlateArm_ M-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Arm-1/M3x8-1",
+   "A. Arm-1/PlateMidarmV2-2",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/M3x8-1",
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Arm-1/M3x8-2",
+   "A. Arm-1/PlateArm-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Arm-1/M3x8-2",
+   "A. Arm-1/PlateArm_ M-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Arm-1/M3x8-2",
+   "A. Arm-1/PlateMidarmV2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/M3x8-2",
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Arm-1/M3x8-2",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Arm-1/M3x8-2",
+   "A. Riser-1/25mm Limb-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Arm-1/M3x8-2",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Arm-1/M3x8-2",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Arm-1/PlateMidarmV2-2",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Handles-1/BoltHoldBracket-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Handles-1/HandleLeft-1",
+   "green",
+   "magenta"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Handles-1/HandleStock-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Handles-1/M3x8 Countersunk-4",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Handles-1/M4x30-7",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Handles-1/Tensioner-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Riser-1/25mm Limb-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Riser-1/M4x12 Countersunk-1",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Riser-1/RiserLeft-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/2x2 Oblong Slider-2",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/3x10 Dowel-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/3x7.5 Dowel-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/4.3x0 Oblong Slider-2",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/5x33 Dowel-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/DetentWire-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/EccentricBush-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/IgliCoating-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/IgliCoating-5",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/SafetyBolt-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/SafetyDetentWire-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/SafetyStopBolt-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/Sear-1",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/StopPin2x24-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/StopPin2x24-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/StopPin2x24-3",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/StopPin2x24-4",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/TriggerBlockDowel-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/TriggerLeft-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/TriggerPivotPin-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/TriggerPivotPin-2",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Slider-1/TriggerPivotPin-3",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm-1",
+   "A. Strings-1/PreloadPrimaryString_ext-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Handles-1/BoltHoldBracket-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Handles-1/HandleRight-1",
+   "green",
+   "magenta"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Handles-1/M3x8 Countersunk-5",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Handles-1/M4 Nut-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Handles-1/M4x30-7",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Handles-1/Tensioner-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Riser-1/25mm Limb-4",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Riser-1/M4x12 Countersunk-2",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Riser-1/RiserRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/2x2 Oblong Slider-4",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/3x10 Dowel-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/3x7.5 Dowel-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/4.3x0 Oblong Slider-3",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/5x33 Dowel-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/EccentricBush-2",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/IgliCoating-6",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/IgliCoating-7",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/M3x6-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/M5 4mm Thick Spacer-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/SafetyBolt-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/SafetyStopBolt-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/Sear-1",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/StopPin2x24-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/StopPin2x24-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/StopPin2x24-3",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/StopPin2x24-4",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/TriggerBlockDowel-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/TriggerPivotPin-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/TriggerPivotPin-2",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/TriggerPivotPin-3",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Slider-1/TriggerRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateArm_ M-1",
+   "A. Strings-1/PreloadPrimaryString_ext-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2-2",
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2-2",
+   "A. Riser-1/25mm Limb-2",
+   "cyan",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2-2",
+   "A. Slider-1/4.3x0 Oblong Slider-2",
+   "cyan",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2-2",
+   "A. Slider-1/5x33 Dowel-2",
+   "cyan",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2-2",
+   "A. Slider-1/PlateSliderV3-4",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2-2",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "cyan",
+   "blue"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "A. Riser-1/25mm Limb-4",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "A. Slider-1/4.3x0 Oblong Slider-3",
+   "orange",
+   "purple"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "A. Slider-1/5x33 Dowel-2",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Arm-1/PlateMidarmV2_M-1",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/3x10 Dowel-1",
+   "A. Cam-1/LimbClamp-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/3x10 Dowel-1",
+   "A. Riser-1/25mm Limb Preload-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Cam-1/3x10 Dowel-1",
+   "A. Riser-1/25mm Limb-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Cam-1/3x10 Dowel-2",
+   "A. Cam-1/LimbClamp-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Cam-1/3x10 Dowel-2",
+   "A. Riser-1/25mm Limb Preload-3",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/3x10 Dowel-2",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Cam-1/ExtLimbClamp-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Cam-1/ExtLimbClamp-2",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Cam-1/LeftCam-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Cam-1/LimbClamp-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Cam-1/LimbClamp-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Cam-1/M3x8 Countersunk-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Cam-1/M3x8 Countersunk-2",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Cam-1/M3x8 Countersunk-3",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Cam-1/M3x8 Countersunk-4",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Riser-1/25mm Limb Preload-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Riser-1/25mm Limb Preload-3",
+   "green",
+   "red"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Riser-1/25mm Limb-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Riser-1/25mm Limb-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Strings-1/LoadCableP_ext-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Strings-1/PreloadCableP_ext-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Cam-1/6X25-1",
+   "A. Strings-1/PreloadPrimaryString_ext-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-1",
+   "A. Cam-1/LimbClamp-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-1",
+   "A. Cam-1/M3x8 Countersunk-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-1",
+   "A. Cam-1/M3x8 Countersunk-2",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-1",
+   "A. Riser-1/25mm Limb Preload-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-1",
+   "A. Riser-1/25mm Limb-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-2",
+   "A. Cam-1/LimbClamp-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-2",
+   "A. Cam-1/M3x8 Countersunk-3",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-2",
+   "A. Cam-1/M3x8 Countersunk-4",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-2",
+   "A. Riser-1/25mm Limb Preload-3",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-2",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-2",
+   "A. Strings-1/LoadCableP_ext-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/ExtLimbClamp-2",
+   "A. Strings-1/PreloadCableP_ext-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/LeftCam-1",
+   "A. Strings-1/LoadCableP_ext-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Cam-1/LeftCam-1",
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/LeftCam-1",
+   "A. Strings-1/PreloadCableP_ext-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Cam-1/LeftCam-1",
+   "A. Strings-1/PreloadPrimaryString_ext-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Cam-1/LimbClampSpacer-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Cam-1/M3x8 Countersunk-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Cam-1/M3x8 Countersunk-2",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Cam-1/M4 Nut-1",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Cam-1/M4 Nut-2",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Cam-1/M4 Washer-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Cam-1/M4 Washer-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Cam-1/M4x14-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Cam-1/M4x14-2",
+   "red",
+   "green"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Riser-1/25mm Limb Preload-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Cam-1/LimbClamp-1",
+   "A. Riser-1/25mm Limb-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Cam-1/LimbClampSpacer-2",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Cam-1/M3x8 Countersunk-3",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Cam-1/M3x8 Countersunk-4",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Cam-1/M4 Nut-3",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Cam-1/M4 Nut-4",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Cam-1/M4 Washer-3",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Cam-1/M4 Washer-4",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Cam-1/M4x14-3",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Cam-1/M4x14-4",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Riser-1/25mm Limb Preload-3",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Riser-1/25mm Limb-2",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Strings-1/LoadCableP_ext-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Cam-1/LimbClamp-2",
+   "A. Strings-1/PreloadCableP_ext-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-1",
+   "A. Cam-1/M4 Nut-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-1",
+   "A. Cam-1/M4 Washer-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-1",
+   "A. Cam-1/M4x14-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-1",
+   "A. Cam-1/M4x14-2",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-1",
+   "A. Riser-1/25mm Limb Preload-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-1",
+   "A. Riser-1/25mm Limb-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-2",
+   "A. Cam-1/M4 Nut-4",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-2",
+   "A. Cam-1/M4 Washer-3",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-2",
+   "A. Cam-1/M4x14-3",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-2",
+   "A. Cam-1/M4x14-4",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-2",
+   "A. Riser-1/25mm Limb Preload-3",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/LimbClampSpacer-2",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/M3x8 Countersunk-1",
+   "A. Riser-1/25mm Limb Preload-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M3x8 Countersunk-1",
+   "A. Riser-1/25mm Limb-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M3x8 Countersunk-2",
+   "A. Riser-1/25mm Limb Preload-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M3x8 Countersunk-2",
+   "A. Riser-1/25mm Limb-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M3x8 Countersunk-3",
+   "A. Riser-1/25mm Limb Preload-3",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Cam-1/M3x8 Countersunk-3",
+   "A. Riser-1/25mm Limb-2",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Cam-1/M3x8 Countersunk-3",
+   "A. Strings-1/LoadCableP_ext-1",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Cam-1/M3x8 Countersunk-4",
+   "A. Riser-1/25mm Limb Preload-3",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Cam-1/M3x8 Countersunk-4",
+   "A. Riser-1/25mm Limb-2",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Cam-1/M3x8 Countersunk-4",
+   "A. Strings-1/LoadCableP_ext-1",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4 Nut-1",
+   "A. Cam-1/M4 Washer-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Cam-1/M4 Nut-1",
+   "A. Cam-1/M4x14-1",
+   "purple",
+   "green"
+  ],
+  [
+   "A. Cam-1/M4 Nut-1",
+   "A. Riser-1/25mm Limb Preload-1",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4 Nut-1",
+   "A. Riser-1/25mm Limb-1",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4 Nut-2",
+   "A. Cam-1/M4 Washer-2",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/M4 Nut-2",
+   "A. Cam-1/M4x14-2",
+   "orange",
+   "green"
+  ],
+  [
+   "A. Cam-1/M4 Nut-2",
+   "A. Riser-1/25mm Limb Preload-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4 Nut-2",
+   "A. Riser-1/25mm Limb-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4 Nut-3",
+   "A. Cam-1/M4 Washer-4",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Cam-1/M4 Nut-3",
+   "A. Cam-1/M4x14-4",
+   "orange",
+   "green"
+  ],
+  [
+   "A. Cam-1/M4 Nut-3",
+   "A. Riser-1/25mm Limb Preload-3",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4 Nut-3",
+   "A. Riser-1/25mm Limb-2",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4 Nut-4",
+   "A. Cam-1/M4 Washer-3",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Cam-1/M4 Nut-4",
+   "A. Cam-1/M4x14-3",
+   "purple",
+   "green"
+  ],
+  [
+   "A. Cam-1/M4 Nut-4",
+   "A. Riser-1/25mm Limb Preload-3",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4 Nut-4",
+   "A. Riser-1/25mm Limb-2",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4 Washer-1",
+   "A. Cam-1/M4x14-1",
+   "orange",
+   "green"
+  ],
+  [
+   "A. Cam-1/M4 Washer-1",
+   "A. Riser-1/25mm Limb Preload-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4 Washer-1",
+   "A. Riser-1/25mm Limb-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4 Washer-2",
+   "A. Cam-1/M4x14-2",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Cam-1/M4 Washer-2",
+   "A. Riser-1/25mm Limb Preload-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4 Washer-2",
+   "A. Riser-1/25mm Limb-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4 Washer-3",
+   "A. Cam-1/M4x14-3",
+   "orange",
+   "green"
+  ],
+  [
+   "A. Cam-1/M4 Washer-3",
+   "A. Riser-1/25mm Limb Preload-3",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4 Washer-3",
+   "A. Riser-1/25mm Limb-2",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4 Washer-4",
+   "A. Cam-1/M4x14-4",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Cam-1/M4 Washer-4",
+   "A. Riser-1/25mm Limb Preload-3",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4 Washer-4",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4x14-1",
+   "A. Riser-1/25mm Limb Preload-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4x14-1",
+   "A. Riser-1/25mm Limb-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4x14-2",
+   "A. Riser-1/25mm Limb Preload-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4x14-2",
+   "A. Riser-1/25mm Limb-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Cam-1/M4x14-3",
+   "A. Riser-1/25mm Limb Preload-3",
+   "green",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4x14-3",
+   "A. Riser-1/25mm Limb-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4x14-4",
+   "A. Riser-1/25mm Limb Preload-3",
+   "green",
+   "red"
+  ],
+  [
+   "A. Cam-1/M4x14-4",
+   "A. Riser-1/25mm Limb-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-1",
+   "A. Handles-1/BoltHoldArm-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-1",
+   "A. Handles-1/BoltHoldBracket-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-1",
+   "A. Handles-1/BoltHoldSpring-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-1",
+   "A. Handles-1/DIN6799_EClip_2mm-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-1",
+   "A. Riser-1/25mm Limb-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-1",
+   "A. Riser-1/25mm Limb-3",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-2",
+   "A. Handles-1/BoltHoldArm-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-2",
+   "A. Handles-1/BoltHoldBracket-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-2",
+   "A. Handles-1/BoltHoldSpring-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-2",
+   "A. Handles-1/DIN6799_EClip_2mm-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-2",
+   "A. Handles-1/M2x4 SetScrew-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-2",
+   "A. Riser-1/25mm Limb-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/2x10 Dowel-2",
+   "A. Riser-1/25mm Limb-3",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Handles-1/BoltHoldArm-1",
+   "A. Handles-1/BoltHoldBracket-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/BoltHoldArm-1",
+   "A. Handles-1/BoltHoldSpring-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Handles-1/BoltHoldArm-1",
+   "A. Handles-1/M2x4 SetScrew-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Handles-1/BoltHoldArm-1",
+   "A. Slider-1/NutV2-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Handles-1/BoltHoldArm-1",
+   "Bolt_B250-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Handles-1/BoltHoldSpring-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Handles-1/DIN6799_EClip_2mm-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Handles-1/HandleLeft-1",
+   "red",
+   "magenta"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Handles-1/HandleRight-1",
+   "red",
+   "magenta"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Handles-1/HandleStock-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Handles-1/M2x4 SetScrew-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Handles-1/M3x8 Countersunk-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Handles-1/M3x8 Countersunk-4",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Handles-1/M3x8 Countersunk-5",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Handles-1/Tensioner-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Riser-1/25mm Limb-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Riser-1/25mm Limb-3",
+   "red",
+   "green"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/BoltHoldBracket-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Handles-1/BoltHoldSpring-1",
+   "A. Handles-1/M2x4 SetScrew-1",
+   "orange",
+   "green"
+  ],
+  [
+   "A. Handles-1/BoltHoldSpring-1",
+   "A. Riser-1/25mm Limb-3",
+   "orange",
+   "green"
+  ],
+  [
+   "A. Handles-1/CableKnob-1",
+   "A. Handles-1/M6x16 Countersunk-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/CableKnob-1",
+   "A. Handles-1/Tensioner-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/CableKnob-1",
+   "A. Strings-1/LoadCableP_ext-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/CableKnob-1",
+   "A. Strings-1/PreloadCableP_ext-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/CableKnob-2",
+   "A. Handles-1/M6x16 Countersunk-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/CableKnob-2",
+   "A. Handles-1/Tensioner-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/CableKnob-2",
+   "A. Strings-1/LoadCableM_ext-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/CableKnob-2",
+   "A. Strings-1/PreloadCableM_ext-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/HandleMiddle-1",
+   "magenta",
+   "green"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/HandleStock-1",
+   "magenta",
+   "blue"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/HandleSwivel-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/M4x30-1",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/M4x30-3",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/M4x30-4",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/M4x30-5",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/M4x30-6",
+   "magenta",
+   "red"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/M4x30-7",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/M6x16-1",
+   "magenta",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/Tensioner-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Handles-1/TopHandle-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Riser-1/25mm Limb-2",
+   "magenta",
+   "red"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Riser-1/M4x12 Countersunk-1",
+   "magenta",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Riser-1/M4x18-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Riser-1/M4x18-4",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Riser-1/RiserLeft-1",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Slider-1/DetentWire-1",
+   "magenta",
+   "purple"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Slider-1/EccentricBush-1",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Slider-1/SafetyStopBolt-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "magenta",
+   "purple"
+  ],
+  [
+   "A. Handles-1/HandleLeft-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "magenta",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/HandleRight-1",
+   "green",
+   "magenta"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/HandleStock-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/M4x30-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/M4x30-3",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/M4x30-4",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/M4x30-5",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/M6x16-1",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/M6x16-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/M6x16-3",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/Tensioner-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Handles-1/TopHandle-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/25mm Limb-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/25mm Limb-4",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/M4x18-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/M4x18-2",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/M4x18-3",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/M4x18-4",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/M4x18-5",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/M4x18-6",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/M4x18-7",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/M4x18-8",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/RiserLeft-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Riser-1/RiserRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/HandleMiddle-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/HandleSwivel-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/M4 Nut-1",
+   "magenta",
+   "purple"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/M4x30-1",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/M4x30-3",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/M4x30-4",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/M4x30-5",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/M4x30-6",
+   "magenta",
+   "red"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/M4x30-7",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/M6x16-3",
+   "magenta",
+   "blue"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/Tensioner-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Handles-1/TopHandle-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Riser-1/25mm Limb-4",
+   "magenta",
+   "red"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Riser-1/M4x12 Countersunk-2",
+   "magenta",
+   "purple"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Riser-1/M4x18-6",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Riser-1/M4x18-8",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Riser-1/RiserRight-1",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Slider-1/EccentricBush-2",
+   "magenta",
+   "purple"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "magenta",
+   "blue"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Slider-1/SafetyStopBolt-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleRight-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "magenta",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Handles-1/HandleSwivel-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Handles-1/M4x30-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Handles-1/M4x30-3",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Handles-1/M4x30-4",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Handles-1/M4x30-5",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Handles-1/M4x30-6",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Handles-1/M4x30-7",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Handles-1/M6x16-1",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Handles-1/Tensioner-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Handles-1/TopHandle-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Riser-1/25mm Limb-2",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Riser-1/M4x12 Countersunk-1",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Riser-1/M4x18-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Riser-1/M4x18-4",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Riser-1/RiserLeft-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Slider-1/DetentWire-1",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Slider-1/EccentricBush-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Slider-1/SafetyStopBolt-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Handles-1/HandleStock-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/HandleSwivel-1",
+   "A. Handles-1/M4x30-6",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/M3x8 Countersunk-1",
+   "A. Handles-1/M4x30-7",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Handles-1/M3x8 Countersunk-1",
+   "A. Handles-1/Tensioner-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M3x8 Countersunk-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M3x8 Countersunk-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M3x8 Countersunk-4",
+   "A. Handles-1/Tensioner-1",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M3x8 Countersunk-4",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "orange",
+   "purple"
+  ],
+  [
+   "A. Handles-1/M3x8 Countersunk-4",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M3x8 Countersunk-5",
+   "A. Handles-1/Tensioner-1",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M3x8 Countersunk-5",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M3x8 Countersunk-5",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/M4 Nut-1",
+   "A. Handles-1/M4x30-7",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Handles-1/M4 Nut-1",
+   "A. Handles-1/Tensioner-1",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M4 Nut-1",
+   "A. Riser-1/25mm Limb-4",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4 Nut-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M4x30-1",
+   "A. Handles-1/TopHandle-1",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M4x30-1",
+   "A. Riser-1/25mm Limb-2",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4x30-1",
+   "A. Riser-1/25mm Limb-4",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4x30-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "orange",
+   "purple"
+  ],
+  [
+   "A. Handles-1/M4x30-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Handles-1/M4x30-5",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Riser-1/25mm Limb-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Riser-1/M4x18-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Riser-1/M4x18-3",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Riser-1/M4x18-5",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Riser-1/M4x18-7",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Riser-1/RiserLeft-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Riser-1/RiserRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Handles-1/M4x30-3",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/M4x30-4",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4x30-4",
+   "A. Riser-1/25mm Limb-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4x30-4",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Handles-1/M4x30-4",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/M4x30-5",
+   "A. Riser-1/25mm Limb-2",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4x30-5",
+   "A. Riser-1/25mm Limb-4",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4x30-5",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "orange",
+   "purple"
+  ],
+  [
+   "A. Handles-1/M4x30-5",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "A. Handles-1/Tensioner-1",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "A. Riser-1/25mm Limb-2",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "A. Riser-1/25mm Limb-4",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "orange",
+   "purple"
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M4x30-7",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/M6 Nut-1",
+   "A. Handles-1/M6 Washer-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Handles-1/M6 Nut-1",
+   "A. Handles-1/M6x16 Countersunk-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M6 Nut-1",
+   "A. Riser-1/25mm Limb Preload-3",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6 Nut-1",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6 Nut-2",
+   "A. Handles-1/M6 Washer-2",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Handles-1/M6 Nut-2",
+   "A. Handles-1/M6x16 Countersunk-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M6 Nut-2",
+   "A. Riser-1/25mm Limb Preload-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6 Nut-2",
+   "A. Riser-1/25mm Limb-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6 Washer-1",
+   "A. Handles-1/M6x16 Countersunk-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M6 Washer-1",
+   "A. Handles-1/Tensioner-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M6 Washer-1",
+   "A. Riser-1/25mm Limb Preload-3",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6 Washer-1",
+   "A. Riser-1/25mm Limb-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6 Washer-2",
+   "A. Handles-1/M6x16 Countersunk-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Handles-1/M6 Washer-2",
+   "A. Handles-1/Tensioner-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M6 Washer-2",
+   "A. Riser-1/25mm Limb Preload-4",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6 Washer-2",
+   "A. Riser-1/25mm Limb-4",
+   "green",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16 Countersunk-1",
+   "A. Handles-1/Tensioner-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M6x16 Countersunk-1",
+   "A. Riser-1/25mm Limb Preload-3",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16 Countersunk-1",
+   "A. Riser-1/25mm Limb-2",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16 Countersunk-1",
+   "A. Strings-1/LoadCableP_ext-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16 Countersunk-1",
+   "A. Strings-1/PreloadCableP_ext-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16 Countersunk-2",
+   "A. Handles-1/Tensioner-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M6x16 Countersunk-2",
+   "A. Riser-1/25mm Limb Preload-4",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16 Countersunk-2",
+   "A. Riser-1/25mm Limb-4",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16 Countersunk-2",
+   "A. Strings-1/LoadCableM_ext-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16 Countersunk-2",
+   "A. Strings-1/PreloadCableM_ext-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16-1",
+   "A. Handles-1/TopHandle-1",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M6x16-1",
+   "A. Riser-1/25mm Limb-2",
+   "cyan",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16-1",
+   "A. Riser-1/M4x18-1",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M6x16-1",
+   "A. Riser-1/RiserLeft-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Handles-1/M6x16-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "cyan",
+   "purple"
+  ],
+  [
+   "A. Handles-1/M6x16-2",
+   "A. Handles-1/TopHandle-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M6x16-2",
+   "A. Riser-1/25mm Limb-2",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16-2",
+   "A. Riser-1/25mm Limb-4",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16-2",
+   "A. Riser-1/RiserLeft-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Handles-1/M6x16-2",
+   "A. Riser-1/RiserRight-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Handles-1/M6x16-3",
+   "A. Handles-1/TopHandle-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M6x16-3",
+   "A. Riser-1/25mm Limb-4",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Handles-1/M6x16-3",
+   "A. Riser-1/M4x18-8",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Handles-1/M6x16-3",
+   "A. Riser-1/RiserRight-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Handles-1/M6x16-3",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Riser-1/25mm Limb Preload-3",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Riser-1/25mm Limb Preload-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Riser-1/25mm Limb-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Riser-1/M4x12 Countersunk-1",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Riser-1/M4x12 Countersunk-2",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Riser-1/RiserLeft-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Riser-1/RiserRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/3x10 Dowel-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/IgliCoating-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/IgliCoating-5",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/IgliCoating-6",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/IgliCoating-7",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/NutV2-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/Sear-1",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/SearSpring-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/StopPin2x24-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/StopPin2x24-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/StopPin2x24-3",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/StopPin2x24-4",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Slider-1/TriggerPivotPin-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Strings-1/LoadCableM_ext-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Strings-1/LoadCableP_ext-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Strings-1/PreloadCableM_ext-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/Tensioner-1",
+   "A. Strings-1/PreloadCableP_ext-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/TopHandle-1",
+   "A. Riser-1/25mm Limb Preload-3",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/TopHandle-1",
+   "A. Riser-1/25mm Limb Preload-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/TopHandle-1",
+   "A. Riser-1/25mm Limb-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/TopHandle-1",
+   "A. Riser-1/25mm Limb-4",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Handles-1/TopHandle-1",
+   "A. Riser-1/RiserLeft-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/TopHandle-1",
+   "A. Riser-1/RiserRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Handles-1/TopHandle-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Handles-1/TopHandle-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-1",
+   "A. Riser-1/FrontLimbHolder-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-1",
+   "A. Riser-1/LimbCushion-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-1",
+   "A. Riser-1/M3x16-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-1",
+   "A. Riser-1/M3x16-2",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-1",
+   "A. Riser-1/M3x16-3",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-1",
+   "A. Riser-1/M3x8-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-1",
+   "A. Riser-1/M5x50-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-1",
+   "A. Riser-1/RearLimbHolder-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-1",
+   "A. Riser-1/RiserLeft-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-1",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "A. Riser-1/FrontLimbHolder-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "A. Riser-1/LimbCushion-3",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "A. Riser-1/M3x16-4",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "A. Riser-1/M3x16-5",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "A. Riser-1/M3x16-6",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "A. Riser-1/M3x8-4",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "A. Riser-1/M5x50-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "A. Riser-1/RearLimbHolder-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "A. Riser-1/RiserRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/3x10 Dowel-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/M4x14-25",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/M4x14-26",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/MirrorM4 Nut-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/MirrorM4 Nut-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/MirrorM4 Washer-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-2",
+   "MirrorA. Cam-3/MirrorM4 Washer-2",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/FrontLimbHolder-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/LimbCushion-2",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M3 Nut-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M3 Nut-2",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M3 Nut-3",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M3 Washer-1",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M3 Washer-2",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M3 Washer-3",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M3x16-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M3x16-2",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M3x16-3",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M3x8-2",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/M5x50-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/RearLimbHolder-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-3",
+   "A. Riser-1/RiserLeft-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "A. Riser-1/FrontLimbHolder-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "A. Riser-1/LimbCushion-4",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "A. Riser-1/M3x16-4",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "A. Riser-1/M3x16-5",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "A. Riser-1/M3x16-6",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "A. Riser-1/M3x8-3",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "A. Riser-1/M5x50-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "A. Riser-1/RearLimbHolder-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "A. Riser-1/RiserRight-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/3x10 Dowel-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/M4x14-27",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/M4x14-28",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/MirrorM4 Nut-3",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/MirrorM4 Nut-4",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/MirrorM4 Washer-3",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb Preload-4",
+   "MirrorA. Cam-3/MirrorM4 Washer-4",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/FrontLimbHolder-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/LimbCushion-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/M3x16-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/M3x16-2",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/M3x16-3",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/M3x8-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/M4x18-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/M4x18-2",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/M4x18-3",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/M4x18-4",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/M5x50-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/RearLimbHolder-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/RiserClamp-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/RiserLeft-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Riser-1/25mm Limb-1",
+   "BoltFletch-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/FrontLimbHolder-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/LimbCushion-2",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M3 Nut-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M3 Nut-2",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M3 Nut-3",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M3 Washer-1",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M3 Washer-2",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M3 Washer-3",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M3x16-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M3x16-2",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M3x16-3",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M3x8-2",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M4x12 Countersunk-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M4x18-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M4x18-2",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M4x18-3",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M4x18-4",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/M5x50-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/RearLimbHolder-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Riser-1/RiserLeft-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/3x10 Dowel-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/DetentWire-1",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/EccentricBush-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/IgliCoating-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/IgliCoating-5",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/M3x6-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/NutV2-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SafetyBolt-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SafetyDetentWire-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SafetyStopBolt-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/Sear-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearNeedle-1",
+   "red",
+   "lime"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearNeedle-2",
+   "red",
+   "magenta"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearNeedle-3",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearNeedle-4",
+   "red",
+   "magenta"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearNeedle-5",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearNeedle-6",
+   "red",
+   "magenta"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearNeedle-7",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearNeedle-8",
+   "red",
+   "magenta"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearNeedle-9",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearRoller-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearRollerAxle-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SearSpring-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/StopPin2x24-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/StopPin2x24-3",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/StopPin2x24-4",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/TriggerBlockDowel-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/TriggerLeft-1",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/TriggerPivotPin-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/TriggerPivotPin-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/TriggerPivotPin-3",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-2",
+   "A. Slider-1/TriggerReleaseBlock-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/FrontLimbHolder-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/LimbCushion-3",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/M3x16-4",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/M3x16-5",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/M3x16-6",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/M3x8-4",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/M4x18-5",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/M4x18-6",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/M4x18-7",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/M4x18-8",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/M5x50-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/RearLimbHolder-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/RiserClamp-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/RiserRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "green",
+   "red"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "BoltFletch-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/3x10 Dowel-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/M4x14-25",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/M4x14-26",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/MirrorM4 Nut-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/MirrorM4 Nut-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/MirrorM4 Washer-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-3",
+   "MirrorA. Cam-3/MirrorM4 Washer-2",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/FrontLimbHolder-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/LimbCushion-4",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/M3x16-4",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/M3x16-5",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/M3x16-6",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/M3x8-3",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/M4x12 Countersunk-2",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/M4x18-5",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/M4x18-6",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/M4x18-7",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/M4x18-8",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/M5x50-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/RearLimbHolder-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Riser-1/RiserRight-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/3x10 Dowel-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/EccentricBush-2",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/IgliCoating-6",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/IgliCoating-7",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/M3x6-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/NutV2-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SafetyBolt-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SafetyStopBolt-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/Sear-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearNeedle-1",
+   "red",
+   "lime"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearNeedle-2",
+   "red",
+   "magenta"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearNeedle-3",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearNeedle-4",
+   "red",
+   "magenta"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearNeedle-5",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearNeedle-6",
+   "red",
+   "magenta"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearNeedle-7",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearNeedle-8",
+   "red",
+   "magenta"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearNeedle-9",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearRoller-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearRollerAxle-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SearSpring-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/StopPin2x24-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/StopPin2x24-3",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/StopPin2x24-4",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/TriggerBlockDowel-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/TriggerPivotPin-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/TriggerPivotPin-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/TriggerPivotPin-3",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/TriggerReleaseBlock-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "A. Slider-1/TriggerRight-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/3x10 Dowel-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/M4x14-27",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/M4x14-28",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/MirrorM4 Nut-3",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/MirrorM4 Nut-4",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/MirrorM4 Washer-3",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/25mm Limb-4",
+   "MirrorA. Cam-3/MirrorM4 Washer-4",
+   "red",
+   "green"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/FrontLimbHolder-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/LimbCushion-2",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M3 Nut-1",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M3 Nut-2",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M3 Nut-3",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M3 Washer-1",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M3 Washer-2",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M3 Washer-3",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M3x16-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M3x16-2",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M3x16-3",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M3x8-2",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M4x8-2",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M4x8-3",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/M5x50-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-1",
+   "A. Riser-1/RiserLeft-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "A. Riser-1/FrontLimbHolder-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "A. Riser-1/LimbCushion-4",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "A. Riser-1/M3x16-4",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "A. Riser-1/M3x16-5",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "A. Riser-1/M3x16-6",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "A. Riser-1/M3x8-3",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "A. Riser-1/M4x8-6",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "A. Riser-1/M4x8-7",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "A. Riser-1/M5x50-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/BottomCylLimbRetainer-2",
+   "A. Riser-1/RiserRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-1",
+   "A. Riser-1/LimbCushion-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-1",
+   "A. Riser-1/LimbCushion-2",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-1",
+   "A. Riser-1/M3x8-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-1",
+   "A. Riser-1/M3x8-2",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-1",
+   "A. Riser-1/M4x8-2",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-1",
+   "A. Riser-1/M4x8-3",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-1",
+   "A. Riser-1/RiserLeft-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-1",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-2",
+   "A. Riser-1/LimbCushion-3",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-2",
+   "A. Riser-1/LimbCushion-4",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-2",
+   "A. Riser-1/M3x8-3",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-2",
+   "A. Riser-1/M3x8-4",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-2",
+   "A. Riser-1/M4x8-6",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-2",
+   "A. Riser-1/M4x8-7",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-2",
+   "A. Riser-1/RiserRight-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/FrontLimbHolder-2",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Riser-1/LimbCushion-1",
+   "A. Riser-1/M3x8-1",
+   "orange",
+   "green"
+  ],
+  [
+   "A. Riser-1/LimbCushion-1",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Riser-1/LimbCushion-2",
+   "A. Riser-1/M3x8-2",
+   "orange",
+   "green"
+  ],
+  [
+   "A. Riser-1/LimbCushion-3",
+   "A. Riser-1/M3x8-4",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/LimbCushion-3",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Riser-1/LimbCushion-4",
+   "A. Riser-1/M3x8-3",
+   "orange",
+   "green"
+  ],
+  [
+   "A. Riser-1/M3 Nut-1",
+   "A. Riser-1/M3 Washer-1",
+   "cyan",
+   "purple"
+  ],
+  [
+   "A. Riser-1/M3 Nut-1",
+   "A. Riser-1/M3x16-1",
+   "cyan",
+   "green"
+  ],
+  [
+   "A. Riser-1/M3 Nut-1",
+   "A. Riser-1/M5x50-1",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M3 Nut-1",
+   "A. Riser-1/RiserLeft-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3 Nut-2",
+   "A. Riser-1/M3 Washer-2",
+   "cyan",
+   "purple"
+  ],
+  [
+   "A. Riser-1/M3 Nut-2",
+   "A. Riser-1/M3x16-2",
+   "cyan",
+   "green"
+  ],
+  [
+   "A. Riser-1/M3 Nut-2",
+   "A. Riser-1/M5x50-1",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M3 Nut-2",
+   "A. Riser-1/RiserLeft-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3 Nut-3",
+   "A. Riser-1/M3 Washer-3",
+   "cyan",
+   "purple"
+  ],
+  [
+   "A. Riser-1/M3 Nut-3",
+   "A. Riser-1/M3x16-3",
+   "cyan",
+   "green"
+  ],
+  [
+   "A. Riser-1/M3 Nut-3",
+   "A. Riser-1/M5x50-1",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M3 Nut-3",
+   "A. Riser-1/RiserLeft-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3 Washer-1",
+   "A. Riser-1/M3x16-1",
+   "purple",
+   "green"
+  ],
+  [
+   "A. Riser-1/M3 Washer-1",
+   "A. Riser-1/M5x50-1",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M3 Washer-1",
+   "A. Riser-1/RiserLeft-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3 Washer-2",
+   "A. Riser-1/M3x16-2",
+   "purple",
+   "green"
+  ],
+  [
+   "A. Riser-1/M3 Washer-2",
+   "A. Riser-1/M5x50-1",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M3 Washer-2",
+   "A. Riser-1/RiserLeft-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3 Washer-3",
+   "A. Riser-1/M3x16-3",
+   "purple",
+   "green"
+  ],
+  [
+   "A. Riser-1/M3 Washer-3",
+   "A. Riser-1/M5x50-1",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M3 Washer-3",
+   "A. Riser-1/RiserLeft-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3x16-1",
+   "A. Riser-1/M5x50-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M3x16-1",
+   "A. Riser-1/RiserLeft-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3x16-1",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Riser-1/M3x16-2",
+   "A. Riser-1/M5x50-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M3x16-2",
+   "A. Riser-1/RiserLeft-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3x16-2",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Riser-1/M3x16-3",
+   "A. Riser-1/M5x50-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M3x16-3",
+   "A. Riser-1/RiserLeft-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3x16-3",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Riser-1/M3x16-4",
+   "A. Riser-1/M5x50-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M3x16-4",
+   "A. Riser-1/RiserRight-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3x16-4",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Riser-1/M3x16-5",
+   "A. Riser-1/M5x50-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M3x16-5",
+   "A. Riser-1/RiserRight-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3x16-5",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Riser-1/M3x16-6",
+   "A. Riser-1/M5x50-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M3x16-6",
+   "A. Riser-1/RiserRight-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M3x16-6",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Riser-1/M3x8-1",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Riser-1/M3x8-4",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-1",
+   "A. Riser-1/RiserClamp-1",
+   "cyan",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-1",
+   "A. Riser-1/RiserLeft-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "cyan",
+   "purple"
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "cyan",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-2",
+   "A. Riser-1/RiserClamp-1",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-2",
+   "A. Riser-1/RiserRight-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-2",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M4x12 Countersunk-2",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "purple",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/M4x18-1",
+   "A. Riser-1/M4x18-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/M4x18-1",
+   "A. Riser-1/RiserClamp-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x18-1",
+   "A. Riser-1/RiserLeft-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/M4x18-2",
+   "A. Riser-1/M4x18-7",
+   "cyan",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M4x18-2",
+   "A. Riser-1/RiserClamp-1",
+   "cyan",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x18-2",
+   "A. Riser-1/RiserLeft-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-2",
+   "A. Riser-1/RiserRight-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-2",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "cyan",
+   "purple"
+  ],
+  [
+   "A. Riser-1/M4x18-3",
+   "A. Riser-1/M4x18-4",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M4x18-3",
+   "A. Riser-1/M4x18-5",
+   "cyan",
+   "purple"
+  ],
+  [
+   "A. Riser-1/M4x18-3",
+   "A. Riser-1/RiserClamp-1",
+   "cyan",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x18-3",
+   "A. Riser-1/RiserLeft-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-3",
+   "A. Riser-1/RiserRight-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-3",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "cyan",
+   "purple"
+  ],
+  [
+   "A. Riser-1/M4x18-3",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "cyan",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M4x18-4",
+   "A. Riser-1/RiserClamp-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x18-4",
+   "A. Riser-1/RiserLeft-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-4",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Riser-1/M4x18-4",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/M4x18-5",
+   "A. Riser-1/M4x18-6",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M4x18-5",
+   "A. Riser-1/RiserClamp-1",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x18-5",
+   "A. Riser-1/RiserLeft-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-5",
+   "A. Riser-1/RiserRight-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-5",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M4x18-5",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "purple",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/M4x18-6",
+   "A. Riser-1/RiserClamp-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x18-6",
+   "A. Riser-1/RiserRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-6",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M4x18-6",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/M4x18-7",
+   "A. Riser-1/M4x18-8",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M4x18-7",
+   "A. Riser-1/RiserClamp-1",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x18-7",
+   "A. Riser-1/RiserLeft-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-7",
+   "A. Riser-1/RiserRight-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-7",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/M4x18-8",
+   "A. Riser-1/RiserClamp-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x18-8",
+   "A. Riser-1/RiserRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x18-8",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/M4x8-1",
+   "A. Riser-1/M4x8-4",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x8-1",
+   "A. Riser-1/RearLimbHolder-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M4x8-1",
+   "A. Riser-1/RiserLeft-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x8-10",
+   "A. Riser-1/M4x8-8",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M4x8-10",
+   "A. Riser-1/M4x8-9",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M4x8-10",
+   "A. Riser-1/RearLimbHolder-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M4x8-10",
+   "A. Riser-1/RiserRight-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x8-2",
+   "A. Riser-1/M4x8-3",
+   "purple",
+   "green"
+  ],
+  [
+   "A. Riser-1/M4x8-2",
+   "A. Riser-1/RiserLeft-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x8-2",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x8-3",
+   "A. Riser-1/RiserLeft-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x8-3",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x8-4",
+   "A. Riser-1/M4x8-5",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M4x8-4",
+   "A. Riser-1/RearLimbHolder-1",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M4x8-4",
+   "A. Riser-1/RiserLeft-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x8-5",
+   "A. Riser-1/RearLimbHolder-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Riser-1/M4x8-5",
+   "A. Riser-1/RiserLeft-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x8-6",
+   "A. Riser-1/M4x8-7",
+   "purple",
+   "green"
+  ],
+  [
+   "A. Riser-1/M4x8-6",
+   "A. Riser-1/RiserRight-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x8-6",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x8-7",
+   "A. Riser-1/RiserRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x8-7",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "green",
+   "red"
+  ],
+  [
+   "A. Riser-1/M4x8-8",
+   "A. Riser-1/RearLimbHolder-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M4x8-8",
+   "A. Riser-1/RiserRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M4x8-9",
+   "A. Riser-1/RearLimbHolder-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Riser-1/M4x8-9",
+   "A. Riser-1/RiserRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M5x50-1",
+   "A. Riser-1/RiserLeft-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M5x50-1",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Riser-1/M5x50-2",
+   "A. Riser-1/RiserRight-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/M5x50-2",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Riser-1/RearLimbHolder-1",
+   "A. Riser-1/RiserLeft-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Riser-1/RearLimbHolder-2",
+   "A. Riser-1/RiserRight-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Riser-1/RiserClamp-1",
+   "A. Riser-1/RiserLeft-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/RiserClamp-1",
+   "A. Riser-1/RiserRight-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Riser-1/RiserLeft-1",
+   "A. Riser-1/TopCylLimbRetainer-1",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Riser-1/RiserLeft-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "orange",
+   "purple"
+  ],
+  [
+   "A. Riser-1/RiserLeft-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Riser-1/RiserLeft-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Riser-1/RiserRight-1",
+   "A. Riser-1/TopCylLimbRetainer-3",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Riser-1/RiserRight-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Riser-1/RiserRight-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Riser-1/RiserRight-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+   "A. Slider-1/3x7.5 Dowel-1",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+   "A. Slider-1/IgliCoating-5",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider-4",
+   "A. Slider-1/3x33 Dowel-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider-4",
+   "A. Slider-1/IgliCoating-5",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider-4",
+   "A. Slider-1/PlateSliderV3-4",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider-4",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider-5",
+   "A. Slider-1/3x33 Dowel-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider-5",
+   "A. Slider-1/IgliCoating-7",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider-5",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/2x1 Oblong Slider-5",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-1",
+   "A. Slider-1/3x33 Dowel-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-1",
+   "A. Slider-1/IgliCoating-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-2",
+   "A. Slider-1/5x33 Dowel-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-2",
+   "A. Slider-1/IgliCoating-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-2",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-3",
+   "A. Slider-1/3x33 Dowel-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-3",
+   "A. Slider-1/IgliCoating-6",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-3",
+   "A. Slider-1/M3 4mm Thick Spacer-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-3",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-4",
+   "A. Slider-1/5x33 Dowel-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-4",
+   "A. Slider-1/IgliCoating-6",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-4",
+   "A. Slider-1/M5 4mm Thick Spacer-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/2x2 Oblong Slider-4",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x10 Dowel-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x10 Dowel-1",
+   "A. Slider-1/NutV2-1",
+   "orange",
+   "green"
+  ],
+  [
+   "A. Slider-1/3x10 Dowel-1",
+   "A. Slider-1/Sear-1",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/3x10 Dowel-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/IgliCoating-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/IgliCoating-5",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/IgliCoating-6",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/IgliCoating-7",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/M3 4mm Thick Spacer-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x33 Dowel-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-1",
+   "A. Slider-1/IgliCoating-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-1",
+   "A. Slider-1/IgliCoating-5",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-2",
+   "A. Slider-1/IgliCoating-6",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-2",
+   "A. Slider-1/IgliCoating-7",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-2",
+   "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-2",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/3x7.5 Dowel-2",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/4.3x0 Oblong Slider-2",
+   "A. Slider-1/5x33 Dowel-2",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Slider-1/4.3x0 Oblong Slider-2",
+   "A. Slider-1/IgliCoating-5",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Slider-1/4.3x0 Oblong Slider-2",
+   "A. Slider-1/PlateSliderV3-4",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/4.3x0 Oblong Slider-2",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Slider-1/4.3x0 Oblong Slider-3",
+   "A. Slider-1/5x33 Dowel-2",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Slider-1/4.3x0 Oblong Slider-3",
+   "A. Slider-1/IgliCoating-7",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Slider-1/4.3x0 Oblong Slider-3",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Slider-1/4.3x0 Oblong Slider-3",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/IgliCoating-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/IgliCoating-5",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/IgliCoating-6",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/IgliCoating-7",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/M5 4mm Thick Spacer-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/PlateSliderV3-4",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/5x33 Dowel-2",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/BoltGuide-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/BoltGuide-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/BoltGuide-1",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/BoltGuide-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/BoltGuide-1",
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/BoltGuide-1",
+   "A. Strings-1/PreloadPrimaryString_ext-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/BoltGuide-1",
+   "Bolt_B250-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/DetentWire-1",
+   "A. Slider-1/EccentricBush-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Slider-1/DetentWire-1",
+   "A. Slider-1/SafetyStopBolt-1",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/DetentWire-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "purple",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/EccentricBush-1",
+   "A. Slider-1/SafetyStopBolt-1",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/EccentricBush-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "orange",
+   "purple"
+  ],
+  [
+   "A. Slider-1/EccentricBush-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Slider-1/EccentricBush-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/EccentricBush-1",
+   "A. Slider-1/TriggerLeft-1",
+   "orange",
+   "purple"
+  ],
+  [
+   "A. Slider-1/EccentricBush-2",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Slider-1/EccentricBush-2",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Slider-1/EccentricBush-2",
+   "A. Slider-1/SafetyStopBolt-1",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/EccentricBush-2",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "purple",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/EccentricBush-2",
+   "A. Slider-1/TriggerRight-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Slider-1/FrontLock-1",
+   "A. Slider-1/M2.5x16-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/FrontLock-1",
+   "A. Slider-1/M3x25-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/FrontLock-1",
+   "A. Slider-1/M3x25-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/FrontLock-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/FrontLock-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/FrontLock-1",
+   "A. Slider-1/SliderSpacer-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Slider-1/FrontLock-1",
+   "Bolt_B250-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-1",
+   "A. Slider-1/M2.5x16-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-1",
+   "A. Slider-1/M3x25-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-1",
+   "A. Slider-1/M3x25-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-2",
+   "A. Slider-1/M2.5x16-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-2",
+   "A. Slider-1/M3x25-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-2",
+   "A. Slider-1/M3x25-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-2",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-2",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/FrontSpacer-2",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/IgliCoating-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/IgliCoating-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Slider-1/IgliCoating-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/IgliCoating-5",
+   "A. Slider-1/M2.5x16-1",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Slider-1/IgliCoating-5",
+   "A. Slider-1/PlateSliderV3-4",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/IgliCoating-5",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "orange",
+   "purple"
+  ],
+  [
+   "A. Slider-1/IgliCoating-5",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Slider-1/IgliCoating-6",
+   "A. Slider-1/M2.5x16-1",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Slider-1/IgliCoating-6",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Slider-1/IgliCoating-6",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/IgliCoating-6",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/IgliCoating-7",
+   "A. Slider-1/M2.5x16-1",
+   "orange",
+   "red"
+  ],
+  [
+   "A. Slider-1/IgliCoating-7",
+   "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "orange",
+   "purple"
+  ],
+  [
+   "A. Slider-1/IgliCoating-7",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Slider-1/IgliCoating-7",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "orange",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/IgliCoating-7",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "orange",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/M2.5x16-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M2.5x16-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/M2.5x16-1",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/M2.5x16-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M2.5x16-1",
+   "A. Slider-1/SliderSpacer-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Slider-1/M3 Nut-1",
+   "A. Slider-1/M3x25-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/M3 Nut-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M3 Nut-2",
+   "A. Slider-1/M3x25-2",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/M3 Nut-2",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M3x25-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M3x25-1",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M3x25-1",
+   "A. Slider-1/PlateSliderV3-4",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/M3x25-1",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/M3x25-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M3x25-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/M3x25-2",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M3x25-2",
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M3x25-2",
+   "A. Slider-1/PlateSliderV3-4",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/M3x25-2",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/M3x25-2",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M3x25-2",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "red",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/M3x4-1",
+   "A. Slider-1/TriggerLeft-1",
+   "red",
+   "purple"
+  ],
+  [
+   "A. Slider-1/M3x4-1",
+   "A. Slider-1/TriggerRight-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/M3x6-1",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M3x6-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/M3x6-1",
+   "A. Slider-1/TriggerLeft-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Slider-1/M3x6-1",
+   "A. Slider-1/TriggerRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/NutV2-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/PlateSliderV3_M-2",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/SafetyBolt-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/SafetyStopBolt-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/Sear-1",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/SearRollerAxle-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/SliderSpacer-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/StopPin2x24-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/StopPin2x24-2",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/StopPin2x24-3",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/StopPin2x24-4",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/TriggerBlockDowel-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/TriggerPivotPin-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/TriggerPivotPin-2",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/TriggerPivotPin-3",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/TriggerReleaseBlock-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "A. Slider-1/TriggerRight-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "A. Slider-1/SafetyBolt-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "A. Slider-1/SafetyStopBolt-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "A. Slider-1/StopPin2x24-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "A. Slider-1/StopPin2x24-2",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "A. Slider-1/StopPin2x24-3",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "A. Slider-1/StopPin2x24-4",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "A. Slider-1/TriggerPivotPin-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "A. Slider-1/TriggerPivotPin-2",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "A. Slider-1/TriggerPivotPin-3",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/NutV2-1",
+   "A. Slider-1/Sear-1",
+   "green",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/NutV2-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/NutV2-1",
+   "A. Slider-1/StopPin2x24-2",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/NutV2-1",
+   "A. Slider-1/TriggerLeft-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Slider-1/NutV2-1",
+   "A. Slider-1/TriggerPivotPin-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Slider-1/NutV2-1",
+   "A. Slider-1/TriggerRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Slider-1/NutV2-1",
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/NutV2-1",
+   "Bolt_B250-1",
+   "green",
+   "red"
+  ],
+  [
+   "A. Slider-1/PlateSliderV3-4",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/PlateSliderV3-4",
+   "A. Slider-1/SliderSpacer-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Slider-1/PlateSliderV3_M-2",
+   "A. Slider-1/SliderSpacer-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "A. Slider-1/SafetyDetentWire-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "A. Slider-1/TriggerLeft-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SafetyBolt-1",
+   "A. Slider-1/TriggerRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SafetyDetentWire-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SafetyDetentWire-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "blue",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "yellow",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "A. Slider-1/TriggerLeft-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "A. Slider-1/TriggerPlunger-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Slider-1/SafetyStopBolt-1",
+   "A. Slider-1/TriggerRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearNeedle-1",
+   "cyan",
+   "lime"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearNeedle-2",
+   "cyan",
+   "magenta"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearNeedle-3",
+   "cyan",
+   "green"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearNeedle-4",
+   "cyan",
+   "magenta"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearNeedle-5",
+   "cyan",
+   "green"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearNeedle-6",
+   "cyan",
+   "magenta"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearNeedle-7",
+   "cyan",
+   "green"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearNeedle-8",
+   "cyan",
+   "magenta"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearNeedle-9",
+   "cyan",
+   "green"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearRoller-1",
+   "cyan",
+   "blue"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearRollerAxle-1",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SearSpring-1",
+   "cyan",
+   "blue"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "cyan",
+   "blue"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/StopPin2x24-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/TriggerBlockDowel-1",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/TriggerLeft-1",
+   "cyan",
+   "purple"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/TriggerPivotPin-2",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/TriggerReleaseBlock-1",
+   "cyan",
+   "green"
+  ],
+  [
+   "A. Slider-1/Sear-1",
+   "A. Slider-1/TriggerRight-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearNeedle-1",
+   "A. Slider-1/SearNeedle-2",
+   "lime",
+   "magenta"
+  ],
+  [
+   "A. Slider-1/SearNeedle-1",
+   "A. Slider-1/SearNeedle-9",
+   "lime",
+   "green"
+  ],
+  [
+   "A. Slider-1/SearNeedle-1",
+   "A. Slider-1/SearRoller-1",
+   "lime",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SearNeedle-1",
+   "A. Slider-1/SearRollerAxle-1",
+   "lime",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SearNeedle-1",
+   "A. Slider-1/TriggerLeft-1",
+   "lime",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearNeedle-1",
+   "A. Slider-1/TriggerRight-1",
+   "lime",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearNeedle-2",
+   "A. Slider-1/SearNeedle-3",
+   "magenta",
+   "green"
+  ],
+  [
+   "A. Slider-1/SearNeedle-2",
+   "A. Slider-1/SearRoller-1",
+   "magenta",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SearNeedle-2",
+   "A. Slider-1/SearRollerAxle-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SearNeedle-2",
+   "A. Slider-1/TriggerLeft-1",
+   "magenta",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearNeedle-2",
+   "A. Slider-1/TriggerRight-1",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearNeedle-3",
+   "A. Slider-1/SearNeedle-4",
+   "green",
+   "magenta"
+  ],
+  [
+   "A. Slider-1/SearNeedle-3",
+   "A. Slider-1/SearRoller-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SearNeedle-3",
+   "A. Slider-1/SearRollerAxle-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SearNeedle-3",
+   "A. Slider-1/TriggerLeft-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearNeedle-3",
+   "A. Slider-1/TriggerRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearNeedle-4",
+   "A. Slider-1/SearNeedle-5",
+   "magenta",
+   "green"
+  ],
+  [
+   "A. Slider-1/SearNeedle-4",
+   "A. Slider-1/SearRoller-1",
+   "magenta",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SearNeedle-4",
+   "A. Slider-1/SearRollerAxle-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SearNeedle-4",
+   "A. Slider-1/TriggerLeft-1",
+   "magenta",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearNeedle-4",
+   "A. Slider-1/TriggerRight-1",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearNeedle-5",
+   "A. Slider-1/SearNeedle-6",
+   "green",
+   "magenta"
+  ],
+  [
+   "A. Slider-1/SearNeedle-5",
+   "A. Slider-1/SearRoller-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SearNeedle-5",
+   "A. Slider-1/SearRollerAxle-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SearNeedle-5",
+   "A. Slider-1/TriggerLeft-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearNeedle-5",
+   "A. Slider-1/TriggerRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearNeedle-6",
+   "A. Slider-1/SearNeedle-7",
+   "magenta",
+   "green"
+  ],
+  [
+   "A. Slider-1/SearNeedle-6",
+   "A. Slider-1/SearRoller-1",
+   "magenta",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SearNeedle-6",
+   "A. Slider-1/SearRollerAxle-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SearNeedle-6",
+   "A. Slider-1/TriggerLeft-1",
+   "magenta",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearNeedle-6",
+   "A. Slider-1/TriggerRight-1",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearNeedle-7",
+   "A. Slider-1/SearNeedle-8",
+   "green",
+   "magenta"
+  ],
+  [
+   "A. Slider-1/SearNeedle-7",
+   "A. Slider-1/SearRoller-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SearNeedle-7",
+   "A. Slider-1/SearRollerAxle-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SearNeedle-7",
+   "A. Slider-1/TriggerLeft-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearNeedle-7",
+   "A. Slider-1/TriggerRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearNeedle-8",
+   "A. Slider-1/SearNeedle-9",
+   "magenta",
+   "green"
+  ],
+  [
+   "A. Slider-1/SearNeedle-8",
+   "A. Slider-1/SearRoller-1",
+   "magenta",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SearNeedle-8",
+   "A. Slider-1/SearRollerAxle-1",
+   "magenta",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SearNeedle-8",
+   "A. Slider-1/TriggerLeft-1",
+   "magenta",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearNeedle-8",
+   "A. Slider-1/TriggerRight-1",
+   "magenta",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearNeedle-9",
+   "A. Slider-1/SearRoller-1",
+   "green",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SearNeedle-9",
+   "A. Slider-1/SearRollerAxle-1",
+   "green",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SearNeedle-9",
+   "A. Slider-1/TriggerLeft-1",
+   "green",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearNeedle-9",
+   "A. Slider-1/TriggerRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearRoller-1",
+   "A. Slider-1/SearRollerAxle-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SearRoller-1",
+   "A. Slider-1/TriggerLeft-1",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearRoller-1",
+   "A. Slider-1/TriggerReleaseBlock-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Slider-1/SearRoller-1",
+   "A. Slider-1/TriggerRight-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearRollerAxle-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SearRollerAxle-1",
+   "A. Slider-1/TriggerLeft-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearRollerAxle-1",
+   "A. Slider-1/TriggerRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearSpring-1",
+   "A. Slider-1/StopPin2x24-3",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearSpring-1",
+   "A. Slider-1/StopPin2x24-4",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SearSpring-1",
+   "A. Slider-1/TriggerLeft-1",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SearSpring-1",
+   "A. Slider-1/TriggerRight-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "purple",
+   "cyan"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "A. Slider-1/StopPin2x24-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "A. Slider-1/StopPin2x24-2",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "A. Slider-1/StopPin2x24-3",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "A. Slider-1/StopPin2x24-4",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "A. Slider-1/TriggerPivotPin-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "A. Slider-1/TriggerPivotPin-2",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-1",
+   "A. Slider-1/TriggerPivotPin-3",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "A. Slider-1/StopPin2x24-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "A. Slider-1/StopPin2x24-2",
+   "cyan",
+   "red"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "A. Slider-1/StopPin2x24-3",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "A. Slider-1/StopPin2x24-4",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "A. Slider-1/TriggerPivotPin-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "A. Slider-1/TriggerPivotPin-2",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlate2-2",
+   "A. Slider-1/TriggerPivotPin-3",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/SliderSpacer-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/StopPin2x24-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/StopPin2x24-2",
+   "blue",
+   "red"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/StopPin2x24-3",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/StopPin2x24-4",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/TriggerBlockDowel-1",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/TriggerLeft-1",
+   "blue",
+   "purple"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/TriggerPivotPin-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/TriggerPivotPin-2",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/TriggerPivotPin-3",
+   "blue",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SliderBody_MidPlateV2-1",
+   "A. Slider-1/TriggerReleaseBlock-1",
+   "blue",
+   "green"
+  ],
+  [
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "A. Slider-1/StopPin2x24-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "A. Slider-1/StopPin2x24-2",
+   "cyan",
+   "red"
+  ],
+  [
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "A. Slider-1/StopPin2x24-3",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "A. Slider-1/StopPin2x24-4",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "A. Slider-1/TriggerPivotPin-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "A. Slider-1/TriggerPivotPin-2",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/SliderBody_OutPlateV2-1",
+   "A. Slider-1/TriggerPivotPin-3",
+   "cyan",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/TriggerBlockDowel-1",
+   "A. Slider-1/TriggerLeft-1",
+   "yellow",
+   "purple"
+  ],
+  [
+   "A. Slider-1/TriggerBlockDowel-1",
+   "A. Slider-1/TriggerReleaseBlock-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Slider-1/TriggerBlockDowel-1",
+   "A. Slider-1/TriggerRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Slider-1/TriggerLeft-1",
+   "A. Slider-1/TriggerPivotPin-2",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/TriggerLeft-1",
+   "A. Slider-1/TriggerPivotPin-3",
+   "purple",
+   "yellow"
+  ],
+  [
+   "A. Slider-1/TriggerLeft-1",
+   "A. Slider-1/TriggerPlunger-1",
+   "purple",
+   "red"
+  ],
+  [
+   "A. Slider-1/TriggerLeft-1",
+   "A. Slider-1/TriggerReleaseBlock-1",
+   "purple",
+   "green"
+  ],
+  [
+   "A. Slider-1/TriggerLeft-1",
+   "A. Slider-1/TriggerRight-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "A. Slider-1/TriggerLeft-1",
+   "A. Slider-1/TriggerSpring-1",
+   "purple",
+   "blue"
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-2",
+   "A. Slider-1/TriggerRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Slider-1/TriggerPivotPin-3",
+   "A. Slider-1/TriggerRight-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Slider-1/TriggerPlunger-1",
+   "A. Slider-1/TriggerRight-1",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Slider-1/TriggerPlunger-1",
+   "A. Slider-1/TriggerSpring-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Slider-1/TriggerReleaseBlock-1",
+   "A. Slider-1/TriggerRight-1",
+   "green",
+   "orange"
+  ],
+  [
+   "A. Slider-1/TriggerRight-1",
+   "A. Slider-1/TriggerSpring-1",
+   "orange",
+   "blue"
+  ],
+  [
+   "A. Strings-1/LoadCableM_ext-1",
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Strings-1/LoadCableM_ext-1",
+   "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+   "red",
+   "green"
+  ],
+  [
+   "A. Strings-1/LoadCableM_ext-1",
+   "MirrorA. Cam-3/MirrorLeftCam-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Strings-1/LoadCableM_ext-1",
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Strings-1/LoadCableM_ext-1",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Strings-1/LoadCableM_ext-1",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+   "red",
+   "orange"
+  ],
+  [
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "BoltFletch-1",
+   "yellow",
+   "orange"
+  ],
+  [
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "Bolt_B250-1",
+   "yellow",
+   "red"
+  ],
+  [
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "yellow",
+   "blue"
+  ],
+  [
+   "A. Strings-1/LoadPrimaryString_ext-1",
+   "MirrorA. Cam-3/MirrorLeftCam-1",
+   "yellow",
+   "green"
+  ],
+  [
+   "A. Strings-1/PreloadCableM_ext-1",
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Strings-1/PreloadCableM_ext-1",
+   "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+   "red",
+   "green"
+  ],
+  [
+   "A. Strings-1/PreloadCableM_ext-1",
+   "MirrorA. Cam-3/MirrorLeftCam-1",
+   "red",
+   "green"
+  ],
+  [
+   "A. Strings-1/PreloadCableM_ext-1",
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "red",
+   "yellow"
+  ],
+  [
+   "A. Strings-1/PreloadPrimaryString_ext-1",
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "red",
+   "blue"
+  ],
+  [
+   "A. Strings-1/PreloadPrimaryString_ext-1",
+   "MirrorA. Cam-3/MirrorLeftCam-1",
+   "red",
+   "green"
+  ],
+  [
+   "BoltFletch-1",
+   "Bolt_B250-1",
+   "orange",
+   "red"
+  ],
+  [
+   "MirrorA. Cam-3/3x10 Dowel-1",
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "blue",
+   "red"
+  ],
+  [
+   "MirrorA. Cam-3/3x10 Dowel-2",
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "blue",
+   "yellow"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-25",
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "cyan",
+   "red"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-25",
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+   "cyan",
+   "blue"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-25",
+   "MirrorA. Cam-3/MirrorM4 Nut-1",
+   "cyan",
+   "purple"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-25",
+   "MirrorA. Cam-3/MirrorM4 Washer-1",
+   "cyan",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-26",
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "purple",
+   "red"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-26",
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+   "purple",
+   "blue"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-26",
+   "MirrorA. Cam-3/MirrorM4 Nut-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-26",
+   "MirrorA. Cam-3/MirrorM4 Washer-2",
+   "purple",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-27",
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "purple",
+   "yellow"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-27",
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+   "purple",
+   "blue"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-27",
+   "MirrorA. Cam-3/MirrorM4 Nut-4",
+   "purple",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-27",
+   "MirrorA. Cam-3/MirrorM4 Washer-3",
+   "purple",
+   "green"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-28",
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "orange",
+   "yellow"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-28",
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+   "orange",
+   "blue"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-28",
+   "MirrorA. Cam-3/MirrorM4 Nut-3",
+   "orange",
+   "blue"
+  ],
+  [
+   "MirrorA. Cam-3/M4x14-28",
+   "MirrorA. Cam-3/MirrorM4 Washer-4",
+   "orange",
+   "green"
+  ],
+  [
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+   "blue",
+   "green"
+  ],
+  [
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "MirrorA. Cam-3/MirrorLeftCam-1",
+   "blue",
+   "green"
+  ],
+  [
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "blue",
+   "red"
+  ],
+  [
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "blue",
+   "yellow"
+  ],
+  [
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+   "blue",
+   "purple"
+  ],
+  [
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+   "blue",
+   "purple"
+  ],
+  [
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+   "blue",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/Mirror6X25-1",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+   "blue",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "orange",
+   "red"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+   "orange",
+   "purple"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+   "orange",
+   "purple"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "green",
+   "yellow"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+   "green",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorExtLimbClamp-2",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+   "green",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+   "red",
+   "blue"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-1",
+   "red",
+   "purple"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-2",
+   "red",
+   "purple"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "MirrorA. Cam-3/MirrorM4 Nut-1",
+   "red",
+   "purple"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "MirrorA. Cam-3/MirrorM4 Nut-2",
+   "red",
+   "blue"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "MirrorA. Cam-3/MirrorM4 Washer-1",
+   "red",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp-1",
+   "MirrorA. Cam-3/MirrorM4 Washer-2",
+   "red",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+   "yellow",
+   "blue"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-3",
+   "yellow",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "MirrorA. Cam-3/MirrorM3x8 Countersunk-4",
+   "yellow",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "MirrorA. Cam-3/MirrorM4 Nut-3",
+   "yellow",
+   "blue"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "MirrorA. Cam-3/MirrorM4 Nut-4",
+   "yellow",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "MirrorA. Cam-3/MirrorM4 Washer-3",
+   "yellow",
+   "green"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClamp1-3",
+   "MirrorA. Cam-3/MirrorM4 Washer-4",
+   "yellow",
+   "green"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+   "MirrorA. Cam-3/MirrorM4 Nut-1",
+   "blue",
+   "purple"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+   "MirrorA. Cam-3/MirrorM4 Washer-1",
+   "blue",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-1",
+   "MirrorA. Cam-3/MirrorM4 Washer-2",
+   "blue",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+   "MirrorA. Cam-3/MirrorM4 Nut-4",
+   "blue",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+   "MirrorA. Cam-3/MirrorM4 Washer-3",
+   "blue",
+   "green"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorLimbClampSpacer-2",
+   "MirrorA. Cam-3/MirrorM4 Washer-4",
+   "blue",
+   "green"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorM4 Nut-1",
+   "MirrorA. Cam-3/MirrorM4 Washer-1",
+   "purple",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorM4 Nut-2",
+   "MirrorA. Cam-3/MirrorM4 Washer-2",
+   "blue",
+   "orange"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorM4 Nut-3",
+   "MirrorA. Cam-3/MirrorM4 Washer-4",
+   "blue",
+   "green"
+  ],
+  [
+   "MirrorA. Cam-3/MirrorM4 Nut-4",
+   "MirrorA. Cam-3/MirrorM4 Washer-3",
+   "orange",
+   "green"
+  ]
+ ]
+}
