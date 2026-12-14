@@ -11,7 +11,7 @@ Rules (docs/trigger_v2/00_constraints.md D5-D12, 02_profiles.md):
   R1  nut-sear contact to the catch edge-break tangent >= 1.0 mm (latched frame and held window)
   R3  sear-trigger engagement 0.8 .. 1.0 mm (latched frame)
   R4  sear-trigger contact to the edge-break tangent >= 0.3 mm at latch and up to 50 % of the break (D10)
-  R6  hold angle -5 .. -2 deg at latch, never > 0 while held inside the D10 window (D11)
+  R6  hold angle <= -2 deg at latch (the -5 end dropped by Gabriel 12-14, TRIG-HOLD), never > 0 while held inside the D10 window (D11)
   R7  creep (sear break angle) 2 .. 4 deg, >= 1.5 always
   R8  D5: 15-30 N at mu 0.15, >= 10 N at mu 0.05, <= 45 N at mu 0.30 (517 and 600 N), on the finger band of the
       CAD R 26 blade edge (docs/trigger_v3/pull_model_r8.py: upper limits at the smallest arm in the band, lower
@@ -317,7 +317,7 @@ def rules_of(row, arms):
     out["R4"] = (r4, r4 is not None and r4 >= 0.3)
     h = row.get("hold_deg")
     hs = (c.get("latch_hold_angle") or {}).get("status")
-    out["R6"] = (h, h is not None and -5.0 <= h <= -2.0 and hs != "FAIL")
+    out["R6"] = (h, h is not None and h <= -2.0 and hs != "FAIL")      # one-sided since Gabriel 12-14 (TRIG-HOLD)
     b = row.get("break_deg")
     out["R7"] = (b, b is not None and 2.0 <= b <= 4.0)
     out["R7_min1.5"] = (b, b is not None and b >= 1.5)
