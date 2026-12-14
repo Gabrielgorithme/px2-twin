@@ -21,7 +21,7 @@
 - **Cheaper elsewhere.** E-clip kit 24.80 → 11.78 € (BGS DIN 6799 with free delivery). Loctite 648 5 ml instead of
   638 10 ml (−8.82 €). Generic blue threadlocker instead of Loctite 243 (−3.04 €).
 - **Prices.** Every remaining line was read again on 2026-12-14 on the product pages, in headless Chrome with a
-  throwaway profile and no sign-in. All but P17 (+0.09 €) were unchanged. The Excel file
+  throwaway profile and no sign-in. All were unchanged except P17 (+0.09 €) and the optional P07 (+0.03 €). The Excel file
   `C:/Users/gabri/OneDrive/PX2/SHOPPING_LIST_2026-12-14.xlsx` is rebuilt from the CSVs by
   `docs/procurement/make_xlsx.py`, which reads every price back and checks it against the CSV. That check passed.
 
