@@ -3245,6 +3245,19 @@
     "latch_convergence explained with unrounded numbers (comparison fixed only if it's wrong; interval never widened); trigger pull judged against both established bounds, honest result; any limit change or accepted failure carded.",
     "docs/handoffs/TWIN-REVIEW-FIX.md with a plain summary first and ## Decisions."
    ]
+  },
+  {
+   "id": "MAINRED-WS2D",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_ws2d.py",
+   "title": "Main is red on px2_twin/web/3d/test_ws2d.py (12-14 05:12): find the cause (most likely TWIN-CLEAN-UI) and fix it, without loosening the test",
+   "spec": "run2/specs/MAINRED-WS2D.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "test_ws2d.py passes on the branch; cause named; only tests of removed controls adapted, with Gabriel's words quoted; no limit loosened or test skipped; docs/handoffs/MAINRED-WS2D.md."
+   ]
   }
  ]
 }
