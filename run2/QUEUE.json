@@ -3389,6 +3389,22 @@
     "Backup zip checked, CAD saved, interference clean, twin re-read.",
     "Shopping list, CSVs and Excel updated (P19, F03 out if I3 passes); handoff with ## Decisions."
    ]
+  },
+  {
+   "id": "SEAR-7075",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Study: can the sear plates be 7075-T6 instead of 4140 (Gabriel 12-14 'The sear can't be aluminium ?' then 'Yes'): static, fatigue at hole edges, pin-hole wear (no hard anodising), press fits, stiffness through the latch twin; no CAD change",
+   "spec": "run2/specs/SEAR-7075.md; docs/handoffs/TRIG-CHK2.md; docs/handoffs/SEAR-BEARING.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Every sear row of TRIG-CHK2 against cited 7075-T6 properties, on today's and B2 geometry, labelled.",
+    "Fatigue at the hole edges over a stated shot count with Kt and a cited S-N curve; pin-hole wear and press-fit retention checked; fixes only ones he can do (no anodising).",
+    "Latch twin rows re-run with the sear's compliance, row by row; verdict: works as is / works with a named change / stays steel with the failing row.",
+    "No CAD, twin, test or list change; handoff with the check table and ## Decisions."
+   ]
   }
  ]
 }
