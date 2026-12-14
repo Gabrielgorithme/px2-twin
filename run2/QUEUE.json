@@ -3223,6 +3223,28 @@
     "Every setting (theme/background, mesh colour and the rest) applied at load as on a click; per setting, set, reload and read the scene's colours to match the control, also on a slow load and phone size.",
     "Only tests of removed controls changed, each listed with his words quoted; test_perf limits kept; docs/handoffs/TWIN-CLEAN-UI.md with a plain summary first and ## Decisions."
    ]
+  },
+  {
+   "id": "TWIN-REVIEW-FIX",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-TOUCH",
+    "TWIN-FE-TIME"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_twin_ui.py px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/test_perf.py",
+   "title": "Fix what the twin review found (12-14): the cam's FE field on Gabriel's edited cam and Effort in line with it, a quiet marker on bolt speed and one energy-floor check, the missing cocking peak on the curves, stale warnings and leftover menus, and two checks examined (latch_convergence, trigger-pull lower bound)",
+   "spec": "run2/specs/TWIN-REVIEW-FIX.md; run2/DESIGN_LOCK.md; C:/Users/gabri/OneDrive/PX2/TWIN_REVIEW_2026-12-13.md",
+   "acceptance": [
+    "Every review finding checked first; wrong ones listed and left.",
+    "The cam FE field in the twin is solved on Gabriel's edited LeftCam (two densities) and says which cam; Effort's cam row agrees with it.",
+    "Bolt speed and energy carry the small ≈ marker, with the efficiency band on click; one energy-floor check with its basis stated; floor unchanged.",
+    "The draw-to-rear-stop stretch is drawn on the curves (draw force, hand force, limb strain).",
+    "Stale BOLT-G and CAD-GAB3 warnings, the More Preset list and the duplicate colour switch removed (presets still reachable by link and API).",
+    "latch_convergence explained with unrounded numbers (comparison fixed only if it's wrong; interval never widened); trigger pull judged against both established bounds, honest result; any limit change or accepted failure carded.",
+    "docs/handoffs/TWIN-REVIEW-FIX.md with a plain summary first and ## Decisions."
+   ]
   }
  ]
 }
