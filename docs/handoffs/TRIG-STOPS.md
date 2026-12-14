@@ -162,8 +162,10 @@ Rebound: TPU gives back about 25 %, POM about 50 %, steel more. The nut check is
    carriage travel. If anything crosses it, stop and report: the next fallback is the OD 6.0 sleeve at
    B(−192.2, 22.2), which needs the edge only at z 25.2 and still fits (sear sweep 0.22 mm).
 2. **Boss on all six frame plates** (SliderBody_MidPlateV2, MidPlate2, OutPlateV2, both sides).
-   - Add to the top-edge profile an arc R3.0 centred on B(−192.0, 22.4), from where it meets today's edge (z 23.0)
-     at x −194.94 to x −189.06. Its top is at z 25.4.
+   - Add to each plate's top-edge profile an arc R3.0 centred on B(−192.0, 22.4). Its top is at z 25.4.
+   - It runs from where it meets that plate's edge on the left to B(−189.06, 23.0) on the right. The left end is
+     B(−194.96, 22.87) on MidPlateV2 and B(−195.0, 22.36) on MidPlate2 and OutPlateV2, where the edge is already
+     sloping down.
    - Blend both junctions with concave R1.1 fillets (Ø2 end mill, his plate rule). Cut in the same set-up as the
      profile.
 3. **Hole:** Ø3 H7 (drill Ø2.9, ream) at B(−192.0, 22.4) through all six plates, in the sketch that holds the other
