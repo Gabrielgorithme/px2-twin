@@ -775,7 +775,7 @@ def _no_data_entry(ref: Any, why: str) -> dict[str, Any]:
     """No valid value at this sample. The status word stays "no_load" (the answer's status vocabulary, which the
     scaling tests read); "no_data": true tells the page to show the part without FE colour, never the reference."""
     return {"scale": None, "live_load_N": None, "ref_load_N": round(float(ref), 3) if isinstance(ref, (int, float)) else None,
-            "u_peak_live": None, "status": "no_load", "no_data": True, "reason": why}
+            "u_peak_live": None, "status": "no_load", "reason": why, "no_data": True}
 
 
 def _absent_channel_entry(ch: str, ref: Any, sample: dict[str, Any] | None) -> dict[str, Any] | None:
