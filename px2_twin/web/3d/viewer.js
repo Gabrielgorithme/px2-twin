@@ -18,6 +18,7 @@ import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VI
 import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
+import { limbCrownOffset } from "./animate.js"; // MAINRED-ANIM: the limb check follows CAD-TOUCH's drawn offset
 import { ShotMode, SHOT_PHASES, REF_BOLTS_GR } from "./shot.js";
 import { hudData, renderHud, shotPoint, HUD_ROWS, DISPLAY, fmtHud } from "./hud.js";
 import { ViewCube } from "./viewcube.js"; // TWIN-CLEAN-UI
@@ -2410,13 +2411,23 @@ async function selftestAnim(res) {
     const cen = new THREE.Vector3();
     const nrm = new THREE.Vector3();
     let errMax = 0;
+    let rawMax = 0;
+    let offMax = 0;
     let thMin = Infinity;
     let thMax = 0;
+    // CAD-TOUCH (65cadf27, Gabriel 12-13) draws the free length off the sim centreline on purpose, by the documented
+    // crown offset limbCrownOffset(s) along the left normal times crownSign (drawing only, sims unchanged). The
+    // mid-surface is checked against that intended line (sim point + offset); the raw distance to the bare sim
+    // centreline and the offset itself are reported beside it (MAINRED-ANIM).
+    const crownSign = lb.posed?.crownSign || 0;
+    let sArc = 0;
     for (let k = 1; k < sim.length - 1; k++) {
-      const Pk = new THREE.Vector3(...sim[k]);
+      sArc += Math.hypot(sim[k][0] - sim[k - 1][0], sim[k][1] - sim[k - 1][1]);
       const tx = sim[k + 1][0] - sim[k - 1][0], ty = sim[k + 1][1] - sim[k - 1][1];
       const tl = Math.hypot(tx, ty);
       const Nk = new THREE.Vector3(-ty / tl, tx / tl, 0);
+      const offK = crownSign ? crownSign * limbCrownOffset(sArc) : 0;
+      const Pk = new THREE.Vector3(...sim[k]).addScaledVector(Nk, offK);
       let dp = Infinity, dm = Infinity;
       for (let f = 0; f < nT; f++) {
         const vi = [0, 1, 2].map((j) => (ix ? ix[3 * f + j] : 3 * f + j));
@@ -2434,6 +2445,8 @@ async function selftestAnim(res) {
         else dm = Math.min(dm, d);
       }
       errMax = Math.max(errMax, Math.abs(dp - dm) / 2);
+      rawMax = Math.max(rawMax, Math.abs((dp + offK) - (dm - offK)) / 2); // from the bare sim point (c>0 side is +Nk)
+      offMax = Math.max(offMax, Math.abs(offK));
       thMin = Math.min(thMin, dp + dm);
       thMax = Math.max(thMax, dp + dm);
     }
@@ -2442,6 +2455,7 @@ async function selftestAnim(res) {
       cad_centreline_to_contract_root_mm: lb.rootGap, cad_centreline_to_tip_start_mm: lb.tipGap, contract_root_drift_mm: lb.rootDrift,
       cad_free_length_mm: lb.Lcad, sim_length_mm: lb.Lsim, thickness_cad_mm: lb.thickness,
       full_draw_midsurface_max_mm: errMax, full_draw_thickness_mm: [thMin, thMax], basis: lb.basis,
+      full_draw_midsurface_vs_sim_max_mm: rawMax, full_draw_crown_offset_max_mm: offMax,
     };
   }
 
