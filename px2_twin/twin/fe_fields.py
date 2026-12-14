@@ -382,6 +382,8 @@ def _moving_pins_for_sample(
     pins: list[tuple[float, float]] = []
     for ld in scaling.get("loads") or []:
         f_spec = ld.get("force") or {}
+        if f_spec.get("scalar") == "nut_string_N" and sample is not None                 and sample.get("string_holder") not in (None, "nut"):
+            continue  # TWIN-FE-TIME: a latch-chain pin is off once the string leaves the nut (as the latch fields)
         val = _sample_scalar(sample, loads, f_spec.get("scalar"))
         if val is None or val == 0.0:
             continue
@@ -540,6 +542,16 @@ def superposition_weights(scaling: dict[str, Any], loads: dict[str, Any]) -> tup
     any_present = False
     reversed_chs: list[str] = []
     for b in scaling.get("basis") or []:
+        mix = b.get("mix")
+        if isinstance(mix, dict) and mix:
+            # TWIN-FE-TIME: a basis solve whose weight mixes several channels (two solves of one part at two load
+            # states: w = sum coeff x |load|, signed by construction); every channel must be live, else weight 0
+            if all(c in loads for c in mix):
+                any_present = True
+                weights.append(round(sum(float(k) * abs(float(loads[c]["value"])) for c, k in mix.items()), 6))
+            else:
+                weights.append(0.0)
+            continue
         ch = b["channel"]
         ref_b = float(b["ref_load_N"])
         if ch in loads and ref_b > 0:
@@ -775,56 +787,6 @@ def _absent_channel_entry(ch: str, ref: Any, sample: dict[str, Any] | None) -> d
                                     f"off the hooks (no {ch}) - rest colour")
     return _no_data_entry(ref, f"no data: the sims give no {ch} at this sample (string holder '{holder}', a range gap) "
                                "- part shown without FE colour")
-
-
-def two_load_pair(meta: dict[str, Any], partner: dict[str, Any] | None) -> dict[str, float] | None:
-    """A shot field baked at two loads that do not scale together (riser, rear limb holders: the limbs' bending pair at
-    full draw + the butt push along the limb at the shot's clamp peak) and its part's latched field (the same bending
-    pair, the latched butt push; linear on limb_strain_pct with a clamp_N ratio check). The two governing peaks give
-    the peak's share of each load, u = a e / e_ref + b clamp_N (same spot assumed: approximate). None when the pair is
-    not of that form or a share comes out negative."""
-    sc = meta.get("scaling") or {}
-    if not partner or sc.get("mode") != "none" or sc.get("channel") != "clamp_N" or meta.get("case_group") != "shot_peak":
-        return None
-    ps = partner.get("scaling") or {}
-    rc = ps.get("ratio_check") or {}
-    if not partner.get("scales_linearly") or ps.get("mode") != "linear" or ps.get("channel") != "limb_strain_pct" \
-            or rc.get("other_channel") != "clamp_N":
-        return None
-    try:
-        e_ref = float(ps["ref_load_N"])
-        c_lat = float(rc["ref_ratio"]) * e_ref
-        c_shot = float(sc["ref_load_N"])
-        u_lat = float(partner["governing_peak"]["twin_u"])
-        u_shot = float(meta["governing_peak"]["twin_u"])
-    except (KeyError, TypeError, ValueError):
-        return None
-    if c_shot <= c_lat or e_ref <= 0:
-        return None
-    b = (u_shot - u_lat) / (c_shot - c_lat)
-    a = u_lat - b * c_lat
-    if a < 0 or b < 0:
-        return None
-    return {"a": a, "b": b, "e_ref": e_ref, "c_lat": c_lat, "c_shot": c_shot, "u_shot": u_shot}
-
-
-def _pair_entry(meta: dict[str, Any], pair: dict[str, float], loads: dict[str, dict[str, Any]],
-                sample: dict[str, Any] | None) -> dict[str, Any]:
-    e = loads.get("limb_strain_pct", {}).get("value")
-    c = loads.get("clamp_N", {}).get("value")
-    if e is None or c is None:
-        miss = "limb_strain_pct" if e is None else "clamp_N"
-        out = _absent_channel_entry(miss, pair["c_shot"], sample)
-        return out or _no_data_entry(pair["c_shot"], f"no data: no {miss} at this sample")
-    u_live = pair["a"] * abs(float(e)) / pair["e_ref"] + pair["b"] * abs(float(c))
-    k = u_live / pair["u_shot"] if pair["u_shot"] > 0 else 0.0
-    valid = float((meta.get("scaling") or {}).get("valid_u_max", 1.0))
-    return {"scale": round(k, 6), "live_load_N": round(abs(float(c)), 3), "ref_load_N": round(pair["c_shot"], 3),
-            "u_peak_live": round(u_live, 4), "status": "past_yield" if u_live > valid else "approximate",
-            "limb_strain_pct": round(abs(float(e)), 4),
-            "reason": f"approximate: two loads, bending pair x {abs(float(e)) / pair['e_ref']:.2f} (limb strain) + butt push "
-                      f"x {abs(float(c)) / pair['c_shot']:.2f} (clamp_N), shares {pair['a']:.4f} / {pair['b'] * pair['c_shot']:.4f} "
-                      "of the peak u from the latched and shot solves"}
 
 
 def _approx_follow(meta: dict[str, Any], loads: dict[str, dict[str, Any]], sample: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -1169,25 +1131,6 @@ def compute_fe_scales(
                 pk_loads = _peak_loads_for_field(meta, per_sample, per_point)
                 peak_entry = evaluate_field_scale(meta, pk_loads, base_dir=base, part_dir=part_dir)
             entry = {"peak": peak_entry}
-            if include_samples:
-                entry["samples"] = samples_eval
-            if sample_index is not None and 0 <= sample_index < len(samples_eval):
-                entry["sample"] = samples_eval[sample_index]
-            out_fields[summary["id"]] = entry
-            continue
-        # TWIN-FE-TIME: a shot field of two loads that do not scale together follows both (two_load_pair), approximate
-        pair = None
-        if not dry and (scaling or {}).get("mode") == "none" and meta.get("case_group") == "shot_peak":
-            for other in cat["fields"]:
-                if other["part"] == summary["part"] and other.get("case_group") == "latched" and other["id"] != summary["id"]:
-                    pmeta = json.loads((base / other["part_dir"] / f"{other['case_id']}.json").read_text(encoding="utf-8"))
-                    pair = two_load_pair(meta, pmeta)
-                    if pair:
-                        break
-        if pair:
-            samples_eval = [_pair_entry(meta, pair, sl, s) for sl, s in zip(per_sample, samples)]
-            ranked = [e for e in samples_eval if isinstance(e.get("u_peak_live"), (int, float))]
-            entry = {"peak": max(ranked, key=lambda e: e["u_peak_live"]) if ranked else evaluate_field_scale(meta, {})}
             if include_samples:
                 entry["samples"] = samples_eval
             if sample_index is not None and 0 <= sample_index < len(samples_eval):
