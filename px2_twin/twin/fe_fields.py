@@ -1124,6 +1124,12 @@ def compute_fe_scales(
         if bool(meta.get("scales_linearly", False)) and isinstance(scaling, dict) and scaling.get("mode") == "superposition":
             # GPU-2: one peak_u call for all samples; the peak entry is the sample with the highest live peak
             samples_eval = _superposition_samples(meta, part_dir, per_sample)
+            # TWIN-FE-TIME: a sample of a real timeline without the field's loads is a range gap: no data, never the
+            # baked reference (a sample without a string holder keeps the old no_load answer)
+            samples_eval = [_no_data_entry(None, "no data: the sims give none of this field's loads at this sample "
+                                                 f"(string holder '{smp.get('string_holder')}', a range gap)")
+                            if e.get("status") == "no_load" and smp.get("string_holder") is not None else e
+                            for e, smp in zip(samples_eval, samples)]
             ranked = [e for e in samples_eval if isinstance(e.get("u_peak_live"), (int, float)) and e["status"] != "no_load"]
             if ranked:
                 peak_entry = max(ranked, key=lambda e: float(e["u_peak_live"]))

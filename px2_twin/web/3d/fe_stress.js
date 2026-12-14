@@ -808,6 +808,13 @@ export class FEStressView {
     const lf = this.scaleMode === "live" ? limbFieldAt(list, payload, sampleIdx) : null;
     if (lf?.field) return lf.field;
     const want = this.targetGroup(payload, sampleIdx);
+    // TWIN-FE-TIME: a superposed field (riser, rear limb holders: bending pair + butt push from two solves) is exact at
+    // every load state of its channels, so it beats a single-load field (whose ratio drifts off its state) in every
+    // phase of a normal shot; a dry fire keeps its own rule below
+    if (want !== "dry_fire" && this.scaleMode === "live") {
+      const sup = list.find((f) => f.scaling?.mode === "superposition" && !f.stale);
+      if (sup) return sup;
+    }
     if (want === "dry_fire" && this.scaleMode === "live") {
       // TWIN-DRYFIRE: the dry-fire fields were shown for the whole cycle at their baked peak. Now: loading phases (the
       // same loads as a normal shot) use the latched field; launch / after-shot use the dry-fire field when it scales
