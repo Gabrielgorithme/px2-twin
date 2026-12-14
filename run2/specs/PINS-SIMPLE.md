@@ -29,3 +29,6 @@ The review (docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md) is model output: check
   instead of the hand-wound 2-coil one at 0.60 Rm (force less sensitive to the leg angle: ±47 % → ±32 % for ±5°).
   Find a real stock spring from his sources first; apply only if one exists and the foot force holds a heavy bolt
   muzzle-down. You're already editing this pivot.
+- **Shopping list, sear plates (coordinator 12-14):** Gabriel mills the sear from his own steel plate (DESIGN_LOCK
+  materials). Remove any sear quote order or purchase line, and add a no-cost line: "Sear plates: from your own steel
+  plate, 28-45 HRC (scratch test against 8.8 / 10.9 / 12.9 bolts)".

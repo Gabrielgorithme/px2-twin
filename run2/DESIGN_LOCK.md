@@ -126,6 +126,12 @@ as a custom made part."
   - Keep it simple: no new test programme.
 - **Oil:** allowed on the sear–trigger contact. **Rejected on the nut–sear contact.**
 - **Materials (updated 12-06 by the coordinator; the lines above and below are the decisions):** nut = one bought D2 part, 58-61 HRC (frozen, next line); sear 4140 Q&T; sear nose dowel, pivot pins and every Ø3 dowel = hardened ISO 8734 steel (section 4); trigger halves 7075-T6; ~~release block hardened steel (line on the insert above)~~ **release block 7075-T6 (Gabriel 12-11, line below)**. The twin export's `parts.json` (mesh set px2_2026-12-04) still tags the pivot pins as aluminium: use steel. Its aluminium tag on the release block is now right.
+- **Sear plates (Gabriel 12-14):** SEAR-7075 says the sear stays steel (7075 fails fatigue at the pressed-pin hole edges
+  and the 15 N pull floor). Gabriel: "I have steel plates at home, pretty hard. I can give it a try", then "I'll figure
+  the sear machining out myself when I have time". So the sear is milled by him from his own steel plate; no quote
+  order and no machining-plan task. Requirement: hardness about 28-45 HRC (Sy ≥ 655 MPa as assumed for 4140 Q&T needs
+  at least about 22 HRC; above about 45 it is brittle at the holes and too hard for his mill). Checked by him at home
+  (scratch test against 8.8 / 10.9 / 12.9 bolts, or a Rockwell reading).
 - **Release block in 7075 (Gabriel 12-11, "Trigger release block : Fix the material in CAD, I'll keep it a separate block for now so I can swap it out if needed"):**
   - TRIG-NOBLOCK option 1: `TriggerReleaseBlock` becomes 7075-T6, milled by Gabriel. The geometry and the Ø1 dowel are unchanged; the dowel hole becomes Ø1.10 drilled; push the block onto its pocket end wall before fitting the dowel. Peak contact pressure is 906 MPa at 600 N against the 1162 MPa shakedown limit (`assumed`, docs/handoffs/TRIG-NOBLOCK.md).
   - It **stays a separate part**, so a hardened block can be swapped in later. The halves keep their recess.
