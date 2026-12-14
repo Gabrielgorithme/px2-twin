@@ -1,6 +1,6 @@
 # FE-MOVE3: moving loads on the two outer plates (SliderBody_OutPlateV2 and its mirror)
 
-**Status (session 7, 12-14 04:15): done on the 12-12 shape (decision 14). Stations `moving_outplate_v2` built, cycle, rear stop, slow slide and stiffness share recomputed, field exported to the twin (`data/fe_fields/manifest.d/FE-MOVE3.json`, fe_key `02c10a050b1c7c43`). Frame 83's corner miss is gone (the corner has R1.5; own peaks there +0.03 %), but frame 83 still fails the frozen far-field limit, now at the front slot's rounded rear end: 0.033 > 0.03, peaks there within 0.9 %. So the small "≈" mark stays, with its note moved to that spot (coordinator 12-14 03:50; decision 15). The tables below are session 7's, on the 12-12 shape; sessions 1-5's old-STEP numbers stay in `move3_ckpt.json` and git history.** Everything below is `simulated` unless marked.
+**Status (session 9, 12-14 07:58): FE work done; one browser-test gate open (decision 19, Next steps). Session 7, 12-14 04:15: done on the 12-12 shape (decision 14). Stations `moving_outplate_v2` built, cycle, rear stop, slow slide and stiffness share recomputed, field exported to the twin (`data/fe_fields/manifest.d/FE-MOVE3.json`, fe_key `02c10a050b1c7c43`). Frame 83's corner miss is gone (the corner has R1.5; own peaks there +0.03 %), but frame 83 still fails the frozen far-field limit, now at the front slot's rounded rear end: 0.033 > 0.03, peaks there within 0.9 %. So the small "≈" mark stays, with its note moved to that spot (coordinator 12-14 03:50; decision 15). The tables below are session 7's, on the 12-12 shape; sessions 1-5's old-STEP numbers stay in `move3_ckpt.json` and git history.** Everything below is `simulated` unless marked.
 
 ## Result
 
@@ -223,16 +223,43 @@ Outer-plate colours following the cocking in the twin: exported (SliderBody_OutP
    in earlier logs). Alternative: keep the fix and cut the moving shader's cost, which is a viewer task, not this one.
    Note for later: the perf harness does not wait for moving lines, so its FE ratio measures the baked fields.
 
+19. **`test_fe_tex_browser_selftest` failure before audit (session 9, 12-14): diagnosed, not yet fixed or measured.**
+   The orchestrator's run failed on `moving.frame_ratio_ok` (and so `moving.pass`, `moving_ok`, `pass`); the other
+   false flags in its tail are false by design (`gpu3.defaults_off.*` must be false, `dmesh.legacy_fallback_flat_shading`
+   and `baked_peak_vertex.on_drawn_vertex` are informational, not in `pass`). Check 9e times frames with the moving
+   field against the baked field by switching `setFeScaleMode("live")` / `("baked")` for the whole scene. With decision
+   16 the outer plates now also draw the moving field in live mode, so the "moving" frame carries four moving plates
+   instead of two: the outer pair's moving display mesh is 64,288 vertices each (window 32, three pins on a cocking
+   sample) against the mid pair's 58,838 each (window 32, two pins), i.e. about twice the moving vertex-shader work,
+   while the baked side shows FE-COCK's fixed field there. Earlier runs on main read frame_ratio 1.03 to 1.05 with the
+   mid plates alone (FIX-FETEX handoff), limit 1.15 (unchanged). Most likely cause: the outer plates' moving lines, not
+   load. Not measured this session: three attempts here, two stopped at the app server's 600 s warm-up (p2_pick's
+   run_build took 17 min cold with the PC at 100 % CPU from other sessions) and the third at the page's own 600 s wait
+   for the check. No code changed this session.
+
 ## CAD follow-up
 None. Session 4 asked for an R1.1 radius at the outline corner by the front screws; the 12-12 CAD already has R1.5
 there (decision 14). The old part STEP `OneDrive/PX2/STEP/SliderBody_OutPlateV2.step` (12-04 17:48) is older than the
 SLDPRT (12-04 20:25); anything else still reading it reads the sharp corner.
 
 ## Next steps
-None for this task (session 7, 12-14). Everything is solved on the 12-12 shape, checked, and exported. Cached keys, for
-reuse only: `docs/fe/fe_move/move3_1212_ckpt.json` (station `02c10a050b1c7c43`, truths 38 `ee56cdc0fab24041`, 83
+Session 9 (12-14): the only open item is the browser selftest's `moving.frame_ratio_ok` (decision 19). FE results,
+tables, export and every other check stand; nothing needs re-solving. Cached keys, for reuse only:
+`docs/fe/fe_move/move3_1212_ckpt.json` (station `02c10a050b1c7c43`, truths 38 `ee56cdc0fab24041`, 83
 `baf45e8bde738381`, 107 `59baafa033b0461c`, peak `c2f3396323157938`, stiffness `dae49182ec84a98c` / `fd8b5f054af05836`),
 stations cache `moving_outplate_v2`, moving texture `mv_236095576d9a`.
+
+1. Warm the server first so the test's 600 s warm-up does not run cold (run_build p2_pick took 17 min under load):
+   start `python -m uvicorn px2_twin.api.server:app --port <p>`, poll `/api/twin/run_info?build=p2_sized` then
+   `?build=p2_pick` until 200, stop that server by its PID. Run the test only when the PC is not at 100 % CPU.
+2. Measure: `python -m pytest px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest -x -q -s > scratch/st.log`
+   (background, read `moving.frame_ratio`, `frame_moving_ms`, `frame_plain_ms`). Then once with the `pickSummary`
+   moving preference in `px2_twin/web/3d/fe_stress.js` (decision 16) switched off, to confirm the outer plates cause it.
+3. If they do, options in order of least disturbance: (a) cut the outer plates' per-vertex moving work without changing
+   the picture (send no pin whose force is exactly zero; check the 9b probe still matches within 2e-4); (b) a coarser outer moving display mesh (re-export with
+   `python -m tools.fe export-all`, export self-checks unchanged, then `python -m tools.fe.mesh_edges`); (c) if neither
+   fits 1.15, decision 16 is reversed (live mode keeps FE-COCK's field, the moving one selectable by load case) and the
+   handoff says the outer plates follow the pins only on request. The 1.15 limit and the check stay as they are.
 
 Tests (session 8, 12-14): `tests/test_line_endings.py tests/test_fe_move.py` 13 passed; `px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone` passed on the committed code (decision 18); `test_fe_tex.py` not re-run this session (code unchanged since session 7's 15 passes).
 
