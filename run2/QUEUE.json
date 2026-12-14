@@ -3487,7 +3487,7 @@
     "FE-MOVE3"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
-   "title": "Limb-stiffness design case E40 -> E37 everywhere (Gabriel 12-14): DESIGN_LOCK, twin presets and worst cases, margin tables, labels, established facts, pending acceptance texts; every changed verdict listed",
+   "title": "Limb-stiffness design case E40 -> E37 everywhere (Gabriel 12-14): DESIGN_LOCK, twin presets and worst cases, margin tables, labels, established facts, pending acceptance texts; every changed verdict listed; fatigue re-judged at the 500-shot design life (2 500 cycles)",
    "spec": "run2/specs/E37-SWITCH.md; run2/DESIGN_LOCK.md",
    "acceptance": [
     "Every E40 design-case use found and switched to E37 (nominal E35 unchanged), re-run or scaled with the basis stated.",
@@ -3542,6 +3542,22 @@
     "LeftCam/MirrorLeftCam accepted, builds switched, downstream changes reported.",
     "Cosmetic refresh done; limb overlap and limb-root test pass on the new mesh.",
     "Twin screenshots show the new materials, limb on TPU and new cam; pinned references regenerated and shown; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "HW-LIST4",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "BOW-PAPER"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Cam bearings on the shopping list: 2 x Koyo HK0608 (+ spares), sourced in his order, SKF/INA fallback; 'already fitted' wording fixed (Gabriel 12-14)",
+   "spec": "run2/specs/HW-LIST4.md; docs/reviews/CAM_BEARING_2026-12-14.md; run2/specs/HW-BUY.md",
+   "acceptance": [
+    "Koyo HK0608 listed with source, price and confidence, or the fallback with the reason.",
+    "No 'already fitted' wording left; Excel regenerated and read back; handoff."
    ]
   }
  ]

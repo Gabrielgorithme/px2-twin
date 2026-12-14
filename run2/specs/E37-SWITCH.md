@@ -16,3 +16,14 @@ Gabriel 12-14, asked which design case the checks should use (E40 was left over 
    vs new in the handoff (DESIGN_LOCK §5). Never loosen a limit or a tolerance.
 No resizes and no CAD change. Hand in docs/handoffs/E37-SWITCH.md, plain summary first (how many places, what changed),
 then ## Decisions.
+
+## Added 12-14 15:00: the 500-shot design life (Gabriel)
+Gabriel: "this crossbow will never fire more than 500 times if it's a huge success for me." DESIGN_LOCK: metal fatigue and
+bearing life are judged at 500 shots x scatter factor 5 = 2 500 cycles (was 20 000 shots / 10^5). Static, 600 N, dry-fire
+and one-off limits unchanged; the limb strain rule is not changed.
+5. In the same pass, re-judge every fatigue or life verdict at 2 500 cycles (with the original S-N source, stated):
+   at least the sear-in-7075 rows (SEAR-7075 F3, F5: does the verdict "stays steel" still hold once fatigue is judged
+   at 2 500 cycles? the static S9' row and the 14.8 N pull floor are not fatigue: report them as they are, noting that
+   TRIG-HOLD may raise the pull floor), the cam fatigue at 154 gr (build-readiness item 8), the Tensioner 10^5-shot life at
+   knob C (item 9), the LimbClamp blind-bore corner (item 4), the release block, the moving outer plate, the carriage
+   screw, and anything else judged on a cycle count. Put them in the same verdict table.
