@@ -1,0 +1,171 @@
+{
+ "volumes": {
+  "new_mm3": 19772.8,
+  "old_mm3": 15594.18,
+  "added_mm3": 4178.62
+ },
+ "n_nodes": 159062,
+ "components": [
+  "A. Handles-1/Tensioner-1"
+ ],
+ "A. Handles-1/Tensioner-1 Load": {
+  "nearest": {
+   "HandleRight-1": [
+    0.065,
+    [
+     -220.82,
+     -10.6,
+     17.9
+    ],
+    "Preload"
+   ],
+   "HandleLeft-1": [
+    0.065,
+    [
+     -220.82,
+     10.5,
+     17.9
+    ],
+    "Preload"
+   ],
+   "SliderBody_MidPlate2-1": [
+    0.81,
+    [
+     -218.68,
+     10.83,
+     17.9
+    ],
+    "Preload"
+   ],
+   "SliderBody_MidPlate2-2": [
+    0.847,
+    [
+     -218.94,
+     -10.79,
+     17.9
+    ],
+    "Load"
+   ],
+   "SliderBody_OutPlateV2-1": [
+    1.4,
+    [
+     -218.39,
+     13.9,
+     13.4
+    ],
+    "Load"
+   ],
+   "MirrorSliderBody_OutPlateV2-2": [
+    1.5,
+    [
+     -218.39,
+     -14.0,
+     13.4
+    ],
+    "Load"
+   ],
+   "M3x35-23-2": [
+    1.63,
+    [
+     -196.03,
+     17.03,
+     13.4
+    ],
+    "Load"
+   ],
+   "M3x35-23-3": [
+    1.891,
+    [
+     -215.87,
+     16.02,
+     10.53
+    ],
+    "Preload"
+   ]
+  },
+  "z_range_B": [
+   10.4,
+   23.0
+  ]
+ },
+ "A. Handles-1/Tensioner-1 Preload": {
+  "nearest": {
+   "HandleRight-1": [
+    0.065,
+    [
+     -220.82,
+     -10.6,
+     17.9
+    ],
+    "Preload"
+   ],
+   "HandleLeft-1": [
+    0.065,
+    [
+     -220.82,
+     10.5,
+     17.9
+    ],
+    "Preload"
+   ],
+   "SliderBody_MidPlate2-1": [
+    0.81,
+    [
+     -218.68,
+     10.83,
+     17.9
+    ],
+    "Preload"
+   ],
+   "SliderBody_MidPlate2-2": [
+    0.847,
+    [
+     -218.94,
+     -10.79,
+     17.9
+    ],
+    "Load"
+   ],
+   "SliderBody_OutPlateV2-1": [
+    1.4,
+    [
+     -218.39,
+     13.9,
+     13.4
+    ],
+    "Load"
+   ],
+   "MirrorSliderBody_OutPlateV2-2": [
+    1.5,
+    [
+     -218.39,
+     -14.0,
+     13.4
+    ],
+    "Load"
+   ],
+   "M3x35-23-2": [
+    1.63,
+    [
+     -196.03,
+     17.03,
+     13.4
+    ],
+    "Load"
+   ],
+   "M3x35-23-3": [
+    1.891,
+    [
+     -215.87,
+     16.02,
+     10.53
+    ],
+    "Preload"
+   ]
+  },
+  "z_range_B": [
+   10.4,
+   23.0
+  ]
+ }
+}

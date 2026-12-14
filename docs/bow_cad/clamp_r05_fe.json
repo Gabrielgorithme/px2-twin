@@ -1,0 +1,57 @@
+{
+ "shot_h012": {
+  "status": "ok",
+  "key": "eabc54f0fa2839a0",
+  "n_nodes": 118153,
+  "F_axle_N": 1985.0,
+  "h_blind": 0.12,
+  "ep": false,
+  "peak_vm_in_wall_box": 166.3,
+  "mem_GB": 3.962146759033203,
+  "eq_err_pct": 4.4628660954352974e-06,
+  "post": {
+   "fillet_corner": {
+    "vm_MPa": 700.2,
+    "at_loc": [
+     12.294,
+     -5.619,
+     -9.59
+    ],
+    "r_from_axis": 3.131,
+    "n": 5298
+   },
+   "corner_ball_1p5": {
+    "vm_MPa": 700.2,
+    "at_loc": [
+     12.294,
+     -5.619,
+     -9.59
+    ],
+    "r_from_axis": 3.131,
+    "n": 24479
+   },
+   "wall": {
+    "vm_MPa": 157.0,
+    "at_loc": [
+     15.11,
+     -5.593,
+     -6.696
+    ],
+    "r_from_axis": 5.547,
+    "n": 25254
+   },
+   "clamp_body": {
+    "vm_MPa": 700.2,
+    "at_loc": [
+     12.294,
+     -5.619,
+     -9.59
+    ],
+    "r_from_axis": 3.131,
+    "n": 95478
+   },
+   "max_disp_clamp_mm": 0.3371
+  },
+  "secs": 1397.1
+ }
+}

@@ -96,6 +96,12 @@ def post(r):
         i = int(np.argmax(np.where(m, vm, -1.0)))
         e = dict(vm_MPa=round(float(vm[i]), 1), at_loc=[round(float(v), 3) for v in loc[i]],
                  r_from_axis=round(float(rr[i]), 3), n=int(m.sum()))
+        s = f["stress"][m]
+        S = np.stack([np.stack([s[:, 0], s[:, 3], s[:, 5]], -1), np.stack([s[:, 3], s[:, 1], s[:, 4]], -1),
+                      np.stack([s[:, 5], s[:, 4], s[:, 2]], -1)], 1)
+        ev = np.linalg.eigvalsh(S)
+        e["p1_max_MPa"] = round(float(ev[:, 2].max()), 1)    # max principal (fatigue, SWT at R = 0)
+        e["p3_min_MPa"] = round(float(ev[:, 0].min()), 1)
         if pq is not None:
             j = int(np.argmax(np.where(m, pq, -1.0)))
             e["peeq_max"] = round(float(pq[j]), 5)
@@ -119,7 +125,7 @@ def main(only=None):
     for slot, F, hb, ep in JOBS:
         if only and slot not in only:
             continue
-        if res.get(slot, {}).get("status") == "ok":
+        if res.get(slot, {}).get("status") == "ok" and not os.environ.get("REPOST"):  # REPOST=1: re-post from cache
             print(slot, "done", flush=True)
             continue
         c = case(F, hb, ep, "bowcad_clamp_r05_" + slot)
