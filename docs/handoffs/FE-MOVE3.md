@@ -200,7 +200,7 @@ Outer-plate colours following the cocking in the twin: exported (SliderBody_OutP
    a `moving` field of the wanted group comes before a fixed one on the same part. Today only OutPlateV2 and its mirror have
    both. FE-COCK's field stays selectable by its load case. Alternatives: remove the entry (breaks an audited test); rename
    the moving case so it sorts first (works by accident of spelling). Why: the least change that shows the moving
-   stress, and it leaves FE-COCK's record and test as they are.
+   stress, and it leaves FE-COCK's record and test as they are. Session 12: the preference now holds in baked mode too (decision 21).
 
 17. **The station build spills each path to disk** (session 7). The coordinator's rule was 5.5 GB of free commit for a 3.2 GB
    build and less than 3 GB per script. The paths' results (float32) are written to the cache folder and freed while the
@@ -301,6 +301,7 @@ Outer-plate colours following the cocking in the twin: exported (SliderBody_OutP
    |---|---|---|---|---|---|---|
    | session 11, before this change (decision 20) | 754.6 | 662.5 | 1.139 | not reported per set | pass | under 600 s |
    | session 12, this change | 775.0 | 713.5 | **1.086** (limit 1.15, margin 5.6 %) | **0.2505, 0.2502** (limit 0.30) | **pass**, 0 console errors | 636.7 s |
+   | session 12, the test itself (`test_fe_tex.py`) | | | **1.048** | | **pass** | 655.6 s (page clock) |
    The plain frame grew by 51 ms (the outer display mesh is now drawn in both frames), the gap fell from 92 to 62 ms: what
    is left is the moving shader on four plates. Every other selftest flag kept its value; the false ones are the five
    false by design (decision 19). Run through a copy of the test with a 1500 s wait (`scratch/`, deleted), because the
@@ -315,14 +316,22 @@ there (decision 14). The old part STEP `OneDrive/PX2/STEP/SliderBody_OutPlateV2.
 SLDPRT (12-04 20:25); anything else still reading it reads the sharp corner.
 
 ## Next steps
-Session 11 (12-14): none left for this task. Decision 20's fix is measured (browser selftest frame_ratio 1.139, pass)
-and `test_perf` passes on a quiet PC. Decision 16 stays. Ready for audit.
+Session 12 (12-14): none left for this task. The second pre-audit failure is fixed and measured (decision 21: selftest
+frame_ratio 1.086, lite ratios per file set 0.2505 / 0.2502, pass; `test_perf` desktop fe_on_vs_off 1.061, pass). Ready
+for audit. Risk left, not a code fault: on a PC at 90 to 100 % CPU the selftest page needs about 640 s, past the test's
+600 s harness wait (decision 21).
 
 Cached keys from session 9, for reuse only:
 `docs/fe/fe_move/move3_1212_ckpt.json` (station `02c10a050b1c7c43`, truths 38 `ee56cdc0fab24041`, 83
 `baf45e8bde738381`, 107 `59baafa033b0461c`, peak `c2f3396323157938`, stiffness `dae49182ec84a98c` / `fd8b5f054af05836`),
 stations cache `moving_outplate_v2`, moving texture `mv_236095576d9a`.
 
+
+Tests (session 12, 12-14, PC at 70 to 100 % CPU): `tests/test_line_endings.py tests/test_fe_move.py` 12 passed (the 3.2 GB
+mid-plate export test deselected); `px2_twin/web/3d/test_perf.py` 5 passed (desktop fe_on_vs_off 1.0611); browser selftest:
+the test's own run stopped at its 600 s wait, a copy with a 1500 s wait passed at 636.7 s (decision 21); `test_fe_tex.py`
+(export-all deselected, over 2 GB): 16 passed, `test_fe_tex_browser_selftest` among them
+(frame_ratio 1.048, page clock end 655.6 s, the five by-design false flags only).
 
 Tests (session 11, 12-14): `tests/test_line_endings.py tests/test_fe_move.py` 12 passed (the 3.2 GB mid-plate export
 test deselected, left to the merge suite); `px2_twin/web/3d/test_fe_tex.py` 16 passed (15 + `test_fe_tex_browser_selftest`;
