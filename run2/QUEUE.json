@@ -3341,6 +3341,37 @@
     "If every gate passes: backup zip checked, CAD edited and saved, twin re-read, sim inputs updated. If not: nothing applied, a card.",
     "Shopping list and Excel updated (old roller, needle grinding and S9 removed); docs/handoffs/SEAR-BUSH.md with the old-vs-new gate table."
    ]
+  },
+  {
+   "id": "TRIG-STOCK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "SEAR-BUSH"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
+   "title": "Trigger stop bolt as a plain Ø4 stock pin (no stock source for the necked bolt; Gabriel 12-14 rule), TriggerRight slot = TriggerLeft's, detent wire out, plunger from Ø3 dowel stock; applied to his CAD (HW-SIMPLIFY T1)",
+   "spec": "run2/specs/TRIG-STOCK.md; docs/handoffs/HW-SIMPLIFY.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Stop bolt is a stock Ø4 pin (garage work at most), TriggerRight slot matches TriggerLeft, P04 out, plunger from Ø3 stock with channel 3.1.",
+    "Rest, overtravel, safety angles and TRIG-CHK1 stop rows unchanged within 0.05° or listed; interference clean.",
+    "Backup zip checked, CAD saved, twin re-read; shopping list and Excel updated; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "HW-BUY3",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "German dowel order (order C, 77.25 €) against AliExpress, hardened m6 in exact lengths, per Gabriel's source order (HW-SIMPLIFY T4)",
+   "spec": "run2/specs/HW-BUY3.md; docs/handoffs/HW-SIMPLIFY.md; docs/handoffs/HW-BUY2.md; run2/specs/HW-BUY.md",
+   "acceptance": [
+    "Every order-C line priced on AliExpress listings stating hardness and m6, with links, pack, shipping, date.",
+    "Switch kept only if clearly cheaper; load-bearing pivots stay m6; list, CSVs and Excel updated or the reason to keep order C stated."
+   ]
   }
  ]
 }
