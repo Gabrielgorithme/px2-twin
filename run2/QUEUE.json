@@ -3499,7 +3499,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "FE-MOVE3"
+    "FE-MOVE3",
+    "MAINRED-ANIM"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Limb-stiffness design case E40 -> E37 everywhere (Gabriel 12-14): DESIGN_LOCK, twin presets and worst cases, margin tables, labels, established facts, pending acceptance texts; every changed verdict listed; fatigue re-judged at the 5 000-shot design life (25 000 cycles)",
@@ -3548,7 +3549,8 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "CAD-TOUCH"
+    "CAD-TOUCH",
+    "MAINRED-ANIM"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_cad_sync.py",
    "title": "Refresh the twin's meshes from the 12-14 CAD (after CAD-TOUCH): accept the 12-13 LeftCam edit, cosmetic mesh refresh, limb overlap and limb-root checks, visual check of new materials, limb on TPU and cam shape",
