@@ -24,7 +24,7 @@ export const REALISTIC = {
 //   parts alloy steel, EccentricBush 7075-T6), CAD-A3 (Tensioner 7075-T6), CAD-GAB2 (LimbClampSpacer black PLA),
 //   DESIGN_LOCK section 3 (NutV2 is D2 tool steel 58-61 HRC, frozen; the CAD still says 7075-T6),
 //   section 4 (dowels: hardened ISO 8734), CAD-GAB3 (TriggerReleaseBlock 7075-T6), BOLT-VANES (bolt Ti-6Al-4V, fletch
-//   black PLA). iglidur W300 is igus' yellow grade (the CAD's material, parts.json says G).
+//   black PLA), CAD-TOUCH 12-14 (RiserLeft/Right, ExtLimbClamp + mirror, CableKnob 7075-T6; strings Dyneema). iglidur W300 is igus' yellow grade (the CAD's material, parts.json says G).
 // Colours and finishes are display choices (assumed): bare machined aluminium, black-oxide socket screws, bright
 // zinc nuts and washers, ground dowels, natural POM. Strings keep the neutral Dyneema colour (no colour in the data).
 export const REAL_MATERIALS = {
@@ -60,7 +60,7 @@ export const REAL_RULES = [
   [/Dowel|^(Mirror)?6X25$|^StopPin|PivotPin$|Axle$|Needle$/, "dowel"],
   [/Nut$|Washer$/, "zinc"],
   [/^(Mirror)?M\d|^Safety(Stop)?Bolt$|^TriggerPlunger$/, "screw"],
-  [/^(Mirror)?LeftCam$|^PlateMidarmV2|^PlateSliderV3|^SliderSpacer$|^(Mirror)?LimbClamp|^Tensioner$|^Trigger(Left|Right)$|^EccentricBush$|^BoltHoldArm$|^TriggerReleaseBlock$|^(Mirror)?SliderBody_MidPlateV2$/, "al7075"],
+  [/^(Mirror)?LeftCam$|^PlateMidarmV2|^PlateSliderV3|^SliderSpacer$|^(Mirror)?LimbClamp|^Tensioner$|^Trigger(Left|Right)$|^EccentricBush$|^BoltHoldArm$|^TriggerReleaseBlock$|^(Mirror)?SliderBody_MidPlateV2$|^Riser(Left|Right)$|^(Mirror)?ExtLimbClamp$|^CableKnob$/, "al7075"],
 ];
 const CLASS_REAL = { aluminium: "al6061", steel: "steel", gfrp: "limb", dyneema: "dyneema", iglidur: "iglidur", tpu: "tpu" };
 const _realKeyCache = new Map();

@@ -218,8 +218,14 @@ def test_cad01_export_untouched():
     assert latest_cad_export().name == "2026-11-30_v1"  # the record is not a mass_properties.json pack
 
 
+# TWIN-MESH (12-14): p2_pick and p2_sized read FE-1212's 12-13 cam (accepted into the twin); CAM_REC stays TWIN-1C's
+CAM_REC_1213 = REPO / "data" / "cad_exports" / "2026-12-14_TWIN-MESH_cam" / "cam_mass_properties.json"
+
+
 def test_pick_uses_the_drawn_cam(pick):
-    rec = json.loads(CAM_REC.read_text(encoding="utf-8"))["components"]["A. Cam-1/LeftCam-1"]
+    assert B.load_definition("p2_pick")["cam_mass_properties"]["file"] == CAM_REC_1213.relative_to(REPO).as_posix()
+    rec = json.loads(CAM_REC_1213.read_text(encoding="utf-8"))["components"]["A. Cam-1/LeftCam-1"]
+    assert abs(rec["mass_g"] - 17.5355) < 0.0005  # FE-1212's 12-13 cam (7075-T6, 2.81 g/cm3)
     ov = pick.summary["build"]["shot_mass_overrides"]
     assert ov["cam_mass"]["value"] == rec["mass_g"]
     assert ov["cam_I_axle"]["value"] == rec["part_frame"]["I_axle_gmm2"]

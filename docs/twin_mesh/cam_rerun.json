@@ -1,0 +1,139 @@
+{
+ "label": "simulated (twin shot_dynamics; cam mass, inertia and CoM assumed: CAD volume x library density)",
+ "old_record": "data/cad_exports/2026-12-04_TWIN-1C_cam/cam_mass_properties.json",
+ "new_record": "data/cad_exports/2026-12-14_TWIN-MESH_cam/cam_mass_properties.json",
+ "p2_pick": {
+  "new": {
+   "E_shot_J": 15.067705616551006,
+   "rows": {
+    "154gr": {
+     "v_mps": 50.27931743294051,
+     "efficiency": 0.8371244867153237
+    },
+    "250gr": {
+     "v_mps": 41.204504242159,
+     "efficiency": 0.9126830254662851
+    },
+    "400gr": {
+     "v_mps": 33.27093246130542,
+     "efficiency": 0.9520955054478479
+    }
+   }
+  },
+  "old": {
+   "E_shot_J": 15.067705616551006,
+   "rows": {
+    "154gr": {
+     "v_mps": 50.31516355227511,
+     "efficiency": 0.8383185507006067
+    },
+    "250gr": {
+     "v_mps": 41.22103536698511,
+     "efficiency": 0.9134155038136812
+    },
+    "400gr": {
+     "v_mps": 33.275475094492016,
+     "efficiency": 0.9523555111391432
+    }
+   }
+  },
+  "ov_new": {
+   "cam_mass": 17.535464,
+   "cam_I_axle": 6568.546,
+   "cam_com_local": [
+    -6.9024,
+    1.71577
+   ],
+   "tip_assembly_total": 61.428331
+  },
+  "ov_old": {
+   "cam_mass": 17.33954,
+   "cam_I_axle": 6556.898,
+   "cam_com_local": [
+    -6.42294,
+    1.37997
+   ],
+   "tip_assembly_total": 61.232407
+  },
+  "change_%": {
+   "E_shot_J": 0.0,
+   "v": {
+    "154gr": -0.0712,
+    "250gr": -0.0401,
+    "400gr": -0.0137
+   },
+   "efficiency": {
+    "154gr": -0.1424,
+    "250gr": -0.0802,
+    "400gr": -0.0273
+   }
+  }
+ },
+ "p2_sized": {
+  "new": {
+   "E_shot_J": 15.15447915912181,
+   "rows": {
+    "154gr": {
+     "v_mps": 49.05354013610057,
+     "efficiency": 0.792242472927812
+    },
+    "250gr": {
+     "v_mps": 40.63779295953327,
+     "efficiency": 0.8826670720134111
+    },
+    "400gr": {
+     "v_mps": 33.083706086615635,
+     "efficiency": 0.9360197000743862
+    }
+   }
+  },
+  "old": {
+   "E_shot_J": 15.15447915912181,
+   "rows": {
+    "154gr": {
+     "v_mps": 49.10235847343329,
+     "efficiency": 0.7938201452198989
+    },
+    "250gr": {
+     "v_mps": 40.660892452802,
+     "efficiency": 0.8836708153492
+    },
+    "400gr": {
+     "v_mps": 33.09247096079582,
+     "efficiency": 0.9365157256185775
+    }
+   }
+  },
+  "ov_new": {
+   "cam_mass": 17.535464,
+   "cam_I_axle": 6568.546,
+   "cam_com_local": [
+    -6.9024,
+    1.71577
+   ],
+   "tip_assembly_total": 61.428331
+  },
+  "ov_old": {
+   "cam_mass": 17.33954,
+   "cam_I_axle": 6556.898,
+   "cam_com_local": [
+    -6.42294,
+    1.37997
+   ],
+   "tip_assembly_total": 61.232407
+  },
+  "change_%": {
+   "E_shot_J": 0.0,
+   "v": {
+    "154gr": -0.0994,
+    "250gr": -0.0568,
+    "400gr": -0.0265
+   },
+   "efficiency": {
+    "154gr": -0.1987,
+    "250gr": -0.1136,
+    "400gr": -0.053
+   }
+  }
+ }
+}

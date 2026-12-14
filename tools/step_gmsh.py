@@ -1,0 +1,143 @@
+"""STEP -> per-occurrence triangle meshes with gmsh (OpenCASCADE import + gmsh surface mesher).
+
+TWIN-MESH (2026-12-14): the fallback of tools/mesh_pipeline.py when `cascadio` cannot be loaded. On the MSI, Windows
+Application Control started refusing cascadio's compiled core on 12-14 ("DLL load failed while importing _core: An
+Application Control policy has blocked this file"); gmsh's DLL still loads. The output is the same as what
+mesh_pipeline reads from cascadio's GLB: one triangle mesh per leaf STEP occurrence (the NAUO id the GLB node was
+named after), in frame B, millimetres, with per-B-rep-face vertices (sharp normals at edges).
+
+How a volume finds its occurrence: gmsh's `Geometry.OCCImportLabels` names each solid with its label path
+(`Shapes/<root>/NAUO1/A. Arm/NAUO228/PlateArm`): the last NAUO in the path is the occurrence. Unlabelled solids
+(the extra bodies of a multi-body part, or every body of one) are placed by assign_owners; a solid named only `Shapes/<product>` (the root-level sketch-swept strings) takes the one occurrence of that
+product in the STEP structure (an error if the product is used more than once).
+
+Mesh size: curvature-driven (`MinimumCirclePoints` points per full circle: the angular tolerance's, at least 32), capped by
+`size_max_mm` on flat faces, sizes not extended inward from the boundary (keeps flat faces coarse), one thread
+(gmsh's multithreaded 2D mesher crashed on this STEP). It does not reproduce OpenCASCADE's BRepMesh triangle for triangle: the frame check,
+the part map and the viewer self-test are what validate a set made this way.
+"""
+from __future__ import annotations
+
+import math
+import re
+from pathlib import Path
+
+import numpy as np
+
+_NAUO = re.compile(r"^NAUO\d+$")
+
+
+def _num(nauo: str) -> int:
+    return int(nauo[4:])
+
+
+def _named(name: str, by_product: dict[str, list[str]]) -> tuple[str, str] | None:
+    """(nauo, product) from a gmsh label path, or None for an unlabelled solid."""
+    parts = [p for p in name.split("/") if p]
+    nauos = [i for i, p in enumerate(parts) if _NAUO.match(p)]
+    if nauos:
+        i = nauos[-1]
+        return parts[i], parts[i + 1] if i + 1 < len(parts) else parts[i]
+    if len(parts) == 2 and parts[0] == "Shapes":
+        occ = by_product.get(parts[1], [])
+        if len(occ) == 1:
+            return occ[0], parts[1]
+        raise RuntimeError(f"gmsh solid {name!r}: product used {len(occ)} times in the STEP, cannot place it")
+    return None
+
+
+def assign_owners(names: list[str], occurrences: dict[str, dict]) -> list[tuple[str, str]]:
+    """The occurrence of every solid, in gmsh's order. An unlabelled run of solids belongs to the one leaf occurrence
+    that no labelled solid names and whose NAUO number lies between the labelled solids around the run (a multi-body
+    part whose solids all came unlabelled, e.g. the Sear); with no such occurrence it continues the solid before it
+    (the extra bodies of a multi-body part). More than one candidate is an error, never a guess."""
+    by_product: dict[str, list[str]] = {}
+    for k, o in occurrences.items():
+        by_product.setdefault(o["product"], []).append(k)
+    parents = {o["parent"] for o in occurrences.values()}
+    leaves = {k for k, o in occurrences.items() if o["product"] not in parents}
+    lab = [_named(n, by_product) for n in names]
+    named = {x[0] for x in lab if x is not None}
+    out: list[tuple[str, str] | None] = list(lab)
+    i = 0
+    while i < len(lab):
+        if lab[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(lab) and lab[j] is None:
+            j += 1
+        lo = _num(lab[i - 1][0]) if i > 0 and _NAUO.match(lab[i - 1][0]) else -1
+        hi = _num(lab[j][0]) if j < len(lab) and _NAUO.match(lab[j][0]) else 10 ** 9
+        cand = sorted(k for k in leaves - named if lo < _num(k) < hi)
+        if len(cand) == 1:
+            own = (cand[0], occurrences[cand[0]]["product"])
+        elif not cand and i > 0:
+            own = lab[i - 1]
+        else:
+            raise RuntimeError(f"gmsh solids {i}-{j - 1} unlabelled: {len(cand)} candidate occurrences {cand[:6]}")
+        for k in range(i, j):
+            out[k] = own
+        i = j
+    return out  # type: ignore[return-value]
+
+
+def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0.5,
+                size_max_mm: float = 20.0, size_min_mm: float = 0.2, threads: int = 1,
+                circle_points: int = 32) -> dict[str, dict]:
+    """{nauo: {"product": str, "vertices": (n,3) mm frame B, "faces": (m,3) int}} for every leaf occurrence."""
+    import gmsh
+
+    gmsh.initialize(["gmsh", "-nopopup"])
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.option.setNumber("General.NumThreads", threads)
+        gmsh.option.setNumber("Geometry.OCCImportLabels", 1)
+        gmsh.model.occ.importShapes(str(step), highestDimOnly=True)
+        gmsh.model.occ.synchronize()
+        # at least `circle_points` per full circle: at 13 (tol_angular 0.5) the chords of the mesh sections put the cam's
+        # R3.5 / R5 holes 0.1-0.15 mm under radius and twin_partmap's hole fit (|dr| < 0.1) fails; 32 points sag 0.48 % (0.024 mm on R5)
+        n_circ = max(circle_points, int(math.ceil(2 * math.pi / tol_angular)))
+        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", n_circ)
+        gmsh.option.setNumber("Mesh.MinimumCirclePoints", n_circ)
+        gmsh.option.setNumber("Mesh.MeshSizeMax", size_max_mm)
+        gmsh.option.setNumber("Mesh.MeshSizeMin", size_min_mm)
+        gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0)
+        gmsh.option.setNumber("Mesh.Algorithm", 6)
+        gmsh.model.mesh.generate(2)
+
+        out: dict[str, dict] = {}
+        vols = [vt for _, vt in gmsh.model.getEntities(3)]
+        owners = assign_owners([gmsh.model.getEntityName(3, vt) for vt in vols], occurrences)
+        for vt, (nauo, product) in zip(vols, owners):
+            rec = out.setdefault(nauo, {"product": product, "v": [], "f": [], "n": 0})
+            for _, st in gmsh.model.getBoundary([(3, vt)], oriented=True, recursive=False):
+                etypes, _, enodes = gmsh.model.mesh.getElements(2, abs(st))
+                tri = None
+                for et, en in zip(etypes, enodes):
+                    if et == 2:  # 3-node triangle
+                        tri = np.asarray(en, dtype=np.int64).reshape(-1, 3)
+                if tri is None or not len(tri):
+                    continue
+                ntags, coords, _ = gmsh.model.mesh.getNodes(2, abs(st), includeBoundary=True)
+                idx = {int(t): i for i, t in enumerate(ntags)}
+                xyz = np.asarray(coords, dtype=float).reshape(-1, 3)
+                local = np.vectorize(idx.__getitem__)(tri)
+                if st < 0:
+                    local = local[:, ::-1]
+                rec["v"].append(xyz)
+                rec["f"].append(local + rec["n"])
+                rec["n"] += len(xyz)
+        res = {}
+        for nauo, r in out.items():
+            if not r["f"]:
+                continue
+            v, f = np.vstack(r["v"]), np.vstack(r["f"])
+            # outward normals: the enclosed volume must come out positive
+            a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
+            if float(np.einsum("ij,ij->i", a, np.cross(b, c)).sum()) < 0:
+                f = f[:, ::-1]
+            res[nauo] = {"product": r["product"], "vertices": v, "faces": f}
+        return res
+    finally:
+        gmsh.finalize()
