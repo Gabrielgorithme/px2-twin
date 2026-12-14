@@ -229,7 +229,9 @@ three latched pins.
   with a longer wait (`scratch/fecheck_diag.py`, 725 s on a busy PC), passes with every flag true after decision 11:
   moving FE programs 5 (modes `1,1,1,1,2`, limit 5), superposition mode-2 programs 2 (limit 2), legend-true off-frame
   hash identical before and after the switch (`8eaf6948`), no console error. Before decision 11 the same page gave 7
-  and 3. In pytest its wait is 600 s, which a busy PC can exceed (see the result block for this session's run).
+  and 3. In pytest its wait is 600 s, which a busy PC can exceed: this session's pytest run of `test_perf.py` +
+  `test_fe_tex.py` passed 21 tests and was then stopped by the session's 40 min background limit before the browser
+  self-test reported (no result, not a failure). Re-run it on a quieter PC.
 - `px2_twin/web/3d/test_limb_root_twin.py` (not in the targeted list, run because the limb masks changed): the browser
   test fails on the LIMB-ROOT tip patch's distance to the posed limb (p50 0.175 mm > 0.05 at sample 0, far points
   15-17 mm at tip a 27.5-32.7 mm). Nothing here touches the limb pose, the patches or their data (the beam-field masks
