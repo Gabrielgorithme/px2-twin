@@ -420,17 +420,17 @@
      1.0
     ]
    ],
-   "read_s": 2.03,
+   "read_s": 3.39,
    "instances": [
     {
      "name": "A. Cam-1/M4x14-1",
      "transform": [
-      -0.76318452,
-      0.07069111,
-      -0.64230224,
-      -0.63956449,
-      0.05924041,
-      0.76645146,
+      -0.61320751,
+      0.05679931,
+      -0.78787714,
+      -0.78451889,
+      0.07266704,
+      0.61583245,
       0.09223156,
       0.99573759,
       1.6e-07,
@@ -442,12 +442,12 @@
     {
      "name": "A. Cam-1/M4x14-2",
      "transform": [
-      -0.76318452,
-      0.07069111,
-      -0.64230224,
-      -0.63956449,
-      0.05924041,
-      0.76645146,
+      -0.61320751,
+      0.05679931,
+      -0.78787714,
+      -0.78451889,
+      0.07266704,
+      0.61583245,
       0.09223156,
       0.99573759,
       1.6e-07,
@@ -459,12 +459,12 @@
     {
      "name": "A. Cam-1/M4x14-3",
      "transform": [
-      0.76318675,
-      -0.07069111,
-      -0.64229958,
-      -0.63956183,
-      0.05924041,
-      -0.76645368,
+      0.61321025,
+      -0.05679931,
+      -0.78787501,
+      -0.78451675,
+      0.07266704,
+      -0.61583518,
       0.09223156,
       0.99573759,
       1.6e-07,
@@ -476,12 +476,12 @@
     {
      "name": "A. Cam-1/M4x14-4",
      "transform": [
-      0.76318675,
-      -0.07069111,
-      -0.64229958,
-      -0.63956183,
-      0.05924041,
-      -0.76645368,
+      0.61321025,
+      -0.05679931,
+      -0.78787501,
+      -0.78451675,
+      0.07266704,
+      -0.61583518,
       0.09223156,
       0.99573759,
       1.6e-07,
@@ -503,8 +503,8 @@
       -0.99573759,
       1.6e-07,
       -58.95078,
-      -86.25215,
-      63.58338
+      -86.25214,
+      63.58337
      ]
     },
     {
@@ -519,9 +519,9 @@
       0.09223156,
       -0.99573759,
       1.6e-07,
-      -70.89964,
+      -70.89963,
       -87.35892,
-      63.58336
+      63.58335
      ]
     },
     {
@@ -538,7 +538,7 @@
       1.6e-07,
       -58.95064,
       -86.25214,
-      -16.78276
+      -16.78277
      ]
     },
     {
@@ -559,15 +559,15 @@
      ]
     }
    ],
-   "source": "2026-12-12 sync2 read, accepted by CAD-SYNC2-placement"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
   },
   "MirrorExtLimbClamp": {
    "file": "Components/MirrorExtLimbClamp.SLDPRT",
    "config": "Default",
-   "material": "6061-T6 (SS)",
-   "mass_g": 1.893928,
+   "material": "7075-T6 (SN)",
+   "mass_g": 1.971088,
    "volume_mm3": 701.4547,
-   "density_g_cm3": 2.7,
+   "density_g_cm3": 2.81,
    "com_mm": [
     0.0,
     -0.17051,
@@ -605,6 +605,7 @@
      0.0
     ]
    ],
+   "read_s": 3.32,
    "instances": [
     {
      "name": "MirrorA. Cam-3/MirrorExtLimbClamp-1",
@@ -618,9 +619,9 @@
       1.74e-06,
       0.0,
       -1.0,
-      -64.83752,
+      -64.83753,
       -87.75148,
-      32.0003
+      32.00028
      ]
     },
     {
@@ -635,13 +636,13 @@
       1.74e-06,
       0.0,
       -1.0,
-      -64.83749,
+      -64.8375,
       -87.75148,
-      14.8003
+      14.80028
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
   },
   "MirrorM4 Nut": {
    "file": "Fasteners/M4/MirrorM4 Nut.SLDPRT",
@@ -1253,60 +1254,51 @@
    "file": "Components/IgliCoating.SLDPRT",
    "config": "Default",
    "material": "iglidur W300",
-   "mass_g": 1.610787,
-   "volume_mm3": 1299.0219,
+   "mass_g": 1.483097,
+   "volume_mm3": 1196.0459,
    "density_g_cm3": 1.24,
    "com_mm": [
-    -11.62363,
-    142.00722,
+    -11.6107,
+    148.01801,
     0.25
    ],
    "box_mm": [
     [
      -23.0,
-     44.047,
+     53.4,
      -0.0
     ],
     [
      10.6467,
-     249.887,
+     242.087,
      0.5
     ]
    ],
    "cylinders": [
     [
-     1.0,
-     -20.2,
-     44.8867,
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    [
-     1.5,
-     -16.0,
-     49.9,
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    [
      2.1,
      -17.0,
      56.237,
      0.0,
-     -0.0,
+     0.0,
      0.0,
      1.0
     ],
     [
-     3.1,
-     -6.0,
-     51.917,
+     2.133,
+     5.5136,
+     236.7929,
      0.0,
-     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     2.1433,
+     -6.6837,
+     229.536,
+     0.0,
+     0.0,
      0.0,
      1.0
     ],
@@ -1315,11 +1307,12 @@
      -6.0,
      219.157,
      0.0,
-     -0.0,
+     0.0,
      0.0,
      1.0
     ]
    ],
+   "read_s": 4.83,
    "instances": [
     {
      "name": "A. Slider-1/IgliCoating-1",
@@ -1335,7 +1328,7 @@
       0.0,
       -235.88673,
       10.5,
-      0.0
+      -0.0
      ]
     },
     {
@@ -1386,11 +1379,11 @@
       -0.0,
       -235.88673,
       -7.5,
-      0.0
+      -0.0
      ]
     }
    ],
-   "source": "STEP/IgliCoating.step 2026-12-04 07:41 (before Gabriel's 12-04 evening edit); copy data/cad_exports/2026-12-05_CAD-SYNC_raw/IgliCoating_2026-12-04.step sha256 5627d64038ddfd55; read by SolidWorks STEP import; material and density today's (iglidur W300, 1.24); placements today's"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
   },
   "M3 4mm Thick Spacer": {
    "file": "Fasteners/M3/M3 4mm Thick Spacer.SLDPRT",
@@ -4034,23 +4027,23 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 0.37,
+   "read_s": 0.5,
    "instances": [
     {
      "name": "A. Slider-1/SearNeedle-1",
      "transform": [
       1.0,
       0.0,
-      -0.0,
-      -0.0,
+      0.0,
+      0.0,
       0.0,
       -1.0,
-      -0.0,
+      0.0,
       1.0,
       0.0,
-      -200.40171,
-      0.0,
-      0.31813
+      -203.11956,
+      -0.0,
+      1.47225
      ]
     },
     {
@@ -4062,80 +4055,80 @@
       0.64278761,
       0.0,
       -0.76604444,
-      -0.0,
+      0.0,
       1.0,
       0.0,
-      -200.52985,
-      0.0,
-      1.33615
+      -203.35371,
+      -0.0,
+      0.47327
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-3",
      "transform": [
       0.17364818,
-      -0.0,
+      0.0,
       0.98480775,
       0.98480775,
       0.0,
       -0.17364818,
-      -0.0,
+      0.0,
       1.0,
       0.0,
-      -201.28239,
-      0.0,
-      2.03364
+      -202.89093,
+      -0.0,
+      -0.44251
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-4",
      "transform": [
       -0.5,
-      -0.0,
+      0.0,
       0.8660254,
       0.8660254,
       0.0,
       0.5,
-      -0.0,
+      0.0,
       1.0,
       0.0,
-      -202.3072,
+      -201.94778,
       -0.0,
-      2.08422
+      -0.84657
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-5",
      "transform": [
       -0.93969262,
-      -0.0,
+      0.0,
       0.34202014,
       0.34202014,
-      -0.0,
+      0.0,
       0.93969262,
-      -0.0,
+      0.0,
       1.0,
       0.0,
-      -203.12477,
+      -200.96556,
       -0.0,
-      1.46424
+      -0.54985
      ]
     },
     {
      "name": "A. Slider-1/SearNeedle-6",
      "transform": [
       -0.93969262,
-      -0.0,
+      0.0,
       -0.34202014,
       -0.34202014,
-      -0.0,
+      0.0,
       0.93969262,
-      -0.0,
+      0.0,
       1.0,
       0.0,
-      -203.35254,
+      -200.40386,
       -0.0,
-      0.46378
+      0.30881
      ]
     },
     {
@@ -4145,14 +4138,14 @@
       0.0,
       -0.8660254,
       -0.8660254,
-      -0.0,
+      0.0,
       0.5,
-      -0.0,
+      0.0,
       1.0,
       0.0,
-      -202.88394,
-      0.0,
-      -0.44903
+      -200.52552,
+      -0.0,
+      1.32764
      ]
     },
     {
@@ -4162,14 +4155,14 @@
       0.0,
       -0.98480775,
       -0.98480775,
-      -0.0,
+      0.0,
       -0.17364818,
-      -0.0,
+      0.0,
       1.0,
       0.0,
-      -201.93824,
-      0.0,
-      -0.84707
+      -201.27359,
+      -0.0,
+      2.0299
      ]
     },
     {
@@ -4179,18 +4172,18 @@
       0.0,
       -0.64278761,
       -0.64278761,
-      -0.0,
+      0.0,
       -0.76604444,
-      -0.0,
+      0.0,
       1.0,
       0.0,
-      -200.95793,
-      0.0,
-      -0.5441
+      -202.29806,
+      -0.0,
+      2.08702
      ]
     }
    ],
-   "source": "2026-12-12 sync2 read, accepted by CAD-SYNC2-placement"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
   },
   "SearRoller": {
    "file": "Components/SearRoller.SLDPRT",
@@ -5964,10 +5957,10 @@
   "CableKnob": {
    "file": "Components/CableKnob.SLDPRT",
    "config": "Default",
-   "material": "6061-T6 (SS)",
-   "mass_g": 0.796127,
+   "material": "7075-T6 (SN)",
+   "mass_g": 0.828562,
    "volume_mm3": 294.862,
-   "density_g_cm3": 2.7,
+   "density_g_cm3": 2.81,
    "com_mm": [
     -0.0,
     0.0,
@@ -6005,6 +5998,7 @@
      1.0
     ]
    ],
+   "read_s": 1.84,
    "instances": [
     {
      "name": "A. Handles-1/CableKnob-1",
@@ -6018,30 +6012,30 @@
       -1.74e-06,
       -0.0,
       1.0,
-      -190.49619,
+      -190.49621,
       38.49918,
-      18.00017
+      18.00015
      ]
     },
     {
      "name": "A. Handles-1/CableKnob-2",
      "transform": [
       1.0,
-      -0.0,
-      1.74e-06,
       0.0,
+      1.74e-06,
+      -0.0,
       1.0,
       0.0,
       -1.74e-06,
       -0.0,
       1.0,
-      -190.49619,
+      -190.49621,
       -38.59918,
-      18.00017
+      18.00015
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
   },
   "HandleSwivel": {
    "file": "Components/HandleSwivel.SLDPRT",
@@ -6469,10 +6463,10 @@
   "RiserRight": {
    "file": "Components/RiserRight.SLDPRT",
    "config": "Default",
-   "material": "6061-T6 (SS)",
-   "mass_g": 93.261051,
+   "material": "7075-T6 (SN)",
+   "mass_g": 97.060575,
    "volume_mm3": 34541.13,
-   "density_g_cm3": 2.7,
+   "density_g_cm3": 2.81,
    "com_mm": [
     8.39771,
     45.90904,
@@ -6480,16 +6474,17 @@
    ],
    "box_mm": [
     [
-     -43.283,
-     -22.8985,
-     -7.7
+     -41.8,
+     0.25,
+     -6.2
     ],
     [
-     68.2336,
-     90.6999,
-     8.5
+     66.0499,
+     87.8046,
+     7.0559
     ]
    ],
+   "read_s": 0.32,
    "instances": [
     {
      "name": "A. Riser-1/RiserRight-1",
@@ -6503,21 +6498,21 @@
       -1.74e-06,
       -0.0,
       1.0,
-      -277.44363,
+      -277.44364,
       -0.05,
-      22.99993
+      22.99991
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
   },
   "RiserLeft": {
    "file": "Components/RiserLeft.SLDPRT",
    "config": "Default",
-   "material": "6061-T6 (SS)",
-   "mass_g": 93.26021,
+   "material": "7075-T6 (SN)",
+   "mass_g": 97.0597,
    "volume_mm3": 34540.8184,
-   "density_g_cm3": 2.7,
+   "density_g_cm3": 2.81,
    "com_mm": [
     8.39776,
     -45.90923,
@@ -6526,15 +6521,16 @@
    "box_mm": [
     [
      -41.8,
-     -88.1073,
-     -7.7
+     -87.8046,
+     -6.2
     ],
     [
      66.0499,
      -0.25,
-     8.5
+     7.0559
     ]
    ],
+   "read_s": 0.35,
    "instances": [
     {
      "name": "A. Riser-1/RiserLeft-1",
@@ -6548,13 +6544,13 @@
       -1.74e-06,
       -0.0,
       1.0,
-      -277.44363,
+      -277.44364,
       -0.05,
-      22.99993
+      22.99991
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
   },
   "RearLimbHolder": {
    "file": "Components/RearLimbHolder.SLDPRT",
@@ -7321,12 +7317,12 @@
    "file": "Components/25mm Limb.SLDPRT",
    "config": "Default",
    "material": "GFRP UD glass-epoxy (bow limb)",
-   "mass_g": 78.749318,
-   "volume_mm3": 41447.0097,
+   "mass_g": 78.943949,
+   "volume_mm3": 41549.4467,
    "density_g_cm3": 1.9,
    "com_mm": [
-    -141.38323,
-    -16.62064,
+    -141.32948,
+    -16.10346,
     -0.00013
    ],
    "box_mm": [
@@ -7337,7 +7333,7 @@
     ],
     [
      0.0,
-     2.5,
+     4.2024,
      15.0
     ]
    ],
@@ -7371,11 +7367,29 @@
     ],
     [
      2.5,
+     -6.4726,
+     25.1242,
+     -12.5,
+     0.96838,
+     0.24948,
+     -0.0
+    ],
+    [
+     2.5,
+     -6.4726,
+     25.1242,
+     12.5,
+     0.96838,
+     0.24948,
+     -0.0
+    ],
+    [
+     2.5,
      0.0,
      0.0,
      -12.5,
      1.0,
-     0.0,
+     -0.0,
      -0.0
     ],
     [
@@ -7384,10 +7398,11 @@
      -0.0,
      12.5,
      1.0,
-     0.0,
+     -0.0,
      -0.0
     ]
    ],
+   "read_s": 6.29,
    "instances": [
     {
      "name": "A. Riser-1/25mm Limb-1",
@@ -7401,9 +7416,9 @@
       1.74e-06,
       0.0,
       -1.0,
-      -342.45827,
+      -342.45828,
       57.72893,
-      44.99982
+      44.9998
      ]
     },
     {
@@ -7418,9 +7433,9 @@
       1.74e-06,
       0.0,
       -1.0,
-      -342.45819,
+      -342.45821,
       57.72893,
-      1.79982
+      1.7998
      ]
     },
     {
@@ -7435,9 +7450,9 @@
       -1.74e-06,
       -0.0,
       1.0,
-      -342.45827,
+      -342.45828,
       -57.82893,
-      44.99982
+      44.9998
      ]
     },
     {
@@ -7452,13 +7467,13 @@
       -1.74e-06,
       -0.0,
       1.0,
-      -342.45819,
+      -342.45821,
       -57.82893,
-      1.79982
+      1.7998
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
   },
   "M4x18": {
    "file": "Fasteners/M4/M4x18.SLDPRT",
@@ -8477,10 +8492,10 @@
   "ExtLimbClamp": {
    "file": "Components/ExtLimbClamp.SLDPRT",
    "config": "Default",
-   "material": "6061-T6 (SS)",
-   "mass_g": 1.893928,
+   "material": "7075-T6 (SN)",
+   "mass_g": 1.971088,
    "volume_mm3": 701.4547,
-   "density_g_cm3": 2.7,
+   "density_g_cm3": 2.81,
    "com_mm": [
     0.0,
     -0.17051,
@@ -8518,6 +8533,7 @@
      -0.0
     ]
    ],
+   "read_s": 2.96,
    "instances": [
     {
      "name": "A. Cam-1/ExtLimbClamp-1",
@@ -8531,9 +8547,9 @@
       -1.74e-06,
       -0.0,
       1.0,
-      -64.83752,
+      -64.83753,
       87.65148,
-      32.0003
+      32.00028
      ]
     },
     {
@@ -8548,13 +8564,13 @@
       -1.74e-06,
       -0.0,
       1.0,
-      -64.83749,
+      -64.8375,
       87.65148,
-      14.8003
+      14.80028
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
   },
   "6X25": {
    "file": "Bearings/6X25.SLDPRT",
@@ -8963,27 +8979,27 @@
    "dims": {
     "D6@Sketch1": 86.4
    },
-   "read_s": 12.07,
+   "read_s": 14.47,
    "instances": [
     {
      "name": "A. Arm-1/PlateArm-1",
      "transform": [
-      0.99251802,
+      0.99251777,
       0.0,
-      -0.1220982,
-      0.1220982,
+      -0.12210026,
+      0.12210026,
       0.0,
-      0.99251802,
+      0.99251777,
       0.0,
       -1.0,
       0.0,
-      -119.22097,
+      -119.221,
       6.5,
-      -7.61395
+      -7.61418
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-placement"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
   },
   "PlateArm_ M": {
    "file": "Components/PlateArm_ M.SLDPRT",
@@ -9086,27 +9102,27 @@
    "dims": {
     "D6@Sketch1": null
    },
-   "read_s": 11.36,
+   "read_s": 16.88,
    "instances": [
     {
      "name": "A. Arm-1/PlateArm_ M-1",
      "transform": [
-      0.99251802,
+      0.99251777,
       0.0,
-      -0.1220982,
-      0.1220982,
+      -0.12210026,
+      0.12210026,
       0.0,
-      0.99251802,
+      0.99251777,
       0.0,
       -1.0,
       0.0,
-      -119.22097,
+      -119.221,
       -8.5,
-      -7.61395
+      -7.61418
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-placement"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
   },
   "ArmSpacer": {
    "file": "Components/ArmSpacer.SLDPRT",
@@ -9161,27 +9177,27 @@
      -0.0
     ]
    ],
-   "read_s": 1.48,
+   "read_s": 2.02,
    "instances": [
     {
      "name": "A. Arm-1/ArmSpacer-1",
      "transform": [
-      0.99251802,
+      0.99251777,
       0.0,
-      -0.1220982,
-      0.1220982,
+      -0.12210026,
+      0.12210026,
       0.0,
-      0.99251802,
+      0.99251777,
       0.0,
       -1.0,
       0.0,
-      -125.40825,
+      -125.40822,
       14.89285,
-      22.86511
+      22.86489
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-placement"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
   },
   "PlateMidarmV2": {
    "file": "Components/PlateMidarmV2.SLDPRT",
@@ -9257,27 +9273,27 @@
    "dims": {
     "D14@Sketch1": 125.4
    },
-   "read_s": 7.97,
+   "read_s": 3.98,
    "instances": [
     {
      "name": "A. Arm-1/PlateMidarmV2-2",
      "transform": [
-      -0.9935994,
+      -0.99359921,
       -0.0,
-      -0.11296124,
-      0.11296124,
+      -0.11296287,
+      0.11296287,
       -0.0,
-      -0.9935994,
+      -0.99359921,
       -0.0,
       -1.0,
       0.0,
-      -74.1326,
+      -74.13263,
       5.5,
-      3.23013
+      3.23007
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-midarm-scan"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
   },
   "PlateMidarmV2_M": {
    "file": "Components/PlateMidarmV2_M.SLDPRT",
@@ -9371,35 +9387,35 @@
    "dims": {
     "D14@Sketch1": null
    },
-   "read_s": 8.19,
+   "read_s": 4.57,
    "instances": [
     {
      "name": "A. Arm-1/PlateMidarmV2_M-1",
      "transform": [
-      -0.9935994,
+      -0.99359921,
       -0.0,
-      -0.11296124,
-      0.11296124,
+      -0.11296287,
+      0.11296287,
       -0.0,
-      -0.9935994,
+      -0.99359921,
       -0.0,
       -1.0,
       0.0,
-      -42.13923,
+      -42.13918,
       13.01828,
       -51.6749
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-midarm-scan"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
   },
   "LoadCableP_ext": {
    "file": "Components/Strings/LoadCableP_ext.SLDPRT",
    "config": "Default",
-   "material": null,
-   "mass_g": 1.212354,
+   "material": "Dyneema (UHMWPE fibre)",
+   "mass_g": 1.182045,
    "volume_mm3": 1212.3542,
-   "density_g_cm3": 1.0,
+   "density_g_cm3": 0.975,
    "com_mm": [
     -124.86472,
     60.94184,
@@ -9417,7 +9433,7 @@
      22.3987
     ]
    ],
-   "read_s": 0.37,
+   "read_s": 0.31,
    "instances": [
     {
      "name": "A. Strings-1/LoadCableP_ext-1",
@@ -9437,15 +9453,15 @@
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-cosmetic"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
   },
   "LoadPrimaryString_ext": {
    "file": "Components/Strings/LoadPrimaryString_ext.SLDPRT",
    "config": "Default",
-   "material": null,
-   "mass_g": 2.800816,
+   "material": "Dyneema (UHMWPE fibre)",
+   "mass_g": 2.730796,
    "volume_mm3": 2800.816,
-   "density_g_cm3": 1.0,
+   "density_g_cm3": 0.975,
    "com_mm": [
     -85.03965,
     2e-05,
@@ -9463,7 +9479,7 @@
      26.7537
     ]
    ],
-   "read_s": 0.71,
+   "read_s": 0.46,
    "instances": [
     {
      "name": "A. Strings-1/LoadPrimaryString_ext-1",
@@ -9483,15 +9499,15 @@
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-cosmetic"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
   },
   "LoadCableM_ext": {
    "file": "Components/Strings/LoadCableM_ext.SLDPRT",
    "config": "Default",
-   "material": null,
-   "mass_g": 1.212188,
+   "material": "Dyneema (UHMWPE fibre)",
+   "mass_g": 1.181883,
    "volume_mm3": 1212.188,
-   "density_g_cm3": 1.0,
+   "density_g_cm3": 0.975,
    "com_mm": [
     -124.86391,
     -60.98951,
@@ -9509,7 +9525,7 @@
      22.3987
     ]
    ],
-   "read_s": 3.45,
+   "read_s": 0.37,
    "instances": [
     {
      "name": "A. Strings-1/LoadCableM_ext-1",
@@ -9529,7 +9545,7 @@
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-SYNC2-cosmetic"
+   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH"
   },
   "M2x4 SetScrew": {
    "file": "Fasteners/M2/M2x4 SetScrew.SLDPRT",
@@ -10008,5 +10024,5 @@
    "source": "2026-12-12 sync read, accepted by BOLT-VANES"
   }
  },
- "updated": "2026-12-12"
+ "updated": "2026-12-14"
 }
