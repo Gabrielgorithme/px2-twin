@@ -132,11 +132,10 @@ as a custom made part."
   2.16 with 12.9); the 2 mm handle tips beside the cross screw would tear out in an unstopped dry fire in 6061 (0.84)
   and in wood even in a normal shot (0.1), so wooden side handles would need that tip changed. No task changes the
   mount; SAFE-SOURCE keeps the cross screw where it is.
-  - **If the side handles go wood (Gabriel 12-14): "I was thinking to have the through screw in the wood be
-    decorative".** Then the cross screw must carry nothing: its holes in the wood tips are oversized (about +1 mm) or
-    slotted along the bow's axis, so the screw can't bear on the wood when the Tensioner is pulled forward, and the two
-    riser screws carry the whole cable load (HANDLES option B numbers, 12.9 recommended there). A task that designs the
-    wood handles checks that the clearance exceeds the Tensioner's forward movement at the worst dry fire.
+  - **No decorative cross screw (Gabriel 12-14):** "Let's just give up on the decorative screw, even with a slotted
+    hole I don't want a nut and screw head rubbing". So with metal side handles the mount stays as is; if the side
+    handles go wood, the front cross screw is dropped and the two riser screws carry the load alone (HANDLES option B:
+    2.5 shot, 2.16 dry fire with 12.9).
 - **No bolt-blocked latch (Gabriel 12-14):** DRY-FIX option (a) mentioned one ("small parts, about 3 g"), never designed.
   Gabriel: "Bolt locked latch : I don't see how this system could be simple". Not pursued; dry fires stay rare by
   handling, and DRY-FIX's "nothing breaks" result stands.
