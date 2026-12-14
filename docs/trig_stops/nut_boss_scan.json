@@ -1,0 +1,222 @@
+[
+ {
+  "c_B": [
+   -192.0,
+   22.4
+  ],
+  "d_sleeve": 6.5,
+  "d_pin": 3.0,
+  "angle_sleeve": 42.848,
+  "angle_bare": 56.325,
+  "angle_closing": null,
+  "clear": {
+   "tensioner": 6.898,
+   "midarm": 10.227,
+   "trigger_sweep": 15.71,
+   "pin_C": 21.453,
+   "pin_D": 14.833,
+   "sear_sweep_to_-48": 0.213,
+   "sear_sleeve_new": 6.494
+  },
+  "boss_top_z_for_wall_1.5": 25.4,
+  "boss_top_z_for_wall_2.0": 25.9
+ },
+ {
+  "c_B": [
+   -192.2,
+   22.2
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "angle_sleeve": 42.828,
+  "angle_bare": 54.465,
+  "angle_closing": null,
+  "clear": {
+   "tensioner": 6.925,
+   "midarm": 10.349,
+   "trigger_sweep": 15.679,
+   "pin_C": 21.445,
+   "pin_D": 14.806,
+   "sear_sweep_to_-48": 0.219,
+   "sear_sleeve_new": 6.463
+  },
+  "boss_top_z_for_wall_1.5": 25.2,
+  "boss_top_z_for_wall_2.0": 25.7
+ },
+ {
+  "c_B": [
+   -192.0,
+   22.2
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "angle_sleeve": 43.308,
+  "angle_bare": 54.665,
+  "angle_closing": null,
+  "clear": {
+   "tensioner": 7.124,
+   "midarm": 10.287,
+   "trigger_sweep": 15.804,
+   "pin_C": 21.632,
+   "pin_D": 14.975,
+   "sear_sweep_to_-48": 0.27,
+   "sear_sleeve_new": 6.621
+  },
+  "boss_top_z_for_wall_1.5": 25.2,
+  "boss_top_z_for_wall_2.0": 25.7
+ },
+ {
+  "c_B": [
+   -191.8,
+   22.2
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "angle_sleeve": 43.867,
+  "angle_bare": 55.045,
+  "angle_closing": null,
+  "clear": {
+   "tensioner": 7.322,
+   "midarm": 10.224,
+   "trigger_sweep": 15.93,
+   "pin_C": 21.819,
+   "pin_D": 15.144,
+   "sear_sweep_to_-48": 0.324,
+   "sear_sleeve_new": 6.78
+  },
+  "boss_top_z_for_wall_1.5": 25.2,
+  "boss_top_z_for_wall_2.0": 25.7
+ },
+ {
+  "c_B": [
+   -192.6,
+   22.4
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "angle_sleeve": 43.648,
+  "angle_bare": 57.025,
+  "angle_closing": null,
+  "clear": {
+   "tensioner": 6.554,
+   "midarm": 10.664,
+   "trigger_sweep": 15.592,
+   "pin_C": 21.144,
+   "pin_D": 14.583,
+   "sear_sweep_to_-48": 0.32,
+   "sear_sleeve_new": 6.279
+  },
+  "boss_top_z_for_wall_1.5": 25.4,
+  "boss_top_z_for_wall_2.0": 25.9
+ },
+ {
+  "c_B": [
+   -192.4,
+   22.4
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "angle_sleeve": 43.907,
+  "angle_bare": 56.445,
+  "angle_closing": null,
+  "clear": {
+   "tensioner": 6.752,
+   "midarm": 10.601,
+   "trigger_sweep": 15.713,
+   "pin_C": 21.33,
+   "pin_D": 14.749,
+   "sear_sweep_to_-48": 0.365,
+   "sear_sleeve_new": 6.433
+  },
+  "boss_top_z_for_wall_1.5": 25.4,
+  "boss_top_z_for_wall_2.0": 25.9
+ },
+ {
+  "c_B": [
+   -192.2,
+   22.4
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "angle_sleeve": 44.267,
+  "angle_bare": 56.285,
+  "angle_closing": null,
+  "clear": {
+   "tensioner": 6.95,
+   "midarm": 10.539,
+   "trigger_sweep": 15.836,
+   "pin_C": 21.516,
+   "pin_D": 14.916,
+   "sear_sweep_to_-48": 0.412,
+   "sear_sleeve_new": 6.588
+  },
+  "boss_top_z_for_wall_1.5": 25.4,
+  "boss_top_z_for_wall_2.0": 25.9
+ },
+ {
+  "c_B": [
+   -192.0,
+   22.4
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "angle_sleeve": 44.687,
+  "angle_bare": 56.325,
+  "angle_closing": null,
+  "clear": {
+   "tensioner": 7.148,
+   "midarm": 10.477,
+   "trigger_sweep": 15.96,
+   "pin_C": 21.703,
+   "pin_D": 15.083,
+   "sear_sweep_to_-48": 0.463,
+   "sear_sleeve_new": 6.744
+  },
+  "boss_top_z_for_wall_1.5": 25.4,
+  "boss_top_z_for_wall_2.0": 25.9
+ },
+ {
+  "c_B": [
+   -191.8,
+   22.4
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "angle_sleeve": 45.207,
+  "angle_bare": 56.585,
+  "angle_closing": null,
+  "clear": {
+   "tensioner": 7.347,
+   "midarm": 10.414,
+   "trigger_sweep": 16.085,
+   "pin_C": 21.89,
+   "pin_D": 15.251,
+   "sear_sweep_to_-48": 0.516,
+   "sear_sleeve_new": 6.902
+  },
+  "boss_top_z_for_wall_1.5": 25.4,
+  "boss_top_z_for_wall_2.0": 25.9
+ },
+ {
+  "c_B": [
+   -191.6,
+   22.4
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "angle_sleeve": 45.807,
+  "angle_bare": 57.005,
+  "angle_closing": null,
+  "clear": {
+   "tensioner": 7.545,
+   "midarm": 10.352,
+   "trigger_sweep": 16.211,
+   "pin_C": 22.077,
+   "pin_D": 15.42,
+   "sear_sweep_to_-48": 0.572,
+   "sear_sleeve_new": 7.06
+  },
+  "boss_top_z_for_wall_1.5": 25.4,
+  "boss_top_z_for_wall_2.0": 25.9
+ }
+]

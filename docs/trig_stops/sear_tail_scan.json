@@ -1,0 +1,1562 @@
+[
+ {
+  "c_B": [
+   -190.5,
+   5.5
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -32.541,
+  "arm_mm": 2.775,
+  "contact_B": [
+   -193.409,
+   6.225
+  ],
+  "lig_min": -0.341,
+  "clear": {
+   "tensioner": 14.616,
+   "midarm": 0.0,
+   "trigger_sweep": 3.93,
+   "pin_C": 22.637,
+   "nut_sweep": 0.429,
+   "spring_coil": 12.969,
+   "spring_leg_sweep": 7.468,
+   "pin_D": 14.668
+  },
+  "worst": "midarm",
+  "score": -1.841
+ },
+ {
+  "c_B": [
+   -190.5,
+   5.25
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -33.426,
+  "arm_mm": 3.465,
+  "contact_B": [
+   -193.457,
+   5.746
+  ],
+  "lig_min": -0.466,
+  "clear": {
+   "tensioner": 14.796,
+   "midarm": 0.0,
+   "trigger_sweep": 3.801,
+   "pin_C": 22.711,
+   "nut_sweep": 0.66,
+   "spring_coil": 13.057,
+   "spring_leg_sweep": 7.557,
+   "pin_D": 14.757
+  },
+  "worst": "midarm",
+  "score": -1.966
+ },
+ {
+  "c_B": [
+   -190.5,
+   5.0
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -33.967,
+  "arm_mm": 4.136,
+  "contact_B": [
+   -193.485,
+   5.265
+  ],
+  "lig_min": -0.591,
+  "clear": {
+   "tensioner": 14.976,
+   "midarm": 0.0,
+   "trigger_sweep": 3.678,
+   "pin_C": 22.786,
+   "nut_sweep": 0.89,
+   "spring_coil": 13.149,
+   "spring_leg_sweep": 7.648,
+   "pin_D": 14.848
+  },
+  "worst": "midarm",
+  "score": -2.091
+ },
+ {
+  "c_B": [
+   -190.5,
+   4.75
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -34.262,
+  "arm_mm": 4.412,
+  "contact_B": [
+   -193.486,
+   5.0
+  ],
+  "lig_min": -0.716,
+  "clear": {
+   "tensioner": 15.156,
+   "midarm": 0.0,
+   "trigger_sweep": 3.563,
+   "pin_C": 22.864,
+   "nut_sweep": 1.122,
+   "spring_coil": 13.242,
+   "spring_leg_sweep": 7.742,
+   "pin_D": 14.942
+  },
+  "worst": "midarm",
+  "score": -2.216
+ },
+ {
+  "c_B": [
+   -190.0,
+   5.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.197,
+  "arm_mm": 2.616,
+  "contact_B": [
+   -193.389,
+   6.367
+  ],
+  "lig_min": -0.774,
+  "clear": {
+   "tensioner": 14.459,
+   "midarm": 0.0,
+   "trigger_sweep": 3.859,
+   "pin_C": 22.616,
+   "nut_sweep": 0.0,
+   "spring_coil": 12.938,
+   "spring_leg_sweep": 7.438,
+   "pin_D": 14.638
+  },
+  "worst": "midarm",
+  "score": -2.274
+ },
+ {
+  "c_B": [
+   -190.5,
+   4.5
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -34.361,
+  "arm_mm": 4.96,
+  "contact_B": [
+   -193.495,
+   4.578
+  ],
+  "lig_min": -0.841,
+  "clear": {
+   "tensioner": 15.339,
+   "midarm": 0.0,
+   "trigger_sweep": 3.456,
+   "pin_C": 22.943,
+   "nut_sweep": 1.354,
+   "spring_coil": 13.34,
+   "spring_leg_sweep": 7.84,
+   "pin_D": 15.04
+  },
+  "worst": "midarm",
+  "score": -2.341
+ },
+ {
+  "c_B": [
+   -190.0,
+   5.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.328,
+  "arm_mm": 3.337,
+  "contact_B": [
+   -193.444,
+   5.854
+  ],
+  "lig_min": -0.899,
+  "clear": {
+   "tensioner": 14.641,
+   "midarm": 0.0,
+   "trigger_sweep": 3.737,
+   "pin_C": 22.688,
+   "nut_sweep": 0.0,
+   "spring_coil": 13.024,
+   "spring_leg_sweep": 7.524,
+   "pin_D": 14.724
+  },
+  "worst": "midarm",
+  "score": -2.399
+ },
+ {
+  "c_B": [
+   -190.5,
+   4.25
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -34.361,
+  "arm_mm": 5.55,
+  "contact_B": [
+   -193.494,
+   4.119
+  ],
+  "lig_min": -0.966,
+  "clear": {
+   "tensioner": 15.522,
+   "midarm": 0.0,
+   "trigger_sweep": 3.357,
+   "pin_C": 23.025,
+   "nut_sweep": 1.588,
+   "spring_coil": 13.439,
+   "spring_leg_sweep": 7.939,
+   "pin_D": 15.14
+  },
+  "worst": "midarm",
+  "score": -2.466
+ },
+ {
+  "c_B": [
+   -190.0,
+   5.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.967,
+  "arm_mm": 4.092,
+  "contact_B": [
+   -193.481,
+   5.309
+  ],
+  "lig_min": -1.024,
+  "clear": {
+   "tensioner": 14.823,
+   "midarm": 0.0,
+   "trigger_sweep": 3.622,
+   "pin_C": 22.763,
+   "nut_sweep": 0.21,
+   "spring_coil": 13.113,
+   "spring_leg_sweep": 7.613,
+   "pin_D": 14.813
+  },
+  "worst": "midarm",
+  "score": -2.524
+ },
+ {
+  "c_B": [
+   -190.5,
+   4.0
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -34.262,
+  "arm_mm": 5.792,
+  "contact_B": [
+   -193.493,
+   3.874
+  ],
+  "lig_min": -1.091,
+  "clear": {
+   "tensioner": 15.707,
+   "midarm": 0.0,
+   "trigger_sweep": 3.266,
+   "pin_C": 23.109,
+   "nut_sweep": 1.821,
+   "spring_coil": 13.542,
+   "spring_leg_sweep": 8.042,
+   "pin_D": 15.242
+  },
+  "worst": "midarm",
+  "score": -2.591
+ },
+ {
+  "c_B": [
+   -190.0,
+   4.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.262,
+  "arm_mm": 4.371,
+  "contact_B": [
+   -193.483,
+   5.041
+  ],
+  "lig_min": -1.149,
+  "clear": {
+   "tensioner": 15.003,
+   "midarm": 0.0,
+   "trigger_sweep": 3.515,
+   "pin_C": 22.839,
+   "nut_sweep": 0.445,
+   "spring_coil": 13.206,
+   "spring_leg_sweep": 7.705,
+   "pin_D": 14.905
+  },
+  "worst": "midarm",
+  "score": -2.649
+ },
+ {
+  "c_B": [
+   -190.5,
+   3.75
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -34.115,
+  "arm_mm": 6.332,
+  "contact_B": [
+   -193.476,
+   3.431
+  ],
+  "lig_min": -1.216,
+  "clear": {
+   "tensioner": 15.894,
+   "midarm": 0.0,
+   "trigger_sweep": 3.106,
+   "pin_C": 23.195,
+   "nut_sweep": 2.055,
+   "spring_coil": 13.647,
+   "spring_leg_sweep": 8.147,
+   "pin_D": 15.347
+  },
+  "worst": "midarm",
+  "score": -2.716
+ },
+ {
+  "c_B": [
+   -190.0,
+   4.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.361,
+  "arm_mm": 4.947,
+  "contact_B": [
+   -193.495,
+   4.591
+  ],
+  "lig_min": -1.274,
+  "clear": {
+   "tensioner": 15.183,
+   "midarm": 0.0,
+   "trigger_sweep": 3.414,
+   "pin_C": 22.917,
+   "nut_sweep": 0.681,
+   "spring_coil": 13.3,
+   "spring_leg_sweep": 7.8,
+   "pin_D": 15.0
+  },
+  "worst": "midarm",
+  "score": -2.774
+ },
+ {
+  "c_B": [
+   -190.5,
+   3.5
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -33.869,
+  "arm_mm": 6.562,
+  "contact_B": [
+   -193.479,
+   3.194
+  ],
+  "lig_min": -1.341,
+  "clear": {
+   "tensioner": 16.081,
+   "midarm": 0.0,
+   "trigger_sweep": 2.903,
+   "pin_C": 23.283,
+   "nut_sweep": 2.291,
+   "spring_coil": 13.755,
+   "spring_leg_sweep": 8.255,
+   "pin_D": 15.455
+  },
+  "worst": "midarm",
+  "score": -2.841
+ },
+ {
+  "c_B": [
+   -190.0,
+   4.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.361,
+  "arm_mm": 5.572,
+  "contact_B": [
+   -193.493,
+   4.097
+  ],
+  "lig_min": -1.399,
+  "clear": {
+   "tensioner": 15.363,
+   "midarm": 0.0,
+   "trigger_sweep": 3.304,
+   "pin_C": 22.998,
+   "nut_sweep": 0.917,
+   "spring_coil": 13.398,
+   "spring_leg_sweep": 7.898,
+   "pin_D": 15.098
+  },
+  "worst": "midarm",
+  "score": -2.899
+ },
+ {
+  "c_B": [
+   -190.5,
+   3.25
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -33.574,
+  "arm_mm": 7.044,
+  "contact_B": [
+   -193.457,
+   2.773
+  ],
+  "lig_min": -1.466,
+  "clear": {
+   "tensioner": 16.271,
+   "midarm": 0.0,
+   "trigger_sweep": 2.704,
+   "pin_C": 23.373,
+   "nut_sweep": 2.526,
+   "spring_coil": 13.866,
+   "spring_leg_sweep": 8.366,
+   "pin_D": 15.566
+  },
+  "worst": "midarm",
+  "score": -2.966
+ },
+ {
+  "c_B": [
+   -194.75,
+   -7.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.098,
+  "arm_mm": 2.786,
+  "contact_B": [
+   -195.447,
+   -4.322
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.45,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 25.341,
+   "nut_sweep": 13.816,
+   "spring_coil": 17.583,
+   "spring_leg_sweep": 12.887,
+   "pin_D": 19.283
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -194.5,
+   -7.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.18,
+  "arm_mm": 2.865,
+  "contact_B": [
+   -195.261,
+   -4.337
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.528,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 25.52,
+   "nut_sweep": 13.73,
+   "spring_coil": 17.723,
+   "spring_leg_sweep": 12.991,
+   "pin_D": 19.423
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -194.25,
+   -7.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.311,
+  "arm_mm": 2.96,
+  "contact_B": [
+   -195.079,
+   -4.353
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.608,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 25.699,
+   "nut_sweep": 13.647,
+   "spring_coil": 17.865,
+   "spring_leg_sweep": 13.098,
+   "pin_D": 19.565
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -193.75,
+   -7.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.738,
+  "arm_mm": 4.157,
+  "contact_B": [
+   -194.925,
+   -4.206
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.539,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 25.89,
+   "nut_sweep": 13.249,
+   "spring_coil": 17.952,
+   "spring_leg_sweep": 13.098,
+   "pin_D": 19.652
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -193.5,
+   -7.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.918,
+  "arm_mm": 4.266,
+  "contact_B": [
+   -194.743,
+   -4.231
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.625,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 26.074,
+   "nut_sweep": 13.172,
+   "spring_coil": 18.1,
+   "spring_leg_sweep": 13.215,
+   "pin_D": 19.8
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -193.25,
+   -7.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.344,
+  "arm_mm": 5.605,
+  "contact_B": [
+   -194.819,
+   -4.125
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.481,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 26.09,
+   "nut_sweep": 12.858,
+   "spring_coil": 18.052,
+   "spring_leg_sweep": 13.116,
+   "pin_D": 19.752
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -193.0,
+   -7.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.525,
+  "arm_mm": 5.214,
+  "contact_B": [
+   -194.536,
+   -4.109
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.573,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 26.277,
+   "nut_sweep": 12.785,
+   "spring_coil": 18.204,
+   "spring_leg_sweep": 13.241,
+   "pin_D": 19.904
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -192.75,
+   -7.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.754,
+  "arm_mm": 4.8,
+  "contact_B": [
+   -194.25,
+   -4.091
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.666,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 26.464,
+   "nut_sweep": 12.714,
+   "spring_coil": 18.359,
+   "spring_leg_sweep": 13.368,
+   "pin_D": 20.059
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -192.75,
+   -7.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.541,
+  "arm_mm": 6.16,
+  "contact_B": [
+   -194.533,
+   -3.996
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.435,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 26.299,
+   "nut_sweep": 12.474,
+   "spring_coil": 18.164,
+   "spring_leg_sweep": 13.153,
+   "pin_D": 19.863
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -192.5,
+   -7.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.721,
+  "arm_mm": 6.115,
+  "contact_B": [
+   -194.316,
+   -4.014
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.531,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 26.489,
+   "nut_sweep": 12.405,
+   "spring_coil": 18.32,
+   "spring_leg_sweep": 13.284,
+   "pin_D": 20.02
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -192.25,
+   -7.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.951,
+  "arm_mm": 5.676,
+  "contact_B": [
+   -194.024,
+   -3.987
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.629,
+   "midarm": 0.0,
+   "trigger_sweep": 0.005,
+   "pin_C": 26.679,
+   "nut_sweep": 12.339,
+   "spring_coil": 18.479,
+   "spring_leg_sweep": 13.417,
+   "pin_D": 20.179
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -192.25,
+   -6.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.033,
+  "arm_mm": 6.746,
+  "contact_B": [
+   -194.252,
+   -3.883
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.4,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 26.518,
+   "nut_sweep": 12.097,
+   "spring_coil": 18.288,
+   "spring_leg_sweep": 13.208,
+   "pin_D": 19.988
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -192.0,
+   -6.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.262,
+  "arm_mm": 6.649,
+  "contact_B": [
+   -194.022,
+   -3.897
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.501,
+   "midarm": 0.0,
+   "trigger_sweep": 0.106,
+   "pin_C": 26.709,
+   "nut_sweep": 12.032,
+   "spring_coil": 18.449,
+   "spring_leg_sweep": 13.345,
+   "pin_D": 20.149
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -192.0,
+   -6.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.639,
+  "arm_mm": 7.274,
+  "contact_B": [
+   -194.164,
+   -3.758
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.273,
+   "midarm": 0.0,
+   "trigger_sweep": 0.0,
+   "pin_C": 26.55,
+   "nut_sweep": 11.791,
+   "spring_coil": 18.259,
+   "spring_leg_sweep": 13.138,
+   "pin_D": 19.959
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -191.75,
+   -6.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.869,
+  "arm_mm": 7.305,
+  "contact_B": [
+   -193.955,
+   -3.792
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.377,
+   "midarm": 0.0,
+   "trigger_sweep": 0.211,
+   "pin_C": 26.744,
+   "nut_sweep": 11.727,
+   "spring_coil": 18.424,
+   "spring_leg_sweep": 13.28,
+   "pin_D": 20.124
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -191.75,
+   -6.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.393,
+  "arm_mm": 7.81,
+  "contact_B": [
+   -194.079,
+   -3.645
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.15,
+   "midarm": 0.0,
+   "trigger_sweep": 0.097,
+   "pin_C": 26.587,
+   "nut_sweep": 11.485,
+   "spring_coil": 18.236,
+   "spring_leg_sweep": 13.076,
+   "pin_D": 19.936
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -191.5,
+   -6.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.623,
+  "arm_mm": 7.803,
+  "contact_B": [
+   -193.861,
+   -3.674
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.257,
+   "midarm": 0.0,
+   "trigger_sweep": 0.32,
+   "pin_C": 26.782,
+   "nut_sweep": 11.425,
+   "spring_coil": 18.403,
+   "spring_leg_sweep": 13.222,
+   "pin_D": 20.103
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -191.5,
+   -6.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.344,
+  "arm_mm": 8.361,
+  "contact_B": [
+   -193.989,
+   -3.553
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.031,
+   "midarm": 0.0,
+   "trigger_sweep": 0.209,
+   "pin_C": 26.627,
+   "nut_sweep": 11.182,
+   "spring_coil": 18.218,
+   "spring_leg_sweep": 13.021,
+   "pin_D": 19.918
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -191.25,
+   -6.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.902,
+  "arm_mm": 7.37,
+  "contact_B": [
+   -193.565,
+   -3.636
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.366,
+   "midarm": 0.0,
+   "trigger_sweep": 0.543,
+   "pin_C": 26.978,
+   "nut_sweep": 11.368,
+   "spring_coil": 18.572,
+   "spring_leg_sweep": 13.37,
+   "pin_D": 20.272
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -191.25,
+   -6.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.574,
+  "arm_mm": 8.123,
+  "contact_B": [
+   -193.728,
+   -3.542
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.141,
+   "midarm": 0.0,
+   "trigger_sweep": 0.433,
+   "pin_C": 26.824,
+   "nut_sweep": 11.124,
+   "spring_coil": 18.388,
+   "spring_leg_sweep": 13.171,
+   "pin_D": 20.088
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -191.25,
+   -5.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.393,
+  "arm_mm": 8.702,
+  "contact_B": [
+   -193.862,
+   -3.434
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.917,
+   "midarm": 0.0,
+   "trigger_sweep": 0.324,
+   "pin_C": 26.672,
+   "nut_sweep": 10.88,
+   "spring_coil": 18.206,
+   "spring_leg_sweep": 12.972,
+   "pin_D": 19.906
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -191.0,
+   -6.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.803,
+  "arm_mm": 7.744,
+  "contact_B": [
+   -193.447,
+   -3.502
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.252,
+   "midarm": 0.0,
+   "trigger_sweep": 0.659,
+   "pin_C": 27.022,
+   "nut_sweep": 11.071,
+   "spring_coil": 18.559,
+   "spring_leg_sweep": 13.323,
+   "pin_D": 20.259
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -191.0,
+   -5.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.623,
+  "arm_mm": 8.355,
+  "contact_B": [
+   -193.583,
+   -3.397
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.029,
+   "midarm": 0.0,
+   "trigger_sweep": 0.551,
+   "pin_C": 26.871,
+   "nut_sweep": 10.826,
+   "spring_coil": 18.378,
+   "spring_leg_sweep": 13.126,
+   "pin_D": 20.078
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -191.0,
+   -5.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.541,
+  "arm_mm": 8.844,
+  "contact_B": [
+   -193.701,
+   -3.281
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.807,
+   "midarm": 0.0,
+   "trigger_sweep": 0.445,
+   "pin_C": 26.72,
+   "nut_sweep": 10.581,
+   "spring_coil": 18.198,
+   "spring_leg_sweep": 12.931,
+   "pin_D": 19.898
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.75,
+   -5.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.902,
+  "arm_mm": 8.278,
+  "contact_B": [
+   -193.349,
+   -3.414
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 23.144,
+   "midarm": 0.0,
+   "trigger_sweep": 0.776,
+   "pin_C": 27.07,
+   "nut_sweep": 10.775,
+   "spring_coil": 18.552,
+   "spring_leg_sweep": 13.282,
+   "pin_D": 20.252
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.75,
+   -5.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.82,
+  "arm_mm": 8.715,
+  "contact_B": [
+   -193.454,
+   -3.288
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.922,
+   "midarm": 0.0,
+   "trigger_sweep": 0.672,
+   "pin_C": 26.921,
+   "nut_sweep": 10.53,
+   "spring_coil": 18.373,
+   "spring_leg_sweep": 13.089,
+   "pin_D": 20.073
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.75,
+   -5.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.836,
+  "arm_mm": 9.14,
+  "contact_B": [
+   -193.559,
+   -3.17
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.7,
+   "midarm": 0.0,
+   "trigger_sweep": 0.569,
+   "pin_C": 26.773,
+   "nut_sweep": 10.285,
+   "spring_coil": 18.195,
+   "spring_leg_sweep": 12.897,
+   "pin_D": 19.895
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.5,
+   -5.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.115,
+  "arm_mm": 9.245,
+  "contact_B": [
+   -193.348,
+   -3.228
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.818,
+   "midarm": 0.0,
+   "trigger_sweep": 0.797,
+   "pin_C": 26.975,
+   "nut_sweep": 10.238,
+   "spring_coil": 18.373,
+   "spring_leg_sweep": 13.059,
+   "pin_D": 20.073
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.5,
+   -5.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.23,
+  "arm_mm": 9.559,
+  "contact_B": [
+   -193.43,
+   -3.1
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.599,
+   "midarm": 0.0,
+   "trigger_sweep": 0.697,
+   "pin_C": 26.829,
+   "nut_sweep": 9.992,
+   "spring_coil": 18.198,
+   "spring_leg_sweep": 12.871,
+   "pin_D": 19.898
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.5,
+   -4.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.443,
+  "arm_mm": 9.789,
+  "contact_B": [
+   -193.497,
+   -2.962
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.38,
+   "midarm": 0.0,
+   "trigger_sweep": 0.598,
+   "pin_C": 26.684,
+   "nut_sweep": 9.746,
+   "spring_coil": 18.024,
+   "spring_leg_sweep": 12.684,
+   "pin_D": 19.724
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.25,
+   -5.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.508,
+  "arm_mm": 9.218,
+  "contact_B": [
+   -193.148,
+   -3.052
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.72,
+   "midarm": 0.0,
+   "trigger_sweep": 0.927,
+   "pin_C": 27.033,
+   "nut_sweep": 9.948,
+   "spring_coil": 18.378,
+   "spring_leg_sweep": 13.037,
+   "pin_D": 20.078
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.25,
+   -4.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.721,
+  "arm_mm": 9.474,
+  "contact_B": [
+   -193.218,
+   -2.916
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.502,
+   "midarm": 0.0,
+   "trigger_sweep": 0.829,
+   "pin_C": 26.889,
+   "nut_sweep": 9.701,
+   "spring_coil": 18.206,
+   "spring_leg_sweep": 12.852,
+   "pin_D": 19.906
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.25,
+   -4.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.984,
+  "arm_mm": 9.836,
+  "contact_B": [
+   -193.308,
+   -2.814
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.284,
+   "midarm": 0.0,
+   "trigger_sweep": 0.734,
+   "pin_C": 26.747,
+   "nut_sweep": 9.455,
+   "spring_coil": 18.035,
+   "spring_leg_sweep": 12.668,
+   "pin_D": 19.735
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.25,
+   -4.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.344,
+  "arm_mm": 10.212,
+  "contact_B": [
+   -193.393,
+   -2.733
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.067,
+   "midarm": 0.0,
+   "trigger_sweep": 0.64,
+   "pin_C": 26.606,
+   "nut_sweep": 9.209,
+   "spring_coil": 17.865,
+   "spring_leg_sweep": 12.486,
+   "pin_D": 19.565
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.0,
+   -4.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.0,
+  "arm_mm": 9.577,
+  "contact_B": [
+   -193.004,
+   -2.973
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.625,
+   "midarm": 0.0,
+   "trigger_sweep": 1.059,
+   "pin_C": 27.095,
+   "nut_sweep": 9.661,
+   "spring_coil": 18.388,
+   "spring_leg_sweep": 13.021,
+   "pin_D": 20.088
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.0,
+   -4.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.262,
+  "arm_mm": 9.971,
+  "contact_B": [
+   -193.094,
+   -2.883
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.409,
+   "midarm": 0.0,
+   "trigger_sweep": 0.964,
+   "pin_C": 26.953,
+   "nut_sweep": 9.414,
+   "spring_coil": 18.218,
+   "spring_leg_sweep": 12.839,
+   "pin_D": 19.918
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.0,
+   -4.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.574,
+  "arm_mm": 10.166,
+  "contact_B": [
+   -193.157,
+   -2.749
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 22.193,
+   "midarm": 0.0,
+   "trigger_sweep": 0.871,
+   "pin_C": 26.813,
+   "nut_sweep": 9.167,
+   "spring_coil": 18.05,
+   "spring_leg_sweep": 12.66,
+   "pin_D": 19.75
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.0,
+   -4.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.984,
+  "arm_mm": 10.257,
+  "contact_B": [
+   -193.201,
+   -2.594
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 21.978,
+   "midarm": 0.0,
+   "trigger_sweep": 0.78,
+   "pin_C": 26.674,
+   "nut_sweep": 8.92,
+   "spring_coil": 17.884,
+   "spring_leg_sweep": 12.481,
+   "pin_D": 19.583
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.0,
+   -3.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.492,
+  "arm_mm": 10.358,
+  "contact_B": [
+   -193.24,
+   -2.45
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 21.763,
+   "midarm": 0.0,
+   "trigger_sweep": 0.691,
+   "pin_C": 26.537,
+   "nut_sweep": 8.673,
+   "spring_coil": 17.718,
+   "spring_leg_sweep": 12.305,
+   "pin_D": 19.418
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.0,
+   -3.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.049,
+  "arm_mm": 10.681,
+  "contact_B": [
+   -193.306,
+   -2.39
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 21.549,
+   "midarm": 0.0,
+   "trigger_sweep": 0.604,
+   "pin_C": 26.401,
+   "nut_sweep": 8.427,
+   "spring_coil": 17.554,
+   "spring_leg_sweep": 12.131,
+   "pin_D": 19.254
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.0,
+   0.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.098,
+  "arm_mm": 10.127,
+  "contact_B": [
+   -193.305,
+   -0.388
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 18.032,
+   "midarm": 0.0,
+   "trigger_sweep": 0.973,
+   "pin_C": 24.327,
+   "nut_sweep": 4.27,
+   "spring_coil": 15.027,
+   "spring_leg_sweep": 9.527,
+   "pin_D": 16.727
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.0,
+   1.0
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.59,
+  "arm_mm": 10.002,
+  "contact_B": [
+   -193.239,
+   -0.313
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 17.834,
+   "midarm": 0.0,
+   "trigger_sweep": 1.092,
+   "pin_C": 24.22,
+   "nut_sweep": 4.029,
+   "spring_coil": 14.895,
+   "spring_leg_sweep": 9.395,
+   "pin_D": 16.595
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.0,
+   1.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.18,
+  "arm_mm": 9.824,
+  "contact_B": [
+   -193.194,
+   -0.161
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 17.636,
+   "midarm": 0.0,
+   "trigger_sweep": 1.22,
+   "pin_C": 24.115,
+   "nut_sweep": 3.788,
+   "spring_coil": 14.766,
+   "spring_leg_sweep": 9.266,
+   "pin_D": 16.466
+  },
+  "worst": "midarm",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -190.0,
+   1.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.885,
+  "arm_mm": 7.227,
+  "contact_B": [
+   -193.459,
+   2.001
+  ],
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 17.44,
+   "midarm": 0.0,
+   "trigger_sweep": 1.358,
+   "pin_C": 24.011,
+   "nut_sweep": 3.546,
+   "spring_coil": 14.639,
+   "spring_leg_sweep": 9.139,
+   "pin_D": 16.339
+  },
+  "worst": "midarm",
+  "score": -10.5
+ }
+]

@@ -1,0 +1,1902 @@
+{
+ "_labels": "geometry, dynamics simulated; spring data, elastomer data, restitution assumed; stock spring size from HW-BUY (shop listing); leg push direction frictionless (assumed)",
+ "coil": {
+  "pin_D_c_B": [
+   -208.0,
+   12.0
+  ],
+  "walls_pin_D": {
+   "d2": {
+    "MidPlateV2": {
+     "any_edge": 4.247,
+     "outer_edge": 4.6
+    },
+    "MidPlate2": {
+     "any_edge": 4.6,
+     "outer_edge": 4.6
+    },
+    "OutPlateV2": {
+     "any_edge": 4.6,
+     "outer_edge": 4.6
+    }
+   },
+   "d3": {
+    "MidPlateV2": {
+     "any_edge": 3.747,
+     "outer_edge": 4.1
+    },
+    "MidPlate2": {
+     "any_edge": 4.1,
+     "outer_edge": 4.1
+    },
+    "OutPlateV2": {
+     "any_edge": 4.1,
+     "outer_edge": 4.1
+    }
+   }
+  },
+  "configs": {
+   "pin_D_2_centred": {
+    "coil_axis_B": [
+     -208.0,
+     12.0
+    ],
+    "offset_mm": 0.0,
+    "coil_clear_mm": {
+     "tensioner": 2.9,
+     "midarm": 11.153,
+     "trigger_sweep": 0.69,
+     "pin_C": 4.09,
+     "sear_sweep": 3.197
+    },
+    "legs": {
+     "6.9": {
+      "reach_deg": -47.5,
+      "latch_closing_Nmm": 40.42,
+      "cocking_worst": [
+       -30.5,
+       1.5
+      ],
+      "sigma_max_MPa": 1083,
+      "sigma_over_Rm": 0.497,
+      "leg_deg_at_latch": -23.94,
+      "S2_deg": 182.88,
+      "installed_included_deg": 202.6
+     },
+     "7.0": {
+      "reach_deg": -49.0,
+      "latch_closing_Nmm": 43.42,
+      "cocking_worst": [
+       -30.5,
+       1.5
+      ],
+      "sigma_max_MPa": 1143,
+      "sigma_over_Rm": 0.524,
+      "leg_deg_at_latch": -24.33,
+      "S2_deg": 182.88,
+      "installed_included_deg": 202.9
+     },
+     "7.1": {
+      "reach_deg": -50.5,
+      "latch_closing_Nmm": 46.57,
+      "cocking_worst": [
+       -30.5,
+       1.5
+      ],
+      "sigma_max_MPa": 1205,
+      "sigma_over_Rm": 0.553,
+      "leg_deg_at_latch": -24.66,
+      "S2_deg": 182.88,
+      "installed_included_deg": 203.3
+     }
+    }
+   },
+   "pin_D_2_seated": {
+    "coil_axis_B": [
+     -208.161,
+     11.216
+    ],
+    "offset_mm": 0.8,
+    "coil_clear_mm": {
+     "tensioner": 3.684,
+     "midarm": 10.975,
+     "trigger_sweep": 0.023,
+     "pin_C": 4.086,
+     "sear_sweep": 3.232
+    },
+    "legs": {
+     "6.9": {
+      "reach_deg": -50.5,
+      "latch_closing_Nmm": 28.13,
+      "cocking_worst": [
+       -30.5,
+       1.503
+      ],
+      "sigma_max_MPa": 1088,
+      "sigma_over_Rm": 0.499,
+      "leg_deg_at_latch": -17.95,
+      "S2_deg": 177.21,
+      "installed_included_deg": 190.9
+     },
+     "7.0": {
+      "reach_deg": -52.0,
+      "latch_closing_Nmm": 31.83,
+      "cocking_worst": [
+       -30.5,
+       1.5
+      ],
+      "sigma_max_MPa": 1146,
+      "sigma_over_Rm": 0.526,
+      "leg_deg_at_latch": -18.39,
+      "S2_deg": 177.21,
+      "installed_included_deg": 191.3
+     },
+     "7.1": {
+      "reach_deg": -53.5,
+      "latch_closing_Nmm": 35.74,
+      "cocking_worst": [
+       -30.5,
+       1.5
+      ],
+      "sigma_max_MPa": 1208,
+      "sigma_over_Rm": 0.554,
+      "leg_deg_at_latch": -18.77,
+      "S2_deg": 177.21,
+      "installed_included_deg": 191.7
+     }
+    }
+   },
+   "pin_D_3_seated": {
+    "coil_axis_B": [
+     -208.06,
+     11.706
+    ],
+    "offset_mm": 0.3,
+    "coil_clear_mm": {
+     "tensioner": 3.194,
+     "midarm": 11.081,
+     "trigger_sweep": 0.433,
+     "pin_C": 4.079,
+     "sear_sweep": 3.205
+    },
+    "legs": {
+     "6.9": {
+      "reach_deg": -48.5,
+      "latch_closing_Nmm": 35.85,
+      "cocking_worst": [
+       -30.5,
+       1.5
+      ],
+      "sigma_max_MPa": 1085,
+      "sigma_over_Rm": 0.498,
+      "leg_deg_at_latch": -21.74,
+      "S2_deg": 180.77,
+      "installed_included_deg": 198.2
+     },
+     "7.0": {
+      "reach_deg": -50.0,
+      "latch_closing_Nmm": 39.16,
+      "cocking_worst": [
+       -30.5,
+       1.5
+      ],
+      "sigma_max_MPa": 1145,
+      "sigma_over_Rm": 0.525,
+      "leg_deg_at_latch": -22.14,
+      "S2_deg": 180.77,
+      "installed_included_deg": 198.6
+     },
+     "7.1": {
+      "reach_deg": -52.0,
+      "latch_closing_Nmm": 42.64,
+      "cocking_worst": [
+       -30.5,
+       1.5
+      ],
+      "sigma_max_MPa": 1207,
+      "sigma_over_Rm": 0.554,
+      "leg_deg_at_latch": -22.5,
+      "S2_deg": 180.77,
+      "installed_included_deg": 199.0
+     }
+    }
+   }
+  },
+  "leg_push_on_coil": {
+   "0.0": {
+    "unit": [
+     -0.2009,
+     -0.9796
+    ],
+    "deg": 258.4,
+    "S2_deg": 182.88
+   },
+   "-40.0": {
+    "unit": [
+     -0.3088,
+     -0.9511
+    ],
+    "deg": 252.0,
+    "S2_deg": 182.88
+   }
+  }
+ },
+ "springs": {
+  "centred": {
+   "stock_d1.2_OD6_3coils | latch_28.13": {
+    "rate_Nmm_per_deg": 8.09,
+    "Ki": 1.229,
+    "T0_Nmm": 36.17,
+    "preload_deg": 4.47,
+    "latch_closing_Nmm": 28.13,
+    "cocking_worst": [
+     -30.5,
+     1.311
+    ],
+    "T_max_Nmm": 138.0,
+    "sigma_max_MPa": 1000,
+    "sigma_over_Rm": 0.459,
+    "reach_deg": -49.0,
+    "leg_deg_at_latch": -24.33,
+    "S2_deg": 182.88,
+    "installed_included_deg": 202.9,
+    "free_included_deg": 198.5,
+    "rebend_from_180_deg": 18.5,
+    "body_len_mm": 4.8,
+    "OD_mm": 6.0,
+    "closing_per_deg_of_bend_Nmm": 6.29
+   },
+   "stock_d1.2_OD6_3coils | cocking_1.5": {
+    "rate_Nmm_per_deg": 8.09,
+    "Ki": 1.229,
+    "T0_Nmm": 55.83,
+    "preload_deg": 6.9,
+    "latch_closing_Nmm": 43.42,
+    "cocking_worst": [
+     -30.5,
+     1.5
+    ],
+    "T_max_Nmm": 157.7,
+    "sigma_max_MPa": 1143,
+    "sigma_over_Rm": 0.524,
+    "reach_deg": -49.0,
+    "leg_deg_at_latch": -24.33,
+    "S2_deg": 182.88,
+    "installed_included_deg": 202.9,
+    "free_included_deg": 196.0,
+    "rebend_from_180_deg": 16.0,
+    "body_len_mm": 4.8,
+    "OD_mm": 6.0,
+    "closing_per_deg_of_bend_Nmm": 6.29
+   },
+   "d1.3_3.5coils (session 3) | latch_28.13": {
+    "rate_Nmm_per_deg": 10.661,
+    "Ki": 1.292,
+    "T0_Nmm": 36.17,
+    "preload_deg": 3.39,
+    "latch_closing_Nmm": 28.13,
+    "cocking_worst": [
+     -30.5,
+     1.616
+    ],
+    "T_max_Nmm": 170.4,
+    "sigma_max_MPa": 1021,
+    "sigma_over_Rm": 0.475,
+    "reach_deg": -49.0,
+    "leg_deg_at_latch": -24.33,
+    "S2_deg": 182.88,
+    "installed_included_deg": 202.9,
+    "free_included_deg": 199.5,
+    "rebend_from_180_deg": 19.5,
+    "body_len_mm": 5.85,
+    "OD_mm": 5.6,
+    "closing_per_deg_of_bend_Nmm": 8.29
+   },
+   "d1.3_3.5coils (session 3) | cocking_1.5": {
+    "rate_Nmm_per_deg": 10.661,
+    "Ki": 1.292,
+    "T0_Nmm": 36.17,
+    "preload_deg": 3.39,
+    "latch_closing_Nmm": 28.13,
+    "cocking_worst": [
+     -30.5,
+     1.616
+    ],
+    "T_max_Nmm": 170.4,
+    "sigma_max_MPa": 1021,
+    "sigma_over_Rm": 0.475,
+    "reach_deg": -49.0,
+    "leg_deg_at_latch": -24.33,
+    "S2_deg": 182.88,
+    "installed_included_deg": 202.9,
+    "free_included_deg": 199.5,
+    "rebend_from_180_deg": 19.5,
+    "body_len_mm": 5.85,
+    "OD_mm": 5.6,
+    "closing_per_deg_of_bend_Nmm": 8.29
+   }
+  },
+  "final": {
+   "config": "stock d 1.2 OD 6 3 coils, S1 7.0 mm (wire model), pin D \u00d83, coil seated",
+   "coil_axis_B": [
+    -208.06,
+    11.706
+   ],
+   "rate_Nmm_per_deg": 8.09,
+   "Ki": 1.229,
+   "T0_Nmm": 49.89,
+   "preload_deg": 6.17,
+   "latch_closing_Nmm": 39.16,
+   "cocking_worst": [
+    -30.5,
+    1.5
+   ],
+   "T_max_Nmm": 158.1,
+   "sigma_max_MPa": 1145,
+   "sigma_over_Rm": 0.525,
+   "reach_deg": -50.0,
+   "leg_deg_at_latch": -22.14,
+   "S2_deg": 180.77,
+   "installed_included_deg": 198.6,
+   "free_included_deg": 192.5,
+   "rebend_from_180_deg": 12.5,
+   "body_len_mm": 4.8,
+   "OD_mm": 6.0,
+   "closing_per_deg_of_bend_Nmm": 6.35,
+   "reach_shortest_leg_deg": -48.5,
+   "reach_shortest_leg_coil_centred_deg": -47.5,
+   "bend_-1deg": {
+    "latch_closing_Nmm": 32.81,
+    "cocking_worst": [
+     -30.5,
+     1.421
+    ],
+    "sigma_max_MPa": 1087,
+    "sigma_over_Rm": 0.498
+   },
+   "bend_+1deg": {
+    "latch_closing_Nmm": 45.51,
+    "cocking_worst": [
+     -30.5,
+     1.579
+    ],
+    "sigma_max_MPa": 1204,
+    "sigma_over_Rm": 0.552
+   },
+   "bend_-2deg": {
+    "latch_closing_Nmm": 26.46,
+    "cocking_worst": [
+     -30.5,
+     1.343
+    ],
+    "sigma_max_MPa": 1028,
+    "sigma_over_Rm": 0.472
+   },
+   "bend_+2deg": {
+    "latch_closing_Nmm": 51.86,
+    "cocking_worst": [
+     -30.5,
+     1.657
+    ],
+    "sigma_max_MPa": 1262,
+    "sigma_over_Rm": 0.579
+   },
+   "scale_acceptance": {
+    "jig_included_deg": 198.6,
+    "S1_push_top_Nmm": 66.28,
+    "T0_min_Nmm": 48.19,
+    "kg_min_exact": 0.702,
+    "rows": {
+     "0.660 kg": {
+      "T0_Nmm": 45.31,
+      "latch_closing_Nmm": 35.57,
+      "cocking_vs_S1_top": 1.472,
+      "sigma_max_MPa": 1112,
+      "sigma_over_Rm": 0.51,
+      "free_included_deg": 193.0
+     },
+     "0.710 kg": {
+      "T0_Nmm": 48.74,
+      "latch_closing_Nmm": 38.26,
+      "cocking_vs_S1_top": 1.506,
+      "sigma_max_MPa": 1137,
+      "sigma_over_Rm": 0.521,
+      "free_included_deg": 192.6
+     },
+     "0.727 kg": {
+      "T0_Nmm": 49.91,
+      "latch_closing_Nmm": 39.18,
+      "cocking_vs_S1_top": 1.517,
+      "sigma_max_MPa": 1145,
+      "sigma_over_Rm": 0.525,
+      "free_included_deg": 192.5
+     },
+     "0.800 kg": {
+      "T0_Nmm": 54.92,
+      "latch_closing_Nmm": 43.11,
+      "cocking_vs_S1_top": 1.567,
+      "sigma_max_MPa": 1182,
+      "sigma_over_Rm": 0.542,
+      "free_included_deg": 191.9
+     }
+    },
+    "bent_to_194.6_free": {
+     "T0_Nmm": 32.36,
+     "cocking_vs_S1_top": 1.345
+    },
+    "jig_197.2_0.66kg_fitted": {
+     "T0_Nmm": 56.63,
+     "sigma_max_MPa": 1194,
+     "sigma_over_Rm": 0.548
+    },
+    "jig_197.2_0.80kg_fitted": {
+     "T0_Nmm": 66.24,
+     "sigma_max_MPa": 1264,
+     "sigma_over_Rm": 0.58
+    }
+   }
+  }
+ },
+ "trim": {
+  "pivot_B": [
+   -195.433,
+   9.59
+  ],
+  "arc_radius_mm": 4.951,
+  "arc_ends_B_latch_pose": [
+   [
+    -198.748,
+    13.268
+   ],
+   [
+    -199.619,
+    12.268
+   ]
+  ],
+  "area_mm2": 3.326,
+  "depth_mm": 1.328,
+  "bounds_B": [
+   -201.773,
+   11.083,
+   -198.748,
+   13.36
+  ],
+  "to_head_mm": 0.794,
+  "points_off_arc_and_outline": 88,
+  "close_stop_deg": 1.915,
+  "head_contact_deg": -33.983,
+  "min_gap_over_free_swing_mm": [
+   -33.0,
+   0.093
+  ],
+  "sweep_end_deg": 0.0,
+  "running_clearance_mm": 0.2,
+  "parts_kept": 1
+ },
+ "lead": {
+  "c_B": [
+   -202.25,
+   14.5
+  ],
+  "d_sleeve": 6.5,
+  "w_mm": 8.1,
+  "a_open_deg": -33.975,
+  "contact_arm_mm": 5.562,
+  "nut_stop": {
+   "angle_deg": 42.848,
+   "arm_mm": 7.787
+  },
+  "reach_used_deg": -48.5,
+  "reach_nominal_leg_deg": -50.0
+ },
+ "release": {
+  "TPU95A_assumed": {
+   "E_c_MPa": 60.0,
+   "band_MPa": [
+    40.0,
+    90.0
+   ],
+   "law": {
+    "C": 944.0470413737497,
+    "k_bend_N_per_mm": 28612.023888053565,
+    "wall_mm": 1.75
+   },
+   "EA160_factor": {
+    "331.0": 1.495,
+    "600.0": 1.225
+   },
+   "EA160_factor_nut": {
+    "331.0": 3.117,
+    "600.0": 1.845
+   },
+   "design": {
+    "331.0": {
+     "E_env_J": 0.1033,
+     "E_design_J": 0.1545,
+     "F_N": 541.1,
+     "strain": 0.394,
+     "strain_soft_end": 0.465,
+     "pin_MPa": 405.7,
+     "pin_MPa_stiff_end": 473.6,
+     "deepest_deg_soft_end": 42.53,
+     "margin_to_reach_deg": 5.97,
+     "spring_sigma_at_deepest_MPa": [
+      -43.0,
+      1080
+     ],
+     "dyn_max_deg": 39.92,
+     "nut_E_max_J": 0.0253,
+     "nut_F_max_N": 169.8,
+     "nut_max_deg": 45.58,
+     "nut_sleeve": {
+      "E_design_J": 0.0788,
+      "strain": 0.327,
+      "strain_soft_end": 0.386,
+      "pin_MPa": 274.4,
+      "pin_MPa_stiff_end": 320.7,
+      "deepest_deg_soft_end": 47.9
+     }
+    },
+    "408.0": {
+     "E_env_J": 0.1647,
+     "E_design_J": 0.2461,
+     "F_N": 714.2,
+     "strain": 0.474,
+     "strain_soft_end": 0.56,
+     "pin_MPa": 535.5,
+     "pin_MPa_stiff_end": 624.7,
+     "deepest_deg_soft_end": 44.29,
+     "margin_to_reach_deg": 4.21,
+     "spring_sigma_at_deepest_MPa": [
+      -44.5,
+      1045
+     ],
+     "dyn_max_deg": 41.23,
+     "nut_E_max_J": 0.0335,
+     "nut_F_max_N": 200.7,
+     "nut_max_deg": 45.9,
+     "nut_sleeve": {
+      "E_design_J": 0.1043,
+      "strain": 0.366,
+      "strain_soft_end": 0.432,
+      "pin_MPa": 324.2,
+      "pin_MPa_stiff_end": 378.9,
+      "deepest_deg_soft_end": 48.5
+     }
+    },
+    "600.0": {
+     "E_env_J": 0.327,
+     "E_design_J": 0.4005,
+     "F_N": 954.5,
+     "strain": 0.576,
+     "strain_soft_end": 0.68,
+     "pin_MPa": 715.7,
+     "pin_MPa_stiff_end": 834.2,
+     "deepest_deg_soft_end": 46.53,
+     "margin_to_reach_deg": 1.97,
+     "spring_sigma_at_deepest_MPa": [
+      -47.0,
+      958
+     ],
+     "dyn_max_deg": 43.64,
+     "nut_E_max_J": 0.1311,
+     "nut_F_max_N": 453.6,
+     "nut_max_deg": 48.13,
+     "nut_sleeve": {
+      "E_design_J": 0.2419,
+      "strain": 0.511,
+      "strain_soft_end": 0.604,
+      "pin_MPa": 535.4,
+      "pin_MPa_stiff_end": 625.0,
+      "deepest_deg_soft_end": 50.77
+     }
+    }
+   },
+   "cases": [
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.013651421562036145,
+     "nut_F_N": 122.09754969825985,
+     "nut_max_deg": 45.03324139462236,
+     "sear_E_J": 0.10332707071374113,
+     "sear_F_N": 399.2951192435842,
+     "sear_strain": 0.3219799697335155,
+     "sear_max_deg": 39.923175954581644
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.013747413114636068,
+     "nut_F_N": 117.44759643455252,
+     "nut_max_deg": 44.97697967597276,
+     "sear_E_J": 0.10067676836136248,
+     "sear_F_N": 392.7576769592677,
+     "sear_strain": 0.3184559004219149,
+     "sear_max_deg": 39.85729294555238
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.013843361213354024,
+     "nut_F_N": 118.46561977009117,
+     "nut_max_deg": 44.98935832415073,
+     "sear_E_J": 0.10233435646308409,
+     "sear_F_N": 396.8613267832521,
+     "sear_strain": 0.3206702707703026,
+     "sear_max_deg": 39.89868942512278
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.02351188132042829,
+     "nut_F_N": 162.5810600907062,
+     "nut_max_deg": 45.49697145769241,
+     "sear_E_J": 0.09312387996355609,
+     "sear_F_N": 373.7220748164983,
+     "sear_strain": 0.30808131020541385,
+     "sear_max_deg": 39.6634140645316
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.0204509670877961,
+     "nut_F_N": 149.58090606722607,
+     "nut_max_deg": 45.35264855749353,
+     "sear_E_J": 0.07066482412565186,
+     "sear_F_N": 313.0649449385969,
+     "sear_strain": 0.27377207224598793,
+     "sear_max_deg": 39.023073941633776
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.025290395547374438,
+     "nut_F_N": 169.82071896217317,
+     "nut_max_deg": 45.575712055385594,
+     "sear_E_J": 0.0701522684046323,
+     "sear_F_N": 311.5981367900355,
+     "sear_strain": 0.2729162590109632,
+     "sear_max_deg": 39.00711787459158
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.032789397572475995,
+     "nut_F_N": 198.31808261633677,
+     "nut_max_deg": 45.87566760306915,
+     "sear_E_J": 0.1646505648124063,
+     "sear_F_N": 535.5632339049753,
+     "sear_strain": 0.3915976072215911,
+     "sear_max_deg": 41.227252235355344
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.03345691687183846,
+     "nut_F_N": 200.71982896463862,
+     "nut_max_deg": 45.90028453160507,
+     "sear_E_J": 0.16008037037026968,
+     "sear_F_N": 526.2311212855254,
+     "sear_strain": 0.3870352641934512,
+     "sear_max_deg": 41.141645821896965
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.024220985131486097,
+     "nut_F_N": 165.4931400019286,
+     "nut_max_deg": 45.52877841639879,
+     "sear_E_J": 0.13927649912117343,
+     "sear_F_N": 482.21306136723604,
+     "sear_strain": 0.3651395200552683,
+     "sear_max_deg": 40.73107759104757
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.02132514315550752,
+     "nut_F_N": 153.36925570309512,
+     "nut_max_deg": 45.39511217696855,
+     "sear_E_J": 0.1390614941780461,
+     "sear_F_N": 481.7548983447522,
+     "sear_strain": 0.3649081961689249,
+     "sear_max_deg": 40.72674250135663
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.01989017678097486,
+     "nut_F_N": 146.8658066571353,
+     "nut_max_deg": 45.32199974936579,
+     "sear_E_J": 0.1383620289340286,
+     "sear_F_N": 480.2241435876298,
+     "sear_strain": 0.3641347978267421,
+     "sear_max_deg": 40.71224912599749
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.015637727341495627,
+     "nut_F_N": 127.3983923373547,
+     "nut_max_deg": 45.09653394074132,
+     "sear_E_J": 0.11684320714718885,
+     "sear_F_N": 431.66672247233663,
+     "sear_strain": 0.33915527179956956,
+     "sear_max_deg": 40.24445443787462
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.13110011948177963,
+     "nut_F_N": 453.5575297673058,
+     "nut_max_deg": 48.133711797319194,
+     "sear_E_J": 0.3131158305378253,
+     "sear_F_N": 797.8789174596449,
+     "sear_strain": 0.5108077935189487,
+     "sear_max_deg": 43.47072759807772
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.12380448377071247,
+     "nut_F_N": 438.32777120669346,
+     "nut_max_deg": 48.01333251509217,
+     "sear_E_J": 0.3099794947129498,
+     "sear_F_N": 792.9348816795163,
+     "sear_strain": 0.5086954723570434,
+     "sear_max_deg": 43.430868218409074
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.07988240714784983,
+     "nut_F_N": 337.4897683609707,
+     "nut_max_deg": 47.17869583777726,
+     "sear_E_J": 0.3050437182500376,
+     "sear_F_N": 785.1527765821935,
+     "sear_strain": 0.5053616761861583,
+     "sear_max_deg": 43.367967192083825
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.0721225760022826,
+     "nut_F_N": 317.52119683238226,
+     "nut_max_deg": 47.0043426757182,
+     "sear_E_J": 0.289818723907762,
+     "sear_F_N": 760.7666385687517,
+     "sear_strain": 0.49484269351162447,
+     "sear_max_deg": 43.16955893798444
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.03129908496050348,
+     "nut_F_N": 192.8835109261882,
+     "nut_max_deg": 45.81960524274158,
+     "sear_E_J": 0.32696718366459093,
+     "sear_F_N": 819.4073269751772,
+     "sear_strain": 0.5199553904609057,
+     "sear_max_deg": 43.643384648124204
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.032368502616378206,
+     "nut_F_N": 196.79354440725695,
+     "nut_max_deg": 45.85999144175965,
+     "sear_E_J": 0.27070878132643433,
+     "sear_F_N": 729.4201863302081,
+     "sear_strain": 0.48115467096000036,
+     "sear_max_deg": 42.9115156342784
+    }
+   ]
+  },
+  "measured_93.4": {
+   "E_c_MPa": 93.4,
+   "band_MPa": null,
+   "law": {
+    "C": 1469.5665610718038,
+    "k_bend_N_per_mm": 28612.023888053565,
+    "wall_mm": 1.75
+   },
+   "EA160_factor": {
+    "331.0": 1.495,
+    "600.0": 1.225
+   },
+   "EA160_factor_nut": {
+    "331.0": 1.421,
+    "600.0": 1.874
+   },
+   "design": {
+    "331.0": {
+     "E_env_J": 0.1033,
+     "E_design_J": 0.1545,
+     "F_N": 640.5,
+     "strain": 0.328,
+     "strain_soft_end": 0.328,
+     "pin_MPa": 480.3,
+     "pin_MPa_stiff_end": 480.3,
+     "deepest_deg_soft_end": 40.13,
+     "margin_to_reach_deg": 8.37,
+     "spring_sigma_at_deepest_MPa": [
+      -40.5,
+      1118
+     ],
+     "dyn_max_deg": 39.02,
+     "nut_E_max_J": 0.0291,
+     "nut_F_max_N": 184.6,
+     "nut_max_deg": 45.73,
+     "nut_sleeve": {
+      "E_design_J": 0.0413,
+      "strain": 0.253,
+      "strain_soft_end": 0.298,
+      "pin_MPa": 186.5,
+      "pin_MPa_stiff_end": 218.2,
+      "deepest_deg_soft_end": 46.75
+     }
+    },
+    "408.0": {
+     "E_env_J": 0.1647,
+     "E_design_J": 0.2461,
+     "F_N": 844.9,
+     "strain": 0.395,
+     "strain_soft_end": 0.395,
+     "pin_MPa": 633.5,
+     "pin_MPa_stiff_end": 633.5,
+     "deepest_deg_soft_end": 41.4,
+     "margin_to_reach_deg": 7.1,
+     "spring_sigma_at_deepest_MPa": [
+      -41.5,
+      1105
+     ],
+     "dyn_max_deg": 40.12,
+     "nut_E_max_J": 0.0511,
+     "nut_F_max_N": 258.4,
+     "nut_max_deg": 46.47,
+     "nut_sleeve": {
+      "E_design_J": 0.0726,
+      "strain": 0.317,
+      "strain_soft_end": 0.374,
+      "pin_MPa": 261.1,
+      "pin_MPa_stiff_end": 305.3,
+      "deepest_deg_soft_end": 47.73
+     }
+    },
+    "600.0": {
+     "E_env_J": 0.327,
+     "E_design_J": 0.4005,
+     "F_N": 1128.1,
+     "strain": 0.479,
+     "strain_soft_end": 0.479,
+     "pin_MPa": 845.8,
+     "pin_MPa_stiff_end": 845.8,
+     "deepest_deg_soft_end": 43.02,
+     "margin_to_reach_deg": 5.48,
+     "spring_sigma_at_deepest_MPa": [
+      -43.5,
+      1069
+     ],
+     "dyn_max_deg": 42.15,
+     "nut_E_max_J": 0.1311,
+     "nut_F_max_N": 454.6,
+     "nut_max_deg": 48.14,
+     "nut_sleeve": {
+      "E_design_J": 0.2457,
+      "strain": 0.514,
+      "strain_soft_end": 0.607,
+      "pin_MPa": 540.5,
+      "pin_MPa_stiff_end": 630.9,
+      "deepest_deg_soft_end": 50.82
+     }
+    }
+   },
+   "cases": [
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.013140477320910665,
+     "nut_F_N": 114.83259774399899,
+     "nut_max_deg": 44.94502132918688,
+     "sear_E_J": 0.10332707071374113,
+     "sear_F_N": 477.86093855319245,
+     "sear_strain": 0.2702112608967551,
+     "sear_max_deg": 39.01821437320346
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.0168066384510893,
+     "nut_F_N": 130.79386518157978,
+     "nut_max_deg": 45.13662586910424,
+     "sear_E_J": 0.10067676836136248,
+     "sear_F_N": 470.13383509486715,
+     "sear_strain": 0.26729044269483354,
+     "sear_max_deg": 38.962778010095285
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.029078963134833075,
+     "nut_F_N": 184.58987214108245,
+     "nut_max_deg": 45.73304971347292,
+     "sear_E_J": 0.10233435646308409,
+     "sear_F_N": 474.9842875814595,
+     "sear_strain": 0.26912575328786376,
+     "sear_max_deg": 38.99760995538065
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.018554791726896745,
+     "nut_F_N": 141.13149603523553,
+     "nut_max_deg": 45.25665618135259,
+     "sear_E_J": 0.09312387996355609,
+     "sear_F_N": 447.6312001913668,
+     "sear_strain": 0.25869179472095666,
+     "sear_max_deg": 38.79966625133107
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.012245816878091198,
+     "nut_F_N": 110.09294658586306,
+     "nut_max_deg": 44.8864854162188,
+     "sear_E_J": 0.07066482412565186,
+     "sear_F_N": 375.8941579826218,
+     "sear_strain": 0.23025697671510653,
+     "sear_max_deg": 38.26123667692415
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.01647588863730218,
+     "nut_F_N": 133.31393835238873,
+     "nut_max_deg": 45.16616277103681,
+     "sear_E_J": 0.0701522684046323,
+     "sear_F_N": 374.1587566656523,
+     "sear_strain": 0.2295477428471541,
+     "sear_max_deg": 38.247826331512066
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.030871145997929693,
+     "nut_F_N": 191.30386454711888,
+     "nut_max_deg": 45.803214031979195,
+     "sear_E_J": 0.1646505648124063,
+     "sear_F_N": 638.8216442025695,
+     "sear_strain": 0.32791064916988777,
+     "sear_max_deg": 40.11632745259303
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.035628890217233596,
+     "nut_F_N": 208.40396550346074,
+     "nut_max_deg": 45.9784106861709,
+     "sear_E_J": 0.16008037037026968,
+     "sear_F_N": 627.8039087237253,
+     "sear_strain": 0.32412941080088487,
+     "sear_max_deg": 40.044195334156974
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.025080704737508445,
+     "nut_F_N": 168.9781004760198,
+     "nut_max_deg": 45.56660444659302,
+     "sear_E_J": 0.13927649912117343,
+     "sear_F_N": 575.8251006781732,
+     "sear_strain": 0.30598219452326714,
+     "sear_max_deg": 39.6983366485985
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.020350932291688672,
+     "nut_F_N": 149.14328154345378,
+     "nut_max_deg": 45.347720910954536,
+     "sear_E_J": 0.1390614941780461,
+     "sear_F_N": 575.2839316295725,
+     "sear_strain": 0.3057904577171195,
+     "sear_max_deg": 39.6946853204915
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.05107786218983301,
+     "nut_F_N": 258.4178696300988,
+     "nut_max_deg": 46.46601916159869,
+     "sear_E_J": 0.1383620289340286,
+     "sear_F_N": 573.4759825545935,
+     "sear_strain": 0.30514944808252276,
+     "sear_max_deg": 39.68247875136652
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.019317807908150346,
+     "nut_F_N": 142.57968823301783,
+     "nut_max_deg": 45.27323877847922,
+     "sear_E_J": 0.11684320714718885,
+     "sear_F_N": 516.1155333904379,
+     "sear_strain": 0.2844463601151125,
+     "sear_max_deg": 39.28860713328788
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.13110011948177963,
+     "nut_F_N": 454.56076116014106,
+     "nut_max_deg": 48.14159558874991,
+     "sear_E_J": 0.3131158305378253,
+     "sear_F_N": 948.2337695234729,
+     "sear_strain": 0.42669024835819686,
+     "sear_max_deg": 42.00845163436253
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.12380448377071247,
+     "nut_F_N": 434.4306992021038,
+     "nut_max_deg": 47.98231425057891,
+     "sear_E_J": 0.3099794947129498,
+     "sear_F_N": 942.4066445005611,
+     "sear_strain": 0.42494038085194197,
+     "sear_max_deg": 41.97480835876758
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.0786380276182847,
+     "nut_F_N": 334.3421185969764,
+     "nut_max_deg": 47.15143820016387,
+     "sear_E_J": 0.3050437182500376,
+     "sear_F_N": 933.2339943235581,
+     "sear_strain": 0.42217852375454934,
+     "sear_max_deg": 41.92171718321786
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.07280057450525267,
+     "nut_F_N": 319.299419901263,
+     "nut_max_deg": 47.02000982532732,
+     "sear_E_J": 0.289818723907762,
+     "sear_F_N": 904.488278480972,
+     "sear_strain": 0.41346403000186205,
+     "sear_max_deg": 41.75426932351216
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.033038399038086606,
+     "nut_F_N": 199.21625171633946,
+     "nut_max_deg": 45.884884848035085,
+     "sear_E_J": 0.32696718366459093,
+     "sear_F_N": 973.6059581104086,
+     "sear_strain": 0.4342680945825016,
+     "sear_max_deg": 42.15419427150324
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.030714613670766066,
+     "nut_F_N": 190.72383021873864,
+     "nut_max_deg": 45.79718439698501,
+     "sear_E_J": 0.27070878132643433,
+     "sear_F_N": 867.5320036435062,
+     "sear_strain": 0.40212349066601044,
+     "sear_max_deg": 41.53652498276935
+    }
+   ]
+  },
+  "measured_146.2": {
+   "E_c_MPa": 146.2,
+   "band_MPa": null,
+   "law": {
+    "C": 2300.3279574807034,
+    "k_bend_N_per_mm": 28612.023888053565,
+    "wall_mm": 1.75
+   },
+   "EA160_factor": {
+    "331.0": 1.495,
+    "600.0": 1.225
+   },
+   "EA160_factor_nut": {
+    "331.0": 1.069,
+    "600.0": 1.822
+   },
+   "design": {
+    "331.0": {
+     "E_env_J": 0.1033,
+     "E_design_J": 0.1545,
+     "F_N": 757.3,
+     "strain": 0.272,
+     "strain_soft_end": 0.272,
+     "pin_MPa": 567.8,
+     "pin_MPa_stiff_end": 567.8,
+     "deepest_deg_soft_end": 39.16,
+     "margin_to_reach_deg": 9.34,
+     "spring_sigma_at_deepest_MPa": [
+      -39.5,
+      1129
+     ],
+     "dyn_max_deg": 38.25,
+     "nut_E_max_J": 0.0402,
+     "nut_F_max_N": 223.8,
+     "nut_max_deg": 46.13,
+     "nut_sleeve": {
+      "E_design_J": 0.0429,
+      "strain": 0.257,
+      "strain_soft_end": 0.303,
+      "pin_MPa": 190.9,
+      "pin_MPa_stiff_end": 223.3,
+      "deepest_deg_soft_end": 46.81
+     }
+    },
+    "408.0": {
+     "E_env_J": 0.1647,
+     "E_design_J": 0.2461,
+     "F_N": 997.9,
+     "strain": 0.327,
+     "strain_soft_end": 0.327,
+     "pin_MPa": 748.2,
+     "pin_MPa_stiff_end": 748.2,
+     "deepest_deg_soft_end": 40.24,
+     "margin_to_reach_deg": 8.26,
+     "spring_sigma_at_deepest_MPa": [
+      -40.5,
+      1118
+     ],
+     "dyn_max_deg": 39.17,
+     "nut_E_max_J": 0.0446,
+     "nut_F_max_N": 238.5,
+     "nut_max_deg": 46.28,
+     "nut_sleeve": {
+      "E_design_J": 0.0477,
+      "strain": 0.268,
+      "strain_soft_end": 0.316,
+      "pin_MPa": 203.3,
+      "pin_MPa_stiff_end": 237.8,
+      "deepest_deg_soft_end": 46.98
+     }
+    },
+    "600.0": {
+     "E_env_J": 0.327,
+     "E_design_J": 0.4005,
+     "F_N": 1330.8,
+     "strain": 0.397,
+     "strain_soft_end": 0.397,
+     "pin_MPa": 997.8,
+     "pin_MPa_stiff_end": 997.8,
+     "deepest_deg_soft_end": 41.61,
+     "margin_to_reach_deg": 6.89,
+     "spring_sigma_at_deepest_MPa": [
+      -42.0,
+      1099
+     ],
+     "dyn_max_deg": 40.89,
+     "nut_E_max_J": 0.1311,
+     "nut_F_max_N": 453.4,
+     "nut_max_deg": 48.13,
+     "nut_sleeve": {
+      "E_design_J": 0.2388,
+      "strain": 0.509,
+      "strain_soft_end": 0.6,
+      "pin_MPa": 531.4,
+      "pin_MPa_stiff_end": 620.3,
+      "deepest_deg_soft_end": 50.73
+     }
+    }
+   },
+   "cases": [
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.032981881933323264,
+     "nut_F_N": 199.01263993842264,
+     "nut_max_deg": 45.88279635870533,
+     "sear_E_J": 0.10332707071374113,
+     "sear_F_N": 570.4105584123707,
+     "sear_strain": 0.22554184091306176,
+     "sear_max_deg": 38.246268148641484
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.03138911048184683,
+     "nut_F_N": 193.21475353853288,
+     "nut_max_deg": 45.823036884988085,
+     "sear_E_J": 0.10067676836136248,
+     "sear_F_N": 561.295381687382,
+     "sear_strain": 0.2231326171555705,
+     "sear_max_deg": 38.199554677991735
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.04015651810203794,
+     "nut_F_N": 223.81708248609192,
+     "nut_max_deg": 46.13236334241235,
+     "sear_E_J": 0.10233435646308409,
+     "sear_F_N": 567.0172518904419,
+     "sear_strain": 0.22464647102141685,
+     "sear_max_deg": 38.22890537930606
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.02659188283345947,
+     "nut_F_N": 174.98907753746667,
+     "nut_max_deg": 45.63125843918582,
+     "sear_E_J": 0.09312387996355609,
+     "sear_F_N": 534.7463523957603,
+     "sear_strain": 0.2160398991680356,
+     "sear_max_deg": 38.06213387095716
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.030489183595762383,
+     "nut_F_N": 189.88641701407627,
+     "nut_max_deg": 45.78846843619626,
+     "sear_E_J": 0.07066482412565186,
+     "sear_F_N": 450.06431299576997,
+     "sear_strain": 0.1925832344730131,
+     "sear_max_deg": 37.608786120933274
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.01434078180865794,
+     "nut_F_N": 120.99186701934241,
+     "nut_max_deg": 45.01992742180062,
+     "sear_E_J": 0.0701522684046323,
+     "sear_F_N": 448.01479227218067,
+     "sear_strain": 0.1919981177343451,
+     "sear_max_deg": 37.597500173597844
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.030893508687311746,
+     "nut_F_N": 191.38663194249548,
+     "nut_max_deg": 45.80407400339358,
+     "sear_E_J": 0.1646505648124063,
+     "sear_F_N": 760.139014770357,
+     "sear_strain": 0.27312666811781616,
+     "sear_max_deg": 39.17240077443333
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.03601516128883166,
+     "nut_F_N": 209.75054061808325,
+     "nut_max_deg": 45.99200471841769,
+     "sear_E_J": 0.16008037037026968,
+     "sear_F_N": 747.1606153992718,
+     "sear_strain": 0.2700088998733057,
+     "sear_max_deg": 39.11152329878349
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.022178342848658168,
+     "nut_F_N": 153.86946349018947,
+     "nut_max_deg": 45.40069327751333,
+     "sear_E_J": 0.13927649912117343,
+     "sear_F_N": 685.9156712060085,
+     "sear_strain": 0.2550444693750593,
+     "sear_max_deg": 38.81970539594553
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.02436717793071888,
+     "nut_F_N": 165.5748870018853,
+     "nut_max_deg": 45.529668521550626,
+     "sear_E_J": 0.1390614941780461,
+     "sear_F_N": 685.2778398688401,
+     "sear_strain": 0.25488634115261216,
+     "sear_max_deg": 38.81662513680443
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.022442202656894585,
+     "nut_F_N": 158.12024680739893,
+     "nut_max_deg": 45.447887221784555,
+     "sear_E_J": 0.1383620289340286,
+     "sear_F_N": 683.1470207917769,
+     "sear_strain": 0.25435770189937884,
+     "sear_max_deg": 38.80632805358115
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.044645822678020114,
+     "nut_F_N": 238.4624841038593,
+     "nut_max_deg": 46.27549255519735,
+     "sear_E_J": 0.11684320714718885,
+     "sear_F_N": 615.5269584752507,
+     "sear_strain": 0.23728310110937167,
+     "sear_max_deg": 38.47417430759708
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.13110011948177963,
+     "nut_F_N": 453.43301408849555,
+     "nut_max_deg": 48.1327329700467,
+     "sear_E_J": 0.3131158305378253,
+     "sear_F_N": 1124.2068375729418,
+     "sear_strain": 0.35454082520214253,
+     "sear_max_deg": 40.771151524176275
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.12342705405408257,
+     "nut_F_N": 438.4461637329579,
+     "nut_max_deg": 48.01427354199436,
+     "sear_E_J": 0.3099794947129498,
+     "sear_F_N": 1117.357092099854,
+     "sear_strain": 0.3530992267382239,
+     "sear_max_deg": 40.74269731667395
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.08110415299213486,
+     "nut_F_N": 340.5608143530651,
+     "nut_max_deg": 47.2052110002695,
+     "sear_E_J": 0.3050437182500376,
+     "sear_F_N": 1106.5741126921826,
+     "sear_strain": 0.3508238448759582,
+     "sear_max_deg": 40.69779618347105
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.07046301454908027,
+     "nut_F_N": 313.1397823098304,
+     "nut_max_deg": 46.965618556332316,
+     "sear_E_J": 0.289818723907762,
+     "sear_F_N": 1072.7776302221844,
+     "sear_strain": 0.343643848725195,
+     "sear_max_deg": 40.55619266351507
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.029343220266616416,
+     "nut_F_N": 180.9856393658914,
+     "nut_max_deg": 45.69504251074495,
+     "sear_E_J": 0.32696718366459093,
+     "sear_F_N": 1154.0297028804134,
+     "sear_strain": 0.36078357883710194,
+     "sear_max_deg": 40.89442849481288
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.028633623069086726,
+     "nut_F_N": 184.07793601575807,
+     "nut_max_deg": 45.727665966018996,
+     "sear_E_J": 0.27070878132643433,
+     "sear_F_N": 1029.3194855928741,
+     "sear_strain": 0.33429937788994496,
+     "sear_max_deg": 40.372091074685834
+    }
+   ]
+  }
+ },
+ "window_measured_E_c_MPa": {
+  "long_life_0.40_at_408N": 90.7,
+  "pin_743_at_408N": 143.5,
+  "max_0.60_at_600N": 54.3
+ },
+ "nut_sleeve_at_window": {
+  "90.7": {
+   "331.0": {
+    "E_design_J": 0.0788,
+    "strain": 0.276,
+    "pin_MPa": 321.6
+   },
+   "408.0": {
+    "E_design_J": 0.1043,
+    "strain": 0.309,
+    "pin_MPa": 380.0
+   },
+   "600.0": {
+    "E_design_J": 0.2457,
+    "strain": 0.434,
+    "pin_MPa": 632.7
+   }
+  },
+  "143.5": {
+   "331.0": {
+    "E_design_J": 0.0788,
+    "strain": 0.229,
+    "pin_MPa": 382.7
+   },
+   "408.0": {
+    "E_design_J": 0.1043,
+    "strain": 0.255,
+    "pin_MPa": 452.0
+   },
+   "600.0": {
+    "E_design_J": 0.2457,
+    "strain": 0.358,
+    "pin_MPa": 751.2
+   }
+  }
+ },
+ "floor_measured_E_c": {
+  "reject_under_MPa": 54.3,
+  "governs": "sear sleeve strain 0.60 at 600 N (bench test 4 fires at 600 N); the same reel for both sleeves",
+  "sear_reach_1deg_margin_at_600N_MPa": 33.1,
+  "sear_reach_at_600N_MPa": 27.6,
+  "sear_at_floor": {
+   "331.0": {
+    "E_design_J": 0.1545,
+    "F_N": 520.8,
+    "strain": 0.411,
+    "pin_MPa": 390.5,
+    "deepest_deg": 41.57,
+    "margin_to_reach_deg": 6.93
+   },
+   "408.0": {
+    "E_design_J": 0.2461,
+    "F_N": 687.4,
+    "strain": 0.494,
+    "pin_MPa": 515.4,
+    "deepest_deg": 43.13,
+    "margin_to_reach_deg": 5.37
+   },
+   "600.0": {
+    "E_design_J": 0.4005,
+    "F_N": 918.8,
+    "strain": 0.6,
+    "pin_MPa": 688.9,
+    "deepest_deg": 45.12,
+    "margin_to_reach_deg": 3.38
+   }
+  },
+  "nut_max_0.60_at_600N_MPa": 41.2,
+  "nut_long_life_0.40_at_408N_MPa": 48.3,
+  "nut_at_floor": {
+   "331.0": {
+    "E_design_J": 0.0788,
+    "E_design_J_floor_run": 0.063,
+    "strain": 0.341,
+    "pin_MPa": 263.9,
+    "deepest_deg": 47.33
+   },
+   "408.0": {
+    "E_design_J": 0.1043,
+    "E_design_J_floor_run": 0.0761,
+    "strain": 0.381,
+    "pin_MPa": 311.9,
+    "deepest_deg": 47.86
+   },
+   "600.0": {
+    "E_design_J": 0.2457,
+    "E_design_J_floor_run": 0.2405,
+    "strain": 0.536,
+    "pin_MPa": 520.1,
+    "deepest_deg": 49.92
+   }
+  },
+  "release_at_floor": {
+   "E_c_MPa": 54.3,
+   "band_MPa": null,
+   "law": {
+    "C": 854.3625724432435,
+    "k_bend_N_per_mm": 28612.023888053565,
+    "wall_mm": 1.75
+   },
+   "EA160_factor": {
+    "331.0": 1.495,
+    "600.0": 1.225
+   },
+   "EA160_factor_nut": {
+    "331.0": 2.231,
+    "600.0": 1.835
+   },
+   "design": {
+    "331.0": {
+     "E_env_J": 0.1033,
+     "E_design_J": 0.1545,
+     "F_N": 520.7,
+     "strain": 0.411,
+     "strain_soft_end": 0.411,
+     "pin_MPa": 390.4,
+     "pin_MPa_stiff_end": 390.4,
+     "deepest_deg_soft_end": 41.57,
+     "margin_to_reach_deg": 6.93,
+     "spring_sigma_at_deepest_MPa": [
+      -42.0,
+      1099
+     ],
+     "dyn_max_deg": 40.15,
+     "nut_E_max_J": 0.0282,
+     "nut_F_max_N": 181.3,
+     "nut_max_deg": 45.7,
+     "nut_sleeve": {
+      "E_design_J": 0.063,
+      "strain": 0.299,
+      "strain_soft_end": 0.353,
+      "pin_MPa": 239.9,
+      "pin_MPa_stiff_end": 280.5,
+      "deepest_deg_soft_end": 47.46
+     }
+    },
+    "408.0": {
+     "E_env_J": 0.1647,
+     "E_design_J": 0.2461,
+     "F_N": 687.4,
+     "strain": 0.494,
+     "strain_soft_end": 0.494,
+     "pin_MPa": 515.4,
+     "pin_MPa_stiff_end": 515.4,
+     "deepest_deg_soft_end": 43.13,
+     "margin_to_reach_deg": 5.37,
+     "spring_sigma_at_deepest_MPa": [
+      -43.5,
+      1069
+     ],
+     "dyn_max_deg": 41.51,
+     "nut_E_max_J": 0.0341,
+     "nut_F_max_N": 203.1,
+     "nut_max_deg": 45.92,
+     "nut_sleeve": {
+      "E_design_J": 0.0761,
+      "strain": 0.323,
+      "strain_soft_end": 0.381,
+      "pin_MPa": 268.7,
+      "pin_MPa_stiff_end": 314.1,
+      "deepest_deg_soft_end": 47.83
+     }
+    },
+    "600.0": {
+     "E_env_J": 0.327,
+     "E_design_J": 0.4005,
+     "F_N": 918.8,
+     "strain": 0.6,
+     "strain_soft_end": 0.6,
+     "pin_MPa": 688.9,
+     "pin_MPa_stiff_end": 688.9,
+     "deepest_deg_soft_end": 45.12,
+     "margin_to_reach_deg": 3.38,
+     "spring_sigma_at_deepest_MPa": [
+      -45.5,
+      1014
+     ],
+     "dyn_max_deg": 44.02,
+     "nut_E_max_J": 0.1311,
+     "nut_F_max_N": 453.6,
+     "nut_max_deg": 48.13,
+     "nut_sleeve": {
+      "E_design_J": 0.2405,
+      "strain": 0.51,
+      "strain_soft_end": 0.602,
+      "pin_MPa": 533.6,
+      "pin_MPa_stiff_end": 622.9,
+      "deepest_deg_soft_end": 50.75
+     }
+    }
+   },
+   "cases": [
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.011798658144417546,
+     "nut_F_N": 105.0558621257033,
+     "nut_max_deg": 44.823368109141754,
+     "sear_E_J": 0.10332707071374113,
+     "sear_F_N": 383.2131002291133,
+     "sear_strain": 0.33483231092133586,
+     "sear_max_deg": 40.14907836930365
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.015476148871460522,
+     "nut_F_N": 126.62926948997037,
+     "nut_max_deg": 45.08740450023253,
+     "sear_E_J": 0.10067676836136248,
+     "sear_F_N": 376.92024902051463,
+     "sear_strain": 0.3311566201487385,
+     "sear_max_deg": 40.08055010195102
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.019814266970706526,
+     "nut_F_N": 143.5489977845778,
+     "nut_max_deg": 45.28430723990829,
+     "sear_E_J": 0.10233435646308409,
+     "sear_F_N": 380.8703467511479,
+     "sear_strain": 0.33346626453449363,
+     "sear_max_deg": 40.12360882734447
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.028222231120184852,
+     "nut_F_N": 181.3215135138534,
+     "nut_max_deg": 45.698594664058,
+     "sear_E_J": 0.09312387996355609,
+     "sear_F_N": 358.5973897099797,
+     "sear_strain": 0.3203356069113546,
+     "sear_max_deg": 39.87888004893111
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.025618412533799675,
+     "nut_F_N": 171.13321312845727,
+     "nut_max_deg": 45.58986953801365,
+     "sear_E_J": 0.07066482412565186,
+     "sear_F_N": 300.21776402849935,
+     "sear_strain": 0.2845496501934575,
+     "sear_max_deg": 39.21273871271566
+    },
+    {
+     "F0_N": 331.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.013622170453770661,
+     "nut_F_N": 117.47329285980987,
+     "nut_max_deg": 44.97729255557235,
+     "sear_E_J": 0.0701522684046323,
+     "sear_F_N": 298.8061588214821,
+     "sear_strain": 0.2836569862456904,
+     "sear_max_deg": 39.196138203248665
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.03369358339672233,
+     "nut_F_N": 201.56669123723168,
+     "nut_max_deg": 45.9089416624469,
+     "sear_E_J": 0.1646505648124063,
+     "sear_F_N": 514.3981377412252,
+     "sear_strain": 0.40744287156696407,
+     "sear_max_deg": 41.5052787720686
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.03412211359435466,
+     "nut_F_N": 203.0940249213066,
+     "nut_max_deg": 45.92452537149503,
+     "sear_E_J": 0.16008037037026968,
+     "sear_F_N": 505.41311659691274,
+     "sear_strain": 0.40268440201021616,
+     "sear_max_deg": 41.41626169950035
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.024467843511600782,
+     "nut_F_N": 166.49888176717266,
+     "nut_max_deg": 45.539721029869256,
+     "sear_E_J": 0.13927649912117343,
+     "sear_F_N": 463.0342912292748,
+     "sear_strain": 0.3798474755125931,
+     "sear_max_deg": 40.989316710125784
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.02357824665069919,
+     "nut_F_N": 162.85509471199643,
+     "nut_max_deg": 45.49997244979389,
+     "sear_E_J": 0.1390614941780461,
+     "sear_F_N": 462.5931882501884,
+     "sear_strain": 0.37960619910397814,
+     "sear_max_deg": 40.98480834592823
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.01835723588782036,
+     "nut_F_N": 140.01196208247325,
+     "nut_max_deg": 45.243798824665376,
+     "sear_E_J": 0.1383620289340286,
+     "sear_F_N": 461.1195197310807,
+     "sear_strain": 0.3787995640432486,
+     "sear_max_deg": 40.96973635660346
+    },
+    {
+     "F0_N": 408.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.017436241704597677,
+     "nut_F_N": 135.98360025303205,
+     "nut_max_deg": 45.19725503901207,
+     "sear_E_J": 0.11684320714718885,
+     "sear_F_N": 414.37443058975754,
+     "sear_strain": 0.35274626829447125,
+     "sear_max_deg": 40.48323704414096
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.13110011948177963,
+     "nut_F_N": 453.5575297673058,
+     "nut_max_deg": 48.133711797319194,
+     "sear_E_J": 0.3131158305378253,
+     "sear_F_N": 767.003421219536,
+     "sear_strain": 0.5317800109734405,
+     "sear_max_deg": 43.83768297540605
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 0.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.12380448377071247,
+     "nut_F_N": 438.32777120669346,
+     "nut_max_deg": 48.01333251509217,
+     "sear_E_J": 0.3099794947129498,
+     "sear_F_N": 762.2416813089578,
+     "sear_strain": 0.5295767829587857,
+     "sear_max_deg": 43.79625042700832
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.08033213812589426,
+     "nut_F_N": 338.62239492557535,
+     "nut_max_deg": 47.1884838837162,
+     "sear_E_J": 0.3050437182500376,
+     "sear_F_N": 754.7464287967222,
+     "sear_strain": 0.526099451519163,
+     "sear_max_deg": 43.73086512980589
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 154.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.07112386640946097,
+     "nut_F_N": 314.88944500715235,
+     "nut_max_deg": 46.98110341645217,
+     "sear_E_J": 0.289818723907762,
+     "sear_F_N": 731.2600135580982,
+     "sear_strain": 0.5151278433881343,
+     "sear_max_deg": 43.52462120986205
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.0,
+     "nut_E_J": 0.03463008435143838,
+     "nut_F_N": 204.89450595915426,
+     "nut_max_deg": 45.942847348081244,
+     "sear_E_J": 0.32696718366459093,
+     "sear_F_N": 787.7386446677779,
+     "sear_strain": 0.5413214555563112,
+     "sear_max_deg": 44.017154445193896
+    },
+    {
+     "F0_N": 600.0,
+     "bolt_gr": 400.0,
+     "zeta": 0.05,
+     "nut_E_J": 0.034407720602124554,
+     "nut_F_N": 204.10766279351526,
+     "nut_max_deg": 45.934846668677594,
+     "sear_E_J": 0.27070878132643433,
+     "sear_F_N": 701.070949174927,
+     "sear_strain": 0.5008508915789033,
+     "sear_max_deg": 43.25637782449047
+    }
+   ]
+  }
+ },
+ "bench": {
+  "sleeve": {
+   "OD_mm": 6.5,
+   "ID_mm": 3.0,
+   "L_mm": 10.0,
+   "wall_mm": 1.75
+  },
+  "formula": "E_c = 3 F t / (4 L sqrt(d_o) (a/2)^1.5), a = total approach between the flats (mm), F in N",
+  "total_approach_mm_by_E_c_and_F_N": {
+   "54.3": {
+    "50.0": 0.262,
+    "100.0": 0.416,
+    "150.0": 0.545,
+    "200.0": 0.66
+   },
+   "60.0": {
+    "50.0": 0.245,
+    "100.0": 0.389,
+    "150.0": 0.51,
+    "200.0": 0.618
+   },
+   "90.7": {
+    "50.0": 0.186,
+    "100.0": 0.295,
+    "150.0": 0.387,
+    "200.0": 0.469
+   },
+   "143.5": {
+    "50.0": 0.137,
+    "100.0": 0.218,
+    "150.0": 0.285,
+    "200.0": 0.345
+   }
+  }
+ }
+}

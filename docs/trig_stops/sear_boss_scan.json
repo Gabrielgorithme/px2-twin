@@ -1,0 +1,227 @@
+[
+ {
+  "c_B": [
+   -198.5,
+   22.25
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.245,
+  "arm_mm": 2.541,
+  "contact_B": [
+   -197.029,
+   19.077
+  ],
+  "lig_min_today": null,
+  "boss_top_z_wall_1.5": 25.25,
+  "clear": {
+   "tensioner": 0.254,
+   "midarm": 11.903,
+   "trigger_sweep": 11.968,
+   "pin_C": 15.202,
+   "nut_sweep": 2.446,
+   "spring_coil": 7.776,
+   "spring_leg_sweep": 8.372,
+   "pin_D": 9.476
+  }
+ },
+ {
+  "c_B": [
+   -198.5,
+   22.0
+  ],
+  "d_sleeve": 6.5,
+  "angle_sleeve": -32.785,
+  "arm_mm": 2.504,
+  "contact_B": [
+   -197.118,
+   19.061
+  ],
+  "lig_min_today": null,
+  "boss_top_z_wall_1.5": 25.0,
+  "clear": {
+   "tensioner": 0.432,
+   "midarm": 11.922,
+   "trigger_sweep": 11.99,
+   "pin_C": 15.338,
+   "nut_sweep": 2.586,
+   "spring_coil": 7.843,
+   "spring_leg_sweep": 8.381,
+   "pin_D": 9.543
+  }
+ },
+ {
+  "c_B": [
+   -198.5,
+   21.75
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -33.325,
+  "arm_mm": 2.474,
+  "contact_B": [
+   -197.208,
+   19.045
+  ],
+  "lig_min_today": null,
+  "boss_top_z_wall_1.5": 24.75,
+  "clear": {
+   "tensioner": 0.626,
+   "midarm": 11.942,
+   "trigger_sweep": 12.011,
+   "pin_C": 15.477,
+   "nut_sweep": 2.73,
+   "spring_coil": 7.913,
+   "spring_leg_sweep": 8.391,
+   "pin_D": 9.613
+  }
+ },
+ {
+  "c_B": [
+   -198.0,
+   22.5
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.424,
+  "arm_mm": 2.047,
+  "contact_B": [
+   -196.793,
+   19.217
+  ],
+  "lig_min_today": null,
+  "boss_top_z_wall_1.5": 25.5,
+  "clear": {
+   "tensioner": 0.808,
+   "midarm": 11.954,
+   "trigger_sweep": 12.401,
+   "pin_C": 15.761,
+   "nut_sweep": 2.118,
+   "spring_coil": 8.3,
+   "spring_leg_sweep": 8.75,
+   "pin_D": 10.0
+  }
+ },
+ {
+  "c_B": [
+   -198.0,
+   22.25
+  ],
+  "d_sleeve": 6.5,
+  "angle_sleeve": -33.865,
+  "arm_mm": 2.013,
+  "contact_B": [
+   -196.867,
+   19.207
+  ],
+  "lig_min_today": null,
+  "boss_top_z_wall_1.5": 25.25,
+  "clear": {
+   "tensioner": 0.981,
+   "midarm": 11.97,
+   "trigger_sweep": 12.424,
+   "pin_C": 15.897,
+   "nut_sweep": 2.25,
+   "spring_coil": 8.37,
+   "spring_leg_sweep": 8.759,
+   "pin_D": 10.07
+  }
+ },
+ {
+  "c_B": [
+   -198.0,
+   22.0
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -34.307,
+  "arm_mm": 1.983,
+  "contact_B": [
+   -196.941,
+   19.195
+  ],
+  "lig_min_today": null,
+  "boss_top_z_wall_1.5": 25.0,
+  "clear": {
+   "tensioner": 1.167,
+   "midarm": 11.986,
+   "trigger_sweep": 12.447,
+   "pin_C": 16.036,
+   "nut_sweep": 2.387,
+   "spring_coil": 8.442,
+   "spring_leg_sweep": 8.769,
+   "pin_D": 10.142
+  }
+ },
+ {
+  "c_B": [
+   -197.0,
+   22.25
+  ],
+  "d_sleeve": 6.0,
+  "angle_sleeve": -33.08,
+  "arm_mm": 1.137,
+  "contact_B": [
+   -196.368,
+   19.319
+  ],
+  "lig_min_today": null,
+  "boss_top_z_wall_1.5": 25.25,
+  "clear": {
+   "tensioner": 2.198,
+   "midarm": 11.893,
+   "trigger_sweep": 13.116,
+   "pin_C": 17.045,
+   "nut_sweep": 1.622,
+   "spring_coil": 9.336,
+   "spring_leg_sweep": 9.286,
+   "pin_D": 11.036
+  }
+ },
+ {
+  "c_B": [
+   -197.0,
+   22.5
+  ],
+  "d_sleeve": 6.5,
+  "angle_sleeve": -32.785,
+  "arm_mm": 1.123,
+  "contact_B": [
+   -196.331,
+   19.321
+  ],
+  "lig_min_today": null,
+  "boss_top_z_wall_1.5": 25.5,
+  "clear": {
+   "tensioner": 2.011,
+   "midarm": 11.88,
+   "trigger_sweep": 13.088,
+   "pin_C": 16.904,
+   "nut_sweep": 1.497,
+   "spring_coil": 9.257,
+   "spring_leg_sweep": 9.276,
+   "pin_D": 10.957
+  }
+ },
+ {
+  "c_B": [
+   -197.0,
+   22.75
+  ],
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.491,
+  "arm_mm": 1.106,
+  "contact_B": [
+   -196.298,
+   19.322
+  ],
+  "lig_min_today": null,
+  "boss_top_z_wall_1.5": 25.75,
+  "clear": {
+   "tensioner": 1.835,
+   "midarm": 11.868,
+   "trigger_sweep": 13.061,
+   "pin_C": 16.765,
+   "nut_sweep": 1.376,
+   "spring_coil": 9.181,
+   "spring_leg_sweep": 9.266,
+   "pin_D": 10.881
+  }
+ }
+]
