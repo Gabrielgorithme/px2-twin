@@ -21,3 +21,11 @@ Apply to his CAD (his 12-14 direction): backup zip of every file you'll save, ch
 before saves (at least 1.5 GB of free commit); interference check; twin re-read for the changed parts. Update the
 shopping list, CSVs and Excel (make_xlsx.py read-back). Hand in docs/handoffs/PINS-SIMPLE.md, plain summary first, then
 ## Decisions.
+
+## Added 12-14 11:00 from the trigger hardware review (Gabriel: "Feel free to queue anything else from the fable review")
+The review (docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md) is model output: check each point before using it, and say what you found.
+- **I2's wire length:** 9.2 ±0.1 (garage cut).
+- **BoltHold gap 3.5 → 4.5 (idea 6):** move the bracket ear out 1 mm so a stock 3-coil Ø1.0 torsion spring drops in
+  instead of the hand-wound 2-coil one at 0.60 Rm (force less sensitive to the leg angle: ±47 % → ±32 % for ±5°).
+  Find a real stock spring from his sources first; apply only if one exists and the foot force holds a heavy bolt
+  muzzle-down. You're already editing this pivot.

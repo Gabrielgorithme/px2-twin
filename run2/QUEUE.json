@@ -3330,7 +3330,8 @@
    "needs_sw": true,
    "deps": [
     "CAD-TOUCH",
-    "SAFE-SOURCE"
+    "SAFE-SOURCE",
+    "TRIG-REVIEW-CHK"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Sear roller as a stock DIN 179 drill bush, every hardened part used as bought (Gabriel 12-14: 'Yes, queue the 7mm bushing ... avoid ... me having to make or modify precision hardened stuff'): stock bush and needle lengths, slot widened if needed, all trigger gates and a tolerance Monte Carlo with a real creep margin, then applied to his CAD",
@@ -3348,7 +3349,8 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "SEAR-BUSH"
+    "SEAR-BUSH",
+    "TRIG-REVIEW-CHK"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Trigger stop bolt as a plain Ø4 stock pin (no stock source for the necked bolt; Gabriel 12-14 rule), TriggerRight slot = TriggerLeft's, detent wire out, plunger from Ø3 dowel stock; applied to his CAD (HW-SIMPLIFY T1)",

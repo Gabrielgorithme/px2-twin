@@ -56,3 +56,17 @@ from the list's instructions for this assembly.
 
 SolidWorks: check memory with mem_guard before saves (at least 1.5 GB of free commit). Don't kill anything you didn't
 start. Hand in docs/handoffs/SEAR-BUSH.md: a plain summary first (the gate table with old vs new), then ## Decisions.
+
+## Added 12-14 11:00 from the trigger hardware review (Gabriel: "Feel free to queue anything else from the fable review")
+The review (docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md) is model output: check each point before using it, and say what you found.
+- **Cheeks as the fork (review §5):** the centre plate's fork has 0.9 mm walls and a 5.2 slot no stock needle length
+  suits. Consider letting the two 1.75 cheeks be the fork (7.0 between them): a bush cut roughly to about 6 mm (garage
+  work), 1 x 5.8 needles as bought, M2 washers on the axle as side keepers; contact on the block gets longer (about
+  780 MPa at 600 N, hand estimate). The cost is axle bending: about 695 MPa at 600 N on a Ø2 axle across the cheeks,
+  against 435 today (hand, simply supported). Check it properly and compare it with your other layouts.
+- **Pin C moved (idea 7):** move pin C about 1.9 mm on its arc round pin D, so the stock 180° sear spring goes in with
+  its legs only cut, not re-bent (a ±3° bend error is ±24 N·mm on 34.6). Check it with the latch rows.
+- **Spring pins C and D (review §4):** they carry about 5-15 N. Check whether a drilled Ø2.0 hole and Ø2 stock at its
+  bought length do instead of hardened m6 dowels in reamed H7 holes.
+- **Plain roller (idea 8):** keep it as the documented fallback only; the review agrees it fails creep above a journal
+  friction of about 0.07.

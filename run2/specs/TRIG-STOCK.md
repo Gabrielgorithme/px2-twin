@@ -15,3 +15,10 @@ Do exactly HW-SIMPLIFY's T1 (docs/handoffs/HW-SIMPLIFY.md, docs/hw_simplify/idea
 - Shopping list: P04 and P24 out, the Ø4 pin in, Excel regenerated.
 Stop and card if any trigger row moves beyond 0.05° and can't be brought back. Hand in docs/handoffs/TRIG-STOCK.md,
 plain summary first, then ## Decisions.
+
+## Added 12-14 11:00 from the trigger hardware review (Gabriel: "Feel free to queue anything else from the fable review")
+The review (docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md) is model output: check each point before using it, and say what you found.
+- **Eccentric bush OD 6.5 → 6.0 (idea 5),** bore and 0.2 offset unchanged: drops the 25.64 € Ø6.5 reamer (T02); plate
+  walls 2.26 → 2.51, the bush's thin side 1.05 → 0.80 mm in compression only (hand). Use TRIG-REVIEW-CHK's verdict on
+  it; apply it if it holds.
+- **Locking the bushes in place** after setting the rest stop (review §5): say how, with what he has.

@@ -26,3 +26,10 @@ Check, each with a verdict (holds / partly / wrong) and the evidence:
 Where a finding holds and the fix is a list, bench sheet or docs change, make it (shopping list, CSVs, Excel via
 make_xlsx.py, bench sheet). CAD changes are written as steps for a follow-up, not applied. Don't loosen any limit or
 test. Hand in docs/handoffs/TRIG-REVIEW-CHK.md, a plain summary with the verdict table first, then ## Decisions.
+
+## Added 12-14 11:00 from the trigger hardware review (Gabriel: "Feel free to queue anything else from the fable review")
+The review (docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md) is model output: check each point before using it, and say what you found.
+7. **Bench sheet points (review §3-4):** set the rest stop for a heavy pull (20 N or more at the bench load) and repeat
+   the knock test in the bow; the 24 h loaded cure as a remedy for a failed marker test rather than a fixed step; a paint
+   mark across each pin end to show any walking, checked after the first 20 shots; weigh the bolt-hold foot (150 g on a
+   kitchen scale). Check each and put the ones that hold in the bench sheet.

@@ -37,3 +37,9 @@ drilling, cutting or filing a stock part). No part made to order, no turning and
 SolidWorks crashed on 12-14 at 04:49. If it isn't answering, wait (Gabriel restarts it). Don't kill anything you
 didn't start. Check memory with mem_guard before saves (at least 1.5 GB free commit).
 Hand in docs/handoffs/SAFE-SOURCE.md: a plain summary first, then ## Decisions.
+
+## Added 12-14 11:00 from the trigger hardware review (Gabriel: "Feel free to queue anything else from the fable review")
+The review (docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md) is model output: check each point before using it, and say what you found.
+- **One more candidate (idea 9):** an M3 x 35 partly threaded 12.9 screw carrying two Ø4 sleeves with a gap (the gap
+  is the neck), keeping the Ø0.8 wire detent. The review prefers keeping the wire detent over a ball plunger (no hole in
+  a plate edge).
