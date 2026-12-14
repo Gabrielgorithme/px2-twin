@@ -247,6 +247,10 @@ three latched pins.
 
 ## Tests (this branch)
 
+- Continuation 3 (after decision 13): `test_perf.py -k harness`: 1 passed (desktop fe_stress 517 calls, phone
+  fe_stress 517, FE-on/off ratio 1.1187); then `tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py
+  px2_twin/web/3d/test_perf.py tests/test_twin_consistency.py tools/fe/test_fe.py px2_twin/web/3d/test_view_mesh.py
+  -k "not harness"`: 102 passed, 1 deselected (34 min 44 s, FE self-test page included). Earlier runs below.
 - `tests/test_line_endings.py tools/fe/test_fe.py tests/test_twin_consistency.py tests/test_fe_live.py
   tests/test_fe_move.py tests/test_fe_superposition.py tests/test_fe_export.py`: all pass after the fixes of
   decisions 9 and 10 (the first run caught the compact/expand key order and the export-all re-export).
