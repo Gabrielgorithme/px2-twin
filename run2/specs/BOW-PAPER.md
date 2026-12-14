@@ -16,7 +16,8 @@ item against its sources before acting.
    screw table and in the bench sheet or an assembly note.
 3. **PLA LimbClampSpacers under the M4 clamp preload (sweep item 5):** about 60 MPa against about 50 MPa (both assumed).
    Check it with the real preload range (his kit M4, torque by hand or a stated value) and PLA's compressive strength
-   and creep; if it fails, propose the simplest fix he can make (PETG/TPU no, metal washer or aluminium spacer, a
-   lower torque if the clamp still holds) and write it up.
+   and creep; Gabriel 12-14: "I can do them in black POM if needed". If PLA fails, check black POM (compressive
+   strength and creep under the same preload, his kit torque); if POM passes, that's the fix (shopping list: POM stock if
+   he needs it, CAD material note for BOW-CAD). If POM fails too, say what would pass.
 List, CSVs and Excel updated via make_xlsx.py where they change. No CAD change here. Hand in docs/handoffs/BOW-PAPER.md,
 plain summary first, then ## Decisions.
