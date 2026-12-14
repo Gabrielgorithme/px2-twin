@@ -333,7 +333,11 @@ Set-up:
   - in the rib's plane the bare dowel clears the uncut sear by 0.55 mm over −33.98..+2.0°
     (`bare_dowel_sweep_to_uncut_sear_mm`; 0.39 mm at B(−202.0, 14.5));
   - the close stop stays the trimmed lobe at +2.0° (twin rows at 0.8-3.2° pass);
-  - the sleeve-omitted angle is −50.1°, past the leg's reach, so the sleeve is a safety part, as for the nut.
+  - the sleeve-omitted angle is −50.1°, past the leg's reach, so the sleeve is a safety part, as for the nut;
+  - the plate walls round the Ø3 hole are 1.6 mm (rule ≥ 1.5). In 2D the sleeve clears the Tensioner by 0.24 mm and
+    the sear spring's coil by 0.32 mm (rule ≥ 0.2). Its 0.14 mm to the leg's sweep does not apply: the sleeve pieces
+    sit outside the leg's plane, where the bare dowel clears the leg by 1.89 mm (`walls_and_clearances`, the same
+    check as lead L).
 - What is left is the elastomer: 0.48 at 408 N against the 0.40 long-life value.
 - The 408 N design energy includes the soft-string factor EA 160 kN (×1.48). Without it the strain is about 0.41.
 
@@ -435,6 +439,9 @@ Until then the sear keeps TRIG-HW's hard Ø2 pin, which breaks on the first load
       the jumps. An 8.0 mm leg on lead L's trim "reaches" −52° that way, but at −35.5° its angle springs from −36°
       to −23° and the spring torque falls from 181 to 60 N·mm.
     - Check: the tracker reproduces TRIG-HW's untrimmed 7.0 mm leg (reach −38.5°, T0 34.66 N·mm, 1048 MPa).
+    - Superseded by this: session 2's `stops_recommended.json` → `sear_spring_at_deepest` (1252 MPa at −44.9°). It
+      extrapolated the 7.0 mm leg's curve past that leg's run-off. The tracked values are 1223 MPa (7.5 mm leg at
+      28.1 N·mm, `spring_7.5`) or 1343 MPa (at the 1.5 balance), and 1021 MPa for the lead's 7.0 mm wire leg on d 1.3.
 11. **TRIG-HW's cocking balance kept at 1.5** (sear closing ≥ 1.5 × the trigger's opening push, −31..−19°) for every
     spring variant.
     - Lowering it would trade latching reliability for a stop, and it would not cure the lobe conflict anyway.

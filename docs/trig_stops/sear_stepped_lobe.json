@@ -266,6 +266,20 @@
      "sear_max_deg": 42.606363416487525
     }
    ],
+   "walls_and_clearances": {
+    "lig_min_mm": 1.6,
+    "clear_mm": {
+     "tensioner": 0.55,
+     "midarm": 7.719,
+     "trigger_sweep": 3.965,
+     "pin_C": 10.06,
+     "nut_sweep": 5.042,
+     "spring_coil": 0.8,
+     "spring_leg_sweep": 0.457
+    },
+    "a_bare_pin_head_deg": -47.966,
+    "bare_dowel_to_leg_sweep_mm": 1.957
+   },
    "EA160_factor": {
     "331.0": 1.488694758519974,
     "600.0": 1.2335576152018255
@@ -544,6 +558,20 @@
      "sear_max_deg": 42.93985357332028
     }
    ],
+   "walls_and_clearances": {
+    "lig_min_mm": 1.6,
+    "clear_mm": {
+     "tensioner": 0.236,
+     "midarm": 7.645,
+     "trigger_sweep": 3.618,
+     "pin_C": 9.561,
+     "nut_sweep": 5.041,
+     "spring_coil": 0.32,
+     "spring_leg_sweep": 0.138
+    },
+    "a_bare_pin_head_deg": -50.064,
+    "bare_dowel_to_leg_sweep_mm": 1.888
+   },
    "EA160_factor": {
     "331.0": 1.4886471708046916,
     "600.0": 1.2335512641576407
@@ -822,6 +850,20 @@
      "sear_max_deg": 43.06329567409763
     }
    ],
+   "walls_and_clearances": {
+    "lig_min_mm": 1.6,
+    "clear_mm": {
+     "tensioner": 0.236,
+     "midarm": 7.645,
+     "trigger_sweep": 3.618,
+     "pin_C": 9.561,
+     "nut_sweep": 5.041,
+     "spring_coil": 0.32,
+     "spring_leg_sweep": 0.138
+    },
+    "a_bare_pin_head_deg": -50.064,
+    "bare_dowel_to_leg_sweep_mm": 1.888
+   },
    "EA160_factor": {
     "331.0": 1.4799291212880747,
     "600.0": 1.2347667316350128

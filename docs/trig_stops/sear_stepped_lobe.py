@@ -4,7 +4,8 @@ The lead (sear_seat_scan.json `concepts.stepped_lobe_lead`): the lobe's top-left
 plane of the sear spring's leg, so the 7.5 mm leg keeps its whole seat (reach -47.75 deg on the uncut lobe); across the
 rest of the sear's width the lobe is cut where a shortened Ø3 + TPU 95A sleeve sweeps it (as lead L). In the rib's
 plane the bare Ø3 dowel clears the uncut sear over the sweep (`bare_dowel_sweep_to_uncut_sear_mm`: 0.39 mm at
-B(-202.0, 14.5), 0.55 mm at B(-202.25, 14.5)). Here:
+B(-202.0, 14.5), 0.55 mm at B(-202.25, 14.5)); plate walls and 2D clearances as for lead L (`walls_and_clearances`).
+Here:
   spring   the 7.5 mm leg on a d 1.3 wire torsion spring (Di 3.0, D 4.3, 3.5 coils, E 206 GPa): rate, preload for
            TRIG-HW's 28.13 N mm closing at the latch, cocking balance (>= 1.5 x the trigger's opening push, -31..-19 deg),
            largest torque and wire stress to -47 deg; the d 1.2 3-coil spring for comparison;
@@ -117,7 +118,16 @@ def wire_model():
     return out
 
 
-def run_variant(name, v, w_sl, leg_reach, cn, ns):
+def walls_and_clearances(v, E):
+    """sear_lobe_scan.evaluate at the variant (plate walls round the Ø3 hole, 2D sleeve clearances, bare-pin angle).
+    The 2D leg-sweep clearance is to the sleeve's outline; the sleeve pieces sit outside the leg's plane, where only
+    the bare dowel is (its clearance = sleeve's + (OD - 3) / 2)."""
+    r = SL.evaluate(tuple(v["c_B"]), v["d_sleeve"], E=E)
+    return {"lig_min_mm": r["lig_min"], "clear_mm": r["clear"], "a_bare_pin_head_deg": r["a_bare_pin_head"],
+            "bare_dowel_to_leg_sweep_mm": round(r["clear"]["spring_leg_sweep"] + (v["d_sleeve"] - 3.0) / 2, 3)}
+
+
+def run_variant(name, v, w_sl, leg_reach, cn, ns, E=None):
     spec = {"c_B": v["c_B"], "d_pin": 3.0, "d_sleeve": v["d_sleeve"], "mat": "TPU95A", "a": 6.0, "w": w_sl,
             "R_part": 6.0}
     sl = Point(v["c_B"]).buffer(v["d_sleeve"] / 2, 96)
@@ -129,7 +139,9 @@ def run_variant(name, v, w_sl, leg_reach, cn, ns):
     bare = SL.sweep_in_sear_frame(Point(v["c_B"]).buffer(1.5, 64), a_open, 2.0).distance(Q.SV)
     res = {"spec": {**spec, "c_B": list(v["c_B"])}, "a_open_deg": a_open, "contact_arm_mm": round(arm, 3),
            "contact_point_B": pt, "law": ps, "bare_dowel_sweep_to_uncut_sear_mm": round(bare, 3), "cases": []}
-    print(name, "a_open", a_open, "bare dowel to uncut sear", round(bare, 3), flush=True)
+    if E is not None:
+        res["walls_and_clearances"] = walls_and_clearances(v, E)
+    print(name, "a_open", a_open, "bare dowel to uncut sear", round(bare, 3), res.get("walls_and_clearances"), flush=True)
     t_wall = (v["d_sleeve"] - 3.0) / 2
     for F0 in (331.0, 408.0, 600.0):
         for gr in (0.0, 154.0, 400.0):
@@ -187,8 +199,9 @@ def main():
     cn, _, _ = SR.sleeve_law(SR.REC["nut"])
     out["nut_stop"] = {"angle_deg": ns[0], "arm_mm": ns[1]}
     out["variants"] = {}
+    E = SL.env_all()
     for name, v in VARIANTS.items():
-        out["variants"][name] = run_variant(name, v, SLEEVE_W, LEG_REACH, cn, ns)
+        out["variants"][name] = run_variant(name, v, SLEEVE_W, LEG_REACH, cn, ns, E=E)
     # the combination session 3 points to: 7.0 mm leg modelled as the Ø1.2 wire (reach -49.0 on the uncut rib), d 1.3
     # 3.5-coil spring at 28.13 N mm at the latch, OD 6.5 sleeve split around the rib at the CAD leg plane (y 1.2-2.4):
     # 5.65 + 2.05 = 7.7 mm of sleeve
@@ -199,7 +212,8 @@ def main():
     out["wire7.0_d1.3"] = {"reach_deg": reach_w, "spring": spw}
     print("wire 7.0 d1.3", reach_w, spw, flush=True)
     patch_release_spring(curve_w, reach_w)
-    out["variants"]["OD6.5_w7.7_wire7.0_d1.3"] = run_variant("OD6.5_w7.7_wire7.0", VARIANTS["OD6.5"], 7.7, reach_w, cn, ns)
+    out["variants"]["OD6.5_w7.7_wire7.0_d1.3"] = run_variant("OD6.5_w7.7_wire7.0", VARIANTS["OD6.5"], 7.7, reach_w, cn, ns,
+                                                             E=E)
     out["wire_model_uncut"] = wire_model()
     (HERE / "sear_stepped_lobe.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8",
                                                  newline="\n")
