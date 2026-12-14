@@ -41,7 +41,7 @@ no data at a sample keeping their own colour, and the panel's grey note.
 
 ## Proof per sample (scale factor against the sim's load)
 
-Riser (RiserLeft#1, field `shot_154gr_E40`, now superposition; `scratch/proof.py` re-runs this from the answer). Weights
+Riser (RiserLeft#1, field `shot_154gr_E40`, now superposition; `docs/fe/twin_fe_time/proof.py` re-runs this from the answer). Weights
 `w_L = (1608 x/e_ref - clamp_N) / 849.4`, `w_S = (clamp_N - 758.6 x/e_ref) / 849.4`, x = limb strain, e_ref 0.7328 %;
 "k" is the largest weight, "u" the exact live peak over the kept vertices (GPU-2 gram):
 
@@ -72,14 +72,14 @@ from 207 to 351):
 | SliderBody_MidPlateV2 (moving) | 1.0, labelled approximate (no latched pin modelled) | 0 | 0 |
 | SliderBody_MidPlate2 (nut, latched_517) | 0.699 (361.6 / 517 N) | 0 | 0 |
 
-Running twin: `scratch/probe_browser.py` opens the workstation page headless, turns the FE colours on and reads each
+Running twin: `docs/fe/twin_fe_time/probe_browser.py` opens the workstation page headless, turns the FE colours on and reads each
 part's FE state and material uniforms at the samples above (no screenshot: CLAUDE.md, numbers instead). See
 "Running-twin check" below.
 
 ## Part x phase audit, before and after
 
 Port of the page's own field pick (`FEStressView.pickSummary`, live, auto) over the 352 samples, every FE part
-(`scratch/audit.py`, `scratch/matrix.py`). OK = follows its load channel(s); rest = zero load shown as the rest colour
+(`docs/fe/twin_fe_time/audit.py`, `matrix.py`). OK = follows its load channel(s); rest = zero load shown as the rest colour
 (the sim says the part carries no load there); REF = the baked reference at 1.0x with no load channel (wrong);
 FROZEN = baked, not scaled while its load changes; approx = follows its channel, labelled approximate; nodata = no
 valid value, part keeps its own colour and the panel says why. Phases: rest (rest, unstow), cock (draw, latch close
@@ -112,10 +112,10 @@ no clamp force.
 
 ## Running-twin check
 
-`scratch/probe_browser.py` (headless SwiftShader, workstation page, default build p2_sized, FE colours on through the
+`docs/fe/twin_fe_time/probe_browser.py` (headless SwiftShader, workstation page, default build p2_sized, FE colours on through the
 page's own menu; for each sample `V.setSample(i)` then `fe.paint` until the fields have loaded) reads from the running
 page: the part's state kind, its FE shader mode, the material's `uFeScale`, the superposition weights bound to the
-shader (`uFeW`), the panel's live peak u and the status. Rows (`scratch/probe_browser.json`):
+shader (`uFeW`), the panel's live peak u and the status. Rows (written to scratch/probe_browser.json):
 
 | sample | segment | Riser L / R (mode 2) weights, u | Rear holder u | PlateSliderV3, PlateMidarmV2 uFeScale | OutPlateV2 / MidPlateV2 uFeScale | LimbClamp uFeScale (approx) | Limb #1 / #3 uFeScale, u |
 |---|---|---|---|---|---|---|---|
@@ -181,3 +181,26 @@ three latched pins.
    is at brace, on the carriage or on the nut (`scaling.unloaded_holders` in FE-KNOB's manifest entry), and no data
    from the release on. Alternative: approximate scaling with the trigger-finger force (wrong load path: before the
    break the sear reacts the finger, not the stop bolt).
+9. **"No data" travels as the status word `no_load` with `"no_data": true`**, not as a new status:
+   `tests/test_fe_live.py` reads the answer's status vocabulary on the real timeline (it must contain `no_load` and
+   `not_scalable`). The page acts on the flag (part shown without FE colour, the reason in the panel). The
+   mode-none rules (approximate follow, no channel) apply only to fields whose scaling mode is `none`.
+10. **`tools.fe export-all` up-to-date check for superposition fields**: the export adds the basis tensor file names
+    and the self-check to the scaling block, so a superposed field never compared equal to its manifest entry and was
+    re-exported on every run (`test_export_all_writes_nothing_and_never_solves`). It now compares the block without
+    those keys and requires the tensor files and a passed self-check.
+
+## Files
+
+- `px2_twin/twin/fe_fields.py`: `fe_sample_loads` (over-travel strain), carriage-chain / range-gap rule
+  (`_absent_channel_entry`), `_approx_follow` (mode-none fields), `_moving_no_pin` and the nut-string pins off the
+  nut, superposition `mix` weights and range-gap no data.
+- `px2_twin/web/3d/fe_stress.js`: no-data samples shown without FE colour (`kind: refused`, reason in the panel); a
+  superposed field picked in every phase of a normal shot; the panel's grey note.
+- `tools/fe/beam.py`: `BOUNDARY_TOL_MM` 0.5 on the free-length ends. `tools/fe/twin.py`: superposition up-to-date
+  check.
+- Data: the 20 limb beam fields re-exported (masks only); RiserLeft, RiserRight, RearLimbHolder #1/#2
+  `shot_154gr_E40` re-exported as superposition (two basis tensors each, `data/fe_fields/manifest.d/FE-RISER.json`,
+  `FE-RISER2.json`); EccentricBush `scaling.unloaded_holders` (`FE-KNOB.json`). No new solve.
+- Audit scripts (committed, run from the repo root with PYTHONPATH=.): `docs/fe/twin_fe_time/: audit.py, matrix.py, proof.py, probe_browser.py,
+  riser_sup.py (the decision-1 comparison); timeline.py saves the answer they read (scratch/tl.json, `SERVICE.timeline(..., ringdown=True, smooth=True)`).
