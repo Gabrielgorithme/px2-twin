@@ -84,6 +84,10 @@ as a custom made part."
   are unchanged. The limb strain rule (0.77 %, 10⁵ cycles) is **not** changed by this: Gabriel kept the limb life
   target on 12-03 because real limbs' fatigue data is unreliable; it changes only on his word. E37-SWITCH re-judges the
   fatigue verdicts at the new life.
+  - **Limbs confirmed (Gabriel 12-14):** "Let's keep current limb strain limit. If you look at the lab test we did,
+    you'll see they fail at 0.79. I accept getting this close because they only failed by a thin strip coming off the
+    surface with some fibers in it, and we could push way way past that and they kept bending, never snapping." The
+    0.77 % limit stays as written, next to the 0.79 % first damage measured on 12-09.
 - **No bigger cam bearing (Gabriel 12-14):** "Bigger bearing seems like a headache if current bearings should work."
   The HK0608 stays (CAM_BEARING research: nothing better fits the 12-12 cam; HN0808 would need a new cam layout).
   Koyo (JTEKT) HK0608 (C0 1.95 kN) is the preferred buy, as no part of this build is machined yet.
