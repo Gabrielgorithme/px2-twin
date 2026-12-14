@@ -2883,9 +2883,10 @@ def _corner_measure(frames: list[LatchFrame], geom: dict[str, Any], break_deg: f
     return out
 
 
-# R6 (rule decision D11, delegated by Gabriel 2026-11-30): hold angle in this band at latch, and never
-# self-opening (> 0) at any held trigger position.
-R6_BAND_DEG = (-5.0, -2.0)
+# R6 (rule decision D11, delegated by Gabriel 2026-11-30; one-sided since Gabriel 12-14, run2/DESIGN_LOCK.md section 3,
+# TRIG-HOLD): hold angle at latch at most R6_HOLD_MAX_DEG (the old -5 deg end is dropped: a firmer hold is preferred,
+# bounded by the pull cap and the creep window instead), and never self-opening (> 0) at any held trigger position.
+R6_HOLD_MAX_DEG = -2.0
 
 
 def _hold_angle_check(sim_name: str, out: LatchContactOutput) -> CheckResult:
@@ -2896,14 +2897,14 @@ def _hold_angle_check(sim_name: str, out: LatchContactOutput) -> CheckResult:
     held = [s.neutral_deg for s in all_held if s.trigger_deg <= R4_HELD_FRACTION * brk + 1e-9] if brk else [s.neutral_deg for s in all_held]
     worst = max(held) if held else latch
     roll = max((s.neutral_deg for s in all_held), default=latch)
-    in_band = R6_BAND_DEG[0] <= latch <= R6_BAND_DEG[1]
+    in_band = latch <= R6_HOLD_MAX_DEG
     status = "FAIL" if (worst > 0.0 or not out.captured) else ("PASS" if in_band else "WARN")
     return CheckResult(
         id="latch_hold_angle",
         sim=sim_name,
-        name="Hold angle: band at latch, never self-opening while held (R6)",
+        name="Hold angle: <= -2 deg at latch, never self-opening while held (R6)",
         value=round(latch, 2),
-        limit=f"{R6_BAND_DEG[0]}..{R6_BAND_DEG[1]} at latch; max held <= 0",
+        limit=f"<= {R6_HOLD_MAX_DEG} at latch; max held <= 0",
         unit="deg",
         margin=round(-worst, 2),
         status=status,
@@ -3047,7 +3048,7 @@ class LatchContactSim(SimModule):
     label = "Nut Latch & Closer Bushing (XZ)"
     plane = "XZ"
     # TWIN-1B 2.3.0: optional run(..., nut_sear_contact_limit=) for latch_nut_sear_stress; default 450 MPa unchanged.
-    version = "2.5.0"  # STR-HAND: attach_handover (per-frame contact set and support forces from px2_twin.core.string_handover); default run unchanged. 2.4.0 STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
+    version = "2.6.0"  # TRIG-HOLD: R6 one-sided (hold <= -2 deg at latch, Gabriel 12-14), check row only; outputs unchanged. 2.5.0 STR-HAND: attach_handover (per-frame contact set and support forces from px2_twin.core.string_handover); default run unchanged. 2.4.0 STR-SEAT: optional f_string_N (the nut-held force at the latched x from a build); default unchanged. 2.3.0
     requires = ["draw_force", "stow_kinematics"]
     design_sections = ("carriage", "plates_sliders", "latch", "limits", "solver")
     OutputModel = LatchContactOutput

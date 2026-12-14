@@ -1,4 +1,4 @@
-# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14)
+# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, safety bolt SAFE-SOURCE 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14)
 
 Research only. Nothing was bought, put in a cart or signed into. Same rows as `shopping_list.csv`, which also has the
 full spec, the requirement from the sims, the search term and, for every line, `in_totals` and `second_pass_change`.
@@ -14,6 +14,15 @@ Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already
 stop bolt, release block (7075, milled), eccentric bushes, every aluminium part, the iglidur W300 sliders, limbs,
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
+
+## What changed for the safety bolt (SAFE-SOURCE, 12-14)
+
+The safety bolt is now made from stock parts (`docs/handoffs/SAFE-SOURCE.md`): an M2.5 threaded rod carrying four
+sleeves cut from Ø4 x 1 cold-drawn steel tube, tapped M2.5. Same outer shape as before, same Ø0.8 wire detent.
+- **P25 (silver steel Ø4) removed.**
+- **P05 (Ø0.8 wire) back in order B** (7.55 €): order B 111.94 → **119.49 €**.
+- **New P28 (tube Ø4 x 1 E235+C) and P29 (M2.5 rod DIN 976-1):** prices not read, so they are not in the totals (see
+  "Safety bolt stock" below). Measure the tube: S1 and S2 must be 3.98-4.00 outside.
 
 ## What changed after the trigger hardware review (TRIG-REVIEW-CHK, 12-14)
 
@@ -69,13 +78,14 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 
 | Order | Shop | What | Total TTC incl. shipping |
 |---|---|---|---|
-| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1, Ø1.5 and Ø2 dowels, Ø2 rod, drill, e-clips, threadlocker | **111.94 €** (free delivery on every line); + 16.67 € optional (P07, H01) |
+| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1, Ø1.5 and Ø2 dowels, Ø2 rod, drill, e-clips, threadlocker | **119.49 €** (free delivery on every line); + 16.67 € optional (P07, H01) |
 | C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3 dowel), 5 x 36, 6 x 26 | **77.25 €** (57.25 € items + 20.00 € shipping, assumed: the France rate is not published) |
 | D | 123roulement.com (France) | needle rollers Ø3 x 23.8 (P10, 6) and Ø3 x 9.8 (P27, 4), Loctite 641 10 ml (C01) | **needed, not counted**: prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each; shipping 5.49 € assumed |
-| out | being redesigned | sear roller needles and axle (P22, P23: SEAR-BEARING); safety bolt stock and detent wire (P25, P05: SAFE-SOURCE) | not counted |
+| out | being redesigned | sear roller needles and axle (P22, P23: SEAR-BEARING) | not counted |
+| not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod (P29, add to order C) | prices not read, not counted |
 | out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
-All orders: 111.94 + 77.25 = **189.19 €** (shipping on C assumed), plus order D (not read).
+All orders: 119.49 + 77.25 = **196.74 €** (shipping on C assumed), plus order D and the safety bolt stock P28, P29 (not read).
 
 Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.73 € for the three that can't be skipped.
 
@@ -130,6 +140,7 @@ press leg S1 down to its installed position with the kitchen scale at 7.0 mm fro
 | P03 | Bolt-hold spring | Turns the bolt-hold arm down so its foot holds the bolt seated before the shot. | wound from P06, 2 coils on a Ø3 rod (S3) | 1 / from P06 | see P06 | - | - |
 | P04 | Music wire Ø0.5 | Trigger detent wire pressing on the bolt (CAD-D5). | piano wire 0.5 | 1 / 1 coil | [B00KSMAC1M](https://www.amazon.fr/dp/B00KSMAC1M) | 250 g | 21.99 |
 | P06 | Music wire Ø1.0 | Wire for the bolt-hold spring. | Chapuis FIP10, 1.0 mm | 1 / 1 | [B00AKA9I44](https://www.amazon.fr/dp/B00AKA9I44) | 12.3 m | 8.00 |
+| P05 | Music wire Ø0.8 | Safety detent wire: its straight leg clicks into the V-grooves where the safety bolt's sleeves meet (Safe / Fire). | Chapuis FIP8 corde à piano 0.8; 12.0 free leg, about 9 N push | 1 (0.05 m) / 1 coil | [B077X9Q8KH](https://www.amazon.fr/dp/B077X9Q8KH) | 19 m | 7.55 |
 | P07 | Music wire Ø1.2 (optional) | Wind the sear spring to the exact design if P02 doesn't suit. | Chapuis FIP12, 1.2 mm | optional | [B00AKA9ITO](https://www.amazon.fr/dp/B00AKA9ITO) | 8.5 m | 7.68 (not in the total) |
 | P11 | **Ø2 dowel stock 2 x 25** | Covers every Ø2 dowel: the stop pins of trigger, sear and nut and spring pins C and D (P11, 4 x 24), the BoltHold stop pin (P18, 2 x 10) and the roller axle (P22, 2 x 7, pending). | 2 x 25 ISO 8734 1.4034 hardened and ground (S8); cut plan below | 6 / 10 | [B08194YYGF](https://www.amazon.fr/dp/B08194YYGF) | 10 | 7.40 |
 | P18 | Dowel 2 x 10 | BoltHold stop pin; the set screw rests on it to set the foot height. | cut from the P11 stock | 1 / in P11 | with P11 | - | 0 |
@@ -141,8 +152,8 @@ press leg S1 down to its installed position with the kitchen scale at 7.0 mm fro
 | C02 | Medium threadlocker (blue) | Locks the two CableKnob M6 screws (its friction is what the 5.0-5.6 N·m assumes), the BoltHold set screw and the eccentric bushes after setting. Skip if you have any blue threadlocker. | INBUS Freinfilet normal (S11) | 1 / 1 | [B0BN6B1Y84](https://www.amazon.fr/dp/B0BN6B1Y84) | 20 g | 6.95 |
 | H01 | Wood-handle sleeves (optional) | Only if the handles are wood: steel sleeves round the cross bolts. M4 nyloc nuts and the M6 insert are not priced. | tube 6 x 4, 304 | optional | [B09ZV6ZJSF](https://www.amazon.fr/dp/B09ZV6ZJSF) | 2 x 250 mm | 8.99 (not in the total) |
 
-Total in the basket (without the optional P07 and H01): 9.08 + 17.66 + 21.99 + 8.00 + 7.40 + 7.99 + 7.40 + 7.40 + 6.29
-+ 11.78 + 6.95 = **111.94 €** (C01 moved to order D as Loctite 641, TRIG-REVIEW-CHK).
+Total in the basket (without the optional P07 and H01): 9.08 + 17.66 + 21.99 + 7.55 + 8.00 + 7.40 + 7.99 + 7.40 + 7.40
++ 6.29 + 11.78 + 6.95 = **119.49 €** (C01 moved to order D as Loctite 641, TRIG-REVIEW-CHK; P05 back in, SAFE-SOURCE).
 
 Not sourced: the M3 x 4 and M5 x 4 POM spacers (cut from scrap POM).
 
@@ -263,10 +274,21 @@ basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Coli
 |---|---|---|---|
 | P22 | Sear roller axle 2 x 7 | Being redesigned for stock hardware; see SEAR-BEARING. If the axle stays, it is a spare piece of the P11 stock (no cost). | from the 2 x 11 pack |
 | P23 | Sear roller needles Ø1 x 4.8 (9) | Being redesigned for stock hardware; see SEAR-BEARING (a stock bearing may replace the roller and its needles). | order D, 123roulement NRA-1X5.80 ground to 4.80 (S9), 13.08 + 5.49 = 18.57 € |
-| P25 | Safety bolt stock Ø4 silver steel | Being redesigned for stock hardware; see SAFE-SOURCE. | no source found |
-| P05 | Safety detent wire Ø0.8 (Chapuis FIP8) | Being redesigned for stock hardware; see SAFE-SOURCE (the new safety may click on a stock plunger instead). If the wire stays: [B077X9Q8KH](https://www.amazon.fr/dp/B077X9Q8KH), 19 m, 7.55 €. | in order B |
 
-Those tasks update this list when they finish.
+That task updates this list when it finishes.
+
+## Safety bolt stock (SAFE-SOURCE, prices not read)
+
+The safety bolt is an M2.5 rod with four Ø4 sleeves (`docs/handoffs/SAFE-SOURCE.md`). No price below was read on a
+product page (amazon.fr refused automated reads on 12-14), so neither line is in the totals.
+
+| ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
+|---|---|---|---|---|---|---|---|
+| P28 | Precision steel tube Ø4 x 1 | Sleeves S0-S3 of the safety bolt: S2 enters the trigger in Safe and stops it; chamfered sleeve ends form the detent grooves. | EN 10305-1 **E235+C** (cold drawn, "BK") or E355+C, Ø4 x 1. **Not E235+N** (normalised hydraulic tube, too soft at the 150 N yank). **Outside Ø of S1 and S2 3.98-4.00, measured** | 0.03 m / 0.5 m | lead: [eBay.de E235+C 500 mm](https://www.ebay.de/itm/375093699069) (4x1 in the size list) | 500 mm | not read |
+| P29 | Threaded rod M2.5 | Core of the safety bolt; its bare thread is the neck the trigger slot passes over in Fire. | DIN 976-1 M2.5, A2 or 8.8, cut to 31.0 | 31 mm / 1 m | [Schraubenluchs DIN 976-1 A2](https://www.schraubenluchs.de/Gewindestange-DIN-976-1-Edelstahl-A2-1-m) (add to order C) | 1 m | not read ("ab 1,06 €" for the range) |
+
+Also used, already listed: the M2.5 tap (TOOLS T04, tap drill = the tube's Ø2.0 bore), blue threadlocker C02, the
+Ø0.8 wire P05. Substitute for P28: 11SMnPb30+C bright rod Ø4 h9, drilled Ø2.05 through (same section; same OD check).
 
 ## Screws from your kits (not to buy)
 

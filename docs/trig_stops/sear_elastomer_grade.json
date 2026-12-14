@@ -1,0 +1,370 @@
+{
+ "_labels": "energies and geometry simulated (sear_stepped_lobe.json); elastomer data assumed",
+ "variant": "OD6.5_w7.7_wire7.0_d1.3",
+ "design_energy_J": {
+  "331.0": 0.15085346944200886,
+  "408.0": 0.24104442188764272,
+  "600.0": 0.4018693092252471
+ },
+ "band_rel": [
+  0.6666666666666666,
+  1.5
+ ],
+ "pin_limit_MPa": 743.0,
+ "leg_reach_deg": -49.0,
+ "sweep": {
+  "60.0": {
+   "331.0": {
+    "strain": 0.399,
+    "strain_band": [
+     0.337,
+     0.471
+    ],
+    "F_N": 523.0,
+    "pin_MPa": 402.0,
+    "pin_MPa_band_max": 469.4,
+    "deepest_deg_soft_end": 42.62,
+    "margin_to_leg_reach_deg": 6.38
+   },
+   "408.0": {
+    "strain": 0.48,
+    "strain_band": [
+     0.406,
+     0.567
+    ],
+    "F_N": 691.6,
+    "pin_MPa": 531.6,
+    "pin_MPa_band_max": 620.2,
+    "deepest_deg_soft_end": 44.42,
+    "margin_to_leg_reach_deg": 4.58
+   },
+   "600.0": {
+    "strain": 0.588,
+    "strain_band": [
+     0.497,
+     0.695
+    ],
+    "F_N": 937.7,
+    "pin_MPa": 720.7,
+    "pin_MPa_band_max": 840.2,
+    "deepest_deg_soft_end": 46.8,
+    "margin_to_leg_reach_deg": 2.2
+   }
+  },
+  "75.0": {
+   "331.0": {
+    "strain": 0.364,
+    "strain_band": [
+     0.308,
+     0.43
+    ],
+    "F_N": 569.7,
+    "pin_MPa": 437.9,
+    "pin_MPa_band_max": 510.6,
+    "deepest_deg_soft_end": 41.9,
+    "margin_to_leg_reach_deg": 7.1
+   },
+   "408.0": {
+    "strain": 0.438,
+    "strain_band": [
+     0.37,
+     0.518
+    ],
+    "F_N": 753.0,
+    "pin_MPa": 578.8,
+    "pin_MPa_band_max": 674.3,
+    "deepest_deg_soft_end": 43.54,
+    "margin_to_leg_reach_deg": 5.46
+   },
+   "600.0": {
+    "strain": 0.537,
+    "strain_band": [
+     0.453,
+     0.634
+    ],
+    "F_N": 1020.6,
+    "pin_MPa": 784.5,
+    "pin_MPa_band_max": 913.1,
+    "deepest_deg_soft_end": 45.73,
+    "margin_to_leg_reach_deg": 3.27
+   }
+  },
+  "90.0": {
+   "331.0": {
+    "strain": 0.337,
+    "strain_band": [
+     0.285,
+     0.399
+    ],
+    "F_N": 610.6,
+    "pin_MPa": 469.4,
+    "pin_MPa_band_max": 546.6,
+    "deepest_deg_soft_end": 41.35,
+    "margin_to_leg_reach_deg": 7.65
+   },
+   "408.0": {
+    "strain": 0.406,
+    "strain_band": [
+     0.343,
+     0.48
+    ],
+    "F_N": 806.9,
+    "pin_MPa": 620.2,
+    "pin_MPa_band_max": 721.5,
+    "deepest_deg_soft_end": 42.89,
+    "margin_to_leg_reach_deg": 6.11
+   },
+   "600.0": {
+    "strain": 0.497,
+    "strain_band": [
+     0.42,
+     0.588
+    ],
+    "F_N": 1093.1,
+    "pin_MPa": 840.2,
+    "pin_MPa_band_max": 976.5,
+    "deepest_deg_soft_end": 44.93,
+    "margin_to_leg_reach_deg": 4.07
+   }
+  },
+  "95.0": {
+   "331.0": {
+    "strain": 0.33,
+    "strain_band": [
+     0.279,
+     0.39
+    ],
+    "F_N": 623.3,
+    "pin_MPa": 479.1,
+    "pin_MPa_band_max": 557.6,
+    "deepest_deg_soft_end": 41.2,
+    "margin_to_leg_reach_deg": 7.8
+   },
+   "408.0": {
+    "strain": 0.397,
+    "strain_band": [
+     0.335,
+     0.47
+    ],
+    "F_N": 823.5,
+    "pin_MPa": 633.0,
+    "pin_MPa_band_max": 736.1,
+    "deepest_deg_soft_end": 42.7,
+    "margin_to_leg_reach_deg": 6.3
+   },
+   "600.0": {
+    "strain": 0.486,
+    "strain_band": [
+     0.41,
+     0.575
+    ],
+    "F_N": 1115.4,
+    "pin_MPa": 857.4,
+    "pin_MPa_band_max": 996.0,
+    "deepest_deg_soft_end": 44.7,
+    "margin_to_leg_reach_deg": 4.3
+   }
+  },
+  "100.0": {
+   "331.0": {
+    "strain": 0.323,
+    "strain_band": [
+     0.273,
+     0.382
+    ],
+    "F_N": 635.5,
+    "pin_MPa": 488.5,
+    "pin_MPa_band_max": 568.3,
+    "deepest_deg_soft_end": 41.06,
+    "margin_to_leg_reach_deg": 7.94
+   },
+   "408.0": {
+    "strain": 0.389,
+    "strain_band": [
+     0.328,
+     0.46
+    ],
+    "F_N": 839.5,
+    "pin_MPa": 645.3,
+    "pin_MPa_band_max": 750.1,
+    "deepest_deg_soft_end": 42.53,
+    "margin_to_leg_reach_deg": 6.47
+   },
+   "600.0": {
+    "strain": 0.476,
+    "strain_band": [
+     0.401,
+     0.563
+    ],
+    "F_N": 1137.0,
+    "pin_MPa": 874.0,
+    "pin_MPa_band_max": 1014.7,
+    "deepest_deg_soft_end": 44.49,
+    "margin_to_leg_reach_deg": 4.51
+   }
+  },
+  "110.0": {
+   "331.0": {
+    "strain": 0.31,
+    "strain_band": [
+     0.262,
+     0.367
+    ],
+    "F_N": 658.7,
+    "pin_MPa": 506.3,
+    "pin_MPa_band_max": 588.6,
+    "deepest_deg_soft_end": 40.8,
+    "margin_to_leg_reach_deg": 8.2
+   },
+   "408.0": {
+    "strain": 0.374,
+    "strain_band": [
+     0.315,
+     0.442
+    ],
+    "F_N": 870.0,
+    "pin_MPa": 668.7,
+    "pin_MPa_band_max": 776.7,
+    "deepest_deg_soft_end": 42.22,
+    "margin_to_leg_reach_deg": 6.78
+   },
+   "600.0": {
+    "strain": 0.457,
+    "strain_band": [
+     0.385,
+     0.542
+    ],
+    "F_N": 1178.0,
+    "pin_MPa": 905.5,
+    "pin_MPa_band_max": 1050.4,
+    "deepest_deg_soft_end": 44.11,
+    "margin_to_leg_reach_deg": 4.89
+   }
+  },
+  "120.0": {
+   "331.0": {
+    "strain": 0.299,
+    "strain_band": [
+     0.252,
+     0.354
+    ],
+    "F_N": 680.5,
+    "pin_MPa": 523.1,
+    "pin_MPa_band_max": 607.7,
+    "deepest_deg_soft_end": 40.57,
+    "margin_to_leg_reach_deg": 8.43
+   },
+   "408.0": {
+    "strain": 0.36,
+    "strain_band": [
+     0.304,
+     0.427
+    ],
+    "F_N": 898.6,
+    "pin_MPa": 690.7,
+    "pin_MPa_band_max": 801.6,
+    "deepest_deg_soft_end": 41.95,
+    "margin_to_leg_reach_deg": 7.05
+   },
+   "600.0": {
+    "strain": 0.441,
+    "strain_band": [
+     0.371,
+     0.522
+    ],
+    "F_N": 1216.5,
+    "pin_MPa": 935.1,
+    "pin_MPa_band_max": 1083.8,
+    "deepest_deg_soft_end": 43.78,
+    "margin_to_leg_reach_deg": 5.22
+   }
+  },
+  "150.0": {
+   "331.0": {
+    "strain": 0.273,
+    "strain_band": [
+     0.23,
+     0.323
+    ],
+    "F_N": 739.4,
+    "pin_MPa": 568.3,
+    "pin_MPa_band_max": 658.8,
+    "deepest_deg_soft_end": 40.03,
+    "margin_to_leg_reach_deg": 8.97
+   },
+   "408.0": {
+    "strain": 0.328,
+    "strain_band": [
+     0.276,
+     0.389
+    ],
+    "F_N": 975.8,
+    "pin_MPa": 750.1,
+    "pin_MPa_band_max": 868.4,
+    "deepest_deg_soft_end": 41.29,
+    "margin_to_leg_reach_deg": 7.71
+   },
+   "600.0": {
+    "strain": 0.401,
+    "strain_band": [
+     0.337,
+     0.476
+    ],
+    "F_N": 1320.1,
+    "pin_MPa": 1014.7,
+    "pin_MPa_band_max": 1173.1,
+    "deepest_deg_soft_end": 42.97,
+    "margin_to_leg_reach_deg": 6.03
+   }
+  }
+ },
+ "E_c_for_long_life_at_408_MPa": 93.4,
+ "at_E_long": {
+  "331.0": {
+   "strain": 0.332,
+   "strain_band": [
+    0.281,
+    0.393
+   ],
+   "F_N": 619.3,
+   "pin_MPa": 476.0,
+   "pin_MPa_band_max": 554.2,
+   "deepest_deg_soft_end": 41.25,
+   "margin_to_leg_reach_deg": 7.75
+  },
+  "408.0": {
+   "strain": 0.4,
+   "strain_band": [
+    0.338,
+    0.473
+   ],
+   "F_N": 818.2,
+   "pin_MPa": 628.9,
+   "pin_MPa_band_max": 731.5,
+   "deepest_deg_soft_end": 42.76,
+   "margin_to_leg_reach_deg": 6.24
+  },
+  "600.0": {
+   "strain": 0.49,
+   "strain_band": [
+    0.413,
+    0.579
+   ],
+   "F_N": 1108.4,
+   "pin_MPa": 852.0,
+   "pin_MPa_band_max": 989.8,
+   "deepest_deg_soft_end": 44.77,
+   "margin_to_leg_reach_deg": 4.23
+  }
+ },
+ "E_c_where_stiff_end_pin_reaches_743_at_408_MPa": 97.5,
+ "window_nominal_E_c_MPa": [
+  93.4,
+  97.5
+ ],
+ "window_measured_E_c_MPa": [
+  93.4,
+  146.2
+ ],
+ "TPU95A_600N_soft_end_strain": 0.695
+}

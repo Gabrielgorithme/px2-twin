@@ -115,6 +115,21 @@
  },
  "tasks": [
   {
+   "id": "MAINRED-ANIM",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_animate.py",
+   "title": "Main is red on px2_twin/web/3d/test_animate.py (12-14 16:17): find the cause (most likely FE-MOVE3 or CAD-TOUCH) and fix it, without loosening the test",
+   "spec": "run2/specs/MAINRED-ANIM.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "test_animate.py passes on the branch merged with main; the cause named.",
+    "No limit, tolerance or timeout loosened, no skip; any regenerated reference shown old vs new.",
+    "The other FE-MOVE3 web tests still pass; handoff with ## Decisions."
+   ]
+  },
+  {
    "id": "CAD-NUTDWG",
    "tier": 2,
    "mode": "auto",
@@ -3231,7 +3246,8 @@
    "needs_sw": false,
    "deps": [
     "CAD-TOUCH",
-    "TWIN-FE-TIME"
+    "TWIN-FE-TIME",
+    "TWIN-MESH"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_twin_ui.py px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/test_perf.py",
    "title": "Fix what the twin review found (12-14): the cam's FE field on Gabriel's edited cam and Effort in line with it, a quiet marker on bolt speed and one energy-floor check, the missing cocking peak on the curves, stale warnings and leftover menus, and two checks examined (latch_convergence, trigger-pull lower bound)",
@@ -3331,7 +3347,9 @@
    "deps": [
     "CAD-TOUCH",
     "SAFE-SOURCE",
-    "TRIG-REVIEW-CHK"
+    "TRIG-REVIEW-CHK",
+    "TRIG-HOLD",
+    "STOPS-CAD"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Sear roller as a stock DIN 179 drill bush, every hardened part used as bought (Gabriel 12-14: 'Yes, queue the 7mm bushing ... avoid ... me having to make or modify precision hardened stuff'): stock bush and needle lengths, slot widened if needed, all trigger gates and a tolerance Monte Carlo with a real creep margin, then applied to his CAD",
@@ -3351,7 +3369,8 @@
    "needs_sw": true,
    "deps": [
     "SEAR-BUSH",
-    "TRIG-REVIEW-CHK"
+    "TRIG-REVIEW-CHK",
+    "TRIG-HOLD"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Trigger stop bolt as a plain Ø4 stock pin (no stock source for the necked bolt; Gabriel 12-14 rule), TriggerRight slot = TriggerLeft's, detent wire out, plunger from Ø3 dowel stock; applied to his CAD (HW-SIMPLIFY T1)",
@@ -3382,7 +3401,8 @@
    "mode": "auto",
    "needs_sw": true,
    "deps": [
-    "CAD-TOUCH"
+    "CAD-TOUCH",
+    "BOW-CAD"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Dowel and pivot simplifications (HW-SIMPLIFY I2, I3, I5, I8; Gabriel 12-14: 'mostly springs, dowels, rollers'): block dowel from music wire, BoltHold pivot on M2, dowels at bought length, eccentric bush fit note; checked properly, applied to his CAD",
@@ -3481,10 +3501,14 @@
    "mode": "auto",
    "needs_sw": false,
    "deps": [
-    "FE-MOVE3"
+    "FE-MOVE3",
+    "MAINRED-ANIM",
+    "TWIN-MESH",
+    "BOW-CAD",
+    "PLATE-FIX"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
-   "title": "Limb-stiffness design case E40 -> E37 everywhere (Gabriel 12-14): DESIGN_LOCK, twin presets and worst cases, margin tables, labels, established facts, pending acceptance texts; every changed verdict listed",
+   "title": "Limb-stiffness design case E40 -> E37 everywhere (Gabriel 12-14): DESIGN_LOCK, twin presets and worst cases, margin tables, labels, established facts, pending acceptance texts; every changed verdict listed; fatigue re-judged at the 5 000-shot design life (25 000 cycles)",
    "spec": "run2/specs/E37-SWITCH.md; run2/DESIGN_LOCK.md",
    "acceptance": [
     "Every E40 design-case use found and switched to E37 (nominal E35 unchanged), re-run or scaled with the basis stated.",
@@ -3502,11 +3526,134 @@
     "CAD-TOUCH"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
-   "title": "Outer slider plates (SliderBody_OutPlateV2 + mirror, 6061, u about 1.01 at E37) made to pass: 7075-T6 first, a machinable geometry change only if needed; applied to his CAD",
+   "title": "Every plate to 7075-T6 in the CAD (Gabriel 12-14), plate verdicts re-judged at 7075, and three sharp corners (slider window, OutPlateV2 inner corner, riser rear end) re-solved at the real tool radius",
    "spec": "run2/specs/PLATE-FIX.md; docs/handoffs/FE-MOVE3.md; run2/DESIGN_LOCK.md",
    "acceptance": [
-    "Hot spot passes at E37 (and lubricated) with the chosen fix; fatigue, sliding pairing and mass checked.",
-    "Backup zip checked, CAD saved with zero rebuild errors, twin re-read; shopping list updated; handoff with ## Decisions."
+    "Plate materials listed and set to 7075-T6 with a checked backup, zero rebuild errors, twin re-read.",
+    "Verdict table old/new at 7075; three corners converged at the real tool radius with margins; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "TRIG-HOLD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Trigger hold rule R6 one-sided (≤ −2°, Gabriel 12-14: more safety as long as the pull stays reasonable): rest stop set for the most hold within pull 15-45 N and creep 2-4° across the tolerance Monte Carlo; bench sheet updated",
+   "spec": "run2/specs/TRIG-HOLD.md; docs/handoffs/TRIG-REVIEW-CHK.md; docs/handoffs/TRIG-HW.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "R6 one-sided in the latch twin's rules; pinned tests updated by rule, references regenerated and shown.",
+    "Rest setting with the most hold margin found, every case passing pull 15-45 N and creep 2-4° across the Monte Carlo; table against today's nominal.",
+    "Bench sheet updated; no CAD change; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-MESH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-TOUCH",
+    "MAINRED-ANIM"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_cad_sync.py",
+   "title": "Refresh the twin's meshes from the 12-14 CAD (after CAD-TOUCH): accept the 12-13 LeftCam edit, cosmetic mesh refresh, limb overlap and limb-root checks, visual check of new materials, limb on TPU and cam shape",
+   "spec": "run2/specs/TWIN-MESH.md; docs/handoffs/CAD-TOUCH.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "LeftCam/MirrorLeftCam accepted, builds switched, downstream changes reported.",
+    "Cosmetic refresh done; limb overlap and limb-root test pass on the new mesh.",
+    "Twin screenshots show the new materials, limb on TPU and new cam; pinned references regenerated and shown; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "HW-LIST4",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "BOW-PAPER"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Cam bearings on the shopping list: 2 x Koyo HK0608 (+ spares), sourced in his order, SKF/INA fallback; 'already fitted' wording fixed (Gabriel 12-14)",
+   "spec": "run2/specs/HW-LIST4.md; docs/reviews/CAM_BEARING_2026-12-14.md; run2/specs/HW-BUY.md",
+   "acceptance": [
+    "Koyo HK0608 listed with source, price and confidence, or the fallback with the reason.",
+    "No 'already fitted' wording left; Excel regenerated and read back; handoff."
+   ]
+  },
+  {
+   "id": "SAFE-GLUE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
+   "title": "Safety bolt sleeves glued (Loctite 648) on a Ø2 hardened dowel instead of tapped on an M2.5 rod (Gabriel 12-14: 'I'll go with the glue if there's no downsides'): fit, bond, neck, stops and assembly checked; applied to his CAD",
+   "spec": "run2/specs/SAFE-GLUE.md; docs/handoffs/SAFE-SOURCE.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Bond gap, bond strength at the stops, neck and S2 bending with a Ø2 core, stop geometry and clearances all checked against SAFE-SOURCE's rows.",
+    "If all pass: CAD core Ø2, backup zip checked, zero rebuild errors, interference clean, twin re-read, list and Excel updated. If not: tapped design kept with the reason.",
+    "Handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "STOPS-CAD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "TRIG-STOPS",
+    "TRIG-HOLD",
+    "SEAR-7075B"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
+   "title": "Put TRIG-STOPS' elastomer stops into the CAD: nut stop (Ø3 dowel + TPU sleeve, boss on six frame plates) and sear stop design S (stepped lobe, Ø3 dowel + TPU, pin D Ø3, stock spring cut and bent); latch rows re-run",
+   "spec": "run2/specs/STOPS-CAD.md; docs/handoffs/TRIG-STOPS.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Handoff's CAD steps applied with a checked backup, zero rebuild errors, interference clean at rest/cocked/fired, sear millable.",
+    "Latch rows R1-R12 re-run on the new CAD and compared; list and twin updated; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "CUT-READY",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "STOPS-CAD",
+    "SEAR-BUSH",
+    "TRIG-STOCK",
+    "PINS-SIMPLE",
+    "BOW-CAD",
+    "PLATE-FIX",
+    "SAFE-GLUE",
+    "HW-LIST4",
+    "E37-SWITCH"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
+   "spec": "run2/specs/CUT-READY.md",
+   "acceptance": [
+    "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff."
+   ]
+  },
+  {
+   "id": "SEAR-7075B",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TRIG-STOPS",
+    "TRIG-HOLD"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "effort": "high",
+   "title": "Re-check the 7075-T6 sear at the 5 000-shot life (fatigue at 25 000 cycles), TRIG-HOLD's rest and design S's geometry: verdict 7075 or steel, row by row",
+   "spec": "run2/specs/SEAR-7075B.md; docs/handoffs/SEAR-7075.md; docs/handoffs/TRIG-STOPS.md; docs/handoffs/TRIG-HOLD.md",
+   "acceptance": [
+    "Every SEAR-7075 row re-run with today's inputs, sources stated; no limit moved.",
+    "Design S rows and B2 creep with 7075 compliance; plain verdict; handoff."
    ]
   }
  ]
