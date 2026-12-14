@@ -5,17 +5,17 @@
    "mirror_parts": [
     "MirrorSliderBody_OutPlateV2#1"
    ],
-   "fe_key": "5df67c466280d984",
+   "fe_key": "02c10a050b1c7c43",
    "body": 0,
    "load_case": "moving_cocking_outplate_E40",
    "case_group": "latched",
    "load": "FE-COCK's E40 rear stop on OutPlateV2 as reference: front pin on the front slot's lower wall at x -163.52 (N1 478.3 N), rear pin on the rear slot's upper wall at x -183.52 (N2 -191.1 N), share 0.5 per plate, mu 0.2, lever pivot 313.9 N per plate at 31.81 deg; moving: slot pins along the slots, pivot by angle, trigger/sear/nut pins from the latched statics",
    "allowable_MPa": 276.0,
    "allowable_name": "6061-T6 Sy 276 MPa (rows_hand.json)",
-   "source": "FE-MOVE3: station study 5df67c466280d984 (docs/fe/fe_move/move3.py station, FE-COCK's OutPlateV2 rear-stop model on the STEP, h 1.25, h 0.5 balls at the slot ends, flanks and pin bores, converged +0.6 %), stations docs/fe/fe_move/stations_outplate.py",
+   "source": "FE-MOVE3: station study 02c10a050b1c7c43 (docs/fe/fe_move/move3.py station, FE-COCK's OutPlateV2 rear-stop model on the 12-12 shape cut from PX2_2026-12-12_b.STEP, docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1212.step, h 1.25, h 0.5 balls at the slot ends, flanks and pin bores, converged +1.2 %), stations docs/fe/fe_move/stations_outplate.py (moving_outplate_v2)",
    "scaling": {
     "mode": "moving",
-    "station_cache": "moving_outplate_v1",
+    "station_cache": "moving_outplate_v2",
     "ratio": 8,
     "w_chunk": 32,
     "max_live_force_N": 379.3,

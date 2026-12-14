@@ -203,24 +203,20 @@ there (decision 14). The old part STEP `OneDrive/PX2/STEP/SliderBody_OutPlateV2.
 SLDPRT (12-04 20:25); anything else still reading it reads the sharp corner.
 
 ## Next steps
-Done in session 5: decision 13 (the coordinator's option (a) with Gabriel's 23:15 word on the mark), the CAD follow-up
-above, the twin's `accuracy.region` passthrough with its test, and the full manifest entry in
-`docs/fe/fe_move/manifest_FE-MOVE3_pending.json` (not in `manifest.d/` yet, so nothing exports against the old GLB).
-Every FE solve is done and cached; nothing is running.
-
-Left (only after FE-1212 is on main: `git log main --oneline | grep "run2(FE-1212)"`):
-1. `git merge main`; `git mv docs/fe/fe_move/manifest_FE-MOVE3_pending.json data/fe_fields/manifest.d/FE-MOVE3.json`;
-   check its `load_case` name and fields against what the exporter wants on the 12-12 mesh set (as FE-MOVE.json's
-   mid-plate entry; the load specs are already in the station meta, `stations_outplate.py --respec`).
-2. Export it (tools/fe twin export, as FE-MOVE2 did for the mid plate; station cache `moving_outplate_v1`). Self-check 2
-   allows 2 %: the moving field reads -1.71 % at the station study's peak (slider profile vs flat patches); if the twin
-   mesh pushes it past 2 %, report it, don't widen the check.
-3. Remove FE-COCK's OutPlateV2 entry from `manifest.d/FE-COCK.json` only once the moving one exports (keep its files).
-4. Count the panel with numbers: the `/api/fe_fields` summaries of every other part unchanged, the two outer plates
-   carry `accuracy` (level, short note, region) and the page adds one `.acc-mark` per outer plate, no other text.
-5. Run the targeted tests, `test_perf.py` with the two new parts (budgets unchanged), and `px2_twin/web/3d/ws_v/a/test_va_black.py`.
-6. Optional: frame 107's partial stick (x reaction 35.0 vs 46.7 N) with a larger slide (ux -0.2); the stations' full
-   slip is the conservative side.
-
-Note: two `checkpoint_solve` clients on the same checkpoint file overwrite each other's slot (each reads the file at the
-start). After running two at once, run `move3.py stiff` again (cached, nothing sent) to put the slot back.
+Session 6 (12-14): `run2(FE-1212)` is on main and merged into this branch. The export stopped on self-check 3 (0.71 mm at
+the outline corner): the FE input STEP was older than the plate CAD, which has an R1.5 radius there (decision 14). The
+chain is being solved again on the 12-12 shape, checkpoint `docs/fe/fe_move/move3_1212_ckpt.json`:
+- done: station study `02c10a050b1c7c43` (Winder, 129,581 nodes, 137.7 MPa rear slot flank, converged +1.2 %); slow-slide
+  truths 107 `59baafa033b0461c`, 83 `baf45e8bde738381`.
+- queued or left, in this order (each cached run is only read back, never relaunched):
+  1. `python docs/fe/fe_move/move3.py truth 107 83 38` (38 left) and `python docs/fe/fe_move/move3.py peak 94 winder`
+     (cycle peak case + outer stiffness case; the mid stiffness case `fd8b5f05` is cached and unchanged).
+  2. `python docs/fe/fe_move/stations_outplate.py` -> cache `moving_outplate_v2` (local PARDISO, about 3.2 GB peak: start
+     it only with 5.5 GB commit free, `scratch/waitmem_move3.ps1`), then `python docs/fe/fe_move/move3_cycle.py`
+     (cycle + rear stop) and `python docs/fe/fe_move/move3_check.py` (slow slide), and `move3_sens.py` if the peak moves.
+  3. Update the tables above, the manifest's `governing_peak_note`, `max_live_force_N` and `accuracy` (drop the
+     approximate mark if frame 83 now passes; keep it with the new numbers if not), then
+     `git mv docs/fe/fe_move/manifest_FE-MOVE3_pending.json data/fe_fields/manifest.d/FE-MOVE3.json` and
+     `python -m tools.fe export-all` (fe_key `02c10a050b1c7c43`, station cache `moving_outplate_v2`).
+  4. Remove FE-COCK's OutPlateV2 entry from `manifest.d/FE-COCK.json` once the moving one exports (keep its files); count
+     the panel with numbers; run the targeted tests, `test_perf.py`, `px2_twin/web/3d/ws_v/a/test_va_black.py`.

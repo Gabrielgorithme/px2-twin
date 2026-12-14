@@ -21,6 +21,46 @@
    "equilibrium_ok": true,
    "warnings": [],
    "updated_at": "2026-12-14T02:45:05"
+  },
+  "truth_107": {
+   "slot": "truth_107",
+   "key": "59baafa033b0461c",
+   "name": "femove3_ss_s107",
+   "where": "winder",
+   "peak_vm": 82.08624585731361,
+   "peak_at": [
+    -161.29720171891324,
+    12.293224965717034,
+    15.573467463504466
+   ],
+   "u": 1.3681040976218937,
+   "allowable": 60.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.05411583094694769,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-14T02:49:58"
+  },
+  "truth_83": {
+   "slot": "truth_83",
+   "key": "baf45e8bde738381",
+   "name": "femove3_ss_s83",
+   "where": "winder",
+   "peak_vm": 180.76143789157948,
+   "peak_at": [
+    -165.66721183560375,
+    11.202857858224949,
+    15.01921092007435
+   ],
+   "u": 0.6549327459839837,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.0702500891794693,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-14T02:59:07"
   }
  }
 }
