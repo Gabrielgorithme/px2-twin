@@ -204,3 +204,16 @@ three latched pins.
   `FE-RISER2.json`); EccentricBush `scaling.unloaded_holders` (`FE-KNOB.json`). No new solve.
 - Audit scripts (committed, run from the repo root with PYTHONPATH=.): docs/fe/twin_fe_time/ audit.py, matrix.py, proof.py, probe_browser.py,
   riser_sup.py (the decision-1 comparison); timeline.py saves the answer they read (scratch/tl.json, `SERVICE.timeline(..., ringdown=True, smooth=True)`).
+
+## Tests (this branch)
+
+- `tests/test_line_endings.py tools/fe/test_fe.py tests/test_twin_consistency.py tests/test_fe_live.py
+  tests/test_fe_move.py tests/test_fe_superposition.py tests/test_fe_export.py`: all pass after the fixes of
+  decisions 9 and 10 (the first run caught the compact/expand key order and the export-all re-export).
+- `px2_twin/web/3d/test_perf.py`: 5 passed (the FE shader program limit is kept with the riser in mode 2).
+- `px2_twin/web/3d/test_fe_tex.py`: the non-browser tests pass; the browser self-test, see the last line below.
+- `px2_twin/web/3d/test_limb_root_twin.py` (not in the targeted list, run because the limb masks changed): the browser
+  test fails on the LIMB-ROOT tip patch's distance to the posed limb (p50 0.175 mm > 0.05 at sample 0, far points
+  15-17 mm at tip a 27.5-32.7 mm). Nothing here touches the limb pose, the patches or their data (the beam-field masks
+  are not read by fe_limb_root.js); main was declared red on test_animate.py at 16:17 (MAINRED-ANIM, "most likely
+  FE-MOVE3 or CAD-TOUCH"), both in this branch's base. Left to MAINRED-ANIM.
