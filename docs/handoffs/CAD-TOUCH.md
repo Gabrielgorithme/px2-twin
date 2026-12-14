@@ -1,8 +1,23 @@
-# CAD-TOUCH: CAD touch-ups (Gabriel 12-13), session 1 of 2+
+# CAD-TOUCH: CAD touch-ups (Gabriel 12-13), sessions 1-2 of 3
 
 ## Plain summary
-Session 1 did the material fixes and the IgliCoating clash in Gabriel's SolidWorks files. It also measured how the
-limbs clip the retainers, but did not change the limbs yet.
+**Session 2 (limb on the TPU, not the retainer): done in the CAD and in the twin.**
+- **CAD:** the limbs no longer cut into the retainer crown. The overlap is **zero** for all four limbs at rest (Preload) and
+  at full draw (Load). Before, it was 135 mm³ at rest and 342–344 mm³ at full draw. The limbs now press 1.32 mm into
+  their TPU pads (before: 0.40 mm at full draw and 0.49 mm at rest). The fix is in the limb's own drawn shape. Just past
+  the rear holder, the path now bends slightly outward, away from the crown, then rejoins the old path with the same
+  tangent. The tip, its pin hole, the cams and the strings did not move, and neither did any other part (0 components
+  moved). The retainer crown and the riser holes are untouched, so LIMB-CROWN2's FE still applies. Each limb is 0.07–0.25 %
+  heavier.
+- **Twin:** the sims clamp the limb at the clamp exit and never see the crown, so the drawn limb went **0.43–0.93 mm** into
+  the crown at every sample. The twin now draws the free length near the root pushed away from the crown, a drawing-only
+  offset of at most 0.96 mm. Result: **0 mm** into the crown at all 226 drawn samples (both builds, all four limbs), and
+  0.76–1.10 mm into the TPU. No simulated number changes.
+- SolidWorks crashed at 04:52 (coordinator), after both limb files were saved and checked. **Still to do (session 3):**
+  the CAD re-read into the twin and the re-run sims, the Colourful display state, and the stray TopCylLimbRetainer-2.
+
+**Session 1** did the material fixes and the IgliCoating clash in Gabriel's SolidWorks files. It also measured how the
+limbs clip the retainers.
 - **7075:** five parts that the design lock and the FE studies treat as 7075-T6 were still 6061-T6 in the CAD:
   RiserLeft, RiserRight, ExtLimbClamp, MirrorExtLimbClamp and CableKnob. They are now 7075-T6 (SN), each about 4.1 % heavier.
   The cams were already 7075-T6 in the CAD, and so were the other 7075 parts.
@@ -20,7 +35,72 @@ limbs clip the retainers, but did not change the limbs yet.
   (Preload) the overlaps are 135 mm³ (crown) and 30.8 mm³ (TPU). The crown and the TPU pad press on opposite faces of the limb.
   Clearing the crown in the CAD therefore means moving the limb toward the pad by about 0.8 mm at the crown. With rigid
   limbs, that is about 0.55° about the root and moves each tip and cam axle by about 2.7 mm (estimate, see Next steps).
-- **Not done yet:** the limb fix, the re-read of the CAD into the twin and the re-run sims, and the Colourful display state.
+  (Session 2 found this estimate wrong: the TPU pad and the holder flat are on the same side of the limb, see below.)
+
+## Saved files (session 2)
+In `C:\Users\gabri\OneDrive\PX2\Components\`, each saved once (Save3 OK, 0 errors, mtime changed, save flag cleared):
+`25mm Limb.SLDPRT` (04:36:56) and `25mm Limb Preload.SLDPRT` (04:40:09). No assembly was saved. Backup before the
+session's first edit: `C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-14_CAD-TOUCH_run2_round2.zip`
+(orchestrator, 04:06; checked here: testzip OK, 220 files, both limb parts inside, sha256
+`d77924382c90b186bcdc682a3f574e1ec326dab907b5a1999fb21f4abeba9152`). The session-1 backup (03:19) also holds them.
+
+## Limb against the TPU, not the retainer (session 2)
+Every number: `data/cad_snapshots/2026-12-14_CAD-TOUCH_session2.json` (cad_read) and `docs/cad_touch/twin_limb_overlap_*.json`
+(twin, simulated shapes).
+
+**What the geometry is.** Each limb's root lies on the RearLimbHolder flat (Coincident28 / Coincident16, face mate) along
+its first 58 mm. The TPU pad presses on that same face, at ys 64–76 along the limb. The retainer crown presses on the
+other face at ys 65.7–81.0. A *straight* limb seated on the holder flat still goes **0.344 mm** into the crown, at ys 73.3
+(82.6 mm³). That is DESIGN_LOCK's intended 0.35 mm crown preload. The old CAD limbs then curve toward the crown from
+ys 58 (Load R340.1, Preload R1350.4), which adds to it (0.81 mm at full draw).
+
+**Fix: Sketch1 (the sweep path) of each limb part.** The root line (0–58) is kept. Next comes an arc bending toward the
+pad, then a return arc and a straight that rejoins the old path at an unchanged point with the same tangent. Everything
+after that point is unchanged: the tip, the pin hole and the clamp faces. Both sketches are fully defined, with
+intent dimensions.
+
+| | 25mm Limb (Load) | 25mm Limb Preload |
+|---|---|---|
+| removed | arcs R340.1, R429.1 | arcs R1350.4, R1795.9, R2815.4 |
+| added | arc R220 (len 24.048) toward the pad, arc R65.247 (len 23.583), line 50.167 | arc R220 (len 22.037), arc R124.148 (len 22.005), line 101.707 |
+| rejoins | start of R656 at (−12.876, 153.976), 14.447° | start of R5938.93 at (−6.476, 203.380), 4.416° |
+| crown clearance | ≥ 0.04 mm over ys 65.7–81 (design), 0 mm³ measured | same |
+| largest change of drawn path | 3.39 mm at ys 100 | 2.21 mm |
+| tip pin hole centre | (−273.678, 0) unchanged | (−279.654, 0) unchanged |
+| mass g (before → after) | 78.749 → 78.944 (+0.25 %) | 78.751 → 78.802 (+0.07 %) |
+| COM y mm (part frame) | −16.621 → −16.104 | −4.031 → −3.614 |
+
+**Overlaps (SolidWorks interference detection, coincidence not counted, mm³), each limb against every touching part:**
+
+| pair | Preload before | Preload after | Load before | Load after |
+|---|---|---|---|---|
+| limb ∩ its retainer (4 limbs) | 135.05–135.07 | **0** | 342.32–344.17 | **0** |
+| limb-2 ∩ stray TopCylLimbRetainer-2 | 135 | **0** | 342 | **0** |
+| limb ∩ its TPU pad | 30.85 (0.49 mm deep) | 77.95 (1.32 mm) | 17.72 (0.40 mm) | 77.95 (1.32 mm) |
+| limb ∩ RearLimbHolder | 1.42–1.43 | 1.42–1.43 | 1.42–1.43 | 1.42–1.43 |
+| limb tip ∩ LimbClamp | limbs 3, 4: 2.72 / 2.82 | same | 0.85 | 0.85 |
+
+The holder and tip-clamp contacts are at the root line and the tip, whose geometry is unchanged, so they are as they
+were before. No other part touches the limbs. PX2 was rebuilt in each configuration with 0 components moved.
+
+**Twin (`docs/cad_touch/twin_limb_overlap.py`, 2D at each limb's mid-width plane, all 241 timeline samples, 226 with a
+limb shape; the other 15 hold the last shape).** Before is the drawing without CAD-TOUCH; after is with
+`LIMB_CROWN_OFFSET` in `px2_twin/web/3d/animate.js`.
+
+| build | limb into crown, before | after | limb into TPU, before | after |
+|---|---|---|---|---|
+| p2_sized | left 0.43–0.82 mm, right 0.52–0.92 mm | **0** at every sample | 0–0.19 mm | 0.76–1.10 mm |
+| p2_pick | left 0.44–0.83 mm, right 0.54–0.93 mm | **0** at every sample | 0–0.18 mm | 0.76–1.09 mm |
+
+The deepest crown point was at s ≈ 26.5 mm from the clamp exit, at the latch. The offset is a raised cosine of the drawn
+arc length from the clamp exit: 0 at 2.5 mm, rising to 0.96 mm by 15 mm, held to 28 mm, and back to 0 at 60 mm. Its
+direction is set against the shape's bend, and it is applied in `poseLimbPoints`, so the LIMB-ROOT-TWIN root/tip overlays
+follow it. Its sign was checked against the crown side on all four limbs. The draw-force sims (and so the limb pivot and
+support point they use) do not change: the CAD change is to the drawn limb shape only, and no sim reads it. The twin
+reads the limb mesh only to map stations, and its root up to the clamp exit (ys < 58) is unchanged.
+
+The twin mesh (`px2_2026-12-12`) still holds the old CAD limb shape. That does not change the drawing, which is set by the
+sim shape. The next cad_sync re-export brings in the new shape.
 
 ## Saved files (session 1)
 All in `C:\Users\gabri\OneDrive\PX2\Components\`, each saved once with `save_verified` (0 errors, mtime changed):
@@ -104,28 +184,48 @@ configurations, after checking that no mate depends on it.
 5. **Limb fix not applied in session 1.** With rigid limbs, removing the 0.81 mm crown overlap moves each limb tip about
    2.7 mm and changes the CAD string geometry the twin reads. That needs its own careful session (Next steps).
 
-## Next steps (session 2)
-Commands: SolidWorks through the MCP (`sw_run_script`). The PX2 assembly may still be open in the Load configuration.
-The snapshot JSON above holds every "before" number.
-1. **Limb against the TPU, not the retainer.** Each limb is held by two coincident mates on its RearLimbHolder
-   (limb-1: Coincident27/28 in Load, Coincident15/16 in Preload) plus a tangent to the riser
-   (`LimbInnerEdge_Load` / `_Preload`). Its angle therefore comes from the root face, and the crown at part x −64…−85
-   cuts its inner face. Options, smallest first:
-   a. Shift each limb along its own +y (toward the pad) by the crown depth + 0.02 mm, by moving the root coincident to
-      a distance mate. The root stays square, but the tip moves about 0.8 mm. TPU squeeze becomes about 1.2 mm.
-   b. Turn it about the root by about 0.55° (tip about 2.7 mm).
-   c. Change only the twin's drawing of the limb near the crown (no CAD tip movement). This does not meet "in the CAD".
-   Before choosing, read how STR-MODEL-CAD / `tools/cad_sync.py` take the limb tip and cam axle from the CAD. If the tip
-   moves, the draw-force sims move with it: report old vs new. Suppress the stray TopCylLimbRetainer-2.
-   Measure with the interference code in this session (it is in the transcript; it measures depth in the limb part
-   frame with inner face y = −340.1 + √(337.6² − (x+58)²) for −100 < x < −58). Note: setting `Transform2` on the nested
-   limb does NOT move it for interference detection, so test poses on a copy, or by mates.
-2. **Twin:** in the twin, measure the limb against the retainer and the TPU at every sample, then make the twin match.
-3. **Re-read CAD into the twin** (`tools/cad_sync.py`). Every change in session 1 is over 0.5 % (risers +4.07 %, tip
-   clamps +4.07 %, knobs +4.07 %, strings −2.5 %, IgliCoating −7.0 %). Find which sims use the riser / knob / clamp /
-   string masses (total mass and balance; the shot dynamics uses the cams' inertia, which did not change), re-run them,
-   and show old vs new.
-4. **Colourful display state:** switching display states on PX2 takes about 3 min each way (255 components). Colour every
-   component by a graph colouring over the interference/proximity pairs, with a fixed palette. Write only the Colourful
-   state; the Materials state has no overrides today. Spacers in Colourful today: LimbClampSpacer-1/-2 grey
-   (0.298); the mirror spacers and the strings have no colour.
+6. **Limb fix (session 2): reshape the limb's drawn path near the root. Do not move the limb, and do not move or recut
+   the retainer.** Alternatives measured or estimated:
+   (a) shift the limb toward the pad (session 1's option a). Rejected: the holder flat is on the pad side, so the root
+   would go 0.8 mm into the RearLimbHolder.
+   (b) turn the limb about its root. Rejected: clearing the 0.344 mm crown preload needs 0.29° about the rear root end. That
+   moves each tip, cam axle and cam about 1.4 mm (2.8 mm on the old shape), so the strings, which are fixed parts drawn
+   for today's cam poses (STR-MODEL-CAD), would no longer fit them.
+   (c) lower the retainer or the riser holes by 0.36 mm. Rejected: it removes the crown preload that DESIGN_LOCK calls
+   intended and that LIMB-CROWN2's FE (f_R300e, −0.694 %) was solved with.
+   (d) the local path change. Chosen: only the two limb parts change, nothing any sim reads moves, and the TPU takes the
+   limb as Gabriel asked. Cost: the drawn limb departs from the old drawn path by up to 3.4 mm (Load) and 2.2 mm (Preload)
+   between ys 60 and 154/203. It also has a short R65 / R124 return arc, which is a drawing radius, not a bending claim.
+   The CAD limb is a drawing of the deflected limb. The sims use their own elastica.
+   Within (d), rejoining nearer the root was tried and does not exist: with two or three arcs ending at ys 100 the only
+   solution is the old path. The TPU squeeze is now 1.32 mm in the CAD, against the lock's 0.85 mm (0.35 + 0.50). That is
+   because the R220 out-arc continues to ys 80–82, past the TPU, to clear the end of the crown. It is a drawing value, not
+   a new preload. LIMB-CROWN keeps its 0.85–1.10 mm reading of the real pad.
+7. **Twin: a drawing offset, not a sim change.** The sims clamp the limb rigidly at the clamp exit and never see the crown
+   (`docs/fe/limb_crown/twin_compare.py`, LIMB-CROWN), so no sim result moves. The offset amplitude is the worst crown
+   penetration over both builds (0.932 mm) plus 0.03 mm, as one fixed profile for every sample. Alternative: an
+   amplitude per sample computed in the viewer from the retainer geometry. Rejected: the viewer computes no geometry
+   (TWIN-7), and a fixed profile was checked at every sample.
+8. **The stray TopCylLimbRetainer-2 is not suppressed yet.** After the fix it no longer touches the limb (0 mm³), but it
+   still overlaps BottomCylLimbRetainer-1 (4260 mm³). Suppressing it means saving A. Riser, and SolidWorks crashed before
+   that could be checked. shot_dynamics already leaves its 8.535 g out. It is left for session 3.
+
+## Next steps (session 3)
+SolidWorks crashed at 04:52 (coordinator). Restart it and open `Assemblies\PX2.SLDASM`, which takes about 2 min.
+The ~$ lock files under PX2/ are left over from the crash. Before every rebuild or save, run
+`python -I C:/PX2work/main/run2/coord/mem_guard.py --once` and save only with >= 1.5 GB of free commit.
+1. **Check the two saved limbs reopen clean:** `25mm Limb`, `25mm Limb Preload` (Sketch1 fully defined; tip hole
+   (−273.678, 0) / (−279.654, 0)). Re-run the interference table above in both configurations to confirm.
+2. **Stray TopCylLimbRetainer-2** (ReferencePattern instance in A. Riser): skip that pattern instance or suppress it in
+   both configurations, after checking that no mate uses it. Then save A. Riser.
+3. **Re-read the CAD into the twin** (`tools/cad_sync.py`, the `sw_export_and_read` path). Changes over 0.5 %: risers,
+   tip clamps and knobs +4.07 %, strings −2.5 %, IgliCoating −7.0 % (session 1). Limbs are +0.25 % / +0.07 %, below 0.5 %,
+   but list their COM shift (0.52 / 0.42 mm). Find the sims that use those masses with `git grep` on the cad_sync
+   recipes `recipe_tip_mass` and `recipe_cam_mass`, total mass and balance, and shot_dynamics' moving mass (the tip clamps
+   are in the A. Cam tip mass). Re-run them and show old vs new.
+4. **Colourful display state:** colour every component by graph colouring over the touching pairs (interference with
+   coincidence counted, plus GetBox overlap), using a fixed palette. Write only the "Colorful" state; the "Materials"
+   state has no overrides. Switching display states takes about 3 min each way.
+5. Then re-run `docs/cad_touch/twin_limb_overlap.py --offset` on the new mesh after the re-export, and the browser test
+   `px2_twin/web/3d/test_limb_root_twin.py`. It was not run in session 2; the overlays use the same `poseLimbPoints`,
+   so the patch-to-mesh distances should not change.
