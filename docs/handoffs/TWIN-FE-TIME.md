@@ -211,9 +211,25 @@ three latched pins.
   tests/test_fe_move.py tests/test_fe_superposition.py tests/test_fe_export.py`: all pass after the fixes of
   decisions 9 and 10 (the first run caught the compact/expand key order and the export-all re-export).
 - `px2_twin/web/3d/test_perf.py`: 5 passed (the FE shader program limit is kept with the riser in mode 2).
-- `px2_twin/web/3d/test_fe_tex.py`: the non-browser tests pass; the browser self-test, see the last line below.
+- `px2_twin/web/3d/test_fe_tex.py`: the non-browser tests pass. The browser self-test **fails**. It timed out twice at
+  600 s in pytest, with the PC's CPU at 99% from other sessions. A direct run of the same page with a longer wait
+  (`scratch/fecheck_diag.py`, 668 s) finished with no console errors, and every flag was true except the program counts:
+  `superposition.programs_ok` (mode-2 programs 3, limit 2) and `moving.programs_ok` (FE programs 7, modes
+  `1,1,1,1,1,2,2`, limit 5). Cause: the real risers and rear limb holders now draw in GPU mode 2 (decision on the
+  riser superposition), and their mode-2 materials compile 2 shader variants beside the check's synthetic MidPlate one.
+  I did not raise these limits. See Next steps.
 - `px2_twin/web/3d/test_limb_root_twin.py` (not in the targeted list, run because the limb masks changed): the browser
   test fails on the LIMB-ROOT tip patch's distance to the posed limb (p50 0.175 mm > 0.05 at sample 0, far points
   15-17 mm at tip a 27.5-32.7 mm). Nothing here touches the limb pose, the patches or their data (the beam-field masks
   are not read by fe_limb_root.js); main was declared red on test_animate.py at 16:17 (MAINRED-ANIM, "most likely
   FE-MOVE3 or CAD-TOUCH"), both in this branch's base. Left to MAINRED-ANIM.
+
+## Next steps
+
+1. Make the riser and rear-limb-holder mode-2 materials reuse the existing mode-2 program, so `fe_check` stays at
+   2 or fewer mode-2 programs and 5 or fewer FE programs. First read `renderer.info.programs` cache keys and parameters
+   in the page to see what differs: probably flat/smooth shading of the display mesh, or the `-e`/`-t` defines.
+   Alternatively, draw a superposition part in mode 2 only while it is selected or hot. Then re-run
+   `test_fe_tex.py::test_fe_tex_browser_selftest` on a quiet PC: it took ~670 s here at 99% CPU, above its 600 s wait.
+2. If shared programs are not possible, Gabriel or the coordinator decides whether a real mode-2 part may add programs.
+   That is a limit change, and this task's acceptance keeps the limit.
