@@ -248,3 +248,11 @@ hold / held / break / pull per case.
    - Every row of this task is judged with the new rule.
 6. **No CAD change.** The bush, the bolt and the slot allow ±1.585°. The set point is −0.33°, inside the ±1.0° the
    bench sheet already allows.
+7. **Merge with main after TRIG-STOPS: bench sheet keeps both sides, no re-run.**
+   - Kept from TRIG-STOPS: soft stops (designs F and S), tests 0b/0c, no loaded release (tests 1, 2b, 3, 5, 8, 9 and
+     the 100/300 N steps) until both soft stops are fitted and under the 0.25 J rig rule, the design-S sear spring
+     (0.71-0.80 kg on the 198.6° jig), sleeve checks in tests 8-9.
+   - Kept from TRIG-HOLD: the 12° down set point (§2 step 6, §3), the set-point twin numbers in tests 1, 2b, 5, 9.
+   - No re-run: design S's sear spring (48.7-54.9 N·mm installed, latch closing 38.3-43.1 N·mm, TRIG-STOPS) sits
+     inside the 45-55 N·mm / 36.5-44.7 closing band this task's twin used, and design S changes only the lobe's stop
+     corner, not the sear-trigger engagement faces. So hold, pull and creep above stand (`simulated`).

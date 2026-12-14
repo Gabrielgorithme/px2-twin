@@ -32,3 +32,8 @@ The review (docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md) is model output: check
 - **Shopping list, sear plates (coordinator 12-14):** Gabriel mills the sear from his own steel plate (DESIGN_LOCK
   materials). Remove any sear quote order or purchase line, and add a no-cost line: "Sear plates: from your own steel
   plate, 28-45 HRC (scratch test against 8.8 / 10.9 / 12.9 bolts)".
+
+## Added 12-14 17:30 from the queue review (docs/reviews/QUEUE_REVIEW_2026-12-14.md, model output, checked by the coordinator)
+- **I5, the 6 x 26 half is dropped:** the cam axles are NRB 6 x 25 needle rollers (Gabriel 12-14), so nothing is
+  ground and the LimbClamp blind bore is not deepened here. BOW-CAD owns that bore (corner radius and solve). Keep the
+  2 x 25 half of I5. HW-LIST4 fixes the list's P17 line.

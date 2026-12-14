@@ -11,7 +11,7 @@ which Gabriel approved and which is in his CAD).
    map and the viewer check.
 3. `python docs/cad_touch/twin_limb_overlap.py --offset` on the new mesh, and `px2_twin/web/3d/test_limb_root_twin.py`
    (run browser tests alone on a quiet PC, CPU < 80 %).
-4. Check the twin visually: the new materials and colours show (7075 parts, Dyneema strings, black PLA spacers), the limb
+4. Check the twin visually: the new materials and colours show (7075 parts, Dyneema strings, black POM spacers), the limb
    sits on the TPU, the new cam shape is there; screenshots in the handoff. The twin look is locked otherwise.
 Tests that pin a number the cam mass moves: regenerate by the test's own code, show old vs new (DESIGN_LOCK §5). Never
 loosen a tolerance. No SolidWorks needed. Hand in docs/handoffs/TWIN-MESH.md, plain summary first, then ## Decisions.

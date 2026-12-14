@@ -1,0 +1,1262 @@
+[
+ {
+  "c_B": [
+   -202.25,
+   15.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -35.162,
+  "lig_min": 0.35,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 8.81,
+   "trigger_sweep": 5.034,
+   "pin_C": 9.985,
+   "pin_D": 2.865,
+   "nut_sweep": 5.224,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.15
+ },
+ {
+  "c_B": [
+   -202.75,
+   16.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.112,
+  "lig_min": 0.1,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 8.828,
+   "trigger_sweep": 4.608,
+   "pin_C": 9.043,
+   "pin_D": 2.101,
+   "nut_sweep": 5.222,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.4
+ },
+ {
+  "c_B": [
+   -202.25,
+   16.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -35.112,
+  "lig_min": 0.1,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 8.999,
+   "trigger_sweep": 5.269,
+   "pin_C": 10.032,
+   "pin_D": 3.005,
+   "nut_sweep": 5.222,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.4
+ },
+ {
+  "c_B": [
+   -202.0,
+   16.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -32.893,
+  "lig_min": 0.1,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 8.839,
+   "trigger_sweep": 5.355,
+   "pin_C": 10.277,
+   "pin_D": 3.211,
+   "nut_sweep": 4.972,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.4
+ },
+ {
+  "c_B": [
+   -202.75,
+   16.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.112,
+  "lig_min": -0.15,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.015,
+   "trigger_sweep": 4.847,
+   "pin_C": 9.097,
+   "pin_D": 2.255,
+   "nut_sweep": 5.224,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.65
+ },
+ {
+  "c_B": [
+   -202.5,
+   16.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.893,
+  "lig_min": -0.15,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 8.852,
+   "trigger_sweep": 4.923,
+   "pin_C": 9.34,
+   "pin_D": 2.451,
+   "nut_sweep": 4.974,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.65
+ },
+ {
+  "c_B": [
+   -202.25,
+   16.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -35.112,
+  "lig_min": -0.15,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.191,
+   "trigger_sweep": 5.505,
+   "pin_C": 10.084,
+   "pin_D": 3.15,
+   "nut_sweep": 5.224,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.65
+ },
+ {
+  "c_B": [
+   -202.0,
+   16.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -32.893,
+  "lig_min": -0.15,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.033,
+   "trigger_sweep": 5.589,
+   "pin_C": 10.328,
+   "pin_D": 3.353,
+   "nut_sweep": 4.974,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.65
+ },
+ {
+  "c_B": [
+   -202.75,
+   16.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.211,
+  "lig_min": -0.4,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.204,
+   "trigger_sweep": 5.086,
+   "pin_C": 9.155,
+   "pin_D": 2.415,
+   "nut_sweep": 5.229,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.9
+ },
+ {
+  "c_B": [
+   -202.5,
+   16.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.992,
+  "lig_min": -0.4,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.043,
+   "trigger_sweep": 5.161,
+   "pin_C": 9.398,
+   "pin_D": 2.606,
+   "nut_sweep": 4.979,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.9
+ },
+ {
+  "c_B": [
+   -202.25,
+   16.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -35.26,
+  "lig_min": -0.4,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.384,
+   "trigger_sweep": 5.741,
+   "pin_C": 10.141,
+   "pin_D": 3.302,
+   "nut_sweep": 5.229,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.9
+ },
+ {
+  "c_B": [
+   -202.0,
+   16.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -32.992,
+  "lig_min": -0.4,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.226,
+   "trigger_sweep": 5.824,
+   "pin_C": 10.384,
+   "pin_D": 3.5,
+   "nut_sweep": 4.979,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -1.9
+ },
+ {
+  "c_B": [
+   -202.75,
+   16.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.408,
+  "lig_min": -0.65,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.395,
+   "trigger_sweep": 5.325,
+   "pin_C": 9.218,
+   "pin_D": 2.58,
+   "nut_sweep": 5.238,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.15
+ },
+ {
+  "c_B": [
+   -202.5,
+   16.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.189,
+  "lig_min": -0.65,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.236,
+   "trigger_sweep": 5.399,
+   "pin_C": 9.459,
+   "pin_D": 2.767,
+   "nut_sweep": 4.989,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.15
+ },
+ {
+  "c_B": [
+   -202.25,
+   16.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -35.408,
+  "lig_min": -0.65,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.578,
+   "trigger_sweep": 5.977,
+   "pin_C": 10.201,
+   "pin_D": 3.458,
+   "nut_sweep": 5.239,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.15
+ },
+ {
+  "c_B": [
+   -202.0,
+   16.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -33.238,
+  "lig_min": -0.65,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.42,
+   "trigger_sweep": 6.06,
+   "pin_C": 10.443,
+   "pin_D": 3.653,
+   "nut_sweep": 4.989,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.15
+ },
+ {
+  "c_B": [
+   -202.75,
+   17.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.704,
+  "lig_min": -0.9,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.588,
+   "trigger_sweep": 5.564,
+   "pin_C": 9.284,
+   "pin_D": 2.75,
+   "nut_sweep": 5.252,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.4
+ },
+ {
+  "c_B": [
+   -202.5,
+   17.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.436,
+  "lig_min": -0.9,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.43,
+   "trigger_sweep": 5.637,
+   "pin_C": 9.525,
+   "pin_D": 2.933,
+   "nut_sweep": 5.002,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.4
+ },
+ {
+  "c_B": [
+   -202.25,
+   17.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -35.704,
+  "lig_min": -0.9,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.771,
+   "trigger_sweep": 6.214,
+   "pin_C": 10.265,
+   "pin_D": 3.62,
+   "nut_sweep": 5.252,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.4
+ },
+ {
+  "c_B": [
+   -202.0,
+   17.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -33.485,
+  "lig_min": -0.9,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.613,
+   "trigger_sweep": 6.296,
+   "pin_C": 10.507,
+   "pin_D": 3.81,
+   "nut_sweep": 5.003,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.4
+ },
+ {
+  "c_B": [
+   -202.5,
+   17.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.781,
+  "lig_min": -1.15,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.623,
+   "trigger_sweep": 5.876,
+   "pin_C": 9.594,
+   "pin_D": 3.103,
+   "nut_sweep": 5.019,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.65
+ },
+ {
+  "c_B": [
+   -202.0,
+   17.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -33.879,
+  "lig_min": -1.15,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.807,
+   "trigger_sweep": 6.532,
+   "pin_C": 10.574,
+   "pin_D": 3.973,
+   "nut_sweep": 5.02,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.65
+ },
+ {
+  "c_B": [
+   -202.5,
+   17.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.225,
+  "lig_min": -1.4,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.817,
+   "trigger_sweep": 6.115,
+   "pin_C": 9.669,
+   "pin_D": 3.278,
+   "nut_sweep": 5.04,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.9
+ },
+ {
+  "c_B": [
+   -202.0,
+   17.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -34.323,
+  "lig_min": -1.4,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.0,
+   "trigger_sweep": 6.768,
+   "pin_C": 10.646,
+   "pin_D": 4.14,
+   "nut_sweep": 5.042,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -2.9
+ },
+ {
+  "c_B": [
+   -202.5,
+   17.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.767,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.01,
+   "trigger_sweep": 6.355,
+   "pin_C": 9.746,
+   "pin_D": 3.457,
+   "nut_sweep": 5.064,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.5,
+   18.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.359,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.204,
+   "trigger_sweep": 6.594,
+   "pin_C": 9.828,
+   "pin_D": 3.64,
+   "nut_sweep": 5.092,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.25,
+   17.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.499,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 9.852,
+   "trigger_sweep": 6.428,
+   "pin_C": 9.983,
+   "pin_D": 3.632,
+   "nut_sweep": 4.816,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.25,
+   18.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.14,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.046,
+   "trigger_sweep": 6.667,
+   "pin_C": 10.064,
+   "pin_D": 3.81,
+   "nut_sweep": 4.844,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.25,
+   18.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.83,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.241,
+   "trigger_sweep": 6.906,
+   "pin_C": 10.148,
+   "pin_D": 3.993,
+   "nut_sweep": 4.877,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.25,
+   18.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.619,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.438,
+   "trigger_sweep": 7.145,
+   "pin_C": 10.236,
+   "pin_D": 4.179,
+   "nut_sweep": 4.913,
+   "sear_pin_today": 0.118
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.25,
+   18.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.556,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.637,
+   "trigger_sweep": 7.384,
+   "pin_C": 10.328,
+   "pin_D": 4.367,
+   "nut_sweep": 4.953,
+   "sear_pin_today": 0.339
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.0,
+   18.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.288,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.487,
+   "trigger_sweep": 7.457,
+   "pin_C": 10.56,
+   "pin_D": 4.532,
+   "nut_sweep": 4.706,
+   "sear_pin_today": 0.231
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.0,
+   19.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.323,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.689,
+   "trigger_sweep": 7.696,
+   "pin_C": 10.654,
+   "pin_D": 4.72,
+   "nut_sweep": 4.75,
+   "sear_pin_today": 0.46
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.0,
+   19.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.458,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.892,
+   "trigger_sweep": 7.935,
+   "pin_C": 10.752,
+   "pin_D": 4.911,
+   "nut_sweep": 4.798,
+   "sear_pin_today": 0.691
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.75,
+   19.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.189,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.749,
+   "trigger_sweep": 8.009,
+   "pin_C": 10.981,
+   "pin_D": 5.072,
+   "nut_sweep": 4.553,
+   "sear_pin_today": 0.602
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.75,
+   19.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.471,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.955,
+   "trigger_sweep": 8.247,
+   "pin_C": 11.081,
+   "pin_D": 5.263,
+   "nut_sweep": 4.606,
+   "sear_pin_today": 0.838
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.75,
+   19.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.901,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.164,
+   "trigger_sweep": 8.486,
+   "pin_C": 11.184,
+   "pin_D": 5.456,
+   "nut_sweep": 4.662,
+   "sear_pin_today": 1.076
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.5,
+   19.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.584,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.027,
+   "trigger_sweep": 8.561,
+   "pin_C": 11.411,
+   "pin_D": 5.615,
+   "nut_sweep": 4.419,
+   "sear_pin_today": 1.005
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.5,
+   20.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.112,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.239,
+   "trigger_sweep": 8.799,
+   "pin_C": 11.515,
+   "pin_D": 5.808,
+   "nut_sweep": 4.479,
+   "sear_pin_today": 1.246
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.25,
+   20.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.795,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.107,
+   "trigger_sweep": 8.876,
+   "pin_C": 11.742,
+   "pin_D": 5.968,
+   "nut_sweep": 4.237,
+   "sear_pin_today": 1.188
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.25,
+   20.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.521,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.321,
+   "trigger_sweep": 9.113,
+   "pin_C": 11.848,
+   "pin_D": 6.16,
+   "nut_sweep": 4.302,
+   "sear_pin_today": 1.433
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.0,
+   20.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.077,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.41,
+   "trigger_sweep": 9.43,
+   "pin_C": 12.182,
+   "pin_D": 6.511,
+   "nut_sweep": 4.131,
+   "sear_pin_today": 1.634
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -200.75,
+   20.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.879,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.508,
+   "trigger_sweep": 9.748,
+   "pin_C": 12.517,
+   "pin_D": 6.863,
+   "nut_sweep": 3.967,
+   "sear_pin_today": 1.849
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -200.5,
+   21.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.83,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.613,
+   "trigger_sweep": 10.066,
+   "pin_C": 12.852,
+   "pin_D": 7.216,
+   "nut_sweep": 3.809,
+   "sear_pin_today": 2.076
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -200.25,
+   21.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.077,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.724,
+   "trigger_sweep": 10.386,
+   "pin_C": 13.188,
+   "pin_D": 7.568,
+   "nut_sweep": 3.658,
+   "sear_pin_today": 2.313
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -200.0,
+   21.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.718,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.842,
+   "trigger_sweep": 10.707,
+   "pin_C": 13.525,
+   "pin_D": 7.92,
+   "nut_sweep": 3.512,
+   "sear_pin_today": 2.56
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -199.75,
+   21.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.753,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.962,
+   "trigger_sweep": 11.03,
+   "pin_C": 13.862,
+   "pin_D": 8.272,
+   "nut_sweep": 3.374,
+   "sear_pin_today": 2.816
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -199.5,
+   21.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.288,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.856,
+   "trigger_sweep": 11.121,
+   "pin_C": 14.084,
+   "pin_D": 8.435,
+   "nut_sweep": 3.144,
+   "sear_pin_today": 2.831
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -199.25,
+   22.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.866,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 11.975,
+   "trigger_sweep": 11.446,
+   "pin_C": 14.421,
+   "pin_D": 8.788,
+   "nut_sweep": 3.016,
+   "sear_pin_today": 3.102
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -198.75,
+   22.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -34.767,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.018,
+   "midarm": 12.0,
+   "trigger_sweep": 11.868,
+   "pin_C": 14.98,
+   "pin_D": 9.307,
+   "nut_sweep": 2.67,
+   "sear_pin_today": 3.418
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -198.0,
+   22.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -33.386,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.808,
+   "midarm": 11.954,
+   "trigger_sweep": 12.401,
+   "pin_C": 15.761,
+   "pin_D": 10.0,
+   "nut_sweep": 2.118,
+   "sear_pin_today": 3.817
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -197.25,
+   22.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -35.753,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 1.599,
+   "midarm": 11.946,
+   "trigger_sweep": 12.95,
+   "pin_C": 16.542,
+   "pin_D": 10.703,
+   "nut_sweep": 1.589,
+   "sear_pin_today": 4.269
+  },
+  "worst": "nut_sweep",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -197.0,
+   22.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 7.0,
+  "angle_sleeve": -32.499,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 1.835,
+   "midarm": 11.868,
+   "trigger_sweep": 13.061,
+   "pin_C": 16.765,
+   "pin_D": 10.881,
+   "nut_sweep": 1.376,
+   "sear_pin_today": 4.352
+  },
+  "worst": "nut_sweep",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.0,
+   17.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -34.915,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.194,
+   "trigger_sweep": 7.004,
+   "pin_C": 10.721,
+   "pin_D": 4.31,
+   "nut_sweep": 5.067,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -202.0,
+   18.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -35.605,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.39,
+   "trigger_sweep": 7.242,
+   "pin_C": 10.8,
+   "pin_D": 4.485,
+   "nut_sweep": 5.096,
+   "sear_pin_today": 0.059
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.75,
+   17.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -32.647,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.039,
+   "trigger_sweep": 7.086,
+   "pin_C": 10.959,
+   "pin_D": 4.493,
+   "nut_sweep": 4.819,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.75,
+   18.0
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -33.337,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.237,
+   "trigger_sweep": 7.322,
+   "pin_C": 11.037,
+   "pin_D": 4.664,
+   "nut_sweep": 4.849,
+   "sear_pin_today": 0.0
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.75,
+   18.25
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -34.126,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.436,
+   "trigger_sweep": 7.558,
+   "pin_C": 11.118,
+   "pin_D": 4.839,
+   "nut_sweep": 4.881,
+   "sear_pin_today": 0.172
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.75,
+   18.5
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -35.014,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.637,
+   "trigger_sweep": 7.795,
+   "pin_C": 11.204,
+   "pin_D": 5.017,
+   "nut_sweep": 4.919,
+   "sear_pin_today": 0.402
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ },
+ {
+  "c_B": [
+   -201.75,
+   18.75
+  ],
+  "d_pin": 3.0,
+  "d_sleeve": 6.0,
+  "angle_sleeve": -36.0,
+  "lig_min": -9.0,
+  "clear": {
+   "tensioner": 0.0,
+   "midarm": 10.84,
+   "trigger_sweep": 8.032,
+   "pin_C": 11.293,
+   "pin_D": 5.199,
+   "nut_sweep": 4.96,
+   "sear_pin_today": 0.633
+  },
+  "worst": "tensioner",
+  "score": -10.5
+ }
+]

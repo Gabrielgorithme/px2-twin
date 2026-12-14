@@ -27,3 +27,9 @@ and one-off limits unchanged; the limb strain rule is not changed.
    TRIG-HOLD may raise the pull floor), the cam fatigue at 154 gr (build-readiness item 8), the Tensioner 10^5-shot life at
    knob C (item 9), the LimbClamp blind-bore corner (item 4), the release block, the moving outer plate, the carriage
    screw, and anything else judged on a cycle count. Put them in the same verdict table.
+
+## Added 12-14 17:30 from the queue review (docs/reviews/QUEUE_REVIEW_2026-12-14.md, model output, checked by the coordinator)
+- **Protected files:** run2/ (DESIGN_LOCK, QUEUE.json) and docs/established/ are the coordinator's. Don't edit them:
+  list each line to change (file, line, old, new, why) in your handoff under `## For the coordinator`, and I apply them.
+- **The LimbClamp corner and the outer plate** are re-solved by BOW-CAD and PLATE-FIX at E37 and 25 000 cycles before
+  you start; quote their results instead of re-judging them.
