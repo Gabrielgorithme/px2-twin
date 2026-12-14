@@ -1,4 +1,4 @@
-# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14)
+# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14)
 
 Research only. Nothing was bought, put in a cart or signed into. Same rows as `shopping_list.csv`, which also has the
 full spec, the requirement from the sims, the search term and, for every line, `in_totals` and `second_pass_change`.
@@ -12,7 +12,8 @@ basket.
 
 Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already ordered), sear plates, roller, safety
 stop bolt, release block (7075, milled), eccentric bushes, every aluminium part, the iglidur W300 sliders, limbs,
-strings, TPU cushions, PLA spacers.
+strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
+under "Already on hand" (no cost).
 
 ## What changed after the trigger hardware review (TRIG-REVIEW-CHK, 12-14)
 
@@ -92,7 +93,7 @@ Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.
 | S9 | P23 sear needles (pending: being redesigned in SEAR-BEARING, out of the totals) | Ø1 x 5.8 needles (123roulement NRA-1X5.80) ground to 4.80 −0.05 each, in a fixture: Ø1.05 blind hole 4.80 deep in a steel block, lap the protruding end flat on a diamond plate, break the edge. No Ø1 x 4.8 is sold to private buyers (Rubix lists INA NRA1X4,8-G2 for trade accounts only) | 1 x 5.8 as bought does not fit: the roller is 5.00 wide in a 5.2 slot (CAD-D2), so the needle must be ≤ 5.0. Ground to 4.8 the contact is the same Ø1 x 4.8 as designed (heaviest needle 194 N, TRIG-FIX); the end is flat instead of crowned, harmless at trigger speed | none |
 | S8 | P11, P18, P20, P21 (and P22 if kept) dowels | 1.4034 stainless, hardened and ground, ISO 8734 (type C, 460-560 HV) instead of steel type A | ISO 8734 type C is about Rm 1500-1800 MPa, above the 1300 MPa the lock and TWIN-12 use (3x27 crank pin 581 MPa = 0.45 of 1300). Second pass: P12 and P15 are now hardened steel DIN 6325, cut from the P14 stock | none |
 | S10 | C01 retaining compound | **Loctite 641** (10 ml, medium strength, removable) instead of 648 / 638 (TRIG-REVIEW-CHK) | the bond carries no load (metal does, DESIGN_LOCK 3); it stops pins turning and walking: 641 derated to 2.4 MPa gives about 0.27 N·m and 180 N per pin against 0.30 N·m of friction at 600 N (a pin that turns only wears its hole) and grams of axial load. 648/638 need about 250 °C to release, bad for 7075-T6, and would lock the release block in | none |
-| S11 | C02 threadlocker | generic medium (blue) threadlocker, INBUS 20 g, instead of Loctite 243 | it only locks the BoltHold set screw and the eccentric bushes after setting; no load case uses it | none |
+| S11 | C02 threadlocker | generic medium (blue) threadlocker, INBUS 20 g, instead of Loctite 243 | same class as 243; it locks the BoltHold set screw, the eccentric bushes and the CableKnob M6 screws, whose 5.0-5.6 N·m assumes K 0.16-0.20 with a medium threadlocker wet (BOW-PAPER) | none |
 
 **S1 acceptance (P01, do this before fitting the spring): by force, on a kitchen scale (TRIG-REVIEW-CHK).**
 Counting coils does not fix the force: the 68.1/n rate assumes wire of exactly 0.70 and OD 4.00, and 0.02 mm of wire
@@ -137,7 +138,7 @@ press leg S1 down to its installed position with the kitchen scale at 7.0 mm fro
 | P21 | Dowel 1.5 x 10 | Sear lock pin: ties the centre plate and both cheeks together. | 1.5 x 16 ISO 8734 1.4034, cut to the stack length (10-10.5) | 1 / 10 | [B08194C5DD](https://www.amazon.fr/dp/B08194C5DD) | 10 | 7.40 |
 | P24 | HSS drill Ø2.8 | Its shank is cut into the trigger plunger, which carries the spring force to the bolt. | HSS 2.8, shank cut to 5.0; skip if your drill set has a spare 2.8 | 1 / 10 | [B0CSK1SR69](https://www.amazon.fr/dp/B0CSK1SR69) | 10 | 6.29 |
 | F03 | E-clip DIN 6799 size 1.5 | Holds the BoltHold arm on its pivot. | BGS 8039 DIN 6799 assortment, sizes 1.5-22 | 1 / kit | [B000PTZA1K](https://www.amazon.fr/dp/B000PTZA1K) | 300 pcs | 11.78 |
-| C02 | Medium threadlocker (blue) | Locks the BoltHold set screw and the eccentric bushes after setting. Skip if you have any blue threadlocker. | INBUS Freinfilet normal (S11) | 1 / 1 | [B0BN6B1Y84](https://www.amazon.fr/dp/B0BN6B1Y84) | 20 g | 6.95 |
+| C02 | Medium threadlocker (blue) | Locks the two CableKnob M6 screws (its friction is what the 5.0-5.6 N·m assumes), the BoltHold set screw and the eccentric bushes after setting. Skip if you have any blue threadlocker. | INBUS Freinfilet normal (S11) | 1 / 1 | [B0BN6B1Y84](https://www.amazon.fr/dp/B0BN6B1Y84) | 20 g | 6.95 |
 | H01 | Wood-handle sleeves (optional) | Only if the handles are wood: steel sleeves round the cross bolts. M4 nyloc nuts and the M6 insert are not priced. | tube 6 x 4, 304 | optional | [B09ZV6ZJSF](https://www.amazon.fr/dp/B09ZV6ZJSF) | 2 x 250 mm | 8.99 (not in the total) |
 
 Total in the basket (without the optional P07 and H01): 9.08 + 17.66 + 21.99 + 8.00 + 7.40 + 7.99 + 7.40 + 7.40 + 6.29
@@ -224,7 +225,37 @@ basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Coli
 |---|---|---|---|---|---|---|---|
 | P10 | Needle roller 3 x 23.8 | Pivot pins of the nut, sear and trigger, bonded into the plates; the parts turn on them. | ISO 3096 / DIN 5402-3 NRB-3X23.80, Ø3 0/−0.010, ≥ 58 HRC, used as bought | 3 / 6 | [aiguilles](https://www.123roulement.com/accessoire/bille-aiguille/aiguille) (listed as AIGUILLE NRB-3X23.80-INA) | per piece | not read |
 | P27 | Needle roller 3 x 9.8 | Sear nose dowel: the latch contact the nut's catch pushes on. Pressed into an R7 nose hole (sear drawing, follow-up); until that drawing note exists, use an m6 dowel from P14 | ISO 3096 NRB-3X9.80, Ø3 0/−0.010, ≥ 58 HRC | 1 / 4 | same page | per piece | not read |
+| P32 | Plain bush CuSn8 6/10 x 8 (optional) | Fallback for the HK0608 (P30) if the cam pivots get notchy: pressed into each cam's Ø10 bore instead of the needle bearing; the cam turns on the Ø6 dowel. | solid CuSn8 (not sintered, not wrapped), d 6 x D 10 x L 8; bearing margin 3.29 at a 154 gr shot E40 (3.45 at L 8.4, AS-SIZE-FE) | 2 / 2 | [bagues bronze](https://www.123roulement.com/accessoire/bague/bronze) | per piece | not read, not in the total (no 6 x 10 x 8 price found 12-14) |
 | C01 | Loctite 641 10 ml | Retains the pins in the plates; removable with a pin punch (S10) | medium-strength retaining compound | 1 / 1 | 123roulement / 123bearing list it; not found on Amazon.fr | 10 ml | not read (about 14.20 € at Klium.be, search result) |
+
+## Already on hand (no cost, out of the totals)
+
+| ID | Part | Where | Status |
+|---|---|---|---|
+| P30 | Needle bearing **INA HK0608, 2 (you have them)** | One in each cam's Ø10 bore, on the Ø6 cam dowel (P17) | In the real cams; missing from the CAD (BOW-CAD inserts it). **Kept, with a failed check (BOW-PAPER, coordinator 12-14 under your hobby rule):** static safety 0.72-0.93 at a 154 gr shot (Schaeffler asks ≥ 3), about 1.40 at 250 gr, 0.41-0.46 in a dry fire, against INA's 1650 N rating: the rollers dent the pin a little at every shot. Nothing breaks; the cam pivot gets notchy. Inspection rule in the assembly notes; fallback P32 (optional). Spares only if you want them. |
+| P31 | **Black POM plate**, ≥ 6 mm (your scrap) | The 4 LimbClampSpacers, milled to the CAD outline and faced to the measured slot width (5.10 nominal) | Replaces PLA (BOW-PAPER): PLA crushes at a normal hand torque and softens at 55-60 °C; POM passes at 1.0 N·m on the clamp screws |
+
+## Assembly notes (BOW-PAPER, 12-14)
+
+- **CableKnob M6 x 20 countersunk (K17), both knobs:** medium threadlocker (C02) on the thread, then 5.0-5.6 N·m
+  (aim at 5.3) on the screw head with the nut held, with a torque driver (the band is too narrow to hit by feel;
+  without one, a luggage scale hooked at the end of the 4 mm hex key's long arm: 5.3 N·m is 7.3 kg at 74 mm, so
+  T / arm with your key's measured arm). It gives 4.17-5.83 kN of clamp (K 0.16-0.20 assumed). Too loose (under
+  about 4.1 kN) and a dry fire lifts the cone head and can snap the screw (margin 0.40 loose); under about 2.2 kN it
+  lifts at every shot. Too tight (over about 6.2 kN) and the 7075 knob lip could crack in a dry fire, and 10.9
+  yields at a 154 gr shot. After a dry fire, take the knob screws out and roll them on a flat plate: replace any
+  that is bent (with the head seated, a dry fire bends them slightly: elastic margin 0.65-0.70 in 10.9, 1.20 from
+  bending through).
+- **Limb-clamp M4 x 14 (8, two per clamp, through the black POM spacers):** 1.0 N·m, then re-tighten to 1.0 N·m once
+  after the first shooting session (POM settles). Not more: at a full M4 hand torque the spacer sees up to 76 MPa.
+  Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.
+- **Cam bearings HK0608:** already pressed in the cams. Before fitting the cam dowel (P17, 6 m6), slide it through the
+  bearing by hand: it should turn freely with no play you can feel. If it binds (an m6 pin can meet the bearing's
+  tightest bore, -0.002 mm), try the other dowels of the pack and keep the freest. **After each shooting session and
+  after any dry fire**, unload the bow and turn each cam by hand: it must turn smoothly. A notchy feel means dented
+  rollers and pin (every shot loads the bearing above its static rating, S0 0.72-0.93, and a dry fire to 0.41; it is
+  kept under this inspection rule, BOW-PAPER): turn the 6 mm dowel a quarter
+  turn (fresh raceway) or replace it. If it comes back notchy quickly, swap to the CuSn8 bush (P32, optional).
 
 ## Being redesigned for stock hardware (out of the totals)
 
@@ -249,11 +280,11 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 | K03-K07 | M3 x 4 (1), x 6 (1), x 8 (6), x 16 (6), x 25 (4) | socket head ISO 4762 | as drawn | 18 | General M3 fixing: trigger halves, clamps, BoltHold bracket. Cut M3 x 4 and x 6 from an M3 x 8, and x 25 from a x 30, if the kit lacks them (S7) |
 | K08 | M3 x 8 | countersunk ISO 10642 | any steel grade (no load case quoted, S7) | 13 | Countersunk M3 joints in the BOM |
 | K09 | M3 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 5 + 3 | With the M3 screws |
-| K10-K13 | M4 x 8 (10), x 14 (8), x 18 (8), x 30 (6) | socket head ISO 4762 | as drawn | 32 | Riser, handle and plate bolts (cut x 18 from a x 20 if needed) |
+| K10-K13 | M4 x 8 (10), x 14 (8), x 18 (8), x 30 (6) | socket head ISO 4762 | as drawn | 32 | Riser, handle and plate bolts (cut x 18 from a x 20 if needed). The 8 limb-clamp M4 x 14 (through the POM spacer): **1.0 N·m**, re-tighten once after the first session (BOW-PAPER) |
 | K14 | M4 x 12 | countersunk ISO 10642 | **12.9** (HANDLES: margin 2.16 in 12.9, 1.26 in 8.8) | 2 | Hold the tensioner on the riser lip |
 | K15 | M4 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 9 + 8 | With the M4 screws |
 | K16 | M5 x 50 | socket head ISO 4762 | as drawn | 2 | Bottom limb retainer bolts |
-| K17 | M6 x 20 | countersunk ISO 10642 | **10.9 or better** (AS-SIZE-FE: margin 1.31 / 1.07 at 5 kN preload, 0.92 at 8 kN in 10.9; A2-70 gives about 0.5-0.6: no stainless) | 2 | Tensioner knob (DRY-FIX: 5 mm nut engagement; replaces the CAD's M6 x 16) |
+| K17 | M6 x 20 | countersunk ISO 10642 | **10.9 or better, 12.9 preferred** (BOW-PAPER: margin ≥ 1.03 in 10.9, ≥ 1.21 in 12.9 at the 154 gr E37 shot over the torque band; A2-70 gives about 0.5-0.6: no stainless) | 2 | Tensioner knob (DRY-FIX: 5 mm nut engagement; replaces the CAD's M6 x 16). **Tighten 5.0-5.6 N·m (nominal 5.3) with medium threadlocker (C02) wet on the thread, torque driver** (BOW-PAPER: under 4.07 kN a dry fire lifts the head and can snap the screw; loose, it yields at a shot) |
 | K18 | M6 x 16 | socket head ISO 4762 | as drawn | 3 | Other M6 fixings in the BOM |
 | K19 | M6 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 2 + 2 | With the M6 screws |
 
