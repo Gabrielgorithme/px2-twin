@@ -498,6 +498,12 @@ Left: the sear stop as a small sear-and-spring design. Lead: a **stepped lobe**.
    - The spring: Di 3.0, D 4.3, OD 5.6, body 5.85 mm, rate 10.66 N·mm/deg (`springs`; Rm 2150 assumed).
    - Find a stock source (Amazon.fr / AliExpress, d 1.3 torsion springs, 180° legs, cut to length) and check that the
      coil fits its pocket: 0.99 mm free today, about 0.89 with OD 5.6.
+   - Leg angles: the wire-model leg sits at −24.33° at the latch, 5.74° lower than TRIG-HW's −18.59°.
+     - So the installed included angle between the legs becomes about 202.9° (TRIG-HW: 197.2°).
+     - After the 3.39° preload (36.17 / 10.66), the free angle is about 199.5° (TRIG-HW: 193.5°).
+     - From a 180° stock spring, that is S2 re-bent by about 19.5° (TRIG-HW re-bends 13.5°), or wound to order.
+   - The body is 5.85 mm long against today's 4.8 (the coil spans y −2.4..+2.4 in the CAD). So leg S1's plane moves
+     by up to 1.05 mm in y: place the rib and the sleeve split (step 1) on the spring actually bought.
    - Fallback without a new spring: today's d 1.2 spring with the 7.0 mm leg at the 1.5 balance. That means 32.33
      N·mm at the latch (rerun the twin rows) and 1184 MPa (0.54 Rm).
 3. **Elastomer** (§4, sear_elastomer_grade.json).
