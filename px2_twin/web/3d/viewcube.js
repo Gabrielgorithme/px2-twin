@@ -52,7 +52,9 @@ export class ViewCube {
       `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8.2 8 2.8l6 5.4M4 7v6.2h3v-3.6h2v3.6h3V7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>`;
     host.append(this.el);
     this.cv = this.el.querySelector("canvas");
-    this.g = this.cv.getContext("2d");
+    // MAINRED-WS2D: a CPU-backed canvas from the first draw (willReadFrequently): Chromium otherwise draws it on the GPU
+    // until a pixel readback moves it to the CPU, and the same cube then rasterises its edges differently
+    this.g = this.cv.getContext("2d", { willReadFrequently: true });
     this.hot = null; // the hovered cell's key
     this.cells = []; // [{ key, d, poly: [[x, y] x4] }] of the visible faces, css px
     this.sig = "";
