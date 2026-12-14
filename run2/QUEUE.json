@@ -3248,7 +3248,7 @@
   },
   {
    "id": "MAINRED-WS2D",
-   "tier": 1,
+   "tier": 2,
    "mode": "auto",
    "needs_sw": false,
    "deps": [],
