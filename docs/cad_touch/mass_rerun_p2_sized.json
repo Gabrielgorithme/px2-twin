@@ -1,0 +1,118 @@
+{
+ "label": "simulated (twin shot models; CAD masses assumed: volume x library density)",
+ "scale": 1.0407407407407407,
+ "parts": [
+  "A. Cam-1/ExtLimbClamp-1",
+  "A. Cam-1/ExtLimbClamp-2",
+  "MirrorA. Cam-3/MirrorExtLimbClamp-1",
+  "MirrorA. Cam-3/MirrorExtLimbClamp-2"
+ ],
+ "old": {
+  "p2_sized": {
+   "shot_energy": {
+    "E_shot_J": 15.056101500740864,
+    "m0_g": 0.5154509628987612,
+    "rows": {
+     "154gr": {
+      "v_mps": 50.2593489793685,
+      "efficiency": 0.8371016744176009
+     },
+     "200.003gr": {
+      "v_mps": 44.774229751529894,
+      "efficiency": 0.8628170506383751
+     },
+     "250.004gr": {
+      "v_mps": 41.01851471349816,
+      "efficiency": 0.9051745731570193
+     },
+     "300.005gr": {
+      "v_mps": 37.94384821213162,
+      "efficiency": 0.9294723602895177
+     },
+     "350.006gr": {
+      "v_mps": 35.41345457383626,
+      "efficiency": 0.9445764398396944
+     },
+     "400.007gr": {
+      "v_mps": 33.304699862978225,
+      "efficiency": 0.9547804460865198
+     }
+    }
+   },
+   "shot_dynamics": {
+    "E_shot_J": 15.15447915912181,
+    "m0_g": null,
+    "rows": {
+     "154gr": {
+      "v_mps": 49.10235847343329,
+      "efficiency": 0.7938201452198989
+     },
+     "250gr": {
+      "v_mps": 40.660892452802,
+      "efficiency": 0.8836708153492
+     },
+     "400gr": {
+      "v_mps": 33.09247096079582,
+      "efficiency": 0.9365157256185775
+     }
+    }
+   }
+  },
+  "tip_assembly_total_g": 63.060808,
+  "tip_rest_aluminium_mass_g": 24.147332
+ },
+ "new": {
+  "p2_sized": {
+   "shot_energy": {
+    "E_shot_J": 15.056101500740864,
+    "m0_g": 0.5154762258379875,
+    "rows": {
+     "154gr": {
+      "v_mps": 50.25239906581381,
+      "efficiency": 0.8368701798938047
+     },
+     "200.003gr": {
+      "v_mps": 44.76722698075679,
+      "efficiency": 0.8625471794397062
+     },
+     "250.004gr": {
+      "v_mps": 41.01433938492197,
+      "efficiency": 0.9049903047146813
+     },
+     "300.005gr": {
+      "v_mps": 37.94133384733991,
+      "efficiency": 0.9293491806303384
+     },
+     "350.006gr": {
+      "v_mps": 35.41176528601692,
+      "efficiency": 0.9444863258739463
+     },
+     "400.007gr": {
+      "v_mps": 33.30349090576848,
+      "efficiency": 0.9547111304789034
+     }
+    }
+   },
+   "shot_dynamics": {
+    "E_shot_J": 15.15447915912181,
+    "m0_g": null,
+    "rows": {
+     "154gr": {
+      "v_mps": 49.093797555647775,
+      "efficiency": 0.7935433668006943
+     },
+     "250gr": {
+      "v_mps": 40.65676766862052,
+      "efficiency": 0.8834915390813873
+     },
+     "400gr": {
+      "v_mps": 33.09088330234915,
+      "efficiency": 0.9364258664214994
+     }
+    }
+   }
+  },
+  "tip_assembly_total_g": 63.21512805925926,
+  "tip_rest_aluminium_mass_g": 24.30165205925926
+ }
+}

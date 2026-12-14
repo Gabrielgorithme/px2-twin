@@ -245,7 +245,22 @@ free-recoil numbers that use it move by −0.43 % at most. They were not re-run.
 **Shot sims re-run, old vs new** (`docs/cad_touch/mass_rerun.py`, results `docs/cad_touch/mass_rerun_p2_sized.json`;
 simulated). Old = the CAD-01 export as the twin reads it. New = the same export with the four outer tip clamps at 7075-T6.
 
-SHOT_TABLE_PLACEHOLDER
+Tip assembly in the model: 63.061 → 63.215 g per side (+0.24 %); aluminium part of it 24.147 → 24.302 g.
+Build p2_sized (the twin's default); E_shot unchanged (15.056 J shot_energy, 15.154 J shot_dynamics).
+
+| sim | bolt | v old m/s | v new m/s | change | efficiency old → new |
+|---|---|---|---|---|---|
+| shot_energy | 154 gr | 50.259 | 50.252 | −0.014 % | 0.8371 → 0.8369 |
+| shot_energy | 250 gr | 41.019 | 41.014 | −0.010 % | 0.9052 → 0.9050 |
+| shot_energy | 400 gr | 33.305 | 33.303 | −0.004 % | 0.9548 → 0.9547 |
+| shot_dynamics | 154 gr | 49.102 | 49.094 | −0.017 % | 0.7938 → 0.7935 |
+| shot_dynamics | 250 gr | 40.661 | 40.657 | −0.010 % | 0.8837 → 0.8835 |
+| shot_dynamics | 400 gr | 33.092 | 33.091 | −0.005 % | 0.9365 → 0.9364 |
+
+Negligible: the clamps add 0.154 g to a ~63 g tip. The defaults were not changed, because the twin's shot model reads the
+2026-11-30 export, not this record (decision 14). p2_pick was not re-run in this session: each uncached build takes
+about 13 min, and an earlier two-build run hit the 30-min cap. It has the same tip mass change, so the effect should be
+of the same size. Command: `PYTHONPATH=. python docs/cad_touch/mass_rerun.py p2_pick`.
 
 ## Decisions
 1. **Which parts are "7075 by design":** RiserLeft/Right (DESIGN_LOCK §2, Gabriel 12-09). ExtLimbClamp ×4 (AS-SIZE: tip
@@ -332,3 +347,12 @@ SHOT_TABLE_PLACEHOLDER
    than the current CAD, for other reasons (the 6061 cam row, which the builds already override with TWIN-1C's 7075
    cam). Bringing the whole export up to date would move sim numbers for reasons outside this task, so it was not done
    (see ideas).
+
+## Next steps (after CAD-TOUCH)
+- **Twin mesh refresh:** blocked only by LeftCam / MirrorLeftCam (+1.13 %, FE-1212's 12-13 cam edit). Once the cam is
+  accepted by its owner (`python -m tools.cad_sync accept LeftCam MirrorLeftCam --by <task>` after switching the builds'
+  `cam_mass_properties` to the new cam), run `python -m tools.cad_sync cosmetic --record
+  data/cad_sync/records/2026-12-14_cadtouch.json` for the mesh set, part map and viewer check. The STEP is already
+  exported (`PX2_2026-12-14.STEP`). After that, `python docs/cad_touch/twin_limb_overlap.py --offset` on the new mesh and
+  `px2_twin/web/3d/test_limb_root_twin.py`. The overlays use the same `poseLimbPoints`, and the root (ys < 58) is
+  unchanged, so no change is expected.
