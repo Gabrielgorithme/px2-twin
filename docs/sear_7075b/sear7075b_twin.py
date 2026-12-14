@@ -63,6 +63,7 @@ def spec_path(mat, F):
     spec = copy.deepcopy(base)
     spec["profiles_rel_B"]["sear"] = built["profiles_rel_B"]["sear"]
     spec["profiles_rel_B"]["sear_vs_nut"] = built["profiles_rel_B"]["sear_vs_nut"]
+    spec["profiles_rel_B"]["trigger"] = built["profiles_rel_B"]["trigger"]   # unchanged by the offsets; B2 re-cuts it
     spec["parameters"] = built["parameters"]
     spec["sear7075b"] = {"material": mat, "F_N": F, **offsets(mat, F)}
     out.parent.mkdir(parents=True, exist_ok=True)
