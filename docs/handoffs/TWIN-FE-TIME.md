@@ -215,6 +215,19 @@ three latched pins.
     not move the ratio (1.2615); it stays because it is exact and cheaper. Alternatives: raise the ratio (not
     authorised); drop the riser's mode 2 (freezes it again, against the acceptance). Look unchanged: the lines are
     invisible when skipped and posed on the first frame the mesh view shows them.
+13. **Phone FE scene: the self-check's FE mesh hold kept through startup** (continuation 3). The phone part of
+    `test_perf_harness_desktop_and_phone` failed with `phone_375 fe_stress: draw_calls=561 > 517`. A count of visible
+    meshes at sample N-1 on the 375 px viewport (`scratch/ftperf/phone_probe.py`) gave effort 503 meshes / 513 calls and
+    FE 551 / 561: the 48 extra are 40 FE mesh edge line sets, 4 LIMB-ROOT mesh lines and the 4 LIMB-ROOT patches (the
+    patches are the desktop's +4). The mesh lines should not be there: the perf check holds the FE mesh off
+    (`overlays.holdOff`). TWIN-CLEAN-UI's startup `applyAll()` (from main) re-applies the Mesh row at each readiness
+    step through `setMesh` -> `overlays.setEnabled("fe_mesh", false)`, and any `setEnabled` ends a hold, so on the phone
+    the hold was gone and entering FE turned the mesh on (followsMode). Now `setMesh` (`ws_v/a/va_look.js`) passes only
+    a change to the overlay; a click that turns the mesh on still ends the hold. Result: phone FE 517 calls (= desktop,
+    limit 517), harness passes, desktop ratio 1.1187. Alternatives: let `setEnabled` keep a hold when nothing changes
+    (changes the overlay contract for every caller); hold again in the perf check after load (hides the cause from
+    the FE self-check page, which has the same hold). Look for a user: unchanged (re-applying the same Mesh state was
+    already a no-op on screen).
 
 ## Files
 
@@ -250,20 +263,3 @@ three latched pins.
   15-17 mm at tip a 27.5-32.7 mm). Nothing here touches the limb pose, the patches or their data (the beam-field masks
   are not read by fe_limb_root.js); main was declared red on test_animate.py at 16:17 (MAINRED-ANIM, "most likely
   FE-MOVE3 or CAD-TOUCH"), both in this branch's base. Left to MAINRED-ANIM.
-
-## Next steps
-
-Done in continuation 2: main merged (clean), decision 12 (desktop ratio 1.2615 -> 1.1486, `syncLimbRoot` 26.3 -> 1.3 ms).
-
-Left: `test_perf.py::test_perf_harness_desktop_and_phone` now reaches the phone part and fails there:
-`phone_375 fe_stress: draw_calls=561 > 517` (`draw_calls_playback_max` 517 = baseline 493 + 5 %). Same run: desktop
-fe_stress 517 (at the limit), effort 513, the other phone scenarios 513-522 (log `scratch/ftperf/scratch_perf4.log`,
-`"calls"` lines). The +44 calls appear only in the phone's FE scenario (steps10, `runPhonePerfCheck` in
-`ws_v/a/perf_check.js`; the count is `renderer.info` at its last step, sample N-1, ring_down). Check first, with one
-in-page count of visible meshes by material at that sample on the 375 px viewport: (1) parts this task shows as no data
-swap back to their saved look material (`fe_stress.js` no-data branch), which may carry extra groups or outline passes;
-(2) the riser / rear holder superposition (mode 2) meshes; (3) LIMB-ROOT patch meshes. The branch's harness passed
-before the main merge (5 passed, continuation 1), so compare visible-mesh counts at that sample with and without the
-no-data branch rather than running another full harness first.
-Command: `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest px2_twin/web/3d/test_perf.py -q -k harness -s`
-(about 6 min holding the browser lock, plus the wait for it). The desktop ratio sits at 1.1486, close to 1.15.
