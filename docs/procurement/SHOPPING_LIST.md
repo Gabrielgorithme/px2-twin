@@ -31,7 +31,7 @@ Tools (separate list, `TOOLS_LIST.md`): 158.19 € for all eight, 79.73 € for 
 
 | # | Part | Change | Function check (numbers) | CAD change it needs |
 |---|---|---|---|---|
-| S1 | P01 trigger return spring | De 4.0 long spring (spring steel) cut to 22.4 active coils, instead of a De 3.8 spring that isn't sold (Amazon.fr and AliExpress searched again 2026-12-14) | 20.8 N at L 24.66 (150 N·mm) as designed, accepted band 18.0-31 N; τ 955 MPa = 0.39 Rm; solid 17.1 < 21.87 working | Trigger halves: spring section of the channel 3.9 → 4.3 wide, 1.95 → 2.15 deep per half; walls 1.0 |
+| S1 | P01 trigger return spring | De 4.0 long spring (spring steel) cut to free length 31.5 (ends closed and ground), instead of a De 3.8 spring that isn't sold (Amazon.fr and AliExpress searched again 2026-12-14). The listing doesn't give the pitch, so the active coil count n is **counted after cutting** and the piece is accepted only if n is 17.5-25.9 (procedure below the substitution table) | rate 68.1/n N/mm; F at L 24.66 = 465.6/n N, band 18.0-31 N (130-225 N·mm); F at L 21.87 = 655.5/n ≤ 37.5 N so τ ≤ 0.5 Rm (1224 MPa, n ≥ 17.5); solid (n+2)·0.7 ≤ 19.5 < 21.87. At n 22.4 (pitch 1.34, assumed): 20.8 N, τ 955 MPa = 0.39 Rm | Trigger halves: spring section of the channel 3.9 → 4.3 wide, 1.95 → 2.15 deep per half; walls 1.0 |
 | S2 | P02 sear spring | Stock 1.2 mm, 3-coil, 180° spring, OD 6 (Di 3.6 instead of 3.0), legs cut and re-bent | rate −12.5 %; latch torque set to 34.6 N·mm by the bend; closing at −30° ≈ 92 N·mm, ratio to the cocking push ≈ 1.38 (needs > 1); safety tooth clearance 1.06 → 0.76 | SearSpring model only |
 | S3 | P03 bolt-hold spring | 2 coils hand-wound from Ø1.0 music wire instead of 3 coils | 3 coils are 4.0 long, the gap is 3.5; 2 coils: 66 N·mm on the stop, 108.8 at full lift, σ 1328 MPa = 0.60 Rm, lift push 3.1 → 3.7 N | BoltHoldSpring model only |
 | S4 | dowels of non-standard length (P11, P13-P18, P20-P22) | next standard length, end ground to size (P14: 3 x 40 ground to 33, 7 mm off, since no 3x35 or 3x36 is offered) | strength unchanged | none |
@@ -41,11 +41,35 @@ Tools (separate list, `TOOLS_LIST.md`): 158.19 € for all eight, 79.73 € for 
 | S9 | P23 sear needles | Ø1 x 5.8 needles (123roulement NRA-1X5.80) ground to 4.80 −0.05 each, in a fixture: Ø1.05 blind hole 4.80 deep in a steel block, lap the protruding end flat on a diamond plate, break the edge. No Ø1 x 4.8 is sold to private buyers (Rubix lists INA NRA1X4,8-G2 for trade accounts only) | 1 x 5.8 as bought does not fit: the roller is 5.00 wide in a 5.2 slot (CAD-D2), so the needle must be ≤ 5.0. Ground to 4.8 the contact is the same Ø1 x 4.8 as designed (heaviest needle 194 N, TRIG-FIX); the end is flat instead of crowned, harmless at trigger speed | none |
 | S8 | P11, P12, P15, P18, P20-P22 dowels | 1.4034 stainless, hardened and ground, ISO 8734 (type C, 460-560 HV) instead of steel type A | ISO 8734 type C is about Rm 1500-1800 MPa, above the 1300 MPa the lock and TWIN-12 use (3x27 crank pin 581 MPa = 0.45 of 1300) | none |
 
+**S1 acceptance (P01, do this before fitting the spring).** Same stock, so the rate depends only on the active coil count:
+k = G d⁴ / (8 D³ n) = 68.1 / n N/mm (G 81.5 GPa, d 0.70, D 3.30; `assumed` material). The pitch of the bought spring is not
+known, so:
+
+1. Cut a piece a little long, close and grind both ends, and grind to free length L0 31.5.
+2. Count the active coils n: total turns minus the two closed end turns (one each end).
+3. Compute F_rest = 68.1/n × (L0 − 24.66) and F_work = 68.1/n × (L0 − 21.87). Accept only if F_rest is 18-31 N,
+   F_work ≤ 37.5 N (τ = 32.6 × F_work ≤ 1224 MPa = 0.5 Rm, Rm 2449 from EN 10270-1 DH, `assumed`) and the solid length
+   (n + 2) × 0.7 is below 21.87. At L0 31.5 this is **n from 17.5 to 25.9** (pitch about 1.16-1.72 mm).
+
+| n at L0 31.5 | 15 | 17.5 | 20 | 22.4 | 25.9 | 27 |
+|---|---|---|---|---|---|---|
+| F_rest at 24.66 (N) | 31.0 | 26.6 | 23.3 | 20.8 | 18.0 | 17.2 |
+| F_work at 21.87 (N) | 43.7 | 37.5 | 32.8 | 29.3 | 25.3 | 24.3 |
+| τ at 21.87 / Rm | 0.58 ✗ | 0.50 | 0.44 | 0.39 | 0.34 | 0.32 |
+| solid (mm) | 11.9 | 13.7 | 15.4 | 17.1 | 19.5 | 20.3 |
+| verdict | reject | accept | accept | accept | accept | reject (weak) |
+
+If n is out of band, the same three checks still decide with the measured L0:
+- n < 17.5 (coarse pitch, too stiff): grind or cut the free length shorter and re-count. Example: pitch 2.0 cut to L0 29
+  gives n 13.8, F_rest 21.4 N, F_work 35.2 N, solid 11.1: accepted.
+- n > 25.9 (fine pitch, too weak): stretch the piece evenly to a longer free length and re-measure L0.
+- Never squeeze the spring solid: for n below 24.1 the stress at solid passes 0.5 Rm (0.58 Rm at n 22.4).
+
 ## Order B: Amazon.fr (one basket, several sellers)
 
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
-| P01 | Trigger return spring | Compression spring down the trigger blade; it pushes the plunger onto the bolt so the trigger springs back forward after the shot. | d 0.7 x OD 4.0 x 300 mm spring steel, cut to 24.4 total coils, ends ground (S1) | 1 / 2 long springs | [B0DGQBSWB2](https://www.amazon.fr/dp/B0DGQBSWB2) | 2 x 300 mm | 9.08 |
+| P01 | Trigger return spring | Compression spring down the trigger blade; it pushes the plunger onto the bolt so the trigger springs back forward after the shot. | d 0.7 x OD 4.0 x 300 mm spring steel, cut to L0 31.5, ends closed and ground, accepted only if the counted active coils n are 17.5-25.9 (S1) | 1 / 2 long springs | [B0DGQBSWB2](https://www.amazon.fr/dp/B0DGQBSWB2) | 2 x 300 mm | 9.08 |
 | P02 | Sear spring | Torsion spring on pin D; it pushes the sear back under the nut when cocking and holds it at latch. | 1.2 mm wire, 3 coils, 180°, OD 6 (S2) | 1 / 10 | [B0CM937H4G](https://www.amazon.fr/dp/B0CM937H4G) | 10 | 17.66 (variant) |
 | P03 | Bolt-hold spring | Turns the bolt-hold arm down so its foot holds the bolt seated before the shot. | wound from P06, 2 coils on a Ø3 rod (S3) | 1 / from P06 | see P06 | - | - |
 | P04 | Music wire Ø0.5 | Trigger detent wire pressing on the bolt (CAD-D5). | piano wire 0.5 | 1 / 1 coil | [B00KSMAC1M](https://www.amazon.fr/dp/B00KSMAC1M) | 250 g | 21.99 |

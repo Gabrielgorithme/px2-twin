@@ -48,10 +48,15 @@ size and gap were measured on the CAD mesh `data/meshes/px2_2026-12-12/px2.glb`.
 
 ## Decisions
 
-1. **Trigger spring De 4.0 cut to 22.4 active coils, with the channel widened to 4.3 (S1).**
+1. **Trigger spring De 4.0 cut to free length 31.5 and accepted on its counted coils (n 17.5-25.9), with the channel widened to 4.3 (S1).**
    - No 0.7 x 3.8 stock spring was found on Amazon, AliExpress, RS or Gutekunst. A 0.7 x 3.5 spring would need 36.6
      active coils for 3.04 N/mm and would go solid (27.0) above the 21.87 working length.
-   - De 4.0 gives the same L0 31.5 and rate 3.04 N/mm, τ 955 MPa = 0.39 Rm, solid 17.1.
+   - The listing doesn't give the pitch, so a fixed coil count can't be prescribed (audit round 1: the earlier
+     "24.4 total coils" assumed pitch 1.34 and could give anything from about 0 to 65 N). Instead: cut to L0 31.5,
+     count the active coils n, rate 68.1/n N/mm. Accept if F at L 24.66 = 465.6/n is 18-31 N and F at L 21.87 =
+     655.5/n ≤ 37.5 N (τ ≤ 0.5 Rm = 1224 MPa); that is n 17.5-25.9, solid ≤ 19.5 < 21.87. The stress limit, not the
+     force band, sets the lower end (n 15 would be 0.58 Rm). Out of band: shorten (coarse pitch) or stretch (fine
+     pitch) and apply the same checks to the measured L0. At n 22.4 (assumed): 20.8 N, τ 955 MPa = 0.39 Rm, solid 17.1.
    - Alternatives: a custom spring from a French spring maker (quote only, minimum batch, against Gabriel's order of
      sources); keeping the 3.9 channel (a 4.0 spring would bind).
    - If a 0.7 x 3.8 turns up while prices are read, it wins and the CAD change goes away.
