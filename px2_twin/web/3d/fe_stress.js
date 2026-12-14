@@ -825,7 +825,10 @@ export class FEStressView {
     }
     const order = want === "dry_fire" ? ["dry_fire", "shot_peak", "latched"] : want === "shot_peak" ? ["shot_peak", "latched"] : ["latched", "shot_peak"];
     for (const g of order) {
-      const hit = list.find((f) => f.case_group === g);
+      // FE-MOVE3: in live mode a moving-load field (stress following the pins over the cycle) beats a fixed one of the
+      // same group on the same part (OutPlateV2: FE-COCK's rear-stop field stays registered, selectable by load case)
+      const hit = (this.scaleMode === "live" && list.find((f) => f.case_group === g && f.scaling?.mode === "moving")) ||
+        list.find((f) => f.case_group === g);
       if (hit) return hit;
     }
     return list[0];

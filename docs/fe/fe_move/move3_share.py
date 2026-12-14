@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE))
 
 from tools import fe  # noqa: E402
 
-CKPT = HERE / "move3_ckpt.json"
+CKPT = HERE / "move3_1212_ckpt.json"   # the 12-12 STEP (decision 14); move3_ckpt.json keeps the old-STEP keys
 OUT = HERE / "move3.json"
 X_F = -135.77
 Z_WALL = 14.9

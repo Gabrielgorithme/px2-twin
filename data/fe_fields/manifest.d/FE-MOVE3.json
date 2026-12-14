@@ -43,19 +43,19 @@
    "not_converged": [],
    "accuracy": {
     "level": "approximate",
-    "note": "near the outline corner by the front screws: within 0.04 of the allowable there, next to a corner that is sharp in the CAD and gets a 1.1 mm radius on the real plate; the peak stress there agrees within 1 %",
+    "note": "at the rounded rear end of the front slot: the colour there can differ from the detailed check by up to 0.033 of the allowable, because the stress changes quickly over a fraction of a millimetre; the peak value agrees within 1 %",
     "region": {
      "center_B_mm": [
-      -3.31,
+      -165.78,
       11.5,
-      0.0
+      15.06
      ],
      "radius_mm": 2.0
     }
    },
    "peak_to_nearest_vertex": "fe_node",
-   "governing_peak_note": "cycle peak 264.9 MPa, u 0.960, margin 1.04 at the front slot's round rear end (-165.69, 11.63, 15.03), sample 94 (latch/close), CalculiX f67a2c9891e01fb7 converged +1.3 %, bound share 0.5",
-   "accuracy_detail": "FE-MOVE3 slow-slide check, frame 83 FAILS the far-field limit 0.03 (0.040 seen, live u 0.325 vs truth 0.365 at (-3.33, 11.08, -0.61) frame B, 0.6 mm below the outline's sharp inner corner at x -3.31, z 0, near the front screws, STEP edge 176); each mesh's own peak within 1 mm of the corner agrees within 1 % (frame 83 +0.76 %, frame 38 -1.32 %); the corner is singular (h 0.25 truth 6ec23434 reads +76 %). Frames 38 and 107 pass (far field 0.0025 / 0.0251, peaks within 5 %). Coordinator 12-13 23:10 decision (a), limit 0.03 unchanged."
+   "governing_peak_note": "cycle peak 263.0 MPa, u 0.953, margin 1.05 at the front slot's round rear end (-165.79, 11.43, 15.06), sample 94 (latch/close), CalculiX c2f3396323157938 on the 12-12 shape, converged +2.0 %, bound share 0.5; stations u 0.953 there",
+   "accuracy_detail": "FE-MOVE3 slow-slide check on the 12-12 shape, frame 83 FAILS the far-field limit 0.03 (0.0330 seen, live u 0.618 vs truth 0.651 at (-165.78, 11.02, 15.06) frame B, the front slot's round rear end, 0.2 mm from the peak); the far-field peaks there agree within 1 % (live 0.649 vs truth 0.655, -0.88 %), governing peak +0.11 %. The old corner miss (0.040, sharp corner of the stale 12-04 STEP) is gone: the 12-12 plate has R1.5 there and the corner peaks agree +0.03 %. Frames 38 and 107 pass (far field 0.0007 / 0.0243, peaks within 5 %). Limit 0.03 unchanged; coordinator 12-13 23:10 decision (a) and 12-14 03:50."
   }
  ]
 }

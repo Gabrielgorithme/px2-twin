@@ -193,6 +193,18 @@ def factorize(case, nodes, tets, m_tools):
     return solver, U_ff, idx_free, m0, time.perf_counter() - t0, int(len(fixed))
 
 
+def _spill(P: np.ndarray, cdir: Path, i: int) -> Path:
+    """Write one path's station tensor to the cache folder so the factorisation and the finished paths are never in
+    memory together (session 7: 2.2 GB factorisation + 1 GB of results was 3.2 GB peak, over the 3 GB rule)."""
+    f = cdir / f"_spill_path_{i}.npy"
+    np.save(f, P)
+    return f
+
+
+def _unspill(t):
+    return np.load(t) if isinstance(t, Path) else t
+
+
 def path_defs(L_patch: float) -> list[dict]:
     """FE-MOVE's three slot paths (same axis, positions and forces as the mid plate) on the outer plate's walls."""
     out = []
@@ -275,12 +287,15 @@ def run(force: bool = False) -> dict:
                     F_chunk.append(np.zeros(ndof))
             chunks.append(batch(F_chunk))
         P = np.concatenate(chunks, axis=2)
+        del chunks
         dt = time.perf_counter() - t1
         t_all += dt
-        path_tensors.append(P)
+        path_tensors.append(_spill(P, cdir, len(path_tensors)))   # to disk, freed: keeps the script under 3 GB
         path_meta.append({k: v for k, v in pd.items()})
         print(f"  path {pd['id']}: n={pd['n']} in {dt:.1f} s, peak unit vm {float(MV.vm6(P.transpose(0, 2, 1)).max()):.4f} "
               f"MPa/N; rss {_rss_gb():.2f} GB", flush=True)
+        del P
+        gc.collect()
     # lever pivot: bearing direction as a path
     th = [j * PIVOT_STEP_DEG for j in range(PIVOT_N)]
     F_piv = [bearing_unit(m_tools, M3.PIVOT, (math.cos(math.radians(t)), math.sin(math.radians(t))), ndof) for t in th]
@@ -300,6 +315,7 @@ def run(force: bool = False) -> dict:
     solver.free_memory(everything=True)
     del solver, U_ff
     gc.collect()
+    path_tensors = [_unspill(t) for t in path_tensors]
     np.savez_compressed(npz_path, surf_nodes=surf_nodes, n_lite=np.int64(n_lite), ratio=np.int64(S.RATIO),
                         s_ref=s_ref, **{f"path_{i}": P for i, P in enumerate(path_tensors)})
     _, starts = MV.concat_paths(path_tensors, S.RATIO)
@@ -312,6 +328,8 @@ def run(force: bool = False) -> dict:
     )
     (cdir / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8", newline="\n")
     (HERE / "stations_outplate_summary.json").write_text(json.dumps(meta, indent=1), encoding="utf-8", newline="\n")
+    for f in cdir.glob("_spill_path_*.npy"):   # single files this run wrote in its own cache folder
+        f.unlink()
     print("done", json.dumps({k: meta[k] for k in ("n_vertices", "t_factorize_s", "t_solve_all_s")}), flush=True)
     return meta
 

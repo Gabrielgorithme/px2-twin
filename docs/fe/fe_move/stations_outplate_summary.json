@@ -1,9 +1,9 @@
 {
- "station_cache": "moving_outplate_v1",
- "mesh_fe_key": "5df67c466280d984",
+ "station_cache": "moving_outplate_v2",
+ "mesh_fe_key": "02c10a050b1c7c43",
  "case": "femove3_outplate_h1p25_s0p5",
- "n_vertices": 64080,
- "n_lite": 15999,
+ "n_vertices": 64288,
+ "n_lite": 16051,
  "ratio": 8,
  "allowable_MPa": 276.0,
  "patch_length_mm": 2.998,
@@ -91,7 +91,6 @@
    "step_deg": 7.5,
    "n": 49,
    "note": "1 N bearing ON the plate at angle theta (deg) from +x toward +z, frame B",
-   "start": 408,
    "force": {
     "scalar": "lever_pivot_per_outplate_N",
     "sign": "positive"
@@ -99,7 +98,8 @@
    "position": {
     "coord": "lever_pivot_angle_deg_B",
     "offset_mm": 0.0
-   }
+   },
+   "start": 408
   },
   {
    "id": "trigger_pin",
@@ -114,14 +114,14 @@
    ],
    "n": 9,
    "note": "1 N bearing ON the plate in the latched-statics direction (TRIG-HW pin_forces)",
-   "start": 464,
    "force": {
     "scalar": "nut_string_N",
     "sign": "positive",
     "scale": 0.317,
     "offset_N": 27.0
    },
-   "position": null
+   "position": null,
+   "start": 464
   },
   {
    "id": "sear_pin",
@@ -136,14 +136,14 @@
    ],
    "n": 9,
    "note": "1 N bearing ON the plate in the latched-statics direction (TRIG-HW pin_forces)",
-   "start": 480,
    "force": {
     "scalar": "nut_string_N",
     "sign": "positive",
     "scale": 1.092417,
     "offset_N": 0.0
    },
-   "position": null
+   "position": null,
+   "start": 480
   },
   {
    "id": "nut_pin",
@@ -158,35 +158,35 @@
    ],
    "n": 9,
    "note": "1 N bearing ON the plate in the latched-statics direction (TRIG-HW pin_forces)",
-   "start": 496,
    "force": {
     "scalar": "nut_string_N",
     "sign": "positive",
     "scale": 1.146583,
     "offset_N": 0.0
    },
-   "position": null
+   "position": null,
+   "start": 496
   }
  ],
  "supports": "FE-COCK outplate model: four rear body holes and the two front screw holes held xyz",
- "t_factorize_s": 143.08,
- "t_solve_all_s": 206.7,
+ "t_factorize_s": 13.99,
+ "t_solve_all_s": 528.33,
  "reference_vs_ccx": {
-  "inhouse_peak_MPa": 137.962,
-  "ccx_peak_MPa": 138.093,
-  "diff_pct": -0.0951,
+  "inhouse_peak_MPa": 137.969,
+  "ccx_peak_MPa": 137.74,
+  "diff_pct": 0.1662,
   "inhouse_peak_at": [
    -184.85,
-   11.132,
-   9.044
+   11.278,
+   9.045
   ],
   "ccx_peak_at": [
    -184.85,
-   11.132,
-   9.044
+   11.278,
+   9.045
   ],
-  "p95_node_rel_diff_pct": 1.0051,
-  "n_nodes_compared": 10534,
+  "p95_node_rel_diff_pct": 0.9954,
+  "n_nodes_compared": 10227,
   "window": "whole plate, more than 2.5 mm from the six held holes"
  }
 }
