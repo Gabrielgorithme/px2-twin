@@ -1,5 +1,7 @@
 # FE-MOVE3: moving loads on the two outer plates (SliderBody_OutPlateV2 and its mirror)
 
+**Status (session 6, 12-14 03:20): the export found that the FE plate was older than the CAD at one corner (the CAD has R1.5 there, decision 14); the chain is re-solved on the 12-12 shape on Winder (station study, three slow-slide frames, cycle peak 263.0 MPa u 0.953 margin 1.05, converged +2.0 %); the stations, the checks and the export are left (## Next steps). The tables below are still session 5's, on the old STEP.**
+
 **Status (session 5, 12-13 23:20): all solves and checks done. Frame 83's far-field check is recorded as FAILED at the frozen 0.03 (0.040 seen); the field goes into the twin marked approximate near that corner, with a quiet mark that explains itself only when clicked (coordinator 12-13 23:10 option (a) and 23:15 with Gabriel's word, decision 13). Slow slide: 38 and 107 pass; 83 fails the far field at one vertex 0.6 mm below a sharp inner corner of the plate outline at (-3.31, 0), where the two fields' own peaks agree within 1 % (+0.76 %). Cycle peak unchanged: 264.9 MPa, u 0.960, margin 1.04 (CalculiX, converged). The twin export still waits for FE-1212 (not on `main` at 23:20); the manifest entry is ready in `docs/fe/fe_move/manifest_FE-MOVE3_pending.json` and the twin passes the approximate region through (`fe_fields.registry_accuracy`, `accuracy.region`).** The spec: "don't export against the old GLB". Everything below is `simulated` unless marked.
 
 ## Result
@@ -206,17 +208,21 @@ SLDPRT (12-04 20:25); anything else still reading it reads the sharp corner.
 Session 6 (12-14): `run2(FE-1212)` is on main and merged into this branch. The export stopped on self-check 3 (0.71 mm at
 the outline corner): the FE input STEP was older than the plate CAD, which has an R1.5 radius there (decision 14). The
 chain is being solved again on the 12-12 shape, checkpoint `docs/fe/fe_move/move3_1212_ckpt.json`:
-- done: station study `02c10a050b1c7c43` (Winder, 129,581 nodes, 137.7 MPa rear slot flank, converged +1.2 %); slow-slide
-  truths 107 `59baafa033b0461c`, 83 `baf45e8bde738381`.
-- queued or left, in this order (each cached run is only read back, never relaunched):
-  1. `python docs/fe/fe_move/move3.py truth 107 83 38` (38 left) and `python docs/fe/fe_move/move3.py peak 94 winder`
-     (cycle peak case + outer stiffness case; the mid stiffness case `fd8b5f05` is cached and unchanged).
-  2. `python docs/fe/fe_move/stations_outplate.py` -> cache `moving_outplate_v2` (local PARDISO, about 3.2 GB peak: start
+- done (all on Winder, 12-12 STEP, `simulated`): station study `02c10a050b1c7c43` (129,581 nodes, 137.7 MPa at the rear
+  slot flank (-184.85, 11.28, 9.05), u 0.499, converged +1.2 % h 0.5 -> 0.25; old STEP 138.1, +0.6 %); slow-slide truths
+  107 `59baafa033b0461c` (138,905 nodes, peak 82.1 MPa), 83 `baf45e8bde738381` (139,747 nodes, 180.8 MPa), 38
+  `ee56cdc0fab24041` (2.4 MPa); **cycle peak case sample 94 `c2f3396323157938`: 263.0 MPa at the front slot's round rear
+  end (-165.79, 11.43, 15.06), u 0.953, margin 1.05, converged +2.0 % h 0.5 -> 0.25** (old STEP `f67a2c98`: 264.9 MPa,
+  u 0.960, +1.3 %: the corner radius is 160 mm away, the 0.7 % change is the mesh); outer stiffness case
+  `dae49182ec84a98c` (mid `fd8b5f05` cached, unchanged); `move3_share.py` still reads the old checkpoint (share 0.567
+  not recomputed: the plate differs only at the far corner).
+- left, in this order (each cached run is only read back, never relaunched; every Winder case above is cached):
+  1. `python docs/fe/fe_move/stations_outplate.py` -> cache `moving_outplate_v2` (local PARDISO, about 3.2 GB peak: start
      it only with 5.5 GB commit free, `scratch/waitmem_move3.ps1`), then `python docs/fe/fe_move/move3_cycle.py`
      (cycle + rear stop) and `python docs/fe/fe_move/move3_check.py` (slow slide), and `move3_sens.py` if the peak moves.
-  3. Update the tables above, the manifest's `governing_peak_note`, `max_live_force_N` and `accuracy` (drop the
+  2. Update the tables above (the Result and checks tables still give the old-STEP numbers), the manifest's `governing_peak_note`, `max_live_force_N` and `accuracy` (drop the
      approximate mark if frame 83 now passes; keep it with the new numbers if not), then
      `git mv docs/fe/fe_move/manifest_FE-MOVE3_pending.json data/fe_fields/manifest.d/FE-MOVE3.json` and
      `python -m tools.fe export-all` (fe_key `02c10a050b1c7c43`, station cache `moving_outplate_v2`).
-  4. Remove FE-COCK's OutPlateV2 entry from `manifest.d/FE-COCK.json` once the moving one exports (keep its files); count
+  3. Remove FE-COCK's OutPlateV2 entry from `manifest.d/FE-COCK.json` once the moving one exports (keep its files); count
      the panel with numbers; run the targeted tests, `test_perf.py`, `px2_twin/web/3d/ws_v/a/test_va_black.py`.
