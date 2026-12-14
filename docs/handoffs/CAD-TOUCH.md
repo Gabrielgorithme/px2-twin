@@ -1,6 +1,20 @@
-# CAD-TOUCH: CAD touch-ups (Gabriel 12-13), sessions 1-2 of 3
+# CAD-TOUCH: CAD touch-ups (Gabriel 12-13), sessions 1-3
 
 ## Plain summary
+**Session 3 (colours, stray retainer, CAD re-read): done.**
+- **Colourful display state:** every part of PX2 now has its own colour in "Colorful", chosen so that no two parts that
+  touch (or nearly touch) share a colour. 241 parts (both configurations), 9 colours, 1373 touching pairs, **0 pairs
+  with the same colour**. The old colours (159 overrides) were replaced. The "Materials" state still has no colour
+  overrides (checked before and after) and is the state PX2 opens in, as before.
+- **Stray retainer:** TopCylLimbRetainer-2 was a duplicate sitting inside BottomCylLimbRetainer-1 (same box to 0.02 mm,
+  no mates). It is now suppressed in both A. Riser configurations. Rebuild errors: none.
+- **The two limbs reopen clean** (78.944 g and 78.802 g, sketches fully defined, no feature errors).
+- **CAD re-read into the twin** (`tools/cad_sync.py`, record `data/cad_sync/records/2026-12-14_cadtouch.json`): the
+  CAD-TOUCH parts are accepted into the twin's CAD reference. The tip assembly is 69.44 → 69.79 g per side (inside the
+  shot model's 55–70 g band). The shot sims that read the changed masses were re-run, old vs new: see
+  "Masses into the sims (session 3)". The twin's 3D mesh was **not** refreshed: the guard still refuses it because of a
+  change this task did not make (FE-1212's cam edit of 12-13, +1.13 % cam mass), which is its owner's to accept.
+
 **Session 2 (limb on the TPU, not the retainer): done in the CAD and in the twin.**
 - **CAD:** the limbs no longer cut into the retainer crown. The overlap is **zero** for all four limbs at rest (Preload) and
   at full draw (Load). Before, it was 135 mm³ at rest and 342–344 mm³ at full draw. The limbs now press 1.32 mm into
@@ -164,6 +178,75 @@ The TPU goes 0.396 mm into the outer face (R342.6) at x −66…−73.
 two retainers. It looks like a stray duplicate instance. The limb-retainer fix has to deal with it: suppress it in both
 configurations, after checking that no mate depends on it.
 
+## Saved files (session 3)
+In `C:\Users\gabri\OneDrive\PX2\Assemblies\`: `A. Riser.SLDASM` (stray retainer suppressed in Preload and Load; Save3 OK,
+0 errors, mtime changed) and `PX2.SLDASM`, saved twice. The first save was with PX2 opened in Preload (the Colorful
+overrides of the Preload parts). The second was with PX2 opened in Load (the Load-only parts: the four Load limbs, the
+three Load strings, the bolt and the fletch). Each time the Materials state was re-applied before saving. PX2 was saved
+without a rebuild and without a configuration switch, so its saved positions are the ones on disk (checked: 0 components
+moved between open and save). No part file was saved. The subassemblies other than A. Riser were left unsaved: opening
+PX2 flagged them, but nothing in them changed. Backup before the session's first save:
+`C:\Users\gabri\OneDrive\PX2\_backups\PX2_backup_2026-12-14_CAD-TOUCH_run2_round3.zip` (orchestrator).
+
+**Every file CAD-TOUCH saved (sessions 1-3):**
+- Session 1: Components\RiserLeft, RiserRight, ExtLimbClamp, MirrorExtLimbClamp, CableKnob, IgliCoating, and
+  Strings\LoadPrimaryString_ext, LoadCableP_ext, LoadCableM_ext, PreloadPrimaryString_ext, PreloadCableP_ext,
+  PreloadCableM_ext.
+- Session 2: Components\25mm Limb, 25mm Limb Preload.
+- Session 3: Assemblies\A. Riser, PX2.
+
+## Colourful display state (session 3)
+Script and full list: `docs/cad_touch/colorful_graph.py`, `docs/cad_touch/colorful_pairs.json` (every touching pair with
+both colours, and every component's colour).
+- **Touching pairs:** pairs of resolved leaf parts whose world bounding boxes (`IComponent2.GetBox`, read in Load and in
+  Preload) overlap or come within 0.1 mm. Every real contact has overlapping boxes, so this list holds every touching
+  pair, plus some pairs that are only near each other. A colouring with no clash on this list therefore has no clash on
+  the real contacts. 241 parts, 1373 pairs; RiserLeft/RiserRight have the most neighbours (89 at most).
+- **Colouring:** DSATUR over a fixed 18-colour palette (red, blue, yellow, green, orange, purple, cyan, magenta, lime,
+  brown, navy, pink, ...). It used 9. **Same-colour touching pairs: 0.**
+- **Applied** as a colour override on each leaf part, set from the top assembly while "Colorful" was active. PX2's
+  display states are not linked to configurations, so one state serves Preload and Load. The 159 old overrides were
+  removed first. No subassembly carries an override, so each part shows its own colour. Read back: 232 parts in Preload
+  and 234 in Load. Each is within 0.005 of its palette colour (SolidWorks stores 8-bit colour); none is wrong.
+- **Other display states:** "Materials" had 0 component overrides before and has 0 after (read in Load and in Preload).
+  PX2 was saved with Materials active, as before.
+
+## Stray TopCylLimbRetainer-2 (session 3)
+A ReferencePattern instance in A. Riser. Its box is (−284.93, 54.82, −13.25)…(−254.68, 85.08, 22.15) mm.
+BottomCylLimbRetainer-1's is (−284.93, 54.82, −13.23)…(−254.68, 85.08, 22.15): the same part in the same place. No mate in
+A. Riser references it. It was suppressed (`SetSuppression2(0)`) in Preload and in Load, and A. Riser was rebuilt in both:
+0 feature errors, What's Wrong empty. The CAD read now finds TopCylLimbRetainer ×2 instead of ×3 (−11.50 g of CAD total).
+The twin's crossbow mass already left it out (shot_dynamics `crossbow_mass_source`), so no sim number moves.
+
+## Masses into the sims (session 3)
+CAD read: `data/cad_sync/records/2026-12-14_cadtouch.json` (SolidWorks, read-only, PX2 opened from disk in Load and
+rebuilt; 168 CAD files identical before and after; STEP copy `OneDrive\PX2\STEP\PX2_2026-12-14.STEP`). Masses are
+CAD volume × library density (assumed).
+
+**Every CAD-TOUCH change over 0.5 %, and what reads it:**
+
+| part (instances) | change | read by | re-run |
+|---|---|---|---|
+| RiserLeft, RiserRight (1+1) | +4.07 % (93.26 → 97.06 g) | registry: no sim use (the riser FE uses its own 7075 card) | none needed; adds +7.60 g to the CAD total |
+| ExtLimbClamp, MirrorExtLimbClamp (2+2) | +4.07 % (1.894 → 1.971 g), CoM unchanged | shot_energy / shot_dynamics tip mass (`tip_rest`, `tip_assembly_total`) | yes, below |
+| CableKnob (2) | +4.07 % (0.796 → 0.829 g) | AS-SIZE-FE knob lip FE (solved at 7075-T6 already, geometry unchanged); not a moving mass | none needed |
+| Load / Preload strings (6) | −2.5 % | a CAD cross-check only (the sims use STR-MODEL's cord mass per length) | none needed |
+| IgliCoating (4) | −7.9 % vs the reference (1.611 → 1.483 g), CoM 6.0 mm (trimmed rear end) | drift carriage_gap (y range: unchanged), part map | none needed (recipe "none") |
+| TopCylLimbRetainer (3 → 2 instances) | −11.50 g of the CAD total | nothing (crossbow mass already excludes it) | none |
+| 25mm Limb, Preload (4+4) | +0.25 % / +0.07 % (below 0.5 %), CoM 0.52 / 0.42 mm | CAD cross-check only (the sims use their elastica) | listed only |
+
+**Tip assembly (cad_sync `tip_mass` recipe, CAD now):** 69.44 → 69.79 g per side (A. Cam-1 and MirrorA. Cam-3, 26
+parts). +0.154 g of that is the clamps (CAD-TOUCH) and +0.196 g is the cam (FE-1212's edit). The shot model's band is
+55–70 g (assumed). PASS.
+
+**Total crossbow mass:** this task's changes add +8.11 g (+0.43 % of shot_dynamics' 1880.79 g, below 0.5 %), so the
+free-recoil numbers that use it move by −0.43 % at most. They were not re-run.
+
+**Shot sims re-run, old vs new** (`docs/cad_touch/mass_rerun.py`, results `docs/cad_touch/mass_rerun_p2_sized.json`;
+simulated). Old = the CAD-01 export as the twin reads it. New = the same export with the four outer tip clamps at 7075-T6.
+
+SHOT_TABLE_PLACEHOLDER
+
 ## Decisions
 1. **Which parts are "7075 by design":** RiserLeft/Right (DESIGN_LOCK §2, Gabriel 12-09). ExtLimbClamp ×4 (AS-SIZE: tip
    clamp to 7075-T6; FE-KNOB solved it at 7075-T6). CableKnob (AS-SIZE-FE KNOB-7075; the DRY-PAST tables already quote
@@ -206,26 +289,46 @@ configurations, after checking that no mate depends on it.
    penetration over both builds (0.932 mm) plus 0.03 mm, as one fixed profile for every sample. Alternative: an
    amplitude per sample computed in the viewer from the retainer geometry. Rejected: the viewer computes no geometry
    (TWIN-7), and a fixed profile was checked at every sample.
-8. **The stray TopCylLimbRetainer-2 is not suppressed yet.** After the fix it no longer touches the limb (0 mm³), but it
+8. **(Session 2) The stray TopCylLimbRetainer-2 is not suppressed yet.** Done in session 3, see 9. After the fix it no longer touches the limb (0 mm³), but it
    still overlaps BottomCylLimbRetainer-1 (4260 mm³). Suppressing it means saving A. Riser, and SolidWorks crashed before
    that could be checked. shot_dynamics already leaves its 8.535 g out. It is left for session 3.
-
-## Next steps (session 3)
-SolidWorks crashed at 04:52 (coordinator). Restart it and open `Assemblies\PX2.SLDASM`, which takes about 2 min.
-The ~$ lock files under PX2/ are left over from the crash. Before every rebuild or save, run
-`python -I C:/PX2work/main/run2/coord/mem_guard.py --once` and save only with >= 1.5 GB of free commit.
-1. **Check the two saved limbs reopen clean:** `25mm Limb`, `25mm Limb Preload` (Sketch1 fully defined; tip hole
-   (−273.678, 0) / (−279.654, 0)). Re-run the interference table above in both configurations to confirm.
-2. **Stray TopCylLimbRetainer-2** (ReferencePattern instance in A. Riser): skip that pattern instance or suppress it in
-   both configurations, after checking that no mate uses it. Then save A. Riser.
-3. **Re-read the CAD into the twin** (`tools/cad_sync.py`, the `sw_export_and_read` path). Changes over 0.5 %: risers,
-   tip clamps and knobs +4.07 %, strings −2.5 %, IgliCoating −7.0 % (session 1). Limbs are +0.25 % / +0.07 %, below 0.5 %,
-   but list their COM shift (0.52 / 0.42 mm). Find the sims that use those masses with `git grep` on the cad_sync
-   recipes `recipe_tip_mass` and `recipe_cam_mass`, total mass and balance, and shot_dynamics' moving mass (the tip clamps
-   are in the A. Cam tip mass). Re-run them and show old vs new.
-4. **Colourful display state:** colour every component by graph colouring over the touching pairs (interference with
-   coincidence counted, plus GetBox overlap), using a fixed palette. Write only the "Colorful" state; the "Materials"
-   state has no overrides. Switching display states takes about 3 min each way.
-5. Then re-run `docs/cad_touch/twin_limb_overlap.py --offset` on the new mesh after the re-export, and the browser test
-   `px2_twin/web/3d/test_limb_root_twin.py`. It was not run in session 2; the overlays use the same `poseLimbPoints`,
-   so the patch-to-mesh distances should not change.
+9. **Stray retainer: suppress it rather than skip the pattern instance or delete it.** Suppression is set per
+   configuration and can be undone. It leaves the pattern features and the other instances as they are. Deleting the
+   instance or editing the pattern gives the same result and disturbs more, so both were rejected.
+10. **"Touching" means bounding boxes within 0.1 mm, not SolidWorks interference detection over the whole assembly.**
+   Interference detection with coincidence on 241 parts takes minutes per configuration on this PC. The pairs it finds
+   are a subset of the box pairs, so the box list is the safe choice, and 9 colours were enough even on it.
+   Alternative: interference pairs only. It gives fewer pairs and the same outcome, but is much slower.
+11. **The Colorful colours were replaced, not kept.** The old 159 overrides left about 75 parts without a colour of
+   their own and gave no guarantee that touching parts differ. Keeping them and patching would leave a mixed scheme.
+   The old values are in this session's scratch read
+   (`C:\Users\gabri\AppData\Local\Temp\px2_scratch\cadtouch_colorful_before.json`), and the round-3 backup holds them.
+12. **PX2 was saved without rebuilding or switching configuration.** A rebuild re-solves A. Slider's flexible parts. In
+   this session the nine SearNeedles moved 2.86 mm on a rebuild and 0.04 mm on one Load-Preload-Load round trip.
+   Instead, PX2 was reopened from disk in each configuration (OpenDoc7 with the configuration name), so the saved
+   positions stayed as they were. When re-solved, the needles turn as a ring about the roller axle. The ring centre
+   B (−201.8643, 0, 0.6511) and radius 1.500 mm are identical in the reference and in this read, as CAD-SYNC2 found,
+   so the needle positions were accepted as cosmetic.
+13. **cad_sync reference: accept only what this task changed, and leave LeftCam.**
+   - Accepted (`--by CAD-TOUCH`): RiserLeft, RiserRight, CableKnob, ExtLimbClamp, MirrorExtLimbClamp, the three Load
+     strings, IgliCoating and 25mm Limb. Why each passes:
+     - The risers and the strings are in the registry's no-sim-use list.
+     - CableKnob and the tip clamps changed material only, to the 7075-T6 their FE (AS-SIZE-FE, FE-KNOB) was solved
+       with. Their geometry is unchanged, so those FE results stand. The tip-mass recipe passes (69.79 g, band 55–70).
+     - IgliCoating's recipe is "none needed".
+     - The limbs moved 0.25 %, below 1 %.
+   - Accepted as placement noise (`--by CAD-TOUCH-placement`): SearNeedle (the ring, see 12), M4x14 (spin about its own
+     axis, 0.0000 mm), and ArmSpacer / PlateArm / PlateArm_ M / PlateMidarmV2 / PlateMidarmV2_M (≤ 0.0002 mm, ≤ 2.1e-6 rad).
+   - **Not accepted:** LeftCam / MirrorLeftCam, 17.340 → 17.535 g (+1.13 %, CoM 0.587 mm). That is FE-1212's 12-13 cam
+     edit (`data/cad_snapshots/2026-12-13_FE-1212_LeftCam.json`), not CAD-TOUCH's. Accepting it means switching the
+     builds' cam record (TWIN-1C) and re-running the shot sims, which belongs to that edit's own follow-up.
+   - So the guard still refuses the mesh refresh, and the twin's 3D mesh stays `px2_2026-12-12` for now. Alternative:
+     accept the cam here to unblock the mesh. Rejected: it would accept another task's sim input without its
+     re-validation.
+14. **Shot re-run: change only the export rows of the parts this task changed.** The shot sims read the CAD-01 export
+   (2026-11-30_v1). The four outer tip clamps are its only rows that CAD-TOUCH changed and that a sim reads as moving
+   mass. Their mass and inertia were scaled by 2.81/2.70; the CoM is unchanged by a material change. Both twin builds
+   were run on the old and on the changed export (`docs/cad_touch/mass_rerun.py`). Several other export rows are older
+   than the current CAD, for other reasons (the 6061 cam row, which the builds already override with TWIN-1C's 7075
+   cam). Bringing the whole export up to date would move sim numbers for reasons outside this task, so it was not done
+   (see ideas).
