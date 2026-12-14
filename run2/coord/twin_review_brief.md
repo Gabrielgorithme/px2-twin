@@ -8,6 +8,12 @@ bow from the CAD, moves it through the cocking and shooting cycle with simulated
 Gabriel looks at it from his phone and PC. It was built over many agent tasks; nobody has looked at it as a whole for a
 while.
 
+Keep its purpose in mind when you judge it. It is a showpiece: a good-looking, enjoyable interface for one person's
+hobby bow, which has to hold its weight scientifically (honest numbers, clear about what is simulated and what is
+assumed, physics that agrees with itself). It is not certification software. Weigh your suggestions by what makes it
+better to use and more convincing, and leave out process or rigour that would only make sense for a product many people
+depend on.
+
 ## What to look at
 - Read `ops/NORTH_STAR.md` (what he wants), `run2/DESIGN_LOCK.md` (his decisions), `AGENT_GUIDE.md`, and skim
   `docs/established/` (one short file per finished task).
@@ -24,6 +30,10 @@ while.
    checked each one.
 4. What is slow, heavy or fragile (load time, memory, tests).
 5. Your top 5 suggestions, ranked by value for effort.
+6. Cool improvements or new features that fit the spirit (a showpiece that holds its weight scientifically), if you
+   can come up with any: things that would make the twin more fun to explore, more convincing, or show the bow's physics
+   in a way nobody has thought of yet. For each one: what it is, why it fits, and roughly how big a job it is. Only ideas
+   you'd actually want to see built; none is fine too.
 
 ## Rules
 - Read-only: no edits to the repo, CAD, tests, the run's state or any file outside your report. No commits, no pushes.

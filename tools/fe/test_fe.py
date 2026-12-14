@@ -846,3 +846,136 @@ def test_mirror_y0_plane_for_not_converged_and_staleness():
     assert mask0.tolist() == [True, True, False] and out0[0]["at_B"] == [0.0, -1.95, 0.0]
     assert twin._nc_matches(out, nc, True, mirror_y0=-0.025)
     assert not twin._nc_matches(out, nc, True)
+
+
+# ------------------------------------------------------------------ adaptive refinement (FE-AUTOREF)
+def test_adapt_off_keeps_every_existing_key():
+    """adapt= is off by default and adds nothing to a case: the closed-form checks keep their keys (taken before
+    FE-AUTOREF changed tools/fe)."""
+    want = {"cantilever": ("b785fd64d103c748", "e0f8e5bcec417d43"), "kirsch": ("ea93ed8615c7aa3e", "ab6df488aa11cb3e"),
+            "hertz": ("aa909235fc38278d", "cd98297789bb28ab"), "tied_bars": ("54067d3367bf75ef", "0d18d7c46bd94ccf"),
+            "lame": ("770c63b0551ade13", "2a1fd43354400ce1")}
+    for name, (kw, kl) in want.items():
+        c = getattr(cases, name)()[0]
+        assert (fe.case_key(c), fe.case_key(c, "local")) == (kw, kl), name
+        assert "size_field" not in fe.case.normalise(c)
+
+
+def test_adapt_bad_settings_are_one_line():
+    c, _ = cases.cantilever()
+    for kw, msg in [(dict(adapt={"tol": 3}), "unknown adapt key"), (dict(adapt=True, background=True), "adapt=")]:
+        with pytest.raises(FEError) as e:
+            fe.solve(c, where="local", quiet=True, **kw)
+        assert msg in str(e.value) and "\n" not in str(e.value)
+
+
+def test_adapt_kirsch_no_hand_refinement():
+    """Kirsch hole with the hand ball and h_peak removed: the loop finds the hole edge by itself."""
+    _where("local")
+    c, cf = cases.kirsch()
+    c = {k: v for k, v in c.items() if k not in ("refine", "h_peak")}
+    r = fe.solve(c, where="local", adapt=True, quiet=True)
+    f = r.fields()
+    at = np.linalg.norm(f["nodes"][:, :2] - np.array(cf["at"]), axis=1) < 1e-6
+    kt = float(f["stress"][at, 0].max()) / cf["sigma"]
+    assert r["converged"] and r["adapt"]["status"] == "converged"
+    assert abs(r["adapt"]["rounds"][-1]["change_pct"]) <= 3.0
+    assert abs(kt / cf["kt_finite"] - 1) < 0.02          # Kt 3.03 (finite width) within 2 %, as the hand mesh
+    assert np.linalg.norm(np.subtract(r["peak_at"][:2], cf["at"])) < 0.05
+    assert len({x["key"] for x in r["adapt"]["rounds"]}) == len(r["adapt"]["rounds"])   # one cache entry per round
+
+
+def test_adapt_fillet_known_kt():
+    """Stepped flat bar, shoulder fillet r 5 (D/d 1.5): Peterson Kt 2.09; no hand refinement."""
+    _where("local")
+    from tools.fe import adapt_cases
+    c, cf = adapt_cases.step_fillet()
+    r = fe.solve(c, where="local", adapt=True, quiet=True)
+    assert r["converged"]
+    assert abs(r["peak_vm"] / cf["sigma"] / cf["kt"] - 1) < 0.03
+    assert abs(r["peak_at"][0] - 63.7) < 0.5 and abs(r["peak_at"][1] - 20.2) < 0.5   # on the fillet, narrow side
+
+
+def test_adapt_sharp_corner_reported_not_chased():
+    """A sharp re-entrant step: the peak rises round after round at the corner; the loop registers it as
+    not_converged (rising values) and does not quote it."""
+    _where("local")
+    from tools.fe import adapt_cases
+    c, _ = adapt_cases.step_sharp()
+    r = fe.solve(c, where="local", adapt=True, quiet=True)
+    nc = [e for e in r["adapt"]["not_converged"] if e["where"].startswith("adaptive")]
+    assert nc and np.linalg.norm(np.subtract(nc[0]["at_B"][:2], [60.0, 20.0])) < 0.2
+    v = nc[0]["values_MPa"]
+    assert len(v) >= 3 and all(b > a for a, b in zip(v, v[1:]))
+    assert r["peak_vm"] < v[-1]                          # the quoted peak is not the singular value
+    assert r["not_converged"] == r["adapt"]["not_converged"]
+
+
+def test_adapt_sliver_artifact_rule():
+    """A peak that appears on a sliver-patched small CAD face is masked only when it sits on a flat element; a
+    well-shaped peak that rises near the patch is NOT masked (FE-1212 round 3: 443.9 MPa on elements of quality >= 0.29
+    at a sharp 270 deg edge, flat elements 0.64 mm away: a singular spot, not an artifact). Also not masked: a peak far
+    from any patch, or one already there the round before at the same level."""
+    from tools.fe.adapt import _sliver_artifact
+
+    class _Prev:
+        def __init__(self, v):
+            self.v = v
+
+        def fields(self):
+            return dict(nodes=np.array([[0.0, 0.0, 0.0], [0.5, 0.0, 0.0], [9.0, 0.0, 0.0]]),
+                        vm=np.array([self.v, self.v, 100.0]))
+
+    class _Cur:
+        """Round mesh: a regular tet on the peak node (0.79, 0, 0) and a flat tet at `flat_at`."""
+        def __init__(self, flat_at):
+            self.flat_at = np.asarray(flat_at, float)
+
+        def fields(self):
+            p, s_ = np.array([0.79, 0.0, 0.0]), 0.03
+            good = [p, p + [s_, 0, 0], p + [s_ / 2, s_ * 0.866, 0], p + [s_ / 2, s_ * 0.289, s_ * 0.816]]
+            q = self.flat_at
+            flat = [q, q + [s_, 0, 0], q + [0, s_, 0], q + [s_ / 2, s_ / 2, 1e-4]]
+            nodes = np.array(good + flat)
+            return dict(nodes=nodes, tets=np.array([[0, 1, 2, 3], [4, 5, 6, 7]]))
+
+    sl = [dict(at=[0.0, 0.0, 0.0], radius_mm=0.15, round=3, factor=0.8)]
+    row = dict(peak_at=[0.79, 0.0, 0.0], peak_vm=443.9, h_at_peak=0.03)
+    on_flat = _Cur([0.80, 0.01, 0.0])                    # a flat element within 2 local h of the peak node
+    hit = _sliver_artifact(row, sl, on_flat, _Prev(287.5), 3.0)
+    assert hit is not None and hit["prev_round_MPa"] == pytest.approx(287.5) and hit["q_min"] < 0.1
+    # well-shaped rising peak near the patch, the flat element 0.64 mm away (FE-1212 round 3): must NOT be masked
+    assert _sliver_artifact(row, sl, _Cur([0.15, 0.0, 0.0]), _Prev(287.5), 3.0) is None
+    assert _sliver_artifact(row, sl, on_flat, _Prev(440.0), 3.0) is None     # already there: a real peak
+    far = dict(row, peak_at=[5.0, 0.0, 0.0])
+    assert _sliver_artifact(far, sl, on_flat, _Prev(287.5), 3.0) is None     # not near any patch
+
+
+def test_adapt_unresolved_at_h_min_masked_and_grown(monkeypatch):
+    """A peak still moving by more than tol with the mesh at h_min (FE-1212 edge 211: 371.6 -> 351.3 MPa at h 0.035
+    -> 0.029 mm) is registered as not_converged (kind unresolved_at_h_min) and masked. The mask grows while the re-read
+    peak sits on its rim (the next node along the same sharp edge), then the peak is read elsewhere (the H1 root). If
+    no peak off the rim is found within the 2 mm cap, nothing is masked and the loop stops as before."""
+    from tools.fe import adapt
+
+    edge0, root = np.array([0.0, 0.0, 0.0]), [5.0, 2.0, 0.0]
+
+    def fake_reread(c, r, edge_len=1.0):
+        rad = c["not_converged"][-1]["radius_mm"]
+        if rad < edge_len:                       # the edge goes on past the mask: its next node is on the rim
+            return 360.0, [float(rad + 0.01), 0.0, 0.0], 0.03
+        return 330.0, root, 0.1
+
+    monkeypatch.setattr(adapt, "normalise", lambda c: c)
+    monkeypatch.setattr(adapt, "_reread_peak", fake_reread)
+    streak = [dict(peak_vm=371.6, peak_at=[0.0, 0.0, 0.0], h_at_peak=0.035),
+              dict(peak_vm=351.3, peak_at=list(edge0), h_at_peak=0.029)]
+    nc: list = []
+    ent, pv = adapt._mask_unresolved({}, nc, None, streak, 0.025)
+    assert ent is not None and ent["kind"] == "unresolved_at_h_min" and nc == [ent]
+    assert ent["values_MPa"] == [371.6, 351.3] and 1.0 <= ent["radius_mm"] <= adapt._UNRESOLVED_R_MAX_MM
+    assert pv[0] == 330.0 and pv[1] == root
+    # an edge longer than the cap: never off the rim -> not masked (the loop then stops, not converged)
+    monkeypatch.setattr(adapt, "_reread_peak", lambda c, r: fake_reread(c, r, edge_len=10.0))
+    nc2: list = []
+    assert adapt._mask_unresolved({}, nc2, None, streak, 0.025) == (None, None) and nc2 == []

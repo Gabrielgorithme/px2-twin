@@ -2,8 +2,8 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RiserLeft#1",
- "mesh_set": "px2_2026-12-07_final",
- "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "mesh_set": "px2_2026-12-12",
+ "glb_sha256": "eaccb1adf0314ff3a39e92401973b271e44c9fdecb1e9a80af64b8e5128b2ebb",
  "n_vertices": 6378,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "28415c676f1929ad4f6e0ae8876976576febc6aea110d4da28384ab89e272567",
@@ -558,6 +558,15 @@
    ]
   }
  ],
+ "tensor_order": [
+  "xx",
+  "yy",
+  "zz",
+  "xy",
+  "yz",
+  "zx"
+ ],
+ "tensor_units": "MPa",
  "governing_peak": {
   "fe_vm_MPa": 31.0,
   "fe_at_B": [
@@ -606,15 +615,6 @@
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.093
- },
- "unmasked_part_max": {
-  "vm_MPa": 98.44,
-  "at_B": [
-   -341.707,
-   62.071,
-   23.4
-  ],
-  "n_masked_vertices": 179
  },
  "bc_regions": [
   {
@@ -876,7 +876,6 @@
     6173,
     6174,
     6219,
-    6228,
     6238,
     6239,
     6240,
@@ -884,9 +883,7 @@
     6242,
     6243,
     6244,
-    6256,
-    6259,
-    6260
+    6259
    ]
   },
   {
@@ -910,7 +907,6 @@
     5,
     6,
     7,
-    67,
     68,
     69,
     70,
@@ -1080,7 +1076,6 @@
     3809,
     3819,
     3820,
-    3826,
     3844,
     4191,
     4192,
@@ -1096,5 +1091,14 @@
     6313
    ]
   }
- ]
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 98.44,
+  "at_B": [
+   -341.707,
+   62.071,
+   23.4
+  ],
+  "n_masked_vertices": 179
+ }
 }

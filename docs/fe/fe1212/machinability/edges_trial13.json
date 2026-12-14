@@ -1,0 +1,552 @@
+{
+ "step": "docs/fe/inputs/LeftCam_2026-12-12_trial13.step",
+ "box": [
+  -9,
+  6,
+  5,
+  19,
+  -1.2,
+  1.4
+ ],
+ "rho_mm": 0.03,
+ "n_edges": 134,
+ "flagged": [
+  {
+   "edge": 625,
+   "length_mm": 0.2538,
+   "wedge_min_deg": 30.0,
+   "at_min": [
+    -0.022,
+    7.6,
+    0.924
+   ],
+   "wedge_max_deg": 180.0,
+   "at_max": [
+    -0.142,
+    7.599,
+    1.05
+   ]
+  },
+  {
+   "edge": 170,
+   "length_mm": 0.1597,
+   "wedge_min_deg": 90.0,
+   "at_min": [
+    -1.284,
+    16.122,
+    0.403
+   ],
+   "wedge_max_deg": 112.5,
+   "at_max": [
+    -1.286,
+    16.008,
+    0.457
+   ]
+  },
+  {
+   "edge": 168,
+   "length_mm": 0.1409,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    -1.286,
+    16.011,
+    0.0
+   ],
+   "wedge_max_deg": 97.5,
+   "at_max": [
+    -1.286,
+    16.011,
+    0.0
+   ]
+  },
+  {
+   "edge": 210,
+   "length_mm": 0.2579,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    -1.262,
+    16.824,
+    0.0
+   ],
+   "wedge_max_deg": 180.0,
+   "at_max": [
+    -1.228,
+    17.001,
+    0.0
+   ]
+  },
+  {
+   "edge": 230,
+   "length_mm": 0.1354,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    0.423,
+    12.467,
+    0.0
+   ],
+   "wedge_max_deg": 127.5,
+   "at_max": [
+    0.339,
+    12.535,
+    0.0
+   ]
+  },
+  {
+   "edge": 236,
+   "length_mm": 0.1884,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    -1.283,
+    16.177,
+    0.4
+   ],
+   "wedge_max_deg": 97.5,
+   "at_max": [
+    -1.283,
+    16.177,
+    0.4
+   ]
+  },
+  {
+   "edge": 237,
+   "length_mm": 0.0203,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    -1.283,
+    16.156,
+    0.4
+   ],
+   "wedge_max_deg": 97.5,
+   "at_max": [
+    -1.283,
+    16.156,
+    0.4
+   ]
+  },
+  {
+   "edge": 258,
+   "length_mm": 0.0284,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    2.205,
+    11.343,
+    0.1
+   ],
+   "wedge_max_deg": 97.5,
+   "at_max": [
+    2.205,
+    11.343,
+    0.1
+   ]
+  },
+  {
+   "edge": 636,
+   "length_mm": 0.2599,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    1.517,
+    11.607,
+    -0.004
+   ],
+   "wedge_max_deg": 112.5,
+   "at_max": [
+    1.636,
+    11.513,
+    -0.035
+   ]
+  },
+  {
+   "edge": 641,
+   "length_mm": 0.1606,
+   "wedge_min_deg": 97.5,
+   "at_min": [
+    -1.405,
+    15.991,
+    0.691
+   ],
+   "wedge_max_deg": 97.5,
+   "at_max": [
+    -1.405,
+    15.991,
+    0.691
+   ]
+  },
+  {
+   "edge": 234,
+   "length_mm": 0.0257,
+   "wedge_min_deg": 105.0,
+   "at_min": [
+    -1.286,
+    15.943,
+    0.623
+   ],
+   "wedge_max_deg": 112.5,
+   "at_max": [
+    -1.286,
+    15.943,
+    0.621
+   ]
+  },
+  {
+   "edge": 637,
+   "length_mm": 0.177,
+   "wedge_min_deg": 105.0,
+   "at_min": [
+    -1.284,
+    16.33,
+    0.4
+   ],
+   "wedge_max_deg": 187.5,
+   "at_max": [
+    -1.31,
+    16.264,
+    0.4
+   ]
+  },
+  {
+   "edge": 235,
+   "length_mm": 0.1452,
+   "wedge_min_deg": 112.5,
+   "at_min": [
+    -1.286,
+    15.987,
+    0.479
+   ],
+   "wedge_max_deg": 112.5,
+   "at_max": [
+    -1.286,
+    15.987,
+    0.479
+   ]
+  },
+  {
+   "edge": 640,
+   "length_mm": 0.1,
+   "wedge_min_deg": 120.0,
+   "at_min": [
+    -1.417,
+    15.996,
+    0.69
+   ],
+   "wedge_max_deg": 187.5,
+   "at_max": [
+    -1.417,
+    15.996,
+    0.61
+   ]
+  },
+  {
+   "edge": 638,
+   "length_mm": 0.0644,
+   "wedge_min_deg": 127.5,
+   "at_min": [
+    -1.289,
+    16.16,
+    0.4
+   ],
+   "wedge_max_deg": 187.5,
+   "at_max": [
+    -1.337,
+    16.179,
+    0.4
+   ]
+  },
+  {
+   "edge": 653,
+   "length_mm": 0.0153,
+   "wedge_min_deg": 127.5,
+   "at_min": [
+    0.328,
+    12.544,
+    -0.002
+   ],
+   "wedge_max_deg": 127.5,
+   "at_max": [
+    0.328,
+    12.544,
+    -0.002
+   ]
+  },
+  {
+   "edge": 240,
+   "length_mm": 0.2877,
+   "wedge_min_deg": 150.0,
+   "at_min": [
+    -1.26,
+    16.851,
+    0.496
+   ],
+   "wedge_max_deg": 180.0,
+   "at_max": [
+    -1.22,
+    17.027,
+    0.585
+   ]
+  },
+  {
+   "edge": 259,
+   "length_mm": 0.2836,
+   "wedge_min_deg": 157.5,
+   "at_min": [
+    2.202,
+    11.323,
+    0.1
+   ],
+   "wedge_max_deg": 187.5,
+   "at_max": [
+    2.224,
+    11.306,
+    0.1
+   ]
+  },
+  {
+   "edge": 652,
+   "length_mm": 0.2224,
+   "wedge_min_deg": 157.5,
+   "at_min": [
+    -6.818,
+    8.726,
+    -0.445
+   ],
+   "wedge_max_deg": 187.5,
+   "at_max": [
+    -6.771,
+    8.666,
+    -0.578
+   ]
+  },
+  {
+   "edge": 263,
+   "length_mm": 0.0498,
+   "wedge_min_deg": 180.0,
+   "at_min": [
+    -0.099,
+    11.067,
+    -0.495
+   ],
+   "wedge_max_deg": 180.0,
+   "at_max": [
+    -0.099,
+    11.067,
+    -0.495
+   ]
+  },
+  {
+   "edge": 276,
+   "length_mm": 0.0991,
+   "wedge_min_deg": 180.0,
+   "at_min": [
+    -0.108,
+    11.066,
+    -0.496
+   ],
+   "wedge_max_deg": 217.5,
+   "at_max": [
+    -0.179,
+    11.059,
+    -0.462
+   ]
+  },
+  {
+   "edge": 181,
+   "length_mm": 0.1643,
+   "wedge_min_deg": 187.5,
+   "at_min": [
+    -6.785,
+    8.658,
+    -0.571
+   ],
+   "wedge_max_deg": 202.5,
+   "at_max": [
+    -6.859,
+    8.6,
+    -0.508
+   ]
+  },
+  {
+   "edge": 370,
+   "length_mm": 0.5,
+   "wedge_min_deg": 187.5,
+   "at_min": [
+    -0.151,
+    7.599,
+    1.05
+   ],
+   "wedge_max_deg": 345.0,
+   "at_max": [
+    -0.151,
+    7.599,
+    0.65
+   ]
+  },
+  {
+   "edge": 639,
+   "length_mm": 0.1417,
+   "wedge_min_deg": 187.5,
+   "at_min": [
+    -1.299,
+    15.949,
+    0.6
+   ],
+   "wedge_max_deg": 187.5,
+   "at_max": [
+    -1.299,
+    15.949,
+    0.6
+   ]
+  },
+  {
+   "edge": 266,
+   "length_mm": 0.0176,
+   "wedge_min_deg": 195.0,
+   "at_min": [
+    0.291,
+    11.114,
+    -0.416
+   ],
+   "wedge_max_deg": 277.5,
+   "at_max": [
+    0.291,
+    11.114,
+    -0.402
+   ]
+  },
+  {
+   "edge": 275,
+   "length_mm": 0.0898,
+   "wedge_min_deg": 225.0,
+   "at_min": [
+    -0.179,
+    11.059,
+    -0.457
+   ],
+   "wedge_max_deg": 240.0,
+   "at_max": [
+    -0.108,
+    11.066,
+    -0.451
+   ]
+  },
+  {
+   "edge": 265,
+   "length_mm": 0.0485,
+   "wedge_min_deg": 247.5,
+   "at_min": [
+    0.248,
+    11.109,
+    -0.421
+   ],
+   "wedge_max_deg": 247.5,
+   "at_max": [
+    0.248,
+    11.109,
+    -0.421
+   ]
+  },
+  {
+   "edge": 279,
+   "length_mm": 0.1287,
+   "wedge_min_deg": 262.5,
+   "at_min": [
+    0.0,
+    7.605,
+    0.399
+   ],
+   "wedge_max_deg": 262.5,
+   "at_max": [
+    0.0,
+    7.605,
+    0.399
+   ]
+  },
+  {
+   "edge": 22,
+   "length_mm": 0.0933,
+   "wedge_min_deg": 270.0,
+   "at_min": [
+    0.55,
+    7.219,
+    0.622
+   ],
+   "wedge_max_deg": 270.0,
+   "at_max": [
+    0.55,
+    7.219,
+    0.622
+   ]
+  },
+  {
+   "edge": 26,
+   "length_mm": 0.1703,
+   "wedge_min_deg": 270.0,
+   "at_min": [
+    0.554,
+    7.319,
+    0.608
+   ],
+   "wedge_max_deg": 270.0,
+   "at_max": [
+    0.554,
+    7.319,
+    0.608
+   ]
+  },
+  {
+   "edge": 396,
+   "length_mm": 0.0069,
+   "wedge_min_deg": 277.5,
+   "at_min": [
+    -0.687,
+    18.362,
+    0.6
+   ],
+   "wedge_max_deg": 277.5,
+   "at_max": [
+    -0.687,
+    18.362,
+    0.6
+   ]
+  },
+  {
+   "edge": 477,
+   "length_mm": 0.0069,
+   "wedge_min_deg": 277.5,
+   "at_min": [
+    0.564,
+    7.478,
+    0.6
+   ],
+   "wedge_max_deg": 277.5,
+   "at_max": [
+    0.564,
+    7.478,
+    0.6
+   ]
+  },
+  {
+   "edge": 278,
+   "length_mm": 0.2538,
+   "wedge_min_deg": 337.5,
+   "at_min": [
+    -0.142,
+    7.599,
+    0.55
+   ],
+   "wedge_max_deg": 345.0,
+   "at_max": [
+    -0.149,
+    7.599,
+    0.575
+   ]
+  },
+  {
+   "edge": 660,
+   "length_mm": 0.0,
+   "wedge_min_deg": 999.0,
+   "at_min": null,
+   "wedge_max_deg": -1.0,
+   "at_max": null
+  }
+ ],
+ "label": "geometry check of the CAD (STEP), not a simulation"
+}

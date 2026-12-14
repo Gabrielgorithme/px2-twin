@@ -1,5 +1,5 @@
 {
- "recorded_from": "pre-PERF-2 overlays.js (main 0bb3ec9a)",
+ "recorded_from": "perf2_check.js snapFive() on px2_2026-12-12 (FE-1212, coordinator 12-13); first recorded from pre-PERF-2 overlays.js (main 0bb3ec9a)",
  "url": "?build=p2_pick&nodense=1&shadows=0&aa=0",
  "n_samples": 372,
  "five": [
@@ -997,14 +997,14 @@
       "key": "hand_on_lever",
       "N": 82.51730157409405,
       "o": [
-       -249.393683507,
+       -249.393431698,
        0,
-       -209.890803949
+       -209.890826697
       ],
       "d": [
-       -0.995944106,
+       -0.995944211,
        0,
-       0.08997409
+       0.089972928
       ],
       "len": 1.650346031,
       "meshes": 2,
@@ -1459,14 +1459,14 @@
        "key": "hand_on_lever",
        "N": 82.51730157409405,
        "o": [
-        -249.393683507,
+        -249.393431698,
         0,
-        -209.890803949
+        -209.890826697
        ],
        "d": [
-        -0.995944106,
+        -0.995944211,
         0,
-        0.08997409
+        0.089972928
        ],
        "len": 1.650346031,
        "meshes": 2,
@@ -1923,14 +1923,14 @@
        "key": "hand_on_lever",
        "N": 82.51730157409405,
        "o": [
-        -249.393683507,
+        -249.393431698,
         0,
-        -209.890803949
+        -209.890826697
        ],
        "d": [
-        -0.995944106,
+        -0.995944211,
         0,
-        0.08997409
+        0.089972928
        ],
        "len": 1.650346031,
        "meshes": 2,
@@ -1970,7 +1970,7 @@
       "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"front_pin_slot 213 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-131.395,0,14.9]}",
       "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"hook_string 196 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-153.315,0,24.806]}",
       "{\"ov\":\"contacts\",\"cls\":\"ov-label contact\",\"html\":\"rear_pin_slot 15 N <span class=\\\"prov prov-simulated\\\">simulated</span>\",\"pos\":[-151.395,0,3.9]}",
-      "{\"ov\":\"forces\",\"cls\":\"ov-label force derived\",\"html\":\"hand_on_lever <span class=\\\"muted\\\">on lever</span>: 82.5 N <span class=\\\"prov prov-simulated\\\">simulated</span> <span class=\\\"muted\\\">arrow placed by the viewer (grip radius 216.77 mm through the ArmSpacer, normal to the lever, cocking sense) <span class=\\\"prov prov-assumed\\\">assumed</span></span>\",\"pos\":[-251.03733591,0,-209.742315566]}",
+      "{\"ov\":\"forces\",\"cls\":\"ov-label force derived\",\"html\":\"hand_on_lever <span class=\\\"muted\\\">on lever</span>: 82.5 N <span class=\\\"prov prov-simulated\\\">simulated</span> <span class=\\\"muted\\\">arrow placed by the viewer (grip radius 216.77 mm through the ArmSpacer, normal to the lever, cocking sense) <span class=\\\"prov prov-assumed\\\">assumed</span></span>\",\"pos\":[-251.037084275,0,-209.742340232]}",
       "{\"ov\":\"forces\",\"cls\":\"ov-label scale\",\"html\":\"2000 N\",\"pos\":[-307,-135,-143.228034973]}",
       "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+X fwd\",\"pos\":[50,0,0]}",
       "{\"ov\":\"frame\",\"cls\":\"ov-label axis\",\"html\":\"+Y\",\"pos\":[0,50,0]}",

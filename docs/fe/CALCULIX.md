@@ -149,6 +149,56 @@ For parts where a load travels along a surface (slotted plates, or the cam groov
    - Decoded tensors match every station within `2 * eps` (`eps = 0.005 * allowable / (1.5 * max_live_force_N)`), both componentwise and in von Mises.
    - `live_u` at `ref_pins` matches the existing governing peak within `2 %`.
 
+## Adaptive refinement (FE-AUTOREF, 12-13): no hand-placed tubes
+`r = fe.solve(case, adapt=True)` (or `adapt={...}`; off by default, so no existing case or key changes) refines the mesh
+by itself: solve, estimate the error per element, write a gmsh background size field, re-solve, until the peak inside
+`peak_in` changes by **3 % or less between two rounds at the same place, with the mesh there at least 10 % finer** (that
+is the two-density check). "Same place": within 3 h of the last peak, or on the last round's ridge (that mesh already had
+at least 97 % of its peak within its own h of the new peak; a fillet-root peak walks along the root as h shrinks). Give the case `h` (the global size) and `peak_in`; leave out `refine`, `h_peak` and the hot-spot
+`fields` (any you keep still apply, through gmsh's Min). `converge` is ignored (the loop is the check).
+- **Estimate:** per element, the change of nodal von Mises across its 10 nodes. Elements that can hold the peak
+  (inside `peak_in`, away from clamps and registered `not_converged` spots, max vM >= `frac` x peak) shrink as
+  `sqrt(tau x peak / change)` (at most 4x per round); the elements around the current peak are always halved; nothing
+  goes below `h_min` (default h/100); sizes grow by at most `grade` mm per mm from a fine spot.
+- **Focus (too heavy):** when the next round would need more than `max_nodes`, it refines instead only elements at
+  >= `focus_frac` (0.75) x peak, by at most `focus_cut` (a half), and the loop stops only if even that is too big.
+  FE-CAM on this PC: the plain round 3 asked for ~217 000 nodes, the focused one took 70 721.
+- **Singular corners:** a peak that rises by more than `tol_pct` in two rounds running at the same place, the second rise
+  at least `singular_ratio` (0.6) of the first, is a sharp corner: it is put in `r["not_converged"]`
+  (`at_B`, `radius_mm`, rising `values_MPa`, `h_mm`), masked, the same round's peak is read again without it, and the
+  loop goes on refining around that peak. If the final peak sits just outside such a spot, the convergence line says
+  so: that value is the singularity's tail, not a fillet value.
+- **Unresolved at h_min:** a peak that still moves by more than `tol_pct` while the mesh there is at `h_min` (default
+  1 % of the global h) is put in `r["not_converged"]` with `kind: "unresolved_at_h_min"` and masked; the mask starts at
+  the spread of the streak's peaks + 3 h and doubles (up to 2 mm) while the peak read again sits on its rim (the next
+  node along the same sharp edge); then the loop goes on around the new peak (needs 2 rounds left, else it stops not
+  converged as before). A sharp edge at h_min gives values that jump with node placement instead of rising, so the
+  singular rule above cannot fire there. FE-1212 trial 13 STEP edge 211 (270 deg, no round): 443.9 -> 371.6 -> 351.3 MPa
+  at h 0.032 -> 0.035 -> 0.029 mm, masked r 0.74 mm at round 5, then the H1 root converged (332.2 MPa, -1.03 %).
+- **Slivers:** when a round's mesh has flat elements, the loop scales its sizes there slightly (x0.8, 1.6, 0.6, 1.25,
+  0.5 per attempt) and meshes again. A peak near such a patch is masked as a mesh artifact (`kind: "sliver"`) **only
+  when it sits on a flat element** (tet quality 6 sqrt(2) V / l_rms^3 < 0.1 among its own elements or within 2 local h),
+  is within 1 mm of the patch and is new there (the round before had < (1 - `tol_pct`) x it). A well-shaped peak near a
+  patch is an ordinary peak: it converges or is found singular. FE-1212 round 3: 443.9 MPa near a patch, on elements of
+  quality >= 0.29 (flat ones 0.64 mm away), was **not** an artifact: it sits on a sharp 270 deg CAD edge (trial 13 STEP
+  edge 211, part (-1.45, 16.46, 0)), rising 287.5 -> 443.9 MPa as h 0.075 -> 0.031 mm (~h^-0.49; a 270 deg notch
+  gives r^-0.456).
+- **Cache:** every round is an ordinary cached solve (its case = yours + `size_field`: the sha of
+  `<cache>/_sizefields/<sha>.npz`); the loop's record is `<cache>/_adapt/<key>/adapt.json`, so a rerun replays at once.
+- **Settings** (`tools/fe/adapt.py` `DEFAULT_ADAPT`): `tol_pct` 3, `max_rounds` 7, `h_min`, `frac` 0.6, `tau` 0.03,
+  `grade` 0.8, `max_nodes` 700 000 (the loop stops, not converged, before a round that would need more: on this PC
+  keep it near 140 000 for 3 GB; on Winder 420 000 is about 15 GB), `min_cut`, `peak_halo`, `singular_ratio`, `focus_frac`, `focus_cut`.
+- **Result:** the last round's Result, plus `r["adapt"]` (`status`, `reason`, `rounds` with key, nodes, peak, place, h at
+  the peak, change, time, memory each) and `r["converged"]`, `r["convergence"]`. The summary prints an `adaptive` line.
+- **Round 0 too coarse for a small load or support patch** ("matches no face"): the loop halves `h` once and retries;
+  a selector written against a hand mesh (a support ball off the part that only a coarse face reaches) may need its
+  ~1 mm load-zone sizing balls kept in `fields` (FE-AUTOREF did that for FE-CAM and FE-1212).
+- Not with `background=True`: run the script itself in the background, one line per round is printed (`[adapt] ...`).
+- Checks (`tools/fe/test_fe.py`, `tools/fe/adapt_cases.py`): Kirsch with no hand ball, Kt 3.061 vs 3.03 (+1.0 %),
+  3 rounds; stepped bar shoulder fillet r 5, 214.6 MPa = Kt 2.146 vs Peterson 2.09 (+2.7 %) and vs the hand mesh at
+  h 0.06 -0.04 %; sharp step: 167.5 -> 327.6 -> 567.1 MPa flagged singular. Real cases (`docs/fe/autoref/results.json`): FE-CAM
+  497.1 MPa vs hand 498.3 (-0.24 %), FE-1212 332.2 MPa vs hand 334.3 (-0.6 %, 0.50 mm away on the same H1 root; 9 rounds on Winder, 295 s, 90 421 nodes, 1.67 GB; edge 211 masked as unresolved at h_min), both at the hand peak's place.
+
 ## Defaults, settings and what to report
 - Mesh: h = diagonal/25 unless given; `refine=[{"at", "r", "h"}]` local sizes; `fields=["gmsh MathEval expr"]`.
   **Two-density check built in** (`converge=True`): after the first solve it refines a ball at the peak (h/4 there,

@@ -1,0 +1,637 @@
+{
+ "task": "FE-1212",
+ "label": "simulated",
+ "step": "docs/fe/inputs/LeftCam_2026-12-12_trial13.step",
+ "note": "Gabriel's LeftCam_2026-12-13_gabriel.step = trial 13 STEP (same solid); shot = trial 13 pass 1",
+ "cases": {
+  "shot_154gr_E35_p2_sized": {
+   "fe_key": "7d722f28235479d0",
+   "name": "fe1212_cam1212_154gr_E35_p1",
+   "where": "local",
+   "n_nodes": 190279,
+   "mem_GB": 3.93,
+   "linear": true,
+   "peak_in_peak_MPa": 334.34,
+   "unmasked_peak": {
+    "node": 5121,
+    "at": [
+     -65.34941826258172,
+     70.07162304655034,
+     23.917207
+    ],
+    "vm": 338.80199637794516,
+    "u": 0.6735626170535689,
+    "body": 0,
+    "in_peak_in": false,
+    "dist_to_clamp_mm": null,
+    "dist_to_contact_mm": null,
+    "exceeds_peak_in": true
+   },
+   "max_disp_mm": 0.1685,
+   "loads": {
+    "Tp_N": 652.0011340348245,
+    "Ts_N": 1403.9984819227923,
+    "axle_sim_N": 1798.4764849188084
+   },
+   "load_label": "simulated (p2_sized 154 gr shot peak, limb E35, run_build shot_dynamics on main after TWIN-FIX4)",
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 338.8,
+     "at_B": [
+      -65.3494,
+      70.0716,
+      23.9172
+     ],
+     "at_part": [
+      -1.137,
+      14.85,
+      0.6
+     ],
+     "n_nodes": 16711
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 331.37,
+     "at_B": [
+      -64.9048,
+      69.9429,
+      23.9225
+     ],
+     "at_part": [
+      -1.592,
+      14.937,
+      0.605
+     ],
+     "n_nodes": 1046
+    },
+    "h1_root_R05": {
+     "vm_MPa": 334.34,
+     "at_B": [
+      -60.6697,
+      71.1451,
+      23.2927
+     ],
+     "at_part": [
+      -5.696,
+      13.342,
+      -0.025
+     ],
+     "n_nodes": 8487
+    },
+    "hub_step_R05": {
+     "vm_MPa": 323.32,
+     "at_B": [
+      -69.954,
+      95.382,
+      23.3172
+     ],
+     "at_part": [
+      5.825,
+      -9.916,
+      0.0
+     ],
+     "n_nodes": 17609
+    },
+    "post_root_R05": {
+     "vm_MPa": 326.5,
+     "at_B": [
+      -76.8277,
+      81.6947,
+      23.4344
+     ],
+     "at_part": [
+      11.382,
+      4.357,
+      0.117
+     ],
+     "n_nodes": 5434
+    },
+    "post_lug": {
+     "vm_MPa": 211.96,
+     "at_B": [
+      -76.6868,
+      82.3202,
+      22.7529
+     ],
+     "at_part": [
+      11.301,
+      3.721,
+      -0.564
+     ],
+     "n_nodes": 17444
+    },
+    "groove_lip_07": {
+     "vm_MPa": 222.75,
+     "at_B": [
+      -75.0782,
+      80.495,
+      23.4268
+     ],
+     "at_part": [
+      9.528,
+      5.387,
+      0.11
+     ],
+     "n_nodes": 25024
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 220.35,
+     "at_B": [
+      -62.4346,
+      74.9837,
+      22.5609
+     ],
+     "at_part": [
+      -3.578,
+      9.686,
+      -0.756
+     ],
+     "n_nodes": 5558
+    },
+    "r22_corner1": {
+     "vm_MPa": 338.8,
+     "at_B": [
+      -65.3494,
+      70.0716,
+      23.9172
+     ],
+     "at_part": [
+      -1.137,
+      14.85,
+      0.6
+     ],
+     "n_nodes": 22023
+    },
+    "r22_corner2": {
+     "vm_MPa": 323.32,
+     "at_B": [
+      -69.954,
+      95.382,
+      23.3172
+     ],
+     "at_part": [
+      5.825,
+      -9.916,
+      0.0
+     ],
+     "n_nodes": 2036
+    }
+   },
+   "equilibrium": {
+    "fix_mode": "frictionless_pin",
+    "target_F_B_N": [
+     -1461.19,
+     1243.32,
+     -0.0
+    ],
+    "applied_B_N": [
+     -1461.19,
+     1243.32,
+     -0.0
+    ],
+    "reaction_FIX0_B_N": [
+     1467.2,
+     -1245.08,
+     0.0
+    ],
+    "reaction_total_B_N": [
+     1461.02,
+     -1243.76,
+     0.0
+    ],
+    "applied_vs_target_err_pct": 0.0,
+    "equilibrium_err_pct": 0.024,
+    "physical_Mp_Nmm": -18660.49,
+    "physical_Ms_Nmm": 14911.87,
+    "physical_target_Mz_Nmm": -3748.62,
+    "applied_strings_Mz_Nmm": -3823.28,
+    "applied_inertia_Mz_Nmm": 3748.62,
+    "applied_total_Mz_Nmm": -74.66,
+    "antirot_RF_N": 6.32,
+    "antirot_Mz_Nmm": 164.83,
+    "strings_Mz_vs_physical_err_pct": 0.4,
+    "moment_equilibrium_err_pct": 0.483
+   },
+   "label": "simulated"
+  },
+  "latched_E35_p2_sized": {
+   "fe_key": "134aaa058208425e",
+   "name": "fe1212_cam13_latched_E35_p1",
+   "where": "local",
+   "n_nodes": 190279,
+   "mem_GB": 3.93,
+   "linear": true,
+   "peak_in_peak_MPa": 131.17,
+   "unmasked_peak": {
+    "node": 65969,
+    "at": [
+     -60.66973697323543,
+     71.1450821227983,
+     23.29268235517067
+    ],
+    "vm": 131.17017058728217,
+    "u": 0.26077568705225085,
+    "body": 0,
+    "in_peak_in": true,
+    "dist_to_clamp_mm": null,
+    "dist_to_contact_mm": null,
+    "exceeds_peak_in": false
+   },
+   "max_disp_mm": 0.072,
+   "loads": {
+    "Tp_N": 196.50024749095297,
+    "Ts_N": 564.9272859347225,
+    "axle_sim_N": 761.2558452111944
+   },
+   "load_label": "simulated (p2_sized draw_force nut seat, E 35 GPa)",
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 116.8,
+     "at_B": [
+      -65.3448,
+      70.0425,
+      23.9172
+     ],
+     "at_part": [
+      -1.145,
+      14.879,
+      0.6
+     ],
+     "n_nodes": 16711
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 115.51,
+     "at_B": [
+      -64.9048,
+      69.9429,
+      23.9225
+     ],
+     "at_part": [
+      -1.592,
+      14.937,
+      0.605
+     ],
+     "n_nodes": 1046
+    },
+    "h1_root_R05": {
+     "vm_MPa": 131.17,
+     "at_B": [
+      -60.6697,
+      71.1451,
+      23.2927
+     ],
+     "at_part": [
+      -5.696,
+      13.342,
+      -0.025
+     ],
+     "n_nodes": 8487
+    },
+    "hub_step_R05": {
+     "vm_MPa": 105.65,
+     "at_B": [
+      -58.5519,
+      76.0319,
+      23.0656
+     ],
+     "at_part": [
+      -7.345,
+      8.278,
+      -0.252
+     ],
+     "n_nodes": 17609
+    },
+    "post_root_R05": {
+     "vm_MPa": 100.29,
+     "at_B": [
+      -76.8277,
+      81.6947,
+      23.4344
+     ],
+     "at_part": [
+      11.382,
+      4.357,
+      0.117
+     ],
+     "n_nodes": 5434
+    },
+    "post_lug": {
+     "vm_MPa": 66.04,
+     "at_B": [
+      -76.6868,
+      82.3202,
+      22.7529
+     ],
+     "at_part": [
+      11.301,
+      3.721,
+      -0.564
+     ],
+     "n_nodes": 17444
+    },
+    "groove_lip_07": {
+     "vm_MPa": 74.41,
+     "at_B": [
+      -62.8123,
+      74.3982,
+      22.9389
+     ],
+     "at_part": [
+      -3.257,
+      10.304,
+      -0.378
+     ],
+     "n_nodes": 25024
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 85.38,
+     "at_B": [
+      -62.4346,
+      74.9837,
+      22.5609
+     ],
+     "at_part": [
+      -3.578,
+      9.686,
+      -0.756
+     ],
+     "n_nodes": 5558
+    },
+    "r22_corner1": {
+     "vm_MPa": 119.28,
+     "at_B": [
+      -64.0684,
+      72.7687,
+      23.2609
+     ],
+     "at_part": [
+      -2.159,
+      12.045,
+      -0.056
+     ],
+     "n_nodes": 22023
+    },
+    "r22_corner2": {
+     "vm_MPa": 81.19,
+     "at_B": [
+      -69.954,
+      95.382,
+      23.3172
+     ],
+     "at_part": [
+      5.825,
+      -9.916,
+      0.0
+     ],
+     "n_nodes": 2036
+    }
+   },
+   "equilibrium": {
+    "fix_mode": "frictionless_pin",
+    "target_F_B_N": [
+     -678.21,
+     -343.49,
+     -0.0
+    ],
+    "applied_B_N": [
+     -678.21,
+     -343.49,
+     -0.0
+    ],
+    "reaction_FIX0_B_N": [
+     680.34,
+     343.22,
+     0.0
+    ],
+    "reaction_total_B_N": [
+     678.21,
+     343.49,
+     0.0
+    ],
+    "applied_vs_target_err_pct": 0.0,
+    "equilibrium_err_pct": 0.0,
+    "physical_Mp_Nmm": -6000.09,
+    "physical_Ms_Nmm": 6000.09,
+    "physical_target_Mz_Nmm": 0.01,
+    "applied_strings_Mz_Nmm": -31.84,
+    "applied_inertia_Mz_Nmm": 0.0,
+    "applied_total_Mz_Nmm": -31.84,
+    "antirot_RF_N": 2.14,
+    "antirot_Mz_Nmm": 53.88,
+    "strings_Mz_vs_physical_err_pct": 0.531,
+    "moment_equilibrium_err_pct": 0.367
+   },
+   "label": "simulated"
+  },
+  "dry_fire_EA300_b_plastic": {
+   "fe_key": "35d7c685ab2bace8",
+   "name": "fe1212_cam13_dry_EA300_b_plastic_p0",
+   "where": "winder",
+   "n_nodes": 156923,
+   "mem_GB": 3.16,
+   "linear": false,
+   "peak_in_peak_MPa": 559.76,
+   "unmasked_peak": {
+    "node": 15094,
+    "at": [
+     -77.680169120041,
+     75.23414968129514,
+     25.417206999999998
+    ],
+    "vm": 629.4510246656743,
+    "u": 1.2513936872081,
+    "body": 0,
+    "in_peak_in": false,
+    "dist_to_clamp_mm": null,
+    "dist_to_contact_mm": null,
+    "exceeds_peak_in": true
+   },
+   "max_disp_mm": 0.4073,
+   "loads": {
+    "Tp_N": 1756.6944824124832,
+    "Ts_N": 3442.7968748487046,
+    "axle_sim_N": 4504.809036776206
+   },
+   "load_label": "simulated (DRY-PAST case b EA 300 kN, E 35 GPa)",
+   "spots": {
+    "corner1_new": {
+     "vm_MPa": 536.8,
+     "at_B": [
+      -65.1127,
+      68.7363,
+      23.8054
+     ],
+     "at_part": [
+      -1.499,
+      16.157,
+      0.488
+     ],
+     "n_nodes": 14619
+    },
+    "floor_lobe_R02": {
+     "vm_MPa": 551.73,
+     "at_B": [
+      -63.6966,
+      71.736,
+      24.0388
+     ],
+     "at_part": [
+      -2.627,
+      13.038,
+      0.722
+     ],
+     "n_nodes": 219
+    },
+    "h1_root_R05": {
+     "vm_MPa": 557.34,
+     "at_B": [
+      -56.5448,
+      70.8967,
+      23.2791
+     ],
+     "at_part": [
+      -9.826,
+      13.201,
+      -0.038
+     ],
+     "n_nodes": 7944
+    },
+    "hub_step_R05": {
+     "vm_MPa": 547.88,
+     "at_B": [
+      -58.652,
+      75.936,
+      23.0382
+     ],
+     "at_part": [
+      -7.254,
+      8.383,
+      -0.279
+     ],
+     "n_nodes": 15202
+    },
+    "post_root_R05": {
+     "vm_MPa": 559.61,
+     "at_B": [
+      -75.8248,
+      80.9466,
+      23.5073
+     ],
+     "at_part": [
+      10.313,
+      5.008,
+      0.19
+     ],
+     "n_nodes": 4313
+    },
+    "post_lug": {
+     "vm_MPa": 488.57,
+     "at_B": [
+      -76.9156,
+      82.0569,
+      22.6688
+     ],
+     "at_part": [
+      11.504,
+      4.005,
+      -0.648
+     ],
+     "n_nodes": 11171
+    },
+    "groove_lip_07": {
+     "vm_MPa": 550.92,
+     "at_B": [
+      -75.0084,
+      80.4379,
+      23.4238
+     ],
+     "at_part": [
+      9.453,
+      5.437,
+      0.107
+     ],
+     "n_nodes": 21928
+    },
+    "groove_wall_ext": {
+     "vm_MPa": 525.96,
+     "at_B": [
+      -61.8554,
+      75.1126,
+      22.5739
+     ],
+     "at_part": [
+      -4.142,
+      9.503,
+      -0.743
+     ],
+     "n_nodes": 3022
+    },
+    "r22_corner1": {
+     "vm_MPa": 587.55,
+     "at_B": [
+      -64.9425,
+      72.3935,
+      23.3038
+     ],
+     "at_part": [
+      -1.324,
+      12.5,
+      -0.013
+     ],
+     "n_nodes": 17028
+    },
+    "r22_corner2": {
+     "vm_MPa": 573.32,
+     "at_B": [
+      -69.9213,
+      95.5401,
+      23.4172
+     ],
+     "at_part": [
+      5.807,
+      -10.076,
+      0.1
+     ],
+     "n_nodes": 110
+    }
+   },
+   "equilibrium": {
+    "fix_mode": "frictionless_pin",
+    "target_F_B_N": [
+     -3429.09,
+     3439.26,
+     -0.01
+    ],
+    "applied_B_N": [
+     -3429.09,
+     3439.26,
+     -0.01
+    ],
+    "reaction_FIX0_B_N": [
+     3449.86,
+     -3447.41,
+     0.01
+    ],
+    "reaction_total_B_N": [
+     3428.71,
+     -3440.51,
+     0.01
+    ],
+    "applied_vs_target_err_pct": 0.0,
+    "equilibrium_err_pct": 0.027,
+    "physical_Mp_Nmm": -48488.58,
+    "physical_Ms_Nmm": 37870.77,
+    "physical_target_Mz_Nmm": -10617.82,
+    "applied_strings_Mz_Nmm": -10988.26,
+    "applied_inertia_Mz_Nmm": 10617.82,
+    "applied_total_Mz_Nmm": -370.44,
+    "antirot_RF_N": 22.25,
+    "antirot_Mz_Nmm": 600.75,
+    "strings_Mz_vs_physical_err_pct": 0.764,
+    "moment_equilibrium_err_pct": 0.475
+   },
+   "label": "simulated",
+   "max_peeq": 0.012211,
+   "n_yielded_nodes": 11203
+  }
+ }
+}

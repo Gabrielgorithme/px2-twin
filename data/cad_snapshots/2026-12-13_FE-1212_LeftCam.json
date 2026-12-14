@@ -1,0 +1,135 @@
+{
+ "version": 1,
+ "task": "FE-1212",
+ "date": "2026-12-13",
+ "provenance": "from CAD: SolidWorks 33.5, Gabriel's LeftCam.SLDPRT after the GABRIEL_CAM_EDIT.md edit (trial 13), saved once 12-13 16:36; MirrorLeftCam.SLDPRT rebuilt and saved 16:37. Part frame = LeftCam x-y, origin on the axle, Top Plane z 0.",
+ "backup": "C:/PX2work/_archive/cad_backup_2026-12-13_LeftCam.zip (sha256 a55a62bacd4b5a0949d442a66b8180ba2211a422241a77b12f6a5bbf04821c8f)",
+ "part": "Components/LeftCam.SLDPRT (MirrorLeftCam.SLDPRT = its derived mirror)",
+ "volume_mm3": {
+  "before": 6227.2814,
+  "after": 6240.3788,
+  "mirror_before": 6227.2745,
+  "mirror_after": 6240.3717,
+  "trial13_copy": 6240.3788
+ },
+ "mass_g_7075_2810": 17.5355,
+ "com_mm": [
+  -6.9024,
+  1.7158,
+  0.8008
+ ],
+ "izz_axle_gmm2_about_part_z_origin": 6568.546,
+ "features_added_after_Fillet_PostRoots": [
+  {
+   "name": "Sketch_FloorCorner",
+   "type": "ProfileFeature",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Boss_FloorCorner_z06",
+   "type": "ICE",
+   "volume_after_mm3": 6237.6863
+  },
+  {
+   "name": "Plane_z04",
+   "type": "RefPlane",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Sketch_FloorDrop",
+   "type": "ProfileFeature",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Cut_FloorDrop_z04",
+   "type": "ICE",
+   "volume_after_mm3": 6237.6549
+  },
+  {
+   "name": "Fillet_Floor_R05",
+   "type": "Fillet",
+   "volume_after_mm3": 6238.194
+  },
+  {
+   "name": "Fillet_WinCorner_R075",
+   "type": "Fillet",
+   "volume_after_mm3": 6238.1952
+  },
+  {
+   "name": "Fillet_FillUnder_R04",
+   "type": "Fillet",
+   "volume_after_mm3": 6238.2914
+  },
+  {
+   "name": "Axis_Hub",
+   "type": "RefAxis",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Plane_Blend",
+   "type": "RefPlane",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Sketch_HubBlend",
+   "type": "ProfileFeature",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Revolve_HubBlend_R4R02",
+   "type": "Revolution",
+   "volume_after_mm3": 6240.2133
+  },
+  {
+   "name": "Sketch_BlendTrim",
+   "type": "ProfileFeature",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Cut_BlendTrim",
+   "type": "ICE",
+   "volume_after_mm3": 6240.2131
+  },
+  {
+   "name": "Fillet_Steps_R02",
+   "type": "Fillet",
+   "volume_after_mm3": 6240.256
+  },
+  {
+   "name": "Fillet_FloorDrop_R02",
+   "type": "Fillet",
+   "volume_after_mm3": 6240.263
+  },
+  {
+   "name": "Fillet_StepCorner_R02",
+   "type": "Fillet",
+   "volume_after_mm3": 6240.269
+  },
+  {
+   "name": "Plane_P128",
+   "type": "RefPlane",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Plane_P138",
+   "type": "RefPlane",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Sketch_RunoutA_128",
+   "type": "ProfileFeature",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Sketch_RunoutA_138pt",
+   "type": "ProfileFeature",
+   "volume_after_mm3": null
+  },
+  {
+   "name": "Loft_RunoutA_128_138",
+   "type": "Blend",
+   "volume_after_mm3": 6240.3788
+  }
+ ],
+ "checks": "each volume equals the trial 13 copy's at the same step (rollback, 0.0001 mm3); one body; 0 feature errors; What's Wrong empty; every sketch fully defined (sketch_define, volume unchanged); same after close and reopen; A. Cam, MirrorA. Cam and PX2 rebuild with What's Wrong empty (not saved)"
+}

@@ -2678,7 +2678,9 @@
    "tier": 3,
    "mode": "auto",
    "needs_sw": false,
-   "deps": [],
+   "deps": [
+    "FE-1212"
+   ],
    "tests": "tests/test_line_endings.py tests/test_fe_move.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py",
    "title": "Moving loads on the two outer plates, as on the mid plates (Gabriel 12-12): influence lines along the slots plus the fixed pivot loads, on the 12-12 CAD",
    "spec": "run2/specs/FE-MOVE3.md; docs/handoffs/FE-MOVE.md; docs/handoffs/FE-MOVE2.md; docs/handoffs/FE-COCK.md; docs/fe/CALCULIX.md",
@@ -3132,6 +3134,94 @@
     "For each: 3/4 and side renders when shooting, a 3/4 render when cocking, a pivot/latch close-up and one short GIF, on the real bow parts with a hand to scale, in docs/handles/3d/.",
     "docs/handles/3d/REAR_HANDLE_3D.md with one plain sentence per concept on how you cock and shoot, then mass, arm clearance, latch and how it is made.",
     "Nothing applied to the CAD, the twin, a test or a limit; docs/handoffs/REAR-HANDLE-3D.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "FE-AUTOREF",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py",
+   "title": "FE tools refine the mesh by themselves (Gabriel 12-13: \"Yes go ahead and have it queued\"): opt-in adaptive solve, no hand-placed tubes",
+   "spec": "run2/specs/FE-AUTOREF.md; docs/fe/CALCULIX.md; docs/handoffs/FE-CAM.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "fe.solve(..., adapt=...) loops solve / per-element error estimate / gmsh size field / re-solve until the peak in peak_in changes by 3 % or less; singular corners reported as not_converged; per-round cache; off by default, existing keys unchanged.",
+    "Kirsch hole and a known-Kt fillet converge with no hand refinement; FE-1212 trial 13's shot case and one FE-CAM case reach the hand-tuned converged peaks within 3 % at the same places, with time and memory reported.",
+    "No limit, threshold or test expectation changed; CALCULIX.md adaptive section; docs/handoffs/FE-AUTOREF.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "CAD-TOUCH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "FE-1212"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py",
+   "title": "CAD touch-ups (Gabriel 12-13): IgliCoating vs MidPlate interference, spacers black PLA, 7075 parts set to 7075, string material, limb on the TPU pad not the retainer, SolidWorks colourful display state colours every part with neighbours different",
+   "spec": "run2/specs/CAD-TOUCH.md; run2/DESIGN_LOCK.md; docs/handoffs/HANDLES.md",
+   "acceptance": [
+    "Backup zip of every saved file; IgliCoating-MidPlate interference measured and fixed (zero after); spacers black PLA; every 7075 part set to 7075-T6 with masses before/after; strings and cables with a string material and appearance; every saved file listed.",
+    "Limb presses into the TPU pad, not the limb retainer, in the CAD and in the twin: overlaps measured before and after (rest, full draw, every twin sample), zero limb-retainer overlap after.",
+    "CAD re-read into the twin; every mass/COM/inertia change over 0.5 % listed with the sims that use it, those sims re-run, old vs new shown.",
+    "Colourful display state in SolidWorks: every component coloured, no touching pair sharing a colour (listed), other display states unchanged.",
+    "docs/handoffs/CAD-TOUCH.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "HW-BUY",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Hardware shopping list (Gabriel 12-13): every trigger spring and specific hardware part, sourced Amazon > AliExpress > French > European site, substitutions where needed, grouped orders",
+   "spec": "run2/specs/HW-BUY.md; run2/DESIGN_LOCK.md; docs/handoffs/HANDLES.md; docs/handoffs/DRY-FIX.md",
+   "acceptance": [
+    "Every spring in the trigger system and every specific hardware part listed with exact spec, quantity and purpose; sims' required spring forces quoted.",
+    "Each part sourced in Gabriel's order (Amazon, AliExpress, French site, European site) with link, VAT-inclusive price, pack, shipping to France and date seen; unobtainable parts replaced by checked substitutes (function, fit, strength) with the CAD change listed, nothing applied.",
+    "French/European orders grouped to as few shops as possible with totals; docs/procurement/SHOPPING_LIST.md (purpose and mechanism per line) + shopping_list.csv; no purchase, cart, account or personal data anywhere.",
+    "A separate tools list (docs/procurement/TOOLS_LIST.md + csv): reamers, taps, insert tools and so on that the parts need, sourced the same way; string tools and his end mills left out.",
+    "docs/handoffs/HW-BUY.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-FE-TIME",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "FE-1212",
+    "FE-MOVE3",
+    "TWIN-CLEAN-UI"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py tests/test_twin_consistency.py tools/fe/test_fe.py",
+   "title": "Twin stress colours follow the loads at every moment (Gabriel 12-13): riser frozen after the shot, plates wrong during the shot, a grey zone on the right limb, and every part x phase audited",
+   "spec": "run2/specs/TWIN-FE-TIME.md; docs/handoffs/GPU-MOVE.md; docs/handoffs/FE-MOVE.md; docs/handoffs/TWIN-GAB5.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Riser colours follow its loads through after_shot and ring_down; plate colours follow their loads through the shot; both proved per sample (scale factor vs sim load).",
+    "The right limb's grey zone explained (which vertices, why) and fixed; grey only where no valid value exists, said in the panel; left and right limbs agree at the same moment.",
+    "Every FE part x every phase audited in a table (OK / frozen / wrong channel / no data) before and after; every gap fixed with an honest rule or shown as no data or approximate.",
+    "Look unchanged except colours following data; test_perf's program limit kept; docs/handoffs/TWIN-FE-TIME.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-CLEAN-UI",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py tests/test_twin_ui.py",
+   "title": "Cleaner twin interface (Gabriel 12-13): remove the engineering look, a Fusion-style view cube instead of the orthographic buttons, remove Fade support and the build picker, settings applied at startup",
+   "spec": "run2/specs/TWIN-CLEAN-UI.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Engineering look gone (button, ENGINEERING, every branch); realistic and FE colours unchanged by numbers.",
+    "A view cube (labelled faces; face, edge and corner clicks; follows the camera; home; touch-friendly) replaces the camera buttons; only the Trigger close-up button stays; camera direction after each click checked.",
+    "Fade support artefacts and the build picker removed from the interface (p2_sized shown; other builds still in the API); one plain line per build in the handoff.",
+    "Every setting (theme/background, mesh colour and the rest) applied at load as on a click; per setting, set, reload and read the scene's colours to match the control, also on a slow load and phone size.",
+    "Only tests of removed controls changed, each listed with his words quoted; test_perf limits kept; docs/handoffs/TWIN-CLEAN-UI.md with a plain summary first and ## Decisions."
    ]
   }
  ]

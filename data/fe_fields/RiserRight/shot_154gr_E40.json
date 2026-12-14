@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RiserRight#1",
- "mesh_set": "px2_2026-12-07_final",
- "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "mesh_set": "px2_2026-12-12",
+ "glb_sha256": "eaccb1adf0314ff3a39e92401973b271e44c9fdecb1e9a80af64b8e5128b2ebb",
  "n_vertices": 6379,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "92c6dc41d692db1e40bddb4732e054be69e24ca6e5b85e403140b56da2b28548",
+ "vertices_sha256": "536059484e88b19803ce853899a77a407edd91110d5fb179c2e0df36bf31856e",
  "load_case": "shot_154gr_E40",
  "case_group": "shot_peak",
  "load_applied": "release snap: full-draw bending pair (limb not yet moved) + 154 gr clamp peak along the limb: both right limbs (loads mirrored), crown 637.3 N per retainer, rear 551.4 N per flat, butt push 804.0 N per limb, through the fused retainers and holders",
@@ -1309,6 +1309,15 @@
    ]
   }
  ],
+ "tensor_order": [
+  "xx",
+  "yy",
+  "zz",
+  "xy",
+  "yz",
+  "zx"
+ ],
+ "tensor_units": "MPa",
  "governing_peak": {
   "fe_vm_MPa": 31.1,
   "fe_at_B": [
@@ -1357,15 +1366,6 @@
   "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.093
- },
- "unmasked_part_max": {
-  "vm_MPa": 99.46,
-  "at_B": [
-   -341.707,
-   -62.171,
-   23.4
-  ],
-  "n_masked_vertices": 322
  },
  "bc_regions": [
   {
@@ -1627,10 +1627,8 @@
     6207,
     6208,
     6213,
-    6223,
     6240,
     6241,
-    6253,
     6254,
     6255,
     6256,
@@ -1818,7 +1816,6 @@
     2494,
     3130,
     3811,
-    3837,
     3838,
     3839,
     3849,
@@ -1837,7 +1834,6 @@
     6188,
     6189,
     6190,
-    6196,
     6299,
     6300,
     6301,
@@ -1847,5 +1843,14 @@
     6305
    ]
   }
- ]
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 99.46,
+  "at_B": [
+   -341.707,
+   -62.171,
+   23.4
+  ],
+  "n_masked_vertices": 322
+ }
 }

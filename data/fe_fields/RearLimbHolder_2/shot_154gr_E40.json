@@ -2,8 +2,8 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "RearLimbHolder#2",
- "mesh_set": "px2_2026-12-07_final",
- "glb_sha256": "7dd9b1d614deadf648a376ab4b24f41f7fbd35c95590e19f8e70de83184da7fc",
+ "mesh_set": "px2_2026-12-12",
+ "glb_sha256": "eaccb1adf0314ff3a39e92401973b271e44c9fdecb1e9a80af64b8e5128b2ebb",
  "n_vertices": 2915,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
  "vertices_sha256": "600fb70c0ed25ff1786946c47ed4108fbbcac6284e6235339b936d9bb5c8fa2c",
@@ -56,6 +56,15 @@
    ]
   }
  ],
+ "tensor_order": [
+  "xx",
+  "yy",
+  "zz",
+  "xy",
+  "yz",
+  "zx"
+ ],
+ "tensor_units": "MPa",
  "governing_peak": {
   "fe_vm_MPa": 107.4,
   "fe_at_B": [
@@ -104,15 +113,6 @@
   "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.061
- },
- "unmasked_part_max": {
-  "vm_MPa": 101.29,
-  "at_B": [
-   -341.566,
-   -64.797,
-   27.056
-  ],
-  "n_masked_vertices": 13
  },
  "bc_regions": [
   {
@@ -520,7 +520,6 @@
     648,
     1318,
     1319,
-    1320,
     1351,
     1352,
     1353,
@@ -716,7 +715,6 @@
     1562,
     1573,
     1574,
-    1575,
     1584,
     1585,
     1586,
@@ -748,5 +746,14 @@
     1623
    ]
   }
- ]
+ ],
+ "unmasked_part_max": {
+  "vm_MPa": 101.29,
+  "at_B": [
+   -341.566,
+   -64.797,
+   27.056
+  ],
+  "n_masked_vertices": 13
+ }
 }
