@@ -616,6 +616,7 @@ export class FEStressView {
     const lf = this.limbFollows(node, payload, i) ? limbFieldAt(this.byPart[node], payload, i) : null;
     if (lf && lf.field === sum) return typeof uB === "number" ? uB * lf.scale * dispF : null;
     const sc = this.scaleFor(sum, i);
+    if (sc.status === "no_data") return null; // TWIN-FE-TIME: no valid value at this sample
     const multi = sum.scaling?.mode === "superposition" || sum.scaling?.mode === "moving";
     if (multi && this.scaleMode === "live" && typeof sc.u_peak_live === "number") return sc.u_peak_live;
     const k = typeof sc.scale === "number" && Number.isFinite(sc.scale) ? sc.scale : 1.0;
@@ -1205,6 +1206,14 @@ export class FEStressView {
       if (lf && lf.field === sum) {
         sc = { ...sc, scale: lf.scale, status: "follows_limb_strain", limb_strain_pct: lf.eps, key_strain_pct: lf.key,
           reason: `${sum.load_case} x ${lf.scale.toFixed(3)}: the sample's limb strain ${lf.eps.toFixed(4)} % over the solved state's ${lf.key.toFixed(4)} % (nearest solved state, TWIN-GAB5)` };
+      }
+      // TWIN-FE-TIME: no valid value at this sample (the sims give no load for this field here): the part keeps its own
+      // colour and the panel says why; never the field's baked reference or the last colour
+      if (sc.status === "no_data") {
+        this._restorePart(p);
+        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._state[p.node] = { kind: "refused", summary: sum, usingDmesh: false, noData: true, scaleInfo: sc, reason: sc.reason || "no data at this sample" };
+        continue;
       }
       // TWIN-GAB4: a display-only allowable (limbs: strain / 0.78 %, Gabriel 12-10) is the server's factor
       // allowable / display allowable on the shown u; the field's allowable_MPa and every check keep 0.77 %
