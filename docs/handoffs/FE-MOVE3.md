@@ -237,29 +237,57 @@ Outer-plate colours following the cocking in the twin: exported (SliderBody_OutP
    run_build took 17 min cold with the PC at 100 % CPU from other sessions) and the third at the page's own 600 s wait
    for the check. No code changed this session.
 
+20. **`moving.frame_ratio` fixed in the moving shader's row scan (session 10, 12-14), order of the plan kept.**
+   Measured first, same machine, browser selftest 9e (SwiftShader, lite level), limit 1.15 unchanged:
+   | code | frame_moving_ms | frame_plain_ms | frame_ratio | probes |
+   |---|---|---|---|---|
+   | branch as committed (bf2a6dbb) | 778.7 | 665.0 | **1.171 fail** | real 1.2e-7 to 2.7e-7, pass |
+   | row scan, first version (index bug) | 674.3 | 594.1 | 1.135 | **fail**: synthetic 0.28, real 0.009 |
+   | row scan, fixed (b4ee3705) | not measured | | | run timed out at the page's 600 s wait, PC at 100 % CPU |
+   Cause, from the data rather than a second browser run: at the lite level 9e draws the outer plates with 16,051 moving
+   vertices against FE-COCK's 2,494-vertex GLB field in the baked frame, and 57,042 of the outer plate's 64,288 vertices
+   carry fine windows (159,885 rows, up to 12 per vertex; front slot 17,398 / rear lower 4,354 / rear upper 6,912 /
+   pivot 11,400 lite rows, fixed pins 0), against 13,255 of 58,838 on the mid plate. The shader scanned every vertex's rows
+   from the first one again for each pin, and the pivot's rows come last, so the outer plates' three pins read most rows
+   three times.
+   Plan step (a), no zero-force pins: already the case. `fe_fields._moving_pins_for_sample` drops every pin whose force
+   is zero or has the wrong sign, so nothing changed there.
+   Chosen: the same kind of cut, per-vertex work with an unchanged picture. `setPins` sends the pins in rising q, and the
+   scan in `fe_moving.js` keeps its row from one pin to the next and stops at the first row starting past q. It skips only
+   rows that end before q, so before every later pin too, which means it finds the same first row as before (checked
+   offline: each vertex's rows rise in j0 on both moving fields, 0 unsorted vertices; on the synthetic grid and the real
+   9b probes in the browser). The first version advanced its start row inside the loop that read it, so it skipped rows,
+   and the synthetic probe caught it (0.28). It was fixed before commit.
+   Not needed: step (b), a coarser outer display mesh. That mesh is the FE mesh's own boundary surface
+   (`tools/fe/twin.py build_display_surface`), so coarsening it means a coarser FE mesh and a re-solve of a converged
+   study. Step (c), reversing decision 16. Alternatives: (b) and (c), as above.
+   Offline check of the fixed scan (a throwaway script in the ignored `scratch/`: an emulation of both GLSL loops on the exported j0 rows, 40 random sorted pin
+   sets of 1 to 4 pins on every 7th windowed vertex): outer plate 920,837 pin-vertex cases, 0 row mismatches, row reads
+   2,356,135 -> 1,255,477 (-47 %); mid plate 187,506 cases, 0 mismatches, 285,702 -> 195,240 (-32 %). The first version's
+   1.135 includes its skipped rows. So the fixed version's ratio has to be measured, and it is expected near 1.13 to 1.14.
+
 ## CAD follow-up
 None. Session 4 asked for an R1.1 radius at the outline corner by the front screws; the 12-12 CAD already has R1.5
 there (decision 14). The old part STEP `OneDrive/PX2/STEP/SliderBody_OutPlateV2.step` (12-04 17:48) is older than the
 SLDPRT (12-04 20:25); anything else still reading it reads the sharp corner.
 
 ## Next steps
-Session 9 (12-14): the only open item is the browser selftest's `moving.frame_ratio_ok` (decision 19). FE results,
-tables, export and every other check stand; nothing needs re-solving. Cached keys, for reuse only:
+Session 10 (12-14): decision 20. The shader row-scan fix is committed (b4ee3705), not yet measured in the browser.
+FE results, tables, export and every other check stand, and nothing needs re-solving (cache keys below).
+1. With the PC under about 80 % CPU and at least 4 GB of free commit, run alone, in the background, with a timeout of 45 min or more
+   (the browser lock can wait 18 min): `python -m pytest px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest -x -q -s -p no:cacheprovider > scratch/st.log 2>&1`.
+   The app server warms from its disk cache in about 1 min now, so no hand warm-up is needed.
+2. Read `frame_ratio`, `frame_moving_ms`, `frame_plain_ms`, `moving.synthetic.cases[].max_abs_err` (< 2e-4) and
+   `probe_full` / `probe_lite` (expected back at about 1e-7, as on bf2a6dbb), and fill the last row of decision 20's table.
+3. If the ratio is still over 1.15: step (b) is out (decision 20), so the next step is (c), reversing decision 16 (one
+   line in `fe_stress.js pickSummary`), with its explanation. The limit stays.
+4. Then `test_perf.py::test_perf_harness_desktop_and_phone` once (the shader is shared with the mid plates).
+
+Cached keys from session 9, for reuse only:
 `docs/fe/fe_move/move3_1212_ckpt.json` (station `02c10a050b1c7c43`, truths 38 `ee56cdc0fab24041`, 83
 `baf45e8bde738381`, 107 `59baafa033b0461c`, peak `c2f3396323157938`, stiffness `dae49182ec84a98c` / `fd8b5f054af05836`),
 stations cache `moving_outplate_v2`, moving texture `mv_236095576d9a`.
 
-1. Warm the server first so the test's 600 s warm-up does not run cold (run_build p2_pick took 17 min under load):
-   start `python -m uvicorn px2_twin.api.server:app --port <p>`, poll `/api/twin/run_info?build=p2_sized` then
-   `?build=p2_pick` until 200, stop that server by its PID. Run the test only when the PC is not at 100 % CPU.
-2. Measure: `python -m pytest px2_twin/web/3d/test_fe_tex.py::test_fe_tex_browser_selftest -x -q -s > scratch/st.log`
-   (background, read `moving.frame_ratio`, `frame_moving_ms`, `frame_plain_ms`). Then once with the `pickSummary`
-   moving preference in `px2_twin/web/3d/fe_stress.js` (decision 16) switched off, to confirm the outer plates cause it.
-3. If they do, options in order of least disturbance: (a) cut the outer plates' per-vertex moving work without changing
-   the picture (send no pin whose force is exactly zero; check the 9b probe still matches within 2e-4); (b) a coarser outer moving display mesh (re-export with
-   `python -m tools.fe export-all`, export self-checks unchanged, then `python -m tools.fe.mesh_edges`); (c) if neither
-   fits 1.15, decision 16 is reversed (live mode keeps FE-COCK's field, the moving one selectable by load case) and the
-   handoff says the outer plates follow the pins only on request. The 1.15 limit and the check stay as they are.
 
 Tests (session 8, 12-14): `tests/test_line_endings.py tests/test_fe_move.py` 13 passed; `px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone` passed on the committed code (decision 18); `test_fe_tex.py` not re-run this session (code unchanged since session 7's 15 passes).
 
