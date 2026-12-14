@@ -1,0 +1,52 @@
+# SEAR-BUSH: the sear roller becomes a stock DIN 179 drill bush, with nothing hardened for Gabriel to modify (12-14)
+
+His words, 12-14: "Yes, queue the 7mm bushing. It has to be studied carefully to preserve all the progress we made on
+the trigger mechanism, but trying to avoid buying expensive parts and especially me having to make or modify precision
+hardened stuff: that's not really in my abilities".
+
+Start from SEAR-BEARING (main: docs/handoffs/SEAR-BEARING.md, docs/sear_bearing/). Its variant B2 is a DIN 179 A
+4 x 7 x 8 bush as a Ø7 roller with the axle moved 0.5 mm. The latch rows match to 0.01 N, block pressure 906 → 862 MPa,
+and the creep margin is thin: worst build 3.98° against the 4° limit. **But B2 still has him cut the hardened bush from
+8 to 5 mm and lap it, and the needles are still stock 1 x 5.8 ground to 4.8 (S9). Both are exactly the precision work on
+hardened parts he can't do. This task removes both.**
+
+## 1. Every hardened part used exactly as bought
+- Roller: a DIN 179 bush (or an equivalent stock hardened ground bush) at a stock length, uncut. Look up the real stock
+  lengths for bore 4 / OD 7 (and nearby sizes, such as bore 3 / OD 6, if a length fits), from his sources.
+- Needles: a stock needle-roller length that fits inside the chosen bush, unground. For example NRA 1 x 5.8 in a 6 mm
+  long bush, or another stock Ø1 or Ø1.5 length. Check the needle count, the end clearance and C0.
+- Axle: a stock hardened dowel, at most cut roughly to length where its length is not critical.
+- If no stock width fits the current 5.2 fork slot, change the geometry instead of the part: widen the fork slot (and
+  whatever stacks with it: sear plates, cheeks, spacers) to the bush's stock width plus clearance. Say every dimension
+  that changes and why.
+
+## 2. Preserve the trigger work: the gates (all must pass, labelled simulated, hand calculation or assumed)
+- Every latch rule from TRIG-CHK1 / TRIG-CHK2 / TRIG-FIX / TRIG-NOBLOCK, re-run on the final geometry with the latch
+  twin: engagement, hold, release, trigger pull in its window, creep in 2-4°, no-block. Compare row by row with today's
+  values, in a table.
+- A full tolerance Monte Carlo at his machining tolerances (SEAR-BEARING section 4.3's gate). The creep must stay inside
+  2-4° with a real margin. B2's 0.02° isn't enough: aim for at least 0.15° worst case, and use the geometry freedom (the
+  axle position along the force line, the slot floor) to get it back. If no stock-only design reaches a margin you'd
+  defend, stop and card it with the numbers. Don't loosen the 2-4° rule.
+- Contact on the 7075 release block (Hertz, shakedown basis as TRIG-NOBLOCK), the needle set's static safety at
+  600 N (at least today's 3.19, or say why less is still enough), and the sear sections around the moved holes
+  (FE or a hand check, under the existing margins).
+- The frozen D2 nut and its contact with the sear: unchanged. The release block's working faces: unchanged.
+- Fit: the cocking lever sweep, the safety (SAFE-SOURCE's new design), and no interference in the trigger area.
+
+## 3. Apply it (he said yes)
+When every gate passes, apply it to his CAD:
+- before the first edit, zip every file you'll save to C:/PX2work/_archive/cad_backup_2026-12-14_searbush.zip and check
+  the zip;
+- edit, run interference detection on the trigger area, and save;
+- run the twin's CAD re-read for the changed parts;
+- update the trigger sims' inputs if they read the geometry (so the twin's trigger rows reflect the new roller).
+If a gate fails, apply nothing and card it with the numbers and the closest stock-only alternative.
+
+## 4. The shopping list
+Replace P22 / P23 / S9 and the old roller lines with the new stock parts (bush, needles, axle), priced from his sources
+(Amazon.fr → AliExpress → French → EU, no Amazon.de). Regenerate the Excel file. Remove every hand step on hardened parts
+from the list's instructions for this assembly.
+
+SolidWorks: check memory with mem_guard before saves (at least 1.5 GB of free commit). Don't kill anything you didn't
+start. Hand in docs/handoffs/SEAR-BUSH.md: a plain summary first (the gate table with old vs new), then ## Decisions.
