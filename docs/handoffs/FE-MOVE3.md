@@ -217,3 +217,13 @@ None for this task (session 7, 12-14). Everything is solved on the 12-12 shape, 
 reuse only: `docs/fe/fe_move/move3_1212_ckpt.json` (station `02c10a050b1c7c43`, truths 38 `ee56cdc0fab24041`, 83
 `baf45e8bde738381`, 107 `59baafa033b0461c`, peak `c2f3396323157938`, stiffness `dae49182ec84a98c` / `fd8b5f054af05836`),
 stations cache `moving_outplate_v2`, moving texture `mv_236095576d9a`.
+
+Tests (session 7): run one file at a time under a 2 GB cap (coordinator 12-14 04:22: nothing over 2 GB locally while
+CAD-TOUCH holds SolidWorks). Passed: `tests/test_line_endings.py` 4, `tests/test_fe_move.py` 8 of 9, `test_fe_tex.py` 15,
+`test_perf.py` 4, `test_va_black.py` 2, `test_view_mesh.py::test_fe_mesh_index_covers_every_target_and_files_match`
+(after `python -m tools.fe.mesh_edges` added the moving display mesh, max 0.063 mm from the twin), `tests/test_fe_cock.py`
+without its export-all test. Not run here, each over 2 GB (left to the merge suite): `test_fe_move.py::test_real_midplate_moving_export_shared_urls_and_check_file`
+(re-exports the mid plate's field, 3.2 GB), `test_fe_tex.py::test_export_all_idempotent_and_never_solves` and
+`test_fe_cock.py::test_export_all_idempotent_from_cache` (full export-all; the real export-all of session 7 ended with
+2 exported and 92 up to date), and the browser tests `test_fe_tex_browser_selftest`, `test_perf_harness_desktop_and_phone`,
+`test_black_everything`, `test_accuracy_tag`, the ones that load the page with the `pickSummary` change (decision 16).
