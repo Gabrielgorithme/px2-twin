@@ -34,7 +34,7 @@ window.__res = null; window.__p = "guard";
   const render = (buf) => { renderer.render(S.looks.scene, cam); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, buf); };
   try {
     renderer.setSize(W, H, false);
-    for (const look of ["realistic", "engineering"]) { V.setLook(look); await wait(300); await clickFe(true); V.overlays.holdOff("fe_mesh");
+    for (const look of ["realistic"]) { V.setLook(look); await wait(300); await clickFe(true); V.overlays.holdOff("fe_mesh");
       for (const idx of [0, 40, 100]) for (const az of [0, 120, 240]) { window.__p = `${look} ${idx} ${az}`;
         V.setSample(idx); S.looks.syncOutlines(S.parts);
         const off = keepPos.clone().sub(ctr).applyAxisAngle(cam.up, az * Math.PI / 180); cam.position.copy(ctr).add(off); cam.lookAt(ctr); if (az === 0) { cam.position.copy(keepPos); cam.quaternion.copy(keepQ); } cam.updateMatrixWorld();

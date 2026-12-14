@@ -332,27 +332,13 @@ def main(argv=None) -> int:
                  clicked_px=[round(v) for v in pix], selected=sel, info_panel=info, tree_highlight=tree_sel,
                  png="03_select_by_click.png")
 
-        if want(4):
-            # 4. look switch: click the Engineering button
-            mat_r = c.js(f"PX2V.S.byNode['RiserLeft#1'].mesh.material.type")
-            c.click_el("[data-look=engineering]")
-            time.sleep(0.3)
-            mat_e = c.js(f"PX2V.S.byNode['RiserLeft#1'].mesh.material.type")
-            edges = c.js("PX2V.S.parts.filter(p=>p.edges&&p.edges.visible).length")
-            bg = c.js("document.body.dataset.look")
-            c.shot(a.out / "04_look_engineering.png")
-            step("04 look switch realistic -> engineering (button click)", mat_r != mat_e and edges > 0 and bg == "engineering",
-                 realistic_material=mat_r, engineering_material=mat_e, parts_with_edges=edges, png="04_look_engineering.png")
-            c.click_el("[data-look=realistic]")
-            time.sleep(0.3)
-            back = c.js(f"PX2V.S.byNode['RiserLeft#1'].mesh.material.type")
-            step("04b look switch back to realistic", back == mat_r, material=back)
+        # 4. (look switch) removed by TWIN-CLEAN-UI: Gabriel 12-13, "remove the engineering display mode"
 
         if want(5):
             # 5. timeline: click the Trigger pull band, then contacts + forces overlays on, zoom on the latch
             # these steps compare the draft reader's frames with /api/run's raw sim samples: the page is loaded with
             # contract=draft (README "Checks"); contract v1 is checked against its payload in step 10's self-test.
-            load("?contract=draft&look=engineering&view=side&zoom=NutV2%231&pad=35&hide=A.%20Arm,SliderBody_MidPlateV2,SliderBody_OutPlateV2,MirrorSliderBody_MidPlateV2,MirrorSliderBody_OutPlateV2,SliderBody_MidPlate2,IgliCoating,HandleLeft,TriggerLeft,PlateSliderV3,2x2%20Oblong%20Slider,2x1%20Oblong%20Slider,2x1%20Oblong%20Slider%20Trimmed,3x27%20Dowel,M3x35-23")
+            load("?contract=draft&view=side&zoom=NutV2%231&pad=35&hide=A.%20Arm,SliderBody_MidPlateV2,SliderBody_OutPlateV2,MirrorSliderBody_MidPlateV2,MirrorSliderBody_OutPlateV2,SliderBody_MidPlate2,IgliCoating,HandleLeft,TriggerLeft,PlateSliderV3,2x2%20Oblong%20Slider,2x1%20Oblong%20Slider,2x1%20Oblong%20Slider%20Trimmed,3x27%20Dowel,M3x35-23")
             c.click_el("#tl-bands .band[data-phase=trigger_pull]")
             time.sleep(0.3)
             for k in ("contacts", "forces", "simlines"):
@@ -372,7 +358,7 @@ def main(argv=None) -> int:
 
         if want(6) or want(7) or want(8):
             # 6. scrub with the slider (real drag) inside the Draw band; simulated limb and string lines
-            load("?contract=draft&look=engineering&view=top&ov=frame,forces,simlines,checks,provenance")
+            load("?contract=draft&view=top&ov=frame,forces,simlines,checks,provenance")
             band = c.js("(()=>{const b=document.querySelector('#tl-bands .band[data-phase=draw]').getBoundingClientRect();return [b.left,b.right]})()")
             sl = c.js("(()=>{const b=document.getElementById('tl-slider').getBoundingClientRect();return [b.left,b.right,b.top+b.height/2]})()")
             x0 = band[0] + 3
@@ -474,7 +460,7 @@ def main(argv=None) -> int:
         if want(12):
             # 12. Return is not simulated: every value assumed, flagged; mirrored halves dashed and labelled
             # Return replayed and marked assumed is the draft reader's (contract v1 counts catch.unstow as sim, README)
-            load("?contract=draft&look=engineering&view=side&phase=return&k=0&ov=frame,simlines,checks,provenance")
+            load("?contract=draft&view=side&phase=return&k=0&ov=frame,simlines,checks,provenance")
             ret = c.js("""(()=>{const r=document.getElementById('tl-readout');return {text:r.innerText.slice(0,200),
                 simulated:r.querySelectorAll('.prov-simulated').length,assumed:r.querySelectorAll('.prov-assumed').length,
                 basis:PX2V.S.cur.frame.basis,phase:PX2V.S.cur.frame.phase}})()""")
@@ -630,7 +616,7 @@ def main(argv=None) -> int:
                 if time.time() - t_w > 600:
                     raise TimeoutError("p2_pick did not warm")
                 time.sleep(2)
-            load("?build=p2_pick&look=engineering&view=side&ov=frame,forces,provenance,stress")
+            load("?build=p2_pick&view=side&ov=frame,forces,provenance,stress")
             e0 = c.js("PX2V.S.consoleErrors.length")
             shots, states, ok16 = [], {}, True
             state_js = """(()=>{const S=PX2V.S;const i=PX2V.sampleIndex();const cam=S.parts.find(p=>p.product==='LeftCam');
@@ -655,11 +641,10 @@ def main(argv=None) -> int:
                 states[tag] = st
                 return st
 
-            # a: full draw, engineering look (flat colour map); b: the same in the realistic look (tinted PBR)
+            # a, b: full draw in the realistic look (tinted PBR; TWIN-CLEAN-UI: the engineering look is gone)
             c.js("(()=>{const S=PX2V.S;const d=S.payload.samples.map((x,i)=>[x,i]).filter(([x])=>x.phase==='draw');PX2V.setSample(d[d.length-1][1]);return true})()")
             st = snap16("16a_full_draw_engineering.png", "full_draw_engineering")
             ok16 = ok16 and st["phase"] == "draw" and st["cam"]["kind"] == "value" and st["arrows"].get("hand", 0) == 1
-            c.click_el("[data-look='realistic']")
             st = snap16("16b_full_draw_realistic.png", "full_draw_realistic")
             ok16 = ok16 and st["look"] == "realistic" and st["cam"]["kind"] == "value"
             # c: 154 gr (reference button, a real click), peak of this shot, at the stop-peak sample, cam selected

@@ -16,7 +16,8 @@ No network access: three.js r170 and its addons are vendored in `vendor/three/` 
 | `index.html` | layout, import map onto `vendor/three/` |
 | `viewer.js` | scene, part tree, orbit, picking/selection, timeline, read-outs, force hover/pin, badges, notes, self-test |
 | `polish.js` | TWIN-11: camera presets and eased moves, follow the bolt, lights, ground and soft shadow, first-load card and errors in plain words, panels and drawers, frame-time meter |
-| `looks.js` | realistic (PBR: brushed aluminium, steel, GFRP, Dyneema, iglidur, TPU) and engineering (flat colour per material class + edges) |
+| `looks.js` | the realistic look (PBR: brushed aluminium, steel, GFRP, Dyneema, iglidur, TPU), the only one since TWIN-CLEAN-UI |
+| `viewcube.js` | TWIN-CLEAN-UI: the view cube (faces, edges and corners give their views; home = hero), replaces the camera buttons except Trigger |
 | `overlays.js` | overlay registry and the default overlays (below) |
 | `cycle.js` | contract v1 reader (`readV1`, `V1_READS` field list), the VIS-01 draft adapter (fallback), timeline lookup |
 | `playback.js` | play / pause, speed, loop, keyboard; blend between two samples for drawing only |
@@ -51,7 +52,9 @@ files once. `python -m tools.mesh_pipeline` rewrites both places; `--check-mirro
 | `preset` | preset passed to `POST /api/run` (default `cad_baseline`, which matches PX2.STEP) |
 | `overrides` | URL-encoded JSON of parameter overrides, passed to `POST /api/run` as is and named in the bar and the Notes |
 | `aa` | `0` switches MSAA off (software WebGL) |
-| `look` | `realistic` \| `engineering` |
+| `look` | ignored since TWIN-CLEAN-UI (realistic is the only look) |
+| `nocube` | no view cube |
+| `slowload` | ms the run is held back (a slow start, for the startup-settings check `ws_v/a/boot_check.js`) |
 | `view` | `iso`, `side`, `top`, `front`, `rear` (fixed views, no move); without it the page opens on the **Hero** preset (TWIN-11) |
 | `shadows` | `0` switches the soft ground shadow off (it is off by itself on a software rasteriser) |
 | `zoom`, `pad` | frame the camera on a node (`NutV2#1`) with padding in mm |
@@ -103,7 +106,7 @@ them, with the CAD export's outlines (cam, limb width, plates).
 ## Shot mode on a twin build (TWIN-9)
 
 `index.html?build=p2_pick` (or `?build`, default `p2_sized` since TWIN-FIX3, was `p2_pick`) opens a twin build instead of a preset. The header's
-**Build** selector lists `data/twin/builds/` (default `p2_sized`; `p2_pick` stays listed); the **Preset** selector goes back to the preset
+the Build selector is gone (TWIN-CLEAN-UI: `?build=` still picks one, default `p2_sized`); the **Preset** selector goes back to the preset
 view, which stays the page's default without parameters (the 2D app, `?preset=`, `?overrides=`, the existing tests).
 
 - Data: `GET /api/twin/run_info?build=` (the build's checks and the bolt sim's design data) and

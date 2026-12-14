@@ -8,7 +8,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/OrbitControls.js";
 import { GLTFLoader } from "three/addons/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
-import { LookManager, ENGINEERING, realAppearance } from "./looks.js";
+import { LookManager, realAppearance } from "./looks.js";
 import { OverlayRegistry, registerDefaultOverlays, provChip, forceLabel, arrowLength, FORCE_SCALES, DEFAULT_FORCE_SCALE, MIN_ARROW_MM, NOT_SIM_COLOUR, FORCE_FAMILIES, OTHER_FAMILY, familyOf } from "./overlays.js";
 import { EffortView, effortColour, effortBands, fmtU, EFFORT_STOPS, LEGEND_TICKS, OVER_LIMIT, NO_MODEL, NO_VALUE, NO_SIM_CSS, setHatchPixelRatio, tagText } from "./effort.js";
 import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
@@ -20,7 +20,8 @@ import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
 import { ShotMode, SHOT_PHASES, REF_BOLTS_GR } from "./shot.js";
 import { hudData, renderHud, shotPoint, HUD_ROWS, DISPLAY, fmtHud } from "./hud.js";
-import { CameraRig, CAM_PRESETS, cutawayNodes, stageLights, LoadCard, plainError, wirePanels, measureFrameTime, isSmallScreen, isSoftwareRenderer, PIXEL_RATIO_CAP } from "./polish.js";
+import { ViewCube } from "./viewcube.js"; // TWIN-CLEAN-UI
+import { CameraRig, MOVE_MS, CAM_PRESETS, cutawayNodes, stageLights, LoadCard, plainError, wirePanels, measureFrameTime, isSmallScreen, isSoftwareRenderer, PIXEL_RATIO_CAP } from "./polish.js";
 import { perf } from "./perf.js";
 
 const params = new URLSearchParams(location.search);
@@ -189,6 +190,7 @@ function drawNow() {
   // LIMB-ROOT-TWIN: the limbs' root / tip fields (FE stress) and elements (mesh view); nothing while both are off
   if (S.limbRoot && (S.feStressOn || S.feMesh?.on || S.limbRoot.group.visible || S.limbRoot.meshGroup.visible)) perf.time("draw.syncLimbRoot", syncLimbRoot);
   perf.time("draw.render", () => renderer.render(scene, camera));
+  if (S.cube) S.cube.update(); // TWIN-CLEAN-UI: the cube turns with the camera (redrawn only when it turned)
   perf.time("draw.positionLabels", () => overlays.positionLabels(camera, host.clientWidth, host.clientHeight));
   S.rendered = (S.rendered || 0) + 1;
 }
@@ -241,6 +243,14 @@ function camPreset(name, ms) {
   S.view = name;
   setCutaway(name);
   return rig.fly(name, ms);
+}
+// TWIN-CLEAN-UI: a view cube click: an eased move to the whole assembly seen from `dir` (frame B, target -> camera)
+function cubeView(dir, key, ms = MOVE_MS) {
+  document.querySelectorAll("[data-cam]").forEach((b) => b.classList.remove("on"));
+  setCutaway(null);
+  S.view = `cube:${key}`;
+  rig.preset = null;
+  return rig.flyTo(rig.frameBox(bbox.clone(), dir, 0.9), `cube:${key}`, ms);
 }
 // A close-up with `cutaway` hides the parts between the camera and its focus (named in a chip over the view); any
 // other preset, or "show all", puts back exactly the parts it hid.
@@ -662,9 +672,7 @@ function select(node) {
         <tr><th>bbox max B</th><td class="mono">${b[1].map((v) => v.toFixed(2)).join(", ")} mm</td></tr>
         <tr><th>size x y z</th><td class="mono">${sz.join(" × ")} mm</td></tr>
         <tr><th>Material</th><td>${p.material_class}${p.sldmat_material ? ` (${p.sldmat_material})` : ""} ${provChip(p.material_provenance)}</td></tr>
-        <tr><th>Look</th><td class="muted">${S.look === "engineering"
-          ? `engineering: flat #${(ENGINEERING[p.material_class] ?? ENGINEERING.unassigned).toString(16).padStart(6, "0")} by material class (display choice)`
-          : `realistic: ${r.cad} · ${r.source}`}</td></tr>
+        <tr><th>Look</th><td class="muted">realistic: ${r.cad} · ${r.source}</td></tr>
         <tr><th>Faces</th><td>${p.faces}</td></tr>
       </table><div id="effort-panel">${effortPanel()}</div>`;
     syncMark(info.querySelector(".pi-name"), S.feStressOn ? partAccuracy(S.feStress, S.selected) : null); // VIEW-BLACK
@@ -679,7 +687,7 @@ function select(node) {
 // The look's materials first, then (overlay on, answer with effort) every CAD part painted by effort.js,
 // then (FE stress overlay on) parts with an exported FE field painted per vertex by fe_stress.js.
 function bgSig() {
-  const bg = (looks.bg || {})[S.look === "realistic" ? "realistic" : "engineering"];
+  const bg = (looks.bg || {}).realistic;
   return bg ? (bg.isTexture ? `tex:${bg.uuid}` : String(bg)) : "default";
 }
 
@@ -1177,8 +1185,10 @@ function pickAt(clientX, clientY) {
 }
 
 // ---------------------------------------------------------------- looks
-function setLook(look) {
-  S.look = look === "engineering" ? "engineering" : "realistic";
+// TWIN-CLEAN-UI (Gabriel 12-13: "remove the engineering display mode from the twin, I never use it"): realistic is the
+// only look. setLook stays as the one call that re-applies the look (a page that changes the background calls it).
+function setLook() {
+  S.look = "realistic";
   applyAppearance();
   if (S.anim) S.anim.setLook(S.look);
   if (S.shot) S.shot.setLook(S.look); // TWIN-GAB5: the bolt follows the look
@@ -1873,13 +1883,11 @@ async function selftest() {
   res.missing = S.errors.length;
   res.frame_check = S.manifest.frame_check.status;
   res.bbox_B = [bbox.min.toArray().map((v) => +v.toFixed(2)), bbox.max.toArray().map((v) => +v.toFixed(2))];
-  // look switch really swaps materials
+  // the realistic look (the only one since TWIN-CLEAN-UI) gives the aluminium its PBR material
   const p0 = S.parts.find((p) => p.materialClass === "aluminium");
-  setLook("engineering");
-  res.eng_material = p0.mesh.material.type;
-  res.eng_edges_visible = looks.edgeGroup.visible;
   setLook("realistic");
   res.real_material = p0.mesh.material.type;
+  res.look_buttons = document.querySelectorAll("button[data-look]").length; // TWIN-CLEAN-UI: the look toggle is gone
   res.real_env = !!scene.environment;
   // selection by name and by picking the centre of the selected part's bbox on screen
   const target = S.byNode["NutV2#1"] ? "NutV2#1" : S.parts[0].node;
@@ -1987,10 +1995,7 @@ async function selftest() {
   res.click_tree = document.querySelector("#tree li.sel")?.dataset.node ?? null;
   res.click_info = document.querySelector("#part-info .pi-name")?.innerText ?? null;
   select(null);
-  // look switch through its buttons
-  document.querySelector("[data-look=engineering]").click();
-  res.look_click_engineering = p0.mesh.material.type;
-  // scale bar readable in both looks (WCAG contrast ratio against the background; 3.0 = graphics minimum)
+  // scale bar readable (WCAG contrast ratio against the background; 3.0 = graphics minimum)
   const lum = (c) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; // THREE.Color is linear
   const contrast = () => {
     const bar = overlays.groups.frame.getObjectByName("scale-bar");
@@ -1998,10 +2003,7 @@ async function selftest() {
     const a = lum(bar.material.color), b = lum(scene.background);
     return +((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(2);
   };
-  res.scale_contrast = { engineering: contrast() };
-  document.querySelector("[data-look=realistic]").click();
-  res.look_click_realistic = p0.mesh.material.type;
-  res.scale_contrast.realistic = contrast();
+  res.scale_contrast = { realistic: contrast() };
   // overlay toggles through their checkboxes
   setU(uOfFrame(S.bands, "draw", S.bands.find((b) => b.key === "draw").n - 1));
   const tog = (k) => document.querySelector(`#overlay-toggles input[data-overlay=${k}]`);
@@ -2052,11 +2054,11 @@ async function selftest() {
   res.pass_inputs =
     res.orbit_moved_mm > 50 && res.orbit_radius_change_mm < 0.01 && res.orbit_selected_nothing &&
     res.click_selected === pickTarget && res.click_tree === pickTarget && res.click_info === pickTarget &&
-    res.look_click_engineering === res.eng_material && res.look_click_realistic === res.real_material &&
+    res.real_material === "MeshStandardMaterial" && res.look_buttons === 0 &&
     res.toggle_simlines[0] === false && res.toggle_simlines[1] === true && res.toggle_simlines[2] > 0 && res.toggle_simlines[3] === false &&
     res.toggle_provenance[1] === !res.toggle_provenance[0] && res.toggle_provenance[2] === res.toggle_provenance[0] &&
     res.slider_unreachable === 0 && res.slider_input[1] === kMid && res.slider_key[1] === kMid + 1 &&
-    res.scale_contrast.engineering >= 3 && res.scale_contrast.realistic >= 3;
+    res.scale_contrast.realistic >= 3;
   res.pass_truth =
     res.audit_no_registry === false && res.audit_missing_entry === false && res.audit_truthy_not_true === false && res.audit_true === true &&
     /not audited/.test(res.badge_missing_entry) && res.ui_validated_claims === 0 &&
@@ -2074,8 +2076,7 @@ async function selftest() {
     res.parts_loaded === res.parts_in_manifest &&
     res.missing === 0 &&
     res.frame_check === "PASS" &&
-    res.eng_material !== res.real_material &&
-    res.eng_edges_visible &&
+    res.real_material === "MeshStandardMaterial" && // TWIN-CLEAN-UI: was the engineering material and its edges
     res.selected === target &&
     res.frames_total === res.frames_expected &&
     res.draw100_hook_N === res.draw100_hook_N_run &&
@@ -3193,7 +3194,7 @@ async function selftestPolish() {
       const want = rig.poseOf(name);
       const P = CAM_PRESETS[name];
       const c = P.nodes ? boxOfNodes(P.nodes).getCenter(new THREE.Vector3()) : bbox.getCenter(new THREE.Vector3());
-      res.presets[name] = { d_pos: camera.position.distanceTo(want.pos), d_target_centre: controls.target.distanceTo(c), on: document.querySelector(`[data-cam="${name}"]`)?.classList.contains("on") };
+      res.presets[name] = { d_pos: camera.position.distanceTo(want.pos), d_target_centre: controls.target.distanceTo(c), on: document.querySelector(`[data-cam="${name}"]`)?.classList.contains("on") ?? S.view === name }; // TWIN-CLEAN-UI: presets without a button (the cube's home = hero)
     }
     // the trigger close-up's cut-away hides only parts wholly on the -Y side, never its own parts; the next preset
     // puts every one of them back
@@ -3287,6 +3288,9 @@ async function boot() {
     if (params.has("view")) setView(params.get("view"));
     else camPreset("hero", 0);
     bootStage = BUILD ? `loading build ${BUILD}` : "running the simulations";
+    // TWIN-CLEAN-UI: ?slowload=ms holds the run back that long (a slow start, like the API warming a build) so the
+    // startup settings can be checked on a slow load (ws_v/a/boot_check.js)
+    if (params.has("slowload")) await new Promise((r) => setTimeout(r, Number(params.get("slowload")) || 0));
     await loadRun();
     bootStage = "drawing the first sample";
     wireForceScale();
@@ -3295,7 +3299,6 @@ async function boot() {
       S.shot.wire(playback, setU);
       renderBands();
     }
-    document.querySelectorAll("[data-look]").forEach((b) => b.addEventListener("click", () => setLook(b.dataset.look)));
     document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
     document.querySelectorAll("[data-cam]").forEach((b) => b.addEventListener("click", () => camPreset(b.dataset.cam)));
     $("follow-bolt").addEventListener("change", (e) => {
@@ -3307,10 +3310,13 @@ async function boot() {
       if (e.target.closest(".drawer-btn, #btn-left, #btn-right, #scrim")) flushDrawers();
     });
     new MutationObserver(() => flushDrawers()).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    // TWIN-11: an eased move onto the selected part, keeping the direction the camera looks from
-    $("btn-fit-sel").addEventListener("click", () => {
-      if (S.selected) rig.flyToBox(new THREE.Box3().setFromObject(S.byNode[S.selected].mesh).expandByScalar(10));
-    });
+    // TWIN-CLEAN-UI (Gabriel 12-13: "orthographic views menu should be a little cube instead like in fusion"): the view
+    // cube replaces Hero, Side, Top, Cam, Fit and the Iso / Top / Side buttons; its home button is the hero view.
+    if (!params.has("nocube")) {
+      S.cube = new ViewCube({ host: host.parentElement || host, camera, size: SMALL ? 100 : 96,
+        onPick: (dir, key) => cubeView(dir, key), onHome: () => camPreset("hero") });
+      S.cube.update();
+    }
     // URL state, so a headless browser can reproduce any screen
     if (params.has("ov")) {
       const on = new Set(params.get("ov").split(",").filter(Boolean));
@@ -3326,7 +3332,7 @@ async function boot() {
       const hide = params.get("hide").split(",");
       S.parts.filter((p) => hide.includes(p.assembly) || hide.includes(p.product)).forEach((p) => setPartVisible(p, false));
     }
-    setLook(params.get("look") || "realistic");
+    setLook();
     let u = 0;
     if (params.has("phase")) u = uOfFrame(S.bands, params.get("phase"), Number(params.get("k") || 0));
     else if (params.has("u")) u = Number(params.get("u"));
@@ -3358,7 +3364,7 @@ async function boot() {
         if (on) rig.onBolt(boltPoint());
         return rig.follow;
       },
-      camPreset, rig, CAM_PRESETS, pickForceAt, boltPoint, stage: { shadows: stage.shadows }, shadowDirty, setPartVisible, loadMs: loadCard.ms, loadSteps: loadCard.steps.map((x) => x.text), small: SMALL,
+      camPreset, cubeView, cube: () => S.cube, rig, CAM_PRESETS, pickForceAt, boltPoint, stage: { shadows: stage.shadows }, shadowDirty, setPartVisible, loadMs: loadCard.ms, loadSteps: loadCard.steps.map((x) => x.text), small: SMALL,
       // moving: the cursor steps through the cycle, one sample per frame (every part re-placed); false: camera still
       frameTime: (n = 120, moving = true) => measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} }),
       plainError: (m) => plainError(new Error(m)),

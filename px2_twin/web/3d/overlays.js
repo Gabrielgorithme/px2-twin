@@ -293,7 +293,7 @@ function lineFrom(pts, color, width = 1, dashed = false) {
 }
 
 // The scale bar must be readable on both backgrounds (looks.js: 0x15181c and 0xf4f5f7).
-export const SCALE_BAR_COLOR = { realistic: 0xffffff, engineering: 0x111827 };
+export const SCALE_BAR_COLOR = { realistic: 0xffffff };
 
 function dot(pos, color, r = 1.2) {
   const m = new THREE.Mesh(
@@ -580,7 +580,7 @@ export function registerDefaultOverlays(reg) {
       const z = ctx.groundZ ?? -210;
       // below and beside the scale bar (y -110, z ground) so the two labels never overlap in any view
       const at = [-350, -135, z - 15];
-      const la = forceArrow(at, [1, 0, 0], lg.length_mm, ctx.look === "engineering" ? 0x111827 : 0xffffff);
+      const la = forceArrow(at, [1, 0, 0], lg.length_mm, 0xffffff);
       la.name = "force-legend";
       la.userData.N = lg.N;
       api.group.add(la);
@@ -642,7 +642,7 @@ export function registerDefaultOverlays(reg) {
       const lg = legendFor(scale);
       const z = ctx.groundZ ?? -210;
       const at = [-350, -135, z - 15];
-      const la = setArrow(api.arrow(0, "legend"), at, [1, 0, 0], lg.length_mm, ctx.look === "engineering" ? 0x111827 : 0xffffff);
+      const la = setArrow(api.arrow(0, "legend"), at, [1, 0, 0], lg.length_mm, 0xffffff);
       la.name = "force-legend";
       la.userData.N = lg.N;
       api.addLabel([at[0] + lg.length_mm + 3, at[1], at[2]], `${lg.N} N`, "scale");

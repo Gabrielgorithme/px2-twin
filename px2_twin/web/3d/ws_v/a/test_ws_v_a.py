@@ -37,8 +37,13 @@ def test_page_keeps_every_control_of_the_workstation():
     # the old layout's containers are the only ids that may go (the stage, rails and tray replace them)
     gone = ids_ws - ids_a
     assert gone <= {"ws-sub", "ws-view-src"}, sorted(gone)
-    for sel in ('data-look="realistic"', 'data-look="engineering"', 'data-view="iso"', 'data-view="top"', 'data-view="side"',
-                'data-cam="hero"', 'data-cam="side"', 'data-cam="top"', 'data-cam="trigger"', 'data-cam="cam"',
+    # TWIN-CLEAN-UI (Gabriel 12-13): "remove the "engineering" display mode", "orthographic views menu should be a little
+    # cube instead like in fusion", "Trigger close up button I really want to keep, but that's the only one I use", and
+    # the build picker ("I'm not sure if I need it"): those controls are gone from both pages; the cube is drawn by viewer.js
+    for sel in ('data-look=', 'data-view=', 'data-cam="hero"', 'data-cam="side"', 'data-cam="top"', 'data-cam="cam"',
+                'id="btn-fit-sel"', 'id="build-3d"'):
+        assert sel not in page and sel not in ws, sel
+    for sel in ('data-cam="trigger"',
                 'data-drawer="left"', 'data-drawer="right"', 'href="/panels"', "present=trigger", "present=shot", "present=45", "record"):
         assert sel in page, sel
 

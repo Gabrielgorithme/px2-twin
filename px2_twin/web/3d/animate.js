@@ -1015,10 +1015,7 @@ export class Animator {
     const key = `${this.look}:${sim}`;
     this._tm ||= {};
     if (!this._tm[key]) {
-      const realistic = this.look === "realistic";
-      const m = realistic
-        ? new THREE.MeshStandardMaterial({ color: new THREE.Color(0.93, 0.93, 0.9), metalness: 0, roughness: 0.85, side: THREE.DoubleSide })
-        : new THREE.MeshLambertMaterial({ color: 0xf2a33a, side: THREE.DoubleSide });
+      const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(0.93, 0.93, 0.9), metalness: 0, roughness: 0.85, side: THREE.DoubleSide });
       if (!sim) {
         m.transparent = true;
         m.opacity = 0.4;
@@ -1031,7 +1028,7 @@ export class Animator {
   }
 
   setLook(look) {
-    this.look = look === "engineering" ? "engineering" : "realistic";
+    this.look = "realistic"; // TWIN-CLEAN-UI: the only look
     this.restyleCords();
   }
 

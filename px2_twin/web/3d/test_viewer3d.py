@@ -248,13 +248,14 @@ def test_viewer_selftest_in_headless_browser(tmp_path, twin_server):
     assert res["orbit_moved_mm"] > 50 and res["orbit_radius_change_mm"] < 0.01, "pointer drag must orbit the camera"
     assert res["orbit_selected_nothing"] is True, "a drag is not a click"
     assert res["click_selected"] == res["click_tree"] == res["click_info"] == res["click_target"], "click must pick the part"
-    assert res["look_click_engineering"] != res["look_click_realistic"]
+    # TWIN-CLEAN-UI (Gabriel 12-13: "remove the "engineering" display mode from the twin, I never use it"): no look toggle
+    assert res["real_material"] == "MeshStandardMaterial" and res["look_buttons"] == 0
     assert res["toggle_simlines"][0] is False and res["toggle_simlines"][1] is True and res["toggle_simlines"][2] > 0 \
         and res["toggle_simlines"][3] is False, "overlay checkbox must show and hide its overlay"
     assert res["toggle_provenance"] == [False, True, False]
     assert res["slider_unreachable"] == 0 and res["slider_input"][1] == res["slider_input"][2]
     assert res["slider_key"][1] == res["slider_key"][2]
-    assert res["scale_contrast"]["engineering"] >= 3 and res["scale_contrast"]["realistic"] >= 3
+    assert res["scale_contrast"]["realistic"] >= 3  # TWIN-CLEAN-UI: the engineering look is gone
     # truthfulness
     assert res["audit_no_registry"] is False and res["audit_missing_entry"] is False
     assert res["audit_truthy_not_true"] is False and res["audit_true"] is True

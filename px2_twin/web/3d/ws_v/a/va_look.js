@@ -8,11 +8,18 @@
 //   - VIEW-BLACK (Gabriel 12-08, OLED): Black is Dark with every background at true black (#000000): page, panels,
 //     3D viewport, 2D figure paper (ws/theme.js PAPER_BLACK). The body carries both va-dark and va-black, so every
 //     dark rule applies and a.css swaps only the surfaces.
-//   - GPU-3, three FE picture choices under Colour, all off by default (Gabriel 12-09: the look is locked at tag
-//     twin-look-2026-12-09, any visual change is an option): "Fade support artefacts" (the FE model's held faces,
-//     exporter bc_regions, drawn faded toward grey, never hidden), "Smooth band edges" (half a pixel of blend each side
+//   - GPU-3, FE picture choices under Colour, off by default (Gabriel 12-09: the look is locked at tag
+//     twin-look-2026-12-09, any visual change is an option): "Smooth band edges" (half a pixel of blend each side
 //     of a band edge) and "Legend-true colours" (FE colours unlit and not tone mapped, so a pixel is its legend swatch).
-//     Remembered ("px2.va.feheld", "px2.va.feedge", "px2.va.fetrue").
+//     Remembered ("px2.va.feedge", "px2.va.fetrue"). TWIN-CLEAN-UI (Gabriel 12-13: "Fade support interface I'm not
+//     sure I'm interested in that either, the interface should be clean"): the "Fade support artefacts" row is gone
+//     (its default was off, so the picture is unchanged; fe_stress.js keeps setFadeHeld for the FE self-check).
+//   - TWIN-CLEAN-UI (Gabriel 12-13: "at startup the settings aren't respected ... gets only updated when I click the
+//     option again"): applyAll() runs every setter with the current choice, the same code as a click. Before, the
+//     page applied the saved choices once, after waiting at most 60 s for the viewer and the workstation; on a slow
+//     load (the API warming a build) the setters ran before the viewer existed and did nothing, and the workstation's
+//     light background then replaced the theme's. Now applyAll() runs at load and again at each readiness step
+//     (viewer ready, workstation ready), and the workstation leaves the background to this page (LookManager.bgOwner).
 // Both choices are remembered in localStorage ("px2.va.theme", "px2.va.colour"). ?theme=dark|black|light and
 // ?colour=effort|materials override them for one visit (screenshots, links) without being remembered.
 import * as THREE from "three";
@@ -22,7 +29,6 @@ const KEY_THEME = "px2.va.theme";
 const KEY_COLOUR = "px2.va.colour";
 const KEY_MESHEDGE = "px2.va.meshedge"; // TWIN-GAB4
 const KEY_OUTLINES = "px2.va.outlines"; // TWIN-EDGE
-const KEY_FEHELD = "px2.va.feheld"; // GPU-3
 const KEY_FETRUE = "px2.va.fetrue"; // GPU-3
 const KEY_FEEDGE = "px2.va.feedge"; // GPU-3
 const params = new URLSearchParams(location.search);
@@ -33,7 +39,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: not remembered */ } },
 };
 
-export const look = { theme: "light", colour: "effort", fescale: "margin", mesh: "off", meshedge: "auto", outlines: "on", feheld: "off", feedge: "off", fetrue: "off", lightBg: null, darkBg: null, blackBg: null };
+export const look = { theme: "light", colour: "effort", fescale: "margin", mesh: "off", meshedge: "auto", outlines: "on", feedge: "off", fetrue: "off", lightBg: null, darkBg: null, blackBg: null };
 
 function gradientTex(top, bottom) {
   const c = document.createElement("canvas");
@@ -73,9 +79,10 @@ export function setTheme(t, remember = false) {
   const V = window.PX2V;
   const L = V?.S?.looks;
   if (L) {
-    if (!look.lightBg) look.lightBg = L.bg || null; // the workstation's light ramp (ws/workstation.js lightViewport)
-    if (!look.darkBg) { const d = gradientTex("#2a2f36", "#121519"); look.darkBg = { realistic: d, engineering: d }; }
-    if (!look.blackBg) { const k = gradientTex("#000000", "#000000"); look.blackBg = { realistic: k, engineering: k }; } // VIEW-BLACK
+    L.bgOwner = "va"; // TWIN-CLEAN-UI: the workstation's lightViewport no longer replaces the theme's background
+    if (!look.lightBg) { const l = gradientTex("#fbfcfd", "#dde1e6"); look.lightBg = { realistic: l }; } // the workstation's light ramp, same stops
+    if (!look.darkBg) { const d = gradientTex("#2a2f36", "#121519"); look.darkBg = { realistic: d }; }
+    if (!look.blackBg) { const k = gradientTex("#000000", "#000000"); look.blackBg = { realistic: k }; } // VIEW-BLACK
     L.bg = look.theme === "black" ? look.blackBg : look.theme === "dark" ? look.darkBg : look.lightBg;
     V.setLook?.(V.S.look);
     V.requestDraw?.();
@@ -95,8 +102,6 @@ export function setColour(c, remember = false) {
   // TWIN-GAB4: the FE mesh follows the mode (overlays.js followsMode): show its new state on the Mesh row
   const meshNow = V.overlays.state.fe_mesh?.enabled ? "on" : "off";
   if (meshNow !== look.mesh) { look.mesh = meshNow; markMesh(); }
-  // a render with the real materials: the realistic look (the engineering look is flat colour by class)
-  if (look.colour === "materials" && V.S.look !== "realistic") V.setLook("realistic");
 }
 
 // VIEW-MESH: the solved FE mesh edges (fe_mesh.js), off by default and not remembered: the mesh files are fetched
@@ -143,17 +148,7 @@ export function setOutlines(v, remember = false) {
   V.requestDraw?.();
 }
 
-// GPU-3: fade the FE model's held faces / smooth band edges / legend-true FE colours (all off by default)
-export function setFeHeld(v, remember = false) {
-  look.feheld = v === "on" || v === "1" ? "on" : "off";
-  mark("feheld", look.feheld);
-  if (remember) store.set(KEY_FEHELD, look.feheld);
-  const V = window.PX2V;
-  if (!V?.S?.feStress) return;
-  V.S.feStress.setFadeHeld(look.feheld === "on");
-  V.refreshEffort?.();
-  V.requestDraw?.();
-}
+// GPU-3: smooth band edges / legend-true FE colours (both off by default)
 export function setFeEdge(v, remember = false) {
   look.feedge = v === "on" || v === "1" ? "on" : "off";
   mark("feedge", look.feedge);
@@ -208,8 +203,6 @@ export function initLookUi() {
     seg("Mesh", "mesh", [["off", "Off", "no FE mesh"],
       ["on", "Auto", "the solved FE mesh's outer element edges on every part with an FE field (CalculiX C3D10 corner edges), like Ansys Show Mesh; light edges on Dark and Black, dark edges on Light. Loaded when turned on; on when you enter FE stress, off when you leave it"],
       ["black", "Black", "the FE mesh in black edges (colour remembered)"], ["white", "White", "the FE mesh in white edges (colour remembered)"]], look.mesh, setMesh),
-    seg("Fade support artefacts", "feheld", [["off", "Off", "FE stress: held faces in full colour"],
-      ["on", "On", "FE stress: the model's held faces (supports) drawn faded, values kept (remembered)"]], look.feheld, setFeHeld),
     seg("Smooth band edges", "feedge", [["off", "Off", "FE stress: hard band edges"],
       ["on", "On", "FE stress: band edges blended over one pixel (remembered)"]], look.feedge, setFeEdge),
     seg("Legend-true colours", "fetrue", [["off", "Off", "FE stress lit like the other parts"],
@@ -218,25 +211,57 @@ export function initLookUi() {
   ];
   if (pop) for (const r of rows) pop.insertBefore(r, first);
   const t = params.get("theme") || store.get(KEY_THEME) || "light";
-  setTheme(t, false);
+  setTheme(t, false); // the theme class at once (no light flash); bootLook applies the rest
   mark("colour", look.colour);
   mark("fescale", look.fescale); // TWIN-GAB5
   markMesh(); // VIEW-MESH, TWIN-GAB4 edge colour, TWIN-GAB5 one row
 }
 
-// after the viewer and the workstation are ready
+// TWIN-CLEAN-UI: every kept setting through its own setter, as a click does (not remembered again: it already is).
+// Safe to run any number of times: each setter is idempotent and reads the current choice from `look`.
+export function applyAll() {
+  setTheme(look.theme, false);
+  setColour(look.colour, false);
+  setMeshEdge(look.meshedge, false);
+  setMesh(look.mesh, false);
+  setFeScale(look.fescale);
+  setOutlines(look.outlines, false);
+  setFeEdge(look.feedge, false);
+  setFeTrue(look.fetrue, false);
+  applied.n++;
+}
+export const applied = { n: 0, steps: [] };
+
+// the saved (or URL) choices into `look`, then applyAll() now and at each readiness step of the page: the viewer
+// (PX2V.ready), the workstation (wsReady). Called by a.js at once, without waiting for either.
+let booted = false;
 export function bootLook() {
-  setTheme(look.theme, false); // the 3D background, now that the viewer exists
-  const c = params.get("fe") === "1" ? "fe" : params.get("colour") || store.get(KEY_COLOUR) || "effort";
-  setColour(c, false);
-  if (params.get("femesh") === "1") setMesh("on"); // VIEW-MESH
-  if (params.get("femesh") === "0") setMesh("off"); // TWIN-GAB4: the FE view without its mesh
-  setMeshEdge(params.get("meshedge") || store.get(KEY_MESHEDGE) || "auto", false);
-  if (params.get("fescale") === "weak") setFeScale("weak"); // TWIN-GAB5
-  setOutlines(params.get("outlines") || store.get(KEY_OUTLINES) || "on", false);
-  setFeHeld(store.get(KEY_FEHELD) || "off", false);
-  setFeEdge(store.get(KEY_FEEDGE) || "off", false);
-  setFeTrue(store.get(KEY_FETRUE) || "off", false);
+  if (booted) return;
+  booted = true;
+  look.colour = params.get("fe") === "1" ? "fe" : params.get("colour") || store.get(KEY_COLOUR) || "effort";
+  look.meshedge = params.get("meshedge") || store.get(KEY_MESHEDGE) || "auto";
+  if (params.get("fescale") === "weak") look.fescale = "weak"; // TWIN-GAB5
+  look.outlines = params.get("outlines") || store.get(KEY_OUTLINES) || "on";
+  look.feedge = store.get(KEY_FEEDGE) || "off";
+  look.fetrue = store.get(KEY_FETRUE) || "off";
+  const meshParam = params.get("femesh"); // VIEW-MESH / TWIN-GAB4: ?femesh=1 | 0, once the viewer can show it
+  let sig = "";
+  const step = () => {
+    const V = window.PX2V;
+    const s = `${!!V?.ready}|${body.dataset.wsReady || ""}`;
+    if (s !== sig) {
+      sig = s;
+      if (V?.ready) {
+        // the FE mesh follows the colour mode (overlays.js followsMode): read its state from the viewer
+        look.mesh = V.overlays?.state?.fe_mesh?.enabled ? "on" : "off";
+        if (meshParam === "1" || meshParam === "0") look.mesh = meshParam === "1" ? "on" : "off";
+      }
+      applyAll();
+      applied.steps.push(s);
+    }
+    if (!(V?.ready && body.dataset.wsReady) && !V?.error) setTimeout(step, 100);
+  };
+  step();
   document.getElementById("overlay-toggles")?.addEventListener("change", () => setTimeout(follow, 0));
 }
 

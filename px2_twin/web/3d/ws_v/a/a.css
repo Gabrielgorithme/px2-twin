@@ -389,3 +389,16 @@ body.va.va-dark .va-perf-actions button, body.va.va-dark .va-perf-close, body.va
 @media (max-width: 767px) {
   body.va .va-perf-modal { top: 8px; max-height: calc(100vh - 16px); }
 }
+
+/* TWIN-CLEAN-UI: the view cube under the top bar, left of the right rail (the cut-away chip moves left of it) */
+body.va #viewcube { position: fixed; top: calc(var(--topH) + 10px); right: calc(var(--rw) + var(--edge) * 2 + 4px); z-index: 6; }
+body.va #cutaway { right: calc(var(--rw) + var(--edge) * 2 + 120px); }
+body.va.va-dark #viewcube { --cube-face: rgba(43, 49, 56, .94); --cube-line: #6b7480; --cube-ink: #e6e9ed; --cube-hot: rgba(77, 163, 255, .35); }
+body.va.va-dark #viewcube .cube-home { background: #2b3138; color: #e6e9ed; border-color: #4a525c; }
+body.va.va-black #viewcube { --cube-face: rgba(16, 17, 19, .96); }
+body.va.va-black #viewcube .cube-home { background: #101113; }
+body.va.present #viewcube { display: none; }
+@media (max-width: 767px) {
+  body.va #viewcube { position: absolute; top: 8px; right: 12px; }
+  body.va #cutaway { right: auto; }
+}

@@ -1086,9 +1086,7 @@ export class FEStressView {
   // One FE material (look, mode, flat): the parts' and LIMB-ROOT-TWIN's overlay share this code, so the same key
   // gives the same shader program (no extra program when the limb root / tip fields are on).
   _newMat(look, mode, flat) {
-    const base = look === "engineering"
-      ? new THREE.MeshLambertMaterial({ color: 0xffffff, side: THREE.DoubleSide, flatShading: !!flat })
-      : new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide, flatShading: !!flat });
+    const base = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.15, roughness: 0.55, envMapIntensity: 0.45, side: THREE.DoubleSide, flatShading: !!flat });
     base.userData = { look, feStress: true, flatShading: !!flat };
     base.toneMapped = !this.legendTrue;
     if (this.legendTrue) setFeDefine(base, "FE_TRUE", true);
