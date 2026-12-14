@@ -573,7 +573,7 @@ export class FEStressView {
   setEdgeAA(on) {
     this.edgeAA = !!on;
     const v = this.edgeAA && !feCheckPage() ? 1 : 0;
-    for (const m of this.mats.values()) { m.userData.fe.uFeEdgeAA.value = v; setFeDefine(m, "FE_EDGE", v === 1); }
+    for (const m of this.mats.values()) { m.userData.fe.uFeEdgeAA.value = v; if (setFeDefine(m, "FE_EDGE", v === 1)) m.dispose(); }
   }
 
   // TWIN-GAB5 (Gabriel 12-12): "a display mode that shows the color relative to max stress for each part, so even the
@@ -630,12 +630,16 @@ export class FEStressView {
 
   // Legend-true colours: unlit FE colour and no tone mapping. toneMapped is part of three's program key, so turning it
   // on or off compiles each FE material once (on the switch, never per sample).
+  // TWIN-FE-TIME: a material whose switch changed is disposed, so three.js frees the variant it no longer draws (it keeps
+  // every program a material compiled until dispose): a toggled page holds the same FE programs as before the toggle
+  // (3 at a shot sample: px2-fe-1, px2-fe-1m, px2-fe-2), not one more per variant (10, then 14 after the edge toggle).
   setLegendTrue(on) {
     this.legendTrue = !!on;
     for (const m of this.mats.values()) {
       m.userData.fe.uFeTrue.value = this.legendTrue ? 1 : 0;
-      setFeDefine(m, "FE_TRUE", this.legendTrue);
-      if (m.toneMapped === this.legendTrue) { m.toneMapped = !this.legendTrue; m.needsUpdate = true; }
+      let changed = setFeDefine(m, "FE_TRUE", this.legendTrue);
+      if (m.toneMapped === this.legendTrue) { m.toneMapped = !this.legendTrue; m.needsUpdate = true; changed = true; }
+      if (changed) m.dispose();
     }
   }
 
