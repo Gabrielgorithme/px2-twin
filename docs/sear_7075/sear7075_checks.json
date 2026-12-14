@@ -1,0 +1,491 @@
+{
+ "materials": {
+  "4140": {
+   "Sy": 655.0,
+   "Su": 1000.0,
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.85,
+   "H_MPa": 2900.0,
+   "src": "4140 Q&T 28-32 HRC, Sy 655 (DESIGN_LOCK / TRIG-FIX assumed); HV ~300 -> H 2.9 GPa"
+  },
+  "7075": {
+   "Sy": 503.0,
+   "Sy_min": 460.0,
+   "Su": 572.0,
+   "Su_min": 540.0,
+   "E": 71700.0,
+   "nu": 0.33,
+   "rho": 2.81,
+   "H_MPa": 1470.0,
+   "bearing": 250.0,
+   "shear": 290.4071854023818,
+   "src": "7075-T6/T651 typical Sy 503 / Su 572 / E 71.7 GPa / 150 HB (ASM Handbook vol. 2, MatWeb; the project's al_Sy, docs/fe/trig/loads.py); guaranteed minimum for T651 plate 6-12.5 mm Rp0.2 460 / Rm 540 (EN 485-2); bearing allowable 250 (R9b, TRIG-FIX)"
+  }
+ },
+ "fatigue_model": {
+  "sf": 1466.0,
+  "b": -0.143,
+  "ka": 0.838,
+  "R": 0,
+  "mean_stress": "SWT",
+  "smax_allow_1e5": 303.3,
+  "smax_allow_2e4": 381.8,
+  "Kt_pin": 3.0,
+  "fretting_factor": 1.5
+ },
+ "rows": [
+  {
+   "check": "cheek root bending at the nose dowel (R9d), 600 N +3 %",
+   "kind": "static",
+   "steel_MPa": 169.538,
+   "al_MPa": 169.538,
+   "limit_4140": 655.0,
+   "limit_7075": 503.0,
+   "u_4140": 0.259,
+   "u_7075": 0.337,
+   "pass_7075": true,
+   "b2": "same (B2 does not move the nose dowel or N_ns)",
+   "note": "TRIG-CHK2 164.6 MPa at N_ns 1011.5 N; vs EN min 460: u 0.37",
+   "label": "assumed (hand, simulated load)"
+  },
+  {
+   "check": "nose-dowel hole bearing, 2 cheeks x 1.75 (R9b)",
+   "kind": "static",
+   "steel_MPa": 96.82000000000001,
+   "al_MPa": 96.82000000000001,
+   "limit_4140": 250.0,
+   "limit_7075": 250.0,
+   "u_4140": 0.387,
+   "u_7075": 0.387,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "TRIG-CHK2 94.0 MPa",
+   "label": "assumed"
+  },
+  {
+   "check": "lock-pin hole bearing, centre plate 7.0",
+   "kind": "static",
+   "steel_MPa": 77.0,
+   "al_MPa": 77.0,
+   "limit_4140": 250.0,
+   "limit_7075": 250.0,
+   "u_4140": 0.308,
+   "u_7075": 0.308,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "TRIG-CHK2 77 MPa (812 N)",
+   "label": "assumed"
+  },
+  {
+   "check": "lock-pin hole bearing, each cheek 1.75 (double shear, 406 N)",
+   "kind": "static",
+   "steel_MPa": 154.7,
+   "al_MPa": 154.7,
+   "limit_4140": 250.0,
+   "limit_7075": 250.0,
+   "u_4140": 0.619,
+   "u_7075": 0.619,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "not in TRIG-CHK2's table: added here",
+   "label": "assumed"
+  },
+  {
+   "check": "lock-pin tear-out",
+   "kind": "static",
+   "steel_MPa": 37.0,
+   "al_MPa": 37.0,
+   "limit_4140": 378.1644263192049,
+   "limit_7075": 290.4071854023818,
+   "u_4140": 0.098,
+   "u_7075": 0.127,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "TRIG-CHK2 37 MPa",
+   "label": "assumed"
+  },
+  {
+   "check": "pivot boss wall 1.525: lug net x Kt 3",
+   "kind": "static",
+   "steel_MPa": 134.0,
+   "al_MPa": 134.0,
+   "limit_4140": 655.0,
+   "limit_7075": 503.0,
+   "u_4140": 0.205,
+   "u_7075": 0.266,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "TRIG-CHK2 45 x 3",
+   "label": "assumed"
+  },
+  {
+   "check": "pivot bore bearing, average over 10.5",
+   "kind": "static",
+   "steel_MPa": 45.0,
+   "al_MPa": 45.0,
+   "limit_4140": 250.0,
+   "limit_7075": 250.0,
+   "u_4140": 0.18,
+   "u_7075": 0.18,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "1430 N / (3 x 10.5)",
+   "label": "assumed"
+  },
+  {
+   "check": "roller lug ring 1.0 x fork walls 0.9: net x Kt 3",
+   "kind": "static",
+   "steel_MPa": 316.7,
+   "al_MPa": 316.7,
+   "limit_4140": 655.0,
+   "limit_7075": 503.0,
+   "u_4140": 0.484,
+   "u_7075": 0.63,
+   "pass_7075": true,
+   "b2": "ring 1.5 (lug R2.5): 211 MPa, u 0.42",
+   "note": "TRIG-CHK2 106 x 3; +50 %% overload 476 (7075 u 0.95)",
+   "label": "assumed"
+  },
+  {
+   "check": "fork wall bearing on the \u00d82 axle",
+   "kind": "static",
+   "steel_MPa": 105.7,
+   "al_MPa": 105.7,
+   "limit_4140": 250.0,
+   "limit_7075": 250.0,
+   "u_4140": 0.423,
+   "u_7075": 0.423,
+   "pass_7075": true,
+   "b2": "same (same axle, same N_st)",
+   "note": "TRIG-FIX 105.7",
+   "label": "assumed"
+  },
+  {
+   "check": "upper cheek peak (3D FE, broad zone), 600 N",
+   "kind": "static",
+   "steel_MPa": 469.2,
+   "al_MPa": 472.2,
+   "limit_4140": 655.0,
+   "limit_7075": 503.0,
+   "u_4140": 0.716,
+   "u_7075": 0.939,
+   "pass_7075": true,
+   "b2": "unchanged (cheek)",
+   "note": "fine mesh (FE-TRIG 469.2 converged +4.6 %); x1.03 envelope: 7075 486; vs EN min 460: u 1.06",
+   "label": "simulated (FE, tie mode)"
+  },
+  {
+   "check": "centre plate peak (3D FE), 600 N",
+   "kind": "static",
+   "steel_MPa": 299.5,
+   "al_MPa": 253.9,
+   "limit_4140": 655.0,
+   "limit_7075": 503.0,
+   "u_4140": 0.457,
+   "u_7075": 0.505,
+   "pass_7075": true,
+   "b2": "unchanged (cheek)",
+   "note": "mid mesh",
+   "label": "simulated (FE, tie mode)"
+  },
+  {
+   "check": "fork lug (3D FE), 600 N",
+   "kind": "static",
+   "steel_MPa": 221.5,
+   "al_MPa": 216.9,
+   "limit_4140": 655.0,
+   "limit_7075": 503.0,
+   "u_4140": 0.338,
+   "u_7075": 0.431,
+   "pass_7075": true,
+   "b2": "lug ring 1.0 -> 1.5: lower",
+   "note": "mid mesh",
+   "label": "simulated (FE, tie mode)"
+  },
+  {
+   "check": "pivot bore, cheek interior, pin in contact, 600 N",
+   "kind": "static",
+   "steel_MPa": 473.5,
+   "al_MPa": 473.5,
+   "limit_4140": 655.0,
+   "limit_7075": 503.0,
+   "u_4140": 0.723,
+   "u_7075": 0.941,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "FE-TRIG pin-contact 473.5 (527.9 first element layer, upper bound: 7075 u 1.05); not re-solved for 7075: a softer bore spreads the contact, so the steel value is an upper bound (assumed)",
+   "label": "simulated (FE-TRIG, steel) / assumed for 7075"
+  },
+  {
+   "check": "cheeks: largest max principal (3D FE, smooth), 517 N",
+   "kind": "fatigue",
+   "steel_MPa": 246.8,
+   "al_MPa": 189.5,
+   "limit_4140": 1000000000.0,
+   "limit_7075": 303.28134496110965,
+   "u_4140": 0.0,
+   "u_7075": 0.625,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "life 2.7e+06 cycles (2e4 allowable 382); at 375 N real 137 MPa, life 2.5e+07",
+   "label": "simulated (FE) / assumed S-N"
+  },
+  {
+   "check": "centre plate: largest max principal (3D FE), 517 N",
+   "kind": "fatigue",
+   "steel_MPa": 212.2,
+   "al_MPa": 221.8,
+   "limit_4140": 1000000000.0,
+   "limit_7075": 303.28134496110965,
+   "u_4140": 0.0,
+   "u_7075": 0.731,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "life 8.9e+05 cycles (2e4 allowable 382); at 375 N real 161 MPa, life 8.4e+06",
+   "label": "simulated (FE) / assumed S-N"
+  },
+  {
+   "check": "nose-dowel hole, cheek net (W 6.6, t 1.75), pressed dowel, 517 N, Kt 3 x fretting 1.5",
+   "kind": "fatigue",
+   "steel_MPa": null,
+   "al_MPa": 311.5,
+   "limit_4140": null,
+   "limit_7075": 303.28134496110965,
+   "u_4140": null,
+   "u_7075": 1.027,
+   "pass_7075": false,
+   "b2": "same",
+   "note": "net 69.2 MPa; life 8.3e+04 cycles; without fretting factor 208 MPa",
+   "label": "assumed (hand)"
+  },
+  {
+   "check": "lock-pin hole, cheek net (W 4.6, t 1.75), 406 N x 0.86, 517 N, Kt 3 x fretting 1.5",
+   "kind": "fatigue",
+   "steel_MPa": null,
+   "al_MPa": 290.2,
+   "limit_4140": null,
+   "limit_7075": 303.28134496110965,
+   "u_4140": null,
+   "u_7075": 0.957,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "net 64.5 MPa; life 1.4e+05 cycles; without fretting factor 193 MPa",
+   "label": "assumed (hand)"
+  },
+  {
+   "check": "roller lug ring, net 2 x 1.0 x 0.9 per wall, pressed axle, 517 N, Kt 3 x fretting 1.5",
+   "kind": "fatigue",
+   "steel_MPa": null,
+   "al_MPa": 409.4,
+   "limit_4140": null,
+   "limit_7075": 303.28134496110965,
+   "u_4140": null,
+   "u_7075": 1.35,
+   "pass_7075": false,
+   "b2": "ring 1.5: 273 MPa, u 0.90",
+   "note": "net 91.0 MPa; life 1.2e+04 cycles; without fretting factor 273 MPa",
+   "label": "assumed (hand)"
+  },
+  {
+   "check": "pivot boss wall 1.525, lug net (turning pin, no fretting factor), 517 N, Kt 3",
+   "kind": "fatigue",
+   "steel_MPa": null,
+   "al_MPa": 116.3,
+   "limit_4140": null,
+   "limit_7075": 303.28134496110965,
+   "u_4140": null,
+   "u_7075": 0.383,
+   "pass_7075": true,
+   "b2": "same",
+   "note": "net 38.8 MPa; life 8.1e+07 cycles; without fretting factor 116 MPa",
+   "label": "assumed (hand)"
+  }
+ ],
+ "wear_pivot": {
+  "p_MPa_517": 99.0,
+  "p_MPa_375": 71.8,
+  "slide_per_shot_mm": 0.31,
+  "sear_rotation_under_load_deg_bound": 11.9,
+  "label": "assumed (Archard V = k F s / H, k order of magnitude: Rabinowicz / Hutchings tables)",
+  "cases": [
+   {
+    "shots": 20000.0,
+    "material": "7075",
+    "condition": "greased",
+    "k": 1e-05,
+    "depth_mm_517": 0.0042,
+    "depth_mm_375": 0.003
+   },
+   {
+    "shots": 20000.0,
+    "material": "7075",
+    "condition": "dry",
+    "k": 0.0001,
+    "depth_mm_517": 0.0418,
+    "depth_mm_375": 0.0303
+   },
+   {
+    "shots": 20000.0,
+    "material": "4140",
+    "condition": "greased",
+    "k": 1e-06,
+    "depth_mm_517": 0.0002,
+    "depth_mm_375": 0.0002
+   },
+   {
+    "shots": 20000.0,
+    "material": "4140",
+    "condition": "dry",
+    "k": 1e-05,
+    "depth_mm_517": 0.0021,
+    "depth_mm_375": 0.0015
+   },
+   {
+    "shots": 100000.0,
+    "material": "7075",
+    "condition": "greased",
+    "k": 1e-05,
+    "depth_mm_517": 0.0209,
+    "depth_mm_375": 0.0152
+   },
+   {
+    "shots": 100000.0,
+    "material": "7075",
+    "condition": "dry",
+    "k": 0.0001,
+    "depth_mm_517": 0.209,
+    "depth_mm_375": 0.1516
+   },
+   {
+    "shots": 100000.0,
+    "material": "4140",
+    "condition": "greased",
+    "k": 1e-06,
+    "depth_mm_517": 0.0011,
+    "depth_mm_375": 0.0008
+   },
+   {
+    "shots": 100000.0,
+    "material": "4140",
+    "condition": "dry",
+    "k": 1e-05,
+    "depth_mm_517": 0.0106,
+    "depth_mm_375": 0.0077
+   }
+  ]
+ },
+ "press_fit": {
+  "label": "assumed (Lame, mu 0.15, effective hub OD = hole + 2 x wall)",
+  "rows": [
+   {
+    "fit": "nose dowel \u00d83 m6 in each cheek H7 (wall 1.80, L 1.75)",
+    "interference_mm": 0.002,
+    "material": "4140",
+    "p_MPa": 55.5,
+    "hoop_MPa": 84.5,
+    "F_push_N": 137.4
+   },
+   {
+    "fit": "nose dowel \u00d83 m6 in each cheek H7 (wall 1.80, L 1.75)",
+    "interference_mm": 0.002,
+    "material": "7075",
+    "p_MPa": 22.9,
+    "hoop_MPa": 34.8,
+    "F_push_N": 56.6
+   },
+   {
+    "fit": "nose dowel \u00d83 m6 in each cheek H7 (wall 1.80, L 1.75)",
+    "interference_mm": 0.008,
+    "material": "4140",
+    "p_MPa": 222.1,
+    "hoop_MPa": 337.9,
+    "F_push_N": 549.6
+   },
+   {
+    "fit": "nose dowel \u00d83 m6 in each cheek H7 (wall 1.80, L 1.75)",
+    "interference_mm": 0.008,
+    "material": "7075",
+    "p_MPa": 91.5,
+    "hoop_MPa": 139.1,
+    "F_push_N": 226.3
+   },
+   {
+    "fit": "roller axle \u00d82 m6 in each fork wall H7 (ring 1.0, L 0.9)",
+    "interference_mm": 0.002,
+    "material": "4140",
+    "p_MPa": 78.8,
+    "hoop_MPa": 131.3,
+    "F_push_N": 66.8
+   },
+   {
+    "fit": "roller axle \u00d82 m6 in each fork wall H7 (ring 1.0, L 0.9)",
+    "interference_mm": 0.002,
+    "material": "7075",
+    "p_MPa": 32.1,
+    "hoop_MPa": 53.5,
+    "F_push_N": 27.2
+   },
+   {
+    "fit": "roller axle \u00d82 m6 in each fork wall H7 (ring 1.0, L 0.9)",
+    "interference_mm": 0.008,
+    "material": "4140",
+    "p_MPa": 315.0,
+    "hoop_MPa": 525.0,
+    "F_push_N": 267.2
+   },
+   {
+    "fit": "roller axle \u00d82 m6 in each fork wall H7 (ring 1.0, L 0.9)",
+    "interference_mm": 0.008,
+    "material": "7075",
+    "p_MPa": 128.3,
+    "hoop_MPa": 213.8,
+    "F_push_N": 108.8
+   },
+   {
+    "fit": "roller axle, B2 ring 1.5",
+    "interference_mm": 0.002,
+    "material": "4140",
+    "p_MPa": 88.2,
+    "hoop_MPa": 121.8,
+    "F_push_N": 74.8
+   },
+   {
+    "fit": "roller axle, B2 ring 1.5",
+    "interference_mm": 0.002,
+    "material": "7075",
+    "p_MPa": 36.8,
+    "hoop_MPa": 50.8,
+    "F_push_N": 31.2
+   },
+   {
+    "fit": "roller axle, B2 ring 1.5",
+    "interference_mm": 0.008,
+    "material": "4140",
+    "p_MPa": 352.8,
+    "hoop_MPa": 487.2,
+    "F_push_N": 299.3
+   },
+   {
+    "fit": "roller axle, B2 ring 1.5",
+    "interference_mm": 0.008,
+    "material": "7075",
+    "p_MPa": 147.1,
+    "hoop_MPa": 203.1,
+    "F_push_N": 124.8
+   }
+  ]
+ },
+ "mass": {
+  "volume_mm3": 708.4,
+  "m_4140_g": 5.56,
+  "m_7075_g": 1.99,
+  "label": "assumed (twin mesh volume)"
+ },
+ "fe_source": {
+  "4140_600_mu030": "FE",
+  "7075_600_mu030": "FE",
+  "7075_517_mu030": "7075_600_mu030 x 872.3/1012.4",
+  "4140_517_mu030": "4140_600_mu030 x 872.3/1012.4"
+ }
+}
