@@ -6,6 +6,12 @@ spring   HW-BUY's stock sear spring (handoff HW-BUY decision 2: d 1.2, OD 6.0 so
          -47 deg, wire stress (E 206 GPa, Rm 2180 MPa at d 1.2, EN 10270-1 DH), leg angles (installed and free included
          angle from TRIG-HW's 197.2 deg at its -18.59 deg leg), body length. Session 3's d 1.3 3.5-coil spring is
          repeated for comparison (no stock source: HW-BUY found d 1.2 only).
+         Session 6: the installed angle also follows leg S2, whose tangent under pin C turns when the coil axis moves
+         (sessions 4-5 held S2 at TRIG-HW's centred-coil 182.88 deg; seated on the Ø3 pin D it is 180.77 deg, so the
+         installed included angle is 198.6 deg, not 200.8). Scale acceptance of the final spring (TRIG-REVIEW-CHK's
+         method, kitchen scale at 7.0 mm on a jig at the installed angle): the lowest reading that keeps the cocking
+         balance >= 1.5 against TRIG-REVIEW-CHK's stiffest accepted trigger spring (2.68 kg at L 22.76, push scaled
+         from TRIG-HW's 67.035 N mm at 26.58 N), and TRIG-REVIEW-CHK's 0.80 kg top.
 coil     where the coil really sits: its bore (Di 3.6) is loose on pin D, and the two legs push it one way (S1's
          reaction at the lobe, S2's under pin C, both perpendicular to their leg), so the coil axis sits off the pin
          axis by (Di - d_pin) / 2 along that push. For pin D Ø2 (today, 0.8 mm) and Ø3 (0.3 mm), centred and seated:
@@ -72,12 +78,26 @@ PD0 = tuple(Q.PD)
 SVB = Q.SV.buffer(0.6, 32)                                      # wire model: the sear grown by the wire radius
 
 
+def s2_dir(pd):
+    """Direction (deg, frame B) of leg S2 from the coil axis pd: the tangent passing under pin C grown by the wire
+    radius (as push_dir). Session 6."""
+    cC, rC = T.PIN_C["c"], T.PIN_C["d"] / 2 + 0.6
+    Dc = math.hypot(cC[0] - pd[0], cC[1] - pd[1])
+    return math.degrees(math.atan2(cC[1] - pd[1], cC[0] - pd[0]) + math.asin(rC / Dc))
+
+
+S2_HW_DEG = s2_dir(PD0)                                         # 182.88: TRIG-HW's coil centred on pin D
+
+
 def track(L, pd=PD0):
     Q.PD = pd
     try:
-        return [r for r in Q.leg_track(SVB, L, s_to=-62.0) if r.get("leg_deg") is not None]
+        rows = [r for r in Q.leg_track(SVB, L, s_to=-62.0) if r.get("leg_deg") is not None]
     finally:
         Q.PD = PD0
+    for r in rows:
+        r["s2_deg"] = s2_dir(pd)
+    return rows
 
 
 def rate_sig(sp):
@@ -100,11 +120,11 @@ def tune(sp, rows, T0):
     w = min(((r["sear_deg"], by[r["sear_deg"]]["closing_Nmm"] / r["sear_opening_Nmm"]) for r in abr), key=lambda t: t[1])
     Tm = max(c["spring_Nmm"] for c in curve if c["sear_deg"] >= -47.0)
     pre = T0 / rate
-    installed = HW_INSTALLED_DEG + (HW_LEG_LATCH_DEG - s0["leg_deg"])
+    installed = HW_INSTALLED_DEG + (HW_LEG_LATCH_DEG - s0["leg_deg"]) - (S2_HW_DEG - s0["s2_deg"])   # session 6: S2 too
     return {"rate_Nmm_per_deg": round(rate, 3), "Ki": round(Ki, 3), "T0_Nmm": round(T0, 2), "preload_deg": round(pre, 2),
             "latch_closing_Nmm": round(T0 * s0["ratio"], 2), "cocking_worst": [w[0], round(w[1], 3)],
             "T_max_Nmm": round(Tm, 1), "sigma_max_MPa": round(sig * Tm), "sigma_over_Rm": round(sig * Tm / sp["Rm"], 3),
-            "reach_deg": rows[-1]["sear_deg"], "leg_deg_at_latch": round(s0["leg_deg"], 2),
+            "reach_deg": rows[-1]["sear_deg"], "leg_deg_at_latch": round(s0["leg_deg"], 2), "S2_deg": round(s0["s2_deg"], 2),
             "installed_included_deg": round(installed, 1), "free_included_deg": round(installed - pre, 1),
             "rebend_from_180_deg": round(installed - pre - 180.0, 1), "body_len_mm": round((sp["n"] + 1) * sp["d"], 2),
             "OD_mm": round(sp["D"] + sp["d"], 2), "closing_per_deg_of_bend_Nmm": round(rate * s0["ratio"], 2)}, curve
@@ -163,10 +183,48 @@ def coil():
             rows = track(L, pd)
             sp, _ = tune(STOCK, rows, balance_T0(STOCK, rows))
             row["legs"][str(round(L, 2))] = {k: sp[k] for k in ("reach_deg", "latch_closing_Nmm", "cocking_worst",
-                                                                  "sigma_max_MPa", "sigma_over_Rm", "leg_deg_at_latch")}
+                                                                  "sigma_max_MPa", "sigma_over_Rm", "leg_deg_at_latch",
+                                                                  "S2_deg", "installed_included_deg")}
         out["configs"][name] = row
         print("coil", name, row, flush=True)
     return out, u
+
+
+G_STD = 9.80665
+S1_TOP_KG, S1_HW_F_N, PUSH_HW_NMM = 2.68, 26.58, 67.035        # TRIG-REVIEW-CHK S1 top at L 22.76; TRIG-HW's n 22.4 row
+SCALE_R_MM, SCALE_TOP_KG = 7.0, 0.80                            # kitchen scale on leg S1; TRIG-REVIEW-CHK's top
+
+
+def scale_band(rows, fin):
+    """Session 6: design S's sear spring accepted on a kitchen scale (TRIG-REVIEW-CHK's method) at its installed angle.
+    Lowest reading for the 1.5 cocking balance against the stiffest accepted trigger spring, and the 0.80 kg top."""
+    k = PUSH_HW_NMM / (PUSH_HW_NMM * S1_TOP_KG * G_STD / S1_HW_F_N)     # balance(S1 top) = balance(TRIG-HW push) * k
+    lo, hi = 20.0, 80.0
+    for _ in range(50):
+        mid = 0.5 * (lo + hi)
+        if tune(STOCK, rows, mid)[0]["cocking_worst"][1] * k >= 1.5:
+            hi = mid
+        else:
+            lo = mid
+    kg_lo = math.ceil(hi / SCALE_R_MM / G_STD * 100.0) / 100.0        # rounded up to the scale's 10 g
+    out = {"jig_included_deg": fin["installed_included_deg"], "S1_push_top_Nmm": round(PUSH_HW_NMM / k, 2),
+           "T0_min_Nmm": round(hi, 2), "kg_min_exact": round(hi / SCALE_R_MM / G_STD, 4), "rows": {}}
+    for kg in (0.66, kg_lo, round(fin["T0_Nmm"] / SCALE_R_MM / G_STD, 3), SCALE_TOP_KG):   # 0.66: TRIG-REVIEW-CHK's low end
+        sp = tune(STOCK, rows, kg * G_STD * SCALE_R_MM)[0]
+        out["rows"][f"{kg:.3f} kg"] = {"T0_Nmm": sp["T0_Nmm"], "latch_closing_Nmm": sp["latch_closing_Nmm"],
+                                       "cocking_vs_S1_top": round(sp["cocking_worst"][1] * k, 3),
+                                       "sigma_max_MPa": sp["sigma_max_MPa"], "sigma_over_Rm": sp["sigma_over_Rm"],
+                                       "free_included_deg": sp["free_included_deg"]}
+    # the free-angle mistake this replaces: bent to sessions 4-5's 194.6 deg on the true installed angle
+    sp = tune(STOCK, rows, rate_sig(STOCK)[0] * (fin["installed_included_deg"] - 194.6))[0]
+    out["bent_to_194.6_free"] = {"T0_Nmm": sp["T0_Nmm"], "cocking_vs_S1_top": round(sp["cocking_worst"][1] * k, 3)}
+    # and a spring accepted on TRIG-REVIEW-CHK's 197.2 deg jig (today's design), then fitted to design S
+    for kg in (0.66, 0.80):
+        T0 = kg * G_STD * SCALE_R_MM + rate_sig(STOCK)[0] * (fin["installed_included_deg"] - HW_INSTALLED_DEG)
+        sp = tune(STOCK, rows, T0)[0]
+        out[f"jig_197.2_{kg:.2f}kg_fitted"] = {"T0_Nmm": sp["T0_Nmm"], "sigma_max_MPa": sp["sigma_max_MPa"],
+                                               "sigma_over_Rm": sp["sigma_over_Rm"]}
+    return out
 
 
 def springs(u):
@@ -192,6 +250,7 @@ def springs(u):
     for dbend in (-1.0, 1.0, -2.0, 2.0):         # S2 bent off its free angle by dbend deg (more bend = more preload)
         sp2, _ = tune(STOCK, rows_f, fin["T0_Nmm"] + rate * dbend)
         fin[f"bend_{dbend:+.0f}deg"] = {k: sp2[k] for k in ("latch_closing_Nmm", "cocking_worst", "sigma_max_MPa", "sigma_over_Rm")}
+    fin["scale_acceptance"] = scale_band(rows_f, fin)
     out["final"] = {"config": "stock d 1.2 OD 6 3 coils, S1 7.0 mm (wire model), pin D Ø3, coil seated", "coil_axis_B":
                     [round(pd[0], 3), round(pd[1], 3)], **fin}
     print("final spring", out["final"], flush=True)

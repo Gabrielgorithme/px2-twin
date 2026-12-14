@@ -59,7 +59,9 @@
       ],
       "sigma_max_MPa": 1083,
       "sigma_over_Rm": 0.497,
-      "leg_deg_at_latch": -23.94
+      "leg_deg_at_latch": -23.94,
+      "S2_deg": 182.88,
+      "installed_included_deg": 202.6
      },
      "7.0": {
       "reach_deg": -49.0,
@@ -70,7 +72,9 @@
       ],
       "sigma_max_MPa": 1143,
       "sigma_over_Rm": 0.524,
-      "leg_deg_at_latch": -24.33
+      "leg_deg_at_latch": -24.33,
+      "S2_deg": 182.88,
+      "installed_included_deg": 202.9
      },
      "7.1": {
       "reach_deg": -50.5,
@@ -81,7 +85,9 @@
       ],
       "sigma_max_MPa": 1205,
       "sigma_over_Rm": 0.553,
-      "leg_deg_at_latch": -24.66
+      "leg_deg_at_latch": -24.66,
+      "S2_deg": 182.88,
+      "installed_included_deg": 203.3
      }
     }
    },
@@ -108,7 +114,9 @@
       ],
       "sigma_max_MPa": 1088,
       "sigma_over_Rm": 0.499,
-      "leg_deg_at_latch": -17.95
+      "leg_deg_at_latch": -17.95,
+      "S2_deg": 177.21,
+      "installed_included_deg": 190.9
      },
      "7.0": {
       "reach_deg": -52.0,
@@ -119,7 +127,9 @@
       ],
       "sigma_max_MPa": 1146,
       "sigma_over_Rm": 0.526,
-      "leg_deg_at_latch": -18.39
+      "leg_deg_at_latch": -18.39,
+      "S2_deg": 177.21,
+      "installed_included_deg": 191.3
      },
      "7.1": {
       "reach_deg": -53.5,
@@ -130,7 +140,9 @@
       ],
       "sigma_max_MPa": 1208,
       "sigma_over_Rm": 0.554,
-      "leg_deg_at_latch": -18.77
+      "leg_deg_at_latch": -18.77,
+      "S2_deg": 177.21,
+      "installed_included_deg": 191.7
      }
     }
    },
@@ -157,7 +169,9 @@
       ],
       "sigma_max_MPa": 1085,
       "sigma_over_Rm": 0.498,
-      "leg_deg_at_latch": -21.74
+      "leg_deg_at_latch": -21.74,
+      "S2_deg": 180.77,
+      "installed_included_deg": 198.2
      },
      "7.0": {
       "reach_deg": -50.0,
@@ -168,7 +182,9 @@
       ],
       "sigma_max_MPa": 1145,
       "sigma_over_Rm": 0.525,
-      "leg_deg_at_latch": -22.14
+      "leg_deg_at_latch": -22.14,
+      "S2_deg": 180.77,
+      "installed_included_deg": 198.6
      },
      "7.1": {
       "reach_deg": -52.0,
@@ -179,7 +195,9 @@
       ],
       "sigma_max_MPa": 1207,
       "sigma_over_Rm": 0.554,
-      "leg_deg_at_latch": -22.5
+      "leg_deg_at_latch": -22.5,
+      "S2_deg": 180.77,
+      "installed_included_deg": 199.0
      }
     }
    }
@@ -220,6 +238,7 @@
     "sigma_over_Rm": 0.459,
     "reach_deg": -49.0,
     "leg_deg_at_latch": -24.33,
+    "S2_deg": 182.88,
     "installed_included_deg": 202.9,
     "free_included_deg": 198.5,
     "rebend_from_180_deg": 18.5,
@@ -242,6 +261,7 @@
     "sigma_over_Rm": 0.524,
     "reach_deg": -49.0,
     "leg_deg_at_latch": -24.33,
+    "S2_deg": 182.88,
     "installed_included_deg": 202.9,
     "free_included_deg": 196.0,
     "rebend_from_180_deg": 16.0,
@@ -264,6 +284,7 @@
     "sigma_over_Rm": 0.475,
     "reach_deg": -49.0,
     "leg_deg_at_latch": -24.33,
+    "S2_deg": 182.88,
     "installed_included_deg": 202.9,
     "free_included_deg": 199.5,
     "rebend_from_180_deg": 19.5,
@@ -286,6 +307,7 @@
     "sigma_over_Rm": 0.475,
     "reach_deg": -49.0,
     "leg_deg_at_latch": -24.33,
+    "S2_deg": 182.88,
     "installed_included_deg": 202.9,
     "free_included_deg": 199.5,
     "rebend_from_180_deg": 19.5,
@@ -314,9 +336,10 @@
    "sigma_over_Rm": 0.525,
    "reach_deg": -50.0,
    "leg_deg_at_latch": -22.14,
-   "installed_included_deg": 200.8,
-   "free_included_deg": 194.6,
-   "rebend_from_180_deg": 14.6,
+   "S2_deg": 180.77,
+   "installed_included_deg": 198.6,
+   "free_included_deg": 192.5,
+   "rebend_from_180_deg": 12.5,
    "body_len_mm": 4.8,
    "OD_mm": 6.0,
    "closing_per_deg_of_bend_Nmm": 6.35,
@@ -357,6 +380,60 @@
     ],
     "sigma_max_MPa": 1262,
     "sigma_over_Rm": 0.579
+   },
+   "scale_acceptance": {
+    "jig_included_deg": 198.6,
+    "S1_push_top_Nmm": 66.28,
+    "T0_min_Nmm": 48.19,
+    "kg_min_exact": 0.702,
+    "rows": {
+     "0.660 kg": {
+      "T0_Nmm": 45.31,
+      "latch_closing_Nmm": 35.57,
+      "cocking_vs_S1_top": 1.472,
+      "sigma_max_MPa": 1112,
+      "sigma_over_Rm": 0.51,
+      "free_included_deg": 193.0
+     },
+     "0.710 kg": {
+      "T0_Nmm": 48.74,
+      "latch_closing_Nmm": 38.26,
+      "cocking_vs_S1_top": 1.506,
+      "sigma_max_MPa": 1137,
+      "sigma_over_Rm": 0.521,
+      "free_included_deg": 192.6
+     },
+     "0.727 kg": {
+      "T0_Nmm": 49.91,
+      "latch_closing_Nmm": 39.18,
+      "cocking_vs_S1_top": 1.517,
+      "sigma_max_MPa": 1145,
+      "sigma_over_Rm": 0.525,
+      "free_included_deg": 192.5
+     },
+     "0.800 kg": {
+      "T0_Nmm": 54.92,
+      "latch_closing_Nmm": 43.11,
+      "cocking_vs_S1_top": 1.567,
+      "sigma_max_MPa": 1182,
+      "sigma_over_Rm": 0.542,
+      "free_included_deg": 191.9
+     }
+    },
+    "bent_to_194.6_free": {
+     "T0_Nmm": 32.36,
+     "cocking_vs_S1_top": 1.345
+    },
+    "jig_197.2_0.66kg_fitted": {
+     "T0_Nmm": 56.63,
+     "sigma_max_MPa": 1194,
+     "sigma_over_Rm": 0.548
+    },
+    "jig_197.2_0.80kg_fitted": {
+     "T0_Nmm": 66.24,
+     "sigma_max_MPa": 1264,
+     "sigma_over_Rm": 0.58
+    }
    }
   }
  },

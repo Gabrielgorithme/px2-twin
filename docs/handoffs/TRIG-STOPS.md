@@ -1,6 +1,22 @@
-# TRIG-STOPS handoff: the nut and sear open stops under the release impact (2026-12-14, sessions 1-5)
+# TRIG-STOPS handoff: the nut and sear open stops under the release impact (2026-12-14, sessions 1-6)
 
 ## Plain summary
+- **Session 6 (merge with main, TRIG-REVIEW-CHK's spring acceptance): design S's sear spring is now accepted on the
+  kitchen scale, and its bend angle is corrected.**
+  - TRIG-REVIEW-CHK accepts both springs, trigger and sear, by force on a kitchen scale. Its trigger spring band
+    pushes the sear open while cocking with at most 66.28 N·mm, under the 67.0 N·mm design S was sized against, so
+    design S's spring stands: 49.9 N·mm at the latch, cocking balance 1.517 against the stiffest accepted trigger
+    spring.
+  - Its sear spring check (0.66-0.80 kg at 7.0 mm on a 197.2° jig) is for today's Ø2 pin D. For design S the same
+    check runs on a Ø3 rod at design S's own installed angle, **198.6°**, and must read **0.71-0.80 kg** (48.7-54.9
+    N·mm). Under 0.71 kg the cocking balance falls under 1.5 (1.472 at 0.66 kg); at 0.80 kg the wire is at 0.542 Rm
+    (`simulated` geometry, `assumed` spring data).
+  - **Correction:** sessions 4-5 gave the bend as a 194.6° free angle on a 200.8° installed angle. That held leg S2 at
+    its centred-coil direction; with the coil seated on the Ø3 pin D, S2 turns 2.1° under pin C, so the installed
+    angle is 198.6° and the free angle about 192.5°. A spring bent to 194.6° would carry only 32.4 N·mm (balance
+    1.345). The scale check catches either error; the template is only a starting point.
+  - Test 2b (TRIG-REVIEW-CHK's self-return at 331 N) can end in a release, so it waits for both soft stops, like the
+    100 N and 300 N releases in the bench sheet's assembly steps 7-8.
 - **Today's hard Ø2 stop pins break on the first full-draw shot, and on the bench even at 100 N.** At the bow's real
   load (331-408 N) the release gives the nut up to 0.16 J and the sear up to 0.24 J. On a hard Ø2 pin that is
   1.4-2.5 kN and 3.0-3.8 GPa in bending, against about 1.3 GPa for a hardened dowel (session 1; `simulated` energies,
@@ -26,7 +42,8 @@
   - **a Ø3 hardened dowel with a printed TPU sleeve** (OD 6.5, 8.1 mm loaded) at B(−202.25, 14.5) replaces the Ø2
     stop pin. The sear meets it at −33.98° and stops by 44.3° at 408 N and 46.5° at 600 N (soft end of the TPU band);
   - **the sear spring is the stock spring HW-BUY already lists** (d 1.2, OD 6, 3 coils, 180°). Leg S1 is cut to
-    7.0 ± 0.1 mm and S2 bent to a 194.6° free angle. It sits on pin D, which grows from Ø2 to a Ø3 dowel, and two
+    7.0 ± 0.1 mm and S2 bent until the kitchen scale reads 0.71-0.80 kg at 7.0 mm on a 198.6° jig (free angle about
+    192.5°, session 6). It sits on pin D, which grows from Ø2 to a Ø3 dowel, and two
     printed spacers place it along the pin so that S1 runs on the rib.
   - At the real load (408 N), `simulated` with `assumed` material data:
     - stop dowel: 536 MPa, against its 743 MPa fatigue limit;
@@ -451,7 +468,9 @@ plane. On session 3's 7.0 mm wire-model leg (coil centred, as session 3 modelled
 **Design S's spring** (`springs.final`). Stock d 1.2, D 4.8, 3 coils, rate 8.09 N·mm/° (E 206 GPa, Wahl 1.23).
 Leg S1 radial (as CAD-D5 draws it), 7.0 ± 0.1 mm from the coil axis, on a Ø3 pin D, coil seated.
 - Preload for the 1.5 cocking balance: 49.9 N·mm (6.17°). That gives **39.2 N·mm sear closing at the latch**, up
-  from TRIG-HW's 28.1. The free included angle is **194.6°**: S2 re-bent 14.6° from the stock 180° (TRIG-HW: 13.5°).
+  from TRIG-HW's 28.1. The installed included angle is **198.6°** and the free one **192.5°**: S2 re-bent 12.5° from
+  the stock 180° (TRIG-HW: 13.5°). Session 6 corrected sessions 4-5's 200.8° / 194.6° (and 14.6°): those held leg S2
+  at its centred-coil direction (182.88°), but seated on the Ø3 pin D it runs at 180.77° under pin C.
 - Largest torque 158.1 N·mm at −35.5°: **1145 MPa, 0.525 Rm** (Rm 2180), and 1140-1145 MPa from −34 to −38°.
   Every shot passes it (the sear meets the sleeve at −33.98° and swings on to 38° or more), so it is the cyclic peak
   at the real load too.
@@ -467,8 +486,24 @@ Leg S1 radial (as CAD-D5 draws it), 7.0 ± 0.1 mm from the coil axis, on a Ø3 p
   | ±1° | 32.8-45.5 N·mm | 1.42-1.58 | 1087-1204 MPa (0.50-0.55 Rm) |
   | ±2° | 26.5-51.9 N·mm | 1.34-1.66 | 1028-1262 MPa (0.47-0.58 Rm) |
 
-  So the bend is set against a printed template to ±1°, and the cocking check (bench test 2's repeat with the
-  spring in) confirms it.
+  So the bend is accepted on a kitchen scale, not on a template (session 6, `springs.final.scale_acceptance`;
+  TRIG-REVIEW-CHK's method). The jig puts S2 against a stop at 198.6°, and the scale presses S1 at 7.0 mm.
+
+  | Scale at 7.0 mm (198.6° jig) | Spring at the latch | Latch closing | Cocking vs the stiffest accepted trigger spring (≥ 1.5) | σ max |
+  |---|---|---|---|---|
+  | 0.66 kg (TRIG-REVIEW-CHK's low end) | 45.3 N·mm | 35.6 N·mm | **1.472** (fails) | 1112 MPa (0.510 Rm) |
+  | **0.71 kg** (low end; exact floor 0.702) | 48.7 N·mm | 38.3 N·mm | 1.506 | 1137 MPa (0.521 Rm) |
+  | 0.727 kg (nominal) | 49.9 N·mm | 39.2 N·mm | 1.517 | 1145 MPa (0.525 Rm) |
+  | **0.80 kg** (top, TRIG-REVIEW-CHK's) | 54.9 N·mm | 43.1 N·mm | 1.567 | 1182 MPa (0.542 Rm) |
+
+  - The stiffest accepted trigger spring is TRIG-REVIEW-CHK's top, 2.68 kg at L 22.76. It pushes at most 66.28 N·mm
+    at the worst point (sear −30.5°, trigger 15.1°), against TRIG-HW's 67.035 N·mm, which design S was sized on.
+  - A spring accepted on the shopping list's 197.2° jig (today's design) and fitted to design S carries 56.6-66.2
+    N·mm (0.548-0.580 Rm): over the band, so it is re-bent on the 198.6° jig.
+  - The band moves the spring's work over the sear's opening swing by −0.5 to +2.3 mJ, against 164.7 mJ at the
+    stop at 408 N: negligible, checked. The release results below stand. The latch closing (38.3-43.1 N·mm) stays
+    inside the twin rows' 43.4 / 56.0 N·mm. Wire stress up to 0.542 Rm is judged at the new design life (25 000
+    cycles, DESIGN_LOCK 12-14), under the 10⁵-cycle 0.53 Rm handbook value used before.
 - **Latch twin rows** (twin_rows_s4.json, TRIG-HW's runner). Sear spring 43.4 N·mm (the centred-coil value, above
   design S's 39.2) and 56.0 N·mm (a 2° over-bend), at the nut's 42.85° and at the band corners (42.0° with the sear
   close stop at 0.8°, 43.7° with it at 3.2°).
@@ -611,7 +646,13 @@ goes over the 0.60 maximum at 600 N (0.68). That is why test 0b rejects a reel m
    - Sear spring: the stock d 1.2, OD 6.0, 3-coil 180° spring (HW-BUY S2).
      - Bend leg S1 radial at the coil exit, as CAD-D5 draws it, and cut its tip to **7.0 ± 0.1 mm from the coil
        axis**: with calipers, from the tip to the far side of the coil, 10.0 ± 0.1 mm.
-     - Bend S2 to a **free included angle of 194.6° ± 1°** against a printed angle template.
+     - Bend S2 against a printed **192.5°** free-angle template, then accept it on the kitchen scale
+       (TRIG-REVIEW-CHK's method, session 6): the coil on a **Ø3 rod**, leg S2 against a stop at an included angle
+       of **198.6°** (printed), S1 pressed down to that angle with the scale at 7.0 mm from the axis. It must read
+       **0.71-0.80 kg** (48.7-54.9 N·mm); more is better than less up to 0.80.
+     - Don't use the shopping list's 197.2° jig (today's Ø2 pin D): fitted to design S, a spring accepted there carries
+       56.6-66.2 N·mm.
+     - STOPS-CAD's and SEAR-BUSH's specs say "S2 bent to 194.6°". That predates session 6: this step replaces it.
    - Two printed PETG spacers on pin D (ID 3.1, OD 5.0) place the coil at y +0.05..+4.85:
      - 6.05 mm on the −y side (y −6.0..+0.05);
      - 1.15 mm on the +y side (y +4.85..+6.0); trim it at assembly to the coil bought.
@@ -641,7 +682,8 @@ goes over the 0.60 maximum at 600 N (0.68). That is why test 0b rejects a reel m
     E_c from the approach. Pass: 90.7-143.5 MPa (expected approach at 100 N: 0.30 mm at 90.7 MPa, 0.22 mm at
     143.5 MPa, 0.39 mm for TPU 95A as assumed);
   - **test 0c, leg and spring check** before the first loaded release:
-    - S1 measured 10.0 ± 0.1 mm over the coil and the free angle 194.6 ± 1°;
+    - S1 measured 10.0 ± 0.1 mm over the coil and the free angle 194.6 ± 1° (session 6: replaced by the scale check
+      at 198.6°, 0.71-0.80 kg);
     - at the latch, S1 bears on the rib only;
     - the sear opened by hand onto the sleeve, S1 still on the rib;
     - let go, the sear returns to the latch 10/10;
@@ -653,6 +695,21 @@ goes over the 0.60 maximum at 600 N (0.68). That is why test 0b rejects a reel m
     fitted and no loaded release is made until a harder grade measures at least 54.3.
   - 54.3-90.7 MPa: the sear sleeve is a wear part.
   - Over 143.5 MPa: fail, on the sear dowel's fatigue at 408 N.
+- Session 6 (merge with main, which brought TRIG-REVIEW-CHK's sheet). The first-shot steps are confirmed: no loaded
+  release until designs F and S are fitted and tests 0b and 0c pass, then 100 → 300 → 517 N under the 0.25 J rig rule,
+  inspecting both sleeves after each step. In detail:
+  - kept from main: its assembly order (dry tests first, bond last with Loctite 641, paint marks), the needle-roller
+    pivots, the springs accepted by force (step 3), test 2b, test 9 at the real draw, and test 10. Kept from this task:
+    the soft-stop rule, tests 0b and 0c, the sleeve checks in tests 8 and 9, and design S's assembly notes;
+  - the 100 N and 300 N releases in main's steps 7-8 (test 1, the dry marker test) wait for both soft stops. So does
+    test 2b, because a fail there is a release at 331 N (decision 25). Test 10 has no latch load and is allowed. The rig
+    rule gains its 331 N line (stretch ≤ 1.51 mm);
+  - step 3 gains design S's sear spring check: Ø3 rod, 198.6° jig, 0.71-0.80 kg at 7.0 mm (decision 23). Test 0c
+    points to it, in place of the 194.6 ± 1° template;
+  - steps 1 and 5 name the soft stops' holes and parts (designs F and S) and say when tests 0b and 0c run. Step 9
+    says that after the cure you fire only as §4 allows;
+  - step 3 also notes that on today's Ø2 pin D the loose coil sits 0.8 mm low, where the installed angle is about
+    191°, not the 197.2° of the shopping list's jig (`coil.configs.pin_D_2_seated`, 7.0 mm leg, `simulated`).
 
 ## Decisions
 1. **String model** (session 1): the bow body (82.6 g referred mass, string stiffness 330 N/mm). Alternatives were
@@ -796,12 +853,41 @@ goes over the 0.60 maximum at 600 N (0.68). That is why test 0b rejects a reel m
       - a separate, lower floor for the nut (41.2 MPa): no gain, since both sleeves are printed from one reel.
     - The floor adds margin and lowers no limit, so it is a builder choice under section 0.
 22. **Status `ready`.** Both stops are now sized and recommended with CAD steps, and the bench sheet is confirmed.
+    Session 6 keeps it: the merge added the spring check (23-24) and the test 2b rule (25), and no stop changed.
     - What is left is physical and Gabriel's: buying the dowels and the spring, printing and measuring a sleeve,
       applying the CAD steps.
     - None of it needs another design session. The one open number, the sleeve's modulus, has its pass window, its
       reject floor (54.3 MPa, session 5) and its fallback written down.
 
-## What is left (after session 5)
+23. **Design S's sear spring is accepted by force at its own installed angle: 0.71-0.80 kg at 7.0 mm, 198.6° jig,
+    Ø3 rod** (session 6, `springs.final.scale_acceptance`).
+    - Alternatives:
+      - (a) keep session 4's template bend (194.6° ± 1°) with test 2's cocking check. The template angle was 2.1° off
+        (decision 24), and ±1° alone spans a balance of 1.42-1.58;
+      - (b) TRIG-REVIEW-CHK's band and jig as written (0.66-0.80 kg at 197.2°). That is the wrong angle for design S,
+        and its low end gives 1.472 there;
+      - (c) a tighter band round design S's nominal 0.727 kg. Hand bending and the scale don't support it, and the
+        rule does not ask for it.
+    - Why: the scale reads the torque the rule needs, whatever the wire, the coil or the angle model
+      (TRIG-REVIEW-CHK decision 2's reasoning). The low end is the 1.5 rule against the stiffest accepted trigger
+      spring (exact floor 0.702 kg, rounded up to the scale's 10 g). The top is TRIG-REVIEW-CHK's 0.80 kg: the wire is
+      then at 0.542 Rm, within the 25 000-cycle design life, and the latch closing (43.1 N·mm) is inside the twin rows.
+    - It disturbs the least: the same tool and method as main's S1 and S2 checks; only the jig angle and the rod
+      change with design S.
+24. **The installed angle follows leg S2 too** (session 6). `tune` now turns S2 with the coil axis (the tangent under
+    pin C), as `push_dir` already did. Only the angles move: installed 200.8 → 198.6°, free 194.6 → 192.5°, re-bend
+    14.6 → 12.5°. Every torque, stress and release number is unchanged, because those are computed from the torque at
+    the latch, not from the angle. TRIG-HW's own 197.2° (centred coil, 6.42 mm line-model leg) is not touched.
+25. **Test 2b and the assembly's 100 N and 300 N releases wait for both soft stops** (session 6).
+    - Alternatives:
+      - (a) allow 2b as a hold test, like test 2. At 331 N the twin puts the held trigger's margin (−0.05 to −0.27°)
+        inside its own ±0.15° scatter, and bench §3 already plans for 2b failing. So a release at 331 N on the hard Ø2
+        pins (1.4-1.7 kN on the sear pin) is a likely outcome, not a rare one;
+      - (b) drop 2b until the bow. That loses the bench check main added before the bow.
+    - Why: both intents hold. Main's check still happens on the bench before the bow, and this task's rule (no loaded
+      release on the hard pins) stands. The bow needs the soft stops anyway.
+
+## What is left (after session 6)
 Done: the release model (§1), the design comparison (§2), the nut stop (design F, §3) and the sear stop (design S,
 §4b), each recommended with CAD steps, and the bench sheet (§5).
 
@@ -810,16 +896,20 @@ For Gabriel or a CAD task (nothing here was applied):
    along pin D for the sear).
 2. Parts:
    - three ISO 8734 Ø3 hardened dowels (nut stop, sear stop, pin D);
-   - the stock sear spring (HW-BUY S2, already listed);
+   - the stock sear spring (HW-BUY S2, already listed), accepted at 0.71-0.80 kg at 7.0 mm on a 198.6° jig with a Ø3
+     rod (§4b CAD step 5), not on the shopping list's 197.2° jig. STOPS-CAD's shopping-list step carries this over;
    - PETG spacers and TPU sleeves (printed).
 3. Bench test 0b on a printed TPU 95A sleeve (window 90.7-143.5 MPa). Under 54.3 MPa the reel is rejected for both
    sleeves: a harder grade, measured again, before any sleeve is fitted. 54.3-90.7 MPa: the sear sleeve is a wear
-   part. Then tests 0c and 2 before any loaded release.
+   part. Then tests 0c and 2 before any loaded release; test 2b once both soft stops are in.
 4. When design S is applied, the latch twin's sear spring input (`latch.sear_spring_torque_Nmm`, TRIG-HW's 28.1)
-   becomes 39.2 N·mm. The rows at 43.4 and 56.0 already pass.
+   becomes 39.2 N·mm (the scale band gives 38.3-43.1). The rows at 43.4 and 56.0 already pass.
 5. If CAD step 1 of §4b finds that the coil cannot move along pin D, use session 3's layout. The rib goes at y
    +0.8..+2.8 and the sleeve in two pieces. Rerun `sear_session4.py` with `W_SLEEVE = 7.7`: that window was 93.4-146.2
-   MPa in session 3.
+   MPa in session 3. The spring check stays the same (198.6° jig, 0.71-0.80 kg): the coil only moves along the pin.
+6. The fatigue verdicts here were judged at the old life: the dowel against its Goodman endurance limit (743 MPa,
+   infinite life) and the spring wire against about 0.53 Rm at 10⁵ cycles. At DESIGN_LOCK's 25 000 cycles (12-14)
+   they are conservative. E37-SWITCH re-judges fatigue verdicts at the new life.
 
 ## Reproduce
 ```
@@ -837,7 +927,7 @@ python docs/trig_stops/twin_rows.py          # latch twin rows at the new stop a
 python docs/trig_stops/sear_seat_scan.py     # session 3: 7.5 mm leg, leg-tracked sleeve scan, the other concepts (about 4 min)
 python docs/trig_stops/sear_stepped_lobe.py  # session 3: stepped-lobe lead end to end, springs, wire-model legs (about 3 min)
 python docs/trig_stops/sear_elastomer_grade.py  # session 3: elastomer stiffness the sear lead needs (seconds)
-python docs/trig_stops/sear_session4.py      # session 4: design S (stock spring, coil seat, lobe trim, release at 3 moduli, window; session 5: reject floor with a release at it; about 1-3 min)
+python docs/trig_stops/sear_session4.py      # session 4: design S (stock spring, coil seat, lobe trim, release at 3 moduli, window; session 5: reject floor with a release at it; session 6: leg S2 follows the coil, scale acceptance; about 1-5 min)
 python docs/trig_stops/twin_rows.py s4       # session 4: latch twin rows at sear spring 43.4 / 56.0 N mm (3 workers, about 3 min)
 ```
 The BAL-03 inputs (Tp 178.5 N, ex 0.927, k 192.1 N/mm, mu 82.6 g, string term 2.02 g, the follow fit) come from
