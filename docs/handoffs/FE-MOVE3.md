@@ -4,7 +4,7 @@
 
 ## Result
 
-**Design case, limb E 37 GPa (Gabriel 12-14, "E37", relayed by the coordinator; it replaces E40): on SliderBody_OutPlateV2 and its mirror, 6061-T6 (allowable 276 MPa), the highest stress over the cycle is 278.0 MPa, u 1.007, margin 0.993. That is a yield exceedance by 0.7 % under the bound share kept for margins: a failing spot.** Place: the round rear end of the front slot, (-166.01, 11.41, 15.18) mm frame B (CalculiX's converged node (-165.79, 11.43, 15.06)). Time: timeline sample 94, latch/close, cycle u 0.392, latch frame 12.25 (rear pin x -155.77, front pin x -135.77; at E37 N1 244.8 N, N2 +9.6 N, half the lever-pivot reaction 164.8 N per plate at 54.0 deg). Numbers: stations re-run on an E37 timeline 278.0 MPa (`move3.json` `cycle_E37`, `docs/fe/fe_move/move3_e40.py`); CalculiX `c2f3396323157938` x 37/35 = 278.0 MPa (linear, converged +2.0 % h 0.5 -> 0.25, so the 0.7 % is inside the mesh uncertainty, but the rule is u > 1). With mu 0 (lubricated, worst) u 1.029, margin 0.97. Samples 94 and 95 (latch frames 12.25 to 16.6, rear pin x -155.8 to -160.1) exceed u 1 at E37, the same spot. **With the derived stiffness share (outer plate 0.567 of its side's slot-pin normal, below) the same spot reads u 0.571, 157.5 MPa, margin 1.75, and no sample exceeds 1.** Recorded as a failing spot, report only: nothing resized (DESIGN_LOCK, Gabriel 12-08, "no resize during Run 3"; the coordinator says a separate fix task follows). Everything here is `simulated`; the 37/35 load basis is FE-COCK's 40/35 one (decision 22).
+**Design case, limb E 37 GPa (DESIGN_LOCK, design case E37 (Gabriel 12-14); it replaces E40): on SliderBody_OutPlateV2 and its mirror, 6061-T6 (allowable 276 MPa), the highest stress over the cycle is 278.0 MPa, u 1.007, margin 0.993. That is a yield exceedance by 0.7 % under the bound share kept for margins: a failing spot.** Place: the round rear end of the front slot, (-166.01, 11.41, 15.18) mm frame B (CalculiX's converged node (-165.79, 11.43, 15.06)). Time: timeline sample 94, latch/close, cycle u 0.392, latch frame 12.25 (rear pin x -155.77, front pin x -135.77; at E37 N1 244.8 N, N2 +9.6 N, half the lever-pivot reaction 164.8 N per plate at 54.0 deg). Numbers: stations re-run on an E37 timeline 278.0 MPa (`move3.json` `cycle_E37`, `docs/fe/fe_move/move3_e40.py`); CalculiX `c2f3396323157938` x 37/35 = 278.0 MPa (linear, converged +2.0 % h 0.5 -> 0.25, so the 0.7 % is inside the mesh uncertainty, but the rule is u > 1). With mu 0 (lubricated, worst) u 1.029, margin 0.97. Samples 94 and 95 (latch frames 12.25 to 16.6, rear pin x -155.8 to -160.1) exceed u 1 at E37, the same spot. **With the derived stiffness share (outer plate 0.567 of its side's slot-pin normal, below) the same spot reads u 0.571, 157.5 MPa, margin 1.75, and no sample exceeds 1.** Recorded as a failing spot, report only: nothing resized (DESIGN_LOCK, Gabriel 12-08, "no resize during Run 3"; the fix is queued separately as PLATE-FIX). Everything here is `simulated`; the 37/35 load basis is FE-COCK's 40/35 one (decision 22).
 
 **For the record, limb E 40 GPa (the design case before 12-14: FE-COCK `E 35 x 40/35`, MID-BR N1 at E40, the rear-stop row below):** 300.6 MPa, u 1.089, margin 0.92, same spot and sample 94 (N1 264.6 N, N2 +10.4 N, pivot 178.2 N per plate); mu 0 u 1.11; samples 92 to 96 exceed; derived share u 0.617, 170.2 MPa, margin 1.62 (`cycle_E40`).
 
@@ -326,7 +326,8 @@ Outer-plate colours following the cocking in the twin: exported (SliderBody_OutP
    and stays as it is (rule 6); a loaded PC can still stop the test there, as in FE-COCK and TWIN-GAB4's handoffs.
 
 22. **The cycle at the design limb modulus, E 37 (Gabriel 12-14) with E 40 kept (audit 12-14).** E37 came in from the
-   coordinator during this session (Gabriel 12-14, "E37"); it is not yet in DESIGN_LOCK on main. Same method at 37/35:
+   coordinator during this session: DESIGN_LOCK, design case E37 (Gabriel 12-14), committed on the coordinator branch,
+   reaching main after CAD-TOUCH's merge. Same method at 37/35:
    u 1.007 at sample 94 (bound share, mu 0.2), 1.029 at mu 0, samples 94 and 95; derived share u 0.571. Failing spot,
    report only. What follows is the E40 run, made first, kept for the record. The audit found the cycle peak was given on the
    twin's E35 timeline without saying so, while the design case for this plate is E40. Chosen: keep the E35 cycle (it is
@@ -348,7 +349,7 @@ there (decision 14). The old part STEP `OneDrive/PX2/STEP/SliderBody_OutPlateV2.
 SLDPRT (12-04 20:25); anything else still reading it reads the sharp corner.
 
 ## Next steps
-Session 13 (12-14): none left. The audit's request is done at E37 (design case from 12-14) and E40 (decision 22). The failing spot at E37 (u 1.007) goes to the separate fix task.
+Session 13 (12-14): none left. The audit's request is done at E37 (design case from 12-14) and E40 (decision 22). The failing spot at E37 (u 1.007) goes to PLATE-FIX (queued by the coordinator).
 
 Session 12 (12-14): none left for this task. The second pre-audit failure is fixed and measured (decision 21: selftest
 frame_ratio 1.086, lite ratios per file set 0.2505 / 0.2502, pass; `test_perf` desktop fe_on_vs_off 1.061, pass). Ready
@@ -360,6 +361,10 @@ Cached keys from session 9, for reuse only:
 `baf45e8bde738381`, 107 `59baafa033b0461c`, peak `c2f3396323157938`, stiffness `dae49182ec84a98c` / `fd8b5f054af05836`),
 stations cache `moving_outplate_v2`, moving texture `mv_236095576d9a`.
 
+
+Tests (session 13, 12-14): `tests/test_line_endings.py tests/test_fe_move.py` 12 passed (the 3.2 GB mid-plate export
+test deselected); `px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_fe_tex.py` 21 passed in 1399 s (export-all deselected,
+over 2 GB), browser selftest included.
 
 Tests (session 12, 12-14, PC at 70 to 100 % CPU): `tests/test_line_endings.py tests/test_fe_move.py` 12 passed (the 3.2 GB
 mid-plate export test deselected); `px2_twin/web/3d/test_perf.py` 5 passed (desktop fe_on_vs_off 1.0611); browser selftest:
