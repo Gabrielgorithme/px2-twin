@@ -1,0 +1,156 @@
+# TWIN-FE-TIME: the twin's stress colours follow the loads at every moment
+
+## Plain summary
+
+What was wrong, and what the twin does now (everything `simulated` unless marked; default twin timeline p2_sized,
+250 gr, n 241, ring-down and smoothing on, 352 samples):
+
+- **Riser during the shot and the bounce.** The riser's shot field (and the rear limb holders') was baked at one
+  load pair and shown at exactly 1.0x from the release to the end of the ring-down: frozen. The two loads in it do not
+  scale together (the limbs' bending pair follows the limb strain, the butt push along the limb follows the clamp
+  force), and in the shot they come apart (limb strain 0.75 -> 0.16 %, clamp force 221 -> 1080 -> 40 N). Now the
+  field is the exact sum of the two load patterns, taken from the part's own latched and shot solves (both already
+  cached, no new solve): at every sample the colours are `w_L x latched solve + w_S x shot solve` with weights from
+  that sample's limb strain and clamp force. The same field is used in every phase of a normal shot (it is exact at
+  any limb strain and clamp force, where the old latched field drifted off its load ratio at rest).
+- **Plates during the shot.** Every plate field whose load comes from the cocking linkage (hooks, midarm, lever hand,
+  slot pins) had no load channel outside cocking and fell back to its baked reference at 1.0x: the plates showed their
+  rear-stop cocking stress through the whole shot and bounce. Now: the string at brace, on the nut or free means the
+  cocking linkage carries no string load (rest colour); the outer plates' latched pins (FE-MOVE3) follow the string on
+  the nut and drop to zero the frame the string leaves the nut; the moving plate fields are at rest from then on.
+- **Grey zone on the right limb.** The limb beam field masks (dark grey) every vertex outside the free length
+  (s < 0 at the root, s > L = 182 mm at the tip). The CAD limb has a vertex ring standing exactly on each end of the
+  free length, within 0.03 mm, and pose noise put it on different sides on the two sides: on the right limbs
+  (#3, #4) the ring at s = 182.02 mm was masked, and since the shader greys every triangle that touches a masked
+  vertex, the whole last span of the free length before the LimbClamp, s 170.7 to 182 mm (11 mm; about 8.6 mm of it
+  outside LIMB-ROOT's tip patch) was dark grey on the right limbs only. Now a ring within 0.5 mm of an end belongs to the
+  free span (its value is the beam's own end value). Masks: 300 / 302 / 306 / 306 vertices before, 242 on all four limbs
+  now, identical left and right; left vs mirrored right values agree to 0.0005 u (float16) on every vertex.
+  Grey now means no valid value: inside the LimbClamp and inside the root clamp, both under LIMB-ROOT's patches. The
+  panel says so ("dark grey: no valid value (2 region(s): root, tip)", the regions named on hover).
+- **No data instead of a stale colour.** Where the sims give no load for a field at a sample (the rear-stop
+  over-travel samples carry no string force: a range gap), the part keeps its own colour and the panel says
+  "no data: ...", never the baked reference or the last colour.
+- **Approximate where neither rule holds.** Fields baked at one load because their contact is nonlinear (the four
+  LimbClamps at 1985 N, NutV2 at 600 N against a live 362 N) were frozen at that load in every phase; they now follow
+  their channel, labelled approximate. EccentricBush (safety-stop bolt, no twin channel) is at rest until the release
+  and no data from the release on (its overtravel load is not in the sims).
+
+Look: no palette, scale, menu or band changed. The only visible changes are colours following the data, the parts with
+no data at a sample keeping their own colour, and the panel's grey note.
+
+## Proof per sample (scale factor against the sim's load)
+
+Riser (RiserLeft#1, field `shot_154gr_E40`, now superposition; `scratch/proof.py` re-runs this from the answer). Weights
+`w_L = (1608 x/e_ref - clamp_N) / 849.4`, `w_S = (clamp_N - 758.6 x/e_ref) / 849.4`, x = limb strain, e_ref 0.7328 %;
+"k" is the largest weight, "u" the exact live peak over the kept vertices (GPU-2 gram):
+
+| sample | segment | limb strain % | clamp_N | k | u |
+|---|---|---|---|---|---|
+| 216 | launch (first frame) | 0.746 | 221.6 | 1.667 | 0.222 |
+| 222 | launch | 0.653 | 271.6 | 1.367 | 0.182 |
+| 228 | launch (mid stroke) | 0.383 | 257.4 | 0.686 | 0.091 |
+| 233 | launch (bolt exit) | 0.167 | 761.8 | 0.693 | 0.107 |
+| 236 | after_shot | 0.155 | 1079.6 | 1.081 | 0.163 |
+| 239 | ring_down | 0.155 | 896.8 | 0.866 | 0.132 |
+| 243 | ring_down | 0.269 | 71.1 | 0.611 | 0.081 |
+| 247 | ring_down | 0.169 | 120.0 | 0.297 | 0.040 |
+| 251 | ring_down | 0.155 | 823.0 | 0.779 | 0.119 |
+| 281 | ring_down | 0.201 | 52.1 | 0.458 | 0.061 |
+| 351 | ring_down (last) | 0.156 | 85.7 | 0.301 | 0.040 |
+
+Before: k 1.0, u 0.0616 on every one of these samples (status not_scalable). The rear limb holders follow the same
+weights (u 0.281 at sample 216, 0.209 at 234; before 0.390 everywhere).
+
+Plates through the release and the shot (k = the colour scale factor; before: 1.0, the baked reference, on every sample
+from 207 to 351):
+
+| field | 210-211 release, string on the nut | 212-215 release, string free | 216-351 launch, after_shot, ring_down |
+|---|---|---|---|
+| PlateSliderV3, PlateMidarmV2, PlateArm (hooks / midarm / hand) | 0 (rest) | 0 | 0 |
+| SliderBody_OutPlateV2 (moving) | pins 3, u 0.392 (nut_string 361.6 N) | 0 (pins off with the string) | 0 |
+| SliderBody_MidPlateV2 (moving) | 1.0, labelled approximate (no latched pin modelled) | 0 | 0 |
+| SliderBody_MidPlate2 (nut, latched_517) | 0.699 (361.6 / 517 N) | 0 | 0 |
+
+Running twin: `scratch/probe_browser.py` opens the workstation page headless, turns the FE colours on and reads each
+part's FE state and material uniforms at the samples above (no screenshot: CLAUDE.md, numbers instead). See
+"Running-twin check" below.
+
+## Part x phase audit, before and after
+
+Port of the page's own field pick (`FEStressView.pickSummary`, live, auto) over the 352 samples, every FE part
+(`scratch/audit.py`, `scratch/matrix.py`). OK = follows its load channel(s); rest = zero load shown as the rest colour
+(the sim says the part carries no load there); REF = the baked reference at 1.0x with no load channel (wrong);
+FROZEN = baked, not scaled while its load changes; approx = follows its channel, labelled approximate; nodata = no
+valid value, part keeps its own colour and the panel says why. Phases: rest (rest, unstow), cock (draw, latch close
+with the rear stop), latched (pull-away, return, tilt, trigger pull, release), shot (launch), after (after_shot,
+ring_down). A dry fire keeps TWIN-DRYFIRE's rules (not changed).
+
+| part | before: rest | cock | latched | shot | after | after: rest | cock | latched | shot | after |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 25mm Limb #1-#4 | OK | OK | OK | OK | OK | OK | OK | OK | OK | OK |
+| RiserLeft, RiserRight | approx | OK/REF/approx | OK/REF | **FROZEN** | **FROZEN** | OK | OK/nodata | OK/nodata | OK | OK |
+| RearLimbHolder #1, #2 | approx | OK/REF/approx | OK/REF | **FROZEN** | **FROZEN** | OK | OK/nodata | OK/nodata | OK | OK |
+| Top/BottomCylLimbRetainer, FrontLimbHolder | OK | OK/REF | OK/REF | OK | OK | OK | OK | OK | OK | OK |
+| CableKnob, Tensioner | OK | OK/REF | OK/REF | OK | OK | OK | OK/nodata | OK/nodata | OK | OK |
+| LeftCam, MirrorLeftCam | OK | OK/REF/approx | OK/REF | OK/approx | OK/approx | OK | OK/approx/nodata | OK/nodata | OK/approx | OK/approx |
+| LimbClamp (4 parts) | FROZEN | FROZEN | FROZEN | FROZEN | FROZEN | approx | approx/nodata | approx/nodata | approx | approx |
+| PlateSliderV3 (+_M), PlateMidarmV2 (+_M) | REF | OK/REF | REF | **REF** | **REF** | rest | OK/nodata | nodata/rest | rest | rest |
+| PlateArm, PlateArm_ M, ArmSpacer | REF | OK/REF/approx | REF | **REF** | **REF** | rest | OK/approx/nodata | nodata/rest | rest | rest |
+| SliderBody_OutPlateV2 (+Mirror), moving | REF | OK/REF | OK/REF | **REF** | **REF** | rest | OK/REF* | OK/REF*/rest | rest | rest |
+| SliderBody_MidPlateV2 (+Mirror), moving | REF | OK/REF | REF | **REF** | **REF** | rest | OK/REF* | REF*/rest | rest | rest |
+| SliderBody_MidPlate2 #1, #2, Sear, Triggers, TriggerReleaseBlock | rest | rest | OK/rest | rest | rest | rest | rest | OK/rest | rest | rest |
+| NutV2 | rest | rest | FROZEN (600 N vs 362 N live) | rest | rest | rest | rest | approx/rest | rest | rest |
+| EccentricBush #1, #2 | FROZEN | FROZEN | FROZEN | FROZEN | FROZEN | rest | rest | nodata/rest | nodata | nodata |
+
+REF*: the moving plate fields keep their reference picture (status `no_load`) at two kinds of sample, now labelled
+approximate in the panel: the rear-stop range gap (the sims give no carriage load there) and, on the mid plates,
+the latched samples (no latched pin is modelled on them). `test_fe_tex` (fe_check 9d) and `tests/test_fe_live.py`
+freeze that answer for a moving field without pins (decision 6). The cams' "approx" is TWIN-GAB4's ratio-drift label,
+unchanged. Riser "nodata" in cock / latched: the 15 rear-stop over-travel samples (112-126) carry the limb strain but
+no clamp force.
+
+## Running-twin check
+
+(filled below from `scratch/probe_browser.json`.)
+
+## Decisions
+
+1. **Riser and rear limb holders: exact superposition from the two solves they already have, not a new solve and not
+   an approximate scale.** Alternatives: (a) scale the baked shot field by one channel (clamp_N or limb strain),
+   labelled approximate; (b) a peak-share rule from the two governing peaks (tried: compared with the exact
+   superposition at the twin vertices over the 136 shot samples, its scale factor was off by up to -45 %, mean -32 %);
+   (c) new pure-pattern solves on Winder. Chosen: the latched and shot solves of each part are two states of one
+   linear model with the same bending pair and two butt pushes (379.3 and 804 N per limb), so they span the two
+   patterns exactly. They are registered as the shot field's two basis tensors with mixed weights (new `mix` key in a
+   superposition basis entry: `w = sum coeff x |load|`), reference weights (0, 1) so the baked picture is the shot
+   solve; export self-check max error 0.045 % (tolerance 0.5 %). A first try with the two pure patterns as basis
+   tensors failed the float16 self-check (0.73 % and 1.13 %: the patterns are differences of two solves) and was
+   dropped for the raw-solve basis.
+2. **The superposed field is shown in every phase of a normal shot**, not only in the shot: it equals the latched
+   solve at the latched load state and stays exact off it, where the latched field's clamp_N / strain ratio drifted
+   (rest: 563 against 1035, labelled approximate before).
+3. **Carriage chain off the hooks is at rest, not no data.** When the string is at brace, on the nut or free, the
+   hooks, midarm, lever hand and slot pins carry no string load (carriage_statics' loads exist only while the hooks hold
+   the string). Alternative: no data everywhere outside cocking (would grey the plates for most of the cycle when the
+   sim does say where the string is). Range gaps with the string still on the carriage are no data.
+4. **Limb mask tolerance 0.5 mm**: well above the 0.03 mm pose noise that split the end rings, well below the 7 mm
+   (root) and 11-38 mm (tip) ring spacing, so no other vertex changes side. The ring's value is the beam's end value
+   (s clipped to [0, L]): valid. The limb fields' values and peaks are unchanged (only the masks and the matching-point
+   count, 192 -> 208).
+5. **Nonlinear-contact fields (LimbClamps, NutV2) follow their channel, labelled approximate**, while baked u stays
+   below valid_u_max (as TWIN-DRYFIRE does for elastic dry-fire fields). Alternative: no data outside the baked state
+   (the LimbClamps would be grey all cycle). Elastic-plastic fields keep their baked rule.
+6. **Moving fields without pins keep their status `no_load`.** The browser self-test (fe_check 9d, run by
+   `test_fe_tex`) requires a no-pin sample to show the baked field in mode 1, and `tests/test_fe_live.py` requires every
+   no-pin row of the mid plates to read `no_load`. Tests are not edited (rule 6). So: string at brace or free -> scale 0
+   (rest colour) under that status; string on the nut or on the carriage in a range gap -> the reference picture kept,
+   with an "approximate: ..." reason. Changing those two tests to "no data" is an idea for the coordinator.
+7. **Superposed fields report the exact vertex peak** (GPU-2's rule) in the panel and the weak-point mode. On the riser
+   the twin vertices next to the governing peak read higher than the governing surface point (vertex 70.6 MPa against
+   the governing 25.6 MPa at 1.3 mm, FE-RISER's export), so the panel's peak u reads 0.15 at the latched state where the
+   latched field read 0.051. The colours were already those vertex values; only the panel number changes.
+8. **EccentricBush**: the safety-stop bolt is touched only past the trigger's break, so it is at rest while the string
+   is at brace, on the carriage or on the nut (`scaling.unloaded_holders` in FE-KNOB's manifest entry), and no data
+   from the release on. Alternative: approximate scaling with the trigger-finger force (wrong load path: before the
+   break the sear reacts the finger, not the stop bolt).

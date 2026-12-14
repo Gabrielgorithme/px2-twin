@@ -1412,7 +1412,7 @@ export class FEStressView {
       `<div><b>Load:</b> ${loadTxt}</div>` +
       `<div><b>Scaling:</b> <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span></div>` +
       (entry?.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
-      `<div><b>Governing peak u:</b> <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b>${ncCount ? ` · <span class="fe-nc-note">${ncCount} singular spot(s) marked</span>` : ""}</div>` +
+      `<div><b>Governing peak u:</b> <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b>${ncCount ? ` · <span class="fe-nc-note" title="${esc((sum.not_converged || []).map((x) => x.where).filter(Boolean).join("; "))}">dark grey: no valid value (${ncCount} region(s): ${esc((sum.not_converged || []).map((x) => x.beam_region || "").filter(Boolean).join(", ") || "singular spots")})</span>` : ""}</div>` +
       `</div>`;
   }
 
