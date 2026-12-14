@@ -1,4 +1,4 @@
-# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14)
+# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14)
 
 Research only. Nothing was bought, put in a cart or signed into. Same rows as `shopping_list.csv`, which also has the
 full spec, the requirement from the sims, the search term and, for every line, `in_totals` and `second_pass_change`.
@@ -47,7 +47,8 @@ Looked at and kept as they are: P04 Ø0.5 wire (the cheaper coils cost more deli
 at 6.37 + 10.93 with about 6 % less force); P02 sear spring; P19 Ø2 rod; P24 drill (skip it if your drill set already
 has a spare 2.8). Rejected: QUARKZMAN bearing-steel 3 x 40 pins at 10.59 / 50 (58-62 HRC but ±0.02 on the diameter,
 not m6 / ISO 8734, so not for the press-fit pivots). Order C stays: no ISO 8734 Ø3 longer than 10, Ø5 or Ø6 is
-sold on Amazon.fr (the 1.4034 family offers Ø3 only in 6, 7 and 10).
+sold on Amazon.fr (the 1.4034 family offers Ø3 only in 6, 7 and 10). AliExpress was priced line by line (HW-BUY3): the
+cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see "AliExpress checked first" under order C).
 
 ## Totals
 
@@ -147,6 +148,32 @@ two showed 20 %. The shop does not publish a shipping rate for France (its table
 | P17 | Dowel 6 x 25 | The 6x25 dowels of the cams. | 6 m6 x 26, ground to 25 (S4) | 2 / 100 | [art. 60800340106-100](https://www.schraubenluchs.de/index.php?a=442955) | 100 | 10.49 |
 
 Items 35.82 + 10.94 + 10.49 = 57.25 €, + 20.00 € shipping (assumed) = **77.25 €**.
+
+### AliExpress checked first (HW-BUY3, 2026-12-14): order C stays
+
+AliExpress comes before a European shop in your source order, so every order-C line was priced there first
+(`aliexpress_check.csv`, 18 lines with links, and the "AliExpress check" sheet of the Excel file). Prices are the
+listing's own price for each variant, read on fr.aliexpress.com in a headless Chrome with no account. Shipping is what
+the page showed for France for one piece of the default variant. Delivery was 6-21 days.
+
+- **One listing states both hardness and m6:** [Boutique Moule Starflash](https://fr.aliexpress.com/item/1005012898129491.html),
+  "GCr15 HRC58-62 ... précision m6". It sells packs of 100 (20 for 50 mm and longer), shipping 11.88 €.
+  - Cheapest basket from it: 3 x 40 (23.59), 5 x 50 pack of 20 cut to 33 (28.19), 6 x 50 pack of 20 cut to 25
+    (27.39), + 11.88 shipping = **91.05 €, which is 13.80 € more than order C**.
+  - Basket with the fewest cuts: 3 x 40 + exact 3 x 10 (9.39) + 5 x 50 + exact 6 x 25 (37.59) + 11.88 =
+    **110.64 €**, with 9 cuts instead of 16.
+  - These totals assume one shipping charge for the whole store. If each line is charged its own shipping, both
+    baskets cost more.
+- **Ø3 alone from Starflash:** 23.59 + 11.88 = 35.47 €, against 35.82 € in order C. Order C is still needed for the
+  Ø5 and Ø6 pins, so this saves 0.35 € and adds a third order. Not taken.
+- **Rejected: listings that state hardness but no tolerance.** Example: 3 x 40 10.99, 5 x 35 12.69, 6 x 25 12.69,
+  shipping 2.87 (39.24 € in all). Every pin in order C is load-bearing or covered by the lock's ISO 8734 m6 rule,
+  so a pin with no stated tolerance is out.
+- **Rejected: a "GB/T 119.2 / ISO 8734, m6" listing that states HRC 38-46** (5 x 35 5.19, 6 x 25 5.47, shipping
+  5.84). That hardness is below ISO 8734 (550-650 HV, about 52-58 HRC). The listing contradicts the standard it
+  claims, and it says "à confirmer si critique".
+- **Amazon.fr Ø2 line (P11) checked too:** the m6 listing costs 6.59 + 11.88. The cheapest Ø2 x 24 costs 4.79 + 2.22,
+  but it states no tolerance. P11 stays on Amazon.fr at 7.40 € delivered. Ø1 and Ø1.5 were not searched.
 
 ## Dowels: one stock length per diameter, cut to size
 
