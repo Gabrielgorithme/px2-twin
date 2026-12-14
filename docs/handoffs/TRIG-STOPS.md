@@ -440,7 +440,7 @@ plane. On session 3's 7.0 mm wire-model leg (coil centred, as session 3 modelled
 - A Ø3 H7 hole at pin D leaves plate walls of 3.75 mm.
 - The reach moves 15-20° per mm of leg. So the cut tolerance (±0.1 mm by hand, DESIGN_LOCK hobby rule) matters, and
   the margins below are counted to the **6.9 mm** leg (−48.5°). If the coil stayed centred, that leg would reach
-  −47.5°.
+  −47.5° (decision 18).
 
 **Design S's spring** (`springs.final`). Stock d 1.2, D 4.8, 3 coils, rate 8.09 N·mm/° (E 206 GPa, Wahl 1.23).
 Leg S1 radial (as CAD-D5 draws it), 7.0 ± 0.1 mm from the coil axis, on a Ø3 pin D, coil seated.
@@ -501,7 +501,7 @@ Leg S1 radial (as CAD-D5 draws it), 7.0 ± 0.1 mm from the coil axis, on a Ø3 p
   reaches 743 MPa at 408 N (`window_measured_E_c_MPa`). Any measured value ≥ 54.3 MPa keeps 600 N under the 0.60
   maximum.
   - Session 3's 93.4-146.2 was for the 7.7 mm split sleeve; the one-piece 8.1 mm sleeve moves the window down by
-    about 2 %.
+    2-3 %.
 - The design energies (0.155 / 0.246 / 0.401 J) are within 3 % of session 3's lead (0.151 / 0.241 / 0.402 J): the
   spring and the sleeve length barely change the sear's impact.
 - The 600 N cases load the dowel to 716-998 MPa once, under Rm 1300 (a proof load, not a fatigue case).
@@ -718,13 +718,16 @@ goes over the 0.60 maximum at 600 N (0.68).
     - The stock coil's 3.6 mm bore is loose on the Ø2 pin. The legs push it down onto the pin (0.8 mm off the pin's
       axis), where it clears the trigger's sweep by 0.02 mm (rule 0.2). On Ø3 it sits 0.3 mm off and clears by
       0.43 mm. Plate walls are 3.75 mm.
-    - Alternatives: a tube on the Ø2 pin (a small part with no stock source found), or a hand-wound Di 3.0 coil.
+    - Alternatives: a tube on the Ø2 pin (an extra small part, not searched for), or a hand-wound Di 3.0 coil.
     - The Ø3 dowel is the stock dowel the build already uses.
     - This also concerns HW-BUY's spring on today's design, with or without design S. It is in the ideas for the
       coordinator.
 18. **Leg S1 at 7.0 ± 0.1 mm, its reach counted to the 6.9 mm end (−48.5°)** (session 4).
-    - The reach moves 15-20° per mm of leg. The 6.9 mm leg still leaves 2.0° at 600 N on the soft end of TPU 95A's
-      band, and 1.0° if the coil stayed centred.
+    - The reach moves 15-20° per mm of leg. The 6.9 mm leg still leaves 1.97° at 600 N on the soft end of TPU 95A's
+      band.
+    - If the coil also stayed centred (it is pushed onto the pin, so this is not expected), the margin would be 0.97°,
+      just under the 1° rule, in that one corner (unmeasured TPU 95A, soft end, 600 N). With a measured sleeve it is
+      4.5° or more.
     - Alternative: 6.9 ± 0.1 mm. The wire would be at 1085 MPa (0.498 Rm, inside decision 11's target), but its short
       end (−46.0..−47.0°) fails the 1° margin unless the sleeve's modulus is measured.
     - Why: the reach is the safety limit (past it the sear has no closing spring and the bow cannot latch). The wire's
