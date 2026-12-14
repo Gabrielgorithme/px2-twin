@@ -1,0 +1,18 @@
+# E37-SWITCH: the limb-stiffness design case goes from E40 to E37 everywhere (Gabriel 12-14)
+
+Gabriel 12-14, asked which design case the checks should use (E40 was left over from before the 12-09 measurement of
+35.5 GPa): "E37". DESIGN_LOCK now says so. This task makes the project consistent with it.
+
+1. Find every place where E40 is used as the design or worst case: DESIGN_LOCK lines, the twin's presets and worst-case
+   cases (search px2_twin for 40e9, 40 GPa, E40, x40/35, 1.118 and similar), margin tables in the twin's data, the
+   dashboard and UI labels, docs/established facts, data/validation.json, and the run's acceptance texts in QUEUE.json
+   for tasks not yet done.
+2. Switch the design case to E37 (nominal stays E35). Where a result was computed at E40, re-judge it at E37: re-run it
+   if the sim is cheap, otherwise scale it with the same basis the original used (state it), and label which.
+3. A table of every check whose verdict or margin class changes: thing, E40 value, E37 value, limit, pass/fail before and
+   after. Both directions: spots that now pass, and anything that would newly fail (none expected). Known: the outer plate
+   SliderBody_OutPlateV2 (FE-MOVE3) is about u 1.01 at E37 (fixed by PLATE-FIX, not here).
+4. Tests: where a test pins an E40 number, regenerate the reference at E37 by running the test's own code, and show old
+   vs new in the handoff (DESIGN_LOCK §5). Never loosen a limit or a tolerance.
+No resizes and no CAD change. Hand in docs/handoffs/E37-SWITCH.md, plain summary first (how many places, what changed),
+then ## Decisions.
