@@ -52,6 +52,11 @@ as a custom made part."
 - **Never lower a threshold, redefine a check or edit a test to pass.** The single authorised test edit is in section 5.
 - **The twin's look is locked (Gabriel 12-09 ~21:45): "I really like the look of the Twin interface right now. Any visual change should be an option so we don't lose this."**
   - The reference is git tag `twin-look-2026-12-09` (main 94b65eb5): layout, panels, colours (Abaqus rainbow, grey #6f747c), the black theme, fonts and controls as they are there.
+  - **Browser compute (Gabriel 12-14):** "The 'no compute in the browser' rule is a bit arbitrary. The real intent is
+    'it should run smoothly on any modern laptop or phone'." The viewer may compute (interpolate baked tables, integrate
+    small models), as long as each computed number is tested against its Python source within a stated tolerance and the
+    twin runs smoothly on a modern laptop and a mid-range phone. This replaces the "viewer computes nothing" rule
+    (docs/twin/HOWTO.md, TWIN-PLAN §3.2, NORTH_STAR) for new work; existing timeline code need not change.
   - Any change to how the twin looks or is laid out ships as an **option that is off by default**: a toggle, a setting or a URL flag. With every option off, the page looks as it does at the tag.
   - New information in an existing panel stays in that panel's current style.
   - **Caveats behind a click (Gabriel 12-13, by name): "Be careful about the approximate warning, should be explained if I
