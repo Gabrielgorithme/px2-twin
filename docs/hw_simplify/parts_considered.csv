@@ -1,0 +1,28 @@
+part,why_kept
+P01 TriggerSpring,"S1 already the cheapest stock route (De 4.0 long spring cut, coils counted); no 0.7 x 3.8 sold"
+P02 SearSpring,Stock 180 deg spring with re-bent legs; winding from P07 is the fallback; nothing simpler found
+P03 BoltHoldSpring,"2 hand-wound coils from P06 on a Ø3 rod: minutes of work, wire bought anyway; a stock 2-coil Ø1.0 torsion spring with these legs is not a catalogue item"
+P06 / P07 music wire,"P06 needed (bolt-hold spring, and I2); P07 optional, already out of the total"
+P11 Ø2 stock 2x25,One pack covers every Ø2; see I5 for the 1 mm grind
+P21 sear lock pin Ø1.5,"Ø2 from P11 would cut the cheek wall 1.548 to 1.30 mm (812 N on the pin, TRIG-CHK2): keep"
+P10/P12/P13/P14/P15 Ø3 pins,"Stay hardened m6 (nut bore 3.02 ±0.01, crank pin 581 MPa = 0.45 Rm); see I4 for source"
+P16 rear carriage pin 5x33,Rough cut of a 5x36 is allowed (length not critical); a 5x32 would shorten engagement
+"C01 Loctite 648, C02 threadlocker",Cheapest already; C02 skip if he has any
+F03 e-clip kit,Goes with I3
+H01 wood-handle sleeves,"Optional, not in the totals"
+K01 M2.5x16 12.9,12.9 needed: CAR-W no-gap margin 1.08 oiled
+K02 M2x4 cone-point set screw,Sets the BoltHold foot; an M3 set screw would cut the arm ligaments from 1.2 to about 0.95 mm (CAD-E D3); kept
+K08 M3x8 countersunk,"Any grade, kit item"
+K16 M5x50,Kit length issue only; M5 threaded rod + 2 nuts is the no-buy fallback (no CAD change)
+K17 M6x20 countersunk,10.9 or better required (AS-SIZE-FE margin 1.07)
+"K09/K15/K18/K19 nuts, washers, M6x16",Kit items
+M3 / M5 4 mm POM spacers,Cut from scrap POM: free already
+"2x1 / 2x2 / 4.3x0 oblong sliders, IgliCoating (iglidur W300)","Oblong custom shapes in slots, FE-MOVE models them; no stock shape. Their stock material is not on the shopping list (idea for HW-BUY)"
+CableKnob (6061),"Custom string grooves, sized by AS-SIZE-FE; no stock part"
+"ArmSpacer, FrontSpacer, FrontLock, SliderSpacer, ExtLimbClamp","Custom outlines (stow notch, grip FE field, K01 clamp stack); a washer stack would change the K01 no-gap stack"
+"BoltHoldArm, BoltHoldBracket","Small milled/bent aluminium, cheap; pivot in I3"
+TriggerReleaseBlock (7075),Decided 12-11 (TRIG-NOBLOCK option 1); dowel in I2
+"LimbClampSpacer (PLA), LimbCushion (TPU)","Printed, already the cheapest"
+"EXCLUDED: SearRoller, SearNeedle, SearRollerAxle",SEAR-BEARING / SEAR-BUSH
+"EXCLUDED: SafetyBolt, SafetyDetentWire (P05), P25",SAFE-SOURCE
+EXCLUDED: NutV2,Frozen (DESIGN_LOCK 3)
