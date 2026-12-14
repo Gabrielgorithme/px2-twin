@@ -82,7 +82,7 @@ Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.
 
 | # | Part | Change | Function check (numbers) | CAD change it needs |
 |---|---|---|---|---|
-| S1 | P01 trigger return spring | De 4.0 long spring (spring steel) cut to a free length of about 31.5 (cut end ground flat), instead of a De 3.8 spring that isn't sold (Amazon.fr and AliExpress searched again 2026-12-14). **Accepted by force on a kitchen scale** (TRIG-REVIEW-CHK; replaces HW-BUY's count of n 17.5-25.9): 1.90-2.09 kg at L 24.66 and ≤ 2.68 kg at L 22.76 (procedure below the substitution table) | 18.6-20.5 N at L 24.66 (134-148 N·mm at rest): pull floor 15.04 N at 517 N μ 0.05 (twin, with the sear spring at 55 N·mm); ≤ 26.3 N at L 22.76: cocking balance ≥ 1.50 with the sear spring at 45 N·mm (TRIG-HW §4.2 rule); accepted pieces have n about 22.6-25.0, τ ≤ 0.39 Rm at L 21.87; solid ≤ 18.9 < 21.87 | Trigger halves: spring section of the channel 3.9 → 4.3 wide, 1.95 → 2.15 deep per half; walls 1.0 |
+| S1 | P01 trigger return spring | De 4.0 long spring (spring steel) cut to a free length of about 31.5 (cut end ground flat), instead of a De 3.8 spring that isn't sold (Amazon.fr and AliExpress searched again 2026-12-14). **Accepted by force on a kitchen scale** (TRIG-REVIEW-CHK; replaces HW-BUY's count of n 17.5-25.9): 1.90-2.00 kg at L 24.66 and ≤ 2.68 kg at L 22.76 (procedure below the substitution table) | 18.6-19.6 N at L 24.66 (134-142 N·mm at rest): pull floor 15.04 N at 517 N μ 0.05 (twin, with the sear spring at 55 N·mm); the heavy end 19.6 N keeps the held trigger self-closing at the real 331 N latched load, μ 0.30 (twin −0.05° to −0.27° at 143.7 N·mm; the old 20.5 N end gave +0.01°, self-opening, audit round 1); ≤ 26.3 N at L 22.76: cocking balance ≥ 1.50 with the sear spring at 45 N·mm (TRIG-HW §4.2 rule); accepted pieces have n about 23.7-25.0, τ ≤ 0.39 Rm at L 21.87; solid ≤ 18.9 < 21.87 | Trigger halves: spring section of the channel 3.9 → 4.3 wide, 1.95 → 2.15 deep per half; walls 1.0 |
 | S2 | P02 sear spring | Stock 1.2 mm, 3-coil, 180° spring, OD 6 (Di 3.6 instead of 3.0), legs cut and re-bent **for 45-55 N·mm at latch** (TRIG-REVIEW-CHK; was 34.6), checked on a kitchen scale (S2 acceptance below) | rate −12.5 % (8.09 N·mm/°); with S1 accepted by force the cocking balance is ≥ 1.50 (TRIG-HW rule; at 34.6 N·mm it fell to 1.07 with a stiff S1, HW-BUY had judged 1.38 against "> 1"); wire ≤ 1066 MPa = 0.49 Rm; latch rows move ≤ 0.06 N (twin); safety tooth clearance 1.06 → 0.76 | SearSpring model only |
 | S3 | P03 bolt-hold spring | 2 coils hand-wound from Ø1.0 music wire instead of 3 coils | 3 coils are 4.0 long, the gap is 3.5; 2 coils: 66 N·mm on the stop, 108.8 at full lift, σ 1328 MPa = 0.60 Rm, lift push 3.1 → 3.7 N | BoltHoldSpring model only |
 | S4 | every dowel | one stock length per diameter, each dowel cut to size from its own stock piece (second pass): Ø2 from 2 x 25, Ø3 from 3 x 40 (P14 33 is 7 mm off), Ø5 from 5 x 36, Ø6 from 6 x 26, Ø1 and Ø1.5 from x 16. Abrasive cut-off wheel, face squared on a diamond plate, edge broken | strength unchanged: same diameter and the same hardened ground surface; only the end is cut | none |
@@ -102,15 +102,18 @@ moves it by 11 %. Weigh it instead:
    needs heat, which softens it). Grind to a free length of about 31.5.
 2. Stand it in a Ø4.3 hole in a scrap block on the kitchen scale (tare the block) and press it down with the drill-press
    or mill spindle nose. Read the scale at **L 24.66** (trigger at rest) and at **L 22.76** (trigger at 15.1°).
-3. Accept if it reads **1.90-2.09 kg at 24.66** (18.6-20.5 N) **and at most 2.68 kg at 22.76** (26.3 N).
-   - Too light: a 1 mm shim under the spring (a dowel offcut) adds about 3 N (under 1 N of finger pull).
-   - Too heavy: grind the free length 0.5-1 mm shorter and weigh again.
+3. Accept if it reads **1.90-2.00 kg at 24.66** (18.6-19.6 N) **and at most 2.68 kg at 22.76** (26.3 N).
+   - The band is only 1 N wide, about 0.3 mm of spring length: work in 0.1-0.2 mm steps.
+   - Too light: a 0.2 mm shim under the spring (a washer of shim stock) adds about 0.6 N.
+   - Too heavy: grind the free length 0.1-0.2 mm shorter and weigh again.
    - Never squeeze it solid.
 
 Why these numbers (`docs/trig_review_chk/`): the light end keeps the pull floor ≥ 15 N at 517 N, μ 0.05 (twin
 15.04 N at 134 N·mm with the sear spring at 55 N·mm; 14.98 N at 132). The heavy end keeps the cocking balance ≥ 1.5 with
-the sear spring at its 45 N·mm low end (the trigger spring pushes the sear open while cocking, TRIG-HW §4.2). Accepted
-pieces have n about 22.6-25.0, wire stress ≤ 0.39 Rm at full overtravel.
+the sear spring at its 45 N·mm low end (the trigger spring pushes the sear open while cocking, TRIG-HW §4.2), and keeps
+the held trigger from self-opening at the bow's real 331 N latched load, μ 0.30 (rule R6; twin worst −0.05° at 143.7
+N·mm, +0.01° at the old 151 N·mm end; margin within the twin's ±0.15° resolution, so bench test 2b checks it). Accepted
+pieces have n about 23.7-25.0, wire stress ≤ 0.39 Rm at full overtravel.
 
 **S2 acceptance (P02, the sear spring).** Cut the legs (S1 7.0, S2 about 8.5 from the coil axis), slide the coil on a
 Ø2 rod in a block with a stop for leg S2 at the installed angle (included angle 197.2°: print the angle on paper), and
@@ -121,7 +124,7 @@ press leg S1 down to its installed position with the kitchen scale at 7.0 mm fro
 
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
-| P01 | Trigger return spring | Compression spring down the trigger blade; it pushes the plunger onto the bolt so the trigger springs back forward after the shot. | d 0.7 x OD 4.0 x 300 mm spring steel, cut to about L0 31.5, end ground flat, accepted on a kitchen scale: 1.90-2.09 kg at L 24.66 and ≤ 2.68 kg at L 22.76 (S1) | 1 / 2 long springs | [B0DGQBSWB2](https://www.amazon.fr/dp/B0DGQBSWB2) | 2 x 300 mm | 9.08 |
+| P01 | Trigger return spring | Compression spring down the trigger blade; it pushes the plunger onto the bolt so the trigger springs back forward after the shot. | d 0.7 x OD 4.0 x 300 mm spring steel, cut to about L0 31.5, end ground flat, accepted on a kitchen scale: 1.90-2.00 kg at L 24.66 and ≤ 2.68 kg at L 22.76 (S1) | 1 / 2 long springs | [B0DGQBSWB2](https://www.amazon.fr/dp/B0DGQBSWB2) | 2 x 300 mm | 9.08 |
 | P02 | Sear spring | Torsion spring on pin D; it pushes the sear back under the nut when cocking and holds it at latch. | 1.2 mm wire, 3 coils, 180°, OD 6, bent for 0.66-0.80 kg at 7.0 mm (S2) | 1 / 10 | [B0CM937H4G](https://www.amazon.fr/dp/B0CM937H4G) | 10 | 17.66 (variant) |
 | P03 | Bolt-hold spring | Turns the bolt-hold arm down so its foot holds the bolt seated before the shot. | wound from P06, 2 coils on a Ø3 rod (S3) | 1 / from P06 | see P06 | - | - |
 | P04 | Music wire Ø0.5 | Trigger detent wire pressing on the bolt (CAD-D5). | piano wire 0.5 | 1 / 1 coil | [B00KSMAC1M](https://www.amazon.fr/dp/B00KSMAC1M) | 250 g | 21.99 |

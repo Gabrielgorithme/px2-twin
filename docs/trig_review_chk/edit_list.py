@@ -13,19 +13,21 @@ r["spec"] = ("Design: music wire EN 10270-1 DH, d 0.70, De 3.80 (D 3.10), 27 act
              "ground, rate 3.04 N/mm, solid 20.3. BUY (substitute S1): spring-steel long spring d 0.70 x De 4.0 x 300 mm, "
              "cut to free length about 31.5, cut end ground flat (not closed: closing a hard-drawn coil needs heat). "
              "ACCEPT BY FORCE on a kitchen scale (TRIG-REVIEW-CHK, replaces the n 17.5-25.9 coil count): pressed to "
-             "L 24.66 it reads 1.90-2.09 kg (18.6-20.5 N), and pressed to L 22.76 (trigger at 15.1 deg) at most "
-             "2.68 kg (26.3 N). Too light: 1 mm shim under it (+3 N); too heavy: grind the free length shorter")
+             "L 24.66 it reads 1.90-2.00 kg (18.6-19.6 N), and pressed to L 22.76 (trigger at 15.1 deg) at most "
+             "2.68 kg (26.3 N). The band is 1 N (about 0.3 mm) wide: too light, a 0.2 mm shim under it (+0.6 N); too heavy, grind the free "
+             "length 0.1-0.2 mm shorter")
 r["sim_requirement"] = ("TRIG-HW: 20.8 N at L 24.66 (150.3 N·mm, arm 7.23). Floor: R8 >= 15 N at 517 N mu 0.05 needs "
                         ">= 134 N·mm at rest with the S2 sear spring bent to 55 N·mm (twin 14.98 N at 132.2, "
                         "TRIG-REVIEW-CHK). Cap: cocking balance >= 1.5 (TRIG-HW 4.2) needs <= 26.3 N at 15.1 deg with "
-                        "S2 at its 45 N·mm low end (docs/trig_review_chk/pair.json)")
+                        "S2 at its 45 N·mm low end (docs/trig_review_chk/pair.json). Heavy end 19.6 N (143.7 N·mm at 3 deg): held trigger "
+                        "not self-opening at the real 331 N latched load mu 0.30 (R6; twin -0.05 deg, +0.01 at the old 20.5 N end)")
 r["substitution"] = ("S1: De 4.0 instead of 3.8 (no 0.7 x 3.8 stock found). Accepted by force, not by counting coils: "
                      "the 68.1/n rate moves 11 % for a 0.02 mm wire error and 9 % more for the OD, so the count does "
                      "not fix the force. The old band n 17.5-25.9 let the cocking balance fall to 1.07 with the stock "
-                     "sear spring (rule 1.5; TRIG-REVIEW-CHK). Accepted pieces have n about 22.6-25.0, tau at 22.1 deg "
+                     "sear spring (rule 1.5; TRIG-REVIEW-CHK). Accepted pieces have n about 23.7-25.0, tau at 22.1 deg "
                      "<= 0.39 Rm. If a 0.7 x 3.8 is found, buy it and skip the CAD change. | Amazon.fr listing "
                      "(spring steel, read on page). No 0.7 x 3.8 on Amazon.fr or AliExpress (both searched 2026-12-14).")
-r["second_pass_change"] = "TRIG-REVIEW-CHK 12-14: acceptance by force on a kitchen scale (1.90-2.09 kg at 24.66, <= 2.68 kg at 22.76) instead of n 17.5-25.9"
+r["second_pass_change"] = "TRIG-REVIEW-CHK 12-14: acceptance by force on a kitchen scale (1.90-2.00 kg at 24.66, <= 2.68 kg at 22.76) instead of n 17.5-25.9; heavy end 2.09 -> 2.00 kg after audit round 1 (R6 at 331 N)"
 
 r = by["P02"]
 r["sim_requirement"] = ("TRIG-HW: sear closing 28.1 N·mm at latch (twin); cocking balance: sear closing >= 1.5 x the "

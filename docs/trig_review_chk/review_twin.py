@@ -44,6 +44,19 @@ C = {
     # the 132.2 floor case gave 14.98 N: accepted soft end raised to 18.6 N (134.4 N mm)
     "bench517_mu005_t134.4_sear44.7": (517.0, 0.05, 0.001, 134.4, 44.7, 0.0),
     "real331_mu030_rest-0.5": (331.0, 0.30, 0.005, 158.7, 28.1, -0.5),
+    # audit round 1: the nominal-rest real-load cap case (158.7 / 28.1, the old stock S2) is self-opening while held
+    # (+0.14 deg within 50 % of break). Rerun at the real load with the S1/S2 pair this task accepts: S1 soft end
+    # 134.4 at rest (+1.5 % at 3 deg = 136.4) and stiff end 151.0 at 3 deg; S2 45-55 N mm at latch = 36.5-44.7 closing
+    "real331_mu030_t136.4_sear36.5": (331.0, 0.30, 0.005, 136.4, 36.5, 0.0),
+    "real331_mu030_t151_sear36.5": (331.0, 0.30, 0.005, 151.0, 36.5, 0.0),
+    "real331_mu030_t136.4_sear44.7": (331.0, 0.30, 0.005, 136.4, 44.7, 0.0),
+    "real331_mu030_t151_sear44.7": (331.0, 0.30, 0.005, 151.0, 44.7, 0.0),
+    # the stiff S1 end self-opens (+0.01): S1 band narrowed to 18.6-19.6 N at L 24.66 (134.4-141.6 at rest,
+    # +1.5 % at 3 deg = 143.7); and the alternative, a rest 0.2 deg heavier with the old stiff end
+    "real331_mu030_t143.7_sear36.5": (331.0, 0.30, 0.005, 143.7, 36.5, 0.0),
+    "real331_mu030_t143.7_sear44.7": (331.0, 0.30, 0.005, 143.7, 44.7, 0.0),
+    "real331_mu030_t151_sear44.7_rest-0.2": (331.0, 0.30, 0.005, 151.0, 44.7, -0.2),
+    "bench517_mu005_t134.4_sear44.7_rest-0.2": (517.0, 0.05, 0.001, 134.4, 44.7, -0.2),
 }
 
 

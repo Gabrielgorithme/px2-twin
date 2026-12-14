@@ -364,6 +364,179 @@
     "R7"
    ],
    "error": null
+  },
+  {
+   "case": "real331_mu030_t136.4_sear36.5",
+   "F_N": 331.0,
+   "mu": 0.3,
+   "trigger_spring_Nmm": 136.4,
+   "sear_spring_closing_Nmm": 36.5,
+   "rest_deg": 0.0,
+   "captured": true,
+   "released": true,
+   "R1_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5388875093557107,
+   "R6_hold_deg": -4.5,
+   "R7_break_deg": 3.851318359375,
+   "R8_low_N": 12.7,
+   "R8_high_N": 17.84,
+   "fails_TRIGFIX_rules": [
+    "R8 15-45"
+   ],
+   "error": null
+  },
+  {
+   "case": "real331_mu030_t151_sear36.5",
+   "F_N": 331.0,
+   "mu": 0.3,
+   "trigger_spring_Nmm": 151.0,
+   "sear_spring_closing_Nmm": 36.5,
+   "rest_deg": 0.0,
+   "captured": true,
+   "released": true,
+   "R1_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5221258550298495,
+   "R6_hold_deg": -4.5,
+   "R7_break_deg": 4.043701171875,
+   "R8_low_N": 13.12,
+   "R8_high_N": 18.42,
+   "fails_TRIGFIX_rules": [
+    "R6",
+    "R7",
+    "R8 15-45"
+   ],
+   "error": null
+  },
+  {
+   "case": "real331_mu030_t136.4_sear44.7",
+   "F_N": 331.0,
+   "mu": 0.3,
+   "trigger_spring_Nmm": 136.4,
+   "sear_spring_closing_Nmm": 44.7,
+   "rest_deg": 0.0,
+   "captured": true,
+   "released": true,
+   "R1_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.537865943281306,
+   "R6_hold_deg": -4.5,
+   "R7_break_deg": 3.863037109375,
+   "R8_low_N": 12.66,
+   "R8_high_N": 17.79,
+   "fails_TRIGFIX_rules": [
+    "R8 15-45"
+   ],
+   "error": null
+  },
+  {
+   "case": "real331_mu030_t151_sear44.7",
+   "F_N": 331.0,
+   "mu": 0.3,
+   "trigger_spring_Nmm": 151.0,
+   "sear_spring_closing_Nmm": 44.7,
+   "rest_deg": 0.0,
+   "captured": true,
+   "released": true,
+   "R1_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5209566563720183,
+   "R6_hold_deg": -4.5,
+   "R7_break_deg": 4.05712890625,
+   "R8_low_N": 13.09,
+   "R8_high_N": 18.37,
+   "fails_TRIGFIX_rules": [
+    "R6",
+    "R7",
+    "R8 15-45"
+   ],
+   "error": null
+  },
+  {
+   "case": "real331_mu030_t143.7_sear36.5",
+   "F_N": 331.0,
+   "mu": 0.3,
+   "trigger_spring_Nmm": 143.7,
+   "sear_spring_closing_Nmm": 36.5,
+   "rest_deg": 0.0,
+   "captured": true,
+   "released": true,
+   "R1_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5305255517330149,
+   "R6_hold_deg": -4.5,
+   "R7_break_deg": 3.947265625,
+   "R8_low_N": 12.91,
+   "R8_high_N": 18.13,
+   "fails_TRIGFIX_rules": [
+    "R8 15-45"
+   ],
+   "error": null
+  },
+  {
+   "case": "real331_mu030_t143.7_sear44.7",
+   "F_N": 331.0,
+   "mu": 0.3,
+   "trigger_spring_Nmm": 143.7,
+   "sear_spring_closing_Nmm": 44.7,
+   "rest_deg": 0.0,
+   "captured": true,
+   "released": true,
+   "R1_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5294194942859892,
+   "R6_hold_deg": -4.5,
+   "R7_break_deg": 3.9599609375,
+   "R8_low_N": 12.87,
+   "R8_high_N": 18.08,
+   "fails_TRIGFIX_rules": [
+    "R8 15-45"
+   ],
+   "error": null
+  },
+  {
+   "case": "real331_mu030_t151_sear44.7_rest-0.2",
+   "F_N": 331.0,
+   "mu": 0.3,
+   "trigger_spring_Nmm": 151.0,
+   "sear_spring_closing_Nmm": 44.7,
+   "rest_deg": -0.2,
+   "captured": true,
+   "released": true,
+   "R1_mm": 1.3779690117249244,
+   "R3_mm": 0.9151704513501011,
+   "R4_mm": 0.5383639477287846,
+   "R6_hold_deg": -4.96,
+   "R7_break_deg": 4.25732421875,
+   "R8_low_N": 13.94,
+   "R8_high_N": 19.6,
+   "fails_TRIGFIX_rules": [
+    "R7",
+    "R8 15-45"
+   ],
+   "error": null
+  },
+  {
+   "case": "bench517_mu005_t134.4_sear44.7_rest-0.2",
+   "F_N": 517.0,
+   "mu": 0.05,
+   "trigger_spring_Nmm": 134.4,
+   "sear_spring_closing_Nmm": 44.7,
+   "rest_deg": -0.2,
+   "captured": true,
+   "released": true,
+   "R1_mm": 1.3779690117249244,
+   "R3_mm": 0.9151704513501011,
+   "R4_mm": 0.6449251401128253,
+   "R6_hold_deg": -4.96,
+   "R7_break_deg": 3.038818359375,
+   "R8_low_N": 16.19,
+   "R8_high_N": 22.82,
+   "fails_TRIGFIX_rules": [
+    "R9a_2.0mrad"
+   ],
+   "error": null
   }
  ]
 }
