@@ -1,0 +1,47 @@
+{
+ "provenance": "simulated geometry (TRIG-FIX generator, frame B)",
+ "axle_B": {
+  "od6": [
+   -201.8642,
+   0.6512
+  ],
+  "od7": [
+   -202.3461,
+   0.7846
+  ]
+ },
+ "axle_shift_mm": 0.5,
+ "contact_B_unchanged": true,
+ "sear_pivot_to_axle_mm": {
+  "od6": 11.012,
+  "od7": 11.195
+ },
+ "fork_floor_to_pivot_bore_edge_mm": {
+  "od6": 6.212,
+  "od7": 5.895
+ },
+ "trigger_area_mm2": {
+  "od6": 758.168,
+  "od7": 749.309
+ },
+ "trigger_removed_mm2": 11.109,
+ "trigger_added_mm2": 2.251,
+ "trigger_near_contact_mm2": {
+  "od6": 60.386,
+  "od7": 53.687
+ },
+ "removed_bounds_B": [
+  -226.779,
+  -43.007,
+  -194.009,
+  8.076
+ ],
+ "sear_area_mm2": {
+  "od6": 142.944,
+  "od7": 154.32
+ },
+ "roller_to_nut_gap_latched_mm": {
+  "od6": 11.085,
+  "od7": 10.844
+ }
+}

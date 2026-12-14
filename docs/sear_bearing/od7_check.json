@@ -1,0 +1,33 @@
+{
+ "provenance": "simulated geometry (TRIG-FIX generator outlines, frame B); offset identity is exact geometry",
+ "roller_positions": 508,
+ "sear_clear_mm": 0.3,
+ "trigger_extra_cut_area_mm2": 8.375,
+ "trigger_extra_cut_depth_mm": 0.5,
+ "trigger_body_area_mm2": 751.35,
+ "trigger_body_near_contact_before_mm2": 28.82,
+ "trigger_body_near_contact_after_mm2": 24.879,
+ "block_area_mm2": 6.798,
+ "sear_pivot_to_axle_mm": 11.012,
+ "sear_floor_to_pivot_bore_edge_mm": {
+  "today_R3": 6.212,
+  "od7_R3.5": 5.712
+ },
+ "sear_lug_r_mm": 2.0,
+ "nut_gap_at_latch_mm": {
+  "today_R3": 11.085,
+  "od7_R3.5": 10.585
+ },
+ "extra_cut_centroid_B": [
+  -202.523,
+  0.524
+ ],
+ "contact_B": [
+  -198.973,
+  -0.149
+ ],
+ "axle_B": [
+  -201.864,
+  0.651
+ ]
+}
