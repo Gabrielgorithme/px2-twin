@@ -3574,6 +3574,21 @@
     "Koyo HK0608 listed with source, price and confidence, or the fallback with the reason.",
     "No 'already fitted' wording left; Excel regenerated and read back; handoff."
    ]
+  },
+  {
+   "id": "SAFE-GLUE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
+   "title": "Safety bolt sleeves glued (Loctite 648) on a Ø2 hardened dowel instead of tapped on an M2.5 rod (Gabriel 12-14: 'I'll go with the glue if there's no downsides'): fit, bond, neck, stops and assembly checked; applied to his CAD",
+   "spec": "run2/specs/SAFE-GLUE.md; docs/handoffs/SAFE-SOURCE.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Bond gap, bond strength at the stops, neck and S2 bending with a Ø2 core, stop geometry and clearances all checked against SAFE-SOURCE's rows.",
+    "If all pass: CAD core Ø2, backup zip checked, zero rebuild errors, interference clean, twin re-read, list and Excel updated. If not: tapped design kept with the reason.",
+    "Handoff with ## Decisions."
+   ]
   }
  ]
 }
