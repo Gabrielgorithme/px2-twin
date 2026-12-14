@@ -3341,7 +3341,8 @@
     "All latch rules re-run on the final geometry, row by row against today's; tolerance Monte Carlo with creep inside 2-4° and at least 0.15° worst-case margin, or a card with the numbers; contact, needle static safety and sear sections checked; frozen nut and release block faces unchanged; lever, safety and interference clear.",
     "If every gate passes: backup zip checked, CAD edited and saved, twin re-read, sim inputs updated. If not: nothing applied, a card.",
     "Shopping list and Excel updated (old roller, needle grinding and S9 removed); docs/handoffs/SEAR-BUSH.md with the old-vs-new gate table."
-   ]
+   ],
+   "effort": "max"
   },
   {
    "id": "TRIG-STOCK",
@@ -3421,7 +3422,8 @@
     "Rigid-body release model with stop compliance at the real and 600 N latched loads, inputs labelled; impact energy and peak stop force per stop.",
     "At least three makeable stop designs compared (force, stress, fatigue, wear or omission, static angles); one recommended with CAD steps; nothing applied.",
     "Bench sheet first-shot steps confirmed or corrected; handoff with ## Decisions."
-   ]
+   ],
+   "effort": "max"
   },
   {
    "id": "TRIG-REVIEW-CHK",
