@@ -3405,6 +3405,36 @@
     "Latch twin rows re-run with the sear's compliance, row by row; verdict: works as is / works with a named change / stays steel with the failing row.",
     "No CAD, twin, test or list change; handoff with the check table and ## Decisions."
    ]
+  },
+  {
+   "id": "TRIG-STOPS",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Size the nut and sear open stops for the release impact (TRIG-HW §7 open since 12-03; a hard Ø2 pin would see ~1.6 kN / 4.2 GPa): dynamic release model, stop designs he can make, one recommended as CAD steps",
+   "spec": "run2/specs/TRIG-STOPS.md; docs/handoffs/TRIG-HW.md; docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Rigid-body release model with stop compliance at the real and 600 N latched loads, inputs labelled; impact energy and peak stop force per stop.",
+    "At least three makeable stop designs compared (force, stress, fatigue, wear or omission, static angles); one recommended with CAD steps; nothing applied.",
+    "Bench sheet first-shot steps confirmed or corrected; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "TRIG-REVIEW-CHK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Check the 12-14 trigger hardware review's findings (pivot pin fit, spring pair ratio, pull at the real load, bench sheet bonding order, eccentric bush OD, SEAR-BEARING note) and fix the list and bench sheet where they hold",
+   "spec": "run2/specs/TRIG-REVIEW-CHK.md; docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Each of the six findings checked with a verdict and evidence (latch twin re-runs where numbers are involved).",
+    "Where a finding holds: list, CSVs, Excel and bench sheet fixed; CAD changes written as follow-up steps only.",
+    "No limit or test loosened; handoff with the verdict table and ## Decisions."
+   ]
   }
  ]
 }
