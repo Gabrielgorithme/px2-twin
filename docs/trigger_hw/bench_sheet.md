@@ -11,7 +11,7 @@ Frame B, mm, N, deg. Design values from `docs/handoffs/TRIG-HW.md`. Every pass l
 1. Plates: clamp both plate stacks together with the frame screws. Drill, then ream **in one pass through both stacks**: Ø3 H7 (nut, sear, trigger pivots), Ø2 H7 (sear stop, nut stop, spring pins C and D), Ø6.5 H7 (bolt bushes). Deburr, separate, clean.
 2. Trigger halves: drill/ream the pivot Ø3 H7 in each half. Fit the release block and its Ø1 dowel, screw the halves together (M3). **First build without the plunger and trigger spring** (tests 0–2 need it out; the spring sits inside the screwed halves).
 3. Sear: roller and 9 greased needles on the Ø2 axle, nose dowel, lock pin (as bought).
-4. Fit the sear spring on pin D before pin D goes in. Fit the nut, sear and trigger between the plates, then push the Ø3 pivot pins through. Pins C, D, sear stop and nut stop: Ø2 h6. Sear spring: leg S2 under pin C, leg S1 under the sear lobe's left flank. **All pins dry** for tests 0–2.
+4. Fit the sear spring on pin D before pin D goes in. Fit the nut, sear and trigger between the plates, then push the Ø3 pivot pins through. Pins C, D, sear stop and nut stop: Ø2 h6. Sear spring: leg S2 under pin C, leg S1 under the sear lobe's left flank. **All pins dry** for tests 0–2. With TRIG-STOPS's design S applied: pin D is a Ø3 dowel with the two PETG spacers (6.05 mm on −y, 1.15 mm on +y, trimmed so S1 sits on the rib), S1 on the rib at the +y face, the sear-stop sleeve pushed against the −y inner plate.
 5. Safety-stop bolt: eccentric bushes in the Ø6.5 holes with their index marks **pointing to the rear (−x), both the same** (nominal, β = 0), bolt through, detent wire on the +y outer plate.
 6. After test 2: push the pins out, open the trigger halves, fit plunger and trigger spring in the blade channel, close, reassemble.
 7. **Bond the pins:** wet the plate ends of every pin with Loctite 638, assemble, latch and hold about 50 N on the cable strap for the full cure (24 h). The load pushes each pivot pin onto the same side of both plate stacks, so the pins cure parallel to each other (TRIG-HW §5.1). The parts turn on the pins; aluminium never rubs on a moving pin.
@@ -33,10 +33,10 @@ than the bow's string (`assumed` hand calculation). Until soft stops are fitted:
 - Tests 0, 2, 4 (hold only), 6 (hold only) and 7 (safety hold) are allowed. Before any trigger pull that would fire,
   **let the strap off to zero**, then fire.
 - Tests 1, 3, 5, 8 and 9 (each fires under load) wait for the soft stops. **Soft stops means both** (TRIG-STOPS,
-  session 2): the nut's TPU sleeve on a Ø3 dowel at the plate boss (TRIG-STOPS §3) and a soft sear stop (still open,
-  TRIG-STOPS §4). With only the nut stop fitted, still no loaded release: the sear's hard Ø2 pin takes 1.4-1.7 kN
-  at 331 N. Session 3: no stop alone fits the sear in today's layout. The soft sear stop needs a change
-  to the sear's lobe and to its spring first, so no loaded release until that is designed and fitted.
+  session 2): the nut's TPU sleeve on a Ø3 dowel at the plate boss (TRIG-STOPS §3, design F) and the sear's
+  stepped lobe with its TPU sleeve on a Ø3 dowel, the stock spring on a Ø3 pin D (TRIG-STOPS §4b, design S, session
+  4). With only the nut stop fitted, still no loaded release: the sear's hard Ø2 pin takes 1.4-1.7 kN at 331 N.
+  Both fitted, tests 0b and 0c pass first.
 - With soft stops fitted, the rig's stored energy decides the release load. Mark the cable and measure how much the
   whole rig stretches (strap, cable and scale) between 0 and the test load F, with calipers. Release only when
   F x stretch / 2 ≤ 0.25 J (517 N: stretch ≤ 0.97 mm, 300 N: ≤ 1.67 mm). In practice that means a steel cable with a
@@ -47,8 +47,10 @@ than the bow's string (`assumed` hand calculation). Until soft stops are fitted:
 | # | Test | Pass |
 |---|---|---|
 | 0 | No load, trigger spring out: every part turns freely, side play present. Push the nut closed by hand 20 times | sear clicks in 20/20; nut stays open on its stop after each release |
+| 0b | **Sleeve modulus** (TRIG-STOPS §4b), before fitting the sear sleeve. Print two test sleeves OD 6.5, ID 2.9, 10.0 long with the real ones' settings. Each on a Ø3 dowel between two flat steel bars (vice jaws with a dial gauge across them, or weights on a lever); read the total approach a (mm) after 10 s at 50, 100, 150, 200 N. E_c = 3 F t / (4 L √6.5 (a/2)^1.5), t 1.75, L 10.0 | every reading inside **90.7-143.5 MPa** (at 100 N: a 0.30 mm at 90.7, 0.22 mm at 143.5; TPU 95A as assumed, 60 MPa: 0.39 mm). Use the lowest reading for life, the highest for the dowel. OD back within 0.05 mm after 1 min. Under 90.7: the sleeve is a wear part (inspect after every session, spares); a harder grade is Gabriel's call |
+| 0c | **Sear leg and spring** (design S fitted, no load, trigger spring out): S1 measures 10.0 ± 0.1 mm from its tip to the far side of the coil, the free angle 194.6 ± 1° on the template. At the latch S1 bears on the rib only. Open the sear by hand onto its sleeve and hold | S1 still on the rib's flank below its corner; let go: the sear snaps back to the latch 10/10 |
 | 1 | About 100 N, trigger spring out: latch, pull slowly, measure finger travel to the break at the groove | break after 1.3–1.9 mm at the nominal setting (2.8–3.4 deg on finger arms 26–32 mm); outside: re-check the bush marks and the coupon |
-| 2 | **Self-return**: 517 N, trigger spring still out, ease the trigger halfway through its creep and let go. Then §2 steps 6–7, and repeat test 0 with the spring in | snaps back to the bolt on its own; with the spring: trigger back on the bolt 20/20 |
+| 2 | **Self-return**: 517 N, trigger spring still out, ease the trigger halfway through its creep and let go. Then §2 steps 6–7, and repeat test 0 with the spring in | snaps back to the bolt on its own; with the spring: trigger back on the bolt 20/20, and cocking slowly, the sear clicks in 20/20 (the sear spring beats the trigger's push: TRIG-HW §4.2, TRIG-STOPS §4b) |
 | 3 | **Marker test** (pins bonded, §2 step 7): marker on the catch face and the block face, latch at 517 N, release | even line across the whole width (one end only: re-ream, or bond the pins into their parts under load, TRIG-FIX §4) |
 | 4 | **Overload**: 600 N latched for 5 min, then fire | no crack, no dent you can feel; pins roll straight on glass; creep unchanged |
 | 5 | **Pull force** at 517 N, 5 readings with a luggage scale at the groove. Set the rest stop (§3) on this | 15–45 N (twin 15.6–29.0 N at nominal) |

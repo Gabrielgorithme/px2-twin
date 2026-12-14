@@ -253,11 +253,12 @@ def release(tag, E_c, band, reach, cn, ns, a_open, arm, curve, sig):
                 cases.append(row)
         print(tag, F0, "sear E max", round(max(c.get("sear_E_J") or 0 for c in cases if c["F0_N"] == F0), 4),
               "nut E max", round(max(c.get("nut_E_J") or 0 for c in cases if c["F0_N"] == F0), 4), flush=True)
-    fac = {}
+    fac, fac_n = {}, {}
     for F0 in (331.0, 600.0):
         b = RMOD.run(F0, 154.0, RMOD.K_HARD, **kw)
         s = RMOD.run(F0, 154.0, RMOD.K_HARD, k_str=RMOD.INPUTS["k_str_N_per_mm"]["value"] * 160.0 / 300.0, **kw)
         fac[F0] = max(1.0, s["sear"]["E_impact_J"] / b["sear"]["E_impact_J"])
+        fac_n[F0] = max(1.0, s["nut"]["E_impact_J"] / b["nut"]["E_impact_J"])
     SD.STOPS["sear"] = {"a": spec["a"], "w": spec["w"], "R_part": spec["R_part"]}
     kb = SD.k_bend(3.0, spec["a"], spec["w"])
     spring_at = {c["sear_deg"]: c["spring_Nmm"] for c in curve}
@@ -279,18 +280,32 @@ def release(tag, E_c, band, reach, cn, ns, a_open, arm, curve, sig):
                            "nut_E_max_J": round(max(c["nut_E_J"] or 0 for c in cases if c["F0_N"] == F0), 4),
                            "nut_F_max_N": round(max(c["nut_F_N"] or 0 for c in cases if c["F0_N"] == F0), 1),
                            "nut_max_deg": round(max(c["nut_max_deg"] or 0 for c in cases if c["F0_N"] == F0), 2)}
+        # design F (the nut's sleeve) at this run's nut energies, as session 2 checked it (TPU 95A, band 40-90)
+        rn = SR.REC["nut"]
+        SD.STOPS["nut"] = {"a": rn["a"], "w": rn["w"], "R_part": rn["R_part"]}
+        En = max(c["nut_E_J"] or 0 for c in cases if c["F0_N"] == F0) * fac_n[331.0 if F0 == 408.0 else F0]
+        n_nom = SD.solve_sleeve(En, rn["d_pin"], rn["d_sleeve"], rn["mat"], "nut")
+        n_lo = SD.solve_sleeve(En, rn["d_pin"], rn["d_sleeve"], rn["mat"], "nut", E_c=40.0)
+        n_hi = SD.solve_sleeve(En, rn["d_pin"], rn["d_sleeve"], rn["mat"], "nut", E_c=90.0)
+        n_deep = ns[0] + math.degrees((n_lo["delta_layer_mm"] + n_lo["F_N"] / SD.k_bend(rn["d_pin"], rn["a"], rn["w"])) / ns[1])
+        design[str(F0)]["nut_sleeve"] = {"E_design_J": round(En, 4), "strain": round(n_nom["strain"], 3),
+                                         "strain_soft_end": round(n_lo["strain"], 3), "pin_MPa": round(n_nom["pin_bending_MPa"], 1),
+                                         "pin_MPa_stiff_end": round(n_hi["pin_bending_MPa"], 1),
+                                         "deepest_deg_soft_end": round(n_deep, 2)}
+        SD.STOPS["sear"] = {"a": spec["a"], "w": spec["w"], "R_part": spec["R_part"]}
         print(tag, "design", F0, design[str(F0)], flush=True)
     return {"E_c_MPa": E_c, "band_MPa": band, "law": ps, "EA160_factor": {str(k): round(v, 3) for k, v in fac.items()},
+            "EA160_factor_nut": {str(k): round(v, 3) for k, v in fac_n.items()},
             "design": design, "cases": cases}
 
 
-def bench():
+def bench(window):
     """Sleeve squeezed between two flats on its Ø3 dowel: two contacts in series, each F = C delta^1.5,
     C = 4/3 E_c L sqrt(d_o) / t. Total approach 2 delta (the dowel is carried by the sleeve over its length: no
     bending). Test sleeve: OD 6.5, ID 3.0, 10.0 mm long, printed as the real ones."""
     L, do, t = 10.0, LEAD["d_sleeve"], (LEAD["d_sleeve"] - 3.0) / 2
     rows = {}
-    for E_c in (60.0, 93.4, 146.2):
+    for E_c in (60.0, window["long_life_0.40_at_408N"], window["pin_743_at_408N"]):
         C = 4.0 / 3.0 * E_c * L * math.sqrt(do) / t
         rows[str(E_c)] = {str(F): round(2.0 * (F / C) ** (2.0 / 3.0), 3) for F in (50.0, 100.0, 150.0, 200.0)}
     return {"sleeve": {"OD_mm": do, "ID_mm": 3.0, "L_mm": L, "wall_mm": t},
@@ -329,7 +344,20 @@ def main():
         "pin_743_at_408N": round(brentq(lambda E: sol(E, "408.0")["pin_bending_MPa"] - PIN_LIMIT, 10.0, 2000.0), 1),
         "max_0.60_at_600N": round(brentq(lambda E: sol(E, "600.0")["strain"] - STRAIN_MAX, 5.0, 2000.0), 1)}
     print("window", out["window_measured_E_c_MPa"], flush=True)
-    out["bench"] = bench()
+    # the nut's sleeve (design F) printed from the same reel and measured: the largest nut design energy of the three
+    # runs per load, at the window's two ends (no band)
+    rn = SR.REC["nut"]
+    SD.STOPS["nut"] = {"a": rn["a"], "w": rn["w"], "R_part": rn["R_part"]}
+    out["nut_sleeve_at_window"] = {}
+    for E_c in (out["window_measured_E_c_MPa"]["long_life_0.40_at_408N"], out["window_measured_E_c_MPa"]["pin_743_at_408N"]):
+        row = {}
+        for F0 in ("331.0", "408.0", "600.0"):
+            En = max(r["design"][F0]["nut_sleeve"]["E_design_J"] for r in out["release"].values())
+            x = SD.solve_sleeve(En, rn["d_pin"], rn["d_sleeve"], rn["mat"], "nut", E_c=E_c)
+            row[F0] = {"E_design_J": round(En, 4), "strain": round(x["strain"], 3), "pin_MPa": round(x["pin_bending_MPa"], 1)}
+        out["nut_sleeve_at_window"][str(E_c)] = row
+    print("nut sleeve at window", out["nut_sleeve_at_window"], flush=True)
+    out["bench"] = bench(out["window_measured_E_c_MPa"])
     (HERE / "sear_session4.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8",
                                             newline="\n")
 

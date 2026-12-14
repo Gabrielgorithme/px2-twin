@@ -1,4 +1,4 @@
-# TRIG-STOPS handoff: the nut and sear open stops under the release impact (2026-12-14, sessions 1-3)
+# TRIG-STOPS handoff: the nut and sear open stops under the release impact (2026-12-14, sessions 1-4)
 
 ## Plain summary
 - **Today's hard Ø2 stop pins break on the first full-draw shot, and on the bench even at 100 N.** At the bow's real
@@ -13,9 +13,37 @@
   - At 600 N: 627 N, 514 MPa, strain 0.50 against the 0.60 maximum.
   - Even at session 1's higher nut energies (a sear bouncing off a hard stop) the pin stays at or under 597 MPa
     (`simulated` energies, `assumed` TPU and dowel data).
+  - With design S at the sear (session 4), the nut gets a little more back from the sear than in session 2. At 408 N
+    its sleeve is at strain 0.37 (0.43 on the soft end of TPU 95A's band); at 600 N it is at 0.51 (0.60 on the soft
+    end), with the pin at 379 / 625 MPa on the stiff end. All of this is inside the bound design F was checked
+    against (§4b). Printing the nut's sleeve from the reel test 0b accepts brings it under 0.40 at 408 N.
   - The latch twin gives the same capture, release and R1-R12 rows at 42.0-43.7° as TRIG-HW's at 51.6°.
-- **Sear stop: still not solved. Session 3 shows that no stop placed in today's layout can solve it: the sear spring
-  decides it.** (§4)
+- **Sear stop: solved in session 4, recommended as CAD steps (design S, §4b; nothing applied).** The sear spring's leg
+  must keep its seat on the sear while the sear swings into its stop, so it takes three small changes together:
+  - **the sear's lobe gets a step:** its top-left corner is cut back (two arcs, 3.3 mm², at most 1.3 mm deep) across
+    8.5 mm of its width. A 2.0 mm rib at the sear's +y face keeps the old corner as the seat for the spring's leg;
+  - **a Ø3 hardened dowel with a printed TPU sleeve** (OD 6.5, 8.1 mm loaded) at B(−202.25, 14.5) replaces the Ø2
+    stop pin. The sear meets it at −33.98° and stops by 44.3° at 408 N and 46.5° at 600 N (soft end of the TPU band);
+  - **the sear spring is the stock spring HW-BUY already lists** (d 1.2, OD 6, 3 coils, 180°). Leg S1 is cut to
+    7.0 ± 0.1 mm and S2 bent to a 194.6° free angle. It sits on pin D, which grows from Ø2 to a Ø3 dowel, and two
+    printed spacers place it along the pin so that S1 runs on the rib.
+  - At the real load (408 N), `simulated` with `assumed` material data:
+    - stop dowel: 536 MPa, against its 743 MPa fatigue limit;
+    - spring wire: at most 1145 MPa (0.525 of its strength) on every shot;
+    - the leg keeps its seat to −48.5° even when cut 0.1 mm short, 2.0° past the deepest swing at 600 N.
+  - The latch twin was rerun with the stronger spring (39.2 N·mm closing at the latch; rows at 43.4 and 56.0). Every
+    row passes and matches TRIG-HW's (groove pull 28.94 against 29.03 N).
+  - **What is left is a measurement, not a design.** TPU 95A as assumed is a wear part on the sear (strain 0.47 at
+    408 N, 0.40 for long life), and on the soft end of its band it goes over the 0.60 maximum at 600 N (0.68).
+    - A sleeve whose compressive modulus **measures 90.7-143.5 MPa** passes life, the dowel's fatigue and the 600 N
+      maximum. Bench test 0b (new) measures it on a printed sleeve with calipers or a dial gauge.
+    - Print 95A first. If it measures under 90.7, print a harder grade (98A or 64D) and keep the one inside the
+      window; the reel is a purchase, so it is Gabriel's call.
+  - Found on the way, and true for today's design too: HW-BUY's stock spring is loose on today's Ø2 pin D (bore 3.6).
+    Its legs push it down onto the pin, where it clears the trigger's sweep by only 0.02 mm (rule 0.2). On the Ø3
+    pin D of design S it clears by 0.43 mm.
+- **How session 3 got there (history; §4):** no stop placed in today's layout can solve the sear on its own, because
+  the sear spring decides it.
   - The spring's leg pushes on the corner of the sear's lobe when the sear is wide open. It runs off that corner at
     −38.75° (7.0 mm leg), and the sear has to swing freely to −31.07°, where it rests on the open nut.
   - Every soft stop that fits under the plates' edge sits exactly where that corner is when the sear is closed. So the
@@ -47,18 +75,16 @@
   - In the release model with all three changes (7.0 mm wire leg, d 1.3 spring, a 7.7 mm sleeve in two pieces either
     side of the rib), the sear stops by 46.8° at 600 N: 2.2° inside the leg's −49.0° reach, on the soft end of the
     TPU band. The pin passes fatigue at the real load (532 MPa at 408 N, against 743).
-  - Still open for session 4:
-    - the TPU 95A sleeve is at 0.48 strain at 408 N (0.40 for long life) and at 0.695 at 600 N on the soft end of its
-      band (0.60 maximum). A grade whose compressive modulus measures 93-146 MPa passes both and keeps the pin under
-      743 MPa (`sear_elastomer_grade.json`); with TPU 95A's spread and no measurement the window is only 93-98 MPa;
-    - a stock source for the 1.3 mm spring;
-    - the rib's place checked in SolidWorks (the CAD export pack puts the leg at y +1.2..+2.4, so the rib at
-      +0.8..+2.8).
-  - Then come the sear CAD steps.
+  - Session 3 left three things open: the elastomer, a stock source for the 1.3 mm spring, and the rib's place.
+    Session 4 closed them:
+    - the stock d 1.2 spring replaces the d 1.3 one;
+    - the coil is placed by spacers, so the rib can sit at the sear's +y face;
+    - the elastomer becomes a bench measurement with a window.
   - Modelling note: TRIG-HW's leg model treats the wire as a line. For the leg as CAD-D5 draws it (6.42 mm), the
     wire model gives the same limit (−39°), so today's numbers stand. Longer legs must be sized with the wire model.
 - **Until both stops are soft, no loaded release on the bench** (bench sheet §4, corrected in session 1 and confirmed
-  here): with only the new nut stop fitted, the sear's hard Ø2 pin still takes 1.4-1.7 kN at 331 N.
+  here). With only the new nut stop fitted, the sear's hard Ø2 pin still takes 1.4-1.7 kN at 331 N.
+  - "Both soft" now means design F and design S fitted, and the sleeve modulus checked (bench tests 0b and 0c).
 - Nothing in CAD was touched.
 
 ## 1. Release model (docs/trig_stops/release_model.py, release_model.json; session 1, extended in session 2)
@@ -134,6 +160,7 @@ pin bending. Hardened-dowel fatigue limit at R 0: σmax ≤ 743 MPa (Goodman, Se
 | E. POM sleeve OD 7 on Ø3 | 2119, 937 / 2000, 1273 | 3025, 1337 / 3431, 2184 | POM crushes (107-191 MPa vs ~100) | as C | no fit |
 | **F. Nut: TPU 95A OD 6.5 on Ø3 at B(−192.0, 22.4), plate boss (recommended)** | 219, 179 (strain 0.25); at session 1's energy 507, 415 (0.43) | 627, 514 (strain 0.50); at session 1's energy 728, 597 (0.55) | pin margin 3.7 (1.5 at session 1's energy) | bare Ø3: 1368 N, 1121 MPa at 331 N (over 743, under Rm); 2721 MPa at 600 N: the sleeve is a safety part | 42.85° sleeve / 56.3° bare; twin rows unchanged |
 | L. Sear: TPU 95A OD 6 on Ø3 at B(−202.0, 14.5), lobe trimmed (rejected) | 623, 396 (strain 0.39; 0.47 at 408 N) | 1109, 706 (strain 0.58) | pin passes, TPU over 0.40 at 408 N | bare Ø3 3064 N, 1950 MPa | −33.98° / −47.97°; **opens the sear to 38.4-42.4°, past the spring leg's −38.75°, and the trim removes the leg seat** |
+| **S. Sear: stepped lobe (2.0 mm rib at +y), Ø3 + TPU OD 6.5 (8.1 mm) at B(−202.25, 14.5), stock spring (leg 7.0) on a Ø3 pin D (recommended, §4b)** | 541, 406 (strain 0.39; 0.47 at 408 N, TPU 95A as assumed). Modulus measured 90.7-143.5 MPa: strain ≤ 0.40 and pin ≤ 743 at 408 N | 955, 716 (strain 0.58, soft end 0.68). Measured window: strain ≤ 0.48, pin ≤ 998 once | pin margin 1.39 at 408 N (TPU 95A), 1.0-1.17 (window); spring wire 0.525 Rm per shot | bare Ø3 meets the head at −50.1°, past the leg's reach (−48.5° on the 6.9 mm end): a safety part; as L, about 3 kN and 1.9 GPa | −33.98° open / +1.9° close (trimmed lobe); twin rows pass at sear spring 43.4 and 56.0 N·mm |
 
 Rebound: TPU gives back about 25 %, POM about 50 %, steel more. The nut check is in §3.
 
@@ -218,7 +245,7 @@ Rebound: TPU gives back about 25 %, POM about 50 %, steel more. The nut check is
      the rear stop.
    - flat_mill_check on the six plates; inventory_diff.
 
-## 4. The sear stop (open after session 3)
+## 4. The sear stop, sessions 2-3 (the record; closed by design S in §4b)
 **The limit:** the sear spring's working leg (TRIG-HW, 7.0 mm from pin D) presses with its tip on the lobe's left
 flank. As the sear opens, the lobe moves away from the coil. The tip walks up to the lobe's top-left corner (sear frame
 B(−200.67, 13.02)) and loses it at **−38.75°** (`simulated`, TRIG-HW's leg model, stops_recommended.json
@@ -383,6 +410,197 @@ relative band (−33 % / +50 %). Energies `simulated`, elastomer data `assumed`.
 Until then the sear keeps TRIG-HW's hard Ø2 pin, which breaks on the first loaded release (1.4-1.7 kN, 3.0 GPa at
 331 N). The bench rule stands: no loaded release.
 
+## 4b. Recommended sear stop: design S (session 4)
+docs/trig_stops/sear_session4.py → sear_session4.json (about 3 min); latch rows: `twin_rows.py s4` → twin_rows_s4.json.
+Geometry and dynamics are `simulated` (2D, frame B). Spring, elastomer and dowel data are `assumed`. The stock spring's
+size is HW-BUY's shop listing, not measured.
+
+**The spring actually bought.** HW-BUY (decision 2) buys a stock 1.2 mm, OD 6, 3-coil 180° spring for the sear. No
+d 1.3 spring has a stock source. Session 3's d 1.3 spring had a 5.85 mm body, which would also have moved the leg's
+plane. On session 3's 7.0 mm wire-model leg (coil centred, as session 3 modelled it):
+
+| Spring, tuning | Latch closing (N·mm) | Cocking (≥ 1.5) | σ max (σ/Rm) | Free angle (re-bend from 180°) |
+|---|---|---|---|---|
+| stock d 1.2 OD 6, 28.13 at the latch | 28.13 | **1.31** (fails) | 1000 MPa (0.46) | 198.5° (18.5°) |
+| stock d 1.2 OD 6, preload for 1.5 | 43.42 | 1.50 | 1143 MPa (0.52) | 196.0° (16.0°) |
+| d 1.3 3.5 coils (session 3), 28.13 | 28.13 | 1.62 | 1021 MPa (0.48) | 199.5° (19.5°); no stock source |
+
+**Where the coil really sits** (`coil`). The stock coil's bore is 3.6 mm, on a Ø2 pin D.
+- Both legs push it the same way. S1's reaction at the lobe and S2's under pin C are each perpendicular to their own
+  leg, and their sum points at 258° (down, slightly to −x) at the latch, and at 251° at −40°.
+- So the coil rests on the top of the pin, with its axis (Di − d_pin) / 2 below the pin's (friction neglected).
+
+| Pin D | Coil axis | Clear to the trigger sweep (≥ 0.2) | Reach, leg 6.9 / 7.0 / 7.1 mm | Latch closing at 1.5 (7.0 mm) | σ max (7.0 mm) |
+|---|---|---|---|---|---|
+| Ø2, coil centred (session 3's model) | B(−208.0, 12.0) | 0.69 | −47.5 / −49.0 / −50.5° | 43.4 N·mm | 1143 MPa |
+| Ø2, seated (today's pin, real) | B(−208.16, 11.22), 0.8 mm | **0.02** | −50.5 / −52.0 / −53.5° | 31.8 N·mm | 1146 MPa |
+| **Ø3, seated (design S)** | B(−208.06, 11.71), 0.3 mm | **0.43** | **−48.5 / −50.0 / −52.0°** | **39.2 N·mm** | **1145 MPa** |
+
+- The Tensioner (3.2 mm), pin C (4.1), the midarm (11.1) and the sear's sweep (3.2) stay clear in every case.
+- A Ø3 H7 hole at pin D leaves plate walls of 3.75 mm.
+- The reach moves 15-20° per mm of leg. So the cut tolerance (±0.1 mm by hand, DESIGN_LOCK hobby rule) matters, and
+  the margins below are counted to the **6.9 mm** leg (−48.5°). If the coil stayed centred, that leg would reach
+  −47.5°.
+
+**Design S's spring** (`springs.final`). Stock d 1.2, D 4.8, 3 coils, rate 8.09 N·mm/° (E 206 GPa, Wahl 1.23).
+Leg S1 radial (as CAD-D5 draws it), 7.0 ± 0.1 mm from the coil axis, on a Ø3 pin D, coil seated.
+- Preload for the 1.5 cocking balance: 49.9 N·mm (6.17°). That gives **39.2 N·mm sear closing at the latch**, up
+  from TRIG-HW's 28.1. The free included angle is **194.6°**: S2 re-bent 14.6° from the stock 180° (TRIG-HW: 13.5°).
+- Largest torque 158.1 N·mm at −35.5°: **1145 MPa, 0.525 Rm** (Rm 2180), and 1140-1145 MPa from −34 to −38°.
+  Every shot passes it (the sear meets the sleeve at −33.98° and swings on to 38° or more), so it is the cyclic peak
+  at the real load too.
+  - Against decision 11's target (about 0.5 Rm, `assumed`), that is 5 % over.
+  - Against a typical 1e5-cycle limit for unpeened music-wire torsion springs loaded from zero (about 0.53 Rm,
+    `assumed` handbook value), it passes. It passes by more at the real stress ratio: the 345 MPa preload gives
+    R 0.30.
+  - Decision 18 says why the leg stays at 7.0 mm rather than 6.9.
+- The S2 bend sets the preload: each degree is 6.35 N·mm of closing at the latch.
+
+  | S2 bend off nominal | Latch closing | Cocking balance | σ max |
+  |---|---|---|---|
+  | ±1° | 32.8-45.5 N·mm | 1.42-1.58 | 1087-1204 MPa (0.50-0.55 Rm) |
+  | ±2° | 26.5-51.9 N·mm | 1.34-1.66 | 1028-1262 MPa (0.47-0.58 Rm) |
+
+  So the bend is set against a printed template to ±1°, and the cocking check (bench test 2's repeat with the
+  spring in) confirms it.
+- **Latch twin rows** (twin_rows_s4.json, TRIG-HW's runner). Sear spring 43.4 N·mm (the centred-coil value, above
+  design S's 39.2) and 56.0 N·mm (a 2° over-bend), at the nut's 42.85° and at the band corners (42.0° with the sear
+  close stop at 0.8°, 43.7° with it at 3.2°).
+  - All six rows are captured and released, with R1 1.379, R3 0.879, R4 0.595 / 0.619, R6 −4.5° and R12 32.93°, as
+    TRIG-HW's.
+  - R7 3.21 / 2.94°, against TRIG-HW's 3.20 / 2.93°.
+  - R8 groove pull 28.94 / 21.83 N (56.0: 28.87 / 21.76), against TRIG-HW's 29.03 / 21.91: the stronger spring
+    takes a little load off the block.
+  - The R9a 2.0 mrad row is false in all of them, as in TRIG-HW's (pre-existing).
+  - At 28.1, 43.4 and 56.0 N·mm the rows are the same, so 39.2 ± 6.3 needs no extra row.
+
+**The lobe step** (`trim`). In the sleeve's planes, the lobe material inside the sweep of the sleeve, grown by a
+0.2 mm running clearance, is removed. The sweep runs from the head contact (−33.98°) to 0.0°.
+- The cut's outline, with the sear at its latch pose (frame B):
+  - an arc **R4.95 about the sear pivot B(−195.43, 9.59)**, from B(−198.75, 13.27) to B(−199.62, 12.27);
+  - an arc **R3.45 about B(−202.25, 14.5)** (the sleeve's centre: its radius 3.25 + 0.2), from B(−199.62, 12.27) to
+    B(−201.77, 11.08);
+  - the lobe's existing outline round its top-left corner.
+- Area 3.33 mm², at most 1.33 mm deep, 0.79 mm from the head (the latch path is untouched).
+- The true sleeve then meets the trimmed lobe at **+1.9°**, the close stop. The twin rows cover 0.8-3.2°.
+- It opens onto the head at −33.98° as before, and keeps 0.2 mm from the cut over the whole swing. The tightest point,
+  0.09 mm at −33°, is the head arriving at its stop.
+- In the rib's plane only the bare dowel is there. It clears the uncut sear by 0.55 mm over −33.98..+2.0°
+  (session 3) and the leg by 1.89 mm. The sleeve keeps 0.4 mm along the dowel from the rib's plane.
+
+**Release with design S** (bow model, design F at the nut, the spring's own closing curve, 18 cases per modulus, EA
+160 kN factor; reach counted to the 6.9 mm leg, −48.5°):
+
+| Sleeve modulus E_c | Load | Strain (soft end) | Sear dowel σ (MPa), stiff end | Deepest sear angle, soft end | Margin to −48.5° |
+|---|---|---|---|---|---|
+| TPU 95A as assumed, 60 (band 40-90) | 331 / 408 / 600 N | 0.39 / **0.47** / 0.58 (0.47 / 0.56 / **0.68**) | 406 / 536 / 716 (474 / 625 / 834) | 42.5 / 44.3 / 46.5° | 6.0 / 4.2 / 2.0° |
+| measured 93.4 (no band) | 331 / 408 / 600 N | 0.33 / 0.40 / 0.48 | 480 / 634 / 846 | 40.1 / 41.4 / 43.0° | 8.4 / 7.1 / 5.5° |
+| measured 146.2 (no band) | 331 / 408 / 600 N | 0.27 / 0.33 / 0.40 | 568 / **748** / 998 | 39.2 / 40.2 / 41.6° | 9.3 / 8.3 / 6.9° |
+
+- **Measured-modulus window for this sleeve:** **90.7 MPa** brings 408 N to 0.40, and at **143.5 MPa** the dowel
+  reaches 743 MPa at 408 N (`window_measured_E_c_MPa`). Any measured value ≥ 54.3 MPa keeps 600 N under the 0.60
+  maximum.
+  - Session 3's 93.4-146.2 was for the 7.7 mm split sleeve; the one-piece 8.1 mm sleeve moves the window down by
+    about 2 %.
+- The design energies (0.155 / 0.246 / 0.401 J) are within 3 % of session 3's lead (0.151 / 0.241 / 0.402 J): the
+  spring and the sleeve length barely change the sear's impact.
+- The 600 N cases load the dowel to 716-998 MPa once, under Rm 1300 (a proof load, not a fatigue case).
+- Sleeve left out or worn through: the bare dowel takes the head at −50.1° (the head is untouched), past the leg's
+  reach. So the sleeve is a safety part, as the nut's is.
+- **The nut sleeve at these runs** (design F; a stiffer sear stop throws the sear back onto the nut a little harder):
+  - with the sear sleeve in TPU 95A as assumed:
+    - nut design energy 0.079 / 0.104 / 0.242 J at 331 / 408 / 600 N (envelope x the nut's own EA 160 kN factor,
+      3.1 at 331 N and 1.8 at 600 N);
+    - nut sleeve strain 0.33 / 0.37 / 0.51, and 0.39 / **0.43** / **0.60** on the soft end of TPU 95A's band;
+    - nut dowel 274 / 324 / 535 MPa (stiff end 321 / 379 / 625);
+    - deepest nut angle 47.9 / 48.5 / 50.8° (the rim allows 58°);
+  - with the sear sleeve measured in the window, the nut's energy at 331-408 N is 0.041-0.073 J (strain ≤ 0.32, soft
+    end ≤ 0.37); at 600 N it is as above;
+  - all of it inside the bound design F was checked against in session 2 (session 1's nut energies: strain
+    0.43 / 0.43 / 0.55, up to 0.51 / 0.65 on the soft end). Unmeasured TPU 95A on the nut is therefore a wear item at
+    408 N (0.43 on the soft end) and sits on the 0.60 maximum at 600 N;
+  - printed from the reel test 0b accepts and measured, the nut sleeve takes the largest of these energies with
+    room to spare (`nut_sleeve_at_window`):
+
+    | Nut sleeve modulus | Strain at 331 / 408 / 600 N | Nut dowel at 331 / 408 / 600 N |
+    |---|---|---|
+    | 90.7 MPa | 0.28 / 0.31 / 0.43 | 322 / 380 / 633 MPa |
+    | 143.5 MPa | 0.23 / 0.26 / 0.36 | 383 / 452 / 751 MPa (751 once at 600 N, under Rm 1300) |
+
+    So both sleeves come from the same reel.
+
+**Margins at the real load (408 N), design S with a sleeve measured inside the window, against each limit**
+(`simulated` loads, `assumed` limits):
+- sear dowel: 743 / 634 = 1.17 for a sleeve measuring 93.4 MPa, falling to 1.0 at the window's 143.5 MPa end, which
+  is how that end is defined;
+- TPU: 0.40 / 0.40 = 1.0 at the window's 90.7 MPa end (how that end is defined), 0.40 / 0.33 = 1.2 at 143.5 MPa;
+- leg reach: 7.1° to the 6.9 mm leg's −48.5°, and 5.5° at 600 N;
+- spring wire: 0.525 Rm (above);
+- coil to the trigger sweep: 0.43 against 0.2 mm;
+- plate walls: 1.6 mm at the stop dowel and 3.75 mm at pin D, against 1.5.
+
+With TPU 95A unmeasured, the same holds except the sleeve: it is a wear part at 408 N (0.47), and its soft end
+goes over the 0.60 maximum at 600 N (0.68).
+
+**CAD steps (Gabriel or a CAD task; nothing applied):**
+1. **Check first in SolidWorks** (PX2, Load and Preload; a read and an interference check, no edit):
+   - the inner plates' faces at the sear and at pin D are at y ±6.0 (assumed: the sear's ±5.25 plus 0.75 a side);
+   - the sear spring's working leg S1 leaves the coil's +y end (export pack: coil y −2.4..+2.4, S1 at
+     y +1.2..+2.4);
+   - with the coil moved to y +0.05..+4.85 (S1 at y +3.65..+4.85), run interference detection over the sear's swing
+     (+2..−50°) and the trigger's (−1.7..22.4°): detent wire, pin C, trigger halves and plates.
+   - If anything crosses, use session 3's layout instead: coil where it is, rib at y +0.8..+2.8, the sleeve in two
+     pieces (5.65 + 2.05 mm), and the step cut from both faces (two set-ups).
+2. **Plates (all six).** In the sketch that holds the stop holes (CAD-D5: OutPlateV2 Sketch7 / Cut-Extrude4, MidPlate2
+   Sketch10 / Cut-Extrude5, MidPlateV2 Sketch19 / Cut-Extrude11):
+   - add **Ø3 H7 (drill Ø2.9, ream) at B(−202.25, 14.5)** for the sear-stop dowel (walls 1.6 mm);
+   - **delete the Ø2 H7 sear-stop hole at B(−200.05, 14.44)**: the two are 2.2 mm apart and would overlap. If the
+     plates are already drilled, tell the coordinator;
+   - **pin D: Ø2 H7 → Ø3 H7 at B(−208.0, 12.0)** in its own sketch (walls 3.75 mm).
+   - With the nut stop's steps 3-4 (§3), pin C is then the only Ø2 hole in the latch.
+3. **Sear: the stepped lobe**, one new cut on Gabriel's steel sear.
+   - Sketch on the sear's −y face. With the sear at its latch pose, the closed profile in frame B is:
+     - the arc R4.95 about B(−195.43, 9.59), from B(−198.75, 13.27) to B(−199.62, 12.27);
+     - the arc R3.45 about B(−202.25, 14.5), from B(−199.62, 12.27) to B(−201.77, 11.08);
+     - lines outside the part round the lobe's top-left corner, back to the start (the profile only has to enclose
+       the corner).
+     - The CAD task converts these to the sear part's own frame, or sketches in the assembly at the latch pose.
+   - Cut-Extrude from the −y face to **y +3.25 (8.5 mm deep)**. That leaves the original outline as a **2.0 mm rib at
+     y +3.25..+5.25**, the seat of leg S1.
+   - Machining: sear lying on its +y face, tool along y, one set-up.
+     - Tool: a Ø3 end mill with an r 0.5 corner.
+     - Side passes on the two arcs (at most 1.33 mm of radial stock), the floor at y +3.25 (r 0.5 along the floor
+       edge).
+     - Where the two arcs meet, the outline turns by about 8°: blend it with the tool's R1.5.
+     - Break the new edges by at most 0.1 mm. Leave the rib's corner as it is: it is the leg's seat.
+   - Check after: the head and the rest of the outline are unchanged (the cut stays 0.79 mm from the head);
+     flat_mill_check.
+4. **Sear-stop parts:**
+   - Dowel: ISO 8734 3 x 24 hardened, pressed into the plates (the same stock dowel as the nut stop).
+   - New part, TPU sleeve: OD 6.5 ± 0.1, ID 2.9 (a press fit on the dowel, so it cannot walk), **8.85 mm long**, from
+     the −y inner plate's face (y −6.0) to y +2.85.
+     - Loaded length 8.1 mm (y −5.25..+2.85). It stops 0.4 mm short of the rib's plane, and its +y end gets a
+       0.3 x 45° chamfer.
+     - Print it standing, 100 % infill, in the grade that bench test 0b accepts.
+5. **Spring and pin D:**
+   - Pin D: an ISO 8734 Ø3 hardened dowel, the same length as today's Ø2 pin D.
+   - Sear spring: the stock d 1.2, OD 6.0, 3-coil 180° spring (HW-BUY S2).
+     - Bend leg S1 radial at the coil exit, as CAD-D5 draws it, and cut its tip to **7.0 ± 0.1 mm from the coil
+       axis**: with calipers, from the tip to the far side of the coil, 10.0 ± 0.1 mm.
+     - Bend S2 to a **free included angle of 194.6° ± 1°** against a printed angle template.
+   - Two printed PETG spacers on pin D (ID 3.1, OD 5.0) place the coil at y +0.05..+4.85:
+     - 6.05 mm on the −y side (y −6.0..+0.05);
+     - 1.15 mm on the +y side (y +4.85..+6.0); trim it at assembly to the coil bought.
+     - S1 then runs at y +3.65..+4.85, inside the rib with 0.4 mm a side.
+   - In CAD: move the sear spring's three plane-distance mates (CAD-D5 decision 19) by +2.45 mm in y and set S1 to
+     7.0 mm; add the spacers.
+6. **After the edit:**
+   - opening, the sear meets the sleeve at −33.98° ± 0.5; closing, it meets the trimmed lobe at +1.9°, inside
+     0.8-3.2;
+   - in the rib's plane the bare dowel clears the sear by ≥ 0.5 mm over the swing;
+   - S1 bears on the rib at the latch;
+   - inventory_diff, and flat_mill_check on the six plates and the sear.
+
 ## 5. Bench sheet (docs/trigger_hw/bench_sheet.md §4)
 - Session 1's correction stands: no release under any load on the hard Ø2 pins.
 - Session 2 adds:
@@ -393,6 +611,19 @@ Until then the sear keeps TRIG-HW's hard Ø2 pin, which breaks on the first load
 - The 0.25 J stored-energy rule for the rig is unchanged.
 - Session 3: the rule is unchanged. The sheet now says that the sear's soft stop needs a lobe-and-spring change
   first (§4).
+- Session 4: first-shot steps confirmed. Still no loaded release until designs F and S are fitted. Then
+  100 → 300 → 517 N, inspecting both sleeves, under the 0.25 J rig rule. The sheet adds:
+  - **test 0b, sleeve modulus**: a printed test sleeve squeezed on a Ø3 dowel between two flats at 50-200 N, giving
+    E_c from the approach. Pass: 90.7-143.5 MPa (expected approach at 100 N: 0.30 mm at 90.7 MPa, 0.22 mm at
+    143.5 MPa, 0.39 mm for TPU 95A as assumed);
+  - **test 0c, leg and spring check** before the first loaded release:
+    - S1 measured 10.0 ± 0.1 mm over the coil and the free angle 194.6 ± 1°;
+    - at the latch, S1 bears on the rib only;
+    - the sear opened by hand onto the sleeve, S1 still on the rib;
+    - let go, the sear returns to the latch 10/10;
+  - test 2's repeat with the trigger spring in now also checks the cocking balance: the sear clicks in 20/20 while
+    cocking slowly;
+  - assembly step 4 notes the Ø3 pin D, its spacers and S1 on the rib, once design S is applied.
 
 ## Decisions
 1. **String model** (session 1): the bow body (82.6 g referred mass, string stiffness 330 N/mm). Alternatives were
@@ -472,78 +703,76 @@ Until then the sear keeps TRIG-HW's hard Ø2 pin, which breaks on the first load
     - For today's spring both models give about −39°, so TRIG-HW's numbers and session 2's limit stand for it.
     - The wire model is only applied where a longer leg is proposed. TRIG-HW's audited curve is not redone here.
 
-## Next steps (session 4)
-Done:
-- the release model;
-- the design comparison;
-- the nut stop: recommended, checked and written as CAD steps;
-- the bench sheet;
-- session 3: the proof that no stop alone fits the sear in today's layout (§4, sear_seat_scan.json).
+16. **The sear spring is the stock spring HW-BUY lists, not session 3's d 1.3** (session 4, `springs`).
+    - Alternatives:
+      - the d 1.3 3.5-coil spring: no stock source (HW-BUY found the 1.2 mm one only), and its 5.85 mm body moves
+        the leg's plane;
+      - the stock spring at TRIG-HW's 28.13 N·mm latch closing: cocking balance 1.31, under the 1.5 rule (decision
+        11), so rejected;
+      - a hand-wound Di 3.0 coil (HW-BUY's fallback): more work for the same result.
+    - Why: Gabriel's hobby rule (a stock part, and the one already on the buy list).
+    - Preloaded for the 1.5 balance it puts 39.2 N·mm on the latch, a twin input that was 28.1. So the twin rows were
+      rerun at 43.4 and 56.0 N·mm: all pass and match TRIG-HW's. The twin preset itself is not changed (nothing
+      applied).
+17. **Pin D becomes a Ø3 hardened dowel** (session 4, `coil`).
+    - The stock coil's 3.6 mm bore is loose on the Ø2 pin. The legs push it down onto the pin (0.8 mm off the pin's
+      axis), where it clears the trigger's sweep by 0.02 mm (rule 0.2). On Ø3 it sits 0.3 mm off and clears by
+      0.43 mm. Plate walls are 3.75 mm.
+    - Alternatives: a tube on the Ø2 pin (a small part with no stock source found), or a hand-wound Di 3.0 coil.
+    - The Ø3 dowel is the stock dowel the build already uses.
+    - This also concerns HW-BUY's spring on today's design, with or without design S. It is in the ideas for the
+      coordinator.
+18. **Leg S1 at 7.0 ± 0.1 mm, its reach counted to the 6.9 mm end (−48.5°)** (session 4).
+    - The reach moves 15-20° per mm of leg. The 6.9 mm leg still leaves 2.0° at 600 N on the soft end of TPU 95A's
+      band, and 1.0° if the coil stayed centred.
+    - Alternative: 6.9 ± 0.1 mm. The wire would be at 1085 MPa (0.498 Rm, inside decision 11's target), but its short
+      end (−46.0..−47.0°) fails the 1° margin unless the sleeve's modulus is measured.
+    - Why: the reach is the safety limit (past it the sear has no closing spring and the bow cannot latch). The wire's
+      0.525 Rm is 5 % over an `assumed` target and under a typical 1e5-cycle limit (about 0.53 Rm from zero,
+      `assumed`). A stock spring is cheap to replace, so it is checked at test 8's inspection.
+19. **The rib at the sear's +y face, the coil placed by spacers, the sleeve in one piece** (session 4).
+    - Alternative: session 3's rib in the middle (y +0.8..+2.8) with the sleeve in two pieces.
+    - Why:
+      - The coil is loose along pin D in any case (12 mm gap, 4.8 mm body), so either layout needs spacers to keep
+        the leg on a 2.0 mm rib.
+      - With the rib at the face, the step is one cut from one face (one set-up instead of two) and the sleeve is
+        one piece, 8.1 mm loaded instead of 7.7.
+    - Session 3's layout stays the fallback if CAD step 1 finds a conflict.
+20. **The lobe trim keeps a 0.2 mm running clearance** (session 4, `trim`). It is the sweep of the sleeve grown by
+    0.2 mm, run from the head contact to 0.0° rather than to +2.0°.
+    - The true sleeve then meets the trimmed lobe at +1.9°, in the 0.8-3.2° band the twin rows cover, and never
+      rubs during the swing.
+    - Session 2-3's trim (zero clearance) would let the sleeve rub along the arc over the whole swing. With the
+      sleeve's ±0.1 mm on the OD that is up to 0.1 mm of interference, which is friction on the release.
+21. **The elastomer is decided by a bench measurement, not a grade name** (session 4, `window_measured_E_c_MPa`).
+    - The 0.40 long-life and 0.60 maximum strain limits are kept.
+    - A sleeve measuring 90.7-143.5 MPa passes the long life at 408 N, the dowel's 743 MPa and the 600 N maximum.
+      Anything over 54.3 MPa passes the 600 N maximum alone.
+    - TPU 95A is printed and measured first, because Gabriel already prints it. If it measures under 90.7 MPa, it is
+      a wear part on the sear (inspection and spares, as the nut's sleeve). A 98A or 64D reel is the way to the
+      window, and buying it is Gabriel's call.
+22. **Status `ready`.** Both stops are now sized and recommended with CAD steps, and the bench sheet is confirmed.
+    - What is left is physical and Gabriel's: buying the dowels and the spring, printing and measuring a sleeve,
+      applying the CAD steps.
+    - None of it needs another design session. The one open number, the sleeve's modulus, has its pass window and
+      its fallback written down.
 
-Left: the sear stop as a small sear-and-spring design. Lead: a **stepped lobe**.
-- The lobe's top-left corner is kept only as a rib in the plane of the spring's leg. The rest of the width is cut
-  back for a shorter sleeve.
-- The leg keeps its seat in the rib, and the sleeve meets the head across the rest of the width.
+## What is left (after session 4)
+Done: the release model (§1), the design comparison (§2), the nut stop (design F, §3) and the sear stop (design S,
+§4b), each recommended with CAD steps, and the bench sheet (§5).
 
-1. **Geometry.**
-   - Leg plane, read in session 3 from the CAD export pack (data/cad_exports/2026-12-07_p2, meshes on their Load
-     transforms):
-     - the sear spring's coil spans y −2.4..+2.4, and its working leg runs at y +1.2..+2.4;
-     - the sear spans y −5.25..+5.25.
-   - So the rib (about 2.0 mm: Ø1.2 wire + 0.4 a side) sits at y +0.8..+2.8. The sleeve is then two pieces on the one
-     dowel, 5.65 + 2.05 = 7.7 mm.
-   - Alternatively, slide the coil along pin D (a spacer) so that the leg runs at the +y face. Then one sleeve of
-     about 8.45 mm fits, provided leg S2 still reaches pin C.
-   - Confirm in SolidWorks before the CAD steps.
-   - In the rib's plane, the bare Ø3 dowel at B(−202.25, 14.5) clears the uncut sear by 0.55 mm over
-     −33.98..+2.0° (session 3).
-   - The step is cut from the face(s) on his 3-axis mill (r 0.5 corner end mill). List the tool, set-up and direction
-     (DESIGN_LOCK 12-13 rule).
-2. **Spring: a 7.0 mm leg (wire model, 0.58 mm longer than CAD-D5's 6.42) on a d 1.3 wire, 3.5 coils.**
-   - It holds the lobe to −49.0°, keeps 28.13 N·mm at the latch (twin input unchanged), gives a cocking balance of
-     1.62, and puts the wire at 1021 MPa (0.475 Rm, `wire_model_uncut`).
-   - The spring: Di 3.0, D 4.3, OD 5.6, body 5.85 mm, rate 10.66 N·mm/deg (`springs`; Rm 2150 assumed).
-   - Find a stock source (Amazon.fr / AliExpress, d 1.3 torsion springs, 180° legs, cut to length) and check that the
-     coil fits its pocket: 0.99 mm free today, about 0.89 with OD 5.6.
-   - Leg angles: the wire-model leg sits at −24.33° at the latch, 5.74° lower than TRIG-HW's −18.59°.
-     - So the installed included angle between the legs becomes about 202.9° (TRIG-HW: 197.2°).
-     - After the 3.39° preload (36.17 / 10.66), the free angle is about 199.5° (TRIG-HW: 193.5°).
-     - From a 180° stock spring, that is S2 re-bent by about 19.5° (TRIG-HW re-bends 13.5°), or wound to order.
-   - The body is 5.85 mm long against today's 4.8 (the coil spans y −2.4..+2.4 in the CAD). So leg S1's plane moves
-     by up to 1.05 mm in y: place the rib and the sleeve split (step 1) on the spring actually bought.
-   - Fallback without a new spring: today's d 1.2 spring with the 7.0 mm leg at the 1.5 balance. That means 32.33
-     N·mm at the latch (rerun the twin rows) and 1184 MPa (0.54 Rm).
-3. **Elastomer** (§4, sear_elastomer_grade.json).
-   - The lead's sleeve (TPU 95A OD 6.5, 7.7 mm in two pieces) is at strain 0.40 / 0.48 / 0.59 at 331 / 408 / 600 N
-     (design energies, which include the EA 160 kN factor). At 408 N that is over the 0.40 long-life value.
-   - On the soft end of TPU 95A's band, 600 N reaches 0.695, over the 0.60 maximum.
-   - Needed: a compressive modulus of 93.4-146.2 MPa, measured on the printed sleeve. That gives 0.40 at 408 N, at most
-     0.49 at 600 N, and the pin ≤ 743 MPa at 408 N. Unmeasured, with TPU 95A's spread, the window is 93.4-97.5 MPa.
-   - So:
-     - write a bench compression test of a printed sleeve on a Ø3 pin (a known load, the deflection read with a dial
-       gauge or calipers, the modulus from `stop_designs.solve_sleeve`'s law);
-     - print a harder grade (TPU 98A or 64D) and keep the one that measures inside the window;
-     - if none does, use a wear-part rule (inspect after each session, spare sleeves), as the nut sleeve has. That still
-       leaves the 600 N proof test over 0.60 on the soft end.
-4. **End to end.**
-   - Session 3's last run already has the lead's leg, spring and split sleeve (variant `OD6.5_w7.7_wire7.0_d1.3`):
-     deepest 46.8° at 600 N, 2.2° inside the 7.0 mm wire leg's −49.0° reach. Rerun `sear_stepped_lobe.py` with the
-     chosen elastomer, and with the d 1.2 fallback if that becomes the spring.
-   - The deepest sear angle must stay ≥ 1° inside the reach at 600 N, soft end of the TPU band.
-   - The nut sleeve clears the sear sweep by 0.21 mm to −48°: recheck it if the deepest angle passes 48°.
-   - The close stop stays the trimmed lobe at +2.0°, so no new twin rows unless it moves out of 0.8-3.2°.
-   - Then write the sear CAD steps:
-     - the Ø3 H7 hole at B(−202.25, 14.5) in all six plates, and the old Ø2 sear-stop hole at B(−200.05, 14.44)
-       deleted (2.2 mm apart: they overlap);
-     - the lobe step and rib on the sear;
-     - the TPU sleeve;
-     - the spring and its leg length.
-   - Then update the bench-sheet line.
-5. **If the stepped lobe fails:**
-   - the next option is a TPU block in the Tensioner's centre-plate front, the only zone where a stop needs no lobe
-     cut (`concepts.no_trim_stop`), with the 7.5 mm leg;
-   - it needs a Tensioner FE (TENS-ROOT2's model, tools/fe).
-   - If that fails too, the sear spring needs a new concept (TRIG-HW §4.3), which is better run as its own task.
+For Gabriel or a CAD task (nothing here was applied):
+1. Apply §3's and §4b's CAD steps, each starting with its SolidWorks check (the boss space for the nut; the coil move
+   along pin D for the sear).
+2. Parts:
+   - three ISO 8734 Ø3 hardened dowels (nut stop, sear stop, pin D);
+   - the stock sear spring (HW-BUY S2, already listed);
+   - PETG spacers and TPU sleeves (printed).
+3. Bench test 0b on a printed TPU 95A sleeve, then a harder grade if needed (window 90.7-143.5 MPa). Then tests 0c
+   and 2 before any loaded release.
+4. If CAD step 1 of §4b finds that the coil cannot move along pin D, use session 3's layout. The rib goes at y
+   +0.8..+2.8 and the sleeve in two pieces. Rerun `sear_session4.py` with `W_SLEEVE = 7.7`: that window was 93.4-146.2
+   MPa in session 3.
 
 ## Reproduce
 ```
@@ -561,6 +790,8 @@ python docs/trig_stops/twin_rows.py          # latch twin rows at the new stop a
 python docs/trig_stops/sear_seat_scan.py     # session 3: 7.5 mm leg, leg-tracked sleeve scan, the other concepts (about 4 min)
 python docs/trig_stops/sear_stepped_lobe.py  # session 3: stepped-lobe lead end to end, springs, wire-model legs (about 3 min)
 python docs/trig_stops/sear_elastomer_grade.py  # session 3: elastomer stiffness the sear lead needs (seconds)
+python docs/trig_stops/sear_session4.py      # session 4: design S (stock spring, coil seat, lobe trim, release at 3 moduli, window; about 3 min)
+python docs/trig_stops/twin_rows.py s4       # session 4: latch twin rows at sear spring 43.4 / 56.0 N mm (3 workers, about 3 min)
 ```
 The BAL-03 inputs (Tp 178.5 N, ex 0.927, k 192.1 N/mm, mu 82.6 g, string term 2.02 g, the follow fit) come from
 p2_pick's family solved at the nut kink 3.5236 (`px2_twin.sims.shot_dynamics` family_setup + simulate, 1 µs
