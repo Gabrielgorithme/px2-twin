@@ -1,0 +1,863 @@
+{
+ "task": "BOW-PAPER",
+ "units": "mm, N, MPa, N·m",
+ "hk0608": {
+  "C0r_N": 1650.0,
+  "Cr_N": 2030.0,
+  "S0_required_schaeffler": 3.0,
+  "pin_hardness_HV": [
+   550.0,
+   650.0
+  ],
+  "fH0": [
+   0.674,
+   0.941
+  ],
+  "load_at_S0_1_on_550HV_pin_N": 1112,
+  "load_at_S0_3_catalogue_N": 550,
+  "rows": [
+   {
+    "case": "154 gr shot E35 b p2_sized",
+    "axle_N": 1772.0,
+    "source": "DRY-LOADS stop table, 'none' row (154 gr axle 1772 N)",
+    "S0_catalogue": 0.931,
+    "S0_pin_550HV": 0.627,
+    "S0_pin_650HV": 0.876,
+    "p0_hertz_MPa": 4145,
+    "brinell_at_this_load": true
+   },
+   {
+    "case": "154 gr shot E37 c (scaled x37/40)",
+    "axle_N": 2125.6,
+    "source": "AS-SIZE-FE 2297.9 N at E40 (c), scaled to the E37 design case",
+    "S0_catalogue": 0.776,
+    "S0_pin_550HV": 0.523,
+    "S0_pin_650HV": 0.731,
+    "p0_hertz_MPa": 4540,
+    "brinell_at_this_load": true
+   },
+   {
+    "case": "154 gr shot E40 c",
+    "axle_N": 2297.9,
+    "source": "AS-SIZE-FE table 'Loads' (BAL-03 via TENS-OPT, setting c)",
+    "S0_catalogue": 0.718,
+    "S0_pin_550HV": 0.484,
+    "S0_pin_650HV": 0.676,
+    "p0_hertz_MPa": 4720,
+    "brinell_at_this_load": true
+   },
+   {
+    "case": "rear stop E40",
+    "axle_N": 879.8,
+    "source": "AS-SIZE-FE (latched, upper bound)",
+    "S0_catalogue": 1.875,
+    "S0_pin_550HV": 1.264,
+    "S0_pin_650HV": 1.765,
+    "p0_hertz_MPa": 2921,
+    "brinell_at_this_load": false
+   },
+   {
+    "case": "dry fire b E35 EA 222.5",
+    "axle_N": 3589.0,
+    "source": "DRY-LOADS established, true peak",
+    "S0_catalogue": 0.46,
+    "S0_pin_550HV": 0.31,
+    "S0_pin_650HV": 0.433,
+    "p0_hertz_MPa": 5899,
+    "brinell_at_this_load": true
+   },
+   {
+    "case": "dry fire C E40 EA 222.5",
+    "axle_N": 4003.0,
+    "source": "DRY-LOADS / DRY-FIX, worst true peak",
+    "S0_catalogue": 0.412,
+    "S0_pin_550HV": 0.278,
+    "S0_pin_650HV": 0.388,
+    "p0_hertz_MPa": 6230,
+    "brinell_at_this_load": true
+   }
+  ],
+  "fit": {
+   "Fw_ring_gauge_tol_um": [
+    10,
+    28
+   ],
+   "pin_m6_um": [
+    4,
+    12
+   ],
+   "pin_h6_um": [
+    -8,
+    0
+   ],
+   "clearance_m6_um": [
+    -2,
+    24
+   ],
+   "clearance_h6_um": [
+    10,
+    36
+   ],
+   "housing": "INA asks N6 in steel; in light alloy a tighter bore (R6) so the thin cup is held over a hot/cold range (assumed: Schaeffler drawn-cup mounting rules). Ø10 R6 = -0.016 / -0.025."
+  },
+  "hub_bore_pressure": [
+   {
+    "case": "154 gr shot E40 c",
+    "p_MPa": 36.6,
+    "margin_7075_503": 13.75
+   },
+   {
+    "case": "dry fire C E40 EA 222.5",
+    "p_MPa": 63.7,
+    "margin_7075_503": 7.9
+   }
+  ]
+ },
+ "knob": {
+  "model": "AS-SIZE-FE hand model (preload on As + bending on d3, arm 2.5 / 3.5 mm) plus a residual-torsion sensitivity; head lift-off from FE-KNOB's cone wedge 4/pi Ts",
+  "Ts_N": {
+   "154 gr E40 c": 1829.8,
+   "154 gr E37 c (scaled)": 1692.5649999999998,
+   "154 gr E40 b (FE-KNOB)": 1708.44,
+   "dry fire C E40 (DRY-LOADS)": 3099.0,
+   "dry fire EA300 (FE-KNOB)": 3443.0
+  },
+  "P_min_seated_N": 2330,
+  "P_max_for_margin_1_at_154gr_E40_N": {
+   "arm 2.5 torsion none 10.9": 9684,
+   "arm 2.5 torsion none 12.9": 12994,
+   "arm 2.5 torsion kept 10.9": 8336,
+   "arm 2.5 torsion kept 12.9": 11292,
+   "arm 3.5 torsion none 10.9": 6236,
+   "arm 3.5 torsion none 12.9": 9545,
+   "arm 3.5 torsion kept 10.9": 5451,
+   "arm 3.5 torsion kept 12.9": 8404
+  },
+  "band_preload_N": [
+   3000.0,
+   5000.0
+  ],
+  "K_band": [
+   0.16,
+   0.2
+  ],
+  "torque_band_Nm_exact": [
+   3.6,
+   4.8
+  ],
+  "torque_spec_Nm": [
+   3.5,
+   4.5
+  ],
+  "preload_at_spec_ends_N": [
+   2917,
+   4688
+  ],
+  "rows": [
+   {
+    "case": "154 gr E40 c",
+    "Ts_N": 1829.8,
+    "P_N": 2917,
+    "arm": 2.5,
+    "grade": "10.9",
+    "vm_MPa": 620.2,
+    "margin": 1.516,
+    "vm_with_torsion_MPa": 646.8,
+    "margin_with_torsion": 1.453,
+    "head_seated": true,
+    "lip_7075_MPa": 306.7,
+    "lip_margin": 1.64
+   },
+   {
+    "case": "154 gr E40 c",
+    "Ts_N": 1829.8,
+    "P_N": 2917,
+    "arm": 2.5,
+    "grade": "12.9",
+    "vm_MPa": 620.2,
+    "margin": 1.774,
+    "vm_with_torsion_MPa": 646.8,
+    "margin_with_torsion": 1.701,
+    "head_seated": true,
+    "lip_7075_MPa": 306.7,
+    "lip_margin": 1.64
+   },
+   {
+    "case": "154 gr E40 c",
+    "Ts_N": 1829.8,
+    "P_N": 2917,
+    "arm": 3.5,
+    "grade": "10.9",
+    "vm_MPa": 781.4,
+    "margin": 1.203,
+    "vm_with_torsion_MPa": 802.7,
+    "margin_with_torsion": 1.171,
+    "head_seated": true,
+    "lip_7075_MPa": 306.7,
+    "lip_margin": 1.64
+   },
+   {
+    "case": "154 gr E40 c",
+    "Ts_N": 1829.8,
+    "P_N": 2917,
+    "arm": 3.5,
+    "grade": "12.9",
+    "vm_MPa": 781.4,
+    "margin": 1.408,
+    "vm_with_torsion_MPa": 802.7,
+    "margin_with_torsion": 1.37,
+    "head_seated": true,
+    "lip_7075_MPa": 306.7,
+    "lip_margin": 1.64
+   },
+   {
+    "case": "154 gr E40 c",
+    "Ts_N": 1829.8,
+    "P_N": 4688,
+    "arm": 2.5,
+    "grade": "10.9",
+    "vm_MPa": 702.4,
+    "margin": 1.338,
+    "vm_with_torsion_MPa": 742.6,
+    "margin_with_torsion": 1.266,
+    "head_seated": true,
+    "lip_7075_MPa": 365.1,
+    "lip_margin": 1.378
+   },
+   {
+    "case": "154 gr E40 c",
+    "Ts_N": 1829.8,
+    "P_N": 4688,
+    "arm": 2.5,
+    "grade": "12.9",
+    "vm_MPa": 702.4,
+    "margin": 1.566,
+    "vm_with_torsion_MPa": 742.6,
+    "margin_with_torsion": 1.481,
+    "head_seated": true,
+    "lip_7075_MPa": 365.1,
+    "lip_margin": 1.378
+   },
+   {
+    "case": "154 gr E40 c",
+    "Ts_N": 1829.8,
+    "P_N": 4688,
+    "arm": 3.5,
+    "grade": "10.9",
+    "vm_MPa": 865.7,
+    "margin": 1.086,
+    "vm_with_torsion_MPa": 898.6,
+    "margin_with_torsion": 1.046,
+    "head_seated": true,
+    "lip_7075_MPa": 365.1,
+    "lip_margin": 1.378
+   },
+   {
+    "case": "154 gr E40 c",
+    "Ts_N": 1829.8,
+    "P_N": 4688,
+    "arm": 3.5,
+    "grade": "12.9",
+    "vm_MPa": 865.7,
+    "margin": 1.271,
+    "vm_with_torsion_MPa": 898.6,
+    "margin_with_torsion": 1.224,
+    "head_seated": true,
+    "lip_7075_MPa": 365.1,
+    "lip_margin": 1.378
+   },
+   {
+    "case": "154 gr E37 c (scaled)",
+    "Ts_N": 1692.6,
+    "P_N": 2917,
+    "arm": 2.5,
+    "grade": "10.9",
+    "vm_MPa": 583.8,
+    "margin": 1.61,
+    "vm_with_torsion_MPa": 610.1,
+    "margin_with_torsion": 1.541,
+    "head_seated": true,
+    "lip_7075_MPa": 290.9,
+    "lip_margin": 1.729
+   },
+   {
+    "case": "154 gr E37 c (scaled)",
+    "Ts_N": 1692.6,
+    "P_N": 2917,
+    "arm": 2.5,
+    "grade": "12.9",
+    "vm_MPa": 583.8,
+    "margin": 1.884,
+    "vm_with_torsion_MPa": 610.1,
+    "margin_with_torsion": 1.803,
+    "head_seated": true,
+    "lip_7075_MPa": 290.9,
+    "lip_margin": 1.729
+   },
+   {
+    "case": "154 gr E37 c (scaled)",
+    "Ts_N": 1692.6,
+    "P_N": 2917,
+    "arm": 3.5,
+    "grade": "10.9",
+    "vm_MPa": 733.2,
+    "margin": 1.282,
+    "vm_with_torsion_MPa": 754.4,
+    "margin_with_torsion": 1.246,
+    "head_seated": true,
+    "lip_7075_MPa": 290.9,
+    "lip_margin": 1.729
+   },
+   {
+    "case": "154 gr E37 c (scaled)",
+    "Ts_N": 1692.6,
+    "P_N": 2917,
+    "arm": 3.5,
+    "grade": "12.9",
+    "vm_MPa": 733.2,
+    "margin": 1.5,
+    "vm_with_torsion_MPa": 754.4,
+    "margin_with_torsion": 1.458,
+    "head_seated": true,
+    "lip_7075_MPa": 290.9,
+    "lip_margin": 1.729
+   },
+   {
+    "case": "154 gr E37 c (scaled)",
+    "Ts_N": 1692.6,
+    "P_N": 4688,
+    "arm": 2.5,
+    "grade": "10.9",
+    "vm_MPa": 666.2,
+    "margin": 1.411,
+    "vm_with_torsion_MPa": 705.9,
+    "margin_with_torsion": 1.332,
+    "head_seated": true,
+    "lip_7075_MPa": 349.3,
+    "lip_margin": 1.44
+   },
+   {
+    "case": "154 gr E37 c (scaled)",
+    "Ts_N": 1692.6,
+    "P_N": 4688,
+    "arm": 2.5,
+    "grade": "12.9",
+    "vm_MPa": 666.2,
+    "margin": 1.651,
+    "vm_with_torsion_MPa": 705.9,
+    "margin_with_torsion": 1.558,
+    "head_seated": true,
+    "lip_7075_MPa": 349.3,
+    "lip_margin": 1.44
+   },
+   {
+    "case": "154 gr E37 c (scaled)",
+    "Ts_N": 1692.6,
+    "P_N": 4688,
+    "arm": 3.5,
+    "grade": "10.9",
+    "vm_MPa": 817.6,
+    "margin": 1.15,
+    "vm_with_torsion_MPa": 850.3,
+    "margin_with_torsion": 1.106,
+    "head_seated": true,
+    "lip_7075_MPa": 349.3,
+    "lip_margin": 1.44
+   },
+   {
+    "case": "154 gr E37 c (scaled)",
+    "Ts_N": 1692.6,
+    "P_N": 4688,
+    "arm": 3.5,
+    "grade": "12.9",
+    "vm_MPa": 817.6,
+    "margin": 1.345,
+    "vm_with_torsion_MPa": 850.3,
+    "margin_with_torsion": 1.294,
+    "head_seated": true,
+    "lip_7075_MPa": 349.3,
+    "lip_margin": 1.44
+   },
+   {
+    "case": "154 gr E40 b (FE-KNOB)",
+    "Ts_N": 1708.4,
+    "P_N": 2917,
+    "arm": 2.5,
+    "grade": "10.9",
+    "vm_MPa": 588.0,
+    "margin": 1.599,
+    "vm_with_torsion_MPa": 614.4,
+    "margin_with_torsion": 1.53,
+    "head_seated": true,
+    "lip_7075_MPa": 292.7,
+    "lip_margin": 1.718
+   },
+   {
+    "case": "154 gr E40 b (FE-KNOB)",
+    "Ts_N": 1708.4,
+    "P_N": 2917,
+    "arm": 2.5,
+    "grade": "12.9",
+    "vm_MPa": 588.0,
+    "margin": 1.871,
+    "vm_with_torsion_MPa": 614.4,
+    "margin_with_torsion": 1.79,
+    "head_seated": true,
+    "lip_7075_MPa": 292.7,
+    "lip_margin": 1.718
+   },
+   {
+    "case": "154 gr E40 b (FE-KNOB)",
+    "Ts_N": 1708.4,
+    "P_N": 2917,
+    "arm": 3.5,
+    "grade": "10.9",
+    "vm_MPa": 738.8,
+    "margin": 1.272,
+    "vm_with_torsion_MPa": 760.0,
+    "margin_with_torsion": 1.237,
+    "head_seated": true,
+    "lip_7075_MPa": 292.7,
+    "lip_margin": 1.718
+   },
+   {
+    "case": "154 gr E40 b (FE-KNOB)",
+    "Ts_N": 1708.4,
+    "P_N": 2917,
+    "arm": 3.5,
+    "grade": "12.9",
+    "vm_MPa": 738.8,
+    "margin": 1.489,
+    "vm_with_torsion_MPa": 760.0,
+    "margin_with_torsion": 1.447,
+    "head_seated": true,
+    "lip_7075_MPa": 292.7,
+    "lip_margin": 1.718
+   },
+   {
+    "case": "154 gr E40 b (FE-KNOB)",
+    "Ts_N": 1708.4,
+    "P_N": 4688,
+    "arm": 2.5,
+    "grade": "10.9",
+    "vm_MPa": 670.4,
+    "margin": 1.402,
+    "vm_with_torsion_MPa": 710.1,
+    "margin_with_torsion": 1.324,
+    "head_seated": true,
+    "lip_7075_MPa": 351.2,
+    "lip_margin": 1.432
+   },
+   {
+    "case": "154 gr E40 b (FE-KNOB)",
+    "Ts_N": 1708.4,
+    "P_N": 4688,
+    "arm": 2.5,
+    "grade": "12.9",
+    "vm_MPa": 670.4,
+    "margin": 1.641,
+    "vm_with_torsion_MPa": 710.1,
+    "margin_with_torsion": 1.549,
+    "head_seated": true,
+    "lip_7075_MPa": 351.2,
+    "lip_margin": 1.432
+   },
+   {
+    "case": "154 gr E40 b (FE-KNOB)",
+    "Ts_N": 1708.4,
+    "P_N": 4688,
+    "arm": 3.5,
+    "grade": "10.9",
+    "vm_MPa": 823.2,
+    "margin": 1.142,
+    "vm_with_torsion_MPa": 855.9,
+    "margin_with_torsion": 1.098,
+    "head_seated": true,
+    "lip_7075_MPa": 351.2,
+    "lip_margin": 1.432
+   },
+   {
+    "case": "154 gr E40 b (FE-KNOB)",
+    "Ts_N": 1708.4,
+    "P_N": 4688,
+    "arm": 3.5,
+    "grade": "12.9",
+    "vm_MPa": 823.2,
+    "margin": 1.336,
+    "vm_with_torsion_MPa": 855.9,
+    "margin_with_torsion": 1.285,
+    "head_seated": true,
+    "lip_7075_MPa": 351.2,
+    "lip_margin": 1.432
+   },
+   {
+    "case": "dry fire C E40 (DRY-LOADS)",
+    "Ts_N": 3099.0,
+    "P_N": 2917,
+    "arm": 2.5,
+    "grade": "10.9",
+    "vm_MPa": 958.2,
+    "margin": 0.981,
+    "vm_with_torsion_MPa": 986.1,
+    "margin_with_torsion": 0.953,
+    "head_seated": false,
+    "lip_7075_MPa": 452.6,
+    "lip_margin": 1.111
+   },
+   {
+    "case": "dry fire C E40 (DRY-LOADS)",
+    "Ts_N": 3099.0,
+    "P_N": 2917,
+    "arm": 2.5,
+    "grade": "12.9",
+    "vm_MPa": 958.2,
+    "margin": 1.148,
+    "vm_with_torsion_MPa": 986.1,
+    "margin_with_torsion": 1.115,
+    "head_seated": false,
+    "lip_7075_MPa": 452.6,
+    "lip_margin": 1.111
+   },
+   {
+    "case": "dry fire C E40 (DRY-LOADS)",
+    "Ts_N": 3099.0,
+    "P_N": 2917,
+    "arm": 3.5,
+    "grade": "10.9",
+    "vm_MPa": 1228.0,
+    "margin": 0.765,
+    "vm_with_torsion_MPa": 1249.9,
+    "margin_with_torsion": 0.752,
+    "head_seated": false,
+    "lip_7075_MPa": 452.6,
+    "lip_margin": 1.111
+   },
+   {
+    "case": "dry fire C E40 (DRY-LOADS)",
+    "Ts_N": 3099.0,
+    "P_N": 2917,
+    "arm": 3.5,
+    "grade": "12.9",
+    "vm_MPa": 1228.0,
+    "margin": 0.896,
+    "vm_with_torsion_MPa": 1249.9,
+    "margin_with_torsion": 0.88,
+    "head_seated": false,
+    "lip_7075_MPa": 452.6,
+    "lip_margin": 1.111
+   },
+   {
+    "case": "dry fire C E40 (DRY-LOADS)",
+    "Ts_N": 3099.0,
+    "P_N": 4688,
+    "arm": 2.5,
+    "grade": "10.9",
+    "vm_MPa": 1038.8,
+    "margin": 0.905,
+    "vm_with_torsion_MPa": 1081.8,
+    "margin_with_torsion": 0.869,
+    "head_seated": true,
+    "lip_7075_MPa": 511.1,
+    "lip_margin": 0.984
+   },
+   {
+    "case": "dry fire C E40 (DRY-LOADS)",
+    "Ts_N": 3099.0,
+    "P_N": 4688,
+    "arm": 2.5,
+    "grade": "12.9",
+    "vm_MPa": 1038.8,
+    "margin": 1.059,
+    "vm_with_torsion_MPa": 1081.8,
+    "margin_with_torsion": 1.017,
+    "head_seated": true,
+    "lip_7075_MPa": 511.1,
+    "lip_margin": 0.984
+   },
+   {
+    "case": "dry fire C E40 (DRY-LOADS)",
+    "Ts_N": 3099.0,
+    "P_N": 4688,
+    "arm": 3.5,
+    "grade": "10.9",
+    "vm_MPa": 1311.5,
+    "margin": 0.717,
+    "vm_with_torsion_MPa": 1345.8,
+    "margin_with_torsion": 0.698,
+    "head_seated": true,
+    "lip_7075_MPa": 511.1,
+    "lip_margin": 0.984
+   },
+   {
+    "case": "dry fire C E40 (DRY-LOADS)",
+    "Ts_N": 3099.0,
+    "P_N": 4688,
+    "arm": 3.5,
+    "grade": "12.9",
+    "vm_MPa": 1311.5,
+    "margin": 0.839,
+    "vm_with_torsion_MPa": 1345.8,
+    "margin_with_torsion": 0.817,
+    "head_seated": true,
+    "lip_7075_MPa": 511.1,
+    "lip_margin": 0.984
+   },
+   {
+    "case": "dry fire EA300 (FE-KNOB)",
+    "Ts_N": 3443.0,
+    "P_N": 2917,
+    "arm": 2.5,
+    "grade": "10.9",
+    "vm_MPa": 1050.0,
+    "margin": 0.895,
+    "vm_with_torsion_MPa": 1078.1,
+    "margin_with_torsion": 0.872,
+    "head_seated": false,
+    "lip_7075_MPa": 492.2,
+    "lip_margin": 1.022
+   },
+   {
+    "case": "dry fire EA300 (FE-KNOB)",
+    "Ts_N": 3443.0,
+    "P_N": 2917,
+    "arm": 2.5,
+    "grade": "12.9",
+    "vm_MPa": 1050.0,
+    "margin": 1.048,
+    "vm_with_torsion_MPa": 1078.1,
+    "margin_with_torsion": 1.02,
+    "head_seated": false,
+    "lip_7075_MPa": 492.2,
+    "lip_margin": 1.022
+   },
+   {
+    "case": "dry fire EA300 (FE-KNOB)",
+    "Ts_N": 3443.0,
+    "P_N": 2917,
+    "arm": 3.5,
+    "grade": "10.9",
+    "vm_MPa": 1349.1,
+    "margin": 0.697,
+    "vm_with_torsion_MPa": 1371.1,
+    "margin_with_torsion": 0.686,
+    "head_seated": false,
+    "lip_7075_MPa": 492.2,
+    "lip_margin": 1.022
+   },
+   {
+    "case": "dry fire EA300 (FE-KNOB)",
+    "Ts_N": 3443.0,
+    "P_N": 2917,
+    "arm": 3.5,
+    "grade": "12.9",
+    "vm_MPa": 1349.1,
+    "margin": 0.815,
+    "vm_with_torsion_MPa": 1371.1,
+    "margin_with_torsion": 0.802,
+    "head_seated": false,
+    "lip_7075_MPa": 492.2,
+    "lip_margin": 1.022
+   },
+   {
+    "case": "dry fire EA300 (FE-KNOB)",
+    "Ts_N": 3443.0,
+    "P_N": 4688,
+    "arm": 2.5,
+    "grade": "10.9",
+    "vm_MPa": 1130.3,
+    "margin": 0.832,
+    "vm_with_torsion_MPa": 1173.8,
+    "margin_with_torsion": 0.801,
+    "head_seated": true,
+    "lip_7075_MPa": 550.6,
+    "lip_margin": 0.913
+   },
+   {
+    "case": "dry fire EA300 (FE-KNOB)",
+    "Ts_N": 3443.0,
+    "P_N": 4688,
+    "arm": 2.5,
+    "grade": "12.9",
+    "vm_MPa": 1130.3,
+    "margin": 0.973,
+    "vm_with_torsion_MPa": 1173.8,
+    "margin_with_torsion": 0.937,
+    "head_seated": true,
+    "lip_7075_MPa": 550.6,
+    "lip_margin": 0.913
+   },
+   {
+    "case": "dry fire EA300 (FE-KNOB)",
+    "Ts_N": 3443.0,
+    "P_N": 4688,
+    "arm": 3.5,
+    "grade": "10.9",
+    "vm_MPa": 1432.5,
+    "margin": 0.656,
+    "vm_with_torsion_MPa": 1467.0,
+    "margin_with_torsion": 0.641,
+    "head_seated": true,
+    "lip_7075_MPa": 550.6,
+    "lip_margin": 0.913
+   },
+   {
+    "case": "dry fire EA300 (FE-KNOB)",
+    "Ts_N": 3443.0,
+    "P_N": 4688,
+    "arm": 3.5,
+    "grade": "12.9",
+    "vm_MPa": 1432.5,
+    "margin": 0.768,
+    "vm_with_torsion_MPa": 1467.0,
+    "margin_with_torsion": 0.75,
+    "head_seated": true,
+    "lip_7075_MPa": 550.6,
+    "lip_margin": 0.913
+   }
+  ],
+  "loose_fe_knob_MPa_per_N": 0.735173608672239
+ },
+ "spacer": {
+  "A_net_mm2": 123.0,
+  "t_mm": 5.1,
+  "bolt_compliance_mm_per_N": 8.070702460914673e-06,
+  "separation_force_per_screw_N_upper_bound": {
+   "154 gr E40 c": 303,
+   "dry fire C E40": 528
+  },
+  "rows": [
+   {
+    "torque": "hand, L-key snug-to-firm (assumed 1.5-3.0)",
+    "material": "PLA printed",
+    "preload_per_screw_N": [
+     1562,
+     4688
+    ],
+    "sigma_MPa": [
+     25.4,
+     76.2
+    ],
+    "yield_margin_worst": 0.66,
+    "preload_kept_after_creep": [
+     0.31,
+     0.47
+    ],
+    "residual_min_N": 483,
+    "residual_over_shot_separation": 1.59,
+    "residual_over_dryfire_separation": 0.91,
+    "softening_C": 55.0,
+    "source": "assumed: printed PLA compressive yield 50-70 MPa, creep modulus 25-40 % of E at 1000 h near 1/3 of strength, glass transition 55-60 °C (HDT 0.45 MPa ~ 55 °C)"
+   },
+   {
+    "torque": "hand, L-key snug-to-firm (assumed 1.5-3.0)",
+    "material": "POM-C black (machined stock)",
+    "preload_per_screw_N": [
+     1562,
+     4688
+    ],
+    "sigma_MPa": [
+     25.4,
+     76.2
+    ],
+    "yield_margin_worst": 1.18,
+    "preload_kept_after_creep": [
+     0.39,
+     0.56
+    ],
+    "residual_min_N": 602,
+    "residual_over_shot_separation": 1.99,
+    "residual_over_dryfire_separation": 1.14,
+    "softening_C": 100.0,
+    "source": "assumed: POM-C compressive strength ~100 MPa (ISO 604), deformation under 13.8 MPa 0.5-1 % in 24 h, creep modulus 1/3-1/2 of E long term, HDT 1.8 MPa ~100 °C"
+   },
+   {
+    "torque": "hand, L-key snug-to-firm (assumed 1.5-3.0)",
+    "material": "6061-T6 (original)",
+    "preload_per_screw_N": [
+     1562,
+     4688
+    ],
+    "sigma_MPa": [
+     25.4,
+     76.2
+    ],
+    "yield_margin_worst": 3.62,
+    "preload_kept_after_creep": [
+     1.0,
+     1.0
+    ],
+    "residual_min_N": 1562,
+    "residual_over_shot_separation": 5.16,
+    "residual_over_dryfire_separation": 2.96,
+    "softening_C": 150.0,
+    "source": "handbook"
+   },
+   {
+    "torque": "stated 1.0",
+    "material": "PLA printed",
+    "preload_per_screw_N": [
+     1042,
+     1562
+    ],
+    "sigma_MPa": [
+     16.9,
+     25.4
+    ],
+    "yield_margin_worst": 1.97,
+    "preload_kept_after_creep": [
+     0.31,
+     0.47
+    ],
+    "residual_min_N": 322,
+    "residual_over_shot_separation": 1.06,
+    "residual_over_dryfire_separation": 0.61,
+    "softening_C": 55.0,
+    "source": "assumed: printed PLA compressive yield 50-70 MPa, creep modulus 25-40 % of E at 1000 h near 1/3 of strength, glass transition 55-60 °C (HDT 0.45 MPa ~ 55 °C)"
+   },
+   {
+    "torque": "stated 1.0",
+    "material": "POM-C black (machined stock)",
+    "preload_per_screw_N": [
+     1042,
+     1562
+    ],
+    "sigma_MPa": [
+     16.9,
+     25.4
+    ],
+    "yield_margin_worst": 3.54,
+    "preload_kept_after_creep": [
+     0.39,
+     0.56
+    ],
+    "residual_min_N": 401,
+    "residual_over_shot_separation": 1.32,
+    "residual_over_dryfire_separation": 0.76,
+    "softening_C": 100.0,
+    "source": "assumed: POM-C compressive strength ~100 MPa (ISO 604), deformation under 13.8 MPa 0.5-1 % in 24 h, creep modulus 1/3-1/2 of E long term, HDT 1.8 MPa ~100 °C"
+   },
+   {
+    "torque": "stated 1.0",
+    "material": "6061-T6 (original)",
+    "preload_per_screw_N": [
+     1042,
+     1562
+    ],
+    "sigma_MPa": [
+     16.9,
+     25.4
+    ],
+    "yield_margin_worst": 10.86,
+    "preload_kept_after_creep": [
+     1.0,
+     1.0
+    ],
+    "residual_min_N": 1042,
+    "residual_over_shot_separation": 3.44,
+    "residual_over_dryfire_separation": 1.97,
+    "softening_C": 150.0,
+    "source": "handbook"
+   }
+  ]
+ }
+}
