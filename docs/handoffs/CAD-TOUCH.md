@@ -347,6 +347,10 @@ of the same size. Command: `PYTHONPATH=. python docs/cad_touch/mass_rerun.py p2_
    than the current CAD, for other reasons (the 6061 cam row, which the builds already override with TWIN-1C's 7075
    cam). Bringing the whole export up to date would move sim numbers for reasons outside this task, so it was not done
    (see ideas).
+15. **Session 4: the two CAD-TOUCH snapshot records classified as "not read yet"** in
+   `data/cad_snapshots/classification.json` (merge failed with drift exit 3, STALE). They are change records; the twin
+   takes the new masses through the cad_sync record `2026-12-14_cadtouch`, so drift needs no reader for them. Alternative:
+   run drift with `--allow-stale`. Rejected: it hides the next unclassified CAD pass too.
 
 ## Next steps (after CAD-TOUCH)
 - **Twin mesh refresh:** blocked only by LeftCam / MirrorLeftCam (+1.13 %, FE-1212's 12-13 cam edit). Once the cam is
