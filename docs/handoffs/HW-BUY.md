@@ -1,4 +1,4 @@
-# HW-BUY: hardware shopping list (sessions 1-3, 2026-12-14)
+# HW-BUY: hardware shopping list (sessions 1-4, 2026-12-14)
 
 ## Plain summary
 
@@ -11,10 +11,15 @@
   - Amazon.de: **15.78 €** (one dowel, 5 x 36, incl. shipping to France).
   - Tools: **158.19 €** for all eight; 79.73 € for the three that can't be skipped.
   - AliExpress: nothing. The trigger spring is on Amazon.fr too.
-- **Still open: six lines, one European order.** These are the hardened dowels 3x24, 3x28, 3x35 and 6x26, the
-  1 x 4.8 needle rollers and the Ø4 silver steel. Their Amazon listings (fr and de) have no offer today. The European
-  shops that may stock them (Galaxus, Rubix, 123roulement) refuse automated reads. Gabriel or a session with a real
-  browser has to read those prices. Ordering isn't urgent: Prototype 2 is months of machining away.
+- **The last European orders are priced (session 4).**
+  - Schraubenluchs.de (Germany): the four hardened dowels 3x24, 3x28, 3x40 (ground to 33) and 6x26, Reyher DIN 6325,
+    **59.93 €** in packs of 100-500, plus shipping. The shop doesn't publish its France rate: 20 € assumed.
+  - 123roulement.com (France): 12 needle rollers 1 x 5.8 at 1.09 € = **13.08 €**, plus about 5.49 € Colissimo
+    (assumed). Nobody sells the designed 1 x 4.8 to private buyers, and 5.8 is too long for the roller's 5.2 slot, so
+    each needle is ground down to 4.8 (substitution S9, no CAD change).
+  - Everything together: **393.70 €** (Amazon.fr 279.42, Amazon.de 15.78, Schraubenluchs 79.93, 123roulement 18.57).
+  - Still open: only the optional Ø4 silver steel for the safety bolt. The one seller found (Ameco, Czech Republic)
+    shows prices only to account holders.
 - **Springs: none of the three can be bought exactly as designed.**
   - Trigger spring: no 0.7 x 3.8 spring is sold (Amazon and AliExpress searched again). A 0.7 x 4.0 long spring cut to
     length gives the same force, but the trigger halves' spring channel must widen 3.9 → 4.3.
@@ -86,7 +91,7 @@ size and gap were measured on the CAD mesh `data/meshes/px2_2026-12-12/px2.glb`.
     - It covers P11, P12, P15, P18, P20, P21, P22. One 3x10 pack serves P12 and P15. One 2x11 pack serves P18 and P22.
     - Alternatives: AliExpress GB119 "45#" hardened pins (hardness unstated, not ISO 8734); 304 pins (soft, ruled out by
       the lock).
-    - The family has no 3x24, 3x28, 3x35, 5x35 or 6x26. Those go to the open European order (C+D).
+    - The family has no 3x24, 3x28, 3x35, 5x35 or 6x26. Those go to Schraubenluchs.de (order C, session 4).
 11. **The F04 and F05 screws come from one 12.9 M3-M6 kit plus single-size packs; odd lengths are cut down (S7).**
     - The two per-size kits session 1 linked have no offer. The 720-piece 12.9 kit (14.99 €, 8/12/16/20 mm, with nuts
       and washers) covers M3x8, M3x16, M4x8, M6x16 and every nut and washer. Single packs: M3x30 (cut to 25), M4x14,
@@ -98,6 +103,30 @@ size and gap were measured on the CAD mesh `data/meshes/px2_2026-12-12/px2.glb`.
       renders amazon.fr, amazon.de and AliExpress search pages.
     - Galaxus, Rubix France, 123roulement search and eBay.fr still refuse it or return no products.
 
+13. **Order C goes to Schraubenluchs.de (session 4).**
+    - Galaxus (galaxus.fr/.ch) and RS France refuse automated reads (empty page, Akamai 403), and Galaxus only sells
+      packs of 100-1000 (search snippets). Mädler is behind a Cloudflare check. Schraubenluchs.de renders in headless
+      Chrome, lists Reyher DIN 6325 m6 hardened dowels in every size we need except 3x35, ships to France (4-6 working
+      days) and shows prices "inkl. 20 % USt", the French rate too.
+    - P14: no 3x35 or 3x36 in the range; 3x32 is 1 mm short, so 3x40 ground to 33 (7 mm off, S4). Alternative: 3x32
+      and a check that 32 still engages both plates. Rejected: the 3x33 is the worst member of the 11-30 CAD checks,
+      and S4 keeps the drawn length.
+    - The France shipping rate isn't on the shop's page (only Austria 20.00 €). 20.00 € is used as an assumption.
+14. **P16 stays on Amazon.de; Schraubenluchs is the alternative.** Gabriel's order puts Amazon first. Schraubenluchs
+    has 5 m6 x 36 at 10.85 € / 100: moving P16 there removes the Amazon.de order and saves 4.93 €. That is Gabriel's
+    pick at checkout; both are listed.
+15. **Sear needles: buy Ø1 x 5.8 and grind them to 4.8 (S9).**
+    - No Ø1 x 4.8 needle is sold to private buyers: Amazon.fr, AliExpress, 123roulement / 123bearing and German and
+      English searches found none. Rubix lists INA NRA1X4,8-G2 for trade accounts only, and its pages refuse reads.
+      A maker's DIN 5402-3 datasheet (Kugelpompel) gives 5.8 as the shortest standard length for Ø1.
+    - 1 x 5.8 as bought does not fit: the roller is 5.00 wide in a 5.2 slot between 0.9 walls (CAD-D2, TRIG-FIX).
+    - Ground to 4.80 −0.05 in a fixture, the needle bears on the same Ø1 x 4.8 as designed (heaviest needle 194 N,
+      TRIG-FIX), so no number changes. The flat ground end replaces the crowned one; harmless at trigger speed.
+    - Alternatives: widen the roller and slot (the walls would drop from 0.9 to 0.4: rejected); a plain roller on a
+      pin (TRIG-FIX rejected it on friction spread); Rubix through a trade account (fallback, Gabriel's call).
+16. **P25 silver steel stays open (optional).** A hardened m6 dowel can't stand in: m6 in an H7 hole is a transition
+    fit and the safety bolt has to slide.
+
 ## Findings for other tasks
 
 - BOLT-G §3.3 says D 5.0 for the bolt-hold spring; the CAD coil is D 4.5 (Di 3.5). Either way, 3 coils don't fit the
@@ -106,20 +135,19 @@ size and gap were measured on the CAD mesh `data/meshes/px2_2026-12-12/px2.glb`.
 
 ## Next steps
 
-Done: every line has a spec, purpose, sim requirement and link; 27 lines and all 8 tools have a price read on the page
-(2026-12-14); orders grouped (Amazon.fr basket B, one Amazon.de item B2, one open European order C+D).
+Done: every line has a spec, purpose, sim requirement, link and price read on the page (2026-12-14), except P25
+(optional silver steel). Orders: Amazon.fr basket B, Amazon.de B2 (P16), Schraubenluchs.de C (four dowels),
+123roulement.com D (needles, S9).
 
-Left, all in the open order C+D of `SHOPPING_LIST.md`:
+Left, only if Gabriel wants it:
 
-1. Read a price for the hardened ISO 8734 dowels 3x24 (P10), 3x28 (P13), 3x35 (P14) and 6x26 (P17), the INA NRA1X4.8
-   needles (P23) and 1.2210 Ø4 silver steel (P25), ideally all from one shop. Try Galaxus first (DIN 6325 3x24 seen in
-   a snippet at about 0.44 € each, 100 pcs), then Rubix France or 123roulement. These sites refused headless Chrome and
-   plain fetches, so this needs a real browser (the browser pane or Claude in Chrome) or Gabriel.
-2. Recheck the DIZA listings on amazon.fr (B086DJN6Z4 and family). If they come back, P10-P17 return to basket B.
-3. In the basket, confirm the three "variant" prices (P02 1.2x6 180°; F05 M4x30 and M4x12 countersunk).
+1. P25 silver steel Ø4: ask Ameco (account) or a local steel shop; or drop it if the safety bolt comes in the quote
+   pack.
+2. At checkout: the France shipping on C and D (assumed 20.00 € and 5.49 €), and the three "variant" prices in basket
+   B (P02 1.2x6 180°; F05 M4x30 and M4x12 countersunk).
 
-To repeat a price read: the scratchpad scripts are not kept. The method is
-`chrome.exe --headless=new --disable-gpu --user-data-dir=<scratch profile> --lang=fr-FR --virtual-time-budget=6000
---dump-dom <url>`, run with a 30 s timeout and killed by PID. Prices are in `"priceAmount":` (product pages) or
-`a-offscreen` (search cards). Delivery is in `data-csa-c-delivery-price`. "No offer" shows as no `priceAmount`
-together with "Actuellement indisponible". Never record the delivery location the page shows.
+To repeat a price read: `chrome.exe --headless=new --disable-gpu --user-data-dir=<scratch profile> --lang=fr-FR
+--virtual-time-budget=6000 --dump-dom <url>`, 30-40 s timeout, killed by PID. Amazon: `"priceAmount":`.
+Schraubenluchs: each size is a child article `https://www.schraubenluchs.de/index.php?a=<id>` (ids in the CSV);
+the title and "€ inkl." follow "Next". 123roulement: "Votre prix: x € T.T.C.". Never record the delivery location a
+page shows.
