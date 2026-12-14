@@ -1,4 +1,4 @@
-# TRIG-STOPS handoff: the nut and sear open stops under the release impact (2026-12-14, sessions 1-4)
+# TRIG-STOPS handoff: the nut and sear open stops under the release impact (2026-12-14, sessions 1-5)
 
 ## Plain summary
 - **Today's hard Ø2 stop pins break on the first full-draw shot, and on the bench even at 100 N.** At the bow's real
@@ -16,7 +16,8 @@
   - With design S at the sear (session 4), the nut gets a little more back from the sear than in session 2. At 408 N
     its sleeve is at strain 0.37 (0.43 on the soft end of TPU 95A's band); at 600 N it is at 0.51 (0.60 on the soft
     end), with the pin at 379 / 625 MPa on the stiff end. All of this is inside the bound design F was checked
-    against (§4b). Printing the nut's sleeve from the reel test 0b accepts brings it under 0.40 at 408 N.
+    against (§4b). Printing the nut's sleeve from the reel test 0b accepts brings it under 0.40 at 408 N (0.38 at
+    test 0b's 54.3 MPa floor).
   - The latch twin gives the same capture, release and R1-R12 rows at 42.0-43.7° as TRIG-HW's at 51.6°.
 - **Sear stop: solved in session 4, recommended as CAD steps (design S, §4b; nothing applied).** The sear spring's leg
   must keep its seat on the sear while the sear swings into its stop, so it takes three small changes together:
@@ -37,8 +38,13 @@
     408 N, 0.40 for long life), and on the soft end of its band it goes over the 0.60 maximum at 600 N (0.68).
     - A sleeve whose compressive modulus **measures 90.7-143.5 MPa** passes life, the dowel's fatigue and the 600 N
       maximum. Bench test 0b (new) measures it on a printed sleeve with calipers or a dial gauge.
-    - Print 95A first. If it measures under 90.7, print a harder grade (98A or 64D) and keep the one inside the
-      window; the reel is a purchase, so it is Gabriel's call.
+    - Print 95A first and measure it:
+      - **under 54.3 MPa the reel is rejected for both sleeves**, sear and nut. At 600 N (the latch's limit; bench
+        test 4 fires at it) the sear sleeve would go past the 0.60 maximum. Fit neither sleeve and make no loaded
+        release until a harder grade (98A or 64D) measures at least 54.3;
+      - 54.3-90.7 MPa: the sear sleeve is a wear part (inspected after every session, spares on hand); the nut's
+        stays under its 0.40 long-life strain. A harder grade brings the sear's into the window;
+      - a new reel is a purchase, so it is Gabriel's call.
   - Found on the way, and true for today's design too: HW-BUY's stock spring is loose on today's Ø2 pin D (bore 3.6).
     Its legs push it down onto the pin, where it clears the trigger's sweep by only 0.02 mm (rule 0.2). On the Ø3
     pin D of design S it clears by 0.43 mm.
@@ -160,7 +166,7 @@ pin bending. Hardened-dowel fatigue limit at R 0: σmax ≤ 743 MPa (Goodman, Se
 | E. POM sleeve OD 7 on Ø3 | 2119, 937 / 2000, 1273 | 3025, 1337 / 3431, 2184 | POM crushes (107-191 MPa vs ~100) | as C | no fit |
 | **F. Nut: TPU 95A OD 6.5 on Ø3 at B(−192.0, 22.4), plate boss (recommended)** | 219, 179 (strain 0.25); at session 1's energy 507, 415 (0.43) | 627, 514 (strain 0.50); at session 1's energy 728, 597 (0.55) | pin margin 3.7 (1.5 at session 1's energy) | bare Ø3: 1368 N, 1121 MPa at 331 N (over 743, under Rm); 2721 MPa at 600 N: the sleeve is a safety part | 42.85° sleeve / 56.3° bare; twin rows unchanged |
 | L. Sear: TPU 95A OD 6 on Ø3 at B(−202.0, 14.5), lobe trimmed (rejected) | 623, 396 (strain 0.39; 0.47 at 408 N) | 1109, 706 (strain 0.58) | pin passes, TPU over 0.40 at 408 N | bare Ø3 3064 N, 1950 MPa | −33.98° / −47.97°; **opens the sear to 38.4-42.4°, past the spring leg's −38.75°, and the trim removes the leg seat** |
-| **S. Sear: stepped lobe (2.0 mm rib at +y), Ø3 + TPU OD 6.5 (8.1 mm) at B(−202.25, 14.5), stock spring (leg 7.0) on a Ø3 pin D (recommended, §4b)** | 541, 406 (strain 0.39; 0.47 at 408 N, TPU 95A as assumed). Modulus measured 90.7-143.5 MPa: strain ≤ 0.40 and pin ≤ 743 at 408 N | 955, 716 (strain 0.58, soft end 0.68). Measured window: strain ≤ 0.48, pin ≤ 998 once | pin margin 1.39 at 408 N (TPU 95A), 1.0-1.17 (window); spring wire 0.525 Rm per shot | bare Ø3 meets the head at −50.1°, past the leg's reach (−48.5° on the 6.9 mm end): a safety part; as L, about 3 kN and 1.9 GPa | −33.98° open / +1.9° close (trimmed lobe); twin rows pass at sear spring 43.4 and 56.0 N·mm |
+| **S. Sear: stepped lobe (2.0 mm rib at +y), Ø3 + TPU OD 6.5 (8.1 mm) at B(−202.25, 14.5), stock spring (leg 7.0) on a Ø3 pin D (recommended, §4b)** | 541, 406 (strain 0.39; 0.47 at 408 N, TPU 95A as assumed). Modulus measured 90.7-143.5 MPa: strain ≤ 0.40 and pin ≤ 743 at 408 N | 955, 716 (strain 0.58, soft end 0.68). Measured window: strain ≤ 0.48, pin ≤ 998 once; a reel measuring under 54.3 MPa is rejected (0.60 at 600 N, session 5) | pin margin 1.39 at 408 N (TPU 95A), 1.0-1.17 (window); spring wire 0.525 Rm per shot | bare Ø3 meets the head at −50.1°, past the leg's reach (−48.5° on the 6.9 mm end): a safety part; as L, about 3 kN and 1.9 GPa | −33.98° open / +1.9° close (trimmed lobe); twin rows pass at sear spring 43.4 and 56.0 N·mm |
 
 Rebound: TPU gives back about 25 %, POM about 50 %, steel more. The nut check is in §3.
 
@@ -500,6 +506,22 @@ Leg S1 radial (as CAD-D5 draws it), 7.0 ± 0.1 mm from the coil axis, on a Ø3 p
 - **Measured-modulus window for this sleeve:** **90.7 MPa** brings 408 N to 0.40, and at **143.5 MPa** the dowel
   reaches 743 MPa at 408 N (`window_measured_E_c_MPa`). Any measured value ≥ 54.3 MPa keeps 600 N under the 0.60
   maximum.
+- **Reject floor for the reel: 54.3 MPa, both sleeves** (session 5, after session 4's audit; `floor_measured_E_c`).
+  Session 4 left test 0b without a lower bound ("under 90.7: a wear part"), but bench test 4 fires at 600 N and the
+  latch is sized for 600 N. The floor is the softest measured modulus that every limit at 600 N accepts:
+  - sear sleeve at the 0.60 maximum: 54.3 MPa. **This one governs**;
+  - the leg reach at 600 N: 33.1 MPa keeps the deepest swing 1° inside −48.5°, and 27.6 MPa puts it on −48.5°.
+    A printed TPU under about 33 MPa would carry the sear off the leg;
+  - nut sleeve (same reel) at the 0.60 maximum at 600 N: 41.2 MPa (0.40 at 408 N: 48.3 MPa).
+  - Release rerun with the sear sleeve at 54.3 MPa (18 cases, same energies as above):
+    - sear sleeve strain 0.41 / 0.49 / 0.60 at 331 / 408 / 600 N;
+    - sear dowel 391 / 515 / 689 MPa;
+    - deepest sear angle 41.6 / 43.1 / 45.1°, 6.9 / 5.4 / 3.4° inside −48.5°.
+  - The nut's energies in that run (0.063 / 0.076 / 0.241 J) stay under the largest of the other three runs, which
+    are used below.
+  - So a reel measuring 54.3-90.7 MPa leaves the sear sleeve a wear part at 408 N (0.40-0.49), the nut sleeve
+    under 0.40 (0.38 at the floor, table below), and both inside every limit at 600 N. Under 54.3 MPa it is
+    rejected.
   - Session 3's 93.4-146.2 was for the 7.7 mm split sleeve; the one-piece 8.1 mm sleeve moves the window down by
     2-3 %.
 - The design energies (0.155 / 0.246 / 0.401 J) are within 3 % of session 3's lead (0.151 / 0.241 / 0.402 J): the
@@ -524,10 +546,11 @@ Leg S1 radial (as CAD-D5 draws it), 7.0 ± 0.1 mm from the coil axis, on a Ø3 p
 
     | Nut sleeve modulus | Strain at 331 / 408 / 600 N | Nut dowel at 331 / 408 / 600 N |
     |---|---|---|
+    | 54.3 MPa (test 0b's floor; session 5) | 0.34 / 0.38 / 0.54 | 264 / 312 / 520 MPa (deepest nut angle 49.9°, the rim allows 58°) |
     | 90.7 MPa | 0.28 / 0.31 / 0.43 | 322 / 380 / 633 MPa |
     | 143.5 MPa | 0.23 / 0.26 / 0.36 | 383 / 452 / 751 MPa (751 once at 600 N, under Rm 1300) |
 
-    So both sleeves come from the same reel.
+    So both sleeves come from the same reel, and test 0b's floor applies to both (`nut_at_floor`).
 
 **Margins at the real load (408 N), design S with a sleeve measured inside the window, against each limit**
 (`simulated` loads, `assumed` limits):
@@ -540,7 +563,7 @@ Leg S1 radial (as CAD-D5 draws it), 7.0 ± 0.1 mm from the coil axis, on a Ø3 p
 - plate walls: 1.6 mm at the stop dowel and 3.75 mm at pin D, against 1.5.
 
 With TPU 95A unmeasured, the same holds except the sleeve: it is a wear part at 408 N (0.47), and its soft end
-goes over the 0.60 maximum at 600 N (0.68).
+goes over the 0.60 maximum at 600 N (0.68). That is why test 0b rejects a reel measuring under 54.3 MPa.
 
 **CAD steps (Gabriel or a CAD task; nothing applied):**
 1. **Check first in SolidWorks** (PX2, Load and Preload; a read and an interference check, no edit):
@@ -625,6 +648,11 @@ goes over the 0.60 maximum at 600 N (0.68).
   - test 2's repeat with the trigger spring in now also checks the cocking balance: the sear clicks in 20/20 while
     cocking slowly;
   - assembly step 4 notes the Ø3 pin D, its spacers and S1 on the rib, once design S is applied.
+- Session 5 (session 4's audit): test 0b gets the reject floor.
+  - Any reading under 54.3 MPa (approach over 0.42 mm at 100 N) rejects the reel for both sleeves: no sleeve is
+    fitted and no loaded release is made until a harder grade measures at least 54.3.
+  - 54.3-90.7 MPa: the sear sleeve is a wear part.
+  - Over 143.5 MPa: fail, on the sear dowel's fatigue at 408 N.
 
 ## Decisions
 1. **String model** (session 1): the bow body (82.6 g referred mass, string stiffness 330 N/mm). Alternatives were
@@ -748,20 +776,32 @@ goes over the 0.60 maximum at 600 N (0.68).
       rubs during the swing.
     - Session 2-3's trim (zero clearance) would let the sleeve rub along the arc over the whole swing. With the
       sleeve's ±0.1 mm on the OD that is up to 0.1 mm of interference, which is friction on the release.
-21. **The elastomer is decided by a bench measurement, not a grade name** (session 4, `window_measured_E_c_MPa`).
+21. **The elastomer is decided by a bench measurement, not a grade name** (session 4, `window_measured_E_c_MPa`;
+    floor added in session 5 after session 4's audit, `floor_measured_E_c`).
     - The 0.40 long-life and 0.60 maximum strain limits are kept.
     - A sleeve measuring 90.7-143.5 MPa passes the long life at 408 N, the dowel's 743 MPa and the 600 N maximum.
-      Anything over 54.3 MPa passes the 600 N maximum alone.
-    - TPU 95A is printed and measured first, because Gabriel already prints it. If it measures under 90.7 MPa, it is
-      a wear part on the sear (inspection and spares, as the nut's sleeve). A 98A or 64D reel is the way to the
-      window, and buying it is Gabriel's call.
+    - **Under 54.3 MPa the reel is rejected, for both sleeves.** The sear sleeve then goes past the 0.60 maximum at
+      600 N, the load the latch is sized for and the one bench test 4 fires at. The other limits need less, so 54.3
+      governs and one floor serves the one reel:
+      - the leg reach at 600 N needs 33.1 MPa with a 1° margin (27.6 MPa with none);
+      - the nut sleeve's own 0.60 at 600 N needs 41.2 MPa.
+    - TPU 95A is printed and measured first, because Gabriel already prints it.
+      - 54.3-90.7 MPa: the sear sleeve is a wear part (inspection and spares). The nut's stays under 0.40 at 408 N.
+      - Under 54.3 MPa: a 98A or 64D reel, measured again, before either sleeve is fitted or any loaded release.
+      - Buying the reel is Gabriel's call.
+    - Alternatives:
+      - session 4's text, with no floor: a soft reel would be fitted as a wear part. Test 4 would then take the sear
+        sleeve past the 0.60 maximum, and under about 33 MPa carry the sear off its spring leg;
+      - a floor at the reach (33.1 MPa): too low, because the strain maximum is the tighter limit;
+      - a separate, lower floor for the nut (41.2 MPa): no gain, since both sleeves are printed from one reel.
+    - The floor adds margin and lowers no limit, so it is a builder choice under section 0.
 22. **Status `ready`.** Both stops are now sized and recommended with CAD steps, and the bench sheet is confirmed.
     - What is left is physical and Gabriel's: buying the dowels and the spring, printing and measuring a sleeve,
       applying the CAD steps.
-    - None of it needs another design session. The one open number, the sleeve's modulus, has its pass window and
-      its fallback written down.
+    - None of it needs another design session. The one open number, the sleeve's modulus, has its pass window, its
+      reject floor (54.3 MPa, session 5) and its fallback written down.
 
-## What is left (after session 4)
+## What is left (after session 5)
 Done: the release model (§1), the design comparison (§2), the nut stop (design F, §3) and the sear stop (design S,
 §4b), each recommended with CAD steps, and the bench sheet (§5).
 
@@ -772,8 +812,9 @@ For Gabriel or a CAD task (nothing here was applied):
    - three ISO 8734 Ø3 hardened dowels (nut stop, sear stop, pin D);
    - the stock sear spring (HW-BUY S2, already listed);
    - PETG spacers and TPU sleeves (printed).
-3. Bench test 0b on a printed TPU 95A sleeve, then a harder grade if needed (window 90.7-143.5 MPa). Then tests 0c
-   and 2 before any loaded release.
+3. Bench test 0b on a printed TPU 95A sleeve (window 90.7-143.5 MPa). Under 54.3 MPa the reel is rejected for both
+   sleeves: a harder grade, measured again, before any sleeve is fitted. 54.3-90.7 MPa: the sear sleeve is a wear
+   part. Then tests 0c and 2 before any loaded release.
 4. When design S is applied, the latch twin's sear spring input (`latch.sear_spring_torque_Nmm`, TRIG-HW's 28.1)
    becomes 39.2 N·mm. The rows at 43.4 and 56.0 already pass.
 5. If CAD step 1 of §4b finds that the coil cannot move along pin D, use session 3's layout. The rib goes at y
@@ -796,7 +837,7 @@ python docs/trig_stops/twin_rows.py          # latch twin rows at the new stop a
 python docs/trig_stops/sear_seat_scan.py     # session 3: 7.5 mm leg, leg-tracked sleeve scan, the other concepts (about 4 min)
 python docs/trig_stops/sear_stepped_lobe.py  # session 3: stepped-lobe lead end to end, springs, wire-model legs (about 3 min)
 python docs/trig_stops/sear_elastomer_grade.py  # session 3: elastomer stiffness the sear lead needs (seconds)
-python docs/trig_stops/sear_session4.py      # session 4: design S (stock spring, coil seat, lobe trim, release at 3 moduli, window; about 3 min)
+python docs/trig_stops/sear_session4.py      # session 4: design S (stock spring, coil seat, lobe trim, release at 3 moduli, window; session 5: reject floor with a release at it; about 1-3 min)
 python docs/trig_stops/twin_rows.py s4       # session 4: latch twin rows at sear spring 43.4 / 56.0 N mm (3 workers, about 3 min)
 ```
 The BAL-03 inputs (Tp 178.5 N, ex 0.927, k 192.1 N/mm, mu 82.6 g, string term 2.02 g, the follow fit) come from

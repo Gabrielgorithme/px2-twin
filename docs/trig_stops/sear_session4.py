@@ -24,9 +24,13 @@ release  release_model.run with design F at the nut and the lead's sear stop (Ø
          the EA 160 kN factor (decision 2); energy method for strain, pin and deepest angle against the reach of the
          shortest leg the cut tolerance allows; nut energies from the same runs; wire stress at each load's deepest
          angle.
+floor    the reject floor for the reel (session 4's audit): the softest measured E_c either sleeve may have (sear
+         sleeve at 0.60 at 600 N, which bench test 4 fires at; the leg reach at 600 N with and without a 1 deg margin);
+         the release rerun with the sear sleeve at the floor, and the nut sleeve at the floor with the largest nut
+         energy of all four runs, plus its own 0.60-at-600 N and 0.40-at-408 N moduli.
 bench    the sleeve compression test (bench sheet, test 0b): approach of a sleeve on a Ø3 dowel squeezed between two
          flats -> E_c through the same law (F = 4/3 E_c L sqrt(d_o) delta^1.5 / t per contact), expected readings.
-    python docs/trig_stops/sear_session4.py   -> docs/trig_stops/sear_session4.json   (about 5 min)
+    python docs/trig_stops/sear_session4.py   -> docs/trig_stops/sear_session4.json   (1-5 min)
 Labels: geometry and dynamics simulated; spring data (E, Rm, Wahl), elastomer data and restitution assumed; the stock
 spring's size is HW-BUY's (a shop listing), not measured; the leg-force direction neglects friction (assumed).
 """
@@ -299,13 +303,66 @@ def release(tag, E_c, band, reach, cn, ns, a_open, arm, curve, sig):
             "design": design, "cases": cases}
 
 
+def floor(out, reach, cn, ns, a_open, arm, curve, sig):
+    """The reject floor for the reel (bench test 0b; session 4's audit): the softest measured E_c either sleeve may
+    have. Sear sleeve, from the window's design energies: 0.60 at 600 N (bench test 4 fires at 600 N), and the leg
+    reach at 600 N, at it and 1 deg inside it. The release is rerun with the sear sleeve at the floor for the nut's
+    energies there (a softer sear stop changes what the sear throws back onto the nut). The nut sleeve (design F, the
+    same reel) is checked at the floor with the largest nut design energy of all four runs, and its own moduli for
+    0.60 at 600 N and 0.40 at 408 N are given."""
+    from scipy.optimize import brentq
+    dz = out["release"]["TPU95A_assumed"]["design"]
+    spec, _ = law(60.0)
+    SD.STOPS["sear"] = {"a": spec["a"], "w": spec["w"], "R_part": spec["R_part"]}
+    kb = SD.k_bend(3.0, spec["a"], spec["w"])
+
+    def sear(E, F0):
+        s = SD.solve_sleeve(dz[F0]["E_design_J"], 3.0, LEAD["d_sleeve"], "TPU95A", "sear", E_c=E)
+        deep = -a_open + math.degrees((s["delta_layer_mm"] + s["F_N"] / kb) / arm)
+        return s, deep
+
+    gov = out["window_measured_E_c_MPa"]["max_0.60_at_600N"]
+    res = {"reject_under_MPa": gov,
+           "governs": "sear sleeve strain 0.60 at 600 N (bench test 4 fires at 600 N); the same reel for both sleeves",
+           "sear_reach_1deg_margin_at_600N_MPa": round(brentq(lambda E: sear(E, "600.0")[1] - (-reach - 1.0), 3.0, 2000.0), 1),
+           "sear_reach_at_600N_MPa": round(brentq(lambda E: sear(E, "600.0")[1] + reach, 3.0, 2000.0), 1),
+           "sear_at_floor": {}}
+    for F0 in ("331.0", "408.0", "600.0"):
+        s, deep = sear(gov, F0)
+        res["sear_at_floor"][F0] = {"E_design_J": dz[F0]["E_design_J"], "F_N": round(s["F_N"], 1),
+                                    "strain": round(s["strain"], 3), "pin_MPa": round(s["pin_bending_MPa"], 1),
+                                    "deepest_deg": round(deep, 2), "margin_to_reach_deg": round(-reach - deep, 2)}
+    rel = release("floor", gov, None, reach, cn, ns, a_open, arm, curve, sig)
+    rn = SR.REC["nut"]
+    SD.STOPS["nut"] = {"a": rn["a"], "w": rn["w"], "R_part": rn["R_part"]}
+    kbn = SD.k_bend(rn["d_pin"], rn["a"], rn["w"])
+    runs = list(out["release"].values()) + [rel]
+    En = {F0: max(r["design"][F0]["nut_sleeve"]["E_design_J"] for r in runs) for F0 in ("331.0", "408.0", "600.0")}
+    nsol = lambda E, F0: SD.solve_sleeve(En[F0], rn["d_pin"], rn["d_sleeve"], rn["mat"], "nut", E_c=E)
+    res["nut_max_0.60_at_600N_MPa"] = round(brentq(lambda E: nsol(E, "600.0")["strain"] - STRAIN_MAX, 3.0, 2000.0), 1)
+    res["nut_long_life_0.40_at_408N_MPa"] = round(brentq(lambda E: nsol(E, "408.0")["strain"] - STRAIN_LONG, 3.0, 2000.0), 1)
+    res["nut_at_floor"] = {}
+    for F0 in En:
+        x = nsol(gov, F0)
+        nd = ns[0] + math.degrees((x["delta_layer_mm"] + x["F_N"] / kbn) / ns[1])
+        res["nut_at_floor"][F0] = {"E_design_J": round(En[F0], 4),
+                                   "E_design_J_floor_run": rel["design"][F0]["nut_sleeve"]["E_design_J"],
+                                   "strain": round(x["strain"], 3), "pin_MPa": round(x["pin_bending_MPa"], 1),
+                                   "deepest_deg": round(nd, 2)}
+    SD.STOPS["sear"] = {"a": spec["a"], "w": spec["w"], "R_part": spec["R_part"]}
+    res["release_at_floor"] = rel
+    print("floor", {k: v for k, v in res.items() if k != "release_at_floor"}, flush=True)
+    return res
+
+
 def bench(window):
     """Sleeve squeezed between two flats on its Ø3 dowel: two contacts in series, each F = C delta^1.5,
     C = 4/3 E_c L sqrt(d_o) / t. Total approach 2 delta (the dowel is carried by the sleeve over its length: no
-    bending). Test sleeve: OD 6.5, ID 3.0, 10.0 mm long, printed as the real ones."""
+    bending). Test sleeve: OD 6.5, ID 3.0, 10.0 mm long, printed as the real ones. Rows: the reject floor, TPU 95A as
+    assumed, the window's two ends."""
     L, do, t = 10.0, LEAD["d_sleeve"], (LEAD["d_sleeve"] - 3.0) / 2
     rows = {}
-    for E_c in (60.0, window["long_life_0.40_at_408N"], window["pin_743_at_408N"]):
+    for E_c in (window["max_0.60_at_600N"], 60.0, window["long_life_0.40_at_408N"], window["pin_743_at_408N"]):
         C = 4.0 / 3.0 * E_c * L * math.sqrt(do) / t
         rows[str(E_c)] = {str(F): round(2.0 * (F / C) ** (2.0 / 3.0), 3) for F in (50.0, 100.0, 150.0, 200.0)}
     return {"sleeve": {"OD_mm": do, "ID_mm": 3.0, "L_mm": L, "wall_mm": t},
@@ -357,6 +414,7 @@ def main():
             row[F0] = {"E_design_J": round(En, 4), "strain": round(x["strain"], 3), "pin_MPa": round(x["pin_bending_MPa"], 1)}
         out["nut_sleeve_at_window"][str(E_c)] = row
     print("nut sleeve at window", out["nut_sleeve_at_window"], flush=True)
+    out["floor_measured_E_c"] = floor(out, reach, cn, ns, a_open, arm, curve, sig)
     out["bench"] = bench(out["window_measured_E_c_MPa"])
     (HERE / "sear_session4.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8",
                                             newline="\n")
