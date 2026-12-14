@@ -48,7 +48,7 @@ from tools.fe.ccx import _bearing_traction  # noqa: E402
 from tools.fe.mesh import faces_or_fail, finish, fix_nodes_or_fail, traction_nodal  # noqa: E402
 from tools.fe.twin import fe_surface  # noqa: E402
 
-CACHE_NAME = "moving_outplate_v1"
+CACHE_NAME = "moving_outplate_v2"   # v2: the 12-12 STEP (decision 14); v1 on the old STEP
 E_OUT, NU_OUT = 68900.0, 0.33          # 6061-T6 (tools/fe material table)
 PIVOT_STEP_DEG = 7.5
 PIVOT_N = 49                            # 0 .. 360 deg

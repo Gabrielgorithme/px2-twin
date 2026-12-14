@@ -26,8 +26,11 @@ sys.path.insert(0, str(REPO))
 
 from tools import fe  # noqa: E402
 
-CKPT = HERE / "move3_ckpt.json"
-STEP = "docs/fe/inputs/SliderBody_OutPlateV2_frameB.step"
+# Decision 14 (session 6): the 12-12 shape, cut from PX2_2026-12-12_b.STEP (docs/fe/fe_move/geom1212.py), with the R1.5
+# outline corner the old part STEP (12-04 17:48, before the SLDPRT's 20:25 save) lacks. Its results go in their own
+# checkpoint; move3_ckpt.json keeps sessions 1-5's keys on the old STEP (docs/fe/inputs/SliderBody_OutPlateV2_frameB.step).
+CKPT = HERE / "move3_1212_ckpt.json"
+STEP = "docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1212.step"
 PART = "SliderBody_OutPlateV2#1"
 MIRROR = "MirrorSliderBody_OutPlateV2#1"
 ALLOWABLE = 276.0
@@ -118,7 +121,9 @@ Y0, Y1 = 10.5, 12.5
 # contact-generation distance for the linear law: 0 contact elements, sliders free in z, frame 83 diverged) or a 1.2 um
 # overclosure (x 70000 N/mm^3 = 84 MPa preload against a 55 N pin load: frame 107 chattered and timed out). Session 3:
 # the sliders now sit on the STEP's real walls, zero gap.
-DZ_STEP = -0.00119614
+# Session 6: the 12-12 STEP's walls sit at nominal (2.8999999, 9.0999999, 14.8999999, 19.0999999 by OCC; the old STEP
+# read -0.00119614), so the sliders keep sitting on the real walls with the new offset.
+DZ_STEP = -0.0000001
 
 
 def truth_case(tag: str, xF: float, n1: float, xR: float, n2: float, ux_slide: float = -0.05,
