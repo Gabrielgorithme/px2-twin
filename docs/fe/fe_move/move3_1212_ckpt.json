@@ -1,0 +1,148 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "station": {
+   "slot": "station",
+   "key": "02c10a050b1c7c43",
+   "name": "femove3_outplate_h1p25_s0p5",
+   "where": "winder",
+   "peak_vm": 137.73985253451912,
+   "peak_at": [
+    -184.84956405755105,
+    11.278030294374265,
+    9.045291068988151
+   ],
+   "u": 0.49905743671927216,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 1.1718329042486757,
+   "equilibrium_error_pct": 1.6712994629140997e-05,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-14T02:45:05"
+  },
+  "truth_107": {
+   "slot": "truth_107",
+   "key": "59baafa033b0461c",
+   "name": "femove3_ss_s107",
+   "where": "winder",
+   "peak_vm": 82.08624585731361,
+   "peak_at": [
+    -161.29720171891324,
+    12.293224965717034,
+    15.573467463504466
+   ],
+   "u": 1.3681040976218937,
+   "allowable": 60.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.05411583094694769,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-14T02:49:58"
+  },
+  "truth_83": {
+   "slot": "truth_83",
+   "key": "baf45e8bde738381",
+   "name": "femove3_ss_s83",
+   "where": "winder",
+   "peak_vm": 180.76143789157948,
+   "peak_at": [
+    -165.66721183560375,
+    11.202857858224949,
+    15.01921092007435
+   ],
+   "u": 0.6549327459839837,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.0702500891794693,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-14T02:59:07"
+  },
+  "truth_38": {
+   "slot": "truth_38",
+   "key": "ee56cdc0fab24041",
+   "name": "femove3_ss_s38",
+   "where": "winder",
+   "peak_vm": 2.4038452510868304,
+   "peak_at": [
+    -35.75794742748567,
+    10.692691252699431,
+    15.585400301758117
+   ],
+   "u": 0.04006408751811384,
+   "allowable": 60.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 0.013811407989065444,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-14T03:08:34"
+  },
+  "peak_94": {
+   "slot": "peak_94",
+   "key": "c2f3396323157938",
+   "name": "femove3_peak_s94",
+   "where": "winder",
+   "peak_vm": 263.04739192289674,
+   "peak_at": [
+    -165.78523342101462,
+    11.426197343632666,
+    15.064809692865015
+   ],
+   "u": 0.9530702605902056,
+   "allowable": 276.0,
+   "converged": true,
+   "change_pct": 1.9906191884032869,
+   "equilibrium_error_pct": 4.623888665279231e-06,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-14T03:15:26"
+  },
+  "femove3_stiff_out_x135p8": {
+   "slot": "femove3_stiff_out_x135p8",
+   "key": "dae49182ec84a98c",
+   "name": "femove3_stiff_out_x135p8",
+   "where": "winder",
+   "peak_vm": 230.17780197515094,
+   "peak_at": [
+    -165.88249471334643,
+    11.670244737685476,
+    15.108738830905
+   ],
+   "u": 0.833977543388228,
+   "allowable": 276.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 9.296852123892269e-08,
+   "equilibrium_ok": true,
+   "warnings": [],
+   "updated_at": "2026-12-14T03:16:46"
+  },
+  "femove3_stiff_mid_x135p8": {
+   "slot": "femove3_stiff_mid_x135p8",
+   "key": "fd8b5f054af05836",
+   "name": "femove3_stiff_mid_x135p8",
+   "where": "winder",
+   "peak_vm": 46.559583766549075,
+   "peak_at": [
+    2.408996105194092,
+    6.199999809265137,
+    10.739270210266113
+   ],
+   "u": 0.10232875553087709,
+   "allowable": 455.0,
+   "converged": null,
+   "change_pct": null,
+   "equilibrium_error_pct": 9.334618207875831e-09,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 202.2 MPa at (-180.48, 6.18, 15.09) mm (dist clamp 4.09 mm, contact n/a) EXCEEDS peak_in 46.6 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-14T03:16:46"
+  }
+ }
+}

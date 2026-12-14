@@ -644,13 +644,24 @@ async function movingChecks(V, S, fe, renderer, midPart, mirPart) {
 
   prog("9f");
   // 9f. bytes of the moving files: lite prefix vs full, and the texture sizes
-  const recs = {};
-  for (const [k, p] of fe.mvCache.entries()) recs[k.split("|").pop()] = await p;
+  // FE-MOVE3: per file set (a plate and its mirror share one); the mid plate's set is the one reported, and every
+  // set with both levels loaded must pass too (two moving plates since FE-MOVE3: one set's lite never meets another's full)
+  const sets = new Map();
+  for (const [k, p] of fe.mvCache.entries()) {
+    const parts = k.split("|"), lvl = parts.pop(), set = parts.join("|");
+    if (!sets.has(set)) sets.set(set, {});
+    sets.get(set)[lvl] = await p;
+  }
   const tot = (r) => (r?.bytes ? r.bytes.coarse + r.bytes.fine + r.bytes.row : 0);
+  const midUrls = fe.state[MID]?.summary?.moving_urls;
+  const midSet = midUrls ? `${midUrls.coarse}|${midUrls.fine}|${midUrls.fine2 || ""}|${midUrls.row}` : null;
+  const recs = sets.get(midSet) || {};
   out.moving_bytes = { lite: tot(recs.lite), full: tot(recs.full) };
   out.moving_lite_ratio = +(out.moving_bytes.lite / Math.max(1, out.moving_bytes.full)).toFixed(4);
   out.texture_bytes = Object.fromEntries(Object.entries(recs).map(([k, r]) => [k, r ? { coarse: r.tex.coarse.bytes, fine: r.tex.fine.bytes } : null]));
-  out.lite_ok = out.moving_bytes.full > 0 && out.moving_lite_ratio <= 0.30;
+  out.moving_lite_ratio_sets = [...sets.values()].filter((r) => tot(r.lite) > 0 && tot(r.full) > 0)
+    .map((r) => +(tot(r.lite) / tot(r.full)).toFixed(4));
+  out.lite_ok = out.moving_bytes.full > 0 && out.moving_lite_ratio <= 0.30 && out.moving_lite_ratio_sets.every((x) => x <= 0.30);
   show(draw[2]);
   out.status_note = fe.panelHtml(MID, draw[2], S.payload).includes("under the pin the picture is the FE load patch") && fe.state[MID]?.moving === true;
   out.pass = out.synthetic.ok && out.pins_match && out.refused_publicly === 403 && out.probe_ok && out.hot_spot_ok && out.uploads_ok

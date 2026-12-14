@@ -34,6 +34,11 @@ void feMoving(inout vec3 sn, inout vec3 ss) {
   bool near = feRow > 0.5;
   int r0 = int(feRow + 0.5) - 1;
   int nWin = near ? max(1, int(feMvF(r0 * 2 * W + 1).a + 0.5)) : 0;
+  // FE-MOVE3: a vertex's rows rise in j0 (export order, path by path) and setPins sorts the pins by q, so the scan
+  // carries its row from one pin to the next and stops at the first row starting past q. It skips only rows that end
+  // before q (so before every later pin), so it finds the same first row holding q as a scan from row 0, with about
+  // one read per row per vertex instead of one per row per pin.
+  int kS = 0;
   for (int p = 0; p < FE_MV_PINS; p++) {
     if (p >= uFeMvPins) break;
     float q = clamp(uFeMvPin[p].x, 0.0, uFeMvLast);
@@ -43,17 +48,22 @@ void feMoving(inout vec3 sn, inout vec3 ss) {
     float f = qc - float(a);
     sn += w * mix(feMvC(c0 + a).xyz, feMvC(c0 + a + 1).xyz, f);
     ss += w * mix(feMvC(c0 + nc + a).xyz, feMvC(c0 + nc + a + 1).xyz, f);
+    int k0 = kS;                           // this pin's first row (kS moves inside the loop)
     for (int k = 0; k < FE_MV_WMAX; k++) {
-      if (k >= nWin) break;
-      int rb = (r0 + k) * 2 * W;
+      int kk = k0 + k;
+      if (kk >= nWin) break;
+      int rb = (r0 + kk) * 2 * W;
       float ql = q - feMvF(rb).a;
-      if (ql >= 0.0 && ql <= float(W - 1)) {
+      if (ql < 0.0) break;                 // this row and every later one start past q
+      if (ql <= float(W - 1)) {
         int b = min(int(ql), W - 2);
         float g = ql - float(b);
         sn += w * mix(feMvF(rb + b).xyz, feMvF(rb + b + 1).xyz, g);
         ss += w * mix(feMvF(rb + W + b).xyz, feMvF(rb + W + b + 1).xyz, g);
+        kS = kk;                           // the next pin (q not smaller) starts here
         break;
       }
+      kS = kk + 1;                         // the row ends before q, so before every later pin too
     }
   }
 }`;
@@ -89,9 +99,11 @@ export function movingUniforms(THREE_, meta, tex, invAllow) {
   };
 }
 // Per sample, per part (pins = [[q, force], ...], at most FE_MV_PINS), as in the reference.
+// FE-MOVE3: sent in rising q (the shader's row scan relies on it; the sum does not depend on the order).
 export function setPins(U, pins) {
-  U.uFeMvPins.value = pins.length;
-  for (let i = 0; i < pins.length; i++) { U.uFeMvPin.value[2 * i] = pins[i][0]; U.uFeMvPin.value[2 * i + 1] = pins[i][1]; }
+  const ps = pins.length > 1 ? [...pins].sort((a, b) => a[0] - b[0]) : pins;
+  U.uFeMvPins.value = ps.length;
+  for (let i = 0; i < ps.length; i++) { U.uFeMvPin.value[2 * i] = ps[i][0]; U.uFeMvPin.value[2 * i + 1] = ps[i][1]; }
 }
 
 // Point a material's uniform objects (fe_stress.js feUniforms) at one moving record. Values only, no new objects,

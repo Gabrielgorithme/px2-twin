@@ -1,0 +1,21 @@
+{
+ "source": "C:\\Users\\gabri\\OneDrive\\PX2\\STEP\\PX2_2026-12-12_b.STEP",
+ "mesh_set": "px2_2026-12-12",
+ "part": "SliderBody_OutPlateV2#1",
+ "file": "docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1212.step",
+ "step_volume_tag": 14,
+ "extract_box_err_mm": 0.0003,
+ "n_volumes": 1,
+ "volume_step_mm3": 7855.87,
+ "volume_twin_mm3": 7858.29,
+ "volume_diff_pct": -0.031,
+ "box_err_mm": 0.0,
+ "surface_nodes": 13942,
+ "max_node_to_twin_mm": 0.0246,
+ "at_B": [
+  -0.974,
+  11.572,
+  12.833
+ ],
+ "sha256": "929cb410d253420a2d3fb9a816a9358de1a075f0bdcf7e07e0a2ff3830af903f"
+}
