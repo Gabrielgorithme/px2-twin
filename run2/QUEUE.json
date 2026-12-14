@@ -3447,10 +3447,10 @@
    "needs_sw": false,
    "deps": [],
    "tests": "tests/test_line_endings.py",
-   "title": "Build-readiness paper items: cam bore bearing choice (CuSn8 sleeve vs HK0608, neither on the list), CableKnob M6 tightening torque, PLA limb-clamp spacers under M4 preload",
+   "title": "Build-readiness paper items: cam HK0608 (INA, in the real cams, missing from the CAD assembly) checked against the shot and dry-fire loads, CableKnob M6 tightening torque, PLA limb-clamp spacers under M4 preload",
    "spec": "run2/specs/BOW-PAPER.md; docs/reviews/BUILD_READINESS_2026-12-14.md; docs/handoffs/AS-SIZE.md; docs/handoffs/FE-KNOB.md; run2/DESIGN_LOCK.md",
    "acceptance": [
-    "Cam bearing: both options checked against the worst shot and dry-fire loads with maker data, fits and raceway hardness; one picked with CAD steps for BOW-CAD; priced from his sources.",
+    "HK0608: C0 and static safety at the worst shot and dry fire from INA data, pin as raceway and bore fit checked; list line added; CAD insertion steps for BOW-CAD.",
     "CableKnob torque range derived and written on the list and an assembly note.",
     "PLA spacer checked; fix proposed if it fails.",
     "List, CSVs, Excel updated; handoff with ## Decisions."
@@ -3466,10 +3466,10 @@
     "CAD-TOUCH"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
-   "title": "Build-readiness CAD items: cam bore bearing into A. Cam, machinable corner radius on the LimbClamp blind axle bore (re-solved), Tensioner wing +2.5/R10.45 from his 12-13 dry-fire pick",
+   "title": "Build-readiness CAD items: HK0608 bearing parts into A. Cam, machinable corner radius on the LimbClamp blind axle bore (re-solved), Tensioner wing +2.5/R10.45 from his 12-13 dry-fire pick",
    "spec": "run2/specs/BOW-CAD.md; docs/reviews/BUILD_READINESS_2026-12-14.md; docs/handoffs/BOW-PAPER.md; docs/handoffs/DRY-FIX.md; docs/handoffs/FE-BOW.md; run2/DESIGN_LOCK.md",
    "acceptance": [
-    "Bearing in both cams; masses and clearances checked; twin re-read.",
+    "HK0608 inserted in both cams; masses and clearances checked; twin re-read.",
     "LimbClamp corner radius machinable with his tools, converged solve passing the 7075 limits, or a card.",
     "Tensioner wing applied as DRY-FIX wrote it and its margins checked.",
     "Backup zip checked, zero rebuild errors, interference clean; handoff with ## Decisions."

@@ -1,3 +1,6 @@
+> **Coordinator note 12-14:** item 2 is wrong as written. Gabriel: "The cams do have bearings, HK0608-INA". The Ø10 bore
+> on the Ø6 pin is the HK0608 envelope; only the bearing part is missing from the CAD assembly (BOW-CAD inserts it).
+
 # PX2 build-readiness sweep (2026-12-14)
 
 Read-only sweep of `C:\PX2work\main` (handoffs, established facts, DESIGN_LOCK, QUEUE, state, IDEAS, backlog, procurement,
