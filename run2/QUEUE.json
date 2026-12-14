@@ -3372,6 +3372,23 @@
     "Every order-C line priced on AliExpress listings stating hardness and m6, with links, pack, shipping, date.",
     "Switch kept only if clearly cheaper; load-bearing pivots stay m6; list, CSVs and Excel updated or the reason to keep order C stated."
    ]
+  },
+  {
+   "id": "PINS-SIMPLE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-TOUCH"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
+   "title": "Dowel and pivot simplifications (HW-SIMPLIFY I2, I3, I5, I8; Gabriel 12-14: 'mostly springs, dowels, rollers'): block dowel from music wire, BoltHold pivot on M2, dowels at bought length, eccentric bush fit note; checked properly, applied to his CAD",
+   "spec": "run2/specs/PINS-SIMPLE.md; docs/handoffs/HW-SIMPLIFY.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Each of I2, I3, I5, I8 re-checked properly and applied, or skipped with the reason.",
+    "Backup zip checked, CAD saved, interference clean, twin re-read.",
+    "Shopping list, CSVs and Excel updated (P19, F03 out if I3 passes); handoff with ## Decisions."
+   ]
   }
  ]
 }

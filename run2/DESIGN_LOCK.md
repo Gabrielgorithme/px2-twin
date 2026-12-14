@@ -41,6 +41,9 @@ as a custom made part."
   - Not OK: anything needing a tolerance tighter than about 0.05 mm, a ground running surface (a raceway, a bore, an OD that
     rolls), a jig-ground roundness, lapping to size, or a batch of tiny parts each brought to size.
   - Prefer as bought. When garage work is used, say exactly what he does, with which tool, and to what tolerance.
+- **Screws are his (12-14):** "I said to just list the screws and I'll take care of it, the simplifications I'm looking
+  for are mostly springs, dowels, rollers etc." List screws with size, head, grade and where they go; don't optimise their
+  grade or length. Simplification work goes to springs, dowels, rollers, pins and similar hardware.
 - Margins still hold: a simpler part is checked against the same loads and limits as the one it replaces.
 
 ## 1. Rules that never bend
