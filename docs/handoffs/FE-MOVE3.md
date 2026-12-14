@@ -207,6 +207,22 @@ Outer-plate colours following the cocking in the twin: exported (SliderBody_OutP
    factorisation is alive, then read back after it is freed: peak 2.49 GB (`measured`), same output format and same
    numbers path (reference +0.17 %). It also started at once, at 5.5 GB free.
 
+18. **`test_perf` failure before audit (session 8, 12-14): no code change kept.** The orchestrator's run failed in the
+   phone part of `test_perf_harness_desktop_and_phone` (its log kept only the tail). Same-machine runs of that test on
+   this branch, desktop `same_run_ratios.fe_on_vs_off` (limit 1.15, unchanged):
+   | code | fe_on_vs_off | result |
+   |---|---|---|
+   | branch as committed (5fa9c8c3) | 1.1245 (220.0 / 247.4 ms) | **pass**, phone pass, FE uploads per step 0 |
+   | `ensureFieldData` awaiting the moving lines (c85425a1) | 1.2395, 1.2794 | fail (desktop) |
+   | same, live-mode moving preference off | 1.2868 | fail (desktop) |
+   Tried: make `ensureFieldData` settle only after a moving field's textures attach, so a late 148 MB upload could not
+   land inside the harness's measured steps. It made the harness time moving-mode drawing it never reached before,
+   for the mid plates too (switching off decision 16 did not bring it back), and broke the desktop ratio three runs out
+   of three, so it is reverted (58bbc6a4). The branch as committed passes the whole test here; the orchestrator's
+   failure is taken as load-dependent (the PC was shared with other agents; this ratio has read 1.09 to 1.20 on main
+   in earlier logs). Alternative: keep the fix and cut the moving shader's cost, which is a viewer task, not this one.
+   Note for later: the perf harness does not wait for moving lines, so its FE ratio measures the baked fields.
+
 ## CAD follow-up
 None. Session 4 asked for an R1.1 radius at the outline corner by the front screws; the 12-12 CAD already has R1.5
 there (decision 14). The old part STEP `OneDrive/PX2/STEP/SliderBody_OutPlateV2.step` (12-04 17:48) is older than the
@@ -217,6 +233,8 @@ None for this task (session 7, 12-14). Everything is solved on the 12-12 shape, 
 reuse only: `docs/fe/fe_move/move3_1212_ckpt.json` (station `02c10a050b1c7c43`, truths 38 `ee56cdc0fab24041`, 83
 `baf45e8bde738381`, 107 `59baafa033b0461c`, peak `c2f3396323157938`, stiffness `dae49182ec84a98c` / `fd8b5f054af05836`),
 stations cache `moving_outplate_v2`, moving texture `mv_236095576d9a`.
+
+Tests (session 8, 12-14): `tests/test_line_endings.py tests/test_fe_move.py` 13 passed; `px2_twin/web/3d/test_perf.py::test_perf_harness_desktop_and_phone` passed on the committed code (decision 18); `test_fe_tex.py` not re-run this session (code unchanged since session 7's 15 passes).
 
 Tests (session 7): run one file at a time under a 2 GB cap (coordinator 12-14 04:22: nothing over 2 GB locally while
 CAD-TOUCH holds SolidWorks). Passed: `tests/test_line_endings.py` 4, `tests/test_fe_move.py` 8 of 9, `test_fe_tex.py` 15,
