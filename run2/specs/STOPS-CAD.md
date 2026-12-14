@@ -21,3 +21,8 @@ Gabriel 12-14, asked whether a worker may change the sear's shape (step and rib)
 the six frame plates for the stops: "Yes I approve." Build the sear in the material SEAR-7075B decides
 (docs/handoffs/SEAR-7075B.md): set the CAD material to it, and if it chose 7075 with a small geometry change, apply
 that change in the same pass.
+
+## Update 12-14 21:35
+SEAR-7075B kept the sear in steel and found design S's sear stop crushes its sleeve on one 1.75 mm cheek. Apply the
+nut stop from TRIG-STOPS and the sear stop **as reworked in docs/handoffs/TRIG-STOPS2.md** (its CAD steps replace
+design S's where they differ). Sear material: steel (4140 as in the CAD/list), not 7075.

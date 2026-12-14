@@ -3605,7 +3605,8 @@
    "deps": [
     "TRIG-STOPS",
     "TRIG-HOLD",
-    "SEAR-7075B"
+    "SEAR-7075B",
+    "TRIG-STOPS2"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Put TRIG-STOPS' elastomer stops into the CAD: nut stop (Ø3 dowel + TPU sleeve, boss on six frame plates) and sear stop design S (stepped lobe, Ø3 dowel + TPU, pin D Ø3, stock spring cut and bent); latch rows re-run",
@@ -3654,6 +3655,21 @@
    "acceptance": [
     "Every SEAR-7075 row re-run with today's inputs, sources stated; no limit moved.",
     "Design S rows and B2 creep with 7075 compliance; plain verdict; handoff."
+   ]
+  },
+  {
+   "id": "TRIG-STOPS2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "effort": "high",
+   "tests": "tests/test_line_endings.py",
+   "title": "Rework the sear stop (design S): the TPU sleeve meets only one 1.75 mm cheek, so it is crushed (strain 0.61-0.92 vs 0.40) at the real load; verify, redesign the contact, re-run release model and latch rows, new CAD steps",
+   "spec": "run2/specs/TRIG-STOPS2.md; docs/handoffs/SEAR-7075B.md; docs/handoffs/TRIG-STOPS.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Finding verified on the CAD export and generator (or refuted with evidence).",
+    "New sear stop meets the TPU limits with the reel floor at 408 and 600 N; release model, R1-R12, stresses at 25 000 cycles and leg reach re-run; CAD steps written; handoff with ## Decisions."
    ]
   }
  ]
