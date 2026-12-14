@@ -35,7 +35,8 @@ than the bow's string (`assumed` hand calculation). Until soft stops are fitted:
 - Tests 1, 3, 5, 8 and 9 (each fires under load) wait for the soft stops. **Soft stops means both** (TRIG-STOPS,
   session 2): the nut's TPU sleeve on a Ø3 dowel at the plate boss (TRIG-STOPS §3) and a soft sear stop (still open,
   TRIG-STOPS §4). With only the nut stop fitted, still no loaded release: the sear's hard Ø2 pin takes 1.4-1.7 kN
-  at 331 N.
+  at 331 N. Session 3: no stop alone fits the sear in today's layout. The soft sear stop needs a change
+  to the sear's lobe and to its spring first, so no loaded release until that is designed and fitted.
 - With soft stops fitted, the rig's stored energy decides the release load. Mark the cable and measure how much the
   whole rig stretches (strap, cable and scale) between 0 and the test load F, with calipers. Release only when
   F x stretch / 2 ≤ 0.25 J (517 N: stretch ≤ 0.97 mm, 300 N: ≤ 1.67 mm). In practice that means a steel cable with a
