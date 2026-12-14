@@ -70,14 +70,24 @@ Done and committed: the cam accept, both builds switched, the cam re-run, the gm
      0.0008 mm; 12-12: 0.0003), sear 0.0104 mm, nut 0.298, lever 0.0033, midarm/carriage 0, limb tips 0.06, unassigned
      nodes 0, frame check PASS (0.0003 mm). But **2 294 044 triangles, GLB 60.6 MB** (12-12 cascadio: 280 457, 8.4 MB):
      too heavy to commit (two copies in git) or to draw. Not committed.
-   - Now in the code (not yet verified when this was written; see the closing note): 32 points on circle edges only,
-     surface curvature at 13 points. Target: cams fit as above and the GLB near the 12-12 size (≤ ~20 MB). If the cam
-     fit fails at that setting, mesh the cam bodies alone finer (a per-volume size field on LeftCam/MirrorLeftCam).
+   - 32 points on circle edges only, surface curvature at 13 (the setting now in the code): 687 994 triangles, GLB
+     20.3 MB, frame check PASS, sear 0.0405 mm, nut 0.294, but **the cam fit fails again** (hole circles off radius in
+     the section: the cylinder interiors still follow the 13-point curvature size).
+   - Meshing everything at 13 and then `gmsh.model.mesh.clear` + `generate(2)` on the cam bodies only: gmsh crashed
+     (access violation). Reverted.
+   - **Next to try:** a per-volume size field (gmsh `Field` "Constant" with `VolumesList` = the two cam volumes,
+     `VIn` ≈ 2π·3.5/32 ≈ 0.7 mm, combined with the curvature size by a "Min" field set as background mesh; or
+     `gmsh.model.mesh.setSizeCallback` returning the smaller size inside the cams' boxes), so the cams get 32 points
+     per circle and the rest stays at the 20 MB setting. Or, cheaper still, refit only: twin_partmap's hole fit could
+     use the section's vertices that lie on the CAD circle, but that is a check change and not authorised here.
    Run
    `python -m tools.cad_sync cosmetic --record data/cad_sync/records/2026-12-14_safesource.json` (≈ 15 min meshing,
    one thread; ~1.5 GB). Check `cam_left` / `cam_right` residual ≈ 0.0003 mm and `animated True` as in
-   `partmap_px2_2026-12-12.json`, unassigned nodes 0, frame check PASS. If the session-1 run of this command left
-   `data/meshes/px2_2026-12-14/` etc. uncommitted, it is simply overwritten.
+   `partmap_px2_2026-12-12.json`, unassigned nodes 0, frame check PASS. Session 1 left `data/meshes/px2_2026-12-14/`,
+   its web mirror, `partmap_px2_2026-12-14.json` and `data/cad_snapshots/2026-12-14_CAD-SYNC_export.json` uncommitted
+   (the 20 MB set without the cam fit); the next run overwrites them. Each run is ~4-5 min at the 20 MB setting
+   (~12 min at 32/32), one thread, ~1.5 GB. Always use `--record data/cad_sync/records/2026-12-14_safesource.json`
+   (the newest file by name, which `accept` defaults to, is that record too, but be explicit).
 2. **CAD-SYNC2's phase-2 files for the new set.** The 12-12 set got, after the cad_sync run (`git show bd748123
    --stat`, `docs/cad/CAD-SYNC2/phase2_mesh_checks.py`): the cushions in the part map (`cushion_rear/front/closer`,
    residual 0; None in the new map), `cam_outline_<mesh>.json` (the new cam shape the viewer draws) and
