@@ -70,3 +70,9 @@ The review (docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md) is model output: check
   bought length do instead of hardened m6 dowels in reamed H7 holes.
 - **Plain roller (idea 8):** keep it as the documented fallback only; the review agrees it fails creep above a journal
   friction of about 0.07.
+
+## Added 12-14 11:25 from SEAR-7075 (sear compliance)
+SEAR-BEARING's creep gate counted the sear as rigid. With the steel sear's own FE deflection (48 µm at the nose dowel,
+docs/handoffs/SEAR-7075.md "Note for SEAR-BUSH", offsets in sear7075_fe.json), B2's stack goes 3.984 → 4.053°, over the
+4.0 limit; today's Ø6 roller goes 3.648 → 3.711°. Include the sear compliance offsets in every creep run and in the
+Monte Carlo. The 0.15° worst-case margin is measured with them in.
