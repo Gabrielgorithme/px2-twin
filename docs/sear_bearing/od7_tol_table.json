@@ -1,0 +1,116 @@
+{
+ "provenance": "simulated (2D latch twin, true runs, TRIG-CHK1 wide-band corners); stack assumed linear",
+ "case": {
+  "mu": 0.3,
+  "F_N": 517.0,
+  "mu_st": 0.005
+ },
+ "nominal_R7_deg": {
+  "od6": 3.3017578125,
+  "od7": 3.6123046875
+ },
+ "fails_other_than_R9a": [
+  [
+   "od7_pivot_sear[z]-0.088",
+   [
+    "R6",
+    "R9a_2.0mrad"
+   ]
+  ],
+  [
+   "od7_pivot_trigger[z]+0.088",
+   [
+    "R6",
+    "R9a_2.0mrad"
+   ]
+  ],
+  [
+   "od6_pivot_sear[z]-0.088",
+   [
+    "R6",
+    "R9a_2.0mrad"
+   ]
+  ],
+  [
+   "od6_pivot_trigger[z]+0.088",
+   [
+    "R6",
+    "R9a_2.0mrad"
+   ]
+  ]
+ ],
+ "od6": {
+  "n_runs": 24,
+  "R7_min": 3.033,
+  "R7_max": 3.571,
+  "term_increase_wide_deg": {
+   "tol_ns_face_mm": 0.1074,
+   "tol_st_face_mm": 0.1204,
+   "tol_tail_dowel_B[z]": 0.095,
+   "tol_tail_dowel_B[x]": 0.0852,
+   "pivot_nut[z]": 0.1047,
+   "pivot_nut[x]": 0.0215,
+   "pivot_sear[z]": 0.2393,
+   "pivot_sear[x]": 0.2654,
+   "pivot_trigger[x]": 0.2444,
+   "pivot_trigger[z]": 0.2688,
+   "offsets (TRIG-CHK1 bound, not run)": 0.125,
+   "nose dowel seat (TRIG-CHK1 bound, not run)": 0.09
+  },
+  "worst_linear_wide_deg": 5.069,
+  "worst_rss_wide_deg": 3.882,
+  "term_increase_d12_deg": {
+   "tol_ns_face_mm": 0.1074,
+   "tol_st_face_mm": 0.1204,
+   "tol_tail_dowel_B[z]": 0.0633,
+   "tol_tail_dowel_B[x]": 0.0568,
+   "pivot_nut[z]": 0.0571,
+   "pivot_nut[x]": 0.0117,
+   "pivot_sear[z]": 0.1305,
+   "pivot_sear[x]": 0.1448,
+   "pivot_trigger[x]": 0.1333,
+   "pivot_trigger[z]": 0.1466,
+   "offsets (TRIG-CHK1 bound, not run)": 0.05,
+   "nose dowel seat (TRIG-CHK1 bound, not run)": 0.06
+  },
+  "worst_linear_d12_deg": 4.384,
+  "worst_rss_d12_deg": 3.648
+ },
+ "od7": {
+  "n_runs": 20,
+  "R7_min": 3.319,
+  "R7_max": 3.906,
+  "term_increase_wide_deg": {
+   "tol_ns_face_mm": 0.1179,
+   "tol_st_face_mm": 0.1394,
+   "tol_tail_dowel_B[x]": 0.0942,
+   "tol_tail_dowel_B[z]": 0.0962,
+   "pivot_nut[x]": 0.0237,
+   "pivot_nut[z]": 0.116,
+   "pivot_sear[x]": 0.2939,
+   "pivot_sear[z]": 0.2383,
+   "pivot_trigger[x]": 0.2708,
+   "pivot_trigger[z]": 0.271,
+   "offsets (TRIG-CHK1 bound, not run)": 0.125,
+   "nose dowel seat (TRIG-CHK1 bound, not run)": 0.09
+  },
+  "worst_linear_wide_deg": 5.489,
+  "worst_rss_wide_deg": 4.228,
+  "term_increase_d12_deg": {
+   "tol_ns_face_mm": 0.1179,
+   "tol_st_face_mm": 0.1394,
+   "tol_tail_dowel_B[x]": 0.0628,
+   "tol_tail_dowel_B[z]": 0.0641,
+   "pivot_nut[x]": 0.0129,
+   "pivot_nut[z]": 0.0633,
+   "pivot_sear[x]": 0.1603,
+   "pivot_sear[z]": 0.13,
+   "pivot_trigger[x]": 0.1477,
+   "pivot_trigger[z]": 0.1478,
+   "offsets (TRIG-CHK1 bound, not run)": 0.05,
+   "nose dowel seat (TRIG-CHK1 bound, not run)": 0.06
+  },
+  "worst_linear_d12_deg": 4.769,
+  "worst_rss_d12_deg": 3.984
+ }
+}
