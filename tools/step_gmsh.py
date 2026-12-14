@@ -87,13 +87,39 @@ def assign_owners(names: list[str], occurrences: dict[str, dict]) -> list[tuple[
 FINE_MM = {"LeftCam": 0.65, "MirrorLeftCam": 0.65}
 
 
+def _max_curvature(gmsh, dim: int, tag: int, n: int = 7) -> float:
+    """Largest curvature (1/mm) of a curve or surface over an n (x n) grid of its parameter range; 0 for a plane/line."""
+    if dim == 2 and gmsh.model.getType(2, tag) == "Plane":
+        return 0.0
+    if dim == 1 and gmsh.model.getType(1, tag) == "Line":
+        return 0.0
+    try:
+        lo, hi = gmsh.model.getParametrizationBounds(dim, tag)
+        if dim == 1:
+            u = np.linspace(lo[0], hi[0], n)
+            par = u
+        else:
+            u, v = np.meshgrid(np.linspace(lo[0], hi[0], n), np.linspace(lo[1], hi[1], n))
+            par = np.c_[u.ravel(), v.ravel()].ravel()
+        k = np.abs(np.asarray(gmsh.model.getCurvature(dim, tag, list(par)), dtype=float))
+        k = k[np.isfinite(k)]
+        return float(k.max()) if len(k) else 0.0
+    except Exception:
+        return 0.0
+
+
 def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0.5,
                 size_max_mm: float = 20.0, size_min_mm: float = 0.2, threads: int = 1,
-                circle_points: int = 32, fine_mm: dict[str, float] | None = None) -> dict[str, dict]:
+                circle_points: int = 32, fine_mm: dict[str, float] | None = None,
+                tol_linear: float | None = 0.05) -> dict[str, dict]:
     """{nauo: {"product": str, "vertices": (n,3) mm frame B, "faces": (m,3) int}} for every leaf occurrence.
 
     `fine_mm` {product: size mm}: a size cap on the curved faces (and every edge) of that product's solids only, so
-    its holes come out round in the part map's sections without refining the whole assembly. Default FINE_MM."""
+    its holes come out round in the part map's sections without refining the whole assembly. Default FINE_MM.
+    `tol_linear` (mm): chordal deflection, cascadio's tol_linear (mesh_pipeline default 0.05). gmsh has no such option:
+    every curved curve and surface gets a size cap sqrt(8 r tol) from its largest sampled curvature (1/r). Without it,
+    13 points per circle sag 2.9 % of r (0.49 mm on R17), and tools/fe/twin.py's display-mesh self-check (corner nodes
+    within 0.1 mm of the twin surface) failed on SliderBody_MidPlateV2 at 0.50 mm (TWIN-MESH session 2)."""
     if fine_mm is None:
         fine_mm = FINE_MM
     import gmsh
@@ -132,6 +158,13 @@ def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0
                     cap[(2, st)] = min(h, cap.get((2, st), h))
                 for _, ct in gmsh.model.getBoundary([(2, st)], oriented=False, recursive=False):
                     cap[(1, abs(ct))] = min(h, cap.get((1, abs(ct)), h))
+        if tol_linear:
+            for dim in (1, 2):
+                for _, tg in gmsh.model.getEntities(dim):
+                    k = _max_curvature(gmsh, dim, tg)
+                    if k > 1e-6:
+                        h = math.sqrt(8.0 * tol_linear / k)
+                        cap[(dim, tg)] = min(h, cap.get((dim, tg), h))
         if cap:
             gmsh.model.mesh.setSizeCallback(lambda dim, tag, x, y, z, lc: min(lc, cap.get((dim, tag), lc)))
         gmsh.model.mesh.generate(2)

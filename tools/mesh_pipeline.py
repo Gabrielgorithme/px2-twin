@@ -230,7 +230,7 @@ def convert(step: Path, mesh_id: str, out_root: Path, tol_linear: float, tol_ang
     else:
         from tools.step_gmsh import step_meshes
 
-        for node, r in step_meshes(step, occ, tol_angular=tol_angular).items():
+        for node, r in step_meshes(step, occ, tol_angular=tol_angular, tol_linear=tol_linear).items():
             items.append((node, r["product"], trimesh.Trimesh(r["vertices"], r["faces"], process=False)))
 
     out = trimesh.Scene()
