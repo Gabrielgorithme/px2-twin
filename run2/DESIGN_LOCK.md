@@ -143,6 +143,12 @@ as a custom made part."
 - **No bolt-blocked latch (Gabriel 12-14):** DRY-FIX option (a) mentioned one ("small parts, about 3 g"), never designed.
   Gabriel: "Bolt locked latch : I don't see how this system could be simple". Not pursued; dry fires stay rare by
   handling, and DRY-FIX's "nothing breaks" result stands.
+- **Trigger hold rule R6 (Gabriel 12-14):** asked about the −5…−2° hold window: "I don't care if the trigger pull force is
+  above some abritrary value, as long as it's reasonable for a trigger pull force. If i can get more safety within that I
+  want it." So R6 keeps only its safety end: hold ≤ −2° (the string pushes a part-pulled trigger back to rest, with
+  margin). The −5° end is dropped. A more negative hold (held more firmly) is preferred, up to the pull cap of 45 N
+  ("reasonable"; the 15 N floor stays) and the creep window R7 2-4°. TRIG-HOLD sets the rest stop for the most hold
+  within those.
 - **Sear plates (Gabriel 12-14):** SEAR-7075 says the sear stays steel (7075 fails fatigue at the pressed-pin hole edges
   and the 15 N pull floor). Gabriel: "I have steel plates at home, pretty hard. I can give it a try", then "I'll figure
   the sear machining out myself when I have time". So the sear is milled by him from his own steel plate; no quote

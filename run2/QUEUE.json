@@ -3331,7 +3331,8 @@
    "deps": [
     "CAD-TOUCH",
     "SAFE-SOURCE",
-    "TRIG-REVIEW-CHK"
+    "TRIG-REVIEW-CHK",
+    "TRIG-HOLD"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Sear roller as a stock DIN 179 drill bush, every hardened part used as bought (Gabriel 12-14: 'Yes, queue the 7mm bushing ... avoid ... me having to make or modify precision hardened stuff'): stock bush and needle lengths, slot widened if needed, all trigger gates and a tolerance Monte Carlo with a real creep margin, then applied to his CAD",
@@ -3351,7 +3352,8 @@
    "needs_sw": true,
    "deps": [
     "SEAR-BUSH",
-    "TRIG-REVIEW-CHK"
+    "TRIG-REVIEW-CHK",
+    "TRIG-HOLD"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Trigger stop bolt as a plain Ø4 stock pin (no stock source for the necked bolt; Gabriel 12-14 rule), TriggerRight slot = TriggerLeft's, detent wire out, plunger from Ø3 dowel stock; applied to his CAD (HW-SIMPLIFY T1)",
@@ -3507,6 +3509,21 @@
    "acceptance": [
     "Hot spot passes at E37 (and lubricated) with the chosen fix; fatigue, sliding pairing and mass checked.",
     "Backup zip checked, CAD saved with zero rebuild errors, twin re-read; shopping list updated; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "TRIG-HOLD",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Trigger hold rule R6 one-sided (≤ −2°, Gabriel 12-14: more safety as long as the pull stays reasonable): rest stop set for the most hold within pull 15-45 N and creep 2-4° across the tolerance Monte Carlo; bench sheet updated",
+   "spec": "run2/specs/TRIG-HOLD.md; docs/handoffs/TRIG-REVIEW-CHK.md; docs/handoffs/TRIG-HW.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "R6 one-sided in the latch twin's rules; pinned tests updated by rule, references regenerated and shown.",
+    "Rest setting with the most hold margin found, every case passing pull 15-45 N and creep 2-4° across the Monte Carlo; table against today's nominal.",
+    "Bench sheet updated; no CAD change; handoff with ## Decisions."
    ]
   }
  ]
