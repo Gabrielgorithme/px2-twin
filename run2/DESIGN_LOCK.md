@@ -126,6 +126,9 @@ as a custom made part."
   - Keep it simple: no new test programme.
 - **Oil:** allowed on the sear–trigger contact. **Rejected on the nut–sear contact.**
 - **Materials (updated 12-06 by the coordinator; the lines above and below are the decisions):** nut = one bought D2 part, 58-61 HRC (frozen, next line); sear 4140 Q&T; sear nose dowel, pivot pins and every Ø3 dowel = hardened ISO 8734 steel (section 4); trigger halves 7075-T6; ~~release block hardened steel (line on the insert above)~~ **release block 7075-T6 (Gabriel 12-11, line below)**. The twin export's `parts.json` (mesh set px2_2026-12-04) still tags the pivot pins as aluminium: use steel. Its aluminium tag on the release block is now right.
+- **No bolt-blocked latch (Gabriel 12-14):** DRY-FIX option (a) mentioned one ("small parts, about 3 g"), never designed.
+  Gabriel: "Bolt locked latch : I don't see how this system could be simple". Not pursued; dry fires stay rare by
+  handling, and DRY-FIX's "nothing breaks" result stands.
 - **Sear plates (Gabriel 12-14):** SEAR-7075 says the sear stays steel (7075 fails fatigue at the pressed-pin hole edges
   and the 15 N pull floor). Gabriel: "I have steel plates at home, pretty hard. I can give it a try", then "I'll figure
   the sear machining out myself when I have time". So the sear is milled by him from his own steel plate; no quote
