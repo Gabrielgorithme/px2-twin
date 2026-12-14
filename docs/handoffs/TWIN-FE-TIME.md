@@ -202,5 +202,5 @@ three latched pins.
 - Data: the 20 limb beam fields re-exported (masks only); RiserLeft, RiserRight, RearLimbHolder #1/#2
   `shot_154gr_E40` re-exported as superposition (two basis tensors each, `data/fe_fields/manifest.d/FE-RISER.json`,
   `FE-RISER2.json`); EccentricBush `scaling.unloaded_holders` (`FE-KNOB.json`). No new solve.
-- Audit scripts (committed, run from the repo root with PYTHONPATH=.): `docs/fe/twin_fe_time/: audit.py, matrix.py, proof.py, probe_browser.py,
+- Audit scripts (committed, run from the repo root with PYTHONPATH=.): docs/fe/twin_fe_time/ audit.py, matrix.py, proof.py, probe_browser.py,
   riser_sup.py (the decision-1 comparison); timeline.py saves the answer they read (scratch/tl.json, `SERVICE.timeline(..., ringdown=True, smooth=True)`).
