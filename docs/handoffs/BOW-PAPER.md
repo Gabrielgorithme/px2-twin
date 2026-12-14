@@ -21,13 +21,17 @@ Frame B, mm, N, MPa. Hand checks only, no FE and no CAD change. Script `docs/bow
   after each session and after any dry fire, turn each cam by hand; when notchy, turn the 6 mm dowel a quarter turn
   or replace it. **Fallback** (b): a solid CuSn8 bush 6/10 x 8 in the same Ø10 bore, bearing margin 3.29 at the
   154 gr E40 shot (3.45 at AS-SIZE-FE's 8.4 length, scaled by 8.4/8), listed as P32, optional, price not read.
-- **CableKnob M6 x 20: tighten to 3.5-4.5 N·m (nominal 4) with blue threadlocker wet on the thread.** That gives
-  2.9-4.7 kN of clamp. The sweep's "3-5 kN" holds; the torque band is set so that its ends stay inside the window
-  that works, 2.33-5.45 kN. Below 2.33 kN the cord lifts the cone head (the loose case, which yields at 0.75).
-  Above 5.45 kN, 10.9 yields at the shot. Over the band, the worst shot margin is 1.05 in 10.9 and 1.22 in 12.9
-  (12.9 preferred), and the 7075 knob lip is 1.38-1.64. In a dry fire the screw bends slightly whatever the torque
-  (0.70-0.98 in 10.9): check the knob screws after one. This is written on K17, F07, C02 and in "Assembly notes" in
-  the shopping list.
+- **CableKnob M6 x 20: tighten to 5.0-5.6 N·m (nominal 5.3, aim at it) with blue threadlocker wet on the thread,
+  with a torque driver.** That gives 4.17-5.83 kN of clamp. The band is set so that its ends stay inside the window
+  that works, 4.07-6.20 kN, at the design case (E37, worst dry fire C EA 270.2). Below 4.07 kN the cord lifts the
+  cone head in a dry fire (the loose case: about 2350 MPa in the screw, margin 0.40, so it could snap, which the
+  lock forbids); below 2.2 kN it lifts at every shot. Above 6.20 kN the 7075 knob lip could crack in a dry fire, and
+  above 6.34 kN 10.9 yields at the shot. Over the band the worst shot margin is 1.03 in 10.9 and 1.21 in 12.9
+  (12.9 preferred; 0.98 / 1.15 at the old E40 case), and the knob lip is 1.30-1.51 at the shot. In a dry fire the
+  head stays seated; the screw bends slightly (elastic margin 0.65-0.70 in 10.9 at the worst arm) but is 1.20 (10.9)
+  / 1.46 (12.9) away from bending through, so it does not break, and the lip takes a small mark (0.90-1.00 to
+  yield, under its tensile strength): check the knob screws after one. Written on K17, F07, C02 and in "Assembly
+  notes" in the shopping list.
 - **Limb-clamp spacers: PLA fails, black POM passes.** At a normal hand torque on the M4 (1.5-3 N·m) the PLA spacer
   sees 25-76 MPa against about 50 MPa (crushes, 0.66). Even at a low torque it creeps and goes soft at 55-60 °C,
   which a black part reaches in the sun. **Black POM** at **1.0 N·m** on the eight clamp M4 x 14 screws (one
@@ -112,32 +116,57 @@ Model: AS-SIZE-FE's audited hand model (the joint slips at any reachable preload
 plus bending of Ts over an arm of 2.5 or 3.5 mm on d3, with 4/3 peak shear), plus a residual-torsion sensitivity
 (half the thread torque kept, VDI 2230 habit). The lower limit comes from FE-KNOB's finding that a loose cone head is
 wedged up by 4/π · Ts and then bends the screw 2.75× harder (1256 MPa at a 154 gr shot, margin 0.75): the preload
-must exceed 4/π · Ts.
+must exceed 4/π · Ts. The design lock wants nothing broken in a dry fire, and the loose case in a dry fire is
+1256/1708.44 × Ts: 2278 MPa at C E40 EA 222.5 (Ts 3099 N, margin 0.41), 2349 MPa (0.40) at the design dry fire below.
+That is more than twice the 1040 MPa tensile strength of 10.9: a lifted head can snap the screw. **So the head must
+stay seated in the worst dry fire, not only at the shot.** (Round 1 set 3.5-4.5 N·m from the shot alone; its low end,
+2.92 kN, let the head lift in a dry fire. The auditor caught it.)
 
-| limit (154 gr E40 c, Ts 1829.8 N) | preload |
+**Load cases the band is judged at** (DESIGN_LOCK 12-14: design case E37; E40 results are kept as conservative):
+- shot: 154 gr, setting (c), Ts 1829.8 N at E40 (AS-SIZE-FE) scaled ×37/40 = **1692.6 N** (`simulated`, scaled);
+- dry fire: DRY-FIX's worst judging corner, C E40 EA 270.2 kN, Ts 3342.8 N (`simulated`), scaled to E37 by
+  E^0.58, the exponent of DRY-LOADS' own b E35 → b E40 pair at EA 222.5 (2749 → 2971 N): **3194.6 N** (`scaled`;
+  linear scaling would give 3092 N, less conservative). The round-1 case C E40 EA 222.5 (3099 N) is below it.
+
+| limit | preload |
 |---|---|
-| head stays seated on its cone (4/π · Ts) | ≥ **2.33 kN** |
-| 10.9 margin 1.0, arm 3.5, torsion kept / none | ≤ **5.45** / 6.24 kN |
-| 10.9 margin 1.0, arm 2.5 | ≤ 8.34 / 9.68 kN |
-| 12.9 margin 1.0, arm 3.5, torsion kept | ≤ 8.40 kN |
+| head seated at the E37 shot (4/π · 1692.6) | ≥ 2.16 kN (2.33 at E40) |
+| **head seated in the E37 EA 270.2 dry fire (4/π · 3194.6)** | ≥ **4.07 kN** (4.26 at E40 EA 270.2, 3.95 at E40 EA 222.5) |
+| 10.9 margin 1.0 at the E37 shot, arm 3.5, torsion kept / none | ≤ **6.34** / 7.23 kN (E40: 5.45 / 6.24) |
+| 12.9 margin 1.0 at the E37 shot, arm 3.5, torsion kept | ≤ 9.30 kN |
+| 7075 knob lip under its tensile strength 572 MPa in the E37 dry fire (115 + 33 MPa per kN) | ≤ **6.20 kN** |
 
 **Torque:** T = K · P · d, with K 0.16-0.20 for a black-oxide screw with medium threadlocker wet (`assumed`; Henkel
-quotes about 0.17 for 243; K 0.2 dry is AS-SIZE-FE's). The window 2.33-5.45 kN maps to 2.8-5.2 N·m, and the spec
-is **3.5-4.5 N·m (nominal 4.0)**, which gives 2.92-4.69 kN at the band's ends.
+quotes about 0.17 for 243; K 0.2 dry is AS-SIZE-FE's). The window 4.07-6.20 kN maps to 4.88-5.95 N·m (low end at
+K 0.20, high end at K 0.16), and the spec is **5.0-5.6 N·m (nominal 5.3)**, which gives 4.17-5.83 kN at the band's
+ends. The band is ±0.3 N·m: it needs a torque driver or a click wrench (or the luggage-scale method in the assembly
+note), not a feel.
 
-| case (Ts N) | preload kN | screw margin 10.9, arm 2.5 / 3.5 (torsion kept) | 12.9, arm 3.5 | knob lip 7075 (115 + 33 MPa per kN) | head seated |
+| case (Ts N) | preload kN | screw margin 10.9, arm 2.5 / 3.5 (torsion kept) | 12.9, arm 3.5 | knob lip 7075 vs yield 503 | head seated |
 |---|---|---|---|---|---|
-| 154 gr E40 c (1830) | 2.92 | 1.45 / 1.17 | 1.37 | 1.64 | yes |
-| 154 gr E40 c (1830) | 4.69 | 1.27 / **1.05** | 1.22 | 1.38 | yes |
-| 154 gr E37 c (1693) | 4.69 | 1.33 / 1.11 | 1.29 | 1.44 | yes |
-| dry fire C E40 (3099) | 2.92-4.69 | 0.87-0.95 / 0.70-0.75 | 0.82-0.88 | 0.98-1.11 | no at 2.92, yes at 4.69 |
+| 154 gr E37 c (1693), design | 4.17 | 1.39 / 1.14 | 1.34 | 1.51 | yes |
+| 154 gr E37 c (1693), design | 5.83 | 1.22 / **1.03** | 1.21 | 1.30 | yes |
+| 154 gr E40 c (1830), old case | 5.83 | 1.17 / 0.98 | 1.15 | 1.25 | yes |
+| **dry fire C E37 EA 270.2 (3195), design** | 4.17-5.83 | 0.80-0.87 / 0.65-0.70 | 0.76-0.81 | 0.90-1.00 | **yes** at both ends |
+| dry fire C E40 EA 222.5 (3099, round 1's case) | 4.17-5.83 | 0.82-0.89 / 0.67-0.71 | 0.78-0.84 | 0.92-1.02 | yes at both ends |
+| dry fire C E40 EA 270.2 (3343, old case) | 4.17-5.83 | 0.78-0.84 / 0.63-0.67 | 0.74-0.78 | 0.87-0.96 | no at 4.17, yes at 5.83 |
 
-So the sweep's "3-5 kN, about 4-6 N·m" holds for the preload. The torque is lower here (3.5-4.5 N·m) because the
-threadlocker lowers K from 0.2 to 0.16-0.20, and 6 N·m at K 0.16 would give 6.25 kN, over the 5.45 kN limit in 10.9.
-In a dry fire the screw yields slightly at any preload (bending dominates). That is consistent with the accepted
-"small mark, inspect after one" rule. The assembly note says to roll the screws on a flat plate after a dry fire
-and replace a bent one. Written on: K17 and F07 (screw table and CSVs), C02 (threadlocker purpose), and "Assembly
-notes" in `docs/procurement/SHOPPING_LIST.md`.
+Plastic check of the seated dry fire (minor section, M/Mp + (N/Np)² with the shear taken off the yield, preload
+kept, `docs/bow_paper/bow_paper.json` `dry_fire_plastic_collapse_factor_on_Ts`): at the E37 design dry fire the load
+factor to bend through is **1.20-1.28** in 10.9 at arm 3.5 (1.54-1.64 at arm 2.5) and 1.46-1.52 in 12.9. So the
+elastic peak passes yield (a slight bend: the accepted "small mark, inspect after one") but the section does not
+collapse, and the lip stays under its tensile strength (560 MPa at the top of the band). Nothing breaks.
+
+**Sensitivity** (rule 2): the low end sits 2.4 % above the seated limit (4.17 against 4.07 kN), so the result hangs on
+K at the low end and on the dry-fire Ts. K 0.21 instead of 0.20 would put 5.0 N·m at 3.97 kN, under the limit; the
+dry fire at E40 EA 270.2 (the old case) needs 4.26 kN. Both point the same way: **aim at the nominal 5.3 N·m**
+(4.42 kN at K 0.20), not at the low end. The top is set by the lip (6.20 kN) more than by the screw (6.34 kN in 10.9),
+and at the old E40 case 10.9 drops to 0.98 at the top of the band: that is why 12.9 stays preferred (1.15 there). The
+EA 300 kN dry fire of FE-KNOB / DRY-PAST (Ts 3443 N) is outside DRY-FIX's 222.5-270.2 kN string band and is not judged.
+
+The assembly note says to roll the screws on a flat plate after a dry fire and replace a bent one. Written on: K17
+and F07 (screw table and CSVs), C02 (threadlocker purpose), and "Assembly notes" in
+`docs/procurement/SHOPPING_LIST.md`.
 
 ## 3. LimbClampSpacer under the M4 clamp preload
 
@@ -180,11 +209,20 @@ for BOW-CAD (step 1.4.6).
 
 ## Decisions
 
-1. **Knob torque 3.5-4.5 N·m with threadlocker, not "4-6 N·m".** The sweep's 4-6 N·m assumed K 0.2 dry. With the
-   threadlocker on the list, K is 0.16-0.20, and 6 N·m could reach 6.25 kN, over 10.9's 5.45 kN limit at arm 3.5.
-   Alternatives: 4-6 N·m dry, without threadlocker (FE-KNOB wants it locked: rejected), or a narrower 4.0 ± 0.25
-   (harder to hit by hand: rejected). The lower end is set by the head staying seated (2.33 kN), a physical limit
-   from FE-KNOB rather than a margin.
+1. **Knob torque 5.0-5.6 N·m (nominal 5.3) with threadlocker, not "4-6 N·m" and not round 1's 3.5-4.5.** The
+   sweep's 4-6 N·m assumed K 0.2 dry. With the threadlocker on the list, K is 0.16-0.20. The low end is set by the
+   head staying seated in the worst dry fire (4.07 kN at Ts 3194.6 N, C E37 EA 270.2), because a lifted head there is
+   FE-KNOB's loose case at about 2350 MPa (margin 0.40), which can snap the screw, and the lock says nothing breaks
+   in a dry fire. The top is the 7075 lip staying under its tensile strength in that dry fire (6.20 kN), just under
+   10.9's shot margin 1.0 at E37 (6.34 kN). Judged at E37 because DESIGN_LOCK (12-14) moved the design case there;
+   at the old E40 case the window would be 4.26-5.45 kN, i.e. 5.11-5.23 N·m, too narrow to set by hand.
+   Alternatives: keep 3.5-4.5 and accept the 0.41 loose-case margin at the low end (breaks the lock's dry-fire rule:
+   rejected); 4.75-5.2 N·m, seated only in the E40 EA 222.5 dry fire (ignores DRY-FIX's stiffer EA 270.2 corner,
+   where it would lift: rejected); 4-6 N·m dry without threadlocker (FE-KNOB wants it locked:
+   rejected); require 12.9 (does not widen the window: the lip caps it first). Cost: the band is ±0.3 N·m and wants a
+   torque driver, which is not on TOOLS_LIST (not added: buying a tool is Gabriel's; the assembly note gives a
+   luggage-scale method on the hex key). The low end is only 2.4 % above the seated limit, so the note says aim at
+   5.3 N·m.
 2. **Spacer material: black POM at 1.0 N·m with one re-torque.** The alternatives were PLA with a torque cap (fails
    on heat: a black part in the sun passes 55 °C), 6061 as originally drawn (passes everything, but Gabriel picked
    the black look, and he offered POM himself), and a printed PETG or ABS spacer (not checked: POM was the option

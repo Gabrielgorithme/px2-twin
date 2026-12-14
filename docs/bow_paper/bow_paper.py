@@ -88,7 +88,13 @@ Wp3 = math.pi * d3 ** 3 / 16
 SY = 940.0                             # 10.9 Rp0.2 (ISO 898-1)
 SY129 = 1100.0                         # 12.9
 TS = {"154 gr E40 c": 1829.8, "154 gr E37 c (scaled)": 1829.8 * 37 / 40, "154 gr E40 b (FE-KNOB)": 1708.44,
-      "dry fire C E40 (DRY-LOADS)": 3099.0, "dry fire EA300 (FE-KNOB)": 3443.0}
+      "dry fire C E40 (DRY-LOADS)": 3099.0, "dry fire EA300 (FE-KNOB)": 3443.0,
+      "dry fire C E40 EA 270.2 (DRY-FIX)": 3342.8,
+      # design case E37 (DESIGN_LOCK 12-14): DRY-FIX's worst corner scaled by E^0.58, the exponent of DRY-LOADS' own
+      # b E35 -> b E40 pair at EA 222.5 (2749 -> 2971 N); linear scaling would give 3092 N (less conservative)
+      "dry fire C E37 EA 270.2 (scaled E^0.58)": 3342.8 * (37 / 40) ** (math.log(2971 / 2749) / math.log(40 / 35))}
+TS_DRY = "dry fire C E37 EA 270.2 (scaled E^0.58)"   # the dry fire the band is judged at
+TS_SHOT = "154 gr E37 c (scaled)"                    # the shot the band is judged at
 MU_TH = (0.10, 0.14)   # thread friction with medium threadlocker wet (assumed: Loctite 243 K ~0.17)
 K_BAND = (0.16, 0.20)  # nut factor with the threadlocker wet (assumed; K 0.2 dry is AS-SIZE-FE's)
 
@@ -113,6 +119,11 @@ knob = {"model": "AS-SIZE-FE hand model (preload on As + bending on d3, arm 2.5 
         "Ts_N": TS}
 P_min = 4 / math.pi * TS["154 gr E40 c"]
 knob["P_min_seated_N"] = round(P_min)
+# the lock wants nothing broken in a dry fire: a lifted head (FE-KNOB loose case, 1256 MPa at Ts 1708.44 N) at the
+# worst dry fire would be ~2350 MPa, so the head must stay seated there too: P_min = 4/pi x Ts(worst dry fire, E37)
+P_min_dry = 4 / math.pi * TS[TS_DRY]
+knob["P_min_seated_dry_fire_N"] = {k: round(4 / math.pi * v) for k, v in TS.items() if k.startswith("dry")}
+knob["band_judged_at"] = {"dry fire": TS_DRY, "shot": TS_SHOT}
 
 
 def p_max(Ts, arm, sy, torsion):
@@ -139,12 +150,18 @@ def lip(Ts, P):
     return 115.0 * Ts / 1000 + 33.0 * P / 1000
 
 
-# chosen band
-P_LO, P_HI = 3000.0, 5000.0
+# chosen band: from head seated in the dry fire to the lower of (10.9 margin 1.0 at the E37 shot, arm 3.5, torsion
+# kept) and (7075 knob lip under its tensile strength 572 MPa in the dry fire: the lip may mark, not break)
+P_shot_max = p_max(TS[TS_SHOT], 3.5, SY, True)
+P_lip_max = (572.0 - 115.0 * TS[TS_DRY] / 1000) / 0.033
+knob["P_max_10.9_E37_shot_arm3.5_torsion_N"] = round(P_shot_max)
+knob["P_max_lip_below_Su_in_dry_fire_N"] = round(P_lip_max)
+P_LO, P_HI = P_min_dry, min(P_shot_max, P_lip_max)
 T_LO = K_BAND[1] * P_LO * d / 1000     # the high K gives the least preload for a torque
 T_HI = K_BAND[0] * P_HI * d / 1000
-# spec: 3.5-4.5 N·m (nominal 4.0): the low end with K 0.20 still gives 2.9 kN (head seated needs 2.33 kN)
-T_SPEC = (3.5, 4.5)
+# spec: 5.0-5.6 N·m (nominal 5.3): K 0.20 at 5.0 gives 4.17 kN (seated in the E37 EA 270.2 dry fire needs 4.07 kN),
+# K 0.16 at 5.6 gives 5.83 kN (under 6.20 kN lip cap and 6.34 kN shot cap). Was 3.5-4.5 (head lifted in a dry fire).
+T_SPEC = (5.0, 5.6)
 knob["band_preload_N"] = [P_LO, P_HI]
 knob["K_band"] = K_BAND
 knob["torque_band_Nm_exact"] = [round(T_LO, 2), round(T_HI, 2)]
@@ -166,6 +183,28 @@ for case, Ts in TS.items():
 knob["rows"] = rows
 # loose screw (FE-KNOB): 1256 MPa at 154 gr E40 b -> scale
 knob["loose_fe_knob_MPa_per_N"] = 1256.0 / 1708.44
+knob["loose_dry_fire_MPa_and_margin_10.9"] = {k: [round(1256.0 / 1708.44 * v), round(SY / (1256.0 / 1708.44 * v), 3)]
+                                              for k, v in TS.items() if k.startswith("dry")}
+# seated dry fire: the elastic vM peak passes yield (margin 0.68-0.74 in 10.9) but bending dominates on a round
+# section (shape factor 1.70); plastic-collapse check of the minor section, M/Mp + (N/Np)^2 with the shear taken off
+# the yield (von Mises reduction sqrt(1 - 3 (tau/sy)^2)), 10.9 at Rp0.2, arm 3.5, top of band (worst):
+def collapse_factor(P, Ts, arm, sy):
+    tau = Ts / A3                                   # mean shear for a plastic section
+    sye = sy * math.sqrt(max(0.0, 1 - 3 * (tau / sy) ** 2))
+    Mp, Np = d3 ** 3 / 6 * sye, A3 * sye
+    lo, hi = 0.0, 5.0                               # load factor on Ts (preload kept)
+    for _ in range(60):
+        m = (lo + hi) / 2
+        t2 = m * Ts / A3
+        sye2 = sy * math.sqrt(max(1e-9, 1 - 3 * (t2 / sy) ** 2))
+        u = m * Ts * arm / (d3 ** 3 / 6 * sye2) + (P / (A3 * sye2)) ** 2
+        lo, hi = (m, hi) if u < 1 else (lo, m)
+    return lo
+knob["dry_fire_plastic_collapse_factor_on_Ts"] = {
+    f"{c} | {g} P {round(P)} arm {a}": round(collapse_factor(P, TS[c], a, sy), 3)
+    for c in (TS_DRY, "dry fire C E40 EA 270.2 (DRY-FIX)")
+    for g, sy in (("10.9", SY), ("12.9", SY129)) for P in pre_at_spec for a in (2.5, 3.5)}
+knob["old_spec_3.5_4.5_low_end_preload_N"] = round(3.5 / (K_BAND[1] * d) * 1000)
 OUT["knob"] = knob
 
 # --------------------------------------------------------------------------------------------------------------
