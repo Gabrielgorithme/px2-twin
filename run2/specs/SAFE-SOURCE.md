@@ -43,3 +43,7 @@ The review (docs/reviews/TRIGGER_HW_REVIEW_2026-12-14.md) is model output: check
 - **One more candidate (idea 9):** an M3 x 35 partly threaded 12.9 screw carrying two Ø4 sleeves with a gap (the gap
   is the neck), keeping the Ø0.8 wire detent. The review prefers keeping the wire detent over a ball plunger (no hole in
   a plate edge).
+
+## Added 12-14 13:00
+The Tensioner mount stays as is (Gabriel 12-14), so the M4x30 front cross screw through the handles stays. SAFE-NEW
+said that screw had to move for its plunger: design around it where it is.

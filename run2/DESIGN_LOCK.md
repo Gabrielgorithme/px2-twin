@@ -126,6 +126,12 @@ as a custom made part."
   - Keep it simple: no new test programme.
 - **Oil:** allowed on the sear–trigger contact. **Rejected on the nut–sear contact.**
 - **Materials (updated 12-06 by the coordinator; the lines above and below are the decisions):** nut = one bought D2 part, 58-61 HRC (frozen, next line); sear 4140 Q&T; sear nose dowel, pivot pins and every Ø3 dowel = hardened ISO 8734 steel (section 4); trigger halves 7075-T6; ~~release block hardened steel (line on the insert above)~~ **release block 7075-T6 (Gabriel 12-11, line below)**. The twin export's `parts.json` (mesh set px2_2026-12-04) still tags the pivot pins as aluminium: use steel. Its aluminium tag on the release block is now right.
+- **Tensioner mount stays as is (Gabriel 12-14):** "Tensioner mount : let's keep it as is". The two M4 countersunk
+  screws into the riser lip and the M4x30 cross screw through the side handles' front tips both stay (HANDLES option B,
+  dropping the cross screw, not taken). HANDLES: the riser screws carry the load (2.5 shot, 1.26 dry fire with 8.8,
+  2.16 with 12.9); the 2 mm handle tips beside the cross screw would tear out in an unstopped dry fire in 6061 (0.84)
+  and in wood even in a normal shot (0.1), so wooden side handles would need that tip changed. No task changes the
+  mount; SAFE-SOURCE keeps the cross screw where it is.
 - **No bolt-blocked latch (Gabriel 12-14):** DRY-FIX option (a) mentioned one ("small parts, about 3 g"), never designed.
   Gabriel: "Bolt locked latch : I don't see how this system could be simple". Not pursued; dry fires stay rare by
   handling, and DRY-FIX's "nothing breaks" result stands.
