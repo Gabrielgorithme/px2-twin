@@ -1,0 +1,266 @@
+{
+ "provenance": "hand calculation (assumed models) on maker ratings; N_st simulated (TRIG-FIX)",
+ "cases_N_st": {
+  "600 N hard limit mu 0.30": 380.3,
+  "517 N nominal mu 0.30": 327.5,
+  "375 N real latched": 237.7
+ },
+ "limits": {
+  "s0_min": 1.0,
+  "p0_shakedown_MPa": 1162.0,
+  "p0_first_yield_MPa": 840.0,
+  "slot_mm": 5.2,
+  "od_mm": 6.0
+ },
+ "rows": [
+  {
+   "name": "today: \u00d86 x \u00d84 x 5.0 tire on 9 \u00d81 x 4.8 needles, \u00d82 axle",
+   "bore": 2.0,
+   "od": 6.0,
+   "width": 5.0,
+   "C_N": null,
+   "C0_N": 1214,
+   "contact_mm": 4.4,
+   "rows": 1,
+   "dw": 1.0,
+   "note": "ISO 76 C0, Lwe 4.6 (4.8 - 2 x 0.1 end relief, assumed)",
+   "fits_slot": true,
+   "by_case": {
+    "600 N hard limit mu 0.30": {
+     "p0_block_MPa": 906,
+     "p0_margin_to_shakedown": 0.22,
+     "s0": 3.19
+    },
+    "517 N nominal mu 0.30": {
+     "p0_block_MPa": 841,
+     "p0_margin_to_shakedown": 0.277,
+     "s0": 3.71
+    },
+    "375 N real latched": {
+     "p0_block_MPa": 716,
+     "p0_margin_to_shakedown": 0.384,
+     "s0": 5.11
+    }
+   },
+   "pass_static_600": true,
+   "pass_block_600": true,
+   "pass_all_600": true
+  },
+  {
+   "name": "692ZZ (NSK 692ZZMC3)",
+   "bore": 2.0,
+   "od": 6.0,
+   "width": 3.0,
+   "C_N": 365,
+   "C0_N": 98.0,
+   "contact_mm": 2.8,
+   "rows": 1,
+   "dw": 1.2,
+   "note": "NSK catalogue Cr 365 / C0r 98 N",
+   "fits_slot": true,
+   "by_case": {
+    "600 N hard limit mu 0.30": {
+     "p0_block_MPa": 1136,
+     "p0_margin_to_shakedown": 0.023,
+     "s0": 0.26,
+     "ball_contact_MPa": 6600,
+     "raceway_dent_um": 1.81
+    },
+    "517 N nominal mu 0.30": {
+     "p0_block_MPa": 1054,
+     "p0_margin_to_shakedown": 0.093,
+     "s0": 0.3,
+     "ball_contact_MPa": 6279,
+     "raceway_dent_um": 1.34
+    },
+    "375 N real latched": {
+     "p0_block_MPa": 898,
+     "p0_margin_to_shakedown": 0.227,
+     "s0": 0.41,
+     "ball_contact_MPa": 5643,
+     "raceway_dent_um": 0.71
+    }
+   },
+   "pass_static_600": false,
+   "pass_block_600": true,
+   "pass_all_600": false
+  },
+  {
+   "name": "692 open (NSK 692MC3)",
+   "bore": 2.0,
+   "od": 6.0,
+   "width": 2.3,
+   "C_N": 365,
+   "C0_N": 98.0,
+   "contact_mm": 2.1,
+   "rows": 1,
+   "dw": 1.2,
+   "note": "NSK catalogue Cr 365 / C0r 98 N",
+   "fits_slot": true,
+   "by_case": {
+    "600 N hard limit mu 0.30": {
+     "p0_block_MPa": 1311,
+     "p0_margin_to_shakedown": -0.128,
+     "s0": 0.26,
+     "ball_contact_MPa": 6600,
+     "raceway_dent_um": 1.81
+    },
+    "517 N nominal mu 0.30": {
+     "p0_block_MPa": 1217,
+     "p0_margin_to_shakedown": -0.047,
+     "s0": 0.3,
+     "ball_contact_MPa": 6279,
+     "raceway_dent_um": 1.34
+    },
+    "375 N real latched": {
+     "p0_block_MPa": 1037,
+     "p0_margin_to_shakedown": 0.108,
+     "s0": 0.41,
+     "ball_contact_MPa": 5643,
+     "raceway_dent_um": 0.71
+    }
+   },
+   "pass_static_600": false,
+   "pass_block_600": false,
+   "pass_all_600": false
+  },
+  {
+   "name": "2 x 692 open side by side",
+   "bore": 2.0,
+   "od": 6.0,
+   "width": 4.6,
+   "C_N": 593,
+   "C0_N": 196.0,
+   "contact_mm": 4.2,
+   "rows": 2,
+   "dw": 1.2,
+   "note": "two NSK 692MC3; C0 x2, C x2^0.7 (ISO 281 pair rule)",
+   "fits_slot": true,
+   "by_case": {
+    "600 N hard limit mu 0.30": {
+     "p0_block_MPa": 927,
+     "p0_margin_to_shakedown": 0.202,
+     "s0": 0.52,
+     "ball_contact_MPa": 5238,
+     "raceway_dent_um": 0.45
+    },
+    "517 N nominal mu 0.30": {
+     "p0_block_MPa": 860,
+     "p0_margin_to_shakedown": 0.259,
+     "s0": 0.6,
+     "ball_contact_MPa": 4984,
+     "raceway_dent_um": 0.34
+    },
+    "375 N real latched": {
+     "p0_block_MPa": 733,
+     "p0_margin_to_shakedown": 0.369,
+     "s0": 0.82,
+     "ball_contact_MPa": 4479,
+     "raceway_dent_um": 0.18
+    }
+   },
+   "pass_static_600": false,
+   "pass_block_600": true,
+   "pass_all_600": false
+  },
+  {
+   "name": "MR62ZZ",
+   "bore": 2.0,
+   "od": 6.0,
+   "width": 2.5,
+   "C_N": 280,
+   "C0_N": 80.0,
+   "contact_mm": 2.3,
+   "rows": 1,
+   "dw": null,
+   "note": "distributor data (Lily) 63 / 18 lbf",
+   "fits_slot": true,
+   "by_case": {
+    "600 N hard limit mu 0.30": {
+     "p0_block_MPa": 1253,
+     "p0_margin_to_shakedown": -0.078,
+     "s0": 0.21
+    },
+    "517 N nominal mu 0.30": {
+     "p0_block_MPa": 1163,
+     "p0_margin_to_shakedown": -0.001,
+     "s0": 0.24
+    },
+    "375 N real latched": {
+     "p0_block_MPa": 991,
+     "p0_margin_to_shakedown": 0.147,
+     "s0": 0.34
+    }
+   },
+   "pass_static_600": false,
+   "pass_block_600": false,
+   "pass_all_600": false
+  },
+  {
+   "name": "MR63ZZ (\u00d83 axle)",
+   "bore": 3.0,
+   "od": 6.0,
+   "width": 2.5,
+   "C_N": 208,
+   "C0_N": 74.0,
+   "contact_mm": 2.3,
+   "rows": 1,
+   "dw": null,
+   "note": "MISUMI table Cr 208 / C0r 74 N",
+   "fits_slot": true,
+   "by_case": {
+    "600 N hard limit mu 0.30": {
+     "p0_block_MPa": 1253,
+     "p0_margin_to_shakedown": -0.078,
+     "s0": 0.19
+    },
+    "517 N nominal mu 0.30": {
+     "p0_block_MPa": 1163,
+     "p0_margin_to_shakedown": -0.001,
+     "s0": 0.23
+    },
+    "375 N real latched": {
+     "p0_block_MPa": 991,
+     "p0_margin_to_shakedown": 0.147,
+     "s0": 0.31
+    }
+   },
+   "pass_static_600": false,
+   "pass_block_600": false,
+   "pass_all_600": false
+  },
+  {
+   "name": "plain: DIN 179 A 3 x 6 x 8 bush cut to 5.0 on a \u00d83 dowel",
+   "bore": 3.0,
+   "od": 6.0,
+   "width": 5.0,
+   "C_N": null,
+   "C0_N": null,
+   "contact_mm": 4.4,
+   "rows": 1,
+   "dw": null,
+   "note": "no rolling elements: journal pressure checked instead (static, greased, 62 HRC on hardened)",
+   "fits_slot": true,
+   "by_case": {
+    "600 N hard limit mu 0.30": {
+     "p0_block_MPa": 906,
+     "p0_margin_to_shakedown": 0.22,
+     "journal_pressure_MPa": 25.4
+    },
+    "517 N nominal mu 0.30": {
+     "p0_block_MPa": 841,
+     "p0_margin_to_shakedown": 0.277,
+     "journal_pressure_MPa": 21.8
+    },
+    "375 N real latched": {
+     "p0_block_MPa": 716,
+     "p0_margin_to_shakedown": 0.384,
+     "journal_pressure_MPa": 15.8
+    }
+   },
+   "pass_static_600": true,
+   "pass_block_600": true,
+   "pass_all_600": true
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "provenance": "simulated (2D latch twin, true runs); mu_st equivalence and finger band assumed",
+ "rows": [
+  {
+   "case": "st0.0005",
+   "F_N": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.0005,
+   "R6_deg": -4.5,
+   "R7_deg": 2.911,
+   "R8_upper_N": 21.03,
+   "R8_lower_N": 16.55,
+   "release": true,
+   "fails": []
+  },
+  {
+   "case": "st0.0170",
+   "F_N": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.017,
+   "R6_deg": -4.5,
+   "R7_deg": 3.348,
+   "R8_upper_N": 24.24,
+   "R8_lower_N": 19.05,
+   "release": true,
+   "fails": []
+  },
+  {
+   "case": "st0.0005",
+   "F_N": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.0005,
+   "R6_deg": -4.5,
+   "R7_deg": 3.015,
+   "R8_upper_N": 26.47,
+   "R8_lower_N": 20.79,
+   "release": true,
+   "fails": []
+  },
+  {
+   "case": "st0.0170",
+   "F_N": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.017,
+   "R6_deg": -4.5,
+   "R7_deg": 3.454,
+   "R8_upper_N": 30.82,
+   "R8_lower_N": 24.17,
+   "release": true,
+   "fails": [
+    "R8"
+   ]
+  },
+  {
+   "case": "st0.0250",
+   "F_N": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.025,
+   "R6_deg": -4.5,
+   "R7_deg": 3.668,
+   "R8_upper_N": 32.93,
+   "R8_lower_N": 25.81,
+   "release": true,
+   "fails": [
+    "R8"
+   ]
+  },
+  {
+   "case": "st0.0330",
+   "F_N": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.033,
+   "R6_deg": -4.5,
+   "R7_deg": 3.882,
+   "R8_upper_N": 35.05,
+   "R8_lower_N": 27.46,
+   "release": true,
+   "fails": [
+    "R8"
+   ]
+  },
+  {
+   "case": "st0.0500",
+   "F_N": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.05,
+   "R6_deg": -4.5,
+   "R7_deg": 4.32,
+   "R8_upper_N": 39.56,
+   "R8_lower_N": 30.96,
+   "release": true,
+   "fails": [
+    "R6",
+    "R7",
+    "R8"
+   ]
+  },
+  {
+   "case": "st0.0750",
+   "F_N": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.075,
+   "R6_deg": -4.5,
+   "R7_deg": 4.993,
+   "R8_upper_N": 46.2,
+   "R8_lower_N": 36.13,
+   "release": true,
+   "fails": [
+    "R6",
+    "R7",
+    "R8"
+   ]
+  }
+ ]
+}
