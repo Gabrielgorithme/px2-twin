@@ -202,6 +202,19 @@ three latched pins.
     (a) draw superposition parts in mode 2 only when selected (the riser would freeze again when not selected, against
     the acceptance); (b) raise the limits (not authorised). Cost: a switch recompiles its programs where it reused them
     before, on a click only, never per sample.
+12. **Merge with main: FE-on step time kept under test_perf's 1.15 ratio by not posing invisible lines** (continuation 2).
+    After merging main (MAINRED-ANIM, TRIG-*, SEAR-7075B; no conflict) `test_perf.py::test_perf_harness_desktop_and_phone`
+    failed twice on desktop: `ratio_fe_on_vs_off` 1.2133 then 1.2615 > 1.15 (simulated perf, busy PC). The stage
+    breakdown put the whole extra cost in `draw.syncLimbRoot` (23.8-26.3 ms a step; the effort scenario does not run
+    it). A timing probe (`scratch/ftperf/time_probe.py`) split it: `_pose` 47 ms of 50 (4 limbs x 40 440 posed points),
+    the field pick 1.6 ms, normals 1.9 ms. Most of those points are LIMB-ROOT's mesh-view lines, posed every step even
+    with the mesh view off (the perf check holds it off). Now the lines carry their own pose serial and are posed only
+    while the mesh view draws them (`fe_limb_root.js` `_pose(anim, r, withLines)`); the root/tip patches pose exactly
+    as before. Result: `draw.syncLimbRoot` 1.3 ms, ratio 1.1486 <= 1.15, FE programs 3 <= 4. A binary search in
+    `animate.js` `along()` (same segment index as the linear scan on 699 978 random cases) went in first and alone did
+    not move the ratio (1.2615); it stays because it is exact and cheaper. Alternatives: raise the ratio (not
+    authorised); drop the riser's mode 2 (freezes it again, against the acceptance). Look unchanged: the lines are
+    invisible when skipped and posed on the first frame the mesh view shows them.
 
 ## Files
 
@@ -240,4 +253,17 @@ three latched pins.
 
 ## Next steps
 
-None for this task. Decision 11 closed the program-count failure; the browser self-test page passes.
+Done in continuation 2: main merged (clean), decision 12 (desktop ratio 1.2615 -> 1.1486, `syncLimbRoot` 26.3 -> 1.3 ms).
+
+Left: `test_perf.py::test_perf_harness_desktop_and_phone` now reaches the phone part and fails there:
+`phone_375 fe_stress: draw_calls=561 > 517` (`draw_calls_playback_max` 517 = baseline 493 + 5 %). Same run: desktop
+fe_stress 517 (at the limit), effort 513, the other phone scenarios 513-522 (log `scratch/ftperf/scratch_perf4.log`,
+`"calls"` lines). The +44 calls appear only in the phone's FE scenario (steps10, `runPhonePerfCheck` in
+`ws_v/a/perf_check.js`; the count is `renderer.info` at its last step, sample N-1, ring_down). Check first, with one
+in-page count of visible meshes by material at that sample on the 375 px viewport: (1) parts this task shows as no data
+swap back to their saved look material (`fe_stress.js` no-data branch), which may carry extra groups or outline passes;
+(2) the riser / rear holder superposition (mode 2) meshes; (3) LIMB-ROOT patch meshes. The branch's harness passed
+before the main merge (5 passed, continuation 1), so compare visible-mesh counts at that sample with and without the
+no-data branch rather than running another full harness first.
+Command: `C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe -m pytest px2_twin/web/3d/test_perf.py -q -k harness -s`
+(about 6 min holding the browser lock, plus the wait for it). The desktop ratio sits at 1.1486, close to 1.15.
