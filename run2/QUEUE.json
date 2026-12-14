@@ -3604,7 +3604,8 @@
    "needs_sw": true,
    "deps": [
     "TRIG-STOPS",
-    "TRIG-HOLD"
+    "TRIG-HOLD",
+    "SEAR-7075B"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Put TRIG-STOPS' elastomer stops into the CAD: nut stop (Ø3 dowel + TPU sleeve, boss on six frame plates) and sear stop design S (stepped lobe, Ø3 dowel + TPU, pin D Ø3, stock spring cut and bent); latch rows re-run",
@@ -3635,6 +3636,24 @@
    "spec": "run2/specs/CUT-READY.md",
    "acceptance": [
     "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff."
+   ]
+  },
+  {
+   "id": "SEAR-7075B",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TRIG-STOPS",
+    "TRIG-HOLD"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "effort": "high",
+   "title": "Re-check the 7075-T6 sear at the 5 000-shot life (fatigue at 25 000 cycles), TRIG-HOLD's rest and design S's geometry: verdict 7075 or steel, row by row",
+   "spec": "run2/specs/SEAR-7075B.md; docs/handoffs/SEAR-7075.md; docs/handoffs/TRIG-STOPS.md; docs/handoffs/TRIG-HOLD.md",
+   "acceptance": [
+    "Every SEAR-7075 row re-run with today's inputs, sources stated; no limit moved.",
+    "Design S rows and B2 creep with 7075 compliance; plain verdict; handoff."
    ]
   }
  ]

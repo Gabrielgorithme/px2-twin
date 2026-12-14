@@ -15,3 +15,9 @@ Apply exactly the steps in the handoff's CAD section, in Gabriel's SolidWorks:
 5. Twin re-read of the changed parts.
 If a step can't be applied as written, stop and report rather than improvise. Hand in docs/handoffs/STOPS-CAD.md, plain
 summary first (what changed on which part, what he now does by hand), then ## Decisions.
+
+## Gabriel's approval and the sear material (12-14 18:40)
+Gabriel 12-14, asked whether a worker may change the sear's shape (step and rib), pin D Ø2 → Ø3 and add the boss on
+the six frame plates for the stops: "Yes I approve." Build the sear in the material SEAR-7075B decides
+(docs/handoffs/SEAR-7075B.md): set the CAD material to it, and if it chose 7075 with a small geometry change, apply
+that change in the same pass.

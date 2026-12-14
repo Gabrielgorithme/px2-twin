@@ -33,3 +33,5 @@ and one-off limits unchanged; the limb strain rule is not changed.
   list each line to change (file, line, old, new, why) in your handoff under `## For the coordinator`, and I apply them.
 - **The LimbClamp corner and the outer plate** are re-solved by BOW-CAD and PLATE-FIX at E37 and 25 000 cycles before
   you start; quote their results instead of re-judging them.
+
+- The sear-in-7075 rows moved to SEAR-7075B (12-14 18:40): quote its verdict, don't redo it.
