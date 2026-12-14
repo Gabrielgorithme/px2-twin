@@ -932,16 +932,18 @@ export class FEStressView {
           });
           this._dmeshData.set(ck, rec);
           this._attachBasis(summary, rec, dm.urls.basis, nVerts, lvl);
-          // GPU-MOVE: the baked field shows at once; the moving lines (lite 10.6 MB, full 42.3 MB) attach when they
-          // arrive, and the next paint draws the loaded samples in mode 3.
-          this._movingRec(summary, lvl, nVerts).then((mv) => {
-            if (!mv) return;
-            rec.moving = mv;
-            if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
-          });
           if (lvl === this.detailLevel()) this.data.set(summary.id, rec);
           if (priority || this._state[summary.part]?.summary?.id === summary.id) this.onReady();
-          return rec;
+          // GPU-MOVE: the baked field shows at once (above); the moving lines (lite 10.6 MB, full up to 148 MB)
+          // attach when they arrive, and the next paint draws the loaded samples in mode 3. FE-MOVE3: the returned
+          // promise settles only once they are attached, so a caller that awaits the field (the perf harness'
+          // preload) has all of it, and the large textures are not uploaded inside a measured window.
+          return this._movingRec(summary, lvl, nVerts).then((mv) => {
+            if (!mv) return rec;
+            rec.moving = mv;
+            if (this._state[summary.part]?.summary?.id === summary.id) this.onReady();
+            return rec;
+          }, () => rec);
         })
         .catch(() => null)
         .finally(() => {
