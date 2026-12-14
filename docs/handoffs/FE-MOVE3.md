@@ -1,86 +1,65 @@
 # FE-MOVE3: moving loads on the two outer plates (SliderBody_OutPlateV2 and its mirror)
 
-**Status (session 6, 12-14 03:20): the export found that the FE plate was older than the CAD at one corner (the CAD has R1.5 there, decision 14); the chain is re-solved on the 12-12 shape on Winder (station study, three slow-slide frames, cycle peak 263.0 MPa u 0.953 margin 1.05, converged +2.0 %); the stations, the checks and the export are left (## Next steps). The tables below are still session 5's, on the old STEP.**
-
-**Status (session 5, 12-13 23:20): all solves and checks done. Frame 83's far-field check is recorded as FAILED at the frozen 0.03 (0.040 seen); the field goes into the twin marked approximate near that corner, with a quiet mark that explains itself only when clicked (coordinator 12-13 23:10 option (a) and 23:15 with Gabriel's word, decision 13). Slow slide: 38 and 107 pass; 83 fails the far field at one vertex 0.6 mm below a sharp inner corner of the plate outline at (-3.31, 0), where the two fields' own peaks agree within 1 % (+0.76 %). Cycle peak unchanged: 264.9 MPa, u 0.960, margin 1.04 (CalculiX, converged). The twin export still waits for FE-1212 (not on `main` at 23:20); the manifest entry is ready in `docs/fe/fe_move/manifest_FE-MOVE3_pending.json` and the twin passes the approximate region through (`fe_fields.registry_accuracy`, `accuracy.region`).** The spec: "don't export against the old GLB". Everything below is `simulated` unless marked.
+**Status (session 7, 12-14 04:15): done on the 12-12 shape (decision 14). Stations `moving_outplate_v2` built, cycle, rear stop, slow slide and stiffness share recomputed, field exported to the twin (`data/fe_fields/manifest.d/FE-MOVE3.json`, fe_key `02c10a050b1c7c43`). Frame 83's corner miss is gone (the corner has R1.5; own peaks there +0.03 %), but frame 83 still fails the frozen far-field limit, now at the front slot's rounded rear end: 0.033 > 0.03, peaks there within 0.9 %. So the small "≈" mark stays, with its note moved to that spot (coordinator 12-14 03:50; decision 15). The tables below are session 7's, on the 12-12 shape; sessions 1-5's old-STEP numbers stay in `move3_ckpt.json` and git history.** Everything below is `simulated` unless marked.
 
 ## Result
 
-**Highest outer-plate stress over the cycle: 264.9 MPa, u 0.960, margin 1.04 (CalculiX, two densities, +1.3 %; the stations give 262 MPa, u 0.949, at the same spot)**, at the round rear end of the
-front slot, (-165.66, 12.09, 15.02) mm frame B, at timeline sample 94 (latch/close; rear pin x -155.77, front pin
-x -135.77, N1 231.6 N, N2 +9.1 N, half the lever-pivot reaction 155.9 N per plate). This assumes the bound share
-(each outer plate carries all of its side's slot-pin normal, 0.5 N1, FE-COCK's convention). Under u < 1, report only:
-nothing resized (DESIGN_LOCK, 12-08).
+**Highest outer-plate stress over the cycle: 263.0 MPa, u 0.953, margin 1.05 (CalculiX `c2f3396323157938`, two densities, +2.0 % h 0.5 -> 0.25; the stations give u 0.953, 262.9 MPa, at the same spot)**, at the round rear end of the front slot, (-165.79, 11.43, 15.06) mm frame B, at timeline sample 94 (latch/close; rear pin x -155.77, front pin x -135.77, N1 231.6 N, N2 +9.1 N, half the lever-pivot reaction 155.9 N per plate at 54.0 deg). This assumes the bound share (each outer plate carries all of its side's slot-pin normal, 0.5 N1, FE-COCK's convention). Under u < 1, report only: nothing resized (DESIGN_LOCK, 12-08).
 
-What causes it: the strip of plate between the front and the rear slot (z 9.1 to 14.9, 2 mm thick, about 150 mm long
-between the slot ends) bends under the front pin. Its influence line at the slot end peaks at 1.34 MPa per newton of N1
-with the pin near mid-strip. Hand check: 116 N at mid-span of a 5.8 x 2 mm strip, M ~ FL/8 over 150 mm, gives about 190
-MPa nominal before the slot-end concentration. At FE-COCK's rear stop the front pin is at the slot end (-163.5), so that
-case loads the strip very little. That is why FE-COCK's rear-stop peak (137.9 MPa at the rear slot flank) does not
-govern the cycle.
+What causes it: the strip of plate between the front and the rear slot (z 9.1 to 14.9, 2 mm thick, about 150 mm long between the slot ends) bends under the front pin. Its influence line at the slot end peaks at 1.33 MPa per newton of N1 with the pin near mid-strip. Hand check: 116 N at mid-span of a 5.8 x 2 mm strip, M ~ FL/8 over 150 mm, gives about 190 MPa nominal before the slot-end concentration. At FE-COCK's rear stop the front pin sits at the slot end (-163.5), so that case loads the strip very little. That is why FE-COCK's rear-stop peak (137.7 MPa at the rear slot flank) does not govern the cycle.
 
-Over the cycle (`move3.json` `cycle`, 89 + 79 samples, `docs/fe/fe_move/move3_cycle.py`):
+Over the cycle (`move3.json` `cycle`, 168 samples, `docs/fe/fe_move/move3_cycle.py`, stations v2):
 
-| phase | samples | worst sample | u max | where |
-|---|---|---|---|---|
-| draw | 63 | 91 (xR -143.2, N1 181.4) | 0.857 | front slot rear end (-165.66, 15.02) |
-| latch/close | 16 | **94** (xR -155.8, N1 231.6) | **0.949** | same |
-| latch/close, at the rear stop | | 107 (xR -180.7, N1 356.1) | 0.418 | front slot end (-166.5, 15.6) |
-| latched hold (pull_away, stow, trigger, release) | 89 | 127 | 0.361 | between sear and body hole (-196.3, 10.5, 10.8) |
+| phase | worst sample | u max | where (B, mm) |
+|---|---|---|---|
+| draw | 91 (xR -143.2, N1 181.4) | 0.853 | front slot rear end (-166.01, 11.41, 15.18) |
+| latch/close | **94** (xR -155.8, N1 231.6) | **0.953** | same |
+| latch/close, at the rear stop | 107 (xR -180.7, N1 356.1) | 0.412 | front slot end (-166.54, 11.9, 15.6) |
+| latched hold (pull_away, stow, trigger, release) | 127 | 0.358 | between sear and body hole (-196.31, 10.5, 10.8) |
 
-Sensitivity at sample 94 (`move3.json` `sensitivity_s94`, in-house on the station mesh, `move3_sens.py`):
+Sensitivity at sample 94 (`move3.json` `sensitivity_s94`, session 2 on the old STEP, `move3_sens.py`; not re-run: the peak moved 0.4 % on the 12-12 shape and the spot is the same):
 
 | input | range | u at the slot end | change |
 |---|---|---|---|
-| slot friction mu (`assumed`) | 0 / **0.2** / 0.3 | 0.969 / **0.949** / 0.939 | +2.1 % / base / -1.0 % |
-| pin patch shape | slider profile vs flat 3 mm | 0.9490 vs 0.9489 | -0.01 %: negligible, checked |
-| share per outer plate | bound 0.5 N1 (all of a side) | 0.949 | linear in the share: see the stiffness share below |
+| slot friction mu (`assumed`) | 0 / **0.2** / 0.3 | +2.1 % / base / -1.0 % | worst at mu 0 |
+| pin patch shape | slider profile vs flat 3 mm | -0.01 % | negligible, checked |
+| share per outer plate | bound 0.5 N1 | linear in the share | see the stiffness share below |
 
-With mu 0 (lubricated, the worst case) the peak is u 0.969 on the stations, about **u 0.980, margin 1.02** scaled to the converged CalculiX value (x 264.9 / 262). Rule 2's 10 % band around the limit applies, so
-the share and the convergence at this spot are checked (below).
+With mu 0 (lubricated, the worst case) the peak is about **u 0.973, margin 1.03** (263.0 MPa x 1.021). Rule 2's 10 % band applies, so the share and the convergence at this spot are checked (below).
 
 ## Rear stop: moving field vs FE-COCK (`move3.json` `rear_stop`)
-FE-COCK's E40 rear-stop load put through the stations: front pin at x -163.52 (N1 478.3 N), rear pin on the upper wall
-at -183.52 (N2 -191.1 N), share 0.5, mu 0.2, half the pivot reaction 313.9 N at 31.8 deg.
+FE-COCK's E40 rear-stop load put through the stations: front pin at x -163.52 (N1 478.3 N), rear pin on the upper wall at -183.52 (N2 -191.1 N), share 0.5, mu 0.2, half the pivot reaction 313.9 N at 31.8 deg.
 
 | field | peak MPa | at (B, mm) | u | moving vs this peak | far-field max abs du |
 |---|---|---|---|---|---|
-| moving field (stations, slider pressure profile) | 135.73 | (-184.85, 11.13, 9.04) | 0.492 | | |
-| CalculiX on the station mesh, FE-COCK's flat patches (5df67c46, converged +0.6 %) | 138.09 | same | 0.500 | -1.71 % | 0.0102 |
-| in-house, the same flat-patch load | 137.96 | same | 0.500 | | |
-| FE-COCK's STEP solve 33468b24 (its own mesh, interpolated) | 137.63 | (-184.75, 11.10, 9.06) | 0.499 | -1.38 % | 0.0757 at (-197.5, 6.05): the small step at x -197.5, h 2.5 in FE-COCK's mesh |
+| moving field (stations v2, slider pressure profile) | 136.16 | (-184.79, 11.39, 9.06) | 0.493 | | |
+| CalculiX station study, FE-COCK's flat patches, 12-12 shape (`02c10a050b1c7c43`, converged +1.2 %) | 137.74 | (-184.85, 11.28, 9.05) | 0.499 | -1.15 % | 0.0114 |
+| in-house, the same flat-patch load | 137.97 | same | 0.500 | | |
+| FE-COCK's STEP solve `33468b24` (its own mesh and old STEP, interpolated) | 137.40 | (-184.77, 11.03, 9.06) | 0.498 | -0.90 % | 0.0464 at (-197.5, 11.27, 6.05): the small step at x -197.5, h 2.5 in FE-COCK's mesh (report, not a check) |
 
-Far field: more than 6.5 mm from both pin contacts, 4.5 mm from the pivot axis and 2.5 mm from the held holes. The
-moving field reads 1.4 to 1.7 % under the flat-patch fields at the rear flank because the slider profile is smoother
-than a flat 3 mm patch.
+Far field: more than 6.5 mm from both pin contacts, 4.5 mm from the pivot axis and 2.5 mm from the held holes. The moving field reads about 1 % under the flat-patch fields at the rear flank because the slider profile is smoother than a flat 3 mm patch.
 
 ## Station study and stations
-- **Station model** `5df67c466280d984` (`move3.py station`, Winder): FE-COCK's OutPlateV2 rear-stop model unchanged in
-  supports and loads (STEP `docs/fe/inputs/SliderBody_OutPlateV2_frameB.step`, identical in the 12-12 CAD: CAD-SYNC2
-  accepted the OutPlateV2 pair as unchanged), mesh h 1.25 (FE-COCK h 2.5 left one element through the 2 mm plate), h 0.5
-  balls at both slots' ends, the rear-stop flanks and the three pin bores, h 0.45 at the pivot bore. 129,553 nodes.
-  Peak 138.1 MPa at the rear slot flank, **converged +0.6 % from h 0.5 to h 0.25 at the peak** (two densities; FE-COCK
-  137.9 MPa). 3 solves, 49.5 s CalculiX.
-- **Stations** `moving_outplate_v1` (`stations_outplate.py`, local PARDISO, one factorisation 143 s, peak RSS 3.2 GB
-  (`measured`), 64,080 surface vertices, 15,999 lite). Paths: FE-MOVE's three slot paths on the outer plate's walls
-  (front lower 161, rear lower 65, rear upper 161 stations, same axis and positions as the mid plate), the lever pivot as
-  a path in the bearing direction (0 to 360 deg in 7.5 deg steps, 49 stations), and the trigger, sear and nut bores as
-  fixed loads (9 copies each). Reference: the station study's own load in-house vs CalculiX on the same mesh **-0.10 %**
-  at the peak (guard 2 %), p95 node difference 1.0 % (10,534 nodes, whole plate off the held holes).
+- **Station model** `02c10a050b1c7c43` (`move3.py station`, Winder): FE-COCK's OutPlateV2 rear-stop model unchanged in supports and loads, on the 12-12 shape cut from `PX2_2026-12-12_b.STEP` (`docs/fe/inputs/fe_move3/SliderBody_OutPlateV2_1212.step`, decision 14), mesh h 1.25, h 0.5 balls at both slots' ends, the rear-stop flanks and the three pin bores, h 0.45 at the pivot bore. 129,581 nodes. Peak 137.7 MPa at the rear slot flank, **converged +1.2 % from h 0.5 to h 0.25** (FE-COCK 137.9 MPa).
+- **Stations** `moving_outplate_v2` (`stations_outplate.py`, local PARDISO, factorisation 14 s, solves 528 s, 64,288 surface vertices). Peak RSS **2.49 GB** (`measured`): each path's result is written to the cache folder and freed before the next one, so the factorisation and the finished paths are never held together (session 1 read 3.2 GB). Paths: front lower 161, rear lower 65, rear upper 161 stations, the lever pivot as a bearing-direction path (49 stations, 7.5 deg), trigger, sear and nut bores as fixed loads. Reference: the station study's own load in-house vs CalculiX on the same mesh **+0.17 %** at the peak (guard 2 %), p95 node difference 1.0 % (10,227 nodes).
 
 ## Checks (acceptance item 4)
 
 | check | limit (unchanged) | result | status |
 |---|---|---|---|
-| in-house stations vs CalculiX, same mesh and load | 2 % at the peak | -0.10 % (p95 node 1.0 %) | pass |
-| two densities at the station study's peak (rear slot flank) | tools/fe converged | +0.6 % h 0.5 -> 0.25 | pass |
-| rear stop: moving field vs FE-COCK's field | report | 135.7 vs 137.6 MPa (-1.4 %), same spot | reported |
-| slow slide, frames 38 / 83 / 107 | far field 0.03, peaks 5 % | after the gap fix (decision 11), all three converged on Winder (107 `0fdadc75d1df69a2` 151 s, one increment, 6 iterations; 83 `f52ffa3f4d265500` 321 s; 38 `e8518034d563afa9`), `move3_check.py` -> `move3.json`. **38**: far du 0.0025, far peak -1.15 %, governing peak -1.43 %: pass. **107** (rear stop): far du 0.0251, far peak +0.41 %, governing peak (rear slot rear end) +3.13 %: pass. Its plate reaction in x is 35.0 N against 46.7 N for full slip (mu 0.2): the 0.05 mm slide leaves the contact partly sticking, so the truth carries about 25 % less friction than the stations (which take full slip, conservative). **83**: far peak +0.76 %, governing peak -0.07 %, but **far du 0.0399 > 0.03: fail**, at one spot (-3.33, 11.08, -0.61), live u 0.325 against truth 0.365. Frame 38 shows the same truth/live ratio (1.15) at the same spot, at a level too small to fail, so it follows the load linearly: a mesh difference at that spot (truth mesh vs station mesh, both h 1.25 there), not the pin model. **Session 4, found at that spot:** the vertex sits 0.6 mm below a sharp inner corner of the outline, edge 176 of the STEP, a straight line through the thickness at (-3.31, 0) with no fillet. u changes by about 0.27 per mm there. Each mesh's own surface-node peak within 1 mm of the corner (no interpolation) agrees: frame 83 live 0.4222 vs truth 0.4190 (+0.76 %), frame 38 -1.32 %, frame 107 +4.27 % (u 0.06). Second density: the same frame 83 truth with an h 0.25 ball r 2.5 at the corner (`6ec23434ac2a1553`, 158,227 nodes, Winder) reads 0.736 at the corner against 0.419 at h 1.25 (+76 %, singular: no converged value exists), worst far du 0.309 on the corner vertex itself; far-field peak +0.73 %, governing peak -0.12 %, reactions unchanged. So refining the truth only widens the gap, and refining the stations would chase a singularity. The check stays failed at 0.03 (frozen) | **38, 107 pass; 83 fails far field (sharp CAD corner)** |
-| corner (-3.31, 0) over the cycle | report | stations (h 1.25): highest u 0.421 at sample 84 (draw, xR -131.6, N1 140.7 N); times the h 0.25 corner factor 1.76 about u 0.74 (203 MPa) and still rising with refinement, because the CAD corner is sharp. The machined plate has R >= 1.1 there (DESIGN_LOCK, Gabriel 12-03: internal profile corners of plates R1.1, R0.6 strict minimum), which caps it. It does not govern: the slot-end peak is u 0.960 | reported |
-| two densities at the cycle peak (front slot end, sample 94) | tools/fe converged | CalculiX `f67a2c9891e01fb7` (local, FE-COCK-style flat 3 mm patches, share 0.5, mu 0.2, half the pivot force): **264.9 MPa at (-165.69, 11.63, 15.03), u 0.960, converged +1.3 % h 0.5 -> 0.25 at the peak**, equilibrium ok; stations 262 MPa there (-1.1 %: the station mesh, h 0.5 at the slot end, against the converged h 0.25; the patch shape moves it only -0.01 % here) | pass |
-| stiffness share outer / mid | report, bound kept | 100 N on the front slot's lower wall at x -135.77 (sample 94), each plate on its own model: outer `790f1f3afccaf083` k 271.6 N/mm, mid `fd8b5f054af05836` (FE-MOVE2's two-plate model, Winder, session 4) k 207.8 N/mm -> **outer plate 0.567 of its side (0.283 N1), mid 0.433** (`move3.json` `stiffness_share`, linear, each plate alone on its supports). The margins keep the bound, 0.5 N1 per outer plate: with the derived share the pin part of the cycle peak would read about 0.57 of its value | reported |
+| in-house stations vs CalculiX, same mesh and load | 2 % at the peak | +0.17 % (p95 node 1.0 %) | pass |
+| two densities at the station study's peak (rear slot flank) | tools/fe converged | +1.2 % h 0.5 -> 0.25 | pass |
+| rear stop: moving field vs FE-COCK's field | report | 136.2 vs 137.4 MPa (-0.9 %), same spot | reported |
+| slow slide frame 38 (`ee56cdc0fab24041`) | far field 0.03, peaks 5 % | far du 0.0007, far peak -2.17 %, governing peak -1.32 % | pass |
+| slow slide frame 107, rear stop (`59baafa033b0461c`) | same | far du 0.0243, far peak +2.53 %, governing peak +2.76 %; plate reaction x 34.6 N vs 46.7 N full slip (partly sticking: the stations, full slip, are conservative) | pass |
+| slow slide frame 83 (`baf45e8bde738381`) | same | **far du 0.0330 > 0.03** at (-165.78, 11.02, 15.06), the front slot's round rear end, 0.2 mm from the peak: live u 0.618 vs truth 0.651; the far-field peaks there agree (live 0.649 vs truth 0.655, -0.88 %), governing peak +0.11 %, the outline corner now +0.03 % (R1.5, no longer singular) | **fail (far field)** |
+| two densities at the cycle peak (front slot end, sample 94) | tools/fe converged | CalculiX `c2f3396323157938`: 263.0 MPa, u 0.953, **+2.0 % h 0.5 -> 0.25**, equilibrium ok; stations 262.9 MPa there | pass |
+| stiffness share outer / mid | report, bound kept | 100 N on the front slot's lower wall at x -135.77: outer `dae49182ec84a98c` k 272.2 N/mm, mid `fd8b5f054af05836` k 207.8 N/mm -> **outer 0.567 of its side (0.283 N1)**; the margins keep the bound 0.5 N1 | reported |
+| twin export self-check (reference load) | tools/fe export checks | twin peak 131.5 MPa vs 137.7 FE (-4.5 %, limit 5 %), nearest vertex 0.00 mm, 117 matching points 0.00 % | pass |
 
-Outer-plate colours following the cocking in the twin: not exported yet (waits for FE-1212, per the spec); entry ready (decision 13).
+Frame 83, why it misses and what that means: the spot sits on the steep side of the slot-end concentration (u drops from 0.65 to 0.62 within 0.2 mm). The truth and the station meshes are both h 0.5 there but place their nodes differently, so the interpolated difference at one vertex reaches 5 % of the local value while the two peaks agree within 1 %. Frames 38 and 107 load the plate far less there (their far-field peaks are u 0.020 and 0.286) and pass. The governing number does not come from the stations but from the converged CalculiX case at sample 94, and the stations agree with it there (262.9 vs 263.0 MPa).
+
+Outer-plate colours following the cocking in the twin: exported (SliderBody_OutPlateV2#1 and its mirror, load case `moving_cocking_outplate_E40`, moving texture `mv_236095576d9a`), shown in live mode in place of FE-COCK's fixed rear-stop field (decision 16).
 
 ## Decisions
 1. **Share 0.5 of N1 / N2 per outer plate, i.e. all of one side's pin normal, as FE-COCK's `SLOT_SHARE`.** The spec
@@ -199,30 +178,42 @@ Outer-plate colours following the cocking in the twin: not exported yet (waits f
    (a guess of Gabriel's geometry when his own 12-12 STEP has it). Why: the only route that passes the check unchanged,
    the twin and the FE then show the same plate, and it removes the singular corner behind frame 83's miss.
 
+15. **Frame 83 still fails on the 12-12 shape, now at the slot end: the "≈" mark stays, with its note moved there**
+   (session 7, under the coordinator's 12-14 03:50 instruction "if it still fails, keep the small ≈ with its note behind a
+   click"). The corner the old mark pointed at no longer misses (R1.5, own peaks +0.03 %). The miss is now 0.0330 against the
+   frozen 0.03 at (-165.78, 11.02, 15.06), on the steep side of the front slot's rear-end concentration, 0.2 mm from the
+   peak, where the far-field peaks agree within 0.9 % and the governing number comes from the converged CalculiX case
+   (263.0 MPa), not from the stations. The limit and the check are unchanged and `move3.json` records frame 83 as failed.
+   The entry's `accuracy.note` (the only text shown, on hover or click) now reads: "at the rounded rear end of the front
+   slot: the colour there can differ from the detailed check by up to 0.033 of the allowable, because the stress changes
+   quickly over a fraction of a millimetre; the peak value agrees within 1 %"; `region` moved to a 2 mm ball at
+   (-165.78, 11.5, 15.06); the numbers sit in `accuracy_detail` (not displayed). Alternatives: drop the mark (the check
+   fails, so no); refine the stations at the slot end (a new factorisation and a new texture to chase 0.003 at one vertex,
+   for a spot whose value the converged CalculiX case already gives). Why: what Gabriel and the coordinator already
+   decided for a miss, with the note made true for the new spot.
+
+16. **FE-COCK's OutPlateV2 entry stays registered; the twin prefers the moving field in live mode** (session 7). The
+   plan was to remove it from `manifest.d/FE-COCK.json`, but `tests/test_fe_cock.py` asserts that file's seven parts,
+   OutPlateV2 among them, and its governing-peak note, and tests are not edited to pass. The two entries have different
+   load cases, so `manifest_entries` accepts both. The page took the first `latched` field per part, by file name, which
+   would have shown FE-COCK's fixed field and hidden the moving one. One line in `fe_stress.js` `pickSummary`: in live mode,
+   a `moving` field of the wanted group comes before a fixed one on the same part. Today only OutPlateV2 and its mirror have
+   both. FE-COCK's field stays selectable by its load case. Alternatives: remove the entry (breaks an audited test); rename
+   the moving case so it sorts first (works by accident of spelling). Why: the least change that shows the moving
+   stress, and it leaves FE-COCK's record and test as they are.
+
+17. **The station build spills each path to disk** (session 7). The coordinator's rule was 5.5 GB of free commit for a 3.2 GB
+   build and less than 3 GB per script. The paths' results (float32) are written to the cache folder and freed while the
+   factorisation is alive, then read back after it is freed: peak 2.49 GB (`measured`), same output format and same
+   numbers path (reference +0.17 %). It also started at once, at 5.5 GB free.
+
 ## CAD follow-up
 None. Session 4 asked for an R1.1 radius at the outline corner by the front screws; the 12-12 CAD already has R1.5
 there (decision 14). The old part STEP `OneDrive/PX2/STEP/SliderBody_OutPlateV2.step` (12-04 17:48) is older than the
 SLDPRT (12-04 20:25); anything else still reading it reads the sharp corner.
 
 ## Next steps
-Session 6 (12-14): `run2(FE-1212)` is on main and merged into this branch. The export stopped on self-check 3 (0.71 mm at
-the outline corner): the FE input STEP was older than the plate CAD, which has an R1.5 radius there (decision 14). The
-chain is being solved again on the 12-12 shape, checkpoint `docs/fe/fe_move/move3_1212_ckpt.json`:
-- done (all on Winder, 12-12 STEP, `simulated`): station study `02c10a050b1c7c43` (129,581 nodes, 137.7 MPa at the rear
-  slot flank (-184.85, 11.28, 9.05), u 0.499, converged +1.2 % h 0.5 -> 0.25; old STEP 138.1, +0.6 %); slow-slide truths
-  107 `59baafa033b0461c` (138,905 nodes, peak 82.1 MPa), 83 `baf45e8bde738381` (139,747 nodes, 180.8 MPa), 38
-  `ee56cdc0fab24041` (2.4 MPa); **cycle peak case sample 94 `c2f3396323157938`: 263.0 MPa at the front slot's round rear
-  end (-165.79, 11.43, 15.06), u 0.953, margin 1.05, converged +2.0 % h 0.5 -> 0.25** (old STEP `f67a2c98`: 264.9 MPa,
-  u 0.960, +1.3 %: the corner radius is 160 mm away, the 0.7 % change is the mesh); outer stiffness case
-  `dae49182ec84a98c` (mid `fd8b5f05` cached, unchanged); `move3_share.py` still reads the old checkpoint (share 0.567
-  not recomputed: the plate differs only at the far corner).
-- left, in this order (each cached run is only read back, never relaunched; every Winder case above is cached):
-  1. `python docs/fe/fe_move/stations_outplate.py` -> cache `moving_outplate_v2` (local PARDISO, about 3.2 GB peak: start
-     it only with 5.5 GB commit free, `scratch/waitmem_move3.ps1`), then `python docs/fe/fe_move/move3_cycle.py`
-     (cycle + rear stop) and `python docs/fe/fe_move/move3_check.py` (slow slide), and `move3_sens.py` if the peak moves.
-  2. Update the tables above (the Result and checks tables still give the old-STEP numbers), the manifest's `governing_peak_note`, `max_live_force_N` and `accuracy` (drop the
-     approximate mark if frame 83 now passes; keep it with the new numbers if not), then
-     `git mv docs/fe/fe_move/manifest_FE-MOVE3_pending.json data/fe_fields/manifest.d/FE-MOVE3.json` and
-     `python -m tools.fe export-all` (fe_key `02c10a050b1c7c43`, station cache `moving_outplate_v2`).
-  3. Remove FE-COCK's OutPlateV2 entry from `manifest.d/FE-COCK.json` once the moving one exports (keep its files); count
-     the panel with numbers; run the targeted tests, `test_perf.py`, `px2_twin/web/3d/ws_v/a/test_va_black.py`.
+None for this task (session 7, 12-14). Everything is solved on the 12-12 shape, checked, and exported. Cached keys, for
+reuse only: `docs/fe/fe_move/move3_1212_ckpt.json` (station `02c10a050b1c7c43`, truths 38 `ee56cdc0fab24041`, 83
+`baf45e8bde738381`, 107 `59baafa033b0461c`, peak `c2f3396323157938`, stiffness `dae49182ec84a98c` / `fd8b5f054af05836`),
+stations cache `moving_outplate_v2`, moving texture `mv_236095576d9a`.
