@@ -243,7 +243,8 @@ Outer-plate colours following the cocking in the twin: exported (SliderBody_OutP
    |---|---|---|---|---|
    | branch as committed (bf2a6dbb) | 778.7 | 665.0 | **1.171 fail** | real 1.2e-7 to 2.7e-7, pass |
    | row scan, first version (index bug) | 674.3 | 594.1 | 1.135 | **fail**: synthetic 0.28, real 0.009 |
-   | row scan, fixed (b4ee3705) | not measured | | | run timed out at the page's 600 s wait, PC at 100 % CPU |
+   | row scan, fixed (b4ee3705), session 10 | not measured | | | run timed out at the page's 600 s wait, PC at 100 % CPU |
+   | row scan, fixed (b4ee3705), session 11, CPU 61 % mean over 1 min | 754.6 | 662.5 | **1.139 pass** | synthetic 1.2e-7 to 6.0e-7, real (9b full / lite) 1.2e-7 to 2.7e-7, pass |
    Cause, from the data rather than a second browser run: at the lite level 9e draws the outer plates with 16,051 moving
    vertices against FE-COCK's 2,494-vertex GLB field in the baked frame, and 57,042 of the outer plate's 64,288 vertices
    carry fine windows (159,885 rows, up to 12 per vertex; front slot 17,398 / rear lower 4,354 / rear upper 6,912 /
@@ -265,6 +266,9 @@ Outer-plate colours following the cocking in the twin: exported (SliderBody_OutP
    sets of 1 to 4 pins on every 7th windowed vertex): outer plate 920,837 pin-vertex cases, 0 row mismatches, row reads
    2,356,135 -> 1,255,477 (-47 %); mid plate 187,506 cases, 0 mismatches, 285,702 -> 195,240 (-32 %). The first version's
    1.135 includes its skipped rows. So the fixed version's ratio has to be measured, and it is expected near 1.13 to 1.14.
+   Measured (session 11, 12-14): 1.139, inside the expected range and under 1.15 (margin 0.011, 1 %), whole selftest
+   `pass: true`, no console errors. So step (c) is not needed: decision 16 stays, and the outer plates keep showing
+   the moving field in live mode.
 
 ## CAD follow-up
 None. Session 4 asked for an R1.1 radius at the outline corner by the front screws; the 12-12 CAD already has R1.5
