@@ -3231,7 +3231,8 @@
    "needs_sw": false,
    "deps": [
     "CAD-TOUCH",
-    "TWIN-FE-TIME"
+    "TWIN-FE-TIME",
+    "TWIN-MESH"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_twin_ui.py px2_twin/web/3d/test_viewer3d.py px2_twin/web/3d/test_perf.py",
    "title": "Fix what the twin review found (12-14): the cam's FE field on Gabriel's edited cam and Effort in line with it, a quiet marker on bolt speed and one energy-floor check, the missing cocking peak on the curves, stale warnings and leftover menus, and two checks examined (latch_convergence, trigger-pull lower bound)",
@@ -3524,6 +3525,23 @@
     "R6 one-sided in the latch twin's rules; pinned tests updated by rule, references regenerated and shown.",
     "Rest setting with the most hold margin found, every case passing pull 15-45 N and creep 2-4° across the Monte Carlo; table against today's nominal.",
     "Bench sheet updated; no CAD change; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "TWIN-MESH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "CAD-TOUCH"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py tests/test_cad_sync.py",
+   "title": "Refresh the twin's meshes from the 12-14 CAD (after CAD-TOUCH): accept the 12-13 LeftCam edit, cosmetic mesh refresh, limb overlap and limb-root checks, visual check of new materials, limb on TPU and cam shape",
+   "spec": "run2/specs/TWIN-MESH.md; docs/handoffs/CAD-TOUCH.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "LeftCam/MirrorLeftCam accepted, builds switched, downstream changes reported.",
+    "Cosmetic refresh done; limb overlap and limb-root test pass on the new mesh.",
+    "Twin screenshots show the new materials, limb on TPU and new cam; pinned references regenerated and shown; handoff with ## Decisions."
    ]
   }
  ]
