@@ -29,3 +29,13 @@ plain summary first, then ## Decisions.
   fire, if those were computed right). Correct the handoff and the list.
 - **The search for a better bearing is done outside this task** (coordinator 12-14, Gabriel asked for a subagent).
   Here: keep the HK0608 write-up honest with the needle-raceway numbers; BOW-CAD will get the chosen bearing in its spec.
+
+## Added 12-14 14:45: the bearing research (coordinator subagent, docs/reviews/CAM_BEARING_2026-12-14.md)
+- **Keep the INA HK0608.** Nothing better fits the 12-12 cam: the hub string groove (r 6.0-7.5) leaves 1.0 mm of wall,
+  so the bore stays Ø10, and the hub is 8.4 wide between clamp faces 9.2 apart, so no wider cup fits. No maker sells a
+  full-complement 6x10x8.
+- **Use today's loads, not the old 2298 N.** FE-1212 (today's build) gives 1799 N at E35 and 2012 N at E40 per cam on the
+  154 gr shot; judge at the E37 design case (DESIGN_LOCK), about 1.9 kN: s0 about 0.87 for the INA HK0608. Fatigue L10 is
+  about 1.1 million shots; Schaeffler ties the static limit to noise and smooth running, not breakage (cite the report).
+- **Spares: Koyo (JTEKT) HK0608,** C0 1.95 kN (+18 %), a true drop-in; list it as the spare, priced if found.
+- The way to s0 ≥ 3 is the INA HN0808 (8x12x8, Ø8 raceway), which needs a new cam layout: not this task.
