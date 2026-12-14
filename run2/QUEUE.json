@@ -3258,6 +3258,70 @@
    "acceptance": [
     "test_ws2d.py passes on the branch; cause named; only tests of removed controls adapted, with Gabriel's words quoted; no limit loosened or test skipped; docs/handoffs/MAINRED-WS2D.md."
    ]
+  },
+  {
+   "id": "HW-BUY2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Shopping list second pass (Gabriel 12-14): no Amazon.de, one dowel length per diameter cut to size if cheaper, screws listed from his kits not bought, sear roller and safety bolt out of the totals pending redesign, every line made cheaper and simpler",
+   "spec": "run2/specs/HW-BUY2.md; run2/specs/HW-BUY.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "No Amazon.de line; P16 moved to the cheapest remaining source.",
+    "Dowels bought as one length per diameter where that's cheaper (pieces, kerf and totals shown); load-bearing pivots stay hardened ground.",
+    "Screws in a separate 'from your kits' table, out of the totals; special ones in a 'maybe' list.",
+    "Sear roller and safety bolt marked as being redesigned, out of the totals.",
+    "'What changed' section with old vs new totals; the Excel file regenerated, prices checked; docs/handoffs/HW-BUY2.md."
+   ]
+  },
+  {
+   "id": "SEAR-BEARING",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Can the sear roller be a stock miniature bearing? (Gabriel 12-14): candidates with maker ratings and prices, checked against the 600 N latch load, Hertz on the 7075 block and the break feel; CAD steps written, not applied",
+   "spec": "run2/specs/SEAR-BEARING.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Candidate bearings with exact sizes, C0/C from maker data, prices; each checked against the latch load, static capacity, Hertz on the block and break feel (labelled).",
+    "A plain recommendation; if a bearing works, CAD steps and the list change written but not applied; if none works, the numbers and the simplest stock alternative.",
+    "docs/handoffs/SEAR-BEARING.md."
+   ]
+  },
+  {
+   "id": "SAFE-SOURCE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "CAD-TOUCH"
+   ],
+   "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
+   "title": "Safety bolt from stock hardware (Gabriel 12-14: 'to be fixed in design and CAD ... not ordering a dowel as a custom made part'): three designs, the simplest that passes SAFE-NEW's checks, applied to his CAD with a backup, twin and shopping list updated",
+   "spec": "run2/specs/SAFE-SOURCE.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "At least three stock-hardware designs compared (parts, prices, machining, CAD changes).",
+    "The chosen one passes the Safe margin, the 150 N yank, plate bearing, lever clearance and detent hold (labelled).",
+    "Backup zip checked before the first save; CAD edited, interference-free; twin re-read; shopping list and Excel updated, P25 removed; docs/handoffs/SAFE-SOURCE.md."
+   ]
+  },
+  {
+   "id": "HW-SIMPLIFY",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Study: which parts could become simpler, cheaper stock hardware (Gabriel 12-14), ranked by value for effort and grouped into small follow-up tasks; no CAD changes",
+   "spec": "run2/specs/HW-SIMPLIFY.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Every bought and small machined part considered (except the sear roller, safety bolt and frozen nut).",
+    "Each idea with savings, margin effect (labelled), CAD effort and risk; none below DESIGN_LOCK limits.",
+    "Ranked table plus small follow-up tasks drafted; Excel with a 'Gabriel's pick' column; docs/handoffs/HW-SIMPLIFY.md."
+   ]
   }
  ]
 }

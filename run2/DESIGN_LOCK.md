@@ -25,6 +25,16 @@ Gabriel: "Take the option that's most viable, disturbs existing costly stuff the
 - **`needs_human` is only for:** lowering a safety margin or a limit in section 1 or the hard limits below (600 N latch, 0.77 % strain, 120 N hand force); spending money or committing to physical manufacturing he hasn't approved; changing his goals (energy, size, look and feel); or two options that are truly equal on everything above. Anything else, decide.
 - **When you do stop for him**, write for a smart non-specialist. In the decision card, `"plain"` comes first: the problem in two sentences without jargon or symbols, each option as what physically changes on the crossbow, and your recommendation in one sentence. The numbers go in `"question"` and `"options"` after it.
 
+## Hobby hardware (Gabriel 12-14)
+"Overall since this is a hobby project, try to make my life easier and save me money." And: "I'm not ordering a dowel
+as a custom made part."
+- Bought parts are stock items from his sources, in this order: Amazon.fr, AliExpress, a French site, a European site.
+  No Amazon.de. No part made to order, and no turning or hardening steel; a part that has no stock source gets
+  redesigned around stock hardware.
+- Make it easy and cheap: prefer a common stock part to a hand-made step, one stock length cut to size over several
+  lengths, and fewer orders. Screws come from his kits: list them, don't buy them.
+- Margins still hold: a simpler part is checked against the same loads and limits as the one it replaces.
+
 ## 1. Rules that never bend
 - **Frame B everywhere** (mm, N, MPa, deg). Convert only through `px2_twin/core/frames.py`.
 - **Every number is labelled** `assumed`, `simulated` or `measured`. "Validated" is reserved for a physical test.
