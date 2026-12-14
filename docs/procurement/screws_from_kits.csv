@@ -15,6 +15,6 @@ K13,M4 x 30,socket head ISO 4762,as drawn (alloy steel),6,"Riser, handle and pla
 K14,M4 x 12,countersunk ISO 10642,12.9 (matters),2,"Hold the tensioner on the riser lip (HANDLES: margin 2.16 in 12.9, 1.26 in 8.8)",yes,15.79,https://www.amazon.fr/dp/B0GYPYBN1K,"50 pcs; price read on the listing's default variant (M4x5), pick M4x12; from old line F05"
 K15,M4 nut / washer,ISO 4032 / ISO 7089,8 or better,9 nuts + 8 washers,With the M4 screws,no,,,
 K16,M5 x 50,socket head ISO 4762,as drawn (alloy steel; check the head marking),2,Bottom limb retainer bolts,yes,11.98,https://www.amazon.fr/dp/B0G58MJRLF,"50 pcs black steel, grade not stated on the listing; from old line F06"
-K17,M6 x 20,countersunk ISO 10642,A2-70 or better,2,"Tensioner knob (DRY-FIX: M6 x 20, 5 mm nut engagement; replaces the CAD's M6 x 16)",yes,6.42,https://www.amazon.fr/dp/B0DFYNH9BL,"5 pcs A2; from old line F07"
+K17,M6 x 20,countersunk ISO 10642,10.9 or better (AS-SIZE-FE),2,"Tensioner knob (DRY-FIX: M6 x 20, 5 mm nut engagement; replaces the CAD's M6 x 16); AS-SIZE-FE margin 1.31/1.07 at 5 kN, 0.92 at 8 kN in 10.9, A2-70 about 0.5-0.6: no stainless",yes,15.79,https://www.amazon.fr/dp/B0GYPYBN1K,"12.9 black countersunk listing (same as K14), pick M6x20; price assumed = default-variant price, M6x20 not re-read (Amazon.fr refused automated reads 12-14); from old line F07"
 K18,M6 x 16,socket head ISO 4762,as drawn (alloy steel),3,Other M6 fixings in the BOM (M6 x 16),no,,,
 K19,M6 nut / washer,ISO 4032 / ISO 7089,8 or better,2 nuts + 2 washers,With the M6 screws,no,,,

@@ -56,7 +56,7 @@ sold on Amazon.fr (the 1.4034 family offers Ø3 only in 6, 7 and 10).
 | B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1, Ø1.5 and Ø2 dowels, Ø2 rod, drill, e-clips, retaining compound, threadlocker | **125.02 €** (free delivery on every line); + 16.67 € optional (P07, H01) |
 | C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3), 5 x 36, 6 x 26 | **77.25 €** (57.25 € items + 20.00 € shipping, assumed: the France rate is not published) |
 | out | being redesigned | sear roller needles and axle (P22, P23: SEAR-BEARING); safety bolt stock and detent wire (P25, P05: SAFE-SOURCE) | not counted |
-| out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 52.20 € if your kits lack them |
+| out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
 All orders: 125.02 + 77.25 = **202.27 €** (shipping on C assumed).
 
@@ -200,7 +200,7 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 | K14 | M4 x 12 | countersunk ISO 10642 | **12.9** (HANDLES: margin 2.16 in 12.9, 1.26 in 8.8) | 2 | Hold the tensioner on the riser lip |
 | K15 | M4 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 9 + 8 | With the M4 screws |
 | K16 | M5 x 50 | socket head ISO 4762 | as drawn | 2 | Bottom limb retainer bolts |
-| K17 | M6 x 20 | countersunk ISO 10642 | A2-70 or better | 2 | Tensioner knob (DRY-FIX: 5 mm nut engagement; replaces the CAD's M6 x 16) |
+| K17 | M6 x 20 | countersunk ISO 10642 | **10.9 or better** (AS-SIZE-FE: margin 1.31 / 1.07 at 5 kN preload, 0.92 at 8 kN in 10.9; A2-70 gives about 0.5-0.6: no stainless) | 2 | Tensioner knob (DRY-FIX: 5 mm nut engagement; replaces the CAD's M6 x 16) |
 | K18 | M6 x 16 | socket head ISO 4762 | as drawn | 3 | Other M6 fixings in the BOM |
 | K19 | M6 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 2 + 2 | With the M6 screws |
 
@@ -214,6 +214,6 @@ Priced, not in the totals. Buy only what your kits lack.
 | K14 | M4 x 12 countersunk 12.9 (black) | countersunk screws in kits are usually 8.8, 10.9 or A2 | [B0GYPYBN1K](https://www.amazon.fr/dp/B0GYPYBN1K), pick M4x12 | 50 | 15.79 (variant) |
 | K01 | M2.5 x 16 12.9 | M2.5 is often missing from M3-M8 kits | [B0GSXC241N](https://www.amazon.fr/dp/B0GSXC241N) (kit, 20 x M2.5x16) | 300 | 9.09 |
 | K16 | M5 x 50 socket head | kits often stop at 30-40 mm | [B0G58MJRLF](https://www.amazon.fr/dp/B0G58MJRLF) (grade not stated: check the head marking) | 50 | 11.98 |
-| K17 | M6 x 20 countersunk A2 | countersunk M6 is often missing | [B0DFYNH9BL](https://www.amazon.fr/dp/B0DFYNH9BL) | 5 | 6.42 |
+| K17 | M6 x 20 countersunk 10.9 or 12.9 (not A2) | countersunk M6 is often missing, and kit countersunk screws are often A2 | [B0GYPYBN1K](https://www.amazon.fr/dp/B0GYPYBN1K), pick M6x20 (same 12.9 black listing as K14; if it has no M6x20, any ISO 10642 M6x20 marked 10.9 or 12.9) | 50 | 15.79 (assumed: listing's default-variant price, M6x20 variant not re-read, Amazon.fr refused automated reads 12-14) |
 
-All five: 52.20 € (all Amazon.fr, free delivery; they join basket B).
+All five: 61.57 € (all Amazon.fr, free delivery; they join basket B).

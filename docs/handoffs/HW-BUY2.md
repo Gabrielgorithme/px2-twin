@@ -13,8 +13,9 @@
   1.4034 ISO 8734 for Ø1-Ø2). The list gives the cut plan and how to cut a hardened dowel at home (thin abrasive
   wheel, then a diamond plate).
 - **Screws are listed, not bought.** The "Screws from your kits" table (19 lines, also `screws_from_kits.csv` and its
-  own Excel sheet) gives size, head, grade, quantity and where each goes. Grade matters for two of them: M2.5 x 16
-  12.9 and the two M4 x 12 countersunk 12.9. Five special ones are on a priced "maybe" list (52.20 €, check your kits
+  own Excel sheet) gives size, head, grade, quantity and where each goes. Grade matters for three of them: M2.5 x 16
+  12.9, the two M4 x 12 countersunk 12.9, and the two M6 x 20 countersunk knob screws in 10.9 or better (never A2:
+  see Decisions). Five special ones are on a priced "maybe" list (61.57 €, check your kits
   first), outside the totals.
 - **Sear roller and safety bolt** (P22, P23 and order D; P25 and the safety's detent wire P05) are marked "being
   redesigned for stock hardware; see SEAR-BEARING / SAFE-SOURCE" and left out of the totals.
@@ -61,3 +62,14 @@ the CAD, the twin or a test.
 9. **The CSV gains two columns, `in_totals` and `second_pass_change`, and a third file, `screws_from_kits.csv`.**
    `make_xlsx.py` is committed so SEAR-BEARING and SAFE-SOURCE can rebuild the Excel file after they update the CSV.
    No test reads these files (git grep).
+
+- **K17 knob screws: 10.9 or better, not "A2-70 or better" (audit round 1).** HW-BUY and this branch's first pass
+  carried F07's "A2-70 acceptable, no strength case quoted". That was wrong: `docs/established/AS-SIZE-FE.md` sizes
+  this CableKnob M6 countersunk screw in 10.9 at margin 1.31 / 1.07 with 5 kN preload (1.09 / 0.92 at 8 kN, hand,
+  assumed); A2-70 (yield about 450 against 940 MPa) scales that to about 0.5-0.6. K17 is now "10.9 or better
+  (AS-SIZE-FE)" in SHOPPING_LIST.md, `screws_from_kits.csv`, the F07 line of `shopping_list.csv` and the xlsx. The
+  maybe-list link moves from the A2 pack B0DFYNH9BL (6.42) to the 12.9 black countersunk listing B0GYPYBN1K already
+  used for K14, M6x20 variant; price 15.79 is the listing's default-variant price (assumed: Amazon.fr and RS refused
+  automated reads on 12-14, so the M6x20 variant price is not re-read). Maybe-list total 52.20 → 61.57 €, still out
+  of the totals. Alternative (keep the A2 pack, margin below 1) rejected: it lowers a sized margin. The old F07 pack
+  stays in the CSV as the first-pass record, labelled wrong grade / do not buy, so the 98.25 € removed figure holds.
