@@ -53,5 +53,10 @@
    "max_disp_clamp_mm": 0.3371
   },
   "secs": 1397.1
+ },
+ "shot_h008": {
+  "status": "error",
+  "error": "the solve ran past 2400 s and was stopped (coarsen the mesh or raise timeout_s); log: C:\\PX2work\\fe_cache\\7593d18b53db7922\\bowcad_clamp_r05_shot_h008.log",
+  "secs": 2467.0
  }
 }

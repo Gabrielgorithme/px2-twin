@@ -34,8 +34,10 @@ saved here). SolidWorks 2025 via the CAD toolbox; every save after `save_verifie
 - **LimbClamp strength with the R0.5 (Winder, CalculiX, FE-BOW's audited 3-body model on the new STEP):** at a
   154 gr shot (axle 1985 N, E40, conservative for E37) the new round itself is only lightly pulled: largest
   tension **184 MPa** (fatigue allowable at 25 000 cycles 359 MPa, **margin 1.95**). The sharp corner's
-  628 → 818 MPa that never converged is gone. What is left at that spot is the pin's end pressing on the bore wall
-  (compression, 645-700 MPa von Mises): see section 2 for what it is and what is still open.
+  628 → 818 MPa that never converged is gone (one mesh so far; the finer mesh was still solving at the end of the
+  session). What is left at that spot is the pin's end pressing on the bore wall (compression, 645-700 MPa von Mises,
+  above yield locally): it may come from how the model holds the pin's end, and a check of that is queued. So the
+  corner is **not yet signed off**: section 2 and Next steps 1.
 - **POM spacers (queue review item):** `LimbClampSpacer` and its mirror are now POM Acetal Copolymer, black
   (0.779 → 0.873 g each).
 - **Not done this session: the LeftCam ledge fill (spec item 1b, GABRIEL_CAM_EDIT step 10).** Your LeftCam is at
@@ -50,7 +52,30 @@ changes, both from the CAD: the clamp STEP with `BlindBoreCornerR0.5`, and the p
 FE-BOW's plain pin end would have cut 0.2 mm into the new fillet). Corner zones split by post-processing
 of the cached results, `docs/bow_cad/clamp_r05_zones.py` (fillet band z_loc -9.52 … -8.95; pin-end contact edge z_loc -9.9 … -9.52).
 
-FE_TABLE_PLACEHOLDER
+| case (154 gr shot, 1985 N) | key | nodes | zone | von Mises max | max principal (tension) | min principal | contact p max |
+|---|---|---|---|---|---|---|---|
+| h 0.12 at the corner | `eabc54f0fa2839a0` | 118 153 | fillet band | 645.1 at (12.60, -6.10, -9.52) | **184.1** at (11.87, -5.38, -9.41) | -742.0 | 2139 |
+| | | | pin-end contact edge | 700.2 at (12.29, -5.62, -9.59) | 125.5 | -1231.1 | 1761 |
+| | | | bore wall below | 433.7 | 121.5 | -685.1 | 1160 |
+| | | | clamp tension wall | 157.0 (FE-BOW sharp: 184.6) | | | |
+| h 0.08 | `7593d18b53db7922` | 186 583 | **stopped by the 2400 s solve cap** (21:32-22:12), no result | | | | |
+| h 0.12, pin blind end free | `e07c1f62f87fe440` | 118 519 | queued, client stopped at session end; not solved | | | | |
+
+(MPa, clamp-local mm; equilibrium error 4e-6 %, 3.96 GB on Winder.)
+
+**Reading (simulated, one mesh so far, so not yet a converged verdict):**
+- The R0.5 does its job in tension: the largest tensile stress at the round is 184 MPa against the 358.9 MPa
+  25 000-cycle allowable (margin 1.95) and Sy 503 (2.73). Fatigue cracks start from tension, so this is the number
+  that judged the old sharp corner, and it is now finite.
+- The 645-700 MPa von Mises at the bottom of the round and just below it is **compression** (min principal -742 to
+  -1231 MPa, tension ≤ 184) where the pin's end round bears on the bore wall: the pin edge digging in, located
+  exactly at the z where the pin's R0.5 end round meets its cylinder (z_loc -9.6). It exceeds Sy 503 locally, and the
+  model's contact pressure (2.1 GPa, penalty contact, edge) exceeds the 7075 line-contact shakedown limit 1162 MPa
+  (4k, TRIG-NOBLOCK's value). FE-BOW's model holds the pin's blind end fixed in x and y (assumed); the real pin end is
+  free in its blind bore. The free-end case tests whether this spot is that support. **Open until h 0.08 and the
+  free-end case report** (Next steps 1). If it stays after both, it is a bedding-in mark under the pin end on the first
+  shots, not a crack site (compression), and the dry-fire EP cases size it.
+- Dry fire C E40 (4003 N, elastic-plastic): not solved yet.
 
 Fatigue allowable (assumed, the project's 7075 model: Basquin σf′ 1466 MPa, b −0.143, Dowling; Marin ka 0.838
 machined; R = 0): at **25 000 cycles** (5 000 shots x 5, DESIGN_LOCK 12-14) σmax 369.8 MPa (SWT) / **358.9 MPa
@@ -128,7 +153,7 @@ Done and saved in Gabriel's CAD: HK0608 in A. Cam and MirrorA. Cam, HK0608 mater
 (+ both mirrors), POM black spacers. PX2 rebuilds with What's Wrong empty (cad_sync read). Left:
 
 1. **LimbClamp FE, finish the cases.** `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe docs/bow_cad/clamp_r05_fe.py`
-   skips finished slots and re-asks the rest from the cache (never relaunches a cached solve). Keys so far: shot h 0.12
+   skips finished slots and re-asks the rest from the cache (never relaunches a cached solve). The h 0.08 case ran past `timeout_s` 2400 s (186 583 nodes): retry it with `timeout_s` 5400 or at h 0.10 (r 1.2). Keys so far: shot h 0.12
    `eabc54f0fa2839a0`, shot h 0.08 `7593d18b53db7922`, free-end shot h 0.12 `e07c1f62f87fe440`
    (`CLAMP_OUT=clamp_r05_fe_freeend.json ... clamp_r05_fe.py shot_h012_freeend`). Zones of any key:
    `python docs/bow_cad/clamp_r05_zones.py <key>`. Then the dry fire C E40 EP at h 0.12 and 0.08 (plastic strain at
