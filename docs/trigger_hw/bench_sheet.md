@@ -25,7 +25,20 @@ Frame B, mm, N, deg. Design values from `docs/handoffs/TRIG-HW.md`. Every pass l
 - Rule on the bench: pull below 15 N (test 5) or a release in test 6 → turn the marks down 15 deg and repeat; pull above 45 N or break past 2.0 mm (4 deg) → up 15 deg. Then lock the bushes with medium threadlocker (Loctite 243) and record the angle.
 
 ## 4. Bench tests (rig: trigger module clamped, short steel cable in the string groove, ratchet strap through a 100–300 kg crane scale; padding, out of the cable line, eye protection)
-**Start at 100 N, then 300 N, then 517 N.** The release kicks the nut and the sear into their stops; look at both stop pins after each step (see TRIG-HW §7).
+~~**Start at 100 N, then 300 N, then 517 N.** The release kicks the nut and the sear into their stops; look at both stop pins after each step (see TRIG-HW §7).~~
+**Corrected by TRIG-STOPS (12-14): no release under any load on the hard Ø2 stop pins, not even 100 N.** The release
+model (docs/handoffs/TRIG-STOPS.md, `simulated`) gives the Ø2 nut-stop pin about 1.1 GPa at a 100 N release when
+the pull behaves like the bow, and about 3.0 GPa when it comes from a ratchet strap. A strap stores much more energy
+than the bow's string (`assumed` hand calculation). Until soft stops are fitted:
+- Tests 0, 2, 4 (hold only), 6 (hold only) and 7 (safety hold) are allowed. Before any trigger pull that would fire,
+  **let the strap off to zero**, then fire.
+- Tests 1, 3, 5, 8 and 9 (each fires under load) wait for the soft stops.
+- With soft stops fitted, the rig's stored energy decides the release load. Mark the cable and measure how much the
+  whole rig stretches (strap, cable and scale) between 0 and the test load F, with calipers. Release only when
+  F x stretch / 2 ≤ 0.25 J (517 N: stretch ≤ 0.97 mm, 300 N: ≤ 1.67 mm). In practice that means a steel cable with a
+  turnbuckle in place of the ratchet strap for the 517 N releases. Then go 100 → 300 → 517 N, look at both stops
+  after each step, and check that **the nut stays open on its stop** after every release (a bouncing nut can swing
+  back far enough for the sear spring to close it).
 
 | # | Test | Pass |
 |---|---|---|

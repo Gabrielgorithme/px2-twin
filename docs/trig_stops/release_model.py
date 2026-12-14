@@ -269,8 +269,7 @@ def main():
                 out["sweep"].append(r)
                 print("sweep", F0, gr, "%.0e" % k, "nut E %.3f F %.0f | sear E %.3f F %.0f" % (
                     r["nut_E_J"] or 0, r["nut_F_N"] or 0, r["sear_E_J"] or 0, r["sear_F_N"] or 0), flush=True)
-    (HERE / "release_model.json").write_text(json.dumps(out, indent=1, default=float), encoding="utf-8", newline="
-")
+    (HERE / "release_model.json").write_text(json.dumps(out, indent=1, default=float), encoding="utf-8", newline=chr(10))
 
 
 if __name__ == "__main__":
