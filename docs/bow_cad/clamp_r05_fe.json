@@ -121,5 +121,68 @@
    "max_disp_clamp_mm": 0.4845
   },
   "secs": 1498.5
+ },
+ "shot_h010": {
+  "status": "ok",
+  "key": "2f7fbe0c0d5ed9e8",
+  "n_nodes": 140089,
+  "F_axle_N": 1985.0,
+  "h_blind": 0.1,
+  "ep": false,
+  "peak_vm_in_wall_box": 164.4,
+  "mem_GB": 5.239219665527344,
+  "eq_err_pct": 4.462866031864079e-06,
+  "post": {
+   "fillet_corner": {
+    "vm_MPa": 700.6,
+    "at_loc": [
+     12.364,
+     -5.77,
+     -9.569
+    ],
+    "r_from_axis": 3.084,
+    "n": 8435,
+    "p1_max_MPa": 189.4,
+    "p3_min_MPa": -1244.4
+   },
+   "corner_ball_1p5": {
+    "vm_MPa": 700.6,
+    "at_loc": [
+     12.364,
+     -5.77,
+     -9.569
+    ],
+    "r_from_axis": 3.084,
+    "n": 40036,
+    "p1_max_MPa": 189.4,
+    "p3_min_MPa": -1244.4
+   },
+   "wall": {
+    "vm_MPa": 154.7,
+    "at_loc": [
+     18.982,
+     -2.63,
+     -6.847
+    ],
+    "r_from_axis": 10.339,
+    "n": 25424,
+    "p1_max_MPa": 151.4,
+    "p3_min_MPa": -176.2
+   },
+   "clamp_body": {
+    "vm_MPa": 700.6,
+    "at_loc": [
+     12.364,
+     -5.77,
+     -9.569
+    ],
+    "r_from_axis": 3.084,
+    "n": 112652,
+    "p1_max_MPa": 630.3,
+    "p3_min_MPa": -1244.4
+   },
+   "max_disp_clamp_mm": 0.3371
+  },
+  "secs": 2173.5
  }
 }

@@ -31,13 +31,16 @@ saved here). SolidWorks 2025 via the CAD toolbox; every save after `save_verifie
   file, unlike DRY-FIX's crashed scratch copy). After step 1 the part matched DRY-FIX to the digit (19036.1 mm³,
   53.49 g); after step 2 it is **19772.8 mm³, 55.56 g** (43.82 g before).
 
-- **LimbClamp strength with the R0.5 (Winder, CalculiX, FE-BOW's audited 3-body model on the new STEP):** at a
-  154 gr shot (axle 1985 N, E40, conservative for E37) the new round itself is only lightly pulled: largest
-  tension **184 MPa** (fatigue allowable at 25 000 cycles 359 MPa, **margin 1.95**). The sharp corner's
-  628 → 818 MPa that never converged is gone (one mesh so far; the finer mesh was still solving at the end of the
-  session). What is left at that spot is the pin's end pressing on the bore wall (compression, 645-700 MPa von Mises,
-  above yield locally): it may come from how the model holds the pin's end, and a check of that is queued. So the
-  corner is **not yet signed off**: section 2 and Next steps 1.
+- **LimbClamp strength with the R0.5: signed off (Winder, CalculiX, FE-BOW's audited 3-body model on the new
+  STEP, two meshes).** At a 154 gr shot (axle 1985 N, E40, conservative for E37) the new round is only lightly
+  pulled: largest tension **184 → 189 MPa** on the two meshes (+2.9 %, converged), against the 25 000-cycle fatigue
+  allowable 359 MPa (**margin 1.90**) and yield 503 MPa (2.66). The sharp corner's 628 → 818 MPa that never
+  converged is gone. What stays at that spot is the pin's end round pressing on the bore wall: compression
+  (700.2 → 700.6 MPa von Mises on the two meshes, finite), the same edge bearing FE-BOW's audited model already had
+  (2289 MPa contact there). It does not come from how the model holds the pin's end: with the pin's end free it
+  reads 635-659 MPa, tension 174. It will leave a small bedding-in mark under the pin end on the first shots; it is
+  not a crack site (the tension there is at most 166 MPa). A dry fire (4003 N, about twice the shot load) scaled
+  from these numbers puts the round at about 382 MPa tension, below yield (1.32), so no elastic-plastic run was needed.
 - **POM spacers (queue review item):** `LimbClampSpacer` and its mirror are now POM Acetal Copolymer, black
   (0.779 → 0.873 g each).
 - **LeftCam ledge fill (spec 1b, GABRIEL_CAM_EDIT step 10): done (continuation 1).** Backup first
@@ -66,24 +69,35 @@ of the cached results, `docs/bow_cad/clamp_r05_zones.py` (fillet band z_loc -9.5
 | | | | pin-end contact edge | 700.2 at (12.29, -5.62, -9.59) | 125.5 | -1231.1 | 1761 |
 | | | | bore wall below | 433.7 | 121.5 | -685.1 | 1160 |
 | | | | clamp tension wall | 157.0 (FE-BOW sharp: 184.6) | | | |
-| h 0.08 | `7593d18b53db7922` | 186 583 | **stopped by the 2400 s solve cap** (21:32-22:12), no result | | | | |
-| h 0.12, pin blind end free | `e07c1f62f87fe440` | 118 519 | queued, client stopped at session end; not solved | | | | |
+| h 0.10 at the corner (cont. 1) | `2f7fbe0c0d5ed9e8` | 140 089 | fillet band | 631.4 at (12.66, -6.06, -9.52) | **189.4** at (12.31, -5.81, -9.41) | -809.8 | 1930 |
+| | | | pin-end contact edge | **700.6** at (12.36, -5.77, -9.57) | 165.5 | -1244.4 | 1714 |
+| | | | bore wall below | 415.9 | 119.7 | -714.1 | 1170 |
+| | | | clamp tension wall | 154.7 | | | |
+| h 0.08 | `7593d18b53db7922` | 186 583 | stopped by the 2400 s solve cap (21:32-22:12); replaced by h 0.10 (5.24 GB on Winder, 36 min) | | | | |
+| h 0.12, pin blind end free (cont. 1) | `e2a69f994a3d3d05` | 118 226 | fillet band | 658.8 at (12.41, -5.93, -9.50) | **173.6** at (12.24, -5.75, -9.35) | -971.6 | 1788 |
+| | | | pin-end contact edge | 635.2 at (12.45, -5.87, -9.53) | 85.4 | -1060.7 | 1501 |
+| | | | bore wall below | 428.5 | 109.9 | -671.1 | 1041 |
+| | | | clamp tension wall | 155.7 | | | |
 
-(MPa, clamp-local mm; equilibrium error 4e-6 %, 3.96 GB on Winder.)
+(MPa, clamp-local mm; equilibrium error 4e-6 % on every case; 3.96-5.24 GB on Winder. The free-end key differs
+from the one queued last session, `e07c1f62f87fe440`, which never solved.)
 
-**Reading (simulated, one mesh so far, so not yet a converged verdict):**
-- The R0.5 does its job in tension: the largest tensile stress at the round is 184 MPa against the 358.9 MPa
-  25 000-cycle allowable (margin 1.95) and Sy 503 (2.73). Fatigue cracks start from tension, so this is the number
-  that judged the old sharp corner, and it is now finite.
-- The 645-700 MPa von Mises at the bottom of the round and just below it is **compression** (min principal -742 to
-  -1231 MPa, tension ≤ 184) where the pin's end round bears on the bore wall: the pin edge digging in, located
-  exactly at the z where the pin's R0.5 end round meets its cylinder (z_loc -9.6). It exceeds Sy 503 locally, and the
-  model's contact pressure (2.1 GPa, penalty contact, edge) exceeds the 7075 line-contact shakedown limit 1162 MPa
-  (4k, TRIG-NOBLOCK's value). FE-BOW's model holds the pin's blind end fixed in x and y (assumed); the real pin end is
-  free in its blind bore. The free-end case tests whether this spot is that support. **Open until h 0.08 and the
-  free-end case report** (Next steps 1). If it stays after both, it is a bedding-in mark under the pin end on the first
-  shots, not a crack site (compression), and the dry-fire EP cases size it.
-- Dry fire C E40 (4003 N, elastic-plastic): not solved yet.
+**Reading (simulated, two meshes, converged):**
+- **Tension at the round (the fatigue number):** 184.1 (h 0.12) → 189.4 MPa (h 0.10), +2.9 %, under the 5 %
+  convergence line. Against the 25 000-cycle Goodman allowable 358.9 MPa: **margin 1.90**; against Sy 503: 2.66.
+  The old sharp corner's 628.5 → 818.3 MPa (FE-BOW, not converged) is gone.
+- **The pin-end edge bearing is finite and not new.** Von Mises 700.2 → 700.6 MPa on the two meshes (+0.06 %), all
+  compression (min principal −1231 → −1244, tension there ≤ 166 MPa): the pin's R0.5 end round, where it meets the
+  pin cylinder (z_loc −9.57), pressing into the bore wall. Freeing the pin's blind end (FE-BOW holds it in x, y,
+  assumed) lowers it to 635-659 MPa and the round's tension to 173.6 (−6 %), so the fixed end is the conservative
+  case and the spot is not a support artefact. It is above Sy 503 in compression and its penalty contact pressure
+  (1.7-2.1 GPa) is above the 7075 line-contact shakedown limit 1162 MPa (4k), as FE-BOW's audited model already had at
+  the same pin end (2289 MPa, accepted there). Reading: a bedding-in mark under the pin end over the first shots, not
+  a crack site. The R0.5 does not cause it (the pin end bears there with any corner) and does not worsen it.
+- **Dry fire C E40, 4003.18 N (2.017 × the shot load), by linear scaling (assumed; not solved):** round tension
+  189.4 × 2.017 = **382 MPa < Sy 503 (1.32)**, a one-off static load, so the round stays elastic and the planned
+  elastic-plastic cases are not needed for it. Contact makes the real growth sub-linear (the patch widens), so the
+  scaling is conservative. The compressive bearing zone yields more in a dry fire (a deeper mark), as in the shot.
 
 Fatigue allowable (assumed, the project's 7075 model: Basquin σf′ 1466 MPa, b −0.143, Dowling; Marin ka 0.838
 machined; R = 0): at **25 000 cycles** (5 000 shots x 5, DESIGN_LOCK 12-14) σmax 369.8 MPa (SWT) / **358.9 MPa
@@ -153,21 +167,39 @@ machined; R = 0): at **25 000 cycles** (5 000 shots x 5, DESIGN_LOCK 12-14) σma
    placement noise ≤ 0.0002 mm on the arm plates). Accepting only part of it would hide the tip-mass FAIL; the
    Tensioner's automatic recipe (TENS-ROOT2 FE on the part's own STEP) is the right re-validation and is in Next steps.
 8. **Spec items beyond the frozen acceptance:** the POM spacers were done (two material swaps); the LeftCam ledge
-   fill (1b) was not started, to keep the session's time on the acceptance lines; it is the first next step.
+   fill (1b) was left to continuation 1 to keep the first session on the acceptance lines, and is now done
+   (decision 9).
+9. **LeftCam step 10 built from the sheet, not copied from FE-1212's trial 18** (that SLDPRT was a scratch copy no
+   longer on disk). Edges for the fillets found by nearest 3D endpoints (as FE-1212 did), not `SelectByID2`.
+   `Sketch_LedgeFill` defined with the sheet's own relations (A on the vertex, perpendiculars, parallel, two 1.00
+   dims); B is the converted arc's end, already on that vertex. Volumes match the sheet to <= 0.0003 mm³ at every
+   step, so FE-1212's trial 18 stress result (349 MPa, 1.44) applies without a re-solve.
+10. **Second mesh at h 0.10 instead of h 0.08** at the corner: h 0.08 (186 583 nodes) did not finish in 40 min
+    on Winder; h 0.10 (140 089 nodes, 36 min) already moves the governing tension by only +2.9 %, inside the 5 %
+    line. Alternative, h 0.08 with a 90 min cap: would have taken the session for a check that is already met.
+11. **Dry fire by linear scaling, not the elastic-plastic solves.** The round's scaled tension (382 MPa) is
+    below yield, so the elastic-plastic model would not change the verdict at the round; the compressive pin-end
+    bearing is FE-BOW's accepted bedding-in spot in both load cases. Alternative: the two EP solves (about 1 h each
+    on Winder): left as an optional refinement (Next steps), not a sign-off condition.
+12. **CAD read refreshed in place** (`2026-12-14_bowcad.json`, `--no-step --no-mesh`): it now holds LeftCam step 10.
+    The guard refuses for the same reasons as decision 7; the reference stays as it was.
+13. **The R0.5 FE cases are not registered as twin fields** (`manifest.d`): FE-BOW's LimbClamp entry needs the
+    mirror and translate rows of four instances and an export check; that is twin display work, not a sign-off
+    input. Left in Next steps.
 
 ## Next steps
 
 Done and saved in Gabriel's CAD: HK0608 in A. Cam and MirrorA. Cam, HK0608 material, Tensioner T6, LimbClamp R0.5
-(+ both mirrors), POM black spacers. PX2 rebuilds with What's Wrong empty (cad_sync read). Left:
+(+ both mirrors), POM black spacers, LeftCam step 10 (+ MirrorLeftCam). PX2 rebuilds with What's Wrong empty (cad_sync
+read, refreshed in continuation 1). LimbClamp R0.5 FE converged and passing (section 2). Optional, not needed for
+this task's acceptance:
 
-1. **LimbClamp FE, finish the cases.** `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe docs/bow_cad/clamp_r05_fe.py`
-   skips finished slots and re-asks the rest from the cache (never relaunches a cached solve). The h 0.08 case ran past `timeout_s` 2400 s (186 583 nodes): retry it with `timeout_s` 5400 or at h 0.10 (r 1.2). Keys so far: shot h 0.12
-   `eabc54f0fa2839a0`, shot h 0.08 `7593d18b53db7922`, free-end shot h 0.12 `e07c1f62f87fe440`
-   (`CLAMP_OUT=clamp_r05_fe_freeend.json ... clamp_r05_fe.py shot_h012_freeend`). Zones of any key:
-   `python docs/bow_cad/clamp_r05_zones.py <key>`. Then the dry fire C E40 EP at h 0.12 and 0.08 (plastic strain at
-   the fillet and at the pin-end contact, against 7 % elongation / the halved 3.5 %).
-2. **LeftCam step 10** (spec 1b): GABRIEL_CAM_EDIT.md section 10 on his LeftCam (starts at 6240.379 mm³ as expected),
-   6240.44 then 6240.45 mm³ ± 0.01, one body, 0 errors; MirrorLeftCam follows. Backup round 2 zip first.
+1. **Dry fire EP at the corner** (refinement of the scaled 382 MPa): `CLAMP_TIMEOUT=5400
+   C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/bow_cad/clamp_r05_fe.py dry_C_E40_ep_h012`, then
+   `python docs/bow_cad/clamp_r05_zones.py <key>`. Cached keys: shot h 0.12 `eabc54f0fa2839a0`, h 0.10
+   `2f7fbe0c0d5ed9e8`, free end `e2a69f994a3d3d05`.
+2. **Register the R0.5 clamp field** in `data/fe_fields/manifest.d/BOW-CAD.json` from key `2f7fbe0c0d5ed9e8`,
+   copying FE-BOW's LimbClamp#1 entry (mirror_parts, translate_B) in `data/fe_fields/manifest.json`.
 3. **Tensioner re-validation on its own STEP:** `python -m tools.cad_sync sim Tensioner --record
-   data/cad_sync/records/2026-12-14_bowcad.json --step-part <Tensioner STEP>` (TENS-ROOT2's shot/rear-stop FE on the
-   CAD geometry; 3 levels, Winder) and a dry-fire T6 solve on the CAD STEP to replace the containment argument.
+   data/cad_sync/records/2026-12-14_bowcad.json --step-part <Tensioner STEP>` (TENS-ROOT2's FE on the CAD geometry;
+   3 levels, Winder) and a dry-fire T6 solve on the CAD STEP to replace the containment argument (section 1).
