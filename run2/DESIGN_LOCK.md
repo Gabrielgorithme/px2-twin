@@ -77,13 +77,12 @@ as a custom made part."
   - **Gabriel 12-05: the brief peak while cocking is accepted.** With the string on the carriage the limbs go above 0.77 % on every cocking (STR-SEAT: 0.81 % at the rear stop today, 0.781 % with CAR-W's carriage; WARN in TWIN-CHK, FAIL above 1.5 %). His words: 'probably in the tens of thousands of shots, I don't care'. The 0.77 % rule stays on the latched/full-draw state on the nut; the cocking peak is reported, not a failure, and not escalated again unless it rises above today's 0.81 %.
 - **The cam is no longer frozen for the build pick** (Gabriel, 12-02 08:30). The build is picked on STR-14's optimised cam; the frozen cam stays as the comparison row. Frozen-cam reference at 0.77 %: 15.89 J stored, 10.33 J at the bolt (η 0.65 `assumed`).
 - **Energy:** more than 11 J at the bolt is the floor. Efficiency first.
-- **Design life: 500 shots (Gabriel 12-14):** "Honestly we're doing the studies for thousands of shots etc but this
-  crossbow will never fire more than 500 times if it's a huge success for me." Fatigue of metal parts (and bearing
-  life) is judged at 500 shots with a scatter factor of 5 on life, so 2 500 cycles, instead of the 20 000 shots / 10⁵
-  cycles used before. Static strength, the 600 N latch load, the dry-fire "nothing breaks" rule and every one-off limit
-  are unchanged. The limb strain rule (0.77 %, 10⁵ cycles) is **not** changed by this: Gabriel kept the limb life
-  target on 12-03 because real limbs' fatigue data is unreliable; it changes only on his word. E37-SWITCH re-judges the
-  fatigue verdicts at the new life.
+- **Design life: 5 000 shots (Gabriel 12-14).** He said first: "this crossbow will never fire more than 500 times if
+  it's a huge success for me", then, asked for a target for something "real, not disposable": "5000 is good". Fatigue of
+  metal parts is judged at 5 000 shots with a scatter factor of 5 on life, so 25 000 cycles (was 20 000 shots / 10⁵
+  cycles). Strings and cables are consumables, replaced on condition. Static strength, the 600 N latch load, the
+  dry-fire "nothing breaks" rule and every one-off limit are unchanged. The limb strain rule (0.77 %, 10⁵ cycles) is
+  not changed. E37-SWITCH re-judges the fatigue verdicts at the new life.
   - **Limbs confirmed (Gabriel 12-14):** "Let's keep current limb strain limit. If you look at the lab test we did,
     you'll see they fail at 0.79. I accept getting this close because they only failed by a thin strip coming off the
     surface with some fibers in it, and we could push way way past that and they kept bending, never snapping." The

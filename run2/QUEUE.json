@@ -3487,7 +3487,7 @@
     "FE-MOVE3"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
-   "title": "Limb-stiffness design case E40 -> E37 everywhere (Gabriel 12-14): DESIGN_LOCK, twin presets and worst cases, margin tables, labels, established facts, pending acceptance texts; every changed verdict listed; fatigue re-judged at the 500-shot design life (2 500 cycles)",
+   "title": "Limb-stiffness design case E40 -> E37 everywhere (Gabriel 12-14): DESIGN_LOCK, twin presets and worst cases, margin tables, labels, established facts, pending acceptance texts; every changed verdict listed; fatigue re-judged at the 5 000-shot design life (25 000 cycles)",
    "spec": "run2/specs/E37-SWITCH.md; run2/DESIGN_LOCK.md",
    "acceptance": [
     "Every E40 design-case use found and switched to E37 (nominal E35 unchanged), re-run or scaled with the basis stated.",
