@@ -825,9 +825,10 @@ export class FEStressView {
     }
     const order = want === "dry_fire" ? ["dry_fire", "shot_peak", "latched"] : want === "shot_peak" ? ["shot_peak", "latched"] : ["latched", "shot_peak"];
     for (const g of order) {
-      // FE-MOVE3: in live mode a moving-load field (stress following the pins over the cycle) beats a fixed one of the
-      // same group on the same part (OutPlateV2: FE-COCK's rear-stop field stays registered, selectable by load case)
-      const hit = (this.scaleMode === "live" && list.find((f) => f.case_group === g && f.scaling?.mode === "moving")) ||
+      // FE-MOVE3: a moving-load field (stress following the pins over the cycle) beats a fixed one of the same group on
+      // the same part (OutPlateV2: FE-COCK's rear-stop field stays registered, selectable by load case). In baked mode it
+      // shows its own reference load (FE-COCK's rear stop on the 12-12 shape) on the same display mesh as in live mode.
+      const hit = list.find((f) => f.case_group === g && f.scaling?.mode === "moving") ||
         list.find((f) => f.case_group === g);
       if (hit) return hit;
     }
