@@ -3,7 +3,8 @@
     C:/Users/gabri/.venvs/px2-twin/Scripts/python.exe docs/procurement/make_xlsx.py [out.xlsx]
 
 Sources (the CSVs are the truth; the xlsx is a copy for Gabriel):
-  shopping_list.csv, tools_list.csv, screws_from_kits.csv, and the substitution table in SHOPPING_LIST.md.
+  shopping_list.csv, tools_list.csv, screws_from_kits.csv, aliexpress_check.csv (HW-BUY3: the AliExpress listings
+  priced against order C, none in the totals) and the substitution table in SHOPPING_LIST.md.
 A line counts in the totals only when its `in_totals` starts with "yes". After writing, every price cell is read back
 and compared with the CSV; any mismatch raises.
 """
@@ -115,10 +116,16 @@ def build(out):
           [[t["order_group"], t["id"], t["tool"], t["used_for"], t["size_tolerance"], t["can_skip_workaround"],
             num(t["price_eur_ttc"]), t["link"], t["pack"]] for t in tools],
           [18, 8, 30, 45, 24, 40, 12, 34, 30])
+    ali = rows("aliexpress_check.csv")
+    sheet(wb, "AliExpress check", ["Order-C line", "Need", "Variant", "Pack", "Price EUR (TTC)", "Shipping to France",
+                                   "Delivery", "What the listing states", "Verdict", "Link", "Date seen"],
+          [[a["line"], a["need"], a["variant"], a["pack"], num(a["price_eur_ttc"]), a["shipping_fr"], a["delivery"],
+            a["listing_claims"], a["verdict"], a["link"], a["date_seen"]] for a in ali],
+          [26, 26, 12, 8, 12, 26, 20, 50, 60, 34, 11])
     sheet(wb, "Substitutions", ["#", "Part", "Change", "Function check (numbers)", "CAD change it needs"],
           substitutions(), [6, 30, 55, 70, 40])
     wb.save(out)
-    check(out, parts, tools, screws)
+    check(out, parts, tools, screws, ali)
     return tot, maybe
 
 
@@ -130,7 +137,7 @@ def same(cell, text):
     return str(cell if cell is not None else "") == str(want)
 
 
-def check(out, parts, tools, screws):
+def check(out, parts, tools, screws, ali):
     wb = openpyxl.load_workbook(out)
     bad = []
     got = {r[1]: r[5] for r in wb["Parts"].iter_rows(min_row=2, values_only=True)}
@@ -142,13 +149,19 @@ def check(out, parts, tools, screws):
     got = {r[0]: r[7] for r in wb["Screws from kits"].iter_rows(min_row=2, values_only=True)}
     bad += [(s["id"], got[s["id"]], s["maybe_price_eur_ttc"]) for s in screws
             if not same(got[s["id"]], s["maybe_price_eur_ttc"])]
+    got = [r[4] for r in wb["AliExpress check"].iter_rows(min_row=2, values_only=True)]
+    bad += [(a["line"] + " " + a["variant"], g, a["price_eur_ttc"]) for a, g in zip(ali, got)
+            if not same(g, a["price_eur_ttc"])]
+    if len(got) != len(ali):
+        bad.append(("AliExpress check rows", len(got), len(ali)))
     tot = totals(parts)
     for row in wb["Orders"].iter_rows(min_row=2, max_row=1 + len(SHIPPING), values_only=True):
         if abs(row[3] - tot.get(row[0], 0.0)) > 0.005:
             bad.append(("order " + row[0], row[3], tot.get(row[0])))
     if bad:
         raise SystemExit(f"price mismatch xlsx vs CSV: {bad}")
-    print(f"checked {len(parts)} parts, {len(tools)} tools, {len(screws)} screws: every price matches the CSVs")
+    print(f"checked {len(parts)} parts, {len(tools)} tools, {len(screws)} screws, {len(ali)} AliExpress lines: "
+          "every price matches the CSVs")
 
 
 if __name__ == "__main__":
