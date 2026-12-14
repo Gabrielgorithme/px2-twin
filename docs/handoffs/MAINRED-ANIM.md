@@ -22,3 +22,7 @@ measured the mid-surface against the bare sim centreline, so `test_limbs_bend_on
    on its own import line instead of widening that one.
 
 No reference file regenerated (none involved).
+
+## Tests (12-14, on this branch = main 36da32ff + the fix)
+- `tests/test_line_endings.py px2_twin/web/3d/test_animate.py`: 13 passed (before the fix: test_limbs_bend_on_the_sim_centreline failed, 0.908 > 0.5 mm).
+- One file at a time: `px2_twin/web/3d/test_fe_tex.py` 17 passed, `tests/test_fe_move.py` 9 passed, `px2_twin/web/3d/test_perf.py` 5 passed.
