@@ -32,7 +32,10 @@ the pull behaves like the bow, and about 3.0 GPa when it comes from a ratchet st
 than the bow's string (`assumed` hand calculation). Until soft stops are fitted:
 - Tests 0, 2, 4 (hold only), 6 (hold only) and 7 (safety hold) are allowed. Before any trigger pull that would fire,
   **let the strap off to zero**, then fire.
-- Tests 1, 3, 5, 8 and 9 (each fires under load) wait for the soft stops.
+- Tests 1, 3, 5, 8 and 9 (each fires under load) wait for the soft stops. **Soft stops means both** (TRIG-STOPS,
+  session 2): the nut's TPU sleeve on a Ø3 dowel at the plate boss (TRIG-STOPS §3) and a soft sear stop (still open,
+  TRIG-STOPS §4). With only the nut stop fitted, still no loaded release: the sear's hard Ø2 pin takes 1.4-1.7 kN
+  at 331 N.
 - With soft stops fitted, the rig's stored energy decides the release load. Mark the cable and measure how much the
   whole rig stretches (strap, cable and scale) between 0 and the test load F, with calipers. Release only when
   F x stretch / 2 ≤ 0.25 J (517 N: stretch ≤ 0.97 mm, 300 N: ≤ 1.67 mm). In practice that means a steel cable with a
@@ -50,5 +53,5 @@ than the bow's string (`assumed` hand calculation). Until soft stops are fitted:
 | 5 | **Pull force** at 517 N, 5 readings with a luggage scale at the groove. Set the rest stop (§3) on this | 15–45 N (twin 15.6–29.0 N at nominal) |
 | 6 | **Knock**: 517 N, 10 firm mallet blows top, bottom, sides, front, back; tap the trigger onto the bolt; drop the padded rig 5 cm | no release, creep unchanged (fails: more creep at §3) |
 | 7 | **Safety** at 517 N: safety on, pull 150 N at the groove; off, fire. Then, uncocked (trigger resting at about 15 deg on the roller), try to push the bolt to Safe | holds 150 N, trigger moves ≤ 0.5 mm at the groove; fires when off; the bolt **cannot** go to Safe uncocked |
-| 8 | **Endurance**: 50 latch and release cycles at 517 N (cable, never a dry fire), then inspect faces, pins and both stop pins; re-measure creep | no change you can see or measure; no peening on the stop pins |
-| 9 | In the bow: 20 shots, then re-check creep, pull, stop pins | unchanged |
+| 8 | **Endurance**: 50 latch and release cycles at 517 N (cable, never a dry fire), then inspect faces, pins and both stop pins; re-measure creep | no change you can see or measure; no cut, flat or crack on the TPU stop sleeves, no peening on any bare pin |
+| 9 | In the bow: 20 shots, then re-check creep, pull, stop sleeves and pins | unchanged; sleeves whole (spares on hand: they are safety parts) |

@@ -1,0 +1,54 @@
+[
+ {
+  "c_B": [
+   -202.0,
+   14.25
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "a_open_head": -34.263,
+  "head_touch_closing": null,
+  "a_bare_pin_head": -48.565,
+  "lobe_trim_mm2": 3.199,
+  "lobe_trim_depth_mm": 1.304,
+  "trim_to_spring_seat_mm": 0.0,
+  "trim_to_head_mm": 0.754,
+  "head_cut_mm2": 0.0001,
+  "lig_min": 1.85,
+  "clear": {
+   "tensioner": 0.79,
+   "midarm": 7.541,
+   "trigger_sweep": 3.736,
+   "pin_C": 10.039,
+   "nut_sweep": 5.067,
+   "spring_coil": 0.708,
+   "spring_leg_sweep": 0.217
+  }
+ },
+ {
+  "c_B": [
+   -202.0,
+   14.5
+  ],
+  "d_sleeve": 6.0,
+  "d_pin": 3.0,
+  "a_open_head": -33.983,
+  "head_touch_closing": null,
+  "a_bare_pin_head": -47.966,
+  "lobe_trim_mm2": 2.502,
+  "lobe_trim_depth_mm": 1.11,
+  "trim_to_spring_seat_mm": 0.0,
+  "trim_to_head_mm": 1.002,
+  "head_cut_mm2": 0.0,
+  "lig_min": 1.6,
+  "clear": {
+   "tensioner": 0.55,
+   "midarm": 7.719,
+   "trigger_sweep": 3.965,
+   "pin_C": 10.06,
+   "nut_sweep": 5.042,
+   "spring_coil": 0.8,
+   "spring_leg_sweep": 0.457
+  }
+ }
+]

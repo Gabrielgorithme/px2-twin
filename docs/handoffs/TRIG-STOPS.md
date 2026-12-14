@@ -1,43 +1,48 @@
-# TRIG-STOPS handoff: the nut and sear open stops under the release impact (2026-12-14, session 1)
+# TRIG-STOPS handoff: the nut and sear open stops under the release impact (2026-12-14, sessions 1-2)
 
 ## Plain summary
 - **Today's hard Ø2 stop pins break on the first full-draw shot, and on the bench even at 100 N.** At the bow's real
-  load (331-408 N) the release gives the nut up to 0.16 J and the sear up to 0.24 J. On a hard Ø2 pin that means
-  1.4-2.5 kN and 3.0-3.8 GPa in bending, against about 1.3 GPa for a hardened dowel (`simulated` energies, `assumed`
-  pin data).
-- **The sear's impact is the bigger and the steadier one.** The nut's catch throws the sear open at up to 3.7 times
-  the nut's speed. The sear leaves the nut at 5-6° of nut travel and flies freely into its stop. At 600 N it carries
-  0.27-0.33 J, and 0.40 J with a softer string. TRIG-HW §7 had treated the nut as the main problem.
-- **The bow puts less into the latch than TRIG-HW §7 assumed.** In BAL-03 the bow lags the string by more than 1 ms.
-  The string centre gets only the string's own stretch energy (0.17 J at 331 N), goes slack within about 1 mm, and is
-  pulled tight again later. TRIG-HW's "string held at full force" picture is an upper bound. That picture does fit a
-  ratchet-strap bench rig, which is why strap releases are harsher than the bow.
-- **A stop that survives needs give, not size.** A Ø4 hard pin still sees 5-10 kN. A POM sleeve is too stiff
-  (2-3.4 kN, the POM crushes). A printed TPU 95A sleeve, OD 7, on a Ø3 dowel works on paper: 0.49-0.76 kN, pin
-  218-481 MPa, TPU strain 0.32-0.40 at the real loads. At 600 N it reaches 0.71-1.02 kN and strain 0.47-0.51, under
-  the 0.60 limit.
-- **That sleeve does not fit today's latch.** I scanned every centre where a Ø3 dowel with a Ø6 or Ø7 sleeve would
-  stop the nut at 40-56° or the sear at 33.5-42°. Each one crosses the sear's sweep (nut) or the trigger's sweep
-  (sear), or leaves under 1.5 mm of plate wall. So there is no recommended design with CAD steps yet. Next steps
-  below say what the next session tries.
-- **Bench sheet corrected:** no release under load at all on the hard Ø2 pins. Hold-only tests are fine if the strap
-  is let off before firing. With soft stops fitted, releases are limited by the rig's stored energy.
+  load (331-408 N) the release gives the nut up to 0.16 J and the sear up to 0.24 J. On a hard Ø2 pin that is
+  1.4-2.5 kN and 3.0-3.8 GPa in bending, against about 1.3 GPa for a hardened dowel (session 1; `simulated` energies,
+  `assumed` pin data). A stop that survives needs give (an elastomer), not size: a Ø4 hard pin still sees 5-10 kN.
+- **Nut stop: solved, recommended below as CAD steps (nothing applied).** A Ø3 hardened dowel carrying a printed
+  TPU 95A sleeve (OD 6.5) at B(−192.0, 22.4). The dowel sits in a small boss added to the top edge of the six frame
+  plates (z 23.0 → 25.4). The nut meets the sleeve at 42.85° (the bare pin at 56.3°).
+  - At the real load: 219-247 N on the sleeve, 179-203 MPa in the pin against a 743 MPa fatigue limit, TPU strain
+    0.25-0.27 against the 0.40 long-life limit.
+  - At 600 N: 627 N, 514 MPa, strain 0.50 against the 0.60 maximum.
+  - Even at session 1's higher nut energies (a sear bouncing off a hard stop) the pin stays at or under 597 MPa
+    (`simulated` energies, `assumed` TPU and dowel data).
+  - The latch twin gives the same capture, release and R1-R12 rows at 42.0-43.7° as TRIG-HW's at 51.6°.
+- **Sear stop: not solved yet. A limit nobody had checked decides it:** the sear spring's 7.0 mm leg runs off the
+  sear's lobe once the sear opens past −38.75°.
+  - The sear also has to swing freely to −31.07°, where it rests on the open nut. That leaves 7.7° for a stop to
+    stop it in.
+  - At the head's 5.5 mm contact arm that is about 0.6 mm of travel. TPU needs 0.8-1.0 mm to take the sear's
+    0.15-0.40 J.
+  - I scanned four places. In today's layout none takes a soft sear stop: the Tensioner, the spring seat, the plates'
+    edges or the midarm closes each one (§4).
+  - So the sear needs one coordinated layout change, chosen in session 3 (§4, Next steps).
+- **Until both stops are soft, no loaded release on the bench** (bench sheet §4, corrected in session 1 and confirmed
+  here): with only the new nut stop fitted, the sear's hard Ø2 pin still takes 1.4-1.7 kN at 331 N.
 - Nothing in CAD was touched.
 
-## 1. Release model (docs/trig_stops/release_model.py, release_model.json)
+## 1. Release model (docs/trig_stops/release_model.py, release_model.json; session 1, extended in session 2)
 Four rigid bodies, planar, frame B:
 - the string centre at the nut (2.02 g, plus the bolt);
 - the bow, referred to that point (82.6 g, driven by F0 and joined to the string point by the string's stiffness);
 - the nut (about its Ø3 pivot);
 - the sear (about its pivot).
 
-Contacts are one-sided springs: string on the nut horn, nut on the sear (the catch, then the rim), and the two open
-stops (linear stop springs at their contact arms). The time step is converged: 1e-7 and 5e-8 s agree to 0.1 %.
+Contacts are one-sided springs: string on the nut horn, nut on the sear (catch, then rim), and the two open stops at
+their contact arms. Time step converged: 1e-7 and 5e-8 s agree to 0.1 %.
 
-The kinematics come from the latch outlines (docs/trig_stops/geom_tables.py):
-- the string clears the horn at 31.5° of nut travel, after 6.81 mm of string travel;
-- the sear opens by 31.1° at 20° of nut travel, and its ratio peaks at 3.7°/° between 3 and 6°;
-- the nut-stop contact arm is 6.46 mm, the sear-stop arm 5.33 mm.
+Session 2 added three options to `run()`, each defaulting to session 1's behaviour (the 331 N, 154 gr hard-stop case
+reproduces session 1 to the last digit):
+- per-stop force laws `curve_nut` / `curve_sear`;
+- stop angle and arm per stop (`nut_stop`, `sear_stop`);
+- a restitution `e_stop`: the stop unloads at e² of its loading force, so TPU (e 0.5, `assumed`) gives back 25 % of
+  the energy.
 
 | Input | Value | Label |
 |---|---|---|
@@ -50,8 +55,8 @@ The kinematics come from the latch outlines (docs/trig_stops/geom_tables.py):
 | sear spring | TRIG-HW curve, 28 → 100 N·mm closing | assumed |
 | friction (nut-sear, pivots, string on horn) | none, so the energies are upper bounds | assumed |
 
-**Impact energy and peak force per stop, hard pin (TRIG-HW's 1.5e7 N/m), envelope over the bolts and contact
-damping ζ 0 / 0.05** (`simulated`):
+**Session 1, today's hard Ø2 pins (TRIG-HW's 1.5e7 N/m), envelope over the bolts and contact damping ζ 0 / 0.05**
+(`simulated`):
 
 | F0 | Nut E (J) | Nut F (N) | Sear E (J) | Sear F (N) | String clears the horn |
 |---|---|---|---|---|---|
@@ -60,130 +65,237 @@ damping ζ 0 / 0.05** (`simulated`):
 | 600 N | 0.088-0.290 | 1.6-2.9 k | 0.271-0.326 | 2.8-3.1 k | 0.7-1.1 ms |
 | rigid-string bound (strap rig), 331 / 408 / 600 | 0.35 / 0.45 / 0.74 | up to 4.7 k | 0.27 / 0.34 / 0.49 | up to 3.8 k | 0.5-0.7 ms |
 
-- The sear always hits first (0.4-1.0 ms), then the nut (1.0-2.3 ms).
-- The nut's energy scatters (0.01-0.29 J) because the slack string strikes the horn again. The sear's hardly scatters.
+- The sear hits first (0.4-1.0 ms), then the nut (1.0-2.3 ms). The sear is thrown open at up to 3.7 times the nut's
+  speed and flies freely into its stop.
+- Peak force is √(2Ek) to within 1 % over a 1e5-5e7 N/m stop sweep, so each impact is one body on one spring and the
+  energy method sizes the stops.
+- Sensitivity (154 gr): EA 300 → 160 kN +48 % (331 N) / +24 % (600 N) on the sear, carried into the design energies.
+  I_sear ±20 % (−12/+4 %), I_nut −5 % (+1 %) and string mass +30 % (−6 %) are negligible, checked.
+- Design energies (session 1, hard sear stop): nut 0.158 / 0.161 / 0.290 J, sear 0.152 / 0.242 / 0.402 J at
+  331 / 408 / 600 N (envelope x the EA 160 kN factor).
 
-**Sensitivity** (one input at a time, 154 gr, hard stop):
+**Session 2, with the recommended nut stop and a soft sear stop** (docs/trig_stops/stops_recommended.py, .json):
+- The nut stop is at 42.85° with a 7.79 mm arm. The sear stop is lead L (§4): −33.98° and a 5.54 mm arm, OD 6 TPU law.
+  Both stops use TPU hysteresis (e 0.5).
+- The nut then carries much less (`simulated`): 0.010-0.035 J at 331-408 N and 0.032-0.131 J at 600 N, against
+  0.034-0.29 J in session 1.
+- The difference comes from the sear. A hard, elastic sear stop throws the sear back onto the nut and kicks it; the
+  soft one doesn't.
+- So the nut's energy depends on what the sear stop becomes. The nut sleeve is therefore also checked at session 1's
+  energies (§3), and it passes there too.
 
-| Change | Sear E at 331 N | Sear E at 600 N | Verdict |
-|---|---|---|---|
-| EA 300 → 160 kN | +48 % | +24 % | carried into the design energies |
-| I_sear ±20 % | −12 / +4 % | ±2 % | negligible, checked |
-| I_nut −5 % | +1 % | +1 % | negligible, checked |
-| string mass +30 % | −6 % | 0 % | negligible, checked |
+## 2. Stop designs compared (docs/trig_stops/stop_designs.py, stop_designs.json, stops_recommended.json)
+Pin model as TRIG-HW §5, simply supported at the inner plates. The nut stop at the new position is taken with the
+sear's half span (±6), which is conservative. Polymer sleeves use a Winkler-layer law, F = C δ^1.5, in series with
+pin bending. Hardened-dowel fatigue limit at R 0: σmax ≤ 743 MPa (Goodman, Se 520, Rm 1300, `assumed`). Shot count
+1e4-1e5. TPU: long life at ≤ 0.40 local strain, never above 0.60 (`assumed`).
 
-The nut's energy moves more, between 0.04 and 0.22 J, through the restrike timing. The design value covers the
-envelope.
-
-**Stop stiffness sweep** (1e5 to 5e7 N/m): the peak force is √(2Ek) to within 1 %. The stop hits come after the
-string has left and the sear has lifted off, so each impact is one body on one spring, and the energy method sizes
-the stops. Example: the sear at 331 N gives 117 / 434 / 1407 / 3167 N at 1e5 / 1e6 / 1e7 / 5e7 N/m.
-
-**Design energies** (bow envelope x the EA 160 kN factor): nut 0.158 / 0.161 / 0.290 J and sear 0.152 / 0.242 /
-0.402 J at 331 / 408 / 600 N.
-
-## 2. Stop designs compared (docs/trig_stops/stop_designs.py, stop_designs.json)
-Pin model as TRIG-HW §5: nut stop span ±4 with the nut's 6.625 width loading it, sear stop span ±6 with the sear's
-10.5. Polymer sleeves use a Winkler-layer law, F = C δ^1.5, in series with pin bending.
-
-Fatigue limit for a hardened dowel at R 0: σmax ≤ 743 MPa (Goodman with Se 520, Rm 1300, `assumed`). Shot count
-1e4-1e5 (DESIGN_LOCK limb target 1e5; Gabriel "tens of thousands").
-
-| Design | 331 N nut / sear: F (N), pin σ (MPa) | 600 N nut / sear | Fatigue at the real load | Sleeve worn or left out | Fits today's layout |
+| Design | 331 N nut / sear: F (N), pin σ (MPa) | 600 N nut / sear | Fatigue at the real load | Sleeve worn or left out | Static angles, fit |
 |---|---|---|---|---|---|
-| A. Today: hard Ø2 h6 dowel | 2495, 3723 / 1397, 3001 | 3388, 5055 / 2275, 4889 | breaks on the first shot (static over Rm) | n/a | yes (51.61° / −34.69°) |
-| B. Hard Ø4 dowel, moved | 7173, 1338 / 5068, 1361 | 9834, 1834 / 8297, 2228 | fails; nut contact 5.3 GPa | n/a | not checked (fails anyway) |
-| C. TPU 95A sleeve OD 7 on a Ø3 dowel | 494, 218 / 572, 364 (strain 0.40 / 0.32) | 712, 315 / 1022, 651 (strain 0.51 / 0.47) | pin passes (margin 1.5-3.4); TPU at the 0.40 long-life strain (band 0.27-0.47 over E 40-90 MPa) | bare Ø3 pin 1.9-2.5 GPa: breaks, so the sleeve is a safety part | **no** (fit scan, §3) |
-| C3. TPU 95A OD 5 on the stock Ø2 dowel | 508, 759 / 553, 1189 | 731, 1090 / 974, 2094 | pin fails at the sear (1189 > 743); nut 759 just over | bare Ø2 as in A | no (the sleeve meets the sear sweep at the nut stop) |
-| D. TPU 85A OD 7 on Ø3 | 349, 154 / 407, 259 (strain 0.56 / 0.46) | strain 0.72 / 0.68 | TPU strain over 0.40 | as C | no |
-| E. POM sleeve OD 7 on Ø3 | 2119, 937 / 2000, 1273 | 3025, 1337 / 3431, 2184 | POM crushes (107-191 MPa against about 100) | as C | no |
+| A. Today: hard Ø2 h6 dowel | 2495, 3723 / 1397, 3001 | 3388, 5055 / 2275, 4889 | breaks on the first shot (static over Rm) | n/a | 51.61° / −34.69°, fits |
+| B. Hard Ø4 dowel, moved | 7173, 1338 / 5068, 1361 | 9834, 1834 / 8297, 2228 | fails; nut contact 5.3 GPa | n/a | fails anyway |
+| C. TPU 95A OD 7 on Ø3 (session 1) | 494, 218 / 572, 364 (strain 0.40 / 0.32) | 712, 315 / 1022, 651 | pin passes; TPU at 0.40 | bare Ø3 1.9-2.5 GPa: breaks | **no fit**; sear version also opens past the leg limit (§4) |
+| C3. TPU 95A OD 5 on the stock Ø2 | 508, 759 / 553, 1189 | 731, 1090 / 974, 2094 | pin fails at the sear | as A | no fit |
+| D. TPU 85A OD 7 on Ø3 | 349, 154 / 407, 259 (strain 0.56 / 0.46) | strain 0.72 / 0.68 | TPU over 0.40 | as C | no fit |
+| E. POM sleeve OD 7 on Ø3 | 2119, 937 / 2000, 1273 | 3025, 1337 / 3431, 2184 | POM crushes (107-191 MPa vs ~100) | as C | no fit |
+| **F. Nut: TPU 95A OD 6.5 on Ø3 at B(−192.0, 22.4), plate boss (recommended)** | 219, 179 (strain 0.25); at session 1's energy 507, 415 (0.43) | 627, 514 (strain 0.50); at session 1's energy 728, 597 (0.55) | pin margin 3.7 (1.5 at session 1's energy) | bare Ø3: 1368 N, 1121 MPa at 331 N (over 743, under Rm); 2721 MPa at 600 N: the sleeve is a safety part | 42.85° sleeve / 56.3° bare; twin rows unchanged |
+| L. Sear: TPU 95A OD 6 on Ø3 at B(−202.0, 14.5), lobe trimmed (rejected) | 623, 396 (strain 0.39; 0.47 at 408 N) | 1109, 706 (strain 0.58) | pin passes, TPU over 0.40 at 408 N | bare Ø3 3064 N, 1950 MPa | −33.98° / −47.97°; **opens the sear to 38.4-42.4°, past the spring leg's −38.75°, and the trim removes the leg seat** |
 
-- **Rebound:** TPU gives back about 25 % of the impact energy (restitution about 0.5, `assumed`), so up to 0.04 J at the
-  real load; POM gives back about 50 %, steel more. Sear friction on the rim takes only about 0.02 J out between 51°
-  and 20° (`assumed`). A nut that bounces back past about 20° meets the sear's cam, and the sear spring can close it
-  with no string in it. Today's steel pins bounce more than TPU would. The bench check is in §4.
-- **Static angles:** design A keeps TRIG-HW's 51.61° and −34.69°. Any sleeved stop has to give the nut 40-50° with the
-  sleeve and at most 58° on the bare pin (the sear rides the rim up to 60°), and the sear about −34.7° with the
-  sleeve. Those were the scan's targets; no centre meets them yet.
+Rebound: TPU gives back about 25 %, POM about 50 %, steel more. The nut check is in §3.
 
-## 3. Where a sleeved stop could go (docs/trig_stops/fit_scan.py, stop_search.py)
-- The scan scored every pin centre by the worse of two things: plate wall minus 1.5 mm, and sleeve clearance minus
-  0.2 mm to the sweeps of the other parts. 1.5 mm is TRIG-HW's own rule for frame pins; a soft stop puts at most about
-  1 kN into six plates, about 24 MPa of tear-out at a 1.5 mm wall.
-- **Nut:** 685-696 centres were scanned for each sleeve size. Every one touches the sear's sweep (0.0 mm). The best
-  plate wall was 0.41 mm.
-- **Sear:** 454-462 centres were scanned. Every one touches the trigger's sweep (0.0 mm). The best wall was 1.36 mm, at
-  B(−205.25, 9.75).
-- With the strict 2.0 mm wall rule (stop_search.py) there were no candidates either.
-- **Lead found after the scan (nut):** a Ø3 dowel with a TPU sleeve OD 6 at **B(−191.8, 22.4)**, 2.34 mm from
-  today's nut-stop pin.
-  - Angles: the nut touches the sleeve at 45.2° and the bare pin at 56.6°. That is past the 31.5° string clearance,
-    with the sear still on the rim (which it rides to 60°).
-  - Sleeve clearances: sear sweep (to −46°) 0.52, Tensioner 7.35, midarm 10.41, trigger 16.1 mm.
-  - What is missing: plate material. The plates' top edge there is at z 23.0. A Ø3 hole with 1.5 mm walls needs the
-    edge at z 25.4, so all three plates on each side would need a local boss 2.4 mm higher between x −194.8 and
-    −188.8. TRIG-HW §3 names a carriage slot in this area, so the boss has to be checked against the carriage's
-    path. The carriage is not in the envelope snapshot these scans read.
-  - TPU strain with OD 6: 0.49 at 331 N (band 0.41-0.57) and 0.62 at 600 N, over the 0.40 / 0.60 limits. OD 7 at
-    B ≈ (−192.2, 22.8) (position estimated, not scanned) would bring it to 0.40 / 0.51 but needs about 0.5 mm more boss.
-- The fit scan's best sear centre, B(−205.25, 9.75), is not a real candidate: its sleeve touches the closed sear at
-  −3.3°. The scan's "near" filter has to be followed by a first-contact check from the closed pose.
+## 3. Recommended nut stop (design F)
+**Geometry and statics** (`simulated`, 2D outlines; nut_boss_scan.py, stops_recommended.json):
+- Ø3 h6 hardened dowel (ISO 8734 3 x 24) at **B(−192.0, 22.4)**. Printed TPU 95A sleeve on it: OD 6.5, ID 3.0, wall
+  1.75.
+- The nut's tail meets the sleeve at **42.85°** at B(−193.07, 19.33), arm 7.79 mm. It reaches the bare pin at
+  56.3°, under the 60° where the sear leaves the nut rim. Closing from the latch it never touches.
+- Sleeve clearances: sear sweep out to −48° 0.21 mm (−48° is lead L's bare-pin angle, so this covers any sear stop
+  inside the spring-leg limit). Tensioner 6.9, midarm (R4.75 eye) 10.2, trigger sweep 15.7 mm.
+- The plates' top edge there is z 23.0, so today the Ø3 hole would break out of it (wall −0.9 mm). A 1.5 mm wall needs
+  the edge at **z 25.4** (2.0 mm needs 25.9).
+  - The boss is plate material outside the latch gap, so it cannot touch the nut or the sear.
+  - It must clear the carriage (PlateSliderV3) and the string path. The carriage is in no snapshot these scans can
+    read, so that check is CAD step 1.
+- The old Ø2 nut-stop hole at B(−191.0, 20.2) is 2.42 mm from the new one, so the two holes would overlap
+  (1.0 + 1.5 = 2.5). It is deleted.
 
-## 4. Bench sheet (docs/trigger_hw/bench_sheet.md §4, corrected)
-- With the hard Ø2 pins, the model gives the following on the nut-stop pin (`simulated`):
-  - 100 N, released like the bow: 0.015 J, 761 N, 1.1 GPa.
-  - 100 N, released from a ratchet strap (rigid-string case): 0.10 J, 2.0 kN, 3.0 GPa.
-  - 517 N from a strap: 0.65 J on the nut and 0.45 J on the sear.
-- So the stepped 100 → 300 → 517 N plan is withdrawn while the hard pins are fitted. Hold-only tests stay, and the
-  strap is let off to zero before any trigger pull.
-- With soft stops fitted, a release is allowed only when the rig's stored energy, F x stretch / 2, is at most 0.25 J.
-  That is a stretch of 0.97 mm at 517 N, or 1.67 mm at 300 N, so the 517 N releases need a steel cable and a
-  turnbuckle, not a strap. Check that the nut stays open on its stop after every release.
+**Release dynamics at this stop** (bow model, TPU law, e 0.5; 18 cases, `simulated`):
+- Nut impact energy 0.010-0.035 J at 331-408 N, peak 98-206 N, deepest angle 44.7-46.0°.
+- At 600 N: 0.032-0.131 J, 197-457 N, 45.9-48.2°.
+- EA 160 kN factor for this stop: 1.36 (331 N), 1.72 (600 N).
+- The energy method on the design energies agrees with the dynamic peaks; the laws are the same.
+
+| Load | Design E (J) | F (N), TPU E 40-90 band | Pin σ (MPa), band max | TPU strain, band | Deepest angle, soft end |
+|---|---|---|---|---|---|
+| 331 N | 0.039 | 219 (187-256) | 179 (210) | 0.25 (0.21-0.29) | 46.6° |
+| 408 N | 0.047 | 247 (211-289) | 203 (237) | 0.27 (0.23-0.32) | 47.0° |
+| 600 N | 0.226 | 627 (536-732) | 514 (600) | 0.50 (0.42-0.59) | 50.6° |
+| bound: session 1's nut energies 0.158 / 0.161 / 0.290 J | | 507 / 513 / 728 | 415 / 420 / 597 (max 696) | 0.43 / 0.43 / 0.55 (to 0.51 / 0.65) | about 51° |
+
+- **Margins:**
+  - Pin fatigue 743 / 203 = 3.7 at the real load (1.5 on the bound).
+  - TPU 0.40 / 0.27 = 1.5 at the real load. On the bound it is 0.43, 7 % over the long-life value, so it would be a
+    wear item there.
+  - At 600 N, 0.60 / 0.50 = 1.2 (0.59 at the soft end of the TPU band).
+  - The deepest nut angle, 51°, leaves 7° to the 58° the rim allows.
+- **Sleeve left out or worn through:** the bare Ø3 pin takes 1368 N and 1121 MPa at 331 N. One shot survives
+  (under Rm 1300); repeated shots fail fatigue. At 600 N it breaks (2721 MPa). The sleeve is a safety part: look at it
+  at every inspection, and keep spares.
+- **Nut rebound:** the nut leaves the stop with at most 0.009 J at the real load (408 N dry fire), at most 0.007 J
+  with a bolt, and up to 0.033 J at 600 N.
+  - The sear's rim friction takes 0.0075 J out between 42.85° and 20° (μ 0.15, sear spring 101.5 N·mm at the rim,
+    normal force 15.4-15.8 N, `assumed`).
+  - So at the real load the nut stays above 20° in a normal shot, and is borderline in a dry fire. At 600 N it can
+    swing back under 20°, where the sear spring can close the empty nut.
+  - That is a re-cocking nuisance, not a safety issue. The bench sheet checks it after every release.
+- **Latch twin rows** (docs/trig_stops/twin_rows.py, twin_rows.json; TRIG-HW's runner). Cases:
+  - 600 N μ 0.30 and 517 N μ 0.05 at the nut's 42.85°;
+  - the band corners, 42.0° with the sear close stop at 0.8°, and 43.7° with the close stop at 3.2°.
+
+  All four rows match TRIG-HW's final rows: captured, released, R1 1.379, R3 0.879, R4 0.596 / 0.619, R6 −4.5°,
+  R7 3.20 / 2.93°, R8 29.03 / 21.91 N, R12 push 32.93°. The capture push angle 32.93° leaves 9.1° under the open
+  stop. The R9a 2.0 mrad row is false in both, as before (pre-existing, not this task).
+
+**CAD steps (Gabriel or a CAD task; nothing applied):**
+1. **Check the boss space first.** In PX2 (Load and Preload), sketch the boss outline below on the frame plates and run
+   interference detection against PlateSliderV3 / PlateSliderV3_M and the string, at the rear stop and over the
+   carriage travel. If anything crosses it, stop and report: the next fallback is the OD 6.0 sleeve at
+   B(−192.2, 22.2), which needs the edge only at z 25.2 and still fits (sear sweep 0.22 mm).
+2. **Boss on all six frame plates** (SliderBody_MidPlateV2, MidPlate2, OutPlateV2, both sides).
+   - Add to the top-edge profile an arc R3.0 centred on B(−192.0, 22.4), from where it meets today's edge (z 23.0)
+     at x −194.94 to x −189.06. Its top is at z 25.4.
+   - Blend both junctions with concave R1.1 fillets (Ø2 end mill, his plate rule). Cut in the same set-up as the
+     profile.
+3. **Hole:** Ø3 H7 (drill Ø2.9, ream) at B(−192.0, 22.4) through all six plates, in the sketch that holds the other
+   stop holes. CAD-D5 names those features as OutPlateV2 Sketch7/Cut-Extrude4, MidPlate2 Sketch10/Cut-Extrude5 and
+   MidPlateV2 Sketch19/Cut-Extrude11.
+4. **Delete the Ø2 H7 nut-stop hole** at B(−191.0, 20.2) in the same sketches. If the plates are already drilled
+   there, tell the coordinator: the new hole breaks into the old one.
+5. **Parts:**
+   - The nut's StopPin2x24 becomes an ISO 8734 3 x 24 hardened dowel (the same stock dowel the build already uses).
+   - New part, TPU sleeve: OD 6.5 ±0.1, ID 3.0 (print at 2.9-3.0 for a light push fit). Length = the gap between the
+     two inner plates at the pin minus 0.4 mm. It must cover the nut's full 6.625 width.
+   - Print it standing (axis vertical) in TPU 95A or harder, 100 % infill, all perimeters. Check the OD with
+     calipers.
+6. **After the edit:**
+   - The nut must touch the sleeve at 42.85° ±0.8 (twin rows run 42.0-43.7) and must not touch it from the latch to
+     the rear stop.
+   - flat_mill_check on the six plates; inventory_diff.
+
+## 4. The sear stop (session 2: open)
+**The limit:** the sear spring's working leg (TRIG-HW, 7.0 mm from pin D) presses with its tip on the lobe's left
+flank. As the sear opens, the lobe moves away from the coil. The tip walks up to the lobe's top-left corner (sear frame
+B(−200.67, 13.02)) and loses it at **−38.75°** (`simulated`, TRIG-HW's leg model, stops_recommended.json
+`sear_spring_leg`).
+- Past that angle the leg springs free and can come back on the wrong side of the lobe, leaving the sear with no
+  closing spring. TRIG-HW's hard stop at −34.69° kept 4° from it.
+- A 7.5 mm leg keeps the lobe to −47.75°, but it moves the tip on the lobe at the latch, so the 28.1 N·mm closing
+  torque and the twin rows would have to be redone.
+- The sear rests on the open nut at −31.07°. So with the 7.0 mm leg the sear stop has a window of 7.7° (about 5.7°
+  with 1° margins).
+- At the head's 5.5 mm arm that is about 0.55 mm of travel. TPU 95A needs 0.6-1.0 mm of layer travel for 0.15-0.40 J,
+  so the contact arm would have to be about 7.5 mm or more, or the window longer.
+
+**Where a soft sear stop was tried** (all `simulated` 2D scans):
+
+| Zone | Script | Result |
+|---|---|---|
+| valley, with the lobe top trimmed (lead L) | sear_lobe_scan.py | OD 6 fits at B(−202.0, 14.5) (Tensioner 0.55, spring coil 0.80, leg 0.46 mm; 1.60 mm walls; head untouched). Rejected: the dynamic sear goes to 38.4-39.2° (331 N), 39.5-40.3° (408 N) and 41.8-42.4° (600 N), past −38.75°. The trim also removes the leg seat: the trimmed sear gives the leg no contact at −31.07 or −36°. TPU strain 0.47 at 408 N. |
+| above the head, where its top-left corner arrives at −34° | sear_stop_scan.py, sear_boss_scan.py | 82 candidates; none has a plate wall over 0.35 mm, and those inside the plates' outline touch the Tensioner (58 of the 60 kept). With a plate boss allowed (z up to 25), 9 centres at x −198.5..−197, z 21.75-22.75 fit, but the head's top meets them almost radially: contact arm 1.1-2.5 mm, less travel per degree than the flank's 5.5 mm. None is usable. |
+| the tail, roller end (arm up to 11 mm) | sear_tail_scan.py | No plate material (the plates' diagonal edge) and the midarm sweep: 216 candidates, best wall −0.34 mm, midarm 0.0 mm. |
+| today's pin centre with a sleeve | session 2 hand check (sleeve swept over −33..+2°) | The head would lose 2.0-2.35 mm (OD 6-7), cut into the part that carries the nose dowel to the pivot (SEAR-7075's upper cheek), within 3.2-3.7 mm of the pivot centre. Not done. |
+
+**What it needs:** one coordinated change that frees the valley or the Tensioner corner. Options for session 3, least
+disturbance first:
+- (a) **Move the sear spring** (pin D and the leg) so its seat is the lobe's lower flank or underside. The lobe's
+  top-left corner is then free for lead L's sleeve and trim, and the leg's reach goes past −45°. TRIG-HW's spring
+  (small stock part, Ø2 cross pin) and its 28.1 N·mm at the latch are matched, then the twin rows are rerun.
+- (b) **A local relief on the Tensioner's latch-side corner** (the part, near B(−202..−203, 17.9..18.9); his 12-14
+  decision keeps its mount and screws, not this corner). A sleeve then goes left of the head's flank, nearer the lobe
+  corner, on a plate boss like the nut's. First check that the contact arm there really is 7.5 mm or more: the boss
+  centres above the head only gave 1.1-2.5 mm.
+- (c) A 7.5 mm leg with re-tuned preload alone does not do it: lead L's trim still removes the seat.
+
+Until then the sear keeps TRIG-HW's hard Ø2 pin, which breaks on the first loaded release (1.4-1.7 kN, 3.0 GPa at
+331 N).
+
+## 5. Bench sheet (docs/trigger_hw/bench_sheet.md §4)
+- Session 1's correction stands: no release under any load on the hard Ø2 pins.
+- Session 2 adds:
+  - "soft stops" means both. With only the nut stop of §3 fitted, still no loaded release, because the sear's Ø2 pin
+    breaks.
+  - Tests 8 and 9 now look for cuts, flats or cracks on the TPU sleeves, and peening on the bare pins.
+  - The nut-stays-open check after each release stays: at 600 N the model lets the nut swing back under 20°.
+- The 0.25 J stored-energy rule for the rig is unchanged.
 
 ## Decisions
-1. **String model.** I used the bow body (82.6 g referred mass, string stiffness 330 N/mm). Alternatives:
-   TRIG-HW's rigid string (full F0 until the string clears), or the string's stretch alone. BAL-03 shows the string
-   going slack within 0.7-1.1 mm and being pulled tight again after 1.4-3 ms, which the bow body reproduces. The rigid
-   string is kept as the bound for a strap rig.
-2. **Design energies** are the envelope over the bolts (0 / 154 / 400 gr) and contact damping (ζ 0 / 0.05), times the
-   EA 160 kN factor (1.48 sear and 1.27 nut at 331 N; 1.23 sear at 600 N). Friction is left out, so they are upper
-   bounds. The rigid bound is not used for the bow, since BAL-03 rules it out there; it is used for the bench rig.
-3. **Fit scan walls at 1.5 mm,** not 2.0: TRIG-HW's rule for frame pins, with tear-out checked at about 24 MPa.
-   Still nothing fits.
-4. **No recommendation yet.** I did not shrink the task. The handover is the normal `continue`: design C is the
-   physics answer, and placing it needs a layout change on parts that are not frozen.
-5. **Bench sheet corrected now** (§4), because the old plan would load a hardened Ø2 pin to about 3 GPa at 100 N.
+1. **String model** (session 1): the bow body (82.6 g referred mass, string stiffness 330 N/mm). Alternatives were
+   TRIG-HW's rigid string or the string's stretch alone. BAL-03 shows the string going slack and being pulled tight
+   again later, which the bow body reproduces. The rigid string stays as the bound for a strap rig.
+2. **Design energies** (session 1): the envelope over the bolts (0 / 154 / 400 gr) and contact damping (ζ 0 / 0.05),
+   times the EA 160 kN factor. Friction is left out, so they are upper bounds. In session 2 the same rule was
+   recomputed for the new stops.
+3. **Fit-scan walls at 1.5 mm** (session 1): TRIG-HW's rule for frame pins, with tear-out at about 24 MPa. The
+   sleeves keep 0.2 mm to every other sweep.
+4. **Nut stop: design F, Ø3 + TPU 95A OD 6.5 at B(−192.0, 22.4) on a plate boss** (session 2).
+   - Alternatives: OD 6.0 at B(−192.2, 22.2) (boss z 25.2; TPU 0.49 at session 1's energy); OD 7 (does not fit:
+     sear sweep); any position under today's edge (none, session 1's scan).
+   - Why: of the sleeves that fit, it has the lowest TPU strain. The change touches only the plates' top edge, which
+     the nut and sear never see. The latch twin rows are unchanged.
+   - The nut is frozen and the stop has to sit where its tail arrives at 40-50°, which is above today's edge.
+5. **Nut pin span taken at ±6 mm** (the sear's gap) at x −192, rather than TRIG-HW's ±4 at the old nut pin.
+   MidPlateV2's y band changes at x ≤ −189.5; ±6 gives the higher bending stress, so it is the conservative choice.
+6. **Sear lead L rejected** after the spring-leg check. Its numbers stay in stops_recommended.json so the reason can
+   be reproduced.
+   - Sleeve-as-close-stop: its angle tolerance would be about ±1.2° per ±0.1 mm on the printed OD (oblique
+     contact). The twin rows at 0.8 and 3.2° show it would have been harmless.
+7. **Spring-leg reach treated as a hard limit for the sear's travel** (−38.75° with the 7.0 mm leg). TRIG-HW's spring
+   curve only covers −36..+2.5°. Beyond it, the leg can end up on the wrong side of the lobe, leaving the sear with no
+   closing spring.
+8. **Status `continue`, not `needs_human`:** choosing between (a) moving the sear spring and (b) relieving the
+   Tensioner corner is a design choice section 0 leaves to the builder. It needs a session of geometry and twin
+   rows, not Gabriel. Option (b) touches his Tensioner part (not its mount). If (a) fails, session 3 should check that
+   with the coordinator before cutting into the Tensioner.
 
-## Next steps (session 2)
-Done: the release model, the design comparison, the fit scan, the bench sheet. Left: a stop design that fits, its
-static angles, and the CAD steps.
-1. **Sear stop, which carries the most energy.** Find out which trigger feature clashes at B(−205.25, 9.75). Run
-   `python docs/trig_stops/fit_scan.py` and look at clearance by trigger angle: the sear only needs its stop once the
-   trigger is past the break, but a fixed pin has to clear every trigger pose. Options, in order of disturbance:
-   - (a) a TPU 95A pad in a pocket in the sear's upper flank, flush with today's outline, with a Ø3 pin moved 0.5 mm
-     out along the contact normal from B(−200.05, 14.44). Sear outline, Gabriel's own part, nothing frozen. Check the
-     sear stress at the pocket (SEAR-7075's FE key 1bed47fb85d23aa3 is the base mesh).
-   - (b) a relief in the trigger halves (7075, his part, ≥ R1.1 corners) to clear an OD 7 sleeve.
-   Size the pad with `stop_designs.solve_sleeve`: the Winkler law applies with the pad thickness as the wall.
-2. **Nut stop.** Start from the lead in §3: Ø3 dowel + TPU OD 7 near B(−192.2, 22.8) (estimate: scan it), with a plate boss up to
-   z ≈ 25.9.
-   - Check the boss against the carriage (PlateSliderV3) and the string's path while cocking. The CAD has them: read
-     their sweep from SolidWorks or a fresh envelope export.
-   - If the boss collides, try a sear edge trim, or the OD 6 sleeve with TPU 95A at the stiff end of its band.
-   - Then rerun TRIG-HW's capture rows at the new 45° open angle (`docs/trigger_hw/hw_twin.py`; TRIG-HW §3 reran
-     them at 51.3 and 51.9). A smaller open angle can change how the string enters the nut when cocking.
-   - Add a first-contact-from-closed check to fit_scan.py before trusting any "best" centre.
-3. Rerun `python docs/trig_stops/release_model.py` (about 2 min). For each chosen sleeve, run
-   `release_model.run(..., stop_curve=...)` with its F(δ) law to confirm the energy method, and add the nut-rebound
-   check (does the nut come back under 20°).
-4. Write the recommended design as CAD steps (hole positions, sizes, sleeve drawing for printing) in this file.
+## Next steps (session 3)
+Done:
+- the release model and its options;
+- the design comparison, with the nut stop recommended and checked: statics, dynamics, energy method, rebound, twin
+  rows;
+- the CAD steps for the nut;
+- the bench sheet.
+
+Left: the sear stop.
+1. **Option (a), sear spring moved.** Find a pin D position and leg whose tip bears on the lobe's lower flank or
+   underside from +2.5° to at least −45°.
+   - Use `trig_hw.leg_contact` with the sear rotated, as `stops_recommended.leg_reach` does.
+   - Match TRIG-HW's 28.1 N·mm closing at the latch (curve in trig_hw.json `sear_spring`).
+   - Keep the coil and leg clear of the trigger sweep, pin C and the Tensioner.
+   - Then rerun `sear_lobe_scan.evaluate((-202.0, 14.5), 6.0)`. Redefine SEAT and the spring envelope in
+     `env_all()`, because the old leg is gone.
+   - Lead L's trim becomes legal only once the leg no longer uses the lobe's top-left corner.
+2. **If (a) fails, option (b).** Scan like `sear_boss_scan.py` with the Tensioner's corner allowed to be relieved.
+   Report the relief as a polygon and the plate boss as for the nut.
+3. For the chosen sear stop:
+   - run `python docs/trig_stops/stops_recommended.py` with REC["sear"] updated (about 1 min);
+   - the dynamic sear angle must stay inside the leg's reach with 1° margin at 600 N, soft end of the TPU band;
+   - recheck the nut stop's clearance to the new sear sweep;
+   - add twin rows (`twin_rows.py`) if the close stop moves.
+4. Write the sear CAD steps in §4, and update the bench sheet line on "soft stops".
 
 ## Reproduce
 ```
-python docs/trig_stops/geom_tables.py      # kinematics tables (seconds)
-python docs/trig_stops/release_model.py    # cases, sensitivity, stiffness sweep (about 2 min)
-python docs/trig_stops/stop_designs.py     # design comparison (seconds)
-python docs/trig_stops/fit_scan.py         # sleeve placement scan (about 3 min)
+python docs/trig_stops/geom_tables.py        # kinematics tables (seconds)
+python docs/trig_stops/release_model.py      # session 1 cases, sensitivity, stiffness sweep (about 2 min)
+python docs/trig_stops/stop_designs.py       # design comparison A-E (seconds)
+python docs/trig_stops/fit_scan.py           # session 1 sleeve placement scan (about 3 min)
+python docs/trig_stops/nut_boss_scan.py      # nut stop on a plate boss (about 1.5 min)
+python docs/trig_stops/sear_lobe_scan.py     # sear lead L (about 1 min)
+python docs/trig_stops/sear_stop_scan.py     # sear stop above the head (about 1 min)
+python docs/trig_stops/sear_boss_scan.py     # same with a boss allowed (seconds)
+python docs/trig_stops/sear_tail_scan.py     # sear stop on the tail (seconds)
+python docs/trig_stops/stops_recommended.py  # design F and lead L end to end, leg reach, rebound (about 1 min)
+python docs/trig_stops/twin_rows.py          # latch twin rows at the new stop angles (3 workers, about 3 min)
 ```
 The BAL-03 inputs (Tp 178.5 N, ex 0.927, k 192.1 N/mm, mu 82.6 g, string term 2.02 g, the follow fit) come from
 p2_pick's family solved at the nut kink 3.5236 (`px2_twin.sims.shot_dynamics` family_setup + simulate, 1 µs

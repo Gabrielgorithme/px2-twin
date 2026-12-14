@@ -90,17 +90,24 @@ def _lk(tab, v, v0=0.0):
 
 
 def run(F0, bolt_gr, k_stop, model="bow", zeta=None, I_sear=None, I_nut=None, k_str=None, m_str=None, t_end=8e-3,
-        k_stop_sear=None, dt=1e-7, stop_curve=None):
+        k_stop_sear=None, dt=1e-7, stop_curve=None, curve_nut=None, curve_sear=None, nut_stop=None, sear_stop=None,
+        e_stop=None):
     """One release. k_stop: linear stop stiffness at the contact (N/m) for both stops (k_stop_sear overrides the
-    sear's). stop_curve: optional callable (pen_m -> force N) replacing the linear spring at both stops."""
+    sear's). stop_curve: optional callable (pen_m -> force N) replacing the linear spring at both stops; curve_nut /
+    curve_sear: the same per stop (they win over stop_curve). nut_stop = (theta_deg, arm_mm), sear_stop = (open_deg,
+    arm_mm): stop angle and contact arm (default: TRIG-HW's pins, INPUTS). e_stop: restitution of the stops (the
+    unloading force is e^2 times the loading force, so the stop gives back e^2 of the energy; None = elastic)."""
     I_n = I_nut or INPUTS["I_nut_kg_m2"]["value"]
     I_s = I_sear or INPUTS["I_sear_kg_m2"]["value"]
     ks = (k_str or INPUTS["k_str_N_per_mm"]["value"]) * 1e3
     m = (m_str or INPUTS["m_str_g"]["value"]) * 1e-3 + bolt_gr * GRAIN_G * 1e-3
-    th_ns = INPUTS["nut_stop"]["theta_deg"] * D2R
-    a_ns = INPUTS["nut_stop"]["arm_mm"] * 1e-3
-    ph_ss = INPUTS["sear_stop"]["open_deg"] * D2R
-    a_ss = INPUTS["sear_stop"]["arm_mm"] * 1e-3
+    th_ns = (nut_stop[0] if nut_stop else INPUTS["nut_stop"]["theta_deg"]) * D2R
+    a_ns = (nut_stop[1] if nut_stop else INPUTS["nut_stop"]["arm_mm"]) * 1e-3
+    ph_ss = (sear_stop[0] if sear_stop else INPUTS["sear_stop"]["open_deg"]) * D2R
+    a_ss = (sear_stop[1] if sear_stop else INPUTS["sear_stop"]["arm_mm"]) * 1e-3
+    cn = curve_nut or stop_curve
+    cs = curve_sear or stop_curve
+    e2 = 1.0 if e_stop is None else e_stop ** 2
     kss = k_stop_sear or k_stop
     Kns = K_NS_CONTACT * (5e-3) ** 2
     zc = ZETA_CONTACT if zeta is None else zeta
@@ -111,8 +118,8 @@ def run(F0, bolt_gr, k_stop, model="bow", zeta=None, I_sear=None, I_nut=None, k_
     e0 = F0 / ks                      # string stretch at latch (m)
     st = {"xb": 0.0, "vb": 0.0}
 
-    def stop_force(pen, k):
-        return stop_curve(pen) if stop_curve else k * pen
+    def stop_force(pen, k, curve=None):
+        return curve(pen) if curve else k * pen
 
     x = F0 / K_STRING_CONTACT
     th = 0.0
@@ -163,9 +170,9 @@ def run(F0, bolt_gr, k_stop, model="bow", zeta=None, I_sear=None, I_nut=None, k_
             Tn -= C * dp
             p_loss += max(0.0, (C - Kns * pen_s) * rate)
         if th > th_ns:
-            Tn -= stop_force((th - th_ns) * a_ns, k_stop) * a_ns
+            Tn -= stop_force((th - th_ns) * a_ns, k_stop, cn) * a_ns * (e2 if thd < 0.0 else 1.0)
         if ph > ph_ss:
-            Ts -= stop_force((ph - ph_ss) * a_ss, kss) * a_ss
+            Ts -= stop_force((ph - ph_ss) * a_ss, kss, cs) * a_ss * (e2 if phd < 0.0 else 1.0)
         return fx / m, Tn / I_n, Ts / I_s, p_loss, (fx if not rigid else F0) * 0.0
 
     res = {"F0_N": F0, "bolt_gr": bolt_gr, "k_stop_N_per_m": k_stop, "model": model}
@@ -204,11 +211,11 @@ def run(F0, bolt_gr, k_stop, model="bow", zeta=None, I_sear=None, I_nut=None, k_
                     sear.update({"done": True, "rebound_omega_rad_s": phd, "E_rebound_J": KEs})
         if nut["done"] and sear["done"]:
             break
-    for d, a, k in ((nut, a_ns, k_stop), (sear, a_ss, kss)):
+    for d, a, k, cv in ((nut, a_ns, k_stop, cn), (sear, a_ss, kss, cs)):
         if d.get("in"):
             pen = d.pop("pk") * a
             d["pen_mm"] = pen * 1e3
-            d["peak_force_N"] = stop_force(pen, k)
+            d["peak_force_N"] = stop_force(pen, k, cv)
         d.pop("in"); d.pop("done")
     res["nut"] = nut
     res["sear"] = sear
