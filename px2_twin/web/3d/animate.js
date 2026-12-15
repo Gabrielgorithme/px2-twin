@@ -585,6 +585,25 @@ export class Animator {
     this.hideCadBolt();
   }
 
+  // TOY-SHELL: Play hands the Animator a one-sample live payload (toy/live_sample.js), mutated in place every frame.
+  // Nothing is rebuilt (usePayload would rebuild the limb rigs and tubes): the hold tables point every id at sample 0.
+  // endLive() puts the timeline's payload and tables back.
+  useLive(live) {
+    if (!this._timeline) this._timeline = { payload: this.payload, src: this.src, gaps: this.gaps };
+    const s = live.samples[0];
+    this.payload = live;
+    this.src = {};
+    for (const k of Object.keys(s.poses || {})) this.src[k] = [0];
+    for (const k of Object.keys(s.shapes || {})) if (s.shapes[k].points_B?.length >= 2) this.src[k] = [0];
+    this.gaps = [];
+  }
+
+  endLive() {
+    if (!this._timeline) return;
+    Object.assign(this, this._timeline);
+    this._timeline = null;
+  }
+
   // CAD-SYNC2: the CAD bolt and its printed fletch (Bolt_B250@B250, BoltFletch, in the CAD since BOLT-VANES) are static
   // CAD bodies at the rest pose. shot.js already draws that bolt, nock groove and vanes from the bolt sim's own meshes
   // and moves it with the payload, so the CAD copies stay hidden (as the twin was before they were in the mesh set).
