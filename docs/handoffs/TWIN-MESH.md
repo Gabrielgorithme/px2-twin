@@ -297,6 +297,26 @@ and no number changed. Tests: `tests/test_drift.py tests/test_drift_classificati
    the CAD lane's own job for a new folder. Moving the record into `data/cad_snapshots/` would change the paths that
    both builds and `px2_twin/twin/test_build.py` pin.
 
+## Session 8 (12-15, 17:30): merge with main
+`git merge main` had conflicts in `tools/fe/beam.py`, the 20 limb beam field metas and `classification.json`. Main's
+TWIN-FE-TIME had changed the same mask line in `beam.py`: rings within `BOUNDARY_TOL_MM` = 0.5 mm of s 0 or s L are in
+the free span. This branch used the mesh set's `tol_linear_mm` (0.05 mm, Decision 19).
+
+| Step | Result | Label |
+|---|---|---|
+| `beam.py` | main's 0.5 mm constant kept, the tol_linear read removed; comment says why | |
+| 20 limb beam fields: took this branch's (12-14 mesh set), then re-exported with the merged `beam.py` (`scratch/export_beam_only.py`) | **byte-identical** to the branch's (git shows no change): on 12-14 the clamp-edge row (s −0.004..−0.039 mm) and the tip ring both sit inside 0.05 mm, so 0.05 and 0.5 mm mask the same vertices | simulated (beam) on CAD mesh |
+| `docs/twin_mesh/field_check_vs_main.py` | 91 fields, 0 fail | |
+| `classification.json` | both 12-14 entries kept (this branch's CAD-SYNC export reference, main's BOW-CAD record) | |
+| `tests/test_drift.py tests/test_drift_classification.py tests/test_fe_export.py tests/test_fe_limb.py` | 255 passed, 4 failed (all `test_fe_limb.py:145`, Decision 14, unchanged) | |
+| `tests/test_line_endings.py tests/test_twin_consistency.py tests/test_cad_sync.py` | 44 passed (14.6 min) | |
+
+### Decisions (session 8)
+24. **Main's 0.5 mm tolerance replaces Decision 19's 0.05 mm one.** Both mean the same thing (a ring at the edge is in the
+   free span). Main's is already audited, and it covers the 12-14 rows. On this mesh the two give identical output, so
+   keeping one rule disturbs the least. Alternative: keep the per-set read. Rejected because it would undo TWIN-FE-TIME's
+   right-limb tip fix (ring at L ± 0.03 mm still fits in 0.05, but with less margin against pose noise).
+
 ## Next steps
 None: the task's acceptance is met (session 6). Left for others: Decision 14 (`tests/test_fe_limb.py:145`),
 queued by the coordinator 12-15 as a check whether CAD-TOUCH's reshape changes any limb result.
