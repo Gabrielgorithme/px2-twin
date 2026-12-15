@@ -10006,6 +10006,353 @@
     }
    ],
    "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
+  },
+  "StopDowel3x24": {
+   "file": "Components/StopDowel3x24.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 1.300178,
+   "volume_mm3": 168.8543,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     -1.5,
+     -12.0,
+     -1.5
+    ],
+    [
+     1.5,
+     12.0,
+     1.5
+    ]
+   ],
+   "read_s": 0.11,
+   "instances": [
+    {
+     "name": "A. Slider-1/StopDowel3x24-1",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -202.50003,
+      0.0,
+      14.18
+     ]
+    },
+    {
+     "name": "A. Slider-1/StopDowel3x24-2",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -192.00003,
+      0.0,
+      22.4
+     ]
+    },
+    {
+     "name": "A. Slider-1/StopDowel3x24-4",
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -208.00003,
+      0.0,
+      12.0
+     ]
+    }
+   ],
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: STOPS-CAD's new parts, registry copied from run2/STOPS-CAD; STOPS-CAD re-ran the latch rows)"
+  },
+  "SearSpringSpacerA": {
+   "file": "Components/SearSpringSpacerA.SLDPRT",
+   "config": "Default",
+   "material": "PET",
+   "mass_g": 0.097405,
+   "volume_mm3": 68.5953,
+   "density_g_cm3": 1.42,
+   "com_mm": [
+    2.8375,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -2.5,
+     -2.5
+    ],
+    [
+     5.675,
+     2.5,
+     2.5
+    ]
+   ],
+   "read_s": 0.11,
+   "instances": [
+    {
+     "name": "A. Slider-1/SearSpringSpacerA-1",
+     "transform": [
+      -0.0,
+      1.0,
+      0.0,
+      0.8371691,
+      0.0,
+      0.54694414,
+      0.54694414,
+      0.0,
+      -0.8371691,
+      -208.00003,
+      -5.5,
+      12.0
+     ]
+    }
+   ],
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: STOPS-CAD's new parts, registry copied from run2/STOPS-CAD; STOPS-CAD re-ran the latch rows)"
+  },
+  "SearSpringSpacerB": {
+   "file": "Components/SearSpringSpacerB.SLDPRT",
+   "config": "Default",
+   "material": "PET",
+   "mass_g": 0.009011,
+   "volume_mm3": 6.3458,
+   "density_g_cm3": 1.42,
+   "com_mm": [
+    0.2625,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -2.5,
+     -2.5
+    ],
+    [
+     0.525,
+     2.5,
+     2.5
+    ]
+   ],
+   "read_s": 0.13,
+   "instances": [
+    {
+     "name": "A. Slider-1/SearSpringSpacerB-1",
+     "transform": [
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -208.00003,
+      5.5,
+      12.0
+     ]
+    }
+   ],
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: STOPS-CAD's new parts, registry copied from run2/STOPS-CAD; STOPS-CAD re-ran the latch rows)"
+  },
+  "NutStopSleeve": {
+   "file": "Components/NutStopSleeve.SLDPRT",
+   "config": "Default",
+   "material": "Rubber",
+   "mass_g": 0.276814,
+   "volume_mm3": 276.8136,
+   "density_g_cm3": 1.0,
+   "com_mm": [
+    5.3,
+    0.0,
+    0.0
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -3.25,
+     -3.25
+    ],
+    [
+     10.6,
+     3.25,
+     3.25
+    ]
+   ],
+   "read_s": 0.14,
+   "instances": [
+    {
+     "name": "A. Slider-1/NutStopSleeve-1",
+     "transform": [
+      -0.0,
+      1.0,
+      0.0,
+      0.8371691,
+      0.0,
+      0.54694414,
+      0.54694414,
+      0.0,
+      -0.8371691,
+      -192.00003,
+      -5.3,
+      22.4
+     ]
+    }
+   ],
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: STOPS-CAD's new parts, registry copied from run2/STOPS-CAD; STOPS-CAD re-ran the latch rows)"
+  },
+  "SearStopSleeve": {
+   "file": "Components/SearStopSleeve.SLDPRT",
+   "config": "Default",
+   "material": "Rubber",
+   "mass_g": 0.220747,
+   "volume_mm3": 220.7474,
+   "density_g_cm3": 1.0,
+   "com_mm": [
+    4.15372,
+    0.49676,
+    0.0
+   ],
+   "box_mm": [
+    [
+     0.0,
+     -2.85,
+     -3.25
+    ],
+    [
+     8.35,
+     3.65,
+     3.25
+    ]
+   ],
+   "read_s": 0.18,
+   "instances": [
+    {
+     "name": "A. Slider-1/SearStopSleeve-1",
+     "transform": [
+      0.0,
+      1.0,
+      -0.0,
+      0.61566148,
+      0.0,
+      0.78801075,
+      0.78801075,
+      -0.0,
+      -0.61566148,
+      -202.50003,
+      -5.5,
+      14.18
+     ]
+    }
+   ],
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: STOPS-CAD's new parts, registry copied from run2/STOPS-CAD; STOPS-CAD re-ran the latch rows)"
+  },
+  "HK0608": {
+   "file": "Bearings/HK0608.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 3.096354,
+   "volume_mm3": 402.1239,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    -0.0,
+    0.0,
+    4.0
+   ],
+   "box_mm": [
+    [
+     -5.0,
+     -5.0,
+     0.0
+    ],
+    [
+     5.0,
+     5.0,
+     8.0
+    ]
+   ],
+   "cylinders": [
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "read_s": 0.41,
+   "instances": [
+    {
+     "name": "A. Cam-1/HK0608-1",
+     "transform": [
+      -0.99573759,
+      0.09223156,
+      -1.73e-06,
+      -0.09223156,
+      -0.99573759,
+      -1.6e-07,
+      -1.74e-06,
+      0.0,
+      1.0,
+      -65.09115,
+      84.91321,
+      19.40028
+     ]
+    },
+    {
+     "name": "MirrorA. Cam-3/HK0608-1",
+     "transform": [
+      -0.99573759,
+      -0.09223156,
+      -1.73e-06,
+      -0.09223156,
+      0.99573759,
+      -1.6e-07,
+      1.74e-06,
+      0.0,
+      -1.0,
+      -65.09116,
+      -85.01321,
+      27.40028
+     ]
+    }
+   ],
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE (read only: BOW-CAD's bearing, checked by BOW-CAD's tip-mass row)"
   }
  },
  "updated": "2026-12-15"

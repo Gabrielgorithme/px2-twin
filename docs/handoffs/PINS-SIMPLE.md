@@ -91,5 +91,12 @@ tasks' refusals (cam, plates, Tensioner, STOPS-CAD parts).
 6. **I8's limit is the TRIG-HOLD rest angle (−0.67°), not the spec's "rest ≥ −1.0°".** Why: −1.0° is TRIG-HW's
    older limit. The current bench sheet's never-past limit is 25° down = −0.67°, because creep passes 4° beyond
    −0.74° (TRIG-HOLD). Writing −1.0° would loosen a rule TRIG-HOLD tightened.
+8. **The twin's CAD reference now also holds six parts other tasks drew.** Those parts are StopDowel3x24,
+   NutStopSleeve, SearStopSleeve, SearSpringSpacerA and SearSpringSpacerB (STOPS-CAD) and HK0608 (BOW-CAD). This task's
+   CAD read is the newest record, and the live CAD has those parts, so `tests/test_cad_sync.py` needs them in the
+   registry and the reference. I copied STOPS-CAD's registry change verbatim (`git diff main run2/STOPS-CAD`, so the
+   merge is identical) and accepted only those six parts, by name. Their groupmates are not refreshed, so the guard
+   still flags STOPS-CAD's moved SearSpring and the other tasks' refusals. Alternative: leave the tests failing until
+   STOPS-CAD merges. Rejected because nothing in either branch would add the read.
 7. **Idea 6 (gap 4.5, stock 3-coil spring) not applied:** no stock spring found in his sources (one search). See
    the summary.
