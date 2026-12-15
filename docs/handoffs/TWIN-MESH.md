@@ -284,6 +284,19 @@ Tests (session 6): `tests/test_line_endings.py tests/test_twin_consistency.py te
    pinned references (mesh id `px2_2026-12-14` in `index.json`, `tests/test_fe_export.py` `FINAL`, the cam record test,
    listed old vs new in the tables above).
 
+## Session 7 (12-15, 15:33): drift classification
+The orchestrator's tests failed on `tests/test_drift.py`. All 5 failures had the same cause, exit code 3 (STALE): the
+cam mass record folder `data/cad_exports/2026-12-14_TWIN-MESH_cam` that this branch added was not classified in
+`data/cad_snapshots/classification.json`. I added its `exports` entry, worded like TWIN-1C's: drift does not read it,
+`px2_twin.twin.build` reads it for p2_pick and p2_sized, and it has no `mass_properties.json`. No test was edited
+and no number changed. Tests: `tests/test_drift.py tests/test_drift_classification.py` **150 passed**;
+`tests/test_line_endings.py tests/test_twin_consistency.py tests/test_cad_sync.py` **44 passed**.
+
+### Decisions (session 7)
+23. **Classify the new export rather than pass `--allow-stale` or move the record.** The STALE message names this as
+   the CAD lane's own job for a new folder. Moving the record into `data/cad_snapshots/` would change the paths that
+   both builds and `px2_twin/twin/test_build.py` pin.
+
 ## Next steps
 None: the task's acceptance is met (session 6). Left for others: Decision 14 (`tests/test_fe_limb.py:145`),
 queued by the coordinator 12-15 as a check whether CAD-TOUCH's reshape changes any limb result.
