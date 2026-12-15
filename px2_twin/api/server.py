@@ -32,6 +32,10 @@ async def _lifespan(_app: FastAPI):
 
         SERVICE.warm_in_background(DEFAULT_BUILD)
     yield
+    # TOY-SHOT-REF: the background bolt grid stops with the server (between two bolts)
+    from px2_twin.twin import toy_shot_pack
+
+    toy_shot_pack.stop_background()
 
 
 app = FastAPI(title="PX2 Digital Twin", version="0.1.0", lifespan=_lifespan)
@@ -253,9 +257,16 @@ def twin_latch_geometry(build: str = DEFAULT_BUILD):
 
 
 @app.get("/api/twin/toy_pack")
-def twin_toy_pack(build: str = DEFAULT_BUILD, part: str = "cocking"):
+def twin_toy_pack(build: str = DEFAULT_BUILD, part: str = "cocking", bolt_gr: str | None = None,
+                  ea_kN: float | None = None):
     """TOY-TAB: Play mode's tables for the build (px2_twin.twin.toy_pack), baked once per build from its own sims and
-    cached beside the build cache. 409 with the column, its bound and its measured error when a column misses T-grid."""
+    cached beside the build cache. 409 with the column, its bound and its measured error when a column misses T-grid.
+
+    TOY-SHOT-REF: ``part=shot&bolt_gr=<whole grains 100-600 | dry>`` (``ea_kN``: optional, the build's EA by default,
+    one of the twin's allowed values) is the shot sim's own baked run for that bolt (px2_twin.twin.toy_shot_pack);
+    202 while the build warms; the first request of a build starts the bolt grid in the background."""
+    if part == "shot":
+        return _toy_shot(build, bolt_gr, ea_kN)
     import px2_twin.toy.toy_latch  # noqa: F401  (TOY-LATCH-TAB: registers part=latch)
     from px2_twin.twin.toy_pack import ToyPackRefused, get_pack
 
@@ -265,6 +276,27 @@ def twin_toy_pack(build: str = DEFAULT_BUILD, part: str = "cocking"):
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except (FileNotFoundError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+def _toy_shot(build: str, bolt_gr: str | None, ea_kN: float | None):
+    from px2_twin.twin.build import list_builds, load_definition
+    from px2_twin.twin.service import NotReady, validate_request
+    from px2_twin.twin.toy_shot_pack import packs
+
+    if build not in list_builds():
+        raise HTTPException(status_code=400, detail=f"unknown build {build!r}; known: {list_builds()}")
+    if bolt_gr is None:
+        raise HTTPException(status_code=400, detail="part=shot needs bolt_gr: whole grains 100-600, or dry")
+    dry = bolt_gr.strip().lower() == "dry"
+    try:
+        g, ea = validate_request(None if dry else float(bolt_gr), dry, ea_kN, load_definition(build))
+        body, status = packs().get(build, g, ea)
+    except NotReady as exc:
+        return JSONResponse(status_code=202, content={"status": "warming", "build": exc.build,
+                                                      "progress": exc.progress, "retry_after_s": 2})
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return Response(content=body, media_type="application/json", headers={"X-Toy-Shot-Cache": status})
 
 
 _KNOB_EYE: dict | None = None
