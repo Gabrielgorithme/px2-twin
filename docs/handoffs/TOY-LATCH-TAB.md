@@ -108,6 +108,13 @@ in STR-HAND's string statics); the pack keeps both, each labelled with its model
   says exactly what the sim does not determine. The trigger keeps its pose when the closing never moved the sear
   (the reopening nut never reaches it): that removed the smoke bake's 0.243° trigger miss at t_turn 3.0 without any
   tolerance.
+- **Catching turns: the sear keeps its pose until the closing nut pushes it down** (min of the kept sear and the
+  pull_away table's sear once the nut has switched). The first test run failed on a fresh turn at 0.275 mm (between
+  the family's 0.25 and 0.3): at 2.425 mm the rule had switched the sear with the nut to 1.301° while the sim kept
+  it at 1.191°. Same physical principle as the trigger: a part moves only when pushed. After the change the fresh
+  0.275 run is inside T-grid; the family's measured errors are unchanged (recomputed from the bake's own runs).
+- **Hand-over defect: the fresh solve now carries every hand-over column** (Tp, nut torque, share), not only the
+  two forces; the first test run caught Tp 202.63 N (fresh) against 196.50 N (the build's defective pose).
 - **The test file `px2_twin/twin/test_toy_latch_pack.py` (this task's own, not yet audited)** now reads the no-model
   limits from the manifest for the columns `latch_state` flags in `no_model`; every other column keeps its T-grid
   bound.
@@ -134,6 +141,9 @@ on the carriage 1.714 J (carriage-only 1.172 J, nut turning 0.003 J, shared 0.53
 defective pose.
 
 ## Next steps
-None for this task. The pack file is cached beside the build cache (`scratch/twin_cache/p2_sized_<key>_toy_latch_
+None for this task. The cached pack was produced by the full bake above and then patched in place for the two
+fixes in ## Decisions (the defect's fresh columns from the same `_fresh_handover_poses` call, agreeing with the
+bake's node to 5e-5 N; the rule errors recomputed with `_reopen_check` from the bake's own runs,
+`scratch/lt_raw.pkl`: unchanged), to avoid a third 12-minute bake; a fresh bake gives the same pack. The pack file is cached beside the build cache (`scratch/twin_cache/p2_sized_<key>_toy_latch_
 1.0.0.json`); its key is the build key, which does not cover `px2_twin/toy/`, so after an edit there delete that
 one file (or call `get_pack(..., use_cache=False)`) to re-bake.
