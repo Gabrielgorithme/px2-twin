@@ -99,6 +99,7 @@ export async function enterPlay(api) {
   let raf = 0;
   let pendingTarget = null;
   let slowed = false;
+  let shownTime = "time 1×";
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = lastT === null ? 0 : Math.min(MAX_FRAME_S, (now - lastT) / 1000);
@@ -120,7 +121,8 @@ export async function enterPlay(api) {
       core.step(n);
       acc -= n * core.h;
     }
-    $("toy-chip-time").textContent = slowed ? "time 1× (slowed: frame cap)" : "time 1×";
+    const tt = slowed ? "time 1× (slowed: frame cap)" : "time 1×";
+    if (tt !== shownTime) $("toy-chip-time").textContent = shownTime = tt;
     render(Math.min(1, acc / core.h), false);
   }
 

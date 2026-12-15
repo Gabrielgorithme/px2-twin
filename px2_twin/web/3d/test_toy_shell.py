@@ -133,7 +133,7 @@ def test_default_unchanged_and_play_mode(twin_server):
         assert not [u for u in off["res"] if "/toy/" in u or "toy_pack" in u], off["res"]
         assert off["toyEls"] == 0 and off["play"] is None and off["rowShown"] and off["link"]
         assert off["animPayloadIsTimeline"]
-        assert not [k for k in off["keys"] if re.search("toy|live|play", k, re.I)], off["keys"]
+        assert not [k for k in off["keys"] if re.search(r"toy|live|^play$", k, re.I)], off["keys"]
         for k in ("setU", "setSample", "sampleIndex", "uOfFrame", "playback", "anim", "draw"):
             assert k in off["keys"], k
 
@@ -204,6 +204,8 @@ def test_default_unchanged_and_play_mode(twin_server):
         # ------------------------------------------------------------ 4. poses at 10 angles
         lever_m = c.js("JSON.parse(JSON.stringify(PX2V.toy.linkage))")
         base_shapes = c.js("JSON.parse(JSON.stringify(PX2V.S.payload.samples[0].shapes))")
+        base_poses = c.js("JSON.parse(JSON.stringify(PX2V.S.payload.samples[0].poses))")
+        base_tag = c.js("[PX2V.S.payload.samples[0].phase, PX2V.S.payload.samples[0].segment]")
         rows = c.js("""(() => {
             const L = PX2V.toy.linkage, out = [];
             const angles = [L.lo, 12.5, 20, 28.75, L.catchDeg + 0.5, 50, 75.25, 100, 125.5, L.hi];
@@ -286,4 +288,15 @@ def test_default_unchanged_and_play_mode(twin_server):
             live = _place_rigid(P[pid], ref)
             worst["drawn"] = max(worst["drawn"], *(math.dist(d_, l_) for d_, l_ in zip(drawn, live)))
     assert ranges == {"straight", "stow"}, ranges
-    assert all(v < TOL_MM for v in worst.values()), worst
+    # at the stow stop Play's linkage puts lever, midarm and carriage where the timeline's rest sample has them
+    # (stow_kinematics' stowed pose, the same convention and sign): model against model, at the same state
+    assert base_tag == ["return", "rest"], base_tag
+    r0 = rows[0]
+    assert r0["th"] == lever_m["lo"]
+    for pid, ref in (("lever", [(R, 0.0), (grip, 0.0)]), ("midarm", [(0.0, 0.0), (L, 0.0)]), ("carriage", [(0.0, 0.0), (30.0, 10.0)])):
+        a_ = _place_rigid(r0["poses"][pid], ref)
+        b_ = _place_rigid(base_poses[pid], ref)
+        worst["rest_vs_timeline"] = max(worst.get("rest_vs_timeline", 0.0), *(math.dist(x_, y_) for x_, y_ in zip(a_, b_)))
+    print("TOY-SHELL worst (mm):", json.dumps(worst), "| strip/row px:", on["stripH"], on["rowH"],
+          "| lever deg: start", th0, "mouse", th1, "touch", after_touch["x"])
+    assert all(v < TOL_MM for v in worst.values()), worst  # rest_vs_timeline: far inside T-state (0.1 %, floor 0.02 mm)
