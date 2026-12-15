@@ -7,8 +7,9 @@
 //     point about the pivot, minus the offset measured at the grab, is the target (so the grab point stays under the
 //     cursor);
 //   - seen edge-on (|ray . Y| < EDGE_ON), the screen-space tangent of the grab point's circle is used instead.
-// The target goes to the core as events (grab, ramp per frame, release); `drive` is the one function TOY-LEVER swaps
-// when the lever gets the hand model (here it only forwards the target: the core's lever follows it directly).
+// The target goes to the core as events (grab, one ramp per frame, release): the hand only ever gives a target, it
+// never writes the lever's state. What the lever does with the target is core.js `followHand` (here: follows it
+// directly), the one function TOY-LEVER swaps for the hand model (leverModel({ hand })).
 
 import * as THREE from "three";
 

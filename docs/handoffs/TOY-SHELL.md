@@ -1,0 +1,116 @@
+# TOY-SHELL: Play mode, step 2 (the mode's shell)
+
+## In plain words
+
+There is now a **Play** mode in the twin. Open it with `?play=1` in the address, or with the new **Play** link in
+More > Modes. In Play the timeline bar at the bottom is replaced by a strip of the same height that says what is
+going on (who holds the lever, the lever angle, "bow: not moving yet", latch, time, bolt; a small "?" explains the
+rest on a click). You can grab the cocking lever with the mouse or a finger and drag it anywhere between the stow
+stop (7.0°) and the rear stop (139.7°). The lever, the midarm and the carriage follow it exactly as the linkage
+dictates. The camera does not orbit while you drag, and orbits again as soon as you let go. Nothing pushes back yet:
+the lever stays where you leave it, and the bow (limbs, string, cams, latch) stays at rest. Forces, snap-back and the
+trigger are the next steps. "Timeline" on the strip goes back to the timeline at the point you left it.
+
+**Without `?play=1` the default view is unchanged**: the page loads no toy file, has no toy element, and `PX2V`
+keeps exactly its keys (Play only adds `PX2V.toy` and `PX2V.applyLive`, and only once entered). The only visible
+addition to the default page is the Play link in More > Modes, which the acceptance asks for.
+
+## What was built
+
+| File | What |
+|---|---|
+| `px2_twin/web/3d/toy/core.js` | The toy's clock: `ToyCore` (fixed substep h, `step(n)` only, step-stamped input events, stable queue, recorded log, `replay`, bit-exact `firstDifference`), the lever sub-model (geometry only: `followHand`). Imports nothing; no DOM, no three.js, no wall clock. |
+| `toy/linkage.js` | Lever angle → lever, midarm, carriage poses (contract convention). Straight slots: closed form; stow range: the toy pack's `stow` table (stow_kinematics) read in reverse by `lever_deg`. |
+| `toy/live_sample.js` | The one live sample in the contract's format, built once from the timeline's rest sample and mutated in place. |
+| `toy/input.js` | Grab: capture-phase `pointerdown` on `#view`, hit test with the viewer's `pickAt` on the lever's nodes, orbit off + pointer capture during the drag, target angle from the cursor ray on the XZ plane through the grab point (screen tangent when edge-on). |
+| `toy/mode.js` | Enter / leave, the strip, the frame loop (rAF only while Play is on; frame time accumulated, whole 50 µs substeps, one ramp event per frame, interpolated draw, redraw only when the lever moved), `PX2V.toy`. |
+| `toy/toy.css` | The strip's layout, loaded only in Play; chips are the existing `.badge`, buttons the existing `.va-ib`. |
+| `toy/core_test.html` | Bare page: loads only `core.js`, runs a scripted session, writes JSON. |
+| `test_toy_shell.py` | The tests below. |
+
+`PX2V.toy`: `state()`, `step(n)`, `events()`, `grab(part, angle)`, `target(part, angle)`, `release(part)`,
+`reset(name)`, plus `replayCheck()`, `placement()`, `sample()`, `leave()` for the tests.
+
+## Hooks added to existing files
+
+| File | Lines (branch) | What | Why |
+|---|---|---|---|
+| `px2_twin/web/3d/viewer.js` | 18 | `v1Frame` added to the `cycle.js` import | applyLive reads the live sample with the timeline's own reader |
+| `px2_twin/web/3d/viewer.js` | 1493-1513 | `applyLive(payload)` and `enterPlay()` beside `setU` (setU untouched) | Animator + overlays drawn from the live sample, index 0, no blend; the only `import("./toy/mode.js")` |
+| `px2_twin/web/3d/viewer.js` | 3415-3420 | end of `boot()`: the Play link's click enters Play in place; `?play=1` enters Play | the two ways in; nothing runs without them |
+| `px2_twin/web/3d/animate.js` | 588-606 | `Animator.useLive(live)` / `endLive()` | point the Animator at the one-sample payload without rebuilding rigs or tubes (no `usePayload` per frame); put the timeline back |
+| `px2_twin/web/3d/cycle.js` | 399 | `v1Frame` exported (one word) | same frame reader for the live sample |
+| `px2_twin/web/3d/ws_v/a/index.html` | 65 | `<a id="va-play-link" href="?build=p2_sized&play=1">Play</a>` in More > Modes | the Play link (works as a plain link too) |
+
+Not touched: `setU`, `PRESERVE_BUFFER_FLAGS` (no flag added), `test_perf.py` and its limits.
+
+## Options added
+
+- `?play=1`: not remembered (a URL flag), opens the page in Play.
+- More > Modes > **Play**: enters Play in place (the timeline's u is kept for the way back); without script it is the
+  same `?play=1` link.
+
+The default view is unchanged (tested: no `/toy/` or `toy_pack` request, no `[id^=toy]`/`[class*=toy]` element,
+`PX2V` keys identical, `Animator.payload` is the timeline's, timeline row shown; `test_perf.py` run green, limits
+untouched).
+
+## Test record
+
+`python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py px2_twin/web/3d/test_perf.py -q`:
+see the result block of this session. Numbers from the development run (same test, own server, p2_sized):
+
+| Check | Value | Basis |
+|---|---|---|
+| Drawn lever / midarm / carriage (mesh matrix × CAD-pose point) vs `cycle.place_rigid` of the live pose, 10 angles 7.0-139.7° | ≤ 6.4e-14 mm (bound 1e-6) | simulated (geometry), computed in the test |
+| Live lever pose vs pivot + radius at -θ (crank and grip radius) | 0.0 mm | same |
+| Straight-slot closure vs the sims' closure (`toy_pack.lever_closure` from the page's rear-pin x) | ≤ 8.6e-14 mm | same |
+| Stow range midarm / carriage vs the stow table read in the test | ≤ 1.4e-14 mm | simulated (stow_kinematics table), T-grid of the pack applies |
+| Play at the stow stop vs the timeline's rest sample (lever, midarm, carriage) | 1.8e-15 mm | model against model, same state (T-state: 0.1 %, floor 0.02 mm) |
+| Strip height vs timeline row height | 52 = 52 px | measured in the page |
+| Mouse drag | lever 7.0° → 68.9°, orbit off during, on after, camera unmoved, nothing selected | measured in the page |
+| Touch drag | lever 68.9° → 21.0°, orbit restored | measured in the page |
+| Replay of the recorded mouse + touch session | bit-identical | |
+| Core page | 2.4 s wall (bound 30 s); chunked `step()` = one `step(N)` bit for bit; replay bit-identical; a 1e-15 relative change in one ramp is detected | |
+
+## Decisions
+
+1. **Rest state = the timeline's first sample (return.rest).** Play's live sample copies every pose and shape from
+   it (basis `held`) and replaces lever, midarm and carriage. Alternative: start at the catch or "cocked" (later
+   tasks, TOY_PLAN section 4 "Reset ... starting points"). Rest is what "Reset" means in the plan and is the
+   stow stop of the linkage; the test shows the two agree to 1.8e-15 mm there.
+2. **Stow range from the toy pack's stow table, straight slots closed form.** Between the stow stop (7.0°) and the
+   catch (32.0°) the carriage tilts on the stow arc: its pose is not a closed form of the lever angle (stow_pose
+   itself bisects). Linear reading of TOY-TAB's audited `stow` table (84 rows, T-grid met) is used there, marked
+   `simulated` with that source; from the catch to the rear stop the closed form (exact inverse of the sims'
+   closure) is used, marked `assumed` (design geometry). Alternative: port the stow arc bisection to JS (more code
+   for a range the table already meets T-grid in). The linkage needs the pack's manifest anyway (qx, qz, zR are not
+   in the contract's part geometry), so Play fetches `/api/twin/toy_pack` on entry.
+3. **The Animator is pointed at the live payload by two new methods (`useLive`/`endLive`)** that swap its payload
+   and hold tables, instead of `usePayload` (which rebuilds limb rigs and tubes) or poking its fields from the toy
+   code. 19 additive lines in `animate.js`; the timeline path is not touched.
+4. **`applyLive` does not change `S.cur`**: the timeline's sample stays the viewer's current sample, so leaving Play
+   is `setU(u0)` and everything (read-out, effort, FE, workstation windows) is back as it was. Consequence, stated:
+   in Play the workstation windows, the read-out and the colour views still show the timeline sample Play was
+   entered from; the frame hooks are not run from Play. Wiring them to the live sample is for the steps that make
+   forces live.
+5. **The live sample has no forces and no contacts** (a `missing` entry says why): drawing the rest sample's forces
+   on a moved lever would show numbers that are not true there.
+6. **Grab target keeps the grab point under the cursor**: the angle offset between the grabbed point and the crank
+   line is measured at the grab, so grabbing the grip or the plate gives the same feel. Edge-on (|ray·Y| < 0.2) the
+   screen tangent of the grabbed point's circle is used.
+7. **Hand input as ramp events**: one `ramp` event per frame (from, to, n substeps) instead of n `target` events,
+   so a recorded second of play is ~60 events, not 20 000; the core interpolates inside the step, identically on
+   replay.
+8. **Play link enters in place** (click handler in `viewer.js`), so leaving restores the u the timeline had; as a
+   plain link it is `?play=1`.
+9. **Drawing only when the lever moved**: the frame loop runs while Play is on, but re-places and redraws only when
+   the drawn angle or the holder changed (a phone at rest does not render 60 frames a second).
+10. Package installed: `jsonschema` (the test validates the live sample against
+    `docs/core/cycle_contract.schema.json`).
+
+## Assumed values introduced
+
+- `EDGE_ON = 0.2` (input.js): below this |cos| between the view ray and the lever plane normal, the screen tangent
+  is used. A UI choice, not physics.
+- `MAX_SUBSTEPS_PER_FRAME = 2000`, `MAX_FRAME_S = 0.1` (mode.js): the frame cap (0.1 s of toy time per frame); past
+  it the clock slows and the time chip says so. The lever substep 50 µs is the plan's (TOY_PLAN section 5).
