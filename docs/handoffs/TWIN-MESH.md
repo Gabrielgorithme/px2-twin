@@ -262,6 +262,10 @@ own k = Lsim / Lcad. The session-5 run that measured 15-17.5 mm was made right a
 output file was not kept (the copy in `audit_out` was the 12-13 one), so its cause can no longer be read. No simulated
 number changed, and no patch placement was edited.
 
+Tests (session 6): `tests/test_line_endings.py tests/test_twin_consistency.py tests/test_cad_sync.py` **44 passed**
+(one run, 7 min, warm cache); `px2_twin/web/3d/test_limb_root_twin.py::test_limb_root_twin_browser` passed (alone);
+`tests/test_fe_limb.py tests/test_fe_export.py` 105 passed, 4 failed (line 145, Decision 14).
+
 ### Decisions (session 6)
 19. **Edge tolerance = the mesh set's own `tol_linear_mm`, read from its `parts.json`** (0.05 mm on every set so far),
    not a constant in `beam.py`: the reason for the tolerance is the mesher's placement accuracy, so it follows the set.
