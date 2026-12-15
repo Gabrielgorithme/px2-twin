@@ -4011,6 +4011,23 @@
     "README.md of the 3D viewer and docs/twin/HOWTO.md describe Play (URL flag, controls, what each marker means, how to run its tests); docs/handoffs/TOY-POLISH.md with a plain summary first, the options added, the statement that the default view is unchanged, and ## Decisions.",
     "Haptic tick: off by default; with `?haptic=1` on a device that has `navigator.vibrate`, the catch and the break each call it once (test with a stub), and never on a device without it or with the option off."
    ]
+  },
+  {
+   "id": "PERF-FLAKE",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py",
+   "title": "Twin FE on/off speed check: steady it (or fix a real slowdown) without changing its 1.15 limit",
+   "spec": "run2/specs/PERF-FLAKE.md",
+   "acceptance": [
+    "fe_on_vs_off distribution on main reported (>=5 runs), cause named",
+    "if a real slowdown: fixed, measured before/after",
+    "if noise: >=10 runs under load all within the unchanged 1.15 limit, and an injected 20 % FE-on slowdown still fails",
+    "no limit in perf_baseline.json changed, test not skipped or marked flaky"
+   ],
+   "effort": "high"
   }
  ]
 }
