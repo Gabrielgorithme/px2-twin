@@ -52,6 +52,9 @@ def pytest_configure(config):
 
 def pytest_collection_modifyitems(config, items):
     ids = slow_ids()
+    extra = os.environ.get("PX2_SLOW_EXTRA")     # the run's own list of newer slow tests (run2.py, merge_quick_budget_s)
+    if extra:
+        ids |= slow_ids(extra)
     if not ids:
         return
     for item in items:
