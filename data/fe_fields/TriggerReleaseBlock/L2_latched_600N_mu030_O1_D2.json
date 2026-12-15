@@ -3,10 +3,10 @@
  "version": "1.1",
  "part": "TriggerReleaseBlock#1",
  "mesh_set": "px2_2026-12-14",
- "glb_sha256": "15cf13fd9dffec098bb0790ade61b7c1f043fd59c08b112051f4952db99519e8",
- "n_vertices": 1320,
+ "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
+ "n_vertices": 242,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "4d961e7b151aad4c7745471a98d7606b1cfaa48ed4a3768ad05d4672709d35ce",
+ "vertices_sha256": "33f6ac85e7c4247177e7e3eea3eaa35b84b5572882ca693d9c00c23a4f35d1ec",
  "load_case": "L2_latched_600N_mu030_O1_D2",
  "case_group": "latched",
  "load_applied": "latched 600 N mu=0.30 trigger service: N_st=380.3 N as fe.force on the roller patch at CONTACT_ST_B (+366.5, 0, -101.5 N), balanced by the finger pull on the front groove; pivot pin held at |y|>=5.5 mm (FE-TRIG sub_trigger)",
@@ -48,22 +48,24 @@
    -1.71,
    -0.323
   ],
-  "twin_vm_MPa": 214.12,
-  "twin_u": 0.4257,
+  "twin_vm_MPa": 179.05,
+  "twin_u": 0.356,
   "twin_at_B": [
-   -197.612,
-   0.093,
-   -1.152
+   -197.96,
+   -1.71,
+   -0.322
   ],
-  "sampling": "vertex",
-  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+  "sampling": "surface_point",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
+  "nearest_vertex_vm_MPa": 18.88,
+  "nearest_vertex_dist_mm": 1.791
  },
  "part_max": {
-  "vm_MPa": 214.12,
+  "vm_MPa": 111.76,
   "at_B": [
-   -197.612,
-   0.093,
-   -1.152
+   -197.582,
+   -3.5,
+   -1.098
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -73,18 +75,18 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.131,
-  "peak_gap_mm": 1.884,
-  "peak_surface_dist_mm": 0.0112,
+  "nearest_vertex_to_fe_peak_mm": 1.791,
+  "peak_gap_mm": 0.0,
+  "peak_surface_dist_mm": 0.0005,
   "element_size_at_peak_mm": 0.277,
-  "peak_within_one_element": false,
-  "peak_value_diff_pct": 19.35,
-  "peak_value_within_5pct": false,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -0.2,
+  "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 14,
-  "n_surface_points": 1316,
-  "max_rel_diff_pct": 0.26,
-  "p95_rel_diff_pct": 0.26,
+  "n_matching_points": 6,
+  "n_surface_points": 236,
+  "max_rel_diff_pct": 0.0,
+  "p95_rel_diff_pct": 0.0,
   "median_vertex_to_fe_mm": 0.0,
   "max_vertex_to_fe_mm": 0.052
  }

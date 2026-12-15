@@ -3,10 +3,10 @@
  "version": "1.1",
  "part": "LimbClamp_Lower#1",
  "mesh_set": "px2_2026-12-14",
- "glb_sha256": "15cf13fd9dffec098bb0790ade61b7c1f043fd59c08b112051f4952db99519e8",
- "n_vertices": 4829,
+ "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
+ "n_vertices": 1654,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "fcd6114cbfaa2ab60ac2676d4839406e9ce79237491b9288c8447dd3a689c68a",
+ "vertices_sha256": "8850827a2ceae81f275bcf9732c6de05db64ea87b2b650c3a2c9a3e00207f5dd",
  "load_case": "shot_peak_154gr_E40_c_assembly",
  "case_group": "shot_peak",
  "load_applied": "clamp_N 1985.0 N total (992.5 N per clamp) at brace 154 gr E40 (c), self-equilibrating 3-body assembly: 6X25 steel pin contact + bolted ExtLimbClamp (two M3 ties) + split-face contact (100 % load through pin)",
@@ -45,38 +45,19 @@
    ],
    "note": "sharp 90 deg CAD corner (628.5 -> 739.3 -> 818.3 MPa from h 0.25 -> 0.14 -> 0.09 mm): singular, masked #ff00ff and excluded from finite margins",
    "vertices": [
-    2503,
-    2504,
-    2505,
-    2512,
-    2513,
-    2517,
-    2540,
-    2550,
-    2626,
-    2627,
-    2633,
-    2636,
-    2637,
-    2644,
-    2645,
-    2665,
-    2666,
-    2667,
-    2668,
-    2669,
-    2670,
-    2679,
-    2682,
-    2684,
-    2689,
-    2690,
-    2691,
-    2692,
-    2693,
-    2694,
-    2705,
-    3685
+    926,
+    927,
+    928,
+    929,
+    930,
+    931,
+    935,
+    936,
+    937,
+    938,
+    939,
+    940,
+    1305
    ]
   }
  ],
@@ -96,15 +77,17 @@
    83.216,
    8.806
   ],
-  "twin_vm_MPa": 196.69,
-  "twin_u": 0.391,
+  "twin_vm_MPa": 184.57,
+  "twin_u": 0.3669,
   "twin_at_B": [
-   -68.956,
-   83.634,
-   9.749
+   -69.39,
+   83.225,
+   8.802
   ],
-  "sampling": "vertex",
-  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
+  "sampling": "surface_point",
+  "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it",
+  "nearest_vertex_vm_MPa": 27.39,
+  "nearest_vertex_dist_mm": 2.769
  },
  "part_max": {
   "vm_MPa": 332.79,
@@ -121,20 +104,20 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.143,
-  "peak_gap_mm": 0.976,
-  "peak_surface_dist_mm": 0.0113,
+  "nearest_vertex_to_fe_peak_mm": 2.769,
+  "peak_gap_mm": 0.01,
+  "peak_surface_dist_mm": 0.0103,
   "element_size_at_peak_mm": 0.24,
-  "peak_within_one_element": false,
-  "peak_value_diff_pct": 6.54,
-  "peak_value_within_5pct": false,
+  "peak_within_one_element": true,
+  "peak_value_diff_pct": -0.02,
+  "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 106,
-  "n_surface_points": 4795,
+  "n_matching_points": 86,
+  "n_surface_points": 1633,
   "max_rel_diff_pct": 0.04,
   "p95_rel_diff_pct": 0.01,
   "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.112
+  "max_vertex_to_fe_mm": 0.105
  },
  "translate_B": [
   -0.004544,
@@ -148,6 +131,6 @@
    83.853,
    18.8
   ],
-  "n_masked_vertices": 32
+  "n_masked_vertices": 13
  }
 }
