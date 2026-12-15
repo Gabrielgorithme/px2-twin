@@ -1,0 +1,835 @@
+{
+ "provenance": "simulated (2D latch twin, hw_twin._job) with the tooth in the sear's sear_vs_nut rings; stop angles TRIG-STOPS design values (assumed)",
+ "rows": [
+  {
+   "case": "ts4_600_mu030_nut42.85_ss43.4",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.0,
+    "nut_thMax": 42.85,
+    "trigger_spring": 158.7,
+    "sear_spring": 43.4
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.2080078125,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 377.7,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5950804503541531,
+   "pull_N": 19.1,
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.5950804503541531,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.2080078125,
+     true
+    ],
+    "R7_min1.5": [
+     3.2080078125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 28.94,
+      "lower_N": 20.52,
+      "lower_incl_legacy_N": 14.29,
+      "r38_N": 19.1,
+      "tau_max_Nmm": 726.0,
+      "tau_min_Nmm": 702.7
+     },
+     true
+    ],
+    "R8_cap45": [
+     28.94,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "ts4_517_mu005_nut42.85_ss43.4",
+   "F_case": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 2.0,
+    "nut_thMax": 42.85,
+    "trigger_spring": 150.3,
+    "sear_spring": 43.4
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 2.936279296875,
+   "hold_deg": -4.5,
+   "N_ns": 798.6,
+   "N_st": 277.7,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6188623466141411,
+   "pull_N": 14.41,
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6188623466141411,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.936279296875,
+     true
+    ],
+    "R7_min1.5": [
+     2.936279296875,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 21.83,
+      "lower_N": 15.51,
+      "lower_incl_legacy_N": 14.67,
+      "r38_N": 14.41,
+      "tau_max_Nmm": 547.5,
+      "tau_min_Nmm": 531.2
+     },
+     true
+    ],
+    "R8_cap45": [
+     21.83,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1770.9,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2698.1,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3004.9,
+     false
+    ]
+   }
+  },
+  {
+   "case": "ts4_600_mu030_nut42.0_sear0.8_ss43.4",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 0.8,
+    "nut_thMax": 42.0,
+    "trigger_spring": 158.7,
+    "sear_spring": 43.4
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.2080078125,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 377.7,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5950804503541531,
+   "pull_N": 19.1,
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.5950804503541531,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.2080078125,
+     true
+    ],
+    "R7_min1.5": [
+     3.2080078125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 28.94,
+      "lower_N": 20.52,
+      "lower_incl_legacy_N": 14.29,
+      "r38_N": 19.1,
+      "tau_max_Nmm": 726.0,
+      "tau_min_Nmm": 702.7
+     },
+     true
+    ],
+    "R8_cap45": [
+     28.94,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "ts4_517_mu005_nut43.7_sear3.2_ss43.4",
+   "F_case": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 3.2,
+    "nut_thMax": 43.7,
+    "trigger_spring": 150.3,
+    "sear_spring": 43.4
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 2.936279296875,
+   "hold_deg": -4.5,
+   "N_ns": 798.6,
+   "N_st": 277.7,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.6188623466141411,
+   "pull_N": 14.41,
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.6188623466141411,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.936279296875,
+     true
+    ],
+    "R7_min1.5": [
+     2.936279296875,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 21.83,
+      "lower_N": 15.51,
+      "lower_incl_legacy_N": 14.67,
+      "r38_N": 14.41,
+      "tau_max_Nmm": 547.5,
+      "tau_min_Nmm": 531.2
+     },
+     true
+    ],
+    "R8_cap45": [
+     21.83,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1770.9,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2698.1,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3004.9,
+     false
+    ]
+   }
+  },
+  {
+   "case": "ts4_600_mu030_nut42.85_ss56.0",
+   "F_case": 600.0,
+   "mu": 0.3,
+   "mu_st": 0.005,
+   "patch": {
+    "sear_max": 2.0,
+    "nut_thMax": 42.85,
+    "trigger_spring": 158.7,
+    "sear_spring": 56.0
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 3.214111328125,
+   "hold_deg": -4.5,
+   "N_ns": 1012.3,
+   "N_st": 376.4,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.5945371938880916,
+   "pull_N": 19.06,
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.5945371938880916,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     3.214111328125,
+     true
+    ],
+    "R7_min1.5": [
+     3.214111328125,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 28.87,
+      "lower_N": 20.47,
+      "lower_incl_legacy_N": 14.24,
+      "r38_N": 19.06,
+      "tau_max_Nmm": 724.1,
+      "tau_min_Nmm": 700.9
+     },
+     true
+    ],
+    "R8_cap45": [
+     28.87,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1994.2,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2883.0,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3210.8,
+     false
+    ]
+   }
+  },
+  {
+   "case": "ts4_517_mu005_nut42.85_ss56.0",
+   "F_case": 517.0,
+   "mu": 0.05,
+   "mu_st": 0.001,
+   "patch": {
+    "sear_max": 2.0,
+    "nut_thMax": 42.85,
+    "trigger_spring": 150.3,
+    "sear_spring": 56.0
+   },
+   "captured": true,
+   "released": true,
+   "break_deg": 2.94091796875,
+   "hold_deg": -4.5,
+   "N_ns": 798.6,
+   "N_st": 276.5,
+   "max_interf_mm": 0.0,
+   "min_push_deg": 32.928770127612545,
+   "R1_latch_mm": 1.3792748893924909,
+   "R3_mm": 0.8792113932331023,
+   "R4_mm": 0.618400734353751,
+   "pull_N": 14.36,
+   "error": null,
+   "rules_error": null,
+   "rules": {
+    "capture": [
+     true,
+     true
+    ],
+    "release": [
+     true,
+     true
+    ],
+    "R1": [
+     1.3792748893924909,
+     true
+    ],
+    "R3": [
+     0.8792113932331023,
+     true
+    ],
+    "R4": [
+     0.618400734353751,
+     true
+    ],
+    "R6": [
+     -4.5,
+     true
+    ],
+    "R7": [
+     2.94091796875,
+     true
+    ],
+    "R7_min1.5": [
+     2.94091796875,
+     true
+    ],
+    "R8": [
+     {
+      "upper_N": 21.76,
+      "lower_N": 15.46,
+      "lower_incl_legacy_N": 14.61,
+      "r38_N": 14.36,
+      "tau_max_Nmm": 545.8,
+      "tau_min_Nmm": 529.4
+     },
+     true
+    ],
+    "R8_cap45": [
+     21.76,
+     true
+    ],
+    "R12_push": [
+     32.928770127612545,
+     true
+    ],
+    "self_hold": [
+     0.0,
+     true
+    ],
+    "R12_interf": [
+     0.0,
+     true
+    ],
+    "R9a_0.0mrad": [
+     1770.9,
+     true
+    ],
+    "R9a_1.3mrad": [
+     2698.1,
+     true
+    ],
+    "R9a_2.0mrad": [
+     3004.9,
+     false
+    ]
+   }
+  }
+ ],
+ "vs_trig_stops_s4 [new, TRIG-STOPS]": {
+  "ts4_600_mu030_nut42.85_ss43.4": {
+   "captured": [
+    true,
+    true
+   ],
+   "released": [
+    true,
+    true
+   ],
+   "break_deg": [
+    3.2080078125,
+    3.2080078125
+   ],
+   "hold_deg": [
+    -4.5,
+    -4.5
+   ],
+   "R1_latch_mm": [
+    1.3792748893924909,
+    1.3792748893924909
+   ],
+   "R3_mm": [
+    0.8792113932331023,
+    0.8792113932331023
+   ],
+   "R4_mm": [
+    0.5950804503541531,
+    0.5950804503541531
+   ],
+   "pull_N": [
+    19.1,
+    19.1
+   ],
+   "min_push_deg": [
+    32.928770127612545,
+    32.928770127612545
+   ],
+   "rules_equal": true
+  },
+  "ts4_517_mu005_nut42.85_ss43.4": {
+   "captured": [
+    true,
+    true
+   ],
+   "released": [
+    true,
+    true
+   ],
+   "break_deg": [
+    2.936279296875,
+    2.936279296875
+   ],
+   "hold_deg": [
+    -4.5,
+    -4.5
+   ],
+   "R1_latch_mm": [
+    1.3792748893924909,
+    1.3792748893924909
+   ],
+   "R3_mm": [
+    0.8792113932331023,
+    0.8792113932331023
+   ],
+   "R4_mm": [
+    0.6188623466141411,
+    0.6188623466141411
+   ],
+   "pull_N": [
+    14.41,
+    14.41
+   ],
+   "min_push_deg": [
+    32.928770127612545,
+    32.928770127612545
+   ],
+   "rules_equal": true
+  },
+  "ts4_600_mu030_nut42.0_sear0.8_ss43.4": {
+   "captured": [
+    true,
+    true
+   ],
+   "released": [
+    true,
+    true
+   ],
+   "break_deg": [
+    3.2080078125,
+    3.2080078125
+   ],
+   "hold_deg": [
+    -4.5,
+    -4.5
+   ],
+   "R1_latch_mm": [
+    1.3792748893924909,
+    1.3792748893924909
+   ],
+   "R3_mm": [
+    0.8792113932331023,
+    0.8792113932331023
+   ],
+   "R4_mm": [
+    0.5950804503541531,
+    0.5950804503541531
+   ],
+   "pull_N": [
+    19.1,
+    19.1
+   ],
+   "min_push_deg": [
+    32.928770127612545,
+    32.928770127612545
+   ],
+   "rules_equal": true
+  },
+  "ts4_517_mu005_nut43.7_sear3.2_ss43.4": {
+   "captured": [
+    true,
+    true
+   ],
+   "released": [
+    true,
+    true
+   ],
+   "break_deg": [
+    2.936279296875,
+    2.936279296875
+   ],
+   "hold_deg": [
+    -4.5,
+    -4.5
+   ],
+   "R1_latch_mm": [
+    1.3792748893924909,
+    1.3792748893924909
+   ],
+   "R3_mm": [
+    0.8792113932331023,
+    0.8792113932331023
+   ],
+   "R4_mm": [
+    0.6188623466141411,
+    0.6188623466141411
+   ],
+   "pull_N": [
+    14.41,
+    14.41
+   ],
+   "min_push_deg": [
+    32.928770127612545,
+    32.928770127612545
+   ],
+   "rules_equal": true
+  },
+  "ts4_600_mu030_nut42.85_ss56.0": {
+   "captured": [
+    true,
+    true
+   ],
+   "released": [
+    true,
+    true
+   ],
+   "break_deg": [
+    3.214111328125,
+    3.214111328125
+   ],
+   "hold_deg": [
+    -4.5,
+    -4.5
+   ],
+   "R1_latch_mm": [
+    1.3792748893924909,
+    1.3792748893924909
+   ],
+   "R3_mm": [
+    0.8792113932331023,
+    0.8792113932331023
+   ],
+   "R4_mm": [
+    0.5945371938880916,
+    0.5945371938880916
+   ],
+   "pull_N": [
+    19.06,
+    19.06
+   ],
+   "min_push_deg": [
+    32.928770127612545,
+    32.928770127612545
+   ],
+   "rules_equal": true
+  },
+  "ts4_517_mu005_nut42.85_ss56.0": {
+   "captured": [
+    true,
+    true
+   ],
+   "released": [
+    true,
+    true
+   ],
+   "break_deg": [
+    2.94091796875,
+    2.94091796875
+   ],
+   "hold_deg": [
+    -4.5,
+    -4.5
+   ],
+   "R1_latch_mm": [
+    1.3792748893924909,
+    1.3792748893924909
+   ],
+   "R3_mm": [
+    0.8792113932331023,
+    0.8792113932331023
+   ],
+   "R4_mm": [
+    0.618400734353751,
+    0.618400734353751
+   ],
+   "pull_N": [
+    14.36,
+    14.36
+   ],
+   "min_push_deg": [
+    32.928770127612545,
+    32.928770127612545
+   ],
+   "rules_equal": true
+  }
+ }
+}
