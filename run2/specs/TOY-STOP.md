@@ -85,3 +85,7 @@ on the hooks). TOY-LEVER-REF replaces that estimate with a modelled number; star
 - Hand in `docs/handoffs/TOY-STOP.md`: a plain summary first (what works now, in his words, no jargon), then the tables
   this spec asks for, then `## Decisions` (every choice you made and why). Start your result summary with
   "Decided: ...".
+
+
+## Queued by the coordinator 12-15 (decision D3)
+TOY-LEVER-REF merged: a full-draw release on p2_sized reaches the catch in 29.2 ms [25.7-33.6] with the grip at 24.0 m/s [21.1-27.2] and 12.2 J [10.3-14.0] in the lever (simulated, reduced model, CAD inertias assumed, mu 0.1-0.3). This is a real-bow safety question (a hand slipping off the lever at full draw), so the study runs now. It changes no part: any part or cushion change it recommends goes to Gabriel through the coordinator, with the numbers.

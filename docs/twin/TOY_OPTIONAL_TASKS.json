@@ -21,25 +21,6 @@
    ]
   },
   {
-   "id": "TOY-STOP",
-   "tier": 2,
-   "mode": "auto",
-   "needs_sw": false,
-   "deps": [
-    "TOY-LEVER-REF"
-   ],
-   "tests": "tests/test_line_endings.py px2_twin/sims/toy_dynamics/test_lever_model.py",
-   "title": "OPTIONAL, held for Gabriel: study: what the stow stop, the cushions and the lever see when the lever is let go under load, and whether anything needs sizing",
-   "spec": "run2/specs/TOY-STOP.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
-   "acceptance": [
-    "Using TOY-LEVER-REF's model, the energy and speed with which the lever chain reaches the catch position and the stow stop, for releases from 5 angles and over the friction and inertia bands, with the load path at the stop identified on the real parts (which surfaces touch first, from the CAD and stow_kinematics).",
-    "An impact estimate for that load path (stiffness of the stop and cushions, peak force, stress in the weakest section) with every input labelled and a band, compared with the parts' allowables; and the same for the hand-over kick after a normal cocking.",
-    "A plain verdict for Gabriel: is letting the lever go a real hazard for the parts (and for fingers, by speed and energy only), and what the cheapest changes would be; study only: no CAD edit, no resize applied, no other task changed.",
-    "If the result supports it, a stop model with its bound for Play to use in place of the `not modelled` marker, as an addition to the lever pack; otherwise the marker stays and the handoff says why.",
-    "docs/handoffs/TOY-STOP.md with a plain summary first and ## Decisions."
-   ]
-  },
-  {
    "id": "TOY-FE-ARM",
    "tier": 3,
    "mode": "auto",
