@@ -115,8 +115,14 @@ def map_beam_to_twin(entry: dict, part: str, ms: dict, out_dir: Path, name: str,
     vm = np.abs(eps) / 100.0 * e_mpa
     al = float(entry["allowable_MPa"])
     u = vm / al
-    root = s_v < 0.0
-    tip = s_v > L
+    # TWIN-MESH (coordinator 12-15, under Gabriel's rules): a vertex within the mesh set's own chordal tolerance
+    # (tol_linear_mm, 0.05 mm) of the clamp edge or the tip grip is on that edge, not inside the clamp: the mesher
+    # does not place a vertex closer than that, and CAD-TOUCH's reshaped 12-14 limb puts its clamp-edge row at
+    # s -0.004..-0.039 mm, which the plain s < 0 masked (twin peak 1.5 % low, 6 mm out). No check limit changes.
+    tol_e = float(json.loads((Path(ms["dir"]) / "parts.json").read_text(encoding="utf-8"))
+                  .get("tessellation", {}).get("tol_linear_mm", 0.0)) if ms.get("dir") else 0.0
+    root = s_v < -tol_e
+    tip = s_v > L + tol_e
     masked = root | tip
     valid = ~masked
     # beam peak (exact, from the beam's own stations: top and bottom fibres)
