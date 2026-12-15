@@ -6,6 +6,7 @@ import math
 import sys
 from pathlib import Path
 
+import numpy as np
 from shapely import affinity
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
@@ -83,6 +84,8 @@ def nut_rel_sweep():
     rel = lambda th, ph: affinity.rotate(H.place(nut, "nut", th), -ph, origin=PS)
     poses = list(zip(gt["sear"]["theta_deg"][::10], gt["sear"]["open_deg"][::10]))
     poses += [(t, p) for t in range(36, 58, 3) for p in range(30, 52, 3)]
+    # closed band: nut at the latch (-1..+1 deg) with the sear anywhere up to its close stop (+1.9, band 0.8-3.2)
+    poses += [(t, -p) for t in (-1.0, -0.5, 0.0, 0.5, 1.0) for p in np.arange(-0.5, 3.51, 0.5)]
     return unary_union([rel(t, p) for t, p in poses]).simplify(0.01), len(poses)
 
 
@@ -108,6 +111,10 @@ def forbidden(swing=(-47.0, 3.5), step=0.5, band="centre"):
     E = unary_union(list(O.values()))
     n = int(round((swing[1] - swing[0]) / step))
     reg = unary_union([affinity.rotate(E, swing[0] + k * step, origin=PS) for k in range(n + 1)])
+    # the sleeve itself over the sear's free swing (+3.5 deg down to the rim rest, -31.0): the tooth meets it only
+    # past the head's first contact (-33.96)
+    sl = Point(C_SL).buffer(R_O, 128)
+    reg = unary_union([reg] + [affinity.rotate(sl, a, origin=PS) for a in np.arange(-31.0, 3.51, 0.25)])
     if band == "cheek":
         return reg.buffer(CLEAR, 32)
     nut, _ = nut_rel_sweep()

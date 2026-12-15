@@ -310,11 +310,11 @@ def main():
     import hw_geom as H
     nutg = H.nut_B().simplify(0.02)
     closed = min(teeth["centre"].distance(affinity.rotate(H.place(nutg, "nut", th), s, origin=G.PS))
-                 for th in (-2.0, -1.0, 0.0, 1.0) for s in (0.0, 1.0, 2.0, 3.5))
+                 for th in (-1.0, 0.0, 1.0) for s in (0.0, 1.0, 1.9, 3.2))
     out["tooth"]["clear_to_nut_closed_band_mm"] = r3(closed)
     # sleeve on the closing side: the tooth must not meet the sleeve before the head does
     sl = Point(G.C_SL).buffer(G.R_O, 256)
-    gaps = [(a, RL.place(teeth["centre"].union(teeth["cheek"]), G.PS, a).distance(sl)) for a in np.arange(3.5, -33.0, -0.5)]
+    gaps = [(a, RL.place(teeth["centre"].union(teeth["cheek"]), G.PS, a).distance(sl)) for a in np.arange(3.5, -31.01, -0.25)]
     g = min(gaps, key=lambda t: t[1])
     out["tooth"]["min_gap_to_sleeve_closing_side"] = {"deg": float(g[0]), "mm": r3(g[1])}
 
@@ -391,7 +391,7 @@ def main():
         r, a0 = sens_case(R, [(P["cheek_m"].union(tkx), G.W_CHEEK), (P["centre"].union(tcx), G.W_CENTRE)])
         sens[name] = {"first_contact_deg": a0, **{F: {k: r[F].get(k) for k in ("strain", "deepest_deg", "F_N")} for F in r}}
         log("sens", name, sens[name])
-    sens["I_sear +-20 % (energy)"] = {"note": "the sear's impact energy scales about linearly with I_sear over +-20 % (TRIG-STOPS "
+    sens["I_sear +-20 % (energy)"] = {"note": "the sear's impact energy scales about linearly with I_sear over +-20 %% (TRIG-STOPS "
                                       "release_model sensitivity); the release above already carries the tooth's inertia: see "
                                       "release_without_tooth_inertia for the effect of +%.0f %%" % (100 * (I1 / I0 - 1))}
     out["sensitivity_floor"] = sens
