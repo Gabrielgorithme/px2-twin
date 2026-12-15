@@ -827,6 +827,7 @@ class ShotPacks:
         self._lock = threading.Lock()       # one bake at a time (request or grid)
         self._state = threading.Lock()
         self._grids: dict[tuple[str, float], dict[str, Any]] = {}
+        self._threads: dict[tuple[str, float], threading.Thread] = {}
         self._stop = threading.Event()
 
     def cache_dir(self) -> Path:
@@ -868,7 +869,7 @@ class ShotPacks:
     def progress(self, name: str, ea_kN: float) -> dict[str, Any]:
         with self._state:
             g = self._grids.get((name, float(ea_kN)))
-            return dict(g, done_list=None) if g else {"state": "not started", "ea_kN": ea_kN}
+            return json.loads(json.dumps(g)) if g else {"state": "not started", "ea_kN": ea_kN}
 
     def start_grid(self, name: str, ea_kN: float) -> None:
         key = (name, float(ea_kN))
@@ -883,8 +884,8 @@ class ShotPacks:
             self._grids[key] = g
         th = threading.Thread(target=self._grid_run, args=(name, float(ea_kN), lst), name=f"toy-shot-grid-{name}",
                               daemon=True)
+        self._threads[key] = th
         th.start()
-        g["_thread"] = th
 
     def _grid_run(self, name: str, ea_kN: float, lst: list[float | None]) -> None:
         g = self._grids[(name, ea_kN)]
@@ -919,10 +920,8 @@ class ShotPacks:
         self._stop.set()
 
     def join(self, timeout: float | None = None) -> None:
-        for g in list(self._grids.values()):
-            th = g.get("_thread")
-            if th is not None:
-                th.join(timeout)
+        for th in list(self._threads.values()):
+            th.join(timeout)
 
 
 def _ea_default(b: Any) -> float:
