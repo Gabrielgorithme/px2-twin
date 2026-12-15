@@ -164,4 +164,4 @@ measured here.
 - Rework session (12-15 21:07-23:00, PC busy): `tests/test_line_endings.py` 4 passed; `test_outline_merge.py` 3
   passed; `test_viewer3d.py` passed (exit 0); `test_perf.py` 4 passed, 1 failed: the harness test on
   `ratio_fe_on_vs_off` 1.2944 (every count, upload and compile check in it passed: 305 / 309 / 314 draws, 0 uploads);
-  the same test run alone at 22:04 passed (1.071). See Decision 8: the per-part path fails that ratio as well.
+  the same test run alone at 22:04 passed in full (1.071). See Decision 8: the per-part path fails that ratio as well.
