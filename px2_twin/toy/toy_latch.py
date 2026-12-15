@@ -40,6 +40,7 @@ HELD_TOL_DEG = 1.0 / 16.0
 HOLDER_CODE = {"slider": 0, "nut": 1, "brace": 2, "free": 3}
 POSE_COLS = ("nut_deg", "sear_deg", "trigger_deg", "string_x_B", "string_z_B", "closer_gap_mm", "closer_x_B",
              "closer_z_B")
+FRESH_DX_MM = 1e-4   # the defective hand-over pose is re-solved this far into the carriage+nut phase
 HO_COLS = ("F_carriage_N", "F_nut_N", "Tp_N", "nut_torque_Nmm", "nut_share")
 
 
@@ -486,7 +487,9 @@ def _fresh_handover_poses(inp: dict[str, Any], rear_xs: list[float], ho: dict[st
                        carriage="teeth", latched_x_B=float(ho["latched_x_B"]), nut_over_deg=float(ho["nut_over_deg"]))
     out = {}
     for x in rear_xs:
-        p = hm.pose(float(x)).as_dict(path=False)
+        # exactly AT the landing x the model itself returns the nut-only branch (smoke bake 12-15); 1e-4 mm into the
+        # carriage+nut phase it returns the continuous state (378.0 N on the carriage at -180.4963 on p2_sized)
+        p = hm.pose(float(x) + FRESH_DX_MM).as_dict(path=False)
         p["carriage_x_B"] = float(x) + float(ho["hx"])
         p["fresh_solve"] = True
         out[round(float(x), 9)] = p
