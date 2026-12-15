@@ -81,6 +81,36 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
   judged at the new main, and it is not run again until main moves again. A new cycle runs the red files first.
   (12-10: two red files fixed at 10:43 and 11:10 stayed listed until 20:47, the end of a 13.5 h cycle.) Selftests
   T71 to T73.
+- **Faster passes (coord/faster, 12-15).** Measured 12-09 17:41 to 12-15 10:33 (136 h of run, 232 builder sessions,
+  all transcripts): the model worked 38 of 218 builder hours, about 140 h were spent waiting on tests and background
+  scripts; 67 of 232 builder passes were first passes; from a builder's end to its merge took a median of 56 min with
+  the worker held. Five settings, all off by default, each with a selftest:
+  - `targeted_retry_alone` (T74): a targeted test that fails or times out, before audit or at merge, is run again
+    holding both test locks; only a second failure sends the task back (note "Failed twice"). A pass is logged in
+    `run2_state\load_sensitive.jsonl`. Two load-timed browser tests (`test_fe_tex_browser_selftest`,
+    `test_perf_harness_desktop_and_phone`) caused all 30 "targeted tests fail before audit" passes and at least 14
+    of 25 merge failures of the week.
+  - `merge_quick_budget_s` (T75): `tests/slow_tests.txt` dated from 12-08 and the quick runs had grown from about
+    1300 s to about 7000 s of measured test time. Every sharded run now writes per-test seconds to
+    `run2_state\test_durations.json` (`f`: a run with every test, `q`: a quick run, kept apart because a module
+    fixture's cost lands on the first test that runs). At most every `slow_refresh_s`, the slowest tests not in
+    `tests/slow_tests.txt` are listed in `run2_state\slow_tests_auto.txt` until the rest fits the budget (never one
+    under `slow_min_test_s`); the root `conftest.py` marks that list slow too (`PX2_SLOW_EXTRA`, set for every test
+    run of the orchestrator). They still run in the background full suite and as a task's own targeted tests. The
+    log says "slow list refreshed: ..." when it changes. `slow_never` lists node ids or files that must stay in the
+    quick runs; to start over delete the two files.
+  - `merge_frees_worker` (T76): a task that reaches `merge_queue` leaves its worker; the loop merges it from a merge
+    pool ("Merging X (merge_queue), no worker held", `live.json` shows it with an empty `wt`) and the worker builds
+    the next task. More builders then run beside the merge tests: watch memory, and turn it off if it starves.
+  - `merge_skip_rerun_targeted` (T78): in a train of one task, the task's own whole test files, just run in full on
+    that merge, are left out of the affected run (`LIGHT_MERGE_ALWAYS` files always run).
+  - `cad_snapshot_tests` (T77): a branch that touches `data/cad_snapshots/` or `data/cad_exports/` gets these tests
+    with its targeted tests before audit. Also T77: a file a builder wrote under `facts_dir` is put back as on main
+    in one commit on its branch, with no builder pass (four merge failures of `test_twin_ui.py` in the week).
+  The builder prompt (rule 5) and `CLAUDE.md` now tell builders to iterate on single tests or `-m "not slow"`, to run
+  the full targeted list once at the end, one pytest at a time, and to rerun a load-timed failure alone first.
+  Handovers were 83 of 232 passes (median 14 min before the first edit of the next session): with a 90 min budget
+  and tests filling it, raise `task_timeout_s` (150 min suggested, ceiling 180).
 - **FE studies in `data/fe_fields/manifest.d/<TASK>.json`** so parallel FE tasks never edit one manifest
   (`tools.fe.manifest_entries`; a part and load case registered twice is refused).
 

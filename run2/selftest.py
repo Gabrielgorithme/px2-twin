@@ -1777,6 +1777,159 @@ def T73_a_new_cycle_runs_the_red_files_first():
     assert runs[2:] == [["tests/test_c.py"]], ("red again on this main: not re-checked, the cycle goes on", runs)
 
 
+
+def fast_unit(name: str):
+    """run2 loaded in-process with its state and main under the selftest folder (coord/faster tests)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f"run2_{name}", os.path.join(KIT, "run2.py"))
+    r2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r2)
+    d = os.path.join(BASE, name)
+    r2.STATE, r2.MAIN = os.path.join(d, "run2_state"), os.path.join(d, "main")
+    r2.TEST_TIMES, r2.SLOW_EXTRA = os.path.join(r2.STATE, "test_durations.json"), os.path.join(r2.STATE, "slow_tests_auto.txt")
+    r2.STOP, r2.STOP_NOW = os.path.join(d, "no_stop"), os.path.join(d, "no_stop_now")
+    os.makedirs(os.path.join(r2.STATE, "logs"), exist_ok=True)
+    os.makedirs(os.path.join(r2.MAIN, "tests"), exist_ok=True)
+    return r2, d
+
+
+@test
+def T74_a_targeted_test_that_fails_under_load_is_run_again_alone_before_rework():
+    r2, d = fast_unit("t74")
+    wt = os.path.join(d, "w1")
+    os.makedirs(os.path.join(wt, "tests"))
+    # fails the first time it runs (the flag file is not there yet), passes the second: a load-timed test
+    open(os.path.join(wt, "tests", "test_flaky.py"), "w", newline="\n").write(
+        "import os\ndef test_ok():\n    assert True\ndef test_timed():\n    p = os.path.join(os.path.dirname(__file__), 'ran_once')\n"
+        "    first = not os.path.exists(p)\n    open(p, 'w').write('x')\n    assert not first, 'timed out with the PC busy'\n")
+    open(os.path.join(wt, "tests", "test_broken.py"), "w", newline="\n").write(
+        "import os\ndef test_broken():\n    open(os.path.join(os.path.dirname(__file__), 'broken_runs'), 'a').write('x')\n    assert False\n")
+    s = dict(r2.DEFAULTS, python=PY, omp_threads=1, suite_shards=1)
+    import contextlib, io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        res_off, _, _ = r2.run_targeted(s, wt, "tests/test_flaky.py", 120)
+        os.remove(os.path.join(wt, "tests", "ran_once"))
+        res_on, _, _ = r2.run_targeted(dict(s, targeted_retry_alone=True), wt, "tests/test_flaky.py", 120)
+        res_bad, _, tail = r2.run_targeted(dict(s, targeted_retry_alone=True), wt, "tests/test_flaky.py tests/test_broken.py", 120)
+    assert res_off == "fail", "without the setting a failure is a failure"
+    assert res_on == "pass", ("failed busy, passed alone: not sent back", res_on, out.getvalue())
+    assert "pass when run alone" in out.getvalue() and "tests/test_flaky.py::test_timed" in out.getvalue(), out.getvalue()
+    log = [json.loads(l) for l in open(os.path.join(r2.STATE, "load_sensitive.jsonl"))]
+    assert log and log[0]["tests"] == ["tests/test_flaky.py::test_timed"], log
+    assert res_bad == "fail" and tail.startswith("(Failed twice"), (res_bad, tail[:200])
+    assert open(os.path.join(wt, "tests", "broken_runs")).read() == "xx", "the failing test alone is run again, once"
+
+
+@test
+def T75_per_test_times_feed_an_extra_slow_list_that_keeps_quick_runs_in_budget():
+    r2, d = fast_unit("t75")
+    for f in ("tests/test_a.py", "tests/test_b.py", "tests/test_gone.py"):
+        open(os.path.join(r2.MAIN, *f.split("/")), "w").write("")
+    os.remove(os.path.join(r2.MAIN, "tests", "test_gone.py"))
+    open(os.path.join(r2.MAIN, "tests", "slow_tests.txt"), "w", newline="\n").write("tests/test_b.py::test_listed  # 300 s\n")
+
+    def junit(cases):
+        x = os.path.join(d, "x%d" % len(os.listdir(d)))
+        os.makedirs(x)
+        open(os.path.join(x, "shard0.xml"), "w").write("<testsuites><testsuite>" + "".join(
+            f'<testcase classname="{c}" name="{n}" file="{f}" time="{t}"/>' for f, c, n, t in cases) + "</testsuite></testsuites>")
+        return x
+    counts = {"tests/test_a.py": 4, "tests/test_b.py": 2, "tests/test_gone.py": 1}
+    # a full run: the fixture cost (200 s) sits on the first test of test_a.py
+    r2.record_suite_times(junit([("tests/test_a.py", "tests.test_a", "test_first", 200), ("tests/test_a.py", "tests.test_a", "test_p[1]", 30),
+                                 ("tests/test_a.py", "tests.test_a", "test_p[2]", 30), ("tests/test_a.py", "tests.test_a.TestK", "test_small", 4),
+                                 ("tests/test_b.py", "tests.test_b", "test_listed", 300), ("tests/test_b.py", "tests.test_b", "test_mid", 20),
+                                 ("tests/test_gone.py", "tests.test_gone", "test_x", 500)]), 1, counts, prune=False, quick=False)
+    data = json.load(open(r2.TEST_TIMES))
+    assert data["tests/test_a.py::test_p"] == {"f": 60.0} and data["tests/test_a.py::TestK::test_small"] == {"f": 4.0}, data
+    s = dict(r2.DEFAULTS, merge_quick_budget_s=50, slow_min_test_s=15)
+    line = r2.refresh_slow_extra(s, force=True)
+    extra = r2.slow_list_ids(r2.SLOW_EXTRA)
+    assert extra == {"tests/test_a.py::test_first", "tests/test_a.py::test_p"}, (extra, line)
+    assert "2 extra slow test(s)" in line and "test_gone" not in open(r2.SLOW_EXTRA).read(), line
+    assert r2.refresh_slow_extra(s) == "", "not rewritten before slow_refresh_s"
+    # a quick run with that list: test_first is skipped, so the fixture cost moves to test_small; it is listed next
+    r2.record_suite_times(junit([("tests/test_a.py", "tests.test_a.TestK", "test_small", 204), ("tests/test_b.py", "tests.test_b", "test_mid", 20)]),
+                          1, counts, prune=False, quick=True)
+    assert json.load(open(r2.TEST_TIMES))["tests/test_a.py::TestK::test_small"] == {"f": 4.0, "q": 204.0}
+    r2.refresh_slow_extra(s, force=True)
+    assert "tests/test_a.py::TestK::test_small" in r2.slow_list_ids(r2.SLOW_EXTRA), open(r2.SLOW_EXTRA).read()
+    r2.refresh_slow_extra(dict(s, slow_never=["tests/test_a.py::test_first"]), force=True)
+    assert "tests/test_a.py::test_first" not in r2.slow_list_ids(r2.SLOW_EXTRA), "slow_never keeps a test in the quick runs"
+    assert r2.refresh_slow_extra(dict(s, merge_quick_budget_s=0), force=True) == "", "0 turns it off"
+    assert r2.compute_env(s).get("PX2_SLOW_EXTRA") == r2.SLOW_EXTRA and "PX2_SLOW_EXTRA" not in r2.compute_env(dict(s, merge_quick_budget_s=0))
+    # the root conftest.py marks the extra list slow as well
+    repo = os.path.dirname(KIT)
+    if os.path.isfile(os.path.join(repo, "tests", "test_slow_list.py")):
+        lst = os.path.join(d, "extra.txt")
+        open(lst, "w", newline="\n").write("tests/test_slow_list.py::test_comments_and_blank_lines_are_ignored  # 1 s\n")
+        cmd = [PY, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", "-m", "not slow", "tests/test_slow_list.py"]
+        with_extra = sh(cmd, repo, env=dict(os.environ, PX2_SLOW_EXTRA=lst)).stdout
+        without = sh(cmd, repo, env={k: v for k, v in os.environ.items() if k != "PX2_SLOW_EXTRA"}).stdout
+        assert "test_slow_list.py: 2" in without and "test_slow_list.py: 1" in with_extra, (with_extra, without)
+
+
+@test
+def T76_a_task_waiting_to_merge_holds_no_worker():
+    slow_merge = ("import os, time\ndef test_slow_at_merge():\n    if os.path.basename(os.getcwd()) == 'merge':\n        time.sleep(12)\n")
+    for name, on in (("t76on", True), ("t76off", False)):
+        c = Ctx(name, [task("A", 2, tests="tests/test_slow_merge.py"), task("B", 2, tests="")],
+                {"A.builder": [W("a.txt")], "B.builder": [W("b.txt")]}, merge_frees_worker=on)
+        open(os.path.join(c.main, "tests", "test_slow_merge.py"), "w", newline="\n").write(slow_merge)
+        git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a test that is slow in the merge worktree")
+        rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=400)
+        assert c.st() == {"A": "done", "B": "done"}, (name, c.st(), out[-1500:])
+        assert {"a.txt", "b.txt"} <= set(c.on_main()), c.on_main()
+        i_b, i_a = out.index("Dispatching B"), out.index("A merged into main")
+        if on:
+            assert "Merging A (merge_queue), no worker held" in out, out[-1500:]
+            assert i_b < i_a, ("with one worker, B is built while A merges", out[-1500:])
+        else:
+            assert "no worker held" not in out and i_a < i_b, ("as before: the worker is held through the merge", out[-1500:])
+
+
+@test
+def T77_a_stray_established_file_is_put_back_and_cad_snapshots_get_their_tests_before_audit():
+    c = Ctx("t77", [task("A", 2, tests=""), task("B", 2, tests="")],
+            {"A.builder": [W("a.txt", "docs/established/OTHER.md")],
+             "B.builder": [W("data/cad_snapshots/new/part.json"), W("data/cad_snapshots/new/part.json", "classified.txt")]},
+            facts_dir="docs/established", cad_snapshot_tests=["tests/test_snap.py"])
+    open(os.path.join(c.main, "tests", "test_snap.py"), "w", newline="\n").write(
+        "import os\ndef test_new_snapshots_are_classified():\n"
+        "    assert not os.path.isdir('data/cad_snapshots/new') or os.path.exists('classified.txt'), 'unclassified snapshot'\n")
+    git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a test that reads the snapshot folder")
+    rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=400)
+    assert c.st() == {"A": "done", "B": "done"}, (c.st(), out[-1500:])
+    assert "docs/established/OTHER.md" not in c.on_main() and "a.txt" in c.on_main(), c.on_main()
+    assert "docs/established/OTHER.md written by the builder; put back as on main" in out, out[-1500:]
+    assert len(c.calls("A", "builder")) == 1, "the stray file costs no builder pass"
+    b = c.calls("B", "builder")
+    assert len(b) == 2 and len(c.calls("B", "auditor")) == 1, ("the snapshot test fails before the audit, not at merge", len(b), out[-1500:])
+    st = json.load(open(os.path.join(c.root, "run2_state", "state.json")))["tasks"]["B"]
+    assert st["merge_fails"] == 0, st["merge_fails"]
+
+
+@test
+def T78_a_single_task_merge_does_not_run_its_own_test_files_twice():
+    for name, on, want in (("t78on", True, 1), ("t78off", False, 2)):
+        c = Ctx(name, [task("A", 2, tests="px2_twin/sims/bolt/test_rail.py")], {"A.builder": [W("px2_twin/sims/bolt/rail.py")]},
+                merge_affected_only=True, tier3_always_full=False, full_suite_every=99, light_merge_paths=[],
+                suite_shards=2, merge_skip_rerun_targeted=on)
+        os.makedirs(os.path.join(c.main, "px2_twin", "sims", "bolt"))
+        for rel in ("px2_twin/__init__.py", "px2_twin/sims/__init__.py", "px2_twin/sims/bolt/__init__.py"):
+            open(os.path.join(c.main, *rel.split("/")), "w").write("")
+        open(os.path.join(c.main, "px2_twin", "sims", "bolt", "rail.py"), "w").write("X = 1\n")
+        recorder(c, "px2_twin/sims/bolt/test_rail.py")
+        recorder(c, "px2_twin/sims/bolt/test_other.py")
+        git(c.main, "add", "-A"); git(c.main, "commit", "-qm", "a sim package with two test files")
+        rc, out = c.run("run", "--workers", "1", "--skip-preflight", timeout=400)
+        assert c.st() == {"A": "done"}, (name, c.st(), out[-1500:])
+        ran = test_runs(c)
+        assert ran.count("px2_twin/sims/bolt/test_rail.py") == want, (name, ran, out[-1200:])
+        assert ran.count("px2_twin/sims/bolt/test_other.py") == 1, (name, ran)
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []
