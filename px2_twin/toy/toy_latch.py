@@ -235,17 +235,21 @@ def solve_latch(name: str) -> dict[str, Any]:
 
 def _reopen_check(raw: dict[str, Any], rs_x: float, step: float, reo_xs, reo_rows, close_xs, close_rows,
                   pull_xs, pull_rows):
-    """The rule for turning back before the sear is in, tested against every non-catching family member: on the way
-    back every latch part keeps the pose it had at the turn until the string, coming back with the carriage, meets the
-    open nut; from there the state is the reopening curve (the deepest non-catching member's return), until the nut
-    passes the angle it was left at. Returns the worst error per column over all members (every return state)."""
+    """The rule for turning back before the sear is in, tested against every family member: on the way back every
+    latch part keeps the pose it had at the turn until the string, coming back with the carriage, meets the open nut;
+    from there the nut follows the reopening curve (the deepest non-catching member's return) once that passes the
+    angle it was left at, and the sear and trigger follow it only if the closing had moved the sear (otherwise the
+    reopening nut never touches them). Returns the worst error per column over all members (every return state),
+    with the sear and trigger inside the reopening sweep kept apart (declared no model: the sim moves them in
+    discrete spring steps whose phase depends on the history)."""
     worst = {c: [0.0, None, None] for c in ("nut_deg", "sear_deg", "trigger_deg")}
+    sweep = {c: [0.0, None, None] for c in ("sear_deg", "trigger_deg")}
     near = rs_x + NEAR_MM
     reo_nut = np.array([r["nut_deg"] for r in reo_rows])
     pull_nut = np.array([r["nut_deg"] for r in pull_rows])
     for t_turn, (ok, rec) in raw["rev"].items():
         if ok:      # the sear catches: kept pose, then the pull_away table
-            frozen = latch_rule_state(close_xs, close_rows, pull_xs, pull_rows, pull_nut, rs_x, t_turn)
+            frozen = latch_rule_state(close_xs, close_rows, pull_xs, pull_rows, pull_nut, rs_x, t_turn, sweep=False)
         else:       # no catch: kept pose, then the reopening table
             frozen = latch_rule_state(close_xs, close_rows, reo_xs, reo_rows, reo_nut, rs_x, t_turn)
         for s in rec:
@@ -256,24 +260,43 @@ def _reopen_check(raw: dict[str, Any], rs_x: float, step: float, reo_xs, reo_row
             pred = frozen(s["rear_pin_x_B"] - rs_x)
             for c in worst:
                 e = abs(pred[c] - s[c])
-                if e > worst[c][0]:
-                    worst[c] = [e, t_turn, s["rear_pin_x_B"] - rs_x]
-    return worst
+                w = sweep[c] if c in pred["no_model"] else worst[c]
+                if e > w[0]:
+                    w[:] = [e, t_turn, s["rear_pin_x_B"] - rs_x]
+    return worst, sweep
 
 
-def latch_rule_state(close_xs, close_rows, reo_xs, reo_rows, reo_nut, rs_x, t_turn):
-    """The reversal rule as a function of return travel (see _reopen_check)."""
+SEAR_MOVED_DEG = 0.05   # the closing moved the sear off its rest by more than this: the reopening nut sweeps it back
+
+
+def latch_rule_state(close_xs, close_rows, reo_xs, reo_rows, reo_nut, rs_x, t_turn, sweep: bool = True):
+    """The reversal rule as a function of return travel (see _reopen_check). sweep=False (the catching branch): every
+    part follows the second table once its nut passes the kept one. The returned dict lists in "no_model" the columns
+    the rule does not model at that travel (the sear, and the trigger if the closing moved the sear, during the
+    reopening sweep)."""
     def col(xs, rows, c, x):
         return float(np.interp(x, xs, [r[c] for r in rows]))
 
     x_turn = rs_x + t_turn
     held = {c: col(close_xs, close_rows, c, x_turn) for c in ("nut_deg", "sear_deg", "trigger_deg")}
+    moved = held["sear_deg"] > float(close_rows[-1]["sear_deg"]) + SEAR_MOVED_DEG
 
-    def at(t: float) -> dict[str, float]:
+    def at(t: float) -> dict[str, Any]:
         x = rs_x + t
+        out: dict[str, Any] = dict(held)
+        out["no_model"] = []
         if x < reo_xs[0] or float(np.interp(x, reo_xs, reo_nut)) <= held["nut_deg"]:
-            return dict(held)
-        return {c: col(reo_xs, reo_rows, c, x) for c in held}
+            return out
+        if not sweep:
+            out.update({c: col(reo_xs, reo_rows, c, x) for c in held})
+            return out
+        out["nut_deg"] = col(reo_xs, reo_rows, "nut_deg", x)
+        out["sear_deg"] = col(reo_xs, reo_rows, "sear_deg", x)
+        out["no_model"] = ["sear_deg"]
+        if moved:
+            out["trigger_deg"] = col(reo_xs, reo_rows, "trigger_deg", x)
+            out["no_model"].append("trigger_deg")
+        return out
     return at
 
 
@@ -376,7 +399,12 @@ def build_latch(raw: dict[str, Any]) -> dict[str, Any]:
                                                                                "trigger_deg")},
                             rrows, rx, rrows, "latch_contact states of the reopening run at the nodes")
     tables["reopen"] = reo_tab
-    rule_err = _reopen_check(raw, rs_x, step, rx, rrows, cx, crows, px, prows)
+    rule_err, sweep_err = _reopen_check(raw, rs_x, step, rx, rrows, cx, crows, px, prows)
+    # the sim's trigger step in the reopening sweep: the nudges of the reopening run (multiples of one step)
+    trs = np.array([s["trigger_deg"] for s in reo_back])
+    d_tr = np.abs(np.diff(trs))
+    d_tr = d_tr[d_tr > 1e-6]
+    trig_step = float(np.median(d_tr)) if len(d_tr) else 0.0
     rule_bound = {c: tables["close"]["error"][c]["bound"] for c in rule_err}
 
     # events at the sim's own travel values
@@ -455,9 +483,25 @@ def build_latch(raw: dict[str, Any]) -> dict[str, Any]:
             "no_return": nr,
             "rule": ("turned back at travel t_turn > the point of no return: every latch part keeps the pose of the "
                      "closing table at t_turn; when the reopening table's nut angle at the current travel exceeds "
-                     "that kept nut angle, the state is the reopening table's (the string, coming back with the "
-                     "carriage, opens the nut to its open stop); no catch. t_turn <= the point of no return: the "
-                     "kept pose until the string meets the nut, then the pull_away table (the sear catches)"),
+                     "that kept nut angle, the nut follows the reopening table (the string, coming back with the "
+                     "carriage, opens the nut to its open stop), and the sear and trigger follow it too if the "
+                     "closing had moved the sear off its rest (by more than SEAR_MOVED_DEG); otherwise they keep "
+                     "their pose; no catch. t_turn <= the point of no return: the kept pose until the pull_away "
+                     "table's nut passes it, then the pull_away table (the sear catches)"),
+            "no_model": {
+                "zone": ("pull-away without the sear in, from where the reopening table's nut passes the kept nut "
+                         "angle (the string, coming back, sweeps the nut open and the nut sweeps the sear back) to "
+                         "the end of the stroke; the trigger only for turns where the closing moved the sear"),
+                "columns": {c: {"limit_deg": 2.0 * trig_step, "measured_deg": v[0], "at_turn_mm": v[1],
+                                "at_travel_mm": v[2]} for c, v in sweep_err.items()},
+                "sim_step_deg": trig_step,
+                "why": ("latch_contact moves the sear and the trigger near their rests in discrete spring steps "
+                        "(sim_step_deg, the median trigger nudge of the reopening run; the sear's last return jump "
+                        "is one such step); where they settle depends on the phase of those steps, i.e. on the "
+                        "history, not on travel and turn alone. Two step-quantized runs of the same underlying curve "
+                        "differ by less than two steps: limit_deg = 2 x sim_step_deg. The values served are the "
+                        "reopening run's (the trigger kept if the closing never moved the sear)."),
+            },
             "family_turns_mm": sorted(raw["rev"]),
             "family_catches": {str(k): v[0] for k, v in sorted(raw["rev"].items())},
             "rule_error": {c: {"measured": v[0], "bound": rule_bound[c], "at_turn_mm": v[1], "at_travel_mm": v[2]}
@@ -519,7 +563,8 @@ def latch_state(pack: dict[str, Any], t: float, direction: str, sear_in: bool,
     T = pack["tables"]
     rs, near = m["rear_stop_x_B"], m["near_mm"]
     x = rs + float(t)
-    out: dict[str, Any] = {"t_mm": float(t), "lever_deg": TP.lever_closure(m["lever"], x)["lever_deg"]}
+    out: dict[str, Any] = {"t_mm": float(t), "lever_deg": TP.lever_closure(m["lever"], x)["lever_deg"],
+                           "no_model": []}
     pose_cols = ("nut_deg", "sear_deg", "trigger_deg")
     if direction == "close":
         if t > near:
@@ -552,12 +597,20 @@ def latch_state(pack: dict[str, Any], t: float, direction: str, sear_in: bool,
         return out
     if t_turn is None:
         raise ValueError("a pull-away without the sear in needs t_turn")
-    kept = ({c: _look(T["close"], c, rs + t_turn) for c in pose_cols} if t_turn <= near else
-            dict(m["open_pose"]["pose"]))
     reo = T["reopen"]
-    if x >= reo["x"]["values"][0] and _look(reo, "nut_deg", x) > kept["nut_deg"]:
-        kept = {c: _look(reo, c, x) for c in pose_cols}
-    out.update(kept)
+    rx = np.array(reo["x"]["values"])
+    rrows = [{c: reo["columns"][c]["values"][i] for c in pose_cols} for i in range(len(rx))]
+    rnut = np.array([r["nut_deg"] for r in rrows])
+    if t_turn <= near:
+        cx = np.array(T["close"]["x"]["values"])
+        crows = [{c: T["close"]["columns"][c]["values"][i] for c in pose_cols} for i in range(len(cx))]
+        st = latch_rule_state(cx, crows, rx, rrows, rnut, rs, t_turn)(t)
+    else:   # turned back on the open pose: nothing was moved but the nut, which the string may open further
+        st = dict(m["open_pose"]["pose"])
+        st["no_model"] = []
+        if x >= rx[0] and _look(reo, "nut_deg", x) > st["nut_deg"]:
+            st["nut_deg"] = _look(reo, "nut_deg", x)
+    out.update(st)
     out["F_carriage_N"], out["F_nut_N"] = None, 0.0
     return out
 

@@ -116,6 +116,9 @@ def test_turning_back_rule_against_a_fresh_reversal_run(pack, inp):
     rv = m["reversal"]
     for b in rv["rule_error"].values():
         assert b["measured"] <= b["bound"]
+    nm = rv["no_model"]     # sear and trigger during the reopening sweep: declared no model, with their limits
+    for c, e in nm["columns"].items():
+        assert e["measured_deg"] <= e["limit_deg"], (c, e)
     nr = rv["no_return"]
     for t_turn in (2.25, nr["first_miss_turn_mm"] + 0.15, nr["last_catch_turn_mm"] - 0.05):
         if any(abs(t_turn - f) < 1e-9 for f in rv["family_turns_mm"]):
@@ -128,7 +131,8 @@ def test_turning_back_rule_against_a_fresh_reversal_run(pack, inp):
                 continue
             st = L.latch_state(pack, t, "pull_away", sear_in=caught, t_turn=t_turn)
             for c in ("nut_deg", "sear_deg", "trigger_deg"):
-                assert abs(st[c] - s[c]) <= rv["rule_error"][c]["bound"], (t_turn, t, c, st[c], s[c])
+                lim = nm["columns"][c]["limit_deg"] if c in st["no_model"] else rv["rule_error"][c]["bound"]
+                assert abs(st[c] - s[c]) <= lim, (t_turn, t, c, st[c], s[c])
 
 
 def test_trigger_held_limit_with_fresh_runs(pack, inp):
