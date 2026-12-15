@@ -256,6 +256,7 @@ def twin_latch_geometry(build: str = DEFAULT_BUILD):
 def twin_toy_pack(build: str = DEFAULT_BUILD, part: str = "cocking"):
     """TOY-TAB: Play mode's tables for the build (px2_twin.twin.toy_pack), baked once per build from its own sims and
     cached beside the build cache. 409 with the column, its bound and its measured error when a column misses T-grid."""
+    import px2_twin.toy.toy_latch  # noqa: F401  (TOY-LATCH-TAB: registers part=latch)
     from px2_twin.twin.toy_pack import ToyPackRefused, get_pack
 
     try:
