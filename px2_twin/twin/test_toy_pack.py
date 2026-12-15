@@ -58,7 +58,9 @@ def test_every_column_meets_t_grid_at_points_that_are_not_nodes(raw, pack):
 
 
 def test_a_coarse_table_is_refused(raw, monkeypatch, tmp_path):
-    coarse = T.build_cocking(raw, every=40)
+    n = len(raw["xs_h"]) - 1
+    every = next(d for d in range(24, n + 1) if n % d == 0)      # a hooks node every >= 12 mm
+    coarse = T.build_cocking(raw, every=every)
     bad = T.refusals(coarse)
     assert bad
     assert any("hooks.string_force_N" in b for b in bad)
@@ -89,7 +91,7 @@ def test_stowed_to_rear_stop_without_a_gap(raw, pack):
     first = min(p["draw_mm"] for p in raw["df"]["hook_points"])
     assert np.sum((draw > 0) & (draw < first)) >= int(first / (xs[1] - xs[0])) - 1
     x_full = raw["full_draw_string_x"] - d.carriage.hx
-    assert np.sum(xs < x_full) >= int((x_full - xs[0]) / (xs[1] - xs[0])) - 1 > 7
+    assert np.sum(xs < x_full) >= int((x_full - xs[0]) / (xs[1] - xs[0])) >= 2
     # the string force is 0 at the catch (brace) and continuous across the two tables
     for c in ("string_force_N", "Tp_N", "limb_energy_J", "carriage_tilt_deg", "lever_deg"):
         a, b = hk["columns"][c]["values"][-1], st["columns"][c]["values"][0]

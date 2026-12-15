@@ -479,9 +479,9 @@ def _solve_cocking(name: str, h_hooks: float = H_HOOKS_MM, h_stow: float = H_STO
 
 
 def _decimate(xs: np.ndarray, rows: list, every: int) -> tuple[np.ndarray, list]:
+    if (len(xs) - 1) % every:
+        raise ValueError(f"every={every} does not divide {len(xs) - 1}: the coarse axis would not be uniform")
     idx = list(range(0, len(xs), every))
-    if idx[-1] != len(xs) - 1:
-        idx.append(len(xs) - 1)
     sel = np.array([xs[i] for i in idx])
     if not np.allclose(np.diff(sel), sel[1] - sel[0], rtol=1e-9, atol=1e-9):
         raise ValueError("decimation must keep the axis uniform")
@@ -489,8 +489,9 @@ def _decimate(xs: np.ndarray, rows: list, every: int) -> tuple[np.ndarray, list]
 
 
 def build_cocking(raw: dict[str, Any], every: int = 1) -> dict[str, Any]:
-    """The cocking pack from ``solve_cocking``'s rows. ``every`` > 1 keeps every n-th node only (a deliberately coarse
-    table: its error is still measured against the same independent midpoint solves; the refusal test uses it)."""
+    """The cocking pack from ``solve_cocking``'s rows. ``every`` > 1 keeps every n-th node of the hooks table only (a
+    deliberately coarse table, ``every`` must divide the node count - 1; its error is still measured against the same
+    independent midpoint solves; the refusal test uses it)."""
     design, sv = raw["design"], raw["sim_versions"]
     df_src = f"draw_force {sv['draw_force']}"
     cs_src = f"carriage_statics {sv['carriage_statics']} (return_stroke.solve_point_sense)"
@@ -508,7 +509,7 @@ def build_cocking(raw: dict[str, Any], every: int = 1) -> dict[str, Any]:
                     for k, v in _statics_columns(cs_src).items()},
                  "draw_mm": _col("mm", "pose", "definition", "0 over the stow range")}
     xs_h, hn = (raw["xs_h"], raw["hook_nodes"]) if every == 1 else _decimate(raw["xs_h"], raw["hook_nodes"], every)
-    xs_s, sn = (raw["xs_s"], raw["stow_nodes"]) if every == 1 else _decimate(raw["xs_s"], raw["stow_nodes"], every)
+    xs_s, sn = raw["xs_s"], raw["stow_nodes"]
     against_h = (f"{df_src} solved exactly at the {len(raw['mid_h'])} midpoints between the {len(raw['xs_h'])} nodes "
                  f"of the {raw['xs_h'][1] - raw['xs_h'][0]:.4f} mm grid (solve_at_string_x probes, hook-held seat), "
                  f"carriage statics solved there with that force")
