@@ -186,6 +186,10 @@ machined; R = 0): at **25 000 cycles** (5 000 shots x 5, DESIGN_LOCK 12-14) σma
 13. **The R0.5 FE cases are not registered as twin fields** (`manifest.d`): FE-BOW's LimbClamp entry needs the
     mirror and translate rows of four instances and an export check; that is twin display work, not a sign-off
     input. Left in Next steps.
+14. **Snapshot record classified (continuation 2, merge fix).** The merge suite's `test_drift` failed: drift exited 3
+    because `data/cad_snapshots/2026-12-14_BOW-CAD.json` had no entry in `classification.json`. Added it as "not read yet"
+    (the twin's shot model reads the 63 g tip from the CAD-01 export, not this file), as FE-1212 and CAD-TOUCH did for theirs.
+    `tools.drift --preset asbuilt_2026_12_01` now exits 1 as the test expects. No CAD touched in this session, so no new backup.
 
 ## Next steps
 
