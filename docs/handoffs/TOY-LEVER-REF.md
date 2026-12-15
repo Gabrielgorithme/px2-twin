@@ -1,4 +1,4 @@
-# TOY-LEVER-REF: the lever let go under load (session 1 of 2: continue)
+# TOY-LEVER-REF: the lever let go under load
 
 ## In plain words
 There is now a Python model of the cocking lever that you can grab, pull, hold and let go, with the real bow pulling
@@ -9,10 +9,11 @@ masses from the CAD assumed). It comes back by itself from every angle for frict
 above the catch: there the string has almost no force left. Held still, the hand force is the statics' force to
 0.0001 N. Random grabbing at steps up to 100 times the shipped one never blows up and never creates energy.
 
-Not finished: the check against the shot model's elastic string says the rigid string over-gives energy near brace
-by up to 9.7 % (more than the 5 % the spec allows) in the first measurement; that measurement used the string's
-speed, not the mass's, and is being re-run on the mass's speed (see Next steps). If it stays above 5 %, the string's
-elasticity has to be added to the model before hand-in. The targeted tests have not been run on the final code.
+Treating the string as rigid is good enough: against the shot model's stretchy string, with the lever's mass put on
+the string, the arrival time differs by at most 0.14 % and the energy by at most 0.42 % (limit 5 %). The one thing
+the stretchy string shows that the rigid one cannot: in the last moment before brace the string slows a little
+faster than the lever, so the string leaves the hooks just before the catch instead of at it. Of the two step
+methods, the simpler one ships: the more accurate one creates a little energy when you shake the lever around.
 
 ## What was built
 - `px2_twin/sims/toy_dynamics/lever_model.py` (not in the sim DAG): CAD inertias (`cad_masses`), kinematics on the
@@ -34,7 +35,7 @@ elasticity has to be added to the model before hand-in. The targeted tests have 
 | total I(theta) | | 1.852e-3 to 2.538e-3 kg m^2 | the lever is 66-91 % of it |
 
 ## Tables (p2_sized): T-grid measured at every midpoint
-`hooks` 1025 nodes over 32.02-139.69 deg; `stow` about 258 nodes over 7.00-32.02 deg (a node on the stow
+`hooks` 1025 nodes over 32.02-139.69 deg; `stow` 259 nodes over 7.00-32.02 deg (a node on the stow
 run/arc junction at 28.23 deg). Worst against bound: Qf 0.00082 of 0.00344 N m (24 %), pull hand 0.0075 of 0.1 N,
 Qc 0.0008 of 0.0157 N m, I 1.1e-8 of 2.5e-6 kg m^2, U 6e-6 of 0.017 J, string force 0.0002 of 0.4 N. No refusal.
 I' is the slope of the I table in its cell (Decisions).
@@ -54,8 +55,8 @@ Against solve_ivp DOP853 rtol 1e-10 of the same equations on the same tables. T-
 ## Stability (acceptance 2), 3 s of random grabbing, seed 1
 Baseline: finite, inside the stops, ledger never above 0 J (created < 1e-13 J) at 50 us, 1 ms, 5 ms, hand 1x and
 100x. Half-step: finite and inside, but it creates energy: 4e-5 J at 50 us, up to 0.027 J at 5 ms (ledger up to
-+0.012 J). 60 Hz and 30 Hz frames: identical (difference 0.0) for both. Held still: speed 1e-12 rad/s before the fix
-(float stagnation), exactly 0 after it (to be confirmed by the test run).
++0.012 J). 60 Hz and 30 Hz frames: identical (difference 0.0) for both. Held still: exactly 0 rad/s (it was 1e-12 rad/s before the
+zero-speed rule: float stagnation, Decisions).
 
 ## Releases for p2_sized (baseline, 50 us): nominal [band over mu 0.1-0.3 and inertia x0.9-1.1]
 | release | time to catch | grip speed | lever energy at catch | at stow stop | hook force / static, min |
@@ -70,31 +71,73 @@ estimate from full draw (25-31 ms, 20-25 m/s, 8.5-13.6 J) is confirmed in time a
 (12.2 J nominal). The stops themselves are not modelled (clamps). These numbers carry the rigid string; see the
 elastic check.
 
-## Elastic check (acceptance 3), first measurement
+## Elastic check (acceptance 3)
 Shot model (`shot_dynamics.simulate`, EA 222.5 kN, no damping, limb loss or rail friction) with the lever chain's
-referred mass on the nock as a constant mass, bracketed by its smallest (0.197 kg) and largest value between release
-and catch (0.36-3.46 kg), against the same family with an inextensible string. Arrival time: within 0.14 %. Energy
-of the mass at the nock's brace crossing: 2.3-9.7 % lower with the elastic string, using the NOCK's speed. A heavy
-mass leaves the decelerating string just before brace, so the mass's own speed is the right measure: re-run in
-progress (`scratch/lever/s5.py`). The kink bridge (bow mass from the nock family, force and energy from the hooks
-curve) costs 1.18 J of 15.6 J at full draw (hooks curve above the nock curve at the same draw).
+referred mass on the nock as a constant mass (simulate takes one mass), bracketed by its smallest (0.197 kg) and its
+largest value between release and catch, against the same family with an inextensible string, (m + M_bow(s)) s'' +
+1/2 M_bow' s'^2 = -dU/ds, solve_ivp rtol 1e-10. Simulated, reduced model.
+
+| release | mass | arrival time, elastic / rigid | difference | mass speed at brace, elastic / rigid | energy difference | string (nock) speed |
+|---|---|---|---|---|---|---|
+| 139.69 deg | 0.197 kg | 17.123 / 17.098 ms | +0.14 % | 12.572 / 12.599 m/s | -0.42 % | 12.233 m/s |
+| 139.69 deg | 3.461 kg | 65.761 / 65.760 ms | +0.002 % | 3.007 / 3.007 m/s | -0.00 % | 2.906 m/s |
+| 134 deg | 0.197 kg | 17.304 / 17.280 ms | +0.14 % | 12.203 / 12.227 m/s | -0.39 % | 11.898 m/s |
+| 134 deg | 2.377 kg | 55.354 / 55.352 ms | +0.004 % | 3.521 / 3.521 m/s | -0.00 % | 3.395 m/s |
+| 100 deg | 0.197 kg | 19.641 / 19.627 ms | +0.07 % | 8.456 / 8.462 m/s | -0.15 % | 8.335 m/s |
+| 100 deg | 0.407 kg | 27.368 / 27.362 ms | +0.02 % | 5.889 / 5.890 m/s | -0.03 % | 5.822 m/s |
+| 70 deg | 0.197 kg | 26.099 / 26.095 ms | +0.01 % | 3.669 / 3.669 m/s | -0.01 % | 3.542 m/s |
+| 70 deg | 0.357 kg | 34.858 / 34.854 ms | +0.01 % | 2.724 / 2.724 m/s | 0.00 % | 2.588 m/s |
+
+Largest: time 0.14 %, energy 0.42 %, both under 5 %: the string's elasticity is not added. Where the string leaves
+the hooks: in the rigid model the hook force stays at least 0.80 of the static string force in every release (band
+rows); in the elastic model the string (nock) arrives at brace 2.7-5 % slower than the mass, so the string leaves the
+hooks in the last part of the stroke before brace (where the static force is already near zero); the lever's energy
+is unaffected (above). Stated, not modelled.
+
+First measurement (kept for the record): the same runs compared with the nock's speed gave 2.3-9.7 %; a heavy mass
+leaves the decelerating string just before brace, so the mass's own speed is the quantity that matters for the lever.
+
+The kink bridge: the bow's referred mass comes from the nock family, the string force and energy from the hooks
+curve. Cost: the hooks curve holds 1.18 J more than the nock curve at the same draw at the rear stop (15.65 J above
+brace), 1.11 J at full draw, 0.50 J at 100 deg, 0.07 J at 70 deg. The model uses the hooks curve, which is the one
+the lever actually pulls; the bow mass differs between the two holders only through the string's path near the kink.
 
 ## No self-lock (acceptance 7): established for mu 0.1, 0.2, 0.3
 Smallest net return torque (string minus returning friction) over the loaded stroke: 0.0034 / 0.0028 / 0.0023 N m
 (0.016 / 0.013 / 0.010 N at the grip) at 32.13 deg, the first node above the catch, where the string force itself
 goes to zero. Positive everywhere; no band where the lever stays. Releases at rest from 10 angles between 32.5 deg
-and the rear stop reach the catch for every mu (the slowest from 32.5 deg: 51 / 56 / ~60 ms). The returning hand
+and the rear stop reach the catch for every mu (the slowest, from 32.5 deg: 51 / 56 / 63 ms). The returning hand
 force is at least 0.73 / 0.53 / 0.37 of the pulling one.
 
 ## Held force and hand (acceptance 4)
 Hand K = 25 N/mm at the grip (1175 N m/rad, assumed); the steepest fall of the pull torque is 16.7 N m/rad (at the
-rear stop; peak 88.41 N at 102.6 deg): K is 70 times larger. Held after a slow pull: within 0.00013 N of
-carriage_statics' pulling sense at 20 angles; let down slowly: 0.00009 N of the returning sense; lag at most 0.93 deg.
+rear stop; peak 88.41 N at 102.6 deg): K is 70 times larger, so the lever can be stopped anywhere; the 20 held
+angles (35.5-136.2 deg) include the whole falling part past the peak, and every one ends exactly still. Held after a
+slow pull: within 0.00012 N of carriage_statics' pulling sense (solved at the held angle) at 20 angles; let down
+slowly: 0.00009 N of the returning sense; lag at most 0.93 deg. A hand saturated at 150 N from 5 deg past the peak
+only speeds up and reaches the rear stop with energy, its ledger closed (test).
 
-## Invariance (acceptance 8), first measurement
-Inertia x0.5 and x2, hand x10: held force within 0.00013 N of statics, event angles unchanged (0 deg). Hand x0.1:
-6.9 N off, because the 3 deg pull of the check was shorter than the soft hand's lag (8.6 deg) and the lever never
-reached the friction edge. Fixed (the hand now grabs pre-loaded at the edge); re-run in progress.
+## Invariance (acceptance 8)
+Inertia x0.5 and x2, hand x0.1 and x10, held after a slow pull / let-down at 20 angles: within 0.0028 N of
+carriage_statics at the held angle (hand x0.1, lag 9.3 deg), 0.00015 N for the others (largest change against the
+nominal: 0.0026 N, in the pack for the accuracy card); the catch and stop angles do
+not move (0 deg). Pack: `invariance.largest_held_force_change_N`, `largest_held_err_vs_statics_N`,
+`largest_event_angle_change_deg`. (A first run gave 6.9 N for hand x0.1: its 3 deg pull was shorter than the soft
+hand's lag and the lever never reached the friction edge; the hand now grabs pre-loaded at the edge.)
+
+## The carriage's own inertia in the slot normals (not modelled; bounded)
+The statics give the slot normals for the string force alone. During the snap-back the carriage (17.07 g) is
+accelerated up to 1226 m/s^2 (from the rear stop; 1156 from full draw, 563 from 100 deg), an inertia force up to
+20.9 N, largest near the catch (34 deg) where the string force is near zero. Bound, assuming that force loads the
+slots like the same increment of string force: it could move the friction energy of a release by up to 0.34 J (of
+3.95 J friction and 12.9 J at the catch, i.e. 2.6 %) from the rear stop, 0.15 J from 100 deg, 0.02 J from 70 deg.
+That is inside the inertia band (+-10 %); stated, not modelled.
+
+## The pack
+`GET /api/twin/toy_pack?build=p2_sized&part=lever`: tables `hooks` and `stow` (float64 in JSON), the constants
+(`scheme`, h, K, limits, stops, catch), every analysis above with its provenance. About 520 kB JSON, 213 kB gzipped
+(the analysis rows are most of it; the tables the browser needs are I, Qc, Qf, U on 1025 + 258 nodes, about 40 kB
+as float64).
 
 ## Decisions
 - **I' is the slope of the I table in its cell, not a tabulated column.** The first bake tabulated the exact I' and
@@ -129,18 +172,15 @@ reached the friction edge. Fixed (the hand now grabs pre-loaded at the edge); re
 - **Elastic check with constant masses** (simulate takes one mass): the smallest and largest referred mass between
   release and catch, both reported.
 
-## Next steps
-1. Read `scratch/lever/s5.log` (or re-run `PYTHONPATH=. python -u scratch/lever/s5.py`): held-still speeds, hand x0.1
-   held error, elastic check on the mass's speed. If the energy difference stays above 5 %, add the string's
-   elasticity to the model (acceptance 3: not the tolerance): e.g. near brace a second coordinate for the bow (beta)
-   coupled by the string's stiffness, or the elastic correction to the energy at the catch, and re-measure.
-2. Re-bake and run the targeted tests on the final code:
-   `python -m pytest tests/test_line_endings.py px2_twin/sims/toy_dynamics/test_lever_model.py px2_twin/twin/test_toy_pack.py`.
-   The fixture bakes the pack (build key changes with any code edit: ~5 min build + ~20 min analysis on a loaded PC).
-   The analysis is slow because `held_check` calls draw_force 14 times (2 schemes + 5 variants x 2 senses): batch
-   all held angles of all variants into one `_probe_string` call.
-3. Tidy `test_a_held_lever_has_exactly_zero_speed` (its second assert is weak), update the numbers above from the
-   final pack, add the carriage inertia-force bound (`scratch/lever/s4.py`: max m_car |a| / string force over a
-   release and the friction energy it could move), state the pack's size.
-4. Dev trick used here: scratch scripts pin `px2_twin.twin.build._CODE_FINGERPRINT` (in `scratch/lever/fp.txt`) so
-   the build cache survives code edits; never in the repo.
+## Tests
+`python -m pytest tests/test_line_endings.py px2_twin/sims/toy_dynamics/test_lever_model.py px2_twin/twin/test_toy_pack.py`
+on the final code (fresh build key): 42 collected, 42 dots, no failure, run to [100%] and the warnings summary
+(one fastapi deprecation warning); the process ended without its closing summary line (cut at exit), so the lever
+tests and line endings were run again on the cached pack: see the result block. The fixture bakes the lever pack:
+1652 s on this PC under load, of which about 17 min was the p2_sized build itself (the build key hashes all sim
+code) and the rest the analyses (most of it the 14 draw_force calls of the held-force references).
+
+## Ideas (not acted on)
+- Batch every held-force reference of a bake into one draw_force call (bake time from ~10 to ~3 min).
+- The analysis rows make most of the pack's 520 kB; the browser needs only the tables and constants (~40 kB): a
+  `?slim=1` view, or a separate `lever_report` part.
