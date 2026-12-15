@@ -106,11 +106,12 @@ def test_60_and_30_hz_frames_give_the_same_motion(P, scheme):
 
 @pytest.mark.parametrize("scheme", L.SCHEMES)
 def test_a_held_lever_has_exactly_zero_speed(pack, P, scheme):
+    """Both steps are run; the pack's record of this check must match, and the shipped step must pass it."""
     ws = [L.hold_at(P, th, sense, scheme=scheme)["w"] for th in L.held_angles(P, 6) for sense in ("pull", "return")]
+    rec = pack["manifest"]["stability"][scheme]["held_still_w"]
+    assert [L.hold_at(P, th, "pull", scheme=scheme)["w"] for th in L.held_angles(P, 5)] == rec
     if scheme == pack["manifest"]["constants"]["scheme"]:
         assert all(w == 0.0 for w in ws), ws
-    assert pack["manifest"]["stability"][scheme]["passes"] == (scheme == pack["manifest"]["constants"]["scheme"]
-                                                               or pack["manifest"]["stability"][scheme]["passes"])
 
 
 @pytest.mark.parametrize("scheme", L.SCHEMES)
