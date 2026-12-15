@@ -132,6 +132,21 @@ measured here.
    `discard`, no transparent fragments written).
 6. **`flat` varying for the colour** so a line's colour is exactly the uniform value, as with the per-part material.
 7. Merged path **on by default**: the picture tolerance is met in all 6 views (worst 0.020 % against 0.05 %).
+8. **The orchestrator's red at `ratio_fe_on_vs_off_max` (desktop 1.2227 > 1.15, 12-15 21:07) is load noise, not this
+   change; no code changed for it.** Measured in one headless browser, the same harness page alternated between the
+   two outline paths (`scratch/ratio_ab.py`, 12-15 21:38-21:58, CPU 57-100 %, other agents running):
+
+   | run | path | B (effort) median ms | C (FE stress) median ms | fe_on_vs_off |
+   |---|---|---|---|---|
+   | 0 | per part (`&outlines=parts`) | 216.9 | 219.7 | 1.013 |
+   | 1 | merged | 216.6 | 236.4 | 1.091 |
+   | 2 | merged | 227.0 | 220.7 | 0.972 |
+   | 3 | per part | 226.2 | 235.6 | 1.042 |
+
+   Mean 1.03 on both paths; the spread between two runs of the same path (0.12) is larger than any difference
+   between paths. The failing run had C at 261.9 ms against 220-236 here, with the script-time ratio at 1.07: the
+   extra time was SwiftShader's render under CPU load, as in TWIN-FE-TIME decision 14 (1.2999 red, 1.0904 on rerun)
+   and FE-MOVE3 (1.2134 on a busy PC). The limit is not touched.
 
 ## Tests (12-15, MSI, one pytest at a time)
 - `tests/test_line_endings.py`: 4 passed (after fixing one CRLF JSON of mine; first run 1 failed, 3 passed).
