@@ -3,7 +3,8 @@
 Play mode (docs/twin/TOY_PLAN.md section 0) moves ONE coordinate per hand-held part and looks everything else up in
 uniform tables (index = (x - x0) * inv, linear). This module bakes those tables on the server, measures their
 interpolation error against an independent solve of the sims, refuses to serve a column over its bound, and caches
-the pack beside the build cache. Parts: ``cocking`` (this task). TOY-LATCH-TAB, TOY-TRIG-REF and TOY-SHOT-REF add
+the pack beside the build cache. Parts: ``cocking`` (TOY-TAB), ``lever`` (TOY-LEVER-REF, baked by
+px2_twin.sims.toy_dynamics.lever_model). TOY-LATCH-TAB, TOY-TRIG-REF and TOY-SHOT-REF add
 ``latch``, ``trigger``, ``shot`` with the same format: register a baker in ``BAKERS``.
 
 Pack format (JSON)::
@@ -49,7 +50,7 @@ from typing import Any, Callable
 import numpy as np
 
 TOY_PACK_VERSION = "1.0.0"
-PARTS = ("cocking",)
+PARTS = ("cocking", "lever")
 T_GRID_REL = 1e-3
 T_GRID_FLOORS = {"mm": 0.02, "deg": 0.02, "N": 0.1}
 H_HOOKS_MM = 0.5     # node spacing on rear-pin x, hooks table (bound check below decides whether it is fine enough)
@@ -564,6 +565,16 @@ def _bake_cocking(name: str) -> dict[str, Any]:
 
 
 BAKERS["cocking"] = _bake_cocking
+
+
+def _bake_lever(name: str) -> dict[str, Any]:
+    """TOY-LEVER-REF: the lever's dynamics tables, constants and measured errors (px2_twin.sims.toy_dynamics)."""
+    from px2_twin.sims.toy_dynamics.lever_model import bake_lever
+
+    return bake_lever(name)
+
+
+BAKERS["lever"] = _bake_lever
 
 
 def build_key(name: str) -> str:
