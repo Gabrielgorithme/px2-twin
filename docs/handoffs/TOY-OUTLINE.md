@@ -49,7 +49,7 @@ Simulated (SwiftShader headless, MSI, 12-15 18:06-18:22, other agents running). 
 | playback, FE stress on | 517 | 309 | 517 | 309 | 517 |
 | playback, FE synthetic | 513 | 305 | - | - | 517 |
 | orbit | 522 | 314 | 521 | 313 | 531 |
-| orbit, shadows on | - | DESK_SH | 522 | 314 | 532 |
+| orbit, shadows on | (507 at PERF-5) | 315 (test_perf run) | 522 | 314 | 532 |
 | draw-call split (desktop): outlines | 227 | 19 | | | |
 
 The split's "outlines" is all outline draws (with outlines off vs on): 11 merged draws + 8 parts that keep their own
@@ -58,7 +58,7 @@ are unchanged (bufferData 7, bufferSubData 34.8 desktop; they belong to the FE a
 
 **Proposed lower ceilings for the coordinator** (`perf_baseline.json`'s own rule, baseline + 5 % headroom, rounded
 up): `draw_calls_playback_max` 517 -> **325** (baseline 309, FE on), `draw_calls_orbit_max` 531 -> **330** (baseline
-314), `draw_calls_orbit_shadows_on_max` 532 -> **330** (baseline 314). Not edited here (spec item 6). Play's own
+314), `draw_calls_orbit_shadows_on_max` 532 -> **331** (baseline 315). Not edited here (spec item 6). Play's own
 draws then have about 200 draws of room under the old ceiling, or ~16 under the proposed one.
 
 ## The picture (`test_outline_merge.py`, both paths rendered in one session, 1600 x 1000, SwiftShader)
@@ -132,3 +132,11 @@ measured here.
    `discard`, no transparent fragments written).
 6. **`flat` varying for the colour** so a line's colour is exactly the uniform value, as with the per-part material.
 7. Merged path **on by default**: the picture tolerance is met in all 6 views (worst 0.020 % against 0.05 %).
+
+## Tests (12-15, MSI, one pytest at a time)
+- `tests/test_line_endings.py`: 4 passed (after fixing one CRLF JSON of mine; first run 1 failed, 3 passed).
+- `px2_twin/web/3d/test_outline_merge.py`: 3 passed (worst view this run 0.031 %, limit 0.05 %; 208 fewer draws;
+  0 uploads, 0 compiles).
+- `px2_twin/web/3d/test_viewer3d.py`: 15 passed.
+- `px2_twin/web/3d/test_perf.py`: all passed, exit 0, limits and counters unedited (desktop 305 / 309 FE / 314
+  orbit / 315 orbit with shadows).
