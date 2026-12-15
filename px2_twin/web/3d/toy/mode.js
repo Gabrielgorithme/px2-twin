@@ -93,6 +93,13 @@ export async function enterPlay(api) {
     $("toy-chip-holder").textContent = `holder: ${p.held ? "hand" : "none"}`;
   }
 
+  // a timeline call while Play is on (a key that steps the timeline) re-placed the parts from the timeline: draw the
+  // live sample again at the next frame
+  const reassert = () => {
+    drawn = null;
+  };
+  S.hooks.frame.push(reassert);
+
   // ---------------------------------------------------------------- frame loop (only while Play is on)
   let acc = 0;
   let lastT = null;
@@ -111,7 +118,7 @@ export async function enterPlay(api) {
       acc = n * core.h; // the clock slows; no physics step is dropped
       slowed = true;
     } else slowed = false;
-    if (n <= 0 && pendingTarget === null) return;
+    if (n <= 0 && pendingTarget === null && drawn !== null) return;
     const lv = core.state.parts.lever;
     if (pendingTarget !== null && lv.held) {
       core.push({ kind: "ramp", part: "lever", from: lv.target, to: pendingTarget, n: Math.max(1, n) });
@@ -147,6 +154,8 @@ export async function enterPlay(api) {
   function leave() {
     cancelAnimationFrame(raf);
     grab.unwire();
+    const hi = S.hooks.frame.indexOf(reassert);
+    if (hi >= 0) S.hooks.frame.splice(hi, 1);
     api.canvas.style.cursor = "";
     strip.remove();
     css.remove();

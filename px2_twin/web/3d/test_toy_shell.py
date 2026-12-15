@@ -225,6 +225,10 @@ def test_default_unchanged_and_play_mode(twin_server):
         schema = json.loads((REPO / "docs" / "core" / "cycle_contract.schema.json").read_text(encoding="utf-8"))["sample"]
         pack = json.loads(c.js(f"fetch('/api/twin/toy_pack?build=p2_sized&part=cocking').then(r => r.text())"))
 
+        # a timeline call while in Play (a key stepping the timeline) is drawn over by the live sample at the next frame
+        c.js("PX2V.setU(0.6)")
+        c.wait("PX2V.anim.state.idx === 0 && PX2V.anim.payload === PX2V.toy.live.payload", 20)
+
         # ------------------------------------------------------------ 5. leave: the timeline at its u
         c.js("PX2V.toy.leave()")
         back = c.js("""(() => ({ u: PX2V.S.u, strip: !!document.getElementById('toy-strip'),
