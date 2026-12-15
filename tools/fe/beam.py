@@ -82,22 +82,34 @@ def map_beam_to_twin(entry: dict, part: str, ms: dict, out_dir: Path, name: str,
     s_v, eta_v = place_on_centreline(xy, np.asarray(cl, float))
     # re-centre on the twin part's own mid-surface: the export pose is close to, not exactly, the beam's shape
     # (0.1-0.2 mm); per station the mid-point of the outermost vertices on either face shifts the centreline along n
+    # TWIN-MESH (12-14 CAD): a station counts when both faces are there (span within 0.5 mm of the section 2c), whatever
+    # side of the beam line it sits on: CAD-TOUCH moved the drawn limb up to 3.39 mm off the beam line (more than c), so
+    # the old test (vertices on both sides of the line) dropped those stations. Iterated until the shift settles.
     cl_a = np.asarray(cl, float)
-    s_cl, _ = place_on_centreline(cl_a, cl_a)
-    stations = np.unique(np.round(s_v[(s_v > -60) & (s_v < 240)], 0))
-    ds, dd = [], []
-    for s0 in stations:
-        m = np.abs(s_v - s0) < 1.0
-        if m.sum() >= 4 and eta_v[m].max() > 1.5 and eta_v[m].min() < -1.5:
-            ds.append(s0)
-            dd.append(0.5 * (eta_v[m].max() + eta_v[m].min()))
-    pose_offset_max = float(np.abs(dd).max()) if dd else 0.0
-    if len(ds) >= 3:
+    c_sec = float(st["field"]["c_mm"])
+    pose_offset_max = 0.0
+    total = np.zeros(len(cl_a))
+    for _it in range(6):
+        s_cl, _ = place_on_centreline(cl_a, cl_a)
+        stations = np.unique(np.round(s_v[(s_v > -60) & (s_v < 240)], 0))
+        ds, dd = [], []
+        for s0 in stations:
+            m = np.abs(s_v - s0) < 1.0
+            if m.sum() >= 4 and abs((eta_v[m].max() - eta_v[m].min()) - 2.0 * c_sec) <= 0.5:
+                ds.append(s0)
+                dd.append(0.5 * (eta_v[m].max() + eta_v[m].min()))
+        if len(ds) < 3:
+            break
         tang = np.gradient(cl_a, axis=0)
         tang /= np.linalg.norm(tang, axis=1)[:, None]
         nrm = np.column_stack([-tang[:, 1], tang[:, 0]])
-        cl_a = cl_a + np.interp(s_cl, ds, dd)[:, None] * nrm
+        shift = np.interp(s_cl, ds, dd)
+        total += shift
+        cl_a = cl_a + shift[:, None] * nrm
         s_v, eta_v = place_on_centreline(xy, cl_a)
+        if np.abs(shift).max() < 0.005:
+            break
+    pose_offset_max = float(np.abs(total).max())
     s_c = np.clip(s_v, 0.0, L)
     eps = -np.interp(s_c, s_b, kap) * eta_v * 100.0 + np.interp(s_c, s_b, epm)  # %
     vm = np.abs(eps) / 100.0 * e_mpa
