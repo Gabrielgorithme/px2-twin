@@ -293,7 +293,8 @@ three latched pins.
 ## Tests (this branch)
 
 - Continuation 6 (decision 16, test edit only, no code or data change): `tests/test_fe_riser.py -m "not slow"`: 13
-  passed; targeted set below.
+  passed; then `tests/test_line_endings.py tests/test_twin_consistency.py tools/fe/test_fe.py
+  px2_twin/web/3d/test_fe_tex.py -k "not browser_selftest"`: 92 passed (34 min on a busy PC).
 - Continuation 5 (decision 15, no code change): `tests/test_line_endings.py tests/test_twin_consistency.py
   tools/fe/test_fe.py px2_twin/web/3d/test_fe_tex.py -k "not browser_selftest"`: 92 passed. The browser self-test
   was not re-run in this session (PC busy; clean main's page alone took >712 s, see decision 15).
