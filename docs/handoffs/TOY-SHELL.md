@@ -56,8 +56,13 @@ untouched).
 
 ## Test record
 
-`python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py px2_twin/web/3d/test_perf.py -q`:
-see the result block of this session. Numbers from the development run (same test, own server, p2_sized):
+- `python -m pytest tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py -q`: 8 passed (final code).
+- `python -m pytest px2_twin/web/3d/test_perf.py -q`: 6 passed (limits untouched). A first run of all three files
+  together failed one same-run timing ratio, `ratio_fe_on_vs_off_max` 1.31 > 1.15, with the PC at 93-99 % CPU from
+  the other agents; the default page runs none of this task's code (no toy file is even requested), and the re-run
+  alone passed every gate.
+
+Numbers (same in the development run and the final pytest run, p2_sized):
 
 | Check | Value | Basis |
 |---|---|---|
