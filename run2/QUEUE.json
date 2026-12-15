@@ -115,7 +115,8 @@
   "targeted_retry_alone": true,
   "merge_quick_budget_s": 1500,
   "merge_frees_worker": true,
-  "merge_skip_rerun_targeted": true
+  "merge_skip_rerun_targeted": true,
+  "workers_live": 4
  },
  "tasks": [
   {
