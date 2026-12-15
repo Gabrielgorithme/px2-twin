@@ -7,7 +7,7 @@ PlateSliderV3_M (right carriage plate, CAD-CARW shape), FE-COCK's case `platesli
     to the end mill's corner radius r (docs/fe/platefix/fillet_geom.py: one fillet section swept along the corner);
   - the local mesh at the window corner is h 0.25 -> h_peak 0.125 (two-density check, tools/fe converge).
 
-    python docs/fe/platefix/corners.py [slider]   -> docs/fe/platefix/corners.json
+    python docs/fe/platefix/corners.py [slider|slider_fine]   -> docs/fe/platefix/corners.json
 """
 from __future__ import annotations
 
@@ -68,12 +68,15 @@ def slider_case(step: str, name: str, h_loc: float = 0.25, h_peak: float = 0.125
     ), (R, t)
 
 
-def run_slider() -> None:
+def run_slider(fine: bool = False) -> None:
+    """fine: the two-density check one level finer at the peak (h 0.125 -> 0.0625 in the 0.375 mm peak ball of tools/fe;
+    r 0.5 was +8.0 % at h 0.25 -> 0.125). The 3 mm corner ball stays h 0.25: at h 0.125 it reached 8.4 GB in ccx (stopped)."""
     res = _res()
     for tag in ("r0p75", "r0p5"):
         step = f"docs/fe/inputs/platefix/PlateSliderV3_M_CARW_{tag}.step"
-        name = f"platefix_slider_R_{tag}_rear_stop_e40"
-        case, (R, t) = slider_case(step, name)
+        name = f"platefix_slider_R_{tag}_rear_stop_e40" + ("_fine" if fine else "")
+        case, (R, t) = slider_case(step, name, *((0.25, 0.0625) if fine else ()))
+        tag = tag + ("_fine" if fine else "")
         r = fe.checkpoint_solve(CKPT, name, case, where="local")
         f = r.fields(); X, vm = f["nodes"], f["vm"]
         X_C = (X[:, [0, 2]] - t) @ R; ay = np.abs(X[:, 1])
@@ -81,7 +84,7 @@ def run_slider() -> None:
         lane_corner_m = (ay >= 8.0) & (X_C[:, 0] >= 8.5) & (X_C[:, 0] <= 14.5) & (X_C[:, 1] >= 16.5) & (X_C[:, 1] <= 23.0)
         notch_m = np.hypot(X_C[:, 0] - 0.215, X_C[:, 1] - 19.389) <= 2.2
         res["slider"][tag] = dict(
-            fe_key=r["key"], step=step, n_nodes=r.get("n_nodes"), peak_vm_MPa=round(float(r["peak_vm_MPa"]), 2),
+            fe_key=r["key"], step=step, n_nodes=r.get("n_nodes"), peak_vm_MPa=round(float(r["peak_vm"]), 2),
             peak_at_B=[round(float(v), 3) for v in r["peak_at"]], converged=r.get("converged"),
             change_pct=r.get("change_pct"), convergence=r.get("convergence"),
             peaks_by_pass=[round(float(p["vm"]), 2) for p in r.get("peaks_by_pass", [])],
@@ -96,5 +99,5 @@ def run_slider() -> None:
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "slider"
-    if what == "slider":
-        run_slider()
+    if what in ("slider", "slider_fine"):
+        run_slider(what == "slider_fine")

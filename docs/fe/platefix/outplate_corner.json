@@ -102,5 +102,37 @@
     "latched": null
    }
   ]
+ },
+ "solve": {
+  "fe_key": "fba807e5d2d3abfd",
+  "sample": 84,
+  "n_nodes": 123901,
+  "peak_vm_MPa": 114.22,
+  "peak_at_B": [
+   -3.545,
+   11.586,
+   -0.898
+  ],
+  "converged": true,
+  "change_pct": 0.5144170199491522,
+  "convergence": "+0.5 % from local h 0.25 to 0.125 mm -> converged",
+  "peaks_by_pass": [
+   114.67,
+   113.63,
+   114.22
+  ],
+  "load": {
+   "xF": -111.55799999999999,
+   "N1": 140.722,
+   "xR": -131.558,
+   "N2": 12.694,
+   "pivot_xz_per_plate": [
+    46.85557632612106,
+    71.22239097465798
+   ],
+   "share": 0.5,
+   "mu": 0.2
+  },
+  "label": "simulated, E35 timeline sample (the twin's default), share 0.5 bound"
  }
 }

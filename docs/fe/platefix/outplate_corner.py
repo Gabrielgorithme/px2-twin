@@ -101,7 +101,7 @@ def solve() -> dict:
     c["h_peak"] = 0.125
     c["converge"] = True
     r = fe.checkpoint_solve(CKPT, c["name"], c, where="local", timeout_s=3600.0)
-    res["solve"] = dict(fe_key=r["key"], sample=w["i"], n_nodes=r.get("n_nodes"), peak_vm_MPa=round(float(r["peak_vm_MPa"]), 2),
+    res["solve"] = dict(fe_key=r["key"], sample=w["i"], n_nodes=r.get("n_nodes"), peak_vm_MPa=round(float(r["peak_vm"]), 2),
                         peak_at_B=[round(float(v), 3) for v in r["peak_at"]], converged=r.get("converged"),
                         change_pct=r.get("change_pct"), convergence=r.get("convergence"),
                         peaks_by_pass=[round(float(p["vm"]), 2) for p in r.get("peaks_by_pass", [])],

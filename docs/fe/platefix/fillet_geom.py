@@ -4,9 +4,10 @@ corner radius r, as the real part comes off the mill. Frame B, mm.
 The lane face (the plate's inner face, y -8.1) meets the head's walls along a concave chain: two straight edges from
 the string window (edges 123, 124 of the STEP, walls normal 0.572/-0.820 and 0.763/-0.646) and the head's R3 end
 (edge 32 onward). The head is milled from the inner side down to the lane face, so a corner-radius end mill leaves a
-radius r all along that chain. OCC's fillet refuses these edges, so the fillet is built: the section (square r x r
-minus the quarter disc, pushed 2 um into the solid) extruded along each straight edge, revolved about the vertical edge
-at the 14.9 deg kink between them and about the R3 axis along the head end (to -6 deg, where the floor between the head and the outline is still wider than r), fused on.
+radius r all along that chain. OCC's fillet refuses these edges and separately extruded / revolved pieces left sliver
+faces, so the fillet is one section (square r x r minus the quarter disc, pushed 2 um into the solid) swept along one
+path (window -> 14.9 deg kink -> the R3 arc to -6 deg, where the floor between the head and the outline is still
+wider than r) and fused on.
 Exact edge ends and normals are read from the STEP (rounded values left sliver faces). The window end of the first
 section lies in the window wall's plane.
 
