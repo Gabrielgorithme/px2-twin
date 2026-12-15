@@ -717,17 +717,23 @@
    }
   },
   "TriggerSpring": {
-   "group": "trigger hardware (TRIG-HW): springs, stops, plunger, detent (SearSpring, StopPin2x24, EccentricBush, SafetyStopBolt, TriggerPlunger, DetentWire: same check)",
+   "group": "trigger hardware (TRIG-HW, TRIG-STOPS): springs, stops, plunger, detent (SearSpring, StopPin2x24, EccentricBush, SafetyStopBolt, TriggerPlunger, DetentWire, StopDowel3x24, NutStopSleeve, SearStopSleeve, SearSpringSpacerA/B: same check)",
    "also": [
     "SearSpring",
     "StopPin2x24",
     "EccentricBush",
     "SafetyStopBolt",
     "TriggerPlunger",
-    "DetentWire"
+    "DetentWire",
+    "StopDowel3x24",
+    "NutStopSleeve",
+    "SearStopSleeve",
+    "SearSpringSpacerA",
+    "SearSpringSpacerB"
    ],
    "used_by": [
-    "TRIG-HW latch with stops and springs (docs/trigger_hw/hw_twin.json: sear stop 2.03 deg, nut stop 51.6 deg, trigger spring 150.3/158.7 N mm, sear spring 28.1 N mm; break, groove pull 15.6-29.0 N, capture and release at 517/600 N)"
+    "TRIG-HW latch with stops and springs (docs/trigger_hw/hw_twin.json: sear stop 2.03 deg, nut stop 51.6 deg, trigger spring 150.3/158.7 N mm, sear spring 28.1 N mm; break, groove pull 15.6-29.0 N, capture and release at 517/600 N)",
+    "TRIG-STOPS / TRIG-STOPS2 elastomer stops as built by STOPS-CAD (docs/trig_stops/, docs/trig_stops2/: nut stop Ø3 dowel + TPU sleeve at B(-192.0, 22.4), 42.85 deg; sear stop Ø3 dowel + eccentric TPU sleeve, -33.9 / +1.9 deg; pin D Ø3 with the two PETG spring spacers)"
    ],
    "drift_keys": [],
    "probes": [

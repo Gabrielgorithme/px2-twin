@@ -121,23 +121,45 @@ def fillet_line_circle(P, dirv, open_normal, cc, rc, r, a_lo, a_hi, outside=True
 
 
 def build_cheek():
+    """Cheek tooth, STOPS-CAD revision 2: the centre plate's tip (nose r0.5 at the same place) and a 50 deg upper flank
+    into the head, so the cheeks (|y| 3.5..5.25) keep >= 0.2 mm from the nut-stop sleeve (it spans the inner plate gap,
+    y -5.3..+5.3) over the closing swing to +3.2 deg and clear the Tensioner's arms (|y| >= 3.95) on the opening swing.
+    TRIG-STOPS2's taller cheek tip (flat end at u -11.05) assumed neither part is in the cheek planes."""
     A3s = (-4.0523, -1.2823)                               # CheekSketch: Arc3 start (Line2's lower end)
     HC, RHEAD = (-5.6006, 3.299), 3.3                       # head Arc2
     H1 = pol(CC, RH, 40.0)
-    UF = -11.02                                             # flat end of the tip, 0.03 inside TRIG-STOPS2's
+    UF = -10.27                                             # nose reach, as the centre plate's
     cphi = (UF + 0.5 - CC[0]) / (RH + 0.5)
     phi = math.degrees(math.acos(cphi))
     T1 = pol(CC, RH + 0.5, phi)
-    TP1, TP2 = pol(CC, RH, phi), (UF, T1[1])
-    Q0, J = (-10.70, 0.85), pol(HC, RHEAD, 210.0)
-    du = unit((J[0] - Q0[0], J[1] - Q0[1]))
-    K = (UF, Q0[1] + (UF - Q0[0]) * du[1] / du[0])
-    fk = fillet(TP2, K, J, 0.5)
-    onrm = (-du[1], du[0])                                  # left of the rising line = open side
-    Qf, q1, q2, res = fillet_line_circle(Q0, du, onrm, HC, RHEAD, 0.75, 190, 235)
-    ent = [("line", A3s, H1), ("arc", CC, RH, H1, TP1), ("arc", T1, 0.5, TP1, TP2), ("line", TP2, fk[1]),
-           ("arc", fk[0], 0.5, fk[1], fk[2]), ("line", fk[2], q1), ("arc", Qf, 0.75, q1, q2)]
-    return ent, {"A3s": A3s, "H1": H1, "T1": T1, "K": K, "J": J, "arc2_new_end": q2, "fillet_residual": res}
+    TP1 = pol(CC, RH, phi)
+    al = math.radians(50.0)
+    du = (math.cos(al), math.sin(al))
+    n = (-du[1], du[0])                                     # upper-left normal (open side)
+    TP2 = (T1[0] + 0.5 * n[0], T1[1] + 0.5 * n[1])
+    Qf, q1, q2, res = fillet_line_circle(TP2, du, n, HC, RHEAD, 0.75, 150, 235)
+    ent = [("line", A3s, H1), ("arc", CC, RH, H1, TP1), ("arc", T1, 0.5, TP1, TP2), ("line", TP2, q1),
+           ("arc", Qf, 0.75, q1, q2)]
+    return ent, {"A3s": A3s, "H1": H1, "T1": T1, "TP1": TP1, "TP2": TP2, "arc2_new_end": q2, "fillet_residual": res}
+
+
+def nut_sleeve_clearance(ent, th_range=(-48.6, 3.2), step=0.1):
+    """Least distance from the outline to the nut-stop sleeve (OD 6.5 at B(-192.0, 22.4)) over the sear's swing."""
+    pts = sample(ent)
+    best = None
+    th = th_range[0]
+    dx, dz = -192.0 - S[0], 22.4 - S[1]
+    while th <= th_range[1] + 1e-9:
+        t = math.radians(th)
+        # the sleeve centre seen in the sear's part frame at sear angle th (twin sign: + closes)
+        pdx = dx * math.cos(t) - dz * math.sin(t)
+        pdz = dx * math.sin(t) + dz * math.cos(t)
+        c = (-pdz, pdx)
+        d = min(math.dist(p, c) for p in pts) - 3.25
+        if best is None or d < best[0]:
+            best = (d, th)
+        th += step
+    return {"min_gap_mm": round(best[0], 3), "at_deg": round(best[1], 2)}
 
 
 def arc_dir(c, r, p0, p1, ccw, n=60):
@@ -206,7 +228,8 @@ def main():
     new = Polygon(chain + head_pts + [pts["A3s"]]).buffer(0)
     new = new.difference(old_cheek())
     viol = new.difference(allowed_k.buffer(0.005))
-    out["cheek"] = {"entities": [[e[0]] + [list(map(lambda v: round(v, 4), x)) if isinstance(x, tuple) else round(x, 4)
+    out["centre"]["nut_sleeve_clearance"] = nut_sleeve_clearance(build_centre()[0])
+    out["cheek"] = {"nut_sleeve_clearance": nut_sleeve_clearance(ent), "entities": [[e[0]] + [list(map(lambda v: round(v, 4), x)) if isinstance(x, tuple) else round(x, 4)
                                          for x in e[1:]] for e in ent],
                     "points": {k: ([round(v[0], 4), round(v[1], 4)] if isinstance(v, tuple) else v) for k, v in pts.items()},
                     "added_area_mm2_incl_old_sliver": round(new.area, 3), "allowed_area_mm2": round(allowed_k.area, 3),
