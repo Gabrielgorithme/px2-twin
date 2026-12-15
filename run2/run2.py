@@ -181,6 +181,14 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # session counts as alive: a solve in the serial Winder queue writes nothing locally until it ends.
             "task_ceiling_s": 0, "audit_ceiling_s": 0, "stall_s": 0, "progress_dirs": [], "busy_globs": [],
             "wrapup_timeout_s": 900, "max_continues": 3}
+# `workers_live` in QUEUE.json's settings (absent = the --workers / max_workers count of the start, fixed): the number
+# of builder slots, re-read at every queue reload, clamped to 1..WORKERS_LIVE_MAX. Raising takes the next wt2\w<i>;
+# lowering never stops a session, it only dispatches nothing to a slot until fewer run than the new count.
+WORKERS_LIVE_MAX = 6
+
+
+def live_workers(value: object, start: int) -> int:
+    return start if value is None else max(1, min(WORKERS_LIVE_MAX, int(value)))
 
 
 def now_iso() -> str:
@@ -226,6 +234,9 @@ def validate_queue(data: object) -> tuple[dict, list[dict], list[str]]:
     if not isinstance(data, dict) or not isinstance(data.get("settings"), dict) or not isinstance(data.get("tasks"), list):
         return {}, [], ["the file must hold an object with \"settings\" (an object) and \"tasks\" (a list)"]
     settings = dict(DEFAULTS, **data["settings"])
+    wl = settings.get("workers_live")
+    if wl is not None and (isinstance(wl, bool) or not isinstance(wl, int)):
+        return settings, [], [f"settings.workers_live must be a whole number (1 to {WORKERS_LIVE_MAX}), not {wl!r}"]
     tasks, ids, errs = data["tasks"], set(), []
     if not all(isinstance(t, dict) for t in tasks):
         return settings, [], ["every task must be an object"]
@@ -3373,15 +3384,15 @@ def reload_queue(st: dict, Q: dict, active: dict) -> str:
     added = [t["id"] for t in new if t["id"] not in old]
     changed = [t["id"] for t in new if t["id"] in old and t != old[t["id"]]]
     removed = [k for k in old if k not in new_ids]
-    Q.update(latest=new, error="", error_at="", loaded=now_iso(), loaded_ts=read_at)
+    Q.update(latest=new, error="", error_at="", loaded=now_iso(), loaded_ts=read_at, workers_live=settings.get("workers_live"))
     adopt_queue(st, Q, active)
     msg = (f"QUEUE.json reloaded ({len(new)} tasks): added {', '.join(added) or 'none'}; "
            f"changed {', '.join(changed) or 'none'}; removed {', '.join(removed) or 'none'}")
     later = [k for k in changed + removed if k in active]
     if later:
         msg += f"; running now, so updated when their session ends: {', '.join(later)}"
-    if settings != Q["settings"]:
-        msg += "; settings changes take effect at the next restart"
+    if {k: v for k, v in settings.items() if k != "workers_live"} != {k: v for k, v in Q["settings"].items() if k != "workers_live"}:
+        msg += "; settings changes take effect at the next restart (workers_live at once)"
     return msg
 
 
@@ -3489,13 +3500,14 @@ def run_loop(args: argparse.Namespace) -> int:
         save_state_unlocked(st)
     for what in apply_inbox(st, {t["id"] for t in tasks}, q_read):
         say(what)
-    workers = args.workers or settings["max_workers"]
+    start_workers = args.workers or settings["max_workers"]
+    workers = live_workers(settings.get("workers_live"), start_workers)
     wts = [os.path.join(WT_DIR, f"w{i + 1}") for i in range(workers)]
     active: dict = {}
     since: dict = {}
     free_wts = list(wts)
     Q = dict(index_queue(tasks), latest=None, mtime=q_mtime, settings=settings, loaded=now_iso(), loaded_ts=q_read,
-             error="", error_at="")
+             error="", error_at="", workers_live=settings.get("workers_live"))
     stage_rank = {"merge_queue": 0, "merge_retry": 0, "needs_audit": 1, "rework": 2, "todo": 3}
 
     def ready_now() -> tuple[list[dict], bool]:
@@ -3554,12 +3566,19 @@ def run_loop(args: argparse.Namespace) -> int:
     def idle_picture() -> tuple:
         return tuple(sorted((t["id"], st["tasks"][t["id"]]["status"], bool(st["tasks"][t["id"]].get("held"))) for t in Q["tasks"]))
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with ThreadPoolExecutor(max_workers=max(workers, WORKERS_LIVE_MAX)) as pool:     # room for workers_live to rise
       try:
         while not (os.path.exists(STOP) or os.path.exists(STOP_NOW)):
             msg = reload_queue(st, Q, active)
             if msg:
                 say(msg)
+            n = live_workers(Q["workers_live"], start_workers)
+            if n != workers:
+                say(f"workers now {n} (was {workers})")
+                for i in range(len(wts), n):    # a new slot: wt2\w<i>, made by prepare_worktree at its first task like the others
+                    wts.append(os.path.join(WT_DIR, f"w{i + 1}"))
+                    free_wts.append(wts[-1])
+                workers = n
             for what in apply_inbox(st, set(Q["tmap"]), Q["loaded_ts"]):
                 say(what)
             ready, waiting = ready_now()
@@ -3578,9 +3597,15 @@ def run_loop(args: argparse.Namespace) -> int:
                         active[t["id"]] = (mpool.submit(merge_only, settings, st, t), "")
                         since[t["id"]] = now_iso()
                         idle_said = None
-                while free_wts and ready:
+                busy = sum(1 for v in active.values() if v[1])      # merges from the merge pool hold no slot
+                while busy < workers and ready:     # after lowering, slots above the count stay empty, nothing is stopped
+                    usable = [w for w in free_wts if wts.index(w) < workers]
+                    if not usable:
+                        break
                     t = ready.pop(0)
-                    wt = free_wts.pop(0)
+                    wt = usable[0]
+                    free_wts.remove(wt)
+                    busy += 1
                     say(f"Dispatching {t['id']} ({st['tasks'][t['id']]['status']}) -> {os.path.basename(wt)}")
                     active[t["id"]] = (pool.submit(process_task, settings, st, t, wt), wt)
                     since[t["id"]] = now_iso()
