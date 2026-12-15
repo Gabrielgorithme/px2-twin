@@ -55,7 +55,8 @@ the same size as the live file before the edits, sha256 `ce7b13deff66450fd9c7720
 
 `python -m tools.cad_sync cosmetic --no-step --no-mesh --tag platefix` (SolidWorks read-only, PX2 opened in Load and
 rebuilt, What's Wrong: nothing; 173 CAD files, size and time identical before and after; 119 parts read in 1300 s).
-Record: `data/cad_sync/records/2026-12-15_platefix.json`. It reads the five parts above at 7075-T6, Plate (SS) with
+Record: `docs/fe/platefix/cad_read_2026-12-15_platefix.json` (written by cad_sync into `data/cad_sync/records/`, moved
+here: see decision 3). It reads the five parts above at 7075-T6, Plate (SS) with
 the masses in the table (measured on the CAD; masses = CAD volume × library density, assumed).
 
 The guard refuses to move the twin's reference, as it did for CAD-TOUCH: besides this task's five material changes it
@@ -179,10 +180,13 @@ and Gabriel's call (no resize during Run 3). Left plate: decision 11 (about 0.65
    identical, so nothing had to be restored; no part had a render-material override. Alternative: let the material's
    appearance take over (would change the look Gabriel set). Why: his shade is the reference ("they have the darker
    shade corresponding in CAD").
-3. **Nothing accepted into the twin's CAD reference.** The re-read is recorded (`2026-12-15_platefix.json`); the guard
+3. **Nothing accepted into the twin's CAD reference.** The re-read is recorded (`docs/fe/platefix/cad_read_2026-12-15_platefix.json`); the guard
    also lists other tasks' unaccepted changes on the same plates (STOPS-CAD's holes and z extent), so accepting a plate
    would accept those too. Alternative: `cad_sync accept` the five parts (rejected: it would validate someone else's
-   geometry). No sim reads a plate mass; the crossbow total moves +0.37 % (free recoil only), not re-run.
+   geometry). The record is kept out of `data/cad_sync/records/`: as the newest record there it would make
+   `tests/test_cad_sync.py` (registry and reference cover the newest read) fail on five parts other tasks added
+   (NutStopSleeve, SearStopSleeve, SearSpringSpacerA/B, StopDowel3x24), which are theirs to register. Checked: both
+   tests fail with it there, pass with it moved. No sim reads a plate mass; the crossbow total moves +0.37 % (free recoil only), not re-run.
 4. **The twin's plate allowables stay at 276 MPa in this task** (manifest.d FE-COCK / FE-HANDLE / FE-MOVE3 entries,
    their field metadata, `rows_hand.json`, and the tests that pin them, e.g. `tests/test_fe_handle.py`). Alternative:
    change them here (FE-RISER-MAT did that as its own task: field re-export, catalogue and pinned test values). Why:
