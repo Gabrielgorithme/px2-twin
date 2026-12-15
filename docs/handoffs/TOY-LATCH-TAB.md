@@ -1,4 +1,4 @@
-# TOY-LATCH-TAB: the latch tables for Play (end of the cocking stroke) — first session, to be continued
+# TOY-LATCH-TAB: the latch tables for Play (end of the cocking stroke)
 
 ## In plain words
 What the latch sim does when you pull the lever all the way is now readable step by step: the nut closing, the sear
@@ -9,16 +9,18 @@ itself (simulated, p2_sized):
   the way back every latch part stays where it was left until the string, coming back with the carriage, meets the
   open nut and pushes it open again to about 33°. If you turn back at 0.325 mm or closer, the sear catches anyway.
   The nut's angle is therefore NOT a function of carriage travel alone; it depends on the closest point you
-  reached, and one extra number (that closest travel) is enough to describe it.
-- **Trigger held while cocking.** With the trigger held at 5° or less the sear still gets in front of the nut; held
-  at 6° or more it cannot, nothing catches and the lever snaps back. This is a geometric rule from the sim's
-  kinematic engagement, not a force result.
+  reached, and one extra number (that closest travel) is enough to describe it. One honest gap: while the
+  reopening nut pushes the sear (and, if the sear had moved, the trigger) back to rest, the sim moves those two in
+  0.25° steps whose phase depends on the history, so in that stretch the pack gives them only to within 0.5°
+  (declared "no model" there; measured worst 0.19°). The nut is exact to T-grid everywhere.
+- **Trigger held while cocking.** With the trigger held at 5.31° or less the sear still gets in front of the nut;
+  held at 5.375° or more it cannot, nothing catches and the lever snaps back. This is a geometric rule from the
+  sim's kinematic engagement, not a force result.
 - **The kick at the rear stop.** Let go of the lever at the rear stop with the sear in, and the string gives the
   carriage back about 1.71 J while it moves the 8.75 mm over which the hooks hand the string to the nut.
 
-The code that turns all of this into the `part=latch` toy pack runs end to end (a reduced smoke bake: 3 reversal
-runs instead of 11, held-trigger bisection to 0.5°). The full bake and the test run are left for the next session
-(commands below): the PC was heavily loaded and the first full bake was stopped at the 10-minute background limit. Nothing in the twin or in any sim output changed.
+The `part=latch` toy pack (`get_pack("p2_sized", "latch")`) bakes in full and every table is inside its T-grid
+bound (table below). Nothing in the twin or in any sim output changed.
 
 ## Event table (p2_sized, simulated; travel = rear-pin x − rear stop −183.52, lever angle by TOY-TAB's closure)
 
@@ -57,11 +59,23 @@ in STR-HAND's string statics); the pack keeps both, each labelled with its model
    from there the nut is pushed open along one curve and ends at 33.031–33.035° (t_turn ≤ 3.0; 4.0 and 5.0 stay at
    36.069 and 42.411°, above that curve). At 9.25 mm every run reads 32.785–32.786°. Catching runs follow the
    pull_away curve once it passes their kept nut angle (t_turn 0.1: kept −3.122° until 1.975 mm, then −3.005 at
-   2.05 against the full stroke's −3.003). This is the rule `toy_latch.latch_state` implements (kept pose, then the
-   reopening curve or the pull_away curve, whichever has the larger nut angle); the bake measures its error against
-   every family member and the test checks it against fresh runs at turn travels outside the family.
+   2.05 against the full stroke's −3.003). This is the rule `toy_latch.latch_state` implements (kept pose; then the
+   nut follows the reopening curve once it passes the kept angle, the sear with it, the trigger only if the closing
+   had moved the sear — otherwise the trigger keeps its pose, as t_turn 2.0–5.0 show; catching turns follow the
+   pull_away curve). The bake measures its error against every family member (full bake: 13 members, 0.1–5.0 mm)
+   and the test checks it against fresh runs at 2.25, 0.5 and 0.275 mm, outside the family.
+   The sear and trigger during the reopening sweep are not a function of (travel, turn): the end trigger of the
+   non-catching members is 15.507 (3.0, never touched), 15.272, 15.270, 15.335, 15.264, 15.263° — spread by one
+   0.25° spring step of the sim (`try_turn`'s quarter retry), and the half-step run moves sear and trigger by the
+   same step. Declared `no model` in that zone (manifest `reversal.no_model`), limit 2 steps = 0.5°: two
+   step-quantized runs of one underlying curve differ by less than two steps. Measured worst over the family:
+   sear 0.189° (t_turn 1.5, at 4.675 mm), trigger 0.179° (t_turn 1.0, at 3.875 mm).
 4. **Trigger held** (the sim's `trig_pull_override_deg` through the whole stroke): 0.5, 1, 2, 3, 4, 5° catch; 6, 8,
-   10, 12° do not (nut ends at 33.031°, sear −31.066°). The bake bisects 4–8° to 1/16°.
+   10, 12° do not (nut ends at 33.031°, sear −31.066°). The bake bisects 4–8° to 1/16°: 5.3125° catches, 5.375°
+   does not (runs 6 F, 5 T, 5.5 F, 5.25 T, 5.375 F, 5.3125 T). Geometric rule, labelled so in the manifest. For
+   reference, the sim's sear break angle (the trigger pull at which a loaded sear lets go) is 3.55°, below this
+   limit: between 3.55 and 5.31° the sear gets in geometrically but the break model says it would not hold a load
+   (not this pack's question).
 5. **Hand-over work on the carriage**: ∫ F_carriage d(xR) from the rear stop to the teeth release = 1.714 J
    (simulated, STR-HAND statics; slot friction not deducted). With the build table as stored: 1.670 J (see 6).
 6. **A defect in the build's hand-over table.** The pose exactly at the nut landing (rear pin −180.4964) is stored as
@@ -85,41 +99,41 @@ in STR-HAND's string statics); the pack keeps both, each labelled with its model
   under core/twin/sims/effort, so each edit there re-keys every build cache (a 10-minute rebuild of p2_sized on this
   PC; it cost this session two rebuilds). Registration: `toy_latch` puts `latch` into `toy_pack.BAKERS` on import;
   the server endpoint imports it. `toy_pack.py` is unchanged.
-- **Turning back: "tabulated rule", not `no model`.** The family shows a two-branch rule with one extra number (the
-  closest travel reached); the pack serves the closing, pull_away and reopening tables plus the rule.
+- **Turning back: "tabulated rule" for the nut, `no model` for sear and trigger inside the reopening sweep.** The
+  family shows a two-branch rule with one extra number (the closest travel reached); the pack serves the closing,
+  pull_away and reopening tables plus the rule. Sear and trigger in the sweep: alternatives were (a) tabulate every
+  family member's return (reproduces the members but not a turn between them: the step phase is history-dependent),
+  (b) reimplement the sim's spring-step logic in the rule (a second copy of latch_contact's relax, not a table).
+  Chose the declared zone with a 0.5° limit derived from the sim's own 0.25° step: it changes nothing upstream and
+  says exactly what the sim does not determine. The trigger keeps its pose when the closing never moved the sear
+  (the reopening nut never reaches it): that removed the smoke bake's 0.243° trigger miss at t_turn 3.0 without any
+  tolerance.
+- **The test file `px2_twin/twin/test_toy_latch_pack.py` (this task's own, not yet audited)** now reads the no-model
+  limits from the manifest for the columns `latch_state` flags in `no_model`; every other column keeps its T-grid
+  bound.
 - **Hand-over tables split at STR-HAND's transitions** (carriage-only, and carriage+nut), each uniform at ~0.025 mm,
   so the kinks at the nut's touch and landing are table ends, not interpolated across.
 - **Use the fresh hand-over solve at the defective pose** and report it, rather than reproduce a known artefact or
   edit the build (spec: change no sim output).
 
-## Smoke bake (reduced family, p2_sized): measured T-grid against bound
-- `close` 321 nodes (0.025 mm, 0–8 mm): nut 0.0005/0.0506°, sear 0.0003/0.0333°, trigger 0.0005/0.02°, string x/z
-  0.0005/0.02 mm against every build frame; far poses (t > 8 mm) constant, deviation 0.
-- `pull_away` 321 nodes: nut 0.0005/0.02°, sear 0.0005/0.02°, trigger 0/0.02°, string 0.0005/0.02 mm.
-- `handover_carriage` 122 nodes: F_carriage 0.0002/0.40 N, Tp 0.0001/0.21 N.
-- `handover_shared` 230 nodes: REFUSED in the smoke bake (2.35 N at −180.27) because the defect fix evaluated the
-  fresh pose exactly at the landing x, where the model itself returns the nut-only branch; fixed after the smoke bake
-  (`FRESH_DX_MM`, re-solve 1e-4 mm inside the phase, as the probe that gave 378.007 N), not yet re-baked.
-- Reversal rule against every family member: nut 0.008/0.051°, sear 0.016/0.033° (within T-grid); **trigger
-  0.243/0.02° (over T-grid)** at t_turn 3.0, travel 7.2 mm: in the reopening run the trigger was nudged to 15.264°,
-  in the t_turn 3.0 run it stayed at 15.507°. This is the sim's own 0.25° nudge resolution (the half-step run moves
-  the trigger by 0.25° too). Open: either a rule that keeps the sear and trigger until the reopening nut actually
-  sweeps them, or declare the trigger `no model` in the reversal zone with that 0.25° limit.
-- Point of no return 0.325 mm (0.35 does not catch). Trigger held: catches at 5.0°, not at 5.5° (reduced
-  bisection; earlier runs: 5 catches, 6 does not).
-- Hand-over work with the build's defective pose: 1.670 J; with the corrected pose (hand computation): 1.714 J.
+## Full bake (p2_sized): measured T-grid against bound
+Bake 740 s solve on a loaded PC; refusals none.
+
+| table | nodes | column: measured / bound |
+|---|---|---|
+| `close` (0.025 mm, 0–8 mm; open pose beyond, deviation 0) | 321 | nut 0.0005/0.0506°, sear 0.0003/0.0333°, trigger 0.0005/0.02°, string x 0.0005/0.02 mm, z 0.0005/0.02 mm |
+| `pull_away` (latched_far beyond 8 mm, deviation 0) | 321 | nut 0.0005/0.02°, sear 0.0005/0.02°, trigger 0/0.02°, string x 0.0005, z 0.0005 / 0.02 mm |
+| `handover_carriage` | 122 | F_carriage 0.0002/0.40 N, Tp 0.0001/0.21 N |
+| `handover_shared` (with the fresh pose at the defect) | 230 | F_carriage 0.044/0.378 N, F_nut 0.043/0.363 N, Tp 0.0006/0.203 N, nut torque 0.41/3.23 N·mm |
+| `reopen` | 298 | nut 0/0.033°, sear 0/0.031°, trigger 0/0.02° (every node is a sim state) |
+| reversal rule, all 13 members | — | nut 0.0077/0.0506°, sear 0.0066/0.0333°, trigger 0/0.02° outside the sweep; sweep (no model): sear 0.189/0.5°, trigger 0.179/0.5° |
+| latched pose seam (last frame vs last travel state) | — | nut 0.048°, sear 0.018°, string x 0.0075 mm |
+
+Point of no return 0.325 mm (0.35 does not catch). Trigger held: catches at 5.3125°, not at 5.375°. Hand-over work
+on the carriage 1.714 J (carriage-only 1.172 J, nut turning 0.003 J, shared 0.539 J); 1.670 J with the build's
+defective pose.
 
 ## Next steps
-Done and committed: `px2_twin/toy/latch_trace.py`, `px2_twin/toy/toy_latch.py` (bake, `latch_state`),
-`px2_twin/twin/test_toy_latch_pack.py`, server registration. Not done: one complete bake, the test run, the
-pack's measured T-grid table in this handoff, the 0.325/0.35/0.375 point-of-no-return runs (the bake does them).
-
-1. Build cache: the new test file changed the code fingerprint, so p2_sized rebuilds once (~600 s CPU). Run it in
-   the background with a long timeout and a log:
-   `PYTHONPATH=. python -u -c "from px2_twin.twin.build import run_build; run_build('p2_sized'); from px2_twin.twin.toy_pack import get_pack; get_pack('p2_sized','cocking')"`
-2. Debug bake (about 25 sim runs of ~7 s CPU each, plus 1–2 hand-over solves of ~30 s): `scratch/lt_bake.py`
-   (prints events, manifest, every table's measured/bound, refusals) — run with `run_in_background` and a timeout
-   above 600 s. Fix what it shows (the code has not run end to end yet), then write the T-grid table here.
-3. `python -m pytest tests/test_line_endings.py px2_twin/twin/test_toy_latch_pack.py px2_twin/twin/test_toy_pack.py`.
-4. Evidence files of this session (scratch, not committed): `scratch/lt_exp_p2_sized.json` (base, half-step,
-   reversal family, held-trigger runs), `scratch/lt_full_p2_sized.json`.
+None for this task. The pack file is cached beside the build cache (`scratch/twin_cache/p2_sized_<key>_toy_latch_
+1.0.0.json`); its key is the build key, which does not cover `px2_twin/toy/`, so after an edit there delete that
+one file (or call `get_pack(..., use_cache=False)`) to re-bake.

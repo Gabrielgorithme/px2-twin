@@ -288,7 +288,10 @@ def latch_rule_state(close_xs, close_rows, reo_xs, reo_rows, reo_nut, rs_x, t_tu
         if x < reo_xs[0] or float(np.interp(x, reo_xs, reo_nut)) <= held["nut_deg"]:
             return out
         if not sweep:
+            # the sear catches: the nut follows the pull_away table; the sear moves only when the closing nut pushes
+            # it down (it keeps its pose until the pull_away table's sear falls below it)
             out.update({c: col(reo_xs, reo_rows, c, x) for c in held})
+            out["sear_deg"] = min(held["sear_deg"], out["sear_deg"])
             return out
         out["nut_deg"] = col(reo_xs, reo_rows, "nut_deg", x)
         out["sear_deg"] = col(reo_xs, reo_rows, "sear_deg", x)
@@ -474,7 +477,7 @@ def build_latch(raw: dict[str, Any]) -> dict[str, Any]:
                                     "F_carriage_N": p["F_carriage_N"], "F_nut_N": p["F_nut_N"],
                                     "fresh": None if fixed is None else
                                     {k: fixed[round(p["carriage_x_B"] - hx, 9)][k]
-                                     for k in ("phase", "F_carriage_N", "F_nut_N")}} for p in bad],
+                                     for k in ("phase",) + HO_COLS}} for p in bad],
             "latched_F_nut_N": float(poses[-1]["F_nut_N"]),
             "seam_with_cocking_hooks_N": float(poses[0]["F_carriage_N"]) - f_hooks_stop,
         },
@@ -487,7 +490,8 @@ def build_latch(raw: dict[str, Any]) -> dict[str, Any]:
                      "carriage, opens the nut to its open stop), and the sear and trigger follow it too if the "
                      "closing had moved the sear off its rest (by more than SEAR_MOVED_DEG); otherwise they keep "
                      "their pose; no catch. t_turn <= the point of no return: the kept pose until the pull_away "
-                     "table's nut passes it, then the pull_away table (the sear catches)"),
+                     "table's nut passes it, then the pull_away table, the sear keeping its pose until the "
+                     "pull_away table's sear falls below it (the sear catches)"),
             "no_model": {
                 "zone": ("pull-away without the sear in, from where the reopening table's nut passes the kept nut "
                          "angle (the string, coming back, sweeps the nut open and the nut sweeps the sear back) to "
@@ -583,6 +587,8 @@ def latch_state(pack: dict[str, Any], t: float, direction: str, sear_in: bool,
             kept = {c: _look(T["close"], c, rs + t_turn) for c in pose_cols}
             if out["nut_deg"] <= kept["nut_deg"]:
                 out.update(kept)
+            else:   # the sear moves only when the nut pushes it down
+                out["sear_deg"] = min(out["sear_deg"], kept["sear_deg"])
         tr = m["handover"]["transitions_rear_pin_x_B"]
         if x <= tr["nut_touch_x_B"]:
             fc, fn = _look(T["handover_carriage"], "F_carriage_N", x), 0.0
