@@ -945,19 +945,24 @@ def scheme_study(T, I: float) -> dict[str, Any]:
     stab = {}
     for sch in TM.SCHEMES:
         ok = True
-        worst = 0.0
+        worst = -math.inf
         for h in (10e-6, 1e-3, 10e-3):
             s = TM.State()
             n = int(0.5 / h) if h < 1e-4 else 2000
+            tgt = None
             for i in range(n):
-                k = int(rng.integers(0, 4))
-                tgt = None if k == 0 else float(rng.uniform(-2.0, 25.0)) * TM.D2R
+                if i % 500 == 0 or h > 1e-4:
+                    k = int(rng.integers(0, 3))
+                    tgt = None if k == 0 else float(rng.uniform(-2.0, 25.0)) * TM.D2R
                 TM.step(T, s, h, tgt, sch)
                 if not (math.isfinite(s.x) and math.isfinite(s.v)) or s.x < 0.0 or s.x > T.x_over:
                     ok = False
                     break
-                worst = max(worst, s.created(T.I))
-        stab[sch] = {"finite_inside_stops": ok, "max_created_J": worst}
+                if h == 10e-6:
+                    worst = max(worst, s.created(T.I))
+        stab[sch] = {"finite_inside_stops": ok, "max_created_J_at_10us": worst,
+                     "ledger_note": ("energy created = kinetic + stored + friction + stops - finger work, largest over a "
+                                     "0.5 s random-finger run at 10 microseconds (round-off level = sound)")}
     err10 = {sch: max(abs(r["err_pct"]) for r in sweep if r["scheme"] == sch and r["h_s"] == 10e-6
                       and r["err_pct"] is not None) for sch in TM.SCHEMES}
     pick = ("halfstep" if (stab["halfstep"]["finite_inside_stops"] and err10["halfstep"] < err10["baseline"])

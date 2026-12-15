@@ -214,7 +214,12 @@ def test_release_inside_the_band_stays_exactly_where_left(pack, tables, scheme):
         r = M.simulate_trigger(tables, [(0.0, 0.0), (0.4, a + 0.01), (0.5, a + 0.01), (0.5 + 1e-9, None)],
                                t_end=0.5, scheme=scheme)
         s = r["state"]
-        assert s.v == 0.0 and lo < s.x / M.D2R < hi
+        # while the finger still pushes, the trigger may creep on toward the finger's equilibrium (|v| ~ 1e-13 rad/s
+        # with the baseline step: the finger force sits at the friction limit); letting go stops it in one step
+        assert lo < s.x / M.D2R < hi and abs(s.v) < 1e-9
+        x_rel, v_rel = s.x, s.v
+        M.step(tables, s, M.DT, None, scheme)
+        assert s.v == 0.0 and abs(s.x - x_rel) <= M.DT * abs(v_rel)
         x0 = s.x
         for _ in range(20000):
             M.step(tables, s, M.DT, None, scheme)
