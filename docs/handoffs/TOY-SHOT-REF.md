@@ -160,3 +160,16 @@ s as planned; the ring-down adds 4-6 s and is the size. The launch alone (releas
   once per build (`part=shot_bow`) would cut the grid by about two thirds. Not done: the acceptance asks the pack
   per bolt and the range and resolution are checked per run.
 - The ring-down dominates the size: Play could load the launch first and the ring-down after.
+
+## Merge-train recheck (12-16)
+The merge train sent the branch back with `test_motion.py::test_swivel_rule_is_a_stated_display_rule`,
+`test_view_mesh.py::test_fe_mesh_index_covers_every_target_and_files_match`,
+`test_fe_cam.py::test_geometry_and_mirror_verified` and `test_fe_limb.py::test_fields_on_all_four_limbs` failing.
+This branch changes only `toy_shot_pack.py`, its test, this handoff and the `part=shot` route plus a shutdown hook in
+`server.py`. None of those touch the CAD meshes, the FE fields or the swivel rule. I merged this branch with main
+(a2fb9dda) on a throwaway branch and ran the files: test_fe_cam passed 6/6, test_fe_limb 14/14 and test_view_mesh 4/4,
+all with `-m "not slow"`, and the swivel test passed. In the same run, test_motion's
+`test_default_answer_is_unchanged_without_smooth` hit an error in setup (the server warm-up timed out while the PC was at
+88 % CPU). Run again alone, it passed, with 449 s of setup. The targeted list also passed on the merged tree:
+4 + 8 + 11 + 15. The reported failures most likely come from the other branches in that merge (HW-LIST4, TWIN-MESH) or
+from the merge machine's cache state, not from this branch. No code was changed.
