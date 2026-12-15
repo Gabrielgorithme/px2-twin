@@ -173,18 +173,70 @@ check a mesh that may still change.
    (tuning a mesh to a check). Running the mesh pipeline on Winder (cascadio may load there) needs own ssh commands
    outside `tools/fe`'s runner, which only takes solves.
 
+## Session 5 (12-15 midday): cascadio back (Gabriel 12-15: Smart App Control off)
+**Plain words.** With the usual mesher back, the twin's 12-14 mesh is the same kind of mesh as every earlier set, and
+83 of the 91 stress fields pass their checks again. The 8 that still fail are the two "latched" cases on each of the four
+limbs, and they fail because of the new limb shape from CAD-TOUCH, not because of the mesher: the twin shows the root
+peak 1.5 % low (263 MPa instead of 267) and 6 mm out from the clamp edge, because the row of mesh points right on the
+clamp edge sits a few hundredths of a millimetre inside the clamp and is hidden. Gabriel asked me to stop on any failure.
+
+| Step | Result | Label |
+|---|---|---|
+| `import cascadio` | loads | |
+| `cad_sync cosmetic --record ...2026-12-14_safesource.json --date 2026-12-14` (commit 4448c292) | guard PASS; 231 parts, **282 093 triangles, GLB 8.47 MB** (12-12 cascadio 280 457 / 8.4 MB; gmsh MeshAdapt 1.19 M / 32.4 MB); frame check PASS 0.0003 mm; cam_left / cam_right **0.0003 / 0.0003 mm** animated, sear 0.0237, nut 0.298, lever 0.0033, midarm / carriage 0, limb tips 0.06, unassigned 0; trigger 1.552 not animated (as 12-12). The run's own viewer check timed out warming p2_pick (600 s, busy PC); re-run alone with 1800 s: **231 loaded, 0 missing, pose check 0.296 mm, badge "matches this build", ok** | from CAD (mesh) |
+| `mesh_volume_check.py` | 231 compared, **0 negative, 1 over 2 %** (BoltHoldSpring −2.71 %), as 12-12 (1 of 232) | from CAD (mesh) |
+| cushions / cam_outline / slider_outlines | cushions rear 0.0° / front −104.0° / closer −92.79°; string track vs CAD rim median **0.011, max 0.024 mm** (12-12: 0.012 / 0.024); slider slots MidPlate x −187.047…−13.652 | from CAD (mesh) |
+| `twin_limb_overlap.py --offset --mesh build` | p2_sized: crown **0.000 mm** on all four limbs, TPU 1.006-1.102 mm (min 0.763); p2_pick: crown **0.000 mm**, TPU 0.992-1.089 mm (min 0.761). CAD-TOUCH: 0 / 0.76-1.10 | simulated pose on CAD mesh |
+| `export-all -X faulthandler` (commit 87010be4) | 91 exported, no error (MidPlateV2 display self-check passes; Decision 15 mapping kept) | |
+| field checks vs main (12-12) and the gmsh set | **83 of 91 pass; 45 of the 53 gmsh failures pass again** (retainers, RearLimbHolder, LimbClamp −0.0 %, risers, TriggerReleaseBlock −0.2 %, ArmSpacer, knobs, nut, plates, tensioner, limb brace / dry fire / shot). **8 fail**: table below | simulated on CAD mesh |
+
+Still failing (`peak_within_one_element`; `peak_value_within_5pct` passes):
+| Field | 12-12 (main) | 12-14 gmsh | 12-14 cascadio |
+|---|---|---|---|
+| 25mm_Limb, _2 latched_E35, latched_E40 (4 files) | pass, −0.01 %, gap 0.015 mm | fail, +0.20 %, gap 1.1-1.7 mm | **fail, −1.51 %, gap 6.042 mm** (element 6.0) |
+| 25mm_Limb_3, _4 latched_E35, latched_E40 (4 files) | pass, −0.01 % | fail, +0.18 % | **fail, −1.52 %, gap 6.067 mm** |
+
+Why (`docs/twin_mesh/limb_root_edge.py`, reproduces the exported 263.3 MPa at s 6.042): the latched peak is at the clamp edge
+(beam s = 0). After the re-centring (Decision 12) the 12-14 limb's peak-face vertex row at the clamp edge sits at
+**s = −0.004 to −0.039 mm**, so `tools/fe/beam.py` masks it as root clamp (`s < 0`); the unmasked row at s 0-0.02 mm is
+the other face, which reads lower. On 12-12 the peak face was the unmasked one (s +0.003 to +0.015). It is CAD-TOUCH's
+reshaped limb against FE-LIMB's beam line (the same 3.47 mm offset as Decision 14), not the mesher. Counting vertices
+within the mesh's chordal tolerance (0.05 mm) of the clamp edge would give **267.4 vs 267.4 MPa (−0.01 %) at s −0.038**
+(computed in scratch, not applied: it moves a check boundary, rule 6 and Gabriel's 12-15 instruction).
+`tests/test_fe_limb.py::test_fields_on_all_four_limbs` fails on the same thing at line 136 (|twin/beam − 1| < 1 %: 1.52 %)
+and at line 145 (Decision 14).
+
+Other tests on this set (session 5): `tests/test_twin_consistency.py` + the non-browser `test_limb_root_twin.py` tests:
+**20 passed**. `px2_twin/web/3d/test_limb_root_twin.py::test_limb_root_twin_browser` **fails**: LIMB-ROOT's patches on
+the posed 12-14 limbs, distance to the limb surface p50 **0.13-0.14 mm** (limit 0.05), max **15.1-17.5 mm** (limit 1.0),
+all in the **tip** patch (patch s 27.5-32.8 mm); drawn root / tip peaks equal LIMB-ROOT's tables, all four limbs shown,
+0 requests before FE (output `audit_out/limb_root_twin_browser.json`). Same family as the 8 fields: LIMB-ROOT's patches
+were made on the limb shape before CAD-TOUCH's reshape; not diagnosed further (session budget). Other tests:
+`tests/test_line_endings.py tests/test_cad_sync.py tests/test_twin_partmap.py tests/test_fe_bow.py tests/test_fe_riser.py
+tests/test_fe_cock.py tests/test_fe_trig.py tests/test_fe_export.py px2_twin/web/3d/ws_v/a/test_va_look.py` pass (one
+run; a re-run was cut by the tool's time limit); `tests/test_fe_limb.py` 4 failed (lines 136 and 145, above).
+Visual check by numbers: viewer self-test (231 parts, pose 0.296 mm), looks test (7075 parts), limb on TPU (overlap
+table), cam (fit 0.0003 mm, track 0.011 mm). No screenshot (CLAUDE.md, 12-05).
+
+### Test references changed (session 5)
+| Test | Old | New | Why |
+|---|---|---|---|
+| `tests/test_fe_export.py` `FINAL` | `px2_2026-12-12` | `px2_2026-12-14` | Decision 7 |
+| `tests/test_fe_export.py` meta part and `_is_up_to_date` call | the manifest `part` | `twin_part` when the entry names one (the folder still the solve's `part`) | Decision 15, which Gabriel kept on 12-15: the field's meta part is the twin node, as `export_all` writes it |
+
+### Decisions (session 5)
+17. **cascadio set shipped; gmsh kept only as the documented fallback** (`tools/step_gmsh.py`, used by
+   `mesh_pipeline` only when cascadio cannot load; Decisions 4, 9-11, 13 describe it). Reason: Gabriel 12-15 (a).
+18. **Stopped on the 8 limb fields** rather than widening the root mask by the mesh tolerance, re-solving FE-LIMB on the
+   CAD limb, or accepting: Gabriel's 12-15 instruction (list and stop, never accept failed checks).
+
 ## Next steps
-State at the end of session 4 (12-15 02:20): mesh set committed (be28db75), limb overlap committed (f3131c19), the
-export with Decision 15 committed after it. Waiting on Gabriel's answer to the card (cascadio vs hybrid vs re-judge).
-- **(a) cascadio allowed again:** check `python -c "import cascadio"`, then `python -X faulthandler -u -m tools.cad_sync
-  cosmetic --record data/cad_sync/records/2026-12-14_safesource.json --date 2026-12-14` (the pipeline uses cascadio by
-  itself when it loads), then mesh_volume_check, cushions, cam_outline, slider_outlines (session-1 step list), then
-  `python -X faulthandler -u -m tools.fe export-all > scratch/logs/export.log`, then
-  `python docs/twin_mesh/field_check_table.py` (every field's `check` vs HEAD) before anything else.
-- **(b) hybrid:** in the mesh pipeline, take the 12-12 cascadio triangles for every node whose product geometry and
-  placement are unchanged (bbox ≤ 0.01 mm, volume), gmsh for the rest (cams, limbs, IgliCoating, SearNeedle). Limb fields
-  still need a ruling.
-- **(c) re-judge:** each FE owner re-checks its failing fields (table above) on the 12-14 mesh.
-Then: `tests/test_fe_export.py` `FINAL = "px2_2026-12-14"` (Decision 7), the `#3` pin (Decision 15),
-`px2_twin/web/3d/test_limb_root_twin.py`, `tests/test_twin_consistency.py tests/test_line_endings.py tests/test_cad_sync.py
-tests/test_twin_partmap.py`, `px2_twin/web/3d/ws_v/a/test_va_look.py`, visual check by numbers and one screenshot.
+State at the end of session 5 (12-15 12:35): cascadio mesh set, limb overlap, FE export and test pins committed.
+Waiting on Gabriel for the 8 limb latched fields (and Decision 14, same cause). After his answer:
+- **if the 0.05 mm edge tolerance:** in `tools/fe/beam.py` `root = s_v < -tol` / `tip = s_v > L + tol` with tol = the
+  set's `tol_linear` (0.05 mm), then `python -X faulthandler -u -m tools.fe export-all` (only the limb beam fields
+  re-export), `python docs/twin_mesh/field_check_vs_main.py` (all 91 pass expected), `tests/test_fe_limb.py`.
+- **if FE-LIMB re-solves on the CAD limb:** a task for FE-LIMB's owner (new keys), then export-all.
+- **limb-root browser test:** diagnose the tip patch offset (15-17.5 mm) on the 12-14 limb (LIMB-ROOT's patch placement vs
+  CAD-TOUCH's limb), then `python -m pytest px2_twin/web/3d/test_limb_root_twin.py` (~10 min, needs the browser lock).
+Then the targeted tests.
