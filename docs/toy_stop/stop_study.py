@@ -358,12 +358,15 @@ def run_case(S: dict, E_J: float, over_deg: float | None = None, k_contact: floa
     return {"E_J": E_J, "omega0": w0, "impact": o, "checks": c, "worst": k, "worst_ratio": w}
 
 
-def energy_limit(S: dict, **kw) -> dict:
-    """Largest arrival energy whose every elastic stress stays within its allowable (bisection on E)."""
-    lo, hi = 1e-4, 13.0
+def energy_limit(S: dict, iters: int = 12, **kw) -> dict:
+    """Largest arrival energy whose every elastic stress stays within its allowable (geometric bisection on E,
+    bracket 0.01-13 J; 12 halvings resolve it to 0.3 %)."""
+    lo, hi = 1e-2, 13.0
     if run_case(S, hi, **kw)["worst_ratio"] <= 1.0:
         return {"E_limit_J": hi, "bounded": False}
-    for _ in range(22):
+    if run_case(S, lo, **kw)["worst_ratio"] > 1.0:
+        return {"E_limit_J": lo, "bounded": True, "below_bracket": True}
+    for _ in range(iters):
         mid = math.sqrt(lo * hi)
         if run_case(S, mid, **kw)["worst_ratio"] <= 1.0:
             lo = mid
@@ -577,5 +580,122 @@ def fixes(lev, sec, S_fast, S_head) -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# the same study on 4 worker processes (what produced stop_study.json)
+
+_W: dict = {}
+
+
+def _init(lev):
+    sec = json.loads((HERE / "cad_sections.json").read_text(encoding="utf-8"))
+    _W.update(lev=lev, sec=sec, S={})
+
+
+def _S(ne):
+    if ne not in _W["S"]:
+        _W["S"][ne] = setup(_W["lev"], _W["sec"], ne=ne)
+    return _W["S"][ne]
+
+
+def _slim(r):
+    o = r["impact"]
+    return {"E_J": r["E_J"], "omega0_rad_s": r["omega0"], "worst": r["worst"], "worst_ratio": r["worst_ratio"],
+            "checks": r["checks"], "contact_time_ms": (o["t_contact_s"] or 0) * 1e3,
+            "sigma_arm_MPa": o["sigma_arm_peak_MPa"], "sigma_arm_at_s_mm": o["sigma_arm_at_s_mm"],
+            "rebound_ratio": o["omega_after_over_before"]}
+
+
+def _limit(kw, ne_fast, ne_head):
+    e = energy_limit(_S(ne_fast), **kw)
+    if e["bounded"] and not e.get("below_bracket"):
+        rf, rh = run_case(_S(ne_fast), e["E_limit_J"], **kw), run_case(_S(ne_head), e["E_limit_J"], **kw)
+        e["governing"] = rh["worst"]
+        e["E_limit_head_mesh_J"] = e["E_limit_J"] * (rf["worst_ratio"] / rh["worst_ratio"]) ** 2
+        e["check_at_corrected"] = run_case(_S(ne_head), e["E_limit_head_mesh_J"], **kw)["worst_ratio"]
+    return e
+
+
+def _task(t):
+    kind = t[0]
+    if kind == "impact":
+        return t, _slim(run_case(_S(t[3]), t[2]))
+    if kind == "sens":
+        return t, sensitivity_fast(_W["lev"], _W["sec"], t[1], t[2])
+    if kind == "limit":
+        return t, _limit(t[2], t[3], t[4])
+    if kind == "fix7075":
+        INPUTS["Sy_6061_MPa"]["value"] = 503.0
+        return t, _limit({}, t[1], t[2])
+    if kind == "pad":
+        kp, extra = t[1], t[2]
+        over = math.radians(_v("over_rotation_to_frame_deg"))
+        cont = [(s, s * over + extra * s / 222.0, _v("k_frame_contact_N_mm")) for s in _v("frame_contact_s_mm")]
+        cont.append((216.8, 0.0, kp))
+        e = energy_limit(_S(t[3]), contacts=cont)
+        return t, {"k_pad_N_mm": kp, "extra_clearance_at_tip_mm": extra, **e}
+    raise ValueError(kind)
+
+
+def main_parallel(out_path: Path = HERE / "stop_study.json", ne_head: int = 90, ne_fast: int = 45,
+                  workers: int = 4) -> dict:
+    import time
+    from concurrent.futures import ProcessPoolExecutor
+    t0 = time.perf_counter()
+    lev = lever_inputs()
+    _init(lev)
+    S_head = _S(ne_head)
+    over = math.radians(_v("over_rotation_to_frame_deg"))
+    tasks = []
+    for i, rel in enumerate(lev["releases"]):
+        for which, E in (("nominal", rel["E_stow_J"]), ("low", rel["E_stow_band_J"][0]),
+                         ("high", rel["E_stow_band_J"][1])):
+            tasks.append(("impact", ("release", i, which), E, ne_head))
+    for mu, v in lev["kick"].items():
+        tasks.append(("impact", ("kick", mu), v["E_stow_J"], ne_head))
+    tasks.append(("impact", ("kick_no_friction",), HANDOVER_WORK_J, ne_head))
+    for E in (lev["releases"][3]["E_stow_J"], HANDOVER_WORK_J):
+        tasks.append(("sens", E, ne_fast))
+    for name, kw in (("nominal", {}), ("over 0.30 deg", {"over_deg": 0.30}), ("over 0.60 deg", {"over_deg": 0.60}),
+                     ("contact 20 kN/mm", {"k_contact": 20000.0}), ("contact 200 kN/mm", {"k_contact": 200000.0})):
+        tasks.append(("limit", name, kw, ne_fast, ne_head))
+    tasks.append(("fix7075", ne_fast, ne_head))
+    for kp in (100.0, 1000.0):
+        for extra in (0.0, 3.0, 8.0):
+            tasks.append(("pad", kp, extra, ne_fast))
+    res = {}
+    with ProcessPoolExecutor(workers, initializer=_init, initargs=(lev,)) as ex:
+        for t, r in ex.map(_task, tasks):
+            res[repr(t)] = (t, r)
+            print(t[0], t[1], round(time.perf_counter() - t0, 1), flush=True)
+    out = {"inputs": INPUTS, "lever": lev, "ratios": S_head["R"], "chain": S_head["ch"],
+           "k_t_N_mm": S_head["k_t"], "k_theta_Nm_rad": S_head["k_theta_Nm_rad"],
+           "chain_energy_before_frame_J": 0.5 * S_head["k_theta_Nm_rad"] * over ** 2,
+           "beam": {"elements": ne_head, "fast_elements": ne_fast, "mass_scale_to_CAD": S_head["beam"]["mscale"],
+                    "I_pivot_sections_kgm2": S_head["beam"]["Ipiv_sections_kgm2"], "length_mm": S_head["beam"]["L"]},
+           "releases": [dict(r, impact={}) for r in lev["releases"]], "kick": {}, "sensitivity": {},
+           "energy_limit": {}, "fixes": {"tip_pad": []}}
+    for t, r in res.values():
+        if t[0] == "impact":
+            key = t[1]
+            if key[0] == "release":
+                out["releases"][key[1]]["impact"][key[2]] = r
+            elif key[0] == "kick":
+                out["kick"][key[1]] = dict(lev["kick"][key[1]], impact=r)
+            else:
+                out["kick_no_friction"] = r
+        elif t[0] == "sens":
+            out["sensitivity"][f"{t[1]:g}"] = r
+        elif t[0] == "limit":
+            out["energy_limit"][t[1]] = r
+        elif t[0] == "fix7075":
+            out["fixes"]["arm_in_7075"] = r
+        else:
+            out["fixes"]["tip_pad"].append(r)
+    out["run_s"] = round(time.perf_counter() - t0, 1)
+    out_path.write_text(json.dumps(out, indent=1, default=float), encoding="utf-8", newline="\n")
+    print("done", out["run_s"], flush=True)
+    return out
+
+
 if __name__ == "__main__":
-    main()
+    main_parallel()
