@@ -28,6 +28,10 @@
   runs alone (old -> new, alternating page loads): 1.2307 -> 1.1240, 1.0137 -> 0.9972, 1.0775 -> 1.1286: the gate's
   run-to-run spread under load (about +-0.08) is as large as the effect, which is why the per-sample numbers are the
   before/after. Per-run excess of the moving samples over the others, median: **0.263 -> 0.131**.
+- **Targeted tests with the fix (21:03-21:28):** `tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_perf.py`
+  5 passed, gate **1.1216** (a 10th fixed run under the limit). Also `test_fe_tex.py::test_fe_tex_browser_selftest`
+  passed: the mode-3 values on the card match the server's to 2.7e-7 at most (limit 2e-4), and GPU-MOVE's own moving
+  frame ratio reads **1.047** (FE-MOVE3 recorded 1.135-1.171 for it, 12-14).
 - **Not done, honestly:** the fix halves the moving plates' cost but does not remove it. On the 4-plate draw samples
   FE-on is still 1.15-1.35 x effort in the probe. The highest fixed run is 1.1286 (2 % under the limit). The injected
   run fails, so the gate still sees a 20 % FE-on slowdown. No limit in `perf_baseline.json` changed, the test is not
