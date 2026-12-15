@@ -11,3 +11,6 @@
 
 ## Handoff
 docs/handoffs/PERF-FLAKE.md: the distribution before/after, cause, what changed in the test or the code (diff summary), and the injected-slowdown proof.
+
+## Added 12-15 (coordinator)
+Gabriel 12-15: "There's the run architect running some tests, might make things slower". Another Claude session (the run architect) sometimes runs its own test batches on this PC. Record, with each of your measurements, the CPU load and whether other heavy processes were running (python/pytest/msedge outside the run's workers), so outside load is not blamed on main. Also: TWIN-FE-TIME saw test_fe_tex_browser_selftest time out at merge (clean main needed 650-730 s under load against its 600 s wait). Look at that wait too, under the same rule: no limit on what is measured changes; a timeout that is only a wait for the page may be set from measured load, with the numbers shown.
