@@ -1,7 +1,7 @@
 {
  "id": "px2_2026-12-14",
  "pipeline": "tools/mesh_pipeline.py 1.0.0",
- "generated": "2026-12-15T00:46:46+01:00",
+ "generated": "2026-12-15T01:42:15+01:00",
  "source": {
   "file": "PX2_2026-12-14_b.STEP",
   "bytes": 17303362,
@@ -46,7 +46,7 @@
   "PX2"
  ],
  "n_parts": 231,
- "n_faces": 811044,
+ "n_faces": 1186278,
  "parts": [
   {
    "node": "Bolt_B250_B250#1",
@@ -66,7 +66,7 @@
      28.612
     ]
    ],
-   "faces": 7406,
+   "faces": 16512,
    "material_class": "unassigned",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -89,7 +89,7 @@
      36.179
     ]
    ],
-   "faces": 1378,
+   "faces": 2288,
    "material_class": "unassigned",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -112,7 +112,7 @@
      26.754
     ]
    ],
-   "faces": 37056,
+   "faces": 52110,
    "material_class": "dyneema",
    "sldmat_material": "Dyneema (UHMWPE fibre)",
    "material_provenance": "assumed"
@@ -135,7 +135,7 @@
      22.399
     ]
    ],
-   "faces": 15186,
+   "faces": 22396,
    "material_class": "dyneema",
    "sldmat_material": "Dyneema (UHMWPE fibre)",
    "material_provenance": "assumed"
@@ -158,7 +158,7 @@
      22.399
     ]
    ],
-   "faces": 15364,
+   "faces": 22444,
    "material_class": "dyneema",
    "sldmat_material": "Dyneema (UHMWPE fibre)",
    "material_provenance": "assumed"
@@ -181,7 +181,7 @@
      35.9
     ]
    ],
-   "faces": 2486,
+   "faces": 3734,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -195,7 +195,7 @@
    "bbox_B": [
     [
      -82.42,
-     -117.462,
+     -117.457,
      19.2
     ],
     [
@@ -204,7 +204,7 @@
      27.6
     ]
    ],
-   "faces": 35860,
+   "faces": 37446,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -227,7 +227,7 @@
      36.0
     ]
    ],
-   "faces": 1354,
+   "faces": 1924,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -250,7 +250,7 @@
      67.583
     ]
    ],
-   "faces": 5286,
+   "faces": 7064,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -273,7 +273,7 @@
      67.575
     ]
    ],
-   "faces": 1440,
+   "faces": 1454,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -296,7 +296,7 @@
      67.083
     ]
    ],
-   "faces": 414,
+   "faces": 428,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -316,10 +316,10 @@
     [
      -55.467,
      -68.144,
-     67.082
+     67.083
     ]
    ],
-   "faces": 1048,
+   "faces": 1706,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -342,7 +342,7 @@
      67.583
     ]
    ],
-   "faces": 3718,
+   "faces": 5094,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -365,7 +365,7 @@
      67.575
     ]
    ],
-   "faces": 1444,
+   "faces": 1442,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -388,7 +388,7 @@
      67.083
     ]
    ],
-   "faces": 420,
+   "faces": 434,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -403,15 +403,15 @@
     [
      -74.753,
      -87.682,
-     60.084
+     60.083
     ],
     [
      -67.416,
      -69.251,
-     67.082
+     67.083
     ]
    ],
-   "faces": 1052,
+   "faces": 1712,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -426,15 +426,15 @@
     [
      -60.85,
      -90.341,
-     29.25
+     29.262
     ],
     [
      -55.359,
      -81.985,
-     34.75
+     34.739
     ]
    ],
-   "faces": 762,
+   "faces": 950,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -449,15 +449,15 @@
     [
      -73.794,
      -91.54,
-     29.25
+     29.262
     ],
     [
      -68.303,
      -83.184,
-     34.75
+     34.739
     ]
    ],
-   "faces": 758,
+   "faces": 946,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -472,15 +472,15 @@
     [
      -73.794,
      -91.54,
-     12.05
+     12.062
     ],
     [
      -68.303,
      -83.184,
-     17.55
+     17.539
     ]
    ],
-   "faces": 764,
+   "faces": 948,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -495,15 +495,15 @@
     [
      -60.85,
      -90.341,
-     12.05
+     12.062
     ],
     [
      -55.359,
      -81.985,
-     17.55
+     17.539
     ]
    ],
-   "faces": 756,
+   "faces": 948,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -526,7 +526,7 @@
      -12.541
     ]
    ],
-   "faces": 3724,
+   "faces": 5094,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -549,7 +549,7 @@
      -13.283
     ]
    ],
-   "faces": 1052,
+   "faces": 1702,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -572,7 +572,7 @@
      -13.283
     ]
    ],
-   "faces": 1048,
+   "faces": 1700,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -595,7 +595,7 @@
      -12.791
     ]
    ],
-   "faces": 1436,
+   "faces": 1444,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -618,7 +618,7 @@
      18.8
     ]
    ],
-   "faces": 5282,
+   "faces": 7070,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -641,7 +641,7 @@
      -13.283
     ]
    ],
-   "faces": 414,
+   "faces": 428,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -664,7 +664,7 @@
      -12.791
     ]
    ],
-   "faces": 1436,
+   "faces": 1458,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -687,7 +687,7 @@
      -13.283
     ]
    ],
-   "faces": 426,
+   "faces": 434,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -710,7 +710,7 @@
      18.8
     ]
    ],
-   "faces": 1340,
+   "faces": 1914,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -733,7 +733,7 @@
      46.5
     ]
    ],
-   "faces": 598,
+   "faces": 920,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -756,7 +756,7 @@
      3.3
     ]
    ],
-   "faces": 604,
+   "faces": 920,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -779,7 +779,7 @@
      35.9
     ]
    ],
-   "faces": 2464,
+   "faces": 3720,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -792,17 +792,17 @@
    "step_nauo": "NAUO40",
    "bbox_B": [
     [
-     -82.42,
+     -82.419,
      54.913,
      19.2
     ],
     [
      -32.575,
-     117.362,
+     117.357,
      27.6
     ]
    ],
-   "faces": 35876,
+   "faces": 37508,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -825,7 +825,7 @@
      36.0
     ]
    ],
-   "faces": 1340,
+   "faces": 1918,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -848,7 +848,7 @@
      67.583
     ]
    ],
-   "faces": 5278,
+   "faces": 7032,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -871,7 +871,7 @@
      67.543
     ]
    ],
-   "faces": 1434,
+   "faces": 1446,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -894,7 +894,7 @@
      67.083
     ]
    ],
-   "faces": 420,
+   "faces": 434,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -914,10 +914,10 @@
     [
      -55.475,
      86.474,
-     67.082
+     67.083
     ]
    ],
-   "faces": 1058,
+   "faces": 1712,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -940,7 +940,7 @@
      67.583
     ]
    ],
-   "faces": 3716,
+   "faces": 5092,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -963,7 +963,7 @@
      67.543
     ]
    ],
-   "faces": 1432,
+   "faces": 1454,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -986,7 +986,7 @@
      67.083
     ]
    ],
-   "faces": 420,
+   "faces": 430,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1001,7 +1001,7 @@
     [
      -74.744,
      69.152,
-     60.083
+     60.084
     ],
     [
      -67.424,
@@ -1009,7 +1009,7 @@
      67.083
     ]
    ],
-   "faces": 1056,
+   "faces": 1710,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1032,7 +1032,7 @@
      34.749
     ]
    ],
-   "faces": 752,
+   "faces": 946,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1055,7 +1055,7 @@
      34.749
     ]
    ],
-   "faces": 762,
+   "faces": 944,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1078,7 +1078,7 @@
      17.549
     ]
    ],
-   "faces": 762,
+   "faces": 948,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1101,7 +1101,7 @@
      17.549
     ]
    ],
-   "faces": 752,
+   "faces": 942,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1124,7 +1124,7 @@
      -12.541
     ]
    ],
-   "faces": 3736,
+   "faces": 5094,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1139,7 +1139,7 @@
     [
      -62.795,
      68.045,
-     -20.282
+     -20.283
     ],
     [
      -55.475,
@@ -1147,7 +1147,7 @@
      -13.283
     ]
    ],
-   "faces": 1048,
+   "faces": 1712,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1162,15 +1162,15 @@
     [
      -74.744,
      69.152,
-     -20.282
+     -20.283
     ],
     [
      -67.424,
      87.581,
-     -13.285
+     -13.283
     ]
    ],
-   "faces": 1054,
+   "faces": 1712,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1193,7 +1193,7 @@
      -12.823
     ]
    ],
-   "faces": 1438,
+   "faces": 1450,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1216,7 +1216,7 @@
      18.8
     ]
    ],
-   "faces": 5264,
+   "faces": 7052,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1239,7 +1239,7 @@
      -13.283
     ]
    ],
-   "faces": 416,
+   "faces": 432,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1262,7 +1262,7 @@
      -12.823
     ]
    ],
-   "faces": 1436,
+   "faces": 1454,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1285,7 +1285,7 @@
      -13.283
     ]
    ],
-   "faces": 424,
+   "faces": 432,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1308,7 +1308,7 @@
      18.8
     ]
    ],
-   "faces": 1346,
+   "faces": 1928,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1331,7 +1331,7 @@
      46.5
     ]
    ],
-   "faces": 594,
+   "faces": 922,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1354,7 +1354,7 @@
      3.3
     ]
    ],
-   "faces": 592,
+   "faces": 922,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1377,7 +1377,7 @@
      30.056
     ]
    ],
-   "faces": 17142,
+   "faces": 23946,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1400,7 +1400,7 @@
      30.056
     ]
    ],
-   "faces": 17248,
+   "faces": 24030,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1423,7 +1423,7 @@
      60.0
     ]
    ],
-   "faces": 10124,
+   "faces": 14944,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1441,12 +1441,12 @@
      -13.2
     ],
     [
-     -257.457,
+     -257.453,
      82.3,
      22.15
     ]
    ],
-   "faces": 9930,
+   "faces": 14682,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1469,7 +1469,7 @@
      48.4
     ]
    ],
-   "faces": 1450,
+   "faces": 1886,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1492,7 +1492,7 @@
      57.55
     ]
    ],
-   "faces": 13956,
+   "faces": 22628,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1515,7 +1515,7 @@
      36.0
     ]
    ],
-   "faces": 15550,
+   "faces": 24512,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1529,7 +1529,7 @@
    "bbox_B": [
     [
      -285.576,
-     76.688,
+     76.685,
      33.4
     ],
     [
@@ -1538,7 +1538,7 @@
      48.4
     ]
    ],
-   "faces": 1306,
+   "faces": 1866,
    "material_class": "tpu",
    "sldmat_material": "TPU 95A",
    "material_provenance": "assumed"
@@ -1553,15 +1553,15 @@
     [
      -345.162,
      56.67,
-     19.9
+     19.902
     ],
     [
      -336.765,
      69.679,
-     26.9
+     26.898
     ]
    ],
-   "faces": 846,
+   "faces": 1290,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1574,17 +1574,17 @@
    "step_nauo": "NAUO74",
    "bbox_B": [
     [
-     -295.944,
-     9.95,
+     -295.943,
+     9.951,
      14.0
     ],
     [
      -288.944,
-     16.95,
+     16.949,
      36.0
     ]
    ],
-   "faces": 1186,
+   "faces": 2050,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1603,11 +1603,11 @@
     ],
     [
      -275.273,
-     70.499,
+     70.5,
      32.9
     ]
    ],
-   "faces": 1222,
+   "faces": 1812,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1621,7 +1621,7 @@
    "bbox_B": [
     [
      -274.128,
-     65.626,
+     65.625,
      5.0
     ],
     [
@@ -1630,7 +1630,7 @@
      60.0
     ]
    ],
-   "faces": 5420,
+   "faces": 6320,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1645,7 +1645,7 @@
     [
      -286.417,
      78.624,
-     19.901
+     19.9
     ],
     [
      -278.006,
@@ -1653,7 +1653,7 @@
      26.9
     ]
    ],
-   "faces": 856,
+   "faces": 1284,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1668,15 +1668,15 @@
     [
      -281.563,
      79.789,
-     38.65
+     38.651
     ],
     [
      -274.629,
      91.51,
-     44.15
+     44.149
     ]
    ],
-   "faces": 872,
+   "faces": 1210,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1691,15 +1691,15 @@
     [
      -278.69,
      80.694,
-     19.901
+     19.9
     ],
     [
      -270.278,
      93.707,
-     26.899
+     26.9
     ]
    ],
-   "faces": 858,
+   "faces": 1286,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1714,15 +1714,15 @@
     [
      -334.054,
      59.647,
-     19.9
+     19.902
     ],
     [
      -325.657,
      72.656,
-     26.899
+     26.898
     ]
    ],
-   "faces": 854,
+   "faces": 1286,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1737,15 +1737,15 @@
     [
      -322.946,
      62.623,
-     19.9
+     19.901
     ],
     [
      -314.549,
      75.632,
-     26.9
+     26.898
     ]
    ],
-   "faces": 854,
+   "faces": 1288,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1759,16 +1759,16 @@
    "bbox_B": [
     [
      -287.943,
-     0.95,
+     0.951,
      14.0
     ],
     [
      -280.944,
-     7.95,
+     7.949,
      36.0
     ]
    ],
-   "faces": 1182,
+   "faces": 2060,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1782,16 +1782,16 @@
    "bbox_B": [
     [
      -272.943,
-     0.95,
+     0.951,
      14.0
     ],
     [
      -265.944,
-     7.95,
+     7.949,
      36.0
     ]
    ],
-   "faces": 1198,
+   "faces": 2056,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1810,11 +1810,11 @@
     ],
     [
      -258.944,
-     16.95,
+     16.949,
      36.0
     ]
    ],
-   "faces": 1184,
+   "faces": 2052,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1828,16 +1828,16 @@
    "bbox_B": [
     [
      -272.943,
-     -8.05,
+     -8.049,
      14.0
     ],
     [
      -265.944,
-     -1.05,
+     -1.051,
      36.0
     ]
    ],
-   "faces": 1202,
+   "faces": 2056,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1856,11 +1856,11 @@
     ],
     [
      -258.944,
-     -10.05,
+     -10.051,
      36.0
     ]
    ],
-   "faces": 1190,
+   "faces": 2054,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1874,16 +1874,16 @@
    "bbox_B": [
     [
      -287.943,
-     -8.05,
+     -8.049,
      14.0
     ],
     [
      -280.944,
-     -1.05,
+     -1.051,
      36.0
     ]
    ],
-   "faces": 1200,
+   "faces": 2052,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1897,16 +1897,16 @@
    "bbox_B": [
     [
      -295.943,
-     -17.05,
+     -17.049,
      14.0
     ],
     [
      -288.944,
-     -10.05,
+     -10.051,
      36.0
     ]
    ],
-   "faces": 1214,
+   "faces": 2056,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1919,7 +1919,7 @@
    "step_nauo": "NAUO89",
    "bbox_B": [
     [
-     -342.653,
+     -342.656,
      55.314,
      30.0
     ],
@@ -1929,7 +1929,7 @@
      60.0
     ]
    ],
-   "faces": 13154,
+   "faces": 26656,
    "material_class": "gfrp",
    "sldmat_material": "GFRP UD glass-epoxy (bow limb)",
    "material_provenance": "assumed"
@@ -1942,7 +1942,7 @@
    "step_nauo": "NAUO90",
    "bbox_B": [
     [
-     -270.353,
+     -270.352,
      59.0,
      13.9
     ],
@@ -1952,7 +1952,7 @@
      32.9
     ]
    ],
-   "faces": 1240,
+   "faces": 1830,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1971,11 +1971,11 @@
     ],
     [
      -258.852,
-     74.895,
+     74.9,
      32.9
     ]
    ],
-   "faces": 1216,
+   "faces": 1810,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -1998,7 +1998,7 @@
      16.9
     ]
    ],
-   "faces": 432,
+   "faces": 340,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2021,7 +2021,7 @@
      16.4
     ]
    ],
-   "faces": 1512,
+   "faces": 1442,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2044,7 +2044,7 @@
      16.4
     ]
    ],
-   "faces": 1512,
+   "faces": 1446,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2067,7 +2067,7 @@
      16.4
     ]
    ],
-   "faces": 1512,
+   "faces": 1444,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2090,7 +2090,7 @@
      16.9
     ]
    ],
-   "faces": 440,
+   "faces": 348,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2113,7 +2113,7 @@
      16.9
     ]
    ],
-   "faces": 440,
+   "faces": 348,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2126,7 +2126,7 @@
    "step_nauo": "NAUO98",
    "bbox_B": [
     [
-     -342.653,
+     -342.656,
      55.314,
      -13.2
     ],
@@ -2136,7 +2136,7 @@
      16.8
     ]
    ],
-   "faces": 13140,
+   "faces": 26690,
    "material_class": "gfrp",
    "sldmat_material": "GFRP UD glass-epoxy (bow limb)",
    "material_provenance": "assumed"
@@ -2150,7 +2150,7 @@
    "bbox_B": [
     [
      -285.576,
-     76.687,
+     76.685,
      -1.6
     ],
     [
@@ -2159,7 +2159,7 @@
      13.4
     ]
    ],
-   "faces": 1312,
+   "faces": 1866,
    "material_class": "tpu",
    "sldmat_material": "TPU 95A",
    "material_provenance": "assumed"
@@ -2174,15 +2174,15 @@
     [
      -281.563,
      79.789,
-     2.65
+     2.651
     ],
     [
      -274.629,
      91.51,
-     8.15
+     8.149
     ]
    ],
-   "faces": 856,
+   "faces": 1208,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2195,7 +2195,7 @@
    "step_nauo": "NAUO101",
    "bbox_B": [
     [
-     -342.653,
+     -342.656,
      -87.774,
      30.0
     ],
@@ -2205,7 +2205,7 @@
      60.0
     ]
    ],
-   "faces": 13126,
+   "faces": 26668,
    "material_class": "gfrp",
    "sldmat_material": "GFRP UD glass-epoxy (bow limb)",
    "material_provenance": "assumed"
@@ -2218,7 +2218,7 @@
    "step_nauo": "NAUO102",
    "bbox_B": [
     [
-     -342.653,
+     -342.656,
      -87.774,
      -13.2
     ],
@@ -2228,7 +2228,7 @@
      16.8
     ]
    ],
-   "faces": 13126,
+   "faces": 26662,
    "material_class": "gfrp",
    "sldmat_material": "GFRP UD glass-epoxy (bow limb)",
    "material_provenance": "assumed"
@@ -2251,7 +2251,7 @@
      60.0
     ]
    ],
-   "faces": 10130,
+   "faces": 14958,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2270,11 +2270,11 @@
     ],
     [
      -265.478,
-     -65.726,
+     -65.725,
      60.0
     ]
    ],
-   "faces": 5392,
+   "faces": 6324,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2292,12 +2292,12 @@
      13.9
     ],
     [
-     -264.854,
+     -264.853,
      -59.1,
      32.9
     ]
    ],
-   "faces": 1210,
+   "faces": 1826,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2320,7 +2320,7 @@
      32.9
     ]
    ],
-   "faces": 1232,
+   "faces": 1798,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2343,7 +2343,7 @@
      32.9
     ]
    ],
-   "faces": 1218,
+   "faces": 1830,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2362,11 +2362,11 @@
     ],
     [
      -268.338,
-     -76.787,
+     -76.785,
      48.4
     ]
    ],
-   "faces": 1314,
+   "faces": 1864,
    "material_class": "tpu",
    "sldmat_material": "TPU 95A",
    "material_provenance": "assumed"
@@ -2389,7 +2389,7 @@
      48.4
     ]
    ],
-   "faces": 1456,
+   "faces": 1890,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2404,7 +2404,7 @@
     [
      -278.69,
      -93.807,
-     19.901
+     19.9
     ],
     [
      -270.278,
@@ -2412,7 +2412,7 @@
      26.9
     ]
    ],
-   "faces": 846,
+   "faces": 1286,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2432,10 +2432,10 @@
     [
      -278.006,
      -78.724,
-     26.899
+     26.9
     ]
    ],
-   "faces": 848,
+   "faces": 1282,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2458,7 +2458,7 @@
      26.9
     ]
    ],
-   "faces": 860,
+   "faces": 1288,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2478,10 +2478,10 @@
     [
      -336.765,
      -56.77,
-     26.899
+     26.9
     ]
    ],
-   "faces": 864,
+   "faces": 1284,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2496,7 +2496,7 @@
     [
      -334.054,
      -72.756,
-     19.901
+     19.9
     ],
     [
      -325.657,
@@ -2504,7 +2504,7 @@
      26.9
     ]
    ],
-   "faces": 862,
+   "faces": 1290,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2523,11 +2523,11 @@
     ],
     [
      -268.338,
-     -76.788,
+     -76.785,
      13.4
     ]
    ],
-   "faces": 1304,
+   "faces": 1866,
    "material_class": "tpu",
    "sldmat_material": "TPU 95A",
    "material_provenance": "assumed"
@@ -2542,15 +2542,15 @@
     [
      -281.563,
      -91.61,
-     2.65
+     2.651
     ],
     [
      -274.629,
      -79.889,
-     8.15
+     8.149
     ]
    ],
-   "faces": 876,
+   "faces": 1212,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2570,10 +2570,10 @@
     [
      -274.629,
      -79.889,
-     44.15
+     44.149
     ]
    ],
-   "faces": 874,
+   "faces": 1214,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2596,7 +2596,7 @@
      26.95
     ]
    ],
-   "faces": 876,
+   "faces": 1268,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2619,7 +2619,7 @@
      26.95
     ]
    ],
-   "faces": 874,
+   "faces": 1268,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2642,7 +2642,7 @@
      57.55
     ]
    ],
-   "faces": 13858,
+   "faces": 22652,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2660,12 +2660,12 @@
      -13.2
     ],
     [
-     -257.458,
+     -257.453,
      -57.7,
      22.15
     ]
    ],
-   "faces": 9950,
+   "faces": 14678,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2688,7 +2688,7 @@
      23.0
     ]
    ],
-   "faces": 10110,
+   "faces": 17860,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2711,7 +2711,7 @@
      23.0
     ]
    ],
-   "faces": 21308,
+   "faces": 39342,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2734,7 +2734,7 @@
      23.0
     ]
    ],
-   "faces": 21448,
+   "faces": 39620,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2747,17 +2747,17 @@
    "step_nauo": "NAUO125",
    "bbox_B": [
     [
-     -308.442,
+     -308.444,
      -15.6,
-     -3.662
+     -3.663
     ],
     [
-     -301.446,
+     -301.444,
      18.4,
-     3.336
+     3.337
     ]
    ],
-   "faces": 1638,
+   "faces": 3116,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2771,16 +2771,16 @@
    "bbox_B": [
     [
      -318.357,
-     10.001,
+     10.0,
      7.381
     ],
     [
      -294.997,
-     19.999,
+     20.0,
      23.38
     ]
    ],
-   "faces": 1176,
+   "faces": 1976,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2803,7 +2803,7 @@
      23.063
     ]
    ],
-   "faces": 22180,
+   "faces": 43750,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2821,12 +2821,12 @@
      9.5
     ],
     [
-     -275.797,
+     -275.796,
      18.4,
-     16.497
+     16.5
     ]
    ],
-   "faces": 1642,
+   "faces": 3122,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2839,17 +2839,17 @@
    "step_nauo": "NAUO129",
    "bbox_B": [
     [
-     -293.803,
+     -293.805,
      -15.6,
      -16.776
     ],
     [
      -286.805,
      18.4,
-     -9.781
+     -9.776
     ]
    ],
-   "faces": 1640,
+   "faces": 3118,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2862,17 +2862,17 @@
    "step_nauo": "NAUO130",
    "bbox_B": [
     [
-     -276.124,
+     -276.127,
      -15.6,
-     0.905
+     0.901
     ],
     [
-     -269.133,
+     -269.127,
      18.4,
-     7.9
+     7.901
     ]
    ],
-   "faces": 1646,
+   "faces": 3120,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2895,7 +2895,7 @@
      23.38
     ]
    ],
-   "faces": 1182,
+   "faces": 1984,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2918,7 +2918,7 @@
      23.38
     ]
    ],
-   "faces": 1158,
+   "faces": 1976,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2941,7 +2941,7 @@
      23.0
     ]
    ],
-   "faces": 10270,
+   "faces": 14256,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2964,7 +2964,7 @@
      25.5
     ]
    ],
-   "faces": 756,
+   "faces": 942,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -2987,7 +2987,7 @@
      22.0
     ]
    ],
-   "faces": 1726,
+   "faces": 2256,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3000,17 +3000,17 @@
    "step_nauo": "NAUO136",
    "bbox_B": [
     [
-     -196.589,
-     32.407,
+     -196.585,
+     32.413,
      6.5
     ],
     [
-     -184.403,
-     44.591,
+     -184.407,
+     44.585,
      22.5
     ]
    ],
-   "faces": 3138,
+   "faces": 3916,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3033,7 +3033,7 @@
      12.9
     ]
    ],
-   "faces": 428,
+   "faces": 434,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3056,7 +3056,7 @@
      11.4
     ]
    ],
-   "faces": 1574,
+   "faces": 1608,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3069,17 +3069,17 @@
    "step_nauo": "NAUO139",
    "bbox_B": [
     [
-     -196.589,
-     -44.69,
+     -196.585,
+     -44.685,
      6.5
     ],
     [
-     -184.404,
-     -32.508,
+     -184.407,
+     -32.513,
      22.5
     ]
    ],
-   "faces": 3164,
+   "faces": 3914,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3102,7 +3102,7 @@
      22.0
     ]
    ],
-   "faces": 1720,
+   "faces": 2252,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3125,7 +3125,7 @@
      11.4
     ]
    ],
-   "faces": 1574,
+   "faces": 1608,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3148,7 +3148,7 @@
      12.9
     ]
    ],
-   "faces": 434,
+   "faces": 436,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3161,17 +3161,17 @@
    "step_nauo": "NAUO143",
    "bbox_B": [
     [
-     -308.195,
+     -308.196,
      -15.6,
-     -40.392
+     -40.393
     ],
     [
      -301.201,
      18.4,
-     -33.396
+     -33.393
     ]
    ],
-   "faces": 1642,
+   "faces": 3118,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3194,7 +3194,7 @@
      21.168
     ]
    ],
-   "faces": 1640,
+   "faces": 3122,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3217,7 +3217,7 @@
      21.66
     ]
    ],
-   "faces": 1432,
+   "faces": 1450,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3240,7 +3240,7 @@
      -29.87
     ]
    ],
-   "faces": 2856,
+   "faces": 6010,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3263,7 +3263,7 @@
      40.5
     ]
    ],
-   "faces": 2830,
+   "faces": 3432,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3286,7 +3286,7 @@
      37.7
     ]
    ],
-   "faces": 5486,
+   "faces": 5808,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3309,7 +3309,7 @@
      36.5
     ]
    ],
-   "faces": 1518,
+   "faces": 1582,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3332,7 +3332,7 @@
      37.0
     ]
    ],
-   "faces": 734,
+   "faces": 832,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3352,10 +3352,10 @@
     [
      -203.503,
      2.05,
-     38.0
+     37.987
     ]
    ],
-   "faces": 334,
+   "faces": 292,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3368,17 +3368,17 @@
    "step_nauo": "NAUO152",
    "bbox_B": [
     [
-     -208.747,
+     -208.75,
      -6.05,
      31.0
     ],
     [
      -195.5,
      -0.05,
-     38.249
+     38.25
     ]
    ],
-   "faces": 5792,
+   "faces": 5954,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3401,7 +3401,7 @@
      25.5
     ]
    ],
-   "faces": 754,
+   "faces": 944,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3424,7 +3424,7 @@
      25.5
     ]
    ],
-   "faces": 754,
+   "faces": 940,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3447,7 +3447,7 @@
      39.0
     ]
    ],
-   "faces": 1506,
+   "faces": 1574,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3470,7 +3470,7 @@
      23.0
     ]
    ],
-   "faces": 5216,
+   "faces": 6250,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3493,7 +3493,7 @@
      23.0
     ]
    ],
-   "faces": 6942,
+   "faces": 8250,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3516,7 +3516,7 @@
      23.0
     ]
    ],
-   "faces": 5944,
+   "faces": 6730,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3539,7 +3539,7 @@
      23.0
     ]
    ],
-   "faces": 866,
+   "faces": 1042,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3562,7 +3562,7 @@
      25.341
     ]
    ],
-   "faces": 3544,
+   "faces": 4472,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3575,17 +3575,17 @@
    "step_nauo": "NAUO161",
    "bbox_B": [
     [
-     -1.715,
+     -1.713,
      10.5,
-     -7.617
+     -7.616
     ],
     [
-     4.285,
+     4.284,
      14.5,
      -0.61
     ]
    ],
-   "faces": 876,
+   "faces": 1082,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -3608,7 +3608,7 @@
      10.0
     ]
    ],
-   "faces": 890,
+   "faces": 998,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -3631,7 +3631,7 @@
      23.0
     ]
    ],
-   "faces": 1254,
+   "faces": 1898,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3651,10 +3651,10 @@
     [
      10.321,
      10.0,
-     22.801
+     22.8
     ]
    ],
-   "faces": 5456,
+   "faces": 5826,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3672,12 +3672,12 @@
      -7.113
     ],
     [
-     4.279,
+     4.276,
      15.5,
      -1.12
     ]
    ],
-   "faces": 3604,
+   "faces": 5134,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3700,7 +3700,7 @@
      10.498
     ]
    ],
-   "faces": 4174,
+   "faces": 5816,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3720,10 +3720,10 @@
     [
      -4.11,
      7.5,
-     10.924
+     10.926
     ]
    ],
-   "faces": 1048,
+   "faces": 1346,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -3746,7 +3746,7 @@
      9.05
     ]
    ],
-   "faces": 714,
+   "faces": 988,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -3764,12 +3764,12 @@
      -10.0
     ],
     [
-     -182.488,
+     -182.487,
      -7.5,
      23.0
     ]
    ],
-   "faces": 5188,
+   "faces": 6218,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3792,7 +3792,7 @@
      23.0
     ]
    ],
-   "faces": 5964,
+   "faces": 6736,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3815,7 +3815,7 @@
      9.05
     ]
    ],
-   "faces": 710,
+   "faces": 988,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -3838,7 +3838,7 @@
      10.924
     ]
    ],
-   "faces": 1052,
+   "faces": 1346,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -3858,10 +3858,10 @@
     [
      4.285,
      -10.5,
-     -0.609
+     -0.608
     ]
    ],
-   "faces": 882,
+   "faces": 1084,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -3884,7 +3884,7 @@
      10.0
     ]
    ],
-   "faces": 890,
+   "faces": 998,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -3907,7 +3907,7 @@
      23.0
     ]
    ],
-   "faces": 6916,
+   "faces": 8240,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3930,7 +3930,7 @@
      23.0
     ]
    ],
-   "faces": 862,
+   "faces": 1042,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3953,7 +3953,7 @@
      20.75
     ]
    ],
-   "faces": 1618,
+   "faces": 2550,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3976,7 +3976,7 @@
      3.749
     ]
    ],
-   "faces": 1592,
+   "faces": 2544,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -3999,7 +3999,7 @@
      20.833
     ]
    ],
-   "faces": 1512,
+   "faces": 1456,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4022,7 +4022,7 @@
      3.75
     ]
    ],
-   "faces": 1506,
+   "faces": 1450,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4045,7 +4045,7 @@
      10.035
     ]
    ],
-   "faces": 8114,
+   "faces": 9394,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4060,7 +4060,7 @@
     [
      -232.894,
      0.0,
-     -42.934
+     -42.935
     ],
     [
      -194.005,
@@ -4068,7 +4068,7 @@
      10.035
     ]
    ],
-   "faces": 8098,
+   "faces": 9286,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4083,15 +4083,15 @@
     [
      -203.863,
      -5.25,
-     -1.345
+     -1.348
     ],
     [
      -188.834,
      5.25,
-     18.489
+     18.488
     ]
    ],
-   "faces": 5432,
+   "faces": 6318,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4114,7 +4114,7 @@
      27.866
     ]
    ],
-   "faces": 4340,
+   "faces": 4720,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4127,7 +4127,7 @@
    "step_nauo": "NAUO185",
    "bbox_B": [
     [
-     -221.373,
+     -221.372,
      -5.25,
      -14.863
     ],
@@ -4137,7 +4137,7 @@
      -9.377
     ]
    ],
-   "faces": 790,
+   "faces": 1038,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4160,7 +4160,7 @@
      -31.337
     ]
    ],
-   "faces": 694,
+   "faces": 870,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4173,17 +4173,17 @@
    "step_nauo": "NAUO187",
    "bbox_B": [
     [
-     -23.876,
+     -23.875,
      -10.0,
      -8.109
     ],
     [
      10.321,
      -3.9,
-     22.801
+     22.8
     ]
    ],
-   "faces": 5528,
+   "faces": 5946,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4206,7 +4206,7 @@
      17.057
     ]
    ],
-   "faces": 1332,
+   "faces": 1816,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4219,7 +4219,7 @@
    "step_nauo": "NAUO189",
    "bbox_B": [
     [
-     1.118,
+     1.116,
      -3.9,
      10.985
     ],
@@ -4229,7 +4229,7 @@
      18.727
     ]
    ],
-   "faces": 842,
+   "faces": 1202,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4252,7 +4252,7 @@
      23.0
     ]
    ],
-   "faces": 1784,
+   "faces": 1692,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -4275,7 +4275,7 @@
      -1.113
     ]
    ],
-   "faces": 668,
+   "faces": 938,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4288,17 +4288,17 @@
    "step_nauo": "NAUO192",
    "bbox_B": [
     [
-     -23.178,
+     -23.177,
      -18.5,
-     2.001
+     2.0
     ],
     [
      -15.178,
      -14.5,
-     9.999
+     10.0
     ]
    ],
-   "faces": 690,
+   "faces": 922,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4316,12 +4316,12 @@
      6.426
     ],
     [
-     -5.611,
+     -5.61,
      10.0,
      9.426
     ]
    ],
-   "faces": 490,
+   "faces": 720,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4344,7 +4344,7 @@
      9.426
     ]
    ],
-   "faces": 490,
+   "faces": 724,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4357,17 +4357,17 @@
    "step_nauo": "NAUO195",
    "bbox_B": [
     [
-     -1.711,
+     -1.712,
      2.5,
      -7.618
     ],
     [
-     4.282,
+     4.283,
      7.5,
      -0.607
     ]
    ],
-   "faces": 968,
+   "faces": 1284,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -4380,17 +4380,17 @@
    "step_nauo": "NAUO196",
    "bbox_B": [
     [
-     -1.715,
+     -1.712,
      -7.5,
-     -7.618
+     -7.617
     ],
     [
-     4.285,
+     4.283,
      -2.5,
      -0.608
     ]
    ],
-   "faces": 966,
+   "faces": 1282,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -4413,7 +4413,7 @@
      23.0
     ]
    ],
-   "faces": 1774,
+   "faces": 1676,
    "material_class": "iglidur",
    "sldmat_material": "iglidur G",
    "material_provenance": "assumed"
@@ -4436,7 +4436,7 @@
      17.5
     ]
    ],
-   "faces": 1424,
+   "faces": 2198,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4459,7 +4459,7 @@
      11.09
     ]
    ],
-   "faces": 1428,
+   "faces": 2210,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4482,7 +4482,7 @@
      7.5
     ]
    ],
-   "faces": 1442,
+   "faces": 2210,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4505,7 +4505,7 @@
      1.651
     ]
    ],
-   "faces": 624,
+   "faces": 740,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4528,7 +4528,7 @@
      3.651
     ]
    ],
-   "faces": 2256,
+   "faces": 2626,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4551,7 +4551,7 @@
      1.977
     ]
    ],
-   "faces": 778,
+   "faces": 848,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4574,7 +4574,7 @@
      1.571
     ]
    ],
-   "faces": 1820,
+   "faces": 1864,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4597,7 +4597,7 @@
      -0.356
     ]
    ],
-   "faces": 1368,
+   "faces": 1450,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4615,12 +4615,12 @@
      -0.021
     ],
     [
-     -202.855,
+     -202.854,
      2.4,
      0.979
     ]
    ],
-   "faces": 798,
+   "faces": 844,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4643,7 +4643,7 @@
      0.061
     ]
    ],
-   "faces": 792,
+   "faces": 844,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4666,7 +4666,7 @@
      -0.346
     ]
    ],
-   "faces": 788,
+   "faces": 844,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4689,7 +4689,7 @@
      -0.053
     ]
    ],
-   "faces": 776,
+   "faces": 846,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4712,7 +4712,7 @@
      0.803
     ]
    ],
-   "faces": 778,
+   "faces": 848,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4735,7 +4735,7 @@
      1.822
     ]
    ],
-   "faces": 776,
+   "faces": 844,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4758,7 +4758,7 @@
      2.527
     ]
    ],
-   "faces": 776,
+   "faces": 846,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4781,7 +4781,7 @@
      2.589
     ]
    ],
-   "faces": 796,
+   "faces": 846,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4804,7 +4804,7 @@
      15.44
     ]
    ],
-   "faces": 1936,
+   "faces": 2192,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4827,7 +4827,7 @@
      21.2
     ]
    ],
-   "faces": 1938,
+   "faces": 2166,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4850,7 +4850,7 @@
      14.2
     ]
    ],
-   "faces": 1936,
+   "faces": 2194,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4873,7 +4873,7 @@
      13.0
     ]
    ],
-   "faces": 1936,
+   "faces": 2198,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4888,15 +4888,15 @@
     [
      -226.147,
      5.5,
-     3.258
+     3.253
     ],
     [
      -219.647,
      12.5,
-     9.742
+     9.747
     ]
    ],
-   "faces": 906,
+   "faces": 1306,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4911,15 +4911,15 @@
     [
      -226.147,
      -12.5,
-     3.258
+     3.253
     ],
     [
      -219.647,
      -5.5,
-     9.742
+     9.747
     ]
    ],
-   "faces": 914,
+   "faces": 1316,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4942,7 +4942,7 @@
      8.514
     ]
    ],
-   "faces": 2358,
+   "faces": 3284,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4965,7 +4965,7 @@
      4.612
     ]
    ],
-   "faces": 720,
+   "faces": 780,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -4988,7 +4988,7 @@
      -1.829
     ]
    ],
-   "faces": 2602,
+   "faces": 4200,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5011,7 +5011,7 @@
      14.7
     ]
    ],
-   "faces": 794,
+   "faces": 1038,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5034,7 +5034,7 @@
      9.75
     ]
    ],
-   "faces": 1190,
+   "faces": 1194,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5057,7 +5057,7 @@
      6.5
     ]
    ],
-   "faces": 3324,
+   "faces": 4234,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5080,7 +5080,7 @@
      7.001
     ]
    ],
-   "faces": 2458,
+   "faces": 2618,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5103,7 +5103,7 @@
      16.691
     ]
    ],
-   "faces": 588,
+   "faces": 920,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5126,7 +5126,7 @@
      11.0
     ]
    ],
-   "faces": 19076,
+   "faces": 35006,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5149,7 +5149,7 @@
      -1.743
     ]
    ],
-   "faces": 2452,
+   "faces": 3388,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5162,7 +5162,7 @@
    "step_nauo": "NAUO230",
    "bbox_B": [
     [
-     -234.883,
+     -234.886,
      -16.9,
      -14.549
     ],
@@ -5172,7 +5172,7 @@
      11.0
     ]
    ],
-   "faces": 18598,
+   "faces": 34534,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5190,12 +5190,12 @@
      -34.056
     ],
     [
-     -14.439,
+     -14.428,
      6.45,
-     10.75
+     10.747
     ]
    ],
-   "faces": 9172,
+   "faces": 16572,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5213,12 +5213,12 @@
      -34.056
     ],
     [
-     -14.439,
+     -14.428,
      -0.0,
-     10.75
+     10.748
     ]
    ],
-   "faces": 9346,
+   "faces": 16354,
    "material_class": "aluminium",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5233,15 +5233,15 @@
     [
      -232.726,
      -19.1,
-     3.003
+     3.015
     ],
     [
      -226.891,
      17.9,
-     8.999
+     8.998
     ]
    ],
-   "faces": 3620,
+   "faces": 5134,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5264,7 +5264,7 @@
      -3.049
     ]
    ],
-   "faces": 1342,
+   "faces": 2306,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5277,17 +5277,17 @@
    "step_nauo": "NAUO235",
    "bbox_B": [
     [
-     -61.519,
+     -61.53,
      -6.45,
      -19.916
     ],
     [
      -56.031,
      4.55,
-     -14.416
+     -14.417
     ]
    ],
-   "faces": 868,
+   "faces": 1210,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5302,15 +5302,15 @@
     [
      -113.239,
      -6.45,
-     -7.899
+     -7.902
     ],
     [
-     -107.741,
+     -107.739,
      4.55,
      -2.403
     ]
    ],
-   "faces": 864,
+   "faces": 1210,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5325,15 +5325,15 @@
     [
      -11.451,
      -14.0,
-     -9.507
+     -9.505
     ],
     [
      -5.952,
      14.0,
-     -4.007
+     -4.009
     ]
    ],
-   "faces": 1600,
+   "faces": 2548,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"
@@ -5348,15 +5348,15 @@
     [
      -17.653,
      -14.0,
-     -9.55
+     -9.549
     ],
     [
      -12.153,
      14.0,
-     -4.05
+     -4.051
     ]
    ],
-   "faces": 1588,
+   "faces": 2540,
    "material_class": "steel",
    "sldmat_material": null,
    "material_provenance": "assumed"

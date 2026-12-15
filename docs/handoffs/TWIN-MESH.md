@@ -96,34 +96,55 @@ drawn_cam or cad01"` 3 passed. `tests/test_twin_consistency.py` not run yet (it 
 9. **Cam size cap by product name, not a check change.** The alternative (a twin_partmap hole fit on the section
    vertices that lie on the CAD circle) would change a check; the cap changes only the mesh, and costs +1 % triangles.
 
+## Session 3 (12-15 night)
+| Step | Result | Label |
+|---|---|---|
+| `cad_sync cosmetic ... --date 2026-12-14` (winding-fixed set, commit bb186dee) | guard PASS; 231 parts, frame check PASS 0.0003 mm; cam_left 0.0004 / cam_right 0.0006 mm, sear 0.0246, nut 0.298, limb tips 0.06, unassigned 0; trigger 1.552 mm not animated (as 12-12); viewer 231 loaded, 0 missing, pose check 0.296 mm; `index.json` all three builds on 12-14 | from CAD (mesh) |
+| `docs/twin_mesh/mesh_volume_check.py` | 231 compared, **0 negative**, 74 over 2 %, worst DetentWire −6.91 % (1.7 mm³), then SafetyDetentWire −2.82 %, BoltHoldSpring −2.72 % | from CAD (mesh) |
+| cushions / cam_outline / slider_outlines | output identical to the committed files (no diff): cushions rear 0.01° / front −103.97° / closer −92.67°; string track vs rim median 0.002 mm | from CAD (mesh) |
+| `export-all -X faulthandler` | **not silent**: limbs then `FE error: display mesh self-check failed for 'SliderBody_MidPlateV2#1': corner vertex distance 0.2702 mm > 0.1 mm`. The CLI prints one "FE error" line and exits 1 | |
+| why (scratch diagnostics) | 3 FE corner nodes at x −223.5, z 15.7 (R13 cut, 2 mm tall cylinder wall between y 5.5 and 7.5): 0.000 mm from the 12-12 cascadio surface, 0.27 mm from gmsh's. The arcs were fine (9° steps); frontal-Delaunay (algorithm 6) joined interior points 31° apart (6.9 mm edges) across the strip despite the 2.28 mm size cap. MidPlate alone, worst sag at triangle centres / edge mid-points: algorithm 6 **0.471 mm**, Delaunay (5) 0.154 mm, MeshAdapt (1) **0.093 mm** (+4 % triangles) | from CAD (mesh) |
+| `cad_sync cosmetic ... --date 2026-12-14` with MeshAdapt (commit after 2a3e1425, **the set to use**) | guard PASS; frame check PASS 0.0003 mm; cam_left 0.0002 / cam_right 0.0000 mm, sear 0.0136, unassigned 0; viewer 231 loaded, 0 missing, pose check 0.296 mm, ok; **1 186 278 triangles, GLB 32.4 MB** (+46 % on 811 k / 23.4 MB; MidPlate alone worst sag 0.054 mm, was 0.471). Volume check: 0 negative, **28** over 2 % (was 74), worst DetentWire −8.7 % (1.6 mm³). Cushions rear −0.005° / front −103.98° / closer −92.65°; string track vs rim median 0.002, max 0.012 mm; slider slot extremities within 0.022 mm of the previous set | from CAD (mesh) |
+| beam fields on the 12-14 limbs (`tools/fe/beam.py`, Decision 12) | 0 vertices outside the section (was 419), twin vertex peak 267.9 MPa vs beam 267.4 (latched E35, +0.18 %), brace 68.8 vs 68.8, p95 face mismatch 1.5 %, max 2.0 % (test limit 5 %); pose offset re-centred 3.47 mm (Limb#3/#4 3.56) | simulated (beam) on CAD mesh |
+
+### Decisions (session 3)
+12. **Beam re-centring fixed in `tools/fe/beam.py`, not the limb mesh.** The 419 outside-section vertices and the false
+   111.9 MPa peak were not the mesher: CAD-TOUCH reshaped the drawn limb (R220 arc toward the TPU pad), and the 12-14
+   CAD limb sits up to **3.47 mm** off FE-LIMB's full-draw beam line at s ≈ 30–40 mm (CAD-TOUCH's table: 3.39 mm path
+   change). That is more than the half-thickness c = 2.5 mm, so the old re-centring test (vertices on both sides of the
+   beam line) dropped those stations. A station now counts when both faces are there (span within 0.5 mm of 2c), and the
+   shift is iterated until it settles (< 0.005 mm). Alternatives: cap or structure the limb mesh (would not help: the
+   fault is the offset), or move `twin_pose_centreline` to the CAD (it is the simulated shape; changing it changes FE-LIMB's
+   keys and physics). Unchanged on the 12-12 limbs (offsets < c).
+13. **MeshAdapt on curved faces, at half `tol_linear`** (`tools/step_gmsh.py` `curved_algorithm=1`,
+   `curved_tol_factor=0.5`). Algorithm 6 ignores the size cap across thin curved strips; MeshAdapt at the full tolerance
+   left 0.093 mm, too near the FE display check's 0.1 mm, so curved faces get √(8·r·0.025). Loosening the check: not
+   allowed (rule 6). Plane faces and curves are as before.
+14. **`tests/test_fe_limb.py::test_fields_on_all_four_limbs` will fail on the 12-14 set at line 145, and I did not edit
+   it** (rule 6: acceptance does not authorise it). Its mirror check measures the raw CAD limb against the beam line with
+   `|eta| < 3.5 mm`; the 12-14 limb gives **5.96 mm** (3.46 mm offset + 2.5 mm half-thickness). Every other assertion of
+   that test passes (re-centred |eta| < 2.6, 0 outside, peak within 1 %, mismatch ≤ 5 %). This is a downstream change of
+   CAD-TOUCH's limb reshape, like the one MAINRED-ANIM handled for the animated limb (cf10abde: measure against the drawn
+   offset, report the raw distance beside it). Somebody with the authority must pick: the same treatment here (the
+   test measures `|eta|` against the re-centred line and reports the raw 5.96 mm), or keep the test and accept it red.
+
 ## Next steps
-State at the end of session 2 (12-15 00:40). Committed: the cam accept and builds (session 1); in `tools/step_gmsh.py`
-the cam size cap, `tol_linear` and the winding fix; `tools/twin_cushions.py` area-weighted axis;
-`docs/twin_mesh/mesh_volume_check.py`. **The committed `px2_2026-12-14` set (commit 8d9f476d, with its part map, cam
-and slider outlines and `index.json` → 12-14) is the badly wound one: it must be replaced, not used.**
-The winding-fixed run did finish (811 044 triangles, frame check PASS 0.0003 mm, cams 0.0004 / 0.0006 mm, sear
-0.0246, unassigned 0; volume check: 0 negative, median −1.27 %, 5-95 % −2.68 / +0.40 %, worst DetentWire −6.9 % on
-1.7 mm³), but it ran past midnight and cad_sync named it `px2_2026-12-15`; it was moved to `scratch/set_1215/` (not
-the CAD's date, not committed). Left:
-1. Rerun with the CAD's date (≈ 15 min, one thread, ~1.5 GB):
-   `python -m tools.cad_sync cosmetic --record data/cad_sync/records/2026-12-14_safesource.json --date 2026-12-14`.
-   Check the figures above, then `python docs/twin_mesh/mesh_volume_check.py` (expect 0 negative, |median| < 2 %).
-   Put all three builds in `meshes/index.json` back on `px2_2026-12-14` if cad_sync maps only p2_pick (Decision 7).
-2. `python -m tools.twin_cushions --mesh px2_2026-12-14 --build p2_pick`,
-   `python -m px2_twin.web.3d.checks.cam_outline --mesh px2_2026-12-14`,
-   `python -m px2_twin.web.3d.checks.slider_outlines --mesh px2_2026-12-14` (the numbers in the session-2 table are
-   from the wound set; geometry did not change with winding, so expect the same to ~0.01 mm). Commit.
-3. `python -m tools.fe export-all` (background, log). Both runs this session **stopped silently after the limb beam
-   fields** (no traceback, no summary line; the first one before that raised the MidPlateV2 self-check, fixed by
-   `tol_linear`). Run it in the foreground with `-X faulthandler` to see where it dies. Check the limb fields again: on
-   the wound set they had 419 vertices outside the section and a 111.9 MPa twin peak for 68.8 MPa
-   (`governing_peak.peak_gap_mm` 35.5, was 0.015). If the gmsh limb mesh still maps badly (interior vertices of the
-   sweep faces, 8 069 vertices against cascadio's 1 074 on section lines), cap the limbs by product the way the cams
-   are capped, or mesh the limbs' sweep faces with a transfinite/structured setting, before touching tools/fe.
-   Then `tests/test_fe_export.py` with `FINAL = "px2_2026-12-14"` (Decision 7).
-4. `python docs/cad_touch/twin_limb_overlap.py --offset --mesh build --build p2_sized --out docs/twin_mesh/limb_overlap_p2_sized.json`
-   and `--build p2_pick`. On the wound set: 0.000 mm crown, 1.005-1.114 mm TPU (CAD-TOUCH 0 / 0.76-1.10).
-5. `px2_twin/web/3d/test_limb_root_twin.py` (its patches sat on the 12-07/12-12 limb vertices; the limb mesh is new),
-   `tests/test_twin_consistency.py` (passed this session on the wound set),
-   `tests/test_line_endings.py tests/test_cad_sync.py tests/test_twin_partmap.py`, `px2_twin/web/3d/ws_v/a/test_va_look.py`.
-6. Visual check by numbers and one screenshot (session 1 item 6), old vs new in this file.
+State at the end of session 3 (12-15 ~02:00). Committed: winding-fixed set (bb186dee, superseded by the rerun below
+once it is committed), beam re-centring (409ed01a), MeshAdapt on curved faces (2a3e1425). The MeshAdapt set is
+committed (session-3 table, first MeshAdapt row): step 1 below is done; start at step 2. Left, in order (all with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe`):
+1. If the 2a3e1425 set is not committed: `python -X faulthandler -u -m tools.cad_sync cosmetic --record
+   data/cad_sync/records/2026-12-14_safesource.json --date 2026-12-14` (≈ 15–20 min, background, log). Check: frame
+   check PASS, cams < 0.001 mm, unassigned 0, triangle count / GLB size (811 k / 23.4 MB before MeshAdapt), then
+   `python docs/twin_mesh/mesh_volume_check.py` (0 negative), `python -m tools.twin_cushions --mesh px2_2026-12-14
+   --build p2_pick`, `python -m px2_twin.web.3d.checks.cam_outline --mesh px2_2026-12-14`,
+   `python -m px2_twin.web.3d.checks.slider_outlines --mesh px2_2026-12-14`. Commit.
+2. `python -X faulthandler -u -m tools.fe export-all > scratch/logs/export.log` (background; ≈ 20 min to the
+   MidPlate; every line is one field). On failure it prints `FE error: ...` and exits. Check the MidPlateV2 self-check
+   passes; if a corner node is still > 0.1 mm, `scratch/mpdiag2.py` (in this worktree's scratch, may be gone) printed
+   the nodes: rebuild it from Decision 13's description. Then `tests/test_fe_export.py` with `FINAL = "px2_2026-12-14"`
+   (Decision 7) and `tests/test_fe_limb.py` (Decision 14: expect line 145 red only).
+3. `python docs/cad_touch/twin_limb_overlap.py --offset --mesh build --build p2_sized --out
+   docs/twin_mesh/limb_overlap_p2_sized.json` and `--build p2_pick` (wound set: 0.000 mm crown, 1.005–1.114 mm TPU).
+4. `px2_twin/web/3d/test_limb_root_twin.py`, `tests/test_twin_consistency.py`, `tests/test_line_endings.py
+   tests/test_cad_sync.py tests/test_twin_partmap.py`, `px2_twin/web/3d/ws_v/a/test_va_look.py`.
+5. Visual check by numbers and one screenshot (session 1 item 6), old vs new in this file.
