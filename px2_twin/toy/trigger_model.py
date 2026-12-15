@@ -133,16 +133,22 @@ def step(T: TriggerTables, s: State, h: float, target: float | None, scheme: str
         tau = T.K * (target - x - h * v_new) - c * v_new
     x_new = x + h * (0.5 * (v + v_new) if scheme == "halfstep" else v_new)
     t_new = s.t + h
-    if x_new <= 0.0:                         # rest stop: a clamp; a trigger arriving gives its kinetic energy to it
+    # stops are clamps; the stop takes the energy the trigger arrives with: its kinetic energy at the start of the step
+    # plus the work of the step's torques over the part of the step before the stop
+    if x_new <= 0.0:                         # rest stop
         if x > 0.0:
             f = x / (x - x_new)
-            s.events.append({"event": "rest", "t": s.t + h * f, "v": v_new, "E_J": 0.5 * I * v_new * v_new})
-            s.E_stop += 0.5 * I * v_new * v_new
+            dxc = -x
+            e_arr = 0.5 * I * v * v + (Q + tau) * dxc - Qf * abs(dxc)
+            s.events.append({"event": "rest", "t": s.t + h * f, "v": v_new, "E_J": e_arr})
+            s.E_stop += e_arr
         x_new, v_new = 0.0, 0.0
     elif x_new >= T.x_over:                  # overtravel stop (after the break)
         if x < T.x_over:
-            s.events.append({"event": "overtravel", "t": t_new, "v": v_new, "E_J": 0.5 * I * v_new * v_new})
-            s.E_stop += 0.5 * I * v_new * v_new
+            dxc = T.x_over - x
+            e_arr = 0.5 * I * v * v + (Q + tau) * dxc - Qf * abs(dxc)
+            s.events.append({"event": "overtravel", "t": t_new, "v": v_new, "E_J": e_arr})
+            s.E_stop += e_arr
         x_new, v_new = T.x_over, 0.0
     dx = x_new - x
     s.W_hand += tau * dx

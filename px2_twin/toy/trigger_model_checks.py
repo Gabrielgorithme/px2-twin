@@ -336,6 +336,7 @@ def test_scheme_constant_is_in_the_pack_and_the_model_follows_it(pack):
     assert m["constants"]["scheme"] == st["scheme"] in M.SCHEMES
     for sch in M.SCHEMES:
         assert st["stability"][sch]["finite_inside_stops"]
+        assert st["stability"][sch]["max_created_J_at_10us"] <= 1e-9     # the step never creates energy (round-off)
         assert st["max_abs_err_pct_at_10us"][sch] <= st["t_step_limit_pct"]
     if st["scheme"] == "halfstep":
         assert st["max_abs_err_pct_at_10us"]["halfstep"] < st["max_abs_err_pct_at_10us"]["baseline"]
