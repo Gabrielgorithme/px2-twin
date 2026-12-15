@@ -1,4 +1,4 @@
-# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, safety bolt SAFE-SOURCE 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14)
+# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, safety bolt SAFE-SOURCE 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14, pins and pivots PINS-SIMPLE 2026-12-15)
 
 Research only. Nothing was bought, put in a cart or signed into. Same rows as `shopping_list.csv`, which also has the
 full spec, the requirement from the sims, the search term and, for every line, `in_totals` and `second_pass_change`.
@@ -10,10 +10,23 @@ schraubenluchs.de, rendered in a headless Chrome. No account was used. Every Ama
 delivery. Two prices are the listing's default variant, not the one to pick (marked "variant"): check them in the
 basket.
 
-Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already ordered), sear plates, roller, safety
+Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already ordered), sear plates (from your own
+plate: line P33 under "Already on hand"), roller, safety
 stop bolt, release block (7075, milled), eccentric bushes, every aluminium part, the iglidur W300 sliders, limbs,
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
+
+## What changed for the pins and pivots (PINS-SIMPLE, 12-15)
+
+Checked in the CAD and applied to it (`docs/handoffs/PINS-SIMPLE.md`):
+- **P20 (Ø1 dowel pack) removed.** The release-block pin is a 9.2 ±0.1 piece of the Ø1.0 music wire you already buy
+  (P06). It carries no load. Pick a straight piece: calipers across it, jaws flat on it, must read ≤ 1.05.
+- **P19 (Ø2 rod) and F03 (e-clip kit) removed.** The BoltHold arm turns on an **M2 x 10 socket screw** from your kit
+  (K20), threaded into the bracket ear (tapped M2) with threadlocker. The arm hole becomes Ø2.1 drilled.
+- **Pin C (P11) is used at its bought length, 25:** flush with both outer plates, no 1 mm grind.
+- **Eccentric bushes:** made to fit on assembly (note under "Assembly notes"); nothing to buy.
+- **Sear plates:** from your own steel plate (P33, no cost).
+- Order B: 119.49 → **92.32 €** (−7.99 − 7.40 − 11.78).
 
 ## What changed for the safety bolt (SAFE-SOURCE, 12-14)
 
@@ -78,14 +91,14 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 
 | Order | Shop | What | Total TTC incl. shipping |
 |---|---|---|---|
-| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1, Ø1.5 and Ø2 dowels, Ø2 rod, drill, e-clips, threadlocker | **119.49 €** (free delivery on every line); + 16.67 € optional (P07, H01) |
+| B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1.5 and Ø2 dowels, drill, threadlocker | **92.32 €** (free delivery on every line; PINS-SIMPLE: P19, P20, F03 out); + 16.67 € optional (P07, H01) |
 | C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3 dowel), 5 x 36, 6 x 26 | **77.25 €** (57.25 € items + 20.00 € shipping, assumed: the France rate is not published) |
 | D | 123roulement.com (France) | needle rollers Ø3 x 23.8 (P10, 6) and Ø3 x 9.8 (P27, 4), Loctite 641 10 ml (C01) | **needed, not counted**: prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each; shipping 5.49 € assumed |
 | out | being redesigned | sear roller needles and axle (P22, P23: SEAR-BEARING) | not counted |
 | not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod (P29, add to order C) | prices not read, not counted |
 | out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
-All orders: 119.49 + 77.25 = **196.74 €** (shipping on C assumed), plus order D and the safety bolt stock P28, P29 (not read).
+All orders: 92.32 + 77.25 = **169.57 €** (shipping on C assumed), plus order D and the safety bolt stock P28, P29 (not read).
 
 Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.73 € for the three that can't be skipped.
 
@@ -97,7 +110,7 @@ Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.
 | S2 | P02 sear spring | Stock 1.2 mm, 3-coil, 180° spring, OD 6 (Di 3.6 instead of 3.0), legs cut and re-bent **for 45-55 N·mm at latch** (TRIG-REVIEW-CHK; was 34.6), checked on a kitchen scale (S2 acceptance below) | rate −12.5 % (8.09 N·mm/°); with S1 accepted by force the cocking balance is ≥ 1.50 (TRIG-HW rule; at 34.6 N·mm it fell to 1.07 with a stiff S1, HW-BUY had judged 1.38 against "> 1"); wire ≤ 1066 MPa = 0.49 Rm; latch rows move ≤ 0.06 N (twin); safety tooth clearance 1.06 → 0.76 | SearSpring model only |
 | S3 | P03 bolt-hold spring | 2 coils hand-wound from Ø1.0 music wire instead of 3 coils | 3 coils are 4.0 long, the gap is 3.5; 2 coils: 66 N·mm on the stop, 108.8 at full lift, σ 1328 MPa = 0.60 Rm, lift push 3.1 → 3.7 N | BoltHoldSpring model only |
 | S4 | every dowel | one stock length per diameter, each dowel cut to size from its own stock piece (second pass): Ø2 from 2 x 25, Ø3 from 3 x 40 (P14 33 is 7 mm off), Ø5 from 5 x 36, Ø6 from 6 x 26, Ø1 and Ø1.5 from x 16. Abrasive cut-off wheel, face squared on a diamond plate, edge broken | strength unchanged: same diameter and the same hardened ground surface; only the end is cut | none |
-| S5 | P19 BoltHold pivot | soft Ø2 rod with a filed e-clip groove instead of a hardened dowel | carries under 4 N | none |
+| S5 | ~~P19 BoltHold pivot~~ | ~~soft Ø2 rod with a filed e-clip groove instead of a hardened dowel~~ **superseded by PINS-SIMPLE (12-15): an M2 x 10 socket screw (K20) tapped into the ear** | carries under 4 N; M2 thread in 2.5 mm 5052 strips at about 1070 N (assumed) | BoltHoldBracket ear hole Ø1.6 tapped M2, BoltHoldArm hole Ø2.1 (done) |
 | S6 | F02 / K02 BoltHold stop screw (from your kits, or the maybe list) | stainless cone-point M2x4 instead of 45H steel | it only sets the foot height against a dowel, under 4 N, locked with 243 | none |
 | S7 | F04 / K03-K08 M3 screws (from your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30; M3x8 countersunk in grade 10.9 | the lock asks 12.9 only for the M4x12 countersunk (tensioner); M3 countersunk joints carry no quoted load case | none |
 | S9 | P23 sear needles (pending: being redesigned in SEAR-BEARING, out of the totals) | Ø1 x 5.8 needles (123roulement NRA-1X5.80) ground to 4.80 −0.05 each, in a fixture: Ø1.05 blind hole 4.80 deep in a steel block, lap the protruding end flat on a diamond plate, break the edge. No Ø1 x 4.8 is sold to private buyers (Rubix lists INA NRA1X4,8-G2 for trade accounts only) | 1 x 5.8 as bought does not fit: the roller is 5.00 wide in a 5.2 slot (CAD-D2), so the needle must be ≤ 5.0. Ground to 4.8 the contact is the same Ø1 x 4.8 as designed (heaviest needle 194 N, TRIG-FIX); the end is flat instead of crowned, harmless at trigger speed | none |
@@ -139,21 +152,19 @@ press leg S1 down to its installed position with the kitchen scale at 7.0 mm fro
 | P02 | Sear spring | Torsion spring on pin D; it pushes the sear back under the nut when cocking and holds it at latch. | 1.2 mm wire, 3 coils, 180°, OD 6, bent for 0.66-0.80 kg at 7.0 mm (S2) | 1 / 10 | [B0CM937H4G](https://www.amazon.fr/dp/B0CM937H4G) | 10 | 17.66 (variant) |
 | P03 | Bolt-hold spring | Turns the bolt-hold arm down so its foot holds the bolt seated before the shot. | wound from P06, 2 coils on a Ø3 rod (S3) | 1 / from P06 | see P06 | - | - |
 | P04 | Music wire Ø0.5 | Trigger detent wire pressing on the bolt (CAD-D5). | piano wire 0.5 | 1 / 1 coil | [B00KSMAC1M](https://www.amazon.fr/dp/B00KSMAC1M) | 250 g | 21.99 |
-| P06 | Music wire Ø1.0 | Wire for the bolt-hold spring. | Chapuis FIP10, 1.0 mm | 1 / 1 | [B00AKA9I44](https://www.amazon.fr/dp/B00AKA9I44) | 12.3 m | 8.00 |
+| P06 | Music wire Ø1.0 | Wire for the bolt-hold spring, and the release-block pin (replaces P20, PINS-SIMPLE). | Chapuis FIP10, 1.0 mm; pin: cut 9.2 ±0.1, ends squared on the diamond plate, straight (calipers across ≤ 1.05) | 1 / 1 | [B00AKA9I44](https://www.amazon.fr/dp/B00AKA9I44) | 12.3 m | 8.00 |
 | P05 | Music wire Ø0.8 | Safety detent wire: its straight leg clicks into the V-grooves where the safety bolt's sleeves meet (Safe / Fire). | Chapuis FIP8 corde à piano 0.8; 12.0 free leg, about 9 N push | 1 (0.05 m) / 1 coil | [B077X9Q8KH](https://www.amazon.fr/dp/B077X9Q8KH) | 19 m | 7.55 |
 | P07 | Music wire Ø1.2 (optional) | Wind the sear spring to the exact design if P02 doesn't suit. | Chapuis FIP12, 1.2 mm | optional | [B00AKA9ITO](https://www.amazon.fr/dp/B00AKA9ITO) | 8.5 m | 7.68 (not in the total) |
-| P11 | **Ø2 dowel stock 2 x 25** | Covers every Ø2 dowel: the stop pins of trigger, sear and nut and spring pins C and D (P11, 4 x 24), the BoltHold stop pin (P18, 2 x 10) and the roller axle (P22, 2 x 7, pending). | 2 x 25 ISO 8734 1.4034 hardened and ground (S8); cut plan below | 6 / 10 | [B08194YYGF](https://www.amazon.fr/dp/B08194YYGF) | 10 | 7.40 |
+| P11 | **Ø2 dowel stock 2 x 25** | Covers every Ø2 dowel: trigger stop pin C (used at its bought 25, flush, no grinding: PINS-SIMPLE), the BoltHold stop pin (P18, 2 x 10) and the roller axle (P22, 2 x 7, pending). The sear stop, nut stop and pin D are Ø3 since STOPS-CAD. | 2 x 25 ISO 8734 1.4034 hardened and ground (S8); cut plan below | 3 / 10 | [B08194YYGF](https://www.amazon.fr/dp/B08194YYGF) | 10 | 7.40 |
 | P18 | Dowel 2 x 10 | BoltHold stop pin; the set screw rests on it to set the foot height. | cut from the P11 stock | 1 / in P11 | with P11 | - | 0 |
-| P19 | Ø2 rod | BoltHold pivot; the arm turns on it and an e-clip holds it on. | Ø2 stainless, cut to 10, groove Ø1.48 x 0.44 (S5) | 1 / 10 rods | [B0D17N6XCW](https://www.amazon.fr/dp/B0D17N6XCW) | 10 x 300 mm | 7.99 |
-| P20 | Dowel 1 x 9.3 | Locates the release block in the trigger. | 1 x 16 ISO 8734 1.4034, cut to 9.30 (hole drilled 1.10) | 1 / 10 | [B08193XZDV](https://www.amazon.fr/dp/B08193XZDV) (4 left on 12-14) | 10 | 7.40 |
 | P21 | Dowel 1.5 x 10 | Sear lock pin: ties the centre plate and both cheeks together. | 1.5 x 16 ISO 8734 1.4034, cut to the stack length (10-10.5) | 1 / 10 | [B08194C5DD](https://www.amazon.fr/dp/B08194C5DD) | 10 | 7.40 |
 | P24 | HSS drill Ø2.8 | Its shank is cut into the trigger plunger, which carries the spring force to the bolt. | HSS 2.8, shank cut to 5.0; skip if your drill set has a spare 2.8 | 1 / 10 | [B0CSK1SR69](https://www.amazon.fr/dp/B0CSK1SR69) | 10 | 6.29 |
-| F03 | E-clip DIN 6799 size 1.5 | Holds the BoltHold arm on its pivot. | BGS 8039 DIN 6799 assortment, sizes 1.5-22 | 1 / kit | [B000PTZA1K](https://www.amazon.fr/dp/B000PTZA1K) | 300 pcs | 11.78 |
 | C02 | Medium threadlocker (blue) | Locks the two CableKnob M6 screws (its friction is what the 5.0-5.6 N·m assumes), the BoltHold set screw and the eccentric bushes after setting. Skip if you have any blue threadlocker. | INBUS Freinfilet normal (S11) | 1 / 1 | [B0BN6B1Y84](https://www.amazon.fr/dp/B0BN6B1Y84) | 20 g | 6.95 |
 | H01 | Wood-handle sleeves (optional) | Only if the handles are wood: steel sleeves round the cross bolts. M4 nyloc nuts and the M6 insert are not priced. | tube 6 x 4, 304 | optional | [B09ZV6ZJSF](https://www.amazon.fr/dp/B09ZV6ZJSF) | 2 x 250 mm | 8.99 (not in the total) |
 
-Total in the basket (without the optional P07 and H01): 9.08 + 17.66 + 21.99 + 7.55 + 8.00 + 7.40 + 7.99 + 7.40 + 7.40
-+ 6.29 + 11.78 + 6.95 = **119.49 €** (C01 moved to order D as Loctite 641, TRIG-REVIEW-CHK; P05 back in, SAFE-SOURCE).
+Total in the basket (without the optional P07 and H01): 9.08 + 17.66 + 21.99 + 7.55 + 8.00 + 7.40 + 7.40 + 6.29 + 6.95
+= **92.32 €** (C01 moved to order D as Loctite 641, TRIG-REVIEW-CHK; P05 back in, SAFE-SOURCE; P19, P20, F03 out,
+PINS-SIMPLE).
 
 Not sourced: the M3 x 4 and M5 x 4 POM spacers (cut from scrap POM).
 
@@ -206,18 +217,18 @@ the page showed for France for one piece of the default variant. Delivery was 6-
 
 Every length is cut from one stock length per diameter. Each cut costs about 1 mm (kerf of a thin wheel plus grinding
 the face square). Each dowel is cut from its own stock piece, so it keeps the factory chamfer on one end and only the
-cut end needs its edge broken. There is plenty of stock: 13 of the 500 Ø3 pieces and 6 of the 10 Ø2 pieces. No length
+cut end needs its edge broken. There is plenty of stock: 13 of the 500 Ø3 pieces and 3 of the 10 Ø2 pieces. No length
 is too short to cut from its stock (the longest Ø3, 33, leaves 6 mm after the 1 mm cut).
 
 | Ø | Stock bought | Lengths needed (qty) | Stock pieces used | Cuts | Cost before → now (€) |
 |---|---|---|---|---|---|
-| 1 | 1 x 16, 10 pcs (Amazon) | 9.3 (1) | 1 of 10 | 1 | 7.40 → 7.40 |
+| 1 | ~~1 x 16, 10 pcs (Amazon)~~ Ø1.0 music wire P06 (PINS-SIMPLE) | 9.2 (1) | from the P06 reel | 1 | 7.40 → **0** |
 | 1.5 | 1.5 x 16, 10 pcs (Amazon) | 10-10.5 (1) | 1 of 10 | 1 | 7.40 → 7.40 |
-| 2 | 2 x 25, 10 pcs (Amazon) | 24 (4), 10 (1), 7 (1, pending) | 6 of 10 | 2 (the 24s are only ground 1 mm) | 14.80 → **7.40** |
+| 2 | 2 x 25, 10 pcs (Amazon) | 25 as bought (1, pin C, PINS-SIMPLE), 10 (1), 7 (1, pending) | 3 of 10 | 2 (no grinding) | 14.80 → **7.40** |
 | 3 | 3 x 40, 500 pcs (Schraubenluchs) | 33 (2), 27 (1), 24 (3), 10 (5), 7.5 (2) | 13 of 500 | 13 | 56.93 (today 57.35) → **35.82** |
 | 5 | 5 x 36, 100 pcs (Schraubenluchs) | 33 (1) | 1 of 100 | 1 (or grind 3 mm) | 15.78 (Amazon.de) → **10.94** |
 | 6 | 6 x 26, 100 pcs (Schraubenluchs) | 25 (2) | 2 of 100 | 0 (grind 1 mm) | 10.40 → 10.49 |
-| | | | | **18 cuts** | **112.71 → 79.45** |
+| | | | | **18 cuts** | **112.71 → 79.45** (72.05 since PINS-SIMPLE: the Ø1 pin comes from P06) |
 
 Cheaper than the first pass for Ø2 and Ø3; Ø1, Ø1.5, Ø5 and Ø6 already had one length each. The Ø3 one-length option
 wins because the 3 x 40 pack of 500 (the only one sold) was already needed for the two 3 x 33 pins. Today's re-read
@@ -244,9 +255,25 @@ basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Coli
 | ID | Part | Where | Status |
 |---|---|---|---|
 | P30 | Needle bearing **INA HK0608, 2 (you have them)** | One in each cam's Ø10 bore, on the Ø6 cam dowel (P17) | In the real cams; missing from the CAD (BOW-CAD inserts it). **Kept, with a failed check (BOW-PAPER, coordinator 12-14 under your hobby rule):** static safety 0.72-0.93 at a 154 gr shot (Schaeffler asks ≥ 3), about 1.40 at 250 gr, 0.41-0.46 in a dry fire, against INA's 1650 N rating: the rollers dent the pin a little at every shot. Nothing breaks; the cam pivot gets notchy. Inspection rule in the assembly notes; fallback P32 (optional). Spares only if you want them. |
+| P33 | **Sear plates: from your own steel plate, 28-45 HRC** (scratch test against 8.8 / 10.9 / 12.9 bolts) | The sear's centre plate and two cheeks, milled by you (DESIGN_LOCK 12-14) | No quote, no purchase |
 | P31 | **Black POM plate**, ≥ 6 mm (your scrap) | The 4 LimbClampSpacers, milled to the CAD outline and faced to the measured slot width (5.10 nominal) | Replaces PLA (BOW-PAPER): PLA crushes at a normal hand torque and softens at 55-60 °C; POM passes at 1.0 N·m on the clamp screws |
 
-## Assembly notes (BOW-PAPER, 12-14)
+## Assembly notes (BOW-PAPER, 12-14; PINS-SIMPLE, 12-15)
+
+- **Release-block pin (P06 wire, PINS-SIMPLE):** cut 9.2 ±0.1 from the Ø1.0 wire with a cut-off wheel, square both ends
+  on the diamond plate, break the edges. Lay it on the calipers' jaws flat: across the piece it must read ≤ 1.05 (a
+  bowed piece would push the block sideways in its Ø1.10 hole). Push the block onto its pocket end wall, then drop the
+  pin through; the trigger halves close over it (it floats 0.1-0.3 mm, no glue). If the halves' Ø1.0 holes are tight on
+  the wire, open them with a Ø1.05 or Ø1.1 drill: the pin carries no load.
+- **BoltHold pivot (K20, PINS-SIMPLE):** tap the bracket ear M2 (Ø1.6 drill, 2.5 deep, through). Arm hole Ø2.1 drilled.
+  Fit the spring and the arm, screw the M2 x 10 in until its head is about 0.2 mm off the arm (the arm swings freely
+  under its own weight against the spring), then wick threadlocker (C02) into the ear thread. The arm rocks up to about
+  ±2.6° on the thread crests (its foot up to ±1.9 mm sideways): checked clear in the CAD, nearest part 4.3 mm away.
+- **Eccentric bushes (PINS-SIMPLE):** make both in one set-up, bore Ø4 H7 offset 0.20 ±0.03, OD milled to turn by hand
+  in the reamed plate hole without shake (no micrometer band). Measure each bush's offset with calipers: (thickest
+  wall − thinnest wall) / 2. The bench rule is the **trigger rest angle**, not the mark: set point rest −0.33°, never
+  past −0.67°. The mark angles that give them are in `docs/trigger_hw/bench_sheet.md` section 3 (12° and 25° down
+  at offset 0.20; 10.4° and 21.6° at 0.23; 14.2° and 29.8° at 0.17).
 
 - **CableKnob M6 x 20 countersunk (K17), both knobs:** medium threadlocker (C02) on the thread, then 5.0-5.6 N·m
   (aim at 5.3) on the screw head with the nut held, with a torque driver (the band is too narrow to hit by feel;
@@ -299,6 +326,7 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 |---|---|---|---|---|---|
 | K01 | M2.5 x 16 | socket head ISO 4762 | **12.9** | 1 | Clamps the carriage head, spacer and plate (oiled, 0.57 N·m) |
 | K02 | M2 x 4 | cone-point set screw ISO 4027 | stainless or 45H | 1 | BoltHold arm stop: sets the foot height on the Ø2 stop dowel; lock it with threadlocker |
+| K20 | M2 x 10 | socket head ISO 4762 (low head ISO 7984 also fits) | as drawn | 1 | BoltHold arm pivot (PINS-SIMPLE): through the arm's Ø2.1 hole and the spring into the tapped ear; head 0.2 off the arm (the arm must swing freely), threadlocker on the ear thread |
 | K03-K07 | M3 x 4 (1), x 6 (1), x 8 (6), x 16 (6), x 25 (4) | socket head ISO 4762 | as drawn | 18 | General M3 fixing: trigger halves, clamps, BoltHold bracket. Cut M3 x 4 and x 6 from an M3 x 8, and x 25 from a x 30, if the kit lacks them (S7) |
 | K08 | M3 x 8 | countersunk ISO 10642 | any steel grade (no load case quoted, S7) | 13 | Countersunk M3 joints in the BOM |
 | K09 | M3 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 5 + 3 | With the M3 screws |

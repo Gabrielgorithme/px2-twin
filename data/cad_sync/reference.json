@@ -3814,27 +3814,28 @@
    "file": "Components/TriggerBlockDowel.SLDPRT",
    "config": "Default",
    "material": "Alloy Steel",
-   "mass_g": 0.056242,
-   "volume_mm3": 7.3042,
+   "mass_g": 0.055638,
+   "volume_mm3": 7.2257,
    "density_g_cm3": 7.7,
    "com_mm": [
     0.0,
     0.0,
-    0.0
+    -0.0
    ],
    "box_mm": [
     [
      -0.5,
      -0.5,
-     -4.65
+     -4.6
     ],
     [
      0.5,
      0.5,
-     4.65
+     4.6
     ]
    ],
    "cylinders": [],
+   "read_s": 0.36,
    "instances": [
     {
      "name": "A. Slider-1/TriggerBlockDowel-1",
@@ -3854,7 +3855,7 @@
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
   },
   "TriggerPivotPin": {
    "file": "Components/TriggerPivotPin.SLDPRT",
@@ -4299,61 +4300,39 @@
    "file": "Components/StopPin2x24.SLDPRT",
    "config": "Default",
    "material": "Alloy Steel",
-   "mass_g": 0.57876,
-   "volume_mm3": 75.1637,
+   "mass_g": 0.60295,
+   "volume_mm3": 78.3052,
    "density_g_cm3": 7.7,
    "com_mm": [
     -0.0,
-    0.0,
+    -0.0,
     0.0
    ],
    "box_mm": [
     [
      -1.0,
-     -12.0,
+     -12.5,
      -1.0
     ],
     [
      1.0,
-     12.0,
+     12.5,
      1.0
     ]
    ],
+   "cylinders": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "read_s": 0.42,
    "instances": [
-    {
-     "name": "A. Slider-1/StopPin2x24-1",
-     "transform": [
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0,
-      -200.05003,
-      0.0,
-      14.44
-     ]
-    },
-    {
-     "name": "A. Slider-1/StopPin2x24-2",
-     "transform": [
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0,
-      -191.00003,
-      0.0,
-      20.2
-     ]
-    },
     {
      "name": "A. Slider-1/StopPin2x24-3",
      "transform": [
@@ -4370,26 +4349,9 @@
       0.0,
       13.2
      ]
-    },
-    {
-     "name": "A. Slider-1/StopPin2x24-4",
-     "transform": [
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0,
-      0.0,
-      0.0,
-      0.0,
-      1.0,
-      -208.00003,
-      0.0,
-      12.0
-     ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
   },
   "TriggerSpring": {
    "file": "Components/TriggerSpring.SLDPRT",
@@ -9645,13 +9607,13 @@
    "file": "Components/BoltHoldBracket.SLDPRT",
    "config": "Default",
    "material": "5052-H32",
-   "mass_g": 3.269746,
-   "volume_mm3": 1220.0544,
+   "mass_g": 3.277323,
+   "volume_mm3": 1222.8818,
    "density_g_cm3": 2.68,
    "com_mm": [
-    7.87381,
-    -0.82515,
-    3.04409
+    7.89062,
+    -0.83769,
+    3.06595
    ],
    "box_mm": [
     [
@@ -9673,16 +9635,7 @@
      15.0,
      -0.0,
      1.0,
-     -0.0
-    ],
-    [
-     1.0,
-     15.147,
-     0.0,
-     12.5,
-     -0.0,
-     1.0,
-     -0.0
+     0.0
     ],
     [
      1.55,
@@ -9712,7 +9665,7 @@
      1.0
     ]
    ],
-   "read_s": 2.3,
+   "read_s": 7.29,
    "instances": [
     {
      "name": "A. Handles-1/BoltHoldBracket-1",
@@ -9726,25 +9679,25 @@
       -1.74e-06,
       0.0,
       1.0,
-      -221.14705,
+      -221.14704,
       -0.05,
       23.0001
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-E"
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
   },
   "BoltHoldArm": {
    "file": "Components/BoltHoldArm.SLDPRT",
    "config": "Default",
    "material": "7075-T6, Plate (SS)",
-   "mass_g": 1.788849,
-   "volume_mm3": 636.6009,
+   "mass_g": 1.786134,
+   "volume_mm3": 635.6349,
    "density_g_cm3": 2.81,
    "com_mm": [
-    27.50138,
+    27.54318,
     -0.0,
-    -1.42936
+    -1.43153
    ],
    "box_mm": [
     [
@@ -9760,7 +9713,7 @@
    ],
    "cylinders": [
     [
-     1.0,
+     1.05,
      0.0,
      0.0,
      -0.0,
@@ -9769,7 +9722,7 @@
      0.0
     ]
    ],
-   "read_s": 7.22,
+   "read_s": 21.25,
    "instances": [
     {
      "name": "A. Handles-1/BoltHoldArm-1",
@@ -9785,11 +9738,11 @@
       1.0,
       -206.00007,
       -0.05,
-      35.50013
+      35.50012
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-E"
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
   },
   "2x10 Dowel": {
    "file": "Fasteners/M2/2x10 Dowel.SLDPRT",
@@ -9826,25 +9779,8 @@
      0.0
     ]
    ],
-   "read_s": 1.11,
+   "read_s": 0.78,
    "instances": [
-    {
-     "name": "A. Handles-1/2x10 Dowel-1",
-     "transform": [
-      -0.83717005,
-      -0.0,
-      -0.54694268,
-      -0.0,
-      1.0,
-      -0.0,
-      0.54694268,
-      0.0,
-      -0.83717005,
-      -206.00007,
-      -7.55,
-      35.50013
-     ]
-    },
     {
      "name": "A. Handles-1/2x10 Dowel-2",
      "transform": [
@@ -9863,7 +9799,7 @@
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-E"
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
   },
   "BoltHoldSpring": {
    "file": "Components/BoltHoldSpring.SLDPRT",
@@ -9890,7 +9826,7 @@
     ]
    ],
    "cylinders": [],
-   "read_s": 1.02,
+   "read_s": 1.41,
    "instances": [
     {
      "name": "A. Handles-1/BoltHoldSpring-1",
@@ -9906,11 +9842,11 @@
       1.0,
       -206.00007,
       -2.35,
-      35.50013
+      35.50012
      ]
     }
    ],
-   "source": "2026-12-12 sync read, accepted by CAD-E"
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
   },
   "Bolt_B250@B250": {
    "file": "Components/Bolt_B250.SLDPRT",
@@ -10024,7 +9960,53 @@
     }
    ],
    "source": "2026-12-12 sync read, accepted by BOLT-VANES"
+  },
+  "M2x10": {
+   "file": "Fasteners/M2/M2x10.SLDPRT",
+   "config": "Default",
+   "material": "Alloy Steel",
+   "mass_g": 0.408751,
+   "volume_mm3": 53.0846,
+   "density_g_cm3": 7.7,
+   "com_mm": [
+    0.0,
+    0.0,
+    -2.58348
+   ],
+   "box_mm": [
+    [
+     -2.0,
+     -2.0,
+     -10.0
+    ],
+    [
+     2.0,
+     2.0,
+     2.0
+    ]
+   ],
+   "read_s": 0.14,
+   "instances": [
+    {
+     "name": "A. Handles-1/M2x10-1",
+     "transform": [
+      -1.0,
+      -0.0,
+      -1.74e-06,
+      -1.74e-06,
+      -0.0,
+      1.0,
+      -0.0,
+      1.0,
+      0.0,
+      -206.00007,
+      1.65,
+      35.50012
+     ]
+    }
+   ],
+   "source": "2026-12-15 pinssimple read, accepted by PINS-SIMPLE"
   }
  },
- "updated": "2026-12-14"
+ "updated": "2026-12-15"
 }

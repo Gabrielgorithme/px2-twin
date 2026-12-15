@@ -1,0 +1,95 @@
+# PINS-SIMPLE: dowel and pivot simplifications (HW-SIMPLIFY I2, I3, I5, I8), 2026-12-15
+
+## Plain summary
+
+All four ideas passed their checks. They are in your CAD and on the shopping list.
+
+1. **Release-block pin (I2):** a 9.2 ±0.1 piece of the Ø1.0 music wire you already buy (P06) replaces the Ø1 dowel
+   pack (P20, −7.40 €). The pin carries no load. It sits in a 9.4 mm cavity: 1.2 mm in each trigger half and 7.0 mm
+   through the block. It floats 0.1-0.3 mm and keeps at least 0.9 mm in each half. One new requirement: the piece
+   must be straight. Its bow can be at most 0.04 mm, or it pushes the block sideways in its Ø1.10 hole. Measure it
+   with calipers across the piece: it must read 1.05 or less. If your reel is too curved, the shank of a Ø1.0 drill
+   does the same job.
+2. **BoltHold pivot (I3):** an M2 x 10 socket screw from your kit, threaded into the bracket ear (tapped M2), now
+   carries the arm. The grooved rod (P19) and the e-clip kit (F03) are out (−19.77 €). The arm hole is Ø2.1. The head
+   sits 0.2 mm off the arm, where the e-clip was. It is 23.7 mm from the bolt and 34 mm from the BoltGuide. The spring
+   still has the same room around the shank. Because the arm turns on thread crests, it can rock about ±2.6° (its foot
+   up to ±1.9 mm sideways). In the CAD it hits nothing; the nearest part is 4.3 mm away.
+3. **Ø2 pins at bought length (I5):** only one Ø2 x 24 pin is left in the CAD (pin C, after STOPS-CAD). At its
+   bought 25 mm it sits flush with both outer plates. Over the lever's real travel it stays 9.7 mm from the crank
+   plates. Nothing to grind. The 6 x 26 half was dropped earlier (needle-roller cam axles).
+4. **Eccentric bushes (I8):** they are now made to fit on assembly: the OD turns by hand in the reamed hole, and the
+   offset is 0.20 ±0.03. A looser offset changes how far each mark angle moves the trigger. So the bench rule is now
+   the **rest angle** (set point −0.33°, never past −0.67°), with a table in the bench sheet that converts it to mark
+   angles for the offset you measure. One example of why: 25° down on a 0.23 bush would be −0.77°, past the −0.74°
+   creep limit.
+
+Order B goes from 119.49 to **92.32 €** and all orders from 196.74 to **169.57 €** (Excel read back by make_xlsx.py).
+The no-cost sear-plate line ("from your own steel plate, 28-45 HRC") is added as P33. No sear quote or purchase line
+existed to remove.
+
+Not done: **idea 6 from the trigger review** (BoltHold gap 3.5 → 4.5 for a stock 3-coil spring). One search of
+your sources found no stock Ø1.0 torsion spring with ID 3.5 and 3 coils on Amazon.fr. The only hits were
+made-to-order makers and trade catalogues (HPC, Misumi), and none was checked. The spec says to apply it only if a
+real one exists, so the ear stays where it is and the hand-wound 2-coil spring (S3) stays.
+
+## Numbers (labels: cad = measured in your SolidWorks assembly 12-15; assumed = hand / catalogue)
+
+Source: `docs/pins_simple/pins_simple.py` → `pins_simple.json`; CAD record `docs/cad/PINS-SIMPLE.md`.
+
+| Idea | Check | Value | Limit / was | Label |
+|---|---|---|---|---|
+| I2 | pin load | 0 N | - | simulated (TRIG-NOBLOCK) |
+| I2 | cavity / wire | 9.4 / 9.1-9.3, float 0.1-0.3, min engagement 0.9 per half | wire must not bottom: ≤ 9.4 | cad + assumed |
+| I2 | allowed bow (block hole radial clearance, wire +0.015) | 0.0425 mm; needs natural bend radius ≥ 249 mm | a 0.10 bow pushes the block with about 34 N | assumed |
+| I3 | M2 thread in the 2.5 mm 5052 ear | strips at about 1070 N | load < 4 N (×270) | assumed |
+| I3 | arm ligament to the set-screw hole / boss wall | 1.15 / 1.15 mm | was 1.20 / 1.20 | cad |
+| I3 | ear ligament pivot to stop hole | 2.105 mm | was 1.905 | cad |
+| I3 | spring bore radial clearance on the shank | 0.76 mm | was 0.75 | cad + assumed |
+| I3 | arm rock on the crests, foot side shift | ≤ 0.081 rad total, ±1.79 mm | CAD clear at ±0.045 rad (nearest 4.33 mm) | assumed / cad |
+| I3 | screw clearances | bolt 23.68, BoltGuide 34.25, spring 0.46, stop pin 0.91, set screw 0.97 | > 0 | cad |
+| I5 | pin C 25 vs crank plates, α 7 → 139.7° | ≥ 9.71 mm | > 0 | cad |
+| I5 | pin C vs Tensioner / trigger halves / handles | 1.40 / 2.20 / 4.72 mm | > 0 | cad |
+| I8 | adjustment range at offset 0.17-0.23 | ±1.35-1.82° | was ±1.585 | assumed |
+| I8 | overtravel at the +0.23 extreme | 18.69° | ≥ 18 | assumed (TRIG-HW 20.51 nominal) |
+| I8 | mark for rest −0.67° at e 0.17 / 0.20 / 0.23 | 29.8 / 25.0 / 21.6° down | rest −0.74° creep limit | assumed |
+
+Interference (Load and Preload): new only the M2 screw in its Ø1.6 tap hole, 2.827 mm³ (modelled thread). No change
+moved any component (all 261 instances compared in both configurations). The twin's reference was updated for the
+edited parts (cad_sync record `2026-12-15_pinssimple`). The mesh set was not rebuilt: it is still blocked by other
+tasks' refusals (cam, plates, Tensioner, STOPS-CAD parts).
+
+## Files
+
+- CAD (OneDrive PX2): StopPin2x24, TriggerBlockDowel, BoltHoldArm, BoltHoldBracket, new Fasteners/M2/M2x10,
+  A. Handles, PX2; STEP of the four parts. Backup `_backups/PX2_backup_2026-12-15_PINS-SIMPLE_run2.zip` (checked).
+- Repo: `docs/cad/PINS-SIMPLE.md`, `docs/pins_simple/pins_simple.py|json`, `data/cad_snapshots/2026-12-15_PINS-SIMPLE.json`
+  (+ classification), `data/cad_sync/records/2026-12-15_pinssimple.json`, `data/cad_sync/reference.json`,
+  `data/cad_sim_deps.json` (M2x10 registered as a no-sim fastener), `docs/procurement/` (list, CSVs, Excel),
+  `docs/trigger_hw/bench_sheet.md` §3 (rest-angle rule and offset table), `docs/handoffs/TRIG-HW.md` (bush drawing
+  line annotated in place).
+
+## Decisions
+
+1. **I2 keeps the trigger halves' Ø1.0 holes.** Alternative: open them to Ø1.1 in the CAD. Why: the pin carries no
+   load, so a slightly tight hole on the wire can be opened with a drill at assembly (assembly note). This avoids
+   editing TriggerLeft and TriggerRight, which TRIG-STOCK is about to change. The new requirement this check found is
+   straightness, not fit. It goes on the list as a caliper check, with a Ø1.0 drill shank as the fallback.
+2. **I2's CAD material stays Alloy Steel.** Music wire (C85) has the same density, so the mass is unchanged. Changing
+   the material name would add a material line to the twin's guard for no gain.
+3. **I3 keeps the spec's Ø2.1 arm hole**, not a Ø2.0 hole that rocks less. Why: a drilled Ø2.0 hole can bind on a
+   max-size M2 thread (1.981), and binding would stop the arm. The ±2.6° rock is clear of every part in the CAD.
+   At the worst offset the foot still bears on the bolt shaft (contact 9° off the crown). If you want less rock,
+   drill the arm Ø2.0 and check that it turns freely on your screw.
+4. **The screw is held by threadlocker in the ear, with the head 0.2 off the arm.** Alternative: a nut on the ear's
+   outer face. Why: there is only 0.8 mm of thread past the ear, too short for a nut, and threadlocker (C02) is
+   already on the list.
+5. **I5 applies to pin C only.** The sear stop, nut stop and pin D became Ø3 x 24 dowels in STOPS-CAD (live CAD).
+   Those are cut from the 3 x 40 stock anyway, so their length is a cut, not a grind. The P11 line follows the live
+   CAD. Note for the merge: STOPS-CAD's branch rewrites the same P11 line. Its cut plan says "1 piece ground 25 -> 24
+   (pin C)", and that part becomes "as bought, 25".
+6. **I8's limit is the TRIG-HOLD rest angle (−0.67°), not the spec's "rest ≥ −1.0°".** Why: −1.0° is TRIG-HW's
+   older limit. The current bench sheet's never-past limit is 25° down = −0.67°, because creep passes 4° beyond
+   −0.74° (TRIG-HOLD). Writing −1.0° would loosen a rule TRIG-HOLD tightened.
+7. **Idea 6 (gap 4.5, stock 3-coil spring) not applied:** no stock spring found in his sources (one search). See
+   the summary.
