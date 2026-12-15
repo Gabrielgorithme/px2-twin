@@ -1,4 +1,4 @@
-# TWIN-MESH: the twin's meshes from the 12-14 CAD (sessions 1-4)
+# TWIN-MESH: the twin's meshes from the 12-14 CAD (sessions 1-6)
 
 ## Plain summary
 - **The 12-13 cam is now the twin's cam.** FE-1212's cam edit (+1.13 % mass, Gabriel approved, in his CAD) is accepted
@@ -7,13 +7,13 @@
   and **0.10 %** on p2_sized; 0.01-0.06 % at 250-400 gr; stored energy unchanged (the cam mass does not enter it).
   The tip assembly in the CAD is **69.79 g per side** (69.59 before the cam edit). That is inside the shot model's
   55-70 g band (`assumed`) but only 0.21 g below its top: the next added gram at the tip leaves the band.
-- **The mesh refresh is not finished.** The PC's Windows Application Control started blocking `cascadio` (the STEP
-  converter of the mesh pipeline) on 12-14: "DLL load failed ... An Application Control policy has blocked this file".
-  Its files date from 12-01 and have not changed; the policy did. I added a fallback that meshes the STEP with `gmsh`
-  (which still loads), and the pipeline uses it by itself when cascadio is blocked. The first full set came out right
-  (231 parts, frame check PASS, every part where the 12-12 set had it within 0.19 mm except the real CAD changes), but
-  the cams' part-map fit failed (the holes came out 0.1-0.15 mm under radius at 13 points per circle). A second run at
-  32 points per circle is in "Next steps".
+- **The mesh refresh is done (session 6).** The twin shows the 12-14 CAD, meshed with the usual tool (cascadio) again
+  after Gabriel turned Smart App Control off on 12-15: 231 parts, every part where the CAD has it (frame 0.0003 mm, cams
+  0.0003 mm). All **91 of 91** FE stress fields pass their twin checks; the limbs sit on the TPU pad (0.99-1.10 mm into
+  it) and nowhere on the retainer crown (0.000 mm); LIMB-ROOT's root and tip patches lie on the drawn 12-14 limbs (max
+  0.15 mm off). One older test line stays red on purpose (`tests/test_fe_limb.py:145`, Decision 14: CAD-TOUCH's reshaped
+  limb is 5.95 mm off the simulated beam line, which the coordinator queued as a separate check). History of the
+  blocked mesher (sessions 1-5) below.
 - **Looks:** the risers, the outer tip clamps and the cable knobs are 7075-T6 in the CAD since CAD-TOUCH. The twin now
   shows them in the 7075 shade. Strings already show Dyneema. The limb-clamp spacers are black (PLA black in the CAD;
   BOW-PAPER's black POM is not in the CAD yet).
@@ -230,13 +230,56 @@ table), cam (fit 0.0003 mm, track 0.011 mm). No screenshot (CLAUDE.md, 12-05).
 18. **Stopped on the 8 limb fields** rather than widening the root mask by the mesh tolerance, re-solving FE-LIMB on the
    CAD limb, or accepting: Gabriel's 12-15 instruction (list and stop, never accept failed checks).
 
+## Session 6 (12-15 afternoon): coordinator ruling (a) applied
+**Plain words.** The 8 failing limb stress fields were a bookkeeping edge: the row of mesh points right on the limb's
+clamp edge sat a few hundredths of a millimetre "inside" the clamp, closer than the mesher can place a point, and was
+hidden. Counting points that close as on the edge (coordinator 12-15, under Gabriel's rules) puts the twin's limb peak
+back at the FE value: **91 of 91 stress fields pass**. No stress value changed, only which points are shown.
+
+| Step | Result | Label |
+|---|---|---|
+| `tools/fe/beam.py`: root mask `s < -tol`, tip mask `s > L + tol`, tol = the mesh set's own `tessellation.tol_linear_mm` (0.05 mm, `parts.json`) | one line plus the comment with its reason; no check limit touched | |
+| re-export of the 20 limb beam fields (`scratch` driver: `export_all` with the up-to-date check forced off for beam entries only; the other 71 skipped as up to date, their files untouched) | `.vm.f16` / `.u.f16` **byte-identical** (git shows no change): only the meta (mask lists, governing vertex, check numbers) moved | simulated (beam) on CAD mesh |
+| latched E35 / E40, all four limbs (the 8 failures) | twin peak **263.3 → 267.4 MPa** (E35; FE 267.38), at s **6.04 → −0.04 mm** (Limb#3/#4: 6.07 → 0.013); diff **−1.51 → −0.01 %**; `peak_within_one_element` **false → true**; root-masked vertices 116 → 79 (#1/#2; 333 → 311 total incl. tip, tip mask unchanged 232) | simulated (beam) on CAD mesh |
+| brace / shot / dry fire, all four limbs (12 fields, passed before and after) | diff −0.82..−0.97 % → **−0.01 %**, gap 0.03-0.055 → 0.013-0.038 mm, p95 face mismatch 0.88 → 0.67 % (same clamp-edge row, now counted) | simulated (beam) on CAD mesh |
+| other 71 fields | not re-exported; unchanged | |
+| `docs/twin_mesh/field_check_vs_main.py` | **91 fields, 0 fail** (8 failed at the session-5 commit) | |
+| `tests/test_fe_limb.py tests/test_fe_export.py` | 105 passed, 4 failed: all `test_fe_limb.py:145` (Decision 14, raw CAD limb 5.95 mm off the beam line; the coordinator queued (b) separately). Line 136 (twin/beam within 1 %) passes now | |
+
+| limb-root browser test, first try | fixture error: the session server's warm-up of p2_sized hit its 600 s limit (PC at 99 % CPU from the other agents); not a finding | |
+| builds warmed with a longer limit (`scratch/warm.py`: own server, 2700 s limit, stopped by its PID) | p2_sized warm in 1210 s, p2_pick in 388 s; the answers are cached on disk | |
+| `px2_twin/web/3d/test_limb_root_twin.py::test_limb_root_twin_browser` alone | **passed**. Patch vertices to the posed 12-14 limb surface at samples 0 (return), 206 (latched), 216 (launch), all four limbs: p50 **0.024-0.030 mm** (limit 0.05), p95 / max **0.147 mm** (limits 0.25 / 1.0), 0 points over 1 mm; drawn root / tip peaks equal LIMB-ROOT's tables; 0 requests before FE (`audit_out/limb_root_twin_browser.json`) | display, on CAD mesh |
+| tip patch offset, session 5 vs now | **15.1-17.5 mm → 0.147 mm** max, with **no change to the patch code** in this session (only `tools/fe/beam.py` and the limb beam field metas changed, which the patches do not read) | |
+
+Why the tip patches needed no move: `fe_limb_root.js` already places every root / tip patch vertex through the limb's
+own drawing rule (`Animator.poseLimbPoints`: root fixed, free length on the simulated shape plus CAD-TOUCH's drawing-only
+`limbCrownOffset` (max 0.96 mm), tip rigid with the limb-tip pose), on the CAD centreline of the twin's own limb mesh. I
+checked the inputs that could move them on 12-14: the limb-tip part's CAD pose is identical in `partmap_px2_2026-12-12`
+and `_12-14` (origin (−105.6364, ±80.88) mm, ∓5.292°); the 12-14 CAD limb differs from 12-12 only at x −285..−225 mm
+(up to 3.46 mm, CAD-TOUCH's Sketch1 path), its tip end within 0.28 mm (surface-sampling noise); the twin's CAD
+centreline (emulated in Python) is 0.70 mm longer (209.997 → 210.703 mm to the tip point), which the rule absorbs in its
+own k = Lsim / Lcad. The session-5 run that measured 15-17.5 mm was made right after the mesh rebuild on a busy PC; its
+output file was not kept (the copy in `audit_out` was the 12-13 one), so its cause can no longer be read. No simulated
+number changed, and no patch placement was edited.
+
+### Decisions (session 6)
+19. **Edge tolerance = the mesh set's own `tol_linear_mm`, read from its `parts.json`** (0.05 mm on every set so far),
+   not a constant in `beam.py`: the reason for the tolerance is the mesher's placement accuracy, so it follows the set.
+   Applied to both ends (root clamp edge and tip grip): the tip mask did not change (232 vertices) on 12-14. The
+   alternatives (re-solve FE-LIMB on the CAD limb; accept the failures) were ruled out by the coordinator 12-15.
+20. **Only the beam fields re-exported**, by forcing the up-to-date check off for `beam_field` entries alone (scratch
+   driver), not `export-all --force`: the other 71 fields do not go through `beam.py`, and forcing them would re-read FE
+   results for nothing. `export-all` without force skipped all 91 (its up-to-date key does not include `beam.py`).
+21. **Tip patches left as they are.** The coordinator asked to place them through the twin's drawing transform; they
+   already are (above), and the browser test now measures them on the drawn 12-14 limb at max 0.147 mm. Changing their
+   placement to chase a failure that no longer reproduces would be tuning without evidence.
+22. **Visual check by numbers, no screenshots**, although the spec and acceptance say "screenshots": CLAUDE.md (Gabriel
+   12-05) says no pictures of what he can see in the twin himself. Each acceptance item has its number: new materials
+   (looks test, 7075 on the risers, outer tip clamps, knobs; Dyneema strings; PLA-black spacers), limb on TPU (overlap
+   table, crown 0.000 mm, TPU 0.99-1.10 mm), new cam (part-map fit 0.0003 mm, string track vs CAD rim median 0.011 mm),
+   pinned references (mesh id `px2_2026-12-14` in `index.json`, `tests/test_fe_export.py` `FINAL`, the cam record test,
+   listed old vs new in the tables above).
+
 ## Next steps
-State at the end of session 5 (12-15 12:35): cascadio mesh set, limb overlap, FE export and test pins committed.
-Waiting on Gabriel for the 8 limb latched fields (and Decision 14, same cause). After his answer:
-- **if the 0.05 mm edge tolerance:** in `tools/fe/beam.py` `root = s_v < -tol` / `tip = s_v > L + tol` with tol = the
-  set's `tol_linear` (0.05 mm), then `python -X faulthandler -u -m tools.fe export-all` (only the limb beam fields
-  re-export), `python docs/twin_mesh/field_check_vs_main.py` (all 91 pass expected), `tests/test_fe_limb.py`.
-- **if FE-LIMB re-solves on the CAD limb:** a task for FE-LIMB's owner (new keys), then export-all.
-- **limb-root browser test:** diagnose the tip patch offset (15-17.5 mm) on the 12-14 limb (LIMB-ROOT's patch placement vs
-  CAD-TOUCH's limb), then `python -m pytest px2_twin/web/3d/test_limb_root_twin.py` (~10 min, needs the browser lock).
-Then the targeted tests.
+None: the task's acceptance is met (session 6). Left for others: Decision 14 (`tests/test_fe_limb.py:145`),
+queued by the coordinator 12-15 as a check whether CAD-TOUCH's reshape changes any limb result.
