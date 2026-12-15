@@ -799,6 +799,23 @@
     "kind": "needs a task",
     "todo": "re-check the bolt seat and BOLT-VANES' fletch gaps; a mass change re-checks the shot's bolt mass against the ballistics' grain weight"
    }
+  },
+  "HK0608": {
+   "group": "cam needle bearing, drawn cup HK0608 (Fw 6 x D 10 x C 8), one per cam in A. Cam and MirrorA. Cam (BOW-CAD 12-14)",
+   "used_by": [
+    "tip assembly mass (shot_energy moving_masses_v1.json tip_assembly_total, 63 g per side, assumed)",
+    "cam bearing check (BOW-PAPER section 1: HK0608 C0 1.95 kN against the shot and dry-fire axle loads; paper, not read from the CAD)"
+   ],
+   "drift_keys": [],
+   "probes": [
+    "box"
+   ],
+   "box_axes": "xyz",
+   "recipe": {
+    "kind": "auto",
+    "run": "tip_mass",
+    "how": "sum the CAD masses of the A. Cam / MirrorA. Cam parts (now with the bearing) and compare with the twin's tip_assembly_total (63 g per side, band 55-70, assumed). The CAD bearing is a solid steel tube (3.10 g); a real HK0608 is about 2 g (assumed)."
+   }
   }
  },
  "no_sim_use": {
