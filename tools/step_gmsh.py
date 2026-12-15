@@ -135,7 +135,8 @@ def orient_flips(v: np.ndarray, f: np.ndarray, g: np.ndarray) -> np.ndarray:
 def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0.5,
                 size_max_mm: float = 20.0, size_min_mm: float = 0.2, threads: int = 1,
                 circle_points: int = 32, fine_mm: dict[str, float] | None = None,
-                tol_linear: float | None = 0.05) -> dict[str, dict]:
+                tol_linear: float | None = 0.05, curved_algorithm: int = 1,
+                curved_tol_factor: float = 0.5) -> dict[str, dict]:
     """{nauo: {"product": str, "vertices": (n,3) mm frame B, "faces": (m,3) int}} for every leaf occurrence.
 
     `fine_mm` {product: size mm}: a size cap on the curved faces (and every edge) of that product's solids only, so
@@ -187,8 +188,15 @@ def step_meshes(step: Path, occurrences: dict[str, dict], tol_angular: float = 0
                 for _, tg in gmsh.model.getEntities(dim):
                     k = _max_curvature(gmsh, dim, tg)
                     if k > 1e-6:
-                        h = math.sqrt(8.0 * tol_linear / k)
+                        # TWIN-MESH session 3: curved faces at half the tolerance and meshed with MeshAdapt. The
+                        # frontal-Delaunay (6) ignored the cap across thin curved strips: a 2 mm tall R13 wall of
+                        # SliderBody_MidPlateV2 got 6.9 mm edges (31 deg), sag 0.47 mm, and the FE display
+                        # self-check (0.1 mm) refused it at 0.27 mm. MidPlate alone: Delaunay (5) 0.154 mm,
+                        # MeshAdapt (1) 0.093 mm at the full tolerance, +4 % triangles.
+                        h = math.sqrt(8.0 * tol_linear * (curved_tol_factor if dim == 2 else 1.0) / k)
                         cap[(dim, tg)] = min(h, cap.get((dim, tg), h))
+                        if dim == 2 and curved_algorithm:
+                            gmsh.model.mesh.setAlgorithm(2, tg, curved_algorithm)
         if cap:
             gmsh.model.mesh.setSizeCallback(lambda dim, tag, x, y, z, lc: min(lc, cap.get((dim, tag), lc)))
         gmsh.model.mesh.generate(2)
