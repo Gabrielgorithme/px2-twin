@@ -111,6 +111,17 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
   the full targeted list once at the end, one pytest at a time, and to rerun a load-timed failure alone first.
   Handovers were 83 of 232 passes (median 14 min before the first edit of the next session): with a 90 min budget
   and tests filling it, raise `task_timeout_s` (150 min suggested, ceiling 180).
+- **Progress-aware test deadlines (`progress_timeout`, coord/progress-timeout 12-15; off by default).** At a
+  deadline the run itself puts on a test run (targeted tests, the retry alone, affected / quick / full suite shards and
+  their collection, the browser flake retry, the background suite's collection, the twin pre-warm) the process tree
+  (pytest and its children, headless browsers included) is watched instead of killed: CPU time up by
+  `progress_timeout_cpu_s` (5) or any new output within `progress_timeout_idle_s` (180) moves the deadline by
+  `progress_timeout_slice_s` (300), logged `timeout extended: <what> still progressing (cpu +X s, output +Y B), now
+  T s of <cap>`, up to `progress_timeout_max_factor` (2.0) x the original budget; nothing for the whole window is a
+  real timeout (`hung: no CPU or output for N s`), and reaching the cap is one too. A test run that finished only
+  thanks to an extension is added to `run2_state\load_sensitive.jsonl` (`first: "timeout"`, `extended_s`, `rc`); its
+  verdict is its own. Tests' own waits, `merge_quick_budget_s` and the slow lists are untouched. Sessions keep their
+  own `task_ceiling_s` / `stall_s`. Selftests T80 to T83.
 - **FE studies in `data/fe_fields/manifest.d/<TASK>.json`** so parallel FE tasks never edit one manifest
   (`tools.fe.manifest_entries`; a part and load case registered twice is refused).
 
