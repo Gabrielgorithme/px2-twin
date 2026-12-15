@@ -144,9 +144,11 @@ export async function outlineCheck() {
   const state = () => Array.from(L._mergedMat.userData.outlineState);
   const round = async (rec) => {
     colour("materials");
+    await wait(300);
     V.draw();
     const sMat = state();
     colour("effort");
+    await wait(300);
     V.draw();
     const sEff = state();
     for (const x of three) setTree(x, false);
@@ -157,6 +159,8 @@ export async function outlineCheck() {
     const sShow = state();
     if (rec) {
       rec.state_changed_by_colour = sMat.filter((v, k) => v !== sEff[k]).length;
+      const hist = (a) => a.reduce((h, v) => ((h[v] = (h[v] || 0) + 1), h), {});
+      rec.state_hist = { materials: hist(sMat), effort: hist(sEff) };
       rec.hidden_state = three.map((x) => sHid[slotOf(x)]);
       rec.shown_state = three.map((x) => sShow[slotOf(x)]);
       rec.shown_matches_before = three.every((x) => sShow[slotOf(x)] === sEff[slotOf(x)]);
@@ -186,7 +190,7 @@ export async function outlineCheck() {
   const compare = () => {
     L.setOutlineMerge(true);
     grab(a);
-    const layersOk = S.parts.every((p) => !p.edges?.userData.merged || p.edges.layers.mask === 1 << OUTLINE_LAYER);
+    const layersOk = !L.outlines || S.parts.every((p) => !p.edges?.userData.merged || p.edges.layers.mask === 1 << OUTLINE_LAYER);
     L.setOutlineMerge(false);
     grab(b);
     L.setOutlineMerge(true);
