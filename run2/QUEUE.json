@@ -22,7 +22,7 @@
   "python": "C:\\Users\\gabri\\.venvs\\px2-twin\\Scripts\\python.exe",
   "max_workers": 2,
   "omp_threads": 4,
-  "task_timeout_s": 5400,
+  "task_timeout_s": 9000,
   "audit_timeout_s": 2700,
   "targeted_timeout_s": 2700,
   "suite_timeout_s": 4800,
@@ -111,7 +111,11 @@
    "C:/PX2work/fe_cache/_winder_queue/req_*.json"
   ],
   "wrapup_timeout_s": 900,
-  "max_continues": 3
+  "max_continues": 3,
+  "targeted_retry_alone": true,
+  "merge_quick_budget_s": 1500,
+  "merge_frees_worker": true,
+  "merge_skip_rerun_targeted": true
  },
  "tasks": [
   {
@@ -4026,6 +4030,24 @@
     "if a real slowdown: fixed, measured before/after",
     "if noise: >=10 runs under load all within the unchanged 1.15 limit, and an injected 20 % FE-on slowdown still fails",
     "no limit in perf_baseline.json changed, test not skipped or marked flaky"
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "LIMB-RESHAPE-CHK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-MESH"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Does CAD-TOUCH's 12-14 limb reshape (root bend, max ~0.96 mm) change any limb result? Re-run what it touches at E37",
+   "spec": "run2/specs/LIMB-RESHAPE-CHK.md",
+   "acceptance": [
+    "old vs new for every limb number the design relies on (root strain vs 0.77 %, TPU press, draw curve, crown FE, dry fire)",
+    "changes over 1 % traced to their downstream results",
+    "no limit changed; labels simulated/assumed/measured"
    ],
    "effort": "high"
   }
