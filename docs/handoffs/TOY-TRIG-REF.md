@@ -146,8 +146,9 @@ rtol 1e-10, same tables).
   at every common frame time with the same events; inertia x0.5 and x2: same self-return limit (bisection on the
   2^-12 lattice, equal to the statics limit within one lattice step), same break event within the lattice, finger
   force at 20 angles within 0.1 N.
-- Energy ledger at 10 us (0.5 s random finger): energy created <= -8e-6 J (baseline), <= 4e-15 J (half-step, round
-  off). Not scored at 1 ms / 10 ms (the stepping is stable there, not accurate).
+- Energy ledger at 10 us (0.5 s random finger, finger work, friction, stops, stored, kinetic): energy created <= 0 J
+  (baseline), <= 4e-14 J (half-step, round-off); a stop takes the energy the trigger arrives with (kinetic energy
+  plus the step's work up to the stop). Not scored at 1 ms / 10 ms (the stepping is stable there, not accurate).
 
 ## After the break (acceptance 5)
 
