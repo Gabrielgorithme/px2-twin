@@ -61,6 +61,27 @@ untouched).
   together failed one same-run timing ratio, `ratio_fe_on_vs_off_max` 1.31 > 1.15, with the PC at 93-99 % CPU from
   the other agents; the default page runs none of this task's code (no toy file is even requested), and the re-run
   alone passed every gate.
+- Pre-audit run (12-15) failed the same gate again (desktop 1.1861 > 1.15). A/B on this PC, same session, same
+  harness, `test_perf.py -k harness`, only the four hooked files swapped (`animate.js`, `viewer.js`, `cycle.js`,
+  `ws_v/a/index.html`) between this branch and `main` (measured, SwiftShader, CPU ~4 % idle before start):
+
+  | Files | `fe_on_vs_off` (limit 1.15) | B / C median ms |
+  |---|---|---|
+  | branch (solo, 05:40) | 1.1512 | 213 / 245 |
+  | main (solo, 05:48) | passed (value not printed under -q) | |
+  | branch (A/B run 1) | 1.1906 | 223.5 / 266.1 |
+  | main (A/B run 1) | 2.0965 | 242.6 / 508.6 |
+  | branch (A/B run 2) | 1.1777 | 226.2 / 266.4 |
+  | main (A/B run 2) | 1.1185 (pass) | 245.6 / 274.7 |
+
+  Branch runs sit at 1.15-1.19 (and once 1.31 under load); `main` runs gave pass, 2.10 and 1.12. With 3-4 samples a
+  side the two cannot be told apart: `main` alone spans 1.12-2.10. In the branch runs the FE-off median (B) is the
+  faster one (213-226 ms vs main's 243-246), which raises the ratio, while FE-on (C) is 245-266 vs 275-509 ms. The
+  default page runs no Play code per frame: the hooks are two Animator methods never called without Play, two
+  viewer.js functions called only on entering Play, one `export` keyword and one link in a closed menu, and
+  `test_default_page_names_no_toy_file` plus the DOM check show nothing of the toy loads. Limits left untouched
+  (rule 6). If the merge run hits this gate again, a fixed-seed, longer-sample version of the same-run ratio
+  (or a run with the other agents idle) is what would separate a real 3 % shift from this PC's spread.
 
 Numbers (same in the development run and the final pytest run, p2_sized):
 
