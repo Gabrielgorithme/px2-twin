@@ -35,3 +35,6 @@ and one-off limits unchanged; the limb strain rule is not changed.
   you start; quote their results instead of re-judging them.
 
 - The sear-in-7075 rows moved to SEAR-7075B (12-14 18:40): quote its verdict, don't redo it.
+
+## Added 12-15 (coordinator, from BOW-CAD)
+BOW-CAD measured the as-built limb tip mass in the CAD: 72.89 g per side (about 73.1 g with the black POM spacers), with the HK0608 bearing now in both cam assemblies. The models assume 55-70 g and the twin reads 63 g from the CAD-01 export. When you switch to E37, also switch the limb tip mass to the as-built value (73.1 g per side), re-run the energy and bolt speed at 154 gr and 250 gr, and list old vs new (energy, speed, efficiency, peak loads that change) in your handoff. Do not change the 11 J floor or any limit; report whether 154 gr still reaches it.
