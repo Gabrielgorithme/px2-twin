@@ -176,7 +176,7 @@ as float64).
 `python -m pytest tests/test_line_endings.py px2_twin/sims/toy_dynamics/test_lever_model.py px2_twin/twin/test_toy_pack.py`
 on the final code (fresh build key): 42 collected, 42 dots, no failure, run to [100%] and the warnings summary
 (one fastapi deprecation warning); the process ended without its closing summary line (cut at exit), so the lever
-tests and line endings were run again on the cached pack: see the result block. The fixture bakes the lever pack:
+tests and line endings were run again on the cached pack: 32 collected, 32 passed, exit code 0 (this pytest setup prints no closing summary line). The fixture bakes the lever pack:
 1652 s on this PC under load, of which about 17 min was the p2_sized build itself (the build key hashes all sim
 code) and the rest the analyses (most of it the 14 draw_force calls of the held-force references).
 
