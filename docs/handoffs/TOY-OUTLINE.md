@@ -132,21 +132,27 @@ measured here.
    `discard`, no transparent fragments written).
 6. **`flat` varying for the colour** so a line's colour is exactly the uniform value, as with the per-part material.
 7. Merged path **on by default**: the picture tolerance is met in all 6 views (worst 0.020 % against 0.05 %).
-8. **The orchestrator's red at `ratio_fe_on_vs_off_max` (desktop 1.2227 > 1.15, 12-15 21:07) is load noise, not this
-   change; no code changed for it.** Measured in one headless browser, the same harness page alternated between the
-   two outline paths (`scratch/ratio_ab.py`, 12-15 21:38-21:58, CPU 57-100 %, other agents running):
+8. **The orchestrator's red at `ratio_fe_on_vs_off_max` (desktop 1.2227 > 1.15, 12-15 21:07) is a flaky timing
+   gate on a busy PC that the old per-part path fails too; no code changed for it, the limit is not touched.**
+   Measured in one headless browser per batch, the same `?perfcheck=1` page alternated between the two outline
+   paths (`scratch/ratio_ab.py`, 12-15 21:38-22:53, CPU 38-100 %, other agents running; simulated, SwiftShader):
 
-   | run | path | B (effort) median ms | C (FE stress) median ms | fe_on_vs_off |
+   | batch, run | path | B (effort) median ms | C (FE stress) median ms | fe_on_vs_off |
    |---|---|---|---|---|
-   | 0 | per part (`&outlines=parts`) | 216.9 | 219.7 | 1.013 |
-   | 1 | merged | 216.6 | 236.4 | 1.091 |
-   | 2 | merged | 227.0 | 220.7 | 0.972 |
-   | 3 | per part | 226.2 | 235.6 | 1.042 |
+   | 1, 0 | per part (`&outlines=parts`, = before) | 216.9 | 219.7 | 1.013 |
+   | 1, 1 | merged | 216.6 | 236.4 | 1.091 |
+   | 1, 2 | merged | 227.0 | 220.7 | 0.972 |
+   | 1, 3 | per part | 226.2 | 235.6 | 1.042 |
+   | 2, 0 | per part | 224.2 | 265.9 | **1.186 (would fail)** |
+   | 2, 1 | merged | 251.3 | 263.1 | 1.047 |
+   | 2, 2 | merged | 257.7 | 286.9 | 1.113 |
+   | 2, 3 | per part | 242.9 | 262.1 | 1.079 |
 
-   Mean 1.03 on both paths; the spread between two runs of the same path (0.12) is larger than any difference
-   between paths. The failing run had C at 261.9 ms against 220-236 here, with the script-time ratio at 1.07: the
-   extra time was SwiftShader's render under CPU load, as in TWIN-FE-TIME decision 14 (1.2999 red, 1.0904 on rerun)
-   and FE-MOVE3 (1.2134 on a busy PC). The limit is not touched.
+   Mean 1.080 per part, 1.056 merged; the spread within one path (0.17) is far larger than the difference between
+   paths, and the before path crossed 1.15 too. In the failing runs the extra time is SwiftShader's render of the
+   FE stress frames only (render_finish C 221-249 ms against B 181-194 ms; script ratio 1.07-1.10), as in
+   TWIN-FE-TIME decision 14 (1.2999 red, 1.0904 on rerun) and FE-MOVE3 (1.2134 on a busy PC). `test_perf.py`'s
+   harness test passed alone at 22:04 (1.071) and failed in the file run at 22:29 (1.2944) on the same code.
 
 ## Tests (12-15, MSI, one pytest at a time)
 - `tests/test_line_endings.py`: 4 passed (after fixing one CRLF JSON of mine; first run 1 failed, 3 passed).
@@ -155,3 +161,7 @@ measured here.
 - `px2_twin/web/3d/test_viewer3d.py`: 15 passed.
 - `px2_twin/web/3d/test_perf.py`: all passed, exit 0, limits and counters unedited (desktop 305 / 309 FE / 314
   orbit / 315 orbit with shadows).
+- Rework session (12-15 21:07-23:00, PC busy): `tests/test_line_endings.py` 4 passed; `test_outline_merge.py` 3
+  passed; `test_viewer3d.py` passed (exit 0); `test_perf.py` 4 passed, 1 failed: the harness test on
+  `ratio_fe_on_vs_off` 1.2944 (every count, upload and compile check in it passed: 305 / 309 / 314 draws, 0 uploads);
+  the same test run alone at 22:04 passed (1.071). See Decision 8: the per-part path fails that ratio as well.
