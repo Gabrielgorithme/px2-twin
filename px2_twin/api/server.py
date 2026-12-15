@@ -252,6 +252,20 @@ def twin_latch_geometry(build: str = DEFAULT_BUILD):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@app.get("/api/twin/toy_pack")
+def twin_toy_pack(build: str = DEFAULT_BUILD, part: str = "cocking"):
+    """TOY-TAB: Play mode's tables for the build (px2_twin.twin.toy_pack), baked once per build from its own sims and
+    cached beside the build cache. 409 with the column, its bound and its measured error when a column misses T-grid."""
+    from px2_twin.twin.toy_pack import ToyPackRefused, get_pack
+
+    try:
+        return get_pack(build, part)
+    except ToyPackRefused as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 _KNOB_EYE: dict | None = None
 
 
