@@ -66,4 +66,4 @@ for s in np.arange(1.0, np.linalg.norm(rp - cp) - 0.5, 2.0):
     rows2.append({"s": float(s), **({k: float(v) for k, v in p.items()} if p else {"A": 0.0})})
 out["midarm"] = {"from": cp.tolist(), "to": rp.tolist(), "axis": ax2.tolist(), "rows": rows2}
 for r_ in rows2[::4]: print('mid s %6.1f A %6.2f I %8.1f v %s y %s' % (r_['s'], r_['A'], r_.get('I', 0), (round(r_.get('vmin', 0), 2), round(r_.get('vmax', 0), 2)), (round(r_.get('ymin', 0), 2), round(r_.get('ymax', 0), 2))))
-json.dump(out, open('docs/toy_stop/cad_sections.json', 'w'), indent=1)
+json.dump(out, open('docs/toy_stop/cad_sections.json', 'w', newline='\n'), indent=1)
