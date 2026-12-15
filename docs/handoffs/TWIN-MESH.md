@@ -1,4 +1,4 @@
-# TWIN-MESH: the twin's meshes from the 12-14 CAD (sessions 1-2)
+# TWIN-MESH: the twin's meshes from the 12-14 CAD (sessions 1-4)
 
 ## Plain summary
 - **The 12-13 cam is now the twin's cam.** FE-1212's cam edit (+1.13 % mass, Gabriel approved, in his CAD) is accepted
@@ -128,23 +128,63 @@ drawn_cam or cad01"` 3 passed. `tests/test_twin_consistency.py` not run yet (it 
    offset, report the raw distance beside it). Somebody with the authority must pick: the same treatment here (the
    test measures `|eta|` against the re-centred line and reports the raw 5.96 mm), or keep the test and accept it red.
 
+## Session 4 (12-15 night): stopped for Gabriel
+**Plain words.** The new twin mesh is right as a picture of the 12-14 CAD (every part in place to 0.0003 mm, the limbs
+sit on the TPU and not on the retainer crown). But the meshing tool had to change on 12-14 (Windows now blocks the usual
+one, cascadio), and the stand-in (gmsh) spreads its triangle corners differently. The checks that compare each part's
+stress colours with its FE solve were all written against the old tool's mesh, and on the new mesh **54 of the twin's
+stress fields fail them** (all passed on the 12-12 mesh). The CAD did not cause this; the mesher did. Whether to accept
+failed checks is Gabriel's call (DESIGN_LOCK section 5), so I stopped.
+
+| Step | Result | Label |
+|---|---|---|
+| `twin_limb_overlap.py --offset --mesh build` on the MeshAdapt set (commit f3131c19) | p2_sized: crown **0.000 mm** on all four limbs, TPU 1.015-1.114 mm (min 0.784); p2_pick: crown **0.000 mm**, TPU 1.003-1.101 mm (min 0.782). CAD-TOUCH on the old mesh: 0 / 0.76-1.10 | simulated pose on CAD mesh |
+| `export-all -X faulthandler` | MidPlateV2 display self-check **passes** now (Decision 13 worked); then stopped at `TopCylLimbRetainer#2`: FE mesh 131.81 mm away | |
+| why | CAD-TOUCH suppressed the stray TopCylLimbRetainer-2 (it sat inside BottomCylLimbRetainer-1). The twin numbers occurrences per product in STEP order, so the right-side top retainer is `#2` on 12-14 (it was `#3`; same box to 0.02 mm). Only renumbered part between the sets; SearNeedle (2-3 mm) and IgliCoating (9.35 mm) moved by real CAD edits and carry no fields | from CAD (mesh) |
+| fix (Decision 15) | `tools/fe/twin.py` `export_all`: optional manifest key `twin_part`; FE-RISER's three `#3` entries get `twin_part: TopCylLimbRetainer#2`; the stray's three entries (fe_key 1395786afa54ec9b) are dropped; its field folder moved to `data/fe_fields/_archive/TopCylLimbRetainer_2_stray_2026-12-12` (git mv) | |
+| `export-all` again | 29 exported, 62 up to date, no error | |
+| field checks, 12-12 vs 12-14 (`peak_within_one_element`, `peak_value_within_5pct`) | **54 field files pass on 12-12 and fail on 12-14** (table below) | simulated on CAD mesh |
+
+Failing fields (12-12 diff → 12-14 diff, twin governing peak vs FE peak):
+| Family | Files | 12-14 | Why (checked on one of each) |
+|---|---|---|---|
+| limbs (beam fields) 25mm_Limb ×4 × 5 cases | 20 | value within 0.2 %, but peak vertex 1.12-1.66 mm from the beam peak (element 0.3 mm) | far more vertices (1 074 → 14 820 per limb); the limb is also CAD-TOUCH's new shape |
+| retainers Top/Bottom ×2, RearLimbHolder ×2 | 14 | −6.7 to −7.5 % (12-12: −0.4 to −1.9 %) | the nearest vertex to the FE peak is 0.40 mm away on gmsh's mesh, 0.076 mm on cascadio's: the fillet peak falls between vertices |
+| LimbClamp ×4 | 4 | +6.5 to +6.8 % (12-12: −0.02 %) | a vertex 2.14 mm from the masked blind-end corner (mask r 1.8 mm), outside FE-BOW's peak box (z_loc ≥ −7), reads 197.1 vs 184.6 MPa; cascadio had no vertex within 2.8 mm, so a surface point was sampled |
+| RiserLeft/Right latched and shot | 4 | +4.7 to **+171 %** | vertices on the pocket-floor edge between the masked flange spots (r 1.0 mm, every 30°) read 70.6 vs 26.0 MPa |
+| TriggerReleaseBlock, ArmSpacer | 2 | +19.4 %, +38.1 % | same: new vertices near a load or support patch outside the FE peak window |
+| CableKnob ×3, NutV2, PlateArm_M, Out/MirrorOutPlate moving, Tensioner dry fire | 10 | value within 5 %, peak vertex 0.4-2.3 mm off (one element) | denser mesh |
+
+Tests run (failures all from the above, none from the CAD): `tests/test_line_endings.py tests/test_cad_sync.py` 27
+passed. `tests/test_fe_bow.py tests/test_fe_riser.py tests/test_fe_cock.py tests/test_fe_trig.py tests/test_fe_export.py
+tests/test_fe_limb.py`: 14 failed: fe_bow (LimbClamp), fe_riser ×2, fe_cock, fe_trig, fe_export ×5 (`FINAL` still
+12-12, Decision 7; the three `#3` meta-part pins, Decision 15), fe_limb ×4 (line 145, Decision 14, plus the beam
+`peak_within_one_element`). `test_twin_consistency`, `test_limb_root_twin` and the visual check were not run: they would
+check a mesh that may still change.
+
+### Decisions (session 4)
+15. **Renumbered retainer: a `twin_part` key, not a renamed registry.** FE-RISER's solves, run scripts and
+   `tests/test_fe_riser.py` all name the right retainer `#3`; the key puts the field on the twin's `#2` and keeps the
+   folder and the registry name. Alternative: rename `#3` → `#2` in the registry (changes FE-RISER's test sets and its
+   solve names). Either way one test pin moves: `tests/test_fe_export.py:49` checks `meta["part"] == entry["part"]`
+   (left as it is: the next session or the coordinator decides it together with the card below).
+16. **Stopped instead of accepting or re-tuning.** Not done: loosening or redefining the peak check (rule 6), masking
+   more around the singular spots (a physics judgement of FE-BOW / FE-RISER), or coarsening gmsh until the checks pass
+   (tuning a mesh to a check). Running the mesh pipeline on Winder (cascadio may load there) needs own ssh commands
+   outside `tools/fe`'s runner, which only takes solves.
+
 ## Next steps
-State at the end of session 3 (12-15 ~02:00). Committed: winding-fixed set (bb186dee, superseded by the rerun below
-once it is committed), beam re-centring (409ed01a), MeshAdapt on curved faces (2a3e1425). The MeshAdapt set is
-committed (session-3 table, first MeshAdapt row): step 1 below is done; start at step 2. Left, in order (all with `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe`):
-1. If the 2a3e1425 set is not committed: `python -X faulthandler -u -m tools.cad_sync cosmetic --record
-   data/cad_sync/records/2026-12-14_safesource.json --date 2026-12-14` (≈ 15–20 min, background, log). Check: frame
-   check PASS, cams < 0.001 mm, unassigned 0, triangle count / GLB size (811 k / 23.4 MB before MeshAdapt), then
-   `python docs/twin_mesh/mesh_volume_check.py` (0 negative), `python -m tools.twin_cushions --mesh px2_2026-12-14
-   --build p2_pick`, `python -m px2_twin.web.3d.checks.cam_outline --mesh px2_2026-12-14`,
-   `python -m px2_twin.web.3d.checks.slider_outlines --mesh px2_2026-12-14`. Commit.
-2. `python -X faulthandler -u -m tools.fe export-all > scratch/logs/export.log` (background; ≈ 20 min to the
-   MidPlate; every line is one field). On failure it prints `FE error: ...` and exits. Check the MidPlateV2 self-check
-   passes; if a corner node is still > 0.1 mm, `scratch/mpdiag2.py` (in this worktree's scratch, may be gone) printed
-   the nodes: rebuild it from Decision 13's description. Then `tests/test_fe_export.py` with `FINAL = "px2_2026-12-14"`
-   (Decision 7) and `tests/test_fe_limb.py` (Decision 14: expect line 145 red only).
-3. `python docs/cad_touch/twin_limb_overlap.py --offset --mesh build --build p2_sized --out
-   docs/twin_mesh/limb_overlap_p2_sized.json` and `--build p2_pick` (wound set: 0.000 mm crown, 1.005–1.114 mm TPU).
-4. `px2_twin/web/3d/test_limb_root_twin.py`, `tests/test_twin_consistency.py`, `tests/test_line_endings.py
-   tests/test_cad_sync.py tests/test_twin_partmap.py`, `px2_twin/web/3d/ws_v/a/test_va_look.py`.
-5. Visual check by numbers and one screenshot (session 1 item 6), old vs new in this file.
+State at the end of session 4 (12-15 02:20): mesh set committed (be28db75), limb overlap committed (f3131c19), the
+export with Decision 15 committed after it. Waiting on Gabriel's answer to the card (cascadio vs hybrid vs re-judge).
+- **(a) cascadio allowed again:** check `python -c "import cascadio"`, then `python -X faulthandler -u -m tools.cad_sync
+  cosmetic --record data/cad_sync/records/2026-12-14_safesource.json --date 2026-12-14` (the pipeline uses cascadio by
+  itself when it loads), then mesh_volume_check, cushions, cam_outline, slider_outlines (session-1 step list), then
+  `python -X faulthandler -u -m tools.fe export-all > scratch/logs/export.log`, then
+  `python docs/twin_mesh/field_check_table.py` (every field's `check` vs HEAD) before anything else.
+- **(b) hybrid:** in the mesh pipeline, take the 12-12 cascadio triangles for every node whose product geometry and
+  placement are unchanged (bbox ≤ 0.01 mm, volume), gmsh for the rest (cams, limbs, IgliCoating, SearNeedle). Limb fields
+  still need a ruling.
+- **(c) re-judge:** each FE owner re-checks its failing fields (table above) on the 12-14 mesh.
+Then: `tests/test_fe_export.py` `FINAL = "px2_2026-12-14"` (Decision 7), the `#3` pin (Decision 15),
+`px2_twin/web/3d/test_limb_root_twin.py`, `tests/test_twin_consistency.py tests/test_line_endings.py tests/test_cad_sync.py
+tests/test_twin_partmap.py`, `px2_twin/web/3d/ws_v/a/test_va_look.py`, visual check by numbers and one screenshot.

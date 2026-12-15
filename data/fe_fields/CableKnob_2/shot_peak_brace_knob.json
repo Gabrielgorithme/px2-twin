@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "CableKnob#2",
- "mesh_set": "px2_2026-12-12",
- "glb_sha256": "eaccb1adf0314ff3a39e92401973b271e44c9fdecb1e9a80af64b8e5128b2ebb",
- "n_vertices": 1326,
+ "mesh_set": "px2_2026-12-14",
+ "glb_sha256": "15cf13fd9dffec098bb0790ade61b7c1f043fd59c08b112051f4952db99519e8",
+ "n_vertices": 1588,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "853df7cd4f977da300037fef97663bd6a9755447511735ee2c7ea03e563d4953",
+ "vertices_sha256": "f3054010c61532b16945f1f25b5048c07594032047112e1dcde4e523ddc8bb52",
  "load_case": "shot_peak_brace_knob",
  "case_group": "shot_peak",
  "load_applied": "Ts 1000 N reference along the brace cable direction of knob (b) (0.7533, -0.6577), cord bearing on the groove; M6 head as a rigid bonded seat, underside on the ear (preloaded joint); solved on the twin's own knob mesh (decision 9)",
@@ -47,9 +47,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    369,
-    1123,
-    1269
+    488,
+    1322,
+    1585
    ]
   },
   {
@@ -66,8 +66,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1124,
-    1270
+    1249,
+    1262,
+    1552
    ]
   },
   {
@@ -84,8 +85,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1125,
-    1271
+    1242,
+    1263,
+    1553
    ]
   },
   {
@@ -102,8 +104,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1126,
-    1272
+    1240,
+    1263,
+    1553
    ]
   },
   {
@@ -120,10 +123,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1126,
-    1127,
-    1272,
-    1273
+    1239,
+    1264,
+    1554
    ]
   },
   {
@@ -140,10 +142,8 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1127,
-    1128,
-    1273,
-    1274
+    1265,
+    1555
    ]
   },
   {
@@ -160,10 +160,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1128,
-    1129,
-    1274,
-    1275
+    1257,
+    1266,
+    1556
    ]
   },
   {
@@ -180,8 +179,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1129,
-    1275
+    1255,
+    1267,
+    1557
    ]
   },
   {
@@ -198,8 +198,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1130,
-    1276
+    1254,
+    1267,
+    1557
    ]
   },
   {
@@ -216,8 +217,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1131,
-    1277
+    1245,
+    1268,
+    1558
    ]
   },
   {
@@ -234,8 +236,8 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1132,
-    1278
+    1269,
+    1559
    ]
   },
   {
@@ -252,8 +254,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1133,
-    1279
+    1253,
+    1270,
+    1560
    ]
   },
   {
@@ -270,8 +273,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1134,
-    1280
+    1243,
+    1271,
+    1561
    ]
   },
   {
@@ -288,8 +292,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1135,
-    1281
+    1235,
+    1271,
+    1561
    ]
   },
   {
@@ -306,10 +311,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1135,
-    1136,
-    1281,
-    1282
+    1233,
+    1272,
+    1562
    ]
   },
   {
@@ -326,10 +330,8 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1136,
-    1137,
-    1282,
-    1283
+    1273,
+    1563
    ]
   },
   {
@@ -346,10 +348,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1137,
-    1138,
-    1283,
-    1284
+    1230,
+    1274,
+    1564
    ]
   },
   {
@@ -366,8 +367,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1138,
-    1284
+    1232,
+    1275,
+    1565
    ]
   },
   {
@@ -384,8 +386,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1139,
-    1285
+    1259,
+    1275,
+    1565
    ]
   },
   {
@@ -402,8 +405,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1140,
-    1286
+    1237,
+    1276,
+    1566
    ]
   },
   {
@@ -420,9 +424,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    370,
-    1141,
-    1287
+    489,
+    1323,
+    1586
    ]
   },
   {
@@ -439,8 +443,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    371,
-    1142
+    456,
+    1234,
+    1277
    ]
   },
   {
@@ -457,8 +462,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    372,
-    1143
+    457,
+    1261,
+    1278
    ]
   },
   {
@@ -475,8 +481,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    373,
-    1144
+    457,
+    1248,
+    1278
    ]
   },
   {
@@ -493,10 +500,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    373,
-    374,
-    1144,
-    1145
+    458,
+    1238,
+    1279
    ]
   },
   {
@@ -513,10 +519,8 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    374,
-    375,
-    1145,
-    1146
+    459,
+    1280
    ]
   },
   {
@@ -533,10 +537,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    375,
-    376,
-    1146,
-    1147
+    460,
+    1256,
+    1281
    ]
   },
   {
@@ -553,8 +556,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    376,
-    1147
+    461,
+    1258,
+    1282
    ]
   },
   {
@@ -571,8 +575,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    377,
-    1148
+    461,
+    1260,
+    1282
    ]
   },
   {
@@ -589,8 +594,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    378,
-    1149
+    462,
+    1250,
+    1283
    ]
   },
   {
@@ -607,8 +613,8 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    379,
-    1150
+    463,
+    1284
    ]
   },
   {
@@ -625,8 +631,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    380,
-    1151
+    464,
+    1251,
+    1285
    ]
   },
   {
@@ -643,8 +650,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    381,
-    1152
+    465,
+    1246,
+    1286
    ]
   },
   {
@@ -661,8 +669,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    382,
-    1153
+    465,
+    1241,
+    1286
    ]
   },
   {
@@ -679,10 +688,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    382,
-    383,
-    1153,
-    1154
+    466,
+    1236,
+    1287
    ]
   },
   {
@@ -699,10 +707,8 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    383,
-    384,
-    1154,
-    1155
+    467,
+    1288
    ]
   },
   {
@@ -719,10 +725,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    384,
-    385,
-    1155,
-    1156
+    468,
+    1252,
+    1289
    ]
   },
   {
@@ -739,8 +744,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    385,
-    1156
+    469,
+    1231,
+    1290
    ]
   },
   {
@@ -757,8 +763,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    386,
-    1157
+    469,
+    1247,
+    1290
    ]
   },
   {
@@ -775,8 +782,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    387,
-    1158
+    470,
+    1244,
+    1291
    ]
   },
   {
@@ -793,10 +801,10 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    368,
-    426,
-    1241,
-    1288
+    487,
+    536,
+    1471,
+    1584
    ]
   },
   {
@@ -813,8 +821,12 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1242,
-    1289
+    1428,
+    1441,
+    1442,
+    1481,
+    1568,
+    1569
    ]
   },
   {
@@ -831,8 +843,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1243,
-    1290
+    1429,
+    1442,
+    1443,
+    1569,
+    1570
    ]
   },
   {
@@ -849,10 +864,10 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1244,
-    1245,
-    1291,
-    1292
+    1430,
+    1431,
+    1444,
+    1571
    ]
   },
   {
@@ -869,10 +884,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1245,
-    1246,
-    1292,
-    1293
+    1432,
+    1445,
+    1446,
+    1572,
+    1573
    ]
   },
   {
@@ -889,10 +905,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1246,
-    1247,
-    1293,
-    1294
+    1433,
+    1446,
+    1447,
+    1573,
+    1574
    ]
   },
   {
@@ -909,10 +926,10 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1247,
-    1248,
-    1294,
-    1295
+    1434,
+    1435,
+    1448,
+    1575
    ]
   },
   {
@@ -929,10 +946,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1248,
-    1249,
-    1295,
-    1296
+    1436,
+    1449,
+    1450,
+    1576,
+    1577
    ]
   },
   {
@@ -949,10 +967,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1249,
-    1250,
-    1296,
-    1297
+    1437,
+    1450,
+    1451,
+    1577,
+    1578
    ]
   },
   {
@@ -969,10 +988,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1250,
-    1251,
-    1297,
-    1298
+    1438,
+    1452,
+    1579
    ]
   },
   {
@@ -989,8 +1007,12 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1252,
-    1299
+    1440,
+    1453,
+    1454,
+    1528,
+    1580,
+    1581
    ]
   },
   {
@@ -1007,8 +1029,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    1253,
-    1300
+    1427,
+    1454,
+    1455,
+    1581,
+    1582
    ]
   },
   {
@@ -1025,10 +1050,10 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    388,
-    427,
-    1254,
-    1301
+    490,
+    537,
+    1472,
+    1587
    ]
   },
   {
@@ -1045,8 +1070,12 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    389,
-    428
+    381,
+    472,
+    473,
+    493,
+    506,
+    507
    ]
   },
   {
@@ -1063,8 +1092,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    390,
-    429
+    473,
+    474,
+    494,
+    507,
+    508
    ]
   },
   {
@@ -1081,10 +1113,10 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    391,
-    392,
-    430,
-    431
+    475,
+    495,
+    496,
+    509
    ]
   },
   {
@@ -1101,10 +1133,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    392,
-    393,
-    431,
-    432
+    476,
+    477,
+    497,
+    510,
+    511
    ]
   },
   {
@@ -1121,10 +1154,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    393,
-    394,
-    432,
-    433
+    477,
+    478,
+    498,
+    511,
+    512
    ]
   },
   {
@@ -1141,10 +1175,10 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    394,
-    395,
-    433,
-    434
+    479,
+    499,
+    500,
+    513
    ]
   },
   {
@@ -1161,10 +1195,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    395,
-    396,
-    434,
-    435
+    480,
+    481,
+    501,
+    514,
+    515
    ]
   },
   {
@@ -1181,10 +1216,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    396,
-    397,
-    435,
-    436
+    481,
+    482,
+    502,
+    515,
+    516
    ]
   },
   {
@@ -1201,10 +1237,9 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    397,
-    398,
-    436,
-    437
+    483,
+    503,
+    517
    ]
   },
   {
@@ -1221,8 +1256,12 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    399,
-    438
+    431,
+    484,
+    485,
+    505,
+    518,
+    519
    ]
   },
   {
@@ -1239,8 +1278,11 @@
    ],
    "note": "edge of the rigid bonded seat that stands for the steel head (decision 2): a modelling edge, not a finite stress (revolved-profile brace two-density -7.1 %)",
    "vertices": [
-    400,
-    439
+    485,
+    486,
+    492,
+    519,
+    520
    ]
   }
  ],
@@ -1260,21 +1302,21 @@
    -34.932,
    20.631
   ],
-  "twin_vm_MPa": 46.09,
-  "twin_u": 0.167,
+  "twin_vm_MPa": 45.77,
+  "twin_u": 0.1658,
   "twin_at_B": [
-   -195.355,
-   -34.817,
-   20.669
+   -194.998,
+   -34.287,
+   20.805
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 79.13,
+  "vm_MPa": 54.46,
   "at_B": [
-   -193.33,
-   -37.112,
+   -190.496,
+   -35.399,
    18.9
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
@@ -1285,20 +1327,20 @@
  "solver": "CalculiX C3D10 via tools/fe",
  "label": "simulated",
  "check": {
-  "nearest_vertex_to_fe_peak_mm": 0.137,
-  "peak_gap_mm": 0.0,
-  "peak_surface_dist_mm": 0.0046,
+  "nearest_vertex_to_fe_peak_mm": 0.282,
+  "peak_gap_mm": 0.508,
+  "peak_surface_dist_mm": 0.0233,
   "element_size_at_peak_mm": 0.156,
-  "peak_within_one_element": true,
-  "peak_value_diff_pct": -0.81,
+  "peak_within_one_element": false,
+  "peak_value_diff_pct": -1.51,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 87,
-  "n_surface_points": 1326,
-  "max_rel_diff_pct": 0.01,
-  "p95_rel_diff_pct": 0.0,
-  "median_vertex_to_fe_mm": 0.0,
-  "max_vertex_to_fe_mm": 0.009
+  "n_matching_points": 0,
+  "n_surface_points": 1588,
+  "max_rel_diff_pct": null,
+  "p95_rel_diff_pct": null,
+  "median_vertex_to_fe_mm": 0.0001,
+  "max_vertex_to_fe_mm": 0.011
  },
  "translate_B": [
   -2.30943,
@@ -1320,20 +1362,8 @@
    "n_fe_nodes": 6477,
    "note": "support of the FE model: the stress here is an artefact of the boundary condition (faded, not hidden)",
    "vertices": [
-    368,
-    369,
-    370,
-    371,
-    372,
-    373,
-    374,
-    375,
-    376,
-    377,
-    378,
     379,
     380,
-    381,
     382,
     383,
     384,
@@ -1345,22 +1375,19 @@
     390,
     391,
     392,
-    393,
     394,
     395,
     396,
     397,
     398,
     399,
-    400,
     401,
     402,
-    403,
     404,
     405,
     406,
     407,
-    408,
+    409,
     410,
     411,
     412,
@@ -1376,6 +1403,7 @@
     422,
     423,
     424,
+    425,
     426,
     427,
     428,
@@ -1384,62 +1412,84 @@
     431,
     432,
     433,
-    434,
     435,
     436,
     437,
     438,
     439,
-    1123,
-    1124,
-    1125,
-    1126,
-    1127,
-    1128,
-    1129,
-    1130,
-    1131,
-    1132,
-    1133,
-    1134,
-    1135,
-    1136,
-    1137,
-    1138,
-    1139,
-    1140,
-    1141,
-    1142,
-    1143,
-    1144,
-    1145,
-    1146,
-    1147,
-    1148,
-    1149,
-    1150,
-    1151,
-    1152,
-    1153,
-    1154,
-    1155,
-    1156,
-    1157,
-    1158,
-    1241,
-    1242,
-    1243,
-    1244,
-    1245,
-    1246,
-    1247,
-    1248,
-    1249,
-    1250,
-    1251,
-    1252,
-    1253,
-    1254,
+    440,
+    441,
+    442,
+    443,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    536,
+    537,
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268,
     1269,
     1270,
     1271,
@@ -1463,48 +1513,138 @@
     1289,
     1290,
     1291,
-    1292,
-    1293,
-    1294,
-    1295,
-    1296,
-    1297,
-    1298,
-    1299,
-    1300,
-    1301,
-    1302,
-    1303,
-    1305,
-    1306,
-    1307,
-    1308,
-    1310,
-    1311,
-    1312,
-    1313,
-    1314,
-    1315,
-    1316,
-    1317,
-    1318,
-    1319,
-    1320,
-    1321,
     1322,
     1323,
-    1324,
-    1325
+    1441,
+    1442,
+    1443,
+    1444,
+    1445,
+    1446,
+    1447,
+    1448,
+    1449,
+    1450,
+    1451,
+    1452,
+    1453,
+    1454,
+    1455,
+    1471,
+    1472,
+    1475,
+    1476,
+    1477,
+    1479,
+    1480,
+    1482,
+    1483,
+    1484,
+    1485,
+    1486,
+    1488,
+    1489,
+    1490,
+    1491,
+    1492,
+    1493,
+    1494,
+    1495,
+    1496,
+    1497,
+    1498,
+    1499,
+    1500,
+    1502,
+    1504,
+    1505,
+    1506,
+    1507,
+    1508,
+    1509,
+    1510,
+    1511,
+    1512,
+    1513,
+    1514,
+    1515,
+    1516,
+    1517,
+    1518,
+    1519,
+    1520,
+    1521,
+    1522,
+    1523,
+    1524,
+    1525,
+    1526,
+    1527,
+    1528,
+    1529,
+    1530,
+    1532,
+    1534,
+    1535,
+    1536,
+    1537,
+    1538,
+    1539,
+    1541,
+    1542,
+    1543,
+    1544,
+    1545,
+    1547,
+    1548,
+    1549,
+    1550,
+    1551,
+    1552,
+    1553,
+    1554,
+    1555,
+    1556,
+    1557,
+    1558,
+    1559,
+    1560,
+    1561,
+    1562,
+    1563,
+    1564,
+    1565,
+    1566,
+    1568,
+    1569,
+    1570,
+    1571,
+    1572,
+    1573,
+    1574,
+    1575,
+    1576,
+    1577,
+    1578,
+    1579,
+    1580,
+    1581,
+    1582,
+    1583,
+    1584,
+    1585,
+    1586,
+    1587
    ]
   }
  ],
  "unmasked_part_max": {
-  "vm_MPa": 46.09,
+  "vm_MPa": 45.77,
   "at_B": [
-   -195.355,
-   -34.817,
-   20.669
+   -194.998,
+   -34.287,
+   20.805
   ],
-  "n_masked_vertices": 130
+  "n_masked_vertices": 196
  }
 }
