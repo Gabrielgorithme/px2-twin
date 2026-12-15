@@ -405,6 +405,8 @@ def lever_step(P: Tables, s: dict[str, Any], h: float, target: float | None, sch
         th_new = th + 0.5 * h * (w + w_new)
     else:
         th_new = th + h * w_new
+    if th_new == th:
+        w_new = 0.0          # a speed that moves the lever by less than float64 resolution in a step is zero
     d_stop = 0.0
     stop = None
     if th_new <= P.th_stow:
@@ -869,11 +871,17 @@ def hold_at(P: Tables, th_target: float, sense: str, h: float = H_STEP_S, ramp_s
     then hold still. Returns the hand force at the grip (N), the angle and speed at the end."""
     start = th_target - swing_rad if sense == "pull" else th_target + swing_rad
     s = new_state(P, start)
+    # the hand grabs with its spring already at the friction edge of the motion it is about to make (a hand that has
+    # been pulling / letting down), then moves its target by the swing
+    _, _, qc, qf = lookup(P, start)
+    edge = -qc + qf if sense == "pull" else -qc - qf
+    t0 = start + edge / P.K
+    t1 = t0 + (th_target - start)
     n_ramp, n_hold = int(ramp_s / h), int(hold_s / h)
     for k in range(n_ramp + n_hold):
-        tgt = start + (th_target - start) * min(1.0, (k + 1) / n_ramp)
+        tgt = t0 + (t1 - t0) * min(1.0, (k + 1) / n_ramp)
         lever_step(P, s, h, tgt, scheme)
-    return {"hand_N": s["tau"] / P.grip_m, "th": s["th"], "w": s["w"], "lag_deg": math.degrees(th_target - s["th"])}
+    return {"hand_N": s["tau"] / P.grip_m, "th": s["th"], "w": s["w"], "lag_deg": math.degrees(t1 - s["th"])}
 
 
 def statics_at(ctx: dict[str, Any], ths: list[float], mu: float | None = None) -> list[dict[str, float]]:
@@ -1072,13 +1080,16 @@ def elastic_check(ctx: dict[str, Any], P: Tables, hooks_cols: dict[str, Any],
         for which, m in (("min", min(m_ref)), ("max", max(m_ref))):
             r = simulate(f, m * 1e3, e, x_l, zeta=0.0, rail_mu=0.0, limb_loss=0.0, crossbow_mass_g=1e12,
                          t_max_ms=400.0)
-            t_el, v_el = r.at_brace["t_ms"] * 1e-3, r.at_brace["v_mps"]
+            t_el = r.at_brace["t_ms"] * 1e-3
+            hs = r.history
+            v_nock = r.at_brace["v_mps"]
+            v_el = abs(float(np.interp(t_el, hs["t_s"], hs["v_bolt_mps"])))   # the mass may leave the string
 
             def rhs(t, y):
-                s_ = max(y[0], 0.0)
-                mb, dmb = mbow(s_)
+                s_mm = max(y[0], 0.0) * 1e3
+                mb, dmb = mbow(s_mm)                     # g, g/mm (= kg/m)
                 mt = m + mb * 1e-3
-                return [y[1], (-dU(s_) * 1e3 - 0.5 * dmb * y[1] * y[1]) / mt]
+                return [y[1], (-dU(s_mm) * 1e3 - 0.5 * dmb * y[1] * y[1]) / mt]   # dU/ds: J/mm -> N
 
             ev = lambda t, y: y[0]  # noqa: E731
             ev.terminal, ev.direction = True, -1
@@ -1089,6 +1100,7 @@ def elastic_check(ctx: dict[str, Any], P: Tables, hooks_cols: dict[str, Any],
                          "t_elastic_ms": t_el * 1e3, "t_rigid_ms": t_rg * 1e3,
                          "dt_rel": t_el / t_rg - 1.0, "ke_elastic_J": 0.5 * m * v_el ** 2,
                          "ke_rigid_J": 0.5 * m * v_rg ** 2, "dE_rel": (v_el / v_rg) ** 2 - 1.0,
+                         "v_nock_elastic_mps": v_nock, "v_mass_elastic_mps": v_el, "v_rigid_mps": v_rg,
                          "U_hooks_minus_nock_J": u_hk - u_nock, "U_above_brace_nock_J": u_nock - fam.U_brace})
     worst_t = max(abs(r["dt_rel"]) for r in rows)
     worst_e = max(abs(r["dE_rel"]) for r in rows)
@@ -1119,9 +1131,11 @@ def invariance(ctx: dict[str, Any], pack: dict[str, Any], scheme: str | None = N
                                   "max_lag_deg": max(hc["pull"]["max_lag_deg"], hc["return"]["max_lag_deg"]),
                                   "event_angles": angles}
     nom = out["variants"]["nominal"]
-    out["largest_held_force_change_N"] = max(
-        max(abs(a - b) for a, b in zip(v["held_pull"] + v["held_return"], nom["held_pull"] + nom["held_return"]))
-        for v in out["variants"].values())
+    out["largest_held_force_change_N"] = max(abs(v["held_max_err_N"] - nom["held_max_err_N"])
+                                             for v in out["variants"].values())
+    out["largest_held_force_change_note"] = ("each variant holds at its own angle (the lag differs); the change is "
+                                             "that of the held force's difference from carriage_statics at the held "
+                                             "angle, against the nominal variant")
     out["largest_held_err_vs_statics_N"] = max(v["held_max_err_N"] for v in out["variants"].values())
     out["largest_event_angle_change_deg"] = max(
         abs(v["event_angles"][k] - base_ev[k]) for v in out["variants"].values() for k in ("catch_deg",

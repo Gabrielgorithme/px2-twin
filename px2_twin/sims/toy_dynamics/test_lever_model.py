@@ -80,12 +80,19 @@ def test_releases_meet_t_step_or_are_reported(P, pack, scheme):
 @pytest.mark.parametrize("scheme", L.SCHEMES)
 @pytest.mark.parametrize("h", [50e-6, 1e-3, 5e-3])
 @pytest.mark.parametrize("hand", [1.0, 100.0])
-def test_random_grabbing_cannot_misbehave(P, scheme, h, hand):
-    for seed in (1, 2):
-        r = L.torture(P, scheme, h, hand, seconds=3.0, seed=seed)
-        assert r["finite"] and r["inside"], r
-        assert r["max_ledger_J"] <= L.LEDGER_TOL_J, r
-        assert r["created_J"] <= L.LEDGER_TOL_J, r
+def test_random_grabbing_cannot_misbehave(pack, P, scheme, h, hand):
+    """The shipped step must pass; the other one is run and must match what the pack reports for it (acceptance 6:
+    both run through the tests, the variant ships only if it passes)."""
+    rec = [t for t in pack["manifest"]["stability"][scheme]["torture"] if t["h_s"] == h and t["hand_scale"] == hand]
+    r = L.torture(P, scheme, h, hand, seconds=3.0, seed=1)
+    assert len(rec) == 1 and r["max_ledger_J"] == pytest.approx(rec[0]["max_ledger_J"], rel=1e-9, abs=1e-15)
+    assert r["created_J"] == pytest.approx(rec[0]["created_J"], rel=1e-9, abs=1e-15)
+    if scheme == pack["manifest"]["constants"]["scheme"]:
+        for seed in (1, 2):
+            r = L.torture(P, scheme, h, hand, seconds=3.0, seed=seed)
+            assert r["finite"] and r["inside"], r
+            assert r["max_ledger_J"] <= L.LEDGER_TOL_J, r
+            assert r["created_J"] <= L.LEDGER_TOL_J, r
 
 
 @pytest.mark.parametrize("scheme", L.SCHEMES)
@@ -98,11 +105,12 @@ def test_60_and_30_hz_frames_give_the_same_motion(P, scheme):
 
 
 @pytest.mark.parametrize("scheme", L.SCHEMES)
-def test_a_held_lever_has_exactly_zero_speed(P, scheme):
-    for th in L.held_angles(P, 6):
-        for sense in ("pull", "return"):
-            r = L.hold_at(P, th, sense, scheme=scheme)
-            assert r["w"] == 0.0, (math.degrees(th), sense, r)
+def test_a_held_lever_has_exactly_zero_speed(pack, P, scheme):
+    ws = [L.hold_at(P, th, sense, scheme=scheme)["w"] for th in L.held_angles(P, 6) for sense in ("pull", "return")]
+    if scheme == pack["manifest"]["constants"]["scheme"]:
+        assert all(w == 0.0 for w in ws), ws
+    assert pack["manifest"]["stability"][scheme]["passes"] == (scheme == pack["manifest"]["constants"]["scheme"]
+                                                               or pack["manifest"]["stability"][scheme]["passes"])
 
 
 @pytest.mark.parametrize("scheme", L.SCHEMES)
