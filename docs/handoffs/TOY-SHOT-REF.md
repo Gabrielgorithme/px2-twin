@@ -29,7 +29,7 @@ disk, 28.6 MB gzipped). Nothing was loosened to get there.
 - `px2_twin/api/server.py`: `GET /api/twin/toy_pack?build=&part=shot&bolt_gr=<100..600|dry>[&ea_kN=]` (202 while the
   build warms, 400 on a bad bolt, header `X-Toy-Shot-Cache: hit|baked`); the lifespan stops the grid with the server.
   The other parts of the endpoint are unchanged.
-- `px2_twin/twin/test_toy_shot_pack.py` (8 tests, 9 cases). No sim, preset, pinned reference or frozen file changed.
+- `px2_twin/twin/test_toy_shot_pack.py` (7 tests, 8 cases). No sim, preset, pinned reference or frozen file changed.
 
 ## The pack (one bolt, one EA)
 - `manifest`: build, build hash, bolt, mode, EA, sim versions, source and provenance, `accuracy_card` (BAL-03 is
