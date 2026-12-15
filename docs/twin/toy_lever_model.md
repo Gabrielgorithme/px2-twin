@@ -39,7 +39,7 @@ same draw, reported in the pack (`elastic_check.rows[].U_hooks_minus_nock_J`).
 
 Two uniform tables on theta, selected by comparing theta with the catch angle:
 - `hooks`: catch -> rear stop, 1025 nodes (0.105 deg). String on the hooks.
-- `stow`: stowed -> catch, about 257 nodes, the cell chosen so that the stow path's junction (straight run -> arc)
+- `stow`: stowed -> catch, 259 nodes on p2_sized, the cell chosen so that the stow path's junction (straight run -> arc)
   and the catch are nodes; it may start a fraction of a cell below the stow stop (the stop is a clamp).
 
 Every node and every midpoint is solved from the sims (draw_force probes on the hooks at the node's string x,
@@ -62,7 +62,8 @@ derivative of what the step interpolates.
 5. the catch is a before/after comparison: forward, the string reaches brace and leaves the hooks, the lever keeps
    its speed and the bow keeps its own kinetic energy (ledger `E_bow`; it rings at brace, which the shot sims own);
    backward, the hooks take the string up at rest with the generalised momentum kept (ledger `E_pick`);
-6. ledger: E = 1/2 I v^2 + U against E0 + hand work - friction - stops - bow - pick-up. If a step would end with
+6. a step that does not change x (h v below one float64 ulp of theta) sets v = 0;
+7. ledger: E = 1/2 I v^2 + U against E0 + hand work - friction - stops - bow - pick-up. If a step would end with
    more energy than that budget (a first-order step can, where U is convex), its speed is scaled down to the budget
    and the difference is booked as the scheme's own loss (`E_num`). The scheme can lose energy, never create it.
 
