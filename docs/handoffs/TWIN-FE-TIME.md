@@ -260,6 +260,20 @@ three latched pins.
     and the fixed step counts of checks 8-11, which other tasks own). Left as is; re-run the merge test on a
     quieter PC. Listed as an idea for the coordinator.
 
+16. **Merge-time red at `tests/test_fe_riser.py::test_manifest_and_exported_fields_v11`: FE-RISER's own registration
+    check updated to accept the superposition mode, with stricter checks for it** (continuation 6, 12-15). The test
+    allowed only `linear` / `none` in `FE-RISER.json`; decision 1 re-registered the riser and rear-holder shot fields
+    as `superposition`, a mode the field format already defines (`tools/fe/twin.py` `VALID_SCALING_MODES`,
+    `docs/fe/CALCULIX.md` "Multi-load fields", FE-TEX spec) and that has no top-level `channel`. The assertion no
+    longer described the data this task's acceptance asks for (the riser following its loads after the shot), so it
+    was extended, not loosened: a superposition entry must have exactly two basis solves, on `limb_strain_pct` and
+    `clamp_N`, each a registered FE-RISER case with `ref_load_N` > 0, its own solve at reference weight 1 and the
+    other at 0 (so the baked picture is still the entry's own solve, as FE-RISER registered it); `linear` and `none`
+    entries keep every old check. Alternative: keep `mode: "none"` in the data and hide the basis under another key
+    (no test edit, but the format would say "not scaled" for a scaled field and every reader of `mode` in
+    `fe_fields.py`, `fe_stress.js`, `tools/fe/twin.py` would change). The rest of `tests/test_fe_riser.py` and the
+    meta-mode equality are unchanged; the file passes (13 passed, `-m "not slow"`).
+
 ## Files
 
 - `px2_twin/twin/fe_fields.py`: `fe_sample_loads` (over-travel strain), carriage-chain / range-gap rule
@@ -278,6 +292,8 @@ three latched pins.
 
 ## Tests (this branch)
 
+- Continuation 6 (decision 16, test edit only, no code or data change): `tests/test_fe_riser.py -m "not slow"`: 13
+  passed; targeted set below.
 - Continuation 5 (decision 15, no code change): `tests/test_line_endings.py tests/test_twin_consistency.py
   tools/fe/test_fe.py px2_twin/web/3d/test_fe_tex.py -k "not browser_selftest"`: 92 passed. The browser self-test
   was not re-run in this session (PC busy; clean main's page alone took >712 s, see decision 15).
