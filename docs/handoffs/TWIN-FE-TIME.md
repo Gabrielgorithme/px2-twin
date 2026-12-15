@@ -229,6 +229,20 @@ three latched pins.
     the FE self-check page, which has the same hold). Look for a user: unchanged (re-applying the same Mesh state was
     already a no-op on screen).
 
+14. **Merge-time red at `ratio_fe_on_vs_off` 1.2999: no code change, rerun passed at 1.0904** (continuation 4).
+    The orchestrator's merged run failed desktop `fe_on_vs_off` 1.2999 > 1.15 (B 189.4 / C 246.2 ms; measured, busy
+    PC). Main had moved only by BOW-CAD / play-mode docs and CAD records (no twin code, mesh or FE field), so the code
+    timed was this branch's. The extra FE-on time sat in render_finish (SwiftShader, +49 ms), not in script (+8 ms);
+    the FE-on frame draws 440 873 triangles against 315 885 with effort colours: the plate and nut display meshes
+    (lite: 29 432 / 32 158 / 6 796 triangles each), which main also draws in the shot and after it (the audit's
+    "before" column: REF, i.e. the display mesh at 1.0x). The same harness rerun alone on this branch, unchanged
+    (02:55-03:12, `scratch/ftt/perf_c4.log`): **1 passed**, `fe_on_vs_off` **1.0904** (B 233.3 / C 254.4 ms),
+    identical triangle counts. Earlier runs on this branch: 1.1486, 1.1187. PROF-CLEAN's audited record puts this
+    ratio's page-to-page swing at 0.80-1.19 on this PC, and VIEW-MESH measured clean main at 1.18-1.38 on 12-11.
+    Alternatives: draw a plate at rest on its CAD mesh instead of its display mesh (cuts triangles, but changes the
+    shading of a part and is not this branch's cost); raise the limit or lengthen the median (test edit, not
+    authorised). Left as is; making the gate steadier is listed as an idea.
+
 ## Files
 
 - `px2_twin/twin/fe_fields.py`: `fe_sample_loads` (over-travel strain), carriage-chain / range-gap rule
@@ -247,6 +261,8 @@ three latched pins.
 
 ## Tests (this branch)
 
+- Continuation 4: `px2_twin/web/3d/test_perf.py -k harness`: 1 passed, `fe_on_vs_off` 1.0904 (decision 14). No code
+  change since continuation 3.
 - Continuation 3 (after decision 13): `test_perf.py -k harness`: 1 passed (desktop fe_stress 517 calls, phone
   fe_stress 517, FE-on/off ratio 1.1187); then `tests/test_line_endings.py px2_twin/web/3d/test_fe_tex.py
   px2_twin/web/3d/test_perf.py tests/test_twin_consistency.py tools/fe/test_fe.py px2_twin/web/3d/test_view_mesh.py
