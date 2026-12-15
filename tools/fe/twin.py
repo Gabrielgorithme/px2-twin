@@ -1703,7 +1703,19 @@ def _is_up_to_date(out_dir: Path, name: str, part: str, ms: dict, entry: dict, e
         return False
     if entry.get("allowable_MPa") is not None and float(meta.get("allowable_MPa", 0)) != float(entry["allowable_MPa"]):
         return False
-    if expected_scaling is not None and not (isinstance(expected_scaling, dict) and expected_scaling.get("mode") == "moving"):
+    if isinstance(expected_scaling, dict) and expected_scaling.get("mode") == "superposition":
+        # TWIN-FE-TIME: the export adds the basis tensor files and the self-check to the scaling block; up to date when
+        # the rest matches the manifest, every tensor file is there and the self-check passed
+        got = meta.get("scaling") if isinstance(meta.get("scaling"), dict) else {}
+        added = ("tensor_f16", "dmesh_tensor_f16")
+        basis = got.get("basis") or []
+        stripped = {**{k: v for k, v in got.items() if k != "selfcheck"},
+                    "basis": [{k: v for k, v in b.items() if k not in added} for b in basis]}
+        if stripped != expected_scaling or not (got.get("selfcheck") or {}).get("pass"):
+            return False
+        if not all(b.get("tensor_f16") and (out_dir / b["tensor_f16"]).is_file() for b in basis):
+            return False
+    elif expected_scaling is not None and not (isinstance(expected_scaling, dict) and expected_scaling.get("mode") == "moving"):
         if meta.get("scaling") != expected_scaling:
             return False
     if entry.get("peak_to_nearest_vertex") == "fe_node" and (meta.get("check") or {}).get("peak_projection_mode") != "fe_node":

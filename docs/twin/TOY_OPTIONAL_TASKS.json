@@ -1,0 +1,80 @@
+{
+ "_note": "Optional Play tasks, held (coordinator 12-15): queue each when its condition in docs/twin/TOY_DECISIONS.md is met.",
+ "optional_tasks": [
+  {
+   "id": "TOY-SAFE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-TRIG",
+    "SAFE-GLUE"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/toy_dynamics/test_trigger_model.py px2_twin/web/3d/test_toy_safe.py px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_perf.py",
+   "title": "OPTIONAL, held: the cross-bolt safety in Play: a Safe / Fire switch that stops the trigger where SAFE-NEW's geometry stops it",
+   "spec": "run2/specs/TOY-SAFE.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "The safe stop angle and its tolerance band are in the trigger pack with provenance and source, derived from data or geometry (shown in the handoff), not typed; if SAFE-GLUE or TRIG-STOCK changed the geometry the current value is used and the handoff says which.",
+    "On Safe, a finger at the 45 N cap stops at the safe angle in the Python model and in the page (within T-port), the latch does not release, the finger force gauge shows the cap, and the released trigger returns to rest as TOY-TRIG-REF's model says; the same at 60 and 30 Hz frames.",
+    "The switch refuses where the bolt could not physically go in (trigger past the stop angle, rest outside the engagement window), with a marker explaining why; markers for the tolerance band and for the bolt's unmodelled motion open on click; with Play off nothing is added to the page.",
+    "Default view unchanged, test_perf.py green; docs/handoffs/TOY-SAFE.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-FE-ARM",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-FE"
+   ],
+   "tests": "tests/test_line_endings.py tools/fe/test_fe.py px2_twin/web/3d/test_toy_fe.py px2_twin/web/3d/test_fe_tex.py",
+   "title": "OPTIONAL, held for Gabriel: lever-chain stress right at every lever angle: unit-load FE bases for PlateArm, PlateArm__M, PlateMidarmV2, PlateSliderV3 and ArmSpacer, superposed by the live force's direction",
+   "spec": "run2/specs/TOY-FE-ARM.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Each of the five lever-chain parts has a basis of unit-load solves (the pin force's two in-plane components, and the hand load where the part carries it) with supports that do not depend on the lever angle, registered in data/fe_fields/manifest.d/TOY-FE-ARM.json as mode-2 tensor bases; each solve in equilibrium and converged at two mesh densities at its peak.",
+    "Superposed at the rear-stop pose's loads, each part reproduces its existing single solve's peak and field within the two solves' own convergence band; superposed at 4 other lever angles it is compared with a direct solve at that angle (peak within 3 %), and the table is in the handoff.",
+    "In Play and on the timeline the five parts use the bases (weights from the live force components); the approximate marker TOY-FE put on them is removed only where the comparison passed; the FE program limit and test_perf.py limits hold.",
+    "The effort rows for these parts are compared with the new fields at the row's own load case and any disagreement over 5 % is reported as a finding (not silently aligned).",
+    "docs/handoffs/TOY-FE-ARM.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-DRYREST",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-SHOT"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_toy_shot_pack.py px2_twin/web/3d/test_toy_shot.py tests/test_twin_ring.py",
+   "title": "OPTIONAL, held for Gabriel: a dry fire that comes to rest by physics in Play: the past-brace solved poses wired into the toy's shot tables",
+   "spec": "run2/specs/TOY-DRYREST.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "The toy shot pack's dry-fire tables extend past brace using `shot_dynamics/past_brace.py`'s solved poses as far as they are valid; the extended run reproduces DRY-PAST's first stop (beta -6.32 mm at 6.70 ms on its build) and DRY-LOADS' peaks (string half 1390 N, cable 2749 N, axle 3589 N on its build) within those studies' own stated bands, recomputed in the test.",
+    "The baked dry-fire pack is extended with that run (still the Python models' own output, replayed); Play's dry fire then plays by physics as far as the tables are valid and the display-only settle starts only after that, its marker moved accordingly.",
+    "Where the past-brace model ends is stated in the pack with the reason; the dry-fire plastic FE fields stay baked and labelled as today; the timeline's dry fire is unchanged (tests/test_twin_ring.py green).",
+    "docs/handoffs/TOY-DRYREST.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-SHOT-JS",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-SHOT"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shot_model.py px2_twin/twin/test_toy_shot_pack.py",
+   "title": "OPTIONAL, held for Gabriel (decision D9): the shot integrated in the browser, so any bolt weight plays with no wait and no server: the shot sim's equations ported and tested against the sim",
+   "spec": "run2/specs/TOY-SHOT-JS.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "A plain-Python stepper `toy_shot_step` using only exported tables (everything BAL-03's right-hand side reads: the family's columns on beta, the string mass on s, the stretch cells, constants, the latched start) reproduces `shot_dynamics.model.simulate` for 154, 250, 400 gr and dry fire: bolt speed within 0.001 m/s, exit time within 1 microsecond, every peak load and its time within 0.1 %, energy residual no worse than the sim's; any down-sampling of the family is justified by those same measures.",
+    "`toy/shot_model.js` (no DOM, no three.js) reproduces the Python stepper computed in the same test for those cases and a non-reference mass (203 gr) within the same measures, with the slack time, the separations and the end condition as the same events at the same steps; the ring-down stays the baked replay unless the same agreement is shown for it.",
+    "Speed is measured on the bare test page and with CPU throttling 5x as the phone stand-in: microseconds per step and seconds for a full launch (about 17 000 steps); the run is spread over frames or done at load-bolt time so no frame exceeds its budget; the handoff says plainly whether a phone can do it without a visible wait.",
+    "In Play a bolt weight off the baked grid then plays from the JS run and the accuracy card says which source was used; for grid weights the JS run and the baked run agree within the measures above, shown in the handoff; the baked path remains and is the default.",
+    "docs/handoffs/TOY-SHOT-JS.md with a plain summary first, the comparison table (case, quantity, sim, Python stepper, JS, difference) and ## Decisions."
+   ]
+  }
+ ]
+}

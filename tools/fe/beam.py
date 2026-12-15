@@ -23,6 +23,8 @@ import numpy as np
 from .case import FEError
 
 REPO = Path(__file__).resolve().parents[2]
+# TWIN-FE-TIME: rings within this of s 0 or s L are in the free span (pose noise 0.03 mm; twin ring spacing 7-38 mm)
+BOUNDARY_TOL_MM = 0.5
 
 
 def beam_key(state: dict, centreline: list) -> str:
@@ -115,14 +117,14 @@ def map_beam_to_twin(entry: dict, part: str, ms: dict, out_dir: Path, name: str,
     vm = np.abs(eps) / 100.0 * e_mpa
     al = float(entry["allowable_MPa"])
     u = vm / al
-    # TWIN-MESH (coordinator 12-15, under Gabriel's rules): a vertex within the mesh set's own chordal tolerance
-    # (tol_linear_mm, 0.05 mm) of the clamp edge or the tip grip is on that edge, not inside the clamp: the mesher
-    # does not place a vertex closer than that, and CAD-TOUCH's reshaped 12-14 limb puts its clamp-edge row at
-    # s -0.004..-0.039 mm, which the plain s < 0 masked (twin peak 1.5 % low, 6 mm out). No check limit changes.
-    tol_e = float(json.loads((Path(ms["dir"]) / "parts.json").read_text(encoding="utf-8"))
-                  .get("tessellation", {}).get("tol_linear_mm", 0.0)) if ms.get("dir") else 0.0
-    root = s_v < -tol_e
-    tip = s_v > L + tol_e
+    # TWIN-MESH merge: main's BOUNDARY_TOL_MM (0.5 mm, TWIN-FE-TIME) is kept; it covers TWIN-MESH's own rule (the mesh
+    # set's tol_linear_mm, 0.05 mm: CAD-TOUCH's 12-14 clamp-edge row sits at s -0.004..-0.039 mm, inside both).
+    # TWIN-FE-TIME: a vertex ring standing on an end of the free length (s 0 or L within BOUNDARY_TOL_MM) is in the free
+    # span: its value is the beam's own end value (s clipped to [0, L]), valid. Without the tolerance the ring at
+    # s = L +/- 0.03 mm fell on either side by pose noise (left limbs unmasked, mirrored right limbs masked), and the
+    # 38 mm triangle span to the next ring drew grey on the right limbs only (Gabriel 12-13: "a grey zone").
+    root = s_v < -BOUNDARY_TOL_MM
+    tip = s_v > L + BOUNDARY_TOL_MM
     masked = root | tip
     valid = ~masked
     # beam peak (exact, from the beam's own stations: top and bottom fibres)

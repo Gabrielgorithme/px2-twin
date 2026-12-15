@@ -52,6 +52,11 @@ as a custom made part."
 - **Never lower a threshold, redefine a check or edit a test to pass.** The single authorised test edit is in section 5.
 - **The twin's look is locked (Gabriel 12-09 ~21:45): "I really like the look of the Twin interface right now. Any visual change should be an option so we don't lose this."**
   - The reference is git tag `twin-look-2026-12-09` (main 94b65eb5): layout, panels, colours (Abaqus rainbow, grey #6f747c), the black theme, fonts and controls as they are there.
+  - **Browser compute (Gabriel 12-14):** "The 'no compute in the browser' rule is a bit arbitrary. The real intent is
+    'it should run smoothly on any modern laptop or phone'." The viewer may compute (interpolate baked tables, integrate
+    small models), as long as each computed number is tested against its Python source within a stated tolerance and the
+    twin runs smoothly on a modern laptop and a mid-range phone. This replaces the "viewer computes nothing" rule
+    (docs/twin/HOWTO.md, TWIN-PLAN §3.2, NORTH_STAR) for new work; existing timeline code need not change.
   - Any change to how the twin looks or is laid out ships as an **option that is off by default**: a toggle, a setting or a URL flag. With every option off, the page looks as it does at the tag.
   - New information in an existing panel stays in that panel's current style.
   - **Caveats behind a click (Gabriel 12-13, by name): "Be careful about the approximate warning, should be explained if I
@@ -65,6 +70,7 @@ as a custom made part."
   - **FE mesh default (Gabriel 12-11, by name):** "MESH should be on by default in the twin when viewing FE stress, off by default when you switch to another viewing mode. Mesh should be white or black selectable" (TWIN-GAB4).
   - **Strings round the cams and knobs, and a limb display allowable of 0.78 % (Gabriel 12-10, by name, queued 12-11):** TWIN-GAB4. The 0.78 is for the colour scale only. The limb design rule stays 0.77 % at full draw (section 2).
   - Say in the handoff which options were added and that the default view is unchanged.
+- **Play mode queued (coordinator 12-15, under Gabriel's 12-14 instruction "have Fable pick out the clever additions and move on to queuing without me unless something really needs my decision").** Fable's plan merged with Gemini Argon's (docs/twin/TOY_PLAN.md, TOY_ADOPTED.md); 17 TOY-* tasks queued, 5 optional held (docs/twin/TOY_OPTIONAL_TASKS.json). Decisions D2-D10, B1-B3, M1-M4 taken as recommended in docs/twin/TOY_DECISIONS.md: Play is an off-by-default mode, the timeline stays as it is; Play takes the trigger from the build (no toy-only rest); slow motion always shown; unmodelled cases show a marker, no invented motion; the lever-chain stress carries the quiet marker until TOY-FE-ARM. Gabriel can rename "Play" or override any of these.
 - **Never delete.** Superseded files move to an `_archive/` folder next to them. Committed files stay under 50 MB.
 - **Frozen files stay frozen:** `frozen_*`, `cad_baseline`, `2026-11-29_baseline.json`, `OneDrive\PX2\Handoff_2026-11-29`. New values go in new presets.
 - **`ops/` is Run 1's record: read it, never write it.** It holds what was learned (reports, audits, the board's acceptance lines). Use it; do not redo it.

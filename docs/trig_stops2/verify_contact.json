@@ -1,0 +1,68 @@
+{
+ "pivot_table_B": [
+  -195.4327,
+  9.5901
+ ],
+ "pivot_hw_B": [
+  -195.43266,
+  9.59015
+ ],
+ "centre_plate_top_z_rest": 13.268,
+ "cheek_top_z_rest": 18.491,
+ "first_contact_deg": {
+  "cheeks_CAD": -33.96,
+  "centre_plate_CAD": null,
+  "twin_silhouette": -33.97
+ },
+ "gap_at_-33.96": {
+  "centre_plate_to_sleeve_mm": 0.972,
+  "cheek_to_sleeve_mm": 0.0
+ },
+ "gap_at_-40.0": {
+  "centre_plate_to_sleeve_mm": 1.363,
+  "cheek_to_sleeve_mm": 0.0
+ },
+ "gap_at_-46.5": {
+  "centre_plate_to_sleeve_mm": 1.704,
+  "cheek_to_sleeve_mm": 0.0
+ },
+ "gap_at_-48.5": {
+  "centre_plate_to_sleeve_mm": 1.788,
+  "cheek_to_sleeve_mm": 0.0
+ },
+ "contact_rest_frame_B": [
+  -195.476,
+  15.927
+ ],
+ "contact_height_above_pivot_mm": 6.336,
+ "centre_plate_top_at_contact_x_rest": 12.694,
+ "centre_plate_below_contact_mm": 3.232,
+ "bare_dowel_first_contact_deg": {
+  "cheeks": -50.04,
+  "centre_plate": null
+ },
+ "y_bands": {
+  "cheek_minus_y": [
+   -5.25,
+   -3.5
+  ],
+  "centre_plate": [
+   -3.5,
+   3.5
+  ],
+  "cheek_plus_y": [
+   3.5,
+   5.25
+  ],
+  "sleeve_loaded": [
+   -5.25,
+   2.85
+  ],
+  "rib": [
+   3.25,
+   5.25
+  ],
+  "source": "CAD-D2 snapshot: cheeks part z 0..1.75 and 8.75..10.5, centre 1.75..8.75; B y = 5.25 - z"
+ },
+ "sleeve_on_cheek_width_mm": 1.75
+}

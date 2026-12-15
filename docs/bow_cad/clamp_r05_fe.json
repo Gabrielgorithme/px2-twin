@@ -1,0 +1,188 @@
+{
+ "shot_h012": {
+  "status": "ok",
+  "key": "eabc54f0fa2839a0",
+  "n_nodes": 118153,
+  "F_axle_N": 1985.0,
+  "h_blind": 0.12,
+  "ep": false,
+  "peak_vm_in_wall_box": 166.3,
+  "mem_GB": 3.962146759033203,
+  "eq_err_pct": 4.4628660954352974e-06,
+  "post": {
+   "fillet_corner": {
+    "vm_MPa": 700.2,
+    "at_loc": [
+     12.294,
+     -5.619,
+     -9.59
+    ],
+    "r_from_axis": 3.131,
+    "n": 5298
+   },
+   "corner_ball_1p5": {
+    "vm_MPa": 700.2,
+    "at_loc": [
+     12.294,
+     -5.619,
+     -9.59
+    ],
+    "r_from_axis": 3.131,
+    "n": 24479
+   },
+   "wall": {
+    "vm_MPa": 157.0,
+    "at_loc": [
+     15.11,
+     -5.593,
+     -6.696
+    ],
+    "r_from_axis": 5.547,
+    "n": 25254
+   },
+   "clamp_body": {
+    "vm_MPa": 700.2,
+    "at_loc": [
+     12.294,
+     -5.619,
+     -9.59
+    ],
+    "r_from_axis": 3.131,
+    "n": 95478
+   },
+   "max_disp_clamp_mm": 0.3371
+  },
+  "secs": 1397.1
+ },
+ "shot_h008": {
+  "status": "error",
+  "error": "the solve ran past 2400 s and was stopped (coarsen the mesh or raise timeout_s); log: C:\\PX2work\\fe_cache\\7593d18b53db7922\\bowcad_clamp_r05_shot_h008.log",
+  "secs": 2467.0
+ },
+ "shot_h012_freeend": {
+  "status": "ok",
+  "key": "e2a69f994a3d3d05",
+  "n_nodes": 118226,
+  "F_axle_N": 1985.0,
+  "h_blind": 0.12,
+  "ep": false,
+  "peak_vm_in_wall_box": 168.3,
+  "mem_GB": 3.989513397216797,
+  "eq_err_pct": 4.462866045147125e-06,
+  "post": {
+   "fillet_corner": {
+    "vm_MPa": 658.8,
+    "at_loc": [
+     12.413,
+     -5.925,
+     -9.5
+    ],
+    "r_from_axis": 3.025,
+    "n": 5186,
+    "p1_max_MPa": 173.6,
+    "p3_min_MPa": -1060.7
+   },
+   "corner_ball_1p5": {
+    "vm_MPa": 658.8,
+    "at_loc": [
+     12.413,
+     -5.925,
+     -9.5
+    ],
+    "r_from_axis": 3.025,
+    "n": 24375,
+    "p1_max_MPa": 173.6,
+    "p3_min_MPa": -1060.7
+   },
+   "wall": {
+    "vm_MPa": 155.7,
+    "at_loc": [
+     15.754,
+     -5.594,
+     -6.703
+    ],
+    "r_from_axis": 6.144,
+    "n": 25525,
+    "p1_max_MPa": 152.3,
+    "p3_min_MPa": -170.4
+   },
+   "clamp_body": {
+    "vm_MPa": 658.8,
+    "at_loc": [
+     12.413,
+     -5.925,
+     -9.5
+    ],
+    "r_from_axis": 3.025,
+    "n": 95612,
+    "p1_max_MPa": 738.3,
+    "p3_min_MPa": -1060.7
+   },
+   "max_disp_clamp_mm": 0.4845
+  },
+  "secs": 1498.5
+ },
+ "shot_h010": {
+  "status": "ok",
+  "key": "2f7fbe0c0d5ed9e8",
+  "n_nodes": 140089,
+  "F_axle_N": 1985.0,
+  "h_blind": 0.1,
+  "ep": false,
+  "peak_vm_in_wall_box": 164.4,
+  "mem_GB": 5.239219665527344,
+  "eq_err_pct": 4.462866031864079e-06,
+  "post": {
+   "fillet_corner": {
+    "vm_MPa": 700.6,
+    "at_loc": [
+     12.364,
+     -5.77,
+     -9.569
+    ],
+    "r_from_axis": 3.084,
+    "n": 8435,
+    "p1_max_MPa": 189.4,
+    "p3_min_MPa": -1244.4
+   },
+   "corner_ball_1p5": {
+    "vm_MPa": 700.6,
+    "at_loc": [
+     12.364,
+     -5.77,
+     -9.569
+    ],
+    "r_from_axis": 3.084,
+    "n": 40036,
+    "p1_max_MPa": 189.4,
+    "p3_min_MPa": -1244.4
+   },
+   "wall": {
+    "vm_MPa": 154.7,
+    "at_loc": [
+     18.982,
+     -2.63,
+     -6.847
+    ],
+    "r_from_axis": 10.339,
+    "n": 25424,
+    "p1_max_MPa": 151.4,
+    "p3_min_MPa": -176.2
+   },
+   "clamp_body": {
+    "vm_MPa": 700.6,
+    "at_loc": [
+     12.364,
+     -5.77,
+     -9.569
+    ],
+    "r_from_axis": 3.084,
+    "n": 112652,
+    "p1_max_MPa": 630.3,
+    "p3_min_MPa": -1244.4
+   },
+   "max_disp_clamp_mm": 0.3371
+  },
+  "secs": 2173.5
+ }
+}

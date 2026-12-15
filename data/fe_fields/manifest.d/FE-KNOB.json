@@ -5572,7 +5572,13 @@
    "source": "FE-KNOB (docs/fe/knob/fe_knob.py), bush_pull45",
    "scaling": {
     "mode": "none",
-    "note": "the bolt load has no twin channel (trigger pull force): baked at the 45 N pull cap; the 150 N yank is 3.335 x (handoff)"
+    "note": "the bolt load has no twin channel (trigger pull force): baked at the 45 N pull cap; the 150 N yank is 3.335 x (handoff)",
+    "unloaded_holders": [
+     "brace",
+     "carriage",
+     "nut"
+    ],
+    "unloaded_note": "TWIN-FE-TIME: the safety-stop bolt is touched only past the trigger's break; while the string is at brace, on the carriage or on the nut it carries no load (rest colour); from the release on the overtravel load is not in the sims (no data)"
    },
    "not_converged": [
     {

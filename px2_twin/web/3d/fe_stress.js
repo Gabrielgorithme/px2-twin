@@ -227,6 +227,18 @@ export const feClosedInfo = (geom, tol = FE_CLOSED_TOL, crackTol = 1e-4) => {
 function feCullBefore(renderer, scene, camera, geometry, object) {
   if (this.userData.feCull && renderer.properties.get(this).currentProgram) { this.side = THREE.FrontSide; object.onAfterRender = feCullAfter; }
 }
+// TWIN-FE-TIME: dispose the FE materials whose switch changed (three.js keeps every program a material compiled until
+// dispose), then compile their new program at once, mesh by mesh with the scene's lights, so the next frame already has
+// it and the back-face cull above applies from that frame on (no double-sided first frame after a switch).
+function feRecompile(mats) {
+  if (!mats.size) return;
+  const V = typeof window !== "undefined" ? window.PX2V : null, R = V?.S?.looks?.renderer, scene = V?.S?.looks?.scene, cam = V?.camera;
+  const ok = !!(R && scene && cam && typeof R.compile === "function");
+  const drawn = new Set(ok ? [...mats].filter((m) => R.properties.get(m).currentProgram !== undefined) : []); // compiled before: re-made now
+  for (const m of mats) m.dispose();
+  if (!drawn.size) return;
+  scene.traverseVisible((o) => { if (o.isMesh && drawn.has(o.material) && R.properties.get(o.material).currentProgram === undefined) R.compile(o, cam, scene); });
+}
 function feCullAfter(renderer, scene, camera, geometry, material) {
   if (material && material.userData?.feStress) material.side = THREE.DoubleSide;
 }
@@ -573,7 +585,9 @@ export class FEStressView {
   setEdgeAA(on) {
     this.edgeAA = !!on;
     const v = this.edgeAA && !feCheckPage() ? 1 : 0;
-    for (const m of this.mats.values()) { m.userData.fe.uFeEdgeAA.value = v; setFeDefine(m, "FE_EDGE", v === 1); }
+    const gone = new Set();
+    for (const m of this.mats.values()) { m.userData.fe.uFeEdgeAA.value = v; if (setFeDefine(m, "FE_EDGE", v === 1)) gone.add(m); }
+    feRecompile(gone);
   }
 
   // TWIN-GAB5 (Gabriel 12-12): "a display mode that shows the color relative to max stress for each part, so even the
@@ -616,6 +630,7 @@ export class FEStressView {
     const lf = this.limbFollows(node, payload, i) ? limbFieldAt(this.byPart[node], payload, i) : null;
     if (lf && lf.field === sum) return typeof uB === "number" ? uB * lf.scale * dispF : null;
     const sc = this.scaleFor(sum, i);
+    if ((sc.no_data === true || sc.status === "no_data")) return null; // TWIN-FE-TIME: no valid value at this sample
     const multi = sum.scaling?.mode === "superposition" || sum.scaling?.mode === "moving";
     if (multi && this.scaleMode === "live" && typeof sc.u_peak_live === "number") return sc.u_peak_live;
     const k = typeof sc.scale === "number" && Number.isFinite(sc.scale) ? sc.scale : 1.0;
@@ -629,13 +644,19 @@ export class FEStressView {
 
   // Legend-true colours: unlit FE colour and no tone mapping. toneMapped is part of three's program key, so turning it
   // on or off compiles each FE material once (on the switch, never per sample).
+  // TWIN-FE-TIME: a material whose switch changed is disposed, so three.js frees the variant it no longer draws (it keeps
+  // every program a material compiled until dispose): a toggled page holds the same FE programs as before the toggle
+  // (3 at a shot sample: px2-fe-1, px2-fe-1m, px2-fe-2), not one more per variant (10, then 14 after the edge toggle).
   setLegendTrue(on) {
     this.legendTrue = !!on;
+    const gone = new Set();
     for (const m of this.mats.values()) {
       m.userData.fe.uFeTrue.value = this.legendTrue ? 1 : 0;
-      setFeDefine(m, "FE_TRUE", this.legendTrue);
-      if (m.toneMapped === this.legendTrue) { m.toneMapped = !this.legendTrue; m.needsUpdate = true; }
+      let changed = setFeDefine(m, "FE_TRUE", this.legendTrue);
+      if (m.toneMapped === this.legendTrue) { m.toneMapped = !this.legendTrue; m.needsUpdate = true; changed = true; }
+      if (changed) gone.add(m);
     }
+    feRecompile(gone);
   }
 
   // Shown fields with held regions: [{ part, regions }]
@@ -807,6 +828,13 @@ export class FEStressView {
     const lf = this.scaleMode === "live" ? limbFieldAt(list, payload, sampleIdx) : null;
     if (lf?.field) return lf.field;
     const want = this.targetGroup(payload, sampleIdx);
+    // TWIN-FE-TIME: a superposed field (riser, rear limb holders: bending pair + butt push from two solves) is exact at
+    // every load state of its channels, so it beats a single-load field (whose ratio drifts off its state) in every
+    // phase of a normal shot; a dry fire keeps its own rule below
+    if (want !== "dry_fire" && this.scaleMode === "live") {
+      const sup = list.find((f) => f.scaling?.mode === "superposition" && !f.stale);
+      if (sup) return sup;
+    }
     if (want === "dry_fire" && this.scaleMode === "live") {
       // TWIN-DRYFIRE: the dry-fire fields were shown for the whole cycle at their baked peak. Now: loading phases (the
       // same loads as a normal shot) use the latched field; launch / after-shot use the dry-fire field when it scales
@@ -1206,6 +1234,14 @@ export class FEStressView {
         sc = { ...sc, scale: lf.scale, status: "follows_limb_strain", limb_strain_pct: lf.eps, key_strain_pct: lf.key,
           reason: `${sum.load_case} x ${lf.scale.toFixed(3)}: the sample's limb strain ${lf.eps.toFixed(4)} % over the solved state's ${lf.key.toFixed(4)} % (nearest solved state, TWIN-GAB5)` };
       }
+      // TWIN-FE-TIME: no valid value at this sample (the sims give no load for this field here): the part keeps its own
+      // colour and the panel says why; never the field's baked reference or the last colour
+      if ((sc.no_data === true || sc.status === "no_data")) {
+        this._restorePart(p);
+        if (p.mesh.material?.userData?.feStress && this.savedMats.has(p.node)) p.mesh.material = this.savedMats.get(p.node);
+        this._state[p.node] = { kind: "refused", summary: sum, usingDmesh: false, noData: true, scaleInfo: sc, reason: sc.reason || "no data at this sample" };
+        continue;
+      }
       // TWIN-GAB4: a display-only allowable (limbs: strain / 0.78 %, Gabriel 12-10) is the server's factor
       // allowable / display allowable on the shown u; the field's allowable_MPa and every check keep 0.77 %
       const dispF = typeof sum.u_display_factor === "number" && sum.u_display_factor > 0 ? sum.u_display_factor : 1.0;
@@ -1396,7 +1432,7 @@ export class FEStressView {
       `<div><b>Load:</b> ${loadTxt}</div>` +
       `<div><b>Scaling:</b> <span class="badge ${statusCls} fe-status">${esc(statusTxt)}</span></div>` +
       (entry?.moving ? `<div class="muted fe-mv-note">${esc(FE_MV_NOTE)}</div>` : "") +
-      `<div><b>Governing peak u:</b> <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b>${ncCount ? ` · <span class="fe-nc-note">${ncCount} singular spot(s) marked</span>` : ""}</div>` +
+      `<div><b>Governing peak u:</b> <b class="fe-peak-u" data-u="${typeof peakU === "number" ? peakU : ""}">${fmtU(peakU)}</b>${ncCount ? ` · <span class="fe-nc-note" title="${esc((sum.not_converged || []).map((x) => x.where).filter(Boolean).join("; "))}">dark grey: no valid value (${ncCount} region(s): ${esc((sum.not_converged || []).map((x) => x.beam_region || "").filter(Boolean).join(", ") || "singular spots")})</span>` : ""}</div>` +
       `</div>`;
   }
 

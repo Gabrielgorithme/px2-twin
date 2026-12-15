@@ -1,0 +1,14 @@
+{
+ "format": "px2.cad_snapshot_note",
+ "task": "BOW-CAD",
+ "date": "2026-12-14",
+ "frame": "part frames (mm, g); frame B for the bearing position in A. Cam",
+ "record": "data/cad_sync/records/2026-12-14_bowcad.json",
+ "parts": {
+  "HK0608": {"material": "Alloy Steel", "volume_mm3": 402.124, "mass_g": 3.096, "instances": ["A. Cam-1/HK0608-1", "MirrorA. Cam-3/HK0608-1"], "sub_assembly_z_mm": [-4.0, 4.0], "mates": ["Concentric (OD to cam bore, rotation locked)", "Distance 0.2 mm end face to cam outer face"]},
+  "Tensioner": {"Boss-Extrude5_D1_mm": 7.5, "Sketch10_D3_mm": 10.45, "volume_mm3": 19772.792, "mass_g": 55.562, "faces": 180},
+  "LimbClamp": {"feature": "BlindBoreCornerR0.5", "radius_mm": 0.5, "volume_mm3": 4474.239, "mass_g": 12.573, "step": "docs/fe/inputs/LimbClamp_R05.step"},
+  "LimbClampSpacer": {"material": "POM Acetal Copolymer", "appearance": "black low gloss plastic", "mass_g": 0.873}
+ },
+ "tip_assembly_g_per_side": {"cad_record_pla_spacers": [72.89, 72.88], "with_pom_spacers": 73.08, "band": [55.0, 70.0], "verdict": "outside the assumed band; reported, not redesigned (spec)"}
+}

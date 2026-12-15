@@ -22,7 +22,7 @@
   "python": "C:\\Users\\gabri\\.venvs\\px2-twin\\Scripts\\python.exe",
   "max_workers": 2,
   "omp_threads": 4,
-  "task_timeout_s": 5400,
+  "task_timeout_s": 9000,
   "audit_timeout_s": 2700,
   "targeted_timeout_s": 2700,
   "suite_timeout_s": 4800,
@@ -111,7 +111,12 @@
    "C:/PX2work/fe_cache/_winder_queue/req_*.json"
   ],
   "wrapup_timeout_s": 900,
-  "max_continues": 3
+  "max_continues": 3,
+  "targeted_retry_alone": true,
+  "merge_quick_budget_s": 1500,
+  "merge_frees_worker": true,
+  "merge_skip_rerun_targeted": true,
+  "workers_live": 4
  },
  "tasks": [
   {
@@ -3605,7 +3610,8 @@
    "deps": [
     "TRIG-STOPS",
     "TRIG-HOLD",
-    "SEAR-7075B"
+    "SEAR-7075B",
+    "TRIG-STOPS2"
    ],
    "tests": "tests/test_line_endings.py tests/test_twin_consistency.py",
    "title": "Put TRIG-STOPS' elastomer stops into the CAD: nut stop (Ø3 dowel + TPU sleeve, boss on six frame plates) and sear stop design S (stepped lobe, Ø3 dowel + TPU, pin D Ø3, stock spring cut and bent); latch rows re-run",
@@ -3654,6 +3660,415 @@
    "acceptance": [
     "Every SEAR-7075 row re-run with today's inputs, sources stated; no limit moved.",
     "Design S rows and B2 creep with 7075 compliance; plain verdict; handoff."
+   ]
+  },
+  {
+   "id": "TRIG-STOPS2",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "effort": "high",
+   "tests": "tests/test_line_endings.py",
+   "title": "Rework the sear stop (design S): the TPU sleeve meets only one 1.75 mm cheek, so it is crushed (strain 0.61-0.92 vs 0.40) at the real load; verify, redesign the contact, re-run release model and latch rows, new CAD steps",
+   "spec": "run2/specs/TRIG-STOPS2.md; docs/handoffs/SEAR-7075B.md; docs/handoffs/TRIG-STOPS.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Finding verified on the CAD export and generator (or refuted with evidence).",
+    "New sear stop meets the TPU limits with the reel floor at 408 and 600 N; release model, R1-R12, stresses at 25 000 cycles and leg reach re-run; CAD steps written; handoff with ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-TAB",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_toy_pack.py tests/test_twin_api.py",
+   "title": "Play mode, step 1 (Gabriel 12-14): the cocking tables the toy runs on, baked from the sims with a tested error, served per build",
+   "spec": "run2/specs/TOY-TAB.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "GET /api/twin/toy_pack?build=<b>&part=cocking answers for p2_sized and p2_pick with the pack format of this spec; baked from the build's own sim results, cached beside the build cache; no existing endpoint, sim output or check changes (tests/test_twin_api.py green, sims' bit-identity tests untouched).",
+    "Tables on rear-pin x cover stowed to rear stop without a gap: the hooks-held bow state (string force, Tp, Ts, axle, tip and clamp loads, strain, energy, cam angle, tip pose, 4 limb shapes, string and cable shapes) and carriage statics in BOTH friction senses (pulling and returning); the brace gap (draw 0 to 2.6 mm) and the over-travel (7 points today) are solved finely enough for T-grid.",
+    "T-grid is measured for every column against an independent solve at points that are not table nodes (a finer or offset sweep of the sim, not the table's own nodes), written into the pack's `error` entries and asserted by the test; the returning-sense statics is cross-checked by virtual work (pull and return hand forces bracket the frictionless value at every point).",
+    "The lever closure in the pack's manifest (pivot, crank, midarm, grip radius, catch/full-draw/rear-stop angles) reproduces every carriage_statics sample's lever angle and joint within 1e-9; every column carries unit, provenance and source sim with version.",
+    "docs/handoffs/TOY-TAB.md with a plain summary first, the per-column error table (bound, measured, against what), the pack's size and bake time, and ## Decisions.",
+    "The bake measures T-grid itself and refuses to serve a column over its bound (plain error naming column, bound and measured value; a test forces this with a deliberately coarse table and sees the refusal); the frictionless statics is stored as a third column beside the pulling and returning senses."
+   ]
+  },
+  {
+   "id": "TOY-SHELL",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "MAINRED-ANIM"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py px2_twin/web/3d/test_perf.py",
+   "title": "Play mode, step 2 (Gabriel 12-14): the mode's shell: an off-by-default Play mode, grabbing the lever with the mouse, a live-sample path beside the timeline, a deterministic clock and its test harness",
+   "spec": "run2/specs/TOY-SHELL.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "With `?play=1` (and from a new Play link in More > Modes) the twin enters Play: the timeline bar is replaced by a state strip of the same height, the lever can be grabbed and dragged with mouse and touch (orbit suspended during the drag, restored after), and lever, midarm and carriage follow by the closed-form linkage; the bow does not move yet and the strip says so.",
+    "Without the flag nothing changes: a test shows no toy file requested, no toy element in the DOM, `PX2V` timeline API unchanged, and test_perf.py green with its limits untouched.",
+    "The toy core (`toy/core.js`) has no DOM or three.js import, advances only by `step(n)` at a fixed substep with inputs as step-stamped events, and replays a recorded event list to a bit-identical state; a bare test page (`toy/core_test.html`) runs it headless in under 30 s through the existing harness.",
+    "Parts are placed through one contract-format live sample mutated in place and handed to the existing Animator and overlays (no second animation code path, no `usePayload` per frame); the sample validates against the cycle contract's JSON schema; the lever pose at 10 angles equals `cycle.place_rigid` within 1e-6 mm.",
+    "docs/handoffs/TOY-SHELL.md with a plain summary first, the list of hooks added to existing files (file, lines, why), the options added and the statement that the default view is unchanged, and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-LEVER-REF",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-TAB"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/toy_dynamics/test_lever_model.py px2_twin/twin/test_toy_pack.py",
+   "title": "Play mode, step 3 (Gabriel 12-14): the lever let go under load: a reduced dynamic model in Python, its error against the elastic-string equations measured, its numbers for the real bow",
+   "spec": "run2/specs/TOY-LEVER-REF.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "A 1-DOF lever model (inertia of lever, midarm, carriage and the bow's referred mass; generalised string force from the hooks curve; slot friction; the virtual hand) stepped by THE_SCHEME of this spec at 50 microseconds in `px2_twin/sims/toy_dynamics/lever_model.py`, not registered in the sim DAG, on uniform tables whose T-grid error against the sims is measured; against a tight-tolerance solution of the same equations it meets T-step for releases from 5 angles, and the step sweep (1 ms to 10 microseconds) is in the handoff.",
+    "It cannot misbehave, shown by test: random grabs and releases for 3 s with the hand 1x and 100x stiff at steps of 50 microseconds, 1 ms and 5 ms stay finite and inside the stops with the energy ledger never positive beyond 1e-6 J (the scheme may lose energy, never create it); the same scripted pull-hold-release driven through a 60 Hz and a 30 Hz frame loop gives the same catch time, stop energy and final state to T-port; a lever held still has speed exactly zero.",
+    "The rigid-string reduction is measured against the shot model's elastic-string equations with the lever's referred mass on the nock, for releases from 4 angles: arrival time and energy differences are in the handoff and the pack; if either exceeds 5 % the string's elasticity is added before hand-in (not the tolerance widened); the hook force stays positive in every run or the model says where the string leaves the hooks.",
+    "Held by the hand model after a slow pull the hand force equals carriage_statics' pulling-sense value within T-grid at 20 angles, and the returning sense when let down slowly; the hand's stiffness exceeds the steepest fall of the pull torque so the lever can be stopped anywhere, and saturating the 150 N limit past the peak runs away as it physically would (both tested).",
+    "For p2_sized the handoff gives, with a band over mu 0.1-0.3 and the inertia's uncertainty: time to the catch, grip speed, energy at the catch and at the stow stop, for releases from 45, 70, 100, 134 and 139.69 deg (the planner's estimate, 25-31 ms, 20-25 m/s, 8.5-13.6 J from full draw, confirmed or corrected; the stop itself stated as not modelled); inertias derived from the CAD mass export, shown, labelled assumed; `docs/twin/toy_lever_model.md` documents the model; docs/handoffs/TOY-LEVER-REF.md with a plain summary first and ## Decisions.",
+    "Both steps (baseline and the half-step variant of this spec) are implemented and run through the tests of acceptance 1, 2 and 4; the handoff has both step sweeps and the choice with its reason; the pack's constants carry `scheme`; the variant ships only if it passes every stability test and has the smaller T-step error.",
+    "No-self-lock, established: for mu 0.1, 0.2 and 0.3 the smallest net return torque (string minus returning-sense friction) over the loaded stroke and its angle are in the handoff and the pack, and a lever released at rest from 10 angles between the catch and the rear stop reaches the catch in the model; if some mu gives a band where the lever stays, the band's limits are reported as a finding and written in the pack (it is a result, not a failure).",
+    "Invariance test: with the inertia table scaled by 0.5 and by 2, and the hand stiffness by 0.1 and by 10, the held hand force at 20 angles stays within T-grid of carriage_statics and the catch, hand-over and stop angles do not move; the measured largest change is written in the pack for the accuracy card."
+   ]
+  },
+  {
+   "id": "TOY-OUTLINE",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_outline_merge.py px2_twin/web/3d/test_perf.py px2_twin/web/3d/test_viewer3d.py",
+   "title": "Fewer draw calls with the same picture (PERF-5's own finding, raised again by the second toy plan): the outlines of parts that never move drawn in one or two calls instead of about 200",
+   "spec": "run2/specs/TOY-OUTLINE.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "The outlines of every part whose pose is constant over the payload (computed, not listed by hand) are drawn from merged geometry; moving parts, limbs and tube-replaced parts keep their own outline; the desktop draw calls of `test_perf.py`'s scenarios fall by at least 150 (before and after counts for playback, orbit, FE on, phone size in the handoff), with `perf_baseline.json`'s limits unedited and the proposed lower ceilings stated for the coordinator.",
+    "Nothing is uploaded or compiled for it per frame or when a part's colour or visibility changes: `test_perf.py` stays green with its upload and compile counters untouched, and a new counter test flips effort colours and hides and shows three static parts while counting buffer and texture uploads (0).",
+    "The picture is the same within the tolerance fixed in this spec (6 views, at most 0.05 % of pixels differing by more than 3/255), measured by a test that renders both paths in one session; hidden parts, cut-aways, part-tree toggles, selection, `?outlines=0` and the Outlines switch behave as before (tested). If the tolerance is not met the merged path is an off-by-default option and the handoff says so first; the tolerance is not moved.",
+    "Frame time on the real GPU (`python px2_twin/web/3d/checks/perf_real.py`, quiet PC, browser lock respected) before and after, in docs/handoffs/perf_real/ and in the handoff: `draw.render` and the whole step; PERF-5's estimate of 5-6 ms is confirmed or corrected.",
+    "docs/handoffs/TOY-OUTLINE.md with a plain summary first (how many fewer draws, how many ms, is the picture the same), and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-LEVER",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-SHELL",
+    "TOY-LEVER-REF"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_lever.py px2_twin/web/3d/test_toy_shell.py px2_twin/web/3d/test_perf.py",
+   "title": "Play mode, first playable slice (Gabriel 12-14): pull the lever and the bow follows with the sims' forces; let go midway and it snaps back, in slow motion",
+   "spec": "run2/specs/TOY-LEVER.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "In Play, dragging the lever from the catch angle to the rear stop bends the limbs, turns the cams and moves the string from the pack's tables; at 20 lever angles every shared scalar and pose (string force, Tp, Ts, hand force, strain, cam angle, lever/midarm/carriage poses) equals the sims' hooks-curve value within T-grid, read back from the page.",
+    "The JS lever model (THE_SCHEME, the same step as TOY-LEVER-REF) reproduces `simulate_lever` computed in the same test, same event list, within T-port for: a slow pull to 100 deg and release, a release from full draw, a re-grab in mid flight, a slow let-down; the same script driven through the page's frame loop at 60 Hz and at 30 Hz (a test clock, not wall time) ends in the same state; a held lever does not creep or buzz (speed exactly 0); the energy ledger never shows created energy beyond 1e-6 J; the physics time per frame is measured and shown (target <= 0.2 ms on the test machine).",
+    "Releasing the lever starts slow motion (default 1/20, shown in the strip's time-scale chip, changeable); it swings back to the catch position, the string stops at brace, the lever goes on to the stow stop and rests there with the arrival energy shown and a small marker whose click explains that the stop is not modelled.",
+    "A force gauge at the grip shows the hand force now, the sims' quasi-static value at this angle and the 150 N limit, each with its provenance; the lever lags the cursor through the virtual hand (marked assumed on click); the existing hand force arrow scales live; from stowed to the catch angle the gauge reads no load and says no model exists there.",
+    "Default view unchanged (no toy request without the flag, test_perf.py green); docs/handoffs/TOY-LEVER.md with a plain summary first, the agreement table (state, quantity, Play, sim, difference), and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-PERF",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-LEVER",
+    "TOY-OUTLINE"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_perf.py px2_twin/web/3d/test_toy_lever.py px2_twin/web/3d/test_perf.py",
+   "title": "Play mode smooth on a laptop and a phone (Gabriel 12-14: 'it should run smoothly on any modern laptop or phone'): measure a Play frame on the real GPU, cut the per-frame work and the draw calls, guard it with counters",
+   "spec": "run2/specs/TOY-PERF.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "A scripted 10 s Play session (pull, hold, release, snap-back) is measured on the real GPU (`--backend d3d11`, quiet PC, desktop size) before and after: median and 95th-percentile frame interval, share of frames over 20 ms, per-stage medians (physics, live sample, parts, overlays, HUD, render); both JSON files in docs/handoffs/perf_real/ and the table in the handoff, with the GPU string and the CPU load at the time.",
+    "Target: median <= 16.7 ms and 95th percentile <= 20 ms on the RTX 3060 Laptop GPU. If it is not reached with the picture unchanged, the handoff says what was measured, what limits it and the options with their cost; the target is not redefined and no visual feature is dropped to reach it.",
+    "Per Play frame, asserted by test_toy_perf.py with counters (no milliseconds): 0 buffer or texture uploads beyond the limb and string vertex buffers, 0 shader compiles after warm-up, 0 new geometries or materials, 0 DOM mutations outside the 10 Hz read-out tick; parts that did not move are not re-placed; draw calls in Play at the phone size (390 x 844) are counted before and after, with the target of 150 reached or the handoff saying what stands in the way (static parts batched; picture unchanged).",
+    "The picture is unchanged: at 5 lever angles the limb and string vertex positions and normals after the optimisation equal the Animator's own result before it within 1e-4 mm and 1e-3 in the normal's components; timeline mode's counters and test_perf.py are untouched.",
+    "docs/handoffs/TOY-PERF.md with a plain summary first (is it smooth, in one sentence with the numbers) and ## Decisions.",
+    "`PX2V.frameTime` and the `?perf=1` Measure entry work in Play (a scripted pull-hold-release as the moving frame) and their reading is in the handoff for the desktop GPU; the handoff gives Gabriel the one link to open on his phone to read the same number there; Play's lite switch sets the existing FE detail level and pixel-ratio cap (a test checks `detailLevel()` answers `lite` when the switch is on) and adds no second mechanism."
+   ]
+  },
+  {
+   "id": "TOY-TRIG-REF",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-TAB"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/toy_dynamics/test_trigger_model.py px2_twin/twin/test_toy_pack.py",
+   "title": "Play mode, the trigger pushed back by the string (Gabriel 12-14): trigger tables from the latch sim in both friction senses, the break, the stays-where-you-leave-it band, and a reduced model of the trigger let go",
+   "spec": "run2/specs/TOY-TRIG-REF.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "`part=trigger` in the toy pack: sear, nut and string-seat poses and contact points and normals against trigger angle from rest to the break (pure geometry, one table), and the finger force as F = a(phi) + b(phi) x F_string for the pulling and the returning friction sense, with a node at every slip-sense flip; T-grid measured against `_finger_torque` at off-node angles and at 3 string forces (the affine law itself checked, not assumed).",
+    "The break angle against string force reproduces `_static_hold` on the sim's own lattice for the build's latched force and for 331, 517 and 600 N; the build's `sear_break_deg` and `peak_trigger_pull_N` are reproduced exactly; the curve and the break Play shows come from ONE of the sim's pull models (the one rule R6's hold decision uses), and the spread of the sim's models (`F_models_N`: statics, statics_cad_seat, statics_flat, legacy) is in the pack as a band.",
+    "The self-return limit is established, not assumed: the angle below which a released trigger returns to rest, and the band up to the break where friction holds it, for mu_ns 0.05-0.30 and mu_st 0.001/0.005, each compared with R6's neutral angle; the subagent's estimate (returns below about 3.05 deg, held from there to the break at 328 N) is confirmed or corrected in the handoff.",
+    "A 1-DOF trigger model stepped by THE_SCHEME at 10 microseconds (Qc = mean of the two senses, Qf = half their difference, a finger that only pushes, 0..45 N) in `px2_twin/sims/toy_dynamics/trigger_model.py` (not in the sim DAG): a slow pull reads the sim's finger force within T-grid at every angle up to the break; a release inside the band stays exactly where it was left; the return time meets T-step; random-finger torture at 10 microseconds, 1 ms and 10 ms stays finite and inside the stops; 60 Hz and 30 Hz frame loops give the same result; the inertia about the pivot is derived from the CAD export, shown, labelled assumed, with the return time from 1, 2 and 3 deg given with a band.",
+    "After the break: the nut and sear trajectories from `docs/trig_stops/release_model.py` at the build's latched force are baked as a timed replay table, labelled as a separate model not coupled to the shot; docs/handoffs/TOY-TRIG-REF.md with a plain summary first and ## Decisions.",
+    "Both steps (baseline and half-step variant) are implemented and tested; the handoff has both step sweeps and the choice; the pack's constants carry `scheme`.",
+    "Cross-check with TRIG-HOLD: for every load case of `docs/trig_hold/hold_twin.json` that can be run through the latch sim's own functions with that case's string force, friction and rest angle, a trigger released at 50 % of its creep returns to rest in the reduced model exactly when TRIG-HOLD's `held` is negative, and the break angle agrees within the sim's lattice; every case is in a table in the handoff (case, TRIG-HOLD, this model, agree or the cause); cases that cannot be reproduced are listed as not compared, with the reason, never dropped silently.",
+    "Invariance test: with the trigger inertia scaled by 0.5 and by 2 the self-return limit, the friction-held band and the break angle do not move (within the sim's lattice) and the held finger force at 20 angles stays within T-grid; the tables are baked at the build's own rest angle and no other."
+   ]
+  },
+  {
+   "id": "TOY-LATCH-TAB",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-TAB"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_toy_latch_pack.py px2_twin/twin/test_toy_pack.py",
+   "title": "Play mode, pulling the lever all the way (Gabriel 12-14: the latch catches): latch closing, the sear dropping in and the hooks-to-nut hand-over as tables on carriage travel, with the rule for turning back early",
+   "spec": "run2/specs/TOY-LATCH-TAB.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "`part=latch` in the toy pack: nut, sear, trigger and string-seat poses, contacts and the closer bushing's contact against rear-pin travel for the closing stroke and for the pull-away stroke, taken from the build's latch_contact frames; poses reproduce every frame within T-grid; the catch (sear in) and the hand-over start and end are events at the sim's own travel values.",
+    "The hand-over force split (force on the carriage falling to zero, force on the nut rising to the latched value) against travel reproduces the build's `handover` data within T-grid, and its work on the carriage (the kick the lever gets if released at the rear stop) is given in joules.",
+    "Turning back before the sear is in is established from the latch sim itself (runs that approach to several travels and reverse): either the nut pose is shown to be a function of travel alone within T-grid, or the reversal family is tabulated, or the zone is declared `no model` with its limits; the handoff says which and shows the evidence.",
+    "The rule for cocking with the trigger held pulled (the sear cannot catch) is stated from the sim's engagement geometry with its limit angle, labelled as a geometric rule; nothing in this pack is labelled as a force result while the sim's closing phase is kinematic.",
+    "docs/handoffs/TOY-LATCH-TAB.md with a plain summary first, the event table (event, travel, lever angle), and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-LATCH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-LEVER",
+    "TOY-LATCH-TAB"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_latch.py px2_twin/web/3d/test_toy_lever.py px2_twin/web/3d/test_perf.py",
+   "title": "Play mode (Gabriel 12-14): pull the lever all the way and the latch catches; the string is handed to the nut; push the lever back to stow",
+   "spec": "run2/specs/TOY-LATCH.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Pulling the lever to the rear stop closes the nut and drops the sear in at the travel TOY-LATCH-TAB gives; the nut, sear and trigger poses in the page equal `latch_state` (computed in the test) within T-grid at 20 travels in each direction; the strip's latch chip goes open, closing, latched.",
+    "Returning the lever after the catch hands the string from the hooks to the nut: the holder chip changes at the sim's travel, the force on the carriage and on the nut follow the hand-over table, the gauge falls to no load, and the bow stays at the latched state (string force equal to the build's latched value within T-state); released at the rear stop, the lever gets the hand-over's kick through the lever model and coasts.",
+    "Released before the sear is in, the lever snaps back as in TOY-LEVER with the nut following TOY-LATCH-TAB's reversal rule (or its `no model` marker); cocking with the trigger held pulled does not catch, by the stated geometric rule, with a marker.",
+    "The unloaded lever (after the hand-over, and below the catch angle) follows the hand with the gauge reading no load and a marker saying no model exists for it; pushed to 7 deg the carriage tilts into stow by stow_kinematics' samples; the state is then `cocked`; `reset('cocked')` gives the same state as cocking by hand, field by field.",
+    "Default view unchanged, test_perf.py green; docs/handoffs/TOY-LATCH.md with a plain summary first, the agreement table and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-TRIG",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-LATCH",
+    "TOY-TRIG-REF"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_toy_latch.py px2_twin/web/3d/test_perf.py",
+   "title": "Play mode (Gabriel 12-14): grab the trigger, pull it a bit and let go: the string load pushes it back; further, it stays; past the break it releases",
+   "spec": "run2/specs/TOY-TRIG.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "In Play with the bow cocked the trigger can be grabbed and dragged (mouse and touch, an enlarged hit area, orbit suspended); the sear and nut follow; at 20 trigger angles the finger force, N_ns, N_st and the poses equal the latch sim's values for the build's latched force within T-grid.",
+    "The JS trigger model (THE_SCHEME, 10 microseconds) reproduces `simulate_trigger` (computed in the same test) within T-port for: pull to 1 deg and release, pull to 2.5 deg and release, a release inside the friction-held band, a slow pull through the break, each also through the frame loop at 60 Hz and 30 Hz with the same end state; the released trigger returns to rest in slow motion where the reference says it does and stays where the reference says it stays, with a marker on the band whose click explains it (friction assumed).",
+    "A finger-force gauge shows the force now, the sim's value at this angle and the 15 N floor and 45 N cap as marks, each with provenance; the existing finger arrow scales live; with nothing latched the trigger moves against its spring alone and the gauge says so.",
+    "At the break the event log gets a `break` event carrying the full state; the nut and sear then play TOY-TRIG-REF's release replay in slow motion, marked as a separate model; from the break on nothing the user does changes the latch or the string (the trigger itself stays live against its spring); the string is NOT yet released in this task (the strip says the shot is not in this build yet) and `reset('cocked')` restores the latched state.",
+    "Default view unchanged, test_perf.py green; docs/handoffs/TOY-TRIG.md with a plain summary first, the agreement table and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-SHOT-REF",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-TAB"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/twin/test_toy_shot_pack.py px2_twin/sims/shot_dynamics/test_sim.py tests/test_twin_api.py",
+   "title": "Play mode, the shot (Gabriel 12-14: 'once the nut slips against the sear, there's no going back so it can stay fully baked'): the shot sim's own run per bolt weight, baked for replay, with the replay's error measured",
+   "spec": "run2/specs/TOY-SHOT-REF.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "`GET /api/twin/toy_pack?build=&part=shot&bolt_gr=<n|dry>` answers with a baked run of `shot_dynamics` + `ringdown.py` for that bolt at the build's EA: time-stamped samples of every quantity the timeline's shot samples carry (nock, bolt, beta, their speeds, Tp, Ts, axle, tip, clamp, cam loads, strain, energies, events: taut, separation, exit, stop peak, end), plus the sim's own headline numbers; it is the sim's output, not a re-implementation, and the shot sim is not changed.",
+    "A bolt grid (every 10 gr from 100 to 600, the three reference bolts, dry fire) is baked in the background after a build is first requested, off the request path, one process, with progress visible in the pack's manifest; any other whole-grain value is baked on first request and cached; the time and the size per bolt and for the grid are measured and in the handoff (planner's estimate: 1-2 s and about 30 kB per bolt, 5 minutes and 1.5 MB per build).",
+    "A plain-Python `replay(pack, t)` (cubic Hermite on quantities that carry their rate, linear otherwise, events at their exact stored times; written to be ported line by line) reproduces the sim's full-rate history between the stored samples: bolt and nock position within 0.01 mm, speeds within 0.01 m/s, every load within 0.1 % of its peak, every peak and its time exactly as stored; the stored sample spacing is chosen from that measurement, not assumed (planner: every 4th of the 50 microsecond samples gave 0.0002 mm on bolt position).",
+    "Shapes (limbs, string, cables, cam, tip, axle poses) during the shot come from a 1-D bow table on beta from the same family the shot sim reads, checked against the timeline's shot samples within T-state; past brace the timeline's own rule (brace limb shape held, poses follow) is reproduced and marked; the dry-fire run ends where the sim's does and the pack says what is not modelled after it.",
+    "docs/handoffs/TOY-SHOT-REF.md with a plain summary first, the replay-error table, sizes and bake times, and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-SHOT",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-SHOT-REF",
+    "TOY-TRIG"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shot.py px2_twin/web/3d/test_toy_trigger.py px2_twin/web/3d/test_perf.py",
+   "title": "Play mode (Gabriel 12-14): past the break the shot fires, replayed from the shot sim's own run for that bolt; ring-down; everything comes to rest; dry fire honest",
+   "spec": "run2/specs/TOY-SHOT.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "In Play, cocked, lever stowed, a bolt loaded: pulling the trigger through the break starts the baked shot for the chosen bolt; the bolt, string, cams and limbs move by `replay` in slow motion (default 1/400, easing to 1/20 through the ring-down, the factor always shown and changeable); the HUD's shot numbers (bolt speed now and at exit, energy, efficiency, time since release, Tp, Ts, axle and tip loads now and at their peak) come from the pack with provenance `simulated`, basis `shot_dynamics, replayed`.",
+    "The JS `replay` equals the Python `replay` (computed in the same test) within 1e-9 relative at 200 times across launch and ring-down for 154, 250, 400 gr and dry fire; Play against the timeline: exit speed, exit time and peak loads equal the server timeline's (same build, bolt and EA, fetched in the test) exactly as stored, and at 10 shot times the sample's scalars agree within T-state; the known seam at release (draw_force's latched state against the shot's start: 0.268 mm of string, 0.89 deg of cam) is blended inside the sim's own slack interval and marked as today, not hidden.",
+    "Bolt weights on the baked grid start with no wait; another whole-grain value shows `computing` once, then is kept; the pack for the selected bolt is fetched when the bolt is loaded, never at the break; nothing is interpolated between bolt weights (a test loads 203 gr and checks the pack is its own run).",
+    "No bolt loaded gives a dry fire: today's warning chip, the run to the model's valid end, then a display-only settle to rest carrying a marker whose click says the bow's motion after that point is not modelled; with the carriage still in the string's path the shot does not start and a marker says no model exists for that case; after any shot the state settles to `rest, uncocked` (nut open, sear and trigger where the sim leaves them; the trigger stays live against its spring throughout) and the lever can cock again without a reset.",
+    "Default view unchanged, test_perf.py green; docs/handoffs/TOY-SHOT.md with a plain summary first, the agreement table and ## Decisions.",
+    "The \"Load bolt\" control follows the timeline's own rule: enabled only when cocked and the stow table's clearance at the current lever position is at least `BOLT_SHAFT_R_MM`, both read from the pack (not typed into the page); a test steps the returning lever through 10 positions and compares the control's state with the rule computed in the test; when disabled a quiet marker explains why on click."
+   ]
+  },
+  {
+   "id": "TOY-LOADS",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-LEVER",
+    "TWIN-REVIEW-FIX"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_loads.py px2_twin/web/3d/test_effort.py",
+   "title": "Play mode, displays follow the live state (Gabriel 12-14): effort colours, effort rows and their markers evaluated live from the loads you hold",
+   "spec": "run2/specs/TOY-LOADS.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "A JS evaluation of the effort rows (`u = k x |load|^n / allowable`, the rows table the payload already ships) reproduces the server's effort block at EVERY sample of the timeline for p2_sized and p2_pick_strbal when fed that sample's loads: every row's stress, u and validity equal within 1e-9 relative; rows that never answer on a sample (design-case rows) stay unanswered.",
+    "Which rows apply is decided by contact state (holder, latch, shot running, dry fire), not by a phase name; the mapping is tested to select the same rows as the server's phase gating at every timeline sample, and its table is in the handoff.",
+    "In Play the part colours (mode now and mode peak-since-reset), the Effort legend list, the part panel's rows and the part tree tags follow the live load vector; `no model` and `no value here` greys behave as today (a missing load is grey, never zero).",
+    "During free flight (lever snap-back, shot) the loads fed to the rows are the dynamic model's own internal loads where the model gives them, and where it does not (for example the slot normals during a snap-back) the row shows `no value here` or a marked statics value, as the handoff's table states row by row; no row is fed a load its model does not produce.",
+    "Timeline mode's effort display is untouched (test_effort.py green); docs/handoffs/TOY-LOADS.md with a plain summary first, the row-by-row table and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-FE",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-LOADS",
+    "TWIN-FE-TIME",
+    "TWIN-REVIEW-FIX"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_fe.py px2_twin/web/3d/test_fe_tex.py px2_twin/web/3d/test_perf.py",
+   "title": "Play mode, stress colours follow the live loads (Gabriel 12-14): the FE fields scaled, superposed and moved by the state you hold, with the same shaders",
+   "spec": "run2/specs/TOY-FE.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "The server's load-to-uniform maths is ported to JS (linear scale with its ratio check and unloaded rules, moving-load pins with the lever-pivot loads, superposition weights) and reproduces the server's `scales` entry for every FE field at EVERY timeline sample when fed that sample's loads: scale, weights, pins (station and force), status and reason equal (1e-6 on numbers).",
+    "Which field group applies (latched / shot / dry fire, the limb state, the rear-stop state) is chosen from contact state, tested to pick the same field as the phase rules at every timeline sample; the table is in the handoff.",
+    "In Play the stress colours follow the lever, the latch, the trigger and the replayed shot with no shader program added, no upload and no compile per frame (test_perf.py limits and a Play counter test); the panel's u numbers come from the JS equivalent of `u_peak_live` and equal the server's at timeline samples (exact for linear fields, within the stated bound for superposed and moving ones).",
+    "Every FE part is listed in the handoff with how it follows a live state: follows (linear), follows (moving load), follows (superposed), baked (does not follow, as today), or NOT direction-true away from its solved pose (the lever-chain parts PlateArm, PlateArm__M, PlateMidarmV2, PlateSliderV3, ArmSpacer); the last group carries the quiet approximate marker in Play with the explanation on click, and nothing is added to the default view.",
+    "Timeline mode's FE display is untouched (test_fe_tex.py green); docs/handoffs/TOY-FE.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-ACC",
+   "tier": 3,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-SHOT",
+    "TOY-LOADS"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_accuracy.py tests/test_twin_consistency.py",
+   "title": "Play mode, the accuracy readout on click and the proof that Play agrees with the timeline (Gabriel 12-14: preserving physical and scientific accuracy)",
+   "spec": "run2/specs/TOY-ACC.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "One agreement test walks Play through the whole cycle and, at every timeline sample whose state Play can reach (draw on the hooks curve, latched, trigger angles, shot times at the same bolt and EA, ring-down to 20 ms), compares EVERY scalar, pose and force the two share: all within T-state where holder and model are the same; every exception is in a table in the handoff with its size and its cause (at least: the draw phase's hooks curve against the timeline's nut-seat curve), and the test fails on any difference not in that table.",
+    "A small chip in the state strip opens the accuracy card: for the current state, each model in use (table / reduced model / replay / assumption), its source sim and version, its tested bounds (T-grid, T-port, T-step, reduced-against-full), the physics time per frame measured on this device read from the pack, whether the state is inside the model's valid range, the integrator step, and the live energy ledger with its residual; everything in the card is read from the pack's manifest or the live state, none of it typed into the page.",
+    "Every Play number shown anywhere (gauge, HUD, strip, effort, FE panel) is listed by `PX2V.toy.readouts()` with value, unit, provenance, basis and source, and a test checks the list against the DOM: no number on screen without an entry, no entry without a provenance; no value is labelled measured unless it comes from the build's measured inputs, and the word validated appears nowhere.",
+    "Markers: every assumption active in the current state (virtual hand, stop not modelled, unloaded lever, latch kinematic rule, friction-held band, release replay not coupled, dry-fire settle, lever-chain stress not direction-true, BAL-03 upper estimate) shows one quiet marker at its place with the explanation on click, and the test enumerates states and checks the marker set; with Play off the page has none of it.",
+    "docs/handoffs/TOY-ACC.md with a plain summary first (how far Play is from the full sims, in his words, with the three or four numbers that matter), the exception table, the marker table, and ## Decisions; `docs/twin/HOWTO.md` gains a short Play section.",
+    "The card's lever and trigger entries show the invariance result and the `scheme` read from the pack (a test changes the pack's value and sees the card follow), in words Gabriel can read: held values come from the sims' statics, assumed inertias only change the speed of the motion."
+   ]
+  },
+  {
+   "id": "TOY-2D",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-SHOT"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_2d.py px2_twin/web/3d/test_ws2d.py",
+   "title": "Play mode, the 2D views follow your hand (Gabriel 12-14): the trigger, carriage, cam and linkage sections and a live dot on the force curves",
+   "spec": "run2/specs/TOY-2D.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "In Play the 2D sections (trigger section, carriage, pin, cam, top, linkage) draw the live state: at 10 states their part poses equal the 3D view's within 0.01 mm and 0.01 deg, read from both.",
+    "The draw-force, hand-force and limb-strain plots show the sims' curve as today plus a live dot at the current draw; during a snap-back or a shot the dot leaves the static curve where the dynamic model says so and a trail shows the path since the last reset; the tension and bolt-speed plots fill live during a shot; the latch-contact plot against trigger angle shows the live finger force with the hold limit marked.",
+    "Read-outs and the contour that are bound to a timeline index are either fed from the live sample or hidden in Play with nothing left stale; a test finds no element showing a timeline-sample value while Play is on.",
+    "No per-frame DOM rebuild: sections update in place and plots redraw only their cursor layer (counter test); timeline mode and the three layouts (a, b, c) are unchanged with Play off (test_ws2d.py green).",
+    "docs/handoffs/TOY-2D.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "TOY-POLISH",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-SHOT",
+    "TOY-PERF"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_polish.py px2_twin/web/3d/test_toy_shot.py px2_twin/web/3d/test_twin11.py",
+   "title": "Play mode, finishing (Gabriel 12-14): touch and the phone layout, keyboard, reset and start points, a first-use hint, session replay, the how-to",
+   "spec": "run2/specs/TOY-POLISH.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "On a phone-sized touch page (390 x 844, the existing emulation) the lever and the trigger can be grabbed, dragged and released with one finger while one-finger orbit still works off the parts; hit areas are at least 44 px; the state strip and gauges fit the one-column layout; the same Play self-test passes at desktop and phone size.",
+    "Reset and the start points (rest, cocked, ready) are in the strip; keyboard: Escape releases a held part, R resets, the existing timeline keys do nothing in Play and work again after leaving; leaving and re-entering Play restores the timeline exactly where it was.",
+    "A first-use hint (one line near the lever, gone after the first grab, never shown again in that browser, absent with Play off) and grab affordances (cursor, the existing outline) in the existing style; no new colour, font or always-visible text.",
+    "A Play session can be saved and replayed from its event list and reproduces the same final state bit for bit in the same browser (test); a link carries a start point and settings but no personal data.",
+    "README.md of the 3D viewer and docs/twin/HOWTO.md describe Play (URL flag, controls, what each marker means, how to run its tests); docs/handoffs/TOY-POLISH.md with a plain summary first, the options added, the statement that the default view is unchanged, and ## Decisions.",
+    "Haptic tick: off by default; with `?haptic=1` on a device that has `navigator.vibrate`, the catch and the break each call it once (test with a stub), and never on a device without it or with the option off."
+   ]
+  },
+  {
+   "id": "PERF-FLAKE",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py",
+   "title": "Twin FE on/off speed check: steady it (or fix a real slowdown) without changing its 1.15 limit",
+   "spec": "run2/specs/PERF-FLAKE.md",
+   "acceptance": [
+    "fe_on_vs_off distribution on main reported (>=5 runs), cause named",
+    "if a real slowdown: fixed, measured before/after",
+    "if noise: >=10 runs under load all within the unchanged 1.15 limit, and an injected 20 % FE-on slowdown still fails",
+    "no limit in perf_baseline.json changed, test not skipped or marked flaky"
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "LIMB-RESHAPE-CHK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-MESH"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Does CAD-TOUCH's 12-14 limb reshape (root bend, max ~0.96 mm) change any limb result? Re-run what it touches at E37",
+   "spec": "run2/specs/LIMB-RESHAPE-CHK.md",
+   "acceptance": [
+    "old vs new for every limb number the design relies on (root strain vs 0.77 %, TPU press, draw curve, crown FE, dry fire)",
+    "changes over 1 % traced to their downstream results",
+    "no limit changed; labels simulated/assumed/measured"
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "TOY-STOP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-LEVER-REF"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/toy_dynamics/test_lever_model.py",
+   "title": "Study: what the stow stop, the cushions and the lever see when the lever is let go at full draw (TOY-LEVER-REF: 12.2 J at 24 m/s), and whether anything needs sizing",
+   "spec": "run2/specs/TOY-STOP.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Using TOY-LEVER-REF's model, the energy and speed with which the lever chain reaches the catch position and the stow stop, for releases from 5 angles and over the friction and inertia bands, with the load path at the stop identified on the real parts (which surfaces touch first, from the CAD and stow_kinematics).",
+    "An impact estimate for that load path (stiffness of the stop and cushions, peak force, stress in the weakest section) with every input labelled and a band, compared with the parts' allowables; and the same for the hand-over kick after a normal cocking.",
+    "A plain verdict for Gabriel: is letting the lever go a real hazard for the parts (and for fingers, by speed and energy only), and what the cheapest changes would be; study only: no CAD edit, no resize applied, no other task changed.",
+    "If the result supports it, a stop model with its bound for Play to use in place of the `not modelled` marker, as an addition to the lever pack; otherwise the marker stays and the handoff says why.",
+    "docs/handoffs/TOY-STOP.md with a plain summary first and ## Decisions."
    ]
   }
  ]

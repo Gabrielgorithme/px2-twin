@@ -1116,10 +1116,33 @@
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)",
    "scaling": {
-    "mode": "none",
-    "channel": "clamp_N",
-    "ref_load_N": 1608.0,
-    "note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push at the event peak): baked at the event's reference loads"
+    "mode": "superposition",
+    "basis": [
+     {
+      "fe_key": "5a0d54475f27b57c",
+      "channel": "limb_strain_pct",
+      "ref_load_N": 0.732794968172554,
+      "ref_weight": 0.0,
+      "mix": {
+       "limb_strain_pct": 2.5834848428881734,
+       "clamp_N": -0.001177341227125942
+      },
+      "note": "the latched solve (bending pair at strain 0.7328 %, butt push at clamp_N 758.6 N); weight (1608 x/e_ref - clamp_N) / 849.4"
+     },
+     {
+      "fe_key": "f34ecab44a558d5a",
+      "channel": "clamp_N",
+      "ref_load_N": 1608.0,
+      "ref_weight": 1.0,
+      "mix": {
+       "limb_strain_pct": -1.2188466515345908,
+       "clamp_N": 0.001177341227125942
+      },
+      "note": "the shot solve (the same bending pair, butt push at clamp_N 1608 N); weight (clamp_N - 758.6 x/e_ref) / 849.4"
+     }
+    ],
+    "valid_u_max": 1.0,
+    "note": "TWIN-FE-TIME: two loads that do not scale together, superposed exactly from this part's latched and shot solves (linear elastic): the bending pair follows the limb strain, the butt push follows clamp_N; weights from the two channels (basis mix); the reference picture (weights 0, 1) is the shot solve"
    },
    "not_converged": [
     {
@@ -1148,10 +1171,33 @@
    "allowable_name": "6061-T6 Sy 276 MPa (CAD material 6061-T6; tools/fe MATERIALS)",
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)",
    "scaling": {
-    "mode": "none",
-    "channel": "clamp_N",
-    "ref_load_N": 1608.0,
-    "note": "two loads that do not scale together (bending pair at the full-draw / brace pose, butt push at the event peak): baked at the event's reference loads"
+    "mode": "superposition",
+    "basis": [
+     {
+      "fe_key": "715d8e1c232e7365",
+      "channel": "limb_strain_pct",
+      "ref_load_N": 0.732794968172554,
+      "ref_weight": 0.0,
+      "mix": {
+       "limb_strain_pct": 2.5834848428881734,
+       "clamp_N": -0.001177341227125942
+      },
+      "note": "the latched solve (bending pair at strain 0.7328 %, butt push at clamp_N 758.6 N); weight (1608 x/e_ref - clamp_N) / 849.4"
+     },
+     {
+      "fe_key": "151f6cc7c83f2429",
+      "channel": "clamp_N",
+      "ref_load_N": 1608.0,
+      "ref_weight": 1.0,
+      "mix": {
+       "limb_strain_pct": -1.2188466515345908,
+       "clamp_N": 0.001177341227125942
+      },
+      "note": "the shot solve (the same bending pair, butt push at clamp_N 1608 N); weight (clamp_N - 758.6 x/e_ref) / 849.4"
+     }
+    ],
+    "valid_u_max": 1.0,
+    "note": "TWIN-FE-TIME: two loads that do not scale together, superposed exactly from this part's latched and shot solves (linear elastic): the bending pair follows the limb strain, the butt push follows clamp_N; weights from the two channels (basis mix); the reference picture (weights 0, 1) is the shot solve"
    },
    "not_converged": [
     {
@@ -1953,10 +1999,33 @@
    "allowable_name": "7075-T6 Sy 503 MPa (Gabriel 12-09: 'In this case I'll make it 7075'; CAD material to change at the next CAD pass; solved at E 68.9 GPa, E 71.7 GPa moves the stresses 0 to +4.1 %)",
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, shot_154gr_E40)",
    "scaling": {
-    "mode": "none",
-    "channel": "clamp_N",
-    "ref_load_N": 1608.0,
-    "note": "bending pair and butt push do not scale together: baked at the event's reference loads"
+    "mode": "superposition",
+    "basis": [
+     {
+      "fe_key": "9abccd86303280ac",
+      "channel": "limb_strain_pct",
+      "ref_load_N": 0.732794968172554,
+      "ref_weight": 0.0,
+      "mix": {
+       "limb_strain_pct": 2.5834848428881734,
+       "clamp_N": -0.001177341227125942
+      },
+      "note": "the latched solve (bending pair at strain 0.7328 %, butt push at clamp_N 758.6 N); weight (1608 x/e_ref - clamp_N) / 849.4"
+     },
+     {
+      "fe_key": "187d6b9e4ad2e1cc",
+      "channel": "clamp_N",
+      "ref_load_N": 1608.0,
+      "ref_weight": 1.0,
+      "mix": {
+       "limb_strain_pct": -1.2188466515345908,
+       "clamp_N": 0.001177341227125942
+      },
+      "note": "the shot solve (the same bending pair, butt push at clamp_N 1608 N); weight (clamp_N - 758.6 x/e_ref) / 849.4"
+     }
+    ],
+    "valid_u_max": 1.0,
+    "note": "TWIN-FE-TIME: two loads that do not scale together, superposed exactly from this part's latched and shot solves (linear elastic): the bending pair follows the limb strain, the butt push follows clamp_N; weights from the two channels (basis mix); the reference picture (weights 0, 1) is the shot solve"
    },
    "not_converged": [
     {
