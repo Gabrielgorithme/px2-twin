@@ -242,6 +242,23 @@ three latched pins.
     Alternatives: draw a plate at rest on its CAD mesh instead of its display mesh (cuts triangles, but changes the
     shading of a part and is not this branch's cost); raise the limit or lengthen the median (test edit, not
     authorised). Left as is; making the gate steadier is listed as an idea.
+15. **Merge-time red at `test_fe_tex_browser_selftest` (600 s wait for `va-fe-check`): PC load, not this branch; no
+    code change** (continuation 5, 12-15). Main had moved only by TRIG-STOPS2 / TOY-TAB / BOW-CAD / E37-SWITCH
+    (server toy pack, sims, CAD records; no file under `px2_twin/web/` and no FE field), so the page timed was this
+    branch's. To check whether the branch slowed the self-check page, clean main (d213ad4e, a temporary worktree,
+    removed after) was timed with the same script (`scratch/fecheck_diag.py`, phase marks `window.__feCheckPhase`,
+    measured, this PC with other agents running): main reached `before_9` at **677.7 s** (ready 128.1 s, so 549.6 s
+    of check), and was still in step 9c at 712 s when the 30 min shell limit stopped it. This branch on 12-14 under
+    similar load: `before_9` at 430.4 / 449.7 s (ready 58.4 / 70.6 s, 372-379 s of check), end at 714.9 / 732 s.
+    Per step the branch is as fast or faster than main (8c->8d sample-step ratio 59.9 s vs 93.3 s on main;
+    8d->8e 74.8 s vs 111.6 s), as expected from decision 12 (invisible LIMB-ROOT lines not posed) and the binary
+    search in `animate.along`. The page's own work is ~650-730 s on a busy PC for both trees, against a 600 s
+    harness wait set when the page took ~250 s idle (FE-COCK, 12-09): it passes on a quiet PC (continuation 3:
+    102 passed, self-test included) and fails when the merge runs beside other agents' browser tests.
+    Alternatives: lengthen the wait or shorten the page's steps (test edits, not authorised: rule 6); make the
+    branch's page faster still (it is already faster than main; the remaining time is SwiftShader rendering
+    and the fixed step counts of checks 8-11, which other tasks own). Left as is; re-run the merge test on a
+    quieter PC. Listed as an idea for the coordinator.
 
 ## Files
 
