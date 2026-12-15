@@ -105,6 +105,15 @@ untouched).
   main 1.086-2.097 (6 runs). The gate sits on this PC's spread under the current load, not on this task's code. Limits
   and the check left as they are (rule 6). Every other gate in `test_perf.py` passed in every run.
 
+- Merge run 12-15 10:39 failed the same gate at 1.1784. Since then the coordinator queued **PERF-FLAKE** on `main`
+  (`run2/specs/PERF-FLAKE.md`, commit 48ec9c2a), which names this exact gate and this task's failures. That task
+  is about the check itself, so this task leaves it alone (rule 3 and rule 6). Re-check 12-15 11:58: `main` merges into this
+  branch with no conflicts (`git merge-tree`), and `main`'s changes since the branch point touch no file under
+  `px2_twin/web/3d/`, so the merged twin page is this branch's page. `test_line_endings.py` +
+  `test_toy_shell.py`: 8 passed. `test_perf.py`: every gate passed except `fe_on_vs_off` at 1.1631 (measured,
+  other agents active), inside the 1.14-1.19 band this branch has always shown and below `main`'s own failures
+  (1.175-2.097). This branch can merge once PERF-FLAKE has steadied the measurement.
+
 - Release fix (12-15, found by an intermittent failure of the touch-drag wait in `test_toy_shell.py`): `onRelease`
   pushed the final target and the release at the same step, and the lever follows its target only inside a
   substep, so a drag that started and ended between two frames (SwiftShader frames are ~200 ms) left the lever
