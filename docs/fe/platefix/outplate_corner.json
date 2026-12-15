@@ -1,0 +1,106 @@
+{
+ "task": "PLATE-FIX",
+ "scan": {
+  "label": "simulated (FE-MOVE3 stations x each sample's solved loads, E35 timeline, share 0.5 bound; station mesh h 1.25 at the corner: coarse)",
+  "n_nodes_near": 309,
+  "n_samples": 168,
+  "worst": {
+   "i": 84,
+   "phase": "draw/draw",
+   "vm_MPa": 108.38,
+   "at": [
+    -3.52,
+    11.26,
+    -0.96
+   ],
+   "xR": -131.558,
+   "N1": 140.722,
+   "N2": 12.694,
+   "pivot_N_per_plate": 85.253,
+   "pivot_deg": 56.66,
+   "latched": null
+  },
+  "top5": [
+   {
+    "i": 84,
+    "phase": "draw/draw",
+    "vm_MPa": 108.38,
+    "at": [
+     -3.52,
+     11.26,
+     -0.96
+    ],
+    "xR": -131.558,
+    "N1": 140.722,
+    "N2": 12.694,
+    "pivot_N_per_plate": 85.253,
+    "pivot_deg": 56.66,
+    "latched": null
+   },
+   {
+    "i": 83,
+    "phase": "draw/draw",
+    "vm_MPa": 108.25,
+    "at": [
+     -3.52,
+     11.26,
+     -0.96
+    ],
+    "xR": -129.897,
+    "N1": 135.368,
+    "N2": 11.636,
+    "pivot_N_per_plate": 81.001,
+    "pivot_deg": 56.52,
+    "latched": null
+   },
+   {
+    "i": 85,
+    "phase": "draw/draw",
+    "vm_MPa": 108.19,
+    "at": [
+     -3.52,
+     11.26,
+     -0.96
+    ],
+    "xR": -133.22,
+    "N1": 146.191,
+    "N2": 13.699,
+    "pivot_N_per_plate": 89.624,
+    "pivot_deg": 56.76,
+    "latched": null
+   },
+   {
+    "i": 82,
+    "phase": "draw/draw",
+    "vm_MPa": 107.8,
+    "at": [
+     -3.52,
+     11.26,
+     -0.96
+    ],
+    "xR": -128.235,
+    "N1": 130.133,
+    "N2": 10.539,
+    "pivot_N_per_plate": 76.875,
+    "pivot_deg": 56.34,
+    "latched": null
+   },
+   {
+    "i": 86,
+    "phase": "draw/draw",
+    "vm_MPa": 107.65,
+    "at": [
+     -3.52,
+     11.26,
+     -0.96
+    ],
+    "xR": -134.881,
+    "N1": 151.777,
+    "N2": 14.63,
+    "pivot_N_per_plate": 94.11,
+    "pivot_deg": 56.82,
+    "latched": null
+   }
+  ]
+ }
+}
