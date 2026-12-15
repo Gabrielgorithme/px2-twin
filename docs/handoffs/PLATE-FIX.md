@@ -224,4 +224,18 @@ and Gabriel's call (no resize during Run 3). Left plate: decision 11 (about 0.65
     right plate governs; the left takes the same r 0.75 note.
 
 ## Tests
-SEE_TESTS
+- `tests/test_line_endings.py`: 4 passed (run twice, before and after the handoff).
+- `tests/test_cad_sync.py::test_registry_covers_every_part_of_the_newest_cad_read` and
+  `::test_reference_holds_every_part_of_the_newest_read`: both FAIL with the new record in `data/cad_sync/records/`,
+  both pass with it moved to this task's folder (decision 3).
+- `tests/test_twin_consistency.py`: **not completed** here: run alone at 19:56, no result after 30 min on a busy PC
+  (other agents and the merge suite), stopped by its task at 20:27. Nothing it reads is in this diff; left to the orchestrator.
+- No code a test reads was changed: the diff is the CAD (outside the repo), `docs/fe/platefix/`, the two FE input
+  STEPs under `docs/fe/inputs/platefix/` and this handoff.
+
+## Ideas left for other tasks
+- Move the twin's plate allowables to 7075 (manifest.d FE-COCK / FE-HANDLE / FE-MOVE3 `allowable_MPa` and field
+  metadata, `px2_twin/effort/rows_hand.json`, the pinned 276 in `tests/test_fe_handle.py`), as FE-RISER-MAT did for the
+  risers; for the moving outer-plate field, judge it against the 25 000-cycle 358.9 MPa.
+- Put "head pocket floor: corner-radius end mill r 0.75" on PlateSliderV3 / _M's drawing or CAM setup.
+- Register NutStopSleeve, SearStopSleeve, SearSpringSpacerA/B, StopDowel3x24 in `data/cad_sim_deps.json` (their owners).
