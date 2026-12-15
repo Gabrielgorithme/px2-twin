@@ -940,6 +940,12 @@ async function measureInterleavedBCD(V, renderer, gl, steps30, synSetup) {
       script_d_median_ms: +sdMed.toFixed(3),
       script_fe_on_vs_off: +(scMed / Math.max(0.01, sbMed)).toFixed(4),
       script_scen_d_vs_c: +(sdMed / Math.max(0.01, scMed)).toFixed(4),
+      // PERF-FLAKE: the timed steps themselves, in measuring order per condition (reported only, not gated)
+      raw_ms: {
+        effort: accs.effort.wholeSamples.map((v) => +v.toFixed(1)),
+        fe_stress: accs.fe_stress.wholeSamples.map((v) => +v.toFixed(1)),
+        fe_synthetic: accs.fe_synthetic.wholeSamples.map((v) => +v.toFixed(1)),
+      },
     },
   };
 }
