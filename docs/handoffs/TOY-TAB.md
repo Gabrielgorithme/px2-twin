@@ -141,3 +141,10 @@ the draw_force probes. Its draw_force call reproduces the build's hook_points to
 - **Assumed** (listed in the manifest too): mu = design.plates_sliders.mu (0.2) in both friction senses; no slot
   force or friction without string load over the stow range (gravity and unloaded drag not modelled); right side
   mirrored from the left.
+
+## Tests
+`python -m pytest tests/test_line_endings.py px2_twin/twin/test_toy_pack.py tests/test_twin_api.py
+px2_twin/sims/carriage_statics/test_return_stroke.py`: 32 passed, 1 failed on fresh builds (16 min, PC loaded by
+other agents): `test_twin_api.py::test_cache_memory_disk_and_timings`, its wall-clock guard (cached timeline 2.06 s
+against 1.0 s). Re-run alone: passed, cached 0.212 s. That test reads only the timeline path, which this task does
+not touch; the merge suite skips the timing under PX2_TWIN_CACHE_DIR. `px2_twin/sims/carriage_statics/`: all pass.
