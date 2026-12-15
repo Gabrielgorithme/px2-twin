@@ -82,6 +82,36 @@ untouched).
   `test_default_page_names_no_toy_file` plus the DOM check show nothing of the toy loads. Limits left untouched
   (rule 6). If the merge run hits this gate again, a fixed-seed, longer-sample version of the same-run ratio
   (or a run with the other agents idle) is what would separate a real 3 % shift from this PC's spread.
+- Pre-audit run 2 (12-15 06:50) failed the gate at 1.1579. Second A/B session (12-15 07:20-08:20, same method:
+  only the four hooked files swapped, `test_perf.py -k harness`, runs interleaved, the second batch branch-first;
+  measured, SwiftShader, other agents active):
+
+  | Time | Files | `fe_on_vs_off` (limit 1.15) | B / C median ms |
+  |---|---|---|---|
+  | 07:26 | branch (all three targeted files) | 1.172 | 215.7 / 252.8 |
+  | 07:34 | main | 1.0858 (pass) | 239.0 / 259.5 |
+  | 07:41 | branch | 1.194 | 221.1 / 264.0 |
+  | 07:50 | main | **1.219 (fail)** | 213.7 / 260.5 |
+  | 07:54 | branch | 1.1608 | 235.1 / 272.9 |
+  | 08:03 | branch | 1.1444 (pass) | 222.3 / 254.4 |
+  | 08:07 | main | **1.1981 (fail)** | 215.6 / 258.3 |
+  | 08:11 | branch | 1.1567 | 218.2 / 252.4 |
+  | 08:16 | main | **1.1751 (fail)** | 230.2 / 270.5 |
+
+  Unchanged `main` fails the same gate on this PC (3 of 4 runs today: 1.219, 1.1981, 1.1751; 2.0965 earlier), and the earlier
+  hint that the branch's B frame was systematically faster did not hold up (main B 213.7-245.6 ms, branch
+  213-235.1 ms). The same gate also failed on another task's branch that day (TWIN-FE-TIME, 1.2999 at 02:31, in
+  `run2_state/logs/tests_failed_20261215_023117.txt`). Over all 14 recorded A/B runs: branch 1.144-1.194 (8 runs),
+  main 1.086-2.097 (6 runs). The gate sits on this PC's spread under the current load, not on this task's code. Limits
+  and the check left as they are (rule 6). Every other gate in `test_perf.py` passed in every run.
+
+- Release fix (12-15, found by an intermittent failure of the touch-drag wait in `test_toy_shell.py`): `onRelease`
+  pushed the final target and the release at the same step, and the lever follows its target only inside a
+  substep, so a drag that started and ended between two frames (SwiftShader frames are ~200 ms) left the lever
+  where it was, and a release mid-ramp left it short of the hand. Now the hand's final target (pending move, else
+  the end of the ramp in flight) is set and one substep run while still held, then the release (`toy/mode.js`;
+  the frame clock counts that substep). The test now also does a press-move-release flick with no wait and checks
+  the lever moved (measured: 20.95 to 51.04 deg in the first run).
 
 Numbers (same in the development run and the final pytest run, p2_sized):
 
@@ -99,6 +129,10 @@ Numbers (same in the development run and the final pytest run, p2_sized):
 | Core page | 2.4 s wall (bound 30 s); chunked `step()` = one `step(N)` bit for bit; replay bit-identical; a 1e-15 relative change in one ramp is detected | |
 
 ## Decisions
+
+0. **Release = one held substep to the hand's last target, then let go** (see Test record). Alternatives: snap
+   the lever inside the core's `input()` (breaks the rule that state changes only through `step`), or leave it
+   (quick flicks lost on slow frames). The extra substep is 1 h of toy time and replays bit-identically.
 
 1. **Rest state = the timeline's first sample (return.rest).** Play's live sample copies every pose and shape from
    it (basis `held`) and replaces lever, midarm and carriage. Alternative: start at the catch or "cocked" (later

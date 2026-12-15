@@ -198,6 +198,17 @@ def test_default_unchanged_and_play_mode(twin_server):
         after_touch = c.js("({ x: PX2V.toy.state().parts.lever.x, orbit: PX2V.controls.enabled })")
         assert after_touch["orbit"] is True
 
+        # a quick flick (press, one move, release with no wait: likely inside one frame) still moves the lever
+        th2 = after_touch["x"]
+        g = grip_screen()
+        assert g
+        c.call("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": g[0], "y": g[1]}])
+        c.call("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": g[0] - 120, "y": g[1] + 64}])
+        c.call("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
+        c.wait("PX2V.toy.state().parts.lever.held === false", 20)
+        flick = c.js("PX2V.toy.state().parts.lever")
+        assert abs(flick["x"] - th2) > 1, ("flick lost", th2, flick["x"])
+
         # the recorded session (mouse and touch events, step-stamped) replays to a bit-identical state
         assert c.js("PX2V.toy.replayCheck()") is None
 

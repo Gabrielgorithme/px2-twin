@@ -144,8 +144,18 @@ export async function enterPlay(api) {
     },
     onTarget: (t) => (pendingTarget = t),
     onRelease: () => {
-      if (pendingTarget !== null) core.push({ kind: "target", part: "lever", value: pendingTarget });
+      // The hand lets go where it last was: its final target (a move not yet taken by a frame, else the end of the
+      // ramp in flight) is set and one substep is run while still held, then the release. Without that step a drag
+      // that starts and ends between two frames (slow frames, a quick flick) or a release mid-ramp left the lever
+      // short of the hand. One substep of toy time; step-stamped, so a replay does the same.
+      const lv = core.state.parts.lever;
+      const fin = pendingTarget !== null ? pendingTarget : lv.ramp ? lv.ramp.to : lv.target;
       pendingTarget = null;
+      if (lv.held) {
+        core.push({ kind: "target", part: "lever", value: fin });
+        core.step(1);
+        acc -= core.h; // the frame clock counts that substep
+      }
       core.push({ kind: "release", part: "lever" });
     },
     onHover: (on) => (api.canvas.style.cursor = on ? "grab" : ""),
