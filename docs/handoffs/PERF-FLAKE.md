@@ -13,13 +13,14 @@ sample in the cocking phases (catch end, draw, latch: samples k = 3..16 of the 3
 the two clusters, and a few ms of anything moves the gate between ~1.0 and ~1.25. This is why it read 0.80-1.30 across
 merges.
 
-Two page loads, per-sample ratio FE-on / FE-off, measured (`scratch/perfflake/ab.jsonl`, raw steps in the report's
+Three page loads, per-sample ratio FE-on / FE-off, measured (`scratch/perfflake/ab.jsonl`, raw steps in the report's
 new `raw_ms`):
 
 | run | layout | CPU mean | outside processes | gate | k = 3..16 median | other 16 median |
 |---|---|---|---|---|---|---|
 | 18:55 | main (3 x 10) | 99.5 % | 35 python, 5 msedge, 13 webview2, ccx, SolidWorks | 1.1402 | 1.258 | 1.010 |
 | 19:08 | 6 x 5 trial (not kept) | 97.7 % | 33 python, 5 msedge, 13 webview2, SolidWorks | 1.0681 (pooled 1.1154) | 1.231 | 0.973 |
+| 19:25 (the targeted pytest, final committed code = main + `raw_ms`) | main (3 x 10) | 91 % at the end | (not logged) | **1.1692, fails** | 1.274 | 1.063 |
 
 The FE-synthetic condition, measured between the FE-on blocks, is not slowed in the same steps. The slow steps follow
 the sample, not the clock, so load bursts do not explain them.
@@ -65,8 +66,9 @@ failing more often since 12-14, but this session did not measure the commits bef
 ## Next steps
 1. **Fix the slowdown in FE_MODE 3**, keeping the picture the same. Start in `fe_moving.js` / `fe_stress.js`:
    `bindMoving`, `setPins`, the mode-3 vertex shader's row scan per pin. Candidates, in order:
-   (a) the mode-3 program runs its pin and row scan per vertex on the *detail* mesh, so test the cost per plate
-   on the plain mesh and on the detail mesh;
+   (a) the mode-3 program (`fe_moving.js` `feMoving`) does, per vertex and per pin, 4 coarse `texelFetch`es plus a
+   fine-row scan (2+ fetches per row), on the plates' *detail* meshes, so test the cost per plate on the plain mesh
+   and on the detail mesh;
    (b) skip the scan for vertices outside every pin's window (early out on a per-vertex q bound);
    (c) fewer texel fetches per row.
    Measure with `scratch/perfflake/probe.js`: the per-sample ratio for the moving samples should drop from 1.23-1.52
@@ -74,7 +76,7 @@ failing more often since 12-14, but this session did not measure the commits bef
    a pixel hash at a draw sample.
 2. If the shader cannot get cheaper without changing the picture, write it up for the coordinator. The 1.15 gate
    then honestly reads the moving plates' cost, and the limit is Gabriel's to decide.
-3. Acceptance still open: >= 5 main runs for the distribution (2 so far, above, plus the merge readings 1.0904-1.2999
+3. Acceptance still open: >= 5 main runs for the distribution (3 so far, above, plus the merge readings 1.0904-1.2999
    in the spec); and after the fix, the before/after.
 4. Tools (git-ignored, in this worktree): `scratch/perfflake/runs.py N out.jsonl tag` (own server, one browser per
    run, CPU and outside processes logged). Set `PF_PLAN="mainraw:0,new:0.2,..."` to alternate code variants
