@@ -80,6 +80,13 @@
 5. **The root model's old M3x6 head (n +3.0, CAD-09) is not used.** STR-08 replaced it with the M3x8 from the
    FrontLimbHolder, tip at n +4.5. The pose file gives that gap as an estimate: 1.63 mm at brace, 1.41 mm at full
    draw.
+6. **The result block's `established` / `superseded` lists are left empty (merge-train fix, 12-16).**
+   - Cause: this Tier 1 task gets no audit, so its audit round is 0. At merge, the orchestrator still writes
+     `docs/established/STR-REPOSE.md` as "audit round 0 passed" when those lists are non-empty
+     (`run2/run2.py`, `write_facts_file` with `ts["audits"]`). `tests/test_twin_ui.py::test_audits_parse_the_established_first_lines`
+     needs round ≥ 1, so it fails.
+   - Alternatives: editing `run2/` or the test, which this task may not do.
+   - The facts stay in this handoff and in `docs/str_repose/summary.json`. The orchestrator gap is filed under ideas.
 
 ## 1. Old (CAD-A2) vs new pose table (simulated, E37, take-up 0.71 mm)
 
