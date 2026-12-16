@@ -1,4 +1,4 @@
-# SEAR-BUSH: CAD change log (2026-12-16, session 2)
+# SEAR-BUSH: CAD change log (2026-12-16, session 2; twin re-read session 3)
 
 The sear roller becomes a stock DIN 179 A 4 x 7 x 8 drill bush cut once to 6.0, on nine Ø1 x 5.8 needles as bought and
 a Ø2 x 10.3 axle. The sear's cheeks are now the fork, and the trigger halves get the roller pocket regenerated for the
@@ -44,7 +44,7 @@ radius is set so that the CAD cut contains the twin's cut.
 - It replaces SEAR-BEARING §5.3's planned "outline of od7_spec.json", which was for B2.
 
 **STEP** (after the last save): Sear, SearRoller, SearNeedle, SearRollerAxle, M2 Washer, TriggerLeft and TriggerRight,
-one `.step` each, in `OneDrive\PX2\STEP`. No assembly STEP: cad_sync was not run (below).
+one `.step` each, in `OneDrive\PX2\STEP`. Assembly STEP `PX2_2026-12-16.STEP` by cad_sync in session 3 (below).
 
 **Interference** (IInterferenceDetectionMgr on the 51 components of the trigger area, coincidence not counted):
 - **First check, cocked pose, before the pocket:** SearRoller against TriggerLeft and TriggerRight, 7.4833 mm³ each,
@@ -72,9 +72,28 @@ one `.step` each, in `OneDrive\PX2\STEP`. No assembly STEP: cad_sync was not run
   steel block (5.7-26 mm³). Those poses cannot be reached: past the break the roller drives the trigger forward on the
   release arc. The coupled release path is the twin's 2D check, and the CAD pocket reproduces its outline to 0.010 mm.
 
-**Twin re-read: not done in this session.** `python -m tools.cad_sync cosmetic --tag searbush --no-mesh` needs a
-SolidWorks with no unsaved documents.
-- After PX2's rebuild, 13 documents of untouched parts were flagged modified (mirror plates, arm and limb-clamp parts,
-  A. Arm, A. Handles, A. Cam, MirrorA. Cam, A. Strings, and the Sear after a no-op sketch_define).
-- This session was not allowed to discard them (`--discard-open`), and it did not save files it had not changed.
-- Next session.
+**Twin re-read (session 3, 2026-12-16).** Session 2 could not run it: after PX2's rebuild, 13 documents of untouched
+parts were flagged modified (rebuild re-solves), and it was not allowed to discard them. Gabriel agreed on 12-16 to
+close them without saving and restart SolidWorks. At this session's start SolidWorks had been restarted (11:19, no
+document open), so nothing was saved: the only SolidWorks files written on 12-16 are the nine this task saved (Sear,
+SearRoller, SearNeedle, SearRollerAxle, M2 Washer, TriggerLeft, TriggerRight, A. Slider, PX2; file times 09:33-10:47).
+The backup for this session, `PX2_backup_2026-12-16_SEAR-BUSH_run2_round4.zip`, has 357 entries, testzip OK, and holds
+those nine files as saved.
+- `python -m tools.cad_sync cosmetic --tag searbush --no-mesh`: PX2 opened from disk in Load and rebuilt, What's Wrong
+  empty; 120 parts (241 instances) read in 22 min; assembly STEP `OneDrive\PX2\STEP\PX2_2026-12-16.STEP` (17.7 MB,
+  sha256 da874823…); the 175 CAD files had the same size and time before and after.
+- Record: `audit_out/sear_bush/2026-12-16_searbush.json` (git-ignored, log beside it). It is not left in
+  `data/cad_sync/records/`: as the newest record there it would fail `tests/test_cad_sync.py` (its new parts, such as
+  the M2 Washer and STOPS-CAD's, are not in the reference), as for STOPS-CAD.
+- **Geometry against the latch spec** (`docs/sear_bush/reread_check.py` → `reread_check.json`, all 19 checks match):
+  the sear's Ø2 axle bore turned back to the reference pose sits at B(−201.8449, 0.6459), 0.0001 mm from the spec; the
+  sear is saved at 2.7908° (Angle18); roller radii 2.0 / 3.5 and length 6.0; axle Ø2 × 10.3 on the bore's axis; nine
+  needles 5.8 long; two washers; every saved part's volume equals this log's; sear, trigger and nut pivots on the
+  spec's. The record holds full bores only, so the trigger pocket's arcs are not in it (checked in the CAD above).
+- **Guard: refuse, as expected.** Against STOPS-CAD's read of 12-15 (`audit_out/sear_bush/guard_vs_stopscad.log`)
+  this task changed: the Sear (+12.2 % mass, axle bore moved, pose 2.79°), SearRoller, SearNeedle, SearRollerAxle, the
+  sear's nose dowel (3x10 Dowel-1 in A. Slider, which moves with the sear; the guard files it under TIP-PIN's limb-tip
+  pins by part name), NutV2 (Angle3), the trigger group turned 0.80° (rest), both EccentricBush (22.8°) and the
+  SafetyStopBolt (0.093 mm), and the new M2 Washer (no sim use). The plate and arm material changes, M2x10,
+  StopPin2x24, the TriggerBlockDowel mass and the A. Cam M4x14 spins come from other tasks. The reference is not
+  accepted here (handoff, Decision 18).

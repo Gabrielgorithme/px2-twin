@@ -223,7 +223,7 @@
   "TriggerLeft",
   "TriggerRight"
  ],
- "step_dir": "C:/Users/gabri/OneDrive/PX2/STEP (one .step per part, after the last save)",
- "cad_sync_record": null,
- "cad_sync_note": "not run in session 2: SolidWorks held rebuild-dirty documents of untouched parts and the session was not allowed to discard them (--discard-open); next session"
+ "step_dir": "C:/Users/gabri/OneDrive/PX2/STEP (one .step per part, after the last save); PX2_2026-12-16.STEP by cad_sync (session 3)",
+ "cad_sync_record": "audit_out/sear_bush/2026-12-16_searbush.json",
+ "cad_sync_note": "session 3 (2026-12-16): python -m tools.cad_sync cosmetic --tag searbush --no-mesh after SolidWorks's restart (no open document, nothing saved). PX2 rebuilt in Load with What's Wrong empty; 120 parts (241 instances) read; 175 CAD files identical before and after; assembly STEP PX2_2026-12-16.STEP (sha256 da8748234a92ac10...). Guard: REFUSE, as expected: against STOPS-CAD's read this task changes the Sear (+12.2 % mass, axle bore moved, pose 2.79 deg), SearRoller, SearNeedle, SearRollerAxle, the nose 3x10 Dowel-1 (follows the sear pose), NutV2 (Angle3), the trigger group (0.80 deg, rest), EccentricBush x2 and SafetyStopBolt (0.093 mm); M2 Washer new (no_sim_use). The other flags (plate and arm materials, M2x10, StopPin2x24, TriggerBlockDowel mass, A. Cam M4x14 spins) are other tasks'. Reference not accepted (the re-validation tasks do it). The record stays in audit_out/: as the newest record in data/cad_sync/records/ it would break test_cad_sync (new parts not in the reference), as for STOPS-CAD. Geometry vs the latch spec: docs/sear_bush/reread_check.json (all match)"
 }
