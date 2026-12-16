@@ -141,7 +141,9 @@ dropped at the teeth release after 13.1 ms. 1.166 J reaches the stow stop after 
     `applyLive` path, every read-out written at the 10 Hz tick. The latch's work (latch view, bow held on the nut,
     hand-over share) runs inside the `toy.live` stage. The latch and holder chips and the "≈" marker are written at the
     tick with the other chips. A forced render (teleport, test step, reset) still writes them at once. Alternative
-    rejected: writing the latch chips every frame, which would undo TOY-PERF's DOM budget.
+    rejected: writing the latch chips every frame, which would undo TOY-PERF's DOM budget. `toy.step()` now queues
+    the events (stow-stop chip) before its forced render, so the tick that render forces writes them. Before, they
+    waited for the next frame, and test_toy_latch's kick read an empty stow-stop chip.
 
 ## Physics cost
 

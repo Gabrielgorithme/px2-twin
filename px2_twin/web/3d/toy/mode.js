@@ -481,8 +481,8 @@ export async function enterPlay(api) {
     // step(n): n substeps; the parts are drawn at the new state
     step(n = 1) {
       core.step(n);
+      showEvents(); // queued first: the forced render's read-out tick writes them (a test step is a forced tick)
       render();
-      showEvents();
       return clone(core.state);
     },
     events: () => ({ log: clone(core.log), happened: clone(core.happened), lever: clone(lm().ev) }),
