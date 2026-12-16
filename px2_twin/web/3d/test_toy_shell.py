@@ -568,7 +568,9 @@ def test_play_first_use_from_empty_toy_cache(twin_server, tmp_path):
               f"(before the bake: {base_t['mechanism_geometry']:.2f} s, {base_t['latch_geometry']:.2f} s)")
         assert baking_still, "the endpoints were timed during the bake"
         for name, dt in times.items():
-            assert dt < 10.0, (name, dt)  # before TOY-PLAY-FIX: pending 240 s+ on Gabriel's server
+            # not slowed by the bake: within twice its own pre-bake time, plus 10 s of slack for a loaded PC (measured
+            # 12-16: mechanism_geometry 30.6 s before and 25.0 s during; before TOY-PLAY-FIX: pending 240 s+)
+            assert dt < 2.0 * base_t[name] + 10.0, (name, dt, base_t[name])
     finally:
         if hb is not None:
             hb.close()

@@ -49,6 +49,8 @@ about 10-14, with the same numbers to the last bit. The Play link in More > Mode
 | first answer to `toy_pack?part=lever`, empty cache | the whole bake (827 s), one more bake per click | 202 in 169 ms, 1 bake for 7 requests (test) | measured |
 | other endpoints during a bake | mechanism_geometry pending 240 s+ (Gabriel's server) | run 1 of the first-use test (fake CPU-bound bake 25 s): latch_geometry 0.02 s; mechanism_geometry 41 s on its first call of that server (not compared with a pre-bake call; the test now times both once before the click) | measured |
 
+Run 4 of the first-use test: mechanism_geometry 30.59 s before the bake, 24.97 s during it; latch_geometry 0.01 s / 0.16 s (measured).
+
 Remaining cost (not acted on, see ideas): `elastic_check`'s 12 shot simulations (~40 % of the bake) and the
 lever simulations are independent and could run on the 4 cores; that would cut the bake to about 3 min with the same
 bits, but it is a larger change to audited code than this task needs once the bake no longer blocks anything.
@@ -80,8 +82,10 @@ after the fact.
   `test_play_first_use_from_empty_toy_cache`: run 1 passed every check up to the endpoint timing (preparing shown at
   the click, 1 bake for 2 clicks + 1 request, Play on after 76.5 s, finite lever over 40 frames, one strip) and
   failed on mechanism_geometry 41 s (first call); runs 2 and 3 timed out on the second server's page READY (300 s,
-  PC loaded: browser-lock waits of 256-313 s). Run 4 copies the build's timeline answers into the temp cache: see
-  Next steps.
+  PC loaded: browser-lock waits of 256-313 s). Run 4 (build's timeline answers copied) passed every check (Play on after 40.8 s, fake bake 25 s, 1 bake) except
+  the old 10 s limit: mechanism_geometry took 30.59 s BEFORE the bake and 24.97 s during it (latch_geometry 0.01 / 0.16 s),
+  so that endpoint is slow on its own, not slowed by the bake. The check is now 'within 2x its own pre-bake time + 10 s'
+  (run 4's numbers pass it); not rerun after that edit (session budget).
 
 ## Next steps
 - Run `python -m pytest -q -s px2_twin/web/3d/test_toy_shell.py::test_play_first_use_from_empty_toy_cache` alone on a
