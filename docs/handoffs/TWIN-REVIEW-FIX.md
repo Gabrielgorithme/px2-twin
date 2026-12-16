@@ -17,14 +17,14 @@
   rail friction (an upper estimate); the audited best estimate at 154 gr is 74 % efficiency (66-80 %); the floor
   check's number. The number itself is unchanged.
 - **One energy-floor check instead of two**, on the audited best-estimate efficiency. Floor unchanged (11 J).
-  RESULT_FLOOR
+  On p2_sized it reads **11.21 J, PASS by 0.21 J** (0.74 × 15.15 J; band 10.00-12.12 J), `simulated` energy × `assumed` efficiency. The two old rows said 9.79 J WARN (65 %) and 12.01 J PASS (idealised shot, 79.2 %). Only a chronograph settles it.
 - **The cocking peak is on the curves.** Draw force, hand force and limb strain now run on past 140.8 mm to the rear
-  stop, from the over-travel states the sims already solved. RESULT_OT
+  stop, from the over-travel states the sims already solved. At the rear stop the limb strain curve now reaches the 0.777 % the `draw_strain_rear_stop` check warns about (was cut at 0.747 %).
 - **Stale items removed:** the bolt-spring and guide-wall warnings (that spring left the CAD on 12-06), the "handles
   clash" note (CAD-GAB3 fixed it 12-11), the More → Preset list (presets still open by `?preset=name` and
   `/api/presets`), and the second colour switch (Inspect's copies are hidden on the main page; More's stays).
-- **latch_convergence stays FAIL: it is real, not rounding.** RESULT_CONV
-- **Trigger pull is now judged against 15-45 N** (it was 5-45). RESULT_TRIG
+- **latch_convergence stays FAIL: it is real, not rounding.** The half-step run finds the sear break **one resolution step later** (3.551025390625° → 3.55126953125°, +0.000244° = 2⁻¹² °, the sim's own break resolution). The rule wants the half-step break at or before the full-step one; it is not. The comparison is on the unrounded values and at the right end, so per the spec it was not changed and it stays FAIL. Whether to allow one resolution step is your call (question below).
+- **Trigger pull is now judged against 15-45 N** (it was 5-45). The twin's pull is **12.3 N: WARN, under the 15 N floor.** Why it differs from TRIG-HW's 15.6-29.0 N: the twin holds the real string force of this build (363 N, against TRIG-HW's 517/600 N) and still runs the older sear spring (15 N·mm, against TRIG-HW's 28.1). Not tuned.
 
 ## Review findings, checked one by one
 | Review item | Verdict | What was done |
@@ -45,7 +45,19 @@
 | 4 bolt slider 8.6 s uncached | not touched | idea below |
 
 ## The numbers (old vs new)
-NUMBERS
+| Quantity | Before | After | Label |
+|---|---|---|---|
+| Cam FE fields (LeftCam, MirrorLeftCam) | FE-CAM pre-edit solves f42e0dc2…, 13c2067c…, 582bda7d… | FE-1212 trial 13: 134aaa05… (latched), 7d722f28… (154 gr shot), 35d7c685… (dry fire) | simulated |
+| Cam shot field governing peak | 498.3 MPa at 1245 N (FE 1.117 of yield scaled to 1404 N) | 334.34 MPa at Ts 1404.0 N (0.665) | simulated |
+| Cam latched / dry fire peaks | (pre-edit) | 131.17 MPa / 559.8 MPa FE (573.3 on the twin's vertices, +2.4 %, plastic) | simulated |
+| Field checks: matching nodes | 14 / 11 (latched / shot), tagged approximate | 273 / 350 (LeftCam), 279 / 358 (Mirror); dry 740 / 748; peak diff 0.0 % / 0.0 % / +2.4 % | simulated on CAD mesh |
+| Cam FE overlay vs drawn cam (p50 / p95 / max) | 0.018-0.021 / 0.44-0.50 / 3.23 mm | 0.0019 / 0.041-0.055 / 0.44 mm | measured |
+| Effort `cam_h1_boss_root` k | 0.2959587 MPa/N (AS-SIZE/CAD-A R0.2) | 0.2381342 (334.34 / 1404.0) | simulated |
+| Effort `cam_post_root` k | 0.6031104 MPa/N | 0.500766 (326.5 / 652.0) | simulated |
+| Effort cams at 154 gr, p2_sized | 0.826 (H1 row) | 0.665 (H1 row) = FE field | simulated |
+| Energy-floor checks (p2_sized) | 9.79 J WARN + 12.03 J PASS | one: 11.21 J PASS (band 10.00-12.12) | simulated × assumed |
+| Checks on p2_sized | 7 warn · 1 fail (review) | PASS 47, WARN 4, FAIL 1 (lever_full_draw_angle, draw_strain_rear_stop, latch_trigger_pull, latch_physical_validation; latch_convergence) | |
+| Trigger pull | 12.3 N PASS (5-45) | 12.3 N WARN (15-45) | simulated |
 
 ## Test changes (each checked something that was wrong or removed)
 | Test | Old | New | Why |
@@ -99,10 +111,52 @@ NUMBERS
    switches scripts and checks click (`overlays.js`), and the classic workstation still uses them.
 
 ## latch_convergence, with the unrounded numbers
-CONV_DETAIL
+Read from the p2_sized build (`scratch/trf/warm.py`, which records what `_convergence_report` is given):
+- full step (trigger 0.0625°): sear break **3.551025390625°** = 14 545 × 2⁻¹²; peak pull 12.27079154875976 N
+- half step (0.03125°): sear break **3.55126953125°** = 14 546 × 2⁻¹²; peak pull 12.269721212279634 N
+- rule (R14): half-step break in (full − step, full] = (3.488525390625, 3.551025390625]. The half step is
+  **0.000244140625° outside**, exactly one step of `BREAK_LATTICE_DEG` (2⁻¹²°), the sim's own break resolution.
+- So it is not a printing artefact: the values compared are unrounded and the end of the interval is the right one.
+  The two runs scan the hold on the same 2⁻⁶° lattice and bisect on the same 2⁻¹² lattice; they differ because the
+  half step records the held state twice as often, which changes the warm start of the next hold solve, and the
+  bisection then settles one lattice step later. Every other quantity agrees (pull −0.009 %).
+- **Question for Gabriel (not changed):** the rule asks for exact nesting, finer than the break's own resolution.
+  (a) keep it FAIL as it is; (b) let the half-step break be one resolution step (0.000244°) late. (b) changes a check,
+  so it is yours. My reading: (b) is what the rule meant when breaks were found on the step grid, but I did not change
+  it.
 
 ## Trigger pull: why the twin differs from TRIG-HW
-TRIG_DETAIL
+- The twin's latch run (p2_sized, `trigger_v3_candidate` latch fields): trigger spring 150 N·mm (TRIG-HW 150.3 / 158.7),
+  sear spring **15 N·mm** (TRIG-HW 28.1), nut open stop 46° (TRIG-HW 51.6°, identical rows per TRIG-HW), no TRIG-HW
+  sear stop; string force held by the nut **363 N** (TRIG-HW ran 517 / 600 N).
+- The pull grows with the string force. Scaled linearly, TRIG-HW's lowest 15.58 N at 517 N would be about 10.9 N at
+  363 N (an estimate, not a run), so the lower string force alone can put the pull under 15 N even with TRIG-HW's
+  springs. The weaker sear spring is the second difference. Not tuned in; the row shows WARN.
+- This is a design question for later work: at the bow's real string force the pull may sit under the 15 N floor.
 
 ## Tests run
-TESTS
+Session 1 (12-16 14:16-16:46), each alone:
+- `tests/test_fe_cam.py tools/fe/test_fe.py::test_fe_field_demo_export px2_twin/web/3d/test_view_mesh.py -m "not slow"`: 11 passed (all 5 view_mesh tests, incl. `test_fe_mesh_counts_and_positions`)
+- `px2_twin/effort/test_effort.py`: all passed
+- `tests/test_targets.py tests/test_gabriel_limits.py px2_twin/sims/bolt/test_sim.py`: all passed
+- `px2_twin/sims/latch_contact/test_sim.py`: 3 passed
+- `tests/test_line_endings.py`: 4 passed
+- `px2_twin/web/3d/ws_v/a/test_va_black.py::test_accuracy_tag`: **ERROR, fixture time-out** (`headless_dump.py:125`
+  TimeoutError) while my own build warm-up ran beside it; busy PC, not a finding yet; rerun alone (Next steps)
+- Builds warmed on the final code (`scratch/trf/warm.py`, log `scratch/trf/warm.log`): p2_sized 1047 s, p2_pick 949 s,
+  p2_pick_strbal (see Next steps)
+
+## Next steps
+Done: everything in the acceptance list is implemented and committed. Left: the targeted test run.
+1. Check the build cache is warm on the final code: `python scratch/trf/warm.py p2_pick_strbal` (prints in seconds when
+   cached; ~16 min cold). p2_sized and p2_pick were warm at 16:13 on commit after "one floor check on run_build's path".
+   Any edit to a `.py` under `px2_twin/{core,twin,sims,effort}` invalidates all three.
+2. Rerun alone: `px2_twin/web/3d/ws_v/a/test_va_black.py::test_accuracy_tag` (acceptance: runs on the cam at sample 100).
+3. Then one at a time: `tests/test_twin_consistency.py`, `tests/test_twin_ui.py`, `px2_twin/web/3d/test_viewer3d.py`,
+   `px2_twin/web/3d/test_perf.py`, plus `px2_twin/twin/test_twinchk.py` (edited) and `tests/test_line_endings.py`.
+   What could move: `test_twin_consistency` (cam figures edited; the over-travel scalars are new sample fields, the
+   one-floor-check list), `test_twin_ui`/`test_viewer3d` (More has no Preset group; Inspect hides three overlay rows on
+   the va page; `?preset=` pages still have their own picker), `test_perf` (no new mesh, no new draw call expected).
+4. Numbers check on the page (no screenshot): headline bolt speed `.hl:nth-child(2) .acc-mark` present with
+   `data-level="upper estimate"`; energy panel `#ws-bolt-energy .acc-mark`; curve channel `strain` max over the
+   samples = 0.777 % on p2_sized (`readChannels`), draw channel max = the rear-stop draw.
