@@ -30,6 +30,8 @@ MATE_C = [CAD_A2[k]["phi"] - CAD_A2[k]["tip_deg"] - CAD_A2[k]["mate_deg"] for k 
 REF = dict(
     F1_cam_H1_fatigue_154=0.90, H6_cam_H1_static_154=1.26, F2_cam_H1_fatigue_250=1.24,
     F5_tensioner_b_fatigue_154=1.12, F10_cam_post_fatigue_154=1.84,
+    # TENS-ROOT2: knob (b) static 1.56 at a 154 gr E40 shot (old tip); to E37 + as-built tip x 1/1.0130 (E37-SWITCH)
+    T_b_static_154=1.56 / 1.0130,
     rear_stop_holders_E37_N=461.9, loss_model_154_E35_J=11.297, twin_154_E35_J=11.700, eta_best_drop=0.045,
 )
 
@@ -66,7 +68,8 @@ def pose_row(label, r, src):
                      cushion_N_per_limb=round(rd["cushion_R_N_per_limb"], 1),
                      rear_holder_N_per_limb=round(rd["rear_R_N_per_limb"], 1),
                      strain_root_pct=round(rd["strain_root_pct"], 4), strain_free_pct=round(rd["strain_free_max_pct"], 4),
-                     peak_strain_s=round(rd["peak_strain_s"], 2), gap_to_M3_head_mm=round(rd["gap_to_screw_head_mm"], 3))
+                     peak_strain_s=round(rd["peak_strain_s"], 2),
+                     gap_to_M3x8_tip_mm_est=round(2.0 - rd["lift_off_screw_zone_mm"], 3))
         out[st] = d
     out["U_full_J"] = round(r["U"], 3)
     out["peak_hook_N"] = round(r["peak_hook"], 1)
@@ -95,6 +98,16 @@ def pad_press(r, key):
     return dict(s_range=[float(s[k].min()), float(s[k].max())], squeeze_max_mm=round(float(sq[k].max()), 3),
                 squeeze_on_flat_mm=[round(float(sq[(s >= 8.4345) & (s <= 15.4345)].min()), 3),
                                     round(float(sq[(s >= 8.4345) & (s <= 15.4345)].max()), 3)])
+
+
+def thin(pts, step=0.2):
+    """Keep points at least `step` mm apart along the polyline, always the first and the last (wrapped cam tracks)."""
+    keep = [pts[0]]
+    for q in pts[1:-1]:
+        if math.hypot(q[0] - keep[-1][0], q[1] - keep[-1][1]) >= step:
+            keep.append(q)
+    keep.append(pts[-1])
+    return keep
 
 
 def centreline(r, st):
@@ -205,7 +218,8 @@ def main():
                        H6_cam_H1_static_154=round(REF["H6_cam_H1_static_154"] * k154, 3),
                        F2_cam_H1_fatigue_250=round(REF["F2_cam_H1_fatigue_250"] * k250, 3),
                        F5_tensioner_b_fatigue_154=round(REF["F5_tensioner_b_fatigue_154"] * k154, 3),
-                       F10_cam_post_fatigue_154=round(REF["F10_cam_post_fatigue_154"] * k154, 3))
+                       F10_cam_post_fatigue_154=round(REF["F10_cam_post_fatigue_154"] * k154, 3),
+                       T_b_static_154=round(REF["T_b_static_154"] * k154, 3))
         tu.append(row)
     S["take_up_table"] = tu
 
@@ -215,7 +229,7 @@ def main():
                        ("sens_crowntpu60_E37_t0.71", "TPU E 60 MPa instead of 30"),
                        ("sens_crowntpu_sq110_E37_t0.71", "cushion overlap 1.10 mm instead of 0.85 (flat n 1.75)"),
                        ("sens_crowntpu_refine2_E37_t0.71", "root mesh refined x2"),
-                       ("sens_crowntpu_sj32_E37_t0.71", "root segment to s 32 instead of 28"),
+                       ("sens_crowntpu_sj20_E37_t0.71", "root segment to s 20 instead of 22"),
                        ("sized_crown_E37_t0.71", "no TPU pad")):
         r = load(name)
         if r is None or base is None:
@@ -261,11 +275,13 @@ def main():
                     tpu_pad_press=S["pad_press"]["brace" if st == "brace" else "full"],
                     rear_holder_N_per_limb=round(new[f"root_{st}"]["rear_R_N_per_limb"], 1),
                     rear_holder_contact_s_mm=round(new[f"root_{st}"]["rear_s"], 3),
-                    gap_to_M3_head_plane_mm=round(new[f"root_{st}"]["gap_to_screw_head_mm"], 3)),
+                    gap_to_M3x8_tip_mm_est=round(2.0 - new[f"root_{st}"]["lift_off_screw_zone_mm"], 3),
+                    gap_note="estimate: STR-08's M3x8 tip at n +4.5 (FrontLimbHolder) minus the limb's tension face lift over "
+                             "s 9.18..14.68 (root model's old M3x6 zone); the model's own M3x6 head at n +3.0 (CAD-09) is gone"),
                 strain_pct=round(p["strain_pct"], 4), Tp_N_E37=round(p["Tp_N"], 1), Ts_N_E37=round(p["Ts_N"], 1),
-                string_primary=dict(wrapped_on_cam=paths["primary_wrapped"], free=paths["primary_free"],
+                string_primary=dict(wrapped_on_cam=thin(paths["primary_wrapped"]), free=paths["primary_free"],
                                     tangent_point=paths["primary_tangent"], length_half_mm=paths["primary_length_check"]),
-                cable=dict(wrapped_on_cam=paths["cable_wrapped"], free=paths["cable_free"], tangent_point=paths["cable_tangent"],
+                cable=dict(wrapped_on_cam=thin(paths["cable_wrapped"]), free=paths["cable_free"], tangent_point=paths["cable_tangent"],
                            wrap_len_mm=paths["cable_wrap_len"], span_mm=paths["cable_span"],
                            length_mm=paths["cable_length_check"], post_B=new["cable_post_B"]),
             )

@@ -9,8 +9,8 @@ Root models
 -----------
 * rigid: the twin's own clamp (what the twin and CAD-A2 used).
 * crown: RootOption on LIMB-CROWN2's f_R300e (docs/fe/limb_crown/twin_compare.ProfileGeometry), CAD tip grip, no
-  cushion (the coordinator's 12-16 string audit ran this one, with the root segment ending at s 22: the audit_* cases).
-  Here the root segment runs to s 28, past the crown's end (s 27.49), so the full-draw contact can sit where it falls.
+  cushion (the coordinator's 12-16 string audit ran this one).
+  Same root segment here (to s 22, see S_JUNCTION).
 * crown_tpu: the same plus the LimbCushion as a preloaded Winkler foundation: flat at n +2.000 (CAD, LIMB-ROOT read;
   the limb's tension face sits at n +2.85 over the crown apex, so 0.85 mm squeeze at rest), 7.5 mm thick, 5.0 mm
   wide, E 30 MPa (TPU 95A, assumed), exactly LIMB-CROWN section 4's model (141 N per limb at full draw there).
@@ -41,9 +41,12 @@ import numpy as np  # noqa: E402
 
 TIP_AS_BUILT_G = 73.08  # BOW-CAD / E37-SWITCH (A. Cam with HK0608 72.89 g + 0.19 g POM spacers), assumed
 T_TODAY = 0.715
-# root segment end: past f_R300e's crown end s 27.49 (RootOption's default 22.0 was set for the R 100 crown, which
-# ended at 20.91); the free elastica starts here and runs to the CAD tip grip (free length 212 from s 0)
-S_JUNCTION = 28.0
+# root segment end (RootOption s_junction): 22.0, the model's default. The point contact then sits at s 22.0-22.15 at
+# full draw, inside LIMB-CROWN2's FE contact patch with the TPU (s 18.70..23.10). Past s 24 the point-contact beam has
+# no full-draw solution (f_R300e's R 300 face nearly conforms with the limb, R about 340 at full draw, and the single
+# contact point runs out to the crown's R 15 end): s 25, 26, 28 fail; s 24 solves only without the seat move. s 20 and
+# s 24 are the bracket (sensitivity cases).
+S_JUNCTION = 22.0
 DLS_TODAY = -3.30
 
 
@@ -57,11 +60,7 @@ CASES = {
     "sized_rigid_E37_t0.71": ("p2_sized", "rigid", 37.0, 0.715, {}),
     "sized_rigid_E37_t1.2": ("p2_sized", "rigid", 37.0, 1.2, {}),
     "sized_rigid_E37_t1.64": ("p2_sized", "rigid", 37.0, 1.64, {}),
-    # the coordinator's 12-16 audit model (root segment ends at s 22: f_R300e reaches s 27.49, so the full-draw contact
-    # is pinned at the junction there; kept only as the reproduction of the audit's row)
-    "audit_crown_sj22_E37_t0.71": ("p2_sized", "crown", 37.0, 0.715, {"sj": 22.0}),
-    "audit_crowntpu_sj22_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 22.0}),
-    # this task's model: junction past the crown's end (s 27.49)
+    # the coordinator's 12-16 audit model (no TPU) and this task's model (crown + TPU), root segment to s 22
     "sized_crown_E37_t0.71": ("p2_sized", "crown", 37.0, 0.715, {}),
     "sized_crowntpu_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {}),
     "sized_crowntpu_E37_t1.2": ("p2_sized", "crown_tpu", 37.0, 1.2, {}),
@@ -71,11 +70,8 @@ CASES = {
     "sens_crowntpu60_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"tpu_E": 60.0}),
     "sens_crowntpu_sq110_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"cushion_n": 1.75}),
     "sens_crowntpu_refine2_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"refine": 2}),
-    "sens_crowntpu_sj32_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 32.0}),
-    "probe_sj24": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 24.0}),
-    "probe_sj25": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 25.0}),
-    "probe_sj26": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 26.0}),
-    "probe_sj27": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 27.0}),
+    "sens_crowntpu_sj20_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 20.0}),
+    "sens_crowntpu_sj24_E37_t0.71": ("p2_sized", "crown_tpu", 37.0, 0.715, {"sj": 24.0}),  # fails on the seat move
     # shots (rigid twin build, as-built tip)
     "shot_E35_t0.71": ("p2_sized", "shot", 35.0, 0.715, {}),
     "shot_E35_t1.2": ("p2_sized", "shot", 35.0, 1.2, {}),

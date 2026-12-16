@@ -1,0 +1,649 @@
+{
+ "pose_table_E37": [
+  {
+   "label": "CAD-A2 (12-03, drawn in CAD today)",
+   "source": "data/cad_snapshots/2026-12-03_CAD-A2_limbs.json (from CAD)",
+   "provenance": "from CAD",
+   "brace": {
+    "axle_B": [
+     -70.5048,
+     125.4277
+    ],
+    "phi_deg": 278.74137,
+    "tip_deg": 10.232,
+    "cam_mate_deg": 130.588214
+   },
+   "full": {
+    "axle_B": [
+     -65.0865,
+     84.963
+    ],
+    "phi_deg": 174.60854,
+    "tip_deg": -5.292000000000002,
+    "cam_mate_deg": 41.979387
+   }
+  },
+  {
+   "label": "p2_pick, rigid clamp (CAD-A2's build, re-solved on the nut seat)",
+   "source": "pick_rigid_E37",
+   "provenance": "simulated",
+   "brace": {
+    "axle_B": [
+     -70.501,
+     125.435
+    ],
+    "phi_deg": 278.741,
+    "tip_deg": 10.232,
+    "limb_end_B": [
+     -108.49,
+     110.69
+    ],
+    "strain_pct": 0.1958,
+    "U_J": 0.963,
+    "Tp_N": 33.8,
+    "Ts_N": 85.7,
+    "d_axle_vs_CAD_A2_mm": 0.008,
+    "d_axle_vs_CAD_A2_xy": [
+     0.003,
+     0.007
+    ],
+    "d_phi_vs_CAD_A2_deg": 0.0,
+    "cam_mate_deg": 130.589
+   },
+   "full": {
+    "axle_B": [
+     -65.086,
+     85.179
+    ],
+    "phi_deg": 175.137,
+    "tip_deg": -5.209,
+    "limb_end_B": [
+     -105.62,
+     81.08
+    ],
+    "strain_pct": 0.7609,
+    "U_J": 16.935,
+    "Tp_N": 188.8,
+    "Ts_N": 526.9,
+    "d_axle_vs_CAD_A2_mm": 0.216,
+    "d_axle_vs_CAD_A2_xy": [
+     0.001,
+     0.216
+    ],
+    "d_phi_vs_CAD_A2_deg": 0.528,
+    "cam_mate_deg": 42.425
+   },
+   "U_full_J": 15.972,
+   "peak_hook_N": 350.0,
+   "latched_hook_N": 347.1,
+   "rear_stop_hook_seat_N": 409.6,
+   "rear_stop_strain_pct": 0.8116,
+   "Lp_mm": 230.573,
+   "Ls_mm": 170.853,
+   "cable_wrap_mm": {
+    "brace": 18.2448,
+    "full": 35.4175
+   }
+  },
+  {
+   "label": "p2_sized, rigid clamp (today's twin)",
+   "source": "sized_rigid_E37_t0.71",
+   "provenance": "simulated",
+   "brace": {
+    "axle_B": [
+     -71.163,
+     128.011
+    ],
+    "phi_deg": 273.576,
+    "tip_deg": 11.232,
+    "limb_end_B": [
+     -108.89,
+     112.61
+    ],
+    "strain_pct": 0.1555,
+    "U_J": 0.603,
+    "Tp_N": 27.7,
+    "Ts_N": 74.7,
+    "d_axle_vs_CAD_A2_mm": 2.666,
+    "d_axle_vs_CAD_A2_xy": [
+     -0.658,
+     2.584
+    ],
+    "d_phi_vs_CAD_A2_deg": -5.165,
+    "cam_mate_deg": 124.423
+   },
+   "full": {
+    "axle_B": [
+     -65.096,
+     85.373
+    ],
+    "phi_deg": 174.896,
+    "tip_deg": -5.151,
+    "limb_end_B": [
+     -105.63,
+     81.24
+    ],
+    "strain_pct": 0.7492,
+    "U_J": 16.82,
+    "Tp_N": 209.4,
+    "Ts_N": 601.7,
+    "d_axle_vs_CAD_A2_mm": 0.411,
+    "d_axle_vs_CAD_A2_xy": [
+     -0.01,
+     0.41
+    ],
+    "d_phi_vs_CAD_A2_deg": 0.287,
+    "cam_mate_deg": 42.126
+   },
+   "U_full_J": 16.217,
+   "peak_hook_N": 387.8,
+   "latched_hook_N": 384.1,
+   "rear_stop_hook_seat_N": 422.0,
+   "rear_stop_strain_pct": 0.7766,
+   "Lp_mm": 230.07,
+   "Ls_mm": 166.847,
+   "cable_wrap_mm": {
+    "brace": 18.0391,
+    "full": 33.3822
+   }
+  },
+  {
+   "label": "p2_sized, crown f_R300e, no TPU",
+   "source": "sized_crown_E37_t0.71",
+   "provenance": "simulated",
+   "brace": {
+    "axle_B": [
+     -71.15,
+     128.002
+    ],
+    "phi_deg": 273.596,
+    "tip_deg": 10.912,
+    "limb_end_B": [
+     -79.5,
+     118.49
+    ],
+    "strain_pct": 0.1617,
+    "U_J": 0.781,
+    "Tp_N": 30.9,
+    "Ts_N": 83.2,
+    "d_axle_vs_CAD_A2_mm": 2.654,
+    "d_axle_vs_CAD_A2_xy": [
+     -0.645,
+     2.574
+    ],
+    "d_phi_vs_CAD_A2_deg": -5.146,
+    "cam_mate_deg": 124.763,
+    "crown_N_per_limb": 153.2,
+    "crown_s": 15.41,
+    "cushion_N_per_limb": 0.0,
+    "rear_holder_N_per_limb": 120.0,
+    "strain_root_pct": 0.1617,
+    "strain_free_pct": 0.1565,
+    "peak_strain_s": 15.42,
+    "gap_to_M3x8_tip_mm_est": 1.622
+   },
+   "full": {
+    "axle_B": [
+     -65.296,
+     85.812
+    ],
+    "phi_deg": 174.929,
+    "tip_deg": -5.669,
+    "limb_end_B": [
+     -76.01,
+     79.08
+    ],
+    "strain_pct": 0.7207,
+    "U_J": 17.173,
+    "Tp_N": 210.2,
+    "Ts_N": 603.9,
+    "d_axle_vs_CAD_A2_mm": 0.875,
+    "d_axle_vs_CAD_A2_xy": [
+     -0.209,
+     0.849
+    ],
+    "d_phi_vs_CAD_A2_deg": 0.321,
+    "cam_mate_deg": 42.677,
+    "crown_N_per_limb": 552.3,
+    "crown_s": 22.0,
+    "cushion_N_per_limb": 0.0,
+    "rear_holder_N_per_limb": 485.0,
+    "strain_root_pct": 0.7187,
+    "strain_free_pct": 0.7207,
+    "peak_strain_s": 22.0,
+    "gap_to_M3x8_tip_mm_est": 1.376
+   },
+   "U_full_J": 16.392,
+   "peak_hook_N": 388.8,
+   "latched_hook_N": 385.2,
+   "rear_stop_hook_seat_N": 421.9,
+   "rear_stop_strain_pct": 0.7493,
+   "Lp_mm": 230.07,
+   "Ls_mm": 166.847,
+   "cable_wrap_mm": {
+    "brace": 18.0343,
+    "full": 33.4143
+   }
+  },
+  {
+   "label": "p2_sized, crown f_R300e + TPU pad (NEW)",
+   "source": "sized_crowntpu_E37_t0.71",
+   "provenance": "simulated",
+   "brace": {
+    "axle_B": [
+     -71.148,
+     128.0
+    ],
+    "phi_deg": 273.599,
+    "tip_deg": 10.89,
+    "limb_end_B": [
+     -79.5,
+     118.49
+    ],
+    "strain_pct": 0.1653,
+    "U_J": 1.082,
+    "Tp_N": 31.4,
+    "Ts_N": 84.7,
+    "d_axle_vs_CAD_A2_mm": 2.651,
+    "d_axle_vs_CAD_A2_xy": [
+     -0.643,
+     2.572
+    ],
+    "d_phi_vs_CAD_A2_deg": -5.143,
+    "cam_mate_deg": 124.788,
+    "crown_N_per_limb": 330.8,
+    "crown_s": 15.4,
+    "cushion_N_per_limb": 186.4,
+    "rear_holder_N_per_limb": 110.7,
+    "strain_root_pct": 0.1653,
+    "strain_free_pct": 0.1593,
+    "peak_strain_s": 15.41,
+    "gap_to_M3x8_tip_mm_est": 1.627
+   },
+   "full": {
+    "axle_B": [
+     -65.305,
+     85.833
+    ],
+    "phi_deg": 174.931,
+    "tip_deg": -5.741,
+    "limb_end_B": [
+     -76.03,
+     79.11
+    ],
+    "strain_pct": 0.7291,
+    "U_J": 17.603,
+    "Tp_N": 212.7,
+    "Ts_N": 610.9,
+    "d_axle_vs_CAD_A2_mm": 0.897,
+    "d_axle_vs_CAD_A2_xy": [
+     -0.219,
+     0.87
+    ],
+    "d_phi_vs_CAD_A2_deg": 0.322,
+    "cam_mate_deg": 42.751,
+    "crown_N_per_limb": 742.4,
+    "crown_s": 22.0,
+    "cushion_N_per_limb": 221.5,
+    "rear_holder_N_per_limb": 452.7,
+    "strain_root_pct": 0.7266,
+    "strain_free_pct": 0.7291,
+    "peak_strain_s": 22.0,
+    "gap_to_M3x8_tip_mm_est": 1.409
+   },
+   "U_full_J": 16.521,
+   "peak_hook_N": 393.3,
+   "latched_hook_N": 389.7,
+   "rear_stop_hook_seat_N": 426.6,
+   "rear_stop_strain_pct": 0.7578,
+   "Lp_mm": 230.07,
+   "Ls_mm": 166.847,
+   "cable_wrap_mm": {
+    "brace": 18.0335,
+    "full": 33.4158
+   }
+  }
+ ],
+ "cam_mate_constant_deg": [
+  137.921156,
+  137.921153
+ ],
+ "pad_press": {
+  "brace": {
+   "s_range": [
+    5.119211694205403,
+    18.85938822217775
+   ],
+   "squeeze_max_mm": 0.874,
+   "squeeze_on_flat_mm": [
+    0.85,
+    0.874
+   ]
+  },
+  "full": {
+   "s_range": [
+    5.119211694205403,
+    18.85938822217775
+   ],
+   "squeeze_max_mm": 1.111,
+   "squeeze_on_flat_mm": [
+    0.89,
+    1.105
+   ]
+  },
+  "rear_stop": {
+   "s_range": [
+    5.119211694205403,
+    18.85938822217775
+   ],
+   "squeeze_max_mm": 1.134,
+   "squeeze_on_flat_mm": [
+    0.904,
+    1.127
+   ]
+  }
+ },
+ "take_up_table": [
+  {
+   "take_up_mm": 0.715,
+   "dLs_mm": -3.3,
+   "strain_rigid_pct": 0.7492,
+   "margin_rigid": 1.0278,
+   "rear_stop_strain_rigid_pct": 0.7766,
+   "brace_axle_rigid": [
+    -71.163,
+    128.011
+   ],
+   "full_axle_rigid": [
+    -65.096,
+    85.373
+   ],
+   "strain_crowntpu_pct": 0.7291,
+   "U_crowntpu_E37_J": 16.521,
+   "rear_stop_strain_crowntpu_pct": 0.7578,
+   "brace_axle_crowntpu": [
+    -71.148,
+    128.0
+   ],
+   "full_axle_crowntpu": [
+    -65.305,
+    85.833
+   ],
+   "brace_phi_crowntpu": 273.599,
+   "full_phi_crowntpu": 174.931,
+   "U_E35_J": 15.34,
+   "E_shot_E35_J": 15.154,
+   "KE154_twin_E35_J": 11.7,
+   "v154_twin_E35_mps": 48.42,
+   "KE154_loss_model_E35_J": 11.297,
+   "KE154_best_estimate_E35_J": 10.615,
+   "KE250_twin_E35_J": 13.171,
+   "floor_11J_margin_loss_model_J": 0.297,
+   "floor_11J_margin_best_J": -0.385,
+   "U_E37_J": 16.217,
+   "latched_E37_N": 384.1,
+   "rear_stop_seat_E37_N": 422.0,
+   "rear_stop_holders_E37_N_est": 461.9,
+   "margin_600N": 1.299,
+   "hand_worst_E37_N": 93.5,
+   "margin_120N": 1.284,
+   "Ts154_E37_N": 1590.8,
+   "Tp154_E37_N": 724.0,
+   "axle154_E37_N": 2038.7,
+   "Ts250_E37_N": 1155.3,
+   "Ts154_vs_today": 1.0,
+   "axle154_vs_today": 1.0,
+   "F1_cam_H1_fatigue_154": 0.9,
+   "H6_cam_H1_static_154": 1.26,
+   "F2_cam_H1_fatigue_250": 1.24,
+   "F5_tensioner_b_fatigue_154": 1.12,
+   "F10_cam_post_fatigue_154": 1.84,
+   "T_b_static_154": 1.54
+  },
+  {
+   "take_up_mm": 1.2,
+   "dLs_mm": -3.785,
+   "strain_rigid_pct": 0.7601,
+   "margin_rigid": 1.013,
+   "rear_stop_strain_rigid_pct": 0.7875,
+   "brace_axle_rigid": [
+    -71.009,
+    127.426
+   ],
+   "full_axle_rigid": [
+    -65.078,
+    84.451
+   ],
+   "strain_crowntpu_pct": 0.7403,
+   "U_crowntpu_E37_J": 17.035,
+   "rear_stop_strain_crowntpu_pct": 0.769,
+   "brace_axle_crowntpu": [
+    -70.996,
+    127.416
+   ],
+   "full_axle_crowntpu": [
+    -65.292,
+    84.931
+   ],
+   "brace_phi_crowntpu": 274.773,
+   "full_phi_crowntpu": 175.548,
+   "U_E35_J": 15.827,
+   "E_shot_E35_J": 15.638,
+   "KE154_twin_E35_J": 11.997,
+   "v154_twin_E35_mps": 49.04,
+   "KE154_loss_model_E35_J": 11.584,
+   "KE154_best_estimate_E35_J": 10.88,
+   "KE250_twin_E35_J": 13.535,
+   "floor_11J_margin_loss_model_J": 0.584,
+   "floor_11J_margin_best_J": -0.12,
+   "U_E37_J": 16.732,
+   "latched_E37_N": 392.7,
+   "rear_stop_seat_E37_N": 431.0,
+   "rear_stop_holders_E37_N_est": 471.8,
+   "margin_600N": 1.272,
+   "hand_worst_E37_N": 96.2,
+   "margin_120N": 1.248,
+   "Ts154_E37_N": 1637.4,
+   "Tp154_E37_N": 749.3,
+   "axle154_E37_N": 2101.1,
+   "Ts250_E37_N": 1197.4,
+   "Ts154_vs_today": 1.0293,
+   "axle154_vs_today": 1.0306,
+   "F1_cam_H1_fatigue_154": 0.874,
+   "H6_cam_H1_static_154": 1.224,
+   "F2_cam_H1_fatigue_250": 1.196,
+   "F5_tensioner_b_fatigue_154": 1.088,
+   "F10_cam_post_fatigue_154": 1.788,
+   "T_b_static_154": 1.496
+  },
+  {
+   "take_up_mm": 1.64,
+   "dLs_mm": -4.225,
+   "strain_rigid_pct": 0.77,
+   "margin_rigid": 1.0,
+   "rear_stop_strain_rigid_pct": 0.7972,
+   "brace_axle_rigid": [
+    -70.872,
+    126.895
+   ],
+   "full_axle_rigid": [
+    -65.065,
+    83.612
+   ],
+   "strain_crowntpu_pct": 0.7504,
+   "U_crowntpu_E37_J": 17.509,
+   "rear_stop_strain_crowntpu_pct": 0.7791,
+   "brace_axle_crowntpu": [
+    -70.86,
+    126.887
+   ],
+   "full_axle_crowntpu": [
+    -65.285,
+    84.112
+   ],
+   "brace_phi_crowntpu": 275.843,
+   "full_phi_crowntpu": 176.108,
+   "U_E35_J": 16.276,
+   "E_shot_E35_J": 16.083,
+   "KE154_twin_E35_J": 12.266,
+   "v154_twin_E35_mps": 49.58,
+   "KE154_loss_model_E35_J": 11.844,
+   "KE154_best_estimate_E35_J": 11.12,
+   "KE250_twin_E35_J": 13.867,
+   "floor_11J_margin_loss_model_J": 0.844,
+   "floor_11J_margin_best_J": 0.12,
+   "U_E37_J": 17.206,
+   "latched_E37_N": 400.7,
+   "rear_stop_seat_E37_N": 439.4,
+   "rear_stop_holders_E37_N_est": 481.0,
+   "margin_600N": 1.247,
+   "hand_worst_E37_N": 98.7,
+   "margin_120N": 1.216,
+   "Ts154_E37_N": 1680.3,
+   "Tp154_E37_N": 772.8,
+   "axle154_E37_N": 2158.6,
+   "Ts250_E37_N": 1236.5,
+   "Ts154_vs_today": 1.0562,
+   "axle154_vs_today": 1.0588,
+   "F1_cam_H1_fatigue_154": 0.852,
+   "H6_cam_H1_static_154": 1.193,
+   "F2_cam_H1_fatigue_250": 1.159,
+   "F5_tensioner_b_fatigue_154": 1.06,
+   "F10_cam_post_fatigue_154": 1.742,
+   "T_b_static_154": 1.458
+  }
+ ],
+ "sensitivity_vs_new": [
+  {
+   "case": "sens_crowntpu_E35_t0.71",
+   "what": "E 35 instead of 37",
+   "brace": {
+    "d_axle_mm": 0.0001,
+    "d_phi_deg": 0.0002,
+    "strain_pct": 0.1655
+   },
+   "full": {
+    "d_axle_mm": 0.0013,
+    "d_phi_deg": 0.0001,
+    "strain_pct": 0.7296
+   },
+   "d_strain_full_pts": 0.0005,
+   "U_J": 15.634
+  },
+  {
+   "case": "sens_crowntpu_sq110_E37_t0.71",
+   "what": "cushion overlap 1.10 mm instead of 0.85 (flat n 1.75)",
+   "brace": {
+    "d_axle_mm": 0.0009,
+    "d_phi_deg": 0.001,
+    "strain_pct": 0.1667
+   },
+   "full": {
+    "d_axle_mm": 0.0065,
+    "d_phi_deg": 0.0005,
+    "strain_pct": 0.7315
+   },
+   "d_strain_full_pts": 0.0024,
+   "U_J": 16.556
+  },
+  {
+   "case": "sens_crowntpu_refine2_E37_t0.71",
+   "what": "root mesh refined x2",
+   "brace": {
+    "d_axle_mm": 0.0,
+    "d_phi_deg": -0.0,
+    "strain_pct": 0.1653
+   },
+   "full": {
+    "d_axle_mm": 0.0,
+    "d_phi_deg": -0.0,
+    "strain_pct": 0.7291
+   },
+   "d_strain_full_pts": -0.0,
+   "U_J": 16.521
+  },
+  {
+   "case": "sens_crowntpu_sj20_E37_t0.71",
+   "what": "root segment to s 20 instead of 22",
+   "brace": {
+    "d_axle_mm": 0.0,
+    "d_phi_deg": 0.0,
+    "strain_pct": 0.1653
+   },
+   "full": {
+    "d_axle_mm": 0.0285,
+    "d_phi_deg": -0.002,
+    "strain_pct": 0.726
+   },
+   "d_strain_full_pts": -0.0032,
+   "U_J": 16.495
+  },
+  {
+   "case": "sized_crown_E37_t0.71",
+   "what": "no TPU pad",
+   "brace": {
+    "d_axle_mm": 0.0027,
+    "d_phi_deg": -0.0032,
+    "strain_pct": 0.1617
+   },
+   "full": {
+    "d_axle_mm": 0.0224,
+    "d_phi_deg": -0.0016,
+    "strain_pct": 0.7207
+   },
+   "d_strain_full_pts": -0.0084,
+   "U_J": 16.392
+  }
+ ],
+ "cable_wrap_check": {
+  "source_cases": "sized_crowntpu_E37_t0.71",
+  "wrap_len_mm": {
+   "brace": 18.0335,
+   "full": 33.4158
+  },
+  "track_points": 1375,
+  "track_total_len_mm": 63.026268130284876,
+  "track_radius_mm": {
+   "min": 10.620999999999999,
+   "max": 10.621000000000002
+  },
+  "2026-12-12": {
+   "groove_cut_z_B": 21.28,
+   "rim_cut_z_B": 23.18
+  },
+  "2026-12-14": {
+   "groove_cut_z_B": 21.28,
+   "rim_cut_z_B": 23.38
+  },
+  "groove_floor_under_wrapped_arc": {
+   "track_radius_mm": 10.621,
+   "r_12_14": {
+    "min": 9.474473249296448,
+    "max": 9.50109569768574
+   },
+   "r_12_12_where_grooved": {
+    "min": 9.474473249296448,
+    "max": 9.500797393237999,
+    "s_from_mm": 3.8551238419670133
+   },
+   "r_12_12_before_groove": {
+    "s_range_mm": [
+     0.0,
+     3.8300905702659285
+    ],
+    "r_min": 10.980809235127373,
+    "angle_deg": [
+     140.66171505739365,
+     120.00000000000004
+    ]
+   },
+   "max_change_where_both_grooved_mm": 0.01516785963684697
+  },
+  "bound_12_12_vs_12_14_cable_mm": {
+   "arc_rad": 0.3606149568604076,
+   "rim_above_track_mm": 0.36650792626284634,
+   "length_if_cord_rode_the_12_12_rim_mm": 0.1321682400182738,
+   "note": "upper bound: the 12-12 CAD had the plain rim R10.99 over this arc (no groove at z 21.28); a cord riding it would sit (R10.99 - track R) further out over this angle. The twin's track never had it."
+  }
+ }
+}
