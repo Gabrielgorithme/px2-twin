@@ -334,5 +334,7 @@
    "Components/EccentricBush.SLDPRT (2026-12-16 13:16, 57089 bytes)"
   ],
   "not_saved": "A. Slider opened for the sweep, transforms set and restored (2.2e-16), closed unsaved; file unchanged"
- }
+ },
+ "cad_sync_record_session4": "audit_out/sear_bush/2026-12-16_searbush4.json",
+ "cad_sync_note_session4": "session 4 (2026-12-16): python -m tools.cad_sync cosmetic --tag searbush4 --no-mesh, every SolidWorks document closed. PX2 rebuilt in Load, What's Wrong empty; 120 parts (241 instances) read in 482 s; 175 CAD files identical before and after; assembly STEP PX2_2026-12-16_b.STEP (sha256 ea6df8a3f8b269da...). Against session 3's record only EccentricBush differs (volume 138.0932 -> 134.6602 mm3, mass 0.38804 -> 0.37840 g, CoM); bores, box and poses unchanged (docs/sear_bush/reread_diff.json). Guard: REFUSE as in session 3, plus EccentricBush mass -2.49 % (no sim reads it). Record kept in audit_out/"
 }

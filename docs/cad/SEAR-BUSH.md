@@ -148,3 +148,17 @@ moved with the bore (axis at the bush axis + 0.20 (−cos β, −sin β)), by se
   clear (the same −5° touch as the new notch on that side), then 0.040 (10°), 0.087 (12°, TRIG-HOLD's setting), 0.305 (20°), 0.357 (22.8°), 0.446 (30°), 0.507 mm³ (40°).
   It matches the CAD to 0.001 mm³ at session 2's 21.9, 22.8 and 26.22° and at every session 4 point (16.2°: 0.209
   against session 2's 0.189).
+
+**Twin re-read (session 4).** `python -m tools.cad_sync cosmetic --tag searbush4 --no-mesh`, run with every SolidWorks
+document closed. PX2 rebuilt in Load, What's Wrong empty; 120 parts (241 instances) read in 482 s; the 175 CAD files had
+the same size and time before and after; assembly STEP `OneDrive\PX2\STEP\PX2_2026-12-16_b.STEP` (17.7 MB, sha256
+ea6df8a3f8b2…). Record `audit_out/sear_bush/2026-12-16_searbush4.json` (moved out of `data/cad_sync/records/` for the
+reason given in session 3).
+- **Against session 3's read** (`docs/sear_bush/reread_diff.py` → `reread_diff.json`; tolerances 1e-5 g, 0.001 mm³,
+  1e-4 mm, 1e-5 on transforms): only EccentricBush differs, volume 138.0932 → 134.6602 mm³, mass 0.38804 → 0.37840 g,
+  centre of mass (part frame) (3.360, 0.124, 0.000) → (3.278, 0.097, 0.034). Its two bores, its box and both instance
+  transforms are unchanged; the 119 other parts are identical.
+- **Guard: refuse**, the same list as session 3 plus `EccentricBush: mass 0.388 g -> 0.378 g (-2.49 %, over 1 %)`. The
+  bush's mass feeds no simulation (a fixed part; TRIG-HW's latch twin reads the bolt position its bore sets), so the
+  line is meant and goes with the reference's acceptance by the re-validation task.
+

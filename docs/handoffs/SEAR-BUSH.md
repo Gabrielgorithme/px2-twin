@@ -352,6 +352,14 @@ part was saved. Every dimension and number: `docs/cad/SEAR-BUSH.md`, session 4.
 - **Not changed:** the bush's OD, bore, offset, length and pose (22.8°), the bolt, the wire, the plates, every latch
   number of §3, §4 and §9 (no simulation reads the notch: `data/cad_sim_deps.json` probes the bush's cylinders and
   position only).
+- **Twin re-read** (`python -m tools.cad_sync cosmetic --tag searbush4 --no-mesh`, with every SolidWorks document closed
+  and nothing unsaved): PX2 rebuilt in Load with What's Wrong empty, 120 parts read in 8 min, the 175 CAD files the same
+  size and time before and after, assembly STEP `PX2_2026-12-16_b.STEP` (sha256 ea6df8a3…). Against session 3's read
+  (`docs/sear_bush/reread_diff.py` → `reread_diff.json`) exactly one part changed: EccentricBush, volume 138.093 →
+  134.660 mm³, mass 0.3880 → 0.3784 g, centre of mass 0.093 mm. Its bores, box and both poses are unchanged, and so is
+  every other part. The guard refuses as in session 3 (Decision 18), with one new line: the bush's mass −2.49 % (over
+  its 1 % flag). No simulation reads that mass (the bush is a fixed part; the latch reads its bore's position), so it
+  is accepted with the rest of the reference (Next steps 2). The record is kept in `audit_out/sear_bush/`.
 
 ## Decisions
 1. **Layout L2 (bush cut once to 6.0, cheeks as the fork) over L1 (8.0 bush as bought).**
@@ -471,7 +479,7 @@ eccentric bush's 40° notch, its interference sweep and a second re-read (sessio
   replaced, order E); the Excel copy regenerated (`make_xlsx.py`, every price checked)
 - Raw rows: `audit_out/sear_bush/rows.jsonl` (git-ignored)
 - Session 4 (bush notch): `docs/sear_bush/notch_sweep.py` → `notch_sweep.json` (wire against the old and new notch by
-  bush turn); `docs/cad/SEAR-BUSH.md` (session 4 section); `data/cad_snapshots/2026-12-16_SEAR-BUSH.json` (EccentricBush
+  bush turn); `docs/sear_bush/reread_diff.py` → `reread_diff.json` (second re-read against session 3's); `docs/cad/SEAR-BUSH.md` (session 4 section); `data/cad_snapshots/2026-12-16_SEAR-BUSH.json` (EccentricBush
   and the sweep added); `docs/trigger_hw/bench_sheet.md` (step 6); record, guard and sweep logs in `audit_out/sear_bush/`
   (git-ignored)
 - Session 3 (re-read): `docs/sear_bush/reread_check.py` → `reread_check.json`; `bush_twin.py` design key `l2cad_*`;
