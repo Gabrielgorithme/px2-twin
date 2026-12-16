@@ -180,4 +180,14 @@ ratio is 1 with the switch on, and that Play has no detail mechanism of its own.
 
 ## Tests
 
-TESTS_PLACEHOLDER
+One pytest at a time, `C:\Users\gabri\.venvs\px2-twin\Scripts\python.exe -m pytest ...`, busy PC (CPU 94-100 %):
+
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_toy_perf.py`: 2 passed (11:22); rerun after the last change (12:16): 2 passed.
+- `px2_twin/web/3d/test_toy_lever.py`: `test_play_lever` and `test_step_files_are_pure...` passed;
+  `test_default_page_still_names_no_toy_file` failed on a second `import("./toy/...")` in viewer.js (frameTime); fixed
+  by going through `toy.scriptFrame` (viewer.js keeps its single toy import), and the two static tests then passed.
+- `px2_twin/web/3d/test_perf.py`: 5 passed, limits untouched (timeline counters unchanged).
+
+Not run: the rest of the package's browser tests (test_toy_shell.py among them: mode.js changed; the strip's
+chips now update at the 10 Hz tick, at most 100 ms later than before).
