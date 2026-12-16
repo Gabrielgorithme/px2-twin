@@ -78,6 +78,7 @@ export async function measurePlaySession(V, { durationMs = 10000, warmupMs = 100
   const gpu = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
   const keepPerf = perf.on;
   perf.on = true;
+  toy.measuring?.(true);
   toy.pause(true);
   toy.reset("rest");
   const raf = () => new Promise((r) => requestAnimationFrame(r));
@@ -123,6 +124,7 @@ export async function measurePlaySession(V, { durationMs = 10000, warmupMs = 100
     }
   } finally {
     toy.pause(false);
+    toy.measuring?.(false);
     perf.on = keepPerf;
   }
   const iv = stats(intervals);

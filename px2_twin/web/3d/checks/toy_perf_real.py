@@ -95,7 +95,13 @@ def main(argv: list[str] | None = None) -> int:
         c.call("Page.bringToFront")
         c.keep_visible()
         c.call("Page.navigate", url=f"{base}/web/3d/ws_v/a/index.html?build={a.build}&play=1&perf=1{a.extra}")
-        c.wait("document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready && PX2V.toy && PX2V.toy.on && window.PX2PerfReal", 300.0)
+        try:
+            c.wait("document.body && document.body.dataset.vaReady === '1' && window.PX2V && PX2V.ready && PX2V.toy && PX2V.toy.on && window.PX2PerfReal", 300.0)
+        except Exception:
+            print("page state:", c.js("JSON.stringify({va: document.body && document.body.dataset.vaReady, ready: !!(window.PX2V && PX2V.ready), "
+                                      "toy: !!(window.PX2V && PX2V.toy), pr: !!window.PX2PerfReal, err: window.PX2V && PX2V.S && PX2V.S.consoleErrors.slice(0, 5), "
+                                      "e2: window.PX2V && PX2V.error})"), file=sys.stderr)
+            raise
         if a.cpu_throttle > 1:
             c.call("Emulation.setCPUThrottlingRate", rate=a.cpu_throttle)
         dur = max(500, int(round(a.seconds * 1000)))

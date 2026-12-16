@@ -1506,10 +1506,14 @@ function setU(u) {
 // TOY-SHELL: Play mode (off by default). Play places the parts from one live sample in the contract's format
 // (toy/live_sample.js) through applyLive, beside setU, which stays the timeline's path. The toy files are imported
 // only when Play is entered (?play=1, or the Play link in More > Modes); without it nothing below runs.
-function applyLive(payload) {
+// TOY-PERF: opts { fast: true } (Play's frame loop): the Animator's fast path (only what moved is placed again, the bow
+// redrawn only when the live sample's bow changed) and the render in this same frame (no frame of latency); without
+// opts, the full update and a queued render, as before.
+function applyLive(payload, opts = null) {
+  const fast = !!opts?.fast;
   const frame = perf.time("toy.parts", () => {
     const f = v1Frame(payload.samples[0], 0, 1, null);
-    if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame: f, k: 0, blend: null }, f);
+    if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame: f, k: 0, blend: null }, f, fast ? { live: true, shapes: payload.bowSerial } : null);
     return f;
   });
   perf.time("toy.overlays", () => {
@@ -1517,8 +1521,24 @@ function applyLive(payload) {
     overlays.update({ ...overlayCtx(), frame, drawFrame: frame, extraForces: S.toyExtraForces });
   });
   shadowDirty();
-  draw();
+  if (fast && opts.now) drawNow();
+  else draw();
   return frame;
+}
+// TOY-PERF: Play's lite switch drives the two mechanisms that exist: the FE display's detail level (fe_stress.js
+// setDetailLevel: "lite" while on, its own rule again when off) and the renderer's pixel ratio under PIXEL_RATIO_CAP
+// (1 while on, min(PIXEL_RATIO_CAP, devicePixelRatio) when off, as at load). Nothing else changes.
+function setLiteRender(on) {
+  S.feStress?.setDetailLevel?.(on ? "lite" : null);
+  const pr = on ? Math.min(1, PIXEL_RATIO_CAP, window.devicePixelRatio || 1) : Math.min(PIXEL_RATIO_CAP, window.devicePixelRatio || 1);
+  if (renderer.getPixelRatio() !== pr) {
+    renderer.setPixelRatio(pr);
+    setHatchPixelRatio(pr);
+    resize();
+  }
+  if (S.feStressOn) refreshEffort();
+  draw();
+  return { on: !!on, pixelRatio: renderer.getPixelRatio(), feDetail: S.feStress?.detailLevel?.() ?? null };
 }
 // TOY-PERF: PX2V.frameTime(n, true) in Play: the moving frame is one 60 Hz frame of a scripted Play session (pull,
 // hold, release, snap-back: toy/perf_play.js), rendered and GPU-synced by the same measureFrameTime
@@ -1540,8 +1560,13 @@ async function enterPlay() {
   if (playback.playing) playback.pause();
   const { enterPlay: enter } = await import("./toy/mode.js");
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
-    useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive() });
-  Object.assign(window.PX2V, { toy, applyLive });
+    useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive(), setLiteRender, isSoftware: () => isSoftwareRenderer(renderer) });
+  Object.assign(window.PX2V, {
+    toy, applyLive,
+    renderNow: drawNow, // TOY-PERF: a render now (tests, frameTime)
+    // TOY-PERF (tests): the Animator's own full update of Play's live sample (the timeline's code path)
+    animFullUpdate: () => { applyLive(toy.live.payload); drawNow(); },
+  });
   return toy;
 }
 
