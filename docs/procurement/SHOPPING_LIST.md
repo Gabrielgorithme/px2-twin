@@ -334,9 +334,11 @@ No DIN 179 4 x 7 x 8 on Amazon.fr or AliExpress (searched 12-16). norelem's DIN 
   ±2.6° on the thread crests (its foot up to ±1.9 mm sideways): checked clear in the CAD, nearest part 4.3 mm away.
 - **Eccentric bushes (PINS-SIMPLE):** make both in one set-up, bore Ø4 H7 offset 0.20 ±0.03, OD milled to turn by hand
   in the reamed plate hole without shake (no micrometer band). Measure each bush's offset with calipers: (thickest
-  wall − thinnest wall) / 2. The bench rule is the **trigger rest angle**, not the mark: set point rest −0.33°, never
-  past −0.67°. The mark angles that give them are in `docs/trigger_hw/bench_sheet.md` section 3 (12° and 25° down
-  at offset 0.20; 10.4° and 21.6° at 0.23; 14.2° and 29.8° at 0.17).
+  wall − thinnest wall) / 2. The bench rule is the **trigger rest angle**, not the mark: set point rest −0.80°, never
+  past −1.0° (SEAR-BUSH's Ø7 bush roller; TRIG-HOLD's −0.33° / −0.67° were for the old Ø6 tire), and never past 45° of
+  bush turn (the end of the +y bush's 40° notch under the detent wire). The mark angles that give them are in
+  `docs/trigger_hw/bench_sheet.md` section 3 (30.3° and 39.1° down at offset 0.20; 26.0° and 33.3° at 0.23; 36.4° and
+  45° at 0.17, where 45° stops the rest at −0.95°).
 
 - **CableKnob M6 x 20 countersunk (K17), both knobs:** medium threadlocker (C02) on the thread, then 5.0-5.6 N·m
   (aim at 5.3) on the screw head with the nut held, with a torque driver (the band is too narrow to hit by feel;
