@@ -157,6 +157,23 @@
    ]
   },
   {
+   "id": "SEAR-7075",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "SEAR-CHK"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Can the sear be all 7075-T6? (Gabriel 12-16 main priority) Numbers check of Gemini Carbon's top 3 (inverted stop, refinement suite, trigger-pocket stop) + Gabriel's thin-sleeve route; FE, no CAD",
+   "spec": "run2/specs/SEAR-7075.md; docs/sear_ideas/GEMINI_CARBON_IDEAS_2026-12-16.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Plain answer: which route(s) let an all-7075-T6 sear pass the 600 N check, 25k cycles at 408 N, pull floor, creep, fretting, wear and clearances, with margins; if none, the closest and the lightest fallback.",
+    "Per route: clearance sweep, stop energy, TPU strain vs 0.40/0.60, stop force, converged FE of the 7075 sear, pins/dowels, and new loads on other parts (labelled).",
+    "Comparison table and outline pictures vs today's sear. No CAD edit, nut untouched, no limit changed."
+   ]
+  },
+  {
    "id": "TOY-SHELL-FIX",
    "tier": 1,
    "mode": "auto",
@@ -4146,21 +4163,6 @@
     "A scaling table for 7075-T6 and a machinable steel, labelled as scaling."
    ],
    "effort": "high"
-  },
-  {
-   "id": "SLEEVE-THIN",
-   "tier": 2,
-   "mode": "auto",
-   "needs_sw": false,
-   "deps": [],
-   "tests": "tests/test_line_endings.py",
-   "title": "Could a thin TPU sear sleeve work and shrink the lobe step? (Gabriel 12-16 idea): sweep rubber thickness and reel vs sleeve strain, tooth and lock-pin load, lobe step size",
-   "spec": "run2/specs/SLEEVE-THIN.md; run2/DESIGN_LOCK.md",
-   "acceptance": [
-    "Sweep table: rubber thickness x reel -> sleeve strain vs 0.40/0.60, stop angle and spring-leg margin, tooth stress, lock-pin load, lobe step size and wall to the lock-pin hole (labelled).",
-    "Plain verdict: does any thin sleeve pass everything; if not, what would (with numbers). No part changed, no limit changed.",
-    "Picture: today's lobe step vs the thin-sleeve step, same scale."
-   ]
   }
  ]
 }
