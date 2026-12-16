@@ -121,6 +121,22 @@
  },
  "tasks": [
   {
+   "id": "TOY-SHELL-FIX",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py px2_twin/web/3d/test_toy_perf.py px2_twin/web/3d/test_toy_lever.py",
+   "title": "Main red since TOY-PERF: test_toy_shell.py sees two extra PX2V keys (renderNow, animFullUpdate); move them under PX2V.toy",
+   "spec": "run2/specs/TOY-SHELL-FIX.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "test_toy_shell.py passes alone on the task branch, unedited.",
+    "PX2V gains only toy and applyLive in Play; renderNow and animFullUpdate live under PX2V.toy.",
+    "test_toy_perf.py and test_toy_lever.py pass with only the call sites renamed: no threshold, budget or assertion changed (diff shown in the handoff).",
+    "The 120 s Play wait in test_toy_shell.py is not changed."
+   ]
+  },
+  {
    "id": "MAINRED-ANIM",
    "tier": 2,
    "mode": "auto",
