@@ -171,6 +171,11 @@ takes the best of three). The strip shows the mean of the last second (`phys …
 
 ## Test record
 
-- `python -m pytest px2_twin/web/3d/test_toy_lever.py -q -s`: 3 passed (final code, 08:19).
-- `python -m pytest px2_twin/web/3d/test_toy_shell.py -q -k play_mode`: passed after the rewrite (08:08); full
-  targeted runs at the end below.
+Final targeted runs on the committed code, one pytest at a time (PC at 58-100 % CPU from SolidWorks and other agents):
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_toy_lever.py`: 3 passed (08:19; the numbers above are from this run,
+  `audit_out/toy_lever_report.json`).
+- `px2_twin/web/3d/test_toy_shell.py`: 4 passed.
+- `px2_twin/web/3d/test_perf.py`: 5 passed, limits untouched, `fe_on_vs_off` 0.9879 (limit 1.15). A first attempt
+  was cut by my own 20-minute shell timeout before its summary (its ratio had printed 1.0446); the rerun alone took
+  about 25 minutes under full CPU load.
