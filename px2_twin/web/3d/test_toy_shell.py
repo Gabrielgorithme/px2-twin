@@ -172,10 +172,20 @@ def test_default_unchanged_and_play_mode(twin_server):
                 }
                 return null; })()""")
 
+        def wait_moved(th, g, what):
+            # on a miss, say what the toy saw: the grip point, the lever, the last events it logged
+            try:
+                c.wait(f"PX2V.toy.state().parts.lever.held === false && Math.abs(PX2V.toy.state().parts.lever.x - {th}) > 1", 20)
+            except TimeoutError:
+                diag = c.js("({ lever: PX2V.toy.state().parts.lever, step: PX2V.toy.state().step, "
+                            "log: PX2V.toy.events().log.slice(-12), vw: innerWidth, vh: innerHeight })")
+                raise AssertionError(f"{what}: lever did not move from {th}; grip {g}; {json.dumps(diag)}") from None
+
         cam0 = c.js("PX2V.camera.position.toArray()")
         th0 = c.js("PX2V.toy.state().parts.lever.x")
         g = grip_screen()
         assert g, "no screen point on the lever"
+        print("TOY-SHELL mouse grip px:", g, "lever deg:", th0)
         c.mouse("mouseMoved", g[0], g[1])
         c.mouse("mousePressed", g[0], g[1], 1, "left")
         held = c.js("({ orbit: PX2V.controls.enabled })")
@@ -183,7 +193,7 @@ def test_default_unchanged_and_play_mode(twin_server):
             c.mouse("mouseMoved", g[0] - 18 * k, g[1] + 10 * k, 1, "left")
             time.sleep(0.03)
         c.mouse("mouseReleased", g[0] - 216, g[1] + 120, 0, "left")
-        c.wait(f"PX2V.toy.state().parts.lever.held === false && Math.abs(PX2V.toy.state().parts.lever.x - {th0}) > 1", 20)
+        wait_moved(th0, g, "mouse")
         after_mouse = c.js("({ x: PX2V.toy.state().parts.lever.x, orbit: PX2V.controls.enabled, cam: PX2V.camera.position.toArray(), sel: PX2V.S.selected || null })")
         assert held["orbit"] is False, "orbit suspended during the drag"
         assert after_mouse["orbit"] is True, "orbit restored after"
@@ -198,7 +208,7 @@ def test_default_unchanged_and_play_mode(twin_server):
             c.call("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": g[0] + 15 * k, "y": g[1] - 8 * k}])
             time.sleep(0.03)
         c.call("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
-        c.wait(f"PX2V.toy.state().parts.lever.held === false && Math.abs(PX2V.toy.state().parts.lever.x - {th1}) > 1", 20)
+        wait_moved(th1, g, "touch")
         after_touch = c.js("({ x: PX2V.toy.state().parts.lever.x, orbit: PX2V.controls.enabled })")
         assert after_touch["orbit"] is True
 
