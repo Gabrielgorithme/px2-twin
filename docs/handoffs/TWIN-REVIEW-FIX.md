@@ -144,7 +144,9 @@ Session 1 (12-16 14:16-16:46), each alone:
 - `px2_twin/web/3d/ws_v/a/test_va_black.py::test_accuracy_tag`: **ERROR, fixture time-out** (`headless_dump.py:125`
   TimeoutError) while my own build warm-up ran beside it; busy PC, not a finding yet; rerun alone (Next steps)
 - Builds warmed on the final code (`scratch/trf/warm.py`, log `scratch/trf/warm.log`): p2_sized 1047 s, p2_pick 949 s,
-  p2_pick_strbal (see Next steps)
+  p2_pick_strbal 1130 s: all three warm at 16:34 on the final code
+- `test_accuracy_tag` rerun at 16:24 (beside the strbal warm-up): killed by my 960 s time limit before it reported;
+  inconclusive
 
 ## Next steps
 Done: everything in the acceptance list is implemented and committed. Left: the targeted test run.
