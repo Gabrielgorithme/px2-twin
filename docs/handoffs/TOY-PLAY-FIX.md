@@ -98,6 +98,11 @@ after the fact.
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
 ## Decisions
+- **Main's red test_toy_shell.py (rework 12-16 22:40).** The targeted test failed at "Play only adds PX2V.toy and
+  applyLive" on main too (TOY-PERF's `renderNow`/`animFullUpdate` on PX2V). TOY-SHELL-FIX already fixed it on its
+  unmerged branch (dcb49604: the hooks move under `PX2V.toy`, test_toy_perf call sites renamed, no test_toy_shell edit);
+  this branch cherry-picks that commit (one conflict in enterPlay, resolved keeping `progress`), so both merge the same
+  lines. Alternative, waiting for TOY-SHELL-FIX's merge, leaves this branch red.
 - **Ideas not acted on:** run elastic_check's 12 shot simulations and the lever simulations on 4 processes (bake ~3 min, same bits); serve the browser only tables + constants (~40 kB of the 520 kB pack).
 - **Background child process, not a thread.** The bake is pure Python: in a thread it holds the interpreter lock and
   slows every other request of the server (the reported starvation). A child process at below-normal priority leaves
