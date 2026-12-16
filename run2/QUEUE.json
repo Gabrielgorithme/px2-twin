@@ -4127,6 +4127,21 @@
     "A scaling table for 7075-T6 and a machinable steel, labelled as scaling."
    ],
    "effort": "high"
+  },
+  {
+   "id": "SLEEVE-THIN",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Could a thin TPU sear sleeve work and shrink the lobe step? (Gabriel 12-16 idea): sweep rubber thickness and reel vs sleeve strain, tooth and lock-pin load, lobe step size",
+   "spec": "run2/specs/SLEEVE-THIN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Sweep table: rubber thickness x reel -> sleeve strain vs 0.40/0.60, stop angle and spring-leg margin, tooth stress, lock-pin load, lobe step size and wall to the lock-pin hole (labelled).",
+    "Plain verdict: does any thin sleeve pass everything; if not, what would (with numbers). No part changed, no limit changed.",
+    "Picture: today's lobe step vs the thin-sleeve step, same scale."
+   ]
   }
  ]
 }
