@@ -170,5 +170,11 @@ Session 2 (12-16, final code, builds warm):
   17 passed
 - `tests/test_twin_ui.py` 5 passed; `px2_twin/web/3d/test_viewer3d.py` 15 passed; `px2_twin/web/3d/test_perf.py` 5 passed
 
+Session 3 (12-16 19:49-21:07, auditor note: dry-fire figure's load basis; text only, no number changed):
+- `px2_twin/effort/test_effort.py` all passed; `px2_twin/twin/test_effort_timeline.py` 3 passed (`valid_for` prefix unchanged)
+- `tests/test_line_endings.py` 4 passed; `tests/test_twin_consistency.py` 17 passed; `tests/test_twin_ui.py` 5 passed
+- `px2_twin/web/3d/test_viewer3d.py` 15 passed (first run cut at 13/15 by my own 20 min shell limit, rerun alone);
+  `px2_twin/web/3d/test_perf.py` 5 passed
+
 ## Next steps
 None: the acceptance list is done and the targeted tests pass on the final code.
