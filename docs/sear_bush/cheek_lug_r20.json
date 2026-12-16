@@ -1,0 +1,125 @@
+{
+ "what": "cheek tail lug as built (R2.0) vs session 1's R2.5, hand_checks.layout_checks at the design's N_st",
+ "design": "l2_v-0.52_c2.8_s-14.0",
+ "rest_deg": -0.8,
+ "N_st": {
+  "517": 368.8,
+  "600": 427.7,
+  "331": 236.2,
+  "408": 291.1
+ },
+ "lug": {
+  "2.5": {
+   "cheek_tails": {
+    "600": {
+     "F_per_cheek_N": 213.8,
+     "sections": {
+      "pocket_edge": {
+       "x_from_axle_mm": 3.8,
+       "t_mm": 1.75,
+       "h_mm": 5.38,
+       "sigma_MPa": 98.0,
+       "u_vs_Sy_4140": 0.15
+      },
+      "boss_edge": {
+       "x_from_axle_mm": 7.955,
+       "t_mm": 1.75,
+       "h_mm": 5.795,
+       "sigma_MPa": 169.7,
+       "u_vs_Sy_4140": 0.259
+      }
+     },
+     "lug_shear_out_MPa": 40.7,
+     "hole_bearing_MPa": 67.9
+    },
+    "517": {
+     "F_per_cheek_N": 184.4,
+     "sections": {
+      "pocket_edge": {
+       "x_from_axle_mm": 3.8,
+       "t_mm": 1.75,
+       "h_mm": 5.38,
+       "sigma_MPa": 84.5,
+       "u_vs_Sy_4140": 0.129
+      },
+      "boss_edge": {
+       "x_from_axle_mm": 7.955,
+       "t_mm": 1.75,
+       "h_mm": 5.795,
+       "sigma_MPa": 146.3,
+       "u_vs_Sy_4140": 0.223
+      }
+     },
+     "lug_shear_out_MPa": 35.1,
+     "hole_bearing_MPa": 58.5
+    }
+   },
+   "compliance_517": {
+    "axle_bending_extra_um": 18.05,
+    "vector_B_mm": [
+     -0.02186,
+     0.00769
+    ],
+    "along_force_line_um": 23.12
+   },
+   "vs_twin_um": 1.67,
+   "break_corr_deg": 0.0035
+  },
+  "2.0": {
+   "cheek_tails": {
+    "600": {
+     "F_per_cheek_N": 213.8,
+     "sections": {
+      "pocket_edge": {
+       "x_from_axle_mm": 3.8,
+       "t_mm": 1.75,
+       "h_mm": 4.725,
+       "sigma_MPa": 125.8,
+       "u_vs_Sy_4140": 0.192
+      },
+      "boss_edge": {
+       "x_from_axle_mm": 7.955,
+       "t_mm": 1.75,
+       "h_mm": 5.518,
+       "sigma_MPa": 186.7,
+       "u_vs_Sy_4140": 0.285
+      }
+     },
+     "lug_shear_out_MPa": 61.1,
+     "hole_bearing_MPa": 67.9
+    },
+    "517": {
+     "F_per_cheek_N": 184.4,
+     "sections": {
+      "pocket_edge": {
+       "x_from_axle_mm": 3.8,
+       "t_mm": 1.75,
+       "h_mm": 4.725,
+       "sigma_MPa": 108.4,
+       "u_vs_Sy_4140": 0.166
+      },
+      "boss_edge": {
+       "x_from_axle_mm": 7.955,
+       "t_mm": 1.75,
+       "h_mm": 5.518,
+       "sigma_MPa": 161.0,
+       "u_vs_Sy_4140": 0.246
+      }
+     },
+     "lug_shear_out_MPa": 52.7,
+     "hole_bearing_MPa": 58.5
+    }
+   },
+   "compliance_517": {
+    "axle_bending_extra_um": 18.05,
+    "vector_B_mm": [
+     -0.02324,
+     0.00868
+    ],
+    "along_force_line_um": 24.71
+   },
+   "vs_twin_um": 3.26,
+   "break_corr_deg": 0.0068
+  }
+ }
+}
