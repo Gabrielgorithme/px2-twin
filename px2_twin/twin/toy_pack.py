@@ -42,6 +42,7 @@ import hashlib
 import json
 import math
 import os
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -593,11 +594,30 @@ def pack_path(name: str, part: str) -> tuple[Path, str]:
     return CACHE_DIR / f"{name}_{key[:24]}_toy_{part}_{TOY_PACK_VERSION}.json", key
 
 
+# TOY-SHELL-FIX: one bake per pack file at a time. The lever pack takes minutes cold (395 s alone, up to 2400 s on a
+# loaded PC); a second request for it during that bake (the test fixture's warm-up, then Play) waits for the first one
+# and reads its file instead of starting a second bake.
+_BAKE_LOCKS: dict[Path, threading.Lock] = {}
+_BAKE_LOCKS_GUARD = threading.Lock()
+
+
+def _bake_lock(path: Path) -> threading.Lock:
+    with _BAKE_LOCKS_GUARD:
+        return _BAKE_LOCKS.setdefault(path, threading.Lock())
+
+
 def get_pack(name: str, part: str = "cocking", use_cache: bool = True) -> dict[str, Any]:
     """The servable pack (baked once per build and cached); ToyPackRefused when a column misses its bound."""
     if part not in BAKERS:
         raise ValueError(f"unknown toy pack part {part!r}; known: {sorted(BAKERS)}")
     path, key = pack_path(name, part)
+    if not use_cache:
+        return _get_pack(name, part, path, key, use_cache)
+    with _bake_lock(path):
+        return _get_pack(name, part, path, key, use_cache)
+
+
+def _get_pack(name: str, part: str, path: Path, key: str, use_cache: bool) -> dict[str, Any]:
     if use_cache and path.exists():
         pack = json.loads(path.read_text(encoding="utf-8"))
     else:

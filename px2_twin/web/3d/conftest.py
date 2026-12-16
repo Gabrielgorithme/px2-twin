@@ -5,6 +5,14 @@ build from its disk cache plus about 25 s of shot family each, minutes on a load
 which pushed the targeted run past the orchestrator's 900 s. The pages ask the same server for the same builds, the
 server's answers are cached on disk anyway, and no test changes server state, so one session server is equivalent.
 The tests' pages, budgets and assertions are unchanged. The server is shut down with its whole process tree.
+
+TOY-SHELL-FIX (12-17): Play fetches the build's cocking and lever toy packs, baked once per build key and cached
+beside the build. The lever bake alone took 395 s cold (measured on the merged branch, idle-ish PC; 337 to 2419 s in
+the worktrees' caches), longer than the toy tests' Play waits (120 s, 300 s), which time Play turning on (about 9 s
+warm). The full suite bakes it earlier (sims/toy_dynamics/test_lever_model.py, same cache folder); a targeted run of
+the toy browser tests did not, so it went red on every cold cache. ``_toy_packs_warm`` asks the session server for
+both packs once, before the first test_toy_* browser test, as wait_build does for the builds (and warm_run for a
+solve): the waits keep timing the page, not a cold bake. No wait, budget or assertion changed.
 """
 
 from __future__ import annotations
@@ -12,6 +20,9 @@ from __future__ import annotations
 import socket
 import subprocess
 import sys
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -40,3 +51,30 @@ def twin_server():
     finally:
         kill_tree(srv)
 
+
+TOY_PACK_PARTS = ("cocking", "lever")  # what toy/mode.js enterPlay() fetches
+TOY_PACK_TIMEOUT_S = 3600.0  # a cold lever bake: 2419 s was the slowest seen on a loaded PC (a warm-up, not a budget)
+_toy_warm: dict[str, float] = {}
+
+
+def _get_pack(base: str, part: str) -> float:
+    t0 = time.time()
+    with urllib.request.urlopen(f"{base}/api/twin/toy_pack?build={DEFAULT_BUILD}&part={part}",
+                                timeout=TOY_PACK_TIMEOUT_S) as r:
+        if r.status != 200:
+            raise RuntimeError(f"toy pack {part}: HTTP {r.status}")
+        r.read()
+    return time.time() - t0
+
+
+@pytest.fixture(autouse=True)
+def _toy_packs_warm(request):
+    """Before the first test_toy_* test that uses the session server: its default build's toy packs, baked (or read from
+    the cache) by the server itself, so Play's first fetch reads the cached file."""
+    if request.path.name.startswith("test_toy_") and "twin_server" in request.fixturenames and not _toy_warm:
+        base = request.getfixturevalue("twin_server")
+        with ThreadPoolExecutor(len(TOY_PACK_PARTS)) as ex:
+            took = dict(zip(TOY_PACK_PARTS, ex.map(lambda p: _get_pack(base, p), TOY_PACK_PARTS)))
+        _toy_warm.update(took)
+        print("toy packs warm: " + ", ".join(f"{k} {v:.0f} s" for k, v in took.items()))
+    yield
