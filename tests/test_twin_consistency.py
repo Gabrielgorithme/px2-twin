@@ -166,6 +166,7 @@ def _check_answer(p: dict, ref: dict) -> dict:
     t_ot = Track([r for r in df.get("overtravel_points") or [] if r.get("strain_pct") is not None],
                  lambda r: r["string_x_B"])
     t_cs = Track(cs["points"], lambda r: r["xR_B"])
+    t_cs_ot = Track(cs.get("overtravel_points") or [], lambda r: r["string_x_B"])
     t_sk = Track(res.sims["stow_kinematics"]["samples"], lambda r: r["progress"])
     tl = sd["dry_fire_timeline"] if ref["dry"] else sd["timeline"]
     t_sd = Track(tl, lambda r: r["time_s"])
@@ -203,6 +204,12 @@ def _check_answer(p: dict, ref: dict) -> dict:
             elif src.startswith("draw_force overtravel_points") and name == "limb_strain_overtravel_pct":
                 # TWIN-GAB5: over-travel limb strain on the rear-stop samples, checked against draw_force's overtravel table
                 check(w, v, t_ot, sx, lambda r: r["strain_pct"], "draw_force")
+            elif src.startswith("draw_force overtravel_points") and name in ("draw_mm_overtravel", "string_force_overtravel_N"):
+                # TWIN-REVIEW-FIX: the draw and the string force of the same over-travel states (the curves' cocking peak)
+                check(w, v, t_ot, sx, lambda r, k="draw_mm" if name == "draw_mm_overtravel" else "hook_N": r[k], "draw_force")
+            elif src.startswith("carriage_statics overtravel_points") and name == "carriage_hand_overtravel_N":
+                # TWIN-REVIEW-FIX: the hand force there, against carriage_statics' own over-travel table
+                check(w, v, t_cs_ot, sx, lambda r: r["hand_N"], "carriage_statics")
             elif src.startswith("draw_force") and name in ("string_x_B", "string_z_B", "string_holder"):
                 assert seg in ("rest", "unstow") and sc["source"] == "draw_force (brace)"
                 want = {"string_x_B": brace["x_B"], "string_z_B": float(res.design.carriage.zs), "string_holder": "brace"}
