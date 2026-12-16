@@ -98,6 +98,13 @@ after the fact.
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
 ## Decisions
+- **Cold lever pack in the shared test server (rework 12-16 23:07).** The first rerun after the cherry-pick timed
+  out at test_toy_shell's 120 s Play wait (line 143): this worktree's cache had no `p2_sized_45e8e2aa…_toy_lever`
+  pack, the server's warm-up started the bake at 23:03 and the click came during it (the page said 'preparing', as
+  designed). The wait is not changed (Gabriel's). The pack was baked once with `python -m px2_twin.api.toy_bake
+  p2_sized lever <pack_path>` and the test rerun. On any cache whose build key is new (a change under
+  core/twin/sims/effort), the first Play still waits for one bake (~7.5 min here; 624 s measured at 23:09-23:20 with the PC at ~88 % CPU); the server starts it at warm-up. The
+  pack it wrote differs from the 19:14 one only in `bake_s`, `build_hash`, `elastic_check.t_fields_s` (checked).
 - **Main's red test_toy_shell.py (rework 12-16 22:40).** The targeted test failed at "Play only adds PX2V.toy and
   applyLive" on main too (TOY-PERF's `renderNow`/`animFullUpdate` on PX2V). TOY-SHELL-FIX already fixed it on its
   unmerged branch (dcb49604: the hooks move under `PX2V.toy`, test_toy_perf call sites renamed, no test_toy_shell edit);
