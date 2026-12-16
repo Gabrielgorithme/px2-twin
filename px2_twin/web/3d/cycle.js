@@ -396,7 +396,7 @@ export function checkV1Payload(p) {
   return bad;
 }
 
-function v1Frame(s, i, n, seg) {
+export function v1Frame(s, i, n, seg) { // TOY-SHELL: exported for Play's live sample
   const sim = seg?.sources?.[0] || "none";
   const scalars = {};
   for (const [k, v] of Object.entries(s.scalars || {})) {

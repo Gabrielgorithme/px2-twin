@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PX2 toy core: bare test page (TOY-SHELL)</title>
+</head>
+<body>
+<!-- Loads only toy/core.js (no three.js, no viewer), runs scripted event lists, writes JSON into #result.
+     Driven by test_toy_shell.py through the headless harness (checks/browser_life.Headless, browser lock). -->
+<pre id="result"></pre>
+<script type="module">
+import { ToyCore, leverModel, firstDifference, clone, TOY_CORE_VERSION } from "./core.js";
+
+const t0 = performance.now();
+const H = 50e-6;
+const LO = 7.00257444088762, HI = 139.68853810244684; // any stops do: the core is tested, not the build
+const models = () => [leverModel({ lo: LO, hi: HI, x0: LO })];
+const res = { version: TOY_CORE_VERSION, h: H, checks: {} };
+
+// a scripted session: grab, frame ramps of uneven length, a target past the rear stop, release, reset, grab again
+function script(c) {
+  c.push({ step: 0, kind: "grab", part: "lever" });
+  let s = 1, from = LO;
+  const frames = [333, 287, 401, 350, 299, 366, 312, 345];
+  const tos = [20.5, 44.25, 71.125, 101.0625, 133.9, 150.0, 90.3, 12.7];
+  for (let k = 0; k < frames.length; k++) {
+    c.push({ step: s, kind: "ramp", part: "lever", from, to: tos[k], n: frames[k] });
+    from = tos[k];
+    s += frames[k];
+  }
+  c.push({ step: s, kind: "release", part: "lever" });
+  c.push({ step: s + 100, kind: "reset", name: "rest" });
+  c.push({ step: s + 101, kind: "grab", part: "lever", value: 55.5 });
+  c.push({ step: s + 400, kind: "target", part: "lever", value: -20 });
+  c.push({ step: s + 500, kind: "release", part: "lever" });
+  return s + 900;
+}
+
+// 1. one long step(n) and many uneven step() calls give the same state, bit for bit
+const a = new ToyCore({ h: H, models: models() });
+const N = script(a);
+a.step(N);
+const b = new ToyCore({ h: H, models: models() });
+script(b);
+let done = 0;
+const chunks = [1, 7, 33, 2, 400, 1000, 3];
+for (let k = 0; done < N; k++) {
+  const n = Math.min(chunks[k % chunks.length], N - done);
+  b.step(n);
+  done += n;
+}
+res.checks.chunking = firstDifference(a.state, b.state);
+
+// 2. replay of the recorded event list on a fresh core: bit-identical
+const r = ToyCore.replay({ h: H, models: models(), events: a.log, steps: a.state.step });
+res.checks.replay = firstDifference(r.state, a.state);
+res.checks.replay_happened = firstDifference(r.happened, a.happened);
+
+// 3. the comparison bites: one target moved by one ulp-scale amount changes the state
+const bent = clone(a.log);
+const iR = bent.findIndex((e) => e.kind === "ramp" && e.to === 133.9);
+bent[iR].to = 133.9 * (1 + 1e-15);
+const upTo = bent[iR].step + bent[iR].n; // the end of that ramp (later events overwrite the lever's angle)
+const r1 = ToyCore.replay({ h: H, models: models(), events: a.log, steps: upTo });
+const r2 = ToyCore.replay({ h: H, models: models(), events: bent, steps: upTo });
+res.checks.perturbed_differs = firstDifference(r2.state, r1.state) !== null;
+
+// 4. the clock: t comes from the step count; stops hold
+res.steps = a.state.step;
+res.t_exact = a.state.t === a.state.step * H;
+let inside = true;
+const c = new ToyCore({ h: H, models: models() });
+script(c);
+const xs = [];
+for (let k = 0; k < N; k++) {
+  c.step(1);
+  const x = c.state.parts.lever.x;
+  if (!(x >= LO && x <= HI)) inside = false;
+  if (k % 50 === 0) xs.push(x);
+}
+res.inside_stops = inside;
+res.reached = { max: Math.max(...xs), min: Math.min(...xs), final: c.state.parts.lever.x };
+res.stop_events = a.happened.map((e) => `${e.step}:${e.where}`);
+res.final_state = a.state;
+
+// 5. an event in the past is refused (inputs are stamped, never rewritten)
+try {
+  a.push({ step: 0, kind: "target", part: "lever", value: 9 });
+  res.past_refused = false;
+} catch (err) {
+  res.past_refused = true;
+}
+
+// 6. a ramp lands exactly on its end value at its last substep
+const d = new ToyCore({ h: H, models: models() });
+d.push({ step: 0, kind: "grab", part: "lever" });
+d.push({ step: 1, kind: "ramp", part: "lever", from: LO, to: 77.7, n: 10 });
+d.step(1);
+const traj = [];
+for (let k = 0; k < 12; k++) traj.push(d.step(1).parts.lever.x);
+res.ramp = { traj, lands: traj[9] === 77.7 && traj[11] === 77.7, monotone: traj.slice(0, 10).every((x, i) => i === 0 || x > traj[i - 1]) };
+
+res.elapsed_ms = performance.now() - t0;
+res.pass = res.checks.chunking === null && res.checks.replay === null && res.checks.replay_happened === null &&
+  res.checks.perturbed_differs && res.t_exact && res.inside_stops && res.past_refused && res.ramp.lands && res.ramp.monotone;
+document.getElementById("result").textContent = JSON.stringify(res);
+document.body.dataset.done = "1";
+</script>
+</body>
+</html>

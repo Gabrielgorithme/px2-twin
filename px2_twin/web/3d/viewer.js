@@ -15,7 +15,7 @@ import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
 import { FEMeshView } from "./fe_mesh.js"; // VIEW-MESH
 import { LimbRootView } from "./fe_limb_root.js"; // LIMB-ROOT-TWIN
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
-import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH } from "./cycle.js";
+import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH, v1Frame } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
 import { limbCrownOffset } from "./animate.js"; // MAINRED-ANIM: the limb check follows CAD-TOUCH's drawn offset
@@ -1498,6 +1498,27 @@ function setU(u) {
   perf.time("setU.hooks", () => runHooks("frame", S));
   shadowDirty();
   draw();
+}
+
+// TOY-SHELL: Play mode (off by default). Play places the parts from one live sample in the contract's format
+// (toy/live_sample.js) through applyLive, beside setU, which stays the timeline's path. The toy files are imported
+// only when Play is entered (?play=1, or the Play link in More > Modes); without it nothing below runs.
+function applyLive(payload) {
+  const frame = v1Frame(payload.samples[0], 0, 1, null);
+  if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame, k: 0, blend: null }, frame);
+  overlays.update({ ...overlayCtx(), frame, drawFrame: frame, extraForces: [] });
+  shadowDirty();
+  draw();
+  return frame;
+}
+async function enterPlay() {
+  if (window.PX2V.toy?.on) return window.PX2V.toy;
+  if (playback.playing) playback.pause();
+  const { enterPlay: enter } = await import("./toy/mode.js");
+  const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
+    useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive() });
+  Object.assign(window.PX2V, { toy, applyLive });
+  return toy;
 }
 
 function renderReadoutDraft(band, frame) {
@@ -3403,6 +3424,12 @@ async function boot() {
       wrapsOn: (on) => { if (S.anim) { S.anim.wrapsOn = on !== false; if (S.cur && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame); } } };
     document.body.dataset.ready = "1";
     if (params.get("selftest") === "motion") await selftestMotion();
+    // TOY-SHELL: the Play link enters Play in place (the timeline's u is kept for the way back); ?play=1 at load
+    $("va-play-link")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      enterPlay().catch((err) => console.error(`Play: ${err.message || err}`));
+    });
+    if (params.get("play") === "1") await enterPlay().catch((err) => console.error(`Play: ${err.message || err}`));
   } catch (err) {
     console.error(err);
     $("notes").innerHTML = `<div class="err">${err.message}</div>`;
