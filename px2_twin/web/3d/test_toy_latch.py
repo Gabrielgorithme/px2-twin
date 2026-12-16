@@ -147,8 +147,10 @@ def test_play_latch(twin_server):
             out.happened = t.happened();
             t.reset('cocked'); t.step(1);
             out.preset = { lever: pick(t.state().parts.lever), latch: t.latch(), sample: strip(t.sample()), strip: t.strip() };
-            const tl = PX2V.S.payload.samples.filter(q => q.phase === 'stow').at(-1);
-            out.timeline = { poses: tl.poses, scalars: tl.scalars, holder: tl.string_holder, segment: tl.segment };
+            // the timeline's latched state: its stow segment holds the bow and the latch parts (last stow sample); the
+            // stowed geometry (lever at the stow stop, carriage tilted) is its first trigger_pull sample's
+            const tl = PX2V.S.payload.samples.filter(q => q.phase === 'stow').at(-1), tg = PX2V.S.payload.samples.find(q => q.phase === 'trigger_pull');
+            out.timeline = { poses: tl.poses, scalars: tl.scalars, holder: tl.string_holder, segment: tl.segment, geo: { lever: tg.poses.lever, carriage: tg.poses.carriage } };
             return out; })()""")
 
         # ---------------------------------------------------- 2b. kick: let go at the rear stop with the sear in
@@ -284,7 +286,7 @@ def test_play_latch(twin_server):
     for u in stow["unloaded"]:
         assert u["holder"] == "nut" and u["chipH"] == "string: nut" and not u["gauge"]["onHooks"] and "no load" in u["gauge"]["text"]
         assert abs(u["F"]) < 1e-9
-    assert "No model" in stow["note"] or "no model" in stow["note"].lower(), stow["note"]
+    assert "no model" in re.sub(r"\s+", " ", stow["note"]).lower(), stow["note"]
     st_tab = cpack["tables"]["stow"]
     sth, stilt, sx = (st_tab["columns"]["lever_deg"]["values"], st_tab["columns"]["carriage_tilt_deg"]["values"], st_tab["x"]["values"])
     order = sorted(range(len(sth)), key=lambda i: sth[i])
@@ -315,9 +317,9 @@ def test_play_latch(twin_server):
             ("nut_deg", pl["poses"]["nut"]["angle_deg"], tl["poses"]["nut"]["angle_deg"], "deg", 46.0),
             ("sear_deg", pl["poses"]["sear"]["angle_deg"], tl["poses"]["sear"]["angle_deg"], "deg", 31.06),
             ("trigger_deg", pl["poses"]["trigger"]["angle_deg"], tl["poses"]["trigger"]["angle_deg"], "deg", 15.5),
-            ("carriage_tilt_deg", pl["poses"]["carriage"]["angle_deg"], tl["poses"]["carriage"]["angle_deg"], "deg", abs(min(stilt))),
-            ("carriage_x_mm", pl["poses"]["carriage"]["origin_B"][0], tl["poses"]["carriage"]["origin_B"][0], "mm", 200.0),
-            ("lever_deg", pl["poses"]["lever"]["angle_deg"], tl["poses"]["lever"]["angle_deg"], "deg", lv["rear_stop_deg"])):
+            ("carriage_tilt_deg", pl["poses"]["carriage"]["angle_deg"], tl["geo"]["carriage"]["angle_deg"], "deg", abs(min(stilt))),
+            ("carriage_x_mm", pl["poses"]["carriage"]["origin_B"][0], tl["geo"]["carriage"]["origin_B"][0], "mm", 200.0),
+            ("lever_deg", pl["poses"]["lever"]["angle_deg"], tl["geo"]["lever"]["angle_deg"], "deg", lv["rear_stop_deg"])):
         b = max(T_STATE_REL * peak, FLOORS[unit])
         tstate[nm] = {"play": got, "timeline": want, "diff": abs(got - want), "bound": b}
         assert abs(got - want) <= b, (nm, got, want, b)
@@ -390,7 +392,7 @@ def test_play_latch(twin_server):
     blocked, ok = held
     assert not blocked["atStop"]["latch"]["searIn"] and blocked["atStop"]["latch"]["blocked"]
     assert "no_catch_trigger" in blocked["atStop"]["happened"] and "latch_catch" not in blocked["atStop"]["happened"]
-    assert blocked["atStop"]["mark"] and "trigger_blocks" in blocked["atStop"]["view"]["marks"] and "geometric rule" in blocked["note"]
+    assert blocked["atStop"]["mark"] and "trigger_blocks" in blocked["atStop"]["view"]["marks"] and "geometric rule" in re.sub(r"\s+", " ", blocked["note"])
     assert blocked["atStop"]["trig"] == pytest.approx(blocked["phi"], abs=1e-12)
     assert blocked["end"]["set"] == "free" and blocked["end"]["x"] == blocked["end"]["lo"] and "stow_stop" in blocked["end"]["ev"]
     assert ok["atStop"]["latch"]["searIn"] and "latch_catch" in ok["atStop"]["happened"]

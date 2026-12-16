@@ -262,7 +262,7 @@ export function switchLever(Pnew, p) {
 // { kind: "trigger", value: deg | null } (the trigger held by the user at that angle, or let go: no trigger
 // dynamics here). Events go to core.happened with their step number: latch_closing, latch_catch, no_catch_trigger,
 // handover_start, handover_end, cocked.
-export function latchModel(LP, { lever, latchedP, catchRad, stowRad }) {
+export function latchModel(LP, { lever, latchedP, catchRad, stowRad, rearRad }) {
   const xRof = makeXR(lever);
   const initial = () => ({
     t: FAR, tLast: FAR, tMin: FAR, dir: "pull_away", searIn: false, latch: "open", holder: "brace", trig: null,
@@ -277,7 +277,8 @@ export function latchModel(LP, { lever, latchedP, catchRad, stowRad }) {
     preset(p, name) {
       Object.assign(p, initial());
       if (name === "cocked") {
-        Object.assign(p, { tMin: 0, searIn: true, latch: "latched", holder: "nut", cocked: true });
+        // tMin: the travel at the rear stop by the same closure the hand's stroke reads (~1e-14 mm, not a literal 0)
+        Object.assign(p, { tMin: xRof(rearRad) - LP.rs, searIn: true, latch: "latched", holder: "nut", cocked: true });
       }
     },
     input(p, e) {
@@ -319,7 +320,9 @@ export function latchModel(LP, { lever, latchedP, catchRad, stowRad }) {
           p.kNut = null;
         }
         const wasClosing = p.latch === "closing";
-        p.latch = p.dir === "close" && !p.reappr && t <= LP.tCloser ? "closing" : "open";
+        // closing while the carriage is inside the closer's reach on a stroke that got there (a hand's small back-and-
+        // forth does not flip it; a turn-back keeps it until the carriage is out of reach again)
+        p.latch = t <= LP.tCloser && p.tMin <= LP.tCloser ? "closing" : "open";
         if (p.latch === "closing" && !wasClosing) say(core, step, "latch_closing", p);
         if (t <= LP.noReturn && p.dir === "close") {
           if (p.blocked) {

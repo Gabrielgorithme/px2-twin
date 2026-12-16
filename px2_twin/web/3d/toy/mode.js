@@ -100,13 +100,14 @@ export async function enterPlay(api) {
   const xRof = makeXR(lever);
   const PL = latchedLeverTables(P, lpack, LP, xRof);
   const presets = { rest: { th: P.th_stow, held: false }, half_draw: { th: halfDeg * DEG, held: true }, cocked: { th: P.th_stow, held: false, set: "latched" } };
-  // the build's latched state as the timeline holds it (its stow segment: the nut holds the string, lever stowed)
-  const latchedTs = S.payload.samples.filter((q) => q.phase === "stow").at(-1) || S.payload.samples.find((q) => q.phase === "trigger_pull");
+  // the build's latched state as the timeline holds it through its stow segment (the nut holds the string; the bow
+  // and the latch parts are held there, only the carriage tilts)
+  const latchedTs = S.payload.samples.filter((q) => q.phase === "stow").at(-1);
   const base = S.payload.samples[0]; // the timeline's rest sample (lever stowed, string at brace)
   const live = new LiveSample(base);
   live.initBow(hooksT, `${pack.manifest.sim_versions?.draw_force ? `draw_force ${pack.manifest.sim_versions.draw_force}` : "draw_force"}; carriage_statics`);
   const models = () => [leverDynModel(P, { lo: linkage.lo, hi: linkage.hi, presets, sets: { latched: PL } }),
-    latchModel(LP, { lever, latchedP: PL, catchRad: P.th_catch, stowRad: P.th_stow })];
+    latchModel(LP, { lever, latchedP: PL, catchRad: P.th_catch, stowRad: P.th_stow, rearRad: P.th_rear })];
   const core = new ToyCore({ h: LEVER_H_S, models: models() });
   const lm = () => core.model("lever");
   const loop = new FrameLoop(core, { maxSubsteps: MAX_SUBSTEPS_PER_FRAME, maxFrame_s: MAX_FRAME_S, slow: SLOW_FACTORS[0] });
@@ -370,6 +371,7 @@ export async function enterPlay(api) {
     core.push({ kind: "reset", name });
     core.step(1);
     lm().ev.length = 0; // the events shown are those since the reset
+    core.happened.length = 0; // the latch's events too
     evSeen = 0;
     loop.acc = 0;
     loop.scale = 1;
