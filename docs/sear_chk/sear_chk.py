@@ -138,13 +138,16 @@ def pressure(g, R, a, E_c, w=G.W_CENTRE):
     return P0, F0
 
 
-def cutline(g, P0, F0, tb, t=7.0):
+HC = (-195.4327 - 2.973, 9.5901 + 7.862)       # CAD hollow centre, frame B
+
+
+def cutline(g, P0, F0, tb, t=7.0, wide=0):
     """stops2.tooth_root's cut-line estimate on outline g (same cuts, same window)."""
     xm = 0.5 * (tb[0] + tb[2])
     win = box(tb[0] - 1.0, tb[1] - 1.0, tb[2] + 1.0, tb[3] + 1.0)
     best = None
     for z in np.arange(tb[1] + 0.5, tb[3] - 0.3, 0.25):
-        for beta in range(-40, 41, 10):
+        for beta in range(-40 - wide, 41 + wide, 10):
             ux, uz = math.cos(math.radians(beta)), math.sin(math.radians(beta))
             L = LineString([(xm - 20 * ux, z - 20 * uz), (xm + 20 * ux, z + 20 * uz)])
             seg = L.intersection(g).intersection(win)
@@ -164,6 +167,16 @@ def cutline(g, P0, F0, tb, t=7.0):
                 best = {"sigma_MPa": round(sig, 1), "cut_z": r3(z), "cut_deg": beta, "section_mm": r3(ell),
                         "M_Nmm": round(M, 1)}
     return best
+
+
+def arc(P0, F0):
+    """Angles (deg, about the CAD hollow centre) of the loaded arc: the span carrying 90 % of the force, and its centre."""
+    ang = np.array([math.degrees(math.atan2(q.y - HC[1], q.x - HC[0])) for q in P0])
+    f = np.array([math.hypot(*v) for v in F0])
+    o = np.argsort(ang)
+    c = np.cumsum(f[o]) / f.sum()
+    return [round(float(ang[o][np.searchsorted(c, 0.05)]), 1), round(float(ang[o][min(np.searchsorted(c, 0.95), len(o) - 1)]), 1),
+            round(float(np.degrees(np.arctan2((f * np.sin(np.radians(ang))).sum(), (f * np.cos(np.radians(ang))).sum()))), 1)]
 
 
 def resultant(P0, F0):
@@ -233,7 +246,8 @@ def main():
         for nm, g in (("old", g_old), ("CAD", g_new)):
             P0, F0 = pressure(g, R, a, E_c)
             Fx, Fz, T = resultant(P0, F0)
-            row[nm] = {"cutline": cutline(g, P0, F0, tb), "F_centre_N": round(math.hypot(Fx, Fz), 1),
+            row[nm] = {"cutline": cutline(g, P0, F0, tb), "cutline_cuts_to_+-60deg": cutline(g, P0, F0, tb, wide=20),
+                       "loaded_arc_deg_about_hollow": arc(P0, F0), "F_centre_N": round(math.hypot(Fx, Fz), 1),
                        "F_centre_B": [round(Fx, 1), round(Fz, 1)], "T_centre_Nmm": round(T, 1)}
         P1, F1 = pressure(poly("cheek_m"), R, a, E_c, w=G.W_CHEEK)
         Fx1, Fz1, T1 = resultant(P1, F1)
@@ -249,7 +263,7 @@ def main():
     I = inertia()
     out["inertia"] = {k: (v if not isinstance(v, dict) else {kk: float("%.4g" % vv) for kk, vv in v.items()})
                       for k, v in I.items()}
-    dI = (I["roller_assembly_new_kg_m2"] - I["roller_assembly_old_kg_m2"]) / I["I_trig_stops2_kg_m2"]
+    dI = (I["I_total"] - I["I_trig_stops2_kg_m2"]) / I["I_trig_stops2_kg_m2"]      # whole sear now vs TRIG-STOPS2's
     e_fac = 1.0 + dI * (0.06 / 0.236)          # TRIG-STOPS2: +23.6 % inertia -> +6 % design energy at 600 N
     out["energy_factor_roller"] = {"dI_over_I": r4(dI), "energy_factor": r4(e_fac),
                                    "basis": "TRIG-STOPS2: the tooth's +23.6 % inertia added 6 % energy at 600 N (assumed linear)"}
