@@ -121,6 +121,23 @@
  },
  "tasks": [
   {
+   "id": "LIMB-PATH",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Redraw both limbs' sweep path from the beam simulation against the TPU pad (Gabriel 12-16 option A, next CAD task, priority): CAD-TOUCH's S-bend (R65, 3.5 mm) removed; twin limb exemption removed",
+   "spec": "run2/specs/LIMB-PATH.md; run2/specs/LIMB-RESHAPE-CHK.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Both limb parts' Sketch1 replaced by the simulated centreline (Preload and Load), fitted within 0.05 mm, no radius tighter than the simulation's; backup zip made and checked first; only those parts saved.",
+    "0 rebuild errors; interference limb vs TPU pad = the simulated press, limb vs retainer crown = 0 (else stop and ask).",
+    "Twin limb mesh refreshed; the TWIN-MESH limb exemption (re-centred line) removed and the limb position check passes unchanged against the raw line.",
+    "Old vs new table for every limb result (root strain vs 0.77 %, pad contact, draw-force curve, crown FE, energy, cams, latch load); anything over 1 % named.",
+    "Top-view pictures old / CAD-TOUCH / new for Gabriel."
+   ]
+  },
+  {
    "id": "TOY-SHELL-FIX",
    "tier": 1,
    "mode": "auto",
@@ -3672,7 +3689,8 @@
     "SAFE-GLUE",
     "HW-LIST4",
     "E37-SWITCH",
-    "SEAR-CHK"
+    "SEAR-CHK",
+    "LIMB-PATH"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
@@ -4069,24 +4087,6 @@
     "if a real slowdown: fixed, measured before/after",
     "if noise: >=10 runs under load all within the unchanged 1.15 limit, and an injected 20 % FE-on slowdown still fails",
     "no limit in perf_baseline.json changed, test not skipped or marked flaky"
-   ],
-   "effort": "high"
-  },
-  {
-   "id": "LIMB-RESHAPE-CHK",
-   "tier": 2,
-   "mode": "auto",
-   "needs_sw": false,
-   "deps": [
-    "TWIN-MESH"
-   ],
-   "tests": "tests/test_line_endings.py",
-   "title": "Does CAD-TOUCH's 12-14 limb reshape (root bend, max ~0.96 mm) change any limb result? Re-run what it touches at E37",
-   "spec": "run2/specs/LIMB-RESHAPE-CHK.md",
-   "acceptance": [
-    "old vs new for every limb number the design relies on (root strain vs 0.77 %, TPU press, draw curve, crown FE, dry fire)",
-    "changes over 1 % traced to their downstream results",
-    "no limit changed; labels simulated/assumed/measured"
    ],
    "effort": "high"
   },
