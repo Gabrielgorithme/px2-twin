@@ -132,6 +132,18 @@ untouched).
   press and release) and checks the lever moved, which fails on the old code by construction, and (b) waits for
   the drawn angle to equal the core's and two frames before it picks a grip point, since the drawn lever can lag
   the core by a frame.
+- 12-16, test fix (found by two more runs with the drag waits now reporting what the toy saw): on some page loads the
+  view frames the model a little differently (first grip point found at (1111, 525) px instead of (1045, 437)). The
+  mouse drag then followed every move correctly to 43.88° (each of the 10 ramps logged, release where the hand
+  last was), but the grip point found for the touch drag, (971, 744), was covered by a page element: the touch
+  produced no `grab` event at all. `grip_screen` checked only the 3D ray; it now also requires
+  `document.elementFromPoint` there to be inside `#view`, i.e. a point a real finger could press on the lever.
+  Toy code unchanged by this item.
+- 12-16 final targeted runs (merged branch, PC at 94-100 % CPU from the other agents, measured):
+  `test_line_endings.py` + `test_toy_shell.py`: 8 passed, twice in a row (06:43, 06:46);
+  `test_perf.py`: 5 passed, `fe_on_vs_off` **1.0257** (limit 1.15, untouched; `script_fe_on_vs_off` 1.0515), with
+  PERF-FLAKE's shader fix from `main`. Drags in the final runs: mouse 7.0 → 68.9°, touch → 21.0°, flick → 51.0°,
+  one-task gesture → 23.6°.
 - Release fix (12-15, found by an intermittent failure of the touch-drag wait in `test_toy_shell.py`): `onRelease`
   pushed the final target and the release at the same step, and the lever follows its target only inside a
   substep, so a drag that started and ended between two frames (SwiftShader frames are ~200 ms) left the lever
@@ -157,6 +169,10 @@ Numbers (same in the development run and the final pytest run, p2_sized):
 
 ## Decisions
 
+00. **A release with the grab still queued is taken like a held release** (12-16). Alternatives: step the core at
+   pointerdown to take the grab at once (a second place that advances the clock outside the frame loop), or drop
+   such gestures (a quick flick on a slow phone does nothing). The target is queued behind the grab at the same step,
+   so one substep takes both; replay is bit-identical (tested).
 0. **Release = one held substep to the hand's last target, then let go** (see Test record). Alternatives: snap
    the lever inside the core's `input()` (breaks the rule that state changes only through `step`), or leave it
    (quick flicks lost on slow frames). The extra substep is 1 h of toy time and replays bit-identically.

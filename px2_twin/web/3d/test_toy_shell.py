@@ -168,7 +168,9 @@ def test_default_unchanged_and_play_mode(twin_server):
                   const v = meshes[0].position.clone().set(L.pivot[0] + R * Math.cos(a), y, L.pivot[1] + R * Math.sin(a)).project(cam);
                   const x = r.left + (v.x + 1) / 2 * r.width, yy = r.top + (1 - v.y) / 2 * r.height;
                   const hit = PX2V.pickAt(x, yy);
-                  if (hit && PX2V.anim.rigid.lever.nodes.some(p => p.node === hit)) return [x, yy];
+                  // and a pointer there reaches the view (no page element over it takes the press)
+                  const el = document.elementFromPoint(x, yy), view = document.getElementById("view");
+                  if (hit && PX2V.anim.rigid.lever.nodes.some(p => p.node === hit) && el && view.contains(el)) return [x, yy];
                 }
                 return null; })()""")
 
@@ -178,7 +180,8 @@ def test_default_unchanged_and_play_mode(twin_server):
                 c.wait(f"PX2V.toy.state().parts.lever.held === false && Math.abs(PX2V.toy.state().parts.lever.x - {th}) > 1", 20)
             except TimeoutError:
                 diag = c.js("({ lever: PX2V.toy.state().parts.lever, step: PX2V.toy.state().step, "
-                            "log: PX2V.toy.events().log.slice(-12), vw: innerWidth, vh: innerHeight })")
+                            "log: PX2V.toy.events().log.slice(-12), vw: innerWidth, vh: innerHeight, "
+                            f"at: (e => e && (e.id || e.tagName + '.' + e.className))(document.elementFromPoint({g[0]}, {g[1]})) }})")
                 raise AssertionError(f"{what}: lever did not move from {th}; grip {g}; {json.dumps(diag)}") from None
 
         cam0 = c.js("PX2V.camera.position.toArray()")
