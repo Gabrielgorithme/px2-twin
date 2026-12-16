@@ -6,8 +6,8 @@ calculation) inside the very request the page was waiting on, and every further 
 again, so the server stopped answering the rest of the page too. Now the server computes those tables once per build,
 in a separate low-priority process, starting by itself as soon as the twin has loaded; a click shows "Play:
 preparing…" at once (with how far the tables are), extra clicks join the same wait, the rest of the twin keeps
-answering, and Play opens when the tables are there. The calculation itself is now about BAKE_AFTER instead of
-BAKE_BEFORE, with the same numbers to the last bit. The Play link in More > Modes now reads "Play: drag the lever".
+answering, and Play opens when the tables are there. The calculation itself is now about 7.5 minutes instead of
+about 10-14, with the same numbers to the last bit. The Play link in More > Modes now reads "Play: drag the lever".
 
 ## What changed
 - `px2_twin/api/toy_bake.py` (new): `ToyBaker`. A request for `part=lever` whose pack is not on disk starts ONE
@@ -22,7 +22,12 @@ BAKE_BEFORE, with the same numbers to the last bit. The Play link in More > Mode
 - `px2_twin/api/server.py`: `/api/twin/toy_pack?part=lever` goes through `BAKER.ensure` (other parts unchanged,
   still baked in the request: cocking 0.1 s); lifespan starts `warm_after` and stops the bakes.
 - `px2_twin/sims/toy_dynamics/lever_model.py`: the bake's held-force references are batched. Why it took ~14 min:
-  PROFILE_LINE. `_probe_string` now keeps its results per rear-pin x in the bake's ctx (`probe_memo`), and
+  a cProfile of the old bake on this PC (cold build key, so it includes the build:
+  2419 s under the profiler) splits into the build `run_build` 899 s (once per code change; at the server it is
+  already warm), `elastic_check` 705 s (12 runs of shot_dynamics' `simulate`, 577 s), the 7 held checks 482 s
+  (14 draw_force sweeps for 20 points each, 393 s: every `solve_at_string_x` call re-runs the whole draw_force sweep,
+  its memo being off because `cam_polylines` is passed), the table rows 162 s (2 sweeps plus 3 mu x 3 senses of
+  carriage statics per row) and the lever simulations (sweeps, torture, release band). `_probe_string` now keeps its results per rear-pin x in the bake's ctx (`probe_memo`), and
   `prefetch_statics` asks draw_force once for all angles of the 2 (stability) and 5 (invariance) held checks:
   3 sweeps per bake instead of 15. draw_force marches each probe on its own from the sweep's nearest solved point
   (`draw_force/sim.py` `_solve_raw` step 5), so a probe's bits do not depend on the batch: checked, see below.
@@ -36,10 +41,32 @@ BAKE_BEFORE, with the same numbers to the last bit. The Play link in More > Mode
   `#tl-play` untouched; the default page is unchanged (the menu is closed by default).
 
 ## Numbers
-NUMBERS
+| | before | after | label |
+|---|---|---|---|
+| lever bake, build already warm | 827 s (Gabriel's server, 12-16); about 630 s on this PC (after + the 12 sweeps saved, 15 s each) | 452 s (this PC, loaded: a second bake running beside it) | measured / estimated / measured |
+| draw_force sweeps per bake | 16 (2 tables + 14 held) | 4 (2 tables + 1 stability + 1 invariance); probe time 98 s | measured (counted) |
+| pack values | `p2_sized_131f5760…_toy_lever` (old code) | `p2_sized_45e8e2aa…_toy_lever` (new code) | 0 differences outside `bake_s`, `build_hash`, `elastic_check.t_fields_s` (every table, constant and stored analysis, compared value by value: scratch script, `json` equality) |
+| first answer to `toy_pack?part=lever`, empty cache | the whole bake (827 s), one more bake per click | 202 in 169 ms, 1 bake for 7 requests (test) | measured |
+| other endpoints during a bake | mechanism_geometry pending 240 s+ (Gabriel's server) | FIRSTUSE_TIMES | measured |
+
+Remaining cost (not acted on, see ideas): `elastic_check`'s 12 shot simulations (~40 % of the bake) and the
+lever simulations are independent and could run on the 4 cores; that would cut the bake to about 3 min with the same
+bits, but it is a larger change to audited code than this task needs once the bake no longer blocks anything.
 
 ## The one-off NaN lever (12-16, port 8799)
-NAN
+Not reproduced (the report was one-off; the first-use test enters Play from an empty cache and steps the lever
+through 40 frames: every angle finite, no "NaN" in the strip). Read from the code, the lever's state can only become
+NaN through the hand's target: the step (`lever.js` `leverStep`), the tables and the presets are finite for every
+finite input (the angle is clamped to the stops, every division is by an inertia or a non-zero angle difference), and
+"· hand" in the chip says the lever was held. A held target comes from the pointer only (`input.js` `targetFrom` →
+`onTarget`), and `Math.min/Math.max` pass a NaN straight through the clamp to the stops. The pointer's ray is NaN when
+the canvas measures zero (the cursor's normalised position divides by the canvas width). The other route found: a
+second Play click while the first one waited (Gabriel clicked repeatedly because nothing showed) started a second
+Play on the same scene (`viewer.js` `enterPlay` only checked `toy.on`, set at the end of the wait): two cores, two
+frame loops and two drag handlers on one lever, the drawn state alternating between them. Both are closed: a
+pointer target that is not finite is dropped (`mode.js` onTarget), and Play is entered once (single-flight
+`enterPlay`; the test clicks twice and finds one strip, one bake). Which of the two it was on 12-16 cannot be told
+after the fact.
 
 ## Tests
 TESTS

@@ -521,6 +521,8 @@ def test_play_first_use_from_empty_toy_cache(twin_server, tmp_path):
         link = c.js("(() => { const a = document.getElementById('va-play-link'); return { text: a.textContent, title: a.title }; })()")
         assert link["text"] == "Play: drag the lever" and "drag the cocking lever" in link["title"], link
         assert "step 2" not in link["title"]
+        # the endpoints once before the bake (a first call computes and keeps the answer): the baseline
+        base_t = {name: timed(f"/api/twin/{name}?build=p2_sized")[1] for name in ("mechanism_geometry", "latch_geometry")}
         t_click = time.time()
         msg0 = c.js("""(() => { const a = document.getElementById('va-play-link'); a.click(); a.click();
             const m = document.getElementById('toy-preparing'); return m ? m.textContent : null; })()""")
@@ -555,7 +557,8 @@ def test_play_first_use_from_empty_toy_cache(twin_server, tmp_path):
         assert "NaN" not in c.js("PX2V.toy.strip()")
         print(f"TOY-PLAY-FIX first use: preparing shown at the click; Play on after {t_on:.1f} s (fake bake {bake_s} s, "
               f"1 bake for 2 clicks + 1 request; still baking at the endpoint check: {baking_still}); during the bake "
-              f"mechanism_geometry {times['mechanism_geometry']:.2f} s, latch_geometry {times['latch_geometry']:.2f} s")
+              f"mechanism_geometry {times['mechanism_geometry']:.2f} s, latch_geometry {times['latch_geometry']:.2f} s "
+              f"(before the bake: {base_t['mechanism_geometry']:.2f} s, {base_t['latch_geometry']:.2f} s)")
         assert baking_still, "the endpoints were timed during the bake"
         for name, dt in times.items():
             assert dt < 10.0, (name, dt)  # before TOY-PLAY-FIX: pending 240 s+ on Gabriel's server
