@@ -505,9 +505,9 @@ eccentric bush's 40° notch, its interference sweep and a second re-read (sessio
    §9's rows; the bush's cylinders and pose did not change in session 4.
 3. **FE-TRIG:** no re-run needed for this task (§5: the neck section is unchanged and the scaled peak passes). The
    regenerated pocket is the roller's clearance, not the block seat whose K-fillet FE-TRIG lists.
-4. **Twin meshes:** the twin's 3D meshes (newest set `px2_2026-12-12`) and FE-KNOB's bush field predate this task, so
-   they show the old sear, roller, trigger pocket and the straight bush notch until the next mesh export (the task of
-   step 2). No latch simulation reads those shapes.
+4. **Twin meshes:** the twin's 3D meshes (newest set `px2_2026-12-14`, TWIN-MESH, from the 12-14 STEP) and FE-KNOB's
+   bush field predate this task, so they show the old sear, roller, trigger pocket and the straight bush notch until
+   the next mesh export (the task of step 2). No latch simulation reads those shapes.
 
 ## Files
 - `docs/sear_bush/bush_twin.py` (latch rows and Monte Carlo runner, `run` / `table` / `mcsum`), `bush_twin.json`,
