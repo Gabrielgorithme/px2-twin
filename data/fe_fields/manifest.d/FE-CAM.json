@@ -58,7 +58,13 @@
     -0.049784,
     0.083079
    ],
-   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved"
+   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
+   "accuracy": {
+    "level": "caveat",
+    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "remove_in": "TWIN-REVIEW-FIX",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in TWIN-REVIEW-FIX"
+   }
   },
   {
    "part": "LeftCam#1",
@@ -118,7 +124,13 @@
     -0.049784,
     0.083079
    ],
-   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved"
+   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
+   "accuracy": {
+    "level": "caveat",
+    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "remove_in": "TWIN-REVIEW-FIX",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in TWIN-REVIEW-FIX"
+   }
   },
   {
    "part": "LeftCam#1",
@@ -171,7 +183,13 @@
     -0.049784,
     0.083079
    ],
-   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved"
+   "translate_note": "FE-EXPORT: in px2_2026-12-07_final the whole cam group (LeftCam, MirrorLeftCam, the four LimbClamps) sits rigidly 0.097 mm from px2_2026-12-04 (same tessellation, per-vertex spread < 8e-6 mm); the field is shifted by translate_B (per target), not re-solved",
+   "accuracy": {
+    "level": "caveat",
+    "note": "stress model from before your 12-14 edit; re-solve queued",
+    "remove_in": "TWIN-REVIEW-FIX",
+    "why": "TEMPORARY (Gabriel 12-16, option (a), TWIN-MESH): the field is solved on the part before Gabriel's CAD edit seen in px2_2026-12-14; take this block out in TWIN-REVIEW-FIX"
+   }
   }
  ]
 }

@@ -59,6 +59,40 @@ def place_on_centreline(xy: np.ndarray, centreline: np.ndarray, ext_mm: float = 
     return s_out, eta_out
 
 
+def recentre_on_part(xy: np.ndarray, cl, c_sec: float, s_v: np.ndarray | None = None,
+                     eta_v: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """The beam centreline shifted along its normal onto the twin part's own mid-surface (see map_beam_to_twin).
+
+    Returns (shifted centreline, s, eta of every point on it, total shift per centreline point in mm). Shared by
+    map_beam_to_twin and tests/test_fe_limb.py (TWIN-MESH, Gabriel 12-16 option (a): the limb position check measures
+    from this shifted line until LIMB-RESHAPE-CHK re-solves the limb on the 12-14 CAD shape)."""
+    cl_a = np.asarray(cl, float)
+    if s_v is None or eta_v is None:
+        s_v, eta_v = place_on_centreline(xy, cl_a)
+    total = np.zeros(len(cl_a))
+    for _it in range(6):
+        s_cl, _ = place_on_centreline(cl_a, cl_a)
+        stations = np.unique(np.round(s_v[(s_v > -60) & (s_v < 240)], 0))
+        ds, dd = [], []
+        for s0 in stations:
+            m = np.abs(s_v - s0) < 1.0
+            if m.sum() >= 4 and abs((eta_v[m].max() - eta_v[m].min()) - 2.0 * c_sec) <= 0.5:
+                ds.append(s0)
+                dd.append(0.5 * (eta_v[m].max() + eta_v[m].min()))
+        if len(ds) < 3:
+            break
+        tang = np.gradient(cl_a, axis=0)
+        tang /= np.linalg.norm(tang, axis=1)[:, None]
+        nrm = np.column_stack([-tang[:, 1], tang[:, 0]])
+        shift = np.interp(s_cl, ds, dd)
+        total += shift
+        cl_a = cl_a + shift[:, None] * nrm
+        s_v, eta_v = place_on_centreline(xy, cl_a)
+        if np.abs(shift).max() < 0.005:
+            break
+    return cl_a, s_v, eta_v, total
+
+
 def map_beam_to_twin(entry: dict, part: str, ms: dict, out_dir: Path, name: str, mirror_y: bool = False,
                      mirror_z: float | None = None, quiet: bool = False) -> dict:
     from .twin import part_mesh
@@ -87,30 +121,8 @@ def map_beam_to_twin(entry: dict, part: str, ms: dict, out_dir: Path, name: str,
     # TWIN-MESH (12-14 CAD): a station counts when both faces are there (span within 0.5 mm of the section 2c), whatever
     # side of the beam line it sits on: CAD-TOUCH moved the drawn limb up to 3.39 mm off the beam line (more than c), so
     # the old test (vertices on both sides of the line) dropped those stations. Iterated until the shift settles.
-    cl_a = np.asarray(cl, float)
     c_sec = float(st["field"]["c_mm"])
-    pose_offset_max = 0.0
-    total = np.zeros(len(cl_a))
-    for _it in range(6):
-        s_cl, _ = place_on_centreline(cl_a, cl_a)
-        stations = np.unique(np.round(s_v[(s_v > -60) & (s_v < 240)], 0))
-        ds, dd = [], []
-        for s0 in stations:
-            m = np.abs(s_v - s0) < 1.0
-            if m.sum() >= 4 and abs((eta_v[m].max() - eta_v[m].min()) - 2.0 * c_sec) <= 0.5:
-                ds.append(s0)
-                dd.append(0.5 * (eta_v[m].max() + eta_v[m].min()))
-        if len(ds) < 3:
-            break
-        tang = np.gradient(cl_a, axis=0)
-        tang /= np.linalg.norm(tang, axis=1)[:, None]
-        nrm = np.column_stack([-tang[:, 1], tang[:, 0]])
-        shift = np.interp(s_cl, ds, dd)
-        total += shift
-        cl_a = cl_a + shift[:, None] * nrm
-        s_v, eta_v = place_on_centreline(xy, cl_a)
-        if np.abs(shift).max() < 0.005:
-            break
+    _cl_a, s_v, eta_v, total = recentre_on_part(xy, cl, c_sec, s_v, eta_v)
     pose_offset_max = float(np.abs(total).max())
     s_c = np.clip(s_v, 0.0, L)
     eps = -np.interp(s_c, s_b, kap) * eta_v * 100.0 + np.interp(s_c, s_b, epm)  # %
