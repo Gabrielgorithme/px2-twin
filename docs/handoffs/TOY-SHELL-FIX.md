@@ -1,0 +1,56 @@
+# TOY-SHELL-FIX: Play's two TOY-PERF hooks move under PX2V.toy
+
+## What changed
+- `px2_twin/web/3d/viewer.js` `enterPlay()`: `renderNow` (= `drawNow`) and `animFullUpdate` are now assigned on the
+  `toy` object (`PX2V.toy.renderNow`, `PX2V.toy.animFullUpdate`); `PX2V` itself gains only `toy` and `applyLive`
+  in Play, as TOY-SHELL's contract (`test_toy_shell.py`, "Play only adds PX2V.toy and applyLive") requires.
+- `px2_twin/web/3d/test_toy_perf.py`: the six call sites renamed `V.renderNow()` -> `V.toy.renderNow()`,
+  `V.animFullUpdate()` -> `V.toy.animFullUpdate()`. No threshold, budget, wait or assertion changed (diff below).
+- `test_toy_shell.py` and `test_toy_lever.py` not edited (`test_toy_lever.py` never called either hook; no JS
+  caller of either hook exists outside the two files above: `git grep renderNow animFullUpdate`).
+- The 120 s Play wait in `test_toy_shell.py` is untouched.
+
+## Decisions
+- Hooks assigned onto the `toy` object in `viewer.js` (where `drawNow`/`applyLive` are in scope), not added inside
+  `toy/mode.js`: `mode.js` has no `drawNow`; passing it in would widen `enter()`'s argument list for a test-only hook.
+  Alternative rejected: a separate `PX2V.toyPerf` key (would break the same contract).
+
+## Test call-site diff (test_toy_perf.py)
+```diff
+-  for (let k = 0; t < PERIOD_S - 1e-9; k++) { scriptFrame(toy, t, DT); t += DT; V.renderNow(); look(); }
++  for (let k = 0; t < PERIOD_S - 1e-9; k++) { scriptFrame(toy, t, DT); t += DT; V.toy.renderNow(); look(); }
+-  V.renderNow();
++  V.toy.renderNow();
+-    V.renderNow();
++    V.toy.renderNow();
+-    V.renderNow();
++    V.toy.renderNow();
+-    V.animFullUpdate();      // the Animator's own full update (the timeline's code path) on the same live sample
++    V.toy.animFullUpdate();      // the Animator's own full update (the timeline's code path) on the same live sample
+-            toy.pose(95); V.renderNow();
++            toy.pose(95); V.toy.renderNow();
+```
+
+## Test results
+Run one file at a time on the task branch (PC at 83-100 % CPU from other sessions), measured 12-16:
+- `tests/test_line_endings.py`: 4 passed.
+- `px2_twin/web/3d/test_toy_shell.py`: 4 passed (Play test 150 s), unedited.
+- `px2_twin/web/3d/test_toy_perf.py`: 2 passed (frame-counter test 698 s).
+- `px2_twin/web/3d/test_toy_lever.py`: 3 passed (Play test 219 s).
+
+## The red runs: cold caches under load, not a second code break
+- Before the passing run, `test_toy_shell.py` failed three times on this branch, with no code change between runs:
+  twice in the session server's warm-up (`wait_build`, 600 s, "did not warm") and once at the 120 s Play wait
+  (`PX2V.toy.on`). Cause, measured: a fresh worktree has an empty `scratch/twin_cache`.
+  - Warming `p2_sized` from cold took about 8 min on this loaded PC (18:44 to 18:52); `p2_pick` took 1 min more.
+  - The first Play of a build bakes its toy packs (`toy_pack.get_pack`, cached beside the build). A probe
+    (clicking Play, polling every 5 s) saw `PX2V.toy.on` only after **531 s**, with no page error and no rejection.
+    It also confirmed that Play adds only `['applyLive', 'toy']` to PX2V and that `toy.renderNow` and
+    `toy.animFullUpdate` are functions.
+  - With the caches warm, the same unedited test passed (Play wait well under 120 s).
+- `test_toy_perf.py` and `test_toy_lever.py` (red on main at 14:15): both pass here with warm caches. The lever test
+  calls neither hook. The perf test's only link to this task is the rename. No second code break was found; their red
+  on main fits the same cold-cache and load pattern. They were not run on main itself (each run costs 4 to 12 min on
+  this PC).
+- No wait, budget or threshold was changed. Merge runs start with an empty `PX2_TWIN_CACHE_DIR`, so the 120 s Play wait
+  can meet a cold pack bake there too. That is for Gabriel or the coordinator to look at (see ideas), not edited here.
