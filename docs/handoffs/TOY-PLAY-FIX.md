@@ -47,7 +47,7 @@ about 10-14, with the same numbers to the last bit. The Play link in More > Mode
 | draw_force sweeps per bake | 16 (2 tables + 14 held) | 4 (2 tables + 1 stability + 1 invariance); probe time 98 s | measured (counted) |
 | pack values | `p2_sized_131f5760…_toy_lever` (old code) | `p2_sized_45e8e2aa…_toy_lever` (new code) | 0 differences outside `bake_s`, `build_hash`, `elastic_check.t_fields_s` (every table, constant and stored analysis, compared value by value: scratch script, `json` equality) |
 | first answer to `toy_pack?part=lever`, empty cache | the whole bake (827 s), one more bake per click | 202 in 169 ms, 1 bake for 7 requests (test) | measured |
-| other endpoints during a bake | mechanism_geometry pending 240 s+ (Gabriel's server) | FIRSTUSE_TIMES | measured |
+| other endpoints during a bake | mechanism_geometry pending 240 s+ (Gabriel's server) | run 1 of the first-use test (fake CPU-bound bake 25 s): latch_geometry 0.02 s; mechanism_geometry 41 s on its first call of that server (not compared with a pre-bake call; the test now times both once before the click) | measured |
 
 Remaining cost (not acted on, see ideas): `elastic_check`'s 12 shot simulations (~40 % of the bake) and the
 lever simulations are independent and could run on the 4 cores; that would cut the bake to about 3 min with the same
@@ -69,9 +69,30 @@ pointer target that is not finite is dropped (`mode.js` onTarget), and Play is e
 after the fact.
 
 ## Tests
-TESTS
+- `tests/test_line_endings.py` + the static toy tests: pass.
+- `px2_twin/sims/toy_dynamics/test_lever_model.py` (package changed): 28 passed (on the new-code pack).
+- `px2_twin/web/3d/test_toy_lever.py`: 3 passed.
+- `px2_twin/web/3d/test_toy_shell.py`: `test_lever_pack_baked_once_in_background` and
+  `test_toy_warm_starts_the_lever_bake_once` pass (202 in 69-169 ms, 1 bake for 7 requests).
+  `test_default_unchanged_and_play_mode` FAILS, pre-existing: it asserts Play adds only `toy` and `applyLive` to
+  PX2V, while TOY-PERF (c9589943, on main) added `renderNow` and `animFullUpdate`; this branch does not touch those
+  lines, and the test is not mine to edit (rule 6).
+  `test_play_first_use_from_empty_toy_cache`: run 1 passed every check up to the endpoint timing (preparing shown at
+  the click, 1 bake for 2 clicks + 1 request, Play on after 76.5 s, finite lever over 40 frames, one strip) and
+  failed on mechanism_geometry 41 s (first call); runs 2 and 3 timed out on the second server's page READY (300 s,
+  PC loaded: browser-lock waits of 256-313 s). Run 4 copies the build's timeline answers into the temp cache: see
+  Next steps.
+
+## Next steps
+- Run `python -m pytest -q -s px2_twin/web/3d/test_toy_shell.py::test_play_first_use_from_empty_toy_cache` alone on a
+  quiet PC (log of the last session's run: `scratch/playfix/t_firstuse4.log`). Caches already in this worktree:
+  build `p2_sized_45e8e2aa4cd1ca7c04d49655` (+ lever pack), p2_pick built; if the commit changes code under
+  core/twin/sims/effort the key moves and the fixture rebuilds (~10 min per build).
+- If mechanism_geometry is still slow during the bake after the pre-bake call, find what its first call computes
+  (it is served by the twin service, not by the bake process).
 
 ## Decisions
+- **Ideas not acted on:** run elastic_check's 12 shot simulations and the lever simulations on 4 processes (bake ~3 min, same bits); serve the browser only tables + constants (~40 kB of the 520 kB pack).
 - **Background child process, not a thread.** The bake is pure Python: in a thread it holds the interpreter lock and
   slows every other request of the server (the reported starvation). A child process at below-normal priority leaves
   the server's interpreter alone. Alternatives: a thread with a lock (simpler, still starves), bake at warm-up only

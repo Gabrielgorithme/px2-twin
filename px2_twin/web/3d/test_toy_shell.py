@@ -490,6 +490,13 @@ def test_play_first_use_from_empty_toy_cache(twin_server, tmp_path):
     for f in CACHE_DIR.glob(f"p2_sized_{key[:24]}*"):  # the build (warmed by the shared server), not its toy packs
         if "_toy_" not in f.name and f.is_file():
             shutil.copy2(f, cache / f.name)
+    built = [f for f in CACHE_DIR.glob(f"p2_sized_{key[:24]}*") if f.suffix == ".json"]
+    if built and (CACHE_DIR / "answers").is_dir():  # the build's timeline answers (computed since the build was)
+        (cache / "answers").mkdir()
+        t_build = min(f.stat().st_mtime for f in built)
+        for f in (CACHE_DIR / "answers").glob("p2_sized_*.json"):
+            if f.stat().st_mtime >= t_build:
+                shutil.copy2(f, cache / "answers" / f.name)
     assert not list(cache.glob("*_toy_*")), "the toy cache starts empty"
     bake_s = 25.0
     env = {**os.environ, "PX2_TWIN_CACHE_DIR": str(cache), "PX2_TOY_WARM": "0", **_fake_env(tmp_path, src, bake_s)}
