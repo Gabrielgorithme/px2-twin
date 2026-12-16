@@ -1,0 +1,33 @@
+{
+ "task": "TWIN-REVIEW-FIX",
+ "label": "simulated",
+ "what": "Effort cam rows on Gabriel's edited LeftCam (12-13 = FE-1212 trial 13), from the solve the twin's cam FE field shows",
+ "source": "docs/fe/fe1212/cam_twin_fields.json",
+ "step": "docs/fe/inputs/LeftCam_2026-12-12_trial13.step",
+ "convergence": "two densities on this STEP (FE-1212): pass 0 e867cb1085692d2e -> pass 1 7d722f28235479d0 at 154 gr, R4.5 window corner 334.1 -> 338.8 MPa (+1.4 %), H1 root R0.5 332.7 -> 334.3 (+0.5 %); FE-AUTOREF's adaptive loop on the same case 332.2 MPa at the H1 root (d53a10fee4cfaae6, -0.6 %); converged worst spot by submodel A -> B 352.2 -> 352.9 MPa at the floor-end R0.2 step corner, margin 1.43 at 1404 N (cam_sub_trial13_AB.json)",
+ "cases": {
+  "shot_154gr_E35_p2_sized": {
+   "fe_key": "7d722f28235479d0",
+   "Tp_N": 652.0011340348245,
+   "Ts_N": 1403.9984819227923,
+   "vm_MPa": {
+    "H1 root R0.5 (FE-1212 spot h1_root_R05)": 334.34,
+    "post root R0.5 (FE-1212 spot post_root_R05)": 326.5
+   }
+  }
+ },
+ "latched_for_reference": {
+  "H1 root R0.5 (FE-1212 spot h1_root_R05)": {
+   "vm_MPa": 131.17,
+   "Tp_N": 196.50024749095297,
+   "Ts_N": 564.9272859347225,
+   "ratio_to_shot_row": 0.975
+  },
+  "post root R0.5 (FE-1212 spot post_root_R05)": {
+   "vm_MPa": 100.29,
+   "Tp_N": 196.50024749095297,
+   "Ts_N": 564.9272859347225,
+   "ratio_to_shot_row": 1.0192
+  }
+ }
+}

@@ -92,27 +92,27 @@
     "^LeftCam$",
     "^MirrorLeftCam$"
    ],
-   "check": "primary post R4.0: post root (von Mises, root fillet), root R0.2 as drawn",
+   "check": "primary post R4.0: post root (von Mises), R0.5 root as drawn on Gabriel's 12-13 cam (FE-1212 trial 13)",
    "load": "Tp_N",
    "mode": "scaled",
-   "k": 0.6031104,
+   "k": 0.500766,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 503.0,
    "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
    "material": "7075-T6",
-   "source_file": "docs/as_size/cam_post_fe_r02.json",
-   "source_key": "cases[*].vm_MPa['post root z 0.3..0.6 with the root radius'] / cases[*].Tp_N",
-   "tag": "simulated (3D TET10 FE, assumed model)",
-   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "source_file": "docs/twin_review/cam_effort_trial13.json",
+   "source_key": "cases[*].vm_MPa['post root R0.5 (FE-1212 spot post_root_R05)'] / cases[*].Tp_N",
+   "tag": "simulated (3D C3D10 CalculiX FE on the 12-13 cam STEP, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (E 35), linear scaling of the 154 gr shot case's load direction; the latched case reads 1.9 % higher per newton (cam_effort_trial13.json latched_for_reference)",
    "active": true,
-   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "note": "TWIN-REVIEW-FIX: re-derived from the solve the twin's cam FE field shows (FE-1212 trial 13 = Gabriel's 12-13 LeftCam, key 7d722f28235479d0), so Effort and FE stress agree on the cam. Was k 0.6031104 (AS-SIZE/CAD-A R0.2 root on the pre-edit cam). Converged worst spot of this cam: 352.9 MPa at the floor-end R0.2 step corner at Ts 1404 N (submodel, margin 1.43), not a row: the field and this row read the global pass 1.",
    "derive": {
     "kind": "fe_cases",
-    "region": "post root z 0.3..0.6 with the root radius",
+    "region": "post root R0.5 (FE-1212 spot post_root_R05)",
     "load_field": "Tp_N"
    },
-   "k_rel_uncertainty": 3.8e-05
+   "k_rel_uncertainty": 0.00015
   },
   {
    "id": "cam_post_root_r025",
@@ -296,27 +296,27 @@
     "^LeftCam$",
     "^MirrorLeftCam$"
    ],
-   "check": "H1 cable boss R8: boss root (von Mises, root fillet), root R0.2 as drawn",
+   "check": "H1 cable boss R8: boss root (von Mises), R0.5 root as drawn on Gabriel's 12-13 cam (FE-1212 trial 13)",
    "load": "Ts_N",
    "mode": "scaled",
-   "k": 0.2959587,
+   "k": 0.2381342,
    "n": 1.0,
    "stress_unit": "MPa",
    "allowable": 503.0,
    "allowable_basis": "7075-T6 yield (cam_*_fe.json yield_MPa), assumed",
    "material": "7075-T6",
-   "source_file": "docs/as_size/cam_h1_fe_r02.json",
-   "source_key": "cases[*].vm_MPa['boss root with the root radius (z -0.6..0)'] / cases[*].Ts_N",
-   "tag": "simulated (3D TET10 FE, assumed model)",
-   "valid_for": "shots 154 / 250 / 400 gr and dry fire (BAL-04 after-shot peaks, E 35); static draw by the same linear scaling (the FE and hand formulas are linear; the load direction is the shot case's, assumed)",
+   "source_file": "docs/twin_review/cam_effort_trial13.json",
+   "source_key": "cases[*].vm_MPa['H1 root R0.5 (FE-1212 spot h1_root_R05)'] / cases[*].Ts_N",
+   "tag": "simulated (3D C3D10 CalculiX FE on the 12-13 cam STEP, assumed model)",
+   "valid_for": "shots 154 / 250 / 400 gr and dry fire (E 35), linear scaling of the 154 gr shot case's load direction; the latched case reads 2.5 % lower per newton (cam_effort_trial13.json latched_for_reference)",
    "active": true,
-   "note": "As drawn: CAD-A cut the post roots at R0.2 (docs/handoffs/CAD-A.md section 2, audited); same AS-SIZE model, root radius only.",
+   "note": "TWIN-REVIEW-FIX: re-derived from the solve the twin's cam FE field shows (FE-1212 trial 13 = Gabriel's 12-13 LeftCam, key 7d722f28235479d0), so Effort and FE stress agree on the cam. Was k 0.2959587 (AS-SIZE/CAD-A R0.2 root on the pre-edit cam). Converged worst spot of this cam: 352.9 MPa at the floor-end R0.2 step corner at Ts 1404 N (submodel, margin 1.43), not a row: the field and this row read the global pass 1.",
    "derive": {
     "kind": "fe_cases",
-    "region": "boss root with the root radius (z -0.6..0)",
+    "region": "H1 root R0.5 (FE-1212 spot h1_root_R05)",
     "load_field": "Ts_N"
    },
-   "k_rel_uncertainty": 4e-05
+   "k_rel_uncertainty": 0.00015
   },
   {
    "id": "cam_h1_boss_root_r025",

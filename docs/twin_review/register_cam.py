@@ -7,6 +7,7 @@ not-converged list follow the new solves. No solve is run here: the results are 
 
   python docs/twin_review/register_cam.py              # dry run: map onto the active mesh set into scratch/trf_map
   python docs/twin_review/register_cam.py --apply      # write the three entries into manifest.d/FE-CAM.json
+  python docs/twin_review/register_cam.py --effort     # write cam_effort_trial13.json, the Effort cam rows' source
 """
 
 from __future__ import annotations
@@ -104,6 +105,31 @@ def dry_run(translate: bool) -> dict:
     return table
 
 
+EFFORT_OUT = Path(__file__).resolve().parent / "cam_effort_trial13.json"
+EFFORT_REGIONS = {"H1 root R0.5 (FE-1212 spot h1_root_R05)": "h1_root_R05",
+                  "post root R0.5 (FE-1212 spot post_root_R05)": "post_root_R05"}
+
+
+def effort_source() -> dict:
+    """The Effort cam rows' source: the same FE-1212 trial 13 solve the twin's cam field shows (154 gr shot, pass 1),
+    in effort's fe_cases format. Only the shot case: the rows scale the shot's load direction (as the AS-SIZE rows
+    did); the latched case's pairs are listed beside it, not as cases, with their ratio to the shot row."""
+    ctf = json.loads(CTF.read_text(encoding="utf-8"))
+    sh, la = ctf["cases"]["shot_154gr_E35_p2_sized"], ctf["cases"]["latched_E35_p2_sized"]
+    case = dict(fe_key=sh["fe_key"], Tp_N=sh["loads"]["Tp_N"], Ts_N=sh["loads"]["Ts_N"],
+                vm_MPa={reg: sh["spots"][spot]["vm_MPa"] for reg, spot in EFFORT_REGIONS.items()})
+    lat = {reg: dict(vm_MPa=la["spots"][spot]["vm_MPa"], Tp_N=la["loads"]["Tp_N"], Ts_N=la["loads"]["Ts_N"],
+                     ratio_to_shot_row=round((la["spots"][spot]["vm_MPa"] / la["loads"][ld])
+                                             / (sh["spots"][spot]["vm_MPa"] / sh["loads"][ld]), 4))
+           for (reg, spot), ld in zip(EFFORT_REGIONS.items(), ("Ts_N", "Tp_N"))}
+    out = dict(task="TWIN-REVIEW-FIX", label="simulated",
+               what="Effort cam rows on Gabriel's edited LeftCam (12-13 = FE-1212 trial 13), from the solve the twin's cam FE field shows",
+               source=str(CTF.relative_to(REPO)).replace("\\", "/"), step=ctf["step"], convergence=CONV,
+               cases={"shot_154gr_E35_p2_sized": case}, latched_for_reference=lat)
+    EFFORT_OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return out
+
+
 def apply() -> None:
     d = json.loads(MD.read_text(encoding="utf-8"))
     rep = {(e["part"], e["load_case"]): e for e in new_entries(True)}
@@ -115,6 +141,8 @@ def apply() -> None:
 if __name__ == "__main__":
     if "--apply" in sys.argv:
         apply()
+    elif "--effort" in sys.argv:
+        print(json.dumps(effort_source(), indent=1))
     else:
         for tr in (True, False):
             print("translate_B" if tr else "no translate", flush=True)

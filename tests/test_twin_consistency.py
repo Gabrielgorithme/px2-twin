@@ -421,13 +421,14 @@ def test_bc_effort_at_the_shot_peak_is_as_size_table2(client, case):
         assert e["row"] == best["id"] and e["u"] == best["u"] and e["stress"] == best["stress"]
 
 
-def test_bc_cam_rows_as_drawn_are_cad_a_r02_figures(client):
-    """CAD-A section 2 (R0.2 as drawn): post root 410 / 1.23 and H1 boss root 388 / 1.30 at 154 gr; post root 518 MPa
-    (margin 0.97) in the EA 300 dry fire. These are the cams' colours at the peaks."""
-    want = {(154.0, 300.0): {"cam_post_root": ("410", "1.23"), "cam_h1_boss_root": ("388", "1.30")},
-            (250.0, 300.0): {"cam_post_root": (None, "1.87"), "cam_h1_boss_root": (None, "1.96")},
-            (400.0, 300.0): {"cam_post_root": (None, "3.09"), "cam_h1_boss_root": (None, "3.10")},
-            (None, 300.0): {"cam_post_root": ("518", "0.97")}}
+def test_bc_cam_rows_as_drawn_are_the_edited_cam_figures(client):
+    """TWIN-REVIEW-FIX (was CAD-A's R0.2 figures 410 / 1.23, 388 / 1.30, 518 / 0.97, the cam before Gabriel's 12-13 edit):
+    the rows come from the solve the twin's cam FE field shows (FE-1212 trial 13): post root 340 / 1.48 and H1 boss root
+    312 / 1.61 at 154 gr; post root 430 MPa (margin 1.17) in the EA 300 dry fire. These are the cams' colours at the peaks."""
+    want = {(154.0, 300.0): {"cam_post_root": ("340", "1.48"), "cam_h1_boss_root": ("312", "1.61")},
+            (250.0, 300.0): {"cam_post_root": (None, "2.25"), "cam_h1_boss_root": (None, "2.43")},
+            (400.0, 300.0): {"cam_post_root": (None, "3.72"), "cam_h1_boss_root": (None, "3.86")},
+            (None, 300.0): {"cam_post_root": ("430", "1.17")}}
     for (gr, ea), rows in want.items():
         pt = _shot_point(_answer(client, "p2_pick_strbal", gr, ea, 241))
         by_id = {r["id"]: r for r in pt["rows"]}
