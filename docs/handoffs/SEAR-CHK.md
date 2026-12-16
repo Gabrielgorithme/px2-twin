@@ -264,6 +264,13 @@ is 143.5 MPa). Peak at 600 N, plane stress, against Sy 655:
    - It is the point farthest from every edge in all three plates.
    - It is not checked against the assembly's other parts, but the pin sits inside the plates.
    - The CAD task that applies it re-runs the interference sweep.
+11. **No `established` / `superseded` lines in the result block (merge retry, 2026-12-16).**
+   - SEAR-CHK is Tier 1: it has no audit round, so the orchestrator wrote `docs/established/SEAR-CHK.md` as
+     "audit round 0 passed", which `tests/test_twin_ui.py::test_audits_parse_the_established_first_lines` rejects
+     (round ≥ 1). That was the light-merge failure; the study itself was not at fault.
+   - Alternatives: edit the test or the orchestrator (forbidden: rule 6, `run2/` read-only), or hand-write the file
+     (forbidden by CLAUDE.md). Leaving the lists empty writes no facts file and changes nothing else.
+   - The facts stay in this handoff (plain summary, §4, the scaling table) for later tasks to read.
 
 ## Files
 - `docs/sear_chk/cad_profiles.py` → `cad_profiles.json`: profiles and mass properties read back from the CAD (raw read
