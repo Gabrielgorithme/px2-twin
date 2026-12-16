@@ -483,6 +483,10 @@ part was saved. Every dimension and number: `docs/cad/SEAR-BUSH.md`, session 4.
       tighter offset tolerance (PINS-SIMPLE's fit-on-assembly decision). PINS-SIMPLE's −0.67° limit (Decision 6 there)
       is TRIG-HOLD's for the Ø6 tire; for the Ø7 bush −1.0° is both TRIG-HW's cap and inside the creep limit (nominal
       3.58° at −1.0°, §9), so the reasoning of that decision gives −1.0° here.
+    - **The offset does not change the detent click at a given rest:** the wire sits 0.204 − e sin β into the bolt's
+      groove, and by the formula e sin β = 0.200 × |rest| / 1.585, so at −0.80° it is 0.103 mm and at −1.0° 0.078 mm
+      for any offset (§10's numbers at 0.200). PINS-SIMPLE's overtravel bound (18.69° ≥ 18 with a 0.23 bush turned
+      fully) covers every setting here.
     - **Line numbers:** both branches added a P35 and a K20. Main's stay (P35 sear plates, K20 the M2 × 10 BoltHold
       pivot, both audited); this task's become **P36** (the DIN 179 bush) and **K21** (the M2 washers), as PINS-SIMPLE
       renumbered its own line at its merge. P11: pin C at its bought 25 (PINS-SIMPLE) and the axle 2 × 10.3 (this
