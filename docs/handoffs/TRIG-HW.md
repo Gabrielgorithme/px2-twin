@@ -273,7 +273,7 @@ Centres are on the trigger pivot P(−215.89, 6.0). Angles are in frame B, CCW f
 | Part | Definition |
 |---|---|
 | Safety-stop bolt | Ø4.000 h6 × 32.0, silver steel 1.2210 or HSS drill blank, hardened 58–62 HRC, ends chamfered 0.3. From the +y end: V-grooves 90° × 0.3 deep at 1.7 and 4.7; red band 2.4–4.2; **groove Ø2.60 from 17.2 to 23.05** with 30° shoulders, R0.3 roots. Fire: +y end at y 17.5; Safe: at 14.5 (travel 3.0) |
-| Eccentric bush ×2 | 7075, Ø6.50 −0.01/−0.02 × 7.00 −0.05; bore **Ø4.000 H7 offset 0.200 ±0.01**; two rim notches 1.0 × 0.8 at 90° from the offset; index mark on the offset side (to the rear at nominal). Flat, one set-up |
+| Eccentric bush ×2 | 7075, ~~Ø6.50 −0.01/−0.02~~ × 7.00 −0.05; bore **Ø4.000 H7 offset ~~0.200 ±0.01~~** (**PINS-SIMPLE 12-15: OD milled to turn by hand in the reamed plate hole without shake; offset 0.20 ±0.03, both bushes in one set-up; the rest angle, not the mark, is the bench rule: docs/trigger_hw/bench_sheet.md §3**); two rim notches 1.0 × 0.8 at 90° from the offset; index mark on the offset side (to the rear at nominal). Flat, one set-up |
 | Plunger | Ø2.80 × 5.0, hardened pin (drill blank), flat faces |
 | Trigger spring | §4.3: d 0.70, De 3.80, L0 31.5, 29 total coils, closed and ground |
 | Sear spring | §4.3: d 1.20, Di 3.0, 3 coils; leg S1 7.0 from the axis (to the lobe), leg S2 about 8.5 (to under pin C). Installed included angle 197.2°, **free 193.5°**; the working deflection closes the coil |

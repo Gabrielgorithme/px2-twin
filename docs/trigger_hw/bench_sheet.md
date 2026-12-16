@@ -26,6 +26,15 @@ Frame B, mm, N, deg. Design values from `docs/handoffs/TRIG-HW.md`. Every pass l
 ## 3. Setting the rest stop (the engagement)
 - **Set point (TRIG-HOLD, 12-14): both index marks 12° down from the rear** (rest −0.33°). It gives the most hold (R6, now one-sided: hold ≤ −2°, more negative is better) that keeps the bench pull within 15–45 N and the creep within 2–4° at 517/600 N, with the part tolerances (`simulated`, `docs/trig_hold/hold_twin.json`, `docs/handoffs/TRIG-HOLD.md`). Twin at the set point, nominal parts: hold −5.26° (−4.50° with the marks to the rear), break 3.05–3.59°, groove pull 16.9–32.1 N at 517/600 N; across the pivot-tolerance Monte Carlo break 3.08–3.76°, pull 16.6–33.3 N, hold −5.08 to −5.55°. The part tolerances can add up to about 0.3° more break, which is why the set point is not heavier (at 18° down it would reach 4°).
 - Turning **both** bushes together moves the rest by about 1.585 x sin(bush turn): 0.028 deg per degree of bush turn near nominal (1 deg of trigger for about 39 deg of bush; 12° of bush = 0.33° of rest). Each degree of rest moves the break by 1.0 deg, the hold by 2.3 deg and the groove pull by about 6–11 N. Keep the two marks parallel.
+- **The rule is the rest angle; the mark angles follow the bush offset (PINS-SIMPLE, 12-15).** The bushes are made to fit on assembly, offset 0.20 ±0.03 (both in one set-up), so the rest moves by 1.585 × (e / 0.200) × sin(bush turn). Measure each bush's offset e with calipers, (thickest wall − thinnest wall) / 2, and use the mean of the two. Every mark angle on this sheet (12°, 19°, 25°, 5°) is for e = 0.200; for another e, turn the marks to give the same **rest**: mark = asin(rest / (1.585 × e / 0.200)). Read from the table (`assumed`, hand, `docs/pins_simple/pins_simple.json`):
+
+  | Offset e (mm) | Set point, rest −0.33° | Fallback, rest −0.52° | Lighter step, rest −0.14° | **Never past, rest −0.67°** |
+  |---|---|---|---|---|
+  | 0.17 | 14.2° down | 22.7° | 5.9° | 29.8° |
+  | 0.20 | 12.0° | 19.2° | 5.0° | 25.0° |
+  | 0.23 | 10.4° | 16.6° | 4.3° | 21.6° |
+
+  Using the 0.200 marks on a 0.23 bush would put 25° down at rest −0.77°, past the −0.74° creep limit: that is why the limit is written as a rest angle. If the two bushes differ by more than 0.02, remake the off one.
 - Marks turned **down** (toward the grip): rest moves away from the pull = more engagement, more hold, more creep, more pull. **Never more than 25° down** (rest −0.67°): beyond about −0.74° the creep passes 4° at 517 N even on perfect parts (twin 4.01° at −0.75°), and beyond about −1.2° the sear lands on another trigger surface (TRIG-HW §6).
 - Marks turned **up**: less engagement, less hold, less creep, less pull. The hold limit (−2°) is at about +1.1° of rest; the pull floor comes first.
 - Rule on the bench (test 5 at 517 N): pull below 15 N or a release in test 6 → turn the marks down 7° more (19° in all) and repeat; pull above 45 N or break past 4° (2.0 mm at the groove) → up 7° (5° down) and repeat. Then lock the bushes with medium threadlocker (Loctite 243) and record the angle.
