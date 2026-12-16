@@ -1,0 +1,138 @@
+{
+  "kind": "play_session",
+  "script": "period 5 s: rest 0.3 s, pull stow -> 120 deg in 2.2 s, hold 0.8 s, release (slow motion 0.05), snap back, rest",
+  "duration_ms": 10000,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "frames": 1304,
+  "frame_interval": {
+    "n": 1304,
+    "median_ms": 6.1,
+    "p95_ms": 12.2,
+    "mean_ms": 7.669,
+    "max_ms": 60.7
+  },
+  "over_20ms_share": 0.0008,
+  "moving_frames": 584,
+  "frame_interval_moving": {
+    "n": 584,
+    "median_ms": 12.1,
+    "p95_ms": 12.2,
+    "mean_ms": 9.651,
+    "max_ms": 60.7
+  },
+  "over_20ms_share_moving": 0.0017,
+  "stages_median_ms": {
+    "physics": 0,
+    "live_sample": 0,
+    "parts": 0,
+    "overlays": 0,
+    "hud": 0,
+    "render": 0
+  },
+  "stages_median_ms_moving": {
+    "physics": 0.1,
+    "live_sample": 0.1,
+    "parts": 2,
+    "overlays": 0.2,
+    "hud": 0,
+    "render": 6.5
+  },
+  "stages_mean_ms": {
+    "physics": 0.059,
+    "live_sample": 0.032,
+    "parts": 0.745,
+    "overlays": 0.079,
+    "hud": 0.013,
+    "render": 2.932
+  },
+  "draw_calls_median": 270,
+  "triangles_median": 259655,
+  "drawing_buffer": [
+    1576,
+    908
+  ],
+  "pixel_ratio": 1,
+  "msaa": true,
+  "shadows": true,
+  "css_size": [
+    1576,
+    908
+  ],
+  "lite": {
+    "on": false,
+    "auto": false,
+    "userOff": false,
+    "slowSince": null
+  },
+  "date": "2026-12-16T10:08:35.131Z",
+  "build": "p2_sized",
+  "software_renderer": false,
+  "detail_level": "full",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "console_errors": [],
+  "frameTime_120_moving": {
+    "frame": {
+      "n": 120,
+      "mean_ms": 10.1,
+      "median_ms": 10.3,
+      "p95_ms": 13.1,
+      "max_ms": 13.7
+    },
+    "update": {
+      "n": 120,
+      "mean_ms": 5.17,
+      "median_ms": 5.3,
+      "p95_ms": 7.6,
+      "max_ms": 8.4
+    },
+    "raf_interval": {
+      "n": 120,
+      "mean_ms": 10.66,
+      "median_ms": 12.1,
+      "p95_ms": 12.3,
+      "max_ms": 18.1
+    },
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "drawing_buffer": [
+      1576,
+      908
+    ],
+    "pixel_ratio": 1,
+    "css_size": [
+      1576,
+      908
+    ],
+    "msaa": true,
+    "shadows": true,
+    "triangles": 260055,
+    "draw_calls": 270,
+    "moving_frame": "Play: scripted pull, hold, release, snap-back (toy/perf_play.js), 1/60 s per frame"
+  },
+  "page_css": [
+    1576,
+    908
+  ],
+  "lite_detail_level": "full",
+  "label": "after",
+  "cpu_throttle_emulation": null,
+  "cpu_load_pct": {
+    "before": 100.0,
+    "during_median": 100.0,
+    "after": 55.6
+  },
+  "window": [
+    1600,
+    1000
+  ],
+  "browser_exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "process_check": {
+    "new_other_browser_pids": [
+      7332,
+      9736,
+      21340,
+      23152,
+      40296
+    ],
+    "profile_alive": []
+  }
+}

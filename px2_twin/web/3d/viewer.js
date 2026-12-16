@@ -15,7 +15,7 @@ import { FEStressView, NOT_CONVERGED_COLOUR } from "./fe_stress.js";
 import { FEMeshView } from "./fe_mesh.js"; // VIEW-MESH
 import { LimbRootView } from "./fe_limb_root.js"; // LIMB-ROOT-TWIN
 import { partAccuracy, syncMark, decorateLegend } from "./fe_accuracy.js"; // VIEW-BLACK: quiet accuracy tags
-import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH } from "./cycle.js";
+import { loadCycle, adaptRunToDraft, buildTimeline, frameAt, uOfFrame, auditState, auditBadge, notAuditedSims, V1_READS, readV1, TWIN_REQUEST, TWIN_RINGDOWN, TWIN_SMOOTH, v1Frame } from "./cycle.js";
 import { Playback, SPEEDS, blendFrame, bindKeys } from "./playback.js";
 import { Animator } from "./animate.js";
 import { limbCrownOffset } from "./animate.js"; // MAINRED-ANIM: the limb check follows CAD-TOUCH's drawn offset
@@ -182,7 +182,10 @@ new ResizeObserver(resize).observe(host);
 
 // One render per animation frame at most: an orbit drag fires many pointer moves per frame.
 let drawQueued = false;
+let drawRaf = 0;
 function drawNow() {
+  // TOY-PERF: a render called directly (PX2V.frameTime, Play's own frame) takes the place of one already queued
+  if (drawQueued) cancelAnimationFrame(drawRaf);
   drawQueued = false;
   // PERF-3: detect geometry swaps (e.g. FE-DMESH in fe_stress.js) without editing fe_stress.js.
   let geomChanged = false;
@@ -207,7 +210,7 @@ function drawNow() {
 function draw() {
   if (drawQueued) return;
   drawQueued = true;
-  requestAnimationFrame(drawNow);
+  drawRaf = requestAnimationFrame(drawNow);
 }
 controls.addEventListener("change", draw);
 
@@ -1052,8 +1055,8 @@ function fingerPointCad(pivotCad, r) {
   return fingerCad;
 }
 
-function computeExtraForces() {
-  const fr = S.cur?.frame;
+function computeExtraForces(frLive = null, sampleLive = null) {
+  const fr = frLive || S.cur?.frame; // TOY-LEVER: Play passes its live frame and sample (applyLive)
   if (!fr || S.contract?.kind !== "v1") return [];
   const out = [];
   for (const c of fr.contacts || []) {
@@ -1061,7 +1064,7 @@ function computeExtraForces() {
     out.push({ key: c.key, family: "latch", on: c.on, at_B: c.at_B, dir_B: c.normal_B, N: c.N, prov: c.prov, basis: c.basis,
       label: `${c.key} <span class="muted">normal on ${c.on || "?"}</span>: ${c.N.toFixed(1)} N ${provChip(c.prov)}${c.basis && c.basis !== "sim" ? ` <span class="muted">${c.basis}</span>` : ""}` });
   }
-  const P = S.payload?.samples?.[fr.idx];
+  const P = sampleLive || S.payload?.samples?.[fr.idx];
   const anim = S.anim;
   for (const f of fr.valueOnly || []) {
     if (!(f.N > 0) || !P?.poses) continue;
@@ -1498,6 +1501,72 @@ function setU(u) {
   perf.time("setU.hooks", () => runHooks("frame", S));
   shadowDirty();
   draw();
+}
+
+// TOY-SHELL: Play mode (off by default). Play places the parts from one live sample in the contract's format
+// (toy/live_sample.js) through applyLive, beside setU, which stays the timeline's path. The toy files are imported
+// only when Play is entered (?play=1, or the Play link in More > Modes); without it nothing below runs.
+// TOY-PERF: opts { fast: true } (Play's frame loop): the Animator's fast path (only what moved is placed again, the bow
+// redrawn only when the live sample's bow changed) and the render in this same frame (no frame of latency); without
+// opts, the full update and a queued render, as before.
+function applyLive(payload, opts = null) {
+  const fast = !!opts?.fast;
+  const frame = perf.time("toy.parts", () => {
+    const f = v1Frame(payload.samples[0], 0, 1, null);
+    if (S.anim) S.anim.update({ band: S.cur?.band, frameIndex: 0, frame: f, k: 0, blend: null }, f, fast ? { live: true, shapes: payload.bowSerial } : null);
+    return f;
+  });
+  perf.time("toy.overlays", () => {
+    S.toyExtraForces = computeExtraForces(frame, payload.samples[0]); // the hand arrow, placed from the live sample
+    overlays.update({ ...overlayCtx(), frame, drawFrame: frame, extraForces: S.toyExtraForces });
+  });
+  shadowDirty();
+  if (fast && opts.now) drawNow();
+  else draw();
+  return frame;
+}
+// TOY-PERF: Play's lite switch drives the two mechanisms that exist: the FE display's detail level (fe_stress.js
+// setDetailLevel: "lite" while on, its own rule again when off) and the renderer's pixel ratio under PIXEL_RATIO_CAP
+// (1 while on, min(PIXEL_RATIO_CAP, devicePixelRatio) when off, as at load). Nothing else changes.
+function setLiteRender(on) {
+  if (S.feStress) S.feStress.setDetailLevel(on ? "lite" : null);
+  const pr = on ? Math.min(1, PIXEL_RATIO_CAP, window.devicePixelRatio || 1) : Math.min(PIXEL_RATIO_CAP, window.devicePixelRatio || 1);
+  if (renderer.getPixelRatio() !== pr) {
+    renderer.setPixelRatio(pr);
+    setHatchPixelRatio(pr);
+    resize();
+  }
+  if (S.feStressOn) refreshEffort();
+  draw();
+  return { on: !!on, pixelRatio: renderer.getPixelRatio(), feDetail: S.feStress?.detailLevel?.() ?? null };
+}
+// TOY-PERF: PX2V.frameTime(n, true) in Play: the moving frame is one 60 Hz frame of a scripted Play session (pull,
+// hold, release, snap-back: toy/perf_play.js), rendered and GPU-synced by the same measureFrameTime
+async function playFrameTime(n) {
+  const toy = window.PX2V.toy;
+  toy.pause(true);
+  toy.reset("rest");
+  try {
+    const r = await measureFrameTime({ renderer, renderFrame: drawNow, n, frame: (i) => toy.scriptFrame(i / 60, 1 / 60) });
+    r.moving_frame = "Play: scripted pull, hold, release, snap-back (toy/perf_play.js), 1/60 s per frame";
+    return r;
+  } finally {
+    toy.pause(false);
+  }
+}
+async function enterPlay() {
+  if (window.PX2V.toy?.on) return window.PX2V.toy;
+  if (playback.playing) playback.pause();
+  const { enterPlay: enter } = await import("./toy/mode.js");
+  const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
+    useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive(), setLiteRender, isSoftware: () => isSoftwareRenderer(renderer) });
+  Object.assign(window.PX2V, {
+    toy, applyLive,
+    renderNow: drawNow, // TOY-PERF: a render now (tests, frameTime)
+    // TOY-PERF (tests): the Animator's own full update of Play's live sample (the timeline's code path)
+    animFullUpdate: () => { applyLive(toy.live.payload); drawNow(); },
+  });
+  return toy;
 }
 
 function renderReadoutDraft(band, frame) {
@@ -3392,7 +3461,7 @@ async function boot() {
       },
       camPreset, cubeView, cube: () => S.cube, rig, CAM_PRESETS, pickForceAt, boltPoint, stage: { shadows: stage.shadows }, shadowDirty, setPartVisible, loadMs: loadCard.ms, loadSteps: loadCard.steps.map((x) => x.text), small: SMALL,
       // moving: the cursor steps through the cycle, one sample per frame (every part re-placed); false: camera still
-      frameTime: (n = 120, moving = true) => measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} }),
+      frameTime: (n = 120, moving = true) => (window.PX2V.toy?.on && moving ? playFrameTime(n) : measureFrameTime({ renderer, renderFrame: drawNow, n, frame: moving ? (i) => S.payload && setSample(i % S.payload.samples.length) : () => {} })),
       plainError: (m) => plainError(new Error(m)),
       // TWIN-UI4-C: what the trigger and the HandleSwivel do at the cursor
       motion: () => motionState(),
@@ -3403,6 +3472,12 @@ async function boot() {
       wrapsOn: (on) => { if (S.anim) { S.anim.wrapsOn = on !== false; if (S.cur && S.contract?.kind === "v1") S.anim.update(S.cur, S.drawFrame); } } };
     document.body.dataset.ready = "1";
     if (params.get("selftest") === "motion") await selftestMotion();
+    // TOY-SHELL: the Play link enters Play in place (the timeline's u is kept for the way back); ?play=1 at load
+    $("va-play-link")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      enterPlay().catch((err) => console.error(`Play: ${err.message || err}`));
+    });
+    if (params.get("play") === "1") await enterPlay().catch((err) => console.error(`Play: ${err.message || err}`));
   } catch (err) {
     console.error(err);
     $("notes").innerHTML = `<div class="err">${err.message}</div>`;

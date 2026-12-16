@@ -30,7 +30,7 @@ All four ideas passed their checks. They are in your CAD and on the shopping lis
    creep limit.
 
 Order B goes from 119.49 to **92.32 €** and all orders from 196.74 to **169.57 €** (Excel read back by make_xlsx.py); after merging main (HW-LIST4 took the Ø6 pack out of order C, 77.25 → 66.76 €) all orders are **159.08 €** (make_xlsx.py read-back).
-The no-cost sear-plate line ("from your own steel plate, 28-45 HRC") is added as P33. No sear quote or purchase line
+The no-cost sear-plate line ("from your own steel plate, 28-45 HRC") is added as P35 (P33 was taken by STOPS-CAD's printed sleeves on main, renumbered at the 12-16 merge). No sear quote or purchase line
 existed to remove.
 
 Not done: **idea 6 from the trigger review** (BoltHold gap 3.5 → 4.5 for a stock 3-coil spring). One search of
@@ -115,3 +115,10 @@ tasks' refusals (cam, plates, Tensioner, STOPS-CAD parts).
    STOPS-CAD merges. Rejected because nothing in either branch would add the read.
 7. **Idea 6 (gap 4.5, stock 3-coil spring) not applied:** no stock spring found in his sources (one search). See
    the summary.
+- **Merge with main 12-16 (STOPS-CAD).** Conflicts in `classification.json`, `SHOPPING_LIST.md` and `shopping_list.csv`
+  resolved keeping both: both snapshot records classified; P11 keeps pin C at its bought 25 (PINS-SIMPLE) plus the
+  STOPS-CAD note (only one Ø2 pin left, the other three are Ø3 x 24 from P14); the Ø3 cut row is main's (12 of 500,
+  4 x 10 since P27), so the dowel table reads 17 cuts. The sear-plate line is renumbered P33 -> P35 because main's
+  STOPS-CAD printed sleeves already use P33/P34 (alternative: renumber main's printed parts, which more files cite).
+  The CAD needs no change: PINS-SIMPLE round 2 (12-16 05:54) was applied on top of STOPS-CAD (12-15 17:27) in the same
+  assembly. `make_xlsx.py` read-back: every price matches, all orders 159.08 EUR, unchanged.
