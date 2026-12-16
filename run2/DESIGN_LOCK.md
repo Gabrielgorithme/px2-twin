@@ -249,3 +249,6 @@ In TRIG-22 only: scope the `slider_beam` all-PASS test to its 3 original rows an
 4. Cut the CAD, one area at a time, then verify and export.
 
 Not in this run: the 3D showcase, refactors, efficiency tweaks under 5 %, anything not in `run2/QUEUE.json`. Ideas go in the `ideas` field of your result block, one line each.
+
+- **Cocking lever, full-draw release (coordinator 12-16, Gabriel's answers).** TOY-STOP: a lever let go at full draw arrives with about 12 J (simulated) and damages the lever and plates; the hand-over kick (1.0-1.5 J) is covered since PLATE-FIX made the PlateArm pair 7075-T6 (first yield about 2.2 J). Asked "Are you okay for adding a pawl to the cocking lever, so it can't snap back if your hand slips at full draw?" Gabriel: "No". So no pawl or ratchet; the rule stands: never let go of the lever while cocking, lower it by hand after the catch. Play keeps the 'not modelled' marker for a hard stop.
+- **TWIN-MESH test exemptions (Gabriel 12-16 "1. Yes").** Temporary: the limb position check measures from the re-centred line (bound 3.5 mm kept, raw value printed) until LIMB-RESHAPE-CHK, and the cam's FE body is listed as known-different until TWIN-REVIEW-FIX; both parts carry the twin's caveat marker meanwhile.
