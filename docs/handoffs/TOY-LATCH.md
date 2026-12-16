@@ -155,6 +155,19 @@ dropped at the teeth release after 13.1 ms. 1.166 J reaches the stow stop after 
     field, which would have differed, is removed). Same order as before (lever, then latch, same step number).
     Alternatives rejected: a tighter core loop (measured, no gain: 0.106-0.113 ms against 0.109-0.164), or raising
     the 0.2 ms target (a threshold, not mine).
+14. **The phone contour gate is fixed in the workstation legend (12-16, second rework).** The orchestrator sent the
+    task back on test_perf's `phone_375 fe_stress contour_legend_mutations_per_step` 3.7 > 3 (failed twice, once
+    alone). E37-SWITCH, which changes no page code, failed the same gate at exactly 3.7 at 17:04, so it is main's
+    page, not this branch's toy files. Measured cause (a logged run of the phone check): the 10 phone steps span the
+    whole timeline, and the active FE field flips twice (step 0: `MirrorLeftCam/latched_E35_p2_sized`, step 217:
+    `MirrorLeftCam/shot_154gr_E35_p2_sized`); each flip changed the legend's structure key and rebuilt the whole
+    `#ws-contour` with `innerHTML` (one record per new top-level block, plus the accuracy mark). Fix in
+    `ws/workstation.js renderContour`: the structure key is split into the frame part (payload, case, scale mode,
+    data, bands) and the field part (field id, stale). When only the field part changes, the new legend is built
+    detached (`contourHtml` + `decorateLegend` on the detached copy) and only the top-level blocks whose HTML differs
+    are swapped, one record each (the `.cmax` line and at most the title); any other change rebuilds in full as
+    before. The rendered legend is identical to the full rebuild's. Alternatives rejected: raising the limit of 3 (a
+    threshold, not mine) or leaving it to main (acceptance needs test_perf green, and the merge gate is this task's).
 
 ## Physics cost
 
