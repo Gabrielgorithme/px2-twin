@@ -1,0 +1,149 @@
+{
+ "_labels": "geometry simulated (2D, TRIG-STOPS session 4 functions); spring numbers from TRIG-STOPS (assumed data)",
+ "close_stop_shifts_deg": [
+  2.0,
+  2.8
+ ],
+ "trim_design_S": {
+  "pivot_B": [
+   -195.433,
+   9.59
+  ],
+  "arc_radius_mm": 4.951,
+  "arc_ends_B_latch_pose": [
+   [
+    -198.748,
+    13.268
+   ],
+   [
+    -199.619,
+    12.268
+   ]
+  ],
+  "area_mm2": 3.326,
+  "depth_mm": 1.328,
+  "bounds_B": [
+   -201.773,
+   11.083,
+   -198.748,
+   13.36
+  ],
+  "to_head_mm": 0.794,
+  "points_off_arc_and_outline": 88,
+  "close_stop_deg": 1.915,
+  "head_contact_deg": -33.983,
+  "min_gap_over_free_swing_mm": [
+   -33.0,
+   0.093
+  ],
+  "sweep_end_deg": 0.0,
+  "running_clearance_mm": 0.2,
+  "parts_kept": 1
+ },
+ "trim_shift_2.0": {
+  "pivot_B": [
+   -195.433,
+   9.59
+  ],
+  "arc_radius_mm": 4.951,
+  "arc_ends_B_latch_pose": [
+   [
+    -198.748,
+    13.268
+   ],
+   [
+    -199.71,
+    12.12
+   ]
+  ],
+  "area_mm2": 3.633,
+  "depth_mm": 1.402,
+  "bounds_B": [
+   -201.773,
+   10.871,
+   -198.748,
+   13.36
+  ],
+  "to_head_mm": 0.584,
+  "points_off_arc_and_outline": 86,
+  "close_stop_deg": 3.95,
+  "head_contact_deg": -33.983,
+  "min_gap_over_free_swing_mm": [
+   -33.0,
+   0.093
+  ],
+  "sweep_end_deg": 2.0,
+  "running_clearance_mm": 0.2,
+  "parts_kept": 1
+ },
+ "trim_shift_2.8": {
+  "pivot_B": [
+   -195.433,
+   9.59
+  ],
+  "arc_radius_mm": 4.951,
+  "arc_ends_B_latch_pose": [
+   [
+    -198.748,
+    13.268
+   ],
+   [
+    -199.745,
+    12.06
+   ]
+  ],
+  "area_mm2": 3.752,
+  "depth_mm": 1.429,
+  "bounds_B": [
+   -201.773,
+   10.788,
+   -198.748,
+   13.36
+  ],
+  "to_head_mm": 0.501,
+  "points_off_arc_and_outline": 85,
+  "close_stop_deg": 4.768,
+  "head_contact_deg": -33.983,
+  "min_gap_over_free_swing_mm": [
+   4.0,
+   0.077
+  ],
+  "sweep_end_deg": 2.8,
+  "running_clearance_mm": 0.2,
+  "parts_kept": 1
+ },
+ "bare_dowel_to_uncut_sear_mm": {
+  "design_S_to_+2.0": 0.549,
+  "shift_2.0_to_nominal_+4.0": 0.485,
+  "shift_2.0_to_band_top_+5.2": 0.449,
+  "shift_2.8_to_nominal_+4.8": 0.461,
+  "shift_2.8_to_band_top_+6.0": 0.428
+ },
+ "spring_at_latch": {
+  "design_S_closing_Nmm_0.71_0.80kg": [
+   38.2,
+   43.1
+  ],
+  "by_shift": {
+   "shift_2.0": {
+    "leg_less_wound_deg": 1.57,
+    "closing_drop_Nmm": 10.0,
+    "closing_at_latch_Nmm_0.71_0.80kg": [
+     28.2,
+     33.1
+    ]
+   },
+   "shift_2.8": {
+    "leg_less_wound_deg": 2.2,
+    "closing_drop_Nmm": 14.0,
+    "closing_at_latch_Nmm_0.71_0.80kg": [
+     24.2,
+     29.1
+    ]
+   }
+  },
+  "trig_hw_design_value_Nmm": 28.1,
+  "trig_hw_at_its_close_stop_Nmm": 18.8,
+  "note": "no rule sets the latch closing torque (TRIG-HW 4.2's rule is the cocking balance >= 1.5 at sear -31..-19 deg, absolute geometry, unchanged with the same spring and scale acceptance)"
+ }
+}
