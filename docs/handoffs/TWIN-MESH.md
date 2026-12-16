@@ -568,6 +568,9 @@ index b1e509c8..9f62a709 100644
    if (!res.part) return { pass: false, error: "no active FE entry", ...res };
 ```
 
+Tests (session 13, after `git merge main`): `tests/test_line_endings.py` 4 passed; `tests/test_cad_sync.py` 23 passed;
+`tests/test_twin_consistency.py` 17 passed; `px2_twin/web/3d/ws_v/a/test_va_black.py::test_accuracy_tag` 1 passed.
+
 ### Decisions (session 13)
 33. **Step along the animation instead of choosing a fixed part.** A fixed name would break when the FE catalog changes.
    Stepping finds the next active part with no real mark, and the guard still stops the check if none exists.
