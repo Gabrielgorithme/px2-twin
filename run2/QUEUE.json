@@ -3661,7 +3661,8 @@
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
    "spec": "run2/specs/CUT-READY.md",
    "acceptance": [
-    "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff."
+    "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff.",
+    "Shopping list totals reconciled to ONE grand total (coordinator 12-16: SHOPPING_LIST.md shows 'all orders 159.08 EUR' from PINS-SIMPLE, a 191.43 EUR table total, and HW-LIST4 reported 186.25 EUR): every line counted once, the CSV, xlsx and markdown agree, and lines still out of the totals are listed with why."
    ]
   },
   {
