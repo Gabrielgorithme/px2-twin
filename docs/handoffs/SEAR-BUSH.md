@@ -1,10 +1,14 @@
-# SEAR-BUSH: the sear roller becomes a stock DIN 179 drill bush (sessions 1-2, 2026-12-16)
+# SEAR-BUSH: the sear roller becomes a stock DIN 179 drill bush (sessions 1-3, 2026-12-16)
 
 ## Plain summary (for Gabriel)
-**The study is done, every gate passes, and the design is in your CAD** (session 2, saved). The backup is
-`_backups\PX2_backup_2026-12-16_SEAR-BUSH_run2_round2.zip` (checked). Each file and dimension is listed in
-`docs/cad/SEAR-BUSH.md`. Two things are not done yet: the twin's re-read of the CAD, and the latch rows on that
-re-read geometry (Next steps).
+**The study is done, every gate passes, the design is in your CAD (session 2, saved) and the twin has re-read it
+(session 3).** The backup is `_backups\PX2_backup_2026-12-16_SEAR-BUSH_run2_round2.zip` (checked; this session's
+`..._round4.zip` holds the saved files too). Each file and dimension is listed in `docs/cad/SEAR-BUSH.md`.
+- **Re-read (session 3):** SolidWorks had been restarted, so the 13 rebuild-only documents were dropped unsaved. PX2
+  rebuilds with nothing in What's Wrong, the CAD matches the latch twin's spec (axle 0.0001 mm off), and the latch rows
+  and the Monte Carlo on that as-built geometry pass with the same margins (§3, §4).
+- **One question for you:** the safety's detent wire sits on the eccentric bushes' rim once the bushes are turned for
+  the new rest (Next steps 1). It changes a part's shape, so it is your call.
 
 **Found while applying it:**
 - The trigger halves' roller pocket had to be regenerated: the Ø7 bush hit the pocket cut for the Ø6 tire.
@@ -33,26 +37,27 @@ re-read geometry (Next steps).
 
 **Old vs new, the gates** (simulated = latch twin; hand = hand calculation; limits in brackets):
 
-| Gate | Today: Ø6 tire, rest −0.33° | New: Ø7 bush, rest −0.80° |
+| Gate | Today: Ø6 tire, rest −0.33° | New, as built (CAD re-read, session 3): Ø7 bush, rest −0.80° |
 |---|---|---|
-| Creep at 517 N μ 0.30, nominal (2-4°) | 3.66° | **3.37°** (simulated) |
-| Creep, worst build (full Monte Carlo + nut face; ≤ 3.85 = 0.15° margin) | 4.14° (margin −0.14°) | **3.79°** (margin **0.21°**) (simulated); **3.80° (0.20°)** with the as-built R2.0 lugs (+0.007°, hand) |
-| Pull floor at 517 N μ 0.05, nominal (≥ 15 N) | 16.85 N | **17.22 N** (simulated) |
-| Pull floor, worst build (≥ 15 N) | 15.07 N | **15.19 N** (simulated) |
-| Pull cap at 600 N μ 0.30 (≤ 45 N) | 32.11 N | 32.13 N; worst 34.8 (simulated) |
-| Hold R6 (≤ −2°, more preferred) | −5.32° | −4.63°; worst −4.06° (simulated) |
-| Self-opening while held at the real 331 N μ 0.30 (< 0) | −0.39° | **−0.70°**; worst −0.30° (simulated) |
+| Creep at 517 N μ 0.30, nominal (2-4°) | 3.66° | **3.38°** (simulated) |
+| Creep, worst build (full Monte Carlo + nut face; ≤ 3.85 = 0.15° margin) | 4.14° (margin −0.14°) | **3.795°** (margin **0.205°**) (simulated, with the as-built R2.0 lug's compliance; session 1 3.789°) |
+| Pull floor at 517 N μ 0.05, nominal (≥ 15 N) | 16.85 N | **17.24 N** (simulated) |
+| Pull floor, worst build (≥ 15 N) | 15.07 N | **15.21 N** (simulated) |
+| Pull cap at 600 N μ 0.30 (≤ 45 N) | 32.11 N | 32.18 N; worst 34.8 (simulated) |
+| Hold R6 (≤ −2°, more preferred) | −5.32° | −4.64°; worst −4.07° (simulated) |
+| Self-opening while held at the real 331 N μ 0.30 (< 0) | −0.39° | **−0.53°**; worst −0.39° (simulated; sampled up to half the break, ±0.2°, §9) |
 | Creep at the real 331 N μ 0.30 (feel; TRIG-HOLD judges R7 at 517/600 N) | 4.33° | **3.92°** (simulated) |
-| Engagement R3 (0.8-1.0 mm) | 0.935 | 0.889; MC 0.844-0.939 (simulated) |
-| R1 (≥ 1.0 mm) | 1.361 | 1.585; MC min 1.520 (simulated) |
+| Engagement R3 (0.8-1.0 mm) | 0.935 | 0.890; MC 0.844-0.938 (simulated) |
+| R1 (≥ 1.0 mm) | 1.361 | 1.584; MC min 1.520 (simulated) |
 | Capture, release, R4, R12 push, interference (2D) | pass | pass, every row (simulated) |
-| Nut–sear contact R9a at 600 N, 1.3 mrad (≤ 3000 MPa) | 2883 MPa | 2905 MPa (simulated) |
+| Nut–sear contact R9a at 600 N, 1.3 mrad (≤ 3000 MPa) | 2883 MPa | 2904 MPa (simulated) |
 | Roller on the 7075 block, 600 N: aligned / 1.3 mrad (shakedown 1162) | 901 / 1180 MPa | **833 / 1146 MPa** (hand) |
 | Needle static safety s0 at 600 N (≥ today) | 3.23 | **3.33** (hand) |
 | Roller axle bending at 600 N (pin_static 1200 MPa) | 455 MPa (u 0.38) | 824 MPa (u 0.69) (hand) |
 | Axle at the real 408 N (pin_fatigue 700 MPa) | 309 MPa | 561 MPa (u 0.80) (hand) |
 | Sear cheek tails that now carry the roller (Sy 655) | (centre plate) | 170 MPa (u 0.26) with session 1's R2.5 lug; **187 MPa (u 0.29)** with the R2.0 lug as built (hand) |
-| 3D interference, sear −34…+4.8° and trigger sweep (CAD) | — | roller vs trigger halves 7.48 mm³ each with the old pocket, **none** after the re-cut; close stop at +4.70…4.75° (design 4.77); detent wire on the turned bush 0.36 mm³ (open, Next steps) |
+| Trigger neck at 600 N μ 0.30 (FE-TRIG's peak, Sy 503) | 200–213 MPa (u 0.40–0.42, FE) | 225–240 MPa (u 0.45–0.48): FE-TRIG scaled by the block load 427.7 N, section unchanged (hand) |
+| 3D interference, sear −34…+4.8° and trigger sweep (CAD) | — | roller vs trigger halves 7.48 mm³ each with the old pocket, **none** after the re-cut; close stop at +4.70…4.75° (design 4.77); detent wire on the turned bush 0.36 mm³ (**open: question to Gabriel**, Next steps 1) |
 
 **What the new design costs:** 0.7° less hold (still more than twice the 2° rule), a stiffer-loaded but passing Ø2
 axle, one garage cut, and a deeper lobe trim. **What it gains:** every hardened part is bought, no needle grinding, a
@@ -197,6 +202,14 @@ same models at the twin's 375.9 N, so they sit about 1 % under TRIG-NOBLOCK's, w
   - Compliance 24.7 µm at 517 N, 3.3 µm more than the twin used: +0.007° on the break.
   - Worst-build creep 3.79 → 3.80°, margin 0.20° (rule ≥ 0.15).
 
+- **Trigger neck under the higher N_st** (session 3, hand-scaled FE). FE-TRIG's governing trigger peak is the neck
+  bend, 200.0 MPa at N_st 380.3 N (600 N μ 0.30; 213.1 with the seat refinement) and 173.0 MPa at 327.5 N: linear,
+  0.526 MPa/N. The regenerated roller pocket does not reach it: the shortest section through the peak point
+  B(−200.09, −3.10) is 2.943 mm in both the old and the new trigger outline, and the material the pocket removed is
+  1.07 mm away (outlines of the TRIG-NUT spec and `searbush_asbuilt_spec.json`). Scaled to the new N_st 427.7 N:
+  **225–240 MPa (u 0.45–0.48 against Sy 503)**; at the real 408 N (N_st 291.1 N): 153–163 MPa against the 7075 fatigue
+  allowable 303.4 MPa (`docs/fe/trig/loads.py`, u 0.50–0.54). Both pass; no FE re-run is needed for this task.
+
 ## 6. The close stop and the spring
 `docs/sear_bush/stop_trim.py` → `stop_trim.json`, using TRIG-STOPS' own functions (session 4 `trim`).
 - **Trim:** the sleeve (grown 0.2) is swept to +2.8° instead of 0.0°. The trimmed lobe meets the true sleeve at
@@ -225,7 +238,9 @@ same models at the twin's 375.9 N, so they sit about 1 % under TRIG-NOBLOCK's, w
     between the cheeks: clear.
   - Close stop: first contact between +4.70° and +4.75° (design +4.768°). Opening stop: between −33.9° and −34.0°
     (spec −33.9 ± 0.5). Fired (sear −34°, trigger +20.51°): no sear–trigger contact.
-  - Trigger rest: first contact with the stop bolt at −0.805° (bushes 22.8°). Overtravel stop at about +19.86°.
+  - Trigger rest: first contact with the stop bolt at −0.805° (bushes 22.8°). Overtravel stop at about +19.86°:
+    inside TRIG-HW's absolute 18.92–22.09° band and above its ≥ 18° rule (re-cock 17.52°), and above the pocket's 16°
+    sweep (session 3 check of the session 2 number).
   - Open: the detent wire on the turned bush's rim, 0.31 + 0.04 mm³ (Next steps).
   - Only pre-existing or designed overlaps remain: screw threads, the TPU sleeve, the spring leg's preload and the
     nose dowel.
@@ -239,6 +254,58 @@ same models at the twin's 375.9 N, so they sit about 1 % under TRIG-NOBLOCK's, w
 - **Ø2 spring pins for C and D (§4):** not part of the roller and not changed. Pin D is Ø3 since design S, and pin C
   is cut from P11 stock.
 - **Plain roller (idea 8):** stays the documented fallback only (it fails creep above a journal friction of 0.07).
+
+## 9. Twin re-read and the latch rows on it (session 3)
+- **Re-read** (`python -m tools.cad_sync cosmetic --tag searbush --no-mesh`, details in `docs/cad/SEAR-BUSH.md`): PX2
+  rebuilt in Load with What's Wrong empty, 120 parts read, assembly STEP `PX2_2026-12-16.STEP`, the 175 CAD files
+  unchanged. Record `audit_out/sear_bush/2026-12-16_searbush.json`. The guard refuses, as it must for a changed sear:
+  against STOPS-CAD's read it lists exactly this task's parts and poses, plus other tasks' material and pin changes.
+- **The CAD is the spec** (`docs/sear_bush/reread_check.py` → `reread_check.json`, 19 of 19 match): the axle bore at
+  the reference pose is 0.0001 mm from the spec's B(−201.8449, 0.6459), the sear sits at 2.7908°, the roller is Ø7 /
+  bore 4 × 6.0, the axle Ø2 × 10.3, nine needles × 5.8, two washers, every volume as logged, the three pivots on the
+  spec's.
+- **The sims' inputs** are therefore `docs/sear_bush/searbush_asbuilt_spec.json` (rigid outlines, rest −0.80°, close
+  stop 4.83°, spring −14 N·mm at the latch) plus the per-load offsets of `bush_twin.spec_path`. The one input that
+  changes is the cheek fork's compliance: design key `l2cad_v-0.52_c2.8_s-14.0` uses the R2.0 lug as built
+  (`L2_EXTRA_517_CAD`, 24.7 µm at 517 N, `cheek_lug_r20.json`) instead of session 1's 21.5 µm. Session 1's `l2_*` rows
+  keep their input and still reproduce.
+- **Rows on the as-built geometry** (simulated; hold / held / break / pull / R1 / R3 / R4, as §3):
+
+| case | session 1 (`l2_*`, 21.5 µm) | as built (`l2cad_*`, 24.7 µm) | fails |
+|---|---|---|---|
+| d517_mu005 | -4.63 / -1.48 / 3.02 / 17.22-24.41 / 1.585 / 0.889 / 0.642 | -4.64 / -1.51 / 3.03 / 17.24-24.44 / 1.584 / 0.890 / 0.643 | — |
+| d517_mu030 | -4.63 / -1.12 / 3.37 / 20.03-28.42 / 1.585 / 0.889 / 0.615 | -4.64 / -1.26 / 3.38 / 20.06-28.45 / 1.584 / 0.890 / 0.615 | — |
+| d600_mu005 | -4.65 / -1.60 / 2.93 / 19.38-27.52 / 1.582 / 0.891 / 0.651 | -4.66 / -1.79 / 2.93 / 19.41-27.55 / 1.580 / 0.892 / 0.652 | — |
+| d600_mu030 | -4.65 / -1.27 / 3.24 / 22.62-32.13 / 1.582 / 0.891 / 0.626 | -4.66 / -1.53 / 3.25 / 22.65-32.18 / 1.580 / 0.892 / 0.626 | — |
+| r331_mu005 | -4.59 / -1.01 / 3.44 / 12.38-17.47 / 1.591 / 0.887 / 0.606 | -4.60 / -1.22 / 3.44 / 12.39-17.48 / 1.590 / 0.887 / 0.606 | — |
+| r331_mu030 | -4.59 / -0.70 / 3.92 / 14.27-20.15 / 1.591 / 0.887 / 0.568 | -4.60 / -0.53 / 3.92 / 14.28-20.16 / 1.590 / 0.887 / 0.568 | — |
+| r408_mu030 | -4.61 / -0.97 / 3.63 / 16.65-23.56 / 1.589 / 0.888 / 0.592 | -4.62 / -0.98 / 3.63 / 16.67-23.59 / 1.588 / 0.888 / 0.593 | — |
+| stops: 600 μ0.30, nut 42.85, ss 43.4 | -4.65 / -1.18 / 3.33 / 23.02-32.68 / 1.582 / 0.891 / 0.619 | -4.66 / -1.18 / 3.34 / 23.05-32.73 / 1.580 / 0.892 / 0.619 | — |
+| stops: 517 μ0.05, nut 42.85, ss 43.4 | -4.63 / -1.50 / 3.12 / 17.69-25.05 / 1.585 / 0.889 / 0.635 | -4.64 / -1.39 / 3.12 / 17.71-25.08 / 1.584 / 0.890 / 0.635 | — |
+| stops: 600 μ0.30, nut 42.0, sear stop low | -4.65 / -1.18 / 3.33 / 23.02-32.68 / 1.582 / 0.891 / 0.619 | -4.66 / -1.18 / 3.34 / 23.05-32.73 / 1.580 / 0.892 / 0.619 | — |
+| stops: 517 μ0.05, nut 43.7, sear stop high | -4.63 / -1.50 / 3.12 / 17.69-25.05 / 1.585 / 0.889 / 0.635 | -4.64 / -1.39 / 3.12 / 17.71-25.08 / 1.584 / 0.890 / 0.635 | — |
+| stops: 600 μ0.30, ss 56.0 | -4.65 / -1.17 / 3.34 / 22.97-32.61 / 1.582 / 0.891 / 0.618 | -4.66 / -1.18 / 3.35 / 23.00-32.65 / 1.580 / 0.892 / 0.619 | — |
+| stops: 517 μ0.05, ss 56.0 | -4.63 / -1.50 / 3.12 / 17.64-24.98 / 1.585 / 0.889 / 0.635 | -4.64 / -1.51 / 3.12 / 17.66-25.01 / 1.584 / 0.890 / 0.635 | — |
+
+- **Every rule passes on every row.** Against session 1 the break moves +0.005 to +0.010° and the pull +0.02 to
+  +0.05 N (the 3.2 µm of extra compliance), R1 −0.001, R3 +0.001. Capture, release, R12 push 32.9° and the 2D
+  interference (0.0) are unchanged.
+- **The held value moves by up to 0.26° either way.** It is the least self-closing trigger position sampled up to half
+  the break. A break 0.004° longer adds or drops a sample right at that boundary: at 331 N μ 0.30 the as-built run
+  takes 17 positions instead of 16, and the 17th, at about 1.96°, reads −0.53° (session 1: −0.70° over 16). The
+  physics did not change. −0.53° is the value to use, and it still passes (< 0).
+- **Monte Carlo on the as-built geometry** (the same 12 full d12 draws, nut face added as §4):
+
+| Design | n | break range 517 / 600 N μ 0.30 | creep worst: linear / RSS | floor min (517 μ 0.05) | floor worst: linear / RSS | gate |
+|---|---|---|---|---|---|---|
+| today: Ø6, rest −0.33 | 12 | 3.41-4.04 / not sampled | 4.144 / 4.052 | 15.70 | 15.07 / 15.54 | fails |
+| session 1: axle −0.52, rest −0.80, stop +2.8 (21.5 µm) | 12 | 3.10-3.68 / 2.98-3.55 | 3.789 / 3.700 | 15.82 | 15.19 / 15.68 | passes |
+| **as built: the same with the R2.0 lug (24.7 µm), re-read CAD** | 12 | 3.11-3.69 / 2.98-3.56 | 3.795 / 3.706 | 15.84 | 15.21 / 15.70 | passes |
+
+- **Across the as-built draws:** R3 0.844–0.938 (0.8–1.0), R1 ≥ 1.520, hold ≤ −4.07°, held at 331 N μ 0.30 ≤ −0.39°,
+  pull ≤ 34.8 N (45). At the real 331 N μ 0.30 the draws break at 3.65–4.25° (information, as in §3). No rule fails
+  on any draw at the design loads. The margin is 0.205°, as session 2's hand estimate for the R2.0 lug said (0.20°).
+- **Rest −1.0° (TRIG-HW's cap, for the bench sheet):** nominal parts, 517 N: hold −5.06°, break 3.23° (μ 0.05) / 3.58° (μ 0.30), pull 18.5-30.5 N, R3 0.923, R1 1.583, no rule fails. Adding the as-built Monte Carlo's worst creep spread and the nut face (+0.42°) gives about 4.00° at the worst build.
 
 ## Decisions
 1. **Layout L2 (bush cut once to 6.0, cheeks as the fork) over L1 (8.0 bush as bought).**
@@ -303,34 +370,46 @@ same models at the twin's 375.9 N, so they sit about 1 % under TRIG-NOBLOCK's, w
     and the step thins from 0.220 to 0.120 mm. Its effect on making the part and on strength is not checked here; it is
     flagged for SEAR-CHK.
 
-## Next steps (session 3)
-1. **Twin re-read**, once SolidWorks has no unsaved documents (a fresh start, or the coordinator lets the 13
-   rebuild-dirty documents be discarded):
-   - run `python -m tools.cad_sync cosmetic --tag searbush --no-mesh`;
-   - move its record to `audit_out/sear_bush/`, as STOPS-CAD did;
-   - fill `cad_sync_record` in `data/cad_snapshots/2026-12-16_SEAR-BUSH.json`.
-2. **Sims' inputs and the latch rows on the re-read geometry:**
-   - inputs: roller OD 7 and the axle, rest −0.80 (hold_twin / hw_twin REST), sear close stop 4.83, the spring at the
-     latch 14 N·mm lower;
-   - compliance: `L2_EXTRA` from the R2.0 lug (24.7 µm at 517 N);
-   - re-run TRIG-HOLD's seven rows and compare them row by row with §3; the Monte Carlo margin must stay ≥ 0.15°.
-3. **Detent wire vs the turned bush.** The rim notch clears the wire only within about ±6° of the bush's nominal. At
-   22.8° the wire overlaps the rim (0.31 + 0.04 mm³). TRIG-HW's ±90° range and TRIG-HOLD's 12° setting have the same
-   conflict. Two fixes:
-   - a second notch, or a notch ring, in EccentricBush at the working angle;
-   - re-bend the wire's leg.
+17. **As-built rows under a new design key (`l2cad_*`), not by editing session 1's input.** Session 1's
+    `l2_v-0.52_c2.8_s-14.0` rows (21.5 µm) stay reproducible for the audit. The spec cache is keyed by design name, so a
+    changed constant under the old name would have reused session 1's specs.
+18. **The cad_sync reference is not accepted here, and the record stays in `audit_out/`.**
+    - The guard's refusal mixes this task's parts with other tasks' (plate and arm materials, M2x10, StopPin2x24, the
+      Tensioner, LeftCam): accepting only the sear group would leave the reference half old.
+    - As the newest record in `data/cad_sync/records/` it would fail `test_cad_sync` (new parts not in the reference),
+      as STOPS-CAD found. The task that accepts the reference reruns cad_sync and commits its record.
+19. **Held value reported as −0.53° (17 samples), not −0.70° (16).** Both are the same physics; the sampling window
+    (half the break) explains the difference (§9). The less favourable one is quoted.
+20. **Trigger neck by scaling FE-TRIG, no new FE.** The section at the peak is unchanged (2.943 mm), the FE is linear
+    in N_st (0.526 MPa/N at both of its loads), and the scaled peak keeps u ≤ 0.48 static and 0.54 in fatigue (§5).
+21. **Bench sheet: the new set point replaces TRIG-HOLD's.** The rest −0.80° belongs to this design. At TRIG-HOLD's
+    −0.33° the Ø7 bush's pull floor drops under 15 N, so leaving the old sheet would build a failing trigger. The sheet
+    now gives the rest on the trigger (about 30° by the formula, 23° in the CAD) and TRIG-HW's −1.0° cap.
+22. **The detent wire is brought to Gabriel as a question, not decided** (coordinator note 12-16: it changes a part's
+    shape). See Next steps 1.
 
-   This is a small TRIG-HW design choice, outside this task's parts.
-4. **Lock-pin wall 0.12 mm (Decision 16):** for SEAR-CHK.
-5. **Overtravel:** the stop now comes at about +19.86° (it was past 20.51°). It is still above the 16° the pocket was
-   swept for. Check it against TRIG-HW's overtravel figure.
-6. **Bench sheet** (`docs/trigger_hw/bench_sheet.md` step 6 and §3 still say 12° down, rest −0.33°):
-   - rest −0.80°;
-   - bushes about 22.8° down in the CAD (the formula says 30.3°), set from the trigger's rest;
-   - the bush cut step;
-   - test 5's creep check unchanged at 4°.
-7. **FE-TRIG:** the trigger halves' pocket edge changed. Re-run their study if its peak is near the pocket.
-8. **cad_sync accept** after the re-read and the re-validation.
+## Next steps (after session 3)
+Done in session 3: the twin re-read, the sims' inputs (`l2cad_*`), TRIG-HOLD's seven rows, STOPS-CAD's six cases and
+the Monte Carlo on the as-built geometry, the overtravel check, the trigger neck, the bench sheet, the shopping list
+flags and the Excel copy.
+1. **Gabriel: the detent wire against the turned bushes (question, the card in the session's result).**
+   - The eccentric bushes' rim notch lines up with the safety's detent wire only within about ±6° of the bushes'
+     nominal angle. The new rest needs them about 23° (CAD) to 30° (formula) down, so the wire lies on the rim: 0.31 +
+     0.04 mm³ of overlap in the CAD, and its push on the bolt falls (0.038 mm³ of overlap against a designed 0.10).
+   - TRIG-HOLD's 12° setting (0.19 mm³ at 16°) and TRIG-HW's ±90° range had the same conflict: this design makes it
+     larger, not new.
+   - Options: (a) lengthen each bush's notch into an arc that covers the usable range (0 to about 40° down, rest 0 to
+     −1.0°): the same 7075 part, the same set-up; (b) a second notch at the working angle: the bench sets the angle on
+     the trigger, so its place is not known to better than about ±5°; (c) re-bend the wire's leg, or move its groove
+     in the +y outer plate, so it clears the rim.
+   - Recommendation: (a). When he answers: edit EccentricBush's notch sketch (both bushes are one part), re-run the
+     interference over the bush range, save, and re-read.
+2. **Lock-pin wall 0.12 mm** (Decision 16): for SEAR-CHK.
+3. **cad_sync accept:** the task that re-validates the other flagged parts (plates, arm plates, Tensioner, LeftCam,
+   LimbClampSpacer) reruns cad_sync, accepts the reference and commits its record. The sear group is re-validated by
+   §9's rows.
+4. **FE-TRIG:** no re-run needed for this task (§5: the neck section is unchanged and the scaled peak passes). The
+   regenerated pocket is the roller's clearance, not the block seat whose K-fillet FE-TRIG lists.
 
 ## Files
 - `docs/sear_bush/bush_twin.py` (latch rows and Monte Carlo runner, `run` / `table` / `mcsum`), `bush_twin.json`,
@@ -339,6 +418,9 @@ same models at the twin's 375.9 N, so they sit about 1 % under TRIG-NOBLOCK's, w
 - `docs/procurement/shopping_list.csv`, `screws_from_kits.csv`, `SHOPPING_LIST.md` (P22, P23, new P35 and K20, S9
   replaced, order E); the Excel copy regenerated (`make_xlsx.py`, every price checked)
 - Raw rows: `audit_out/sear_bush/rows.jsonl` (git-ignored)
+- Session 3 (re-read): `docs/sear_bush/reread_check.py` → `reread_check.json`; `bush_twin.py` design key `l2cad_*`;
+  `docs/trigger_hw/bench_sheet.md` (§2 steps 4 and 6, §3, tests 1 and 5); record and guard logs in
+  `audit_out/sear_bush/` (git-ignored)
 - Session 2 (CAD):
   - `docs/cad/SEAR-BUSH.md` (change log: every file, dimension, pose and interference number);
   - `data/cad_snapshots/2026-12-16_SEAR-BUSH.json` and its line in `classification.json`;

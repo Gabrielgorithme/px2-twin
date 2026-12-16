@@ -5,6 +5,124 @@
   "floor_N": -0.629999999999999
  },
  "designs": {
+  "l2cad_v-0.52_c2.8_s-14.0:-0.8": {
+   "rest": -0.8,
+   "loads": {
+    "d517_mu005": {
+     "n": 12,
+     "nominal": {
+      "break": 3.0286,
+      "floor": 17.24,
+      "upper": 24.44,
+      "R1": 1.5836,
+      "R3": 0.8903,
+      "hold": -4.64,
+      "held": -1.51
+     },
+     "break_min_max": [
+      2.771,
+      3.329
+     ],
+     "floor_min": 15.84,
+     "upper_max": 26.35,
+     "R1_min": 1.523,
+     "R3_min_max": [
+      0.848,
+      0.938
+     ],
+     "hold_max": -4.11,
+     "held_max": -1.23,
+     "fails_any": []
+    },
+    "d517_mu030": {
+     "n": 12,
+     "nominal": {
+      "break": 3.3748,
+      "floor": 20.06,
+      "upper": 28.45,
+      "R1": 1.5836,
+      "R3": 0.8903,
+      "hold": -4.64,
+      "held": -1.26
+     },
+     "break_min_max": [
+      3.108,
+      3.688
+     ],
+     "floor_min": 18.41,
+     "upper_max": 30.72,
+     "R1_min": 1.523,
+     "R3_min_max": [
+      0.848,
+      0.938
+     ],
+     "hold_max": -4.11,
+     "held_max": -0.99,
+     "fails_any": []
+    },
+    "d600_mu030": {
+     "n": 12,
+     "nominal": {
+      "break": 3.2473,
+      "floor": 22.65,
+      "upper": 32.18,
+      "R1": 1.5804,
+      "R3": 0.8917,
+      "hold": -4.66,
+      "held": -1.53
+     },
+     "break_min_max": [
+      2.983,
+      3.556
+     ],
+     "floor_min": 20.75,
+     "upper_max": 34.82,
+     "R1_min": 1.52,
+     "R3_min_max": [
+      0.849,
+      0.937
+     ],
+     "hold_max": -4.13,
+     "held_max": -1.03,
+     "fails_any": []
+    },
+    "r331_mu030": {
+     "n": 12,
+     "nominal": {
+      "break": 3.9219,
+      "floor": 14.28,
+      "upper": 20.16,
+      "R1": 1.5903,
+      "R3": 0.8871,
+      "hold": -4.6,
+      "held": -0.53
+     },
+     "break_min_max": [
+      3.646,
+      4.251
+     ],
+     "floor_min": 13.23,
+     "upper_max": 21.6,
+     "R1_min": 1.529,
+     "R3_min_max": [
+      0.844,
+      0.937
+     ],
+     "hold_max": -4.07,
+     "held_max": -0.39,
+     "fails_any": [
+      "R7"
+     ]
+    }
+   },
+   "creep_worst_linear_deg": 3.795,
+   "creep_worst_rss_deg": 3.706,
+   "creep_margin_linear_deg": 0.205,
+   "floor_worst_linear_N": 15.21,
+   "floor_worst_rss_N": 15.7,
+   "gate_linear": true,
+   "gate_rss": true
+  },
   "l2_v-0.52_c2.8_s-14.0:-0.8": {
    "rest": -0.8,
    "loads": {
