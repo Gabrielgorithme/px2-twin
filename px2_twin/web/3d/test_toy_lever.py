@@ -298,14 +298,19 @@ def test_play_lever(twin_server):
               const s = t.sample(), p = t.state().parts.lever;
               out.push({ target: tgt, theta: p.x, F: p.tau / t.P.grip_m, sc: s.scalars, poses: s.poses, shapes: { limb: s.shapes.limb_left_upper.points_B, limbR: s.shapes.limb_right_upper.points_B, str: s.shapes.string_primary_left.points_B },
                          pl: t.placement(), holder: s.string_holder, gauge: t.gauge(), strip: t.strip(), forces: s.forces,
-                         extra: (PX2V.S.toyExtraForces || []).map(f => ({ key: f.key, N: f.N })) });
+                         extra: (PX2V.S.toyExtraForces || []).map(f => ({ key: f.key, N: f.N })),
+                         drawn: { limbTip: PX2V.anim.limbs.limb_left_upper?.posed?.C.at(-1) || null,
+                                  str: (PX2V.anim.tubes.string_primary_left?.points || []).map(p => [p[0], p[1], p[2]]),
+                                  camM: PX2V.anim.rigid.cam_left ? PX2V.anim.rigid.cam_left.M.elements.slice() : null } });
             }
             return out; })()""")
         # physics time per frame, held (334 substeps = one 60 Hz frame): one timer pair around 600 frames, since the
         # page's timer is coarsened to 0.1 ms in a headless browser
-        phys = c.js("""(() => { const t = PX2V.toy; t.reset('half_draw'); const n = Math.round(1 / 60 / t.h), N = 600;
-            const t0 = performance.now(); for (let k = 0; k < N; k++) t.core.step(n); const ms = (performance.now() - t0) / N;
-            return { msPerFrame: ms, nsPerStep: ms * 1e6 / n, substeps: n, w: t.state().parts.lever.w }; })()""")
+        # the best of three batches (the PC is shared: the other two show the interference, all three are reported)
+        phys = c.js("""(() => { const t = PX2V.toy; t.reset('half_draw'); const n = Math.round(1 / 60 / t.h), N = 600, runs = [];
+            for (let r = 0; r < 3; r++) { const t0 = performance.now(); for (let k = 0; k < N; k++) t.core.step(n); runs.push((performance.now() - t0) / N); }
+            const ms = Math.min(...runs);
+            return { msPerFrame: ms, runs, nsPerStep: ms * 1e6 / n, substeps: n, w: t.state().parts.lever.w }; })()""")
         stow_view = c.js("""(() => { const t = PX2V.toy; t.reset('rest'); t.grab('lever'); t.target('lever', 20); t.step(4000);
             return { gauge: t.gauge(), holder: t.sample().string_holder, strip: t.strip(), F: t.sample().scalars.string_force_N.value,
                      forces: t.sample().forces.length }; })()""")
@@ -445,6 +450,11 @@ def test_play_lever(twin_server):
         q = (xR + lv["qx_mm"], lv["zR_mm"] + lv["qz_mm"])
         chk("midarm_origin_mm", math.hypot(po["midarm"]["origin_B"][0] - J[0], po["midarm"]["origin_B"][2] - J[1]), 0.0, bound["lever_joint_xz"])
         chk("midarm_angle_deg", po["midarm"]["angle_deg"], math.degrees(math.atan2(q[1] - J[1], q[0] - J[0])), 0.02)
+        # what the Animator drew is the live sample: the limb centreline it bent, the string tube it laid
+        dtip = r["drawn"]["limbTip"]
+        assert dtip is not None and math.hypot(dtip[0] - lim[-1][0], dtip[1] - lim[-1][1]) < 1e-9, (dtip, lim[-1])
+        ds = r["drawn"]["str"]
+        assert len(ds) >= len(r["shapes"]["str"]) and all(math.dist(a_, b_) < 1e-9 for a_, b_ in zip(ds, r["shapes"]["str"])), (ds[:3], r["shapes"]["str"][:3])
         # the gauge and the arrow follow the live hand force
         F = r["F"]
         assert r["gauge"]["onHooks"] and r["gauge"]["F"] == pytest.approx(F, abs=1e-12) and "150 N" in r["gauge"]["text"]

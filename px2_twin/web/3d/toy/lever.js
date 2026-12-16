@@ -157,8 +157,13 @@ export function leverStep(P, s, h, target, scheme = null, ev = null) {
   const d_w = tau * dx;
   const d_f = Qf * (dx > 0.0 ? dx : -dx);
   const budget = s.E + d_w - d_f - d_stop - d_bow - d_pick;
-  const u_new = potential(P, th_new);
-  const i_new = inertiaAt(P, th_new);
+  // potential(P, th_new) and inertiaAt(P, th_new) with one index computation (the same formulas, so the same bits)
+  const T2 = tab(P, th_new);
+  look(T2, th_new);
+  const i2 = LK.i, a2 = LK.a;
+  const q20 = T2.Qc[i2], q21 = T2.Qc[i2 + 1];
+  const u_new = T2.U[i2] - (q20 * a2 + 0.5 * (q21 - q20) * a2 * a2) * T2.h;
+  const i_new = T2.I[i2] * (1.0 - a2) + T2.I[i2 + 1] * a2;
   let e_new = 0.5 * i_new * w_new * w_new + u_new;
   if (e_new > budget) {
     const ke = budget - u_new;
