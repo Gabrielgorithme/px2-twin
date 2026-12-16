@@ -121,11 +121,29 @@
  },
  "tasks": [
   {
+   "id": "STR-REPOSE",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Brace and full-draw poses re-solved with the crown + TPU root at E37 (Gabriel 12-16 string-length question); Tensioner take-up table; poses for LIMB-PATH",
+   "spec": "run2/specs/STR-REPOSE.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Old (CAD-A2) vs new Preload and Load pose table with the crown + TPU root in the solve (simulated).",
+    "Tensioner take-up table 0.71 / 1.2 / 1.64 mm: strain vs 0.77 %, energy, loads, cam H1 root and Tensioner margins; no setting changed.",
+    "Cam cable wrap arc after the 12-13 edit checked.",
+    "Preload and Load poses written to a data file LIMB-PATH reads."
+   ]
+  },
+  {
    "id": "LIMB-PATH",
    "tier": 1,
    "mode": "auto",
    "needs_sw": true,
-   "deps": [],
+   "deps": [
+    "STR-REPOSE"
+   ],
    "tests": "tests/test_line_endings.py",
    "title": "Redraw both limbs' sweep path from the beam simulation against the TPU pad (Gabriel 12-16 option A, next CAD task, priority): CAD-TOUCH's S-bend (R65, 3.5 mm) removed; twin limb exemption removed",
    "spec": "run2/specs/LIMB-PATH.md; run2/specs/LIMB-RESHAPE-CHK.md; run2/DESIGN_LOCK.md",
@@ -134,7 +152,8 @@
     "0 rebuild errors; interference limb vs TPU pad = the simulated press, limb vs retainer crown = 0 (else stop and ask).",
     "Twin limb mesh refreshed; the TWIN-MESH limb exemption (re-centred line) removed and the limb position check passes unchanged against the raw line.",
     "Old vs new table for every limb result (root strain vs 0.77 %, pad contact, draw-force curve, crown FE, energy, cams, latch load); anything over 1 % named.",
-    "Top-view pictures old / CAD-TOUCH / new for Gabriel."
+    "Top-view pictures old / CAD-TOUCH / new for Gabriel.",
+    "Uses STR-REPOSE's Preload and Load poses (crown + TPU root), not the stale CAD-A2 poses."
    ]
   },
   {

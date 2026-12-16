@@ -38,3 +38,8 @@ No limit changed. Never save a part this task doesn't change. Label simulated / 
 
 ## Handoff
 docs/handoffs/LIMB-PATH.md: plain summary first (smooth path, numbers, does anything move), then the tables.
+
+## Order (coordinator 12-16)
+LIMB-PATH waits for STR-REPOSE and draws the limbs from its Preload and Load poses (crown + TPU root), not from the
+stale CAD-A2 poses. The Preload limb tip moves about 2.7 mm against the CAD Preload cam: re-posing the cam and strings
+in Preload is only done if Gabriel okays it (ask before saving anything but the two limb parts).
