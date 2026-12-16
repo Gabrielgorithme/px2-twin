@@ -35,6 +35,14 @@ KNOWN_GEOMETRY_DIFF = {
     "SliderBody_MidPlate2#2": "as SliderBody_MidPlate2#1",
     "TriggerRight#1": "FE body +1 % area vs the px2_2026-12-04 GLB TriggerRight (FE-EXPORT)",
 }
+# TEMPORARY (Gabriel 12-16, option (a); TWIN-MESH): FE-CAM's registered cam solves are on the cam before Gabriel's 12-13
+# LeftCam edit; on the 12-14 mesh the FE body is off the drawn cam at the post-root fillets (p50 0.018-0.021 mm,
+# p95 0.44-0.50, max 3.23 mm). REMOVE IN TWIN-REVIEW-FIX, which registers FE-1212's edited-cam solves.
+FE_BODY_BEFORE_CAD_EDIT = {
+    "LeftCam#1": "FE-CAM solves on the cam before the 12-13 LeftCam edit (remove in TWIN-REVIEW-FIX)",
+    "MirrorLeftCam#1": "as LeftCam#1 (remove in TWIN-REVIEW-FIX)",
+}
+KNOWN_GEOMETRY_DIFF.update(FE_BODY_BEFORE_CAD_EDIT)
 
 
 def _index() -> dict:
@@ -69,7 +77,8 @@ def test_fe_mesh_counts_and_positions():
     for part, rows in idx["checks"].items():
         for r in rows:
             assert r["count_ok"] and r["n_edges"] == r["edges_expected"] == r["n_edges_read_back_unique"], (part, r)
-            assert r["mid_dist_p50_mm"] <= 0.01, (part, r)  # a pose / mirror / shift error moves the median
+            if part not in FE_BODY_BEFORE_CAD_EDIT:  # TEMPORARY, remove in TWIN-REVIEW-FIX (see above)
+                assert r["mid_dist_p50_mm"] <= 0.01, (part, r)  # a pose / mirror / shift error moves the median
             if part not in KNOWN_GEOMETRY_DIFF:
                 assert r["position_ok"], (part, r)
                 assert r["mid_dist_p95_mm"] <= lim["mid_dist_p95_mm"] and r["mid_dist_max_mm"] <= lim["mid_dist_max_mm"]

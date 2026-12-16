@@ -55,11 +55,13 @@ def test_every_cad_part_has_a_cad_appearance():
     t = (V3D / "looks.js").read_text(encoding="utf-8")
     for k in set(keys.values()):
         assert re.search(rf"^\s+{k}: \{{", t, re.M), f"no REAL_MATERIALS entry {k}"
-    # Gabriel 12-05: limbs black; the CAD's materials (mass_properties 11-30 and the later CAD snapshots)
+    # Gabriel 12-05: limbs black; the CAD's materials (mass_properties 11-30 and the later CAD snapshots; TWIN-MESH:
+    # CAD-TOUCH 12-14 made the risers, outer tip clamps and cable knobs 7075-T6, record 2026-12-14_safesource)
     assert keys["25mm Limb"] == "limb" and '#0b0c0d' in t
     for prod, k in {"LeftCam": "al7075", "MirrorLeftCam": "al7075", "PlateMidarmV2": "al7075", "PlateSliderV3": "al7075",
                     "SliderSpacer": "al7075", "LimbClamp": "al7075", "Tensioner": "al7075", "TriggerLeft": "al7075",
-                    "ExtLimbClamp": "al6061", "HandleLeft": "al6061", "BoltGuide": "al6061", "NutV2": "toolsteel",
+                    "ExtLimbClamp": "al7075", "MirrorExtLimbClamp": "al7075", "RiserLeft": "al7075", "RiserRight": "al7075",
+                    "CableKnob": "al7075", "HandleLeft": "al6061", "BoltGuide": "al6061", "NutV2": "toolsteel",
                     "Sear": "steel4140", "LimbClampSpacer": "pla", "MirrorLimbClampSpacer": "pla", "LimbCushion": "tpu",
                     "2x2 Oblong Slider": "iglidur", "IgliCoating": "iglidur", "3x27 Dowel": "dowel", "6X25": "dowel",
                     "TriggerPivotPin": "dowel", "M3x16": "screw", "M4 Nut": "zinc", "M3 Washer": "zinc",

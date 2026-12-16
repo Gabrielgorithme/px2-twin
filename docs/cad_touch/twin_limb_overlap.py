@@ -23,8 +23,14 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
-MESH = REPO / "px2_twin/web/3d/meshes/px2_2026-12-12/px2.glb"
+MESH = REPO / "px2_twin/web/3d/meshes/px2_2026-12-12/px2.glb"  # CAD-TOUCH's set; --mesh picks another (TWIN-MESH)
 PARTMAP = REPO / "px2_twin/web/3d/twin/partmap_px2_2026-12-12.json"
+
+
+def use_mesh(mesh_id: str) -> None:
+    global MESH, PARTMAP
+    MESH = REPO / f"px2_twin/web/3d/meshes/{mesh_id}/px2.glb"
+    PARTMAP = REPO / f"px2_twin/web/3d/twin/partmap_{mesh_id}.json"
 HALF_T = 2.5
 
 
@@ -105,7 +111,12 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=241)
     ap.add_argument("--out", default=str(REPO / "docs/cad_touch/twin_limb_overlap.json"))
     ap.add_argument("--offset", action="store_true", help="apply animate.js LIMB_CROWN_OFFSET (read from animate.js)")
+    ap.add_argument("--mesh", help="mesh set id (default CAD-TOUCH's px2_2026-12-12; 'build' = the set index.json maps "
+                                   "the build to)")
     a = ap.parse_args(argv)
+    if a.mesh:
+        idx = json.loads((REPO / "px2_twin/web/3d/meshes/index.json").read_text(encoding="utf-8"))
+        use_mesh(idx["builds"][a.build] if a.mesh == "build" else a.mesh)
     from px2_twin.twin.service import TwinService
 
     sec, geo = sections()

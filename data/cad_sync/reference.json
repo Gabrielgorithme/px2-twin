@@ -8,17 +8,17 @@
    "file": "Components/MirrorLeftCam.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 17.339518,
-   "volume_mm3": 6170.6471,
+   "mass_g": 17.535445,
+   "volume_mm3": 6240.3717,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -6.42294,
-    1.37996,
-    -0.75833
+    -6.90239,
+    1.71576,
+    -0.80081
    ],
    "box_mm": [
     [
-     -32.6376,
+     -32.5606,
      -32.5068,
      -4.2
     ],
@@ -102,6 +102,7 @@
      1.0
     ]
    ],
+   "read_s": 27.21,
    "instances": [
     {
      "name": "MirrorA. Cam-3/MirrorLeftCam-1",
@@ -113,15 +114,15 @@
       0.99557598,
       -1.6e-07,
       1.74e-06,
-      -0.0,
+      0.0,
       -1.0,
-      -65.09114,
+      -65.09115,
       -85.01321,
-      23.4003
+      23.40028
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-14 safesource read, accepted by TWIN-MESH"
   },
   "MirrorM4 Washer": {
    "file": "Fasteners/M4/MirrorM4 Washer.SLDPRT",
@@ -420,17 +421,17 @@
      1.0
     ]
    ],
-   "read_s": 3.39,
+   "read_s": 0.73,
    "instances": [
     {
      "name": "A. Cam-1/M4x14-1",
      "transform": [
-      -0.61320751,
-      0.05679931,
-      -0.78787714,
-      -0.78451889,
-      0.07266704,
-      0.61583245,
+      -0.61336885,
+      0.05681426,
+      -0.78775046,
+      -0.78439275,
+      0.07265535,
+      0.61599449,
       0.09223156,
       0.99573759,
       1.6e-07,
@@ -442,12 +443,12 @@
     {
      "name": "A. Cam-1/M4x14-2",
      "transform": [
-      -0.61320751,
-      0.05679931,
-      -0.78787714,
-      -0.78451889,
-      0.07266704,
-      0.61583245,
+      -0.61336885,
+      0.05681426,
+      -0.78775046,
+      -0.78439275,
+      0.07265535,
+      0.61599449,
       0.09223156,
       0.99573759,
       1.6e-07,
@@ -459,12 +460,12 @@
     {
      "name": "A. Cam-1/M4x14-3",
      "transform": [
-      0.61321025,
-      -0.05679931,
-      -0.78787501,
-      -0.78451675,
-      0.07266704,
-      -0.61583518,
+      0.61337159,
+      -0.05681426,
+      -0.78774833,
+      -0.78439061,
+      0.07265535,
+      -0.61599721,
       0.09223156,
       0.99573759,
       1.6e-07,
@@ -476,12 +477,12 @@
     {
      "name": "A. Cam-1/M4x14-4",
      "transform": [
-      0.61321025,
-      -0.05679931,
-      -0.78787501,
-      -0.78451675,
-      0.07266704,
-      -0.61583518,
+      0.61337159,
+      -0.05681426,
+      -0.78774833,
+      -0.78439061,
+      0.07265535,
+      -0.61599721,
       0.09223156,
       0.99573759,
       1.6e-07,
@@ -504,7 +505,7 @@
       1.6e-07,
       -58.95078,
       -86.25214,
-      63.58337
+      63.58336
      ]
     },
     {
@@ -521,7 +522,7 @@
       1.6e-07,
       -70.89963,
       -87.35892,
-      63.58335
+      63.58334
      ]
     },
     {
@@ -538,7 +539,7 @@
       1.6e-07,
       -58.95064,
       -86.25214,
-      -16.78277
+      -16.78278
      ]
     },
     {
@@ -555,11 +556,11 @@
       1.6e-07,
       -70.89949,
       -87.35892,
-      -16.78279
+      -16.7828
      ]
     }
    ],
-   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
+   "source": "2026-12-14 safesource read, accepted by TWIN-MESH (placement noise: <=0.2 um, <=1.6e-4 rad, rebuild round-off)"
   },
   "MirrorExtLimbClamp": {
    "file": "Components/MirrorExtLimbClamp.SLDPRT",
@@ -8735,17 +8736,17 @@
    "file": "Components/LeftCam.SLDPRT",
    "config": "Default",
    "material": "7075-T6 (SN)",
-   "mass_g": 17.33954,
-   "volume_mm3": 6170.6549,
+   "mass_g": 17.535464,
+   "volume_mm3": 6240.3788,
    "density_g_cm3": 2.81,
    "com_mm": [
-    -6.42294,
-    1.37997,
-    0.75833
+    -6.9024,
+    1.71577,
+    0.80081
    ],
    "box_mm": [
     [
-     -32.6376,
+     -32.5606,
      -32.5068,
      -4.2
     ],
@@ -8829,6 +8830,7 @@
      1.0
     ]
    ],
+   "read_s": 17.49,
    "instances": [
     {
      "name": "A. Cam-1/LeftCam-1",
@@ -8840,15 +8842,15 @@
       -0.99557598,
       -1.6e-07,
       -1.74e-06,
-      -0.0,
+      0.0,
       1.0,
-      -65.09114,
+      -65.09115,
       84.91321,
-      23.4003
+      23.40028
      ]
     }
    ],
-   "source": "data/cad_sync/records/2026-12-05_read.json (today's CAD, validated by the tasks that drew it)"
+   "source": "2026-12-14 safesource read, accepted by TWIN-MESH"
   },
   "3x27 Dowel": {
    "file": "Fasteners/3mm/3x27 Dowel.SLDPRT",
@@ -8981,27 +8983,27 @@
    "dims": {
     "D6@Sketch1": 86.4
    },
-   "read_s": 14.47,
+   "read_s": 9.13,
    "instances": [
     {
      "name": "A. Arm-1/PlateArm-1",
      "transform": [
-      0.99251777,
+      0.99251802,
+      -0.0,
+      -0.1220982,
+      0.1220982,
       0.0,
-      -0.12210026,
-      0.12210026,
-      0.0,
-      0.99251777,
+      0.99251802,
       0.0,
       -1.0,
-      0.0,
-      -119.221,
+      -0.0,
+      -119.22097,
       6.5,
-      -7.61418
+      -7.61395
      ]
     }
    ],
-   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
+   "source": "2026-12-14 safesource read, accepted by TWIN-MESH (placement noise: <=0.2 um, <=1.6e-4 rad, rebuild round-off)"
   },
   "PlateArm_ M": {
    "file": "Components/PlateArm_ M.SLDPRT",
@@ -9104,27 +9106,27 @@
    "dims": {
     "D6@Sketch1": null
    },
-   "read_s": 16.88,
+   "read_s": 6.49,
    "instances": [
     {
      "name": "A. Arm-1/PlateArm_ M-1",
      "transform": [
-      0.99251777,
+      0.99251802,
+      -0.0,
+      -0.1220982,
+      0.1220982,
       0.0,
-      -0.12210026,
-      0.12210026,
-      0.0,
-      0.99251777,
+      0.99251802,
       0.0,
       -1.0,
-      0.0,
-      -119.221,
+      -0.0,
+      -119.22097,
       -8.5,
-      -7.61418
+      -7.61395
      ]
     }
    ],
-   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
+   "source": "2026-12-14 safesource read, accepted by TWIN-MESH (placement noise: <=0.2 um, <=1.6e-4 rad, rebuild round-off)"
   },
   "ArmSpacer": {
    "file": "Components/ArmSpacer.SLDPRT",
@@ -9179,27 +9181,27 @@
      -0.0
     ]
    ],
-   "read_s": 2.02,
+   "read_s": 1.4,
    "instances": [
     {
      "name": "A. Arm-1/ArmSpacer-1",
      "transform": [
-      0.99251777,
+      0.99251802,
+      -0.0,
+      -0.1220982,
+      0.1220982,
       0.0,
-      -0.12210026,
-      0.12210026,
-      0.0,
-      0.99251777,
+      0.99251802,
       0.0,
       -1.0,
-      0.0,
-      -125.40822,
+      -0.0,
+      -125.40825,
       14.89285,
-      22.86489
+      22.86511
      ]
     }
    ],
-   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
+   "source": "2026-12-14 safesource read, accepted by TWIN-MESH (placement noise: <=0.2 um, <=1.6e-4 rad, rebuild round-off)"
   },
   "PlateMidarmV2": {
    "file": "Components/PlateMidarmV2.SLDPRT",
@@ -9275,27 +9277,27 @@
    "dims": {
     "D14@Sketch1": 125.4
    },
-   "read_s": 3.98,
+   "read_s": 7.28,
    "instances": [
     {
      "name": "A. Arm-1/PlateMidarmV2-2",
      "transform": [
-      -0.99359921,
+      -0.9935994,
       -0.0,
-      -0.11296287,
-      0.11296287,
+      -0.11296124,
+      0.11296124,
       -0.0,
-      -0.99359921,
+      -0.9935994,
       -0.0,
       -1.0,
       0.0,
-      -74.13263,
+      -74.1326,
       5.5,
-      3.23007
+      3.23013
      ]
     }
    ],
-   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
+   "source": "2026-12-14 safesource read, accepted by TWIN-MESH (placement noise: <=0.2 um, <=1.6e-4 rad, rebuild round-off)"
   },
   "PlateMidarmV2_M": {
    "file": "Components/PlateMidarmV2_M.SLDPRT",
@@ -9389,27 +9391,27 @@
    "dims": {
     "D14@Sketch1": null
    },
-   "read_s": 4.57,
+   "read_s": 8.88,
    "instances": [
     {
      "name": "A. Arm-1/PlateMidarmV2_M-1",
      "transform": [
-      -0.99359921,
+      -0.9935994,
       -0.0,
-      -0.11296287,
-      0.11296287,
+      -0.11296124,
+      0.11296124,
       -0.0,
-      -0.99359921,
+      -0.9935994,
       -0.0,
       -1.0,
       0.0,
-      -42.13918,
+      -42.13923,
       13.01828,
       -51.6749
      ]
     }
    ],
-   "source": "2026-12-14 cadtouch read, accepted by CAD-TOUCH-placement"
+   "source": "2026-12-14 safesource read, accepted by TWIN-MESH (placement noise: <=0.2 um, <=1.6e-4 rad, rebuild round-off)"
   },
   "LoadCableP_ext": {
    "file": "Components/Strings/LoadCableP_ext.SLDPRT",
