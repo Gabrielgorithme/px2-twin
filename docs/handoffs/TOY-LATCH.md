@@ -138,6 +138,22 @@ dropped at the teeth release after 13.1 ms. 1.166 J reaches the stow stop after 
     A first version flipped it on every small reversal of the hand (seen as repeated `latch_closing` events).
 11. **Events are cleared on Reset** (the latch's, like the lever's already were).
 
+## Physics cost
+
+The latch runs every substep next to the lever, after a closed-form travel read that is skipped while the lever is
+still. test_toy_lever's held-frame timing on this branch was 0.156 ms per 60 Hz frame (333 substeps, 469 ns each, best
+of 0.172 / 0.156 / 0.161 ms; measured, SwiftShader Edge, busy PC). Its target is 0.2 ms; TOY-LEVER measured 0.082 ms
+without the latch. The margin is thin on a loaded PC. The first run of that test in my final sequence failed (summary
+cut); the run alone, after the still-lever guard, passed.
+
 ## Test record
 
-See the final run below (one pytest at a time).
+One pytest at a time, PC shared with other agents' browser tests (browser lock waits of 30-409 s):
+- `tests/test_line_endings.py`: 4 passed (final code).
+- `px2_twin/web/3d/test_toy_latch.py`: 2 passed (final code; numbers above from the same test, `audit_out/toy_latch_report.json`).
+- `px2_twin/web/3d/test_toy_lever.py`: failed once in the sequence (most likely the 0.2 ms physics timing, before the
+  still-lever guard; the summary line was cut), then 3 passed run alone on the final code.
+- `px2_twin/web/3d/test_toy_shell.py`: 4 passed.
+- `px2_twin/web/3d/test_perf.py`: failed once in the sequence (`test_perf_harness_desktop_and_phone`, a timeout while
+  other agents held the browser lock); run alone: 5 passed, limits untouched, `fe_on_vs_off` 1.0791 (limit 1.15) after a
+  933 s lock wait. `viewer.js` is not changed by this task; the default page loads no toy file.
