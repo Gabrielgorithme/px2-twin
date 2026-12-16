@@ -28,7 +28,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from tools import fe  # noqa: E402
 
-T_SLAB = 0.5
+T_SLAB = 0.2
 PS = (-195.4327, 9.5901)
 LOCK = (-199.4734, 11.0608)
 HOLLOW = (-195.4327 - 2.973, 9.5901 + 7.862)            # CAD R3.30 hollow centre, centre plate
@@ -90,10 +90,10 @@ def case(plane_strain=False, L=None):
     peak = [{"box": [[-199.2, 12.5, -1], [-192.4, 21.0, 1]]}, {"box": [[-199.2, 10.0, -1], [-197.2, 12.5, 1]]},
             {"box": [[-193.8, 10.0, -1], [-192.4, 12.5, 1]]}]
     return dict(name="searchk_centre_" + ("pstrain" if plane_strain else "pstress"),
-                geometry={"py": "docs.sear_chk.tooth_fe:centre_slab", "cache_tag": "cad_1216_v1"},
-                material={"E": 210000.0, "nu": 0.30, "Sy": 655.0}, h=0.25,
-                refine=[dict(at=[HOLLOW[0], HOLLOW[1], t / 2], r=4.6, h=0.08),
-                        dict(at=[LIG[0], LIG[1], t / 2], r=0.5, h=0.025)],
+                geometry={"py": "docs.sear_chk.tooth_fe:centre_slab", "cache_tag": "cad_1216_v2"},
+                material={"E": 210000.0, "nu": 0.30, "Sy": 655.0}, h=0.2,
+                refine=[dict(at=[HOLLOW[0], HOLLOW[1], t / 2], r=4.6, h=0.12),
+                        dict(at=[LIG[0], LIG[1], t / 2], r=0.4, h=0.04)],
                 fix=fix, loads=ld, peak_in=peak, allowable=655.0)
 
 
