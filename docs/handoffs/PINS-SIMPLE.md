@@ -64,7 +64,7 @@ Source: `docs/pins_simple/pins_simple.py` → `pins_simple.json`; CAD record `do
 
 Interference (Load and Preload): new only the M2 screw in its Ø1.6 tap hole, 2.827 mm³ (modelled thread). No change
 moved any component (all 261 instances compared in both configurations). The twin's reference was updated for the
-edited parts (cad_sync record `2026-12-15_pinssimple`). The mesh set was not rebuilt: it is still blocked by other
+edited parts (cad_sync record `2026-12-15_pinssimple`; round 2: `2026-12-16_pinssimple2`, read-only, 174 files identical, BoltHoldArm accepted at 636.601 mm³). The mesh set was not rebuilt: it is still blocked by other
 tasks' refusals (cam, plates, Tensioner, STOPS-CAD parts).
 
 ## Files
