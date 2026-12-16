@@ -16,7 +16,7 @@ from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.paths import PRESETS_DIR
 from px2_twin.core.registry import SimModule, discover_sims, resolve_dag
 from px2_twin.core.schema import CadSnapshot, CalibrationData, CheckResult, DesignSpec, TwinResult
-from px2_twin.core.targets import target_checks
+from px2_twin.core.targets import one_floor_check, target_checks
 
 
 def _sha256_obj(obj: Any) -> str:
@@ -180,11 +180,7 @@ class TwinEngine:
 
         # Core rows beside the sims' own checks: design targets and the lever at the rear stop (CORE-02).
         tc = target_checks(design, outputs)
-        if any(c.id == "bolt_energy_floor_target" for c in tc):
-            # TWIN-REVIEW-FIX: one energy-floor check. shot_energy_bolt_floor (BAL-02, the North Star's assumed 65 %)
-            # is computed as before but not listed: bolt_energy_floor_target states that basis in its note beside the
-            # audited best estimate it now judges on (SHOT-FLEX).
-            all_checks = [c for c in all_checks if c.id != "shot_energy_bolt_floor"]
+        all_checks = one_floor_check(all_checks, tc)  # TWIN-REVIEW-FIX: one energy-floor check
         all_checks.extend(tc)
 
         sims_dump = {name: outputs[name].model_dump() for name in order}

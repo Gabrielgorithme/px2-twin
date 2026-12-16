@@ -47,7 +47,7 @@ from px2_twin.core.cad_import import load_snapshot
 from px2_twin.core.engine import TwinEngine, _build_summary, load_preset
 from px2_twin.core.paths import PRESETS_DIR
 from px2_twin.core.schema import CadSnapshot, CheckResult, DesignSpec, TwinResult
-from px2_twin.core.targets import target_checks
+from px2_twin.core.targets import one_floor_check, target_checks
 
 REPO = Path(__file__).resolve().parents[2]
 BUILDS_DIR = REPO / "data" / "twin" / "builds"
@@ -397,7 +397,9 @@ def _run_uncached(name: str, defn: dict[str, Any], engine: TwinEngine, cad: CadS
         timings_ms[sim_name] = round((time.perf_counter() - t0) * 1000.0, 2)
         outputs[sim_name] = out
         all_checks.extend(checks)
-    all_checks.extend(target_checks(design, outputs))
+    tc = target_checks(design, outputs)
+    all_checks = one_floor_check(all_checks, tc)  # TWIN-REVIEW-FIX: one energy-floor check
+    all_checks.extend(tc)
 
     t0 = time.perf_counter()
     from px2_twin.sims.string_opt.cam_variants import hand_on_hooks

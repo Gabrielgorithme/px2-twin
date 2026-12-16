@@ -111,6 +111,15 @@ def _target_row(cid: str, name: str, value: float, t: DesignTarget, limit_note: 
     )
 
 
+def one_floor_check(sim_checks: list[CheckResult], tc: list[CheckResult]) -> list[CheckResult]:
+    """TWIN-REVIEW-FIX: one energy-floor check. Where the core row bolt_energy_floor_target is present,
+    shot_energy_bolt_floor (BAL-02, the North Star's assumed 65 %) is computed as before but not listed: the core row
+    states that basis in its note beside the audited best estimate it judges on (SHOT-FLEX)."""
+    if any(c.id == "bolt_energy_floor_target" for c in tc):
+        return [c for c in sim_checks if c.id != "shot_energy_bolt_floor"]
+    return sim_checks
+
+
 def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[CheckResult]:
     """Rows for the sims present in `outputs` (a partial run gets only the rows it can support)."""
     lim = design.limits
