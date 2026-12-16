@@ -469,11 +469,53 @@ is ruled out: `tests/test_fe_cam.py:214` (frozen) requires `mirror_parts == ["Mi
    mirror parts (the 20-node minimum and the rest of the check unchanged). Gabriel's "A" said the check "stays exactly
    as it is" and "if a fourth check fails, stop again"; this is the same check, but a code change to it is his word.
 
+## Session 12 (12-16, 09:06): Gabriel's third "A" applied; a fourth check is red, stopped
+Gabriel 12-16, to "Are you okay for changing one line of the FE check so it also reads the approximate label on the
+mirrored right-hand cam ... (a)": "A but it must be fixed eventually". `git merge main` after the edit (TOY-SHELL, the
+DESIGN_LOCK and TWIN-REVIEW-FIX spec notes on these exemptions): no conflict.
+
+| Step | Result | Label |
+|---|---|---|
+| `tools/fe/test_fe.py` ~line 205: `approx` also takes the entry's `mirror_parts` (dict form read by `["part"]`, as `registry_accuracy`); 20-node minimum, 5 % and the rest unchanged | `test_fe_field_demo_export` **passes** (MirrorLeftCam#1 latched 14, shot 11 matching nodes, now read as tagged like LeftCam#1) | measured (field check metas) |
+| the two tests that failed in the 12-16 merge train | `test_motion.py::test_swivel_rule_is_a_stated_display_rule` and `test_view_mesh.py::test_fe_mesh_index_covers_every_target_and_files_match` **pass** (fixed in sessions 9-10) | |
+| `px2_twin/web/3d/ws_v/a/test_va_black.py::test_accuracy_tag` | **fails** (deterministic, not a busy-PC flake): `acc_check.js:60` "the active part is already tagged on main", part MirrorLeftCam#1 | |
+
+The diff Gabriel asked to see:
+```diff
+-    approx = {(e.get("part"), e.get("load_case")) for e in twin.manifest_entries()
+-              if (e.get("accuracy") or {}).get("level") == "approximate" and (e.get("accuracy") or {}).get("note")}
++    # TEMPORARY (Gabriel 12-16, "A but it must be fixed eventually"; TWIN-MESH): the tag also covers the mirrored copies
++    # of a tagged entry (mirror_parts), as px2_twin/twin/fe_fields.py registry_accuracy shows it. It exists for the
++    # MirrorLeftCam#1 copy of FE-CAM's pre-edit cam fields. REMOVE IN TWIN-REVIEW-FIX, together with both FE-CAM
++    # "approximate" marks, once the edited-cam solves are registered (back to the entry's own "part" only).
++    approx = {(p.get("part") if isinstance(p, dict) else p, e.get("load_case")) for e in twin.manifest_entries()
++              if (e.get("accuracy") or {}).get("level") == "approximate" and (e.get("accuracy") or {}).get("note")
++              for p in [e.get("part"), *(e.get("mirror_parts") or [])]}
+```
+**TWIN-REVIEW-FIX must remove this line and both cam marks** (Gabriel: "it must be fixed eventually"; main's
+TWIN-REVIEW-FIX spec lists it as item 3).
+
+### Fourth red check: why
+VIEW-BLACK's marker self-check (`acc_check.js`) turns the FE colours on at sample 100, takes the part of the FE field
+active there (on this branch MirrorLeftCam#1, the cam), adds its own test marks to that part's fields, counts them, and
+takes them away again. It refuses to run on a part that already carries a real mark, because its counts (real marks
+equal before/during/after, elements added = test marks) cannot hold when the test note replaces a real one. Session 10
+put the real caveat/approximate mark on the cams (Gabriel's option (a): "show the twin's existing small caveat marker on
+the limbs and the cam"), so the part it picks is now tagged. The marker itself is not shown broken: the run lists the 26
+real tagged limb/cam fields and stops at the guard before measuring anything.
+
+### Decisions (session 12)
+32. **Stopped rather than editing the self-check.** The smallest fix keeps every assertion and changes only which part it
+   uses: in `acc_check.js`, if the active part at sample 100 carries a real mark, step the sample until the active FE part
+   has none, and run the same steps there. It is a change to a check, and Gabriel's last two answers said "if another
+   check fails, stop again", so it is his word. Once TWIN-REVIEW-FIX removes the cam marks, sample 100 is clean again.
+
 ## Next steps
-Waiting for Gabriel (session 11). If he allows it: in `tools/fe/test_fe.py` line 205, build `approx` from the entry's
-`part` and its `mirror_parts` (dict items by `["part"]`), as `registry_accuracy` does; then run
-`tools/fe/test_fe.py::test_fe_field_demo_export`, `px2_twin/web/3d/ws_v/a/test_va_black.py` and the targeted list.
-Otherwise (b): register FE-1212's edited-cam solves (keys 7d722f28235479d0, 134aaa058208425e, 35d7c685ab2bace8),
-which is TWIN-REVIEW-FIX's work (see session 10's Next steps for the steps).
+Waiting for Gabriel (session 12, `test_accuracy_tag`). If (a): in `px2_twin/web/3d/ws_v/a/acc_check.js`, when the part
+of `fe.activeEntry(100, ...)` has a real `accuracy` field, step the sample (`V.setSample(k)`, `settle()`) until the
+active FE part has none, record the sample in `res.sample`, run the unchanged steps there, and label the fallback
+TEMPORARY, remove in TWIN-REVIEW-FIX. Then run `px2_twin/web/3d/ws_v/a/test_va_black.py` alone (~4 min) and the
+targeted list. If (b): register FE-1212's edited-cam solves (keys 7d722f28235479d0, 134aaa058208425e,
+35d7c685ab2bace8; TWIN-REVIEW-FIX's work), which removes the cam marks and frees sample 100.
 Later tasks: `LIMB-RESHAPE-CHK` reverts the `test_fe_limb.py` lines and the FE-LIMB `accuracy` blocks; `TWIN-REVIEW-FIX`
 removes `FE_BODY_BEFORE_CAD_EDIT` and the FE-CAM `accuracy` blocks (both levels).
