@@ -16,18 +16,23 @@ import * as THREE from "three";
 
 export const FE_MV_PINS = 4;
 export const FE_MV_WMAX = 16; // loop bound for the chunks of one vertex (FE-MOVE: max_windows 9)
+export const FE_MV_TEXW_LOG2 = 11;
+export const FE_MV_TEXW = 1 << FE_MV_TEXW_LOG2; // width of both moving textures (the shader's texel index split relies on it)
 
 export const FE_MV_VERT_PARS = `
 uniform highp sampler2D uFeMvC;      // coarse lines:  per vertex 2*nc texels (normal part, then shear part)
 uniform highp sampler2D uFeMvF;      // fine windows:  per row    2*W  texels; alpha of texel 0 = j0, of texel 1 (first row) = n_win
-uniform ivec4 uFeMvDim;              // x: width of uFeMvC, y: width of uFeMvF, z: n_coarse, w: window W
+uniform ivec4 uFeMvDim;              // x: width of uFeMvC, y: width of uFeMvF (both FE_MV_TEXW), z: n_coarse, w: window W
 uniform float uFeMvRatio;            // fine stations per coarse step
 uniform float uFeMvLast;             // n_fine - 1
 uniform int uFeMvPins;
 uniform vec2 uFeMvPin[FE_MV_PINS];   // x: position q in fine stations, y: force in N (signed)
 attribute float feRow;               // 1 + the vertex's first row in uFeMvF, 0 = no fine window
-vec4 feMvC(int i) { return texelFetch(uFeMvC, ivec2(i % uFeMvDim.x, i / uFeMvDim.x), 0); }
-vec4 feMvF(int i) { return texelFetch(uFeMvF, ivec2(i % uFeMvDim.y, i / uFeMvDim.y), 0); }
+// PERF-FLAKE: both textures are FE_MV_TEXW = 2048 texels wide (movingTextures), so a texel index i >= 0 splits into
+// (i & 2047, i >> 11), the same texel as (i % W, i / W). An integer % and / by a uniform has no SIMD instruction on the
+// CPU renderer (SwiftShader runs it lane by lane), and this program did two per fetch, about 9 fetches per pin.
+vec4 feMvC(int i) { return texelFetch(uFeMvC, ivec2(i & ${FE_MV_TEXW - 1}, i >> ${FE_MV_TEXW_LOG2}), 0); }
+vec4 feMvF(int i) { return texelFetch(uFeMvF, ivec2(i & ${FE_MV_TEXW - 1}, i >> ${FE_MV_TEXW_LOG2}), 0); }
 void feMoving(inout vec3 sn, inout vec3 ss) {
   int nc = uFeMvDim.z, W = uFeMvDim.w;
   int c0 = gl_VertexID * 2 * nc;
@@ -78,7 +83,7 @@ export const FE_MV_VERT_MAIN = `
 // The files are the textures: RGBA half floats in vertex (or row) order (reference, unchanged).
 export function movingTextures(THREE_, meta, coarseBuf, fineBuf, nVertices = meta.n_vertices, nRows = meta.n_rows) {
   const make = (buf, texels) => {
-    const W = 2048, H = Math.max(1, Math.ceil(texels / W)), need = W * H * 4;
+    const W = FE_MV_TEXW, H = Math.max(1, Math.ceil(texels / W)), need = W * H * 4;
     const src = new Uint16Array(buf, 0, Math.min(texels * 4, Math.floor(buf.byteLength / 2)));
     let data = src;
     if (src.length !== need) { data = new Uint16Array(need); data.set(src); }

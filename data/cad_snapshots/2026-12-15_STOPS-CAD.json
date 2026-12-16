@@ -1,0 +1,174 @@
+{
+ "task": "STOPS-CAD",
+ "date": "2026-12-15",
+ "label": "cad_read (SolidWorks 2025 API, PX2.SLDASM Load and Preload; body-copy interference by Operations2 intersect, volumes in mm3)",
+ "backup": {
+  "path": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-15_STOPS-CAD_run2.zip",
+  "files": 220,
+  "testzip": "OK",
+  "sha256": "c25195edde6bc14f0506ede7b7d26102d9171f024905b75628d4346840d884f5",
+  "checked": "SHA-256 of every zipped file equal to the live file before the first save"
+ },
+ "frames": {
+  "B": "PX2 assembly frame (= frame B)",
+  "A_slider": "x_A = x_B - 141.3626",
+  "sear_sketch": "x_B = -195.4327 + v, z_B = 9.5901 - u; y_B = 5.25 - z_part",
+  "plate_sketch": "MidPlate2 Sketch10 / MidPlateV2 Sketch19: sx = -z_B, sy = x_B + 235.8867; OutPlateV2 Sketch7: sy = -(x_B + 235.8867)"
+ },
+ "parts": {
+  "SliderBody_MidPlate2": {
+   "volume_mm3": [
+    8111.991,
+    8110.321
+   ],
+   "changes": "Sketch10: Ø2 sear-stop and nut-stop holes -> Ø3 at B(-192.0, 22.4) (nut) and B(-202.5, 14.18) (sear stop dowel); pin D Ø2 -> Ø3; Boss-NutStopBoss (Ø6 at B(-192.0, 22.4), blind 3.0, before Sketch10) + Fillet-NutStopBoss R1.1",
+   "flat_mill_z": "0 FAIL"
+  },
+  "SliderBody_MidPlateV2": {
+   "volume_mm3": [
+    12688.921,
+    12686.899
+   ],
+   "changes": "Sketch19 as MidPlate2; boss blind 4.0 before Sketch19; fillet R1.1",
+   "flat_mill_z": "1 FAIL pre-existing (Cut-Slots/Cut-StowGroove)"
+  },
+  "SliderBody_OutPlateV2": {
+   "volume_mm3": [
+    7855.87,
+    7854.757
+   ],
+   "changes": "Sketch7 as MidPlate2; boss blind 2.0 before Sketch7; fillet R1.1",
+   "flat_mill_z": "1 FAIL pre-existing (Boss-Extrude2/Cut-Extrude3)"
+  },
+  "MirrorSliderBody_MidPlateV2": {
+   "changes": "follows SliderBody_MidPlateV2 (mirror), mass 35.650 g"
+  },
+  "MirrorSliderBody_OutPlateV2": {
+   "changes": "follows SliderBody_OutPlateV2 (mirror), mass 21.208 g"
+  },
+  "IgliCoating": {
+   "volume_mm3": [
+    1196.046,
+    1196.046
+   ],
+   "changes": "NutPinHoleSketch Arc2 Ø2 -> Ø3, moved to the new nut stop (D5 6.4, D6 6.0133); cuts nothing (liners start at Y 53.4)"
+  },
+  "Sear": {
+   "volume_mm3": [
+    708.667,
+    791.939
+   ],
+   "mass_g": [
+    5.528,
+    6.177
+   ],
+   "material": "1.7225 (42CrMo4)",
+   "changes": "Sketch1 centre-plate tooth (13 lines/arcs, docs/stops_cad/tooth_geom.json centre); CheekSketch cheek tooth revision 2 (nose r0.5, 50 deg flank, R0.75 into the head arc); Sketch_LobeStep + Cut-LobeStep (start offset 1.75 = y +3.5, through all toward -y: the step crosses the centre plate and the -y cheek, the +y cheek is the 1.75 rib)",
+   "step_arcs": "R4.951351 about the pivot (P1 (-3.6784,-3.3144) to Pt (-2.8937,-4.0178)) tangent to R3.45 about the sleeve centre (-4.9099,-6.8173), to P3 (-1.493,-6.3406)",
+   "flat_mill_z": "0 FAIL; WARN R0.75 (cheek junction, his 0.75 end mill), R1.05 pre-existing"
+  },
+  "SearSpring": {
+   "volume_mm3": [
+    null,
+    90.61
+   ],
+   "changes": "Sketch2 D2 4.92 -> 5.5: S1 leg tip 7.0 from the coil axis"
+  },
+  "StopDowel3x24": {
+   "new": true,
+   "volume_mm3": 168.854,
+   "material": "Alloy Steel",
+   "spec": "ISO 8734 3 m6 x 24 hardened",
+   "instances": "A. Slider StopDowel3x24-1 sear stop B(-202.5, 14.18), -2 nut stop B(-192.0, 22.4), -4 pin D"
+  },
+  "NutStopSleeve": {
+   "new": true,
+   "volume_mm3": 276.814,
+   "material": "Rubber (stands for TPU 95A)",
+   "spec": "OD 6.5, ID 3.0, L 10.6; y -5.3..+5.3"
+  },
+  "SearStopSleeve": {
+   "new": true,
+   "volume_mm3": 220.747,
+   "material": "Rubber (stands for TPU 95A)",
+   "spec": "OD 6.5, bore 2.9 0.40 off-centre, L 8.35 (y -5.5..+2.85), chamfer 0.3, mark notch; angle mate 52 deg: OD centre B(-202.2537, 14.4952)"
+  },
+  "SearSpringSpacerA": {
+   "new": true,
+   "volume_mm3": 68.595,
+   "material": "PET (stands for PETG)",
+   "spec": "OD 5.0, ID 3.1, L 5.675 (y -5.5..+0.175)"
+  },
+  "SearSpringSpacerB": {
+   "new": true,
+   "volume_mm3": 6.346,
+   "material": "PET (stands for PETG)",
+   "spec": "OD 5.0, ID 3.1, L 0.525 (y +4.975..+5.5)"
+  }
+ },
+ "assembly": {
+  "A. Slider": "StopPin2x24-1/-2/-4 replaced by StopDowel3x24-1/-2/-4 (StopPin2x24-3, pin C, kept); SearSpring Distance56 12.5 -> 9.925 (spring +2.575 in y, S1 at y +3.775..+4.975 on the rib y +3.5..+5.25); sleeves and spacers mated; zero errors",
+  "PX2": "Load and Preload: What's Wrong empty; saved"
+ },
+ "measured_inner_plate_faces_y": [
+  -5.5,
+  5.5
+ ],
+ "interference": {
+  "method": "bodies copied, Transform2 applied, rotated about +y through the pivot, intersected (SWBODYINTERSECT); trigger latch parts excluded (designed contact per CAD-D4)",
+  "sear_pivot_B": [
+   -195.4327,
+   9.5901
+  ],
+  "nut_pivot_B": [
+   -185.9867,
+   16.0
+  ],
+  "sear_sweep_deg": {
+   "3.2": "SearStopSleeve 0.669 (past the close stop)",
+   "1.9": "SearStopSleeve 0.00066 (close stop, designed)",
+   "0.0": "none",
+   "-10..-30": "none",
+   "-33.8": "none",
+   "-34.0": "SearStopSleeve 0.022 (opening stop, spec -33.9 +-0.5)",
+   "-40": "SearStopSleeve 30.5 (sleeve squeeze)",
+   "-49.0": "StopDowel3x24-1 0.390 (bare dowel through the sleeve, TRIG-STOPS -48.6/-50.1)",
+   "always": "SearSpring 0.09-0.92 (leg S1 on the rib, preload; the solid model is not deflected); TriggerPivotPin-2 <= 0.0006 (pin in its own bore, tessellation)"
+  },
+  "nut_sweep_deg": {
+   "-1..42": "none (TriggerPivotPin-1 <= 0.0004: its own pivot pin)",
+   "42.85": "NutStopSleeve 0.00019 (first contact, spec 42.85 +-0.8)",
+   "43.7": "NutStopSleeve 0.182",
+   "56.5": "StopDowel3x24-2 0.011 (bare dowel, TRIG-STOPS 56.3)"
+  },
+  "poses": {
+   "cocked sear 0 / nut 0": "sear nose dowel on the nut's catch 1.1e-5 (designed latch contact)",
+   "fired sear -34 / nut 42.85": "none",
+   "nut 42.0 and 43.7 with sear -34": "none",
+   "release sear -34 / nut 20": "none",
+   "nut open (42.85) needs sear <= -31": "with the nut open the sear rests on the nut's rim / its sleeve; clear at -31, -32, -33"
+  },
+  "boss_vs_other_assemblies": {
+   "Load": "none (strings, cable knobs, M6x16 near: 0.0)",
+   "Preload": "none",
+   "pre_existing": "Tensioner-1 vs MidPlateV2 pair 4.06 mm3 each at x -226..-220, z 13.5..17.1, far from the boss (not this task)"
+  }
+ },
+ "step_exports": [
+  "Sear",
+  "SearSpring",
+  "SliderBody_MidPlate2",
+  "SliderBody_MidPlateV2",
+  "SliderBody_OutPlateV2",
+  "MirrorSliderBody_MidPlateV2",
+  "MirrorSliderBody_OutPlateV2",
+  "IgliCoating",
+  "StopDowel3x24",
+  "NutStopSleeve",
+  "SearStopSleeve",
+  "SearSpringSpacerA",
+  "SearSpringSpacerB"
+ ],
+ "step_dir": "C:/Users/gabri/OneDrive/PX2/STEP (one .step per part, after the last save); PX2_2026-12-15.STEP by cad_sync",
+ "cad_sync_record": "audit_out/stops_cad/2026-12-15_stopscad.json"
+}
