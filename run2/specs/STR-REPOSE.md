@@ -17,6 +17,6 @@ unchanged (0.002 mm), cable-layer rim moved ~0.4 mm (median).
    Gabriel's.
 3. Check the cam's cable wrap arc after Gabriel's 12-13 edit (rim moved ~0.4 mm): cable length change and its effect.
 4. Write the Preload and Load poses (limb centreline with pad/crown contact, cam angles, string/cable paths) to a data
-   file LIMB-PATH reads, at the setting the coordinator names (today's unless Gabriel changes it).
+   file LIMB-PATH reads, at today's Tensioner setting (Gabriel 12-16: keep it).
 ## Handoff
 docs/handoffs/STR-REPOSE.md: plain summary first, then the tables. Label simulated / estimate.

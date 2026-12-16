@@ -43,3 +43,11 @@ docs/handoffs/LIMB-PATH.md: plain summary first (smooth path, numbers, does anyt
 LIMB-PATH waits for STR-REPOSE and draws the limbs from its Preload and Load poses (crown + TPU root), not from the
 stale CAD-A2 poses. The Preload limb tip moves about 2.7 mm against the CAD Preload cam: re-posing the cam and strings
 in Preload is only done if Gabriel okays it (ask before saving anything but the two limb parts).
+
+## Gabriel 12-16, his words, to "Are you okay with 1. keeping the cable Tensioner at today's setting (no extra 0.9 mm),
+## and 2. letting the limb redraw also re-pose the cams and strings in the brace (Preload) configuration to the
+## re-solved pose?": "Yes to both"
+- Tensioner: today's setting (0.71 mm take-up). No change.
+- Preload configuration: besides the two limb parts, re-pose the cams and the string/cable parts in the Preload
+  configuration only, to STR-REPOSE's Preload pose (backup first, save only what changes; the Load configuration only if
+  its re-solved pose differs by more than 0.1 mm, then say so). Interference and rebuild checks as above.
