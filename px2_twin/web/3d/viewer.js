@@ -1529,7 +1529,7 @@ function applyLive(payload, opts = null) {
 // setDetailLevel: "lite" while on, its own rule again when off) and the renderer's pixel ratio under PIXEL_RATIO_CAP
 // (1 while on, min(PIXEL_RATIO_CAP, devicePixelRatio) when off, as at load). Nothing else changes.
 function setLiteRender(on) {
-  S.feStress?.setDetailLevel?.(on ? "lite" : null);
+  if (S.feStress) S.feStress.setDetailLevel(on ? "lite" : null);
   const pr = on ? Math.min(1, PIXEL_RATIO_CAP, window.devicePixelRatio || 1) : Math.min(PIXEL_RATIO_CAP, window.devicePixelRatio || 1);
   if (renderer.getPixelRatio() !== pr) {
     renderer.setPixelRatio(pr);

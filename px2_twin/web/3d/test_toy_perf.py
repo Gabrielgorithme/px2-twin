@@ -63,14 +63,28 @@ JS_COUNT = r"""(async () => {
   toy.pause(true);
   toy.reset('rest');
   const DT = 1 / 20;
+  // every buffer and material the page has had in its scene, with the buffer's version when last seen: a geometry or
+  // material put back from a cache (the string's 2-point and 10-point tubes) is not new; a buffer is new only if it
+  // was never in the scene
+  const seenBuf = new Map(), seenMat = new Set();
+  const look = () => S.looks.scene.traverse((o) => {
+    if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => seenMat.add(m));
+    const g = o.geometry;
+    if (!g || !g.attributes) return;
+    for (const a of Object.values(g.attributes)) { const b = a.data || a; seenBuf.set(b, b.version); }
+    if (g.index) seenBuf.set(g.index, g.index.version);
+  });
   // warm-up: one whole period of the script (shader compiles, first uploads, every geometry the session needs)
   let t = 0;
-  for (let k = 0; t < PERIOD_S - 1e-9; k++) { scriptFrame(toy, t, DT); t += DT; V.renderNow(); }
+  for (let k = 0; t < PERIOD_S - 1e-9; k++) { scriptFrame(toy, t, DT); t += DT; V.renderNow(); look(); }
   // which buffers may change: the limb meshes and every string / cable tube, wrap, end (their geometries' attributes)
   const allowedGeo = () => {
     const A = S.anim, g = new Set();
     for (const lb of Object.values(A.limbs)) g.add(lb.part.mesh.geometry);
-    for (const o of [...Object.values(A.tubes), ...Object.values(A.wraps || {}), ...Object.values(A.ends || {})]) g.add(o.mesh.geometry);
+    for (const o of [...Object.values(A.tubes), ...Object.values(A.wraps || {}), ...Object.values(A.ends || {})]) {
+      g.add(o.mesh.geometry);
+      if (o.line) g.add(o.line.geometry); // the string's own centre line (amber, dashed, on the mirrored half)
+    }
     return g;
   };
   const attrs = () => {
@@ -94,10 +108,9 @@ JS_COUNT = r"""(async () => {
   perf.reset();
   perf.domCounts();
   for (let k = 0; k < nFrames; k++) {
-    const before = attrs();
+    look();
     const mem0 = { ...R.info.memory }, prog0 = R.info.programs.length;
-    const mats0 = new Set();
-    S.looks.scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => mats0.add(m)); });
+    S.anim.lastPlaced = [];
     perf.reset();
     const tick0 = toy.ticks();
     const poses0 = S.anim.poseSigs();
@@ -110,14 +123,13 @@ JS_COUNT = r"""(async () => {
     const changed = [], foreign = [];
     const ok = allowedGeo();
     for (const [b, a] of after) {
-      const p = before.get(b);
-      if (p && p.v === b.version) continue;
-      if (!p) { foreign.push(`new buffer ${a.name}.${a.k}`); continue; }
+      if (!seenBuf.has(b)) { foreign.push(`new buffer ${a.name}.${a.k}`); continue; }
+      if (seenBuf.get(b) === b.version) continue;
       changed.push(`${a.name}.${a.k}`);
       if (!ok.has(a.g)) foreign.push(`${a.name}.${a.k}`);
     }
     const newMats = [];
-    S.looks.scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!mats0.has(m)) newMats.push(m.type); }); });
+    S.looks.scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!seenMat.has(m)) newMats.push(m.type); }); });
     const poses1 = S.anim.poseSigs();
     const moved = new Set(Object.keys(poses1).filter((id) => poses1[id] !== poses0[id]));
     const placed = S.anim.lastPlaced || [];
@@ -226,7 +238,15 @@ def test_play_frame_counters(twin_server):
             toy.pause(true);
             toy.pose(95); V.renderNow();
             const calls = R.info.render.calls, tris = R.info.render.triangles;
-            const split = V.drawCallSplit ? V.drawCallSplit() : null;
+            // what the draws are: visible meshes and lines by kind (one draw each, the shadow pass apart)
+            const split = {};
+            V.S.looks.scene.traverse((o) => {
+              if (!(o.isMesh || o.isLine || o.isPoints)) return;
+              let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) { vis = false; break; }
+              if (!vis) return;
+              const k = (o.isMesh ? 'mesh' : 'line') + ':' + (o.parent && o.parent.name ? o.parent.name : (o.parent === V.S.looks.scene ? 'scene' : 'group'));
+              split[k] = (split[k] || 0) + 1;
+            });
             toy.pause(false);
             return { calls, tris, split, css: [innerWidth, innerHeight], pr: R.getPixelRatio(), lvl: V.S.feStress ? V.S.feStress.detailLevel() : null };
         })()""")
