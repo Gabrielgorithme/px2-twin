@@ -234,3 +234,11 @@ and test_perf's phone contour gate (3.7 > 3). One pytest at a time, PC heavily l
   2026-12-14 meshes and its `viewer.js` / `looks.js` changes, which is where the phone legend count most likely moved
   (PERF-5 saw the same gate at 3.6 once before and fixed it in `ws/workstation.js`). Not fixed here (outside this task;
   no threshold or test changed). Worth a main-side check: run `test_perf.py` on main alone.
+
+Second rework session (12-16, 20:23-21:30), after the orchestrator sent the task back on the phone contour gate:
+- Cause measured and fixed (Decision 14, `ws/workstation.js`). One pytest at a time:
+- `px2_twin/web/3d/test_perf.py`: 5 passed, run alone (phone contour gate within its limit of 3).
+- `tests/test_line_endings.py`: 4 passed. `px2_twin/web/3d/test_toy_latch.py`: 2 passed.
+  `px2_twin/web/3d/test_toy_lever.py`: 3 passed.
+- `px2_twin/web/3d/ws_v/a/test_va_black.py::test_accuracy_tag` (the legend's "≈" mark, which the new path sets on
+  the detached copy): passed.
