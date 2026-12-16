@@ -18,6 +18,7 @@ import { LiveSample } from "./live_sample.js";
 import { wireGrab } from "./input.js";
 import { Gauge } from "./gauge.js";
 import { perf as prof } from "../perf.js";
+import { scriptFrame } from "./perf_play.js";
 
 export const LEVER_H_S = 50e-6; // the lever's fixed substep (TOY_PLAN section 5; the lever pack's constants.h_s)
 export const MAX_SUBSTEPS_PER_FRAME = 2000; // 0.1 s of toy time per frame; past it the clock slows (chip shows it)
@@ -445,6 +446,7 @@ export async function enterPlay(api) {
     },
     perf: () => ({ meanMs: perf.meanMs, lastMs: perf.last, maxMs: perf.max }),
     // TOY-PERF
+    scriptFrame: (t, dt) => scriptFrame(toy, t, dt), // one frame of the scripted Play session (toy/perf_play.js)
     ticks: () => ticks,
     lastDrew: () => lastDrew,
     setLite: (on) => {

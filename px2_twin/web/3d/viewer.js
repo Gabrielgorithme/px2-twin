@@ -1544,11 +1544,10 @@ function setLiteRender(on) {
 // hold, release, snap-back: toy/perf_play.js), rendered and GPU-synced by the same measureFrameTime
 async function playFrameTime(n) {
   const toy = window.PX2V.toy;
-  const { scriptFrame } = await import("./toy/perf_play.js");
   toy.pause(true);
   toy.reset("rest");
   try {
-    const r = await measureFrameTime({ renderer, renderFrame: drawNow, n, frame: (i) => scriptFrame(toy, i / 60, 1 / 60) });
+    const r = await measureFrameTime({ renderer, renderFrame: drawNow, n, frame: (i) => toy.scriptFrame(i / 60, 1 / 60) });
     r.moving_frame = "Play: scripted pull, hold, release, snap-back (toy/perf_play.js), 1/60 s per frame";
     return r;
   } finally {
