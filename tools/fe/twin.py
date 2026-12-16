@@ -1781,7 +1781,10 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
     moving_cache: dict = {}
     exported, skipped = [], []
     for entry in entries:
-        targets = [(entry["part"], bool(entry.get("mirror_y", False)), entry.get("mirror_z"),
+        # "twin_part" (TWIN-MESH, 12-14): the twin node the field goes on when the CAD renumbered the occurrence after
+        # the solve (a suppressed instance shifts the #n of the ones after it). "part" stays the solve's name, and so
+        # does the output folder (the registry's identity); the field's meta "part" is the twin node.
+        targets = [(entry.get("twin_part", entry["part"]), bool(entry.get("mirror_y", False)), entry.get("mirror_z"),
                     float(entry.get("mirror_y0", 0.0)), entry.get("translate_B"))]
         for mp_item in entry.get("mirror_parts", []):
             if isinstance(mp_item, str):
@@ -1790,8 +1793,8 @@ def export_all(manifest_path: Path | None = None, mesh_set: str | None = None, o
                 targets.append((mp_item["part"], bool(mp_item.get("mirror_y", False)), mp_item.get("mirror_z"),
                                 float(mp_item.get("mirror_y0", 0.0)), mp_item.get("translate_B")))
         name = re.sub(r"[^\w\-]+", "_", entry["load_case"]).strip("_")
-        for part, mirror_y, mirror_z, mirror_y0, t_target in targets:
-            out_dir = root / _safe(part)
+        for k_t, (part, mirror_y, mirror_z, mirror_y0, t_target) in enumerate(targets):
+            out_dir = root / _safe(entry["part"] if k_t == 0 else part)
             # Only check expected_scaling directly when not nonlinear-overridden; if result cached in memory check with it
             if not force and _is_up_to_date(out_dir, name, part, ms, entry, entry.get("scaling"), mirror_y=mirror_y, mirror_z=mirror_z,
                                            mirror_y0=mirror_y0, translate_B=t_target):

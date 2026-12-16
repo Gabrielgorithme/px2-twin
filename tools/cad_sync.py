@@ -392,18 +392,21 @@ def recipe_tensioner_fe(rec: dict, ref: dict, args) -> list[dict]:
 
 
 def recipe_cam_mass(rec: dict, ref: dict, args) -> list[dict]:
-    cm = read_json(EXPORTS_DIR / "2026-12-04_TWIN-1C_cam" / "cam_mass_properties.json")
+    # the cam record the shot builds read (TWIN-MESH: p2_pick's cam_mass_properties; TWIN-1C's 12-04 file before)
+    pick = read_json(REPO / "data" / "twin" / "builds" / "p2_pick.json").get("cam_mass_properties") or {}
+    cm = read_json(REPO / pick["file"]) if pick.get("file") else read_json(
+        EXPORTS_DIR / "2026-12-04_TWIN-1C_cam" / "cam_mass_properties.json")
     rows = []
     for prod in ("LeftCam", "MirrorLeftCam"):
         p = rec["parts"].get(prod)
         q = next((v for k, v in cm["components"].items() if k.split("/")[-1].startswith(prod + "-")), None)
         if p is None or q is None:
-            rows.append(dict(part=prod, check="mass vs TWIN-1C", before="-", after="-", margin=None, verdict="FAIL",
-                             note="part or TWIN-1C record not found"))
+            rows.append(dict(part=prod, check="mass vs the builds' cam record", before="-", after="-", margin=None, verdict="FAIL",
+                             note="part or cam record not found"))
             continue
         m0 = q["mass_g"]
         d = (p["mass_g"] - m0) / m0
-        rows.append(dict(part=prod, check="mass vs TWIN-1C (shot_dynamics input)", before=round(m0, 4),
+        rows.append(dict(part=prod, check="mass vs the builds' cam record (shot_dynamics input)", before=round(m0, 4),
                          after=round(p["mass_g"], 4), margin=None, verdict="PASS" if abs(d) <= 0.01 else "FAIL",
                          note=f"{100 * d:+.2f} %"))
     return rows

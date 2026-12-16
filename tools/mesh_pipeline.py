@@ -23,7 +23,8 @@ no command to run); git stores the identical files once. A test fails if the mir
 ``data/meshes`` differ. The mirror goes away when the API mounts ``data/meshes`` at ``/meshes``
 (request to CORE; the viewer already looks there first).
 
-Libraries: ``cascadio`` (OpenCASCADE STEP -> GLB) and ``trimesh``.
+Libraries: ``cascadio`` (OpenCASCADE STEP -> GLB) and ``trimesh``; where cascadio cannot load (MSI, Application
+Control, 12-14) ``gmsh`` (tools/step_gmsh.py) makes the same per-occurrence meshes.
 Units: SolidWorks STEP is in mm; cascadio writes glTF metres; we scale back to mm here.
 Frame: SolidWorks assembly world of PX2.SLDASM in the Load configuration == frame B
 (``px2_twin/core/frames.py``). This is checked, not assumed: the cam axle dowel (``6X25``)
@@ -182,9 +183,16 @@ def frame_check(parts: list[dict], snapshot_path: Path) -> dict:
     }
 
 
+def _gmsh_version() -> str:
+    try:
+        import gmsh
+        return str(getattr(gmsh, "__version__", "?"))
+    except Exception:  # noqa: BLE001
+        return "?"
+
+
 def convert(step: Path, mesh_id: str, out_root: Path, tol_linear: float, tol_angular: float,
             snapshot: Path) -> Path:
-    import cascadio
     import trimesh
 
     out_dir = out_root / mesh_id
@@ -193,18 +201,37 @@ def convert(step: Path, mesh_id: str, out_root: Path, tol_linear: float, tol_ang
     occ = structure["occurrences"]
     roots = set(structure.get("roots", []))
 
-    with tempfile.TemporaryDirectory() as td:
-        raw = Path(td) / "raw.glb"
-        rc = cascadio.step_to_glb(str(step), str(raw), tol_linear=tol_linear,
-                                  tol_angular=tol_angular, merge_primitives=True)
-        if rc != 0 or not raw.exists():
-            raise RuntimeError(f"cascadio failed on {step} (rc={rc})")
-        # process=False keeps OpenCASCADE's per-B-rep-face vertices, so normals stay sharp at edges
-        src = trimesh.load(str(raw), force="scene", process=False)
+    try:
+        import cascadio
+        library = "cascadio (OpenCASCADE) + trimesh"
+    except (ImportError, OSError) as e:  # TWIN-MESH 12-14: Application Control refuses cascadio's core on the MSI
+        cascadio = None
+        library = (f"gmsh {_gmsh_version()} (OpenCASCADE import, gmsh surface mesher, tools/step_gmsh.py) + trimesh; "
+                   f"cascadio not loadable here: {str(e)[:120]}")
+        print(f"cascadio not loadable ({e}); using the gmsh fallback (tools/step_gmsh.py)", flush=True)
 
-    g = src.graph
-    # parent of every node, to rebuild the sub-assembly grouping
-    parent_of = {child: parent for (parent, child) in g.transforms.edge_data.keys()}
+    items: list[tuple[str, str, "trimesh.Trimesh"]] = []  # (STEP NAUO node, geometry name, mesh in mm frame B)
+    if cascadio is not None:
+        with tempfile.TemporaryDirectory() as td:
+            raw = Path(td) / "raw.glb"
+            rc = cascadio.step_to_glb(str(step), str(raw), tol_linear=tol_linear,
+                                      tol_angular=tol_angular, merge_primitives=True)
+            if rc != 0 or not raw.exists():
+                raise RuntimeError(f"cascadio failed on {step} (rc={rc})")
+            # process=False keeps OpenCASCADE's per-B-rep-face vertices, so normals stay sharp at edges
+            src = trimesh.load(str(raw), force="scene", process=False)
+        g = src.graph
+        for node in g.nodes_geometry:
+            T, gname = g[node]
+            mesh = src.geometry[gname].copy()
+            mesh.apply_transform(T)
+            mesh.apply_scale(1000.0)  # glTF metres -> mm, frame B
+            items.append((node, gname, mesh))
+    else:
+        from tools.step_gmsh import step_meshes
+
+        for node, r in step_meshes(step, occ, tol_angular=tol_angular, tol_linear=tol_linear).items():
+            items.append((node, r["product"], trimesh.Trimesh(r["vertices"], r["faces"], process=False)))
 
     out = trimesh.Scene()
     root = "PX2"
@@ -212,8 +239,7 @@ def convert(step: Path, mesh_id: str, out_root: Path, tol_linear: float, tol_ang
     group_nodes: dict[str, str] = {}
     counter: dict[str, int] = defaultdict(int)
     parts: list[dict] = []
-    for node in sorted(g.nodes_geometry, key=lambda n: int(re.sub(r"\D", "", n) or 0)):
-        T, gname = g[node]
+    for node, gname, mesh in sorted(items, key=lambda it: int(re.sub(r"\D", "", it[0]) or 0)):
         info = occ.get(node)
         product = info["product"] if info else gname
         parent_product = info["parent"] if info else "PX2"
@@ -221,9 +247,6 @@ def convert(step: Path, mesh_id: str, out_root: Path, tol_linear: float, tol_ang
             parent_product = "PX2"  # the assembly world (frame B), whatever the export file is called
         counter[product] += 1
         name = f"{product}#{counter[product]}"
-        mesh = src.geometry[gname].copy()
-        mesh.apply_transform(T)
-        mesh.apply_scale(1000.0)  # glTF metres -> mm, frame B
         mesh.units = "mm"
         mesh.visual = trimesh.visual.ColorVisuals(mesh)  # drop source colours; looks are the viewer's
         if parent_product == "PX2":
@@ -271,7 +294,7 @@ def convert(step: Path, mesh_id: str, out_root: Path, tol_linear: float, tol_ang
         "units": "mm",
         "pose": "as exported (Load configuration if frame_check PASS)",
         "tessellation": {"tol_linear_mm": tol_linear, "tol_angular_rad": tol_angular,
-                         "library": "cascadio (OpenCASCADE) + trimesh"},
+                         "library": library},
         "frame_check": fc,
         "materials_note": ("STEP carries no material. Classes come from name rules in "
                            "tools/mesh_pipeline.py MATERIAL_RULES: provenance assumed."),

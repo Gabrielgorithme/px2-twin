@@ -53,7 +53,9 @@ export class LiveSample {
     s.scalars.lever_joint_z_B = { value: 0, unit: "mm", source: SRC_STRAIGHT, provenance: "assumed", basis: "derived" };
     s.scalars.rear_pin_x_B = { value: 0, unit: "mm", source: SRC_STRAIGHT, provenance: "assumed", basis: "derived" };
     this.sample = s;
-    this.payload = { samples: [s], live: true };
+    // TOY-PERF: bowSerial changes whenever setBow writes the bow (limbs, cams, string, cables): the Animator redraws the
+    // bow's shapes only then
+    this.payload = { samples: [s], live: true, bowSerial: 0 };
   }
 
   // Mutate the sample in place from a linkage placement (linkage.place(theta)).
@@ -129,6 +131,7 @@ LiveSample.prototype.setBow = function setBow(row) {
   if (!row) {
     if (this.bowOn === false) return;
     this.bowOn = false;
+    this.payload.bowSerial++;
     for (const id of ["cam_left", "cam_right", "limb_tip_left", "limb_tip_right"]) s.poses[id] = JSON.parse(JSON.stringify(b.poses[id]));
     for (const k of Object.keys(s.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) delete s.shapes[k];
     for (const k of Object.keys(b.shapes)) if (/^(limb|string_primary|cable_secondary)_/.test(k)) s.shapes[k] = JSON.parse(JSON.stringify(b.shapes[k]));
@@ -137,6 +140,7 @@ LiveSample.prototype.setBow = function setBow(row) {
     s.string_holder = "brace";
     return;
   }
+  this.payload.bowSerial++;
   const src = this.bowSrc, mir = `${src} (mirrored: left/right symmetry assumed)`;
   const L = { source: src, provenance: "simulated", basis: "derived" }, R = { source: mir, provenance: "simulated", basis: "mirrored" };
   const c = (k) => row[T.cols[k].off];

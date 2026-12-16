@@ -21,6 +21,8 @@ import { LiveSample } from "./live_sample.js";
 import { wireGrab } from "./input.js";
 import { Gauge, NOTE_NUT } from "./gauge.js";
 import { latchTables, latchedLeverTables, latchModel, latchView, makeXR, handover } from "./latch.js";
+import { perf as prof } from "../perf.js";
+import { scriptFrame } from "./perf_play.js";
 
 export const LEVER_H_S = 50e-6; // the lever's fixed substep (TOY_PLAN section 5; the lever pack's constants.h_s)
 export const MAX_SUBSTEPS_PER_FRAME = 2000; // 0.1 s of toy time per frame; past it the clock slows (chip shows it)
@@ -132,6 +134,7 @@ export async function enterPlay(api) {
     <span class="badge" id="toy-chip-stop" hidden title="energy the lever arrived with at the stow stop (simulated, reduced model)"></span>
     <button type="button" class="toy-why toy-mark" id="toy-stop-mark" hidden aria-expanded="false" title="the stop is not modelled">!</button>
     <span class="badge" id="toy-chip-phys" title="physics time per frame (measured on this machine, mean over the last second)">phys –</span>
+    <button type="button" class="badge" id="toy-chip-lite" title="lite drawing: the FE display's lite detail level and a pixel ratio of 1 (no number changes); turns itself on when frames stay over 20 ms for 2 s (click: on / off)">lite off</button>
     <span class="badge" id="toy-chip-bolt" title="bolt on the rail">bolt: none</span>
     <button type="button" class="toy-why" id="toy-why" aria-expanded="false" title="what is live in Play">?</button>
     <span class="toy-sp"></span>
@@ -196,56 +199,93 @@ export async function enterPlay(api) {
     const r = api.canvas.getBoundingClientRect(), hr = api.host.getBoundingClientRect();
     return [r.left - hr.left + ((v.x + 1) / 2) * r.width, r.top - hr.top + ((1 - v.y) / 2) * r.height];
   };
-  function render(alpha = 1, force = true, now = 0) {
+  // TOY-PERF: the read-out tick. Every DOM write of Play's read-outs (strip chips, gauge numbers and position) happens
+  // here, at most every 100 ms (10 Hz) unless forced (a teleport, a test step); between ticks a frame writes nothing.
+  // The gauge glides between its tick positions (CSS transition, toy.css).
+  let lastTick = -Infinity, ticks = 0, lastDrew = false, fullNext = false;
+  const pending = new Map(); // chip id -> write, done at the next tick
+  const later = (id, fn) => pending.set(id, fn);
+  const shownText = {};
+  const setText = (id, t) => {
+    if (shownText[id] === t) return;
+    shownText[id] = t;
+    $(id).textContent = t;
+  };
+  let hud = null; // what the last drawn frame has to show: { theta, held, holder, latch, marks }
+  function hudTick(now, force) {
+    if (!force && now - lastTick < 100) return false;
+    if (!force && !pending.size && !hud) return false;
+    lastTick = now;
+    ticks++;
+    if (hud) {
+      gauge.place(gripScreen());
+      gauge.update(gaugeV, now, true);
+      setText("toy-chip-lever", `lever ${hud.theta.toFixed(1)}° · ${hud.held ? "hand" : "free"}`);
+      setText("toy-chip-holder", `string: ${hud.holder === "hooks+nut" ? "hooks + nut" : hud.holder}`);
+      setText("toy-chip-latch", `latch: ${hud.latch}`);
+      $("toy-chip-latch").dataset.state = hud.latch;
+      latchMarks = hud.marks;
+      $("toy-latch-mark").hidden = hud.marks.length === 0;
+      setText("toy-chip-bow", `string ${live.sample.scalars.string_force_N.value.toFixed(1)} N`);
+      hud = null;
+    }
+    for (const fn of pending.values()) fn();
+    pending.clear();
+    return true;
+  }
+
+  function render(alpha = 1, force = true, now = 0, inFrame = false) {
     const p = core.state.parts.lever, q = core.prev.parts.lever;
     const theta = q.x + (p.x - q.x) * alpha; // drawn: between the last two states
     const lq = core.state.parts.latch;
     const sig = `${theta}|${p.held}|${p.tau}|${lq.t}|${lq.dir}|${lq.holder}|${lq.latch}|${lq.trig}|${lq.cocked}`;
+    lastDrew = false;
     if (!force && sig === drawn) return;
     drawn = sig;
-    pl = linkage.place(theta);
-    live.set(pl);
-    const lt = core.state.parts.latch;
-    const view = latchView(LP, lt); // the latch at the state (a pose has no in-between either: drawn at the last step)
+    lastDrew = true;
+    // TOY-PERF: the frame's stages are timed (perf.time: nothing but one boolean check unless ?perf=1)
+    const lt = lq;
     const holder = lt.holder;
-    let onHooks = holder === "hooks" || holder === "hooks+nut";
-    let share = 1; // the carriage's share of the string's force (the hand-over), scales the quasi-static hand values
-    gaugeV.why = gaugeV.note = null;
-    if (holder === "nut") {
-      live.setBowHeld(latchedTs, "the nut holds the string: the build's latched state, as the timeline's stow segment holds it");
-      gaugeV.why = "string on the nut";
-      gaugeV.note = NOTE_NUT;
-    } else if (onHooks) {
-      sampleRow(hooksT, pl.xR, row);
-      if (holder === "hooks+nut") share = (view.F_carriage_N ?? 0) / row[hooksT.cols.string_force_N.off];
-      if (holder === "hooks+nut") {
-        // shared by the teeth and the nut: the bow at the draw where draw_force's Tp equals the hand-over's Tp
-        live.setBow(sampleRow(hooksT, xAtTp(handover(LP, lt.t).Tp), row2));
-      } else live.setBow(row);
-    } else live.setBow(null);
-    const F = p.tau / P.grip_m; // the hand now (the state, not interpolated: a force has no in-between)
-    gaugeV.F = F;
-    gaugeV.onHooks = onHooks;
-    gaugeV.qsPull = onHooks ? row[hooksT.cols.pull_hand_N.off] * share : 0;
-    gaugeV.qsReturn = onHooks ? row[hooksT.cols.return_hand_N.off] * share : 0;
-    live.setHand({ F, gripMm, qsPull: gaugeV.qsPull, qsReturn: gaugeV.qsReturn, qsSrc: share === 1 ? qsSrc : `${qsSrc} x the hand-over's carriage share (statics linear in the load)`, onHooks });
-    live.setLatch(view, { holder: holder === "nut" ? "nut" : holder === "brace" ? "brace" : "carriage", hoPhase: lt.searIn ? (holder === "hooks" ? "carriage" : holder === "hooks+nut" ? "carriage+nut" : "nut") : null, tmm: lt.t });
+    const onHooks = holder === "hooks" || holder === "hooks+nut";
+    let view = null;
+    prof.time("toy.live", () => {
+      pl = linkage.place(theta);
+      live.set(pl);
+      view = latchView(LP, lt); // the latch at the state (a pose has no in-between either: drawn at the last step)
+      let share = 1; // the carriage's share of the string's force (the hand-over), scales the quasi-static hand values
+      gaugeV.why = gaugeV.note = null;
+      if (holder === "nut") {
+        live.setBowHeld(latchedTs, "the nut holds the string: the build's latched state, as the timeline's stow segment holds it");
+        gaugeV.why = "string on the nut";
+        gaugeV.note = NOTE_NUT;
+      } else if (onHooks) {
+        sampleRow(hooksT, pl.xR, row);
+        if (holder === "hooks+nut") share = (view.F_carriage_N ?? 0) / row[hooksT.cols.string_force_N.off];
+        if (holder === "hooks+nut") {
+          // shared by the teeth and the nut: the bow at the draw where draw_force's Tp equals the hand-over's Tp
+          live.setBow(sampleRow(hooksT, xAtTp(handover(LP, lt.t).Tp), row2));
+        } else live.setBow(row);
+      } else live.setBow(null);
+      const F = p.tau / P.grip_m; // the hand now (the state, not interpolated: a force has no in-between)
+      gaugeV.F = F;
+      gaugeV.onHooks = onHooks;
+      gaugeV.qsPull = onHooks ? row[hooksT.cols.pull_hand_N.off] * share : 0;
+      gaugeV.qsReturn = onHooks ? row[hooksT.cols.return_hand_N.off] * share : 0;
+      live.setHand({ F, gripMm, qsPull: gaugeV.qsPull, qsReturn: gaugeV.qsReturn, qsSrc: share === 1 ? qsSrc : `${qsSrc} x the hand-over's carriage share (statics linear in the load)`, onHooks });
+      live.setLatch(view, { holder: holder === "nut" ? "nut" : holder === "brace" ? "brace" : "carriage", hoPhase: lt.searIn ? (holder === "hooks" ? "carriage" : holder === "hooks+nut" ? "carriage+nut" : "nut") : null, tmm: lt.t });
+    });
     lastView = view;
-    api.applyLive(live.payload);
-    gauge.place(gripScreen());
-    if (gauge.update(gaugeV, now, force)) {
-      $("toy-chip-lever").textContent = `lever ${theta.toFixed(1)}° · ${p.held ? "hand" : "free"}`;
-      $("toy-chip-holder").textContent = `string: ${holder === "hooks+nut" ? "hooks + nut" : holder}`;
-      $("toy-chip-latch").textContent = `latch: ${lt.cocked ? "cocked" : lt.latch}`;
-      $("toy-chip-latch").dataset.state = lt.cocked ? "cocked" : lt.latch;
-      latchMarks = view.marks;
-      $("toy-latch-mark").hidden = view.marks.length === 0;
-      $("toy-chip-bow").textContent = `string ${live.sample.scalars.string_force_N.value.toFixed(1)} N`;
-    }
+    // TOY-PERF: the fast path (only what moved is placed, the bow only when it changed) and, in the frame loop, the
+    // render in this same frame; a forced redraw after something else changed the scene takes the full update
+    api.applyLive(live.payload, fullNext ? null : { fast: true, now: inFrame });
+    fullNext = false;
+    hud = { theta, held: p.held, holder, latch: lt.cocked ? "cocked" : lt.latch, marks: view.marks };
+    prof.time("toy.hud", () => hudTick(now, force));
   }
 
   const reassert = () => {
     drawn = null;
+    fullNext = true;
   };
   S.hooks.frame.push(reassert);
 
@@ -271,17 +311,20 @@ export async function enterPlay(api) {
     for (; evSeen < ev.length; evSeen++) {
       const e = ev[evSeen];
       if (e[0] === "stow_stop" && e[2] > 0) {
-        const c = $("toy-chip-stop");
-        c.textContent = `stow stop: arrived with ${e[2] >= 0.01 ? e[2].toFixed(2) : e[2].toExponential(1)} J`;
-        c.hidden = false;
-        c.dataset.J = String(e[2]);
-        $("toy-stop-mark").hidden = false;
+        const J = e[2];
+        later("toy-chip-stop", () => {
+          const c = $("toy-chip-stop");
+          c.textContent = `stow stop: arrived with ${J >= 0.01 ? J.toFixed(2) : J.toExponential(1)} J`;
+          c.hidden = false;
+          c.dataset.J = String(J);
+          $("toy-stop-mark").hidden = false;
+        });
       }
     }
   }
   function doFrame(dt, now) {
     const t0 = performance.now();
-    const r = loop.frame(dt);
+    const r = prof.time("toy.physics", () => loop.frame(dt));
     const ms = performance.now() - t0;
     track();
     if (r.n > 0) {
@@ -294,24 +337,63 @@ export async function enterPlay(api) {
     if (now - perf.shownAt >= 1000 && perf.n >= 10) {
       // mean over the last second's frames (the page's timer can be as coarse as 0.1 ms: one frame alone is not read)
       perf.meanMs = perf.sum / perf.n;
-      $("toy-chip-phys").textContent = `phys ${perf.meanMs.toFixed(2)} ms/frame`;
-      $("toy-chip-phys").dataset.ms = String(perf.meanMs);
-      $("toy-chip-phys").dataset.substeps = String(perf.substeps / perf.n);
+      const ms = perf.meanMs, sub = perf.substeps / perf.n;
+      later("toy-chip-phys", () => {
+        $("toy-chip-phys").textContent = `phys ${ms.toFixed(2)} ms/frame`;
+        $("toy-chip-phys").dataset.ms = String(ms);
+        $("toy-chip-phys").dataset.substeps = String(sub);
+      });
       perf.sum = perf.n = perf.substeps = 0;
       perf.shownAt = now;
     }
     const p = core.state.parts.lever;
     const sc = p.held || loop.sleeping ? loop.scale : loop.slow;
     const tt = `time ${fmtScale(loop.capped ? loop.realScale : sc)}${loop.capped ? " (slowed: frame cap)" : sc < 1 ? " · slow motion" : ""}`;
-    if (tt !== shownTime) $("toy-chip-time").textContent = shownTime = tt;
+    if (tt !== shownTime) {
+      shownTime = tt;
+      later("toy-chip-time", () => ($("toy-chip-time").textContent = tt));
+    }
     showEvents();
-    render(r.alpha, false, now);
+    render(r.alpha, false, now, true);
+    if (!lastDrew) prof.time("toy.hud", () => hudTick(now, false)); // chips waiting for the tick while nothing moves
     return r;
   }
+  // ---------------------------------------------------------------- lite (TOY-PERF)
+  // The switch drives the FE display's existing lite detail level and the pixel-ratio cap (viewer.js setLiteRender);
+  // no number changes. Off by default; on with ?toylite=1 or a click on the chip; it turns itself on when the frame
+  // interval stays over 20 ms for 2 s (not on a software renderer: the test machine is not a phone) and says so.
+  const lite = { on: false, auto: false, userOff: false, slowSince: null };
+  function setLite(on, auto = false) {
+    lite.on = !!on;
+    lite.auto = !!on && auto;
+    const r = api.setLiteRender ? api.setLiteRender(lite.on) : null;
+    lite.pixelRatio = r?.pixelRatio ?? null;
+    lite.feDetail = r?.feDetail ?? null;
+    const t = lite.on ? (lite.auto ? "lite on (auto: frames over 20 ms)" : "lite on") : "lite off";
+    later("toy-chip-lite", () => ($("toy-chip-lite").textContent = t));
+    drawn = null;
+    return { ...lite };
+  }
+  $("toy-chip-lite").addEventListener("click", () => {
+    lite.userOff = lite.on;
+    setLite(!lite.on);
+    hudTick(performance.now(), true);
+  });
+  const software = api.isSoftware ? api.isSoftware() : false;
+  function autoLite(dtMs, now) {
+    if (lite.on || lite.userOff || software || measuring) return;
+    if (dtMs > 20) {
+      if (lite.slowSince === null) lite.slowSince = now;
+      else if (now - lite.slowSince >= 2000) setLite(true, true);
+    } else lite.slowSince = null;
+  }
+  let measuring = false;
+
   function frame(now) {
     raf = requestAnimationFrame(frame);
     if (paused) return;
     const dt = lastT === null ? 0 : (now - lastT) / 1000;
+    if (lastT !== null) autoLite(now - lastT, now);
     lastT = now;
     doFrame(dt, now);
   }
@@ -452,6 +534,17 @@ export async function enterPlay(api) {
       return { residual_J: ledgerResidual(p), created_J: p.E_created, E: p.E, E0: p.E0, W_hand: p.W_hand, E_fric: p.E_fric, E_stop: p.E_stop, E_bow: p.E_bow, E_pick: p.E_pick, E_num: p.E_num };
     },
     perf: () => ({ meanMs: perf.meanMs, lastMs: perf.last, maxMs: perf.max }),
+    // TOY-PERF
+    scriptFrame: (t, dt) => scriptFrame(toy, t, dt), // one frame of the scripted Play session (toy/perf_play.js)
+    ticks: () => ticks,
+    lastDrew: () => lastDrew,
+    setLite: (on) => {
+      const r = setLite(on);
+      hudTick(testNow, true);
+      return r;
+    },
+    lite: () => ({ ...lite }),
+    measuring: (on) => (measuring = !!on),
     reach: () => ({ ...reach }),
     gauge: () => ({ ...gauge.shown, text: gauge.el.textContent, visible: gauge.el.style.visibility !== "hidden" }),
     strip: () => strip.textContent.replace(/\s+/g, " "),
@@ -467,6 +560,7 @@ export async function enterPlay(api) {
     rowHeight: rowH,
   };
   document.body.dataset.play = "1";
+  if (new URLSearchParams(location.search).get("toylite") === "1") setLite(true);
   render();
   raf = requestAnimationFrame(frame);
   return toy;
