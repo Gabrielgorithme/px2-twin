@@ -104,6 +104,14 @@ failing more often since 12-14, but this session did not measure the commits bef
    rendered once per record into a float texture, shared by a plate and its mirror) would cut more but is a larger
    change whose bit-identity is not guaranteed; fewer pins or a coarser field would change the picture.
 4. **(session 2) Mode-2 change dropped** on the hash evidence above, although it looked equivalent on paper.
+5. **(session 3, merge rework) No `established` lines in the result block.** The merge failed only
+   `tests/test_twin_ui.py::test_audits_parse_the_established_first_lines` (`PERF-FLAKE`, round 0). PERF-FLAKE is Tier 1,
+   so it has no audit round, and the orchestrator writes a facts file `docs/established/PERF-FLAKE.md` ("audit round 0
+   passed") at merge whenever the result lists established or superseded lines (`run2/run2.py` `write_facts_file`,
+   called with the task's audit count). The test rightly requires round >= 1. The code, the gate numbers and the test
+   stay as they are. The facts stay in this handoff, and the result block leaves `established` and `superseded` empty,
+   so no facts file is written. Alternatives: let the test accept round 0 (rule 6 forbids it, and round 0 is not an
+   audit) or edit `run2/` (read-only).
 1. **Real cost, not noise, so the estimator stays as it is.** I tried a finer interleave (6 rounds x 5 steps, the six
    orders, median of the per-round paired ratios), one run only. I did not keep it. With a cost that depends on the
    phase, every median over the timeline still sits on the edge between the two clusters (three of the six rounds are
