@@ -25,3 +25,8 @@ A rebuild of STOPS-CAD's sear (branch run2/STOPS-CAD 465a3957; pictures in `C:/P
    change the CAD.
 4. Note for Gabriel's own idea (GABRIEL_BACKLOG "Sear material"): give the same results re-scaled to 7075-T6 and to a
    machinable steel (e.g. C45 / S355 as delivered) as a table, labelled as scaling, not a simulation.
+
+## Coordinator note 12-16 06:55
+SEAR-BUSH (stock DIN 179 bush in the roller fork, slot widened if needed, applied to the CAD) started before this
+task. Check the sear as it stands in the CAD and on main when you start, including any SEAR-BUSH change to the roller
+fork (its 0.9 mm walls and the 0.99 mm lug ring are on the list of thin walls); say which version you checked.

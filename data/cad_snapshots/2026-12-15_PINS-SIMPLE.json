@@ -1,0 +1,17 @@
+{
+ "format": "px2.cad_snapshot_note",
+ "task": "PINS-SIMPLE",
+ "date": "2026-12-15",
+ "frame": "part frames (mm, g); frame B for positions",
+ "record": "data/cad_sync/records/2026-12-15_pinssimple.json",
+ "backup_zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-15_PINS-SIMPLE_run2.zip (225 files, testzip clean, sizes of every edited file equal to the live files before the first save)",
+ "parts": {
+  "StopPin2x24": {"edit": "Sketch1 D2 12 -> 12.5, D3 12 -> 12.5, D6 23.6 -> 24.6 (Ø2 x 25 as bought, chamfers 0.2 kept)", "volume_mm3": [75.164, 78.305], "mass_g": [0.579, 0.603], "instance": "A. Slider-1/StopPin2x24-3", "ends_B_y": [-12.5, 12.5]},
+  "TriggerBlockDowel": {"edit": "Dowel D1 9.3 -> 9.2 (mid-plane; Ø1.0 music wire P06, cut 9.2 +-0.1)", "volume_mm3": [7.304, 7.226], "mass_g": 0.056, "material_in_cad": "Alloy Steel (kept; music wire C85 has the same density)"},
+  "BoltHoldArm": {"edit": "Sketch_Profile D3 pivot hole Ø2.0 -> Ø2.1", "volume_mm3": [636.601, 635.635], "mass_g": [1.789, 1.786]},
+  "BoltHoldBracket": {"edit": "Sketch_EarHoles D3 pivot hole Ø2.0 -> Ø1.6 (M2 tap drill; tap M2 on the drawing)", "volume_mm3": [1220.054, 1222.882], "mass_g": [3.270, 3.277]},
+  "M2x10": {"new_file": "Fasteners/M2/M2x10.SLDPRT (copy of M2x8, Sketch1 D2 8 -> 10, Alloy Steel)", "volume_mm3": 53.085, "mass_g": 0.409, "instance": "A. Handles-1/M2x10-1", "B_y": [-8.35, 3.65], "mates": ["Concentric_M2_Piv (shank to ear hole)", "Distance_M2Head_Arm 0.2", "Concentric_Arm_M2 (arm hole to shank)"]}
+ },
+ "removed_from_A_Handles": ["2x10 Dowel-1 (pivot)", "DIN6799_EClip_2mm-1"],
+ "checks": {"whats_wrong": "PX2 Load: nothing", "moved": "nothing in Load or Preload (only the two removed components)", "interference": "new: M2x10 in the Ø1.6 tap hole 2.827 mm3 (modelled thread); pre-existing: arm / M2x4 set screw 3.219, Bolt_B250 / arm 1.278 (Load)"}
+}

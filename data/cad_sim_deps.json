@@ -75,7 +75,7 @@
     "MirrorLeftCam"
    ],
    "used_by": [
-    "shot_dynamics / shot_energy cam mass, inertia and CoM (TWIN-1C: data/cad_exports/2026-12-04_TWIN-1C_cam/cam_mass_properties.json, read by px2_twin.twin.build p2_pick)",
+    "shot_dynamics / shot_energy cam mass, inertia and CoM (TWIN-MESH: data/cad_exports/2026-12-14_TWIN-MESH_cam/cam_mass_properties.json, was TWIN-1C 12-04; read by px2_twin.twin.build p2_pick and p2_sized)",
     "cam FE rows: AS-SIZE post and H1 boss (docs/as_size/), CAD-A R0.2 FE, DRY-PAST margins",
     "the twin's part map cam fit (bore and post-hole centres, data/cad_exports/2026-12-04_TWIN-13_raw/twin13_cams_allfaces.json)"
    ],
@@ -87,7 +87,7 @@
    "recipe": {
     "kind": "auto",
     "run": "cam_mass",
-    "how": "compare the CAD mass and CoM with TWIN-1C's cam_mass_properties.json (mass 1 %, CoM 0.05 mm); a mismatch or a moved bore/post (cylinder probe) -> needs a task: TWIN-1C mass read, the cam FE rows (AS-SIZE / CAD-A), the part map's cam face export (TWIN-13 step 3)"
+    "how": "compare the CAD mass and CoM with the cam_mass_properties.json p2_pick names (TWIN-MESH 12-14, was TWIN-1C) (mass 1 %, CoM 0.05 mm); a mismatch or a moved bore/post (cylinder probe) -> needs a task: TWIN-1C mass read, the cam FE rows (AS-SIZE / CAD-A), the part map's cam face export (TWIN-13 step 3)"
    }
   },
   "6X25": {
@@ -841,6 +841,7 @@
    "LoadCableP_ext",
    "LoadPrimaryString_ext",
    "M2 Washer",
+   "M2x10",
    "M2x4 SetScrew",
    "M3 4mm Thick Spacer",
    "M3 Nut",
@@ -875,7 +876,8 @@
    "FrontSpacer, FrontLock": "TWIN-12: still grey in the effort view (no model)",
    "HandleStock": "excluded from the BOM (CAD-03)",
    "fasteners": "standard hardware with no sizing row (the sized ones, M6x16 Countersunk, M2.5x16, M4x14, are in 'parts')",
-   "DIN6799_EClip_2mm, M2x4 SetScrew": "CAD-E bolt-hold hardware (pivot pin clip, bracket set screw): standard parts with no sizing row; the BOLT-G retention reads the arm, pivot, bracket and spring (registry BoltHoldArm), not these (CAD-SYNC2)"
+   "DIN6799_EClip_2mm, M2x4 SetScrew": "CAD-E bolt-hold hardware (pivot pin clip, bracket set screw): standard parts with no sizing row; the BOLT-G retention reads the arm, pivot, bracket and spring (registry BoltHoldArm), not these (CAD-SYNC2)",
+   "M2x10": "PINS-SIMPLE bolt-hold pivot screw (M2 x 10 socket head, tapped into the BoltHoldBracket ear; replaces the 2x10 Dowel-1 pivot and the DIN 6799 e-clip). Standard part with no sizing row; the pivot position BOLT-G reads is unchanged (registry BoltHoldArm)"
   }
  }
 }

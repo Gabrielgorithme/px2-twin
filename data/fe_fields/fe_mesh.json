@@ -1,8 +1,8 @@
 {
  "format": "px2.fe_mesh_edges",
  "version": "1.0",
- "mesh_set": "px2_2026-12-12",
- "glb_sha256": "eaccb1adf0314ff3a39e92401973b271e44c9fdecb1e9a80af64b8e5128b2ebb",
+ "mesh_set": "px2_2026-12-14",
+ "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
  "frame": "B, mm, the part's export pose (same as the part geometry and the FE fields)",
  "edges": "outer C3D10 boundary faces, corner edges only, each edge once",
  "label": "simulated (the solved CalculiX meshes, fe_cache); distances measured",
@@ -10,7 +10,7 @@
   "mid_dist_p95_mm": 0.25,
   "mid_dist_max_mm": 1.0
  },
- "total_bytes": 13731080,
+ "total_bytes": 13502048,
  "meshes": {
   "00fc41ee4cd9": {
    "id": "00fc41ee4cd9",
@@ -1011,27 +1011,6 @@
    "n_sym_plane_faces_dropped": 0,
    "source": "FE-RISER (docs/fe/riser/run_fe_riser.py, latched_E40)"
   },
-  "a974ea494fd1": {
-   "id": "a974ea494fd1",
-   "pos": "fmesh_a974ea494fd1.pos.f32",
-   "edge": "fmesh_a974ea494fd1.edge.u16",
-   "edge_dtype": "u16",
-   "n_nodes": 9540,
-   "n_edges": 28638,
-   "n_faces": 19092,
-   "bytes": 229032,
-   "n_border_edges": 0,
-   "edges_expected": 28638,
-   "fe_key": "1395786afa54ec9b",
-   "body": 0,
-   "mirror_y": false,
-   "mirror_y0": 0.0,
-   "mirror_z": null,
-   "translate_B": null,
-   "sym_y": null,
-   "n_sym_plane_faces_dropped": 0,
-   "source": "FE-1212 on the 12-12 retainer (R300 crown, LIMB-CROWN2), FE-RISER's method (docs/fe/fe1212/run_fe1212.py, fe1212_TopRet2_latched_E40)"
-  },
   "ae4fe841e143": {
    "id": "ae4fe841e143",
    "pos": "fmesh_ae4fe841e143.pos.f32",
@@ -1484,11 +1463,6 @@
    "shot_154gr_E40": "de71289c62a7"
   },
   "TopCylLimbRetainer#2": {
-   "dry_fire_EA300_E40": "a974ea494fd1",
-   "latched_E40": "a974ea494fd1",
-   "shot_154gr_E40": "a974ea494fd1"
-  },
-  "TopCylLimbRetainer#3": {
    "dry_fire_EA300_E40": "c072e91582d6",
    "latched_E40": "c072e91582d6",
    "shot_154gr_E40": "c072e91582d6"
@@ -1519,8 +1493,8 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0001,
-    "mid_dist_p95_mm": 0.8507,
+    "mid_dist_p50_mm": 0.0,
+    "mid_dist_p95_mm": 0.8506,
     "mid_dist_max_mm": 2.0852,
     "position_ok": false
    }
@@ -1680,10 +1654,10 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0051,
-    "mid_dist_p95_mm": 0.0721,
-    "mid_dist_max_mm": 0.4441,
-    "position_ok": true
+    "mid_dist_p50_mm": 0.0205,
+    "mid_dist_p95_mm": 0.4399,
+    "mid_dist_max_mm": 3.2347,
+    "position_ok": false
    },
    {
     "mesh": "948a16379a3c",
@@ -1693,10 +1667,10 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0049,
-    "mid_dist_p95_mm": 0.0783,
-    "mid_dist_max_mm": 0.4441,
-    "position_ok": true
+    "mid_dist_p50_mm": 0.0175,
+    "mid_dist_p95_mm": 0.5,
+    "mid_dist_max_mm": 3.2347,
+    "position_ok": false
    },
    {
     "mesh": "b008f69d4045",
@@ -1706,10 +1680,10 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.005,
-    "mid_dist_p95_mm": 0.0717,
-    "mid_dist_max_mm": 0.4441,
-    "position_ok": true
+    "mid_dist_p50_mm": 0.0203,
+    "mid_dist_p95_mm": 0.4394,
+    "mid_dist_max_mm": 3.2347,
+    "position_ok": false
    }
   ],
   "LimbClamp#1": [
@@ -1751,10 +1725,10 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0051,
-    "mid_dist_p95_mm": 0.072,
-    "mid_dist_max_mm": 0.4441,
-    "position_ok": true
+    "mid_dist_p50_mm": 0.0207,
+    "mid_dist_p95_mm": 0.4394,
+    "mid_dist_max_mm": 3.2347,
+    "position_ok": false
    },
    {
     "mesh": "0ff8da8a5f32",
@@ -1764,10 +1738,10 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0051,
-    "mid_dist_p95_mm": 0.0786,
-    "mid_dist_max_mm": 0.4441,
-    "position_ok": true
+    "mid_dist_p50_mm": 0.0178,
+    "mid_dist_p95_mm": 0.5,
+    "mid_dist_max_mm": 3.2347,
+    "position_ok": false
    },
    {
     "mesh": "f0647ea9f066",
@@ -1777,10 +1751,10 @@
     "n_border_edges": 0,
     "clipped": false,
     "count_ok": true,
-    "mid_dist_p50_mm": 0.0052,
-    "mid_dist_p95_mm": 0.0721,
-    "mid_dist_max_mm": 0.4441,
-    "position_ok": true
+    "mid_dist_p50_mm": 0.021,
+    "mid_dist_p95_mm": 0.4399,
+    "mid_dist_max_mm": 3.2347,
+    "position_ok": false
    }
   ],
   "MirrorLimbClamp#1": [
@@ -1882,7 +1856,7 @@
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
     "mid_dist_p95_mm": 0.0362,
-    "mid_dist_max_mm": 0.3314,
+    "mid_dist_max_mm": 0.3313,
     "position_ok": true
    }
   ],
@@ -1896,8 +1870,8 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0,
-    "mid_dist_p95_mm": 0.0297,
-    "mid_dist_max_mm": 0.3461,
+    "mid_dist_p95_mm": 0.0298,
+    "mid_dist_max_mm": 0.346,
     "position_ok": true
    }
   ],
@@ -1941,7 +1915,7 @@
     "clipped": false,
     "count_ok": true,
     "mid_dist_p50_mm": 0.0001,
-    "mid_dist_p95_mm": 0.0146,
+    "mid_dist_p95_mm": 0.0147,
     "mid_dist_max_mm": 0.0543,
     "position_ok": true
    }
@@ -1957,7 +1931,7 @@
     "count_ok": true,
     "mid_dist_p50_mm": 0.0001,
     "mid_dist_p95_mm": 0.014,
-    "mid_dist_max_mm": 0.0542,
+    "mid_dist_max_mm": 0.0543,
     "position_ok": true
    }
   ],
@@ -2270,21 +2244,6 @@
    }
   ],
   "TopCylLimbRetainer#2": [
-   {
-    "mesh": "a974ea494fd1",
-    "n_edges": 28638,
-    "n_edges_read_back_unique": 28638,
-    "edges_expected": 28638,
-    "n_border_edges": 0,
-    "clipped": false,
-    "count_ok": true,
-    "mid_dist_p50_mm": 0.004,
-    "mid_dist_p95_mm": 0.0269,
-    "mid_dist_max_mm": 0.1488,
-    "position_ok": true
-   }
-  ],
-  "TopCylLimbRetainer#3": [
    {
     "mesh": "c072e91582d6",
     "n_edges": 28635,

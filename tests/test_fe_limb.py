@@ -14,7 +14,7 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from tools.fe import twin  # noqa: E402
-from tools.fe.beam import beam_key, place_on_centreline  # noqa: E402
+from tools.fe.beam import beam_key, place_on_centreline, recentre_on_part  # noqa: E402
 
 RES = json.loads((REPO / "docs" / "fe" / "limb" / "fe_limb_results.json").read_text(encoding="utf-8"))
 MANIFEST_D = REPO / "data" / "fe_fields" / "manifest.d" / "FE-LIMB.json"
@@ -141,7 +141,15 @@ def test_fields_on_all_four_limbs(part):
         xy = X[:, :2].copy()
         if c["mirror_y"]:
             xy[:, 1] *= -1.0
-        s_v, eta_v = place_on_centreline(xy, np.asarray(RES["twin_pose_centreline"]["xy"], float))
+        cl = np.asarray(RES["twin_pose_centreline"]["xy"], float)
+        _, eta_raw = place_on_centreline(xy, cl)
+        # TEMPORARY (Gabriel 12-16, option (a); TWIN-MESH): the 12-14 CAD limb (CAD-TOUCH session 2) sits up to 5.95 mm
+        # off FE-LIMB's simulated full-draw line, so the check measures from that line shifted onto the part's own
+        # mid-surface (the re-centring tools/fe/beam.py applies, 3.5 mm bound kept) and prints the raw distance beside
+        # it. REMOVE IN LIMB-RESHAPE-CHK: once the limb is re-solved on the CAD shape, go back to the raw line.
+        _, s_v, eta_v, shift = recentre_on_part(xy, cl, float(st["field"]["c_mm"]))
+        print(f"{part} {e['load_case']}: |eta| max {np.abs(eta_v).max():.2f} mm from the re-centred line "
+              f"(shift max {np.abs(shift).max():.2f} mm), raw {np.abs(eta_raw).max():.2f} mm from the beam line")
         assert np.abs(eta_v).max() < 3.5 and s_v.min() > -70 and s_v.max() < 240
         masked = sorted(v for n in meta["not_converged"] for v in n["vertices"])
         assert len(masked) == c["n_masked_vertices"] > 0

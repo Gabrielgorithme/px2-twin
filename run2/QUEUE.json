@@ -116,10 +116,60 @@
   "merge_quick_budget_s": 1500,
   "merge_frees_worker": true,
   "merge_skip_rerun_targeted": true,
-  "workers_live": 3,
+  "workers_live": 4,
   "progress_timeout": true
  },
  "tasks": [
+  {
+   "id": "LIMB-PATH",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [],
+   "tests": "tests/test_line_endings.py",
+   "title": "Redraw both limbs' sweep path from the beam simulation against the TPU pad (Gabriel 12-16 option A, next CAD task, priority): CAD-TOUCH's S-bend (R65, 3.5 mm) removed; twin limb exemption removed",
+   "spec": "run2/specs/LIMB-PATH.md; run2/specs/LIMB-RESHAPE-CHK.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Both limb parts' Sketch1 replaced by the simulated centreline (Preload and Load), fitted within 0.05 mm, no radius tighter than the simulation's; backup zip made and checked first; only those parts saved.",
+    "0 rebuild errors; interference limb vs TPU pad = the simulated press, limb vs retainer crown = 0 (else stop and ask).",
+    "Twin limb mesh refreshed; the TWIN-MESH limb exemption (re-centred line) removed and the limb position check passes unchanged against the raw line.",
+    "Old vs new table for every limb result (root strain vs 0.77 %, pad contact, draw-force curve, crown FE, energy, cams, latch load); anything over 1 % named.",
+    "Top-view pictures old / CAD-TOUCH / new for Gabriel."
+   ]
+  },
+  {
+   "id": "TOY-SHELL-FIX",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py px2_twin/web/3d/test_toy_perf.py px2_twin/web/3d/test_toy_lever.py",
+   "title": "Main red since TOY-PERF: test_toy_shell.py sees two extra PX2V keys (renderNow, animFullUpdate); move them under PX2V.toy",
+   "spec": "run2/specs/TOY-SHELL-FIX.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "test_toy_shell.py passes alone on the task branch, unedited.",
+    "PX2V gains only toy and applyLive in Play; renderNow and animFullUpdate live under PX2V.toy.",
+    "test_toy_perf.py and test_toy_lever.py pass with only the call sites renamed: no threshold, budget or assertion changed (diff shown in the handoff).",
+    "The 120 s Play wait in test_toy_shell.py is not changed."
+   ]
+  },
+  {
+   "id": "TOY-PLAY-FIX",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_toy_shell.py px2_twin/web/3d/test_toy_lever.py",
+   "title": "Play does nothing on the real twin server (Gabriel 12-16): the lever pack bakes on demand for ~14 min per click and starves the server; bake once, show 'preparing', fix the NaN lever",
+   "spec": "run2/specs/TOY-PLAY-FIX.md; run2/specs/TOY-LEVER.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "From an empty toy cache, a Play click shows 'Play: preparing…' at once and reaches toy.on after the single bake; a second click or request during the bake starts no second bake (test).",
+    "Other twin endpoints (mechanism_geometry, latch_geometry) keep answering during a bake (test, timed).",
+    "The lever pack is baked once per build (warm-up or background with a lock); bake time before/after reported; pack values unchanged or within TOY-LEVER-REF's tolerance, shown.",
+    "Lever angle finite on entering Play from a cold cache (test); the one-off NaN explained.",
+    "Play link text/title say what it does; default page look unchanged; no existing threshold, budget or wait changed."
+   ]
+  },
   {
    "id": "MAINRED-ANIM",
    "tier": 2,
@@ -3265,7 +3315,9 @@
     "The draw-to-rear-stop stretch is drawn on the curves (draw force, hand force, limb strain).",
     "Stale BOLT-G and CAD-GAB3 warnings, the More Preset list and the duplicate colour switch removed (presets still reachable by link and API).",
     "latch_convergence explained with unrounded numbers (comparison fixed only if it's wrong; interval never widened); trigger pull judged against both established bounds, honest result; any limit change or accepted failure carded.",
-    "docs/handoffs/TWIN-REVIEW-FIX.md with a plain summary first and ## Decisions."
+    "docs/handoffs/TWIN-REVIEW-FIX.md with a plain summary first and ## Decisions.",
+    "Every TWIN-MESH cam exemption removed (KNOWN_GEOMETRY_DIFF entry, the two 'approximate' FE-CAM tags and marker, the mirrored-mark line in tools/fe/test_fe.py) and those checks pass unchanged (Gabriel 12-16: 'it must be fixed eventually').",
+    "The marker self-check (test_va_black.py::test_accuracy_tag) runs on the cam again: TWIN-MESH's temporary 'move to the next unmarked part' rule removed once the cam marks are gone."
    ]
   },
   {
@@ -3637,13 +3689,15 @@
     "SAFE-GLUE",
     "HW-LIST4",
     "E37-SWITCH",
-    "SEAR-CHK"
+    "SEAR-CHK",
+    "LIMB-PATH"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
    "spec": "run2/specs/CUT-READY.md",
    "acceptance": [
-    "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff."
+    "Every machined/printed part has a row; list/Excel vs CAD checked; copied to OneDrive PX2; handoff.",
+    "Shopping list totals reconciled to ONE grand total (coordinator 12-16: SHOPPING_LIST.md shows 'all orders 159.08 EUR' from PINS-SIMPLE, a 191.43 EUR table total, and HW-LIST4 reported 186.25 EUR): every line counted once, the CSV, xlsx and markdown agree, and lines still out of the totals are listed with why."
    ]
   },
   {
@@ -4033,24 +4087,6 @@
     "if a real slowdown: fixed, measured before/after",
     "if noise: >=10 runs under load all within the unchanged 1.15 limit, and an injected 20 % FE-on slowdown still fails",
     "no limit in perf_baseline.json changed, test not skipped or marked flaky"
-   ],
-   "effort": "high"
-  },
-  {
-   "id": "LIMB-RESHAPE-CHK",
-   "tier": 2,
-   "mode": "auto",
-   "needs_sw": false,
-   "deps": [
-    "TWIN-MESH"
-   ],
-   "tests": "tests/test_line_endings.py",
-   "title": "Does CAD-TOUCH's 12-14 limb reshape (root bend, max ~0.96 mm) change any limb result? Re-run what it touches at E37",
-   "spec": "run2/specs/LIMB-RESHAPE-CHK.md",
-   "acceptance": [
-    "old vs new for every limb number the design relies on (root strain vs 0.77 %, TPU press, draw curve, crown FE, dry fire)",
-    "changes over 1 % traced to their downstream results",
-    "no limit changed; labels simulated/assumed/measured"
    ],
    "effort": "high"
   },

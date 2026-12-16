@@ -18,7 +18,7 @@ import pytest
 from tools.fe import api as fe_api
 from tools.fe import twin
 
-FINAL = "px2_2026-12-12"
+FINAL = "px2_2026-12-14"  # TWIN-MESH 12-15: all builds on the 12-14 CAD set (cascadio)
 
 
 @functools.lru_cache(maxsize=4)
@@ -46,7 +46,9 @@ def test_every_manifest_target_has_a_non_stale_field(entry, part, name):
     jp = d / f"{name}.json"
     assert jp.is_file(), f"no field for {part} / {entry['load_case']}"
     meta = json.loads(jp.read_text(encoding="utf-8"))
-    assert meta["version"] == "1.1" and meta["part"] == part
+    # TWIN-MESH (Decision 15): "twin_part" is the twin node of a renumbered occurrence; the folder keeps the solve name
+    node = entry.get("twin_part", part) if part == entry["part"] else part
+    assert meta["version"] == "1.1" and meta["part"] == node
     assert meta["mesh_set"] == ms["id"] and meta["glb_sha256"] == ms["glb_sha256"], "stale: mapped on another GLB"
     assert meta["load_case"] == entry["load_case"]
     if not entry.get("beam_field"):
@@ -68,9 +70,9 @@ def test_every_manifest_target_has_a_non_stale_field(entry, part, name):
             else (bool(m.get("mirror_y", False)), m.get("mirror_z"), float(m.get("mirror_y0", 0.0)), m.get("translate_B")))
     my, mz, my0, tb = targets[part]
     kw = dict(mirror_y=my, mirror_z=mz, mirror_y0=my0, translate_B=tb)
-    ok = twin._is_up_to_date(d, name, part, ms, entry, entry.get("scaling"), **kw)
+    ok = twin._is_up_to_date(d, name, node, ms, entry, entry.get("scaling"), **kw)
     if not ok and not entry.get("beam_field"):  # export_all's second test: scaling normalised on the cached result
-        ok = twin._is_up_to_date(d, name, part, ms, entry, twin._normalise_scaling(_loaded(entry["fe_key"]), entry.get("scaling")), **kw)
+        ok = twin._is_up_to_date(d, name, node, ms, entry, twin._normalise_scaling(_loaded(entry["fe_key"]), entry.get("scaling")), **kw)
     assert ok
     if meta.get("display_mesh"):
         dm = json.loads((d / meta["display_mesh"]).read_text(encoding="utf-8"))

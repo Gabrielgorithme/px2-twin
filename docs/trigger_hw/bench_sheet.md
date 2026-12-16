@@ -15,7 +15,7 @@ Frame B, mm, N, deg. Design values from `docs/handoffs/TRIG-HW.md`. Every pass l
    - Today's Ø2 pin D lets the stock coil (bore 3.6) sit 0.8 mm low under its legs' push, where the installed angle is about 191° rather than 197.2° (TRIG-STOPS session 6, `simulated`). If test 0 fails because the sear does not click in, that is the likely cause; the build uses design S anyway.
 4. Sear: the roller is the DIN 179 A 4 × 7 drill bush cut to 6.0 (shopping list S9): 9 greased Ø1 × 5.8 needles in its bore, on the Ø2 × 10.3 axle through both cheeks (reamed together), an M2 washer each side between the bush and the cheeks (SEAR-BUSH); nose dowel (needle roller Ø3 × 9.8 pressed into an R7 nose hole; with an H7 hole use an m6 dowel), lock pin (as bought).
 5. Pivot pins are **needle rollers Ø3 × 23.8** (h-fit, ≥ 58 HRC): the sear and the trigger must each spin freely on their own pin before anything else. Fit the sear spring on pin D before pin D goes in. Fit the nut, sear and trigger between the plates, then push the Ø3 pivot pins through. Pins C, D, sear stop and nut stop: Ø2. Sear spring: leg S2 under pin C, leg S1 under the sear lobe's left flank. **All pins dry** until step 9; check the pin ends are flush-in before each test. With TRIG-STOPS's soft stops applied: the nut stop is a Ø3 dowel in the plate boss carrying its TPU sleeve (design F); pin D is a Ø3 dowel with the two PETG spacers (6.05 mm on −y, 1.15 mm on +y, trimmed so S1 sits on the rib), S1 on the rib at the +y face, and the sear-stop Ø3 dowel's sleeve pushed against the −y inner plate (design S). TRIG-STOPS2: the sear carries the tooth (a hollow that wraps the sleeve) and the sleeve is eccentric: push it on with its notch (the thick side) toward the sear's head, ±15°. Test 0b on the reel before either sleeve goes in, test 0c once design S is in.
-6. Safety-stop bolt: eccentric bushes in the Ø6.5 holes, both turned the same way **down from the rear (−x, toward the grip) for a rest of −0.80°** (SEAR-BUSH, §3: about 30° by TRIG-HW's formula, 23° in the CAD; set it on the trigger, not on the mark), bolt through, detent wire on the +y outer plate. Each bush's notched face goes outward. On the +y bush the 40° fan-shaped notch must be the one at the top, under the wire (SEAR-BUSH session 4): it keeps the wire off the bush's rim from 0 to 40° of turn down (CAD: −4° to +45°). Check that the wire lies in the fan, clear of the rim, and that the bolt clicks into Safe and into Fire.
+6. Safety-stop bolt: eccentric bushes in the Ø6.5 holes, both turned the same way **down from the rear (−x, toward the grip) for a rest of −0.80°** (SEAR-BUSH, §3: about 30° by TRIG-HW's formula, 23° in the CAD; set it on the trigger, not on the mark; §3's table converts the rest to marks for your bushes' measured offset), bolt through, detent wire on the +y outer plate. Each bush's notched face goes outward. On the +y bush the 40° fan-shaped notch must be the one at the top, under the wire (SEAR-BUSH session 4): it keeps the wire off the bush's rim from 0 to 40° of turn down (CAD: −4° to +45°). Check that the wire lies in the fan, clear of the rim, and that the bolt clicks into Safe and into Fire.
 7. Dry, spring out: tests 0 and 2. Test 1 (100 N) fires: only with both soft stops fitted (§4).
 8. Push the pins out, open the trigger halves, fit plunger and trigger spring in the blade channel, close, reassemble (pins still dry). Repeat test 0 with the spring in (the sear must click in 20/20 against it). With both soft stops fitted (§4, under its rig rule): test 1 at 100 N and a **dry marker test at 300 N** (test 3 method). An uneven line now: re-ream before bonding.
 9. **Bond the pins with Loctite 641** (medium strength, comes apart with a pin punch, no heat): grease the nut, sear and trigger bores first, then put a drop on each pin end **at the plate faces only**, from outside, so nothing wicks into a bore a part turns in. Assemble, latch and hold about 50 N on the cable strap for the full cure (24 h). The load pushes each pivot pin onto the same side of both plate stacks, so the pins cure parallel to each other (TRIG-HW §5.1: bonded unloaded, the tilt can reach 2.48 mrad and fail R9a; this step is not optional). The parts turn on the pins; aluminium never rubs on a moving pin. After the cure, fire only as §4 allows (on the hard Ø2 stop pins: strap off to zero first).
@@ -34,12 +34,31 @@ Frame B, mm, N, deg. Design values from `docs/handoffs/TRIG-HW.md`. Every pass l
 - Turning **both** bushes together moves the rest by about 1.585 x sin(bush turn): near the set point 0.024 deg per
   degree of bush turn (1 deg of trigger for about 42 deg of bush). Each degree of rest moves the break by about 1.0 deg,
   the hold by 2.3 deg and the groove pull by about 5.5 N. Keep the two bushes parallel.
+- **The rule is the rest angle; the mark angles follow the bush offset (PINS-SIMPLE, 12-15).** The bushes are made to
+  fit on assembly, offset 0.20 ±0.03 (both in one set-up), so the rest moves by 1.585 × (e / 0.200) × sin(bush turn).
+  Measure each bush's offset e with calipers, (thickest wall − thinnest wall) / 2, and use the mean of the two. The mark
+  angles on this sheet (30°, 37°, 23°, 39°) are TRIG-HW's formula at e = 0.200; for another e, turn the marks to give
+  the same **rest**: mark = asin(rest / (1.585 × e / 0.200)). Read from the table (`assumed`, hand, TRIG-HW's formula;
+  the CAD needs about 7° less for the same rest, so the trigger decides, not the mark):
+
+  | Offset e (mm) | Set point, rest −0.80° | Fallback (7° down at 0.200), rest −0.96° | Lighter step (7° up at 0.200), rest −0.63° | **Never past, rest −1.0°** |
+  |---|---|---|---|---|
+  | 0.17 | 36.4° down | **45°** (notch end, rest −0.95°) | 27.9° | **45°** (notch end, rest −0.95°) |
+  | 0.20 | 30.3° | 37.3° | 23.4° | 39.1° |
+  | 0.23 | 26.0° | 31.8° | 20.2° | 33.3° |
+
+  **Never past 45° down on the marks either**, whatever the offset: the +y bush's notch covers 0 to 40° of turn and the
+  detent wire stays off its rim from −4° to +45° (it touches at about 47°, `docs/sear_bush/notch_sweep.json`; the
+  offset does not move that edge). By the formula only an offset under 0.178 reaches 45° before −1.0° of rest; at
+  e 0.17 the deepest rest is then −0.95°. Using the 0.200 marks on a 0.23 bush would put 39° down at rest −1.15°, past
+  the −1.0° limit: that is why the limit is written as a rest angle. If the two bushes differ by more than 0.02, remake
+  the off one.
 - Bushes turned **further down** (toward the grip): more engagement, more hold, more creep, more pull. **Never past
-  −1.0° of rest** (about 39° by the formula, TRIG-HW's cap): twin at −1.0° on nominal parts 3.58° of creep at 517 N μ 0.30 and about 4.0° at the worst build, R3 0.923 (≤ 1.0), every rule passing; beyond about −1.2° the sear lands on another trigger surface (TRIG-HW §6).
+  −1.0° of rest** (about 39° by the formula at e 0.200, TRIG-HW's cap) **nor 45° of bush turn** (the notch): twin at −1.0° on nominal parts 3.58° of creep at 517 N μ 0.30 and about 4.0° at the worst build, R3 0.923 (≤ 1.0), every rule passing; beyond about −1.2° the sear lands on another trigger surface (TRIG-HW §6).
 - Bushes turned **back up**: less engagement, less hold, less creep, less pull. The pull floor comes first (15 N at
   about −0.4° of rest on nominal parts); the hold limit (−2°) is further up.
-- Rule on the bench (test 5 at 517 N): pull below 15 N or a release in test 6 → turn both bushes 7° further down and
-  repeat, never past −1.0° of rest; pull above 45 N or break past 4° (2.0 mm at the groove) → 7° back up and repeat.
+- Rule on the bench (test 5 at 517 N): pull below 15 N or a release in test 6 → turn both bushes 7° further down (the table's
+  fallback for your offset) and repeat, never past −1.0° of rest or 45° of turn; pull above 45 N or break past 4° (2.0 mm at the groove) → 7° back up and repeat.
   Then lock the bushes with medium threadlocker (Loctite 243) and record the angle.
 - **In the bow the pull is lighter and the creep longer than on the bench**, as expected at the lower load: twin at the
   set point **12.4–23.6 N** and break **3.44–3.92°** (3.65–4.25° at 331 N μ 0.30 across the Monte Carlo) at the real 331–408 N latched load (against 17.2–32.2 N
@@ -49,11 +68,12 @@ Frame B, mm, N, deg. Design values from `docs/handoffs/TRIG-HW.md`. Every pass l
   the sear, never pulled on toward the break). Twin at 331 N, μ 0.30, stiffest accepted trigger spring: the least
   self-closing held position is **−0.53°** at the set point (−0.39° worst across the full Monte Carlo). Test 2b and test 9 still check it.
 - **If test 2b fails** (the trigger does not snap back at 331 N, or creeps on to a release): turn both bushes **7°
-  further down**, never past −1.0° of rest, then repeat test 5 first: go on only if the break at 517 N stays ≤ 4°
+  further down** (the table's fallback), never past −1.0° of rest or 45° of turn, then repeat test 5 first: go on only if the break at 517 N stays ≤ 4°
   (2.0 mm at the groove) and the pull ≤ 45 N; then tests 2b and 1. If it still fails, or the break passes 4°, stop and
   report.
-- Before SEAR-BUSH (Ø6 tire): set point 12° down (rest −0.33°), never more than 25° down (TRIG-HOLD). Those numbers do
-  not apply to the Ø7 bush: at −0.33° its pull floor falls under 15 N.
+- Before SEAR-BUSH (Ø6 tire): set point 12° down (rest −0.33°), never more than 25° down (rest −0.67°, TRIG-HOLD;
+  PINS-SIMPLE's table gave them for e 0.17-0.23). Those numbers do not apply to the Ø7 bush: at −0.33° its pull floor
+  falls under 15 N.
 
 ## 4. Bench tests (rig: trigger module clamped, short steel cable in the string groove, ratchet strap through a 100–300 kg crane scale; padding, out of the cable line, eye protection)
 ~~**Start at 100 N, then 300 N, then 517 N.** The release kicks the nut and the sear into their stops; look at both stop pins after each step (see TRIG-HW §7).~~

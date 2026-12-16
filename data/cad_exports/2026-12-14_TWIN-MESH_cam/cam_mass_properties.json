@@ -1,0 +1,84 @@
+{
+ "format": "TWIN-MESH cam mass record (the fields px2_twin.twin.build.cam_mass_overrides reads, in TWIN-1C's layout): mass_g, material, density, volume and part_frame com_mm / I_axle_gmm2 (inertia about the part z axis through the origin = the axle bore). No full inertia tensor: the 12-13 read measured Izz about the axle only",
+ "units": {
+  "mass": "g",
+  "length": "mm",
+  "inertia": "g*mm^2"
+ },
+ "source": {
+  "task": "TWIN-MESH",
+  "date": "2026-12-14",
+  "cad": "LeftCam.SLDPRT / MirrorLeftCam.SLDPRT after FE-1212's 12-13 edit (Gabriel approved, in his CAD). I_axle and CoM: data/cad_snapshots/2026-12-13_FE-1212_LeftCam.json (SolidWorks mass properties, FE-1212). Mass, volume, material, CoM cross-check: cad_sync records 2026-12-14_cadtouch and 2026-12-14_safesource (read-only SolidWorks, identical for both cams)",
+  "provenance": {
+   "geometry": "CAD",
+   "mass_com_inertia": "assumed",
+   "density": "assumed",
+   "note": "CAD volume x SolidWorks database density (7075-T6 2.81 g/cm3); nothing weighed"
+  },
+  "replaces": "data/cad_exports/2026-12-04_TWIN-1C_cam/cam_mass_properties.json (17.3395 g, I_axle 6556.898 g mm2) in p2_pick and p2_sized"
+ },
+ "components": {
+  "A. Cam-1/LeftCam-1": {
+   "file": "Components/LeftCam.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "group": "cam_left",
+   "mass_g": 17.535464,
+   "material": "7075-T6 (SN)",
+   "density_g_cm3": 2.81,
+   "volume_mm3": 6240.3788,
+   "part_frame": {
+    "com_mm": [
+     -6.9024,
+     1.71577,
+     0.80081
+    ],
+    "I_axle_gmm2": 6568.546,
+    "I_axle_source": "FE-1212 read of LeftCam (izz about part z through the origin)",
+    "Izz_com_gmm2_derived": 5681.48,
+    "radius_of_gyration_axle_mm": 19.354,
+    "com_xy_from_axle_mm": 7.1125
+   },
+   "was_TWIN-1C": {
+    "mass_g": 17.33954,
+    "I_axle_gmm2": 6556.898,
+    "com_mm": [
+     -6.42294,
+     1.37997,
+     0.75833
+    ]
+   }
+  },
+  "MirrorA. Cam-3/MirrorLeftCam-1": {
+   "file": "Components/MirrorLeftCam.SLDPRT",
+   "ref_config": "Default",
+   "kind": "part",
+   "group": "cam_right",
+   "mass_g": 17.535445,
+   "material": "7075-T6 (SN)",
+   "density_g_cm3": 2.81,
+   "volume_mm3": 6240.3717,
+   "part_frame": {
+    "com_mm": [
+     -6.90239,
+     1.71576,
+     -0.80081
+    ],
+    "I_axle_gmm2": 6568.546,
+    "I_axle_source": "LeftCam's value: the derived mirror, volume equal to 1.1e-6",
+    "Izz_com_gmm2_derived": 5681.484,
+    "radius_of_gyration_axle_mm": 19.354,
+    "com_xy_from_axle_mm": 7.1124
+   },
+   "was_TWIN-1C": {
+    "mass_g": 17.339518,
+    "I_axle_gmm2": 6556.893,
+    "com_mm": [
+     -6.42294,
+     1.37996,
+     -0.75833
+    ]
+   }
+  }
+ }
+}

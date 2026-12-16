@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "PlateArm_ M#1",
- "mesh_set": "px2_2026-12-12",
- "glb_sha256": "eaccb1adf0314ff3a39e92401973b271e44c9fdecb1e9a80af64b8e5128b2ebb",
+ "mesh_set": "px2_2026-12-14",
+ "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
  "n_vertices": 3191,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "b09a674bf729fca896952028e101677b532ffb86a2ff628bd3c724769e132429",
+ "vertices_sha256": "2e646059818387b1af050950e46ad8d5f01deeeb56410ea1b45ac0e77a2ecaf4",
  "load_case": "latched_hand_peak_E40_cock",
  "case_group": "latched",
  "load_applied": "midarm pull C/2 217.6 N, hand 52.7 N per plate; E40 hand peak",
@@ -58,7 +58,7 @@
   "twin_at_B": [
    -134.589,
    -12.925,
-   -1.394
+   -1.393
   ],
   "sampling": "vertex",
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
@@ -68,7 +68,7 @@
   "at_B": [
    -134.589,
    -12.925,
-   -1.394
+   -1.393
   ],
   "note": "highest vertex anywhere: may sit at a held hole or a load patch (model artefact)"
  },
@@ -86,7 +86,7 @@
   "peak_value_diff_pct": -3.71,
   "peak_value_within_5pct": true,
   "peak_projected_to_vertex": false,
-  "n_matching_points": 138,
+  "n_matching_points": 140,
   "n_surface_points": 2540,
   "max_rel_diff_pct": 1.77,
   "p95_rel_diff_pct": 1.71,

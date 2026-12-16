@@ -12,7 +12,7 @@ What it does to ``px2_twin/web/3d/twin/partmap_<mesh>.json`` (nothing else in th
   ``cushion_closer``, by the carriage pin nearest their mesh centroid (rear pin = carriage origin, front pin and
   closer rod at the build design's carriage.dx, zF - zR and carriage.closer_rod_C, placed with the carriage cad_pose);
 - each part's ``cad_pose``: origin = that pin's centre in the mesh, angle = the long axis of the oblong in the mesh
-  (principal axis of its vertices in XZ), the end of the axis taken that lies nearest the slot's forward tangent at
+  (principal axis of its surface in XZ, area-weighted), the end of the axis taken that lies nearest the slot's forward tangent at
   the CAD pose (mod 180 deg, so a stadium is not drawn turned end for end): rear +X; front the clockwise tangent of
   the stow arc (stow.arc_centre_x_B, zF - Rc); closer the direction of the closer rod's path at the CAD pose;
 - ``ride_with: "carriage"``: a viewer whose answer has no cushion pose (an answer without the display layer) moves
@@ -101,11 +101,15 @@ def patch(pm: dict, mesh_id: str, build: str) -> dict:
         tf, g = sc.graph[n]
         m = sc.geometry[g].copy()
         m.apply_transform(tf)
-        xz = np.asarray(m.vertices)[:, [0, 2]]
-        cen = xz.mean(axis=0)
+        # surface-area weighted (TWIN-MESH 12-14): the vertex mean / PCA leaned with the mesher's vertex density (the
+        # gmsh set put the closer cushion's axis 5.9 deg off the cascadio set's); triangle centres weighted by area
+        # give the same axis on any triangulation of the same surface
+        xz = np.asarray(m.triangles_center)[:, [0, 2]]
+        wa = np.asarray(m.area_faces)
+        cen = (xz * wa[:, None]).sum(axis=0) / wa.sum()
         pin = min(pins, key=lambda q: math.dist(pins[q], cen))
         X = xz - cen
-        w, v = np.linalg.eigh(X.T @ X)
+        w, v = np.linalg.eigh((X * wa[:, None]).T @ X)
         a = math.degrees(math.atan2(v[1, -1], v[0, -1]))
         a = min((a, a + 180.0, a - 180.0, a + 360.0, a - 360.0), key=lambda b: abs(((b - tangent[pin]) + 180) % 360 - 180))
         a = tangent[pin] + (((a - tangent[pin]) + 180) % 360 - 180)
@@ -123,7 +127,7 @@ def patch(pm: dict, mesh_id: str, build: str) -> dict:
             "cad_pose": {"origin_B": [_r(pins[pin][0]), 0.0, _r(pins[pin][1])], "axis_B": AXIS_XZ,
                          "angle_deg": _r(float(np.mean(angs)))},
             "method": ("TWIN-COCK (tools/twin_cushions.py): origin = the carriage's " + pin + " pin placed with the "
-                       "carriage cad_pose; angle = long axis of the oblong's mesh vertices in XZ (mean over the nodes), "
+                       "carriage cad_pose; angle = long axis of the oblong's mesh surface in XZ (area-weighted, mean over the nodes), "
                        "the end nearest the slot's forward tangent"),
             "reference_points": [{"point": f"{n} long axis", "feature": n, "angle_deg": _r(a),
                                   "slot_tangent_deg": _r(tangent[pin]), "off_tangent_deg": _r(a - tangent[pin]),

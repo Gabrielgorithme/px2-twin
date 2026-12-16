@@ -84,7 +84,8 @@ def clip_to_twin(s: dict, twin_mesh) -> dict:
 
 def target_list(entry: dict) -> list[tuple]:
     """(part, mirror_y, mirror_z, mirror_y0, translate_B), exactly as twin.export_all builds them."""
-    out = [(entry["part"], bool(entry.get("mirror_y", False)), entry.get("mirror_z"),
+    # "twin_part" (TWIN-MESH): the twin node a renumbered occurrence's field goes on, as in twin.export_all.
+    out = [(entry.get("twin_part", entry["part"]), bool(entry.get("mirror_y", False)), entry.get("mirror_z"),
             float(entry.get("mirror_y0", 0.0)), entry.get("translate_B"))]
     for mp in entry.get("mirror_parts", []):
         if isinstance(mp, str):

@@ -2,11 +2,11 @@
  "format": "px2.fe_field",
  "version": "1.1",
  "part": "PlateSliderV3_M#1",
- "mesh_set": "px2_2026-12-12",
- "glb_sha256": "eaccb1adf0314ff3a39e92401973b271e44c9fdecb1e9a80af64b8e5128b2ebb",
+ "mesh_set": "px2_2026-12-14",
+ "glb_sha256": "c1e010cb11e4662aea150a4e99cdde17f53e3cb07201ad8a71373d6c56a2f6d6",
  "n_vertices": 2151,
  "vertex_order": "GLB primitive order (trimesh process=False), frame B",
- "vertices_sha256": "3ed8d0fc3c0924cd2a8274969356d0a783024b7249c0ef83242ef26dcc768922",
+ "vertices_sha256": "3d4d600e64d20150269532239f66dd2b32befb0d04a045571d66605e62bd3903",
  "load_case": "latched_rear_stop_E40_cock",
  "case_group": "latched",
  "load_applied": "tooth seat Fx 221.4 N forward, Fy 197.5 N inward per side; E40 rear stop",
@@ -108,7 +108,7 @@
   "note": "the peak the solve reports (inside its peak_in window, away from held faces and not_converged singularities); colour scales should use it"
  },
  "part_max": {
-  "vm_MPa": 436.59,
+  "vm_MPa": 436.57,
   "at_B": [
    3.617,
    -8.1,

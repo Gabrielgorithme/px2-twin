@@ -59,3 +59,12 @@ check warns about is never drawn. Draw that stretch from the data that already e
 - Speed: a new bolt mass takes 8.6 s uncached. Improve it only if it's easy and safe; otherwise note it.
 
 Hand in `docs/handoffs/TWIN-REVIEW-FIX.md`: a plain summary first, then `## Decisions`.
+
+## Coordinator 12-16: remove TWIN-MESH's temporary cam exemptions (Gabriel: "it must be fixed eventually")
+TWIN-MESH merged the 12-14 mesh with Gabriel's temporary approvals (12-16). This task must undo every cam one, after
+swapping in FE-1212's stress solved on the edited cam:
+1. LeftCam / MirrorLeftCam out of KNOWN_GEOMETRY_DIFF (test_view_mesh p50 line back to all parts).
+2. The 'approximate' tags on FE-CAM latched_E35_p2_sized and shot_154gr_E35_p2_sized removed, and their caveat marker.
+3. The one line in tools/fe/test_fe.py (~205) that reads the 'approximate' mark on mirrored copies removed.
+All three checks must then pass unchanged (minimum 20 matching nodes, p50 0.01 mm). Old vs new in the handoff. The limb
+exemption is LIMB-PATH's to remove (it replaced LIMB-RESHAPE-CHK, 12-16).
