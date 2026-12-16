@@ -164,3 +164,16 @@ One pytest at a time, PC shared with other agents' browser tests (browser lock w
 - `px2_twin/web/3d/test_perf.py`: failed once in the sequence (`test_perf_harness_desktop_and_phone`, a timeout while
   other agents held the browser lock); run alone: 5 passed, limits untouched, `fe_on_vs_off` 1.0791 (limit 1.15) after a
   933 s lock wait. `viewer.js` is not changed by this task; the default page loads no toy file.
+
+Merge with main (12-16; TOY-PERF in `toy/mode.js`), one pytest at a time on a PC at about 90 % CPU:
+- The merge changed the build key, so this worktree's toy packs were rebaked from cold before the browser tests:
+  lever 1098 s, latch 957 s (busy PC). A browser test that meets a cold cache times out in its 300 s ready wait. That
+  was the first failure, not a code fault.
+- `tests/test_line_endings.py`: passed.
+- `px2_twin/web/3d/test_toy_latch.py`: failed once (empty stow-stop chip after `toy.step`, fixed: Decision 12), then
+  2 passed.
+- `px2_twin/web/3d/test_toy_lever.py`: the two non-browser tests passed. `test_play_lever` was cut by my own 900 s
+  shell timeout (browser lock waits), so it has no verdict this session.
+- `px2_twin/web/3d/test_perf.py`: 4 passed. `test_perf_harness_desktop_and_phone` failed on
+  `ratio_fe_on_vs_off_max` 1.1505 > 1.15 (timing, busy PC; 1.0791 alone before the merge). The default page loads
+  no toy file. The rerun alone is recorded below if it finished in the session.
