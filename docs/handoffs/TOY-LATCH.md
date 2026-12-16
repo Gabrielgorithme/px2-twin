@@ -137,6 +137,11 @@ dropped at the teeth release after 13.1 ms. 1.166 J reaches the stow stop after 
 10. **"closing" chip:** closing while the carriage is inside the closer's reach (5.6 mm) on a stroke that got there.
     A first version flipped it on every small reversal of the hand (seen as repeated `latch_closing` events).
 11. **Events are cleared on Reset** (the latch's, like the lever's already were).
+12. **Merge with TOY-PERF (12-16).** `toy/mode.js` keeps TOY-PERF's frame: stages timed (`perf.time`), the fast
+    `applyLive` path, every read-out written at the 10 Hz tick. The latch's work (latch view, bow held on the nut,
+    hand-over share) runs inside the `toy.live` stage. The latch and holder chips and the "≈" marker are written at the
+    tick with the other chips. A forced render (teleport, test step, reset) still writes them at once. Alternative
+    rejected: writing the latch chips every frame, which would undo TOY-PERF's DOM budget.
 
 ## Physics cost
 
