@@ -510,12 +510,72 @@ real tagged limb/cam fields and stops at the guard before measuring anything.
    has none, and run the same steps there. It is a change to a check, and Gabriel's last two answers said "if another
    check fails, stop again", so it is his word. Once TWIN-REVIEW-FIX removes the cam marks, sample 100 is clean again.
 
+## Session 13 (12-16, 11:00): Gabriel's "Ok for temporary measures" applied to the marker self-check
+Gabriel 12-16: "Ok for temporary measures like this if you judge them useful and don't affect the final product";
+coordinator judged (a) useful. `git merge main` first (TOY-* files): no conflict.
+
+| Step | Result | Label |
+|---|---|---|
+| `px2_twin/web/3d/ws_v/a/acc_check.js`: if the active FE part at sample 100 already carries a real mark, step the sample until the active FE part has none, record it in `res.sample`, run every step unchanged there | `test_va_black.py::test_accuracy_tag` (run alone after warming both builds) **passes**: sample 100's part is the tagged cam, the check moved to **sample 112, TopCylLimbRetainer#1** (3 fields test-tagged, 7 test marks, elements 2869 → 2876 → 2869, real marks unchanged) | measured (DOM counts) |
+
+`test_va_black.py` is unchanged: every assertion, the counts and the "already tagged" guard stay. Only the part the check
+works on moves. The change touches a test helper and nothing the twin shows, so it does not affect the final product.
+**TWIN-REVIEW-FIX removes it** with both cam marks (then sample 100 is clean again).
+
+The diff Gabriel asked to see:
+```diff
+diff --git a/px2_twin/web/3d/ws_v/a/acc_check.js b/px2_twin/web/3d/ws_v/a/acc_check.js
+index b1e509c8..9f62a709 100644
+--- a/px2_twin/web/3d/ws_v/a/acc_check.js
++++ b/px2_twin/web/3d/ws_v/a/acc_check.js
+@@ -27,6 +27,7 @@ export async function runAccCheck() {
+   V.setSample(100);
+   // the catalog is read once at boot (viewer.js loadCatalog), before the FE colours are shown: after a swap, show the
+   // FE colours afresh (effort, then FE) and move the sample, as a fresh visit would draw them
++  let sample = 100;
+   const settle = async () => {
+     document.querySelector('#va-colour [data-colour="effort"]')?.click();
+     await wait(200);
+@@ -35,12 +36,27 @@ export async function runAccCheck() {
+       await wait(50);
+       if (Object.values(fe.state).some((x) => x.kind === "fe")) break;
+     }
+-    V.setSample(101); await wait(150); V.setSample(100);
++    V.setSample(sample + 1); await wait(150); V.setSample(sample);
+     V.refreshEffort?.();
+     await wait(400);
+   };
+   await settle();
+-  const entry = fe.activeEntry(100, S.payload);
++  let entry = fe.activeEntry(sample, S.payload);
++  // TEMPORARY (Gabriel 12-16: "Ok for temporary measures like this if you judge them useful and don't affect the final
++  // product"; TWIN-MESH): while the cam carries its real "approximate"/"caveat" mark (FE-CAM's pre-edit solves), the
++  // part active at sample 100 is already tagged; step along the animation to the next sample whose active FE part has
++  // no real mark and run every step below there, unchanged. REMOVE IN TWIN-REVIEW-FIX, together with the cam marks.
++  const realTagged = (part) => (fe.catalog?.fields || []).some((f) => f.part === part && f.accuracy);
++  const nFrames = S.contract?.frames?.length || 0;
++  for (let k = 101; k < nFrames - 1 && realTagged(entry?.summary?.part); k++) {
++    sample = k;
++    V.setSample(sample); await wait(60);
++    V.refreshEffort?.();
++    entry = fe.activeEntry(sample, S.payload);
++  }
++  if (sample !== 100) await settle();
++  entry = fe.activeEntry(sample, S.payload);
++  res.sample = sample;
+   res.part = entry?.summary?.part || null;
+   res.entry_kind = entry?.kind || null;
+   if (!res.part) return { pass: false, error: "no active FE entry", ...res };
+```
+
+### Decisions (session 13)
+33. **Step along the animation instead of choosing a fixed part.** A fixed name would break when the FE catalog changes.
+   Stepping finds the next active part with no real mark, and the guard still stops the check if none exists.
+
 ## Next steps
-Waiting for Gabriel (session 12, `test_accuracy_tag`). If (a): in `px2_twin/web/3d/ws_v/a/acc_check.js`, when the part
-of `fe.activeEntry(100, ...)` has a real `accuracy` field, step the sample (`V.setSample(k)`, `settle()`) until the
-active FE part has none, record the sample in `res.sample`, run the unchanged steps there, and label the fallback
-TEMPORARY, remove in TWIN-REVIEW-FIX. Then run `px2_twin/web/3d/ws_v/a/test_va_black.py` alone (~4 min) and the
-targeted list. If (b): register FE-1212's edited-cam solves (keys 7d722f28235479d0, 134aaa058208425e,
-35d7c685ab2bace8; TWIN-REVIEW-FIX's work), which removes the cam marks and frees sample 100.
-Later tasks: `LIMB-RESHAPE-CHK` reverts the `test_fe_limb.py` lines and the FE-LIMB `accuracy` blocks; `TWIN-REVIEW-FIX`
-removes `FE_BODY_BEFORE_CAD_EDIT` and the FE-CAM `accuracy` blocks (both levels).
+None for this task. Later tasks: `LIMB-RESHAPE-CHK` reverts the `test_fe_limb.py` lines and the FE-LIMB `accuracy`
+blocks; `TWIN-REVIEW-FIX` removes `FE_BODY_BEFORE_CAD_EDIT`, the FE-CAM `accuracy` blocks (both levels), the
+`mirror_parts` line in `tools/fe/test_fe.py` and the sample stepping in `acc_check.js`.
+Note for whoever runs the browser tests on a busy PC: after a merge with main the build cache key changes; the cold
+p2_sized build took about 28 min (then 317 s more for its shot family and tables) and p2_pick 1514 s here (PC at 94-100 % CPU) and hit the fixture's 600 s
+warm timeout. Warming both first (`SERVICE.warm`, disk-cached in `scratch/twin_cache`) brought the fixture to 63 s.
