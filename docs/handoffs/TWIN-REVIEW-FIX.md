@@ -10,6 +10,11 @@
   are re-derived from that same solve. At the 154 gr shot on p2_sized both now say **334.3 MPa, 0.665 of yield**
   (was 0.83 Effort against 1.12 FE). The cam's worst converged spot (352.9 MPa, margin 1.43, floor-end corner) is a
   submodel result named in both source texts.
+- **Dry fire on the edited cam: the Effort row and the FE field are on different loads, and the cam yields.**
+  Effort's dry-fire cam row (430 MPa, margin 1.17) is linear scaling on the nominal dry-fire load (AS-SIZE hand check,
+  EA 300, Tp 858.4 N). The twin's dry-fire cam field is the audited DRY-PAST (b) load (EA 300, Tp 1757 N) solved
+  plastic (FE-1212, key 35d7c685): post root 559.8 MPa, PEEQ 1.2 %, **yielded**, as DRY-PAST found for every EA.
+  So "margin 1.17 in dry fire" is not a no-yield claim; the row's `valid_for` text now says this.
 - **All three of TWIN-MESH's temporary cam exemptions are gone** and the checks pass unchanged: the overlay position
   check (cam p50 **0.0019 mm**, limit 0.01; was 0.018-0.021), the 20-node FE check (**273-748** matching nodes; was
   11-14) and the marker self-check, which runs on the cam again.
@@ -111,6 +116,12 @@
    15-45 N"; 12-14 "the 15 N floor stays"). FAIL limits unchanged (above 70 N or zero). The result is shown as it is.
 10. **Duplicate colour switch: hidden by CSS on the main page only**, not deleted: Inspect's overlay checkboxes are the
    switches scripts and checks click (`overlays.js`), and the classic workstation still uses them.
+11. **Dry fire: the 430 MPa / 1.17 figure kept, with its load basis stated, not dropped and not re-loaded.** The
+   Effort dry-fire case feeds every part's rows from AS-SIZE's hand-check loads (Tp 858.4 N); switching the cam row
+   alone to DRY-PAST (b) would mix load bases across parts, and switching all is outside this task. The row's
+   `valid_for` text and the two tests' docstrings now name the 858.4 N basis and that at DRY-PAST (b) Tp 1757 N the
+   edited cam yields (559.8 MPa, PEEQ 1.2 %, the field the twin shows). Alternative: drop the figure; rejected, the
+   twin prints it, so it is better explained where it is printed.
 
 ## latch_convergence, with the unrounded numbers
 Read from the p2_sized build (`scratch/trf/warm.py`, which records what `_convergence_report` is given):
