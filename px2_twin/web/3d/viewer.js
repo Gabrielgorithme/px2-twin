@@ -1554,12 +1554,49 @@ async function playFrameTime(n) {
     toy.pause(false);
   }
 }
-async function enterPlay() {
-  if (window.PX2V.toy?.on) return window.PX2V.toy;
+// TOY-PLAY-FIX: one entry at a time (a second click while Play prepares joins the first instead of starting a second
+// Play), and a message from the click on: "Play: preparing…" (with the server's bake progress while the lever tables
+// are baked), removed when Play is on; a failure stays as a message until clicked. Nothing is shown before a click.
+let playEntering = null;
+function playMessage(text, isError = false) {
+  let m = $("toy-preparing");
+  if (!m) {
+    m = document.createElement("span");
+    m.id = "toy-preparing";
+    m.className = "badge";
+    m.setAttribute("role", "status");
+    m.style.marginLeft = "8px";
+    m.addEventListener("click", () => m.dataset.error === "1" && m.remove());
+    (document.querySelector("footer.timeline .ws-tl-row") || document.querySelector("footer.timeline") || document.body).append(m);
+  }
+  m.textContent = text;
+  m.dataset.error = isError ? "1" : "0";
+  m.title = isError ? "Play could not start (click to close)" : "Play mode is loading: the lever's tables come from the server";
+  m.style.cursor = isError ? "pointer" : "";
+  return m;
+}
+function enterPlay() {
+  if (window.PX2V.toy?.on) return Promise.resolve(window.PX2V.toy);
+  if (playEntering) return playEntering;
+  playMessage("Play: preparing…");
+  playEntering = enterPlayOnce()
+    .then((toy) => {
+      $("toy-preparing")?.remove();
+      return toy;
+    })
+    .catch((err) => {
+      playMessage(`Play: could not start: ${err.message || err}`, true);
+      throw err;
+    })
+    .finally(() => (playEntering = null));
+  return playEntering;
+}
+async function enterPlayOnce() {
   if (playback.playing) playback.pause();
   const { enterPlay: enter } = await import("./toy/mode.js");
   const toy = await enter({ S, host, canvas: renderer.domElement, camera, controls, pickAt, setU, applyLive, build: BUILD,
-    useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive(), setLiteRender, isSoftware: () => isSoftwareRenderer(renderer) });
+    useLive: (p) => S.anim.useLive(p), endLive: () => S.anim.endLive(), setLiteRender, isSoftware: () => isSoftwareRenderer(renderer),
+    progress: (text) => playMessage(text) });
   Object.assign(window.PX2V, {
     toy, applyLive,
     renderNow: drawNow, // TOY-PERF: a render now (tests, frameTime)

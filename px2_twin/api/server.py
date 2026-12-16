@@ -31,7 +31,15 @@ async def _lifespan(_app: FastAPI):
         from px2_twin.twin.service import SERVICE
 
         SERVICE.warm_in_background(DEFAULT_BUILD)
+        if os.environ.get("PX2_TOY_WARM", "1") != "0":
+            # TOY-PLAY-FIX: the lever pack (~14 min cold) is baked once per build, in a child process, after the twin
+            from px2_twin.api.toy_bake import BAKER
+
+            BAKER.warm_after(SERVICE, DEFAULT_BUILD)
     yield
+    from px2_twin.api.toy_bake import BAKER
+
+    BAKER.stop()
     # TOY-SHOT-REF: the background bolt grid stops with the server (between two bolts)
     from px2_twin.twin import toy_shot_pack
 
@@ -272,6 +280,15 @@ def twin_toy_pack(build: str = DEFAULT_BUILD, part: str = "cocking", bolt_gr: st
     from px2_twin.twin.toy_pack import ToyPackRefused, get_pack
 
     try:
+        from px2_twin.api.toy_bake import BACKGROUND_PARTS, BAKER
+
+        if part in BACKGROUND_PARTS:
+            # TOY-PLAY-FIX: never baked inside a request; 202 while the single background bake runs
+            st = BAKER.ensure(build, part)
+            if st["status"] == "failed":
+                raise HTTPException(status_code=500, detail=f"toy pack {part} for {build}: {st.get('error')}")
+            if st["status"] != "ready":
+                return JSONResponse(status_code=202, content=st)
         return get_pack(build, part)
     except ToyPackRefused as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc

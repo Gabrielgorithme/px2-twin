@@ -43,10 +43,33 @@ const NOTE_STOP = `The stop itself is not modelled: the lever arrives at the sto
   stop, speed set to zero). The energy it arrives with is shown; where it goes (the stop's give, a rebound, the load on
   the parts) is not computed here. TOY-STOP studies that load separately.`;
 
-async function getJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res.json();
+// TOY-PLAY-FIX: a pack the server bakes in the background answers 202 {status: "baking", elapsed_s, expected_s,
+// retry_after_s} until it is on disk: ask again, say how far it is (progress), and give up with a clear error after
+// PACK_WAIT_S (or twice the expected bake time, if longer). A failed bake answers 500 with its reason.
+export const PACK_WAIT_S = 1800;
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+async function getPack(url, what, progress = () => {}) {
+  const t0 = performance.now();
+  for (;;) {
+    const res = await fetch(url);
+    if (res.status !== 202) {
+      if (!res.ok) {
+        let why = `HTTP ${res.status}`;
+        try {
+          why = (await res.json()).detail || why;
+        } catch (_) { /* not JSON */ }
+        throw new Error(`the ${what} tables: ${why}`);
+      }
+      return res.json();
+    }
+    const st = await res.json();
+    const waited = (performance.now() - t0) / 1000;
+    const limit = Math.max(PACK_WAIT_S, 2 * (st.expected_s || 0));
+    if (waited > limit) throw new Error(`the ${what} tables were still being baked after ${mmss(waited)} (server: ${st.by || "?"})`);
+    const el = st.elapsed_s ?? waited;
+    progress(`Play: preparing… baking the ${what} tables on the server (once per build): ${mmss(el)}${st.expected_s ? ` of about ${mmss(st.expected_s)}` : ""}`);
+    await new Promise((r) => setTimeout(r, 1000 * Math.min(10, Math.max(0.5, st.retry_after_s || 2))));
+  }
 }
 
 // api: { S, host, canvas, camera, controls, pickAt, draw, setU, applyLive, useLive, endLive, build }
@@ -54,7 +77,8 @@ export async function enterPlay(api) {
   const { S } = api;
   if (S.contract?.kind !== "v1" || !S.payload?.samples?.length) throw new Error("Play needs the build's contract v1 timeline");
   const b = encodeURIComponent(api.build || "");
-  const [pack, lpack] = await Promise.all([getJson(`/api/twin/toy_pack?build=${b}&part=cocking`), getJson(`/api/twin/toy_pack?build=${b}&part=lever`)]);
+  const progress = api.progress || (() => {});
+  const [pack, lpack] = await Promise.all([getPack(`/api/twin/toy_pack?build=${b}&part=cocking`, "cocking", progress), getPack(`/api/twin/toy_pack?build=${b}&part=lever`, "lever", progress)]);
   const lever = pack.manifest.lever;
   const linkage = makeLinkage(lever, pack.tables.stow);
   const P = leverTables(lpack);
@@ -332,7 +356,11 @@ export async function enterPlay(api) {
       reach.start = reach.min = reach.max = core.state.parts.lever.x;
       return core.state.parts.lever.x;
     },
-    onTarget: (t) => (loop.pending = t),
+    // TOY-PLAY-FIX: a pointer target that is not a finite angle (a ray from a canvas of zero size, a degenerate camera)
+    // is dropped: it would make the hand torque, then the lever angle, NaN until a Reset
+    onTarget: (t) => {
+      if (Number.isFinite(t)) loop.pending = t;
+    },
     onRelease: () => {
       // The hand lets go where it last was: a move not yet taken by a frame becomes the target of one last held
       // substep (also when the grab itself is still queued: the gesture ended before any frame ran), then the
