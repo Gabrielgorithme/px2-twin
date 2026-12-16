@@ -1,18 +1,23 @@
-# SEAR-BUSH: the sear roller becomes a stock DIN 179 drill bush (sessions 1-3, 2026-12-16)
+# SEAR-BUSH: the sear roller becomes a stock DIN 179 drill bush (sessions 1-4, 2026-12-16)
 
 ## Plain summary (for Gabriel)
-**The study is done, every gate passes, the design is in your CAD (session 2, saved) and the twin has re-read it
-(session 3).** The backup is `_backups\PX2_backup_2026-12-16_SEAR-BUSH_run2_round2.zip` (checked; this session's
-`..._round4.zip` holds the saved files too). Each file and dimension is listed in `docs/cad/SEAR-BUSH.md`.
+**The study is done, every gate passes, the design is in your CAD (session 2, saved), the twin has re-read it
+(session 3), and your answer (a) on the eccentric bush is applied (session 4).** The backup is
+`_backups\PX2_backup_2026-12-16_SEAR-BUSH_run2_round2.zip` (checked; session 3's `..._round4.zip` holds the saved files
+too, and `..._round5.zip`, checked, is the one from before the bush notch). Each file and dimension is listed in
+`docs/cad/SEAR-BUSH.md`.
 - **Re-read (session 3):** SolidWorks had been restarted, so the 13 rebuild-only documents were dropped unsaved. PX2
   rebuilds with nothing in What's Wrong, the CAD matches the latch twin's spec (axle 0.0001 mm off), and the latch rows
   and the Monte Carlo on that as-built geometry pass with the same margins (§3, §4).
-- **One question for you:** the safety's detent wire sits on the eccentric bushes' rim once the bushes are turned for
-  the new rest (Next steps 1). It changes a part's shape, so it is your call.
+- **Your answer (a), session 4:** the eccentric bush's notch under the safety's detent wire is now a 40° fan: the old
+  1.0 × 0.8 notch swept over 0 to 40° of bush turn. Same 7075 part, same set-up, only that part saved. In the CAD the
+  wire now clears the bush from −4° to +45° of turn (before: −4° to +6°), and it still bears on the bolt at every
+  setting (§10).
 
 **Found while applying it:**
 - The trigger halves' roller pocket had to be regenerated: the Ø7 bush hit the pocket cut for the Ø6 tire.
-- The detent wire sits on the eccentric bush's rim once the bush is turned for the new rest.
+- The detent wire sits on the eccentric bush's rim once the bush is turned for the new rest (fixed in session 4 by
+  your answer (a), §10).
 - In the CAD the rest needs the bushes 22.8° down, not 30°.
 
 **What you buy and do:**
@@ -57,7 +62,7 @@
 | Axle at the real 408 N (pin_fatigue 700 MPa) | 309 MPa | 561 MPa (u 0.80) (hand) |
 | Sear cheek tails that now carry the roller (Sy 655) | (centre plate) | 170 MPa (u 0.26) with session 1's R2.5 lug; **187 MPa (u 0.29)** with the R2.0 lug as built (hand) |
 | Trigger neck at 600 N μ 0.30 (FE-TRIG's peak, Sy 503) | 200–213 MPa (u 0.40–0.42, FE) | 225–240 MPa (u 0.45–0.48): FE-TRIG scaled by the block load 427.7 N, section unchanged (hand) |
-| 3D interference, sear −34…+4.8° and trigger sweep (CAD) | — | roller vs trigger halves 7.48 mm³ each with the old pocket, **none** after the re-cut; close stop at +4.70…4.75° (design 4.77); detent wire on the turned bush 0.36 mm³ (**open: question to Gabriel**, Next steps 1) |
+| 3D interference, sear −34…+4.8° and trigger sweep (CAD) | — | roller vs trigger halves 7.48 mm³ each with the old pocket, **none** after the re-cut; close stop at +4.70…4.75° (design 4.77); detent wire on the turned bush 0.36 mm³ with the old notch; **none from −4° to +45° of bush turn** with the 40° notch (session 4, §10) |
 
 **What the new design costs:** 0.7° less hold (still more than twice the 2° rule), a stiffer-loaded but passing Ø2
 axle, one garage cut, and a deeper lobe trim. **What it gains:** every hardened part is bought, no needle grinding, a
@@ -241,7 +246,7 @@ same models at the twin's 375.9 N, so they sit about 1 % under TRIG-NOBLOCK's, w
   - Trigger rest: first contact with the stop bolt at −0.805° (bushes 22.8°). Overtravel stop at about +19.86°:
     inside TRIG-HW's absolute 18.92–22.09° band and above its ≥ 18° rule (re-cock 17.52°), and above the pocket's 16°
     sweep (session 3 check of the session 2 number).
-  - Open: the detent wire on the turned bush's rim, 0.31 + 0.04 mm³ (Next steps).
+  - The detent wire on the turned bush's rim, 0.31 + 0.04 mm³ at 22.8°: fixed in session 4 by the 40° notch (§10).
   - Only pre-existing or designed overlaps remain: screw threads, the TPU sleeve, the spring leg's preload and the
     nose dowel.
 
@@ -306,6 +311,47 @@ same models at the twin's 375.9 N, so they sit about 1 % under TRIG-NOBLOCK's, w
   pull ≤ 34.8 N (45). At the real 331 N μ 0.30 the draws break at 3.65–4.25° (information, as in §3). No rule fails
   on any draw at the design loads. The margin is 0.205°, as session 2's hand estimate for the R2.0 lug said (0.20°).
 - **Rest −1.0° (TRIG-HW's cap, for the bench sheet):** nominal parts, 517 N: hold −5.06°, break 3.23° (μ 0.05) / 3.58° (μ 0.30), pull 18.5-30.5 N, R3 0.923, R1 1.583, no rule fails. Adding the as-built Monte Carlo's worst creep spread and the nut face (+0.42°) gives about 4.00° at the worst build.
+
+## 10. The eccentric bush's notch: Gabriel's answer (a) (session 4)
+Gabriel 12-16: "a" to "its notch becomes a curved slot covering 0 to 40 deg, so the safety's detent wire stays clear
+wherever the trigger rest is set". Applied to `EccentricBush` (one part for both bushes) after checking
+`_backups\PX2_backup_2026-12-16_SEAR-BUSH_run2_round5.zip` (231 entries, testzip OK, holds the bush as it was). Only that
+part was saved. Every dimension and number: `docs/cad/SEAR-BUSH.md`, session 4.
+- **The new notch is the old 1.0 × 0.8 band swept 40° about the bush axis**: every place the old notch passes while the
+  bush turns from 0 to 40° down. Same 0.8 depth from the outer face, same 7075 part, cut from the face in the same
+  set-up (seen along the bush axis it has no internal corner: flat_mill_check 0 items). A blunt 140° tooth of rim stays
+  between the band's two outer edges. Volume 138.093 → 134.660 mm³ (−0.010 g). The sketch stays fully defined.
+- **Only the band the wire meets is swept.** On the +y (wire) side the bush fits one way only (notched face out, index
+  mark on the offset side), so that band is always the top one there. The other band is the top one only on the −y
+  bush, which has no wire.
+- **Old vs new** (CAD geometry; the new notch from the CAD's interference check, the old one from
+  `docs/sear_bush/notch_sweep.py`, a numeric model of the same geometry that matches the CAD's volumes to 0.001 mm³):
+
+| Bush turn down | What it is | Wire on bush, old notch (mm³) | Wire on bush, new notch (mm³) | Wire on bolt, either notch (mm³) |
+|---|---|---|---|---|
+| 0° | rest 0 by TRIG-HW's formula | 0 | 0 | 0.090 |
+| 10° | | 0.040 | 0 | 0.064 |
+| 12° | TRIG-HOLD's setting (rest −0.33°) | 0.087 | 0 | — |
+| 22.8° | **the set point in the CAD** (rest −0.80°) | 0.357 (CAD 0.356) | 0 | 0.038 |
+| 30° | the set point by TRIG-HW's formula (30.3°) | 0.446 | 0 | 0.026 |
+| 40° | TRIG-HW's cap (39°, rest −1.0°) | 0.507 | 0 | 0.014 |
+| **Clear range** | | −4° … +6° (touches at −5° and 6.2°) | **−4° … +45°** (touches at −5° and 46°) | on the bolt at every angle |
+
+- **The wire on the bolt** is set by the bush turn, not by the notch: the bolt sits in the bush's bore, 0.20 off its
+  axis, so its V-groove moves 0.20 sin β away from the wire. The CAD's straight wire sits 0.204 − 0.20 sin β mm into
+  the groove (0.20 at 0°, 0.13 at 22.8°, 0.075 at 40°): it still bears on the bolt everywhere. The designed 0.10 mm³ is
+  the CAD at −4°; at the set point it is 0.038 mm³. On the real wire, with TRIG-HW's 0.5 mm preload (`assumed` linear),
+  the bolt moving away costs 0.078 mm of preload at 22.8° (−16 %), 0.10 at 30° (−20 %) and 0.13 at 40° (−26 %), against
+  0.042 (−8 %) at TRIG-HOLD's 12°: the Safe / Fire click gets a little softer, it is not lost. The bench sheet's step 6
+  now asks for the click.
+- **Load on the bush** (hand): the notch removes 0.8 of the 7.0 length over part of the rim. At TRIG-HW's 150 N yank
+  (667 N on the bolt, `assumed` shared equally by the two bushes) the bolt's bearing in the bore goes from 11.9 to
+  13.4 MPa if the notch sat right under the load (23.8 to 26.9 MPa if one bush took it all), against TRIG-HW's 250 MPa
+  for 7075: negligible. FE-KNOB's bush field (45 N overtravel, 6.1 MPa outside the masked notch corners) was solved on
+  the old notch and is left as it is (Decision 26).
+- **Not changed:** the bush's OD, bore, offset, length and pose (22.8°), the bolt, the wire, the plates, every latch
+  number of §3, §4 and §9 (no simulation reads the notch: `data/cad_sim_deps.json` probes the bush's cylinders and
+  position only).
 
 ## Decisions
 1. **Layout L2 (bush cut once to 6.0, cheeks as the fork) over L1 (8.0 bush as bought).**
@@ -386,30 +432,36 @@ same models at the twin's 375.9 N, so they sit about 1 % under TRIG-NOBLOCK's, w
     −0.33° the Ø7 bush's pull floor drops under 15 N, so leaving the old sheet would build a failing trigger. The sheet
     now gives the rest on the trigger (about 30° by the formula, 23° in the CAD) and TRIG-HW's −1.0° cap.
 22. **The detent wire is brought to Gabriel as a question, not decided** (coordinator note 12-16: it changes a part's
-    shape). See Next steps 1.
+    shape). Answered 12-16: (a), applied in session 4 (§10, Decisions 23-27).
+23. **The notch is the old band swept 40° (session 4).** Alternatives: the wire's footprint alone (it leaves a 0.2 mm
+    rim sliver beyond the wire's end), a second notch at the working angle (the bench sets the angle on the trigger, so
+    its place is known only to about ±5°), a plain half-moon step (removes more). The sweep keeps the old notch's
+    clearances to the wire (0.3 below, 0.2 above, the whole chord along it) at every angle from 0 to 40°, and is defined
+    by the old edges and one 40° angle.
+24. **Only the wire's band is swept; the other band stays as it was.** It is the top band only on the −y bush, where
+    there is no wire. Sweeping both would make the two fans meet at the bush's thick side and leave a 0.2 mm spike of
+    7075 at the bore edge. Gabriel: "nothing else changes".
+25. **The profile closes on R3.5 about the axis, outside the OD.** The old ±4 ends would cross the other band's
+    rectangle (two intersecting contours in one cut). R3.5 is 0.25 outside the OD and 0.21 clear of the other band.
+26. **No new FE for the bush.** The notch is a 0.8 mm face feature on a lightly loaded part (FE-KNOB: 6.1 MPa outside
+    the notch masks at 45 N; bearing 13.4 MPa by hand at the 150 N yank, against 250). FE-KNOB's field stays on the old mesh,
+    like the twin's bush mesh, until the next mesh export (Next steps 4).
+27. **The angle is dimensioned as the tooth's 140° (= 180° − 40°).** SolidWorks measures the angle between the two
+    joined edges; the 40° of turn is its supplement. The geometry and the full definition are the same.
 
-## Next steps (after session 3)
-Done in session 3: the twin re-read, the sims' inputs (`l2cad_*`), TRIG-HOLD's seven rows, STOPS-CAD's six cases and
-the Monte Carlo on the as-built geometry, the overtravel check, the trigger neck, the bench sheet, the shopping list
-flags and the Excel copy.
-1. **Gabriel: the detent wire against the turned bushes (question, the card in the session's result).**
-   - The eccentric bushes' rim notch lines up with the safety's detent wire only within about ±6° of the bushes'
-     nominal angle. The new rest needs them about 23° (CAD) to 30° (formula) down, so the wire lies on the rim: 0.31 +
-     0.04 mm³ of overlap in the CAD, and its push on the bolt falls (0.038 mm³ of overlap against a designed 0.10).
-   - TRIG-HOLD's 12° setting (0.19 mm³ at 16°) and TRIG-HW's ±90° range had the same conflict: this design makes it
-     larger, not new.
-   - Options: (a) lengthen each bush's notch into an arc that covers the usable range (0 to about 40° down, rest 0 to
-     −1.0°): the same 7075 part, the same set-up; (b) a second notch at the working angle: the bench sets the angle on
-     the trigger, so its place is not known to better than about ±5°; (c) re-bend the wire's leg, or move its groove
-     in the +y outer plate, so it clears the rim.
-   - Recommendation: (a). When he answers: edit EccentricBush's notch sketch (both bushes are one part), re-run the
-     interference over the bush range, save, and re-read.
-2. **Lock-pin wall 0.12 mm** (Decision 16): for SEAR-CHK.
-3. **cad_sync accept:** the task that re-validates the other flagged parts (plates, arm plates, Tensioner, LeftCam,
+## Next steps (after session 4)
+Done: the study (session 1), the CAD (session 2), the twin re-read, the sims' inputs (`l2cad_*`), TRIG-HOLD's seven
+rows, STOPS-CAD's six cases and the Monte Carlo on the as-built geometry (session 3), and Gabriel's answer (a): the
+eccentric bush's 40° notch, its interference sweep and a second re-read (session 4, §10). Nothing is open for this task.
+1. **Lock-pin wall 0.12 mm** (Decision 16): for SEAR-CHK.
+2. **cad_sync accept:** the task that re-validates the other flagged parts (plates, arm plates, Tensioner, LeftCam,
    LimbClampSpacer) reruns cad_sync, accepts the reference and commits its record. The sear group is re-validated by
-   §9's rows.
-4. **FE-TRIG:** no re-run needed for this task (§5: the neck section is unchanged and the scaled peak passes). The
+   §9's rows; the bush's cylinders and pose did not change in session 4.
+3. **FE-TRIG:** no re-run needed for this task (§5: the neck section is unchanged and the scaled peak passes). The
    regenerated pocket is the roller's clearance, not the block seat whose K-fillet FE-TRIG lists.
+4. **Twin meshes:** the twin's 3D meshes (newest set `px2_2026-12-12`) and FE-KNOB's bush field predate this task, so
+   they show the old sear, roller, trigger pocket and the straight bush notch until the next mesh export (the task of
+   step 2). No latch simulation reads those shapes.
 
 ## Files
 - `docs/sear_bush/bush_twin.py` (latch rows and Monte Carlo runner, `run` / `table` / `mcsum`), `bush_twin.json`,
@@ -418,6 +470,10 @@ flags and the Excel copy.
 - `docs/procurement/shopping_list.csv`, `screws_from_kits.csv`, `SHOPPING_LIST.md` (P22, P23, new P35 and K20, S9
   replaced, order E); the Excel copy regenerated (`make_xlsx.py`, every price checked)
 - Raw rows: `audit_out/sear_bush/rows.jsonl` (git-ignored)
+- Session 4 (bush notch): `docs/sear_bush/notch_sweep.py` → `notch_sweep.json` (wire against the old and new notch by
+  bush turn); `docs/cad/SEAR-BUSH.md` (session 4 section); `data/cad_snapshots/2026-12-16_SEAR-BUSH.json` (EccentricBush
+  and the sweep added); `docs/trigger_hw/bench_sheet.md` (step 6); record, guard and sweep logs in `audit_out/sear_bush/`
+  (git-ignored)
 - Session 3 (re-read): `docs/sear_bush/reread_check.py` → `reread_check.json`; `bush_twin.py` design key `l2cad_*`;
   `docs/trigger_hw/bench_sheet.md` (§2 steps 4 and 6, §3, tests 1 and 5); record and guard logs in
   `audit_out/sear_bush/` (git-ignored)

@@ -1,7 +1,7 @@
 {
  "task": "SEAR-BUSH",
  "date": "2026-12-16",
- "label": "measured from CAD (SolidWorks API) after the edits, session 2; design values from docs/sear_bush/ (simulated / hand)",
+ "label": "measured from CAD (SolidWorks API) after the edits, session 2; design values from docs/sear_bush/ (simulated / hand); session 4: EccentricBush notch (Gabriel 12-16 answer a), measured from CAD",
  "backup": {
   "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-16_SEAR-BUSH_run2_round2.zip",
   "entries": 226,
@@ -175,6 +175,21 @@
     9.421
    ],
    "edit": "derived from TriggerLeft (Stock feature TriggerLeft1): follows; same inventory_diff; 0 FAIL"
+  },
+  "EccentricBush": {
+   "file": "Components/EccentricBush.SLDPRT",
+   "material": "7075-T6 (SN)",
+   "volume_mm3": [
+    138.093,
+    134.66
+   ],
+   "mass_g": [
+    0.388,
+    0.378
+   ],
+   "edit": "session 4 (Gabriel 12-16, answer a): Sketch3 (Rim notches, blind 0.8 from the x 7 face): the -z band (Line5 Y -2.3, Line7 Y -1.3; the band EccentricBush-1 shows under the detent wire) swept 40 deg about the bush axis. Line6/Line8 (ends at X +-4) deleted; Line5 from T (0.8371, -2.3) to R3.5, Line7 from R3.5 to Q (0.4732, -1.3); new Line9 at D4 140 deg to Line5 (180 - 40), Line10 parallel to Line9, D6 1.0 from it, D9 1.3 from the axis; Arc1/Arc2 R3.5 (D10, equal) about the axis close the profile outside the OD. +z band (Line1-4, D1, D2, D3, D7) unchanged. Fully defined",
+   "checks": "inventory_diff: no item (plane faces 13 -> 14, edges 38 -> 41); flat_mill_check best axis x (bush axis): 0 items; part_check clean; mates untouched (Concentric71/72/73, Coincident136/137, Angle15/16 use the bore, OD, outer face and Top Plane)",
+   "sketch_frame": "Sketch3 (X, Y) = part (y, z), origin on the x 7 face; bore offset 0.20 toward part -y"
   }
  },
  "assembly": {
@@ -204,7 +219,7 @@
   "cocked_after_pocket": {
    "SearRoller vs trigger halves": "none",
    "pre-existing / designed": "TriggerLeft vs M3x6-1 8.097 (screw thread in the tap drill); StopDowel3x24-1 vs SearStopSleeve-1 3.869 (TPU sleeve on its dowel, fit); Sear vs SearSpring 0.104 (leg S1 preload, STOPS-CAD 'always' 0.09-0.92); Sear vs 3x10 Dowel-1 0.0019 (nose dowel in its hole)",
-   "new": "at the 22.8 deg bushes: DetentWire-1 vs EccentricBush-1 0.3121 + 0.0444 mm3, vs SafetyStopBolt-1 0.0381 (designed 0.10). Earlier: 26.22 deg 0.3514 + 0.0539 / 0.0321, 21.9 deg 0.2998 + 0.0415 / 0.0396; bush-1 alone at 0 deg none, 6.2 deg 0.0001, 16.2 deg 0.189. The wire leg at z 8.35 crosses the bush rim once the bush turns more than about 6 deg from the notch. Open item"
+   "new": "at the 22.8 deg bushes: DetentWire-1 vs EccentricBush-1 0.3121 + 0.0444 mm3, vs SafetyStopBolt-1 0.0381 (designed 0.10). Earlier: 26.22 deg 0.3514 + 0.0539 / 0.0321, 21.9 deg 0.2998 + 0.0415 / 0.0396; bush-1 alone at 0 deg none, 6.2 deg 0.0001, 16.2 deg 0.189. The wire leg at z 8.35 crosses the bush rim once the bush turns more than about 6 deg from the notch. Fixed in session 4 by the 40 deg notch (detent_sweep_session4)"
   },
   "close_stop": {
    "first_contact_deg": "between +4.70 (0) and +4.75 (0.00064 mm3); design +4.768",
@@ -212,7 +227,87 @@
   },
   "opening_stop": "first contact between -33.9 (0) and -34.0 (0.185 mm3); spec -33.9 +-0.5",
   "fired_overtravel": "sear -34 / trigger +20.51: no sear-trigger contact. Overtravel stop (TriggerLeft vs SafetyStopBolt) at 22.8 deg bushes: +19.80 none, +20.00 0.0537, +20.20 0.208, +20.51 0.552 mm3, first contact about +19.86 deg (it was past 20.51 at the nominal bush angle; still above the pocket sweep's 16 deg). TriggerPlunger vs bolt 10.34 (plunger compressed in its bore: locked to the trigger in the CAD)",
-  "static_release_combinations": "sear 0 / -5 / -10 / -20 / -34 with the trigger held at +3.4 or at rest put the roller through the steel block (5.7-26 mm3): not reachable poses (the roller drives the trigger forward on the release arc); the coupled release path is the twin's 2D check, which the regenerated pocket reproduces within 0.010 mm"
+  "static_release_combinations": "sear 0 / -5 / -10 / -20 / -34 with the trigger held at +3.4 or at rest put the roller through the steel block (5.7-26 mm3): not reachable poses (the roller drives the trigger forward on the release arc); the coupled release path is the twin's 2D check, which the regenerated pocket reproduces within 0.010 mm",
+  "detent_sweep_session4": {
+   "method": "IInterferenceDetectionMgr on DetentWire-1, EccentricBush-1/-2, SafetyStopBolt-1 and both outer plates (coincidence not counted); both bushes turned about their axis B(-222.8967, 6.5) to beta (deg down from the rear), the bolt moved with the bore (axis at the bush axis + 0.20 (-cos b, -sin b)); transforms set and restored, no rebuild",
+   "beta_deg": [
+    -8,
+    -6,
+    -5,
+    -4,
+    -2,
+    0,
+    5,
+    10,
+    15,
+    20,
+    22.8,
+    25,
+    30,
+    35,
+    39,
+    40,
+    42,
+    44,
+    45,
+    46,
+    47,
+    48,
+    50
+   ],
+   "wire_vs_bush_mm3": [
+    0.01695,
+    0.00203,
+    3e-05,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.0,
+    0.0021,
+    0.0093,
+    0.0398
+   ],
+   "wire_vs_bolt_mm3": [
+    0.11116,
+    0.10579,
+    0.10305,
+    0.10036,
+    0.09504,
+    0.08986,
+    0.07702,
+    0.06446,
+    0.05352,
+    0.0434,
+    0.03806,
+    0.03412,
+    0.02599,
+    0.01935,
+    0.01488,
+    0.01378,
+    0.01202,
+    0.01031,
+    0.00956,
+    0.00886,
+    0.00816,
+    0.00749,
+    0.00633
+   ],
+   "result": "wire clear of the bush from -4 to +45 deg (touch at -5 and +46); Gabriel's 0-40 deg covered. Wire on the bolt at every angle (CAD seat 0.204 - 0.20 sin(beta) mm in the bolt's 90 deg V-groove); two pieces from 30 deg. No other pair",
+   "old_notch": "docs/sear_bush/notch_sweep.json (numeric model of the CAD geometry, matches the CAD volumes to 0.001 mm3): clear -4..+6 deg (touch at -5 and 6.2); 0.040 at 10, 0.087 at 12, 0.305 at 20, 0.357 at 22.8, 0.446 at 30, 0.507 mm3 at 40 deg"
+  }
  },
  "step_exports": [
   "Sear",
@@ -221,9 +316,23 @@
   "SearRollerAxle",
   "M2 Washer",
   "TriggerLeft",
-  "TriggerRight"
+  "TriggerRight",
+  "EccentricBush (session 4, 13:21)"
  ],
  "step_dir": "C:/Users/gabri/OneDrive/PX2/STEP (one .step per part, after the last save); PX2_2026-12-16.STEP by cad_sync (session 3)",
  "cad_sync_record": "audit_out/sear_bush/2026-12-16_searbush.json",
- "cad_sync_note": "session 3 (2026-12-16): python -m tools.cad_sync cosmetic --tag searbush --no-mesh after SolidWorks's restart (no open document, nothing saved). PX2 rebuilt in Load with What's Wrong empty; 120 parts (241 instances) read; 175 CAD files identical before and after; assembly STEP PX2_2026-12-16.STEP (sha256 da8748234a92ac10...). Guard: REFUSE, as expected: against STOPS-CAD's read this task changes the Sear (+12.2 % mass, axle bore moved, pose 2.79 deg), SearRoller, SearNeedle, SearRollerAxle, the nose 3x10 Dowel-1 (follows the sear pose), NutV2 (Angle3), the trigger group (0.80 deg, rest), EccentricBush x2 and SafetyStopBolt (0.093 mm); M2 Washer new (no_sim_use). The other flags (plate and arm materials, M2x10, StopPin2x24, TriggerBlockDowel mass, A. Cam M4x14 spins) are other tasks'. Reference not accepted (the re-validation tasks do it). The record stays in audit_out/: as the newest record in data/cad_sync/records/ it would break test_cad_sync (new parts not in the reference), as for STOPS-CAD. Geometry vs the latch spec: docs/sear_bush/reread_check.json (all match)"
+ "cad_sync_note": "session 3 (2026-12-16): python -m tools.cad_sync cosmetic --tag searbush --no-mesh after SolidWorks's restart (no open document, nothing saved). PX2 rebuilt in Load with What's Wrong empty; 120 parts (241 instances) read; 175 CAD files identical before and after; assembly STEP PX2_2026-12-16.STEP (sha256 da8748234a92ac10...). Guard: REFUSE, as expected: against STOPS-CAD's read this task changes the Sear (+12.2 % mass, axle bore moved, pose 2.79 deg), SearRoller, SearNeedle, SearRollerAxle, the nose 3x10 Dowel-1 (follows the sear pose), NutV2 (Angle3), the trigger group (0.80 deg, rest), EccentricBush x2 and SafetyStopBolt (0.093 mm); M2 Washer new (no_sim_use). The other flags (plate and arm materials, M2x10, StopPin2x24, TriggerBlockDowel mass, A. Cam M4x14 spins) are other tasks'. Reference not accepted (the re-validation tasks do it). The record stays in audit_out/: as the newest record in data/cad_sync/records/ it would break test_cad_sync (new parts not in the reference), as for STOPS-CAD. Geometry vs the latch spec: docs/sear_bush/reread_check.json (all match)",
+ "backup_session4": {
+  "zip": "C:/Users/gabri/OneDrive/PX2/_backups/PX2_backup_2026-12-16_SEAR-BUSH_run2_round5.zip",
+  "entries": 231,
+  "bytes": 72483924,
+  "testzip": "OK",
+  "holds": [
+   "Components/EccentricBush.SLDPRT (53545 bytes, 2026-12-04, as before the edit)"
+  ],
+  "saved_in_session4": [
+   "Components/EccentricBush.SLDPRT (2026-12-16 13:16, 57089 bytes)"
+  ],
+  "not_saved": "A. Slider opened for the sweep, transforms set and restored (2.2e-16), closed unsaved; file unchanged"
+ }
 }

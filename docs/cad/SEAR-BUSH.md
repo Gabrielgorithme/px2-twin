@@ -1,4 +1,4 @@
-# SEAR-BUSH: CAD change log (2026-12-16, session 2; twin re-read session 3)
+# SEAR-BUSH: CAD change log (2026-12-16, session 2; twin re-read session 3; bush notch session 4)
 
 The sear roller becomes a stock DIN 179 A 4 x 7 x 8 drill bush cut once to 6.0, on nine Ø1 x 5.8 needles as bought and
 a Ø2 x 10.3 axle. The sear's cheeks are now the fork, and the trigger halves get the roller pocket regenerated for the
@@ -54,7 +54,7 @@ one `.step` each, in `OneDrive\PX2\STEP`. Assembly STEP `PX2_2026-12-16.STEP` by
   - StopDowel3x24-1 vs SearStopSleeve-1, 3.87 (the TPU sleeve on its dowel);
   - Sear vs SearSpring, 0.10 (leg S1 preload, STOPS-CAD's "always" 0.09-0.92);
   - Sear vs 3x10 Dowel-1, 0.002 (nose dowel in its hole).
-- **New, open:** DetentWire-1 vs EccentricBush-1, 0.312 + 0.044 mm³, and vs SafetyStopBolt-1, 0.038 (it was a designed
+- **New (session 2), fixed in session 4 by the 40° notch below:** DetentWire-1 vs EccentricBush-1, 0.312 + 0.044 mm³, and vs SafetyStopBolt-1, 0.038 (it was a designed
   0.10), at the final 22.8° bushes.
   - Cause: the bushes are turned 22.8° for the −0.80° rest, and the wire leg at z 8.35 crosses the bush rim.
   - Bush-1 at its nominal 0°: nothing. At 6.2°: 0.0001 mm³. At 16.2°: 0.189 mm³. At 21.9°: 0.300 + 0.042. At 26.22°:
@@ -97,3 +97,54 @@ those nine files as saved.
   SafetyStopBolt (0.093 mm), and the new M2 Washer (no sim use). The plate and arm material changes, M2x10,
   StopPin2x24, the TriggerBlockDowel mass and the A. Cam M4x14 spins come from other tasks. The reference is not
   accepted here (handoff, Decision 18).
+
+**Session 4 (2026-12-16): the eccentric bush's rim notch swept 40° (Gabriel's answer (a)).** Gabriel 12-16: "a" to
+"its notch becomes a curved slot covering 0 to 40 deg, so the safety's detent wire stays clear wherever the trigger rest
+is set". Only `Components\EccentricBush.SLDPRT` was saved (13:16; one part for both bushes). Nothing else was written:
+A. Slider was opened, its bush and bolt transforms set for the sweep and restored to 2.2e-16, and it was closed unsaved
+(file time 10:47:57 and size unchanged).
+- **Backup:** `_backups\PX2_backup_2026-12-16_SEAR-BUSH_run2_round5.zip` (made 12:52 before the session), 231 entries,
+  testzip OK, holds `Components/EccentricBush.SLDPRT` as it was (53 545 bytes, 12-04).
+- **Frames.** EccentricBush part: axis = part x (0 … 7, the notched face at x 7), bore offset 0.20 toward part −y.
+  Sketch3 (X, Y) = part (y, z), origin on the x 7 face. EccentricBush-1 (+y plate, the wire side) has part x → B +y and
+  part −z at the top at β 0. EccentricBush-2 (−y plate) is the same part turned 180° about the offset axis, so its
+  part +z band is at the top, where there is no wire. Bush axis B(−222.8967, 6.5); wire leg R0.25 along x at y 12.25,
+  z 8.35, from x −218.0006 to −224.6006, i.e. 1.85 above the bush axis and ending 1.70 past it.
+
+| File | Edit | Volume mm³ before → after | Checks |
+|---|---|---|---|
+| EccentricBush | **Sketch3** (the Rim notches cut, blind 0.8 from the x 7 face): the −z band (Line5 at Y −2.3, Line7 at Y −1.3, the band the wire meets) is swept 40° about the bush axis. Line6 and Line8 (the band's ends at X ±4, dims 4) deleted. Line5 now runs from the tooth corner T (0.8371, −2.3) to R3.5; Line7 from R3.5 to Q (0.4732, −1.3). New Line9 from T at **D4 = 140°** to Line5 (= 180° − the 40° of turn), new Line10 from Q, parallel to Line9, **D6 = 1.0** from it (the notch width) and **D9 = 1.3** from the axis (the old band's inner edge, turned 40°). Arc1/Arc2 **R3.5** (D10, equal) about the axis close the profile outside the Ø6.5 OD. Kept: D5 1.3, D8 1.0, and the +z band (Line1–4, D1, D2, D3, D7). Fully defined; `sketch_audit` empty | 138.093 → **134.660** (0.388 → 0.378 g, 7075-T6) | inventory_diff: no item (plane faces 13 → 14, edges 38 → 41). flat_mill_check along the bush axis (best axis x): 0 items. part_check clean. Mates untouched: none uses a notch face (Concentric72/73 OD, Coincident136/137 outer face, Concentric71 bore, Angle15/16 the part's Top Plane) |
+
+- **What the notch is now.** In the bush frame (a toward the wire's anchor at β 0, b up), the old band was
+  1.3 ≤ b ≤ 2.3 across the whole face. The new one is every point that band covers while the bush turns 0 to 40° down:
+  on the anchor side between the old outer edge (b 2.3) and the inner edge turned 40°, on the far side between the old
+  inner edge (b 1.3) and the outer edge turned 40°. A blunt 140° tooth of rim stays between the two outer edges. Seen
+  along the bush axis the notch has no internal corner (flat_mill_check 0 items), so it is cut from the face in the same
+  set-up as before.
+- **Why R3.5 and not the old ±4:** an R4 closure crosses the other band's rectangle (Line1 at Y +1.3 reaches X 4),
+  which makes the two contours intersect. R3.5 stays 0.21 below it and 0.25 outside the OD.
+- **The other band (+z) is unchanged.** It is the top band only on the −y bush, where there is no wire. Sweeping it too
+  would make the two fans meet at the bush's thick side and leave a 0.2 mm spike of 7075 at the bore edge.
+- **STEP** (after the save): `OneDrive\PX2\STEP\EccentricBush.step`, 13:21.
+
+**Interference over the bush range** (A. Slider, IInterferenceDetectionMgr on DetentWire-1, both EccentricBush,
+SafetyStopBolt-1 and both outer plates, coincidence not counted). Both bushes turned about their axis to β, the bolt
+moved with the bore (axis at the bush axis + 0.20 (−cos β, −sin β)), by setting transforms, no rebuild:
+
+| β (deg down from the rear) | −8 | −6 | −5 | −4 | −2 | 0 | 5 | 10 | 15 | 20 | 22.8 | 25 | 30 | 35 | 39 | 40 | 42 | 44 | 45 | 46 | 47 | 48 | 50 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| wire vs bush, mm³ | 0.017 | 0.002 | 0.00003 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | touch | 0.002 | 0.009 | 0.040 |
+| wire vs bolt, mm³ | 0.111 | 0.106 | 0.103 | 0.100 | 0.095 | 0.090 | 0.077 | 0.064 | 0.054 | 0.043 | 0.038 | 0.034 | 0.026 | 0.019 | 0.015 | 0.014 | 0.012 | 0.010 | 0.010 | 0.009 | 0.008 | 0.007 | 0.006 |
+
+- The wire is clear of the bush from −4° to +45° (it touches at −5° and +46°). Gabriel's range 0 to 40° has 4 to 5° to
+  spare at each end. No other pair interferes at any angle (bush in the plate and bolt in the bore are coincident).
+- **Wire on the bolt** depends on the bush turn only (the bolt sits in the bore), so it is the same with the old and
+  the new notch. The bolt's 90° V-groove (root R1.7 at y 12.25) moves 0.20 sin β away from the wire. The CAD's straight
+  wire sits 0.204 − 0.20 sin β into the groove: 0.204 mm at 0°, 0.126 at 22.8°, 0.075 at 40°, so it stays on the bolt
+  at every setting. From 30° on the overlap is two pieces: the wire's lowest point (1.60 + 0.20 sin β from the bolt axis) no longer
+  reaches the groove's root, only its two flanks. The designed 0.10 mm³
+  is the CAD at about −4°; at the CAD rest (22.8°) it is 0.038.
+- **Old notch on the same grid** (`docs/sear_bush/notch_sweep.py`, a numeric model of the CAD geometry): −4 to 6°
+  clear (the same −5° touch as the new notch on that side), then 0.040 (10°), 0.087 (12°, TRIG-HOLD's setting), 0.305 (20°), 0.357 (22.8°), 0.446 (30°), 0.507 mm³ (40°).
+  It matches the CAD to 0.001 mm³ at session 2's 21.9, 22.8 and 26.22° and at every session 4 point (16.2°: 0.209
+  against session 2's 0.189).
