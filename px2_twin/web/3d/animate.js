@@ -18,6 +18,7 @@
 // segment the pose is blended (origin and angle linearly) for drawing only; across a segment or a
 // gap edge nothing is blended, so the contract's seams stay jumps. The viewer computes no physics.
 import * as THREE from "three";
+import { fastVertexNormals, fastBounds } from "./fast_normals.js";
 
 export const AMBER = 0xf5a524; // the assumed colour of the overlays (overlays.js NOT_SIM_COLOUR)
 const isSim = (b) => b === "sim" || b === "derived";
@@ -602,6 +603,7 @@ export class Animator {
     if (!this._timeline) this._timeline = { payload: this.payload, src: this.src, gaps: this.gaps };
     const s = live.samples[0];
     this.payload = live;
+    this.forgetPlaced();
     this.src = {};
     for (const k of Object.keys(s.poses || {})) this.src[k] = [0];
     for (const k of Object.keys(s.shapes || {})) if (s.shapes[k].points_B?.length >= 2) this.src[k] = [0];
@@ -612,6 +614,20 @@ export class Animator {
     if (!this._timeline) return;
     Object.assign(this, this._timeline);
     this._timeline = null;
+    this.forgetPlaced();
+  }
+
+  // TOY-PERF: Play's fast path remembers what it placed; anything else that places a part makes it place it again
+  forgetPlaced() {
+    for (const r of [...Object.values(this.rigid), ...Object.values(this.rules)]) r._pm = null;
+    this._liveShapes = undefined;
+  }
+
+  // TOY-PERF (for the tests): one signature per placed thing (rigid matrices, shapes' points)
+  poseSigs() {
+    const o = {};
+    for (const r of [...Object.values(this.rigid), ...Object.values(this.rules)]) o[r.id ?? r.key] = Array.from(r.M.elements).join(",");
+    return o;
   }
 
   // CAD-SYNC2: the CAD bolt and its printed fletch (Bolt_B250@B250, BoltFletch, in the CAD since BOLT-VANES) are static
@@ -1090,8 +1106,25 @@ export class Animator {
 
   // ---------------------------------------------------------------- per frame
   // cur: frameAt() result ({ frameIndex, blend: {a, b, t} | null }); drawFrame: blended frame.
-  update(cur, drawFrame) {
+  // TOY-PERF: opts { live: true, shapes } is Play's frame (toy/mode.js through viewer.js applyLive): parts whose matrix
+  // did not change are not placed again, the bow's shapes (limbs, strings, cables, wraps, cords) are not redrawn while
+  // `shapes` (the live sample's bow serial) is the one last drawn, and normals / bounds come from fast_normals.js (three's
+  // arithmetic, same result). Without opts (the timeline, and every forced redraw) this is the update as it was.
+  update(cur, drawFrame, opts = null) {
     if (!this.payload || !cur || cur.frameIndex === undefined || cur.frameIndex === null) return this.reset();
+    const fast = !!(opts && opts.live && this._timeline);
+    this._fast = fast;
+    this._placed = fast ? [] : null;
+    try {
+      return this.updateInner(cur, drawFrame, fast ? opts : null);
+    } finally {
+      this.lastPlaced = this._placed;
+      this._placed = null;
+      this._fast = false;
+    }
+  }
+
+  updateInner(cur, drawFrame, opts) {
     const i = cur.frameIndex;
     const bl = cur.blend;
     const held = [];
@@ -1140,6 +1173,16 @@ export class Animator {
       this.applyRigid(r);
     }
     for (const d of Object.values(this.rules)) this.applyRule(d);
+    const skipShapes = !!opts && opts.shapes !== undefined && opts.shapes === this._liveShapes && this._shapeState;
+    this._liveShapes = opts ? opts.shapes : undefined;
+    if (skipShapes) {
+      held.push(...this._shapeState.held);
+      notSim.push(...this._shapeState.notSim);
+      cadPose.push(...this._shapeState.cadPose);
+      this.state = { idx: i, held, notSim, cadPose };
+      return this.state;
+    }
+    const n0 = { held: held.length, notSim: notSim.length, cadPose: cadPose.length };
     for (const lb of Object.values(this.limbs)) {
       const got = this.shape(lb.sid, i);
       if (!got) {
@@ -1183,11 +1226,22 @@ export class Animator {
     }
     this.updateWraps(i, bl);
     this.dressCords();
+    this._shapeState = { held: held.slice(n0.held), notSim: notSim.slice(n0.notSim), cadPose: cadPose.slice(n0.cadPose) };
     this.state = { idx: i, held, notSim, cadPose };
     return this.state;
   }
 
   applyRigid(r) {
+    if (this._placed) {
+      // TOY-PERF, Play: a part whose matrix is the one it was last placed with stays where it is
+      const e = r.M.elements;
+      let q = r._pm, same = !!q;
+      for (let k = 0; same && k < 16; k++) same = q[k] === e[k];
+      if (same) return;
+      if (!q) q = r._pm = new Float64Array(16);
+      for (let k = 0; k < 16; k++) q[k] = e[k];
+      this._placed.push(r.id ?? r.key);
+    } else r._pm = null;
     for (const p of r.nodes) {
       p.mesh.matrix.copy(r.M);
       p.mesh.matrixWorld.copy(r.M); // partsRoot is the identity
@@ -1211,9 +1265,14 @@ export class Animator {
     this.poseLimbPoints(lb, lb.P0, lb.st, lb.off, pos.array);
     pos.needsUpdate = true;
     const g = lb.part.mesh.geometry;
-    g.computeVertexNormals();
-    g.computeBoundingSphere();
-    g.computeBoundingBox();
+    if (this._fast) {
+      fastVertexNormals(g);
+      fastBounds(g, true);
+    } else {
+      g.computeVertexNormals();
+      g.computeBoundingSphere();
+      g.computeBoundingBox();
+    }
     lb.part.mesh.matrix.identity();
     lb.part.mesh.matrixWorld.identity();
   }
@@ -1298,16 +1357,24 @@ export class Animator {
       return;
     }
     if (tb.n !== n && !this.cordLook?.[tb.role]) {
-      tb.mesh.geometry.dispose();
-      tb.mesh.geometry = tubeGeometry(n, this.tubeRadial);
+      if (this._fast) tb.mesh.geometry = this.cachedGeometry(tb, tb.mesh.geometry, n);
+      else {
+        tb.mesh.geometry.dispose();
+        tb.mesh.geometry = tubeGeometry(n, this.tubeRadial);
+      }
       tb.n = n;
     }
     const g = tb.mesh.geometry;
     if (!this.cordLook?.[tb.role]) { // TWIN-STRINGS: dressCords writes the rings after the wraps (one write a frame)
       tubePositions(pts, tb.diameter / 2, this.tubeRadial, tubeArray(g));
       g.attributes.position.needsUpdate = true;
-      g.computeVertexNormals();
-      g.computeBoundingSphere();
+      if (this._fast) {
+        fastVertexNormals(g);
+        fastBounds(g, false);
+      } else {
+        g.computeVertexNormals();
+        g.computeBoundingSphere();
+      }
     }
     const sim = isSim(tb.basis);
     tb.mesh.material = this.tubeMaterial(sim, tb.role);
@@ -1315,11 +1382,63 @@ export class Animator {
     tb.points = pts.map((p) => [...p]);
     // assumed shapes (mirrored, held, adapter): translucent tube with an amber dashed centre line
     tb.line.visible = !sim;
-    if (!sim) {
+    if (!sim && this._fast) this.lineInPlace(tb.line, pts);
+    else if (!sim) {
       tb.line.geometry.dispose();
       tb.line.geometry = new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(...p)));
       tb.line.computeLineDistances();
     }
+  }
+
+  // TOY-PERF, Play: a tube's geometry per point count, kept (the string goes from 2 to 10 points at the catch and back):
+  // after the first pull and release nothing new is made. The geometry left is kept in the cache, not disposed.
+  cachedGeometry(o, old, n) {
+    const C = (o._geoCache ||= new Map());
+    const pos = old?.attributes?.position;
+    if (pos) C.set(pos.count / this.tubeRadial, old);
+    let g = C.get(n);
+    if (!g) {
+      g = tubeGeometry(n, this.tubeRadial);
+      C.set(n, g);
+    }
+    return g;
+  }
+
+  // TOY-PERF, Play: the amber dashed centre line rewritten in its own buffers (three's setFromPoints and
+  // computeLineDistances make new ones every frame); same values: float32 points, distances summed from them
+  lineInPlace(line, pts) {
+    const n = pts.length;
+    let g = line.geometry;
+    const pa = g.attributes.position;
+    if (!pa || pa.count !== n || pa.isInterleavedBufferAttribute) {
+      const C = (line._geoCache ||= new Map());
+      if (pa && !pa.isInterleavedBufferAttribute) C.set(pa.count, g);
+      g = C.get(n);
+      if (!g) {
+        g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(3 * n), 3));
+        g.setAttribute("lineDistance", new THREE.BufferAttribute(new Float32Array(n), 1));
+        C.set(n, g);
+      }
+      line.geometry = g;
+    }
+    if (!g.attributes.lineDistance) g.setAttribute("lineDistance", new THREE.BufferAttribute(new Float32Array(n), 1));
+    const P = g.attributes.position.array, D = g.attributes.lineDistance.array;
+    for (let i = 0; i < n; i++) {
+      P[3 * i] = pts[i][0];
+      P[3 * i + 1] = pts[i][1];
+      P[3 * i + 2] = pts[i][2];
+    }
+    let d = 0;
+    D[0] = 0;
+    for (let i = 1; i < n; i++) {
+      const dx = P[3 * i - 3] - P[3 * i], dy = P[3 * i - 2] - P[3 * i + 1], dz = P[3 * i - 1] - P[3 * i + 2];
+      d += Math.sqrt(dx * dx + dy * dy + dz * dz);
+      D[i] = d;
+    }
+    g.attributes.position.needsUpdate = true;
+    g.attributes.lineDistance.needsUpdate = true;
+    fastBounds(g, false);
   }
 
   // TWIN-STRINGS: the cord's own coordinate u on every drawn point (data/string_look.json u_axis) and the diameter of
@@ -1361,15 +1480,23 @@ export class Animator {
     const g = o.mesh.geometry;
     let g2 = g;
     if (!g.attributes.position || g.attributes.position.count !== pts.length * this.tubeRadial) {
-      g.dispose();
-      g2 = o.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
+      if (this._fast) g2 = o.mesh.geometry = this.cachedGeometry(o, g, pts.length);
+      else {
+        g.dispose();
+        g2 = o.mesh.geometry = tubeGeometry(pts.length, this.tubeRadial);
+      }
       o.n = pts.length;
     }
     const r = u.map((x) => cordZone(run, x).d / 2);
     tubePositions(pts, r, this.tubeRadial, tubeArray(g2), u);
     g2.attributes.position.needsUpdate = true;
-    g2.computeVertexNormals();
-    g2.computeBoundingSphere();
+    if (this._fast) {
+      fastVertexNormals(g2);
+      fastBounds(g2, false);
+    } else {
+      g2.computeVertexNormals();
+      g2.computeBoundingSphere();
+    }
     o.cordU = u;
     o.cordR = r;
     o.cordP = pts;

@@ -17,3 +17,5 @@
 .toy-gauge .toy-g-note { position: static; margin: 4px 0 0; max-width: none; white-space: normal; }
 .toy-mark { padding: 0 4px; font-size: 11px; border: 1px solid var(--hair, #ccc); border-radius: 2px; background: none; color: inherit; opacity: .75; cursor: pointer; }
 .toy-gauge [hidden], .toy-strip [hidden] { display: none; }
+/* TOY-PERF: the gauge is moved at the 10 Hz read-out tick and glides between tick positions (no DOM write per frame) */
+.toy-gauge { transition: transform 100ms linear; }
