@@ -1,0 +1,394 @@
+{
+ "source": "data/cad_exports/2026-12-07_p2/",
+ "pose": "Load (stowed)",
+ "provenance": "from CAD (display meshes)",
+ "carriage_at_stop": [
+  {
+   "part": "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2",
+   "against": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "y": -3.775,
+   "gap_mm": 0.0,
+   "overlap_mm2": 1.2296249606880267,
+   "at_xz": [
+    -7.224472653517376,
+    7.824332437456061
+   ]
+  },
+  {
+   "part": "A. Slider-1/2x1 Oblong Slider Trimmed-1",
+   "against": "A. Slider-1/SliderBody_MidPlateV2-1",
+   "y": 3.775,
+   "gap_mm": 0.0,
+   "overlap_mm2": 1.229624960687325,
+   "at_xz": [
+    -7.22447265349491,
+    7.824332437486336
+   ]
+  },
+  {
+   "part": "A. Slider-1/4.3x0 Oblong Slider-3",
+   "against": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "y": -7.45,
+   "gap_mm": 0.0,
+   "overlap_mm2": 0.05414595963090457,
+   "at_xz": [
+    -13.891170793779994,
+    6.000734865412369
+   ]
+  },
+  {
+   "part": "A. Slider-1/4.3x0 Oblong Slider-2",
+   "against": "A. Slider-1/SliderBody_MidPlateV2-1",
+   "y": 7.45,
+   "gap_mm": 0.0,
+   "overlap_mm2": 0.054145959630904295,
+   "at_xz": [
+    -13.89117079378,
+    6.000734865417768
+   ]
+  },
+  {
+   "part": "A. Slider-1/2x2 Oblong Slider-4",
+   "against": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "y": -10.5499999999939,
+   "gap_mm": 0.0,
+   "overlap_mm2": 0.05103782619401279,
+   "at_xz": [
+    -13.874645492505467,
+    6.000778254980749
+   ]
+  },
+  {
+   "part": "A. Slider-1/2x2 Oblong Slider-2",
+   "against": "A. Slider-1/SliderBody_OutPlateV2-1",
+   "y": 11.525,
+   "gap_mm": 0.0,
+   "overlap_mm2": 0.05103782619400736,
+   "at_xz": [
+    -13.874645492505355,
+    6.000778254753674
+   ]
+  },
+  {
+   "part": "A. Slider-1/2x1 Oblong Slider-5",
+   "against": "A. Slider-1/MirrorSliderBody_MidPlateV2-2",
+   "y": -7.450000000004399,
+   "gap_mm": 0.011066633328967066,
+   "overlap_mm2": 0.0,
+   "at_xz": null
+  },
+  {
+   "part": "A. Slider-1/2x1 Oblong Slider-4",
+   "against": "A. Slider-1/SliderBody_MidPlateV2-1",
+   "y": 3.7749999999979185,
+   "gap_mm": 0.011066633338484207,
+   "overlap_mm2": 0.0,
+   "at_xz": null
+  },
+  {
+   "part": "A. Slider-1/2x2 Oblong Slider-1",
+   "against": "A. Slider-1/SliderBody_OutPlateV2-1",
+   "y": 10.549999999995604,
+   "gap_mm": 0.011726937080932762,
+   "overlap_mm2": 0.0,
+   "at_xz": null
+  },
+  {
+   "part": "A. Slider-1/2x2 Oblong Slider-3",
+   "against": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "y": -12.499999999999922,
+   "gap_mm": 0.011726937085084412,
+   "overlap_mm2": 0.0,
+   "at_xz": null
+  },
+  {
+   "part": "A. Slider-1/5x33 Dowel-2",
+   "against": "A. Slider-1/SliderBody_MidPlateV2-1",
+   "y": 6.174999809265135,
+   "gap_mm": 0.6002014670353722,
+   "overlap_mm2": 0.0,
+   "at_xz": null
+  },
+  {
+   "part": "A. Slider-1/5x33 Dowel-2",
+   "against": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "y": -12.37500057220459,
+   "gap_mm": 0.6002014670353724,
+   "overlap_mm2": 0.0,
+   "at_xz": null
+  },
+  {
+   "part": "A. Slider-1/3x33 Dowel-1",
+   "against": "A. Slider-1/MirrorSliderBody_OutPlateV2-2",
+   "y": -12.225000000001243,
+   "gap_mm": 0.6073267269041445,
+   "overlap_mm2": 0.0,
+   "at_xz": null
+  },
+  {
+   "part": "A. Slider-1/3x33 Dowel-1",
+   "against": "A. Slider-1/SliderBody_MidPlateV2-1",
+   "y": 6.22500000000225,
+   "gap_mm": 0.6073267269311337,
+   "overlap_mm2": 0.0,
+   "at_xz": null
+  }
+ ],
+ "lever_over_rotation_first_contact": {
+  "A. Slider-1/MirrorSliderBody_OutPlateV2-2": {
+   "deg": 0.45,
+   "y": -12.470000000000002,
+   "at_xz": [
+    -6.78243792985425,
+    0.003282470965284525
+   ],
+   "new_overlap_bounds_xz": [
+    -7.674773760893992,
+    0.0,
+    -6.289630646538029,
+    0.00984741870363015
+   ],
+   "overlap_at_0_mm2": 0.032060634510960216
+  },
+  "A. Slider-1/IgliCoating-7": {
+   "deg": 0.45,
+   "y": -7.970000000000002,
+   "at_xz": [
+    -6.782439846651579,
+    0.0032824729005833833
+   ],
+   "new_overlap_bounds_xz": [
+    -7.674779320743171,
+    -9.400000000000049e-13,
+    -6.289630646529127,
+    0.00984741870363015
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/MirrorSliderBody_MidPlateV2-2": {
+   "deg": 0.45,
+   "y": -7.470000000000002,
+   "at_xz": [
+    -6.782439846611073,
+    0.003282472901249042
+   ],
+   "new_overlap_bounds_xz": [
+    -7.674779320612199,
+    5.833934549292509e-14,
+    -6.289630646538584,
+    0.00984741870363015
+   ],
+   "overlap_at_0_mm2": 0.03132556112634895
+  },
+  "A. Slider-1/SliderBody_MidPlateV2-1": {
+   "deg": 0.45,
+   "y": 3.5299999999999976,
+   "at_xz": [
+    -6.779840329977517,
+    0.0032828777200146664
+   ],
+   "new_overlap_bounds_xz": [
+    -7.6748893718790985,
+    -1.66067797411462e-15,
+    -6.281739512706975,
+    0.009848567503205619
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/IgliCoating-1": {
+   "deg": 0.45,
+   "y": 10.029999999999998,
+   "at_xz": [
+    -6.782439846613443,
+    0.0032824729012100504
+   ],
+   "new_overlap_bounds_xz": [
+    -7.674779320619857,
+    0.0,
+    -6.28963064653803,
+    0.00984741870363015
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/SliderBody_OutPlateV2-1": {
+   "deg": 0.45,
+   "y": 10.529999999999998,
+   "at_xz": [
+    -6.782439846613445,
+    0.00328247290121005
+   ],
+   "new_overlap_bounds_xz": [
+    -7.6747793206198605,
+    0.0,
+    -6.28963064653803,
+    0.00984741870363015
+   ],
+   "overlap_at_0_mm2": 0.02914129419305103
+  },
+  "A. Slider-1/PlateSliderV3_M-2": {
+   "deg": 0.85,
+   "y": -9.970000000000002,
+   "at_xz": [
+    -19.090387644689045,
+    1.3574230112449182
+   ],
+   "new_overlap_bounds_xz": [
+    -19.837729086553654,
+    1.3022682399043037,
+    -18.264868883119583,
+    1.3962884970827425
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/PlateSliderV3-4": {
+   "deg": 0.85,
+   "y": 8.279999999999998,
+   "at_xz": [
+    -19.09039163044906,
+    1.3574230497637498
+   ],
+   "new_overlap_bounds_xz": [
+    -19.83772624101642,
+    1.3022691868618932,
+    -18.26487349696098,
+    1.3962879562743706
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/2x2 Oblong Slider-4": {
+   "deg": 1.0500000000000003,
+   "y": -12.970000000000002,
+   "at_xz": [
+    -19.106516083171265,
+    2.032610541472147
+   ],
+   "new_overlap_bounds_xz": [
+    -19.71749797107938,
+    2.00001299999906,
+    -18.522044094644432,
+    2.0610094210057492
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/2x2 Oblong Slider-2": {
+   "deg": 1.0500000000000003,
+   "y": 12.529999999999998,
+   "at_xz": [
+    -19.109488128735872,
+    2.0721551338452926
+   ],
+   "new_overlap_bounds_xz": [
+    -20.03935838499926,
+    2.007599717605591,
+    -18.184094266015045,
+    2.1331659133725878
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/4.3x0 Oblong Slider-3": {
+   "deg": 1.3000000000000003,
+   "y": -7.470000000000002,
+   "at_xz": [
+    -17.48075881327437,
+    3.016966238324818
+   ],
+   "new_overlap_bounds_xz": [
+    -19.33274895657176,
+    2.950013047683716,
+    -15.70758273837621,
+    3.1152891744779176
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/4.3x0 Oblong Slider-2": {
+   "deg": 1.3000000000000003,
+   "y": 6.279999999999998,
+   "at_xz": [
+    -15.959903413094827,
+    3.072510560874309
+   ],
+   "new_overlap_bounds_xz": [
+    -16.144263544946458,
+    3.0030276110806597,
+    -15.707581381561953,
+    3.115289635053794
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/5x33 Dowel-2": {
+   "deg": 1.4500000000000006,
+   "y": -12.720000000000002,
+   "at_xz": [
+    -19.110259053558146,
+    3.5474431414045653
+   ],
+   "new_overlap_bounds_xz": [
+    -19.698120913795446,
+    3.500227085565646,
+    -18.567314004574826,
+    3.586140736866413
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/Mirror2x1 Oblong Slider Trimmed-2": {
+   "deg": 1.7500000000000009,
+   "y": -7.470000000000002,
+   "at_xz": [
+    -7.048058670216973,
+    5.028036037474527
+   ],
+   "new_overlap_bounds_xz": [
+    -7.6105299898776195,
+    4.976387952316284,
+    -6.486758874671627,
+    5.076644008700945
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/2x1 Oblong Slider Trimmed-1": {
+   "deg": 1.7500000000000009,
+   "y": 2.5299999999999976,
+   "at_xz": [
+    -7.183344603452797,
+    4.998656033894003
+   ],
+   "new_overlap_bounds_xz": [
+    -8.000967531794092,
+    4.926388,
+    -6.197067941773548,
+    5.0821703611170985
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/3x7.5 Dowel-2": {
+   "deg": 2.1500000000000012,
+   "y": -9.970000000000002,
+   "at_xz": [
+    -7.059171376521516,
+    6.540456215927705
+   ],
+   "new_overlap_bounds_xz": [
+    -7.781257507736828,
+    6.426388000000061,
+    -6.341291266542578,
+    6.641692751093953
+   ],
+   "overlap_at_0_mm2": 0.0
+  },
+  "A. Slider-1/3x7.5 Dowel-1": {
+   "deg": 2.1500000000000012,
+   "y": 2.5299999999999976,
+   "at_xz": [
+    -7.059132901789152,
+    6.5404543359087315
+   ],
+   "new_overlap_bounds_xz": [
+    -7.780559453096275,
+    6.426430316999122,
+    -6.3421802105767044,
+    6.641660810460049
+   ],
+   "overlap_at_0_mm2": 0.0
+  }
+ }
+}

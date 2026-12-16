@@ -1,0 +1,2087 @@
+{
+ "inputs": {
+  "pivot_B": {
+   "value": [
+    -229.89,
+    6.0
+   ],
+   "label": "from CAD (lever manifest pivot_B)"
+  },
+  "crank_radius_mm": {
+   "value": 86.4,
+   "label": "from CAD (D6@Sketch1@PlateArm)"
+  },
+  "midarm_length_mm": {
+   "value": 125.4,
+   "label": "from CAD (D14@Sketch1@PlateMidarmV2)"
+  },
+  "rear_pin_z_B": {
+   "value": 6.0,
+   "label": "from CAD (rear slot z)"
+  },
+  "rear_pin_x_stowed_B": {
+   "value": -19.1777,
+   "label": "from CAD (saved Load pose, CAD-STOW)"
+  },
+  "over_rotation_to_frame_deg": {
+   "value": 0.45,
+   "band": [
+    0.3,
+    0.6
+   ],
+   "label": "from CAD (rigid over-rotation of the stowed lever to first contact, 0.01 deg sweep); band: the slot play +-0.05 mm moves the stowed angle by +-0.16 deg (0.05 mm / dx_R/dtheta), assumed"
+  },
+  "frame_contact_s_mm": {
+   "value": [
+    222.0
+   ],
+   "label": "from CAD (first contact at x_B -7.7..-6.3, z_B 0: the arm's top edge near the tip on the underside of MidPlateV2 / OutPlateV2 / IgliCoating, projected on the arm axis; it spreads back to x_B -15 by 0.5 deg)"
+  },
+  "E_6061_MPa": {
+   "value": 68900.0,
+   "label": "assumed (handbook)"
+  },
+  "E_7075_MPa": {
+   "value": 71700.0,
+   "label": "assumed (handbook)"
+  },
+  "rho_6061_g_mm3": {
+   "value": 0.0027,
+   "label": "assumed (CAD material card)"
+  },
+  "Sy_6061_MPa": {
+   "value": 276.0,
+   "label": "assumed (6061-T6 handbook minimum)"
+  },
+  "Sy_7075_MPa": {
+   "value": 503.0,
+   "label": "assumed (7075-T6 handbook minimum)"
+  },
+  "Rm_dowel_MPa": {
+   "value": 1300.0,
+   "label": "assumed (hardened ISO 8734 m6, DESIGN_LOCK section 4)"
+  },
+  "E_W300_MPa": {
+   "value": 3500.0,
+   "band": [
+    2500.0,
+    4500.0
+   ],
+   "label": "assumed (preset E_slider_MPa; band)"
+  },
+  "W300_limit_MPa": {
+   "value": 60.0,
+   "label": "assumed (igus maximum surface pressure, slider_beam's limit)"
+  },
+  "k_midarm_N_mm": {
+   "value": null,
+   "band_scale": [
+    0.7,
+    1.3
+   ],
+   "label": "simulated (Castigliano on the CAD midarm sections: axial + eccentricity bending; band assumed for the section approximation)"
+  },
+  "k_noses_N_mm": {
+   "value": null,
+   "band_scale": [
+    1.0,
+    2.0
+   ],
+   "label": "simulated (Winkler columns of the W300 nose crescent, E_W300, engaged 2 x (4.0 + 2.0) mm); x2 when the front-pin sliders (0.011 mm behind) share"
+  },
+  "k_rear_pin_N_mm": {
+   "value": 180000.0,
+   "band_scale": [
+    0.5,
+    2.0
+   ],
+   "label": "assumed (\u00d85 dowel bending over ~6 mm spans, 3EI/L^3 per side)"
+  },
+  "k_crank_pin_N_mm": {
+   "value": 90000.0,
+   "band_scale": [
+    0.5,
+    2.0
+   ],
+   "label": "assumed (\u00d83 dowel in the plate stack)"
+  },
+  "k_pivot_N_mm": {
+   "value": 90000.0,
+   "band_scale": [
+    0.5,
+    2.0
+   ],
+   "label": "assumed (\u00d83 pivot dowel)"
+  },
+  "k_frame_N_mm": {
+   "value": 120000.0,
+   "band_scale": [
+    0.5,
+    2.0
+   ],
+   "label": "assumed (slider-body plates pivot -> slot cap, E A / L, A ~ 360 mm^2, L 210 mm)"
+  },
+  "k_frame_contact_N_mm": {
+   "value": 60000.0,
+   "band": [
+    20000.0,
+    200000.0
+   ],
+   "label": "assumed (aluminium edge on plate underside, local + plate flange flex, per zone)"
+  },
+  "inertia_scale": {
+   "value": 1.0,
+   "band": [
+    0.9,
+    1.1
+   ],
+   "label": "assumed (TOY-LEVER-REF's inertia band)"
+  }
+ },
+ "lever": {
+  "I_lever_kgm2": 0.0016826617740563947,
+  "I_stow_kgm2": 0.0018523969061370678,
+  "grip_radius_m": 0.21677000000000002,
+  "mu_nominal": 0.2,
+  "releases": [
+   {
+    "release_deg": 45.0,
+    "E_stow_J": 0.057735461526948834,
+    "E_stow_band_J": [
+     0.046699120161182744,
+     0.06891315059593184
+    ],
+    "E_catch_J": 0.05774084259646893,
+    "t_stow_ms": 101.94999999999693,
+    "t_stow_band_ms": [
+     88.5999999999984,
+     118.79999999999508
+    ],
+    "grip_speed_catch_mps": 1.6526114081092775,
+    "grip_speed_stow_mps": 1.7114667763922433,
+    "grip_speed_stow_band_mps": [
+     1.4677251822858088,
+     1.9708276597013652
+    ]
+   },
+   {
+    "release_deg": 70.0,
+    "E_stow_J": 1.053757825186497,
+    "E_stow_band_J": [
+     0.8782724069827181,
+     1.2244057710740879
+    ],
+    "E_catch_J": 1.0547026813149847,
+    "t_stow_ms": 43.70000000000074,
+    "t_stow_band_ms": [
+     38.550000000000594,
+     50.10000000000092
+    ],
+    "grip_speed_catch_mps": 7.063081424101339,
+    "grip_speed_stow_mps": 7.311686436720749,
+    "grip_speed_stow_band_mps": [
+     6.36547703136283,
+     8.306930184425754
+    ]
+   },
+   {
+    "release_deg": 100.0,
+    "E_stow_J": 5.895382957303231,
+    "E_stow_band_J": [
+     5.021075030383245,
+     6.722498173569491
+    ],
+    "E_catch_J": 5.90693919973564,
+    "t_stow_ms": 29.850000000000342,
+    "t_stow_band_ms": [
+     26.550000000000246,
+     33.850000000000456
+    ],
+    "grip_speed_catch_mps": 16.715156154770174,
+    "grip_speed_stow_mps": 17.29430694730469,
+    "grip_speed_stow_band_mps": [
+     15.220765356740047,
+     19.463725672874283
+    ]
+   },
+   {
+    "release_deg": 134.0,
+    "E_stow_J": 12.191003972214364,
+    "E_stow_band_J": [
+     10.29832853234782,
+     14.000332989880581
+    ],
+    "E_catch_J": 12.218297418867405,
+    "t_stow_ms": 33.05000000000043,
+    "t_stow_band_ms": [
+     29.10000000000032,
+     38.000000000000576
+    ],
+    "grip_speed_catch_mps": 24.0400039181306,
+    "grip_speed_stow_mps": 24.8694905201899,
+    "grip_speed_stow_band_mps": [
+     21.799076440220105,
+     28.088129366895235
+    ]
+   },
+   {
+    "release_deg": 139.69,
+    "E_stow_J": 12.899042357587954,
+    "E_stow_band_J": [
+     10.8739166296983,
+     14.843588215892861
+    ],
+    "E_catch_J": 12.93306534387467,
+    "t_stow_ms": 34.80000000000048,
+    "t_stow_band_ms": [
+     30.550000000000363,
+     40.100000000000634
+    ],
+    "grip_speed_catch_mps": 24.733178040536863,
+    "grip_speed_stow_mps": 25.5814929412834,
+    "grip_speed_stow_band_mps": [
+     22.396043690413325,
+     28.9225302828997
+    ]
+   }
+  ],
+  "kick": {
+   "0.1": {
+    "friction_fraction": 0.13424910218275277,
+    "E_stow_J": 1.4838970388587618
+   },
+   "0.2": {
+    "friction_fraction": 0.2690773771358657,
+    "E_stow_J": 1.2528013755891263
+   },
+   "0.3": {
+    "friction_fraction": 0.405104175177385,
+    "E_stow_J": 1.0196514437459623
+   }
+  },
+  "build_hash": "59aa832e6092baee91e0a2a46a32b2592969744dd0ebfeb893d976593f265f5d",
+  "lever_model_version": "1.0.0"
+ },
+ "ratios": {
+  "theta_stow_deg": 7.002702734001255,
+  "J": [
+   -144.13450928756887,
+   -4.533556506239581
+  ],
+  "dxR_dtheta_mm_per_rad": 17.76253674262945,
+  "midarm_angle_deg": 4.818503489598362,
+  "crank_angle_deg": -7.002702734001255,
+  "crank_midarm_angle_deg": 11.821206223599617,
+  "c_beta": 0.20485833446048413
+ },
+ "chain": {
+  "parts": {
+   "k_midarm_N_mm": 9274.21692815161,
+   "k_noses_N_mm": 65890.2117461471,
+   "k_rear_pin_N_mm": 180000.0,
+   "k_crank_pin_N_mm": 90000.0,
+   "k_pivot_N_mm": 90000.0,
+   "k_frame_N_mm": 120000.0
+  },
+  "k_axis_N_mm": 6284.814442610105,
+  "midarm": {
+   "k_N_mm": 9274.21692815161,
+   "C_axial": 1.4849619479178896e-05,
+   "C_ecc": 9.297619565401359e-05,
+   "stress_per_N": 0.15662976890552696,
+   "worst_s_mm": 105.0,
+   "worst_e_mm": -11.075965184521033,
+   "worst_I_mm4": 450.5620683472742
+  }
+ },
+ "k_t_N_mm": 263.75441301362133,
+ "k_theta_Nm_rad": 1968.916142970163,
+ "chain_energy_before_frame_J": 0.0607263232188569,
+ "beam": {
+  "elements": 90,
+  "fast_elements": 45,
+  "mass_scale_to_CAD": 1.1614339298460865,
+  "I_pivot_sections_kgm2": 0.001448779591172596,
+  "length_mm": 225.7771849851835
+ },
+ "releases": [
+  {
+   "release_deg": 45.0,
+   "E_stow_J": 0.057735461526948834,
+   "E_stow_band_J": [
+    0.046699120161182744,
+    0.06891315059593184
+   ],
+   "E_catch_J": 0.05774084259646893,
+   "t_stow_ms": 101.94999999999693,
+   "t_stow_band_ms": [
+    88.5999999999984,
+    118.79999999999508
+   ],
+   "grip_speed_catch_mps": 1.6526114081092775,
+   "grip_speed_stow_mps": 1.7114667763922433,
+   "grip_speed_stow_band_mps": [
+    1.4677251822858088,
+    1.9708276597013652
+   ],
+   "impact": {
+    "nominal": {
+     "E_J": 0.057735461526948834,
+     "omega0_rad_s": 7.895311973023219,
+     "worst": "midarm_compression_bending",
+     "worst_ratio": 0.23040919937023707,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 58.517909830976926,
+       "allowable_MPa": 276.0,
+       "ratio": 0.2120214124310758,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 115.89582728322925,
+       "allowable_MPa": 503.0,
+       "ratio": 0.23040919937023707,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 52.339685204416405,
+       "allowable_MPa": 780.0,
+       "ratio": 0.06710216051848257,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 52.339685204416405,
+       "allowable_MPa": 780.0,
+       "ratio": 0.06710216051848257,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 18.842286673589907,
+       "allowable_MPa": 780.0,
+       "ratio": 0.024156777786653726,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 12.288662959690447,
+       "allowable_MPa": 60.0,
+       "ratio": 0.20481104932817412,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 739.9348673822864,
+       "rear_pin_along_slot_N": 737.3197775814268,
+       "frame_contacts_N": [
+        953.7603202629841
+       ]
+      }
+     },
+     "contact_time_ms": 3.208125549217806,
+     "sigma_arm_MPa": 58.517909830976926,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.7976267009903738
+    },
+    "low": {
+     "E_J": 0.046699120161182744,
+     "omega0_rad_s": 7.100718951512225,
+     "worst": "midarm_compression_bending",
+     "worst_ratio": 0.21689379376418327,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 49.62354956465422,
+       "allowable_MPa": 276.0,
+       "ratio": 0.17979546943715297,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 109.0975782633842,
+       "allowable_MPa": 503.0,
+       "ratio": 0.21689379376418327,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 49.269529686475586,
+       "allowable_MPa": 780.0,
+       "ratio": 0.06316606370060973,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 49.269529686475586,
+       "allowable_MPa": 780.0,
+       "ratio": 0.06316606370060973,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 17.73703068713121,
+       "allowable_MPa": 780.0,
+       "ratio": 0.0227397829322195,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 11.567831218986262,
+       "allowable_MPa": 60.0,
+       "ratio": 0.19279718698310436,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 696.5315662898516,
+       "rear_pin_along_slot_N": 694.0698731391757,
+       "frame_contacts_N": [
+        638.0224873243056
+       ]
+      }
+     },
+     "contact_time_ms": 3.3032293538453454,
+     "sigma_arm_MPa": 49.62354956465422,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.8601913731190122
+    },
+    "high": {
+     "E_J": 0.06891315059593184,
+     "omega0_rad_s": 8.625792907093427,
+     "worst": "midarm_compression_bending",
+     "worst_ratio": 0.24335547677685515,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 65.49903515509969,
+       "allowable_MPa": 276.0,
+       "ratio": 0.23731534476485394,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 122.40780481875814,
+       "allowable_MPa": 503.0,
+       "ratio": 0.24335547677685515,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 55.280557729834186,
+       "allowable_MPa": 780.0,
+       "ratio": 0.07087250991004383,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 55.280557729834186,
+       "allowable_MPa": 780.0,
+       "ratio": 0.07087250991004383,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 19.901000782740304,
+       "allowable_MPa": 780.0,
+       "ratio": 0.025514103567615774,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 12.979140770764927,
+       "allowable_MPa": 60.0,
+       "ratio": 0.2163190128460821,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 781.5104732267708,
+       "rear_pin_along_slot_N": 778.7484462458956,
+       "frame_contacts_N": [
+        1168.8369674990186
+       ]
+      }
+     },
+     "contact_time_ms": 3.060546152437289,
+     "sigma_arm_MPa": 65.49903515509969,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.7461641353945192
+    }
+   }
+  },
+  {
+   "release_deg": 70.0,
+   "E_stow_J": 1.053757825186497,
+   "E_stow_band_J": [
+    0.8782724069827181,
+    1.2244057710740879
+   ],
+   "E_catch_J": 1.0547026813149847,
+   "t_stow_ms": 43.70000000000074,
+   "t_stow_band_ms": [
+    38.550000000000594,
+    50.10000000000092
+   ],
+   "grip_speed_catch_mps": 7.063081424101339,
+   "grip_speed_stow_mps": 7.311686436720749,
+   "grip_speed_stow_band_mps": [
+    6.36547703136283,
+    8.306930184425754
+   ],
+   "impact": {
+    "nominal": {
+     "E_J": 1.053757825186497,
+     "omega0_rad_s": 33.73015840162729,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 0.9332481099556198,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 257.57647834775105,
+       "allowable_MPa": 276.0,
+       "ratio": 0.9332481099556198,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 367.76038511224476,
+       "allowable_MPa": 503.0,
+       "ratio": 0.7311339664259339,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 166.08417437143737,
+       "allowable_MPa": 780.0,
+       "ratio": 0.21292842868132997,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 166.08417437143737,
+       "allowable_MPa": 780.0,
+       "ratio": 0.21292842868132997,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 59.79030277371745,
+       "allowable_MPa": 780.0,
+       "ratio": 0.07665423432527878,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 38.99435836914122,
+       "allowable_MPa": 60.0,
+       "ratio": 0.6499059728190203,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 2347.9596993727523,
+       "rear_pin_along_slot_N": 2339.661502148473,
+       "frame_contacts_N": [
+        5307.222163080421
+       ]
+      }
+     },
+     "contact_time_ms": 1.4002584870422934,
+     "sigma_arm_MPa": 257.57647834775105,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.756747611096837
+    },
+    "low": {
+     "E_J": 0.8782724069827181,
+     "omega0_rad_s": 30.79375099380004,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 0.8390337551716559,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 231.57331642737702,
+       "allowable_MPa": 276.0,
+       "ratio": 0.8390337551716559,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 341.1367687710029,
+       "allowable_MPa": 503.0,
+       "ratio": 0.6782043116719739,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 154.06068973899798,
+       "allowable_MPa": 780.0,
+       "ratio": 0.19751370479358715,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 154.06068973899798,
+       "allowable_MPa": 780.0,
+       "ratio": 0.19751370479358715,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 55.46184830603927,
+       "allowable_MPa": 780.0,
+       "ratio": 0.07110493372569138,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 36.17140386202092,
+       "allowable_MPa": 60.0,
+       "ratio": 0.602856731033682,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 2177.9816899095563,
+       "rear_pin_along_slot_N": 2170.284231721255,
+       "frame_contacts_N": [
+        4857.338928640344
+       ]
+      }
+     },
+     "contact_time_ms": 1.4277047146496888,
+     "sigma_arm_MPa": 231.57331642737702,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.7689218750190941
+    },
+    "high": {
+     "E_J": 1.2244057710740879,
+     "omega0_rad_s": 36.35889352676085,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 1.017711328030498,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 280.8883265364174,
+       "allowable_MPa": 276.0,
+       "ratio": 1.017711328030498,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 391.4078735806634,
+       "allowable_MPa": 503.0,
+       "ratio": 0.7781468659655336,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 176.76361064904702,
+       "allowable_MPa": 780.0,
+       "ratio": 0.22662001365262438,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 176.76361064904702,
+       "allowable_MPa": 780.0,
+       "ratio": 0.22662001365262438,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 63.634899833656924,
+       "allowable_MPa": 780.0,
+       "ratio": 0.08158320491494478,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 41.50174817292939,
+       "allowable_MPa": 60.0,
+       "ratio": 0.6916958028821565,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 2498.936672866737,
+       "rear_pin_along_slot_N": 2490.1048903757633,
+       "frame_contacts_N": [
+        5710.1524982667315
+       ]
+      }
+     },
+     "contact_time_ms": 1.3804372921932955,
+     "sigma_arm_MPa": 280.8883265364174,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.7573290619582433
+    }
+   }
+  },
+  {
+   "release_deg": 100.0,
+   "E_stow_J": 5.895382957303231,
+   "E_stow_band_J": [
+    5.021075030383245,
+    6.722498173569491
+   ],
+   "E_catch_J": 5.90693919973564,
+   "t_stow_ms": 29.850000000000342,
+   "t_stow_band_ms": [
+    26.550000000000246,
+    33.850000000000456
+   ],
+   "grip_speed_catch_mps": 16.715156154770174,
+   "grip_speed_stow_mps": 17.29430694730469,
+   "grip_speed_stow_band_mps": [
+    15.220765356740047,
+    19.463725672874283
+   ],
+   "impact": {
+    "nominal": {
+     "E_J": 5.895382957303231,
+     "omega0_rad_s": 79.78182842323517,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 2.404754682134559,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 663.7122922691383,
+       "allowable_MPa": 276.0,
+       "ratio": 2.404754682134559,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 771.6366068988932,
+       "allowable_MPa": 503.0,
+       "ratio": 1.5340688009918353,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 348.4786125957127,
+       "allowable_MPa": 780.0,
+       "ratio": 0.44676745204578555,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 348.4786125957127,
+       "allowable_MPa": 780.0,
+       "ratio": 0.44676745204578555,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 125.45230053445657,
+       "allowable_MPa": 780.0,
+       "ratio": 0.1608362827364828,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 81.81815007339611,
+       "allowable_MPa": 60.0,
+       "ratio": 1.3636358345566018,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 4926.500321687346,
+       "rear_pin_along_slot_N": 4909.089004403767,
+       "frame_contacts_N": [
+        12428.764654899802
+       ]
+      }
+     },
+     "contact_time_ms": 1.2290599677442144,
+     "sigma_arm_MPa": 663.7122922691383,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.8097287018403247
+    },
+    "low": {
+     "E_J": 5.021075030383245,
+     "omega0_rad_s": 73.62856391994359,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 2.2078015150466936,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 609.3532181528874,
+       "allowable_MPa": 276.0,
+       "ratio": 2.2078015150466936,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 718.2762994195634,
+       "allowable_MPa": 503.0,
+       "ratio": 1.4279846906949571,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 324.38057765047074,
+       "allowable_MPa": 780.0,
+       "ratio": 0.41587253544932146,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 324.38057765047074,
+       "allowable_MPa": 780.0,
+       "ratio": 0.41587253544932146,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 116.77700795416946,
+       "allowable_MPa": 780.0,
+       "ratio": 0.14971411276175572,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 76.1602515156124,
+       "allowable_MPa": 60.0,
+       "ratio": 1.2693375252602066,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 4585.822378712695,
+       "rear_pin_along_slot_N": 4569.615090936744,
+       "frame_contacts_N": [
+        11469.853830623999
+       ]
+      }
+     },
+     "contact_time_ms": 1.2394714442338377,
+     "sigma_arm_MPa": 609.3532181528874,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.812734100831118
+    },
+    "high": {
+     "E_J": 6.722498173569491,
+     "omega0_rad_s": 85.19484572255398,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 2.5776957132295055,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 711.4440168513436,
+       "allowable_MPa": 276.0,
+       "ratio": 2.5776957132295055,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 818.5211897119866,
+       "allowable_MPa": 503.0,
+       "ratio": 1.6272787071808879,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 369.65214716465573,
+       "allowable_MPa": 780.0,
+       "ratio": 0.4739130091854561,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 369.65214716465573,
+       "allowable_MPa": 780.0,
+       "ratio": 0.4739130091854561,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 133.07477297927605,
+       "allowable_MPa": 780.0,
+       "ratio": 0.17060868330676415,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 86.789414783279,
+       "allowable_MPa": 60.0,
+       "ratio": 1.4464902463879834,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 5225.8341146227895,
+       "rear_pin_along_slot_N": 5207.36488699674,
+       "frame_contacts_N": [
+        13272.724958468261
+       ]
+      }
+     },
+     "contact_time_ms": 1.2212112414227516,
+     "sigma_arm_MPa": 711.4440168513436,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.8072362338868391
+    }
+   }
+  },
+  {
+   "release_deg": 134.0,
+   "E_stow_J": 12.191003972214364,
+   "E_stow_band_J": [
+    10.29832853234782,
+    14.000332989880581
+   ],
+   "E_catch_J": 12.218297418867405,
+   "t_stow_ms": 33.05000000000043,
+   "t_stow_band_ms": [
+    29.10000000000032,
+    38.000000000000576
+   ],
+   "grip_speed_catch_mps": 24.0400039181306,
+   "grip_speed_stow_mps": 24.8694905201899,
+   "grip_speed_stow_band_mps": [
+    21.799076440220105,
+    28.088129366895235
+   ],
+   "impact": {
+    "nominal": {
+     "E_J": 12.191003972214364,
+     "omega0_rad_s": 114.72754772426948,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 3.5191565142798162,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 971.2871979412292,
+       "allowable_MPa": 276.0,
+       "ratio": 3.5191565142798162,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 1073.7056776316338,
+       "allowable_MPa": 503.0,
+       "ratio": 2.134603732866071,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 484.8959491190101,
+       "allowable_MPa": 780.0,
+       "ratio": 0.6216614732295002,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 484.8959491190101,
+       "allowable_MPa": 780.0,
+       "ratio": 0.6216614732295002,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 174.56254168284363,
+       "allowable_MPa": 780.0,
+       "ratio": 0.22379813036262003,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 113.84712892273811,
+       "allowable_MPa": 60.0,
+       "ratio": 1.8974521487123017,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 6855.054981784795,
+       "rear_pin_along_slot_N": 6830.827735364286,
+       "frame_contacts_N": [
+        17880.753935266846
+       ]
+      }
+     },
+     "contact_time_ms": 1.191566981413063,
+     "sigma_arm_MPa": 971.2871979412292,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.7976715026038859
+    },
+    "low": {
+     "E_J": 10.29832853234782,
+     "omega0_rad_s": 105.44630003084414,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 3.223286956454511,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 889.6271999814451,
+       "allowable_MPa": 276.0,
+       "ratio": 3.223286956454511,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 993.595053508109,
+       "allowable_MPa": 503.0,
+       "ratio": 1.9753380785449484,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 448.71721044960367,
+       "allowable_MPa": 780.0,
+       "ratio": 0.5752784749353893,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 448.71721044960367,
+       "allowable_MPa": 780.0,
+       "ratio": 0.5752784749353893,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 161.5381957618573,
+       "allowable_MPa": 780.0,
+       "ratio": 0.20710025097674015,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 105.35284157502703,
+       "allowable_MPa": 60.0,
+       "ratio": 1.7558806929171171,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 6343.59011349501,
+       "rear_pin_along_slot_N": 6321.170494501622,
+       "frame_contacts_N": [
+        16432.366886548545
+       ]
+      }
+     },
+     "contact_time_ms": 1.1990947561005627,
+     "sigma_arm_MPa": 889.6271999814451,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.8000634071890658
+    },
+    "high": {
+     "E_J": 14.000332989880581,
+     "omega0_rad_s": 122.94677943517348,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 3.7806775208891588,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 1043.4669957654078,
+       "allowable_MPa": 276.0,
+       "ratio": 3.7806775208891588,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 1144.6014159610083,
+       "allowable_MPa": 503.0,
+       "ratio": 2.2755495347137344,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 516.9131555489356,
+       "allowable_MPa": 780.0,
+       "ratio": 0.6627091737806867,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 516.9131555489356,
+       "allowable_MPa": 780.0,
+       "ratio": 0.6627091737806867,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 186.0887359976168,
+       "allowable_MPa": 780.0,
+       "ratio": 0.23857530256104717,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 121.36434377016309,
+       "allowable_MPa": 60.0,
+       "ratio": 2.0227390628360515,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 7307.687574074043,
+       "rear_pin_along_slot_N": 7281.860626209786,
+       "frame_contacts_N": [
+        19163.14086833007
+       ]
+      }
+     },
+     "contact_time_ms": 1.1858482068442648,
+     "sigma_arm_MPa": 1043.4669957654078,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.7958684565211878
+    }
+   }
+  },
+  {
+   "release_deg": 139.69,
+   "E_stow_J": 12.899042357587954,
+   "E_stow_band_J": [
+    10.8739166296983,
+    14.843588215892861
+   ],
+   "E_catch_J": 12.93306534387467,
+   "t_stow_ms": 34.80000000000048,
+   "t_stow_band_ms": [
+    30.550000000000363,
+    40.100000000000634
+   ],
+   "grip_speed_catch_mps": 24.733178040536863,
+   "grip_speed_stow_mps": 25.5814929412834,
+   "grip_speed_stow_band_mps": [
+    22.396043690413325,
+    28.9225302828997
+   ],
+   "impact": {
+    "nominal": {
+     "E_J": 12.899042357587954,
+     "omega0_rad_s": 118.01214624386861,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 3.6237267686785333,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 1000.1485881552752,
+       "allowable_MPa": 276.0,
+       "ratio": 3.6237267686785333,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 1102.0422286167993,
+       "allowable_MPa": 503.0,
+       "ratio": 2.1909388242878713,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 497.6930117321269,
+       "allowable_MPa": 780.0,
+       "ratio": 0.638067963759137,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 497.6930117321269,
+       "allowable_MPa": 780.0,
+       "ratio": 0.638067963759137,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 179.16948422356566,
+       "allowable_MPa": 780.0,
+       "ratio": 0.2297044669532893,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 116.85170926578874,
+       "allowable_MPa": 60.0,
+       "ratio": 1.9475284877631458,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 7035.969192302829,
+       "rear_pin_along_slot_N": 7011.102555947325,
+       "frame_contacts_N": [
+        18393.262772718645
+       ]
+      }
+     },
+     "contact_time_ms": 1.1891890215796086,
+     "sigma_arm_MPa": 1000.1485881552752,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.796919837843552
+    },
+    "low": {
+     "E_J": 10.8739166296983,
+     "omega0_rad_s": 108.35300837412744,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 3.3159953385742647,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 915.2147134464971,
+       "allowable_MPa": 276.0,
+       "ratio": 3.3159953385742647,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 1018.6910553178562,
+       "allowable_MPa": 503.0,
+       "ratio": 2.025230726278044,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 460.0508094704004,
+       "allowable_MPa": 780.0,
+       "ratio": 0.5898087300902569,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 460.0508094704004,
+       "allowable_MPa": 780.0,
+       "ratio": 0.5898087300902569,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 165.61829140934412,
+       "allowable_MPa": 780.0,
+       "ratio": 0.21233114283249246,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 108.0138201029433,
+       "allowable_MPa": 60.0,
+       "ratio": 1.800230335049055,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 6503.815094896114,
+       "rear_pin_along_slot_N": 6480.829206176598,
+       "frame_contacts_N": [
+        16885.995334288775
+       ]
+      }
+     },
+     "contact_time_ms": 1.1966000865820308,
+     "sigma_arm_MPa": 915.2147134464971,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.7992672792837174
+    },
+    "high": {
+     "E_J": 14.843588215892861,
+     "omega0_rad_s": 126.59525364773957,
+     "worst": "lever_arm_bending",
+     "worst_ratio": 3.896596617737794,
+     "checks": {
+      "lever_arm_bending": {
+       "stress_MPa": 1075.4606664956311,
+       "allowable_MPa": 276.0,
+       "ratio": 3.896596617737794,
+       "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+      },
+      "midarm_compression_bending": {
+       "stress_MPa": 1176.0591816473823,
+       "allowable_MPa": 503.0,
+       "ratio": 2.3380898243486725,
+       "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+      },
+      "crank_pin_shear": {
+       "stress_MPa": 531.1197891427005,
+       "allowable_MPa": 780.0,
+       "ratio": 0.6809228065932057,
+       "what": "3x27 dowel, 2 shear planes"
+      },
+      "pivot_pin_shear": {
+       "stress_MPa": 531.1197891427005,
+       "allowable_MPa": 780.0,
+       "ratio": 0.6809228065932057,
+       "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+      },
+      "rear_pin_shear": {
+       "stress_MPa": 191.2031240913722,
+       "allowable_MPa": 780.0,
+       "ratio": 0.2451322103735541,
+       "what": "5x33 dowel, 2 shear planes"
+      },
+      "W300_nose_pressure": {
+       "stress_MPa": 124.69987265887833,
+       "allowable_MPa": 60.0,
+       "ratio": 2.0783312109813057,
+       "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+      },
+      "_forces": {
+       "midarm_N": 7508.5291248609055,
+       "rear_pin_along_slot_N": 7481.9923595327,
+       "frame_contacts_N": [
+        19732.28480082532
+       ]
+      }
+     },
+     "contact_time_ms": 1.1835480534675287,
+     "sigma_arm_MPa": 1075.4606664956311,
+     "sigma_arm_at_s_mm": 95.32814477152192,
+     "rebound_ratio": -0.7951447954738698
+    }
+   }
+  }
+ ],
+ "kick": {
+  "0.1": {
+   "friction_fraction": 0.13424910218275277,
+   "E_stow_J": 1.4838970388587618,
+   "impact": {
+    "E_J": 1.4838970388587618,
+    "omega0_rad_s": 40.026706659565235,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.1354194760314655,
+    "checks": {
+     "lever_arm_bending": {
+      "stress_MPa": 313.37577538468446,
+      "allowable_MPa": 276.0,
+      "ratio": 1.1354194760314655,
+      "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+     },
+     "midarm_compression_bending": {
+      "stress_MPa": 424.16637447499016,
+      "allowable_MPa": 503.0,
+      "ratio": 0.8432731102882508,
+      "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+     },
+     "crank_pin_shear": {
+      "stress_MPa": 191.5576689406156,
+      "allowable_MPa": 780.0,
+      "ratio": 0.24558675505207128,
+      "what": "3x27 dowel, 2 shear planes"
+     },
+     "pivot_pin_shear": {
+      "stress_MPa": 191.5576689406156,
+      "allowable_MPa": 780.0,
+      "ratio": 0.24558675505207128,
+      "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+     },
+     "rear_pin_shear": {
+      "stress_MPa": 68.96076081862161,
+      "allowable_MPa": 780.0,
+      "ratio": 0.08841123181874565,
+      "what": "5x33 dowel, 2 shear planes"
+     },
+     "W300_nose_pressure": {
+      "stress_MPa": 44.975196579068445,
+      "allowable_MPa": 60.0,
+      "ratio": 0.7495866096511408,
+      "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+     },
+     "_forces": {
+      "midarm_N": 2708.0827446718063,
+      "rear_pin_along_slot_N": 2698.5117947441067,
+      "frame_contacts_N": [
+       6273.1536855366785
+      ]
+     }
+    },
+    "contact_time_ms": 1.3558747663880237,
+    "sigma_arm_MPa": 313.37577538468446,
+    "sigma_arm_at_s_mm": 95.32814477152192,
+    "rebound_ratio": -0.7462034767952743
+   }
+  },
+  "0.2": {
+   "friction_fraction": 0.2690773771358657,
+   "E_stow_J": 1.2528013755891263,
+   "impact": {
+    "E_J": 1.2528013755891263,
+    "omega0_rad_s": 36.7780827090128,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.031181138774889,
+    "checks": {
+     "lever_arm_bending": {
+      "stress_MPa": 284.6059943018694,
+      "allowable_MPa": 276.0,
+      "ratio": 1.031181138774889,
+      "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+     },
+     "midarm_compression_bending": {
+      "stress_MPa": 395.1646933772887,
+      "allowable_MPa": 503.0,
+      "ratio": 0.7856156925989835,
+      "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+     },
+     "crank_pin_shear": {
+      "stress_MPa": 178.4602270858455,
+      "allowable_MPa": 780.0,
+      "ratio": 0.22879516293057114,
+      "what": "3x27 dowel, 2 shear planes"
+     },
+     "pivot_pin_shear": {
+      "stress_MPa": 178.4602270858455,
+      "allowable_MPa": 780.0,
+      "ratio": 0.22879516293057114,
+      "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+     },
+     "rear_pin_shear": {
+      "stress_MPa": 64.24568175090438,
+      "allowable_MPa": 780.0,
+      "ratio": 0.08236625865500562,
+      "what": "5x33 dowel, 2 shear planes"
+     },
+     "W300_nose_pressure": {
+      "stress_MPa": 41.900091179431236,
+      "allowable_MPa": 60.0,
+      "ratio": 0.6983348529905206,
+      "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+     },
+     "_forces": {
+      "midarm_N": 2522.922022668863,
+      "rear_pin_along_slot_N": 2514.005470765874,
+      "frame_contacts_N": [
+       5774.47699982419
+      ]
+     }
+    },
+    "contact_time_ms": 1.3775827678124415,
+    "sigma_arm_MPa": 284.6059943018694,
+    "sigma_arm_at_s_mm": 95.32814477152192,
+    "rebound_ratio": -0.7580679531448626
+   }
+  },
+  "0.3": {
+   "friction_fraction": 0.405104175177385,
+   "E_stow_J": 1.0196514437459623,
+   "impact": {
+    "E_J": 1.0196514437459623,
+    "omega0_rad_s": 33.17980609107765,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 0.9155594548210002,
+    "checks": {
+     "lever_arm_bending": {
+      "stress_MPa": 252.69440953059606,
+      "allowable_MPa": 276.0,
+      "ratio": 0.9155594548210002,
+      "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+     },
+     "midarm_compression_bending": {
+      "stress_MPa": 362.78848738644996,
+      "allowable_MPa": 503.0,
+      "ratio": 0.7212494779054671,
+      "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+     },
+     "crank_pin_shear": {
+      "stress_MPa": 163.83881689881065,
+      "allowable_MPa": 780.0,
+      "ratio": 0.21004976525488545,
+      "what": "3x27 dowel, 2 shear planes"
+     },
+     "pivot_pin_shear": {
+      "stress_MPa": 163.83881689881065,
+      "allowable_MPa": 780.0,
+      "ratio": 0.21004976525488545,
+      "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+     },
+     "rear_pin_shear": {
+      "stress_MPa": 58.981974083571835,
+      "allowable_MPa": 780.0,
+      "ratio": 0.07561791549175877,
+      "what": "5x33 dowel, 2 shear planes"
+     },
+     "W300_nose_pressure": {
+      "stress_MPa": 38.46717825528751,
+      "allowable_MPa": 60.0,
+      "ratio": 0.6411196375881251,
+      "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+     },
+     "_forces": {
+      "midarm_N": 2316.2167059396606,
+      "rear_pin_along_slot_N": 2308.0306953172503,
+      "frame_contacts_N": [
+       5222.929624655332
+      ]
+     }
+    },
+    "contact_time_ms": 1.4051554309120042,
+    "sigma_arm_MPa": 252.69440953059606,
+    "sigma_arm_at_s_mm": 95.32814477152192,
+    "rebound_ratio": -0.7596741780271994
+   }
+  }
+ },
+ "sensitivity": {
+  "12.191": [
+   {
+    "input": "nominal",
+    "value": null,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.4955061940748933,
+    "change_pct": 0.0,
+    "midarm_N": 6840.341820202189,
+    "midarm_change_pct": 0.0,
+    "frame_contacts_N": [
+     17744.55272373966
+    ]
+   },
+   {
+    "input": "over_rotation_to_frame_deg",
+    "value": 0.3,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.5435287621526497,
+    "change_pct": 1.3738373045700136,
+    "midarm_N": 6656.589346150356,
+    "midarm_change_pct": -2.6863054344615,
+    "frame_contacts_N": [
+     17747.676942520608
+    ]
+   },
+   {
+    "input": "over_rotation_to_frame_deg",
+    "value": 0.6,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.4423925881136,
+    "change_pct": -1.5194825302076165,
+    "midarm_N": 7018.160136907914,
+    "midarm_change_pct": 2.599553083452033,
+    "frame_contacts_N": [
+     17737.653545082878
+    ]
+   },
+   {
+    "input": "k_frame_contact_N_mm",
+    "value": 20000.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.4734899367302403,
+    "change_pct": -0.6298446096869137,
+    "midarm_N": 6870.6367725020955,
+    "midarm_change_pct": 0.44288652667083817,
+    "frame_contacts_N": [
+     10731.535299243915
+    ]
+   },
+   {
+    "input": "k_frame_contact_N_mm",
+    "value": 200000.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.6497069050170325,
+    "change_pct": 4.411398589523863,
+    "midarm_N": 6869.355366235002,
+    "midarm_change_pct": 0.4241534530792679,
+    "frame_contacts_N": [
+     31418.82784468506
+    ]
+   },
+   {
+    "input": "E_W300_MPa",
+    "value": 2500.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.5138660953346585,
+    "change_pct": 0.5252429902967037,
+    "midarm_N": 6625.703304757191,
+    "midarm_change_pct": -3.137833182708605,
+    "frame_contacts_N": [
+     17744.63786399781
+    ]
+   },
+   {
+    "input": "E_W300_MPa",
+    "value": 4500.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.4847505260995373,
+    "change_pct": -0.307699868865563,
+    "midarm_N": 6965.647544810898,
+    "midarm_change_pct": 1.8318634931171474,
+    "frame_contacts_N": [
+     17744.502553880568
+    ]
+   },
+   {
+    "input": "k_midarm_N_mm x",
+    "value": 0.7,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.6094175106837287,
+    "change_pct": 3.25879315567863,
+    "midarm_N": 5487.606875220908,
+    "midarm_change_pct": -19.775838408924674,
+    "frame_contacts_N": [
+     17745.07406550105
+    ]
+   },
+   {
+    "input": "k_midarm_N_mm x",
+    "value": 1.3,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.404597604399475,
+    "change_pct": -2.6007274662969926,
+    "midarm_N": 7885.380782911257,
+    "midarm_change_pct": 15.277583930420846,
+    "frame_contacts_N": [
+     17744.123218188775
+    ]
+   },
+   {
+    "input": "k_noses_N_mm x",
+    "value": 2.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.470694084178074,
+    "change_pct": -0.7098288064509073,
+    "midarm_N": 7128.81756056998,
+    "midarm_change_pct": 4.217270831638986,
+    "frame_contacts_N": [
+     17744.436699031154
+    ]
+   },
+   {
+    "input": "k_rear_pin_N_mm x",
+    "value": 0.5,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.5123559466437646,
+    "change_pct": 0.48204041513164597,
+    "midarm_N": 6643.396906383783,
+    "midarm_change_pct": -2.8791677228285795,
+    "frame_contacts_N": [
+     17744.630883035818
+    ]
+   },
+   {
+    "input": "k_rear_pin_N_mm x",
+    "value": 2.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.4866780385365166,
+    "change_pct": -0.25255728493175367,
+    "midarm_N": 6943.217919805734,
+    "midarm_change_pct": 1.503961385375674,
+    "frame_contacts_N": [
+     17744.511559770708
+    ]
+   },
+   {
+    "input": "k_crank_pin_N_mm x",
+    "value": 0.5,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.528194452489302,
+    "change_pct": 0.9351509223418875,
+    "midarm_N": 6457.395996627609,
+    "midarm_change_pct": -5.598343381665416,
+    "frame_contacts_N": [
+     17744.703937885934
+    ]
+   },
+   {
+    "input": "k_crank_pin_N_mm x",
+    "value": 2.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.477560332607246,
+    "change_pct": -0.5133980737343946,
+    "midarm_N": 7049.203957223695,
+    "midarm_change_pct": 3.0533874258250604,
+    "frame_contacts_N": [
+     17744.46890564927
+    ]
+   },
+   {
+    "input": "k_pivot_N_mm x",
+    "value": 0.5,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.528194452489302,
+    "change_pct": 0.9351509223418875,
+    "midarm_N": 6457.395996627609,
+    "midarm_change_pct": -5.598343381665416,
+    "frame_contacts_N": [
+     17744.703937885934
+    ]
+   },
+   {
+    "input": "k_pivot_N_mm x",
+    "value": 2.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.477560332607246,
+    "change_pct": -0.5133980737343946,
+    "midarm_N": 7049.203957223695,
+    "midarm_change_pct": 3.0533874258250604,
+    "frame_contacts_N": [
+     17744.46890564927
+    ]
+   },
+   {
+    "input": "k_frame_N_mm x",
+    "value": 0.5,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.52039765092683,
+    "change_pct": 0.7120987768274967,
+    "midarm_N": 6549.084991239768,
+    "midarm_change_pct": -4.25792798982979,
+    "frame_contacts_N": [
+     17744.668016745763
+    ]
+   },
+   {
+    "input": "k_frame_N_mm x",
+    "value": 2.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.4821564161217506,
+    "change_pct": -0.3819125818106506,
+    "midarm_N": 6995.813627704279,
+    "midarm_change_pct": 2.272866058285583,
+    "frame_contacts_N": [
+     17744.49042399073
+    ]
+   },
+   {
+    "input": "inertia_scale (at the same energy)",
+    "value": 0.9,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.495506194076273,
+    "change_pct": 3.9479530755670567e-11,
+    "midarm_N": 6840.341820202066,
+    "midarm_change_pct": -1.8096635301390052e-12,
+    "frame_contacts_N": [
+     17744.55272373977
+    ]
+   },
+   {
+    "input": "inertia_scale (at the same energy)",
+    "value": 1.1,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 3.4955061940937475,
+    "change_pct": 5.393907542838861e-10,
+    "midarm_N": 6840.341820202217,
+    "midarm_change_pct": 3.9968028886505635e-13,
+    "frame_contacts_N": [
+     17744.55272373966
+    ]
+   },
+   {
+    "input": "no frame contact (if the lever had room to over-rotate)",
+    "value": null,
+    "worst": "midarm_compression_bending",
+    "worst_ratio": 3.5705377695588356,
+    "change_pct": 2.146515306170116,
+    "midarm_N": 11466.405847609725,
+    "midarm_change_pct": 67.62913534152591,
+    "frame_contacts_N": []
+   }
+  ],
+  "1.714": [
+   {
+    "input": "nominal",
+    "value": null,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2169707120912903,
+    "change_pct": 0.0,
+    "midarm_N": 2875.3941591141124,
+    "midarm_change_pct": 0.0,
+    "frame_contacts_N": [
+     6681.4760776202365
+    ]
+   },
+   {
+    "input": "over_rotation_to_frame_deg",
+    "value": 0.3,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2646971245281724,
+    "change_pct": 3.92173878653721,
+    "midarm_N": 2717.065447706252,
+    "midarm_change_pct": -5.50633070273191,
+    "frame_contacts_N": [
+     6651.345305644605
+    ]
+   },
+   {
+    "input": "over_rotation_to_frame_deg",
+    "value": 0.6,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.164962086687407,
+    "change_pct": -4.273613562524403,
+    "midarm_N": 3016.6401886292315,
+    "midarm_change_pct": 4.9122319132287595,
+    "frame_contacts_N": [
+     6725.606951652736
+    ]
+   },
+   {
+    "input": "k_frame_contact_N_mm",
+    "value": 20000.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.240435842117033,
+    "change_pct": 1.9281589764325036,
+    "midarm_N": 2886.2008414335746,
+    "midarm_change_pct": 0.3758330761439499,
+    "frame_contacts_N": [
+     4046.0420064654913
+    ]
+   },
+   {
+    "input": "k_frame_contact_N_mm",
+    "value": 200000.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.3323292373489317,
+    "change_pct": 9.47915378007782,
+    "midarm_N": 2882.577920485275,
+    "midarm_change_pct": 0.24983570855467985,
+    "frame_contacts_N": [
+     11822.042552799727
+    ]
+   },
+   {
+    "input": "E_W300_MPa",
+    "value": 2500.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2269628691253802,
+    "change_pct": 0.8210679957054268,
+    "midarm_N": 2790.3204785530697,
+    "midarm_change_pct": -2.958678909859558,
+    "frame_contacts_N": [
+     6680.480050200588
+    ]
+   },
+   {
+    "input": "E_W300_MPa",
+    "value": 4500.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2111222721405035,
+    "change_pct": -0.4805735990750848,
+    "midarm_N": 2924.8797181688146,
+    "midarm_change_pct": 1.7210008894901652,
+    "frame_contacts_N": [
+     6682.062990106315
+    ]
+   },
+   {
+    "input": "k_midarm_N_mm x",
+    "value": 0.7,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.279215247420457,
+    "change_pct": 5.114711037063757,
+    "midarm_N": 2332.225905904567,
+    "midarm_change_pct": -18.89021898051333,
+    "frame_contacts_N": [
+     6675.376813083167
+    ]
+   },
+   {
+    "input": "k_midarm_N_mm x",
+    "value": 1.3,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.167803304252636,
+    "change_pct": -4.04014717446759,
+    "midarm_N": 3283.9563911094224,
+    "midarm_change_pct": 14.208912218183855,
+    "frame_contacts_N": [
+     6686.500458694202
+    ]
+   },
+   {
+    "input": "k_noses_N_mm x",
+    "value": 2.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2035047106932817,
+    "change_pct": -1.1065181161893478,
+    "midarm_N": 2989.1179042669305,
+    "midarm_change_pct": 3.9550662921237656,
+    "frame_contacts_N": [
+     6682.833384606255
+    ]
+   },
+   {
+    "input": "k_rear_pin_N_mm x",
+    "value": 0.5,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2261409323976376,
+    "change_pct": 0.7535284304902357,
+    "midarm_N": 2797.348157571148,
+    "midarm_change_pct": -2.7142714085156894,
+    "frame_contacts_N": [
+     6680.5617187724665
+    ]
+   },
+   {
+    "input": "k_rear_pin_N_mm x",
+    "value": 2.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2121672866851738,
+    "change_pct": -0.39470345164362985,
+    "midarm_N": 2916.031647788605,
+    "midarm_change_pct": 1.4132841073521751,
+    "frame_contacts_N": [
+     6681.957635070419
+    ]
+   },
+   {
+    "input": "k_crank_pin_N_mm x",
+    "value": 0.5,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2347793396797846,
+    "change_pct": 1.4633571220371566,
+    "midarm_N": 2723.3392237776497,
+    "midarm_change_pct": -5.288142317966926,
+    "frame_contacts_N": [
+     6679.707062256241
+    ]
+   },
+   {
+    "input": "k_crank_pin_N_mm x",
+    "value": 2.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2072273408729306,
+    "change_pct": -0.8006249551902767,
+    "midarm_N": 2957.8033762391874,
+    "midarm_change_pct": 2.8660146249467555,
+    "frame_contacts_N": [
+     6682.456620895425
+    ]
+   },
+   {
+    "input": "k_pivot_N_mm x",
+    "value": 0.5,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2347793396797846,
+    "change_pct": 1.4633571220371566,
+    "midarm_N": 2723.3392237776497,
+    "midarm_change_pct": -5.288142317966926,
+    "frame_contacts_N": [
+     6679.707062256241
+    ]
+   },
+   {
+    "input": "k_pivot_N_mm x",
+    "value": 2.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2072273408729306,
+    "change_pct": -0.8006249551902767,
+    "midarm_N": 2957.8033762391874,
+    "midarm_change_pct": 2.8660146249467555,
+    "frame_contacts_N": [
+     6682.456620895425
+    ]
+   },
+   {
+    "input": "k_frame_N_mm x",
+    "value": 0.5,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2305236582798478,
+    "change_pct": 1.1136624779792381,
+    "midarm_N": 2759.8581914115657,
+    "midarm_change_pct": -4.0180914792614875,
+    "frame_contacts_N": [
+     6680.12729923984
+    ]
+   },
+   {
+    "input": "k_frame_N_mm x",
+    "value": 2.0,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2097169669041066,
+    "change_pct": -0.5960492816395324,
+    "midarm_N": 2936.772919095709,
+    "midarm_change_pct": 2.1346207366751635,
+    "frame_contacts_N": [
+     6682.204890833296
+    ]
+   },
+   {
+    "input": "inertia_scale (at the same energy)",
+    "value": 0.9,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2169707120951665,
+    "change_pct": 3.185229857649574e-10,
+    "midarm_N": 2875.3941591141656,
+    "midarm_change_pct": 1.84297022087776e-12,
+    "frame_contacts_N": [
+     6681.476077620223
+    ]
+   },
+   {
+    "input": "inertia_scale (at the same energy)",
+    "value": 1.1,
+    "worst": "lever_arm_bending",
+    "worst_ratio": 1.2169707120927615,
+    "change_pct": 1.2090328738167955e-10,
+    "midarm_N": 2875.3941591141634,
+    "midarm_change_pct": 1.7763568394002505e-12,
+    "frame_contacts_N": [
+     6681.476077620357
+    ]
+   },
+   {
+    "input": "no frame contact (if the lever had room to over-rotate)",
+    "value": null,
+    "worst": "midarm_compression_bending",
+    "worst_ratio": 1.3388110983007413,
+    "change_pct": 10.01177637217545,
+    "midarm_N": 4299.450782254905,
+    "midarm_change_pct": 49.525614379752845,
+    "frame_contacts_N": []
+   }
+  ]
+ },
+ "energy_limit": {
+  "nominal": {
+   "E_limit_J": 1.2128805983655822,
+   "bounded": true,
+   "governing": "lever_arm_bending",
+   "chain_energy_before_frame_J": null,
+   "E_limit_head_mesh_J": 1.1814772896101657,
+   "check_at_corrected": 0.9970523164763683
+  },
+  "over 0.30 deg": {
+   "E_limit_J": 1.1112353415476326,
+   "bounded": true,
+   "governing": "lever_arm_bending",
+   "chain_energy_before_frame_J": null,
+   "E_limit_head_mesh_J": 1.0874470288636136,
+   "check_at_corrected": 0.9987032691854147
+  },
+  "over 0.60 deg": {
+   "E_limit_J": 1.3215080491992075,
+   "bounded": true,
+   "governing": "lever_arm_bending",
+   "chain_energy_before_frame_J": null,
+   "E_limit_head_mesh_J": 1.2829225241821516,
+   "check_at_corrected": 0.9971848999500385
+  },
+  "contact 20 kN/mm": {
+   "E_limit_J": 1.1691036257393002,
+   "bounded": true,
+   "governing": "lever_arm_bending",
+   "chain_energy_before_frame_J": null,
+   "E_limit_head_mesh_J": 1.1956568889510846,
+   "check_at_corrected": 1.0013273482729317
+  },
+  "contact 200 kN/mm": {
+   "E_limit_J": 1.005709056100404,
+   "bounded": true,
+   "governing": "lever_arm_bending",
+   "chain_energy_before_frame_J": null,
+   "E_limit_head_mesh_J": 1.1120793006186418,
+   "check_at_corrected": 1.0057469467151392
+  }
+ },
+ "fixes": {
+  "tip_pad": [
+   {
+    "k_pad_N_mm": 100.0,
+    "extra_clearance_at_tip_mm": 0.0,
+    "E_limit_J": 1.1918336642208893,
+    "bounded": true,
+    "governing": "lever_arm_bending",
+    "chain_energy_before_frame_J": null
+   },
+   {
+    "k_pad_N_mm": 100.0,
+    "extra_clearance_at_tip_mm": 3.0,
+    "E_limit_J": 2.029217651320978,
+    "bounded": true,
+    "governing": "midarm_compression_bending",
+    "chain_energy_before_frame_J": null
+   },
+   {
+    "k_pad_N_mm": 100.0,
+    "extra_clearance_at_tip_mm": 8.0,
+    "E_limit_J": 2.172591091304427,
+    "bounded": true,
+    "governing": "midarm_compression_bending",
+    "chain_energy_before_frame_J": null
+   },
+   {
+    "k_pad_N_mm": 1000.0,
+    "extra_clearance_at_tip_mm": 0.0,
+    "E_limit_J": 1.6563067912145941,
+    "bounded": true,
+    "governing": "lever_arm_bending",
+    "chain_energy_before_frame_J": null
+   },
+   {
+    "k_pad_N_mm": 1000.0,
+    "extra_clearance_at_tip_mm": 3.0,
+    "E_limit_J": 1.6563067912145941,
+    "bounded": true,
+    "governing": "lever_arm_bending",
+    "chain_energy_before_frame_J": null
+   },
+   {
+    "k_pad_N_mm": 1000.0,
+    "extra_clearance_at_tip_mm": 8.0,
+    "E_limit_J": 1.6563067912145941,
+    "bounded": true,
+    "governing": "lever_arm_bending",
+    "chain_energy_before_frame_J": null
+   }
+  ],
+  "arm_in_7075": {
+   "E_limit_J": 2.222599003896822,
+   "bounded": true,
+   "governing": "midarm_compression_bending",
+   "chain_energy_before_frame_J": null,
+   "E_limit_head_mesh_J": 2.2184197469971054,
+   "check_at_corrected": 0.9999291163799939
+  }
+ },
+ "kick_no_friction": {
+  "E_J": 1.714,
+  "omega0_rad_s": 43.018313791164644,
+  "worst": "lever_arm_bending",
+  "worst_ratio": 1.2312611584810103,
+  "checks": {
+   "lever_arm_bending": {
+    "stress_MPa": 339.8280797407588,
+    "allowable_MPa": 276.0,
+    "ratio": 1.2312611584810103,
+    "what": "PlateArm pair, 6061-T6, elastic peak at s 95 mm from the pivot"
+   },
+   "midarm_compression_bending": {
+    "stress_MPa": 450.7219328321558,
+    "allowable_MPa": 503.0,
+    "ratio": 0.8960674608989181,
+    "what": "PlateMidarmV2 pair, 7075-T6, F/A + F e c/I at s 105 mm (e -11.1 mm)"
+   },
+   "crank_pin_shear": {
+    "stress_MPa": 203.55041792410452,
+    "allowable_MPa": 780.0,
+    "ratio": 0.26096207426167245,
+    "what": "3x27 dowel, 2 shear planes"
+   },
+   "pivot_pin_shear": {
+    "stress_MPa": 203.55041792410452,
+    "allowable_MPa": 780.0,
+    "ratio": 0.26096207426167245,
+    "what": "3x33 dowel, 2 shear planes (radial load ~ midarm force)"
+   },
+   "rear_pin_shear": {
+    "stress_MPa": 73.27815045267762,
+    "allowable_MPa": 780.0,
+    "ratio": 0.09394634673420207,
+    "what": "5x33 dowel, 2 shear planes"
+   },
+   "W300_nose_pressure": {
+    "stress_MPa": 47.79093476401706,
+    "allowable_MPa": 60.0,
+    "ratio": 0.7965155794002843,
+    "what": "4.3x0 + 2x2 RearPin_D5 noses, projected 5 mm x 12 mm engaged"
+   },
+   "_forces": {
+    "midarm_N": 2877.626239134745,
+    "rear_pin_along_slot_N": 2867.4560858410237,
+    "frame_contacts_N": [
+     6732.42243120947
+    ]
+   }
+  },
+  "contact_time_ms": 1.3375173055060396,
+  "sigma_arm_MPa": 339.8280797407588,
+  "sigma_arm_at_s_mm": 95.32814477152192,
+  "rebound_ratio": -0.7332990627319002
+ },
+ "run_s": 2073.9
+}
