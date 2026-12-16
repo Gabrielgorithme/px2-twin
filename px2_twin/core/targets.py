@@ -5,9 +5,10 @@ angle at full draw). This module adds rows beside them:
 
 - `hand_force_target`   carriage_statics worst hand force against limits.hand_force_target (100 N).
 - `limb_strain_target`  draw_force peak strain against limits.limb_strain_target (1.0 %).
-- `bolt_energy_floor_target` (TWIN-CHK)  shot_dynamics' bolt energy, least of the 154 / 250 / 400 gr shots, against
-  the 11 J floor. shot_energy's own row `shot_energy_bolt_floor` (BAL-02, audited, unchanged) applies the North Star's
-  assumed 65 % to the energy for the shot; this row reads the simulated shot instead.
+- `bolt_energy_floor_target` (TWIN-CHK; basis TWIN-REVIEW-FIX)  the 11 J floor's one check: the least energetic of the
+  154 / 250 / 400 gr bolts (154 gr) at SHOT-FLEX's audited best-estimate efficiency (0.74, band 0.66-0.80) times
+  shot_dynamics' energy for the shot. shot_dynamics' own (idealised, upper) bolt energy and shot_energy's North Star 65 %
+  (`shot_energy_bolt_floor`, BAL-02, still computed, no longer listed: engine.py) are named in its note.
 - `lever_rear_stop_angle`  lever (crank) opening angle with the rear pin at carriage.rear_stop_x_B,
   against lever.max_cad_angle_deg (135 deg, not edited). The rear stop is the pose of largest
   opening (the rear pin is nearest the lever pivot there), so the limit applies there;
@@ -64,6 +65,11 @@ READS: dict[str, tuple[str, ...]] = {
 # on the shot as simulated (shot_dynamics, BAL-03: elastic string, rail friction, limb loss), at Gabriel's bolts.
 BOLT_FLOOR_J = 11.0
 BOLT_FLOOR_SOURCE = "run2/DESIGN_LOCK.md section 2 'more than 11 J at the bolt is the floor' (ops/NORTH_STAR.md section 3)"
+# TWIN-REVIEW-FIX: the floor check judges the audited best-estimate efficiency, not the idealised shot (upper estimate)
+ETA_BEST_154 = 0.74
+ETA_BAND_154 = (0.66, 0.80)
+ETA_SOURCE = ("SHOT-FLEX (audited 12-12, docs/established/SHOT-FLEX.md): best-estimate 154 gr efficiency 0.74, band "
+              "0.66-0.80, on p2_sized = BAL-11's four losses on the shot (0.7835) less 0.045 assumed for unmodelled terms")
 GABRIEL_BOLTS_GR = (154.0, 250.0, 400.0)  # DESIGN_LOCK section 2: 154, 250 and about 400 gr, side by side
 
 
@@ -144,10 +150,10 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
                 f"Margin to the cap {round(cap.value - a, 2)} deg; "
                 f"margin to the HandleSwivel pivot bolt at about {bolt.value} deg ({bolt.provenance}, "
                 f"CAD_CHANGES_2026-11-29 sec. 1) {round(bolt.value - a, 2)} deg. "
-                "OPEN INTERFERENCE above 134.5 deg until the handles are changed in the CAD: the lever plates cut "
-                "HandleLeft and HandleRight from alpha ~134.5 deg, 39 mm3 each at 139.7 deg (CAD_CHANGES sec. 6, "
-                "CAD analysis of 2026-11-29, not re-measured; CAD-04 checks today's CAD). Gabriel 2026-12-01: "
-                "the handles may be changed (HandleLeft / HandleRight relief). "
+                "Handle clash closed in the CAD: CAD-GAB3 (12-11, audited) cut the crank relief, 0.3 mm handle "
+                "clearance at the rear stop and 0 clashes in six poses. Before it, the lever plates cut HandleLeft "
+                "and HandleRight from alpha ~134.5 deg, 39 mm3 each at 139.7 deg (CAD_CHANGES sec. 6, CAD of "
+                "2026-11-29). "
                 f"Full-draw angle {round(float(cs.full_draw_lever_deg), 2)} deg is checked by lever_full_draw_angle."
             )
         else:
@@ -173,10 +179,10 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
                     f"{round(bolt.value - a, 2)} deg. "
                     "Source of the 135: HANDOFF line 281, '112 deg usable, 135 deg max in CAD. The lever has "
                     "priority; the handles adapt.' "
-                    "OPEN INTERFERENCE above 135: the lever plates cut HandleLeft and HandleRight from alpha "
-                    "~134.5 deg, 39 mm3 each at 139.7 deg, marked open for Gabriel's decision on the handle "
-                    "corner (CAD_CHANGES sec. 6, CAD analysis of 2026-11-29, not re-measured; CAD-04 checks "
-                    "today's CAD). Sec. 10 of the same file: HandleStock 'corner clash' closed, no action, "
+                    "Handle clash closed in the CAD: CAD-GAB3 (12-11, audited) cut the crank relief, 0.3 mm "
+                    "handle clearance at the rear stop and 0 clashes in six poses. Before it, the lever plates cut "
+                    "HandleLeft and HandleRight from alpha ~134.5 deg, 39 mm3 each at 139.7 deg (CAD_CHANGES "
+                    "sec. 6, CAD of 2026-11-29). Sec. 10 of the same file: HandleStock 'corner clash' closed, no action, "
                     "HandleStock is a master part for the handles, not a final part. "
                     f"Full-draw angle {round(float(cs.full_draw_lever_deg), 2)} deg is checked by lever_full_draw_angle."
                 ),
@@ -203,29 +209,37 @@ def target_checks(design: DesignSpec, outputs: dict[str, BaseModel]) -> list[Che
     rows_sd = [r for r in (getattr(sd, "rows", None) or [])
                if any(abs(float(r.bolt_gr) - g) < 0.5 for g in GABRIEL_BOLTS_GR) and r.KE_bolt_J is not None]
     if rows_sd:
+        # TWIN-REVIEW-FIX: one floor check, on the honest basis. The least bolt energy of the three bolts is the 154 gr
+        # one; shot_dynamics gives its upper estimate (no limb modes, hysteresis or rail friction). The check judges the
+        # audited best-estimate efficiency at 154 gr on this build's energy for the shot; the other two bases are named.
         low = min(rows_sd, key=lambda r: float(r.KE_bolt_J))
-        ke, e_shot = float(low.KE_bolt_J), float(sd.E_shot_J)
+        ke_sd, e_shot = float(low.KE_bolt_J), float(sd.E_shot_J)
+        ke = ETA_BEST_154 * e_shot
+        lo, hi = ETA_BAND_154[0] * e_shot, ETA_BAND_154[1] * e_shot
         se: Any = outputs.get("shot_energy")
         se_row = next((r for r in (getattr(se, "rows", None) or []) if abs(float(r.bolt_gr) - float(low.bolt_gr)) < 0.5),
                       None)
+        e_se = float(getattr(se, "E_shot_J", e_shot) or e_shot) if se is not None else e_shot
         rows.append(CheckResult(
             id="bolt_energy_floor_target",
             sim=SIM_NAME,
-            name="Bolt energy (shot_dynamics, least of the 154 / 250 / 400 gr shots) vs the 11 J floor",
+            name=f"Bolt energy at {float(low.bolt_gr):.0f} gr, best-estimate efficiency, vs the 11 J floor",
             value=round(ke, 4),
             limit=BOLT_FLOOR_J,
             unit="J",
             margin=round(ke - BOLT_FLOOR_J, 4),
             status="PASS" if ke > BOLT_FLOOR_J else "WARN",
-            validation_level="simulated",
-            note=(f"{ke:.2f} J at {float(low.bolt_gr):.0f} gr, {float(low.efficiency) * 100:.1f} % of shot_dynamics' "
-                  f"E_shot {e_shot:.2f} J (simulated; EA, damping, rail friction and limb loss assumed, E assumed); "
-                  f"the floor needs {BOLT_FLOOR_J / e_shot * 100:.1f} % efficiency. "
-                  + (f"shot_energy (BAL-02, elastic, upper estimate) gives {float(se_row.KE_bolt_J):.2f} J at that bolt. "
-                     if se_row is not None else "")
-                  + f"shot_energy_bolt_floor (BAL-02) applies the North Star's assumed 65 % instead "
-                  f"({0.65 * e_shot:.2f} J of this E_shot): an assumption made before any shot was simulated. Target "
-                  f"{BOLT_FLOOR_J} J ({BOLT_FLOOR_SOURCE}); WARN, never FAIL, like the other target rows. No "
-                  f"chronograph yet: nothing measured."),
+            validation_level="assumed",
+            note=(f"{ke:.2f} J = efficiency {ETA_BEST_154:.2f} x shot_dynamics' energy for the shot {e_shot:.2f} J "
+                  f"(simulated, E assumed); band {ETA_BAND_154[0]:.2f}-{ETA_BAND_154[1]:.2f} gives {lo:.2f} to {hi:.2f} J. "
+                  f"Efficiency: {ETA_SOURCE}. The floor needs {BOLT_FLOOR_J / e_shot * 100:.1f} % "
+                  f"({math.sqrt(2.0 * BOLT_FLOOR_J / (float(low.bolt_gr) * 6.479891e-5)):.1f} m/s on a chronograph). "
+                  f"What differs between the three numbers is the efficiency only: shot_dynamics' own shot gives "
+                  f"{ke_sd:.2f} J ({float(low.efficiency) * 100:.1f} %, no limb modes, hysteresis or rail friction: an "
+                  f"upper estimate, the bolt speed shown); "
+                  + (f"shot_energy (BAL-02, elastic) {float(se_row.KE_bolt_J):.2f} J; " if se_row is not None else "")
+                  + f"the North Star's assumed 65 % (shot_energy_bolt_floor, BAL-02, no longer listed) gives "
+                  f"{0.65 * e_se:.2f} J. Target {BOLT_FLOOR_J} J ({BOLT_FLOOR_SOURCE}), unchanged; WARN, never FAIL, "
+                  f"like the other target rows. No chronograph yet: nothing measured."),
         ))
     return rows

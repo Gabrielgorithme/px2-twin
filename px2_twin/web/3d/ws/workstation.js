@@ -7,7 +7,7 @@ import { readChannels, sampleValue, pairs, fmt, CHANNELS, measuredOf } from "./s
 import { Plot, C } from "./plot.js";
 import { TriggerSection, ARROW } from "./section.js";
 import { CarriageSection, PinSection, CamSection, LinkageSection, PlanAndPins } from "./mech.js";
-import { renderEnergy, renderMatrix } from "./panels.js";
+import { renderEnergy, renderMatrix, markShotEstimate } from "./panels.js";
 import { Record } from "./record.js";
 import { effortColour, fmtU, setEffortBands, holdRangeGaps, OVER_LIMIT, NO_SIM_CSS, NO_SIM_LEGEND, EFFORT_BANDS } from "../effort.js";
 import { stringRun } from "../animate.js";
@@ -413,6 +413,8 @@ function renderHead() {
    <div class="hl"><span class="k">checks passed</span><span class="v">${n("PASS")}<small>/${ch.length}</small></span><span class="u">${n("WARN")} warn · ${n("FAIL")} fail</span></div>
    <div class="hl"><span class="k">simulations</span><span class="v">${nSims}</span><span class="u">coupled</span></div>
    <div class="hl" title="${ms.tip}"><span class="k">measured</span><span class="v">${ms.n}</span><span class="u">${ms.n ? ms.names.join(", ") : "nothing measured yet"}</span></div>`;
+  // TWIN-REVIEW-FIX: the bolt speed is the shot model's upper estimate: the quiet "≈", its note on click (not in dry fire)
+  markShotEstimate(el.children[1]?.querySelector(".u"), W.P.shot?.mode === "dry_fire" ? null : row, ch);
 }
 
 function renderStatic() {

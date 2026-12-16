@@ -348,7 +348,8 @@ async function selfCheck() {
   await frame();
   // every function of the workstation: its control is in the page (ids of ws.html)
   // TWIN-CLEAN-UI (Gabriel 12-13): build-3d and btn-fit-sel are gone (the view cube replaces the camera buttons)
-  const IDS = ["view", "preset-3d", "cam-presets", "viewcube", "cube-home", "follow-bolt", "tree", "tree-filter", "part-info", "effort-legend",
+  // TWIN-REVIEW-FIX (Gabriel 12-13: the build picker goes): preset-3d left More; presets stay reachable by ?preset= and /api/presets
+  const IDS = ["view", "cam-presets", "viewcube", "cube-home", "follow-bolt", "tree", "tree-filter", "part-info", "effort-legend",
     "overlay-toggles", "force-scale", "force-families", "notes", "geom-badge", "mesh-badge", "run-badge", "nv-badge", "ws-headline",
     "ws-section", "ws-m-carriage", "ws-m-pins", "ws-m-cam", "ws-m-link", "ws-p-draw", "ws-p-hand", "ws-p-igl", "ws-p-strain", "ws-p-latch",
     "ws-p-shot", "ws-p-v", "ws-energy", "ws-matrix", "ws-contour", "ws-readouts", "ws-strip", "tl-prev", "tl-play", "tl-next", "tl-speed",

@@ -179,7 +179,13 @@ class TwinEngine:
             all_checks.extend(checks)
 
         # Core rows beside the sims' own checks: design targets and the lever at the rear stop (CORE-02).
-        all_checks.extend(target_checks(design, outputs))
+        tc = target_checks(design, outputs)
+        if any(c.id == "bolt_energy_floor_target" for c in tc):
+            # TWIN-REVIEW-FIX: one energy-floor check. shot_energy_bolt_floor (BAL-02, the North Star's assumed 65 %)
+            # is computed as before but not listed: bolt_energy_floor_target states that basis in its note beside the
+            # audited best estimate it now judges on (SHOT-FLEX).
+            all_checks = [c for c in all_checks if c.id != "shot_energy_bolt_floor"]
+        all_checks.extend(tc)
 
         sims_dump = {name: outputs[name].model_dump() for name in order}
         summary = _build_summary(sims_dump, all_checks)

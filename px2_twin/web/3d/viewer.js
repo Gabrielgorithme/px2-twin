@@ -1710,6 +1710,7 @@ async function loadBuild() {
   try {
     const names = (await (await fetch("/api/presets")).json()).names;
     const sel = $("preset-3d");
+    if (!sel) throw new Error("no preset picker on this page"); // TWIN-REVIEW-FIX: the va page has none (link and API only)
     sel.innerHTML = `<option value="" selected>—</option>` + names.map((n) => `<option>${n}</option>`).join("");
     sel.addEventListener("change", () => {
       if (!sel.value) return;
@@ -1842,6 +1843,7 @@ async function loadPresetRun() {
   S.run = await r.json();
   try {
     const sel = $("preset-3d");
+    if (!sel) throw new Error("no preset picker on this page"); // TWIN-REVIEW-FIX: the va page has none (link and API only)
     const names = (await (await fetch("/api/presets")).json()).names;
     sel.innerHTML = names.map((n) => `<option ${n === preset ? "selected" : ""}>${n}</option>`).join("");
     sel.addEventListener("change", () => {

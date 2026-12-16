@@ -1,6 +1,24 @@
 // TWIN-UI: the energy split, the model cross-checks and the validation matrix (HTML panels).
 // Every number is a payload field, a check of run_build or an effort peak, shown as it is (formatting only).
 import { fmt } from "./series.js";
+import { syncMark } from "../fe_accuracy.js";
+
+// TWIN-REVIEW-FIX (Gabriel 12-13: caveats are small markers explained on click): the bolt speed and bolt energy are
+// the time-domain shot's, an upper estimate. The note names the audited efficiency band and the one floor check;
+// it is text only (no number computed here: the floor check's value comes from the answer).
+export function shotEstimateNote(row, checks) {
+  const fl = (checks || []).find((x) => x.id === "bolt_energy_floor_target");
+  const eff = row && typeof row.efficiency === "number" ? `${fmt(100 * row.efficiency, 1)} % of the shot energy here` : "";
+  return {
+    level: "upper estimate",
+    note: `the shot model has no limb vibration, hysteresis or rail friction${eff ? ` (${eff})` : ""}. Best estimate at 154 gr: ` +
+      "74 % efficiency, band 66-80 % (SHOT-FLEX, audited 12-12)" +
+      (fl ? `; the 11 J floor check on it: ${fmt(fl.value, 2)} J, ${fl.status}` : "") + ". Only a chronograph settles it.",
+  };
+}
+export function markShotEstimate(host, row, checks) {
+  return syncMark(host, row ? shotEstimateNote(row, checks) : null);
+}
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const chip = (prov) => (prov ? `<span class="wsprov wsprov-${esc(prov)}">${esc(prov)}</span>` : "");
@@ -47,7 +65,7 @@ export function renderEnergy(el, P, checks, mech) {
   const c = (id) => (checks || []).find((x) => x.id === id);
   const cxb = c("shot_dynamics_vs_energy_balance");
   const cen = c("shot_dynamics_energy_conserved");
-  const floor = c("shot_energy_bolt_floor");
+  const floor = c("bolt_energy_floor_target"); // TWIN-REVIEW-FIX: the one floor check (best-estimate efficiency)
   const st = (k) => (k ? `<span class="wsst wsst-${k.status.toLowerCase()}">${k.status}</span>` : "");
   el.innerHTML = `
   <div class="wshead">Where the shot energy goes <span class="muted">· ${fmt(P.shot.bolt_gr, 0)} gr bolt, string EA ${fmt(P.shot.ea_kN, 0)} kN · split at bolt exit, t ${fmt(row.t_exit_ms, 2)} ms</span></div>
@@ -63,10 +81,11 @@ export function renderEnergy(el, P, checks, mech) {
     </table>
     <div class="xnote">${cxb ? `check: speeds agree within ${fmt(cxb.limit, 0)} % ${st(cxb)}` : ""}<br>
     energy kept to ${row.energy_residual_max_J.toExponential(1)} J over the run ${cen ? `(limit ${fmt(cen.limit, 3)} J) ${st(cen)}` : ""}<br>
-    bolt gets ${fmt(row.KE_bolt_J, 2)} J = ${fmt(100 * row.efficiency, 1)} % of E shot${floor ? `; the 11 J floor check still uses an assumed 65 %: ${fmt(floor.value, 2)} J ${st(floor)}` : ""}</div>
+    <span id="ws-bolt-energy">bolt gets ${fmt(row.KE_bolt_J, 2)} J = ${fmt(100 * row.efficiency, 1)} % of E shot</span>${floor ? `; 11 J floor at the best-estimate efficiency: ${fmt(floor.value, 2)} J ${st(floor)}` : ""}</div>
     ${sliderCrossTable(mech?.slider_beam?.per_slider)}
    </div>
   </div>`;
+  markShotEstimate(el.querySelector("#ws-bolt-energy"), row, checks);
 }
 
 // Validation matrix: one row per subsystem. Columns: checks (run_build), peak effort (effort.peaks), analysis audits

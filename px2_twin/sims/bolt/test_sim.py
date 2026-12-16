@@ -130,10 +130,12 @@ def test_plugin_frozen(frozen):
     for cid in ("bolt_nock_fits_groove", "bolt_tang_clears_groove_floor", "bolt_string_on_tang",
                 "bolt_string_clears_shaft", "bolt_mass_on_target"):
         assert st[cid] == "PASS", cid
-    # interface findings, reported as WARN with their numbers
-    assert st["bolt_spring_reaches_bolt"] == "WARN" and 0.6 < res.spring_gap_mm < 0.8
+    # interface findings on the CAD-01 export, kept as numbers; no longer checks (TWIN-REVIEW-FIX: BoltSpring left the
+    # CAD and BOLT-G's guide clears the string, both audited 12-06)
+    assert "bolt_spring_reaches_bolt" not in st and "bolt_string_clears_guide" not in st
+    assert 0.6 < res.spring_gap_mm < 0.8
     assert res.rows[0].spring_gap_mm == pytest.approx(res.spring_gap_mm, abs=1e-12)
-    assert st["bolt_string_clears_guide"] == "WARN" and res.guide_over_string_mm[1] > 1.0
+    assert res.guide_over_string_mm[1] > 1.0
     assert len(res.findings) == 4
     n = res.nock
     # the string's z at the nock over the whole stroke (audit #1 F1): below the axis at the latch, above it over the guide
