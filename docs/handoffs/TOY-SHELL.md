@@ -114,6 +114,24 @@ untouched).
   other agents active), inside the 1.14-1.19 band this branch has always shown and below `main`'s own failures
   (1.175-2.097). This branch can merge once PERF-FLAKE has steadied the measurement.
 
+- 12-16: `main` merged into this branch (no conflicts): it brings PERF-FLAKE's fix for this gate (the moving-load
+  shader, FE_MODE 3, measured by PERF-FLAKE as the real cause of the FE-on swing), TOY-OUTLINE's merged outlines and
+  TOY-SHOT-REF. TOY-OUTLINE's `syncOutlines` runs before every render, copies each body's matrix and falls a part
+  back to its own outline when it is away from its group's matrix, so the parts Play moves stay outlined with no
+  hook from Play. The merge changed the builds' inputs (STOPS-CAD), so the first two targeted runs died in the
+  fixture: `run_build` took 638 s for p2_sized and about 600 s for p2_pick cold with the PC at 100 % CPU, beyond the
+  fixture's 600 s warm wait (measured; the server's own progress text says "about 70 s cold" on a quiet PC). A
+  server left to finish wrote both to the disk cache; the limit was left as it is.
+- 12-16, second release fix (found by the first run after the merge: mouse drag 7.0 → 43.9° only, touch drag lost):
+  a gesture whose press, moves and release all arrive before any frame has stepped the queued `grab` (frames of
+  200-400 ms under this load; the test's 12 moves take ~360 ms) reached `onRelease` with `held === false`, which
+  skipped the final target, so the lever stayed put. `onRelease` now treats a queued grab like a held lever: the
+  target goes in behind the grab at the same step, one substep takes both, then the release; with no move yet it
+  holds the lever's own angle, not a stale target (`toy/mode.js`). `input.js` guards `setPointerCapture` (capture
+  is only a convenience). The test now (a) dispatches a whole gesture inside one JS task (no frame can run between
+  press and release) and checks the lever moved, which fails on the old code by construction, and (b) waits for
+  the drawn angle to equal the core's and two frames before it picks a grip point, since the drawn lever can lag
+  the core by a frame.
 - Release fix (12-15, found by an intermittent failure of the touch-drag wait in `test_toy_shell.py`): `onRelease`
   pushed the final target and the release at the same step, and the lever follows its target only inside a
   substep, so a drag that started and ended between two frames (SwiftShader frames are ~200 ms) left the lever

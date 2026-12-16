@@ -155,6 +155,10 @@ def test_default_unchanged_and_play_mode(twin_server):
 
         # ------------------------------------------------------------ 3. drag the lever: mouse, then touch
         def grip_screen():
+            # the drawn lever lags the core by up to a frame (200-400 ms under load): pick only once the drawn angle is
+            # the state's and two frames have rendered it, so the point found is still on the lever at the press
+            c.wait("PX2V.toy.placement() && Math.abs(PX2V.toy.placement().theta - PX2V.toy.state().parts.lever.x) < 1e-9", 20)
+            c.js("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(1))))")
             return c.js("""(() => {
                 const t = PX2V.toy, L = t.linkage, s = t.state().parts.lever.x, a = -s * Math.PI / 180;
                 const meshes = PX2V.anim.rigid.lever.nodes.map(p => p.mesh), cam = PX2V.camera;
@@ -208,6 +212,26 @@ def test_default_unchanged_and_play_mode(twin_server):
         c.wait("PX2V.toy.state().parts.lever.held === false", 20)
         flick = c.js("PX2V.toy.state().parts.lever")
         assert abs(flick["x"] - th2) > 1, ("flick lost", th2, flick["x"])
+
+        # a whole gesture inside one task (press, moves, release: no frame between them, so the grab is still queued
+        # at the release) still moves the lever to the hand's last point
+        th3 = flick["x"]
+        g = grip_screen()
+        assert g
+        one = c.js(f"""(() => {{
+            const h = PX2V.toy.state().parts.lever.x, el = document.elementFromPoint({g[0]}, {g[1]});
+            const ev = (type, x, y) => el.dispatchEvent(new PointerEvent(type, {{ pointerId: 7, pointerType: "touch",
+                isPrimary: true, button: 0, buttons: type === "pointerup" ? 0 : 1, clientX: x, clientY: y, bubbles: true }}));
+            ev("pointerdown", {g[0]}, {g[1]});
+            for (let k = 1; k <= 6; k++) ev("pointermove", {g[0]} + 20 * k, {g[1]} - 10 * k);
+            ev("pointerup", {g[0]} + 120, {g[1]} - 60);
+            return {{ before: h, after: PX2V.toy.state().parts.lever.x, held: PX2V.toy.state().parts.lever.held,
+                      orbit: PX2V.controls.enabled }};
+        }})()""")
+        assert one["before"] == th3 and one["orbit"] is True, one
+        assert abs(one["after"] - th3) > 1, ("one-task gesture lost", one)
+        c.wait("PX2V.toy.state().parts.lever.held === false", 20)  # the release is taken at the next step
+        assert c.js("PX2V.toy.state().parts.lever.x") == one["after"], "released where the hand last was"
 
         # the recorded session (mouse and touch events, step-stamped) replays to a bit-identical state
         assert c.js("PX2V.toy.replayCheck()") is None
@@ -313,5 +337,5 @@ def test_default_unchanged_and_play_mode(twin_server):
         b_ = _place_rigid(base_poses[pid], ref)
         worst["rest_vs_timeline"] = max(worst.get("rest_vs_timeline", 0.0), *(math.dist(x_, y_) for x_, y_ in zip(a_, b_)))
     print("TOY-SHELL worst (mm):", json.dumps(worst), "| strip/row px:", on["stripH"], on["rowH"],
-          "| lever deg: start", th0, "mouse", th1, "touch", after_touch["x"])
+          "| lever deg: start", th0, "mouse", th1, "touch", after_touch["x"], "flick", th3, "one-task", one["after"])
     assert all(v < TOL_MM for v in worst.values()), worst  # rest_vs_timeline: far inside T-state (0.1 %, floor 0.02 mm)

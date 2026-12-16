@@ -148,10 +148,13 @@ export async function enterPlay(api) {
       // ramp in flight) is set and one substep is run while still held, then the release. Without that step a drag
       // that starts and ends between two frames (slow frames, a quick flick) or a release mid-ramp left the lever
       // short of the hand. One substep of toy time; step-stamped, so a replay does the same.
+      // A gesture that ends before any frame has stepped its grab (frames of 200-400 ms on a loaded PC) has the grab
+      // still queued: the target goes in behind it at the same step, so that substep takes the grab, then the hand.
       const lv = core.state.parts.lever;
-      const fin = pendingTarget !== null ? pendingTarget : lv.ramp ? lv.ramp.to : lv.target;
+      const grabQueued = core.queue.some((e) => e.part === "lever" && e.kind === "grab");
+      const fin = pendingTarget !== null ? pendingTarget : !lv.held ? lv.x : lv.ramp ? lv.ramp.to : lv.target;
       pendingTarget = null;
-      if (lv.held) {
+      if (lv.held || grabQueued) {
         core.push({ kind: "target", part: "lever", value: fin });
         core.step(1);
         acc -= core.h; // the frame clock counts that substep

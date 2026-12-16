@@ -47,7 +47,9 @@ export function wireGrab({ host, canvas, camera, controls, pickAt, leverNodes, l
     e.stopPropagation(); // OrbitControls and the click-select never see this gesture
     e.preventDefault();
     controls.enabled = false;
-    host.setPointerCapture(e.pointerId);
+    try {
+      host.setPointerCapture(e.pointerId); // moves outside the view still reach the drag
+    } catch (_) { /* a pointer the browser does not track (synthetic events): the drag works without capture */ }
     const P = hits[0].point;
     const theta0 = onGrab(); // the lever angle now (theta, deg)
     const a0 = angleOf(P.x, P.z);
