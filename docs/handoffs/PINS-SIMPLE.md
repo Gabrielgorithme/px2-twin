@@ -1,4 +1,4 @@
-# PINS-SIMPLE: dowel and pivot simplifications (HW-SIMPLIFY I2, I3, I5, I8), 2026-12-15
+# PINS-SIMPLE: dowel and pivot simplifications (HW-SIMPLIFY I2, I3, I5, I8), 2026-12-15, round 2 2026-12-16
 
 ## Plain summary
 
@@ -11,10 +11,15 @@ All four ideas passed their checks. They are in your CAD and on the shopping lis
    with calipers across the piece: it must read 1.05 or less. If your reel is too curved, the shank of a Ø1.0 drill
    does the same job.
 2. **BoltHold pivot (I3):** an M2 x 10 socket screw from your kit, threaded into the bracket ear (tapped M2), now
-   carries the arm. The grooved rod (P19) and the e-clip kit (F03) are out (−19.77 €). The arm hole is Ø2.1. The head
-   sits 0.2 mm off the arm, where the e-clip was. It is 23.7 mm from the bolt and 34 mm from the BoltGuide. The spring
-   still has the same room around the shank. Because the arm turns on thread crests, it can rock about ±2.6° (its foot
-   up to ±1.9 mm sideways). In the CAD it hits nothing; the nearest part is 4.3 mm away.
+   carries the arm. The grooved rod (P19) and the e-clip kit (F03) are out (−19.77 €). **The arm hole stays Ø2.0,
+   reamed as before** (round 2 change: the spec's Ø2.1 was too loose). The arm turns on the thread crests, so it can
+   rock: with the reamed Ø2.0 hole at most ±2.4° each way, and the foot moves up to 1.8 mm sideways. The foot then
+   still presses on the bolt within 12° of the top (17° if the bolt also leans the other way), so it holds the bolt
+   down with at least 95 % of its force, and the bolt's tang still slides under it (gap 0.10 instead of 0.15). With
+   the Ø2.1 hole the foot could slide 3.6 mm off and press on the side of the bolt (58-71°, a third of the hold).
+   In the CAD the rocked arm hits nothing (nearest 0.64 mm, the stop pin). Bench check: the arm must turn by its own
+   weight on the screw before the spring goes in; if not, try another screw from the kit. Never drill it out.
+   The head sits 0.2 mm off the arm, where the e-clip was, 23.7 mm from the bolt and 34 mm from the BoltGuide.
 3. **Ø2 pins at bought length (I5):** only one Ø2 x 24 pin is left in the CAD (pin C, after STOPS-CAD). At its
    bought 25 mm it sits flush with both outer plates. Over the lever's real travel it stays 9.7 mm from the crank
    plates. Nothing to grind. The 6 x 26 half was dropped earlier (needle-roller cam axles).
@@ -43,10 +48,13 @@ Source: `docs/pins_simple/pins_simple.py` → `pins_simple.json`; CAD record `do
 | I2 | cavity / wire | 9.4 / 9.1-9.3, float 0.1-0.3, min engagement 0.9 per half | wire must not bottom: ≤ 9.4 | cad + assumed |
 | I2 | allowed bow (block hole radial clearance, wire +0.015) | 0.0425 mm; needs natural bend radius ≥ 249 mm | a 0.10 bow pushes the block with about 34 N | assumed |
 | I3 | M2 thread in the 2.5 mm 5052 ear | strips at about 1070 N | load < 4 N (×270) | assumed |
-| I3 | arm ligament to the set-screw hole / boss wall | 1.15 / 1.15 mm | was 1.20 / 1.20 | cad |
+| I3 | arm ligament to the set-screw hole / boss wall | 1.20 / 1.20 mm (Ø2.0 hole, unchanged) | - | cad |
 | I3 | ear ligament pivot to stop hole | 2.105 mm | was 1.905 | cad |
 | I3 | spring bore radial clearance on the shank | 0.76 mm | was 0.75 | cad + assumed |
-| I3 | arm rock on the crests, foot side shift | ≤ 0.081 rad total, ±1.79 mm | CAD clear at ±0.045 rad (nearest 4.33 mm) | assumed / cad |
+| I3 | arm rock on the crests (±c/L each way), foot side shift, Ø2.0 H7 hole | play 0.019-0.124; ±0.025 typical / ±0.0413 rad worst; ±1.09 / ±1.80 mm | arm free (play > 0) | assumed |
+| I3 | foot contact off the shaft crown at worst rock | 11.6° (cad), 11.8° hand, 17.3° with the bolt 0.25 the other way; hold-down ≥ 0.955 P | Ø2.1 hole: 58.4° / 70.7°, 0.33 P (rejected) | cad / assumed |
+| I3 | tang gap under the pad at worst rock about x | 0.103 (cad), 0.088 hand bound | > 0 (0.150 at rest) | cad / assumed |
+| I3 | rocked arm ±0.0413 rad vs neighbours | stop pin 0.639, BoltFletch 2.12, bracket 3.30, BoltGuide 4.28, MidPlateV2 4.72 mm | > 0 | cad |
 | I3 | screw clearances | bolt 23.68, BoltGuide 34.25, spring 0.46, stop pin 0.91, set screw 0.97 | > 0 | cad |
 | I5 | pin C 25 vs crank plates, α 7 → 139.7° | ≥ 9.71 mm | > 0 | cad |
 | I5 | pin C vs Tensioner / trigger halves / handles | 1.40 / 2.20 / 4.72 mm | > 0 | cad |
@@ -63,6 +71,7 @@ tasks' refusals (cam, plates, Tensioner, STOPS-CAD parts).
 
 - CAD (OneDrive PX2): StopPin2x24, TriggerBlockDowel, BoltHoldArm, BoltHoldBracket, new Fasteners/M2/M2x10,
   A. Handles, PX2; STEP of the four parts. Backup `_backups/PX2_backup_2026-12-15_PINS-SIMPLE_run2.zip` (checked).
+  Round 2 (12-16): BoltHoldArm hole back to Ø2.0 and its STEP only; backup `_backups/PX2_backup_2026-12-16_PINS-SIMPLE_run2_round2.zip` (checked).
 - Repo: `docs/cad/PINS-SIMPLE.md`, `docs/pins_simple/pins_simple.py|json`, `data/cad_snapshots/2026-12-15_PINS-SIMPLE.json`
   (+ classification), `data/cad_sync/records/2026-12-15_pinssimple.json`, `data/cad_sync/reference.json`,
   `data/cad_sim_deps.json` (M2x10 registered as a no-sim fastener), `docs/procurement/` (list, CSVs, Excel),
@@ -77,10 +86,16 @@ tasks' refusals (cam, plates, Tensioner, STOPS-CAD parts).
    straightness, not fit. It goes on the list as a caliper check, with a Ø1.0 drill shank as the fallback.
 2. **I2's CAD material stays Alloy Steel.** Music wire (C85) has the same density, so the mass is unchanged. Changing
    the material name would add a material line to the twin's guard for no gain.
-3. **I3 keeps the spec's Ø2.1 arm hole**, not a Ø2.0 hole that rocks less. Why: a drilled Ø2.0 hole can bind on a
-   max-size M2 thread (1.981), and binding would stop the arm. The ±2.6° rock is clear of every part in the CAD.
-   At the worst offset the foot still bears on the bolt shaft (contact 9° off the crown). If you want less rock,
-   drill the arm Ø2.0 and check that it turns freely on your screw.
+3. **I3 keeps the arm's Ø2.0 H7 reamed hole, not the spec's Ø2.1 drilled hole** (round 2, 12-16; round 1 chose Ø2.1
+   on a rock formula that was off by 2x, caught in audit). A Ø2.1 hole lets the arm tilt ±c/L = ±0.081 rad each way
+   on the crests: the foot slides up to 3.55 mm sideways, off the Ø5 shaft's crown, and presses at 58° (71° with the
+   bolt's groove play), which keeps only a third of the 1.54 N hold-down and pushes the bolt sideways with 1.45 N. The
+   reamed Ø2.0 hole gives ±0.0413 rad worst: contact 11.6° off the crown (CAD), hold ≥ 0.955 P, tang gap 0.103, and
+   at typical play (±0.025 rad, 1.09 mm) the foot stays on the crown. It is still free on the screw: its tightest
+   play is 0.019 (H7 low end on a 1.981 crest). Alternatives: a shoulder screw or a sleeve (new parts, back to buying
+   what I3 removes) or Ø2.1 with a CAD check at ±0.081 (fails the hold). Why this one: it works with the reamer already
+   on the list, and it is the arm as it was before this task (BoltHoldArm volume back to 636.601 mm³, ligaments 1.20).
+   Only the arm part and its STEP were saved; the assemblies need no save for a hole size.
 4. **The screw is held by threadlocker in the ear, with the head 0.2 off the arm.** Alternative: a nut on the ear's
    outer face. Why: there is only 0.8 mm of thread past the ear, too short for a nut, and threadlocker (C02) is
    already on the list.

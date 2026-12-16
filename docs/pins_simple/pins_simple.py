@@ -50,36 +50,74 @@ r["I2"] = {
 
 # ---------------------------------------------------------------- I3: BoltHold pivot on an M2 x 10 screw
 ear_t = 2.5                    # cad: BoltHoldBracket ear thickness (B y -7.55..-5.05)
-arm_t = 3.0                    # cad: BoltHoldArm plate
-d_major = (1.886, 1.981)       # assumed: M2 6g major diameter range
-hole_arm = (2.10, 2.13)        # assumed: Ø2.1 drill in 7075, as drilled
-c_dia = (hole_arm[0] - d_major[1], hole_arm[1] - d_major[0])
-tilt = [c / arm_t for c in c_dia]          # rad, the arm rocking on the thread crests across its 3 mm bore
-foot_r = 44.1                  # cad: pivot B(-206.0, 35.5) to foot pad centre B(-162.64, 30.71)
+arm_t = 3.0                    # cad: BoltHoldArm plate = bore length (B y -1.55..+1.45)
+d_major = (1.886, 1.981)       # assumed: M2 6g major diameter range (the arm turns on the thread crests)
+d_major_typ = 1.93             # assumed: a typical screw, mid-band
+# The arm hole is Ø2.0 H7 reamed (T01 reamer, as before PINS-SIMPLE), not the spec's Ø2.1 drilled (Decision 3).
+holes = {"2.0 H7 reamed (chosen)": (2.000, 2.010), "2.1 drilled (spec, rejected)": (2.10, 2.13)}
+# A bore of length L on a pin with diametral clearance c tilts until it touches at both ends,
+# diagonally: +-c/L EACH WAY about any axis normal to the screw (round 1 wrongly halved this).
+def tilt_each_way(c):
+    return c / arm_t
+# cad: pivot B(-206.0, -0.05, 35.5) -> foot pad lowest line centre B(-162.635, -0.05, 27.709); pad bottom is an R3
+# cylinder about y, flat line y -1.35..+1.25 about the bolt axis y 0, side edges R0.2.
+foot_dx, foot_dz = 43.365, -4.791
+lever_y = math.hypot(foot_dx, foot_dz)     # rock about z moves the foot dx*t sideways, about x dz*t: worst combined
+pad_half_flat, pad_edge_r, shaft_r = 1.25, 0.2, 2.5   # 1.25: the shorter side of the flat (+y), worst
+bolt_side_play = 0.25          # cad: tang 2.5 in the 3.0 nut groove, +-0.25 (BOLT-G F3), the bolt end under the foot
+gap_tang = 0.15                # cad: pad lowest point above the tang top with the arm on its stop (BOLT-G 3.1)
 F_pivot = 4.0                  # assumed upper bound (HW-BUY S5: pivot load < 4 N)
 tau_5052 = 0.6 * 228           # assumed: 5052-H32 ultimate shear about 0.6 Rm
 A_strip = 0.5 * math.pi * 2.0 * ear_t      # assumed: half the cylinder at the major diameter over the engagement
+P_foot = 1.54                 # assumed/simulated: foot force on the shaft (BOLT-G established)
+def contact_deg(shift, bolt_shift=0.0):
+    """Angle off the shaft crown of the pad's contact when the foot is `shift` mm sideways."""
+    off = abs(shift) + bolt_shift - pad_half_flat
+    return 0.0 if off <= 0 else math.degrees(math.asin(min(1.0, off / (shaft_r + pad_edge_r))))
+rock = {}
+for name, (h_lo, h_hi) in holes.items():
+    c_worst = h_hi - d_major[0]
+    c_typ = (h_lo + h_hi) / 2 - d_major_typ
+    c_min = h_lo - d_major[1]
+    t = tilt_each_way(c_worst)
+    shift = lever_y * t
+    phi = contact_deg(shift)
+    phi_b = contact_deg(shift, bolt_side_play)
+    rock[name] = {
+        "diametral_play_mm": {"min": round(c_min, 3), "typical": round(c_typ, 3), "worst": round(c_worst, 3)},
+        "rock_each_way_rad": {"typical": round(tilt_each_way(c_typ), 4), "worst": round(t, 4)},
+        "foot_side_shift_each_way_mm": {"typical": round(lever_y * tilt_each_way(c_typ), 2), "worst": round(shift, 2)},
+        "contact_off_crown_deg": {"typical": round(contact_deg(lever_y * tilt_each_way(c_typ)), 1),
+                                  "worst": round(phi, 1), "worst_with_bolt_0p25_away": round(phi_b, 1)},
+        "hold_down_fraction_worst": round(math.cos(math.radians(phi_b)), 3),
+        "side_push_on_bolt_worst_N": round(P_foot * math.sin(math.radians(phi_b)), 2),
+        "tang_gap_worst_mm": round(gap_tang - 1.5 * t, 3),
+    }
 r["I3"] = {
     "verdict": "applied",
     "ear_hole": {"value": "Ø2.0 -> Ø1.6 tap drill, tapped M2 (BoltHoldBracket Sketch_EarHoles D3)", "label": "cad"},
-    "arm_hole": {"value": "Ø2.0 H7 -> Ø2.1 drilled (BoltHoldArm Sketch_Profile D3)", "label": "cad"},
+    "arm_hole": {"value": "Ø2.0 H7 reamed, unchanged from before PINS-SIMPLE (BoltHoldArm Sketch_Profile D3 2.0; "
+                          "round 1's Ø2.1 reverted 12-16)", "label": "cad"},
+    "free_turn_min_play_mm": {"value": round(2.000 - d_major[1], 3), "label": "assumed (H7 low end vs max 6g crest)",
+                              "bench_check": "arm turns by its own weight on the screw before the spring goes in; "
+                                             "if not, try another M2 x 10 from the kit. Never open the hole past 2.0 H7"},
     "thread_engagement_mm": {"value": ear_t, "ratio_to_d": round(ear_t / 2.0, 2), "label": "cad"},
     "tip_past_ear_face_mm": {"value": 0.8, "label": "cad (screw B y -8.35..+3.65, ear outer face -7.55)"},
     "head_gap_to_arm_mm": {"value": 0.2, "label": "cad (mate Distance_M2Head_Arm, as the e-clip was)"},
     "thread_strip_capacity_N": {"value": round(tau_5052 * A_strip), "vs_load_N": F_pivot,
                                 "margin": round(tau_5052 * A_strip / F_pivot), "label": "assumed (hand)"},
     "bearing_on_ear_MPa": {"value": round(F_pivot / (2.0 * ear_t), 2), "label": "assumed (hand)"},
-    "arm_ligament_to_set_screw_hole_mm": {"value": round(3.0 - 0.8 - 1.05, 2), "was": 1.2, "label": "cad"},
-    "arm_boss_wall_mm": {"value": round(2.2 - 1.05, 2), "was": 1.2, "label": "cad"},
+    "arm_ligament_to_set_screw_hole_mm": {"value": round(3.0 - 0.8 - 1.0, 2), "label": "cad (unchanged)"},
+    "arm_boss_wall_mm": {"value": round(2.2 - 1.0, 2), "label": "cad (unchanged)"},
     "ear_ligament_to_stop_hole_mm": {"value": round(math.hypot(3.0, 2.5) - 0.8 - 1.0, 3), "was": 1.905, "label": "cad"},
     "spring_bore_radial_clearance_mm": {"value": round((3.5 - d_major[1]) / 2, 3), "was": 0.75, "label": "cad + assumed"},
-    "diametral_play_on_crests_mm": {"value": [round(c, 3) for c in c_dia], "label": "assumed"},
-    "arm_rock_rad": {"value": [round(t, 3) for t in tilt], "label": "assumed"},
-    "foot_side_shift_mm": {"value": round(foot_r * tilt[1] / 2, 2), "label": "assumed (each way, worst)"},
-    "rock_check_cad": {"value": "arm turned +-0.045 rad about z and about x at the pivot: foot B y -2.00 / +1.90; "
-                                "nearest parts BoltGuide 4.33, MidPlateV2 4.71, bracket 3.28, stop pin 2x10 0.63, "
-                                "string 6.49 mm; touching only the screw (the bearing) and the spring leg / bolt "
-                                "(designed contacts, also at 0 rad)", "label": "cad"},
+    "rock": {"value": rock, "label": "assumed (hand: tilt +-c/L, CAD geometry of pad, pivot and bolt)"},
+    "rock_check_cad": {"value": "Ø2.0 hole, arm turned +-0.0413 rad about z and about x at the pivot (PX2 Load, 12-16): "
+                                "pad flat line y -3.139..-0.542 / +0.442..+3.039 (about z), pad low point 27.709 -> "
+                                "27.662 (about x, tang gap 0.150 -> 0.103); nearest parts stop pin 2x10 0.639 "
+                                "(0.700 at rest), BoltFletch 2.121, bracket 3.295, BoltGuide 4.284, MidPlateV2 4.722, "
+                                "string 6.494 mm; zero only for the screw (bearing), set screw, spring and bolt "
+                                "(designed, also at rest); transform restored to 2.2e-16", "label": "cad"},
     "screw_clearances_mm": {"value": {"Bolt_B250": 23.68, "BoltGuide": 34.25, "BoltHoldSpring": 0.46,
                                       "2x10 Dowel-2 (stop pin)": 0.91, "M2x4 SetScrew": 0.97, "Tensioner": 10.5},
                             "label": "cad (PX2 Load, IMeasure)"},
@@ -148,4 +186,6 @@ if __name__ == "__main__":
     for row in table:
         print(row)
     print("I2 bend radius needed", round(R_min_coil), "mm; push at 0.10 bow", round(bow_force(0.10), 1), "N")
-    print("I3 strip", round(tau_5052 * A_strip), "N; foot shift", round(foot_r * tilt[1] / 2, 2))
+    print("I3 strip", round(tau_5052 * A_strip), "N")
+    for k, v in rock.items():
+        print(k, v)

@@ -22,7 +22,7 @@ Checked in the CAD and applied to it (`docs/handoffs/PINS-SIMPLE.md`):
 - **P20 (Ø1 dowel pack) removed.** The release-block pin is a 9.2 ±0.1 piece of the Ø1.0 music wire you already buy
   (P06). It carries no load. Pick a straight piece: calipers across it, jaws flat on it, must read ≤ 1.05.
 - **P19 (Ø2 rod) and F03 (e-clip kit) removed.** The BoltHold arm turns on an **M2 x 10 socket screw** from your kit
-  (K20), threaded into the bracket ear (tapped M2) with threadlocker. The arm hole becomes Ø2.1 drilled.
+  (K20), threaded into the bracket ear (tapped M2) with threadlocker. The arm hole stays Ø2.0 H7 reamed (T01), so the arm rocks at most ±0.041 rad on the crests.
 - **Pin C (P11) is used at its bought length, 25:** flush with both outer plates, no 1 mm grind.
 - **Eccentric bushes:** made to fit on assembly (note under "Assembly notes"); nothing to buy.
 - **Sear plates:** from your own steel plate (P33, no cost).
@@ -127,7 +127,7 @@ Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.
 | S2 | P02 sear spring | Stock 1.2 mm, 3-coil, 180° spring, OD 6 (Di 3.6 instead of 3.0), legs cut and re-bent **for 45-55 N·mm at latch** (TRIG-REVIEW-CHK; was 34.6), checked on a kitchen scale (S2 acceptance below) | rate −12.5 % (8.09 N·mm/°); with S1 accepted by force the cocking balance is ≥ 1.50 (TRIG-HW rule; at 34.6 N·mm it fell to 1.07 with a stiff S1, HW-BUY had judged 1.38 against "> 1"); wire ≤ 1066 MPa = 0.49 Rm; latch rows move ≤ 0.06 N (twin); safety tooth clearance 1.06 → 0.76 | SearSpring model only |
 | S3 | P03 bolt-hold spring | 2 coils hand-wound from Ø1.0 music wire instead of 3 coils | 3 coils are 4.0 long, the gap is 3.5; 2 coils: 66 N·mm on the stop, 108.8 at full lift, σ 1328 MPa = 0.60 Rm, lift push 3.1 → 3.7 N | BoltHoldSpring model only |
 | S4 | every dowel | one stock length per diameter, each dowel cut to size from its own stock piece (second pass): Ø2 from 2 x 25, Ø3 from 3 x 40 (P14 33 is 7 mm off), Ø5 from 5 x 36, Ø1.5 from 1.5 x 16 (Ø1 from the P06 wire, PINS-SIMPLE). Abrasive cut-off wheel, face squared on a diamond plate, edge broken | strength unchanged: same diameter and the same hardened ground surface; only the end is cut | none |
-| S5 | ~~P19 BoltHold pivot~~ | ~~soft Ø2 rod with a filed e-clip groove instead of a hardened dowel~~ **superseded by PINS-SIMPLE (12-15): an M2 x 10 socket screw (K20) tapped into the ear** | carries under 4 N; M2 thread in 2.5 mm 5052 strips at about 1070 N (assumed) | BoltHoldBracket ear hole Ø1.6 tapped M2, BoltHoldArm hole Ø2.1 (done) |
+| S5 | ~~P19 BoltHold pivot~~ | ~~soft Ø2 rod with a filed e-clip groove instead of a hardened dowel~~ **superseded by PINS-SIMPLE (12-15): an M2 x 10 socket screw (K20) tapped into the ear** | carries under 4 N; M2 thread in 2.5 mm 5052 strips at about 1070 N (assumed) | BoltHoldBracket ear hole Ø1.6 tapped M2, BoltHoldArm hole Ø2.0 H7 reamed, as before (done) |
 | S6 | F02 / K02 BoltHold stop screw (from your kits, or the maybe list) | stainless cone-point M2x4 instead of 45H steel | it only sets the foot height against a dowel, under 4 N, locked with 243 | none |
 | S7 | F04 / K03-K08 M3 screws (from your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30; M3x8 countersunk in grade 10.9 | the lock asks 12.9 only for the M4x12 countersunk (tensioner); M3 countersunk joints carry no quoted load case | none |
 | S9 | P23 sear needles (pending: being redesigned in SEAR-BEARING, out of the totals) | Ø1 x 5.8 needles (123roulement NRA-1X5.80) ground to 4.80 −0.05 each, in a fixture: Ø1.05 blind hole 4.80 deep in a steel block, lap the protruding end flat on a diamond plate, break the edge. No Ø1 x 4.8 is sold to private buyers (Rubix lists INA NRA1X4,8-G2 for trade accounts only) | 1 x 5.8 as bought does not fit: the roller is 5.00 wide in a 5.2 slot (CAD-D2), so the needle must be ≤ 5.0. Ground to 4.8 the contact is the same Ø1 x 4.8 as designed (heaviest needle 194 N, TRIG-FIX); the end is flat instead of crowned, harmless at trigger speed | none |
@@ -283,7 +283,7 @@ basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Coli
   bowed piece would push the block sideways in its Ø1.10 hole). Push the block onto its pocket end wall, then drop the
   pin through; the trigger halves close over it (it floats 0.1-0.3 mm, no glue). If the halves' Ø1.0 holes are tight on
   the wire, open them with a Ø1.05 or Ø1.1 drill: the pin carries no load.
-- **BoltHold pivot (K20, PINS-SIMPLE):** tap the bracket ear M2 (Ø1.6 drill, 2.5 deep, through). Arm hole Ø2.1 drilled.
+- **BoltHold pivot (K20, PINS-SIMPLE):** tap the bracket ear M2 (Ø1.6 drill, 2.5 deep, through). Arm hole Ø2.0 H7 reamed (T01), never opened past it: a Ø2.1 hole lets the foot slide off the bolt's crown. The arm must turn by its own weight on the screw before the spring goes in; if it does not, try another M2 x 10 from the kit.
   Fit the spring and the arm, screw the M2 x 10 in until its head is about 0.2 mm off the arm (the arm swings freely
   under its own weight against the spring), then wick threadlocker (C02) into the ear thread. The arm rocks up to about
   ±2.6° on the thread crests (its foot up to ±1.9 mm sideways): checked clear in the CAD, nearest part 4.3 mm away.
@@ -345,7 +345,7 @@ drawn" means the CAD's alloy steel (12.9 was bought in the first pass); only two
 |---|---|---|---|---|---|
 | K01 | M2.5 x 16 | socket head ISO 4762 | **12.9** | 1 | Clamps the carriage head, spacer and plate (oiled, 0.57 N·m) |
 | K02 | M2 x 4 | cone-point set screw ISO 4027 | stainless or 45H | 1 | BoltHold arm stop: sets the foot height on the Ø2 stop dowel; lock it with threadlocker |
-| K20 | M2 x 10 | socket head ISO 4762 (low head ISO 7984 also fits) | as drawn | 1 | BoltHold arm pivot (PINS-SIMPLE): through the arm's Ø2.1 hole and the spring into the tapped ear; head 0.2 off the arm (the arm must swing freely), threadlocker on the ear thread |
+| K20 | M2 x 10 | socket head ISO 4762 (low head ISO 7984 also fits) | as drawn | 1 | BoltHold arm pivot (PINS-SIMPLE): through the arm's Ø2.0 H7 hole and the spring into the tapped ear; head 0.2 off the arm (the arm must swing freely), threadlocker on the ear thread |
 | K03-K07 | M3 x 4 (1), x 6 (1), x 8 (6), x 16 (6), x 25 (4) | socket head ISO 4762 | as drawn | 18 | General M3 fixing: trigger halves, clamps, BoltHold bracket. Cut M3 x 4 and x 6 from an M3 x 8, and x 25 from a x 30, if the kit lacks them (S7) |
 | K08 | M3 x 8 | countersunk ISO 10642 | any steel grade (no load case quoted, S7) | 13 | Countersunk M3 joints in the BOM |
 | K09 | M3 nuts / washers | ISO 4032 / ISO 7089 | 8 or better | 5 + 3 | With the M3 screws |

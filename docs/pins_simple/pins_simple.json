@@ -57,8 +57,13 @@
    "label": "cad"
   },
   "arm_hole": {
-   "value": "Ø2.0 H7 -> Ø2.1 drilled (BoltHoldArm Sketch_Profile D3)",
+   "value": "Ø2.0 H7 reamed, unchanged from before PINS-SIMPLE (BoltHoldArm Sketch_Profile D3 2.0; round 1's Ø2.1 reverted 12-16)",
    "label": "cad"
+  },
+  "free_turn_min_play_mm": {
+   "value": 0.019,
+   "label": "assumed (H7 low end vs max 6g crest)",
+   "bench_check": "arm turns by its own weight on the screw before the spring goes in; if not, try another M2 x 10 from the kit. Never open the hole past 2.0 H7"
   },
   "thread_engagement_mm": {
    "value": 2.5,
@@ -84,14 +89,12 @@
    "label": "assumed (hand)"
   },
   "arm_ligament_to_set_screw_hole_mm": {
-   "value": 1.15,
-   "was": 1.2,
-   "label": "cad"
+   "value": 1.2,
+   "label": "cad (unchanged)"
   },
   "arm_boss_wall_mm": {
-   "value": 1.15,
-   "was": 1.2,
-   "label": "cad"
+   "value": 1.2,
+   "label": "cad (unchanged)"
   },
   "ear_ligament_to_stop_hole_mm": {
    "value": 2.105,
@@ -103,26 +106,59 @@
    "was": 0.75,
    "label": "cad + assumed"
   },
-  "diametral_play_on_crests_mm": {
-   "value": [
-    0.119,
-    0.244
-   ],
-   "label": "assumed"
-  },
-  "arm_rock_rad": {
-   "value": [
-    0.04,
-    0.081
-   ],
-   "label": "assumed"
-  },
-  "foot_side_shift_mm": {
-   "value": 1.79,
-   "label": "assumed (each way, worst)"
+  "rock": {
+   "value": {
+    "2.0 H7 reamed (chosen)": {
+     "diametral_play_mm": {
+      "min": 0.019,
+      "typical": 0.075,
+      "worst": 0.124
+     },
+     "rock_each_way_rad": {
+      "typical": 0.025,
+      "worst": 0.0413
+     },
+     "foot_side_shift_each_way_mm": {
+      "typical": 1.09,
+      "worst": 1.8
+     },
+     "contact_off_crown_deg": {
+      "typical": 0.0,
+      "worst": 11.8,
+      "worst_with_bolt_0p25_away": 17.3
+     },
+     "hold_down_fraction_worst": 0.955,
+     "side_push_on_bolt_worst_N": 0.46,
+     "tang_gap_worst_mm": 0.088
+    },
+    "2.1 drilled (spec, rejected)": {
+     "diametral_play_mm": {
+      "min": 0.119,
+      "typical": 0.185,
+      "worst": 0.244
+     },
+     "rock_each_way_rad": {
+      "typical": 0.0617,
+      "worst": 0.0813
+     },
+     "foot_side_shift_each_way_mm": {
+      "typical": 2.69,
+      "worst": 3.55
+     },
+     "contact_off_crown_deg": {
+      "typical": 32.2,
+      "worst": 58.4,
+      "worst_with_bolt_0p25_away": 70.7
+     },
+     "hold_down_fraction_worst": 0.33,
+     "side_push_on_bolt_worst_N": 1.45,
+     "tang_gap_worst_mm": 0.028
+    }
+   },
+   "label": "assumed (hand: tilt +-c/L, CAD geometry of pad, pivot and bolt)"
   },
   "rock_check_cad": {
-   "value": "arm turned +-0.045 rad about z and about x at the pivot: foot B y -2.00 / +1.90; nearest parts BoltGuide 4.33, MidPlateV2 4.71, bracket 3.28, stop pin 2x10 0.63, string 6.49 mm; touching only the screw (the bearing) and the spring leg / bolt (designed contacts, also at 0 rad)",
+   "value": "Ø2.0 hole, arm turned +-0.0413 rad about z and about x at the pivot (PX2 Load, 12-16): pad flat line y -3.139..-0.542 / +0.442..+3.039 (about z), pad low point 27.709 -> 27.662 (about x, tang gap 0.150 -> 0.103); nearest parts stop pin 2x10 0.639 (0.700 at rest), BoltFletch 2.121, bracket 3.295, BoltGuide 4.284, MidPlateV2 4.722, string 6.494 mm; zero only for the screw (bearing), set screw, spring and bolt (designed, also at rest); transform restored to 2.2e-16",
    "label": "cad"
   },
   "screw_clearances_mm": {
