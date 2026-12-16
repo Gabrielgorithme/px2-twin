@@ -71,8 +71,8 @@ def main():
         F_lp = lp["F_lock_pin_tangential_N"]
         F_new = F_lp * R_LOCK / math.hypot(NEW_LOCK[0] - PS[0], NEW_LOCK[1] - PS[1])
         states[key] = {"F_sleeve_N": law["F_N"], "F_centre_N": round(Fc, 1),
-                       "tooth_FE_plane_stress_MPa": round(run["peak_vm_MPa"] * k, 1),
-                       "tooth_FE_plane_strain_MPa": round(run_e["peak_vm_MPa"] * k, 1),
+                       "tooth_FE_plane_stress_MPa": round(run["tooth_peak_vm_MPa"] * k, 1),
+                       "tooth_FE_plane_strain_MPa": round(run_e["tooth_peak_vm_MPa"] * k, 1),
                        "tooth_cutline_CAD_MPa (unscaled pressure, as TRIG-STOPS2)": S["tooth_cutline"][key]["CAD"]["cutline"]["sigma_MPa"],
                        "lock_pin_today_N": F_lp, "lock_pin_optionA_N": round(F_new, 1),
                        "ligament_today_FE_vm_MPa": round(run["ligament_max_vm_MPa"] * k, 1)}
@@ -86,14 +86,18 @@ def main():
         st["tooth_FE_max_tension_MPa"] = round(run["tooth_max_tension_MPa"] * k, 1)
         st["tooth_FE_min_principal_MPa"] = round(run["tooth_min_principal_MPa"] * k, 1)
         if var:
-            st["optionT1_full_tooth_vm_MPa"] = round(var["peak_vm_MPa"] * k, 1)
+            st["optionT1_full_tooth_vm_MPa"] = round(var["tooth_peak_vm_MPa"] * k, 1)
+        ck = FE["runs"].get("searchk_centre_pstress_cheek_m")
+        if ck:
+            st["cheek_m_tooth_vm_MPa"] = round(ck["tooth_peak_vm_MPa"] * k, 1)
+            st["cheek_m_tooth_max_tension_MPa"] = round(ck["tooth_max_tension_MPa"] * k, 1)
             st["optionT1_full_tooth_max_tension_MPa"] = round(var["tooth_max_tension_MPa"] * k, 1)
     out = {"_labels": __doc__.split("Labels: ")[1].strip(), "states": states}
     sw = reel_sweep()
     share = S["tooth_cutline"]["600N_stiff_143.5"]["CAD"]["share_centre"]
     out["optionT2_reel_sweep"] = {str(E): {"F_600_N": v["600.0"], "F_408_N": v["408.0"],
-                                           "tooth_vm_600_MPa": round(run["peak_vm_MPa"] * share * v["600.0"] / Fc_fe, 1),
-                                           "tooth_vm_408_MPa": round(run["peak_vm_MPa"] * share * v["408.0"] / Fc_fe, 1)}
+                                           "tooth_vm_600_MPa": round(run["tooth_peak_vm_MPa"] * share * v["600.0"] / Fc_fe, 1),
+                                           "tooth_vm_408_MPa": round(run["tooth_peak_vm_MPa"] * share * v["408.0"] / Fc_fe, 1)}
                                   for E, v in sw.items()}
 
     # ---- the check table (4140 Q&T: Sy 655, 25 000 cycles R 0: 734.5), governing reel per row
@@ -117,6 +121,11 @@ def main():
               round(f6["tooth_FE_plane_stress_MPa"] / SY, 3)])
     t.append(["lock-pin ligament today, FE (plane stress), 408 N stiff impact (information)", g4["ligament_today_FE_vm_MPa"], A25,
               round(g4["ligament_today_FE_vm_MPa"] / A25, 3)])
+    if "cheek_m_tooth_vm_MPa" in g6:
+        t.append(["-y cheek tooth, FE peak (plane stress), 600 N stiff, once", g6["cheek_m_tooth_vm_MPa"], SY,
+                  round(g6["cheek_m_tooth_vm_MPa"] / SY, 3)])
+        t.append(["-y cheek tooth, FE peak, 408 N stiff, 25 000 cycles", g4["cheek_m_tooth_vm_MPa"], A25,
+                  round(g4["cheek_m_tooth_vm_MPa"] / A25, 3)])
     if "optionT1_full_tooth_vm_MPa" in g6:
         t.append(["option T1 (full tooth), FE peak, 600 N stiff, once", g6["optionT1_full_tooth_vm_MPa"], SY,
                   round(g6["optionT1_full_tooth_vm_MPa"] / SY, 3)])

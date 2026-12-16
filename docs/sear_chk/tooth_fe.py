@@ -32,6 +32,7 @@ T_SLAB = 0.2
 PS = (-195.4327, 9.5901)
 LOCK = (-199.4734, 11.0608)
 HOLLOW = (-195.4327 - 2.973, 9.5901 + 7.862)            # CAD R3.30 hollow centre, centre plate
+HOLLOW_CHEEK = (-195.4327 - 2.9611, 9.5901 + 7.862)     # the cheeks' R3.30 hollow (CAD)
 LIG = (LOCK[0] + 0.81 * math.cos(math.radians(133.7)), LOCK[1] + 0.81 * math.sin(math.radians(133.7)))
 W_LOADED = 6.35
 STATE = "600N_stiff_143.5"
@@ -41,7 +42,7 @@ def profile(variant="cad"):
     """The centre plate's profile: 'cad' as drawn; 'full_tooth' = the CAD plate united with TRIG-STOPS2's own tooth
     outline (stops2.json), its inside corners near the tooth closed at R0.75 (the 1.5 end mill): option T1."""
     from shapely.geometry import Polygon, box
-    p = json.loads((HERE / "cad_profiles.json").read_text())["plates"]["centre"]
+    p = json.loads((HERE / "cad_profiles.json").read_text())["plates"]["cheek_m" if variant == "cheek_m" else "centre"]
     g = Polygon(p["exterior"], p["holes"])
     if variant == "full_tooth":
         s2 = json.loads((ROOT / "docs" / "trig_stops2" / "stops2.json").read_text())
@@ -52,7 +53,8 @@ def profile(variant="cad"):
 
 
 def centre_slab(gmsh, t=T_SLAB, tol=0.0003, variant="cad"):
-    g = profile(variant).simplify(tol, preserve_topology=True)
+    # the buffered variant has thousands of micro-segments: 3 um chords there (the meshing guard tripped at 0.3 um)
+    g = profile(variant).simplify(0.003 if variant == "full_tooth" else tol, preserve_topology=True)
     occ = gmsh.model.occ
 
     def loop(coords):
@@ -99,14 +101,28 @@ def case(plane_strain=False, L=None, variant="cad"):
            fe.fix(fe.plane("z", 0.0), "z")]
     if plane_strain:
         fix.append(fe.fix(fe.plane("z", t), "z"))
-    ld = [fe.bearing(fe.cyl([HOLLOW[0], HOLLOW[1], 0.0], [0, 0, 1], 3.30, tol=0.02), [*L["F_sleeve_slab"], 0.0]),
-          fe.bearing(fe.cyl([LOCK[0], LOCK[1], 0.0], [0, 0, 1], 0.75, tol=0.02), [*L["F_lock_slab"], 0.0]),
-          fe.rot_inertia([PS[0], PS[1], 0.0], [0, 0, 1], L["T_dAlembert_slab"])]
+    if variant == "cheek_m":
+        # -y cheek: the same sleeve load per mm as the centre plate (centre 189, cheek 185 N/mm at this state: the
+        # larger), reacted at the pivot and by the lock pin alone (its own inertia, the nose dowel and the axle not
+        # credited: the tooth sees the same load either way)
+        hc = HOLLOW_CHEEK
+        Fs = L["F_sleeve_slab"]
+        T_s = (hc[0] - PS[0]) * Fs[1] - (hc[1] - PS[1]) * Fs[0]
+        phi = math.atan2(LOCK[1] - PS[1], LOCK[0] - PS[0])
+        Rl = math.hypot(LOCK[0] - PS[0], LOCK[1] - PS[1])
+        Fl = (-T_s / Rl * -math.sin(phi), -T_s / Rl * math.cos(phi))
+        ld = [fe.bearing(fe.cyl([hc[0], hc[1], 0.0], [0, 0, 1], 3.30, tol=0.02), [*Fs, 0.0]),
+              fe.bearing(fe.cyl([LOCK[0], LOCK[1], 0.0], [0, 0, 1], 0.75, tol=0.02), [*Fl, 0.0])]
+    else:
+        ld = [fe.bearing(fe.cyl([HOLLOW[0], HOLLOW[1], 0.0], [0, 0, 1], 3.30, tol=0.02), [*L["F_sleeve_slab"], 0.0]),
+              fe.bearing(fe.cyl([LOCK[0], LOCK[1], 0.0], [0, 0, 1], 0.75, tol=0.02), [*L["F_lock_slab"], 0.0]),
+              fe.rot_inertia([PS[0], PS[1], 0.0], [0, 0, 1], L["T_dAlembert_slab"])]
     peak = [{"box": [[-199.2, 12.5, -1], [-192.4, 21.0, 1]]}, {"box": [[-199.2, 10.0, -1], [-197.2, 12.5, 1]]},
             {"box": [[-193.8, 10.0, -1], [-192.4, 12.5, 1]]}]
     geo = {"py": "docs.sear_chk.tooth_fe:centre_slab", "cache_tag": "cad_1216_v2"}
     if variant != "cad":
         geo["args"] = {"variant": variant}
+        geo["cache_tag"] = "cad_1216_v3"
     return dict(name="searchk_centre_" + ("pstrain" if plane_strain else "pstress") + ("" if variant == "cad" else "_" + variant),
                 geometry=geo,
                 material={"E": 210000.0, "nu": 0.30, "Sy": 655.0}, h=0.2,
@@ -126,7 +142,7 @@ def main():
                       "cosine law); stresses simulated (CalculiX, tools/fe)", "state": STATE, "slab_mm": T_SLAB,
            "loads": {k: (list(v) if isinstance(v, tuple) else v) for k, v in L.items()}, "runs": {}}
     import numpy as np
-    for ps, var in ((False, "cad"), (True, "cad"), (False, "full_tooth")):
+    for ps, var in ((False, "cad"), (True, "cad"), (False, "full_tooth"), (False, "cheek_m")):
         c = case(ps, L, var)
         r = fe.solve(c, where=where)
         f = r.fields()
@@ -139,6 +155,9 @@ def main():
         for b in c["peak_in"]:
             (x0, y0, _), (x1, y1, _) = b["box"]
             m |= (X[:, 0] >= x0) & (X[:, 0] <= x1) & (X[:, 1] >= y0) & (X[:, 1] <= y1)
+        # the lock-pin hole edge carries a bearing singularity (a cosine load on a rigid ring of nodes): the tooth is read
+        # 1.3 mm or more from the pin centre (the pin's own stresses are hand-checked in options_scaling)
+        m &= np.hypot(X[:, 0] - LOCK[0], X[:, 1] - LOCK[1]) > 1.3
         M = np.zeros((len(St), 3, 3))
         for a, (i_, j_) in enumerate(((0, 0), (1, 1), (2, 2), (0, 1), (1, 2), (0, 2))):
             M[:, i_, j_] = M[:, j_, i_] = St[:, a]
@@ -146,7 +165,10 @@ def main():
         it = int(np.argmax(np.where(m, ev[:, 2], -1e9)))
         ic = int(np.argmin(np.where(m, ev[:, 0], 1e9)))
         out["runs"].setdefault(c["name"], {})
-        out["runs"][c["name"]].update({"tooth_max_tension_MPa": float(ev[it, 2]), "tooth_max_tension_at": X[it].tolist(),
+        iv = int(np.argmax(np.where(m, vm, -1.0)))
+        out["runs"][c["name"]].update({"tooth_peak_vm_MPa": float(vm[iv]), "tooth_peak_vm_at": X[iv].tolist(),
+                                       "tooth_peak_principals_MPa": [float(ev[iv, 2]), float(ev[iv, 0])],
+                                       "tooth_max_tension_MPa": float(ev[it, 2]), "tooth_max_tension_at": X[it].tolist(),
                                        "tooth_vm_at_max_tension_MPa": float(vm[it]),
                                        "tooth_min_principal_MPa": float(ev[ic, 0]), "tooth_min_principal_at": X[ic].tolist(),
                                        "ligament_max_principal_MPa": float(ev[i, 2])})

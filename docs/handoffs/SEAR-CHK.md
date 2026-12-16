@@ -18,7 +18,7 @@ Study only. No part, limit or test changed; Sear.SLDPRT was opened read-only and
     - cannot be milled reliably on your machine.
   - No pin size and no step angle fixes it in that place: the step itself passes through where the hole's wall has
     to be.
-- **The fix I recommend (option A):** move the lock pin to B(−197.94, 6.61), about 4.5 mm away, below and behind the
+- **The fix I recommend (option A):** move the lock pin to B(−197.94, 6.61), about 4.7 mm away, below and behind the
   pivot.
   - There it has 1.64 mm of wall in all three plates.
   - It carries about 10 % more load, and it still passes (table below).
@@ -27,19 +27,26 @@ Study only. No part, limit or test changed; Sear.SLDPRT was opened read-only and
 - **The tooth STOPS-CAD drew passes in everyday use, but not at the 600 N design case on the stiffest sleeve you would
   accept.**
   - The tooth is the bump on the sear that lands on the rubber sleeve.
-  - Over its 25 000-shot life at 408 N the FE gives **TOOTH408 MPa**, against 734.5 allowed: it passes.
+  - Over its 25 000-shot life at 408 N the FE gives **644 MPa**, against 734.5 allowed: it passes.
   - With a sleeve printed from the stiffest reel bench test 0b accepts (143.5 MPa), one 600 N shot gives
-    **TOOTH600 MPa** at the small inside corner where the tooth meets the plate (R1.1), against the 655 MPa yield.
-    - That corner is squeezed, not pulled: the worst stretching stress is **TENS600 MPa**, about at yield.
+    **861 MPa** at the small inside corner where the tooth meets the plate (R1.1), against the 655 MPa yield.
+    - That corner is squeezed, not pulled: the worst stretching stress is **666 MPa**, about at yield.
     - The rule counts any stress above yield, so this is a fail. It would show up as a local dent at that corner.
-  - On the softest accepted reel (54.3 MPa) it passes at 600 N: **FLOOR600 MPa**.
+  - On the softest accepted reel (54.3 MPa) it passes at 600 N: **536 MPa**.
   - TRIG-STOPS2's estimate (581 MPa) was a simple beam cut that left out that corner's stress concentration. The drawn
     tooth is also a little smaller than the one it checked.
   - **Two fixes, both with numbers in §4:**
-    - **T1:** draw the fuller tooth TRIG-STOPS2 allowed, with its inside corners at R0.75. FE: **T1600 MPa** at the
+    - **T1:** draw the fuller tooth TRIG-STOPS2 allowed, with its inside corners at R0.75. FE: **711 MPa** at the
       same 600 N case.
-    - **T2:** accept only reels up to **REELCAP MPa** in bench test 0b, so the sleeve is softer.
-  - My recommendation is in §4.
+    - **T2:** accept only reels up to **75 MPa** in bench test 0b, so the sleeve is softer.
+  - **My recommendation is T2.** Only accept a sear-sleeve reel that measures 54.3-75 MPa: 642 MPa at 600 N (u 0.98),
+    with no CAD change. T1 alone still fails.
+  - The −y cheek's own tooth passes (445 MPa at 600 N, stiff reel).
+- **Other sear materials (your "Sear material" idea; scaling only, not a simulation):**
+  - At today's stresses, 7075-T6, C45 and S355 all fail the tooth, even at 408 N over 25 000 shots
+    (u 1.25-1.86).
+  - Only a hardened and tempered steel like the 4140 holds.
+  - With the T2 cap, C45+QT would be at u 0.94 at 408 N, but 1.31 at 600 N.
 - **New load on the lock pin.** Since SEAR-BUSH put the roller axle in the cheeks, the lock pin no longer carries the
   latch load (TRIG-CHK2's 812 N).
   - It now carries the stop impact instead: the sleeve stops the centre plate's tooth, and the lock pin hands the
@@ -120,7 +127,29 @@ outline rebuilt, and on the CAD's centre plate; `sear_chk.json` → `tooth_secti
 ## 3. Checks (4140 Q&T as assumed today: Sy 655, 734.5 MPa at 25 000 cycles R 0; `options_scaling.json`)
 Governing reel per row (the stiff end, 143.5 MPa). Floor-reel values are in the JSON.
 
-CHECKTABLE
+| Check | Value | Allowable | u |
+|---|---|---|---|
+| lock-pin wall (centre plate, -y cheek), R11 >= 1.5 mm | 0.120 mm (measured) | fail | geometry rule |
+| lock-pin wall, ISO 8734 m6 press fit in H7 (hand) | hoop strain up to 0.53 % vs yield 0.31 % | fail | assembly |
+| tooth, FE peak (plane stress), 408 N stiff reel, 25 000 cycles | 643.5 | 734.454 | 0.876 |
+| tooth, FE peak (plane stress), 600 N stiff reel, once | 860.7 | 655.0 | 1.314 |
+| tooth, FE peak (plane strain bracket), 600 N stiff reel, once | 764.0 | 655.0 | 1.166 |
+| tooth, FE largest tension (plane stress), 408 N stiff, 25 000 cycles | 497.8 | 734.454 | 0.678 |
+| tooth, FE largest tension (plane stress), 600 N stiff, once | 665.8 | 655.0 | 1.016 |
+| tooth, FE peak (plane stress), 600 N floor reel 54.3, once | 535.7 | 655.0 | 0.818 |
+| lock-pin ligament today, FE (plane stress), 408 N stiff impact (information) | 764.8 | 734.454 | 1.041 |
+| -y cheek tooth, FE peak (plane stress), 600 N stiff, once | 444.9 | 655.0 | 0.679 |
+| -y cheek tooth, FE peak, 408 N stiff, 25 000 cycles | 332.7 | 734.454 | 0.453 |
+| option T1 (full tooth), FE peak, 600 N stiff, once | 710.7 | 655.0 | 1.085 |
+| option T1 (full tooth), FE peak, 408 N stiff, 25 000 cycles | 531.4 | 734.454 | 0.724 |
+| lock pin, double shear, 408 N stiff, 25 000 cycles (today / option A) | 349.8 / 386.5 | 572.4 | 0.675 |
+| lock pin, double shear, 600 N stiff, once (today / option A) | 469.1 / 518.3 | 780.0 | 0.664 |
+| lock-pin hole bearing, each cheek, 408 N stiff, 25 000 cycles (option A) | 260.2 | 734.454 | 0.354 |
+| lock-pin hole bearing, each cheek, 600 N stiff, once (option A) | 348.9 | 655.0 | 0.533 |
+| roller-axle lug ring 1.0 mm in the cheeks (SEAR-BUSH), 600 N, net x Kt 3 (hand) | 183.3 | 655.0 | 0.28 |
+| roller-axle lug ring, 408 N, 25 000 cycles, net x Kt 3 (hand) | 124.8 | 734.454 | 0.17 |
+
+Labels: FE values are simulated (CalculiX, linear-scaled to each state). The lock-pin load and stresses are hand estimates on simulated forces. Wall and fit rows are measured / hand. All allowables are assumed.
 
 **Tooth FE** (`docs/sear_chk/tooth_fe.py`, CalculiX through tools/fe on Winder, keys in `tooth_fe.json`):
 - **Model:**
@@ -130,7 +159,25 @@ CHECKTABLE
   - d'Alembert torque of the plate's own inertia;
   - the lock pin as a bearing load that balances the torque;
   - the pivot as a rigid frictionless pin.
-- **Result:** FERESULT
+- **Result**, 600 N on the stiff reel, centre-plate force 1171 N (simulated):
+  - **Peak: 860.7 MPa (plane stress) / 764.0 (plane strain)**, both converged (+0.7 / +0.5 % from h 0.070 to 0.035).
+    - It sits on the R1.1 inside fillet where the tooth meets the plate on the nose side, B(−194.34, 13.32).
+    - It is compressive: principal stresses −872 / −5 MPa.
+    - The tooth bends as a short cantilever off the plate:
+      - the opposite R1.1 fillet, B(−197.26, 13.50), is in tension at 661 MPa;
+      - the hollow's surface at −35° (the edge of the loaded arc), B(−195.70, 15.56), is in tension at **666 MPa**,
+        the largest tension.
+  - **Lock-pin ligament (0.12 mm):** 1023 MPa von Mises, 1075 MPa hoop tension at the impact. This is for
+    information: it fails on R11 and on the fit already.
+  - **The −y cheek's tooth** (`…_cheek_m`): the same load per mm (the larger of 189 / 185 N/mm), pivot plus lock pin.
+    - Result: 445 MPa tension at its R1.05 / R0.75 root, B(−196.94, 13.36).
+    - It sits on the h 0.12 zone mesh, not refined there: indicative, about ±10 %.
+    - The run's own refined peak (580 MPa) is the lock-pin hole edge, a bearing singularity of the model.
+  - **The T1 variant** (`…_full_tooth`): CAD plate + TRIG-STOPS2's tooth outline, inside corners closed at R0.75,
+    72.58 mm² against 69.40.
+    - Corner peak 710.7 MPa (compressive), hollow tension 644.0. The corner is not refined, so it is indicative.
+    - The run's own refined peak (1418 MPa, not converged) is the lock-pin hole edge again: excluded.
+  - The tooth is read 1.3 mm or more from the lock-pin centre in every run.
 - **Linearity:** the other states are scaled by the centre plate's force (linear elastic).
 - **The cut-line estimate on the drawn tooth:**
   - 463.5 / 621.7 MPa at 408 / 600 N on the stiff reel (TRIG-STOPS2's method, its unscaled ring pressure);
@@ -140,10 +187,31 @@ CHECKTABLE
 ## 4. Options for the lock-pin wall (for Gabriel; CAD unchanged)
 | Option | What changes on the sear | Wall | Lock-pin load 408 / 600 N (stiff) | Verdict |
 |---|---|---|---|---|
-| **A. Move the lock pin (recommended)** | Ø1.5 hole at **B(−197.939, 6.613)** (4.48 mm from today's, r 3.891 from the pivot), drilled through the three plates as one stack. The old hole is not drilled; the lock lobe R2.3 can stay | **1.64 / 1.64 / 1.64** mm (centre, −y, +y) | 1366 / 1832 N | passes every row above |
+| **A. Move the lock pin (recommended)** | Ø1.5 hole at **B(−197.939, 6.613)** (4.71 mm from today's, r 3.892 from the pivot), drilled through the three plates as one stack. The old hole is not drilled; the lock lobe R2.3 can stay | **1.64 / 1.64 / 1.64** mm (centre, −y, +y) | 1366 / 1832 N | passes every row above |
 | B. Smaller pin in the same place | Ø1.0 or Ø1.2 | 0.37 / 0.27 | — | fails R11: the step passes 4.32 mm from the pin centre |
 | C. Less step | STOPS-CAD's 0° sweep | 0.22 | — | fails R11. No sweep reaches 1.5, and the close stop needs SEAR-BUSH's +2.8° |
 | D. Waive R11 at this hole | nothing | 0.12 | — | Gabriel only. The press fit alone yields the wall, and it is not millable to ±0.05 |
+
+**Options for the tooth** (the drawn tooth fails only at 600 N on stiff reels; the stiffest reel bench test 0b accepts
+is 143.5 MPa). Peak at 600 N, plane stress, against Sy 655:
+
+| Option | What changes | 600 N peak (stiff end of what is accepted) | 408 N / 25 000 cycles | Verdict |
+|---|---|---|---|---|
+| As drawn | — | 860.7 (143.5 reel) | 643.5 (u 0.88) | fails 600 N above about 78 MPa |
+| **T2. Cap the sear sleeve's reel at 75 MPa** in bench test 0b (accept 54.3-75 instead of 54.3-143.5) | the bench acceptance only; no CAD; the nut sleeve keeps its band | **641.7 (u 0.98)** at 75 MPa; 662 at 80 | 484 (u 0.66) | passes |
+| T1. Fuller tooth (TRIG-STOPS2's outline, inside corners R0.75) | the tooth's sketch: about +3.2 mm² of steel at its root | 710.7 (u 1.09), indicative | 531 (u 0.72) | still fails at 143.5. The hollow-lip tension stays at 644 |
+| T1 + T2 | both | ≈ 530 at 75 MPa (scaled) | — | passes with margin |
+| T3. Accept local yield once | nothing | 861 compressive, 666 tension | — | Gabriel only: it counts a stress over Sy at 600 N |
+
+- **Reel sweep for T2** (simulated law on the CAD outline × 1.112 energy; `optionT2_reel_sweep`): 600 N peak 536 /
+  570 / 597 / 621 / 642 / 662 / 703 / 765 / 861 MPa at 54.3 / 60 / 65 / 70 / 75 / 80 / 90.7 / 110 / 143.5 MPa.
+  - Sy is reached at about 78 MPa.
+  - The cap does not touch TRIG-STOPS2's strain limits: they are set at the floor reel, 54.3.
+  - It lowers the stop-dowel stress.
+  - It narrows the band of TPU 95A reels that pass test 0b, which TRIG-STOPS assumed at about 40-90 MPa.
+- **Recommendation: T2.** No CAD and no cost. It keeps 2 % margin at 600 N and 34 % at 408 N.
+  - T1 is a sketch change that alone does not pass.
+  - TRIG-STOPS2's window put 143.5 on the dowel's 25 000-cycle limit; that end is now set by the tooth instead.
 
 - **Option A in practice:**
   - The point is the one in all three plates farthest from every edge and hole (shapely `polylabel`). The region with
@@ -167,13 +235,32 @@ CHECKTABLE
      passes yield (0.53 % hoop strain against 0.31 %): far past the limit, not near it.
    - The tooth FE does contain the ligament: its stress at the impact is reported in `tooth_fe.json` for information.
 5. **Tooth FE as a slab (plane stress and plane strain brackets), not the full 7 mm solid.**
-   - The full 3D mesh refined at the tooth passed the 2.8 GB memory guard at the first try.
+   - A 0.5 mm slab with finer zones already tripped tools/fe's 2.8 GB meshing guard. The full 7 mm solid would be
+     about 14 times larger.
    - The load is uniform through the loaded width, so a slab gives the in-plane stress.
    - Plane stress is the conservative bracket, and it is the one used.
 6. **The tooth FE is not registered in `data/fe_fields/manifest.d/`.** It is a slab in plane coordinates (X = x_B,
    Y = z_B), not a 3D field that maps onto the twin's Sear mesh. Registering it would put wrong colours on the twin.
    Ideas line.
-7. **Option A's place comes from the geometry alone.**
+7. **Rotation hold in the CAD FE runs.** The tangential stabilizer node sits on the pivot bore, whose dofs the
+   cylindrical radial hold had already turned. So rotation was held only by the exact torque balance:
+   - the result is a large rigid turn (max |disp| 1e8 mm), but equilibrium closes to 0.5 % / 0.2 %;
+   - a rigid rotation gives no strain, and the peaks converged to 0.7 % / 0.5 %, so the stresses stand;
+   - the variants hold it on a node off the bore.
+
+   Plane strain's z reactions (±128 N on the two faces) are its own Poisson force, balanced.
+8. **The tooth is judged on the plane-stress peak (861 MPa), against the same Sy 655 the project uses for every converged
+   FE peak at 600 N.**
+   - Plane strain (764) fails too.
+   - The peak is compressive, and the largest tension (666) is also at yield. So it is reported as a fail, not
+     explained away.
+   - Accepting a local yield (T3) would relax a criterion: Gabriel's call.
+9. **T2 (cap the sear sleeve's reel at 75 MPa) is recommended over T1 (a fuller tooth).**
+   - T1 alone still fails (711 MPa), because the hollow-lip tension hardly moves.
+   - T2 passes with no CAD change, and it adds margin to the stop dowel.
+   - The cap is a bench acceptance change and the tooth a part change, so both go to Gabriel with the numbers, as
+     the spec asks. Nothing is applied.
+10. **Option A's place comes from the geometry alone.**
    - It is the point farthest from every edge in all three plates.
    - It is not checked against the assembly's other parts, but the pin sits inside the plates.
    - The CAD task that applies it re-runs the interference sweep.
@@ -190,7 +277,15 @@ CHECKTABLE
 The parts are force-loaded, so the 4140 stresses carry over: u = stress / that material's allowable. The tooth uses its
 FE peak, option A's lock-pin bearing on each cheek, and the roller-axle lug ring.
 
-SCALINGTABLE
+| Material | Sy | 25k R0 | tooth 408 / 25k | tooth 600 once | lock-pin bearing (A) 408 / 600 | lug ring 408 / 600 |
+|---|---|---|---|---|---|---|
+| 4140 Q&T (today, assumed) | 655 | 734.5 | 0.88 | 1.31 | 0.35 / 0.53 | 0.17 / 0.28 |
+| 7075-T6 (scaling; Sy 503 typical, 460 guaranteed min; 25k R0 369.8 from SEAR-7075B) | 460 | 369.8 | 1.74 | 1.87 | 0.70 / 0.76 | 0.34 / 0.40 |
+| C45+N normalised, as delivered <=16 mm (scaling; Re 340, Rm 620) | 340 | 455.4 | 1.41 | 2.53 | 0.57 / 1.03 | 0.27 / 0.54 |
+| S355 as delivered (scaling; Re 355, Rm 470 min) | 355 | 345.2 | 1.86 | 2.42 | 0.75 / 0.98 | 0.36 / 0.52 |
+| C45+QT (scaling; Re 490, Rm 700) | 490 | 514.1 | 1.25 | 1.76 | 0.51 / 0.71 | 0.24 / 0.37 |
+
+u = stress / allowable (stiff reel, 143.5 MPa). Above 1 fails. The tooth on the floor reel is 0.65× these values. With the T2 reel cap at 75 MPa, 0.75× the 600 N values.
 
 - **7075:** the lighter plates would lower the stop energy, which is not credited. 7075's known failures stay:
   fretting at the pressed pins, the nose-dowel hole and the pull floor (SEAR-7075 / 7075B).
