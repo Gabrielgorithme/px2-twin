@@ -111,7 +111,8 @@ failing more often since 12-14, but this session did not measure the commits bef
    called with the task's audit count). The test rightly requires round >= 1. The code, the gate numbers and the test
    stay as they are. The facts stay in this handoff, and the result block leaves `established` and `superseded` empty,
    so no facts file is written. Alternatives: let the test accept round 0 (rule 6 forbids it, and round 0 is not an
-   audit) or edit `run2/` (read-only).
+   audit) or edit `run2/` (read-only). Session 3 targeted run (12-16 03:49-04:02): `tests/test_line_endings.py` plus
+   that twin_ui test 5 passed, and `test_perf.py` passed with gate **1.0779** (the 11th fixed run under 1.15).
 1. **Real cost, not noise, so the estimator stays as it is.** I tried a finer interleave (6 rounds x 5 steps, the six
    orders, median of the per-round paired ratios), one run only. I did not keep it. With a cost that depends on the
    phase, every median over the timeline still sits on the edge between the two clusters (three of the six rounds are
