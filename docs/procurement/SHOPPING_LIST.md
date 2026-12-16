@@ -10,10 +10,22 @@ schraubenluchs.de, rendered in a headless Chrome. No account was used. Every Ama
 delivery. Two prices are the listing's default variant, not the one to pick (marked "variant"): check them in the
 basket.
 
-Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already ordered), sear plates, roller, safety
+Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already ordered), sear plates, safety
 stop bolt, release block (7075, milled), eccentric bushes, every aluminium part, the iglidur W300 sliders, limbs,
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
+
+## What changed for the sear roller (SEAR-BUSH, 12-16)
+
+The sear roller is no longer a part you make: it is a stock hardened drill bush (`docs/handoffs/SEAR-BUSH.md`). Not in
+the CAD yet (next step of that task).
+- **New P35: DIN 179 A 4 x 7 x 8 drill bush** (case-hardened, ground), 2 (1 spare), from norelem.fr (order E, price
+  not read). **One garage cut** (S9): cut to 6.0 ± 0.1 with a cut-off wheel, square the face on a diamond plate, break
+  the edges. Its end faces are not rolling surfaces.
+- **P23 needles: Ø1 x 5.8 as bought** (NRA-1X5.80, order D), no more grinding to 4.8. The old S9 grinding step is gone.
+- **P22 axle: 2 x 10.3** cut from the P11 Ø2 stock (was 2 x 7). The two sear cheeks now carry it, 7.0 apart.
+- **Two M2 flat washers** (K20, from your kits) on the axle, one each side of the bush.
+- The old roller (Ø6 x 5.0 on 9 x Ø1 x 4.8 needles) is gone from the design.
 
 ## What changed for the elastomer stops (STOPS-CAD, 12-15)
 
@@ -109,8 +121,8 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 |---|---|---|---|
 | B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1, Ø1.5 and Ø2 dowels, Ø2 rod, drill, e-clips, threadlocker | **119.49 €** (free delivery on every line); + 16.67 € optional (P07, H01) |
 | C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3 dowel), 5 x 36 | **66.76 €** (46.76 € items + 20.00 € shipping, assumed: the France rate is not published) |
-| D | 123roulement.com (France) | cam bearings SKF HK 0608 (P30, 4; Koyo on quote), needle rollers Ø6 x 25 (P17, 4), Ø3 x 23.8 (P10, 6) and Ø3 x 9.8 (P27, 4), Loctite 641 10 ml (C01) | **needed, not counted**: cam bearings 40.96 € (seen 12-14), the other prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each; shipping 5.49 € assumed |
-| out | being redesigned | sear roller needles and axle (P22, P23: SEAR-BEARING) | not counted |
+| D | 123roulement.com (France) | cam bearings SKF HK 0608 (P30, 4; Koyo on quote), needle rollers Ø6 x 25 (P17, 4), Ø3 x 23.8 (P10, 6), Ø3 x 9.8 (P27, 4) and Ø1 x 5.8 (P23, 12), Loctite 641 10 ml (C01) | **needed, not counted**: cam bearings 40.96 € (seen 12-14), the other prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each (P23 13.08 €); shipping 5.49 € assumed |
+| E | norelem.fr (France) | sear roller: DIN 179 A 4 x 7 x 8 drill bush (P35, 2) | **needed, not counted**: price not read (the DIN 179 page shows from 3.49 €) |
 | not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod (P29, add to order C) | prices not read, not counted |
 | out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
@@ -129,8 +141,8 @@ Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.
 | S5 | P19 BoltHold pivot | soft Ø2 rod with a filed e-clip groove instead of a hardened dowel | carries under 4 N | none |
 | S6 | F02 / K02 BoltHold stop screw (from your kits, or the maybe list) | stainless cone-point M2x4 instead of 45H steel | it only sets the foot height against a dowel, under 4 N, locked with 243 | none |
 | S7 | F04 / K03-K08 M3 screws (from your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30; M3x8 countersunk in grade 10.9 | the lock asks 12.9 only for the M4x12 countersunk (tensioner); M3 countersunk joints carry no quoted load case | none |
-| S9 | P23 sear needles (pending: being redesigned in SEAR-BEARING, out of the totals) | Ø1 x 5.8 needles (123roulement NRA-1X5.80) ground to 4.80 −0.05 each, in a fixture: Ø1.05 blind hole 4.80 deep in a steel block, lap the protruding end flat on a diamond plate, break the edge. No Ø1 x 4.8 is sold to private buyers (Rubix lists INA NRA1X4,8-G2 for trade accounts only) | 1 x 5.8 as bought does not fit: the roller is 5.00 wide in a 5.2 slot (CAD-D2), so the needle must be ≤ 5.0. Ground to 4.8 the contact is the same Ø1 x 4.8 as designed (heaviest needle 194 N, TRIG-FIX); the end is flat instead of crowned, harmless at trigger speed | none |
-| S8 | P11, P18, P20, P21 (and P22 if kept) dowels | 1.4034 stainless, hardened and ground, ISO 8734 (type C, 460-560 HV) instead of steel type A | ISO 8734 type C is about Rm 1500-1800 MPa, above the 1300 MPa the lock and TWIN-12 use (3x27 crank pin 581 MPa = 0.45 of 1300). Second pass: P12 and P15 are now hardened steel DIN 6325, cut from the P14 stock | none |
+| S9 | P35 sear roller (SEAR-BUSH; replaces the old S9, the needle grinding) | A stock DIN 179 A 4 x 7 x 8 drill bush cut to 6.0 ± 0.1: hold it in a vice with a wet rag, cut it with a thin (0.8-1 mm) cut-off wheel about 6.1 from one end, square the cut face on a diamond plate until the calipers read 5.9-6.1 over the whole face, break both outer edges (about 0.3). The OD and the bore are not touched. The P23 needles (Ø1 x 5.8) are used as bought | Garage work as DESIGN_LOCK's hobby-hardware rule allows (cut-off wheel, diamond plate, ±0.1, one part). Uncut, the 8.0 bush is wider than the 7.0 release block: its contact would end on the block's edges and the trigger halves would need a relief (SEAR-BUSH layout L1). Cut to 6.0 it sits between the sear cheeks (7.0 apart) with an M2 washer each side, end play 0.15-0.65, and loads the block like today's roller | the sear's cheeks carry the axle, the centre plate's fork goes, lobe trim extended (SEAR-BUSH) |
+| S8 | P11, P18, P20, P21, P22 dowels | 1.4034 stainless, hardened and ground, ISO 8734 (type C, 460-560 HV) instead of steel type A | ISO 8734 type C is about Rm 1500-1800 MPa, above the 1300 MPa the lock and TWIN-12 use (3x27 crank pin 581 MPa = 0.45 of 1300). Second pass: P12 and P15 are now hardened steel DIN 6325, cut from the P14 stock | none |
 | S10 | C01 retaining compound | **Loctite 641** (10 ml, medium strength, removable) instead of 648 / 638 (TRIG-REVIEW-CHK) | the bond carries no load (metal does, DESIGN_LOCK 3); it stops pins turning and walking: 641 derated to 2.4 MPa gives about 0.27 N·m and 180 N per pin against 0.30 N·m of friction at 600 N (a pin that turns only wears its hole) and grams of axial load. 648/638 need about 250 °C to release, bad for 7075-T6, and would lock the release block in | none |
 | S11 | C02 threadlocker | generic medium (blue) threadlocker, INBUS 20 g, instead of Loctite 243 | same class as 243; it locks the BoltHold set screw, the eccentric bushes and the CableKnob M6 screws, whose 5.0-5.6 N·m assumes K 0.16-0.20 with a medium threadlocker wet (BOW-PAPER) | none |
 
@@ -174,7 +186,7 @@ carries 56.6-66.2 N·mm.
 | P06 | Music wire Ø1.0 | Wire for the bolt-hold spring. | Chapuis FIP10, 1.0 mm | 1 / 1 | [B00AKA9I44](https://www.amazon.fr/dp/B00AKA9I44) | 12.3 m | 8.00 |
 | P05 | Music wire Ø0.8 | Safety detent wire: its straight leg clicks into the V-grooves where the safety bolt's sleeves meet (Safe / Fire). | Chapuis FIP8 corde à piano 0.8; 12.0 free leg, about 9 N push | 1 (0.05 m) / 1 coil | [B077X9Q8KH](https://www.amazon.fr/dp/B077X9Q8KH) | 19 m | 7.55 |
 | P07 | Music wire Ø1.2 (optional) | Wind the sear spring to the exact design if P02 doesn't suit. | Chapuis FIP12, 1.2 mm | optional | [B00AKA9ITO](https://www.amazon.fr/dp/B00AKA9ITO) | 8.5 m | 7.68 (not in the total) |
-| P11 | **Ø2 dowel stock 2 x 25** | Covers every Ø2 dowel: trigger stop pin C (P11, 1 x 24; the sear stop, nut stop and pin D are Ø3 since STOPS-CAD), the BoltHold stop pin (P18, 2 x 10) and the roller axle (P22, 2 x 7, pending). | 2 x 25 ISO 8734 1.4034 hardened and ground (S8); cut plan below | 3 / 10 | [B08194YYGF](https://www.amazon.fr/dp/B08194YYGF) | 10 | 7.40 |
+| P11 | **Ø2 dowel stock 2 x 25** | Covers every Ø2 dowel: trigger stop pin C (P11, 1 x 24; the sear stop, nut stop and pin D are Ø3 since STOPS-CAD), the BoltHold stop pin (P18, 2 x 10) and the sear roller axle (P22, 2 x 10.3, SEAR-BUSH). | 2 x 25 ISO 8734 1.4034 hardened and ground (S8); cut plan below | 3 / 10 | [B08194YYGF](https://www.amazon.fr/dp/B08194YYGF) | 10 | 7.40 |
 | P18 | Dowel 2 x 10 | BoltHold stop pin; the set screw rests on it to set the foot height. | cut from the P11 stock | 1 / in P11 | with P11 | - | 0 |
 | P19 | Ø2 rod | BoltHold pivot; the arm turns on it and an e-clip holds it on. | Ø2 stainless, cut to 10, groove Ø1.48 x 0.44 (S5) | 1 / 10 rods | [B0D17N6XCW](https://www.amazon.fr/dp/B0D17N6XCW) | 10 x 300 mm | 7.99 |
 | P20 | Dowel 1 x 9.3 | Locates the release block in the trigger. | 1 x 16 ISO 8734 1.4034, cut to 9.30 (hole drilled 1.10) | 1 / 10 | [B08193XZDV](https://www.amazon.fr/dp/B08193XZDV) (4 left on 12-14) | 10 | 7.40 |
@@ -245,7 +257,7 @@ is too short to cut from its stock (the longest Ø3, 33, leaves 6 mm after the 1
 |---|---|---|---|---|---|
 | 1 | 1 x 16, 10 pcs (Amazon) | 9.3 (1) | 1 of 10 | 1 | 7.40 → 7.40 |
 | 1.5 | 1.5 x 16, 10 pcs (Amazon) | 10-10.5 (1) | 1 of 10 | 1 | 7.40 → 7.40 |
-| 2 | 2 x 25, 10 pcs (Amazon) | 24 (1), 10 (1), 7 (1, pending) | 3 of 10 | 2 (the 24s are only ground 1 mm) | 14.80 → **7.40** |
+| 2 | 2 x 25, 10 pcs (Amazon) | 24 (1), 10 (1), 10.3 (1, P22 sear roller axle, SEAR-BUSH) | 3 of 10 | 2 (the 24s are only ground 1 mm) | 14.80 → **7.40** |
 | 3 | 3 x 40, 500 pcs (Schraubenluchs) | 33 (2), 27 (1), 24 (3: nut stop, sear stop, pin D), 10 (4), 7.5 (2) | 12 of 500 | 12 | 56.93 (today 57.35) → **35.82** |
 | 5 | 5 x 36, 100 pcs (Schraubenluchs) | 33 (1) | 1 of 100 | 1 (or grind 3 mm) | 15.78 (Amazon.de) → **10.94** |
 | 6 | none: the cam axles are NRB 6 x 25 needle rollers (P17, order D, HW-LIST4) | - | - | - | 10.40 → 0 |
@@ -272,6 +284,17 @@ basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Coli
 | P27 | Needle roller 3 x 9.8 | Sear nose dowel: the latch contact the nut's catch pushes on. Pressed into an R7 nose hole (sear drawing, follow-up); until that drawing note exists, use an m6 dowel from P14 | ISO 3096 NRB-3X9.80, Ø3 0/−0.010, ≥ 58 HRC | 1 / 4 | same page | per piece | not read |
 | P32 | Plain bush CuSn8 6/10 x 8 (optional) | Fallback for the HK0608 (P30) if the cam pivots get notchy: pressed into each cam's Ø10 bore instead of the needle bearing; the cam turns on the Ø6 needle-roller axle. | solid CuSn8 (not sintered, not wrapped), d 6 x D 10 x L 8; bearing margin 3.29 at a 154 gr shot E40 (3.45 at L 8.4, AS-SIZE-FE) | 2 / 2 | [bagues bronze](https://www.123roulement.com/accessoire/bague/bronze) | per piece | not read, not in the total (no 6 x 10 x 8 price found 12-14) |
 | C01 | Loctite 641 10 ml | Retains the pins in the plates; removable with a pin punch (S10) | medium-strength retaining compound | 1 / 1 | 123roulement / 123bearing list it; not found on Amazon.fr | 10 ml | not read (about 14.20 € at Klium.be, search result) |
+| P23 | Needle roller 1 x 5.8 (9, sear roller) | Full complement between the Ø2 axle (P22) and the bush's Ø4 bore (P35), so the sear roller rolls on the release block. | ISO 3096 NRA-1X5.80 (INA or generic, G2), used as bought: no grinding (SEAR-BUSH) | 9 / 12 (3 spare) | [nra-1x5.80](https://www.123roulement.com/accessoires/billes-aiguilles/aiguilles/nra-1x5.80) | per piece | 13.08 (1.09 each, seen 12-14) |
+
+## Order E: norelem.fr (France): needed, price not read (SEAR-BUSH)
+
+No DIN 179 4 x 7 x 8 on Amazon.fr or AliExpress (searched 12-16). norelem's DIN 179 page shows prices from 3.49 €; the
+4 x 7 x 8 price was not read. Fallback: Ganter DIN 179 A 4.0 x 7 x 8 (1.0718 carbonitrided, HRC 62) at ehorst.de
+(Germany, pack of 10, price not read).
+
+| ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
+|---|---|---|---|---|---|---|---|
+| P35 | **Drill bush DIN 179 A 4 x 7 x 8 (sear roller)** | Its ground Ø7 OD rolls on the 7075 release block; it turns on the nine needles (P23) round the Ø2 axle (P22), between the sear's two cheeks. | DIN 179 form A (or B), bore 4 F7, OD 7 n6, length 8, case-hardened and ground; cut to 6.0 ± 0.1 (S9) | 1 / 2 (1 spare for the cut) | [norelem DIN 179](https://www.norelem.fr/en/Product-overview/Flexible-standard-component-system/08000/Drill-bushes/Drill-bushes-cylindrical-DIN-179/Drill-bushes-cylindrical-DIN-179-Form-B/p/agid.4368) | per piece | not read |
 
 ## Printed parts (your printer, STOPS-CAD 12-15, out of the totals)
 
@@ -311,12 +334,8 @@ basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Coli
 
 ## Being redesigned for stock hardware (out of the totals)
 
-| ID | Part | Status | Was |
-|---|---|---|---|
-| P22 | Sear roller axle 2 x 7 | Being redesigned for stock hardware; see SEAR-BEARING. If the axle stays, it is a spare piece of the P11 stock (no cost). | from the 2 x 11 pack |
-| P23 | Sear roller needles Ø1 x 4.8 (9) | Being redesigned for stock hardware; see SEAR-BEARING (a stock bearing may replace the roller and its needles). | order D, 123roulement NRA-1X5.80 ground to 4.80 (S9), 13.08 + 5.49 = 18.57 € |
-
-That task updates this list when it finishes.
+Nothing left here: SEAR-BUSH (12-16) settled the sear roller. P22 (axle 2 x 10.3) is cut from P11, P23 (needles
+1 x 5.8 as bought) is in order D, and the bush P35 is in order E.
 
 ## Safety bolt stock (SAFE-SOURCE, prices not read)
 
