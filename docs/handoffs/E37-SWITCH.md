@@ -264,6 +264,14 @@ the floor as before (it was 10.64 J): only a chronograph settles it (BUILD_READI
    - Its margin is preload-dominated and AS-SIZE-FE does not split it, so the cable share (+1.3 %) moves it well under
      1 %.
    - The class (FAIL at arm 3.5 mm and 8 kN) is unchanged. The torque item (BUILD_READINESS 3) is where it is decided.
+9. **Merge fix (round 2): the ring-down carries BAL-03's end time as given.**
+   - The merge suite failed `test_toy_shot_pack.py::test_every_peak_and_its_time_exactly_as_stored`:
+     `end_bal03` 8.18349999999786 ms against the row's `t_end_ms` 8.183499999997858 ms. `ringdown.py` turned the
+     row's ms into s and back (`t_aud * 1e3`), which is not exact; with the new tip mass it lost the last bit.
+   - Fix in `px2_twin/sims/shot_dynamics/ringdown.py`: `audited_end_ms` and `window_ms` use the row's ms value
+     directly. The test is unchanged; no number moves beyond 1e-15 ms.
+   - Alternative: compare with a tolerance in the test. Rejected: rule 6, and the test is right to ask for the stored
+     value.
 
 ## For the coordinator (protected files: apply or reject)
 
