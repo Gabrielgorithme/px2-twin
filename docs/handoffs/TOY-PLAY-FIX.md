@@ -85,15 +85,17 @@ after the fact.
   PC loaded: browser-lock waits of 256-313 s). Run 4 (build's timeline answers copied) passed every check (Play on after 40.8 s, fake bake 25 s, 1 bake) except
   the old 10 s limit: mechanism_geometry took 30.59 s BEFORE the bake and 24.97 s during it (latch_geometry 0.01 / 0.16 s),
   so that endpoint is slow on its own, not slowed by the bake. The check is now 'within 2x its own pre-bake time + 10 s'
-  (run 4's numbers pass it); not rerun after that edit (session budget).
+  (run 4's numbers pass it).
+  Run 5 (12-16 21:30, alone, PC at ~67 % CPU from other agents): PASSED. Play on after 41.5 s (fake bake 25.0 s),
+  1 bake for 2 clicks + 1 request; mechanism_geometry 32.85 s before the bake and 31.22 s during it, latch_geometry
+  0.02 s / 0.02 s (measured). The bake does not slow the other endpoints; mechanism_geometry's ~30 s is its own
+  cost on this PC with or without a bake (twin service, not touched here).
+- Final targeted run (12-16, one pytest at a time): `tests/test_line_endings.py` 4 passed;
+  `px2_twin/web/3d/test_toy_lever.py` 3 passed; `px2_twin/web/3d/test_toy_shell.py` 6 passed, 1 failed
+  (`test_default_unchanged_and_play_mode`, pre-existing on main as above).
 
 ## Next steps
-- Run `python -m pytest -q -s px2_twin/web/3d/test_toy_shell.py::test_play_first_use_from_empty_toy_cache` alone on a
-  quiet PC (log of the last session's run: `scratch/playfix/t_firstuse4.log`). Caches already in this worktree:
-  build `p2_sized_45e8e2aa4cd1ca7c04d49655` (+ lever pack), p2_pick built; if the commit changes code under
-  core/twin/sims/effort the key moves and the fixture rebuilds (~10 min per build).
-- If mechanism_geometry is still slow during the bake after the pre-bake call, find what its first call computes
-  (it is served by the twin service, not by the bake process).
+None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
 ## Decisions
 - **Ideas not acted on:** run elastic_check's 12 shot simulations and the lever simulations on 4 processes (bake ~3 min, same bits); serve the browser only tables + constants (~40 kB of the 520 kB pack).
