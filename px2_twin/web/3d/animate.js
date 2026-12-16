@@ -133,9 +133,19 @@ function nodeTangents(pts) {
 // Point and unit normal at station s of a 2D polyline (position linear, tangent blended per segment).
 function along(pts, L, T, s) {
   const n = pts.length;
-  let i = 0;
+  // TWIN-FE-TIME: the same segment the old linear scan found (the first i <= n-2 with L[i+1] >= s, else n-2), by a
+  // binary search: the limb and its root/tip patches pose every vertex through here each step (draw.syncLimbRoot)
+  let i;
   if (s >= L[n - 1]) i = n - 2;
-  else while (i < n - 2 && L[i + 1] < s) i++;
+  else {
+    let lo = 0, hi = n - 2; // answer in [lo, hi]; L non-decreasing
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (L[mid + 1] < s) lo = mid + 1;
+      else hi = mid;
+    }
+    i = lo;
+  }
   const l = L[i + 1] - L[i] || 1;
   const t = (s - L[i]) / l; // may leave [0, 1] only at the ends (clamped by the caller)
   const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t;

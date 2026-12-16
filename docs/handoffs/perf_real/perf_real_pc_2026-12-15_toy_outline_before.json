@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-15T17:25:29.150Z",
+  "build": "p2_pick",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "software_renderer": false,
+  "detail_level": "full",
+  "small": false,
+  "viewport": [
+    1894,
+    938
+  ],
+  "drawing_buffer": [
+    1896,
+    947
+  ],
+  "pixel_ratio": 1,
+  "msaa": true,
+  "shadows_enabled": true,
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "scenarios": {
+    "colours_off": {
+      "frames": 179,
+      "elapsed_s": 10,
+      "visibility_state": "visible",
+      "raf_throttled_1hz": false,
+      "n": 179,
+      "median_ms": 47.4,
+      "p95_ms": 70.4,
+      "mean_ms": 55.85,
+      "max_ms": 954.7,
+      "fps_median": 21.1,
+      "fps_actual": 17.9,
+      "draw_calls": 517,
+      "triangles": 305367,
+      "stages_avg_ms": {
+        "setU.anim": 24.549,
+        "setU.overlays": 0.316,
+        "setU.readout": 2.455,
+        "setU.refreshEffort": 0,
+        "setU.hooks": 5.682,
+        "draw.render": 8.659,
+        "draw.positionLabels": 0.289,
+        "script_total": 33.291
+      },
+      "overlay_share_of_script_pct": 0.9,
+      "overlay_share_of_frame_pct": 0.7
+    },
+    "effort": {
+      "frames": 173,
+      "elapsed_s": 9.98,
+      "visibility_state": "visible",
+      "raf_throttled_1hz": false,
+      "n": 173,
+      "median_ms": 47.5,
+      "p95_ms": 65.3,
+      "mean_ms": 57.7,
+      "max_ms": 597.2,
+      "fps_median": 21.1,
+      "fps_actual": 17.3,
+      "draw_calls": 517,
+      "triangles": 307123,
+      "stages_avg_ms": {
+        "setU.anim": 24.495,
+        "setU.overlays": 0.284,
+        "setU.readout": 2.38,
+        "setU.refreshEffort": 0.357,
+        "setU.hooks": 5.821,
+        "draw.render": 9.089,
+        "draw.positionLabels": 0.293,
+        "script_total": 33.63
+      },
+      "overlay_share_of_script_pct": 0.8,
+      "overlay_share_of_frame_pct": 0.6
+    },
+    "fe_stress": {
+      "frames": 173,
+      "elapsed_s": 9.99,
+      "visibility_state": "visible",
+      "raf_throttled_1hz": false,
+      "n": 173,
+      "median_ms": 53.8,
+      "p95_ms": 88.6,
+      "mean_ms": 57.75,
+      "max_ms": 382,
+      "fps_median": 18.6,
+      "fps_actual": 17.3,
+      "draw_calls": 517,
+      "triangles": 815271,
+      "stages_avg_ms": {
+        "setU.anim": 24.943,
+        "setU.overlays": 0.307,
+        "setU.readout": 2.355,
+        "setU.refreshEffort": 1.126,
+        "setU.hooks": 5.761,
+        "draw.render": 11.825,
+        "draw.positionLabels": 0.308,
+        "script_total": 34.8
+      },
+      "overlay_share_of_script_pct": 0.9,
+      "overlay_share_of_frame_pct": 0.6
+    },
+    "fe_synthetic": {
+      "frames": 193,
+      "elapsed_s": 9.98,
+      "visibility_state": "visible",
+      "raf_throttled_1hz": false,
+      "n": 193,
+      "median_ms": 47.6,
+      "p95_ms": 73.2,
+      "mean_ms": 51.7,
+      "max_ms": 516.3,
+      "fps_median": 21,
+      "fps_actual": 19.3,
+      "draw_calls": 517,
+      "triangles": 307123,
+      "stages_avg_ms": {
+        "setU.anim": 22.281,
+        "setU.overlays": 0.27,
+        "setU.readout": 2.188,
+        "setU.refreshEffort": 0.614,
+        "setU.hooks": 4.63,
+        "draw.render": 10.698,
+        "draw.positionLabels": 0.272,
+        "script_total": 30.255
+      },
+      "overlay_share_of_script_pct": 0.9,
+      "overlay_share_of_frame_pct": 0.6,
+      "synthetic_meta": {
+        "n_parts": 20,
+        "total_verts": 114568,
+        "label": "synthetic test data"
+      }
+    }
+  },
+  "fe_scale15": {
+    "first_frames": {
+      "bufferData": 60,
+      "bufferSubData": 0,
+      "texImage2D": 1,
+      "texSubImage2D": 3,
+      "texStorage2D": 3,
+      "compileShader": 4,
+      "bytes": 17328180
+    },
+    "first_visit_other_cases": {
+      "bufferData": 30,
+      "bufferSubData": 0,
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "texStorage2D": 0,
+      "compileShader": 0,
+      "bytes": 4800000
+    },
+    "red_at_centre_cases_then_scale2": [
+      0,
+      11,
+      86,
+      11
+    ],
+    "steady_300_frames": {
+      "bufferData": 0,
+      "bufferSubData": 0,
+      "texImage2D": 0,
+      "texSubImage2D": 0,
+      "texStorage2D": 0,
+      "compileShader": 0,
+      "bytes": 0,
+      "triangles": 1188030,
+      "draw_calls": 15,
+      "frame_ms_median": 3.1,
+      "frame_ms_p95": 9.4
+    },
+    "pick": {
+      "fine_ms": 43,
+      "override_ms": 2.3,
+      "rays_hitting": 9,
+      "largest_hit_point_difference_mm": 0,
+      "geometry_untouched": true,
+      "restored": true
+    },
+    "gpu_bytes": {
+      "positions": 7200000,
+      "index_u16": 7128180,
+      "values": 7200000,
+      "flags": 600000
+    },
+    "pass": true,
+    "fps_median": 322.6
+  },
+  "draw_call_split": {
+    "shadows_enabled": true,
+    "outlines_enabled": true,
+    "total_calls": 510,
+    "main_pass_calls": 510,
+    "meshes_calls": 282,
+    "outlines_calls": 227,
+    "ground_calls_if_enabled": 1,
+    "shadow_pass_calls_active": 0,
+    "shadow_pass_calls_if_enabled": 195,
+    "total_calls_if_shadows_enabled": 705,
+    "total_cad_parts": 232,
+    "cast_shadow_parts": 195,
+    "omitted_small_parts": 32,
+    "visible_parts": 227,
+    "outline_parts": 227,
+    "triangles_total": 307123,
+    "triangles_meshes": 307121,
+    "lines_outlines": 69612
+  },
+  "revisit_setting": {
+    "tries": 6,
+    "before_coordinator_ms": 800,
+    "scale_requests": 0,
+    "apply_ms": {
+      "n": 6,
+      "median_ms": 1861.4,
+      "p95_ms": 2317.6,
+      "mean_ms": 1458.63,
+      "max_ms": 2317.6
+    },
+    "to_drawn_ms": {
+      "n": 6,
+      "median_ms": 2070.6,
+      "p95_ms": 2531.3,
+      "mean_ms": 1691.48,
+      "max_ms": 2531.3
+    },
+    "apply_tries_ms": [
+      1882.1,
+      2317.6,
+      1861.4,
+      864.9,
+      761.1,
+      1064.7
+    ],
+    "to_drawn_tries_ms": [
+      2129.7,
+      2531.3,
+      2070.6,
+      1116.7,
+      972.3,
+      1328.3
+    ]
+  },
+  "console_errors": [],
+  "headless_gpu": false,
+  "cpu_load_pct": {
+    "before": 100.0,
+    "after": 84.5
+  },
+  "browser_exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "process_check": {
+    "before_pids": [
+      8904,
+      10792,
+      13672,
+      17180,
+      18380,
+      19124,
+      21508,
+      26508,
+      28040,
+      28840,
+      29148,
+      29820,
+      30504
+    ],
+    "after_pids": [
+      10792,
+      17180,
+      18380,
+      19124,
+      26508
+    ],
+    "new_other_browser_pids": [],
+    "profile_alive": []
+  }
+}

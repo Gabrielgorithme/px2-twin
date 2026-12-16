@@ -23,6 +23,8 @@ import numpy as np
 from .case import FEError
 
 REPO = Path(__file__).resolve().parents[2]
+# TWIN-FE-TIME: rings within this of s 0 or s L are in the free span (pose noise 0.03 mm; twin ring spacing 7-38 mm)
+BOUNDARY_TOL_MM = 0.5
 
 
 def beam_key(state: dict, centreline: list) -> str:
@@ -103,8 +105,12 @@ def map_beam_to_twin(entry: dict, part: str, ms: dict, out_dir: Path, name: str,
     vm = np.abs(eps) / 100.0 * e_mpa
     al = float(entry["allowable_MPa"])
     u = vm / al
-    root = s_v < 0.0
-    tip = s_v > L
+    # TWIN-FE-TIME: a vertex ring standing on an end of the free length (s 0 or L within BOUNDARY_TOL_MM) is in the free
+    # span: its value is the beam's own end value (s clipped to [0, L]), valid. Without the tolerance the ring at
+    # s = L +/- 0.03 mm fell on either side by pose noise (left limbs unmasked, mirrored right limbs masked), and the
+    # 38 mm triangle span to the next ring drew grey on the right limbs only (Gabriel 12-13: "a grey zone").
+    root = s_v < -BOUNDARY_TOL_MM
+    tip = s_v > L + BOUNDARY_TOL_MM
     masked = root | tip
     valid = ~masked
     # beam peak (exact, from the beam's own stations: top and bottom fibres)

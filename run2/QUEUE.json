@@ -22,7 +22,7 @@
   "python": "C:\\Users\\gabri\\.venvs\\px2-twin\\Scripts\\python.exe",
   "max_workers": 2,
   "omp_threads": 4,
-  "task_timeout_s": 5400,
+  "task_timeout_s": 9000,
   "audit_timeout_s": 2700,
   "targeted_timeout_s": 2700,
   "suite_timeout_s": 4800,
@@ -111,7 +111,13 @@
    "C:/PX2work/fe_cache/_winder_queue/req_*.json"
   ],
   "wrapup_timeout_s": 900,
-  "max_continues": 3
+  "max_continues": 3,
+  "targeted_retry_alone": true,
+  "merge_quick_budget_s": 1500,
+  "merge_frees_worker": true,
+  "merge_skip_rerun_targeted": true,
+  "workers_live": 3,
+  "progress_timeout": true
  },
  "tasks": [
   {
@@ -3630,7 +3636,8 @@
     "PLATE-FIX",
     "SAFE-GLUE",
     "HW-LIST4",
-    "E37-SWITCH"
+    "E37-SWITCH",
+    "SEAR-CHK"
    ],
    "tests": "tests/test_line_endings.py",
    "title": "One page for Gabriel: every part final or 'waits for <task>', list vs CAD match, open points before cutting",
@@ -4011,6 +4018,79 @@
     "README.md of the 3D viewer and docs/twin/HOWTO.md describe Play (URL flag, controls, what each marker means, how to run its tests); docs/handoffs/TOY-POLISH.md with a plain summary first, the options added, the statement that the default view is unchanged, and ## Decisions.",
     "Haptic tick: off by default; with `?haptic=1` on a device that has `navigator.vibrate`, the catch and the break each call it once (test with a stub), and never on a device without it or with the option off."
    ]
+  },
+  {
+   "id": "PERF-FLAKE",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [],
+   "tests": "tests/test_line_endings.py px2_twin/web/3d/test_perf.py",
+   "title": "Twin FE on/off speed check: steady it (or fix a real slowdown) without changing its 1.15 limit",
+   "spec": "run2/specs/PERF-FLAKE.md",
+   "acceptance": [
+    "fe_on_vs_off distribution on main reported (>=5 runs), cause named",
+    "if a real slowdown: fixed, measured before/after",
+    "if noise: >=10 runs under load all within the unchanged 1.15 limit, and an injected 20 % FE-on slowdown still fails",
+    "no limit in perf_baseline.json changed, test not skipped or marked flaky"
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "LIMB-RESHAPE-CHK",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TWIN-MESH"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Does CAD-TOUCH's 12-14 limb reshape (root bend, max ~0.96 mm) change any limb result? Re-run what it touches at E37",
+   "spec": "run2/specs/LIMB-RESHAPE-CHK.md",
+   "acceptance": [
+    "old vs new for every limb number the design relies on (root strain vs 0.77 %, TPU press, draw curve, crown FE, dry fire)",
+    "changes over 1 % traced to their downstream results",
+    "no limit changed; labels simulated/assumed/measured"
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "TOY-STOP",
+   "tier": 2,
+   "mode": "auto",
+   "needs_sw": false,
+   "deps": [
+    "TOY-LEVER-REF"
+   ],
+   "tests": "tests/test_line_endings.py px2_twin/sims/toy_dynamics/test_lever_model.py",
+   "title": "Study: what the stow stop, the cushions and the lever see when the lever is let go at full draw (TOY-LEVER-REF: 12.2 J at 24 m/s), and whether anything needs sizing",
+   "spec": "run2/specs/TOY-STOP.md; docs/twin/TOY_PLAN.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Using TOY-LEVER-REF's model, the energy and speed with which the lever chain reaches the catch position and the stow stop, for releases from 5 angles and over the friction and inertia bands, with the load path at the stop identified on the real parts (which surfaces touch first, from the CAD and stow_kinematics).",
+    "An impact estimate for that load path (stiffness of the stop and cushions, peak force, stress in the weakest section) with every input labelled and a band, compared with the parts' allowables; and the same for the hand-over kick after a normal cocking.",
+    "A plain verdict for Gabriel: is letting the lever go a real hazard for the parts (and for fingers, by speed and energy only), and what the cheapest changes would be; study only: no CAD edit, no resize applied, no other task changed.",
+    "If the result supports it, a stop model with its bound for Play to use in place of the `not modelled` marker, as an addition to the lever pack; otherwise the marker stays and the handoff says why.",
+    "docs/handoffs/TOY-STOP.md with a plain summary first and ## Decisions."
+   ]
+  },
+  {
+   "id": "SEAR-CHK",
+   "tier": 1,
+   "mode": "auto",
+   "needs_sw": true,
+   "deps": [
+    "STOPS-CAD"
+   ],
+   "tests": "tests/test_line_endings.py",
+   "title": "Check the sear as STOPS-CAD drew it: the 0.22 mm wall between the lobe step and the lock-pin hole, and the drawn tooth (smaller than the one TRIG-STOPS2 checked); study only",
+   "spec": "run2/specs/SEAR-CHK.md; run2/DESIGN_LOCK.md",
+   "acceptance": [
+    "Minimum wall lobe step to lock-pin hole measured in the CAD on all three plates, and the drawn tooth's sections, old (rebuild) vs CAD.",
+    "Lock-pin wall and drawn tooth checked at 408 N, at 600 N and at 25,000 cycles with today's material (4140 Q&T), every number labelled; no limit changed.",
+    "If anything fails or is marginal: options with numbers written for Gabriel, CAD unchanged.",
+    "A scaling table for 7075-T6 and a machinable steel, labelled as scaling."
+   ],
+   "effort": "high"
   }
  ]
 }

@@ -1,0 +1,120 @@
+{
+ "format": "px2.fe_checkpoint",
+ "version": "1.0",
+ "slots": {
+  "platefix_slider_R_r0p75_rear_stop_e40": {
+   "slot": "platefix_slider_R_r0p75_rear_stop_e40",
+   "key": "4bd9a0ac19032e10",
+   "name": "platefix_slider_R_r0p75_rear_stop_e40",
+   "where": "local",
+   "peak_vm": 346.948653151702,
+   "peak_at": [
+    4.024209839696021,
+    -8.08075105770319,
+    9.950690553623376
+   ],
+   "u": 0.6897587537807197,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 4.962307895423842,
+   "equilibrium_error_pct": 1.7672427167632222e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 148.83 N (50.2% > 2% of 296.7 N load, vector (1.892e-12, -148.8, 9.139e-12) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (370 nodes): carries 53.99 N (18.2% > 2% of 296.7 N load, vector (-1.463e-11, -53.99, 9.95e-12) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-15T18:49:27"
+  },
+  "platefix_slider_R_r0p5_rear_stop_e40": {
+   "slot": "platefix_slider_R_r0p5_rear_stop_e40",
+   "key": "126cfe8b827797a1",
+   "name": "platefix_slider_R_r0p5_rear_stop_e40",
+   "where": "local",
+   "peak_vm": 395.78368154287256,
+   "peak_at": [
+    3.942784788658098,
+    -8.08175864875965,
+    10.156018597617845
+   ],
+   "u": 0.7868462853735041,
+   "allowable": 503.0,
+   "converged": false,
+   "change_pct": 8.014749286639768,
+   "equilibrium_error_pct": 1.7672427138860505e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 151.24 N (51.0% > 2% of 296.7 N load, vector (-1.054e-11, -151.2, 1.365e-12) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (370 nodes): carries 51.44 N (17.3% > 2% of 296.7 N load, vector (9.695e-12, -51.44, -3.942e-12) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-15T18:53:33"
+  },
+  "platefix_slider_R_r0p75_rear_stop_e40_fine": {
+   "slot": "platefix_slider_R_r0p75_rear_stop_e40_fine",
+   "key": "d1f2ad0c8d3f7db9",
+   "name": "platefix_slider_R_r0p75_rear_stop_e40_fine",
+   "where": "local",
+   "peak_vm": 347.6442165861385,
+   "peak_at": [
+    4.07609161549741,
+    -8.079665529530796,
+    9.992518413832446
+   ],
+   "u": 0.6911415836702555,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 0.8246941012520116,
+   "equilibrium_error_pct": 1.7672427151238855e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 152.21 N (51.3% > 2% of 296.7 N load, vector (-5.921e-12, -152.2, 4.833e-12) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (370 nodes): carries 50.61 N (17.1% > 2% of 296.7 N load, vector (1.621e-11, -50.61, -9.62e-12) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-15T19:16:58"
+  },
+  "platefix_slider_R_r0p5_rear_stop_e40_fine": {
+   "slot": "platefix_slider_R_r0p5_rear_stop_e40_fine",
+   "key": "32b38a1ed40f374d",
+   "name": "platefix_slider_R_r0p5_rear_stop_e40_fine",
+   "where": "local",
+   "peak_vm": 397.4102838628865,
+   "peak_at": [
+    3.933124505410799,
+    -8.083750842548657,
+    10.140271248443678
+   ],
+   "u": 0.7900800872025576,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 2.5965991782956364,
+   "equilibrium_error_pct": 1.7672427159709337e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "stabilizer reaction leakage on FIX2 (210 nodes): carries 149.91 N (50.5% > 2% of 296.7 N load, vector (1.236e-11, -149.9, 4.889e-12) N) \u2014 primary load path is shorted to ground",
+    "stabilizer reaction leakage on FIX3 (370 nodes): carries 52.78 N (17.8% > 2% of 296.7 N load, vector (-2.218e-11, -52.78, 2.624e-13) N) \u2014 primary load path is shorted to ground"
+   ],
+   "updated_at": "2026-12-15T19:24:27"
+  },
+  "platefix_outplate_corner_s84": {
+   "slot": "platefix_outplate_corner_s84",
+   "key": "fba807e5d2d3abfd",
+   "name": "platefix_outplate_corner_s84",
+   "where": "local",
+   "peak_vm": 114.22021228350381,
+   "peak_at": [
+    -3.5447551086938978,
+    11.586357056476036,
+    -0.8975959119691721
+   ],
+   "u": 0.2270779568260513,
+   "allowable": 503.0,
+   "converged": true,
+   "change_pct": 0.5144170199491522,
+   "equilibrium_error_pct": 1.1485505566210138e-05,
+   "equilibrium_ok": true,
+   "warnings": [
+    "peak_in blind spot on body 0: unmasked interior peak 185.1 MPa at (-165.56, 11.37, 14.98) mm (dist clamp 24.97 mm, contact n/a) EXCEEDS peak_in 114.2 MPa \u2014 check peak_in selector bounds"
+   ],
+   "updated_at": "2026-12-15T19:33:42"
+  }
+ }
+}

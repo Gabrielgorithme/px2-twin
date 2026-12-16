@@ -70,6 +70,9 @@ TEST_LOCK = threading.Lock()
 TEST_WANT = [0]                     # test runs waiting for TEST_LOCK or TARGETED_LOCK: the background full suite yields to them
 TEST_WANT_LOCK = threading.Lock()
 BG_FULL: dict = {}                  # the background full suite's chunk right now, for live.json
+TEST_TIMES = os.path.join(STATE, "test_durations.json")     # {node id: {"f": s in a full run, "q": s in a quick run}}
+SLOW_EXTRA = os.path.join(STATE, "slow_tests_auto.txt")     # slow tests picked from them (conftest.py: PX2_SLOW_EXTRA)
+TEST_TIMES_LOCK = threading.Lock()
 TARGETED_LOCK = threading.Lock()
 RATE_LIMIT_LOCK = threading.Lock()
 RATE_LIMIT_UNTIL = 0.0
@@ -106,6 +109,35 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # there (and red again alone) marks main red (MAIN_RED.md); a cycle with nothing red sets green_sha.
             "full_suite_background": False,
             "full_bg_chunk_s": 480,
+            # RUN 3 (12-15), from the measured week 12-09..12-15 (docs in run2/README.md, "Faster passes"):
+            # A targeted test that fails (pre-audit or at merge) is run once more with nothing else testing; only a
+            # second failure sends the task back. Two load-timed browser tests caused 44 of 232 builder passes.
+            "targeted_retry_alone": False,
+            # A task waiting to merge holds no worker: the loop sends it to a merge pool and the slot builds on.
+            "merge_frees_worker": False,
+            # The quick runs (-m merge_quick_marker) are kept near this many measured serial seconds: per-test times
+            # from every sharded run go to run2_state/test_durations.json and the slowest tests not in
+            # tests/slow_tests.txt are listed in run2_state/slow_tests_auto.txt, which the root conftest.py also
+            # marks slow (PX2_SLOW_EXTRA). They still run in the background full suite and as a task's own targeted
+            # tests. 0 = off. Refreshed at most every slow_refresh_s; never a test under slow_min_test_s.
+            "merge_quick_budget_s": 0,
+            # Progress-aware test deadlines (coord/progress-timeout, 12-15). At a deadline the run sets on a test run
+            # (targeted, retry alone, affected / quick / full suite shards, collection, pre-warm), the process tree
+            # is not killed at once: if its CPU time grows by progress_timeout_cpu_s or its output grows within
+            # progress_timeout_idle_s, the deadline moves by progress_timeout_slice_s, up to
+            # progress_timeout_max_factor x the original budget; otherwise it is killed as a real (hung) timeout.
+            # Sessions are not concerned (they have task_ceiling_s / stall_s). False = killed at the deadline.
+            "progress_timeout": False, "progress_timeout_slice_s": 300, "progress_timeout_max_factor": 2.0,
+            "progress_timeout_idle_s": 180, "progress_timeout_cpu_s": 5.0,
+            "slow_refresh_s": 1800,
+            "slow_min_test_s": 15,
+            "slow_never": [],       # node ids or test files the extra list never takes: they stay in the quick runs
+            # A train of one task: its own targeted test files (whole files, just run in full on that commit) are
+            # not run again in the affected run. LIGHT_MERGE_ALWAYS files always run (they read the audit files).
+            "merge_skip_rerun_targeted": False,
+            # A branch that adds a CAD snapshot or export pack also gets these tests before audit (they failed at
+            # merge three times in the week, after an audit and a merge wait).
+            "cad_snapshot_tests": ["tests/test_drift.py", "tests/test_drift_classification.py"],
             "browser_test_paths": ["px2_twin/web/3d/**"],
             "browser_trigger_paths": ["px2_twin/web/**", "px2_twin/api/**", "px2_twin/twin/**", "px2_twin/effort/**",
                                       "px2_twin/core/cycle*", "data/twin/**"],
@@ -157,6 +189,14 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # session counts as alive: a solve in the serial Winder queue writes nothing locally until it ends.
             "task_ceiling_s": 0, "audit_ceiling_s": 0, "stall_s": 0, "progress_dirs": [], "busy_globs": [],
             "wrapup_timeout_s": 900, "max_continues": 3}
+# `workers_live` in QUEUE.json's settings (absent = the --workers / max_workers count of the start, fixed): the number
+# of builder slots, re-read at every queue reload, clamped to 1..WORKERS_LIVE_MAX. Raising takes the next wt2\w<i>;
+# lowering never stops a session, it only dispatches nothing to a slot until fewer run than the new count.
+WORKERS_LIVE_MAX = 6
+
+
+def live_workers(value: object, start: int) -> int:
+    return start if value is None else max(1, min(WORKERS_LIVE_MAX, int(value)))
 
 
 def now_iso() -> str:
@@ -202,6 +242,9 @@ def validate_queue(data: object) -> tuple[dict, list[dict], list[str]]:
     if not isinstance(data, dict) or not isinstance(data.get("settings"), dict) or not isinstance(data.get("tasks"), list):
         return {}, [], ["the file must hold an object with \"settings\" (an object) and \"tasks\" (a list)"]
     settings = dict(DEFAULTS, **data["settings"])
+    wl = settings.get("workers_live")
+    if wl is not None and (isinstance(wl, bool) or not isinstance(wl, int)):
+        return settings, [], [f"settings.workers_live must be a whole number (1 to {WORKERS_LIVE_MAX}), not {wl!r}"]
     tasks, ids, errs = data["tasks"], set(), []
     if not all(isinstance(t, dict) for t in tasks):
         return settings, [], ["every task must be an object"]
@@ -269,17 +312,117 @@ def kill_tree(p: subprocess.Popen) -> None:
         pass
 
 
+def tree_cpu(pid: int) -> dict[int, float] | None:
+    """CPU seconds (user + system) of process `pid` and of each of its descendants, by pid (a venv python.exe and
+    headless browsers are children of the test process). psutil when the run's Python has it (the px2-twin venv
+    does), else Win32_Process through PowerShell; None when it cannot be read."""
+    try:
+        import psutil
+    except ImportError:
+        psutil = None
+    if psutil is not None:
+        try:
+            root = psutil.Process(pid)
+            procs = [root, *root.children(recursive=True)]
+        except psutil.Error:
+            return None
+        cpu: dict[int, float] = {}
+        for pr in procs:
+            try:
+                t = pr.cpu_times()
+                cpu[pr.pid] = float(t.user) + float(t.system)
+            except psutil.Error:
+                pass
+        return cpu
+    if os.name != "nt":
+        return None
+    try:
+        q = subprocess.run(["powershell", "-NoProfile", "-Command",
+                            "Get-CimInstance Win32_Process | ForEach-Object { \"$($_.ProcessId) $($_.ParentProcessId) "
+                            "$($_.KernelModeTime + $_.UserModeTime)\" }"],
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=30)
+        rows = [ln.split() for ln in q.stdout.splitlines()]
+        info = {int(r[0]): (int(r[1]), int(r[2]) / 1e7) for r in rows if len(r) == 3 and r[2].isdigit()}
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    if pid not in info:
+        return None
+    cpu, todo = {}, [pid]
+    while todo:
+        cur = todo.pop()
+        if cur in cpu:
+            continue
+        cpu[cur] = info[cur][1]
+        todo.extend(k for k, v in info.items() if v[0] == cur and k not in cpu)
+    return cpu
+
+
+def progress_watch(settings: dict, what: str, cwd: str, tests: list[str] | None = None, record: bool = True) -> dict | None:
+    """The `extend` argument of run_proc for a test run the run puts a deadline on: None when `progress_timeout` is
+    off or its max factor leaves no room (killed at the deadline, as before). `record`: a run finished thanks to an extension goes to
+    run2_state/load_sensitive.jsonl (test runs; not the pre-warm)."""
+    if not settings.get("progress_timeout") or float(settings.get("progress_timeout_max_factor") or 2.0) <= 1.0:
+        return None
+    return {"what": what, "where": os.path.basename(os.path.normpath(cwd)), "tests": list(tests or []), "record": record,
+            "slice": float(settings.get("progress_timeout_slice_s") or 300),
+            "factor": float(settings.get("progress_timeout_max_factor") or 2.0),
+            "idle": float(settings.get("progress_timeout_idle_s") or 180),
+            "cpu": float(settings.get("progress_timeout_cpu_s") or 5.0)}
+
+
 def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None,
-             progress=None, stall_s: float = 0) -> tuple[int, str, str, str]:
+             progress=None, stall_s: float = 0, extend: dict | None = None) -> tuple[int, str, str, str]:
     """Run to the end, to the time limit, to a stall or to STOP_NOW. Output goes to files, never to pipes, and the
     whole process tree is killed on the way out, so a grandchild can neither block us nor outlive the session.
     `progress()` returns the time of the last sign of life; with `stall_s`, a process silent that long is killed.
-    Returns (rc, stdout, stderr, flag) with flag in ok / timeout / stalled / stopped."""
+    `extend` (progress_watch): at the time limit the tree is watched instead of killed; CPU time up by extend["cpu"]
+    s or more output moves the limit by extend["slice"] s (at most extend["factor"] x timeout_s in all); nothing
+    for extend["idle"] s is a real timeout (hung). Returns (rc, stdout, stderr, flag) with flag in ok / timeout /
+    stalled / stopped."""
     kw = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
     with tempfile.TemporaryFile() as fo, tempfile.TemporaryFile() as fe:
         p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=fo, stderr=fe, env=env, **kw)
         t0, flag, last, checked = time.time(), "ok", time.time(), 0.0
         check_every = min(60.0, max(stall_s / 4, 1.0)) if stall_s else 0.0
+        limit, cap, watch, note = timeout_s, timeout_s * (extend["factor"] if extend else 1.0), None, ""
+        spared = False      # the tree outlived its limit because it was watched or extended
+
+        def out_size() -> int:
+            return os.fstat(fo.fileno()).st_size + os.fstat(fe.fileno()).st_size
+
+        def keep_going(now: float) -> bool:
+            """At or past the limit: True while the tree is being watched or was given more time."""
+            nonlocal limit, watch, note, spared
+            el = now - t0
+            cpu = tree_cpu(p.pid) or {}
+            if watch is None and el < cap:      # the deadline: a baseline, then watch
+                watch = {"t": now, "prev": cpu, "gain": 0.0, "out": out_size()}
+                spared = True
+                return True
+            grew = 0
+            if watch is not None:
+                watch["gain"] += sum(max(0.0, v - watch["prev"].get(k, 0.0)) for k, v in cpu.items())
+                watch["prev"] = {**watch["prev"], **cpu}
+                grew = out_size() - watch["out"]
+            moving = watch is None or watch["gain"] >= extend["cpu"] or grew > 0
+            if el >= cap:
+                how = ("still progressing" if moving else
+                       f"watched {now - watch['t']:.0f} s with no progress yet")
+                note = (f"timeout at the cap: {extend['what']} {how} at {el:.0f} s of {cap:.0f} s "
+                        f"({extend['factor']:g} x {timeout_s:.0f} s), killed")
+                return False
+            if moving:
+                limit = min(el + extend["slice"], cap)
+                say(f"timeout extended: {extend['what']} still progressing (cpu +{watch['gain']:.1f} s, output "
+                    f"+{grew} B), now {limit:.0f} s of {cap:.0f}")
+                watch = None
+                return True
+            if now - watch["t"] >= extend["idle"]:
+                note = (f"timeout: {extend['what']} hung: no CPU or output for {now - watch['t']:.0f} s "
+                        f"(cpu +{watch['gain']:.1f} s), killed at {el:.0f} s")
+                return False
+            return True
+
         while True:
             try:
                 p.wait(timeout=2)
@@ -292,7 +435,7 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
                         last = max(last, float(progress() or 0.0))
                     except Exception:
                         last = now          # a broken probe never kills a session
-                if now - t0 > timeout_s:
+                if now - t0 > limit and not (extend and keep_going(now)):
                     flag = "timeout"
                 elif stall_s and progress and now - last > stall_s:
                     flag = "stalled"
@@ -305,6 +448,21 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
         fo.seek(0)
         fe.seek(0)
         out, err = fo.read().decode("utf-8", "replace"), fe.read().decode("utf-8", "replace")
+    over = time.time() - t0 - timeout_s
+    if note:
+        say(note)
+        err += f"\n[run2] {note}\n"
+    elif extend and flag == "ok" and spared:
+        say(f"{extend['what']}: finished {over:.0f} s past its {timeout_s:.0f} s limit thanks to the extension "
+            f"(rc {p.returncode})")
+        if extend.get("record"):
+            try:
+                with open(os.path.join(STATE, "load_sensitive.jsonl"), "a", encoding="utf-8", newline="\n") as f:
+                    f.write(json.dumps({"t": now_iso(), "where": extend["where"], "first": "timeout",
+                                        "tests": extend["tests"], "extended_s": round(over, 1),
+                                        "rc": p.returncode}) + "\n")
+            except OSError:
+                pass
     rc = p.returncode if flag == "ok" else (125 if flag == "stopped" else 124)
     return (rc if rc is not None else 1), out, err, flag
 
@@ -404,8 +562,11 @@ def git_out(cwd: str, *args: str) -> tuple[int, str]:
 
 def compute_env(settings: dict) -> dict:
     omp = str(settings["omp_threads"])
-    return dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS=omp,
-                OPENBLAS_NUM_THREADS=omp, MKL_NUM_THREADS=omp, NUMEXPR_NUM_THREADS=omp)
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS=omp,
+               OPENBLAS_NUM_THREADS=omp, MKL_NUM_THREADS=omp, NUMEXPR_NUM_THREADS=omp)
+    if float(settings.get("merge_quick_budget_s") or 0) > 0 and os.path.isfile(SLOW_EXTRA):
+        env["PX2_SLOW_EXTRA"] = SLOW_EXTRA
+    return env
 
 
 def nap(seconds: float) -> bool:
@@ -1299,10 +1460,151 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
                 return done[0], round(time.time() - t0, 1), done[1]
         cmd_files = only_files if only_files is not None else tlist
         mk = ["-m", marker] if marker else []
+        what = (f"targeted tests in {os.path.basename(os.path.normpath(cwd))}" if only_files is None and tests
+                else f"test run in {os.path.basename(os.path.normpath(cwd))}")
         rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *mk, *cmd_files], cwd,
-                                      max(t1 + timeout_s - time.time(), 1), compute_env(settings))
+                                      max(t1 + timeout_s - time.time(), 1), compute_env(settings),
+                                      extend=progress_watch(settings, what, cwd, cmd_files))
     res = flag if flag != "ok" else ("pass" if rc == 0 or (marker and rc == 5) else "fail")
     return res, round(time.time() - t0, 1), (out + err)[-1500:] if res == "pass" else _failed_tests_tail(out + err)
+
+
+def run_targeted(settings: dict, cwd: str, tests: str, timeout_s: int) -> tuple[str, float, str]:
+    """A task's targeted tests. With `targeted_retry_alone`, a failure or a timeout is not believed at once: the
+    failing tests are run again holding both test locks (no merge suite, no background chunk, no other targeted run),
+    and only a second failure counts. A pass on the second run is logged (run2_state/load_sensitive.jsonl)."""
+    res, secs, tail = run_tests(settings, cwd, tests, timeout_s)
+    if res not in ("fail", "timeout") or not settings.get("targeted_retry_alone"):
+        return res, secs, tail
+    ids: list[str] = []
+    if res == "fail":
+        text = tail
+        m = re.match(r"Full output: (.+)", tail)
+        if m and os.path.isfile(m.group(1).strip()):
+            try:
+                with open(m.group(1).strip(), encoding="utf-8", errors="replace") as f:
+                    text = f.read()
+            except OSError:
+                pass
+        for nid in re.findall(r"^(?:FAILED|ERROR) (\S+)", text, re.M):
+            if nid not in ids and os.path.isfile(os.path.join(cwd, *nid.split("::", 1)[0].split("/"))):
+                ids.append(nid)
+    again = ids[:40] or tests.split()
+    t0 = time.time()
+    with _Wanted(TEST_LOCK):
+        with TARGETED_LOCK:
+            rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", "-p", "no:cacheprovider", *again],
+                                          cwd, timeout_s, compute_env(settings), extend=progress_watch(
+                                              settings, f"targeted retry alone in {os.path.basename(os.path.normpath(cwd))}",
+                                              cwd, again))
+    res2 = flag if flag != "ok" else ("pass" if rc == 0 else "fail")
+    secs = round(secs + time.time() - t0, 1)
+    where = os.path.basename(cwd)
+    if res2 == "pass":
+        say(f"targeted tests in {where}: {res} with the PC busy, pass when run alone ({', '.join(again[:4])}"
+            f"{' ...' if len(again) > 4 else ''}): load-sensitive, not sent back")
+        try:
+            with open(os.path.join(STATE, "load_sensitive.jsonl"), "a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps({"t": now_iso(), "where": where, "first": res, "tests": again}) + "\n")
+        except OSError:
+            pass
+        return "pass", secs, (out + err)[-1500:]
+    if res2 == "stopped":
+        return res2, secs, tail
+    return res2, secs, "(Failed twice: with the PC busy, then run alone with nothing else testing.)\n" + (
+        _failed_tests_tail(out + err) if res2 == "fail" else tail)
+
+
+def slow_list_ids(path: str) -> set[str]:
+    """Node ids or file paths of a slow list (tests/slow_tests.txt format: one per line, # starts a comment)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return {r.replace("\\", "/") for r in (ln.split("#", 1)[0].strip() for ln in fh) if r}
+    except OSError:
+        return set()
+
+
+def note_test_times(per: dict[str, float], quick: bool) -> None:
+    """Per-test seconds of one sharded run into run2_state/test_durations.json ("q": a quick run, "f": a run with
+    every test). Kept apart because a module fixture's cost lands on the first test that runs: in a quick run that is
+    the first test not listed slow. Best effort."""
+    if not per:
+        return
+    with TEST_TIMES_LOCK:
+        try:
+            with open(TEST_TIMES, encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            data = {}
+        k = "q" if quick else "f"
+        for nid, secs in per.items():
+            row = data.get(nid)
+            if not isinstance(row, dict):
+                row = data[nid] = {}
+            row[k] = round(secs, 2)
+        try:
+            tmp = TEST_TIMES + ".tmp"
+            with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+                json.dump(dict(sorted(data.items())), f, indent=0)
+                f.write("\n")
+            os.replace(tmp, TEST_TIMES)
+        except OSError:
+            pass
+
+
+def refresh_slow_extra(settings: dict, force: bool = False) -> str:
+    """Rewrite run2_state/slow_tests_auto.txt so the quick runs stay near `merge_quick_budget_s` measured serial
+    seconds: of the tests not in tests/slow_tests.txt, the slowest (by the larger of their quick and full times)
+    are listed until the rest fits, never one under `slow_min_test_s`. Returns a line for the log when the list
+    changed, else ''. The list is recomputed from the times each time; delete the file to start over."""
+    budget = float(settings.get("merge_quick_budget_s") or 0)
+    if budget <= 0:
+        return ""
+    try:
+        if not force and time.time() - os.path.getmtime(SLOW_EXTRA) < float(settings.get("slow_refresh_s") or 1800):
+            return ""
+    except OSError:
+        pass
+    with TEST_TIMES_LOCK:
+        try:
+            with open(TEST_TIMES, encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            return ""
+    base = slow_list_ids(os.path.join(MAIN, "tests", "slow_tests.txt"))
+    keep = {str(x).replace("\\", "/") for x in (settings.get("slow_never") or [])}      # always in the quick runs
+    rows = []
+    for nid, row in data.items():
+        f = nid.split("::", 1)[0]
+        if (not isinstance(row, dict) or nid in base or f in base or nid in keep or f in keep
+                or not os.path.isfile(os.path.join(MAIN, *f.split("/")))):
+            continue
+        rows.append((max(float(row.get("q") or 0), float(row.get("f") or 0)), float(row.get("q") or row.get("f") or 0), nid))
+    left = sum(q for _, q, _ in rows)
+    total, floor, picked = left, float(settings.get("slow_min_test_s") or 15), []
+    for worst, q, nid in sorted(rows, reverse=True):
+        if left <= budget or worst < floor:
+            break
+        picked.append((nid, worst))
+        left -= q
+    old = slow_list_ids(SLOW_EXTRA)
+    try:
+        tmp = SLOW_EXTRA + ".tmp"
+        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("# Extra slow tests, picked by run2.py from run2_state/test_durations.json (merge_quick_budget_s).\n"
+                     "# Skipped by the merge train's quick runs like tests/slow_tests.txt; run by the background full\n"
+                     "# suite and by a task's own targeted tests. Rewritten by the run: edit tests/slow_tests.txt instead.\n"
+                     f"# Measured quick run {total:.0f} s serial before, about {left:.0f} s with this list ({now_iso()}).\n")
+            for nid, secs in picked:
+                fh.write(f"{nid}  # {secs:.0f} s\n")
+        os.replace(tmp, SLOW_EXTRA)
+    except OSError:
+        return ""
+    new = {nid for nid, _ in picked}
+    if new == old:
+        return ""
+    return (f"slow list refreshed: {len(new)} extra slow test(s) ({len(new - old)} added, {len(old - new)} dropped); "
+            f"quick runs about {left:.0f} s of measured test time instead of {total:.0f} s")
 
 
 def suite_times_path(quick: bool = False) -> str:
@@ -1479,7 +1781,8 @@ def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float) -> tupl
     if not builds or limit <= 5:
         return "skipped", 0.0, ""
     t0 = time.time()
-    rc, out, err, flag = run_proc([settings["python"], "-c", PREWARM_SCRIPT, *builds], cwd, limit, env)
+    rc, out, err, flag = run_proc([settings["python"], "-c", PREWARM_SCRIPT, *builds], cwd, limit, env,
+                                  extend=progress_watch(settings, f"twin pre-warm ({', '.join(builds)})", cwd, record=False))
     done = re.findall(r"^PREWARM (\S+) ([\d.]+)\r?$", out, re.M)
     warmed = ", ".join(f"{b} {s} s" for b, s in done) or "none"
     res = flag if flag != "ok" else ("ok" if rc == 0 and len(done) == len(builds) else "failed")
@@ -1518,7 +1821,9 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     deadline = time.time() + timeout_s
     mk = ["-m", marker] if marker else []
     collect_cmd = [py, "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider", *mk, *(only_files or [])]
-    rc, out, err, flag = run_proc(collect_cmd, cwd, max(deadline - time.time(), 1), compute_env(settings))
+    rc, out, err, flag = run_proc(collect_cmd, cwd, max(deadline - time.time(), 1), compute_env(settings),
+                                  extend=progress_watch(settings, f"test collection in {os.path.basename(os.path.normpath(cwd))}",
+                                                        cwd, only_files, record=False))
     if flag != "ok":
         return flag, f"full suite: test collection {flag}\n" + (out + err)[-1200:]
     if marker and rc == 5:      # everything deselected by the marker: nothing to run is a pass
@@ -1573,7 +1878,9 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
         ts = time.time()
         rc_i, o, e, fl = run_proc([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "junit_family=xunit1", *mk,
                                    f"--junitxml={os.path.join(xdir, f'shard{i}.xml')}", *shards[i]], cwd,
-                                  max(deadline - time.time(), 1), env)
+                                  max(deadline - time.time(), 1), env, extend=progress_watch(
+                                      settings, f"suite shard {i + 1}/{len(shards)} in {os.path.basename(os.path.normpath(cwd))}",
+                                      cwd, shards[i]))
         results[i] = (fl if fl != "ok" else ("pass" if rc_i == 0 or (marker and rc_i == 5) else "fail"),
                       time.time() - ts, o + e)
 
@@ -1586,6 +1893,9 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     res = next((v for v in ("stopped", "fail", "timeout") if v in verdicts), "pass")
     is_partial = only_files is not None or bool(exclude_pats)
     bad_files = record_suite_times(xdir, len(shards), counts, prune=not is_partial, quick=bool(marker))
+    line = refresh_slow_extra(settings)
+    if line:
+        say(line)
     retry_note, retry_tail = "", ""
     retries = int(settings.get("browser_flake_retries") or 0)
     if res == "fail" and retries > 0 and bad_files and bpats and all(matches_any(bpats, f) for f in bad_files):
@@ -1597,7 +1907,9 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
                 if rem <= 5:
                     break
                 rc_r, o_r, e_r, fl_r = run_proc([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", *mk, *orig_bad],
-                                                cwd, rem, env)
+                                                cwd, rem, env, extend=progress_watch(
+                                                    settings, f"browser flake retry in {os.path.basename(os.path.normpath(cwd))}",
+                                                    cwd, orig_bad))
                 if fl_r == "ok" and rc_r == 0:
                     res = "pass"
                     bad_files = []
@@ -1637,6 +1949,7 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = 
     Returns the test files with a failed or errored test (pytest's order), for the merge train."""
     import xml.etree.ElementTree as ET
     secs: dict[str, float] = {}
+    per: dict[str, float] = {}
     bad: list[str] = []
     for i in range(n):
         p = os.path.join(xdir, f"shard{i}.xml")
@@ -1645,6 +1958,11 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = 
                 f = (tc.get("file") or "").replace("\\", "/")
                 if f:
                     secs[f] = secs.get(f, 0.0) + float(tc.get("time") or 0.0)
+                    if f in counts and tc.find("skipped") is None:
+                        cls, mod = tc.get("classname") or "", f[:-3].replace("/", ".")
+                        inner = cls[len(mod):].lstrip(".") if cls.startswith(mod) else ""
+                        nid = "::".join([f, *([inner.replace(".", "::")] if inner else []), (tc.get("name") or "").split("[", 1)[0]])
+                        per[nid] = per.get(nid, 0.0) + float(tc.get("time") or 0.0)     # parametrized cases add up
                     if f in counts and f not in bad and (tc.find("failure") is not None or tc.find("error") is not None):
                         bad.append(f)
         except (OSError, ET.ParseError, ValueError):
@@ -1659,6 +1977,7 @@ def record_suite_times(xdir: str, n: int, counts: dict[str, int], prune: bool = 
         pass
     if not secs:
         return bad
+    note_test_times(per, quick)
     times = {k: v for k, v in load_suite_times(quick).items() if (not prune or k in counts)}
     times.update({k: round(v, 2) for k, v in secs.items() if k in counts})
     try:
@@ -1889,6 +2208,38 @@ def ensure_solidworks(settings: dict) -> tuple[bool, str]:
             pass
         time.sleep(5)
     return False, "SolidWorks did not register COM within timeout"
+
+
+def drop_stray_facts(settings: dict, wt: str, tid: str, branch: str) -> list[str]:
+    """Files a builder wrote under `facts_dir` (docs/established): put back as on main, in one commit on its branch.
+    Only the orchestrator writes them, after a passed audit; a hand-written one fails tests/test_twin_ui.py at
+    merge (four times 12-10..12-14, each one a pass sent back after its audit and merge wait)."""
+    fdir = str(settings.get("facts_dir") or "").strip("/")
+    if not fdir:
+        return []
+    stray = [(stt, pth) for stt, pth in branch_changes(branch) if pth.startswith(fdir + "/")]
+    done = []
+    for stt, pth in stray:
+        if stt == "A":
+            rc, _ = git_out(wt, "rm", "-q", "-f", "--", pth)
+        else:
+            rc, _ = git_out(wt, "checkout", "main", "--", pth)
+        if rc == 0:
+            done.append(pth)
+    if done:
+        git_out(wt, "commit", "-m", f"run2({tid}): {fdir} is written by the orchestrator (builder's copy put back)")
+    return done
+
+
+def with_cad_tests(settings: dict, wt: str, branch: str, tests: str) -> str:
+    """The task's targeted tests, plus `cad_snapshot_tests` when its branch adds or changes a CAD snapshot or export
+    pack: those tests read the folders as a whole and failed only at merge."""
+    extra = [x for x in (settings.get("cad_snapshot_tests") or []) if isinstance(x, str)]
+    if not extra or not any(pth.startswith(("data/cad_snapshots/", "data/cad_exports/")) for _, pth in branch_changes(branch)):
+        return tests
+    have = set((tests or "").split())
+    add = [x for x in extra if x not in have and os.path.isfile(os.path.join(wt, *x.split("::", 1)[0].split("/")))]
+    return " ".join([*(tests or "").split(), *add])
 
 
 def protected_touched(settings: dict, branch: str) -> list[str]:
@@ -2317,7 +2668,7 @@ def train_join(settings: dict, st: dict, task: dict, alone: bool) -> str:
                         rework_notes="Merge conflict with main in:\n" + files + "\nRun `git merge main` on your branch, "
                         "resolve keeping both sides' intent, rerun the targeted tests, commit.")
         return "settled"
-    res, _, tail = run_tests(settings, MERGE_WT, task.get("tests", ""), settings["targeted_timeout_s"])
+    res, _, tail = run_targeted(settings, MERGE_WT, task.get("tests", ""), settings["targeted_timeout_s"])
     if res != "pass":
         if not alone:
             say(f"merge train: {tid}'s targeted tests ({res}) on top of the tasks ahead of it; it waits for the next train")
@@ -2464,7 +2815,8 @@ def bg_full_pending(st: dict) -> bool:
 def collect_test_files(settings: dict, cwd: str) -> list[str] | None:
     """Every test file pytest collects in `cwd`, or None when the collection is not clean."""
     rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider"],
-                                  cwd, 900, compute_env(settings))
+                                  cwd, 900, compute_env(settings),
+                                  extend=progress_watch(settings, "background full suite collection", cwd, record=False))
     files: list[str] = []
     for line in out.splitlines():
         m = re.match(r"^(\S.*?\.py): (\d+)$", line.strip())
@@ -2663,6 +3015,12 @@ def merge_train(settings: dict, st: dict, tasks: list[dict]) -> list[str]:
             tl_aff, aff_why = (None, "")
             if affected_on and not need_full:
                 tl_aff, aff_why = affected_merge_tests(MERGE_WT, [t for t, _ in cars], changes, settings)
+            if tl_aff is not None and len(cars) == 1 and settings.get("merge_skip_rerun_targeted"):
+                own = {x for x in str(cars[0][0].get("tests") or "").split() if "::" not in x} - set(LIGHT_MERGE_ALWAYS)
+                skip = [f for f in tl_aff if f in own]
+                if skip:        # just run in full on this very merge (train_join), minus the audit and facts files
+                    tl_aff = [f for f in tl_aff if f not in own]
+                    aff_why += f", {len(skip)} of them the task's own targeted files, already run in full"
             if tl_aff is not None:
                 affected_ran = True
                 rem_full = max(int(settings["full_suite_every"]) - (st["merges_since_full"] + len(cars)), 0)
@@ -2881,7 +3239,12 @@ def builder_step(settings: dict, st: dict, task: dict, wt: str) -> None:
     if bad:
         return update_task(st, tid, status="rework", pre_audit_fails=fails, summary=summary,
                            rework_notes="Your branch changes protected files; revert those changes: " + ", ".join(bad[:8]))
-    tres, _, tail = run_tests(settings, wt, task["tests"], settings["targeted_timeout_s"])
+    stray = drop_stray_facts(settings, wt, tid, ts["branch"])
+    if stray:
+        say(f"{tid}: {', '.join(stray)} written by the builder; put back as on main (the orchestrator writes "
+            f"{settings['facts_dir']}/<ID>.md after a passed audit)")
+    tres, _, tail = run_targeted(settings, wt, with_cad_tests(settings, wt, ts["branch"], task["tests"]),
+                                 settings["targeted_timeout_s"])
     if tres == "stopped":
         return update_task(st, tid, status="rework")
     if tres != "pass":
@@ -2987,7 +3350,16 @@ def process_task(settings: dict, st: dict, task: dict, wt: str) -> None:
             audit_step(settings, st, task, wt)
     finally:
         release_worktree(wt, tid)       # the branch is free for any worktree, and for the merge
+    if settings.get("merge_frees_worker"):      # the loop merges it from its merge pool: this worker builds on
+        return
     if st["tasks"][tid]["status"] in ("merge_queue", "merge_retry") and st["tasks"][tid]["audited"]:
+        merge_task(settings, st, task)
+
+
+def merge_only(settings: dict, st: dict, task: dict) -> None:
+    """A task waiting to merge, run from the merge pool (`merge_frees_worker`): no worktree, no worker slot."""
+    ts = st["tasks"][task["id"]]
+    if ts["status"] in ("merge_queue", "merge_retry") and ts["audited"]:
         merge_task(settings, st, task)
 
 
@@ -3148,15 +3520,15 @@ def reload_queue(st: dict, Q: dict, active: dict) -> str:
     added = [t["id"] for t in new if t["id"] not in old]
     changed = [t["id"] for t in new if t["id"] in old and t != old[t["id"]]]
     removed = [k for k in old if k not in new_ids]
-    Q.update(latest=new, error="", error_at="", loaded=now_iso(), loaded_ts=read_at)
+    Q.update(latest=new, error="", error_at="", loaded=now_iso(), loaded_ts=read_at, workers_live=settings.get("workers_live"))
     adopt_queue(st, Q, active)
     msg = (f"QUEUE.json reloaded ({len(new)} tasks): added {', '.join(added) or 'none'}; "
            f"changed {', '.join(changed) or 'none'}; removed {', '.join(removed) or 'none'}")
     later = [k for k in changed + removed if k in active]
     if later:
         msg += f"; running now, so updated when their session ends: {', '.join(later)}"
-    if settings != Q["settings"]:
-        msg += "; settings changes take effect at the next restart"
+    if {k: v for k, v in settings.items() if k != "workers_live"} != {k: v for k, v in Q["settings"].items() if k != "workers_live"}:
+        msg += "; settings changes take effect at the next restart (workers_live at once)"
     return msg
 
 
@@ -3264,13 +3636,14 @@ def run_loop(args: argparse.Namespace) -> int:
         save_state_unlocked(st)
     for what in apply_inbox(st, {t["id"] for t in tasks}, q_read):
         say(what)
-    workers = args.workers or settings["max_workers"]
+    start_workers = args.workers or settings["max_workers"]
+    workers = live_workers(settings.get("workers_live"), start_workers)
     wts = [os.path.join(WT_DIR, f"w{i + 1}") for i in range(workers)]
     active: dict = {}
     since: dict = {}
     free_wts = list(wts)
     Q = dict(index_queue(tasks), latest=None, mtime=q_mtime, settings=settings, loaded=now_iso(), loaded_ts=q_read,
-             error="", error_at="")
+             error="", error_at="", workers_live=settings.get("workers_live"))
     stage_rank = {"merge_queue": 0, "merge_retry": 0, "needs_audit": 1, "rework": 2, "todo": 3}
 
     def ready_now() -> tuple[list[dict], bool]:
@@ -3323,17 +3696,25 @@ def run_loop(args: argparse.Namespace) -> int:
     bg_thread = threading.Thread(target=bg_full_loop, args=(settings, st, bg_stop), daemon=True) if bg_on else None
     if bg_thread:
         bg_thread.start()
+    mpool = ThreadPoolExecutor(max_workers=8) if settings.get("merge_frees_worker") else None
     idle_said: tuple | None = None
 
     def idle_picture() -> tuple:
         return tuple(sorted((t["id"], st["tasks"][t["id"]]["status"], bool(st["tasks"][t["id"]].get("held"))) for t in Q["tasks"]))
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with ThreadPoolExecutor(max_workers=max(workers, WORKERS_LIVE_MAX)) as pool:     # room for workers_live to rise
       try:
         while not (os.path.exists(STOP) or os.path.exists(STOP_NOW)):
             msg = reload_queue(st, Q, active)
             if msg:
                 say(msg)
+            n = live_workers(Q["workers_live"], start_workers)
+            if n != workers:
+                say(f"workers now {n} (was {workers})")
+                for i in range(len(wts), n):    # a new slot: wt2\w<i>, made by prepare_worktree at its first task like the others
+                    wts.append(os.path.join(WT_DIR, f"w{i + 1}"))
+                    free_wts.append(wts[-1])
+                workers = n
             for what in apply_inbox(st, set(Q["tmap"]), Q["loaded_ts"]):
                 say(what)
             ready, waiting = ready_now()
@@ -3344,9 +3725,23 @@ def run_loop(args: argparse.Namespace) -> int:
                 if not active:
                     break
             else:
-                while free_wts and ready:
+                if mpool is not None:       # merges need no worktree: they never take a worker slot
+                    for t in [x for x in ready if st["tasks"][x["id"]]["status"] in ("merge_queue", "merge_retry")
+                              and st["tasks"][x["id"]]["audited"]]:
+                        ready.remove(t)
+                        say(f"Merging {t['id']} ({st['tasks'][t['id']]['status']}), no worker held")
+                        active[t["id"]] = (mpool.submit(merge_only, settings, st, t), "")
+                        since[t["id"]] = now_iso()
+                        idle_said = None
+                busy = sum(1 for v in active.values() if v[1])      # merges from the merge pool hold no slot
+                while busy < workers and ready:     # after lowering, slots above the count stay empty, nothing is stopped
+                    usable = [w for w in free_wts if wts.index(w) < workers]
+                    if not usable:
+                        break
                     t = ready.pop(0)
-                    wt = free_wts.pop(0)
+                    wt = usable[0]
+                    free_wts.remove(wt)
+                    busy += 1
                     say(f"Dispatching {t['id']} ({st['tasks'][t['id']]['status']}) -> {os.path.basename(wt)}")
                     active[t["id"]] = (pool.submit(process_task, settings, st, t, wt), wt)
                     since[t["id"]] = now_iso()
@@ -3372,7 +3767,8 @@ def run_loop(args: argparse.Namespace) -> int:
             for tid in finished:
                 fut, wt = active.pop(tid)
                 since.pop(tid, None)
-                free_wts.append(wt)
+                if wt:      # a merge from the merge pool held no worktree
+                    free_wts.append(wt)
                 try:
                     fut.result()
                 except Exception as exc:
@@ -3392,6 +3788,8 @@ def run_loop(args: argparse.Namespace) -> int:
             fut.result()
           except Exception as exc:
             park(st, tid, f"{tid}: orchestrator error", repr(exc))
+    if mpool is not None:
+        mpool.shutdown(wait=True)
     bg_stop.set()
     if bg_thread:       # a chunk under way ends first (STOP_NOW kills it)
         bg_thread.join(timeout=float(settings["suite_timeout_s"]) * 2)

@@ -320,9 +320,12 @@ def test_fe_tex_browser_selftest(twin_server):
         c.call("Runtime.enable")
         c.keep_visible()
         c.goto(f"{twin_server}/web/3d/ws_v/a/index.html?build=p2_pick&nodense=1&shadows=0&fecheck=1")
-        # 600 s (Gabriel 12-09, coordinator's call): the check itself takes ~250 s on an idle PC and 303-321 s with
-        # three workers running (FE-COCK handoff, decision 12); the wait is harness time only, every assertion is unchanged.
-        c.wait("document.getElementById('va-fe-check') && document.getElementById('va-fe-check').textContent.length > 0", 600)
+        # Harness wait only, not a gate: every assertion below is unchanged. Was 600 s (Gabriel 12-09: ~250 s idle,
+        # 303-321 s with three workers, FE-COCK decision 12). PERF-FLAKE (12-15) set it from the load measured since:
+        # page load to result 834 s on main and 827 s on PERF-5 at 100 % CPU (PERF-5 handoff, 12-10), 715-732 s on
+        # TWIN-FE-TIME and > 712 s on clean main with four workers (TWIN-FE-TIME handoff item 15, 12-15). 1200 s is
+        # the slowest measured (834 s) x 1.44.
+        c.wait("document.getElementById('va-fe-check') && document.getElementById('va-fe-check').textContent.length > 0", 1200)
         res = json.loads(c.js("document.getElementById('va-fe-check').textContent"))
     finally:
         try:

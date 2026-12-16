@@ -81,6 +81,47 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
   judged at the new main, and it is not run again until main moves again. A new cycle runs the red files first.
   (12-10: two red files fixed at 10:43 and 11:10 stayed listed until 20:47, the end of a 13.5 h cycle.) Selftests
   T71 to T73.
+- **Faster passes (coord/faster, 12-15).** Measured 12-09 17:41 to 12-15 10:33 (136 h of run, 232 builder sessions,
+  all transcripts): the model worked 38 of 218 builder hours, about 140 h were spent waiting on tests and background
+  scripts; 67 of 232 builder passes were first passes; from a builder's end to its merge took a median of 56 min with
+  the worker held. Five settings, all off by default, each with a selftest:
+  - `targeted_retry_alone` (T74): a targeted test that fails or times out, before audit or at merge, is run again
+    holding both test locks; only a second failure sends the task back (note "Failed twice"). A pass is logged in
+    `run2_state\load_sensitive.jsonl`. Two load-timed browser tests (`test_fe_tex_browser_selftest`,
+    `test_perf_harness_desktop_and_phone`) caused all 30 "targeted tests fail before audit" passes and at least 14
+    of 25 merge failures of the week.
+  - `merge_quick_budget_s` (T75): `tests/slow_tests.txt` dated from 12-08 and the quick runs had grown from about
+    1300 s to about 7000 s of measured test time. Every sharded run now writes per-test seconds to
+    `run2_state\test_durations.json` (`f`: a run with every test, `q`: a quick run, kept apart because a module
+    fixture's cost lands on the first test that runs). At most every `slow_refresh_s`, the slowest tests not in
+    `tests/slow_tests.txt` are listed in `run2_state\slow_tests_auto.txt` until the rest fits the budget (never one
+    under `slow_min_test_s`); the root `conftest.py` marks that list slow too (`PX2_SLOW_EXTRA`, set for every test
+    run of the orchestrator). They still run in the background full suite and as a task's own targeted tests. The
+    log says "slow list refreshed: ..." when it changes. `slow_never` lists node ids or files that must stay in the
+    quick runs; to start over delete the two files.
+  - `merge_frees_worker` (T76): a task that reaches `merge_queue` leaves its worker; the loop merges it from a merge
+    pool ("Merging X (merge_queue), no worker held", `live.json` shows it with an empty `wt`) and the worker builds
+    the next task. More builders then run beside the merge tests: watch memory, and turn it off if it starves.
+  - `merge_skip_rerun_targeted` (T78): in a train of one task, the task's own whole test files, just run in full on
+    that merge, are left out of the affected run (`LIGHT_MERGE_ALWAYS` files always run).
+  - `cad_snapshot_tests` (T77): a branch that touches `data/cad_snapshots/` or `data/cad_exports/` gets these tests
+    with its targeted tests before audit. Also T77: a file a builder wrote under `facts_dir` is put back as on main
+    in one commit on its branch, with no builder pass (four merge failures of `test_twin_ui.py` in the week).
+  The builder prompt (rule 5) and `CLAUDE.md` now tell builders to iterate on single tests or `-m "not slow"`, to run
+  the full targeted list once at the end, one pytest at a time, and to rerun a load-timed failure alone first.
+  Handovers were 83 of 232 passes (median 14 min before the first edit of the next session): with a 90 min budget
+  and tests filling it, raise `task_timeout_s` (150 min suggested, ceiling 180).
+- **Progress-aware test deadlines (`progress_timeout`, coord/progress-timeout 12-15; off by default).** At a
+  deadline the run itself puts on a test run (targeted tests, the retry alone, affected / quick / full suite shards and
+  their collection, the browser flake retry, the background suite's collection, the twin pre-warm) the process tree
+  (pytest and its children, headless browsers included) is watched instead of killed: CPU time up by
+  `progress_timeout_cpu_s` (5) or any new output within `progress_timeout_idle_s` (180) moves the deadline by
+  `progress_timeout_slice_s` (300), logged `timeout extended: <what> still progressing (cpu +X s, output +Y B), now
+  T s of <cap>`, up to `progress_timeout_max_factor` (2.0) x the original budget; nothing for the whole window is a
+  real timeout (`hung: no CPU or output for N s`), and reaching the cap is one too. A test run that finished only
+  thanks to an extension is added to `run2_state\load_sensitive.jsonl` (`first: "timeout"`, `extended_s`, `rc`); its
+  verdict is its own. Tests' own waits, `merge_quick_budget_s` and the slow lists are untouched. Sessions keep their
+  own `task_ceiling_s` / `stall_s`. Selftests T80 to T83.
 - **FE studies in `data/fe_fields/manifest.d/<TASK>.json`** so parallel FE tasks never edit one manifest
   (`tools.fe.manifest_entries`; a part and load case registered twice is refused).
 
@@ -88,7 +129,8 @@ test, and the rework that followed it. Run 3 is all Claude (`agent_backend: "cla
 
 No restart is needed to change the queue or to take a task by hand:
 
-- **Queue hot reload.** The live run re-reads `QUEUE.json` when the file changes (it waits until the file has been still for 2 s). It checks it like at startup (fields, duplicate ids, unknown deps, **dependency cycles**, seeds of new tasks); an invalid file is reported in `STATUS.md` ("The last change was refused") and in `live.json`, and the run keeps the queue it had. A valid file is adopted: new tasks appear, and the title/spec/acceptance/deps/mode/tier/model of every task that is **not running** change. A running task keeps the definition its session started with and takes the new one when the session ends. `settings` changes still need a restart.
+- **Queue hot reload.** The live run re-reads `QUEUE.json` when the file changes (it waits until the file has been still for 2 s). It checks it like at startup (fields, duplicate ids, unknown deps, **dependency cycles**, seeds of new tasks); an invalid file is reported in `STATUS.md` ("The last change was refused") and in `live.json`, and the run keeps the queue it had. A valid file is adopted: new tasks appear, and the title/spec/acceptance/deps/mode/tier/model of every task that is **not running** change. A running task keeps the definition its session started with and takes the new one when the session ends. `settings` changes still need a restart, except `workers_live`.
+- **Live worker count (`workers_live`, coord/liveworkers 12-15; absent = the `--workers` / `max_workers` count of the start, fixed as before).** When set in `settings`, it is the number of builder slots, re-read at every reload and clamped to 1..6 (a value that is not a whole number is a refused change). Raising starts the next tasks at once in new worktrees `wt2\w<i>`, made like the others at their first task; lowering never stops a session: nothing is dispatched until fewer sessions run than the new count, and then only to `w1`..`wN`. Merges from the merge pool (`merge_frees_worker`) hold no slot. The log says `workers now N (was M)`; `live.json` `workers` is the current count. Selftest T79.
 - **Hold / release.** `run2.py hold <ID> --note "why"` keeps a task from being dispatched (its status does not change; a running session is not touched); `run2.py release <ID>` lets it go. Held tasks are listed in `STATUS.md` and are not counted as asks in `NEEDS_GABRIEL.md`.
 - **Built outside the run (`hand`).** `run2.py hand <ID> --note "coordinator agent: <what>"` prepares `wt2\hand_<ID>` (branch `run2/<ID>`) and gives the task the status `hand`: visible in `STATUS.md` and the dashboard, never dispatched (any mode, `auto` included), and a `needs_sw` task in `hand` reserves SolidWorks only while it can really be built: its deps are done and its branch is checked out (so a hand task never blocks what it waits for: no deadlock). `run2.py submit <ID>` then sends the branch to audit and merge as before; it checks everything first (not running, not done, commits ahead of `main`, nothing uncommitted) and frees the worktree last, so a refused submit changes nothing. `hand` refuses a task that is running or done. At startup, a `todo`/`rework` task whose branch is checked out in its `wt2\hand_<ID>` is marked `hand` automatically (built by hand before this version); a `done` or `needs_human` task is never switched.
 - **The run waits for hand-built tasks.** It no longer stops when nothing is ready while a task is in `hand` (its `submit` is coming); `run --stay` keeps it alive in every idle case until `run2.py stop`. When it goes idle it notifies once ("nothing more can run without you"), and again only if the picture changes.

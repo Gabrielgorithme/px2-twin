@@ -382,6 +382,8 @@ def _moving_pins_for_sample(
     pins: list[tuple[float, float]] = []
     for ld in scaling.get("loads") or []:
         f_spec = ld.get("force") or {}
+        if f_spec.get("scalar") == "nut_string_N" and sample is not None                 and sample.get("string_holder") not in (None, "nut"):
+            continue  # TWIN-FE-TIME: a latch-chain pin is off once the string leaves the nut (as the latch fields)
         val = _sample_scalar(sample, loads, f_spec.get("scalar"))
         if val is None or val == 0.0:
             continue
@@ -468,6 +470,26 @@ def _moving_entry_from_pins(
     }
 
 
+def _moving_no_pin(entry: dict[str, Any], sample: dict[str, Any] | None) -> dict[str, Any]:
+    """TWIN-FE-TIME: a moving-load field's sample without a pin load. The string at brace or free (the shot, the
+    ring-down): the slots and pivots carry no string load, rest colour (scale 0; the status stays no_load, the page's
+    mode-1 path). Held by the nut: these fields model no latched pin, so the field's reference picture is shown,
+    labelled approximate. A sample without a string holder keeps the old answer."""
+    if entry.get("pins") or sample is None:
+        return entry
+    holder = sample.get("string_holder")
+    if holder in FREE_HOLDERS:
+        return {**entry, "scale": 0.0, "u_peak_live": 0.0, "live_load_N": 0.0,
+                "reason": f"no pin load: the string is {holder}, off the carriage and the nut - rest colour"}
+    if holder == "nut":
+        return {**entry, "reason": "approximate: no pin load modelled while the nut holds the string; the field's "
+                                   "reference picture (its cocking load), not this sample's load"}
+    if holder == "carriage":
+        return {**entry, "reason": "approximate: the sims give no carriage load at this sample (rear-stop range gap); "
+                                   "the field's reference picture (its cocking load), not this sample's load"}
+    return entry
+
+
 # ---------------------------------------------------------------- GPU-2: multi-load (superposition) fields
 # Copied from docs/fe/twin_gpu/fe_backend_reference.py (verified there against brute force within 1.1e-7).
 # von Mises squared is a quadratic form: vM^2(s) = s^T M s, s = [xx, yy, zz, xy, yz, zx] (TENSOR_ORDER).
@@ -520,6 +542,16 @@ def superposition_weights(scaling: dict[str, Any], loads: dict[str, Any]) -> tup
     any_present = False
     reversed_chs: list[str] = []
     for b in scaling.get("basis") or []:
+        mix = b.get("mix")
+        if isinstance(mix, dict) and mix:
+            # TWIN-FE-TIME: a basis solve whose weight mixes several channels (two solves of one part at two load
+            # states: w = sum coeff x |load|, signed by construction); every channel must be live, else weight 0
+            if all(c in loads for c in mix):
+                any_present = True
+                weights.append(round(sum(float(k) * abs(float(loads[c]["value"])) for c, k in mix.items()), 6))
+            else:
+                weights.append(0.0)
+            continue
         ch = b["channel"]
         ref_b = float(b["ref_load_N"])
         if ch in loads and ref_b > 0:
@@ -711,6 +743,81 @@ def _unloaded_entry(ref: Any, why: str) -> dict[str, Any]:
             "u_peak_live": 0.0, "status": "unloaded", "reason": why}
 
 
+# TWIN-FE-TIME (Gabriel 12-13/12-14: colours follow the loads at every moment). Three honest rules for a sample where
+# a field's channel is absent or its load pattern changes; before them such a sample showed the field's baked reference
+# at 1.0x (the plates at their rear-stop cocking load through the whole shot, the riser frozen at its release-snap
+# load through the shot and the ring-down).
+# - The carriage chain (hooks, midarm, lever hand, slot pins: carriage_statics, cocking only) carries no string load
+#   once the string is off the hooks: at brace, held by the nut, or free in the shot. Rest colour there.
+# - Anywhere else an absent channel is a range gap of the sims (the rear-stop over-travel samples carry no string
+#   force): "no data", the part keeps its own colour and the panel says why. Never the baked reference.
+# - A sample's limb strain on the rear-stop samples is draw_force's over-travel strain (the limbs already use it).
+CARRIAGE_CHANNELS = ("hook_N", "midarm_N", "hand_N", "slot_front_N", "slot_rear_N")
+OFF_CARRIAGE_HOLDERS = ("brace", "free", "nut")
+FREE_HOLDERS = ("brace", "free")
+
+
+def fe_sample_loads(sample: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """The FE view of one sample's loads: ``sample_loads`` plus limb_strain_pct from limb_strain_overtravel_pct where
+    the sample has only the over-travel strain (the effort rows keep their range-gap hold there; the FE fields scale
+    on the strain the limb really has, as limb_load.js does)."""
+    ld = sample_loads(sample)
+    if "limb_strain_pct" not in ld:
+        x = (sample.get("scalars") or {}).get("limb_strain_overtravel_pct")
+        v = x.get("value") if isinstance(x, dict) else x
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v > 0:
+            ld["limb_strain_pct"] = {"value": float(v), "source": (x or {}).get("source") if isinstance(x, dict) else None,
+                                     "basis": "limb_strain_overtravel_pct (draw_force over-travel)", "provenance": None}
+    return ld
+
+
+def _no_data_entry(ref: Any, why: str) -> dict[str, Any]:
+    """No valid value at this sample. The status word stays "no_load" (the answer's status vocabulary, which the
+    scaling tests read); "no_data": true tells the page to show the part without FE colour, never the reference."""
+    return {"scale": None, "live_load_N": None, "ref_load_N": round(float(ref), 3) if isinstance(ref, (int, float)) else None,
+            "u_peak_live": None, "status": "no_load", "reason": why, "no_data": True}
+
+
+def _absent_channel_entry(ch: str, ref: Any, sample: dict[str, Any] | None) -> dict[str, Any] | None:
+    """A linear field's channel is absent at a sample with a known string holder: rest colour on the carriage chain
+    off the hooks, else no data. None (keep the old no_load answer) for a sample without a string holder."""
+    holder = (sample or {}).get("string_holder")
+    if holder is None:
+        return None
+    if ch in CARRIAGE_CHANNELS and holder in OFF_CARRIAGE_HOLDERS:
+        return _unloaded_entry(ref, f"carriage chain unloaded: the string is {'on the nut' if holder == 'nut' else holder}, "
+                                    f"off the hooks (no {ch}) - rest colour")
+    return _no_data_entry(ref, f"no data: the sims give no {ch} at this sample (string holder '{holder}', a range gap) "
+                               "- part shown without FE colour")
+
+
+def _approx_follow(meta: dict[str, Any], loads: dict[str, dict[str, Any]], sample: dict[str, Any] | None) -> dict[str, Any] | None:
+    """A field baked at one load because its contact is nonlinear (LimbClamps, NutV2) follows its channel, labelled
+    approximate, while it stays elastic (baked u <= valid_u_max); a mode-none field with no twin channel at all
+    (EccentricBush) is no data. None: keep the old answer (elastic-plastic, limbs' beam fields, no string holder)."""
+    sc = meta.get("scaling") or {}
+    if sc.get("mode") != "none" or meta.get("field_kind") == "beam" or meta.get("case_group") == "dry_fire" or sample is None             or sample.get("string_holder") is None:  # dry fire keeps TWIN-DRYFIRE's rule (_dry_fire_follow)
+        return None
+    ch, ref = sc.get("channel"), sc.get("ref_load_N")
+    if not ch:  # no twin channel: unloaded where the field says its load is absent (scaling.unloaded_holders), else no data
+        if sample.get("string_holder") in (sc.get("unloaded_holders") or ()):
+            return _unloaded_entry(ref, f"unloaded: {sc.get('unloaded_note') or 'no load at this string holder'} - rest colour")
+        return _no_data_entry(ref, f"no data: {sc.get('note') or 'the load has no twin channel'}")
+    if not isinstance(ref, (int, float)) or ref <= 0:
+        return None
+    u_ref = float((meta.get("governing_peak") or {}).get("twin_u") or 0.0)
+    valid = float(sc.get("valid_u_max", 1.0))
+    if u_ref > valid:
+        return None
+    if ch not in loads:
+        return _absent_channel_entry(ch, ref, sample)
+    live = abs(float(loads[ch]["value"]))
+    f = live / float(ref)
+    return {"scale": round(f, 6), "live_load_N": round(live, 3), "ref_load_N": round(float(ref), 3),
+            "u_peak_live": round(u_ref * f, 4), "status": "past_yield" if u_ref * f > valid else "approximate",
+            "reason": f"approximate: nonlinear contact baked at {float(ref):.1f} N, scaled {f:.2f}x with live {ch}"}
+
+
 def _dry_fire_follow(meta: dict[str, Any], entry: dict[str, Any], loads: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """TWIN-DRYFIRE: a dry-fire field baked at one load (mode none) follows its channel frame by frame.
 
@@ -760,6 +867,9 @@ def evaluate_field_scale(
         why = _latch_unloaded(scaling.get("channel"), loads, sample) if isinstance(scaling, dict) and scaling.get("channel") else None
         if why:  # TWIN-GAB4: a latch-chain field off its load is at rest, not at its baked reference
             return _unloaded_entry(ref, why)
+        follow = _approx_follow(meta, loads, sample) if isinstance(scaling, dict) else None
+        if follow is not None:  # TWIN-FE-TIME
+            return follow
         ref_txt = f"{float(ref):.1f}" if isinstance(ref, (int, float)) else "reference"
         return {
             "scale": 1.0,
@@ -790,6 +900,9 @@ def evaluate_field_scale(
         if why:  # TWIN-GAB4: the latch chain off its load is at rest (was: no_load, the baked reference at 1.0x)
             return _unloaded_entry(ref, why)
         if ch not in loads:
+            absent = _absent_channel_entry(ch, ref, sample)  # TWIN-FE-TIME: rest colour or no data, not the reference
+            if absent is not None:
+                return absent
             return {
                 "scale": 1.0,
                 "live_load_N": None,
@@ -850,7 +963,7 @@ def evaluate_field_scale(
         ref_val = round(float(ref), 3) if isinstance(ref, (int, float)) else None
         pins = _moving_pins_for_sample(scaling, sample, loads)
         if not pins:
-            return _moving_entry_from_pins([], 0.0, valid_u_max, ref_val, u_ref)
+            return _moving_no_pin(_moving_entry_from_pins([], 0.0, valid_u_max, ref_val, u_ref), sample)
         base = Path(base_dir or FE_FIELDS_DIR)
         pdir = Path(part_dir) if part_dir is not None else base
         mv_files = scaling.get("files") or {}
@@ -934,7 +1047,7 @@ def compute_fe_scales(
     base = Path(base_dir or FE_FIELDS_DIR)
     cat = discover_fe_fields(mesh_set=mesh_set, build=build, base_dir=base)
     samples = payload.get("samples") or []
-    per_sample = [sample_loads(s) for s in samples]
+    per_sample = [fe_sample_loads(s) for s in samples]  # TWIN-FE-TIME: over-travel limb strain on the rear-stop samples
     per_point = [point_loads(pr) for pr in (payload.get("point_results") or [])]
     dry = (payload.get("shot") or {}).get("mode") == "dry_fire"
 
@@ -992,6 +1105,7 @@ def compute_fe_scales(
                     for i in range(len(samples))
                 ]
                 _mv_cache_put(mv_key, [dict(e) for e in samples_eval])
+            samples_eval = [_moving_no_pin(e, smp) for e, smp in zip(samples_eval, samples)]  # TWIN-FE-TIME
             live_entries = [e for e in samples_eval if e.get("pins")]
             peak_entry = (
                 max(live_entries, key=lambda e: float(e.get("u_peak_live") or 0.0))
@@ -1012,6 +1126,12 @@ def compute_fe_scales(
         if bool(meta.get("scales_linearly", False)) and isinstance(scaling, dict) and scaling.get("mode") == "superposition":
             # GPU-2: one peak_u call for all samples; the peak entry is the sample with the highest live peak
             samples_eval = _superposition_samples(meta, part_dir, per_sample)
+            # TWIN-FE-TIME: a sample of a real timeline without the field's loads is a range gap: no data, never the
+            # baked reference (a sample without a string holder keeps the old no_load answer)
+            samples_eval = [_no_data_entry(None, "no data: the sims give none of this field's loads at this sample "
+                                                 f"(string holder '{smp.get('string_holder')}', a range gap)")
+                            if e.get("status") == "no_load" and not e.get("no_data") and smp.get("string_holder") is not None else e
+                            for e, smp in zip(samples_eval, samples)]
             ranked = [e for e in samples_eval if isinstance(e.get("u_peak_live"), (int, float)) and e["status"] != "no_load"]
             if ranked:
                 peak_entry = max(ranked, key=lambda e: float(e["u_peak_live"]))
