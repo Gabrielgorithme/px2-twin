@@ -1,6 +1,7 @@
 // Looks: realistic only since TWIN-CLEAN-UI (Gabriel 12-13: "remove the engineering display mode"). A look only
 // changes appearance, never geometry.
 import * as THREE from "three";
+import { mergedOutlineGeometry, mergedOutlineMaterial, nearIdentity, sameMatrix, OUTLINE_LAYER } from "./outline_merge.js";
 
 // Realistic appearances per material class. Aluminium colour and roughness come from Gabriel's
 // SolidWorks appearance "PX2 brushed plate aluminum.p2m" (col1 0.624 0.655 0.720, roughness 0.4).
@@ -164,6 +165,10 @@ export class LookManager {
     this.outlines = true; // TWIN-EDGE: on by default (?outlines=0, or More -> Outlines on the workstation)
     this.edgeGroup.visible = true;
     this.edgeMat = { onDark: edgeMaterial(EDGE_ON_DARK), onLight: edgeMaterial(EDGE_ON_LIGHT) };
+    // TOY-OUTLINE: the static parts' outlines in one draw (outline_merge.js); ?outlines=parts keeps one draw per part
+    this.outlineMerge = true;
+    this.merged = null; // { line, nodes: Set, key } of the current payload, or null
+    this._mergedMat = null;
     this.materialsCreated = 0;
     this._bgColor = new THREE.Color();
     this._selMat = null;
@@ -196,7 +201,8 @@ export class LookManager {
   }
 
   buildEdges(parts) {
-    for (const p of parts) {
+    for (let k = 0; k < parts.length; k++) {
+      const p = parts[k];
       const g = p.mesh.geometry;
       if (!g.boundingSphere) g.computeBoundingSphere();
       const eg = new THREE.BufferGeometry();
@@ -207,6 +213,7 @@ export class LookManager {
       line.matrixAutoUpdate = false;
       line.matrix.copy(p.mesh.matrixWorld);
       line.userData.partNode = p.node;
+      line.userData.slot = k; // TOY-OUTLINE: the part's index in the merged outlines' state array
       p.edges = line;
       this.edgeGroup.add(line);
     }
@@ -217,10 +224,66 @@ export class LookManager {
     this.edgeGroup.visible = this.outlines;
   }
 
+  // TOY-OUTLINE: draw the outlines of each group (outline_merge.js outlineGroups: the parts static over the payload,
+  // and each moving rigid body's parts) from one merged geometry, built once per payload (kept when the next payload
+  // has the same groups). The parts' own LineSegments stay (state, checks) on a layer the camera does not draw.
+  // Returns true when the geometry was rebuilt.
+  mergeOutlines(parts, groups) {
+    const want = [{ key: "static", nodes: groups.static, body: false }, ...groups.bodies.map((g) => ({ ...g, body: true }))].filter((g) => g.nodes.size);
+    const key = want.map((g) => `${g.key}:${[...g.nodes].sort().join("|")}`).join("\n");
+    if (this.merged && this.merged.key === key && this.merged.parts === parts) return false;
+    for (const g of this.merged?.groups || []) {
+      this.edgeGroup.remove(g.line);
+      g.line.geometry.dispose();
+    }
+    this.merged = null;
+    for (const p of parts) if (p.edges) p.edges.userData.merged = null;
+    if (want.length) {
+      if (!this._mergedMat || this._mergedMat.userData.outlineState.length < 4 * Math.ceil(parts.length / 4)) {
+        this._mergedMat?.dispose();
+        this._mergedMat = mergedOutlineMaterial(parts.length, this.edgeMat.onDark, this.edgeMat.onLight, EDGE_PULL);
+      }
+      const out = [];
+      for (const g of want) {
+        const line = new THREE.LineSegments(mergedOutlineGeometry(parts, g.nodes), this._mergedMat);
+        line.name = `edges-merged:${g.key}`;
+        line.matrixAutoUpdate = false;
+        line.userData.mergedOutlines = g.key;
+        const members = parts.filter((p) => g.nodes.has(p.node));
+        const entry = { key: g.key, line, nodes: g.nodes, body: g.body, src: g.body ? members[0].mesh : null };
+        for (const p of members) p.edges.userData.merged = entry;
+        out.push(entry);
+      }
+      this.merged = { groups: out, key, parts, nodes: new Set(want.flatMap((g) => [...g.nodes])) };
+    }
+    this._placeMerged();
+    return true;
+  }
+
+  setOutlineMerge(on) {
+    this.outlineMerge = !!on;
+    this._placeMerged();
+  }
+
+  _placeMerged() {
+    const m = this.merged;
+    const active = !!(m && this.outlineMerge);
+    for (const g of m?.groups || []) {
+      if (active && g.line.parent !== this.edgeGroup) this.edgeGroup.add(g.line);
+      if (!active && g.line.parent) this.edgeGroup.remove(g.line);
+    }
+    for (const p of m ? m.parts : []) if (p.edges && (!active || !p.edges.userData.merged)) p.edges.layers.set(0);
+  }
+
   // Before every render: an outline shows with its part (hidden parts, cut-aways, parts replaced by a string tube) and
   // takes the line colour that contrasts with the colour the part has now (the effort colours change per sample).
+  // TOY-OUTLINE: a merged part's visible + dark / light becomes its value in the merged state array (a uniform: no
+  // upload); a merged part that is not where its group draws it (a static part away from its CAD pose, a body part
+  // away from its body's matrix: a later mode moved it) falls back to its own outline.
   syncOutlines(parts) {
     if (!this.outlines) return;
+    const st = this.merged && this.outlineMerge ? this._mergedMat.userData.outlineState : null;
+    if (st) for (const g of this.merged.groups) if (g.body) g.line.matrix.copy(g.src.matrix); // a body: its parts' matrix
     for (const p of parts) {
       const e = p.edges;
       if (!e) continue;
@@ -230,6 +293,13 @@ export class LookManager {
       const c = p.mesh.material.color;
       const lum = typeof uLum === "number" ? uLum : 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
       e.material = lum < EDGE_SPLIT_LUM ? this.edgeMat.onDark : this.edgeMat.onLight;
+      const g = e.userData.merged;
+      if (st && g) {
+        const inMerge = g.body ? sameMatrix(p.mesh.matrix, g.line.matrix) : nearIdentity(p.mesh.matrix);
+        st[e.userData.slot] = inMerge && e.visible ? (e.material === this.edgeMat.onDark ? 1 : 2) : 0;
+        const mask = inMerge ? 1 << OUTLINE_LAYER : 1;
+        if (e.layers.mask !== mask) e.layers.mask = mask;
+      }
     }
   }
 

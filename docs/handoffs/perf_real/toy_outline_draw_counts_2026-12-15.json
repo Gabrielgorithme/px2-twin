@@ -1,0 +1,124 @@
+{
+ "desktop/per_part": {
+  "colours_off": 513,
+  "effort": 513,
+  "fe_stress": 517,
+  "fe_synthetic": 513,
+  "orbit": 522,
+  "orbit_draw_calls_per_step_shadows_on": null,
+  "split": {
+   "main_pass_calls": 522,
+   "meshes_calls": 295,
+   "outlines_calls": 227,
+   "outline_parts": 227
+  },
+  "gl_uploads_fe_stress": {
+   "bufferData": 7,
+   "bufferSubData": 34.8,
+   "texImage2D": 0,
+   "texSubImage2D": 0,
+   "texStorage2D": 0,
+   "compileShader": 0
+  },
+  "whole_step_median_ms": {
+   "colours_off": 129.5,
+   "effort": 230.7,
+   "fe_stress": 251.2,
+   "fe_synthetic": 223.1,
+   "orbit": 81.1
+  },
+  "draw_render_median_ms": {
+   "colours_off": 6.7,
+   "effort": 7.6,
+   "fe_stress": 8,
+   "fe_synthetic": 8.5,
+   "orbit": 7.1
+  }
+ },
+ "desktop/merged": {
+  "colours_off": 305,
+  "effort": 305,
+  "fe_stress": 309,
+  "fe_synthetic": 305,
+  "orbit": 314,
+  "orbit_draw_calls_per_step_shadows_on": null,
+  "split": {
+   "main_pass_calls": 314,
+   "meshes_calls": 295,
+   "outlines_calls": 19,
+   "outline_parts": 227
+  },
+  "gl_uploads_fe_stress": {
+   "bufferData": 7,
+   "bufferSubData": 34.8,
+   "texImage2D": 0,
+   "texSubImage2D": 0,
+   "texStorage2D": 0,
+   "compileShader": 0
+  },
+  "whole_step_median_ms": {
+   "colours_off": 123.5,
+   "effort": 228.2,
+   "fe_stress": 249,
+   "fe_synthetic": 212.9,
+   "orbit": 87.3
+  },
+  "draw_render_median_ms": {
+   "colours_off": 5.6,
+   "effort": 7.1,
+   "fe_stress": 7,
+   "fe_synthetic": 6.9,
+   "orbit": 6.2
+  }
+ },
+ "phone/per_part": {
+  "effort": 513,
+  "fe_stress": 517,
+  "orbit": 521,
+  "orbit_draw_calls_per_step_shadows_on": 522,
+  "split": null,
+  "gl_uploads_fe_stress": {
+   "bufferData": 8.4,
+   "bufferSubData": 34.4,
+   "texImage2D": 0,
+   "texSubImage2D": 0,
+   "texStorage2D": 0,
+   "compileShader": 0
+  },
+  "whole_step_median_ms": {
+   "effort": 324.6,
+   "fe_stress": 344.8,
+   "orbit": 242.8
+  },
+  "draw_render_median_ms": {
+   "effort": 8.7,
+   "fe_stress": 10.3,
+   "orbit": 7.3
+  }
+ },
+ "phone/merged": {
+  "effort": 305,
+  "fe_stress": 309,
+  "orbit": 313,
+  "orbit_draw_calls_per_step_shadows_on": 314,
+  "split": null,
+  "gl_uploads_fe_stress": {
+   "bufferData": 8.4,
+   "bufferSubData": 34.4,
+   "texImage2D": 0,
+   "texSubImage2D": 0,
+   "texStorage2D": 0,
+   "compileShader": 0
+  },
+  "whole_step_median_ms": {
+   "effort": 313.1,
+   "fe_stress": 333.2,
+   "orbit": 240
+  },
+  "draw_render_median_ms": {
+   "effort": 7.6,
+   "fe_stress": 7,
+   "orbit": 5.8
+  }
+ }
+}

@@ -1990,6 +1990,87 @@ def T79_workers_live_raises_and_lowers_the_worker_count_without_a_restart():
         out_f.close()
 
 
+PT_TESTS = {
+    # burns CPU for 9 s, silent: past a 4-5 s deadline only the CPU says it is working
+    "test_busy.py": "import time\ndef test_busy():\n    t = time.time()\n    while time.time() - t < 9:\n"
+                    "        sum(range(20000))\n",
+    "test_spin.py": "def test_spin():\n    while True:\n        sum(range(20000))\n",
+    "test_hang.py": "import time\ndef test_hang():\n    time.sleep(120)\n",
+}
+
+
+def pt_unit(name: str, test_file: str, **settings):
+    """run_targeted on one stand-in test with deadlines of seconds; returns (result, wall s, tail, log, records)."""
+    r2, d = fast_unit(name)
+    wt = os.path.join(d, "w1")
+    os.makedirs(os.path.join(wt, "tests"))
+    open(os.path.join(wt, "tests", test_file), "w", newline="\n").write(PT_TESTS[test_file])
+    s = dict(r2.DEFAULTS, python=PY, omp_threads=1, suite_shards=1, **settings)
+    import contextlib, io
+    out = io.StringIO()
+    t0 = time.time()
+    with contextlib.redirect_stdout(out):
+        res, _, tail = r2.run_targeted(s, wt, f"tests/{test_file}", 4)
+    wall = time.time() - t0
+    path = os.path.join(r2.STATE, "load_sensitive.jsonl")
+    recs = [json.loads(l) for l in open(path)] if os.path.exists(path) else []
+    return res, wall, tail, out.getvalue(), recs
+
+
+PT_ON = dict(progress_timeout=True, progress_timeout_slice_s=3, progress_timeout_idle_s=4, progress_timeout_cpu_s=0.5)
+
+
+@test
+def T80_a_test_still_burning_cpu_at_the_deadline_is_extended_and_finishes():
+    # idle 30 s here: with Defender busy, pytest's start-up can wait tens of seconds on file scans with no CPU of
+    # its own (measured 12-15: 74 s, 0.9 s CPU). The window must outlast that for the burner to be seen.
+    res, wall, tail, log, recs = pt_unit("t80", "test_busy.py", **dict(PT_ON, progress_timeout_max_factor=20,
+                                                                       progress_timeout_idle_s=30))
+    assert res == "pass", (res, tail[-600:], log)
+    assert wall > 4 and re.search(r"timeout extended: targeted tests in w1 still progressing \(cpu \+[\d.]+ s, "
+                                  r"output \+\d+ B\), now \d+ s of 80", log), (wall, log)
+    assert "finished" in log and "thanks to the extension" in log, log
+    assert len(recs) == 1 and recs[0]["where"] == "w1" and recs[0]["first"] == "timeout", recs
+    assert recs[0]["tests"] == ["tests/test_busy.py"] and recs[0]["extended_s"] > 0 and recs[0]["rc"] == 0, recs
+
+
+@test
+def T81_a_test_silent_past_the_deadline_is_killed_after_the_idle_window_as_a_real_timeout():
+    res, wall, tail, log, recs = pt_unit("t81", "test_hang.py", progress_timeout_max_factor=20, **PT_ON)
+    assert res == "timeout", (res, log)
+    assert re.search(r"targeted tests in w1 hung: no CPU or output for \d+ s", log), log
+    assert "hung: no CPU or output" in tail, ("the verdict says why", tail[-400:])
+    assert wall < 60 and not recs, (wall, recs)
+
+
+@test
+def T82_a_test_progressing_forever_is_killed_at_the_cap():
+    # run_proc itself with a plain `python -c` spinner (starts in a second, unlike pytest on a busy PC)
+    r2, d = fast_unit("t82")
+    s = dict(r2.DEFAULTS, **dict(PT_ON, progress_timeout_max_factor=3, progress_timeout_idle_s=10))
+    import contextlib, io
+    out = io.StringIO()
+    t0 = time.time()
+    with contextlib.redirect_stdout(out):
+        rc, _, err, flag = r2.run_proc([PY, "-c", "while True: sum(range(20000))"], d, 4,
+                                       extend=r2.progress_watch(s, "targeted tests in t82", d, ["tests/test_spin.py"]))
+    wall, log = time.time() - t0, out.getvalue()
+    assert flag == "timeout" and rc == 124, (flag, rc, log)
+    assert "timeout extended:" in log and re.search(r"timeout at the cap: targeted tests in t82 still progressing at "
+                                                    r"\d+ s of 12 s \(3 x 4 s\), killed", log), log
+    assert "timeout at the cap" in err, "the verdict says why"
+    assert 12 <= wall < 60 and not os.path.exists(os.path.join(r2.STATE, "load_sensitive.jsonl")), wall
+
+
+@test
+def T83_without_the_setting_a_test_is_killed_at_the_deadline():
+    res, wall, tail, log, recs = pt_unit("t83", "test_spin.py")
+    assert res == "timeout" and wall < 30, (res, wall, log)     # 4 s, plus taskkill on a busy PC
+    assert "extended" not in log and "hung" not in log and "cap" not in log and not recs, (log, recs)
+    r2, _ = fast_unit("t83b")
+    assert r2.progress_watch(dict(r2.DEFAULTS), "x", "w1") is None, "off by default"
+
+
 def main() -> int:
     want =[a.upper() for a in sys.argv[1:]]
     failed = []

@@ -1,4 +1,4 @@
-# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, safety bolt SAFE-SOURCE 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14)
+# PX2 Prototype 2: hardware shopping list (HW-BUY 2026-12-14, second pass HW-BUY2 2026-12-14, AliExpress check HW-BUY3 2026-12-14, trigger review check TRIG-REVIEW-CHK 2026-12-14, safety bolt SAFE-SOURCE 2026-12-14, build-readiness paper items BOW-PAPER 2026-12-14, cam bearings HW-LIST4 2026-12-15)
 
 Research only. Nothing was bought, put in a cart or signed into. Same rows as `shopping_list.csv`, which also has the
 full spec, the requirement from the sims, the search term and, for every line, `in_totals` and `second_pass_change`.
@@ -14,6 +14,23 @@ Not on this list (machined by Gabriel or in the quote pack): the D2 nut (already
 stop bolt, release block (7075, milled), eccentric bushes, every aluminium part, the iglidur W300 sliders, limbs,
 strings, TPU cushions, the limb-clamp spacers (now black POM from your scrap, P31). Parts you already have are listed
 under "Already on hand" (no cost).
+
+## What changed for the cams (HW-LIST4, 12-15)
+
+Nothing from this run is machined yet: the HK0608s in your old prototypes stay there, so the new cams need new ones.
+- **P30 cam bearing HK0608 is now a purchase, in order D:** you asked for Koyo (JTEKT) HK0608 (C0 1.95 kN, +18 % over
+  INA, same 6 x 10 x 8). **No Koyo can be bought from your sources** (12-15): Amazon.fr could not be read and no Koyo
+  HK0608 shows in search results; AliExpress has no Koyo HK0608, only unbranded HK-series lots (fakes likely, not
+  taken); 123roulement lists the JTEKT part on quote only; no European shop with stock found. **Fallback bought: SKF
+  HK 0608, 4 (2 + 2 spares), 10.24 € each = 40.96 €** at 123roulement (seen 12-14, 15 in stock). SKF rates it C0 1.73
+  kN (+5 % over INA). **Ask 123roulement for a quote on HK0608-JTEKT in the same order**: if it comes at a fair price,
+  take the Koyo instead (a bearing dealer, so genuine: high confidence).
+- **P17 cam axle is now the NRB 6 x 25 needle roller** (your 12-14 correction), in order D with P10 and P27, 4 (2 + 2
+  spares), price not read. It must not be longer than about 25.1 (the axle end sits 0.1 mm from the clamp's blind-bore
+  floor): don't take a 6 x 25.8. The 6 x 26 dowel pack is out of order C: **77.25 → 66.76 €**.
+- Without the Ø6 pack, the AliExpress Starflash basket for order C (3 x 40 + 5 x 50) would be 63.66 €, 3.10 € under
+  order C, if the store charges one shipping. Order C is kept: the M2.5 rod (P29) is planned there and order C's
+  20.00 € shipping is itself assumed, so the gap is inside the uncertainty.
 
 ## What changed for the safety bolt (SAFE-SOURCE, 12-14)
 
@@ -79,13 +96,13 @@ cheapest basket that states hardness and m6 is 91.05 €, against 77.25 € (see
 | Order | Shop | What | Total TTC incl. shipping |
 |---|---|---|---|
 | B | Amazon.fr, one basket (several sellers) | springs, wire, Ø1, Ø1.5 and Ø2 dowels, Ø2 rod, drill, e-clips, threadlocker | **119.49 €** (free delivery on every line); + 16.67 € optional (P07, H01) |
-| C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3 dowel), 5 x 36, 6 x 26 | **77.25 €** (57.25 € items + 20.00 € shipping, assumed: the France rate is not published) |
-| D | 123roulement.com (France) | needle rollers Ø3 x 23.8 (P10, 6) and Ø3 x 9.8 (P27, 4), Loctite 641 10 ml (C01) | **needed, not counted**: prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each; shipping 5.49 € assumed |
+| C | Schraubenluchs.de (Germany) | hardened DIN 6325 / ISO 8734 dowel stock: 3 x 40 (every Ø3 dowel), 5 x 36 | **66.76 €** (46.76 € items + 20.00 € shipping, assumed: the France rate is not published) |
+| D | 123roulement.com (France) | cam bearings SKF HK 0608 (P30, 4; Koyo on quote), needle rollers Ø6 x 25 (P17, 4), Ø3 x 23.8 (P10, 6) and Ø3 x 9.8 (P27, 4), Loctite 641 10 ml (C01) | **needed, not counted**: cam bearings 40.96 € (seen 12-14), the other prices not read (the shop refuses automated reads); 641 about 14.20 € elsewhere, Ø1 needles there were 1.09 € each; shipping 5.49 € assumed |
 | out | being redesigned | sear roller needles and axle (P22, P23: SEAR-BEARING) | not counted |
 | not read | safety bolt stock | tube Ø4 x 1 E235+C (P28, shop to pick) and M2.5 threaded rod (P29, add to order C) | prices not read, not counted |
 | out | your screw kits | every screw, nut and washer (table "Screws from your kits") | not counted; "maybe" screws 61.57 € if your kits lack them |
 
-All orders: 119.49 + 77.25 = **196.74 €** (shipping on C assumed), plus order D and the safety bolt stock P28, P29 (not read).
+All orders: 119.49 + 66.76 = **186.25 €** (shipping on C assumed), plus order D (cam bearings 40.96 € of it) and the safety bolt stock P28, P29 (not read).
 
 Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.73 € for the three that can't be skipped.
 
@@ -96,7 +113,7 @@ Tools (separate list, `TOOLS_LIST.md`): unchanged, 158.19 € for all eight, 79.
 | S1 | P01 trigger return spring | De 4.0 long spring (spring steel) cut to a free length of about 31.5 (cut end ground flat), instead of a De 3.8 spring that isn't sold (Amazon.fr and AliExpress searched again 2026-12-14). **Accepted by force on a kitchen scale** (TRIG-REVIEW-CHK; replaces HW-BUY's count of n 17.5-25.9): 1.90-2.00 kg at L 24.66 and ≤ 2.68 kg at L 22.76 (procedure below the substitution table) | 18.6-19.6 N at L 24.66 (134-142 N·mm at rest): pull floor 15.04 N at 517 N μ 0.05 (twin, with the sear spring at 55 N·mm); the heavy end 19.6 N keeps the held trigger self-closing at the real 331 N latched load, μ 0.30 (twin −0.05° to −0.27° at 143.7 N·mm; the old 20.5 N end gave +0.01°, self-opening, audit round 1); ≤ 26.3 N at L 22.76: cocking balance ≥ 1.50 with the sear spring at 45 N·mm (TRIG-HW §4.2 rule); accepted pieces have n about 23.7-25.0, τ ≤ 0.39 Rm at L 21.87; solid ≤ 18.9 < 21.87 | Trigger halves: spring section of the channel 3.9 → 4.3 wide, 1.95 → 2.15 deep per half; walls 1.0 |
 | S2 | P02 sear spring | Stock 1.2 mm, 3-coil, 180° spring, OD 6 (Di 3.6 instead of 3.0), legs cut and re-bent **for 45-55 N·mm at latch** (TRIG-REVIEW-CHK; was 34.6), checked on a kitchen scale (S2 acceptance below) | rate −12.5 % (8.09 N·mm/°); with S1 accepted by force the cocking balance is ≥ 1.50 (TRIG-HW rule; at 34.6 N·mm it fell to 1.07 with a stiff S1, HW-BUY had judged 1.38 against "> 1"); wire ≤ 1066 MPa = 0.49 Rm; latch rows move ≤ 0.06 N (twin); safety tooth clearance 1.06 → 0.76 | SearSpring model only |
 | S3 | P03 bolt-hold spring | 2 coils hand-wound from Ø1.0 music wire instead of 3 coils | 3 coils are 4.0 long, the gap is 3.5; 2 coils: 66 N·mm on the stop, 108.8 at full lift, σ 1328 MPa = 0.60 Rm, lift push 3.1 → 3.7 N | BoltHoldSpring model only |
-| S4 | every dowel | one stock length per diameter, each dowel cut to size from its own stock piece (second pass): Ø2 from 2 x 25, Ø3 from 3 x 40 (P14 33 is 7 mm off), Ø5 from 5 x 36, Ø6 from 6 x 26, Ø1 and Ø1.5 from x 16. Abrasive cut-off wheel, face squared on a diamond plate, edge broken | strength unchanged: same diameter and the same hardened ground surface; only the end is cut | none |
+| S4 | every dowel | one stock length per diameter, each dowel cut to size from its own stock piece (second pass): Ø2 from 2 x 25, Ø3 from 3 x 40 (P14 33 is 7 mm off), Ø5 from 5 x 36, Ø1 and Ø1.5 from x 16. Abrasive cut-off wheel, face squared on a diamond plate, edge broken | strength unchanged: same diameter and the same hardened ground surface; only the end is cut | none |
 | S5 | P19 BoltHold pivot | soft Ø2 rod with a filed e-clip groove instead of a hardened dowel | carries under 4 N | none |
 | S6 | F02 / K02 BoltHold stop screw (from your kits, or the maybe list) | stainless cone-point M2x4 instead of 45H steel | it only sets the foot height against a dowel, under 4 N, locked with 243 | none |
 | S7 | F04 / K03-K08 M3 screws (from your kits) | M3x4 and M3x6 (one each) cut from kit M3x8; M3x25 cut from M3x30; M3x8 countersunk in grade 10.9 | the lock asks 12.9 only for the M4x12 countersunk (tensioner); M3 countersunk joints carry no quoted load case | none |
@@ -172,9 +189,9 @@ two showed 20 %. The shop does not publish a shipping rate for France (its table
 | P12 | Dowel 3 x 10 | Limb-tip cross pins, other 3x10s (the sear nose is now P27). | cut from the P14 stock (now hardened steel, 550-650 HV, instead of 1.4034 at 460-560 HV) | 4 / in P14 | with P14 | - | 0 |
 | P15 | Dowel 3 x 7.5 | Short Ø3 dowels. | cut from the P14 stock | 2 / in P14 | with P14 | - | 0 |
 | P16 | Dowel 5 x 33 | Rear carriage pin: carries the string load into the slider plates. | DIN 6325 / ISO 8734 5 m6 x 36, cut to 33 (S4) | 1 / 100 | [art. 60800340090-100](https://www.schraubenluchs.de/index.php?a=442939) | 100 | 10.94 |
-| P17 | Dowel 6 x 25 | The 6x25 dowels of the cams. | 6 m6 x 26, ground to 25 (S4) | 2 / 100 | [art. 60800340106-100](https://www.schraubenluchs.de/index.php?a=442955) | 100 | 10.49 |
 
-Items 35.82 + 10.94 + 10.49 = 57.25 €, + 20.00 € shipping (assumed) = **77.25 €**.
+Items 35.82 + 10.94 = 46.76 €, + 20.00 € shipping (assumed) = **66.76 €**. (The cam axle P17 moved to order D,
+HW-LIST4: it is an NRB 6 x 25 needle roller, not a dowel. The HW-BUY3 comparison below was made with the Ø6 pack in.)
 
 ### AliExpress checked first (HW-BUY3, 2026-12-14): order C stays
 
@@ -216,7 +233,7 @@ is too short to cut from its stock (the longest Ø3, 33, leaves 6 mm after the 1
 | 2 | 2 x 25, 10 pcs (Amazon) | 24 (4), 10 (1), 7 (1, pending) | 6 of 10 | 2 (the 24s are only ground 1 mm) | 14.80 → **7.40** |
 | 3 | 3 x 40, 500 pcs (Schraubenluchs) | 33 (2), 27 (1), 24 (3), 10 (5), 7.5 (2) | 13 of 500 | 13 | 56.93 (today 57.35) → **35.82** |
 | 5 | 5 x 36, 100 pcs (Schraubenluchs) | 33 (1) | 1 of 100 | 1 (or grind 3 mm) | 15.78 (Amazon.de) → **10.94** |
-| 6 | 6 x 26, 100 pcs (Schraubenluchs) | 25 (2) | 2 of 100 | 0 (grind 1 mm) | 10.40 → 10.49 |
+| 6 | none: the cam axles are NRB 6 x 25 needle rollers (P17, order D, HW-LIST4) | - | - | - | 10.40 → 0 |
 | | | | | **18 cuts** | **112.71 → 79.45** |
 
 Cheaper than the first pass for Ø2 and Ø3; Ø1, Ø1.5, Ø5 and Ø6 already had one length each. The Ø3 one-length option
@@ -234,16 +251,17 @@ basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Coli
 
 | ID | Part | Purpose and mechanism | Spec to buy | Qty need / buy | Link | Pack | Price TTC |
 |---|---|---|---|---|---|---|---|
+| P30 | **Cam bearing HK0608: SKF HK 0608 (fallback for Koyo)** | One pressed in each cam's Ø10 bore; the cam turns on its needles round the Ø6 needle-roller axle (P17). | Koyo (JTEKT) HK0608 wanted (C0 1.95 kN): ask the quote (ref HK0608-JTEKT). Bought: SKF HK 0608, 6 x 10 x 8, C0 1.73 kN. Static safety at the E37 154 gr shot (about 1.9 kN): Koyo 1.03, SKF 0.91 (Schaeffler asks 3); dry fire 0.43-0.54. Kept under the inspection rule below | 2 / 4 (2 spare) | [HK0608-SKF](https://www.123roulement.com/roulement-palier/roulement-aiguilles/douille/hk0608-skf) | per piece | 40.96 (4 x 10.24, seen 12-14) |
+| P17 | **Needle roller 6 x 25 (cam axle)** | Held in the two LimbClamp blind bores; the cam bearing rolls on it (its inner raceway). | ISO 3096 NRB 6 x 25 (your ref NRB-6X25), Ø6 0/−0.010, ≥ 58 HRC, used as bought; not longer than about 25.1 (no 6 x 25.8) | 2 / 4 (2 spare) | same page as P10 | per piece | not read |
 | P10 | Needle roller 3 x 23.8 | Pivot pins of the nut, sear and trigger, bonded into the plates; the parts turn on them. | ISO 3096 / DIN 5402-3 NRB-3X23.80, Ø3 0/−0.010, ≥ 58 HRC, used as bought | 3 / 6 | [aiguilles](https://www.123roulement.com/accessoire/bille-aiguille/aiguille) (listed as AIGUILLE NRB-3X23.80-INA) | per piece | not read |
 | P27 | Needle roller 3 x 9.8 | Sear nose dowel: the latch contact the nut's catch pushes on. Pressed into an R7 nose hole (sear drawing, follow-up); until that drawing note exists, use an m6 dowel from P14 | ISO 3096 NRB-3X9.80, Ø3 0/−0.010, ≥ 58 HRC | 1 / 4 | same page | per piece | not read |
-| P32 | Plain bush CuSn8 6/10 x 8 (optional) | Fallback for the HK0608 (P30) if the cam pivots get notchy: pressed into each cam's Ø10 bore instead of the needle bearing; the cam turns on the Ø6 dowel. | solid CuSn8 (not sintered, not wrapped), d 6 x D 10 x L 8; bearing margin 3.29 at a 154 gr shot E40 (3.45 at L 8.4, AS-SIZE-FE) | 2 / 2 | [bagues bronze](https://www.123roulement.com/accessoire/bague/bronze) | per piece | not read, not in the total (no 6 x 10 x 8 price found 12-14) |
+| P32 | Plain bush CuSn8 6/10 x 8 (optional) | Fallback for the HK0608 (P30) if the cam pivots get notchy: pressed into each cam's Ø10 bore instead of the needle bearing; the cam turns on the Ø6 needle-roller axle. | solid CuSn8 (not sintered, not wrapped), d 6 x D 10 x L 8; bearing margin 3.29 at a 154 gr shot E40 (3.45 at L 8.4, AS-SIZE-FE) | 2 / 2 | [bagues bronze](https://www.123roulement.com/accessoire/bague/bronze) | per piece | not read, not in the total (no 6 x 10 x 8 price found 12-14) |
 | C01 | Loctite 641 10 ml | Retains the pins in the plates; removable with a pin punch (S10) | medium-strength retaining compound | 1 / 1 | 123roulement / 123bearing list it; not found on Amazon.fr | 10 ml | not read (about 14.20 € at Klium.be, search result) |
 
 ## Already on hand (no cost, out of the totals)
 
 | ID | Part | Where | Status |
 |---|---|---|---|
-| P30 | Needle bearing **INA HK0608, 2 (you have them)** | One in each cam's Ø10 bore, on the Ø6 cam dowel (P17) | In the real cams; missing from the CAD (BOW-CAD inserts it). **Kept, with a failed check (BOW-PAPER, coordinator 12-14 under your hobby rule):** static safety 0.72-0.93 at a 154 gr shot (Schaeffler asks ≥ 3), about 1.40 at 250 gr, 0.41-0.46 in a dry fire, against INA's 1650 N rating: the rollers dent the pin a little at every shot. Nothing breaks; the cam pivot gets notchy. Inspection rule in the assembly notes; fallback P32 (optional). Spares only if you want them. |
 | P31 | **Black POM plate**, ≥ 6 mm (your scrap) | The 4 LimbClampSpacers, milled to the CAD outline and faced to the measured slot width (5.10 nominal) | Replaces PLA (BOW-PAPER): PLA crushes at a normal hand torque and softens at 55-60 °C; POM passes at 1.0 N·m on the clamp screws |
 
 ## Assembly notes (BOW-PAPER, 12-14)
@@ -260,13 +278,14 @@ basket. The Ø1 needles of P23 were 1.09 € each there; shipping 5.49 € (Coli
 - **Limb-clamp M4 x 14 (8, two per clamp, through the black POM spacers):** 1.0 N·m, then re-tighten to 1.0 N·m once
   after the first shooting session (POM settles). Not more: at a full M4 hand torque the spacer sees up to 76 MPa.
   Without a torque driver, 1.0 N·m is about 1.5 kg pulled at the end of the long arm (70 mm) of the 3 mm hex key.
-- **Cam bearings HK0608:** already pressed in the cams. Before fitting the cam dowel (P17, 6 m6), slide it through the
-  bearing by hand: it should turn freely with no play you can feel. If it binds (an m6 pin can meet the bearing's
-  tightest bore, -0.002 mm), try the other dowels of the pack and keep the freest. **After each shooting session and
-  after any dry fire**, unload the bow and turn each cam by hand: it must turn smoothly. A notchy feel means dented
-  rollers and pin (every shot loads the bearing above its static rating, S0 0.72-0.93, and a dry fire to 0.41; it is
-  kept under this inspection rule, BOW-PAPER): turn the 6 mm dowel a quarter
-  turn (fresh raceway) or replace it. If it comes back notchy quickly, swap to the CuSn8 bush (P32, optional).
+- **Cam bearings HK0608 (P30):** press one into each new cam's Ø10 bore, stamped end against a stepped press pin,
+  flush with or just under the hub face (the cam has only 0.4 mm to the clamp each side). Then slide the needle-roller
+  axle (P17, NRB 6 x 25) through by hand: it should turn freely with no play you can feel; if it binds, try another
+  axle. **After each shooting session and after any dry fire**, unload the bow and turn each cam by hand: it must turn
+  smoothly. A notchy feel means dented needles and axle (every shot loads the bearing near or above its static
+  rating: about 0.91 SKF / 1.03 Koyo at the E37 shot, 0.43-0.54 in a dry fire, against the 3 Schaeffler asks; kept
+  under this inspection rule, BOW-PAPER): turn the 6 mm needle-roller axle a quarter turn (fresh raceway) or replace
+  it, and replace the cup from the spares. If it comes back notchy quickly, swap to the CuSn8 bush (P32, optional).
 
 ## Being redesigned for stock hardware (out of the totals)
 

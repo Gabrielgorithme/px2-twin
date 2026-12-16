@@ -41,6 +41,13 @@ Frame B, mm, N, MPa. Hand checks only, no FE and no CAD change. Script `docs/bow
 
 ## 1. HK0608 (INA) in the cam
 
+**Correction (12-14, applied in the list by HW-LIST4 on 12-15).** The cam axles are NRB 6 x 25 needle rollers
+(Gabriel), not ISO 8734 dowels, so the 0.48-0.68 "on the dowel" figures below do not apply. At the E37 design case
+with today's FE-1212 load (about 1.9 kN per cam) the INA HK0608 is at about 0.87, the SKF HK 0608 at about 0.91 and the
+Koyo HK0608 at about 1.03 (docs/reviews/CAM_BEARING_2026-12-14.md). P30 "HK0608 INA, 2 (you have them), no cost" is now a
+purchase: Koyo (JTEKT) HK0608 wanted, SKF HK 0608 bought as the fallback (Koyo is on quote only), 4 with spares, order D.
+In the inspection rule, "turn the 6 mm dowel" now reads "turn the 6 mm needle-roller axle".
+
 ### 1.1 Data (`assumed`, catalogue)
 INA HK0608(-B): Fw 6, D 10, C 8, open ends, C0r 1650 N, Cr 2030 N, fatigue limit load 184 N (RS Components 137-1579,
 a listing of the INA part; an INA/Schaeffler data page was not read). For comparison, SKF's HK 0608 is listed at 1730 N.

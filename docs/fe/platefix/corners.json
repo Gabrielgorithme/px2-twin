@@ -1,0 +1,241 @@
+{
+ "task": "PLATE-FIX",
+ "slider": {
+  "r0p75": {
+   "fe_key": "4bd9a0ac19032e10",
+   "step": "docs/fe/inputs/platefix/PlateSliderV3_M_CARW_r0p75.step",
+   "n_nodes": 80729,
+   "peak_vm_MPa": 346.95,
+   "peak_at_B": [
+    4.024,
+    -8.081,
+    9.951
+   ],
+   "converged": true,
+   "change_pct": 4.962307895423842,
+   "convergence": "+5.0 % from local h 0.25 to 0.125 mm -> converged",
+   "peaks_by_pass": [
+    329.71,
+    329.73,
+    346.95
+   ],
+   "global_max_vm_MPa": 346.95,
+   "global_max_at_B": [
+    4.024,
+    -8.081,
+    9.951
+   ],
+   "window_corner_1p5mm": {
+    "vm_MPa": 346.95,
+    "p95_vm_MPa": 236.31,
+    "mean_vm_MPa": 152.21,
+    "at_B": [
+     4.024,
+     -8.081,
+     9.951
+    ],
+    "n_nodes": 6512
+   },
+   "lane_window_corner": {
+    "vm_MPa": 346.95,
+    "p95_vm_MPa": 218.2,
+    "mean_vm_MPa": 99.75,
+    "at_B": [
+     4.024,
+     -8.081,
+     9.951
+    ],
+    "n_nodes": 13487
+   },
+   "notch_r15_seat": {
+    "vm_MPa": 181.93,
+    "p95_vm_MPa": 100.33,
+    "mean_vm_MPa": 50.92,
+    "at_B": [
+     -2.498,
+     -5.919,
+     18.459
+    ],
+    "n_nodes": 8214
+   },
+   "eq": 2e-05
+  },
+  "r0p5": {
+   "fe_key": "126cfe8b827797a1",
+   "step": "docs/fe/inputs/platefix/PlateSliderV3_M_CARW_r0p5.step",
+   "n_nodes": 81880,
+   "peak_vm_MPa": 395.78,
+   "peak_at_B": [
+    3.943,
+    -8.082,
+    10.156
+   ],
+   "converged": false,
+   "change_pct": 8.014749286639768,
+   "convergence": "+8.0 % from local h 0.25 to 0.125 mm -> NOT converged (over 5 %): a sharp corner (singular), or set a smaller h_peak",
+   "peaks_by_pass": [
+    364.06,
+    364.06,
+    395.78
+   ],
+   "global_max_vm_MPa": 395.78,
+   "global_max_at_B": [
+    3.943,
+    -8.082,
+    10.156
+   ],
+   "window_corner_1p5mm": {
+    "vm_MPa": 395.78,
+    "p95_vm_MPa": 241.62,
+    "mean_vm_MPa": 154.3,
+    "at_B": [
+     3.943,
+     -8.082,
+     10.156
+    ],
+    "n_nodes": 6802
+   },
+   "lane_window_corner": {
+    "vm_MPa": 395.78,
+    "p95_vm_MPa": 222.74,
+    "mean_vm_MPa": 101.16,
+    "at_B": [
+     3.943,
+     -8.082,
+     10.156
+    ],
+    "n_nodes": 13712
+   },
+   "notch_r15_seat": {
+    "vm_MPa": 185.77,
+    "p95_vm_MPa": 100.26,
+    "mean_vm_MPa": 51.17,
+    "at_B": [
+     -2.498,
+     -5.919,
+     18.459
+    ],
+    "n_nodes": 8242
+   },
+   "eq": 2e-05
+  },
+  "r0p75_fine": {
+   "fe_key": "d1f2ad0c8d3f7db9",
+   "step": "docs/fe/inputs/platefix/PlateSliderV3_M_CARW_r0p75.step",
+   "n_nodes": 83961,
+   "peak_vm_MPa": 347.64,
+   "peak_at_B": [
+    4.076,
+    -8.08,
+    9.993
+   ],
+   "converged": true,
+   "change_pct": 0.8246941012520116,
+   "convergence": "+0.8 % from local h 0.125 to 0.0625 mm -> converged",
+   "peaks_by_pass": [
+    329.76,
+    344.78,
+    347.64
+   ],
+   "global_max_vm_MPa": 347.64,
+   "global_max_at_B": [
+    4.076,
+    -8.08,
+    9.993
+   ],
+   "window_corner_1p5mm": {
+    "vm_MPa": 347.64,
+    "p95_vm_MPa": 280.08,
+    "mean_vm_MPa": 177.84,
+    "at_B": [
+     4.076,
+     -8.08,
+     9.993
+    ],
+    "n_nodes": 9480
+   },
+   "lane_window_corner": {
+    "vm_MPa": 347.64,
+    "p95_vm_MPa": 252.91,
+    "mean_vm_MPa": 120.94,
+    "at_B": [
+     4.076,
+     -8.08,
+     9.993
+    ],
+    "n_nodes": 16343
+   },
+   "notch_r15_seat": {
+    "vm_MPa": 187.19,
+    "p95_vm_MPa": 101.05,
+    "mean_vm_MPa": 51.06,
+    "at_B": [
+     -2.448,
+     -5.955,
+     18.346
+    ],
+    "n_nodes": 8395
+   },
+   "eq": 2e-05
+  },
+  "r0p5_fine": {
+   "fe_key": "32b38a1ed40f374d",
+   "step": "docs/fe/inputs/platefix/PlateSliderV3_M_CARW_r0p5.step",
+   "n_nodes": 84569,
+   "peak_vm_MPa": 397.41,
+   "peak_at_B": [
+    3.933,
+    -8.084,
+    10.14
+   ],
+   "converged": true,
+   "change_pct": 2.5965991782956364,
+   "convergence": "+2.6 % from local h 0.125 to 0.0625 mm -> converged",
+   "peaks_by_pass": [
+    364.08,
+    387.09,
+    397.41
+   ],
+   "global_max_vm_MPa": 397.41,
+   "global_max_at_B": [
+    3.933,
+    -8.084,
+    10.14
+   ],
+   "window_corner_1p5mm": {
+    "vm_MPa": 397.41,
+    "p95_vm_MPa": 295.83,
+    "mean_vm_MPa": 182.56,
+    "at_B": [
+     3.933,
+     -8.084,
+     10.14
+    ],
+    "n_nodes": 9660
+   },
+   "lane_window_corner": {
+    "vm_MPa": 397.41,
+    "p95_vm_MPa": 261.23,
+    "mean_vm_MPa": 124.3,
+    "at_B": [
+     3.933,
+     -8.084,
+     10.14
+    ],
+    "n_nodes": 16128
+   },
+   "notch_r15_seat": {
+    "vm_MPa": 183.24,
+    "p95_vm_MPa": 100.08,
+    "mean_vm_MPa": 50.96,
+    "at_B": [
+     -2.498,
+     -5.919,
+     18.459
+    ],
+    "n_nodes": 8274
+   },
+   "eq": 2e-05
+  }
+ }
+}

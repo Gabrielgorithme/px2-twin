@@ -1,0 +1,138 @@
+{
+ "task": "PLATE-FIX",
+ "scan": {
+  "label": "simulated (FE-MOVE3 stations x each sample's solved loads, E35 timeline, share 0.5 bound; station mesh h 1.25 at the corner: coarse)",
+  "n_nodes_near": 309,
+  "n_samples": 168,
+  "worst": {
+   "i": 84,
+   "phase": "draw/draw",
+   "vm_MPa": 108.38,
+   "at": [
+    -3.52,
+    11.26,
+    -0.96
+   ],
+   "xR": -131.558,
+   "N1": 140.722,
+   "N2": 12.694,
+   "pivot_N_per_plate": 85.253,
+   "pivot_deg": 56.66,
+   "latched": null
+  },
+  "top5": [
+   {
+    "i": 84,
+    "phase": "draw/draw",
+    "vm_MPa": 108.38,
+    "at": [
+     -3.52,
+     11.26,
+     -0.96
+    ],
+    "xR": -131.558,
+    "N1": 140.722,
+    "N2": 12.694,
+    "pivot_N_per_plate": 85.253,
+    "pivot_deg": 56.66,
+    "latched": null
+   },
+   {
+    "i": 83,
+    "phase": "draw/draw",
+    "vm_MPa": 108.25,
+    "at": [
+     -3.52,
+     11.26,
+     -0.96
+    ],
+    "xR": -129.897,
+    "N1": 135.368,
+    "N2": 11.636,
+    "pivot_N_per_plate": 81.001,
+    "pivot_deg": 56.52,
+    "latched": null
+   },
+   {
+    "i": 85,
+    "phase": "draw/draw",
+    "vm_MPa": 108.19,
+    "at": [
+     -3.52,
+     11.26,
+     -0.96
+    ],
+    "xR": -133.22,
+    "N1": 146.191,
+    "N2": 13.699,
+    "pivot_N_per_plate": 89.624,
+    "pivot_deg": 56.76,
+    "latched": null
+   },
+   {
+    "i": 82,
+    "phase": "draw/draw",
+    "vm_MPa": 107.8,
+    "at": [
+     -3.52,
+     11.26,
+     -0.96
+    ],
+    "xR": -128.235,
+    "N1": 130.133,
+    "N2": 10.539,
+    "pivot_N_per_plate": 76.875,
+    "pivot_deg": 56.34,
+    "latched": null
+   },
+   {
+    "i": 86,
+    "phase": "draw/draw",
+    "vm_MPa": 107.65,
+    "at": [
+     -3.52,
+     11.26,
+     -0.96
+    ],
+    "xR": -134.881,
+    "N1": 151.777,
+    "N2": 14.63,
+    "pivot_N_per_plate": 94.11,
+    "pivot_deg": 56.82,
+    "latched": null
+   }
+  ]
+ },
+ "solve": {
+  "fe_key": "fba807e5d2d3abfd",
+  "sample": 84,
+  "n_nodes": 123901,
+  "peak_vm_MPa": 114.22,
+  "peak_at_B": [
+   -3.545,
+   11.586,
+   -0.898
+  ],
+  "converged": true,
+  "change_pct": 0.5144170199491522,
+  "convergence": "+0.5 % from local h 0.25 to 0.125 mm -> converged",
+  "peaks_by_pass": [
+   114.67,
+   113.63,
+   114.22
+  ],
+  "load": {
+   "xF": -111.55799999999999,
+   "N1": 140.722,
+   "xR": -131.558,
+   "N2": 12.694,
+   "pivot_xz_per_plate": [
+    46.85557632612106,
+    71.22239097465798
+   ],
+   "share": 0.5,
+   "mu": 0.2
+  },
+  "label": "simulated, E35 timeline sample (the twin's default), share 0.5 bound"
+ }
+}
