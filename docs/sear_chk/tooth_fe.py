@@ -37,10 +37,22 @@ W_LOADED = 6.35
 STATE = "600N_stiff_143.5"
 
 
-def centre_slab(gmsh, t=T_SLAB, tol=0.0003):
-    from shapely.geometry import Polygon
+def profile(variant="cad"):
+    """The centre plate's profile: 'cad' as drawn; 'full_tooth' = the CAD plate united with TRIG-STOPS2's own tooth
+    outline (stops2.json), its inside corners near the tooth closed at R0.75 (the 1.5 end mill): option T1."""
+    from shapely.geometry import Polygon, box
     p = json.loads((HERE / "cad_profiles.json").read_text())["plates"]["centre"]
-    g = Polygon(p["exterior"], p["holes"]).simplify(tol, preserve_topology=True)
+    g = Polygon(p["exterior"], p["holes"])
+    if variant == "full_tooth":
+        s2 = json.loads((ROOT / "docs" / "trig_stops2" / "stops2.json").read_text())
+        oc = Polygon(s2["tooth"]["centre"]["outline_B_latch_pose"]).buffer(0)
+        v = g.union(oc)
+        g = v.union(v.buffer(0.75, resolution=64).buffer(-0.75, resolution=64).intersection(box(-199.5, 10.5, -192.0, 21.0)))
+    return g
+
+
+def centre_slab(gmsh, t=T_SLAB, tol=0.0003, variant="cad"):
+    g = profile(variant).simplify(tol, preserve_topology=True)
     occ = gmsh.model.occ
 
     def loop(coords):
@@ -76,11 +88,14 @@ def loads():
                 F_lock_slab=Fl, T_lock_slab=T_l, per_mm_factor=1.0 / T_SLAB)
 
 
-def case(plane_strain=False, L=None):
+def case(plane_strain=False, L=None, variant="cad"):
     L = L or loads()
     t = T_SLAB
+    # the CAD runs held rotation with a node ON the pivot bore, whose dofs the cylindrical hold had already turned into
+    # radial: rotation was free (huge rigid turn, stresses unaffected: equilibrium 0.5 %). The variant holds it off the bore.
+    stab = ([PS[0], PS[1] + 1.5, t / 2], "x") if variant == "cad" else ([-200.6, 4.6, t / 2], "x")
     fix = [fe.fix(fe.cyl([PS[0], PS[1], 0.0], [0, 0, 1], 1.5, tol=0.02), "x", cyl=[[PS[0], PS[1], 0.0], [0, 0, 1]]),
-           fe.stabilize([PS[0], PS[1] + 1.5, t / 2], "x", label="tangential stabilizer"),
+           fe.stabilize(stab[0], stab[1], label="tangential stabilizer"),
            fe.fix(fe.plane("z", 0.0), "z")]
     if plane_strain:
         fix.append(fe.fix(fe.plane("z", t), "z"))
@@ -89,8 +104,11 @@ def case(plane_strain=False, L=None):
           fe.rot_inertia([PS[0], PS[1], 0.0], [0, 0, 1], L["T_dAlembert_slab"])]
     peak = [{"box": [[-199.2, 12.5, -1], [-192.4, 21.0, 1]]}, {"box": [[-199.2, 10.0, -1], [-197.2, 12.5, 1]]},
             {"box": [[-193.8, 10.0, -1], [-192.4, 12.5, 1]]}]
-    return dict(name="searchk_centre_" + ("pstrain" if plane_strain else "pstress"),
-                geometry={"py": "docs.sear_chk.tooth_fe:centre_slab", "cache_tag": "cad_1216_v2"},
+    geo = {"py": "docs.sear_chk.tooth_fe:centre_slab", "cache_tag": "cad_1216_v2"}
+    if variant != "cad":
+        geo["args"] = {"variant": variant}
+    return dict(name="searchk_centre_" + ("pstrain" if plane_strain else "pstress") + ("" if variant == "cad" else "_" + variant),
+                geometry=geo,
                 material={"E": 210000.0, "nu": 0.30, "Sy": 655.0}, h=0.2,
                 refine=[dict(at=[HOLLOW[0], HOLLOW[1], t / 2], r=4.6, h=0.12),
                         dict(at=[LIG[0], LIG[1], t / 2], r=0.4, h=0.04)],
@@ -102,23 +120,41 @@ def main():
     L = loads()
     print("loads per slab", json.dumps({k: (list(map(lambda v: round(v, 3), v)) if isinstance(v, tuple) else round(v, 3))
                                         for k, v in L.items()}), flush=True)
-    out = {"_labels": "geometry measured (CAD profile); loads simulated (ring law, CAD outline) / assumed (split, "
+    out = {"variants": {"cad": "as drawn", "full_tooth": "option T1: CAD plate + TRIG-STOPS2's tooth outline, inside "
+                        "corners closed at R0.75 (area %.3f mm2 vs %.3f)" % (profile("full_tooth").area, profile("cad").area)},
+           "_labels": "geometry measured (CAD profile); loads simulated (ring law, CAD outline) / assumed (split, "
                       "cosine law); stresses simulated (CalculiX, tools/fe)", "state": STATE, "slab_mm": T_SLAB,
            "loads": {k: (list(v) if isinstance(v, tuple) else v) for k, v in L.items()}, "runs": {}}
     import numpy as np
-    for ps in (False, True):
-        c = case(ps, L)
+    for ps, var in ((False, "cad"), (True, "cad"), (False, "full_tooth")):
+        c = case(ps, L, var)
         r = fe.solve(c, where=where)
         f = r.fields()
         X, vm = np.asarray(f["nodes"]), np.asarray(f["vm"])
         d = np.hypot(X[:, 0] - LIG[0], X[:, 1] - LIG[1])
         near = d < 0.35
         i = int(np.argmax(np.where(near, vm, -1)))
-        out["runs"][c["name"]] = {"key": r["key"], "peak_vm_MPa": r.peak_vm, "peak_at": r.peak_at,
+        St = np.asarray(f["stress"])
+        m = np.zeros(len(X), bool)
+        for b in c["peak_in"]:
+            (x0, y0, _), (x1, y1, _) = b["box"]
+            m |= (X[:, 0] >= x0) & (X[:, 0] <= x1) & (X[:, 1] >= y0) & (X[:, 1] <= y1)
+        M = np.zeros((len(St), 3, 3))
+        for a, (i_, j_) in enumerate(((0, 0), (1, 1), (2, 2), (0, 1), (1, 2), (0, 2))):
+            M[:, i_, j_] = M[:, j_, i_] = St[:, a]
+        ev = np.linalg.eigvalsh(M)
+        it = int(np.argmax(np.where(m, ev[:, 2], -1e9)))
+        ic = int(np.argmin(np.where(m, ev[:, 0], 1e9)))
+        out["runs"].setdefault(c["name"], {})
+        out["runs"][c["name"]].update({"tooth_max_tension_MPa": float(ev[it, 2]), "tooth_max_tension_at": X[it].tolist(),
+                                       "tooth_vm_at_max_tension_MPa": float(vm[it]),
+                                       "tooth_min_principal_MPa": float(ev[ic, 0]), "tooth_min_principal_at": X[ic].tolist(),
+                                       "ligament_max_principal_MPa": float(ev[i, 2])})
+        out["runs"][c["name"]].update({"key": r["key"], "peak_vm_MPa": r.peak_vm, "peak_at": r.peak_at,
                                   "converged": r.converged, "convergence": r["convergence"],
                                   "reaction_audit": r.reaction_audit, "warnings": r.warnings,
                                   "ligament_max_vm_MPa": float(vm[i]), "ligament_at": X[i].tolist(),
-                                  "body_max_vm_MPa": float(vm.max()), "body_max_at": X[int(np.argmax(vm))].tolist()}
+                                  "body_max_vm_MPa": float(vm.max()), "body_max_at": X[int(np.argmax(vm))].tolist()})
         print(c["name"], "peak", r.peak_vm, r.peak_at, "lig", round(float(vm[i]), 1), flush=True)
     (HERE / "tooth_fe.json").write_text(json.dumps(out, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
 

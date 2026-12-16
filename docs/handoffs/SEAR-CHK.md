@@ -24,10 +24,22 @@ Study only. No part, limit or test changed; Sear.SLDPRT was opened read-only and
   - It carries about 10 % more load, and it still passes (table below).
   - Nothing else on the sear changes. The old hole is simply not drilled.
   - The CAD is not changed here: that is a small CAD task once you agree.
-- **The tooth STOPS-CAD drew is smaller than the one TRIG-STOPS2 checked, and it still passes.**
-  - An FE of the real drawn shape gives **TOOTH408 MPa** at 408 N on the stiffest accepted sleeve, against the
-    734.5 MPa allowed at 25 000 cycles.
-  - At 600 N, once, it gives **TOOTH600 MPa** against the 655 MPa yield.
+- **The tooth STOPS-CAD drew passes in everyday use, but not at the 600 N design case on the stiffest sleeve you would
+  accept.**
+  - The tooth is the bump on the sear that lands on the rubber sleeve.
+  - Over its 25 000-shot life at 408 N the FE gives **TOOTH408 MPa**, against 734.5 allowed: it passes.
+  - With a sleeve printed from the stiffest reel bench test 0b accepts (143.5 MPa), one 600 N shot gives
+    **TOOTH600 MPa** at the small inside corner where the tooth meets the plate (R1.1), against the 655 MPa yield.
+    - That corner is squeezed, not pulled: the worst stretching stress is **TENS600 MPa**, about at yield.
+    - The rule counts any stress above yield, so this is a fail. It would show up as a local dent at that corner.
+  - On the softest accepted reel (54.3 MPa) it passes at 600 N: **FLOOR600 MPa**.
+  - TRIG-STOPS2's estimate (581 MPa) was a simple beam cut that left out that corner's stress concentration. The drawn
+    tooth is also a little smaller than the one it checked.
+  - **Two fixes, both with numbers in §4:**
+    - **T1:** draw the fuller tooth TRIG-STOPS2 allowed, with its inside corners at R0.75. FE: **T1600 MPa** at the
+      same 600 N case.
+    - **T2:** accept only reels up to **REELCAP MPa** in bench test 0b, so the sleeve is softer.
+  - My recommendation is in §4.
 - **New load on the lock pin.** Since SEAR-BUSH put the roller axle in the cheeks, the lock pin no longer carries the
   latch load (TRIG-CHK2's 812 N).
   - It now carries the stop impact instead: the sleeve stops the centre plate's tooth, and the lock pin hands the

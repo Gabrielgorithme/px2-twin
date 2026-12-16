@@ -32,6 +32,21 @@ def steel_25k(Su):
     return 2.0 / (1.0 / Sa + 1.0 / Su)
 
 
+def reel_sweep(Es=(54.3, 60.0, 65.0, 70.0, 75.0, 80.0, 90.7, 110.0, 143.5)):
+    """Sleeve force at 600 / 408 N against the reel's modulus (TRIG-STOPS2's law on the CAD outline, x the energy factor)."""
+    import sys
+    sys.path.insert(0, str(HERE))
+    import sear_chk as SC
+    R = SC.S2.ring()
+    B = [(SC.poly("cheek_m"), SC.G.W_CHEEK), (SC.poly("centre"), SC.G.W_CENTRE)]
+    fac = S["energy_factor_roller"]["energy_factor"]
+    rows = {}
+    for E in Es:
+        law = SC.S2.law(R, B, E)
+        rows[E] = {F: SC.S2.at_energy(law, SC.S2J["design_energy_J"][F] * fac).get("F_N") for F in ("408.0", "600.0")}
+    return rows
+
+
 def walls_at(pt, d=1.5):
     out = {}
     for n in ("centre", "cheek_m", "cheek_p"):
@@ -65,7 +80,21 @@ def main():
             states[key][nm] = {"pin_double_shear_MPa": round(F / (2 * math.pi * 0.75 ** 2), 1),
                                "bearing_cheek_MPa": round(F / 2 / (1.5 * 1.75), 1),
                                "bearing_centre_MPa": round(F / (1.5 * 7.0), 1)}
+    var = FE["runs"].get("searchk_centre_pstress_full_tooth")
+    for key, st in states.items():
+        k = st["F_centre_N"] / Fc_fe
+        st["tooth_FE_max_tension_MPa"] = round(run["tooth_max_tension_MPa"] * k, 1)
+        st["tooth_FE_min_principal_MPa"] = round(run["tooth_min_principal_MPa"] * k, 1)
+        if var:
+            st["optionT1_full_tooth_vm_MPa"] = round(var["peak_vm_MPa"] * k, 1)
+            st["optionT1_full_tooth_max_tension_MPa"] = round(var["tooth_max_tension_MPa"] * k, 1)
     out = {"_labels": __doc__.split("Labels: ")[1].strip(), "states": states}
+    sw = reel_sweep()
+    share = S["tooth_cutline"]["600N_stiff_143.5"]["CAD"]["share_centre"]
+    out["optionT2_reel_sweep"] = {str(E): {"F_600_N": v["600.0"], "F_408_N": v["408.0"],
+                                           "tooth_vm_600_MPa": round(run["peak_vm_MPa"] * share * v["600.0"] / Fc_fe, 1),
+                                           "tooth_vm_408_MPa": round(run["peak_vm_MPa"] * share * v["408.0"] / Fc_fe, 1)}
+                                  for E, v in sw.items()}
 
     # ---- the check table (4140 Q&T: Sy 655, 25 000 cycles R 0: 734.5), governing reel per row
     g4, g6 = states["408N_stiff_143.5"], states["600N_stiff_143.5"]
@@ -77,6 +106,22 @@ def main():
               round(g4["tooth_FE_plane_stress_MPa"] / A25, 3)])
     t.append(["tooth, FE peak (plane stress), 600 N stiff reel, once", g6["tooth_FE_plane_stress_MPa"], SY,
               round(g6["tooth_FE_plane_stress_MPa"] / SY, 3)])
+    t.append(["tooth, FE peak (plane strain bracket), 600 N stiff reel, once", g6["tooth_FE_plane_strain_MPa"], SY,
+              round(g6["tooth_FE_plane_strain_MPa"] / SY, 3)])
+    t.append(["tooth, FE largest tension (plane stress), 408 N stiff, 25 000 cycles", g4["tooth_FE_max_tension_MPa"], A25,
+              round(g4["tooth_FE_max_tension_MPa"] / A25, 3)])
+    t.append(["tooth, FE largest tension (plane stress), 600 N stiff, once", g6["tooth_FE_max_tension_MPa"], SY,
+              round(g6["tooth_FE_max_tension_MPa"] / SY, 3)])
+    f4, f6 = states["408N_floor_54.3"], states["600N_floor_54.3"]
+    t.append(["tooth, FE peak (plane stress), 600 N floor reel 54.3, once", f6["tooth_FE_plane_stress_MPa"], SY,
+              round(f6["tooth_FE_plane_stress_MPa"] / SY, 3)])
+    t.append(["lock-pin ligament today, FE (plane stress), 408 N stiff impact (information)", g4["ligament_today_FE_vm_MPa"], A25,
+              round(g4["ligament_today_FE_vm_MPa"] / A25, 3)])
+    if "optionT1_full_tooth_vm_MPa" in g6:
+        t.append(["option T1 (full tooth), FE peak, 600 N stiff, once", g6["optionT1_full_tooth_vm_MPa"], SY,
+                  round(g6["optionT1_full_tooth_vm_MPa"] / SY, 3)])
+        t.append(["option T1 (full tooth), FE peak, 408 N stiff, 25 000 cycles", g4["optionT1_full_tooth_vm_MPa"], A25,
+                  round(g4["optionT1_full_tooth_vm_MPa"] / A25, 3)])
     t.append(["lock pin, double shear, 408 N stiff, 25 000 cycles (today / option A)",
               "%s / %s" % (g4["today"]["pin_double_shear_MPa"], g4["optionA"]["pin_double_shear_MPa"]), round(PIN["shear_25k"], 1),
               round(g4["optionA"]["pin_double_shear_MPa"] / PIN["shear_25k"], 3)])
