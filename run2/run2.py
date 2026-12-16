@@ -121,6 +121,14 @@ DEFAULTS = {"max_workers": 2, "omp_threads": 4, "task_timeout_s": 5400, "audit_t
             # marks slow (PX2_SLOW_EXTRA). They still run in the background full suite and as a task's own targeted
             # tests. 0 = off. Refreshed at most every slow_refresh_s; never a test under slow_min_test_s.
             "merge_quick_budget_s": 0,
+            # Progress-aware test deadlines (coord/progress-timeout, 12-15). At a deadline the run sets on a test run
+            # (targeted, retry alone, affected / quick / full suite shards, collection, pre-warm), the process tree
+            # is not killed at once: if its CPU time grows by progress_timeout_cpu_s or its output grows within
+            # progress_timeout_idle_s, the deadline moves by progress_timeout_slice_s, up to
+            # progress_timeout_max_factor x the original budget; otherwise it is killed as a real (hung) timeout.
+            # Sessions are not concerned (they have task_ceiling_s / stall_s). False = killed at the deadline.
+            "progress_timeout": False, "progress_timeout_slice_s": 300, "progress_timeout_max_factor": 2.0,
+            "progress_timeout_idle_s": 180, "progress_timeout_cpu_s": 5.0,
             "slow_refresh_s": 1800,
             "slow_min_test_s": 15,
             "slow_never": [],       # node ids or test files the extra list never takes: they stay in the quick runs
@@ -304,17 +312,117 @@ def kill_tree(p: subprocess.Popen) -> None:
         pass
 
 
+def tree_cpu(pid: int) -> dict[int, float] | None:
+    """CPU seconds (user + system) of process `pid` and of each of its descendants, by pid (a venv python.exe and
+    headless browsers are children of the test process). psutil when the run's Python has it (the px2-twin venv
+    does), else Win32_Process through PowerShell; None when it cannot be read."""
+    try:
+        import psutil
+    except ImportError:
+        psutil = None
+    if psutil is not None:
+        try:
+            root = psutil.Process(pid)
+            procs = [root, *root.children(recursive=True)]
+        except psutil.Error:
+            return None
+        cpu: dict[int, float] = {}
+        for pr in procs:
+            try:
+                t = pr.cpu_times()
+                cpu[pr.pid] = float(t.user) + float(t.system)
+            except psutil.Error:
+                pass
+        return cpu
+    if os.name != "nt":
+        return None
+    try:
+        q = subprocess.run(["powershell", "-NoProfile", "-Command",
+                            "Get-CimInstance Win32_Process | ForEach-Object { \"$($_.ProcessId) $($_.ParentProcessId) "
+                            "$($_.KernelModeTime + $_.UserModeTime)\" }"],
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=30)
+        rows = [ln.split() for ln in q.stdout.splitlines()]
+        info = {int(r[0]): (int(r[1]), int(r[2]) / 1e7) for r in rows if len(r) == 3 and r[2].isdigit()}
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    if pid not in info:
+        return None
+    cpu, todo = {}, [pid]
+    while todo:
+        cur = todo.pop()
+        if cur in cpu:
+            continue
+        cpu[cur] = info[cur][1]
+        todo.extend(k for k, v in info.items() if v[0] == cur and k not in cpu)
+    return cpu
+
+
+def progress_watch(settings: dict, what: str, cwd: str, tests: list[str] | None = None, record: bool = True) -> dict | None:
+    """The `extend` argument of run_proc for a test run the run puts a deadline on: None when `progress_timeout` is
+    off or its max factor leaves no room (killed at the deadline, as before). `record`: a run finished thanks to an extension goes to
+    run2_state/load_sensitive.jsonl (test runs; not the pre-warm)."""
+    if not settings.get("progress_timeout") or float(settings.get("progress_timeout_max_factor") or 2.0) <= 1.0:
+        return None
+    return {"what": what, "where": os.path.basename(os.path.normpath(cwd)), "tests": list(tests or []), "record": record,
+            "slice": float(settings.get("progress_timeout_slice_s") or 300),
+            "factor": float(settings.get("progress_timeout_max_factor") or 2.0),
+            "idle": float(settings.get("progress_timeout_idle_s") or 180),
+            "cpu": float(settings.get("progress_timeout_cpu_s") or 5.0)}
+
+
 def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None,
-             progress=None, stall_s: float = 0) -> tuple[int, str, str, str]:
+             progress=None, stall_s: float = 0, extend: dict | None = None) -> tuple[int, str, str, str]:
     """Run to the end, to the time limit, to a stall or to STOP_NOW. Output goes to files, never to pipes, and the
     whole process tree is killed on the way out, so a grandchild can neither block us nor outlive the session.
     `progress()` returns the time of the last sign of life; with `stall_s`, a process silent that long is killed.
-    Returns (rc, stdout, stderr, flag) with flag in ok / timeout / stalled / stopped."""
+    `extend` (progress_watch): at the time limit the tree is watched instead of killed; CPU time up by extend["cpu"]
+    s or more output moves the limit by extend["slice"] s (at most extend["factor"] x timeout_s in all); nothing
+    for extend["idle"] s is a real timeout (hung). Returns (rc, stdout, stderr, flag) with flag in ok / timeout /
+    stalled / stopped."""
     kw = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
     with tempfile.TemporaryFile() as fo, tempfile.TemporaryFile() as fe:
         p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=fo, stderr=fe, env=env, **kw)
         t0, flag, last, checked = time.time(), "ok", time.time(), 0.0
         check_every = min(60.0, max(stall_s / 4, 1.0)) if stall_s else 0.0
+        limit, cap, watch, note = timeout_s, timeout_s * (extend["factor"] if extend else 1.0), None, ""
+        spared = False      # the tree outlived its limit because it was watched or extended
+
+        def out_size() -> int:
+            return os.fstat(fo.fileno()).st_size + os.fstat(fe.fileno()).st_size
+
+        def keep_going(now: float) -> bool:
+            """At or past the limit: True while the tree is being watched or was given more time."""
+            nonlocal limit, watch, note, spared
+            el = now - t0
+            cpu = tree_cpu(p.pid) or {}
+            if watch is None and el < cap:      # the deadline: a baseline, then watch
+                watch = {"t": now, "prev": cpu, "gain": 0.0, "out": out_size()}
+                spared = True
+                return True
+            grew = 0
+            if watch is not None:
+                watch["gain"] += sum(max(0.0, v - watch["prev"].get(k, 0.0)) for k, v in cpu.items())
+                watch["prev"] = {**watch["prev"], **cpu}
+                grew = out_size() - watch["out"]
+            moving = watch is None or watch["gain"] >= extend["cpu"] or grew > 0
+            if el >= cap:
+                how = ("still progressing" if moving else
+                       f"watched {now - watch['t']:.0f} s with no progress yet")
+                note = (f"timeout at the cap: {extend['what']} {how} at {el:.0f} s of {cap:.0f} s "
+                        f"({extend['factor']:g} x {timeout_s:.0f} s), killed")
+                return False
+            if moving:
+                limit = min(el + extend["slice"], cap)
+                say(f"timeout extended: {extend['what']} still progressing (cpu +{watch['gain']:.1f} s, output "
+                    f"+{grew} B), now {limit:.0f} s of {cap:.0f}")
+                watch = None
+                return True
+            if now - watch["t"] >= extend["idle"]:
+                note = (f"timeout: {extend['what']} hung: no CPU or output for {now - watch['t']:.0f} s "
+                        f"(cpu +{watch['gain']:.1f} s), killed at {el:.0f} s")
+                return False
+            return True
+
         while True:
             try:
                 p.wait(timeout=2)
@@ -327,7 +435,7 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
                         last = max(last, float(progress() or 0.0))
                     except Exception:
                         last = now          # a broken probe never kills a session
-                if now - t0 > timeout_s:
+                if now - t0 > limit and not (extend and keep_going(now)):
                     flag = "timeout"
                 elif stall_s and progress and now - last > stall_s:
                     flag = "stalled"
@@ -340,6 +448,21 @@ def run_proc(cmd: list[str], cwd: str, timeout_s: float, env: dict | None = None
         fo.seek(0)
         fe.seek(0)
         out, err = fo.read().decode("utf-8", "replace"), fe.read().decode("utf-8", "replace")
+    over = time.time() - t0 - timeout_s
+    if note:
+        say(note)
+        err += f"\n[run2] {note}\n"
+    elif extend and flag == "ok" and spared:
+        say(f"{extend['what']}: finished {over:.0f} s past its {timeout_s:.0f} s limit thanks to the extension "
+            f"(rc {p.returncode})")
+        if extend.get("record"):
+            try:
+                with open(os.path.join(STATE, "load_sensitive.jsonl"), "a", encoding="utf-8", newline="\n") as f:
+                    f.write(json.dumps({"t": now_iso(), "where": extend["where"], "first": "timeout",
+                                        "tests": extend["tests"], "extended_s": round(over, 1),
+                                        "rc": p.returncode}) + "\n")
+            except OSError:
+                pass
     rc = p.returncode if flag == "ok" else (125 if flag == "stopped" else 124)
     return (rc if rc is not None else 1), out, err, flag
 
@@ -1337,8 +1460,11 @@ def run_tests(settings: dict, cwd: str, tests: str | None, timeout_s: int,
                 return done[0], round(time.time() - t0, 1), done[1]
         cmd_files = only_files if only_files is not None else tlist
         mk = ["-m", marker] if marker else []
+        what = (f"targeted tests in {os.path.basename(os.path.normpath(cwd))}" if only_files is None and tests
+                else f"test run in {os.path.basename(os.path.normpath(cwd))}")
         rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", *mk, *cmd_files], cwd,
-                                      max(t1 + timeout_s - time.time(), 1), compute_env(settings))
+                                      max(t1 + timeout_s - time.time(), 1), compute_env(settings),
+                                      extend=progress_watch(settings, what, cwd, cmd_files))
     res = flag if flag != "ok" else ("pass" if rc == 0 or (marker and rc == 5) else "fail")
     return res, round(time.time() - t0, 1), (out + err)[-1500:] if res == "pass" else _failed_tests_tail(out + err)
 
@@ -1368,7 +1494,9 @@ def run_targeted(settings: dict, cwd: str, tests: str, timeout_s: int) -> tuple[
     with _Wanted(TEST_LOCK):
         with TARGETED_LOCK:
             rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "-q", "-p", "no:cacheprovider", *again],
-                                          cwd, timeout_s, compute_env(settings))
+                                          cwd, timeout_s, compute_env(settings), extend=progress_watch(
+                                              settings, f"targeted retry alone in {os.path.basename(os.path.normpath(cwd))}",
+                                              cwd, again))
     res2 = flag if flag != "ok" else ("pass" if rc == 0 else "fail")
     secs = round(secs + time.time() - t0, 1)
     where = os.path.basename(cwd)
@@ -1653,7 +1781,8 @@ def prewarm_builds(settings: dict, cwd: str, env: dict, deadline: float) -> tupl
     if not builds or limit <= 5:
         return "skipped", 0.0, ""
     t0 = time.time()
-    rc, out, err, flag = run_proc([settings["python"], "-c", PREWARM_SCRIPT, *builds], cwd, limit, env)
+    rc, out, err, flag = run_proc([settings["python"], "-c", PREWARM_SCRIPT, *builds], cwd, limit, env,
+                                  extend=progress_watch(settings, f"twin pre-warm ({', '.join(builds)})", cwd, record=False))
     done = re.findall(r"^PREWARM (\S+) ([\d.]+)\r?$", out, re.M)
     warmed = ", ".join(f"{b} {s} s" for b, s in done) or "none"
     res = flag if flag != "ok" else ("ok" if rc == 0 and len(done) == len(builds) else "failed")
@@ -1692,7 +1821,9 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
     deadline = time.time() + timeout_s
     mk = ["-m", marker] if marker else []
     collect_cmd = [py, "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider", *mk, *(only_files or [])]
-    rc, out, err, flag = run_proc(collect_cmd, cwd, max(deadline - time.time(), 1), compute_env(settings))
+    rc, out, err, flag = run_proc(collect_cmd, cwd, max(deadline - time.time(), 1), compute_env(settings),
+                                  extend=progress_watch(settings, f"test collection in {os.path.basename(os.path.normpath(cwd))}",
+                                                        cwd, only_files, record=False))
     if flag != "ok":
         return flag, f"full suite: test collection {flag}\n" + (out + err)[-1200:]
     if marker and rc == 5:      # everything deselected by the marker: nothing to run is a pass
@@ -1747,7 +1878,9 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
         ts = time.time()
         rc_i, o, e, fl = run_proc([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "junit_family=xunit1", *mk,
                                    f"--junitxml={os.path.join(xdir, f'shard{i}.xml')}", *shards[i]], cwd,
-                                  max(deadline - time.time(), 1), env)
+                                  max(deadline - time.time(), 1), env, extend=progress_watch(
+                                      settings, f"suite shard {i + 1}/{len(shards)} in {os.path.basename(os.path.normpath(cwd))}",
+                                      cwd, shards[i]))
         results[i] = (fl if fl != "ok" else ("pass" if rc_i == 0 or (marker and rc_i == 5) else "fail"),
                       time.time() - ts, o + e)
 
@@ -1774,7 +1907,9 @@ def run_suite_sharded(settings: dict, cwd: str, timeout_s: float, failed_files: 
                 if rem <= 5:
                     break
                 rc_r, o_r, e_r, fl_r = run_proc([py, "-m", "pytest", "-q", "-p", "no:cacheprovider", *mk, *orig_bad],
-                                                cwd, rem, env)
+                                                cwd, rem, env, extend=progress_watch(
+                                                    settings, f"browser flake retry in {os.path.basename(os.path.normpath(cwd))}",
+                                                    cwd, orig_bad))
                 if fl_r == "ok" and rc_r == 0:
                     res = "pass"
                     bad_files = []
@@ -2680,7 +2815,8 @@ def bg_full_pending(st: dict) -> bool:
 def collect_test_files(settings: dict, cwd: str) -> list[str] | None:
     """Every test file pytest collects in `cwd`, or None when the collection is not clean."""
     rc, out, err, flag = run_proc([settings["python"], "-m", "pytest", "--collect-only", "-qq", "-p", "no:cacheprovider"],
-                                  cwd, 900, compute_env(settings))
+                                  cwd, 900, compute_env(settings),
+                                  extend=progress_watch(settings, "background full suite collection", cwd, record=False))
     files: list[str] = []
     for line in out.splitlines():
         m = re.match(r"^(\S.*?\.py): (\d+)$", line.strip())

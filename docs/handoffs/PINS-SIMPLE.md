@@ -24,7 +24,7 @@ All four ideas passed their checks. They are in your CAD and on the shopping lis
    angles for the offset you measure. One example of why: 25° down on a 0.23 bush would be −0.77°, past the −0.74°
    creep limit.
 
-Order B goes from 119.49 to **92.32 €** and all orders from 196.74 to **169.57 €** (Excel read back by make_xlsx.py).
+Order B goes from 119.49 to **92.32 €** and all orders from 196.74 to **169.57 €** (Excel read back by make_xlsx.py); after merging main (HW-LIST4 took the Ø6 pack out of order C, 77.25 → 66.76 €) all orders are **159.08 €** (make_xlsx.py read-back).
 The no-cost sear-plate line ("from your own steel plate, 28-45 HRC") is added as P33. No sear quote or purchase line
 existed to remove.
 
