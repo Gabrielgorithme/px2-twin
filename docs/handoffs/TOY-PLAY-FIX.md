@@ -94,6 +94,10 @@ after the fact.
   `px2_twin/web/3d/test_toy_lever.py` 3 passed; `px2_twin/web/3d/test_toy_shell.py` 6 passed, 1 failed
   (`test_default_unchanged_and_play_mode`, pre-existing on main as above).
 
+Rework run (12-16 23:28-23:42, after the TOY-SHELL-FIX cherry-pick and the lever pack baked once), one pytest at a
+time: `tests/test_line_endings.py` 4 passed; `px2_twin/web/3d/test_toy_lever.py` 3 passed;
+`px2_twin/web/3d/test_toy_shell.py` 7 passed (test_default_unchanged_and_play_mode included).
+
 ## Next steps
 None for this task. Outside it (ideas only): find why `mechanism_geometry` takes ~30 s per call on this PC.
 
