@@ -1,0 +1,596 @@
+{
+ "provenance": "geometry = design values (CAD / SAFE-NEW outlines); break angle = simulated (hw_twin, via SAFE-NEW);\nstresses, adhesive and material strengths, tolerances, push force and push speed = assumed (hand models, data-sheet\nminima and standard tolerances as remembered or read in a search snippet, see SOURCES); nothing measured.",
+ "sources": {
+  "tube": "EN 10305-1 +C, D 4 x 1: OD and ID +-0.08 (assumed: standard as remembered, not read; SAFE-SOURCE used the same +-0.08 OD band)",
+  "core_ISO8734_m6": "\u00d82 m6: 2.002-2.008 (ISO 286)",
+  "core_h6_or_g6": "ground pins / ejector pins / HSS rod \u00d82 h6..g6: 1.990-2.000 (assumed)",
+  "drill_2.05": "M2.5 tap drill \u00d82.05 run through the bore by hand: hole 2.05-2.10 (oversize 0-0.05, assumed)",
+  "648": "Loctite 648: compressive shear ISO 10123 steel pins and collars >= 25 N/mm2 after 24 h at 22 C (Henkel TDS 2016, search snippet); gap fill up to 0.15 mm (retailer listing)",
+  "641": "Loctite 641: >= 6.5 N/mm2 (Henkel TDS 2004 LMS minimum, search snippet; typical 8.5 as TRIG-REVIEW-CHK used)",
+  "knockdowns": "scatter 0.7 and home application 0.8 (TRIG-GLUE / TRIG-REVIEW-CHK); gap factor 0.6 for a 0.04-0.11 diametral gap against the 0.02-0.05 optimum (assumed from Henkel's generic gap curves); repeated impacts 0.5 (about 1e4 cycles; TRIG-GLUE's 0.3 is for 1e6)",
+  "glue_modulus": "cured anaerobic E about 2000 MPa (assumed)"
+ },
+ "fit": {
+  "ISO 8734 m6": {
+   "bore_as_drawn": [
+    1.92,
+    2.08
+   ],
+   "diametral_gap_as_drawn": [
+    -0.088,
+    0.078
+   ],
+   "after_2.05_drill": [
+    0.042,
+    0.098
+   ]
+  },
+  "h6/g6 ground pin": {
+   "bore_as_drawn": [
+    1.92,
+    2.08
+   ],
+   "diametral_gap_as_drawn": [
+    -0.08,
+    0.09
+   ],
+   "after_2.05_drill": [
+    0.05,
+    0.11
+   ]
+  },
+  "max_gap_648": 0.15,
+  "rule": "dowel slides in with a light push and no felt rock: glue as is. Does not enter: run a \u00d82.05 (M2.5 tap) drill through the sleeve. Gap then 0.04-0.11 diametral, inside 0.15"
+ },
+ "masses_g": {
+  "S0": 0.178,
+  "S1": 0.222,
+  "S2": 0.485,
+  "S3": 0.662,
+  "core": 0.765,
+  "total_g": 2.311,
+  "note": "chamfers ignored (about -0.02 g); the CAD's mass is read after the edit"
+ },
+ "bond_areas": {
+  "S0": {
+   "bonded_length": 1.9,
+   "area_mm2": 11.938
+  },
+  "S1": {
+   "bonded_length": 3.0,
+   "area_mm2": 18.85
+  },
+  "S2": {
+   "bonded_length": 6.55,
+   "area_mm2": 41.155
+  },
+  "S3": {
+   "bonded_length": 8.45,
+   "area_mm2": 53.093
+  }
+ },
+ "tau_design_MPa": {
+  "648": {
+   "static": 8.4,
+   "repeated": 4.2
+  },
+  "641": {
+   "static": 2.184,
+   "repeated": 1.092
+  }
+ },
+ "stop_impact": {
+  "0.3": {
+   "Fire stop (S3 held)": {
+    "v_m_s": 0.3,
+    "peak_bond_force_N": 102.344,
+    "moving_mass_g": 1.439,
+    "pulse_note": "tens of microseconds (stress wave in the 31 mm core)"
+   },
+   "Safe over-push stop (S0-S2 held)": {
+    "v_m_s": 0.3,
+    "peak_bond_force_N": 107.374,
+    "moving_mass_g": 1.143,
+    "pulse_note": "tens of microseconds (stress wave in the 31 mm core)"
+   }
+  },
+  "0.5": {
+   "Fire stop (S3 held)": {
+    "v_m_s": 0.5,
+    "peak_bond_force_N": 170.573,
+    "moving_mass_g": 1.439,
+    "pulse_note": "tens of microseconds (stress wave in the 31 mm core)"
+   },
+   "Safe over-push stop (S0-S2 held)": {
+    "v_m_s": 0.5,
+    "peak_bond_force_N": 178.957,
+    "moving_mass_g": 1.143,
+    "pulse_note": "tens of microseconds (stress wave in the 31 mm core)"
+   }
+  },
+  "1.0": {
+   "Fire stop (S3 held)": {
+    "v_m_s": 1.0,
+    "peak_bond_force_N": 341.147,
+    "moving_mass_g": 1.439,
+    "pulse_note": "tens of microseconds (stress wave in the 31 mm core)"
+   },
+   "Safe over-push stop (S0-S2 held)": {
+    "v_m_s": 1.0,
+    "peak_bond_force_N": 357.913,
+    "moving_mass_g": 1.143,
+    "pulse_note": "tens of microseconds (stress wave in the 31 mm core)"
+   }
+  }
+ },
+ "bond_cases": {
+  "click 9 N, pushing S3 toward +y (to Fire)": {
+   "load_N": 9.0,
+   "bonds": [
+    "S3"
+   ],
+   "capacity_648_N": 222.99,
+   "margin_648": 24.777,
+   "capacity_641_N": 57.977,
+   "margin_641": 6.442,
+   "capacity_TRIG-GLUE_allowable_N": 127.423,
+   "margin_TRIG-GLUE_allowable": 14.158,
+   "capacity_648_shear_lag_peak_N": 43.829,
+   "margin_648_shear_lag_peak": 4.87
+  },
+  "click 9 N, S0-S2 bonds to the core (to Fire)": {
+   "load_N": 9.0,
+   "bonds": [
+    "S0",
+    "S1",
+    "S2"
+   ],
+   "capacity_648_N": 302.158,
+   "margin_648": 33.573,
+   "capacity_641_N": 78.561,
+   "margin_641": 8.729,
+   "capacity_TRIG-GLUE_allowable_N": 172.662,
+   "margin_TRIG-GLUE_allowable": 19.185,
+   "capacity_648_shear_lag_peak_N": 121.084,
+   "margin_648_shear_lag_peak": 13.454
+  },
+  "click 9 N, pushing S0 toward -y (to Safe)": {
+   "load_N": 0.0,
+   "bonds": [],
+   "note": "S0-S1-S2 butt end to end: compression, no bond load",
+   "capacity_648_N": 0.0,
+   "margin_648": null,
+   "capacity_641_N": 0.0,
+   "margin_641": null,
+   "capacity_TRIG-GLUE_allowable_N": 0.0,
+   "margin_TRIG-GLUE_allowable": null,
+   "capacity_648_shear_lag_peak_N": 0.0,
+   "margin_648_shear_lag_peak": null
+  },
+  "100 N finger on S3 at the Fire stop (static)": {
+   "load_N": 0.0,
+   "bonds": [],
+   "note": "S3's own face stops on TriggerRight: compression",
+   "capacity_648_N": 0.0,
+   "margin_648": null,
+   "capacity_641_N": 0.0,
+   "margin_641": null,
+   "capacity_TRIG-GLUE_allowable_N": 0.0,
+   "margin_TRIG-GLUE_allowable": null,
+   "capacity_648_shear_lag_peak_N": 0.0,
+   "margin_648_shear_lag_peak": null
+  },
+  "100 N finger on S0 at the Safe over-push stop (static)": {
+   "load_N": 0.0,
+   "bonds": [],
+   "note": "S0->S1->S2 butt to TriggerRight: compression",
+   "capacity_648_N": 0.0,
+   "margin_648": null,
+   "capacity_641_N": 0.0,
+   "margin_641": null,
+   "capacity_TRIG-GLUE_allowable_N": 0.0,
+   "margin_TRIG-GLUE_allowable": null,
+   "capacity_648_shear_lag_peak_N": 0.0,
+   "margin_648_shear_lag_peak": null
+  },
+  "snap into the Fire stop, 0.5 m/s": {
+   "load_N": 170.573,
+   "bonds": [
+    "S3"
+   ],
+   "capacity_648_N": 222.99,
+   "margin_648": 1.307,
+   "capacity_641_N": 57.977,
+   "margin_641": 0.34,
+   "capacity_TRIG-GLUE_allowable_N": 127.423,
+   "margin_TRIG-GLUE_allowable": 0.747,
+   "capacity_648_shear_lag_peak_N": 43.829,
+   "margin_648_shear_lag_peak": 0.257
+  },
+  "snap into the Fire stop, 1.0 m/s": {
+   "load_N": 341.147,
+   "bonds": [
+    "S3"
+   ],
+   "capacity_648_N": 222.99,
+   "margin_648": 0.654,
+   "capacity_641_N": 57.977,
+   "margin_641": 0.17,
+   "capacity_TRIG-GLUE_allowable_N": 127.423,
+   "margin_TRIG-GLUE_allowable": 0.374,
+   "capacity_648_shear_lag_peak_N": 43.829,
+   "margin_648_shear_lag_peak": 0.128
+  },
+  "snap into the Safe stop, 1.0 m/s": {
+   "load_N": 357.913,
+   "bonds": [
+    "S0",
+    "S1",
+    "S2"
+   ],
+   "capacity_648_N": 302.158,
+   "margin_648": 0.844,
+   "capacity_641_N": 78.561,
+   "margin_641": 0.219,
+   "capacity_TRIG-GLUE_allowable_N": 172.662,
+   "margin_TRIG-GLUE_allowable": 0.482,
+   "capacity_648_shear_lag_peak_N": 121.084,
+   "margin_648_shear_lag_peak": 0.338
+  },
+  "100 N pin punch on the recessed core, -y end (abuse, once)": {
+   "load_N": 100.0,
+   "bonds": [
+    "S3"
+   ],
+   "capacity_648_N": 445.98,
+   "margin_648": 4.46,
+   "capacity_641_N": 115.955,
+   "margin_641": 1.16,
+   "capacity_TRIG-GLUE_allowable_N": 430.053,
+   "margin_TRIG-GLUE_allowable": 4.301,
+   "capacity_648_shear_lag_peak_N": 87.659,
+   "margin_648_shear_lag_peak": 0.877
+  },
+  "100 N pin punch on the recessed core, +y end (abuse, once)": {
+   "load_N": 100.0,
+   "bonds": [
+    "S0",
+    "S1",
+    "S2"
+   ],
+   "capacity_648_N": 604.317,
+   "margin_648": 6.043,
+   "capacity_641_N": 157.122,
+   "margin_641": 1.571,
+   "capacity_TRIG-GLUE_allowable_N": 582.734,
+   "margin_TRIG-GLUE_allowable": 5.827,
+   "capacity_648_shear_lag_peak_N": 242.168,
+   "margin_648_shear_lag_peak": 2.422
+  }
+ },
+ "shear_lag": {
+  "S0": {
+   "lambda_per_mm": 0.602,
+   "L": 1.9,
+   "L_eff": 1.355,
+   "peak_over_avg": 1.402
+  },
+  "S1": {
+   "lambda_per_mm": 0.602,
+   "L": 3.0,
+   "L_eff": 1.574,
+   "peak_over_avg": 1.906
+  },
+  "S2": {
+   "lambda_per_mm": 0.602,
+   "L": 6.55,
+   "L_eff": 1.66,
+   "peak_over_avg": 3.946
+  },
+  "S3": {
+   "lambda_per_mm": 0.602,
+   "L": 8.45,
+   "L_eff": 1.661,
+   "peak_over_avg": 5.088
+  }
+ },
+ "loads": {
+  "yank_150N": {
+   "bolt_force_N": 734.952,
+   "plate_mid_layers (6.5, 11.5, -9.7)": {
+    "reactions_N": {
+     "6.5": -1070.099,
+     "11.5": 342.011,
+     "-9.7": -8.044
+    },
+    "M_Nmm": {
+     "S2 at the first support": 1707.072,
+     "S2 peak (y 2.55..14.5)": 1705.911,
+     "neck rod (y -8.55..2.55)": 98.535
+    },
+    "sigma_tube_alone_MPa": 293.826,
+    "sigma_tube_with_rod_MPa": 275.211,
+    "deflection_at_load_mm": 0.004,
+    "sigma_neck_core_MPa": 125.458,
+    "sigma_neck_core_Kt1.55_MPa": 194.461,
+    "bearing_MidPlateV2_2mm_MPa": 133.762,
+    "plate_shear_out_MPa": 107.01,
+    "peel_S2_inner_end": {
+     "M0_Nmm": 98.535,
+     "beta_per_mm": 0.705,
+     "decay_length_mm": 1.418,
+     "peak_radial_stress_MPa": 48.994,
+     "glue_line_radial_mm": 0.025
+    }
+   },
+   "hole_edges (5.5, 12.5, -9.7)": {
+    "reactions_N": {
+     "5.5": -877.96,
+     "12.5": 146.848,
+     "-9.7": -5.018
+    },
+    "M_Nmm": {
+     "S2 at the first support": 1026.151,
+     "S2 peak (y 2.55..14.5)": 1023.925,
+     "neck rod (y -8.55..2.55)": 61.473
+    },
+    "sigma_tube_alone_MPa": 176.361,
+    "sigma_tube_with_rod_MPa": 165.188,
+    "deflection_at_load_mm": 0.002,
+    "sigma_neck_core_MPa": 78.27,
+    "sigma_neck_core_Kt1.55_MPa": 121.318,
+    "bearing_MidPlateV2_2mm_MPa": 109.745,
+    "plate_shear_out_MPa": 87.796,
+    "peel_S2_inner_end": {
+     "M0_Nmm": 61.473,
+     "beta_per_mm": 0.705,
+     "decay_length_mm": 1.418,
+     "peak_radial_stress_MPa": 30.566,
+     "glue_line_radial_mm": 0.025
+    }
+   },
+   "no -y prop (6.5, 11.5)": {
+    "reactions_N": {
+     "6.5": -1104.19,
+     "11.5": 368.063
+    },
+    "M_Nmm": {
+     "S2 at the first support": 1837.38,
+     "S2 peak (y 2.55..14.5)": 1836.13,
+     "neck rod (y -8.55..2.55)": 0.0
+    },
+    "sigma_tube_alone_MPa": 316.255,
+    "sigma_tube_with_rod_MPa": 296.219,
+    "deflection_at_load_mm": 0.005,
+    "sigma_neck_core_MPa": 0.0,
+    "sigma_neck_core_Kt1.55_MPa": 0.0,
+    "bearing_MidPlateV2_2mm_MPa": 138.024,
+    "plate_shear_out_MPa": 110.419,
+    "peel_S2_inner_end": {
+     "M0_Nmm": 0.0,
+     "beta_per_mm": 0.705,
+     "decay_length_mm": 1.418,
+     "peak_radial_stress_MPa": 0.0,
+     "glue_line_radial_mm": 0.025
+    }
+   },
+   "bearing_TriggerLeft_MPa": 73.495
+  },
+  "cap_45N": {
+   "bolt_force_N": 220.486,
+   "plate_mid_layers (6.5, 11.5, -9.7)": {
+    "reactions_N": {
+     "6.5": -321.03,
+     "11.5": 102.603,
+     "-9.7": -2.413
+    },
+    "M_Nmm": {
+     "S2 at the first support": 512.122,
+     "S2 peak (y 2.55..14.5)": 511.773,
+     "neck rod (y -8.55..2.55)": 29.56
+    },
+    "sigma_tube_alone_MPa": 88.148,
+    "sigma_tube_with_rod_MPa": 82.563,
+    "deflection_at_load_mm": 0.001,
+    "sigma_neck_core_MPa": 37.638,
+    "sigma_neck_core_Kt1.55_MPa": 58.338,
+    "bearing_MidPlateV2_2mm_MPa": 40.129,
+    "plate_shear_out_MPa": 32.103,
+    "peel_S2_inner_end": {
+     "M0_Nmm": 29.56,
+     "beta_per_mm": 0.705,
+     "decay_length_mm": 1.418,
+     "peak_radial_stress_MPa": 14.698,
+     "glue_line_radial_mm": 0.025
+    }
+   },
+   "hole_edges (5.5, 12.5, -9.7)": {
+    "reactions_N": {
+     "5.5": -263.388,
+     "12.5": 44.054,
+     "-9.7": -1.505
+    },
+    "M_Nmm": {
+     "S2 at the first support": 307.845,
+     "S2 peak (y 2.55..14.5)": 307.178,
+     "neck rod (y -8.55..2.55)": 18.442
+    },
+    "sigma_tube_alone_MPa": 52.908,
+    "sigma_tube_with_rod_MPa": 49.556,
+    "deflection_at_load_mm": 0.001,
+    "sigma_neck_core_MPa": 23.481,
+    "sigma_neck_core_Kt1.55_MPa": 36.395,
+    "bearing_MidPlateV2_2mm_MPa": 32.923,
+    "plate_shear_out_MPa": 26.339,
+    "peel_S2_inner_end": {
+     "M0_Nmm": 18.442,
+     "beta_per_mm": 0.705,
+     "decay_length_mm": 1.418,
+     "peak_radial_stress_MPa": 9.17,
+     "glue_line_radial_mm": 0.025
+    }
+   },
+   "no -y prop (6.5, 11.5)": {
+    "reactions_N": {
+     "6.5": -331.257,
+     "11.5": 110.419
+    },
+    "M_Nmm": {
+     "S2 at the first support": 551.214,
+     "S2 peak (y 2.55..14.5)": 550.839,
+     "neck rod (y -8.55..2.55)": 0.0
+    },
+    "sigma_tube_alone_MPa": 94.876,
+    "sigma_tube_with_rod_MPa": 88.866,
+    "deflection_at_load_mm": 0.001,
+    "sigma_neck_core_MPa": 0.0,
+    "sigma_neck_core_Kt1.55_MPa": 0.0,
+    "bearing_MidPlateV2_2mm_MPa": 41.407,
+    "plate_shear_out_MPa": 33.126,
+    "peel_S2_inner_end": {
+     "M0_Nmm": 0.0,
+     "beta_per_mm": 0.705,
+     "decay_length_mm": 1.418,
+     "peak_radial_stress_MPa": 0.0,
+     "glue_line_radial_mm": 0.025
+    }
+   },
+   "bearing_TriggerLeft_MPa": 22.049
+  }
+ },
+ "allowables_assumed": {
+  "tube E235+C Re": 384.0,
+  "core hardened (ISO 8734 / ejector pin / HSS) Rp0.2 lower bound": 1000.0,
+  "A2 rod Rp0.2 (SAFE-SOURCE)": 210.0,
+  "7075 bearing": 250.0,
+  "6061 shear yield": 160.0,
+  "648 tensile (peel) about": 20.0
+ },
+ "yank_vs_SAFE_SOURCE": {
+  "plate_mid_layers (6.5, 11.5, -9.7)": {
+   "S2 tube with core MPa (SAFE-SOURCE -> SAFE-GLUE)": [
+    301.955,
+    275.211
+   ],
+   "S2 tube alone MPa": [
+    321.388,
+    293.826
+   ],
+   "neck core MPa": [
+    133.304,
+    125.458
+   ],
+   "neck margin (A2 210 -> hardened 1000, Kt 1.55 on glue)": [
+    1.575,
+    5.142
+   ],
+   "MidPlateV2 bearing / shear-out MPa": [
+    [
+     133.935,
+     107.148
+    ],
+    [
+     133.762,
+     107.01
+    ]
+   ]
+  },
+  "hole_edges (5.5, 12.5, -9.7)": {
+   "S2 tube with core MPa (SAFE-SOURCE -> SAFE-GLUE)": [
+    181.232,
+    165.188
+   ],
+   "S2 tube alone MPa": [
+    192.896,
+    176.361
+   ],
+   "neck core MPa": [
+    83.119,
+    78.27
+   ],
+   "neck margin (A2 210 -> hardened 1000, Kt 1.55 on glue)": [
+    2.526,
+    8.243
+   ],
+   "MidPlateV2 bearing / shear-out MPa": [
+    [
+     109.827,
+     87.861
+    ],
+    [
+     109.745,
+     87.796
+    ]
+   ]
+  },
+  "no -y prop (6.5, 11.5)": {
+   "S2 tube with core MPa (SAFE-SOURCE -> SAFE-GLUE)": [
+    323.998,
+    296.219
+   ],
+   "S2 tube alone MPa": [
+    344.849,
+    316.255
+   ],
+   "neck core MPa": [
+    0.0,
+    0.0
+   ],
+   "neck margin (A2 210 -> hardened 1000, Kt 1.55 on glue)": [
+    null,
+    null
+   ],
+   "MidPlateV2 bearing / shear-out MPa": [
+    [
+     138.027,
+     110.422
+    ],
+    [
+     138.024,
+     110.419
+    ]
+   ]
+  }
+ },
+ "neck_clearance": {
+  "SAFE-SOURCE \u00d82.5": {
+   "neck_d": 2.5,
+   "min_gap_to_trigger_halves_mm": 0.25,
+   "ecc_subtracted": 0.0
+  },
+  "SAFE-GLUE \u00d82.0 centred": {
+   "neck_d": 2.0,
+   "min_gap_to_trigger_halves_mm": 0.5,
+   "ecc_subtracted": 0.0
+  },
+  "SAFE-GLUE \u00d82.0, core 0.055 off-centre": {
+   "neck_d": 2.0,
+   "min_gap_to_trigger_halves_mm": 0.445,
+   "ecc_subtracted": 0.055
+  }
+ },
+ "safe_stop_unchanged": {
+  "4.000": {
+   "stop_worst_deg": 1.947,
+   "margin_to_break_deg": 0.853
+  },
+  "3.980": {
+   "stop_worst_deg": 2.155,
+   "margin_to_break_deg": 0.645
+  }
+ },
+ "detent_unchanged": {
+  "wire_d": 0.8,
+  "free_leg_L": 12.0,
+  "k_N_per_mm": 7.191,
+  "preload_mm": 0.5,
+  "lift_to_pop_mm": 0.334,
+  "wire_force_seated_N": 3.595,
+  "wire_force_pop_N": 5.999,
+  "wire_sigma_MPa": 1432.24,
+  "sigma_over_Rm": 0.597,
+  "push_force_N": 9.017,
+  "travel_mm": 3.0,
+  "wire_centre_from_bolt_axis": 2.066
+ }
+}
